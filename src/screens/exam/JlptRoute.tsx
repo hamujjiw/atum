@@ -2,7 +2,13 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { Segmented } from '@/components/app/Segmented'
 import { Button, Cat, Icon, IconButton } from '@/components/ui'
-import { n5PawProgress, SIMULATION_UNIT, simulationState } from '@/domain/examMode'
+import {
+  SIMULATIONS,
+  simulationPawProgress,
+  simulationReleased,
+  simulationState,
+  type SimulationLevel,
+} from '@/domain/examMode'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
@@ -15,10 +21,15 @@ import styles from './HomeCheck.module.css'
 const LEVELS = ['N5', 'N4', 'N3'] as const
 type JlptLevel = (typeof LEVELS)[number]
 
-/** Simulasi JLPT: pilih level, lalu penjelasan singkat, mulai, dan contoh soal. Baru N5 yang tersedia. */
+/**
+ * Simulasi JLPT: pilih level, lalu penjelasan singkat, mulai, dan contoh soal. N4 hanya untuk admin sampai semua kotanya
+ * rilis; N3 belum ada.
+ */
 export function JlptRoute() {
   const navigate = useNavigate()
+  const admin = useAdmin()
   const [level, setLevel] = useState<JlptLevel>('N5')
+  const ready = level !== 'N3' && (admin || simulationReleased(level))
 
   return (
     <div className={styles.screen}>
@@ -33,8 +44,8 @@ export function JlptRoute() {
           options={LEVELS.map((value) => ({ value, label: value }))}
           onChange={setLevel}
         />
-        {level === 'N5' ? (
-          <N5Panel />
+        {ready ? (
+          <SimulationPanel key={level} level={level} />
         ) : (
           <section className={hub.soon}>
             <Cat mascot="atum" mood="sleep" size={128} label="" />
@@ -46,16 +57,17 @@ export function JlptRoute() {
   )
 }
 
-function N5Panel() {
+function SimulationPanel({ level }: { level: SimulationLevel }) {
   const navigate = useNavigate()
   const { progress } = useAppState()
   const admin = useAdmin()
-  const content = useAsync(() => contentService.getSimulation(), [])
-  const paws = n5PawProgress(progress)
+  const content = useAsync(() => contentService.getSimulation(level), [level])
+  const paws = simulationPawProgress(progress, level)
   const open = admin || paws.unlocked
   const samples = content.data?.samples.length ?? 0
   const [now] = useState(() => Date.now())
-  const sim = simulationState(progress.units[SIMULATION_UNIT], now)
+  const sim = simulationState(progress.units[SIMULATIONS[level].unit], now)
+  const minutes = content.data?.sections.reduce((sum, section) => sum + section.minutes, 0) ?? 0
   const recent = sim.attempts.slice(-3).reverse()
   const hours = sim.nextOfficialAt
     ? Math.max(1, Math.ceil((sim.nextOfficialAt - now) / 3_600_000))
@@ -71,23 +83,23 @@ function N5Panel() {
       <section className={hub.n5} aria-labelledby="sim-title">
         <Cat mascot="atum" headband mood="idle" size={112} label="" />
         <h2 id="sim-title" className={hub.cardTitle}>
-          {t.exam.simTitle}
+          {t.exam.simTitle(level)}
         </h2>
-        <p className={cx(hub.meta, hub.center)}>{t.exam.jlptBody}</p>
-        <p className={cx(hub.meta, hub.center)}>{t.exam.simMeta}</p>
+        <p className={cx(hub.meta, hub.center)}>{t.exam.jlptBody(level)}</p>
+        {minutes > 0 && <p className={cx(hub.meta, hub.center)}>{t.exam.simMeta(minutes)}</p>}
         {!open ? (
           <>
             <span
               className={hub.bar}
               role="progressbar"
-              aria-label={t.exam.simTitle}
+              aria-label={t.exam.simTitle(level)}
               aria-valuemin={0}
               aria-valuemax={paws.total}
               aria-valuenow={paws.done}
             >
               <i style={{ width: `${(paws.done / paws.total) * 100}%` }} />
             </span>
-            <p className={hub.meta}>{t.exam.simLocked(paws.done, paws.total)}</p>
+            <p className={hub.meta}>{t.exam.simLocked(level, paws.done, paws.total)}</p>
           </>
         ) : (
           <>
@@ -136,11 +148,17 @@ function N5Panel() {
       </section>
       <div className={hub.n5Foot}>
         {open && (
-          <Button block onClick={() => navigate('/ujian/simulasi-n5')}>
+          <Button block onClick={() => navigate(`/ujian/${SIMULATIONS[level].path}`)}>
             {sim.official ? t.exam.simStart : t.exam.practiceStart}
           </Button>
         )}
-        <Button variant="secondary" block onClick={() => navigate('/ujian/contoh')}>
+        <Button
+          variant="secondary"
+          block
+          onClick={() =>
+            navigate(level === 'N5' ? '/ujian/contoh' : `/ujian/contoh-${level.toLowerCase()}`)
+          }
+        >
           {t.exam.sampleStart}
         </Button>
         {samples > 0 && <p className={cx(hub.meta, hub.center)}>{t.exam.sampleMeta(samples)}</p>}

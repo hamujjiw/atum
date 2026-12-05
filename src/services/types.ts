@@ -15,7 +15,7 @@ import type { ChatScript } from '@/domain/chat'
 import type { LetterScript } from '@/domain/letters'
 import type { KanaGroupId } from '@/domain/kanaGate'
 import type { CatLook } from '@/domain/catLook'
-import type { SimulationContent } from '@/domain/examMode'
+import type { SimulationContent, SimulationLevel } from '@/domain/examMode'
 import type { ExamAttempt } from '@/domain/progressModel'
 import type { MascotId } from '@/domain/mascot'
 import type { VoiceSpeaker } from '@/domain/voice'
@@ -415,11 +415,11 @@ export interface ProgressService {
   completeStageExam(result: ExamResult): Promise<TestOutcome>
   completeStageSkip(result: StageSkipResult): Promise<TestOutcome>
   /**
-   * Percobaan simulasi N5 dicatat di `progress.units['jlpt-n5'].attempts`. Percobaan resmi dihitung kegiatan
+   * Percobaan simulasi dicatat di `progress.units['jlpt-n5']` atau `['jlpt-n4']` (`SIMULATIONS`), di `attempts`. Percobaan resmi dihitung kegiatan
    * (streak); yang lulus menandai unit itu selesai, menaikkan `testScore`, dan memberi koban serta lencana sekali.
    * Latihan hanya masuk riwayat dan hasilnya null.
    */
-  completeSimulation(attempt: ExamAttempt): Promise<Outcome | null>
+  completeSimulation(attempt: ExamAttempt, level?: SimulationLevel): Promise<Outcome | null>
   /**
    * Tes Belajar di rumah: Paw yang lolos ditandai selesai di peta (`units['rumah:<paw>']` selesai) dan butirnya masuk
    * SRS; Paw yang belum lolos mencatat percobaannya supaya baru bisa dites lagi besok.
@@ -498,8 +498,8 @@ export interface ContentService {
   getKanaTable(): Promise<KanaTable>
   getPlacement(): Promise<PlacementContent>
   getExam(examId: string): Promise<ExamContent | null>
-  /** Soal simulasi N5 dan contoh soal (mode ujian). */
-  getSimulation(): Promise<SimulationContent>
+  /** Soal simulasi JLPT dan contoh soalnya (mode ujian); bawaannya N5. */
+  getSimulation(level?: SimulationLevel): Promise<SimulationContent>
   /** Urutan goresan: kana (bawaan) atau kanji, dimuat terpisah. */
   getStrokes(kind?: 'kana' | 'kanji'): Promise<StrokeData>
   /** Naskah obrolan kucing, satu per unit. */

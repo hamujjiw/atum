@@ -1,5 +1,5 @@
 import { adminOpen } from '@/domain/adminAccess'
-import { SIMULATION_UNIT } from '@/domain/examMode'
+import { SIMULATIONS } from '@/domain/examMode'
 import { homeUnit } from '@/domain/homeCheck'
 import { mergeAttempts } from '@/domain/syncMerge'
 import { cleanCatName } from '@/domain/catLook'
@@ -1018,7 +1018,8 @@ export const progressService: ProgressService = {
     return outcome
   },
 
-  async completeSimulation(attempt) {
+  async completeSimulation(attempt, level = 'N5') {
+    const { unit: unitId, badge } = SIMULATIONS[level]
     const now = Date.now()
     const state = store.getState()
     const passed = attempt.official && attempt.passed
@@ -1030,20 +1031,22 @@ export const progressService: ProgressService = {
             lessons: 1,
             reviews: 0,
             newItemIds: [],
-            extraBadges: passed ? ['lulus-simulasi-n5'] : [],
-            koban: passed ? [{ key: 'simulasi:n5', amount: KOBAN.simulasi, daily: false }] : [],
+            extraBadges: passed ? [badge] : [],
+            koban: passed
+              ? [{ key: `simulasi:${level.toLowerCase()}`, amount: KOBAN.simulasi, daily: false }]
+              : [],
           },
           now,
         )
       : { nextState: state, outcome: null }
-    const before = nextState.progress.units[SIMULATION_UNIT]
+    const before = nextState.progress.units[unitId]
     store.replace({
       ...nextState,
       progress: {
         ...nextState.progress,
         units: {
           ...nextState.progress.units,
-          [SIMULATION_UNIT]: {
+          [unitId]: {
             ...before,
             status: passed || before?.status === 'completed' ? 'completed' : 'inProgress',
             ...(attempt.official || before?.testScore !== undefined

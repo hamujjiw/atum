@@ -21,26 +21,27 @@ Kucingmu pindah dan tinggal sendiri di apartemen dekat pelabuhan Kobe. Tetangga 
 | --- | --- | --- |
 | `k4-u1` | Ngobrol | Hari pertama di apartemen; teman membantu pindahan; perabot dibeli minggu depan; memberi salam ke tetangga. |
 | `k4-u2` | Cerita | Atum menginap; belajar aturan sampah; nenek sebelah mengantar papan edaran. |
-| `k4-u3` | Ngobrol | Menitip paket ke tetangga lantai atas dan minta cucian diangkat kalau hujan. |
+| `k4-u3` | Ngobrol | Menitip paket ke tetangga lantai atas; ia juga membawakan apel. |
 | `k4-u4` | Cerita | Kotak oleh-oleh Miko tak kunjung datang karena nomor kamarnya salah; nenek membawa kertas pemberitahuan; ambil di kantor pos. |
-| `k4-u5` | Ngobrol | Teman menginap; kamu tidur dengan AC menyala, kurang tidur; sarapan selagi hangat; jemur futon selagi cerah. |
+| `k4-u5` | Ngobrol | Teman menginap; kamu ketiduran dengan AC menyala dan jendela terbuka, minta selimut; sarapan selagi hangat; malam ini AC dimatikan. |
 | `k4-u6` | Cerita | Kucingmu masuk angin; Ace mengantar ke klinik, tanpa suntikan; Ace memasak bubur. |
-| `k4-u7` | Ngobrol | Mendaki Gunung Rokko; tanjakan berat; puncak dan pemandangan malam Kobe. |
+| `k4-u7` | Ngobrol | Mendaki Gunung Rokko untuk melihat pemandangan malam; kaki sampai sakit; puncak dan pemandangan malam Kobe. |
 | `k4-u8` | Cerita | Jalan-jalan dengan Mochi; hujan badai tiba-tiba; Mochi takut petir; pelangi di atas pelabuhan. |
-| `k4-u9` | Ngobrol | Membaca papan pengumuman balai warga: festival, jam, biaya, batas daftar; ikut bersama. |
-| `k4-u10` | Cerita | Atum hampir ketinggalan kereta pulang: kesiangan, payung pinjaman nenek, jalan licin, macet karena kecelakaan. |
-| `k4-u11` | Ngobrol | Latihan siaga bencana di sekolah: tempat pengungsian, "lift mati" ternyata latihan, pintu darurat, senter di tas. |
+| `k4-u9` | Ngobrol | Membaca papan pengumuman balai warga: festival, jam, batas daftar; ikut bersama. |
+| `k4-u10` | Cerita | Atum hampir ketinggalan kereta pulang: kesiangan, payung pinjaman nenek, jalan licin, bus tidak datang karena kecelakaan. |
+| `k4-u11` | Ngobrol | Latihan siaga bencana di sekolah: lari ke sekolah, jangan pakai lift, "ini cuma latihan", jalan yang aman, turun lewat tangga. |
 | `k4-u12` | Cerita | Minggu kerja bakti: kucingmu dan Miko disuruh mencabut rumput; akhirnya tidak jadi jalan-jalan. |
-| `k4-u13` | Ngobrol | Bertemu teman lama di kafe, bahasa santai; janjian ke Chinatown akhir pekan. |
-| `k4-u14` | Cerita | Ace dan Kitano: rumah bergaya Barat, baling-baling ayam, baju mencolok dan kalem, puding untuk nenek. |
-| `k4-u15` | Ngobrol | Giliran masak nabe dengan resep nenek; cuci talenan; titip kecap sekalian belanja. |
-| `k4-u16` | Cerita | Album kenangan, pesta perpisahan dari nenek, pesan kenangan, menyesal belum melihat pelabuhan, pamit di stasiun. |
+| `k4-u13` | Ngobrol | Bertemu teman lama di kafe, bahasa santai; ngopi dan janjian nonton film besok. |
+| `k4-u14` | Cerita | Ace dan Kitano: rumah bergaya Barat, baling-baling ayam, baju warna cerah dan warna musim gugur, kue khas Kobe untuk nenek. |
+| `k4-u15` | Ngobrol | Giliran masak nabe dengan resep nenek; isinya sayur dan daging; kamu memotong dagingnya. |
+| `k4-u16` | Cerita | Album kenangan, pesta perpisahan dari nenek, surat dari teman-teman, menyesal belum melihat pelabuhan, pamit di stasiun. |
 
 Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung kejadian di cerita tahap yang sama.
 
 ## Aturan yang dipakai
 
-- Setiap kalimat Jepang diambil persis dari pelajaran sampai unit itu, hampir semuanya dari unit itu sendiri (pola tahapnya), ditambah beberapa salam dan jawaban pendek dari Hiroshima dan Okayama (<span lang="ja">三時です。</span>, <span lang="ja">ええ、いいですね。</span>, <span lang="ja">うん、行こう。</span>). Kalimat ditampilkan dengan bentuk kanji yang berlaku di unitnya (`render()`).
+- **Revisi 5 Desember 2026:** setiap kata di obrolan dan cerita harus kata yang sudah diajarkan di Paw 1 sampai 84, bukan hanya di pelajaran lama (pemeriksa `check_paw_vocab` di `check_cerita.py`, hasil 0 masalah). Kalimat yang memakai kata di luar Paw (misalnya <span lang="ja">にじ</span>, <span lang="ja">よせがき</span>, <span lang="ja">ちゅうかがい</span>, <span lang="ja">ひなんじょ</span>) diganti; alur ceritanya tetap. Kata yang tidak ada di kalimat bisa tetap muncul di narasi Indonesia (misalnya pelangi dan baling-baling ayam).
+- Kalimat Jepang sebagian besar diambil persis dari pelajaran sampai unit itu; kalimat baru (kolom Dari unit sama dengan unit cerita) hanya memakai kata Paw dan direkam lewat `npm run voice`. Kalimat ditampilkan dengan bentuk kanji yang berlaku di unitnya (`render()`).
 - Arti kalimat diambil dari terjemahan kalimat pelajarannya (gaya "Saya", "Apakah"), sama dengan cerita lain. Narasi, pembuka, petunjuk, judul, dan soal ditulis baru dengan terjemahan Inggrisnya.
 - Kucing tidak saling menyebut nama dalam bahasa Jepang; nama hanya di narasi. Baris kucingmu berlabel Kamu. Paling banyak tiga kucing per panel.
 - Obrolan: satu tempat, satu peran lawan bicara, giliran saling menyambung; giliran berlabel ketik dijawab dengan mengetik dan hanya dikoreksi. Pengecoh selalu kalimat pelajaran juga.
@@ -51,7 +52,7 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | Unit | Jenis | Judul atau tema | Siapa bicara | Panel atau giliran | Baris | Soal |
 | --- | --- | --- | --- | --- | --- | --- |
-| `k4-u1` | Ngobrol | Mulai Tinggal | Teman pembantu pindahan | 5 giliran | | |
+| `k4-u1` | Ngobrol | Mulai Tinggal | Teman pembantu pindahan | 4 giliran | | |
 | `k4-u2` | Cerita | Aturan sampah | Kamu, Atum | 6 panel | 12 | 3 |
 | `k4-u3` | Ngobrol | Tolong, Ya | Tetangga lantai atas | 4 giliran | | |
 | `k4-u4` | Cerita | Paket Miko | Kamu, Miko | 6 panel | 11 | 3 |
@@ -59,11 +60,11 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 | `k4-u6` | Cerita | Kucingmu masuk angin | Kamu, Ace | 6 panel | 12 | 3 |
 | `k4-u7` | Ngobrol | Makin… Makin | Teman mendaki | 5 giliran | | |
 | `k4-u8` | Cerita | Hujan tiba-tiba | Kamu, Mochi | 6 panel | 10 | 3 |
-| `k4-u9` | Ngobrol | Tentang Itu | Sesama warga baru | 5 giliran | | |
+| `k4-u9` | Ngobrol | Tentang Itu | Sesama warga baru | 4 giliran | | |
 | `k4-u10` | Cerita | Hampir ketinggalan | Kamu, Atum | 6 panel | 10 | 3 |
-| `k4-u11` | Ngobrol | Kalau Terjadi | Petugas latihan (pakaian `petugas`) | 5 giliran | | |
+| `k4-u11` | Ngobrol | Kalau Terjadi | Petugas latihan (pakaian `petugas`) | 4 giliran | | |
 | `k4-u12` | Cerita | Minggu kerja bakti | Kamu, Miko | 5 panel | 8 | 3 |
-| `k4-u13` | Ngobrol | Bahasa Lisan | Teman lama | 6 giliran | | |
+| `k4-u13` | Ngobrol | Bahasa Lisan | Teman lama | 4 giliran | | |
 | `k4-u14` | Cerita | Jalan-jalan di Kitano | Kamu, Ace | 6 panel | 11 | 3 |
 | `k4-u15` | Ngobrol | Sekalian dan Gantian | Teman di dapur | 4 giliran | | |
 | `k4-u16` | Cerita | Sampai jumpa, Kobe | Kamu, Miko, Ace, Mochi (Atum tampil) | 6 panel | 12 | 3 |
@@ -76,11 +77,10 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | # | Teman | Jawaban benar | Pengecoh | Petunjuk |
 | --- | --- | --- | --- | --- |
-| 1 (ketik) | <span lang="ja">新しい町にもうなれましたか。</span><br>Apakah kamu sudah terbiasa dengan kota baru? | <span lang="ja">まだなれませんが、たのしいです。</span><br>Belum terbiasa, tapi menyenangkan. | <span lang="ja">いよいよけいやくです。</span> (Akhirnya tiba hari kontrak.)<br><span lang="ja">やちんはいくらですか。</span> (Berapa sewanya?) | Kamu belum terbiasa, tapi senang. |
-| 2 | <span lang="ja">ひとりぐらしはらくですか。</span><br>Apakah hidup sendiri itu nyaman? | <span lang="ja">駅が近いので、毎日らくです。</span><br>Stasiunnya dekat, jadi tiap hari terasa ringan. | <span lang="ja">ここにじゅうしょを書いてください。</span> (Tolong tulis alamatnya di sini.)<br><span lang="ja">しごとでこうべに行くことになりました。</span> (Karena pekerjaan, saya jadi pergi ke Kobe.) | Stasiunnya dekat, jadi hidupmu terasa ringan. |
-| 3 (ketik) | <span lang="ja">かぐがないので、ふべんです。</span><br>Tidak ada perabot, jadi tidak praktis. | <span lang="ja">かぐは来週買うことにしました。</span><br>Saya memutuskan membeli perabot minggu depan. | <span lang="ja">駅から遠いので、少しふべんです。</span> (Jauh dari stasiun, jadi agak tidak praktis.)<br><span lang="ja">こちらこそ、よろしくおねがいします。</span> (Sama-sama, mohon bantuannya juga.) | Kamu sudah memutuskan membeli perabot minggu depan. |
-| 4 | <span lang="ja">きんじょにスーパーがあるので、べんりです。</span><br>Ada supermarket di dekat rumah, jadi praktis. | <span lang="ja">きんじょの人にあいさつに行くことにしました。</span><br>Saya memutuskan pergi memberi salam ke tetangga. | <span lang="ja">毎朝、六時におきることにしています。</span> (Saya membiasakan diri bangun jam enam setiap pagi.)<br><span lang="ja">やちんが安いアパートをさがすことにしました。</span> (Saya memutuskan mencari apartemen yang sewanya murah.) | Kamu memutuskan memberi salam ke tetangga hari ini. |
-| 5 (ketik) | <span lang="ja">何かあったら、言ってくださいね。</span><br>Kalau ada apa-apa, bilang saja. | <span lang="ja">ありがとうございます。たすかります。</span><br>Terima kasih. Sangat membantu. | <span lang="ja">まず、くやくしょに行きます。</span> (Pertama, saya pergi ke kantor kecamatan.)<br><span lang="ja">つまらないものですが、どうぞ。</span> (Ini cuma sedikit, silakan.) | Kamu berterima kasih atas bantuannya. |
+| 1 (ketik) | <span lang="ja">新しい町にもうなれましたか。</span><br>Apakah kamu sudah terbiasa dengan kota baru? | <span lang="ja">まだなれませんが、たのしいです。</span><br>Belum terbiasa, tapi menyenangkan. | <span lang="ja">けいやくは土曜日にすることになりました。</span> (Kontraknya jadi ditandatangani hari Sabtu.)<br><span lang="ja">やちんはいくらですか。</span> (Berapa sewanya?) | Kamu belum terbiasa, tapi senang. |
+| 2 (ketik) | <span lang="ja">かぐがないので、ふべんです。</span><br>Tidak ada perabot, jadi tidak praktis. | <span lang="ja">かぐは来週買うことにしました。</span><br>Saya memutuskan membeli perabot minggu depan. | <span lang="ja">駅から遠いので、少しふべんです。</span> (Jauh dari stasiun, jadi agak tidak praktis.)<br><span lang="ja">ここにじゅうしょを書いてください。</span> (Tolong tulis alamatnya di sini.) | Kamu sudah memutuskan membeli perabot minggu depan. |
+| 3 | <span lang="ja">きんじょにスーパーがあるので、べんりです。</span><br>Ada supermarket di dekat rumah, jadi praktis. | <span lang="ja">きんじょの人にあいさつに行くことにしました。</span><br>Saya memutuskan pergi memberi salam ke tetangga. | <span lang="ja">毎朝、六時におきることにしています。</span> (Saya membiasakan diri bangun jam enam setiap pagi.)<br><span lang="ja">しごとでこうべに行くことになりました。</span> (Karena pekerjaan, saya jadi pergi ke Kobe.) | Kamu memutuskan memberi salam ke tetangga hari ini. |
+| 4 (ketik) | <span lang="ja">何かあったら、言ってくださいね。</span><br>Kalau ada apa-apa, bilang saja. | <span lang="ja">ありがとうございます。たすかります。</span><br>Terima kasih. Sangat membantu. | <span lang="ja">来年、引っ越すつもりです。</span> (Saya berniat pindah tahun depan.)<br><span lang="ja">となりの部屋に住むことになりました。</span> (Saya jadi tinggal di kamar sebelah.) | Kamu berterima kasih atas bantuannya. |
 
 ## `k4-u2` Cerita: Aturan sampah
 
@@ -104,7 +104,7 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Kamu | <span lang="ja">びんとかんは分けてください。</span> | Tolong pisahkan botol kaca dan kaleng. | `k4-u2` |
+| Kamu | <span lang="ja">びんはしげんごみです。</span> | Botol kaca adalah sampah daur ulang. | `k4-u2` |
 | Kamu | <span lang="ja">しげんごみは水曜日です。</span> | Sampah daur ulang dibuang hari Rabu. | `k4-u2` |
 
 **Panel 3** · latar `rumah` · Atum (biasa), Kamu (biasa)
@@ -169,8 +169,8 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 | --- | --- | --- | --- | --- |
 | 1 | <span lang="ja">どうしたんですか。</span><br>Ada apa? | <span lang="ja">るすのとき、にもつをあずかってもらいたいんですが。</span><br>Saya ingin minta tolong dititipi paket waktu saya tidak di rumah. | <span lang="ja">夜、テレビの音がうるさいです。</span> (Malam hari suara TV-nya berisik.)<br><span lang="ja">ちゅうしゃじょうはどこですか。</span> (Di mana tempat parkirnya?) | Besok ada paket datang, padahal kamu tidak di rumah. |
 | 2 (ketik) | <span lang="ja">たくはいびんは何時に来ますか。</span><br>Paketnya datang jam berapa? | <span lang="ja">三時です。</span><br>Jam tiga. | <span lang="ja">あしたはるすです。</span> (Besok saya tidak di rumah.)<br><span lang="ja">はい、伝えます。</span> (Ya, nanti saya sampaikan.) | Paketnya datang jam tiga. |
-| 3 | <span lang="ja">いいですよ。あずかります。</span><br>Boleh. Saya simpankan. | <span lang="ja">わざわざありがとうございます。</span><br>Terima kasih sudah repot-repot. | <span lang="ja">うるさくしないでください。</span> (Tolong jangan berisik.)<br><span lang="ja">じてんしゃを貸してもらいたいんですが。</span> (Saya ingin minta tolong dipinjami sepeda.) | Dia mau menyimpankan paketmu. |
-| 4 (ketik) | <span lang="ja">何かあったら、言ってくださいね。</span><br>Kalau ada apa-apa, bilang saja. | <span lang="ja">雨がふったら、せんたくものを中に入れてほしいです。</span><br>Kalau hujan turun, saya ingin kamu memasukkan cucian ke dalam.<br>juga diterima: <span lang="ja">せんたくものを中に入れてください。</span> | <span lang="ja">夜はベランダで話さないでほしいです。</span> (Saya ingin orang tidak mengobrol di beranda pada malam hari.)<br><span lang="ja">ここにじてんしゃをおかないでほしいです。</span> (Saya ingin sepeda tidak ditaruh di sini.) | Cucianmu masih di beranda, dan langit mendung. |
+| 3 (ketik) | <span lang="ja">いいですよ。あずかります。</span><br>Boleh. Saya simpankan. | <span lang="ja">ありがとうございます。たすかります。</span><br>Terima kasih. Sangat membantu. | <span lang="ja">うるさくしないでください。</span> (Tolong jangan berisik.)<br><span lang="ja">じてんしゃを貸してもらいたいんですが。</span> (Saya ingin minta tolong dipinjami sepeda.) | Dia mau menyimpankan paketmu. |
+| 4 (ketik) | <span lang="ja">りんごをたくさんもらったので、おすそわけです。</span><br>Saya dapat banyak apel, jadi ini untuk berbagi. | <span lang="ja">ありがとうございます。</span><br>Terima kasih. | <span lang="ja">ここにじてんしゃをおかないでほしいです。</span> (Saya ingin sepeda tidak ditaruh di sini.)<br><span lang="ja">テレビの音を小さくしてほしいです。</span> (Saya ingin suara TV-nya dikecilkan.) | Dia juga membawakan apel untukmu. |
 
 ## `k4-u4` Cerita: Paket Miko
 
@@ -194,7 +194,7 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Kamu | <span lang="ja">ふつうはすぐ届きます。</span> | Biasanya cepat sampai. | `k4-u4` |
+| Kamu | <span lang="ja">あしたは届くでしょう。</span> | Besok mungkin sampai. | `k4-u4` |
 | Miko | <span lang="ja">たしか、きのう送ったはずです。</span> | Kalau tidak salah, saya sudah mengirimnya kemarin. | `k4-u4` |
 
 **Panel 3** · latar `rumah` · Kamu (sedih), Miko (gembira)
@@ -204,8 +204,8 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Kamu | <span lang="ja">住所を間違えたかもしれません。</span> | Mungkin saya salah menulis alamat. | `k4-u4` |
-| Miko | <span lang="ja">住所を間違えるはずがありません。</span> | Tidak mungkin saya salah menulis alamat. | `k4-u4` |
+| Kamu | <span lang="ja">住所が違うかもしれません。</span> | Mungkin alamatnya salah. | `k4-u4` |
+| Miko | <span lang="ja">住所が違うはずがありません。</span> | Tidak mungkin alamatnya salah. | `k4-u4` |
 
 **Panel 4** · latar `rumah` · Kamu (senang), Miko (sedih)
 
@@ -214,8 +214,8 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Kamu | <span lang="ja">どうりで、届かないわけです。</span> | Pantas saja tidak sampai. | `k4-u4` |
-| Miko | <span lang="ja">住所を間違えたから、届かなかったわけです。</span> | Alamatnya salah, makanya tidak sampai. | `k4-u4` |
+| Kamu | <span lang="ja">だから、届かなかったわけです。</span> | Pantas saja tidak sampai. | `k4-u4` |
+| Miko | <span lang="ja">住所が違ったから、届かなかったわけです。</span> | Alamatnya salah, makanya tidak sampai. | `k4-u4` |
 
 **Panel 5** · latar `jalan` · Kamu (biasa), Miko (biasa)
 
@@ -256,10 +256,10 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | # | Teman | Jawaban benar | Pengecoh | Petunjuk |
 | --- | --- | --- | --- | --- |
-| 1 | <span lang="ja">こうべの夜は冷えますね。</span><br>Malam di Kobe dingin, ya. | <span lang="ja">ゆうべはエアコンを付けっぱなしで寝ました。</span><br>Semalam saya tidur dengan AC dibiarkan menyala. | <span lang="ja">新しいまくらを買いました。</span> (Saya membeli bantal baru.)<br><span lang="ja">ふとんで寝るのが好きです。</span> (Saya suka tidur di futon.) | Semalam AC-nya menyala terus. |
-| 2 (ketik) | <span lang="ja">どうしたんですか。</span><br>Ada apa? | <span lang="ja">ねぶそくで、あたまがいたいです。</span><br>Saya kurang tidur, jadi kepala saya sakit. | <span lang="ja">ゆうべはぐっすり寝ました。</span> (Semalam saya tidur nyenyak.)<br><span lang="ja">温かいおちゃが飲みたいです。</span> (Saya ingin minum teh hangat.) | Kamu kurang tidur dan kepalamu sakit. |
-| 3 (ketik) | <span lang="ja">温かいうちに食べてください。</span><br>Silakan dimakan selagi hangat. | <span lang="ja">ありがとうございます。いただきます。</span><br>Terima kasih. Selamat makan. | <span lang="ja">エアコンが付けっぱなしです。</span> (AC-nya dibiarkan menyala terus.)<br><span lang="ja">ゆかが冷たいです。</span> (Lantainya dingin.) | Dia sudah membuat sarapan, masih hangat. |
-| 4 | <span lang="ja">晴れているうちに、ふとんをベランダに出しましょう。</span><br>Selagi cerah, ayo keluarkan futon ke beranda. | <span lang="ja">いいですね。そうしましょう。</span><br>Boleh. Begitu saja. | <span lang="ja">窓があけっぱなしでした。</span> (Jendelanya dibiarkan terbuka.)<br><span lang="ja">夜中に三回もおきました。</span> (Saya terbangun sampai tiga kali tengah malam.) | Kamu setuju. |
+| 1 | <span lang="ja">どうしたんですか。</span><br>Ada apa? | <span lang="ja">エアコンを付けたまま寝てしまいました。</span><br>Saya ketiduran dengan AC masih menyala. | <span lang="ja">ふとんで寝るのが好きです。</span> (Saya suka tidur di futon.)<br><span lang="ja">寝るまえに、おふろに入ります。</span> (Sebelum tidur, saya mandi berendam.) | Semalam kamu ketiduran dengan AC masih menyala. |
+| 2 (ketik) | <span lang="ja">窓があけっぱなしでした。</span><br>Jendelanya dibiarkan terbuka. | <span lang="ja">さむいから、もうふを貸してください。</span><br>Dingin, tolong pinjami saya selimut. | <span lang="ja">電気を付けてください。</span> (Tolong nyalakan lampunya.)<br><span lang="ja">冷たい水が飲みたいです。</span> (Saya ingin minum air dingin.) | Kamu kedinginan dan butuh selimut. |
+| 3 (ketik) | <span lang="ja">温かいうちに食べてください。</span><br>Silakan dimakan selagi hangat. | <span lang="ja">ありがとうございます。いただきます。</span><br>Terima kasih. Selamat makan. | <span lang="ja">エアコンが付けっぱなしです。</span> (AC-nya dibiarkan menyala terus.)<br><span lang="ja">エアコンを消してから寝ました。</span> (Saya mematikan AC dulu, lalu tidur.) | Dia sudah membuat sarapan, masih hangat. |
+| 4 | <span lang="ja">今夜は、エアコンを消して寝ましょう。</span><br>Malam ini ayo tidur dengan AC dimatikan. | <span lang="ja">いいですね。そうしましょう。</span><br>Boleh. Begitu saja. | <span lang="ja">ふとんで寝るのが好きです。</span> (Saya suka tidur di futon.)<br><span lang="ja">ごはんが冷たくなってしまいました。</span> (Nasinya sudah jadi dingin.) | Kamu setuju. |
 
 ## `k4-u6` Cerita: Kucingmu masuk angin
 
@@ -284,7 +284,7 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
 | Kamu | <span lang="ja">熱があって、体が痛いです。</span> | Saya demam dan badan saya sakit. | `k4-u6` |
-| Kamu | <span lang="ja">きのうはほとんど食べていません。</span> | Kemarin saya hampir tidak makan. | `k4-u6` |
+| Kamu | <span lang="ja">きのうはあまり食べていません。</span> | Kemarin saya tidak banyak makan. | `k4-u6` |
 
 **Panel 3** · latar `klinik` · Ace (senang), Kamu (sedih)
 
@@ -314,7 +314,7 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
 | Kamu | <span lang="ja">かぜで、きのうから寝てばかりいます。</span> | Karena flu, sejak kemarin saya tidur terus. | `k4-u6` |
-| Ace | <span lang="ja">ゆっくり休んだら、すぐなおりますよ。</span> | Kalau istirahat yang cukup, kamu pasti cepat sembuh. | `k4-u6` |
+| Ace | <span lang="ja">ゆっくり休んだら、なおりますよ。</span> | Kalau istirahat yang cukup, nanti sembuh. | `k4-u6` |
 
 **Panel 6** · latar `rumah` · Ace (senang), Kamu (gembira)
 
@@ -346,10 +346,10 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | # | Teman | Jawaban benar | Pengecoh | Petunjuk |
 | --- | --- | --- | --- | --- |
-| 1 (ketik) | <span lang="ja">ハイキングに行きませんか。</span><br>Mau ikut mendaki? | <span lang="ja">ええ、いいですね。</span><br>Ya, boleh juga. | <span lang="ja">ちょうじょうは寒いでしょう。</span> (Di puncak pasti dingin.)<br><span lang="ja">二つのねだんをくらべました。</span> (Saya membandingkan dua harganya.) | Kamu mau ikut. |
-| 2 (ketik) | <span lang="ja">きついさかですね。</span><br>Tanjakannya berat, ya. | <span lang="ja">いきができないぐらい、さかがきついです。</span><br>Tanjakannya berat sampai susah bernapas.<br>juga diterima: <span lang="ja">さかがきつくて、つかれました。</span> | <span lang="ja">山の上は、くうきがおいしいです。</span> (Udara di atas gunung segar.)<br><span lang="ja">ロープウェーはバスよりはやいです。</span> (Kereta gantung lebih cepat daripada bus.) | Kamu terengah-engah. |
-| 3 | <span lang="ja">ちょうじょうまで、もう少しです。</span><br>Sedikit lagi sampai puncak. | <span lang="ja">もっとゆっくりあるいてください。</span><br>Tolong jalan lebih pelan. | <span lang="ja">もっと上まで登りたいです。</span> (Saya ingin mendaki lebih tinggi lagi.)<br><span lang="ja">バスは電車ほどはやくありません。</span> (Bus tidak secepat kereta.) | Kakimu sudah lelah. Kamu minta jalan lebih pelan. |
-| 4 | <span lang="ja">おつかれさまです。ちょうじょうにつきましたよ。</span><br>Capek, ya. Kita sudah sampai di puncak. | <span lang="ja">ろっこうさんからの景色は、ほんとうにきれいですね。</span><br>Pemandangan dari Gunung Rokko benar-benar indah, ya. | <span lang="ja">ハイキングは三時間ぐらいかかります。</span> (Pendakiannya makan waktu sekitar tiga jam.)<br><span lang="ja">窓をあけて、くうきを入れましょう。</span> (Ayo buka jendela dan masukkan udara segar.) | Pemandangan dari puncak indah sekali. |
+| 1 (ketik) | <span lang="ja">夜景を見に行きましょう。</span><br>Ayo pergi melihat pemandangan malam. | <span lang="ja">ええ、いいですね。</span><br>Ya, boleh juga. | <span lang="ja">二つのねだんをくらべました。</span> (Saya membandingkan dua harganya.)<br><span lang="ja">バスは電車ほどはやくありません。</span> (Bus tidak secepat kereta.) | Kamu mau ikut. |
+| 2 | <span lang="ja">歩けば歩くほど、つかれます。</span><br>Makin jauh berjalan, makin capek. | <span lang="ja">たくさん登って、足が痛いほどです。</span><br>Saya banyak mendaki, sampai-sampai kaki saya sakit. | <span lang="ja">山の上はすずしいですね。</span> (Di atas gunung sejuk, ya.)<br><span lang="ja">安ければ安いほど、いいです。</span> (Makin murah, makin bagus.) | Kakimu sampai sakit. |
+| 3 | <span lang="ja">ちょうじょうまで、もう少しです。</span><br>Sedikit lagi sampai puncak. | <span lang="ja">もっと上まで登りたいです。</span><br>Saya ingin mendaki lebih tinggi lagi. | <span lang="ja">二つのねだんをくらべました。</span> (Saya membandingkan dua harganya.)<br><span lang="ja">安ければ安いほど、いいです。</span> (Makin murah, makin bagus.) | Kamu masih semangat naik. |
+| 4 | <span lang="ja">おつかれさまです。ちょうじょうにつきましたよ。</span><br>Capek, ya. Kita sudah sampai di puncak. | <span lang="ja">ろっこうさんからの景色は、ほんとうにきれいですね。</span><br>Pemandangan dari Gunung Rokko benar-benar indah, ya. | <span lang="ja">バスは電車ほどはやくありません。</span> (Bus tidak secepat kereta.)<br><span lang="ja">きのうとくらべて、今日はずっと寒いです。</span> (Dibandingkan kemarin, hari ini jauh lebih dingin.) | Pemandangan dari puncak indah sekali. |
 | 5 | <span lang="ja">こうべと広島をくらべると、どちらが好きですか。</span><br>Kalau dibandingkan, kamu lebih suka Kobe atau Hiroshima? | <span lang="ja">こうべの夜景ほどきれいな景色はありません。</span><br>Tidak ada pemandangan seindah pemandangan malam Kobe. | <span lang="ja">山の上は、下よりずっと寒いです。</span> (Di atas gunung jauh lebih dingin daripada di bawah.)<br><span lang="ja">安ければ安いほど、いいです。</span> (Makin murah, makin bagus.) | Menurutmu pemandangan malam Kobe tidak ada tandingannya. |
 
 ## `k4-u8` Cerita: Hujan tiba-tiba
@@ -403,17 +403,17 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Mochi | <span lang="ja">雨がやんだら、行きましょう。</span> | Kalau hujannya sudah berhenti, ayo pergi. | `k4-u8` |
+| Mochi | <span lang="ja">おちゃを飲みながら、まちましょう。</span> | Ayo menunggu sambil minum teh. | `k4-u8` |
 
 **Panel 6** · latar `jalan` · Mochi (gembira), Kamu (gembira)
 
-> Sore itu hujan berhenti. Di atas pelabuhan muncul sesuatu.  
-> *That afternoon the rain stops. Something appears above the port.*
+> Sore itu hujan berhenti. Di atas pelabuhan muncul pelangi.  
+> *That afternoon the rain stops. A rainbow appears above the port.*
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Mochi | <span lang="ja">見て、にじが出ていますよ。</span> | Lihat, ada pelangi! | `k4-u8` |
-| Kamu | <span lang="ja">雨がやんで、空ににじが出ました。</span> | Hujan berhenti, lalu pelangi muncul di langit. | `k4-u8` |
+| Mochi | <span lang="ja">見て、空がきれいですよ。</span> | Lihat, langitnya indah. | `k4-u8` |
+| Kamu | <span lang="ja">ほんとうに、きれいですね。</span> | Benar-benar indah, ya. | `k4-u8` |
 
 **Soal paham** (pilihan pertama benar; aplikasi mengacak urutannya)
 
@@ -423,9 +423,9 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 2. Siapa yang bersembunyi karena petir? *(Who hid because of the thunder?)*
    - Benar: **Mochi** (Mochi)
    - Pengecoh: Kucingmu (Your cat); Nenek sebelah (The grandma next door)
-3. Apa yang muncul setelah hujan berhenti? *(What appeared after the rain stopped?)*
-   - Benar: **Pelangi** (A rainbow)
-   - Pengecoh: Topan (A typhoon); Bulan (The moon)
+3. Seperti apa langit setelah hujan berhenti? *(What was the sky like after the rain stopped?)*
+   - Benar: **Indah** (Beautiful)
+   - Pengecoh: Makin gelap (Getting darker); Ada topan (A typhoon came)
 
 ## `k4-u9` Ngobrol: Tentang Itu
 
@@ -435,11 +435,10 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | # | Teman | Jawaban benar | Pengecoh | Petunjuk |
 | --- | --- | --- | --- | --- |
-| 1 | <span lang="ja">お知らせのないようが、よくわかりません。</span><br>Saya kurang paham isi pengumumannya. | <span lang="ja">じちかいの人によると、来週おまつりがあるそうです。</span><br>Menurut orang perkumpulan warga, katanya minggu depan ada festival. | <span lang="ja">ボランティアになりたいです。</span> (Saya ingin jadi sukarelawan.)<br><span lang="ja">こうべの地図を買いました。</span> (Saya membeli peta Kobe.) | Kata pengurus warga, minggu depan ada festival. |
-| 2 (ketik) | <span lang="ja">イベントは何時からですか。</span><br>Acaranya mulai jam berapa? | <span lang="ja">ちらしによると、イベントは十時に始まるそうです。</span><br>Menurut selebaran, katanya acaranya mulai jam sepuluh. | <span lang="ja">駅でちらしをもらいました。</span> (Saya dapat selebaran di stasiun.)<br><span lang="ja">もう一度説明してください。</span> (Tolong jelaskan sekali lagi.) | Menurut selebaran, acaranya mulai jam sepuluh. |
-| 3 | <span lang="ja">さんかひはいくらですか。</span><br>Biaya ikutnya berapa? | <span lang="ja">ちらしによると、ごひゃくえんだそうです。</span><br>Menurut selebaran, katanya lima ratus yen. | <span lang="ja">さんかひは、イベントによって違います。</span> (Biaya ikutnya tergantung acaranya.)<br><span lang="ja">このちいきは、静かだそうです。</span> (Katanya daerah ini tenang.) | Menurut selebaran, biayanya lima ratus yen. |
-| 4 (ketik) | <span lang="ja">しめきりはいつですか。</span><br>Batas waktunya kapan? | <span lang="ja">お知らせによると、しめきりは金曜日だそうです。</span><br>Menurut pengumuman, katanya batas waktunya hari Jumat. | <span lang="ja">しめきりの前に、出してください。</span> (Tolong serahkan sebelum batas waktu.)<br><span lang="ja">お知らせによると、あしたは水が出ないそうです。</span> (Menurut pengumuman, katanya besok air tidak mengalir.) | Di pengumuman tertulis batasnya hari Jumat. |
-| 5 (ketik) | <span lang="ja">いっしょにさんかしませんか。</span><br>Mau ikut bersama? | <span lang="ja">私も、さんかしたいです。</span><br>Saya juga mau ikut.<br>juga diterima: <span lang="ja">ボランティアとして、おまつりにさんかします。</span> | <span lang="ja">人によって、考えが違います。</span> (Pendapat tiap orang berbeda-beda.)<br><span lang="ja">けいじばんは、駅の前にあります。</span> (Papan pengumumannya ada di depan stasiun.) | Kamu juga mau ikut. |
+| 1 | <span lang="ja">けいじばんのお知らせを見てください。</span><br>Tolong lihat pengumuman di papan pengumuman. | <span lang="ja">じちかいの人によると、来週おまつりがあるそうです。</span><br>Menurut orang perkumpulan warga, katanya minggu depan ada festival. | <span lang="ja">じちかいに入りました。</span> (Saya bergabung dengan perkumpulan warga.)<br><span lang="ja">こうべの地図を買いました。</span> (Saya membeli peta Kobe.) | Kata pengurus warga, minggu depan ada festival. |
+| 2 (ketik) | <span lang="ja">イベントは何時からですか。</span><br>Acaranya mulai jam berapa? | <span lang="ja">お知らせによると、イベントは十時に始まるそうです。</span><br>Menurut pengumuman, katanya acaranya mulai jam sepuluh. | <span lang="ja">けいじばんは、駅の前にあります。</span> (Papan pengumumannya ada di depan stasiun.)<br><span lang="ja">もう一度説明してください。</span> (Tolong jelaskan sekali lagi.) | Menurut pengumuman, acaranya mulai jam sepuluh. |
+| 3 (ketik) | <span lang="ja">しめきりはいつですか。</span><br>Batas waktunya kapan? | <span lang="ja">お知らせによると、しめきりは金曜日だそうです。</span><br>Menurut pengumuman, katanya batas waktunya hari Jumat. | <span lang="ja">しめきりの前に、出してください。</span> (Tolong serahkan sebelum batas waktu.)<br><span lang="ja">お知らせによると、あしたは水が出ないそうです。</span> (Menurut pengumuman, katanya besok air tidak mengalir.) | Di pengumuman tertulis batasnya hari Jumat. |
+| 4 (ketik) | <span lang="ja">いっしょにさんかしませんか。</span><br>Mau ikut bersama? | <span lang="ja">私も、さんかしたいです。</span><br>Saya juga mau ikut. | <span lang="ja">人によって、考えが違います。</span> (Pendapat tiap orang berbeda-beda.)<br><span lang="ja">けいじばんは、駅の前にあります。</span> (Papan pengumumannya ada di depan stasiun.) | Kamu juga mau ikut. |
 
 ## `k4-u10` Cerita: Hampir ketinggalan
 
@@ -472,8 +471,8 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Atum | <span lang="ja">雨で、すべるところでした。</span> | Karena hujan, saya hampir terpeleset. | `k4-u10` |
-| Kamu | <span lang="ja">すべり安いので、気をつけてください。</span> | Licin, jadi hati-hati. | `k4-u10` |
+| Atum | <span lang="ja">ゆっくり行きましょう。</span> | Ayo jalan pelan-pelan. | `k4-u10` |
+| Kamu | <span lang="ja">気をつけてください。</span> | Hati-hati, ya. | `k4-u10` |
 
 **Panel 4** · latar `jalan` · Kamu (sedih), Atum (sedih, koper)
 
@@ -482,8 +481,8 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Kamu | <span lang="ja">じゅうたいで、バスが来ません。</span> | Karena macet, busnya belum datang. | `k4-u10` |
-| Atum | <span lang="ja">事故のせいで、道がじゅうたいしています。</span> | Gara-gara kecelakaan, jalanannya macet. | `k4-u10` |
+| Kamu | <span lang="ja">バスが来ません。</span> | Busnya tidak datang. | `k4-u10` |
+| Atum | <span lang="ja">駅の前で事故がありました。</span> | Ada kecelakaan di depan stasiun. | `k4-u10` |
 
 **Panel 5** · latar `stasiun` · Atum (gembira, koper), Kamu (senang)
 
@@ -492,8 +491,8 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Atum | <span lang="ja">ぎりぎり間に合いました。</span> | Saya sempat, tapi mepet sekali. | `k4-u10` |
-| Kamu | <span lang="ja">もう少しで、電車に乗り遅れるところでした。</span> | Hampir saja saya ketinggalan kereta. | `k4-u10` |
+| Atum | <span lang="ja">間に合って、ほっとしました。</span> | Saya lega karena sempat tepat waktu. | `k4-u10` |
+| Kamu | <span lang="ja">もう少しで、電車に遅れるところでした。</span> | Hampir saja ketinggalan kereta. | `k4-u10` |
 
 **Panel 6** · latar `stasiun` · Kamu (senang)
 
@@ -507,7 +506,7 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 **Soal paham** (pilihan pertama benar; aplikasi mengacak urutannya)
 
 1. Kenapa busnya tidak datang? *(Why didn't the bus come?)*
-   - Benar: **Jalan macet karena kecelakaan** (Traffic from an accident)
+   - Benar: **Ada kecelakaan di depan stasiun** (There was an accident in front of the station)
    - Pengecoh: Salju turun (It snowed); Hari ini libur (Today is a day off)
 2. Siapa yang meminjamkan payung? *(Who lent them an umbrella?)*
    - Benar: **Nenek sebelah** (The grandma next door)
@@ -524,11 +523,10 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | # | Teman | Jawaban benar | Pengecoh | Petunjuk |
 | --- | --- | --- | --- | --- |
-| 1 (ketik) | <span lang="ja">今、地震があったとしたら、どこへ逃げますか。</span><br>Seandainya sekarang ada gempa, kamu mau lari ke mana? | <span lang="ja">地震があったとしたら、ひなんじょへ行きます。</span><br>Seandainya ada gempa, saya pergi ke tempat evakuasi.<br>juga diterima: <span lang="ja">ひなんじょへ逃げるべきです。</span> | <span lang="ja">きのう、小さい地震がありました。</span> (Kemarin ada gempa kecil.)<br><span lang="ja">エレベーターは使わないほうがいいです。</span> (Sebaiknya jangan pakai lift.) | Kamu akan pergi ke tempat pengungsian. |
-| 2 (ketik) | <span lang="ja">このちいきのひなんじょは、どこですか。</span><br>Tempat evakuasi di daerah ini di mana? | <span lang="ja">ひなんじょは、あの学校です。</span><br>Tempat evakuasinya sekolah itu. | <span lang="ja">非常食は、どこにありますか。</span> (Makanan daruratnya ada di mana?)<br><span lang="ja">ここは危険です。入らないでください。</span> (Di sini berbahaya. Jangan masuk.) | Tempat pengungsiannya sekolah itu. |
-| 3 | <span lang="ja">エレベーターが動かないそうです。</span><br>Katanya liftnya tidak jalan. | <span lang="ja">まさか。ほんとうですか。</span><br>Masa sih? Beneran? | <span lang="ja">ライトを付けてください。</span> (Tolong nyalakan senternya.)<br><span lang="ja">つくえの下にかくれましょう。</span> (Ayo berlindung di bawah meja.) | Kamu kaget mendengarnya. |
-| 4 | <span lang="ja">だいじょうぶです。くんれんですよ。</span><br>Tenang saja. Ini cuma latihan. | <span lang="ja">非常口はどこですか。</span><br>Pintu daruratnya di mana? | <span lang="ja">ペットボトルの水を買っておきます。</span> (Saya beli air botol untuk persiapan.)<br><span lang="ja">この道は安全ですか。</span> (Apakah jalan ini aman?) | Kamu mau tahu letak pintu darurat. |
-| 5 (ketik) | <span lang="ja">夜、地震があったとしたら、どうしますか。</span><br>Seandainya ada gempa malam-malam, kamu mau bagaimana? | <span lang="ja">かばんにライトを入れておきました。</span><br>Saya sudah memasukkan senter ke tas. | <span lang="ja">じちかいで、ぼうさいについて話しました。</span> (Di perkumpulan warga, kami membahas siaga bencana.)<br><span lang="ja">かいだんは、ゆっくり降りてください。</span> (Tolong turuni tangganya pelan-pelan.) | Kamu sudah menyiapkan senter di tas. |
+| 1 (ketik) | <span lang="ja">今、地震があったとしたら、どこへ逃げますか。</span><br>Seandainya sekarang ada gempa, kamu mau lari ke mana? | <span lang="ja">あの学校へ逃げます。</span><br>Saya lari ke sekolah itu. | <span lang="ja">きのう、小さい地震がありました。</span> (Kemarin ada gempa kecil.)<br><span lang="ja">ここは危険です。入らないでください。</span> (Di sini berbahaya. Jangan masuk.) | Tempat berkumpulnya sekolah itu. |
+| 2 | <span lang="ja">エレベーターが動かないそうです。</span><br>Katanya liftnya tidak jalan. | <span lang="ja">エレベーターは使わないほうがいいです。</span><br>Sebaiknya jangan pakai lift. | <span lang="ja">ペットボトルの水を買っておきます。</span> (Saya beli air botol untuk persiapan.)<br><span lang="ja">きのう、小さい地震がありました。</span> (Kemarin ada gempa kecil.) | Kamu tahu lift sebaiknya tidak dipakai. |
+| 3 | <span lang="ja">だいじょうぶです。くんれんですよ。</span><br>Tenang saja. Ini cuma latihan. | <span lang="ja">この道は安全ですか。</span><br>Apakah jalan ini aman? | <span lang="ja">ペットボトルの水を買っておきます。</span> (Saya beli air botol untuk persiapan.)<br><span lang="ja">早く寝たほうがいいです。</span> (Sebaiknya tidur lebih awal.) | Kamu mau tahu apakah jalan ini aman. |
+| 4 (ketik) | <span lang="ja">夜、地震があったとしたら、どうしますか。</span><br>Seandainya ada gempa malam-malam, kamu mau bagaimana? | <span lang="ja">かいだんを使って逃げます。</span><br>Saya menyelamatkan diri lewat tangga. | <span lang="ja">くんれんには、みんなさんかするべきです。</span> (Semua orang seharusnya ikut latihannya.)<br><span lang="ja">この道は安全ですか。</span> (Apakah jalan ini aman?) | Kamu akan lewat tangga. |
 
 ## `k4-u12` Cerita: Minggu kerja bakti
 
@@ -560,7 +558,7 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Kamu | <span lang="ja">くさとりが、なかなか終わりません。</span> | Cabut rumputnya tidak selesai-selesai. | `k4-u12` |
+| Kamu | <span lang="ja">くさとりが、まだ終わりません。</span> | Cabut rumputnya belum selesai juga. | `k4-u12` |
 | Miko | <span lang="ja">つかれていますね。</span> | Kamu kelihatan capek, ya. | `k4-u12` |
 | Kamu | <span lang="ja">朝からくさとりをさせられたんです。</span> | Dari pagi saya disuruh mencabut rumput. | `k4-u12` |
 
@@ -571,8 +569,8 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Miko | <span lang="ja">あとかたづけは、私にまかせてください。</span> | Urusan beres-beres serahkan ke saya saja. | `k4-u12` |
-| Kamu | <span lang="ja">みんなで、あとかたづけをしましょう。</span> | Ayo kita beres-beres bersama. | `k4-u12` |
+| Miko | <span lang="ja">かたづけは、私にまかせてください。</span> | Serahkan beres-beresnya ke saya. | `k4-u12` |
+| Kamu | <span lang="ja">みんなで、かたづけましょう。</span> | Ayo beres-beres bersama. | `k4-u12` |
 
 **Panel 5** · latar `rumah` · Kamu (ngantuk), Miko (ngantuk)
 
@@ -581,7 +579,7 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Kamu | <span lang="ja">けっきょく、どこにも行きませんでした。</span> | Akhirnya, saya tidak pergi ke mana-mana. | `k4-u12` |
+| Kamu | <span lang="ja">どこにも行きませんでした。</span> | Kami tidak pergi ke mana-mana. | `k4-u12` |
 
 **Soal paham** (pilihan pertama benar; aplikasi mengacak urutannya)
 
@@ -603,12 +601,10 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | # | Teman | Jawaban benar | Pengecoh | Petunjuk |
 | --- | --- | --- | --- | --- |
-| 1 (ketik) | <span lang="ja">ひさしぶり！元気？</span><br>Lama nggak ketemu! Apa kabar? | <span lang="ja">まあね。元気だよ。</span><br>Yah, begitulah. Baik kok. | <span lang="ja">やっぱり、今日は行かない。</span> (Nggak jadi deh, hari ini aku nggak pergi.)<br><span lang="ja">あの店、何て名前だっけ。</span> (Toko itu namanya apa, ya?) | Kamu baik-baik saja. |
-| 2 (ketik) | <span lang="ja">しごと、忙しい？</span><br>Kerjaan sibuk? | <span lang="ja">まあね。でも、楽しいよ。</span><br>Yah, begitulah. Tapi seru kok. | <span lang="ja">今日は、なんかつかれた。</span> (Hari ini entah kenapa capek.)<br><span lang="ja">ケーキ屋は、今日休みだって。</span> (Katanya toko kuenya hari ini tutup.) | Kerjamu sibuk, tapi menyenangkan. |
-| 3 | <span lang="ja">ちゅうかがいって、どこ？</span><br>Pecinan itu di mana, sih? | <span lang="ja">ちゅうかがいは、駅の近くです。</span><br>Pecinan dekat stasiun. | <span lang="ja">パン屋は、朝早くから開いています。</span> (Toko roti buka dari pagi-pagi.)<br><span lang="ja">私は、スイーツが好きです。</span> (Saya suka makanan manis.) | Chinatown dekat stasiun. |
-| 4 | <span lang="ja">ぶたまんって、どんな食べ物？</span><br>Butaman itu makanan apa, sih? | <span lang="ja">ちゅうかがいのぶたまん、おいしいって。</span><br>Katanya butaman di Pecinan enak. | <span lang="ja">コーヒーなんか、飲まない？</span> (Mau minum kopi atau apa gitu?)<br><span lang="ja">あの映画、おもしろいって。</span> (Katanya film itu seru.) | Kamu belum pernah makan, tapi katanya enak. |
-| 5 (ketik) | <span lang="ja">しゅうまつ、ちゅうかがいへ行こう。</span><br>Akhir pekan ini ayo ke Pecinan. | <span lang="ja">うん、行こう。</span><br>Iya, ayo. | <span lang="ja">実は、あした引っ越すんです。</span> (Sebenarnya besok saya pindahan.)<br><span lang="ja">やくそく、今日だっけ。</span> (Janjiannya hari ini, ya?) | Kamu mau ikut. |
-| 6 | <span lang="ja">何時に出ようか。</span><br>Kita berangkat jam berapa, ya? | <span lang="ja">九時に出よう。</span><br>Berangkat jam sembilan, yuk. | <span lang="ja">パン屋、何時からだっけ。</span> (Toko roti buka dari jam berapa, ya?)<br><span lang="ja">しごと、忙しい？</span> (Kerjaan sibuk?) | Menurutmu jam sembilan. |
+| 1 (ketik) | <span lang="ja">しごと、忙しい？</span><br>Kerjaan sibuk? | <span lang="ja">今日は、なんかつかれた。</span><br>Hari ini entah kenapa capek. | <span lang="ja">あの店、何て名前だっけ。</span> (Toko itu namanya apa, ya?)<br><span lang="ja">コーヒーはどうですか。</span> (Bagaimana kalau kopi?) | Hari ini kamu capek entah kenapa. |
+| 2 (ketik) | <span lang="ja">コーヒーなんか、飲まない？</span><br>Mau minum kopi atau apa gitu? | <span lang="ja">うん、飲みたい。</span><br>Iya, mau minum. | <span lang="ja">あの映画、おもしろいって。</span> (Katanya film itu seru.)<br><span lang="ja">やくそく、今日だっけ。</span> (Janjiannya hari ini, ya?) | Kamu mau minum kopi. |
+| 3 | <span lang="ja">あの映画、おもしろいって。</span><br>Katanya film itu seru. | <span lang="ja">あした、映画を見に行こう。</span><br>Besok ayo nonton filmnya. | <span lang="ja">あの店、何て名前だっけ。</span> (Toko itu namanya apa, ya?)<br><span lang="ja">しごと、忙しい？</span> (Kerjaan sibuk?) | Kamu mengajak nonton besok. |
+| 4 (ketik) | <span lang="ja">何時に出ようか。</span><br>Kita berangkat jam berapa, ya? | <span lang="ja">九時に出よう。</span><br>Berangkat jam sembilan, yuk. | <span lang="ja">友だち、あしたは忙しいって。</span> (Temanku bilang besok dia sibuk.)<br><span lang="ja">しごと、忙しい？</span> (Kerjaan sibuk?) | Menurutmu jam sembilan. |
 
 ## `k4-u14` Cerita: Jalan-jalan di Kitano
 
@@ -627,13 +623,13 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 **Panel 2** · latar `taman` · Ace (biasa), Kamu (biasa)
 
-> Di atas salah satu atap, sebuah baling-baling ayam berputar ditiup angin.  
-> *On top of one roof, a weathercock turns in the wind.*
+> Di atas atap rumah yang paling terkenal, sebuah baling-baling ayam berputar ditiup angin.  
+> *On the roof of the most famous house, a weathercock turns in the wind.*
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
 | Ace | <span lang="ja">いじんかんで、どの家がいちばん有名ですか。</span> | Di antara ijinkan, rumah mana yang paling terkenal? | `k4-u14` |
-| Kamu | <span lang="ja">かざみどりの家が、いちばん有名です。</span> | Rumah penunjuk angin ayam itu yang paling terkenal. | `k4-u14` |
+| Kamu | <span lang="ja">あの家が、いちばん有名です。</span> | Rumah itu yang paling terkenal. | `k4-u14` |
 
 **Panel 3** · latar `taman` · Kamu (senang), Ace (senang)
 
@@ -647,28 +643,28 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 **Panel 4** · latar `toko` · Ace (gembira), Kamu (biasa)
 
-> Di toko baju, Ace mencoba kemeja bermotif ramai. Kucingmu memilih yang polos.  
-> *At a clothing shop, Ace tries on a loud patterned shirt. Your cat picks a plain one.*
+> Di toko baju, Ace mencoba kemeja warna cerah. Kucingmu lebih suka warna khas musim gugur.  
+> *At a clothing shop, Ace tries on a bright shirt. Your cat prefers autumn colors.*
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Kamu | <span lang="ja">はでなふくですね。</span> | Bajunya mencolok, ya. | `k4-u14` |
-| Kamu | <span lang="ja">私は、じみな色のふくが好きです。</span> | Saya suka baju yang warnanya kalem. | `k4-u14` |
+| Kamu | <span lang="ja">明るい色のふくですね。</span> | Bajunya warna cerah, ya. | `k4-u14` |
+| Kamu | <span lang="ja">私は、秋らしい色のふくが好きです。</span> | Saya suka baju warna khas musim gugur. | `k4-u14` |
 
 **Panel 5** · latar `restoran` · Ace (senang), Kamu (senang)
 
-> Mereka beristirahat di kafe dan memesan puding.  
-> *They rest at a cafe and order pudding.*
+> Mereka beristirahat di kafe yang tenang dan memesan kue khas Kobe.  
+> *They rest at a quiet cafe and order Kobe's famous sweets.*
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Ace | <span lang="ja">このカフェは、おしゃれですね。</span> | Kafe ini keren, ya. | `k4-u14` |
-| Kamu | <span lang="ja">こうべのプリンは、有名です。</span> | Puding Kobe terkenal. | `k4-u14` |
+| Ace | <span lang="ja">このカフェは、静かでいいですね。</span> | Kafe ini tenang dan enak, ya. | `k4-u14` |
+| Kamu | <span lang="ja">こうべのおかしは、有名です。</span> | Kue khas Kobe terkenal. | `k4-u14` |
 
 **Panel 6** · latar `rumah` · Kamu (senang), Ace (biasa)
 
-> Pulangnya, mereka membawakan puding untuk nenek sebelah.  
-> *On the way home, they bring pudding for the grandma next door.*
+> Pulangnya, mereka membawakan kue untuk nenek sebelah.  
+> *On the way home, they bring sweets for the grandma next door.*
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
@@ -680,10 +676,10 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
    - Benar: **Rumah dengan baling-baling ayam** (The house with the weathercock)
    - Pengecoh: Rumah paling kecil (The smallest house); Rumah nenek sebelah (The grandma's house)
 2. Baju seperti apa yang disukai kucingmu? *(What kind of clothes does your cat like?)*
-   - Benar: **Yang warnanya kalem** (Plain-colored ones)
-   - Pengecoh: Yang mencolok (Flashy ones); Yang mirip baju anak-anak (Ones that look like kids' clothes)
+   - Benar: **Yang warnanya khas musim gugur** (Ones in autumn colors)
+   - Pengecoh: Yang warnanya cerah (Bright ones); Yang mirip baju anak-anak (Ones that look like kids' clothes)
 3. Apa yang mereka pesan di kafe? *(What did they order at the cafe?)*
-   - Benar: **Puding** (Pudding)
+   - Benar: **Kue khas Kobe** (Kobe's famous sweets)
    - Pengecoh: Bakpao (Pork buns); Kopi saja (Just coffee)
 
 ## `k4-u15` Ngobrol: Sekalian dan Gantian
@@ -694,10 +690,10 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | # | Teman | Jawaban benar | Pengecoh | Petunjuk |
 | --- | --- | --- | --- | --- |
-| 1 | <span lang="ja">冬は、なべ料理がおいしいです。</span><br>Di musim dingin, hidangan panci enak. | <span lang="ja">隣のおばあさんに、なべ料理のつくりかたをならいました。</span><br>Saya belajar cara membuat hidangan panci dari nenek sebelah. | <span lang="ja">朝、パンをやきました。</span> (Pagi tadi saya memanggang roti.)<br><span lang="ja">そうじの当番は、こうたいでします。</span> (Giliran bersih-bersih dilakukan bergantian.) | Kamu belajar membuat nabe dari nenek sebelah. |
-| 2 | <span lang="ja">この料理は、どんなあじですか。</span><br>Masakan ini rasanya seperti apa? | <span lang="ja">おばあさんの料理は、あじがやさしいです。</span><br>Masakan nenek rasanya lembut. | <span lang="ja">ざいりょうは何階にありますか。</span> (Bahan masakan ada di lantai berapa?)<br><span lang="ja">私の部屋は三階です。</span> (Kamar saya di lantai tiga.) | Masakan nenek itu rasanya lembut. |
-| 3 (ketik) | <span lang="ja">なべのざいりょうは、全部きりました。</span><br>Bahan hidangan pancinya sudah saya potong semua. | <span lang="ja">まないたを洗ってください。</span><br>Tolong cuci talenannya. | <span lang="ja">あしたのおべんとうは、私が作ります。</span> (Bekal besok saya yang buat.)<br><span lang="ja">りょこうのたびに、おみやげを買います。</span> (Setiap kali jalan-jalan, saya beli oleh-oleh.) | Talenannya masih kotor. |
-| 4 | <span lang="ja">しょうゆがありません。</span><br>Kecap asinnya tidak ada. | <span lang="ja">買いものに行くついでに、しょうゆを買ってくれる？</span><br>Sekalian belanja, tolong belikan kecap asin, ya? | <span lang="ja">さとうを少し入れてください。</span> (Tolong masukkan sedikit gula.)<br><span lang="ja">スーパーに行ったとき、野菜を買いました。</span> (Waktu ke supermarket, saya beli sayur.) | Dia memang mau ke supermarket sebentar lagi. |
+| 1 | <span lang="ja">冬は、なべ料理がおいしいです。</span><br>Di musim dingin, hidangan panci enak. | <span lang="ja">冬になるたびに、母はなべ料理を作ります。</span><br>Setiap musim dingin tiba, ibu saya membuat hidangan panci. | <span lang="ja">りょこうのたびに、おみやげを買います。</span> (Setiap kali jalan-jalan, saya beli oleh-oleh.)<br><span lang="ja">私の部屋は三階です。</span> (Kamar saya di lantai tiga.) | Ibumu selalu masak nabe tiap musim dingin. |
+| 2 | <span lang="ja">この料理は、どんなあじですか。</span><br>Masakan ini rasanya seperti apa? | <span lang="ja">おばあさんの料理は、あじがやさしいです。</span><br>Masakan nenek rasanya lembut. | <span lang="ja">スーパーに行くたびに、野菜を買います。</span> (Setiap kali ke supermarket, saya beli sayur.)<br><span lang="ja">私の部屋は三階です。</span> (Kamar saya di lantai tiga.) | Resepnya dari nenek sebelah, rasanya lembut. |
+| 3 (ketik) | <span lang="ja">なべに何を入れますか。</span><br>Apa yang dimasukkan ke panci? | <span lang="ja">野菜と肉を入れます。</span><br>Sayur dan daging dimasukkan. | <span lang="ja">あしたのおべんとうは、私が作ります。</span> (Bekal besok saya yang buat.)<br><span lang="ja">おんがくを聞きながら、料理を作ります。</span> (Saya masak sambil mendengarkan musik.) | Isinya sayur dan daging. |
+| 4 (ketik) | <span lang="ja">肉をきってください。</span><br>Tolong potong dagingnya. | <span lang="ja">はい、きります。</span><br>Baik, saya potong. | <span lang="ja">冬は、なべ料理がおいしいです。</span> (Di musim dingin, hidangan panci enak.)<br><span lang="ja">スーパーに行ったとき、野菜を買いました。</span> (Waktu ke supermarket, saya beli sayur.) | Kamu siap memotong dagingnya. |
 
 ## `k4-u16` Cerita: Sampai jumpa, Kobe
 
@@ -711,28 +707,28 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Kamu | <span lang="ja">このアルバム、なつかしいですね。</span> | Album ini bikin kangen, ya. | `k4-u16` |
-| Kamu | <span lang="ja">神戸には、いい思い出がいっぱいあります。</span> | Saya punya banyak kenangan indah di Kobe. | `k4-u16` |
+| Kamu | <span lang="ja">写真がたくさんあります。</span> | Fotonya banyak sekali. | `k4-u16` |
+| Kamu | <span lang="ja">神戸には、いい思い出がたくさんあります。</span> | Di Kobe ada banyak kenangan indah. | `k4-u16` |
 
 **Panel 2** · latar `rumah` · Kamu (gembira), Atum (senang), Mochi (senang)
 
-> Nenek sebelah mengadakan pesta perpisahan. Atum, Miko, Ace, dan Mochi datang walau hujan.  
-> *The grandma next door throws a farewell party. Atum, Miko, Ace, and Mochi come despite the rain.*
+> Nenek sebelah mengadakan pesta perpisahan dan memasak untuk semua. Atum, Miko, Ace, dan Mochi datang walau hujan.  
+> *The grandma next door throws a farewell party and cooks for everyone. Atum, Miko, Ace, and Mochi come despite the rain.*
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Kamu | <span lang="ja">隣のおばあさんが、お別れ会をしてくれました。</span> | Nenek sebelah mengadakan acara perpisahan untuk saya. | `k4-u16` |
-| Kamu | <span lang="ja">雨なのに、みんながお別れ会に来てくれました。</span> | Padahal hujan, semua datang ke acara perpisahan. | `k4-u16` |
+| Kamu | <span lang="ja">隣のおばあさんが、ごはんを作ってくれました。</span> | Nenek sebelah memasakkan makanan untuk kami. | `k4-u16` |
+| Kamu | <span lang="ja">雨なのに、みんなが来てくれました。</span> | Walaupun hujan, semuanya datang. | `k4-u16` |
 
 **Panel 3** · latar `rumah` · Kamu (senang), Miko (sedih), Ace (biasa)
 
-> Semua menulis pesan kenangan di satu kertas besar. Miko masih sibuk menulis paling akhir.  
-> *Everyone writes farewell notes on one big sheet. Miko is still writing at the very end.*
+> Semua menulis surat untuk kucingmu. Miko masih sibuk menulis paling akhir.  
+> *Everyone writes your cat a letter. Miko is still writing at the very end.*
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Kamu | <span lang="ja">みんなが、よせがきを書いてくれました。</span> | Semua orang menulis kartu pesan untuk saya. | `k4-u16` |
-| Miko | <span lang="ja">もっと早く、よせがきを書いておけばよかったです。</span> | Seharusnya saya menulis kartu pesannya lebih awal. | `k4-u16` |
+| Kamu | <span lang="ja">みんなが、てがみを書いてくれました。</span> | Semua menuliskan surat untuk saya. | `k4-u16` |
+| Miko | <span lang="ja">もっと早く、てがみを書いておけばよかったです。</span> | Harusnya saya menulis suratnya lebih awal. | `k4-u16` |
 
 **Panel 4** · latar `rumah` · Kamu (sedih), Ace (biasa)
 
@@ -752,7 +748,7 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Kamu | <span lang="ja">神戸の毎日は、あっという間でした。</span> | Hari-hari di Kobe berlalu cepat sekali. | `k4-u16` |
+| Kamu | <span lang="ja">神戸の毎日は、楽しかったです。</span> | Hari-hari di Kobe menyenangkan. | `k4-u16` |
 | Mochi | <span lang="ja">元気でね。また会おう。</span> | Jaga diri, ya. Nanti kita ketemu lagi. | `k4-u16` |
 
 **Panel 6** · latar `stasiun` · Kamu (senang, koper)
@@ -762,7 +758,7 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
 
 | Siapa | Kalimat | Arti | Dari unit |
 | --- | --- | --- | --- |
-| Kamu | <span lang="ja">またいつか、神戸に来たいです。</span> | Suatu hari nanti saya ingin datang lagi ke Kobe. | `k4-u16` |
+| Kamu | <span lang="ja">また、神戸に来たいです。</span> | Saya ingin datang ke Kobe lagi. | `k4-u16` |
 
 **Soal paham** (pilihan pertama benar; aplikasi mengacak urutannya)
 
@@ -771,10 +767,11 @@ Surat `surat-k1` sampai `surat-k8` (B13) belum ditulis; surat boleh menyinggung 
    - Pengecoh: Atum (Atum); Pengurus warga (The neighborhood association)
 2. Apa yang disesali kucingmu? *(What does your cat regret?)*
    - Benar: **Belum melihat pelabuhan** (Not seeing the port)
-   - Pengecoh: Lupa payung (Forgetting the umbrella); Tidak menulis pesan (Not writing a note)
+   - Pengecoh: Lupa payung (Forgetting the umbrella); Tidak menulis surat (Not writing a letter)
 3. Kapan kucingmu berangkat? *(When does your cat leave?)*
    - Benar: **Besok pagi** (Tomorrow morning)
    - Pengecoh: Malam ini (Tonight); Minggu depan (Next week)
+
 ## Yang perlu dinilai pemilik proyek
 
 1. **Asal kota teman.** Kurikulum Kota 4 Bagian 6 menyebut keempat teman tinggal di Hiroshima dan Okayama, sedangkan naskah cerita Okayama menaruh mereka di Fukuoka. Cerita Kobe sengaja tidak menyebut asal kota ("datang naik shinkansen"). Surat Kobe (B13) perlu memilih salah satu.

@@ -263,17 +263,19 @@ for (const letter of read('content/letters.json').letters) {
         addSpoken(spokenSentence(sentence), speaker, pack, cityByStage.get(letter.stage))
     }
 }
-// Bagian mendengar simulasi N5: baris rekaman dengan suara pembicaranya (`guide` memakai suara soal pelajaran) dan
+// Bagian mendengar simulasi N5 dan N4 (paket 151): baris rekaman dengan suara pembicaranya (`guide` memakai suara soal pelajaran) dan
 // pilihan yang diucapkan dengan suara kucingmu, tanpa versi pelan karena diputar sekali tanpa tombol pelan.
-const SIMULATION_PACK = 150
-for (const set of read('content/simulasi-n5.json').sets)
-  for (const question of set.sections.mendengar ?? []) {
-    for (const { who, jp } of question.audio ?? [])
-      if (who === 'guide') add(jp, false, SIMULATION_PACK)
-      else addSpoken(jp, who, SIMULATION_PACK)
-    if (question.spoken)
-      for (const choice of question.choices) addSpoken(choice, 'me', SIMULATION_PACK)
-  }
+for (const [file, pack] of [
+  ['content/simulasi-n5.json', 150],
+  ['content/simulasi-n4.json', 151],
+])
+  for (const set of read(file).sets)
+    for (const question of set.sections.mendengar ?? []) {
+      for (const { who, jp } of question.audio ?? [])
+        if (who === 'guide') add(jp, false, pack)
+        else addSpoken(jp, who, pack)
+      if (question.spoken) for (const choice of question.choices) addSpoken(choice, 'me', pack)
+    }
 // Glosarium hanya untuk arti ketuk, jadi kata yang tidak muncul di tempat lain cukup masuk paket 1.
 walk(read('content/glossary.json'), undefined, 1, true)
 

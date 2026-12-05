@@ -385,8 +385,6 @@ for (const chat of read('chats.json').chats) {
 // Ritme kegiatan per tahap (PRD Tegami 5.3): unit pertama tahap hanya ngobrol dan unit kedua hanya cerita.
 const storyUnits = new Set(read('stories.json').stories.map((story) => story.unit))
 for (const stage of stagesJson.stages) {
-  // Obrolan dan cerita Kobe dipasang di langkah B14; sampai saat itu tahapnya belum ikut ritme.
-  if (stage.city === 'kobe') continue
   stage.units.forEach((unit, index) => {
     const wantChat = index === 0
     const wantStory = index === 1
@@ -911,13 +909,13 @@ if (existsSync(voiceIndex)) {
       !file.endsWith('kana-loanwords.json')
     )
       walk(JSON.parse(readFileSync(file, 'utf8')))
-  // Bagian mendengar simulasi N5 diputar sekali tanpa teks, jadi setiap baris rekaman dan pilihan yang diucapkan wajib
+  // Bagian mendengar simulasi N5 dan N4 diputar sekali tanpa teks, jadi setiap baris rekaman dan pilihan yang diucapkan wajib
   // punya klip dengan suara pembicaranya (sama dengan scripts/voice/texts.mjs); `guide` memakai suara soal pelajaran.
   const clipKey = (text, who) => {
     const key = text.replace(/\s+/g, '').replace(/[。．.！!]+$/, '')
     return who === 'guide' ? key : `${who}|${key}`
   }
-  for (const set of read('simulasi-n5.json').sets)
+  for (const set of ['simulasi-n5.json', 'simulasi-n4.json'].flatMap((file) => read(file).sets))
     for (const question of set.sections.mendengar ?? []) {
       const lines = [
         ...(question.audio ?? []).map((line) => clipKey(line.jp, line.who)),
