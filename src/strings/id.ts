@@ -1140,7 +1140,7 @@ export const t = {
     jlptMeta: 'N5 sampai N3',
     jlptOpen: 'Pilih level',
     jlptLevelLabel: 'Level JLPT',
-    jlptBody: 'Format mirip JLPT N5: kosakata, tata bahasa dan membaca, lalu mendengar.',
+    jlptBody: 'Versi ringkas JLPT N5: kosakata, tata bahasa dan membaca, lalu mendengar.',
     jlptSoon: (level: string) => `Simulasi ${level} segera hadir.`,
     sampleTitle: 'Contoh soal',
     sampleMeta: (count: number) => `${count} soal · tanpa nilai`,
