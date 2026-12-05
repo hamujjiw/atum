@@ -328,7 +328,13 @@ export interface AuthService {
   startGuest(): void
   /** Dengan akun server, halaman pindah ke Google lalu kembali ke /masuk/lanjut. */
   signInWithGoogle(returnTo: string): Promise<AuthResult>
-  signUpWithEmail(name: string, email: string, password: string): Promise<AuthResult>
+  /** Tautan konfirmasi di email kembali ke `returnTo` lewat /masuk/lanjut. */
+  signUpWithEmail(
+    name: string,
+    email: string,
+    password: string,
+    returnTo: string,
+  ): Promise<AuthResult>
   signInWithEmail(email: string, password: string): Promise<AuthResult>
   /** Dipanggil /masuk/lanjut setelah kembali dari Google atau dari tautan di email. */
   completeSignIn(): Promise<AuthResult>
