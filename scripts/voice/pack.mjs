@@ -9,6 +9,9 @@ export const RATE = 24000
 const KBPS = 40
 export const CACHE = 'node_modules/.cache/atum-voice'
 const OUT = 'src/assets/voice'
+/** Batas satu paket: berkas artifact paling besar 16 MB dan Cloudflare Pages 25 MB, jadi paket dipecah di sekitar 12 MB. */
+const PACK_LIMIT = 12 * 1024 * 1024
+const SPLIT = 1000
 
 export function pcm16(wav) {
   let at = 12
@@ -61,6 +64,8 @@ export function writePacks(texts, clipHash, speaker) {
   mkdirSync(OUT, { recursive: true })
   const clips = {}
   const packs = new Map()
+  /** Paket yang sedang diisi untuk tiap nomor paket asal (paket lanjutan sesudah paket penuh). */
+  const parts = new Map()
   const notes = []
   const status = {}
   const paused = []
@@ -76,9 +81,18 @@ export function writePacks(texts, clipHash, speaker) {
     status[result.status] = (status[result.status] ?? 0) + 1
     if (result.status === 'periksa')
       notes.push(`${entry.key}\t${result.problems.join(', ')}\t${result.phonemes}`)
-    const pack = packs.get(entry.pack) ?? { chunks: [], size: 0 }
-    packs.set(entry.pack, pack)
-    clips[entry.key] = [entry.pack, pack.size, data.length]
+    if (entry.pack >= SPLIT) throw new Error(`nomor paket ${entry.pack} harus di bawah ${SPLIT}`)
+    // Paket yang melewati PACK_LIMIT diteruskan ke paket lanjutan: bagian ke-n paket p bernomor n * SPLIT + p, jadi
+    // nomor paket lain tidak bergeser.
+    let id = parts.get(entry.pack) ?? entry.pack
+    let pack = packs.get(id) ?? { chunks: [], size: 0 }
+    if (pack.size > 0 && pack.size + data.length > PACK_LIMIT) {
+      id += SPLIT
+      pack = { chunks: [], size: 0 }
+      parts.set(entry.pack, id)
+    }
+    packs.set(id, pack)
+    clips[entry.key] = [id, pack.size, data.length]
     if (midMarks(entry).length) paused.push(entry.key)
     pack.chunks.push(data)
     pack.size += data.length
