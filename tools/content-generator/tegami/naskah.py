@@ -1,4 +1,4 @@
-# Naskah surat Tegami: satu sumber untuk pemeriksaan dan dokumen. LETTERS dipasang letters.py; LETTERS_KOBE belum (B14).
+# Naskah surat Tegami: satu sumber untuk pemeriksaan dan dokumen. LETTERS dan LETTERS_KOBE dipasang letters.py.
 # Paragraf: (jp, indonesia, inggris). Paragraf pertama selalu {nama}さんへ, terakhir tanda tangan.
 # Soal: (tanya_id, tanya_en, [pilihan_id], [pilihan_en]); pilihan pertama jawaban benar (aplikasi mengacak urutan).
 
@@ -250,7 +250,7 @@ dict(id='surat-o8', limit='k2-u16', stage=16, after='Okayama Tahap 8 (Sampai Jum
 ]
 
 # Kobe (B13): pengirim tinggal di Hiroshima (Atum, Ace) dan Okayama (Miko, Mochi); kucingmu tinggal di Kobe.
-# Menunggu persetujuan pemilik; B14 memindahkannya ke LETTERS supaya letters.py memasangnya.
+# Dipasang letters.py (keputusan pemilik 5 Desember 2026).
 LETTERS_KOBE = [
 dict(id='surat-k1', limit='k4-u2', stage=22, after='Kobe Tahap 1 (Pindahan)', sender='atum', place='Hiroshima',
  title=('Aturan sampah', 'The trash rules'),
@@ -262,7 +262,7 @@ dict(id='surat-k1', limit='k4-u2', stage=22, after='Kobe Tahap 1 (Pindahan)', se
  ],
  sign='アトムより', new=[],
  ask=[('Apa yang sekarang Atum usahakan di Hiroshima?', 'What does Atum try to do in Hiroshima now?', ['Tidak mengganggu tetangga', 'Tidur lebih awal', 'Memasak sendiri', 'Membaca papan edaran'], ['Not bothering the neighbors', 'Go to bed early', 'Cook for himself', 'Read the notice board']),
-      ('Mulai minggu depan, Atum harus bangun jam berapa?', 'From next week, what time does Atum have to get up?', ['Jam enam pagi', 'Jam delapan pagi', 'Jam tujuh pagi', 'Jam lima pagi'], ['At six in the morning', 'At eight in the morning', 'At seven in the morning', 'At five in the morning']),
+      ('Mulai minggu depan, Atum harus bangun jam berapa?', 'From next week, what time does Atum have to get up?', ['Jam enam pagi', 'Jam sembilan pagi', 'Jam tujuh pagi', 'Jam lima pagi'], ['At six in the morning', 'At nine in the morning', 'At seven in the morning', 'At five in the morning']),
       ('Atum menanyakan kabar siapa?', 'Who does Atum ask about?', ['Nenek sebelah', 'Ibu Kuro', 'Agen properti', 'Miko'], ['The grandma next door', "Kuro's mother", 'The real estate agent', 'Miko'])],
  reply=('アトムさんへ', 'Jawab: apa yang kamu usahakan di Kobe?', 'Answer: what do you try to do in Kobe?',
         '夜は静かにするようにしています。', ['夜は早くねるようにしています。', '近所のめいわくにならないようにしています。'])),
