@@ -5,6 +5,8 @@ Mengikuti rancangan `docs/Pemetaan_Kobe_N4_atum.md` (branch `claude/kobe-pemetaa
   (ことにしている ditunda ke N3).
 - 4 kanji N4 baru (Paw transisi paling ringan): 住 (住む), 家 (家), 部・屋 (部屋).
 - Kata pembawa kanji semuanya sudah dikenal sejak N5; kata baru sedikit agar transisi dari Okayama ringan.
+- Perabot, alat elektronik, dan sinar matahari dikenalkan di jari jadwal (Paw 62 di Kobe 24), supaya Paw pertama kota
+  tidak lebih berat dari median (keputusan pemilik 5 Desember 2026).
 """
 from n4.common import N4Paw, form, match, n4_word, step, text, understand
 
@@ -122,10 +124,10 @@ def _build():
 
     groups = {
         'rent': ['yachin', 'shikikin', 'fudousanya', 'madori'],
-        'home': ['kagu', 'kaden', 'hiatari', 'hitorigurashi'],
+        'home': ['kagu', 'kaden', 'hiatari'],
         'office': ['tetsuzuki', 'yakusho', 'juusho', 'hikkoshiya'],
         'move': ['hikkosu-v', 'tenkin', 'shinkyo', 'kotonishimashita'],
-        'contract': ['ooya', 'keiyaku-suru', 'kotoninarimashita'],
+        'contract': ['ooya', 'keiyaku-suru', 'kotoninarimashita', 'hitorigurashi'],
         'plan': ['jisui-suru', 'yotei', 'hikkoshi'],
     }
 
@@ -174,7 +176,7 @@ def _build():
             'Sudah diputuskan',
             'It has been decided',
             [
-                {'words': [*groups['contract'], *groups['home']]},
+                {'words': groups['contract']},
                 p.pattern(
                     'koto-ni-naru',
                     'Pakai ことになりました kalau keputusannya datang dari luar dirimu: てんきんでこうべへひっこすことになりました.',
@@ -204,7 +206,6 @@ def _build():
                     'Say: because of a job transfer, I am moving to Kobe.',
                 ),
                 match('s2-match-contract', groups['contract']),
-                match('s2-match-home', groups['home']),
                 understand('s2-listen-hitori', 'listen', [HITORI_SURU], [FUDOUSAN_SURU], [KOBE_SUMU]),
             ],
         ),
@@ -213,7 +214,7 @@ def _build():
             'Jadwal pindahan',
             'Moving schedule',
             [
-                {'words': ['jisui-suru', *groups['office']]},
+                {'words': ['jisui-suru', *groups['office'], *groups['home']]},
                 p.pattern(
                     'yotei-da',
                     'Pakai よていです sesudah kata kerja bentuk kamus atau Nの untuk jadwal: らいしゅうひっこすよていです.',
@@ -241,6 +242,7 @@ def _build():
                 ),
                 match('s3-match-plan', groups['plan']),
                 match('s3-match-office', groups['office']),
+                match('s3-match-home', groups['home']),
                 understand('s3-listen-kagu', 'listen', [KAGU_YOTEI], [TETSUZUKI_YOTEI], [HIKKOSU_YOTEI]),
             ],
         ),
