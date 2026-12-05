@@ -17,7 +17,7 @@ import { pickInvite } from '@/domain/hosts'
 import { t } from '@/strings'
 import { LoginPrompt } from '../login/LoginPrompt'
 import { FingerDone } from './FingerDone'
-import { Loading, NotReady } from './NotReady'
+import { LessonSkeleton, Loading, NotReady } from './NotReady'
 import { PawLesson } from './PawLesson'
 import { Paw02Lesson } from './Paw02Lesson'
 import { CoursePawLesson } from './CoursePawLesson'
@@ -43,7 +43,7 @@ export function LessonRoute() {
 /** Isi soal Paw dimuat saat Paw dibuka, bukan bersama aplikasi. */
 function CoursePawRoute({ pawId }: { pawId: string }) {
   const loaded = useAsync(() => loadCoursePaw(pawId), [pawId])
-  if (loaded.status === 'loading') return <Loading />
+  if (loaded.status === 'loading') return <LessonSkeleton />
   if (!loaded.data) return <NotReady />
   return <CoursePawLesson paw={loaded.data} />
 }
