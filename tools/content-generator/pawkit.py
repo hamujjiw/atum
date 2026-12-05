@@ -27,6 +27,8 @@ def hira(value):
 
 
 KNOWN = {w['key']: w for w in [*PAW01['words'], *PAW02['words']]}
+# Nama diri (リナさん): bukan kata yang dikenalkan, tetapi dihitung sebagai kata isi dan pokok kalimat.
+NAMES = {w['key']: w for w in PAW02.get('names', [])}
 # Ejaan kanji yang sudah sah di Paw 01–02 (jawaban IME).
 KNOWN_SPELLINGS = {
     'self': ['私', '僕', 'ぼく'],
