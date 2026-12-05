@@ -1,9 +1,11 @@
 import { useId, useState, type FormEvent } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router'
 import { CatPile } from '@/components/app/CatPile'
 import { SeasonalBackdrop } from '@/components/app/SeasonalBackdrop'
 import { Segmented } from '@/components/app/Segmented'
 import { Button, Icon, IconButton, Logo } from '@/components/ui'
+import { afterSignInPath } from '@/domain/returnPath'
+import { useAppState } from '@/hooks/useAppState'
 import { authService, type AuthError } from '@/services'
 import { t } from '@/strings'
 import styles from './Login.module.css'
@@ -60,8 +62,9 @@ export function Login() {
   const [resetSent, setResetSent] = useState<string | null>(null)
   const ids = { name: useId(), email: useId(), password: useId() }
 
-  // Akun baru belum punya onboarding; halaman awal yang memilih tujuannya.
-  const done = () => navigate(returnTo === '/belajar' ? '/' : returnTo, { replace: true })
+  const [signedIn, setSignedIn] = useState(false)
+  const { user } = useAppState()
+  const done = () => setSignedIn(true)
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
@@ -152,6 +155,10 @@ export function Login() {
       )}
     </>
   )
+
+  // Akun baru belum punya onboarding; halaman awal yang memilih tujuannya.
+  if (signedIn)
+    return <Navigate to={afterSignInPath(params.get('dari'), !!user?.onboarding)} replace />
 
   return (
     <main className={styles.screen}>
