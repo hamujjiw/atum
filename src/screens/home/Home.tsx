@@ -69,7 +69,6 @@ export function Home() {
 
 function HomeMap() {
   const state = useAppState()
-  usePawPrefetch(state.progress)
   const mascot = useMascot()
   const chatOffer = nextChat(course, state.progress, mascot, chatUnitIds)
   const view = useCourseView()
@@ -80,6 +79,7 @@ function HomeMap() {
   const location = useLocation()
   const [toast, showToast] = useToast()
   const { city, select } = useCity(view)
+  usePawPrefetch(state.progress, city.meta.id)
   // Hadiah dari sesi yang baru selesai terbang ke bar atas sekali saja, lalu dihapus dari riwayat.
   const [rewards, setRewards] = useState<Reward[] | null>(() => {
     const list = (location.state as { rewards?: Reward[] } | null)?.rewards
