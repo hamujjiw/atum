@@ -150,9 +150,6 @@ function similarText(a, b) {
 
 /** Kata jawab dan kata ganti orang tidak membuat dua kalimat mirip (はい、たべます / はい、がくせいです). */
 export const WEAK_WORDS = new Set(['yes', 'no', 'yeah', 'cas-yes', 'cas-no', 'self', 'you'])
-const shareWord = (a, b) =>
-  (a.words ?? []).some((w) => !WEAK_WORDS.has(w) && (b.words ?? []).includes(w))
-
 const YES_WORDS = new Set(['yes', 'yeah', 'cas-yes'])
 const NO_WORDS = new Set(['no', 'cas-no'])
 function polarity(line) {
@@ -176,11 +173,45 @@ function yesNoFlip(a, b, index) {
   )
 }
 
-/** Pengecoh mirip jawabannya: pola sama, berbagi kata, teksnya hampir sama, atau jawaban ya/tidak berlawanan. */
+const VERBAL_CLASSES = new Set(['verb', 'form', 'adjective'])
+
+/** Kata kerja, bentuk, dan kata sifat kalimat: kuncinya dan dua huruf awal bacaannya (たべます/たべた sama). */
+function coreStems(line, index) {
+  const keys = (line.words ?? []).filter((key) => {
+    const entry = index.wordEntry.get(key)
+    return entry && VERBAL_CLASSES.has(wordClass(entry))
+  })
+  return { keys, stems: keys.map((key) => hira(index.wordEntry.get(key).jp).slice(0, 2)) }
+}
+
+function sameCore(a, b, index) {
+  const ca = coreStems(a, index)
+  const cb = coreStems(b, index)
+  return ca.keys.some((k) => cb.keys.includes(k)) || ca.stems.some((s) => cb.stems.includes(s))
+}
+
+/** Kalimat yang sama, hanya beda sangkal, kala, atau tanya (あめじゃなかったです / あめでしたか). */
+function sameSentence(a, b) {
+  const stem = (jp) => {
+    const body = jp.replace(/[。？?！!]+$/, '').replace(/か$/, '')
+    const ending = TENSE_ENDINGS.map(([e]) => e)
+      .filter((e) => body.endsWith(e) && body.length > e.length)
+      .sort((x, y) => y.length - x.length)[0]
+    return ending ? body.slice(0, body.length - ending.length) : null
+  }
+  const sa = stem(a.jp)
+  return sa !== null && sa === stem(b.jp)
+}
+
+/**
+ * G44 poin 2: pengecoh berbagi pola atau kata kerja inti dengan jawabannya, atau kalimat yang sama dengan sangkal, kala,
+ * atau tanya lain, atau jawaban ya/tidak berlawanan, atau teksnya hampir sama. Berbagi kata benda saja tidak cukup.
+ */
 export const similarLines = (a, b, index) =>
   Boolean(
     (a.pattern && a.pattern === b.pattern) ||
-    shareWord(a, b) ||
+    (index && sameCore(a, b, index)) ||
+    sameSentence(a, b) ||
     similarText(a.jp, b.jp) ||
     yesNoFlip(a, b, index),
   )
