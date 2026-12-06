@@ -17,6 +17,7 @@ if GENERATOR_DIR not in sys.path:
 
 import paw36  # noqa: E402, F401  daftarkan kata Paw 01–36 ke pawkit.KNOWN (read-only)
 import pawkit  # noqa: E402
+from ejaan import KANA_OF, carrier_spellings, display, register_carriers, register_context, register_run  # noqa: E402
 from pawkit import hira, match, step, text, understand, word  # noqa: E402
 
 # Kunci kata dasar Paw 01–18 yang sudah dikenal (salinan baca-saja).
@@ -102,18 +103,31 @@ class N4Paw:
             return self.local_known[key]
         return N4_KNOWN[key]
 
-    def render(self, template):
-        out, depth = '', 0
+    def render(self, template, kana=False):
+        out, depth, run = '', 0, []
+        # Kartu kanji Paw ini bisa ditambahkan sesudah Paw dibuat (CARRIERS += [...]).
+        register_carriers(self.carriers)
         for kind, value in self._parts(template):
             if kind == '[':
                 depth += 1
             elif kind == ']':
                 depth -= 1
+            elif depth == 0 and kind == 'slot':
+                entry = self._lookup(value[0])
+                shown = entry['jp'] if kana else display(entry, self.number, BASE_SPELLINGS.get(value[0], []))
+                run.append((shown, entry['jp'], entry))
+                out += shown
             elif depth == 0:
-                out += self._lookup(value[0])['jp'] if kind == 'slot' else value
+                if run:
+                    register_context(run[-1][0], run[-1][1], run[-1][2], value)
+                register_run(run)
+                run = []
+                out += value
+        register_run(run)
         return out
 
     def regex(self, template):
+        register_carriers(self.carriers)
         out = ''
         for kind, value in self._parts(template):
             if kind == '[':
@@ -126,7 +140,8 @@ class N4Paw:
                 forms = []
                 for key in value:
                     entry = self._lookup(key)
-                    forms += [entry['jp'], *entry.get('spellings', []), *BASE_SPELLINGS.get(key, [])]
+                    forms += [entry['jp'], *entry.get('spellings', []), *BASE_SPELLINGS.get(key, []),
+                              *carrier_spellings(key, entry['jp'])]
                 forms = sorted({hira(f) for f in forms}, key=lambda f: (-len(f), f))
                 out += '(?:' + '|'.join(_js_escape(f) for f in forms) + ')'
         return f'^{out}$'
@@ -135,6 +150,7 @@ class N4Paw:
         first = re.sub(r'\[[^\]]*\]', '', template)
         rendered = self.render(template)
         N4_TEMPLATES.setdefault(rendered, (self, template))
+        KANA_OF.setdefault(rendered, self.render(template, kana=True))
         return {
             'pattern': pattern,
             'words': list(dict.fromkeys(self._keys(first))),

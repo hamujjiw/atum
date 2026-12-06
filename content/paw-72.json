@@ -183,7 +183,7 @@
             {
               "pattern": "dasu",
               "words": ["kyuuni", "rain", "furidashimashita"],
-              "jp": "きゅうにあめがふりだしました",
+              "jp": "急に雨がふりだしました",
               "meaning": {
                 "id": "Tiba-tiba hujan turun.",
                 "en": "Suddenly it started to rain."
@@ -192,7 +192,7 @@
             {
               "pattern": "dasu",
               "words": ["kyuuni", "baby", "nakidashimashita"],
-              "jp": "きゅうにあかちゃんがなきだしました",
+              "jp": "急に赤ちゃんがなきだしました",
               "meaning": {
                 "id": "Tiba-tiba bayinya menangis.",
                 "en": "The baby burst into tears."
@@ -211,7 +211,7 @@
             "en": "Say: suddenly the wind started to blow."
           },
           "accept": ["^(?:きゅうに|急に)(?:かぜ|風)が(?:ふきだしました)$"],
-          "example": "きゅうにかぜがふきだしました",
+          "example": "急に風がふきだしました",
           "words": ["kyuuni", "wind", "fukidashimashita"]
         },
         {
@@ -223,7 +223,7 @@
             "en": "Say: the baby burst into tears."
           },
           "accept": ["^(?:きゅうに|急に)(?:あかちゃん|赤ちゃん)が(?:なきだしました)$"],
-          "example": "きゅうにあかちゃんがなきだしました",
+          "example": "急に赤ちゃんがなきだしました",
           "words": ["kyuuni", "baby", "nakidashimashita"]
         },
         {
@@ -245,16 +245,39 @@
             "en": "Say: suddenly it started to rain."
           },
           "accept": ["^(?:きゅうに|急に)(?:あめ|雨)が(?:ふりだしました)$"],
-          "example": "きゅうにあめがふりだしました",
+          "example": "急に雨がふりだしました",
           "words": ["kyuuni", "rain", "furidashimashita"]
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L04",
+          "words": ["luggage", "chigau-v", "hazuganai"],
+          "trains": "hazu-ga-nai",
+          "meaning": {
+            "id": "Tidak mungkin barangnya salah.",
+            "en": "There is no way it is the wrong package."
+          },
+          "choices": [
+            "荷物が違うはずがありません",
+            "荷物は一つしかありません",
+            "荷物が違うはずがあります"
+          ],
+          "answer": 0,
+          "choiceTrains": ["shika-nai"],
+          "key": "one-01-l04"
+        },
+        {
+          "key": "one-02-l05",
+          "kind": "match",
+          "words": ["kyuuni", "furidashimashita", "nakidashimashita"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["breakfast", "tabenaide", "come-mashita"],
           "trains": "naide",
           "choiceTrains": ["naide", "koto-ga-aru"],
-          "jp": "あさごはんをたべないできました",
+          "jp": "朝ご飯をたべないで来ました",
           "choices": [
             {
               "id": "Saya datang tanpa sarapan.",
@@ -270,12 +293,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-01-l03"
-        },
-        {
-          "key": "one-03-l05",
-          "kind": "match",
-          "words": ["kyuuni", "furidashimashita", "nakidashimashita"]
+          "key": "one-03-l02"
         },
         {
           "kind": "drill",
@@ -286,9 +304,9 @@
             "id": "Saya kaget dengan tingginya gunung.",
             "en": "I was surprised by how high the mountain is."
           },
-          "tokens": ["やま", "の", "たかさ", "に", "びっくりしました"],
-          "distractors": ["なきだしました"],
-          "key": "one-05-l06"
+          "tokens": ["山", "の", "たかさ", "に", "びっくりしました"],
+          "distractors": ["はずがありません"],
+          "key": "one-04-l06"
         },
         {
           "kind": "drill",
@@ -299,35 +317,17 @@
             "id": "Saya kaget dengan indahnya pemandangan malam.",
             "en": "I was surprised by how beautiful the night view is."
           },
-          "before": "やけい",
+          "before": "夜景",
           "after": "うつくしさにびっくりしました",
           "choices": ["の", "は", "も"],
           "answer": 0,
-          "key": "one-06-l09"
+          "key": "one-05-l09"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["breakfast", "tabenaide", "come-mashita"],
-          "trains": "naide",
-          "choiceTrains": ["naide", "koto-ga-aru"],
-          "meaning": {
-            "id": "Saya datang tanpa sarapan.",
-            "en": "I came without eating breakfast."
-          },
-          "choices": [
-            "あさごはんをたべないできました",
-            "パスポートをわすれないでください",
-            "あさごはんをたべないことがあります"
-          ],
-          "answer": 0,
-          "key": "one-02-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
+          "type": "L03",
           "words": ["kyuuni"],
-          "jp": "きゅうに",
+          "jp": "急に",
           "choices": [
             {
               "id": "tiba-tiba",
@@ -343,7 +343,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-08-l02"
+          "key": "one-06-l03"
         },
         {
           "kind": "drill",
@@ -354,27 +354,9 @@
             "id": "Saya kaget dengan luasnya laut.",
             "en": "I was surprised by how wide the sea is."
           },
-          "tokens": ["うみ", "の", "ひろさ", "に", "びっくりしました"],
-          "distractors": ["なきだしました"],
-          "key": "one-11-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["luggage", "chigau-v", "hazuganai"],
-          "trains": "hazu-ga-nai",
-          "meaning": {
-            "id": "Tidak mungkin barangnya salah.",
-            "en": "There is no way it is the wrong package."
-          },
-          "choices": [
-            "にもつがちがうはずがありません",
-            "にもつはひとつしかありません",
-            "にもつがちがうはずがあります"
-          ],
-          "answer": 0,
-          "choiceTrains": ["shika-nai"],
-          "key": "one-09-l04"
+          "tokens": ["海", "の", "ひろさ", "に", "びっくりしました"],
+          "distractors": ["急に"],
+          "key": "one-09-l06"
         },
         {
           "kind": "drill",
@@ -385,37 +367,15 @@
             "id": "Hujan mulai turun sejak malam.",
             "en": "It started raining at night."
           },
-          "before": "よる",
-          "after": "あめがふりはじめました",
+          "before": "夜",
+          "after": "雨がふりはじめました",
           "choices": ["から", "は", "も"],
           "answer": 0,
-          "key": "one-12-l09"
+          "key": "one-10-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kyuuni"],
-          "jp": "きゅうに",
-          "choices": [
-            {
-              "id": "tiba-tiba",
-              "en": "suddenly"
-            },
-            {
-              "id": "ombak",
-              "en": "wave"
-            },
-            {
-              "id": "kereta kabel",
-              "en": "cable car"
-            }
-          ],
-          "answer": 0,
-          "key": "one-07-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["furidashimashita"],
           "jp": "ふりだしました",
           "choices": [
@@ -433,7 +393,29 @@
             }
           ],
           "answer": 0,
-          "key": "one-14-l02"
+          "key": "one-11-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kyuuni"],
+          "jp": "急に",
+          "choices": [
+            {
+              "id": "tiba-tiba",
+              "en": "suddenly"
+            },
+            {
+              "id": "ombak",
+              "en": "wave"
+            },
+            {
+              "id": "kereta kabel",
+              "en": "cable car"
+            }
+          ],
+          "answer": 0,
+          "key": "one-07-l02"
         },
         {
           "kind": "drill",
@@ -444,9 +426,24 @@
             "id": "Saya kaget dengan indahnya pemandangan malam.",
             "en": "I was surprised by how beautiful the night view is."
           },
-          "tokens": ["やけい", "の", "うつくしさ", "に", "びっくりしました"],
-          "distractors": ["まちがい"],
-          "key": "one-16-l06"
+          "tokens": ["夜景", "の", "うつくしさ", "に", "びっくりしました"],
+          "distractors": ["はずがありません"],
+          "key": "one-14-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["zutto", "snow", "furitsuzukete-imasu"],
+          "trains": "hajimeru",
+          "meaning": {
+            "id": "Salju terus turun tanpa henti.",
+            "en": "The snow keeps on falling."
+          },
+          "before": "ずっと雪",
+          "after": "ふりつづけています",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "one-15-l09"
         },
         {
           "kind": "drill",
@@ -457,8 +454,8 @@
             "id": "Tiba-tiba hujan turun.",
             "en": "Suddenly it started to rain."
           },
-          "tokens": ["きゅうに", "あめ", "が", "ふりだしました"],
-          "distractors": ["なきだしました"],
+          "tokens": ["急に", "雨", "が", "ふりだしました"],
+          "distractors": ["遅れる"],
           "key": "one-45-l06"
         },
         {
@@ -470,8 +467,8 @@
             "id": "Tiba-tiba hujan deras sore turun.",
             "en": "Suddenly an evening shower started."
           },
-          "tokens": ["きゅうに", "ゆうだち", "が", "ふりだしました"],
-          "distractors": ["まちがい"],
+          "tokens": ["急に", "ゆうだち", "が", "ふりだしました"],
+          "distractors": ["ふきだしました"],
           "key": "one-51-l06"
         },
         {
@@ -489,15 +486,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["here", "boat", "miemasu"],
-          "trains": "mieru",
+          "words": ["scenery", "watch-v", "dake-de", "fun-a"],
+          "trains": "dake-de",
           "meaning": {
-            "id": "Dari sini terlihat kapal.",
-            "en": "You can see a ship from here."
+            "id": "Hanya melihat pemandangan saja sudah menyenangkan.",
+            "en": "Just looking at the view is fun."
           },
-          "before": "ここ",
-          "after": "ふねがみえます",
-          "choices": ["から", "は", "も"],
+          "before": "景色",
+          "after": "見るだけで楽しいです",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-66-l09"
         },
@@ -522,8 +519,8 @@
             "id": "Tiba-tiba bayinya menangis.",
             "en": "The baby burst into tears."
           },
-          "tokens": ["きゅうに", "あかちゃん", "が", "なきだしました"],
-          "distractors": ["だんだん"],
+          "tokens": ["急に", "赤ちゃん", "が", "なきだしました"],
+          "distractors": ["ふきだしました"],
           "key": "one-71-l06"
         },
         {
@@ -535,100 +532,9 @@
             "id": "Tiba-tiba angin bertiup.",
             "en": "Suddenly the wind started to blow."
           },
-          "tokens": ["きゅうに", "かぜ", "が", "ふきだしました"],
+          "tokens": ["急に", "風", "が", "ふきだしました"],
           "distractors": ["なきだしました"],
           "key": "one-73-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["breakfast", "tabenaide", "come-mashita"],
-          "trains": "naide",
-          "choiceTrains": ["naide", "koto-ga-aru"],
-          "jp": "あさごはんをたべないできました",
-          "choices": [
-            {
-              "id": "Saya datang tanpa sarapan.",
-              "en": "I came without eating breakfast."
-            },
-            {
-              "id": "Tolong jangan khawatir.",
-              "en": "Please do not worry."
-            },
-            {
-              "id": "Kadang saya tidak sarapan.",
-              "en": "Sometimes I skip breakfast."
-            }
-          ],
-          "answer": 0,
-          "key": "one-80-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kyuuni", "rain", "furidashimashita"],
-          "trains": "dasu",
-          "jp": "きゅうにあめがふりだしました",
-          "meaning": {
-            "id": "Tiba-tiba hujan turun.",
-            "en": "Suddenly it started to rain."
-          },
-          "decoys": [
-            {
-              "id": "tiba-tiba menangis",
-              "en": "burst into tears"
-            }
-          ],
-          "key": "one-72-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["scenery", "watch-v", "dake-de", "fun-a"],
-          "trains": "dake-de",
-          "meaning": {
-            "id": "Hanya melihat pemandangan saja sudah menyenangkan.",
-            "en": "Just looking at the view is fun."
-          },
-          "before": "けしき",
-          "after": "みるだけでたのしいです",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "one-82-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["furihajimemashita"],
-          "jp": "ふりはじめました",
-          "choices": [
-            {
-              "id": "mulai turun (hujan)",
-              "en": "started to fall"
-            },
-            {
-              "id": "mulai cerah",
-              "en": "has cleared up"
-            },
-            {
-              "id": "tiba-tiba bertiup",
-              "en": "suddenly started to blow"
-            }
-          ],
-          "answer": 0,
-          "key": "one-83-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["furidashimashita"],
-          "meaning": {
-            "id": "tiba-tiba turun",
-            "en": "suddenly started to fall"
-          },
-          "choices": ["ふりだしました", "はれてきました", "たべおわりました"],
-          "answer": 0,
-          "key": "one-90-l04"
         },
         {
           "kind": "drill",
@@ -639,43 +545,39 @@
             "id": "Hanya melihat pemandangan malam saja jadi semangat.",
             "en": "Just seeing the night view cheers me up."
           },
-          "before": "やけい",
-          "after": "みるだけでげんきになります",
+          "before": "夜景",
+          "after": "見るだけで元気になります",
           "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "one-88-l09"
+          "key": "one-81-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kyuuni", "rain", "furidashimashita"],
+          "trains": "dasu",
+          "jp": "急に雨がふりだしました",
+          "meaning": {
+            "id": "Tiba-tiba hujan turun.",
+            "en": "Suddenly it started to rain."
+          },
+          "decoys": [
+            {
+              "id": "mulai sekarang",
+              "en": "from now on"
+            }
+          ],
+          "key": "one-72-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["furitsuzukete-imasu"],
-          "jp": "ふりつづけています",
+          "words": ["nakidashimashita"],
+          "jp": "なきだしました",
           "choices": [
             {
-              "id": "terus turun",
-              "en": "keeps falling"
-            },
-            {
-              "id": "tiba-tiba turun",
-              "en": "suddenly started to fall"
-            },
-            {
-              "id": "mulai turun (hujan)",
-              "en": "started to fall"
-            }
-          ],
-          "answer": 0,
-          "key": "one-89-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["furihajimemashita"],
-          "jp": "ふりはじめました",
-          "choices": [
-            {
-              "id": "mulai turun (hujan)",
-              "en": "started to fall"
+              "id": "tiba-tiba menangis",
+              "en": "burst into tears"
             },
             {
               "id": "mulai cerah",
@@ -687,7 +589,90 @@
             }
           ],
           "answer": 0,
-          "key": "one-85-l02"
+          "key": "one-82-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["furitsuzukete-imasu"],
+          "meaning": {
+            "id": "terus turun",
+            "en": "keeps falling"
+          },
+          "choices": ["ふりつづけています", "ふりだしました", "ふりはじめました"],
+          "answer": 0,
+          "key": "one-83-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["furidashimashita"],
+          "jp": "ふりだしました",
+          "choices": [
+            {
+              "id": "tiba-tiba turun",
+              "en": "suddenly started to fall"
+            },
+            {
+              "id": "mulai cerah",
+              "en": "has cleared up"
+            },
+            {
+              "id": "selesai makan",
+              "en": "finished eating"
+            }
+          ],
+          "answer": 0,
+          "key": "one-84-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["night", "seki", "come-out-v"],
+          "trains": "koto-ga-aru",
+          "meaning": {
+            "id": "Kadang saya batuk di malam hari.",
+            "en": "Sometimes I cough at night."
+          },
+          "before": "夜",
+          "after": "せきが出ることがあります",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "one-87-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["fukidashimashita"],
+          "jp": "ふきだしました",
+          "choices": [
+            {
+              "id": "tiba-tiba bertiup",
+              "en": "suddenly started to blow"
+            },
+            {
+              "id": "mulai cerah",
+              "en": "has cleared up"
+            },
+            {
+              "id": "tiba-tiba turun",
+              "en": "suddenly started to fall"
+            }
+          ],
+          "answer": 0,
+          "key": "one-88-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tabeowarimashita"],
+          "meaning": {
+            "id": "selesai makan",
+            "en": "finished eating"
+          },
+          "choices": ["たべおわりました", "はれてきました", "ふりはじめました"],
+          "answer": 0,
+          "key": "one-89-l04"
         }
       ],
       "sessions": [
@@ -698,18 +683,18 @@
             }
           ],
           "exercises": [
-            "one-01-l03",
-            "one-03-l05",
-            "one-05-l06",
-            "one-06-l09",
-            "one-02-l04",
-            "one-08-l02",
-            "one-11-l06",
-            "one-09-l04",
-            "one-12-l09",
-            "one-07-l03",
-            "one-14-l02",
-            "one-16-l06"
+            "one-01-l04",
+            "one-02-l05",
+            "one-03-l02",
+            "one-04-l06",
+            "one-05-l09",
+            "one-06-l03",
+            "one-09-l06",
+            "one-10-l09",
+            "one-11-l03",
+            "one-07-l02",
+            "one-14-l06",
+            "one-15-l09"
           ]
         },
         {
@@ -728,7 +713,7 @@
                 {
                   "pattern": "dasu",
                   "words": ["kyuuni", "rain", "furidashimashita"],
-                  "jp": "きゅうにあめがふりだしました",
+                  "jp": "急に雨がふりだしました",
                   "meaning": {
                     "id": "Tiba-tiba hujan turun.",
                     "en": "Suddenly it started to rain."
@@ -737,7 +722,7 @@
                 {
                   "pattern": "dasu",
                   "words": ["kyuuni", "baby", "nakidashimashita"],
-                  "jp": "きゅうにあかちゃんがなきだしました",
+                  "jp": "急に赤ちゃんがなきだしました",
                   "meaning": {
                     "id": "Tiba-tiba bayinya menangis.",
                     "en": "The baby burst into tears."
@@ -768,14 +753,14 @@
             "one-71-l06",
             "s2-match-storm",
             "one-73-l06",
-            "one-80-l02",
+            "one-81-l09",
             "one-72-l06j",
-            "one-82-l09",
-            "one-83-l03",
-            "one-90-l04",
-            "one-88-l09",
-            "one-89-l03",
-            "one-85-l02"
+            "one-82-l03",
+            "one-83-l04",
+            "one-84-l02",
+            "one-87-l09",
+            "one-88-l03",
+            "one-89-l04"
           ]
         }
       ]
@@ -804,7 +789,7 @@
             {
               "pattern": "te-kuru",
               "words": ["dandan", "cold-ku", "natte-kimashita"],
-              "jp": "だんだんさむくなってきました",
+              "jp": "だんだん寒くなってきました",
               "meaning": {
                 "id": "Cuacanya makin lama makin dingin.",
                 "en": "It has been getting colder."
@@ -813,7 +798,7 @@
             {
               "pattern": "te-kuru",
               "words": ["kyuuni", "sky", "kuraku", "natte-kimashita"],
-              "jp": "きゅうにそらがくらくなってきました",
+              "jp": "急に空がくらくなってきました",
               "meaning": {
                 "id": "Tiba-tiba langit jadi gelap.",
                 "en": "Suddenly the sky got dark."
@@ -832,7 +817,7 @@
             "en": "Say: suddenly the sky got dark."
           },
           "accept": ["^(?:きゅうに|急に)(?:そら|空)が(?:くらく)(?:なってきました)$"],
-          "example": "きゅうにそらがくらくなってきました",
+          "example": "急に空がくらくなってきました",
           "words": ["kyuuni", "sky", "kuraku", "natte-kimashita"]
         },
         {
@@ -844,7 +829,7 @@
             "en": "Say: it has been getting colder."
           },
           "accept": ["^(?:だんだん)(?:さむく|寒く)(?:なってきました)$"],
-          "example": "だんだんさむくなってきました",
+          "example": "だんだん寒くなってきました",
           "words": ["dandan", "cold-ku", "natte-kimashita"]
         },
         {
@@ -861,7 +846,7 @@
             "en": "Say: the sky has been clearing up."
           },
           "accept": ["^(?:だんだん)(?:そら|空)が(?:はれてきました)$"],
-          "example": "だんだんそらがはれてきました",
+          "example": "だんだん空がはれてきました",
           "words": ["dandan", "sky", "harete-kimashita"]
         },
         {
@@ -878,7 +863,7 @@
             "id": "Langitnya makin lama makin cerah.",
             "en": "The sky has been clearing up."
           },
-          "before": "だんだんそら",
+          "before": "だんだん空",
           "after": "はれてきました",
           "choices": ["が", "も", "の"],
           "answer": 0,
@@ -893,47 +878,32 @@
             "id": "Hujan mulai turun sejak malam.",
             "en": "It started raining at night."
           },
-          "tokens": ["よる", "から", "あめ", "が", "ふりはじめました"],
-          "distractors": ["ふきだしました"],
-          "alternatives": [["あめ", "が", "よる", "から", "ふりはじめました"]],
-          "key": "two-133-l06"
+          "tokens": ["夜", "から", "雨", "が", "ふりはじめました"],
+          "distractors": ["くらく"],
+          "alternatives": [["雨", "が", "夜", "から", "ふりはじめました"]],
+          "key": "two-132-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["furidashimashita"],
-          "jp": "ふりだしました",
+          "words": ["yuudachi"],
+          "jp": "ゆうだち",
           "choices": [
             {
-              "id": "tiba-tiba turun",
-              "en": "suddenly started to fall"
+              "id": "hujan deras sore hari",
+              "en": "evening shower"
             },
             {
-              "id": "sudah mulai menjadi",
-              "en": "has become"
+              "id": "mulai sekarang",
+              "en": "from now on"
             },
             {
-              "id": "tiba-tiba menangis",
-              "en": "burst into tears"
+              "id": "pemandangan malam",
+              "en": "night view"
             }
           ],
           "answer": 0,
           "key": "two-125-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["okurijou", "juusho", "chigau-v", "hazuganai"],
-          "trains": "hazu-ga-nai",
-          "meaning": {
-            "id": "Tidak mungkin alamat di label pengirimannya salah.",
-            "en": "There is no way the address on the label is wrong."
-          },
-          "before": "おくりじょう",
-          "after": "じゅうしょがちがうはずがありません",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "two-129-l09"
         },
         {
           "kind": "drill",
@@ -944,9 +914,31 @@
             "id": "Salju terus turun tanpa henti.",
             "en": "The snow keeps on falling."
           },
-          "tokens": ["ずっと", "ゆき", "が", "ふりつづけています"],
-          "distractors": ["きゅうに"],
-          "key": "two-137-l06"
+          "tokens": ["ずっと", "雪", "が", "ふりつづけています"],
+          "distractors": ["くらく"],
+          "key": "two-136-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["korekara"],
+          "jp": "これから",
+          "choices": [
+            {
+              "id": "mulai sekarang",
+              "en": "from now on"
+            },
+            {
+              "id": "hujan deras sore hari",
+              "en": "evening shower"
+            },
+            {
+              "id": "pemandangan malam",
+              "en": "night view"
+            }
+          ],
+          "answer": 0,
+          "key": "two-133-l03"
         },
         {
           "kind": "drill",
@@ -979,8 +971,8 @@
             "id": "Cuacanya makin lama makin dingin.",
             "en": "It has been getting colder."
           },
-          "tokens": ["だんだん", "さむく", "なってきました"],
-          "distractors": ["くらく"],
+          "tokens": ["だんだん", "寒く", "なってきました"],
+          "distractors": ["なっていきます"],
           "key": "two-146-l06"
         },
         {
@@ -992,8 +984,8 @@
             "id": "Tiba-tiba langit jadi gelap.",
             "en": "Suddenly the sky got dark."
           },
-          "tokens": ["きゅうに", "そら", "が", "くらく", "なってきました"],
-          "distractors": ["なっていきます"],
+          "tokens": ["急に", "空", "が", "くらく", "なってきました"],
+          "distractors": ["ゆうだち"],
           "key": "two-148-l06"
         },
         {
@@ -1017,24 +1009,9 @@
             "id": "Langitnya makin lama makin cerah.",
             "en": "The sky has been clearing up."
           },
-          "tokens": ["だんだん", "そら", "が", "はれてきました"],
-          "distractors": ["なってきました"],
+          "tokens": ["だんだん", "空", "が", "はれてきました"],
+          "distractors": ["なっていきます"],
           "key": "two-150-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["breakfast", "tabenaide", "come-mashita"],
-          "trains": "naide",
-          "choiceTrains": ["naide", "koto-ga-aru"],
-          "jp": "あさごはんをたべないできました",
-          "choices": [
-            "あさごはんをたべないできました",
-            "パスポートをわすれないでください",
-            "あさごはんをたべないことがあります"
-          ],
-          "answer": 0,
-          "key": "two-176-l02j"
         },
         {
           "kind": "drill",
@@ -1056,7 +1033,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-183-l03"
+          "key": "two-182-l03"
         },
         {
           "kind": "drill",
@@ -1079,8 +1056,8 @@
             "id": "Hujan terus turun tanpa henti.",
             "en": "The rain keeps on falling."
           },
-          "tokens": ["ずっと", "あめ", "が", "ふりつづけています"],
-          "distractors": ["きゅうに"],
+          "tokens": ["ずっと", "雨", "が", "ふりつづけています"],
+          "distractors": ["ふりだしました"],
           "key": "two-152-l06"
         },
         {
@@ -1100,18 +1077,30 @@
           "type": "L06",
           "words": ["kyuuni", "baby", "nakidashimashita"],
           "trains": "dasu",
-          "jp": "きゅうにあかちゃんがなきだしました",
+          "jp": "急に赤ちゃんがなきだしました",
           "meaning": {
             "id": "Tiba-tiba bayinya menangis.",
             "en": "The baby burst into tears."
           },
           "decoys": [
             {
-              "id": "jadi panas",
-              "en": "hot (as a change)"
+              "id": "jadi gelap",
+              "en": "dark (as a change)"
             }
           ],
           "key": "two-153-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kuraku"],
+          "meaning": {
+            "id": "jadi gelap",
+            "en": "dark (as a change)"
+          },
+          "choices": ["くらく", "あつく", "すずしく"],
+          "answer": 0,
+          "key": "two-157-l04"
         },
         {
           "kind": "drill",
@@ -1122,9 +1111,9 @@
             "id": "Salju mulai turun sejak malam.",
             "en": "It started snowing at night."
           },
-          "tokens": ["よる", "から", "ゆき", "が", "ふりはじめました"],
+          "tokens": ["夜", "から", "雪", "が", "ふりはじめました"],
           "distractors": ["あつく"],
-          "alternatives": [["ゆき", "が", "よる", "から", "ふりはじめました"]],
+          "alternatives": [["雪", "が", "夜", "から", "ふりはじめました"]],
           "key": "two-184-l06"
         },
         {
@@ -1137,15 +1126,15 @@
           "type": "L06",
           "words": ["dandan", "cold-ku", "natte-kimashita"],
           "trains": "te-kuru",
-          "jp": "だんだんさむくなってきました",
+          "jp": "だんだん寒くなってきました",
           "meaning": {
             "id": "Cuacanya makin lama makin dingin.",
             "en": "It has been getting colder."
           },
           "decoys": [
             {
-              "id": "jadi gelap",
-              "en": "dark (as a change)"
+              "id": "akan makin menjadi",
+              "en": "will keep becoming"
             }
           ],
           "key": "two-185-l06j"
@@ -1153,20 +1142,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tabeowarimashita"],
-          "jp": "たべおわりました",
+          "words": ["furihajimemashita"],
+          "jp": "ふりはじめました",
           "choices": [
             {
-              "id": "selesai makan",
-              "en": "finished eating"
+              "id": "mulai turun (hujan)",
+              "en": "started to fall"
             },
             {
               "id": "sudah mulai menjadi",
               "en": "has become"
             },
             {
-              "id": "tiba-tiba turun",
-              "en": "suddenly started to fall"
+              "id": "mulai cerah",
+              "en": "has cleared up"
             }
           ],
           "answer": 0,
@@ -1182,18 +1171,18 @@
             "en": "I was surprised by how cold the summit is."
           },
           "tokens": ["ちょうじょう", "の", "さむさ", "に", "びっくりしました"],
-          "distractors": ["きゅうに"],
+          "distractors": ["急に"],
           "key": "two-186-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kuraku"],
+          "words": ["kyuuni"],
           "meaning": {
-            "id": "jadi gelap",
-            "en": "dark (as a change)"
+            "id": "tiba-tiba",
+            "en": "suddenly"
           },
-          "choices": ["くらく", "あつく", "すずしく"],
+          "choices": ["急に", "だんだん", "小雨"],
           "answer": 0,
           "key": "two-195-l04"
         },
@@ -1202,15 +1191,15 @@
           "type": "L06",
           "words": ["kyuuni", "sky", "kuraku", "natte-kimashita"],
           "trains": "te-kuru",
-          "jp": "きゅうにそらがくらくなってきました",
+          "jp": "急に空がくらくなってきました",
           "meaning": {
             "id": "Tiba-tiba langit jadi gelap.",
             "en": "Suddenly the sky got dark."
           },
           "decoys": [
             {
-              "id": "akan makin menjadi",
-              "en": "will keep becoming"
+              "id": "hujan deras sore hari",
+              "en": "evening shower"
             }
           ],
           "key": "two-187-l06j"
@@ -1218,20 +1207,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["furitsuzukete-imasu"],
-          "jp": "ふりつづけています",
+          "words": ["furihajimemashita"],
+          "jp": "ふりはじめました",
           "choices": [
-            {
-              "id": "terus turun",
-              "en": "keeps falling"
-            },
-            {
-              "id": "tiba-tiba turun",
-              "en": "suddenly started to fall"
-            },
             {
               "id": "mulai turun (hujan)",
               "en": "started to fall"
+            },
+            {
+              "id": "sudah mulai menjadi",
+              "en": "has become"
+            },
+            {
+              "id": "mulai cerah",
+              "en": "has cleared up"
             }
           ],
           "answer": 0,
@@ -1262,18 +1251,40 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kyuuni"],
+          "words": ["kosame"],
           "meaning": {
-            "id": "tiba-tiba",
-            "en": "suddenly"
+            "id": "hujan rintik",
+            "en": "light rain"
           },
-          "choices": ["きゅうに", "だんだん", "こさめ"],
+          "choices": ["小雨", "だんだん", "なみ"],
           "answer": 0,
-          "key": "two-205-l04"
+          "key": "two-200-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["furitsuzukete-imasu"],
+          "jp": "ふりつづけています",
+          "choices": [
+            {
+              "id": "terus turun",
+              "en": "keeps falling"
+            },
+            {
+              "id": "tiba-tiba turun",
+              "en": "suddenly started to fall"
+            },
+            {
+              "id": "mulai turun (hujan)",
+              "en": "started to fall"
+            }
+          ],
+          "answer": 0,
+          "key": "two-206-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["tabeowarimashita"],
           "jp": "たべおわりました",
           "choices": [
@@ -1291,29 +1302,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-206-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kosame"],
-          "jp": "こさめ",
-          "choices": [
-            {
-              "id": "hujan rintik",
-              "en": "light rain"
-            },
-            {
-              "id": "makin lama makin",
-              "en": "gradually"
-            },
-            {
-              "id": "ombak",
-              "en": "wave"
-            }
-          ],
-          "answer": 0,
-          "key": "two-204-l03"
+          "key": "two-208-l03"
         }
       ],
       "sessions": [
@@ -1333,7 +1322,7 @@
                 {
                   "pattern": "te-kuru",
                   "words": ["dandan", "cold-ku", "natte-kimashita"],
-                  "jp": "だんだんさむくなってきました",
+                  "jp": "だんだん寒くなってきました",
                   "meaning": {
                     "id": "Cuacanya makin lama makin dingin.",
                     "en": "It has been getting colder."
@@ -1342,7 +1331,7 @@
                 {
                   "pattern": "te-kuru",
                   "words": ["kyuuni", "sky", "kuraku", "natte-kimashita"],
-                  "jp": "きゅうにそらがくらくなってきました",
+                  "jp": "急に空がくらくなってきました",
                   "meaning": {
                     "id": "Tiba-tiba langit jadi gelap.",
                     "en": "Suddenly the sky got dark."
@@ -1355,11 +1344,11 @@
             "two-117-l05",
             "two-124-l09",
             "s3-write-samuku",
-            "two-133-l06",
+            "two-132-l06",
             "two-125-l03",
             "s3-write-kuraku",
-            "two-129-l09",
-            "two-137-l06",
+            "two-136-l06",
+            "two-133-l03",
             "two-126-l02"
           ]
         },
@@ -1376,12 +1365,12 @@
             "two-148-l06",
             "two-155-l04",
             "two-150-l06",
-            "two-176-l02j",
-            "two-183-l03",
+            "two-182-l03",
             "two-159-l04",
             "two-152-l06",
             "two-161-l04",
-            "two-153-l06j"
+            "two-153-l06j",
+            "two-157-l04"
           ]
         },
         {
@@ -1396,9 +1385,9 @@
             "two-187-l06j",
             "two-196-l02",
             "two-199-l03",
-            "two-205-l04",
+            "two-200-l04",
             "two-206-l02",
-            "two-204-l03"
+            "two-208-l03"
           ]
         }
       ]
@@ -1454,7 +1443,7 @@
             "en": "Say: suddenly an evening shower started."
           },
           "accept": ["^(?:きゅうに|急に)(?:ゆうだち|夕立)が(?:ふりだしました)$"],
-          "example": "きゅうにゆうだちがふりだしました",
+          "example": "急にゆうだちがふりだしました",
           "words": ["kyuuni", "yuudachi", "furidashimashita"]
         },
         {
@@ -1478,7 +1467,7 @@
             "en": "Say: the baby burst into tears."
           },
           "accept": ["^(?:きゅうに|急に)(?:あかちゃん|赤ちゃん)が(?:なきだしました)$"],
-          "example": "きゅうにあかちゃんがなきだしました",
+          "example": "急に赤ちゃんがなきだしました",
           "words": ["kyuuni", "baby", "nakidashimashita"]
         },
         {
@@ -1495,20 +1484,20 @@
             "id": "Dari gunung terlihat laut.",
             "en": "You can see the sea from the mountain."
           },
-          "tokens": ["やま", "から", "うみ", "が", "みえます"],
-          "distractors": ["だんだん"],
-          "alternatives": [["うみ", "が", "やま", "から", "みえます"]],
+          "tokens": ["山", "から", "海", "が", "見えます"],
+          "distractors": ["急に"],
+          "alternatives": [["海", "が", "山", "から", "見えます"]],
           "key": "three-236-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["fukidashimashita"],
+          "words": ["furidashimashita"],
           "meaning": {
-            "id": "tiba-tiba bertiup",
-            "en": "suddenly started to blow"
+            "id": "tiba-tiba turun",
+            "en": "suddenly started to fall"
           },
-          "choices": ["ふきだしました", "なってきました", "なきだしました"],
+          "choices": ["ふりだしました", "なってきました", "なきだしました"],
           "answer": 0,
           "key": "three-253-l04"
         },
@@ -1543,9 +1532,9 @@
             "id": "Dari puncak terlihat kota.",
             "en": "You can see the town from the summit."
           },
-          "tokens": ["ちょうじょう", "から", "まち", "が", "みえます"],
-          "distractors": ["なきだしました"],
-          "alternatives": [["まち", "が", "ちょうじょう", "から", "みえます"]],
+          "tokens": ["ちょうじょう", "から", "町", "が", "見えます"],
+          "distractors": ["ふりだしました"],
+          "alternatives": [["町", "が", "ちょうじょう", "から", "見えます"]],
           "key": "three-239-l06"
         },
         {
@@ -1557,20 +1546,20 @@
             "id": "Dari sini terlihat kapal.",
             "en": "You can see a ship from here."
           },
-          "tokens": ["ここ", "から", "ふね", "が", "みえます"],
-          "distractors": ["なきだしました"],
-          "alternatives": [["ふね", "が", "ここ", "から", "みえます"]],
+          "tokens": ["ここ", "から", "船", "が", "見えます"],
+          "distractors": ["ふりだしました"],
+          "alternatives": [["船", "が", "ここ", "から", "見えます"]],
           "key": "three-256-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yuudachi"],
+          "words": ["fukidashimashita"],
           "meaning": {
-            "id": "hujan deras sore hari",
-            "en": "evening shower"
+            "id": "tiba-tiba bertiup",
+            "en": "suddenly started to blow"
           },
-          "choices": ["ゆうだち", "これから", "やけい"],
+          "choices": ["ふきだしました", "なってきました", "なきだしました"],
           "answer": 0,
           "key": "three-265-l04"
         },
@@ -1579,7 +1568,7 @@
           "type": "L06",
           "words": ["kyuuni", "wind", "fukidashimashita"],
           "trains": "dasu",
-          "jp": "きゅうにかぜがふきだしました",
+          "jp": "急に風がふきだしました",
           "meaning": {
             "id": "Tiba-tiba angin bertiup.",
             "en": "Suddenly the wind started to blow."
@@ -1595,20 +1584,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nakidashimashita"],
-          "jp": "なきだしました",
+          "words": ["dandan"],
+          "jp": "だんだん",
           "choices": [
             {
-              "id": "tiba-tiba menangis",
-              "en": "burst into tears"
+              "id": "makin lama makin",
+              "en": "gradually"
             },
             {
-              "id": "sudah mulai menjadi",
-              "en": "has become"
+              "id": "tiba-tiba",
+              "en": "suddenly"
             },
             {
-              "id": "mulai cerah",
-              "en": "has cleared up"
+              "id": "badai",
+              "en": "storm"
             }
           ],
           "answer": 0,
@@ -1623,8 +1612,8 @@
             "id": "Hanya melihat pemandangan saja sudah menyenangkan.",
             "en": "Just looking at the view is fun."
           },
-          "tokens": ["けしき", "を", "みる", "だけで", "たのしい", "です"],
-          "distractors": ["ふりだしました"],
+          "tokens": ["景色", "を", "見る", "だけで", "楽しい", "です"],
+          "distractors": ["ふきだしました"],
           "key": "three-258-l06"
         },
         {
@@ -1652,32 +1641,32 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["dandan"],
+          "words": ["korekara"],
           "meaning": {
-            "id": "makin lama makin",
-            "en": "gradually"
+            "id": "mulai sekarang",
+            "en": "from now on"
           },
-          "choices": ["だんだん", "きゅうに", "あらし"],
+          "choices": ["これから", "ゆうだち", "夜景"],
           "answer": 0,
-          "key": "three-267-l04"
+          "key": "three-271-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["fukidashimashita"],
-          "jp": "ふきだしました",
+          "words": ["harete-kimashita"],
+          "jp": "はれてきました",
           "choices": [
             {
-              "id": "tiba-tiba bertiup",
-              "en": "suddenly started to blow"
+              "id": "mulai cerah",
+              "en": "has cleared up"
             },
             {
               "id": "sudah mulai menjadi",
               "en": "has become"
             },
             {
-              "id": "tiba-tiba menangis",
-              "en": "burst into tears"
+              "id": "mulai turun (hujan)",
+              "en": "started to fall"
             }
           ],
           "answer": 0,
@@ -1687,37 +1676,37 @@
           "kind": "drill",
           "type": "L02",
           "words": ["kyuuni"],
-          "jp": "きゅうに",
-          "choices": ["きゅうに", "だんだん", "こさめ"],
+          "jp": "急に",
+          "choices": ["急に", "だんだん", "小雨"],
           "answer": 0,
           "key": "three-290-l02j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["korekara"],
+          "words": ["yuudachi"],
           "meaning": {
-            "id": "mulai sekarang",
-            "en": "from now on"
+            "id": "hujan deras sore hari",
+            "en": "evening shower"
           },
-          "choices": ["これから", "ゆうだち", "やけい"],
+          "choices": ["ゆうだち", "これから", "夜景"],
           "answer": 0,
-          "key": "three-269-l04"
+          "key": "three-267-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["kyuuni", "yuudachi", "furidashimashita"],
           "trains": "dasu",
-          "jp": "きゅうにゆうだちがふりだしました",
+          "jp": "急にゆうだちがふりだしました",
           "meaning": {
             "id": "Tiba-tiba hujan deras sore turun.",
             "en": "Suddenly an evening shower started."
           },
           "decoys": [
             {
-              "id": "mulai cerah",
-              "en": "has cleared up"
+              "id": "tiba-tiba bertiup",
+              "en": "suddenly started to blow"
             }
           ],
           "key": "three-259-l06j"
@@ -1731,27 +1720,27 @@
             "id": "Baru mendaki saja sudah lelah.",
             "en": "Just climbing made me tired."
           },
-          "tokens": ["のぼる", "だけで", "つかれました"],
-          "distractors": ["ゆうだち"],
+          "tokens": ["登る", "だけで", "つかれました"],
+          "distractors": ["だんだん"],
           "key": "three-297-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yuudachi"],
-          "jp": "ゆうだち",
+          "words": ["natte-ikimasu"],
+          "jp": "なっていきます",
           "choices": [
             {
-              "id": "hujan deras sore hari",
-              "en": "evening shower"
+              "id": "akan makin menjadi",
+              "en": "will keep becoming"
             },
             {
-              "id": "mulai sekarang",
-              "en": "from now on"
+              "id": "sudah mulai menjadi",
+              "en": "has become"
             },
             {
-              "id": "pemandangan malam",
-              "en": "night view"
+              "id": "membuat jadi",
+              "en": "to make (something) become"
             }
           ],
           "answer": 0,
@@ -1762,15 +1751,15 @@
           "type": "L06",
           "words": ["dandan", "sky", "harete-kimashita"],
           "trains": "te-kuru",
-          "jp": "だんだんそらがはれてきました",
+          "jp": "だんだん空がはれてきました",
           "meaning": {
             "id": "Langitnya makin lama makin cerah.",
             "en": "The sky has been clearing up."
           },
           "decoys": [
             {
-              "id": "tiba-tiba",
-              "en": "suddenly"
+              "id": "tiba-tiba menangis",
+              "en": "burst into tears"
             }
           ],
           "key": "three-298-l06j"
@@ -1778,12 +1767,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["furitsuzukete-imasu"],
+          "words": ["arashi"],
           "meaning": {
-            "id": "terus turun",
-            "en": "keeps falling"
+            "id": "badai",
+            "en": "storm"
           },
-          "choices": ["ふりつづけています", "ふりだしました", "ふりはじめました"],
+          "choices": ["あらし", "だんだん", "小雨"],
           "answer": 0,
           "key": "three-307-l04"
         },
@@ -1796,7 +1785,7 @@
             "id": "Hanya melihat pemandangan malam saja jadi semangat.",
             "en": "Just seeing the night view cheers me up."
           },
-          "tokens": ["やけい", "を", "みる", "だけで", "げんき", "に", "なります"],
+          "tokens": ["夜景", "を", "見る", "だけで", "元気", "に", "なります"],
           "distractors": ["ふきだしました"],
           "key": "three-299-l06"
         },
@@ -1842,13 +1831,35 @@
         },
         {
           "kind": "drill",
+          "type": "L03",
+          "words": ["atsuku"],
+          "jp": "あつく",
+          "choices": [
+            {
+              "id": "jadi panas",
+              "en": "hot (as a change)"
+            },
+            {
+              "id": "jadi gelap",
+              "en": "dark (as a change)"
+            },
+            {
+              "id": "jadi sejuk",
+              "en": "cool (as a change)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-310-l03"
+        },
+        {
+          "kind": "drill",
           "type": "L04",
-          "words": ["tabeowarimashita"],
+          "words": ["ooame"],
           "meaning": {
-            "id": "selesai makan",
-            "en": "finished eating"
+            "id": "hujan lebat",
+            "en": "heavy rain"
           },
-          "choices": ["たべおわりました", "なってきました", "ふりだしました"],
+          "choices": ["大雨", "だんだん", "急に"],
           "answer": 0,
           "key": "three-311-l04"
         },
@@ -1877,50 +1888,16 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["dandan"],
-          "jp": "だんだん",
+          "words": ["furitsuzukete-imasu"],
+          "jp": "ふりつづけています",
           "choices": [
             {
-              "id": "makin lama makin",
-              "en": "gradually"
+              "id": "terus turun",
+              "en": "keeps falling"
             },
             {
-              "id": "tiba-tiba",
-              "en": "suddenly"
-            },
-            {
-              "id": "badai",
-              "en": "storm"
-            }
-          ],
-          "answer": 0,
-          "key": "three-310-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kosame"],
-          "meaning": {
-            "id": "hujan rintik",
-            "en": "light rain"
-          },
-          "choices": ["こさめ", "だんだん", "なみ"],
-          "answer": 0,
-          "key": "three-315-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["harete-kimashita"],
-          "jp": "はれてきました",
-          "choices": [
-            {
-              "id": "mulai cerah",
-              "en": "has cleared up"
-            },
-            {
-              "id": "sudah mulai menjadi",
-              "en": "has become"
+              "id": "tiba-tiba turun",
+              "en": "suddenly started to fall"
             },
             {
               "id": "mulai turun (hujan)",
@@ -1928,7 +1905,19 @@
             }
           ],
           "answer": 0,
-          "key": "three-316-l02"
+          "key": "three-314-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tsuyu"],
+          "meaning": {
+            "id": "musim hujan",
+            "en": "rainy season"
+          },
+          "choices": ["つゆ", "だんだん", "急に"],
+          "answer": 0,
+          "key": "three-315-l04"
         }
       ],
       "sessions": [
@@ -1970,10 +1959,10 @@
             "three-287-l03",
             "three-258-l06",
             "three-289-l02",
-            "three-267-l04",
+            "three-271-l04",
             "three-292-l03",
             "three-290-l02j",
-            "three-269-l04",
+            "three-267-l04",
             "three-259-l06j"
           ]
         },
@@ -1987,11 +1976,11 @@
             "three-299-l06",
             "three-308-l02",
             "three-300-l06j",
+            "three-310-l03",
             "three-311-l04",
             "three-312-l02",
-            "three-310-l03",
-            "three-315-l04",
-            "three-316-l02"
+            "three-314-l03",
+            "three-315-l04"
           ]
         }
       ]
@@ -2011,7 +2000,7 @@
             {
               "pattern": "dasu",
               "words": ["kyuuni", "rain", "furidashimashita"],
-              "jp": "きゅうにあめがふりだしました",
+              "jp": "急に雨がふりだしました",
               "meaning": {
                 "id": "Tiba-tiba hujan turun.",
                 "en": "Suddenly it started to rain."
@@ -2020,7 +2009,7 @@
             {
               "pattern": "te-kuru",
               "words": ["dandan", "cold-ku", "natte-kimashita"],
-              "jp": "だんだんさむくなってきました",
+              "jp": "だんだん寒くなってきました",
               "meaning": {
                 "id": "Cuacanya makin lama makin dingin.",
                 "en": "It has been getting colder."
@@ -2032,7 +2021,7 @@
               {
                 "pattern": "dasu",
                 "words": ["kyuuni", "rain", "furidashimashita"],
-                "jp": "きゅうにあめがふりだしました",
+                "jp": "急に雨がふりだしました",
                 "meaning": {
                   "id": "Tiba-tiba hujan turun.",
                   "en": "Suddenly it started to rain."
@@ -2041,7 +2030,7 @@
               {
                 "pattern": "te-kuru",
                 "words": ["dandan", "cold-ku", "natte-kimashita"],
-                "jp": "だんだんさむくなってきました",
+                "jp": "だんだん寒くなってきました",
                 "meaning": {
                   "id": "Cuacanya makin lama makin dingin.",
                   "en": "It has been getting colder."
@@ -2052,7 +2041,7 @@
               {
                 "pattern": "dasu",
                 "words": ["kyuuni", "wind", "fukidashimashita"],
-                "jp": "きゅうにかぜがふきだしました",
+                "jp": "急に風がふきだしました",
                 "meaning": {
                   "id": "Tiba-tiba angin bertiup.",
                   "en": "Suddenly the wind started to blow."
@@ -2061,7 +2050,7 @@
               {
                 "pattern": "te-kuru",
                 "words": ["dandan", "cold-ku", "natte-kimashita"],
-                "jp": "だんだんさむくなってきました",
+                "jp": "だんだん寒くなってきました",
                 "meaning": {
                   "id": "Cuacanya makin lama makin dingin.",
                   "en": "It has been getting colder."
@@ -2072,7 +2061,7 @@
               {
                 "pattern": "dasu",
                 "words": ["kyuuni", "rain", "furidashimashita"],
-                "jp": "きゅうにあめがふりだしました",
+                "jp": "急に雨がふりだしました",
                 "meaning": {
                   "id": "Tiba-tiba hujan turun.",
                   "en": "Suddenly it started to rain."
@@ -2081,7 +2070,7 @@
               {
                 "pattern": "te-kuru",
                 "words": ["kyuuni", "sky", "kuraku", "natte-kimashita"],
-                "jp": "きゅうにそらがくらくなってきました",
+                "jp": "急に空がくらくなってきました",
                 "meaning": {
                   "id": "Tiba-tiba langit jadi gelap.",
                   "en": "Suddenly the sky got dark."
@@ -2099,7 +2088,7 @@
             "en": "Say: suddenly the wind started to blow."
           },
           "accept": ["^(?:きゅうに|急に)(?:かぜ|風)が(?:ふきだしました)$"],
-          "example": "きゅうにかぜがふきだしました",
+          "example": "急に風がふきだしました",
           "words": ["kyuuni", "wind", "fukidashimashita"]
         },
         {
@@ -2111,7 +2100,7 @@
             "en": "Say: suddenly the sky got dark."
           },
           "accept": ["^(?:きゅうに|急に)(?:そら|空)が(?:くらく)(?:なってきました)$"],
-          "example": "きゅうにそらがくらくなってきました",
+          "example": "急に空がくらくなってきました",
           "words": ["kyuuni", "sky", "kuraku", "natte-kimashita"]
         },
         {
@@ -2121,7 +2110,7 @@
             {
               "pattern": "te-kuru",
               "words": ["kyuuni", "sky", "kuraku", "natte-kimashita"],
-              "jp": "きゅうにそらがくらくなってきました",
+              "jp": "急に空がくらくなってきました",
               "meaning": {
                 "id": "Tiba-tiba langit jadi gelap.",
                 "en": "Suddenly the sky got dark."
@@ -2130,7 +2119,7 @@
             {
               "pattern": "dasu",
               "words": ["kyuuni", "wind", "fukidashimashita"],
-              "jp": "きゅうにかぜがふきだしました",
+              "jp": "急に風がふきだしました",
               "meaning": {
                 "id": "Tiba-tiba angin bertiup.",
                 "en": "Suddenly the wind started to blow."
@@ -2142,7 +2131,7 @@
               {
                 "pattern": "te-kuru",
                 "words": ["kyuuni", "sky", "kuraku", "natte-kimashita"],
-                "jp": "きゅうにそらがくらくなってきました",
+                "jp": "急に空がくらくなってきました",
                 "meaning": {
                   "id": "Tiba-tiba langit jadi gelap.",
                   "en": "Suddenly the sky got dark."
@@ -2151,7 +2140,7 @@
               {
                 "pattern": "dasu",
                 "words": ["kyuuni", "wind", "fukidashimashita"],
-                "jp": "きゅうにかぜがふきだしました",
+                "jp": "急に風がふきだしました",
                 "meaning": {
                   "id": "Tiba-tiba angin bertiup.",
                   "en": "Suddenly the wind started to blow."
@@ -2162,7 +2151,7 @@
               {
                 "pattern": "te-kuru",
                 "words": ["dandan", "cold-ku", "natte-kimashita"],
-                "jp": "だんだんさむくなってきました",
+                "jp": "だんだん寒くなってきました",
                 "meaning": {
                   "id": "Cuacanya makin lama makin dingin.",
                   "en": "It has been getting colder."
@@ -2171,7 +2160,7 @@
               {
                 "pattern": "dasu",
                 "words": ["kyuuni", "wind", "fukidashimashita"],
-                "jp": "きゅうにかぜがふきだしました",
+                "jp": "急に風がふきだしました",
                 "meaning": {
                   "id": "Tiba-tiba angin bertiup.",
                   "en": "Suddenly the wind started to blow."
@@ -2182,7 +2171,7 @@
               {
                 "pattern": "te-kuru",
                 "words": ["kyuuni", "sky", "kuraku", "natte-kimashita"],
-                "jp": "きゅうにそらがくらくなってきました",
+                "jp": "急に空がくらくなってきました",
                 "meaning": {
                   "id": "Tiba-tiba langit jadi gelap.",
                   "en": "Suddenly the sky got dark."
@@ -2191,7 +2180,7 @@
               {
                 "pattern": "dasu",
                 "words": ["kyuuni", "rain", "furidashimashita"],
-                "jp": "きゅうにあめがふりだしました",
+                "jp": "急に雨がふりだしました",
                 "meaning": {
                   "id": "Tiba-tiba hujan turun.",
                   "en": "Suddenly it started to rain."
@@ -2209,7 +2198,7 @@
             "en": "Say: the baby burst into tears."
           },
           "accept": ["^(?:きゅうに|急に)(?:あかちゃん|赤ちゃん)が(?:なきだしました)$"],
-          "example": "きゅうにあかちゃんがなきだしました",
+          "example": "急に赤ちゃんがなきだしました",
           "words": ["kyuuni", "baby", "nakidashimashita"]
         },
         {
@@ -2221,7 +2210,7 @@
             "en": "Say: it has been getting colder."
           },
           "accept": ["^(?:だんだん)(?:さむく|寒く)(?:なってきました)$"],
-          "example": "だんだんさむくなってきました",
+          "example": "だんだん寒くなってきました",
           "words": ["dandan", "cold-ku", "natte-kimashita"]
         },
         {
@@ -2238,10 +2227,32 @@
             "id": "Dari gunung terlihat pelabuhan.",
             "en": "You can see the harbor from the mountain."
           },
-          "tokens": ["やま", "から", "みなと", "が", "みえます"],
-          "distractors": ["ふりだしました"],
-          "alternatives": [["みなと", "が", "やま", "から", "みえます"]],
+          "tokens": ["山", "から", "港", "が", "見えます"],
+          "distractors": ["ゆうだち"],
+          "alternatives": [["港", "が", "山", "から", "見えます"]],
           "key": "four-349-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["harete-kimashita"],
+          "jp": "はれてきました",
+          "choices": [
+            {
+              "id": "mulai cerah",
+              "en": "has cleared up"
+            },
+            {
+              "id": "sudah mulai menjadi",
+              "en": "has become"
+            },
+            {
+              "id": "mulai turun (hujan)",
+              "en": "started to fall"
+            }
+          ],
+          "answer": 0,
+          "key": "four-351-l02"
         },
         {
           "kind": "drill",
@@ -2252,31 +2263,9 @@
             "id": "Tercium bau obat.",
             "en": "It smells like medicine."
           },
-          "tokens": ["くすり", "の", "におい", "がします"],
-          "distractors": ["だんだん"],
+          "tokens": ["薬", "の", "におい", "がします"],
+          "distractors": ["ふりだしました"],
           "key": "four-352-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["natte-ikimasu"],
-          "jp": "なっていきます",
-          "choices": [
-            {
-              "id": "akan makin menjadi",
-              "en": "will keep becoming"
-            },
-            {
-              "id": "sudah mulai menjadi",
-              "en": "has become"
-            },
-            {
-              "id": "membuat jadi",
-              "en": "to make (something) become"
-            }
-          ],
-          "answer": 0,
-          "key": "four-357-l02"
         },
         {
           "kind": "drill",
@@ -2287,39 +2276,39 @@
             "id": "Saya datang tanpa sarapan.",
             "en": "I came without eating breakfast."
           },
-          "tokens": ["あさごはん", "を", "たべないで", "きました"],
-          "distractors": ["だんだん"],
+          "tokens": ["朝ご飯", "を", "たべないで", "来ました"],
+          "distractors": ["急に"],
           "key": "four-366-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["harete-kimashita"],
+          "words": ["dandan"],
           "meaning": {
-            "id": "mulai cerah",
-            "en": "has cleared up"
+            "id": "makin lama makin",
+            "en": "gradually"
           },
-          "choices": ["はれてきました", "なってきました", "ふりはじめました"],
+          "choices": ["だんだん", "急に", "あらし"],
           "answer": 0,
           "key": "four-367-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["korekara"],
-          "jp": "これから",
+          "words": ["kosame"],
+          "jp": "小雨",
           "choices": [
             {
-              "id": "mulai sekarang",
-              "en": "from now on"
+              "id": "hujan rintik",
+              "en": "light rain"
             },
             {
-              "id": "hujan deras sore hari",
-              "en": "evening shower"
+              "id": "makin lama makin",
+              "en": "gradually"
             },
             {
-              "id": "pemandangan malam",
-              "en": "night view"
+              "id": "ombak",
+              "en": "wave"
             }
           ],
           "answer": 0,
@@ -2356,19 +2345,19 @@
             "id": "Saya datang tanpa membawa kartu periksa.",
             "en": "I came without my patient card."
           },
-          "tokens": ["しんさつけん", "を", "もたないで", "きました"],
-          "distractors": ["きゅうに"],
+          "tokens": ["しんさつけん", "を", "もたないで", "来ました"],
+          "distractors": ["ゆうだち"],
           "key": "four-368-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["arashi"],
+          "words": ["harete-kimashita"],
           "meaning": {
-            "id": "badai",
-            "en": "storm"
+            "id": "mulai cerah",
+            "en": "has cleared up"
           },
-          "choices": ["あらし", "だんだん", "こさめ"],
+          "choices": ["はれてきました", "なってきました", "ふりはじめました"],
           "answer": 0,
           "key": "four-369-l04"
         },
@@ -2384,20 +2373,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["harete-kimashita"],
-          "jp": "はれてきました",
+          "words": ["arashi"],
+          "jp": "あらし",
           "choices": [
             {
-              "id": "mulai cerah",
-              "en": "has cleared up"
+              "id": "badai",
+              "en": "storm"
             },
             {
-              "id": "sudah mulai menjadi",
-              "en": "has become"
+              "id": "makin lama makin",
+              "en": "gradually"
             },
             {
-              "id": "mulai turun (hujan)",
-              "en": "started to fall"
+              "id": "hujan rintik",
+              "en": "light rain"
             }
           ],
           "answer": 0,
@@ -2412,19 +2401,19 @@
             "id": "Saya datang tanpa membawa kartu asuransi.",
             "en": "I came without my insurance card."
           },
-          "tokens": ["ほけんしょう", "を", "もたないで", "きました"],
-          "distractors": ["なきだしました"],
+          "tokens": ["ほけんしょう", "を", "もたないで", "来ました"],
+          "distractors": ["急に"],
           "key": "four-370-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ooame"],
+          "words": ["nami"],
           "meaning": {
-            "id": "hujan lebat",
-            "en": "heavy rain"
+            "id": "ombak",
+            "en": "wave"
           },
-          "choices": ["おおあめ", "だんだん", "きゅうに"],
+          "choices": ["なみ", "だんだん", "小雨"],
           "answer": 0,
           "key": "four-371-l04"
         },
@@ -2453,20 +2442,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["natte-ikimasu"],
-          "jp": "なっていきます",
+          "words": ["ooame"],
+          "jp": "大雨",
           "choices": [
             {
-              "id": "akan makin menjadi",
-              "en": "will keep becoming"
+              "id": "hujan lebat",
+              "en": "heavy rain"
             },
             {
-              "id": "sudah mulai menjadi",
-              "en": "has become"
+              "id": "makin lama makin",
+              "en": "gradually"
             },
             {
-              "id": "membuat jadi",
-              "en": "to make (something) become"
+              "id": "tiba-tiba",
+              "en": "suddenly"
             }
           ],
           "answer": 0,
@@ -2484,9 +2473,9 @@
             "s4-write-b",
             "s4-read-mix",
             "s4-write-a2",
-            "four-352-l06",
+            "four-351-l02",
             "s4-write-b2",
-            "four-357-l02"
+            "four-352-l06"
           ]
         },
         {
@@ -2525,7 +2514,7 @@
             "en": "Say: the baby burst into tears."
           },
           "accept": ["^(?:きゅうに|急に)(?:あかちゃん|赤ちゃん)が(?:なきだしました)$"],
-          "example": "きゅうにあかちゃんがなきだしました",
+          "example": "急に赤ちゃんがなきだしました",
           "words": ["kyuuni", "baby", "nakidashimashita"]
         },
         {
@@ -2537,7 +2526,7 @@
             "en": "Say: it has been getting colder."
           },
           "accept": ["^(?:だんだん)(?:さむく|寒く)(?:なってきました)$"],
-          "example": "だんだんさむくなってきました",
+          "example": "だんだん寒くなってきました",
           "words": ["dandan", "cold-ku", "natte-kimashita"]
         },
         {
@@ -2549,7 +2538,7 @@
             "en": "Say: suddenly it started to rain."
           },
           "accept": ["^(?:きゅうに|急に)(?:あめ|雨)が(?:ふりだしました)$"],
-          "example": "きゅうにあめがふりだしました",
+          "example": "急に雨がふりだしました",
           "words": ["kyuuni", "rain", "furidashimashita"]
         },
         {
@@ -2561,7 +2550,7 @@
             "en": "Say: the sky has been clearing up."
           },
           "accept": ["^(?:だんだん)(?:そら|空)が(?:はれてきました)$"],
-          "example": "だんだんそらがはれてきました",
+          "example": "だんだん空がはれてきました",
           "words": ["dandan", "sky", "harete-kimashita"]
         },
         {
@@ -2571,7 +2560,7 @@
             {
               "pattern": "dasu",
               "words": ["kyuuni", "rain", "furidashimashita"],
-              "jp": "きゅうにあめがふりだしました",
+              "jp": "急に雨がふりだしました",
               "meaning": {
                 "id": "Tiba-tiba hujan turun.",
                 "en": "Suddenly it started to rain."
@@ -2580,7 +2569,7 @@
             {
               "pattern": "te-kuru",
               "words": ["kyuuni", "sky", "kuraku", "natte-kimashita"],
-              "jp": "きゅうにそらがくらくなってきました",
+              "jp": "急に空がくらくなってきました",
               "meaning": {
                 "id": "Tiba-tiba langit jadi gelap.",
                 "en": "Suddenly the sky got dark."
@@ -2592,7 +2581,7 @@
               {
                 "pattern": "dasu",
                 "words": ["kyuuni", "rain", "furidashimashita"],
-                "jp": "きゅうにあめがふりだしました",
+                "jp": "急に雨がふりだしました",
                 "meaning": {
                   "id": "Tiba-tiba hujan turun.",
                   "en": "Suddenly it started to rain."
@@ -2601,7 +2590,7 @@
               {
                 "pattern": "te-kuru",
                 "words": ["kyuuni", "sky", "kuraku", "natte-kimashita"],
-                "jp": "きゅうにそらがくらくなってきました",
+                "jp": "急に空がくらくなってきました",
                 "meaning": {
                   "id": "Tiba-tiba langit jadi gelap.",
                   "en": "Suddenly the sky got dark."
@@ -2612,7 +2601,7 @@
               {
                 "pattern": "dasu",
                 "words": ["kyuuni", "wind", "fukidashimashita"],
-                "jp": "きゅうにかぜがふきだしました",
+                "jp": "急に風がふきだしました",
                 "meaning": {
                   "id": "Tiba-tiba angin bertiup.",
                   "en": "Suddenly the wind started to blow."
@@ -2621,7 +2610,7 @@
               {
                 "pattern": "te-kuru",
                 "words": ["kyuuni", "sky", "kuraku", "natte-kimashita"],
-                "jp": "きゅうにそらがくらくなってきました",
+                "jp": "急に空がくらくなってきました",
                 "meaning": {
                   "id": "Tiba-tiba langit jadi gelap.",
                   "en": "Suddenly the sky got dark."
@@ -2632,7 +2621,7 @@
               {
                 "pattern": "dasu",
                 "words": ["kyuuni", "rain", "furidashimashita"],
-                "jp": "きゅうにあめがふりだしました",
+                "jp": "急に雨がふりだしました",
                 "meaning": {
                   "id": "Tiba-tiba hujan turun.",
                   "en": "Suddenly it started to rain."
@@ -2641,7 +2630,7 @@
               {
                 "pattern": "te-kuru",
                 "words": ["dandan", "cold-ku", "natte-kimashita"],
-                "jp": "だんだんさむくなってきました",
+                "jp": "だんだん寒くなってきました",
                 "meaning": {
                   "id": "Cuacanya makin lama makin dingin.",
                   "en": "It has been getting colder."
@@ -2659,27 +2648,27 @@
             "id": "Saya tidur tanpa minum obat.",
             "en": "I slept without taking my medicine."
           },
-          "tokens": ["くすり", "を", "のまないで", "ねました"],
-          "distractors": ["なきだしました"],
+          "tokens": ["薬", "を", "のまないで", "ねました"],
+          "distractors": ["ゆうだち"],
           "key": "palm-410-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["atsuku"],
-          "jp": "あつく",
+          "words": ["tsuyu"],
+          "jp": "つゆ",
           "choices": [
             {
-              "id": "jadi panas",
-              "en": "hot (as a change)"
+              "id": "musim hujan",
+              "en": "rainy season"
             },
             {
-              "id": "jadi gelap",
-              "en": "dark (as a change)"
+              "id": "makin lama makin",
+              "en": "gradually"
             },
             {
-              "id": "jadi sejuk",
-              "en": "cool (as a change)"
+              "id": "tiba-tiba",
+              "en": "suddenly"
             }
           ],
           "answer": 0,
@@ -2688,12 +2677,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tsuyu"],
+          "words": ["choujou"],
           "meaning": {
-            "id": "musim hujan",
-            "en": "rainy season"
+            "id": "puncak",
+            "en": "summit"
           },
-          "choices": ["つゆ", "だんだん", "きゅうに"],
+          "choices": ["ちょうじょう", "だんだん", "大雨"],
           "answer": 0,
           "key": "palm-420-l04"
         },
@@ -2706,27 +2695,27 @@
             "id": "Sepanjang malam saya terus menyalakan pemanas.",
             "en": "I keep the heater on all night."
           },
-          "tokens": ["よる", "の", "あいだ", "ずっと", "だんぼう", "を", "つけています"],
-          "distractors": ["だんだん"],
+          "tokens": ["夜", "の", "間", "ずっと", "だんぼう", "を", "つけています"],
+          "distractors": ["ふきだしました"],
           "key": "palm-411-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["atsuku"],
-          "jp": "あつく",
+          "words": ["natte-ikimasu"],
+          "jp": "なっていきます",
           "choices": [
             {
-              "id": "jadi panas",
-              "en": "hot (as a change)"
+              "id": "akan makin menjadi",
+              "en": "will keep becoming"
             },
             {
-              "id": "jadi gelap",
-              "en": "dark (as a change)"
+              "id": "sudah mulai menjadi",
+              "en": "has become"
             },
             {
-              "id": "jadi sejuk",
-              "en": "cool (as a change)"
+              "id": "membuat jadi",
+              "en": "to make (something) become"
             }
           ],
           "answer": 0,
@@ -2735,12 +2724,12 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["arashi"],
-          "jp": "あらし",
+          "words": ["nami"],
+          "jp": "なみ",
           "choices": [
             {
-              "id": "badai",
-              "en": "storm"
+              "id": "ombak",
+              "en": "wave"
             },
             {
               "id": "makin lama makin",
@@ -2757,12 +2746,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nami"],
+          "words": ["kiri"],
           "meaning": {
-            "id": "ombak",
-            "en": "wave"
+            "id": "kabut",
+            "en": "fog"
           },
-          "choices": ["なみ", "だんだん", "こさめ"],
+          "choices": ["きり", "だんだん", "なみ"],
           "answer": 0,
           "key": "palm-425-l04"
         }
@@ -2804,7 +2793,7 @@
             "en": "Say: suddenly an evening shower started."
           },
           "accept": ["^(?:きゅうに|急に)(?:ゆうだち|夕立)が(?:ふりだしました)$"],
-          "example": "きゅうにゆうだちがふりだしました",
+          "example": "急にゆうだちがふりだしました",
           "words": ["kyuuni", "yuudachi", "furidashimashita"]
         },
         {
@@ -2828,7 +2817,7 @@
             "en": "Say: suddenly the wind started to blow."
           },
           "accept": ["^(?:きゅうに|急に)(?:かぜ|風)が(?:ふきだしました)$"],
-          "example": "きゅうにかぜがふきだしました",
+          "example": "急に風がふきだしました",
           "words": ["kyuuni", "wind", "fukidashimashita"]
         },
         {
@@ -2840,7 +2829,7 @@
             "en": "Say: suddenly the sky got dark."
           },
           "accept": ["^(?:きゅうに|急に)(?:そら|空)が(?:くらく)(?:なってきました)$"],
-          "example": "きゅうにそらがくらくなってきました",
+          "example": "急に空がくらくなってきました",
           "words": ["kyuuni", "sky", "kuraku", "natte-kimashita"]
         },
         {
@@ -2850,7 +2839,7 @@
             {
               "pattern": "te-kuru",
               "words": ["dandan", "cold-ku", "natte-kimashita"],
-              "jp": "だんだんさむくなってきました",
+              "jp": "だんだん寒くなってきました",
               "meaning": {
                 "id": "Cuacanya makin lama makin dingin.",
                 "en": "It has been getting colder."
@@ -2859,7 +2848,7 @@
             {
               "pattern": "dasu",
               "words": ["kyuuni", "baby", "nakidashimashita"],
-              "jp": "きゅうにあかちゃんがなきだしました",
+              "jp": "急に赤ちゃんがなきだしました",
               "meaning": {
                 "id": "Tiba-tiba bayinya menangis.",
                 "en": "The baby burst into tears."
@@ -2871,7 +2860,7 @@
               {
                 "pattern": "te-kuru",
                 "words": ["dandan", "cold-ku", "natte-kimashita"],
-                "jp": "だんだんさむくなってきました",
+                "jp": "だんだん寒くなってきました",
                 "meaning": {
                   "id": "Cuacanya makin lama makin dingin.",
                   "en": "It has been getting colder."
@@ -2880,7 +2869,7 @@
               {
                 "pattern": "dasu",
                 "words": ["kyuuni", "baby", "nakidashimashita"],
-                "jp": "きゅうにあかちゃんがなきだしました",
+                "jp": "急に赤ちゃんがなきだしました",
                 "meaning": {
                   "id": "Tiba-tiba bayinya menangis.",
                   "en": "The baby burst into tears."
@@ -2891,7 +2880,7 @@
               {
                 "pattern": "te-kuru",
                 "words": ["kyuuni", "sky", "kuraku", "natte-kimashita"],
-                "jp": "きゅうにそらがくらくなってきました",
+                "jp": "急に空がくらくなってきました",
                 "meaning": {
                   "id": "Tiba-tiba langit jadi gelap.",
                   "en": "Suddenly the sky got dark."
@@ -2900,7 +2889,7 @@
               {
                 "pattern": "dasu",
                 "words": ["kyuuni", "baby", "nakidashimashita"],
-                "jp": "きゅうにあかちゃんがなきだしました",
+                "jp": "急に赤ちゃんがなきだしました",
                 "meaning": {
                   "id": "Tiba-tiba bayinya menangis.",
                   "en": "The baby burst into tears."
@@ -2911,7 +2900,7 @@
               {
                 "pattern": "te-kuru",
                 "words": ["dandan", "cold-ku", "natte-kimashita"],
-                "jp": "だんだんさむくなってきました",
+                "jp": "だんだん寒くなってきました",
                 "meaning": {
                   "id": "Cuacanya makin lama makin dingin.",
                   "en": "It has been getting colder."
@@ -2920,7 +2909,7 @@
               {
                 "pattern": "dasu",
                 "words": ["kyuuni", "rain", "furidashimashita"],
-                "jp": "きゅうにあめがふりだしました",
+                "jp": "急に雨がふりだしました",
                 "meaning": {
                   "id": "Tiba-tiba hujan turun.",
                   "en": "Suddenly it started to rain."
@@ -2953,39 +2942,39 @@
             "id": "Sepanjang musim dingin saya terus menyalakan AC.",
             "en": "I keep the air conditioner on all winter."
           },
-          "tokens": ["ふゆ", "の", "あいだ", "ずっと", "エアコン", "を", "つけています"],
-          "distractors": ["なきだしました"],
+          "tokens": ["冬", "の", "間", "ずっと", "エアコン", "を", "つけています"],
+          "distractors": ["ゆうだち"],
           "key": "review-439-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["choujou"],
+          "words": ["tenboudai"],
           "meaning": {
-            "id": "puncak",
-            "en": "summit"
+            "id": "menara pandang",
+            "en": "observation deck"
           },
-          "choices": ["ちょうじょう", "だんだん", "おおあめ"],
+          "choices": ["てんぼうだい", "だんだん", "急に"],
           "answer": 0,
           "key": "review-440-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kosame"],
-          "jp": "こさめ",
+          "words": ["atsuku"],
+          "jp": "あつく",
           "choices": [
             {
-              "id": "hujan rintik",
-              "en": "light rain"
+              "id": "jadi panas",
+              "en": "hot (as a change)"
             },
             {
-              "id": "makin lama makin",
-              "en": "gradually"
+              "id": "jadi gelap",
+              "en": "dark (as a change)"
             },
             {
-              "id": "ombak",
-              "en": "wave"
+              "id": "jadi sejuk",
+              "en": "cool (as a change)"
             }
           ],
           "answer": 0,
@@ -3000,39 +2989,39 @@
             "id": "Selama tidur, saya terus menyalakan pelembap udara.",
             "en": "I keep the humidifier on the whole time I sleep."
           },
-          "tokens": ["ねている", "あいだ", "ずっと", "かしつき", "を", "つけています"],
-          "distractors": ["きゅうに"],
+          "tokens": ["ねている", "間", "ずっと", "かしつき", "を", "つけています"],
+          "distractors": ["ふきだしました"],
           "key": "review-443-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kiri"],
+          "words": ["rokkousan"],
           "meaning": {
-            "id": "kabut",
-            "en": "fog"
+            "id": "Gunung Rokko",
+            "en": "Mount Rokko"
           },
-          "choices": ["きり", "だんだん", "なみ"],
+          "choices": ["ろっこうさん", "だんだん", "大雨"],
           "answer": 0,
           "key": "review-444-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ooame"],
-          "jp": "おおあめ",
+          "words": ["choujou"],
+          "jp": "ちょうじょう",
           "choices": [
             {
-              "id": "hujan lebat",
-              "en": "heavy rain"
+              "id": "puncak",
+              "en": "summit"
             },
             {
               "id": "makin lama makin",
               "en": "gradually"
             },
             {
-              "id": "tiba-tiba",
-              "en": "suddenly"
+              "id": "hujan lebat",
+              "en": "heavy rain"
             }
           ],
           "answer": 0,

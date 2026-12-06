@@ -194,7 +194,7 @@
             {
               "pattern": "rashii",
               "words": ["uwasa", "that-n", "raamenya", "heiten"],
-              "jp": "うわさでは、そのラーメンやはへいてんらしいです",
+              "jp": "うわさでは、そのラーメン屋は閉店らしいです",
               "meaning": {
                 "id": "Menurut rumor, katanya kedai ramen itu tutup.",
                 "en": "Rumor has it that ramen shop is closing."
@@ -203,7 +203,7 @@
             {
               "pattern": "rashii",
               "words": ["netto", "delicious", "raamenya", "gyouretsu", "can-v", "rashiiyo"],
-              "jp": "ネットによると、おいしいラーメンやはぎょうれつができるらしいよ",
+              "jp": "ネットによると、おいしいラーメン屋はぎょうれつが出来るらしいよ",
               "meaning": {
                 "id": "Menurut internet, katanya kedai ramen enak itu selalu ada antrean panjang lho.",
                 "en": "According to the internet, that delicious ramen shop gets a long line."
@@ -224,7 +224,7 @@
           "accept": [
             "^(?:うわさ|噂)では(?:その)(?:らーめんや|らーめん屋)は(?:へいてん|閉店)らしいです$"
           ],
-          "example": "うわさでは、そのラーメンやはへいてんらしいです",
+          "example": "うわさでは、そのラーメン屋は閉店らしいです",
           "words": ["uwasa", "that-n", "raamenya", "heiten"]
         },
         {
@@ -233,7 +233,31 @@
           "words": ["komu-v", "heiten", "raamenya", "gyouretsu"]
         },
         {
-          "key": "one-01-l05",
+          "kind": "drill",
+          "type": "L03",
+          "words": ["which-n", "bridge-n", "watareba", "good"],
+          "trains": "ba-ii",
+          "choiceTrains": ["ba-ii", "nara"],
+          "jp": "どの橋を渡ればよいですか",
+          "choices": [
+            {
+              "id": "Sebaiknya menyeberangi jembatan yang mana?",
+              "en": "Which bridge should I cross?"
+            },
+            {
+              "id": "Sebaiknya bagaimana cara pergi ke Kastel Okayama?",
+              "en": "How should I get to Okayama Castle?"
+            },
+            {
+              "id": "Kalau mau ke Kastel Okayama, menyeberangi jembatan lebih dekat.",
+              "en": "If you are going to Okayama Castle, crossing the bridge is closer."
+            }
+          ],
+          "answer": 0,
+          "key": "one-01-l03"
+        },
+        {
+          "key": "one-02-l05",
           "kind": "match",
           "words": ["heiten", "raamenya", "gyouretsu"]
         },
@@ -246,29 +270,15 @@
             "id": "Kotak ini ringan dan mudah dibawa.",
             "en": "This box is light and easy to carry."
           },
-          "tokens": ["この", "はこ", "は", "かるい", "し、", "もちやすい", "です"],
-          "distractors": ["でかけない"],
-          "key": "one-02-l06"
+          "tokens": ["この", "はこ", "は", "軽い", "し、", "持ちやすい", "です"],
+          "distractors": ["ぎょうれつ"],
+          "key": "one-03-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["suppai-a", "jamu", "sweet", "kiniirimashita"],
-          "meaning": {
-            "id": "Saya lebih suka selai manis daripada selai asam.",
-            "en": "I liked the sweet jam better than the sour jam."
-          },
-          "before": "すっぱいジャムよりあまいジャム",
-          "after": "きにいりました",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "one-03-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["heiten"],
-          "jp": "へいてん",
+          "jp": "閉店",
           "choices": [
             {
               "id": "tutup toko (permanen / tutup hari itu)",
@@ -284,29 +294,21 @@
             }
           ],
           "answer": 0,
-          "key": "one-04-l03"
+          "key": "one-06-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["raamenya"],
-          "jp": "ラーメンや",
-          "choices": [
-            {
-              "id": "kedai ramen",
-              "en": "ramen shop"
-            },
-            {
-              "id": "antrean panjang",
-              "en": "long line, queue"
-            },
-            {
-              "id": "tutup toko (permanen / tutup hari itu)",
-              "en": "closing of a shop"
-            }
-          ],
+          "type": "L09",
+          "words": ["suppai-a", "jamu", "sweet", "kiniirimashita"],
+          "meaning": {
+            "id": "Saya lebih suka selai manis daripada selai asam.",
+            "en": "I liked the sweet jam better than the sour jam."
+          },
+          "before": "すっぱいジャムより甘いジャム",
+          "after": "気に入りました",
+          "choices": ["が", "も", "の"],
           "answer": 0,
-          "key": "one-10-l02"
+          "key": "one-09-l09"
         },
         {
           "kind": "drill",
@@ -317,52 +319,15 @@
             "id": "Kotak yang berat sulit dibawa.",
             "en": "A heavy box is hard to carry."
           },
-          "tokens": ["おもい", "はこ", "は", "もちにくい", "です"],
-          "distractors": ["ぎょうれつ"],
-          "key": "one-07-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["weather-forecast", "tomorrow", "taifuu", "come-v"],
-          "trains": "sou-denbun",
-          "meaning": {
-            "id": "Menurut prakiraan cuaca, katanya besok angin topan datang.",
-            "en": "According to the weather forecast, a typhoon is coming tomorrow."
-          },
-          "before": "てんきよほうによると、あしたたいふう",
-          "after": "くるそうです",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "one-08-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["heiten"],
-          "jp": "へいてん",
-          "choices": [
-            {
-              "id": "tutup toko (permanen / tutup hari itu)",
-              "en": "closing of a shop"
-            },
-            {
-              "id": "antrean panjang",
-              "en": "long line, queue"
-            },
-            {
-              "id": "rumor, kabar angin",
-              "en": "rumor"
-            }
-          ],
-          "answer": 0,
-          "key": "one-05-l02"
+          "tokens": ["重い", "はこ", "は", "持ちにくい", "です"],
+          "distractors": ["出かけない"],
+          "key": "one-08-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["raamenya"],
-          "jp": "ラーメンや",
+          "jp": "ラーメン屋",
           "choices": [
             {
               "id": "kedai ramen",
@@ -378,39 +343,26 @@
             }
           ],
           "answer": 0,
-          "key": "one-09-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["saizu", "pittari", "hakiyasui"],
-          "trains": "yasui-nikui",
-          "meaning": {
-            "id": "Ukurannya pas sekali dan nyaman dipakai.",
-            "en": "The size is a perfect fit and comfortable to wear."
-          },
-          "tokens": ["サイズ", "が", "ぴったり", "で、", "はきやすい", "です"],
-          "distractors": ["でかけない"],
-          "key": "one-12-l06"
+          "key": "one-10-l03"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["news-n", "kion", "sagaru-v"],
-          "trains": "sou-denbun",
+          "words": ["this-n", "box", "light-a", "mochiyasui"],
+          "trains": "yasui-nikui",
           "meaning": {
-            "id": "Menurut berita, katanya suhu udara akan turun.",
-            "en": "According to the news, the temperature will drop."
+            "id": "Kotak ini ringan dan mudah dibawa.",
+            "en": "This box is light and easy to carry."
           },
-          "before": "ニュースによると、きおん",
-          "after": "さがるそうです",
-          "choices": ["が", "も", "の"],
+          "before": "このはこ",
+          "after": "軽いし、持ちやすいです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-13-l09"
+          "key": "one-04-l09"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["gyouretsu"],
           "jp": "ぎょうれつ",
           "choices": [
@@ -428,7 +380,64 @@
             }
           ],
           "answer": 0,
-          "key": "one-14-l03"
+          "key": "one-16-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["heiten"],
+          "jp": "閉店",
+          "choices": [
+            {
+              "id": "tutup toko (permanen / tutup hari itu)",
+              "en": "closing of a shop"
+            },
+            {
+              "id": "antrean panjang",
+              "en": "long line, queue"
+            },
+            {
+              "id": "rumor, kabar angin",
+              "en": "rumor"
+            }
+          ],
+          "answer": 0,
+          "key": "one-05-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["saizu", "pittari", "hakiyasui"],
+          "trains": "yasui-nikui",
+          "meaning": {
+            "id": "Ukurannya pas sekali dan nyaman dipakai.",
+            "en": "The size is a perfect fit and comfortable to wear."
+          },
+          "tokens": ["サイズ", "が", "ぴったり", "で、", "はきやすい", "です"],
+          "distractors": ["出かけない"],
+          "key": "one-13-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["raamenya"],
+          "jp": "ラーメン屋",
+          "choices": [
+            {
+              "id": "kedai ramen",
+              "en": "ramen shop"
+            },
+            {
+              "id": "antrean panjang",
+              "en": "long line, queue"
+            },
+            {
+              "id": "tutup toko (permanen / tutup hari itu)",
+              "en": "closing of a shop"
+            }
+          ],
+          "answer": 0,
+          "key": "one-11-l02"
         },
         {
           "kind": "drill",
@@ -443,11 +452,11 @@
             "ネット",
             "によると、",
             "おいしい",
-            "ラーメンや",
+            "ラーメン屋",
             "は",
             "ぎょうれつ",
             "が",
-            "できる",
+            "出来る",
             "らしいよ"
           ],
           "distractors": ["むりしない"],
@@ -461,8 +470,8 @@
             "id": "Saya lebih suka selai manis daripada selai asam.",
             "en": "I liked the sweet jam better than the sour jam."
           },
-          "tokens": ["すっぱい", "ジャム", "より", "あまい", "ジャム", "が", "きにいりました"],
-          "distractors": ["ラーメンや"],
+          "tokens": ["すっぱい", "ジャム", "より", "甘い", "ジャム", "が", "気に入りました"],
+          "distractors": ["こむ"],
           "key": "one-49-l06"
         },
         {
@@ -491,22 +500,22 @@
             "id": "Menurut rumor, katanya kedai ramen itu tutup.",
             "en": "Rumor has it that ramen shop is closing."
           },
-          "tokens": ["うわさ", "では、", "その", "ラーメンや", "は", "へいてん", "らしいです"],
+          "tokens": ["うわさ", "では、", "その", "ラーメン屋", "は", "閉店", "らしいです"],
           "distractors": ["らしいよ"],
           "key": "one-45-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["this-n", "zerii", "chotto", "amasugimasu"],
+          "words": ["kibidango", "tabesugimashita"],
           "trains": "sugimasu",
           "meaning": {
-            "id": "Jeli ini agak terlalu manis.",
-            "en": "This jelly is a bit too sweet."
+            "id": "Saya terlalu banyak makan kibidango.",
+            "en": "I ate too much kibidango."
           },
-          "before": "このゼリー",
-          "after": "ちょっとあますぎます",
-          "choices": ["は", "の", "に"],
+          "before": "きびだんご",
+          "after": "食べすぎました",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-61-l09"
         },
@@ -518,7 +527,7 @@
             "id": "tutup toko (permanen / tutup hari itu)",
             "en": "closing of a shop"
           },
-          "choices": ["へいてん", "ぎょうれつ", "うわさ"],
+          "choices": ["閉店", "ぎょうれつ", "うわさ"],
           "answer": 0,
           "key": "one-56-l04"
         },
@@ -527,15 +536,15 @@
           "type": "L06",
           "words": ["bizenyaki", "wareyasui", "fukuro", "oite"],
           "trains": "yasui-nikui",
-          "jp": "びぜんやきはわれやすいから、ふくろにおいてあります",
+          "jp": "びぜんやきは割れやすいから、ふくろに置いてあります",
           "meaning": {
             "id": "Karena keramik Bizen mudah pecah, sudah ditaruh di kantong.",
             "en": "Because Bizen pottery is fragile, it has been put in a bag."
           },
           "decoys": [
             {
-              "id": "tidak keluar rumah",
-              "en": "not go out"
+              "id": "antrean panjang",
+              "en": "long line, queue"
             }
           ],
           "key": "one-50-l06j"
@@ -543,14 +552,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["this-n", "jiinzu", "saizu", "ookisugimasu"],
+          "words": ["this-n", "zerii", "chotto", "amasugimasu"],
           "trains": "sugimasu",
           "meaning": {
-            "id": "Celana jin ini ukurannya terlalu besar.",
-            "en": "These jeans are too big."
+            "id": "Jeli ini agak terlalu manis.",
+            "en": "This jelly is a bit too sweet."
           },
-          "before": "このジーンズ",
-          "after": "サイズがおおきすぎます",
+          "before": "このゼリー",
+          "after": "ちょっと甘すぎます",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-64-l09"
@@ -563,7 +572,7 @@
             "id": "antrean panjang",
             "en": "long line, queue"
           },
-          "choices": ["ぎょうれつ", "ラーメンや", "ネット"],
+          "choices": ["ぎょうれつ", "ラーメン屋", "ネット"],
           "answer": 0,
           "key": "one-62-l04"
         },
@@ -576,9 +585,9 @@
             "id": "Katanya malam ini ada festival di Okayama.",
             "en": "I heard there is a festival in Okayama tonight."
           },
-          "tokens": ["こんばん", "おかやま", "で", "まつり", "が", "ある", "そうです"],
-          "distractors": ["ラーメンや"],
-          "alternatives": [["まつり", "が", "こんばん", "おかやま", "で", "ある", "そうです"]],
+          "tokens": ["こんばん", "岡山", "で", "祭り", "が", "ある", "そうです"],
+          "distractors": ["むりしない"],
+          "alternatives": [["祭り", "が", "こんばん", "岡山", "で", "ある", "そうです"]],
           "key": "one-51-l06"
         },
         {
@@ -590,22 +599,22 @@
             "id": "Menurut prakiraan cuaca, katanya besok angin topan datang.",
             "en": "According to the weather forecast, a typhoon is coming tomorrow."
           },
-          "tokens": ["てんきよほう", "によると、", "あした", "たいふう", "が", "くる", "そうです"],
-          "distractors": ["ラーメンや"],
+          "tokens": ["天気予報", "によると、", "明日", "たいふう", "が", "来る", "そうです"],
+          "distractors": ["ぎょうれつ"],
           "key": "one-84-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["which-n", "bridge-n", "watareba", "good"],
-          "trains": "ba-ii",
+          "words": ["okayamajou", "go-v", "bridge-n", "watareba", "near"],
+          "trains": "nara",
           "meaning": {
-            "id": "Sebaiknya menyeberangi jembatan yang mana?",
-            "en": "Which bridge should I cross?"
+            "id": "Kalau mau ke Kastel Okayama, menyeberangi jembatan lebih dekat.",
+            "en": "If you are going to Okayama Castle, crossing the bridge is closer."
           },
-          "before": "どのはし",
-          "after": "わたればよいですか",
-          "choices": ["を", "も", "の"],
+          "before": "岡山城",
+          "after": "行くなら、橋を渡れば近くです",
+          "choices": ["へ", "は", "も"],
           "answer": 0,
           "key": "one-94-l09"
         },
@@ -618,7 +627,7 @@
             "id": "Menurut berita, katanya suhu udara akan turun.",
             "en": "According to the news, the temperature will drop."
           },
-          "tokens": ["ニュース", "によると、", "きおん", "が", "さがる", "そうです"],
+          "tokens": ["ニュース", "によると、", "気温", "が", "下がる", "そうです"],
           "distractors": ["らしいよ"],
           "key": "one-86-l06"
         },
@@ -639,14 +648,14 @@
           "tokens": [
             "びぜんやき",
             "は",
-            "われやすい",
+            "割れやすい",
             "から、",
             "ふくろ",
             "に",
-            "おいて",
+            "置いて",
             "あります"
           ],
-          "distractors": ["こむ"],
+          "distractors": ["ラーメン屋"],
           "key": "one-88-l06"
         },
         {
@@ -666,7 +675,7 @@
           "type": "L06",
           "words": ["uwasa", "that-n", "raamenya", "heiten"],
           "trains": "rashii",
-          "jp": "うわさでは、そのラーメンやはへいてんらしいです",
+          "jp": "うわさでは、そのラーメン屋は閉店らしいです",
           "meaning": {
             "id": "Menurut rumor, katanya kedai ramen itu tutup.",
             "en": "Rumor has it that ramen shop is closing."
@@ -682,28 +691,6 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["douyara"],
-          "jp": "どうやら",
-          "choices": [
-            {
-              "id": "tampaknya, sepertinya",
-              "en": "apparently, it seems"
-            },
-            {
-              "id": "antrean panjang",
-              "en": "long line, queue"
-            },
-            {
-              "id": "tutup toko (permanen / tutup hari itu)",
-              "en": "closing of a shop"
-            }
-          ],
-          "answer": 0,
-          "key": "one-95-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["gyouretsu"],
           "jp": "ぎょうれつ",
           "choices": [
@@ -721,20 +708,42 @@
             }
           ],
           "answer": 0,
+          "key": "one-95-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["douyara"],
+          "jp": "どうやら",
+          "choices": [
+            {
+              "id": "tampaknya, sepertinya",
+              "en": "apparently, it seems"
+            },
+            {
+              "id": "antrean panjang",
+              "en": "long line, queue"
+            },
+            {
+              "id": "tutup toko (permanen / tutup hari itu)",
+              "en": "closing of a shop"
+            }
+          ],
+          "answer": 0,
           "key": "one-97-l02"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["travel", "enki"],
-          "trains": "deshou-kamo",
+          "words": ["isoganakereba", "hours-time", "maniaimasen"],
+          "trains": "ba",
           "meaning": {
-            "id": "Perjalanannya mungkin ditunda.",
-            "en": "The trip might be postponed."
+            "id": "Kalau tidak buru-buru, tidak akan tepat waktu.",
+            "en": "If we don't hurry, we won't make it on time."
           },
-          "before": "りょこう",
-          "after": "えんきかもしれません",
-          "choices": ["は", "の", "に"],
+          "before": "急がなければ、時間",
+          "after": "間に合いません",
+          "choices": ["に", "は", "も"],
           "answer": 0,
           "key": "one-100-l09"
         }
@@ -747,18 +756,18 @@
             }
           ],
           "exercises": [
-            "one-01-l05",
-            "one-02-l06",
-            "one-03-l09",
-            "one-04-l03",
-            "one-10-l02",
-            "one-07-l06",
-            "one-08-l09",
-            "one-05-l02",
-            "one-09-l03",
-            "one-12-l06",
-            "one-13-l09",
-            "one-14-l03"
+            "one-01-l03",
+            "one-02-l05",
+            "one-03-l06",
+            "one-06-l02",
+            "one-09-l09",
+            "one-08-l06",
+            "one-10-l03",
+            "one-04-l09",
+            "one-16-l02",
+            "one-05-l03",
+            "one-13-l06",
+            "one-11-l02"
           ]
         },
         {
@@ -777,7 +786,7 @@
                 {
                   "pattern": "rashii",
                   "words": ["uwasa", "that-n", "raamenya", "heiten"],
-                  "jp": "うわさでは、そのラーメンやはへいてんらしいです",
+                  "jp": "うわさでは、そのラーメン屋は閉店らしいです",
                   "meaning": {
                     "id": "Menurut rumor, katanya kedai ramen itu tutup.",
                     "en": "Rumor has it that ramen shop is closing."
@@ -786,7 +795,7 @@
                 {
                   "pattern": "rashii",
                   "words": ["netto", "delicious", "raamenya", "gyouretsu", "can-v", "rashiiyo"],
-                  "jp": "ネットによると、おいしいラーメンやはぎょうれつができるらしいよ",
+                  "jp": "ネットによると、おいしいラーメン屋はぎょうれつが出来るらしいよ",
                   "meaning": {
                     "id": "Menurut internet, katanya kedai ramen enak itu selalu ada antrean panjang lho.",
                     "en": "According to the internet, that delicious ramen shop gets a long line."
@@ -858,7 +867,7 @@
             {
               "pattern": "you-mitai",
               "words": ["kumo", "many-a", "wind", "strong-a"],
-              "jp": "くもがおおいし、かぜがつよいみたいです",
+              "jp": "雲が多いし、風が強いみたいです",
               "meaning": {
                 "id": "Awannya banyak, dan sepertinya anginnya kencang.",
                 "en": "There are lots of clouds, and it looks like the wind is strong."
@@ -867,7 +876,7 @@
             {
               "pattern": "you-mitai",
               "words": ["douyara", "night", "snow", "futta"],
-              "jp": "どうやらよるにゆきがふったようです",
+              "jp": "どうやら夜に雪が降ったようです",
               "meaning": {
                 "id": "Tampaknya tadi malam turun salju.",
                 "en": "Apparently it snowed during the night."
@@ -886,7 +895,7 @@
             "en": "Looking at the crowd: around the station it looks crowded."
           },
           "accept": ["^(?:えき|駅)の(?:あたり|辺り)は(?:こんでいる|混んでいる)みたいです$"],
-          "example": "えきのあたりはこんでいるみたいです",
+          "example": "駅のあたりはこんでいるみたいです",
           "words": ["station", "atari", "kondeiru"]
         },
         {
@@ -898,7 +907,7 @@
             "en": "Guess from the white street: apparently it snowed during the night."
           },
           "accept": ["^(?:どうやら)(?:よる|夜)に(?:ゆき|雪)が(?:ふった|降った)ようです$"],
-          "example": "どうやらよるにゆきがふったようです",
+          "example": "どうやら夜に雪が降ったようです",
           "words": ["douyara", "night", "snow", "futta"]
         },
         {
@@ -930,15 +939,15 @@
             "id": "Awannya banyak, dan sepertinya anginnya kencang.",
             "en": "There are lots of clouds, and it looks like the wind is strong."
           },
-          "tokens": ["くも", "が", "おおい", "し、", "かぜ", "が", "つよい", "みたいです"],
-          "distractors": ["らしいよ"],
+          "tokens": ["雲", "が", "多い", "し、", "風", "が", "強い", "みたいです"],
+          "distractors": ["こむ"],
           "key": "two-131-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["kumo"],
-          "jp": "くも",
+          "jp": "雲",
           "choices": [
             {
               "id": "awan",
@@ -958,44 +967,7 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["douyara", "night", "snow", "futta"],
-          "trains": "you-mitai",
-          "meaning": {
-            "id": "Tampaknya tadi malam turun salju.",
-            "en": "Apparently it snowed during the night."
-          },
-          "before": "どうやらよる",
-          "after": "ゆきがふったようです",
-          "choices": ["に", "は", "も"],
-          "answer": 0,
-          "key": "two-137-l09"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
-          "words": ["douyara"],
-          "jp": "どうやら",
-          "choices": [
-            {
-              "id": "tampaknya, sepertinya",
-              "en": "apparently, it seems"
-            },
-            {
-              "id": "awan",
-              "en": "cloud"
-            },
-            {
-              "id": "kedai ramen",
-              "en": "ramen shop"
-            }
-          ],
-          "answer": 0,
-          "key": "two-139-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["suppai-a"],
           "jp": "すっぱい",
           "choices": [
@@ -1013,35 +985,44 @@
             }
           ],
           "answer": 0,
-          "key": "two-138-l03"
+          "key": "two-134-l02"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["kumo", "many-a", "wind", "strong-a"],
+          "words": ["douyara", "night", "snow", "futta"],
           "trains": "you-mitai",
           "meaning": {
-            "id": "Awannya banyak, dan sepertinya anginnya kencang.",
-            "en": "There are lots of clouds, and it looks like the wind is strong."
+            "id": "Tampaknya tadi malam turun salju.",
+            "en": "Apparently it snowed during the night."
           },
-          "before": "くも",
-          "after": "おおいし、かぜがつよいみたいです",
-          "choices": ["が", "も", "の"],
+          "before": "どうやら夜",
+          "after": "雪が降ったようです",
+          "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "two-132-l09"
+          "key": "two-137-l09"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "jiinzu", "sturdy", "hakiyasui"],
-          "trains": "yasui-nikui",
-          "meaning": {
-            "id": "Celana jin ini kuat dan nyaman dipakai.",
-            "en": "These jeans are sturdy and comfortable to wear."
-          },
-          "tokens": ["この", "ジーンズ", "は", "じょうぶ", "で", "はきやすい", "です"],
-          "distractors": ["くも"],
-          "key": "two-141-l06"
+          "type": "L03",
+          "words": ["douyara"],
+          "jp": "どうやら",
+          "choices": [
+            {
+              "id": "tampaknya, sepertinya",
+              "en": "apparently, it seems"
+            },
+            {
+              "id": "awan",
+              "en": "cloud"
+            },
+            {
+              "id": "kedai ramen",
+              "en": "ramen shop"
+            }
+          ],
+          "answer": 0,
+          "key": "two-138-l03"
         },
         {
           "kind": "drill",
@@ -1063,11 +1044,61 @@
             }
           ],
           "answer": 0,
-          "key": "two-147-l02"
+          "key": "two-139-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["kumo", "many-a", "wind", "strong-a"],
+          "trains": "you-mitai",
+          "meaning": {
+            "id": "Awannya banyak, dan sepertinya anginnya kencang.",
+            "en": "There are lots of clouds, and it looks like the wind is strong."
+          },
+          "before": "雲",
+          "after": "多いし、風が強いみたいです",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "two-132-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "jiinzu", "sturdy", "hakiyasui"],
+          "trains": "yasui-nikui",
+          "meaning": {
+            "id": "Celana jin ini kuat dan nyaman dipakai.",
+            "en": "These jeans are sturdy and comfortable to wear."
+          },
+          "tokens": ["この", "ジーンズ", "は", "じょうぶ", "で", "はきやすい", "です"],
+          "distractors": ["雲"],
+          "key": "two-141-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["suppai-a"],
+          "jp": "すっぱい",
+          "choices": [
+            {
+              "id": "asam",
+              "en": "sour"
+            },
+            {
+              "id": "lembut, empuk",
+              "en": "soft, tender"
+            },
+            {
+              "id": "pahit",
+              "en": "bitter"
+            }
+          ],
+          "answer": 0,
+          "key": "two-142-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["shoppai-a"],
           "jp": "しょっぱい",
           "choices": [
@@ -1085,7 +1116,189 @@
             }
           ],
           "answer": 0,
-          "key": "two-146-l03"
+          "key": "two-143-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["douyara", "night", "snow", "futta"],
+          "trains": "you-mitai",
+          "meaning": {
+            "id": "Tampaknya tadi malam turun salju.",
+            "en": "Apparently it snowed during the night."
+          },
+          "tokens": ["どうやら", "夜", "に", "雪", "が", "降った", "ようです"],
+          "distractors": ["雲"],
+          "alternatives": [["雪", "が", "どうやら", "夜", "に", "降った", "ようです"]],
+          "key": "two-171-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kumo"],
+          "meaning": {
+            "id": "awan",
+            "en": "cloud"
+          },
+          "choices": ["雲", "かみなり", "どうやら"],
+          "answer": 0,
+          "key": "two-181-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["today", "kafe", "suiteiru"],
+          "trains": "you-mitai",
+          "meaning": {
+            "id": "Hari ini kafenya sepertinya sedang sepi lengang.",
+            "en": "Today the café seems uncrowded."
+          },
+          "tokens": ["今日", "の", "カフェ", "は", "空いている", "ようです"],
+          "distractors": ["閉店"],
+          "key": "two-173-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kaminari"],
+          "jp": "かみなり",
+          "choices": [
+            {
+              "id": "petir, guntur",
+              "en": "thunder, lightning"
+            },
+            {
+              "id": "awan",
+              "en": "cloud"
+            },
+            {
+              "id": "tutup toko (permanen / tutup hari itu)",
+              "en": "closing of a shop"
+            }
+          ],
+          "answer": 0,
+          "key": "two-200-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["douyara", "night", "snow", "futta"],
+          "trains": "you-mitai",
+          "jp": "どうやら夜に雪が降ったようです",
+          "meaning": {
+            "id": "Tampaknya tadi malam turun salju.",
+            "en": "Apparently it snowed during the night."
+          },
+          "decoys": [
+            {
+              "id": "awan",
+              "en": "cloud"
+            }
+          ],
+          "key": "two-174-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kondeiru"],
+          "meaning": {
+            "id": "sedang ramai/padat",
+            "en": "is crowded"
+          },
+          "choices": ["こんでいる", "話せる", "聞こえる"],
+          "answer": 0,
+          "key": "two-185-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kumo", "many-a", "wind", "strong-a"],
+          "trains": "you-mitai",
+          "jp": "雲が多いし、風が強いみたいです",
+          "meaning": {
+            "id": "Awannya banyak, dan sepertinya anginnya kencang.",
+            "en": "There are lots of clouds, and it looks like the wind is strong."
+          },
+          "decoys": [
+            {
+              "id": "ramai, padat",
+              "en": "to get crowded"
+            }
+          ],
+          "key": "two-172-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kaminari"],
+          "jp": "かみなり",
+          "choices": ["かみなり", "雲", "閉店"],
+          "answer": 0,
+          "key": "two-201-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["that-n", "raamenya", "hontouni", "delicious"],
+          "meaning": {
+            "id": "Katanya kedai ramen itu sungguh enak (mendengar dari orang lain).",
+            "en": "I heard that ramen shop is truly delicious."
+          },
+          "tokens": ["その", "ラーメン屋", "は", "ほんとうに", "おいしい", "そうです"],
+          "distractors": ["こんでいる"],
+          "key": "two-203-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kaminari"],
+          "meaning": {
+            "id": "petir, guntur",
+            "en": "thunder, lightning"
+          },
+          "choices": ["かみなり", "ほんとうに", "ラーメン屋"],
+          "answer": 0,
+          "key": "two-216-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["today", "kafe", "suiteiru"],
+          "trains": "you-mitai",
+          "jp": "今日のカフェは空いているようです",
+          "meaning": {
+            "id": "Hari ini kafenya sepertinya sedang sepi lengang.",
+            "en": "Today the café seems uncrowded."
+          },
+          "decoys": [
+            {
+              "id": "kedai ramen",
+              "en": "ramen shop"
+            }
+          ],
+          "key": "two-204-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["nigai-a"],
+          "jp": "にがい",
+          "choices": [
+            {
+              "id": "pahit",
+              "en": "bitter"
+            },
+            {
+              "id": "lembut, empuk",
+              "en": "soft, tender"
+            },
+            {
+              "id": "asam",
+              "en": "sour"
+            }
+          ],
+          "answer": 0,
+          "key": "two-215-l03"
         },
         {
           "kind": "drill",
@@ -1108,7 +1321,7 @@
             "ある",
             "そうです"
           ],
-          "distractors": ["くも"],
+          "distractors": ["雲"],
           "alternatives": [
             [
               "ポスター",
@@ -1171,195 +1384,6 @@
               "そうです"
             ]
           ],
-          "key": "two-145-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["douyara", "night", "snow", "futta"],
-          "trains": "you-mitai",
-          "meaning": {
-            "id": "Tampaknya tadi malam turun salju.",
-            "en": "Apparently it snowed during the night."
-          },
-          "tokens": ["どうやら", "よる", "に", "ゆき", "が", "ふった", "ようです"],
-          "distractors": ["へいてん"],
-          "alternatives": [["ゆき", "が", "どうやら", "よる", "に", "ふった", "ようです"]],
-          "key": "two-171-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kumo"],
-          "meaning": {
-            "id": "awan",
-            "en": "cloud"
-          },
-          "choices": ["くも", "かみなり", "どうやら"],
-          "answer": 0,
-          "key": "two-181-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["today", "kafe", "suiteiru"],
-          "trains": "you-mitai",
-          "meaning": {
-            "id": "Hari ini kafenya sepertinya sedang sepi lengang.",
-            "en": "Today the café seems uncrowded."
-          },
-          "tokens": ["きょう", "の", "カフェ", "は", "すいている", "ようです"],
-          "distractors": ["へいてん"],
-          "key": "two-173-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kaminari"],
-          "meaning": {
-            "id": "petir, guntur",
-            "en": "thunder, lightning"
-          },
-          "choices": ["かみなり", "くも", "へいてん"],
-          "answer": 0,
-          "key": "two-183-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["douyara", "night", "snow", "futta"],
-          "trains": "you-mitai",
-          "jp": "どうやらよるにゆきがふったようです",
-          "meaning": {
-            "id": "Tampaknya tadi malam turun salju.",
-            "en": "Apparently it snowed during the night."
-          },
-          "decoys": [
-            {
-              "id": "kedai ramen",
-              "en": "ramen shop"
-            }
-          ],
-          "key": "two-174-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kumo", "many-a", "wind", "strong-a"],
-          "trains": "you-mitai",
-          "jp": "くもがおおいし、かぜがつよいみたいです",
-          "meaning": {
-            "id": "Awannya banyak, dan sepertinya anginnya kencang.",
-            "en": "There are lots of clouds, and it looks like the wind is strong."
-          },
-          "decoys": [
-            {
-              "id": "antrean panjang",
-              "en": "long line, queue"
-            }
-          ],
-          "key": "two-172-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "momo", "amasou"],
-          "trains": "sou-mitame",
-          "meaning": {
-            "id": "Buah persik ini kelihatannya manis.",
-            "en": "This peach looks sweet."
-          },
-          "tokens": ["この", "もも", "は", "あまそう", "です"],
-          "distractors": ["ふった"],
-          "key": "two-175-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kondeiru"],
-          "meaning": {
-            "id": "sedang ramai/padat",
-            "en": "is crowded"
-          },
-          "choices": ["こんでいる", "はなせる", "きこえる"],
-          "answer": 0,
-          "key": "two-185-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that-n", "raamenya", "hontouni", "delicious"],
-          "meaning": {
-            "id": "Katanya kedai ramen itu sungguh enak (mendengar dari orang lain).",
-            "en": "I heard that ramen shop is truly delicious."
-          },
-          "tokens": ["その", "ラーメンや", "は", "ほんとうに", "おいしい", "そうです"],
-          "distractors": ["すいている"],
-          "key": "two-203-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["raamenya"],
-          "meaning": {
-            "id": "kedai ramen",
-            "en": "ramen shop"
-          },
-          "choices": ["ラーメンや", "ほんとうに", "かみなり"],
-          "answer": 0,
-          "key": "two-222-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["today", "kafe", "suiteiru"],
-          "trains": "you-mitai",
-          "jp": "きょうのカフェはすいているようです",
-          "meaning": {
-            "id": "Hari ini kafenya sepertinya sedang sepi lengang.",
-            "en": "Today the café seems uncrowded."
-          },
-          "decoys": [
-            {
-              "id": "kedai ramen",
-              "en": "ramen shop"
-            }
-          ],
-          "key": "two-204-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["nigai-a"],
-          "jp": "にがい",
-          "choices": [
-            {
-              "id": "pahit",
-              "en": "bitter"
-            },
-            {
-              "id": "lembut, empuk",
-              "en": "soft, tender"
-            },
-            {
-              "id": "asam",
-              "en": "sour"
-            }
-          ],
-          "answer": 0,
-          "key": "two-215-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bizenyaki", "design-n", "yosasou"],
-          "trains": "sou-mitame",
-          "meaning": {
-            "id": "Desain keramik Bizen itu kelihatannya bagus.",
-            "en": "The design of that Bizen pottery looks good."
-          },
-          "tokens": ["びぜんやき", "の", "デザイン", "が", "よさそう", "です"],
-          "distractors": ["ふった"],
           "key": "two-207-l06"
         },
         {
@@ -1372,48 +1396,14 @@
             "en": "Since there is a long line, it seems truly delicious."
           },
           "tokens": ["ぎょうれつ", "が", "ある", "から、", "ほんとうに", "おいしい", "みたいです"],
-          "distractors": ["ふった"],
+          "distractors": ["降った"],
           "key": "two-205-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["suppai-a"],
-          "jp": "すっぱい",
-          "choices": [
-            {
-              "id": "asam",
-              "en": "sour"
-            },
-            {
-              "id": "lembut, empuk",
-              "en": "soft, tender"
-            },
-            {
-              "id": "pahit",
-              "en": "bitter"
-            }
-          ],
-          "answer": 0,
-          "key": "two-217-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["douyara"],
-          "meaning": {
-            "id": "tampaknya, sepertinya",
-            "en": "apparently, it seems"
-          },
-          "choices": ["どうやら", "ほんとうに", "くも"],
-          "answer": 0,
-          "key": "two-232-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["matsuri"],
-          "jp": "まつり",
+          "jp": "祭り",
           "choices": [
             {
               "id": "festival",
@@ -1429,18 +1419,52 @@
             }
           ],
           "answer": 0,
+          "key": "two-217-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["raamenya"],
+          "meaning": {
+            "id": "kedai ramen",
+            "en": "ramen shop"
+          },
+          "choices": ["ラーメン屋", "ほんとうに", "かみなり"],
+          "answer": 0,
+          "key": "two-232-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shoppai-a"],
+          "jp": "しょっぱい",
+          "choices": [
+            {
+              "id": "asin",
+              "en": "salty"
+            },
+            {
+              "id": "asam",
+              "en": "sour"
+            },
+            {
+              "id": "lembut, empuk",
+              "en": "soft, tender"
+            }
+          ],
+          "answer": 0,
           "key": "two-221-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kibidango", "yawarakai-a", "amasou"],
+          "words": ["this-n", "momo", "amasou"],
           "trains": "sou-mitame",
           "meaning": {
-            "id": "Kibidango-nya empuk dan kelihatannya manis.",
-            "en": "The kibidango is soft and looks sweet."
+            "id": "Buah persik ini kelihatannya manis.",
+            "en": "This peach looks sweet."
           },
-          "tokens": ["きびだんご", "は", "やわらかい", "し、", "あまそう", "です"],
+          "tokens": ["この", "桃", "は", "甘そう", "です"],
           "distractors": ["かみなり"],
           "key": "two-246-l06"
         },
@@ -1448,15 +1472,15 @@
           "kind": "drill",
           "type": "L06",
           "words": ["that-n", "raamenya", "hontouni", "delicious"],
-          "jp": "そのラーメンやはほんとうにおいしいそうです",
+          "jp": "そのラーメン屋はほんとうにおいしいそうです",
           "meaning": {
             "id": "Katanya kedai ramen itu sungguh enak (mendengar dari orang lain).",
             "en": "I heard that ramen shop is truly delicious."
           },
           "decoys": [
             {
-              "id": "antrean panjang",
-              "en": "long line, queue"
+              "id": "sedang sepi/lengang",
+              "en": "is uncrowded"
             }
           ],
           "key": "two-247-l06j"
@@ -1464,20 +1488,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["taifuu"],
-          "jp": "たいふう",
+          "words": ["matsuri"],
+          "jp": "祭り",
           "choices": [
             {
-              "id": "angin topan",
-              "en": "typhoon"
+              "id": "festival",
+              "en": "festival"
             },
             {
               "id": "sungguh, benar-benar",
               "en": "really, truly"
             },
             {
-              "id": "tampaknya, sepertinya",
-              "en": "apparently, it seems"
+              "id": "antrean panjang",
+              "en": "long line, queue"
             }
           ],
           "answer": 0,
@@ -1486,14 +1510,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["that-n", "box", "omosasou"],
+          "words": ["bizenyaki", "design-n", "yosasou"],
           "trains": "sou-mitame",
           "meaning": {
-            "id": "Kotak itu kelihatannya berat.",
-            "en": "That box looks heavy."
+            "id": "Desain keramik Bizen itu kelihatannya bagus.",
+            "en": "The design of that Bizen pottery looks good."
           },
-          "tokens": ["その", "はこ", "は", "おもそう", "です"],
-          "distractors": ["ほんとうに"],
+          "tokens": ["びぜんやき", "の", "デザイン", "が", "よさそう", "です"],
+          "distractors": ["降った"],
           "key": "two-248-l06"
         },
         {
@@ -1529,24 +1553,36 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shoppai-a"],
-          "jp": "しょっぱい",
+          "words": ["taifuu"],
+          "jp": "たいふう",
           "choices": [
             {
-              "id": "asin",
-              "en": "salty"
+              "id": "angin topan",
+              "en": "typhoon"
             },
             {
-              "id": "asam",
-              "en": "sour"
+              "id": "sungguh, benar-benar",
+              "en": "really, truly"
             },
             {
-              "id": "lembut, empuk",
-              "en": "soft, tender"
+              "id": "tampaknya, sepertinya",
+              "en": "apparently, it seems"
             }
           ],
           "answer": 0,
           "key": "two-258-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["douyara"],
+          "meaning": {
+            "id": "tampaknya, sepertinya",
+            "en": "apparently, it seems"
+          },
+          "choices": ["どうやら", "ほんとうに", "雲"],
+          "answer": 0,
+          "key": "two-261-l04"
         },
         {
           "kind": "drill",
@@ -1568,45 +1604,11 @@
             }
           ],
           "answer": 0,
-          "key": "two-260-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nigai-a"],
-          "meaning": {
-            "id": "pahit",
-            "en": "bitter"
-          },
-          "choices": ["にがい", "やわらかい", "すっぱい"],
-          "answer": 0,
-          "key": "two-261-l04"
+          "key": "two-264-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["matsuri"],
-          "jp": "まつり",
-          "choices": [
-            {
-              "id": "festival",
-              "en": "festival"
-            },
-            {
-              "id": "sungguh, benar-benar",
-              "en": "really, truly"
-            },
-            {
-              "id": "antrean panjang",
-              "en": "long line, queue"
-            }
-          ],
-          "answer": 0,
-          "key": "two-262-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["pareedo"],
           "jp": "パレード",
           "choices": [
@@ -1624,7 +1626,19 @@
             }
           ],
           "answer": 0,
-          "key": "two-264-l03"
+          "key": "two-266-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nigai-a"],
+          "meaning": {
+            "id": "pahit",
+            "en": "bitter"
+          },
+          "choices": ["にがい", "やわらかい", "すっぱい"],
+          "answer": 0,
+          "key": "two-265-l04"
         }
       ],
       "sessions": [
@@ -1644,7 +1658,7 @@
                 {
                   "pattern": "you-mitai",
                   "words": ["kumo", "many-a", "wind", "strong-a"],
-                  "jp": "くもがおおいし、かぜがつよいみたいです",
+                  "jp": "雲が多いし、風が強いみたいです",
                   "meaning": {
                     "id": "Awannya banyak, dan sepertinya anginnya kencang.",
                     "en": "There are lots of clouds, and it looks like the wind is strong."
@@ -1653,7 +1667,7 @@
                 {
                   "pattern": "you-mitai",
                   "words": ["douyara", "night", "snow", "futta"],
-                  "jp": "どうやらよるにゆきがふったようです",
+                  "jp": "どうやら夜に雪が降ったようです",
                   "meaning": {
                     "id": "Tampaknya tadi malam turun salju.",
                     "en": "Apparently it snowed during the night."
@@ -1667,14 +1681,14 @@
             "two-130-l05",
             "two-131-l06",
             "two-133-l03",
+            "two-134-l02",
             "two-137-l09",
-            "two-139-l02",
             "two-138-l03",
+            "two-139-l02",
             "two-132-l09",
             "two-141-l06",
-            "two-147-l02",
-            "two-146-l03",
-            "two-145-l06"
+            "two-142-l03",
+            "two-143-l02"
           ]
         },
         {
@@ -1687,13 +1701,13 @@
             "two-171-l06",
             "two-181-l04",
             "two-173-l06",
-            "two-183-l04",
+            "two-200-l02",
             "two-174-l06j",
             "s2-write-mitai",
-            "two-172-l06j",
             "s2-match-weather",
-            "two-175-l06",
-            "two-185-l04"
+            "two-185-l04",
+            "two-172-l06j",
+            "two-201-l02j"
           ]
         },
         {
@@ -1704,7 +1718,7 @@
           ],
           "exercises": [
             "two-203-l06",
-            "two-222-l04",
+            "two-216-l04",
             "two-204-l06j",
             "two-215-l03",
             "two-207-l06",
@@ -1726,10 +1740,10 @@
             "two-257-l04",
             "two-249-l06j",
             "two-258-l02",
-            "two-260-l03",
             "two-261-l04",
-            "two-262-l02",
-            "two-264-l03"
+            "two-264-l03",
+            "two-266-l02",
+            "two-265-l04"
           ]
         }
       ]
@@ -1792,7 +1806,7 @@
             "en": "Say apparently tomorrow's event is also going to be crowded."
           },
           "accept": ["^(?:どうやら)(?:あした|明日)の(?:いべんと)も(?:こむ|混む)らしいです$"],
-          "example": "どうやらあしたのイベントもこむらしいです",
+          "example": "どうやら明日のイベントもこむらしいです",
           "words": ["douyara", "tomorrow", "ibento", "komu-v"]
         },
         {
@@ -1804,7 +1818,7 @@
             "en": "Look at the sky: there are lots of clouds, and it looks like the wind is strong."
           },
           "accept": ["^(?:くも|雲)が(?:おおい|多い)し(?:かぜ|風)が(?:つよい|強い)みたいです$"],
-          "example": "くもがおおいし、かぜがつよいみたいです",
+          "example": "雲が多いし、風が強いみたいです",
           "words": ["kumo", "many-a", "wind", "strong-a"]
         },
         {
@@ -1816,7 +1830,7 @@
             "en": "Say apparently tomorrow's event is also going to be crowded."
           },
           "accept": ["^(?:どうやら)(?:あした|明日)の(?:いべんと)も(?:こむ|混む)らしいです$"],
-          "example": "どうやらあしたのイベントもこむらしいです",
+          "example": "どうやら明日のイベントもこむらしいです",
           "words": ["douyara", "tomorrow", "ibento", "komu-v"]
         },
         {
@@ -1827,14 +1841,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "shinamono", "price-n", "takasugimasu"],
-          "trains": "sugimasu",
+          "words": ["kibidango", "yawarakai-a", "amasou"],
+          "trains": "sou-mitame",
           "meaning": {
-            "id": "Barang ini harganya terlalu mahal.",
-            "en": "This item is too expensive."
+            "id": "Kibidango-nya empuk dan kelihatannya manis.",
+            "en": "The kibidango is soft and looks sweet."
           },
-          "tokens": ["この", "しなもの", "は", "ねだん", "が", "たかすぎます"],
-          "distractors": ["ラーメンや"],
+          "tokens": ["きびだんご", "は", "やわらかい", "し、", "甘そう", "です"],
+          "distractors": ["ぎょうれつ"],
           "key": "three-295-l06"
         },
         {
@@ -1846,9 +1860,9 @@
             "en": "I heard that ramen shop is truly delicious."
           },
           "choices": [
-            "そのラーメンやはほんとうにおいしいそうです",
-            "そのラーメンやはほんとうにおいしいとおもいます",
-            "そのラーメンやはほんとうにおいしいかもしれません"
+            "そのラーメン屋はほんとうにおいしいそうです",
+            "そのラーメン屋はほんとうにおいしいとおもいます",
+            "そのラーメン屋はほんとうにおいしいかもしれません"
           ],
           "answer": 0,
           "key": "three-310-l04"
@@ -1856,20 +1870,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kumo"],
-          "jp": "くも",
+          "words": ["kondeiru"],
+          "jp": "こんでいる",
           "choices": [
             {
-              "id": "awan",
-              "en": "cloud"
+              "id": "sedang ramai/padat",
+              "en": "is crowded"
             },
             {
-              "id": "sungguh, benar-benar",
-              "en": "really, truly"
+              "id": "bisa berbicara (biasa)",
+              "en": "can speak (plain)"
             },
             {
-              "id": "petir, guntur",
-              "en": "thunder, lightning"
+              "id": "terdengar",
+              "en": "can be heard"
             }
           ],
           "answer": 0,
@@ -1878,14 +1892,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kibidango", "tabesugimashita"],
-          "trains": "sugimasu",
+          "words": ["that-n", "box", "omosasou"],
+          "trains": "sou-mitame",
           "meaning": {
-            "id": "Saya terlalu banyak makan kibidango.",
-            "en": "I ate too much kibidango."
+            "id": "Kotak itu kelihatannya berat.",
+            "en": "That box looks heavy."
           },
-          "tokens": ["きびだんご", "を", "たべすぎました"],
-          "distractors": ["へいてん"],
+          "tokens": ["その", "はこ", "は", "重そう", "です"],
+          "distractors": ["こむ"],
           "key": "three-312-l06"
         },
         {
@@ -1905,7 +1919,7 @@
           "type": "L06",
           "words": ["netto", "delicious", "raamenya", "gyouretsu", "can-v", "rashiiyo"],
           "trains": "rashii",
-          "jp": "ネットによると、おいしいラーメンやはぎょうれつができるらしいよ",
+          "jp": "ネットによると、おいしいラーメン屋はぎょうれつが出来るらしいよ",
           "meaning": {
             "id": "Menurut internet, katanya kedai ramen enak itu selalu ada antrean panjang lho.",
             "en": "According to the internet, that delicious ramen shop gets a long line."
@@ -1943,24 +1957,37 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "zerii", "chotto", "amasugimasu"],
+          "words": ["this-n", "shinamono", "price-n", "takasugimasu"],
           "trains": "sugimasu",
           "meaning": {
-            "id": "Jeli ini agak terlalu manis.",
-            "en": "This jelly is a bit too sweet."
+            "id": "Barang ini harganya terlalu mahal.",
+            "en": "This item is too expensive."
           },
-          "tokens": ["この", "ゼリー", "は", "ちょっと", "あますぎます"],
-          "distractors": ["ラーメンや"],
+          "tokens": ["この", "品物", "は", "ねだん", "が", "高すぎます"],
+          "distractors": ["閉店"],
           "key": "three-314-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["heiten"],
-          "jp": "へいてん",
-          "choices": ["へいてん", "ほんとうに", "ラーメンや"],
+          "words": ["hontouni"],
+          "jp": "ほんとうに",
+          "choices": [
+            {
+              "id": "sungguh, benar-benar",
+              "en": "really, truly"
+            },
+            {
+              "id": "petir, guntur",
+              "en": "thunder, lightning"
+            },
+            {
+              "id": "tampaknya, sepertinya",
+              "en": "apparently, it seems"
+            }
+          ],
           "answer": 0,
-          "key": "three-346-l02j"
+          "key": "three-345-l02"
         },
         {
           "kind": "drill",
@@ -1970,7 +1997,7 @@
             "id": "festival",
             "en": "festival"
           },
-          "choices": ["まつり", "ほんとうに", "ぎょうれつ"],
+          "choices": ["祭り", "ほんとうに", "ぎょうれつ"],
           "answer": 0,
           "key": "three-323-l04"
         },
@@ -1999,24 +2026,11 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kaminari"],
-          "jp": "かみなり",
-          "choices": [
-            {
-              "id": "petir, guntur",
-              "en": "thunder, lightning"
-            },
-            {
-              "id": "sungguh, benar-benar",
-              "en": "really, truly"
-            },
-            {
-              "id": "kedai ramen",
-              "en": "ramen shop"
-            }
-          ],
+          "words": ["heiten"],
+          "jp": "閉店",
+          "choices": ["閉店", "ほんとうに", "ラーメン屋"],
           "answer": 0,
-          "key": "three-345-l02"
+          "key": "three-346-l02j"
         },
         {
           "kind": "drill",
@@ -2051,14 +2065,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "jiinzu", "saizu", "ookisugimasu"],
+          "words": ["kibidango", "tabesugimashita"],
           "trains": "sugimasu",
           "meaning": {
-            "id": "Celana jin ini ukurannya terlalu besar.",
-            "en": "These jeans are too big."
+            "id": "Saya terlalu banyak makan kibidango.",
+            "en": "I ate too much kibidango."
           },
-          "tokens": ["この", "ジーンズ", "は", "サイズ", "が", "おおきすぎます"],
-          "distractors": ["ラーメンや"],
+          "tokens": ["きびだんご", "を", "食べすぎました"],
+          "distractors": ["こむ"],
           "key": "three-353-l06"
         },
         {
@@ -2109,40 +2123,97 @@
             "id": "acara, event",
             "en": "event"
           },
-          "choices": ["イベント", "ほんとうに", "くも"],
+          "choices": ["イベント", "ほんとうに", "雲"],
           "answer": 0,
           "key": "three-363-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["okayama", "masukatto", "oishisou"],
-          "trains": "sou-mitame",
+          "words": ["this-n", "zerii", "chotto", "amasugimasu"],
+          "trains": "sugimasu",
           "meaning": {
-            "id": "Anggur muscat Okayama kelihatannya enak.",
-            "en": "Okayama muscat grapes look delicious."
+            "id": "Jeli ini agak terlalu manis.",
+            "en": "This jelly is a bit too sweet."
           },
-          "tokens": ["おかやま", "の", "マスカット", "は", "おいしそう", "です"],
-          "distractors": ["ラーメンや"],
+          "tokens": ["この", "ゼリー", "は", "ちょっと", "甘すぎます"],
+          "distractors": ["ラーメン屋"],
           "key": "three-355-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kondeiru"],
-          "jp": "こんでいる",
+          "words": ["odori"],
+          "jp": "おどり",
           "choices": [
             {
-              "id": "sedang ramai/padat",
-              "en": "is crowded"
+              "id": "tarian",
+              "en": "dance"
             },
             {
-              "id": "bisa berbicara (biasa)",
-              "en": "can speak (plain)"
+              "id": "sungguh, benar-benar",
+              "en": "really, truly"
             },
             {
-              "id": "terdengar",
-              "en": "can be heard"
+              "id": "awan",
+              "en": "cloud"
+            }
+          ],
+          "answer": 0,
+          "key": "three-368-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "jiinzu", "saizu", "ookisugimasu"],
+          "trains": "sugimasu",
+          "meaning": {
+            "id": "Celana jin ini ukurannya terlalu besar.",
+            "en": "These jeans are too big."
+          },
+          "tokens": ["この", "ジーンズ", "は", "サイズ", "が", "大きすぎます"],
+          "distractors": ["ぎょうれつ"],
+          "key": "three-356-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["taifuu"],
+          "jp": "たいふう",
+          "choices": [
+            {
+              "id": "angin topan",
+              "en": "typhoon"
+            },
+            {
+              "id": "sungguh, benar-benar",
+              "en": "really, truly"
+            },
+            {
+              "id": "tampaknya, sepertinya",
+              "en": "apparently, it seems"
+            }
+          ],
+          "answer": 0,
+          "key": "three-366-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ibento"],
+          "jp": "イベント",
+          "choices": [
+            {
+              "id": "acara, event",
+              "en": "event"
+            },
+            {
+              "id": "sungguh, benar-benar",
+              "en": "really, truly"
+            },
+            {
+              "id": "awan",
+              "en": "cloud"
             }
           ],
           "answer": 0,
@@ -2150,16 +2221,15 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["momo", "jamu", "zerii", "oishisou"],
-          "trains": "sou-mitame",
+          "type": "L04",
+          "words": ["pareedo"],
           "meaning": {
-            "id": "Selai persik maupun jelinya kelihatannya enak.",
-            "en": "Both the peach jam and jelly look delicious."
+            "id": "parade, pawai",
+            "en": "parade"
           },
-          "tokens": ["もも", "の", "ジャム", "も", "ゼリー", "も", "おいしそう", "です"],
-          "distractors": ["らしいよ"],
-          "key": "three-356-l06"
+          "choices": ["パレード", "ほんとうに", "かみなり"],
+          "answer": 0,
+          "key": "three-367-l04"
         },
         {
           "kind": "drill",
@@ -2181,47 +2251,13 @@
             }
           ],
           "answer": 0,
-          "key": "three-366-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["pareedo"],
-          "meaning": {
-            "id": "parade, pawai",
-            "en": "parade"
-          },
-          "choices": ["パレード", "ほんとうに", "かみなり"],
-          "answer": 0,
-          "key": "three-367-l04"
+          "key": "three-374-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hontouni"],
-          "jp": "ほんとうに",
-          "choices": [
-            {
-              "id": "sungguh, benar-benar",
-              "en": "really, truly"
-            },
-            {
-              "id": "petir, guntur",
-              "en": "thunder, lightning"
-            },
-            {
-              "id": "tampaknya, sepertinya",
-              "en": "apparently, it seems"
-            }
-          ],
-          "answer": 0,
-          "key": "three-368-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["yohou"],
-          "jp": "よほう",
+          "jp": "予報",
           "choices": [
             {
               "id": "prakiraan, ramalan",
@@ -2237,19 +2273,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-370-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["odori"],
-          "meaning": {
-            "id": "tarian",
-            "en": "dance"
-          },
-          "choices": ["おどり", "ほんとうに", "くも"],
-          "answer": 0,
-          "key": "three-371-l04"
+          "key": "three-372-l02"
         }
       ],
       "sessions": [
@@ -2290,10 +2314,10 @@
             "three-313-l06j",
             "three-343-l03",
             "three-314-l06",
-            "three-346-l02j",
+            "three-345-l02",
             "three-323-l04",
             "three-348-l03",
-            "three-345-l02",
+            "three-346-l02j",
             "three-325-l04",
             "three-315-l06j"
           ]
@@ -2306,13 +2330,13 @@
             "three-354-l06j",
             "three-363-l04",
             "three-355-l06",
-            "three-364-l02",
+            "three-368-l02",
             "three-356-l06",
             "three-366-l03",
+            "three-364-l02",
             "three-367-l04",
-            "three-368-l02",
-            "three-370-l03",
-            "three-371-l04"
+            "three-374-l03",
+            "three-372-l02"
           ]
         }
       ]
@@ -2332,7 +2356,7 @@
             {
               "pattern": "rashii",
               "words": ["uwasa", "that-n", "raamenya", "heiten"],
-              "jp": "うわさでは、そのラーメンやはへいてんらしいです",
+              "jp": "うわさでは、そのラーメン屋は閉店らしいです",
               "meaning": {
                 "id": "Menurut rumor, katanya kedai ramen itu tutup.",
                 "en": "Rumor has it that ramen shop is closing."
@@ -2341,7 +2365,7 @@
             {
               "pattern": "you-mitai",
               "words": ["kumo", "many-a", "wind", "strong-a"],
-              "jp": "くもがおおいし、かぜがつよいみたいです",
+              "jp": "雲が多いし、風が強いみたいです",
               "meaning": {
                 "id": "Awannya banyak, dan sepertinya anginnya kencang.",
                 "en": "There are lots of clouds, and it looks like the wind is strong."
@@ -2353,7 +2377,7 @@
               {
                 "pattern": "rashii",
                 "words": ["uwasa", "that-n", "raamenya", "heiten"],
-                "jp": "うわさでは、そのラーメンやはへいてんらしいです",
+                "jp": "うわさでは、そのラーメン屋は閉店らしいです",
                 "meaning": {
                   "id": "Menurut rumor, katanya kedai ramen itu tutup.",
                   "en": "Rumor has it that ramen shop is closing."
@@ -2362,7 +2386,7 @@
               {
                 "pattern": "you-mitai",
                 "words": ["kumo", "many-a", "wind", "strong-a"],
-                "jp": "くもがおおいし、かぜがつよいみたいです",
+                "jp": "雲が多いし、風が強いみたいです",
                 "meaning": {
                   "id": "Awannya banyak, dan sepertinya anginnya kencang.",
                   "en": "There are lots of clouds, and it looks like the wind is strong."
@@ -2373,7 +2397,7 @@
               {
                 "pattern": "rashii",
                 "words": ["douyara", "tomorrow", "ibento", "komu-v"],
-                "jp": "どうやらあしたのイベントもこむらしいです",
+                "jp": "どうやら明日のイベントもこむらしいです",
                 "meaning": {
                   "id": "Tampaknya acara besok juga katanya bakal ramai.",
                   "en": "Apparently tomorrow's event is also going to be crowded."
@@ -2382,7 +2406,7 @@
               {
                 "pattern": "you-mitai",
                 "words": ["kumo", "many-a", "wind", "strong-a"],
-                "jp": "くもがおおいし、かぜがつよいみたいです",
+                "jp": "雲が多いし、風が強いみたいです",
                 "meaning": {
                   "id": "Awannya banyak, dan sepertinya anginnya kencang.",
                   "en": "There are lots of clouds, and it looks like the wind is strong."
@@ -2393,7 +2417,7 @@
               {
                 "pattern": "rashii",
                 "words": ["uwasa", "that-n", "raamenya", "heiten"],
-                "jp": "うわさでは、そのラーメンやはへいてんらしいです",
+                "jp": "うわさでは、そのラーメン屋は閉店らしいです",
                 "meaning": {
                   "id": "Menurut rumor, katanya kedai ramen itu tutup.",
                   "en": "Rumor has it that ramen shop is closing."
@@ -2402,7 +2426,7 @@
               {
                 "pattern": "you-mitai",
                 "words": ["douyara", "night", "snow", "futta"],
-                "jp": "どうやらよるにゆきがふったようです",
+                "jp": "どうやら夜に雪が降ったようです",
                 "meaning": {
                   "id": "Tampaknya tadi malam turun salju.",
                   "en": "Apparently it snowed during the night."
@@ -2422,7 +2446,7 @@
           "accept": [
             "^(?:うわさ|噂)では(?:その)(?:らーめんや|らーめん屋)は(?:へいてん|閉店)らしいです$"
           ],
-          "example": "うわさでは、そのラーメンやはへいてんらしいです",
+          "example": "うわさでは、そのラーメン屋は閉店らしいです",
           "words": ["uwasa", "that-n", "raamenya", "heiten"]
         },
         {
@@ -2434,7 +2458,7 @@
             "en": "Looking at the crowd: around the station it looks crowded."
           },
           "accept": ["^(?:えき|駅)の(?:あたり|辺り)は(?:こんでいる|混んでいる)みたいです$"],
-          "example": "えきのあたりはこんでいるみたいです",
+          "example": "駅のあたりはこんでいるみたいです",
           "words": ["station", "atari", "kondeiru"]
         },
         {
@@ -2446,7 +2470,7 @@
             "en": "Say apparently tomorrow's event is also going to be crowded."
           },
           "accept": ["^(?:どうやら)(?:あした|明日)の(?:いべんと)も(?:こむ|混む)らしいです$"],
-          "example": "どうやらあしたのイベントもこむらしいです",
+          "example": "どうやら明日のイベントもこむらしいです",
           "words": ["douyara", "tomorrow", "ibento", "komu-v"]
         },
         {
@@ -2458,7 +2482,7 @@
             "en": "Guess from the white street: apparently it snowed during the night."
           },
           "accept": ["^(?:どうやら)(?:よる|夜)に(?:ゆき|雪)が(?:ふった|降った)ようです$"],
-          "example": "どうやらよるにゆきがふったようです",
+          "example": "どうやら夜に雪が降ったようです",
           "words": ["douyara", "night", "snow", "futta"]
         },
         {
@@ -2469,25 +2493,25 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["suutsukeesu", "omosugimasu"],
-          "trains": "sugimasu",
+          "words": ["okayama", "masukatto", "oishisou"],
+          "trains": "sou-mitame",
           "meaning": {
-            "id": "Kopernya terlalu berat.",
-            "en": "The suitcase is too heavy."
+            "id": "Anggur muscat Okayama kelihatannya enak.",
+            "en": "Okayama muscat grapes look delicious."
           },
-          "tokens": ["スーツケース", "は", "おもすぎます"],
-          "distractors": ["へいてん"],
+          "tokens": ["岡山", "の", "マスカット", "は", "美味しそう", "です"],
+          "distractors": ["らしいよ"],
           "key": "four-405-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["taifuu"],
-          "jp": "たいふう",
+          "words": ["uwasa"],
+          "jp": "うわさ",
           "choices": [
             {
-              "id": "angin topan",
-              "en": "typhoon"
+              "id": "rumor, kabar angin",
+              "en": "rumor"
             },
             {
               "id": "sungguh, benar-benar",
@@ -2504,29 +2528,97 @@
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["momo", "jamu", "zerii", "oishisou"],
+          "trains": "sou-mitame",
+          "meaning": {
+            "id": "Selai persik maupun jelinya kelihatannya enak.",
+            "en": "Both the peach jam and jelly look delicious."
+          },
+          "tokens": ["桃", "の", "ジャム", "も", "ゼリー", "も", "美味しそう", "です"],
+          "distractors": ["らしいよ"],
+          "key": "four-408-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["suutsukeesu", "omosugimasu"],
+          "trains": "sugimasu",
+          "meaning": {
+            "id": "Kopernya terlalu berat.",
+            "en": "The suitcase is too heavy."
+          },
+          "tokens": ["スーツケース", "は", "重すぎます"],
+          "distractors": ["どうやら"],
+          "key": "four-422-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["odori"],
+          "meaning": {
+            "id": "tarian",
+            "en": "dance"
+          },
+          "choices": ["おどり", "ほんとうに", "雲"],
+          "answer": 0,
+          "key": "four-423-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["pareedo"],
+          "jp": "パレード",
+          "choices": [
+            {
+              "id": "parade, pawai",
+              "en": "parade"
+            },
+            {
+              "id": "sungguh, benar-benar",
+              "en": "really, truly"
+            },
+            {
+              "id": "petir, guntur",
+              "en": "thunder, lightning"
+            }
+          ],
+          "answer": 0,
+          "key": "four-445-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["netto"],
+          "jp": "ネット",
+          "choices": [
+            {
+              "id": "internet",
+              "en": "the internet"
+            },
+            {
+              "id": "sungguh, benar-benar",
+              "en": "really, truly"
+            },
+            {
+              "id": "kedai ramen",
+              "en": "ramen shop"
+            }
+          ],
+          "answer": 0,
+          "key": "four-447-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["kanji-n", "yomeru", "naru-mashita"],
           "trains": "youni-narimashita",
           "meaning": {
             "id": "Sekarang saya sudah bisa membaca kanji.",
             "en": "I have become able to read kanji."
           },
-          "tokens": ["かんじ", "が", "よめる", "ように", "なりました"],
-          "distractors": ["どうやら"],
-          "key": "four-408-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["teacher", "kaiwa", "hanaseru", "naru-mashita"],
-          "trains": "youni-narimashita",
-          "meaning": {
-            "id": "Sekarang saya sudah bisa bercakap dengan guru.",
-            "en": "I have become able to chat with the teacher."
-          },
-          "tokens": ["せんせい", "と", "かいわ", "が", "はなせる", "ように", "なりました"],
-          "distractors": ["らしいよ"],
-          "alternatives": [["かいわ", "が", "せんせい", "と", "はなせる", "ように", "なりました"]],
-          "key": "four-422-l06"
+          "tokens": ["かんじ", "が", "読める", "ように", "なりました"],
+          "distractors": ["閉店"],
+          "key": "four-424-l06"
         },
         {
           "kind": "drill",
@@ -2536,9 +2628,18 @@
             "id": "prakiraan, ramalan",
             "en": "forecast"
           },
-          "choices": ["よほう", "ほんとうに", "ぎょうれつ"],
+          "choices": ["予報", "ほんとうに", "ぎょうれつ"],
           "answer": 0,
-          "key": "four-423-l04"
+          "key": "four-425-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["raamenya"],
+          "jp": "ラーメン屋",
+          "choices": ["ラーメン屋", "ほんとうに", "かみなり"],
+          "answer": 0,
+          "key": "four-448-l02j"
         },
         {
           "kind": "drill",
@@ -2560,42 +2661,21 @@
             }
           ],
           "answer": 0,
-          "key": "four-445-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ibento"],
-          "jp": "イベント",
-          "choices": [
-            {
-              "id": "acara, event",
-              "en": "event"
-            },
-            {
-              "id": "sungguh, benar-benar",
-              "en": "really, truly"
-            },
-            {
-              "id": "awan",
-              "en": "cloud"
-            }
-          ],
-          "answer": 0,
-          "key": "four-447-l02"
+          "key": "four-455-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hatsuon", "nareru-v", "naru-mashita"],
+          "words": ["teacher", "kaiwa", "hanaseru", "naru-mashita"],
           "trains": "youni-narimashita",
           "meaning": {
-            "id": "Sekarang saya mulai terbiasa dengan pelafalannya.",
-            "en": "I have started getting used to the pronunciation."
+            "id": "Sekarang saya sudah bisa bercakap dengan guru.",
+            "en": "I have become able to chat with the teacher."
           },
-          "tokens": ["はつおん", "に", "なれる", "ように", "なりました"],
-          "distractors": ["ラーメンや"],
-          "key": "four-424-l06"
+          "tokens": ["先生", "と", "会話", "が", "話せる", "ように", "なりました"],
+          "distractors": ["ぎょうれつ"],
+          "alternatives": [["会話", "が", "先生", "と", "話せる", "ように", "なりました"]],
+          "key": "four-426-l06"
         },
         {
           "kind": "drill",
@@ -2605,22 +2685,35 @@
             "id": "internet",
             "en": "the internet"
           },
-          "choices": ["ネット", "ほんとうに", "ラーメンや"],
+          "choices": ["ネット", "ほんとうに", "ラーメン屋"],
           "answer": 0,
-          "key": "four-427-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["raamenya"],
-          "jp": "ラーメンや",
-          "choices": ["ラーメンや", "ほんとうに", "かみなり"],
-          "answer": 0,
-          "key": "four-448-l02j"
+          "key": "four-429-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["yohou"],
+          "jp": "予報",
+          "choices": [
+            {
+              "id": "prakiraan, ramalan",
+              "en": "forecast"
+            },
+            {
+              "id": "sungguh, benar-benar",
+              "en": "really, truly"
+            },
+            {
+              "id": "antrean panjang",
+              "en": "long line, queue"
+            }
+          ],
+          "answer": 0,
+          "key": "four-450-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["posutaa"],
           "jp": "ポスター",
           "choices": [
@@ -2635,74 +2728,6 @@
             {
               "id": "awan",
               "en": "cloud"
-            }
-          ],
-          "answer": 0,
-          "key": "four-455-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["uwasa"],
-          "meaning": {
-            "id": "rumor, kabar angin",
-            "en": "rumor"
-          },
-          "choices": ["うわさ", "ほんとうに", "どうやら"],
-          "answer": 0,
-          "key": "four-425-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kaiwa", "hanaseru", "classroom", "kayotteimasu"],
-          "meaning": {
-            "id": "Supaya bisa bercakap-cakap, saya rutin datang ke kelas.",
-            "en": "I attend class regularly so that I can hold conversations."
-          },
-          "tokens": ["かいわ", "が", "はなせる", "ように、", "きょうしつ", "へ", "かよっています"],
-          "distractors": ["ラーメンや"],
-          "key": "four-426-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["netto"],
-          "jp": "ネット",
-          "choices": [
-            {
-              "id": "internet",
-              "en": "the internet"
-            },
-            {
-              "id": "sungguh, benar-benar",
-              "en": "really, truly"
-            },
-            {
-              "id": "kedai ramen",
-              "en": "ramen shop"
-            }
-          ],
-          "answer": 0,
-          "key": "four-450-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["pareedo"],
-          "jp": "パレード",
-          "choices": [
-            {
-              "id": "parade, pawai",
-              "en": "parade"
-            },
-            {
-              "id": "sungguh, benar-benar",
-              "en": "really, truly"
-            },
-            {
-              "id": "petir, guntur",
-              "en": "thunder, lightning"
             }
           ],
           "answer": 0,
@@ -2732,11 +2757,11 @@
             "four-445-l03",
             "four-447-l02",
             "four-424-l06",
-            "four-427-l04",
+            "four-425-l04",
             "four-448-l02j",
             "four-455-l03",
-            "four-425-l04",
             "four-426-l06",
+            "four-429-l04",
             "four-450-l03",
             "four-452-l02"
           ]
@@ -2760,7 +2785,7 @@
             "en": "Say apparently tomorrow's event is also going to be crowded."
           },
           "accept": ["^(?:どうやら)(?:あした|明日)の(?:いべんと)も(?:こむ|混む)らしいです$"],
-          "example": "どうやらあしたのイベントもこむらしいです",
+          "example": "どうやら明日のイベントもこむらしいです",
           "words": ["douyara", "tomorrow", "ibento", "komu-v"]
         },
         {
@@ -2772,7 +2797,7 @@
             "en": "Guess from the white street: apparently it snowed during the night."
           },
           "accept": ["^(?:どうやら)(?:よる|夜)に(?:ゆき|雪)が(?:ふった|降った)ようです$"],
-          "example": "どうやらよるにゆきがふったようです",
+          "example": "どうやら夜に雪が降ったようです",
           "words": ["douyara", "night", "snow", "futta"]
         },
         {
@@ -2786,7 +2811,7 @@
           "accept": [
             "^(?:うわさ|噂)では(?:その)(?:らーめんや|らーめん屋)は(?:へいてん|閉店)らしいです$"
           ],
-          "example": "うわさでは、そのラーメンやはへいてんらしいです",
+          "example": "うわさでは、そのラーメン屋は閉店らしいです",
           "words": ["uwasa", "that-n", "raamenya", "heiten"]
         },
         {
@@ -2810,7 +2835,7 @@
             {
               "pattern": "rashii",
               "words": ["uwasa", "that-n", "raamenya", "heiten"],
-              "jp": "うわさでは、そのラーメンやはへいてんらしいです",
+              "jp": "うわさでは、そのラーメン屋は閉店らしいです",
               "meaning": {
                 "id": "Menurut rumor, katanya kedai ramen itu tutup.",
                 "en": "Rumor has it that ramen shop is closing."
@@ -2819,7 +2844,7 @@
             {
               "pattern": "you-mitai",
               "words": ["douyara", "night", "snow", "futta"],
-              "jp": "どうやらよるにゆきがふったようです",
+              "jp": "どうやら夜に雪が降ったようです",
               "meaning": {
                 "id": "Tampaknya tadi malam turun salju.",
                 "en": "Apparently it snowed during the night."
@@ -2831,7 +2856,7 @@
               {
                 "pattern": "rashii",
                 "words": ["uwasa", "that-n", "raamenya", "heiten"],
-                "jp": "うわさでは、そのラーメンやはへいてんらしいです",
+                "jp": "うわさでは、そのラーメン屋は閉店らしいです",
                 "meaning": {
                   "id": "Menurut rumor, katanya kedai ramen itu tutup.",
                   "en": "Rumor has it that ramen shop is closing."
@@ -2840,7 +2865,7 @@
               {
                 "pattern": "you-mitai",
                 "words": ["douyara", "night", "snow", "futta"],
-                "jp": "どうやらよるにゆきがふったようです",
+                "jp": "どうやら夜に雪が降ったようです",
                 "meaning": {
                   "id": "Tampaknya tadi malam turun salju.",
                   "en": "Apparently it snowed during the night."
@@ -2851,7 +2876,7 @@
               {
                 "pattern": "rashii",
                 "words": ["netto", "delicious", "raamenya", "gyouretsu", "can-v", "rashiiyo"],
-                "jp": "ネットによると、おいしいラーメンやはぎょうれつができるらしいよ",
+                "jp": "ネットによると、おいしいラーメン屋はぎょうれつが出来るらしいよ",
                 "meaning": {
                   "id": "Menurut internet, katanya kedai ramen enak itu selalu ada antrean panjang lho.",
                   "en": "According to the internet, that delicious ramen shop gets a long line."
@@ -2860,7 +2885,7 @@
               {
                 "pattern": "you-mitai",
                 "words": ["douyara", "night", "snow", "futta"],
-                "jp": "どうやらよるにゆきがふったようです",
+                "jp": "どうやら夜に雪が降ったようです",
                 "meaning": {
                   "id": "Tampaknya tadi malam turun salju.",
                   "en": "Apparently it snowed during the night."
@@ -2871,7 +2896,7 @@
               {
                 "pattern": "rashii",
                 "words": ["uwasa", "that-n", "raamenya", "heiten"],
-                "jp": "うわさでは、そのラーメンやはへいてんらしいです",
+                "jp": "うわさでは、そのラーメン屋は閉店らしいです",
                 "meaning": {
                   "id": "Menurut rumor, katanya kedai ramen itu tutup.",
                   "en": "Rumor has it that ramen shop is closing."
@@ -2880,7 +2905,7 @@
               {
                 "pattern": "you-mitai",
                 "words": ["kumo", "many-a", "wind", "strong-a"],
-                "jp": "くもがおおいし、かぜがつよいみたいです",
+                "jp": "雲が多いし、風が強いみたいです",
                 "meaning": {
                   "id": "Awannya banyak, dan sepertinya anginnya kencang.",
                   "en": "There are lots of clouds, and it looks like the wind is strong."
@@ -2892,21 +2917,67 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kurashiki", "travel", "chokinshiteimasu"],
-          "trains": "tameni-noni",
+          "words": ["hatsuon", "nareru-v", "naru-mashita"],
+          "trains": "youni-narimashita",
           "meaning": {
-            "id": "Demi perjalanan ke Kurashiki, saya sedang menabung.",
-            "en": "I am saving money for the trip to Kurashiki."
+            "id": "Sekarang saya mulai terbiasa dengan pelafalannya.",
+            "en": "I have started getting used to the pronunciation."
           },
-          "tokens": ["くらしき", "の", "りょこう", "のために、", "ちょきんしています"],
-          "distractors": ["へいてん"],
+          "tokens": ["発音", "に", "なれる", "ように", "なりました"],
+          "distractors": ["ぎょうれつ"],
           "key": "palm-466-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["netto"],
+          "jp": "ネット",
+          "choices": [
+            {
+              "id": "internet",
+              "en": "the internet"
+            },
+            {
+              "id": "sungguh, benar-benar",
+              "en": "really, truly"
+            },
+            {
+              "id": "kedai ramen",
+              "en": "ramen shop"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-475-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["uwasa"],
+          "meaning": {
+            "id": "rumor, kabar angin",
+            "en": "rumor"
+          },
+          "choices": ["うわさ", "ほんとうに", "どうやら"],
+          "answer": 0,
+          "key": "palm-476-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kaiwa", "hanaseru", "classroom", "kayotteimasu"],
+          "meaning": {
+            "id": "Supaya bisa bercakap-cakap, saya rutin datang ke kelas.",
+            "en": "I attend class regularly so that I can hold conversations."
+          },
+          "tokens": ["会話", "が", "話せる", "ように、", "きょうしつ", "へ", "通っています"],
+          "distractors": ["ラーメン屋"],
+          "key": "palm-467-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["kion"],
-          "jp": "きおん",
+          "jp": "気温",
           "choices": [
             {
               "id": "suhu udara",
@@ -2922,42 +2993,17 @@
             }
           ],
           "answer": 0,
-          "key": "palm-475-l03"
+          "key": "palm-477-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
+          "type": "L03",
           "words": ["posutaa"],
-          "meaning": {
-            "id": "poster",
-            "en": "poster"
-          },
-          "choices": ["ポスター", "ほんとうに", "くも"],
-          "answer": 0,
-          "key": "palm-476-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "apuri", "kanji-n", "learn-v", "convenient"],
-          "trains": "tameni-noni",
-          "meaning": {
-            "id": "Aplikasi ini praktis untuk belajar kanji.",
-            "en": "This app is convenient for learning kanji."
-          },
-          "tokens": ["この", "アプリ", "は", "かんじ", "を", "ならう", "のに", "べんり", "です"],
-          "distractors": ["らしいよ"],
-          "key": "palm-467-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["odori"],
-          "jp": "おどり",
+          "jp": "ポスター",
           "choices": [
             {
-              "id": "tarian",
-              "en": "dance"
+              "id": "poster",
+              "en": "poster"
             },
             {
               "id": "sungguh, benar-benar",
@@ -2969,41 +3015,19 @@
             }
           ],
           "answer": 0,
-          "key": "palm-477-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sagaru-v"],
-          "jp": "さがる",
-          "choices": [
-            {
-              "id": "turun (suhu/harga)",
-              "en": "to drop, to go down"
-            },
-            {
-              "id": "naik (suhu/harga)",
-              "en": "to rise, to go up"
-            },
-            {
-              "id": "bertambah",
-              "en": "to increase"
-            }
-          ],
-          "answer": 0,
           "key": "palm-480-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kion"],
+          "words": ["sagaru-v"],
           "meaning": {
-            "id": "suhu udara",
-            "en": "air temperature"
+            "id": "turun (suhu/harga)",
+            "en": "to drop, to go down"
           },
-          "choices": ["きおん", "ほんとうに", "どうやら"],
+          "choices": ["下がる", "上がる", "ふえる"],
           "answer": 0,
-          "key": "palm-481-l04"
+          "key": "palm-491-l04"
         }
       ],
       "sessions": [
@@ -3021,7 +3045,7 @@
             "palm-477-l02",
             "palm-write-b2",
             "palm-480-l03",
-            "palm-481-l04"
+            "palm-491-l04"
           ]
         }
       ]
@@ -3043,7 +3067,7 @@
             "en": "Say apparently tomorrow's event is also going to be crowded."
           },
           "accept": ["^(?:どうやら)(?:あした|明日)の(?:いべんと)も(?:こむ|混む)らしいです$"],
-          "example": "どうやらあしたのイベントもこむらしいです",
+          "example": "どうやら明日のイベントもこむらしいです",
           "words": ["douyara", "tomorrow", "ibento", "komu-v"]
         },
         {
@@ -3055,7 +3079,7 @@
             "en": "Look at the sky: there are lots of clouds, and it looks like the wind is strong."
           },
           "accept": ["^(?:くも|雲)が(?:おおい|多い)し(?:かぜ|風)が(?:つよい|強い)みたいです$"],
-          "example": "くもがおおいし、かぜがつよいみたいです",
+          "example": "雲が多いし、風が強いみたいです",
           "words": ["kumo", "many-a", "wind", "strong-a"]
         },
         {
@@ -3069,7 +3093,7 @@
           "accept": [
             "^(?:うわさ|噂)では(?:その)(?:らーめんや|らーめん屋)は(?:へいてん|閉店)らしいです$"
           ],
-          "example": "うわさでは、そのラーメンやはへいてんらしいです",
+          "example": "うわさでは、そのラーメン屋は閉店らしいです",
           "words": ["uwasa", "that-n", "raamenya", "heiten"]
         },
         {
@@ -3081,7 +3105,7 @@
             "en": "Looking at the crowd: around the station it looks crowded."
           },
           "accept": ["^(?:えき|駅)の(?:あたり|辺り)は(?:こんでいる|混んでいる)みたいです$"],
-          "example": "えきのあたりはこんでいるみたいです",
+          "example": "駅のあたりはこんでいるみたいです",
           "words": ["station", "atari", "kondeiru"]
         },
         {
@@ -3091,7 +3115,7 @@
             {
               "pattern": "you-mitai",
               "words": ["kumo", "many-a", "wind", "strong-a"],
-              "jp": "くもがおおいし、かぜがつよいみたいです",
+              "jp": "雲が多いし、風が強いみたいです",
               "meaning": {
                 "id": "Awannya banyak, dan sepertinya anginnya kencang.",
                 "en": "There are lots of clouds, and it looks like the wind is strong."
@@ -3100,7 +3124,7 @@
             {
               "pattern": "rashii",
               "words": ["douyara", "tomorrow", "ibento", "komu-v"],
-              "jp": "どうやらあしたのイベントもこむらしいです",
+              "jp": "どうやら明日のイベントもこむらしいです",
               "meaning": {
                 "id": "Tampaknya acara besok juga katanya bakal ramai.",
                 "en": "Apparently tomorrow's event is also going to be crowded."
@@ -3112,7 +3136,7 @@
               {
                 "pattern": "you-mitai",
                 "words": ["kumo", "many-a", "wind", "strong-a"],
-                "jp": "くもがおおいし、かぜがつよいみたいです",
+                "jp": "雲が多いし、風が強いみたいです",
                 "meaning": {
                   "id": "Awannya banyak, dan sepertinya anginnya kencang.",
                   "en": "There are lots of clouds, and it looks like the wind is strong."
@@ -3121,7 +3145,7 @@
               {
                 "pattern": "rashii",
                 "words": ["douyara", "tomorrow", "ibento", "komu-v"],
-                "jp": "どうやらあしたのイベントもこむらしいです",
+                "jp": "どうやら明日のイベントもこむらしいです",
                 "meaning": {
                   "id": "Tampaknya acara besok juga katanya bakal ramai.",
                   "en": "Apparently tomorrow's event is also going to be crowded."
@@ -3132,7 +3156,7 @@
               {
                 "pattern": "you-mitai",
                 "words": ["douyara", "night", "snow", "futta"],
-                "jp": "どうやらよるにゆきがふったようです",
+                "jp": "どうやら夜に雪が降ったようです",
                 "meaning": {
                   "id": "Tampaknya tadi malam turun salju.",
                   "en": "Apparently it snowed during the night."
@@ -3141,7 +3165,7 @@
               {
                 "pattern": "rashii",
                 "words": ["douyara", "tomorrow", "ibento", "komu-v"],
-                "jp": "どうやらあしたのイベントもこむらしいです",
+                "jp": "どうやら明日のイベントもこむらしいです",
                 "meaning": {
                   "id": "Tampaknya acara besok juga katanya bakal ramai.",
                   "en": "Apparently tomorrow's event is also going to be crowded."
@@ -3152,7 +3176,7 @@
               {
                 "pattern": "you-mitai",
                 "words": ["kumo", "many-a", "wind", "strong-a"],
-                "jp": "くもがおおいし、かぜがつよいみたいです",
+                "jp": "雲が多いし、風が強いみたいです",
                 "meaning": {
                   "id": "Awannya banyak, dan sepertinya anginnya kencang.",
                   "en": "There are lots of clouds, and it looks like the wind is strong."
@@ -3161,7 +3185,7 @@
               {
                 "pattern": "rashii",
                 "words": ["uwasa", "that-n", "raamenya", "heiten"],
-                "jp": "うわさでは、そのラーメンやはへいてんらしいです",
+                "jp": "うわさでは、そのラーメン屋は閉店らしいです",
                 "meaning": {
                   "id": "Menurut rumor, katanya kedai ramen itu tutup.",
                   "en": "Rumor has it that ramen shop is closing."
@@ -3188,12 +3212,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sagaru-v"],
+          "words": ["posutaa"],
           "meaning": {
-            "id": "turun (suhu/harga)",
-            "en": "to drop, to go down"
+            "id": "poster",
+            "en": "poster"
           },
-          "choices": ["さがる", "あがる", "ふえる"],
+          "choices": ["ポスター", "ほんとうに", "雲"],
           "answer": 0,
           "key": "review-497-l04"
         },
@@ -3206,27 +3230,27 @@
             "id": "Jangan-jangan sepertinya mau ada petir.",
             "en": "It seems thunder might be coming."
           },
-          "tokens": ["もしかしたら", "かみなり", "が", "くる", "みたいです"],
-          "distractors": ["らしいよ"],
+          "tokens": ["もしかしたら", "かみなり", "が", "来る", "みたいです"],
+          "distractors": ["どうやら"],
           "key": "review-500-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yohou"],
-          "jp": "よほう",
+          "words": ["sagaru-v"],
+          "jp": "下がる",
           "choices": [
             {
-              "id": "prakiraan, ramalan",
-              "en": "forecast"
+              "id": "turun (suhu/harga)",
+              "en": "to drop, to go down"
             },
             {
-              "id": "sungguh, benar-benar",
-              "en": "really, truly"
+              "id": "naik (suhu/harga)",
+              "en": "to rise, to go up"
             },
             {
-              "id": "antrean panjang",
-              "en": "long line, queue"
+              "id": "bertambah",
+              "en": "to increase"
             }
           ],
           "answer": 0,
@@ -3235,53 +3259,45 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["agaru-v"],
+          "words": ["kion"],
           "meaning": {
-            "id": "naik (suhu/harga)",
-            "en": "to rise, to go up"
+            "id": "suhu udara",
+            "en": "air temperature"
           },
-          "choices": ["あがる", "さがる", "なれる"],
+          "choices": ["気温", "ほんとうに", "どうやら"],
           "answer": 0,
           "key": "review-502-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["difficult-a", "kanji-n", "yomeru", "apuri", "use-masu"],
+          "words": ["kurashiki", "travel", "chokinshiteimasu"],
+          "trains": "tameni-noni",
           "meaning": {
-            "id": "Supaya bisa membaca kanji sulit, saya memakai aplikasi.",
-            "en": "I use an app so that I can read difficult kanji."
+            "id": "Demi perjalanan ke Kurashiki, saya sedang menabung.",
+            "en": "I am saving money for the trip to Kurashiki."
           },
-          "tokens": [
-            "むずかしい",
-            "かんじ",
-            "が",
-            "よめる",
-            "ように、",
-            "アプリ",
-            "を",
-            "つかいます"
-          ],
-          "distractors": ["ラーメンや"],
+          "tokens": ["くらしき", "の", "旅行", "のために、", "貯金しています"],
+          "distractors": ["らしいよ"],
           "key": "review-505-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["agaru-v"],
-          "jp": "あがる",
+          "words": ["kion"],
+          "jp": "気温",
           "choices": [
             {
-              "id": "naik (suhu/harga)",
-              "en": "to rise, to go up"
+              "id": "suhu udara",
+              "en": "air temperature"
             },
             {
-              "id": "turun (suhu/harga)",
-              "en": "to drop, to go down"
+              "id": "sungguh, benar-benar",
+              "en": "really, truly"
             },
             {
-              "id": "terbiasa",
-              "en": "to get used to"
+              "id": "tampaknya, sepertinya",
+              "en": "apparently, it seems"
             }
           ],
           "answer": 0,

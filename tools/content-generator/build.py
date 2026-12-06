@@ -27,6 +27,7 @@ from kana_stage import FAMILIAR_LOANWORDS, MAX_MORA, WORD_BANKS  # noqa: E402
 import letters  # noqa: E402
 import n4exam  # noqa: E402
 import n5exam  # noqa: E402
+import ejaan  # noqa: E402
 from paw01 import PAW01  # noqa: E402
 from paw02 import PAW02  # noqa: E402
 from paw03 import PAW03  # noqa: E402
@@ -390,6 +391,20 @@ def write(root):
                 'meaning': carrier['meaning'],
             })
             known_words.add(carrier['jp'])
+    # G45: ejaan berkanji kata Paw yang dipakai di kalimat, dengan bacaan kana katanya.
+    read_words = {entry['jp'] for entry in glossary} | {
+        form for i in core.ITEMS.values() if i['type'] == 'vocab' and not i.get('letter')
+        for form in [i['jp'], i.get('kanji')] if form}
+    for spelling, readings in ejaan.USED.items():
+        # Kanji berbacaan ganda (時 じ/とき) tidak diberi entri tunggal; bacaannya dari entri gabungan (時、, 何です).
+        if spelling in read_words or spelling in ejaan.DEFAULT_READING:
+            continue
+        kana, entry = next(iter(readings.items()))
+        gloss = {'jp': spelling, 'kana': kana, 'romaji': core.romaji_of(kana), 'meaning': entry['meaning']['id']}
+        if len(spelling) > 1:
+            gloss['form'] = True
+        glossary.append(gloss)
+        read_words.add(spelling)
     dump(f'{root}/glossary.json', glossary)
 
     units_dir = f'{root}/units'

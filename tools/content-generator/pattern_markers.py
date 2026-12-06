@@ -7,6 +7,8 @@ import re
 import sys
 from pathlib import Path
 
+from ejaan import kana_of
+
 V = '[うくぐすつぬぶむる]'
 NA = '(?:べんり|じょうぶ|しずか|きれい|ゆうめい|にぎやか|ふべん|げんき|すてき|ひま|たいへん|しんせつ|かんたん|だいじょうぶ|とくい|にがて|すき|きらい)'
 TE = '[てで]'
@@ -98,7 +100,7 @@ def lines_of(node):
 def mislabeled(paw):
     markers = MARKERS.get(paw['id'], {})
     return sorted({(line['pattern'], line['jp']) for line in lines_of(paw['steps'])
-                   if line['pattern'] in markers and not re.search(markers[line['pattern']], hira(line['jp']))})
+                   if line['pattern'] in markers and not re.search(markers[line['pattern']], hira(kana_of(line['jp'])))})
 
 
 if __name__ == '__main__':

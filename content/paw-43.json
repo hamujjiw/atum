@@ -296,7 +296,7 @@
             {
               "pattern": "ikou",
               "words": ["tomorrow", "kurashiki", "ikou-v"],
-              "jp": "あしたくらしきへいこう",
+              "jp": "明日くらしきへ行こう",
               "meaning": {
                 "id": "Besok ayo pergi ke Kurashiki.",
                 "en": "Let's go to Kurashiki tomorrow."
@@ -305,7 +305,7 @@
             {
               "pattern": "ikou",
               "words": ["summer-break", "naoshima", "ikou-v", "omotteimasu"],
-              "jp": "なつやすみになおしまへいこうとおもっています",
+              "jp": "夏休みになおしまへ行こうと思っています",
               "meaning": {
                 "id": "Saat libur musim panas saya berniat pergi ke Naoshima.",
                 "en": "I'm thinking of going to Naoshima over summer break."
@@ -324,7 +324,7 @@
             "en": "Casually invite your friend to go to Kurashiki tomorrow."
           },
           "accept": ["^(?:あした|明日)(?:くらしき|倉敷)へ(?:いこう|行こう)$"],
-          "example": "あしたくらしきへいこう",
+          "example": "明日くらしきへ行こう",
           "words": ["tomorrow", "kurashiki", "ikou-v"]
         },
         {
@@ -338,7 +338,7 @@
           "accept": [
             "^(?:なつやすみ|夏休み)に(?:なおしま|直島)へ(?:いこう|行こう)と(?:おもっています|思っています)$"
           ],
-          "example": "なつやすみになおしまへいこうとおもっています",
+          "example": "夏休みになおしまへ行こうと思っています",
           "words": ["summer-break", "naoshima", "ikou-v", "omotteimasu"]
         },
         {
@@ -370,8 +370,8 @@
             "id": "Saya beli tiket terlebih dahulu.",
             "en": "I'll buy the ticket in advance."
           },
-          "tokens": ["あらかじめ", "きっぷ", "を", "かって", "おきます"],
-          "distractors": ["くらしき"],
+          "tokens": ["あらかじめ", "きっぷ", "を", "買って", "おきます"],
+          "distractors": ["行こう"],
           "key": "one-02-l06"
         },
         {
@@ -405,7 +405,7 @@
             "id": "Lampu dan AC-nya saya biarkan begitu saja.",
             "en": "I'll leave the lights and AC as they are."
           },
-          "before": "でんき",
+          "before": "電気",
           "after": "エアコンはそのままにしておきます",
           "choices": ["と", "は", "も"],
           "answer": 0,
@@ -442,8 +442,8 @@
             "id": "Saya pesan ryokan dulu sebagai persiapan.",
             "en": "I'll reserve the ryokan in advance."
           },
-          "tokens": ["りょかん", "を", "よやくして", "おきます"],
-          "distractors": ["なおしま"],
+          "tokens": ["旅館", "を", "よやくして", "おきます"],
+          "distractors": ["空いた"],
           "key": "one-07-l06"
         },
         {
@@ -456,7 +456,7 @@
             "en": "I'll buy the ticket in advance."
           },
           "before": "あらかじめきっぷ",
-          "after": "かっておきます",
+          "after": "買っておきます",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-03-l09"
@@ -514,9 +514,9 @@
             "id": "Lampu dan AC-nya saya biarkan begitu saja.",
             "en": "I'll leave the lights and AC as they are."
           },
-          "tokens": ["でんき", "と", "エアコン", "は", "そのまま", "にしておきます"],
-          "distractors": ["すく"],
-          "alternatives": [["エアコン", "は", "でんき", "と", "そのまま", "にしておきます"]],
+          "tokens": ["電気", "と", "エアコン", "は", "そのまま", "にしておきます"],
+          "distractors": ["くらしき"],
+          "alternatives": [["エアコン", "は", "電気", "と", "そのまま", "にしておきます"]],
           "key": "one-12-l06"
         },
         {
@@ -529,7 +529,7 @@
             "en": "Oh no, I left my key behind."
           },
           "before": "かぎ",
-          "after": "わすれてしまいました",
+          "after": "忘れてしまいました",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-13-l09"
@@ -565,8 +565,15 @@
             "id": "Saat libur musim panas saya berniat pergi ke Naoshima.",
             "en": "I'm thinking of going to Naoshima over summer break."
           },
-          "tokens": ["なつやすみ", "に", "なおしま", "へ", "いこう", "と", "おもっています"],
+          "tokens": ["夏休み", "に", "なおしま", "へ", "行こう", "と", "思っています"],
           "distractors": ["まよった"],
+          "alternatives": [
+            ["夏休み", "に", "行こう", "と", "なおしま", "へ", "思っています"],
+            ["なおしま", "へ", "夏休み", "に", "行こう", "と", "思っています"],
+            ["なおしま", "へ", "行こう", "と", "夏休み", "に", "思っています"],
+            ["行こう", "と", "夏休み", "に", "なおしま", "へ", "思っています"],
+            ["行こう", "と", "なおしま", "へ", "夏休み", "に", "思っています"]
+          ],
           "key": "one-47-l06"
         },
         {
@@ -590,8 +597,8 @@
             "id": "Aduh, kunci saya ketinggalan.",
             "en": "Oh no, I left my key behind."
           },
-          "tokens": ["かぎ", "を", "わすれて", "しまいました"],
-          "distractors": ["くらしき"],
+          "tokens": ["かぎ", "を", "忘れて", "しまいました"],
+          "distractors": ["決まる"],
           "key": "one-49-l06"
         },
         {
@@ -603,8 +610,8 @@
             "id": "Besok ayo pergi ke Kurashiki.",
             "en": "Let's go to Kurashiki tomorrow."
           },
-          "before": "あしたくらしき",
-          "after": "いこう",
+          "before": "明日くらしき",
+          "after": "行こう",
           "choices": ["へ", "は", "も"],
           "answer": 0,
           "key": "one-54-l09"
@@ -636,7 +643,7 @@
             "en": "At the café I read a book while drinking coffee."
           },
           "before": "カフェ",
-          "after": "コーヒーをのみながら、ほんをよみます",
+          "after": "コーヒーを飲みながら、本を読みます",
           "choices": ["で", "は", "も"],
           "answer": 0,
           "key": "one-60-l09"
@@ -646,15 +653,15 @@
           "type": "L06",
           "words": ["eakon", "kowarete"],
           "trains": "te-shimaimashita",
-          "jp": "エアコンがこわれてしまいました",
+          "jp": "エアコンが壊れてしまいました",
           "meaning": {
             "id": "Yah, AC-nya rusak.",
             "en": "Oh no, the air conditioner broke."
           },
           "decoys": [
             {
-              "id": "Naoshima",
-              "en": "Naoshima"
+              "id": "pertama kali",
+              "en": "for the first time"
             }
           ],
           "key": "one-50-l06j"
@@ -667,7 +674,7 @@
             "id": "diputuskan",
             "en": "to be decided"
           },
-          "choices": ["きまる", "ならべる", "かたづける"],
+          "choices": ["決まる", "ならべる", "かたづける"],
           "answer": 0,
           "key": "one-61-l04"
         },
@@ -681,7 +688,7 @@
             "en": "The service is good, and the staff are kind too."
           },
           "before": "サービス",
-          "after": "よいし、しんせつだし",
+          "after": "よいし、親切だし",
           "choices": ["も", "の", "が"],
           "answer": 0,
           "key": "one-63-l09"
@@ -695,8 +702,8 @@
             "id": "Besok ayo pergi ke Kurashiki.",
             "en": "Let's go to Kurashiki tomorrow."
           },
-          "tokens": ["あした", "くらしき", "へ", "いこう"],
-          "distractors": ["けいかく"],
+          "tokens": ["明日", "くらしき", "へ", "行こう"],
+          "distractors": ["なおしま"],
           "key": "one-83-l06"
         },
         {
@@ -708,8 +715,8 @@
             "id": "Saya sudah menghabiskan semua kibidango.",
             "en": "I finished eating all the kibidango."
           },
-          "tokens": ["きびだんご", "を", "ぜんぶ", "たべて", "しまいました"],
-          "distractors": ["おもっています"],
+          "tokens": ["きびだんご", "を", "全部", "食べて", "しまいました"],
+          "distractors": ["決まる"],
           "key": "one-85-l06"
         },
         {
@@ -739,15 +746,15 @@
           "type": "L06",
           "words": ["tomorrow", "kurashiki", "ikou-v"],
           "trains": "ikou",
-          "jp": "あしたくらしきへいこう",
+          "jp": "明日くらしきへ行こう",
           "meaning": {
             "id": "Besok ayo pergi ke Kurashiki.",
             "en": "Let's go to Kurashiki tomorrow."
           },
           "decoys": [
             {
-              "id": "rencana",
-              "en": "plan"
+              "id": "Naoshima",
+              "en": "Naoshima"
             }
           ],
           "key": "one-84-l06j"
@@ -760,7 +767,7 @@
             "id": "rencana",
             "en": "plan"
           },
-          "choices": ["けいかく", "ガイドブック", "よてい"],
+          "choices": ["計画", "ガイドブック", "予定"],
           "answer": 0,
           "key": "one-94-l04"
         },
@@ -769,7 +776,7 @@
           "type": "L06",
           "words": ["summer-break", "naoshima", "ikou-v", "omotteimasu"],
           "trains": "ikou",
-          "jp": "なつやすみになおしまへいこうとおもっています",
+          "jp": "夏休みになおしまへ行こうと思っています",
           "meaning": {
             "id": "Saat libur musim panas saya berniat pergi ke Naoshima.",
             "en": "I'm thinking of going to Naoshima over summer break."
@@ -808,7 +815,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["kimaru-v"],
-          "jp": "きまる",
+          "jp": "決まる",
           "choices": [
             {
               "id": "diputuskan",
@@ -834,7 +841,7 @@
             "id": "jadwal, rencana",
             "en": "schedule, plan"
           },
-          "choices": ["よてい", "ガイドブック", "けいかく"],
+          "choices": ["予定", "ガイドブック", "計画"],
           "answer": 0,
           "key": "one-104-l04"
         },
@@ -891,8 +898,8 @@
             "id": "Yah, saya salah jalan.",
             "en": "Oh no, I took the wrong road."
           },
-          "tokens": ["みち", "を", "まちがえて", "しまいました"],
-          "distractors": ["きまる"],
+          "tokens": ["道", "を", "間違えて", "しまいました"],
+          "distractors": ["行こう"],
           "key": "one-132-l06"
         },
         {
@@ -922,15 +929,15 @@
           "type": "L06",
           "words": ["taoru", "oite"],
           "trains": "te-okimasu",
-          "jp": "タオルをここにおいておきます",
+          "jp": "タオルをここに置いておきます",
           "meaning": {
             "id": "Saya taruh handuknya di sini dulu.",
             "en": "I'll put the towels here in advance."
           },
           "decoys": [
             {
-              "id": "jadwal, rencana",
-              "en": "schedule, plan"
+              "id": "diputuskan",
+              "en": "to be decided"
             }
           ],
           "key": "one-133-l06j"
@@ -943,7 +950,7 @@
             "id": "ayo pergi (volisional)",
             "en": "let's go"
           },
-          "choices": ["いこう", "きめよう", "たべよう"],
+          "choices": ["行こう", "決めよう", "食べよう"],
           "answer": 0,
           "key": "one-143-l04"
         },
@@ -956,8 +963,8 @@
             "id": "Yah, AC-nya rusak.",
             "en": "Oh no, the air conditioner broke."
           },
-          "tokens": ["エアコン", "が", "こわれて", "しまいました"],
-          "distractors": ["なおしま"],
+          "tokens": ["エアコン", "が", "壊れて", "しまいました"],
+          "distractors": ["計画"],
           "key": "one-134-l06"
         },
         {
@@ -1038,7 +1045,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["ikou-v"],
-          "jp": "いこう",
+          "jp": "行こう",
           "choices": [
             {
               "id": "ayo pergi (volisional)",
@@ -1065,8 +1072,8 @@
             "id": "Saya taruh handuknya di sini dulu.",
             "en": "I'll put the towels here in advance."
           },
-          "tokens": ["タオル", "をここに", "おいて", "おきます"],
-          "distractors": ["けいかく"],
+          "tokens": ["タオル", "をここに", "置いて", "おきます"],
+          "distractors": ["思っています"],
           "key": "one-178-l06"
         },
         {
@@ -1074,15 +1081,15 @@
           "type": "L06",
           "words": ["prep-n", "room", "katazukete"],
           "trains": "te-okimasu",
-          "jp": "じゅんびのへやをかたづけておきます",
+          "jp": "じゅんびの部屋をかたづけておきます",
           "meaning": {
             "id": "Saya bereskan kamar untuk persiapan.",
             "en": "I'll tidy up the room to get ready."
           },
           "decoys": [
             {
-              "id": "jadwal, rencana",
-              "en": "schedule, plan"
+              "id": "sedang berpikir/berniat",
+              "en": "am thinking of"
             }
           ],
           "key": "one-179-l06j"
@@ -1143,8 +1150,8 @@
             "id": "Saya bereskan kamar untuk persiapan.",
             "en": "I'll tidy up the room to get ready."
           },
-          "tokens": ["じゅんび", "の", "へや", "を", "かたづけて", "おきます"],
-          "distractors": ["けいかく"],
+          "tokens": ["じゅんび", "の", "部屋", "を", "かたづけて", "おきます"],
+          "distractors": ["行こう"],
           "key": "one-181-l06"
         },
         {
@@ -1173,7 +1180,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["ikou-v"],
-          "jp": "いこう",
+          "jp": "行こう",
           "choices": [
             {
               "id": "ayo pergi (volisional)",
@@ -1207,7 +1214,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["kimaru-v"],
-          "jp": "きまる",
+          "jp": "決まる",
           "choices": [
             {
               "id": "diputuskan",
@@ -1229,7 +1236,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["tabete"],
-          "jp": "たべて",
+          "jp": "食べて",
           "choices": [
             {
               "id": "makan (bentuk -te)",
@@ -1256,8 +1263,8 @@
             "id": "Dekat dari stasiun, lagipula tenang.",
             "en": "It's near the station, and besides it's quiet."
           },
-          "tokens": ["えき", "から", "ちかい", "です、", "それに", "しずか", "です"],
-          "distractors": ["くらしき"],
+          "tokens": ["駅", "から", "近い", "です、", "それに", "静か", "です"],
+          "distractors": ["思っています"],
           "key": "one-227-l06"
         },
         {
@@ -1268,7 +1275,7 @@
             "id": "rute wisata",
             "en": "course, route"
           },
-          "choices": ["コース", "ガイドブック", "よてい"],
+          "choices": ["コース", "ガイドブック", "予定"],
           "answer": 0,
           "key": "one-238-l04"
         },
@@ -1281,8 +1288,8 @@
             "id": "Karena tenang, saya belajar di kafe ini.",
             "en": "Because it's quiet, I study at this café."
           },
-          "tokens": ["しずか", "だから、", "この", "カフェ", "で", "べんきょうします"],
-          "distractors": ["きまる"],
+          "tokens": ["静か", "だから、", "この", "カフェ", "で", "勉強します"],
+          "distractors": ["決まる"],
           "key": "one-228-l06"
         },
         {
@@ -1316,15 +1323,15 @@
             "id": "Karena ramai, saya pergi bersama teman.",
             "en": "Because it's lively, I go with my friend."
           },
-          "tokens": ["にぎやか", "だから、", "ともだち", "と", "いきます"],
-          "distractors": ["いこう"],
+          "tokens": ["にぎやか", "だから、", "友だち", "と", "行きます"],
+          "distractors": ["思っています"],
           "key": "one-229-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["wasurete"],
-          "jp": "わすれて",
+          "jp": "忘れて",
           "choices": [
             {
               "id": "lupa (bentuk -te)",
@@ -1356,8 +1363,8 @@
             "id": "Jendelanya sudah dibuka (sengaja).",
             "en": "The window has been left open."
           },
-          "tokens": ["まど", "が", "あけて", "あります"],
-          "distractors": ["おもっています"],
+          "tokens": ["窓", "が", "開けて", "あります"],
+          "distractors": ["行こう"],
           "key": "one-230-l06"
         },
         {
@@ -1368,7 +1375,7 @@
             "id": "membereskan",
             "en": "to tidy up"
           },
-          "choices": ["かたづける", "きまる", "ならべる"],
+          "choices": ["かたづける", "決まる", "ならべる"],
           "answer": 0,
           "key": "one-243-l04"
         },
@@ -1376,7 +1383,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["keikaku"],
-          "jp": "けいかく",
+          "jp": "計画",
           "choices": [
             {
               "id": "rencana",
@@ -1398,7 +1405,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["kowarete"],
-          "jp": "こわれて",
+          "jp": "壊れて",
           "choices": [
             {
               "id": "rusak (bentuk -te)",
@@ -1455,7 +1462,7 @@
                 {
                   "pattern": "ikou",
                   "words": ["tomorrow", "kurashiki", "ikou-v"],
-                  "jp": "あしたくらしきへいこう",
+                  "jp": "明日くらしきへ行こう",
                   "meaning": {
                     "id": "Besok ayo pergi ke Kurashiki.",
                     "en": "Let's go to Kurashiki tomorrow."
@@ -1464,7 +1471,7 @@
                 {
                   "pattern": "ikou",
                   "words": ["summer-break", "naoshima", "ikou-v", "omotteimasu"],
-                  "jp": "なつやすみになおしまへいこうとおもっています",
+                  "jp": "夏休みになおしまへ行こうと思っています",
                   "meaning": {
                     "id": "Saat libur musim panas saya berniat pergi ke Naoshima.",
                     "en": "I'm thinking of going to Naoshima over summer break."
@@ -1599,7 +1606,7 @@
             {
               "pattern": "tsumori",
               "words": ["minato", "boat", "island", "go-v"],
-              "jp": "みなとからふねでしまへいくつもりです",
+              "jp": "港から船で島へ行くつもりです",
               "meaning": {
                 "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
                 "en": "I plan to take a boat from the port to the island."
@@ -1608,7 +1615,7 @@
             {
               "pattern": "tsumori",
               "words": ["naoshima", "ryokan", "stay-v"],
-              "jp": "なおしまでりょかんにとまるつもりです",
+              "jp": "なおしまで旅館にとまるつもりです",
               "meaning": {
                 "id": "Saya berencana menginap di ryokan di Naoshima.",
                 "en": "I plan to stay at a ryokan on Naoshima."
@@ -1627,7 +1634,7 @@
             "en": "Say you plan to take a boat from the port to the island."
           },
           "accept": ["^(?:みなと|港)から(?:ふね|船)で(?:しま|島)へ(?:いく|行く)つもりです$"],
-          "example": "みなとからふねでしまへいくつもりです",
+          "example": "港から船で島へ行くつもりです",
           "words": ["minato", "boat", "island", "go-v"]
         },
         {
@@ -1639,7 +1646,7 @@
             "en": "Say tomorrow you don't plan to go anywhere."
           },
           "accept": ["^(?:あした|明日)は(?:どこ)へも(?:いかない|行かない)つもりです$"],
-          "example": "あしたはどこへもいかないつもりです",
+          "example": "明日はどこへも行かないつもりです",
           "words": ["tomorrow", "where", "go-nai"]
         },
         {
@@ -1663,7 +1670,7 @@
           "words": ["where", "go-v"],
           "trains": "ndesuka",
           "choiceTrains": ["ndesuka", "tsumori"],
-          "jp": "どこへいくんですか",
+          "jp": "どこへ行くんですか",
           "choices": [
             {
               "id": "Kamu mau pergi ke mana?",
@@ -1690,9 +1697,9 @@
             "id": "Saya berencana menginap di ryokan di Naoshima.",
             "en": "I plan to stay at a ryokan on Naoshima."
           },
-          "tokens": ["なおしま", "で", "りょかん", "に", "とまる", "つもりです"],
-          "distractors": ["きまる"],
-          "alternatives": [["りょかん", "に", "なおしま", "で", "とまる", "つもりです"]],
+          "tokens": ["なおしま", "で", "旅館", "に", "とまる", "つもりです"],
+          "distractors": ["日帰り"],
+          "alternatives": [["旅館", "に", "なおしま", "で", "とまる", "つもりです"]],
           "key": "two-284-l06"
         },
         {
@@ -1704,8 +1711,8 @@
             "id": "Besok saya berencana tidak pergi ke mana-mana.",
             "en": "Tomorrow I don't plan to go anywhere."
           },
-          "before": "あした",
-          "after": "どこへもいかないつもりです",
+          "before": "明日",
+          "after": "どこへも行かないつもりです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-290-l09"
@@ -1716,7 +1723,7 @@
           "words": ["where", "go-v"],
           "trains": "ndesuka",
           "choiceTrains": ["ndesuka", "tsumori"],
-          "jp": "どこへいくんですか",
+          "jp": "どこへ行くんですか",
           "choices": [
             {
               "id": "Kamu mau pergi ke mana?",
@@ -1738,7 +1745,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["minato"],
-          "jp": "みなと",
+          "jp": "港",
           "choices": [
             {
               "id": "pelabuhan",
@@ -1766,7 +1773,7 @@
             "en": "I plan to stay at a ryokan on Naoshima."
           },
           "before": "なおしま",
-          "after": "りょかんにとまるつもりです",
+          "after": "旅館にとまるつもりです",
           "choices": ["で", "は", "も"],
           "answer": 0,
           "key": "two-285-l09"
@@ -1780,20 +1787,20 @@
             "id": "Di kamar sudah ditaruh handuk.",
             "en": "Towels have been placed in the room."
           },
-          "tokens": ["へや", "に", "タオル", "が", "おいて", "あります"],
-          "distractors": ["くらしき"],
-          "alternatives": [["タオル", "が", "へや", "に", "おいて", "あります"]],
+          "tokens": ["部屋", "に", "タオル", "が", "置いて", "あります"],
+          "distractors": ["なおしま"],
+          "alternatives": [["タオル", "が", "部屋", "に", "置いて", "あります"]],
           "key": "two-294-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["keikaku"],
-          "jp": "けいかく",
+          "type": "L02",
+          "words": ["yotei"],
+          "jp": "予定",
           "choices": [
             {
-              "id": "rencana",
-              "en": "plan"
+              "id": "jadwal, rencana",
+              "en": "schedule, plan"
             },
             {
               "id": "pelabuhan",
@@ -1805,7 +1812,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-286-l03"
+          "key": "two-282-l02"
         },
         {
           "kind": "drill",
@@ -1816,14 +1823,14 @@
             "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
             "en": "I plan to take a boat from the port to the island."
           },
-          "tokens": ["みなと", "から", "ふね", "で", "しま", "へ", "いく", "つもりです"],
-          "distractors": ["くらしき"],
+          "tokens": ["港", "から", "船", "で", "島", "へ", "行く", "つもりです"],
+          "distractors": ["日帰り"],
           "alternatives": [
-            ["みなと", "から", "しま", "へ", "ふね", "で", "いく", "つもりです"],
-            ["ふね", "で", "みなと", "から", "しま", "へ", "いく", "つもりです"],
-            ["ふね", "で", "しま", "へ", "みなと", "から", "いく", "つもりです"],
-            ["しま", "へ", "みなと", "から", "ふね", "で", "いく", "つもりです"],
-            ["しま", "へ", "ふね", "で", "みなと", "から", "いく", "つもりです"]
+            ["港", "から", "島", "へ", "船", "で", "行く", "つもりです"],
+            ["船", "で", "港", "から", "島", "へ", "行く", "つもりです"],
+            ["船", "で", "島", "へ", "港", "から", "行く", "つもりです"],
+            ["島", "へ", "港", "から", "船", "で", "行く", "つもりです"],
+            ["島", "へ", "船", "で", "港", "から", "行く", "つもりです"]
           ],
           "key": "two-308-l06"
         },
@@ -1836,8 +1843,8 @@
             "id": "Besok saya berencana tidak pergi ke mana-mana.",
             "en": "Tomorrow I don't plan to go anywhere."
           },
-          "tokens": ["あした", "は", "どこ", "へも", "いかない", "つもりです"],
-          "distractors": ["みなと"],
+          "tokens": ["明日", "は", "どこ", "へも", "行かない", "つもりです"],
+          "distractors": ["楽しみ"],
           "key": "two-310-l06"
         },
         {
@@ -1848,7 +1855,7 @@
             "id": "pelabuhan",
             "en": "port, harbor"
           },
-          "choices": ["みなと", "まず", "さんぽ"],
+          "choices": ["港", "まず", "さんぽ"],
           "answer": 0,
           "key": "two-318-l04"
         },
@@ -1857,15 +1864,15 @@
           "type": "L06",
           "words": ["minato", "boat", "island", "go-v"],
           "trains": "tsumori",
-          "jp": "みなとからふねでしまへいくつもりです",
+          "jp": "港から船で島へ行くつもりです",
           "meaning": {
             "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
             "en": "I plan to take a boat from the port to the island."
           },
           "decoys": [
             {
-              "id": "Kurashiki",
-              "en": "Kurashiki"
+              "id": "perjalanan pulang-pergi sehari",
+              "en": "day trip"
             }
           ],
           "key": "two-309-l06j"
@@ -1876,11 +1883,11 @@
           "words": ["where", "go-v"],
           "trains": "ndesuka",
           "choiceTrains": ["ndesuka", "tsumori"],
-          "jp": "どこへいくんですか",
+          "jp": "どこへ行くんですか",
           "choices": [
-            "どこへいくんですか",
-            "つぎのバスていでおりるんですか",
-            "みなとからふねでしまへいくつもりです"
+            "どこへ行くんですか",
+            "次のバスていで降りるんですか",
+            "港から船で島へ行くつもりです"
           ],
           "answer": 0,
           "key": "two-342-l02j"
@@ -1890,15 +1897,15 @@
           "type": "L06",
           "words": ["naoshima", "ryokan", "stay-v"],
           "trains": "tsumori",
-          "jp": "なおしまでりょかんにとまるつもりです",
+          "jp": "なおしまで旅館にとまるつもりです",
           "meaning": {
             "id": "Saya berencana menginap di ryokan di Naoshima.",
             "en": "I plan to stay at a ryokan on Naoshima."
           },
           "decoys": [
             {
-              "id": "Kurashiki",
-              "en": "Kurashiki"
+              "id": "perjalanan pulang-pergi sehari",
+              "en": "day trip"
             }
           ],
           "key": "two-311-l06j"
@@ -1935,9 +1942,9 @@
             "en": "Tomorrow I don't plan to go anywhere."
           },
           "choices": [
-            "あしたはどこへもいかないつもりです",
-            "あしたはどこへもいかないつもりじゃないです",
-            "あしたはどこへもいかないつもりでした"
+            "明日はどこへも行かないつもりです",
+            "明日はどこへも行かないつもりじゃないです",
+            "明日はどこへも行かないつもりでした"
           ],
           "answer": 0,
           "key": "two-316-l04"
@@ -1951,9 +1958,9 @@
             "id": "Di ryokan futon-nya sudah ditata.",
             "en": "Futons have been laid out at the ryokan."
           },
-          "tokens": ["りょかん", "に", "ふとん", "が", "ならべて", "あります"],
-          "distractors": ["くらしき"],
-          "alternatives": [["ふとん", "が", "りょかん", "に", "ならべて", "あります"]],
+          "tokens": ["旅館", "に", "ふとん", "が", "ならべて", "あります"],
+          "distractors": ["日帰り"],
+          "alternatives": [["ふとん", "が", "旅館", "に", "ならべて", "あります"]],
           "key": "two-312-l06"
         },
         {
@@ -1967,12 +1974,34 @@
             "en": "Where are you headed?"
           },
           "choices": [
-            "どこへいくんですか",
-            "つぎのバスていでおりるんですか",
-            "みなとからふねでしまへいくつもりです"
+            "どこへ行くんですか",
+            "次のバスていで降りるんですか",
+            "港から船で島へ行くつもりです"
           ],
           "answer": 0,
           "key": "two-319-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sanpo-n"],
+          "jp": "さんぽ",
+          "choices": [
+            {
+              "id": "jalan-jalan santai",
+              "en": "a stroll, walk"
+            },
+            {
+              "id": "pertama-tama",
+              "en": "first of all"
+            },
+            {
+              "id": "pelabuhan",
+              "en": "port, harbor"
+            }
+          ],
+          "answer": 0,
+          "key": "two-345-l02"
         },
         {
           "kind": "drill",
@@ -1983,9 +2012,21 @@
             "id": "Pintunya sudah ditutup.",
             "en": "The door has been closed."
           },
-          "tokens": ["ドア", "が", "しめて", "あります"],
-          "distractors": ["みなと"],
-          "key": "two-314-l06"
+          "tokens": ["ドア", "が", "閉めて", "あります"],
+          "distractors": ["まず"],
+          "key": "two-349-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["higaeri"],
+          "meaning": {
+            "id": "perjalanan pulang-pergi sehari",
+            "en": "day trip"
+          },
+          "choices": ["日帰り", "次に", "れんきゅう"],
+          "answer": 0,
+          "key": "two-360-l04"
         },
         {
           "kind": "drill",
@@ -2008,32 +2049,7 @@
             "おいしい",
             "です"
           ],
-          "distractors": ["たのしみ"],
-          "key": "two-349-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["higaeri"],
-          "meaning": {
-            "id": "perjalanan pulang-pergi sehari",
-            "en": "day trip"
-          },
-          "choices": ["ひがえり", "つぎに", "れんきゅう"],
-          "answer": 0,
-          "key": "two-360-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["room", "katazukete"],
-          "trains": "te-arimasu",
-          "meaning": {
-            "id": "Kamarnya sudah dibereskan.",
-            "en": "The room has been tidied up."
-          },
-          "tokens": ["へや", "が", "かたづけて", "あります"],
-          "distractors": ["ひがえり"],
+          "distractors": ["楽しみ"],
           "key": "two-351-l06"
         },
         {
@@ -2061,21 +2077,21 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sounanda", "kafe", "work-v"],
-          "trains": "soreni-kara",
+          "words": ["room", "katazukete"],
+          "trains": "te-arimasu",
           "meaning": {
-            "id": "Oh gitu, kamu bekerja di kafe ya?",
-            "en": "Oh I see, you work at a café?"
+            "id": "Kamarnya sudah dibereskan.",
+            "en": "The room has been tidied up."
           },
-          "tokens": ["そうなんだ、", "カフェ", "で", "はたらく", "んですか"],
-          "distractors": ["つぎに"],
+          "tokens": ["部屋", "が", "かたづけて", "あります"],
+          "distractors": ["まず"],
           "key": "two-352-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["otoshite"],
-          "jp": "おとして",
+          "jp": "落として",
           "choices": [
             {
               "id": "menjatuhkan (bentuk -te)",
@@ -2098,15 +2114,15 @@
           "type": "L06",
           "words": ["tomorrow", "where", "go-nai"],
           "trains": "tsumori",
-          "jp": "あしたはどこへもいかないつもりです",
+          "jp": "明日はどこへも行かないつもりです",
           "meaning": {
             "id": "Besok saya berencana tidak pergi ke mana-mana.",
             "en": "Tomorrow I don't plan to go anywhere."
           },
           "decoys": [
             {
-              "id": "pelabuhan",
-              "en": "port, harbor"
+              "id": "menantikan, tidak sabar",
+              "en": "looking forward to"
             }
           ],
           "key": "two-350-l06j"
@@ -2126,30 +2142,8 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["minato"],
-          "jp": "みなと",
-          "choices": [
-            {
-              "id": "pelabuhan",
-              "en": "port, harbor"
-            },
-            {
-              "id": "pertama-tama",
-              "en": "first of all"
-            },
-            {
-              "id": "jalan-jalan santai",
-              "en": "a stroll, walk"
-            }
-          ],
-          "answer": 0,
-          "key": "two-366-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["higaeri"],
-          "jp": "ひがえり",
+          "jp": "日帰り",
           "choices": [
             {
               "id": "perjalanan pulang-pergi sehari",
@@ -2165,7 +2159,29 @@
             }
           ],
           "answer": 0,
-          "key": "two-364-l03"
+          "key": "two-366-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["machigaete"],
+          "jp": "間違えて",
+          "choices": [
+            {
+              "id": "keliru (bentuk -te)",
+              "en": "mistake (-te)"
+            },
+            {
+              "id": "makan (bentuk -te)",
+              "en": "eat (-te)"
+            },
+            {
+              "id": "menyimpan (bentuk -te)",
+              "en": "put away (-te)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-369-l03"
         }
       ],
       "sessions": [
@@ -2185,7 +2201,7 @@
                 {
                   "pattern": "tsumori",
                   "words": ["minato", "boat", "island", "go-v"],
-                  "jp": "みなとからふねでしまへいくつもりです",
+                  "jp": "港から船で島へ行くつもりです",
                   "meaning": {
                     "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
                     "en": "I plan to take a boat from the port to the island."
@@ -2194,7 +2210,7 @@
                 {
                   "pattern": "tsumori",
                   "words": ["naoshima", "ryokan", "stay-v"],
-                  "jp": "なおしまでりょかんにとまるつもりです",
+                  "jp": "なおしまで旅館にとまるつもりです",
                   "meaning": {
                     "id": "Saya berencana menginap di ryokan di Naoshima.",
                     "en": "I plan to stay at a ryokan on Naoshima."
@@ -2214,7 +2230,7 @@
             "two-281-l03",
             "two-285-l09",
             "two-294-l06",
-            "two-286-l03"
+            "two-282-l02"
           ]
         },
         {
@@ -2235,7 +2251,7 @@
             "two-316-l04",
             "two-312-l06",
             "two-319-l04",
-            "two-314-l06"
+            "two-345-l02"
           ]
         },
         {
@@ -2255,7 +2271,7 @@
             "two-350-l06j",
             "two-365-l04",
             "two-366-l02",
-            "two-364-l03"
+            "two-369-l03"
           ]
         }
       ]
@@ -2311,7 +2327,7 @@
             "en": "Suggest deciding the route with the guidebook."
           },
           "accept": ["^(?:がいどぶっく)で(?:こーす)を(?:きめよう|決めよう)$"],
-          "example": "ガイドブックでコースをきめよう",
+          "example": "ガイドブックでコースを決めよう",
           "words": ["gaidobukku", "koosu", "kimeyou-v"]
         },
         {
@@ -2323,7 +2339,7 @@
             "en": "Say you plan to make Kurashiki a day trip by train."
           },
           "accept": ["^(?:くらしき|倉敷)は(?:でんしゃ|電車)で(?:ひがえり|日帰り)にするつもりです$"],
-          "example": "くらしきはでんしゃでひがえりにするつもりです",
+          "example": "くらしきは電車で日帰りにするつもりです",
           "words": ["kurashiki", "train", "higaeri"]
         },
         {
@@ -2337,7 +2353,7 @@
           "accept": [
             "^(?:なつやすみ|夏休み)に(?:なおしま|直島)へ(?:いこう|行こう)と(?:おもっています|思っています)$"
           ],
-          "example": "なつやすみになおしまへいこうとおもっています",
+          "example": "夏休みになおしまへ行こうと思っています",
           "words": ["summer-break", "naoshima", "ikou-v", "omotteimasu"]
         },
         {
@@ -2348,14 +2364,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["music", "kikinagara", "study-masu"],
-          "trains": "nagara",
+          "words": ["sounanda", "kafe", "work-v"],
+          "trains": "soreni-kara",
           "meaning": {
-            "id": "Saya belajar sambil mendengarkan musik.",
-            "en": "I study while listening to music."
+            "id": "Oh gitu, kamu bekerja di kafe ya?",
+            "en": "Oh I see, you work at a café?"
           },
-          "tokens": ["おんがく", "を", "ききながら、", "べんきょうします"],
-          "distractors": ["くらしき"],
+          "tokens": ["そうなんだ、", "カフェ", "で", "働く", "んですか"],
+          "distractors": ["なおしま"],
           "key": "three-395-l06"
         },
         {
@@ -2366,31 +2382,44 @@
             "id": "ayo makan (volisional)",
             "en": "let's eat"
           },
-          "choices": ["たべよう", "のろう", "たべて"],
+          "choices": ["食べよう", "乗ろう", "食べて"],
           "answer": 0,
           "key": "three-412-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yotei"],
-          "jp": "よてい",
+          "words": ["gaidobukku"],
+          "jp": "ガイドブック",
           "choices": [
             {
-              "id": "jadwal, rencana",
-              "en": "schedule, plan"
+              "id": "buku panduan wisata",
+              "en": "guidebook"
             },
             {
               "id": "pertama-tama",
               "en": "first of all"
             },
             {
-              "id": "menantikan, tidak sabar",
-              "en": "looking forward to"
+              "id": "jadwal, rencana",
+              "en": "schedule, plan"
             }
           ],
           "answer": 0,
           "key": "three-397-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["music", "kikinagara", "study-masu"],
+          "trains": "nagara",
+          "meaning": {
+            "id": "Saya belajar sambil mendengarkan musik.",
+            "en": "I study while listening to music."
+          },
+          "tokens": ["音楽", "を", "聞きながら、", "勉強します"],
+          "distractors": ["思っています"],
+          "key": "three-398-l06"
         },
         {
           "kind": "drill",
@@ -2401,21 +2430,8 @@
             "id": "Di kafe saya membaca buku sambil minum kopi.",
             "en": "At the café I read a book while drinking coffee."
           },
-          "tokens": ["カフェ", "で", "コーヒー", "を", "のみながら、", "ほん", "を", "よみます"],
-          "distractors": ["くらしき"],
-          "key": "three-398-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["pafe", "tabenagara", "friend", "speak-masu"],
-          "trains": "nagara",
-          "meaning": {
-            "id": "Saya mengobrol dengan teman sambil makan parfait.",
-            "en": "I chat with my friend while eating a parfait."
-          },
-          "tokens": ["パフェ", "を", "たべながら、", "ともだち", "と", "はなします"],
-          "distractors": ["けいかく"],
+          "tokens": ["カフェ", "で", "コーヒー", "を", "飲みながら、", "本", "を", "読みます"],
+          "distractors": ["思っています"],
           "key": "three-415-l06"
         },
         {
@@ -2426,32 +2442,32 @@
             "id": "ayo putuskan (volisional)",
             "en": "let's decide"
           },
-          "choices": ["きめよう", "のろう", "とろう"],
+          "choices": ["決めよう", "乗ろう", "とろう"],
           "answer": 0,
           "key": "three-424-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["classroom", "memoshinagara", "listen-v"],
+          "words": ["pafe", "tabenagara", "friend", "speak-masu"],
           "trains": "nagara",
           "meaning": {
-            "id": "Di ruang kelas saya mendengarkan sambil mencatat.",
-            "en": "In the classroom I listen while taking notes."
+            "id": "Saya mengobrol dengan teman sambil makan parfait.",
+            "en": "I chat with my friend while eating a parfait."
           },
-          "tokens": ["きょうしつ", "で", "メモしながら", "きく"],
-          "distractors": ["なおしま"],
+          "tokens": ["パフェ", "を", "食べながら、", "友だち", "と", "話します"],
+          "distractors": ["行こう"],
           "key": "three-416-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yotei"],
-          "jp": "よてい",
+          "words": ["keikaku"],
+          "jp": "計画",
           "choices": [
             {
-              "id": "jadwal, rencana",
-              "en": "schedule, plan"
+              "id": "rencana",
+              "en": "plan"
             },
             {
               "id": "pertama-tama",
@@ -2468,43 +2484,33 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "kafe", "quiet", "waifai", "aru-masu"],
-          "trains": "shi-shi",
+          "words": ["classroom", "memoshinagara", "listen-v"],
+          "trains": "nagara",
           "meaning": {
-            "id": "Kafe ini tenang, ada Wi-Fi juga.",
-            "en": "This café is quiet, and it has Wi-Fi too."
+            "id": "Di ruang kelas saya mendengarkan sambil mencatat.",
+            "en": "In the classroom I listen while taking notes."
           },
-          "tokens": [
-            "この",
-            "カフェ",
-            "は",
-            "しずか",
-            "だし、",
-            "ワイファイ",
-            "も",
-            "あります",
-            "し"
-          ],
-          "distractors": ["くらしき"],
+          "tokens": ["きょうしつ", "で", "メモしながら", "聞く"],
+          "distractors": ["行こう"],
           "key": "three-417-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["gaidobukku"],
-          "jp": "ガイドブック",
+          "words": ["koosu"],
+          "jp": "コース",
           "choices": [
             {
-              "id": "buku panduan wisata",
-              "en": "guidebook"
+              "id": "rute wisata",
+              "en": "course, route"
             },
             {
               "id": "pertama-tama",
               "en": "first of all"
             },
             {
-              "id": "jadwal, rencana",
-              "en": "schedule, plan"
+              "id": "menantikan, tidak sabar",
+              "en": "looking forward to"
             }
           ],
           "answer": 0,
@@ -2518,9 +2524,75 @@
             "id": "ayo lakukan (volisional)",
             "en": "let's do"
           },
-          "choices": ["しよう", "のろう", "きめよう"],
+          "choices": ["しよう", "乗ろう", "決めよう"],
           "answer": 0,
           "key": "three-426-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yotei"],
+          "jp": "予定",
+          "choices": [
+            {
+              "id": "jadwal, rencana",
+              "en": "schedule, plan"
+            },
+            {
+              "id": "pertama-tama",
+              "en": "first of all"
+            },
+            {
+              "id": "menantikan, tidak sabar",
+              "en": "looking forward to"
+            }
+          ],
+          "answer": 0,
+          "key": "three-451-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kurashiki"],
+          "jp": "くらしき",
+          "choices": ["くらしき", "まず", "港"],
+          "answer": 0,
+          "key": "three-449-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["torou-v"],
+          "meaning": {
+            "id": "ayo foto (volisional)",
+            "en": "let's take (a photo)"
+          },
+          "choices": ["とろう", "乗ろう", "行こう"],
+          "answer": 0,
+          "key": "three-428-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "kafe", "quiet", "waifai", "aru-masu"],
+          "trains": "shi-shi",
+          "meaning": {
+            "id": "Kafe ini tenang, ada Wi-Fi juga.",
+            "en": "This café is quiet, and it has Wi-Fi too."
+          },
+          "tokens": [
+            "この",
+            "カフェ",
+            "は",
+            "静か",
+            "だし、",
+            "ワイファイ",
+            "も",
+            "あります",
+            "し"
+          ],
+          "distractors": ["くらしき"],
+          "key": "three-418-l06"
         },
         {
           "kind": "drill",
@@ -2531,18 +2603,9 @@
             "id": "Kamarnya luas, terang, dan menenangkan.",
             "en": "The room is spacious, bright, and relaxing."
           },
-          "tokens": ["へや", "は", "ひろい", "し、", "あかるい", "し、", "おちつく"],
-          "distractors": ["くらしき"],
-          "key": "three-418-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kurashiki"],
-          "jp": "くらしき",
-          "choices": ["くらしき", "まず", "みなと"],
-          "answer": 0,
-          "key": "three-449-l02j"
+          "tokens": ["部屋", "は", "ひろい", "し、", "明るい", "し、", "落ち着く"],
+          "distractors": ["思っています"],
+          "key": "three-456-l06"
         },
         {
           "kind": "drill",
@@ -2564,19 +2627,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-451-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["torou-v"],
-          "meaning": {
-            "id": "ayo foto (volisional)",
-            "en": "let's take (a photo)"
-          },
-          "choices": ["とろう", "のろう", "いこう"],
-          "answer": 0,
-          "key": "three-428-l04"
+          "key": "three-465-l03"
         },
         {
           "kind": "drill",
@@ -2587,43 +2638,8 @@
             "id": "Dekat dari stasiun, praktis pula.",
             "en": "It's close to the station, and convenient too."
           },
-          "tokens": ["えき", "から", "ちかい", "し、", "べんり", "だし"],
-          "distractors": ["くらしき"],
-          "key": "three-456-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["koosu"],
-          "jp": "コース",
-          "choices": [
-            {
-              "id": "rute wisata",
-              "en": "course, route"
-            },
-            {
-              "id": "pertama-tama",
-              "en": "first of all"
-            },
-            {
-              "id": "menantikan, tidak sabar",
-              "en": "looking forward to"
-            }
-          ],
-          "answer": 0,
-          "key": "three-465-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["rajio", "kikinagara", "study-masu"],
-          "trains": "nagara",
-          "meaning": {
-            "id": "Saya belajar sambil mendengarkan radio.",
-            "en": "I study while listening to the radio."
-          },
-          "tokens": ["ラジオ", "を", "ききながら、", "べんきょうします"],
-          "distractors": ["なおしま"],
+          "tokens": ["駅", "から", "近い", "し、", "便利", "だし"],
+          "distractors": ["計画"],
           "key": "three-457-l06"
         },
         {
@@ -2634,63 +2650,28 @@
             "id": "biarkan begitu saja",
             "en": "as it is"
           },
-          "choices": ["そのまま", "まず", "みなと"],
+          "choices": ["そのまま", "まず", "港"],
           "answer": 0,
           "key": "three-466-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["saabisu", "good", "kind-na"],
-          "trains": "shi-shi",
+          "words": ["rajio", "kikinagara", "study-masu"],
+          "trains": "nagara",
           "meaning": {
-            "id": "Pelayanannya bagus, ramah pula.",
-            "en": "The service is good, and the staff are kind too."
+            "id": "Saya belajar sambil mendengarkan radio.",
+            "en": "I study while listening to the radio."
           },
-          "tokens": ["サービス", "も", "よい", "し、", "しんせつ", "だし"],
-          "distractors": ["けいかく"],
+          "tokens": ["ラジオ", "を", "聞きながら、", "勉強します"],
+          "distractors": ["行こう"],
           "key": "three-458-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["koosu"],
-          "jp": "コース",
-          "choices": [
-            {
-              "id": "rute wisata",
-              "en": "course, route"
-            },
-            {
-              "id": "pertama-tama",
-              "en": "first of all"
-            },
-            {
-              "id": "menantikan, tidak sabar",
-              "en": "looking forward to"
-            }
-          ],
-          "answer": 0,
-          "key": "three-467-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["pork", "taberaremasen"],
-          "trains": "kanou-neg",
-          "meaning": {
-            "id": "Saya tidak bisa makan daging babi.",
-            "en": "I can't eat pork."
-          },
-          "tokens": ["ぶたにく", "が", "たべられません"],
-          "distractors": ["くらしき"],
-          "key": "three-459-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["tabeyou-v"],
-          "jp": "たべよう",
+          "jp": "食べよう",
           "choices": [
             {
               "id": "ayo makan (volisional)",
@@ -2706,6 +2687,41 @@
             }
           ],
           "answer": 0,
+          "key": "three-467-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["saabisu", "good", "kind-na"],
+          "trains": "shi-shi",
+          "meaning": {
+            "id": "Pelayanannya bagus, ramah pula.",
+            "en": "The service is good, and the staff are kind too."
+          },
+          "tokens": ["サービス", "も", "よい", "し、", "親切", "だし"],
+          "distractors": ["思っています"],
+          "key": "three-459-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["koosu"],
+          "jp": "コース",
+          "choices": [
+            {
+              "id": "rute wisata",
+              "en": "course, route"
+            },
+            {
+              "id": "pertama-tama",
+              "en": "first of all"
+            },
+            {
+              "id": "menantikan, tidak sabar",
+              "en": "looking forward to"
+            }
+          ],
+          "answer": 0,
           "key": "three-469-l03"
         },
         {
@@ -2716,7 +2732,7 @@
             "id": "menyimpan (bentuk -te)",
             "en": "put away (-te)"
           },
-          "choices": ["しまって", "おとして", "こわれて"],
+          "choices": ["しまって", "落として", "壊れて"],
           "answer": 0,
           "key": "three-470-l04"
         },
@@ -2724,7 +2740,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["kimeyou-v"],
-          "jp": "きめよう",
+          "jp": "決めよう",
           "choices": [
             {
               "id": "ayo putuskan (volisional)",
@@ -2740,29 +2756,29 @@
             }
           ],
           "answer": 0,
-          "key": "three-475-l02"
+          "key": "three-471-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shiyou-v"],
-          "jp": "しよう",
+          "words": ["tabeyou-v"],
+          "jp": "食べよう",
           "choices": [
             {
-              "id": "ayo lakukan (volisional)",
-              "en": "let's do"
+              "id": "ayo makan (volisional)",
+              "en": "let's eat"
             },
             {
               "id": "ayo naik (volisional)",
               "en": "let's ride"
             },
             {
-              "id": "ayo putuskan (volisional)",
-              "en": "let's decide"
+              "id": "makan (bentuk -te)",
+              "en": "eat (-te)"
             }
           ],
           "answer": 0,
-          "key": "three-477-l03"
+          "key": "three-473-l03"
         },
         {
           "kind": "drill",
@@ -2772,7 +2788,7 @@
             "id": "makan (bentuk -te)",
             "en": "eat (-te)"
           },
-          "choices": ["たべて", "たべよう", "おとして"],
+          "choices": ["食べて", "食べよう", "落として"],
           "answer": 0,
           "key": "three-474-l04"
         }
@@ -2817,10 +2833,10 @@
             "three-417-l06",
             "three-448-l02",
             "three-426-l04",
-            "three-418-l06",
-            "three-449-l02j",
             "three-451-l03",
-            "three-428-l04"
+            "three-449-l02j",
+            "three-428-l04",
+            "three-418-l06"
           ]
         },
         {
@@ -2835,8 +2851,8 @@
             "three-459-l06",
             "three-469-l03",
             "three-470-l04",
-            "three-475-l02",
-            "three-477-l03",
+            "three-471-l02",
+            "three-473-l03",
             "three-474-l04"
           ]
         }
@@ -2857,7 +2873,7 @@
             {
               "pattern": "ikou",
               "words": ["tomorrow", "kurashiki", "ikou-v"],
-              "jp": "あしたくらしきへいこう",
+              "jp": "明日くらしきへ行こう",
               "meaning": {
                 "id": "Besok ayo pergi ke Kurashiki.",
                 "en": "Let's go to Kurashiki tomorrow."
@@ -2866,7 +2882,7 @@
             {
               "pattern": "tsumori",
               "words": ["minato", "boat", "island", "go-v"],
-              "jp": "みなとからふねでしまへいくつもりです",
+              "jp": "港から船で島へ行くつもりです",
               "meaning": {
                 "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
                 "en": "I plan to take a boat from the port to the island."
@@ -2878,7 +2894,7 @@
               {
                 "pattern": "ikou",
                 "words": ["tomorrow", "kurashiki", "ikou-v"],
-                "jp": "あしたくらしきへいこう",
+                "jp": "明日くらしきへ行こう",
                 "meaning": {
                   "id": "Besok ayo pergi ke Kurashiki.",
                   "en": "Let's go to Kurashiki tomorrow."
@@ -2887,7 +2903,7 @@
               {
                 "pattern": "tsumori",
                 "words": ["minato", "boat", "island", "go-v"],
-                "jp": "みなとからふねでしまへいくつもりです",
+                "jp": "港から船で島へ行くつもりです",
                 "meaning": {
                   "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
                   "en": "I plan to take a boat from the port to the island."
@@ -2898,7 +2914,7 @@
               {
                 "pattern": "ikou",
                 "words": ["kibidango", "tabeyou-v"],
-                "jp": "きびだんごをたべよう",
+                "jp": "きびだんごを食べよう",
                 "meaning": {
                   "id": "Ayo makan kibidango.",
                   "en": "Let's eat kibidango."
@@ -2907,7 +2923,7 @@
               {
                 "pattern": "tsumori",
                 "words": ["minato", "boat", "island", "go-v"],
-                "jp": "みなとからふねでしまへいくつもりです",
+                "jp": "港から船で島へ行くつもりです",
                 "meaning": {
                   "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
                   "en": "I plan to take a boat from the port to the island."
@@ -2918,7 +2934,7 @@
               {
                 "pattern": "ikou",
                 "words": ["tomorrow", "kurashiki", "ikou-v"],
-                "jp": "あしたくらしきへいこう",
+                "jp": "明日くらしきへ行こう",
                 "meaning": {
                   "id": "Besok ayo pergi ke Kurashiki.",
                   "en": "Let's go to Kurashiki tomorrow."
@@ -2927,7 +2943,7 @@
               {
                 "pattern": "tsumori",
                 "words": ["naoshima", "ryokan", "stay-v"],
-                "jp": "なおしまでりょかんにとまるつもりです",
+                "jp": "なおしまで旅館にとまるつもりです",
                 "meaning": {
                   "id": "Saya berencana menginap di ryokan di Naoshima.",
                   "en": "I plan to stay at a ryokan on Naoshima."
@@ -2945,7 +2961,7 @@
             "en": "Casually invite your friend to go to Kurashiki tomorrow."
           },
           "accept": ["^(?:あした|明日)(?:くらしき|倉敷)へ(?:いこう|行こう)$"],
-          "example": "あしたくらしきへいこう",
+          "example": "明日くらしきへ行こう",
           "words": ["tomorrow", "kurashiki", "ikou-v"]
         },
         {
@@ -2957,7 +2973,7 @@
             "en": "Say you plan to take a boat from the port to the island."
           },
           "accept": ["^(?:みなと|港)から(?:ふね|船)で(?:しま|島)へ(?:いく|行く)つもりです$"],
-          "example": "みなとからふねでしまへいくつもりです",
+          "example": "港から船で島へ行くつもりです",
           "words": ["minato", "boat", "island", "go-v"]
         },
         {
@@ -2967,7 +2983,7 @@
             {
               "pattern": "tsumori",
               "words": ["kurashiki", "train", "higaeri"],
-              "jp": "くらしきはでんしゃでひがえりにするつもりです",
+              "jp": "くらしきは電車で日帰りにするつもりです",
               "meaning": {
                 "id": "Untuk Kurashiki saya berencana perjalanan pulang-pergi sehari naik kereta.",
                 "en": "I plan to make Kurashiki a day trip by train."
@@ -2976,7 +2992,7 @@
             {
               "pattern": "ikou",
               "words": ["kibidango", "tabeyou-v"],
-              "jp": "きびだんごをたべよう",
+              "jp": "きびだんごを食べよう",
               "meaning": {
                 "id": "Ayo makan kibidango.",
                 "en": "Let's eat kibidango."
@@ -2988,7 +3004,7 @@
               {
                 "pattern": "tsumori",
                 "words": ["kurashiki", "train", "higaeri"],
-                "jp": "くらしきはでんしゃでひがえりにするつもりです",
+                "jp": "くらしきは電車で日帰りにするつもりです",
                 "meaning": {
                   "id": "Untuk Kurashiki saya berencana perjalanan pulang-pergi sehari naik kereta.",
                   "en": "I plan to make Kurashiki a day trip by train."
@@ -2997,7 +3013,7 @@
               {
                 "pattern": "ikou",
                 "words": ["kibidango", "tabeyou-v"],
-                "jp": "きびだんごをたべよう",
+                "jp": "きびだんごを食べよう",
                 "meaning": {
                   "id": "Ayo makan kibidango.",
                   "en": "Let's eat kibidango."
@@ -3008,7 +3024,7 @@
               {
                 "pattern": "tsumori",
                 "words": ["naoshima", "ryokan", "stay-v"],
-                "jp": "なおしまでりょかんにとまるつもりです",
+                "jp": "なおしまで旅館にとまるつもりです",
                 "meaning": {
                   "id": "Saya berencana menginap di ryokan di Naoshima.",
                   "en": "I plan to stay at a ryokan on Naoshima."
@@ -3017,7 +3033,7 @@
               {
                 "pattern": "ikou",
                 "words": ["kibidango", "tabeyou-v"],
-                "jp": "きびだんごをたべよう",
+                "jp": "きびだんごを食べよう",
                 "meaning": {
                   "id": "Ayo makan kibidango.",
                   "en": "Let's eat kibidango."
@@ -3028,7 +3044,7 @@
               {
                 "pattern": "tsumori",
                 "words": ["kurashiki", "train", "higaeri"],
-                "jp": "くらしきはでんしゃでひがえりにするつもりです",
+                "jp": "くらしきは電車で日帰りにするつもりです",
                 "meaning": {
                   "id": "Untuk Kurashiki saya berencana perjalanan pulang-pergi sehari naik kereta.",
                   "en": "I plan to make Kurashiki a day trip by train."
@@ -3037,7 +3053,7 @@
               {
                 "pattern": "ikou",
                 "words": ["tomorrow", "kurashiki", "ikou-v"],
-                "jp": "あしたくらしきへいこう",
+                "jp": "明日くらしきへ行こう",
                 "meaning": {
                   "id": "Besok ayo pergi ke Kurashiki.",
                   "en": "Let's go to Kurashiki tomorrow."
@@ -3057,7 +3073,7 @@
           "accept": [
             "^(?:なつやすみ|夏休み)に(?:なおしま|直島)へ(?:いこう|行こう)と(?:おもっています|思っています)$"
           ],
-          "example": "なつやすみになおしまへいこうとおもっています",
+          "example": "夏休みになおしまへ行こうと思っています",
           "words": ["summer-break", "naoshima", "ikou-v", "omotteimasu"]
         },
         {
@@ -3069,7 +3085,7 @@
             "en": "Say tomorrow you don't plan to go anywhere."
           },
           "accept": ["^(?:あした|明日)は(?:どこ)へも(?:いかない|行かない)つもりです$"],
-          "example": "あしたはどこへもいかないつもりです",
+          "example": "明日はどこへも行かないつもりです",
           "words": ["tomorrow", "where", "go-nai"]
         },
         {
@@ -3086,8 +3102,8 @@
             "id": "Untuk Kurashiki saya berencana perjalanan pulang-pergi sehari naik kereta.",
             "en": "I plan to make Kurashiki a day trip by train."
           },
-          "tokens": ["くらしき", "は", "でんしゃ", "で", "ひがえり", "にするつもりです"],
-          "distractors": ["よてい"],
+          "tokens": ["くらしき", "は", "電車", "で", "日帰り", "にするつもりです"],
+          "distractors": ["決まる"],
           "key": "four-510-l06"
         },
         {
@@ -3100,7 +3116,7 @@
             "en": "Let's eat kibidango."
           },
           "before": "きびだんご",
-          "after": "たべよう",
+          "after": "食べよう",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "four-515-l09"
@@ -3125,7 +3141,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-517-l02"
+          "key": "four-513-l02"
         },
         {
           "kind": "drill",
@@ -3138,9 +3154,9 @@
             "en": "Let's eat kibidango."
           },
           "choices": [
-            "きびだんごをたべよう",
-            "なつやすみになおしまへいこうとおもっています",
-            "きびだんごをぜんぶたべてしまいました"
+            "きびだんごを食べよう",
+            "夏休みになおしまへ行こうと思っています",
+            "きびだんごを全部食べてしまいました"
           ],
           "answer": 0,
           "key": "four-525-l04"
@@ -3148,21 +3164,21 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["spicy", "cooking", "not-at-all", "taberaremasen"],
+          "words": ["pork", "taberaremasen"],
           "trains": "kanou-neg",
           "meaning": {
-            "id": "Saya sama sekali tidak bisa makan masakan pedas.",
-            "en": "I can't eat spicy food at all."
+            "id": "Saya tidak bisa makan daging babi.",
+            "en": "I can't eat pork."
           },
-          "tokens": ["からい", "りょうり", "が", "ぜんぜん", "たべられません"],
-          "distractors": ["くらしき"],
+          "tokens": ["ぶたにく", "が", "食べられません"],
+          "distractors": ["決まる"],
           "key": "four-528-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["kimeyou-v"],
-          "jp": "きめよう",
+          "jp": "決めよう",
           "choices": [
             {
               "id": "ayo putuskan (volisional)",
@@ -3183,20 +3199,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tabeyou-v"],
-          "jp": "たべよう",
+          "words": ["torou-v"],
+          "jp": "とろう",
           "choices": [
             {
-              "id": "ayo makan (volisional)",
-              "en": "let's eat"
+              "id": "ayo foto (volisional)",
+              "en": "let's take (a photo)"
             },
             {
               "id": "ayo naik (volisional)",
               "en": "let's ride"
             },
             {
-              "id": "makan (bentuk -te)",
-              "en": "eat (-te)"
+              "id": "ayo pergi (volisional)",
+              "en": "let's go"
             }
           ],
           "answer": 0,
@@ -3211,8 +3227,8 @@
             "id": "Ayo makan kibidango.",
             "en": "Let's eat kibidango."
           },
-          "tokens": ["きびだんご", "を", "たべよう"],
-          "distractors": ["なおしま"],
+          "tokens": ["きびだんご", "を", "食べよう"],
+          "distractors": ["計画"],
           "key": "four-526-l06"
         },
         {
@@ -3223,7 +3239,7 @@
             "id": "ayo naik (volisional)",
             "en": "let's ride"
           },
-          "choices": ["のろう", "とろう", "きめよう"],
+          "choices": ["乗ろう", "とろう", "決めよう"],
           "answer": 0,
           "key": "four-527-l04"
         },
@@ -3232,9 +3248,78 @@
           "type": "L02",
           "words": ["naoshima"],
           "jp": "なおしま",
-          "choices": ["なおしま", "まず", "たのしみ"],
+          "choices": ["なおしま", "まず", "楽しみ"],
           "answer": 0,
           "key": "four-555-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shiyou-v"],
+          "jp": "しよう",
+          "choices": [
+            {
+              "id": "ayo lakukan (volisional)",
+              "en": "let's do"
+            },
+            {
+              "id": "ayo naik (volisional)",
+              "en": "let's ride"
+            },
+            {
+              "id": "ayo putuskan (volisional)",
+              "en": "let's decide"
+            }
+          ],
+          "answer": 0,
+          "key": "four-557-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["renkyuu"],
+          "meaning": {
+            "id": "libur panjang",
+            "en": "long holiday weekend"
+          },
+          "choices": ["れんきゅう", "次に", "日帰り"],
+          "answer": 0,
+          "key": "four-529-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["spicy", "cooking", "not-at-all", "taberaremasen"],
+          "trains": "kanou-neg",
+          "meaning": {
+            "id": "Saya sama sekali tidak bisa makan masakan pedas.",
+            "en": "I can't eat spicy food at all."
+          },
+          "tokens": ["からい", "料理", "が", "ぜんぜん", "食べられません"],
+          "distractors": ["決まる"],
+          "key": "four-530-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["norou-v"],
+          "jp": "乗ろう",
+          "choices": [
+            {
+              "id": "ayo naik (volisional)",
+              "en": "let's ride"
+            },
+            {
+              "id": "ayo foto (volisional)",
+              "en": "let's take (a photo)"
+            },
+            {
+              "id": "ayo putuskan (volisional)",
+              "en": "let's decide"
+            }
+          ],
+          "answer": 0,
+          "key": "four-559-l02"
         },
         {
           "kind": "drill",
@@ -3256,62 +3341,6 @@
             }
           ],
           "answer": 0,
-          "key": "four-557-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["renkyuu"],
-          "meaning": {
-            "id": "libur panjang",
-            "en": "long holiday weekend"
-          },
-          "choices": ["れんきゅう", "つぎに", "ひがえり"],
-          "answer": 0,
-          "key": "four-529-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["car", "untendekimasen"],
-          "trains": "kanou-neg",
-          "meaning": {
-            "id": "Saya tidak bisa menyetir mobil.",
-            "en": "I can't drive a car."
-          },
-          "tokens": ["くるま", "は", "うんてんできません"],
-          "distractors": ["なおしま"],
-          "key": "four-530-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ikou-v"],
-          "jp": "いこう",
-          "choices": ["いこう", "のろう", "しよう"],
-          "answer": 0,
-          "key": "four-560-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["norou-v"],
-          "jp": "のろう",
-          "choices": [
-            {
-              "id": "ayo naik (volisional)",
-              "en": "let's ride"
-            },
-            {
-              "id": "ayo foto (volisional)",
-              "en": "let's take (a photo)"
-            },
-            {
-              "id": "ayo putuskan (volisional)",
-              "en": "let's decide"
-            }
-          ],
-          "answer": 0,
           "key": "four-562-l03"
         }
       ],
@@ -3328,7 +3357,7 @@
             "four-515-l09",
             "s4-read-mix",
             "s4-write-b2",
-            "four-517-l02"
+            "four-513-l02"
           ]
         },
         {
@@ -3344,7 +3373,7 @@
             "four-557-l03",
             "four-529-l04",
             "four-530-l06",
-            "four-560-l02j",
+            "four-559-l02",
             "four-562-l03"
           ]
         }
@@ -3369,7 +3398,7 @@
           "accept": [
             "^(?:なつやすみ|夏休み)に(?:なおしま|直島)へ(?:いこう|行こう)と(?:おもっています|思っています)$"
           ],
-          "example": "なつやすみになおしまへいこうとおもっています",
+          "example": "夏休みになおしまへ行こうと思っています",
           "words": ["summer-break", "naoshima", "ikou-v", "omotteimasu"]
         },
         {
@@ -3381,7 +3410,7 @@
             "en": "Say tomorrow you don't plan to go anywhere."
           },
           "accept": ["^(?:あした|明日)は(?:どこ)へも(?:いかない|行かない)つもりです$"],
-          "example": "あしたはどこへもいかないつもりです",
+          "example": "明日はどこへも行かないつもりです",
           "words": ["tomorrow", "where", "go-nai"]
         },
         {
@@ -3405,7 +3434,7 @@
             "en": "Say you plan to stay at a ryokan on Naoshima."
           },
           "accept": ["^(?:なおしま|直島)で(?:りょかん|旅館)に(?:とまる|泊まる)つもりです$"],
-          "example": "なおしまでりょかんにとまるつもりです",
+          "example": "なおしまで旅館にとまるつもりです",
           "words": ["naoshima", "ryokan", "stay-v"]
         },
         {
@@ -3415,7 +3444,7 @@
             {
               "pattern": "ikou",
               "words": ["tomorrow", "kurashiki", "ikou-v"],
-              "jp": "あしたくらしきへいこう",
+              "jp": "明日くらしきへ行こう",
               "meaning": {
                 "id": "Besok ayo pergi ke Kurashiki.",
                 "en": "Let's go to Kurashiki tomorrow."
@@ -3424,7 +3453,7 @@
             {
               "pattern": "tsumori",
               "words": ["kurashiki", "train", "higaeri"],
-              "jp": "くらしきはでんしゃでひがえりにするつもりです",
+              "jp": "くらしきは電車で日帰りにするつもりです",
               "meaning": {
                 "id": "Untuk Kurashiki saya berencana perjalanan pulang-pergi sehari naik kereta.",
                 "en": "I plan to make Kurashiki a day trip by train."
@@ -3436,7 +3465,7 @@
               {
                 "pattern": "ikou",
                 "words": ["tomorrow", "kurashiki", "ikou-v"],
-                "jp": "あしたくらしきへいこう",
+                "jp": "明日くらしきへ行こう",
                 "meaning": {
                   "id": "Besok ayo pergi ke Kurashiki.",
                   "en": "Let's go to Kurashiki tomorrow."
@@ -3445,7 +3474,7 @@
               {
                 "pattern": "tsumori",
                 "words": ["kurashiki", "train", "higaeri"],
-                "jp": "くらしきはでんしゃでひがえりにするつもりです",
+                "jp": "くらしきは電車で日帰りにするつもりです",
                 "meaning": {
                   "id": "Untuk Kurashiki saya berencana perjalanan pulang-pergi sehari naik kereta.",
                   "en": "I plan to make Kurashiki a day trip by train."
@@ -3456,7 +3485,7 @@
               {
                 "pattern": "ikou",
                 "words": ["kibidango", "tabeyou-v"],
-                "jp": "きびだんごをたべよう",
+                "jp": "きびだんごを食べよう",
                 "meaning": {
                   "id": "Ayo makan kibidango.",
                   "en": "Let's eat kibidango."
@@ -3465,7 +3494,7 @@
               {
                 "pattern": "tsumori",
                 "words": ["kurashiki", "train", "higaeri"],
-                "jp": "くらしきはでんしゃでひがえりにするつもりです",
+                "jp": "くらしきは電車で日帰りにするつもりです",
                 "meaning": {
                   "id": "Untuk Kurashiki saya berencana perjalanan pulang-pergi sehari naik kereta.",
                   "en": "I plan to make Kurashiki a day trip by train."
@@ -3476,7 +3505,7 @@
               {
                 "pattern": "ikou",
                 "words": ["tomorrow", "kurashiki", "ikou-v"],
-                "jp": "あしたくらしきへいこう",
+                "jp": "明日くらしきへ行こう",
                 "meaning": {
                   "id": "Besok ayo pergi ke Kurashiki.",
                   "en": "Let's go to Kurashiki tomorrow."
@@ -3485,7 +3514,7 @@
               {
                 "pattern": "tsumori",
                 "words": ["naoshima", "ryokan", "stay-v"],
-                "jp": "なおしまでりょかんにとまるつもりです",
+                "jp": "なおしまで旅館にとまるつもりです",
                 "meaning": {
                   "id": "Saya berencana menginap di ryokan di Naoshima.",
                   "en": "I plan to stay at a ryokan on Naoshima."
@@ -3497,14 +3526,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["onaka-ippai", "already", "taberaremasen"],
-          "trains": "mou-kanou-neg",
+          "words": ["car", "untendekimasen"],
+          "trains": "kanou-neg",
           "meaning": {
-            "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
-            "en": "I'm completely full, I can't eat anymore."
+            "id": "Saya tidak bisa menyetir mobil.",
+            "en": "I can't drive a car."
           },
-          "tokens": ["おなかいっぱい", "です、", "もう", "たべられません"],
-          "distractors": ["けいかく"],
+          "tokens": ["車", "は", "運転できません"],
+          "distractors": ["行こう"],
           "key": "palm-569-l06"
         },
         {
@@ -3513,7 +3542,7 @@
           "words": ["kibidango", "tabeyou-v"],
           "trains": "ikou",
           "choiceTrains": ["ikou", "te-shimaimashita"],
-          "jp": "きびだんごをたべよう",
+          "jp": "きびだんごを食べよう",
           "choices": [
             {
               "id": "Ayo makan kibidango.",
@@ -3539,21 +3568,21 @@
             "id": "jalan-jalan santai",
             "en": "a stroll, walk"
           },
-          "choices": ["さんぽ", "まず", "みなと"],
+          "choices": ["さんぽ", "まず", "港"],
           "answer": 0,
           "key": "palm-582-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yokattara", "kibidango", "taberaremasu"],
+          "words": ["onaka-ippai", "already", "taberaremasen"],
           "trains": "mou-kanou-neg",
           "meaning": {
-            "id": "Kalau mau, kamu bisa makan kibidango lho.",
-            "en": "If you like, you can have some kibidango."
+            "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
+            "en": "I'm completely full, I can't eat anymore."
           },
-          "tokens": ["よかったら", "きびだんご", "が", "たべられます", "よ"],
-          "distractors": ["なおしま"],
+          "tokens": ["おなかいっぱい", "です、", "もう", "食べられません"],
+          "distractors": ["思っています"],
           "key": "palm-572-l06"
         },
         {
@@ -3562,7 +3591,7 @@
           "words": ["kibidango", "tabeyou-v"],
           "trains": "ikou",
           "choiceTrains": ["ikou", "te-shimaimashita"],
-          "jp": "きびだんごをたべよう",
+          "jp": "きびだんごを食べよう",
           "choices": [
             {
               "id": "Ayo makan kibidango.",
@@ -3583,20 +3612,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["renkyuu"],
-          "jp": "れんきゅう",
+          "words": ["norou-v"],
+          "jp": "乗ろう",
           "choices": [
             {
-              "id": "libur panjang",
-              "en": "long holiday weekend"
+              "id": "ayo naik (volisional)",
+              "en": "let's ride"
             },
             {
-              "id": "selanjutnya",
-              "en": "next, after that"
+              "id": "ayo foto (volisional)",
+              "en": "let's take (a photo)"
             },
             {
-              "id": "perjalanan pulang-pergi sehari",
-              "en": "day trip"
+              "id": "ayo putuskan (volisional)",
+              "en": "let's decide"
             }
           ],
           "answer": 0,
@@ -3610,7 +3639,7 @@
             "id": "menantikan, tidak sabar",
             "en": "looking forward to"
           },
-          "choices": ["たのしみ", "まず", "みなと"],
+          "choices": ["楽しみ", "まず", "港"],
           "answer": 0,
           "key": "palm-587-l04"
         }
@@ -3652,7 +3681,7 @@
             "en": "Suggest deciding the route with the guidebook."
           },
           "accept": ["^(?:がいどぶっく)で(?:こーす)を(?:きめよう|決めよう)$"],
-          "example": "ガイドブックでコースをきめよう",
+          "example": "ガイドブックでコースを決めよう",
           "words": ["gaidobukku", "koosu", "kimeyou-v"]
         },
         {
@@ -3664,7 +3693,7 @@
             "en": "Say you plan to make Kurashiki a day trip by train."
           },
           "accept": ["^(?:くらしき|倉敷)は(?:でんしゃ|電車)で(?:ひがえり|日帰り)にするつもりです$"],
-          "example": "くらしきはでんしゃでひがえりにするつもりです",
+          "example": "くらしきは電車で日帰りにするつもりです",
           "words": ["kurashiki", "train", "higaeri"]
         },
         {
@@ -3676,7 +3705,7 @@
             "en": "Casually invite your friend to go to Kurashiki tomorrow."
           },
           "accept": ["^(?:あした|明日)(?:くらしき|倉敷)へ(?:いこう|行こう)$"],
-          "example": "あしたくらしきへいこう",
+          "example": "明日くらしきへ行こう",
           "words": ["tomorrow", "kurashiki", "ikou-v"]
         },
         {
@@ -3688,7 +3717,7 @@
             "en": "Say you plan to take a boat from the port to the island."
           },
           "accept": ["^(?:みなと|港)から(?:ふね|船)で(?:しま|島)へ(?:いく|行く)つもりです$"],
-          "example": "みなとからふねでしまへいくつもりです",
+          "example": "港から船で島へ行くつもりです",
           "words": ["minato", "boat", "island", "go-v"]
         },
         {
@@ -3698,7 +3727,7 @@
             {
               "pattern": "tsumori",
               "words": ["minato", "boat", "island", "go-v"],
-              "jp": "みなとからふねでしまへいくつもりです",
+              "jp": "港から船で島へ行くつもりです",
               "meaning": {
                 "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
                 "en": "I plan to take a boat from the port to the island."
@@ -3707,7 +3736,7 @@
             {
               "pattern": "ikou",
               "words": ["sea", "near", "photo", "torou-v"],
-              "jp": "うみのちかくでしゃしんをとろう",
+              "jp": "海の近くで写真をとろう",
               "meaning": {
                 "id": "Ayo foto-foto di dekat laut.",
                 "en": "Let's take photos near the sea."
@@ -3719,7 +3748,7 @@
               {
                 "pattern": "tsumori",
                 "words": ["minato", "boat", "island", "go-v"],
-                "jp": "みなとからふねでしまへいくつもりです",
+                "jp": "港から船で島へ行くつもりです",
                 "meaning": {
                   "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
                   "en": "I plan to take a boat from the port to the island."
@@ -3728,7 +3757,7 @@
               {
                 "pattern": "ikou",
                 "words": ["sea", "near", "photo", "torou-v"],
-                "jp": "うみのちかくでしゃしんをとろう",
+                "jp": "海の近くで写真をとろう",
                 "meaning": {
                   "id": "Ayo foto-foto di dekat laut.",
                   "en": "Let's take photos near the sea."
@@ -3739,7 +3768,7 @@
               {
                 "pattern": "tsumori",
                 "words": ["naoshima", "ryokan", "stay-v"],
-                "jp": "なおしまでりょかんにとまるつもりです",
+                "jp": "なおしまで旅館にとまるつもりです",
                 "meaning": {
                   "id": "Saya berencana menginap di ryokan di Naoshima.",
                   "en": "I plan to stay at a ryokan on Naoshima."
@@ -3748,7 +3777,7 @@
               {
                 "pattern": "ikou",
                 "words": ["sea", "near", "photo", "torou-v"],
-                "jp": "うみのちかくでしゃしんをとろう",
+                "jp": "海の近くで写真をとろう",
                 "meaning": {
                   "id": "Ayo foto-foto di dekat laut.",
                   "en": "Let's take photos near the sea."
@@ -3759,7 +3788,7 @@
               {
                 "pattern": "tsumori",
                 "words": ["minato", "boat", "island", "go-v"],
-                "jp": "みなとからふねでしまへいくつもりです",
+                "jp": "港から船で島へ行くつもりです",
                 "meaning": {
                   "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
                   "en": "I plan to take a boat from the port to the island."
@@ -3768,7 +3797,7 @@
               {
                 "pattern": "ikou",
                 "words": ["kibidango", "tabeyou-v"],
-                "jp": "きびだんごをたべよう",
+                "jp": "きびだんごを食べよう",
                 "meaning": {
                   "id": "Ayo makan kibidango.",
                   "en": "Let's eat kibidango."
@@ -3815,7 +3844,7 @@
             "id": "pertama-tama",
             "en": "first of all"
           },
-          "choices": ["まず", "たのしみ", "コース"],
+          "choices": ["まず", "楽しみ", "コース"],
           "answer": 0,
           "key": "review-600-l04"
         },
@@ -3828,9 +3857,9 @@
             "id": "Ayo foto-foto di dekat laut.",
             "en": "Let's take photos near the sea."
           },
-          "tokens": ["うみ", "の", "ちかく", "で", "しゃしん", "を", "とろう"],
-          "distractors": ["いこう"],
-          "alternatives": [["しゃしん", "を", "うみ", "の", "ちかく", "で", "とろう"]],
+          "tokens": ["海", "の", "近く", "で", "写真", "を", "とろう"],
+          "distractors": ["なおしま"],
+          "alternatives": [["写真", "を", "海", "の", "近く", "で", "とろう"]],
           "key": "review-603-l06"
         },
         {
@@ -3842,8 +3871,8 @@
             "id": "Ayo foto-foto di dekat laut.",
             "en": "Let's take photos near the sea."
           },
-          "before": "うみ",
-          "after": "ちかくでしゃしんをとろう",
+          "before": "海",
+          "after": "近くで写真をとろう",
           "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "review-604-l09"

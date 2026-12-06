@@ -143,7 +143,7 @@
             {
               "pattern": "ni-mieru",
               "words": ["person", "teacher", "miemasu"],
-              "jp": "あのひとはせんせいにみえます",
+              "jp": "あの人は先生に見えます",
               "meaning": {
                 "id": "Orang itu kelihatan seperti guru.",
                 "en": "That person looks like a teacher."
@@ -152,7 +152,7 @@
             {
               "pattern": "ni-mieru",
               "words": ["ijinkan", "atarashiku", "miemasu"],
-              "jp": "このいじんかんはあたらしくみえます",
+              "jp": "このいじんかんは新しく見えます",
               "meaning": {
                 "id": "Rumah lama ini kelihatan baru.",
                 "en": "This old residence looks new."
@@ -171,7 +171,7 @@
             "en": "Say: that person looks like a teacher."
           },
           "accept": ["^あの(?:ひと|人)は(?:せんせい|先生)に(?:みえます|見えます)$"],
-          "example": "あのひとはせんせいにみえます",
+          "example": "あの人は先生に見えます",
           "words": ["person", "teacher", "miemasu"]
         },
         {
@@ -182,8 +182,8 @@
             "id": "Katakan: adik perempuan saya kelihatan seperti orang dewasa.",
             "en": "Say: my younger sister looks like an adult."
           },
-          "accept": ["^(?:いもうと)は(?:おとな|大人)に(?:みえます|見えます)$"],
-          "example": "いもうとはおとなにみえます",
+          "accept": ["^(?:いもうと|妹)は(?:おとな|大人)に(?:みえます|見えます)$"],
+          "example": "妹は大人に見えます",
           "words": ["younger-sister", "adult", "miemasu"]
         },
         {
@@ -195,7 +195,7 @@
             "en": "Say: these clothes look expensive."
           },
           "accept": ["^この(?:ふく|服)は(?:たかく|高く)(?:みえます|見えます)$"],
-          "example": "このふくはたかくみえます",
+          "example": "この服は高く見えます",
           "words": ["clothes", "takaku", "miemasu"]
         },
         {
@@ -218,13 +218,13 @@
             "en": "I make it a rule to walk every day."
           },
           "choices": [
-            "まいにちあるくことにしています",
-            "けんこうのためにまいにちあるくことにしています",
-            "まいにちあるくようにしています"
+            "毎日歩くことにしています",
+            "けんこうのために毎日歩くことにしています",
+            "毎日歩くようにしています"
           ],
           "answer": 0,
           "choiceTrains": ["koto-ni-shiteiru"],
-          "key": "one-01-l04"
+          "key": "one-02-l04"
         },
         {
           "kind": "drill",
@@ -235,32 +235,89 @@
             "id": "Malam hari saya membiasakan diri tidak minum kopi.",
             "en": "I make it a rule not to drink coffee at night."
           },
-          "before": "よる",
-          "after": "コーヒーをのまないことにしています",
+          "before": "夜",
+          "after": "コーヒーを飲まないことにしています",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-20-l09"
+          "key": "one-24-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["window", "arainaoshimashita"],
+          "trains": "naosu",
+          "choiceTrains": ["saserareru", "naosu"],
+          "jp": "窓をあらいなおしました",
+          "choices": [
+            {
+              "id": "Saya mencuci ulang jendelanya.",
+              "en": "I washed the windows again."
+            },
+            {
+              "id": "Saya disuruh mencuci jendela.",
+              "en": "I was made to wash the windows."
+            },
+            {
+              "id": "Saya menulis ulang nama saya.",
+              "en": "I rewrote my name."
+            }
+          ],
+          "answer": 0,
+          "key": "one-01-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["karaoke", "sing-v", "toshitara", "famous", "song"],
+          "words": ["every-day", "walk-v", "kotonishiteimasu"],
+          "trains": "koto-ni-shiteiru",
           "meaning": {
-            "id": "Seandainya bernyanyi di karaoke, saya pilih lagu terkenal.",
-            "en": "If I sang at karaoke, I would pick a famous song."
+            "id": "Saya membiasakan diri jalan kaki setiap hari.",
+            "en": "I make it a rule to walk every day."
           },
-          "tokens": [
-            "カラオケ",
-            "で",
-            "うたう",
-            "としたら、",
-            "ゆうめい",
-            "な",
-            "うた",
-            "がいいです"
+          "tokens": ["毎日", "歩く", "ことにしています"],
+          "distractors": ["間に合いました"],
+          "key": "one-23-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hayaku", "nigero"],
+          "trains": "meireikei",
+          "choiceTrains": ["you-to-suru", "meireikei"],
+          "jp": "早く逃げろ",
+          "choices": [
+            {
+              "id": "Cepat, lari!",
+              "en": "Quick, run!"
+            },
+            {
+              "id": "Saya mencoba tidur lebih awal, tapi tidak bisa tidur.",
+              "en": "I tried to go to sleep early, but I could not sleep."
+            },
+            {
+              "id": "Lindungi kepala!",
+              "en": "Protect your head!"
+            }
           ],
-          "distractors": ["おかげで"],
-          "key": "one-28-l06"
+          "answer": 0,
+          "key": "one-04-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kenkou", "every-day", "walk-v", "kotonishiteimasu"],
+          "trains": "koto-ni-shiteiru",
+          "meaning": {
+            "id": "Demi kesehatan, saya membiasakan diri jalan kaki setiap hari.",
+            "en": "For my health, I make it a rule to walk every day."
+          },
+          "choices": [
+            "けんこうのために毎日歩くことにしています",
+            "けんこうのために毎日歩くようにしています",
+            "けんこうのために毎日歩くことにしていません"
+          ],
+          "answer": 0,
+          "key": "one-10-l04"
         },
         {
           "kind": "drill",
@@ -282,59 +339,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-05-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kenkou", "every-day", "walk-v", "kotonishiteimasu"],
-          "trains": "koto-ni-shiteiru",
-          "meaning": {
-            "id": "Demi kesehatan, saya membiasakan diri jalan kaki setiap hari.",
-            "en": "For my health, I make it a rule to walk every day."
-          },
-          "choices": [
-            "けんこうのためにまいにちあるくことにしています",
-            "けんこうのためにまいにちあるくようにしています",
-            "けんこうのためにまいにちあるくことにしていません"
-          ],
-          "answer": 0,
-          "key": "one-07-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kitano"],
-          "jp": "きたの",
-          "choices": [
-            {
-              "id": "Kitano (kawasan di Kobe)",
-              "en": "Kitano (a district in Kobe)"
-            },
-            {
-              "id": "boneka",
-              "en": "doll"
-            },
-            {
-              "id": "Eropa",
-              "en": "Europe"
-            }
-          ],
-          "answer": 0,
-          "key": "one-12-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["every-day", "walk-v", "kotonishiteimasu"],
-          "trains": "koto-ni-shiteiru",
-          "meaning": {
-            "id": "Saya membiasakan diri jalan kaki setiap hari.",
-            "en": "I make it a rule to walk every day."
-          },
-          "tokens": ["まいにち", "あるく", "ことにしています"],
-          "distractors": ["じこ"],
-          "key": "one-19-l06"
+          "key": "one-07-l03"
         },
         {
           "kind": "drill",
@@ -345,21 +350,23 @@
             "id": "Orang itu kelihatan seperti guru.",
             "en": "That person looks like a teacher."
           },
-          "tokens": ["あの", "ひと", "は", "せんせい", "に", "みえます"],
-          "distractors": ["たかく"],
+          "tokens": ["あの", "人", "は", "先生", "に", "見えます"],
+          "distractors": ["高く"],
           "key": "one-30-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yasashisou"],
+          "words": ["hayaku", "nigero"],
+          "trains": "meireikei",
+          "choiceTrains": ["you-to-suru", "meireikei"],
           "meaning": {
-            "id": "kelihatan baik hati",
-            "en": "looks kind"
+            "id": "Cepat, lari!",
+            "en": "Quick, run!"
           },
-          "choices": ["やさしそう", "にんぎょう", "きたの"],
+          "choices": ["早く逃げろ", "早く寝ようとしましたが、ねむれませんでした", "あたまを守れ"],
           "answer": 0,
-          "key": "one-41-l04"
+          "key": "one-38-l04"
         },
         {
           "kind": "drill",
@@ -370,21 +377,21 @@
             "id": "Rumah lama ini kelihatan baru.",
             "en": "This old residence looks new."
           },
-          "tokens": ["この", "いじんかん", "は", "あたらしく", "みえます"],
-          "distractors": ["おかげで"],
+          "tokens": ["この", "いじんかん", "は", "新しく", "見えます"],
+          "distractors": ["間に合いました"],
           "key": "one-32-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["younger-sister", "ningyou", "mitaina", "clothes", "like-na"],
-          "trains": "mitaina-rashii",
+          "words": ["sun", "movie", "watch-v", "kotonishiteimasu"],
+          "trains": "koto-ni-shiteiru",
           "meaning": {
-            "id": "Adik perempuan saya suka baju seperti boneka.",
-            "en": "My younger sister likes doll-like clothes."
+            "id": "Hari Minggu saya membiasakan diri menonton film.",
+            "en": "On Sundays I make it a rule to watch a movie."
           },
-          "before": "いもうと",
-          "after": "にんぎょうみたいなふくがすきです",
+          "before": "日曜日",
+          "after": "映画を見ることにしています",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-43-l09"
@@ -398,8 +405,8 @@
             "id": "Malam hari saya membiasakan diri tidak minum kopi.",
             "en": "I make it a rule not to drink coffee at night."
           },
-          "tokens": ["よる", "は", "コーヒー", "を", "のまない", "ことにしています"],
-          "distractors": ["じこ"],
+          "tokens": ["夜", "は", "コーヒー", "を", "飲まない", "ことにしています"],
+          "distractors": ["新しく"],
           "key": "one-39-l06"
         },
         {
@@ -410,57 +417,47 @@
             "id": "Orang di rumah lama itu kelihatan baik hati.",
             "en": "The person at the old residence looks kind."
           },
-          "tokens": ["いじんかん", "の", "ひと", "は", "やさしそう", "です"],
-          "distractors": ["おかげで"],
+          "tokens": ["いじんかん", "の", "人", "は", "やさしそう", "です"],
+          "distractors": ["高く"],
           "key": "one-36-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["karaoke"],
+          "words": ["yasashisou"],
           "meaning": {
-            "id": "karaoke",
-            "en": "karaoke"
+            "id": "kelihatan baik hati",
+            "en": "looks kind"
           },
-          "choices": ["カラオケ", "やさしそう", "きたの"],
+          "choices": ["やさしそう", "にんぎょう", "北野"],
           "answer": 0,
-          "key": "one-44-l04"
+          "key": "one-41-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["kobe", "live-v", "toshitara", "minato", "near"],
-          "trains": "to-shitara",
+          "words": ["younger-sister", "ningyou", "mitaina", "clothes", "like-na"],
+          "trains": "mitaina-rashii",
           "meaning": {
-            "id": "Seandainya tinggal di Kobe, saya mau di dekat pelabuhan.",
-            "en": "If I lived in Kobe, I would want to be near the port."
+            "id": "Adik perempuan saya suka baju seperti boneka.",
+            "en": "My younger sister likes doll-like clothes."
           },
-          "before": "こうべ",
-          "after": "すむとしたら、みなとのちかくがいいです",
-          "choices": ["に", "は", "も"],
+          "before": "妹はにんぎょうみたいな服",
+          "after": "すきです",
+          "choices": ["が", "も", "の"],
           "answer": 0,
           "key": "one-46-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kitano", "yooroppa", "mitaina", "building", "many-a"],
-          "trains": "mitaina-rashii",
+          "words": ["karaoke", "sing-v", "toshitara", "famous", "song"],
           "meaning": {
-            "id": "Di Kitano banyak gedung yang seperti di Eropa.",
-            "en": "Kitano has many buildings that look like Europe."
+            "id": "Seandainya bernyanyi di karaoke, saya pilih lagu terkenal.",
+            "en": "If I sang at karaoke, I would pick a famous song."
           },
-          "tokens": [
-            "きたの",
-            "には",
-            "ヨーロッパ",
-            "みたいな",
-            "たてもの",
-            "が",
-            "おおい",
-            "です"
-          ],
-          "distractors": ["やさしそう"],
+          "tokens": ["カラオケ", "で", "歌う", "としたら、", "有名", "な", "歌", "がいいです"],
+          "distractors": ["新しく"],
           "key": "one-42-l06"
         },
         {
@@ -472,32 +469,40 @@
             "id": "Baju ini kelihatan mahal.",
             "en": "These clothes look expensive."
           },
-          "tokens": ["この", "ふく", "は", "たかく", "みえます"],
-          "distractors": ["まにあいました"],
+          "tokens": ["この", "服", "は", "高く", "見えます"],
+          "distractors": ["せいで"],
           "key": "one-66-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["ijinkan", "person", "yasashisou"],
-          "meaning": {
-            "id": "Orang di rumah lama itu kelihatan baik hati.",
-            "en": "The person at the old residence looks kind."
-          },
+          "type": "L03",
+          "words": ["hayaku", "nigero"],
+          "trains": "meireikei",
+          "choiceTrains": ["you-to-suru", "meireikei"],
+          "jp": "早く逃げろ",
           "choices": [
-            "いじんかんのひとはやさしそうです",
-            "いじんかんのひとはやさしといわれています",
-            "いじんかんのひとはやさしとおもいます"
+            {
+              "id": "Cepat, lari!",
+              "en": "Quick, run!"
+            },
+            {
+              "id": "Saya mencoba tidur lebih awal, tapi tidak bisa tidur.",
+              "en": "I tried to go to sleep early, but I could not sleep."
+            },
+            {
+              "id": "Lindungi kepala!",
+              "en": "Protect your head!"
+            }
           ],
           "answer": 0,
-          "key": "one-74-l04"
+          "key": "one-74-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["person", "teacher", "miemasu"],
           "trains": "ni-mieru",
-          "jp": "あのひとはせんせいにみえます",
+          "jp": "あの人は先生に見えます",
           "meaning": {
             "id": "Orang itu kelihatan seperti guru.",
             "en": "That person looks like a teacher."
@@ -518,28 +523,28 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kobe", "rashii-khas", "scenery"],
+          "words": ["kitano", "yooroppa", "mitaina", "building", "many-a"],
           "trains": "mitaina-rashii",
           "meaning": {
-            "id": "Pemandangannya khas Kobe.",
-            "en": "It is a very Kobe kind of view."
+            "id": "Di Kitano banyak gedung yang seperti di Eropa.",
+            "en": "Kitano has many buildings that look like Europe."
           },
-          "tokens": ["こうべ", "らしい", "けしき", "です"],
-          "distractors": ["たかく"],
+          "tokens": ["北野", "には", "ヨーロッパ", "みたいな", "建物", "が", "多い", "です"],
+          "distractors": ["事故"],
           "key": "one-68-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["head", "mamore"],
+          "words": ["takai-basho", "nigero"],
           "trains": "meireikei",
           "meaning": {
-            "id": "Lindungi kepala!",
-            "en": "Protect your head!"
+            "id": "Lari ke tempat yang tinggi!",
+            "en": "Run to high ground!"
           },
-          "before": "あたま",
-          "after": "まもれ",
-          "choices": ["を", "も", "の"],
+          "before": "高い所",
+          "after": "逃げろ",
+          "choices": ["へ", "は", "も"],
           "answer": 0,
           "key": "one-77-l09"
         },
@@ -548,24 +553,36 @@
           "type": "L06",
           "words": ["ijinkan", "atarashiku", "miemasu"],
           "trains": "ni-mieru",
-          "jp": "このいじんかんはあたらしくみえます",
+          "jp": "このいじんかんは新しく見えます",
           "meaning": {
             "id": "Rumah lama ini kelihatan baru.",
             "en": "This old residence looks new."
           },
           "decoys": [
             {
-              "id": "gara-gara",
-              "en": "because of (bad result)"
+              "id": "keberangkatan kereta",
+              "en": "departure (of a train)"
             }
           ],
           "key": "one-69-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L04",
+          "words": ["karaoke"],
+          "meaning": {
+            "id": "karaoke",
+            "en": "karaoke"
+          },
+          "choices": ["カラオケ", "やさしそう", "北野"],
+          "answer": 0,
+          "key": "one-79-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["kitano"],
-          "jp": "きたの",
+          "jp": "北野",
           "choices": [
             {
               "id": "Kitano (kawasan di Kobe)",
@@ -581,42 +598,20 @@
             }
           ],
           "answer": 0,
-          "key": "one-78-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["karaoke"],
-          "jp": "カラオケ",
-          "choices": [
-            {
-              "id": "karaoke",
-              "en": "karaoke"
-            },
-            {
-              "id": "kelihatan baik hati",
-              "en": "looks kind"
-            },
-            {
-              "id": "Kitano (kawasan di Kobe)",
-              "en": "Kitano (a district in Kobe)"
-            }
-          ],
-          "answer": 0,
-          "key": "one-80-l02"
+          "key": "one-86-l02"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["rain", "baai", "kunren", "chuushi"],
-          "trains": "baai-wa",
+          "words": ["head", "mamore"],
+          "trains": "meireikei",
           "meaning": {
-            "id": "Kalau hujan, latihannya batal.",
-            "en": "If it rains, the drill is cancelled."
+            "id": "Lindungi kepala!",
+            "en": "Protect your head!"
           },
-          "before": "あめ",
-          "after": "ばあいはくんれんはちゅうしです",
-          "choices": ["の", "は", "も"],
+          "before": "あたま",
+          "after": "守れ",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-83-l09"
         },
@@ -644,15 +639,25 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kitano"],
-          "meaning": {
-            "id": "Kitano (kawasan di Kobe)",
-            "en": "Kitano (a district in Kobe)"
-          },
-          "choices": ["きたの", "やさしそう", "いじんかん"],
+          "type": "L02",
+          "words": ["karaoke"],
+          "jp": "カラオケ",
+          "choices": [
+            {
+              "id": "karaoke",
+              "en": "karaoke"
+            },
+            {
+              "id": "kelihatan baik hati",
+              "en": "looks kind"
+            },
+            {
+              "id": "Kitano (kawasan di Kobe)",
+              "en": "Kitano (a district in Kobe)"
+            }
+          ],
           "answer": 0,
-          "key": "one-79-l04"
+          "key": "one-80-l02"
         }
       ],
       "sessions": [
@@ -672,7 +677,7 @@
                 {
                   "pattern": "ni-mieru",
                   "words": ["person", "teacher", "miemasu"],
-                  "jp": "あのひとはせんせいにみえます",
+                  "jp": "あの人は先生に見えます",
                   "meaning": {
                     "id": "Orang itu kelihatan seperti guru.",
                     "en": "That person looks like a teacher."
@@ -681,7 +686,7 @@
                 {
                   "pattern": "ni-mieru",
                   "words": ["ijinkan", "atarashiku", "miemasu"],
-                  "jp": "このいじんかんはあたらしくみえます",
+                  "jp": "このいじんかんは新しく見えます",
                   "meaning": {
                     "id": "Rumah lama ini kelihatan baru.",
                     "en": "This old residence looks new."
@@ -693,14 +698,14 @@
           "exercises": [
             "s2-write-otona",
             "s2-match-look",
-            "one-01-l04",
-            "one-20-l09",
-            "one-28-l06",
+            "one-02-l04",
+            "one-24-l09",
             "s2-write-sensei",
-            "one-05-l03",
-            "one-07-l04",
-            "one-12-l02",
-            "one-19-l06"
+            "one-01-l03",
+            "one-23-l06",
+            "one-04-l02",
+            "one-10-l04",
+            "one-07-l03"
           ]
         },
         {
@@ -711,14 +716,14 @@
           ],
           "exercises": [
             "one-30-l06",
-            "one-41-l04",
+            "one-38-l04",
             "one-32-l06",
             "one-43-l09",
             "one-39-l06",
             "s2-write-takai",
             "one-36-l06",
             "s2-match-typical",
-            "one-44-l04",
+            "one-41-l04",
             "one-46-l09",
             "one-42-l06"
           ]
@@ -727,17 +732,17 @@
           "cards": [],
           "exercises": [
             "one-66-l06",
-            "one-74-l04",
+            "one-74-l03",
             "one-67-l06j",
             "one-75-l05",
             "one-68-l06",
             "one-77-l09",
             "one-69-l06j",
-            "one-78-l03",
-            "one-80-l02",
+            "one-79-l04",
+            "one-86-l02",
             "one-83-l09",
             "one-84-l03",
-            "one-79-l04"
+            "one-80-l02"
           ]
         }
       ]
@@ -766,7 +771,7 @@
             {
               "pattern": "garu-tagaru",
               "words": ["younger-sister", "kitano", "ikitagatteimasu"],
-              "jp": "いもうとはきたのへいきたがっています",
+              "jp": "妹は北野へ行きたがっています",
               "meaning": {
                 "id": "Adik perempuan saya ingin pergi ke Kitano.",
                 "en": "My younger sister wants to go to Kitano."
@@ -775,7 +780,7 @@
             {
               "pattern": "garu-tagaru",
               "words": ["child", "samugatteimasu"],
-              "jp": "こどもがさむがっています",
+              "jp": "子どもが寒がっています",
               "meaning": {
                 "id": "Anaknya kedinginan.",
                 "en": "The child is feeling cold."
@@ -793,8 +798,10 @@
             "id": "Katakan: adik perempuan saya ingin pergi ke Kitano.",
             "en": "Say: my younger sister wants to go to Kitano."
           },
-          "accept": ["^(?:いもうと)は(?:きたの|北野)へ(?:いきたがっています|行きたがっています)$"],
-          "example": "いもうとはきたのへいきたがっています",
+          "accept": [
+            "^(?:いもうと|妹)は(?:きたの|北野)へ(?:いきたがっています|行きたがっています)$"
+          ],
+          "example": "妹は北野へ行きたがっています",
           "words": ["younger-sister", "kitano", "ikitagatteimasu"]
         },
         {
@@ -806,7 +813,7 @@
             "en": "Say: the child is feeling cold."
           },
           "accept": ["^(?:こども|子ども|子供)が(?:さむがっています|寒がっています)$"],
-          "example": "こどもがさむがっています",
+          "example": "子どもが寒がっています",
           "words": ["child", "samugatteimasu"]
         },
         {
@@ -820,7 +827,7 @@
           "accept": [
             "^(?:ともだち|友だち|友達)は(?:あたらしい|新しい)(?:ふく|服)を(?:ほしがっています|欲しがっています)$"
           ],
-          "example": "ともだちはあたらしいふくをほしがっています",
+          "example": "友だちは新しい服をほしがっています",
           "words": ["friend", "new", "clothes", "hoshigatteimasu"]
         },
         {
@@ -837,7 +844,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["ikitagatteimasu"],
-          "jp": "いきたがっています",
+          "jp": "行きたがっています",
           "choices": [
             {
               "id": "ingin pergi (orang lain)",
@@ -864,8 +871,8 @@
             "id": "Anaknya kedinginan.",
             "en": "The child is feeling cold."
           },
-          "tokens": ["こども", "が", "さむがっています"],
-          "distractors": ["やさしそう"],
+          "tokens": ["子ども", "が", "寒がっています"],
+          "distractors": ["おかげで"],
           "key": "two-124-l06"
         },
         {
@@ -877,9 +884,9 @@
             "id": "Adik perempuan saya ingin pergi ke Kitano.",
             "en": "My younger sister wants to go to Kitano."
           },
-          "before": "いもうと",
-          "after": "きたのへいきたがっています",
-          "choices": ["は", "の", "に"],
+          "before": "妹は北野",
+          "after": "行きたがっています",
+          "choices": ["へ", "は", "も"],
           "answer": 0,
           "key": "two-120-l09"
         },
@@ -887,7 +894,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["samugatteimasu"],
-          "jp": "さむがっています",
+          "jp": "寒がっています",
           "choices": [
             {
               "id": "kedinginan (orang lain)",
@@ -908,14 +915,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["spring", "rashii-khas", "tenki"],
+          "words": ["kobe", "rashii-khas", "scenery"],
           "trains": "mitaina-rashii",
           "meaning": {
-            "id": "Cuacanya khas musim semi.",
-            "en": "It is real spring weather."
+            "id": "Pemandangannya khas Kobe.",
+            "en": "It is a very Kobe kind of view."
           },
-          "tokens": ["はる", "らしい", "てんき", "です"],
-          "distractors": ["やさしそう"],
+          "tokens": ["神戸", "らしい", "景色", "です"],
+          "distractors": ["事故"],
           "key": "two-129-l06"
         },
         {
@@ -965,33 +972,33 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sun", "movie", "watch-v", "kotonishiteimasu"],
-          "trains": "koto-ni-shiteiru",
+          "words": ["spring", "rashii-khas", "tenki"],
+          "trains": "mitaina-rashii",
           "meaning": {
-            "id": "Hari Minggu saya membiasakan diri menonton film.",
-            "en": "On Sundays I make it a rule to watch a movie."
+            "id": "Cuacanya khas musim semi.",
+            "en": "It is real spring weather."
           },
-          "tokens": ["にちようび", "は", "えいが", "を", "みる", "ことにしています"],
-          "distractors": ["あたらしく"],
+          "tokens": ["春", "らしい", "天気", "です"],
+          "distractors": ["事故"],
           "key": "two-133-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ijinkan"],
-          "jp": "いじんかん",
+          "words": ["kitano"],
+          "jp": "北野",
           "choices": [
             {
-              "id": "rumah orang asing zaman dulu",
-              "en": "old foreign residence"
+              "id": "Kitano (kawasan di Kobe)",
+              "en": "Kitano (a district in Kobe)"
             },
             {
               "id": "kelihatan baik hati",
               "en": "looks kind"
             },
             {
-              "id": "boneka",
-              "en": "doll"
+              "id": "rumah orang asing zaman dulu",
+              "en": "old foreign residence"
             }
           ],
           "answer": 0,
@@ -1006,8 +1013,8 @@
             "id": "Adik perempuan saya ingin pergi ke Kitano.",
             "en": "My younger sister wants to go to Kitano."
           },
-          "tokens": ["いもうと", "は", "きたの", "へ", "いきたがっています"],
-          "distractors": ["やさしそう"],
+          "tokens": ["妹は", "北野", "へ", "行きたがっています"],
+          "distractors": ["ほしがっています"],
           "key": "two-156-l06"
         },
         {
@@ -1018,9 +1025,40 @@
             "id": "kedinginan (orang lain)",
             "en": "feels cold (someone else)"
           },
-          "choices": ["さむがっています", "とりたがっています", "ことにしています"],
+          "choices": ["寒がっています", "とりたがっています", "ことにしています"],
           "answer": 0,
           "key": "two-168-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sun", "movie", "watch-v", "kotonishiteimasu"],
+          "trains": "koto-ni-shiteiru",
+          "meaning": {
+            "id": "Hari Minggu saya membiasakan diri menonton film.",
+            "en": "On Sundays I make it a rule to watch a movie."
+          },
+          "tokens": ["日曜日", "は", "映画", "を", "見る", "ことにしています"],
+          "distractors": ["行きたがっています"],
+          "key": "two-160-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["clothes", "takaku", "miemasu"],
+          "trains": "ni-mieru",
+          "jp": "この服は高く見えます",
+          "meaning": {
+            "id": "Baju ini kelihatan mahal.",
+            "en": "These clothes look expensive."
+          },
+          "decoys": [
+            {
+              "id": "tidak terlambat",
+              "en": "was not late"
+            }
+          ],
+          "key": "two-161-l06j"
         },
         {
           "kind": "drill",
@@ -1031,40 +1069,20 @@
             "id": "Adik perempuan saya suka baju seperti boneka.",
             "en": "My younger sister likes doll-like clothes."
           },
-          "tokens": ["いもうと", "は", "にんぎょう", "みたいな", "ふく", "が", "すき", "です"],
-          "distractors": ["いきたがっています"],
-          "key": "two-160-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["clothes", "takaku", "miemasu"],
-          "trains": "ni-mieru",
-          "jp": "このふくはたかくみえます",
-          "meaning": {
-            "id": "Baju ini kelihatan mahal.",
-            "en": "These clothes look expensive."
-          },
-          "decoys": [
-            {
-              "id": "keberangkatan kereta",
-              "en": "departure (of a train)"
-            }
-          ],
-          "key": "two-161-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kenkou", "every-day", "walk-v", "kotonishiteimasu"],
-          "trains": "koto-ni-shiteiru",
-          "meaning": {
-            "id": "Demi kesehatan, saya membiasakan diri jalan kaki setiap hari.",
-            "en": "For my health, I make it a rule to walk every day."
-          },
-          "tokens": ["けんこう", "のために", "まいにち", "あるく", "ことにしています"],
+          "tokens": ["妹は", "にんぎょう", "みたいな", "服", "が", "すき", "です"],
           "distractors": ["ほしがっています"],
           "key": "two-162-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hayaku", "nigero"],
+          "trains": "meireikei",
+          "choiceTrains": ["you-to-suru", "meireikei"],
+          "jp": "早く逃げろ",
+          "choices": ["早く逃げろ", "早く寝ようとしましたが、ねむれませんでした", "あたまを守れ"],
+          "answer": 0,
+          "key": "two-183-l02j"
         },
         {
           "kind": "drill",
@@ -1080,26 +1098,9 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["ijinkan", "person", "yasashisou"],
-          "jp": "いじんかんのひとはやさしそうです",
-          "meaning": {
-            "id": "Orang di rumah lama itu kelihatan baik hati.",
-            "en": "The person at the old residence looks kind."
-          },
-          "decoys": [
-            {
-              "id": "tidak terlambat",
-              "en": "was not late"
-            }
-          ],
-          "key": "two-163-l06j"
-        },
-        {
-          "kind": "drill",
           "type": "L03",
           "words": ["samugatteimasu"],
-          "jp": "さむがっています",
+          "jp": "寒がっています",
           "choices": [
             {
               "id": "kedinginan (orang lain)",
@@ -1115,7 +1116,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-183-l03"
+          "key": "two-184-l03"
         },
         {
           "kind": "drill",
@@ -1126,29 +1127,29 @@
             "id": "Teman saya menginginkan baju baru.",
             "en": "My friend wants new clothes."
           },
-          "tokens": ["ともだち", "は", "あたらしい", "ふく", "を", "ほしがっています"],
-          "distractors": ["あたらしく"],
+          "tokens": ["友だち", "は", "新しい", "服", "を", "ほしがっています"],
+          "distractors": ["やさしそう"],
           "key": "two-188-l06"
         },
         {
           "key": "two-196-l05",
           "kind": "match",
-          "words": ["hoshigatteimasu", "toritagatteimasu", "kotonishiteimasu", "karaoke"]
+          "words": ["samugatteimasu", "hoshigatteimasu", "toritagatteimasu", "kotonishiteimasu"]
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["younger-sister", "kitano", "ikitagatteimasu"],
           "trains": "garu-tagaru",
-          "jp": "いもうとはきたのへいきたがっています",
+          "jp": "妹は北野へ行きたがっています",
           "meaning": {
             "id": "Adik perempuan saya ingin pergi ke Kitano.",
             "en": "My younger sister wants to go to Kitano."
           },
           "decoys": [
             {
-              "id": "keberangkatan kereta",
-              "en": "departure (of a train)"
+              "id": "kecelakaan",
+              "en": "accident"
             }
           ],
           "key": "two-189-l06j"
@@ -1178,14 +1179,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hayaku", "neyou", "nemuremasendeshita"],
-          "trains": "you-to-suru",
+          "words": ["kenkou", "every-day", "walk-v", "kotonishiteimasu"],
+          "trains": "koto-ni-shiteiru",
           "meaning": {
-            "id": "Saya mencoba tidur lebih awal, tapi tidak bisa tidur.",
-            "en": "I tried to go to sleep early, but I could not sleep."
+            "id": "Demi kesehatan, saya membiasakan diri jalan kaki setiap hari.",
+            "en": "For my health, I make it a rule to walk every day."
           },
-          "tokens": ["はやく", "ねよう", "としましたが、", "ねむれませんでした"],
-          "distractors": ["さむがっています"],
+          "tokens": ["けんこう", "のために", "毎日", "歩く", "ことにしています"],
+          "distractors": ["高く"],
           "key": "two-190-l06"
         },
         {
@@ -1196,7 +1197,7 @@
             "id": "ingin pergi (orang lain)",
             "en": "wants to go (someone else)"
           },
-          "choices": ["いきたがっています", "とりたがっています", "ほしがっています"],
+          "choices": ["行きたがっています", "とりたがっています", "ほしがっています"],
           "answer": 0,
           "key": "two-199-l04"
         },
@@ -1205,15 +1206,15 @@
           "type": "L06",
           "words": ["friend", "new", "clothes", "hoshigatteimasu"],
           "trains": "garu-tagaru",
-          "jp": "ともだちはあたらしいふくをほしがっています",
+          "jp": "友だちは新しい服をほしがっています",
           "meaning": {
             "id": "Teman saya menginginkan baju baru.",
             "en": "My friend wants new clothes."
           },
           "decoys": [
             {
-              "id": "gara-gara",
-              "en": "because of (bad result)"
+              "id": "keberangkatan kereta",
+              "en": "departure (of a train)"
             }
           ],
           "key": "two-191-l06j"
@@ -1270,7 +1271,7 @@
             "id": "membiasakan diri",
             "en": "make it a rule to"
           },
-          "choices": ["ことにしています", "とりたがっています", "さむがっています"],
+          "choices": ["ことにしています", "とりたがっています", "寒がっています"],
           "answer": 0,
           "key": "two-204-l04"
         },
@@ -1278,7 +1279,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["ikitagatteimasu"],
-          "jp": "いきたがっています",
+          "jp": "行きたがっています",
           "choices": [
             {
               "id": "ingin pergi (orang lain)",
@@ -1299,24 +1300,24 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["toritagatteimasu"],
-          "jp": "とりたがっています",
+          "words": ["ijinkan"],
+          "jp": "いじんかん",
           "choices": [
             {
-              "id": "ingin memotret (orang lain)",
-              "en": "wants to take (someone else)"
+              "id": "rumah orang asing zaman dulu",
+              "en": "old foreign residence"
             },
             {
-              "id": "menginginkan (orang lain)",
-              "en": "wants (someone else)"
+              "id": "kelihatan baik hati",
+              "en": "looks kind"
             },
             {
-              "id": "kedinginan (orang lain)",
-              "en": "feels cold (someone else)"
+              "id": "boneka",
+              "en": "doll"
             }
           ],
           "answer": 0,
-          "key": "two-207-l03"
+          "key": "two-208-l03"
         }
       ],
       "sessions": [
@@ -1336,7 +1337,7 @@
                 {
                   "pattern": "garu-tagaru",
                   "words": ["younger-sister", "kitano", "ikitagatteimasu"],
-                  "jp": "いもうとはきたのへいきたがっています",
+                  "jp": "妹は北野へ行きたがっています",
                   "meaning": {
                     "id": "Adik perempuan saya ingin pergi ke Kitano.",
                     "en": "My younger sister wants to go to Kitano."
@@ -1345,7 +1346,7 @@
                 {
                   "pattern": "garu-tagaru",
                   "words": ["child", "samugatteimasu"],
-                  "jp": "こどもがさむがっています",
+                  "jp": "子どもが寒がっています",
                   "meaning": {
                     "id": "Anaknya kedinginan.",
                     "en": "The child is feeling cold."
@@ -1383,9 +1384,9 @@
             "two-161-l06j",
             "s3-match-want",
             "two-162-l06",
+            "two-183-l02j",
             "two-170-l04",
-            "two-163-l06j",
-            "two-183-l03"
+            "two-184-l03"
           ]
         },
         {
@@ -1402,7 +1403,7 @@
             "two-203-l03",
             "two-204-l04",
             "two-205-l02",
-            "two-207-l03"
+            "two-208-l03"
           ]
         }
       ]
@@ -1465,7 +1466,7 @@
             "en": "Say: this old residence looks new."
           },
           "accept": ["^この(?:いじんかん|異人館)は(?:あたらしく|新しく)(?:みえます|見えます)$"],
-          "example": "このいじんかんはあたらしくみえます",
+          "example": "このいじんかんは新しく見えます",
           "words": ["ijinkan", "atarashiku", "miemasu"]
         },
         {
@@ -1477,9 +1478,9 @@
             "en": "Say: my younger sister wants to take photos."
           },
           "accept": [
-            "^(?:いもうと)は(?:しゃしん|写真)を(?:とりたがっています|撮りたがっています)$"
+            "^(?:いもうと|妹)は(?:しゃしん|写真)を(?:とりたがっています|撮りたがっています)$"
           ],
-          "example": "いもうとはしゃしんをとりたがっています",
+          "example": "妹は写真をとりたがっています",
           "words": ["younger-sister", "photo", "toritagatteimasu"]
         },
         {
@@ -1490,8 +1491,8 @@
             "id": "Katakan: adik perempuan saya kelihatan seperti orang dewasa.",
             "en": "Say: my younger sister looks like an adult."
           },
-          "accept": ["^(?:いもうと)は(?:おとな|大人)に(?:みえます|見えます)$"],
-          "example": "いもうとはおとなにみえます",
+          "accept": ["^(?:いもうと|妹)は(?:おとな|大人)に(?:みえます|見えます)$"],
+          "example": "妹は大人に見えます",
           "words": ["younger-sister", "adult", "miemasu"]
         },
         {
@@ -1502,14 +1503,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["song", "utaou", "koe", "demasendeshita"],
+          "words": ["hayaku", "neyou", "nemuremasendeshita"],
           "trains": "you-to-suru",
           "meaning": {
-            "id": "Saya mencoba bernyanyi, tapi suara saya tidak keluar.",
-            "en": "I tried to sing, but my voice would not come out."
+            "id": "Saya mencoba tidur lebih awal, tapi tidak bisa tidur.",
+            "en": "I tried to go to sleep early, but I could not sleep."
           },
-          "tokens": ["うた", "を", "うたおう", "としましたが、", "こえ", "が", "でませんでした"],
-          "distractors": ["たかく"],
+          "tokens": ["早く", "寝よう", "としましたが、", "ねむれませんでした"],
+          "distractors": ["高く"],
           "key": "three-240-l06"
         },
         {
@@ -1537,6 +1538,19 @@
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["song", "utaou", "koe", "demasendeshita"],
+          "trains": "you-to-suru",
+          "meaning": {
+            "id": "Saya mencoba bernyanyi, tapi suara saya tidak keluar.",
+            "en": "I tried to sing, but my voice would not come out."
+          },
+          "tokens": ["歌", "を", "歌おう", "としましたが、", "こえ", "が", "出ませんでした"],
+          "distractors": ["寒がっています"],
+          "key": "three-243-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["friend", "denwashiyou", "demasendeshita"],
           "trains": "you-to-suru",
           "meaning": {
@@ -1544,29 +1558,15 @@
             "en": "I tried to call my friend, but they did not pick up."
           },
           "tokens": [
-            "ともだち",
+            "友だち",
             "に",
-            "でんわしよう",
+            "電話しよう",
             "としましたが、",
-            "ともだち",
+            "友だち",
             "は",
-            "でませんでした"
+            "出ませんでした"
           ],
           "distractors": ["やさしそう"],
-          "key": "three-243-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kafe", "friend", "denwashiyou"],
-          "trains": "you-to-suru",
-          "meaning": {
-            "id": "Dari kafe, saya mencoba menelepon teman.",
-            "en": "From the café, I tried to call my friend."
-          },
-          "tokens": ["カフェ", "から", "ともだち", "に", "でんわしよう", "としました"],
-          "distractors": ["さむがっています"],
-          "alternatives": [["ともだち", "に", "カフェ", "から", "でんわしよう", "としました"]],
           "key": "three-257-l06"
         },
         {
@@ -1577,19 +1577,18 @@
             "id": "ingin memotret (orang lain)",
             "en": "wants to take (someone else)"
           },
-          "choices": ["とりたがっています", "ほしがっています", "さむがっています"],
+          "choices": ["とりたがっています", "ほしがっています", "寒がっています"],
           "answer": 0,
           "key": "three-266-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sun", "movie", "watch-v", "kotonishiteimasu"],
-          "trains": "koto-ni-shiteiru",
-          "jp": "にちようびはえいがをみることにしています",
+          "words": ["ijinkan", "person", "yasashisou"],
+          "jp": "いじんかんの人はやさしそうです",
           "meaning": {
-            "id": "Hari Minggu saya membiasakan diri menonton film.",
-            "en": "On Sundays I make it a rule to watch a movie."
+            "id": "Orang di rumah lama itu kelihatan baik hati.",
+            "en": "The person at the old residence looks kind."
           },
           "decoys": [
             {
@@ -1598,41 +1597,6 @@
             }
           ],
           "key": "three-258-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ningyou"],
-          "jp": "にんぎょう",
-          "choices": [
-            {
-              "id": "boneka",
-              "en": "doll"
-            },
-            {
-              "id": "kelihatan baik hati",
-              "en": "looks kind"
-            },
-            {
-              "id": "Kitano (kawasan di Kobe)",
-              "en": "Kitano (a district in Kobe)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-288-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["foreign", "go-v", "toshitara", "ikitaidesuka"],
-          "trains": "to-shitara",
-          "meaning": {
-            "id": "Seandainya pergi ke luar negeri, kamu mau ke mana?",
-            "en": "If you went abroad, where would you like to go?"
-          },
-          "tokens": ["がいこく", "に", "いく", "としたら、", "どこに", "いきたいですか"],
-          "distractors": ["あたらしく"],
-          "key": "three-259-l06"
         },
         {
           "kind": "drill",
@@ -1658,6 +1622,85 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["kafe", "friend", "denwashiyou"],
+          "trains": "you-to-suru",
+          "meaning": {
+            "id": "Dari kafe, saya mencoba menelepon teman.",
+            "en": "From the café, I tried to call my friend."
+          },
+          "tokens": ["カフェ", "から", "友だち", "に", "電話しよう", "としました"],
+          "distractors": ["新しく"],
+          "alternatives": [["友だち", "に", "カフェ", "から", "電話しよう", "としました"]],
+          "key": "three-259-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["toritagatteimasu"],
+          "jp": "とりたがっています",
+          "choices": [
+            {
+              "id": "ingin memotret (orang lain)",
+              "en": "wants to take (someone else)"
+            },
+            {
+              "id": "menginginkan (orang lain)",
+              "en": "wants (someone else)"
+            },
+            {
+              "id": "kedinginan (orang lain)",
+              "en": "feels cold (someone else)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-288-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kitano"],
+          "meaning": {
+            "id": "Kitano (kawasan di Kobe)",
+            "en": "Kitano (a district in Kobe)"
+          },
+          "choices": ["北野", "やさしそう", "いじんかん"],
+          "answer": 0,
+          "key": "three-268-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yasashisou"],
+          "jp": "やさしそう",
+          "choices": ["やさしそう", "にんぎょう", "北野"],
+          "answer": 0,
+          "key": "three-291-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ningyou"],
+          "jp": "にんぎょう",
+          "choices": [
+            {
+              "id": "boneka",
+              "en": "doll"
+            },
+            {
+              "id": "kelihatan baik hati",
+              "en": "looks kind"
+            },
+            {
+              "id": "Kitano (kawasan di Kobe)",
+              "en": "Kitano (a district in Kobe)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-293-l03"
+        },
+        {
+          "kind": "drill",
           "type": "L04",
           "words": ["yooroppa"],
           "meaning": {
@@ -1666,13 +1709,35 @@
           },
           "choices": ["ヨーロッパ", "やさしそう", "にんぎょう"],
           "answer": 0,
-          "key": "three-268-l04"
+          "key": "three-270-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ikitagatteimasu"],
+          "jp": "行きたがっています",
+          "choices": ["行きたがっています", "とりたがっています", "ほしがっています"],
+          "answer": 0,
+          "key": "three-296-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["foreign", "go-v", "toshitara", "ikitaidesuka"],
+          "trains": "to-shitara",
+          "meaning": {
+            "id": "Seandainya pergi ke luar negeri, kamu mau ke mana?",
+            "en": "If you went abroad, where would you like to go?"
+          },
+          "tokens": ["外国", "に", "行く", "としたら、", "どこに", "行きたいですか"],
+          "distractors": ["行きたがっています"],
+          "key": "three-298-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["youga"],
-          "jp": "ようが",
+          "jp": "洋画",
           "choices": [
             {
               "id": "film Barat",
@@ -1688,16 +1753,25 @@
             }
           ],
           "answer": 0,
-          "key": "three-293-l03"
+          "key": "three-307-l03"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["yasashisou"],
-          "jp": "やさしそう",
-          "choices": ["やさしそう", "にんぎょう", "きたの"],
-          "answer": 0,
-          "key": "three-291-l02j"
+          "type": "L06",
+          "words": ["sun", "movie", "watch-v", "kotonishiteimasu"],
+          "trains": "koto-ni-shiteiru",
+          "jp": "日曜日は映画を見ることにしています",
+          "meaning": {
+            "id": "Hari Minggu saya membiasakan diri menonton film.",
+            "en": "On Sundays I make it a rule to watch a movie."
+          },
+          "decoys": [
+            {
+              "id": "kelihatan baik hati",
+              "en": "looks kind"
+            }
+          ],
+          "key": "three-299-l06j"
         },
         {
           "kind": "drill",
@@ -1709,25 +1783,7 @@
           },
           "choices": ["いじんかん", "やさしそう", "にんぎょう"],
           "answer": 0,
-          "key": "three-270-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["younger-sister", "ningyou", "mitaina", "clothes", "like-na"],
-          "trains": "mitaina-rashii",
-          "jp": "いもうとはにんぎょうみたいなふくがすきです",
-          "meaning": {
-            "id": "Adik perempuan saya suka baju seperti boneka.",
-            "en": "My younger sister likes doll-like clothes."
-          },
-          "decoys": [
-            {
-              "id": "kelihatan baik hati",
-              "en": "looks kind"
-            }
-          ],
-          "key": "three-260-l06j"
+          "key": "three-308-l04"
         },
         {
           "kind": "drill",
@@ -1738,73 +1794,8 @@
             "id": "Seandainya nonton film, saya pilih film Barat.",
             "en": "If I watched a movie, I would pick a western film."
           },
-          "tokens": ["えいが", "を", "みる", "としたら、", "ようが", "がいいです"],
-          "distractors": ["さむがっています"],
-          "key": "three-298-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kusatori"],
-          "jp": "くさとり",
-          "choices": [
-            {
-              "id": "mencabut rumput",
-              "en": "weeding"
-            },
-            {
-              "id": "kelihatan baik hati",
-              "en": "looks kind"
-            },
-            {
-              "id": "Kitano (kawasan di Kobe)",
-              "en": "Kitano (a district in Kobe)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-307-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kenkou", "every-day", "walk-v", "kotonishiteimasu"],
-          "trains": "koto-ni-shiteiru",
-          "jp": "けんこうのためにまいにちあるくことにしています",
-          "meaning": {
-            "id": "Demi kesehatan, saya membiasakan diri jalan kaki setiap hari.",
-            "en": "For my health, I make it a rule to walk every day."
-          },
-          "decoys": [
-            {
-              "id": "berkat",
-              "en": "thanks to"
-            }
-          ],
-          "key": "three-299-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ningyou"],
-          "meaning": {
-            "id": "boneka",
-            "en": "doll"
-          },
-          "choices": ["にんぎょう", "やさしそう", "きたの"],
-          "answer": 0,
-          "key": "three-308-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kobe", "live-v", "toshitara", "minato", "near"],
-          "trains": "to-shitara",
-          "meaning": {
-            "id": "Seandainya tinggal di Kobe, saya mau di dekat pelabuhan.",
-            "en": "If I lived in Kobe, I would want to be near the port."
-          },
-          "tokens": ["こうべ", "に", "すむ", "としたら、", "みなと", "の", "ちかく", "がいいです"],
-          "distractors": ["あたらしく"],
+          "tokens": ["映画", "を", "見る", "としたら、", "洋画", "がいいです"],
+          "distractors": ["行きたがっています"],
           "key": "three-300-l06"
         },
         {
@@ -1832,17 +1823,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["photo", "torou-v", "rain", "furidashimashita"],
-          "trains": "you-to-suru",
-          "jp": "しゃしんをとろうとしましたが、あめがふりだしました",
+          "words": ["younger-sister", "ningyou", "mitaina", "clothes", "like-na"],
+          "trains": "mitaina-rashii",
+          "jp": "妹はにんぎょうみたいな服がすきです",
           "meaning": {
-            "id": "Saya mau memotret, tapi hujan tiba-tiba turun.",
-            "en": "I was about to take a photo, but it started to rain."
+            "id": "Adik perempuan saya suka baju seperti boneka.",
+            "en": "My younger sister likes doll-like clothes."
           },
           "decoys": [
             {
-              "id": "tidak terlambat",
-              "en": "was not late"
+              "id": "berkat",
+              "en": "thanks to"
             }
           ],
           "key": "three-301-l06j"
@@ -1850,20 +1841,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sagyou"],
-          "jp": "さぎょう",
+          "words": ["kusatori"],
+          "jp": "くさとり",
           "choices": [
             {
-              "id": "pekerjaan, tugas",
-              "en": "work, task"
+              "id": "mencabut rumput",
+              "en": "weeding"
             },
             {
               "id": "kelihatan baik hati",
               "en": "looks kind"
             },
             {
-              "id": "boneka",
-              "en": "doll"
+              "id": "Kitano (kawasan di Kobe)",
+              "en": "Kitano (a district in Kobe)"
             }
           ],
           "answer": 0,
@@ -1872,12 +1863,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["youga"],
+          "words": ["ningyou"],
           "meaning": {
-            "id": "film Barat",
-            "en": "western film"
+            "id": "boneka",
+            "en": "doll"
           },
-          "choices": ["ようが", "やさしそう", "いじんかん"],
+          "choices": ["にんぎょう", "やさしそう", "北野"],
           "answer": 0,
           "key": "three-312-l04"
         },
@@ -1906,20 +1897,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["gunte"],
-          "jp": "ぐんて",
+          "words": ["sagyou"],
+          "jp": "作業",
           "choices": [
             {
-              "id": "sarung tangan kerja",
-              "en": "work gloves"
+              "id": "pekerjaan, tugas",
+              "en": "work, task"
             },
             {
               "id": "kelihatan baik hati",
               "en": "looks kind"
             },
             {
-              "id": "Kitano (kawasan di Kobe)",
-              "en": "Kitano (a district in Kobe)"
+              "id": "boneka",
+              "en": "doll"
             }
           ],
           "answer": 0,
@@ -1928,12 +1919,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kusatori"],
+          "words": ["youga"],
           "meaning": {
-            "id": "mencabut rumput",
-            "en": "weeding"
+            "id": "film Barat",
+            "en": "western film"
           },
-          "choices": ["くさとり", "やさしそう", "きたの"],
+          "choices": ["洋画", "やさしそう", "いじんかん"],
           "answer": 0,
           "key": "three-316-l04"
         }
@@ -1974,14 +1965,14 @@
             "three-257-l06",
             "three-266-l04",
             "three-258-l06j",
-            "three-288-l03",
-            "three-259-l06",
             "three-290-l02",
+            "three-259-l06",
+            "three-288-l03",
             "three-268-l04",
-            "three-293-l03",
             "three-291-l02j",
+            "three-293-l03",
             "three-270-l04",
-            "three-260-l06j"
+            "three-296-l02j"
           ]
         },
         {
@@ -2018,7 +2009,7 @@
             {
               "pattern": "ni-mieru",
               "words": ["person", "teacher", "miemasu"],
-              "jp": "あのひとはせんせいにみえます",
+              "jp": "あの人は先生に見えます",
               "meaning": {
                 "id": "Orang itu kelihatan seperti guru.",
                 "en": "That person looks like a teacher."
@@ -2027,7 +2018,7 @@
             {
               "pattern": "garu-tagaru",
               "words": ["younger-sister", "kitano", "ikitagatteimasu"],
-              "jp": "いもうとはきたのへいきたがっています",
+              "jp": "妹は北野へ行きたがっています",
               "meaning": {
                 "id": "Adik perempuan saya ingin pergi ke Kitano.",
                 "en": "My younger sister wants to go to Kitano."
@@ -2039,7 +2030,7 @@
               {
                 "pattern": "ni-mieru",
                 "words": ["person", "teacher", "miemasu"],
-                "jp": "あのひとはせんせいにみえます",
+                "jp": "あの人は先生に見えます",
                 "meaning": {
                   "id": "Orang itu kelihatan seperti guru.",
                   "en": "That person looks like a teacher."
@@ -2048,7 +2039,7 @@
               {
                 "pattern": "garu-tagaru",
                 "words": ["younger-sister", "kitano", "ikitagatteimasu"],
-                "jp": "いもうとはきたのへいきたがっています",
+                "jp": "妹は北野へ行きたがっています",
                 "meaning": {
                   "id": "Adik perempuan saya ingin pergi ke Kitano.",
                   "en": "My younger sister wants to go to Kitano."
@@ -2059,7 +2050,7 @@
               {
                 "pattern": "ni-mieru",
                 "words": ["clothes", "takaku", "miemasu"],
-                "jp": "このふくはたかくみえます",
+                "jp": "この服は高く見えます",
                 "meaning": {
                   "id": "Baju ini kelihatan mahal.",
                   "en": "These clothes look expensive."
@@ -2068,7 +2059,7 @@
               {
                 "pattern": "garu-tagaru",
                 "words": ["younger-sister", "kitano", "ikitagatteimasu"],
-                "jp": "いもうとはきたのへいきたがっています",
+                "jp": "妹は北野へ行きたがっています",
                 "meaning": {
                   "id": "Adik perempuan saya ingin pergi ke Kitano.",
                   "en": "My younger sister wants to go to Kitano."
@@ -2079,7 +2070,7 @@
               {
                 "pattern": "ni-mieru",
                 "words": ["person", "teacher", "miemasu"],
-                "jp": "あのひとはせんせいにみえます",
+                "jp": "あの人は先生に見えます",
                 "meaning": {
                   "id": "Orang itu kelihatan seperti guru.",
                   "en": "That person looks like a teacher."
@@ -2088,7 +2079,7 @@
               {
                 "pattern": "garu-tagaru",
                 "words": ["child", "samugatteimasu"],
-                "jp": "こどもがさむがっています",
+                "jp": "子どもが寒がっています",
                 "meaning": {
                   "id": "Anaknya kedinginan.",
                   "en": "The child is feeling cold."
@@ -2106,7 +2097,7 @@
             "en": "Say: that person looks like a teacher."
           },
           "accept": ["^あの(?:ひと|人)は(?:せんせい|先生)に(?:みえます|見えます)$"],
-          "example": "あのひとはせんせいにみえます",
+          "example": "あの人は先生に見えます",
           "words": ["person", "teacher", "miemasu"]
         },
         {
@@ -2117,8 +2108,10 @@
             "id": "Katakan: adik perempuan saya ingin pergi ke Kitano.",
             "en": "Say: my younger sister wants to go to Kitano."
           },
-          "accept": ["^(?:いもうと)は(?:きたの|北野)へ(?:いきたがっています|行きたがっています)$"],
-          "example": "いもうとはきたのへいきたがっています",
+          "accept": [
+            "^(?:いもうと|妹)は(?:きたの|北野)へ(?:いきたがっています|行きたがっています)$"
+          ],
+          "example": "妹は北野へ行きたがっています",
           "words": ["younger-sister", "kitano", "ikitagatteimasu"]
         },
         {
@@ -2129,8 +2122,8 @@
             "id": "Katakan: adik perempuan saya kelihatan seperti orang dewasa.",
             "en": "Say: my younger sister looks like an adult."
           },
-          "accept": ["^(?:いもうと)は(?:おとな|大人)に(?:みえます|見えます)$"],
-          "example": "いもうとはおとなにみえます",
+          "accept": ["^(?:いもうと|妹)は(?:おとな|大人)に(?:みえます|見えます)$"],
+          "example": "妹は大人に見えます",
           "words": ["younger-sister", "adult", "miemasu"]
         },
         {
@@ -2142,7 +2135,7 @@
             "en": "Say: the child is feeling cold."
           },
           "accept": ["^(?:こども|子ども|子供)が(?:さむがっています|寒がっています)$"],
-          "example": "こどもがさむがっています",
+          "example": "子どもが寒がっています",
           "words": ["child", "samugatteimasu"]
         },
         {
@@ -2159,8 +2152,8 @@
             "id": "Adik perempuan saya ingin memotret.",
             "en": "My younger sister wants to take photos."
           },
-          "tokens": ["いもうと", "は", "しゃしん", "を", "とりたがっています"],
-          "distractors": ["さむがっています"],
+          "tokens": ["妹は", "写真", "を", "とりたがっています"],
+          "distractors": ["行きたがっています"],
           "key": "four-350-l06"
         },
         {
@@ -2188,15 +2181,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["gomi", "wakenaoshimashita"],
-          "trains": "naosu",
+          "words": ["kobe", "live-v", "toshitara", "minato", "near"],
+          "trains": "to-shitara",
           "meaning": {
-            "id": "Saya memilah ulang sampahnya.",
-            "en": "I sorted the garbage again."
+            "id": "Seandainya tinggal di Kobe, saya mau di dekat pelabuhan.",
+            "en": "If I lived in Kobe, I would want to be near the port."
           },
-          "tokens": ["ごみ", "を", "わけなおしました"],
-          "distractors": ["さむがっています"],
-          "key": "four-361-l06"
+          "tokens": ["神戸", "に", "住む", "としたら、", "港", "の", "近く", "がいいです"],
+          "distractors": ["ほしがっています"],
+          "key": "four-358-l06"
         },
         {
           "kind": "drill",
@@ -2207,39 +2200,39 @@
             "id": "Adik perempuan saya kelihatan seperti orang dewasa.",
             "en": "My younger sister looks like an adult."
           },
-          "tokens": ["いもうと", "は", "おとな", "に", "みえます"],
-          "distractors": ["さむがっています"],
+          "tokens": ["妹は", "大人", "に", "見えます"],
+          "distractors": ["寒がっています"],
           "key": "four-367-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sagyou"],
+          "words": ["kusatori"],
           "meaning": {
-            "id": "pekerjaan, tugas",
-            "en": "work, task"
+            "id": "mencabut rumput",
+            "en": "weeding"
           },
-          "choices": ["さぎょう", "やさしそう", "にんぎょう"],
+          "choices": ["くさとり", "やさしそう", "北野"],
           "answer": 0,
           "key": "four-368-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["jishin"],
-          "jp": "じしん",
+          "words": ["gunte"],
+          "jp": "ぐんて",
           "choices": [
             {
-              "id": "gempa bumi",
-              "en": "earthquake"
+              "id": "sarung tangan kerja",
+              "en": "work gloves"
             },
             {
               "id": "kelihatan baik hati",
               "en": "looks kind"
             },
             {
-              "id": "rumah orang asing zaman dulu",
-              "en": "old foreign residence"
+              "id": "Kitano (kawasan di Kobe)",
+              "en": "Kitano (a district in Kobe)"
             }
           ],
           "answer": 0,
@@ -2249,7 +2242,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["youga"],
-          "jp": "ようが",
+          "jp": "洋画",
           "choices": [
             {
               "id": "film Barat",
@@ -2276,9 +2269,65 @@
             "id": "Saya mau memotret, tapi hujan tiba-tiba turun.",
             "en": "I was about to take a photo, but it started to rain."
           },
-          "tokens": ["しゃしん", "を", "とろう", "としましたが、", "あめ", "が", "ふりだしました"],
-          "distractors": ["さむがっています"],
+          "tokens": ["写真", "を", "とろう", "としましたが、", "雨", "が", "ふりだしました"],
+          "distractors": ["行きたがっています"],
           "key": "four-369-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sagyou"],
+          "meaning": {
+            "id": "pekerjaan, tugas",
+            "en": "work, task"
+          },
+          "choices": ["作業", "やさしそう", "にんぎょう"],
+          "answer": 0,
+          "key": "four-370-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["samugatteimasu"],
+          "jp": "寒がっています",
+          "choices": ["寒がっています", "とりたがっています", "ことにしています"],
+          "answer": 0,
+          "key": "four-393-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["jishin"],
+          "jp": "じしん",
+          "choices": [
+            {
+              "id": "gempa bumi",
+              "en": "earthquake"
+            },
+            {
+              "id": "kelihatan baik hati",
+              "en": "looks kind"
+            },
+            {
+              "id": "rumah orang asing zaman dulu",
+              "en": "old foreign residence"
+            }
+          ],
+          "answer": 0,
+          "key": "four-395-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["gomi", "wakenaoshimashita"],
+          "trains": "naosu",
+          "meaning": {
+            "id": "Saya memilah ulang sampahnya.",
+            "en": "I sorted the garbage again."
+          },
+          "tokens": ["ごみ", "を", "わけなおしました"],
+          "distractors": ["寒がっています"],
+          "key": "four-371-l06"
         },
         {
           "kind": "drill",
@@ -2288,63 +2337,7 @@
             "id": "sarung tangan kerja",
             "en": "work gloves"
           },
-          "choices": ["ぐんて", "やさしそう", "きたの"],
-          "answer": 0,
-          "key": "four-370-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ikitagatteimasu"],
-          "jp": "いきたがっています",
-          "choices": ["いきたがっています", "とりたがっています", "ほしがっています"],
-          "answer": 0,
-          "key": "four-393-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kaji"],
-          "jp": "かじ",
-          "choices": [
-            {
-              "id": "kebakaran",
-              "en": "fire (in a building)"
-            },
-            {
-              "id": "kelihatan baik hati",
-              "en": "looks kind"
-            },
-            {
-              "id": "karaoke",
-              "en": "karaoke"
-            }
-          ],
-          "answer": 0,
-          "key": "four-395-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["name", "kakinaoshimashita"],
-          "trains": "naosu",
-          "meaning": {
-            "id": "Saya menulis ulang nama saya.",
-            "en": "I rewrote my name."
-          },
-          "tokens": ["なまえ", "を", "かきなおしました"],
-          "distractors": ["たかく"],
-          "key": "four-371-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["jishin"],
-          "meaning": {
-            "id": "gempa bumi",
-            "en": "earthquake"
-          },
-          "choices": ["じしん", "やさしそう", "いじんかん"],
+          "choices": ["ぐんて", "やさしそう", "北野"],
           "answer": 0,
           "key": "four-372-l04"
         },
@@ -2373,20 +2366,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["baai"],
-          "jp": "ばあい",
+          "words": ["kaji"],
+          "jp": "火事",
           "choices": [
             {
-              "id": "kalau terjadi, dalam hal",
-              "en": "in case of"
+              "id": "kebakaran",
+              "en": "fire (in a building)"
             },
             {
               "id": "kelihatan baik hati",
               "en": "looks kind"
             },
             {
-              "id": "boneka",
-              "en": "doll"
+              "id": "karaoke",
+              "en": "karaoke"
             }
           ],
           "answer": 0,
@@ -2405,7 +2398,7 @@
             "s4-match-1",
             "four-353-l02",
             "s4-write-b2",
-            "four-361-l06"
+            "four-358-l06"
           ]
         },
         {
@@ -2443,8 +2436,8 @@
             "id": "Katakan: adik perempuan saya kelihatan seperti orang dewasa.",
             "en": "Say: my younger sister looks like an adult."
           },
-          "accept": ["^(?:いもうと)は(?:おとな|大人)に(?:みえます|見えます)$"],
-          "example": "いもうとはおとなにみえます",
+          "accept": ["^(?:いもうと|妹)は(?:おとな|大人)に(?:みえます|見えます)$"],
+          "example": "妹は大人に見えます",
           "words": ["younger-sister", "adult", "miemasu"]
         },
         {
@@ -2456,7 +2449,7 @@
             "en": "Say: the child is feeling cold."
           },
           "accept": ["^(?:こども|子ども|子供)が(?:さむがっています|寒がっています)$"],
-          "example": "こどもがさむがっています",
+          "example": "子どもが寒がっています",
           "words": ["child", "samugatteimasu"]
         },
         {
@@ -2468,7 +2461,7 @@
             "en": "Say: these clothes look expensive."
           },
           "accept": ["^この(?:ふく|服)は(?:たかく|高く)(?:みえます|見えます)$"],
-          "example": "このふくはたかくみえます",
+          "example": "この服は高く見えます",
           "words": ["clothes", "takaku", "miemasu"]
         },
         {
@@ -2482,7 +2475,7 @@
           "accept": [
             "^(?:ともだち|友だち|友達)は(?:あたらしい|新しい)(?:ふく|服)を(?:ほしがっています|欲しがっています)$"
           ],
-          "example": "ともだちはあたらしいふくをほしがっています",
+          "example": "友だちは新しい服をほしがっています",
           "words": ["friend", "new", "clothes", "hoshigatteimasu"]
         },
         {
@@ -2492,7 +2485,7 @@
             {
               "pattern": "ni-mieru",
               "words": ["person", "teacher", "miemasu"],
-              "jp": "あのひとはせんせいにみえます",
+              "jp": "あの人は先生に見えます",
               "meaning": {
                 "id": "Orang itu kelihatan seperti guru.",
                 "en": "That person looks like a teacher."
@@ -2501,7 +2494,7 @@
             {
               "pattern": "garu-tagaru",
               "words": ["younger-sister", "photo", "toritagatteimasu"],
-              "jp": "いもうとはしゃしんをとりたがっています",
+              "jp": "妹は写真をとりたがっています",
               "meaning": {
                 "id": "Adik perempuan saya ingin memotret.",
                 "en": "My younger sister wants to take photos."
@@ -2513,7 +2506,7 @@
               {
                 "pattern": "ni-mieru",
                 "words": ["person", "teacher", "miemasu"],
-                "jp": "あのひとはせんせいにみえます",
+                "jp": "あの人は先生に見えます",
                 "meaning": {
                   "id": "Orang itu kelihatan seperti guru.",
                   "en": "That person looks like a teacher."
@@ -2522,7 +2515,7 @@
               {
                 "pattern": "garu-tagaru",
                 "words": ["younger-sister", "photo", "toritagatteimasu"],
-                "jp": "いもうとはしゃしんをとりたがっています",
+                "jp": "妹は写真をとりたがっています",
                 "meaning": {
                   "id": "Adik perempuan saya ingin memotret.",
                   "en": "My younger sister wants to take photos."
@@ -2533,7 +2526,7 @@
               {
                 "pattern": "ni-mieru",
                 "words": ["clothes", "takaku", "miemasu"],
-                "jp": "このふくはたかくみえます",
+                "jp": "この服は高く見えます",
                 "meaning": {
                   "id": "Baju ini kelihatan mahal.",
                   "en": "These clothes look expensive."
@@ -2542,7 +2535,7 @@
               {
                 "pattern": "garu-tagaru",
                 "words": ["younger-sister", "photo", "toritagatteimasu"],
-                "jp": "いもうとはしゃしんをとりたがっています",
+                "jp": "妹は写真をとりたがっています",
                 "meaning": {
                   "id": "Adik perempuan saya ingin memotret.",
                   "en": "My younger sister wants to take photos."
@@ -2553,7 +2546,7 @@
               {
                 "pattern": "ni-mieru",
                 "words": ["person", "teacher", "miemasu"],
-                "jp": "あのひとはせんせいにみえます",
+                "jp": "あの人は先生に見えます",
                 "meaning": {
                   "id": "Orang itu kelihatan seperti guru.",
                   "en": "That person looks like a teacher."
@@ -2562,7 +2555,7 @@
               {
                 "pattern": "garu-tagaru",
                 "words": ["child", "samugatteimasu"],
-                "jp": "こどもがさむがっています",
+                "jp": "子どもが寒がっています",
                 "meaning": {
                   "id": "Anaknya kedinginan.",
                   "en": "The child is feeling cold."
@@ -2574,24 +2567,25 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sagyou", "sat", "busy", "one-day"],
+          "words": ["name", "kakinaoshimashita"],
+          "trains": "naosu",
           "meaning": {
-            "id": "Sabtu kerja bakti itu sibuk seharian.",
-            "en": "The Saturday of the cleanup was a busy day."
+            "id": "Saya menulis ulang nama saya.",
+            "en": "I rewrote my name."
           },
-          "tokens": ["さぎょう", "の", "どようび", "は", "いそがしい", "いちにち", "でした"],
-          "distractors": ["いきたがっています"],
+          "tokens": ["名前", "を", "かきなおしました"],
+          "distractors": ["高く"],
           "key": "palm-411-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kunren"],
-          "jp": "くんれん",
+          "words": ["baai"],
+          "jp": "場合",
           "choices": [
             {
-              "id": "latihan (darurat)",
-              "en": "drill"
+              "id": "kalau terjadi, dalam hal",
+              "en": "in case of"
             },
             {
               "id": "kelihatan baik hati",
@@ -2608,26 +2602,25 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kaji"],
+          "words": ["jishin"],
           "meaning": {
-            "id": "kebakaran",
-            "en": "fire (in a building)"
+            "id": "gempa bumi",
+            "en": "earthquake"
           },
-          "choices": ["かじ", "やさしそう", "カラオケ"],
+          "choices": ["じしん", "やさしそう", "いじんかん"],
           "answer": 0,
           "key": "palm-421-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["window", "arainaoshimashita"],
-          "trains": "naosu",
+          "words": ["sagyou", "sat", "busy", "one-day"],
           "meaning": {
-            "id": "Saya mencuci ulang jendelanya.",
-            "en": "I washed the windows again."
+            "id": "Sabtu kerja bakti itu sibuk seharian.",
+            "en": "The Saturday of the cleanup was a busy day."
           },
-          "tokens": ["まど", "を", "あらいなおしました"],
-          "distractors": ["ほしがっています"],
+          "tokens": ["作業", "の", "土曜日", "は", "忙しい", "一日", "でした"],
+          "distractors": ["寒がっています"],
           "key": "palm-412-l06"
         },
         {
@@ -2655,20 +2648,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nigeru-v"],
-          "jp": "にげる",
+          "words": ["kunren"],
+          "jp": "くんれん",
           "choices": [
             {
-              "id": "lari menyelamatkan diri",
-              "en": "to escape"
+              "id": "latihan (darurat)",
+              "en": "drill"
             },
             {
-              "id": "menyiapkan",
-              "en": "to prepare"
+              "id": "kelihatan baik hati",
+              "en": "looks kind"
             },
             {
-              "id": "kesiangan",
-              "en": "to oversleep"
+              "id": "boneka",
+              "en": "doll"
             }
           ],
           "answer": 0,
@@ -2677,12 +2670,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["baai"],
+          "words": ["kaji"],
           "meaning": {
-            "id": "kalau terjadi, dalam hal",
-            "en": "in case of"
+            "id": "kebakaran",
+            "en": "fire (in a building)"
           },
-          "choices": ["ばあい", "やさしそう", "にんぎょう"],
+          "choices": ["火事", "やさしそう", "カラオケ"],
           "answer": 0,
           "key": "palm-426-l04"
         }
@@ -2724,7 +2717,7 @@
             "en": "Say: this old residence looks new."
           },
           "accept": ["^この(?:いじんかん|異人館)は(?:あたらしく|新しく)(?:みえます|見えます)$"],
-          "example": "このいじんかんはあたらしくみえます",
+          "example": "このいじんかんは新しく見えます",
           "words": ["ijinkan", "atarashiku", "miemasu"]
         },
         {
@@ -2736,9 +2729,9 @@
             "en": "Say: my younger sister wants to take photos."
           },
           "accept": [
-            "^(?:いもうと)は(?:しゃしん|写真)を(?:とりたがっています|撮りたがっています)$"
+            "^(?:いもうと|妹)は(?:しゃしん|写真)を(?:とりたがっています|撮りたがっています)$"
           ],
-          "example": "いもうとはしゃしんをとりたがっています",
+          "example": "妹は写真をとりたがっています",
           "words": ["younger-sister", "photo", "toritagatteimasu"]
         },
         {
@@ -2750,7 +2743,7 @@
             "en": "Say: that person looks like a teacher."
           },
           "accept": ["^あの(?:ひと|人)は(?:せんせい|先生)に(?:みえます|見えます)$"],
-          "example": "あのひとはせんせいにみえます",
+          "example": "あの人は先生に見えます",
           "words": ["person", "teacher", "miemasu"]
         },
         {
@@ -2761,8 +2754,10 @@
             "id": "Katakan: adik perempuan saya ingin pergi ke Kitano.",
             "en": "Say: my younger sister wants to go to Kitano."
           },
-          "accept": ["^(?:いもうと)は(?:きたの|北野)へ(?:いきたがっています|行きたがっています)$"],
-          "example": "いもうとはきたのへいきたがっています",
+          "accept": [
+            "^(?:いもうと|妹)は(?:きたの|北野)へ(?:いきたがっています|行きたがっています)$"
+          ],
+          "example": "妹は北野へ行きたがっています",
           "words": ["younger-sister", "kitano", "ikitagatteimasu"]
         },
         {
@@ -2772,7 +2767,7 @@
             {
               "pattern": "garu-tagaru",
               "words": ["younger-sister", "kitano", "ikitagatteimasu"],
-              "jp": "いもうとはきたのへいきたがっています",
+              "jp": "妹は北野へ行きたがっています",
               "meaning": {
                 "id": "Adik perempuan saya ingin pergi ke Kitano.",
                 "en": "My younger sister wants to go to Kitano."
@@ -2781,7 +2776,7 @@
             {
               "pattern": "ni-mieru",
               "words": ["ijinkan", "atarashiku", "miemasu"],
-              "jp": "このいじんかんはあたらしくみえます",
+              "jp": "このいじんかんは新しく見えます",
               "meaning": {
                 "id": "Rumah lama ini kelihatan baru.",
                 "en": "This old residence looks new."
@@ -2793,7 +2788,7 @@
               {
                 "pattern": "garu-tagaru",
                 "words": ["younger-sister", "kitano", "ikitagatteimasu"],
-                "jp": "いもうとはきたのへいきたがっています",
+                "jp": "妹は北野へ行きたがっています",
                 "meaning": {
                   "id": "Adik perempuan saya ingin pergi ke Kitano.",
                   "en": "My younger sister wants to go to Kitano."
@@ -2802,7 +2797,7 @@
               {
                 "pattern": "ni-mieru",
                 "words": ["ijinkan", "atarashiku", "miemasu"],
-                "jp": "このいじんかんはあたらしくみえます",
+                "jp": "このいじんかんは新しく見えます",
                 "meaning": {
                   "id": "Rumah lama ini kelihatan baru.",
                   "en": "This old residence looks new."
@@ -2813,7 +2808,7 @@
               {
                 "pattern": "garu-tagaru",
                 "words": ["child", "samugatteimasu"],
-                "jp": "こどもがさむがっています",
+                "jp": "子どもが寒がっています",
                 "meaning": {
                   "id": "Anaknya kedinginan.",
                   "en": "The child is feeling cold."
@@ -2822,7 +2817,7 @@
               {
                 "pattern": "ni-mieru",
                 "words": ["ijinkan", "atarashiku", "miemasu"],
-                "jp": "このいじんかんはあたらしくみえます",
+                "jp": "このいじんかんは新しく見えます",
                 "meaning": {
                   "id": "Rumah lama ini kelihatan baru.",
                   "en": "This old residence looks new."
@@ -2833,7 +2828,7 @@
               {
                 "pattern": "garu-tagaru",
                 "words": ["younger-sister", "kitano", "ikitagatteimasu"],
-                "jp": "いもうとはきたのへいきたがっています",
+                "jp": "妹は北野へ行きたがっています",
                 "meaning": {
                   "id": "Adik perempuan saya ingin pergi ke Kitano.",
                   "en": "My younger sister wants to go to Kitano."
@@ -2842,7 +2837,7 @@
               {
                 "pattern": "ni-mieru",
                 "words": ["clothes", "takaku", "miemasu"],
-                "jp": "このふくはたかくみえます",
+                "jp": "この服は高く見えます",
                 "meaning": {
                   "id": "Baju ini kelihatan mahal.",
                   "en": "These clothes look expensive."
@@ -2864,25 +2859,25 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["gomi", "wakekata", "about-n", "setsumeishimasu"],
-          "trains": "nitsuite-niyoruto",
+          "words": ["window", "arainaoshimashita"],
+          "trains": "naosu",
           "meaning": {
-            "id": "Saya jelaskan tentang cara memilah sampah.",
-            "en": "I will explain how to sort the garbage."
+            "id": "Saya mencuci ulang jendelanya.",
+            "en": "I washed the windows again."
           },
-          "tokens": ["ごみ", "の", "わけかた", "について", "せつめいします"],
-          "distractors": ["あたらしく"],
+          "tokens": ["窓", "を", "あらいなおしました"],
+          "distractors": ["高く"],
           "key": "review-440-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kunren"],
+          "words": ["baai"],
           "meaning": {
-            "id": "latihan (darurat)",
-            "en": "drill"
+            "id": "kalau terjadi, dalam hal",
+            "en": "in case of"
           },
-          "choices": ["くんれん", "やさしそう", "にんぎょう"],
+          "choices": ["場合", "やさしそう", "にんぎょう"],
           "answer": 0,
           "key": "review-441-l04"
         },
@@ -2890,7 +2885,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["sagyou"],
-          "jp": "さぎょう",
+          "jp": "作業",
           "choices": [
             {
               "id": "pekerjaan, tugas",
@@ -2911,55 +2906,55 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["weather-forecast", "niyoruto", "pm", "rain"],
+          "words": ["gomi", "wakekata", "about-n", "setsumeishimasu"],
           "trains": "nitsuite-niyoruto",
           "meaning": {
-            "id": "Menurut prakiraan cuaca, katanya sore nanti hujan.",
-            "en": "According to the weather forecast, it will rain this afternoon."
+            "id": "Saya jelaskan tentang cara memilah sampah.",
+            "en": "I will explain how to sort the garbage."
           },
-          "tokens": ["てんきよほう", "によると、", "ごご", "は", "あめ", "だそうです"],
-          "distractors": ["いきたがっています"],
+          "tokens": ["ごみ", "の", "分け方", "について", "説明します"],
+          "distractors": ["新しく"],
           "key": "review-444-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nigete"],
+          "words": ["kunren"],
           "meaning": {
-            "id": "menyelamatkan diri (bentuk て)",
-            "en": "escaping (te-form)"
+            "id": "latihan (darurat)",
+            "en": "drill"
           },
-          "choices": ["にげて", "にげろ", "はしって"],
+          "choices": ["くんれん", "やさしそう", "にんぎょう"],
           "answer": 0,
           "key": "review-445-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["takai-basho"],
-          "jp": "たかいところ",
+          "words": ["nigeru-v"],
+          "jp": "逃げる",
           "choices": [
             {
-              "id": "tempat yang tinggi",
-              "en": "high ground"
+              "id": "lari menyelamatkan diri",
+              "en": "to escape"
             },
             {
-              "id": "kelihatan baik hati",
-              "en": "looks kind"
+              "id": "menyiapkan",
+              "en": "to prepare"
             },
             {
-              "id": "karaoke",
-              "en": "karaoke"
+              "id": "kesiangan",
+              "en": "to oversleep"
             }
           ],
           "answer": 0,
-          "key": "review-446-l03"
+          "key": "review-442-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["arawaseraremashita"],
-          "jp": "あらわせられました",
+          "jp": "洗わせられました",
           "choices": [
             {
               "id": "disuruh mencuci",
@@ -2994,7 +2989,7 @@
             "rev-write-a2",
             "review-445-l04",
             "rev-write-b2",
-            "review-446-l03",
+            "review-442-l03",
             "review-447-l02"
           ]
         }

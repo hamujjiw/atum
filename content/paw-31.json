@@ -291,7 +291,7 @@
             {
               "pattern": "futsuu-v",
               "words": ["cute", "plushie", "buy-ta"],
-              "jp": "かわいいぬいぐるみをかった",
+              "jp": "かわいいぬいぐるみを買った",
               "meaning": {
                 "id": "Beli boneka imut.",
                 "en": "Bought a cute stuffed toy."
@@ -300,7 +300,7 @@
             {
               "pattern": "futsuu-v",
               "words": ["tea", "drink-ta"],
-              "jp": "おちゃをのんだ",
+              "jp": "お茶を飲んだ",
               "meaning": {
                 "id": "Minum teh.",
                 "en": "Drank tea."
@@ -329,7 +329,7 @@
             "en": "Say casually that you bought a cute stuffed toy."
           },
           "accept": ["^(?:かわいい|可愛い)(?:ぬいぐるみ)を(?:かった|買った)$"],
-          "example": "かわいいぬいぐるみをかった",
+          "example": "かわいいぬいぐるみを買った",
           "words": ["cute", "plushie", "buy-ta"]
         },
         {
@@ -341,7 +341,7 @@
             "en": "Say casually that you drank tea."
           },
           "accept": ["^(?:おちゃ|お茶|ちゃ|茶)を(?:のんだ|飲んだ)$"],
-          "example": "おちゃをのんだ",
+          "example": "お茶を飲んだ",
           "words": ["tea", "drink-ta"]
         },
         {
@@ -359,16 +359,16 @@
           "type": "L03",
           "words": ["no", "cannot-masen"],
           "trains": "koto-dekiru",
-          "choiceTrains": ["shitte", "shitte"],
-          "jp": "いいえ、できません",
+          "choiceTrains": ["nakutemo", "shitte"],
+          "jp": "いいえ、出来ません",
           "choices": [
             {
               "id": "Tidak, tidak bisa.",
               "en": "No, you cannot."
             },
             {
-              "id": "Ya, saya tahu.",
-              "en": "Yes, I know."
+              "id": "Ya, tidak perlu dilepas.",
+              "en": "Yes, you do not have to take them off."
             },
             {
               "id": "Tidak, saya tidak tahu.",
@@ -387,8 +387,9 @@
             "id": "Saya pernah pergi ke Miyajima.",
             "en": "I have been to Miyajima."
           },
-          "tokens": ["みやじま", "へ", "いった", "こと", "が", "あります"],
+          "tokens": ["みやじま", "へ", "行った", "事", "が", "あります"],
           "distractors": ["やたい"],
+          "alternatives": [["行った", "事", "が", "みやじま", "へ", "あります"]],
           "key": "one-02-l06"
         },
         {
@@ -422,8 +423,8 @@
             "id": "Saya pernah memakai kimono.",
             "en": "I have worn a kimono."
           },
-          "before": "きもの",
-          "after": "きたことがあります",
+          "before": "着物",
+          "after": "着た事があります",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-11-l09"
@@ -432,7 +433,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["hand"],
-          "jp": "て",
+          "jp": "手",
           "choices": [
             {
               "id": "tangan",
@@ -455,16 +456,16 @@
           "type": "L02",
           "words": ["no", "cannot-masen"],
           "trains": "koto-dekiru",
-          "choiceTrains": ["shitte", "shitte"],
-          "jp": "いいえ、できません",
+          "choiceTrains": ["nakutemo", "shitte"],
+          "jp": "いいえ、出来ません",
           "choices": [
             {
               "id": "Tidak, tidak bisa.",
               "en": "No, you cannot."
             },
             {
-              "id": "Ya, saya tahu.",
-              "en": "Yes, I know."
+              "id": "Ya, tidak perlu dilepas.",
+              "en": "Yes, you do not have to take them off."
             },
             {
               "id": "Tidak, saya tidak tahu.",
@@ -484,7 +485,7 @@
             "en": "I have been to Miyajima."
           },
           "before": "みやじま",
-          "after": "いったことがあります",
+          "after": "行った事があります",
           "choices": ["へ", "は", "も"],
           "answer": 0,
           "key": "one-04-l09"
@@ -498,8 +499,9 @@
             "id": "Saya pernah memakai kimono.",
             "en": "I have worn a kimono."
           },
-          "tokens": ["きもの", "を", "きた", "こと", "が", "あります"],
-          "distractors": ["かわいい"],
+          "tokens": ["着物", "を", "着た", "事", "が", "あります"],
+          "distractors": ["ぬいぐるみ"],
+          "alternatives": [["着た", "事", "が", "着物", "を", "あります"]],
           "key": "one-09-l06"
         },
         {
@@ -508,7 +510,7 @@
           "words": ["no", "not-know"],
           "trains": "shitte",
           "choiceTrains": ["shitte", "ta-koto"],
-          "jp": "いいえ、しりません",
+          "jp": "いいえ、知りません",
           "choices": [
             {
               "id": "Tidak, saya tidak tahu.",
@@ -558,7 +560,7 @@
             "en": "After eating dinner, I take medicine."
           },
           "before": "ばんごはん",
-          "after": "たべてから、くすりをのみます",
+          "after": "食べてから、薬を飲みます",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-18-l09"
@@ -572,8 +574,9 @@
             "id": "Apakah kamu pernah mendaki Gunung Fuji?",
             "en": "Have you ever climbed Mount Fuji?"
           },
-          "tokens": ["ふじさん", "に", "のぼった", "こと", "が", "あります", "か"],
-          "distractors": ["やたい"],
+          "tokens": ["ふじさん", "に", "登った", "事", "が", "あります", "か"],
+          "distractors": ["ぬいぐるみ"],
+          "alternatives": [["登った", "事", "が", "ふじさん", "に", "あります", "か"]],
           "key": "one-42-l06"
         },
         {
@@ -581,12 +584,12 @@
           "type": "L04",
           "words": ["no", "cannot-masen"],
           "trains": "koto-dekiru",
-          "choiceTrains": ["shitte", "shitte"],
+          "choiceTrains": ["nakutemo", "shitte"],
           "meaning": {
             "id": "Tidak, tidak bisa.",
             "en": "No, you cannot."
           },
-          "choices": ["いいえ、できません", "はい、しっています", "いいえ、しりません"],
+          "choices": ["いいえ、出来ません", "はい、ぬがなくてもいいです", "いいえ、知りません"],
           "answer": 0,
           "key": "one-50-l04"
         },
@@ -595,15 +598,15 @@
           "type": "L06",
           "words": ["kimono", "wear-ta", "koto", "aru-masu"],
           "trains": "ta-koto",
-          "jp": "きものをきたことがあります",
+          "jp": "着物を着た事があります",
           "meaning": {
             "id": "Saya pernah memakai kimono.",
             "en": "I have worn a kimono."
           },
           "decoys": [
             {
-              "id": "imut, lucu",
-              "en": "cute"
+              "id": "boneka kain",
+              "en": "stuffed toy"
             }
           ],
           "key": "one-43-l06j"
@@ -617,8 +620,8 @@
             "id": "Teman saya bisa bermain gitar.",
             "en": "My friend can play the guitar."
           },
-          "before": "ともだち",
-          "after": "ギターをひくことができます",
+          "before": "友だち",
+          "after": "ギターをひく事が出来ます",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-52-l09"
@@ -632,8 +635,9 @@
             "id": "Saya pernah berendam di onsen.",
             "en": "I have been to a hot spring."
           },
-          "tokens": ["おんせん", "に", "はいった", "こと", "が", "あります"],
+          "tokens": ["おんせん", "に", "入った", "事", "が", "あります"],
           "distractors": ["やたい"],
+          "alternatives": [["入った", "事", "が", "おんせん", "に", "あります"]],
           "key": "one-44-l06"
         },
         {
@@ -644,7 +648,7 @@
             "id": "tangan",
             "en": "hand"
           },
-          "choices": ["て", "また", "ぬいぐるみ"],
+          "choices": ["手", "また", "ぬいぐるみ"],
           "answer": 0,
           "key": "one-53-l04"
         },
@@ -670,8 +674,8 @@
             "id": "Sebelum makan saya minum obat.",
             "en": "Before a meal, I take medicine."
           },
-          "before": "しょくじ",
-          "after": "まえにくすりをのみます",
+          "before": "食事",
+          "after": "前に薬を飲みます",
           "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-66-l09"
@@ -686,7 +690,7 @@
             "id": "Tidak, saya tidak tahu.",
             "en": "No, I do not know."
           },
-          "choices": ["いいえ、しりません", "はい、しっています", "いいえ、いちどもありません"],
+          "choices": ["いいえ、知りません", "はい、知っています", "いいえ、いちどもありません"],
           "answer": 0,
           "key": "one-54-l04"
         },
@@ -699,8 +703,8 @@
             "id": "Setelah makan malam, saya minum obat.",
             "en": "After eating dinner, I take medicine."
           },
-          "tokens": ["ばんごはん", "を", "たべてから、", "くすり", "を", "のみます"],
-          "distractors": ["また"],
+          "tokens": ["ばんごはん", "を", "食べてから、", "薬", "を", "飲みます"],
+          "distractors": ["手"],
           "key": "one-51-l06"
         },
         {
@@ -712,8 +716,8 @@
             "id": "Anak-anak tidak perlu membayar uang.",
             "en": "Children do not have to pay money."
           },
-          "before": "こども",
-          "after": "おかねをはらわなくてもいいです",
+          "before": "子ども",
+          "after": "お金をはらわなくてもいいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-69-l09"
@@ -739,8 +743,8 @@
             "id": "Minum teh.",
             "en": "Drank tea."
           },
-          "tokens": ["おちゃ", "を", "のんだ"],
-          "distractors": ["かわいい"],
+          "tokens": ["お茶", "を", "飲んだ"],
+          "distractors": ["やたい"],
           "key": "one-89-l06"
         },
         {
@@ -748,7 +752,7 @@
           "type": "L06",
           "words": ["later-adv", "come-ta"],
           "trains": "futsuu-v",
-          "jp": "あとできたよ",
+          "jp": "後で来たよ",
           "meaning": {
             "id": "Datang belakangan, lho.",
             "en": "Came later, you know."
@@ -766,12 +770,12 @@
           "type": "L04",
           "words": ["yes", "know-te-imasu"],
           "trains": "shitte",
-          "choiceTrains": ["koto-dekiru", "ta-koto"],
+          "choiceTrains": ["shitte", "ta-koto"],
           "meaning": {
             "id": "Ya, saya tahu.",
             "en": "Yes, I know."
           },
-          "choices": ["はい、しっています", "いいえ、できません", "はい、いちどあります"],
+          "choices": ["はい、知っています", "その本屋を知っていますか", "はい、いちどあります"],
           "answer": 0,
           "key": "one-96-l04"
         },
@@ -784,8 +788,8 @@
             "id": "Mencuci tangan.",
             "en": "Wash hands."
           },
-          "before": "て",
-          "after": "あらう",
+          "before": "手",
+          "after": "洗う",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-111-l09"
@@ -796,7 +800,7 @@
           "words": ["no", "not-know"],
           "trains": "shitte",
           "choiceTrains": ["shitte", "ta-koto"],
-          "jp": "いいえ、しりません",
+          "jp": "いいえ、知りません",
           "choices": [
             {
               "id": "Tidak, saya tidak tahu.",
@@ -877,7 +881,7 @@
                 {
                   "pattern": "futsuu-v",
                   "words": ["cute", "plushie", "buy-ta"],
-                  "jp": "かわいいぬいぐるみをかった",
+                  "jp": "かわいいぬいぐるみを買った",
                   "meaning": {
                     "id": "Beli boneka imut.",
                     "en": "Bought a cute stuffed toy."
@@ -886,7 +890,7 @@
                 {
                   "pattern": "futsuu-v",
                   "words": ["tea", "drink-ta"],
-                  "jp": "おちゃをのんだ",
+                  "jp": "お茶を飲んだ",
                   "meaning": {
                     "id": "Minum teh.",
                     "en": "Drank tea."
@@ -949,7 +953,7 @@
             {
               "pattern": "futsuu-adj",
               "words": ["yesterday", "rain", "copula-datta"],
-              "jp": "きのうはあめだった",
+              "jp": "きのうは雨だった",
               "meaning": {
                 "id": "Kemarin hujan.",
                 "en": "It was rainy yesterday."
@@ -980,7 +984,7 @@
             "en": "Say casually that it was rainy yesterday."
           },
           "accept": ["^(?:きのう|昨日)は(?:あめ|雨)(?:だった)$"],
-          "example": "きのうはあめだった",
+          "example": "きのうは雨だった",
           "words": ["yesterday", "rain", "copula-datta"]
         },
         {
@@ -998,16 +1002,16 @@
           "type": "L03",
           "words": ["yes", "know-te-imasu"],
           "trains": "shitte",
-          "choiceTrains": ["koto-dekiru", "ta-koto"],
-          "jp": "はい、しっています",
+          "choiceTrains": ["shitte", "ta-koto"],
+          "jp": "はい、知っています",
           "choices": [
             {
               "id": "Ya, saya tahu.",
               "en": "Yes, I know."
             },
             {
-              "id": "Tidak, tidak bisa.",
-              "en": "No, you cannot."
+              "id": "Apakah kamu tahu toko buku itu?",
+              "en": "Do you know that bookstore?"
             },
             {
               "id": "Ya, pernah sekali.",
@@ -1026,22 +1030,22 @@
             "id": "Beli boneka imut.",
             "en": "Bought a cute stuffed toy."
           },
-          "tokens": ["かわいい", "ぬいぐるみ", "を", "かった"],
-          "distractors": ["ううん"],
+          "tokens": ["かわいい", "ぬいぐるみ", "を", "買った"],
+          "distractors": ["だった"],
           "key": "two-118-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["white-a", "mountain", "scenery", "see-tai"],
-          "trains": "tai",
+          "words": ["department", "shopping", "go-masu"],
+          "trains": "ni-iku",
           "meaning": {
-            "id": "Saya ingin melihat pemandangan gunung putih.",
-            "en": "I want to see the scenery of the white mountain."
+            "id": "Saya pergi ke toserba untuk berbelanja.",
+            "en": "I go to the department store to shop."
           },
-          "before": "しろいやま",
-          "after": "けしきをみたいです",
-          "choices": ["の", "は", "も"],
+          "before": "デパート",
+          "after": "買い物に行きます",
+          "choices": ["へ", "は", "も"],
           "answer": 0,
           "key": "two-120-l09"
         },
@@ -1076,22 +1080,22 @@
             "id": "Mencuci tangan.",
             "en": "Wash hands."
           },
-          "tokens": ["て", "を", "あらう"],
-          "distractors": ["やたい"],
+          "tokens": ["手", "を", "洗う"],
+          "distractors": ["だ"],
           "key": "two-124-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["department", "shopping", "go-masu"],
-          "trains": "ni-iku",
+          "words": ["self", "this-n", "town", "live-te-imasu"],
+          "trains": "te-state",
           "meaning": {
-            "id": "Saya pergi ke toserba untuk berbelanja.",
-            "en": "I go to the department store to shop."
+            "id": "Saya tinggal di kota ini.",
+            "en": "I live in this town."
           },
-          "before": "デパート",
-          "after": "かいものにいきます",
-          "choices": ["へ", "は", "も"],
+          "before": "私",
+          "after": "この町に住んでいます",
+          "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-125-l09"
         },
@@ -1100,16 +1104,16 @@
           "type": "L02",
           "words": ["yes", "know-te-imasu"],
           "trains": "shitte",
-          "choiceTrains": ["koto-dekiru", "ta-koto"],
-          "jp": "はい、しっています",
+          "choiceTrains": ["shitte", "ta-koto"],
+          "jp": "はい、知っています",
           "choices": [
             {
               "id": "Ya, saya tahu.",
               "en": "Yes, I know."
             },
             {
-              "id": "Tidak, tidak bisa.",
-              "en": "No, you cannot."
+              "id": "Apakah kamu tahu toko buku itu?",
+              "en": "Do you know that bookstore?"
             },
             {
               "id": "Ya, pernah sekali.",
@@ -1150,8 +1154,9 @@
             "id": "Saya sudah berkali-kali makan okonomiyaki.",
             "en": "I have eaten okonomiyaki many times."
           },
-          "tokens": ["なんかいも", "おこのみやき", "を", "たべた", "こと", "が", "あります"],
-          "distractors": ["うん"],
+          "tokens": ["なんかいも", "おこのみやき", "を", "食べた", "事", "が", "あります"],
+          "distractors": ["じゃない"],
+          "alternatives": [["食べた", "事", "が", "なんかいも", "おこのみやき", "を", "あります"]],
           "key": "two-129-l06"
         },
         {
@@ -1185,7 +1190,7 @@
             "id": "Guru sedang memakai kacamata.",
             "en": "The teacher is wearing glasses."
           },
-          "before": "せんせい",
+          "before": "先生",
           "after": "めがねをかけています",
           "choices": ["は", "の", "に"],
           "answer": 0,
@@ -1200,8 +1205,8 @@
             "id": "Kemarin hujan.",
             "en": "It was rainy yesterday."
           },
-          "tokens": ["きのう", "は", "あめ", "だった"],
-          "distractors": ["ううん"],
+          "tokens": ["きのう", "は", "雨", "だった"],
+          "distractors": ["じゃない"],
           "key": "two-161-l06"
         },
         {
@@ -1213,8 +1218,8 @@
             "id": "Tangan kucing itu imut.",
             "en": "The cat’s paw is cute."
           },
-          "tokens": ["ねこ", "の", "て", "は", "かわいい"],
-          "distractors": ["おもしろかった"],
+          "tokens": ["ねこ", "の", "手", "は", "かわいい"],
+          "distractors": ["じゃない"],
           "key": "two-166-l06"
         },
         {
@@ -1268,8 +1273,8 @@
             "id": "Setelah pulang ke rumah, saya mengerjakan PR.",
             "en": "After returning home, I do homework."
           },
-          "tokens": ["いえ", "へ", "かえってから、", "しゅくだい", "をします"],
-          "distractors": ["おもしろかった"],
+          "tokens": ["家", "へ", "帰ってから、", "しゅくだい", "をします"],
+          "distractors": ["じゃない"],
           "key": "two-169-l06"
         },
         {
@@ -1302,15 +1307,15 @@
           "type": "L06",
           "words": ["cat", "hand", "cute"],
           "trains": "futsuu-adj",
-          "jp": "ねこのてはかわいい",
+          "jp": "ねこの手はかわいい",
           "meaning": {
             "id": "Tangan kucing itu imut.",
             "en": "The cat’s paw is cute."
           },
           "decoys": [
             {
-              "id": "surat",
-              "en": "letter"
+              "id": "nanti, sesudahnya",
+              "en": "later"
             }
           ],
           "key": "two-189-l06j"
@@ -1323,7 +1328,7 @@
             "en": "Write: “Wash hands.”"
           },
           "accept": ["^(?:て|手)を(?:あらう|洗う)$"],
-          "example": "てをあらう",
+          "example": "手を洗う",
           "words": ["hand", "wash-v"],
           "key": "two-188-l07"
         },
@@ -1510,7 +1515,7 @@
                 {
                   "pattern": "futsuu-adj",
                   "words": ["yesterday", "rain", "copula-datta"],
-                  "jp": "きのうはあめだった",
+                  "jp": "きのうは雨だった",
                   "meaning": {
                     "id": "Kemarin hujan.",
                     "en": "It was rainy yesterday."
@@ -1568,7 +1573,7 @@
             {
               "pattern": "futsuu-q",
               "words": ["tomorrow", "free-time"],
-              "jp": "あした、ひま？",
+              "jp": "明日、ひま？",
               "meaning": {
                 "id": "Besok senggang?",
                 "en": "Free tomorrow?"
@@ -1577,7 +1582,7 @@
             {
               "pattern": "futsuu-q",
               "words": ["tomorrow", "yatai", "go-v"],
-              "jp": "あした、やたいへいく？",
+              "jp": "明日、やたいへ行く？",
               "meaning": {
                 "id": "Besok mau pergi ke warung tenda?",
                 "en": "Going to the food stall tomorrow?"
@@ -1594,7 +1599,7 @@
             {
               "pattern": "futsuu-q",
               "words": ["tomorrow", "free-time"],
-              "jp": "あした、ひま？",
+              "jp": "明日、ひま？",
               "meaning": {
                 "id": "Besok senggang?",
                 "en": "Free tomorrow?"
@@ -1615,7 +1620,7 @@
               {
                 "pattern": "futsuu-q",
                 "words": ["tomorrow", "free-time"],
-                "jp": "あした、ひま？",
+                "jp": "明日、ひま？",
                 "meaning": {
                   "id": "Besok senggang?",
                   "en": "Free tomorrow?"
@@ -1635,7 +1640,7 @@
               {
                 "pattern": "futsuu-q",
                 "words": ["younger-sister", "come-v"],
-                "jp": "いもうともくる？",
+                "jp": "いもうとも来る？",
                 "meaning": {
                   "id": "Adik perempuanmu juga ikut?",
                   "en": "Is your younger sister coming too?"
@@ -1655,7 +1660,7 @@
               {
                 "pattern": "futsuu-q",
                 "words": ["tomorrow", "free-time"],
-                "jp": "あした、ひま？",
+                "jp": "明日、ひま？",
                 "meaning": {
                   "id": "Besok senggang?",
                   "en": "Free tomorrow?"
@@ -1664,7 +1669,7 @@
               {
                 "pattern": "futsuu-adj",
                 "words": ["yesterday", "rain", "copula-datta"],
-                "jp": "きのうはあめだった",
+                "jp": "きのうは雨だった",
                 "meaning": {
                   "id": "Kemarin hujan.",
                   "en": "It was rainy yesterday."
@@ -1682,7 +1687,7 @@
             "en": "Ask your friend casually: free tomorrow?"
           },
           "accept": ["^(?:あした|明日)(?:ひま|暇)$"],
-          "example": "あしたひま？",
+          "example": "明日ひま？",
           "words": ["tomorrow", "free-time"]
         },
         {
@@ -1711,8 +1716,8 @@
             "id": "Besok mau pergi ke warung tenda?",
             "en": "Going to the food stall tomorrow?"
           },
-          "tokens": ["あした、", "やたい", "へ", "いく？"],
-          "distractors": ["かわいい"],
+          "tokens": ["明日、", "やたい", "へ", "行く？"],
+          "distractors": ["後で"],
           "key": "three-237-l06"
         },
         {
@@ -1725,7 +1730,7 @@
             "en": "Is your younger sister coming too?"
           },
           "before": "いもうと",
-          "after": "くる？",
+          "after": "来る？",
           "choices": ["も", "の", "が"],
           "answer": 0,
           "key": "three-246-l09"
@@ -1842,8 +1847,8 @@
             "id": "Adik perempuanmu juga ikut?",
             "en": "Is your younger sister coming too?"
           },
-          "tokens": ["いもうと", "も", "くる？"],
-          "distractors": ["やたい"],
+          "tokens": ["いもうと", "も", "来る？"],
+          "distractors": ["かわいい"],
           "key": "three-265-l06"
         },
         {
@@ -1854,7 +1859,7 @@
             "en": "Write: “Free tomorrow?”"
           },
           "accept": ["^(?:あした|明日)(?:ひま|暇)$"],
-          "example": "あした、ひま？",
+          "example": "明日、ひま？",
           "words": ["tomorrow", "free-time"],
           "key": "three-266-l07"
         },
@@ -1863,15 +1868,15 @@
           "type": "L06",
           "words": ["tomorrow", "yatai", "go-v"],
           "trains": "futsuu-q",
-          "jp": "あした、やたいへいく？",
+          "jp": "明日、やたいへ行く？",
           "meaning": {
             "id": "Besok mau pergi ke warung tenda?",
             "en": "Going to the food stall tomorrow?"
           },
           "decoys": [
             {
-              "id": "imut, lucu",
-              "en": "cute"
+              "id": "nanti, sesudahnya",
+              "en": "later"
             }
           ],
           "key": "three-267-l06j"
@@ -1906,7 +1911,7 @@
           "words": ["tomorrow", "free-time"],
           "trains": "futsuu-q",
           "choiceTrains": ["futsuu-q", "futsuu-q"],
-          "jp": "あした、ひま？",
+          "jp": "明日、ひま？",
           "choices": [
             {
               "id": "Besok senggang?",
@@ -1958,7 +1963,7 @@
           },
           "choices": [
             "はい、はらわなくてもいいです",
-            "ううん、こない",
+            "ううん、来ない",
             "はい、ぬがなくてもいいです"
           ],
           "answer": 0,
@@ -2016,7 +2021,7 @@
             "id": "imut, lucu",
             "en": "cute"
           },
-          "choices": ["かわいい", "すごい", "つよい"],
+          "choices": ["かわいい", "すごい", "強い"],
           "answer": 0,
           "key": "three-280-l04"
         },
@@ -2029,8 +2034,8 @@
             "id": "Setelah pergi ke Taman Perdamaian, saya melihat kastel.",
             "en": "After going to Peace Park, I visit the castle."
           },
-          "tokens": ["へいわこうえん", "へ", "いってから、", "おしろ", "を", "みます"],
-          "distractors": ["ぬいぐるみ"],
+          "tokens": ["へいわこうえん", "へ", "行ってから、", "お城", "を", "見ます"],
+          "distractors": ["また"],
           "key": "three-309-l06"
         },
         {
@@ -2041,7 +2046,7 @@
             "en": "Write: “Going to the food stall tomorrow?”"
           },
           "accept": ["^(?:あした|明日)(?:やたい|屋台)へ(?:いく|行く)$"],
-          "example": "あした、やたいへいく？",
+          "example": "明日、やたいへ行く？",
           "words": ["tomorrow", "yatai", "go-v"],
           "key": "three-310-l07"
         },
@@ -2050,15 +2055,15 @@
           "type": "L06",
           "words": ["younger-sister", "come-v"],
           "trains": "futsuu-q",
-          "jp": "いもうともくる？",
+          "jp": "いもうとも来る？",
           "meaning": {
             "id": "Adik perempuanmu juga ikut?",
             "en": "Is your younger sister coming too?"
           },
           "decoys": [
             {
-              "id": "warung tenda",
-              "en": "food stall"
+              "id": "imut, lucu",
+              "en": "cute"
             }
           ],
           "key": "three-311-l06j"
@@ -2071,7 +2076,7 @@
             "en": "Write: “Nah, she is not coming.”"
           },
           "accept": ["^(?:ううん)(?:こない|来ない)$"],
-          "example": "ううん、こない",
+          "example": "ううん、来ない",
           "words": ["cas-no", "come-nai"],
           "key": "three-313-l07"
         },
@@ -2081,7 +2086,7 @@
           "words": ["tomorrow", "free-time"],
           "trains": "futsuu-q",
           "choiceTrains": ["futsuu-q", "futsuu-q"],
-          "jp": "あした、ひま？",
+          "jp": "明日、ひま？",
           "choices": [
             {
               "id": "Besok senggang?",
@@ -2137,7 +2142,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["later-adv"],
-          "jp": "あとで",
+          "jp": "後で",
           "choices": [
             {
               "id": "nanti, sesudahnya",
@@ -2159,7 +2164,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["kimono"],
-          "jp": "きもの",
+          "jp": "着物",
           "choices": [
             {
               "id": "kimono",
@@ -2187,7 +2192,7 @@
             "id": "Besok senggang?",
             "en": "Free tomorrow?"
           },
-          "choices": ["あした、ひま？", "いもうともくる？", "あした、やたいへいく？"],
+          "choices": ["明日、ひま？", "いもうとも来る？", "明日、やたいへ行く？"],
           "answer": 0,
           "key": "three-319-l04"
         },
@@ -2200,8 +2205,8 @@
             "id": "Pada musim semi cuaca menjadi hangat.",
             "en": "In spring it becomes warm."
           },
-          "tokens": ["はる", "は", "あたたかく", "なります"],
-          "distractors": ["て"],
+          "tokens": ["春", "は", "あたたかく", "なります"],
+          "distractors": ["かわいい"],
           "key": "three-312-l06"
         },
         {
@@ -2243,7 +2248,7 @@
                 {
                   "pattern": "futsuu-q",
                   "words": ["tomorrow", "free-time"],
-                  "jp": "あした、ひま？",
+                  "jp": "明日、ひま？",
                   "meaning": {
                     "id": "Besok senggang?",
                     "en": "Free tomorrow?"
@@ -2252,7 +2257,7 @@
                 {
                   "pattern": "futsuu-q",
                   "words": ["tomorrow", "yatai", "go-v"],
-                  "jp": "あした、やたいへいく？",
+                  "jp": "明日、やたいへ行く？",
                   "meaning": {
                     "id": "Besok mau pergi ke warung tenda?",
                     "en": "Going to the food stall tomorrow?"
@@ -2326,7 +2331,7 @@
             {
               "pattern": "futsuu-q",
               "words": ["tomorrow", "yatai", "go-v"],
-              "jp": "あした、やたいへいく？",
+              "jp": "明日、やたいへ行く？",
               "meaning": {
                 "id": "Besok mau pergi ke warung tenda?",
                 "en": "Going to the food stall tomorrow?"
@@ -2335,7 +2340,7 @@
             {
               "pattern": "futsuu-v",
               "words": ["cas-yes", "go-v"],
-              "jp": "うん、いく",
+              "jp": "うん、行く",
               "meaning": {
                 "id": "Iya, pergi.",
                 "en": "Yeah, I am going."
@@ -2347,7 +2352,7 @@
               {
                 "pattern": "futsuu-q",
                 "words": ["tomorrow", "yatai", "go-v"],
-                "jp": "あした、やたいへいく？",
+                "jp": "明日、やたいへ行く？",
                 "meaning": {
                   "id": "Besok mau pergi ke warung tenda?",
                   "en": "Going to the food stall tomorrow?"
@@ -2356,7 +2361,7 @@
               {
                 "pattern": "futsuu-v",
                 "words": ["cas-yes", "go-v"],
-                "jp": "うん、いく",
+                "jp": "うん、行く",
                 "meaning": {
                   "id": "Iya, pergi.",
                   "en": "Yeah, I am going."
@@ -2367,7 +2372,7 @@
               {
                 "pattern": "futsuu-q",
                 "words": ["tomorrow", "free-time"],
-                "jp": "あした、ひま？",
+                "jp": "明日、ひま？",
                 "meaning": {
                   "id": "Besok senggang?",
                   "en": "Free tomorrow?"
@@ -2376,7 +2381,7 @@
               {
                 "pattern": "futsuu-v",
                 "words": ["cas-yes", "go-v"],
-                "jp": "うん、いく",
+                "jp": "うん、行く",
                 "meaning": {
                   "id": "Iya, pergi.",
                   "en": "Yeah, I am going."
@@ -2387,7 +2392,7 @@
               {
                 "pattern": "futsuu-q",
                 "words": ["tomorrow", "yatai", "go-v"],
-                "jp": "あした、やたいへいく？",
+                "jp": "明日、やたいへ行く？",
                 "meaning": {
                   "id": "Besok mau pergi ke warung tenda?",
                   "en": "Going to the food stall tomorrow?"
@@ -2396,7 +2401,7 @@
               {
                 "pattern": "futsuu-v",
                 "words": ["tea", "drink-ta"],
-                "jp": "おちゃをのんだ",
+                "jp": "お茶を飲んだ",
                 "meaning": {
                   "id": "Minum teh.",
                   "en": "Drank tea."
@@ -2414,7 +2419,7 @@
             "en": "Say casually that you talked with a friend."
           },
           "accept": ["^(?:ともだち|友だち|友達)と(?:はなした|話した)$"],
-          "example": "ともだちとはなした",
+          "example": "友だちと話した",
           "words": ["friend", "speak-ta"]
         },
         {
@@ -2426,7 +2431,7 @@
             "en": "Say casually that the cat’s paw is cute."
           },
           "accept": ["^(?:ねこ|猫)の(?:て|手)は(?:かわいい|可愛い)$"],
-          "example": "ねこのてはかわいい",
+          "example": "ねこの手はかわいい",
           "words": ["cat", "hand", "cute"]
         },
         {
@@ -2438,7 +2443,7 @@
             "en": "Ask casually if your friend’s younger sister is coming too."
           },
           "accept": ["^(?:いもうと)も(?:くる|来る)$"],
-          "example": "いもうともくる？",
+          "example": "いもうとも来る？",
           "words": ["younger-sister", "come-v"]
         },
         {
@@ -2470,7 +2475,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["come-nai"],
-          "jp": "こない",
+          "jp": "来ない",
           "choices": [
             {
               "id": "tidak datang (bentuk ない)",
@@ -2497,8 +2502,8 @@
             "id": "Bahasa Jepangnya sudah menjadi mahir.",
             "en": "Your Japanese has become skilled."
           },
-          "tokens": ["にほんご", "が", "じょうずに", "なりました"],
-          "distractors": ["やたい"],
+          "tokens": ["日本語", "が", "上手に", "なりました"],
+          "distractors": ["後で"],
           "key": "four-364-l06"
         },
         {
@@ -2588,7 +2593,7 @@
             "en": "Write: “Yeah, I am going.”"
           },
           "accept": ["^(?:うん)(?:いく|行く)$"],
-          "example": "うん、いく",
+          "example": "うん、行く",
           "words": ["cas-yes", "go-v"],
           "key": "four-391-l07"
         },
@@ -2610,8 +2615,8 @@
           "words": ["tomorrow", "free-time"],
           "trains": "futsuu-q",
           "choiceTrains": ["futsuu-q", "futsuu-q"],
-          "jp": "あした、ひま？",
-          "choices": ["あした、ひま？", "きのう、なにをした？", "あした、やたいへいく？"],
+          "jp": "明日、ひま？",
+          "choices": ["明日、ひま？", "きのう、なにをした？", "明日、やたいへ行く？"],
           "answer": 0,
           "key": "four-416-l02j"
         },
@@ -2619,7 +2624,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["later-adv"],
-          "jp": "あとで",
+          "jp": "後で",
           "choices": [
             {
               "id": "nanti, sesudahnya",
@@ -2646,8 +2651,15 @@
             "id": "Saya pernah melihat kembang api di festival.",
             "en": "I have seen fireworks at a festival."
           },
-          "tokens": ["おまつり", "で", "はなび", "を", "みた", "こと", "が", "あります"],
-          "distractors": ["かわいい"],
+          "tokens": ["お祭り", "で", "花火", "を", "見た", "事", "が", "あります"],
+          "distractors": ["ぬいぐるみ"],
+          "alternatives": [
+            ["お祭り", "で", "見た", "事", "が", "花火", "を", "あります"],
+            ["花火", "を", "お祭り", "で", "見た", "事", "が", "あります"],
+            ["花火", "を", "見た", "事", "が", "お祭り", "で", "あります"],
+            ["見た", "事", "が", "お祭り", "で", "花火", "を", "あります"],
+            ["見た", "事", "が", "花火", "を", "お祭り", "で", "あります"]
+          ],
           "key": "four-393-l06"
         },
         {
@@ -2670,7 +2682,7 @@
             "id": "tidak datang (bentuk ない)",
             "en": "not come (ない-form)"
           },
-          "choices": ["こない", "ひまじゃない", "ぬがない"],
+          "choices": ["来ない", "ひまじゃない", "ぬがない"],
           "answer": 0,
           "key": "four-398-l04"
         },
@@ -2678,7 +2690,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["watch-ta"],
-          "jp": "みたよ",
+          "jp": "見たよ",
           "choices": [
             {
               "id": "sudah menonton, lho (santai)",
@@ -2726,7 +2738,7 @@
             "id": "nanti, sesudahnya",
             "en": "later"
           },
-          "choices": ["あとで", "いちど", "まえに"],
+          "choices": ["後で", "いちど", "前に"],
           "answer": 0,
           "key": "four-395-l04"
         },
@@ -2739,8 +2751,8 @@
             "id": "Saya bisa berenang di laut.",
             "en": "I can swim in the sea."
           },
-          "tokens": ["わたし", "は", "うみ", "で", "およぐ", "こと", "が", "できます"],
-          "distractors": ["すごい"],
+          "tokens": ["私", "は", "海", "で", "およぐ", "事", "が", "出来ます"],
+          "distractors": ["やたい"],
           "key": "four-396-l06"
         }
       ],
@@ -2797,7 +2809,7 @@
             "en": "Reply casually: nah, not coming."
           },
           "accept": ["^(?:ううん)(?:こない|来ない)$"],
-          "example": "ううんこない",
+          "example": "ううん来ない",
           "words": ["cas-no", "come-nai"]
         },
         {
@@ -2809,7 +2821,7 @@
             "en": "Say casually that today is not busy."
           },
           "accept": ["^(?:きょう|今日)は(?:いそがしくない|忙しくない)$"],
-          "example": "きょうはいそがしくない",
+          "example": "今日は忙しくない",
           "words": ["today", "not-busy"]
         },
         {
@@ -2821,7 +2833,7 @@
             "en": "Ask casually if they are going to the food stall tomorrow."
           },
           "accept": ["^(?:あした|明日)(?:やたい|屋台)へ(?:いく|行く)$"],
-          "example": "あしたやたいへいく？",
+          "example": "明日やたいへ行く？",
           "words": ["tomorrow", "yatai", "go-v"]
         },
         {
@@ -2831,7 +2843,7 @@
             {
               "pattern": "futsuu-q",
               "words": ["younger-sister", "come-v"],
-              "jp": "いもうともくる？",
+              "jp": "いもうとも来る？",
               "meaning": {
                 "id": "Adik perempuanmu juga ikut?",
                 "en": "Is your younger sister coming too?"
@@ -2840,7 +2852,7 @@
             {
               "pattern": "futsuu-v",
               "words": ["cas-no", "come-nai"],
-              "jp": "ううん、こない",
+              "jp": "ううん、来ない",
               "meaning": {
                 "id": "Nggak, nggak datang.",
                 "en": "Nah, she is not coming."
@@ -2852,7 +2864,7 @@
               {
                 "pattern": "futsuu-q",
                 "words": ["younger-sister", "come-v"],
-                "jp": "いもうともくる？",
+                "jp": "いもうとも来る？",
                 "meaning": {
                   "id": "Adik perempuanmu juga ikut?",
                   "en": "Is your younger sister coming too?"
@@ -2861,7 +2873,7 @@
               {
                 "pattern": "futsuu-v",
                 "words": ["cas-no", "come-nai"],
-                "jp": "ううん、こない",
+                "jp": "ううん、来ない",
                 "meaning": {
                   "id": "Nggak, nggak datang.",
                   "en": "Nah, she is not coming."
@@ -2872,7 +2884,7 @@
               {
                 "pattern": "futsuu-q",
                 "words": ["tomorrow", "free-time"],
-                "jp": "あした、ひま？",
+                "jp": "明日、ひま？",
                 "meaning": {
                   "id": "Besok senggang?",
                   "en": "Free tomorrow?"
@@ -2881,7 +2893,7 @@
               {
                 "pattern": "futsuu-v",
                 "words": ["cas-no", "come-nai"],
-                "jp": "ううん、こない",
+                "jp": "ううん、来ない",
                 "meaning": {
                   "id": "Nggak, nggak datang.",
                   "en": "Nah, she is not coming."
@@ -2892,7 +2904,7 @@
               {
                 "pattern": "futsuu-q",
                 "words": ["younger-sister", "come-v"],
-                "jp": "いもうともくる？",
+                "jp": "いもうとも来る？",
                 "meaning": {
                   "id": "Adik perempuanmu juga ikut?",
                   "en": "Is your younger sister coming too?"
@@ -2901,7 +2913,7 @@
               {
                 "pattern": "futsuu-v",
                 "words": ["tea", "drink-ta"],
-                "jp": "おちゃをのんだ",
+                "jp": "お茶を飲んだ",
                 "meaning": {
                   "id": "Minum teh.",
                   "en": "Drank tea."
@@ -2919,15 +2931,22 @@
             "id": "Di toko ini bisa memakai kartu.",
             "en": "You can use a card at this shop."
           },
-          "tokens": ["この", "みせ", "で", "カード", "を", "つかう", "こと", "が", "できます"],
-          "distractors": ["かわいい"],
+          "tokens": ["この", "店", "で", "カード", "を", "使う", "事", "が", "出来ます"],
+          "distractors": ["また"],
+          "alternatives": [
+            ["この", "店", "で", "使う", "事", "が", "カード", "を", "出来ます"],
+            ["カード", "を", "この", "店", "で", "使う", "事", "が", "出来ます"],
+            ["カード", "を", "使う", "事", "が", "この", "店", "で", "出来ます"],
+            ["使う", "事", "が", "この", "店", "で", "カード", "を", "出来ます"],
+            ["使う", "事", "が", "カード", "を", "この", "店", "で", "出来ます"]
+          ],
           "key": "palm-434-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["come-nai"],
-          "jp": "こない",
+          "jp": "来ない",
           "choices": [
             {
               "id": "tidak datang (bentuk ない)",
@@ -2953,7 +2972,7 @@
             "id": "melakukan (bentuk た)",
             "en": "did (た-form)"
           },
-          "choices": ["した", "おいしかった", "つくった"],
+          "choices": ["した", "おいしかった", "作った"],
           "answer": 0,
           "key": "palm-446-l04"
         },
@@ -2966,8 +2985,8 @@
             "id": "Teman saya bisa bermain gitar.",
             "en": "My friend can play the guitar."
           },
-          "tokens": ["ともだち", "は", "ギター", "を", "ひく", "こと", "が", "できます"],
-          "distractors": ["すごい"],
+          "tokens": ["友だち", "は", "ギター", "を", "ひく", "事", "が", "出来ます"],
+          "distractors": ["手"],
           "key": "palm-435-l06"
         },
         {
@@ -2977,7 +2996,7 @@
           "trains": "ta-koto",
           "choiceTrains": ["ta-koto", "shitte"],
           "jp": "いいえ、いちどもありません",
-          "choices": ["いいえ、いちどもありません", "はい、いちどあります", "いいえ、しりません"],
+          "choices": ["いいえ、いちどもありません", "はい、いちどあります", "いいえ、知りません"],
           "answer": 0,
           "key": "palm-444-l02j"
         },
@@ -2985,7 +3004,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["watch-ta"],
-          "jp": "みたよ",
+          "jp": "見たよ",
           "choices": [
             {
               "id": "sudah menonton, lho (santai)",
@@ -3011,7 +3030,7 @@
             "id": "membeli (bentuk た)",
             "en": "bought (た-form)"
           },
-          "choices": ["かった", "おいしかった", "つくった"],
+          "choices": ["買った", "おいしかった", "作った"],
           "answer": 0,
           "key": "palm-458-l04"
         },
@@ -3024,8 +3043,9 @@
             "id": "Apakah bisa memakai uang sepuluh ribu yen?",
             "en": "Can I use a ten-thousand-yen bill?"
           },
-          "tokens": ["いちまんえん", "を", "つかう", "こと", "が", "できます", "か"],
-          "distractors": ["また"],
+          "tokens": ["一万円", "を", "使う", "事", "が", "出来ます", "か"],
+          "distractors": ["すごい"],
+          "alternatives": [["使う", "事", "が", "一万円", "を", "出来ます", "か"]],
           "key": "palm-436-l06"
         }
       ],
@@ -3066,7 +3086,7 @@
             "en": "Say casually that you bought a cute stuffed toy."
           },
           "accept": ["^(?:かわいい|可愛い)(?:ぬいぐるみ)を(?:かった|買った)$"],
-          "example": "かわいいぬいぐるみをかった",
+          "example": "かわいいぬいぐるみを買った",
           "words": ["cute", "plushie", "buy-ta"]
         },
         {
@@ -3078,7 +3098,7 @@
             "en": "Say casually that it was rainy yesterday."
           },
           "accept": ["^(?:きのう|昨日)は(?:あめ|雨)(?:だった)$"],
-          "example": "きのうはあめだった",
+          "example": "きのうは雨だった",
           "words": ["yesterday", "rain", "copula-datta"]
         },
         {
@@ -3090,7 +3110,7 @@
             "en": "Ask your friend casually: free tomorrow?"
           },
           "accept": ["^(?:あした|明日)(?:ひま|暇)$"],
-          "example": "あしたひま？",
+          "example": "明日ひま？",
           "words": ["tomorrow", "free-time"]
         },
         {
@@ -3100,7 +3120,7 @@
             {
               "pattern": "futsuu-q",
               "words": ["tomorrow", "free-time"],
-              "jp": "あした、ひま？",
+              "jp": "明日、ひま？",
               "meaning": {
                 "id": "Besok senggang?",
                 "en": "Free tomorrow?"
@@ -3121,7 +3141,7 @@
               {
                 "pattern": "futsuu-q",
                 "words": ["tomorrow", "free-time"],
-                "jp": "あした、ひま？",
+                "jp": "明日、ひま？",
                 "meaning": {
                   "id": "Besok senggang?",
                   "en": "Free tomorrow?"
@@ -3161,7 +3181,7 @@
               {
                 "pattern": "futsuu-q",
                 "words": ["tomorrow", "free-time"],
-                "jp": "あした、ひま？",
+                "jp": "明日、ひま？",
                 "meaning": {
                   "id": "Besok senggang?",
                   "en": "Free tomorrow?"
@@ -3170,7 +3190,7 @@
               {
                 "pattern": "futsuu-adj",
                 "words": ["yesterday", "rain", "copula-datta"],
-                "jp": "きのうはあめだった",
+                "jp": "きのうは雨だった",
                 "meaning": {
                   "id": "Kemarin hujan.",
                   "en": "It was rainy yesterday."
@@ -3214,7 +3234,7 @@
             "id": "Nggak, nggak senggang.",
             "en": "Nah, I am not free."
           },
-          "choices": ["ううん、ひまじゃない", "うん、ひまだ", "ううん、こない"],
+          "choices": ["ううん、ひまじゃない", "うん、ひまだ", "ううん、来ない"],
           "answer": 0,
           "key": "review-466-l04"
         },
@@ -3227,15 +3247,15 @@
             "id": "Hobi saya mengumpulkan prangko.",
             "en": "My hobby is collecting stamps."
           },
-          "tokens": ["わたし", "の", "しゅみ", "は", "きって", "を", "あつめる", "こと", "です"],
-          "distractors": ["やたい"],
+          "tokens": ["私", "の", "しゅみ", "は", "切手", "を", "集める", "事", "です"],
+          "distractors": ["かわいい"],
           "key": "review-468-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["buy-ta"],
-          "jp": "かった",
+          "jp": "買った",
           "choices": [
             {
               "id": "membeli (bentuk た)",
@@ -3285,7 +3305,7 @@
             "id": "sudah menonton, lho (santai)",
             "en": "watched, you know (casual)"
           },
-          "choices": ["みたよ", "みた", "みたい"],
+          "choices": ["見たよ", "見た", "見たい"],
           "answer": 0,
           "key": "review-471-l04"
         },
@@ -3298,15 +3318,15 @@
             "id": "Hobi saya menonton sepak bola.",
             "en": "My hobby is watching soccer."
           },
-          "tokens": ["しゅみ", "は", "サッカー", "を", "みる", "こと", "です"],
-          "distractors": ["ぬいぐるみ"],
+          "tokens": ["しゅみ", "は", "サッカー", "を", "見る", "事", "です"],
+          "distractors": ["すごい"],
           "key": "review-476-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["drink-ta"],
-          "jp": "のんだ",
+          "jp": "飲んだ",
           "choices": [
             {
               "id": "minum (bentuk た)",

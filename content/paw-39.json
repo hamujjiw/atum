@@ -183,7 +183,7 @@
             {
               "pattern": "kanou-neg",
               "words": ["pork", "taberaremasen"],
-              "jp": "ぶたにくがたべられません",
+              "jp": "ぶたにくが食べられません",
               "meaning": {
                 "id": "Saya tidak bisa makan daging babi.",
                 "en": "I can't eat pork."
@@ -192,7 +192,7 @@
             {
               "pattern": "kanou-neg",
               "words": ["spicy", "cooking", "not-at-all", "taberaremasen"],
-              "jp": "からいりょうりがぜんぜんたべられません",
+              "jp": "からい料理がぜんぜん食べられません",
               "meaning": {
                 "id": "Saya sama sekali tidak bisa makan masakan pedas.",
                 "en": "I can't eat spicy food at all."
@@ -211,7 +211,7 @@
             "en": "Say you can't eat pork."
           },
           "accept": ["^(?:ぶたにく|豚肉)が(?:たべられません|食べられません)$"],
-          "example": "ぶたにくがたべられません",
+          "example": "ぶたにくが食べられません",
           "words": ["pork", "taberaremasen"]
         },
         {
@@ -223,7 +223,7 @@
             "en": "Say you still can't eat natto."
           },
           "accept": ["^(?:なっとう|納豆)が(?:まだ)(?:たべられません|食べられません)$"],
-          "example": "なっとうがまだたべられません",
+          "example": "なっとうがまだ食べられません",
           "words": ["nattou", "not-yet", "taberaremasen"]
         },
         {
@@ -244,7 +244,7 @@
         {
           "key": "one-01-l05",
           "kind": "match",
-          "words": ["carry-te", "buy-te", "make-te", "send-te"]
+          "words": ["buy-te", "make-te", "send-te", "guide-te"]
         },
         {
           "kind": "drill",
@@ -255,17 +255,8 @@
             "id": "Permisi, saya mau ke Korakuen, tempat naik busnya di mana ya?",
             "en": "Excuse me, I'd like to go to Korakuen; where is the boarding stop?"
           },
-          "tokens": [
-            "こうらくえん",
-            "へ",
-            "いきたい",
-            "んですが、",
-            "のりば",
-            "は",
-            "どこ",
-            "ですか"
-          ],
-          "distractors": ["なっとう"],
+          "tokens": ["後楽園", "へ", "行きたい", "んですが、", "乗り場", "は", "どこ", "ですか"],
+          "distractors": ["こまる"],
           "key": "one-12-l06"
         },
         {
@@ -277,8 +268,8 @@
             "id": "Saya sama sekali tidak bisa makan masakan pedas.",
             "en": "I can't eat spicy food at all."
           },
-          "before": "からいりょうり",
-          "after": "ぜんぜんたべられません",
+          "before": "からい料理",
+          "after": "ぜんぜん食べられません",
           "choices": ["が", "も", "の"],
           "answer": 0,
           "key": "one-08-l09"
@@ -336,8 +327,8 @@
             "id": "Permisi, saya mau ke Korakuen, tempat naik busnya di mana ya?",
             "en": "Excuse me, I'd like to go to Korakuen; where is the boarding stop?"
           },
-          "before": "こうらくえん",
-          "after": "いきたいんですが、のりばはどこですか",
+          "before": "後楽園",
+          "after": "行きたいんですが、乗り場はどこですか",
           "choices": ["へ", "は", "も"],
           "answer": 0,
           "key": "one-13-l09"
@@ -351,8 +342,8 @@
             "id": "Permisi, saya mau beli tiket, tolong beri tahu caranya.",
             "en": "Excuse me, I'd like to buy a ticket; please show me how."
           },
-          "tokens": ["きっぷ", "を", "かいたい", "んですが、", "おしえてください"],
-          "distractors": ["こまる"],
+          "tokens": ["きっぷ", "を", "買いたい", "んですが、", "おしえてください"],
+          "distractors": ["どうやって"],
           "key": "one-17-l06"
         },
         {
@@ -386,8 +377,8 @@
             "id": "Saya tidak bisa makan daging babi.",
             "en": "I can't eat pork."
           },
-          "tokens": ["ぶたにく", "が", "たべられません"],
-          "distractors": ["なっとう"],
+          "tokens": ["ぶたにく", "が", "食べられません"],
+          "distractors": ["きびだんご"],
           "key": "one-33-l06"
         },
         {
@@ -399,8 +390,8 @@
             "id": "Saya sama sekali tidak bisa makan masakan pedas.",
             "en": "I can't eat spicy food at all."
           },
-          "tokens": ["からい", "りょうり", "が", "ぜんぜん", "たべられません"],
-          "distractors": ["なっとう"],
+          "tokens": ["からい", "料理", "が", "ぜんぜん", "食べられません"],
+          "distractors": ["きびだんご"],
           "key": "one-35-l06"
         },
         {
@@ -413,7 +404,7 @@
             "en": "I can read hiragana and katakana."
           },
           "before": "ひらがな",
-          "after": "カタカナがよめます",
+          "after": "カタカナが読めます",
           "choices": ["と", "は", "も"],
           "answer": 0,
           "key": "one-42-l09"
@@ -423,15 +414,15 @@
           "type": "L06",
           "words": ["pork", "taberaremasen"],
           "trains": "kanou-neg",
-          "jp": "ぶたにくがたべられません",
+          "jp": "ぶたにくが食べられません",
           "meaning": {
             "id": "Saya tidak bisa makan daging babi.",
             "en": "I can't eat pork."
           },
           "decoys": [
             {
-              "id": "wasabi",
-              "en": "wasabi"
+              "id": "bagaimana caranya",
+              "en": "how, in what way"
             }
           ],
           "key": "one-34-l06j"
@@ -453,15 +444,15 @@
           "type": "L06",
           "words": ["spicy", "cooking", "not-at-all", "taberaremasen"],
           "trains": "kanou-neg",
-          "jp": "からいりょうりがぜんぜんたべられません",
+          "jp": "からい料理がぜんぜん食べられません",
           "meaning": {
             "id": "Saya sama sekali tidak bisa makan masakan pedas.",
             "en": "I can't eat spicy food at all."
           },
           "decoys": [
             {
-              "id": "wasabi",
-              "en": "wasabi"
+              "id": "bagaimana caranya",
+              "en": "how, in what way"
             }
           ],
           "key": "one-36-l06j"
@@ -475,8 +466,8 @@
             "id": "Permisi, saya mau ke pusat informasi, apakah dekat?",
             "en": "Excuse me, I'd like to go to the info desk; is it nearby?"
           },
-          "before": "あんないじょ",
-          "after": "いきたいんですが、ちかいですか",
+          "before": "案内所",
+          "after": "行きたいんですが、近いですか",
           "choices": ["へ", "は", "も"],
           "answer": 0,
           "key": "one-45-l09"
@@ -502,8 +493,8 @@
             "id": "Saya bisa membaca sedikit kanji.",
             "en": "I can read a little kanji."
           },
-          "tokens": ["かんじ", "が", "すこし", "よめます"],
-          "distractors": ["もも"],
+          "tokens": ["かんじ", "が", "少し", "読めます"],
+          "distractors": ["わさび"],
           "key": "one-37-l06"
         },
         {
@@ -516,7 +507,7 @@
             "en": "I'm hungry."
           },
           "before": "おなか",
-          "after": "すいたんです",
+          "after": "空いたんです",
           "choices": ["が", "も", "の"],
           "answer": 0,
           "key": "one-48-l09"
@@ -542,8 +533,8 @@
             "id": "Saya bisa membuat masakan Jepang.",
             "en": "I can cook Japanese food."
           },
-          "tokens": ["にほん", "の", "りょうり", "が", "つくれます"],
-          "distractors": ["なっとう"],
+          "tokens": ["にほん", "の", "料理", "が", "作れます"],
+          "distractors": ["わさび"],
           "key": "one-74-l06"
         },
         {
@@ -551,15 +542,15 @@
           "type": "L06",
           "words": ["hiragana-n", "katakana-n", "yomemasu"],
           "trains": "kanou",
-          "jp": "ひらがなとカタカナがよめます",
+          "jp": "ひらがなとカタカナが読めます",
           "meaning": {
             "id": "Saya bisa membaca hiragana dan katakana.",
             "en": "I can read hiragana and katakana."
           },
           "decoys": [
             {
-              "id": "kalau mau, silakan",
-              "en": "if you like"
+              "id": "bisa menyetir",
+              "en": "can drive"
             }
           ],
           "key": "one-75-l06j"
@@ -574,7 +565,7 @@
             "en": "The news said it will rain tomorrow."
           },
           "before": "ニュース",
-          "after": "あしたはあめだといいました",
+          "after": "明日は雨だと言いました",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-84-l09"
@@ -619,15 +610,15 @@
           "type": "L06",
           "words": ["korakuen", "oritai", "tsugi"],
           "trains": "ndesuga",
-          "jp": "こうらくえんでおりたいんですが、つぎですか",
+          "jp": "後楽園で降りたいんですが、次ですか",
           "meaning": {
             "id": "Permisi, saya mau turun di Korakuen, apakah di halte berikutnya?",
             "en": "Excuse me, I'd like to get off at Korakuen; is it the next stop?"
           },
           "decoys": [
             {
-              "id": "kenyang sekali",
-              "en": "completely full"
+              "id": "buah persik",
+              "en": "peach"
             }
           ],
           "key": "one-77-l06j"
@@ -675,8 +666,8 @@
             "id": "Besok juga dingin, kan?",
             "en": "It will be cold tomorrow too, right?"
           },
-          "before": "あした",
-          "after": "さむいでしょう？",
+          "before": "明日",
+          "after": "寒いでしょう？",
           "choices": ["も", "の", "が"],
           "answer": 0,
           "key": "one-90-l09"
@@ -696,113 +687,6 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["momo"],
-          "jp": "もも",
-          "choices": [
-            {
-              "id": "buah persik",
-              "en": "peach"
-            },
-            {
-              "id": "kalau mau, silakan",
-              "en": "if you like"
-            },
-            {
-              "id": "kibidango (kue khas Okayama)",
-              "en": "kibidango (Okayama sweet)"
-            }
-          ],
-          "answer": 0,
-          "key": "one-93-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["car", "untendekimasen"],
-          "trains": "kanou-neg",
-          "meaning": {
-            "id": "Saya tidak bisa menyetir mobil.",
-            "en": "I can't drive a car."
-          },
-          "tokens": ["くるま", "は", "うんてんできません"],
-          "distractors": ["わさび"],
-          "key": "one-123-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["teacher", "japanese-lang", "teach-te", "give-me-mashita"],
-          "trains": "te-kureru",
-          "meaning": {
-            "id": "Guru mengajari saya bahasa Jepang.",
-            "en": "The teacher taught me Japanese."
-          },
-          "before": "せんせい",
-          "after": "にほんごをおしえてくれました",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "one-133-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hiragana-n", "katakana-n", "yomemasu"],
-          "trains": "kanou",
-          "meaning": {
-            "id": "Saya bisa membaca hiragana dan katakana.",
-            "en": "I can read hiragana and katakana."
-          },
-          "tokens": ["ひらがな", "と", "カタカナ", "が", "よめます"],
-          "distractors": ["きびだんご"],
-          "alternatives": [["カタカナ", "が", "ひらがな", "と", "よめます"]],
-          "key": "one-125-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yomemasu"],
-          "meaning": {
-            "id": "bisa membaca",
-            "en": "can read"
-          },
-          "choices": ["よめます", "かえます", "うたえます"],
-          "answer": 0,
-          "key": "one-135-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["info-desk", "go-tai", "near-a"],
-          "trains": "ndesuga",
-          "jp": "あんないじょへいきたいんですが、ちかいですか",
-          "meaning": {
-            "id": "Permisi, saya mau ke pusat informasi, apakah dekat?",
-            "en": "Excuse me, I'd like to go to the info desk; is it nearby?"
-          },
-          "decoys": [
-            {
-              "id": "bisa menyetir",
-              "en": "can drive"
-            }
-          ],
-          "key": "one-126-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["korakuen", "oritai", "tsugi"],
-          "trains": "ndesuga",
-          "meaning": {
-            "id": "Permisi, saya mau turun di Korakuen, apakah di halte berikutnya?",
-            "en": "Excuse me, I'd like to get off at Korakuen; is it the next stop?"
-          },
-          "tokens": ["こうらくえん", "で", "おりたい", "んですが、", "つぎ", "ですか"],
-          "distractors": ["わさび"],
-          "key": "one-127-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["kibidango"],
           "jp": "きびだんご",
           "choices": [
@@ -817,6 +701,113 @@
             {
               "id": "natto (kedelai fermentasi)",
               "en": "natto (fermented soybeans)"
+            }
+          ],
+          "answer": 0,
+          "key": "one-93-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["car", "untendekimasen"],
+          "trains": "kanou-neg",
+          "meaning": {
+            "id": "Saya tidak bisa menyetir mobil.",
+            "en": "I can't drive a car."
+          },
+          "tokens": ["車", "は", "運転できません"],
+          "distractors": ["おなかいっぱい"],
+          "key": "one-123-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["friend", "luggage", "carry-te", "give-me-mashita"],
+          "trains": "te-kureru",
+          "meaning": {
+            "id": "Teman membawakan barang bawaan saya.",
+            "en": "My friend carried my luggage for me."
+          },
+          "before": "友だち",
+          "after": "荷物を持ってくれました",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "one-133-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hiragana-n", "katakana-n", "yomemasu"],
+          "trains": "kanou",
+          "meaning": {
+            "id": "Saya bisa membaca hiragana dan katakana.",
+            "en": "I can read hiragana and katakana."
+          },
+          "tokens": ["ひらがな", "と", "カタカナ", "が", "読めます"],
+          "distractors": ["味"],
+          "alternatives": [["カタカナ", "が", "ひらがな", "と", "読めます"]],
+          "key": "one-125-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yomemasu"],
+          "meaning": {
+            "id": "bisa membaca",
+            "en": "can read"
+          },
+          "choices": ["読めます", "買えます", "歌えます"],
+          "answer": 0,
+          "key": "one-135-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["info-desk", "go-tai", "near-a"],
+          "trains": "ndesuga",
+          "jp": "案内所へ行きたいんですが、近いですか",
+          "meaning": {
+            "id": "Permisi, saya mau ke pusat informasi, apakah dekat?",
+            "en": "Excuse me, I'd like to go to the info desk; is it nearby?"
+          },
+          "decoys": [
+            {
+              "id": "kenyang sekali",
+              "en": "completely full"
+            }
+          ],
+          "key": "one-126-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["korakuen", "oritai", "tsugi"],
+          "trains": "ndesuga",
+          "meaning": {
+            "id": "Permisi, saya mau turun di Korakuen, apakah di halte berikutnya?",
+            "en": "Excuse me, I'd like to get off at Korakuen; is it the next stop?"
+          },
+          "tokens": ["後楽園", "で", "降りたい", "んですが、", "次", "ですか"],
+          "distractors": ["おなかいっぱい"],
+          "key": "one-127-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yokattara"],
+          "jp": "よかったら",
+          "choices": [
+            {
+              "id": "kalau mau, silakan",
+              "en": "if you like"
+            },
+            {
+              "id": "rasa",
+              "en": "taste, flavor"
+            },
+            {
+              "id": "kenyang sekali",
+              "en": "completely full"
             }
           ],
           "answer": 0,
@@ -847,15 +838,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["who", "japanese-lang", "teach-te", "give-me-mashita"],
-          "trains": "te-kureru",
+          "words": ["lonely-a", "toki", "family", "phone-n"],
+          "trains": "toki-clause",
           "meaning": {
-            "id": "Siapa yang mengajarimu bahasa Jepang?",
-            "en": "Who taught you Japanese?"
+            "id": "Saat kesepian, saya menelepon keluarga.",
+            "en": "When I am lonely, I call my family."
           },
-          "before": "だれ",
-          "after": "にほんごをおしえてくれましたか",
-          "choices": ["が", "も", "の"],
+          "before": "さびしい時、かぞく",
+          "after": "電話をします",
+          "choices": ["に", "は", "も"],
           "answer": 0,
           "key": "one-139-l09"
         },
@@ -867,7 +858,7 @@
             "id": "bisa membuat",
             "en": "can make"
           },
-          "choices": ["つくれます", "かえます", "よめます"],
+          "choices": ["作れます", "買えます", "読めます"],
           "answer": 0,
           "key": "one-141-l04"
         }
@@ -889,7 +880,7 @@
                 {
                   "pattern": "kanou-neg",
                   "words": ["pork", "taberaremasen"],
-                  "jp": "ぶたにくがたべられません",
+                  "jp": "ぶたにくが食べられません",
                   "meaning": {
                     "id": "Saya tidak bisa makan daging babi.",
                     "en": "I can't eat pork."
@@ -898,7 +889,7 @@
                 {
                   "pattern": "kanou-neg",
                   "words": ["spicy", "cooking", "not-at-all", "taberaremasen"],
-                  "jp": "からいりょうりがぜんぜんたべられません",
+                  "jp": "からい料理がぜんぜん食べられません",
                   "meaning": {
                     "id": "Saya sama sekali tidak bisa makan masakan pedas.",
                     "en": "I can't eat spicy food at all."
@@ -1002,7 +993,7 @@
             {
               "pattern": "mou-kanou-neg",
               "words": ["onaka-ippai", "already", "taberaremasen"],
-              "jp": "おなかいっぱいです、もうたべられません",
+              "jp": "おなかいっぱいです、もう食べられません",
               "meaning": {
                 "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
                 "en": "I'm completely full, I can't eat anymore."
@@ -1011,7 +1002,7 @@
             {
               "pattern": "mou-kanou-neg",
               "words": ["yokattara", "kibidango", "taberaremasu"],
-              "jp": "よかったらきびだんごがたべられますよ",
+              "jp": "よかったらきびだんごが食べられますよ",
               "meaning": {
                 "id": "Kalau mau, kamu bisa makan kibidango lho.",
                 "en": "If you like, you can have some kibidango."
@@ -1032,7 +1023,7 @@
           "accept": [
             "^(?:おなかいっぱい|お腹いっぱい)です(?:もう)(?:たべられません|食べられません)$"
           ],
-          "example": "おなかいっぱいです、もうたべられません",
+          "example": "おなかいっぱいです、もう食べられません",
           "words": ["onaka-ippai", "already", "taberaremasen"]
         },
         {
@@ -1050,7 +1041,7 @@
             "en": "If you like, you can have some kibidango."
           },
           "before": "よかったらきびだんご",
-          "after": "たべられますよ",
+          "after": "食べられますよ",
           "choices": ["が", "も", "の"],
           "answer": 0,
           "key": "two-171-l09"
@@ -1064,15 +1055,15 @@
             "id": "Permisi, saya mau ke pusat informasi, apakah dekat?",
             "en": "Excuse me, I'd like to go to the info desk; is it nearby?"
           },
-          "tokens": ["あんないじょ", "へ", "いきたい", "んですが、", "ちかい", "ですか"],
-          "distractors": ["あじ"],
+          "tokens": ["案内所", "へ", "行きたい", "んですが、", "近い", "ですか"],
+          "distractors": ["わさび"],
           "key": "two-185-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["momo"],
-          "jp": "もも",
+          "jp": "桃",
           "choices": [
             {
               "id": "buah persik",
@@ -1093,20 +1084,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["aji"],
-          "jp": "あじ",
+          "words": ["untendekimasu"],
+          "jp": "運転できます",
           "choices": [
             {
-              "id": "rasa",
-              "en": "taste, flavor"
+              "id": "bisa menyetir",
+              "en": "can drive"
             },
             {
-              "id": "kalau mau, silakan",
-              "en": "if you like"
+              "id": "bisa membeli",
+              "en": "can buy"
             },
             {
-              "id": "kibidango (kue khas Okayama)",
-              "en": "kibidango (Okayama sweet)"
+              "id": "tidak bisa menyetir",
+              "en": "can't drive"
             }
           ],
           "answer": 0,
@@ -1121,8 +1112,8 @@
             "id": "Saya tidak bisa menyetir mobil.",
             "en": "I can't drive a car."
           },
-          "before": "くるま",
-          "after": "うんてんできません",
+          "before": "車",
+          "after": "運転できません",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-181-l09"
@@ -1136,27 +1127,27 @@
             "id": "Permisi, saya mau naik bus, petugas stasiunnya di mana ya?",
             "en": "Excuse me, I'd like to take the bus; where is the station staff?"
           },
-          "tokens": ["バス", "に", "のりたい", "んですが、", "えきいん", "は", "どこ", "ですか"],
-          "distractors": ["わさび"],
+          "tokens": ["バス", "に", "乗りたい", "んですが、", "えきいん", "は", "どこ", "ですか"],
+          "distractors": ["おなかいっぱい"],
           "key": "two-189-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yokattara"],
-          "jp": "よかったら",
+          "words": ["untendekimasen"],
+          "jp": "運転できません",
           "choices": [
             {
-              "id": "kalau mau, silakan",
-              "en": "if you like"
+              "id": "tidak bisa menyetir",
+              "en": "can't drive"
             },
             {
-              "id": "rasa",
-              "en": "taste, flavor"
+              "id": "bisa menyetir",
+              "en": "can drive"
             },
             {
-              "id": "kenyang sekali",
-              "en": "completely full"
+              "id": "tidak bisa membaca",
+              "en": "can't read"
             }
           ],
           "answer": 0,
@@ -1166,7 +1157,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["aji"],
-          "jp": "あじ",
+          "jp": "味",
           "choices": [
             {
               "id": "rasa",
@@ -1193,8 +1184,8 @@
             "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
             "en": "I'm completely full, I can't eat anymore."
           },
-          "tokens": ["おなかいっぱい", "です、", "もう", "たべられません"],
-          "distractors": ["よかったら"],
+          "tokens": ["おなかいっぱい", "です、", "もう", "食べられません"],
+          "distractors": ["きびだんご"],
           "key": "two-204-l06"
         },
         {
@@ -1205,7 +1196,7 @@
             "id": "buah persik",
             "en": "peach"
           },
-          "choices": ["もも", "よかったら", "きびだんご"],
+          "choices": ["桃", "よかったら", "きびだんご"],
           "answer": 0,
           "key": "two-213-l04"
         },
@@ -1218,29 +1209,29 @@
             "id": "Kalau mau, kamu bisa makan kibidango lho.",
             "en": "If you like, you can have some kibidango."
           },
-          "tokens": ["よかったら", "きびだんご", "が", "たべられます", "よ"],
-          "distractors": ["わさび"],
+          "tokens": ["よかったら", "きびだんご", "が", "食べられます", "よ"],
+          "distractors": ["運転できます"],
           "key": "two-206-l06"
         },
         {
           "key": "two-234-l05",
           "kind": "match",
-          "words": ["deshou", "fire-n", "soil-n", "okayama"]
+          "words": ["fire-n", "soil-n", "okayama", "if-moshi"]
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["onaka-ippai", "already", "taberaremasen"],
           "trains": "mou-kanou-neg",
-          "jp": "おなかいっぱいです、もうたべられません",
+          "jp": "おなかいっぱいです、もう食べられません",
           "meaning": {
             "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
             "en": "I'm completely full, I can't eat anymore."
           },
           "decoys": [
             {
-              "id": "tidak bisa menyetir",
-              "en": "can't drive"
+              "id": "kalau mau, silakan",
+              "en": "if you like"
             }
           ],
           "key": "two-205-l06j"
@@ -1272,15 +1263,15 @@
           "type": "L06",
           "words": ["yokattara", "kibidango", "taberaremasu"],
           "trains": "mou-kanou-neg",
-          "jp": "よかったらきびだんごがたべられますよ",
+          "jp": "よかったらきびだんごが食べられますよ",
           "meaning": {
             "id": "Kalau mau, kamu bisa makan kibidango lho.",
             "en": "If you like, you can have some kibidango."
           },
           "decoys": [
             {
-              "id": "kenyang sekali",
-              "en": "completely full"
+              "id": "tidak bisa menyetir",
+              "en": "can't drive"
             }
           ],
           "key": "two-207-l06j"
@@ -1288,20 +1279,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["untendekimasu"],
-          "jp": "うんてんできます",
+          "words": ["kaemasu"],
+          "jp": "買えます",
           "choices": [
-            {
-              "id": "bisa menyetir",
-              "en": "can drive"
-            },
             {
               "id": "bisa membeli",
               "en": "can buy"
             },
             {
-              "id": "tidak bisa menyetir",
-              "en": "can't drive"
+              "id": "bisa menyetir",
+              "en": "can drive"
+            },
+            {
+              "id": "bisa membaca",
+              "en": "can read"
             }
           ],
           "answer": 0,
@@ -1315,7 +1306,7 @@
             "id": "rasa",
             "en": "taste, flavor"
           },
-          "choices": ["あじ", "よかったら", "きびだんご"],
+          "choices": ["味", "よかったら", "きびだんご"],
           "answer": 0,
           "key": "two-217-l04"
         },
@@ -1370,21 +1361,21 @@
             "id": "Di stasiun bisa beli kibidango dan buah persik.",
             "en": "You can buy kibidango and peaches at the station."
           },
-          "tokens": ["えき", "で", "きびだんご", "と", "もも", "が", "かえます"],
-          "distractors": ["わさび"],
+          "tokens": ["駅", "で", "きびだんご", "と", "桃", "が", "買えます"],
+          "distractors": ["よかったら"],
           "alternatives": [
-            ["えき", "で", "もも", "が", "きびだんご", "と", "かえます"],
-            ["きびだんご", "と", "えき", "で", "もも", "が", "かえます"],
-            ["きびだんご", "と", "もも", "が", "えき", "で", "かえます"],
-            ["もも", "が", "えき", "で", "きびだんご", "と", "かえます"],
-            ["もも", "が", "きびだんご", "と", "えき", "で", "かえます"]
+            ["駅", "で", "桃", "が", "きびだんご", "と", "買えます"],
+            ["きびだんご", "と", "駅", "で", "桃", "が", "買えます"],
+            ["きびだんご", "と", "桃", "が", "駅", "で", "買えます"],
+            ["桃", "が", "駅", "で", "きびだんご", "と", "買えます"],
+            ["桃", "が", "きびだんご", "と", "駅", "で", "買えます"]
           ],
           "key": "two-248-l06"
         },
         {
           "key": "two-256-l05",
           "kind": "match",
-          "words": ["okayama", "if-moshi", "contact-n", "arrive-tara"]
+          "words": ["if-moshi", "contact-n", "arrive-tara", "rain-tara"]
         },
         {
           "kind": "drill",
@@ -1395,8 +1386,8 @@
             "id": "Saya lapar.",
             "en": "I'm hungry."
           },
-          "tokens": ["おなか", "が", "すいた", "んです"],
-          "distractors": ["きびだんご"],
+          "tokens": ["おなか", "が", "空いた", "んです"],
+          "distractors": ["桃"],
           "key": "two-250-l06"
         },
         {
@@ -1425,15 +1416,15 @@
           "kind": "drill",
           "type": "L06",
           "words": ["station", "kibidango", "momo", "kaemasu"],
-          "jp": "えきできびだんごとももがかえます",
+          "jp": "駅できびだんごと桃が買えます",
           "meaning": {
             "id": "Di stasiun bisa beli kibidango dan buah persik.",
             "en": "You can buy kibidango and peaches at the station."
           },
           "decoys": [
             {
-              "id": "kenyang sekali",
-              "en": "completely full"
+              "id": "bisa menyetir",
+              "en": "can drive"
             }
           ],
           "key": "two-249-l06j"
@@ -1446,7 +1437,7 @@
             "id": "kalau mau, silakan",
             "en": "if you like"
           },
-          "choices": ["よかったら", "あじ", "おなかいっぱい"],
+          "choices": ["よかったら", "味", "おなかいっぱい"],
           "answer": 0,
           "key": "two-259-l04"
         },
@@ -1455,15 +1446,15 @@
           "type": "L06",
           "words": ["car", "untendekimasen"],
           "trains": "kanou-neg",
-          "jp": "くるまはうんてんできません",
+          "jp": "車は運転できません",
           "meaning": {
             "id": "Saya tidak bisa menyetir mobil.",
             "en": "I can't drive a car."
           },
           "decoys": [
             {
-              "id": "kenyang sekali",
-              "en": "completely full"
+              "id": "buah persik",
+              "en": "peach"
             }
           ],
           "key": "two-251-l06j"
@@ -1494,7 +1485,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["untendekimasu"],
-          "jp": "うんてんできます",
+          "jp": "運転できます",
           "choices": [
             {
               "id": "bisa menyetir",
@@ -1520,35 +1511,13 @@
             "id": "bisa makan",
             "en": "can eat"
           },
-          "choices": ["たべられます", "こられます", "たべられません"],
+          "choices": ["食べられます", "来られます", "食べられません"],
           "answer": 0,
           "key": "two-264-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["untendekimasen"],
-          "jp": "うんてんできません",
-          "choices": [
-            {
-              "id": "tidak bisa menyetir",
-              "en": "can't drive"
-            },
-            {
-              "id": "bisa menyetir",
-              "en": "can drive"
-            },
-            {
-              "id": "tidak bisa membaca",
-              "en": "can't read"
-            }
-          ],
-          "answer": 0,
-          "key": "two-265-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["sou-adv"],
           "jp": "そう",
           "choices": [
@@ -1566,7 +1535,29 @@
             }
           ],
           "answer": 0,
-          "key": "two-268-l03"
+          "key": "two-265-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["untendekimasen"],
+          "jp": "運転できません",
+          "choices": [
+            {
+              "id": "tidak bisa menyetir",
+              "en": "can't drive"
+            },
+            {
+              "id": "bisa menyetir",
+              "en": "can drive"
+            },
+            {
+              "id": "tidak bisa membaca",
+              "en": "can't read"
+            }
+          ],
+          "answer": 0,
+          "key": "two-273-l03"
         }
       ],
       "sessions": [
@@ -1583,7 +1574,7 @@
                 {
                   "pattern": "mou-kanou-neg",
                   "words": ["onaka-ippai", "already", "taberaremasen"],
-                  "jp": "おなかいっぱいです、もうたべられません",
+                  "jp": "おなかいっぱいです、もう食べられません",
                   "meaning": {
                     "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
                     "en": "I'm completely full, I can't eat anymore."
@@ -1592,7 +1583,7 @@
                 {
                   "pattern": "mou-kanou-neg",
                   "words": ["yokattara", "kibidango", "taberaremasu"],
-                  "jp": "よかったらきびだんごがたべられますよ",
+                  "jp": "よかったらきびだんごが食べられますよ",
                   "meaning": {
                     "id": "Kalau mau, kamu bisa makan kibidango lho.",
                     "en": "If you like, you can have some kibidango."
@@ -1645,7 +1636,7 @@
             "two-263-l03",
             "two-264-l04",
             "two-265-l02",
-            "two-268-l03"
+            "two-273-l03"
           ]
         }
       ]
@@ -1708,7 +1699,7 @@
             "en": "Say you can't read kanji yet."
           },
           "accept": ["^(?:かんじ|漢字)が(?:まだ)(?:よめません|読めません)$"],
-          "example": "かんじがまだよめません",
+          "example": "かんじがまだ読めません",
           "words": ["kanji-n", "not-yet", "yomemasen"]
         },
         {
@@ -1722,7 +1713,7 @@
           "accept": [
             "^(?:よかったら|良かったら)(?:きびだんご|吉備団子)が(?:たべられます|食べられます)よ$"
           ],
-          "example": "よかったらきびだんごがたべられますよ",
+          "example": "よかったらきびだんごが食べられますよ",
           "words": ["yokattara", "kibidango", "taberaremasu"]
         },
         {
@@ -1734,7 +1725,7 @@
             "en": "Say you still can't eat natto."
           },
           "accept": ["^(?:なっとう|納豆)が(?:まだ)(?:たべられません|食べられません)$"],
-          "example": "なっとうがまだたべられません",
+          "example": "なっとうがまだ食べられません",
           "words": ["nattou", "not-yet", "taberaremasen"]
         },
         {
@@ -1751,15 +1742,111 @@
             "id": "Saya tersesat di jalan.",
             "en": "I got lost on the way."
           },
-          "tokens": ["みち", "に", "まよった", "んです"],
-          "distractors": ["きびだんご"],
+          "tokens": ["道", "に", "まよった", "んです"],
+          "distractors": ["わさび"],
           "key": "three-301-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["yomemasu"],
+          "jp": "読めます",
+          "choices": [
+            {
+              "id": "bisa membaca",
+              "en": "can read"
+            },
+            {
+              "id": "bisa membeli",
+              "en": "can buy"
+            },
+            {
+              "id": "bisa menyanyi",
+              "en": "can sing"
+            }
+          ],
+          "answer": 0,
+          "key": "three-303-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["korakuen", "station", "far-a"],
+          "trains": "ndesuka",
+          "meaning": {
+            "id": "Apakah Korakuen jauh dari stasiun?",
+            "en": "Is Korakuen far from the station?"
+          },
+          "tokens": ["後楽園", "は", "駅", "から", "遠い", "んですか"],
+          "distractors": ["桃"],
+          "key": "three-313-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["okayama", "hajimete"],
+          "trains": "ndesu",
+          "meaning": {
+            "id": "Ini pertama kalinya saya ke Okayama.",
+            "en": "It's my first time in Okayama."
+          },
+          "tokens": ["岡山", "は", "はじめて", "なんです"],
+          "distractors": ["きびだんご"],
+          "key": "three-317-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["untendekimasu"],
+          "meaning": {
+            "id": "bisa menyetir",
+            "en": "can drive"
+          },
+          "choices": ["運転できます", "買えます", "運転できません"],
+          "answer": 0,
+          "key": "three-326-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bus", "noritai", "ekiin", "where"],
+          "trains": "ndesuga",
+          "jp": "バスに乗りたいんですが、えきいんはどこですか",
+          "meaning": {
+            "id": "Permisi, saya mau naik bus, petugas stasiunnya di mana ya?",
+            "en": "Excuse me, I'd like to take the bus; where is the station staff?"
+          },
+          "decoys": [
+            {
+              "id": "buah persik",
+              "en": "peach"
+            }
+          ],
+          "key": "three-318-l06j"
+        },
+        {
+          "key": "three-347-l05",
+          "kind": "match",
+          "words": ["dream-n", "memory-n", "farewell-n", "effort-masu"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["where", "go-v"],
+          "trains": "ndesuka",
+          "meaning": {
+            "id": "Kamu mau pergi ke mana?",
+            "en": "Where are you headed?"
+          },
+          "tokens": ["どこ", "へ", "行く", "んですか"],
+          "distractors": ["味"],
+          "key": "three-319-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["kaemasu"],
-          "jp": "かえます",
+          "jp": "買えます",
           "choices": [
             {
               "id": "bisa membeli",
@@ -1775,107 +1862,45 @@
             }
           ],
           "answer": 0,
-          "key": "three-303-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["korakuen", "station", "far-a"],
-          "trains": "ndesuka",
-          "meaning": {
-            "id": "Apakah Korakuen jauh dari stasiun?",
-            "en": "Is Korakuen far from the station?"
-          },
-          "tokens": ["こうらくえん", "は", "えき", "から", "とおい", "んですか"],
-          "distractors": ["きびだんご"],
-          "key": "three-313-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["okayama", "hajimete"],
-          "trains": "ndesu",
-          "meaning": {
-            "id": "Ini pertama kalinya saya ke Okayama.",
-            "en": "It's my first time in Okayama."
-          },
-          "tokens": ["おかやま", "は", "はじめて", "なんです"],
-          "distractors": ["わさび"],
-          "key": "three-317-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["untendekimasu"],
-          "meaning": {
-            "id": "bisa menyetir",
-            "en": "can drive"
-          },
-          "choices": ["うんてんできます", "かえます", "うんてんできません"],
-          "answer": 0,
-          "key": "three-326-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bus", "noritai", "ekiin", "where"],
-          "trains": "ndesuga",
-          "jp": "バスにのりたいんですが、えきいんはどこですか",
-          "meaning": {
-            "id": "Permisi, saya mau naik bus, petugas stasiunnya di mana ya?",
-            "en": "Excuse me, I'd like to take the bus; where is the station staff?"
-          },
-          "decoys": [
-            {
-              "id": "kenyang sekali",
-              "en": "completely full"
-            }
-          ],
-          "key": "three-318-l06j"
-        },
-        {
-          "key": "three-347-l05",
-          "kind": "match",
-          "words": ["effort-v", "dream-n", "memory-n", "farewell-n"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["where", "go-v"],
-          "trains": "ndesuka",
-          "meaning": {
-            "id": "Kamu mau pergi ke mana?",
-            "en": "Where are you headed?"
-          },
-          "tokens": ["どこ", "へ", "いく", "んですか"],
-          "distractors": ["あじ"],
-          "key": "three-319-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["untendekimasen"],
-          "jp": "うんてんできません",
-          "choices": [
-            {
-              "id": "tidak bisa menyetir",
-              "en": "can't drive"
-            },
-            {
-              "id": "bisa menyetir",
-              "en": "can drive"
-            },
-            {
-              "id": "tidak bisa membaca",
-              "en": "can't read"
-            }
-          ],
-          "answer": 0,
           "key": "three-349-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["tsukuremasu"],
+          "jp": "作れます",
+          "choices": [
+            {
+              "id": "bisa membuat",
+              "en": "can make"
+            },
+            {
+              "id": "bisa membeli",
+              "en": "can buy"
+            },
+            {
+              "id": "bisa membaca",
+              "en": "can read"
+            }
+          ],
+          "answer": 0,
+          "key": "three-351-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["untendekimasen"],
+          "meaning": {
+            "id": "tidak bisa menyetir",
+            "en": "can't drive"
+          },
+          "choices": ["運転できません", "運転できます", "読めません"],
+          "answer": 0,
+          "key": "three-328-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["sou-adv"],
           "jp": "そう",
           "choices": [
@@ -1893,7 +1918,16 @@
             }
           ],
           "answer": 0,
-          "key": "three-351-l02"
+          "key": "three-355-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["wasabi"],
+          "jp": "わさび",
+          "choices": ["わさび", "よかったら", "桃"],
+          "answer": 0,
+          "key": "three-352-l02j"
         },
         {
           "kind": "drill",
@@ -1903,48 +1937,9 @@
             "id": "bisa membeli",
             "en": "can buy"
           },
-          "choices": ["かえます", "うんてんできます", "よめます"],
+          "choices": ["買えます", "運転できます", "読めます"],
           "answer": 0,
           "key": "three-330-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["true-na", "awesome", "think-masu"],
-          "trains": "to-omou",
-          "jp": "ほんとうにすごいとおもいます",
-          "meaning": {
-            "id": "Menurut saya benar-benar keren.",
-            "en": "I think it is really awesome."
-          },
-          "decoys": [
-            {
-              "id": "rasa",
-              "en": "taste, flavor"
-            }
-          ],
-          "key": "three-320-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["wasabi"],
-          "jp": "わさび",
-          "choices": ["わさび", "よかったら", "もも"],
-          "answer": 0,
-          "key": "three-352-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["untendekimasen"],
-          "meaning": {
-            "id": "tidak bisa menyetir",
-            "en": "can't drive"
-          },
-          "choices": ["うんてんできません", "うんてんできます", "よめません"],
-          "answer": 0,
-          "key": "three-328-l04"
         },
         {
           "kind": "drill",
@@ -1955,29 +1950,29 @@
             "id": "Tidak, dekat kok.",
             "en": "No, it's close."
           },
-          "tokens": ["いいえ、", "ちかい", "んです"],
-          "distractors": ["おなかいっぱい"],
+          "tokens": ["いいえ、", "近い", "んです"],
+          "distractors": ["味"],
           "key": "three-358-l06"
         },
         {
           "key": "three-366-l05",
           "kind": "match",
-          "words": ["memory-n", "farewell-n", "effort-masu", "suita"]
+          "words": ["farewell-n", "effort-masu", "suita", "mayotta"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tomorrow", "rain", "rain-not-fall", "think-masu"],
+          "words": ["true-na", "awesome", "think-masu"],
           "trains": "to-omou",
-          "jp": "あしたはあめがふらないとおもいます",
+          "jp": "ほんとうにすごいと思います",
           "meaning": {
-            "id": "Menurut saya besok tidak turun hujan.",
-            "en": "I do not think it will rain tomorrow."
+            "id": "Menurut saya benar-benar keren.",
+            "en": "I think it is really awesome."
           },
           "decoys": [
             {
-              "id": "bisa menyetir",
-              "en": "can drive"
+              "id": "buah persik",
+              "en": "peach"
             }
           ],
           "key": "three-359-l06j"
@@ -1986,7 +1981,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["yomemasu"],
-          "jp": "よめます",
+          "jp": "読めます",
           "choices": [
             {
               "id": "bisa membaca",
@@ -2013,8 +2008,8 @@
             "id": "Apakah kamu turun di halte berikutnya?",
             "en": "Are you getting off at the next bus stop?"
           },
-          "tokens": ["つぎ", "の", "バスてい", "で", "おりる", "んですか"],
-          "distractors": ["もも"],
+          "tokens": ["次", "の", "バスてい", "で", "降りる", "んですか"],
+          "distractors": ["わさび"],
           "key": "three-360-l06"
         },
         {
@@ -2025,24 +2020,24 @@
             "id": "tidak bisa makan",
             "en": "can't eat"
           },
-          "choices": ["たべられません", "うんてんできません", "たべたら"],
+          "choices": ["食べられません", "運転できません", "食べたら"],
           "answer": 0,
           "key": "three-369-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["news-n", "tomorrow", "rain", "copula-da", "say-mashita"],
-          "trains": "to-iu",
-          "jp": "ニュースはあしたはあめだといいました",
+          "words": ["tomorrow", "rain", "rain-not-fall", "think-masu"],
+          "trains": "to-omou",
+          "jp": "明日は雨が降らないと思います",
           "meaning": {
-            "id": "Berita bilang besok hujan.",
-            "en": "The news said it will rain tomorrow."
+            "id": "Menurut saya besok tidak turun hujan.",
+            "en": "I do not think it will rain tomorrow."
           },
           "decoys": [
             {
-              "id": "wasabi",
-              "en": "wasabi"
+              "id": "kalau mau, silakan",
+              "en": "if you like"
             }
           ],
           "key": "three-361-l06j"
@@ -2050,20 +2045,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yomemasu"],
-          "jp": "よめます",
+          "words": ["taberaremasu"],
+          "jp": "食べられます",
           "choices": [
             {
-              "id": "bisa membaca",
-              "en": "can read"
+              "id": "bisa makan",
+              "en": "can eat"
             },
             {
-              "id": "bisa membeli",
-              "en": "can buy"
+              "id": "bisa datang",
+              "en": "can come"
             },
             {
-              "id": "bisa menyanyi",
-              "en": "can sing"
+              "id": "tidak bisa makan",
+              "en": "can't eat"
             }
           ],
           "answer": 0,
@@ -2072,16 +2067,16 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kaemasu"],
-          "jp": "かえます",
+          "words": ["tsukuremasu"],
+          "jp": "作れます",
           "choices": [
+            {
+              "id": "bisa membuat",
+              "en": "can make"
+            },
             {
               "id": "bisa membeli",
               "en": "can buy"
-            },
-            {
-              "id": "bisa menyetir",
-              "en": "can drive"
             },
             {
               "id": "bisa membaca",
@@ -2099,27 +2094,27 @@
             "id": "tidak bisa membaca",
             "en": "can't read"
           },
-          "choices": ["よめません", "うんてんできません", "よめます"],
+          "choices": ["読めません", "運転できません", "読めます"],
           "answer": 0,
           "key": "three-374-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tsukuremasu"],
-          "jp": "つくれます",
+          "words": ["taberaremasen"],
+          "jp": "食べられません",
           "choices": [
             {
-              "id": "bisa membuat",
-              "en": "can make"
+              "id": "tidak bisa makan",
+              "en": "can't eat"
             },
             {
-              "id": "bisa membeli",
-              "en": "can buy"
+              "id": "tidak bisa menyetir",
+              "en": "can't drive"
             },
             {
-              "id": "bisa membaca",
-              "en": "can read"
+              "id": "sesudah makan",
+              "en": "after eating"
             }
           ],
           "answer": 0,
@@ -2129,7 +2124,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["taberaremasu"],
-          "jp": "たべられます",
+          "jp": "食べられます",
           "choices": [
             {
               "id": "bisa makan",
@@ -2145,7 +2140,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-383-l03"
+          "key": "three-378-l03"
         }
       ],
       "sessions": [
@@ -2188,10 +2183,10 @@
             "three-319-l06",
             "three-349-l03",
             "three-351-l02",
-            "three-330-l04",
-            "three-320-l06j",
+            "three-328-l04",
+            "three-355-l03",
             "three-352-l02j",
-            "three-328-l04"
+            "three-330-l04"
           ]
         },
         {
@@ -2208,7 +2203,7 @@
             "three-373-l03",
             "three-374-l04",
             "three-375-l02",
-            "three-383-l03"
+            "three-378-l03"
           ]
         }
       ]
@@ -2228,7 +2223,7 @@
             {
               "pattern": "kanou-neg",
               "words": ["pork", "taberaremasen"],
-              "jp": "ぶたにくがたべられません",
+              "jp": "ぶたにくが食べられません",
               "meaning": {
                 "id": "Saya tidak bisa makan daging babi.",
                 "en": "I can't eat pork."
@@ -2237,7 +2232,7 @@
             {
               "pattern": "mou-kanou-neg",
               "words": ["onaka-ippai", "already", "taberaremasen"],
-              "jp": "おなかいっぱいです、もうたべられません",
+              "jp": "おなかいっぱいです、もう食べられません",
               "meaning": {
                 "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
                 "en": "I'm completely full, I can't eat anymore."
@@ -2249,7 +2244,7 @@
               {
                 "pattern": "kanou-neg",
                 "words": ["pork", "taberaremasen"],
-                "jp": "ぶたにくがたべられません",
+                "jp": "ぶたにくが食べられません",
                 "meaning": {
                   "id": "Saya tidak bisa makan daging babi.",
                   "en": "I can't eat pork."
@@ -2258,7 +2253,7 @@
               {
                 "pattern": "mou-kanou-neg",
                 "words": ["onaka-ippai", "already", "taberaremasen"],
-                "jp": "おなかいっぱいです、もうたべられません",
+                "jp": "おなかいっぱいです、もう食べられません",
                 "meaning": {
                   "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
                   "en": "I'm completely full, I can't eat anymore."
@@ -2269,7 +2264,7 @@
               {
                 "pattern": "kanou-neg",
                 "words": ["nattou", "not-yet", "taberaremasen"],
-                "jp": "なっとうがまだたべられません",
+                "jp": "なっとうがまだ食べられません",
                 "meaning": {
                   "id": "Saya belum bisa makan natto.",
                   "en": "I still can't eat natto."
@@ -2278,7 +2273,7 @@
               {
                 "pattern": "mou-kanou-neg",
                 "words": ["onaka-ippai", "already", "taberaremasen"],
-                "jp": "おなかいっぱいです、もうたべられません",
+                "jp": "おなかいっぱいです、もう食べられません",
                 "meaning": {
                   "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
                   "en": "I'm completely full, I can't eat anymore."
@@ -2289,7 +2284,7 @@
               {
                 "pattern": "kanou-neg",
                 "words": ["pork", "taberaremasen"],
-                "jp": "ぶたにくがたべられません",
+                "jp": "ぶたにくが食べられません",
                 "meaning": {
                   "id": "Saya tidak bisa makan daging babi.",
                   "en": "I can't eat pork."
@@ -2298,7 +2293,7 @@
               {
                 "pattern": "mou-kanou-neg",
                 "words": ["already", "taberaremasen"],
-                "jp": "もうたべられません",
+                "jp": "もう食べられません",
                 "meaning": {
                   "id": "Saya sudah tidak sanggup makan lagi.",
                   "en": "I can't eat anymore."
@@ -2316,7 +2311,7 @@
             "en": "Say you can't eat pork."
           },
           "accept": ["^(?:ぶたにく|豚肉)が(?:たべられません|食べられません)$"],
-          "example": "ぶたにくがたべられません",
+          "example": "ぶたにくが食べられません",
           "words": ["pork", "taberaremasen"]
         },
         {
@@ -2330,7 +2325,7 @@
           "accept": [
             "^(?:おなかいっぱい|お腹いっぱい)です(?:もう)(?:たべられません|食べられません)$"
           ],
-          "example": "おなかいっぱいです、もうたべられません",
+          "example": "おなかいっぱいです、もう食べられません",
           "words": ["onaka-ippai", "already", "taberaremasen"]
         },
         {
@@ -2342,7 +2337,7 @@
             "en": "Say you still can't eat natto."
           },
           "accept": ["^(?:なっとう|納豆)が(?:まだ)(?:たべられません|食べられません)$"],
-          "example": "なっとうがまだたべられません",
+          "example": "なっとうがまだ食べられません",
           "words": ["nattou", "not-yet", "taberaremasen"]
         },
         {
@@ -2354,7 +2349,7 @@
             "en": "Politely decline more food by saying you can't eat anymore."
           },
           "accept": ["^(?:もう)(?:たべられません|食べられません)$"],
-          "example": "もうたべられません",
+          "example": "もう食べられません",
           "words": ["already", "taberaremasen"]
         },
         {
@@ -2371,27 +2366,27 @@
             "id": "Saya belum bisa makan natto.",
             "en": "I still can't eat natto."
           },
-          "tokens": ["なっとう", "が", "まだ", "たべられません"],
-          "distractors": ["あじ"],
+          "tokens": ["なっとう", "が", "まだ", "食べられません"],
+          "distractors": ["桃"],
           "key": "four-411-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["taberaremasu"],
-          "jp": "たべられます",
+          "words": ["yomemasen"],
+          "jp": "読めません",
           "choices": [
             {
-              "id": "bisa makan",
-              "en": "can eat"
+              "id": "tidak bisa membaca",
+              "en": "can't read"
             },
             {
-              "id": "bisa datang",
-              "en": "can come"
+              "id": "tidak bisa menyetir",
+              "en": "can't drive"
             },
             {
-              "id": "tidak bisa makan",
-              "en": "can't eat"
+              "id": "bisa membaca",
+              "en": "can read"
             }
           ],
           "answer": 0,
@@ -2407,7 +2402,7 @@
             "en": "I'm thirsty."
           },
           "tokens": ["のど", "が", "かわいた", "んです"],
-          "distractors": ["もも"],
+          "distractors": ["桃"],
           "key": "four-416-l06"
         },
         {
@@ -2419,8 +2414,8 @@
             "id": "Kepala saya sakit.",
             "en": "I have a headache."
           },
-          "tokens": ["あたま", "が", "いたい", "んです"],
-          "distractors": ["もも"],
+          "tokens": ["あたま", "が", "痛い", "んです"],
+          "distractors": ["味"],
           "key": "four-427-l06"
         },
         {
@@ -2431,42 +2426,20 @@
             "id": "bisa berenang",
             "en": "can swim"
           },
-          "choices": ["およげます", "かえます", "うたえます"],
+          "choices": ["およげます", "買えます", "歌えます"],
           "answer": 0,
           "key": "four-428-l04"
         },
         {
           "key": "four-449-l05",
           "kind": "match",
-          "words": ["noriba", "tsugi", "fire-n", "soil-n"]
+          "words": ["tsugi", "fire-n", "soil-n", "okayama"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tsukuremasu"],
-          "jp": "つくれます",
-          "choices": [
-            {
-              "id": "bisa membuat",
-              "en": "can make"
-            },
-            {
-              "id": "bisa membeli",
-              "en": "can buy"
-            },
-            {
-              "id": "bisa membaca",
-              "en": "can read"
-            }
-          ],
-          "answer": 0,
-          "key": "four-451-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["taberaremasen"],
-          "jp": "たべられません",
+          "jp": "食べられません",
           "choices": [
             {
               "id": "tidak bisa makan",
@@ -2482,32 +2455,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-453-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["okayama", "arrive-tara", "contact-masu"],
-          "trains": "tara-cond",
-          "meaning": {
-            "id": "Kalau sudah sampai di Okayama, saya kabari ya.",
-            "en": "Once I arrive in Okayama, I will contact you."
-          },
-          "tokens": ["おかやま", "に", "ついたら、", "れんらくします", "ね"],
-          "distractors": ["あじ"],
-          "key": "four-429-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["utaemasu"],
-          "meaning": {
-            "id": "bisa menyanyi",
-            "en": "can sing"
-          },
-          "choices": ["うたえます", "かえます", "およげます"],
-          "answer": 0,
-          "key": "four-430-l04"
+          "key": "four-451-l03"
         },
         {
           "kind": "drill",
@@ -2520,21 +2468,68 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["taberaremasen"],
-          "jp": "たべられません",
+          "type": "L06",
+          "words": ["okayama", "arrive-tara", "contact-masu"],
+          "trains": "tara-cond",
+          "meaning": {
+            "id": "Kalau sudah sampai di Okayama, saya kabari ya.",
+            "en": "Once I arrive in Okayama, I will contact you."
+          },
+          "tokens": ["岡山", "に", "着いたら、", "れんらくします", "ね"],
+          "distractors": ["きびだんご"],
+          "key": "four-429-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["utaemasu"],
+          "meaning": {
+            "id": "bisa menyanyi",
+            "en": "can sing"
+          },
+          "choices": ["歌えます", "買えます", "およげます"],
+          "answer": 0,
+          "key": "four-430-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["oyogemasu"],
+          "jp": "およげます",
           "choices": [
             {
-              "id": "tidak bisa makan",
-              "en": "can't eat"
+              "id": "bisa berenang",
+              "en": "can swim"
+            },
+            {
+              "id": "bisa membeli",
+              "en": "can buy"
+            },
+            {
+              "id": "bisa menyanyi",
+              "en": "can sing"
+            }
+          ],
+          "answer": 0,
+          "key": "four-453-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yomemasen"],
+          "jp": "読めません",
+          "choices": [
+            {
+              "id": "tidak bisa membaca",
+              "en": "can't read"
             },
             {
               "id": "tidak bisa menyetir",
               "en": "can't drive"
             },
             {
-              "id": "sesudah makan",
-              "en": "after eating"
+              "id": "bisa membaca",
+              "en": "can read"
             }
           ],
           "answer": 0,
@@ -2549,11 +2544,9 @@
             "id": "Kalau hujan, ayo nonton film di rumah.",
             "en": "If it rains, let us watch a movie at home."
           },
-          "tokens": ["あめ", "が", "ふったら、", "いえ", "で", "えいが", "を", "みましょう"],
-          "distractors": ["きびだんご"],
-          "alternatives": [
-            ["あめ", "が", "ふったら、", "えいが", "を", "いえ", "で", "みましょう"]
-          ],
+          "tokens": ["雨", "が", "降ったら、", "家", "で", "映画", "を", "見ましょう"],
+          "distractors": ["おなかいっぱい"],
+          "alternatives": [["雨", "が", "降ったら、", "映画", "を", "家", "で", "見ましょう"]],
           "key": "four-431-l06"
         },
         {
@@ -2564,27 +2557,27 @@
             "id": "bisa memainkan",
             "en": "can play (instrument)"
           },
-          "choices": ["ひけます", "かえます", "およげます"],
+          "choices": ["ひけます", "買えます", "およげます"],
           "answer": 0,
           "key": "four-432-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yomemasen"],
-          "jp": "よめません",
+          "words": ["utaemasu"],
+          "jp": "歌えます",
           "choices": [
             {
-              "id": "tidak bisa membaca",
-              "en": "can't read"
+              "id": "bisa menyanyi",
+              "en": "can sing"
             },
             {
-              "id": "tidak bisa menyetir",
-              "en": "can't drive"
+              "id": "bisa membeli",
+              "en": "can buy"
             },
             {
-              "id": "bisa membaca",
-              "en": "can read"
+              "id": "bisa berenang",
+              "en": "can swim"
             }
           ],
           "answer": 0,
@@ -2613,10 +2606,10 @@
             "four-428-l04",
             "four-449-l05",
             "four-451-l03",
-            "four-453-l02",
+            "four-454-l02j",
             "four-429-l06",
             "four-430-l04",
-            "four-454-l02j",
+            "four-453-l02",
             "four-457-l03",
             "four-431-l06",
             "four-432-l04",
@@ -2642,7 +2635,7 @@
             "en": "Say you still can't eat natto."
           },
           "accept": ["^(?:なっとう|納豆)が(?:まだ)(?:たべられません|食べられません)$"],
-          "example": "なっとうがまだたべられません",
+          "example": "なっとうがまだ食べられません",
           "words": ["nattou", "not-yet", "taberaremasen"]
         },
         {
@@ -2654,7 +2647,7 @@
             "en": "Politely decline more food by saying you can't eat anymore."
           },
           "accept": ["^(?:もう)(?:たべられません|食べられません)$"],
-          "example": "もうたべられません",
+          "example": "もう食べられません",
           "words": ["already", "taberaremasen"]
         },
         {
@@ -2666,7 +2659,7 @@
             "en": "Tell the server you can't eat wasabi."
           },
           "accept": ["^(?:わさび|山葵)が(?:たべられません|食べられません)$"],
-          "example": "わさびがたべられません",
+          "example": "わさびが食べられません",
           "words": ["wasabi", "taberaremasen"]
         },
         {
@@ -2680,7 +2673,7 @@
           "accept": [
             "^(?:よかったら|良かったら)(?:きびだんご|吉備団子)が(?:たべられます|食べられます)よ$"
           ],
-          "example": "よかったらきびだんごがたべられますよ",
+          "example": "よかったらきびだんごが食べられますよ",
           "words": ["yokattara", "kibidango", "taberaremasu"]
         },
         {
@@ -2690,7 +2683,7 @@
             {
               "pattern": "kanou-neg",
               "words": ["pork", "taberaremasen"],
-              "jp": "ぶたにくがたべられません",
+              "jp": "ぶたにくが食べられません",
               "meaning": {
                 "id": "Saya tidak bisa makan daging babi.",
                 "en": "I can't eat pork."
@@ -2699,7 +2692,7 @@
             {
               "pattern": "mou-kanou-neg",
               "words": ["yokattara", "kibidango", "taberaremasu"],
-              "jp": "よかったらきびだんごがたべられますよ",
+              "jp": "よかったらきびだんごが食べられますよ",
               "meaning": {
                 "id": "Kalau mau, kamu bisa makan kibidango lho.",
                 "en": "If you like, you can have some kibidango."
@@ -2711,7 +2704,7 @@
               {
                 "pattern": "kanou-neg",
                 "words": ["pork", "taberaremasen"],
-                "jp": "ぶたにくがたべられません",
+                "jp": "ぶたにくが食べられません",
                 "meaning": {
                   "id": "Saya tidak bisa makan daging babi.",
                   "en": "I can't eat pork."
@@ -2720,7 +2713,7 @@
               {
                 "pattern": "mou-kanou-neg",
                 "words": ["yokattara", "kibidango", "taberaremasu"],
-                "jp": "よかったらきびだんごがたべられますよ",
+                "jp": "よかったらきびだんごが食べられますよ",
                 "meaning": {
                   "id": "Kalau mau, kamu bisa makan kibidango lho.",
                   "en": "If you like, you can have some kibidango."
@@ -2731,7 +2724,7 @@
               {
                 "pattern": "kanou-neg",
                 "words": ["nattou", "not-yet", "taberaremasen"],
-                "jp": "なっとうがまだたべられません",
+                "jp": "なっとうがまだ食べられません",
                 "meaning": {
                   "id": "Saya belum bisa makan natto.",
                   "en": "I still can't eat natto."
@@ -2740,7 +2733,7 @@
               {
                 "pattern": "mou-kanou-neg",
                 "words": ["yokattara", "kibidango", "taberaremasu"],
-                "jp": "よかったらきびだんごがたべられますよ",
+                "jp": "よかったらきびだんごが食べられますよ",
                 "meaning": {
                   "id": "Kalau mau, kamu bisa makan kibidango lho.",
                   "en": "If you like, you can have some kibidango."
@@ -2751,7 +2744,7 @@
               {
                 "pattern": "kanou-neg",
                 "words": ["pork", "taberaremasen"],
-                "jp": "ぶたにくがたべられません",
+                "jp": "ぶたにくが食べられません",
                 "meaning": {
                   "id": "Saya tidak bisa makan daging babi.",
                   "en": "I can't eat pork."
@@ -2760,7 +2753,7 @@
               {
                 "pattern": "mou-kanou-neg",
                 "words": ["onaka-ippai", "already", "taberaremasen"],
-                "jp": "おなかいっぱいです、もうたべられません",
+                "jp": "おなかいっぱいです、もう食べられません",
                 "meaning": {
                   "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
                   "en": "I'm completely full, I can't eat anymore."
@@ -2778,60 +2771,13 @@
             "id": "Seandainya hujan, kamu bagaimana?",
             "en": "If it rains, what will you do?"
           },
-          "tokens": ["もし", "あめ", "が", "ふったら、", "どう", "しますか"],
-          "distractors": ["わさび"],
+          "tokens": ["もし", "雨", "が", "降ったら、", "どう", "しますか"],
+          "distractors": ["きびだんご"],
           "key": "palm-471-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yomemasen"],
-          "jp": "よめません",
-          "choices": [
-            {
-              "id": "tidak bisa membaca",
-              "en": "can't read"
-            },
-            {
-              "id": "tidak bisa menyetir",
-              "en": "can't drive"
-            },
-            {
-              "id": "bisa membaca",
-              "en": "can read"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-480-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["suita"],
-          "meaning": {
-            "id": "lapar (lampau)",
-            "en": "got hungry"
-          },
-          "choices": ["すいた", "なくした", "つかれた"],
-          "answer": 0,
-          "key": "palm-481-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["rain", "rain-temo", "okayama", "go-masu"],
-          "trains": "temo-conc",
-          "meaning": {
-            "id": "Walaupun hujan, saya tetap pergi ke Okayama.",
-            "en": "Even if it rains, I will go to Okayama."
-          },
-          "tokens": ["あめ", "が", "ふっても、", "おかやま", "へ", "いきます"],
-          "distractors": ["あじ"],
-          "key": "palm-472-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["oyogemasu"],
           "jp": "およげます",
           "choices": [
@@ -2849,25 +2795,60 @@
             }
           ],
           "answer": 0,
-          "key": "palm-482-l02"
+          "key": "palm-480-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["mayotta"],
+          "words": ["suita"],
           "meaning": {
-            "id": "tersesat (lampau)",
-            "en": "got lost"
+            "id": "lapar (lampau)",
+            "en": "got hungry"
           },
-          "choices": ["まよった", "かわいた", "すいた"],
+          "choices": ["空いた", "なくした", "つかれた"],
           "answer": 0,
-          "key": "palm-486-l04"
+          "key": "palm-481-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["rain", "rain-temo", "okayama", "go-masu"],
+          "trains": "temo-conc",
+          "meaning": {
+            "id": "Walaupun hujan, saya tetap pergi ke Okayama.",
+            "en": "Even if it rains, I will go to Okayama."
+          },
+          "tokens": ["雨", "が", "降っても、", "岡山", "へ", "行きます"],
+          "distractors": ["味"],
+          "key": "palm-472-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hikemasu"],
+          "jp": "ひけます",
+          "choices": [
+            {
+              "id": "bisa memainkan",
+              "en": "can play (instrument)"
+            },
+            {
+              "id": "bisa membeli",
+              "en": "can buy"
+            },
+            {
+              "id": "bisa berenang",
+              "en": "can swim"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-482-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["utaemasu"],
-          "jp": "うたえます",
+          "jp": "歌えます",
           "choices": [
             {
               "id": "bisa menyanyi",
@@ -2883,7 +2864,19 @@
             }
           ],
           "answer": 0,
-          "key": "palm-490-l03"
+          "key": "palm-485-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["mayotta"],
+          "meaning": {
+            "id": "tersesat (lampau)",
+            "en": "got lost"
+          },
+          "choices": ["まよった", "かわいた", "空いた"],
+          "answer": 0,
+          "key": "palm-486-l04"
         }
       ],
       "sessions": [
@@ -2900,8 +2893,8 @@
             "palm-write-a2",
             "palm-482-l02",
             "palm-write-b2",
-            "palm-486-l04",
-            "palm-490-l03"
+            "palm-485-l03",
+            "palm-486-l04"
           ]
         }
       ]
@@ -2923,7 +2916,7 @@
             "en": "Say you can't read kanji yet."
           },
           "accept": ["^(?:かんじ|漢字)が(?:まだ)(?:よめません|読めません)$"],
-          "example": "かんじがまだよめません",
+          "example": "かんじがまだ読めません",
           "words": ["kanji-n", "not-yet", "yomemasen"]
         },
         {
@@ -2937,7 +2930,7 @@
           "accept": [
             "^(?:よかったら|良かったら)(?:きびだんご|吉備団子)が(?:たべられます|食べられます)よ$"
           ],
-          "example": "よかったらきびだんごがたべられますよ",
+          "example": "よかったらきびだんごが食べられますよ",
           "words": ["yokattara", "kibidango", "taberaremasu"]
         },
         {
@@ -2949,7 +2942,7 @@
             "en": "Say you can't eat pork."
           },
           "accept": ["^(?:ぶたにく|豚肉)が(?:たべられません|食べられません)$"],
-          "example": "ぶたにくがたべられません",
+          "example": "ぶたにくが食べられません",
           "words": ["pork", "taberaremasen"]
         },
         {
@@ -2963,7 +2956,7 @@
           "accept": [
             "^(?:おなかいっぱい|お腹いっぱい)です(?:もう)(?:たべられません|食べられません)$"
           ],
-          "example": "おなかいっぱいです、もうたべられません",
+          "example": "おなかいっぱいです、もう食べられません",
           "words": ["onaka-ippai", "already", "taberaremasen"]
         },
         {
@@ -2973,7 +2966,7 @@
             {
               "pattern": "mou-kanou-neg",
               "words": ["onaka-ippai", "already", "taberaremasen"],
-              "jp": "おなかいっぱいです、もうたべられません",
+              "jp": "おなかいっぱいです、もう食べられません",
               "meaning": {
                 "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
                 "en": "I'm completely full, I can't eat anymore."
@@ -2982,7 +2975,7 @@
             {
               "pattern": "kanou-neg",
               "words": ["car", "untendekimasen"],
-              "jp": "くるまはうんてんできません",
+              "jp": "車は運転できません",
               "meaning": {
                 "id": "Saya tidak bisa menyetir mobil.",
                 "en": "I can't drive a car."
@@ -2994,7 +2987,7 @@
               {
                 "pattern": "mou-kanou-neg",
                 "words": ["onaka-ippai", "already", "taberaremasen"],
-                "jp": "おなかいっぱいです、もうたべられません",
+                "jp": "おなかいっぱいです、もう食べられません",
                 "meaning": {
                   "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
                   "en": "I'm completely full, I can't eat anymore."
@@ -3003,7 +2996,7 @@
               {
                 "pattern": "kanou-neg",
                 "words": ["car", "untendekimasen"],
-                "jp": "くるまはうんてんできません",
+                "jp": "車は運転できません",
                 "meaning": {
                   "id": "Saya tidak bisa menyetir mobil.",
                   "en": "I can't drive a car."
@@ -3014,7 +3007,7 @@
               {
                 "pattern": "mou-kanou-neg",
                 "words": ["already", "taberaremasen"],
-                "jp": "もうたべられません",
+                "jp": "もう食べられません",
                 "meaning": {
                   "id": "Saya sudah tidak sanggup makan lagi.",
                   "en": "I can't eat anymore."
@@ -3023,7 +3016,7 @@
               {
                 "pattern": "kanou-neg",
                 "words": ["car", "untendekimasen"],
-                "jp": "くるまはうんてんできません",
+                "jp": "車は運転できません",
                 "meaning": {
                   "id": "Saya tidak bisa menyetir mobil.",
                   "en": "I can't drive a car."
@@ -3034,7 +3027,7 @@
               {
                 "pattern": "mou-kanou-neg",
                 "words": ["onaka-ippai", "already", "taberaremasen"],
-                "jp": "おなかいっぱいです、もうたべられません",
+                "jp": "おなかいっぱいです、もう食べられません",
                 "meaning": {
                   "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
                   "en": "I'm completely full, I can't eat anymore."
@@ -3043,7 +3036,7 @@
               {
                 "pattern": "kanou-neg",
                 "words": ["nattou", "not-yet", "taberaremasen"],
-                "jp": "なっとうがまだたべられません",
+                "jp": "なっとうがまだ食べられません",
                 "meaning": {
                   "id": "Saya belum bisa makan natto.",
                   "en": "I still can't eat natto."
@@ -3077,9 +3070,9 @@
             "en": "I can't eat anymore."
           },
           "choices": [
-            "もうたべられません",
-            "おなかいっぱいです、もうたべられません",
-            "もうたべられます"
+            "もう食べられません",
+            "おなかいっぱいです、もう食べられません",
+            "もう食べられます"
           ],
           "answer": 0,
           "choiceTrains": ["mou-kanou-neg"],
@@ -3094,8 +3087,8 @@
             "id": "Saya tidak bisa makan wasabi.",
             "en": "I can't eat wasabi."
           },
-          "tokens": ["わさび", "が", "たべられません"],
-          "distractors": ["あじ"],
+          "tokens": ["わさび", "が", "食べられません"],
+          "distractors": ["桃"],
           "key": "review-501-l06"
         },
         {
@@ -3106,27 +3099,27 @@
             "id": "pertama kali",
             "en": "for the first time"
           },
-          "choices": ["はじめて", "よかったら", "もも"],
+          "choices": ["はじめて", "よかったら", "桃"],
           "answer": 0,
           "key": "review-503-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["utaemasu"],
-          "jp": "うたえます",
+          "words": ["suita"],
+          "jp": "空いた",
           "choices": [
             {
-              "id": "bisa menyanyi",
-              "en": "can sing"
+              "id": "lapar (lampau)",
+              "en": "got hungry"
             },
             {
-              "id": "bisa membeli",
-              "en": "can buy"
+              "id": "kehilangan (lampau)",
+              "en": "lost"
             },
             {
-              "id": "bisa berenang",
-              "en": "can swim"
+              "id": "lelah (lampau)",
+              "en": "got tired"
             }
           ],
           "answer": 0,
@@ -3142,26 +3135,26 @@
             "en": "Even though kanji is difficult, it is interesting."
           },
           "tokens": ["かんじ", "は", "むずかしくても、", "おもしろい", "です"],
-          "distractors": ["あじ"],
+          "distractors": ["味"],
           "key": "review-506-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["oyogemasu"],
-          "jp": "およげます",
+          "words": ["hikemasu"],
+          "jp": "ひけます",
           "choices": [
             {
-              "id": "bisa berenang",
-              "en": "can swim"
+              "id": "bisa memainkan",
+              "en": "can play (instrument)"
             },
             {
               "id": "bisa membeli",
               "en": "can buy"
             },
             {
-              "id": "bisa menyanyi",
-              "en": "can sing"
+              "id": "bisa berenang",
+              "en": "can swim"
             }
           ],
           "answer": 0,

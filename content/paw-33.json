@@ -272,7 +272,7 @@
             {
               "pattern": "toki-clause",
               "words": ["lonely-a", "toki", "family", "phone-n"],
-              "jp": "さびしいとき、かぞくにでんわをします",
+              "jp": "さびしい時、かぞくに電話をします",
               "meaning": {
                 "id": "Saat kesepian, saya menelepon keluarga.",
                 "en": "When I am lonely, I call my family."
@@ -281,7 +281,7 @@
             {
               "pattern": "toki-clause",
               "words": ["rain", "toki", "outside", "go-nai"],
-              "jp": "あめのとき、そとへいかないです",
+              "jp": "雨の時、外へ行かないです",
               "meaning": {
                 "id": "Saat hujan, tidak pergi ke luar.",
                 "en": "When it rains, do not go outside."
@@ -310,7 +310,7 @@
             "en": "Say when you are lonely, you call your family."
           },
           "accept": ["^(?:さびしい|寂しい)(?:とき|時)(?:かぞく)に(?:でんわ|電話)をします$"],
-          "example": "さびしいときかぞくにでんわをします",
+          "example": "さびしい時かぞくに電話をします",
           "words": ["lonely-a", "toki", "family", "phone-n"]
         },
         {
@@ -322,7 +322,7 @@
             "en": "Say when it rains, you do not go outside."
           },
           "accept": ["^(?:あめ|雨)の(?:とき|時)(?:そと|外)へ(?:いかない|行かない)です$"],
-          "example": "あめのときそとへいかないです",
+          "example": "雨の時外へ行かないです",
           "words": ["rain", "toki", "outside", "go-nai"]
         },
         {
@@ -339,8 +339,8 @@
             "id": "Saat kesepian, saya menelepon keluarga.",
             "en": "When I am lonely, I call my family."
           },
-          "tokens": ["さびしい", "とき、", "かぞく", "に", "でんわ", "をします"],
-          "distractors": ["すくない"],
+          "tokens": ["さびしい", "時、", "かぞく", "に", "電話", "をします"],
+          "distractors": ["少ない"],
           "key": "one-02-l06"
         },
         {
@@ -348,20 +348,20 @@
           "type": "L02",
           "words": ["tomorrow", "free-time"],
           "trains": "futsuu-q",
-          "choiceTrains": ["futsuu-q", "futsuu-adj"],
-          "jp": "あした、ひま？",
+          "choiceTrains": ["futsuu-adj", "futsuu-q"],
+          "jp": "明日、ひま？",
           "choices": [
             {
               "id": "Besok senggang?",
               "en": "Free tomorrow?"
             },
             {
-              "id": "Besok mau pergi ke warung tenda?",
-              "en": "Going to the food stall tomorrow?"
+              "id": "Iya, senggang.",
+              "en": "Yeah, I am free."
             },
             {
-              "id": "Nggak, nggak senggang.",
-              "en": "Nah, I am not free."
+              "id": "Besok mau pergi ke warung tenda?",
+              "en": "Going to the food stall tomorrow?"
             }
           ],
           "answer": 0,
@@ -376,8 +376,8 @@
             "id": "Saat hujan, tidak pergi ke luar.",
             "en": "When it rains, do not go outside."
           },
-          "before": "あめ",
-          "after": "とき、そとへいかないです",
+          "before": "雨",
+          "after": "時、外へ行かないです",
           "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-11-l09"
@@ -409,20 +409,20 @@
           "type": "L02",
           "words": ["cas-no", "come-nai"],
           "trains": "futsuu-v",
-          "choiceTrains": ["futsuu-v", "futsuu-adj"],
-          "jp": "ううん、こない",
+          "choiceTrains": ["futsuu-adj", "futsuu-v"],
+          "jp": "ううん、来ない",
           "choices": [
             {
               "id": "Nggak, nggak datang.",
               "en": "Nah, she is not coming."
             },
             {
-              "id": "Mencuci tangan.",
-              "en": "Wash hands."
-            },
-            {
               "id": "Nggak, nggak senggang.",
               "en": "Nah, I am not free."
+            },
+            {
+              "id": "Datang belakangan, lho.",
+              "en": "Came later, you know."
             }
           ],
           "answer": 0,
@@ -437,8 +437,8 @@
             "id": "Ini adalah foto yang saya ambil di Miyajima.",
             "en": "This is a photo I took at Miyajima."
           },
-          "tokens": ["これ", "は", "みやじま", "で", "とった", "しゃしん", "です"],
-          "distractors": ["さびしい"],
+          "tokens": ["これ", "は", "みやじま", "で", "とった", "写真", "です"],
+          "distractors": ["どうやって"],
           "key": "one-22-l06"
         },
         {
@@ -450,8 +450,8 @@
             "id": "Film yang saya tonton kemarin panjang.",
             "en": "The movie I watched yesterday was long."
           },
-          "before": "きのうみたえいが",
-          "after": "ながかったです",
+          "before": "きのう見た映画",
+          "after": "長かったです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-28-l09"
@@ -461,20 +461,20 @@
           "type": "L03",
           "words": ["tomorrow", "free-time"],
           "trains": "futsuu-q",
-          "choiceTrains": ["futsuu-q", "futsuu-adj"],
-          "jp": "あした、ひま？",
+          "choiceTrains": ["futsuu-adj", "futsuu-q"],
+          "jp": "明日、ひま？",
           "choices": [
             {
               "id": "Besok senggang?",
               "en": "Free tomorrow?"
             },
             {
-              "id": "Besok mau pergi ke warung tenda?",
-              "en": "Going to the food stall tomorrow?"
+              "id": "Iya, senggang.",
+              "en": "Yeah, I am free."
             },
             {
-              "id": "Nggak, nggak senggang.",
-              "en": "Nah, I am not free."
+              "id": "Besok mau pergi ke warung tenda?",
+              "en": "Going to the food stall tomorrow?"
             }
           ],
           "answer": 0,
@@ -489,8 +489,8 @@
             "id": "Saat hujan, tidak pergi ke luar.",
             "en": "When it rains, do not go outside."
           },
-          "tokens": ["あめ", "の", "とき、", "そと", "へ", "いかない", "です"],
-          "distractors": ["おうだんほどう"],
+          "tokens": ["雨", "の", "時、", "外", "へ", "行かない", "です"],
+          "distractors": ["こまる"],
           "key": "one-33-l06"
         },
         {
@@ -501,7 +501,7 @@
             "en": "Write: “When I am lonely, I call my family.”"
           },
           "accept": ["^(?:さびしい|寂しい)(?:とき|時)(?:かぞく)に(?:でんわ|電話)をします$"],
-          "example": "さびしいとき、かぞくにでんわをします",
+          "example": "さびしい時、かぞくに電話をします",
           "words": ["lonely-a", "toki", "family", "phone-n"],
           "key": "one-34-l07"
         },
@@ -514,8 +514,8 @@
             "id": "Waktu kecil, sering bermain di luar.",
             "en": "When I was a child, I often played outside."
           },
-          "tokens": ["こども", "の", "とき、", "そと", "でよく", "あそぶ"],
-          "distractors": ["さびしい"],
+          "tokens": ["子ども", "の", "時、", "外", "でよく", "あそぶ"],
+          "distractors": ["おうだんほどう"],
           "key": "one-36-l06"
         },
         {
@@ -528,7 +528,7 @@
           "accept": [
             "^(?:おうだんほどう|横断歩道)を(?:わたる|渡る)(?:とき|時)(?:みぎ|右)と(?:ひだり|左)を(?:みます|見ます)$"
           ],
-          "example": "おうだんほどうをわたるとき、みぎとひだりをみます",
+          "example": "おうだんほどうを渡る時、右と左を見ます",
           "words": ["crosswalk", "cross-v", "toki", "right", "left", "watch-masu"],
           "key": "one-44-l07"
         },
@@ -537,12 +537,12 @@
           "type": "L04",
           "words": ["tomorrow", "free-time"],
           "trains": "futsuu-q",
-          "choiceTrains": ["futsuu-q", "futsuu-adj"],
+          "choiceTrains": ["futsuu-adj", "futsuu-q"],
           "meaning": {
             "id": "Besok senggang?",
             "en": "Free tomorrow?"
           },
-          "choices": ["あした、ひま？", "あした、やたいへいく？", "ううん、ひまじゃない"],
+          "choices": ["明日、ひま？", "うん、ひまだ", "明日、やたいへ行く？"],
           "answer": 0,
           "key": "one-41-l04"
         },
@@ -555,8 +555,8 @@
             "id": "Toko tempat saya membeli mantel biru itu dekat.",
             "en": "The shop where I bought the blue coat is near."
           },
-          "before": "あおいコート",
-          "after": "かったみせはちかいです",
+          "before": "青いコート",
+          "after": "買った店は近いです",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-48-l09"
@@ -569,7 +569,7 @@
             "id": "kesulitan, bingung",
             "en": "to be troubled"
           },
-          "choices": ["こまる", "でる", "あつめる"],
+          "choices": ["こまる", "出る", "集める"],
           "answer": 0,
           "key": "one-45-l04"
         },
@@ -582,8 +582,8 @@
             "id": "Orang yang memakai kimono adalah adik perempuan saya.",
             "en": "The person wearing a kimono is my younger sister."
           },
-          "before": "きもの",
-          "after": "きているひとはいもうとです",
+          "before": "着物",
+          "after": "着ている人はいもうとです",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-52-l09"
@@ -597,8 +597,8 @@
             "id": "Itu adalah oleh-oleh yang saya beli di Hiroshima.",
             "en": "That is the souvenir I bought in Hiroshima."
           },
-          "tokens": ["それ", "は", "ひろしま", "で", "かった", "おみやげ", "です"],
-          "distractors": ["ひまな"],
+          "tokens": ["それ", "は", "ひろしま", "で", "買った", "おみやげ", "です"],
+          "distractors": ["おうだんほどう"],
           "key": "one-42-l06"
         },
         {
@@ -610,20 +610,10 @@
             "id": "Saat menyeberang di penyeberangan jalan, saya melihat kanan dan kiri.",
             "en": "When crossing at a crosswalk, I look right and left."
           },
-          "tokens": [
-            "おうだんほどう",
-            "を",
-            "わたる",
-            "とき、",
-            "みぎ",
-            "と",
-            "ひだり",
-            "を",
-            "みます"
-          ],
-          "distractors": ["ひまな"],
+          "tokens": ["おうだんほどう", "を", "渡る", "時、", "右", "と", "左", "を", "見ます"],
+          "distractors": ["橋"],
           "alternatives": [
-            ["おうだんほどう", "を", "わたる", "とき、", "ひだり", "を", "みぎ", "と", "みます"]
+            ["おうだんほどう", "を", "渡る", "時、", "左", "を", "右", "と", "見ます"]
           ],
           "key": "one-72-l06"
         },
@@ -635,7 +625,7 @@
             "en": "Write: “When it rains, do not go outside.”"
           },
           "accept": ["^(?:あめ|雨)の(?:とき|時)(?:そと|外)へ(?:いかない|行かない)です$"],
-          "example": "あめのとき、そとへいかないです",
+          "example": "雨の時、外へ行かないです",
           "words": ["rain", "toki", "outside", "go-nai"],
           "key": "one-73-l07"
         },
@@ -644,7 +634,7 @@
           "type": "L06",
           "words": ["lonely-a", "toki", "family", "phone-n"],
           "trains": "toki-clause",
-          "jp": "さびしいとき、かぞくにでんわをします",
+          "jp": "さびしい時、かぞくに電話をします",
           "meaning": {
             "id": "Saat kesepian, saya menelepon keluarga.",
             "en": "When I am lonely, I call my family."
@@ -665,7 +655,7 @@
             "en": "Write: “When I was a child, I often played outside.”"
           },
           "accept": ["^(?:こども|子ども|子供)の(?:とき|時)(?:そと|外)でよく(?:あそぶ|遊ぶ)$"],
-          "example": "こどものとき、そとでよくあそぶ",
+          "example": "子どもの時、外でよくあそぶ",
           "words": ["child", "toki", "outside", "play-v"],
           "key": "one-76-l07"
         },
@@ -698,12 +688,12 @@
           "type": "L04",
           "words": ["cas-no", "come-nai"],
           "trains": "futsuu-v",
-          "choiceTrains": ["futsuu-v", "futsuu-adj"],
+          "choiceTrains": ["futsuu-adj", "futsuu-v"],
           "meaning": {
             "id": "Nggak, nggak datang.",
             "en": "Nah, she is not coming."
           },
-          "choices": ["ううん、こない", "てをあらう", "ううん、ひまじゃない"],
+          "choices": ["ううん、来ない", "ううん、ひまじゃない", "後で来たよ"],
           "answer": 0,
           "key": "one-82-l04"
         },
@@ -716,8 +706,8 @@
             "id": "Hari ini saya ada janji bertemu teman.",
             "en": "Today I have a promise to meet a friend."
           },
-          "before": "きょう",
-          "after": "ともだちとあうやくそくがあります",
+          "before": "今日",
+          "after": "友だちと会うやくそくがあります",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-83-l09"
@@ -757,7 +747,7 @@
             "id": "rapat",
             "en": "meeting"
           },
-          "choices": ["かいぎ", "はし", "おうだんほどう"],
+          "choices": ["かいぎ", "橋", "おうだんほどう"],
           "answer": 0,
           "key": "one-86-l04"
         },
@@ -766,20 +756,20 @@
           "type": "L03",
           "words": ["cas-no", "come-nai"],
           "trains": "futsuu-v",
-          "choiceTrains": ["futsuu-v", "futsuu-adj"],
-          "jp": "ううん、こない",
+          "choiceTrains": ["futsuu-adj", "futsuu-v"],
+          "jp": "ううん、来ない",
           "choices": [
             {
               "id": "Nggak, nggak datang.",
               "en": "Nah, she is not coming."
             },
             {
-              "id": "Mencuci tangan.",
-              "en": "Wash hands."
-            },
-            {
               "id": "Nggak, nggak senggang.",
               "en": "Nah, I am not free."
+            },
+            {
+              "id": "Datang belakangan, lho.",
+              "en": "Came later, you know."
             }
           ],
           "answer": 0,
@@ -825,7 +815,7 @@
                 {
                   "pattern": "toki-clause",
                   "words": ["lonely-a", "toki", "family", "phone-n"],
-                  "jp": "さびしいとき、かぞくにでんわをします",
+                  "jp": "さびしい時、かぞくに電話をします",
                   "meaning": {
                     "id": "Saat kesepian, saya menelepon keluarga.",
                     "en": "When I am lonely, I call my family."
@@ -834,7 +824,7 @@
                 {
                   "pattern": "toki-clause",
                   "words": ["rain", "toki", "outside", "go-nai"],
-                  "jp": "あめのとき、そとへいかないです",
+                  "jp": "雨の時、外へ行かないです",
                   "meaning": {
                     "id": "Saat hujan, tidak pergi ke luar.",
                     "en": "When it rains, do not go outside."
@@ -930,7 +920,7 @@
             {
               "pattern": "to-cond",
               "words": ["this-n", "button-n", "push-v", "ticket", "come-out-masu"],
-              "jp": "このボタンをおすと、きっぷがでます",
+              "jp": "このボタンをおすと、きっぷが出ます",
               "meaning": {
                 "id": "Kalau menekan tombol ini, tiketnya keluar.",
                 "en": "When you press this button, the ticket comes out."
@@ -939,7 +929,7 @@
             {
               "pattern": "to-cond",
               "words": ["traffic-light", "right", "turn-right-v", "bank", "aru-masu"],
-              "jp": "しんごうをみぎへまがると、ぎんこうがあります",
+              "jp": "しんごうを右へまがると、ぎんこうがあります",
               "meaning": {
                 "id": "Kalau belok kanan di lampu lalu lintas, ada bank.",
                 "en": "Turn right at the traffic light and you will find the bank."
@@ -958,7 +948,7 @@
             "en": "Say when you press this button, the ticket comes out."
           },
           "accept": ["^(?:この)(?:ぼたん)を(?:おす|押す)と(?:きっぷ|切符)が(?:でます|出ます)$"],
-          "example": "このボタンをおすときっぷがでます",
+          "example": "このボタンをおすときっぷが出ます",
           "words": ["this-n", "button-n", "push-v", "ticket", "come-out-masu"]
         },
         {
@@ -972,7 +962,7 @@
           "accept": [
             "^(?:しんごう|信号)を(?:みぎ|右)へ(?:まがる|曲がる)と(?:ぎんこう|銀行)が(?:あります|在ります|有ります)$"
           ],
-          "example": "しんごうをみぎへまがるとぎんこうがあります",
+          "example": "しんごうを右へまがるとぎんこうがあります",
           "words": ["traffic-light", "right", "turn-right-v", "bank", "aru-masu"]
         },
         {
@@ -1018,8 +1008,8 @@
             "id": "Film yang saya tonton kemarin panjang.",
             "en": "The movie I watched yesterday was long."
           },
-          "tokens": ["きのう", "みた", "えいが", "は", "ながかった", "です"],
-          "distractors": ["おつり"],
+          "tokens": ["きのう", "見た", "映画", "は", "長かった", "です"],
+          "distractors": ["こまる"],
           "key": "two-125-l06"
         },
         {
@@ -1031,8 +1021,8 @@
             "id": "Apakah bisa memakai uang sepuluh ribu yen?",
             "en": "Can I use a ten-thousand-yen bill?"
           },
-          "before": "いちまんえん",
-          "after": "つかうことができますか",
+          "before": "一万円",
+          "after": "使う事が出来ますか",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "two-126-l09"
@@ -1041,7 +1031,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["put-in-v"],
-          "jp": "いれる",
+          "jp": "入れる",
           "choices": [
             {
               "id": "memasukkan",
@@ -1068,8 +1058,9 @@
             "id": "Toko tempat saya membeli mantel biru itu dekat.",
             "en": "The shop where I bought the blue coat is near."
           },
-          "tokens": ["あおい", "コート", "を", "かった", "みせ", "は", "ちかい", "です"],
-          "distractors": ["こまる"],
+          "tokens": ["青い", "コート", "を", "買った", "店", "は", "近い", "です"],
+          "distractors": ["まわす"],
+          "alternatives": [["買った", "店", "は", "青い", "コート", "を", "近い", "です"]],
           "key": "two-130-l06"
         },
         {
@@ -1081,8 +1072,8 @@
             "id": "Hobi saya mengumpulkan prangko.",
             "en": "My hobby is collecting stamps."
           },
-          "before": "わたし",
-          "after": "しゅみはきってをあつめることです",
+          "before": "私",
+          "after": "しゅみは切手を集める事です",
           "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "two-131-l09"
@@ -1091,7 +1082,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["sound-n"],
-          "jp": "おと",
+          "jp": "音",
           "choices": [
             {
               "id": "suara, bunyi",
@@ -1140,15 +1131,16 @@
             "id": "Orang yang memakai kimono adalah adik perempuan saya.",
             "en": "The person wearing a kimono is my younger sister."
           },
-          "tokens": ["きもの", "を", "きている", "ひと", "は", "いもうと", "です"],
-          "distractors": ["おと"],
+          "tokens": ["着物", "を", "着ている", "人", "は", "いもうと", "です"],
+          "distractors": ["こまる"],
+          "alternatives": [["着ている", "人", "は", "着物", "を", "いもうと", "です"]],
           "key": "two-135-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["put-in-v"],
-          "jp": "いれる",
+          "jp": "入れる",
           "choices": [
             {
               "id": "memasukkan",
@@ -1170,7 +1162,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["sound-n"],
-          "jp": "おと",
+          "jp": "音",
           "choices": [
             {
               "id": "suara, bunyi",
@@ -1197,8 +1189,8 @@
             "id": "Kalau menekan tombol ini, tiketnya keluar.",
             "en": "When you press this button, the ticket comes out."
           },
-          "tokens": ["この", "ボタン", "を", "おす", "と、", "きっぷ", "が", "でます"],
-          "distractors": ["いれる"],
+          "tokens": ["この", "ボタン", "を", "おす", "と、", "きっぷ", "が", "出ます"],
+          "distractors": ["おつり"],
           "key": "two-165-l06"
         },
         {
@@ -1210,18 +1202,8 @@
             "id": "Kalau belok kanan di lampu lalu lintas, ada bank.",
             "en": "Turn right at the traffic light and you will find the bank."
           },
-          "tokens": [
-            "しんごう",
-            "を",
-            "みぎ",
-            "へ",
-            "まがる",
-            "と、",
-            "ぎんこう",
-            "が",
-            "あります"
-          ],
-          "distractors": ["いれる"],
+          "tokens": ["しんごう", "を", "右", "へ", "まがる", "と、", "ぎんこう", "が", "あります"],
+          "distractors": ["止まる"],
           "key": "two-168-l06"
         },
         {
@@ -1234,7 +1216,7 @@
             "id": "Nggak, nggak senggang.",
             "en": "Nah, I am not free."
           },
-          "choices": ["ううん、ひまじゃない", "うん、いく", "ううん、こない"],
+          "choices": ["ううん、ひまじゃない", "うん、行く", "ううん、来ない"],
           "answer": 0,
           "key": "two-173-l04"
         },
@@ -1248,7 +1230,7 @@
             "en": "When you turn this to the right, the sound gets louder."
           },
           "before": "ここ",
-          "after": "みぎへまわすと、おとがおおきいくなります",
+          "after": "右へまわすと、音が大きいくなります",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "two-185-l09"
@@ -1262,8 +1244,8 @@
             "id": "Orang yang memakai kacamata adalah atasan saya.",
             "en": "The person wearing glasses is my boss."
           },
-          "tokens": ["めがね", "を", "かけている", "ひと", "は", "しゃちょう", "です"],
-          "distractors": ["とまる"],
+          "tokens": ["めがね", "を", "かけている", "人", "は", "しゃちょう", "です"],
+          "distractors": ["音"],
           "key": "two-178-l06"
         },
         {
@@ -1274,7 +1256,7 @@
             "id": "memasukkan",
             "en": "to put in, to insert"
           },
-          "choices": ["いれる", "とまる", "こまる"],
+          "choices": ["入れる", "止まる", "こまる"],
           "answer": 0,
           "key": "two-177-l04"
         },
@@ -1287,8 +1269,8 @@
             "id": "Siapa orang yang memakai topi biru?",
             "en": "Who is the person wearing the blue hat?"
           },
-          "tokens": ["あおい", "ぼうし", "を", "かぶっている", "ひと", "は", "だれ", "ですか"],
-          "distractors": ["とまる"],
+          "tokens": ["青い", "ぼうし", "を", "かぶっている", "人", "は", "だれ", "ですか"],
+          "distractors": ["音"],
           "key": "two-181-l06"
         },
         {
@@ -1300,8 +1282,8 @@
             "id": "Kalau jalan lurus, ada jembatan.",
             "en": "If you go straight, there is a bridge."
           },
-          "tokens": ["まっすぐ", "いく", "と、", "はし", "が", "あります"],
-          "distractors": ["まわす"],
+          "tokens": ["まっすぐ", "行く", "と、", "橋", "が", "あります"],
+          "distractors": ["音"],
           "key": "two-193-l06"
         },
         {
@@ -1312,7 +1294,7 @@
             "en": "Write: “When you press this button, the ticket comes out.”"
           },
           "accept": ["^(?:この)(?:ぼたん)を(?:おす|押す)と(?:きっぷ|切符)が(?:でます|出ます)$"],
-          "example": "このボタンをおすと、きっぷがでます",
+          "example": "このボタンをおすと、きっぷが出ます",
           "words": ["this-n", "button-n", "push-v", "ticket", "come-out-masu"],
           "key": "two-194-l07"
         },
@@ -1328,16 +1310,16 @@
           "tokens": [
             "ここ",
             "を",
-            "みぎ",
+            "右",
             "へ",
             "まわす",
             "と、",
-            "おと",
+            "音",
             "が",
-            "おおきい",
+            "大きい",
             "くなります"
           ],
-          "distractors": ["おつり"],
+          "distractors": ["動く"],
           "key": "two-196-l06"
         },
         {
@@ -1350,7 +1332,7 @@
           "accept": [
             "^(?:しんごう|信号)を(?:みぎ|右)へ(?:まがる|曲がる)と(?:ぎんこう|銀行)が(?:あります|在ります|有ります)$"
           ],
-          "example": "しんごうをみぎへまがると、ぎんこうがあります",
+          "example": "しんごうを右へまがると、ぎんこうがあります",
           "words": ["traffic-light", "right", "turn-right-v", "bank", "aru-masu"],
           "key": "two-197-l07"
         },
@@ -1384,7 +1366,7 @@
             "id": "suara, bunyi",
             "en": "sound"
           },
-          "choices": ["おと", "おつり", "ようじ"],
+          "choices": ["音", "おつり", "ようじ"],
           "answer": 0,
           "key": "two-204-l04"
         },
@@ -1397,7 +1379,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["park-lot-v"],
-          "jp": "とまる",
+          "jp": "止まる",
           "choices": [
             {
               "id": "berhenti",
@@ -1476,15 +1458,15 @@
           "type": "L06",
           "words": ["this-n", "button-n", "push-v", "ticket", "come-out-masu"],
           "trains": "to-cond",
-          "jp": "このボタンをおすと、きっぷがでます",
+          "jp": "このボタンをおすと、きっぷが出ます",
           "meaning": {
             "id": "Kalau menekan tombol ini, tiketnya keluar.",
             "en": "When you press this button, the ticket comes out."
           },
           "decoys": [
             {
-              "id": "memasukkan",
-              "en": "to put in, to insert"
+              "id": "uang kembalian",
+              "en": "change (money)"
             }
           ],
           "key": "two-195-l06j"
@@ -1528,7 +1510,7 @@
                 {
                   "pattern": "to-cond",
                   "words": ["this-n", "button-n", "push-v", "ticket", "come-out-masu"],
-                  "jp": "このボタンをおすと、きっぷがでます",
+                  "jp": "このボタンをおすと、きっぷが出ます",
                   "meaning": {
                     "id": "Kalau menekan tombol ini, tiketnya keluar.",
                     "en": "When you press this button, the ticket comes out."
@@ -1537,7 +1519,7 @@
                 {
                   "pattern": "to-cond",
                   "words": ["traffic-light", "right", "turn-right-v", "bank", "aru-masu"],
-                  "jp": "しんごうをみぎへまがると、ぎんこうがあります",
+                  "jp": "しんごうを右へまがると、ぎんこうがあります",
                   "meaning": {
                     "id": "Kalau belok kanan di lampu lalu lintas, ada bank.",
                     "en": "Turn right at the traffic light and you will find the bank."
@@ -1599,7 +1581,7 @@
             {
               "pattern": "douyatte",
               "words": ["ticket", "how-to-do", "buy-masu"],
-              "jp": "きっぷはどうやってかいますか",
+              "jp": "きっぷはどうやって買いますか",
               "meaning": {
                 "id": "Tiketnya dibeli dengan cara bagaimana?",
                 "en": "How do you buy a ticket?"
@@ -1608,7 +1590,7 @@
             {
               "pattern": "douyatte",
               "words": ["station", "how-to-do", "go-masu"],
-              "jp": "えきまでどうやっていきますか",
+              "jp": "駅までどうやって行きますか",
               "meaning": {
                 "id": "Ke stasiun pergi dengan cara bagaimana?",
                 "en": "How do you get to the station?"
@@ -1625,7 +1607,7 @@
             {
               "pattern": "douyatte",
               "words": ["ticket", "how-to-do", "buy-masu"],
-              "jp": "きっぷはどうやってかいますか",
+              "jp": "きっぷはどうやって買いますか",
               "meaning": {
                 "id": "Tiketnya dibeli dengan cara bagaimana?",
                 "en": "How do you buy a ticket?"
@@ -1634,7 +1616,7 @@
             {
               "pattern": null,
               "words": ["money", "put-in-masu", "button-n", "push-masu"],
-              "jp": "おかねをいれます。そしてボタンをおします",
+              "jp": "お金を入れます。そしてボタンをおします",
               "meaning": {
                 "id": "Masukkan uang. Lalu tekan tombolnya.",
                 "en": "Put in money. Then press the button."
@@ -1646,7 +1628,7 @@
               {
                 "pattern": "douyatte",
                 "words": ["ticket", "how-to-do", "buy-masu"],
-                "jp": "きっぷはどうやってかいますか",
+                "jp": "きっぷはどうやって買いますか",
                 "meaning": {
                   "id": "Tiketnya dibeli dengan cara bagaimana?",
                   "en": "How do you buy a ticket?"
@@ -1655,7 +1637,7 @@
               {
                 "pattern": null,
                 "words": ["money", "put-in-masu", "button-n", "push-masu"],
-                "jp": "おかねをいれます。そしてボタンをおします",
+                "jp": "お金を入れます。そしてボタンをおします",
                 "meaning": {
                   "id": "Masukkan uang. Lalu tekan tombolnya.",
                   "en": "Put in money. Then press the button."
@@ -1666,7 +1648,7 @@
               {
                 "pattern": "douyatte",
                 "words": ["station", "how-to-do", "go-masu"],
-                "jp": "えきまでどうやっていきますか",
+                "jp": "駅までどうやって行きますか",
                 "meaning": {
                   "id": "Ke stasiun pergi dengan cara bagaimana?",
                   "en": "How do you get to the station?"
@@ -1675,7 +1657,7 @@
               {
                 "pattern": null,
                 "words": ["money", "put-in-masu", "button-n", "push-masu"],
-                "jp": "おかねをいれます。そしてボタンをおします",
+                "jp": "お金を入れます。そしてボタンをおします",
                 "meaning": {
                   "id": "Masukkan uang. Lalu tekan tombolnya.",
                   "en": "Put in money. Then press the button."
@@ -1686,7 +1668,7 @@
               {
                 "pattern": "douyatte",
                 "words": ["ticket", "how-to-do", "buy-masu"],
-                "jp": "きっぷはどうやってかいますか",
+                "jp": "きっぷはどうやって買いますか",
                 "meaning": {
                   "id": "Tiketnya dibeli dengan cara bagaimana?",
                   "en": "How do you buy a ticket?"
@@ -1695,7 +1677,7 @@
               {
                 "pattern": null,
                 "words": ["ticket", "buy-v", "before-n", "this-n", "button-n", "push-masu"],
-                "jp": "きっぷをかうまえにこのボタンをおします",
+                "jp": "きっぷを買う前にこのボタンをおします",
                 "meaning": {
                   "id": "Sebelum membeli tiket, tekan tombol ini.",
                   "en": "Before buying a ticket, press this button."
@@ -1713,7 +1695,7 @@
             "en": "Ask how to buy a ticket."
           },
           "accept": ["^(?:きっぷ|切符)は(?:どうやって)(?:かいます|買います)か$"],
-          "example": "きっぷはどうやってかいますか",
+          "example": "きっぷはどうやって買いますか",
           "words": ["ticket", "how-to-do", "buy-masu"]
         },
         {
@@ -1725,7 +1707,7 @@
             "en": "Ask how to get to the station."
           },
           "accept": ["^(?:えき|駅)まで(?:どうやって)(?:いきます|行きます)か$"],
-          "example": "えきまでどうやっていきますか",
+          "example": "駅までどうやって行きますか",
           "words": ["station", "how-to-do", "go-masu"]
         },
         {
@@ -1747,7 +1729,7 @@
             "id": "Ke stasiun pergi dengan cara bagaimana?",
             "en": "How do you get to the station?"
           },
-          "tokens": ["えき", "まで", "どうやって", "いきます", "か"],
+          "tokens": ["駅", "まで", "どうやって", "行きます", "か"],
           "distractors": ["まわします"],
           "key": "three-250-l06"
         },
@@ -1759,8 +1741,8 @@
             "id": "Seberangi jembatan, lalu belok kiri.",
             "en": "Cross the bridge, then turn left."
           },
-          "before": "はし",
-          "after": "わたって、ひだりへまがってください",
+          "before": "橋",
+          "after": "渡って、左へまがってください",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "three-256-l09"
@@ -1817,8 +1799,8 @@
             "id": "Seberangi jembatan, lalu belok kiri.",
             "en": "Cross the bridge, then turn left."
           },
-          "tokens": ["はし", "を", "わたって、", "ひだり", "へ", "まがって", "ください"],
-          "distractors": ["こまる"],
+          "tokens": ["橋", "を", "渡って、", "左", "へ", "まがって", "ください"],
+          "distractors": ["まわします"],
           "key": "three-255-l06"
         },
         {
@@ -1874,8 +1856,8 @@
             "id": "Tiketnya dibeli dengan cara bagaimana?",
             "en": "How do you buy a ticket?"
           },
-          "tokens": ["きっぷ", "は", "どうやって", "かいます", "か"],
-          "distractors": ["こまる"],
+          "tokens": ["きっぷ", "は", "どうやって", "買います", "か"],
+          "distractors": ["ひまな"],
           "key": "three-274-l06"
         },
         {
@@ -1886,7 +1868,7 @@
             "en": "Write: “If you go straight, there is a bridge.”"
           },
           "accept": ["^(?:まっすぐ)(?:いく|行く)と(?:はし|橋)が(?:あります|在ります|有ります)$"],
-          "example": "まっすぐいくと、はしがあります",
+          "example": "まっすぐ行くと、橋があります",
           "words": ["straight", "go-v", "bridge-n", "aru-masu"],
           "key": "three-275-l07"
         },
@@ -1899,8 +1881,8 @@
             "id": "Siapa orang yang memakai topi?",
             "en": "Who is the person wearing a hat?"
           },
-          "tokens": ["ぼうし", "を", "かぶっている", "ひと", "は", "だれ", "ですか"],
-          "distractors": ["こまります"],
+          "tokens": ["ぼうし", "を", "かぶっている", "人", "は", "だれ", "ですか"],
+          "distractors": ["こしょう"],
           "key": "three-277-l06"
         },
         {
@@ -1913,7 +1895,7 @@
           "accept": [
             "^(?:ここ)を(?:みぎ|右)へ(?:まわす|回す)と(?:おと|音)が(?:おおきい|大きい)くなります$"
           ],
-          "example": "ここをみぎへまわすと、おとがおおきいくなります",
+          "example": "ここを右へまわすと、音が大きいくなります",
           "words": ["here", "right", "turn-dial", "sound-n", "big"],
           "key": "three-278-l07"
         },
@@ -1925,7 +1907,7 @@
             "id": "kesulitan (sopan)",
             "en": "be troubled (polite)"
           },
-          "choices": ["こまります", "いれます", "とまります"],
+          "choices": ["こまります", "入れます", "止まります"],
           "answer": 0,
           "key": "three-283-l04"
         },
@@ -1934,9 +1916,9 @@
           "type": "L02",
           "words": ["tomorrow", "free-time"],
           "trains": "futsuu-q",
-          "choiceTrains": ["futsuu-q", "futsuu-adj"],
-          "jp": "あした、ひま？",
-          "choices": ["あした、ひま？", "あした、やたいへいく？", "ううん、ひまじゃない"],
+          "choiceTrains": ["futsuu-q", "futsuu-q"],
+          "jp": "明日、ひま？",
+          "choices": ["明日、ひま？", "いもうとも来る？", "明日、やたいへ行く？"],
           "answer": 0,
           "key": "three-305-l02j"
         },
@@ -1944,7 +1926,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["put-in-masu"],
-          "jp": "いれます",
+          "jp": "入れます",
           "choices": [
             {
               "id": "memasukkan (sopan)",
@@ -1970,7 +1952,7 @@
             "id": "memutar (sopan)",
             "en": "turns (polite)"
           },
-          "choices": ["まわします", "いれます", "うごきます"],
+          "choices": ["まわします", "入れます", "動きます"],
           "answer": 0,
           "key": "three-285-l04"
         },
@@ -1979,7 +1961,7 @@
           "type": "L02",
           "words": ["trouble-masu"],
           "jp": "こまります",
-          "choices": ["こまります", "いれます", "とまります"],
+          "choices": ["こまります", "入れます", "止まります"],
           "answer": 0,
           "key": "three-309-l02j"
         },
@@ -2010,15 +1992,15 @@
           "type": "L06",
           "words": ["ticket", "how-to-do", "buy-masu"],
           "trains": "douyatte",
-          "jp": "きっぷはどうやってかいますか",
+          "jp": "きっぷはどうやって買いますか",
           "meaning": {
             "id": "Tiketnya dibeli dengan cara bagaimana?",
             "en": "How do you buy a ticket?"
           },
           "decoys": [
             {
-              "id": "jembatan",
-              "en": "bridge"
+              "id": "memasukkan",
+              "en": "to put in, to insert"
             }
           ],
           "key": "three-276-l06j"
@@ -2032,8 +2014,9 @@
             "id": "Orang yang memakai sweter biru adalah teman saya.",
             "en": "The person wearing the blue sweater is my friend."
           },
-          "tokens": ["あおい", "セーター", "を", "きている", "ひと", "は", "ともだち", "です"],
-          "distractors": ["いれます"],
+          "tokens": ["青い", "セーター", "を", "着ている", "人", "は", "友だち", "です"],
+          "distractors": ["入れます"],
+          "alternatives": [["着ている", "人", "は", "青い", "セーター", "を", "友だち", "です"]],
           "key": "three-315-l06"
         },
         {
@@ -2063,7 +2046,7 @@
           "type": "L06",
           "words": ["station", "how-to-do", "go-masu"],
           "trains": "douyatte",
-          "jp": "えきまでどうやっていきますか",
+          "jp": "駅までどうやって行きますか",
           "meaning": {
             "id": "Ke stasiun pergi dengan cara bagaimana?",
             "en": "How do you get to the station?"
@@ -2084,7 +2067,7 @@
             "id": "cerita, pembicaraan",
             "en": "story, talk"
           },
-          "choices": ["はなし", "おつり", "こしょう"],
+          "choices": ["話", "おつり", "こしょう"],
           "answer": 0,
           "key": "three-325-l04"
         },
@@ -2097,15 +2080,15 @@
             "id": "Saya tidak punya waktu untuk sarapan.",
             "en": "I have no time to eat breakfast."
           },
-          "tokens": ["あさごはん", "を", "たべる", "じかん", "がありません"],
-          "distractors": ["こしょう"],
+          "tokens": ["朝ご飯", "を", "食べる", "時間", "がありません"],
+          "distractors": ["こまります"],
           "key": "three-317-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["put-in-masu"],
-          "jp": "いれます",
+          "jp": "入れます",
           "choices": [
             {
               "id": "memasukkan (sopan)",
@@ -2127,15 +2110,15 @@
           "kind": "drill",
           "type": "L06",
           "words": ["bridge-n", "cross-te", "left", "turn-te"],
-          "jp": "はしをわたって、ひだりへまがってください",
+          "jp": "橋を渡って、左へまがってください",
           "meaning": {
             "id": "Seberangi jembatan, lalu belok kiri.",
             "en": "Cross the bridge, then turn left."
           },
           "decoys": [
             {
-              "id": "penyeberangan jalan",
-              "en": "crosswalk"
+              "id": "bagaimana caranya",
+              "en": "how, in what way"
             }
           ],
           "key": "three-318-l06j"
@@ -2170,7 +2153,7 @@
             "id": "tempat",
             "en": "place"
           },
-          "choices": ["ところ", "おつり", "おうだんほどう"],
+          "choices": ["所", "おつり", "おうだんほどう"],
           "answer": 0,
           "key": "three-329-l04"
         },
@@ -2200,7 +2183,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["bridge-n"],
-          "jp": "はし",
+          "jp": "橋",
           "choices": [
             {
               "id": "jembatan",
@@ -2248,7 +2231,7 @@
                 {
                   "pattern": "douyatte",
                   "words": ["ticket", "how-to-do", "buy-masu"],
-                  "jp": "きっぷはどうやってかいますか",
+                  "jp": "きっぷはどうやって買いますか",
                   "meaning": {
                     "id": "Tiketnya dibeli dengan cara bagaimana?",
                     "en": "How do you buy a ticket?"
@@ -2257,7 +2240,7 @@
                 {
                   "pattern": "douyatte",
                   "words": ["station", "how-to-do", "go-masu"],
-                  "jp": "えきまでどうやっていきますか",
+                  "jp": "駅までどうやって行きますか",
                   "meaning": {
                     "id": "Ke stasiun pergi dengan cara bagaimana?",
                     "en": "How do you get to the station?"
@@ -2331,7 +2314,7 @@
             {
               "pattern": "douyatte",
               "words": ["ticket", "how-to-do", "buy-masu"],
-              "jp": "きっぷはどうやってかいますか",
+              "jp": "きっぷはどうやって買いますか",
               "meaning": {
                 "id": "Tiketnya dibeli dengan cara bagaimana?",
                 "en": "How do you buy a ticket?"
@@ -2340,7 +2323,7 @@
             {
               "pattern": null,
               "words": ["money", "put-in-masu", "button-n", "push-masu"],
-              "jp": "おかねをいれます。そしてボタンをおします",
+              "jp": "お金を入れます。そしてボタンをおします",
               "meaning": {
                 "id": "Masukkan uang. Lalu tekan tombolnya.",
                 "en": "Put in money. Then press the button."
@@ -2352,7 +2335,7 @@
               {
                 "pattern": "douyatte",
                 "words": ["ticket", "how-to-do", "buy-masu"],
-                "jp": "きっぷはどうやってかいますか",
+                "jp": "きっぷはどうやって買いますか",
                 "meaning": {
                   "id": "Tiketnya dibeli dengan cara bagaimana?",
                   "en": "How do you buy a ticket?"
@@ -2361,7 +2344,7 @@
               {
                 "pattern": null,
                 "words": ["money", "put-in-masu", "button-n", "push-masu"],
-                "jp": "おかねをいれます。そしてボタンをおします",
+                "jp": "お金を入れます。そしてボタンをおします",
                 "meaning": {
                   "id": "Masukkan uang. Lalu tekan tombolnya.",
                   "en": "Put in money. Then press the button."
@@ -2372,7 +2355,7 @@
               {
                 "pattern": "douyatte",
                 "words": ["station", "how-to-do", "go-masu"],
-                "jp": "えきまでどうやっていきますか",
+                "jp": "駅までどうやって行きますか",
                 "meaning": {
                   "id": "Ke stasiun pergi dengan cara bagaimana?",
                   "en": "How do you get to the station?"
@@ -2381,7 +2364,7 @@
               {
                 "pattern": null,
                 "words": ["money", "put-in-masu", "button-n", "push-masu"],
-                "jp": "おかねをいれます。そしてボタンをおします",
+                "jp": "お金を入れます。そしてボタンをおします",
                 "meaning": {
                   "id": "Masukkan uang. Lalu tekan tombolnya.",
                   "en": "Put in money. Then press the button."
@@ -2392,7 +2375,7 @@
               {
                 "pattern": "douyatte",
                 "words": ["ticket", "how-to-do", "buy-masu"],
-                "jp": "きっぷはどうやってかいますか",
+                "jp": "きっぷはどうやって買いますか",
                 "meaning": {
                   "id": "Tiketnya dibeli dengan cara bagaimana?",
                   "en": "How do you buy a ticket?"
@@ -2401,7 +2384,7 @@
               {
                 "pattern": null,
                 "words": ["ticket", "buy-v", "before-n", "this-n", "button-n", "push-masu"],
-                "jp": "きっぷをかうまえにこのボタンをおします",
+                "jp": "きっぷを買う前にこのボタンをおします",
                 "meaning": {
                   "id": "Sebelum membeli tiket, tekan tombol ini.",
                   "en": "Before buying a ticket, press this button."
@@ -2419,7 +2402,7 @@
             "en": "Say when leaving home, you close the window."
           },
           "accept": ["^(?:いえ|家)を(?:でる|出る)(?:とき|時)(?:まど|窓)を(?:しめます|閉めます)$"],
-          "example": "いえをでるときまどをしめます",
+          "example": "家を出る時窓を閉めます",
           "words": ["house", "come-out-v", "toki", "window", "close-tr-masu"]
         },
         {
@@ -2433,7 +2416,7 @@
           "accept": [
             "^(?:おかね|お金|かね)を(?:いれる|入れる)と(?:おつり|お釣り)が(?:でます|出ます)$"
           ],
-          "example": "おかねをいれるとおつりがでます",
+          "example": "お金を入れるとおつりが出ます",
           "words": ["money", "put-in-v", "change-money", "come-out-masu"]
         },
         {
@@ -2445,7 +2428,7 @@
             "en": "Say: put in money."
           },
           "accept": ["^(?:おかね|お金|かね)を(?:いれます|入れます)$"],
-          "example": "おかねをいれます",
+          "example": "お金を入れます",
           "words": ["money", "put-in-masu"]
         },
         {
@@ -2457,8 +2440,8 @@
             "id": "Hari ini saya ada janji bertemu teman.",
             "en": "Today I have a promise to meet a friend."
           },
-          "tokens": ["きょう", "は", "ともだち", "と", "あう", "やくそく", "があります"],
-          "distractors": ["こまる"],
+          "tokens": ["今日", "は", "友だち", "と", "会う", "やくそく", "があります"],
+          "distractors": ["どうやって"],
           "key": "four-367-l06"
         },
         {
@@ -2477,7 +2460,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["come-out-v"],
-          "jp": "でる",
+          "jp": "出る",
           "choices": [
             {
               "id": "keluar, muncul",
@@ -2526,15 +2509,15 @@
             "id": "Hiroshima adalah tempat yang suatu hari ingin saya tinggali.",
             "en": "Hiroshima is a place to live in someday."
           },
-          "tokens": ["ひろしま", "は", "いつか", "すむ", "ところ", "です"],
-          "distractors": ["おうだんほどう"],
+          "tokens": ["ひろしま", "は", "いつか", "住む", "所", "です"],
+          "distractors": ["こしょう"],
           "key": "four-370-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["park-lot-v"],
-          "jp": "とまる",
+          "jp": "止まる",
           "choices": [
             {
               "id": "berhenti",
@@ -2583,8 +2566,8 @@
             "id": "Beli boneka imut.",
             "en": "Bought a cute stuffed toy."
           },
-          "tokens": ["かわいい", "ぬいぐるみ", "を", "かった"],
-          "distractors": ["こしょう"],
+          "tokens": ["かわいい", "ぬいぐるみ", "を", "買った"],
+          "distractors": ["ひまな"],
           "key": "four-396-l06"
         },
         {
@@ -2595,7 +2578,7 @@
             "id": "senggang (sebelum とき)",
             "en": "free (before とき)"
           },
-          "choices": ["ひまな", "あとで", "おんせん"],
+          "choices": ["ひまな", "後で", "おんせん"],
           "answer": 0,
           "key": "four-397-l04"
         },
@@ -2604,9 +2587,9 @@
           "type": "L02",
           "words": ["cas-no", "come-nai"],
           "trains": "futsuu-v",
-          "choiceTrains": ["futsuu-v", "futsuu-adj"],
-          "jp": "ううん、こない",
-          "choices": ["ううん、こない", "てをあらう", "ううん、ひまじゃない"],
+          "choiceTrains": ["futsuu-adj", "futsuu-v"],
+          "jp": "ううん、来ない",
+          "choices": ["ううん、来ない", "ううん、ひまじゃない", "後で来たよ"],
           "answer": 0,
           "key": "four-419-l02j"
         },
@@ -2614,7 +2597,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["move-v"],
-          "jp": "うごく",
+          "jp": "動く",
           "choices": [
             {
               "id": "bergerak, beroperasi",
@@ -2641,8 +2624,8 @@
             "id": "Minum teh.",
             "en": "Drank tea."
           },
-          "tokens": ["おちゃ", "を", "のんだ"],
-          "distractors": ["ひまな"],
+          "tokens": ["お茶", "を", "飲んだ"],
+          "distractors": ["こしょう"],
           "key": "four-398-l06"
         },
         {
@@ -2653,7 +2636,7 @@
             "id": "kesepian, sedih",
             "en": "lonely"
           },
-          "choices": ["さびしい", "すごい", "つよい"],
+          "choices": ["さびしい", "すごい", "強い"],
           "answer": 0,
           "key": "four-399-l04"
         },
@@ -2683,7 +2666,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["come-out-masu"],
-          "jp": "でます",
+          "jp": "出ます",
           "choices": [
             {
               "id": "keluar (sopan)",
@@ -2710,8 +2693,8 @@
             "id": "Mencuci tangan.",
             "en": "Wash hands."
           },
-          "tokens": ["て", "を", "あらう"],
-          "distractors": ["おうだんほどう"],
+          "tokens": ["手", "を", "洗う"],
+          "distractors": ["どうやって"],
           "key": "four-400-l06"
         },
         {
@@ -2722,7 +2705,7 @@
             "id": "jembatan",
             "en": "bridge"
           },
-          "choices": ["はし", "おつり", "ようじ"],
+          "choices": ["橋", "おつり", "ようじ"],
           "answer": 0,
           "key": "four-403-l04"
         },
@@ -2731,7 +2714,7 @@
           "type": "L02",
           "words": ["trouble-v"],
           "jp": "こまる",
-          "choices": ["こまる", "とまる", "かぶる"],
+          "choices": ["こまる", "止まる", "かぶる"],
           "answer": 0,
           "key": "four-423-l02j"
         },
@@ -2739,7 +2722,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["stop-masu-intr"],
-          "jp": "とまります",
+          "jp": "止まります",
           "choices": [
             {
               "id": "berhenti (sopan)",
@@ -2813,7 +2796,7 @@
           "accept": [
             "^(?:いえ|家)へ(?:かえる|帰る)(?:とき|時)(?:すーぱー)へ(?:いきます|行きます)$"
           ],
-          "example": "いえへかえるときスーパーへいきます",
+          "example": "家へ帰る時スーパーへ行きます",
           "words": ["house", "return-v", "toki", "supermarket", "go-masu"]
         },
         {
@@ -2825,7 +2808,7 @@
             "en": "Say if you go straight, there is a bridge."
           },
           "accept": ["^(?:まっすぐ)(?:いく|行く)と(?:はし|橋)が(?:あります|在ります|有ります)$"],
-          "example": "まっすぐいくとはしがあります",
+          "example": "まっすぐ行くと橋があります",
           "words": ["straight", "go-v", "bridge-n", "aru-masu"]
         },
         {
@@ -2837,7 +2820,7 @@
             "en": "Say you turn this machine to the right."
           },
           "accept": ["^(?:この)(?:きかい|機械)は(?:みぎ|右)へ(?:まわします|回します)$"],
-          "example": "このきかいはみぎへまわします",
+          "example": "このきかいは右へまわします",
           "words": ["this-n", "machine-n", "right", "turn-dial-masu"]
         },
         {
@@ -2847,7 +2830,7 @@
             {
               "pattern": "douyatte",
               "words": ["station", "how-to-do", "go-masu"],
-              "jp": "えきまでどうやっていきますか",
+              "jp": "駅までどうやって行きますか",
               "meaning": {
                 "id": "Ke stasiun pergi dengan cara bagaimana?",
                 "en": "How do you get to the station?"
@@ -2856,7 +2839,7 @@
             {
               "pattern": null,
               "words": ["bridge-n", "cross-te", "left", "turn-te"],
-              "jp": "はしをわたって、ひだりへまがってください",
+              "jp": "橋を渡って、左へまがってください",
               "meaning": {
                 "id": "Seberangi jembatan, lalu belok kiri.",
                 "en": "Cross the bridge, then turn left."
@@ -2868,7 +2851,7 @@
               {
                 "pattern": "douyatte",
                 "words": ["station", "how-to-do", "go-masu"],
-                "jp": "えきまでどうやっていきますか",
+                "jp": "駅までどうやって行きますか",
                 "meaning": {
                   "id": "Ke stasiun pergi dengan cara bagaimana?",
                   "en": "How do you get to the station?"
@@ -2877,7 +2860,7 @@
               {
                 "pattern": null,
                 "words": ["bridge-n", "cross-te", "left", "turn-te"],
-                "jp": "はしをわたって、ひだりへまがってください",
+                "jp": "橋を渡って、左へまがってください",
                 "meaning": {
                   "id": "Seberangi jembatan, lalu belok kiri.",
                   "en": "Cross the bridge, then turn left."
@@ -2888,7 +2871,7 @@
               {
                 "pattern": "douyatte",
                 "words": ["ticket", "how-to-do", "buy-masu"],
-                "jp": "きっぷはどうやってかいますか",
+                "jp": "きっぷはどうやって買いますか",
                 "meaning": {
                   "id": "Tiketnya dibeli dengan cara bagaimana?",
                   "en": "How do you buy a ticket?"
@@ -2897,7 +2880,7 @@
               {
                 "pattern": null,
                 "words": ["bridge-n", "cross-te", "left", "turn-te"],
-                "jp": "はしをわたって、ひだりへまがってください",
+                "jp": "橋を渡って、左へまがってください",
                 "meaning": {
                   "id": "Seberangi jembatan, lalu belok kiri.",
                   "en": "Cross the bridge, then turn left."
@@ -2908,7 +2891,7 @@
               {
                 "pattern": "douyatte",
                 "words": ["station", "how-to-do", "go-masu"],
-                "jp": "えきまでどうやっていきますか",
+                "jp": "駅までどうやって行きますか",
                 "meaning": {
                   "id": "Ke stasiun pergi dengan cara bagaimana?",
                   "en": "How do you get to the station?"
@@ -2917,7 +2900,7 @@
               {
                 "pattern": "to-cond",
                 "words": ["traffic-light", "right", "turn-right-v", "bank", "aru-masu"],
-                "jp": "しんごうをみぎへまがると、ぎんこうがあります",
+                "jp": "しんごうを右へまがると、ぎんこうがあります",
                 "meaning": {
                   "id": "Kalau belok kanan di lampu lalu lintas, ada bank.",
                   "en": "Turn right at the traffic light and you will find the bank."
@@ -2943,7 +2926,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["move-masu"],
-          "jp": "うごきます",
+          "jp": "動きます",
           "choices": [
             {
               "id": "bergerak (sopan)",
@@ -2969,7 +2952,7 @@
             "id": "penyeberangan jalan",
             "en": "crosswalk"
           },
-          "choices": ["おうだんほどう", "おつり", "はし"],
+          "choices": ["おうだんほどう", "おつり", "橋"],
           "answer": 0,
           "key": "palm-451-l04"
         },
@@ -2982,8 +2965,8 @@
             "id": "Kemarin hujan.",
             "en": "It was rainy yesterday."
           },
-          "tokens": ["きのう", "は", "あめ", "だった"],
-          "distractors": ["こしょう"],
+          "tokens": ["きのう", "は", "雨", "だった"],
+          "distractors": ["どうやって"],
           "key": "palm-441-l06"
         },
         {
@@ -2993,7 +2976,7 @@
           "trains": "futsuu-adj",
           "choiceTrains": ["futsuu-adj", "futsuu-v"],
           "jp": "ううん、ひまじゃない",
-          "choices": ["ううん、ひまじゃない", "このやたい、おいしいね", "ううん、こない"],
+          "choices": ["ううん、ひまじゃない", "このやたい、おいしいね", "ううん、来ない"],
           "answer": 0,
           "key": "palm-449-l02j"
         },
@@ -3027,7 +3010,7 @@
             "id": "keluar, muncul",
             "en": "to come out, to leave"
           },
-          "choices": ["でる", "とまる", "なる"],
+          "choices": ["出る", "止まる", "なる"],
           "answer": 0,
           "key": "palm-457-l04"
         },
@@ -3082,7 +3065,7 @@
             "en": "Say when you are lonely, you call your family."
           },
           "accept": ["^(?:さびしい|寂しい)(?:とき|時)(?:かぞく)に(?:でんわ|電話)をします$"],
-          "example": "さびしいときかぞくにでんわをします",
+          "example": "さびしい時かぞくに電話をします",
           "words": ["lonely-a", "toki", "family", "phone-n"]
         },
         {
@@ -3094,7 +3077,7 @@
             "en": "Say when you press this button, the ticket comes out."
           },
           "accept": ["^(?:この)(?:ぼたん)を(?:おす|押す)と(?:きっぷ|切符)が(?:でます|出ます)$"],
-          "example": "このボタンをおすときっぷがでます",
+          "example": "このボタンをおすときっぷが出ます",
           "words": ["this-n", "button-n", "push-v", "ticket", "come-out-masu"]
         },
         {
@@ -3106,7 +3089,7 @@
             "en": "Ask how to buy a ticket."
           },
           "accept": ["^(?:きっぷ|切符)は(?:どうやって)(?:かいます|買います)か$"],
-          "example": "きっぷはどうやってかいますか",
+          "example": "きっぷはどうやって買いますか",
           "words": ["ticket", "how-to-do", "buy-masu"]
         },
         {
@@ -3116,7 +3099,7 @@
             {
               "pattern": "douyatte",
               "words": ["ticket", "how-to-do", "buy-masu"],
-              "jp": "きっぷはどうやってかいますか",
+              "jp": "きっぷはどうやって買いますか",
               "meaning": {
                 "id": "Tiketnya dibeli dengan cara bagaimana?",
                 "en": "How do you buy a ticket?"
@@ -3125,7 +3108,7 @@
             {
               "pattern": null,
               "words": ["money", "put-in-masu", "button-n", "push-masu"],
-              "jp": "おかねをいれます。そしてボタンをおします",
+              "jp": "お金を入れます。そしてボタンをおします",
               "meaning": {
                 "id": "Masukkan uang. Lalu tekan tombolnya.",
                 "en": "Put in money. Then press the button."
@@ -3137,7 +3120,7 @@
               {
                 "pattern": "douyatte",
                 "words": ["ticket", "how-to-do", "buy-masu"],
-                "jp": "きっぷはどうやってかいますか",
+                "jp": "きっぷはどうやって買いますか",
                 "meaning": {
                   "id": "Tiketnya dibeli dengan cara bagaimana?",
                   "en": "How do you buy a ticket?"
@@ -3146,7 +3129,7 @@
               {
                 "pattern": null,
                 "words": ["money", "put-in-masu", "button-n", "push-masu"],
-                "jp": "おかねをいれます。そしてボタンをおします",
+                "jp": "お金を入れます。そしてボタンをおします",
                 "meaning": {
                   "id": "Masukkan uang. Lalu tekan tombolnya.",
                   "en": "Put in money. Then press the button."
@@ -3157,7 +3140,7 @@
               {
                 "pattern": "douyatte",
                 "words": ["station", "how-to-do", "go-masu"],
-                "jp": "えきまでどうやっていきますか",
+                "jp": "駅までどうやって行きますか",
                 "meaning": {
                   "id": "Ke stasiun pergi dengan cara bagaimana?",
                   "en": "How do you get to the station?"
@@ -3166,7 +3149,7 @@
               {
                 "pattern": null,
                 "words": ["money", "put-in-masu", "button-n", "push-masu"],
-                "jp": "おかねをいれます。そしてボタンをおします",
+                "jp": "お金を入れます。そしてボタンをおします",
                 "meaning": {
                   "id": "Masukkan uang. Lalu tekan tombolnya.",
                   "en": "Put in money. Then press the button."
@@ -3177,7 +3160,7 @@
               {
                 "pattern": "douyatte",
                 "words": ["ticket", "how-to-do", "buy-masu"],
-                "jp": "きっぷはどうやってかいますか",
+                "jp": "きっぷはどうやって買いますか",
                 "meaning": {
                   "id": "Tiketnya dibeli dengan cara bagaimana?",
                   "en": "How do you buy a ticket?"
@@ -3186,7 +3169,7 @@
               {
                 "pattern": null,
                 "words": ["ticket", "buy-v", "before-n", "this-n", "button-n", "push-masu"],
-                "jp": "きっぷをかうまえにこのボタンをおします",
+                "jp": "きっぷを買う前にこのボタンをおします",
                 "meaning": {
                   "id": "Sebelum membeli tiket, tekan tombol ini.",
                   "en": "Before buying a ticket, press this button."
@@ -3229,8 +3212,8 @@
             "id": "Tangan kucing itu imut.",
             "en": "The cat’s paw is cute."
           },
-          "tokens": ["ねこ", "の", "て", "は", "かわいい"],
-          "distractors": ["おうだんほどう"],
+          "tokens": ["ねこ", "の", "手", "は", "かわいい"],
+          "distractors": ["さびしい"],
           "key": "review-472-l06"
         },
         {
@@ -3241,7 +3224,7 @@
             "id": "uang kembalian",
             "en": "change (money)"
           },
-          "choices": ["おつり", "おと", "おうだんほどう"],
+          "choices": ["おつり", "音", "おうだんほどう"],
           "answer": 0,
           "key": "review-473-l04"
         },
@@ -3249,7 +3232,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["story-n"],
-          "jp": "はなし",
+          "jp": "話",
           "choices": [
             {
               "id": "cerita, pembicaraan",
@@ -3271,7 +3254,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["bridge-n"],
-          "jp": "はし",
+          "jp": "橋",
           "choices": [
             {
               "id": "jembatan",
@@ -3298,8 +3281,8 @@
             "id": "Besok mau pergi ke warung tenda?",
             "en": "Going to the food stall tomorrow?"
           },
-          "tokens": ["あした、", "やたい", "へ", "いく？"],
-          "distractors": ["どうやって"],
+          "tokens": ["明日、", "やたい", "へ", "行く？"],
+          "distractors": ["おうだんほどう"],
           "key": "review-476-l06"
         },
         {
@@ -3310,7 +3293,7 @@
             "id": "berhenti",
             "en": "to stop (intransitive)"
           },
-          "choices": ["とまる", "いれる", "なる"],
+          "choices": ["止まる", "入れる", "なる"],
           "answer": 0,
           "key": "review-477-l04"
         },
@@ -3318,7 +3301,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["place-n"],
-          "jp": "ところ",
+          "jp": "所",
           "choices": [
             {
               "id": "tempat",

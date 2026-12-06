@@ -226,7 +226,7 @@
             {
               "pattern": "baai-wa",
               "words": ["jishin", "baai", "desk", "under", "enter-te"],
-              "jp": "じしんのばあいはつくえのしたにはいってください",
+              "jp": "じしんの場合はつくえの下に入ってください",
               "meaning": {
                 "id": "Kalau terjadi gempa, masuklah ke bawah meja.",
                 "en": "In case of an earthquake, get under a desk."
@@ -235,7 +235,7 @@
             {
               "pattern": "baai-wa",
               "words": ["kaji", "baai", "elevator", "tsukawanaide"],
-              "jp": "かじのばあいはエレベーターをつかわないでください",
+              "jp": "火事の場合はエレベーターを使わないでください",
               "meaning": {
                 "id": "Kalau terjadi kebakaran, jangan memakai lift.",
                 "en": "In case of fire, do not use the elevator."
@@ -256,7 +256,7 @@
           "accept": [
             "^(?:じしん|地震)の(?:ばあい|場合)は(?:つくえ|机)の(?:した|下)に(?:はいって|入って)ください$"
           ],
-          "example": "じしんのばあいはつくえのしたにはいってください",
+          "example": "じしんの場合はつくえの下に入ってください",
           "words": ["jishin", "baai", "desk", "under", "enter-te"]
         },
         {
@@ -270,7 +270,7 @@
           "accept": [
             "^(?:かじ|火事)の(?:ばあい|場合)は(?:えれべーたー)を(?:つかわないで|使わないで)ください$"
           ],
-          "example": "かじのばあいはエレベーターをつかわないでください",
+          "example": "火事の場合はエレベーターを使わないでください",
           "words": ["kaji", "baai", "elevator", "tsukawanaide"]
         },
         {
@@ -284,7 +284,7 @@
           "accept": [
             "^(?:じしん|地震)の(?:ばあい|場合)は(?:こうえん|公園)に(?:にげて|逃げて)ください$"
           ],
-          "example": "じしんのばあいはこうえんににげてください",
+          "example": "じしんの場合は公園に逃げてください",
           "words": ["jishin", "baai", "park", "nigete"]
         },
         {
@@ -326,16 +326,12 @@
           "type": "L04",
           "words": ["hashitte", "tired-mashita"],
           "trains": "te-de-riyuu",
-          "choiceTrains": ["dake-de", "te-de-riyuu"],
+          "choiceTrains": ["te-de-riyuu", "dake-de"],
           "meaning": {
             "id": "Saya lelah karena berlari.",
             "en": "I got tired from running."
           },
-          "choices": [
-            "はしってつかれました",
-            "のぼるだけでつかれました",
-            "ねぼうしてちこくしました"
-          ],
+          "choices": ["走ってつかれました", "ねぼうしてちこくしました", "登るだけでつかれました"],
           "answer": 0,
           "key": "one-02-l04"
         },
@@ -353,8 +349,8 @@
             "id": "Berkat petugas stasiun, saya sempat.",
             "en": "Thanks to the station staff, I made it."
           },
-          "tokens": ["えきいん", "の", "おかげで", "まにあいました"],
-          "distractors": ["かじ"],
+          "tokens": ["えきいん", "の", "おかげで", "間に合いました"],
+          "distractors": ["場合"],
           "key": "one-05-l06"
         },
         {
@@ -390,11 +386,11 @@
             "id": "Gara-gara kecelakaan, keretanya terlambat.",
             "en": "Because of an accident, the train was late."
           },
-          "before": "じこ",
-          "after": "せいででんしゃがおくれました",
+          "before": "事故",
+          "after": "せいで電車が遅れました",
           "choices": ["の", "は", "も"],
           "answer": 0,
-          "key": "one-14-l09"
+          "key": "one-12-l09"
         },
         {
           "kind": "drill",
@@ -421,26 +417,24 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["climb-v", "dake-de", "tired-mashita"],
-          "trains": "dake-de",
-          "choiceTrains": ["te-de-riyuu", "dake-de"],
-          "jp": "のぼるだけでつかれました",
+          "words": ["kaji"],
+          "jp": "火事",
           "choices": [
             {
-              "id": "Baru mendaki saja sudah lelah.",
-              "en": "Just climbing made me tired."
+              "id": "kebakaran",
+              "en": "fire (in a building)"
             },
             {
-              "id": "Saya lelah karena berlari.",
-              "en": "I got tired from running."
+              "id": "kalau terjadi, dalam hal",
+              "en": "in case of"
             },
             {
-              "id": "Hanya melihat pemandangan saja sudah menyenangkan.",
-              "en": "Just looking at the view is fun."
+              "id": "peserta",
+              "en": "participant"
             }
           ],
           "answer": 0,
-          "key": "one-12-l02"
+          "key": "one-14-l02"
         },
         {
           "kind": "drill",
@@ -452,7 +446,7 @@
             "en": "Thanks to the station staff, I made it."
           },
           "before": "えきいん",
-          "after": "おかげでまにあいました",
+          "after": "おかげで間に合いました",
           "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-06-l09"
@@ -466,9 +460,9 @@
             "id": "Gara-gara kecelakaan, keretanya terlambat.",
             "en": "Because of an accident, the train was late."
           },
-          "tokens": ["じこ", "の", "せいで", "でんしゃ", "が", "おくれました"],
-          "distractors": ["ばあい"],
-          "key": "one-13-l06"
+          "tokens": ["事故", "の", "せいで", "電車", "が", "遅れました"],
+          "distractors": ["じしん"],
+          "key": "one-11-l06"
         },
         {
           "kind": "drill",
@@ -494,21 +488,25 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["climb-v", "dake-de", "tired-mashita"],
-          "trains": "dake-de",
-          "choiceTrains": ["te-de-riyuu", "dake-de"],
-          "meaning": {
-            "id": "Baru mendaki saja sudah lelah.",
-            "en": "Just climbing made me tired."
-          },
+          "type": "L03",
+          "words": ["kaji"],
+          "jp": "火事",
           "choices": [
-            "のぼるだけでつかれました",
-            "はしってつかれました",
-            "けしきをみるだけでたのしいです"
+            {
+              "id": "kebakaran",
+              "en": "fire (in a building)"
+            },
+            {
+              "id": "kalau terjadi, dalam hal",
+              "en": "in case of"
+            },
+            {
+              "id": "peserta",
+              "en": "participant"
+            }
           ],
           "answer": 0,
-          "key": "one-17-l04"
+          "key": "one-13-l03"
         },
         {
           "kind": "drill",
@@ -519,17 +517,8 @@
             "id": "Kalau terjadi kebakaran, jangan memakai lift.",
             "en": "In case of fire, do not use the elevator."
           },
-          "tokens": [
-            "かじ",
-            "の",
-            "ばあい",
-            "は",
-            "エレベーター",
-            "を",
-            "つかわないで",
-            "ください"
-          ],
-          "distractors": ["きり"],
+          "tokens": ["火事", "の", "場合", "は", "エレベーター", "を", "使わないで", "ください"],
+          "distractors": ["ちょうじょう"],
           "key": "one-47-l06"
         },
         {
@@ -541,8 +530,8 @@
             "id": "Kalau hujan, latihannya batal.",
             "en": "If it rains, the drill is cancelled."
           },
-          "tokens": ["あめ", "の", "ばあい", "は", "くんれん", "は", "ちゅうし", "です"],
-          "distractors": ["てんぼうだい"],
+          "tokens": ["雨", "の", "場合", "は", "くんれん", "は", "中止", "です"],
+          "distractors": ["使わないで"],
           "key": "one-49-l06"
         },
         {
@@ -557,8 +546,8 @@
           },
           "choices": [
             "ねぼうしてちこくしました",
-            "はしってつかれました",
-            "ともだちのおかげでちこくしませんでした"
+            "走ってつかれました",
+            "友だちのおかげでちこくしませんでした"
           ],
           "answer": 0,
           "key": "one-53-l04"
@@ -572,11 +561,11 @@
             "id": "Berkat teman, saya tidak terlambat.",
             "en": "Thanks to my friend, I was not late."
           },
-          "before": "ともだち",
+          "before": "友だち",
           "after": "おかげでちこくしませんでした",
           "choices": ["の", "は", "も"],
           "answer": 0,
-          "key": "one-64-l09"
+          "key": "one-65-l09"
         },
         {
           "kind": "drill",
@@ -586,7 +575,7 @@
             "id": "gempa bumi",
             "en": "earthquake"
           },
-          "choices": ["じしん", "くんれん", "かじ"],
+          "choices": ["じしん", "くんれん", "火事"],
           "answer": 0,
           "key": "one-56-l04"
         },
@@ -599,8 +588,8 @@
             "id": "Gara-gara hujan, jalannya padat.",
             "en": "Because of the rain, the roads were crowded."
           },
-          "tokens": ["あめ", "の", "せいで", "みち", "が", "こんでいました"],
-          "distractors": ["くんれん"],
+          "tokens": ["雨", "の", "せいで", "道", "が", "こんでいました"],
+          "distractors": ["場合"],
           "key": "one-51-l06"
         },
         {
@@ -613,37 +602,43 @@
             "en": "People other than residents can also join the festival."
           },
           "before": "じゅうみんいがい",
-          "after": "まつりにさんかできます",
+          "after": "祭りにさんかできます",
           "choices": ["も", "の", "が"],
           "answer": 0,
-          "key": "one-67-l09"
+          "key": "one-68-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kaji"],
+          "words": ["climb-v", "dake-de", "tired-mashita"],
+          "trains": "dake-de",
+          "choiceTrains": ["dake-de", "te-de-riyuu"],
           "meaning": {
-            "id": "kebakaran",
-            "en": "fire (in a building)"
+            "id": "Baru mendaki saja sudah lelah.",
+            "en": "Just climbing made me tired."
           },
-          "choices": ["かじ", "くんれん", "そうだん"],
+          "choices": [
+            "登るだけでつかれました",
+            "夜景を見るだけで元気になります",
+            "走ってつかれました"
+          ],
           "answer": 0,
-          "key": "one-59-l04"
+          "key": "one-57-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["snow", "bus", "okuremashita"],
           "trains": "te-de-riyuu",
-          "jp": "ゆきでバスがおくれました",
+          "jp": "雪でバスが遅れました",
           "meaning": {
             "id": "Busnya terlambat karena salju.",
             "en": "The bus was late because of the snow."
           },
           "decoys": [
             {
-              "id": "puncak",
-              "en": "summit"
+              "id": "jangan memakai",
+              "en": "without using"
             }
           ],
           "key": "one-52-l06j"
@@ -660,17 +655,17 @@
           "tokens": [
             "じしん",
             "の",
-            "ばあい",
+            "場合",
             "は",
             "つくえ",
             "の",
-            "した",
+            "下",
             "に",
-            "はいって",
+            "入って",
             "ください"
           ],
-          "distractors": ["たかいところ"],
-          "key": "one-81-l06"
+          "distractors": ["火事"],
+          "key": "one-82-l06"
         },
         {
           "kind": "drill",
@@ -681,11 +676,11 @@
             "id": "Kobe disebut kota pelabuhan.",
             "en": "Kobe is said to be a port town."
           },
-          "before": "こうべ",
-          "after": "みなとのまちだといわれています",
+          "before": "神戸",
+          "after": "港の町だと言われています",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-92-l09"
+          "key": "one-94-l09"
         },
         {
           "kind": "drill",
@@ -695,39 +690,39 @@
             "id": "Saya sempat sebelum kereta berangkat.",
             "en": "I made it before the train left."
           },
-          "tokens": ["はっしゃ", "の", "まえに", "まにあいました"],
-          "distractors": ["じしん"],
-          "key": "one-83-l06"
+          "tokens": ["発車", "の", "前に", "間に合いました"],
+          "distractors": ["くんれん"],
+          "key": "one-84-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["jiko"],
+          "meaning": {
+            "id": "kecelakaan",
+            "en": "accident"
+          },
+          "choices": ["事故", "高い所", "火事"],
+          "answer": 0,
+          "key": "one-96-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["kaji", "baai", "elevator", "tsukawanaide"],
           "trains": "baai-wa",
-          "jp": "かじのばあいはエレベーターをつかわないでください",
+          "jp": "火事の場合はエレベーターを使わないでください",
           "meaning": {
             "id": "Kalau terjadi kebakaran, jangan memakai lift.",
             "en": "In case of fire, do not use the elevator."
           },
           "decoys": [
             {
-              "id": "puncak",
-              "en": "summit"
+              "id": "tempat yang tinggi",
+              "en": "high ground"
             }
           ],
-          "key": "one-84-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kunren"],
-          "meaning": {
-            "id": "latihan (darurat)",
-            "en": "drill"
-          },
-          "choices": ["くんれん", "たかいところ", "ばあい"],
-          "answer": 0,
-          "key": "one-100-l04"
+          "key": "one-85-l06j"
         },
         {
           "kind": "drill",
@@ -735,15 +730,15 @@
           "words": ["climb-v", "dake-de", "tired-mashita"],
           "trains": "dake-de",
           "choiceTrains": ["dake-de", "te-de-riyuu"],
-          "jp": "のぼるだけでつかれました",
+          "jp": "登るだけでつかれました",
           "choices": [
             {
               "id": "Baru mendaki saja sudah lelah.",
               "en": "Just climbing made me tired."
             },
             {
-              "id": "Hanya melihat pemandangan saja sudah menyenangkan.",
-              "en": "Just looking at the view is fun."
+              "id": "Hanya melihat pemandangan malam saja jadi semangat.",
+              "en": "Just seeing the night view cheers me up."
             },
             {
               "id": "Saya lelah karena berlari.",
@@ -751,29 +746,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-89-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["jiko"],
-          "jp": "じこ",
-          "choices": [
-            {
-              "id": "kecelakaan",
-              "en": "accident"
-            },
-            {
-              "id": "tempat yang tinggi",
-              "en": "high ground"
-            },
-            {
-              "id": "kebakaran",
-              "en": "fire (in a building)"
-            }
-          ],
-          "answer": 0,
-          "key": "one-95-l02"
+          "key": "one-90-l03"
         },
         {
           "kind": "drill",
@@ -785,10 +758,22 @@
             "en": "It says the application deadline is Friday."
           },
           "before": "もうしこみ",
-          "after": "しめきりはきんようびだということです",
+          "after": "しめきりは金曜日だと言うことです",
           "choices": ["の", "は", "も"],
           "answer": 0,
-          "key": "one-98-l09"
+          "key": "one-100-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["maniaimashita"],
+          "meaning": {
+            "id": "sempat (lampau)",
+            "en": "made it in time"
+          },
+          "choices": ["間に合いました", "ちこくしました", "こんでいました"],
+          "answer": 0,
+          "key": "one-102-l04"
         }
       ],
       "sessions": [
@@ -804,13 +789,13 @@
             "one-03-l05",
             "one-05-l06",
             "one-04-l02",
-            "one-14-l09",
+            "one-12-l09",
             "one-07-l03",
-            "one-12-l02",
+            "one-14-l02",
             "one-06-l09",
-            "one-13-l06",
+            "one-11-l06",
             "one-08-l02",
-            "one-17-l04"
+            "one-13-l03"
           ]
         },
         {
@@ -829,7 +814,7 @@
                 {
                   "pattern": "baai-wa",
                   "words": ["jishin", "baai", "desk", "under", "enter-te"],
-                  "jp": "じしんのばあいはつくえのしたにはいってください",
+                  "jp": "じしんの場合はつくえの下に入ってください",
                   "meaning": {
                     "id": "Kalau terjadi gempa, masuklah ke bawah meja.",
                     "en": "In case of an earthquake, get under a desk."
@@ -838,7 +823,7 @@
                 {
                   "pattern": "baai-wa",
                   "words": ["kaji", "baai", "elevator", "tsukawanaide"],
-                  "jp": "かじのばあいはエレベーターをつかわないでください",
+                  "jp": "火事の場合はエレベーターを使わないでください",
                   "meaning": {
                     "id": "Kalau terjadi kebakaran, jangan memakai lift.",
                     "en": "In case of fire, do not use the elevator."
@@ -854,11 +839,11 @@
             "one-49-l06",
             "one-53-l04",
             "s1-write-kaji",
-            "one-64-l09",
+            "one-65-l09",
             "one-56-l04",
             "one-51-l06",
-            "one-67-l09",
-            "one-59-l04",
+            "one-68-l09",
+            "one-57-l04",
             "one-52-l06j"
           ]
         },
@@ -869,16 +854,16 @@
             }
           ],
           "exercises": [
-            "one-81-l06",
-            "one-92-l09",
-            "one-83-l06",
+            "one-82-l06",
+            "one-94-l09",
+            "one-84-l06",
+            "one-96-l04",
             "s1-write-kouen",
             "s1-match-escape",
-            "one-84-l06j",
-            "one-100-l04",
-            "one-89-l03",
-            "one-95-l02",
-            "one-98-l09"
+            "one-85-l06j",
+            "one-90-l03",
+            "one-100-l09",
+            "one-102-l04"
           ]
         }
       ]
@@ -910,7 +895,7 @@
             {
               "pattern": "hitsuyou-ga-aru",
               "words": ["water", "junbi-suru", "hitsuyougaarimasu"],
-              "jp": "みずをじゅんびするひつようがあります",
+              "jp": "水をじゅんびする必要があります",
               "meaning": {
                 "id": "Perlu menyiapkan air.",
                 "en": "You need to prepare water."
@@ -919,7 +904,7 @@
             {
               "pattern": "hitsuyou-ga-aru",
               "words": ["hinanbasho", "kakunin-suru", "hitsuyougaarimasu"],
-              "jp": "ひなんばしょをかくにんするひつようがあります",
+              "jp": "ひなんばしょをかくにんする必要があります",
               "meaning": {
                 "id": "Perlu mengecek tempat evakuasi.",
                 "en": "You need to check the evacuation site."
@@ -940,7 +925,7 @@
           "accept": [
             "^(?:おみず|お水|みず|水)を(?:じゅんびする|準備する)(?:ひつようがあります|必要があります)$"
           ],
-          "example": "みずをじゅんびするひつようがあります",
+          "example": "水をじゅんびする必要があります",
           "words": ["water", "junbi-suru", "hitsuyougaarimasu"]
         },
         {
@@ -954,7 +939,7 @@
           "accept": [
             "^(?:ひなんばしょ|避難場所)を(?:かくにんする|確認する)(?:ひつようがあります|必要があります)$"
           ],
-          "example": "ひなんばしょをかくにんするひつようがあります",
+          "example": "ひなんばしょをかくにんする必要があります",
           "words": ["hinanbasho", "kakunin-suru", "hitsuyougaarimasu"]
         },
         {
@@ -968,7 +953,7 @@
           "accept": [
             "^(?:こども|子ども|子供)は(?:さんかする|参加する)(?:ひつようはありません|必要はありません)$"
           ],
-          "example": "こどもはさんかするひつようはありません",
+          "example": "子どもはさんかする必要はありません",
           "words": ["child", "sanka-suru", "hitsuyouwaarimasen"]
         },
         {
@@ -982,9 +967,33 @@
           "words": ["junbi-suru", "kaichuudentou", "kiken", "tomare"]
         },
         {
-          "key": "two-121-l05",
+          "key": "two-122-l05",
           "kind": "match",
           "words": ["hitsuyougaarimasu", "hinanbasho", "junbi-suru"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["climb-v", "dake-de", "tired-mashita"],
+          "trains": "dake-de",
+          "choiceTrains": ["dake-de", "te-de-riyuu"],
+          "jp": "登るだけでつかれました",
+          "choices": [
+            {
+              "id": "Baru mendaki saja sudah lelah.",
+              "en": "Just climbing made me tired."
+            },
+            {
+              "id": "Hanya melihat pemandangan malam saja jadi semangat.",
+              "en": "Just seeing the night view cheers me up."
+            },
+            {
+              "id": "Saya lelah karena berlari.",
+              "en": "I got tired from running."
+            }
+          ],
+          "answer": 0,
+          "key": "two-123-l02"
         },
         {
           "kind": "drill",
@@ -995,16 +1004,16 @@
             "id": "Kereta berhenti karena kecelakaan.",
             "en": "The train stopped because of an accident."
           },
-          "tokens": ["じこ", "で", "でんしゃ", "が", "とまりました"],
-          "distractors": ["ひつようがあります"],
-          "alternatives": [["でんしゃ", "が", "じこ", "で", "とまりました"]],
-          "key": "two-122-l06"
+          "tokens": ["事故", "で", "電車", "が", "止まりました"],
+          "distractors": ["必要があります"],
+          "alternatives": [["電車", "が", "事故", "で", "止まりました"]],
+          "key": "two-124-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["hitsuyougaarimasu"],
-          "jp": "ひつようがあります",
+          "jp": "必要があります",
           "choices": [
             {
               "id": "perlu",
@@ -1020,7 +1029,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-123-l03"
+          "key": "two-125-l03"
         },
         {
           "kind": "drill",
@@ -1042,7 +1051,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-128-l02"
+          "key": "two-130-l02"
         },
         {
           "kind": "drill",
@@ -1052,9 +1061,9 @@
             "id": "Lari masuk buru-buru ke peron itu berbahaya.",
             "en": "Rushing onto the platform is dangerous."
           },
-          "tokens": ["ホーム", "に", "かけこむ", "のは", "あぶない", "です"],
-          "distractors": ["じゅんびする"],
-          "key": "two-126-l06"
+          "tokens": ["ホーム", "に", "かけこむ", "のは", "危ない", "です"],
+          "distractors": ["場合"],
+          "key": "two-128-l06"
         },
         {
           "kind": "drill",
@@ -1076,63 +1085,29 @@
             }
           ],
           "answer": 0,
-          "key": "two-131-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hitsuyougaarimasu"],
-          "meaning": {
-            "id": "perlu",
-            "en": "it is necessary"
-          },
-          "choices": ["ひつようがあります", "さんかできます", "なっていきます"],
-          "answer": 0,
-          "key": "two-164-l04"
+          "key": "two-133-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kaji"],
-          "jp": "かじ",
+          "words": ["hitsuyougaarimasu"],
+          "jp": "必要があります",
           "choices": [
             {
-              "id": "kebakaran",
-              "en": "fire (in a building)"
+              "id": "perlu",
+              "en": "it is necessary"
             },
             {
-              "id": "tempat evakuasi",
-              "en": "evacuation site"
+              "id": "bisa ikut serta",
+              "en": "can take part"
             },
             {
-              "id": "keberangkatan kereta",
-              "en": "departure (of a train)"
+              "id": "akan makin menjadi",
+              "en": "will keep becoming"
             }
           ],
           "answer": 0,
-          "key": "two-136-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hinanbasho"],
-          "jp": "ひなんばしょ",
-          "choices": [
-            {
-              "id": "tempat evakuasi",
-              "en": "evacuation site"
-            },
-            {
-              "id": "tempat yang tinggi",
-              "en": "high ground"
-            },
-            {
-              "id": "keberangkatan kereta",
-              "en": "departure (of a train)"
-            }
-          ],
-          "answer": 0,
-          "key": "two-127-l03"
+          "key": "two-126-l02"
         },
         {
           "kind": "drill",
@@ -1143,10 +1118,32 @@
             "id": "Busnya terlambat karena salju.",
             "en": "The bus was late because of the snow."
           },
-          "tokens": ["ゆき", "で", "バス", "が", "おくれました"],
-          "distractors": ["かじ"],
-          "alternatives": [["バス", "が", "ゆき", "で", "おくれました"]],
-          "key": "two-130-l06"
+          "tokens": ["雪", "で", "バス", "が", "遅れました"],
+          "distractors": ["じしん"],
+          "alternatives": [["バス", "が", "雪", "で", "遅れました"]],
+          "key": "two-132-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hinanbasho"],
+          "jp": "ひなんばしょ",
+          "choices": [
+            {
+              "id": "tempat evakuasi",
+              "en": "evacuation site"
+            },
+            {
+              "id": "tempat yang tinggi",
+              "en": "high ground"
+            },
+            {
+              "id": "keberangkatan kereta",
+              "en": "departure (of a train)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-129-l03"
         },
         {
           "kind": "drill",
@@ -1168,42 +1165,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-132-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kaji"],
-          "jp": "かじ",
-          "choices": [
-            {
-              "id": "kebakaran",
-              "en": "fire (in a building)"
-            },
-            {
-              "id": "tempat evakuasi",
-              "en": "evacuation site"
-            },
-            {
-              "id": "keberangkatan kereta",
-              "en": "departure (of a train)"
-            }
-          ],
-          "answer": 0,
-          "key": "two-135-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hinanbasho", "kakunin-suru", "hitsuyougaarimasu"],
-          "trains": "hitsuyou-ga-aru",
-          "meaning": {
-            "id": "Perlu mengecek tempat evakuasi.",
-            "en": "You need to check the evacuation site."
-          },
-          "tokens": ["ひなんばしょ", "を", "かくにんする", "ひつようがあります"],
-          "distractors": ["ばあい"],
-          "key": "two-167-l06"
+          "key": "two-134-l02"
         },
         {
           "kind": "drill",
@@ -1214,9 +1176,35 @@
             "id": "Berkat teman, saya tidak terlambat.",
             "en": "Thanks to my friend, I was not late."
           },
-          "tokens": ["ともだち", "の", "おかげで", "ちこくしませんでした"],
-          "distractors": ["ひつようがあります"],
-          "key": "two-169-l06"
+          "tokens": ["友だち", "の", "おかげで", "ちこくしませんでした"],
+          "distractors": ["ひなんばしょ"],
+          "key": "two-136-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hinanbasho", "kakunin-suru", "hitsuyougaarimasu"],
+          "trains": "hitsuyou-ga-aru",
+          "meaning": {
+            "id": "Perlu mengecek tempat evakuasi.",
+            "en": "You need to check the evacuation site."
+          },
+          "tokens": ["ひなんばしょ", "を", "かくにんする", "必要があります"],
+          "distractors": ["場合"],
+          "key": "two-168-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["juumin", "igai", "parking-lot", "tsukaemasen"],
+          "trains": "igai",
+          "meaning": {
+            "id": "Selain warga tidak bisa memakai tempat parkir.",
+            "en": "Nobody except residents can use the parking lot."
+          },
+          "tokens": ["じゅうみん", "いがい", "は", "ちゅうしゃじょう", "を", "使えません"],
+          "distractors": ["必要があります"],
+          "key": "two-170-l06"
         },
         {
           "kind": "drill",
@@ -1226,15 +1214,15 @@
             "id": "menyiapkan",
             "en": "to prepare"
           },
-          "choices": ["じゅんびする", "にげる", "ねぼうする"],
+          "choices": ["じゅんびする", "逃げる", "ねぼうする"],
           "answer": 0,
-          "key": "two-178-l04"
+          "key": "two-181-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["hitsuyouwaarimasen"],
-          "jp": "ひつようはありません",
+          "jp": "必要はありません",
           "choices": [
             {
               "id": "tidak perlu",
@@ -1250,7 +1238,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-194-l03"
+          "key": "two-195-l03"
         },
         {
           "kind": "drill",
@@ -1261,53 +1249,63 @@
           "jp": "ねぼうしてちこくしました",
           "choices": [
             "ねぼうしてちこくしました",
-            "はしってつかれました",
-            "ともだちのおかげでちこくしませんでした"
+            "走ってつかれました",
+            "友だちのおかげでちこくしませんでした"
           ],
           "answer": 0,
-          "key": "two-193-l02j"
+          "key": "two-194-l02j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["baai"],
+          "words": ["kaji"],
           "meaning": {
-            "id": "kalau terjadi, dalam hal",
-            "en": "in case of"
+            "id": "kebakaran",
+            "en": "fire (in a building)"
           },
-          "choices": ["ばあい", "ひなんばしょ", "たかいところ"],
+          "choices": ["火事", "ひなんばしょ", "発車"],
           "answer": 0,
-          "key": "two-182-l04"
+          "key": "two-185-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["jishin", "baai", "desk", "under", "enter-te"],
           "trains": "baai-wa",
-          "jp": "じしんのばあいはつくえのしたにはいってください",
+          "jp": "じしんの場合はつくえの下に入ってください",
           "meaning": {
             "id": "Kalau terjadi gempa, masuklah ke bawah meja.",
             "en": "In case of an earthquake, get under a desk."
           },
           "decoys": [
             {
-              "id": "kebakaran",
-              "en": "fire (in a building)"
+              "id": "perlu",
+              "en": "it is necessary"
             }
           ],
-          "key": "two-170-l06j"
+          "key": "two-171-l06j"
         },
         {
           "kind": "drill",
-          "type": "L04",
+          "type": "L02",
           "words": ["hitsuyouwaarimasen"],
-          "meaning": {
-            "id": "tidak perlu",
-            "en": "it is not necessary"
-          },
-          "choices": ["ひつようはありません", "ひつようがあります", "つかえません"],
+          "jp": "必要はありません",
+          "choices": [
+            {
+              "id": "tidak perlu",
+              "en": "it is not necessary"
+            },
+            {
+              "id": "perlu",
+              "en": "it is necessary"
+            },
+            {
+              "id": "tidak bisa memakai",
+              "en": "cannot use"
+            }
+          ],
           "answer": 0,
-          "key": "two-180-l04"
+          "key": "two-197-l02"
         },
         {
           "kind": "drill",
@@ -1318,28 +1316,28 @@
             "id": "Perlu menyiapkan air.",
             "en": "You need to prepare water."
           },
-          "tokens": ["みず", "を", "じゅんびする", "ひつようがあります"],
-          "distractors": ["きけん"],
-          "key": "two-197-l06"
+          "tokens": ["水", "を", "じゅんびする", "必要があります"],
+          "distractors": ["ひなんばしょ"],
+          "key": "two-198-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["jiko"],
+          "words": ["okuremashita"],
           "meaning": {
-            "id": "kecelakaan",
-            "en": "accident"
+            "id": "terlambat (lampau)",
+            "en": "was late"
           },
-          "choices": ["じこ", "きけん", "たかいところ"],
+          "choices": ["遅れました", "ふきだしました", "こんでいました"],
           "answer": 0,
-          "key": "two-209-l04"
+          "key": "two-210-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["hinanbasho", "kakunin-suru", "hitsuyougaarimasu"],
           "trains": "hitsuyou-ga-aru",
-          "jp": "ひなんばしょをかくにんするひつようがあります",
+          "jp": "ひなんばしょをかくにんする必要があります",
           "meaning": {
             "id": "Perlu mengecek tempat evakuasi.",
             "en": "You need to check the evacuation site."
@@ -1350,25 +1348,25 @@
               "en": "earthquake"
             }
           ],
-          "key": "two-200-l06j"
+          "key": "two-201-l06j"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["water", "junbi-suru", "hitsuyougaarimasu"],
           "trains": "hitsuyou-ga-aru",
-          "jp": "みずをじゅんびするひつようがあります",
+          "jp": "水をじゅんびする必要があります",
           "meaning": {
             "id": "Perlu menyiapkan air.",
             "en": "You need to prepare water."
           },
           "decoys": [
             {
-              "id": "bahaya",
-              "en": "danger"
+              "id": "tempat evakuasi",
+              "en": "evacuation site"
             }
           ],
-          "key": "two-198-l06j"
+          "key": "two-199-l06j"
         },
         {
           "kind": "drill",
@@ -1390,29 +1388,29 @@
             }
           ],
           "answer": 0,
-          "key": "two-208-l03"
+          "key": "two-209-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hitsuyouwaarimasen"],
-          "jp": "ひつようはありません",
+          "words": ["kiken"],
+          "jp": "危険",
           "choices": [
             {
-              "id": "tidak perlu",
-              "en": "it is not necessary"
+              "id": "bahaya",
+              "en": "danger"
             },
             {
-              "id": "perlu",
-              "en": "it is necessary"
+              "id": "senter",
+              "en": "flashlight"
             },
             {
-              "id": "tidak bisa memakai",
-              "en": "cannot use"
+              "id": "kebakaran",
+              "en": "fire (in a building)"
             }
           ],
           "answer": 0,
-          "key": "two-216-l02"
+          "key": "two-217-l02"
         },
         {
           "kind": "drill",
@@ -1422,23 +1420,23 @@
             "id": "Tidak boleh masuk ke tempat berbahaya.",
             "en": "You must not enter dangerous places."
           },
-          "before": "きけんなところ",
-          "after": "はいってはいけません",
+          "before": "危険な所",
+          "after": "入ってはいけません",
           "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "two-213-l09"
+          "key": "two-214-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["maniaimashita"],
+          "words": ["kondeimashita"],
           "meaning": {
-            "id": "sempat (lampau)",
-            "en": "made it in time"
+            "id": "sedang padat (lampau)",
+            "en": "was crowded"
           },
-          "choices": ["まにあいました", "ちこくしました", "こんでいました"],
+          "choices": ["こんでいました", "止まりました", "間に合いました"],
           "answer": 0,
-          "key": "two-215-l04"
+          "key": "two-216-l04"
         }
       ],
       "sessions": [
@@ -1449,18 +1447,18 @@
             }
           ],
           "exercises": [
-            "two-121-l05",
-            "two-122-l06",
-            "two-123-l03",
-            "two-128-l02",
-            "two-126-l06",
-            "two-131-l03",
-            "two-164-l04",
-            "two-136-l02",
-            "two-127-l03",
-            "two-130-l06",
-            "two-132-l02",
-            "two-135-l03"
+            "two-122-l05",
+            "two-123-l02",
+            "two-124-l06",
+            "two-125-l03",
+            "two-130-l02",
+            "two-128-l06",
+            "two-133-l03",
+            "two-126-l02",
+            "two-132-l06",
+            "two-129-l03",
+            "two-134-l02",
+            "two-136-l06"
           ]
         },
         {
@@ -1479,7 +1477,7 @@
                 {
                   "pattern": "hitsuyou-ga-aru",
                   "words": ["water", "junbi-suru", "hitsuyougaarimasu"],
-                  "jp": "みずをじゅんびするひつようがあります",
+                  "jp": "水をじゅんびする必要があります",
                   "meaning": {
                     "id": "Perlu menyiapkan air.",
                     "en": "You need to prepare water."
@@ -1488,7 +1486,7 @@
                 {
                   "pattern": "hitsuyou-ga-aru",
                   "words": ["hinanbasho", "kakunin-suru", "hitsuyougaarimasu"],
-                  "jp": "ひなんばしょをかくにんするひつようがあります",
+                  "jp": "ひなんばしょをかくにんする必要があります",
                   "meaning": {
                     "id": "Perlu mengecek tempat evakuasi.",
                     "en": "You need to check the evacuation site."
@@ -1499,16 +1497,16 @@
           ],
           "exercises": [
             "s2-write-mizu",
-            "two-167-l06",
+            "two-168-l06",
             "s2-match-need",
-            "two-169-l06",
+            "two-170-l06",
             "s2-write-hinan",
-            "two-178-l04",
-            "two-194-l03",
-            "two-193-l02j",
-            "two-182-l04",
-            "two-170-l06j",
-            "two-180-l04"
+            "two-181-l04",
+            "two-195-l03",
+            "two-194-l02j",
+            "two-185-l04",
+            "two-171-l06j",
+            "two-197-l02"
           ]
         },
         {
@@ -1518,16 +1516,16 @@
             }
           ],
           "exercises": [
-            "two-197-l06",
-            "two-209-l04",
-            "two-200-l06j",
+            "two-198-l06",
+            "two-210-l04",
+            "two-201-l06j",
             "s2-write-kodomo",
             "s2-match-tools",
-            "two-198-l06j",
-            "two-208-l03",
-            "two-216-l02",
-            "two-213-l09",
-            "two-215-l04"
+            "two-199-l06j",
+            "two-209-l03",
+            "two-217-l02",
+            "two-214-l09",
+            "two-216-l04"
           ]
         }
       ]
@@ -1583,7 +1581,7 @@
             "en": "Say: if it rains, the drill is cancelled."
           },
           "accept": ["^(?:あめ|雨)の(?:ばあい|場合)は(?:くんれん|訓練)は(?:ちゅうし|中止)です$"],
-          "example": "あめのばあいはくんれんはちゅうしです",
+          "example": "雨の場合はくんれんは中止です",
           "words": ["rain", "baai", "kunren", "chuushi"]
         },
         {
@@ -1597,7 +1595,7 @@
           "accept": [
             "^(?:かいちゅうでんとう|懐中電灯)を(?:じゅんびする|準備する)(?:ひつようがあります|必要があります)$"
           ],
-          "example": "かいちゅうでんとうをじゅんびするひつようがあります",
+          "example": "かいちゅうでんとうをじゅんびする必要があります",
           "words": ["kaichuudentou", "junbi-suru", "hitsuyougaarimasu"]
         },
         {
@@ -1611,7 +1609,7 @@
           "accept": [
             "^(?:かじ|火事)の(?:ばあい|場合)は(?:えれべーたー)を(?:つかわないで|使わないで)ください$"
           ],
-          "example": "かじのばあいはエレベーターをつかわないでください",
+          "example": "火事の場合はエレベーターを使わないでください",
           "words": ["kaji", "baai", "elevator", "tsukawanaide"]
         },
         {
@@ -1628,27 +1626,27 @@
             "id": "Perlu menyiapkan senter.",
             "en": "You need to prepare a flashlight."
           },
-          "tokens": ["かいちゅうでんとう", "を", "じゅんびする", "ひつようがあります"],
-          "distractors": ["にげる"],
-          "key": "three-238-l06"
+          "tokens": ["かいちゅうでんとう", "を", "じゅんびする", "必要があります"],
+          "distractors": ["逃げる"],
+          "key": "three-239-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nigeru-v"],
+          "words": ["baai"],
           "meaning": {
-            "id": "lari menyelamatkan diri",
-            "en": "to escape"
+            "id": "kalau terjadi, dalam hal",
+            "en": "in case of"
           },
-          "choices": ["にげる", "じゅんびする", "さんかする"],
+          "choices": ["場合", "危険", "かいちゅうでんとう"],
           "answer": 0,
-          "key": "three-256-l04"
+          "key": "three-257-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["baai"],
-          "jp": "ばあい",
+          "jp": "場合",
           "choices": [
             {
               "id": "kalau terjadi, dalam hal",
@@ -1664,7 +1662,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-240-l02"
+          "key": "three-241-l02"
         },
         {
           "kind": "drill",
@@ -1674,67 +1672,9 @@
             "id": "Tidak boleh masuk ke tempat berbahaya.",
             "en": "You must not enter dangerous places."
           },
-          "tokens": ["きけん", "な", "ところ", "に", "はいって", "はいけません"],
-          "distractors": ["ばあい"],
-          "key": "three-241-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["juumin", "igai", "parking-lot", "tsukaemasen"],
-          "trains": "igai",
-          "meaning": {
-            "id": "Selain warga tidak bisa memakai tempat parkir.",
-            "en": "Nobody except residents can use the parking lot."
-          },
-          "tokens": ["じゅうみん", "いがい", "は", "ちゅうしゃじょう", "を", "つかえません"],
-          "distractors": ["ばあい"],
-          "key": "three-257-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nigete"],
-          "meaning": {
-            "id": "menyelamatkan diri (bentuk て)",
-            "en": "escaping (te-form)"
-          },
-          "choices": ["にげて", "ねぼうして", "はしって"],
-          "answer": 0,
-          "key": "three-266-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["rain", "baai", "kunren", "chuushi"],
-          "trains": "baai-wa",
-          "jp": "あめのばあいはくんれんはちゅうしです",
-          "meaning": {
-            "id": "Kalau hujan, latihannya batal.",
-            "en": "If it rains, the drill is cancelled."
-          },
-          "decoys": [
-            {
-              "id": "perlu",
-              "en": "it is necessary"
-            }
-          ],
-          "key": "three-258-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["climb-v", "dake-de", "tired-mashita"],
-          "trains": "dake-de",
-          "choiceTrains": ["dake-de", "te-de-riyuu"],
-          "jp": "のぼるだけでつかれました",
-          "choices": [
-            "のぼるだけでつかれました",
-            "けしきをみるだけでたのしいです",
-            "はしってつかれました"
-          ],
-          "answer": 0,
-          "key": "three-288-l02j"
+          "tokens": ["危険", "な", "所", "に", "入って", "はいけません"],
+          "distractors": ["場合"],
+          "key": "three-242-l06"
         },
         {
           "kind": "drill",
@@ -1745,104 +1685,54 @@
             "id": "Balai warga buka setiap hari selain hari Minggu.",
             "en": "The community hall is open every day except Sunday."
           },
-          "tokens": ["こうみんかん", "は", "にちようび", "いがい", "あいています"],
-          "distractors": ["じしん"],
-          "key": "three-259-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["baai"],
-          "jp": "ばあい",
-          "choices": [
-            {
-              "id": "kalau terjadi, dalam hal",
-              "en": "in case of"
-            },
-            {
-              "id": "bahaya",
-              "en": "danger"
-            },
-            {
-              "id": "senter",
-              "en": "flashlight"
-            }
-          ],
-          "answer": 0,
-          "key": "three-289-l03"
+          "tokens": ["こうみんかん", "は", "日曜日", "いがい", "開いています"],
+          "distractors": ["くんれん"],
+          "key": "three-258-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["takai-basho"],
-          "meaning": {
-            "id": "tempat yang tinggi",
-            "en": "high ground"
-          },
-          "choices": ["たかいところ", "きけん", "かじ"],
-          "answer": 0,
-          "key": "three-268-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["kunren"],
-          "jp": "くんれん",
-          "choices": [
-            {
-              "id": "latihan (darurat)",
-              "en": "drill"
-            },
-            {
-              "id": "bahaya",
-              "en": "danger"
-            },
-            {
-              "id": "senter",
-              "en": "flashlight"
-            }
-          ],
+          "meaning": {
+            "id": "latihan (darurat)",
+            "en": "drill"
+          },
+          "choices": ["くんれん", "危険", "かいちゅうでんとう"],
           "answer": 0,
-          "key": "three-291-l02"
+          "key": "three-267-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kaichuudentou", "junbi-suru", "hitsuyougaarimasu"],
-          "trains": "hitsuyou-ga-aru",
-          "jp": "かいちゅうでんとうをじゅんびするひつようがあります",
+          "words": ["rain", "baai", "kunren", "chuushi"],
+          "trains": "baai-wa",
+          "jp": "雨の場合はくんれんは中止です",
           "meaning": {
-            "id": "Perlu menyiapkan senter.",
-            "en": "You need to prepare a flashlight."
+            "id": "Kalau hujan, latihannya batal.",
+            "en": "If it rains, the drill is cancelled."
           },
           "decoys": [
             {
-              "id": "tempat yang tinggi",
-              "en": "high ground"
+              "id": "jangan memakai",
+              "en": "without using"
             }
           ],
-          "key": "three-260-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hinanbasho"],
-          "meaning": {
-            "id": "tempat evakuasi",
-            "en": "evacuation site"
-          },
-          "choices": ["ひなんばしょ", "きけん", "かじ"],
-          "answer": 0,
-          "key": "three-270-l04"
+          "key": "three-259-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["jishin"],
-          "jp": "じしん",
-          "choices": ["じしん", "きけん", "ひなんばしょ"],
+          "words": ["climb-v", "dake-de", "tired-mashita"],
+          "trains": "dake-de",
+          "choiceTrains": ["dake-de", "te-de-riyuu"],
+          "jp": "登るだけでつかれました",
+          "choices": [
+            "登るだけでつかれました",
+            "夜景を見るだけで元気になります",
+            "走ってつかれました"
+          ],
           "answer": 0,
-          "key": "three-292-l02j"
+          "key": "three-289-l02j"
         },
         {
           "kind": "drill",
@@ -1853,9 +1743,116 @@
             "id": "Selain warga juga bisa ikut festival.",
             "en": "People other than residents can also join the festival."
           },
-          "tokens": ["じゅうみん", "いがい", "も", "まつり", "に", "さんかできます"],
-          "distractors": ["くんれん"],
-          "key": "three-298-l06"
+          "tokens": ["じゅうみん", "いがい", "も", "祭り", "に", "さんかできます"],
+          "distractors": ["逃げる"],
+          "key": "three-260-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["baai"],
+          "jp": "場合",
+          "choices": [
+            {
+              "id": "kalau terjadi, dalam hal",
+              "en": "in case of"
+            },
+            {
+              "id": "bahaya",
+              "en": "danger"
+            },
+            {
+              "id": "senter",
+              "en": "flashlight"
+            }
+          ],
+          "answer": 0,
+          "key": "three-290-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nigeru-v"],
+          "meaning": {
+            "id": "lari menyelamatkan diri",
+            "en": "to escape"
+          },
+          "choices": ["逃げる", "じゅんびする", "さんかする"],
+          "answer": 0,
+          "key": "three-269-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kunren"],
+          "jp": "くんれん",
+          "choices": [
+            {
+              "id": "latihan (darurat)",
+              "en": "drill"
+            },
+            {
+              "id": "bahaya",
+              "en": "danger"
+            },
+            {
+              "id": "senter",
+              "en": "flashlight"
+            }
+          ],
+          "answer": 0,
+          "key": "three-292-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kaichuudentou", "junbi-suru", "hitsuyougaarimasu"],
+          "trains": "hitsuyou-ga-aru",
+          "jp": "かいちゅうでんとうをじゅんびする必要があります",
+          "meaning": {
+            "id": "Perlu menyiapkan senter.",
+            "en": "You need to prepare a flashlight."
+          },
+          "decoys": [
+            {
+              "id": "tempat yang tinggi",
+              "en": "high ground"
+            }
+          ],
+          "key": "three-261-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nigete"],
+          "meaning": {
+            "id": "menyelamatkan diri (bentuk て)",
+            "en": "escaping (te-form)"
+          },
+          "choices": ["逃げて", "ねぼうして", "走って"],
+          "answer": 0,
+          "key": "three-271-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["jishin"],
+          "jp": "じしん",
+          "choices": ["じしん", "危険", "ひなんばしょ"],
+          "answer": 0,
+          "key": "three-293-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sankasha", "kouminkan", "atsumaru-v", "toiukotodesu"],
+          "meaning": {
+            "id": "Katanya peserta berkumpul di balai warga.",
+            "en": "It says participants gather at the community hall."
+          },
+          "tokens": ["さんかしゃ", "は", "こうみんかん", "に", "集まる", "と言うことです"],
+          "distractors": ["場合"],
+          "key": "three-299-l06"
         },
         {
           "kind": "drill",
@@ -1877,13 +1874,13 @@
             }
           ],
           "answer": 0,
-          "key": "three-307-l03"
+          "key": "three-308-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["kiken", "place-n", "enter-te"],
-          "jp": "きけんなところにはいってはいけません",
+          "jp": "危険な所に入ってはいけません",
           "meaning": {
             "id": "Tidak boleh masuk ke tempat berbahaya.",
             "en": "You must not enter dangerous places."
@@ -1894,37 +1891,38 @@
               "en": "in case of"
             }
           ],
-          "key": "three-299-l06j"
+          "key": "three-300-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["okuremashita"],
+          "words": ["hassha"],
           "meaning": {
-            "id": "terlambat (lampau)",
-            "en": "was late"
+            "id": "keberangkatan kereta",
+            "en": "departure (of a train)"
           },
-          "choices": ["おくれました", "ふきだしました", "こんでいました"],
+          "choices": ["発車", "危険", "かいちゅうでんとう"],
           "answer": 0,
-          "key": "three-308-l04"
+          "key": "three-309-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sankasha", "kouminkan", "atsumaru-v", "toiukotodesu"],
+          "words": ["train", "maniatte", "good-past"],
+          "trains": "te-yokatta",
           "meaning": {
-            "id": "Katanya peserta berkumpul di balai warga.",
-            "en": "It says participants gather at the community hall."
+            "id": "Syukur saya sempat naik kereta.",
+            "en": "I am glad I made the train."
           },
-          "tokens": ["さんかしゃ", "は", "こうみんかん", "に", "あつまる", "ということです"],
-          "distractors": ["ばあい"],
-          "key": "three-300-l06"
+          "tokens": ["電車", "に", "間に合って", "よかったです"],
+          "distractors": ["じしん"],
+          "key": "three-301-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["nigeru-v"],
-          "jp": "にげる",
+          "jp": "逃げる",
           "choices": [
             {
               "id": "lari menyelamatkan diri",
@@ -1940,43 +1938,43 @@
             }
           ],
           "answer": 0,
-          "key": "three-309-l02"
+          "key": "three-310-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["friend", "okagede", "chikokushimasendeshita"],
           "trains": "okage-sei",
-          "jp": "ともだちのおかげでちこくしませんでした",
+          "jp": "友だちのおかげでちこくしませんでした",
           "meaning": {
             "id": "Berkat teman, saya tidak terlambat.",
             "en": "Thanks to my friend, I was not late."
           },
           "decoys": [
             {
-              "id": "gempa bumi",
-              "en": "earthquake"
+              "id": "kebakaran",
+              "en": "fire (in a building)"
             }
           ],
-          "key": "three-301-l06j"
+          "key": "three-302-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kondeimashita"],
+          "words": ["tomarimashita"],
           "meaning": {
-            "id": "sedang padat (lampau)",
-            "en": "was crowded"
+            "id": "berhenti (lampau)",
+            "en": "stopped"
           },
-          "choices": ["こんでいました", "とまりました", "まにあいました"],
+          "choices": ["止まりました", "止まれ", "はれてきました"],
           "answer": 0,
-          "key": "three-312-l04"
+          "key": "three-313-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["nigete"],
-          "jp": "にげて",
+          "jp": "逃げて",
           "choices": [
             {
               "id": "menyelamatkan diri (bentuk て)",
@@ -1992,13 +1990,13 @@
             }
           ],
           "answer": 0,
-          "key": "three-313-l02"
+          "key": "three-314-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["nigeru-v"],
-          "jp": "にげる",
+          "jp": "逃げる",
           "choices": [
             {
               "id": "lari menyelamatkan diri",
@@ -2014,25 +2012,25 @@
             }
           ],
           "answer": 0,
-          "key": "three-311-l03"
+          "key": "three-312-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hassha"],
+          "words": ["hashitte"],
           "meaning": {
-            "id": "keberangkatan kereta",
-            "en": "departure (of a train)"
+            "id": "berlari (bentuk て)",
+            "en": "running (te-form)"
           },
-          "choices": ["はっしゃ", "きけん", "かいちゅうでんとう"],
+          "choices": ["走って", "逃げて", "ねぼうして"],
           "answer": 0,
-          "key": "three-316-l04"
+          "key": "three-317-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["takai-basho"],
-          "jp": "たかいところ",
+          "jp": "高い所",
           "choices": [
             {
               "id": "tempat yang tinggi",
@@ -2048,7 +2046,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-317-l02"
+          "key": "three-318-l02"
         }
       ],
       "sessions": [
@@ -2071,47 +2069,47 @@
             "s3-carrier-危",
             "s3-write-a",
             "s3-match-1",
-            "three-238-l06",
+            "three-239-l06",
             "s3-carrier-逃",
-            "three-256-l04",
+            "three-257-l04",
             "s3-carrier-要",
             "s3-write-b",
-            "three-240-l02",
-            "three-241-l06"
+            "three-241-l02",
+            "three-242-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s3-write-a2",
-            "three-257-l06",
-            "three-266-l04",
-            "three-258-l06j",
-            "three-288-l02j",
-            "three-259-l06",
-            "three-289-l03",
-            "three-268-l04",
-            "three-291-l02",
-            "three-260-l06j",
-            "three-270-l04",
-            "three-292-l02j"
+            "three-258-l06",
+            "three-267-l04",
+            "three-259-l06j",
+            "three-289-l02j",
+            "three-260-l06",
+            "three-290-l03",
+            "three-269-l04",
+            "three-292-l02",
+            "three-261-l06j",
+            "three-271-l04",
+            "three-293-l02j"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-298-l06",
-            "three-307-l03",
-            "three-299-l06j",
-            "three-308-l04",
-            "three-300-l06",
-            "three-309-l02",
-            "three-301-l06j",
-            "three-312-l04",
-            "three-313-l02",
-            "three-311-l03",
-            "three-316-l04",
-            "three-317-l02"
+            "three-299-l06",
+            "three-308-l03",
+            "three-300-l06j",
+            "three-309-l04",
+            "three-301-l06",
+            "three-310-l02",
+            "three-302-l06j",
+            "three-313-l04",
+            "three-314-l02",
+            "three-312-l03",
+            "three-317-l04",
+            "three-318-l02"
           ]
         }
       ]
@@ -2131,7 +2129,7 @@
             {
               "pattern": "baai-wa",
               "words": ["jishin", "baai", "desk", "under", "enter-te"],
-              "jp": "じしんのばあいはつくえのしたにはいってください",
+              "jp": "じしんの場合はつくえの下に入ってください",
               "meaning": {
                 "id": "Kalau terjadi gempa, masuklah ke bawah meja.",
                 "en": "In case of an earthquake, get under a desk."
@@ -2140,7 +2138,7 @@
             {
               "pattern": "hitsuyou-ga-aru",
               "words": ["water", "junbi-suru", "hitsuyougaarimasu"],
-              "jp": "みずをじゅんびするひつようがあります",
+              "jp": "水をじゅんびする必要があります",
               "meaning": {
                 "id": "Perlu menyiapkan air.",
                 "en": "You need to prepare water."
@@ -2152,7 +2150,7 @@
               {
                 "pattern": "baai-wa",
                 "words": ["jishin", "baai", "desk", "under", "enter-te"],
-                "jp": "じしんのばあいはつくえのしたにはいってください",
+                "jp": "じしんの場合はつくえの下に入ってください",
                 "meaning": {
                   "id": "Kalau terjadi gempa, masuklah ke bawah meja.",
                   "en": "In case of an earthquake, get under a desk."
@@ -2161,7 +2159,7 @@
               {
                 "pattern": "hitsuyou-ga-aru",
                 "words": ["water", "junbi-suru", "hitsuyougaarimasu"],
-                "jp": "みずをじゅんびするひつようがあります",
+                "jp": "水をじゅんびする必要があります",
                 "meaning": {
                   "id": "Perlu menyiapkan air.",
                   "en": "You need to prepare water."
@@ -2172,7 +2170,7 @@
               {
                 "pattern": "baai-wa",
                 "words": ["rain", "baai", "kunren", "chuushi"],
-                "jp": "あめのばあいはくんれんはちゅうしです",
+                "jp": "雨の場合はくんれんは中止です",
                 "meaning": {
                   "id": "Kalau hujan, latihannya batal.",
                   "en": "If it rains, the drill is cancelled."
@@ -2181,7 +2179,7 @@
               {
                 "pattern": "hitsuyou-ga-aru",
                 "words": ["water", "junbi-suru", "hitsuyougaarimasu"],
-                "jp": "みずをじゅんびするひつようがあります",
+                "jp": "水をじゅんびする必要があります",
                 "meaning": {
                   "id": "Perlu menyiapkan air.",
                   "en": "You need to prepare water."
@@ -2192,7 +2190,7 @@
               {
                 "pattern": "baai-wa",
                 "words": ["jishin", "baai", "desk", "under", "enter-te"],
-                "jp": "じしんのばあいはつくえのしたにはいってください",
+                "jp": "じしんの場合はつくえの下に入ってください",
                 "meaning": {
                   "id": "Kalau terjadi gempa, masuklah ke bawah meja.",
                   "en": "In case of an earthquake, get under a desk."
@@ -2201,7 +2199,7 @@
               {
                 "pattern": "hitsuyou-ga-aru",
                 "words": ["kaichuudentou", "junbi-suru", "hitsuyougaarimasu"],
-                "jp": "かいちゅうでんとうをじゅんびするひつようがあります",
+                "jp": "かいちゅうでんとうをじゅんびする必要があります",
                 "meaning": {
                   "id": "Perlu menyiapkan senter.",
                   "en": "You need to prepare a flashlight."
@@ -2221,7 +2219,7 @@
           "accept": [
             "^(?:じしん|地震)の(?:ばあい|場合)は(?:つくえ|机)の(?:した|下)に(?:はいって|入って)ください$"
           ],
-          "example": "じしんのばあいはつくえのしたにはいってください",
+          "example": "じしんの場合はつくえの下に入ってください",
           "words": ["jishin", "baai", "desk", "under", "enter-te"]
         },
         {
@@ -2235,7 +2233,7 @@
           "accept": [
             "^(?:おみず|お水|みず|水)を(?:じゅんびする|準備する)(?:ひつようがあります|必要があります)$"
           ],
-          "example": "みずをじゅんびするひつようがあります",
+          "example": "水をじゅんびする必要があります",
           "words": ["water", "junbi-suru", "hitsuyougaarimasu"]
         },
         {
@@ -2245,7 +2243,7 @@
             {
               "pattern": "hitsuyou-ga-aru",
               "words": ["hinanbasho", "kakunin-suru", "hitsuyougaarimasu"],
-              "jp": "ひなんばしょをかくにんするひつようがあります",
+              "jp": "ひなんばしょをかくにんする必要があります",
               "meaning": {
                 "id": "Perlu mengecek tempat evakuasi.",
                 "en": "You need to check the evacuation site."
@@ -2254,7 +2252,7 @@
             {
               "pattern": "baai-wa",
               "words": ["kaji", "baai", "elevator", "tsukawanaide"],
-              "jp": "かじのばあいはエレベーターをつかわないでください",
+              "jp": "火事の場合はエレベーターを使わないでください",
               "meaning": {
                 "id": "Kalau terjadi kebakaran, jangan memakai lift.",
                 "en": "In case of fire, do not use the elevator."
@@ -2266,7 +2264,7 @@
               {
                 "pattern": "hitsuyou-ga-aru",
                 "words": ["hinanbasho", "kakunin-suru", "hitsuyougaarimasu"],
-                "jp": "ひなんばしょをかくにんするひつようがあります",
+                "jp": "ひなんばしょをかくにんする必要があります",
                 "meaning": {
                   "id": "Perlu mengecek tempat evakuasi.",
                   "en": "You need to check the evacuation site."
@@ -2275,7 +2273,7 @@
               {
                 "pattern": "baai-wa",
                 "words": ["kaji", "baai", "elevator", "tsukawanaide"],
-                "jp": "かじのばあいはエレベーターをつかわないでください",
+                "jp": "火事の場合はエレベーターを使わないでください",
                 "meaning": {
                   "id": "Kalau terjadi kebakaran, jangan memakai lift.",
                   "en": "In case of fire, do not use the elevator."
@@ -2286,7 +2284,7 @@
               {
                 "pattern": "hitsuyou-ga-aru",
                 "words": ["water", "junbi-suru", "hitsuyougaarimasu"],
-                "jp": "みずをじゅんびするひつようがあります",
+                "jp": "水をじゅんびする必要があります",
                 "meaning": {
                   "id": "Perlu menyiapkan air.",
                   "en": "You need to prepare water."
@@ -2295,7 +2293,7 @@
               {
                 "pattern": "baai-wa",
                 "words": ["kaji", "baai", "elevator", "tsukawanaide"],
-                "jp": "かじのばあいはエレベーターをつかわないでください",
+                "jp": "火事の場合はエレベーターを使わないでください",
                 "meaning": {
                   "id": "Kalau terjadi kebakaran, jangan memakai lift.",
                   "en": "In case of fire, do not use the elevator."
@@ -2306,7 +2304,7 @@
               {
                 "pattern": "hitsuyou-ga-aru",
                 "words": ["hinanbasho", "kakunin-suru", "hitsuyougaarimasu"],
-                "jp": "ひなんばしょをかくにんするひつようがあります",
+                "jp": "ひなんばしょをかくにんする必要があります",
                 "meaning": {
                   "id": "Perlu mengecek tempat evakuasi.",
                   "en": "You need to check the evacuation site."
@@ -2315,7 +2313,7 @@
               {
                 "pattern": "baai-wa",
                 "words": ["rain", "baai", "kunren", "chuushi"],
-                "jp": "あめのばあいはくんれんはちゅうしです",
+                "jp": "雨の場合はくんれんは中止です",
                 "meaning": {
                   "id": "Kalau hujan, latihannya batal.",
                   "en": "If it rains, the drill is cancelled."
@@ -2335,7 +2333,7 @@
           "accept": [
             "^(?:かじ|火事)の(?:ばあい|場合)は(?:えれべーたー)を(?:つかわないで|使わないで)ください$"
           ],
-          "example": "かじのばあいはエレベーターをつかわないでください",
+          "example": "火事の場合はエレベーターを使わないでください",
           "words": ["kaji", "baai", "elevator", "tsukawanaide"]
         },
         {
@@ -2349,7 +2347,7 @@
           "accept": [
             "^(?:ひなんばしょ|避難場所)を(?:かくにんする|確認する)(?:ひつようがあります|必要があります)$"
           ],
-          "example": "ひなんばしょをかくにんするひつようがあります",
+          "example": "ひなんばしょをかくにんする必要があります",
           "words": ["hinanbasho", "kakunin-suru", "hitsuyougaarimasu"]
         },
         {
@@ -2360,28 +2358,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["train", "maniatte", "good-past"],
-          "trains": "te-yokatta",
-          "meaning": {
-            "id": "Syukur saya sempat naik kereta.",
-            "en": "I am glad I made the train."
-          },
-          "tokens": ["でんしゃ", "に", "まにあって", "よかったです"],
-          "distractors": ["くんれん"],
-          "key": "four-350-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["taxi", "notte", "good-past"],
           "trains": "te-yokatta",
           "meaning": {
             "id": "Untung saya naik taksi.",
             "en": "Good thing I took a taxi."
           },
-          "tokens": ["タクシー", "に", "のって", "よかったです"],
-          "distractors": ["くんれん"],
-          "key": "four-353-l06"
+          "tokens": ["タクシー", "に", "乗って", "よかったです"],
+          "distractors": ["逃げる"],
+          "key": "four-351-l06"
         },
         {
           "kind": "drill",
@@ -2403,7 +2388,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-355-l02"
+          "key": "four-353-l02"
         },
         {
           "kind": "drill",
@@ -2414,27 +2399,40 @@
             "id": "Untung saya berangkat dari rumah lebih awal.",
             "en": "Good thing I left home early."
           },
-          "tokens": ["はやく", "いえ", "を", "でて", "よかったです"],
-          "distractors": ["じしん"],
-          "key": "four-367-l06"
+          "tokens": ["早く", "家", "を", "出て", "よかったです"],
+          "distractors": ["逃げる"],
+          "key": "four-354-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ekiin", "kiite", "good-past"],
+          "trains": "te-yokatta",
+          "meaning": {
+            "id": "Untung saya bertanya ke petugas stasiun.",
+            "en": "Good thing I asked the station staff."
+          },
+          "tokens": ["えきいん", "に", "聞いて", "よかったです"],
+          "distractors": ["場合"],
+          "key": "four-368-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kaichuudentou"],
+          "words": ["takai-basho"],
           "meaning": {
-            "id": "senter",
-            "en": "flashlight"
+            "id": "tempat yang tinggi",
+            "en": "high ground"
           },
-          "choices": ["かいちゅうでんとう", "きけん", "かじ"],
+          "choices": ["高い所", "危険", "火事"],
           "answer": 0,
-          "key": "four-368-l04"
+          "key": "four-369-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["nigete"],
-          "jp": "にげて",
+          "jp": "逃げて",
           "choices": [
             {
               "id": "menyelamatkan diri (bentuk て)",
@@ -2450,149 +2448,13 @@
             }
           ],
           "answer": 0,
-          "key": "four-390-l03"
+          "key": "four-391-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hitsuyougaarimasu"],
-          "jp": "ひつようがあります",
-          "choices": [
-            {
-              "id": "perlu",
-              "en": "it is necessary"
-            },
-            {
-              "id": "tidak perlu",
-              "en": "it is not necessary"
-            },
-            {
-              "id": "akan makin menjadi",
-              "en": "will keep becoming"
-            }
-          ],
-          "answer": 0,
-          "key": "four-392-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ekiin", "kiite", "good-past"],
-          "trains": "te-yokatta",
-          "meaning": {
-            "id": "Untung saya bertanya ke petugas stasiun.",
-            "en": "Good thing I asked the station staff."
-          },
-          "tokens": ["えきいん", "に", "きいて", "よかったです"],
-          "distractors": ["かじ"],
-          "key": "four-369-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kiken"],
-          "meaning": {
-            "id": "bahaya",
-            "en": "danger"
-          },
-          "choices": ["きけん", "かいちゅうでんとう", "かじ"],
-          "answer": 0,
-          "key": "four-370-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kaji"],
-          "jp": "かじ",
-          "choices": ["かじ", "きけん", "ばあい"],
-          "answer": 0,
-          "key": "four-393-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["takai-basho"],
-          "jp": "たかいところ",
-          "choices": [
-            {
-              "id": "tempat yang tinggi",
-              "en": "high ground"
-            },
-            {
-              "id": "bahaya",
-              "en": "danger"
-            },
-            {
-              "id": "kebakaran",
-              "en": "fire (in a building)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-395-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["keijiban", "oshirase", "meeting-n", "juumin", "igai", "sanka-dekimasu"],
-          "trains": "igai",
-          "meaning": {
-            "id": "Rapat di pengumuman papan itu juga bisa diikuti orang selain warga.",
-            "en": "People other than residents can also join the meeting on the notice board."
-          },
-          "tokens": [
-            "けいじばん",
-            "の",
-            "おしらせ",
-            "の",
-            "かいぎ",
-            "は",
-            "じゅうみん",
-            "いがい",
-            "も",
-            "さんかできます"
-          ],
-          "distractors": ["くんれん"],
-          "key": "four-371-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tomarimashita"],
-          "meaning": {
-            "id": "berhenti (lampau)",
-            "en": "stopped"
-          },
-          "choices": ["とまりました", "とまれ", "はれてきました"],
-          "answer": 0,
-          "key": "four-372-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kiken"],
-          "jp": "きけん",
-          "choices": [
-            {
-              "id": "bahaya",
-              "en": "danger"
-            },
-            {
-              "id": "senter",
-              "en": "flashlight"
-            },
-            {
-              "id": "kebakaran",
-              "en": "fire (in a building)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-397-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["jiko"],
-          "jp": "じこ",
+          "jp": "事故",
           "choices": [
             {
               "id": "kecelakaan",
@@ -2608,7 +2470,143 @@
             }
           ],
           "answer": 0,
-          "key": "four-405-l03"
+          "key": "four-393-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["keijiban", "oshirase", "meeting-n", "juumin", "igai", "sanka-dekimasu"],
+          "trains": "igai",
+          "meaning": {
+            "id": "Rapat di pengumuman papan itu juga bisa diikuti orang selain warga.",
+            "en": "People other than residents can also join the meeting on the notice board."
+          },
+          "tokens": [
+            "けいじばん",
+            "の",
+            "お知らせ",
+            "の",
+            "かいぎ",
+            "は",
+            "じゅうみん",
+            "いがい",
+            "も",
+            "さんかできます"
+          ],
+          "distractors": ["くんれん"],
+          "key": "four-370-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hitsuyougaarimasu"],
+          "meaning": {
+            "id": "perlu",
+            "en": "it is necessary"
+          },
+          "choices": ["必要があります", "必要はありません", "なっていきます"],
+          "answer": 0,
+          "key": "four-371-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kaji"],
+          "jp": "火事",
+          "choices": ["火事", "危険", "場合"],
+          "answer": 0,
+          "key": "four-394-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["takai-basho"],
+          "jp": "高い所",
+          "choices": [
+            {
+              "id": "tempat yang tinggi",
+              "en": "high ground"
+            },
+            {
+              "id": "bahaya",
+              "en": "danger"
+            },
+            {
+              "id": "kebakaran",
+              "en": "fire (in a building)"
+            }
+          ],
+          "answer": 0,
+          "key": "four-396-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kobe", "minato", "town", "iwareteimasu"],
+          "trains": "to-iwarete-iru",
+          "meaning": {
+            "id": "Kobe disebut kota pelabuhan.",
+            "en": "Kobe is said to be a port town."
+          },
+          "tokens": ["神戸", "は", "港", "の", "町", "だと", "言われています"],
+          "distractors": ["場合"],
+          "key": "four-372-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hinanbasho"],
+          "meaning": {
+            "id": "tempat evakuasi",
+            "en": "evacuation site"
+          },
+          "choices": ["ひなんばしょ", "危険", "火事"],
+          "answer": 0,
+          "key": "four-373-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["maniaimashita"],
+          "jp": "間に合いました",
+          "choices": [
+            {
+              "id": "sempat (lampau)",
+              "en": "made it in time"
+            },
+            {
+              "id": "sedang padat (lampau)",
+              "en": "was crowded"
+            },
+            {
+              "id": "sudah mulai menjadi",
+              "en": "has become"
+            }
+          ],
+          "answer": 0,
+          "key": "four-398-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kiken"],
+          "jp": "危険",
+          "choices": [
+            {
+              "id": "bahaya",
+              "en": "danger"
+            },
+            {
+              "id": "senter",
+              "en": "flashlight"
+            },
+            {
+              "id": "kebakaran",
+              "en": "fire (in a building)"
+            }
+          ],
+          "answer": 0,
+          "key": "four-401-l03"
         }
       ],
       "sessions": [
@@ -2618,30 +2616,30 @@
             "s4-write-b",
             "s4-listen-mix",
             "s4-write-a",
-            "four-350-l06",
+            "four-351-l06",
             "s4-write-a2",
             "s4-match-1",
-            "four-353-l06",
+            "four-353-l02",
             "s4-read-mix",
             "s4-write-b2",
-            "four-355-l02"
+            "four-354-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-367-l06",
-            "four-368-l04",
-            "four-390-l03",
-            "four-392-l02",
-            "four-369-l06",
-            "four-370-l04",
-            "four-393-l02j",
-            "four-395-l03",
-            "four-371-l06",
-            "four-372-l04",
-            "four-397-l02",
-            "four-405-l03"
+            "four-368-l06",
+            "four-369-l04",
+            "four-391-l03",
+            "four-393-l02",
+            "four-370-l06",
+            "four-371-l04",
+            "four-394-l02j",
+            "four-396-l03",
+            "four-372-l06",
+            "four-373-l04",
+            "four-398-l02",
+            "four-401-l03"
           ]
         }
       ]
@@ -2665,7 +2663,7 @@
           "accept": [
             "^(?:かじ|火事)の(?:ばあい|場合)は(?:えれべーたー)を(?:つかわないで|使わないで)ください$"
           ],
-          "example": "かじのばあいはエレベーターをつかわないでください",
+          "example": "火事の場合はエレベーターを使わないでください",
           "words": ["kaji", "baai", "elevator", "tsukawanaide"]
         },
         {
@@ -2679,7 +2677,7 @@
           "accept": [
             "^(?:ひなんばしょ|避難場所)を(?:かくにんする|確認する)(?:ひつようがあります|必要があります)$"
           ],
-          "example": "ひなんばしょをかくにんするひつようがあります",
+          "example": "ひなんばしょをかくにんする必要があります",
           "words": ["hinanbasho", "kakunin-suru", "hitsuyougaarimasu"]
         },
         {
@@ -2693,7 +2691,7 @@
           "accept": [
             "^(?:じしん|地震)の(?:ばあい|場合)は(?:こうえん|公園)に(?:にげて|逃げて)ください$"
           ],
-          "example": "じしんのばあいはこうえんににげてください",
+          "example": "じしんの場合は公園に逃げてください",
           "words": ["jishin", "baai", "park", "nigete"]
         },
         {
@@ -2707,7 +2705,7 @@
           "accept": [
             "^(?:こども|子ども|子供)は(?:さんかする|参加する)(?:ひつようはありません|必要はありません)$"
           ],
-          "example": "こどもはさんかするひつようはありません",
+          "example": "子どもはさんかする必要はありません",
           "words": ["child", "sanka-suru", "hitsuyouwaarimasen"]
         },
         {
@@ -2717,7 +2715,7 @@
             {
               "pattern": "baai-wa",
               "words": ["jishin", "baai", "desk", "under", "enter-te"],
-              "jp": "じしんのばあいはつくえのしたにはいってください",
+              "jp": "じしんの場合はつくえの下に入ってください",
               "meaning": {
                 "id": "Kalau terjadi gempa, masuklah ke bawah meja.",
                 "en": "In case of an earthquake, get under a desk."
@@ -2726,7 +2724,7 @@
             {
               "pattern": "hitsuyou-ga-aru",
               "words": ["hinanbasho", "kakunin-suru", "hitsuyougaarimasu"],
-              "jp": "ひなんばしょをかくにんするひつようがあります",
+              "jp": "ひなんばしょをかくにんする必要があります",
               "meaning": {
                 "id": "Perlu mengecek tempat evakuasi.",
                 "en": "You need to check the evacuation site."
@@ -2738,7 +2736,7 @@
               {
                 "pattern": "baai-wa",
                 "words": ["jishin", "baai", "desk", "under", "enter-te"],
-                "jp": "じしんのばあいはつくえのしたにはいってください",
+                "jp": "じしんの場合はつくえの下に入ってください",
                 "meaning": {
                   "id": "Kalau terjadi gempa, masuklah ke bawah meja.",
                   "en": "In case of an earthquake, get under a desk."
@@ -2747,7 +2745,7 @@
               {
                 "pattern": "hitsuyou-ga-aru",
                 "words": ["hinanbasho", "kakunin-suru", "hitsuyougaarimasu"],
-                "jp": "ひなんばしょをかくにんするひつようがあります",
+                "jp": "ひなんばしょをかくにんする必要があります",
                 "meaning": {
                   "id": "Perlu mengecek tempat evakuasi.",
                   "en": "You need to check the evacuation site."
@@ -2758,7 +2756,7 @@
               {
                 "pattern": "baai-wa",
                 "words": ["rain", "baai", "kunren", "chuushi"],
-                "jp": "あめのばあいはくんれんはちゅうしです",
+                "jp": "雨の場合はくんれんは中止です",
                 "meaning": {
                   "id": "Kalau hujan, latihannya batal.",
                   "en": "If it rains, the drill is cancelled."
@@ -2767,7 +2765,7 @@
               {
                 "pattern": "hitsuyou-ga-aru",
                 "words": ["hinanbasho", "kakunin-suru", "hitsuyougaarimasu"],
-                "jp": "ひなんばしょをかくにんするひつようがあります",
+                "jp": "ひなんばしょをかくにんする必要があります",
                 "meaning": {
                   "id": "Perlu mengecek tempat evakuasi.",
                   "en": "You need to check the evacuation site."
@@ -2778,7 +2776,7 @@
               {
                 "pattern": "baai-wa",
                 "words": ["jishin", "baai", "desk", "under", "enter-te"],
-                "jp": "じしんのばあいはつくえのしたにはいってください",
+                "jp": "じしんの場合はつくえの下に入ってください",
                 "meaning": {
                   "id": "Kalau terjadi gempa, masuklah ke bawah meja.",
                   "en": "In case of an earthquake, get under a desk."
@@ -2787,7 +2785,7 @@
               {
                 "pattern": "hitsuyou-ga-aru",
                 "words": ["water", "junbi-suru", "hitsuyougaarimasu"],
-                "jp": "みずをじゅんびするひつようがあります",
+                "jp": "水をじゅんびする必要があります",
                 "meaning": {
                   "id": "Perlu menyiapkan air.",
                   "en": "You need to prepare water."
@@ -2799,68 +2797,100 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kobe", "minato", "town", "iwareteimasu"],
-          "trains": "to-iwarete-iru",
-          "meaning": {
-            "id": "Kobe disebut kota pelabuhan.",
-            "en": "Kobe is said to be a port town."
-          },
-          "tokens": ["こうべ", "は", "みなと", "の", "まち", "だと", "いわれています"],
-          "distractors": ["にげる"],
-          "key": "palm-411-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kiken"],
-          "jp": "きけん",
-          "choices": [
-            {
-              "id": "bahaya",
-              "en": "danger"
-            },
-            {
-              "id": "senter",
-              "en": "flashlight"
-            },
-            {
-              "id": "kebakaran",
-              "en": "fire (in a building)"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-420-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hashitte"],
-          "meaning": {
-            "id": "berlari (bentuk て)",
-            "en": "running (te-form)"
-          },
-          "choices": ["はしって", "にげて", "ねぼうして"],
-          "answer": 0,
-          "key": "palm-421-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["park", "sakura", "pretty", "iwareteimasu"],
           "trains": "to-iwarete-iru",
           "meaning": {
             "id": "Bunga sakura di taman ini disebut cantik.",
             "en": "The cherry blossoms in this park are said to be beautiful."
           },
-          "tokens": ["この", "こうえん", "の", "さくら", "は", "きれい", "だと", "いわれています"],
-          "distractors": ["くんれん"],
+          "tokens": ["この", "公園", "の", "さくら", "は", "きれい", "だと", "言われています"],
+          "distractors": ["場合"],
           "key": "palm-412-l06"
         },
         {
           "kind": "drill",
+          "type": "L03",
+          "words": ["jiko"],
+          "jp": "事故",
+          "choices": [
+            {
+              "id": "kecelakaan",
+              "en": "accident"
+            },
+            {
+              "id": "bahaya",
+              "en": "danger"
+            },
+            {
+              "id": "tempat yang tinggi",
+              "en": "high ground"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-421-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hitsuyouwaarimasen"],
+          "meaning": {
+            "id": "tidak perlu",
+            "en": "it is not necessary"
+          },
+          "choices": ["必要はありません", "必要があります", "使えません"],
+          "answer": 0,
+          "key": "palm-422-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kouminkan", "town", "old", "building", "iwareteimasu"],
+          "trains": "to-iwarete-iru",
+          "meaning": {
+            "id": "Balai warga ini disebut gedung paling tua di kota ini.",
+            "en": "This community hall is said to be the oldest building in town."
+          },
+          "tokens": [
+            "この",
+            "こうみんかん",
+            "は",
+            "町",
+            "でいちばん",
+            "ふるい",
+            "建物",
+            "だと",
+            "言われています"
+          ],
+          "distractors": ["逃げる"],
+          "key": "palm-413-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L02",
+          "words": ["okuremashita"],
+          "jp": "遅れました",
+          "choices": [
+            {
+              "id": "terlambat (lampau)",
+              "en": "was late"
+            },
+            {
+              "id": "berhenti (lampau)",
+              "en": "stopped"
+            },
+            {
+              "id": "tiba-tiba bertiup",
+              "en": "suddenly started to blow"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-423-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["maniaimashita"],
-          "jp": "まにあいました",
+          "jp": "間に合いました",
           "choices": [
             {
               "id": "sempat (lampau)",
@@ -2876,41 +2906,19 @@
             }
           ],
           "answer": 0,
-          "key": "palm-422-l02"
+          "key": "palm-426-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nebou-suru"],
+          "words": ["kaichuudentou"],
           "meaning": {
-            "id": "kesiangan",
-            "en": "to oversleep"
+            "id": "senter",
+            "en": "flashlight"
           },
-          "choices": ["ねぼうする", "じゅんびする", "にげる"],
+          "choices": ["かいちゅうでんとう", "危険", "火事"],
           "answer": 0,
-          "key": "palm-426-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["okuremashita"],
-          "jp": "おくれました",
-          "choices": [
-            {
-              "id": "terlambat (lampau)",
-              "en": "was late"
-            },
-            {
-              "id": "tiba-tiba bertiup",
-              "en": "suddenly started to blow"
-            },
-            {
-              "id": "sedang padat (lampau)",
-              "en": "was crowded"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-430-l03"
+          "key": "palm-427-l04"
         }
       ],
       "sessions": [
@@ -2919,16 +2927,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-411-l06",
-            "palm-420-l03",
-            "palm-421-l04",
-            "palm-write-b",
             "palm-412-l06",
+            "palm-421-l03",
+            "palm-422-l04",
+            "palm-write-b",
+            "palm-413-l06",
             "palm-write-a2",
-            "palm-422-l02",
+            "palm-423-l02",
             "palm-write-b2",
-            "palm-426-l04",
-            "palm-430-l03"
+            "palm-426-l03",
+            "palm-427-l04"
           ]
         }
       ]
@@ -2950,7 +2958,7 @@
             "en": "Say: if it rains, the drill is cancelled."
           },
           "accept": ["^(?:あめ|雨)の(?:ばあい|場合)は(?:くんれん|訓練)は(?:ちゅうし|中止)です$"],
-          "example": "あめのばあいはくんれんはちゅうしです",
+          "example": "雨の場合はくんれんは中止です",
           "words": ["rain", "baai", "kunren", "chuushi"]
         },
         {
@@ -2964,7 +2972,7 @@
           "accept": [
             "^(?:かいちゅうでんとう|懐中電灯)を(?:じゅんびする|準備する)(?:ひつようがあります|必要があります)$"
           ],
-          "example": "かいちゅうでんとうをじゅんびするひつようがあります",
+          "example": "かいちゅうでんとうをじゅんびする必要があります",
           "words": ["kaichuudentou", "junbi-suru", "hitsuyougaarimasu"]
         },
         {
@@ -2978,7 +2986,7 @@
           "accept": [
             "^(?:じしん|地震)の(?:ばあい|場合)は(?:つくえ|机)の(?:した|下)に(?:はいって|入って)ください$"
           ],
-          "example": "じしんのばあいはつくえのしたにはいってください",
+          "example": "じしんの場合はつくえの下に入ってください",
           "words": ["jishin", "baai", "desk", "under", "enter-te"]
         },
         {
@@ -2992,7 +3000,7 @@
           "accept": [
             "^(?:おみず|お水|みず|水)を(?:じゅんびする|準備する)(?:ひつようがあります|必要があります)$"
           ],
-          "example": "みずをじゅんびするひつようがあります",
+          "example": "水をじゅんびする必要があります",
           "words": ["water", "junbi-suru", "hitsuyougaarimasu"]
         },
         {
@@ -3002,7 +3010,7 @@
             {
               "pattern": "hitsuyou-ga-aru",
               "words": ["water", "junbi-suru", "hitsuyougaarimasu"],
-              "jp": "みずをじゅんびするひつようがあります",
+              "jp": "水をじゅんびする必要があります",
               "meaning": {
                 "id": "Perlu menyiapkan air.",
                 "en": "You need to prepare water."
@@ -3011,7 +3019,7 @@
             {
               "pattern": "baai-wa",
               "words": ["rain", "baai", "kunren", "chuushi"],
-              "jp": "あめのばあいはくんれんはちゅうしです",
+              "jp": "雨の場合はくんれんは中止です",
               "meaning": {
                 "id": "Kalau hujan, latihannya batal.",
                 "en": "If it rains, the drill is cancelled."
@@ -3023,7 +3031,7 @@
               {
                 "pattern": "hitsuyou-ga-aru",
                 "words": ["water", "junbi-suru", "hitsuyougaarimasu"],
-                "jp": "みずをじゅんびするひつようがあります",
+                "jp": "水をじゅんびする必要があります",
                 "meaning": {
                   "id": "Perlu menyiapkan air.",
                   "en": "You need to prepare water."
@@ -3032,7 +3040,7 @@
               {
                 "pattern": "baai-wa",
                 "words": ["rain", "baai", "kunren", "chuushi"],
-                "jp": "あめのばあいはくんれんはちゅうしです",
+                "jp": "雨の場合はくんれんは中止です",
                 "meaning": {
                   "id": "Kalau hujan, latihannya batal.",
                   "en": "If it rains, the drill is cancelled."
@@ -3043,7 +3051,7 @@
               {
                 "pattern": "hitsuyou-ga-aru",
                 "words": ["kaichuudentou", "junbi-suru", "hitsuyougaarimasu"],
-                "jp": "かいちゅうでんとうをじゅんびするひつようがあります",
+                "jp": "かいちゅうでんとうをじゅんびする必要があります",
                 "meaning": {
                   "id": "Perlu menyiapkan senter.",
                   "en": "You need to prepare a flashlight."
@@ -3052,7 +3060,7 @@
               {
                 "pattern": "baai-wa",
                 "words": ["rain", "baai", "kunren", "chuushi"],
-                "jp": "あめのばあいはくんれんはちゅうしです",
+                "jp": "雨の場合はくんれんは中止です",
                 "meaning": {
                   "id": "Kalau hujan, latihannya batal.",
                   "en": "If it rains, the drill is cancelled."
@@ -3063,7 +3071,7 @@
               {
                 "pattern": "hitsuyou-ga-aru",
                 "words": ["water", "junbi-suru", "hitsuyougaarimasu"],
-                "jp": "みずをじゅんびするひつようがあります",
+                "jp": "水をじゅんびする必要があります",
                 "meaning": {
                   "id": "Perlu menyiapkan air.",
                   "en": "You need to prepare water."
@@ -3072,7 +3080,7 @@
               {
                 "pattern": "baai-wa",
                 "words": ["jishin", "baai", "desk", "under", "enter-te"],
-                "jp": "じしんのばあいはつくえのしたにはいってください",
+                "jp": "じしんの場合はつくえの下に入ってください",
                 "meaning": {
                   "id": "Kalau terjadi gempa, masuklah ke bawah meja.",
                   "en": "In case of an earthquake, get under a desk."
@@ -3104,93 +3112,86 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["neboushite"],
+          "words": ["kiken"],
           "meaning": {
-            "id": "kesiangan (bentuk て)",
-            "en": "oversleeping (te-form)"
+            "id": "bahaya",
+            "en": "danger"
           },
-          "choices": ["ねぼうして", "にげて", "はしって"],
+          "choices": ["危険", "かいちゅうでんとう", "火事"],
           "answer": 0,
-          "key": "review-442-l04"
+          "key": "review-443-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kouminkan", "town", "old", "building", "iwareteimasu"],
-          "trains": "to-iwarete-iru",
+          "words": ["sat", "kouminkan", "meeting-n", "toiukotodesu"],
+          "trains": "to-iu-koto",
           "meaning": {
-            "id": "Balai warga ini disebut gedung paling tua di kota ini.",
-            "en": "This community hall is said to be the oldest building in town."
+            "id": "Katanya hari Sabtu ada rapat di balai warga.",
+            "en": "It says there is a meeting at the community hall on Saturday."
           },
-          "tokens": [
-            "この",
-            "こうみんかん",
-            "は",
-            "まち",
-            "でいちばん",
-            "ふるい",
-            "たてもの",
-            "だと",
-            "いわれています"
+          "tokens": ["土曜日", "に", "こうみんかん", "で", "かいぎ", "がある", "と言うことです"],
+          "distractors": ["場合"],
+          "alternatives": [
+            ["こうみんかん", "で", "土曜日", "に", "かいぎ", "がある", "と言うことです"]
           ],
-          "distractors": ["くんれん"],
-          "key": "review-445-l06"
+          "key": "review-446-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["maniaimashita"],
-          "jp": "まにあいました",
-          "choices": [
-            {
-              "id": "sempat (lampau)",
-              "en": "made it in time"
-            },
-            {
-              "id": "sedang padat (lampau)",
-              "en": "was crowded"
-            },
-            {
-              "id": "sudah mulai menjadi",
-              "en": "has become"
-            }
-          ],
-          "answer": 0,
-          "key": "review-443-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["okuremashita"],
-          "jp": "おくれました",
+          "jp": "遅れました",
           "choices": [
             {
               "id": "terlambat (lampau)",
               "en": "was late"
             },
             {
+              "id": "tiba-tiba bertiup",
+              "en": "suddenly started to blow"
+            },
+            {
+              "id": "sedang padat (lampau)",
+              "en": "was crowded"
+            }
+          ],
+          "answer": 0,
+          "key": "review-444-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kondeimashita"],
+          "jp": "こんでいました",
+          "choices": [
+            {
+              "id": "sedang padat (lampau)",
+              "en": "was crowded"
+            },
+            {
               "id": "berhenti (lampau)",
               "en": "stopped"
             },
             {
-              "id": "tiba-tiba bertiup",
-              "en": "suddenly started to blow"
+              "id": "sempat (lampau)",
+              "en": "made it in time"
             }
           ],
           "answer": 0,
-          "key": "review-444-l02"
+          "key": "review-445-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["chikokushimashita"],
+          "words": ["nebou-suru"],
           "meaning": {
-            "id": "terlambat datang",
-            "en": "was late (arrived late)"
+            "id": "kesiangan",
+            "en": "to oversleep"
           },
-          "choices": ["ちこくしました", "ちこくしませんでした", "こんでいました"],
+          "choices": ["ねぼうする", "じゅんびする", "逃げる"],
           "answer": 0,
-          "key": "review-446-l04"
+          "key": "review-447-l04"
         }
       ],
       "sessions": [
@@ -3200,13 +3201,13 @@
             "rev-write-a",
             "rev-listen",
             "rev-match-1",
-            "review-442-l04",
-            "review-445-l06",
+            "review-443-l04",
+            "review-446-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-443-l03",
-            "review-444-l02",
-            "review-446-l04",
+            "review-444-l03",
+            "review-445-l02",
+            "review-447-l04",
             "rev-write-a2",
             "rev-match-3",
             "rev-write-b2",

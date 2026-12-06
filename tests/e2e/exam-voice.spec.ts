@@ -31,7 +31,9 @@ test('ujian: setiap kalimat soal dengar dan baca di ujian Paw punya klip rekaman
               ? (question.prompt?.audioText ?? question.prompt?.jp)
               : undefined
         if (!text || isSilent(kanaOf(text))) continue
-        if (!index.clips[voiceKey(text)]) out.push(`${exam.id}: ${text}`)
+        // Kalimat berkanji diputar dari klip bacaan kananya kalau tidak punya klip sendiri (audioService, G45).
+        if (!index.clips[voiceKey(text)] && !index.clips[voiceKey(kanaOf(text))])
+          out.push(`${exam.id}: ${text}`)
       }
     return [...new Set(out)]
   })
