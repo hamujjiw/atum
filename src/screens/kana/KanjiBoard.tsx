@@ -254,8 +254,12 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                 </div>
               )}
             </dl>
-            <Button block variant="secondary" onClick={() => setWriting(true)}>
-              <Icon name="pencil" size={20} strokeWidth={2.6} />
+            <Button
+              block
+              variant="secondary"
+              icon={<Icon name="pencil" size={22} />}
+              onClick={() => setWriting(true)}
+            >
               {t.kana.tryWrite}
             </Button>
             {words.length > 0 && (
