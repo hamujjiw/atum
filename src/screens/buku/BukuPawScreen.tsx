@@ -1,3 +1,4 @@
+import { FeedSoon } from '@/components/app/FeedSoon'
 import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { Segmented } from '@/components/app/Segmented'
@@ -9,7 +10,7 @@ import {
   watermarkText,
 } from '@/domain/bukuPaw'
 import { nextIncompletePawId, type PawMapCity } from '@/domain/pawMap'
-import { useAdmin } from '@/hooks/useAdmin'
+import { useAdmin, useHomeLearningOpen } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { downloadBukuPawPdf } from '@/services/local/bukuPawPdf'
@@ -29,8 +30,19 @@ export function BukuPawScreen() {
   const fromHome = Boolean((useLocation().state as { fromHome?: boolean } | null)?.fromHome)
   const { auth, user, progress } = useAppState()
   const admin = useAdmin()
+  const homeOpen = useHomeLearningOpen()
   const signedIn = auth.status === 'linked'
-  const allGroups = useMemo(() => bukuPawGroups(course, admin), [admin])
+  // Pengguna biasa hanya melihat Buku Paw yang sudah tersedia; admin tetap melihat semua beserta tanda Segera.
+  const allGroups = useMemo(
+    () =>
+      bukuPawGroups(course, admin)
+        .map((group) => ({
+          ...group,
+          paws: admin ? group.paws : group.paws.filter((paw) => paw.ready),
+        }))
+        .filter((group) => group.paws.length > 0),
+    [admin],
+  )
   const cities = useMemo(
     () =>
       [...new Map(allGroups.map((group) => [group.cityId, group.cityName])).entries()].map(
@@ -73,7 +85,11 @@ export function BukuPawScreen() {
         <IconButton
           icon="chevronLeft"
           label={t.bukuPaw.back}
-          onClick={() => (fromHome ? navigate(-1) : navigate('/ujian/rumah', { replace: true }))}
+          onClick={() =>
+            fromHome
+              ? navigate(-1)
+              : navigate(homeOpen ? '/ujian/rumah' : '/ulangan', { replace: true })
+          }
         />
         <h1 className={styles.topTitle}>{t.bukuPaw.title}</h1>
       </header>
@@ -183,6 +199,7 @@ export function BukuPawScreen() {
             </ul>
           </section>
         ))}
+        <FeedSoon text={t.bukuPaw.moreSoon} />
       </main>
     </div>
   )

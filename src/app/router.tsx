@@ -65,11 +65,7 @@ const routes: RouteObject[] = [
       { path: 'tentang/privasi', element: <AboutPrivacy /> },
       {
         path: 'buku-paw',
-        element: (
-          <RequireHomeLearning>
-            <BukuPawScreen />
-          </RequireHomeLearning>
-        ),
+        element: <BukuPawScreen />,
       },
       { path: 'dengar/:pawId', element: <ListenBookScreen /> },
       {
