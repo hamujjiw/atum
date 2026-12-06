@@ -383,6 +383,45 @@ test('kana retry screen shows each correction on one line at 375 × 667', async 
   )
 })
 
+test('kana listening questions play their audio on their own', async ({ page }) => {
+  const state = accountState('new')
+  delete state.progress.kana
+  delete state.user!.settings.arrivals
+  state.user!.settings.autoAudio = true
+  await seedAccount(page, state)
+  await page.setViewportSize({ width: 375, height: 660 })
+  // Satu kelompok dengan soal dengar-pilih dan satu dengan soal dengar-ketik.
+  for (const kind of ['listen', 'type'] as const) {
+    const group = KANA_GROUPS.find((candidate) =>
+      kanaQuestions([candidate]).some((q) => q.kind === kind),
+    )!
+    const questions = kanaQuestions([group])
+    await page.goto(`/persiapan-kana/belajar/${group.id}`)
+    await tap(page, 'Cek bagian ini').click()
+    await page.evaluate(async () => {
+      const path = '/src/services/index.ts'
+      const { audioService } = await import(/* @vite-ignore */ path)
+      const played: string[] = []
+      ;(window as unknown as { played: string[] }).played = played
+      const play = audioService.play.bind(audioService)
+      audioService.play = (text: string, ...rest: unknown[]) => {
+        played.push(text)
+        return play(text, ...rest)
+      }
+    })
+    await tap(page, 'Lanjut').click()
+    for (const q of questions) {
+      if (q.kind !== 'read') {
+        await expect(page.getByRole('heading', { name: /^Dengar, lalu/ })).toBeVisible()
+        await expect
+          .poll(() => page.evaluate(() => (window as unknown as { played: string[] }).played))
+          .toContain(q.answer)
+      }
+      await tap(page, 'Aku belum tahu').click()
+    }
+  }
+})
+
 test('kana words are short and katakana words are familiar loanwords', () => {
   for (const group of KANA_GROUPS)
     for (const bank of group.banks)

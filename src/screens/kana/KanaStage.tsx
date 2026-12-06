@@ -450,6 +450,14 @@ function KanaPrompt({
   const input = useKanaInput(setValue, question.kind === 'type' && question.script === 'kata', {
     preserveKana: true,
   })
+  const { user } = useAppState()
+  const autoAudio = user?.settings.autoAudio ?? true
+
+  // Soal dengar memutar suaranya sendiri saat tampil, sama seperti soal dengar di pelajaran.
+  useEffect(() => {
+    if (question.kind !== 'read' && autoAudio) audioService.play(question.answer)
+    return () => audioService.stop()
+  }, [question, autoAudio])
 
   return (
     <form
