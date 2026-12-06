@@ -145,7 +145,7 @@ PAW12 = P.build([
                 'Bilang kamu belajar sekitar satu jam.', 'Say you study for about an hour.'),
         P.write('palm-itsu', 'itsu', '{summer-break}は{when-q}からですか', 'Tanya libur musim panas mulai kapan.',
                 'Ask when summer break starts.'),
-        understand('palm-listen', 'listen', [ASK_DAY_OFF, SAY_SUN], [ASK_DAY_OFF, SAY_LATER], [ASK_BREAK, SAY_SUN]),
+        understand('palm-listen', 'listen', [ASK_DAY_OFF, SAY_SUN], [ASK_DAY_OFF, SAT_SUN], [ASK_BEGIN, SAY_SUN]),
     ]),
     step('review', 'Ingat lagi', 'Recall it', [], [
         P.write('review-kara', 'kara', '[{self}は]{mon}から{fri}まで{study-masu}', 'Bilang kamu belajar dari Senin sampai Jumat.',

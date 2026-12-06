@@ -142,8 +142,8 @@ def _build():
                      'Perkenankan saya memperkenalkan teman; kami akan banyak menerima bantuan Anda.',
                      'Allow me to introduce my friend; we will be in your care.', 'kenjougo-tokushu')
     KONTRAST_LINE = L('{teacher}は{ryokan}へ{irasshaimasu}が、{self}は{station}へ{mairimasu}',
-                      'Guru pergi ke penginapan (hormat), sedangkan saya pergi ke stasiun (rendah hati).',
-                      'The teacher goes to the ryokan (honorific), while I go to the station (humble).', 'kenjougo-tokushu')
+                      'Guru pergi ke penginapan (hormat), saya ke stasiun (rendah hati).',
+                      'The teacher goes to the ryokan (honorific), I to the station (humble).', 'kenjougo-tokushu')
     GOENRYO_TEA = L('{goenryonaku}{tea}を{meshiagarimasuka}、{self}が{omochishimasu}',
                     'Jangan sungkan, apakah Anda berkenan minum teh? Biar saya bawakan.',
                     'Please do not hesitate, would you like tea? I will bring it for you.', 'o-shimasu')

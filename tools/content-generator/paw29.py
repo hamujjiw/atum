@@ -67,6 +67,8 @@ CANNOT_CASH = L('{this-n}{machine-n}は{cash-n}で{pay-v}{koto}が{cannot-masen}
                 'You cannot pay with cash at this machine.', 'koto-dekiru')
 CAN_TEN_K = L('{ten-k-yen}を{use-v}{koto}が{can-masu}か', 'Apakah bisa memakai uang sepuluh ribu yen?',
               'Can I use a ten-thousand-yen bill?', 'koto-dekiru')
+CAN_CARD_Q = L('{this-n}{shop}で{card-n}を{use-v}{koto}が{can-masu}か', 'Apakah di toko ini bisa memakai kartu?',
+               'Can I use a card at this shop?', 'koto-dekiru')
 YES_CAN = L('{yes}、{can-masu}', 'Ya, bisa.', 'Yes, you can.', 'koto-dekiru')
 NO_CANNOT = L('{no}、{cannot-masen}', 'Tidak, tidak bisa.', 'No, you cannot.', 'koto-dekiru')
 CAN_SKI = L('{winter}は{ski-n}が{can-masu}', 'Saat musim dingin bisa bermain ski.',
@@ -184,7 +186,7 @@ PAW29 = P.build([
         P.write('palm-mae', 'mae-ni', '{travel}の{before-n}{prep-n}をします',
                 'Bilang sebelum berwisata kamu melakukan persiapan.', 'Say before traveling you make preparations.'),
         understand('palm-listen', 'listen', [CAN_TEN_K, YES_CAN],
-                   [CAN_TEN_K, NO_CANNOT], [BEFORE_SLEEP]),
+                   [CAN_TEN_K, NO_CANNOT], [CAN_CARD_Q, YES_CAN]),
     ]),
     step('review', 'Ingat lagi', 'Recall it', [], [
         P.write('review-can', 'koto-dekiru', '{new}{kanji-n}を{read-v}{koto}が{can-masu}',

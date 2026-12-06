@@ -10,6 +10,7 @@ import { checkPawSessions } from './check-paw-sessions.mjs'
 import { checkCities } from './city-metrics.mjs'
 import { checkN5 } from './kanji/check-n5.mjs'
 import { checkG44 } from './check-g44.mjs'
+import { checkG46 } from './check-g46.mjs'
 import { checkG45, loadKanaOf } from './check-g45.mjs'
 
 const read = (path) =>
@@ -699,6 +700,14 @@ const blueprint = checkCities()
   console.log(
     `Pemeriksaan G44: ${stale.length} soal isian lama, ${stray.length} pengecoh tidak mirip, ${given.length} jawaban ketahuan dari satu kata.`,
   )
+}
+
+// G46 (Pedoman): soal pilih kalimat rapi dan konsisten (butir 1 sampai 5), gagal keras seperti G44.
+{
+  const found = checkG46()
+  for (const f of found)
+    problems.push(`G46 butir ${f.rule}: ${f.paw} ${f.step} ${f.key} (${f.detail})`)
+  console.log(`Pemeriksaan G46: ${found.length} soal pilih kalimat tidak rapi.`)
 }
 
 // G45 (Pedoman): kalimat Paw berkanji seperti tulisan Jepang biasa, dengan bacaan yang pasti.

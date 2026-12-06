@@ -105,7 +105,7 @@ def _build():
                       'Menurut rumor, katanya kedai ramen itu tutup.',
                       'Rumor has it that ramen shop is closing.', 'rashii')
     GYOURETSU_RASHII = L('{netto}によると、{delicious}{raamenya}は{gyouretsu}が{can-v}{rashiiyo}',
-                         'Menurut internet, katanya kedai ramen enak itu selalu ada antrean panjang lho.',
+                         'Kata internet, kedai ramen enak itu selalu antre panjang lho.',
                          'According to the internet, that delicious ramen shop gets a long line.', 'rashii')
     KAZE_MITAI = L('{kumo}が{many-a}し、{wind}が{strong-a}みたいです',
                    'Awannya banyak, dan sepertinya anginnya kencang.',

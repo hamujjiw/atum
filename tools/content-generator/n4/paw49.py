@@ -92,7 +92,7 @@ def _build():
                      'Saya akan mencari tahu apakah besok museum seninya buka atau tidak.',
                      'I will check whether the art museum is open tomorrow.', 'ka-dou-ka')
     SATSUEI_KADOUKA = L('{kaijou}で{photo}が{toreru-n4}かどうか、{uketsuke}で{tashikamemasu}',
-                        'Saya akan memastikan di resepsionis apakah boleh memotret di ruang pameran.',
+                        'Saya akan memastikan di resepsionis apakah boleh memotret di aula.',
                         'I will confirm at reception whether photos can be taken in the venue.', 'ka-dou-ka')
     GAIDO_WAKARANAI = L('{gaido}の{setsumei}が{when-q}か、{understand-masen}',
                         'Saya tidak tahu kapan penjelasan pemandunya dimulai.',

@@ -415,8 +415,8 @@
               "en": "Because of a job transfer, I am moving to Kobe."
             },
             {
-              "id": "Saya memutuskan jalan-jalan di kota Kobe bersama teman.",
-              "en": "I decided to walk around Kobe with a friend."
+              "id": "Saya memutuskan hidup sendiri di Kobe.",
+              "en": "I decided to live alone in Kobe."
             }
           ],
           "answer": 0,
@@ -626,8 +626,8 @@
               "en": "Because of a job transfer, I am moving to Kobe."
             },
             {
-              "id": "Saya memutuskan jalan-jalan di kota Kobe bersama teman.",
-              "en": "I decided to walk around Kobe with a friend."
+              "id": "Saya memutuskan hidup sendiri di Kobe.",
+              "en": "I decided to live alone in Kobe."
             }
           ],
           "answer": 0,
@@ -1254,14 +1254,14 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kobe", "live-v", "kotonishimashita"],
-          "trains": "koto-ni-suru",
-          "choiceTrains": ["koto-ni-naru", "koto-ni-suru"],
-          "jp": "神戸に住むことにしました",
+          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
+          "trains": "koto-ni-naru",
+          "choiceTrains": ["koto-ni-suru", "yotei-da"],
+          "jp": "大家さんとけいやくすることになりました",
           "choices": [
-            "神戸に住むことにしました",
-            "てんきんで神戸へひっこすことになりました",
-            "友だちと神戸の町を歩くことにしました"
+            "大家さんとけいやくすることになりました",
+            "ふどうさんやでアパートを借りることにしました",
+            "土曜日に大家さんとけいやくする予定です"
           ],
           "answer": 0,
           "key": "two-193-l02j"
@@ -1744,7 +1744,7 @@
           "trains": "yotei-da",
           "jp": "明日やくしょで手続きをする予定です",
           "meaning": {
-            "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
+            "id": "Besok saya dijadwalkan mengurus berkas di kantor pemerintah.",
             "en": "Tomorrow I am scheduled to do the paperwork at the city office."
           },
           "decoys": [
@@ -1776,14 +1776,14 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
+          "words": ["kobe", "company", "work-v", "kotoninarimashita"],
           "trains": "koto-ni-naru",
-          "choiceTrains": ["koto-ni-suru", "yotei-da"],
-          "jp": "大家さんとけいやくすることになりました",
+          "choiceTrains": ["koto-ni-naru", "yotei-da"],
+          "jp": "神戸のかいしゃで働くことになりました",
           "choices": [
+            "神戸のかいしゃで働くことになりました",
             "大家さんとけいやくすることになりました",
-            "ふどうさんやでアパートを借りることにしました",
-            "土曜日に大家さんとけいやくする予定です"
+            "来月から神戸のかいしゃで働く予定です"
           ],
           "answer": 0,
           "key": "three-292-l02j"
@@ -2204,20 +2204,20 @@
             [
               {
                 "pattern": "te-hoshii",
+                "words": ["night", "phone-n", "shinaide", "hoshii-te"],
+                "jp": "夜は電話しないでほしいです",
+                "meaning": {
+                  "id": "Malam hari saya ingin kamu tidak menelepon.",
+                  "en": "At night I want you not to call."
+                }
+              },
+              {
+                "pattern": "te-hoshii",
                 "words": ["umbrella", "lend-te", "hoshii-te"],
                 "jp": "かさを貸してほしいです",
                 "meaning": {
                   "id": "Saya ingin kamu meminjamkan payung.",
                   "en": "I want you to lend me an umbrella."
-                }
-              },
-              {
-                "pattern": "te-kurenai",
-                "words": ["bicycle", "lend-te", "moraenai"],
-                "jp": "自転車を貸してもらえない",
-                "meaning": {
-                  "id": "Bisa pinjamin sepedanya?",
-                  "en": "Could you lend me the bicycle?"
                 }
               }
             ]
@@ -2246,6 +2246,92 @@
           "accept": ["^(?:じてんしゃ|自転車)を(?:かして|貸して)(?:もらえない)$"],
           "example": "自転車を貸してもらえない",
           "words": ["bicycle", "lend-te", "moraenai"]
+        },
+        {
+          "key": "s4-read-mix",
+          "kind": "read",
+          "lines": [
+            {
+              "pattern": "te-kurenai",
+              "words": ["bicycle", "lend-te", "moraenai"],
+              "jp": "自転車を貸してもらえない",
+              "meaning": {
+                "id": "Bisa pinjamin sepedanya?",
+                "en": "Could you lend me the bicycle?"
+              }
+            },
+            {
+              "pattern": "te-hoshii",
+              "words": ["tomorrow", "book", "kaeshite", "hoshii-te"],
+              "jp": "明日本を返してほしいです",
+              "meaning": {
+                "id": "Saya ingin kamu mengembalikan buku besok.",
+                "en": "I want you to return the book tomorrow."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "te-kurenai",
+                "words": ["bicycle", "lend-te", "moraenai"],
+                "jp": "自転車を貸してもらえない",
+                "meaning": {
+                  "id": "Bisa pinjamin sepedanya?",
+                  "en": "Could you lend me the bicycle?"
+                }
+              },
+              {
+                "pattern": "te-hoshii",
+                "words": ["tomorrow", "book", "kaeshite", "hoshii-te"],
+                "jp": "明日本を返してほしいです",
+                "meaning": {
+                  "id": "Saya ingin kamu mengembalikan buku besok.",
+                  "en": "I want you to return the book tomorrow."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-kurenai",
+                "words": ["chotto", "help-te", "kurenai"],
+                "jp": "ちょっと手伝ってくれない",
+                "meaning": {
+                  "id": "Bisa bantu aku sebentar?",
+                  "en": "Can you help me for a bit?"
+                }
+              },
+              {
+                "pattern": "te-hoshii",
+                "words": ["tomorrow", "book", "kaeshite", "hoshii-te"],
+                "jp": "明日本を返してほしいです",
+                "meaning": {
+                  "id": "Saya ingin kamu mengembalikan buku besok.",
+                  "en": "I want you to return the book tomorrow."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-kurenai",
+                "words": ["kagi", "kaeshite", "kurenai"],
+                "jp": "かぎを返してくれない",
+                "meaning": {
+                  "id": "Bisa kembalikan kuncinya?",
+                  "en": "Can you give the key back?"
+                }
+              },
+              {
+                "pattern": "te-kurenai",
+                "words": ["bicycle", "lend-te", "moraenai"],
+                "jp": "自転車を貸してもらえない",
+                "meaning": {
+                  "id": "Bisa pinjamin sepedanya?",
+                  "en": "Could you lend me the bicycle?"
+                }
+              }
+            ]
+          ]
         },
         {
           "key": "s4-write-a2",
@@ -2356,21 +2442,6 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["kobe", "company", "work-v", "kotoninarimashita"],
-          "trains": "koto-ni-naru",
-          "choiceTrains": ["koto-ni-naru", "yotei-da"],
-          "jp": "神戸のかいしゃで働くことになりました",
-          "choices": [
-            "神戸のかいしゃで働くことになりました",
-            "大家さんとけいやくすることになりました",
-            "来月から神戸のかいしゃで働く予定です"
-          ],
-          "answer": 0,
-          "key": "four-394-l02j"
-        },
-        {
-          "kind": "drill",
           "type": "L03",
           "words": ["hashigo"],
           "jp": "はしご",
@@ -2389,7 +2460,29 @@
             }
           ],
           "answer": 0,
-          "key": "four-395-l03"
+          "key": "four-394-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["dougu"],
+          "jp": "どうぐ",
+          "choices": [
+            {
+              "id": "alat, perkakas",
+              "en": "tool"
+            },
+            {
+              "id": "tangga lipat",
+              "en": "ladder"
+            },
+            {
+              "id": "kebisingan",
+              "en": "noise"
+            }
+          ],
+          "answer": 0,
+          "key": "four-396-l02"
         },
         {
           "kind": "drill",
@@ -2419,24 +2512,11 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["dougu"],
-          "jp": "どうぐ",
-          "choices": [
-            {
-              "id": "alat, perkakas",
-              "en": "tool"
-            },
-            {
-              "id": "tangga lipat",
-              "en": "ladder"
-            },
-            {
-              "id": "kebisingan",
-              "en": "noise"
-            }
-          ],
+          "words": ["okaeshi"],
+          "jp": "お返し",
+          "choices": ["お返し", "はしご", "どうぐ"],
           "answer": 0,
-          "key": "four-397-l02"
+          "key": "four-397-l02j"
         },
         {
           "kind": "drill",
@@ -2458,7 +2538,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-400-l03"
+          "key": "four-399-l03"
         },
         {
           "kind": "drill",
@@ -2491,11 +2571,11 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["okaeshi"],
-          "jp": "お返し",
-          "choices": ["お返し", "はしご", "どうぐ"],
+          "words": ["moushiwakenai"],
+          "jp": "もうしわけない",
+          "choices": ["もうしわけない", "はしご", "おたがいさま"],
           "answer": 0,
-          "key": "four-398-l02j"
+          "key": "four-402-l02j"
         }
       ],
       "sessions": [
@@ -2509,6 +2589,7 @@
             "s4-write-a2",
             "s4-match-1",
             "four-357-l02",
+            "s4-read-mix",
             "s4-write-b2",
             "four-359-l06"
           ]
@@ -2519,15 +2600,15 @@
             "four-370-l06",
             "four-371-l04",
             "four-392-l05",
-            "four-394-l02j",
-            "four-395-l03",
+            "four-394-l03",
+            "four-396-l02",
             "four-372-l06",
             "four-373-l04",
-            "four-397-l02",
-            "four-400-l03",
+            "four-397-l02j",
+            "four-399-l03",
             "four-374-l06",
             "four-375-l04",
-            "four-398-l02j"
+            "four-402-l02j"
           ]
         }
       ]
@@ -2634,12 +2715,12 @@
             ],
             [
               {
-                "pattern": "te-hoshii",
-                "words": ["tomorrow", "book", "kaeshite", "hoshii-te"],
-                "jp": "明日本を返してほしいです",
+                "pattern": "te-kurenai",
+                "words": ["chotto", "help-te", "kurenai"],
+                "jp": "ちょっと手伝ってくれない",
                 "meaning": {
-                  "id": "Saya ingin kamu mengembalikan buku besok.",
-                  "en": "I want you to return the book tomorrow."
+                  "id": "Bisa bantu aku sebentar?",
+                  "en": "Can you help me for a bit?"
                 }
               },
               {
@@ -2680,7 +2761,7 @@
           "words": ["tomorrow", "yakusho", "tetsuzuki", "do-v", "yotei"],
           "trains": "yotei-da",
           "meaning": {
-            "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
+            "id": "Besok saya dijadwalkan mengurus berkas di kantor pemerintah.",
             "en": "Tomorrow I am scheduled to do the paperwork at the city office."
           },
           "tokens": ["明日", "やくしょ", "で", "手続き", "を", "する", "予定", "です"],
@@ -2914,12 +2995,12 @@
             ],
             [
               {
-                "pattern": "te-kurenai",
-                "words": ["bicycle", "lend-te", "moraenai"],
-                "jp": "自転車を貸してもらえない",
+                "pattern": "te-hoshii",
+                "words": ["umbrella", "lend-te", "hoshii-te"],
+                "jp": "かさを貸してほしいです",
                 "meaning": {
-                  "id": "Bisa pinjamin sepedanya?",
-                  "en": "Could you lend me the bicycle?"
+                  "id": "Saya ingin kamu meminjamkan payung.",
+                  "en": "I want you to lend me an umbrella."
                 }
               },
               {
@@ -2935,20 +3016,20 @@
             [
               {
                 "pattern": "te-kurenai",
+                "words": ["bicycle", "lend-te", "moraenai"],
+                "jp": "自転車を貸してもらえない",
+                "meaning": {
+                  "id": "Bisa pinjamin sepedanya?",
+                  "en": "Could you lend me the bicycle?"
+                }
+              },
+              {
+                "pattern": "te-kurenai",
                 "words": ["chotto", "help-te", "kurenai"],
                 "jp": "ちょっと手伝ってくれない",
                 "meaning": {
                   "id": "Bisa bantu aku sebentar?",
                   "en": "Can you help me for a bit?"
-                }
-              },
-              {
-                "pattern": "te-hoshii",
-                "words": ["umbrella", "lend-te", "hoshii-te"],
-                "jp": "かさを貸してほしいです",
-                "meaning": {
-                  "id": "Saya ingin kamu meminjamkan payung.",
-                  "en": "I want you to lend me an umbrella."
                 }
               }
             ]
