@@ -6,8 +6,10 @@ import {
   columnWidth,
   examChoiceSize,
   letterCount,
+  lineCount,
   properNames,
   sentenceTier,
+  showsFurigana,
   sizeByCount,
   tierRoom,
   tileCase,
@@ -69,6 +71,30 @@ test('lima contoh kalimat pedoman bagian 4a jatuh di tingkat yang benar', () => 
   }
   const long = sentenceTier(groupsOf('日本語が 話せる ように 毎日 練習して います。'), ROMAJI, 324)
   expect([long.level, long.size, long.lines]).toEqual([5, 18, 2])
+})
+
+test('kalimat berbaris-baris turun ke 16 hanya kalau menampilkan furigana', () => {
+  const FURIGANA = { romaji: false, furigana: true }
+  const PLAIN = { romaji: false, furigana: false }
+  const long = groupsOf('日本語が 話せる ように 毎日 練習して います。')
+  expect(showsFurigana(long, FURIGANA)).toBe(true)
+  expect(showsFurigana(long, PLAIN)).toBe(false)
+  expect(showsFurigana(long, { romaji: true, furigana: true })).toBe(false)
+  const ruby = sentenceTier(long, FURIGANA, 324)
+  expect([ruby.level, ruby.size]).toEqual([5, 16])
+  expect(ruby.lines).toBe(lineCount(long, 16, FURIGANA, 324))
+  expect(sentenceTier(long, PLAIN, 324).size).toBe(18)
+  // Teks tanpa kanji: ukuran dan baris sama persis dengan atau tanpa furigana.
+  for (const text of [
+    'どうぞ。',
+    'いらっしゃいませ。',
+    'まいあさ テニス を します。',
+    'きのう ともだち と いっしょに えいが を みて、 それから レストラン で ばんごはん を たべました。',
+  ]) {
+    const on = sentenceTier(groupsOf(text), FURIGANA, 324)
+    const off = sentenceTier(groupsOf(text), PLAIN, 324)
+    expect([text, on.level, on.size, on.lines]).toEqual([text, off.level, off.size, off.lines])
+  }
 })
 
 test('tanpa romaji kalimat lebih sering muat dan tingkat tidak lebih tinggi', () => {

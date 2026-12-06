@@ -298,15 +298,30 @@ export function sentenceTier(
         room,
       }
   }
+  // Kalimat berbaris-baris yang menampilkan furigana: tiap baris bertambah satu baris bacaan, jadi hurufnya turun ke
+  // batas bawah supaya tinggi kalimat tidak mendorong soal keluar layar (375 x 660). Kalimat tanpa furigana tetap 18.
+  const size = showsFurigana(groups, reading) ? SIZE_FLOOR : 18
   return {
     level: 5,
     cat: 40,
-    size: 18,
+    size,
     bubble: false,
     buttonAt: 'header',
-    lines: lineCount(groups, 18, reading, column),
+    lines: lineCount(groups, size, reading, column),
     room: column,
   }
+}
+
+/** Teks ini menampilkan furigana: ada kanji berbacaan dan furigana menyala (romaji mengganti furigana). */
+export function showsFurigana(
+  groups: readonly (readonly LetterUnit[])[],
+  reading: Reading,
+): boolean {
+  return (
+    reading.furigana &&
+    !reading.romaji &&
+    groups.some((group) => group.some((unit) => unit.kind === 'kanji' && Boolean(unit.kana)))
+  )
 }
 
 /** Satu baris kalimat dengan ruang tertentu (jawaban umpan balik, isian, contoh di kartu belajar). */
