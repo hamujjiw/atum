@@ -289,15 +289,24 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
       )
       .map((rt) => cssRect(rt))
       .filter((r) => r.width > 0 && r.height > 0)
+    // Padding fase 3 bisa memindah ubin atau kata ke baris lain, jadi batas kartunya juga diukur ulang di posisi
+    // akhirnya. Batas lama membuat bacaan yang aman terlihat keluar dan base melebar tanpa perlu.
+    const scopeClip = clipBoundsBetween(group.scope, document.body, 1, vw)
     for (const item of group.measured) {
       if (!item.track) continue
       const tr = cssRect(item.track)
+      const clip = clipBoundsBetween(
+        item.ruby.parentElement,
+        group.scope,
+        scopeClip.left,
+        scopeClip.right,
+      )
       let padL = item.padL
       let padR = item.padR
-      if (tr.left < item.clip.left && padL < item.layout.overLeft)
-        padL = Math.min(item.layout.overLeft, padL + (item.clip.left - tr.left))
-      if (tr.right > item.clip.right && padR < item.layout.overRight)
-        padR = Math.min(item.layout.overRight, padR + (tr.right - item.clip.right))
+      if (tr.left < clip.left && padL < item.layout.overLeft)
+        padL = Math.min(item.layout.overLeft, padL + (clip.left - tr.left))
+      if (tr.right > clip.right && padR < item.layout.overRight)
+        padR = Math.min(item.layout.overRight, padR + (tr.right - clip.right))
       for (const r of foreign) {
         if (Math.min(r.bottom, tr.bottom) - Math.max(r.top, tr.top) <= 1) continue
         if (r.left + r.width / 2 >= tr.left + tr.width / 2) {
