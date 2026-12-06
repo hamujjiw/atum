@@ -12,7 +12,6 @@ import type { CityView } from '@/domain/courseView'
 import {
   buildPawMap,
   isPawMapCity,
-  PAW_MAP_CITY,
   pawCityFinalStage,
   pawOfNode,
   pawStepPath,
@@ -390,7 +389,7 @@ function HomeMap() {
             total={view.cities.length}
             onChange={() => navigate('/kota')}
           />
-          {city.meta.id === PAW_MAP_CITY && (
+          {pawCity && (
             <Button
               variant="secondary"
               icon={<Icon name="book" size={18} />}
