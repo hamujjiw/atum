@@ -18,6 +18,21 @@ if (import.meta.env.PROD && !import.meta.env.VITE_MEMORY_ROUTER && 'serviceWorke
   })
 }
 
+// Tab yang masih memuat versi lama meminta potongan kode yang sudah dihapus setelah deploy baru. Muat ulang sekali
+// supaya mendapat versi terbaru; jeda 10 detik mencegah muat ulang berulang kalau berkasnya memang rusak.
+window.addEventListener('vite:preloadError', (event) => {
+  const key = 'atum:reload-after-deploy'
+  try {
+    const last = Number(sessionStorage.getItem(key) ?? 0)
+    if (Date.now() - last < 10_000) return
+    sessionStorage.setItem(key, String(Date.now()))
+  } catch {
+    return
+  }
+  event.preventDefault()
+  location.reload()
+})
+
 const { default: Entry } = __MAINTENANCE_LOCK__
   ? await import('./app/Maintenance')
   : await import('./app/NormalApp')
