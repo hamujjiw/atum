@@ -7,6 +7,7 @@ import type {
 } from './content'
 import {
   CONTRAST_PARTICLES,
+  isJpSentence,
   rankDistractors,
   scoreJpDistractor,
   scoreMeaningDistractor,
@@ -264,10 +265,14 @@ export function selectSmartDistractors(
   mode: 'jp' | 'meaning',
   count = 3,
 ): string[] {
+  // Pedoman G44: pilihan sejajar bentuknya. Kata lepas tidak pernah jadi pengecoh kalimat, dan sebaliknya; kalau
+  // pengecoh sebangun kurang, bentuk soal itu tidak dipakai.
+  const sentence = isJpSentence(entry.jp)
   const others = bank.filter(
     (other) =>
       choiceKey(other.jp) !== choiceKey(entry.jp) &&
-      choiceKey(other.meaning) !== choiceKey(entry.meaning),
+      choiceKey(other.meaning) !== choiceKey(entry.meaning) &&
+      isJpSentence(other.jp) === sentence,
   )
   const ranked = rankDistractors(others, (other) =>
     mode === 'jp'
