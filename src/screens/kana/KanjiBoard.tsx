@@ -28,6 +28,7 @@ import { useAppState } from '@/hooks/useAppState'
 import { audioService } from '@/services'
 import { citySigns, course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
+import { KanjiWrite } from './KanjiWrite'
 import styles from './KanaTable.module.css'
 
 const kanji = kanjiOrder(itemsById)
@@ -53,7 +54,12 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   const { srs, progress } = useAppState()
   const view = useCourseView()
   const admin = useAdmin()
-  const [open, setOpen] = useState<Item | null>(null)
+  const [open, setOpenKanji] = useState<Item | null>(null)
+  const [writing, setWriting] = useState(false)
+  const setOpen = (item: Item | null) => {
+    setOpenKanji(item)
+    setWriting(false)
+  }
 
   const level = (id: string) => srs.items[id]?.lvl ?? 0
   const wordLevel = (jp: string) => srs.kanji?.[kanjiWordId(jp)]?.lvl ?? 0
@@ -210,7 +216,8 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
       )}
 
       <BottomSheet open={open !== null} onClose={() => setOpen(null)}>
-        {open && (
+        {open && writing && <KanjiWrite kanji={open} onClose={() => setWriting(false)} />}
+        {open && !writing && (
           <div className={styles.sheet}>
             <div className={styles.sheetHero}>
               <div className={styles.sheetPlay}>
@@ -247,6 +254,14 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                 </div>
               )}
             </dl>
+            <Button
+              block
+              variant="secondary"
+              icon={<Icon name="pencil" size={22} />}
+              onClick={() => setWriting(true)}
+            >
+              {t.kana.tryWrite}
+            </Button>
             {words.length > 0 && (
               <div className={styles.example}>
                 <span className={page.micro}>{t.teach.usedIn}</span>
