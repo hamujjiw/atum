@@ -7,7 +7,7 @@ import { tokenize } from '@/domain/hints'
 import { displayGlossary, readingOf } from '@/services/local/contentService'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { TeachCard } from './TeachCard'
-import { BottomSheet, Button, Cat, Jp } from '@/components/ui'
+import { BottomSheet, Button, Cat, Icon, Jp } from '@/components/ui'
 import type { Card, Item, RomajiMode } from '@/domain/content'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
@@ -133,7 +133,7 @@ function PatternCard({
   return (
     <section className={styles.patternCard}>
       <header className={styles.patternIntro}>
-        {card.inline ? (
+        {card.inline && card.use ? null : card.inline ? (
           <h1
             className={styles.patternTitle}
             lang="ja"
@@ -155,14 +155,19 @@ function PatternCard({
             </button>
           </h1>
         )}
-        {(card.inline ? card.body : summary) && (
-          <p className={styles.patternSummary}>
-            {card.inline
-              ? card.body
-                  .split(/(は)/)
-                  .map((part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part))
-              : summary}
-          </p>
+        {card.inline && card.use && <h1 className={styles.patternUse}>{card.use}</h1>}
+        {card.inline && card.use ? (
+          <PatternRules body={card.body} />
+        ) : (
+          (card.inline ? card.body : summary) && (
+            <p className={styles.patternSummary}>
+              {card.inline
+                ? card.body
+                    .split(/(は)/)
+                    .map((part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part))
+                : summary}
+            </p>
+          )
         )}
       </header>
       {card.inline
@@ -180,6 +185,68 @@ function PatternCard({
         </BottomSheet>
       )}
     </section>
+  )
+}
+
+const JP_RUN = /([\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}ー〜]+)/u
+
+function withJp(text: string) {
+  return text.split(JP_RUN).map((part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part))
+}
+
+/** Teks Jepang dengan bagian dalam [ ] diberi warna. */
+function marked(text: string) {
+  return text.split(/\[(.+?)\]/).map((part, index) =>
+    index % 2 ? (
+      <mark key={index}>
+        <Jp>{part}</Jp>
+      </mark>
+    ) : (
+      part && <Jp key={index}>{part}</Jp>
+    ),
+  )
+}
+
+/**
+ * Baris aturan kartu pola. "label: A → B" menampilkan perubahan bentuk (bagian B yang berubah
+ * diberi warna), "label: teks Jepang" menampilkan satu bentuk, baris lain jadi catatan kecil.
+ */
+function PatternRules({ body }: { body: string }) {
+  return (
+    <div className={styles.patternRules}>
+      {body.split('\n').map((line) => {
+        const match = /^([^:]*):\s*(.+)$/.exec(line)
+        const [, label = '', value = ''] = match ?? []
+        const arrow = /^(.+?)\s*→\s*(.+)$/.exec(value)
+        if (!match || (!arrow && /[A-Za-z]/.test(value)))
+          return (
+            <p key={line} className={styles.patternNote}>
+              {withJp(line)}
+            </p>
+          )
+        let shown = <span lang="ja">{marked(value)}</span>
+        if (arrow) {
+          const [, from = '', to = ''] = arrow
+          let same = 0
+          while (same < from.length && from[same] === to[same]) same++
+          shown = (
+            <>
+              <Jp>{from.replace(/[[\]]/g, '')}</Jp>
+              <Icon name="chevronRight" size={16} strokeWidth={3} />
+              <span lang="ja">
+                {marked(to.includes('[') ? to : `${to.slice(0, same)}[${to.slice(same)}]`)}
+              </span>
+            </>
+          )
+        }
+        return (
+          <dl key={line} data-arrow={arrow ? '' : undefined}>
+            <dt>{withJp(label)}</dt>
+            <dd>{shown}</dd>
+          </dl>
+        )
+      })}
+    </div>
   )
 }
 

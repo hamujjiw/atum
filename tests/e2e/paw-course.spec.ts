@@ -115,7 +115,9 @@ for (const paw of only) {
               await next()
             }
           } else if ('pattern' in card) {
-            await expect(page.getByRole('heading', { name: card.title })).toBeVisible()
+            await expect(
+              page.getByRole('heading', { name: card.use?.id ?? card.title, exact: true }),
+            ).toBeVisible()
             await expect(button(page, `Dengarkan ${card.examples[0]!.jp}`)).toBeVisible()
             await capture(`02-pattern-${card.pattern}`)
             await next()

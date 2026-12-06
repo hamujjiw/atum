@@ -62,6 +62,7 @@ function cardsFor(step: CoursePawStep): Card[] {
       {
         kind: 'pattern',
         title: card.title,
+        use: card.use && local(card.use),
         body: local(card.body),
         inline: true,
         examples: card.examples.map(({ jp, meaning }) => ({

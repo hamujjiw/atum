@@ -13,7 +13,7 @@ export type CoursePawLine = { pattern: string | null; words: string[]; jp: strin
 type Card =
   | { words: string[] }
   | { carrier: string }
-  | { pattern: string; title: string; body: Text; examples: CoursePawLine[] }
+  | { pattern: string; title: string; use?: Text; body: Text; examples: CoursePawLine[] }
 export type CoursePawWrite = {
   key: string
   kind: 'write'
