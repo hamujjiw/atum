@@ -172,6 +172,8 @@ export type Card =
   | {
       kind: 'pattern'
       title: string
+      /** Kapan pola dipakai, dalam satu kalimat biasa; tampil sebelum cara membentuknya. */
+      use?: string
       body: string
       inline?: boolean
       examples: { jp: string; meaning: string; audioText: string }[]

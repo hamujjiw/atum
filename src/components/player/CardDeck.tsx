@@ -7,7 +7,7 @@ import { tokenize } from '@/domain/hints'
 import { displayGlossary, readingOf } from '@/services/local/contentService'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { TeachCard } from './TeachCard'
-import { BottomSheet, Button, Cat, Jp } from '@/components/ui'
+import { BottomSheet, Button, Cat, Icon, Jp } from '@/components/ui'
 import type { Card, Item, RomajiMode } from '@/domain/content'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
@@ -133,7 +133,7 @@ function PatternCard({
   return (
     <section className={styles.patternCard}>
       <header className={styles.patternIntro}>
-        {card.inline ? (
+        {card.inline && card.use ? null : card.inline ? (
           <h1
             className={styles.patternTitle}
             lang="ja"
@@ -155,14 +155,19 @@ function PatternCard({
             </button>
           </h1>
         )}
-        {(card.inline ? card.body : summary) && (
-          <p className={styles.patternSummary}>
-            {card.inline
-              ? card.body
-                  .split(/(は)/)
-                  .map((part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part))
-              : summary}
-          </p>
+        {card.inline && card.use && <h1 className={styles.patternUse}>{card.use}</h1>}
+        {card.inline && card.use ? (
+          <PatternRules body={card.body} />
+        ) : (
+          (card.inline ? card.body : summary) && (
+            <p className={styles.patternSummary}>
+              {card.inline
+                ? card.body
+                    .split(/(は)/)
+                    .map((part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part))
+                : summary}
+            </p>
+          )
         )}
       </header>
       {card.inline
@@ -180,6 +185,45 @@ function PatternCard({
         </BottomSheet>
       )}
     </section>
+  )
+}
+
+/** Baris aturan berbentuk "label: A → B"; bagian B yang berubah dari A diberi warna. */
+function PatternRules({ body }: { body: string }) {
+  return (
+    <div className={styles.patternRules}>
+      {body.split('\n').map((line) => {
+        const match = /^(.*?):\s*(.+?)\s*→\s*(.+)$/.exec(line)
+        if (!match)
+          return (
+            <p key={line} className={styles.patternNote}>
+              {line
+                .split(/([\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]+)/u)
+                .map((part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part))}
+            </p>
+          )
+        const [, label = '', from = '', to = ''] = match
+        let same = 0
+        while (same < from.length && from[same] === to[same]) same++
+        return (
+          <dl key={line}>
+            <dt>
+              {label
+                .split(/([\p{Script=Hiragana}\p{Script=Katakana}]+)/u)
+                .map((part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part))}
+            </dt>
+            <dd>
+              <Jp>{from}</Jp>
+              <Icon name="chevronRight" size={16} strokeWidth={3} />
+              <Jp>
+                {to.slice(0, same)}
+                <mark>{to.slice(same)}</mark>
+              </Jp>
+            </dd>
+          </dl>
+        )
+      })}
+    </div>
   )
 }
 
