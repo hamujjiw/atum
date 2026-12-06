@@ -121,8 +121,9 @@ def _build():
     groups = {
         'case': ['jishin', 'kaji', 'baai', 'kunren'],
         'escape': ['nigeru-v', 'nigete', 'tsukawanaide', 'takai-basho'],
-        'need': ['hitsuyou', 'hitsuyougaarimasu', 'hitsuyouwaarimasen', 'hinanbasho'],
-        'tools': ['junbi-suru', 'kaichuudentou', 'kiken', 'tomare'],
+        # ひつよう dan ひつようがあります sama-sama "perlu", jadi dipisah ke dua kelompok pasangan (G20).
+        'need': ['junbi-suru', 'hitsuyougaarimasu', 'hitsuyouwaarimasen', 'hinanbasho'],
+        'tools': ['hitsuyou', 'kaichuudentou', 'kiken', 'tomare'],
         'command': ['nigero', 'mamore', 'ike', 'tomare'],
     }
 
