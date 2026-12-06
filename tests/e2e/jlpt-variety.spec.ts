@@ -345,3 +345,19 @@ test('ulangan SRS: urutan tidak mengulang target kata berurutan dan level tinggi
     expect(sharesTargetVocab(review[i - 1]!, review[i]!)).toBe(false)
   }
 })
+
+test('pengecoh G44: soal kalimat hasil acak tidak pernah memakai kata lepas sebagai pilihan (ujian tahap 29)', async () => {
+  const { readFileSync } = await import('node:fs')
+  const { isJpSentence } = await import('../../src/domain/jlptDistractors.ts')
+  const exam = JSON.parse(readFileSync('content/exams/tahap-29-ujian.json', 'utf8')) as {
+    questions: Question[]
+  }
+  // Dulu 出発 bisa muncul di antara pilihan kalimat soal dengar hasil acak.
+  for (let run = 0; run < 200; run++) {
+    for (const question of varyTest(exam.questions, () => true)) {
+      if (question.type !== 'L02' && question.type !== 'L04') continue
+      const units = new Set(question.choices.map(isJpSentence))
+      expect(units.size, `${question.id}: ${question.choices.join(' / ')}`).toBe(1)
+    }
+  }
+})

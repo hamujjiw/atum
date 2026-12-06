@@ -127,6 +127,9 @@ interface JpFeatures {
 // dihitung sekali saja. Teksnya berasal dari konten yang terbatas.
 const jpCache = new Map<string, JpFeatures>()
 
+/** Kalimat atau kata/frasa tunggal, menurut ciri yang sama dengan skor pengecoh. */
+export const isJpSentence = (jp: string) => jpFeatures(jp).sentence
+
 function jpFeatures(jp: string): JpFeatures {
   let found = jpCache.get(jp)
   if (!found) {
