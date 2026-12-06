@@ -186,3 +186,30 @@ for (const account of ['new', 'migrated'] as Account[]) {
       .toBe(1)
   })
 }
+
+test('aktivitas: tombol Kafe & cerita juga ada di kota Paw selain Fukuoka', async ({ page }) => {
+  const state = accountState('new')
+  for (const paw of mapPaws) state.progress.lessons[`${paw.id}:palm`] = completed()
+  state.user!.settings.city = 'hiroshima'
+  await seedAccount(page, state)
+  await page.goto('/belajar')
+  await page.getByRole('button', { name: 'Jelajahi Hiroshima', exact: true }).click()
+  await page.keyboard.press('Escape')
+  await expect(page.getByText('Hiroshima', { exact: true }).first()).toBeVisible()
+  await page.getByRole('button', { name: 'Kafe & cerita', exact: true }).click()
+  const sheet = page.getByRole('dialog', { name: 'Kafe & cerita' })
+  await expect(sheet.getByRole('button', { name: story.title, exact: true })).toBeVisible()
+})
+
+test('aktivitas: admin melihat kafe dan semua cerita tanpa progres', async ({ page }) => {
+  const state = accountState('new')
+  state.auth = { ...state.auth, admin: true }
+  state.user!.settings.city = 'fukuoka'
+  await seedAccount(page, state)
+  await page.goto('/belajar')
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: 'Kafe & cerita', exact: true }).click()
+  const sheet = page.getByRole('dialog', { name: 'Kafe & cerita' })
+  await expect(sheet.getByRole('button', { name: 'Pesan di kafe', exact: true })).toBeVisible()
+  await expect(sheet.getByRole('button', { name: story.title, exact: true })).toBeVisible()
+})

@@ -2,6 +2,7 @@ import page from '@/components/app/Page.module.css'
 import { BottomSheet, Button, Icon } from '@/components/ui'
 import { CAFE_CHECK_PATH, CAFE_PATH, cafeAvailable, cafeCheckReady } from '@/domain/cafe'
 import { inPawMapCity, unitDone } from '@/domain/pawMap'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useNow } from '@/hooks/useNow'
 import { course, storyOf } from '@/services/local/contentService'
@@ -12,12 +13,15 @@ export function ActivitiesSheet({ open, onClose }: { open: boolean; onClose: () 
   const { progress } = useAppState()
   const now = useNow()
   const navigate = useNavigate()
-  const cafe = cafeAvailable(course, progress)
+  const admin = useAdmin()
+  const cafe = admin || cafeAvailable(course, progress)
   const stories = course.stages
     .flatMap((stage) => stage.units)
     .flatMap((unit) => {
       const story = storyOf(unit.id)
-      return story && inPawMapCity(course, unit.id) && unitDone(course, progress, unit.id)
+      return story &&
+        inPawMapCity(course, unit.id) &&
+        (admin || unitDone(course, progress, unit.id))
         ? [story]
         : []
     })
@@ -34,7 +38,7 @@ export function ActivitiesSheet({ open, onClose }: { open: boolean; onClose: () 
             {t.cafe.practiceTitle}
           </Button>
         )}
-        {cafe && cafeCheckReady(progress, now) && (
+        {cafe && (admin || cafeCheckReady(progress, now)) && (
           <Button variant="secondary" block onClick={() => navigate(CAFE_CHECK_PATH)}>
             {t.cafe.delayedTitle}
           </Button>
