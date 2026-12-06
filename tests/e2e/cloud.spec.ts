@@ -1041,6 +1041,20 @@ test('akun: akun baru tanpa progres mulai dari kenalan dan langsung tersimpan', 
   await expect.poll(() => server.tables.profiles.get(RINA.id)?.display_name).toBe('Rina')
 })
 
+// Buku Paw tidak dijaga RequireUser: akun yang belum kenalan tetap lewat kenalan walau ada ?dari=.
+test('akun: akun baru dengan tujuan kembali tetap mulai dari kenalan', async ({ page }) => {
+  await fakeSupabase(page, [RINA])
+  await start(page)
+  await page.goto(`/masuk?mode=masuk&dari=${encodeURIComponent('/buku-paw')}`)
+  await page.getByLabel('Email').fill(RINA.email)
+  await page.getByLabel('Kata sandi', { exact: true }).fill(RINA.password)
+  await page.locator('form').getByRole('button', { name: 'Masuk', exact: true }).click()
+  await expect(page).toHaveURL(/\/kenalan/)
+  // Tautan konfirmasi email dengan sesi yang sama juga berakhir di kenalan, bukan di Buku Paw.
+  await page.goto(`/masuk/lanjut?dari=${encodeURIComponent('/buku-paw')}`)
+  await expect(page).toHaveURL(/\/kenalan/)
+})
+
 test('akun: kata sandi salah memberi pesan yang jelas', async ({ page }) => {
   await fakeSupabase(page, [RINA])
   await start(page)
