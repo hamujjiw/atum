@@ -25,13 +25,37 @@ def _pattern_steps(old):
     return out
 
 
-def groups_of(words):
-    """Kata dibagi per empat untuk soal pasangan; sisa kurang dari tiga digabung ke kelompok sebelumnya."""
+def groups_of(words, words_by_key=None):
+    """Kata dibagi per empat untuk soal pasangan; sisa kurang dari tiga digabung ke kelompok sebelumnya. Dengan
+    `words_by_key`, kata yang artinya sama dengan kata lain di kelompok itu (G20, misalnya ひつよう dan ひつようがあります
+    sama-sama "perlu") ditukar dengan kata sesudahnya, supaya ubin pasangan tidak kembar."""
+    words = list(words)
+    meaning = lambda k: (words_by_key or {}).get(k, {}).get('meaning', {}).get('id', k)  # noqa: E731
+    if words_by_key:
+        for j in range(len(words)):
+            start = j - j % 4
+            if meaning(words[j]) not in {meaning(w) for w in words[start:j]}:
+                continue
+            swap = next((m for m in range(j + 1, len(words))
+                         if meaning(words[m]) not in {meaning(w) for w in words[start:j]}), None)
+            if swap is not None:
+                words[j], words[swap] = words[swap], words[j]
     groups = [words[j:j + 4] for j in range(0, len(words), 4)]
     if len(groups) > 1 and len(groups[-1]) < 3:
         tail = groups.pop()
         groups[-1] = groups[-1] + tail
     return groups
+
+
+def assert_distinct_matches(paw):
+    """G20: ubin soal pasangan tidak boleh kembar artinya. Generator gagal daripada meloloskan soal cacat."""
+    meaning = {w['key']: w['meaning']['id'] for w in paw['words']}
+    for st in paw['steps']:
+        for q in st['exercises']:
+            if q.get('kind') != 'match':
+                continue
+            known = [meaning[k] for k in q['words'] if k in meaning]
+            assert len(known) == len(set(known)), f"{paw['id']} {q['key']}: arti ubin pasangan kembar {known}"
 
 
 def _word_first(carriers, fingers, words_by_key):
@@ -239,7 +263,7 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
             dict(copy.deepcopy(wb[-1]), key='s3-write-b'),
             *([dict(copy.deepcopy(wa[1]), key='s3-write-a2')] if len(wa) > 1 else []),
             # Satu pasangan saja: dua L05 dalam satu sesi tidak boleh.
-            match('s3-match-1', list(groups_of(introduced)[0])),
+            match('s3-match-1', list(groups_of(introduced, words_by_key)[0])),
         ]
         three = step('three', 'Ulang dan kanji', 'Review and kanji', three_cards, three_ex)
         four = step('four', 'Latihan gabungan', 'Mixed practice', [], [
@@ -252,7 +276,7 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
             tidy_understand('s4-read-mix', 'read', [lb[1], la[1]], [lb[0], la[0]], [lb[2 % len(lb)], la[2 % len(la)]], pools=(la, lb), words=words_by_key),
             dict(copy.deepcopy(wa[1 % len(wa)]), key='s4-write-a2'),
             dict(copy.deepcopy(wb[1 % len(wb)]), key='s4-write-b2'),
-            *(match(f's4-match-{n + 1}', g) for n, g in enumerate(practice or [list(groups_of(introduced)[-1])])),
+            *(match(f's4-match-{n + 1}', g) for n, g in enumerate(practice or [list(groups_of(introduced, words_by_key)[-1])])),
         ])
         palm = step('palm', 'Tantangan', 'Challenge', [], [
             dict(copy.deepcopy(wa[1 % len(wa)]), key='palm-write-a'),
@@ -261,7 +285,7 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
             dict(copy.deepcopy(wb[2 % len(wb)]), key='palm-write-b2'),
             tidy_understand('palm-listen', 'listen', [la[0], lb[1]], [lb[0], la[1]], [la[1], lb[0]], pools=(la, lb), words=words_by_key),
         ])
-        groups = groups_of(introduced)
+        groups = groups_of(introduced, words_by_key)
         review = step('review', 'Ingat lagi', 'Recall it', [], [
             dict(copy.deepcopy(wa[-1]), key='rev-write-a'),
             *([understand('rev-read-a', 'read', [la[2]], [la[0]], [lb[1]])] if len(la) > 2 else []),
@@ -290,6 +314,8 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
             'patterns': {k: pattern_meta[k] for k in (key_a, key_b)},
             'steps': [one, two, three, four, palm, review],
         })
+    for paw in paws:
+        assert_distinct_matches(paw)
     if with_sessions:
         attach_n4_sessions(paws, assume_clips=assume_clips, prior_paws=prior_paws, roles=roles)
     return paws

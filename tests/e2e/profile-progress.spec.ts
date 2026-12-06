@@ -290,6 +290,8 @@ for (const city of ['hiroshima', 'okayama'].filter((id) => !HIDDEN_CITIES.includ
     state.user!.settings.city = city
     state.progress.units[`tiket-${city}`] = { status: 'completed' }
     const level = city === 'hiroshima' ? 'N5' : 'N4'
+    // N4 dibobot Okayama dan Kobe sejak Kobe rilis: 4 dari 16 unit Okayama menjadi 13%, bukan 25%.
+    const percent = level === 'N5' ? 11 : 13
     const units = course.stages
       .filter((stage) => stage.city === city)
       .flatMap((stage) => stage.units)
@@ -301,16 +303,14 @@ for (const city of ['hiroshima', 'okayama'].filter((id) => !HIDDEN_CITIES.includ
     await expect(journey.getByRole('progressbar')).toHaveCount(1)
     await expect(
       journey.getByRole('progressbar', {
-        name: `${level} · ${level === 'N5' ? 11 : 25}%`,
+        name: `${level} · ${percent}%`,
       }),
-    ).toHaveAttribute('aria-valuenow', level === 'N5' ? '11' : '25')
+    ).toHaveAttribute('aria-valuenow', String(percent))
     await expect(journey.getByRole('progressbar')).toHaveAttribute(
       'aria-valuetext',
       new RegExp(`${city === 'hiroshima' ? 'Hiroshima' : 'Okayama'}: 4 dari`),
     )
-    await expect(
-      journey.getByRole('heading', { name: `${level} · ${level === 'N5' ? 11 : 25}%` }),
-    ).toBeVisible()
+    await expect(journey.getByRole('heading', { name: `${level} · ${percent}%` })).toBeVisible()
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
     expect(saved.progress.units['f-u1']).toBeUndefined()
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)

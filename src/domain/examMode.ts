@@ -243,7 +243,7 @@ const pawNumber = (id: string) => Number(id.replace('paw-', ''))
 
 /**
  * Paw level itu yang sudah selesai. Simulasi terbuka setelah semuanya selesai; selama ada Paw dari kota yang belum
- * rilis (`released` false, misalnya Kobe untuk N4), simulasinya hanya terbuka untuk admin.
+ * rilis (`released` false), simulasinya hanya terbuka untuk admin.
  */
 export function simulationPawProgress(progress: ProgressDoc, level: SimulationLevel) {
   const paws = simulationPaws(level)

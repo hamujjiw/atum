@@ -321,6 +321,8 @@ const KOTA1_LAST = KOTA1_STAGES.at(-1)?.id ?? 1
 // Tahap terakhir sebelum Kobe: semua kota sebelumnya selesai, jadi peta Kobe terbuka tanpa tes tiket.
 /** Paw kota yang sudah rilis (bukan `HIDDEN_CITIES`): preset pengguna biasa tidak menyentuh Paw kota tersembunyi. */
 const releasedPaws = allMapPaws.filter((paw) => !HIDDEN_CITIES.includes(pawCityOf(paw.id) ?? ''))
+/** Paw yang sudah rilis sampai Okayama (Paw 1–60), untuk preset yang berdiri tepat sebelum Kobe. */
+const pawsBeforeKobe = releasedPaws.filter((paw) => pawCityOf(paw.id) !== 'kobe')
 
 const BEFORE_KOBE =
   course.stages[course.stages.findIndex((stage) => cityOfStage(course, stage) === 'kobe') - 1]
@@ -452,7 +454,7 @@ function okayamaShowcase(now: number): AppState {
   const state = stagesDone(now, KOTA3_LAST, 9200)
   state.progress.lessons = markPawsCompleted(
     state.progress.lessons,
-    releasedPaws.map((paw) => paw.id),
+    pawsBeforeKobe.map((paw) => paw.id),
     now - DAY,
   )
   state.progress.units['paw-fukuoka-ujian'] = { status: 'completed', testScore: 0.95 }

@@ -103,22 +103,29 @@ for (const viewport of [
     await page.reload()
     await expect(page.getByRole('radio', { name: 'Ujian' })).toHaveAttribute('aria-checked', 'true')
 
-    // Simulasi JLPT: N5 terkunci dengan progres Paw, N4 dan N3 segera hadir.
+    // Simulasi JLPT: N5 dan N4 (sejak Kobe rilis) terkunci dengan progres Paw, N3 segera hadir.
     await page.getByRole('button', { name: 'Pilih level' }).click()
     await expect(page).toHaveURL(/\/ujian\/jlpt$/)
     await expect(page.getByText('Selesaikan Paw N5 dulu · 0 / 36')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Mulai simulasi' })).toHaveCount(0)
     await page.getByRole('radio', { name: 'N4' }).click()
-    await expect(page.getByText('Simulasi N4 segera hadir.')).toBeVisible()
+    await expect(page.getByText('Selesaikan Paw N4 dulu · 0 / 48')).toBeVisible()
+    await expect(page.getByText('Simulasi N4 segera hadir.')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Mulai simulasi' })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Coba contoh soal' })).toBeVisible()
+    await page.getByRole('radio', { name: 'N3' }).click()
+    await expect(page.getByText('Simulasi N3 segera hadir.')).toBeVisible()
     await page.getByRole('radio', { name: 'N5' }).click()
 
-    await page.goto('/ujian/simulasi-n5')
-    await expect(page).toHaveURL(/\/ujian\/jlpt$/)
-    // Simulasi N4 menguji Paw Kobe, jadi selama Kobe belum rilis hanya admin yang bisa membukanya.
-    for (const path of ['/ujian/simulasi-n4', '/ujian/contoh-n4']) {
+    // Simulasi resmi baru terbuka setelah Paw levelnya tuntas; contoh soal N4 terbuka sejak Kobe rilis.
+    for (const path of ['/ujian/simulasi-n5', '/ujian/simulasi-n4']) {
       await page.goto(path)
       await expect(page).toHaveURL(/\/ujian\/jlpt$/)
     }
+    await page.goto('/ujian/contoh-n4')
+    await expect(page).toHaveURL(/\/ujian\/contoh-n4$/)
+    await expect(page.getByRole('heading', { name: 'Contoh soal' })).toBeVisible()
+    await page.goto('/ujian/jlpt')
 
     await page.getByRole('button', { name: 'Coba contoh soal' }).click()
     await expect(page.getByRole('heading', { name: 'Contoh soal' })).toBeVisible()

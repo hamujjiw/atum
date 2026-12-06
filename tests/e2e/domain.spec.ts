@@ -1213,7 +1213,7 @@ test('kanji tersedia: paw belum dikirim, selesai, berikutnya aktif, dan masih te
   ]).toEqual(characters.map((item) => item.id))
 })
 
-test('kanji tersedia: kota tersembunyi (Kobe) hanya untuk admin', () => {
+test('kanji tersedia: Kobe sudah rilis, kanjinya mengikuti aturan Paw biasa', () => {
   expect([kanjiPawCity(2), kanjiPawCity(19), kanjiPawCity(60), kanjiPawCity(61)]).toEqual([
     'fukuoka',
     'hiroshima',
@@ -1226,21 +1226,18 @@ test('kanji tersedia: kota tersembunyi (Kobe) hanya untuk admin', () => {
   expect(kobe.map((item) => item.jp).slice(0, 2)).toEqual(['住', '家'])
   const course = { stages: [] } as unknown as Course
   const progress = emptyProgress()
-  const hidden = availableKanji(ordered, course, progress, [null])
-  expect(kobe.filter((item) => hidden.has(item.id))).toEqual([])
+  const user = availableKanji(ordered, course, progress, [null])
+  expect(kobe.every((item) => user.has(item.id))).toBe(true)
   const admin = availableKanji(ordered, course, progress, [null], true)
-  expect(kobe.every((item) => admin.has(item.id))).toBe(true)
-  // Seperti pengguna yang sudah tamat Okayama atau menghabiskan kanji terbukanya: semua kanji ber-Paw di bawah
-  // Kobe sudah dipelajari, jadi kanji berikutnya tidak boleh dari Kobe (dulu 住 dan 家 dari Paw 61).
+  expect([...user]).toEqual([...admin])
+  // Seperti pengguna yang sudah tamat Okayama: semua kanji ber-Paw sampai Paw 60 sudah dipelajari, jadi kanji
+  // berikutnya datang dari Kobe Paw 61, sama untuk pengguna biasa dan admin.
   const learned = Object.fromEntries(
     ordered
       .filter((item) => item.paw !== undefined && item.paw <= 60)
       .map((item) => [item.id, { lvl: 1, due: 1, last: 1, ok: 1, ng: 0 }]),
   )
-  const next = nextKanjiToLearn(dictionary, learned, hidden)
-  expect(next.length).toBeGreaterThan(0)
-  expect(next.some((item) => item.paw !== undefined && item.paw > 60)).toBe(false)
-  expect(next.map((item) => item.jp)).not.toContain('住')
+  expect(nextKanjiToLearn(dictionary, learned, user).map((item) => item.jp)).toEqual(['住', '家'])
   expect(nextKanjiToLearn(dictionary, learned, admin).map((item) => item.jp)).toEqual(['住', '家'])
 })
 
@@ -2198,11 +2195,19 @@ test('kanji mirip dan kilat kanji: kelompok pilot, ketersediaan kota, dan syarat
   expect(kanjiConfusableAvailable(dictionary, singleAvailable)).toBe(false)
   expect(planKanjiConfusableSession({}, dictionary, singleAvailable).questions).toEqual([])
 
-  // Kota tersembunyi (Kobe) tetap terkunci bagi non-admin.
+  // Kobe sudah rilis: kanji Kobe terbuka untuk pengguna biasa sama seperti untuk admin.
   const kobeOnly = ordered.filter((item) => item.paw !== undefined && item.paw > 60)
   const kobeCourse = { stages: [] } as unknown as Course
-  const hiddenAvailable = availableKanji(kobeOnly, kobeCourse, emptyProgress(), [null], false)
-  expect(kanjiConfusableAvailable(dictionary, hiddenAvailable)).toBe(false)
+  const kobeAvailable = availableKanji(kobeOnly, kobeCourse, emptyProgress(), [null], false)
+  expect([...kobeAvailable]).toEqual([
+    ...availableKanji(kobeOnly, kobeCourse, emptyProgress(), [null], true),
+  ])
+  expect(kanjiConfusableAvailable(dictionary, kobeAvailable)).toBe(
+    kanjiConfusableAvailable(
+      dictionary,
+      availableKanji(kobeOnly, kobeCourse, emptyProgress(), [null], true),
+    ),
+  )
 
   // Dengan kelompok tersedia (人入八 dan 大犬), setiap soal L04 menampilkan bacaan+arti dan pengecoh dari kelompok yang sama.
   const available = new Set([

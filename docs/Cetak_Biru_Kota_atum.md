@@ -57,7 +57,10 @@ sebagai pengecualian bernama di `scripts/city-blueprint-exceptions.json`, satu e
 - **Kota yang sedang dibangun:** entri `{ "name": ..., "city": ..., "building": true, "reason": ..., "approved": ... }`
   membuat semua pelanggaran kota itu (termasuk metrik alur) menjadi catatan, bukan error, **hanya selama kota itu ada
   di `HIDDEN_CITIES`** (`src/domain/city.ts`). Begitu kota dikeluarkan dari daftar itu untuk dirilis, pengecualian ini
-  tidak berlaku lagi dan semua metrik diperiksa penuh. Sekarang dipakai Kobe (`kobe-sedang-dibangun`, 2 Desember 2026).
+  tidak berlaku lagi dan semua metrik diperiksa penuh. Dipakai Kobe (`kobe-sedang-dibangun`, 2 Desember 2026) sampai Kobe
+  dirilis 6 Desember 2026; sejak itu entrinya tidak berlaku. Supaya Kobe tetap di patokan, `build.py` memangkas drill
+  generator tiap Paw Kobe ke rentang pengecualian kotanya dan ke batas atas L06/L07 jari 1–3 Paw 1–36
+  (`trim_to_ranges` dan `build_share` di `sessions.py`, seperti Okayama), tanpa melebarkan pengecualian.
 - **Kota N4 berisi 24 Paw** (`kota-n4-24-paw`, disetujui pemilik 3 Desember 2026, `docs/Rancangan_N4_48_Paw_atum.md`):
   materi N4 sekitar dua kali N5, jadi Okayama (Paw 37–60) dan Kobe (Paw 61–84) masing-masing 24 Paw, 12 tahap, dan
   13 ujian (12 ujian tahap ditambah ujian kota), menggantikan `N4-bentuk-kota` (16 Paw, 8 tahap). Selama Paw 53–60
