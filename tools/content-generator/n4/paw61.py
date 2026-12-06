@@ -119,7 +119,7 @@ def _build():
                    'Hari Sabtu saya berencana membeli perabot.',
                    'On Saturday I plan to buy furniture.', 'yotei-da')
     TETSUZUKI_YOTEI = L('{tomorrow}{yakusho}で{tetsuzuki}を{do-v}{yotei}です',
-                        'Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.',
+                        'Besok saya dijadwalkan mengurus berkas di kantor pemerintah.',
                         'Tomorrow I am scheduled to do the paperwork at the city office.', 'yotei-da')
 
     groups = {

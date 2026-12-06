@@ -14,6 +14,7 @@ import math
 import os
 import re
 
+import rapi
 from ejaan import DEFAULT_READING, KANA_OF, display, kana_of
 from pawkit import KNOWN, KNOWN_SPELLINGS, NAMES, TEMPLATES, text
 from pawkit import hira as hira_of
@@ -404,14 +405,16 @@ def content_keys(line):
     return [k for k in line.get('words', []) if (entry := KNOWN.get(k) or NAMES.get(k)) and is_content(entry)]
 
 
-def fair_pair(answer, candidates):
-    """Dua pengecoh berpokok sama yang bersama-sama memuat semua kata isi jawaban, atau None."""
+def fair_pair(answer, candidates, ok=None):
+    """Dua pengecoh berpokok sama yang bersama-sama memuat semua kata isi jawaban, atau None. `ok` menyaring
+    pasangan yang membuat soal timpang (G46)."""
     subject = subject_of(answer)
     same = [c for c in candidates if subject_of(c) == subject and not tense_only(answer, c)]
     need = content_keys(answer)
     for i, first in enumerate(same):
         for second in same[i + 1:]:
-            if all(k in first.get('words', []) or k in second.get('words', []) for k in need):
+            if all(k in first.get('words', []) or k in second.get('words', []) for k in need) and (
+                    ok is None or ok([first, second])):
                 return [first, second]
     return None
 
@@ -908,15 +911,25 @@ class Builder:
                     fixed.append(pick if pick.get('pattern') in own else {**pick, 'pattern': None})
                 if fixed:
                     kept.append(fixed)
-            if len(kept) >= 2 and not fair_choices(kept):
-                # G44 poin 3: pengecoh diganti dua kalimat berpokok sama yang memuat kata isi jawaban.
+            def tidy(choices):
+                # G46: pilihan sebentuk, terjemahannya rapi, dan panjangnya seimbang.
+                return rapi.exercise_ok({**exercise, 'choices': choices, 'answer': 0})
+
+            if len(kept) >= 2 and (not fair_choices(kept) or not tidy(kept)):
+                # G44 poin 3: pengecoh diganti dua kalimat berpokok sama yang memuat kata isi jawaban. G46: pilihan
+                # yang timpang juga disusun ulang dengan cara yang sama.
                 def label(line):
                     return line if line.get('pattern') in own else {**line, 'pattern': None}
 
                 def swap_for(target, taken, shortest=False):
-                    # Pola sama dulu lalu terjemahan yang lebih pendek, atau terpendek saja.
-                    order = sorted(candidates_all, key=lambda o: (False if shortest else o.get('pattern') != target.get('pattern'),
-                                                         len(o['meaning']['id'])))
+                    # Pola sama dulu lalu terjemahan yang lebih pendek, atau terpendek saja. 'near': panjang
+                    # terjemahan paling dekat dengan kalimat yang diganti (G46).
+                    def rank(o):
+                        size = len(o['meaning']['id'])
+                        if shortest == 'near':
+                            return (o.get('pattern') != target.get('pattern'), abs(size - len(target['meaning']['id'])))
+                        return (False if shortest else o.get('pattern') != target.get('pattern'), size)
+                    order = sorted(candidates_all, key=rank)
                     return next((o for o in order
                                  if o['jp'] not in taken and not clash(o)
                                  and similar_lines(target, o) and not tense_only(target, o)), None)
@@ -925,7 +938,7 @@ class Builder:
                     candidates = [o for o in sorted(candidates_all, key=lambda o: o.get('pattern') != answer[0].get('pattern'))
                                   if o['jp'] != answer[0]['jp'] and not clash(o)
                                   and similar_lines(answer[0], o)]
-                    pair = fair_pair(answer[0], candidates)
+                    pair = fair_pair(answer[0], candidates, lambda two: tidy([answer, *[[p] for p in two]]))
                     kept = [answer, *[[label(p)] for p in pair]] if pair else []
                 else:
                     # Dialog: tiap pengecoh mempertahankan satu kalimat jawaban dan mengganti kalimat lain dengan
@@ -963,11 +976,12 @@ class Builder:
                         for pair in pairs:
                             built = [answer] + [[label(pick) if i == index else line for i, line in enumerate(answer)]
                                                 for index, pick in pair]
-                            if fair_choices(built) and all(width(built, lang) <= allowed(lang) for lang in ('id', 'en')):
+                            if fair_choices(built) and tidy(built) and all(
+                                    width(built, lang) <= allowed(lang) for lang in ('id', 'en')):
                                 return built
                         return []
 
-                    kept = rebuild(False) or rebuild(True)
+                    kept = rebuild(False) or rebuild(True) or rebuild('near')
             if len(kept) >= 2:
                 exercise['choices'] = kept
             else:
@@ -1191,6 +1205,8 @@ class Builder:
 
     def drill(self, kind, item, is_word, pool, paw, step, shift=0):
         made = self.question(kind, item, is_word, pool, paw, step, shift)
+        if made and not is_word and not rapi.exercise_ok(made):
+            return None  # G46: soal timpang tidak dibuat; penyusun sesi memilih soal lain.
         if made:
             choices = frozenset(c if isinstance(c, str) else c['id']
                                 for c in made.get('choices', []) + made.get('distractors', []))
@@ -1217,12 +1233,18 @@ class Builder:
                     return None
                 others = others[shift:]
             if not is_word:
-                fair = fair_pair(item, others)
+                def tidy(pair):
+                    # G46: pilihan sebentuk dan seimbang panjangnya.
+                    if kind in ('L04', 'L02j'):
+                        return rapi.jp_ok([jp, *[p['jp'] for p in pair]])
+                    return rapi.exercise_ok({'kind': 'drill', 'type': kind, 'answer': 0,
+                                             'choices': [meaning, *[p['meaning'] for p in pair]]})
+                fair = fair_pair(item, others, tidy)
                 if not fair:
                     # Pasangan adil jarang ada di 6 kalimat terdekat; baru cari lebih jauh kalau perlu.
                     wider = self.others(item, is_word, pool, limit=40, subject=subject_of(item))
                     others = wider[shift:] if shift else wider
-                    fair = fair_pair(item, others)
+                    fair = fair_pair(item, others, tidy)
                 if fair:
                     others = fair
                 elif kind == 'L04':

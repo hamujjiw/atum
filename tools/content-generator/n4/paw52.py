@@ -122,7 +122,7 @@ def _build():
                           'Teman yang baru saja tiba di gerbang tiket ikut mengantar keberangkatan.',
                           'My friend who just arrived at the ticket gate saw me off.', 'ta-bakari')
     MATSU_AIDANI = L('{platform}で{matteiru}{aida}に、{kibidango}を{buy-te}おきました',
-                     'Selama menunggu di peron, saya sempat membeli kibidango terlebih dahulu.',
+                     'Sambil menunggu di peron, saya membeli kibidango dulu.',
                      'While waiting on the platform, I bought kibidango in advance.', 'aida-ni')
     NIZUKURI_AIDANI = L('{nizukurishiteiru}{aida}に、{memory-n}の{photo}が{miemasu}',
                         'Selama berkemas, foto-foto kenangan terlihat lagi.',

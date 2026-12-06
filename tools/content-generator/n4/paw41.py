@@ -100,7 +100,7 @@ def _build():
                      'Saya berencana pergi ke pulau naik kapal dari pelabuhan.',
                      'I plan to take a boat from the port to the island.', 'tsumori')
     HIGAERI_TSUMORI = L('{kurashiki}は{train}で{higaeri}にするつもりです',
-                        'Untuk Kurashiki saya berencana perjalanan pulang-pergi sehari naik kereta.',
+                        'Ke Kurashiki saya berencana pulang-pergi sehari naik kereta.',
                         'I plan to make Kurashiki a day trip by train.', 'tsumori')
     RYOKAN_TOMARU = L('{naoshima}で{ryokan}に{stay-v}つもりです',
                       'Saya berencana menginap di ryokan di Naoshima.',

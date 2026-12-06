@@ -115,7 +115,7 @@ def _build():
                  'It says participants gather at the community hall.', 'to-iu-koto')
     KEIJIBAN = L('{keijiban}の{oshirase}の{meeting-n}は{juumin}{igai}も{sanka-dekimasu}',
                  'Rapat di pengumuman papan itu juga bisa diikuti orang selain warga.',
-                 'People other than residents can also join the meeting on the notice board.', 'igai')
+                 'Non-residents can also join the meeting on the notice board.', 'igai')
 
     groups = {
         'hall': ['kouminkan', 'keijiban', 'oshirase', 'iwareteimasu'],

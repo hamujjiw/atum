@@ -282,7 +282,7 @@
           "type": "L03",
           "words": ["teacher", "homeraremashita"],
           "trains": "ukemi",
-          "choiceTrains": ["ukemi", "ukemi"],
+          "choiceTrains": ["ukemi-meiwaku", "ukemi"],
           "jp": "先生に褒められました",
           "choices": [
             {
@@ -290,8 +290,8 @@
               "en": "I was praised by the teacher."
             },
             {
-              "id": "Saya diajak teman pergi ke festival.",
-              "en": "I was invited to the festival by my friend."
+              "id": "Saya kehujanan di jalan.",
+              "en": "I got caught in the rain on the road."
             },
             {
               "id": "Karena dipuji guru, saya merasa lega.",
@@ -380,7 +380,7 @@
           "type": "L02",
           "words": ["teacher", "homeraremashita"],
           "trains": "ukemi",
-          "choiceTrains": ["ukemi", "ukemi"],
+          "choiceTrains": ["ukemi-meiwaku", "ukemi"],
           "jp": "先生に褒められました",
           "choices": [
             {
@@ -388,8 +388,8 @@
               "en": "I was praised by the teacher."
             },
             {
-              "id": "Saya diajak teman pergi ke festival.",
-              "en": "I was invited to the festival by my friend."
+              "id": "Saya kehujanan di jalan.",
+              "en": "I got caught in the rain on the road."
             },
             {
               "id": "Karena dipuji guru, saya merasa lega.",
@@ -756,14 +756,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["bizenyaki", "wareyasui", "fukuro", "oite"],
+          "words": ["this-n", "jiinzu", "sturdy", "hakiyasui"],
           "trains": "yasui-nikui",
           "meaning": {
-            "id": "Karena keramik Bizen mudah pecah, sudah ditaruh di kantong.",
-            "en": "Because Bizen pottery is fragile, it has been put in a bag."
+            "id": "Celana jin ini kuat dan nyaman dipakai.",
+            "en": "These jeans are sturdy and comfortable to wear."
           },
-          "before": "びぜんやき",
-          "after": "割れやすいから、ふくろに置いてあります",
+          "before": "このジーンズ",
+          "after": "じょうぶではきやすいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-96-l09"
@@ -2191,7 +2191,7 @@
           "words": ["netto", "delicious", "raamenya", "gyouretsu", "can-v", "rashiiyo"],
           "trains": "rashii",
           "meaning": {
-            "id": "Menurut internet, katanya kedai ramen enak itu selalu ada antrean panjang lho.",
+            "id": "Kata internet, kedai ramen enak itu selalu antre panjang lho.",
             "en": "According to the internet, that delicious ramen shop gets a long line."
           },
           "tokens": [
@@ -2655,11 +2655,11 @@
               },
               {
                 "pattern": "sasete-kudasai",
-                "words": ["today", "hayaku", "kaerasete-kudasai"],
-                "jp": "今日は早く帰らせてください",
+                "words": ["zaiko", "souji", "tetsudawasete-kudasai"],
+                "jp": "ざいこのそうじを手伝わせてください",
                 "meaning": {
-                  "id": "Hari ini izinkan saya pulang lebih awal.",
-                  "en": "Please let me go home early today."
+                  "id": "Izinkan saya membantu membersihkan stok barang.",
+                  "en": "Please let me help clean the stock area."
                 }
               }
             ]
@@ -2690,6 +2690,92 @@
           "accept": ["^(?:きょう|今日)は(?:はやく|早く)(?:かえらせてください|帰らせてください)$"],
           "example": "今日は早く帰らせてください",
           "words": ["today", "hayaku", "kaerasete-kudasai"]
+        },
+        {
+          "key": "s4-read-mix",
+          "kind": "read",
+          "lines": [
+            {
+              "pattern": "sasete-kudasai",
+              "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
+              "jp": "明日のアルバイトを休ませてください",
+              "meaning": {
+                "id": "Izinkan saya libur dari kerja paruh waktu besok.",
+                "en": "Please let me take tomorrow off from my part-time job."
+              }
+            },
+            {
+              "pattern": "shieki-kyoka",
+              "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
+              "jp": "店長はスタッフにじゆうにシフトを選ばせます",
+              "meaning": {
+                "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
+                "en": "The manager lets the staff choose their shifts freely."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "sasete-kudasai",
+                "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
+                "jp": "明日のアルバイトを休ませてください",
+                "meaning": {
+                  "id": "Izinkan saya libur dari kerja paruh waktu besok.",
+                  "en": "Please let me take tomorrow off from my part-time job."
+                }
+              },
+              {
+                "pattern": "shieki-kyoka",
+                "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
+                "jp": "店長はスタッフにじゆうにシフトを選ばせます",
+                "meaning": {
+                  "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
+                  "en": "The manager lets the staff choose their shifts freely."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "sasete-kudasai",
+                "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
+                "jp": "明日、早く帰らせていただけませんか",
+                "meaning": {
+                  "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
+                  "en": "Tomorrow, could you please let me leave early?"
+                }
+              },
+              {
+                "pattern": "shieki-kyoka",
+                "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
+                "jp": "店長はスタッフにじゆうにシフトを選ばせます",
+                "meaning": {
+                  "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
+                  "en": "The manager lets the staff choose their shifts freely."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "sasete-kudasai",
+                "words": ["zaiko", "souji", "tetsudawasete-kudasai"],
+                "jp": "ざいこのそうじを手伝わせてください",
+                "meaning": {
+                  "id": "Izinkan saya membantu membersihkan stok barang.",
+                  "en": "Please let me help clean the stock area."
+                }
+              },
+              {
+                "pattern": "sasete-kudasai",
+                "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
+                "jp": "明日のアルバイトを休ませてください",
+                "meaning": {
+                  "id": "Izinkan saya libur dari kerja paruh waktu besok.",
+                  "en": "Please let me take tomorrow off from my part-time job."
+                }
+              }
+            ]
+          ]
         },
         {
           "key": "s4-write-a2",
@@ -2960,12 +3046,13 @@
         {
           "cards": [],
           "exercises": [
-            "s4-write-a",
             "s4-listen-mix",
-            "s4-write-b",
-            "four-453-l06",
-            "s4-write-a2",
+            "s4-write-a",
             "s4-match-1",
+            "four-453-l06",
+            "s4-write-b",
+            "s4-read-mix",
+            "s4-write-a2",
             "four-456-l02",
             "s4-write-b2",
             "four-457-l06"
@@ -3098,12 +3185,12 @@
             ],
             [
               {
-                "pattern": "shieki-kyoka",
-                "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
-                "jp": "店長はスタッフにじゆうにシフトを選ばせます",
+                "pattern": "sasete-kudasai",
+                "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
+                "jp": "明日、早く帰らせていただけませんか",
                 "meaning": {
-                  "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
-                  "en": "The manager lets the staff choose their shifts freely."
+                  "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
+                  "en": "Tomorrow, could you please let me leave early?"
                 }
               },
               {
@@ -3119,20 +3206,20 @@
             [
               {
                 "pattern": "shieki-kyoka",
+                "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
+                "jp": "店長はスタッフにじゆうにシフトを選ばせます",
+                "meaning": {
+                  "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
+                  "en": "The manager lets the staff choose their shifts freely."
+                }
+              },
+              {
+                "pattern": "shieki-kyoka",
                 "words": ["manager", "sutaffu", "break-n", "yasumasemashita"],
                 "jp": "店長はスタッフをきゅうけいで休ませました",
                 "meaning": {
                   "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
                   "en": "The shop manager let the staff rest during the break."
-                }
-              },
-              {
-                "pattern": "sasete-kudasai",
-                "words": ["today", "hayaku", "kaerasete-kudasai"],
-                "jp": "今日は早く帰らせてください",
-                "meaning": {
-                  "id": "Hari ini izinkan saya pulang lebih awal.",
-                  "en": "Please let me go home early today."
                 }
               }
             ]
@@ -3384,11 +3471,31 @@
             [
               {
                 "pattern": "sasete-kudasai",
-                "words": ["today", "hayaku", "kaerasete-kudasai"],
-                "jp": "今日は早く帰らせてください",
+                "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
+                "jp": "明日、早く帰らせていただけませんか",
                 "meaning": {
-                  "id": "Hari ini izinkan saya pulang lebih awal.",
-                  "en": "Please let me go home early today."
+                  "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
+                  "en": "Tomorrow, could you please let me leave early?"
+                }
+              },
+              {
+                "pattern": "sasete-kudasai",
+                "words": ["tetsudawasete-kudasai", "kyouryoku", "tasukarimasu"],
+                "jp": "手伝わせてください、きょうりょくすれば助かります",
+                "meaning": {
+                  "id": "Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.",
+                  "en": "Please let me help; cooperating will really help."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "sasete-kudasai",
+                "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
+                "jp": "明日のアルバイトを休ませてください",
+                "meaning": {
+                  "id": "Izinkan saya libur dari kerja paruh waktu besok.",
+                  "en": "Please let me take tomorrow off from my part-time job."
                 }
               },
               {
@@ -3398,26 +3505,6 @@
                 "meaning": {
                   "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
                   "en": "The manager lets the staff choose their shifts freely."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sasete-kudasai",
-                "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
-                "jp": "明日、早く帰らせていただけませんか",
-                "meaning": {
-                  "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
-                  "en": "Tomorrow, could you please let me leave early?"
-                }
-              },
-              {
-                "pattern": "shieki-kyoka",
-                "words": ["manager", "sutaffu", "break-n", "yasumasemashita"],
-                "jp": "店長はスタッフをきゅうけいで休ませました",
-                "meaning": {
-                  "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
-                  "en": "The shop manager let the staff rest during the break."
                 }
               }
             ]

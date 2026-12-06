@@ -6,7 +6,9 @@ mengenalkan 4 kanji, lalu jari 4, telapak, dan Ingat lagi disusun dari kalimat k
 urutan lama, jadi beban naik tetap halus.
 """
 import copy
+import itertools
 
+import rapi
 from n4.common import attach_n4_sessions, match, step, text, understand
 
 PAWS = 24
@@ -44,6 +46,86 @@ def _word_first(carriers, fingers, words_by_key):
         out.append(take)
         queue = [c for c in queue if c not in take]
     return out
+
+
+def tidy_understand(key, kind, answer, *distractors, pools=(), words=None):
+    """Soal dialog susunan otomatis yang lolos G46 (pilihan seimbang) dan G44 (pengecoh mirip dan adil). Kalimat
+    pengecoh diganti dulu, dengan perubahan sesedikit mungkin; kalau tetap tidak ada susunan yang lolos, kalimat jawaban
+    juga diganti kalimat lain dari pola yang sama. Semua kalimat diambil dari kedua pola Paw ini."""
+    from pawkit import KNOWN, NAMES  # noqa: PLC0415
+    from sessions import fair_choices, is_content, similar_lines  # noqa: PLC0415 (sessions memuat n4.common)
+
+    def content_of(line):
+        # Kata kota ini belum terdaftar di KNOWN saat split24 berjalan, jadi daftar kata Paw lama ikut dipakai, sama
+        # seperti pemeriksaan kata isi di generator nanti (fair_choices).
+        found = []
+        for k in line.get('words', []):
+            entry = KNOWN.get(k) or NAMES.get(k) or (words or {}).get(k)
+            if entry and is_content(entry):
+                found.append(k)
+        return found
+
+    def fair(answer, candidate):
+        # G44: tiap pengecoh punya kalimat berpola sama yang mirip kalimat jawaban di posisi yang sama, dan kata isi
+        # jawaban muncul di pengecoh (seperti fair_choices), supaya generator tidak membuang soalnya.
+        others = [line for choice in candidate['choices'][1:] for line in choice]
+        covered = all(any(k in o.get('words', []) for o in others) for line in answer for k in content_of(line))
+        return rapi.exercise_ok(candidate) and covered and fair_choices(candidate['choices']) and all(
+            any(line.get('pattern') == answer[i].get('pattern') and similar_lines(answer[i], line)
+                for i, line in enumerate(choice) if i < len(answer))
+            for choice in candidate['choices'][1:])
+
+    made = understand(key, kind, answer, *distractors)
+    if len(answer) < 2 or fair(answer, made):
+        return made
+    everything = [x for p in pools for x in p]
+
+    def pool_of(line):
+        return next((p for p in pools if any(x is line for x in p)), [line])
+
+    def options_for(line, same_pattern_only=False):
+        pool = pool_of(line)
+        others = [x for x in pool if x is not line]
+        if not same_pattern_only:
+            others += [x for x in everything if not any(x is y for y in pool)]
+        return [line, *others]
+
+    slots = [(n, i, line) for n, choice in enumerate(distractors) for i, line in enumerate(choice)]
+    options = [options_for(line) for _, _, line in slots]
+
+    def search(answer):
+        taken = {tuple(x['jp'] for x in answer)}
+        best = None
+        for pick in itertools.product(*[range(len(o)) for o in options]):
+            changed = sum(1 for p in pick if p)
+            if best and changed >= best[0]:
+                continue
+            rebuilt = [list(choice) for choice in distractors]
+            for (n, i, _), option, p in zip(slots, options, pick):
+                rebuilt[n][i] = option[p]
+            shapes = {tuple(x['jp'] for x in choice) for choice in rebuilt}
+            if len(shapes) < len(rebuilt) or shapes & taken:
+                continue
+            if any(len({x['jp'] for x in choice}) < len(choice) for choice in rebuilt):
+                continue
+            candidate = understand(key, kind, answer, *rebuilt)
+            if fair(answer, candidate):
+                best = (changed, candidate)
+        return best[1] if best else None
+
+    found = search(answer)
+    if found:
+        return found
+    answer_options = [options_for(line, same_pattern_only=True) for line in answer]
+    picks = sorted(itertools.product(*[range(len(o)) for o in answer_options]), key=lambda p: sum(1 for x in p if x))
+    for pick in picks[1:]:
+        other = [option[p] for option, p in zip(answer_options, pick)]
+        if len({x['jp'] for x in other}) < len(other):
+            continue
+        found = search(other)
+        if found:
+            return found
+    return made
 
 
 def _lines(exercises):
@@ -161,13 +243,13 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
         ]
         three = step('three', 'Ulang dan kanji', 'Review and kanji', three_cards, three_ex)
         four = step('four', 'Latihan gabungan', 'Mixed practice', [], [
-            understand('s4-listen-mix', 'listen', [la[0], lb[0]], [la[1], lb[1]], [la[2 % len(la)], lb[2 % len(lb)]]),
+            tidy_understand('s4-listen-mix', 'listen', [la[0], lb[0]], [la[1], lb[1]], [la[2 % len(la)], lb[2 % len(lb)]], pools=(la, lb), words=words_by_key),
             # Satu kalimat per soal baca (supaya bank ujian tahap punya cukup kalimat utuh), diselingi soal tulis.
             understand('s4-read-a', 'read', [la[0]], [la[1]], [lb[0]]),
             dict(copy.deepcopy(wa[0]), key='s4-write-a'),
             understand('s4-read-b', 'read', [lb[1]], [lb[0]], [la[1]]),
             dict(copy.deepcopy(wb[0]), key='s4-write-b'),
-            understand('s4-read-mix', 'read', [lb[1], la[1]], [lb[0], la[0]], [lb[2 % len(lb)], la[2 % len(la)]]),
+            tidy_understand('s4-read-mix', 'read', [lb[1], la[1]], [lb[0], la[0]], [lb[2 % len(lb)], la[2 % len(la)]], pools=(la, lb), words=words_by_key),
             dict(copy.deepcopy(wa[1 % len(wa)]), key='s4-write-a2'),
             dict(copy.deepcopy(wb[1 % len(wb)]), key='s4-write-b2'),
             *(match(f's4-match-{n + 1}', g) for n, g in enumerate(practice or [list(groups_of(introduced)[-1])])),
@@ -177,7 +259,7 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
             dict(copy.deepcopy(wb[1 % len(wb)]), key='palm-write-b'),
             dict(copy.deepcopy(wa[2 % len(wa)]), key='palm-write-a2'),
             dict(copy.deepcopy(wb[2 % len(wb)]), key='palm-write-b2'),
-            understand('palm-listen', 'listen', [la[0], lb[1]], [lb[0], la[1]], [la[1], lb[0]]),
+            tidy_understand('palm-listen', 'listen', [la[0], lb[1]], [lb[0], la[1]], [la[1], lb[0]], pools=(la, lb), words=words_by_key),
         ])
         groups = groups_of(introduced)
         review = step('review', 'Ingat lagi', 'Recall it', [], [
@@ -187,7 +269,7 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
             *([understand('rev-read-b', 'read', [lb[2]], [lb[1]], [la[0]])] if len(lb) > 2 else []),
             dict(copy.deepcopy(wa[0]), key='rev-write-a2'),
             dict(copy.deepcopy(wb[0]), key='rev-write-b2'),
-            understand('rev-listen', 'listen', [lb[0], la[-1]], [la[0], lb[-1]], [lb[1], la[1]]),
+            tidy_understand('rev-listen', 'listen', [lb[0], la[-1]], [la[0], lb[-1]], [lb[1], la[1]], pools=(la, lb), words=words_by_key),
             *(match(f'rev-match-{n + 1}', g) for n, g in enumerate(groups)),
         ])
         # Kunci soal unik dalam satu Paw.
