@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router'
+import { FeedSoon } from '@/components/app/FeedSoon'
 import { Button, Icon } from '@/components/ui'
 import { useHomeLearningOpen } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
@@ -41,10 +42,12 @@ export function ExamHub() {
             {!homeOpen && <p className={styles.meta}>{t.homeCheck.cardSoon}</p>}
           </div>
         </div>
-        {homeOpen && (
+        {homeOpen ? (
           <Button variant="secondary" block onClick={() => navigate('/ujian/rumah')}>
             {t.homeCheck.cardStart}
           </Button>
+        ) : (
+          <FeedSoon />
         )}
       </section>
 

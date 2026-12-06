@@ -19,6 +19,7 @@ export const t: Strings = {
     promptTitle: 'Enjoy learning with atum?',
     promptBody: 'Give atum a little boost to keep growing.',
     later: 'Maybe later',
+    soonInvite: 'Want this sooner? Help atum out.',
   },
   paw01: {
     wrongAttempts: (count: number) => `Wrong attempts: ${count}`,
@@ -596,6 +597,7 @@ export const t: Strings = {
     done: 'Done',
     enter: (name: string) => `Go to ${name}`,
     locked: 'Locked',
+    soon: 'Coming soon',
     unreleased: 'Not released',
     unlockHow: (from: string) => `Finish every unit in ${from}, or pass the ticket test.`,
     ticketTake: 'Take the ticket test',
