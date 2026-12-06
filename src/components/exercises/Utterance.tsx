@@ -1,12 +1,16 @@
 import { type CSSProperties, type MouseEvent, type ReactNode } from 'react'
-import { useSentenceTier } from '@/hooks/useLayoutScale'
 import { useAid } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
+import { dialogLines } from '@/domain/dialog'
+import { useSentenceFit, useSentenceTier, useViewport } from '@/hooks/useLayoutScale'
+
 import { HintText } from './HintText'
 import { ListenButton } from './ListenButton'
 import { SpeakerCat } from './Speech'
 import styles from './Exercises.module.css'
+
+const DIALOG_SIZES = [20, 18, 16] as const
 
 interface UtteranceProps {
   title: ReactNode
@@ -57,7 +61,25 @@ export function Utterance({
   furigana = true,
 }: UtteranceProps) {
   const { audio: aidAudio } = useAid()
-  const tier = useSentenceTier(text ?? '', audio !== undefined)
+  // Soal dialog: ukuran dari baris terpanjang, lalu tiap baris di barisnya sendiri.
+  const rows = text ? dialogLines(text) : []
+  const longest = rows.reduce((a, b) => ([...b].length > [...a].length ? b : a), '')
+  const sentenceTier = useSentenceTier(longest, audio !== undefined)
+  const { column } = useViewport()
+  const dialogFit = useSentenceFit(longest, column, DIALOG_SIZES)
+  // Dialog: kalimat selebar kolom (tombol suara di baris judul), ukuran yang membuat tiap kalimat satu baris.
+  const tier =
+    rows.length > 1
+      ? {
+          ...sentenceTier,
+          level: 4 as const,
+          cat: 40 as const,
+          bubble: false,
+          buttonAt: 'header' as const,
+          size: dialogFit.size,
+          lines: dialogFit.lines,
+        }
+      : sentenceTier
   const canTapAudio = Boolean(audio && aidAudio)
   const playPrompt = (event: MouseEvent<HTMLElement>) => {
     if (!audio || !aidAudio) return
@@ -65,9 +87,9 @@ export function Utterance({
     if ((event.target as HTMLElement).closest('button')) return
     audioService.play(audio)
   }
-  const sentence = text ? (
+  const row = (line: string) => (
     <HintText
-      text={text}
+      text={line}
       kana={kana}
       newIds={newIds}
       openIds={openIds}
@@ -77,7 +99,18 @@ export function Utterance({
       balance={tier.level === 5}
       lines={kanji ? 1 : tier.lines}
     />
-  ) : null
+  )
+  const sentence = !text ? null : rows.length > 1 ? (
+    <span className={styles.dialogRows}>
+      {rows.map((line, index) => (
+        <span key={index} className={styles.dialogRow}>
+          {row(line)}
+        </span>
+      ))}
+    </span>
+  ) : (
+    row(text)
+  )
   const listen = audio !== undefined ? <ListenButton text={audio} /> : null
   const note =
     context || lead ? (

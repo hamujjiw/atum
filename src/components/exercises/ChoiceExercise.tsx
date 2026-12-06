@@ -7,6 +7,7 @@ import {
   resolveChoiceAutoAudio,
   resolveChoiceClickAudio,
 } from '@/domain/exerciseAudio'
+import { dialogLines, isDialog } from '@/domain/dialog'
 import { kanjiMeaningPrompt } from '@/domain/kanjiMeaningAudio'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import { shuffle } from '@/domain/shuffle'
@@ -287,9 +288,15 @@ export function ChoiceExercise({
   const label = (choice: string) => {
     const jp = isJapanese(choice)
     if (!jp)
-      return mixedParts(choice).map((part, index) =>
-        part.jp ? <Jp key={index}>{part.text}</Jp> : part.text,
-      )
+      return isDialog(choice)
+        ? dialogLines(choice).map((line, index) => (
+            <span key={index} className={styles.choiceRow}>
+              {line}
+            </span>
+          ))
+        : mixedParts(choice).map((part, index) =>
+            part.jp ? <Jp key={index}>{part.text}</Jp> : part.text,
+          )
     const kanaDrill =
       (question.type === 'L01' || question.type === 'L02' || kanaPick) && kanaTexts.has(choice)
     if (kanaDrill) return choice

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router'
+import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { Button, Cat } from '@/components/ui'
+import { afterSignInPath } from '@/domain/returnPath'
+import { useAppState } from '@/hooks/useAppState'
 import { authService, type AuthError } from '@/services'
 import { t } from '@/strings'
 import styles from './Login.module.css'
@@ -10,22 +12,24 @@ export function AuthCallback() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const [failed, setFailed] = useState<AuthError | null>(null)
-  const from = params.get('dari') ?? ''
-  const returnTo = from.startsWith('/') && !from.startsWith('//') ? from : '/belajar'
+  const [signedIn, setSignedIn] = useState(false)
+  const { user } = useAppState()
 
   useEffect(() => {
     let active = true
     void authService.completeSignIn().then((result) => {
       if (!active) return
-      // Akun baru belum punya onboarding; halaman awal yang memilih tujuannya.
-      if (result.status === 'ok')
-        navigate(returnTo === '/belajar' ? '/' : returnTo, { replace: true })
+      if (result.status === 'ok') setSignedIn(true)
       else setFailed(result.status === 'error' ? result.error : 'unknown')
     })
     return () => {
       active = false
     }
-  }, [navigate, returnTo])
+  }, [])
+
+  // Akun baru belum punya onboarding; halaman awal yang memilih tujuannya.
+  if (signedIn)
+    return <Navigate to={afterSignInPath(params.get('dari'), !!user?.onboarding)} replace />
 
   if (failed) {
     return (

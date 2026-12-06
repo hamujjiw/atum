@@ -8,7 +8,7 @@ Ringkasan untuk pemilik (HP): artifact "Pedoman kurikulum atum" https://claude.a
 
 Cara memakai: bagian 2 sampai 10 berisi aturan bernomor (G1, G2, ...); bagian 13 sampai 16 (ditambahkan 14 November 2026) berisi riset dan aturan untuk hiragana dan katakana (G24 sampai G30), kanji (G31 sampai G38), dan tab Kata (G39 sampai G43). Setiap spesifikasi unit baru diperiksa dengan daftar di bagian 11. Ekonomi hadiah ada di `docs/Ekonomi_Koban_atum.md`, yang mengikuti bagian 9 di sini.
 
-## Aturan mutlak (G44 dan G45)
+## Aturan mutlak (G44, G45, dan G46)
 
 **G44. Soal cacat tidak pernah boleh lolos** (keputusan pemilik, 4 Desember 2026). Tiga jenis soal di bawah ini cacat. Satu soal saja sudah cukup untuk menolak konten, di kota mana pun, termasuk konten yang sudah live.
 
@@ -32,6 +32,19 @@ Asal aturan: audit 4 Desember 2026 menemukan わたしはがくせいです di s
 - Suara dibuat dari bacaan kananya (`kanaOf`), jadi bacaan setiap kata berkanji harus pasti. `check:content` gagal kalau ada kata berkanji tanpa bacaan atau kanji yang sudah diajarkan ditulis kana.
 
 Asal aturan: audit 4 Desember 2026 menemukan kalimat Paw hampir seluruhnya kana (Paw 80: 4 dari 137 teks berkanji), sehingga kanji diajarkan di kartu tetapi tidak dibaca di kalimat.
+
+**G46. Soal rapi dan konsisten** (permintaan pemilik, 5 Desember 2026; angka batas di bawah usulan pilot dan bisa diubah pemilik). Soal yang benar isinya tetapi berantakan tampilannya tetap dianggap cacat. Aturan ini berlaku untuk semua soal pilih (L02, L03, L04, dan sejenisnya) di semua kota, termasuk konten live.
+
+1. **Satu kalimat, satu baris.** Soal dialog (dua kalimat atau lebih) menampilkan tiap kalimat di barisnya sendiri: di kalimat soal, di setiap pilihan, dan di jawaban benar pada lembar umpan balik. Kalimat tidak digabung jadi satu paragraf, dan tidak disambung dengan " / ".
+2. **Tanda akhir lengkap.** Setiap kalimat Jepang yang tampil diakhiri 。, ？, atau ！. Setiap kalimat terjemahan diawali huruf kapital dan diakhiri titik, tanda tanya, atau tanda seru.
+3. **Pilihan sebentuk.** Semua pilihan satu soal punya jumlah kalimat yang sama dengan jawabannya, dan panjangnya seimbang: pilihan terpanjang paling banyak 1,5 kali pilihan terpendek (dihitung huruf). Jawaban benar tidak boleh menonjol karena paling panjang atau paling pendek.
+4. **Panjang wajar.** Satu kalimat terjemahan di pilihan paling banyak 60 huruf, supaya di HP 360 px tetap dua baris atau kurang.
+5. **Spasi bersih.** Tidak ada spasi ganda, spasi sebelum tanda baca, atau spasi di dalam kalimat Jepang.
+6. **Tampilan diperiksa.** Di 375 x 660, semua soal muat tanpa gulir, tidak ada teks yang keluar dari kartu, kartu pilihan satu soal sama lebar, dan tidak ada kalimat yang menyambung di baris kalimat sebelumnya.
+
+Penegakan: butir 1 sampai 5 diperiksa `check:content`, dan butir 6 diperiksa tes tampilan (`tests/e2e/soal-rapi.spec.ts`). Keduanya gagal, tidak hanya memberi peringatan, sama seperti G44. Soal yang tidak bisa dirapikan diganti atau dibuang, dan sesinya boleh lebih pendek.
+
+Asal aturan: pemilik menemukan soal baca dialog Paw Okayama yang dua kalimatnya digabung jadi satu paragraf dan patah di tengah kalimat. Pilihannya pun disambung dengan " / ". Audit pertama (5 Desember 2026) menemukan 321 soal dialog dengan tampilan seperti itu dan 71 soal yang panjang pilihannya timpang (lebih dari 1,5 kali).
 
 ## 0. Tanda kekuatan bukti
 

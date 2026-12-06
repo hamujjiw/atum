@@ -98,7 +98,7 @@ SKIP_STAGES = set()
 
 def define_all():
     LETTERS.clear()
-    for d in naskah.LETTERS:
+    for d in naskah.LETTERS + naskah.LETTERS_KOBE:
         if d['stage'] not in SKIP_STAGES:
             letter(**from_naskah(d))
 
@@ -224,6 +224,8 @@ def _registered_new(lid, new):
 # Okayama 24 Paw (docs/Rancangan_N4_48_Paw_atum.md): tahap lama t berakhir di tahap peta Paw ceil(3t/2), jadi surat
 # tahap lama 9..16 (Okayama Tahap 1..8) terbuka setelah tahap peta Paw yang memuat akhir materinya.
 OKAYAMA24_LETTER_TAHAP = {9: 2, 10: 3, 11: 5, 12: 6, 13: 8, 14: 9, 15: 11, 16: 12}
+# Kobe juga 24 Paw dalam 12 tahap peta, jadi tahap lama 22..29 (Kobe Tahap 1..8) mengikuti rumus yang sama.
+OKAYAMA24_LETTER_TAHAP.update({22: 2, 23: 3, 24: 5, 25: 6, 26: 8, 27: 9, 28: 11, 29: 12})
 
 
 def compile_letters(units):

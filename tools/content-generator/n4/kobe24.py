@@ -9,13 +9,13 @@ from n4.okayama24 import build_okayama24
 from n4.split24 import split24
 
 FIRST = 61
-# Seperti Okayama 24, tetapi pilih kalimat Jepang dari artinya (L04) dan pasangan (L05) didahulukan: Kobe memakai
-# pengecualian N4-lebih-banyak-membaca (L04 paling sedikit 12% per Paw).
+# Seperti Okayama 24, tetapi soal membaca (L03, lalu L04) dan pasangan (L05) didahulukan, supaya tiap Paw Kobe masuk
+# pengecualian N4-lebih-banyak-membaca (L03 paling sedikit 12%, L04 paling banyak 18,6%; keputusan pemilik 5 Desember 2026).
 KOBE_ROLES = {
-    'recognize': ['L04', 'L05', 'L03', 'L02', 'L06', 'L09', 'L03w', 'L02w'],
+    'recognize': ['L03', 'L04', 'L05', 'L02', 'L06', 'L09', 'L03w', 'L02w'],
     'produce': ['L04', 'L07', 'L06', 'L09', 'L04w'],
-    'mix': ['L04', 'L05', 'L07', 'L02', 'L03', 'L06', 'L09', 'L03w', 'L04w', 'L02w'],
-    'review': ['L04', 'L05', 'L07', 'L02', 'L03', 'L06', 'L09', 'L04w', 'L03w', 'L02w'],
+    'mix': ['L03', 'L04', 'L05', 'L07', 'L02', 'L06', 'L09', 'L03w', 'L04w', 'L02w'],
+    'review': ['L03', 'L04', 'L05', 'L07', 'L02', 'L06', 'L09', 'L04w', 'L03w', 'L02w'],
     'any': ['L04', 'L03', 'L05', 'L02', 'L07', 'L06', 'L09', 'L02j', 'L03w', 'L04w', 'L02w', 'L02wj'],
 }
 

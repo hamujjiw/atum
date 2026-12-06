@@ -426,56 +426,6 @@
       ],
       "exercises": [
         {
-          "key": "freq-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "freq",
-              "words": ["every-morning", "six", "hour-o", "wake-masu"],
-              "jp": "毎朝六時に起きます",
-              "meaning": {
-                "id": "Setiap pagi saya bangun jam enam.",
-                "en": "I get up at six every morning."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "freq",
-                "words": ["every-morning", "six", "hour-o", "wake-masu"],
-                "jp": "毎朝六時に起きます",
-                "meaning": {
-                  "id": "Setiap pagi saya bangun jam enam.",
-                  "en": "I get up at six every morning."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "freq",
-                "words": ["every-morning", "coffee", "drink-masu"],
-                "jp": "毎朝コーヒーを飲みます",
-                "meaning": {
-                  "id": "Setiap pagi saya minum kopi.",
-                  "en": "I drink coffee every morning."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["six", "hour-o", "half"],
-                "jp": "六時半です",
-                "meaning": {
-                  "id": "Jam setengah tujuh.",
-                  "en": "It's half past six."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "carrier-every",
           "kind": "carrier",
           "target": "every-day",
@@ -535,7 +485,7 @@
           "type": "L03",
           "words": ["nanji"],
           "trains": "ji",
-          "choiceTrains": ["when", "ji"],
+          "choiceTrains": ["age", "when"],
           "jp": "何時ですか",
           "choices": [
             {
@@ -543,12 +493,12 @@
               "en": "What time is it?"
             },
             {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
+              "id": "Umurnya berapa?",
+              "en": "How old are you?"
             },
             {
-              "id": "Jam sepuluh lewat lima.",
-              "en": "It's five past ten."
+              "id": "Jam berapa kamu makan?",
+              "en": "What time do you eat?"
             }
           ],
           "answer": 0,
@@ -605,23 +555,34 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["ten", "hour-o", "gofun"],
-          "trains": "ji",
-          "meaning": {
-            "id": "Jam sepuluh lewat lima.",
-            "en": "It's five past ten."
-          },
-          "tokens": ["十", "時", "五分", "です"],
-          "distractors": ["毎日"],
-          "key": "one-09-l06"
+          "type": "L03",
+          "words": ["nansai"],
+          "trains": "age",
+          "choiceTrains": ["age", "ji"],
+          "jp": "なんさいですか",
+          "choices": [
+            {
+              "id": "Umurnya berapa?",
+              "en": "How old are you?"
+            },
+            {
+              "id": "Dua puluh tahun.",
+              "en": "I'm twenty."
+            },
+            {
+              "id": "Jam berapa?",
+              "en": "What time is it?"
+            }
+          ],
+          "answer": 0,
+          "key": "one-08-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["nanji"],
           "trains": "ji",
-          "choiceTrains": ["when", "ji"],
+          "choiceTrains": ["age", "when"],
           "jp": "何時ですか",
           "choices": [
             {
@@ -629,12 +590,12 @@
               "en": "What time is it?"
             },
             {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
+              "id": "Umurnya berapa?",
+              "en": "How old are you?"
             },
             {
-              "id": "Jam sepuluh lewat lima.",
-              "en": "It's five past ten."
+              "id": "Jam berapa kamu makan?",
+              "en": "What time do you eat?"
             }
           ],
           "answer": 0,
@@ -653,6 +614,19 @@
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-04-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ten", "hour-o", "gofun"],
+          "trains": "ji",
+          "meaning": {
+            "id": "Jam sepuluh lewat lima.",
+            "en": "It's five past ten."
+          },
+          "tokens": ["十", "時", "五分", "です"],
+          "distractors": ["毎日"],
+          "key": "one-09-l06"
         },
         {
           "kind": "drill",
@@ -679,22 +653,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["six", "hour-o", "eat-masu"],
-          "trains": "when",
-          "choiceTrains": ["when", "ji"],
-          "jp": "六時に食べます",
+          "words": ["nansai"],
+          "trains": "age",
+          "choiceTrains": ["age", "ji"],
+          "jp": "なんさいですか",
           "choices": [
             {
-              "id": "Saya makan jam enam.",
-              "en": "I eat at six."
+              "id": "Umurnya berapa?",
+              "en": "How old are you?"
             },
             {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
+              "id": "Dua puluh tahun.",
+              "en": "I'm twenty."
             },
             {
-              "id": "Jam setengah tujuh.",
-              "en": "It's half past six."
+              "id": "Jam berapa?",
+              "en": "What time is it?"
             }
           ],
           "answer": 0,
@@ -715,28 +689,6 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["noon"],
-          "jp": "昼",
-          "choices": [
-            {
-              "id": "siang",
-              "en": "noon"
-            },
-            {
-              "id": "setiap pagi",
-              "en": "every morning"
-            },
-            {
-              "id": "tahun depan",
-              "en": "next year"
-            }
-          ],
-          "answer": 0,
-          "key": "one-13-l03"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
           "words": ["six", "hour-o", "eat-masu"],
           "trains": "when",
@@ -753,12 +705,12 @@
           "type": "L04",
           "words": ["nanji"],
           "trains": "ji",
-          "choiceTrains": ["when", "ji"],
+          "choiceTrains": ["age", "when"],
           "meaning": {
             "id": "Jam berapa?",
             "en": "What time is it?"
           },
-          "choices": ["何時ですか", "何時に食べますか", "十時五分です"],
+          "choices": ["何時ですか", "なんさいですか", "何時に食べますか"],
           "answer": 0,
           "key": "one-50-l04"
         },
@@ -868,14 +820,14 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["six", "hour-o", "eat-masu"],
-          "trains": "when",
-          "choiceTrains": ["when", "ji"],
+          "words": ["nansai"],
+          "trains": "age",
+          "choiceTrains": ["age", "ji"],
           "meaning": {
-            "id": "Saya makan jam enam.",
-            "en": "I eat at six."
+            "id": "Umurnya berapa?",
+            "en": "How old are you?"
           },
-          "choices": ["六時に食べます", "何時に食べますか", "六時半です"],
+          "choices": ["なんさいですか", "はたちです", "何時ですか"],
           "answer": 0,
           "key": "one-54-l04"
         },
@@ -950,7 +902,7 @@
           "type": "L02",
           "words": ["every-morning", "coffee", "drink-masu"],
           "trains": "freq",
-          "choiceTrains": ["freq", null],
+          "choiceTrains": ["freq", "ask"],
           "jp": "毎朝コーヒーを飲みます",
           "choices": [
             {
@@ -962,8 +914,8 @@
               "en": "I get up at six every morning."
             },
             {
-              "id": "Siang hari saya minum kopi.",
-              "en": "I drink coffee at noon."
+              "id": "Apakah kamu minum kopi?",
+              "en": "Do you drink coffee?"
             }
           ],
           "answer": 0,
@@ -1038,8 +990,8 @@
               "en": "What time do you eat?"
             },
             {
-              "id": "Saya makan malam jam delapan.",
-              "en": "I have dinner at eight."
+              "id": "Saya makan jam enam.",
+              "en": "I eat at six."
             },
             {
               "id": "Jam berapa?",
@@ -1081,30 +1033,6 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["six", "hour-o", "eat-masu"],
-          "trains": "when",
-          "choiceTrains": ["when", "freq"],
-          "jp": "六時に食べます",
-          "choices": [
-            {
-              "id": "Saya makan jam enam.",
-              "en": "I eat at six."
-            },
-            {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
-            },
-            {
-              "id": "Setiap pagi saya bangun jam enam.",
-              "en": "I get up at six every morning."
-            }
-          ],
-          "answer": 0,
-          "key": "one-134-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["noon"],
           "jp": "昼",
           "choices": [
@@ -1122,44 +1050,67 @@
             }
           ],
           "answer": 0,
-          "key": "one-137-l02"
+          "key": "one-135-l03"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["elevator", "way-in", "near", "aru-masu"],
-          "trains": "wa-ni",
+          "type": "L04",
+          "words": ["hour-o"],
           "meaning": {
-            "id": "Liftnya ada di dekat pintu masuk gedung.",
-            "en": "The elevator is near the entrance."
+            "id": "jam (pukul)",
+            "en": "o'clock"
           },
-          "before": "エレベーター",
-          "after": "入口の近くにあります",
-          "choices": ["は", "の", "に"],
+          "choices": ["じ", "おやすみなさい", "毎朝"],
           "answer": 0,
-          "key": "one-142-l09"
+          "key": "one-136-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["curry", "eat-masu"],
+          "trains": "ask",
+          "choiceTrains": ["ask", null],
+          "jp": "カレーを食べますか",
+          "choices": [
+            {
+              "id": "Apakah kamu makan kari?",
+              "en": "Do you eat curry?"
+            },
+            {
+              "id": "Apakah kamu makan bekal?",
+              "en": "Do you eat a boxed lunch?"
+            },
+            {
+              "id": "Besok saya makan kari.",
+              "en": "I'll eat curry tomorrow."
+            }
+          ],
+          "answer": 0,
+          "key": "one-140-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["night"],
-          "jp": "夜",
+          "words": ["nanji", "eat-masu"],
+          "trains": "when",
+          "choiceTrains": ["when", "ji"],
+          "jp": "何時に食べますか",
           "choices": [
             {
-              "id": "malam",
-              "en": "night"
+              "id": "Jam berapa kamu makan?",
+              "en": "What time do you eat?"
             },
             {
-              "id": "selamat tidur",
-              "en": "good night"
+              "id": "Saya makan jam enam.",
+              "en": "I eat at six."
             },
             {
-              "id": "setiap pagi",
-              "en": "every morning"
+              "id": "Jam berapa?",
+              "en": "What time is it?"
             }
           ],
           "answer": 0,
-          "key": "one-135-l03"
+          "key": "one-134-l03"
         }
       ],
       "sessions": [
@@ -1175,13 +1126,13 @@
             "one-02-l06",
             "one-07-l02",
             "one-11-l09",
-            "one-09-l06",
+            "one-08-l03",
             "one-03-l02",
             "one-04-l09",
+            "one-09-l06",
             "one-06-l03",
             "one-10-l02",
-            "one-16-l06",
-            "one-13-l03"
+            "one-16-l06"
           ]
         },
         {
@@ -1254,7 +1205,6 @@
             "one-96-l06",
             "carrier-every",
             "sleep-words",
-            "freq-listen",
             "carrier-morning",
             "one-98-l04",
             "carrier-night",
@@ -1273,10 +1223,10 @@
             "one-131-l02",
             "one-132-l04",
             "one-133-l09",
-            "one-134-l03",
-            "one-137-l02",
-            "one-142-l09",
-            "one-135-l03"
+            "one-135-l03",
+            "one-136-l04",
+            "one-140-l02",
+            "one-134-l03"
           ]
         }
       ]
@@ -1375,7 +1325,7 @@
           "type": "L03",
           "words": ["every-morning", "coffee", "drink-masu"],
           "trains": "freq",
-          "choiceTrains": ["freq", null],
+          "choiceTrains": ["freq", "ask"],
           "jp": "毎朝コーヒーを飲みます",
           "choices": [
             {
@@ -1387,8 +1337,8 @@
               "en": "I get up at six every morning."
             },
             {
-              "id": "Siang hari saya minum kopi.",
-              "en": "I drink coffee at noon."
+              "id": "Apakah kamu minum kopi?",
+              "en": "Do you drink coffee?"
             }
           ],
           "answer": 0,
@@ -1410,22 +1360,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tea", "drink-masu"],
-          "trains": "object",
-          "choiceTrains": ["freq", "only"],
-          "jp": "お茶を飲みます",
+          "words": ["yes", "eat-masu"],
+          "trains": "masu",
+          "choiceTrains": ["masu", "iru"],
+          "jp": "はい、食べます",
           "choices": [
             {
-              "id": "Saya minum teh.",
-              "en": "I drink tea."
+              "id": "Ya, saya makan.",
+              "en": "Yes, I do."
             },
             {
-              "id": "Setiap pagi saya minum kopi.",
-              "en": "I drink coffee every morning."
+              "id": "Ya, saya minum.",
+              "en": "Yes, I drink it."
             },
             {
-              "id": "Teh saja.",
-              "en": "Just tea, please."
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
             }
           ],
           "answer": 0,
@@ -1434,13 +1384,13 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["tv", "aru-masu"],
+          "words": ["kitchen", "aru-masu"],
           "trains": "aru",
           "meaning": {
-            "id": "Ada TV.",
-            "en": "There's a TV."
+            "id": "Ada dapur.",
+            "en": "There's a kitchen."
           },
-          "before": "テレビ",
+          "before": "だいどころ",
           "after": "あります",
           "choices": ["が", "も", "の"],
           "answer": 0,
@@ -1484,22 +1434,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["curry", "eat-masu"],
+          "words": ["coffee", "drink-masu"],
           "trains": "ask",
-          "choiceTrains": ["when", null],
-          "jp": "カレーを食べますか",
+          "choiceTrains": ["ask", null],
+          "jp": "コーヒーを飲みますか",
           "choices": [
             {
-              "id": "Apakah kamu makan kari?",
-              "en": "Do you eat curry?"
+              "id": "Apakah kamu minum kopi?",
+              "en": "Do you drink coffee?"
             },
             {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
+              "id": "Apakah kamu makan bekal?",
+              "en": "Do you eat a boxed lunch?"
             },
             {
-              "id": "Besok saya makan kari.",
-              "en": "I'll eat curry tomorrow."
+              "id": "Siang hari saya minum kopi.",
+              "en": "I drink coffee at noon."
             }
           ],
           "answer": 0,
@@ -1508,14 +1458,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["fridge", "aru-masu"],
-          "trains": "aru",
+          "words": ["cat", "iru-masu"],
+          "trains": "iru",
           "meaning": {
-            "id": "Ada kulkas.",
-            "en": "There's a fridge."
+            "id": "Ada kucing.",
+            "en": "There's a cat."
           },
-          "before": "れいぞうこ",
-          "after": "あります",
+          "before": "ねこ",
+          "after": "います",
           "choices": ["が", "も", "の"],
           "answer": 0,
           "key": "two-181-l09"
@@ -1523,22 +1473,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["every-morning", "six", "hour-o", "wake-masu"],
-          "trains": "freq",
-          "choiceTrains": ["freq", "when"],
-          "jp": "毎朝六時に起きます",
+          "words": ["curry", "eat-masu"],
+          "trains": "ask",
+          "choiceTrains": ["ask", null],
+          "jp": "カレーを食べますか",
           "choices": [
             {
-              "id": "Setiap pagi saya bangun jam enam.",
-              "en": "I get up at six every morning."
+              "id": "Apakah kamu makan kari?",
+              "en": "Do you eat curry?"
             },
             {
-              "id": "Setiap pagi saya minum kopi.",
-              "en": "I drink coffee every morning."
+              "id": "Apakah kamu makan bekal?",
+              "en": "Do you eat a boxed lunch?"
             },
             {
-              "id": "Saya makan jam enam.",
-              "en": "I eat at six."
+              "id": "Besok saya makan kari.",
+              "en": "I'll eat curry tomorrow."
             }
           ],
           "answer": 0,
@@ -1613,14 +1563,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["curry", "spicy"],
+          "words": ["this-n", "bread", "bad-taste"],
           "trains": "i-adj",
           "meaning": {
-            "id": "Karinya pedas.",
-            "en": "The curry is spicy."
+            "id": "Roti ini tidak enak.",
+            "en": "This bread tastes bad."
           },
-          "before": "カレー",
-          "after": "からいです",
+          "before": "このパン",
+          "after": "まずいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-222-l09"
@@ -1671,14 +1621,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["coffee", "hot"],
-          "trains": "i-adj",
+          "words": ["that-n", "shop", "what-kind"],
+          "trains": "donna",
           "meaning": {
-            "id": "Kopinya panas.",
-            "en": "The coffee is hot."
+            "id": "Toko itu toko seperti apa?",
+            "en": "What kind of shop is that?"
           },
-          "before": "コーヒー",
-          "after": "熱いです",
+          "before": "その店",
+          "after": "どんな店ですか",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-226-l09"
@@ -1688,12 +1638,12 @@
           "type": "L04",
           "words": ["every-morning", "coffee", "drink-masu"],
           "trains": "freq",
-          "choiceTrains": ["freq", null],
+          "choiceTrains": ["freq", "ask"],
           "meaning": {
             "id": "Setiap pagi saya minum kopi.",
             "en": "I drink coffee every morning."
           },
-          "choices": ["毎朝コーヒーを飲みます", "毎朝六時に起きます", "昼コーヒーを飲みます"],
+          "choices": ["毎朝コーヒーを飲みます", "毎朝六時に起きます", "コーヒーを飲みますか"],
           "answer": 0,
           "key": "two-220-l04"
         },
@@ -1713,14 +1663,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["that-n", "bag", "sturdy"],
-          "trains": "na-adj",
+          "words": ["this-n", "shop", "ramen", "delicious"],
+          "trains": "part",
           "meaning": {
-            "id": "Tas itu kuat.",
-            "en": "That bag is sturdy."
+            "id": "Ramen di toko ini enak.",
+            "en": "This shop's ramen is tasty."
           },
-          "before": "そのかばん",
-          "after": "じょうぶです",
+          "before": "この店",
+          "after": "ラーメンがおいしいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-230-l09"
@@ -1728,15 +1678,15 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["every-morning", "six", "hour-o", "wake-masu"],
-          "trains": "freq",
-          "choiceTrains": ["freq", "when"],
+          "words": ["yes", "aru-masu"],
+          "trains": "aru",
           "meaning": {
-            "id": "Setiap pagi saya bangun jam enam.",
-            "en": "I get up at six every morning."
+            "id": "Ya, ada.",
+            "en": "Yes, there is."
           },
-          "choices": ["毎朝六時に起きます", "毎朝コーヒーを飲みます", "六時に食べます"],
+          "choices": ["はい、あります", "はい、食べます", "はい、ありません"],
           "answer": 0,
+          "choiceTrains": ["masu"],
           "key": "two-224-l04"
         },
         {
@@ -1755,15 +1705,15 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yes", "aru-masu"],
-          "trains": "aru",
+          "words": ["cat", "iru-masu"],
+          "trains": "iru",
           "meaning": {
-            "id": "Ya, ada.",
-            "en": "Yes, there is."
+            "id": "Ada kucing.",
+            "en": "There's a cat."
           },
-          "choices": ["はい、あります", "はい、食べます", "はい、ありません"],
+          "choices": ["ねこがいます", "ねこは部屋にいます", "ねこがいません"],
           "answer": 0,
-          "choiceTrains": ["masu"],
+          "choiceTrains": ["wa-ni"],
           "key": "two-271-l04"
         },
         {
@@ -1782,22 +1732,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nanji", "eat-masu"],
-          "trains": "when",
-          "choiceTrains": ["when", "ji"],
-          "jp": "何時に食べますか",
+          "words": ["yes", "eat-masu"],
+          "trains": "masu",
+          "choiceTrains": ["masen", "iru"],
+          "jp": "はい、食べます",
           "choices": [
             {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
+              "id": "Ya, saya makan.",
+              "en": "Yes, I do."
             },
             {
-              "id": "Saya makan malam jam delapan.",
-              "en": "I have dinner at eight."
+              "id": "Saya tidak sarapan.",
+              "en": "I don't eat breakfast."
             },
             {
-              "id": "Jam berapa?",
-              "en": "What time is it?"
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
             }
           ],
           "answer": 0,
@@ -1834,12 +1784,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hour-o"],
+          "words": ["minute"],
           "meaning": {
-            "id": "jam (pukul)",
-            "en": "o'clock"
+            "id": "menit",
+            "en": "minute"
           },
-          "choices": ["じ", "おやすみなさい", "毎朝"],
+          "choices": ["分", "おやすみなさい", "まいばん"],
           "answer": 0,
           "key": "two-275-l04"
         },
@@ -1868,18 +1818,18 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yes", "eat-masu"],
+          "words": ["yes", "drink-masu"],
           "trains": "masu",
-          "choiceTrains": ["masu", "iru"],
-          "jp": "はい、食べます",
+          "choiceTrains": ["masen", "iru"],
+          "jp": "はい、飲みます",
           "choices": [
-            {
-              "id": "Ya, saya makan.",
-              "en": "Yes, I do."
-            },
             {
               "id": "Ya, saya minum.",
               "en": "Yes, I drink it."
+            },
+            {
+              "id": "Saya tidak minum kopi.",
+              "en": "I don't drink coffee."
             },
             {
               "id": "Ya, ada.",
@@ -1905,15 +1855,15 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["cat", "iru-masu"],
+          "words": ["dog", "iru-masu"],
           "trains": "iru",
           "meaning": {
-            "id": "Ada kucing.",
-            "en": "There's a cat."
+            "id": "Ada anjing.",
+            "en": "There's a dog."
           },
-          "choices": ["ねこがいます", "ねこは部屋にいます", "ねこがいません"],
+          "choices": ["いぬがいます", "いぬがいますか", "いぬがいません"],
           "answer": 0,
-          "choiceTrains": ["wa-ni"],
+          "choiceTrains": ["iru"],
           "key": "two-314-l04"
         },
         {
@@ -2024,27 +1974,27 @@
           "after": "見ません",
           "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "two-315-l09"
+          "key": "two-323-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tea", "drink-masu"],
-          "trains": "object",
-          "choiceTrains": ["freq", "only"],
-          "jp": "お茶を飲みます",
+          "words": ["coffee", "drink-masu"],
+          "trains": "ask",
+          "choiceTrains": ["ask", null],
+          "jp": "コーヒーを飲みますか",
           "choices": [
             {
-              "id": "Saya minum teh.",
-              "en": "I drink tea."
+              "id": "Apakah kamu minum kopi?",
+              "en": "Do you drink coffee?"
             },
             {
-              "id": "Setiap pagi saya minum kopi.",
-              "en": "I drink coffee every morning."
+              "id": "Apakah kamu makan bekal?",
+              "en": "Do you eat a boxed lunch?"
             },
             {
-              "id": "Teh saja.",
-              "en": "Just tea, please."
+              "id": "Siang hari saya minum kopi.",
+              "en": "I drink coffee at noon."
             }
           ],
           "answer": 0,
@@ -2053,12 +2003,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["minute"],
+          "words": ["clock"],
           "meaning": {
-            "id": "menit",
-            "en": "minute"
+            "id": "jam dinding",
+            "en": "clock"
           },
-          "choices": ["分", "おやすみなさい", "まいばん"],
+          "choices": ["時計", "はたち", "半分"],
           "answer": 0,
           "key": "two-318-l04"
         }
@@ -2169,7 +2119,7 @@
             "neg-words",
             "two-306-l06",
             "two-313-l02",
-            "two-315-l09",
+            "two-323-l09",
             "two-316-l03",
             "two-318-l04"
           ]
@@ -2541,15 +2491,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["that", "what"],
-          "trains": "ask",
+          "words": ["book", "read-masen"],
+          "trains": "masen",
           "meaning": {
-            "id": "Itu apa?",
-            "en": "What is that?"
+            "id": "Saya tidak membaca buku.",
+            "en": "I don't read books."
           },
-          "before": "それ",
-          "after": "何ですか",
-          "choices": ["は", "の", "に"],
+          "before": "本",
+          "after": "読みません",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "three-393-l09"
         },
@@ -2659,15 +2609,15 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["dog", "iru-masu"],
+          "words": ["yes", "iru-masu"],
           "trains": "iru",
           "meaning": {
-            "id": "Ada anjing.",
-            "en": "There's a dog."
+            "id": "Ya, ada.",
+            "en": "Yes, there is."
           },
-          "choices": ["いぬがいます", "いぬがいますか", "いぬがいません"],
+          "choices": ["はい、います", "はい、食べます", "はい、いません"],
           "answer": 0,
-          "choiceTrains": ["iru"],
+          "choiceTrains": ["masu"],
           "key": "three-433-l04"
         },
         {
@@ -2782,13 +2732,13 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yes", "iru-masu"],
-          "trains": "iru",
+          "words": ["self", "eat-masu"],
+          "trains": "masu",
           "meaning": {
-            "id": "Ya, ada.",
-            "en": "Yes, there is."
+            "id": "Saya makan.",
+            "en": "I eat."
           },
-          "choices": ["はい、います", "はい、食べます", "はい、いません"],
+          "choices": ["私は食べます", "私は飲みます", "私は食べません"],
           "answer": 0,
           "choiceTrains": ["masu"],
           "key": "three-441-l04"
@@ -3024,7 +2974,7 @@
         {
           "key": "four-478-l05",
           "kind": "match",
-          "words": ["watch-masen", "read-masen", "always", "often"]
+          "words": ["take-off-v", "wash-v", "hour-o", "minute"]
         },
         {
           "kind": "drill",
@@ -3091,28 +3041,6 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["every-day"],
-          "jp": "毎日",
-          "choices": [
-            {
-              "id": "setiap hari",
-              "en": "every day"
-            },
-            {
-              "id": "selamat tidur",
-              "en": "good night"
-            },
-            {
-              "id": "setiap malam",
-              "en": "every night"
-            }
-          ],
-          "answer": 0,
-          "key": "four-479-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["night"],
           "jp": "夜",
           "choices": [
@@ -3127,6 +3055,28 @@
             {
               "id": "setiap pagi",
               "en": "every morning"
+            }
+          ],
+          "answer": 0,
+          "key": "four-479-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["noon"],
+          "jp": "昼",
+          "choices": [
+            {
+              "id": "siang",
+              "en": "noon"
+            },
+            {
+              "id": "selamat tidur",
+              "en": "good night"
+            },
+            {
+              "id": "pagi",
+              "en": "morning"
             }
           ],
           "answer": 0,
@@ -3163,22 +3113,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["curry", "eat-masu"],
-          "trains": "ask",
-          "choiceTrains": ["when", null],
-          "jp": "カレーを食べますか",
+          "words": ["yes", "drink-masu"],
+          "trains": "masu",
+          "choiceTrains": ["amari", "iru"],
+          "jp": "はい、飲みます",
           "choices": [
             {
-              "id": "Apakah kamu makan kari?",
-              "en": "Do you eat curry?"
+              "id": "Ya, saya minum.",
+              "en": "Yes, I drink it."
             },
             {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
+              "id": "Saya jarang minum kopi.",
+              "en": "I don't drink much coffee."
             },
             {
-              "id": "Besok saya makan kari.",
-              "en": "I'll eat curry tomorrow."
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
             }
           ],
           "answer": 0,
@@ -3206,7 +3156,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-539-l02"
+          "key": "four-538-l02"
         },
         {
           "kind": "drill",
@@ -3242,29 +3192,29 @@
           "jp": "毎朝コーヒーを飲みます",
           "choices": ["毎朝コーヒーを飲みます", "コーヒーを飲みません", "毎朝六時に起きます"],
           "answer": 0,
-          "key": "four-541-l02j"
+          "key": "four-540-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["every-morning"],
-          "jp": "毎朝",
+          "words": ["every-day"],
+          "jp": "毎日",
           "choices": [
             {
-              "id": "setiap pagi",
-              "en": "every morning"
+              "id": "setiap hari",
+              "en": "every day"
             },
             {
               "id": "selamat tidur",
               "en": "good night"
             },
             {
-              "id": "malam",
-              "en": "night"
+              "id": "setiap malam",
+              "en": "every night"
             }
           ],
           "answer": 0,
-          "key": "four-542-l03"
+          "key": "four-541-l03"
         },
         {
           "kind": "drill",
@@ -3296,48 +3246,46 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["every-day"],
-          "jp": "毎日",
+          "words": ["night"],
+          "jp": "夜",
           "choices": [
             {
-              "id": "setiap hari",
-              "en": "every day"
+              "id": "malam",
+              "en": "night"
             },
             {
               "id": "selamat tidur",
               "en": "good night"
             },
             {
-              "id": "setiap malam",
-              "en": "every night"
+              "id": "setiap pagi",
+              "en": "every morning"
             }
           ],
           "answer": 0,
-          "key": "four-544-l02"
+          "key": "four-543-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yes", "eat-masu"],
-          "trains": "masu",
-          "choiceTrains": ["masu", "iru"],
-          "jp": "はい、食べます",
+          "words": ["every-morning"],
+          "jp": "毎朝",
           "choices": [
             {
-              "id": "Ya, saya makan.",
-              "en": "Yes, I do."
+              "id": "setiap pagi",
+              "en": "every morning"
             },
             {
-              "id": "Ya, saya minum.",
-              "en": "Yes, I drink it."
+              "id": "selamat tidur",
+              "en": "good night"
             },
             {
-              "id": "Ya, ada.",
-              "en": "Yes, there is."
+              "id": "malam",
+              "en": "night"
             }
           ],
           "answer": 0,
-          "key": "four-546-l03"
+          "key": "four-547-l03"
         }
       ],
       "sessions": [
@@ -3363,15 +3311,15 @@
             "four-504-l04",
             "four-505-l06",
             "four-537-l03",
-            "four-539-l02",
+            "four-538-l02",
             "four-506-l04",
             "four-508-l06",
-            "four-541-l02j",
-            "four-542-l03",
+            "four-540-l02j",
+            "four-541-l03",
             "four-507-l04",
             "four-511-l06",
-            "four-544-l02",
-            "four-546-l03"
+            "four-543-l02",
+            "four-547-l03"
           ]
         }
       ]
@@ -3535,83 +3483,7 @@
           },
           "choices": ["本を読みません", "朝ご飯を食べません", "あまり本を読みません"],
           "answer": 0,
-          "key": "palm-550-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["coffee", "drink-masu"],
-          "trains": "ask",
-          "choiceTrains": ["amari", null],
-          "jp": "コーヒーを飲みますか",
-          "choices": [
-            {
-              "id": "Apakah kamu minum kopi?",
-              "en": "Do you drink coffee?"
-            },
-            {
-              "id": "Saya jarang minum kopi.",
-              "en": "I don't drink much coffee."
-            },
-            {
-              "id": "Siang hari saya minum kopi.",
-              "en": "I drink coffee at noon."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-551-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tv", "beside", "table", "aru-masu"],
-          "trains": "ni-ga",
-          "meaning": {
-            "id": "Ada meja di samping TV.",
-            "en": "There's a table beside the TV."
-          },
-          "tokens": ["テレビ", "の", "よこ", "に", "テーブル", "が", "あります"],
-          "distractors": ["毎日"],
-          "alternatives": [["テーブル", "が", "テレビ", "の", "よこ", "に", "あります"]],
-          "key": "palm-552-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yes", "drink-masu"],
-          "trains": "masu",
-          "choiceTrains": ["masu", "ask"],
-          "jp": "はい、飲みます",
-          "choices": [
-            {
-              "id": "Ya, saya minum.",
-              "en": "Yes, I drink it."
-            },
-            {
-              "id": "Ya, saya makan.",
-              "en": "Yes, I do."
-            },
-            {
-              "id": "Apakah kamu minum kopi?",
-              "en": "Do you drink coffee?"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-553-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["not-much", "tv", "watch-masen"],
-          "trains": "amari",
-          "choiceTrains": ["amari", "freq"],
-          "meaning": {
-            "id": "Saya jarang menonton TV.",
-            "en": "I don't watch much TV."
-          },
-          "choices": ["あまりテレビを見ません", "あまり本を読みません", "ときどきテレビを見ます"],
-          "answer": 0,
-          "key": "palm-554-l04"
+          "key": "palm-549-l04"
         },
         {
           "kind": "drill",
@@ -3633,31 +3505,81 @@
             }
           ],
           "answer": 0,
-          "key": "palm-571-l03"
+          "key": "palm-567-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tv", "beside", "table", "aru-masu"],
+          "trains": "ni-ga",
+          "meaning": {
+            "id": "Ada meja di samping TV.",
+            "en": "There's a table beside the TV."
+          },
+          "tokens": ["テレビ", "の", "よこ", "に", "テーブル", "が", "あります"],
+          "distractors": ["毎日"],
+          "alternatives": [["テーブル", "が", "テレビ", "の", "よこ", "に", "あります"]],
+          "key": "palm-550-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["not-much", "tv", "watch-masen"],
+          "trains": "amari",
+          "choiceTrains": ["amari", "freq"],
+          "meaning": {
+            "id": "Saya jarang menonton TV.",
+            "en": "I don't watch much TV."
+          },
+          "choices": ["あまりテレビを見ません", "あまり本を読みません", "ときどきテレビを見ます"],
+          "answer": 0,
+          "key": "palm-551-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["coffee", "drink-masu"],
-          "trains": "ask",
-          "choiceTrains": ["amari", null],
-          "jp": "コーヒーを飲みますか",
+          "words": ["coffee", "drink-masen"],
+          "trains": "masen",
+          "choiceTrains": ["masen", "amari"],
+          "jp": "コーヒーを飲みません",
+          "choices": ["コーヒーを飲みません", "本を読みません", "あまりコーヒーを飲みません"],
+          "answer": 0,
+          "key": "palm-566-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["wake-v"],
+          "jp": "起きる",
           "choices": [
             {
-              "id": "Apakah kamu minum kopi?",
-              "en": "Do you drink coffee?"
+              "id": "bangun",
+              "en": "to get up"
             },
             {
-              "id": "Saya jarang minum kopi.",
-              "en": "I don't drink much coffee."
+              "id": "memakai (baju)",
+              "en": "to wear"
             },
             {
-              "id": "Siang hari saya minum kopi.",
-              "en": "I drink coffee at noon."
+              "id": "ada (makhluk)",
+              "en": "to be there (living things)"
             }
           ],
           "answer": 0,
-          "key": "palm-549-l02"
+          "key": "palm-573-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["toilet", "where"],
+          "trains": "doko",
+          "meaning": {
+            "id": "Toiletnya di mana?",
+            "en": "Where is the toilet?"
+          },
+          "tokens": ["トイレ", "は", "どこ", "ですか"],
+          "distractors": ["夜"],
+          "key": "palm-552-l06"
         }
       ],
       "sessions": [
@@ -3667,15 +3589,15 @@
             "palm-freq",
             "palm-listen",
             "palm-548-l06",
-            "palm-550-l04",
-            "palm-551-l03",
+            "palm-549-l04",
+            "palm-567-l03",
             "palm-masen",
-            "palm-552-l06",
-            "palm-553-l02",
-            "palm-554-l04",
+            "palm-550-l06",
+            "palm-551-l04",
+            "palm-566-l02j",
             "palm-amari",
-            "palm-571-l03",
-            "palm-549-l02"
+            "palm-573-l03",
+            "palm-552-l06"
           ]
         }
       ]
@@ -3865,14 +3787,14 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["not-much", "coffee", "drink-masen"],
-          "trains": "amari",
-          "choiceTrains": ["amari", "masen"],
+          "words": ["every-morning", "six", "hour-o", "wake-masu"],
+          "trains": "freq",
+          "choiceTrains": ["freq", "freq"],
           "meaning": {
-            "id": "Saya jarang minum kopi.",
-            "en": "I don't drink much coffee."
+            "id": "Setiap pagi saya bangun jam enam.",
+            "en": "I get up at six every morning."
           },
-          "choices": ["あまりコーヒーを飲みません", "あまり本を読みません", "コーヒーを飲みません"],
+          "choices": ["毎朝六時に起きます", "いつも六時に起きます", "毎朝コーヒーを飲みます"],
           "answer": 0,
           "key": "review-580-l04"
         },
@@ -3888,155 +3810,6 @@
           "tokens": ["いつも", "六", "時", "に", "起きます"],
           "distractors": ["昼"],
           "key": "review-581-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["yes", "drink-masu"],
-          "trains": "masu",
-          "choiceTrains": ["masu", "ask"],
-          "jp": "はい、飲みます",
-          "choices": [
-            {
-              "id": "Ya, saya minum.",
-              "en": "Yes, I drink it."
-            },
-            {
-              "id": "Ya, saya makan.",
-              "en": "Yes, I do."
-            },
-            {
-              "id": "Apakah kamu minum kopi?",
-              "en": "Do you drink coffee?"
-            }
-          ],
-          "answer": 0,
-          "key": "review-582-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["night"],
-          "meaning": {
-            "id": "malam",
-            "en": "night"
-          },
-          "choices": ["夜", "おやすみなさい", "毎朝"],
-          "answer": 0,
-          "key": "review-584-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["always", "six", "hour-o", "wake-masu"],
-          "trains": "freq",
-          "meaning": {
-            "id": "Saya selalu bangun jam enam.",
-            "en": "I always get up at six."
-          },
-          "before": "いつも六時",
-          "after": "起きます",
-          "choices": ["に", "は", "も"],
-          "answer": 0,
-          "key": "review-583-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["wake-v"],
-          "jp": "起きる",
-          "choices": [
-            {
-              "id": "bangun",
-              "en": "to get up"
-            },
-            {
-              "id": "memakai (baju)",
-              "en": "to wear"
-            },
-            {
-              "id": "ada (makhluk)",
-              "en": "to be there (living things)"
-            }
-          ],
-          "answer": 0,
-          "key": "review-585-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["every-morning"],
-          "jp": "毎朝",
-          "choices": [
-            {
-              "id": "setiap pagi",
-              "en": "every morning"
-            },
-            {
-              "id": "selamat tidur",
-              "en": "good night"
-            },
-            {
-              "id": "malam",
-              "en": "night"
-            }
-          ],
-          "answer": 0,
-          "key": "review-586-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["toilet", "where"],
-          "trains": "doko",
-          "meaning": {
-            "id": "Toiletnya di mana?",
-            "en": "Where is the toilet?"
-          },
-          "tokens": ["トイレ", "は", "どこ", "ですか"],
-          "distractors": ["夜"],
-          "key": "review-588-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["not-much", "book", "read-masen"],
-          "trains": "amari",
-          "choiceTrains": ["amari", "masen"],
-          "meaning": {
-            "id": "Saya jarang membaca buku.",
-            "en": "I don't read much."
-          },
-          "choices": ["あまり本を読みません", "あまりコーヒーを飲みません", "本を読みません"],
-          "answer": 0,
-          "key": "review-587-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "eat-masu"],
-          "trains": "masu",
-          "meaning": {
-            "id": "Saya makan.",
-            "en": "I eat."
-          },
-          "choices": ["私は食べます", "私は飲みます", "私は食べません"],
-          "answer": 0,
-          "choiceTrains": ["masu"],
-          "key": "review-615-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["way-out", "where"],
-          "trains": "doko",
-          "meaning": {
-            "id": "Pintu keluarnya di mana?",
-            "en": "Where is the exit?"
-          },
-          "tokens": ["出口", "は", "どこ", "ですか"],
-          "distractors": ["昼"],
-          "key": "review-616-l06"
         },
         {
           "kind": "drill",
@@ -4058,54 +3831,54 @@
             }
           ],
           "answer": 0,
-          "key": "review-618-l03"
+          "key": "review-585-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["night"],
+          "meaning": {
+            "id": "malam",
+            "en": "night"
+          },
+          "choices": ["夜", "おやすみなさい", "毎朝"],
+          "answer": 0,
+          "key": "review-584-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["every-night"],
-          "jp": "まいばん",
+          "words": ["every-day"],
+          "jp": "毎日",
           "choices": [
             {
-              "id": "setiap malam",
-              "en": "every night"
+              "id": "setiap hari",
+              "en": "every day"
             },
             {
               "id": "selamat tidur",
               "en": "good night"
             },
             {
-              "id": "setiap pagi",
-              "en": "every morning"
+              "id": "setiap malam",
+              "en": "every night"
             }
           ],
           "answer": 0,
-          "key": "review-619-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["every-day"],
-          "meaning": {
-            "id": "setiap hari",
-            "en": "every day"
-          },
-          "choices": ["毎日", "おやすみなさい", "まいばん"],
-          "answer": 0,
-          "key": "review-617-l04"
+          "key": "review-586-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["elevator", "way-in", "near", "aru-masu"],
-          "trains": "wa-ni",
+          "words": ["way-out", "where"],
+          "trains": "doko",
           "meaning": {
-            "id": "Liftnya ada di dekat pintu masuk gedung.",
-            "en": "The elevator is near the entrance."
+            "id": "Pintu keluarnya di mana?",
+            "en": "Where is the exit?"
           },
-          "tokens": ["エレベーター", "は", "入口", "の", "近く", "に", "あります"],
+          "tokens": ["出口", "は", "どこ", "ですか"],
           "distractors": ["昼"],
-          "key": "review-621-l06"
+          "key": "review-588-l06"
         },
         {
           "kind": "drill",
@@ -4127,7 +3900,164 @@
             }
           ],
           "answer": 0,
-          "key": "review-623-l03"
+          "key": "review-590-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["not-much", "coffee", "drink-masen"],
+          "trains": "amari",
+          "choiceTrains": ["amari", "masen"],
+          "meaning": {
+            "id": "Saya jarang minum kopi.",
+            "en": "I don't drink much coffee."
+          },
+          "choices": ["あまりコーヒーを飲みません", "あまり本を読みません", "コーヒーを飲みません"],
+          "answer": 0,
+          "key": "review-587-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["every-morning"],
+          "jp": "毎朝",
+          "choices": [
+            {
+              "id": "setiap pagi",
+              "en": "every morning"
+            },
+            {
+              "id": "selamat tidur",
+              "en": "good night"
+            },
+            {
+              "id": "malam",
+              "en": "night"
+            }
+          ],
+          "answer": 0,
+          "key": "review-591-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["not-much", "book", "read-masen"],
+          "trains": "amari",
+          "choiceTrains": ["amari", "masen"],
+          "meaning": {
+            "id": "Saya jarang membaca buku.",
+            "en": "I don't read much."
+          },
+          "choices": ["あまり本を読みません", "あまりコーヒーを飲みません", "本を読みません"],
+          "answer": 0,
+          "key": "review-615-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["elevator", "way-in", "near", "aru-masu"],
+          "trains": "wa-ni",
+          "meaning": {
+            "id": "Liftnya ada di dekat pintu masuk gedung.",
+            "en": "The elevator is near the entrance."
+          },
+          "tokens": ["エレベーター", "は", "入口", "の", "近く", "に", "あります"],
+          "distractors": ["昼"],
+          "key": "review-616-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["every-morning", "six", "hour-o", "wake-masu"],
+          "trains": "freq",
+          "choiceTrains": ["freq", "freq"],
+          "jp": "毎朝六時に起きます",
+          "choices": [
+            {
+              "id": "Setiap pagi saya bangun jam enam.",
+              "en": "I get up at six every morning."
+            },
+            {
+              "id": "Saya selalu bangun jam enam.",
+              "en": "I always get up at six."
+            },
+            {
+              "id": "Setiap pagi saya minum kopi.",
+              "en": "I drink coffee every morning."
+            }
+          ],
+          "answer": 0,
+          "key": "review-617-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["every-night"],
+          "jp": "まいばん",
+          "choices": [
+            {
+              "id": "setiap malam",
+              "en": "every night"
+            },
+            {
+              "id": "selamat tidur",
+              "en": "good night"
+            },
+            {
+              "id": "setiap pagi",
+              "en": "every morning"
+            }
+          ],
+          "answer": 0,
+          "key": "review-620-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["every-day"],
+          "meaning": {
+            "id": "setiap hari",
+            "en": "every day"
+          },
+          "choices": ["毎日", "おやすみなさい", "まいばん"],
+          "answer": 0,
+          "key": "review-618-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["wake-masu"],
+          "jp": "起きます",
+          "choices": [
+            {
+              "id": "bangun (sopan)",
+              "en": "get up (polite)"
+            },
+            {
+              "id": "istirahat (sopan)",
+              "en": "rest (polite)"
+            },
+            {
+              "id": "belajar (sopan)",
+              "en": "study (polite)"
+            }
+          ],
+          "answer": 0,
+          "key": "review-619-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["elevator", "far-side", "toilet", "aru-masu"],
+          "trains": "ni-ga",
+          "meaning": {
+            "id": "Ada toilet di seberang lift.",
+            "en": "There's a toilet across from the elevator."
+          },
+          "tokens": ["エレベーター", "の", "むこう", "に", "トイレ", "が", "あります"],
+          "distractors": ["まいばん"],
+          "alternatives": [["トイレ", "が", "エレベーター", "の", "むこう", "に", "あります"]],
+          "key": "review-622-l06"
         },
         {
           "kind": "drill",
@@ -4149,7 +4079,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-624-l02"
+          "key": "review-625-l02"
         },
         {
           "kind": "drill",
@@ -4163,7 +4093,7 @@
           "choices": ["私は飲みます", "私は食べます", "私は飲みません"],
           "answer": 0,
           "choiceTrains": ["masu"],
-          "key": "review-620-l04"
+          "key": "review-621-l04"
         }
       ],
       "sessions": [
@@ -4175,17 +4105,17 @@
             "review-masen",
             "review-580-l04",
             "review-581-l06",
-            "review-582-l03",
+            "review-585-l03",
             "review-words-sleep-polite",
             "review-584-l04",
-            "review-583-l09",
-            "review-words-senses",
-            "review-585-l03",
-            "review-words-neg",
             "review-586-l02",
-            "review-words-clothes",
+            "review-words-senses",
             "review-588-l06",
-            "review-587-l04"
+            "review-words-neg",
+            "review-590-l03",
+            "review-words-clothes",
+            "review-587-l04",
+            "review-591-l02"
           ]
         },
         {
@@ -4195,18 +4125,18 @@
             "review-freq",
             "review-615-l04",
             "review-616-l06",
-            "review-618-l03",
-            "review-619-l02",
+            "review-617-l03",
+            "review-620-l02",
             "review-words-sleep",
             "review-amari",
-            "review-617-l04",
+            "review-618-l04",
             "review-words-study",
-            "review-621-l06",
+            "review-619-l03",
             "review-words-polite",
-            "review-623-l03",
+            "review-622-l06",
             "review-words-freq",
-            "review-624-l02",
-            "review-620-l04"
+            "review-625-l02",
+            "review-621-l04"
           ]
         }
       ]
