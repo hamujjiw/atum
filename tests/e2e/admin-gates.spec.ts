@@ -98,7 +98,7 @@ for (const viewport of [
   { width: 375, height: 660 },
   { width: 1280, height: 800 },
 ])
-  test(`admin: gerbang kana, ujian level, tiket, kafe, dan kota belum rilis terbuka — ${viewport.width}`, async ({
+  test(`admin: gerbang kana, ujian level, tiket, kafe, dan kota terkunci terbuka — ${viewport.width}`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport)
@@ -120,8 +120,11 @@ for (const viewport of [
     await page.goto('/ngobrol/kafe')
     await expect(page).toHaveURL(/\/ngobrol\/kafe/)
 
+    // Sejak Kobe rilis tidak ada kota berlabel "Belum rilis"; admin tetap bisa masuk kota yang masih terkunci.
     await page.goto('/kota')
-    await expect(page.getByText('Belum rilis')).toBeVisible()
+    await page.getByRole('button', { name: /Papan stasiun Kobe/ }).click()
+    await expect(page.getByRole('button', { name: 'Masuk ke Kobe' })).toBeVisible()
+    await expect(page.getByText('Belum rilis')).toHaveCount(0)
 
     // Membuka saja tidak mencatat progres.
     await page.waitForTimeout(2000)
