@@ -123,6 +123,12 @@ export function checkPawCourse(paw, priorWords, clips, items, priorLexicon) {
       } else {
         need(targets.includes(card.pattern), `pola tidak dikenal: ${card.pattern}`)
         patterns.add(card.pattern)
+        need(card.use?.id && card.use?.en, `kartu pola tanpa kegunaan: ${card.pattern}`)
+        const rules = `${card.body?.id}\n${card.body?.en}`
+        need(
+          !/(^|[^A-Za-z])(N|V|いA|なA)([^A-Za-z]|$)/m.test(rules),
+          `kartu pola masih pakai singkatan, pakai kata contoh: ${card.pattern}`,
+        )
         card.examples.forEach((entry) => line(entry, true))
       }
     }

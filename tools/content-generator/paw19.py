@@ -47,9 +47,7 @@ P = Paw(19, text('Ceritakan kesukaan dan kesan kota', 'Share likes and city impr
     'suki': {'title': 'Nがすきです・きらいです',
              'reason': text('Yang disukai atau tidak disukai pakai が, bukan を.',
                             'What you like or dislike takes が, not を.')},
-    'adj-neg': {'title': '〜くないです・〜じゃないです',
-                'use': text('Buat bilang sesuatu “tidak …”',
-                            'To say something is “not …”'),
+    'adj-neg': {'title': 'いAくないです・なAじゃないです',
                 'reason': text('Sifat い ganti い jadi くないです (いい→よくないです); sifat な tambah じゃないです.',
                                'For い-adjectives change い to くないです (いい→よくないです); for な-adjectives add じゃないです.')},
     'kara-why': {'title': '〜から・どうして',
@@ -131,13 +129,8 @@ PAW19 = P.build([
     ]),
     step('two', 'Bilang tidak begitu ...', 'Say it is not ...', [
         {'words': [*GROUPS['island'], *GROUPS['neg-adj'], 'not-at-all']},
-        P.pattern('adj-neg',
-                  'Kata sifat い: からい → からくないです\n'
-                  'Kata sifat な: しずか → しずかじゃないです\n'
-                  'Khusus: いい jadi よくないです',
-                  'い-adjective: からい → からくないです\n'
-                  'な-adjective: しずか → しずかじゃないです\n'
-                  'Special: いい becomes よくないです',
+        P.pattern('adj-neg', 'いA → くないです (いい → よくないです); なA → じゃないです.',
+                  'い-adj → くないです (いい → よくないです); な-adj → じゃないです.',
                   NOT_SPICY_CURRY, NOT_QUIET_TOWN),
     ], [
         understand('neg-listen', 'listen', [NOT_EXPENSIVE_SHOP], [NOT_TASTY_COFFEE], [NOT_QUIET_TOWN]),

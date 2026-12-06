@@ -124,11 +124,8 @@ class Paw:
                 'jp': self.render(template), 'meaning': text(id, en)}
 
     def pattern(self, key, id, en, *examples):
-        entry = {'pattern': key, 'title': self.patterns[key]['title'], 'body': text(id, en),
-                 'examples': list(examples)}
-        if 'use' in self.patterns[key]:
-            entry['use'] = self.patterns[key]['use']
-        return entry
+        return {'pattern': key, 'title': self.patterns[key]['title'], 'body': text(id, en),
+                'examples': list(examples)}
 
     def write(self, key, target, accept, id, en, cue=None, context=None):
         accept = [accept] if isinstance(accept, str) else accept
