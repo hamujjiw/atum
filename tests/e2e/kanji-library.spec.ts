@@ -508,3 +508,59 @@ test('pustaka dan semua bentuk latihan kanji ringkas, tanpa romaji', async ({ pa
 })
 
 // Tes migrasi akun lama dihapus: data versi lama kini di-reset rilis N5 (reset.spec.ts).
+
+async function traceStroke(page: Page, index: number) {
+  const points = await page.evaluate((strokeIndex) => {
+    const svg = document.querySelector<SVGSVGElement>('svg[aria-label^="Area menulis"]')
+    const path = svg?.querySelectorAll<SVGPathElement>('path')[strokeIndex + 1]
+    const matrix = svg?.getScreenCTM()
+    if (!path || !matrix) return []
+    const total = path.getTotalLength()
+    return Array.from({ length: 20 }, (_, i) => {
+      const point = path.getPointAtLength((total * i) / 19)
+      const screen = new DOMPoint(point.x, point.y).matrixTransform(matrix)
+      return { x: screen.x, y: screen.y }
+    })
+  }, index)
+  const [first, ...rest] = points
+  if (!first) throw new Error('Area menulis tidak ada')
+  await page.mouse.move(first.x, first.y)
+  await page.mouse.down()
+  for (const point of rest) await page.mouse.move(point.x, point.y)
+  await page.mouse.up()
+}
+
+test('kanji: coba tulis dari lembar detail tanpa mengubah progres', async ({ page }, info) => {
+  const state = accountState('new')
+  state.progress.units['tiket-hiroshima'] = { status: 'completed' }
+  await seedAccount(page, state)
+  await page.goto('/kana')
+  await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+  await page.getByRole('radio', { name: 'Hiroshima', exact: true }).click()
+  await page.getByRole('button', { name: /^出,/ }).click()
+  const dialog = page.getByRole('dialog')
+  const before = await page.evaluate(() => localStorage.getItem('atum:v1'))
+  await expect(dialog.getByRole('button', { name: 'Coba tulis', exact: true })).toBeInViewport()
+  await page.screenshot({
+    path: info.outputPath('detail-375x660.png'),
+    animations: 'disabled',
+    scale: 'css',
+  })
+  await dialog.getByRole('button', { name: 'Coba tulis', exact: true }).click()
+  await expect(dialog.getByRole('heading', { name: 'Tulis huruf ini' })).toBeVisible()
+  const total = Number(
+    (await dialog.getByText(/^Goresan 1 dari \d+$/).textContent())!.match(/\d+$/)![0],
+  )
+  await settled(page)
+  await page.screenshot({
+    path: info.outputPath('coba-tulis-375x660.png'),
+    animations: 'disabled',
+    scale: 'css',
+  })
+  for (let index = 0; index < total; index += 1) await traceStroke(page, index)
+  await dialog.getByRole('button', { name: 'Tulis tanpa contoh', exact: true }).click()
+  await expect(dialog.getByRole('heading', { name: 'Tulis dari ingatan' })).toBeVisible()
+  await dialog.getByRole('button', { name: 'Ulangi dari awal', exact: true }).click()
+  await expect(dialog.getByText(`Goresan 1 dari ${total}`)).toBeVisible()
+  expect(await page.evaluate(() => localStorage.getItem('atum:v1'))).toBe(before)
+})

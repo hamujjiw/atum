@@ -1682,6 +1682,11 @@ export const t: Strings = {
 
   kana: {
     inTown: 'Seen around town',
+    tryWrite: 'Try writing it',
+    writeFree: 'Write it without the guide',
+    writeGuided: 'Write it with the guide',
+    writeRestart: 'Start over',
+    writeBack: 'Back to the kanji',
     title: 'Characters',
     body: 'Tap a character to hear it and see an example word.',
     tabs: { hira: 'Hiragana', kata: 'Katakana', kanji: 'Kanji' },
