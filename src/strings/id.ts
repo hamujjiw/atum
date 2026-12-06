@@ -1314,6 +1314,7 @@ export const t = {
   homeCheck: {
     cardTitle: 'Belajar di rumah',
     cardStart: 'Cek hasil belajar',
+    cardBook: 'Buka Buku Paw',
     cardSoon: 'Segera hadir',
     book: 'Buku Paw (PDF)',
     title: 'Cek hasil belajar',
@@ -1350,6 +1351,7 @@ export const t = {
   },
 
   bukuPaw: {
+    moreSoon: 'Buku Paw berikutnya segera hadir. Mau lebih cepat? Yuk, bantu atum.',
     title: 'Buku Paw',
     back: 'Kembali',
     intro: 'Cetak di A4 atau baca dari layar. Tiap halaman diberi penanda akunmu.',

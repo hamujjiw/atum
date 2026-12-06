@@ -4,11 +4,11 @@ import { t } from '@/strings'
 import styles from './FeedSoon.module.css'
 
 /** Ajakan Feed Atum di bagian yang masih "segera hadir". Sukarela, tanpa hadiah (Keputusan bagian Feed Atum). */
-export function FeedSoon() {
+export function FeedSoon({ text = t.feed.soonInvite }: { text?: string }) {
   const navigate = useNavigate()
   return (
     <div className={styles.soon}>
-      <p className={styles.text}>{t.feed.soonInvite}</p>
+      <p className={styles.text}>{text}</p>
       <Button
         variant="secondary"
         block

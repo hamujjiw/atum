@@ -1286,6 +1286,7 @@ export const t: Strings = {
   homeCheck: {
     cardTitle: 'Study at home',
     cardStart: 'Check what I learned',
+    cardBook: 'Open Paw Book',
     cardSoon: 'Coming soon',
     book: 'Paw books (PDF)',
     title: 'Check what I learned',
@@ -1322,6 +1323,7 @@ export const t: Strings = {
   },
 
   bukuPaw: {
+    moreSoon: 'More Paw books are coming. Want them sooner? Help atum out.',
     title: 'Paw Books',
     back: 'Back',
     intro: 'Print on A4 or read on screen. Each page carries your account mark.',

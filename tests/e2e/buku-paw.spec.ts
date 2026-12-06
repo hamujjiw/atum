@@ -80,7 +80,8 @@ test('domain buku paw: manifest Paw 1-9, grup tahap, dan watermark Latin/non-Lat
 test('halaman unduh Buku Paw: tamu melihat ajakan masuk, pengguna masuk bisa unduh dengan watermark dan centang', async ({
   page,
 }) => {
-  // 1. Tamu: melihat ajakan masuk, tombol unduh terkunci, Paw 10+ bertanda Segera.
+  // 1. Tamu: melihat ajakan masuk dan tombol unduh terkunci. Pengguna biasa hanya melihat Buku Paw yang sudah
+  // tersedia (Paw 1 sampai 9, semuanya Fukuoka), tanpa baris Segera dan tanpa pilihan kota, lalu ajakan Feed Atum.
   await page.setViewportSize({ width: 375, height: 660 })
   await seedAccount(page, accountState('new'))
   await page.goto('/buku-paw')
@@ -89,18 +90,13 @@ test('halaman unduh Buku Paw: tamu melihat ajakan masuk, pengguna masuk bisa und
   await expect(page.getByRole('heading', { name: 'Masuk untuk mengunduh Buku Paw' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Masuk atau buat akun' })).toBeVisible()
   await expect(page.getByText('Paw 1 · Kenalkan diri')).toBeVisible()
-  await expect(page.getByText('Segera').first()).toBeVisible()
+  await expect(page.getByText(/^Paw 9 ·/)).toBeVisible()
+  await expect(page.getByText(/^Paw 10 ·/)).toHaveCount(0)
+  await expect(page.getByText('Segera', { exact: true })).toHaveCount(0)
+  await expect(page.getByRole('radio', { name: 'Hiroshima' })).toHaveCount(0)
   await expect(page.getByRole('button', { name: /Unduh PDF/ }).first()).toBeDisabled()
-
-  // Daftar dikelompokkan per kota: hanya Paw kota yang dipilih yang tampil.
-  await expect(page.getByRole('radio', { name: 'Fukuoka' })).toBeChecked()
-  await expect(page.getByText(/^Paw 19 ·/)).toHaveCount(0)
-  await page.getByRole('radio', { name: 'Hiroshima' }).click()
-  await expect(page.getByText(/^Paw 19 ·/)).toBeVisible()
-  await expect(page.getByText('Paw 1 · Kenalkan diri')).toHaveCount(0)
-  await expect(page.getByRole('radio', { name: 'Kobe' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Feed Atum' })).toBeVisible()
   await page.screenshot({ path: process.env.SHOT ?? 'test-results/buku-kota.png' })
-  await page.getByRole('radio', { name: 'Fukuoka' }).click()
 
   // 2. Pengguna masuk akun: bisa mengunduh PDF ber-watermark dan mendapat centang Sudah diunduh.
   const linked = accountState('new')
