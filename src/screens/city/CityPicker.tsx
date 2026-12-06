@@ -1,13 +1,15 @@
+import { FeedSoon } from '@/components/app/FeedSoon'
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Button, Icon, IconButton } from '@/components/ui'
-import { HIDDEN_CITIES, ticketWait } from '@/domain/city'
+import { citiesOf, HIDDEN_CITIES, ticketWait } from '@/domain/city'
 import type { CityView } from '@/domain/courseView'
 import { pawEvidence } from '@/domain/paw01'
 import { pawsOfCity } from '@/domain/pawMap'
 import { useAppState } from '@/hooks/useAppState'
 import { useCity } from '@/hooks/useCity'
+import { course } from '@/services/local/contentService'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
@@ -26,6 +28,10 @@ export function CityPicker() {
   const [ticketTo, setTicketTo] = useState<CityView | null>(null)
   const [openId, setOpenId] = useState<string | null>(current.meta.id)
   const cards = useRef(new Map<string, HTMLElement>())
+  // Kota yang belum rilis tidak tampil di daftar biasa; di sini ditampilkan sebagai kota berikutnya yang segera hadir.
+  const upcoming = citiesOf(course).filter(
+    ({ id }) => HIDDEN_CITIES.includes(id) && !view.cities.some((city) => city.meta.id === id),
+  )
   const guestBlocked = auth.status === 'guest' && progress.guestLessonUsed
 
   /** Satu kota terbuka sekaligus; kartu yang baru terbuka digulir ke layar setelah geraknya selesai. */
@@ -166,6 +172,19 @@ export function CityPicker() {
             </section>
           )
         })}
+        {upcoming.map((city) => (
+          <section key={city.id} className={cx(styles.card, styles.locked)}>
+            <div className={styles.header}>
+              <StationSign city={city} compact />
+              <span className={styles.badges}>
+                <span className={cx(styles.chip, styles.lockBadge)}>{t.city.soon}</span>
+              </span>
+            </div>
+            <div className={styles.content}>
+              <FeedSoon />
+            </div>
+          </section>
+        ))}
       </main>
       <TicketSheet
         to={ticketTo}

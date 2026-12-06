@@ -36,6 +36,7 @@ export const t = {
     promptTitle: 'Suka belajar bareng atum?',
     promptBody: 'Yuk, dukung atum dengan seporsi semangat.',
     later: 'Nanti aja',
+    soonInvite: 'Mau ini cepat hadir? Yuk, bantu atum.',
   },
   paw01: {
     title: 'Kenalkan diri',
@@ -618,6 +619,7 @@ export const t = {
     done: 'Selesai',
     enter: (name: string) => `Masuk ke ${name}`,
     locked: 'Terkunci',
+    soon: 'Segera hadir',
     unreleased: 'Belum rilis',
     unlockHow: (from: string) => `Tamatkan semua unit ${from}, atau lulus tes tiket.`,
     ticketTake: 'Ambil tes tiket',
@@ -1312,6 +1314,7 @@ export const t = {
   homeCheck: {
     cardTitle: 'Belajar di rumah',
     cardStart: 'Cek hasil belajar',
+    cardBook: 'Buka Buku Paw',
     cardSoon: 'Segera hadir',
     book: 'Buku Paw (PDF)',
     title: 'Cek hasil belajar',
@@ -1348,6 +1351,7 @@ export const t = {
   },
 
   bukuPaw: {
+    moreSoon: 'Buku Paw berikutnya segera hadir. Mau lebih cepat? Yuk, bantu atum.',
     title: 'Buku Paw',
     back: 'Kembali',
     intro: 'Cetak di A4 atau baca dari layar. Tiap halaman diberi penanda akunmu.',

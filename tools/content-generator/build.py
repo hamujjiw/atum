@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.join(HERE, 'kota2h'))
 import core  # noqa: E402
 from kana_stage import FAMILIAR_LOANWORDS, MAX_MORA, WORD_BANKS  # noqa: E402
 import letters  # noqa: E402
+import kartu_pola  # noqa: E402
 import n4exam  # noqa: E402
 import n5exam  # noqa: E402
 import ejaan  # noqa: E402
@@ -320,13 +321,13 @@ def write(root):
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
     for paw in [*paws, *okayama_paws]:
-        dump(f"{root}/{paw['id']}.json", paw)
+        dump(f"{root}/{paw['id']}.json", kartu_pola.apply_paw(paw))
     kobe_paws = build_kobe24(with_sessions=True, assume_clips=True)
     bad = [(paw['id'], *item) for paw in kobe_paws for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
     for paw in kobe_paws:
-        dump(f"{root}/{paw['id']}.json", paw)
+        dump(f"{root}/{paw['id']}.json", kartu_pola.apply_paw(paw))
     # Indeks ringkas untuk peta dan kata; isi soal lengkap tiap Paw dimuat aplikasi saat dibuka.
     write_paw_index(root)
     # Kobe 24 Paw: kanji juga dibagi 4 per Paw, jadi nomor Paw-nya mengikuti susunan baru.

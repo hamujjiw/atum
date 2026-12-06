@@ -27,23 +27,25 @@ export function ExamHub() {
     <div className={styles.hub}>
       <section className={styles.card} aria-labelledby="home-title">
         <div className={styles.row}>
-          {homeOpen ? (
-            <Icon name="book" size={26} className={styles.icon} />
-          ) : (
-            <span className={styles.lock} aria-hidden="true">
-              <Icon name="lock" size={20} />
-            </span>
-          )}
+          <Icon name="book" size={26} className={styles.icon} />
           <div className={styles.grow}>
             <h2 id="home-title" className={styles.cardTitle}>
               {t.homeCheck.cardTitle}
             </h2>
-            {!homeOpen && <p className={styles.meta}>{t.homeCheck.cardSoon}</p>}
+            {!homeOpen && <p className={styles.meta}>{t.homeCheck.book}</p>}
           </div>
         </div>
-        {homeOpen && (
+        {homeOpen ? (
           <Button variant="secondary" block onClick={() => navigate('/ujian/rumah')}>
             {t.homeCheck.cardStart}
+          </Button>
+        ) : (
+          <Button
+            variant="secondary"
+            block
+            onClick={() => navigate('/buku-paw', { state: { fromHome: true } })}
+          >
+            {t.homeCheck.cardBook}
           </Button>
         )}
       </section>
