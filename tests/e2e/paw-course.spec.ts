@@ -7,7 +7,12 @@ import { pawCourseFull as pawCourse } from '../../src/domain/pawCourseFull'
 import { stepSessions } from '../../src/domain/pawDrill'
 import { answerDrill, leaveSummary } from './pawDrill'
 
-test.use({ viewport: { width: 375, height: 660 } })
+// PAW_VIEWPORT=360x640 memutar ulang Paw di HP terkecil yang didukung; bawaannya 375 x 660.
+const [WIDTH, HEIGHT] = (process.env.PAW_VIEWPORT ?? '375x660').split('x').map(Number) as [
+  number,
+  number,
+]
+test.use({ viewport: { width: WIDTH, height: HEIGHT } })
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const only = process.env.PAW ? pawCourse.filter(({ id }) => id === process.env.PAW) : pawCourse
@@ -94,7 +99,7 @@ for (const paw of only) {
           document.documentElement.scrollWidth,
           document.documentElement.scrollHeight,
         ]),
-      ).toEqual([375, 660])
+      ).toEqual([WIDTH, HEIGHT])
       await page.screenshot({ animations: 'disabled', path: info.outputPath(`${name}.png`) })
     }
     let feedbackShown = false

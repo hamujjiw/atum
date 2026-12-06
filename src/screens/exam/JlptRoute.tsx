@@ -23,8 +23,8 @@ const LEVELS = ['N5', 'N4', 'N3'] as const
 type JlptLevel = (typeof LEVELS)[number]
 
 /**
- * Simulasi JLPT: pilih level, lalu penjelasan singkat, mulai, dan contoh soal. N4 hanya untuk admin sampai semua kotanya
- * rilis; N3 belum ada.
+ * Simulasi JLPT: pilih level, lalu penjelasan singkat, mulai, dan contoh soal. Level yang kotanya belum rilis
+ * (`simulationReleased`) hanya untuk admin; N3 belum ada.
  */
 export function JlptRoute() {
   const navigate = useNavigate()

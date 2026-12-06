@@ -59,15 +59,17 @@ export function kanjiLibrary(kanji: Item[]) {
     const items = byCity.get(id) ?? []
     const paws = new Map<number | undefined, Item[]>()
     for (const item of items) {
-      const paw = id === 'kobe' ? undefined : item.paw
-      const group = paws.get(paw)
+      const group = paws.get(item.paw)
       if (group) group.push(item)
-      else paws.set(paw, [item])
+      else paws.set(item.paw, [item])
     }
     return {
       id,
       kanji: items,
-      paws: [...paws].map(([paw, kanji]) => ({ paw, kanji })),
+      // Kanji tanpa Paw (kurikulum lama) di koleksi Kobe tampil paling akhir, sesudah rak per Paw.
+      paws: [...paws]
+        .sort(([a], [b]) => (a ?? Infinity) - (b ?? Infinity))
+        .map(([paw, kanji]) => ({ paw, kanji })),
     }
   }).filter((group) => group.kanji.length > 0)
 }

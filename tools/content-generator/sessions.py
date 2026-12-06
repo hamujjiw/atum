@@ -1518,15 +1518,31 @@ def type_ranges(city):
     with open(os.path.join(ROOT, 'scripts', 'city-blueprint-exceptions.json'), encoding='utf-8') as file:
         data = json.load(file)
     return {e['metric'][5:]: tuple(e['range']) for e in data['exceptions']
-            if e['city'] == city and e['metric'].startswith('type:')}
+            if e['city'] == city and e.get('metric', '').startswith('type:')}
 
 
-def trim_to_ranges(paw, ranges, limit=12):
+def build_share(paw):
+    """Proporsi L06/L07 di jari 1–3 satu Paw, dihitung seperti `buildShare` di scripts/city-metrics.mjs."""
+    built, total = 0, 0
+    for step in paw['steps']:
+        if step['key'] not in ('one', 'two', 'three'):
+            continue
+        by_key = {e['key']: e for e in step['exercises']}
+        for session in step.get('sessions') or [{'exercises': list(by_key)}]:
+            for key in session['exercises']:
+                total += 1
+                built += player_type(by_key[key]) in ('L06', 'L07')
+    return built / total if total else 0
+
+
+def trim_to_ranges(paw, ranges, limit=12, build_max=None):
     """Soal pilih yang dibuang (G44) bisa menggeser proporsi jenis soal satu Paw keluar rentang Cetak Biru. Buang
     seperlunya drill hasil generator (jenis yang kelebihan, atau jenis terbanyak kalau ada jenis yang kurang) dari sesi
-    terpanjang, sampai semua proporsi kembali di rentang. Soal karangan tidak pernah dibuang di sini."""
+    terpanjang, sampai semua proporsi kembali di rentang. Soal karangan tidak pernah dibuang di sini. `build_max`:
+    batas atas proporsi L06/L07 di jari 1–3 (Cetak Biru); kelebihannya dibuang dengan cara yang sama, L06 dulu."""
     for _ in range(limit):
         counts, total, where = {}, 0, []
+        built, build_total = 0, 0
         for step in paw['steps']:
             by_key = {e['key']: e for e in step['exercises']}
             for session in step.get('sessions', []):
@@ -1535,14 +1551,22 @@ def trim_to_ranges(paw, ranges, limit=12):
                     kind = player_type(exercise)
                     counts[kind] = counts.get(kind, 0) + 1
                     total += 1
+                    if step['key'] in ('one', 'two', 'three'):
+                        build_total += 1
+                        built += kind in ('L06', 'L07')
                     if exercise['kind'] == 'drill':
                         where.append((len(session['exercises']), kind, step, session, key))
         share = {k: counts.get(k, 0) / total for k in ranges}
         over = [k for k, (lo, hi) in ranges.items() if share[k] > hi]
         under = [k for k, (lo, hi) in ranges.items() if share[k] < lo]
-        if not over and not under:
+        too_built = build_max is not None and build_total and built / build_total > build_max
+        if not over and not under and not too_built:
             return
-        if over:
+        if not over and not under:
+            # Hanya L06/L07 jari 1–3 yang berlebih: buang drill L06 (lalu L07) dari jari itu, jenis lain tidak berubah.
+            target = 'L06' if any(w[1] == 'L06' and w[2]['key'] in ('one', 'two', 'three') for w in where) else 'L07'
+            where = [w for w in where if w[2]['key'] in ('one', 'two', 'three')]
+        elif over:
             target = over[0]
         else:
             # Jenis yang paling jauh di atas batas bawahnya, selama membuangnya tidak membuat jenis itu kurang.

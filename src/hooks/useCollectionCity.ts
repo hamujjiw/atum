@@ -28,12 +28,12 @@ export function useCollectionCity({
     .map((city) => ({
       value: city.id,
       label: city.name,
-      // Kota yang belum rilis tetap berlabel "Segera hadir", juga untuk admin yang sudah bisa membukanya.
+      // Kota yang belum rilis berlabel "Belum rilis", juga untuk admin yang sudah bisa membukanya.
       ...((!open.has(city.id) || HIDDEN_CITIES.includes(city.id)) && {
         disabled:
           !open.has(city.id) &&
           !(stampedCities?.has(city.id) || (city.id === 'kobe' && previewKobe)),
-        previewDescription: `${city.jlptLevel}: ${city.id === 'kobe' ? t.onboarding.routeComingSoon : t.city.locked}`,
+        previewDescription: `${city.jlptLevel}: ${HIDDEN_CITIES.includes(city.id) ? t.city.unreleased : t.city.locked}`,
       }),
     }))
   const openLevels = new Set([...open, ...(stampedCities ?? [])].map(levelOf))

@@ -52,7 +52,10 @@ test('domain buku paw: manifest Paw 1-9, grup tahap, dan watermark Latin/non-Lat
 
   const course = stagesJson as unknown as Course
   const groups = bukuPawGroups(course, false)
-  expect(groups.some((g) => g.cityId === 'kobe')).toBe(false)
+  // Kobe sudah rilis, tetapi Buku Paw Kobe menyusul: grupnya ada tanpa PDF yang siap, jadi layar menyembunyikannya.
+  const kobeGroups = groups.filter((g) => g.cityId === 'kobe')
+  expect(kobeGroups.length).toBeGreaterThan(0)
+  expect(kobeGroups.flatMap((g) => g.paws).some((p) => p.ready)).toBe(false)
   const flatPaws = groups.flatMap((g) => g.paws)
   expect(flatPaws.filter((p) => p.ready).map((p) => p.pawId)).toHaveLength(9)
   expect(flatPaws.find((p) => p.pawId === 'paw-10')?.ready).toBe(false)

@@ -48,7 +48,13 @@ test('JLPT: N5 unlocks after the entire route, covers both cities, and keeps cit
   progress.units[exam.id] = { status: 'completed', testScore: 1 }
   delete progress.units['f-u1']
   expect(levelExamOf(course, progress, 'N5')).toMatchObject({ unlocked: true, passed: true })
-  expect(levelExamOf(course, progress, 'N4')).toBeNull()
+  // Kobe sudah rilis: latihan N4 ada di akhir Kobe, tetapi masih terkunci selama Paw N4 belum tuntas.
+  expect(levelExamOf(course, progress, 'N4')).toMatchObject({
+    city: 'kobe',
+    stageId: 29,
+    unlocked: false,
+    passed: false,
+  })
 })
 
 test('JLPT: one Hiroshima node opens distinct exams and Profile reopens the unlocked N5 practice', async ({
@@ -120,11 +126,11 @@ test('JLPT: progress counts completed units across cities, not exam readiness or
     .flatMap((stage) => stage.units)
   for (const unit of [...n5.slice(0, 17), ...n4.slice(0, 8)])
     progress.units[unit.id] = { status: 'completed' }
-  // Unpublished city and orphaned legacy IDs must not inflate completion.
-  for (const unit of course.stages
+  // Kobe sudah rilis, jadi unit k4 lamanya ikut dihitung seperti unit k2 Okayama; id yatim tetap tidak dihitung.
+  const kobe = course.stages
     .filter((stage) => stage.city === 'kobe')
-    .flatMap((stage) => stage.units))
-    progress.units[unit.id] = { status: 'completed' }
+    .flatMap((stage) => stage.units)
+  for (const unit of kobe) progress.units[unit.id] = { status: 'completed' }
   progress.units['removed-unit'] = { status: 'completed' }
   progress.lessons[n5[17]!.lessons[0]!.id] = {
     sessionsDone: 1,
@@ -134,11 +140,14 @@ test('JLPT: progress counts completed units across cities, not exam readiness or
   }
   expect(levelProgressOf(course, progress)).toEqual([
     { level: 'N5', done: 17, total: 34, percent: 50 },
-    // Okayama tersembunyi (HIDDEN_CITIES, keputusan pemilik 28 November 2026): unit k2 lama tidak dihitung.
-    ...(HIDDEN_CITIES.includes('okayama')
-      ? []
-      : [{ level: 'N4', done: 8, total: 16, percent: 50 }]),
+    {
+      level: 'N4',
+      done: 8 + kobe.length,
+      total: n4.length + kobe.length,
+      percent: Math.round(((8 + kobe.length) / (n4.length + kobe.length)) * 100),
+    },
   ])
+  expect(HIDDEN_CITIES).toEqual([])
   for (const unit of n5) progress.units[unit.id] = { status: 'completed' }
   expect(levelProgressOf(course, progress)[0]!.percent).toBe(100)
   expect(levelProgressOf({ ...course, stages: [] }, progress)).toEqual([])

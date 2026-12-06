@@ -85,7 +85,7 @@ const pawRange = (first: number, last: number) =>
 export const fukuokaPawCourse = pawRange(3, 18)
 export const hiroshimaPawCourse = pawRange(19, 36)
 export const okayamaPawCourse = pawRange(37, 60)
-/** Kobe 24 Paw (61–84). Kobe masih di `HIDDEN_CITIES`, jadi petanya hanya terlihat oleh admin. */
+/** Kobe 24 Paw (61–84). */
 export const kobePawCourse = pawRange(61, 84)
 
 export const pawCourse: CoursePawSummary[] = [

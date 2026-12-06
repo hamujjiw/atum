@@ -6,7 +6,7 @@ export const CITY_IDS = ['fukuoka', 'hiroshima', 'okayama', 'kobe'] as const
 export type CityId = (typeof CITY_IDS)[number]
 
 /** Kota yang belum siap dan disembunyikan dari daftar kota dan peta. Kosongkan untuk membukanya lagi. */
-export const HIDDEN_CITIES: readonly string[] = ['kobe']
+export const HIDDEN_CITIES: readonly string[] = []
 
 export const FIRST_CITY: CityId = 'fukuoka'
 /** Unit pertama Kota 1, untuk pengguna baru yang belum bisa kana. */

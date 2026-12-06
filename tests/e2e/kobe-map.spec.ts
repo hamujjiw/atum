@@ -44,37 +44,58 @@ test('Kobe: admin yang tamat Okayama melihat peta 12 tahap Paw 61–84 dan bisa 
   }
 })
 
-test('Kobe: pengguna biasa yang tamat Okayama tetap tidak melihat Kobe', async ({ page }) => {
+test('Kobe: pengguna biasa yang tamat Okayama bisa masuk Kobe dan melihat petanya', async ({
+  page,
+}) => {
   await applyPreset(page, /^Tamat Okayama/)
   await page.goto('/kota')
-  await expect(page.getByRole('button', { name: /Papan stasiun Kobe/ })).toHaveCount(0)
-  await expect(page.getByText('Mulai tinggal di Kobe')).toHaveCount(0)
+  await expect(page.getByText('Belum rilis')).toHaveCount(0)
+  await expect(page.getByText('Segera hadir')).toHaveCount(0)
+  await page.getByRole('button', { name: /Papan stasiun Kobe/ }).click()
+  await page.getByRole('button', { name: 'Masuk ke Kobe' }).click()
+  await page.getByRole('button', { name: 'Jelajahi Kobe' }).click()
+  await expect(page).toHaveURL(/\/belajar/)
+  await dismiss(page)
+  await expect(page.getByRole('button', { name: 'Panduan unit 61' })).toBeVisible()
+  await expectNoHorizontalScroll(page)
 })
 
-test('Kobe: Paw 60 tidak berlanjut ke Paw 61 dan Paw 61 tertutup untuk pengguna biasa', async ({
+test('Kobe: Paw 60 berlanjut ke Paw 61 dan Paw 61 terbuka setelah Okayama tamat', async ({
   page,
 }) => {
   await applyPreset(page, /^Tamat Okayama/)
   await page.goto('/pelajaran/paw-60')
   await expect(page.getByText('Paw 60 selesai!')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Mulai tinggal di Kobe' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Mulai tinggal di Kobe' })).toBeVisible()
 
   await page.goto('/pelajaran/paw-61?langkah=one')
-  await expect(page.getByText('Paw ini belum rilis.')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toHaveCount(0)
+  await expect(page.getByText('Paw ini belum rilis.')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toBeVisible()
 
-  // Paw 62 sesudahnya: tombolnya kembali ke peta, bukan ke Paw Kobe lain yang juga belum rilis.
+  // Paw 62 belum terbuka sebelum Paw 61 lulus.
   await page.goto('/pelajaran/paw-62?langkah=one')
-  await expect(page.getByText('Paw ini belum rilis.')).toBeVisible()
-  await page.getByRole('button', { name: 'Kembali ke peta' }).click()
-  await expect(page).toHaveURL(/\/belajar/)
+  await expect(page.getByText('Paw ini belum rilis.')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toHaveCount(0)
 })
 
-test('Kobe: demo Siap Paw terbaru tidak menandai Paw Kobe selesai', async ({ page }) => {
+test('Kobe: tidak terbuka lebih awal untuk pengguna yang belum tamat Okayama', async ({ page }) => {
+  await applyPreset(page, /^Mulai Okayama/)
+  await page.goto('/pelajaran/paw-61?langkah=one')
+  await expect(page.getByText('Paw ini belum rilis.')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toHaveCount(0)
+  await page.goto('/kota')
+  await page.getByRole('button', { name: /Papan stasiun Kobe/ }).click()
+  await expect(page.getByRole('button', { name: 'Masuk ke Kobe' })).toHaveCount(0)
+})
+
+test('Kobe: demo Siap Paw terbaru menyiapkan Paw 84 tanpa menandainya selesai', async ({
+  page,
+}) => {
   await applyPreset(page, /^Siap Paw terbaru/)
   const done = await page.evaluate(() => {
     const state = JSON.parse(localStorage.getItem('atum:v1')!)
-    return Object.keys(state.progress.lessons).filter((key) => Number(key.slice(4, 6)) >= 60)
+    return Object.keys(state.progress.lessons).map((key) => Number(key.slice(4, 6)))
   })
-  expect(done).toEqual([])
+  expect(done).toContain(83)
+  expect(done.filter((paw) => paw >= 84)).toEqual([])
 })

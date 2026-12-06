@@ -336,7 +336,8 @@ test('T32 safety & migrasi: state legacy/korup/Supabase lama aman, non-destrukti
   expect(migrated.user?.onboarding?.startUnit).toBe('paw-02')
   expect(migrated.progress.placement?.result).toBe('paw-02')
   expect(migrated.user?.settings.city).toBe('fukuoka')
-  expect(migrated.user?.settings.arrivals).toEqual(['fukuoka'])
+  // Kota yang tidak dikenal dibuang; Kobe sudah rilis, jadi kedatangannya tetap disimpan.
+  expect(migrated.user?.settings.arrivals).toEqual(['fukuoka', 'kobe'])
   expect(migrated.user?.closet?.wear).toBeUndefined()
   expect('kostum-orphan-lama' in (migrated.user?.closet?.owned ?? {})).toBe(false)
   expect('lencana-pensiun' in (migrated.user?.badges ?? {})).toBe(false)

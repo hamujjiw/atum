@@ -41,16 +41,19 @@ for (const [name, preset] of [
   ['tamat-okayama', /^Tamat Okayama/],
   ['pelajar-aktif', /^Pelajar aktif/],
 ] as const) {
-  test(`kanji Kobe tidak diajarkan selama Kobe tersembunyi: ${name}`, async ({ page }) => {
+  test(`kanji Kobe mengikuti aturan Paw biasa sejak Kobe rilis: ${name}`, async ({ page }) => {
     await applyPreset(page, preset)
     const next = await exhaustOpenKanji(page)
-    expect(next.length).toBeGreaterThan(0)
-    expect(next.filter((item) => item.paw !== null && item.paw > 60)).toEqual([])
+    // Kanji terbuka Paw 1–60 sudah habis, jadi kanji berikutnya datang dari Kobe Paw 61 (dulu dikunci untuk admin).
+    expect(next.map((item) => item.jp)).toEqual(['住', '家'])
+    expect(next.every((item) => item.paw === 61)).toBe(true)
     await page.goto('/kana')
     await page.getByRole('radio', { name: 'Kanji' }).click()
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}-tab.png` })
     await page.getByRole('button', { name: /^Pelajari \d+ kanji/ }).click()
-    await expect(page.getByText('住む')).toHaveCount(0)
+    // Kartu kenalan pertama: kata pembawa 住む (住 berfurigana) dengan artinya.
+    await expect(page.locator('[lang="ja"]', { hasText: '住' }).first()).toBeVisible()
+    await expect(page.getByText('tinggal', { exact: true })).toBeVisible()
     await expect(page.locator('[lang="ja"]').first()).toBeVisible()
     if (SHOTS) {
       await expect(page.getByRole('button', { name: 'Dengarkan' })).toBeVisible()

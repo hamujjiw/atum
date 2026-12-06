@@ -13,7 +13,7 @@ import { CitySkyline } from '../home/CityBoard'
 import styles from './Onboarding.module.css'
 
 const cities = citiesOf(course)
-const routeCities = cities.filter(({ id }) => id === 'kobe' || !HIDDEN_CITIES.includes(id))
+const routeCities = cities.filter(({ id }) => !HIDDEN_CITIES.includes(id))
 const levels = ['N5', 'N4'] as const
 const futureLevels = ['N3', 'N2'] as const
 

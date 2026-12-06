@@ -66,7 +66,7 @@ from paw34 import PAW34  # noqa: E402
 from paw35 import PAW35  # noqa: E402
 from paw36 import PAW36  # noqa: E402
 from paw_index import write_index as write_paw_index  # noqa: E402
-from sessions import add_sessions, trim_to_ranges, type_ranges  # noqa: E402
+from sessions import add_sessions, build_share, trim_to_ranges, type_ranges  # noqa: E402
 from n5.kanji import KANJI as N5_KANJI, NEW_ITEMS as N5_NEW_ITEMS, apply as apply_n5_kanji  # noqa: E402
 from n4.batch3 import build_okayama_all, build_ticket_kobe  # noqa: E402
 from n4.kanji_okayama import KANJI as N4_OKAYAMA_KANJI, apply as apply_n4_okayama_kanji  # noqa: E402
@@ -323,6 +323,12 @@ def write(root):
     for paw in [*paws, *okayama_paws]:
         dump(f"{root}/{paw['id']}.json", kartu_pola.apply_paw(paw))
     kobe_paws = build_kobe24(with_sessions=True, assume_clips=True)
+    # Sejak Kobe rilis, Cetak Biru diperiksa penuh: proporsi jenis soal tiap Paw Kobe harus di rentang pengecualiannya,
+    # dan L06/L07 di jari 1–3 tidak boleh melebihi patokan N5 (Paw 1–36).
+    kobe_ranges = type_ranges('kobe')
+    build_max = max(build_share(paw) for paw in paws)
+    for paw in kobe_paws:
+        trim_to_ranges(paw, kobe_ranges, build_max=build_max)
     bad = [(paw['id'], *item) for paw in kobe_paws for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
