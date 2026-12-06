@@ -1709,6 +1709,11 @@ export const t = {
 
   kana: {
     inTown: 'Ada di kota',
+    tryWrite: 'Coba tulis',
+    writeFree: 'Tulis tanpa contoh',
+    writeGuided: 'Tulis pakai contoh',
+    writeRestart: 'Ulangi dari awal',
+    writeBack: 'Kembali ke kanji',
     title: 'Huruf',
     body: 'Ketuk huruf untuk mendengar dan melihat contoh kata.',
     tabs: { hira: 'Hiragana', kata: 'Katakana', kanji: 'Kanji' },
