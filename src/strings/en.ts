@@ -1990,6 +1990,9 @@ export const t: Strings = {
     releaseNext: 'The next city will open when its material is ready.',
     contactTitle: 'Contact',
     contactBody: 'Questions, problems, or feedback can be sent by email.',
+    followTitle: 'Follow atum',
+    followBody: 'Short Japanese lessons with the atum cats.',
+    social: { instagram: 'Instagram', tiktok: 'TikTok' },
 
     sourcesTitle: 'Sources and licenses',
     sourcesIntro:

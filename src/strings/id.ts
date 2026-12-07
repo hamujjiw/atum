@@ -2016,6 +2016,9 @@ export const t = {
     releaseNext: 'Kota berikutnya dibuka setelah materinya siap.',
     contactTitle: 'Kontak',
     contactBody: 'Pertanyaan, kendala, atau masukan dapat dikirim lewat email.',
+    followTitle: 'Ikuti atum',
+    followBody: 'Video belajar bahasa Jepang bersama kucing-kucing atum.',
+    social: { instagram: 'Instagram', tiktok: 'TikTok' },
 
     sourcesTitle: 'Sumber materi dan lisensi',
     sourcesIntro:

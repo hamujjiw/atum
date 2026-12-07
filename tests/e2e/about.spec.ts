@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import { expect, test } from './base.ts'
 import pkg from '../../package.json' with { type: 'json' }
+import { accountState, seedAccount } from './accounts.ts'
 import { expectNoHorizontalScroll } from './helpers.ts'
 
 test('dokumen lisensi tidak mengganti cache aplikasi saat luring', async () => {
@@ -155,3 +156,28 @@ for (const locale of ['id', 'en'] as const) {
     })
   })
 }
+
+test('tautan Instagram dan TikTok @atum.pet ada di Tentang dan Profil', async ({ page }) => {
+  const links = [
+    ['Instagram @atum.pet', 'https://www.instagram.com/atum.pet/'],
+    ['TikTok @atum.pet', 'https://www.tiktok.com/@atum.pet'],
+  ] as const
+  const check = async () => {
+    for (const [name, href] of links) {
+      const link = page.getByRole('link', { name, exact: true })
+      await expect(link).toHaveAttribute('href', href)
+      await expect(link).toHaveAttribute('target', '_blank')
+      await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    }
+  }
+  await page.goto('/tentang')
+  await expect(page.getByRole('heading', { level: 2, name: 'Ikuti atum' })).toBeVisible()
+  await check()
+  await expectNoHorizontalScroll(page)
+
+  await seedAccount(page, accountState('new'))
+  await page.goto('/profil')
+  await expect(page.getByRole('navigation', { name: 'Ikuti atum' })).toBeVisible()
+  await check()
+  await expectNoHorizontalScroll(page)
+})
