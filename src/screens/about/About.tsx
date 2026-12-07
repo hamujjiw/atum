@@ -1,7 +1,8 @@
-import { CONTACT_EMAIL } from '@/domain/feedback'
+import { CONTACT_EMAIL, SOCIAL_HANDLE, SOCIAL_LINKS, type SocialKey } from '@/domain/feedback'
 import type { ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
+import { SOCIAL_ICONS } from '@/components/app/socialIcons'
 import { Icon, IconButton, Logo, type IconName } from '@/components/ui'
 import { audioService } from '@/services'
 import { t } from '@/strings'
@@ -154,6 +155,32 @@ export function About() {
             <span className={styles.rowText}>{CONTACT_EMAIL}</span>
             <Icon name="chevronRight" size={20} />
           </a>
+        </div>
+      </section>
+
+      <section className={styles.section} aria-labelledby="ikuti">
+        <h2 id="ikuti" className={styles.heading}>
+          {t.about.followTitle}
+        </h2>
+        <p className={styles.text}>{t.about.followBody}</p>
+        <div className={styles.rows}>
+          {(Object.keys(SOCIAL_LINKS) as SocialKey[]).map((key) => (
+            <a
+              key={key}
+              href={SOCIAL_LINKS[key]}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.row}
+            >
+              <span className={styles.rowIcon} aria-hidden="true">
+                <Icon name={SOCIAL_ICONS[key]} size={20} />
+              </span>
+              <span className={styles.rowText}>
+                {t.about.social[key]} {SOCIAL_HANDLE}
+              </span>
+              <Icon name="chevronRight" size={20} />
+            </a>
+          ))}
         </div>
       </section>
 

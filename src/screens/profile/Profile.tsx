@@ -5,6 +5,7 @@ import { CatLooks } from '@/components/app/CatLooks'
 import { KobanAmount } from '@/components/app/KobanIcon'
 import page from '@/components/app/Page.module.css'
 import { SignOutModal } from '@/components/app/SignOutModal'
+import { SOCIAL_ICONS } from '@/components/app/socialIcons'
 import { XpIcon } from '@/components/app/StatsBar'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Cat, Icon, Paw, ProgressBar } from '@/components/ui'
@@ -13,6 +14,7 @@ import { FeedCat } from '@/screens/feed/FeedAtum'
 import feed from '@/screens/feed/FeedAtum.module.css'
 import type { CatLook } from '@/domain/catLook'
 import { lastDays, weekday } from '@/domain/dates'
+import { SOCIAL_HANDLE, SOCIAL_LINKS, type SocialKey } from '@/domain/feedback'
 import { citiesOf, ROUTE_KANA } from '@/domain/city'
 import {
   calendarDays,
@@ -497,6 +499,23 @@ export function Profile() {
           </span>
           <Icon name="chevronRight" size={20} className={page.muted} />
         </button>
+        <nav className={page.list} aria-label={t.about.followTitle}>
+          {(Object.keys(SOCIAL_LINKS) as SocialKey[]).map((key) => (
+            <a
+              key={key}
+              href={SOCIAL_LINKS[key]}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cx(page.row, page.rowButton)}
+            >
+              <Icon name={SOCIAL_ICONS[key]} size={22} className={styles.menuIcon} />
+              <span className={page.grow}>
+                {t.about.social[key]} {SOCIAL_HANDLE}
+              </span>
+              <Icon name="chevronRight" size={20} className={styles.menuIcon} />
+            </a>
+          ))}
+        </nav>
       </div>
       <BottomSheet
         open={sheet === 'readiness'}
