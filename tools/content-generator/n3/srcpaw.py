@@ -10,7 +10,8 @@ STEP_KEYS = ['one', 'two', 'three']
 FIRST = 85
 # Kata pertama yang tetap kapital di perintah "Katakan: ...".
 PROPER = {'Osaka', 'Tokyo', 'Kobe', 'Umeda', 'Kuromon', 'Tsutenkaku', 'Shinsekai', 'Midosuji', 'Kaiyukan', 'USJ',
-          'Kansai', 'Kanto', 'Festival', 'Pasar', 'Stasiun', 'Tenjin', 'I', "I'm", "I'll", "I've", "I'd"}
+          'Kansai', 'Kanto', 'Festival', 'Pasar', 'Stasiun', 'Tenjin', 'Kyoto', 'Kinkakuji', 'Kiyomizudera',
+          'Arashiyama', 'Sungai', 'Gion', 'Fushimi', 'Uji', 'Nishiki', 'November', 'I', "I'm", "I'll", "I've", "I'd"}
 
 
 def _prompt(sentence):
@@ -21,11 +22,12 @@ def _prompt(sentence):
 
 
 class SrcPaw:
-    def __init__(self, number, title, words, kanji):
+    def __init__(self, number, title, words, kanji, first=FIRST):
         clash = [w['key'] for w in words if w['key'] in N4_KNOWN]
         assert not clash, f'paw sumber {number}: kunci kata sudah dipakai: {clash}'
-        # Nomor Paw sumber 1–16 dipetakan ke 85–100 supaya ejaan kanji mengikuti Paw N3 (`ejaan.display`).
-        number += FIRST - 1
+        # Nomor Paw sumber 1–16 dipetakan ke Paw kota (Osaka 85–100, Kyoto 109–124) supaya ejaan kanji mengikuti
+        # Paw N3 (`ejaan.display`).
+        number += first - 1
         self.p = N4Paw(number, text(*title), words, [], {}, prev=f'paw-{number - 1:02d}')
         self.p.carriers += [self.p.make_carrier(c, k, r) for c, k, r in kanji]
         self.keys = {w['key'] for w in words}

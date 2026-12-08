@@ -89,6 +89,8 @@ export const okayamaPawCourse = pawRange(37, 60)
 export const kobePawCourse = pawRange(61, 84)
 /** Osaka 24 Paw (85–108), kota N3 pertama. Masih di `HIDDEN_CITIES`, jadi hanya admin yang melihatnya. */
 export const osakaPawCourse = pawRange(85, 108)
+/** Kyoto 24 Paw (109–132), kota N3 kedua. Masih di `HIDDEN_CITIES`, jadi hanya admin yang melihatnya. */
+export const kyotoPawCourse = pawRange(109, 132)
 
 export const pawCourse: CoursePawSummary[] = [
   ...fukuokaPawCourse,
@@ -96,12 +98,14 @@ export const pawCourse: CoursePawSummary[] = [
   ...okayamaPawCourse,
   ...kobePawCourse,
   ...osakaPawCourse,
+  ...kyotoPawCourse,
 ]
 
 const HIROSHIMA_FIRST_PAW = hiroshimaPawCourse[0]!.id
 const OKAYAMA_FIRST_PAW = okayamaPawCourse[0]!.id
 const KOBE_FIRST_PAW = kobePawCourse[0]!.id
 const OSAKA_FIRST_PAW = osakaPawCourse[0]!.id
+const KYOTO_FIRST_PAW = kyotoPawCourse[0]!.id
 
 const wordIds = new Map<string, string>()
 for (const { key } of [...paw01.words, ...paw02.words]) wordIds.set(key, paw02WordId(key))
@@ -152,12 +156,17 @@ export const kobePawUnlocked = (progress: ProgressDoc) =>
 export const osakaPawUnlocked = (progress: ProgressDoc) =>
   Boolean(pawEvidence(progress, 'palm', kobePawCourse.at(-1)!.id)) ||
   ticketPassed(progress, 'osaka')
+/** Paw pertama Kyoto (`paw-109`) terbuka begitu pengguna lulus `paw-108` atau lulus tes tiket `tiket-kyoto`. */
+export const kyotoPawUnlocked = (progress: ProgressDoc) =>
+  Boolean(pawEvidence(progress, 'palm', osakaPawCourse.at(-1)!.id)) ||
+  ticketPassed(progress, 'kyoto')
 export const coursePawReady = (paw: { id: string; prev: string }, progress: ProgressDoc) =>
   Boolean(pawEvidence(progress, 'palm', paw.prev)) ||
   (paw.id === HIROSHIMA_FIRST_PAW && hiroshimaPawUnlocked(progress)) ||
   (paw.id === OKAYAMA_FIRST_PAW && okayamaPawUnlocked(progress)) ||
   (paw.id === KOBE_FIRST_PAW && kobePawUnlocked(progress)) ||
-  (paw.id === OSAKA_FIRST_PAW && osakaPawUnlocked(progress))
+  (paw.id === OSAKA_FIRST_PAW && osakaPawUnlocked(progress)) ||
+  (paw.id === KYOTO_FIRST_PAW && kyotoPawUnlocked(progress))
 export const coursePawStepItemIds = (step: { cards: readonly (Card | CoursePawCardSummary)[] }) =>
   step.cards.flatMap((card) => {
     if ('words' in card) return card.words.map(coursePawWordId)

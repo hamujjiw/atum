@@ -14,6 +14,7 @@ import core
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tegami'))
 import naskah  # noqa: E402
 import naskah_osaka  # noqa: E402
+import naskah_kyoto  # noqa: E402
 
 
 SENDERS = {'atum', 'miko', 'ace', 'mochi', 'bersama'}
@@ -347,14 +348,21 @@ def _audio(text):
     return NAME_TAG.join(core.kana_of(p) if p else '' for p in parts)
 
 
-def compile_paw_letters(kamus):
-    """Surat Osaka (tegami/naskah_osaka.py): batasnya Paw terakhir tahap peta pemicunya, diperiksa dengan kamus Paw
-    (n3/kegiatan_osaka.py), karena Osaka tidak punya unit lama. Teks ditulis apa adanya, tanpa render bentuk kanji."""
-    from n3.kegiatan_osaka import LETTER_LIMIT, LETTER_STAGE, paw_num
+def compile_paw_letters(kamus, city='osaka'):
+    """Surat kota tanpa unit lama (Osaka: tegami/naskah_osaka.py, Kyoto: tegami/naskah_kyoto.py): batasnya Paw terakhir
+    tahap peta pemicunya, diperiksa dengan kamus Paw (n3/kegiatan_osaka.py). Teks ditulis apa adanya, tanpa render
+    bentuk kanji."""
+    from n3.kegiatan_osaka import paw_num
+    if city == 'kyoto':
+        from n3.kegiatan_kyoto import LETTER_LIMIT, LETTER_STAGE
+        source = naskah_kyoto.LETTERS_KYOTO
+    else:
+        from n3.kegiatan_osaka import LETTER_LIMIT, LETTER_STAGE
+        source = naskah_osaka.LETTERS_OSAKA
     register_names()
     out, seen = [], set()
     with kamus.active():
-        for d in naskah_osaka.LETTERS_OSAKA:
+        for d in source:
             lt = from_naskah(d)
             lid = lt['id_']
             if lt['sender'] not in SENDERS or lt['paper'] not in PAPERS:
@@ -367,7 +375,7 @@ def compile_paw_letters(kamus):
                 _fail(lid, f'tahap {lt["stage"]} sudah punya surat')
             seen.add(lt['stage'])
             if lt['new']:
-                _fail(lid, 'surat Osaka tidak mengenalkan kata baru')
+                _fail(lid, 'surat kota tanpa unit lama tidak mengenalkan kata baru')
             if not QUESTIONS[0] <= len(lt['questions']) <= QUESTIONS[1]:
                 _fail(lid, f'soal paham harus {QUESTIONS[0]} sampai {QUESTIONS[1]}')
             limit = paw_num(lt['limit'])
