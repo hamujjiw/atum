@@ -15,6 +15,9 @@ import re
 import sys
 from itertools import zip_longest
 
+from ejaan import kana_of
+from pattern_markers import MARKERS
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', 'content'))
 LEVELS = {'N5': (1, 36), 'N4': (37, 84)}
@@ -23,6 +26,26 @@ MIN_POOL = 40
 # Bank arti yang kurang diisi kalimat latihan susun sampai sebanyak ini.
 FILL = 48
 KANJI_RE = re.compile(r'[一-鿿々]')
+NOUNISH = re.compile(r'[\u4e00-\u9fff\u30a0-\u30ff]')
+PARTICLE_WHY = {
+    'は': {'id': 'は menandai topik kalimat.', 'en': 'は marks the topic.'},
+    'が': {'id': 'が menandai yang ada, yang berbuat, atau yang punya sifat.',
+          'en': 'が marks what exists, acts, or has the quality.'},
+    'を': {'id': 'を menandai objek kata kerjanya.', 'en': 'を marks the object of the verb.'},
+    'に': {'id': 'に menandai waktu, tujuan, atau tempat sesuatu berada.',
+          'en': 'に marks a time, a destination, or where something is.'},
+    'で': {'id': 'で menandai tempat kegiatan atau alat dan caranya.',
+          'en': 'で marks where an action happens or the means.'},
+    'の': {'id': 'の menyambungkan dua kata benda.', 'en': 'の links two nouns.'},
+    'も': {'id': 'も artinya juga.', 'en': 'も means also.'},
+    'と': {'id': 'と artinya dan atau bersama.', 'en': 'と means and, or together with.'},
+    'へ': {'id': 'へ menandai arah tujuan.', 'en': 'へ marks the direction.'},
+    'か': {'id': 'か di akhir kalimat menjadikannya pertanyaan.', 'en': 'か at the end makes it a question.'},
+    'から': {'id': 'から artinya dari atau karena.', 'en': 'から means from or because.'},
+    'まで': {'id': 'まで artinya sampai.', 'en': 'まで means until or up to.'},
+    'や': {'id': 'や menyebut beberapa contoh.', 'en': 'や lists a few examples.'},
+    'より': {'id': 'より artinya daripada.', 'en': 'より means than.'},
+}
 KANA_RE = re.compile(r'^[ぁ-ゖー]+$')
 LATIN_RE = re.compile(r'[A-Za-z]')
 SENTENCE_END = re.compile(r'[.?!]$')
@@ -297,19 +320,48 @@ class Bank:
             if text in seen or text in self.skip or not self.bare(text + ''.join(drill['choices'])) \
                     or LATIN_RE.search(text):
                 continue
-            found = self.pattern(drill['trains'], n)
+            if self.ambiguous(drill):
+                continue
+            found = self.blank_pattern(drill, n)
             if not found:
                 continue
             seen.add(text)
-            source, pattern = found
+            source, reason = found
             meaning = drill['meaning']
-            why = self.explain(f'{pattern["reason"]["id"]} Artinya: {meaning["id"]}',
-                               f'{pattern["reason"]["en"]} It means: {meaning["en"]}')
+            why = self.explain(f'{reason["id"]} Artinya: {meaning["id"]}',
+                               f'{reason["en"]} It means: {meaning["en"]}')
             qid = f'{self.prefix}-pilih-{n:02d}-{drill["key"]}'
             choices, answer = shuffled(drill['choices'], drill['answer'], qid)
             out.append({'id': qid, 'kind': 'pilih', 'text': text, 'choices': choices, 'answer': answer,
                         'paws': [source], 'why': why})
         return out
+
+    @staticmethod
+    def covers(n, key, drill):
+        """Apakah penanda pola (pattern_markers) mengenai isian kurung; None kalau polanya tanpa penanda."""
+        marker = MARKERS.get(f'paw-{n:02d}', {}).get(key)
+        if marker is None:
+            return None
+        answer = drill['choices'][drill['answer']]
+        start = len(kana_of(drill['before']))
+        end = start + len(kana_of(answer))
+        full = kana_of(drill['before'] + answer + drill['after'])
+        return any(m.start() < end and m.end() > start for m in re.finditer(marker, full))
+
+    def blank_pattern(self, drill, n):
+        """Penjelasan isian kurung: alasan pola latihannya kalau penandanya mengenai kurung, kalau tidak fungsi
+        partikel yang mengisi kurung, supaya penjelasan tidak membahas bagian kalimat lain."""
+        found = self.pattern(drill['trains'], n)
+        if found and self.covers(found[0], drill['trains'], drill) is not False:
+            return found[0], found[1]['reason']
+        reason = PARTICLE_WHY.get(drill['choices'][drill['answer']])
+        return (n, reason) if reason else None
+
+    @staticmethod
+    def ambiguous(drill):
+        """Pengecoh の di antara dua kata benda (この店（の）ラーメン) juga membentuk kalimat yang benar."""
+        wrong = [c for i, c in enumerate(drill['choices']) if i != drill['answer']]
+        return 'の' in wrong and NOUNISH.match(drill['before'][-1:]) and NOUNISH.match(drill['after'][:1])
 
     def sentence_pools(self):
         """Kalimat Paw beserta pilihan artinya: latihan dengar ke Mendengar, latihan baca ke Membaca. Kalau satu
@@ -357,8 +409,10 @@ class Bank:
             drill = entry['drill']
             meaning = drill['meaning']
             group = by_pattern[drill['trains']]
+            words = set(drill.get('words', []))
             others = sorted((e for e in group if e['drill']['meaning']['id'] != meaning['id']),
-                            key=lambda e: (e['n'] != entry['n'], abs(group.index(e) - group.index(entry))))
+                            key=lambda e: (-len(words & set(e['drill'].get('words', []))), e['n'] != entry['n'],
+                                           abs(group.index(e) - group.index(entry))))
             wrong = list({e['drill']['meaning']['id']: e['drill']['meaning'] for e in others}.values())[:2]
             if len(wrong) < 2:
                 continue
