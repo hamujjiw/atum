@@ -1,0 +1,351 @@
+import { Fragment, useEffect, useMemo, useState } from 'react'
+import { Navigate, useNavigate, useParams } from 'react-router'
+import { JpPhrases } from '@/components/exam/JpPhrases'
+import exam from '@/components/exam/ExamMode.module.css'
+import { HintText } from '@/components/exercises/HintText'
+import { ListenButton } from '@/components/exercises/ListenButton'
+import { FeedbackPanel } from '@/components/player/FeedbackPanel'
+import { Button, Cat, ChoiceButton, Icon, IconButton, ProgressBar } from '@/components/ui'
+import { simulationReleased } from '@/domain/examMode'
+import { kanaPassed } from '@/domain/kanaGate'
+import { examChoiceSize, examTextSize, JP_TOKEN } from '@/domain/layoutScale'
+import {
+  isLatsolType,
+  latsolAttempt,
+  latsolSet,
+  latsolUnit,
+  nextLatsolSet,
+  type LatsolLevel,
+  type LatsolQuestion,
+  type LatsolType,
+} from '@/domain/latsol'
+import { useAdmin } from '@/hooks/useAdmin'
+import { useAppState } from '@/hooks/useAppState'
+import { useAsync } from '@/hooks/useAsync'
+import { useViewport } from '@/hooks/useLayoutScale'
+import { cx } from '@/lib/cx'
+import { Loading } from '@/screens/lesson/NotReady'
+import { audioService, contentService, localeService, progressService } from '@/services'
+import { t } from '@/strings'
+import styles from './LatsolRoute.module.css'
+
+/** Pilihan pendek (partikel) dua kolom, seperti di mode ujian. */
+const SHORT_CHOICE = 6
+const FURIGANA = { romaji: false, furigana: true }
+const BLANK = '（　）'
+
+/**
+ * Latihan soal JLPT: set 10 soal tanpa waktu, satu per satu, dengan penjelasan Indonesia dan Inggris setelah tiap
+ * jawaban. Terbuka untuk tamu dan pengguna baru; levelnya mengikuti rilis simulasi (N3 belum ada).
+ */
+export function LatsolRoute() {
+  const params = useParams()
+  const admin = useAdmin()
+  const level = params.level?.toUpperCase()
+  const type = params.type
+  if ((level !== 'N5' && level !== 'N4') || !isLatsolType(type))
+    return <Navigate to="/ujian/jlpt" replace />
+  if (!admin && !simulationReleased(level)) return <Navigate to="/ujian/jlpt" replace />
+  return <LatsolLoader key={`${level}-${type}`} level={level} type={type} />
+}
+
+function LatsolLoader({ level, type }: { level: LatsolLevel; type: LatsolType }) {
+  const content = useAsync(() => contentService.getLatsol(level), [level])
+  if (!content.data) return <Loading />
+  return <LatsolPlayer level={level} type={type} pool={content.data.pools[type]} />
+}
+
+const pawPath = (paw: number) => `/pelajaran/paw-${String(paw).padStart(2, '0')}`
+const spokenOf = (question: LatsolQuestion) =>
+  (question.audio ?? []).map((line) => line.jp).join('')
+
+function LatsolPlayer({
+  level,
+  type,
+  pool,
+}: {
+  level: LatsolLevel
+  type: LatsolType
+  pool: LatsolQuestion[]
+}) {
+  const navigate = useNavigate()
+  const { progress } = useAppState()
+  const [number, setNumber] = useState(() => nextLatsolSet(progress.units[latsolUnit(level, type)]))
+  const questions = useMemo(
+    () => latsolSet(pool, number, `${level}-${type}`),
+    [pool, number, level, type],
+  )
+  const [answers, setAnswers] = useState<number[]>([])
+  const [index, setIndex] = useState(0)
+  const [done, setDone] = useState(false)
+  const question = questions[index]!
+  const picked = answers.length > index ? answers[index]! : null
+  const correct = answers.filter((choice, at) => choice === questions[at]!.answer).length
+  const back = () => navigate('/ujian/jlpt')
+
+  const next = () => {
+    if (index + 1 < questions.length) {
+      setIndex(index + 1)
+      return
+    }
+    setDone(true)
+    void progressService.completeLatsol(
+      latsolAttempt(number, type, correct, questions.length, Date.now()),
+      level,
+      type,
+    )
+  }
+  const again = () => {
+    setNumber((value) => value + 1)
+    setAnswers([])
+    setIndex(0)
+    setDone(false)
+  }
+
+  if (done)
+    return (
+      <div className={exam.screen}>
+        <header className={exam.top}>
+          <IconButton icon="close" label={t.common.close} onClick={back} />
+          <span className={exam.topTitle}>{t.latsol.types[type]}</span>
+        </header>
+        <main className={exam.main}>
+          <LatsolResult
+            questions={questions}
+            answers={answers}
+            correct={correct}
+            onAgain={again}
+            onBack={back}
+          />
+        </main>
+      </div>
+    )
+
+  const right = picked === question.answer
+  return (
+    <div className={exam.screen}>
+      <header className={exam.top}>
+        <IconButton icon="close" label={t.common.close} onClick={back} />
+        <ProgressBar
+          value={answers.length / questions.length}
+          label={t.latsol.progress}
+          valueText={t.exam.questionOf(index + 1, questions.length)}
+        />
+        <span className={exam.qpill}>{t.exam.questionOf(index + 1, questions.length)}</span>
+      </header>
+      <main className={cx(exam.main, styles.main)}>
+        <LatsolQuestionView
+          key={`${number}-${index}`}
+          question={question}
+          picked={picked}
+          onPick={(choice) => picked === null && setAnswers((list) => [...list, choice])}
+        />
+      </main>
+      {picked !== null && (
+        <FeedbackPanel
+          key={`${number}-${index}`}
+          correct={right}
+          title={right ? t.latsol.right : t.latsol.wrong}
+          detail={<Explain question={question} showAnswer />}
+          actionLabel={t.common.continue}
+          onContinue={next}
+        />
+      )}
+    </div>
+  )
+}
+
+function Explain({ question, showAnswer }: { question: LatsolQuestion; showAnswer: boolean }) {
+  const navigate = useNavigate()
+  const admin = useAdmin()
+  const { progress } = useAppState()
+  const why = localeService.locale === 'en' ? (question.whyEn ?? question.why) : question.why
+  // Sebelum lulus huruf, Paw masih terkunci: tautannya hanya akan membuka layar huruf.
+  const paw = admin || kanaPassed(progress.kana) ? question.paws[0] : undefined
+  return (
+    <span className={styles.explain}>
+      {showAnswer && (
+        <span>
+          {t.latsol.answer}{' '}
+          <b lang={question.native ? undefined : 'ja'}>{question.choices[question.answer]}</b>
+        </span>
+      )}
+      <span>{why}</span>
+      {paw !== undefined && (
+        <button type="button" className={styles.paw} onClick={() => navigate(pawPath(paw))}>
+          {t.latsol.learn(paw)}
+          <Icon name="chevronRight" size={16} />
+        </button>
+      )}
+    </span>
+  )
+}
+
+function Listen({ text }: { text: string }) {
+  return (
+    <div className={styles.listen}>
+      <ListenButton text={text} label={t.latsol.listen} required />
+      <ListenButton text={text} label={t.latsol.slow} options={{ slow: true }} required />
+    </div>
+  )
+}
+
+function Prompt({ question, filled }: { question: LatsolQuestion; filled?: string }) {
+  const { desktop } = useViewport()
+  const size = examTextSize(question.text, desktop)
+  if (question.kind === 'dengarArti') return <Listen text={spokenOf(question)} />
+  if (question.kind === 'baca' || question.kind === 'tulis')
+    return (
+      <p className={exam.sentence} style={{ fontSize: `var(${JP_TOKEN[size]})` }} lang="ja">
+        <JpPhrases text={question.text} mark={question.mark} />
+      </p>
+    )
+  // Kurung kosong ditulis di luar HintText, yang membaca teksnya per kata dan tidak mengenal kurung soal.
+  const parts = question.text.split(BLANK)
+  return (
+    <p className={exam.sentence} lang="ja">
+      {parts.map((part, index) => (
+        <Fragment key={index}>
+          {index > 0 &&
+            (filled ? (
+              <span className={styles.filled}>{filled}</span>
+            ) : (
+              <span className={styles.blank}>{BLANK}</span>
+            ))}
+          {part && <HintText text={part} hints={false} size={size} balance reading={FURIGANA} />}
+        </Fragment>
+      ))}
+    </p>
+  )
+}
+
+function LatsolQuestionView({
+  question,
+  picked,
+  onPick,
+}: {
+  question: LatsolQuestion
+  picked: number | null
+  onPick: (choice: number) => void
+}) {
+  const { desktop } = useViewport()
+  const native = Boolean(question.native)
+  const size = examChoiceSize(question.choices, native, desktop)
+  const look = size.latin
+    ? { className: size.role === 'heading' ? exam.choiceHeading : exam.choiceBody }
+    : { style: { fontSize: `var(${JP_TOKEN[size.size]})` } }
+  const short = !native && question.choices.every((choice) => [...choice].length <= SHORT_CHOICE)
+
+  useEffect(() => {
+    if (question.kind === 'dengarArti') void audioService.play(spokenOf(question))
+  }, [question])
+
+  const state = (choice: number) =>
+    picked === null
+      ? 'idle'
+      : choice === question.answer
+        ? 'correct'
+        : choice === picked
+          ? 'wrong'
+          : 'disabled'
+
+  return (
+    <section className={cx(exam.question, styles.question)} aria-labelledby="latsol-prompt">
+      <div className={styles.ask}>
+        <h1 id="latsol-prompt" className={exam.prompt}>
+          {t.exam.prompts[question.kind]}
+        </h1>
+        <Prompt
+          question={question}
+          filled={picked === null ? undefined : question.choices[question.answer]}
+        />
+      </div>
+      <div className={cx(exam.choices, short && exam.grid)}>
+        {question.choices.map((choice, index) => (
+          <ChoiceButton
+            key={`${question.id}-${index}`}
+            align="center"
+            lang={native ? undefined : 'ja'}
+            className={cx(exam.choice, look.className)}
+            style={look.style}
+            state={state(index)}
+            disabled={picked !== null}
+            onClick={() => onPick(index)}
+          >
+            {choice}
+          </ChoiceButton>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function LatsolResult({
+  questions,
+  answers,
+  correct,
+  onAgain,
+  onBack,
+}: {
+  questions: LatsolQuestion[]
+  answers: number[]
+  correct: number
+  onAgain: () => void
+  onBack: () => void
+}) {
+  const missed = questions.filter((question, index) => answers[index] !== question.answer)
+  const total = questions.length
+  return (
+    <section className={cx(exam.center, styles.result)} aria-labelledby="latsol-score">
+      <div className={styles.hero}>
+        <Cat
+          mascot="atum"
+          mood={correct >= Math.ceil(total * 0.7) ? 'happy' : 'idle'}
+          size={104}
+          label=""
+        />
+        <h1
+          id="latsol-score"
+          className={styles.score}
+          aria-label={t.latsol.scoreLabel(correct, total)}
+        >
+          {t.latsol.score(correct, total)}
+        </h1>
+      </div>
+      {missed.length === 0 ? (
+        <p className={cx(exam.meta, styles.centerText)}>{t.latsol.allRight}</p>
+      ) : (
+        <div className={styles.missed}>
+          <h2 className={exam.cardTitle}>{t.latsol.wrongTitle}</h2>
+          <ol className={exam.review}>
+            {missed.map((question) => (
+              <li key={question.id} className={exam.card}>
+                {question.kind === 'dengarArti' ? (
+                  <div className={styles.heard}>
+                    <ListenButton text={spokenOf(question)} label={t.latsol.listen} required />
+                    <span lang="ja" className={styles.jp}>
+                      <JpPhrases text={spokenOf(question)} />
+                    </span>
+                  </div>
+                ) : (
+                  <span lang="ja" className={styles.jp}>
+                    <JpPhrases text={question.text} mark={question.mark} />
+                  </span>
+                )}
+                <Explain question={question} showAnswer />
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      <div className={styles.actions}>
+        <Button block onClick={onAgain}>
+          {t.latsol.again}
+        </Button>
+        <Button block variant="secondary" onClick={onBack}>
+          {t.latsol.back}
+        </Button>
+      </div>
+    </section>
+  )
+}

@@ -11,6 +11,7 @@ import type {
 import type { ChatScript } from '@/domain/chat'
 import type { Story } from '@/domain/story'
 import type { SimulationContent } from '@/domain/examMode'
+import type { LatsolContent } from '@/domain/latsol'
 import { hasKanji, tokenize, type Gloss } from '@/domain/hints'
 import { kanaToRomaji } from '@/domain/romaji'
 import { paw01, pawWordId } from '@/domain/paw01'
@@ -279,6 +280,19 @@ export const contentService: ContentService = {
         ? await import('../../../content/simulasi-n4.json')
         : await import('../../../content/simulasi-n5.json')
     return content.default as SimulationContent
+  },
+  async getLatsol(level = 'N5') {
+    const content =
+      level === 'N4'
+        ? await import('../../../content/latsol-n4.json')
+        : await import('../../../content/latsol-n5.json')
+    const latsol = content.default as unknown as LatsolContent
+    const english =
+      translator ??
+      contentTranslator(
+        JSON.parse((await import('../../../content/i18n/en.json?raw')).default) as Dictionary,
+      )
+    return english.latsol(latsol, Boolean(translator))
   },
   async getChats() {
     const { chats } = (await import('../../../content/chats.json')).default as unknown as {

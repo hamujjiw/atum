@@ -1,5 +1,6 @@
 import { adminOpen } from '@/domain/adminAccess'
 import { SIMULATIONS } from '@/domain/examMode'
+import { latsolUnit } from '@/domain/latsol'
 import { homeUnit } from '@/domain/homeCheck'
 import { mergeAttempts } from '@/domain/syncMerge'
 import { cleanCatName } from '@/domain/catLook'
@@ -1016,6 +1017,26 @@ export const progressService: ProgressService = {
     const lessons = markPawsCompleted(nextState.progress.lessons, passed, now)
     store.replace({ ...nextState, progress: { ...nextState.progress, lessons, units } })
     return outcome
+  },
+
+  async completeLatsol(attempt, level, type) {
+    const unitId = latsolUnit(level, type)
+    const state = store.getState()
+    const before = state.progress.units[unitId]
+    store.replace({
+      ...state,
+      progress: {
+        ...state.progress,
+        units: {
+          ...state.progress.units,
+          [unitId]: {
+            ...before,
+            status: before?.status ?? 'inProgress',
+            attempts: mergeAttempts(before?.attempts, [attempt]),
+          },
+        },
+      },
+    })
   },
 
   async completeSimulation(attempt, level = 'N5') {

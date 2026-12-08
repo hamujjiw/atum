@@ -1144,6 +1144,28 @@ export const t = {
     levelOf: (level: number) => (level >= 6 ? 'Dikuasai' : `Level ${level} dari 6`),
   },
 
+  latsol: {
+    title: 'Latihan soal',
+    types: {
+      kosakata: 'Huruf & kosakata',
+      tatabahasa: 'Tata bahasa',
+      membaca: 'Membaca',
+      mendengar: 'Mendengar',
+    },
+    progress: 'Kemajuan latihan',
+    right: 'Betul!',
+    wrong: 'Belum tepat.',
+    answer: 'Jawaban:',
+    learn: (paw: number) => `Pelajari di Paw ${paw}`,
+    score: (correct: number, total: number) => `${correct}/${total}`,
+    scoreLabel: (correct: number, total: number) => `Skor ${correct} dari ${total}`,
+    wrongTitle: 'Yang salah',
+    allRight: 'Semua benar!',
+    again: 'Lagi',
+    back: 'Kembali',
+    listen: 'Dengar lagi',
+    slow: 'Dengar pelan',
+  },
   exam: {
     segmentLabel: 'Ulangan atau ujian',
     segments: { ulangan: 'Ulangan', ujian: 'Ujian' },
@@ -1162,7 +1184,7 @@ export const t = {
     attemptLabel: (date: string, kind: string, score: number, passed: boolean) =>
       `${date}, ${kind}, ${score}%, ${passed ? 'lulus' : 'belum lulus'}`,
     lockedLabel: 'Terkunci',
-    jlptTitle: 'Simulasi JLPT',
+    jlptTitle: 'JLPT',
     jlptMeta: 'N5 sampai N3',
     jlptOpen: 'Pilih level',
     jlptLevelLabel: 'Level JLPT',

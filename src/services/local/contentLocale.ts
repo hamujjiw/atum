@@ -14,6 +14,7 @@ import type { ChatScript } from '@/domain/chat'
 import type { LetterScript } from '@/domain/letters'
 import type { Story } from '@/domain/story'
 import type { FocusMeta } from '@/domain/focus'
+import type { LatsolContent, LatsolType } from '@/domain/latsol'
 
 /** Kamus terjemahan isi pelajaran: teks bahasa Indonesia ke teks bahasa lain (content/i18n/*.json). */
 export type Dictionary = Readonly<Record<string, string>>
@@ -238,6 +239,20 @@ export function contentTranslator(dictionary: Dictionary) {
         })),
         ...(source.reply ? { reply: { ...source.reply, prompt: tr(source.reply.prompt) } } : {}),
       }
+    },
+    /** Penjelasan tetap bahasa Indonesia dengan pasangan Inggrisnya (`whyEn`); pilihan ikut bahasa tampilan. */
+    latsol(source: LatsolContent, choices: boolean): LatsolContent {
+      const pools = Object.fromEntries(
+        Object.entries(source.pools).map(([type, pool]) => [
+          type,
+          pool.map((q) => ({
+            ...q,
+            whyEn: tr(q.why),
+            choices: choices ? q.choices.map(choice) : q.choices,
+          })),
+        ]),
+      ) as Record<LatsolType, LatsolContent['pools'][LatsolType]>
+      return { ...source, pools }
     },
     placement(source: PlacementContent): PlacementContent {
       return {

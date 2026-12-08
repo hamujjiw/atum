@@ -110,7 +110,7 @@ def _build():
     CHILD_NAKARETA = L('{bus}で{child}に{nakaremashita}、{meiwaku}でした', 'Di bus saya terganggu anak yang menangis, merepotkan.', 'A child cried next to me on the bus; it was troublesome.', 'ukemi-meiwaku')
 
     # --- Langkah 3: ukemi-de (pasif fakta produk & acara Okayama) ---
-    MOMO_OKAYAMA = L('{oishisou}{momo}は{okayama}で{tsukurareteimasu}',
+    MOMO_OKAYAMA = L('{oishisou}な{momo}は{okayama}で{tsukurareteimasu}',
                      'Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.',
                      'Delicious-looking peaches are produced in Okayama.', 'ukemi-de')
     BIZEN_SEKAI = L('{bizenyaki}は{sekaijuu}で{aishite-rarete}',
@@ -299,7 +299,7 @@ def _build():
                 p.write(
                     'palm-de',
                     'ukemi-de',
-                    '{oishisou}{momo}は{okayama}で{tsukurareteimasu}',
+                    '{oishisou}な{momo}は{okayama}で{tsukurareteimasu}',
                     'Jelaskan: buah persik yang kelihatan enak dihasilkan di Okayama.',
                     'Explain: delicious-looking peaches are produced in Okayama.',
                 ),

@@ -16,6 +16,7 @@ import type { LetterScript } from '@/domain/letters'
 import type { KanaGroupId } from '@/domain/kanaGate'
 import type { CatLook } from '@/domain/catLook'
 import type { SimulationContent, SimulationLevel } from '@/domain/examMode'
+import type { LatsolContent, LatsolLevel, LatsolType } from '@/domain/latsol'
 import type { ExamAttempt } from '@/domain/progressModel'
 import type { MascotId } from '@/domain/mascot'
 import type { VoiceSpeaker } from '@/domain/voice'
@@ -424,6 +425,11 @@ export interface ProgressService {
    */
   completeSimulation(attempt: ExamAttempt, level?: SimulationLevel): Promise<Outcome | null>
   /**
+   * Set Latihan soal selesai: hanya masuk riwayat `progress.units['latsol-<level>-<jenis>']` (`attempts`), tanpa XP,
+   * koban, lencana, streak, atau SRS.
+   */
+  completeLatsol(attempt: ExamAttempt, level: LatsolLevel, type: LatsolType): Promise<void>
+  /**
    * Tes Belajar di rumah: Paw yang lolos ditandai selesai di peta (`units['rumah:<paw>']` selesai) dan butirnya masuk
    * SRS; Paw yang belum lolos mencatat percobaannya supaya baru bisa dites lagi besok.
    */
@@ -503,6 +509,8 @@ export interface ContentService {
   getExam(examId: string): Promise<ExamContent | null>
   /** Soal simulasi JLPT dan contoh soalnya (mode ujian); bawaannya N5. */
   getSimulation(level?: SimulationLevel): Promise<SimulationContent>
+  /** Bank Latihan soal JLPT satu level, per jenis soal. */
+  getLatsol(level?: LatsolLevel): Promise<LatsolContent>
   /** Urutan goresan: kana (bawaan) atau kanji, dimuat terpisah. */
   getStrokes(kind?: 'kana' | 'kanji'): Promise<StrokeData>
   /** Naskah obrolan kucing, satu per unit. */

@@ -153,6 +153,12 @@ const routes: RouteObject[] = [
           { path: 'ujian/contoh', element: <SampleRoute level="N5" /> },
           { path: 'ujian/contoh-n4', element: <SampleRoute level="N4" /> },
           {
+            path: 'ujian/latsol/:level/:type',
+            lazy: async () => ({
+              Component: (await import('@/screens/exam/LatsolRoute')).LatsolRoute,
+            }),
+          },
+          {
             path: 'ujian/latihan/:stageId',
             lazy: async () => ({
               Component: (await import('@/screens/exam/PhaseExamRoute')).PracticeExamRoute,
