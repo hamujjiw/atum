@@ -10,7 +10,8 @@ import { DemoPresets } from '@/demo/DemoPresets'
 import { DemoReturn } from '@/demo/DemoReturn'
 import { REASONS, type Reason } from '@/domain/focus'
 import { DAILY_GOALS, type DailyGoal } from '@/domain/goals'
-import { CONTACT_EMAIL, FEEDBACK_MAX, feedbackMailto } from '@/domain/feedback'
+import { CONTACT_EMAIL } from '@/domain/feedback'
+import { FeedbackForm } from '@/components/app/FeedbackForm'
 import { JAPAN_SEASONS, japanSeason, type Season } from '@/domain/japanSeason'
 import { cleanNickname, NICKNAME_MAX } from '@/domain/nickname'
 import { InstallSheet } from '@/components/app/InstallSheet'
@@ -27,7 +28,6 @@ import {
   LOCALES,
   localeService,
   progressService,
-  reportService,
   type Locale,
 } from '@/services'
 import type { ThemeMode, VoiceSource } from '@/services/types'
@@ -91,57 +91,6 @@ function NicknameField({ name }: { name: string }) {
       />
       <Icon name="pencil" size={18} className={styles.chevron} />
     </label>
-  )
-}
-
-function FeedbackForm() {
-  const [note, setNote] = useState('')
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
-  const sending = status === 'sending'
-  return (
-    <form
-      className={cx(page.row, page.stack)}
-      onSubmit={async (event) => {
-        event.preventDefault()
-        if (!note.trim() || sending) return
-        setStatus('sending')
-        const result = await reportService.feedback(note)
-        if (result === 'ok') {
-          setNote('')
-          setStatus('sent')
-        } else setStatus('failed')
-      }}
-    >
-      <label className={styles.feedback}>
-        <span className="sr-only">{t.settings.feedback}</span>
-        <textarea
-          value={note}
-          rows={3}
-          maxLength={FEEDBACK_MAX}
-          placeholder={t.settings.feedbackPlaceholder}
-          onChange={(event) => {
-            setNote(event.target.value)
-            if (status === 'sent') setStatus('idle')
-          }}
-        />
-      </label>
-      <Button type="submit" block disabled={!note.trim() || sending}>
-        {sending ? t.settings.feedbackSending : t.settings.feedbackSend}
-      </Button>
-      {status === 'sent' && (
-        <p className={page.muted} role="status">
-          {t.settings.feedbackSent}
-        </p>
-      )}
-      {status === 'failed' && (
-        <p className={page.muted} role="alert">
-          {t.settings.feedbackFailed}{' '}
-          <a href={feedbackMailto(note, t.settings.feedbackSubject, __APP_VERSION__)}>
-            {t.settings.feedbackEmail}
-          </a>
-        </p>
-      )}
-    </form>
   )
 }
 
@@ -502,7 +451,7 @@ export function Settings() {
 
         <h2 className={page.section}>{t.settings.feedback}</h2>
         <div className={page.list}>
-          <FeedbackForm />
+          <FeedbackForm className={cx(page.row, page.stack)} />
         </div>
 
         <h2 className={page.section}>{t.settings.help}</h2>
