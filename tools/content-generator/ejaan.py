@@ -68,7 +68,19 @@ def kana_of(jp):
     return KANA_OF.get(jp, jp)
 
 
+def extend_level(chars):
+    """Kanji N3 ikut tampil hanya selama kota N3 dibangun; Paw 1–84 tetap memakai level N5/N4."""
+    global _EXTRA
+    _EXTRA = frozenset(chars)
+
+
 def level_kanji():
+    if _EXTRA:
+        return _base_level() | _EXTRA
+    return _base_level()
+
+
+def _base_level():
     global _LEVEL
     if _LEVEL is None:
         from n4.kanji_kobe import KANJI as kobe
@@ -76,6 +88,9 @@ def level_kanji():
         from n5.kanji import KANJI as n5
         _LEVEL = frozenset(entry['char'] for entry in [*n5, *okayama, *kobe])
     return _LEVEL
+
+
+_EXTRA = frozenset()
 
 
 def _fits(spelling):
