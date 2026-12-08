@@ -309,14 +309,16 @@ function HomeMap() {
           paw: (paw) => (paw.title ? paw.title[localeService.locale] : t.paw01.title),
           step: (title) => title[localeService.locale],
           stage:
-            pawCity === 'kobe'
-              ? t.home.kobePawStages
-              : pawCity === 'okayama'
-                ? t.home.okayamaPawStages
-                : pawCity === 'hiroshima'
-                  ? t.home.hiroshimaPawStages
-                  : t.home.pawStages,
-          exam: legacyCityStages.at(-1)?.exam?.title ?? '',
+            pawCity === 'osaka'
+              ? t.home.osakaPawStages
+              : pawCity === 'kobe'
+                ? t.home.kobePawStages
+                : pawCity === 'okayama'
+                  ? t.home.okayamaPawStages
+                  : pawCity === 'hiroshima'
+                    ? t.home.hiroshimaPawStages
+                    : t.home.pawStages,
+          exam: legacyCityStages.at(-1)?.exam?.title ?? t.exam.cityExam(city.meta.name),
         },
         admin,
         pawCity,

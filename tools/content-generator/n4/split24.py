@@ -58,15 +58,15 @@ def assert_distinct_matches(paw):
             assert len(known) == len(set(known)), f"{paw['id']} {q['key']}: arti ubin pasangan kembar {known}"
 
 
-def _word_first(carriers, fingers, words_by_key):
-    """Empat kanji per Paw menurut urutan lama, tetapi hanya kanji yang kata pembawanya sudah dikenal di Paw itu."""
+def _word_first(carriers, fingers, words_by_key, per=4):
+    """`per` kanji per Paw menurut urutan lama, tetapi hanya kanji yang kata pembawanya sudah dikenal di Paw itu."""
     seen, queue, out = set(), list(carriers), []
     for i in range(PAWS):
         for _, _, st in fingers[2 * i:2 * i + 2]:
             seen.update(w for c in st['cards'] for w in c.get('words', []))
         ready = [c for c in queue if c['word'] not in words_by_key or c['word'] in seen]
-        assert len(ready) >= 4, f'Paw ke-{i + 1}: kanji dengan kata dikenal kurang dari 4'
-        take = ready[:4]
+        assert len(ready) >= per, f'Paw ke-{i + 1}: kanji dengan kata dikenal kurang dari {per}'
+        take = ready[:per]
         out.append(take)
         queue = [c for c in queue if c not in take]
     return out
@@ -159,16 +159,18 @@ def _lines(exercises):
                 yield from choice
 
 
-def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, prior_paws=(), word_first=False):
+def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, prior_paws=(), word_first=False,
+            kanji_per=4):
     """Bagi 16 Paw lama (48 pola, 96 kanji) menjadi 24 Paw: 2 pola baru, 1 pola ulang, dan 4 kanji per Paw.
 
     `word_first`: kanji yang kata pembawanya baru dikenalkan di Paw sesudahnya (G33) digeser ke Paw itu, dan tempatnya
     diisi kanji berikutnya yang katanya sudah dikenal, supaya tiap Paw tetap 4 kanji.
+    `kanji_per`: jumlah kanji per Paw (N3 Osaka 5, `docs/Rancangan_N3_atum.md`).
     """
     fingers = _pattern_steps(old)
     assert len(fingers) == 2 * PAWS, len(fingers)
     carriers = [c for paw in old for c in paw['carriers']]
-    assert len(carriers) == 4 * PAWS, len(carriers)
+    assert len(carriers) == kanji_per * PAWS, len(carriers)
     words_by_key = {w['key']: w for paw in old for w in paw['words']}
     pattern_meta = {k: v for paw in old for k, v in paw['patterns'].items()}
     # Kalimat contoh tiap pola, dari semua soal Paw lama (untuk jari ulang dan langkah gabungan).
@@ -187,9 +189,9 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
 
     city_words = set(words_by_key)
     known = set()
-    kanji_of = [carriers[4 * i:4 * i + 4] for i in range(PAWS)]
+    kanji_of = [carriers[kanji_per * i:kanji_per * (i + 1)] for i in range(PAWS)]
     if word_first:
-        kanji_of = _word_first(carriers, fingers, words_by_key)
+        kanji_of = _word_first(carriers, fingers, words_by_key, kanji_per)
 
     def usable(words):
         return all(w not in city_words or w in known for w in words)

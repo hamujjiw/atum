@@ -48,8 +48,8 @@ registerLexicon(paw02)
 let g3Checked = 0
 let g3NewSense = 0
 for (const file of readdirSync(new URL('../content/', import.meta.url))
-  .filter((name) => /^paw-(0[3-9]|[1-9]\d)\.json$/.test(name))
-  .sort()) {
+  .filter((name) => /^paw-(0[3-9]|[1-9]\d{1,2})\.json$/.test(name))
+  .sort((a, b) => Number(a.slice(4, -5)) - Number(b.slice(4, -5)))) {
   const course = read(file)
   const pawNum = Number(course.id.replace('paw-', ''))
   problems.push(...checkPawCourse(course, new Set(pawKeys), pilotClips, byId, priorLexicon))
@@ -62,8 +62,8 @@ for (const file of readdirSync(new URL('../content/', import.meta.url))
 }
 {
   const files = readdirSync(new URL('../content/', import.meta.url))
-    .filter((name) => /^paw-\d\d\.json$/.test(name))
-    .sort()
+    .filter((name) => /^paw-\d{2,3}\.json$/.test(name))
+    .sort((a, b) => Number(a.slice(4, -5)) - Number(b.slice(4, -5)))
     .map(read)
   const allKeys = new Set(files.flatMap(({ words }) => words.map(({ key }) => key)))
   const prior = new Set()
@@ -151,10 +151,10 @@ const SCENES = new Set([
 // Sama dengan OUTFITS di src/domain/outfit.ts.
 const OUTFITS = new Set(['jas', 'seragam', 'kemeja', 'celemek', 'jas-putih', 'petugas', 'koper'])
 
-function checkQuestion(question, where) {
+function checkQuestion(question, where, known = (id) => items.has(id)) {
   const at = `${where} ${question.id}`
   for (const id of question.items ?? [])
-    if (!items.has(id)) problems.push(`${at}: item ${id} tidak ada`)
+    if (!known(id)) problems.push(`${at}: item ${id} tidak ada`)
   if (['L01', 'L02', 'L03', 'L04', 'L09'].includes(question.type)) {
     if (!Array.isArray(question.choices)) problems.push(`${at}: choices harus array`)
     else if (!question.choices.includes(question.answer))
@@ -363,13 +363,51 @@ for (const group of placement.kosakata) {
   }
 }
 
+// Kegiatan kota tanpa unit lama (Osaka) tersambung ke id Paw: butir unit lama dan butir Paw yang pertama diajarkan
+// sampai Paw pemicu boleh dipakai. Batas pola, kanji, dan segmentasinya diperiksa generator (n3/kegiatan_osaka.py).
+const pawNumber = (id) => Number(/^paw-(\d+)$/.exec(id)?.[1] ?? NaN)
+const pawFirst = new Map()
+for (const name of readdirSync(new URL('../content/', import.meta.url))
+  .filter((file) => /^paw-\d+\.json$/.test(file))
+  .sort((a, b) => pawNumber(a.slice(0, -5)) - pawNumber(b.slice(0, -5)))) {
+  const paw = read(name)
+  const n = pawNumber(paw.id)
+  const first = (tag) => {
+    if (!pawFirst.has(tag)) pawFirst.set(tag, n)
+  }
+  for (const { key } of paw.words ?? []) first(`vocab:${key}`)
+  for (const { char } of paw.carriers ?? []) first(`kanji:${char}`)
+  for (const key of Object.keys(paw.patterns ?? {})) first(`pattern:${key}`)
+}
+const pawKnown = (id) => {
+  const word = /^vocab:paw-\d+:(.+)$/.exec(id)
+  return pawFirst.has(word ? `vocab:${word[1]}` : id)
+}
+// Tahap tanpa unit lama (Osaka): suratnya tersambung ke tahap peta Paw, jadi butir Paw boleh dipakai.
+const pawOnlyStages = new Set(
+  stagesJson.stages.filter((stage) => stage.units.length === 0).map((stage) => stage.id),
+)
+const legacyItems = new Set(mainUnits.flatMap((unit) => unit.items ?? []))
+const pawActivityAllowed = (unitId) => {
+  const limit = pawNumber(unitId)
+  if (!existsSync(new URL(`../content/${unitId}.json`, import.meta.url))) return null
+  return (id) => {
+    if (legacyItems.has(id)) return true
+    const word = /^vocab:paw-\d+:(.+)$/.exec(id)
+    const first = pawFirst.get(word ? `vocab:${word[1]}` : id)
+    return first !== undefined && first <= limit
+  }
+}
+
 // Naskah obrolan: satu per unit, hanya memakai butir yang sudah diajarkan sampai unit itu.
 const chatUnits = new Set()
 for (const chat of read('chats.json').chats) {
   const at = `obrolan ${chat.unit}`
   const upTo = mainUnits.slice(0, mainUnits.findIndex((unit) => unit.id === chat.unit) + 1)
-  const allowed = new Set(upTo.flatMap((unit) => unit.items ?? []))
-  if (upTo.length === 0) problems.push(`${at}: unit tidak ada`)
+  const unitItems = new Set(upTo.flatMap((unit) => unit.items ?? []))
+  const onPaw = pawActivityAllowed(chat.unit)
+  const allowed = { has: (id) => (onPaw ? onPaw(id) : unitItems.has(id)) }
+  if (upTo.length === 0 && !onPaw) problems.push(`${at}: unit tidak ada`)
   if (chatUnits.has(chat.unit)) problems.push(`${at}: naskah ganda`)
   chatUnits.add(chat.unit)
   if (!SCENES.has(chat.scene)) problems.push(`${at}: latar ${chat.scene} tidak dikenal`)
@@ -383,7 +421,7 @@ for (const chat of read('chats.json').chats) {
   for (const turn of chat.turns) {
     if (turn.type !== 'L04' || !turn.prompt?.jp || typeof turn.prompt.id !== 'string')
       problems.push(`${at} ${turn.id}: giliran harus L04 dengan kalimat lawan bicara`)
-    checkQuestion(turn, at)
+    checkQuestion(turn, at, onPaw ? (id) => items.has(id) || pawKnown(id) : undefined)
     if (turn.accept && (!turn.typed || !turn.accept.every((text) => JAPANESE.test(text))))
       problems.push(`${at} ${turn.id}: balasan lain hanya untuk giliran ketik, dalam bahasa Jepang`)
     for (const id of turn.items ?? [])
@@ -392,6 +430,13 @@ for (const chat of read('chats.json').chats) {
 }
 // Ritme kegiatan per tahap (PRD Tegami 5.3): unit pertama tahap hanya ngobrol dan unit kedua hanya cerita.
 const storyUnits = new Set(read('stories.json').stories.map((story) => story.unit))
+// Kota tanpa unit lama: tiap obrolan di Paw pertama tahap diikuti cerita di Paw kedua tahap yang sama.
+for (const unit of chatUnits)
+  if (pawNumber(unit) && !storyUnits.has(`paw-${pawNumber(unit) + 1}`))
+    problems.push(`ritme: obrolan ${unit} harus diikuti cerita di paw-${pawNumber(unit) + 1}`)
+for (const unit of storyUnits)
+  if (pawNumber(unit) && !chatUnits.has(`paw-${pawNumber(unit) - 1}`))
+    problems.push(`ritme: cerita ${unit} harus didahului obrolan di paw-${pawNumber(unit) - 1}`)
 for (const stage of stagesJson.stages) {
   stage.units.forEach((unit, index) => {
     const wantChat = index === 0
@@ -412,11 +457,13 @@ const STORY_CATS = new Set(['me', 'atum', 'miko', 'ace', 'mochi'])
 for (const story of read('stories.json').stories) {
   const at = `cerita ${story.unit}`
   const index = mainUnits.findIndex((unit) => unit.id === story.unit)
-  if (index < 0) {
+  const onPaw = pawActivityAllowed(story.unit)
+  if (index < 0 && !onPaw) {
     problems.push(`${at}: unit tidak dikenal`)
     continue
   }
-  const allowed = new Set(mainUnits.slice(0, index + 1).flatMap((unit) => unit.items ?? []))
+  const unitItems = new Set(mainUnits.slice(0, index + 1).flatMap((unit) => unit.items ?? []))
+  const allowed = { has: (id) => (onPaw ? onPaw(id) : unitItems.has(id)) }
   if (story.panels.length < 4 || story.panels.length > 6) problems.push(`${at}: harus 4-6 panel`)
   if (story.questions.length < 2 || story.questions.length > 3)
     problems.push(`${at}: harus 2-3 pertanyaan`)
@@ -463,7 +510,8 @@ for (const letter of lettersJson) {
       problems.push(`${at}: lembar ${size} karakter, lebih dari ${LETTER_SHEET_MAX}`)
     for (const entry of sheet.paras)
       for (const id of entry.items ?? [])
-        if (!items.has(id)) problems.push(`${at}: item ${id} tidak ada`)
+        if (!items.has(id) && !(pawOnlyStages.has(letter.stage) && pawKnown(id)))
+          problems.push(`${at}: item ${id} tidak ada`)
   }
   for (const id of letter.newItems ?? []) {
     if (!items.has(id)) problems.push(`${at}: kata baru ${id} tidak ada`)
@@ -920,8 +968,11 @@ if (existsSync(voiceIndex)) {
           if (para.kind !== 'body') continue
           for (const sentence of para.jp.match(/[^。？！]+[。？！]?/g) ?? []) {
             const spoken = sentence.replaceAll('{nama}さん', 'あなた').trim()
-            const key = `${speaker}|${spoken.replace(/\s+/g, '').replace(/[。．.！!]+$/, '')}`
-            if (!(key in clips)) letterMissing.push(`${letter.id}: ${spoken}`)
+            // Sama dengan clipFor di audioService: teks asli, teks kana aslinya, lalu bacaannya.
+            const keys = [spoken, plainOf(spoken), kanaOf(spoken)].map(
+              (text) => `${speaker}|${text.replace(/\s+/g, '').replace(/[。．.！!]+$/, '')}`,
+            )
+            if (!keys.some((key) => key in clips)) letterMissing.push(`${letter.id}: ${spoken}`)
           }
         }
     }

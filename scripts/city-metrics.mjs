@@ -15,6 +15,7 @@ export const CITIES = [
   // N4 48 Paw (docs/Rancangan_N4_48_Paw_atum.md): Okayama 37–60 (53–60 menyusul), Kobe 61–84.
   { id: 'okayama', name: 'Okayama', range: [37, 60] },
   { id: 'kobe', name: 'Kobe', range: [61, 84] },
+  { id: 'osaka', name: 'Osaka', range: [85, 108] },
 ]
 export const BASELINE = ['fukuoka', 'hiroshima']
 const PAWS_PER_STAGE = 2
@@ -158,6 +159,13 @@ export function measureCities() {
     const sessionNew = paws.flatMap((p) => p.sessionNew)
     const kanjiPer = paws.map((p) => p.kanji.length)
     const tahap = Math.ceil(paws.length / PAWS_PER_STAGE)
+    // Kegiatan kota tanpa unit lama (Osaka) tersambung langsung ke id Paw kotanya.
+    const inCity = (unit) => {
+      const paw = /^paw-(\d+)$/.exec(unit)
+      return paw
+        ? Number(paw[1]) >= city.range[0] && Number(paw[1]) <= city.range[1]
+        : byUnit.get(unit) === city.id
+    }
     out.push({
       ...city,
       present: true,
@@ -169,8 +177,8 @@ export function measureCities() {
         sessions: paws.map((p) => p.sessions),
         exams: tahap + 1,
         letters: letters.filter((l) => byStage.get(l.stage) === city.id).length,
-        chats: chats.filter((c) => byUnit.get(c.unit) === city.id).length,
-        stories: stories.filter((s) => byUnit.get(s.unit) === city.id).length,
+        chats: chats.filter((c) => inCity(c.unit)).length,
+        stories: stories.filter((s) => inCity(s.unit)).length,
         sessionNew,
         sessionNewMean: mean(sessionNew),
         words: paws.map((p) => p.words),

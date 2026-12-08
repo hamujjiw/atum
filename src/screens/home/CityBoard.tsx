@@ -336,6 +336,52 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
       </>
     ),
   },
+  // Osaka: Istana Osaka di atas tembok batu di kiri, deret gedung Umeda di tengah, Tsutenkaku di kanan.
+  osaka: {
+    left: (
+      <>
+        <path
+          className={styles.skyCloud}
+          d="M8 20H40A3 3 0 0 0 40 14H34A5 5 0 0 0 25 12A5 5 0 0 0 17 14H8A3 3 0 0 0 8 20Z"
+        />
+        <path
+          className={cx(styles.skyCloud, styles.skyCloudSlow)}
+          d="M96 17H128A3 3 0 0 0 128 11H122A5 5 0 0 0 113 9A5 5 0 0 0 105 11H96A3 3 0 0 0 96 17Z"
+        />
+        <path
+          className={styles.skyBack}
+          d="M0 59V44H12V38H24V46H30V59ZM104 59V40H116V46H128V36H140V59Z"
+        />
+        <path className={styles.skyStone} d="M36 59L42 46H98L104 59Z" />
+        <g className={styles.skyTorii}>
+          <path d="M48 46V38H92V46ZM44 38L54 32H86L96 38ZM54 32V26H86V32ZM50 26L60 20H80L90 26Z" />
+          <path d="M58 20V14H82V20ZM55 14L64 8H76L85 14ZM68 8V4H72V8Z" />
+        </g>
+        <path
+          className={styles.skyWindow}
+          d="M53 40H57V44H53ZM62 40H66V44H62ZM74 40H78V44H74ZM83 40H87V44H83ZM60 27H64V30H60ZM76 27H80V30H76Z"
+        />
+        <path className={styles.skySea} d="M0 61Q30 58 60 61T120 60Q130 59 140 60V64H0Z" />
+      </>
+    ),
+    middle: (
+      <path
+        className={styles.skyBack}
+        d="M0 64V46H14V38H26V48H40V34H52V44H66V40H80V50H96V36H108V46H124V42H138V48H152V38H166V46H182V40H200V64Z"
+      />
+    ),
+    right: (
+      <>
+        <path className={styles.skyBack} d="M0 59V44H14V50H24V59ZM74 59V42H86V48H96V59Z" />
+        <g className={styles.skyTorii}>
+          <path d="M44 6H52V12H44ZM42 12H54V20H42ZM45 20H51V36H45Z" />
+          <path d="M34 36H62V42H34ZM36 42L28 59H34L41 46H55L62 59H68L60 42Z" />
+        </g>
+        <path className={styles.skyWindow} d="M45 14H51V17H45ZM38 38H58V40H38Z" />
+        <path className={styles.skySea} d="M0 59Q24 57 48 59T96 59V64H0Z" />
+      </>
+    ),
+  },
 }
 
 export function CitySkyline({ city }: { city: string }) {

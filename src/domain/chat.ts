@@ -2,6 +2,8 @@ import type { ChoiceQuestionL04, Course, UnitMeta } from './content'
 import type { ProgressDoc } from './progressModel'
 import type { MascotId } from './mascot'
 import type { OutfitId } from './outfit'
+import { pawEvidence } from './paw01'
+import { allMapPaws, isPawId } from './pawMap'
 import { chatPartner, type SceneId } from './scene'
 
 /** Kunci progres obrolan di `progress.lessons`; `timesCompleted` = jumlah seluruh obrolan yang selesai (statistik lama). */
@@ -57,16 +59,26 @@ function chatUnits(
   return units(course).filter((unit) => scripts.has(unit.id) && talked(progress, unit))
 }
 
+/**
+ * Paw yang obrolannya bisa dibuka (kota tanpa unit lama, mis. Osaka): punya naskah dengan id Paw itu dan telapaknya
+ * sudah lulus.
+ */
+const chatPaws = (progress: ProgressDoc, scripts: ReadonlySet<string>) =>
+  allMapPaws.filter((paw) => scripts.has(paw.id) && Boolean(pawEvidence(progress, 'palm', paw.id)))
+
 interface ChatOffer {
-  /** Nomor unit di kursus, mulai 1 (tetap walau urutan tawaran berubah). */
+  /** Nomor unit di kursus, mulai 1 (tetap walau urutan tawaran berubah); Paw diberi nomor setelah semua unit. */
   number: number
-  unit: UnitMeta
+  unit: { id: string }
   partner: MascotId
 }
 
-const offerOf = (course: Course, unit: UnitMeta, own: MascotId): ChatOffer => {
-  const number = units(course).findIndex((entry) => entry.id === unit.id) + 1
-  return { number, unit, partner: chatPartner(own, `${CHAT_KEY}-${number}`) }
+const offerOf = (course: Course, unitId: string, own: MascotId): ChatOffer => {
+  const all = units(course)
+  const index = all.findIndex((entry) => entry.id === unitId)
+  const number =
+    index >= 0 ? index + 1 : all.length + allMapPaws.findIndex((paw) => paw.id === unitId) + 1
+  return { number, unit: { id: unitId }, partner: chatPartner(own, `${CHAT_KEY}-${number}`) }
 }
 
 /** Obrolan berikutnya yang bisa diangkat, atau null kalau semua obrolan yang terbuka sudah selesai. */
@@ -76,16 +88,16 @@ export function nextChat(
   own: MascotId,
   scripts: ReadonlySet<string>,
 ): ChatOffer | null {
-  const unit = chatUnits(course, progress, scripts).find(
+  const unit = [...chatUnits(course, progress, scripts), ...chatPaws(progress, scripts)].find(
     (entry) => progress.lessons[chatKey(entry.id)] === undefined,
   )
-  return unit ? offerOf(course, unit, own) : null
+  return unit ? offerOf(course, unit.id, own) : null
 }
 
 /** Obrolan unit tertentu, untuk admin yang memeriksa isinya. Lawan bicaranya sama dengan tawaran unit itu. */
 export function chatFor(course: Course, unitId: string, own: MascotId): ChatOffer | null {
-  const unit = units(course).find((entry) => entry.id === unitId)
-  return unit ? offerOf(course, unit, own) : null
+  const known = isPawId(unitId) || units(course).some((entry) => entry.id === unitId)
+  return known ? offerOf(course, unitId, own) : null
 }
 
 /**
