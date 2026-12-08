@@ -66,21 +66,24 @@ function shuffled<T>(list: readonly T[], seed: string): T[] {
 }
 
 /**
- * Soal set ke-`number`: bank diacak tetap per putaran lalu dipotong per 10, jadi tidak ada soal kembar dalam satu set
- * dan soal yang baru keluar tidak muncul lagi sampai seluruh bank terpakai.
+ * Soal set ke-`number`: bank diacak tetap per putaran dan dibaca berurutan 10 per set, menyambung ke putaran
+ * berikutnya, jadi seluruh bank terpakai sebelum soal mana pun muncul lagi dan tidak ada soal kembar dalam satu set.
  */
 export function latsolSet<T extends { id: string }>(
   pool: readonly T[],
   number: number,
   seed = '',
 ): T[] {
-  const perRound = Math.max(1, Math.floor(pool.length / LATSOL_SET_SIZE))
-  const round = Math.floor(number / perRound)
-  const slot = number % perRound
-  return shuffled(pool, `${seed}:${round}`).slice(
-    slot * LATSOL_SET_SIZE,
-    (slot + 1) * LATSOL_SET_SIZE,
-  )
+  const size = Math.min(LATSOL_SET_SIZE, pool.length)
+  const rounds = new Map<number, T[]>()
+  const set: T[] = []
+  for (let at = number * LATSOL_SET_SIZE; set.length < size; at += 1) {
+    const round = Math.floor(at / pool.length)
+    if (!rounds.has(round)) rounds.set(round, shuffled(pool, `${seed}:${round}`))
+    const item = rounds.get(round)![at % pool.length]!
+    if (!set.some((other) => other.id === item.id)) set.push(item)
+  }
+  return set
 }
 
 export function latsolAttempt(
