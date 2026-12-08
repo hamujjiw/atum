@@ -48,8 +48,8 @@ registerLexicon(paw02)
 let g3Checked = 0
 let g3NewSense = 0
 for (const file of readdirSync(new URL('../content/', import.meta.url))
-  .filter((name) => /^paw-(0[3-9]|[1-9]\d)\.json$/.test(name))
-  .sort()) {
+  .filter((name) => /^paw-(0[3-9]|[1-9]\d{1,2})\.json$/.test(name))
+  .sort((a, b) => Number(a.slice(4, -5)) - Number(b.slice(4, -5)))) {
   const course = read(file)
   const pawNum = Number(course.id.replace('paw-', ''))
   problems.push(...checkPawCourse(course, new Set(pawKeys), pilotClips, byId, priorLexicon))
@@ -62,8 +62,8 @@ for (const file of readdirSync(new URL('../content/', import.meta.url))
 }
 {
   const files = readdirSync(new URL('../content/', import.meta.url))
-    .filter((name) => /^paw-\d\d\.json$/.test(name))
-    .sort()
+    .filter((name) => /^paw-\d{2,3}\.json$/.test(name))
+    .sort((a, b) => Number(a.slice(4, -5)) - Number(b.slice(4, -5)))
     .map(read)
   const allKeys = new Set(files.flatMap(({ words }) => words.map(({ key }) => key)))
   const prior = new Set()

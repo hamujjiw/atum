@@ -170,9 +170,9 @@ const pawCityAndPack = (pawNum) => {
   return { city: 'fukuoka', pack: 1, extended: false }
 }
 for (const file of readdirSync('content')
-  .filter((name) => /^paw-(0[3-9]|[1-9]\d)\.json$/.test(name))
-  .sort()) {
-  const pawNum = Number(file.slice(4, 6))
+  .filter((name) => /^paw-(0[3-9]|[1-9]\d{1,2})\.json$/.test(name))
+  .sort((a, b) => Number(a.slice(4, -5)) - Number(b.slice(4, -5)))) {
+  const pawNum = Number(file.slice(4, -5))
   const { city, pack, extended } = pawCityAndPack(pawNum)
   const paw = read(join('content', file))
   const line = (jp) => [false, true].forEach((slow) => add(jp, slow, pack, false, city))

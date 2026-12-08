@@ -87,17 +87,21 @@ export const hiroshimaPawCourse = pawRange(19, 36)
 export const okayamaPawCourse = pawRange(37, 60)
 /** Kobe 24 Paw (61–84). */
 export const kobePawCourse = pawRange(61, 84)
+/** Osaka 24 Paw (85–108), kota N3 pertama. Masih di `HIDDEN_CITIES`, jadi hanya admin yang melihatnya. */
+export const osakaPawCourse = pawRange(85, 108)
 
 export const pawCourse: CoursePawSummary[] = [
   ...fukuokaPawCourse,
   ...hiroshimaPawCourse,
   ...okayamaPawCourse,
   ...kobePawCourse,
+  ...osakaPawCourse,
 ]
 
 const HIROSHIMA_FIRST_PAW = hiroshimaPawCourse[0]!.id
 const OKAYAMA_FIRST_PAW = okayamaPawCourse[0]!.id
 const KOBE_FIRST_PAW = kobePawCourse[0]!.id
+const OSAKA_FIRST_PAW = osakaPawCourse[0]!.id
 
 const wordIds = new Map<string, string>()
 for (const { key } of [...paw01.words, ...paw02.words]) wordIds.set(key, paw02WordId(key))
@@ -144,11 +148,16 @@ export const kobePawUnlocked = (progress: ProgressDoc) =>
   ticketPassed(progress, 'kobe') ||
   progress.units['k2-u16']?.status === 'completed' ||
   Object.keys(progress.units).some((id) => id.startsWith('k4-u'))
+/** Paw pertama Osaka (`paw-85`) terbuka begitu pengguna lulus `paw-84` atau lulus tes tiket `tiket-osaka`. */
+export const osakaPawUnlocked = (progress: ProgressDoc) =>
+  Boolean(pawEvidence(progress, 'palm', kobePawCourse.at(-1)!.id)) ||
+  ticketPassed(progress, 'osaka')
 export const coursePawReady = (paw: { id: string; prev: string }, progress: ProgressDoc) =>
   Boolean(pawEvidence(progress, 'palm', paw.prev)) ||
   (paw.id === HIROSHIMA_FIRST_PAW && hiroshimaPawUnlocked(progress)) ||
   (paw.id === OKAYAMA_FIRST_PAW && okayamaPawUnlocked(progress)) ||
-  (paw.id === KOBE_FIRST_PAW && kobePawUnlocked(progress))
+  (paw.id === KOBE_FIRST_PAW && kobePawUnlocked(progress)) ||
+  (paw.id === OSAKA_FIRST_PAW && osakaPawUnlocked(progress))
 export const coursePawStepItemIds = (step: { cards: readonly (Card | CoursePawCardSummary)[] }) =>
   step.cards.flatMap((card) => {
     if ('words' in card) return card.words.map(coursePawWordId)

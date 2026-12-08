@@ -5,11 +5,17 @@ import type { CoursePaw } from './pawCourse'
 // adalah satu berkas yang sudah memuat semua Paw, jadi di sana modulnya diimpor langsung tanpa salinan kedua.
 const files: Record<string, () => Promise<string | CoursePaw>> =
   import.meta.env.MODE === 'artifact'
-    ? import.meta.glob<CoursePaw>('../../content/paw-[0-9][0-9].json', { import: 'default' })
-    : import.meta.glob<string>('../../content/paw-[0-9][0-9].json', {
-        query: '?url',
-        import: 'default',
-      })
+    ? import.meta.glob<CoursePaw>(
+        ['../../content/paw-[0-9][0-9].json', '../../content/paw-[0-9][0-9][0-9].json'],
+        { import: 'default' },
+      )
+    : import.meta.glob<string>(
+        ['../../content/paw-[0-9][0-9].json', '../../content/paw-[0-9][0-9][0-9].json'],
+        {
+          query: '?url',
+          import: 'default',
+        },
+      )
 const loaded = new Map<string, Promise<CoursePaw | undefined>>()
 
 async function read(file: () => Promise<string | CoursePaw>, id: string): Promise<CoursePaw> {

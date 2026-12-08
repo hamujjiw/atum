@@ -2,11 +2,19 @@ import type { CityMeta, Course, StageMeta } from './content'
 import type { ProgressDoc } from './progressModel'
 
 /** Kota di peta, mengikuti jalur Shinkansen dari barat. */
-export const CITY_IDS = ['fukuoka', 'hiroshima', 'okayama', 'kobe'] as const
+export const CITY_IDS = [
+  'fukuoka',
+  'hiroshima',
+  'okayama',
+  'kobe',
+  'osaka',
+  'kyoto',
+  'nagoya',
+] as const
 export type CityId = (typeof CITY_IDS)[number]
 
 /** Kota yang belum siap dan disembunyikan dari daftar kota dan peta. Kosongkan untuk membukanya lagi. */
-export const HIDDEN_CITIES: readonly string[] = []
+export const HIDDEN_CITIES: readonly string[] = ['osaka', 'kyoto', 'nagoya']
 
 export const FIRST_CITY: CityId = 'fukuoka'
 /** Unit pertama Kota 1, untuk pengguna baru yang belum bisa kana. */

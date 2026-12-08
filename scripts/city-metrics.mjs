@@ -15,6 +15,7 @@ export const CITIES = [
   // N4 48 Paw (docs/Rancangan_N4_48_Paw_atum.md): Okayama 37–60 (53–60 menyusul), Kobe 61–84.
   { id: 'okayama', name: 'Okayama', range: [37, 60] },
   { id: 'kobe', name: 'Kobe', range: [61, 84] },
+  { id: 'osaka', name: 'Osaka', range: [85, 108] },
 ]
 export const BASELINE = ['fukuoka', 'hiroshima']
 const PAWS_PER_STAGE = 2
