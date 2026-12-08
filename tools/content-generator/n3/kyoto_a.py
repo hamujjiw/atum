@@ -20,7 +20,7 @@ def _src(number, title, words, kanji):
 def s1(kanji):
     s = _src(1, ('Tiba di Kyoto', 'Arriving in Kyoto'), [
         W('kinkakuji', 'きんかくじ', 'Kinkakuji', 'Kinkakuji'),
-        W('maiko', 'まいこ', 'maiko (penari muda Kyoto)', 'maiko (apprentice geiko)'),
+        W('maiko', 'まいこ', 'penari muda Kyoto', 'maiko (apprentice geiko)'),
         W('machiya', 'まちや', 'rumah kayu tradisional', 'traditional townhouse', '町家'),
         F('sunde', 'すんで', 'tinggal (bentuk て)', 'living (te form)', '住んで'),
         F('mimashita', 'みました', 'melihat (lampau)', 'saw', '見ました'),
