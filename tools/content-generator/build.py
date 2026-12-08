@@ -28,6 +28,7 @@ import letters  # noqa: E402
 import kartu_pola  # noqa: E402
 import n4exam  # noqa: E402
 import n5exam  # noqa: E402
+import latsol  # noqa: E402
 import ejaan  # noqa: E402
 from paw01 import PAW01  # noqa: E402
 from paw02 import PAW02  # noqa: E402
@@ -502,6 +503,8 @@ def write(root):
     # Simulasi N5 dan N4 (Rancangan Ujian): dibaca dari paw-*.json yang baru ditulis di atas.
     n5exam.write(root)
     n4exam.write(root)
+    # Latihan soal JLPT N5 dan N4: bank soal per jenis, penjelasan Inggrisnya masuk kamus di bawah.
+    latsol.write(root, core.EN)
 
     # Surat dari kucing teman (Tegami), satu per tahap pemicu.
     dump(f'{root}/letters.json', letters_data)

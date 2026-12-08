@@ -1102,6 +1102,28 @@ export const t: Strings = {
     levelOf: (level: number) => (level >= 6 ? 'Mastered' : `Level ${level} of 6`),
   },
 
+  latsol: {
+    title: 'Practice sets',
+    types: {
+      kosakata: 'Letters & vocabulary',
+      tatabahasa: 'Grammar',
+      membaca: 'Reading',
+      mendengar: 'Listening',
+    },
+    progress: 'Practice progress',
+    right: 'Correct!',
+    wrong: 'Not quite.',
+    answer: 'Answer:',
+    learn: (paw: number) => `Study in Paw ${paw}`,
+    score: (correct: number, total: number) => `${correct}/${total}`,
+    scoreLabel: (correct: number, total: number) => `Score ${correct} out of ${total}`,
+    wrongTitle: 'Missed',
+    allRight: 'All correct!',
+    again: 'Again',
+    back: 'Back',
+    listen: 'Listen again',
+    slow: 'Listen slowly',
+  },
   exam: {
     segmentLabel: 'Review or exam',
     segments: { ulangan: 'Review', ujian: 'Exam' },
@@ -1120,7 +1142,7 @@ export const t: Strings = {
     attemptLabel: (date: string, kind: string, score: number, passed: boolean) =>
       `${date}, ${kind}, ${score}%, ${passed ? 'passed' : 'not passed yet'}`,
     lockedLabel: 'Locked',
-    jlptTitle: 'JLPT simulation',
+    jlptTitle: 'JLPT',
     jlptMeta: 'N5 to N3',
     jlptOpen: 'Choose a level',
     jlptLevelLabel: 'JLPT level',

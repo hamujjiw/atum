@@ -17,7 +17,7 @@ test('mode gelap: Huruf bertitik, Ulangan segmen Ujian, dan layar pembuka Simula
 
   await page.goto('/ulangan')
   await page.getByRole('radio', { name: 'Ujian' }).click()
-  await expect(page.getByText('Simulasi JLPT')).toBeVisible()
+  await expect(page.getByText('JLPT', { exact: true })).toBeVisible()
   await expectNoHorizontalScroll(page)
 
   await page.goto('/ujian/contoh')

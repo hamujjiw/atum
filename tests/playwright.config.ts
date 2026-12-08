@@ -128,6 +128,16 @@ export default defineConfig({
       },
     },
     {
+      name: 'webkit-latsol',
+      testMatch: 'latsol.spec.ts',
+      grep: /tamu baru|satu set/,
+      use: {
+        ...devices['iPhone 13 Mini'],
+        browserName: 'webkit',
+        viewport: { width: 375, height: 660 },
+      },
+    },
+    {
       name: 'webkit-copy-layout',
       testMatch: /(?:about|copy-layout|jlpt-levels)\.spec\.ts/,
       use: { ...devices['iPhone 13 Mini'], browserName: 'webkit' },

@@ -10,6 +10,7 @@ import {
   simulationState,
   type SimulationLevel,
 } from '@/domain/examMode'
+import { LATSOL_TYPES } from '@/domain/latsol'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
@@ -23,7 +24,7 @@ const LEVELS = ['N5', 'N4', 'N3'] as const
 type JlptLevel = (typeof LEVELS)[number]
 
 /**
- * Simulasi JLPT: pilih level, lalu penjelasan singkat, mulai, dan contoh soal. Level yang kotanya belum rilis
+ * JLPT: pilih level, lalu Latihan soal (terbuka untuk semua) dan simulasi: penjelasan singkat, mulai, dan contoh soal. Level yang kotanya belum rilis
  * (`simulationReleased`) hanya untuk admin; N3 belum ada.
  */
 export function JlptRoute() {
@@ -46,7 +47,10 @@ export function JlptRoute() {
           onChange={setLevel}
         />
         {ready ? (
-          <SimulationPanel key={level} level={level} />
+          <>
+            <LatsolBlock level={level} />
+            <SimulationPanel key={level} level={level} />
+          </>
         ) : (
           <section className={hub.soon}>
             <Cat mascot="atum" mood="sleep" size={128} label="" />
@@ -56,6 +60,29 @@ export function JlptRoute() {
         )}
       </main>
     </div>
+  )
+}
+
+/** Latihan soal: set 10 soal per jenis, terbuka untuk semua orang tanpa syarat Paw. */
+function LatsolBlock({ level }: { level: SimulationLevel }) {
+  const navigate = useNavigate()
+  return (
+    <section className={hub.latsol} aria-labelledby="latsol-title">
+      <h2 id="latsol-title" className={hub.cardTitle}>
+        {t.latsol.title}
+      </h2>
+      <div className={hub.latsolGrid}>
+        {LATSOL_TYPES.map((type) => (
+          <Button
+            key={type}
+            variant="secondary"
+            onClick={() => navigate(`/ujian/latsol/${level.toLowerCase()}/${type}`)}
+          >
+            {t.latsol.types[type]}
+          </Button>
+        ))}
+      </div>
+    </section>
   )
 }
 

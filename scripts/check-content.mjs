@@ -12,6 +12,7 @@ import { checkN5 } from './kanji/check-n5.mjs'
 import { checkG44 } from './check-g44.mjs'
 import { checkG46 } from './check-g46.mjs'
 import { checkG45, loadKanaOf } from './check-g45.mjs'
+import { checkLatsol } from './check-latsol.mjs'
 
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`../content/${path}`, import.meta.url), 'utf8'))
@@ -25,6 +26,8 @@ const recordedClips = JSON.parse(
 ).clips
 // Kalimat berkanji tanpa klip sendiri diputar dari klip bacaan kananya (audioService, Pedoman G45).
 const kanaOf = await loadKanaOf()
+// Bacaan kana yang sama dengan pemutar suara (contentService); `kanaOf` di bagian klip suara di bawah lebih sederhana.
+const playerKanaOf = kanaOf
 const pilotClips = new Proxy(recordedClips, {
   get: (clips, text) =>
     typeof text !== 'string' ? undefined : (clips[text] ?? clips[kanaOf(text)]),
@@ -844,6 +847,14 @@ if (thinWords.length)
     )
 }
 
+const latsolProblems = checkLatsol()
+if (latsolProblems.length) {
+  console.error(
+    `Galat Latihan soal (${latsolProblems.length}):\n  ${latsolProblems.slice(0, 20).join('\n  ')}`,
+  )
+  process.exitCode = 1
+}
+
 // Klip suara: hanya peringatan, karena membuat klip butuh kunci Azure Speech (npm run voice).
 // Aturan kunci sama dengan voiceKey di src/domain/voice.ts.
 const voiceIndex = 'src/assets/voice/index.json'
@@ -956,6 +967,18 @@ if (existsSync(voiceIndex)) {
       ]
       for (const key of lines) if (!(key in clips)) letterMissing.push(`${question.id}: ${key}`)
     }
+  // Latihan soal mendengar bisa diulang dan diperlambat: tiap kalimat wajib punya klip biasa dan pelan.
+  for (const file of ['latsol-n5.json', 'latsol-n4.json'])
+    for (const question of read(file).pools.mendengar)
+      for (const line of question.audio ?? [])
+        for (const slow of [false, true]) {
+          // Sama dengan clipFor di audioService: teks asli, teks kana aslinya, lalu bacaan kananya.
+          const keys = [line.jp, playerKanaOf(line.jp)].map(
+            (text) => `${slow ? 'slow:' : ''}${clipKey(text, line.who)}`,
+          )
+          if (!keys.some((key) => key in clips || hasClip(key)))
+            letterMissing.push(`${question.id}: ${keys[0]}`)
+        }
   if (letterMissing.length) {
     console.error(
       `Galat: ${letterMissing.length} kalimat surat atau rekaman mendengar tanpa klip suara (${letterMissing.slice(0, 5).join(' | ')}). Jalankan npm run voice.`,
