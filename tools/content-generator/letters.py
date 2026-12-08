@@ -13,6 +13,7 @@ import core
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tegami'))
 import naskah  # noqa: E402
+import naskah_osaka  # noqa: E402
 
 
 SENDERS = {'atum', 'miko', 'ace', 'mochi', 'bersama'}
@@ -282,26 +283,7 @@ def compile_letters(units):
         if stats['tokens'] and (stats['known'] + stats['new']) / stats['tokens'] < KNOWN_MIN:
             _fail(lid, 'token yang dikenal di bawah 98%')
 
-        questions = []
-        for raw in lt['questions']:
-            # Nama contoh Kuro di soal paham jadi {nama}, sama dengan isi surat.
-            q = {
-                'prompt': _with_name(raw['prompt']),
-                'english': _with_name(raw['english']),
-                'answer': (_with_name(raw['answer'][0]), _with_name(raw['answer'][1])),
-                'wrong': [(_with_name(t), _with_name(e)) for t, e in raw['wrong']],
-            }
-            core.en(q['prompt'], q['english'])
-            core.en(q['answer'][0], q['answer'][1])
-            for text, eng in q['wrong']:
-                core.en(text, eng)
-            choices = [q['answer'][0]] + [t for t, _ in q['wrong']]
-            if len(set(choices)) != len(choices):
-                _fail(lid, f'pilihan soal paham kembar: {choices}')
-            if not 3 <= len(choices) <= 4:
-                _fail(lid, f'soal paham harus punya 3 atau 4 pilihan: {q["prompt"]}')
-            random.Random(f'{lid}:{q["prompt"]}').shuffle(choices)
-            questions.append({'prompt': q['prompt'], 'choices': choices, 'answer': choices.index(q['answer'][0])})
+        questions = _questions(lid, lt['questions'])
 
         rp = lt['reply']
         reply_out = None
@@ -334,7 +316,85 @@ def compile_letters(units):
     return {'letters': out}
 
 
+def _questions(lid, raw_questions):
+    """Soal paham: pilihan diacak tetap per surat, jawaban jadi indeks."""
+    questions = []
+    for raw in raw_questions:
+        # Nama contoh Kuro di soal paham jadi {nama}, sama dengan isi surat.
+        q = {
+            'prompt': _with_name(raw['prompt']),
+            'english': _with_name(raw['english']),
+            'answer': (_with_name(raw['answer'][0]), _with_name(raw['answer'][1])),
+            'wrong': [(_with_name(t), _with_name(e)) for t, e in raw['wrong']],
+        }
+        core.en(q['prompt'], q['english'])
+        core.en(q['answer'][0], q['answer'][1])
+        for text, eng in q['wrong']:
+            core.en(text, eng)
+        choices = [q['answer'][0]] + [t for t, _ in q['wrong']]
+        if len(set(choices)) != len(choices):
+            _fail(lid, f'pilihan soal paham kembar: {choices}')
+        if not 3 <= len(choices) <= 4:
+            _fail(lid, f'soal paham harus punya 3 atau 4 pilihan: {q["prompt"]}')
+        random.Random(f'{lid}:{q["prompt"]}').shuffle(choices)
+        questions.append({'prompt': q['prompt'], 'choices': choices, 'answer': choices.index(q['answer'][0])})
+    return questions
+
+
 def _audio(text):
     """Kana untuk suara; `{nama}` tetap dibiarkan supaya pembuat suara memutuskan."""
     parts = text.split(NAME_TAG)
     return NAME_TAG.join(core.kana_of(p) if p else '' for p in parts)
+
+
+def compile_paw_letters(kamus):
+    """Surat Osaka (tegami/naskah_osaka.py): batasnya Paw terakhir tahap peta pemicunya, diperiksa dengan kamus Paw
+    (n3/kegiatan_osaka.py), karena Osaka tidak punya unit lama. Teks ditulis apa adanya, tanpa render bentuk kanji."""
+    from n3.kegiatan_osaka import LETTER_LIMIT, LETTER_STAGE, paw_num
+    register_names()
+    out, seen = [], set()
+    with kamus.active():
+        for d in naskah_osaka.LETTERS_OSAKA:
+            lt = from_naskah(d)
+            lid = lt['id_']
+            if lt['sender'] not in SENDERS or lt['paper'] not in PAPERS:
+                _fail(lid, f'pengirim atau kertas tidak dikenal: {lt["sender"]}')
+            if lt['place'] not in core.CITIES:
+                _fail(lid, f'kota pengirim tidak dikenal: {lt["place"]}')
+            if lt['stage'] not in LETTER_STAGE or lt['limit'] != LETTER_LIMIT[lt['stage']]:
+                _fail(lid, f'tahap {lt["stage"]} harus berbatas {LETTER_LIMIT.get(lt["stage"])}')
+            if lt['stage'] in seen:
+                _fail(lid, f'tahap {lt["stage"]} sudah punya surat')
+            seen.add(lt['stage'])
+            if lt['new']:
+                _fail(lid, 'surat Osaka tidak mengenalkan kata baru')
+            if not QUESTIONS[0] <= len(lt['questions']) <= QUESTIONS[1]:
+                _fail(lid, f'soal paham harus {QUESTIONS[0]} sampai {QUESTIONS[1]}')
+            limit = paw_num(lt['limit'])
+            paras = []
+            for p in lt['paras']:
+                jp = _with_name(p['jp'])
+                meaning = _with_name(p['meaning']) if p['meaning'] else None
+                english = p['english'].replace(NAMEHOLDER_ID, NAME_TAG) if p['english'] else None
+                items, _ = kamus.check(lid, jp, limit)
+                entry = {'kind': p['kind'], 'jp': jp, 'audioText': _audio(jp)}
+                if meaning:
+                    entry['meaning'] = meaning
+                    core.en(meaning, english)
+                entry['items'] = items
+                paras.append(entry)
+            rp = lt['reply_']
+            core.en(rp['prompt'], rp['english'])
+            for t in [rp['frame'], rp['model'], *rp['accept']]:
+                kamus.check(lid, t, limit)
+            reply_out = {'frame': rp['frame'], 'prompt': rp['prompt'],
+                         'model': {'text': rp['model'], 'reading': _audio(rp['model'])},
+                         'accept': [{'text': t, 'reading': _audio(t)} for t in rp['accept']]}
+            core.en(lt['title'], lt['english_title'])
+            entry = {'id': lid, 'stage': lt['stage'], 'sender': lt['sender'], 'place': lt['place'],
+                     'paper': lt['paper'], 'title': lt['title'], 'sheets': _sheets(lid, paras), 'newItems': [],
+                     'questions': _questions(lid, lt['questions']), 'reply': reply_out,
+                     'chars': sum(_chars(p['jp']) for p in paras), 'pawStage': LETTER_STAGE[lt['stage']]}
+            out.append(entry)
+            print(f'{lid}: {entry["chars"]} karakter, {len(entry["sheets"])} lembar')
+    return out

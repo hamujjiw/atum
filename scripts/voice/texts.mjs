@@ -141,7 +141,8 @@ for (const file of files('content/exams')) {
   walk(read(file), undefined, EXAM_PACK + stage, false, cityByStage.get(stage))
 }
 for (const chat of read('content/chats.json').chats)
-  walk(chat.turns, undefined, unitPack.get(chat.unit) ?? 1, false, cityByUnit.get(chat.unit))
+  if (unitPack.has(chat.unit))
+    walk(chat.turns, undefined, unitPack.get(chat.unit), false, cityByUnit.get(chat.unit))
 for (const item of read('content/items.json')) walk(item, undefined, itemPack.get(item.id) ?? 1)
 for (const { jp } of read('content/paw-02.json').words) add(jp, false, 1, false, 'fukuoka')
 // Paw 03 ke atas: kata, contoh kartu, dan kalimat latihan (beserta versi pelannya).
@@ -149,7 +150,13 @@ for (const { jp } of read('content/paw-02.json').words) add(jp, false, 1, false,
 // Paw 37–52 milik Okayama (paket unit k2-u1..k2-u16); Paw 53–60 (Okayama 24 Paw) punya paket sendiri 161–168 karena
 // tidak ada unit lama untuknya.
 const OKAYAMA_EXTRA_PACK = 160
+// Osaka (Paw 85–108) punya paket sendiri per tahap peta (401–412), di atas nomor paket kota lama, supaya kalimat
+// yang sama dengan isi kota lama tetap di paket lamanya.
+const OSAKA_PACK = 400
 const pawCityAndPack = (pawNum) => {
+  if (pawNum >= 85 && pawNum <= 108) {
+    return { city: 'osaka', pack: OSAKA_PACK + Math.ceil((pawNum - 84) / 2), extended: true }
+  }
   if (pawNum >= 53 && pawNum <= 60) {
     return { city: 'okayama', pack: OKAYAMA_EXTRA_PACK + pawNum - 52, extended: true }
   }
@@ -168,6 +175,13 @@ const pawCityAndPack = (pawNum) => {
     }
   }
   return { city: 'fukuoka', pack: 1, extended: false }
+}
+// Kegiatan kota tanpa unit lama (Osaka) tersambung ke id Paw, jadi paket dan kotanya ikut Paw itu.
+const activityVoice = (unit) => {
+  const paw = /^paw-(\d+)$/.exec(unit ?? '')
+  return paw
+    ? pawCityAndPack(Number(paw[1]))
+    : { pack: unitPack.get(unit) ?? 1, city: cityByUnit.get(unit) }
 }
 for (const file of readdirSync('content')
   .filter((name) => /^paw-(0[3-9]|[1-9]\d{1,2})\.json$/.test(name))
@@ -202,6 +216,8 @@ for (const file of readdirSync('content')
   const ticketPack = EXAM_PACK + 16
   walk(read('content/tiket-kobe.json'), undefined, ticketPack, false, 'okayama')
 }
+// Tes tiket Kobe → Osaka: paket Osaka sendiri (400), supaya kalimat Kobe yang diujikan tetap di paket lamanya.
+walk(read('content/tiket-osaka.json'), undefined, OSAKA_PACK, false, 'osaka')
 // Paw 01: kalimat peran disusun dari topik, pola, dan predikat.
 {
   const paw = read('content/paw-01.json')
@@ -228,8 +244,8 @@ for (const { paw, text, slow, fallback } of pawPlayedTexts()) {
 }
 // Lawan bicara di obrolan dipilih saat aplikasi berjalan, jadi kalimatnya dibuat dengan suara keempat kucing.
 for (const chat of read('content/chats.json').chats) {
-  const pack = unitPack.get(chat.unit) ?? 1
-  const city = cityByUnit.get(chat.unit)
+  const { pack, city } = activityVoice(chat.unit)
+  if (!unitPack.has(chat.unit)) walk(chat.turns, undefined, pack, false, city)
   for (const turn of chat.turns) {
     if (turn.prompt?.jp) for (const mascot of MASCOTS) addSpoken(turn.prompt.jp, mascot, pack, city)
     if (!turn.typed) for (const choice of turn.choices ?? []) addSpoken(choice, 'me', pack, city)
@@ -253,16 +269,24 @@ for (const script of Object.values(kana))
         speaker: 'kana',
       })
   }
-for (const story of read('content/stories.json').stories)
+for (const story of read('content/stories.json').stories) {
+  const { pack, city } = activityVoice(story.unit)
   for (const panel of story.panels)
-    for (const line of panel.lines ?? [])
-      addSpoken(line.jp, line.who, unitPack.get(story.unit) ?? 1, cityByUnit.get(story.unit))
+    for (const line of panel.lines ?? []) addSpoken(line.jp, line.who, pack, city)
+}
 // Surat: tiap kalimat dibuat dengan suara pengirimnya (surat bersama memakai suara Atum, kecuali surat-h9 yang memakai Mochi;
 // naskah tidak menandai pembicara per kalimat), tanpa versi pelan. {nama}さん direkam sebagai あなた (spokenSentence).
 // Paketnya paket unit terakhir tahap pemicu surat.
 const stageLastUnit = new Map(course.stages.map((stage) => [stage.id, stage.units.at(-1)?.id]))
 for (const letter of read('content/letters.json').letters) {
-  const pack = unitPack.get(stageLastUnit.get(letter.stage)) ?? 1
+  // Surat Osaka tidak punya unit lama: paketnya Paw terakhir tahap peta pemicunya.
+  const { pack, city } =
+    cityByStage.get(letter.stage) === 'osaka' && letter.pawStage
+      ? activityVoice(`paw-${84 + 2 * letter.pawStage}`)
+      : {
+          pack: unitPack.get(stageLastUnit.get(letter.stage)) ?? 1,
+          city: cityByStage.get(letter.stage),
+        }
   // Sama dengan letterSpeaker di src/domain/letters.ts.
   const speaker =
     letter.id === 'surat-h9' ? 'mochi' : letter.sender === 'bersama' ? 'atum' : letter.sender
@@ -270,7 +294,7 @@ for (const letter of read('content/letters.json').letters) {
     for (const para of sheet.paras) {
       if (para.kind !== 'body') continue
       for (const sentence of para.jp.match(/[^。？！]+[。？！]?/g) ?? [])
-        addSpoken(spokenSentence(sentence), speaker, pack, cityByStage.get(letter.stage))
+        addSpoken(spokenSentence(sentence), speaker, pack, city)
     }
 }
 // Bagian mendengar simulasi N5 dan N4 (paket 151): baris rekaman dengan suara pembicaranya (`guide` memakai suara soal pelajaran) dan

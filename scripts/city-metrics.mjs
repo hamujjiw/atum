@@ -159,6 +159,13 @@ export function measureCities() {
     const sessionNew = paws.flatMap((p) => p.sessionNew)
     const kanjiPer = paws.map((p) => p.kanji.length)
     const tahap = Math.ceil(paws.length / PAWS_PER_STAGE)
+    // Kegiatan kota tanpa unit lama (Osaka) tersambung langsung ke id Paw kotanya.
+    const inCity = (unit) => {
+      const paw = /^paw-(\d+)$/.exec(unit)
+      return paw
+        ? Number(paw[1]) >= city.range[0] && Number(paw[1]) <= city.range[1]
+        : byUnit.get(unit) === city.id
+    }
     out.push({
       ...city,
       present: true,
@@ -170,8 +177,8 @@ export function measureCities() {
         sessions: paws.map((p) => p.sessions),
         exams: tahap + 1,
         letters: letters.filter((l) => byStage.get(l.stage) === city.id).length,
-        chats: chats.filter((c) => byUnit.get(c.unit) === city.id).length,
-        stories: stories.filter((s) => byUnit.get(s.unit) === city.id).length,
+        chats: chats.filter((c) => inCity(c.unit)).length,
+        stories: stories.filter((s) => inCity(s.unit)).length,
         sessionNew,
         sessionNewMean: mean(sessionNew),
         words: paws.map((p) => p.words),

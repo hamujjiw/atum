@@ -15,6 +15,7 @@ import { course, itemsById } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
 import tiketKobeJson from '../../../content/tiket-kobe.json' with { type: 'json' }
+import tiketOsakaJson from '../../../content/tiket-osaka.json' with { type: 'json' }
 import type { Question } from '@/domain/content'
 import { formatDuration } from './format'
 import { Loading, NotReady } from './NotReady'
@@ -35,10 +36,9 @@ export function TicketRoute() {
   const from = index > 0 ? view.cities[index - 1] : undefined
   const stages = from ? cityStages(course, from.meta.id) : []
   const examIds = stages.flatMap((stage) => (stage.exam ? [stage.exam.id] : []))
-  const staticTicket =
-    target === 'kobe'
-      ? (tiketKobeJson as unknown as { passScore: number; questions: Question[] })
-      : null
+  const staticTicket = (
+    target === 'kobe' ? tiketKobeJson : target === 'osaka' ? tiketOsakaJson : null
+  ) as { passScore: number; questions: Question[] } | null
   const exams = useAsync(
     () =>
       staticTicket

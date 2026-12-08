@@ -75,6 +75,8 @@ from n4.kobe24 import build_kobe24  # noqa: E402
 from n4.okayama24 import build_okayama24  # noqa: E402
 from n3.kanji_osaka import KANJI as N3_OSAKA_KANJI, apply as apply_n3_osaka_kanji  # noqa: E402
 from n3.osaka24 import build_osaka24  # noqa: E402
+from n3.kegiatan_osaka import build_activities as build_osaka_activities  # noqa: E402
+from n3.ticket_osaka import build_ticket_osaka  # noqa: E402
 from pattern_markers import mislabeled  # noqa: E402
 
 # Kota 1 (Fukuoka) baru: 16 unit dalam 8 tahap, satu berkas per tahap (Restrukturisasi 2.5, langkah R2).
@@ -360,6 +362,10 @@ def write(root):
         entry['paw'] = osaka_kanji_paw[entry['char']]
         entry['pawId'] = f"paw-{entry['paw']:02d}"
     units, focus, exams, checkpoints, chats, stories = rendered()
+    # Osaka tidak punya unit lama: obrolan dan ceritanya langsung tersambung ke Paw (n3/kegiatan_osaka.py).
+    osaka_kamus, osaka_chats, osaka_stories = build_osaka_activities([*paws, *okayama_paws, *kobe_paws, *osaka_paws])
+    chats += osaka_chats
+    stories += osaka_stories
     kanji_words(units)
     apply_n5_kanji(core.ITEMS, core.en)
     # Untuk kartu N4 Okayama, hanya daftarkan terjemahan Inggris bila teks Indonesia belum ada di kamus core.EN
@@ -373,6 +379,7 @@ def write(root):
     apply_n3_osaka_kanji(core.ITEMS, lambda k, v: core.EN.setdefault(k, v),
                          offset=100 + len(N4_OKAYAMA_KANJI) + len(N4_KOBE_KANJI))
     letters_data = letters.compile_letters(units)
+    letters_data['letters'] += letters.compile_paw_letters(osaka_kamus)
     if core.KANJI_CARRY:
         last = core.UNITS[-1]
         core.UNIT_KANJI[last] += core.KANJI_CARRY
@@ -432,6 +439,12 @@ def write(root):
             gloss['form'] = True
         glossary.append(gloss)
         read_words.add(spelling)
+    # Kata Paw, potongan pola, dan nama di obrolan, cerita, dan surat Osaka (tanpa unit lama, jadi tanpa butir unit).
+    shown = read_words | {i['jp'] for i in core.ITEMS.values() if i['type'] == 'kanji'}
+    for jp in sorted(osaka_kamus.gloss):
+        if jp not in shown and not ejaan.DEFAULT_READING.get(jp):
+            glossary.append(osaka_kamus.gloss[jp])
+            shown.add(jp)
     dump(f'{root}/glossary.json', glossary)
 
     units_dir = f'{root}/units'
@@ -464,6 +477,8 @@ def write(root):
             for item in question.get('items', [])
         ]
     dump(f"{root}/{ticket_kobe['id']}.json", ticket_kobe)
+    ticket_osaka = build_ticket_osaka(osaka_kamus)
+    dump(f"{root}/{ticket_osaka['id']}.json", ticket_osaka)
 
     placement = json.load(open(f'{root}/placement.json'))
     placement['kosakata'] = checkpoints

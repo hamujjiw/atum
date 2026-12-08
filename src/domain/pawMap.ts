@@ -313,11 +313,14 @@ export const pawStepSessions = (step: MapStep) => Math.max(1, step.sessions?.len
 
 /** Unit lama di kota peta Paw (Fukuoka atau Hiroshima) tidak tampil lagi di peta utama. */
 export function inPawMapCity(course: Course, unitId: string) {
+  if (isPawId(unitId)) return true
   const stage = course.stages.find((entry) => entry.units.some((unit) => unit.id === unitId))
   return stage !== undefined && isPawMapCity(cityOfStage(course, stage))
 }
 
 export const unitDone = (course: Course, progress: ProgressDoc, unitId: string) => {
+  // Kegiatan kota tanpa unit lama (Osaka) tersambung langsung ke Paw: selesai begitu telapaknya lulus.
+  if (isPawId(unitId)) return Boolean(pawEvidence(progress, 'palm', unitId))
   if (progress.units[unitId]?.status === 'completed') return true
   const stage = course.stages.find((entry) => entry.units.some((unit) => unit.id === unitId))
   if (!stage) return false

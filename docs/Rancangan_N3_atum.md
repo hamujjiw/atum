@@ -88,14 +88,18 @@ rancangan N4 (pola yang dulu ditunda), ditambah pola N3 umum. Sumbernya 16 Paw s
 
 ## 6. Isi kota Osaka
 
-Mengikuti Kobe: 24 Paw, ujian tahap dan ujian kota, papan kota (`n3/kota5.py`), lalu 8 obrolan kucing, 8 cerita, 8
-surat Tegami, suara, dan kartu kota.
+Mengikuti Kobe: 24 Paw, ujian tahap dan ujian kota, papan kota (`n3/kota5.py`), 8 obrolan kucing, 8 cerita, 8 surat
+Tegami, tiket masuk, suara, dan kartu kota.
+
+Osaka tidak punya unit lama, jadi kegiatannya tersambung langsung ke tahap peta Paw (keputusan pemilik 8 Desember 2026:
+"Sambungkan ke tahap Paw"). Delapan tahap berkegiatan (2, 3, 5, 6, 8, 9, 11, 12): obrolan memakai id Paw pertama tahap
+(`paw-87`, `paw-89`, ...) dan terbuka setelah telapaknya lulus, cerita memakai id Paw kedua tahap, dan surat terbuka
+setelah tahap petanya selesai (`pawStage`). Tiket `tiket-osaka` menguji isi Kobe (Paw 61–84) dan lulus 85% membuka
+`paw-85`. Kalimat kegiatan diperiksa generator (`n3/kegiatan_osaka.py`): hanya kata, pola, dan kanji yang sudah diajarkan
+sampai Paw pemicunya; kanji yang belum dipelajari hanya muncul dalam tulisan kata Paw (bertanda furigana).
 
 ## 7. Perlu keputusan pemilik
 
 - Cetak Biru: kota 24 Paw dan 12 tahap dengan 5 kanji N3 per Paw di luar patokan Fukuoka + Hiroshima. Pemilik
   menyetujui pengecualian sementara `osaka-sedang-dibangun` (8 Desember 2026) selama Osaka tersembunyi. Sebelum rilis,
   pengecualian bernama yang tetap (seperti `kota-n4-24-paw` untuk N4) perlu diputuskan pemilik.
-- Isi kota yang menyusul: 8 obrolan, 8 cerita, 8 surat Tegami, dan tiket masuk Osaka belum ada di PR pertama Osaka.
-  Kobe memasang obrolan dan cerita di unit kurikulum lama (`k4-u*`); Osaka belum punya unit lama, jadi pemilik perlu
-  memilih antara menambah unit Osaka untuk obrolan dan cerita, atau menautkannya langsung ke tahap Paw.

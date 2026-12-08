@@ -46,3 +46,42 @@ test('Osaka: papan kota tersembunyi dari pengguna biasa dan berlabel belum rilis
   await expect(page.getByRole('button', { name: /Papan stasiun Osaka/ })).toBeVisible()
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/osaka-kota.png`, fullPage: true })
 })
+
+test('Osaka: obrolan, cerita, surat, dan tiket yang tersambung ke tahap Paw terbuka untuk admin', async ({
+  page,
+}) => {
+  await kobeDone(page, true)
+  await page.goto('/ngobrol?unit=paw-87')
+  await expect(page.getByText('Kamu baru saja pindah minggu lalu.')).toBeVisible()
+  await page.goto('/cerita/paw-88')
+  await expect(page).toHaveURL(/\/cerita\/paw-88$/)
+  await expect(page.getByText(/Atum menjemputmu di Stasiun Umeda/)).toBeVisible()
+  await expectNoHorizontalScroll(page)
+  await page.goto('/surat/surat-o1')
+  await expect(page).toHaveURL(/\/surat\/surat-o1$/)
+  await page.goto('/tiket/osaka')
+  await expect(page.getByText('Tes tiket ke Osaka')).toBeVisible()
+  await expect(page.getByText('Konten pelajaran ini sedang disiapkan')).toHaveCount(0)
+})
+
+test('Osaka: kegiatan tetap tertutup untuk pengguna biasa', async ({ page }) => {
+  await kobeDone(page, false)
+  await page.goto('/cerita/paw-88')
+  await expect(page).toHaveURL(/\/belajar$/)
+  await page.goto('/tiket/osaka')
+  await expect(page.getByText('Tes tiket ke Osaka')).toHaveCount(0)
+})
+
+test('Osaka: cerita Paw terbuka begitu telapak Paw pemicunya lulus', async ({ page }) => {
+  await kobeDone(page, false)
+  await page.goto('/cerita/paw-88')
+  await expect(page).toHaveURL(/\/belajar$/)
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1')!)
+    state.progress.lessons['paw-88:palm'] = { ...state.progress.lessons['paw-84:palm'] }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.goto('/cerita/paw-88')
+  await expect(page).toHaveURL(/\/cerita\/paw-88$/)
+  await expect(page.getByText(/Atum menjemputmu di Stasiun Umeda/)).toBeVisible()
+})
