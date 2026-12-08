@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { Splash } from '@/components/app/Splash'
+import { FeedbackAsk } from '@/components/app/FeedbackAsk'
 import { FeedPrompt } from '@/components/app/FeedPrompt'
 import { useTheme } from '@/hooks/useTheme'
 import { isWideRoute } from './desktopLayout'
@@ -18,6 +19,7 @@ export function AppShell() {
       <Splash />
       <Outlet />
       <FeedPrompt />
+      <FeedbackAsk />
     </div>
   )
 }

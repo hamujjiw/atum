@@ -25,6 +25,7 @@ import type { BadgeId, ProgressDoc } from '@/domain/progressModel'
 import type { SrsItem } from '@/domain/srs'
 import type { ReportKind } from '@/domain/questionReport'
 import type { FeedPromptState } from '@/domain/feedAtum'
+import type { FeedbackAskState } from '@/domain/feedback'
 
 export type { ProgressDoc } from '@/domain/progressModel'
 export type { Reason } from '@/domain/focus'
@@ -45,6 +46,8 @@ export type VoiceSource = 'device' | 'recorded'
 export interface Settings {
   /** Jadwal ajakan Feed Atum, tersinkron bersama pengaturan. Bukan bukti pembayaran. */
   feedPrompt?: FeedPromptState
+  /** Hari-hari atum dibuka dan kapan ajakan saran ditampilkan (sekali). Tersinkron bersama pengaturan. */
+  feedbackAsk?: FeedbackAskState
   romaji?: LegacyAid
   /** Pemberitahuan bahwa romaji berhenti di kalimat (setelah kana tamat) sudah ditampilkan. */
   romajiNotice?: boolean

@@ -21,6 +21,14 @@ export const t: Strings = {
     later: 'Maybe later',
     soonInvite: 'Want this sooner? Help atum out.',
   },
+  feedbackAsk: {
+    title: 'Got feedback for atum?',
+    body: 'Anything confusing or missing? Tell us.',
+    later: 'Maybe later',
+    close: 'Close',
+    thanks: 'Thanks!',
+    thanksBody: 'Your note made it to us.',
+  },
   paw01: {
     wrongAttempts: (count: number) => `Wrong attempts: ${count}`,
     title: 'Introduce yourself',
@@ -2097,7 +2105,7 @@ export const t: Strings = {
       },
       {
         title: 'Where it’s stored',
-        body: 'Without an account, study progress stays in your browser and is not synced to a server. With an account, progress is also stored in Supabase’s Seoul region, South Korea. Access to study data is restricted to its owner’s account. Offline changes sync when you reconnect. Feedback sent from Settings is stored in Supabase with the app version and language, plus the account ID when the sender is signed in, and summarized once a day to atum’s inbox through Resend.',
+        body: 'Without an account, study progress stays in your browser and is not synced to a server. With an account, progress is also stored in Supabase’s Seoul region, South Korea. Access to study data is restricted to its owner’s account. Offline changes sync when you reconnect. Feedback sent from Settings or from the one-time invitation in the app is stored in Supabase with the app version and language, plus the account ID when the sender is signed in, and summarized once a day to atum’s inbox through Resend.',
       },
       {
         title: 'Device storage',
