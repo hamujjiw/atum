@@ -7,6 +7,7 @@ import { ListenButton } from '@/components/exercises/ListenButton'
 import { FeedbackPanel } from '@/components/player/FeedbackPanel'
 import { Button, Cat, ChoiceButton, Icon, IconButton, ProgressBar } from '@/components/ui'
 import { simulationReleased } from '@/domain/examMode'
+import { kanaPassed } from '@/domain/kanaGate'
 import { examChoiceSize, examTextSize, JP_TOKEN } from '@/domain/layoutScale'
 import {
   isLatsolType,
@@ -145,7 +146,7 @@ function LatsolPlayer({
           key={`${number}-${index}`}
           correct={right}
           title={right ? t.latsol.right : t.latsol.wrong}
-          detail={<Explain question={question} showAnswer={!right} />}
+          detail={<Explain question={question} showAnswer />}
           actionLabel={t.common.continue}
           onContinue={next}
         />
@@ -156,10 +157,11 @@ function LatsolPlayer({
 
 function Explain({ question, showAnswer }: { question: LatsolQuestion; showAnswer: boolean }) {
   const navigate = useNavigate()
-  const english = question.whyEn ?? question.why
-  const [main, other] =
-    localeService.locale === 'en' ? [english, question.why] : [question.why, english]
-  const paw = question.paws[0]
+  const admin = useAdmin()
+  const { progress } = useAppState()
+  const why = localeService.locale === 'en' ? (question.whyEn ?? question.why) : question.why
+  // Sebelum lulus huruf, Paw masih terkunci: tautannya hanya akan membuka layar huruf.
+  const paw = admin || kanaPassed(progress.kana) ? question.paws[0] : undefined
   return (
     <span className={styles.explain}>
       {showAnswer && (
@@ -168,12 +170,7 @@ function Explain({ question, showAnswer }: { question: LatsolQuestion; showAnswe
           <b lang={question.native ? undefined : 'ja'}>{question.choices[question.answer]}</b>
         </span>
       )}
-      <span>{main}</span>
-      {other !== main && (
-        <span className={styles.other} lang={localeService.locale === 'en' ? 'id' : 'en'}>
-          {other}
-        </span>
-      )}
+      <span>{why}</span>
       {paw !== undefined && (
         <button type="button" className={styles.paw} onClick={() => navigate(pawPath(paw))}>
           {t.latsol.learn(paw)}
@@ -193,7 +190,7 @@ function Listen({ text }: { text: string }) {
   )
 }
 
-function Prompt({ question }: { question: LatsolQuestion }) {
+function Prompt({ question, filled }: { question: LatsolQuestion; filled?: string }) {
   const { desktop } = useViewport()
   const size = examTextSize(question.text, desktop)
   if (question.kind === 'dengarArti') return <Listen text={spokenOf(question)} />
@@ -209,7 +206,12 @@ function Prompt({ question }: { question: LatsolQuestion }) {
     <p className={exam.sentence} lang="ja">
       {parts.map((part, index) => (
         <Fragment key={index}>
-          {index > 0 && <span className={styles.blank}>{BLANK}</span>}
+          {index > 0 &&
+            (filled ? (
+              <span className={styles.filled}>{filled}</span>
+            ) : (
+              <span className={styles.blank}>{BLANK}</span>
+            ))}
           {part && <HintText text={part} hints={false} size={size} balance reading={FURIGANA} />}
         </Fragment>
       ))}
@@ -253,7 +255,10 @@ function LatsolQuestionView({
         <h1 id="latsol-prompt" className={exam.prompt}>
           {t.exam.prompts[question.kind]}
         </h1>
-        <Prompt question={question} />
+        <Prompt
+          question={question}
+          filled={picked === null ? undefined : question.choices[question.answer]}
+        />
       </div>
       <div className={cx(exam.choices, short && exam.grid)}>
         {question.choices.map((choice, index) => (
