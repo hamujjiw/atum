@@ -216,7 +216,7 @@ export function BukuPawScreen() {
                               isBusy
                                 ? t.bukuPaw.downloading
                                 : isDone
-                                  ? t.bukuPaw.redownload
+                                  ? `${t.bukuPaw.download}, ${t.bukuPaw.redownload}`
                                   : t.bukuPaw.download
                             }
                             onClick={() => void handleDownload(paw.pawId)}
