@@ -1,0 +1,82 @@
+"""Tes tiket Kota 5 Osaka -> Kota 6 Kyoto (`tiket-kyoto`), bentuknya sama dengan n3/ticket_osaka.py.
+
+20 soal tanpa bantuan dari materi Osaka (Paw 85–108): 16 soal situasi `L04`, 2 isian `L09`, dan 2 ketik `L07`.
+Tema: hari terakhir di Osaka sebelum pindah ke Kyoto. Tag butirnya dihitung dari kalimat jawaban lewat kamus Paw, jadi
+hanya kata, pola, dan kanji yang sudah diajarkan sampai Paw 108 yang boleh muncul.
+"""
+from n4.common import text
+from n3.ticket_osaka import build_ticket
+
+TICKET_ID = 'tiket-kyoto'
+TICKET_PASS_SCORE = 0.85
+LIMIT = 108
+
+S1, S2, S3 = '1. Kantor & Pamitan', '2. Makan & Belanja', '3. Kebiasaan & Rumah'
+S4, S5, S6 = '4. Festival & Cuaca', '5. Rapat & Sekolah', '6. Kenangan Osaka'
+
+# (jenis, bagian, can-do, petunjuk, pilihan atau (sebelum, sesudah, pilihan), jawaban, pola)
+SPEC = [
+    ('L04', S1, ['K1'], 'Kamu baru saja tiba di kantor pagi ini. Beri tahu seniormu:',
+     ['会社に着いたばかりです。', '会社に着くつもりでした。', '会社に着くはずがありません。'],
+     '会社に着いたばかりです。', ['ta-bakari']),
+    ('L04', S1, ['K1'], 'Di kantormu, karyawan wajib pakai seragam. Jelaskan ke pegawai baru:',
+     ['社員はせいふくを着ることになっています。', '社員はせいふくを着てばかりいます。', '社員はせいふくを着るわけがありません。'],
+     '社員はせいふくを着ることになっています。', ['koto-ni-natteiru']),
+    ('L04', S1, ['K1'], 'Kamu bekerja di Osaka sebagai penerjemah. Perkenalkan dirimu:',
+     ['つうやくとして働いています。', 'つうやくにくらべて働いています。', 'つうやくのくせに働いています。'],
+     'つうやくとして働いています。', ['toshite']),
+    ('L04', S2, ['K2'], 'Temanmu tanya soal takoyaki. Bilang makin dimakan makin enak:',
+     ['たこやきは食べれば食べるほどおいしいです。', 'たこやきは食べたばかりです。', 'たこやきは食べずに来ました。'],
+     'たこやきは食べれば食べるほどおいしいです。', ['ba-hodo']),
+    ('L04', S2, ['K2'], 'Hari ini ada potongan harga, jadi barangnya murah. Jelaskan ke temanmu:',
+     ['今日はねびきだから、安いわけです。', '今日はねびきだから、安いわけがありません。', '今日はねびきなのに、高いです。'],
+     '今日はねびきだから、安いわけです。', ['wake-da']),
+    ('L04', S2, ['K2'], 'Ada jam bermerek yang murah sekali. Bilang jam itu tidak mungkin asli:',
+     ['この時計が本物のわけがありません。', 'この時計は本物になりがちです。', 'この時計は本物のふりをしました。'],
+     'この時計が本物のわけがありません。', ['wake-ganai']),
+    ('L04', S2, ['K2'], 'Kamu bingung mau beli oleh-oleh apa. Usulkan kue manis:',
+     ['おみやげにおかしなんかどうですか。', 'おみやげにおかしを食べずに来ました。', 'おみやげはおかしだらけです。'],
+     'おみやげにおかしなんかどうですか。', ['nanka']),
+    ('L04', S3, ['K3'], 'Temanmu tanya akhir pekanmu. Bilang kamu tidur melulu:',
+     ['休みは寝てばかりいます。', '休みは寝たばかりです。', '休みは寝るわけにはいきません。'],
+     '休みは寝てばかりいます。', ['te-bakari']),
+    ('L04', S3, ['K3'], 'Kamu lupa mematikan lampu kamar. Akui ke teman serumah:',
+     ['電気がつけっぱなしでした。', '電気がつけたばかりでした。', '電気をつけるべきでした。'],
+     '電気がつけっぱなしでした。', ['ppanashi']),
+    ('L04', S3, ['K3'], 'Setiap kali datang ke Osaka, kamu makan takoyaki. Ceritakan:',
+     ['おおさかに来るたびにたこやきを食べます。', 'おおさかに来たとたんにたこやきを食べます。', 'おおさかに来るくせにたこやきを食べます。'],
+     'おおさかに来るたびにたこやきを食べます。', ['tabini']),
+    ('L04', S4, ['K2'], 'Kembang api festival indah sekali, sampai kamu mau nangis. Ceritakan:',
+     ['花火はなきたいくらいきれいでした。', '花火はなきたいわけではありません。', '花火はなくことはありません。'],
+     '花火はなきたいくらいきれいでした。', ['kurai']),
+    ('L04', S4, ['K2'], 'Begitu kamu keluar rumah, hujan turun. Ceritakan:',
+     ['外に出たとたん、雨がふりだしました。', '外に出るたびに、雨がふりだしました。', '外に出ないで、雨がふりだしました。'],
+     '外に出たとたん、雨がふりだしました。', ['totan']),
+    ('L04', S5, ['K1'], 'Temanmu cemas soal presentasi. Bilang tidak perlu khawatir:',
+     ['心配することはありません。', '心配するわけです。', '心配してばかりいます。'],
+     '心配することはありません。', ['koto-wa-nai']),
+    ('L04', S5, ['K1'], 'Besok ujian. Jelaskan kenapa kamu tidak bisa bolos:',
+     ['明日は試験だから、休むわけにはいきません。', '明日は試験だから、休んでもかまいません。', '明日は試験だから、休むことはありません。'],
+     '明日は試験だから、休むわけにはいきません。', ['wake-ni-wa-ikanai']),
+    ('L04', S6, ['K3'], 'Dibanding Tokyo, sewa di Osaka murah. Jelaskan ke teman dari Kyoto:',
+     ['とうきょうにくらべて、おおさかはやちんが安いです。', 'とうきょうのわりに、おおさかはやちんが高いです。',
+      'とうきょうにして、おおさかはやちんが安いです。'],
+     'とうきょうにくらべて、おおさかはやちんが安いです。', ['nikurabete']),
+    ('L04', S6, ['K3'], 'Sekalipun meninggalkan Osaka, kamu tidak akan lupa. Pamit ke temanmu:',
+     ['たとえおおさかをはなれても、忘れません。', 'おおさかをはなれたばかりで、忘れません。', 'おおさかをはなれるわけで、忘れません。'],
+     'たとえおおさかをはなれても、忘れません。', ['tatoe-temo']),
+    ('L09', S3, ['K3'], 'Lengkapi: kamu mencatat supaya tidak lupa.',
+     ('忘れない', 'メモをします。', ['ように', 'ために', 'ことに']), 'ように', ['youni-mokuteki']),
+    ('L09', S5, ['K1'], 'Lengkapi: telat lima menit juga tidak apa-apa.',
+     ('5分遅れても', 'です。', ['かまいません', 'いけません', 'なりません']), 'かまいません', ['temo-kamawanai']),
+    ('L07', S1, ['K1'], 'Tulis: Bagi saya, Osaka adalah kota yang istimewa.',
+     ['わたしにとっておおさかはとくべつなまちです', 'わたしにとって、おおさかはとくべつなまちです'], None, ['nitotte']),
+    ('L07', S6, ['K3'], 'Tulis: Karena sudah datang ke Osaka, saya mau makan takoyaki.',
+     ['おおさかにきたからには、たこやきをたべたいです', 'おおさかにきたからにはたこやきをたべたいです'], None, ['karaniwa']),
+]
+
+
+def build_ticket_kyoto(kamus):
+    return build_ticket(kamus, SPEC, LIMIT, 'tq', TICKET_ID, 'osaka', 'kyoto', TICKET_PASS_SCORE,
+                        text('Tes Tiket Osaka → Kyoto', 'Osaka → Kyoto Ticket Test'),
+                        text('Hari Terakhir di Osaka sebelum Pindah ke Kyoto', 'Last Day in Osaka before Moving to Kyoto'))

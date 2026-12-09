@@ -105,9 +105,33 @@ import paw105 from '../../content/paw-105.json' with { type: 'json' }
 import paw106 from '../../content/paw-106.json' with { type: 'json' }
 import paw107 from '../../content/paw-107.json' with { type: 'json' }
 import paw108 from '../../content/paw-108.json' with { type: 'json' }
+import paw109 from '../../content/paw-109.json' with { type: 'json' }
+import paw110 from '../../content/paw-110.json' with { type: 'json' }
+import paw111 from '../../content/paw-111.json' with { type: 'json' }
+import paw112 from '../../content/paw-112.json' with { type: 'json' }
+import paw113 from '../../content/paw-113.json' with { type: 'json' }
+import paw114 from '../../content/paw-114.json' with { type: 'json' }
+import paw115 from '../../content/paw-115.json' with { type: 'json' }
+import paw116 from '../../content/paw-116.json' with { type: 'json' }
+import paw117 from '../../content/paw-117.json' with { type: 'json' }
+import paw118 from '../../content/paw-118.json' with { type: 'json' }
+import paw119 from '../../content/paw-119.json' with { type: 'json' }
+import paw120 from '../../content/paw-120.json' with { type: 'json' }
+import paw121 from '../../content/paw-121.json' with { type: 'json' }
+import paw122 from '../../content/paw-122.json' with { type: 'json' }
+import paw123 from '../../content/paw-123.json' with { type: 'json' }
+import paw124 from '../../content/paw-124.json' with { type: 'json' }
+import paw125 from '../../content/paw-125.json' with { type: 'json' }
+import paw126 from '../../content/paw-126.json' with { type: 'json' }
+import paw127 from '../../content/paw-127.json' with { type: 'json' }
+import paw128 from '../../content/paw-128.json' with { type: 'json' }
+import paw129 from '../../content/paw-129.json' with { type: 'json' }
+import paw130 from '../../content/paw-130.json' with { type: 'json' }
+import paw131 from '../../content/paw-131.json' with { type: 'json' }
+import paw132 from '../../content/paw-132.json' with { type: 'json' }
 
 /**
- * Isi lengkap semua Paw 03–108 (soal, contoh, sesi). Hanya untuk ujian dan tes penempatan (rute yang dimuat
+ * Isi lengkap semua Paw 03–132 (soal, contoh, sesi). Hanya untuk ujian dan tes penempatan (rute yang dimuat
  * terpisah) serta tes otomatis; layar lain memakai ringkasan di pawCourse.ts atau `loadCoursePaw`.
  */
 export const pawCourseFull = [
@@ -217,6 +241,30 @@ export const pawCourseFull = [
   paw106,
   paw107,
   paw108,
+  paw109,
+  paw110,
+  paw111,
+  paw112,
+  paw113,
+  paw114,
+  paw115,
+  paw116,
+  paw117,
+  paw118,
+  paw119,
+  paw120,
+  paw121,
+  paw122,
+  paw123,
+  paw124,
+  paw125,
+  paw126,
+  paw127,
+  paw128,
+  paw129,
+  paw130,
+  paw131,
+  paw132,
 ] as CoursePaw[]
 
 export const coursePawFull = (id: string) => pawCourseFull.find((paw) => paw.id === id)

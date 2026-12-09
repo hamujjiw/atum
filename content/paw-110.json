@@ -1,0 +1,3224 @@
+{
+  "id": "paw-110",
+  "prev": "paw-109",
+  "title": {
+    "id": "Rumah kayu",
+    "en": "The wooden house"
+  },
+  "words": [
+    {
+      "key": "nai-v",
+      "jp": "ない",
+      "meaning": {
+        "id": "tidak ada",
+        "en": "there is not"
+      },
+      "form": true
+    },
+    {
+      "key": "shuuden",
+      "jp": "しゅうでん",
+      "meaning": {
+        "id": "kereta terakhir",
+        "en": "last train"
+      },
+      "spellings": ["終電"]
+    },
+    {
+      "key": "itta",
+      "jp": "いった",
+      "meaning": {
+        "id": "bilang (lampau)",
+        "en": "said"
+      },
+      "spellings": ["言った"],
+      "form": true,
+      "newSense": true
+    },
+    {
+      "key": "kaite-aru",
+      "jp": "かいてある",
+      "meaning": {
+        "id": "tertulis",
+        "en": "is written"
+      },
+      "spellings": ["書いてある"],
+      "form": true
+    },
+    {
+      "key": "setsumeisho",
+      "jp": "せつめいしょ",
+      "meaning": {
+        "id": "buku petunjuk",
+        "en": "instruction manual"
+      },
+      "spellings": ["説明書"]
+    }
+  ],
+  "carriers": [
+    {
+      "char": "表",
+      "word": "happyou",
+      "jp": "発表",
+      "reading": "ぴょう"
+    },
+    {
+      "char": "約",
+      "word": "promise-n",
+      "jp": "約束",
+      "reading": "やく"
+    },
+    {
+      "char": "性",
+      "word": "seikaku",
+      "jp": "性格",
+      "reading": "せい"
+    },
+    {
+      "char": "制",
+      "word": "seifuku",
+      "jp": "制服",
+      "reading": "せい"
+    },
+    {
+      "char": "活",
+      "word": "shinseikatsu",
+      "jp": "新生活",
+      "reading": "かつ"
+    }
+  ],
+  "patterns": {
+    "v-shika-nai": {
+      "title": "V(kamus)しかない",
+      "reason": {
+        "id": "Pakai V(kamus)しかない kalau tidak ada pilihan lain selain V.",
+        "en": "Use V(dictionary)しかない when there is no choice but V."
+      }
+    },
+    "toori": {
+      "title": "V(た)／Nのとおりに",
+      "reason": {
+        "id": "Pakai とおりに untuk melakukan sesuatu persis seperti yang dikatakan atau ditulis.",
+        "en": "Use とおりに to do something exactly as said or written."
+      }
+    }
+  },
+  "steps": [
+    {
+      "key": "one",
+      "title": {
+        "id": "Tidak ada pilihan lain",
+        "en": "No other choice"
+      },
+      "cards": [
+        {
+          "words": ["nai-v", "shuuden"]
+        },
+        {
+          "pattern": "v-shika-nai",
+          "title": "V(kamus)しかない",
+          "body": {
+            "id": "Menunggu: 待つ[しかない]\nJalan kaki: 歩く[しかない]",
+            "en": "Wait: 待つ[しかない]\nWalk: 歩く[しかない]"
+          },
+          "examples": [
+            {
+              "pattern": "v-shika-nai",
+              "words": ["bus", "come-nai", "walk-v"],
+              "jp": "バスが来ないから歩くしかありません",
+              "meaning": {
+                "id": "Busnya tidak datang, jadi terpaksa jalan kaki.",
+                "en": "The bus isn't coming, so I have no choice but to walk."
+              }
+            },
+            {
+              "pattern": "v-shika-nai",
+              "words": ["map", "nai-v", "person", "listen-v"],
+              "jp": "地図がないから人に聞くしかありません",
+              "meaning": {
+                "id": "Tidak ada peta, jadi terpaksa bertanya ke orang.",
+                "en": "There's no map, so I have no choice but to ask someone."
+              }
+            }
+          ],
+          "use": {
+            "id": "Buat bilang \"tidak ada pilihan selain …\"",
+            "en": "To say \"no choice but to …\""
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "key": "s3-write-1",
+          "kind": "write",
+          "target": "v-shika-nai",
+          "prompt": {
+            "id": "Katakan: busnya tidak datang, jadi terpaksa jalan kaki.",
+            "en": "Say: the bus isn't coming, so I have no choice but to walk."
+          },
+          "accept": ["^(?:ばす)が(?:こない|来ない)から(?:あるく|歩く)しかありません$"],
+          "example": "バスが来ないから歩くしかありません",
+          "words": ["bus", "come-nai", "walk-v"]
+        },
+        {
+          "key": "s3-write-2",
+          "kind": "write",
+          "target": "v-shika-nai",
+          "prompt": {
+            "id": "Katakan: tidak ada peta, jadi terpaksa bertanya ke orang.",
+            "en": "Say: there's no map, so I have no choice but to ask someone."
+          },
+          "accept": ["^(?:ちず|地図)が(?:ない)から(?:ひと|人)に(?:きく|聞く)しかありません$"],
+          "example": "地図がないから人に聞くしかありません",
+          "words": ["map", "nai-v", "person", "listen-v"]
+        },
+        {
+          "key": "s3-write-3",
+          "kind": "write",
+          "target": "v-shika-nai",
+          "prompt": {
+            "id": "Katakan: kereta terakhir sudah tidak ada, jadi terpaksa naik taksi.",
+            "en": "Say: there's no last train, so I have no choice but to take a taxi."
+          },
+          "accept": [
+            "^(?:しゅうでん|終電)が(?:ない)から(?:たくしー)に(?:のる|乗る)しかありません$"
+          ],
+          "example": "終電がないからタクシーに乗るしかありません",
+          "words": ["shuuden", "nai-v", "taxi", "ride-v"]
+        },
+        {
+          "key": "one-01-l05",
+          "kind": "match",
+          "words": ["kimeta", "saigo", "yaru-v", "maiko"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shuuden"],
+          "jp": "終電",
+          "choices": [
+            {
+              "id": "kereta terakhir",
+              "en": "last train"
+            },
+            {
+              "id": "jago, keahlian",
+              "en": "good at"
+            },
+            {
+              "id": "jumlah",
+              "en": "number, count"
+            }
+          ],
+          "answer": 0,
+          "key": "one-04-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kyoto", "come-te", "maiko", "mimashita"],
+          "trains": "te-hajimete",
+          "meaning": {
+            "id": "Baru setelah datang ke Kyoto, saya melihat maiko.",
+            "en": "Only after coming to Kyoto did I see a maiko."
+          },
+          "tokens": ["京都", "に", "来て", "はじめて", "まいこ", "を", "見ました"],
+          "distractors": ["終電"],
+          "alternatives": [["来て", "はじめて", "まいこ", "を", "京都", "に", "見ました"]],
+          "key": "one-12-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["map", "nai-v", "person", "listen-v"],
+          "trains": "v-shika-nai",
+          "meaning": {
+            "id": "Tidak ada peta, jadi terpaksa bertanya ke orang.",
+            "en": "There's no map, so I have no choice but to ask someone."
+          },
+          "before": "地図",
+          "after": "ないから人に聞くしかありません",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "one-08-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shuuden"],
+          "jp": "終電",
+          "choices": [
+            {
+              "id": "kereta terakhir",
+              "en": "last train"
+            },
+            {
+              "id": "jago, keahlian",
+              "en": "good at"
+            },
+            {
+              "id": "jumlah",
+              "en": "number, count"
+            }
+          ],
+          "answer": 0,
+          "key": "one-05-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["maiko"],
+          "jp": "まいこ",
+          "choices": [
+            {
+              "id": "penari muda Kyoto",
+              "en": "maiko (apprentice geiko)"
+            },
+            {
+              "id": "kereta terakhir",
+              "en": "last train"
+            },
+            {
+              "id": "jumlah",
+              "en": "number, count"
+            }
+          ],
+          "answer": 0,
+          "key": "one-09-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["machiya", "sunde", "neighborhood", "person", "often", "speak-masu"],
+          "trains": "te-irai",
+          "meaning": {
+            "id": "Sejak tinggal di rumah kayu, saya sering bicara dengan tetangga.",
+            "en": "Ever since living in a townhouse, I often talk with the neighbors."
+          },
+          "before": "町家",
+          "after": "住んでいらい近所の人とよく話します",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "one-13-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kyoto", "hikkoshite", "every-day", "tea", "drink-te-imasu"],
+          "trains": "te-irai",
+          "meaning": {
+            "id": "Sejak pindah ke Kyoto, saya minum teh setiap hari.",
+            "en": "Ever since moving to Kyoto, I drink tea every day."
+          },
+          "tokens": ["京都", "に", "引っ越して", "いらい", "毎日", "お茶", "を", "飲んでいます"],
+          "distractors": ["飲み会"],
+          "alternatives": [
+            ["引っ越して", "いらい", "毎日", "お茶", "を", "京都", "に", "飲んでいます"]
+          ],
+          "key": "one-17-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["machiya"],
+          "jp": "町家",
+          "choices": [
+            {
+              "id": "rumah kayu tradisional",
+              "en": "traditional townhouse"
+            },
+            {
+              "id": "kereta terakhir",
+              "en": "last train"
+            },
+            {
+              "id": "akhir",
+              "en": "the end"
+            }
+          ],
+          "answer": 0,
+          "key": "one-14-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bus", "come-nai", "walk-v"],
+          "trains": "v-shika-nai",
+          "meaning": {
+            "id": "Busnya tidak datang, jadi terpaksa jalan kaki.",
+            "en": "The bus isn't coming, so I have no choice but to walk."
+          },
+          "tokens": ["バス", "が", "来ない", "から", "歩く", "しかありません"],
+          "distractors": ["こどものころ"],
+          "alternatives": [["来ない", "から", "バス", "が", "歩く", "しかありません"]],
+          "key": "one-36-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["osakajin", "bright-a", "koseiteki"],
+          "trains": "ueni",
+          "meaning": {
+            "id": "Orang Osaka ceria, ditambah lagi unik.",
+            "en": "Osaka locals are cheerful, and unique on top of that."
+          },
+          "before": "おおさかじん",
+          "after": "明るいうえに、こせいてきです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-45-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["map", "nai-v", "person", "listen-v"],
+          "trains": "v-shika-nai",
+          "meaning": {
+            "id": "Tidak ada peta, jadi terpaksa bertanya ke orang.",
+            "en": "There's no map, so I have no choice but to ask someone."
+          },
+          "tokens": ["地図", "が", "ない", "から", "人", "に", "聞く", "しかありません"],
+          "distractors": ["飲み会"],
+          "key": "one-38-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shuuden"],
+          "meaning": {
+            "id": "kereta terakhir",
+            "en": "last train"
+          },
+          "choices": ["終電", "得意", "数"],
+          "answer": 0,
+          "key": "one-46-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bus", "come-nai", "walk-v"],
+          "trains": "v-shika-nai",
+          "jp": "バスが来ないから歩くしかありません",
+          "meaning": {
+            "id": "Busnya tidak datang, jadi terpaksa jalan kaki.",
+            "en": "The bus isn't coming, so I have no choice but to walk."
+          },
+          "decoys": [
+            {
+              "id": "acara minum-minum",
+              "en": "drinking party"
+            }
+          ],
+          "key": "one-37-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["foreigner", "japanese-lang", "skilled"],
+          "trains": "nishitewa",
+          "meaning": {
+            "id": "Untuk ukuran orang asing, bahasa Jepangnya jago.",
+            "en": "For a foreigner, their Japanese is good."
+          },
+          "before": "外国人にしては、日本語",
+          "after": "上手です",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "one-48-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["maiko"],
+          "meaning": {
+            "id": "penari muda Kyoto",
+            "en": "maiko (apprentice geiko)"
+          },
+          "choices": ["まいこ", "終電", "数"],
+          "answer": 0,
+          "key": "one-49-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["map", "nai-v", "person", "listen-v"],
+          "trains": "v-shika-nai",
+          "jp": "地図がないから人に聞くしかありません",
+          "meaning": {
+            "id": "Tidak ada peta, jadi terpaksa bertanya ke orang.",
+            "en": "There's no map, so I have no choice but to ask someone."
+          },
+          "decoys": [
+            {
+              "id": "acara minum-minum",
+              "en": "drinking party"
+            }
+          ],
+          "key": "one-39-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["tatoe", "osaka", "hanaretemo", "wasuremasen"],
+          "trains": "tatoe-temo",
+          "meaning": {
+            "id": "Sekalipun meninggalkan Osaka, saya tidak akan lupa.",
+            "en": "Even if I leave Osaka, I will not forget it."
+          },
+          "before": "たとえおおさか",
+          "after": "はなれても、忘れません",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "one-51-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["machiya"],
+          "meaning": {
+            "id": "rumah kayu tradisional",
+            "en": "traditional townhouse"
+          },
+          "choices": ["町家", "終電", "最後"],
+          "answer": 0,
+          "key": "one-52-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["machiya", "sunde", "neighborhood", "person", "often", "speak-masu"],
+          "trains": "te-irai",
+          "meaning": {
+            "id": "Sejak tinggal di rumah kayu, saya sering bicara dengan tetangga.",
+            "en": "Ever since living in a townhouse, I often talk with the neighbors."
+          },
+          "tokens": [
+            "町家",
+            "に",
+            "住んで",
+            "いらい",
+            "近所",
+            "の",
+            "人",
+            "と",
+            "よく",
+            "話します"
+          ],
+          "distractors": ["断る"],
+          "alternatives": [
+            ["住んで", "いらい", "近所", "の", "人", "と", "町家", "に", "よく", "話します"]
+          ],
+          "key": "one-40-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kinkakuji", "watch-te", "kyoto", "like-na"],
+          "trains": "te-hajimete",
+          "meaning": {
+            "id": "Baru setelah melihat Kinkakuji, saya jadi suka Kyoto.",
+            "en": "Only after seeing Kinkakuji did I come to love Kyoto."
+          },
+          "tokens": ["きんかくじ", "を", "見て", "はじめて", "京都", "が", "好き", "になりました"],
+          "distractors": ["頼み"],
+          "alternatives": [
+            ["見て", "はじめて", "京都", "が", "きんかくじ", "を", "好き", "になりました"]
+          ],
+          "key": "one-77-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kinkakuji"],
+          "meaning": {
+            "id": "Kinkakuji",
+            "en": "Kinkakuji"
+          },
+          "choices": ["きんかくじ", "終電", "数"],
+          "answer": 0,
+          "key": "one-87-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kyoto", "come-te", "temple", "kazu", "odoroite"],
+          "trains": "te-irai",
+          "meaning": {
+            "id": "Sejak datang ke Kyoto, saya terus kagum dengan jumlah kuilnya.",
+            "en": "Ever since coming to Kyoto, I keep being amazed by the number of temples."
+          },
+          "tokens": [
+            "京都",
+            "に",
+            "来て",
+            "いらい",
+            "お寺",
+            "の",
+            "数",
+            "に",
+            "おどろいて",
+            "います"
+          ],
+          "distractors": ["断る"],
+          "alternatives": [
+            ["来て", "いらい", "お寺", "の", "数", "に", "京都", "に", "おどろいて", "います"]
+          ],
+          "key": "one-79-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["maiko"],
+          "jp": "まいこ",
+          "choices": [
+            {
+              "id": "penari muda Kyoto",
+              "en": "maiko (apprentice geiko)"
+            },
+            {
+              "id": "kereta terakhir",
+              "en": "last train"
+            },
+            {
+              "id": "jumlah",
+              "en": "number, count"
+            }
+          ],
+          "answer": 0,
+          "key": "one-88-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kinkakuji", "watch-te", "kyoto", "like-na"],
+          "trains": "te-hajimete",
+          "jp": "きんかくじを見てはじめて京都が好きになりました",
+          "meaning": {
+            "id": "Baru setelah melihat Kinkakuji, saya jadi suka Kyoto.",
+            "en": "Only after seeing Kinkakuji did I come to love Kyoto."
+          },
+          "decoys": [
+            {
+              "id": "permintaan",
+              "en": "request"
+            }
+          ],
+          "key": "one-78-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kinkakuji"],
+          "jp": "きんかくじ",
+          "choices": [
+            {
+              "id": "Kinkakuji",
+              "en": "Kinkakuji"
+            },
+            {
+              "id": "kereta terakhir",
+              "en": "last train"
+            },
+            {
+              "id": "jumlah",
+              "en": "number, count"
+            }
+          ],
+          "answer": 0,
+          "key": "one-86-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hikkoshite"],
+          "meaning": {
+            "id": "pindah rumah (bentuk て)",
+            "en": "moving (te form)"
+          },
+          "choices": ["引っ越して", "くりかえして", "くらべて"],
+          "answer": 0,
+          "key": "one-91-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kyoto", "come-te", "temple", "kazu", "odoroite"],
+          "trains": "te-irai",
+          "jp": "京都に来ていらいお寺の数におどろいています",
+          "meaning": {
+            "id": "Sejak datang ke Kyoto, saya terus kagum dengan jumlah kuilnya.",
+            "en": "Ever since coming to Kyoto, I keep being amazed by the number of temples."
+          },
+          "decoys": [
+            {
+              "id": "menolak",
+              "en": "to turn down"
+            }
+          ],
+          "key": "one-80-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["machiya"],
+          "jp": "町家",
+          "choices": [
+            {
+              "id": "rumah kayu tradisional",
+              "en": "traditional townhouse"
+            },
+            {
+              "id": "kereta terakhir",
+              "en": "last train"
+            },
+            {
+              "id": "akhir",
+              "en": "the end"
+            }
+          ],
+          "answer": 0,
+          "key": "one-92-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kazu"],
+          "jp": "数",
+          "choices": [
+            {
+              "id": "jumlah",
+              "en": "number, count"
+            },
+            {
+              "id": "kereta terakhir",
+              "en": "last train"
+            },
+            {
+              "id": "Kinkakuji",
+              "en": "Kinkakuji"
+            }
+          ],
+          "answer": 0,
+          "key": "one-94-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["odoroite"],
+          "meaning": {
+            "id": "kaget, kagum (bentuk て)",
+            "en": "surprised (te form)"
+          },
+          "choices": ["おどろいて", "くらべて", "くりかえして"],
+          "answer": 0,
+          "key": "one-99-l04"
+        }
+      ],
+      "sessions": [
+        {
+          "cards": [
+            {
+              "words": ["nai-v", "shuuden"]
+            },
+            {
+              "pattern": "v-shika-nai",
+              "title": "V(kamus)しかない",
+              "body": {
+                "id": "Menunggu: 待つ[しかない]\nJalan kaki: 歩く[しかない]",
+                "en": "Wait: 待つ[しかない]\nWalk: 歩く[しかない]"
+              },
+              "examples": [
+                {
+                  "pattern": "v-shika-nai",
+                  "words": ["bus", "come-nai", "walk-v"],
+                  "jp": "バスが来ないから歩くしかありません",
+                  "meaning": {
+                    "id": "Busnya tidak datang, jadi terpaksa jalan kaki.",
+                    "en": "The bus isn't coming, so I have no choice but to walk."
+                  }
+                },
+                {
+                  "pattern": "v-shika-nai",
+                  "words": ["map", "nai-v", "person", "listen-v"],
+                  "jp": "地図がないから人に聞くしかありません",
+                  "meaning": {
+                    "id": "Tidak ada peta, jadi terpaksa bertanya ke orang.",
+                    "en": "There's no map, so I have no choice but to ask someone."
+                  }
+                }
+              ],
+              "use": {
+                "id": "Buat bilang \"tidak ada pilihan selain …\"",
+                "en": "To say \"no choice but to …\""
+              }
+            }
+          ],
+          "exercises": [
+            "s3-write-2",
+            "one-01-l05",
+            "one-04-l03",
+            "one-12-l06",
+            "one-08-l09",
+            "s3-write-1",
+            "one-05-l02",
+            "one-09-l03",
+            "one-13-l09",
+            "one-17-l06",
+            "one-14-l03"
+          ]
+        },
+        {
+          "cards": [],
+          "exercises": [
+            "s3-write-3",
+            "one-36-l06",
+            "one-45-l09",
+            "one-38-l06",
+            "one-46-l04",
+            "one-37-l06j",
+            "one-48-l09",
+            "one-49-l04",
+            "one-39-l06j",
+            "one-51-l09",
+            "one-52-l04",
+            "one-40-l06"
+          ]
+        },
+        {
+          "cards": [],
+          "exercises": [
+            "one-77-l06",
+            "one-87-l04",
+            "one-79-l06",
+            "one-88-l02",
+            "one-78-l06j",
+            "one-86-l03",
+            "one-91-l04",
+            "one-80-l06j",
+            "one-92-l02",
+            "one-94-l03",
+            "one-99-l04"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "two",
+      "title": {
+        "id": "Sesuai petunjuk",
+        "en": "Just as told"
+      },
+      "cards": [
+        {
+          "words": ["itta", "setsumeisho"]
+        },
+        {
+          "words": ["kaite-aru"]
+        },
+        {
+          "pattern": "toori",
+          "title": "V(た)／Nのとおりに",
+          "body": {
+            "id": "Sesuai kata guru: 先生が言った[とおりに]\nSesuai rencana: よてい[どおりに]",
+            "en": "As the teacher said: 先生が言った[とおりに]\nAs planned: よてい[どおりに]"
+          },
+          "examples": [
+            {
+              "pattern": "toori",
+              "words": ["ooya", "itta", "gomi", "dashimashita"],
+              "jp": "大家さんが言ったとおりにごみを出しました",
+              "meaning": {
+                "id": "Saya membuang sampah sesuai yang dikatakan pemilik rumah.",
+                "en": "I put out the trash just as the landlord said."
+              }
+            },
+            {
+              "pattern": "toori",
+              "words": ["setsumeisho", "make-mashita"],
+              "jp": "説明書のとおりに作りました",
+              "meaning": {
+                "id": "Saya membuatnya sesuai buku petunjuk.",
+                "en": "I made it according to the manual."
+              }
+            }
+          ],
+          "use": {
+            "id": "Buat \"sesuai dengan …\"",
+            "en": "For \"just as …\""
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "key": "s1-write-1",
+          "kind": "write",
+          "target": "toori",
+          "prompt": {
+            "id": "Katakan: saya membuang sampah sesuai yang dikatakan pemilik rumah.",
+            "en": "Say: I put out the trash just as the landlord said."
+          },
+          "accept": [
+            "^(?:おおやさん|大家さん)が(?:いった|言った)とおりに(?:ごみ)を(?:だしました|出しました)$"
+          ],
+          "example": "大家さんが言ったとおりにごみを出しました",
+          "words": ["ooya", "itta", "gomi", "dashimashita"]
+        },
+        {
+          "key": "s1-write-2",
+          "kind": "write",
+          "target": "toori",
+          "prompt": {
+            "id": "Katakan: saya membuatnya sesuai buku petunjuk.",
+            "en": "Say: I made it according to the manual."
+          },
+          "accept": ["^(?:せつめいしょ|説明書)のとおりに(?:つくりました|作りました)$"],
+          "example": "説明書のとおりに作りました",
+          "words": ["setsumeisho", "make-mashita"]
+        },
+        {
+          "key": "s1-write-3",
+          "kind": "write",
+          "target": "toori",
+          "prompt": {
+            "id": "Katakan: saya berjalan sesuai yang tertulis di peta.",
+            "en": "Say: I walked just as the map showed."
+          },
+          "accept": ["^(?:ちず|地図)に(?:かいてある|書いてある)とおりに(?:あるきます|歩きます)$"],
+          "example": "地図に書いてあるとおりに歩きます",
+          "words": ["map", "kaite-aru", "walk-masu"]
+        },
+        {
+          "key": "s1-match-1",
+          "kind": "match",
+          "words": ["itta", "kaite-aru", "setsumeisho"]
+        },
+        {
+          "key": "two-126-l05",
+          "kind": "match",
+          "words": ["nai-v", "shuuden", "itta", "setsumeisho"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["itta"],
+          "jp": "言った",
+          "choices": [
+            {
+              "id": "bilang (lampau)",
+              "en": "said"
+            },
+            {
+              "id": "memutuskan (lampau)",
+              "en": "decided"
+            },
+            {
+              "id": "bertengkar (lampau)",
+              "en": "quarreled"
+            }
+          ],
+          "answer": 0,
+          "key": "two-128-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["japan", "come-te", "snow", "mimashita"],
+          "trains": "te-hajimete",
+          "meaning": {
+            "id": "Baru setelah datang ke Jepang, saya melihat salju.",
+            "en": "Only after coming to Japan did I see snow."
+          },
+          "tokens": ["にほん", "に", "来て", "はじめて", "雪", "を", "見ました"],
+          "distractors": ["言った"],
+          "alternatives": [["来て", "はじめて", "雪", "を", "にほん", "に", "見ました"]],
+          "key": "two-131-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["setsumeisho"],
+          "jp": "説明書",
+          "choices": [
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "kereta terakhir",
+              "en": "last train"
+            },
+            {
+              "id": "rumah kayu tradisional",
+              "en": "traditional townhouse"
+            }
+          ],
+          "answer": 0,
+          "key": "two-133-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hikkoshite"],
+          "jp": "引っ越して",
+          "choices": [
+            {
+              "id": "pindah rumah (bentuk て)",
+              "en": "moving (te form)"
+            },
+            {
+              "id": "kaget, kagum (bentuk て)",
+              "en": "surprised (te form)"
+            },
+            {
+              "id": "berulang-ulang",
+              "en": "over and over"
+            }
+          ],
+          "answer": 0,
+          "key": "two-136-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["itta"],
+          "meaning": {
+            "id": "bilang (lampau)",
+            "en": "said"
+          },
+          "choices": ["言った", "決めた", "けんかした"],
+          "answer": 0,
+          "key": "two-165-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["setsumeisho", "make-mashita"],
+          "trains": "toori",
+          "meaning": {
+            "id": "Saya membuatnya sesuai buku petunjuk.",
+            "en": "I made it according to the manual."
+          },
+          "tokens": ["説明書", "のとおりに", "作りました"],
+          "distractors": ["断る"],
+          "key": "two-127-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kinkakuji"],
+          "jp": "きんかくじ",
+          "choices": [
+            {
+              "id": "Kinkakuji",
+              "en": "Kinkakuji"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "jago, keahlian",
+              "en": "good at"
+            }
+          ],
+          "answer": 0,
+          "key": "two-137-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["odoroite"],
+          "jp": "おどろいて",
+          "choices": [
+            {
+              "id": "kaget, kagum (bentuk て)",
+              "en": "surprised (te form)"
+            },
+            {
+              "id": "dibandingkan",
+              "en": "compared"
+            },
+            {
+              "id": "berulang-ulang",
+              "en": "over and over"
+            }
+          ],
+          "answer": 0,
+          "key": "two-140-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["osaka", "koutsuu", "convenient", "food", "cheap"],
+          "trains": "ueni",
+          "meaning": {
+            "id": "Transportasi Osaka praktis, ditambah lagi makanannya murah.",
+            "en": "Osaka has convenient transport, and on top of that, cheap food."
+          },
+          "tokens": [
+            "おおさか",
+            "は",
+            "こうつう",
+            "が",
+            "便利",
+            "なうえに、",
+            "食べ物",
+            "が",
+            "安い",
+            "です"
+          ],
+          "distractors": ["ない"],
+          "key": "two-135-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hikkoshite"],
+          "jp": "引っ越して",
+          "choices": [
+            {
+              "id": "pindah rumah (bentuk て)",
+              "en": "moving (te form)"
+            },
+            {
+              "id": "kaget, kagum (bentuk て)",
+              "en": "surprised (te form)"
+            },
+            {
+              "id": "berulang-ulang",
+              "en": "over and over"
+            }
+          ],
+          "answer": 0,
+          "key": "two-141-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "town", "person", "kind-na", "interesting"],
+          "trains": "ueni",
+          "meaning": {
+            "id": "Orang di kota ini baik hati, ditambah lagi lucu.",
+            "en": "People in this town are kind, and funny on top of that."
+          },
+          "tokens": ["この", "町", "の", "人", "は", "親切", "なうえに、", "面白い", "です"],
+          "distractors": ["書いてある"],
+          "key": "two-167-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["setsumeisho"],
+          "meaning": {
+            "id": "buku petunjuk",
+            "en": "instruction manual"
+          },
+          "choices": ["説明書", "終電", "町家"],
+          "answer": 0,
+          "key": "two-176-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["osakajin", "bright-a", "koseiteki"],
+          "trains": "ueni",
+          "meaning": {
+            "id": "Orang Osaka ceria, ditambah lagi unik.",
+            "en": "Osaka locals are cheerful, and unique on top of that."
+          },
+          "tokens": ["おおさかじん", "は", "明るい", "うえに、", "こせいてき", "です"],
+          "distractors": ["終電"],
+          "key": "two-169-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["itta"],
+          "jp": "言った",
+          "choices": [
+            {
+              "id": "bilang (lampau)",
+              "en": "said"
+            },
+            {
+              "id": "memutuskan (lampau)",
+              "en": "decided"
+            },
+            {
+              "id": "bertengkar (lampau)",
+              "en": "quarreled"
+            }
+          ],
+          "answer": 0,
+          "key": "two-197-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["japan", "come-te", "snow", "mimashita"],
+          "trains": "te-hajimete",
+          "jp": "にほんに来てはじめて雪を見ました",
+          "meaning": {
+            "id": "Baru setelah datang ke Jepang, saya melihat salju.",
+            "en": "Only after coming to Japan did I see snow."
+          },
+          "decoys": [
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            }
+          ],
+          "key": "two-170-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tokui"],
+          "jp": "得意",
+          "choices": [
+            {
+              "id": "jago, keahlian",
+              "en": "good at"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "kereta terakhir",
+              "en": "last train"
+            }
+          ],
+          "answer": 0,
+          "key": "two-201-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kazu"],
+          "meaning": {
+            "id": "jumlah",
+            "en": "number, count"
+          },
+          "choices": ["数", "説明書", "得意"],
+          "answer": 0,
+          "key": "two-178-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["setsumeisho", "make-mashita"],
+          "trains": "toori",
+          "jp": "説明書のとおりに作りました",
+          "meaning": {
+            "id": "Saya membuatnya sesuai buku petunjuk.",
+            "en": "I made it according to the manual."
+          },
+          "decoys": [
+            {
+              "id": "menolak",
+              "en": "to turn down"
+            }
+          ],
+          "key": "two-168-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["itta"],
+          "jp": "言った",
+          "choices": ["言った", "決めた", "けんかした"],
+          "answer": 0,
+          "key": "two-198-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["foreigner", "japanese-lang", "skilled"],
+          "trains": "nishitewa",
+          "meaning": {
+            "id": "Untuk ukuran orang asing, bahasa Jepangnya jago.",
+            "en": "For a foreigner, their Japanese is good."
+          },
+          "tokens": ["外国人", "にしては、", "日本語", "が", "上手", "です"],
+          "distractors": ["ない"],
+          "key": "two-202-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["koutsuu"],
+          "jp": "交通",
+          "choices": [
+            {
+              "id": "transportasi",
+              "en": "transportation"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "kereta terakhir",
+              "en": "last train"
+            }
+          ],
+          "answer": 0,
+          "key": "two-212-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tatoe", "rain", "rain-temo", "festival", "go-masu"],
+          "trains": "tatoe-temo",
+          "jp": "たとえ雨が降っても、お祭りに行きます",
+          "meaning": {
+            "id": "Sekalipun hujan, saya pergi ke festival.",
+            "en": "Even if it rains, I will go to the festival."
+          },
+          "decoys": [
+            {
+              "id": "menolak",
+              "en": "to turn down"
+            }
+          ],
+          "key": "two-203-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tokui"],
+          "meaning": {
+            "id": "jago, keahlian",
+            "en": "good at"
+          },
+          "choices": ["得意", "説明書", "終電"],
+          "answer": 0,
+          "key": "two-213-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["odoroite"],
+          "jp": "おどろいて",
+          "choices": [
+            {
+              "id": "kaget, kagum (bentuk て)",
+              "en": "surprised (te form)"
+            },
+            {
+              "id": "dibandingkan",
+              "en": "compared"
+            },
+            {
+              "id": "berulang-ulang",
+              "en": "over and over"
+            }
+          ],
+          "answer": 0,
+          "key": "two-214-l02"
+        },
+        {
+          "key": "two-210-l05",
+          "kind": "match",
+          "words": ["setsumeisho", "kaite-aru", "maiko", "machiya"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shoshinsha", "umai"],
+          "trains": "nishitewa",
+          "meaning": {
+            "id": "Untuk ukuran pemula, dia jago.",
+            "en": "For a beginner, they are good."
+          },
+          "tokens": ["初心者", "にしては、", "うまい", "です"],
+          "distractors": ["ない"],
+          "key": "two-204-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["setsumeisho"],
+          "jp": "説明書",
+          "choices": [
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "kereta terakhir",
+              "en": "last train"
+            },
+            {
+              "id": "rumah kayu tradisional",
+              "en": "traditional townhouse"
+            }
+          ],
+          "answer": 0,
+          "key": "two-217-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["koutsuu"],
+          "meaning": {
+            "id": "transportasi",
+            "en": "transportation"
+          },
+          "choices": ["交通", "説明書", "終電"],
+          "answer": 0,
+          "key": "two-218-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tokui"],
+          "jp": "得意",
+          "choices": [
+            {
+              "id": "jago, keahlian",
+              "en": "good at"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "kereta terakhir",
+              "en": "last train"
+            }
+          ],
+          "answer": 0,
+          "key": "two-219-l02"
+        }
+      ],
+      "sessions": [
+        {
+          "cards": [
+            {
+              "words": ["itta", "setsumeisho"]
+            },
+            {
+              "pattern": "toori",
+              "title": "V(た)／Nのとおりに",
+              "body": {
+                "id": "Sesuai kata guru: 先生が言った[とおりに]\nSesuai rencana: よてい[どおりに]",
+                "en": "As the teacher said: 先生が言った[とおりに]\nAs planned: よてい[どおりに]"
+              },
+              "examples": [
+                {
+                  "pattern": "toori",
+                  "words": ["ooya", "itta", "gomi", "dashimashita"],
+                  "jp": "大家さんが言ったとおりにごみを出しました",
+                  "meaning": {
+                    "id": "Saya membuang sampah sesuai yang dikatakan pemilik rumah.",
+                    "en": "I put out the trash just as the landlord said."
+                  }
+                },
+                {
+                  "pattern": "toori",
+                  "words": ["setsumeisho", "make-mashita"],
+                  "jp": "説明書のとおりに作りました",
+                  "meaning": {
+                    "id": "Saya membuatnya sesuai buku petunjuk.",
+                    "en": "I made it according to the manual."
+                  }
+                }
+              ],
+              "use": {
+                "id": "Buat \"sesuai dengan …\"",
+                "en": "For \"just as …\""
+              }
+            }
+          ],
+          "exercises": [
+            "s1-write-2",
+            "two-126-l05",
+            "two-128-l03",
+            "two-131-l06",
+            "two-133-l02",
+            "two-136-l03",
+            "two-165-l04",
+            "two-127-l06",
+            "two-137-l02",
+            "two-140-l03",
+            "two-135-l06",
+            "two-141-l02"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["kaite-aru"]
+            }
+          ],
+          "exercises": [
+            "two-167-l06",
+            "two-176-l04",
+            "two-169-l06",
+            "two-197-l02",
+            "two-170-l06j",
+            "s1-write-3",
+            "s1-match-1",
+            "two-201-l03",
+            "two-178-l04",
+            "two-168-l06j",
+            "two-198-l02j"
+          ]
+        },
+        {
+          "cards": [],
+          "exercises": [
+            "two-202-l06",
+            "two-212-l03",
+            "two-203-l06j",
+            "two-213-l04",
+            "two-214-l02",
+            "s1-write-1",
+            "two-210-l05",
+            "two-204-l06",
+            "two-217-l03",
+            "two-218-l04",
+            "two-219-l02"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "three",
+      "title": {
+        "id": "Ulang dan kanji",
+        "en": "Review and kanji"
+      },
+      "cards": [
+        {
+          "carrier": "表"
+        },
+        {
+          "carrier": "約"
+        },
+        {
+          "carrier": "性"
+        },
+        {
+          "carrier": "制"
+        },
+        {
+          "carrier": "活"
+        }
+      ],
+      "exercises": [
+        {
+          "key": "s3-carrier-表",
+          "kind": "carrier",
+          "target": "happyou",
+          "chars": ["表"],
+          "choices": ["happyou", "tokyo", "kyoto"]
+        },
+        {
+          "key": "s3-carrier-約",
+          "kind": "carrier",
+          "target": "promise-n",
+          "chars": ["約"],
+          "choices": ["promise-n", "tokyo", "kyoto"]
+        },
+        {
+          "key": "s3-carrier-性",
+          "kind": "carrier",
+          "target": "seikaku",
+          "chars": ["性"],
+          "choices": ["seikaku", "tokyo", "kyoto"]
+        },
+        {
+          "key": "s3-carrier-制",
+          "kind": "carrier",
+          "target": "seifuku",
+          "chars": ["制"],
+          "choices": ["seifuku", "tokyo", "kyoto"]
+        },
+        {
+          "key": "s3-carrier-活",
+          "kind": "carrier",
+          "target": "shinseikatsu",
+          "chars": ["活"],
+          "choices": ["shinseikatsu", "tokyo", "kyoto"]
+        },
+        {
+          "key": "s3-write-a",
+          "kind": "write",
+          "target": "v-shika-nai",
+          "prompt": {
+            "id": "Katakan: kereta terakhir sudah tidak ada, jadi terpaksa naik taksi.",
+            "en": "Say: there's no last train, so I have no choice but to take a taxi."
+          },
+          "accept": [
+            "^(?:しゅうでん|終電)が(?:ない)から(?:たくしー)に(?:のる|乗る)しかありません$"
+          ],
+          "example": "終電がないからタクシーに乗るしかありません",
+          "words": ["shuuden", "nai-v", "taxi", "ride-v"]
+        },
+        {
+          "key": "s3-write-b",
+          "kind": "write",
+          "target": "toori",
+          "prompt": {
+            "id": "Katakan: saya berjalan sesuai yang tertulis di peta.",
+            "en": "Say: I walked just as the map showed."
+          },
+          "accept": ["^(?:ちず|地図)に(?:かいてある|書いてある)とおりに(?:あるきます|歩きます)$"],
+          "example": "地図に書いてあるとおりに歩きます",
+          "words": ["map", "kaite-aru", "walk-masu"]
+        },
+        {
+          "key": "s3-write-a2",
+          "kind": "write",
+          "target": "v-shika-nai",
+          "prompt": {
+            "id": "Katakan: tidak ada peta, jadi terpaksa bertanya ke orang.",
+            "en": "Say: there's no map, so I have no choice but to ask someone."
+          },
+          "accept": ["^(?:ちず|地図)が(?:ない)から(?:ひと|人)に(?:きく|聞く)しかありません$"],
+          "example": "地図がないから人に聞くしかありません",
+          "words": ["map", "nai-v", "person", "listen-v"]
+        },
+        {
+          "key": "s3-match-1",
+          "kind": "match",
+          "words": ["nai-v", "shuuden", "itta", "kaite-aru", "setsumeisho"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tatoe", "osaka", "hanaretemo", "wasuremasen"],
+          "trains": "tatoe-temo",
+          "meaning": {
+            "id": "Sekalipun meninggalkan Osaka, saya tidak akan lupa.",
+            "en": "Even if I leave Osaka, I will not forget it."
+          },
+          "tokens": ["たとえ", "おおさか", "を", "はなれても、", "忘れません"],
+          "distractors": ["説明書"],
+          "key": "three-248-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["koutsuu"],
+          "jp": "交通",
+          "choices": [
+            {
+              "id": "transportasi",
+              "en": "transportation"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "kereta terakhir",
+              "en": "last train"
+            }
+          ],
+          "answer": 0,
+          "key": "three-250-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ninjou"],
+          "meaning": {
+            "id": "kehangatan hati",
+            "en": "human warmth"
+          },
+          "choices": ["人情", "説明書", "数"],
+          "answer": 0,
+          "key": "three-265-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tatoe", "rain", "rain-temo", "festival", "go-masu"],
+          "trains": "tatoe-temo",
+          "meaning": {
+            "id": "Sekalipun hujan, saya pergi ke festival.",
+            "en": "Even if it rains, I will go to the festival."
+          },
+          "tokens": ["たとえ", "雨", "が", "降っても、", "お祭り", "に", "行きます"],
+          "distractors": ["書いてある"],
+          "key": "three-251-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["osakajin", "quiet", "person"],
+          "trains": "nishitewa",
+          "meaning": {
+            "id": "Untuk ukuran orang Osaka, dia pendiam.",
+            "en": "For an Osaka local, they are quiet."
+          },
+          "tokens": ["おおさかじん", "にしては、", "静か", "な", "人", "です"],
+          "distractors": ["終電"],
+          "key": "three-268-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["koseiteki"],
+          "meaning": {
+            "id": "unik, khas",
+            "en": "unique"
+          },
+          "choices": ["こせいてき", "説明書", "得意"],
+          "answer": 0,
+          "key": "three-277-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["last-year", "kurabete", "kankoukyaku", "fuemashita"],
+          "trains": "nikurabete",
+          "meaning": {
+            "id": "Dibanding tahun lalu, turisnya bertambah.",
+            "en": "Compared to last year, there are more tourists."
+          },
+          "tokens": ["去年", "に", "くらべて、", "かんこうきゃく", "が", "増えました"],
+          "distractors": ["断る"],
+          "key": "three-270-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ninjou"],
+          "jp": "人情",
+          "choices": [
+            {
+              "id": "kehangatan hati",
+              "en": "human warmth"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "jumlah",
+              "en": "number, count"
+            }
+          ],
+          "answer": 0,
+          "key": "three-294-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["osakajin", "quiet", "person"],
+          "trains": "nishitewa",
+          "jp": "おおさかじんにしては、静かな人です",
+          "meaning": {
+            "id": "Untuk ukuran orang Osaka, dia pendiam.",
+            "en": "For an Osaka local, they are quiet."
+          },
+          "decoys": [
+            {
+              "id": "kereta terakhir",
+              "en": "last train"
+            }
+          ],
+          "key": "three-269-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shuuden"],
+          "jp": "終電",
+          "choices": ["終電", "説明書", "得意"],
+          "answer": 0,
+          "key": "three-297-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kimeta"],
+          "meaning": {
+            "id": "memutuskan (lampau)",
+            "en": "decided"
+          },
+          "choices": ["決めた", "言った", "けんかした"],
+          "answer": 0,
+          "key": "three-279-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["koseiteki"],
+          "jp": "こせいてき",
+          "choices": [
+            {
+              "id": "unik, khas",
+              "en": "unique"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "jago, keahlian",
+              "en": "good at"
+            }
+          ],
+          "answer": 0,
+          "key": "three-298-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ninjou"],
+          "jp": "人情",
+          "choices": [
+            {
+              "id": "kehangatan hati",
+              "en": "human warmth"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "jumlah",
+              "en": "number, count"
+            }
+          ],
+          "answer": 0,
+          "key": "three-296-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["saigo"],
+          "meaning": {
+            "id": "akhir",
+            "en": "the end"
+          },
+          "choices": ["最後", "説明書", "得意"],
+          "answer": 0,
+          "key": "three-281-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kimeta"],
+          "jp": "決めた",
+          "choices": [
+            {
+              "id": "memutuskan (lampau)",
+              "en": "decided"
+            },
+            {
+              "id": "bilang (lampau)",
+              "en": "said"
+            },
+            {
+              "id": "bertengkar (lampau)",
+              "en": "quarreled"
+            }
+          ],
+          "answer": 0,
+          "key": "three-302-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "shop", "price-n", "ryou", "many-a"],
+          "trains": "wari-ni",
+          "meaning": {
+            "id": "Toko ini porsinya banyak untuk ukuran harganya.",
+            "en": "This shop gives big portions for the price."
+          },
+          "tokens": ["この", "店", "は", "ねだん", "のわりに", "りょう", "が", "多い", "です"],
+          "distractors": ["ない"],
+          "key": "three-309-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["saigo"],
+          "jp": "最後",
+          "choices": [
+            {
+              "id": "akhir",
+              "en": "the end"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "jago, keahlian",
+              "en": "good at"
+            }
+          ],
+          "answer": 0,
+          "key": "three-318-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["last-year", "kurabete", "kankoukyaku", "fuemashita"],
+          "trains": "nikurabete",
+          "jp": "去年にくらべて、かんこうきゃくが増えました",
+          "meaning": {
+            "id": "Dibanding tahun lalu, turisnya bertambah.",
+            "en": "Compared to last year, there are more tourists."
+          },
+          "decoys": [
+            {
+              "id": "permintaan",
+              "en": "request"
+            }
+          ],
+          "key": "three-310-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shoshinsha"],
+          "meaning": {
+            "id": "pemula",
+            "en": "beginner"
+          },
+          "choices": ["初心者", "説明書", "数"],
+          "answer": 0,
+          "key": "three-319-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nenrei", "wakai"],
+          "trains": "wari-ni",
+          "meaning": {
+            "id": "Dia kelihatan muda untuk ukuran usianya.",
+            "en": "They look young for their age."
+          },
+          "tokens": ["ねんれい", "のわりに", "わかい", "です"],
+          "distractors": ["ない"],
+          "key": "three-311-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["koseiteki"],
+          "jp": "こせいてき",
+          "choices": [
+            {
+              "id": "unik, khas",
+              "en": "unique"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "jago, keahlian",
+              "en": "good at"
+            }
+          ],
+          "answer": 0,
+          "key": "three-320-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "shop", "price-n", "ryou", "many-a"],
+          "trains": "wari-ni",
+          "jp": "この店はねだんのわりにりょうが多いです",
+          "meaning": {
+            "id": "Toko ini porsinya banyak untuk ukuran harganya.",
+            "en": "This shop gives big portions for the price."
+          },
+          "decoys": [
+            {
+              "id": "tidak ada",
+              "en": "there is not"
+            }
+          ],
+          "key": "three-312-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shoshinsha"],
+          "jp": "初心者",
+          "choices": [
+            {
+              "id": "pemula",
+              "en": "beginner"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "jumlah",
+              "en": "number, count"
+            }
+          ],
+          "answer": 0,
+          "key": "three-322-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["umai"],
+          "meaning": {
+            "id": "jago",
+            "en": "good at"
+          },
+          "choices": ["うまい", "説明書", "町家"],
+          "answer": 0,
+          "key": "three-323-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kimeta"],
+          "jp": "決めた",
+          "choices": [
+            {
+              "id": "memutuskan (lampau)",
+              "en": "decided"
+            },
+            {
+              "id": "bilang (lampau)",
+              "en": "said"
+            },
+            {
+              "id": "bertengkar (lampau)",
+              "en": "quarreled"
+            }
+          ],
+          "answer": 0,
+          "key": "three-324-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ryuuchou"],
+          "jp": "りゅうちょう",
+          "choices": [
+            {
+              "id": "lancar (bicara)",
+              "en": "fluent"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "jago, keahlian",
+              "en": "good at"
+            }
+          ],
+          "answer": 0,
+          "key": "three-330-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tatoe"],
+          "meaning": {
+            "id": "sekalipun",
+            "en": "even if"
+          },
+          "choices": ["たとえ", "説明書", "終電"],
+          "answer": 0,
+          "key": "three-331-l04"
+        }
+      ],
+      "sessions": [
+        {
+          "cards": [
+            {
+              "carrier": "表"
+            },
+            {
+              "carrier": "約"
+            },
+            {
+              "carrier": "性"
+            },
+            {
+              "carrier": "制"
+            },
+            {
+              "carrier": "活"
+            }
+          ],
+          "exercises": [
+            "s3-carrier-表",
+            "s3-write-a",
+            "s3-match-1",
+            "s3-carrier-約",
+            "three-248-l06",
+            "s3-carrier-性",
+            "three-250-l02",
+            "s3-carrier-制",
+            "three-265-l04",
+            "s3-write-b",
+            "s3-carrier-活",
+            "three-251-l06"
+          ]
+        },
+        {
+          "cards": [],
+          "exercises": [
+            "s3-write-a2",
+            "three-268-l06",
+            "three-277-l04",
+            "three-270-l06",
+            "three-294-l03",
+            "three-269-l06j",
+            "three-297-l02j",
+            "three-279-l04",
+            "three-298-l03",
+            "three-296-l02",
+            "three-281-l04",
+            "three-302-l03"
+          ]
+        },
+        {
+          "cards": [],
+          "exercises": [
+            "three-309-l06",
+            "three-318-l03",
+            "three-310-l06j",
+            "three-319-l04",
+            "three-311-l06",
+            "three-320-l02",
+            "three-312-l06j",
+            "three-322-l03",
+            "three-323-l04",
+            "three-324-l02",
+            "three-330-l03",
+            "three-331-l04"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "four",
+      "title": {
+        "id": "Latihan gabungan",
+        "en": "Mixed practice"
+      },
+      "cards": [],
+      "exercises": [
+        {
+          "key": "s4-listen-mix",
+          "kind": "listen",
+          "lines": [
+            {
+              "pattern": "v-shika-nai",
+              "words": ["bus", "come-nai", "walk-v"],
+              "jp": "バスが来ないから歩くしかありません",
+              "meaning": {
+                "id": "Busnya tidak datang, jadi terpaksa jalan kaki.",
+                "en": "The bus isn't coming, so I have no choice but to walk."
+              }
+            },
+            {
+              "pattern": "toori",
+              "words": ["ooya", "itta", "gomi", "dashimashita"],
+              "jp": "大家さんが言ったとおりにごみを出しました",
+              "meaning": {
+                "id": "Saya membuang sampah sesuai yang dikatakan pemilik rumah.",
+                "en": "I put out the trash just as the landlord said."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "v-shika-nai",
+                "words": ["bus", "come-nai", "walk-v"],
+                "jp": "バスが来ないから歩くしかありません",
+                "meaning": {
+                  "id": "Busnya tidak datang, jadi terpaksa jalan kaki.",
+                  "en": "The bus isn't coming, so I have no choice but to walk."
+                }
+              },
+              {
+                "pattern": "toori",
+                "words": ["ooya", "itta", "gomi", "dashimashita"],
+                "jp": "大家さんが言ったとおりにごみを出しました",
+                "meaning": {
+                  "id": "Saya membuang sampah sesuai yang dikatakan pemilik rumah.",
+                  "en": "I put out the trash just as the landlord said."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "v-shika-nai",
+                "words": ["map", "nai-v", "person", "listen-v"],
+                "jp": "地図がないから人に聞くしかありません",
+                "meaning": {
+                  "id": "Tidak ada peta, jadi terpaksa bertanya ke orang.",
+                  "en": "There's no map, so I have no choice but to ask someone."
+                }
+              },
+              {
+                "pattern": "toori",
+                "words": ["ooya", "itta", "gomi", "dashimashita"],
+                "jp": "大家さんが言ったとおりにごみを出しました",
+                "meaning": {
+                  "id": "Saya membuang sampah sesuai yang dikatakan pemilik rumah.",
+                  "en": "I put out the trash just as the landlord said."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "v-shika-nai",
+                "words": ["bus", "come-nai", "walk-v"],
+                "jp": "バスが来ないから歩くしかありません",
+                "meaning": {
+                  "id": "Busnya tidak datang, jadi terpaksa jalan kaki.",
+                  "en": "The bus isn't coming, so I have no choice but to walk."
+                }
+              },
+              {
+                "pattern": "toori",
+                "words": ["setsumeisho", "make-mashita"],
+                "jp": "説明書のとおりに作りました",
+                "meaning": {
+                  "id": "Saya membuatnya sesuai buku petunjuk.",
+                  "en": "I made it according to the manual."
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "key": "s4-write-a",
+          "kind": "write",
+          "target": "v-shika-nai",
+          "prompt": {
+            "id": "Katakan: busnya tidak datang, jadi terpaksa jalan kaki.",
+            "en": "Say: the bus isn't coming, so I have no choice but to walk."
+          },
+          "accept": ["^(?:ばす)が(?:こない|来ない)から(?:あるく|歩く)しかありません$"],
+          "example": "バスが来ないから歩くしかありません",
+          "words": ["bus", "come-nai", "walk-v"]
+        },
+        {
+          "key": "s4-write-b",
+          "kind": "write",
+          "target": "toori",
+          "prompt": {
+            "id": "Katakan: saya membuang sampah sesuai yang dikatakan pemilik rumah.",
+            "en": "Say: I put out the trash just as the landlord said."
+          },
+          "accept": [
+            "^(?:おおやさん|大家さん)が(?:いった|言った)とおりに(?:ごみ)を(?:だしました|出しました)$"
+          ],
+          "example": "大家さんが言ったとおりにごみを出しました",
+          "words": ["ooya", "itta", "gomi", "dashimashita"]
+        },
+        {
+          "key": "s4-read-mix",
+          "kind": "read",
+          "lines": [
+            {
+              "pattern": "toori",
+              "words": ["setsumeisho", "make-mashita"],
+              "jp": "説明書のとおりに作りました",
+              "meaning": {
+                "id": "Saya membuatnya sesuai buku petunjuk.",
+                "en": "I made it according to the manual."
+              }
+            },
+            {
+              "pattern": "v-shika-nai",
+              "words": ["map", "nai-v", "person", "listen-v"],
+              "jp": "地図がないから人に聞くしかありません",
+              "meaning": {
+                "id": "Tidak ada peta, jadi terpaksa bertanya ke orang.",
+                "en": "There's no map, so I have no choice but to ask someone."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "toori",
+                "words": ["setsumeisho", "make-mashita"],
+                "jp": "説明書のとおりに作りました",
+                "meaning": {
+                  "id": "Saya membuatnya sesuai buku petunjuk.",
+                  "en": "I made it according to the manual."
+                }
+              },
+              {
+                "pattern": "v-shika-nai",
+                "words": ["map", "nai-v", "person", "listen-v"],
+                "jp": "地図がないから人に聞くしかありません",
+                "meaning": {
+                  "id": "Tidak ada peta, jadi terpaksa bertanya ke orang.",
+                  "en": "There's no map, so I have no choice but to ask someone."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "toori",
+                "words": ["ooya", "itta", "gomi", "dashimashita"],
+                "jp": "大家さんが言ったとおりにごみを出しました",
+                "meaning": {
+                  "id": "Saya membuang sampah sesuai yang dikatakan pemilik rumah.",
+                  "en": "I put out the trash just as the landlord said."
+                }
+              },
+              {
+                "pattern": "v-shika-nai",
+                "words": ["map", "nai-v", "person", "listen-v"],
+                "jp": "地図がないから人に聞くしかありません",
+                "meaning": {
+                  "id": "Tidak ada peta, jadi terpaksa bertanya ke orang.",
+                  "en": "There's no map, so I have no choice but to ask someone."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "toori",
+                "words": ["map", "kaite-aru", "walk-masu"],
+                "jp": "地図に書いてあるとおりに歩きます",
+                "meaning": {
+                  "id": "Saya berjalan sesuai yang tertulis di peta.",
+                  "en": "I walked just as the map showed."
+                }
+              },
+              {
+                "pattern": "toori",
+                "words": ["setsumeisho", "make-mashita"],
+                "jp": "説明書のとおりに作りました",
+                "meaning": {
+                  "id": "Saya membuatnya sesuai buku petunjuk.",
+                  "en": "I made it according to the manual."
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "key": "s4-write-a2",
+          "kind": "write",
+          "target": "v-shika-nai",
+          "prompt": {
+            "id": "Katakan: tidak ada peta, jadi terpaksa bertanya ke orang.",
+            "en": "Say: there's no map, so I have no choice but to ask someone."
+          },
+          "accept": ["^(?:ちず|地図)が(?:ない)から(?:ひと|人)に(?:きく|聞く)しかありません$"],
+          "example": "地図がないから人に聞くしかありません",
+          "words": ["map", "nai-v", "person", "listen-v"]
+        },
+        {
+          "key": "s4-write-b2",
+          "kind": "write",
+          "target": "toori",
+          "prompt": {
+            "id": "Katakan: saya membuatnya sesuai buku petunjuk.",
+            "en": "Say: I made it according to the manual."
+          },
+          "accept": ["^(?:せつめいしょ|説明書)のとおりに(?:つくりました|作りました)$"],
+          "example": "説明書のとおりに作りました",
+          "words": ["setsumeisho", "make-mashita"]
+        },
+        {
+          "key": "s4-match-1",
+          "kind": "match",
+          "words": ["nai-v", "shuuden", "itta"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-year", "last-year", "kurabete", "kousuiryou", "few-a"],
+          "trains": "nikurabete",
+          "meaning": {
+            "id": "Tahun ini curah hujannya sedikit dibanding tahun lalu.",
+            "en": "This year there is less rainfall than last year."
+          },
+          "tokens": [
+            "今年",
+            "は",
+            "去年",
+            "に",
+            "くらべて",
+            "こうすいりょう",
+            "が",
+            "少ない",
+            "です"
+          ],
+          "distractors": ["説明書"],
+          "key": "four-355-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["umai"],
+          "jp": "うまい",
+          "choices": [
+            {
+              "id": "jago",
+              "en": "good at"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "rumah kayu tradisional",
+              "en": "traditional townhouse"
+            }
+          ],
+          "answer": 0,
+          "key": "four-356-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["saigo"],
+          "jp": "最後",
+          "choices": [
+            {
+              "id": "akhir",
+              "en": "the end"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "jago, keahlian",
+              "en": "good at"
+            }
+          ],
+          "answer": 0,
+          "key": "four-357-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ryuuchou"],
+          "meaning": {
+            "id": "lancar (bicara)",
+            "en": "fluent"
+          },
+          "choices": ["りゅうちょう", "説明書", "得意"],
+          "answer": 0,
+          "key": "four-379-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["japanese-lang", "skilled", "every-day", "tsuzukeru-v"],
+          "trains": "koto-da",
+          "meaning": {
+            "id": "Kalau mau jago bahasa Jepang, kuncinya terus belajar tiap hari.",
+            "en": "If you want to get good at Japanese, the key is to keep at it every day."
+          },
+          "tokens": ["日本語", "が", "上手", "になりたいなら、", "毎日", "続ける", "ことです"],
+          "distractors": ["言った"],
+          "key": "four-358-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tatoe"],
+          "jp": "たとえ",
+          "choices": [
+            {
+              "id": "sekalipun",
+              "en": "even if"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "kereta terakhir",
+              "en": "last train"
+            }
+          ],
+          "answer": 0,
+          "key": "four-359-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shoshinsha"],
+          "jp": "初心者",
+          "choices": [
+            {
+              "id": "pemula",
+              "en": "beginner"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "jumlah",
+              "en": "number, count"
+            }
+          ],
+          "answer": 0,
+          "key": "four-360-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kurabete"],
+          "meaning": {
+            "id": "dibandingkan",
+            "en": "compared"
+          },
+          "choices": ["くらべて", "くりかえして", "引っ越して"],
+          "answer": 0,
+          "key": "four-383-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shippai", "do-ta", "seikou", "dekimashita"],
+          "trains": "karakoso",
+          "meaning": {
+            "id": "Justru karena pernah gagal, saya bisa berhasil.",
+            "en": "It is precisely because I failed that I could succeed."
+          },
+          "tokens": ["しっぱい", "した", "からこそ、", "せいこう", "出来ました"],
+          "distractors": ["断る"],
+          "key": "four-387-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kousuiryou"],
+          "meaning": {
+            "id": "curah hujan",
+            "en": "rainfall"
+          },
+          "choices": ["こうすいりょう", "説明書", "町家"],
+          "answer": 0,
+          "key": "four-388-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["boss", "tanomi", "kotowaru-v"],
+          "trains": "wake-ni-wa-ikanai",
+          "meaning": {
+            "id": "Saya tidak bisa menolak permintaan direktur.",
+            "en": "I cannot turn down the president's request."
+          },
+          "tokens": ["社長", "の", "頼み", "を", "ことわる", "わけにはいきません"],
+          "distractors": ["ない"],
+          "key": "four-389-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["jinkou"],
+          "meaning": {
+            "id": "jumlah penduduk",
+            "en": "population"
+          },
+          "choices": ["人口", "説明書", "終電"],
+          "answer": 0,
+          "key": "four-390-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["umai"],
+          "jp": "うまい",
+          "choices": [
+            {
+              "id": "jago",
+              "en": "good at"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "rumah kayu tradisional",
+              "en": "traditional townhouse"
+            }
+          ],
+          "answer": 0,
+          "key": "four-402-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tomorrow", "exam-n", "rest-v"],
+          "trains": "wake-ni-wa-ikanai",
+          "meaning": {
+            "id": "Besok ujian, jadi saya tidak bisa bolos.",
+            "en": "There is an exam tomorrow, so I cannot take the day off."
+          },
+          "tokens": ["明日", "は", "試験", "だから、", "休む", "わけにはいきません"],
+          "distractors": ["ない"],
+          "key": "four-391-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nenrei"],
+          "meaning": {
+            "id": "usia",
+            "en": "age"
+          },
+          "choices": ["ねんれい", "説明書", "得意"],
+          "answer": 0,
+          "key": "four-392-l04"
+        }
+      ],
+      "sessions": [
+        {
+          "cards": [],
+          "exercises": [
+            "s4-write-a",
+            "s4-match-1",
+            "four-355-l06",
+            "four-356-l03",
+            "four-357-l02",
+            "four-379-l04",
+            "s4-write-a2",
+            "four-358-l06",
+            "four-359-l03",
+            "s4-write-b2",
+            "four-360-l02",
+            "four-383-l04"
+          ]
+        },
+        {
+          "cards": [],
+          "exercises": [
+            "s4-listen-mix",
+            "s4-write-b",
+            "four-387-l06",
+            "four-388-l04",
+            "four-389-l06",
+            "four-390-l04",
+            "four-402-l02",
+            "s4-read-mix",
+            "four-391-l06",
+            "four-392-l04"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "palm",
+      "title": {
+        "id": "Tantangan",
+        "en": "Challenge"
+      },
+      "cards": [],
+      "exercises": [
+        {
+          "key": "palm-write-a",
+          "kind": "write",
+          "target": "v-shika-nai",
+          "prompt": {
+            "id": "Katakan: tidak ada peta, jadi terpaksa bertanya ke orang.",
+            "en": "Say: there's no map, so I have no choice but to ask someone."
+          },
+          "accept": ["^(?:ちず|地図)が(?:ない)から(?:ひと|人)に(?:きく|聞く)しかありません$"],
+          "example": "地図がないから人に聞くしかありません",
+          "words": ["map", "nai-v", "person", "listen-v"]
+        },
+        {
+          "key": "palm-write-b",
+          "kind": "write",
+          "target": "toori",
+          "prompt": {
+            "id": "Katakan: saya membuatnya sesuai buku petunjuk.",
+            "en": "Say: I made it according to the manual."
+          },
+          "accept": ["^(?:せつめいしょ|説明書)のとおりに(?:つくりました|作りました)$"],
+          "example": "説明書のとおりに作りました",
+          "words": ["setsumeisho", "make-mashita"]
+        },
+        {
+          "key": "palm-write-a2",
+          "kind": "write",
+          "target": "v-shika-nai",
+          "prompt": {
+            "id": "Katakan: kereta terakhir sudah tidak ada, jadi terpaksa naik taksi.",
+            "en": "Say: there's no last train, so I have no choice but to take a taxi."
+          },
+          "accept": [
+            "^(?:しゅうでん|終電)が(?:ない)から(?:たくしー)に(?:のる|乗る)しかありません$"
+          ],
+          "example": "終電がないからタクシーに乗るしかありません",
+          "words": ["shuuden", "nai-v", "taxi", "ride-v"]
+        },
+        {
+          "key": "palm-write-b2",
+          "kind": "write",
+          "target": "toori",
+          "prompt": {
+            "id": "Katakan: saya berjalan sesuai yang tertulis di peta.",
+            "en": "Say: I walked just as the map showed."
+          },
+          "accept": ["^(?:ちず|地図)に(?:かいてある|書いてある)とおりに(?:あるきます|歩きます)$"],
+          "example": "地図に書いてあるとおりに歩きます",
+          "words": ["map", "kaite-aru", "walk-masu"]
+        },
+        {
+          "key": "palm-listen",
+          "kind": "listen",
+          "lines": [
+            {
+              "pattern": "v-shika-nai",
+              "words": ["bus", "come-nai", "walk-v"],
+              "jp": "バスが来ないから歩くしかありません",
+              "meaning": {
+                "id": "Busnya tidak datang, jadi terpaksa jalan kaki.",
+                "en": "The bus isn't coming, so I have no choice but to walk."
+              }
+            },
+            {
+              "pattern": "toori",
+              "words": ["setsumeisho", "make-mashita"],
+              "jp": "説明書のとおりに作りました",
+              "meaning": {
+                "id": "Saya membuatnya sesuai buku petunjuk.",
+                "en": "I made it according to the manual."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "v-shika-nai",
+                "words": ["bus", "come-nai", "walk-v"],
+                "jp": "バスが来ないから歩くしかありません",
+                "meaning": {
+                  "id": "Busnya tidak datang, jadi terpaksa jalan kaki.",
+                  "en": "The bus isn't coming, so I have no choice but to walk."
+                }
+              },
+              {
+                "pattern": "toori",
+                "words": ["setsumeisho", "make-mashita"],
+                "jp": "説明書のとおりに作りました",
+                "meaning": {
+                  "id": "Saya membuatnya sesuai buku petunjuk.",
+                  "en": "I made it according to the manual."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "toori",
+                "words": ["ooya", "itta", "gomi", "dashimashita"],
+                "jp": "大家さんが言ったとおりにごみを出しました",
+                "meaning": {
+                  "id": "Saya membuang sampah sesuai yang dikatakan pemilik rumah.",
+                  "en": "I put out the trash just as the landlord said."
+                }
+              },
+              {
+                "pattern": "toori",
+                "words": ["setsumeisho", "make-mashita"],
+                "jp": "説明書のとおりに作りました",
+                "meaning": {
+                  "id": "Saya membuatnya sesuai buku petunjuk.",
+                  "en": "I made it according to the manual."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "v-shika-nai",
+                "words": ["map", "nai-v", "person", "listen-v"],
+                "jp": "地図がないから人に聞くしかありません",
+                "meaning": {
+                  "id": "Tidak ada peta, jadi terpaksa bertanya ke orang.",
+                  "en": "There's no map, so I have no choice but to ask someone."
+                }
+              },
+              {
+                "pattern": "v-shika-nai",
+                "words": ["bus", "come-nai", "walk-v"],
+                "jp": "バスが来ないから歩くしかありません",
+                "meaning": {
+                  "id": "Busnya tidak datang, jadi terpaksa jalan kaki.",
+                  "en": "The bus isn't coming, so I have no choice but to walk."
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kodomonokoro", "often", "river", "asonda"],
+          "trains": "mono-da",
+          "meaning": {
+            "id": "Waktu kecil, saya dulu sering main di sungai.",
+            "en": "As a kid, I used to play in the river a lot."
+          },
+          "tokens": ["こどものころ", "は", "よく", "川", "で", "遊んだ", "ものです"],
+          "distractors": ["断る"],
+          "key": "palm-416-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kurabete"],
+          "jp": "くらべて",
+          "choices": [
+            {
+              "id": "dibandingkan",
+              "en": "compared"
+            },
+            {
+              "id": "berulang-ulang",
+              "en": "over and over"
+            },
+            {
+              "id": "pindah rumah (bentuk て)",
+              "en": "moving (te form)"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-418-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["wakai"],
+          "meaning": {
+            "id": "muda",
+            "en": "young"
+          },
+          "choices": ["若い", "説明書", "終電"],
+          "answer": 0,
+          "key": "palm-419-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["osananajimi", "often", "kenkashita"],
+          "trains": "mono-da",
+          "meaning": {
+            "id": "Dulu saya sering bertengkar dengan teman masa kecil.",
+            "en": "I used to fight a lot with my childhood friend."
+          },
+          "tokens": ["おさななじみ", "とは", "よく", "けんかした", "ものです"],
+          "distractors": ["終電"],
+          "key": "palm-417-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ryuuchou"],
+          "jp": "りゅうちょう",
+          "choices": [
+            {
+              "id": "lancar (bicara)",
+              "en": "fluent"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "jago, keahlian",
+              "en": "good at"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-420-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kousuiryou"],
+          "jp": "こうすいりょう",
+          "choices": [
+            {
+              "id": "curah hujan",
+              "en": "rainfall"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "rumah kayu tradisional",
+              "en": "traditional townhouse"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-422-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ryou"],
+          "meaning": {
+            "id": "porsi, jumlah",
+            "en": "amount, portion"
+          },
+          "choices": ["りょう", "説明書", "数"],
+          "answer": 0,
+          "key": "palm-423-l04"
+        }
+      ],
+      "sessions": [
+        {
+          "cards": [],
+          "exercises": [
+            "palm-write-a",
+            "palm-listen",
+            "palm-416-l06",
+            "palm-418-l03",
+            "palm-419-l04",
+            "palm-write-b",
+            "palm-417-l06",
+            "palm-write-a2",
+            "palm-420-l02",
+            "palm-write-b2",
+            "palm-422-l03",
+            "palm-423-l04"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "review",
+      "title": {
+        "id": "Ingat lagi",
+        "en": "Recall it"
+      },
+      "cards": [],
+      "exercises": [
+        {
+          "key": "rev-write-a",
+          "kind": "write",
+          "target": "v-shika-nai",
+          "prompt": {
+            "id": "Katakan: kereta terakhir sudah tidak ada, jadi terpaksa naik taksi.",
+            "en": "Say: there's no last train, so I have no choice but to take a taxi."
+          },
+          "accept": [
+            "^(?:しゅうでん|終電)が(?:ない)から(?:たくしー)に(?:のる|乗る)しかありません$"
+          ],
+          "example": "終電がないからタクシーに乗るしかありません",
+          "words": ["shuuden", "nai-v", "taxi", "ride-v"]
+        },
+        {
+          "key": "rev-write-b",
+          "kind": "write",
+          "target": "toori",
+          "prompt": {
+            "id": "Katakan: saya berjalan sesuai yang tertulis di peta.",
+            "en": "Say: I walked just as the map showed."
+          },
+          "accept": ["^(?:ちず|地図)に(?:かいてある|書いてある)とおりに(?:あるきます|歩きます)$"],
+          "example": "地図に書いてあるとおりに歩きます",
+          "words": ["map", "kaite-aru", "walk-masu"]
+        },
+        {
+          "key": "rev-write-a2",
+          "kind": "write",
+          "target": "v-shika-nai",
+          "prompt": {
+            "id": "Katakan: busnya tidak datang, jadi terpaksa jalan kaki.",
+            "en": "Say: the bus isn't coming, so I have no choice but to walk."
+          },
+          "accept": ["^(?:ばす)が(?:こない|来ない)から(?:あるく|歩く)しかありません$"],
+          "example": "バスが来ないから歩くしかありません",
+          "words": ["bus", "come-nai", "walk-v"]
+        },
+        {
+          "key": "rev-write-b2",
+          "kind": "write",
+          "target": "toori",
+          "prompt": {
+            "id": "Katakan: saya membuang sampah sesuai yang dikatakan pemilik rumah.",
+            "en": "Say: I put out the trash just as the landlord said."
+          },
+          "accept": [
+            "^(?:おおやさん|大家さん)が(?:いった|言った)とおりに(?:ごみ)を(?:だしました|出しました)$"
+          ],
+          "example": "大家さんが言ったとおりにごみを出しました",
+          "words": ["ooya", "itta", "gomi", "dashimashita"]
+        },
+        {
+          "key": "rev-listen",
+          "kind": "listen",
+          "lines": [
+            {
+              "pattern": "toori",
+              "words": ["ooya", "itta", "gomi", "dashimashita"],
+              "jp": "大家さんが言ったとおりにごみを出しました",
+              "meaning": {
+                "id": "Saya membuang sampah sesuai yang dikatakan pemilik rumah.",
+                "en": "I put out the trash just as the landlord said."
+              }
+            },
+            {
+              "pattern": "v-shika-nai",
+              "words": ["kagi", "nakushita", "wait-v"],
+              "jp": "かぎをなくしたから待つしかありません",
+              "meaning": {
+                "id": "Kuncinya hilang, jadi terpaksa menunggu.",
+                "en": "I lost the key, so I have no choice but to wait."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "toori",
+                "words": ["ooya", "itta", "gomi", "dashimashita"],
+                "jp": "大家さんが言ったとおりにごみを出しました",
+                "meaning": {
+                  "id": "Saya membuang sampah sesuai yang dikatakan pemilik rumah.",
+                  "en": "I put out the trash just as the landlord said."
+                }
+              },
+              {
+                "pattern": "v-shika-nai",
+                "words": ["kagi", "nakushita", "wait-v"],
+                "jp": "かぎをなくしたから待つしかありません",
+                "meaning": {
+                  "id": "Kuncinya hilang, jadi terpaksa menunggu.",
+                  "en": "I lost the key, so I have no choice but to wait."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "toori",
+                "words": ["setsumeisho", "make-mashita"],
+                "jp": "説明書のとおりに作りました",
+                "meaning": {
+                  "id": "Saya membuatnya sesuai buku petunjuk.",
+                  "en": "I made it according to the manual."
+                }
+              },
+              {
+                "pattern": "v-shika-nai",
+                "words": ["kagi", "nakushita", "wait-v"],
+                "jp": "かぎをなくしたから待つしかありません",
+                "meaning": {
+                  "id": "Kuncinya hilang, jadi terpaksa menunggu.",
+                  "en": "I lost the key, so I have no choice but to wait."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "toori",
+                "words": ["ooya", "itta", "gomi", "dashimashita"],
+                "jp": "大家さんが言ったとおりにごみを出しました",
+                "meaning": {
+                  "id": "Saya membuang sampah sesuai yang dikatakan pemilik rumah.",
+                  "en": "I put out the trash just as the landlord said."
+                }
+              },
+              {
+                "pattern": "v-shika-nai",
+                "words": ["bus", "come-nai", "walk-v"],
+                "jp": "バスが来ないから歩くしかありません",
+                "meaning": {
+                  "id": "Busnya tidak datang, jadi terpaksa jalan kaki.",
+                  "en": "The bus isn't coming, so I have no choice but to walk."
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "key": "rev-match-1",
+          "kind": "match",
+          "words": ["nai-v", "shuuden", "itta", "kaite-aru", "setsumeisho"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["oshare"],
+          "meaning": {
+            "id": "modis",
+            "en": "stylish"
+          },
+          "choices": ["おしゃれ", "説明書", "町家"],
+          "answer": 0,
+          "key": "review-447-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tatoe"],
+          "jp": "たとえ",
+          "choices": [
+            {
+              "id": "sekalipun",
+              "en": "even if"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "kereta terakhir",
+              "en": "last train"
+            }
+          ],
+          "answer": 0,
+          "key": "review-449-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tsuzukeru-v"],
+          "meaning": {
+            "id": "meneruskan",
+            "en": "to keep doing"
+          },
+          "choices": ["続ける", "やる", "断る"],
+          "answer": 0,
+          "key": "review-452-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["jinkou"],
+          "jp": "人口",
+          "choices": [
+            {
+              "id": "jumlah penduduk",
+              "en": "population"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "kereta terakhir",
+              "en": "last train"
+            }
+          ],
+          "answer": 0,
+          "key": "review-448-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kurabete"],
+          "jp": "くらべて",
+          "choices": [
+            {
+              "id": "dibandingkan",
+              "en": "compared"
+            },
+            {
+              "id": "berulang-ulang",
+              "en": "over and over"
+            },
+            {
+              "id": "pindah rumah (bentuk て)",
+              "en": "moving (te form)"
+            }
+          ],
+          "answer": 0,
+          "key": "review-454-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hayane"],
+          "meaning": {
+            "id": "tidur cepat",
+            "en": "going to bed early"
+          },
+          "choices": ["早寝", "説明書", "得意"],
+          "answer": 0,
+          "key": "review-455-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["nenrei"],
+          "jp": "ねんれい",
+          "choices": [
+            {
+              "id": "usia",
+              "en": "age"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "jago, keahlian",
+              "en": "good at"
+            }
+          ],
+          "answer": 0,
+          "key": "review-453-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kousuiryou"],
+          "jp": "こうすいりょう",
+          "choices": [
+            {
+              "id": "curah hujan",
+              "en": "rainfall"
+            },
+            {
+              "id": "buku petunjuk",
+              "en": "instruction manual"
+            },
+            {
+              "id": "rumah kayu tradisional",
+              "en": "traditional townhouse"
+            }
+          ],
+          "answer": 0,
+          "key": "review-457-l02"
+        }
+      ],
+      "sessions": [
+        {
+          "cards": [],
+          "exercises": [
+            "rev-write-a",
+            "rev-listen",
+            "rev-match-1",
+            "review-447-l04",
+            "rev-write-b",
+            "review-449-l02",
+            "review-452-l04",
+            "rev-write-a2",
+            "review-448-l03",
+            "review-454-l02",
+            "review-455-l04",
+            "rev-write-b2",
+            "review-453-l03",
+            "review-457-l02"
+          ]
+        }
+      ]
+    }
+  ]
+}

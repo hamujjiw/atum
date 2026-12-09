@@ -153,7 +153,12 @@ const OKAYAMA_EXTRA_PACK = 160
 // Osaka (Paw 85–108) punya paket sendiri per tahap peta (401–412), di atas nomor paket kota lama, supaya kalimat
 // yang sama dengan isi kota lama tetap di paket lamanya.
 const OSAKA_PACK = 400
+// Kyoto (Paw 109–132) sama seperti Osaka: paket sendiri per tahap peta (501–512) dan paket tiket 500.
+const KYOTO_PACK = 500
 const pawCityAndPack = (pawNum) => {
+  if (pawNum >= 109 && pawNum <= 132) {
+    return { city: 'kyoto', pack: KYOTO_PACK + Math.ceil((pawNum - 108) / 2), extended: true }
+  }
   if (pawNum >= 85 && pawNum <= 108) {
     return { city: 'osaka', pack: OSAKA_PACK + Math.ceil((pawNum - 84) / 2), extended: true }
   }
@@ -218,6 +223,7 @@ for (const file of readdirSync('content')
 }
 // Tes tiket Kobe → Osaka: paket Osaka sendiri (400), supaya kalimat Kobe yang diujikan tetap di paket lamanya.
 walk(read('content/tiket-osaka.json'), undefined, OSAKA_PACK, false, 'osaka')
+walk(read('content/tiket-kyoto.json'), undefined, KYOTO_PACK, false, 'kyoto')
 // Paw 01: kalimat peran disusun dari topik, pola, dan predikat.
 {
   const paw = read('content/paw-01.json')
@@ -279,10 +285,11 @@ for (const story of read('content/stories.json').stories) {
 // Paketnya paket unit terakhir tahap pemicu surat.
 const stageLastUnit = new Map(course.stages.map((stage) => [stage.id, stage.units.at(-1)?.id]))
 for (const letter of read('content/letters.json').letters) {
-  // Surat Osaka tidak punya unit lama: paketnya Paw terakhir tahap peta pemicunya.
+  // Surat Osaka dan Kyoto tidak punya unit lama: paketnya Paw terakhir tahap peta pemicunya.
+  const pawFirst = { osaka: 85, kyoto: 109 }[cityByStage.get(letter.stage)]
   const { pack, city } =
-    cityByStage.get(letter.stage) === 'osaka' && letter.pawStage
-      ? activityVoice(`paw-${84 + 2 * letter.pawStage}`)
+    pawFirst && letter.pawStage
+      ? activityVoice(`paw-${pawFirst - 1 + 2 * letter.pawStage}`)
       : {
           pack: unitPack.get(stageLastUnit.get(letter.stage)) ?? 1,
           city: cityByStage.get(letter.stage),

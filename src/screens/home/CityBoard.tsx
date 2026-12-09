@@ -382,6 +382,50 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
       </>
     ),
   },
+  // Kyoto: pagoda Yasaka di atas bukit di kiri, deret atap rumah kayu di tengah, Menara Kyoto dan torii di kanan.
+  kyoto: {
+    left: (
+      <>
+        <path
+          className={styles.skyCloud}
+          d="M84 18H116A3 3 0 0 0 116 12H110A5 5 0 0 0 101 10A5 5 0 0 0 93 12H84A3 3 0 0 0 84 18Z"
+        />
+        <path
+          className={cx(styles.skyCloud, styles.skyCloudSlow)}
+          d="M4 14H30A3 3 0 0 0 30 8H25A5 5 0 0 0 17 6A5 5 0 0 0 10 8H4A3 3 0 0 0 4 14Z"
+        />
+        <path className={styles.skyBack} d="M0 59Q20 42 40 46Q72 30 104 44Q122 38 140 46V59Z" />
+        <path className={styles.skyStone} d="M36 59V55H64V59Z" />
+        <path
+          className={styles.skyTorii}
+          d="M30 51L34 48H66L70 51ZM37 55V51H63V55ZM32 43L36 40H64L68 43ZM39 47V43H61V47ZM34 35L38 32H62L66 35ZM41 39V35H59V39ZM36 27L40 24H60L64 27ZM43 31V27H57V31ZM38 19L42 16H58L62 19ZM45 23V19H55V23ZM49 9V16H51V9Z"
+        />
+        <path className={styles.skySea} d="M0 61Q30 58 60 61T120 60Q130 59 140 60V64H0Z" />
+      </>
+    ),
+    middle: (
+      <path
+        className={styles.skyBack}
+        d="M0 64V43L6 35H22L28 43V39L34 32H50L56 39V43L62 35H78L84 43V37L90 30H106L112 37V43L118 35H134L140 43V39L146 32H162L168 39V43L174 35H190L196 43V41L200 37V64Z"
+      />
+    ),
+    right: (
+      <>
+        <path className={styles.skyBack} d="M28 59V46H64V59Z" />
+        <g className={styles.skyStone}>
+          <path d="M44 22H50V46H44ZM40 16H54V22H40ZM46 6H48V16H46Z" />
+        </g>
+        <path
+          className={styles.skyWindow}
+          d="M42 18H52V20H42ZM32 50H36V53H32ZM40 50H44V53H40ZM52 50H56V53H52Z"
+        />
+        <g className={styles.skyTorii}>
+          <path d="M70 41H94V44H70ZM73 47H91V49H73ZM75 44H78V59H75ZM86 44H89V59H86Z" />
+        </g>
+        <path className={styles.skySea} d="M0 59Q24 57 48 59T96 59V64H0Z" />
+      </>
+    ),
+  },
 }
 
 export function CitySkyline({ city }: { city: string }) {

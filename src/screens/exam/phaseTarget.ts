@@ -2,6 +2,7 @@ import { citiesOf, cityStages, HIDDEN_CITIES } from '@/domain/city'
 import {
   HIROSHIMA_STAGE_ID_BASE,
   KOBE_STAGE_ID_BASE,
+  KYOTO_STAGE_ID_BASE,
   OSAKA_STAGE_ID_BASE,
   OKAYAMA_STAGE_ID_BASE,
   PAW_STAGE_ID_BASE,
@@ -77,6 +78,7 @@ const STAGE_BASE: Record<PawMapCity, number> = {
   okayama: OKAYAMA_STAGE_ID_BASE,
   kobe: KOBE_STAGE_ID_BASE,
   osaka: OSAKA_STAGE_ID_BASE,
+  kyoto: KYOTO_STAGE_ID_BASE,
 }
 
 /**

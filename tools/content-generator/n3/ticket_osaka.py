@@ -81,37 +81,44 @@ SPEC = [
 
 
 def build_ticket_osaka(kamus):
+    return build_ticket(kamus, SPEC, LIMIT, 'to', TICKET_ID, 'kobe', 'osaka', TICKET_PASS_SCORE,
+                        text('Tes Tiket Kobe → Osaka', 'Kobe → Osaka Ticket Test'),
+                        text('Hari Terakhir di Kobe sebelum Pindah ke Osaka', 'Last Day in Kobe before Moving to Osaka'))
+
+
+def build_ticket(kamus, spec, limit, prefix, ticket_id, from_city, to_city, pass_score, title, theme):
+    """Tes tiket kota tanpa unit lama: tag butir dihitung dari kalimat jawaban lewat kamus Paw sampai Paw `limit`."""
     questions = []
     with kamus.active():
-        for n, (kind, section, can_do, prompt, choices, answer, pats) in enumerate(SPEC, 1):
-            qid = f'to-{n:02d}'
+        for n, (kind, section, can_do, prompt, choices, answer, pats) in enumerate(spec, 1):
+            qid = f'{prefix}-{n:02d}'
             base = {'id': qid, 'type': kind}
             if kind == 'L04':
                 for choice in choices:
-                    kamus.check(qid, choice, LIMIT)
-                items, _ = kamus.check(qid, answer, LIMIT, pats)
+                    kamus.check(qid, choice, limit)
+                items, _ = kamus.check(qid, answer, limit, pats)
                 q = {**base, 'instruction': 'Pilih kalimat yang pas', 'prompt': {'id': prompt}, 'choices': choices,
                      'answer': answer, 'contextual': True}
             elif kind == 'L09':
                 before, after, options = choices
                 for option in options:
-                    kamus.check(qid, before + option + after, LIMIT)
-                items, _ = kamus.check(qid, before + answer + after, LIMIT, pats)
+                    kamus.check(qid, before + option + after, limit)
+                items, _ = kamus.check(qid, before + answer + after, limit, pats)
                 q = {**base, 'prompt': {'id': prompt, 'before': before, 'after': after}, 'choices': options,
                      'answer': answer, 'contextual': False}
             else:
                 for accept in choices:
-                    kamus.check(qid, accept, LIMIT)
-                items, _ = kamus.check(qid, choices[0], LIMIT, pats)
+                    kamus.check(qid, accept, limit)
+                items, _ = kamus.check(qid, choices[0], limit, pats)
                 q = {**base, 'prompt': {'id': prompt}, 'accept': choices, 'contextual': True}
             q.update({'items': items, 'bare': True, 'section': section, 'canDo': can_do})
             questions.append(q)
     return {
-        'id': TICKET_ID,
-        'fromCity': 'kobe',
-        'toCity': 'osaka',
-        'passScore': TICKET_PASS_SCORE,
-        'title': text('Tes Tiket Kobe → Osaka', 'Kobe → Osaka Ticket Test'),
-        'theme': text('Hari Terakhir di Kobe sebelum Pindah ke Osaka', 'Last Day in Kobe before Moving to Osaka'),
+        'id': ticket_id,
+        'fromCity': from_city,
+        'toCity': to_city,
+        'passScore': pass_score,
+        'title': title,
+        'theme': theme,
         'questions': questions,
     }
