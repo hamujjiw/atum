@@ -49,14 +49,13 @@ test('7 kota (admin): 6 layar dikelompokkan per level JLPT tanpa menumpuk di HP 
     await expect(page.getByRole('radio', { name: 'Fukuoka', exact: true })).toHaveCount(0)
     await expectNoHorizontalScroll(page)
 
-    // 2. Aktivitas / Daftar Cerita: pemilih level + kota di dalam lembar bawah.
+    // 2. Aktivitas / Daftar Cerita: hanya cerita kota aktif (Osaka), tanpa pemilih level/kota.
     await page.goto('/belajar')
     await page.getByRole('button', { name: 'Kafe & cerita', exact: true }).click()
     const activities = page.getByRole('dialog', { name: 'Kafe & cerita' })
-    await expect(activities.getByRole('radio', { name: 'N5', exact: true })).toBeVisible()
-    await expect(activities.getByRole('radio', { name: 'N4', exact: true })).toBeVisible()
-    await expect(activities.getByRole('radio', { name: 'N3', exact: true })).toBeVisible()
-    await expect(activities.getByRole('radio', { name: 'Osaka', exact: true })).toBeVisible()
+    await expect(activities.getByRole('radio')).toHaveCount(0)
+    await expect(activities.getByRole('button', { name: 'Takoyaki pertama' })).toBeVisible()
+    await expect(activities.getByRole('button', { name: 'Berkenalan di ramen' })).toHaveCount(0)
     await expectNoHorizontalScroll(page)
 
     // 3. Surat di Profil: kartu Profil maksimal 6 amplop, Lihat semua pakai pemilih level + kota.

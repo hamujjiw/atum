@@ -52,19 +52,7 @@ export function OnboardingRoute() {
           <li key={level}>
             <Card className={styles.station}>
               <CitySkyline city={stops[0]!.id} />
-              <span className={styles.levelCities}>
-                {stops.map((city, index) => (
-                  <Fragment key={city.id}>
-                    {index > 0 && (
-                      <span className={styles.levelCitySeparator} lang="ja" aria-hidden="true">
-                        ・
-                      </span>
-                    )}
-                    <CityName city={city} />
-                  </Fragment>
-                ))}
-              </span>
-              <span className={styles.jlpt}>{level}</span>
+              <span className={styles.stationName}>{`JLPT ${level}`}</span>
             </Card>
           </li>
         ))}

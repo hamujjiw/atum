@@ -215,9 +215,8 @@ test('JLPT: the full onboarding route fits small phones', async ({ page }) => {
     await next.click()
     const route = page.getByRole('list', { name: 'Rute belajarmu' })
     await expect(route.getByRole('listitem')).toHaveCount(5)
-    const n4Stop = route.getByRole('listitem').filter({ hasText: '神戸' })
-    await expect(n4Stop).toContainText('岡山')
-    await expect(n4Stop).toContainText('N4')
+    await expect(route.getByRole('listitem').filter({ hasText: 'JLPT N5' })).toHaveCount(1)
+    await expect(route.getByRole('listitem').filter({ hasText: 'JLPT N4' })).toHaveCount(1)
     const comingSoon = route.getByRole('listitem').filter({ hasText: 'Segera hadir' })
     await expect(comingSoon).toHaveCount(2)
     for (const stop of await comingSoon.all()) {
