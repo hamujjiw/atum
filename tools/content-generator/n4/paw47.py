@@ -59,22 +59,22 @@ def _build():
             'ukemi': {
                 'title': 'N(pelaku)にV(pasif)られました',
                 'reason': text(
-                    'Bentuk pasif langsung menceritakan hal yang dilakukan orang lain kepadamu (dipuji, dimarahi, diajak); pelakunya ditandai partikel に.',
-                    'The direct passive tells what someone else did to you (praised, scolded, invited); mark the doer with に.',
+                    'Pasif langsung menceritakan tindakan orang lain kepadamu; pelakunya ditandai に.',
+                    'Direct passive tells what someone did to you; mark the doer with に.',
                 ),
             },
             'ukemi-meiwaku': {
                 'title': 'NにNをV(pasif)られました・雨に降られました',
                 'reason': text(
-                    'Pasif merugikan (meiwaku) menyatakan kejadian tak enak yang menimpamu, seperti kaki terinjak di kereta atau kehujanan di jalan pulang.',
-                    'The suffering (meiwaku) passive expresses an unwelcome event that affected you, like getting your foot stepped on or getting caught in the rain.',
+                    'Pasif merugikan (meiwaku) menyatakan kejadian tak enak yang menimpamu, seperti kehujanan.',
+                    'Suffering passive expresses an unwelcome event that happened to you, like getting rained on.',
                 ),
             },
             'ukemi-de': {
                 'title': 'Nは(tempat)でV(pasif)ています',
                 'reason': text(
-                    'Saat pelakunya tidak penting (fakta umum seperti produk khas atau acara), pakai bentuk pasif + ています (dibuat di / diadakan di).',
-                    'When the doer is unimportant (general facts like local products or events), use passive + ています (is made in / is held at).',
+                    'Saat pelakunya tidak penting (fakta umum/produk), pakai pasif + ています.',
+                    'When the doer is unimportant (general facts/products), use passive + ています.',
                 ),
             },
         },

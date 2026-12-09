@@ -90,8 +90,8 @@ def _build():
                     'Karena pindah tugas, saya jadi pindah ke Kobe.',
                     'Because of a job transfer, I am moving to Kobe.', 'koto-ni-naru')
     KEIYAKU_NARU = L('{ooya}と{keiyaku-suru}{kotoninarimashita}',
-                     'Sudah diputuskan saya membuat kontrak dengan pemilik rumah.',
-                     'It has been decided that I sign a contract with the landlord.', 'koto-ni-naru')
+                     'Diputuskan saya tanda tangan kontrak dengan pemilik rumah.',
+                     'It was decided I sign a contract with the landlord.', 'koto-ni-naru')
     KAISHA_NARU = L('{kobe}の{company}で{work-v}{kotoninarimashita}',
                     'Sudah diputuskan saya bekerja di perusahaan di Kobe.',
                     'It has been decided that I work at a company in Kobe.', 'koto-ni-naru')
@@ -100,11 +100,11 @@ def _build():
                       'Saya dijadwalkan pindah minggu depan.',
                       'I am scheduled to move next week.', 'yotei-da')
     KEIYAKU_YOTEI = L('{sat}に{ooya}と{keiyaku-suru}{yotei}です',
-                      'Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.',
-                      'On Saturday I am scheduled to sign a contract with the landlord.', 'yotei-da')
+                      'Sabtu saya dijadwalkan kontrak dengan pemilik rumah.',
+                      'Saturday I am set to sign a contract with the landlord.', 'yotei-da')
     KAISHA_YOTEI = L('{next-month}から{kobe}の{company}で{work-v}{yotei}です',
-                     'Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.',
-                     'From next month I am scheduled to work at a company in Kobe.', 'yotei-da')
+                     'Bulan depan saya dijadwalkan kerja di perusahaan Kobe.',
+                     'Next month I am set to work at a company in Kobe.', 'yotei-da')
     JISUI_YOTEI = L('{shinkyo}では{every-day}{jisui-suru}{yotei}です',
                     'Di rumah baru saya berencana masak sendiri setiap hari.',
                     'At the new home I plan to cook for myself every day.', 'yotei-da')

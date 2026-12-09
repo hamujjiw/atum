@@ -100,8 +100,8 @@ def _build():
                'Malam hari saya membiasakan diri tidak minum kopi.',
                'I make it a rule not to drink coffee at night.', 'koto-ni-shiteiru')
     KENKOU = L('{kenkou}のために{every-day}{walk-v}{kotonishiteimasu}',
-               'Demi kesehatan, saya membiasakan diri jalan kaki setiap hari.',
-               'For my health, I make it a rule to walk every day.', 'koto-ni-shiteiru')
+               'Demi kesehatan, saya biasakan jalan kaki setiap hari.',
+               'For my health, I make it a habit to walk every day.', 'koto-ni-shiteiru')
 
     KAFE = L('{kafe}から{friend}に{denwashiyou}としました',
              'Dari kafe, saya mencoba menelepon teman.',

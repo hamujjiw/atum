@@ -49,8 +49,8 @@ def _build():
             'ba': {
                 'title': 'V(ば)、〜・Vなければ、〜',
                 'reason': text(
-                    'Bentuk ば menyatakan syarat umum ("kalau melakukan ~, maka ~"); bentuk negatifnya memakai 〜なければ ("kalau tidak ~").',
-                    'The ば-form states a general condition ("if you do ~, then ~"); its negative uses 〜なければ ("if you do not ~").',
+                    'Bentuk ば menyatakan syarat ("kalau ~"); negatifnya memakai 〜なければ ("kalau tidak ~").',
+                    'The ば-form states a condition ("if ~"); its negative uses 〜なければ ("if not ~").',
                 ),
             },
             'ba-ii': {
@@ -103,7 +103,7 @@ def _build():
     REKISHI_NARA = L('{rekishi}なら、{okayamajou}へ{ikeba}{good}です', 'Kalau soal sejarah, sebaiknya pergi ke Kastel Okayama.', 'If you like history, you should go to Okayama Castle.', 'nara')
     ATARI_NARA = L('{this-n}{atari}なら、{rentasaikuru}が{convenient}です', 'Kalau di sekitar sini, sewa sepeda sangat praktis.', 'Around this area, a rental bicycle is convenient.', 'nara')
     SETO_NARA = L('{sea}の{scenery}なら、{setooohashi}が{osusume}です', 'Kalau soal pemandangan laut, rekomendasinya Jembatan Seto Ohashi.', 'For ocean views, Seto Ohashi Bridge is recommended.', 'nara')
-    KAWAI_NARA = L('{okayamajou}へ{go-v}なら、{bridge-n}を{watareba}{near}です', 'Kalau mau ke Kastel Okayama, menyeberangi jembatan lebih dekat.', 'If you are going to Okayama Castle, crossing the bridge is closer.', 'nara')
+    KAWAI_NARA = L('{okayamajou}へ{go-v}なら、{bridge-n}を{watareba}{near}です', 'Ke Kastel Okayama lebih dekat lewat jembatan.', 'To Okayama Castle, crossing the bridge is closer.', 'nara')
 
     groups = {
         'landmarks': ['shiro', 'okayamajou', 'teien', 'setooohashi', 'tsukiatari', 'atari'],

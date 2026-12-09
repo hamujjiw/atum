@@ -358,7 +358,7 @@ KARTU = {
         'In English: えいご[で]話します\nIn hiragana: ひらがな[で]書きます',
     ),
     (21, 'ni-learn'): (
-        'Buat bilang belajar dari siapa atau mengajar siapa',
+        'Buat bilang belajar dari atau mengajar siapa',
         'To say who you learn from or teach',
         'Belajar dari guru: 先生[に]習います\nMengajar teman: 友だち[に]おしえます',
         'Learn from a teacher: 先生[に]習います\nTeach a friend: 友だち[に]おしえます',
@@ -382,8 +382,8 @@ KARTU = {
         'Open: 開けます → 開けてください\nClose: 閉めます → 閉めてください',
     ),
     (23, 'te-form'): (
-        'Bentuk て, dipakai buat minta tolong dan banyak pola lain',
-        'The て form, used for requests and many other patterns',
+        'Bentuk て, dipakai untuk minta tolong & pola lain',
+        'The て form, for requests and other patterns',
         'Buka: 開けます → 開けて\nMelakukan: します → して\nDatang: きます → きて',
         'Open: 開けます → 開けて\nDo: します → して\nCome: きます → きて',
     ),
@@ -430,7 +430,7 @@ KARTU = {
         'A new camera: 新しいカメラ[がほしいです]\nA present: プレゼント[がほしいです]',
     ),
     (26, 'tai'): (
-        'Buat bilang kegiatan yang kamu mau atau tidak mau',
+        'Buat bilang kegiatan yang mau atau tidak mau',
         "To say what you want or don't want to do",
         'Mau: 行きます → 行きたいです\nTidak mau: 行きます → 行きたくないです',
         'Want to: 行きます → 行きたいです\nDon’t want to: 行きます → 行きたくないです',
@@ -532,19 +532,19 @@ KARTU = {
         'Ask: just raise your tone, no か\nYeah: [うん]\nNope: [ううん]',
     ),
     (32, 'mod-past'): (
-        'Buat menjelaskan benda dengan kejadian yang sudah lewat',
+        'Buat jelaskan benda dari kejadian yang lewat',
         'To describe a thing by what happened',
         'Foto yang aku ambil: [とった]写真\nOleh-oleh yang aku beli: [買った]おみやげ',
         'The photo I took: [とった]写真\nThe gift I bought: [買った]おみやげ',
     ),
     (32, 'mod-state'): (
-        'Buat menunjuk orang lewat pakaian atau keadaannya',
+        'Buat tunjuk orang lewat pakaian atau keadaan',
         "To point someone out by what they're wearing",
         'Yang memakai kimono: 着物を[着ている]人\nYang berkacamata: めがねを[かけている]人',
         'In a kimono: 着物を[着ている]人\nWith glasses: めがねを[かけている]人',
     ),
     (32, 'mod-plain'): (
-        'Buat bilang waktu atau janji untuk melakukan sesuatu',
+        'Buat bilang waktu atau janji untuk sesuatu',
         'To talk about time or plans to do something',
         'Waktu untuk makan: [食べる]時間\nJanji ketemu: [会う]やくそく',
         'Time to eat: [食べる]時間\nA plan to meet: [会う]やくそく',
@@ -814,7 +814,7 @@ KARTU = {
         'Caught in rain: 雨に[降られました]\nFoot stepped on: あしを[ふまれました]',
     ),
     (53, 'ukemi-de'): (
-        'Buat bilang sesuatu dibuat atau diadakan di suatu tempat',
+        'Buat bilang tempat sesuatu dibuat atau diadakan',
         'To say where something is made or held',
         'Dibuat di Okayama: 岡山で[作られています]\nDiadakan: イベントが[開かれています]',
         'Made in Okayama: 岡山で[作られています]\nHeld: イベントが[開かれています]',
@@ -826,7 +826,7 @@ KARTU = {
         'Carry: 運びます → 運ばせます\nClean: そうじします → そうじさせます',
     ),
     (54, 'shieki-kyoka'): (
-        'Buat bilang mengizinkan orang melakukan sesuatu',
+        'Buat bilang mengizinkan orang lain',
         'To say you let someone do something',
         'Biar istirahat: 休みます → 休ませます\nBiar memilih: 選びます → 選ばせます',
         'Let rest: 休みます → 休ませます\nLet choose: 選びます → 選ばせます',

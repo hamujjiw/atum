@@ -41,8 +41,8 @@ def _build():
             'te-hoshii': {
                 'title': 'Vてほしい・Vないでほしい',
                 'reason': text(
-                    'Pakai Vてほしいです untuk berharap orang lain melakukan sesuatu, dan Vないでほしいです untuk berharap mereka tidak melakukannya.',
-                    'Use Vてほしいです when you want someone to do something, and Vないでほしいです when you want them not to.',
+                    'Vてほしいです untuk berharap orang melakukan sesuatu; Vないでほしいです agar tidak.',
+                    'Vてほしいです means wanting someone to do something; Vないでほしいです means not to.',
                 ),
             },
             'te-kurenai': {

@@ -54,24 +54,24 @@ def _build():
         [],
         {
             'sou-mitame': {
-                'title': 'A(pangkal) / V(pangkal ます)そうです',
+                'title': '〜そうです (kelihatannya)',
                 'reason': text(
-                    'Buang い pada kata sifat い (atau pakai pangkal ます) lalu tambah そうです untuk menyatakan kesan dari tampilan luar ("kelihatannya ~"). Untuk いい, pakai よさそう.',
-                    'Drop い from い-adjectives (or use the ます-stem) + そうです to express visual impressions ("looks ~"). For いい, use よさそう.',
+                    'Pangkal sifat/kata kerja + そうです menyatakan kesan luar ("kelihatannya ~"); いい jadi よさそう.',
+                    'Adjective/verb stem + そうです gives a visual impression ("looks ~"); いい becomes よさそう.',
                 ),
             },
             'sugimasu': {
-                'title': 'A(pangkal) / V(pangkal ます)すぎます',
+                'title': '〜すぎます (terlalu)',
                 'reason': text(
-                    'Tambahkan すぎます pada pangkal kata sifat atau kata kerja untuk menyatakan "terlalu ~" (melebihi batas nyaman).',
-                    'Attach すぎます to an adjective or verb stem to say "too ~" (excessive).',
+                    'Tambah すぎます pada pangkal sifat atau kata kerja untuk bilang "terlalu ~".',
+                    'Attach すぎます to an adjective or verb stem to say "too ~".',
                 ),
             },
             'yasui-nikui': {
                 'title': 'V(pangkal ます)やすい・にくい',
                 'reason': text(
-                    'Tambahkan やすい (mudah di-~) atau にくい (sulit di-~) pada pangkal ます kata kerja untuk menilai kemudahan suatu barang atau tindakan.',
-                    'Attach やすい (easy to ~) or にくい (hard to ~) to a verb ます-stem to describe how easy or hard something is.',
+                    'Tambah やすい (mudah) atau にくい (sulit) pada pangkal ます untuk menilai kemudahan.',
+                    'Attach やすい (easy to) or にくい (hard to) to a verb ます-stem to rate ease.',
                 ),
             },
         },

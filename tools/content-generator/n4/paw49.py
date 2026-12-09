@@ -51,24 +51,24 @@ def _build():
         [],
         {
             'ka-dou-ka': {
-                'title': '(tanya biasa)か、〜・(biasa)かどうか、〜',
+                'title': '〜か・〜かどうか',
                 'reason': text(
-                    'Sisipkan pertanyaan ke dalam kalimat dengan bentuk biasa + か (ada kata tanya: 何時に開くか) atau かどうか (tanpa kata tanya: 開いているかどうか = buka atau tidak).',
-                    'Embed a question using plain form + か (with a question word: 何時に開くか) or かどうか (yes/no: 開いているかどうか = whether or not it is open).',
+                    'Sisipkan tanya dengan bentuk biasa + か (ada kata tanya) atau かどうか (ya/tidak).',
+                    'Embed a question with plain form + か (question word) or かどうか (yes/no).',
                 ),
             },
             'no-wa-ga': {
-                'title': 'V(kamus)のは〜です・V(kamus)のが好き／上手です',
+                'title': '〜のは〜です・〜のが好き',
                 'reason': text(
-                    'Tambahkan の sesudah bentuk kamus kata kerja untuk mengubah kegiatan menjadi frasa benda (\"melihat lukisan itu menyenangkan / saya suka melihat karya seni\").',
-                    'Add の after a dictionary-form verb to turn an action into a noun phrase (\"looking at paintings is fun / I like viewing artworks\").',
+                    'Tambah の setelah Vkamus untuk mengubah kegiatan jadi frasa benda ("melihat itu seru").',
+                    'Add の after a dictionary verb to turn an action into a noun phrase ("viewing is fun").',
                 ),
             },
             'node': {
                 'title': '(biasa / Nな)ので、〜',
                 'reason': text(
-                    'Pakai ので untuk menyatakan alasan yang objektif, halus, dan sopan di tempat umum atau saat bertamu; sesudah kata benda/sifat-na gunakan なので.',
-                    'Use ので to give an objective, softer, more polite reason in public or when visiting someone; after a noun or na-adjective, use なので.',
+                    'Pakai ので untuk alasan yang halus dan sopan; setelah benda/sifat な pakai なので.',
+                    'Use ので for a softer, polite reason; after a noun or な-adjective, use なので.',
                 ),
             },
         },
@@ -281,8 +281,8 @@ def _build():
                     's4-write-satsuei',
                     'ka-dou-ka',
                     '{kaijou}で{photo}が{toreru-n4}かどうか、{uketsuke}で{tashikamemasu}',
-                    'Katakan: saya akan memastikan di resepsionis apakah boleh memotret di ruang pameran.',
-                    'Say: I will confirm at reception whether photos can be taken in the venue.',
+                    'Katakan: saya cek di resepsionis apakah boleh foto di pameran.',
+                    'Say: I will check at reception if photos are allowed in the venue.',
                 ),
                 p.write(
                     's4-write-kyoumi',

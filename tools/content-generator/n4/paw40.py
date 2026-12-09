@@ -49,22 +49,22 @@ def _build():
             'te-arimasu': {
                 'title': 'NがV(transitif)てあります',
                 'reason': text(
-                    'Menyatakan keadaan benda yang sudah disengaja oleh seseorang (mis. jendela sudah dibuka, handuk sudah ditaruh).',
-                    'Describes a state that someone deliberately prepared (e.g., the window has been opened, towels are set out).',
+                    'Menyatakan keadaan benda yang sengaja disiapkan (mis. jendela sudah dibuka).',
+                    'Describes a state someone deliberately prepared (e.g., the window is left open).',
                 ),
             },
             'te-okimasu': {
                 'title': 'Vておきます',
                 'reason': text(
-                    'Melakukan sesuatu lebih dulu sebagai persiapan, atau membiarkan sesuatu tetap dalam keadaan tertentu.',
-                    'Do something in advance as preparation, or leave something in a certain state.',
+                    'Melakukan sesuatu lebih dulu sebagai persiapan, atau membiarkannya tetap begitu.',
+                    'Do something in advance as preparation, or leave it in that state.',
                 ),
             },
             'te-shimaimashita': {
                 'title': 'Vてしまいました',
                 'reason': text(
-                    'Mengungkapkan rasa menyesal karena sesuatu telanjur terjadi (lupa/rusak), atau menyatakan kegiatan selesai tuntas.',
-                    'Expresses regret that something unfortunately happened (forgot/broke), or that something was finished completely.',
+                    'Menyatakan rasa menyesal karena telanjur terjadi (lupa/rusak), atau selesai tuntas.',
+                    'Expresses regret for an accident (forgot/broke), or finishing something completely.',
                 ),
             },
         },

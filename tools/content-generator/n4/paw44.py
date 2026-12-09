@@ -46,22 +46,22 @@ def _build():
             'youni': {
                 'title': 'V(potensial/ない)ように、〜',
                 'reason': text(
-                    'Pakai ように setelah bentuk potensial, kata kerja keadaan, atau bentuk ない untuk menyatakan harapan/tujuan ("supaya bisa ~ / supaya tidak ~").',
-                    'Use ように after potential, state, or ない verbs to state a goal ("so that I can ~ / so that I do not ~").',
+                    'Pakai ように setelah bentuk potensial, keadaan, atau ない untuk tujuan ("supaya bisa / tidak ~").',
+                    'Use ように after potential, state, or ない verbs for a goal ("so that I can / don\'t ~").',
                 ),
             },
             'youni-narimashita': {
                 'title': 'V(potensial/kamus)ようになりました',
                 'reason': text(
-                    'Menyatakan perubahan kemampuan atau kebiasaan dari sebelumnya belum bisa menjadi sekarang sudah bisa.',
-                    'Expresses a change in ability or habit—going from not being able before to being able now.',
+                    'Menyatakan perubahan kemampuan atau kebiasaan dari belum bisa menjadi sudah bisa.',
+                    'Expresses a change in ability or habit from not being able to being able now.',
                 ),
             },
             'tameni-noni': {
                 'title': 'V(kamus)ために・Nのために・V(kamus)のに',
                 'reason': text(
-                    'ために dipakai untuk tujuan usaha yang disengaja (kata kerja kamus atau Nの); のに menjelaskan kegunaan suatu alat atau benda.',
-                    'ために expresses a deliberate purpose (dictionary verb or Nの); のに describes what a tool or item is used for.',
+                    'ために untuk tujuan usaha (Vkamus / Nの); のに untuk kegunaan alat atau benda.',
+                    'ために states a deliberate purpose (dict verb / Nの); のに states what an item is for.',
                 ),
             },
         },

@@ -49,10 +49,10 @@ def _build():
         [],
         {
             'ikou': {
-                'title': 'V(volisional)・V(volisional)と思っています',
+                'title': '〜よう・〜ようと思っています',
                 'reason': text(
-                    'Bentuk volisional (〜よう / 〜おう) dipakai untuk mengajak santai; ditambah と思っています untuk menyatakan niat yang sedang dipikirkan.',
-                    'The volitional form (〜よう / 〜おう) makes casual invitations; add と思っています to express an intention you are considering.',
+                    'Bentuk volisional (〜よう/〜おう) untuk mengajak santai; tambah と思っています untuk niat.',
+                    'Volitional (〜よう/〜おう) invites casually; add と思っています for an intention.',
                 ),
             },
             'tsumori': {

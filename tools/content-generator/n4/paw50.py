@@ -54,24 +54,24 @@ def _build():
         [],
         {
             'sonkeigo-tokushu': {
-                'title': 'いらっしゃいます・召し上がります・おっしゃいます・ご覧になります',
+                'title': 'Kata kerja hormat khusus',
                 'reason': text(
-                    'Kata kerja hormat khusus (sonkeigo) meninggikan tindakan tamu, guru, atau atasan: いらっしゃる (ada/datang/pergi), 召し上がる (makan/minum), おっしゃる (berkata), ご覧になる (melihat). Jangan dipakai untuk diri sendiri!',
-                    'Special honorific verbs (sonkeigo) elevate the actions of guests, teachers, or superiors: いらっしゃる (be/come/go), 召し上がる (eat/drink), おっしゃる (say), ご覧になる (see). Never use them for yourself!',
+                    'Sonkeigo meninggikan tindakan tamu/guru: いらっしゃる, 召し上がる, おっしゃる, ご覧になる. Jangan untuk diri sendiri.',
+                    'Sonkeigo elevates guests or teachers: いらっしゃる, 召し上がる, おっしゃる, ご覧になる. Never use for yourself.',
                 ),
             },
             'o-kudasai': {
                 'title': 'おV(pangkal ます)ください・ごNください',
                 'reason': text(
-                    'Ubah ajakan ください menjadi jauh lebih halus dan hormat untuk tamu dengan お + pangkal ます + ください (お座りください = silakan duduk, お待ちください = mohon tunggu).',
-                    'Make requests much warmer and more respectful for guests with お + masu-stem + ください (お座りください = please have a seat, お待ちください = please wait).',
+                    'Buat ajakan lebih hormat dengan お + pangkal ます + ください (mis. お座りください).',
+                    'Make requests warmer and more respectful with お + ます-stem + ください (e.g., お座りください).',
                 ),
             },
             'o-ni-narimasu': {
                 'title': 'おV(pangkal ます)になります',
                 'reason': text(
-                    'Bentuk hormat teratur untuk menyebut tindakan tamu, guru, atau pimpinan: お + pangkal ます + になります (お帰りになります = beliau pulang, お読みになります = beliau membaca).',
-                    'Regular honorific pattern for actions of guests, teachers, or leaders: お + masu-stem + になります (お帰りになります = they return home, お読みになります = they read).',
+                    'Bentuk hormat teratur untuk tindakan tamu/guru: お + pangkal ます + になります.',
+                    'Regular honorific for guests or teachers: お + ます-stem + になります.',
                 ),
             },
         },
