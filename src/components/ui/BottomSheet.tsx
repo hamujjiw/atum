@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
+import { Icon } from './Icon'
 import { IconButton } from './IconButton'
 import { useModalDialog } from './useModalDialog'
 import styles from './BottomSheet.module.css'
@@ -14,12 +15,22 @@ interface BottomSheetProps {
   className?: string
 }
 
-/** Isi lembar berupa pesan: satu kalimat utama dan satu keterangan singkat, satu sumbu tengah. */
+/** Isi lembar berupa pesan: kartu utama berikon dan catatan singkat di bawahnya. */
 export function SheetMessage({ lead, note }: { lead: ReactNode; note?: ReactNode }) {
   return (
     <div className={styles.message}>
-      <p className={styles.lead}>{lead}</p>
-      {note && <p className={styles.note}>{note}</p>}
+      <div className={styles.leadCard}>
+        <span className={styles.leadIcon} aria-hidden="true">
+          <Icon name="flag" size={18} />
+        </span>
+        <p className={styles.lead}>{lead}</p>
+      </div>
+      {note && (
+        <div className={styles.noteCard}>
+          <Icon name="info" size={16} className={styles.noteIcon} />
+          <p className={styles.note}>{note}</p>
+        </div>
+      )}
     </div>
   )
 }

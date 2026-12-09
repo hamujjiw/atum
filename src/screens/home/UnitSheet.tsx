@@ -59,7 +59,12 @@ export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
       {unit && (
         <div className={styles.sheetBody} data-tahap={stage && tahapOf(stage)}>
           {unit.meta.goal.trim() && (
-            <p className={styles.muted}>{t.unitPassed.willCanDo(unit.meta.goal)}</p>
+            <div className={styles.goalCard}>
+              <span className={styles.goalIcon} aria-hidden="true">
+                <Icon name="flag" size={18} />
+              </span>
+              <p className={styles.goalText}>{t.unitPassed.willCanDo(unit.meta.goal)}</p>
+            </div>
           )}
           {showCafe && (
             <>

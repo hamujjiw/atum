@@ -153,13 +153,48 @@
   }
 }
 
-/* Lembar pesan (lompat tahap, tes tiket): judul, satu kalimat utama, keterangan singkat, semuanya di tengah. */
+/* Lembar pesan (lompat tahap, tes tiket): kartu info berikon yang mudah dipindai. */
 .message {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: var(--space-2);
-  text-align: center;
+}
+
+.leadCard {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.leadIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-small);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+}
+
+.noteCard {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-small);
+  background: var(--color-background-2);
+  color: var(--color-text-2);
+}
+
+.noteIcon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-text-muted);
 }
 
 .lead,
@@ -168,14 +203,15 @@
 }
 
 .lead {
-  font-size: var(--type-body);
-  font-weight: var(--type-body-weight);
-  line-height: var(--type-body-leading);
+  color: var(--color-text);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
 }
 
 .note {
   color: var(--color-text-2);
-  font-size: var(--type-caption);
-  font-weight: var(--type-caption-weight);
-  line-height: var(--type-caption-leading);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
 }

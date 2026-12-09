@@ -523,11 +523,45 @@ export function Profile() {
         onClose={() => setSheet(null)}
         title={t.profile.n5ReadinessTitle(readinessLevel ?? 'N5')}
       >
-        <ul className={styles.readinessHelp}>
-          {t.profile.n5ReadinessHelp(readinessLevel ?? 'N5').map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
+        {(() => {
+          const lines = t.profile.n5ReadinessHelp(readinessLevel ?? 'N5')
+          const icons = ['star', 'review', 'trophy'] as const
+          const cards = lines.slice(0, 3)
+          const disclaimer = lines[3]
+          return (
+            <div className={styles.readinessSheet}>
+              <ul className={styles.readinessHelp}>
+                {cards.map((line, index) => {
+                  const sep = line.indexOf(':')
+                  const label = sep > 0 ? line.slice(0, sep) : ''
+                  const body = sep > 0 ? line.slice(sep + 1).trim() : line
+                  return (
+                    <li key={line} className={styles.readinessCard}>
+                      <span className={styles.readinessIcon} aria-hidden="true">
+                        <Icon name={icons[index] ?? 'info'} size={18} />
+                      </span>
+                      <p className={styles.readinessCopy}>
+                        {label && (
+                          <strong className={styles.readinessLabel}>
+                            {label}
+                            <span className="sr-only">: </span>
+                          </strong>
+                        )}
+                        <span className={styles.readinessBody}>{body}</span>
+                      </p>
+                    </li>
+                  )
+                })}
+              </ul>
+              {disclaimer && (
+                <p className={styles.readinessNote}>
+                  <Icon name="info" size={16} className={styles.readinessNoteIcon} />
+                  <span>{disclaimer}</span>
+                </p>
+              )}
+            </div>
+          )
+        })()}
       </BottomSheet>
       <BottomSheet
         open={sheet === 'activity'}

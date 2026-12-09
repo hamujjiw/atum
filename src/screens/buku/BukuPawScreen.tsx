@@ -208,25 +208,30 @@ export function BukuPawScreen() {
                         signedIn ? (
                           <Button
                             variant="secondary"
+                            className={styles.pdfBtn}
                             loading={isBusy}
                             disabled={busyId !== null && !isBusy}
                             icon={<Icon name="download" size={16} />}
+                            aria-label={
+                              isBusy
+                                ? t.bukuPaw.downloading
+                                : isDone
+                                  ? `${t.bukuPaw.download}, ${t.bukuPaw.redownload}`
+                                  : t.bukuPaw.download
+                            }
                             onClick={() => void handleDownload(paw.pawId)}
                           >
-                            {isBusy
-                              ? t.bukuPaw.downloading
-                              : isDone
-                                ? t.bukuPaw.redownload
-                                : t.bukuPaw.download}
+                            {isBusy ? '…' : 'PDF'}
                           </Button>
                         ) : (
                           <Button
                             variant="secondary"
+                            className={styles.pdfBtn}
                             disabled
                             icon={<Icon name="lock" size={15} />}
                             aria-label={`${t.bukuPaw.download}, ${t.bukuPaw.guestTitle}`}
                           >
-                            {t.bukuPaw.download}
+                            PDF
                           </Button>
                         )
                       ) : (

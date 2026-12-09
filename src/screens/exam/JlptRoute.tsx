@@ -115,7 +115,12 @@ function SimulationPanel({ level }: { level: SimulationLevel }) {
           {t.exam.simTitle(level)}
         </h2>
         <p className={cx(hub.meta, hub.center)}>{t.exam.jlptBody(level)}</p>
-        {minutes > 0 && <p className={cx(hub.meta, hub.center)}>{t.exam.simMeta(minutes)}</p>}
+        {minutes > 0 && (
+          <span className={hub.metaPill}>
+            <Icon name="clock" size={15} />
+            {t.exam.simMeta(minutes)}
+          </span>
+        )}
         {!open ? (
           <>
             <span

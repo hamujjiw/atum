@@ -20,9 +20,15 @@ export function InstallSheet({ open, onClose }: InstallSheetProps) {
         </Button>
       }
     >
-      <ol className={styles.steps}>
-        {t.settings.installIosSteps.map((step) => (
-          <li key={step}>{step}</li>
+      <ol className={styles.steps} role="list">
+        {t.settings.installIosSteps.map((step, index) => (
+          <li key={step} className={styles.step}>
+            <span className={styles.badge}>
+              {index + 1}
+              <span className="sr-only">. </span>
+            </span>
+            <span>{step}</span>
+          </li>
         ))}
       </ol>
     </BottomSheet>
