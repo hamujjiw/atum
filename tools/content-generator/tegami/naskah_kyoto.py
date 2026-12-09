@@ -8,7 +8,7 @@ dict(id='surat-q1', limit='paw-112', stage=42, after='Kyoto tahap peta 2', sende
  paras=[
   ('こんにちは。アトムです。げんきですか。', 'Halo. Saya Atum. Apakah kamu sehat?', 'Hello. It is Atum. How are you?'),
   ('クロさんは、町家に住んでいるそうですね。', 'Katanya Kuro tinggal di rumah kayu, ya.', 'I hear you live in a townhouse, Kuro.'),
-  ('町家では、靴をぬいでからでないと家にはいれませんね。おおさかの私の家も、そうです。', 'Di rumah kayu, kalau belum lepas sepatu tidak bisa masuk. Rumah saya di Osaka juga begitu.', 'In a townhouse you cannot go in until you take off your shoes. My place in Osaka is the same.'),
+  ('町家では、靴をぬいでからでないと、はいれませんね。おおさかの私の家も、そうです。', 'Di rumah kayu, kalau belum lepas sepatu tidak bisa masuk. Rumah saya di Osaka juga begitu.', 'In a townhouse you cannot go in until you take off your shoes. My place in Osaka is the same.'),
   ('京都では、きよみずでらをちゅうしんに歩きたいです。また、いっしょに行きましょう。', 'Di Kyoto, saya mau jalan-jalan di sekitar Kiyomizudera. Lain kali, ayo pergi bareng.', 'In Kyoto I want to walk around Kiyomizudera. Let us go together next time.'),
  ],
  sign='アトムより', new=[],

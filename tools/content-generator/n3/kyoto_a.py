@@ -96,7 +96,7 @@ def s2(kanji):
           ('Pakai からでないと sesudah bentuk て untuk arti "kalau belum … tidak bisa"', 'Use からでないと after the て form to mean "not until …"'),
           ('Harus dulu', 'Not until'),
           ['nuide', 'hairemasen', 'kimeraremasen'], [
-              ('{shoes}を{nuide}からでないと{house}に{hairemasen}', 'Kalau belum melepas sepatu, tidak bisa masuk rumah.', "You can't go in the house until you take off your shoes."),
+              ('{shoes}を{nuide}からでないと、{hairemasen}', 'Kalau belum melepas sepatu, tidak bisa masuk.', "You can't go in until you take off your shoes."),
               ('{setsumeisho}を{read-te}からでないと{tsukaemasen}', 'Kalau belum membaca buku petunjuk, tidak bisa memakainya.', "You can't use it until you read the manual."),
               ('{entrance}で{shoes}を{nuide}からでないと{hairemasen}', 'Kalau belum melepas sepatu di pintu masuk, tidak bisa naik ke dalam.', "You can't step up until you take off your shoes at the entryway."),
               ('{homework}を{do-te}からでないと{part-time}は{cannot-masen}', 'Kalau belum mengerjakan PR, tidak bisa main.', "You can't play until you do your homework."),

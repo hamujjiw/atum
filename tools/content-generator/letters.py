@@ -203,6 +203,8 @@ def _sheets(lid, paras):
         size += n
         lines += rows
     sheets.append(cur)
+    if len(sheets) > 1 and len(sheets[-1]) == 1 and len(sheets[-2]) > 2:
+        sheets[-1].insert(0, sheets[-2].pop())
     # Tanda tangan selalu di lembar terakhir; kalau lembar itu melebihi batas, paragraf terakhir sebelumnya pindah ke
     # lembar baru bersama tanda tangan.
     assert sheets[-1][-1] is last

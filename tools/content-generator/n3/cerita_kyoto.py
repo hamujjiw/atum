@@ -14,7 +14,7 @@ STORIES = [
             _panel('rumah', 'Pagi di rumah kayu. Atum sudah menunggu di pintu.',
                    'Morning at the townhouse. Atum is waiting at the door.',
                    {'atum': 'cheer', 'me': 'idle'},
-                   [('atum', '靴をぬいでからでないと家にはいれませんよ。', 'Kalau belum lepas sepatu, tidak bisa masuk rumah, lho.',
+                   [('atum', '靴をぬいでからでないと、はいれませんよ。', 'Kalau belum lepas sepatu, tidak bisa masuk, lho.',
                      "You can't come in until you take off your shoes.", ['te-kara-denai-to'])]),
             _panel('jalan', 'Mereka berjalan ke arah kuil di bukit.', 'They walk toward the temple on the hill.',
                    {'atum': 'happy', 'me': 'happy'},
