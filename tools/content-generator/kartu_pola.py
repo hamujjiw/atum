@@ -1204,9 +1204,11 @@ _JP = '[\u3040-\u30ff\u4e00-\u9fff〜ー・、]'
 
 from n3.kartu_osaka import KARTU_OSAKA  # noqa: E402
 from n3.kartu_kyoto import KARTU_KYOTO  # noqa: E402
+from n3.kartu_nagoya import KARTU_NAGOYA  # noqa: E402
 
 KARTU.update(KARTU_OSAKA)
 KARTU.update(KARTU_KYOTO)
+KARTU.update(KARTU_NAGOYA)
 
 
 def _check(where, rules):

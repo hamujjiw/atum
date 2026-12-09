@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'teg
 import naskah  # noqa: E402
 import naskah_osaka  # noqa: E402
 import naskah_kyoto  # noqa: E402
+import naskah_nagoya  # noqa: E402
 
 
 SENDERS = {'atum', 'miko', 'ace', 'mochi', 'bersama'}
@@ -351,13 +352,17 @@ def _audio(text):
 
 
 def compile_paw_letters(kamus, city='osaka'):
-    """Surat kota tanpa unit lama (Osaka: tegami/naskah_osaka.py, Kyoto: tegami/naskah_kyoto.py): batasnya Paw terakhir
+    """Surat kota tanpa unit lama (Osaka: tegami/naskah_osaka.py, Kyoto: tegami/naskah_kyoto.py,
+    Nagoya: tegami/naskah_nagoya.py): batasnya Paw terakhir
     tahap peta pemicunya, diperiksa dengan kamus Paw (n3/kegiatan_osaka.py). Teks ditulis apa adanya, tanpa render
     bentuk kanji."""
     from n3.kegiatan_osaka import paw_num
     if city == 'kyoto':
         from n3.kegiatan_kyoto import LETTER_LIMIT, LETTER_STAGE
         source = naskah_kyoto.LETTERS_KYOTO
+    elif city == 'nagoya':
+        from n3.kegiatan_nagoya import LETTER_LIMIT, LETTER_STAGE
+        source = naskah_nagoya.LETTERS_NAGOYA
     else:
         from n3.kegiatan_osaka import LETTER_LIMIT, LETTER_STAGE
         source = naskah_osaka.LETTERS_OSAKA

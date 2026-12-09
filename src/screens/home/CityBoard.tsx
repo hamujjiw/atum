@@ -426,6 +426,48 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
       </>
     ),
   },
+  // Nagoya: Kastil Nagoya bertingkat dengan shachihoko emas di kiri, deret gedung Meieki di tengah, Menara TV di kanan.
+  nagoya: {
+    left: (
+      <>
+        <path
+          className={styles.skyCloud}
+          d="M92 16H122A3 3 0 0 0 122 10H116A5 5 0 0 0 107 8A5 5 0 0 0 99 10H92A3 3 0 0 0 92 16Z"
+        />
+        <path
+          className={cx(styles.skyCloud, styles.skyCloudSlow)}
+          d="M4 20H28A3 3 0 0 0 28 14H23A5 5 0 0 0 15 12A5 5 0 0 0 9 14H4A3 3 0 0 0 4 20Z"
+        />
+        <path className={styles.skyStone} d="M30 59L34 47H74L78 59Z" />
+        <path
+          className={styles.skyBack}
+          d="M38 47V40H70V47ZM35 40L42 35H66L73 40ZM42 35V30H66V35ZM40 30L46 25H62L68 30ZM46 25V20H62V25ZM44 20L50 15H58L64 20Z"
+        />
+        <path className={styles.skySun} d="M50 15L48 10L51 13ZM58 15L60 10L57 13Z" />
+        <path
+          className={styles.skyWindow}
+          d="M44 42H48V45H44ZM52 42H56V45H52ZM60 42H64V45H60ZM50 31H54V33H50Z"
+        />
+        <path className={styles.skySea} d="M0 61Q30 58 60 61T120 60Q130 59 140 60V64H0Z" />
+      </>
+    ),
+    middle: (
+      <path
+        className={styles.skyBack}
+        d="M0 64V48H14V36H24V48H34V30L42 24H50V48H60V40H74V48H86V20H96V16H104V48H116V38H130V48H142V28H154V48H166V42H180V48H192V34H200V64Z"
+      />
+    ),
+    right: (
+      <>
+        <path className={styles.skyBack} d="M8 59V48H30V59ZM62 59V44H86V59Z" />
+        <g className={styles.skyStone}>
+          <path d="M42 59L46 30H50L54 59H51L48 36L45 59ZM41 30H55V27H41ZM44 18H52V16H44ZM47 27V6H49V27Z" />
+        </g>
+        <path className={styles.skyWindow} d="M43 28H53V29H43ZM66 48H70V51H66ZM76 48H80V51H76Z" />
+        <path className={styles.skySea} d="M0 59Q24 57 48 59T96 59V64H0Z" />
+      </>
+    ),
+  },
 }
 
 export function CitySkyline({ city }: { city: string }) {
