@@ -261,7 +261,7 @@ def _build():
                     's2-write-polite',
                     'sasete-kudasai',
                     '{tomorrow}、{hayaku}{kaerasete-itadakemasenka}',
-                    'Minta izin dengan sangat sopan: besok, bolehkah saya izin pulang lebih awal?',
+                    'Minta izin sopan: besok bolehkah saya pulang lebih awal?',
                     'Ask very politely: tomorrow, could you please let me leave early?',
                 ),
                 p.write(
@@ -288,7 +288,7 @@ def _build():
                     's4-write-tetsudau',
                     'sasete-kudasai',
                     '{zaiko}の{souji}を{tetsudawasete-kudasai}',
-                    'Tawarkan bantuan dengan sopan: izinkan saya membantu membersihkan stok barang.',
+                    'Tawarkan sopan: izinkan saya bantu bersihkan stok.',
                     'Offer help politely: please let me help clean the stock area.',
                 ),
                 p.write(
@@ -324,7 +324,7 @@ def _build():
                     'palm-izin',
                     'sasete-kudasai',
                     '{tomorrow}、{hayaku}{kaerasete-itadakemasenka}',
-                    'Minta izin dengan sangat sopan: besok, bolehkah saya izin pulang lebih awal?',
+                    'Minta izin sopan: besok bolehkah saya pulang lebih awal?',
                     'Ask very politely: tomorrow, could you please let me leave early?',
                 ),
                 understand('palm-listen', 'listen', [HAYAKU_KAERU, SHOUCHI_LINE], [TENCHOU_HAKOBU, OTSUKARE_LINE], [JIYUU_ERABU, TASUKARU_LINE]),

@@ -100,7 +100,7 @@ def _build():
     # --- Langkah 3: nara (rekomendasi berdasarkan topik lawan bicara) ---
     OMIYAGE_NARA = L('{souvenir}なら、{kibidango}が{osusume}です', 'Kalau soal oleh-oleh, rekomendasinya kibidango.', 'If it is souvenirs, I recommend kibidango.', 'nara')
     TEIEN_NARA = L('{teien}なら、{korakuen}が{famous}です', 'Kalau soal taman tradisional, Korakuen yang terkenal.', 'If it is a traditional garden, Korakuen is famous.', 'nara')
-    REKISHI_NARA = L('{rekishi}なら、{okayamajou}へ{ikeba}{good}です', 'Kalau soal sejarah, sebaiknya pergi ke Kastel Okayama.', 'If you like history, you should go to Okayama Castle.', 'nara')
+    REKISHI_NARA = L('{rekishi}なら、{okayamajou}へ{ikeba}{good}です', 'Kalau soal sejarah, sebaiknya ke Kastel Okayama.', 'If you like history, you should go to Okayama Castle.', 'nara')
     ATARI_NARA = L('{this-n}{atari}なら、{rentasaikuru}が{convenient}です', 'Kalau di sekitar sini, sewa sepeda sangat praktis.', 'Around this area, a rental bicycle is convenient.', 'nara')
     SETO_NARA = L('{sea}の{scenery}なら、{setooohashi}が{osusume}です', 'Kalau soal pemandangan laut, rekomendasinya Jembatan Seto Ohashi.', 'For ocean views, Seto Ohashi Bridge is recommended.', 'nara')
     KAWAI_NARA = L('{okayamajou}へ{go-v}なら、{bridge-n}を{watareba}{near}です', 'Ke Kastel Okayama lebih dekat lewat jembatan.', 'To Okayama Castle, crossing the bridge is closer.', 'nara')

@@ -95,7 +95,7 @@ def _build():
     AJI_GOOD = L('{momo}の{aji}は{delicious}です', 'Rasa buah persiknya enak.', 'The peach flavor is delicious.', None)
 
     # --- Langkah 3: mou-kanou-neg & tempat ---
-    MOU_TABE_NG = L('{onaka-ippai}です、{already}{taberaremasen}', 'Saya sudah kenyang sekali, sudah tidak bisa makan lagi.', "I'm completely full, I can't eat anymore.", 'mou-kanou-neg')
+    MOU_TABE_NG = L('{onaka-ippai}です、{already}{taberaremasen}', 'Saya sudah sangat kenyang, tak bisa makan lagi.', "I'm completely full, I can't eat anymore.", 'mou-kanou-neg')
     YOKATTARA_KIBI = L('{yokattara}{kibidango}が{taberaremasu}よ', 'Kalau mau, kamu bisa makan kibidango lho.', 'If you like, you can have some kibidango.', 'mou-kanou-neg')
     EKI_KAEMASU = L('{station}で{kibidango}と{momo}が{kaemasu}', 'Di stasiun bisa beli kibidango dan buah persik.', 'You can buy kibidango and peaches at the station.', 'kanou')
     MOU_NOMI_NG = L('{already}{taberaremasen}', 'Saya sudah tidak sanggup makan lagi.', "I can't eat anymore.", 'mou-kanou-neg')

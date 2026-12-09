@@ -45,7 +45,7 @@
       "type": "L04",
       "instruction": "Pilih kalimat yang pas",
       "prompt": {
-        "id": "Suara TV tetangga terdengar sampai larut malam. Kamu bercerita ke pengelola apartemen:"
+        "id": "TV tetangga berisik larut malam. Lapor ke pengelola:"
       },
       "choices": [
         "テレビの音を小さくしてほしいです。",
@@ -136,43 +136,43 @@
       "id": "e10",
       "type": "L06",
       "prompt": {
-        "jp": "へんじをください。",
-        "audioText": "へんじをください"
+        "jp": "じてんしゃはちゅうしゃじょうにおいてください。",
+        "audioText": "じてんしゃはちゅうしゃじょうにおいてください"
       },
-      "tokens": ["Tolong", "balas", "ya"],
-      "distractors": ["harga", "pengantaran", "cucian"],
-      "items": ["vocab:henji"]
+      "tokens": ["Tolong", "taruh", "sepeda", "di", "tempat", "parkir"],
+      "distractors": ["pengantaran", "harga", "perut"],
+      "items": ["pattern:te-kudasai", "vocab:jitensha", "vocab:chuushajou", "vocab:okimasu-put"]
     },
     {
       "id": "e11",
       "type": "L03",
       "prompt": {
-        "jp": "ドアにふざいひょうがありました。",
-        "audioText": "ドアにふざいひょうがありました"
+        "jp": "荷物のひょうじをよく読んでください。",
+        "audioText": "にもつのひょうじをよくよんでください"
       },
       "choices": [
-        "Ada kertas pemberitahuan kiriman di pintu.",
-        "Saya pergi ke kantor pos membawa kertas pemberitahuan.",
-        "Ada kertas pemberitahuan, jadi paketnya pasti sudah datang."
+        "Tolong baca baik-baik keterangan di paketnya.",
+        "Tolong ajari saya lagu Jepang.",
+        "Jangan taruh barang di sini."
       ],
-      "answer": "Ada kertas pemberitahuan kiriman di pintu.",
-      "items": ["vocab:doa", "vocab:fuzaihyou", "vocab:arimasu"]
+      "answer": "Tolong baca baik-baik keterangan di paketnya.",
+      "items": [
+        "pattern:te-kudasai",
+        "vocab:nimotsu",
+        "vocab:hyouji",
+        "vocab:yoku",
+        "vocab:yomimasu"
+      ]
     },
     {
       "id": "e12",
       "type": "L06",
       "prompt": {
-        "id": "Saya ingin minta tolong dipinjami sepeda."
+        "id": "Bukan berarti selalu terlambat."
       },
-      "tokens": ["じてんしゃ", "を", "貸して", "もらいたい", "んですが"],
-      "distractors": ["へんじ", "に"],
-      "items": [
-        "pattern:te-moraitai",
-        "pattern:ndesuga",
-        "vocab:jitensha",
-        "vocab:kashimasu",
-        "vocab:moraimasu"
-      ]
+      "tokens": ["いつ", "も", "遅れる", "わけではありません"],
+      "distractors": ["ねだん", "は"],
+      "items": ["pattern:wake-dewa-arimasen", "vocab:itsu", "vocab:okuremasu"]
     },
     {
       "id": "e13",
@@ -216,16 +216,16 @@
       "id": "e16",
       "type": "L03",
       "prompt": {
-        "jp": "じてんしゃはちゅうしゃじょうにおいてください。",
-        "audioText": "じてんしゃはちゅうしゃじょうにおいてください"
+        "jp": "はいたつは六時のはずです。",
+        "audioText": "はいたつはろくじのはずです"
       },
       "choices": [
-        "Tolong taruh sepeda di tempat parkir.",
-        "Hari ini jangan berendam.",
-        "Biar saya yang bayar celemeknya."
+        "Pengantarannya seharusnya jam enam.",
+        "Surat sudah diposkan kemarin, harusnya sampai.",
+        "Nenek sebelah selalu di rumah, mustahil pergi."
       ],
-      "answer": "Tolong taruh sepeda di tempat parkir.",
-      "items": ["pattern:te-kudasai", "vocab:jitensha", "vocab:chuushajou", "vocab:okimasu-put"]
+      "answer": "Pengantarannya seharusnya jam enam.",
+      "items": ["pattern:hazu-desu", "vocab:haitatsu"]
     },
     {
       "id": "e17",
@@ -265,37 +265,28 @@
       "id": "e19",
       "type": "L06",
       "prompt": {
-        "jp": "きらいなわけではありません。",
-        "audioText": "きらいなわけではありません"
+        "jp": "あしたはるすです。",
+        "audioText": "あしたはるすです"
       },
-      "tokens": ["Bukan", "berarti", "saya", "tidak", "suka"],
-      "distractors": ["pengantaran", "harga", "memperlihatkan"],
-      "items": ["pattern:wake-dewa-arimasen", "vocab:kirai"],
+      "tokens": ["Besok", "saya", "tidak", "di", "rumah"],
+      "distractors": ["pengantaran", "harga", "membayar"],
+      "items": ["vocab:ashita", "vocab:rusu"],
       "bare": true
     },
     {
       "id": "e20",
       "type": "L03",
       "prompt": {
-        "jp": "雨がふったら、せんたくものを中に入れてほしいです。",
-        "audioText": "あめがふったら、せんたくものをなかにいれてほしいです"
+        "jp": "ふざいひょうを持って、ゆうびんきょくに行きます。",
+        "audioText": "ふざいひょうをもって、ゆうびんきょくにいきます"
       },
       "choices": [
-        "Kalau hujan turun, saya ingin kamu memasukkan cucian ke dalam.",
-        "Tolong masukkan cucian ke dalam.",
-        "Kalau hujan, ayo nonton film di rumah."
+        "Saya pergi ke kantor pos membawa kertas pemberitahuan.",
+        "Saya pergi makan ke stasiun.",
+        "Saya memasukkan surat ke kotak pos."
       ],
-      "answer": "Kalau hujan turun, saya ingin kamu memasukkan cucian ke dalam.",
-      "items": [
-        "pattern:tara",
-        "pattern:te-hoshii",
-        "vocab:ame",
-        "vocab:furimasu",
-        "vocab:sentakumono",
-        "vocab:naka",
-        "vocab:iremasu",
-        "vocab:hoshii"
-      ],
+      "answer": "Saya pergi ke kantor pos membawa kertas pemberitahuan.",
+      "items": ["vocab:fuzaihyou", "vocab:mochimasu", "vocab:yuubinkyoku", "vocab:ikimasu"],
       "bare": true
     }
   ]

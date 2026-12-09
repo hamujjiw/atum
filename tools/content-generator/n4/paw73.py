@@ -65,7 +65,7 @@ def _build():
     ]
 
     NERU = L('{hayaku}{neyou}としましたが、{nemuremasendeshita}',
-             'Saya mencoba tidur lebih awal, tapi tidak bisa tidur.',
+             'Saya coba tidur lebih awal, tapi tak bisa tidur.',
              'I tried to go to sleep early, but I could not sleep.', 'you-to-suru')
     SHASHIN = L('{photo}を{torou-v}としましたが、{rain}が{furidashimashita}',
                 'Saya mau memotret, tapi hujan tiba-tiba turun.',
@@ -100,7 +100,7 @@ def _build():
                'Malam hari saya membiasakan diri tidak minum kopi.',
                'I make it a rule not to drink coffee at night.', 'koto-ni-shiteiru')
     KENKOU = L('{kenkou}のために{every-day}{walk-v}{kotonishiteimasu}',
-               'Demi kesehatan, saya biasakan jalan kaki setiap hari.',
+               'Demi kesehatan, saya biasakan jalan kaki tiap hari.',
                'For my health, I make it a habit to walk every day.', 'koto-ni-shiteiru')
 
     KAFE = L('{kafe}から{friend}に{denwashiyou}としました',

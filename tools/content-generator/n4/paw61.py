@@ -83,34 +83,34 @@ def _build():
                      'Saya memutuskan menyewa apartemen.',
                      'I decided to rent an apartment.', 'koto-ni-suru')
     MACHI_ARUKU = L('{friend}と{kobe}の{town}を{walk-v}{kotonishimashita}',
-                    'Saya memutuskan jalan-jalan di kota Kobe bersama teman.',
+                    'Saya putuskan jalan-jalan di Kobe bersama teman.',
                     'I decided to walk around Kobe with a friend.', 'koto-ni-suru')
 
     TENKIN_NARU = L('{tenkin}で{kobe}へ{hikkosu-v}{kotoninarimashita}',
                     'Karena pindah tugas, saya jadi pindah ke Kobe.',
                     'Because of a job transfer, I am moving to Kobe.', 'koto-ni-naru')
     KEIYAKU_NARU = L('{ooya}と{keiyaku-suru}{kotoninarimashita}',
-                     'Diputuskan saya tanda tangan kontrak dengan pemilik rumah.',
+                     'Diputuskan saya kontrak dengan pemilik rumah.',
                      'It was decided I sign a contract with the landlord.', 'koto-ni-naru')
     KAISHA_NARU = L('{kobe}の{company}で{work-v}{kotoninarimashita}',
-                    'Sudah diputuskan saya bekerja di perusahaan di Kobe.',
+                    'Sudah diputuskan saya kerja di perusahaan Kobe.',
                     'It has been decided that I work at a company in Kobe.', 'koto-ni-naru')
 
     HIKKOSU_YOTEI = L('{next-week}{hikkosu-v}{yotei}です',
                       'Saya dijadwalkan pindah minggu depan.',
                       'I am scheduled to move next week.', 'yotei-da')
     KEIYAKU_YOTEI = L('{sat}に{ooya}と{keiyaku-suru}{yotei}です',
-                      'Sabtu saya dijadwalkan kontrak dengan pemilik rumah.',
+                      'Sabtu saya jadwalkan kontrak dengan pemilik.',
                       'Saturday I am set to sign a contract with the landlord.', 'yotei-da')
     KAISHA_YOTEI = L('{next-month}から{kobe}の{company}で{work-v}{yotei}です',
-                     'Bulan depan saya dijadwalkan kerja di perusahaan Kobe.',
+                     'Bulan depan dijadwalkan kerja di kantor Kobe.',
                      'Next month I am set to work at a company in Kobe.', 'yotei-da')
     JISUI_YOTEI = L('{shinkyo}では{every-day}{jisui-suru}{yotei}です',
                     'Di rumah baru saya berencana masak sendiri setiap hari.',
                     'At the new home I plan to cook for myself every day.', 'yotei-da')
 
     FUDOUSAN_SURU = L('{fudousanya}で{apartment}を{borrow-v}{kotonishimashita}',
-                      'Saya memutuskan menyewa apartemen lewat agen properti.',
+                      'Saya putuskan sewa apartemen lewat agen.',
                       'I decided to rent an apartment through a real estate agent.', 'koto-ni-suru')
     HITORI_SURU = L('{kobe}で{hitorigurashi}を{do-v}{kotonishimashita}',
                     'Saya memutuskan hidup sendiri di Kobe.',

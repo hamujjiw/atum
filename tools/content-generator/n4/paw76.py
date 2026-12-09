@@ -101,7 +101,7 @@ def _build():
               'Padahal cuacanya bagus, hujan tiba-tiba turun.',
               'Even though the weather was nice, it started to rain.', 'noni-padahal')
     NARETA = L('{kobe}に{nareta}{noni}、{hikkosu-v}{kotoninarimashita}',
-               'Padahal sudah terbiasa dengan Kobe, saya harus pindah.',
+               'Padahal sudah terbiasa di Kobe, harus pindah.',
                'Just when I got used to Kobe, I have to move.', 'noni-padahal')
 
     OSEWA = L('{osewaninarimashita}、{again-adv}{aeru}{toiidesune}',

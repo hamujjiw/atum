@@ -106,7 +106,7 @@ benri = adj_na('benri', 'べんり', meaning='praktis, mudah dijangkau', english
 for _a in ('vocab:yasui', 'vocab:chikai', 'vocab:oishii', 'vocab:hiroi', 'vocab:takai', 'vocab:tooi'):
     compound(_a, 'base', 'し', '{m}, lagi pula', '{m}, and also')
 
-RYOKAN_SHI = S('このりょかんは安いし、駅から近いし、いいですね。', 'Penginapan ini murah, dekat dari stasiun pula. Bagus, ya.',
+RYOKAN_SHI = S('このりょかんは安いし、駅から近いし、いいですね。', 'Penginapan ini murah & dekat stasiun. Bagus, ya.',
                "This inn is cheap and close to the station. It's nice.", [SHI])
 OKAYAMA_SHI = S('岡山はしずかだし、きれいだし、好きです。', 'Saya suka Okayama, tenang dan indah pula.',
                 'I like Okayama. It is quiet, and pretty too.', [SHI, GA_SUKI])
@@ -128,7 +128,7 @@ HIMA_KARA = S('きょうはひまだから、カフェに行きませんか。',
 MOMO_OISHII = S('岡山のももは大きくておいしいです。', 'Persik Okayama besar dan enak.', 'Okayama peaches are big and tasty.')
 
 CARD_SHI = card('〜し、〜し・それに',
-                'し dipakai untuk menyebut beberapa alasan sekaligus: 安いし、近いし. Setelah kata benda dan kata sifat -na pakai だし. それに menambah satu alasan lagi di kalimat berikutnya.',
+                'し menyebut beberapa alasan sekaligus (kata benda/sifat -na pakai だし). それに menambah alasan di kalimat berikut.',
                 'し lists several reasons at once: 安いし、近いし. After nouns and na-adjectives use だし. それに adds one more reason in the next sentence.',
                 [RYOKAN_SHI, SORENI_MOMO])
 CARD_KARA_F = card('(biasa)から、〜',
@@ -195,7 +195,7 @@ HEYA_HIROI = S('へやも広いし、しずかだし、ここがいいです。'
 
 
 def _r_dono(s):
-    reply(s, 'Temanmu bertanya penginapan mana yang bagus. Menurutmu yang ini, karena murah dan dekat stasiun:',
+    reply(s, 'Rekomendasikan penginapan ini (murah & dekat stasiun):',
           'Your friend asks which inn is good. You think this one, since it is cheap and near the station:',
           DONO_RYOKAN, RYOKAN_SHI, [RYOKAN_TAKAI, TSUKARETA_KARA])
 
@@ -272,7 +272,7 @@ CARD_TE_KEADAAN2 = card('Vています (keadaan)',
                         'Verbs like あく, しまる, こわれる + ています describe a state that still holds: ドアがあいています means the door is (now) open.',
                         [DOA_AITE, KOWARETE])
 CARD_TEARU = card('Vてあります',
-                  'てあります memakai kata kerja yang dilakukan orang (あける, 書く, おく) dan bendanya ditandai が: まどがあけてあります artinya jendelanya sudah dibuka seseorang, biasanya dengan sengaja.',
+                  'てあります menunjukkan hasil perbuatan sengaja seseorang (benda ditandai が), mis. jendela sudah dibuka.',
                   'てあります uses verbs people do (あける, 書く, おく), with the thing marked by が: まどがあけてあります means someone has opened the window, usually on purpose.',
                   [MADO_AKETE_ARU, NAMAE_KAITE_ARU])
 
@@ -324,7 +324,7 @@ compound('vocab:yoyakushimasu', 'te', 'おきました', 'sudah {m} lebih dulu',
 compound('vocab:akemasu', 'te', 'おきましょうか', 'bagaimana kalau {m} dulu?', 'shall I {m} for now?')
 
 CARD_TEOKU = card('Vておきます',
-                  'ておきます artinya melakukan sesuatu lebih dulu sebagai persiapan: きっぷを買っておきます (beli tiketnya duluan). Bisa juga berarti membiarkan dalam keadaan itu.',
+                  'ておきます = melakukan sesuatu lebih dulu sebagai persiapan, atau membiarkan dalam keadaan itu.',
                   'ておきます means doing something ahead of time to get ready: きっぷを買っておきます (buy the tickets in advance). It can also mean leaving something as it is.',
                   [KIPPU_KATTE_OKU, RYOKAN_YOYAKU])
 

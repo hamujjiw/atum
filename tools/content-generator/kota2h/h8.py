@@ -129,7 +129,7 @@ DASANAIDE = S('ここでケータイを出さないでください。', 'Jangan 
               [NAIDE])
 ITSU_KAESU = S('いつかえしますか。', 'Kapan kamu mengembalikannya?', 'When will you return it?')
 
-T_DONT_FORGET = SC('Temanmu sakit dan kamu pulang dulu. Kamu mengingatkan dia agar tidak lupa minum obat ...',
+T_DONT_FORGET = SC('Ingatkan temanmu yang sakit agar tak lupa minum obat:',
                    "Your friend is sick and you're heading home. You remind them not to forget their medicine ...",
                    WASURENAIDE, [KUSURI_NONDA, SHINPAI_SHINAIDE])
 T_NO_BATH = R('Kamu bertanya ke dokter apakah boleh berendam malam ini. Dokter bilang:',
@@ -312,7 +312,7 @@ CARD_KOTO = card('Vことができます',
 
 T_CAN_COOK = R('Ibu asrama bertanya. Kamu bisa masak sedikit:', 'The dorm manager asks. You can cook a little:',
                RYOURI_DEKIRU_Q, SUKOSHI_DEKIRU, [NIHONGO_DEKIRU, EIGO_DEKINAI])
-T_CAN_SWIM = SC('Temanmu khawatir kamu tidak bisa berenang di Miyajima. Kamu bilang kamu bisa berenang ...',
+T_CAN_SWIM = SC('Bilang ke temanmu bahwa kamu bisa berenang:',
                 "Your friend worries you can't swim at Miyajima. You say you can swim ...",
                 OYOGU_KOTO, [UTA_UTAU, KARAOKE_KOTO])
 T_READ_KANJI_Q = R('Pak Tanaka menunjuk menu berkanji dan bertanya. Kamu bisa membaca sedikit:',
@@ -408,10 +408,10 @@ MICHI_OSHIETE = S('駅までの道をおしえてください。', 'Tolong beri 
 SHINGOU_TO = S('しんごうがあおになると、行きます。', 'Kalau lampunya hijau, kita jalan.', 'When the light turns green, we go.',
                [TO_COND])
 
-T_PRESS = SC('Di depan mesin tiket, kamu menjelaskan ke temanmu bahwa tiket keluar kalau tombol ini ditekan ...',
+T_PRESS = SC('Jelaskan ke teman: tekan tombol ini agar tiket keluar:',
              'At the ticket machine, you explain to your friend that the ticket comes out when you press this button ...',
              OSU_TO, [BOTAN_OSHITE, KIPPU_DERU])
-T_WAY = SC('Kamu tersesat dan tidak tahu jalan ke stasiun. Kamu bertanya ke orang di jalan ...',
+T_WAY = SC('Tersesat, tanyakan jalan ke stasiun:',
            "You're lost and don't know the way to the station. You ask someone on the street ...",
            MICHI_OSHIETE, [MICHI_WAKARANAI, MASSUGU_TO])
 T_STRAIGHT = R('Turis bertanya jalan ke stasiun. Stasiunnya lurus saja:', 'A tourist asks the way to the station. It is straight ahead:',
@@ -447,7 +447,7 @@ GANBARIMASU = S('はい、がんばります。', 'Ya, saya akan berusaha.', "Ye
 P_NIHONGO_GANBARU = S('にほんごをがんばります。', 'Saya akan berusaha belajar bahasa Jepang.',
                       "I'll do my best at Japanese.")
 
-P_TRAM_HOW = SC('Kamu mau naik trem di Hiroshima, tapi belum tahu cara beli tiketnya. Kamu bertanya ke petugas ...',
+P_TRAM_HOW = SC('Tanyakan ke petugas cara beli tiket trem:',
                 "You want to ride the Hiroshima streetcar but don't know how to buy a ticket. You ask the staff ...",
                 P_DENSHA_KIPPU, [DOUYATTE_KAU, DOCHIRA_BOTAN])
 P_TRAM_A = R('Petugas menjelaskan cara memakai mesinnya:', 'The staff explains how to use the machine:',

@@ -54,7 +54,7 @@ RAKU_EKI = S('えきが近いので、毎日らくです。', 'Stasiunnya dekat,
              'The station is close, so every day is easy.')
 
 CARD_SHITA = card('V(kamus)ことにしました・ことにしています',
-                  'ことにしました artinya keputusan sudah kamu ambil sendiri: 引っ越すことにしました. Bandingkan dengan つもりです, yang baru niat dan belum pasti. ことにしています artinya aturan yang kamu pegang sendiri: 六時におきることにしています.',
+                  'ことにしました = keputusan yang kamu ambil sendiri. ことにしています = aturan rutin yang kamu pegang sendiri.',
                   'ことにしました means you made the decision yourself: 引っ越すことにしました. Compare つもりです, which is only a plan and not settled yet. ことにしています means a rule you keep for yourself: 六時におきることにしています.',
                   [HIKKOSU, TSUMORI_HIKKOSU, MAIASA])
 
@@ -109,7 +109,7 @@ KAGU_KAU = S('かぐは来週買うことにしました。', 'Saya memutuskan m
              'I decided to buy furniture next week.', [SHITA])
 
 CARD_NATTA = card('V(kamus)ことになりました',
-                  'ことになりました artinya hal itu sudah ditentukan, biasanya oleh orang lain atau keadaan: しごとでこうべに行くことになりました. Kalau kamu sendiri yang memutuskan, pakai ことにしました.',
+                  'ことになりました = sudah ditentukan (oleh orang lain/keadaan). Kalau keputusan sendiri, pakai ことにしました.',
                   "ことになりました means it's been settled, usually by someone else or by circumstances: しごとでこうべに行くことになりました. If you decided it yourself, use ことにしました.",
                   [SHIGOTO, HIKKOSU])
 
@@ -233,7 +233,7 @@ zettai = word('zettai', 'ぜったい', meaning='pasti, sama sekali', english='d
 
 YORU_SHIZUKA = S('よるはしずかにするようにしています。', 'Malam hari saya berusaha tidak berisik.',
                  'At night I try to keep quiet.', [YS])
-YORU_OTO = S('よるは大きいおとを出さないようにしてください。', 'Tolong usahakan tidak membuat suara keras di malam hari.',
+YORU_OTO = S('よるは大きいおとを出さないようにしてください。', 'Usahakan tidak berisik di malam hari.',
              'Please try not to make loud noises at night.', [YK])
 NIHONGO = S('毎日、日本語で話すようにしています。', 'Saya berusaha bicara bahasa Jepang setiap hari.',
             'I try to speak Japanese every day.', [YS])
@@ -249,7 +249,7 @@ ZETTAI = S('ぜったいにわすれないでください。', 'Jangan sampai lu
 ZETTAI_JIKAN = S('時間はぜったいにまもります。', 'Saya pasti tepat waktu.', "I'll definitely be on time.")
 
 CARD_YS = card('V(kamus/nai)ようにしています・ようにしてください',
-               'ようにしています artinya kamu berusaha supaya sesuatu jadi kebiasaan: 早くねるようにしています. Beda dengan ことにしています, yang aturannya sudah pasti. ようにしてください dipakai untuk minta orang lain berusaha. Ingat ように、〜 (supaya): わすれないように、メモします.',
+               'ようにしています = berusaha membiasakan diri. ようにしてください = minta orang lain berusaha melakukannya.',
                'ようにしています means you make an effort so something becomes a habit: 早くねるようにしています. Unlike ことにしています, which is a fixed rule. ようにしてください asks someone else to make that effort. Remember ように、〜 (so that): わすれないように、メモします.',
                [HAYAKU_NERU, YORU_OTO, WASURENAI])
 
@@ -265,7 +265,7 @@ lesson(
 
 @exam_extra
 def _s_yoru(s):
-    scene(s, 'Tetangga bertanya kenapa apartemenmu selalu sepi di malam hari. Kamu menjelaskan kebiasaanmu:',
+    scene(s, 'Tetangga tanya kenapa kamarmu sepi malam hari:',
           'A neighbor asks why your apartment is always quiet at night. You explain your habit:', YORU_SHIZUKA,
           [YORU_OTO, ZETTAI])
 
@@ -302,7 +302,7 @@ WAKETE_SUTERU = S('ごみはわけてすてるようにしています。', 'Say
                   'I try to sort my trash before throwing it out.', [YS])
 
 CARD_NATTEIRU = card('V(kamus/nai)ことになっています',
-                     'ことになっています artinya aturan yang sudah berlaku dari dulu, misalnya aturan lingkungan: ごみは朝出すことになっています. ことになりました dipakai untuk keputusan yang baru saja ditentukan.',
+                     'ことになっています = aturan/kebiasaan yang sudah berlaku. Beda dengan ことになりました (keputusan baru).',
                      'ことになっています means a rule that is already in place, like a neighborhood rule: ごみは朝出すことになっています. ことになりました is for something that was just settled.',
                      [GOMI_ASA, RAISHUU])
 
@@ -333,7 +333,7 @@ RUURU_MAMORU = S('ルールをまもるようにしてください。', 'Tolong 
 KAIRAN_YOMU = S('かいらんばんを読むようにしています。', 'Saya berusaha membaca papan edaran warga.',
                 'I try to read the neighborhood circular.', [YS])
 KAIRAN_TONARI = S('かいらんばんは、読んだらとなりのいえに持って行くことになっています。',
-                  'Aturannya, papan edaran dibawa ke rumah sebelah setelah dibaca.',
+                  'Aturannya, papan edaran diteruskan ke tetangga.',
                   'The rule is to take the circular next door after you read it.', [NATTEIRU])
 
 lesson(

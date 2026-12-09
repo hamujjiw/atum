@@ -232,7 +232,7 @@ P_HELP_BAG = SC('Kamu tiba di hotel dengan koper berat. Kamu minta tolong ke pet
 P_OFFER = SC('Seorang nenek membawa barang banyak di lobi. Kamu menawarkan bantuan ...',
              'An elderly woman is carrying a lot of bags in the lobby. You offer to help ...',
              P_TETSUDAIMASU, [P_NIMOTSU_TETSUDAU, CHOTTO_MATTE])
-P_MAP = SC('Petugas hotel bilang Miyajima indah. Kamu ingin melihat fotonya dulu. Kamu bilang ...',
+P_MAP = SC('Bilang kamu ingin melihat foto Miyajima dulu:',
            'The clerk says Miyajima is beautiful. You want to see a picture first. You say ...',
            P_CHIZU_MISETE, [MENYUU_MISETE, KAITE])
 P_HOTEL_NAME = SC('Kamu takut lupa nama hotelnya. Kamu minta petugas menuliskannya ...',
@@ -296,10 +296,10 @@ HEYA_HAIRU = S('へやに入ります。', 'Saya masuk ke kamar.', "I'm going in
 SUMIMASEN_KARIRU = S('すみません、トイレをかりてもいいですか。', 'Permisi, bolehkah saya numpang ke toilet?',
                      'Excuse me, may I use the restroom?', [TEMOII])
 
-T_PHOTO = SC('Di museum, kamu mau memotret lukisan, tapi belum yakin boleh atau tidak. Kamu bertanya ke petugas ...',
+T_PHOTO = SC('Di museum, tanyakan ke petugas apakah boleh foto:',
              "At the museum, you want to photograph a painting but aren't sure it's allowed. You ask the staff ...",
              SHASHIN_TOTTEMO, [SHASHIN_TORU, TOTTEMO_II])
-T_SEAT = R('Di kereta, seseorang menunjuk kursi kosong di sebelahmu dan bertanya. Kamu mempersilakan:',
+T_SEAT = R('Seseorang tanya kursi kosong di sebelahmu. Jawab:',
            'On the train, someone points at the empty seat next to you and asks. You let them:',
            SUWATTEMO, HAI_DOUZO, [SUWATTE_KUDASAI, KAETTEMO])
 T_UMBRELLA = SC('Hujan turun dan kamu tidak bawa payung. Kamu bertanya ke petugas hotel ...',
@@ -352,10 +352,10 @@ OFURO_HAITTEMO = S('今おふろに入ってもいいですか。', 'Bolehkah sa
 T_NO_PHOTO = R('Kamu mengangkat kamera di dalam kuil. Petugas bilang:', 'You raise your camera inside the shrine. The staff says:',
                SHASHIN_DAME, S('すみません。わかりました。', 'Maaf. Saya mengerti.', "Sorry. I understand."),
                [SHASHIN_TOTTEMO, TOTTEMO_II])
-T_TRAIN_CALL = SC('Teman barumu dari luar negeri mau menelepon di kereta. Kamu memberi tahu aturannya ...',
+T_TRAIN_CALL = SC('Teman mau menelepon di kereta. Beri tahu aturannya:',
                   'Your new friend from abroad wants to make a call on the train. You tell them the rule ...',
                   DENWA_DAME, [DENWA_SURU, KEITAI_TSUKAU])
-T_ONSEN = SC('Di onsen, temanmu mau langsung masuk bak. Kamu bilang dia harus membasuh badan dulu ...',
+T_ONSEN = SC('Di onsen, ingatkan temanmu membasuh badan dulu:',
              'At the hot spring, your friend wants to jump straight into the bath. You tell them to wash first ...',
              KARADA_ARAU, [OFURO_HAITTEMO, OFURO_ATSUI])
 

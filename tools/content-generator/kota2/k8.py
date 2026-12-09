@@ -66,7 +66,7 @@ SHITSUREI_ITASHI = S('しつれいいたします。', 'Mohon izin, permisi.', '
 DOCHIRA_KARA = S('どちらからいらっしゃいましたか。', 'Anda datang dari mana?', 'Where are you from?')
 
 CARD_KENJOU = card('まいります・おります・いたします',
-                   'Untuk merendahkan diri di depan orang yang dihormati, pakai kata khusus untuk kegiatanmu sendiri: 来ます・行きます → まいります, います → おります, します → いたします, 言います (nama) → もうします.',
+                   'Bentuk rendah hati khusus untuk dirimu sendiri: 来ます/行きます → まいります, います → おります, します → いたします, 言います → もうします.',
                    'To be humble in front of people you respect, use special words for your own actions: 来ます・行きます → まいります, います → おります, します → いたします, 言います (your name) → もうします.',
                    [INDONESHIA_MAIRI, KIMU_MOUSHIMASU])
 
@@ -260,7 +260,7 @@ HAJIMETA_BAKARI = S('このアプリははじめたばかりです。', 'Saya ba
                     "I've only just started using this app.", [BAKARI])
 
 CARD_BAKARI = card('Vたばかりです',
-                   'たばかりです artinya baru saja, dan terasa masih baru bagi pembicara: 来たばかりです (baru saja datang). Bisa beberapa jam atau beberapa bulan lalu, asal masih terasa baru.',
+                   'たばかりです = baru saja (menurut perasaan pembicara, bisa beberapa jam hingga beberapa bulan lalu).',
                    'たばかりです means have just, and it still feels recent to the speaker: 来たばかりです (I just came). It can be hours or months ago, as long as it feels new.',
                    [KITA_BAKARI, KATTA_BAKARI])
 
@@ -292,7 +292,7 @@ OKAYAMA_IRU_AIDA = S('岡山にいるあいだに、いろいろな人に会い�
                      'While I was in Okayama, I met all kinds of people.', [AIDANI])
 
 CARD_AIDANI = card('V(ている)あいだに・Nのあいだに',
-                   'あいだに artinya selama atau sementara: 日本にいるあいだに (selama di Jepang). Kegiatan sesudahnya terjadi di dalam rentang waktu itu. Kata benda memakai の: なつやすみのあいだに.',
+                   'あいだに = selama/sementara (kejadian berlangsung di dalam rentang waktu itu). Kata benda pakai の.',
                    'あいだに means while or during: 日本にいるあいだに (while I am in Japan). The next action happens inside that span. Nouns take の: なつやすみのあいだに.',
                    [NIHON_IRU_AIDA, NATSUYASUMI_AIDA])
 
@@ -339,7 +339,7 @@ def _r_kiwotsukete(s):
 
 
 def _s_deru(s):
-    scene(s, 'Temanmu menelepon saat kamu sudah di depan gerbang. Kamu bilang baru mau berangkat.',
+    scene(s, 'Teman menelepon di depan gerbang. Bilang baru berangkat:',
           "Your friend calls when you're already at the gate. You say you're just about to leave.", DERU_TOKORO,
           [TSUITA_TOKORO, KITA_BAKARI])
 

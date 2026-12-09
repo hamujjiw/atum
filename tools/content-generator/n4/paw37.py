@@ -262,7 +262,7 @@ def _build():
                     's4-write-oritai',
                     'ndesuga',
                     '{korakuen}で{oritai}んですが、{tsugi}ですか',
-                    'Tanya dengan halus apakah kamu harus turun di halte berikutnya untuk ke Korakuen.',
+                    'Tanya halus: apakah ke Korakuen turun di halte berikut?',
                     'Softly ask if Korakuen is the next stop.',
                 ),
             ],

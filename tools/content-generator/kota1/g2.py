@@ -57,7 +57,7 @@ CARD_WD = card('わたしは N です',
                'To say your name, say わたしは, then the name, then です. Here は is read "wa".',
                [W_RINA, W_KIM])
 
-T_FIRST = SC('Hari pertama di asrama. Kamu bertemu teman baru dan mulai memperkenalkan diri. Kamu bilang ...',
+T_FIRST = SC('Hari pertama di asrama. Perkenalkan dirimu:',
              'First day at the dorm. You meet someone new and start introducing yourself. You say ...',
              HAJIME, [OYASUMI, ITTERASSHAI])
 T_REPLY_YORO = R('Pak Tanaka memperkenalkan diri:', 'Mr. Tanaka introduces himself:',
@@ -373,7 +373,7 @@ P_HOW_ARE_YOU = R('Pak Tanaka bertanya:', 'Mr. Tanaka asks:', GENKI_Q, HAI_GENKI
 P_CLASS_INTRO = SC('Namamu Sakura. Kamu memperkenalkan diri ke teman sekelas. Kamu mulai dengan ...',
                    'Your name is Sakura. You introduce yourself to a classmate. You start with ...',
                    H_SAKURA, [SAKURA_Q, HAI_SAKURA])
-P_SPEAK_LITTLE = SC('Gurumu bertanya apakah kamu bisa bahasa Jepang. Kamu baru bisa sedikit. Kamu bilang ...',
+P_SPEAK_LITTLE = SC('Guru tanya kemampuan bahasa Jepangmu (baru sedikit):',
                     'Your teacher asks if you understand Japanese. You only know a little. You say ...',
                     HAI_SUKOSHI, [IIE_WAKARANAI, HAI_GENKI])
 P_ASK_JOB = SC('Kamu mau tahu apakah teman barumu mahasiswa. Kamu bertanya ...',

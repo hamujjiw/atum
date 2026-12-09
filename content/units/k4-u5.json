@@ -9,7 +9,7 @@
             {
               "kind": "pattern",
               "title": "(sifat/kamus)うちに・V(nai)うちに",
-              "body": "うちに artinya selagi keadaannya masih begitu, sebelum berubah: あたたかいうちに食べてください. Bentuk ないうちに berarti sebelum sesuatu keburu terjadi: 雨がふらないうちに帰りましょう. Bandingkan dengan まえに, yang hanya menyebut urutan waktu: ねるまえに、おふろに入ります.",
+              "body": "うちに = selagi keadaannya masih begitu (sebelum berubah). ないうちに = sebelum sesuatu keburu terjadi.",
               "examples": [
                 {
                   "jp": "温かいうちに食べてください。",
@@ -526,7 +526,7 @@
             {
               "kind": "pattern",
               "title": "Vたまま・(pangkal V)っぱなし",
-              "body": "たまま artinya keadaannya tetap, lalu kamu melakukan hal lain: エアコンをつけたままねてしまいました. Bandingkan dengan てから, yang mengubah keadaan dulu: エアコンをけしてからねました. っぱなし juga berarti dibiarkan begitu, biasanya terasa kurang baik: 電気をつけっぱなしにしないでください.",
+              "body": "たまま = keadaan dibiarkan tetap saat lakukan hal lain. っぱなし = dibiarkan begitu saja (biasanya kurang baik).",
               "examples": [
                 {
                   "jp": "エアコンを付けたまま寝てしまいました。",
@@ -1493,24 +1493,34 @@
               "id": "q5",
               "type": "L06",
               "prompt": {
-                "jp": "夜中に三回もおきました。",
-                "audioText": "よなかにさんかいもおきました"
+                "jp": "ねぶそくで、あたまがいたいです。",
+                "audioText": "ねぶそくで、あたまがいたいです"
               },
-              "tokens": ["Saya", "terbangun", "sampai", "tiga", "kali", "tengah", "malam"],
-              "distractors": ["lantai", "muda", "hangat"],
-              "items": ["vocab:yonaka", "vocab:okimasu-put"]
+              "tokens": ["Saya", "kurang", "tidur", "jadi", "kepala", "saya", "sakit"],
+              "distractors": ["muda", "hangat", "bantal"],
+              "items": ["vocab:nebusoku", "vocab:atama", "vocab:itai"]
             },
             {
               "id": "q6",
               "type": "L02",
-              "audioText": "ねぶそくで、あたまがいたいです",
+              "audioText": "ぐっすりねたいので、よるはコーヒーをのまないようにしています",
               "choices": [
-                "ねぶそくで、あたまがいたいです。",
-                "ふとんで寝るのが好きです。",
-                "手がいたいです。"
+                "ぐっすり寝たいので、夜はコーヒーを飲まないようにしています。",
+                "夜は大きい音を出さないようにしてください。",
+                "ごみは分けて捨てるようにしています。"
               ],
-              "answer": "ねぶそくで、あたまがいたいです。",
-              "items": ["vocab:nebusoku", "vocab:atama", "vocab:itai"]
+              "answer": "ぐっすり寝たいので、夜はコーヒーを飲まないようにしています。",
+              "items": [
+                "pattern:youni-shiteimasu",
+                "pattern:node",
+                "vocab:gussuri",
+                "vocab:nemasu",
+                "vocab:yoru",
+                "vocab:koohii",
+                "vocab:nomimasu",
+                "vocab:shimasu",
+                "vocab:imasu"
+              ]
             },
             {
               "id": "q7",
@@ -1528,19 +1538,25 @@
               "id": "q8",
               "type": "L06",
               "prompt": {
-                "id": "Selagi cerah, ayo keluarkan futon ke beranda."
+                "id": "Saya terbangun sampai tiga kali tengah malam."
               },
-              "tokens": [
-                "晴れて",
-                "いる",
-                "うちに",
-                "ふとん",
-                "を",
-                "ベランダ",
-                "に",
-                "出しましょう"
+              "tokens": ["夜中", "に", "三回", "も", "おきました"],
+              "distractors": ["ゆうべ", "ように"],
+              "items": ["vocab:yonaka", "vocab:okimasu-put"]
+            },
+            {
+              "id": "q9",
+              "type": "L03",
+              "prompt": {
+                "jp": "晴れているうちに、ふとんをベランダに出しましょう。",
+                "audioText": "はれているうちに、ふとんをベランダにだしましょう"
+              },
+              "choices": [
+                "Selagi cerah, ayo keluarkan futon ke beranda.",
+                "Ayo cepat pulang sebelum kedinginan.",
+                "Selagi masih muda, saya ingin pergi ke berbagai negara."
               ],
-              "distractors": ["ぐっすり", "ように"],
+              "answer": "Selagi cerah, ayo keluarkan futon ke beranda.",
               "items": [
                 "pattern:uchi-ni",
                 "vocab:haremasu",
@@ -1551,74 +1567,48 @@
               ]
             },
             {
-              "id": "q9",
-              "type": "L03",
-              "prompt": {
-                "jp": "ぐっすり寝たいので、夜はコーヒーを飲まないようにしています。",
-                "audioText": "ぐっすりねたいので、よるはコーヒーをのまないようにしています"
-              },
-              "choices": [
-                "Saya ingin tidur nyenyak, jadi saya membiasakan tidak minum kopi di malam hari.",
-                "Saya berusaha membaca papan edaran warga.",
-                "Saya berusaha tidur lebih awal di malam hari."
-              ],
-              "answer": "Saya ingin tidur nyenyak, jadi saya membiasakan tidak minum kopi di malam hari.",
-              "items": [
-                "pattern:youni-shiteimasu",
-                "pattern:node",
-                "vocab:gussuri",
-                "vocab:nemasu",
-                "vocab:yoru",
-                "vocab:koohii",
-                "vocab:nomimasu",
-                "vocab:shimasu",
-                "vocab:imasu"
-              ]
-            },
-            {
               "id": "q10",
               "type": "L02",
-              "audioText": "よなかにさんかいもおきました",
+              "audioText": "ゆうべはぐっすりねました",
               "choices": [
-                "夜中に三回もおきました。",
-                "夜中に電話しないでほしいです。",
-                "本はつくえの上におきました。"
+                "ゆうべはぐっすり寝ました。",
+                "ゆうべはエアコンを付けっぱなしで寝ました。",
+                "ぐっすり寝たいので、夜はコーヒーを飲まないようにしています。"
               ],
-              "answer": "夜中に三回もおきました。",
-              "items": ["vocab:yonaka", "vocab:okimasu-put"]
+              "answer": "ゆうべはぐっすり寝ました。",
+              "items": ["vocab:yuube", "vocab:gussuri", "vocab:nemasu"]
             },
             {
               "id": "q11",
               "type": "L04",
               "prompt": {
-                "id": "Saya kurang tidur, jadi kepala saya sakit."
+                "id": "Semalam saya tidur dengan AC dibiarkan menyala."
               },
               "choices": [
-                "ねぶそくで、あたまがいたいです。",
-                "ふとんで寝るのが好きです。",
-                "手がいたいです。"
+                "ゆうべはエアコンを付けっぱなしで寝ました。",
+                "土曜日にえいがを見ました。日曜日はうちで寝ました。",
+                "エアコンを消してから寝ました。"
               ],
-              "answer": "ねぶそくで、あたまがいたいです。",
-              "items": ["vocab:nebusoku", "vocab:atama", "vocab:itai"],
+              "answer": "ゆうべはエアコンを付けっぱなしで寝ました。",
+              "items": [
+                "pattern:ppanashi",
+                "vocab:yuube",
+                "vocab:eakon",
+                "vocab:tsukemasu",
+                "vocab:nemasu"
+              ],
               "bare": true
             },
             {
               "id": "q12",
               "type": "L06",
               "prompt": {
-                "jp": "晴れているうちに、ふとんをベランダに出しましょう。",
-                "audioText": "はれているうちに、ふとんをベランダにだしましょう"
+                "jp": "新しいまくらで、ぐっすり寝ました。",
+                "audioText": "あたらしいまくらで、ぐっすりねました"
               },
-              "tokens": ["Selagi", "cerah", "ayo", "keluarkan", "futon", "ke", "beranda"],
-              "distractors": ["hangat", "bantal", "nyenyak"],
-              "items": [
-                "pattern:uchi-ni",
-                "vocab:haremasu",
-                "vocab:imasu",
-                "vocab:futon",
-                "vocab:beranda",
-                "vocab:dashimasu"
-              ],
+              "tokens": ["Dengan", "bantal", "baru", "saya", "tidur", "nyenyak"],
+              "distractors": ["selimut", "hangat", "lantai"],
+              "items": ["vocab:atarashii", "vocab:makura", "vocab:gussuri", "vocab:nemasu"],
               "bare": true
             }
           ]
@@ -1651,7 +1641,7 @@
               "type": "L04",
               "instruction": "Pilih kalimat yang pas",
               "prompt": {
-                "id": "Malam ini dingin sekali, dan kamu lihat jendela kamar temanmu masih terbuka. Kamu bilang:"
+                "id": "Malam dingin, jendela teman masih terbuka. Bilang:"
               },
               "choices": [
                 "窓があけっぱなしでした。",
@@ -2016,7 +2006,7 @@
               "type": "L04",
               "instruction": "Pilih kalimat yang pas",
               "prompt": {
-                "id": "Malam ini dingin sekali, dan kamu lihat jendela kamar temanmu masih terbuka. Kamu bilang:"
+                "id": "Malam dingin, jendela teman masih terbuka. Bilang:"
               },
               "choices": [
                 "窓があけっぱなしでした。",
@@ -2073,7 +2063,7 @@
               "id": "q5",
               "type": "L04",
               "prompt": {
-                "id": "Saya ingin tidur nyenyak, jadi saya membiasakan tidak minum kopi di malam hari."
+                "id": "Agar tidur nyenyak, saya tak minum kopi malam."
               },
               "choices": [
                 "ぐっすり寝たいので、夜はコーヒーを飲まないようにしています。",
@@ -2097,33 +2087,11 @@
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "jp": "わかいうちに、いろいろな国に行きたいです。",
-                "audioText": "わかいうちに、いろいろなくににいきたいです"
+                "jp": "晴れているうちに、ふとんをベランダに出しましょう。",
+                "audioText": "はれているうちに、ふとんをベランダにだしましょう"
               },
-              "tokens": [
-                "Selagi",
-                "masih",
-                "muda",
-                "saya",
-                "ingin",
-                "pergi",
-                "ke",
-                "berbagai",
-                "negara"
-              ],
-              "distractors": ["bantal", "lantai", "selimut"],
-              "items": ["pattern:uchi-ni", "pattern:tai", "vocab:wakai", "vocab:ikimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L02",
-              "audioText": "はれているうちに、ふとんをベランダにだしましょう",
-              "choices": [
-                "晴れているうちに、ふとんをベランダに出しましょう。",
-                "冷えないうちに、早く家に帰りましょう。",
-                "テレビを付けたまま、ふとんで寝てしまいました。"
-              ],
-              "answer": "晴れているうちに、ふとんをベランダに出しましょう。",
+              "tokens": ["Selagi", "cerah", "ayo", "keluarkan", "futon", "ke", "beranda"],
+              "distractors": ["muda", "lantai", "bantal"],
               "items": [
                 "pattern:uchi-ni",
                 "vocab:haremasu",
@@ -2131,6 +2099,24 @@
                 "vocab:futon",
                 "vocab:beranda",
                 "vocab:dashimasu"
+              ]
+            },
+            {
+              "id": "q7",
+              "type": "L02",
+              "audioText": "でんきをつけっぱなしにしないでください",
+              "choices": [
+                "電気を付けっぱなしにしないでください。",
+                "電気を付けてください。",
+                "ここにごみを捨てないでください。"
+              ],
+              "answer": "電気を付けっぱなしにしないでください。",
+              "items": [
+                "pattern:ppanashi",
+                "pattern:naide-kudasai",
+                "vocab:denki",
+                "vocab:tsukemasu",
+                "vocab:shimasu"
               ]
             },
             {
@@ -2154,63 +2140,25 @@
               "id": "q9",
               "type": "L06",
               "prompt": {
-                "id": "Tolong jangan biarkan lampu menyala terus."
+                "id": "Selagi masih muda, saya ingin pergi ke berbagai negara."
               },
-              "tokens": ["電気", "を", "付けっぱなし", "に", "しないで", "ください"],
-              "distractors": ["ふとん", "ように"],
-              "items": [
-                "pattern:ppanashi",
-                "pattern:naide-kudasai",
-                "vocab:denki",
-                "vocab:tsukemasu",
-                "vocab:shimasu"
-              ]
+              "tokens": ["わかい", "うちに", "いろいろな", "国", "に", "行きたい", "です"],
+              "distractors": ["付けます", "いけません"],
+              "items": ["pattern:uchi-ni", "pattern:tai", "vocab:wakai", "vocab:ikimasu"]
             },
             {
               "id": "q10",
               "type": "L03",
               "prompt": {
-                "jp": "電気を付けっぱなしにしないでください。",
-                "audioText": "でんきをつけっぱなしにしないでください"
-              },
-              "choices": [
-                "Tolong jangan biarkan lampu menyala terus.",
-                "Tolong nyalakan lampunya.",
-                "Tolong tulis alamatnya di sini."
-              ],
-              "answer": "Tolong jangan biarkan lampu menyala terus.",
-              "items": [
-                "pattern:ppanashi",
-                "pattern:naide-kudasai",
-                "vocab:denki",
-                "vocab:tsukemasu",
-                "vocab:shimasu"
-              ]
-            },
-            {
-              "id": "q11",
-              "type": "L04",
-              "prompt": {
-                "id": "Selagi masih muda, saya ingin pergi ke berbagai negara."
-              },
-              "choices": [
-                "わかいうちに、いろいろな国に行きたいです。",
-                "このアパートには、わかい人が多いです。",
-                "なつやすみはみやじまへおよぎに行きたいです。"
-              ],
-              "answer": "わかいうちに、いろいろな国に行きたいです。",
-              "items": ["pattern:uchi-ni", "pattern:tai", "vocab:wakai", "vocab:ikimasu"],
-              "bare": true
-            },
-            {
-              "id": "q12",
-              "type": "L06",
-              "prompt": {
                 "jp": "晴れているうちに、ふとんをベランダに出しましょう。",
                 "audioText": "はれているうちに、ふとんをベランダにだしましょう"
               },
-              "tokens": ["Selagi", "cerah", "ayo", "keluarkan", "futon", "ke", "beranda"],
-              "distractors": ["selimut", "hangat", "lantai"],
+              "choices": [
+                "Selagi cerah, ayo keluarkan futon ke beranda.",
+                "Ayo cepat pulang sebelum kedinginan.",
+                "Tolong jangan biarkan lampu menyala terus."
+              ],
+              "answer": "Selagi cerah, ayo keluarkan futon ke beranda.",
               "items": [
                 "pattern:uchi-ni",
                 "vocab:haremasu",
@@ -2218,6 +2166,42 @@
                 "vocab:futon",
                 "vocab:beranda",
                 "vocab:dashimasu"
+              ]
+            },
+            {
+              "id": "q11",
+              "type": "L04",
+              "prompt": {
+                "id": "Nasinya sudah jadi dingin."
+              },
+              "choices": [
+                "ごはんが冷たくなってしまいました。",
+                "ねぶそくのときは、早く寝たほうがいいです。",
+                "冷たい水が飲みたいです。"
+              ],
+              "answer": "ごはんが冷たくなってしまいました。",
+              "items": [
+                "pattern:te-shimaimashita",
+                "vocab:gohan",
+                "vocab:tsumetai",
+                "vocab:narimasu"
+              ],
+              "bare": true
+            },
+            {
+              "id": "q12",
+              "type": "L06",
+              "prompt": {
+                "jp": "夜中に電話しないでほしいです。",
+                "audioText": "よなかにでんわしないでほしいです"
+              },
+              "tokens": ["Saya", "harap", "tidak", "ada", "yang", "menelepon", "tengah", "malam"],
+              "distractors": ["muda", "lantai", "hangat"],
+              "items": [
+                "pattern:naide-hoshii",
+                "vocab:yonaka",
+                "vocab:denwashimasu",
+                "vocab:hoshii"
               ],
               "bare": true
             }
@@ -2357,7 +2341,7 @@
           "audioText": "さめないうちにのんでください"
         },
         "tokens": ["Silakan", "diminum", "sebelum", "dingin"],
-        "distractors": ["muda", "selimut", "nyenyak"],
+        "distractors": ["selimut", "muda", "nyenyak"],
         "items": ["pattern:nai-uchi-ni", "pattern:te-kudasai", "vocab:samemasu", "vocab:nomimasu"]
       },
       {
@@ -2461,18 +2445,12 @@
         "id": "t17",
         "type": "L06",
         "prompt": {
-          "jp": "ねぶそくのときは、早く寝たほうがいいです。",
-          "audioText": "ねぶそくのときは、はやくねたほうがいいです"
+          "jp": "夜中に三回もおきました。",
+          "audioText": "よなかにさんかいもおきました"
         },
-        "tokens": ["Kalau", "kurang", "tidur", "sebaiknya", "tidur", "lebih", "cepat"],
-        "distractors": ["lantai", "nyenyak", "hangat"],
-        "items": [
-          "pattern:toki",
-          "pattern:ta-hou-ga-ii",
-          "vocab:nebusoku",
-          "vocab:toki",
-          "vocab:nemasu"
-        ],
+        "tokens": ["Saya", "terbangun", "sampai", "tiga", "kali", "tengah", "malam"],
+        "distractors": ["selimut", "muda", "nyenyak"],
+        "items": ["vocab:yonaka", "vocab:okimasu-put"],
         "bare": true
       }
     ]

@@ -179,7 +179,7 @@ CARD_YEN = card('〜えんです',
 T_PAY_100 = SC('Kasir bilang harganya seratus yen. Kamu memberikan uangnya dan bilang ...',
                'The cashier says it costs 100 yen. You hand over the money and say ...',
                HYAKU_DOUZO, [HYAKU_EN, KORE_HYAKU])
-T_NOT_300 = R('Kamu menjual gantungan kunci seharga delapan ratus yen. Pembeli menunjuknya dan bertanya:',
+T_NOT_300 = R('Pembeli tanya harga gantungan kunci (800 yen):',
               'You are selling a key chain for 800 yen. A customer points at it and asks:',
               SORE_SANBYAKU_Q, IIE_HAPPYAKU, [HAI_SANBYAKU, SOU_KA])
 T_PAY_1000 = SC('Harganya seribu yen. Kamu menyerahkan uang seribu yen dan bilang ...',
@@ -279,7 +279,7 @@ CARD_IKURA = card('N はいくらですか',
                   'いくら means "how much". Ask the price with N はいくらですか. The answer is 〜えんです.',
                   [KORE_IKURA, KORE_YONHYAKU])
 
-T_PRICE = SC('Kamu melihat kue di etalase, tapi tidak ada label harga. Kamu bertanya ke penjual ...',
+T_PRICE = SC('Kue di etalase tak ada label harga. Tanyakan:',
              "You see a cake in the display, but there's no price tag. You ask the clerk ...",
              KEEKI_IKURA, [KORE_YONHYAKU, KORE_NAN])
 T_TOTAL = SC('Kamu membeli tiga barang. Kamu ingin tahu totalnya. Kamu bertanya ...',

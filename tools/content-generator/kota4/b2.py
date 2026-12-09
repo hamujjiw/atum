@@ -38,11 +38,11 @@ SHIZUKA_HOSHII = S('もう少ししずかにしてほしいです。', 'Saya ing
                    'I wish they would be a little quieter.', [HOSHII])
 SHIZUKA_SUMITAI = S('しずかなへやにすみたいです。', 'Saya ingin tinggal di kamar yang tenang.',
                     'I want to live in a quiet room.', [TAI])
-BERANDA_YORU = S('夜はベランダで話さないでほしいです。', 'Saya ingin orang tidak mengobrol di beranda pada malam hari.',
+BERANDA_YORU = S('夜はベランダで話さないでほしいです。', 'Tolong jangan mengobrol di beranda malam hari.',
                  "I wish people wouldn't talk on the balcony at night.", [NAIDE_HOSHII])
 SENTAKU_BERANDA = S('せんたくものはベランダにあります。', 'Cuciannya ada di beranda.', 'The laundry is on the balcony.')
 SENTAKU_AME = S('雨がふったら、せんたくものを中に入れてほしいです。',
-                'Kalau hujan turun, saya ingin kamu memasukkan cucian ke dalam.',
+                'Kalau hujan, tolong masukkan cucian ke dalam.',
                 'If it rains, I want you to bring the laundry inside.', [TARA, HOSHII])
 SENTAKU_IRETE = S('せんたくものを中に入れてください。', 'Tolong masukkan cucian ke dalam.',
                   'Please bring the laundry inside.', [TE_KUDASAI])
@@ -58,7 +58,7 @@ CHUUSHA_HOSHII = S('ここにじてんしゃをおかないでほしいです。
                    "I wish people wouldn't leave bicycles here.", [NAIDE_HOSHII])
 
 CARD_HOSHII = card('Vてほしいです・Vないでほしいです',
-                   'てほしいです artinya kamu ingin orang lain melakukan sesuatu: しずかにしてほしいです. Bandingkan dengan たいです, yang kamu sendiri ingin lakukan: しずかなへやにすみたいです. Kalau ingin orang lain tidak melakukannya, pakai ないでほしいです.',
+                   'てほしいです = ingin orang lain melakukan V (bukan diri sendiri). Untuk melarang dengan halus pakai ないでほしいです.',
                    "てほしいです means you want someone else to do something: しずかにしてほしいです. Compare たいです, which is what you yourself want to do: しずかなへやにすみたいです. If you want someone not to do it, use ないでほしいです.",
                    [SHIZUKA_HOSHII, SHIZUKA_SUMITAI, BERANDA_YORU])
 
@@ -75,7 +75,7 @@ lesson(
 
 @exam_extra
 def _s_terebi(s):
-    scene(s, 'Suara TV tetangga terdengar sampai larut malam. Kamu bercerita ke pengelola apartemen:',
+    scene(s, 'TV tetangga berisik larut malam. Lapor ke pengelola:',
           "Your neighbor's TV can be heard late into the night. You tell the building manager:", TEREBI_CHIISAKU,
           [SHIZUKA_SUMITAI, CHUUSHA_DOKO])
 
@@ -95,7 +95,7 @@ TAKUHAI_KURU = S('あした、たくはいびんが来ます。', 'Besok ada pak
 TAKUHAI_NANJI = S('たくはいびんは何時に来ますか。', 'Paketnya datang jam berapa?',
                   'What time will the parcel come?', [KA])
 RUSU_AZUKATTE = S('るすのとき、にもつをあずかってもらいたいんですが。',
-                  'Saya ingin minta tolong dititipi paket waktu saya tidak di rumah.',
+                  'Saya mau titip paket saat tidak di rumah.',
                   "I'd like to ask you to hold my package while I'm away.", [MORAITAI, NDESUGA])
 TAKUHAI_AZUKATTE = S('たくはいびんをあずかってもらいたいです。', 'Saya ingin minta tolong dititipi paket kiriman.',
                      "I'd like someone to hold my parcel for me.", [MORAITAI])
@@ -117,7 +117,7 @@ TODOKEMASHITA = S('となりのおばあさんににもつをとどけました�
                   'I took the package to the old lady next door.')
 
 CARD_MORAITAI = card('Vてもらいたいです・Vように言われました',
-                     'てもらいたいです sama dengan てほしいです, tapi terasa lebih halus karena kamu menerima bantuan: にもつをあずかってもらいたいです. Kalau kamu yang diminta orang lain, pakai ように言われました atau ようにたのまれました: 夜はしずかにするように言われました.',
+                     'てもらいたいです = ingin dibantu (lebih halus dari てほしい). ように言われました = diminta orang lain melakukan V.',
                      "てもらいたいです is like てほしいです, but softer, since you're receiving a favor: にもつをあずかってもらいたいです. When someone asks you to do something, use ように言われました or ようにたのまれました: 夜はしずかにするように言われました.",
                      [TAKUHAI_AZUKATTE, SHIZUKA_HOSHII, IWARE_SHIZUKA])
 
@@ -259,13 +259,13 @@ haitatsu = word('haitatsu', 'はいたつ', meaning='pengantaran', english='deli
 yuubinkyoku = word('yuubinkyoku', 'ゆうびんきょく', meaning='kantor pos', english='post office', emoji='🏤')
 posuto = word('posuto', 'ポスト', meaning='kotak pos', english='mailbox', emoji='📮')
 
-HAZU_KYOU = S('きのうおくったから、きょうとどくはずです。', 'Saya mengirimnya kemarin, jadi seharusnya sampai hari ini.',
+HAZU_KYOU = S('きのうおくったから、きょうとどくはずです。', 'Dikirim kemarin, seharusnya sampai hari ini.',
               'I sent it yesterday, so it should arrive today.', [HAZU])
 MADA_TODOKANAI = S('にもつがまだとどきません。', 'Paketnya belum sampai juga.', "The package still hasn't arrived.")
 TODOKU_DESHOU = S('あしたはとどくでしょう。', 'Besok mungkin sampai.', "It'll probably arrive tomorrow.", [DESHOU])
 FUZAI_DOA = S('ドアにふざいひょうがありました。', 'Ada kertas pemberitahuan kiriman di pintu.',
               'There was a missed delivery slip on the door.')
-FUZAI_HAZU = S('ふざいひょうがあるから、にもつは来たはずです。', 'Ada kertas pemberitahuan, jadi paketnya pasti sudah datang.',
+FUZAI_HAZU = S('ふざいひょうがあるから、にもつは来たはずです。', 'Ada nota pemberitahuan, paket pasti datang.',
                "There's a slip, so the package must have come.", [HAZU])
 HAITATSU_HAZU = S('はいたつは六時のはずです。', 'Pengantarannya seharusnya jam enam.',
                   'The delivery should be at six.', [HAZU])
@@ -276,11 +276,11 @@ YUUBIN_IKU = S('ふざいひょうを持って、ゆうびんきょくに行き�
                "I'm taking the slip to the post office.")
 POSUTO_IRETA = S('てがみをポストに入れました。', 'Saya memasukkan surat ke kotak pos.', 'I put the letter in the mailbox.')
 POSUTO_HAZU = S('てがみはきのうポストに入れたから、もうとどいたはずです。',
-                'Saya memasukkan suratnya ke kotak pos kemarin, jadi seharusnya sudah sampai.',
+                'Surat sudah diposkan kemarin, harusnya sampai.',
                 'I mailed the letter yesterday, so it should have arrived by now.', [HAZU])
 
 CARD_HAZU = card('(biasa)はずです・はずがありません',
-                 'はずです dipakai kalau kamu yakin karena ada alasannya: きのうおくったから、きょうとどくはずです. でしょう lebih ragu, hanya dugaan. はずがありません artinya tidak mungkin: まちがえるはずがありません. Kata benda memakai の: 六時のはずです.',
+                 'はずです = yakin karena ada alasan (Nのはずです). はずがありません = tidak mungkin.',
                  "はずです is for when you're sure because you have a reason: きのうおくったから、きょうとどくはずです. でしょう is less sure, just a guess. はずがありません means there's no way: まちがえるはずがありません. Nouns take の: 六時のはずです.",
                  [HAZU_KYOU, TODOKU_DESHOU, HAITATSU_HAZU])
 
@@ -315,7 +315,7 @@ MACHIGAETA = S('じゅうしょをまちがえたかもしれません。', 'Mun
 MACHIGAE_HAZUNAI = S('じゅうしょをまちがえるはずがありません。', 'Tidak mungkin saya salah menulis alamat.',
                      "There's no way I got the address wrong.", [HAZU_NAI])
 RUSU_HAZUNAI = S('となりのおばあさんは毎日いるから、るすのはずがありません。',
-                 'Nenek sebelah ada di rumah setiap hari, jadi tidak mungkin dia pergi.',
+                 'Nenek sebelah selalu di rumah, mustahil pergi.',
                  "The old lady next door is home every day, so there's no way she's out.", [HAZU_NAI])
 DOURIDE = S('どうりで、とどかないわけです。', 'Pantas saja tidak sampai.', "No wonder it didn't arrive.", [WAKE])
 MACHIGAE_WAKE = S('じゅうしょをまちがえたから、とどかなかったわけです。', 'Alamatnya salah, makanya tidak sampai.',
@@ -326,7 +326,7 @@ HENJI_WAKE = S('るすだったから、へんじがなかったわけです。'
 HENJI_KUDASAI = S('へんじをください。', 'Tolong balas, ya.', 'Please reply.')
 
 CARD_WAKE = card('(biasa)わけです',
-                 'わけです dipakai kalau kamu baru paham sebabnya, jadi hasilnya terasa wajar: じゅうしょをまちがえたから、とどかなかったわけです. Sering dipakai bersama どうりで (pantas saja). Bandingkan dengan はずです, yang menebak sesuatu yang belum terjadi.',
+                 'わけです = baru paham sebabnya sehingga hasilnya wajar (sering dengan どうりで). Beda dengan はずです (dugaan).',
                  "わけです is for when you've just understood the reason, so the result makes sense: じゅうしょをまちがえたから、とどかなかったわけです. It often goes with どうりで (no wonder). Compare はずです, which predicts something that hasn't happened yet.",
                  [MACHIGAE_WAKE, DOURIDE, HAZU_KYOU])
 

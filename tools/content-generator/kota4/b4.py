@@ -46,7 +46,7 @@ NOBOREBA = S('のぼればのぼるほど、さむくなります。', 'Makin ti
 YASUKEREBA_HODO = S('やすければやすいほど、いいです。', 'Makin murah, makin bagus.', 'The cheaper, the better.',
                     [BA_HODO])
 ROOPU_NOREBA = S('ロープウェーに乗れば、すぐちょうじょうにつきます。',
-                 'Kalau naik kereta gantung, sebentar saja sudah sampai puncak.',
+                 'Naik kereta gantung, sebentar sampai puncak.',
                  "If you take the ropeway, you'll reach the summit in no time.", [BA])
 ROOPU_IKU = S('ロープウェーで山の上まで行きます。', 'Saya naik kereta gantung sampai ke atas gunung.',
               'I take the ropeway up the mountain.')
@@ -55,7 +55,7 @@ CHOUJOU_SAMUI = S('ちょうじょうはさむいでしょう。', 'Di puncak pa
                   [DESHOU])
 
 CARD_BA_HODO = card('V(ば) V(kamus)ほど',
-                    'Bentuk ば saja berarti kalau: ロープウェーに乗れば、すぐちょうじょうにつきます. Kalau bentuk ば diikuti kata yang sama dalam bentuk kamus dan ほど, artinya makin ... makin: のぼればのぼるほど、さむくなります. Kata sifat juga bisa: やすければやすいほど、いいです.',
+                    'Bentuk ば + kata yang sama (bentuk kamus) + ほど artinya makin … makin … (bisa untuk kata kerja maupun kata sifat).',
                     'The ば form alone means if: ロープウェーに乗れば、すぐちょうじょうにつきます. When the ば form is followed by the same word in dictionary form plus ほど, it means the more ..., the more: のぼればのぼるほど、さむくなります. Adjectives work too: やすければやすいほど、いいです.',
                     [ROOPU_NOREBA, NOBOREBA, YASUKEREBA_HODO])
 
@@ -75,7 +75,7 @@ kurabemasu = verb('kurabemasu', 'くらべる', 'くらべる', 'ru', 'membandin
 KURABETE = S('きのうとくらべて、きょうはずっとさむいです。', 'Dibandingkan kemarin, hari ini jauh lebih dingin.',
              "Compared to yesterday, today is much colder.")
 KURABERU_TO = S('こうべと広島をくらべると、どちらが好きですか。',
-                'Kalau dibandingkan, kamu lebih suka Kobe atau Hiroshima?',
+                'Kamu lebih suka Kobe atau Hiroshima?',
                 'Comparing Kobe and Hiroshima, which do you like better?', [TO_COND])
 KURABEMASHITA = S('二つのねだんをくらべました。', 'Saya membandingkan dua harganya.', 'I compared the two prices.')
 
@@ -115,7 +115,7 @@ KESHIKI_KIREI = S('ちょうじょうからの景色は、とてもきれいで�
                   'The view from the summit was beautiful.')
 
 CARD_HODO_NAI = card('N1はN2ほど〜ない',
-                     'Untuk bilang lebih, kamu sudah kenal より: ロープウェーはバスよりはやいです. Untuk bilang tidak se-, pakai ほど dengan bentuk negatif: バスはでんしゃほどはやくありません. ほど selalu diikuti bentuk negatif. Kalimat N ほど ... はありません artinya tidak ada yang se- N: こうべの夜景ほどきれいな景色はありません.',
+                     'ほど + negatif artinya tidak se- (lebih lemah dari pembanding). Nほど…はありません = tidak ada yang se-N.',
                      "To say more, you already know より: ロープウェーはバスよりはやいです. To say not as, use ほど with a negative form: バスはでんしゃほどはやくありません. ほど always takes a negative here. N ほど ... はありません means nothing is as ... as N: こうべの夜景ほどきれいな景色はありません.",
                      [ROOPU_YORI, BASU_HODO, YAKEI_HODO])
 
@@ -153,7 +153,7 @@ lesson(
 
 @exam_extra
 def _r_yakei(s):
-    reply(s, 'Di puncak Rokko malam hari, temanmu bertanya apakah pemandangannya bagus. Kamu menjawab:',
+    reply(s, 'Di puncak Rokko malam hari, jawab soal pemandangannya:',
           'At the top of Rokko at night, your friend asks if the view is nice. You answer:', YAKEI_MINI, YAKEI_HODO,
           [KURABEMASHITA, KUUKI_IREKAERU])
 
@@ -174,7 +174,7 @@ ASHI_HODO = S('たくさんのぼって、足がいたいほどです。', 'Saya
               "I've climbed so much that my legs hurt.", [HODO_DESU])
 
 CARD_GURAI = card('〜くらい・ぐらい・ほど (derajat)',
-                  'Sesudah angka, ぐらい artinya sekitar: ハイキングは三時間ぐらいかかります. Sesudah kata kerja atau kata sifat, ぐらい dan ほど menyebut seberapa: sampai begitu. いきができないぐらい、さかがきついです. ほど terdengar sedikit lebih kuat: たくさんのぼって、足がいたいほどです.',
+                  'Setelah kata kerja/sifat, ぐらい dan ほど berarti "sampai-sampai …" (menyebut tingkat). ほど terasa sedikit lebih kuat.',
                   "After a number, ぐらい means about: ハイキングは三時間ぐらいかかります. After a verb or adjective, ぐらい and ほど show how much: so ... that. いきができないぐらい、さかがきついです. ほど sounds a bit stronger: たくさんのぼって、足がいたいほどです.",
                   [HAIKINGU_JIKAN, ASHI_HODO, WASURERU_HODO])
 
@@ -293,7 +293,7 @@ NIHONGO_TSUZUKE = S('このしごとを、ずっと続けています。', 'Saya
                     "I've been doing this job for a long time.", [TE_IMASU])
 
 CARD_STEM_HAJIME = card('(pangkal V)はじめます・おわります・つづけます',
-                        'はじめます dan おわります sudah kamu kenal sebagai kata sendiri: あしたから新しいしごとをはじめます. Kalau ditempel ke pangkal kata kerja (bentuk ます tanpa ます), artinya mulai V, selesai V, dan terus V: 読みはじめました, 読みおわりました, あるきつづけました.',
+                        'Tempel はじめます / おわります / つづけます ke pangkal ます untuk bilang mulai V, selesai V, atau terus V.',
                         'You already know はじめます and おわります as words on their own: あしたから新しいしごとをはじめます. Attached to a verb stem (the ます form without ます), they mean start V-ing, finish V-ing, and keep V-ing: 読みはじめました, 読みおわりました, あるきつづけました.',
                         [SHIGOTO_HAJIME, YOMI_HAJIME, ARUKI_TSUZUKE])
 
@@ -332,7 +332,7 @@ lesson(
 
 @exam_extra
 def _r_youyaku(s):
-    reply(s, 'Temanmu bertanya apakah buku yang kamu pinjam sudah selesai dibaca. Kamu menjawab:',
+    reply(s, 'Teman tanya apakah buku pinjaman sudah selesai dibaca:',
           'Your friend asks if you finished the book you borrowed. You answer:', YOMI_HAJIME, YOUYAKU_YOMI,
           [HITO_FUETA, SORA_KIREI])
 
@@ -356,7 +356,7 @@ KAMINARI_OTO = S('かみなりの音が大きいです。', 'Suara petirnya kera
 KAMINARI_NEKO = S('ねこは、かみなりがきらいです。', 'Kucing tidak suka petir.', 'Cats hate thunder.')
 
 CARD_STEM_DASU = card('(pangkal V)だします',
-                      'はじめます menyebut awal dengan netral: 雨がふりはじめました. だします juga berarti mulai, tapi tiba-tiba dan tidak terduga, jadi sering dipakai dengan 急に: 急に雨がふりだしました. だします biasanya untuk hal yang terjadi sendiri, bukan rencana.',
+                      'だします (pangkal V) artinya mulai secara tiba-tiba / tak terduga (sering dengan 急に), bukan rencana.',
                       'はじめます just says something starts: 雨がふりはじめました. だします also means start, but suddenly and unexpectedly, so it often goes with 急に: 急に雨がふりだしました. だします is usually for things that just happen, not plans.',
                       [FURI_HAJIME, KYUU_FURIDASHI, KYUU_ARUKIDASHI])
 
@@ -420,7 +420,7 @@ SORA_DANDAN = S('空がだんだん暗くなってきました。', 'Langitnya m
                 [TE_KURU])
 
 CARD_TE_KURU = card('Vてきます・Vていきます',
-                    'なりました hanya bilang sudah berubah: さむくなりましたね. Dengan てきました, perubahannya terasa berjalan sedikit demi sedikit sampai sekarang: だんだんさむくなってきました. Dengan ていきます, perubahannya akan berlanjut mulai sekarang: これからさむくなっていきます.',
+                    'てきました = perubahan bertahap sampai sekarang. ていきます = perubahan yang berlanjut ke depan.',
                     "なりました just says something has changed: さむくなりましたね. With てきました, the change feels like it's been happening little by little up to now: だんだんさむくなってきました. With ていきます, the change will keep going from now on: これからさむくなっていきます.",
                     [SAMUKU_NATTA, DANDAN_SAMUKU, KOREKARA_SAMUKU])
 
@@ -463,7 +463,7 @@ lesson(
 
 @exam_extra
 def _r_madamada(s):
-    reply(s, 'Tetanggamu, nenek Sato, memuji bahasa Jepangmu. Kamu menjawab dengan rendah hati:',
+    reply(s, 'Nenek Sato memuji bahasa Jepangmu. Jawab rendah hati:',
           'Your neighbor Mrs. Sato compliments your Japanese. You answer modestly:', DONDON_JOUZU, MADAMADA,
           [AME_YANDA, KAMINARI_OTO])
 

@@ -83,7 +83,7 @@ CARD_TAKOTO = card('Vたことがあります',
 
 T_EVER_KABUKI = R('Pak Tanaka bertanya. Kamu belum pernah menonton kabuki:', "Mr. Tanaka asks. You've never seen kabuki:",
                   KABUKI_MITA, IIE_MADA, [KIMONO_KITA, KABUKI_MITAI])
-T_FUJI = SC('Temanmu bertanya soal gunung di Jepang. Kamu bercerita bahwa kamu pernah mendaki Gunung Fuji ...',
+T_FUJI = SC('Ceritakan ke temanmu kamu pernah mendaki Gunung Fuji:',
             'Your friend asks about mountains in Japan. You say you have climbed Mount Fuji ...',
             FUJISAN_NOBOTTA, [FUJISAN_SUGOI, MIYAJIMA_ITTA])
 T_AMAZING = R('Temanmu bercerita bahwa dia pernah memakai kimono di Kyoto. Kamu menanggapi:',
@@ -197,7 +197,7 @@ IMOUTO_SUNDE = S('いもうとはインドネシアにすんでいます。', 'A
 MISE_SHITTE = S('おいしいみせをしっていますか。', 'Kamu tahu toko yang enak?', 'Do you know a good place to eat?', [TE_STATE])
 KIMONO_KITE_IRU = S('リナさんはきものを着ています。', 'Mbak Rina memakai kimono.', 'Rina is wearing a kimono.', [SAN, TE_STATE])
 
-T_COLD_NOW = SC('Pagi ini udaranya jauh lebih dingin dari minggu lalu. Kamu bilang ke tetanggamu ...',
+T_COLD_NOW = SC('Pagi ini jauh lebih dingin dari minggu lalu. Bilang:',
                 "This morning it's much colder than last week. You tell your neighbor ...",
                 SAMUKU_NATTA, [AKARUKU_NARU, NIGIYAKA_NATTA])
 T_WHERE_LIVE = R('Teman baru di yatai bertanya. Kamu tinggal di Hiroshima:', 'A new friend at the food stall asks. You live in Hiroshima:',
@@ -249,7 +249,7 @@ P_WHO_KIMONO = R('Teman barumu menunjuk orang di foto dan bertanya. Itu adik per
                  P_KIMONO_HITO, P_KIMONO_HITO_A, [IMOUTO_SUNDE, HAI_SHITTE])
 P_LEND = R('Teman dekatmu mau meminjam fotonya dan bilang dengan santai:', 'Your close friend wants to borrow the photo and says casually:',
            P_KASHITE, P_KASU, [UUN_KONAI, SUGOI_NE])
-P_FAV_TOWN = SC('Temanmu bertanya kota favoritmu. Kamu bilang kota yang paling kamu suka di dunia adalah Hiroshima ...',
+P_FAV_TOWN = SC('Bilang ke temanmu kota favoritmu di dunia Hiroshima:',
                 'Your friend asks your favorite town. You say your favorite town in the world is Hiroshima ...',
                 P_SEKAI, [P_SEKAI_YUUMEI, NIGIYAKA_NA_MACHI])
 
@@ -330,7 +330,7 @@ ATSUI_DESHOU = S('なつのひろしまはあついでしょう？', 'Musim pana
 T_RAIN_THINK = R('Temanmu bertanya soal cuaca besok. Langit mendung sekali:', 'Your friend asks about the weather tomorrow. The sky is very cloudy:',
                  S('あしたは雨がふりますか。', 'Apakah besok turun hujan?', 'Is it going to rain tomorrow?'),
                  AME_OMOU, [ASHITA_SAMUI_DESHOU, KONAI_OMOU])
-T_OPINION = SC('Pak Tanaka menunjukkan desain poster dan kamu mau tahu pendapat temanmu. Kamu bertanya ...',
+T_OPINION = SC('Tanyakan pendapat temanmu soal desain poster:',
                'Mr. Tanaka shows a poster design and you want your friend\'s opinion. You ask ...',
                DOU_OMOU, [HONTOU_Q, KIREI_OMOU])
 T_LONELY = R('Pak Tanaka bertanya soal hidupmu jauh dari keluarga:', 'Mr. Tanaka asks about living far from your family:',
@@ -391,7 +391,7 @@ CARD_TO_IU = card('(biasa)と言いました',
 T_NEWS_RAIN = R('Mbak Rina bertanya soal ramalan cuaca. Berita bilang besok hujan:', 'Rina asks about the forecast. The news said it will rain tomorrow:',
                 S('あしたの天気は？', 'Cuaca besok bagaimana?', "What's tomorrow's weather?", [FUTSUU]),
                 NYUUSU_AME, [AME_OMOU, NYUUSU_HANABI])
-T_TANAKA_OFF = SC('Rekanmu mencari Pak Tanaka untuk rapat besok. Kamu menyampaikan bahwa Pak Tanaka bilang besok dia libur ...',
+T_TANAKA_OFF = SC('Sampaikan ke rekanmu bahwa Pak Tanaka besok libur:',
                   "Your coworker is looking for Mr. Tanaka for tomorrow's meeting. You pass on that he said he's off tomorrow ...",
                   TANAKA_YASUMI, [KONAI_OMOU, NAN_TO_ITTA])
 T_GRANDMA = R('Temanmu bertanya soal hadiah untuk nenekmu. Nenekmu sangat senang:', 'Your friend asks about the gift for your grandma. She was very happy:',
@@ -447,7 +447,7 @@ SAMUKUTEMO = S('さむくても、うみへ行きたいです。', 'Walaupun din
 MUZUKASHIKUTEMO = S('かんじはむずかしくても、おもしろいです。', 'Walaupun sulit, kanji itu seru.', 'Kanji is fun, even if it is hard.',
                     [TEMO], topic_itu=True)
 
-T_CALL_ARRIVE = SC('Temanmu mau pulang ke Indonesia malam ini. Kamu minta dia menelepon kalau sudah sampai di bandara ...',
+T_CALL_ARRIVE = SC('Minta temanmu menelepon saat tiba di bandara:',
                    "Your friend is flying back to Indonesia tonight. You ask them to call when they get to the airport ...",
                    KUUKOU_TSUITARA, [EKI_TSUITARA, NANJI_TSUKU])
 T_RAIN_PLAN = R('Mbak Rina khawatir besok hujan. Dia bertanya:', "Rina is worried it'll rain tomorrow. She asks:",
@@ -483,7 +483,7 @@ P_OKAYAMA_ITTARA = S('おかやまについたら、れんらくしますね。'
                      "I'll let you know when I get to Okayama.", [TARA, NE])
 P_MATA_AU = S('また会いましょう。', 'Sampai ketemu lagi.', "Let's meet again.", [MASHOU])
 
-P_THANKS_TANAKA = SC('Hari terakhirmu di Hiroshima. Kamu berterima kasih ke Pak Tanaka yang sudah mengajarimu banyak hal ...',
+P_THANKS_TANAKA = SC('Ucapkan terima kasih ke Pak Tanaka di hari terakhir:',
                      'Your last day in Hiroshima. You thank Mr. Tanaka, who taught you so much ...',
                      P_ARIGATOU_IROIRO, [P_TANAKA_OSHIETE, P_MATA_AU])
 P_WHO_TAUGHT = R('Teman barumu bertanya siapa yang mengajarimu bahasa Jepang. Pak Tanaka:',
@@ -495,7 +495,7 @@ P_GIFT_FROM = R('Pak Tanaka melihat kotak kue di tanganmu dan bertanya. Itu hadi
                 "Mr. Tanaka sees the box of sweets in your hands and asks. It's a present from a friend:",
                 S('そのおかしは？', 'Camilan itu dari mana?', 'Where are those sweets from?', [KONO]),
                 P_PUREZENTO_MORATTA, [P_OKASHI_KURETA, OKASHI_HOSHII])
-P_LET_KNOW = SC('Mbak Rina khawatir perjalananmu ke Okayama. Kamu janji mengabari kalau sudah sampai ...',
+P_LET_KNOW = SC('Janji ke Mbak Rina untuk mengabari saat tiba:',
                 "Rina is worried about your trip to Okayama. You promise to let her know when you arrive ...",
                 P_OKAYAMA_ITTARA, [EKI_TSUITARA, P_MATA_AU])
 

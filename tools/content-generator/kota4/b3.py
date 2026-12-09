@@ -55,7 +55,7 @@ AME_UCHI = S('雨がふらないうちに、帰りましょう。', 'Ayo pulang 
              "Let's go home before it starts raining.", [NAI_UCHINI])
 
 CARD_UCHINI = card('(sifat/kamus)うちに・V(nai)うちに',
-                   'うちに artinya selagi keadaannya masih begitu, sebelum berubah: あたたかいうちに食べてください. Bentuk ないうちに berarti sebelum sesuatu keburu terjadi: 雨がふらないうちに帰りましょう. Bandingkan dengan まえに, yang hanya menyebut urutan waktu: ねるまえに、おふろに入ります.',
+                   'うちに = selagi keadaannya masih begitu (sebelum berubah). ないうちに = sebelum sesuatu keburu terjadi.',
                    "うちに means while things are still that way, before they change: あたたかいうちに食べてください. The ないうちに form means before something happens: 雨がふらないうちに帰りましょう. Compare まえに, which only gives the order of events: ねるまえに、おふろに入ります.",
                    [ATATAKAI_UCHI, AME_UCHI, NERU_MAE])
 
@@ -117,7 +117,7 @@ DENKI_PPANASHI = S('電気をつけっぱなしにしないでください。', 
                    "Please don't leave the lights on.", [PPANASHI, NAIDE])
 
 CARD_MAMA = card('Vたまま・(pangkal V)っぱなし',
-                 'たまま artinya keadaannya tetap, lalu kamu melakukan hal lain: エアコンをつけたままねてしまいました. Bandingkan dengan てから, yang mengubah keadaan dulu: エアコンをけしてからねました. っぱなし juga berarti dibiarkan begitu, biasanya terasa kurang baik: 電気をつけっぱなしにしないでください.',
+                 'たまま = keadaan dibiarkan tetap saat lakukan hal lain. っぱなし = dibiarkan begitu saja (biasanya kurang baik).',
                  "たまま means things stay as they are while you do something else: エアコンをつけたままねてしまいました. Compare てから, where you change things first: エアコンをけしてからねました. っぱなし also means left that way, usually with a sense that it shouldn't be: 電気をつけっぱなしにしないでください.",
                  [EAKON_MAMA, EAKON_KESHITE, DENKI_PPANASHI])
 
@@ -188,7 +188,7 @@ gussuri = word('gussuri', 'ぐっすり', meaning='nyenyak', english='soundly', 
 
 GUSSURI = S('ゆうべはぐっすりねました。', 'Semalam saya tidur nyenyak.', 'I slept soundly last night.')
 GUSSURI_YOUNI = S('ぐっすりねたいので、夜はコーヒーを飲まないようにしています。',
-                  'Saya ingin tidur nyenyak, jadi saya membiasakan tidak minum kopi di malam hari.',
+                  'Agar tidur nyenyak, saya tak minum kopi malam.',
                   "I want to sleep well, so I try not to drink coffee at night.", [YS, NODE])
 GUSSURI_FUTON = S('新しいまくらで、ぐっすりねました。', 'Dengan bantal baru, saya tidur nyenyak.',
                   'I slept soundly on my new pillow.')
@@ -217,7 +217,7 @@ NETSU_NERU = S('ねつがあるので、きょうは早くねます。', 'Saya d
 
 
 def _s_mado(s):
-    scene(s, 'Malam ini dingin sekali, dan kamu lihat jendela kamar temanmu masih terbuka. Kamu bilang:',
+    scene(s, 'Malam dingin, jendela teman masih terbuka. Bilang:',
           "It's a very cold night, and you see your friend's window is still open. You say:", MADO_PPANASHI,
           [GUSSURI, WAKAI_UCHI])
 
@@ -293,7 +293,7 @@ NETSU_KOTO = S('夜になると、ねつが出ることがあります。', 'Kad
                'Sometimes I get a fever when night comes.', [KOTO_ARU])
 
 CARD_KOTO_ARU = card('V(kamus)ことがあります',
-                     'Kata kerja bentuk kamus + ことがあります artinya kadang terjadi: ときどき夜にせきが出ることがあります. Bandingkan dengan bentuk た + ことがあります, yang artinya pernah: このくすりは飲んだことがあります. Bentuk ない juga bisa: 朝ごはんを食べないことがあります.',
+                     'V(kamus/ない) + ことがあります = kadang terjadi. Beda dengan Vた + ことがあります (pernah).',
                      "A dictionary-form verb + ことがあります means it happens sometimes: ときどき夜にせきが出ることがあります. Compare the た form + ことがあります, which means you've done it before: このくすりは飲んだことがあります. The ない form works too: 朝ごはんを食べないことがあります.",
                      [SEKI_KOTO, NONDA_KOTO, NETSU_KOTO])
 
@@ -333,7 +333,7 @@ lesson(
 
 @exam_extra
 def _s_seki(s):
-    scene(s, 'Dokter bertanya soal batukmu. Kamu menjelaskan bahwa batuknya tidak terus-terusan:',
+    scene(s, 'Dokter tanya soal batukmu (tidak terus-terusan):',
           "The doctor asks about your cough. You explain that it doesn't happen all the time:", SEKI_KOTO,
           [NONDA_KOTO, ZUTSUU_KUSURI])
 
@@ -354,7 +354,7 @@ GEEMU_BAKARI = S('子どもはゲームをしてばかりいます。', 'Anak sa
                  'My kid does nothing but play games.', [TEBAKARI])
 
 CARD_TEBAKARI = card('Vてばかりいます',
-                     'てばかりいます artinya terus saja melakukan satu hal, sering terdengar seperti mengeluh: かぜで、きのうから寝てばかりいます. Jangan tertukar dengan たばかりです, yang artinya baru saja: くすりを飲んだばかりです.',
+                     'てばかりいます = terus-terusan melakukan satu hal (nada mengeluh). Beda dengan たばかりです (baru saja).',
                      "てばかりいます means doing just one thing all the time, often with a hint of complaint: かぜで、きのうから寝てばかりいます. Don't mix it up with たばかりです, which means you just did it: くすりを飲んだばかりです.",
                      [NETE_BAKARI, NONDA_BAKARI, GUAI_WARUI])
 
@@ -425,7 +425,7 @@ ISHA_IWARE = S('いしゃに、寝るまえにくすりを飲むように言わ�
 SHINSATSU_NANJI = S('しんさつは何時からですか。', 'Pemeriksaannya mulai jam berapa?', 'What time do examinations start?', [KA])
 
 CARD_ZUNI = card('V(nai)ずに・Vないで',
-                 'ずに dan ないで sama-sama berarti tanpa: 朝ごはんを食べずに来ました, くすりを飲まないで寝てしまいました. ずに terdengar sedikit lebih rapi, ないで lebih sering di obrolan. Bedakan dengan ないでください, yang berarti jangan: ごはんのまえに飲まないでください.',
+                 'ずに (lebih rapi) dan ないで (obrolan) artinya tanpa melakukan V. Beda dengan ないでください (jangan).',
                  "ずに and ないで both mean without: 朝ごはんを食べずに来ました, くすりを飲まないで寝てしまいました. ずに sounds a bit neater, ないで is more common in conversation. Don't confuse them with ないでください, which means don't: ごはんのまえに飲まないでください.",
                  [ASA_ZUNI, KUSURI_NAIDE, NOMANAIDE_KUDASAI])
 
@@ -457,7 +457,7 @@ lesson(
 
 @exam_extra
 def _s_asa(s):
-    scene(s, 'Dokter mau mengambil darahmu dan bertanya apakah kamu sudah makan. Kamu menjawab:',
+    scene(s, 'Dokter tanya apakah kamu sudah makan sebelum tes:',
           "The doctor wants to take a blood sample and asks if you've eaten. You answer:", ASA_ZUNI,
           [CHUUSHA_KIRAI, SHOHOUSEN_MORATTA])
 

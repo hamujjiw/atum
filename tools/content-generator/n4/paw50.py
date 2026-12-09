@@ -193,7 +193,7 @@ def _build():
                     's1-write-tea',
                     'sonkeigo-tokushu',
                     '{okyakusama}、{tea}を{meshiagarimasuka}',
-                    'Tawarkan dengan hormat: tamu yang terhormat, apakah Anda berkenan minum teh?',
+                    'Tawarkan hormat: apakah Anda berkenan minum teh?',
                     'Offer respectfully: dear guest, would you like some tea?',
                 ),
                 match('s1-match-guest', groups['guest']),
@@ -347,7 +347,7 @@ def _build():
                     'rev-sonkeigo',
                     'sonkeigo-tokushu',
                     '{okyakusama}、{tea}を{meshiagarimasuka}',
-                    'Tawarkan dengan hormat: tamu yang terhormat, apakah Anda berkenan minum teh?',
+                    'Tawarkan hormat: apakah Anda berkenan minum teh?',
                     'Offer respectfully: dear guest, would you like some tea?',
                 ),
                 p.write(

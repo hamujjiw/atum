@@ -97,7 +97,7 @@ def s10(kanji):
           ['handan', 'gen-in', 'taisho', 'okoshi', 'nari'], [
               ('{tekitou}な{handan}は{jiko}を{okoshi}かねません', 'Penilaian asal-asalan bisa-bisa menimbulkan kecelakaan.', 'Careless judgment could well cause an accident.'),
               ('{taisho}が{slow-a}と、{ookina}{mondai}に{nari}かねません', 'Kalau penanganannya lambat, bisa-bisa jadi masalah besar.', 'If you deal with it late, it could become a big problem.'),
-              ('{gen-in}が{wakaranai}と、{same}{jiko}を{okoshi}かねません', 'Kalau penyebabnya tidak ketahuan, bisa-bisa kecelakaan yang sama terjadi lagi.', "If we don't know the cause, the same accident could happen."),
+              ('{gen-in}が{wakaranai}と、{same}{jiko}を{okoshi}かねません', 'Kalau penyebab tak jelas, kecelakaan bisa terulang.', "If we don't know the cause, the same accident could happen."),
               ('{neboushite}{chikoku}すると、{kubi}に{nari}かねません', 'Kalau kesiangan lalu terlambat, bisa-bisa dipecat.', 'Oversleeping and being late could get you fired.'),
           ])
     return s.build()
@@ -306,7 +306,7 @@ def s14(kanji):
           ('Merasa sudah', 'Thought I had'),
           ['hisshi', 'hashitta', 'hayashi', 'tanbo', 'demashita', 'kaketa', 'oboeta'], [
               ('{kagi}を{kaketa}つもりでした', 'Saya kira sudah mengunci.', 'I thought I had locked it.'),
-              ('{hisshi}に{hashitta}つもりでしたが、{maniaimasen}でした', 'Saya merasa sudah lari mati-matian, tapi tetap tidak keburu.', "I thought I ran my hardest, but I didn't make it."),
+              ('{hisshi}に{hashitta}つもりでしたが、{maniaimasen}でした', 'Sudah lari sekuat tenaga, tetap tidak keburu.', "I thought I ran my hardest, but I didn't make it."),
               ('{inuyama}の{hayashi}を{aruita}つもりでしたが、{tanbo}に{demashita}', 'Saya kira jalan di hutan Inuyama, ternyata keluar di sawah.', 'I thought I was walking through the Inuyama woods, but came out at rice fields.'),
               ('{village}の{road}を{oboeta}つもりでした', 'Saya kira sudah hafal jalan desa.', 'I thought I had learned the village roads.'),
           ])

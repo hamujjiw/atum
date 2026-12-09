@@ -7,7 +7,7 @@
       "type": "L04",
       "instruction": "Pilih kalimat yang pas",
       "prompt": {
-        "id": "Malam ini kamu capek dan mau tidur cepat, jam sepuluh. Kamu memberi tahu Mbak Rina ..."
+        "id": "Beri tahu Mbak Rina kamu mau tidur jam 10:"
       },
       "choices": ["私は十時にねます。", "十一時までべんきょうします。", "十時ごろねます。"],
       "answer": "私は十時にねます。",
@@ -46,7 +46,7 @@
       "type": "L04",
       "instruction": "Pilih kalimat yang pas",
       "prompt": {
-        "id": "Kamar asramamu dipakai berdua. Kamu mau tahu jam bangun Mbak Rina supaya tidak berisik. Kamu bertanya ..."
+        "id": "Tanyakan jam bangun Mbak Rina:"
       },
       "choices": ["リナさんは毎朝何時におきますか。", "五時半におきます。", "何時にねますか。"],
       "answer": "リナさんは毎朝何時におきますか。",
@@ -122,140 +122,129 @@
         "audioText": "わたしはやすみます"
       },
       "tokens": ["saya", "libur"],
-      "distractors": ["belajar", "tidur", "bekerja"],
+      "distractors": ["tidur", "bekerja", "belajar"],
       "items": ["pattern:masu", "vocab:watashi", "vocab:yasumimasu"]
     },
     {
       "id": "e11",
       "type": "L03",
       "prompt": {
-        "jp": "十一時までべんきょうします。",
-        "audioText": "じゅういちじまでべんきょうします"
+        "jp": "今午後二時半です。",
+        "audioText": "いまごごにじはんです"
       },
       "choices": [
-        "Saya belajar sampai jam sebelas.",
-        "Saya belajar dari jam satu sampai jam tiga siang.",
-        "Konbini buka dari jam tujuh pagi sampai jam sebelas malam."
+        "Sekarang jam setengah tiga sore.",
+        "Sekarang jam dua siang.",
+        "Jam setengah tujuh malam."
       ],
-      "answer": "Saya belajar sampai jam sebelas.",
-      "items": ["pattern:masu", "pattern:kara-made", "vocab:benkyoushimasu"]
+      "answer": "Sekarang jam setengah tiga sore.",
+      "items": ["pattern:ima-nanji", "vocab:ima", "vocab:gogo", "vocab:han"]
     },
     {
       "id": "e12",
       "type": "L06",
       "prompt": {
-        "id": "Sekarang jam setengah tiga sore."
+        "id": "Konbini buka dari jam tujuh pagi sampai jam sebelas malam."
       },
-      "tokens": ["今", "午後", "二時", "半", "です"],
-      "distractors": ["ねむい", "から"],
-      "items": ["pattern:ima-nanji", "vocab:ima", "vocab:gogo", "vocab:han"]
+      "tokens": ["コンビニ", "は", "午前", "七時", "から", "午後", "十一時", "まで", "です"],
+      "distractors": ["ねむい", "を"],
+      "items": ["pattern:kara-made", "vocab:konbini", "vocab:gozen", "vocab:gogo"]
     },
     {
       "id": "e13",
       "type": "L09",
       "prompt": {
-        "id": "Apakah sekarang jam setengah sepuluh?",
-        "before": "",
-        "after": "九時半ですか。"
+        "id": "Saya tidur sekitar jam sepuluh.",
+        "before": "十時",
+        "after": "ねます。"
       },
-      "choices": ["今", "毎朝", "毎日"],
-      "answer": "今",
-      "items": ["pattern:ima-nanji", "vocab:ima", "vocab:han"]
+      "choices": ["ごろ", "まあまあ", "もういちど"],
+      "answer": "ごろ",
+      "items": ["pattern:masu", "vocab:goro", "vocab:nemasu"]
     },
     {
       "id": "e14",
       "type": "L02",
-      "audioText": "わたしはごぜんはべんきょうしません",
-      "choices": ["私は午前はべんきょうしません。", "私は休みます。", "私は十時にねます。"],
-      "answer": "私は午前はべんきょうしません。",
-      "items": ["pattern:masen", "vocab:watashi", "vocab:gozen", "vocab:benkyoushimasu"]
+      "audioText": "じゅうにじにねます",
+      "choices": ["十二時にねます。", "何時にねますか。", "たなかさんは十時にねます。"],
+      "answer": "十二時にねます。",
+      "items": ["pattern:masu", "pattern:ji-ni", "vocab:nemasu"]
     },
     {
       "id": "e15",
       "type": "L04",
       "prompt": {
-        "id": "Ya, jam sebelas pagi."
+        "id": "Apakah sekarang jam delapan?"
       },
-      "choices": [
-        "はい、午前十一時です。",
-        "コンビニは午前七時から午後十一時までです。",
-        "今午前十一時ですか。"
-      ],
-      "answer": "はい、午前十一時です。",
-      "items": ["vocab:hai", "vocab:gozen"]
+      "choices": ["今八時ですか。", "今午後三時ですか。", "今何時ですか。"],
+      "answer": "今八時ですか。",
+      "items": ["pattern:ima-nanji", "vocab:ima"]
     },
     {
       "id": "e16",
       "type": "L03",
       "prompt": {
-        "jp": "リナさんは毎朝何時におきますか。",
-        "audioText": "リナさんはまいあさなんじにおきますか"
+        "jp": "午前二時にねます。",
+        "audioText": "ごぜんにじにねます"
       },
-      "choices": [
-        "Mbak Rina setiap pagi bangun jam berapa?",
-        "Mbak Rina bangun jam lima.",
-        "Setiap pagi saya bangun jam setengah enam. Kerja paruh waktunya mulai jam enam."
-      ],
-      "answer": "Mbak Rina setiap pagi bangun jam berapa?",
-      "items": [
-        "pattern:san",
-        "pattern:masu",
-        "pattern:ji-ni",
-        "vocab:maiasa",
-        "vocab:nanji",
-        "vocab:okimasu"
-      ]
+      "choices": ["Saya tidur jam dua pagi.", "Saya tidur jam sebelas.", "Saya tidur jam sepuluh."],
+      "answer": "Saya tidur jam dua pagi.",
+      "items": ["pattern:masu", "pattern:ji-ni", "vocab:gozen", "vocab:nemasu"]
     },
     {
       "id": "e17",
       "type": "L09",
       "prompt": {
-        "id": "Saya tidur sekitar jam sepuluh.",
-        "before": "十時ごろ",
-        "after": "。"
+        "id": "Apakah sekarang jam delapan?",
+        "before": "",
+        "after": "八時ですか。"
       },
-      "choices": ["ねます", "おわります", "おきます"],
-      "answer": "ねます",
-      "items": ["pattern:masu", "vocab:goro", "vocab:nemasu"],
+      "choices": ["今", "毎朝", "毎日"],
+      "answer": "今",
+      "items": ["pattern:ima-nanji", "vocab:ima"],
       "bare": true
     },
     {
       "id": "e18",
       "type": "L04",
       "prompt": {
-        "id": "Saya tidur jam dua pagi."
+        "id": "Saya bangun sekitar jam setengah tujuh."
       },
-      "choices": ["午前二時にねます。", "私は十時にねます。", "たなかさんは十時にねます。"],
-      "answer": "午前二時にねます。",
-      "items": ["pattern:masu", "pattern:ji-ni", "vocab:gozen", "vocab:nemasu"],
+      "choices": [
+        "六時半ごろおきます。",
+        "毎朝五時半におきます。アルバイトは六時からです。",
+        "毎朝六時におきます。"
+      ],
+      "answer": "六時半ごろおきます。",
+      "items": ["pattern:masu", "vocab:han", "vocab:goro", "vocab:okimasu"],
       "bare": true
     },
     {
       "id": "e19",
       "type": "L06",
       "prompt": {
-        "jp": "あの男の人はだれですか。",
-        "audioText": "あのおとこのひとはだれですか"
+        "jp": "すみません、十時半ですか。",
+        "audioText": "すみません、じゅうじはんですか"
       },
-      "tokens": ["siapa", "pria", "yang", "di", "sana", "itu"],
-      "distractors": ["mengantuk", "tidur", "bekerja"],
-      "items": ["pattern:kono", "vocab:ano", "vocab:otokonohito", "vocab:dare"],
+      "tokens": ["permisi", "apakah", "sekarang", "jam", "setengah", "sebelas"],
+      "distractors": ["tidur", "mengantuk", "belajar"],
+      "items": ["vocab:sumimasen", "vocab:han"],
       "bare": true
     },
     {
       "id": "e20",
       "type": "L03",
       "prompt": {
-        "jp": "ねむいです。ねます。",
-        "audioText": "ねむいです。ねます"
+        "jp": "毎朝五時におきますから、ねむいです。",
+        "audioText": "まいあさごじにおきますから、ねむいです"
       },
       "choices": [
-        "Saya ngantuk. Saya tidur dulu.",
-        "Apakah kamu ngantuk?",
-        "Saya ngantuk karena setiap pagi bangun jam lima."
+        "Saya ngantuk karena setiap pagi bangun jam lima.",
+        "Tiap pagi bangun jam 5.30; kerja mulai jam 6.",
+        "Mbak Rina setiap pagi bangun jam berapa?"
       ],
-      "answer": "Saya ngantuk. Saya tidur dulu.",
-      "items": ["vocab:nemui", "vocab:nemasu"],
+      "answer": "Saya ngantuk karena setiap pagi bangun jam lima.",
+      "items": ["vocab:maiasa", "vocab:okimasu", "vocab:nemui"],
       "bare": true
     }
   ]

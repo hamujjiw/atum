@@ -76,7 +76,7 @@ TANAKA_KONAI = S('たなかさんは来ませんでした。', 'Pak Tanaka tidak
 
 T_WHERE = R('Kamu bertemu teman di jalan. Dia bertanya. Kamu mau ke bank:', "You run into a friend on the street. They ask. You're heading to the bank:",
             DOKO_IKU, GINKOU_IKU, [UCHI_KAERU, KINOU_DEPAATO])
-T_GO_HOME = SC('Kerja sudah selesai dan kamu capek. Rekanmu mengajak mampir. Kamu bilang kamu pulang ke rumah ...',
+T_GO_HOME = SC('Rekan mengajak mampir, tapi kamu capek & pulang:',
                "Work is over and you're tired. Your coworker wants to stop somewhere. You say you're going home ...",
                UCHI_KAERU, [SUUPAA_IKU, EKI_IKU])
 T_COME_TIME = R('Temanmu akan berkunjung. Kamu bertanya, lalu dia balik bertanya. Kamu datang jam tujuh:',
@@ -347,7 +347,7 @@ IKITAI_GA = S('いいですね。でも、あしたはちょっと…。', 'Bole
               "Sounds good. But tomorrow doesn't really work...")
 SUMIMASEN_GA = S('すみませんが、今日はしごとです。', 'Maaf, hari ini saya kerja.', "Sorry, I have work today.", [GA_DEMO])
 ZANNEN_NE = S('ざんねんですね。', 'Sayang sekali, ya.', "That's too bad.", [NE])
-NICHI_GA = S('土曜日はアルバイトですが、日曜日は休みです。', 'Hari Sabtu saya kerja paruh waktu, tapi hari Minggu libur.',
+NICHI_GA = S('土曜日はアルバイトですが、日曜日は休みです。', 'Sabtu saya kerja paruh waktu, Minggu libur.',
              'I work on Saturday, but Sunday is my day off.', [GA_DEMO])
 KYOU_CHOTTO = S('今日はちょっと…。', 'Hari ini agak susah...', "Today doesn't really work...")
 ASHITA_GA = S('すみませんが、あしたはちょっと…。', 'Maaf, besok agak susah...', "Sorry, tomorrow doesn't really work...",
@@ -379,7 +379,7 @@ CARD_GA_ARU = card('Nがあります',
 
 T_DECLINE = R('Temanmu mengajak. Hari Sabtu kamu kerja paruh waktu:', 'Your friend invites you. You have your part-time job on Saturday:',
               DO_MIYAJIMA_Q, ZANNEN_DESUGA, [EE_IIDESUNE, HAI_IKU])
-T_SUNDAY_OK = SC('Kamu menolak ajakan hari Sabtu, tapi mau bilang bahwa hari Minggu kamu punya waktu ...',
+T_SUNDAY_OK = SC('Tolak ajakan Sabtu, tawarkan hari Minggu:',
                  "You turned down Saturday, but you want to say you have time on Sunday ...",
                  NICHI_JIKAN, [JIKAN_NAI, DO_JIKAN])
 T_BUSY = R('Rekanmu bertanya. Kamu sibuk sekali hari ini:', "Your coworker asks. You're swamped today:",
@@ -428,7 +428,7 @@ KOREKARA_IKU = S('これから行きましょうか。', 'Bagaimana kalau kita b
 KOREKARA_TABERU = S('これからひるごはんを食べます。', 'Sebentar lagi saya makan siang.', "I'm about to have lunch.")
 KOREKARA_DOKO = S('これからどこへ行きますか。', 'Kamu mau ke mana sekarang?', 'Where are you headed now?')
 
-T_WHERE_MEET = SC('Mbak Rina setuju ikut. Sekarang kamu mau menentukan tempat ketemu. Kamu bertanya ...',
+T_WHERE_MEET = SC('Mbak Rina setuju ikut. Tanyakan tempat ketemunya:',
                   "Rina agreed to come. Now you want to decide where to meet. You ask ...",
                   DOKO_AU, [NANJI_AU, EKI_AU])
 T_MEET_STATION = R('Mbak Rina bertanya. Kamu mau ketemu di stasiun:', 'Rina asks. You want to meet at the station:',

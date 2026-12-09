@@ -232,7 +232,7 @@ P_KIND = R('Ketua klub bertanya lebih jauh. Kamu sangat suka anime:',
            P_DONNA_Q, P_ANIME_YO, [ANIME_KARA, AMARI_MINAI])
 P_ASK_HOBBY = SC('Sekarang giliranmu bertanya hobi ketua klub ...', "Now it's your turn to ask the club leader's hobby ...",
                  P_SHUMI_Q, [P_SHUMI_ONGAKU, DONNA_HITO])
-P_COOK = R('Ketua klub bertanya kenapa kamu pandai masak. Kamu suka memasak dan masak setiap hari:',
+P_COOK = R('Ditanya kenapa pandai masak (suka & masak tiap hari):',
            'The club leader asks why you cook so well. You like cooking and cook every day:',
            S('どうしてりょうりが上手ですか。', 'Kenapa kamu pandai memasak?', 'Why are you so good at cooking?', [KARA]),
            P_JOUZU_KARA, [RYOURI_HETA_KARA, IIE_HETA])
@@ -309,7 +309,7 @@ HON_FURUI = S('この本は古いです。', 'Buku ini tua.', 'This book is old.
 TOKEI_ATARASHII = S('たなかさんのとけいは新しいです。', 'Jam tangan Pak Tanaka baru.', "Mr. Tanaka's watch is new.",
                     [SAN, NO])
 
-T_BIG_STATION = SC('Kamu baru tiba di Hiroshima dan kagum dengan stasiunnya. Kamu bilang ke temanmu ...',
+T_BIG_STATION = SC('Baru tiba & kagum dengan Stasiun Hiroshima. Bilang:',
                    "You just arrived in Hiroshima and you're amazed by the station. You tell your friend ...",
                    EKI_OOKII, [EKI_FURUI, NEKO_CHIISAI])
 T_OLD_HOTEL = R('Temanmu bertanya soal hotel tempatmu menginap. Hotelnya tua:', "Your friend asks about the hotel you're staying at. It's old:",

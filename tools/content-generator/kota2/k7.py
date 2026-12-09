@@ -99,7 +99,7 @@ OISHII_KADOUKA = S('おいしいかどうか、食べてみます。', 'Saya cob
 SHIRABETE_MIRU = S('じゃ、しらべてみます。', 'Kalau begitu, saya cari tahu dulu.', "Okay, I'll look it up.")
 
 CARD_KA = card('(tanya biasa)か、〜・かどうか',
-               'Pertanyaan bisa disisipkan ke kalimat lain dengan bentuk biasa + か: 何時に出るか、しっていますか. Kalau tidak ada kata tanya, pakai かどうか (apakah ... atau tidak): 来るかどうか.',
+               'Sisipkan pertanyaan ke kalimat dengan bentuk biasa + か. Tanpa kata tanya, pakai かどうか (apakah… atau tidak).',
                'A question can sit inside another sentence with the plain form + か: 何時に出るか、しっていますか. Without a question word, use かどうか (whether or not): 来るかどうか.',
                [FUNE_NANJI, KURU_KADOUKA])
 
@@ -113,7 +113,7 @@ lesson(
 
 @exam_extra
 def _r_fune(s):
-    reply(s, 'Temanmu bertanya kapan feri berangkat. Kamu tidak tahu, jadi kamu mau mencari tahu:',
+    reply(s, 'Teman tanya jadwal feri. Bilang kamu mau cek dulu:',
           "Your friend asks when the ferry leaves. You don't know, so you'll look it up:", FUNE_NANJI, SHIRABETE_MIRU,
           [OISHII_KADOUKA, KURU_KADOUKA])
 
@@ -166,7 +166,7 @@ HAJIMETE_NANODE = S('はじめてなので、よくわかりません。', 'Kare
                     "It's my first time, so I'm not too sure.", [NODE])
 
 CARD_NODE = card('(biasa)ので、〜',
-                 'ので artinya karena, lebih halus daripada から. Cocok untuk menjelaskan alasan ke orang yang dihormati. Kata benda dan kata sifat -na memakai なので: 雨なので.',
+                 'ので = karena (lebih halus dari から, cocok untuk situasi sopan). Kata benda & sifat -na pakai なので.',
                  'ので means because, softer than から. It suits explaining reasons to people you respect. Nouns and na-adjectives take なので: 雨なので.',
                  [AME_NANODE, ATAMA_NODE])
 
@@ -209,7 +209,7 @@ def _r_totte(s):
 
 
 def _s_kiite(s):
-    scene(s, 'Di museum kamu ingin memotret, tapi tidak yakin boleh. Kamu mengajak temanmu bertanya.',
+    scene(s, 'Di museum, ajak teman bertanya apakah boleh foto:',
           'At the museum you want to take photos but are not sure it is allowed. You suggest asking.',
           SHASHIN_II_KADOUKA, [OISHII_KADOUKA, AITE_KADOUKA])
 
@@ -294,7 +294,7 @@ DOUZO_MESHIAGATTE = S('どうぞめしあがってください。', 'Silakan din
 ITADAKIMASU2 = S('ありがとうございます。いただきます。', 'Terima kasih. Selamat makan.', 'Thank you. Let me dig in.')
 
 CARD_SONKEI = card('いらっしゃいます・めしあがります・おっしゃいます',
-                   'Untuk orang yang dihormati, beberapa kata kerja diganti kata khusus: います・来ます・行きます → いらっしゃいます, 食べます・飲みます → めしあがります, 言います → おっしゃいます. Untuk dirimu sendiri tetap pakai kata biasa.',
+                   'Bentuk hormat khusus untuk orang lain: います/来ます/行きます → いらっしゃいます, 食べます/飲みます → めしあがります, 言います → おっしゃいます.',
                    'For people you respect, some verbs switch to special words: います・来ます・行きます → いらっしゃいます, 食べます・飲みます → めしあがります, 言います → おっしゃいます. For yourself, keep the normal verbs.',
                    [SENSEI_IRASSHARU, NANI_MESHIAGARU])
 
@@ -326,11 +326,11 @@ def _s_sensei(s):
 MOU_OKAERI = S('先生はもうお帰りになりました。', 'Bapak Guru sudah pulang.', 'The teacher has already gone home.', [O_NINARU])
 HON_OYOMI = S('この本をお読みになりましたか。', 'Apakah Anda sudah membaca buku ini?', 'Have you read this book?', [O_NINARU])
 SHACHOU = S('てんちょうはお帰りになりました。', 'Manajernya sudah pulang.', 'The manager has gone home.', [O_NINARU])
-SOU_DESUKA2 = S('そうですか。じゃ、あしたもういちど来ます。', 'Begitu, ya. Kalau begitu, besok saya datang sekali lagi.',
+SOU_DESUKA2 = S('そうですか。じゃ、あしたもういちど来ます。', 'Begitu, ya. Kalau begitu, besok saya datang lagi.',
                 "I see. I'll come back tomorrow then.")
 
 CARD_O_NINARU = card('お(pangkal V)になります',
-                     'Kata kerja lain dibuat hormat dengan お + pangkal ます + になります: 帰ります → お帰りになります. Dipakai untuk kegiatan orang yang dihormati, bukan untuk dirimu sendiri.',
+                     'Bentuk hormat umum: お + pangkal ます + になります (帰ります → お帰りになります), hanya untuk orang lain.',
                      'Other verbs become respectful with お + ます-stem + になります: 帰ります → お帰りになります. Use it for what respected people do, never for yourself.',
                      [MOU_OKAERI, HON_OYOMI])
 

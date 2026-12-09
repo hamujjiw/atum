@@ -66,7 +66,7 @@ ARE_DENSHA_Q = S('あれはでんしゃですか。', 'Apakah yang di sana itu k
 why(WHY_ARE, ARE_DENSHA_Q)
 why(WHY_KOKO, DENSHA_ASOKO)
 
-T_TAXI_WHERE = SC('Kamu baru keluar dari stasiun dengan koper besar. Kamu mencari taksi. Kamu bertanya ...',
+T_TAXI_WHERE = SC('Keluar stasiun bawa koper, cari taksi. Tanyakan:',
                   'You just walked out of the station with a big suitcase. You look for a taxi. You ask ...',
                   SUMI_TAKUSHII, [TAKUSHII_ASOKO, BASU_DOKO])
 T_NOT_BUS = R('Temanmu menunjuk mobil di ujung jalan dan bertanya. Itu taksi:',
@@ -231,7 +231,7 @@ P_GET_IN = SC('Kamu naik taksi di depan stasiun. Kamu bilang ke sopir ...', 'You
 P_HOW_MUCH = SC('Sebelum taksi berangkat, kamu ingin tahu ongkos ke hotel. Kamu bertanya ...',
                 'Before the taxi leaves, you want to know the fare to the hotel. You ask ...',
                 HOTERU_MADE_IKURA, [HOTERU_MADE, ZENBU_IKURA])
-P_STOP = SC('Hotelnya sudah kelihatan di ujung jalan dan kamu mau turun sekarang. Kamu bilang ...',
+P_STOP = SC('Hotel sudah dekat, bilang kamu mau turun di sini:',
             'You can see the hotel down the street and want to get out now. You say ...',
             SUMI_KOKODE, [HOTERU_ASOKO, EKI_MADE])
 P_FARE = R('Sopir bilang:', 'The driver says:', ZENBU_SEN, SEN_DOUZO, [HYAKU_DOUZO, OTSURI_ARIGATOU])
@@ -404,7 +404,7 @@ T_KONBINI_CORNER = R('Seorang turis bertanya. Minimarketnya di pojok yang kalian
                      'A tourist asks. The konbini is on the corner you can both see:',
                      S('すみません、コンビニはどこですか。', 'Permisi, minimarketnya di mana?', 'Excuse me, where is the konbini?',
                        [DOKO]), KONBINI_KADO, [KONBINI_ASOKO, HAI_SOU])
-T_GIVE_WAY = SC('Turis bertanya arah ke stasiun. Stasiunnya lurus lalu di pojok yang terlihat. Kamu bilang ...',
+T_GIVE_WAY = SC('Beri tahu turis: stasiun lurus lalu di pojok sana:',
                 'A tourist asks the way to the station. It is straight ahead, on the corner you can see. You say ...',
                 EKI_MASSUGU_KADO, [EKI_MUKOU, EKI_MASSUGU])
 T_BUS_ACROSS = R('Temanmu bertanya. Halte busnya ada di seberang jalan:', 'Your friend asks. The bus stop is across the street:',
@@ -427,7 +427,7 @@ lesson(
 )
 
 # ---------- Paw 4: praktik, hari terakhir di Fukuoka ----------
-P_CHECKOUT = SC('Pagi terakhir di Fukuoka. Kamu mengembalikan kunci kamar di meja depan hotel dan bilang ...',
+P_CHECKOUT = SC('Check out hotel: kembalikan kunci & bilang:',
                 'Your last morning in Fukuoka. You return the room key at the hotel front desk and say ...',
                 KAGI_DOUZO, [KAGI_ONEGAI, KAGI_ARIGATOU])
 P_BREAKFAST = SC('Kamu mampir ke konbini untuk sarapan. Di kasir kamu bilang ...',
@@ -439,7 +439,7 @@ P_GIFT_MOM = R('Di toko oleh-oleh, penjual bertanya. Oleh-oleh itu untuk ibumu:'
 P_TAXI_EKI = SC('Kopermu berat dan kamu harus mengejar kereta. Di taksi kamu bilang ...',
                 'Your suitcase is heavy and you have a train to catch. In the taxi you say ...',
                 EKI_MADE, [EKIMAE_IKURA, SUMI_EKI_DOKO])
-P_PLATFORM = SC('Di stasiun, kamu belum tahu peron kereta ke Hiroshima. Kamu bertanya ke petugas ...',
+P_PLATFORM = SC('Di stasiun, tanyakan peron kereta ke Hiroshima:',
                 "At the station, you don't know the platform for the train to Hiroshima yet. You ask the staff ...",
                 SUMI_HOOMU, [HOOMU_KOKO_Q, KAISATSU_DOKO])
 P_FAST_TALK = SC('Petugas menjawab terlalu cepat. Kamu bilang ...', 'The staff member answers too fast. You say ...',
@@ -449,7 +449,7 @@ P_BYE_TANAKA = R('Pak Tanaka datang ke stasiun untuk mengantarmu. Dia bilang:',
                  T_MATAKONDO, S('たなかさん、ありがとうございます。またこんど。', 'Pak Tanaka, terima kasih. Sampai lain kali.',
                                 'Thank you, Mr. Tanaka. See you next time.', [SAN]),
                  [OHISASHI, HAJIME])
-P_WHOSE_BAG = R('Di peron, petugas menunjuk tas yang tertinggal di bangku dan bertanya. Itu tasmu:',
+P_WHOSE_BAG = R('Petugas menunjuk tas tertinggal (milikmu). Jawab:',
                 'On the platform, a staff member points at a bag left on a bench and asks. It is yours:',
                 SORE_DARE, W_NO_DESU, [W_NO_JA, OSUSUME_KORE])
 

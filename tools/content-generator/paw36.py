@@ -90,7 +90,7 @@ BYE_CONTACT = L('{okayama}に{arrive-tara}、{contact-n}を{effort-v}',
                 'Kalau sudah sampai di Okayama, berusaha memberi kabar.',
                 'Once arriving in Okayama, make sure to keep in touch.', 'hiroshima-bye')
 BYE_THANKS = L('{hiroshima}の{friend}、{various}{teach-te}くれて{thanks-past}',
-               'Teman Hiroshima, terima kasih sudah ajari banyak hal.',
+               'Teman Hiroshima, makasih sudah ajari banyak hal.',
                'Hiroshima friends, thank you for teaching me so much.', 'hiroshima-bye')
 BYE_FIRE_SAFE = L('{fire-n}に{be-careful}、{soil-n}の{flower}を{watch-masu}',
                   'Berhati-hati dengan api, melihat bunga di tanah.',

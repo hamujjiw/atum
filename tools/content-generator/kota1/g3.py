@@ -377,7 +377,7 @@ P_TASTY = R('Pemilik kedai bertanya:', 'The owner asks:', OISHII_Q, HAI_OISHII, 
 P_LEAVE = SC('Kamu selesai makan dan mau pulang. Kamu bilang ke pemilik kedai ...',
              "You've finished eating and are leaving. You tell the owner ...",
              ONAKA_GOCHI, [ITADAKI, OKAWARI])
-P_WHAT_DISH = SC('Di meja sebelah ada makanan yang kamu tidak kenal. Kamu bertanya ke pemilik kedai ...',
+P_WHAT_DISH = SC('Tanyakan ke pemilik kedai nama makanan di meja sebelah:',
                  "At the next table there's a dish you don't recognize. You ask the owner ...",
                  S('すみません、それはなんですか。', 'Permisi, itu apa?', 'Excuse me, what is that?', [KORE, WD, KA]),
                  [KORE_OISHII, UDON_ITADAKI])

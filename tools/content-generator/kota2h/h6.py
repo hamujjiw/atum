@@ -75,7 +75,7 @@ ASHITA_AME = S('あしたは雨ですか。', 'Apakah besok hujan?', 'Will it ra
 TENKI_YOKATTA = S('天気はよかったです。', 'Cuacanya bagus.', 'The weather was good.', [KATTA])
 AME_KARA = S('雨ですから、うちにいます。', 'Karena hujan, saya di rumah saja.', "It's raining, so I'm staying home.", [KARA])
 
-T_COLD = SC('Temanmu bertanya soal cuaca di Miyajima kemarin. Kemarin dingin sekali. Kamu bilang ...',
+T_COLD = SC('Jawab temanmu bahwa Miyajima kemarin dingin sekali:',
             "Your friend asks about the weather at Miyajima yesterday. It was very cold. You say ...",
             KINOU_SAMUI, [KYOU_ATSUI, SAMUKUNAKATTA])
 T_WEATHER_OK = R('Ibumu bertanya lewat telepon. Cuacanya bagus:', 'Your mother asks on the phone. The weather was good:',
@@ -132,7 +132,7 @@ NATSU_SUKI = S('なつが好きです。', 'Saya suka musim panas.', 'I like sum
 T_FUN_PARTY = R('Mbak Rina bertanya soal pesta kemarin. Pestanya ramai dan menyenangkan:',
                 "Rina asks about yesterday's party. It was lively and fun:",
                 PAATII_DOU, NIGIYAKA_DE, [YASUKUTE_OISHII, HOTERU_TAKAKATTA])
-T_CHEAP_GOOD = SC('Kamu mengajak temanmu ke kedai langgananmu. Kamu bilang kedainya murah dan enak ...',
+T_CHEAP_GOOD = SC('Ajak teman ke kedai langganan (murah dan enak):',
                   "You're taking your friend to your favorite little restaurant. You say it's cheap and good ...",
                   YASUKUTE_OISHII, [OOKIKUTE_ATARASHII, NATSU_ATSUI])
 T_DAY_OFF_DO = R('Teman barumu bertanya. Waktu libur kamu menonton film:', 'Your new friend asks. On days off you watch movies:',
@@ -234,7 +234,7 @@ P_FAV_FOOD = R('Pak Tanaka bertanya. Kamu paling suka sushi:', 'Mr. Tanaka asks.
 P_BEST_PLACE = R('Pak Tanaka bertanya tempat terbaik selama liburanmu. Miyajima paling indah:',
                  'Mr. Tanaka asks the best place on your trip. Miyajima was the prettiest:',
                  P_DOKO_ICHIBAN, P_MIYAJIMA_ICHIBAN, [KIREI_DE_SHIZUKA, TENKI_YOKATTA])
-P_WHICH_PLACE = SC('Kamu dan temanmu bingung mau ke Miyajima atau taman. Kamu bertanya pendapatnya ...',
+P_WHICH_PLACE = SC('Bingung pilih Miyajima atau taman. Tanya temanmu:',
                    "You and your friend can't decide between Miyajima and the park. You ask what they think ...",
                    P_YAMA_UMI, [P_KOUEN_HIROI, DOCHIRA_Q])
 P_SEA = R('Temanmu bertanya soal Miyajima. Miyajima luas dan indah:', 'Your friend asks about Miyajima. It was big and beautiful:',
@@ -475,12 +475,12 @@ P_MADA_KAU = S('すみません、まだです。', 'Maaf, belum.', 'Sorry, not 
 
 P_LUNCH_YET = R('Temanmu mampir jam satu dan bertanya. Kamu belum makan:', "Your friend drops by at one and asks. You haven't eaten:",
                 P_MOU_TABE, P_MADA, [P_HAI_MOU, NANIKA_NOMI])
-P_SUMMER = R('Pak Tanaka bertanya rencana liburan musim panasmu. Kamu ingin berenang di Miyajima:',
+P_SUMMER = R('Pak Tanaka tanya rencana liburan (mau berenang):',
              'Mr. Tanaka asks your summer vacation plans. You want to go swimming at Miyajima:',
              S('なつやすみは何をしたいですか。', 'Liburan musim panas kamu ingin ngapain?', 'What do you want to do for summer vacation?',
                [TAI]),
              P_NATSU_IKITAI, [YAMA_NOBORITAI, HANABI_MI_NI])
-P_TICKET = SC('Temanmu yang mengurus hadiah untuk Mbak Rina. Kamu bertanya apakah dia sudah membelinya ...',
+P_TICKET = SC('Tanyakan apakah temanmu sudah beli hadiah Mbak Rina:',
               "Your friend is handling the present for Rina. You ask if they've bought it yet ...",
               P_KIPPU_MOU, [P_MOU_TABE, NANIKA_KAU])
 P_ALREADY = R('Temanmu mengajak makan, tapi kamu sudah makan:', 'Your friend asks you to eat, but you already did:',

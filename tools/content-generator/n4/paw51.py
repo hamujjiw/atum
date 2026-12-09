@@ -99,7 +99,7 @@ def _build():
                      'Saya tinggal di Okayama; mohon bantuannya.',
                      'I reside in Okayama; pleased to meet you.', 'kenjougo-tokushu')
     ITADAKIMASU_LINE = L('{orei}に{kibidango}を{itadakimasu-n4}、{makotoni}{thanks}ございます',
-                         'Saya terima kibidango ini sebagai tanda terima kasih; sungguh terima kasih banyak.',
+                         'Saya terima kibidango ini; terima kasih banyak.',
                          'I humbly accept the kibidango with gratitude; thank you very much indeed.', 'kenjougo-tokushu')
     UKAGAU_LINE = L('{tomorrow}、{teacher}の{house}へ{ukagaimasu}',
                     'Besok saya akan berkunjung ke rumah guru (rendah hati).',
@@ -139,7 +139,7 @@ def _build():
                      'Karena buah persiknya telah sampai, saya menyampaikan salam terima kasih.',
                      'Since the peaches arrived, I am expressing my thanks.', 'kenjougo-tokushu')
     SHOUKAI_LINE = L('{friend}を{shoukai}{itashimasu}、{osewaninaru}ことになりました',
-                     'Perkenankan saya memperkenalkan teman; kami akan banyak menerima bantuan Anda.',
+                     'Izinkan saya kenalkan teman; mohon bantuannya.',
                      'Allow me to introduce my friend; we will be in your care.', 'kenjougo-tokushu')
     KONTRAST_LINE = L('{teacher}は{ryokan}へ{irasshaimasu}が、{self}は{station}へ{mairimasu}',
                       'Guru pergi ke penginapan (hormat), saya ke stasiun (rendah hati).',
@@ -186,7 +186,7 @@ def _build():
                     's1-write-orimasu',
                     'kenjougo-tokushu',
                     '{self}は{okayama}に{orimasu}、{douzoyoroshiku}',
-                    'Perkenalkan diri dengan rendah hati: saya tinggal di Okayama; mohon bantuannya.',
+                    'Kenalkan diri rendah hati: saya tinggal di Okayama.',
                     'Introduce yourself humbly: I reside in Okayama; pleased to meet you.',
                 ),
                 p.write(
@@ -312,7 +312,7 @@ def _build():
                     'palm-kenjougo',
                     'kenjougo-tokushu',
                     '{self}は{okayama}に{orimasu}、{douzoyoroshiku}',
-                    'Perkenalkan diri dengan rendah hati: saya tinggal di Okayama; mohon bantuannya.',
+                    'Kenalkan diri rendah hati: saya tinggal di Okayama.',
                     'Introduce yourself humbly: I reside in Okayama; pleased to meet you.',
                 ),
                 p.write(
