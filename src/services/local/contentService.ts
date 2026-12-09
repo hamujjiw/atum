@@ -276,9 +276,11 @@ export const contentService: ContentService = {
   },
   async getSimulation(level = 'N5') {
     const content =
-      level === 'N4'
-        ? await import('../../../content/simulasi-n4.json')
-        : await import('../../../content/simulasi-n5.json')
+      level === 'N3'
+        ? await import('../../../content/simulasi-n3.json')
+        : level === 'N4'
+          ? await import('../../../content/simulasi-n4.json')
+          : await import('../../../content/simulasi-n5.json')
     return content.default as SimulationContent
   },
   async getLatsol(level = 'N5') {

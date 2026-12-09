@@ -123,6 +123,7 @@ export function BukuPawScreen() {
             value={city}
             options={cities}
             onChange={setCity}
+            variant={cities.length > 4 ? 'chips' : undefined}
           />
         )}
 

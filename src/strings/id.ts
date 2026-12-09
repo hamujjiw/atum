@@ -1759,6 +1759,11 @@ export const t = {
       requirement: 'Lulus percobaan resmi Simulasi N4',
       earned: 'Kamu lulus Simulasi N4!',
     },
+    'lulus-simulasi-n3': {
+      name: 'Lulus Simulasi N3',
+      requirement: 'Lulus percobaan resmi Simulasi N3',
+      earned: 'Kamu lulus Simulasi N3!',
+    },
   } satisfies Record<BadgeId, { name: string; requirement: string; earned: string }>,
 
   words: {

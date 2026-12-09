@@ -26,6 +26,7 @@ import core  # noqa: E402
 from kana_stage import FAMILIAR_LOANWORDS, MAX_MORA, WORD_BANKS  # noqa: E402
 import letters  # noqa: E402
 import kartu_pola  # noqa: E402
+import n3exam  # noqa: E402
 import n4exam  # noqa: E402
 import n5exam  # noqa: E402
 import latsol  # noqa: E402
@@ -606,9 +607,10 @@ def write(root):
                     '(docs/Pemetaan_Hiroshima_atum.md bagian 8). Kata koleksi tidak dihitung sebagai butir yang '
                     'diajarkan. Id tahap tetap, lencana tidak berubah.', {})
 
-    # Simulasi N5 dan N4 (Rancangan Ujian): dibaca dari paw-*.json yang baru ditulis di atas.
+    # Simulasi N5, N4, dan N3 (Rancangan Ujian): dibaca dari paw-*.json yang baru ditulis di atas.
     n5exam.write(root)
     n4exam.write(root)
+    n3exam.write(root)
     # Latihan soal JLPT N5 dan N4: bank soal per jenis, penjelasan Inggrisnya masuk kamus di bawah.
     latsol.write(root, core.EN)
 

@@ -310,11 +310,12 @@ for (const letter of read('content/letters.json').letters) {
         addSpoken(spokenSentence(sentence), speaker, pack, city)
     }
 }
-// Bagian mendengar simulasi N5 dan N4 (paket 151): baris rekaman dengan suara pembicaranya (`guide` memakai suara soal pelajaran) dan
+// Bagian mendengar simulasi N5, N4, dan N3 (paket 150, 151, 154): baris rekaman dengan suara pembicaranya (`guide` memakai suara soal pelajaran) dan
 // pilihan yang diucapkan dengan suara kucingmu, tanpa versi pelan karena diputar sekali tanpa tombol pelan.
 for (const [file, pack] of [
   ['content/simulasi-n5.json', 150],
   ['content/simulasi-n4.json', 151],
+  ['content/simulasi-n3.json', 154],
 ])
   for (const set of read(file).sets)
     for (const question of set.sections.mendengar ?? []) {

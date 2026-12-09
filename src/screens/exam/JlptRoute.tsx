@@ -10,7 +10,7 @@ import {
   simulationState,
   type SimulationLevel,
 } from '@/domain/examMode'
-import { LATSOL_TYPES } from '@/domain/latsol'
+import { LATSOL_TYPES, type LatsolLevel } from '@/domain/latsol'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
@@ -24,14 +24,14 @@ const LEVELS = ['N5', 'N4', 'N3'] as const
 type JlptLevel = (typeof LEVELS)[number]
 
 /**
- * JLPT: pilih level, lalu Latihan soal (terbuka untuk semua) dan simulasi: penjelasan singkat, mulai, dan contoh soal. Level yang kotanya belum rilis
- * (`simulationReleased`) hanya untuk admin; N3 belum ada.
+ * JLPT: pilih level, lalu Latihan soal (N5 dan N4) dan simulasi: penjelasan singkat, mulai, dan contoh soal. Level yang kotanya belum rilis
+ * (`simulationReleased`) hanya untuk admin.
  */
 export function JlptRoute() {
   const navigate = useNavigate()
   const admin = useAdmin()
   const [level, setLevel] = useState<JlptLevel>('N5')
-  const ready = level !== 'N3' && (admin || simulationReleased(level))
+  const ready = admin || simulationReleased(level)
 
   return (
     <div className={styles.screen}>
@@ -48,7 +48,7 @@ export function JlptRoute() {
         />
         {ready ? (
           <>
-            <LatsolBlock level={level} />
+            {level !== 'N3' && <LatsolBlock level={level} />}
             <SimulationPanel key={level} level={level} />
           </>
         ) : (
@@ -64,7 +64,7 @@ export function JlptRoute() {
 }
 
 /** Latihan soal: set 10 soal per jenis, terbuka untuk semua orang tanpa syarat Paw. */
-function LatsolBlock({ level }: { level: SimulationLevel }) {
+function LatsolBlock({ level }: { level: LatsolLevel }) {
   const navigate = useNavigate()
   return (
     <section className={hub.latsol} aria-labelledby="latsol-title">

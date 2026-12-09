@@ -3,12 +3,12 @@
  * setelah tiap soal. Tidak memberi XP, koban, lencana, atau SRS; riwayat ringannya di `progress.units[latsolUnit()]`
  * memakai bentuk percobaan simulasi (`attempts`, digabung menurut waktu selesai saat sinkron).
  */
-import type { ExamQuestion, SimulationLevel } from './examMode'
+import type { ExamQuestion } from './examMode'
 import type { ExamAttempt, UnitProgress } from './progressModel'
 
 export const LATSOL_TYPES = ['kosakata', 'tatabahasa', 'membaca', 'mendengar'] as const
 export type LatsolType = (typeof LATSOL_TYPES)[number]
-export type LatsolLevel = SimulationLevel
+export type LatsolLevel = 'N5' | 'N4'
 
 export const LATSOL_SET_SIZE = 10
 
