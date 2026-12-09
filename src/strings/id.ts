@@ -220,7 +220,7 @@ export const t = {
   onboarding: {
     step: (current: number, total: number) => `Langkah ${current} dari ${total}`,
     reasonTitle: 'Kenapa kamu belajar bahasa Jepang?',
-    jlpt: 'Kurikulumnya ikut JLPT N5 dan N4',
+    jlpt: 'Kurikulumnya ikut JLPT N5, N4, dan N3',
     reasons: {
       budaya: 'Budaya dan hiburan',
       kerja: 'Kerja atau magang di Jepang',
@@ -849,8 +849,7 @@ export const t = {
     fullHead: 'Koban hari ini sudah penuh',
     full: 'Besok dapat lagi. Ulangan unit dan ujian tetap memberi koban.',
     /** Kartu sekali di Toko untuk pengguna lama. */
-    migrateNotice:
-      'Koban sekarang didapat dari pelajaran baru, ulangan unit, ujian, dan target harian. Saldomu tetap.',
+    migrateNotice: 'Koban didapat dari pelajaran, ulangan unit, ujian, dan target harian.',
   },
 
   romajiNotice: {
@@ -923,8 +922,8 @@ export const t = {
     sentBody: (email: string) =>
       `Tautan konfirmasi sudah dikirim ke ${email}. Buka tautannya di HP atau laptop ini, lalu kamu langsung masuk.`,
     sentBack: 'Kembali',
-    privacyNote: 'Data akunmu disimpan di perangkat ini dan tidak dikirim ke server.',
-    privacyNoteCloud: 'Progresmu disimpan di akun, jadi bisa dilanjutkan di HP atau laptop lain.',
+    privacyNote: 'Disimpan di perangkat ini saja.',
+    privacyNoteCloud: 'Progres tersimpan di akunmu.',
     privacyLink: 'Baca Privasi dan data',
     back: 'Kembali',
   },
@@ -1502,10 +1501,10 @@ export const t = {
     n5ReadinessMore: 'Ketuk untuk penjelasan',
     n5ReadinessTitle: (level: string) => `Kesiapan ${level}`,
     n5ReadinessHelp: (level: string) => [
-      `Kesiapan: perkiraan dari Paw ${level} yang selesai, hafalan, dan nilai simulasi terbaikmu.`,
-      `Hafalan: kata dan kanji ${level} yang sudah kamu ingat di Ulangan.`,
+      `Kesiapan: gabungan Paw ${level}, hafalan, dan simulasi.`,
+      `Hafalan: kata & kanji ${level} yang sudah kuat di Ulangan.`,
       `Simulasi: nilai terbaik Simulasi ${level}.`,
-      'Ini perkiraan dari latihanmu, bukan jaminan lulus ujian resmi.',
+      'Hanya perkiraan latihan, bukan jaminan lulus ujian resmi.',
     ],
     activityTitle: 'Aktivitas',
     weekCount: (days: number) => `${days} hari aktif minggu ini`,
@@ -1863,13 +1862,12 @@ export const t = {
     themeModes: { system: 'Ikuti HP', light: 'Terang', dark: 'Gelap' },
     autoAudio: 'Putar audio otomatis',
     voice: 'Jenis suara',
-    voiceNoDevice: 'Rekaman suara atum, sama di semua perangkat.',
+    voiceNoDevice: 'Pakai rekaman suara atum.',
     voiceModes: { recorded: 'Rekaman', device: 'Perangkat' },
     sfx: 'Efek suara',
     music: 'Musik latar',
     haptics: 'Getaran',
-    hapticsUnsupported:
-      'Browser ini belum mendukung getaran, misalnya Safari di iPhone. Di HP Android getarannya jalan.',
+    hapticsUnsupported: 'Browser ini belum mendukung getaran.',
     furigana: 'Furigana',
     account: 'Akun',
     accountGuest: 'Tamu, belum terhubung',
@@ -1891,13 +1889,11 @@ export const t = {
     linkAccount: 'Buat akun',
     signOut: 'Keluar',
     signOutTitle: 'Keluar dari akun?',
-    signOutBody: 'Keluar akan menghapus semua progres dan pengaturan di perangkat ini.',
-    signOutBodyCloud:
-      'Progresmu tetap tersimpan di akun. Di perangkat ini datanya dihapus sampai kamu masuk lagi.',
+    signOutBody: 'Semua progres di perangkat ini akan dihapus.',
+    signOutBodyCloud: 'Progres tetap aman di akun, data di perangkat ini dihapus.',
     deleteAccount: 'Hapus akun',
     deleteTitle: 'Hapus akun dan semua progres?',
-    deleteBody:
-      'Akun, kucing, hari belajar, dan semua progresmu dihapus permanen dari server dan perangkat ini. Ini tidak bisa dibatalkan.',
+    deleteBody: 'Akun, kucing, dan seluruh progres dihapus permanen dan tidak bisa dibatalkan.',
     deleteConfirm: 'Hapus permanen',
     deleteFailed: 'Akunnya belum bisa dihapus. Cek koneksimu, lalu coba lagi.',
     accountActive: 'Aktif',
@@ -1912,8 +1908,7 @@ export const t = {
     changeEmailInvalid: 'Format email belum benar.',
     changeEmailTaken: 'Email ini sudah dipakai akun lain.',
     admin: 'Admin',
-    adminBody:
-      'Akun ini bisa membuka semua pelajaran, ulangan, ujian, dan obrolan. Di kartu pelajaran kamu bisa memilih sesinya.',
+    adminBody: 'Buka semua pelajaran, ulangan, ujian, dan obrolan.',
     adminChats: 'Obrolan per unit',
     demoActive: (name: string) => `Kamu sedang memakai data demo (${name}). Akunmu tetap aman.`,
     backToAccount: 'Kembali ke akunku',

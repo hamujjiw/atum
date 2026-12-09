@@ -204,7 +204,7 @@ export const t: Strings = {
   onboarding: {
     step: (current: number, total: number) => `Step ${current} of ${total}`,
     reasonTitle: 'Why are you learning Japanese?',
-    jlpt: 'Follows JLPT N5 and N4',
+    jlpt: 'Follows JLPT N5, N4, and N3',
     reasons: {
       budaya: 'Culture and entertainment',
       kerja: 'Working or interning in Japan',
@@ -821,8 +821,7 @@ export const t: Strings = {
     capped: 'Daily koban are full. More tomorrow, and unit tests and exams still give koban.',
     fullHead: "Today's koban are all collected",
     full: 'More tomorrow. Unit tests and exams still give koban.',
-    migrateNotice:
-      'Koban now come from new lessons, unit tests, exams, and your daily goal. Your balance stays the same.',
+    migrateNotice: 'Koban come from lessons, unit tests, exams, and your daily goal.',
   },
 
   romajiNotice: {
@@ -893,9 +892,8 @@ export const t: Strings = {
     sentBody: (email: string) =>
       `We sent a confirmation link to ${email}. Open it on this phone or laptop and you’ll be signed in right away.`,
     sentBack: 'Back',
-    privacyNote: 'Your account data stays on this device and isn’t sent to a server.',
-    privacyNoteCloud:
-      'Your progress is saved to your account, so you can continue on another phone or laptop.',
+    privacyNote: 'Saved on this device only.',
+    privacyNoteCloud: 'Progress is saved to your account.',
     privacyLink: 'Read Privacy and data',
     back: 'Back',
   },
@@ -1475,10 +1473,10 @@ export const t: Strings = {
     n5ReadinessMore: 'Tap for details',
     n5ReadinessTitle: (level: string) => `${level} readiness`,
     n5ReadinessHelp: (level: string) => [
-      `Readiness: an estimate from your finished ${level} Paws, memory, and best simulation score.`,
-      `Memory: ${level} words and kanji you already remember in Review.`,
+      `Readiness: combined ${level} Paws, memory, and simulation.`,
+      `Memory: ${level} words & kanji mastered in Review.`,
       `Simulation: your best ${level} simulation score.`,
-      'It’s an estimate from your practice, not a pass guarantee for the official exam.',
+      'Practice estimate only, not an official exam pass guarantee.',
     ],
     activityTitle: 'Activity',
     weekCount: (days: number) => `${days} active ${plural(days, 'day', 'days')} this week`,
@@ -1836,14 +1834,13 @@ export const t: Strings = {
     theme: 'Dark mode',
     themeModes: { system: 'Match phone', light: 'Light', dark: 'Dark' },
     voice: 'Voice',
-    voiceNoDevice: 'atum’s recorded voice, the same on every device.',
+    voiceNoDevice: 'Uses atum recorded voice.',
     voiceModes: { recorded: 'Recorded', device: 'Device' },
     autoAudio: 'Autoplay audio',
     sfx: 'Sound effects',
     music: 'Background music',
     haptics: 'Vibration',
-    hapticsUnsupported:
-      'This browser doesn’t support vibration yet, like Safari on iPhone. It works on Android phones.',
+    hapticsUnsupported: 'Vibration is not supported in this browser.',
     furigana: 'Furigana',
     account: 'Account',
     accountGuest: 'Guest, not connected',
@@ -1865,13 +1862,11 @@ export const t: Strings = {
     linkAccount: 'Create account',
     signOut: 'Sign out',
     signOutTitle: 'Sign out?',
-    signOutBody: 'Signing out deletes all progress and settings on this device.',
-    signOutBodyCloud:
-      'Your progress stays saved in your account. The data on this device is removed until you sign in again.',
+    signOutBody: 'All progress on this device will be removed.',
+    signOutBodyCloud: 'Progress stays in your account; local device data is cleared.',
     deleteAccount: 'Delete account',
     deleteTitle: 'Delete your account and all progress?',
-    deleteBody:
-      'Your account, cat, streak, and all progress are permanently deleted from the server and this device. This can’t be undone.',
+    deleteBody: 'Your account, cat, and all progress are permanently deleted and cannot be undone.',
     deleteConfirm: 'Delete permanently',
     deleteFailed: 'Couldn’t delete the account yet. Check your connection, then try again.',
     accountActive: 'Active',
@@ -1886,8 +1881,7 @@ export const t: Strings = {
     changeEmailInvalid: 'That doesn’t look like a valid email.',
     changeEmailTaken: 'That email is already used by another account.',
     admin: 'Admin',
-    adminBody:
-      'This account can open every lesson, review, exam, and chat. On a lesson card you can pick the session.',
+    adminBody: 'Unlock all lessons, reviews, exams, and chats.',
     adminChats: 'Chats by unit',
     demoActive: (name: string) => `You're using demo data (${name}). Your account is safe.`,
     backToAccount: 'Back to my account',
