@@ -412,6 +412,10 @@ def write(root):
     letters_data = letters.compile_letters(units)
     letters_data['letters'] += letters.compile_paw_letters(osaka_kamus)
     letters_data['letters'] += letters.compile_paw_letters(kyoto_kamus, city='kyoto')
+    letter_ids = [lt['id'] for lt in letters_data['letters']]
+    if len(set(letter_ids)) != len(letter_ids):
+        dup = sorted({i for i in letter_ids if letter_ids.count(i) > 1})
+        raise SystemExit(f'id surat kembar: {", ".join(dup)}')
     if core.KANJI_CARRY:
         last = core.UNITS[-1]
         core.UNIT_KANJI[last] += core.KANJI_CARRY
