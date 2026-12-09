@@ -28,21 +28,33 @@ test('Osaka: admin yang tamat Kobe bisa membuka Paw 85', async ({ page }) => {
   await expect(page.getByText('Paw ini belum rilis.')).toHaveCount(0)
 })
 
-test('Osaka: pengguna biasa yang tamat Kobe belum bisa membuka Paw 85', async ({ page }) => {
+test('Osaka: pengguna biasa yang tamat Kobe bisa membuka Paw 85 dan Paw 86 masih terkunci', async ({
+  page,
+}) => {
   await kobeDone(page, false)
   await page.goto('/pelajaran/paw-85?langkah=one')
-  await expect(page.getByText('Paw ini belum rilis.')).toBeVisible()
+  await expect(page.getByText('Paw ini belum rilis.')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toBeVisible()
+  await expectNoHorizontalScroll(page)
+
+  // Paw 86 belum terbuka sebelum Paw 85 lulus.
+  await page.goto('/pelajaran/paw-86?langkah=one')
+  await expect(page.getByText('Paw ini belum rilis.')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toHaveCount(0)
 })
 
-test('Osaka: papan kota tersembunyi dari pengguna biasa dan berlabel belum rilis untuk admin', async ({
+test('Osaka: papan kota tampil untuk pengguna biasa dan admin tanpa label belum rilis', async ({
   page,
 }) => {
   await kobeDone(page, false)
   await page.goto('/kota')
-  await expect(page.getByRole('button', { name: /Papan stasiun Osaka/ })).toHaveCount(0)
+  await expect(page.getByText('Belum rilis')).toHaveCount(0)
+  await expect(page.getByText('Segera hadir')).toHaveCount(0)
+  await page.getByRole('button', { name: /Papan stasiun Osaka/ }).click()
+  await expect(page.getByRole('button', { name: 'Masuk ke Osaka' })).toBeVisible()
   await kobeDone(page, true)
   await page.goto('/kota')
+  await expect(page.getByText('Belum rilis')).toHaveCount(0)
   await expect(page.getByRole('button', { name: /Papan stasiun Osaka/ })).toBeVisible()
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/osaka-kota.png`, fullPage: true })
 })
@@ -64,12 +76,15 @@ test('Osaka: obrolan, cerita, surat, dan tiket yang tersambung ke tahap Paw terb
   await expect(page.getByText('Konten pelajaran ini sedang disiapkan')).toHaveCount(0)
 })
 
-test('Osaka: kegiatan tetap tertutup untuk pengguna biasa', async ({ page }) => {
+test('Osaka: cerita tetap terkunci sebelum Paw pemicunya lulus dan tiket terbuka sebelum Kobe tamat', async ({
+  page,
+}) => {
   await kobeDone(page, false)
   await page.goto('/cerita/paw-88')
   await expect(page).toHaveURL(/\/belajar$/)
+  await applyPreset(page, /^Tamat Okayama/)
   await page.goto('/tiket/osaka')
-  await expect(page.getByText('Tes tiket ke Osaka')).toHaveCount(0)
+  await expect(page.getByText('Tes tiket ke Osaka')).toBeVisible()
 })
 
 test('Osaka: cerita Paw terbuka begitu telapak Paw pemicunya lulus', async ({ page }) => {

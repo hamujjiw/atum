@@ -100,7 +100,7 @@ export const t = {
   app: {
     name: 'atum',
     tagline: 'まいにち、すこしずつ',
-    description: 'Belajar bahasa Jepang dari nol sampai JLPT N4, sedikit tiap hari.',
+    description: 'Belajar bahasa Jepang dari nol sampai JLPT N3, sedikit tiap hari.',
   },
 
   report: {
@@ -197,7 +197,7 @@ export const t = {
     slides: [
       {
         title: 'Halo, ini atum!',
-        body: 'Belajar bahasa Jepang dari nol sampai tingkat JLPT N4.',
+        body: 'Belajar bahasa Jepang dari nol sampai tingkat JLPT N3.',
       },
       {
         title: 'Sedikit, tapi tiap hari',
@@ -205,7 +205,7 @@ export const t = {
       },
       {
         title: 'Ikuti jejaknya',
-        body: 'Tiap Paw satu situasi nyata. Pola kalimatnya naik pelan-pelan dari N5 ke N4.',
+        body: 'Tiap Paw satu situasi nyata. Pola kalimatnya naik pelan-pelan dari N5 sampai N3.',
       },
       {
         title: 'Ada yang menemanimu',
@@ -220,7 +220,7 @@ export const t = {
   onboarding: {
     step: (current: number, total: number) => `Langkah ${current} dari ${total}`,
     reasonTitle: 'Kenapa kamu belajar bahasa Jepang?',
-    jlpt: 'Kurikulumnya ikut JLPT N5 dan N4',
+    jlpt: 'Kurikulumnya ikut JLPT N5 sampai N3',
     reasons: {
       budaya: 'Budaya dan hiburan',
       kerja: 'Kerja atau magang di Jepang',
@@ -2057,7 +2057,7 @@ export const t = {
     title: 'Tentang atum',
     whatTitle: 'Apa itu atum',
     whatBody: [
-      'atum adalah aplikasi web belajar bahasa Jepang yang mengikuti tingkat JLPT N5 dan N4, tersedia dalam bahasa Indonesia dan Inggris.',
+      'atum adalah aplikasi web belajar bahasa Jepang yang mengikuti tingkat JLPT N5 sampai N3, tersedia dalam bahasa Indonesia dan Inggris.',
       'Belajar huruf, kata, dan pola kalimat melalui sesi singkat bersama Atum, Miko, Ace, dan Mochi.',
     ],
     howTitle: 'Cara belajarnya',
@@ -2081,7 +2081,7 @@ export const t = {
     ],
     curriculumTitle: 'Urutan materi',
     curriculumBody: [
-      'Kuasai hiragana dan katakana sebelum masuk ke jalur Paw. Materi dimulai dari tingkat N5 di Fukuoka dan Hiroshima, lalu berlanjut ke tingkat N4 di Okayama, lengkap dengan latihan dan ujian.',
+      'Kuasai hiragana dan katakana sebelum masuk ke jalur Paw. Materi dimulai dari tingkat N5 di Fukuoka dan Hiroshima, berlanjut ke N4 di Okayama dan Kobe, lalu N3 di Osaka, Kyoto, dan Nagoya, lengkap dengan latihan dan ujian.',
       'Kata dan pola yang sudah dipelajari dipakai kembali dalam obrolan, cerita, serta surat Tegami. Materi dan soal disusun oleh tim atum.',
     ],
     freeTitle: 'Gratis sepenuhnya',

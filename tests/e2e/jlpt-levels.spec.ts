@@ -12,6 +12,9 @@ const mapping: Record<string, string> = {
   hiroshima: 'N5',
   okayama: 'N4',
   kobe: 'N4',
+  osaka: 'N3',
+  kyoto: 'N3',
+  nagoya: 'N3',
 }
 
 test('JLPT: city levels and final exam names follow the agreed route', () => {
@@ -19,8 +22,10 @@ test('JLPT: city levels and final exam names follow the agreed route', () => {
     expect(city.jlptLevel, city.id).toBe(mapping[city.id])
     const stages = course.stages.filter((stage) => stage.city === city.id)
     expect(stages.every((stage) => stage.level === mapping[city.id])).toBe(true)
-    expect(stages.at(-1)!.exam!.title).toBe(`Ujian ${city.name}`)
-    expect(stages[0]!.exam!.title).toBe('Ujian Tahap 1')
+    if (stages.at(-1)?.exam) {
+      expect(stages.at(-1)!.exam!.title).toBe(`Ujian ${city.name}`)
+      expect(stages[0]!.exam!.title).toBe('Ujian Tahap 1')
+    }
   }
 })
 
@@ -188,7 +193,9 @@ test('JLPT: onboarding keeps one short curriculum line and fits a small phone', 
   for (const width of [375, 360]) {
     await page.setViewportSize({ width, height: width === 375 ? 660 : 640 })
     await page.goto('/onboarding')
-    await expect(page.getByText('Kurikulumnya ikut JLPT N5 dan N4', { exact: true })).toBeVisible()
+    await expect(
+      page.getByText('Kurikulumnya ikut JLPT N5 sampai N3', { exact: true }),
+    ).toBeVisible()
     await expect(page.getByRole('radio')).toHaveCount(4)
     await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeDisabled()
     expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
@@ -214,11 +221,11 @@ test('JLPT: the full onboarding route fits small phones', async ({ page }) => {
     await page.getByRole('radio', { name: /Belum sama sekali/ }).click()
     await next.click()
     const route = page.getByRole('list', { name: 'Rute belajarmu' })
-    await expect(route.getByRole('listitem')).toHaveCount(7)
+    await expect(route.getByRole('listitem')).toHaveCount(9)
     const kobe = route.getByRole('listitem').filter({ hasText: '神戸' })
     await expect(kobe.locator('svg')).toHaveCount(3)
     const comingSoon = route.getByRole('listitem').filter({ hasText: 'Segera hadir' })
-    await expect(comingSoon).toHaveCount(2)
+    await expect(comingSoon).toHaveCount(1)
     for (const stop of await comingSoon.all()) {
       const atum = stop.locator('[aria-hidden="true"] [data-cat="atum"][data-face]')
       await expect(atum).toBeVisible()

@@ -28,21 +28,31 @@ test('Nagoya: admin yang tamat Kyoto bisa membuka Paw 133 dan Paw 156', async ({
   await expect(page.getByText('Paw ini belum rilis.')).toHaveCount(0)
 })
 
-test('Nagoya: pengguna biasa yang tamat Kyoto belum bisa membuka Paw 133', async ({ page }) => {
+test('Nagoya: pengguna biasa yang tamat Kyoto bisa membuka Paw 133 dan Paw 134 masih terkunci', async ({
+  page,
+}) => {
   await kyotoDone(page, false)
   await page.goto('/pelajaran/paw-133?langkah=one')
-  await expect(page.getByText('Paw ini belum rilis.')).toBeVisible()
+  await expect(page.getByText('Paw ini belum rilis.')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toBeVisible()
+  await expectNoHorizontalScroll(page)
+
+  // Paw 134 belum terbuka sebelum Paw 133 lulus.
+  await page.goto('/pelajaran/paw-134?langkah=one')
+  await expect(page.getByText('Paw ini belum rilis.')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toHaveCount(0)
 })
 
-test('Nagoya: papan kota tersembunyi dari pengguna biasa dan tampil untuk admin', async ({
+test('Nagoya: papan kota tampil untuk pengguna biasa dan admin tanpa label belum rilis', async ({
   page,
 }) => {
   await kyotoDone(page, false)
   await page.goto('/kota')
-  await expect(page.getByRole('button', { name: /Papan stasiun Nagoya/ })).toHaveCount(0)
+  await expect(page.getByText('Belum rilis')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /Papan stasiun Nagoya/ })).toBeVisible()
   await kyotoDone(page, true)
   await page.goto('/kota')
+  await expect(page.getByText('Belum rilis')).toHaveCount(0)
   await expect(page.getByRole('button', { name: /Papan stasiun Nagoya/ })).toBeVisible()
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/nagoya-kota.png`, fullPage: true })
 })
@@ -64,12 +74,26 @@ test('Nagoya: obrolan, cerita, surat, dan tiket yang tersambung ke tahap Paw ter
   await expect(page.getByText('Konten pelajaran ini sedang disiapkan')).toHaveCount(0)
 })
 
-test('Nagoya: kegiatan tetap tertutup untuk pengguna biasa', async ({ page }) => {
+test('Nagoya: cerita tetap terkunci sebelum Paw pemicunya lulus dan tiket terbuka sebelum Kyoto tamat', async ({
+  page,
+}) => {
   await kyotoDone(page, false)
   await page.goto('/cerita/paw-136')
   await expect(page).toHaveURL(/\/belajar$/)
+  await applyPreset(page, /^Tamat Okayama/)
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1')!)
+    for (const id of ['paw-84:palm', 'paw-108:palm'])
+      state.progress.lessons[id] = {
+        completedAt: 1,
+        bestAccuracy: 1,
+        timesCompleted: 1,
+        sessionsDone: 1,
+      }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
   await page.goto('/tiket/nagoya')
-  await expect(page.getByText('Tes tiket ke Nagoya')).toHaveCount(0)
+  await expect(page.getByText('Tes tiket ke Nagoya')).toBeVisible()
 })
 
 test('Nagoya: cerita Paw terbuka begitu telapak Paw pemicunya lulus', async ({ page }) => {

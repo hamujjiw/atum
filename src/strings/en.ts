@@ -83,7 +83,7 @@ export const t: Strings = {
   app: {
     name: 'atum',
     tagline: 'まいにち、すこしずつ',
-    description: 'Learn Japanese from zero to JLPT N4, a little every day.',
+    description: 'Learn Japanese from zero to JLPT N3, a little every day.',
   },
 
   report: {
@@ -181,7 +181,7 @@ export const t: Strings = {
     slides: [
       {
         title: 'Hi, this is atum!',
-        body: 'Learn Japanese from zero up to JLPT N4.',
+        body: 'Learn Japanese from zero up to JLPT N3.',
       },
       {
         title: 'A little, every day',
@@ -189,7 +189,7 @@ export const t: Strings = {
       },
       {
         title: 'Follow the paw prints',
-        body: 'Each Paw is one real situation. Sentence patterns build up slowly from N5 to N4.',
+        body: 'Each Paw is one real situation. Sentence patterns build up slowly from N5 to N3.',
       },
       {
         title: 'Someone to keep you company',
@@ -204,7 +204,7 @@ export const t: Strings = {
   onboarding: {
     step: (current: number, total: number) => `Step ${current} of ${total}`,
     reasonTitle: 'Why are you learning Japanese?',
-    jlpt: 'Follows JLPT N5 and N4',
+    jlpt: 'Follows JLPT N5 to N3',
     reasons: {
       budaya: 'Culture and entertainment',
       kerja: 'Working or interning in Japan',
@@ -2031,7 +2031,7 @@ export const t: Strings = {
     title: 'About atum',
     whatTitle: 'What is atum',
     whatBody: [
-      'atum is a web app for learning Japanese following JLPT N5 and N4 levels, available in Indonesian and English.',
+      'atum is a web app for learning Japanese following JLPT N5 to N3 levels, available in Indonesian and English.',
       'Learn characters, words, and sentence patterns through short sessions with Atum, Miko, Ace, and Mochi.',
     ],
     howTitle: 'How it works',
@@ -2055,7 +2055,7 @@ export const t: Strings = {
     ],
     curriculumTitle: 'How the lessons are ordered',
     curriculumBody: [
-      'Learn hiragana and katakana before starting the Paw path. Material starts at N5 in Fukuoka and Hiroshima, then continues to N4 in Okayama, with practice and exams along the way.',
+      'Learn hiragana and katakana before starting the Paw path. Material starts at N5 in Fukuoka and Hiroshima, continues to N4 in Okayama and Kobe, then N3 in Osaka, Kyoto, and Nagoya, with practice and exams along the way.',
       'Use familiar words and patterns again in chats, stories, and Tegami letters. The material and exercises are written by the atum team.',
     ],
     freeTitle: 'Completely free',
