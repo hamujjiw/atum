@@ -21,8 +21,13 @@ export function InstallSheet({ open, onClose }: InstallSheetProps) {
       }
     >
       <ol className={styles.steps}>
-        {t.settings.installIosSteps.map((step) => (
-          <li key={step}>{step}</li>
+        {t.settings.installIosSteps.map((step, index) => (
+          <li key={step} className={styles.step}>
+            <span className={styles.badge} aria-hidden="true">
+              {index + 1}
+            </span>
+            <span>{step}</span>
+          </li>
         ))}
       </ol>
     </BottomSheet>

@@ -113,11 +113,16 @@ export function About() {
         <h2 id="urutan" className={styles.heading}>
           {t.about.curriculumTitle}
         </h2>
-        {t.about.curriculumBody.map((paragraph) => (
-          <p key={paragraph} className={styles.text}>
-            {paragraph}
-          </p>
-        ))}
+        <ul className={styles.curriculumCards}>
+          {t.about.curriculumBody.map((paragraph, index) => (
+            <li key={paragraph} className={styles.curriculumCard}>
+              <span className={styles.curriculumBadge} aria-hidden="true">
+                {index + 1}
+              </span>
+              <p className={styles.text}>{paragraph}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className={styles.freeCard} aria-labelledby="gratis">

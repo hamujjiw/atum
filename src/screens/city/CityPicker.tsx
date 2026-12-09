@@ -172,7 +172,10 @@ export function CityPicker() {
                     {goals.length > 0 ? (
                       <ul className={styles.goals}>
                         {goals.map((line) => (
-                          <li key={line}>{line}</li>
+                          <li key={line}>
+                            <Icon name="check" size={14} className={styles.goalCheck} />
+                            <span>{line}</span>
+                          </li>
                         ))}
                       </ul>
                     ) : (
