@@ -69,7 +69,7 @@ sebagai pengecualian bernama di `scripts/city-blueprint-exceptions.json`, satu e
   seterusnya).
 - **Kota N3 berisi 24 Paw** (`docs/Rancangan_N3_atum.md`, disetujui pemilik 8 Desember 2026): tingkat N3 terdiri dari tiga
   kota masing-masing 24 Paw dan 12 tahap — Osaka (Paw 85–108), Kyoto (Paw 109–132), dan Nagoya (Paw 133–156), total
-  72 Paw. Ketiganya tetap di `HIDDEN_CITIES` sampai rilis N3.
+  72 Paw. Sejak rilis N3, ketiganya dikeluarkan dari `HIDDEN_CITIES` (pengecualian `*-sedang-dibangun` tidak lagi aktif).
 
 ## 4. Kanji
 

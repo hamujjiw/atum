@@ -87,11 +87,11 @@ export const hiroshimaPawCourse = pawRange(19, 36)
 export const okayamaPawCourse = pawRange(37, 60)
 /** Kobe 24 Paw (61–84). */
 export const kobePawCourse = pawRange(61, 84)
-/** Osaka 24 Paw (85–108), kota N3 pertama. Masih di `HIDDEN_CITIES`, jadi hanya admin yang melihatnya. */
+/** Osaka 24 Paw (85–108), kota N3 pertama. */
 export const osakaPawCourse = pawRange(85, 108)
-/** Kyoto 24 Paw (109–132), kota N3 kedua. Masih di `HIDDEN_CITIES`, jadi hanya admin yang melihatnya. */
+/** Kyoto 24 Paw (109–132), kota N3 kedua. */
 export const kyotoPawCourse = pawRange(109, 132)
-/** Nagoya 24 Paw (133–156), kota N3 ketiga. Masih di `HIDDEN_CITIES`, jadi hanya admin yang melihatnya. */
+/** Nagoya 24 Paw (133–156), kota N3 ketiga. */
 export const nagoyaPawCourse = pawRange(133, 156)
 
 export const pawCourse: CoursePawSummary[] = [

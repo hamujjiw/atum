@@ -340,7 +340,9 @@ async function onboardWithKana(page: Page, kanaLabel: RegExp) {
     /広島.*N5/,
     /岡山.*N4/,
     /神戸.*N4/,
-    /Segera hadir.*N3/,
+    /大阪.*N3/,
+    /京都.*N3/,
+    /名古屋.*N3/,
     /Segera hadir.*N2/,
   ])
   await expect(page.getByRole('main').locator('p')).toHaveCount(0)

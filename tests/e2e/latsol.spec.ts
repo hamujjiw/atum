@@ -58,11 +58,12 @@ for (const viewport of [
       await expect(page).toHaveURL(/\/ujian\/jlpt$/)
     }
 
-    // N4 sudah rilis: latihan soalnya terbuka; N3 segera hadir seperti simulasinya.
+    // N4 sudah rilis: latihan soalnya terbuka; N3 hanya menampilkan simulasi (belum ada Latsol N3).
     await page.getByRole('radio', { name: 'N4' }).click()
     await expect(page.getByRole('button', { name: 'Tata bahasa', exact: true })).toBeVisible()
     await page.getByRole('radio', { name: 'N3' }).click()
-    await expect(page.getByText('Simulasi N3 segera hadir.')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Simulasi N3' })).toBeVisible()
+    await expect(page.getByText('Simulasi N3 segera hadir.')).toHaveCount(0)
     await expect(page.getByRole('heading', { name: 'Latihan soal' })).toHaveCount(0)
     await page.goto('/ujian/latsol/n3/kosakata')
     await expect(page).toHaveURL(/\/ujian\/jlpt$/)

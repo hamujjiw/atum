@@ -131,7 +131,7 @@ test('Profile ignores partial, invalid, retired Paw proofs and preserves fully c
   state.progress.lessons['paw-01:words'] = completed
   // Langkah Paw selesai = completedAt terisi sesudah sesi terakhirnya (6cc31d1); sesi tanpa completedAt belum.
   state.progress.lessons['paw-02:palm'] = { ...completed, completedAt: null }
-  state.progress.lessons['paw-99:palm'] = completed
+  state.progress.lessons['paw-999:palm'] = completed
   expect(cityLevelProgressOf(course, state.progress, 'fukuoka')!.percent).toBe(0)
   for (const stage of course.stages.filter((stage) => stage.level === 'N5')) {
     for (const unit of stage.units) state.progress.units[unit.id] = { status: 'completed' }
@@ -148,7 +148,7 @@ for (const account of ['new', 'migrated'] as const) {
     state.progress.lessons['paw-01:palm'] = completed
     state.progress.lessons['paw-02:palm'] = completed
     state.progress.lessons['paw-03:words'] = completed
-    state.progress.lessons['paw-99:palm'] = completed
+    state.progress.lessons['paw-999:palm'] = completed
     await seedAccount(page, state)
     await page.goto('/profil')
     const learned = page.locator('dl', { hasText: 'Paw selesai' })
@@ -330,7 +330,7 @@ test('Profile ignores a locked city selection rather than showing a future level
   await expect(journey.getByRole('progressbar')).toHaveCount(1)
 })
 
-for (const level of ['N3', 'N2']) {
+for (const level of ['N2', 'N1']) {
   test(`Profile level selection supports future direct ${level} entry without lower-level completion`, () => {
     const state = accountState('new')
     const stage = course.stages[0]!
@@ -339,21 +339,27 @@ for (const level of ['N3', 'N2']) {
       ...course,
       cities: [
         ...course.cities!,
-        { ...course.cities![0]!, id: 'osaka', name: 'Osaka', jlptLevel: level, stages: [900] },
-        { ...course.cities![0]!, id: 'kyoto', name: 'Kyoto', jlptLevel: level, stages: [901] },
+        {
+          ...course.cities![0]!,
+          id: 'yokohama',
+          name: 'Yokohama',
+          jlptLevel: level,
+          stages: [900],
+        },
+        { ...course.cities![0]!, id: 'tokyo', name: 'Tokyo', jlptLevel: level, stages: [901] },
       ],
       stages: [
         ...course.stages,
-        { ...stage, id: 900, city: 'osaka', level, units: [{ ...unit, id: 'osaka-1' }] },
-        { ...stage, id: 901, city: 'kyoto', level, units: [{ ...unit, id: 'kyoto-1' }] },
+        { ...stage, id: 900, city: 'yokohama', level, units: [{ ...unit, id: 'yokohama-1' }] },
+        { ...stage, id: 901, city: 'tokyo', level, units: [{ ...unit, id: 'tokyo-1' }] },
       ],
     }
-    state.progress.units['osaka-1'] = { status: 'completed' }
-    expect(cityLevelProgressOf(future, state.progress, 'osaka')).toMatchObject({
+    state.progress.units['yokohama-1'] = { status: 'completed' }
+    expect(cityLevelProgressOf(future, state.progress, 'yokohama')).toMatchObject({
       level,
       percent: 50,
     })
-    expect(journeyOf(future, state.progress, 2, '2026-11-23', 'osaka').city).toBe('Osaka')
+    expect(journeyOf(future, state.progress, 2, '2026-11-23', 'yokohama').city).toBe('Yokohama')
     expect(cityLevelProgressOf(future, state.progress, 'missing')).toBeNull()
     expect(state.progress.units['f-u1']).toBeUndefined()
   })
