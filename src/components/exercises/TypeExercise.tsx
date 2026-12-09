@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { useKanaInput } from '@/hooks/useKanaInput'
 import { useShortScreen, useViewport } from '@/hooks/useLayoutScale'
-import { Icon, Jp } from '@/components/ui'
+import { Jp } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import { useAid } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
@@ -166,7 +166,7 @@ export function TypeExercise({
         ) : (
           <>
             {!question.instruction && (
-              <label htmlFor={id} className={styles.typeLabel}>
+              <label htmlFor={id} className="sr-only">
                 {t.questions.yourAnswer}
               </label>
             )}
@@ -199,12 +199,6 @@ export function TypeExercise({
           </div>
         )}
       </div>
-      {!question.instruction && !review && (
-        <div className={styles.note}>
-          <Icon name="keyboard" />
-          <span>{t.questions.keyboardNote}</span>
-        </div>
-      )}
     </>
   )
 }

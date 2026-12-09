@@ -258,12 +258,11 @@ export function ChoiceExercise({
   } else if (situation) {
     utterance = (
       <Utterance
-        title={title}
+        title={question.instruction ?? t.questions.situationAsk}
         before={<p className={styles.situation}>{question.prompt.id}</p>}
         text={spoken}
         audio={spokenAudio}
         newIds={newIds}
-        after={<p className={styles.situationAsk}>{t.questions.situationAsk}</p>}
       />
     )
   } else if (question.type === 'L04' && !picture && !kanaPick) {
