@@ -143,9 +143,8 @@ export function MatchExercise({
 
   return (
     <>
-      <div className={styles.headText}>
+      <div className={styles.headText} data-hint={showHint || undefined}>
         <h1 className={styles.title}>{t.questions.L05}</h1>
-        {showHint && <p className={styles.muted}>{t.questions.L05Hint}</p>}
       </div>
       <div className={styles.matchGrid}>
         {left.flatMap((entry, row) => {
