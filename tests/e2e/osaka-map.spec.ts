@@ -40,9 +40,11 @@ test('Osaka: papan kota tersembunyi dari pengguna biasa dan berlabel belum rilis
 }) => {
   await kobeDone(page, false)
   await page.goto('/kota')
+  await page.getByRole('radio', { name: 'N3', exact: true }).click()
   await expect(page.getByRole('button', { name: /Papan stasiun Osaka/ })).toHaveCount(0)
   await kobeDone(page, true)
   await page.goto('/kota')
+  await page.getByRole('radio', { name: 'N3', exact: true }).click()
   await expect(page.getByRole('button', { name: /Papan stasiun Osaka/ })).toBeVisible()
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/osaka-kota.png`, fullPage: true })
 })

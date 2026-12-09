@@ -415,7 +415,11 @@ function HomeMap() {
             </Button>
           )}
         </div>
-        <ActivitiesSheet open={activitiesOpen} onClose={() => setActivitiesOpen(false)} />
+        <ActivitiesSheet
+          open={activitiesOpen}
+          onClose={() => setActivitiesOpen(false)}
+          city={city.meta.id}
+        />
         <PawMap
           stages={cityStages}
           levelExam={

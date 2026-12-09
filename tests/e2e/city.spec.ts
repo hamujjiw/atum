@@ -118,6 +118,7 @@ test('kota: Kobe tampil terkunci di daftar kota dan membuka tes tiket dari Okaya
   test.skip(kobeHidden, 'Kobe disembunyikan sementara')
   await applyPreset(page, /^Siap tes tiket/)
   await page.goto('/kota')
+  await page.getByRole('radio', { name: 'N4', exact: true }).click()
   const kobe = page.getByRole('button', { name: /Papan stasiun Kobe/ })
   await expect(kobe).toBeVisible()
   await kobe.click()

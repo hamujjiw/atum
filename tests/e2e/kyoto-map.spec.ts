@@ -40,9 +40,11 @@ test('Kyoto: papan kota tersembunyi dari pengguna biasa dan tampil untuk admin',
 }) => {
   await osakaDone(page, false)
   await page.goto('/kota')
+  await page.getByRole('radio', { name: 'N3', exact: true }).click()
   await expect(page.getByRole('button', { name: /Papan stasiun Kyoto/ })).toHaveCount(0)
   await osakaDone(page, true)
   await page.goto('/kota')
+  await page.getByRole('radio', { name: 'N3', exact: true }).click()
   await expect(page.getByRole('button', { name: /Papan stasiun Kyoto/ })).toBeVisible()
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/kyoto-kota.png`, fullPage: true })
 })

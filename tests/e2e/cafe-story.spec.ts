@@ -198,7 +198,8 @@ test('aktivitas: tombol Kafe & cerita juga ada di kota Paw selain Fukuoka', asyn
   await expect(page.getByText('Hiroshima', { exact: true }).first()).toBeVisible()
   await page.getByRole('button', { name: 'Kafe & cerita', exact: true }).click()
   const sheet = page.getByRole('dialog', { name: 'Kafe & cerita' })
-  await expect(sheet.getByRole('button', { name: story.title, exact: true })).toBeVisible()
+  await expect(sheet.getByRole('button', { name: 'Pesan di kafe', exact: true })).toBeVisible()
+  await expect(sheet.getByRole('button', { name: story.title, exact: true })).toHaveCount(0)
 })
 
 test('aktivitas: admin melihat kafe dan semua cerita tanpa progres', async ({ page }) => {

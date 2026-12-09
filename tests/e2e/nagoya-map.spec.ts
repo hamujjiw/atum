@@ -40,9 +40,11 @@ test('Nagoya: papan kota tersembunyi dari pengguna biasa dan tampil untuk admin'
 }) => {
   await kyotoDone(page, false)
   await page.goto('/kota')
+  await page.getByRole('radio', { name: 'N3', exact: true }).click()
   await expect(page.getByRole('button', { name: /Papan stasiun Nagoya/ })).toHaveCount(0)
   await kyotoDone(page, true)
   await page.goto('/kota')
+  await page.getByRole('radio', { name: 'N3', exact: true }).click()
   await expect(page.getByRole('button', { name: /Papan stasiun Nagoya/ })).toBeVisible()
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/nagoya-kota.png`, fullPage: true })
 })

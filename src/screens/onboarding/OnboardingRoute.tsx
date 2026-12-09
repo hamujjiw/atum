@@ -5,6 +5,7 @@ import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import { citiesOf, HIDDEN_CITIES } from '@/domain/city'
 import { BEGINNER_PAW_PATH } from '@/domain/kanaGate'
 import type { CityMeta } from '@/domain/content'
+import { useAdmin } from '@/hooks/useAdmin'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import { course } from '@/services/local/contentService'
@@ -15,7 +16,7 @@ import styles from './Onboarding.module.css'
 const cities = citiesOf(course)
 const routeCities = cities.filter(({ id }) => !HIDDEN_CITIES.includes(id))
 const levels = ['N5', 'N4'] as const
-const futureLevels = ['N3', 'N2'] as const
+const routeLevels = ['N5', 'N4', 'N3', 'N2'] as const
 
 function CityName({ city }: { city: CityMeta }) {
   return (
@@ -26,6 +27,15 @@ function CityName({ city }: { city: CityMeta }) {
 }
 
 export function OnboardingRoute() {
+  const admin = useAdmin()
+  const visibleCities = admin ? cities : routeCities
+  const activeLevels = routeLevels
+    .map((level) => ({ level, stops: visibleCities.filter((city) => city.jlptLevel === level) }))
+    .filter(({ stops }) => stops.length > 0)
+  const comingLevels = routeLevels.filter(
+    (level) => !activeLevels.some((entry) => entry.level === level),
+  )
+
   return (
     <>
       <h1 id="judul-langkah" className={styles.title}>
@@ -38,16 +48,15 @@ export function OnboardingRoute() {
             <span className={styles.stationName}>{t.onboarding.routeKana}</span>
           </Card>
         </li>
-        {routeCities.map((city) => (
-          <li key={city.id}>
+        {activeLevels.map(({ level, stops }) => (
+          <li key={level}>
             <Card className={styles.station}>
-              <CitySkyline city={city.id} />
-              <CityName city={city} />
-              {city.jlptLevel && <span className={styles.jlpt}>{city.jlptLevel}</span>}
+              <CitySkyline city={stops[0]!.id} />
+              <span className={styles.stationName}>{`JLPT ${level}`}</span>
             </Card>
           </li>
         ))}
-        {futureLevels.map((level) => (
+        {comingLevels.map((level) => (
           <li key={level} className={styles.futureStop}>
             <Card className={cx(styles.station, styles.futureStation)}>
               <span aria-hidden="true" className={styles.futurePeek}>
