@@ -57,22 +57,22 @@ def _build():
             'shieki': {
                 'title': 'Nに/をV(kausatif)させます',
                 'reason': text(
-                    'Bentuk kausatif (〜させる / 〜せる) menyatakan menyuruh atau membuat seseorang melakukan sesuatu; orang yang disuruh ditandai に (jika ada objek を) atau を.',
-                    'The causative form (〜させる / 〜せる) means making someone do something; mark the person with に (when there is an を object) or を.',
+                    'Kausatif (〜させる/〜せる) berarti menyuruh seseorang; orangnya ditandai に (bila ada を) atau を.',
+                    'Causative (〜させる/〜せる) means making someone do something; mark them with に (if を exists) or を.',
                 ),
             },
             'shieki-kyoka': {
-                'title': 'Nに/をV(kausatif)させる (membiarkan/mengizinkan)',
+                'title': '〜させる (mengizinkan)',
                 'reason': text(
-                    'Bentuk kausatif juga bermakna membiarkan atau mengizinkan orang lain melakukan hal yang ia inginkan (mis. manajer mengizinkan staf istirahat).',
-                    'The causative form also means letting or allowing someone to do what they want (e.g., the manager lets staff take a break).',
+                    'Kausatif juga bermakna membiarkan atau mengizinkan orang lain melakukan hal yang ia mau.',
+                    'Causative also means letting or allowing someone to do what they want.',
                 ),
             },
             'sasete-kudasai': {
                 'title': 'V(kausatif)てください・ていただけませんか',
                 'reason': text(
-                    'Pakai 〜させてください ("izinkan saya ~") atau 〜させていただけませんか (sangat sopan di tempat kerja) untuk meminta izin melakukan sesuatu.',
-                    'Use 〜させてください ("please let me ~") or 〜させていただけませんか (extra polite at work) to ask permission to do something.',
+                    'Pakai 〜させてください atau 〜させていただけませんか (sangat sopan) untuk meminta izin.',
+                    'Use 〜させてください or 〜させていただけませんか (very polite) to ask permission.',
                 ),
             },
         },
@@ -261,7 +261,7 @@ def _build():
                     's2-write-polite',
                     'sasete-kudasai',
                     '{tomorrow}、{hayaku}{kaerasete-itadakemasenka}',
-                    'Minta izin dengan sangat sopan: besok, bolehkah saya izin pulang lebih awal?',
+                    'Minta izin sopan: besok bolehkah saya pulang lebih awal?',
                     'Ask very politely: tomorrow, could you please let me leave early?',
                 ),
                 p.write(
@@ -288,7 +288,7 @@ def _build():
                     's4-write-tetsudau',
                     'sasete-kudasai',
                     '{zaiko}の{souji}を{tetsudawasete-kudasai}',
-                    'Tawarkan bantuan dengan sopan: izinkan saya membantu membersihkan stok barang.',
+                    'Tawarkan sopan: izinkan saya bantu bersihkan stok.',
                     'Offer help politely: please let me help clean the stock area.',
                 ),
                 p.write(
@@ -324,7 +324,7 @@ def _build():
                     'palm-izin',
                     'sasete-kudasai',
                     '{tomorrow}、{hayaku}{kaerasete-itadakemasenka}',
-                    'Minta izin dengan sangat sopan: besok, bolehkah saya izin pulang lebih awal?',
+                    'Minta izin sopan: besok bolehkah saya pulang lebih awal?',
                     'Ask very politely: tomorrow, could you please let me leave early?',
                 ),
                 understand('palm-listen', 'listen', [HAYAKU_KAERU, SHOUCHI_LINE], [TENCHOU_HAKOBU, OTSUKARE_LINE], [JIYUU_ERABU, TASUKARU_LINE]),

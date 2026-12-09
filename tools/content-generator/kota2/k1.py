@@ -72,7 +72,7 @@ MAYOTTA = S('道にまよったんです。', 'Saya tersesat.', 'I got lost.', [
 WASURETA = S('さいふをわすれたんです。', 'Dompet saya ketinggalan.', 'I left my wallet behind.', [NDESU])
 
 CARD_NDESU = card('〜んです・どうしたんですか',
-                  'んです membuat kalimat terdengar seperti menjelaskan keadaan, lebih lembut dan akrab: おなかがすいたんです artinya "soalnya saya lapar". どうしたんですか dipakai saat melihat orang yang kelihatan ada masalah.',
+                  'んです memberi nuansa menjelaskan keadaan dengan lembut ("soalnya…"). どうしたんですか = ada apa?',
                   'んです makes a sentence sound like you are explaining the situation, softer and friendlier: おなかがすいたんです means "I\'m hungry, you see". どうしたんですか is what you say when someone looks like something is wrong.',
                   [DOUSHITA_Q, ONAKA])
 
@@ -124,7 +124,7 @@ DOUSHITE_NIHONGO = S('どうしてにほんごをべんきょうしているん�
 ANIME_SUKI = S('アニメがすきなんです。', 'Soalnya saya suka anime.', 'Because I love anime.', [NANDESU])
 
 CARD_NDESUKA = card('〜んですか・Nなんです',
-                    'Untuk bertanya keadaan atau alasan dengan akrab, pakai んですか: どこへ行くんですか artinya "mau ke mana?". Setelah kata benda dan kata sifat -na, bentuknya なんです.',
+                    'んですか dipakai untuk bertanya keadaan/alasan dengan akrab. Kata benda & sifat -na pakai なんです.',
                     'To ask about a situation or a reason in a friendly way, use んですか: どこへ行くんですか means "where are you off to?". After nouns and na-adjectives it becomes なんです.',
                     [DOKO_IKUN, HAJIMETE])
 
@@ -173,7 +173,7 @@ CHIZU_HOSHII = S('ちずがほしいんですが…。', 'Saya ingin peta...', "
 HAI_DOUZO = S('はい、どうぞ。', 'Ya, silakan.', 'Sure, here you go.')
 
 CARD_NDESUGA = card('〜んですが、〜',
-                    'んですが membuka permintaan dengan halus: sebut dulu keadaanmu, lalu permintaannya. Kalimatnya boleh berhenti di んですが…, lawan bicara sudah paham maksudmu.',
+                    'んですが membuka permintaan dengan halus: sebut keadaan dulu, lalu permintaannya (boleh berhenti di んですが…).',
                     'んですが leads into a request softly: say your situation first, then the request. You can even stop at んですが… and the other person will get what you mean.',
                     [NORITAIN, CHIZU_HOSHII])
 

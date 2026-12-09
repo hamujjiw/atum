@@ -60,22 +60,22 @@ def _build():
             'kenjougo-tokushu': {
                 'title': 'まいります・おります・いたします・申します・いただきます',
                 'reason': text(
-                    'Kata kerja rendah hati khusus (kenjougo) merendahkan tindakan diri sendiri untuk menghormati lawan bicara: 申します (bernama), 参ります (pergi/datang), おります (ada), いたします (melakukan), いただきます (menerima/makan).',
-                    'Special humble verbs (kenjougo) lower your own action to show respect: 申します (be called), 参ります (go/come), おります (be), いたします (do), いただきます (receive/eat).',
+                    'Kenjougo merendahkan tindakan sendiri untuk hormati lawan bicara: 申します, 参ります, おります, いたします, いただきます.',
+                    'Kenjougo lowers your own action to show respect: 申します, 参ります, おります, いたします, いただきます.',
                 ),
             },
             'o-shimasu': {
                 'title': 'おV(pangkal ます)します・ごNします',
                 'reason': text(
-                    'Saat menawarkan atau melakukan sesuatu untuk tamu/orang lain dengan rendah hati, pakai お + pangkal ます + します (お持ちします = biar saya bawakan) atau ご + kata benda + します (ご案内します = biar saya pandu).',
-                    'When humbly offering or doing something for a guest or others, use お + masu-stem + します (お持ちします = I will carry it for you) or ご + noun + します (ご案内します = I will show you around).',
+                    'Untuk menawarkan bantuan dengan rendah hati, pakai お + pangkal ます + します atau ご + N + します.',
+                    'To humbly offer help, use お + ます-stem + します or ご + noun + します.',
                 ),
             },
             'te-itadakemasenka': {
                 'title': 'Vていただけませんか・ご遠慮なく',
                 'reason': text(
-                    'Pakai 〜ていただけませんか untuk meminta tolong dengan sangat sopan kepada orang yang dihormati, dan ご遠慮なく saat mempersilakan agar tamu tidak sungkan.',
-                    'Use 〜ていただけませんか to ask a favor very politely, and ご遠慮なく to tell guests not to hesitate.',
+                    'Pakai 〜ていただけませんか untuk minta tolong sangat sopan, dan ご遠慮なく agar tamu tidak sungkan.',
+                    'Use 〜ていただけませんか for a very polite favor, and ご遠慮なく to tell guests not to hesitate.',
                 ),
             },
         },
@@ -99,7 +99,7 @@ def _build():
                      'Saya tinggal di Okayama; mohon bantuannya.',
                      'I reside in Okayama; pleased to meet you.', 'kenjougo-tokushu')
     ITADAKIMASU_LINE = L('{orei}に{kibidango}を{itadakimasu-n4}、{makotoni}{thanks}ございます',
-                         'Saya terima kibidango ini sebagai tanda terima kasih; sungguh terima kasih banyak.',
+                         'Saya terima kibidango ini; terima kasih banyak.',
                          'I humbly accept the kibidango with gratitude; thank you very much indeed.', 'kenjougo-tokushu')
     UKAGAU_LINE = L('{tomorrow}、{teacher}の{house}へ{ukagaimasu}',
                     'Besok saya akan berkunjung ke rumah guru (rendah hati).',
@@ -139,7 +139,7 @@ def _build():
                      'Karena buah persiknya telah sampai, saya menyampaikan salam terima kasih.',
                      'Since the peaches arrived, I am expressing my thanks.', 'kenjougo-tokushu')
     SHOUKAI_LINE = L('{friend}を{shoukai}{itashimasu}、{osewaninaru}ことになりました',
-                     'Perkenankan saya memperkenalkan teman; kami akan banyak menerima bantuan Anda.',
+                     'Izinkan saya kenalkan teman; mohon bantuannya.',
                      'Allow me to introduce my friend; we will be in your care.', 'kenjougo-tokushu')
     KONTRAST_LINE = L('{teacher}は{ryokan}へ{irasshaimasu}が、{self}は{station}へ{mairimasu}',
                       'Guru pergi ke penginapan (hormat), saya ke stasiun (rendah hati).',
@@ -186,7 +186,7 @@ def _build():
                     's1-write-orimasu',
                     'kenjougo-tokushu',
                     '{self}は{okayama}に{orimasu}、{douzoyoroshiku}',
-                    'Perkenalkan diri dengan rendah hati: saya tinggal di Okayama; mohon bantuannya.',
+                    'Kenalkan diri rendah hati: saya tinggal di Okayama.',
                     'Introduce yourself humbly: I reside in Okayama; pleased to meet you.',
                 ),
                 p.write(
@@ -290,15 +290,15 @@ def _build():
                     's4-write-ookuri',
                     'o-shimasu',
                     '{station}まで{ookurishimasu}、{goenryonaku}{please}',
-                    'Tawarkan dengan rendah hati: biar saya antarkan sampai stasiun; jangan sungkan, silakan.',
-                    'Offer humbly: let me see you off to the station; please do not hesitate.',
+                    'Tawarkan rendah hati: biar saya antar ke stasiun, jangan sungkan.',
+                    'Offer humbly: let me see you to the station, please do not hesitate.',
                 ),
                 p.write(
                     's4-write-kontras',
                     'kenjougo-tokushu',
                     '{teacher}は{ryokan}へ{irasshaimasu}が、{self}は{station}へ{mairimasu}',
-                    'Bedakan pelaku: guru pergi ke penginapan (hormat), sedangkan saya pergi ke stasiun (rendah hati).',
-                    'Contrast the actors: the teacher goes to the ryokan (honorific), while I go to the station (humble).',
+                    'Bedakan: guru ke penginapan (hormat), saya ke stasiun (rendah hati).',
+                    'Contrast: teacher goes to the ryokan (honorific), I go to the station (humble).',
                 ),
             ],
         ),
@@ -312,7 +312,7 @@ def _build():
                     'palm-kenjougo',
                     'kenjougo-tokushu',
                     '{self}は{okayama}に{orimasu}、{douzoyoroshiku}',
-                    'Perkenalkan diri dengan rendah hati: saya tinggal di Okayama; mohon bantuannya.',
+                    'Kenalkan diri rendah hati: saya tinggal di Okayama.',
                     'Introduce yourself humbly: I reside in Okayama; pleased to meet you.',
                 ),
                 p.write(

@@ -33,15 +33,15 @@ WORDS = [
 ]
 
 P = Paw(31, text('Ngobrol santai dengan bentuk biasa', 'Chat casually using the plain form'), WORDS, [], {
-    'futsuu-v': {'title': 'Bentuk biasa kata kerja (Vkamus・Vない・Vた)',
-                 'reason': text('Dengan teman dekat, ます diganti bentuk biasa: いく (pergi), いかない (tidak pergi), いった (sudah pergi).',
-                                'With close friends, ます becomes plain form: いく (go), いかない (don’t go), いった (went).')},
-    'futsuu-adj': {'title': 'Bentuk biasa kata sifat & kata benda (いA・なA/Nだ)',
-                   'reason': text('Sifat い lepas です (かわいい, おいしかった). Sifat な dan benda pakai だ / じゃない / だった (ひまだ, ひまじゃない).',
-                                  'い-adjectives drop です (かわいい, おいしかった). な-adjectives and nouns use だ / じゃない / だった.')},
-    'futsuu-q': {'title': 'Tanya jawab santai (うん・ううん・〜？)',
-                 'reason': text('Pertanyaan santai cukup menaikkan nada akhir tanpa か; jawab dengan うん (iya) atau ううん (nggak).',
-                                'Casual questions simply raise intonation without か; answer with うん (yeah) or ううん (nah).')},
+    'futsuu-v': {'title': 'Bentuk biasa kata kerja',
+                 'reason': text('Dengan teman dekat, ます diganti bentuk biasa: いく, いかない, いった.',
+                                'With close friends, ます becomes plain form: いく, いかない, いった.')},
+    'futsuu-adj': {'title': 'Bentuk biasa sifat & benda',
+                   'reason': text('Sifat い lepas です (かわいい). Sifat な dan benda pakai だ / じゃない / だった.',
+                                  'い-adjectives drop です (かわいい). な-adjectives and nouns use だ / じゃない / だった.')},
+    'futsuu-q': {'title': 'Tanya jawab santai',
+                 'reason': text('Tanya santai cukup naikkan nada tanpa か; jawab pakai うん atau ううん.',
+                                'Casual questions raise intonation without か; answer with うん or ううん.')},
 }, prev='paw-30')
 L = P.line
 CARRIERS = P.carriers

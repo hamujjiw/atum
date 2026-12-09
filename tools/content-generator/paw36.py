@@ -37,9 +37,9 @@ P = Paw(36, text('Buat rencana bersyarat dan pamit menuju Okayama', 'Make condit
     'temo-conc': {'title': 'Vても・いAくても・なA/Nでも',
                   'reason': text('Untuk "walaupun ...": Vて + も (ふっても), sifat い ganti い jadi くても (たかくても, むずかしくても).',
                                  'For "even if ...": Vて + も (ふっても), い-adj changes い to くても (たかくても, むずかしくても).')},
-    'hiroshima-bye': {'title': 'Pamit dan janji menuju kota berikutnya',
-                      'reason': text('Gabungkan たら, ても, dan ungkapan terima kasih saat berpamitan menuju Okayama.',
-                                     'Combine たら, ても, and farewell expressions as you head onward to Okayama.')},
+    'hiroshima-bye': {'title': 'Pamit & janji kota berikut',
+                      'reason': text('Gabungkan たら, ても, dan ucapan terima kasih saat pamit ke Okayama.',
+                                     'Combine たら, ても, and thanks when saying goodbye for Okayama.')},
 }, prev='paw-35')
 L = P.line
 CARRIERS = P.carriers
@@ -90,8 +90,8 @@ BYE_CONTACT = L('{okayama}に{arrive-tara}、{contact-n}を{effort-v}',
                 'Kalau sudah sampai di Okayama, berusaha memberi kabar.',
                 'Once arriving in Okayama, make sure to keep in touch.', 'hiroshima-bye')
 BYE_THANKS = L('{hiroshima}の{friend}、{various}{teach-te}くれて{thanks-past}',
-               'Teman-teman Hiroshima, terima kasih sudah mengajari banyak hal.',
-               'Hiroshima friends, thank you very much for teaching me so many things.', 'hiroshima-bye')
+               'Teman Hiroshima, makasih sudah ajari banyak hal.',
+               'Hiroshima friends, thank you for teaching me so much.', 'hiroshima-bye')
 BYE_FIRE_SAFE = L('{fire-n}に{be-careful}、{soil-n}の{flower}を{watch-masu}',
                   'Berhati-hati dengan api, melihat bunga di tanah.',
                   'Be careful with fire, and look at the flowers on the earth.', 'hiroshima-bye')

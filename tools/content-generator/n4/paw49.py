@@ -51,24 +51,24 @@ def _build():
         [],
         {
             'ka-dou-ka': {
-                'title': '(tanya biasa)か、〜・(biasa)かどうか、〜',
+                'title': '〜か・〜かどうか',
                 'reason': text(
-                    'Sisipkan pertanyaan ke dalam kalimat dengan bentuk biasa + か (ada kata tanya: 何時に開くか) atau かどうか (tanpa kata tanya: 開いているかどうか = buka atau tidak).',
-                    'Embed a question using plain form + か (with a question word: 何時に開くか) or かどうか (yes/no: 開いているかどうか = whether or not it is open).',
+                    'Sisipkan tanya dengan bentuk biasa + か (ada kata tanya) atau かどうか (ya/tidak).',
+                    'Embed a question with plain form + か (question word) or かどうか (yes/no).',
                 ),
             },
             'no-wa-ga': {
-                'title': 'V(kamus)のは〜です・V(kamus)のが好き／上手です',
+                'title': '〜のは〜です・〜のが好き',
                 'reason': text(
-                    'Tambahkan の sesudah bentuk kamus kata kerja untuk mengubah kegiatan menjadi frasa benda (\"melihat lukisan itu menyenangkan / saya suka melihat karya seni\").',
-                    'Add の after a dictionary-form verb to turn an action into a noun phrase (\"looking at paintings is fun / I like viewing artworks\").',
+                    'Tambah の setelah Vkamus untuk mengubah kegiatan jadi frasa benda ("melihat itu seru").',
+                    'Add の after a dictionary verb to turn an action into a noun phrase ("viewing is fun").',
                 ),
             },
             'node': {
                 'title': '(biasa / Nな)ので、〜',
                 'reason': text(
-                    'Pakai ので untuk menyatakan alasan yang objektif, halus, dan sopan di tempat umum atau saat bertamu; sesudah kata benda/sifat-na gunakan なので.',
-                    'Use ので to give an objective, softer, more polite reason in public or when visiting someone; after a noun or na-adjective, use なので.',
+                    'Pakai ので untuk alasan yang halus dan sopan; setelah benda/sifat な pakai なので.',
+                    'Use ので for a softer, polite reason; after a noun or な-adjective, use なので.',
                 ),
             },
         },
@@ -109,7 +109,7 @@ def _build():
                     'Saya suka melihat lukisan di museum seni.',
                     'I like looking at paintings at the art museum.', 'no-wa-ga')
     SAKUHIN_TANOSHII = L('{oohara}の{sakuhin}を{watch-v}のは{fun-a}です',
-                         'Melihat karya seni di Museum Seni Ohara itu menyenangkan.',
+                         'Melihat karya di Museum Ohara menyenangkan.',
                          'Viewing artworks at the Ohara Museum of Art is fun.', 'no-wa-ga')
     GAIDO_JOUZU = L('{gaido}は{tenji}を{setsumei}するのが{skilled}です',
                     'Pemandunya pandai menjelaskan pameran.',
@@ -178,14 +178,14 @@ def _build():
                     's1-write-fune',
                     'ka-dou-ka',
                     '{boat}が{what}{hour-o}に{leave-v}か、{shitteimasuka}',
-                    'Tanyakan secara tidak langsung: apakah kamu tahu kapalnya berangkat jam berapa?',
+                    'Tanya tak langsung: tahu kapal berangkat jam berapa?',
                     'Ask indirectly: do you know what time the boat leaves?',
                 ),
                 p.write(
                     's1-write-aite',
                     'ka-dou-ka',
                     '{tomorrow}、{bijutsukan}が{aiteiru}かどうか、{shirabemasu}',
-                    'Katakan: saya akan mencari tahu apakah besok museum seninya buka atau tidak.',
+                    'Bilang: saya cek apakah besok museum seni buka atau tidak.',
                     'Say: I will check whether the art museum is open tomorrow.',
                 ),
                 match('s1-match-info', groups['info']),
@@ -281,14 +281,14 @@ def _build():
                     's4-write-satsuei',
                     'ka-dou-ka',
                     '{kaijou}で{photo}が{toreru-n4}かどうか、{uketsuke}で{tashikamemasu}',
-                    'Katakan: saya akan memastikan di resepsionis apakah boleh memotret di ruang pameran.',
-                    'Say: I will confirm at reception whether photos can be taken in the venue.',
+                    'Katakan: saya cek di resepsionis apakah boleh foto di pameran.',
+                    'Say: I will check at reception if photos are allowed in the venue.',
                 ),
                 p.write(
                     's4-write-kyoumi',
                     'node',
                     '{tenji}に{kyoumi}が{aru-masu}ので、{kurashiki}へ{come-mashita}',
-                    'Beri alasan halus: karena tertarik pada pamerannya, saya datang ke Kurashiki.',
+                    'Beri alasan halus: tertarik pameran, saya ke Kurashiki.',
                     'Give a polite reason: since I am interested in the exhibition, I came to Kurashiki.',
                 ),
             ],
@@ -303,7 +303,7 @@ def _build():
                     'palm-kadouka',
                     'ka-dou-ka',
                     '{tomorrow}、{bijutsukan}が{aiteiru}かどうか、{shirabemasu}',
-                    'Katakan: saya akan mencari tahu apakah besok museum seninya buka atau tidak.',
+                    'Bilang: saya cek apakah besok museum seni buka atau tidak.',
                     'Say: I will check whether the art museum is open tomorrow.',
                 ),
                 p.write(
@@ -333,7 +333,7 @@ def _build():
                     'rev-kadouka',
                     'ka-dou-ka',
                     '{boat}が{what}{hour-o}に{leave-v}か、{shitteimasuka}',
-                    'Tanyakan secara tidak langsung: apakah kamu tahu kapalnya berangkat jam berapa?',
+                    'Tanya tak langsung: tahu kapal berangkat jam berapa?',
                     'Ask indirectly: do you know what time the boat leaves?',
                 ),
                 p.write(
@@ -347,7 +347,7 @@ def _build():
                     'rev-node',
                     'node',
                     '{tenji}に{kyoumi}が{aru-masu}ので、{kurashiki}へ{come-mashita}',
-                    'Beri alasan halus: karena tertarik pada pamerannya, saya datang ke Kurashiki.',
+                    'Beri alasan halus: tertarik pameran, saya ke Kurashiki.',
                     'Give a polite reason: since I am interested in the exhibition, I came to Kurashiki.',
                 ),
                 understand('rev-listen', 'listen', [SATSUEI_KADOUKA, SUBARASHII_KANSOU], [E_MIRU_SUKI, AME_NODE], [GAIDO_KIKU, OJAMA_LINE]),

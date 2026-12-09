@@ -42,8 +42,8 @@ def _build():
             'ndesu': {
                 'title': '〜んです・Nなんです',
                 'reason': text(
-                    'Pakai 〜んです sesudah bentuk biasa (atau なんです sesudah kata benda) untuk menjelaskan keadaan dan alasan secara lembut.',
-                    'Use 〜んです after plain forms (or なんです after nouns) to softly explain a situation or reason.',
+                    'Pakai 〜んです setelah bentuk biasa (なんです setelah benda) untuk jelaskan alasan secara lembut.',
+                    'Use 〜んです after plain forms (なんです after nouns) to softly explain a reason.',
                 ),
             },
             'ndesuka': {
@@ -262,7 +262,7 @@ def _build():
                     's4-write-oritai',
                     'ndesuga',
                     '{korakuen}で{oritai}んですが、{tsugi}ですか',
-                    'Tanya dengan halus apakah kamu harus turun di halte berikutnya untuk ke Korakuen.',
+                    'Tanya halus: apakah ke Korakuen turun di halte berikut?',
                     'Softly ask if Korakuen is the next stop.',
                 ),
             ],

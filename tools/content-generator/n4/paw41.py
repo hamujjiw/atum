@@ -49,10 +49,10 @@ def _build():
         [],
         {
             'ikou': {
-                'title': 'V(volisional)・V(volisional)と思っています',
+                'title': '〜よう・〜ようと思っています',
                 'reason': text(
-                    'Bentuk volisional (〜よう / 〜おう) dipakai untuk mengajak santai; ditambah と思っています untuk menyatakan niat yang sedang dipikirkan.',
-                    'The volitional form (〜よう / 〜おう) makes casual invitations; add と思っています to express an intention you are considering.',
+                    'Bentuk volisional (〜よう/〜おう) untuk mengajak santai; tambah と思っています untuk niat.',
+                    'Volitional (〜よう/〜おう) invites casually; add と思っています for an intention.',
                 ),
             },
             'tsumori': {
@@ -97,7 +97,7 @@ def _build():
 
     # --- Langkah 2: tsumori ---
     FUNE_TSUMORI = L('{minato}から{boat}で{island}へ{go-v}つもりです',
-                     'Saya berencana pergi ke pulau naik kapal dari pelabuhan.',
+                     'Saya rencana ke pulau naik kapal dari pelabuhan.',
                      'I plan to take a boat from the port to the island.', 'tsumori')
     HIGAERI_TSUMORI = L('{kurashiki}は{train}で{higaeri}にするつもりです',
                         'Ke Kurashiki saya berencana pulang-pergi sehari naik kereta.',

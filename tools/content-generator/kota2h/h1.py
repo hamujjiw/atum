@@ -106,7 +106,7 @@ JUUICHIJI = S('十一時です。', 'Jam sebelas.', "It's eleven o'clock.", cont
 ROKUJI_DESU = S('六時です。', 'Jam enam.', "It's six o'clock.", context=('Jawaban untuk "Jam berapa sekarang?"', 'Answer to "What time is it now?"'))
 SUMI_HAN_Q = S('すみません、十時半ですか。', 'Permisi, apakah sekarang jam setengah sebelas?', 'Excuse me, is it ten thirty?')
 
-T_ASK_TIME = SC('Ponselmu mati dan kamu tidak tahu jam berapa. Kamu bertanya ke orang di sebelahmu ...',
+T_ASK_TIME = SC('Ponsel mati, tanyakan jam ke orang sebelahmu:',
                 "Your phone died and you don't know the time. You ask the person next to you ...",
                 SUMI_NANJI, [IMA_SANJI, IIE_GOJI])
 T_HALF = R('Temanmu bertanya. Jam menunjukkan 7.30:', 'Your friend asks. The clock says 7:30:',
@@ -197,7 +197,7 @@ toshokan = word('toshokan', 'としょかん', meaning='perpustakaan', english='
 TOSHOKAN_NANJI = S('としょかんは何時からですか。', 'Perpustakaan buka mulai jam berapa?',
                    'What time does the library open?', [KARAMADE])
 TOSHOKAN_KARA = S('としょかんは午前九時から午後五時までです。',
-                  'Perpustakaan buka dari jam sembilan pagi sampai jam lima sore.',
+                  'Perpustakaan buka jam 9 pagi sampai jam 5 sore.',
                   'The library is open from 9 a.m. to 5 p.m.', [KARAMADE])
 TOSHOKAN_MADE_Q = S('としょかんは六時までですか。', 'Apakah perpustakaan buka sampai jam enam?',
                     'Is the library open until six?', [KARAMADE])
@@ -253,10 +253,10 @@ KONBINI_KARA = S('コンビニは午前七時から午後十一時までです�
                  'Konbini buka dari jam tujuh pagi sampai jam sebelas malam.',
                  'The convenience store is open from 7 a.m. to 11 p.m.', [KARAMADE])
 
-P_BANK_CLOSE = SC('Di loket informasi stasiun, kamu mau tahu sampai jam berapa bank buka. Kamu bertanya ...',
+P_BANK_CLOSE = SC('Di stasiun, tanyakan sampai jam berapa bank buka:',
                   "At the station information desk, you want to know when the bank closes. You ask ...",
                   SUMI_GINKOU_MADE, [GINKOU_KARA, SUMI_NANJI])
-P_BANK_ANSWER = R('Petugas menjawab terlalu cepat, lalu menulis "15.00" di kertas. Temanmu bertanya:',
+P_BANK_ANSWER = R('Petugas menulis "15.00" di kertas. Temanmu bertanya:',
                   'The clerk answered too fast, then wrote "15:00" on paper. Your friend asks:',
                   GINKOU_NANJI_MADE, GOGO_SANJI_MADE, [GOZEN_KUJI, KUJI_KARA])
 P_NOW = R('Petugas bertanya apakah kamu masih sempat. Jam menunjukkan 14.30. Dia bertanya:',
@@ -392,7 +392,7 @@ HAI_MAINICHI = S('はい、毎日はたらきます。', 'Ya, saya kerja setiap 
 
 T_WORK_HOURS = R('Teman barumu bertanya. Kamu kerja jam 9.00 sampai 17.00:', 'Your new friend asks. You work 9:00 to 17:00:',
                  NANJI_MADE_HATARAKU, HATARAKU_MADE, [KUJI_HATARAKU, BENKYOU_JI])
-T_STUDY_DAILY = SC('Temanmu kagum karena bahasa Jepangmu cepat maju. Kamu menjelaskan bahwa kamu belajar setiap hari ...',
+T_STUDY_DAILY = SC('Jelaskan kamu belajar bahasa Jepang setiap hari:',
                    "Your friend is impressed by how fast your Japanese is improving. You explain you study every day ...",
                    MAINICHI_BENKYOU, [MAINICHI_HATARAKU, BENKYOU_JI])
 T_JOB_TIME = R('Temanmu bertanya. Kerja paruh waktumu sampai jam sepuluh malam:',
@@ -474,7 +474,7 @@ P_OKI_Q = S('リナさんは毎朝何時におきますか。', 'Mbak Rina setia
             'What time does Rina get up every morning?', [SAN, MASU, JINI])
 P_GOJI_HAN = S('五時半におきます。', 'Saya bangun jam setengah enam.', 'I get up at five thirty.', [MASU, JINI])
 P_HAYAI = S('毎朝五時半におきます。アルバイトは六時からです。',
-            'Setiap pagi saya bangun jam setengah enam. Kerja paruh waktunya mulai jam enam.',
+            'Tiap pagi bangun jam 5.30; kerja mulai jam 6.',
             'I get up at five thirty every morning. My part-time job starts at six.', [MASU, JINI, WD, KARAMADE])
 P_KYOU_NE = S('わたしは十時にねます。', 'Saya tidur jam sepuluh.', "I'm going to bed at ten.", [MASU, JINI])
 P_BENKYOU_MADE = S('十一時までべんきょうします。', 'Saya belajar sampai jam sebelas.', 'I study until eleven.',
@@ -488,13 +488,13 @@ P_NEMUI_Q = S('ねむいですか。', 'Apakah kamu ngantuk?', 'Are you sleepy?'
 P_NEMUI_KARA = S('毎朝五時におきますから、ねむいです。', 'Saya ngantuk karena setiap pagi bangun jam lima.',
                  "I get up at five every morning, so I'm sleepy.")
 
-P_ROOMMATE_ASK = SC('Kamar asramamu dipakai berdua. Kamu mau tahu jam bangun Mbak Rina supaya tidak berisik. Kamu bertanya ...',
+P_ROOMMATE_ASK = SC('Tanyakan jam bangun Mbak Rina:',
                     "You share your dorm room. You want to know when Rina gets up so you don't wake her. You ask ...",
                     P_OKI_Q, [P_GOJI_HAN, NANJI_NE])
-P_ROOMMATE_A = R('Mbak Rina balik bertanya. Kamu bangun jam setengah enam karena kerja paruh waktu:',
+P_ROOMMATE_A = R('Mbak Rina balik bertanya (bangun 5.30 karena kerja):',
                  'Rina asks you back. You get up at five thirty for your part-time job:',
                  NANJI_OKI, P_HAYAI, [P_KYOU_NE, YASUMIMASU])
-P_TONIGHT = SC('Malam ini kamu capek dan mau tidur cepat, jam sepuluh. Kamu memberi tahu Mbak Rina ...',
+P_TONIGHT = SC('Beri tahu Mbak Rina kamu mau tidur jam 10:',
                "You're tired tonight and want to go to bed early, at ten. You tell Rina ...",
                P_KYOU_NE, [P_BENKYOU_MADE, JUUJI_GORO])
 P_STUDY_LATE = R('Mbak Rina bertanya. Ada ujian, jadi kamu belajar sampai jam sebelas:',

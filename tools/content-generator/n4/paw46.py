@@ -49,22 +49,22 @@ def _build():
             'sou-denbun': {
                 'title': '(bentuk biasa)そうです',
                 'reason': text(
-                    'Pasang そうです langsung setelah bentuk biasa (termasuk い utuh atau だ untuk kata benda) untuk menyampaikan kabar dari sumber lain ("katanya ~").',
-                    'Attach そうです directly after a plain form (keeping い, or だ after nouns) to report hearsay ("I heard that ~").',
+                    'Bentuk biasa + そうです menyampaikan kabar dari sumber lain ("katanya ~").',
+                    'Plain form + そうです reports hearsay ("I heard that ~").',
                 ),
             },
             'rashii': {
                 'title': '(bentuk biasa)らしいです・らしいよ',
                 'reason': text(
-                    'らしいです menyatakan dugaan dari info atau rumor yang didengar (tanpa だ setelah kata benda/sifat な); らしいよ dipakai saat mengobrol santai.',
-                    'らしいです expresses a guess based on heard info or rumor (no だ after nouns/な-adjectives); らしいよ is used casually.',
+                    'らしいです menyatakan dugaan dari info yang didengar (tanpa だ); らしいよ untuk obrolan santai.',
+                    'らしいです guesses from heard info (no だ after nouns/な-adj); らしいよ is casual.',
                 ),
             },
             'you-mitai': {
-                'title': '(biasa / Nの)ようです・(biasa / N)みたいです',
+                'title': '〜ようです・〜みたいです',
                 'reason': text(
-                    'ようです dan みたいです (lebih santai) menyatakan dugaan berdasarkan tanda yang kamu lihat, dengar, atau rasakan sendiri.',
-                    'ようです and みたいです (more casual) express an inference from signs you directly see, hear, or sense.',
+                    'ようです dan みたいです (santai) menyatakan dugaan dari tanda yang kamu lihat atau rasakan.',
+                    'ようです and みたいです (casual) infer from signs you directly see, hear, or sense.',
                 ),
             },
         },

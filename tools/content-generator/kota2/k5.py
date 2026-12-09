@@ -69,7 +69,7 @@ ISOGASHISOU = S('先生はいそがしそうです。', 'Gurunya kelihatannya si
 KARUSOU = S('このかばんはかるそうです。', 'Tas ini kelihatannya ringan.', 'This bag looks light.', [SOU_LOOK])
 
 CARD_SOU = card('(sifat/pangkal V)そうです',
-                'そうです setelah kata sifat tanpa い berarti kelihatannya: おいしい → おいしそうです. Setelah pangkal kata kerja berarti sepertinya akan terjadi: ふります → ふりそうです. いい jadi よさそうです.',
+                'Sifat (tanpa い) + そうです = kelihatannya (いい → よさそう). Pangkal kata kerja + そうです = sepertinya akan terjadi.',
                 'そうです after an adjective minus い means it looks: おいしい → おいしそうです. After a verb stem it means it looks like it will happen: ふります → ふりそうです. いい becomes よさそうです.',
                 [OISHISOU, FURISOU])
 
@@ -245,7 +245,7 @@ DENSHA_OKURERU = S('ニュースによると、でんしゃがおくれるそう
 UWASA_HONTOU = S('そのうわさはほんとうですか。', 'Kabar itu benar?', 'Is that rumor true?')
 
 CARD_DENBUN = card('(biasa)そうです (katanya)',
-                   'そうです setelah bentuk biasa artinya katanya: 雨がふるそうです (katanya hujan). Kata benda memakai だ: 雨だそうです. Sumbernya bisa disebut dengan によると. Bedakan dengan おいしそうです (kelihatannya enak).',
+                   'Bentuk biasa + そうです = katanya (kabar dari orang/sumber によると). Kata benda pakai だ (雨だそうです).',
                    'そうです after the plain form means I hear: 雨がふるそうです (I hear it will rain). Nouns take だ: 雨だそうです. Name the source with によると. Compare おいしそうです (looks tasty).',
                    [YOHOU_AME, MOMO_OISHII_SOU])
 
@@ -275,7 +275,7 @@ NEMUI_MITAI = S('ねこはねむいみたいです。', 'Kucingnya kayaknya ngan
 AME_FUTTEIRU_YOU = S('外は雨がふっているようです。', 'Sepertinya di luar sedang hujan.', 'It seems to be raining outside.',
                      [YOUDESU])
 CARD_YOUDESU = card('(biasa)ようです・みたいです',
-                    'ようです menebak dari yang kamu lihat atau rasakan sendiri: だれもいないようです (sepertinya tidak ada orang). みたいです artinya sama, lebih santai, dipakai dengan teman.',
+                    'ようです = sepertinya (dugaan dari yang kamu lihat/rasakan). みたいです artinya sama, lebih santai.',
                     'ようです is a guess based on what you see or feel: だれもいないようです (it seems nobody is here). みたいです means the same but is more casual, used with friends.',
                     [DAREMO_INAI, MISE_SHIMATTE_YOU])
 
@@ -308,7 +308,7 @@ EKI_DEKIRU = S('ここに新しい駅ができるらしいです。', 'Kabarnya 
 HONTOU_KA = S('へえ、ほんとうですか。', 'Wah, benarkah?', 'Oh, really?')
 
 CARD_RASHII = card('(biasa)らしいです',
-                   'らしいです artinya kabarnya, dari hal yang didengar orang lain tapi belum pasti: おいしいらしいです. Kata benda dan kata sifat -na langsung + らしいです: にぎやからしいです.',
+                   'らしいです = kabarnya (dari info yang didengar, belum pasti). Kata benda & sifat -na langsung + らしいです.',
                    'らしいです means apparently, from something you heard but are not sure of: おいしいらしいです. Nouns and na-adjectives take らしいです directly: にぎやからしいです.',
                    [RAAMEN_RASHII, NIGIYAKA_RASHII])
 

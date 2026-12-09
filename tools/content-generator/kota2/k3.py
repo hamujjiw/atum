@@ -63,7 +63,7 @@ NANI_SHIYOU = S('しゅうまつ、何をしようか。', 'Akhir pekan kita nga
 KURASHIKI_KIMEYOU = S('じゃ、くらしきにきめよう。', 'Oke, kita pilih Kurashiki.', "Okay, let's go with Kurashiki.", [VOL])
 
 CARD_VOL = card('V(ajakan)',
-                'Bentuk ajakan adalah versi santai dari ましょう: 行きましょう → 行こう, 食べましょう → 食べよう, しましょう → しよう. Dipakai dengan teman dan keluarga. Tambah か untuk mengajak berunding: 何を食べようか.',
+                'Bentuk ajakan = versi santai ましょう (行こう, 食べよう, しよう) untuk teman/keluarga. Tambah か untuk berunding.',
                 'The volitional is the casual version of ましょう: 行きましょう → 行こう, 食べましょう → 食べよう, しましょう → しよう. Use it with friends and family. Add か to talk it over: 何を食べようか.',
                 [IKOU, KIBI_TABEYOU])
 
@@ -114,7 +114,7 @@ DOU_SURU = S('なつやすみはどうするんですか。', 'Libur musim panas
              'What are you doing over the summer holidays?')
 
 CARD_YOU_OMOU = card('V(ajakan)と思っています・V(kamus)つもりです',
-                     'Bentuk ajakan + と思っています artinya sedang berencana (masih dipikirkan): 行こうと思っています. つもりです lebih pasti, niat yang sudah diputuskan: 行くつもりです. Untuk niat tidak melakukan, pakai bentuk ない + つもりです.',
+                     'V(ajakan)と思っています = baru berencana. つもりです = niat yang sudah mantap (negatif: Vない + つもりです).',
                      'Volitional + と思っています means you are thinking of doing it: 行こうと思っています. つもりです is firmer, a decided plan: 行くつもりです. For a plan not to do something, use the ない form + つもりです.',
                      [SHIMA_IKOU_OMOU, SANPO_TSUMORI])
 
@@ -171,7 +171,7 @@ TABETE_MITAI = S('岡山のももを食べてみたいです。', 'Saya ingin co
                  'I want to try Okayama peaches.', [TEMIRU, TAI])
 
 CARD_TEMIRU = card('Vてみます',
-                   'てみます artinya mencoba melakukan sesuatu untuk tahu rasanya: 食べてみます (coba makan). てみたいです = ingin mencoba, てみました = sudah mencoba, てみて = coba (ajakan santai).',
+                   'てみます = mencoba melakukan untuk tahu rasanya. てみたいです (ingin coba), てみました (sudah coba), てみて (coba).',
                    'てみます means trying something to see what it is like: 食べてみます (try eating it). てみたいです = want to try, てみました = tried, てみて = try it (casual).',
                    [KIBI_TABETE_MIRU, SHINKANSEN_NOTTE])
 
@@ -281,7 +281,7 @@ DOU_SHITARA = S('どうしたらいいですか。', 'Sebaiknya saya bagaimana?'
 NODO_ITAI = S('のどがいたいんです。', 'Tenggorokan saya sakit.', 'My throat hurts.')
 
 CARD_TAHOU = card('Vたほうがいいです・Vないほうがいいです',
-                  'Untuk memberi saran, pakai bentuk ta + ほうがいいです: 休んだほうがいいです (sebaiknya istirahat). Untuk melarang dengan halus, pakai bentuk nai: 行かないほうがいいです.',
+                  'Vた + ほうがいいです = saran sebaiknya melakukan. Vない + ほうがいいです = saran sebaiknya tidak melakukan.',
                   'To give advice, use the ta-form + ほうがいいです: 休んだほうがいいです (you should rest). To advise against something, use the nai-form: 行かないほうがいいです.',
                   [YASUNDA_HOU, MURI_NAI_HOU])
 
@@ -333,7 +333,7 @@ ASHITA_TENKI_Q = S('あしたの天気はどうでしょう。', 'Besok cuacanya
                    [DESHOU_GUESS])
 
 CARD_KAMO = card('〜でしょう・〜かもしれません',
-                 'でしょう menebak dengan cukup yakin, seperti di prakiraan cuaca: あしたははれるでしょう. かもしれません lebih ragu, artinya bisa jadi: 雨がふるかもしれません. Keduanya dipasang di bentuk biasa atau kata benda.',
+                 'でしょう = dugaan cukup yakin. かもしれません = bisa jadi (lebih ragu). Dipasang di bentuk biasa atau kata benda.',
                  'でしょう is a fairly confident guess, like on a weather forecast: あしたははれるでしょう. かもしれません is less sure, it might happen: 雨がふるかもしれません. Both attach to the plain form or a noun.',
                  [ASHITA_HARE, YUKI_KAMO])
 

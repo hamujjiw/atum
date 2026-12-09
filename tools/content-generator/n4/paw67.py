@@ -91,7 +91,7 @@ def _build():
                     'Baru mendaki saja sudah lelah.',
                     'Just climbing made me tired.', 'dake-de')
     YAKEI_DAKE = L('{yakei}を{watch-v}{dake-de}{healthy}に{naru-masu}',
-                   'Hanya melihat pemandangan malam saja jadi semangat.',
+                   'Melihat pemandangan malam saja jadi semangat.',
                    'Just seeing the night view cheers me up.', 'dake-de')
 
     TAKASA = L('{mountain}の{takasa}に{bikkuri-shimashita}',

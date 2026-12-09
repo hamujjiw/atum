@@ -52,7 +52,7 @@ KOUTAI_DE = S('そうじの当番は、こうたいでします。', 'Giliran be
               'We take turns on cleaning duty.')
 
 CARD_KAWARI = card('Nのかわりに・Vかわりに',
-                   'ために artinya untuk atau demi orang itu: 母のために、りょうりを作ります. かわりに artinya menggantikan, orang itu tidak melakukannya: 母のかわりに、わたしがりょうりを作ります. Sesudah kata kerja bentuk kamus, かわりに artinya sebagai gantinya, seperti tukar tugas: わたしがりょうりを作るかわりに、そうじをしてくれる？',
+                   'かわりに artinya menggantikan (Nのかわりに) atau sebagai gantinya / tukar tugas setelah kata kerja bentuk kamus.',
                    'ために means for someone\'s sake: 母のために、りょうりを作ります. かわりに means in their place, so they don\'t do it: 母のかわりに、わたしがりょうりを作ります. After a dictionary-form verb, かわりに means in exchange, like swapping chores: わたしがりょうりを作るかわりに、そうじをしてくれる？',
                    [TAME_HAHA, KAWARI_HAHA, KAWARI_OBAASAN])
 
@@ -109,7 +109,7 @@ SHOUYU_SATOU = S('しょうゆとさとうを入れます。', 'Saya masukkan ke
                  'I add soy sauce and sugar.')
 
 CARD_TABI = card('V(kamus)たびに・Nのたびに',
-                 'とき menyebut satu waktu: スーパーに行ったとき、野菜を買いました. たびに artinya setiap kali, jadi hal itu selalu terjadi: スーパーに行くたびに、野菜を買います. Sesudah kata kerja pakai bentuk kamus, sesudah kata benda pakai の: りょこうのたびに、おみやげを買います.',
+                 'たびに artinya setiap kali (selalu terjadi). Kata kerja bentuk kamus + たびに; kata benda + のたびに.',
                  'とき names one time: スーパーに行ったとき、野菜を買いました. たびに means every time, so it always happens: スーパーに行くたびに、野菜を買います. Use the dictionary form after a verb, and の after a noun: りょこうのたびに、おみやげを買います.',
                  [TOKI_YASAI, TABI_YASAI, TABI_OMIYAGE])
 
@@ -117,7 +117,7 @@ nabe = word('nabe', 'なべ', meaning='panci; hidangan panci', english='pot; hot
 yakimasu = verb('yakimasu', 'やく', 'やく', 'u', 'memanggang, membakar', 'grill, bake')
 
 NABE_FUYU = S('冬は、なべりょうりがおいしいです。', 'Di musim dingin, hidangan panci enak.', 'Hot pot is great in winter.')
-NABE_TABI = S('冬になるたびに、母はなべりょうりを作ります。', 'Setiap musim dingin tiba, ibu saya membuat hidangan panci.',
+NABE_TABI = S('冬になるたびに、母はなべりょうりを作ります。', 'Tiap musim dingin, ibu membuat masakan panci.',
               'Every time winter comes, my mom makes hot pot.', [TABINI])
 YAKU_NIKU = S('にくをやきます。', 'Saya memanggang daging.', "I'll grill the meat.")
 YAKU_PAN = S('朝、パンをやきました。', 'Pagi tadi saya memanggang roti.', 'I toasted bread this morning.')
@@ -158,7 +158,7 @@ ZAIRYOU_NANGAI = S('ざいりょうは何階にありますか。', 'Bahan masak
                    'Which floor are the ingredients on?')
 
 CARD_TSUIDE = card('Vついでに・Nのついでに',
-                   'ながら artinya dua hal dilakukan bersamaan: おんがくを聞きながら、りょうりを作ります. ついでに artinya sekalian: kamu sedang melakukan satu hal, lalu memakai kesempatan itu untuk hal lain: 買いものに行くついでに、しょうゆを買ってくれる？ Sesudah kata benda pakai の: さんぽのついでに. ついでに sendiri juga bisa di awal kalimat.',
+                   'ついでに artinya sekalian: manfaatkan satu kegiatan untuk hal lain. Setelah kata benda pakai の (さんぽのついでに).',
                    'ながら means doing two things at once: おんがくを聞きながら、りょうりを作ります. ついでに means while you\'re at it: you\'re doing one thing and use the chance to do another: 買いものに行くついでに、しょうゆを買ってくれる？ After a noun, use の: さんぽのついでに. ついでに can also start a sentence on its own.',
                    [NAGARA_RYOURI, TSUIDE_KAIMONO, TSUIDE_SANPO])
 
@@ -172,7 +172,7 @@ NIKU_KITTE = S('にくをきってください。', 'Tolong potong dagingnya.', 
 MANAITA_ARAU = S('まないたを洗ってください。', 'Tolong cuci talenannya.', 'Please wash the cutting board.',
                  [TE_KUDASAI])
 TSUIDE_GOMI = S('ごみを出すついでに、ポストにてがみを入れました。',
-                'Sekalian buang sampah, saya memasukkan surat ke kotak pos.',
+                'Sekalian buang sampah, saya poskan surat.',
                 'While taking out the trash, I dropped a letter in the mailbox.', [TSUIDENI])
 
 lesson(
@@ -281,7 +281,7 @@ KONDO_ISSHO = S('今度、いっしょにごはんを食べましょう。', 'La
                 [MASHOU])
 
 CARD_BAYOKATTA = card('V(ば)よかったです',
-                      'たほうがいいです dipakai untuk saran, hal yang masih bisa dilakukan: もっと早く来たほうがいいです. ばよかったです dipakai untuk menyesal, hal yang sudah lewat: もっと早く来ればよかったです. Untuk hal yang seharusnya tidak dilakukan, pakai なければよかったです.',
+                      'ばよかったです = menyesal atas hal yang sudah lewat (seharusnya tadi…). Untuk kebalikannya pakai なければよかったです.',
                       'たほうがいいです gives advice about something you can still do: もっと早く来たほうがいいです. ばよかったです is for regret, about something already past: もっと早く来ればよかったです. For something you shouldn\'t have done, use なければよかったです.',
                       [TAHOU_HAYAKU, BA_HAYAKU, ZANNEN_NE])
 
@@ -318,13 +318,13 @@ owakarekai = word('owakarekai', 'お別れ会', 'おわかれかい', meaning='a
                   emoji='🎉')
 yosegaki = word('yosegaki', 'よせがき', meaning='kartu pesan bersama', english='group message card', emoji='💌')
 
-TEOKU_YOSEGAKI = S('お別れ会の前に、よせがきを書いておきます。', 'Sebelum acara perpisahan, saya tulis kartu pesannya dulu.',
+TEOKU_YOSEGAKI = S('お別れ会の前に、よせがきを書いておきます。', 'Sebelum perpisahan, saya tulis kartu pesan dulu.',
                    "I'll write the message card before the farewell party.", [TEOKU])
 TEOKEBA_YOSEGAKI = S('もっと早く、よせがきを書いておけばよかったです。',
                      'Seharusnya saya menulis kartu pesannya lebih awal.',
                      'I should have written the message card earlier.', [TEOKEBA])
 TEOKEBA_BENKYOU = S('もっとにほんごをべんきょうしておけばよかったです。',
-                    'Seharusnya saya belajar bahasa Jepang lebih banyak dulu.',
+                    'Harusnya dulu saya belajar bahasa Jepang lebih.',
                     'I should have studied more Japanese beforehand.', [TEOKEBA])
 OWAKAREKAI_SHITE = S('隣のおばあさんが、お別れ会をしてくれました。', 'Nenek sebelah mengadakan acara perpisahan untuk saya.',
                      'The old lady next door threw me a farewell party.', [TE_KURERU])
@@ -332,7 +332,7 @@ YOSEGAKI_KAITE = S('みんなが、よせがきを書いてくれました。', 
                    'Everyone wrote me a message card.', [TE_KURERU])
 
 CARD_TEOKEBA = card('Vておけばよかったです',
-                    'ておきます artinya melakukan sesuatu dulu sebagai persiapan: お別れ会の前に、よせがきを書いておきます. Kalau persiapannya tidak sempat dan kamu menyesal, pakai ておけばよかったです: もっと早く、よせがきを書いておけばよかったです.',
+                    'ておけばよかったです = menyesal karena tidak sempat melakukan persiapan (bentuk ばよかったです dari ておきます).',
                     'ておきます means doing something ahead as preparation: お別れ会の前に、よせがきを書いておきます. If you didn\'t prepare and regret it, use ておけばよかったです: もっと早く、よせがきを書いておけばよかったです.',
                     [TEOKU_YOSEGAKI, TEOKEBA_YOSEGAKI, TEOKEBA_BENKYOU])
 
@@ -380,7 +380,7 @@ OMOIDE_IPPAI = S('神戸には、いい思い出がいっぱいあります。',
 ARUBAMU_IRETA = S('アルバムに写真を入れました。', 'Saya memasukkan foto ke album.', 'I put the photos in an album.')
 
 CARD_NONI = card('(biasa)のに、〜',
-                 'ので artinya karena, hasilnya sesuai dugaan: 雨なので、家にいます. のに artinya padahal, hasilnya di luar dugaan, sering dengan rasa kaget, kecewa, atau terharu: 雨なのに、みんながお別れ会に来てくれました. Sesudah kata benda dan kata sifat -na pakai なのに.',
+                 'のに artinya padahal (hasil di luar dugaan: kaget, kecewa, atau terharu). Kata benda & sifat -na pakai なのに.',
                  'ので means because, and the result is what you\'d expect: 雨なので、家にいます. のに means even though, and the result is unexpected, often with surprise, disappointment, or gratitude: 雨なのに、みんながお別れ会に来てくれました. After nouns and na-adjectives, use なのに.',
                  [NODE_AME, NONI_AME, NONI_NARETA])
 
@@ -411,7 +411,7 @@ lesson(
 
 @exam_extra
 def _s_ame(s):
-    scene(s, 'Hari acara perpisahanmu hujan deras, tapi semua tetangga tetap datang. Kamu bilang:',
+    scene(s, 'Hujan deras tapi semua tetangga datang. Bilang:',
           'It pours on the day of your farewell party, but all the neighbors still come. You say:', NONI_AME,
           [MODORU_HEYA, ARUBAMU_IRETA])
 

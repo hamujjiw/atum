@@ -361,7 +361,7 @@ CARD_KA = card('〜ですか',
 
 T_OK_Q = R('Kamu tersandung di tangga. Bu Yamada bertanya:', 'You trip on the stairs. Ms. Yamada asks:',
            DAIJOUBU_Q, HAI_DAIJOUBU, [DOUITASHI, ITTERASSHAI])
-T_WRONG_PERSON = SC('Seseorang memanggilmu "Tanaka-san?", padahal kamu bukan Pak Tanaka. Kamu bilang ...',
+T_WRONG_PERSON = SC('Dipanggil "Tanaka-san?", padahal bukan. Jawab:',
                     'Someone calls you "Tanaka-san?", but you are not Mr. Tanaka. You say ...',
                     IIE_CHIGAU, [HAI_SOU, SOU_KA])
 T_YES_KIM = R('Kamu Kim. Petugas hotel bertanya:', 'You are Kim. The hotel clerk asks:',
@@ -391,7 +391,7 @@ SUMI_DAIJOUBU_Q = S('すみません、だいじょうぶですか。', 'Permisi
                     [KA])
 IIE_DAIJOUBU = S('いいえ、だいじょうぶです。', 'Tidak, tidak apa-apa.', "No, it's fine.")
 
-P_GOT_IT = SC('Petugas menjelaskan sekali lagi dengan pelan. Sekarang kamu paham. Kamu bilang ...',
+P_GOT_IT = SC('Petugas menjelaskan pelan & kamu paham. Bilang:',
               'The attendant explains again slowly. Now you understand. You say ...',
               WAKARIMASHITA, [SUMI_WAKARI, GOMEN])
 P_LOST = SC('Bu Yamada bicara panjang, dan kamu tidak paham sama sekali. Kamu bilang ...',

@@ -284,7 +284,7 @@
                 "audioText": "えきへいきます"
               },
               "tokens": ["saya", "pergi", "ke", "stasiun"],
-              "distractors": ["supermarket", "datang", "belajar"],
+              "distractors": ["supermarket", "datang", "satu"],
               "items": ["pattern:e-ikimasu", "vocab:eki", "vocab:ikimasu"]
             },
             {
@@ -309,7 +309,7 @@
               "type": "L04",
               "instruction": "Pilih kalimat yang pas",
               "prompt": {
-                "id": "Kerja sudah selesai dan kamu capek. Rekanmu mengajak mampir. Kamu bilang kamu pulang ke rumah ..."
+                "id": "Rekan mengajak mampir, tapi kamu capek & pulang:"
               },
               "choices": ["うちへ帰ります。", "スーパーへ行きます。", "駅へ行きます。"],
               "answer": "うちへ帰ります。",
@@ -617,7 +617,7 @@
                 "audioText": "なんじにきますか"
               },
               "tokens": ["kamu", "datang", "jam", "berapa"],
-              "distractors": ["supermarket", "sekolah", "pergi"],
+              "distractors": ["supermarket", "pesawat", "sekolah"],
               "items": ["vocab:nanji", "vocab:kimasu"]
             },
             {
@@ -691,7 +691,7 @@
                 "jp": "一人で",
                 "audioText": "ひとりで"
               },
-              "choices": ["sendirian", "jalan kaki", "sama-sama"],
+              "choices": ["sendirian", "jalan kaki", "baik, terima kasih (berkat Anda)"],
               "answer": "sendirian",
               "items": ["vocab:hitoride"]
             },
@@ -702,7 +702,7 @@
                 "jp": "いつ",
                 "audioText": "いつ"
               },
-              "choices": ["kapan", "pergi", "pulang"],
+              "choices": ["kapan", "supermarket", "sekolah"],
               "answer": "kapan",
               "items": ["vocab:itsu"]
             },
@@ -916,7 +916,7 @@
               "choices": [
                 "Kemarin saya menonton film sendirian.",
                 "Kemarin saya menonton film.",
-                "Hari Sabtu saya menonton film. Hari Minggu saya tidur di rumah."
+                "Sabtu saya nonton film, Minggu tidur di rumah."
               ],
               "answer": "Kemarin saya menonton film sendirian.",
               "items": ["vocab:kinou", "vocab:hitoride", "vocab:eiga", "vocab:mimasu"]
@@ -969,7 +969,7 @@
                 "audioText": "がっこうはなんじからですか"
               },
               "tokens": ["sekolahnya", "mulai", "jam", "berapa"],
-              "distractors": ["kapan", "pesawat", "pergi"],
+              "distractors": ["pesawat", "pergi", "kapan"],
               "items": ["vocab:gakkou", "vocab:nanji"]
             },
             {
@@ -1038,39 +1038,12 @@
                 "before": "",
                 "after": "は何時ですか。"
               },
-              "choices": ["ふね", "ひこうき", "タクシー"],
+              "choices": ["ふね", "タクシー", "バス"],
               "answer": "ふね",
               "items": ["vocab:fune", "vocab:nanji"]
             },
             {
               "id": "q2",
-              "type": "L04",
-              "layout": "picture",
-              "prompt": {
-                "id": "perjalanan wisata"
-              },
-              "choices": ["りょこう", "学校", "ふね", "ひこうき"],
-              "answer": "りょこう",
-              "items": ["vocab:ryokou"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "instruction": "Pilih jawaban yang pas",
-              "prompt": {
-                "id": "Kamu bertemu teman di jalan. Dia bertanya. Kamu mau ke bank:",
-                "jp": "どこへ行きますか。"
-              },
-              "choices": [
-                "ぎんこうへ行きます。",
-                "うちへ帰ります。",
-                "きのうデパートへ行きました。"
-              ],
-              "answer": "ぎんこうへ行きます。",
-              "items": ["pattern:e-ikimasu", "vocab:ginkou", "vocab:ikimasu"]
-            },
-            {
-              "id": "q4",
               "type": "L04",
               "instruction": "Pilih jawaban yang pas",
               "prompt": {
@@ -1086,55 +1059,18 @@
               "items": ["pattern:to", "vocab:densha", "vocab:fune", "vocab:ikimasu"]
             },
             {
-              "id": "q5",
-              "type": "L06",
+              "id": "q3",
+              "type": "L04",
+              "layout": "picture",
               "prompt": {
-                "id": "Apakah minggu depan kamu datang juga?"
+                "id": "perjalanan wisata"
               },
-              "tokens": ["らいしゅう", "も", "来ます", "か"],
-              "distractors": ["あるいて", "へ"],
-              "items": ["vocab:raishuu", "vocab:kimasu"]
+              "choices": ["りょこう", "ひこうき", "スーパー", "ふね"],
+              "answer": "りょこう",
+              "items": ["vocab:ryokou"]
             },
             {
-              "id": "q6",
-              "type": "L03",
-              "prompt": {
-                "jp": "しゅうまつはりょこうです。",
-                "audioText": "しゅうまつはりょこうです"
-              },
-              "choices": [
-                "Akhir pekan saya jalan-jalan.",
-                "Sekolahnya mulai jam berapa?",
-                "Kapalnya jam setengah sebelas."
-              ],
-              "answer": "Akhir pekan saya jalan-jalan.",
-              "items": ["vocab:shuumatsu", "vocab:ryokou"]
-            },
-            {
-              "id": "q7",
-              "type": "L03",
-              "prompt": {
-                "jp": "みやじまはいいですよ。",
-                "audioText": "みやじまはいいですよ"
-              },
-              "choices": ["Miyajima bagus, lho.", "Jus itu bagus.", "Apakah tas ini bagus?"],
-              "answer": "Miyajima bagus, lho.",
-              "items": ["pattern:yo", "vocab:ii"]
-            },
-            {
-              "id": "q8",
-              "type": "L09",
-              "prompt": {
-                "id": "Minggu depan saya datang dengan teman.",
-                "before": "",
-                "after": "は友だちと来ます。"
-              },
-              "choices": ["らいしゅう", "今日", "月曜日"],
-              "answer": "らいしゅう",
-              "items": ["vocab:raishuu", "vocab:tomodachi", "vocab:kimasu"]
-            },
-            {
-              "id": "q9",
+              "id": "q4",
               "type": "L04",
               "instruction": "Pilih jawaban yang pas",
               "prompt": {
@@ -1150,7 +1086,49 @@
               "items": ["vocab:doyoubi", "vocab:ikimasu"]
             },
             {
-              "id": "q10",
+              "id": "q5",
+              "type": "L03",
+              "prompt": {
+                "jp": "しゅうまつはりょこうです。",
+                "audioText": "しゅうまつはりょこうです"
+              },
+              "choices": [
+                "Akhir pekan saya jalan-jalan.",
+                "Sekolahnya mulai jam berapa?",
+                "Kapalnya jam setengah sebelas."
+              ],
+              "answer": "Akhir pekan saya jalan-jalan.",
+              "items": ["vocab:shuumatsu", "vocab:ryokou"]
+            },
+            {
+              "id": "q6",
+              "type": "L03",
+              "prompt": {
+                "jp": "みやじまはいいですよ。",
+                "audioText": "みやじまはいいですよ"
+              },
+              "choices": [
+                "Miyajima bagus, lho.",
+                "Jus itu bagus.",
+                "Sepeda yang di sana itu bagus."
+              ],
+              "answer": "Miyajima bagus, lho.",
+              "items": ["pattern:yo", "vocab:ii"]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Apakah minggu depan kamu datang juga?",
+                "before": "",
+                "after": "も来ますか。"
+              },
+              "choices": ["らいしゅう", "木曜日", "土曜日"],
+              "answer": "らいしゅう",
+              "items": ["vocab:raishuu", "vocab:kimasu"]
+            },
+            {
+              "id": "q8",
               "type": "L02",
               "audioText": "ふねはなんじですか",
               "choices": [
@@ -1160,6 +1138,32 @@
               ],
               "answer": "ふねは何時ですか。",
               "items": ["vocab:fune", "vocab:nanji"]
+            },
+            {
+              "id": "q9",
+              "type": "L06",
+              "prompt": {
+                "id": "Minggu depan saya datang dengan teman."
+              },
+              "tokens": ["らいしゅう", "は", "友だち", "と", "来ます"],
+              "distractors": ["学校", "へ"],
+              "items": ["vocab:raishuu", "vocab:tomodachi", "vocab:kimasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L04",
+              "instruction": "Pilih jawaban yang pas",
+              "prompt": {
+                "id": "Kamu bertemu teman di jalan. Dia bertanya. Kamu mau ke bank:",
+                "jp": "どこへ行きますか。"
+              },
+              "choices": [
+                "ぎんこうへ行きます。",
+                "うちへ帰ります。",
+                "きのうデパートへ行きました。"
+              ],
+              "answer": "ぎんこうへ行きます。",
+              "items": ["pattern:e-ikimasu", "vocab:ginkou", "vocab:ikimasu"]
             },
             {
               "id": "q11",
@@ -1189,7 +1193,7 @@
               "type": "L04",
               "instruction": "Pilih kalimat yang pas",
               "prompt": {
-                "id": "Kerja sudah selesai dan kamu capek. Rekanmu mengajak mampir. Kamu bilang kamu pulang ke rumah ..."
+                "id": "Rekan mengajak mampir, tapi kamu capek & pulang:"
               },
               "choices": ["うちへ帰ります。", "スーパーへ行きます。", "駅へ行きます。"],
               "answer": "うちへ帰ります。",
@@ -1207,7 +1211,7 @@
               "prompt": {
                 "id": "persiapan"
               },
-              "choices": ["じゅんび", "ふね", "ひこうき", "スーパー"],
+              "choices": ["じゅんび", "ふね", "スーパー", "りょこう"],
               "answer": "じゅんび",
               "items": ["vocab:junbi"]
             },
@@ -1218,7 +1222,7 @@
               "choices": [
                 "りょこうのじゅんびをします。",
                 "日曜日に何をしますか。",
-                "友だちとりょこうに行きます。"
+                "りょこうはどこへ行きますか。"
               ],
               "answer": "りょこうのじゅんびをします。",
               "items": ["pattern:no", "vocab:ryokou", "vocab:junbi", "vocab:shimasu"]
@@ -1235,49 +1239,49 @@
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Apakah persiapannya repot?"
+                "id": "Persiapannya sudah selesai."
               },
               "choices": [
+                "じゅんびはおわりました。",
                 "じゅんびはたいへんですか。",
-                "アルバイトはたいへんですか。",
-                "ふねは何時ですか。"
+                "スーパーは何時までですか。"
               ],
-              "answer": "じゅんびはたいへんですか。",
-              "items": ["vocab:junbi", "vocab:taihen"]
+              "answer": "じゅんびはおわりました。",
+              "items": ["vocab:junbi", "vocab:owarimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Persiapannya sudah selesai.",
+                "id": "Apakah persiapannya repot?",
                 "before": "",
-                "after": "はおわりました。"
+                "after": "はたいへんですか。"
               },
-              "choices": ["じゅんび", "りょこう", "スーパー"],
+              "choices": ["じゅんび", "ふね", "学校"],
               "answer": "じゅんび",
-              "items": ["vocab:junbi", "vocab:owarimasu"]
+              "items": ["vocab:junbi", "vocab:taihen"]
             },
             {
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Saya pulang hari Senin minggu depan."
+                "id": "Minggu depan saya datang dengan teman."
               },
-              "tokens": ["らいしゅう", "の", "月曜日", "に", "帰ります"],
-              "distractors": ["あるいて", "まで"],
-              "items": ["pattern:no", "vocab:raishuu", "vocab:getsuyoubi", "vocab:kaerimasu"]
+              "tokens": ["らいしゅう", "は", "友だち", "と", "来ます"],
+              "distractors": ["りょこう", "じゃないです"],
+              "items": ["vocab:raishuu", "vocab:tomodachi", "vocab:kimasu"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Apakah minggu depan kamu datang juga?",
+                "id": "Saya pulang hari Senin minggu depan.",
                 "before": "",
-                "after": "も来ますか。"
+                "after": "の月曜日に帰ります。"
               },
-              "choices": ["らいしゅう", "火曜日", "月曜日"],
+              "choices": ["らいしゅう", "今日", "水曜日"],
               "answer": "らいしゅう",
-              "items": ["vocab:raishuu", "vocab:kimasu"]
+              "items": ["pattern:no", "vocab:raishuu", "vocab:getsuyoubi", "vocab:kaerimasu"]
             },
             {
               "id": "q8",

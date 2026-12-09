@@ -85,7 +85,7 @@ T_NO_TV = R('Temanmu mau menonton TV di kamarmu dan bertanya. Kamarmu tidak puny
             S('へやにテレビがありますか。', 'Apakah di kamar ada TV?', 'Is there a TV in your room?', [NI_GA]),
             S('いいえ、テレビはありません。', 'Tidak, tidak ada TV.', "No, there's no TV.", [NI_GA]),
             [HEYA_TSUKUE, NEKO_IRU])
-T_CAT_ROOM = SC('Kamu kaget melihat kucing tetangga di kamarmu. Kamu memberi tahu teman sekamarmu ...',
+T_CAT_ROOM = SC('Kaget ada kucing tetangga di kamar. Bilang ke teman:',
                 "You're surprised to find the neighbor's cat in your room. You tell your roommate ...",
                 NEKO_IRU, [KOUEN_INU, HEYA_TEREBI])
 T_TANAKA_OUT = R('Seseorang datang ke kantor dan bertanya. Pak Tanaka sedang keluar:',
@@ -191,11 +191,11 @@ TONARI_HEYA = S('リナさんはとなりのへやにいます。', 'Mbak Rina a
                 [SAN, NO])
 EKI_TONARI = S('ホテルは駅のとなりです。', 'Hotelnya di sebelah stasiun.', 'The hotel is next to the station.', [NO])
 
-T_RESTROOM = R('Di restoran, kamu bertanya letak toilet. Pelayan bilang toiletnya di kanan. Temanmu bertanya:',
+T_RESTROOM = R('Pelayan bilang toilet di kanan. Temanmu bertanya:',
                'At the restaurant, you asked for the restroom. The server said it is on the right. Your friend asks:',
                S('トイレはどこにありますか。', 'Toiletnya ada di mana?', 'Where is the restroom?', [WA_NI]),
                TOIRE_MIGI, [EKI_HIDARI, KONBINI_HIDARI])
-T_NEXT_BANK = SC('Seorang turis bertanya letak konbini. Konbininya di sebelah bank. Kamu bilang ...',
+T_NEXT_BANK = SC('Turis tanya letak konbini (di sebelah bank). Jawab:',
                  'A tourist asks where the convenience store is. It is next to the bank. You say ...',
                  GINKOU_TONARI, [GINKOU_MAE_ARU, EKI_TONARI])
 T_RINA_WHERE = R('Pak Tanaka mencari Mbak Rina dan bertanya. Dia di kamar sebelah:', 'Mr. Tanaka is looking for Rina and asks. She is in the room next door:',
@@ -229,7 +229,7 @@ P_REIZOUKO_NANI = S('れいぞうこに何がありますか。', 'Di kulkas ada
 P_TSUKUE_YA = S('つくえの上に本やペンがあります。', 'Di atas meja ada buku, pena, dan lain-lain.',
                 'There are books, pens, and so on on the desk.', [YA, POS])
 
-P_LOST_KEY = SC('Kamu mau berangkat, tapi kuncimu tidak ketemu. Kamu bilang ke teman sekamarmu ...',
+P_LOST_KEY = SC('Mau berangkat tapi kunci hilang. Bilang ke teman:',
                 "You're about to leave, but you can't find your keys. You tell your roommate ...",
                 P_KAGI_NAI, [P_BEDDO_SHITA, NAKA_NANI])
 P_BAG_ITEMS = R('Teman sekamarmu bertanya isi tasmu. Ada buku dan ponsel:', 'Your roommate asks what is in your bag. Books and a phone:',
@@ -420,7 +420,7 @@ HITORI_DAKE = S('へやにはわたしだけです。', 'Di kamar hanya ada saya
 ICHIJIKAN_DAKE = S('一時間だけべんきょうしました。', 'Saya belajar satu jam saja.', 'I only studied for an hour.', [DAKE])
 IKUTSU_DESUKA = S('ケーキはいくつですか。', 'Kuenya berapa?', 'How many cakes?')
 
-T_HOW_LONG = SC('Kamu mau ke Miyajima, tapi belum tahu lama perjalanannya. Kamu bertanya ke petugas ...',
+T_HOW_LONG = SC('Tanyakan ke petugas lama perjalanan ke Miyajima:',
                 "You want to go to Miyajima but don't know how long the trip is. You ask the staff ...",
                 DONOKURAI_Q, [ICHIJIKAN, NANPUN_Q])
 T_SHORT = R('Turis bertanya. Stasiunnya dekat sekali, lima menit saja:', 'A tourist asks. The station is very close, only five minutes:',
@@ -456,7 +456,7 @@ P_OKONOMI_SEN = S('おこのみやきは一つ千円です。', 'Okonomiyaki sat
 P_OKONOMI_OISHII = S('ひろしまのおこのみやきはおいしいですね。', 'Okonomiyaki Hiroshima enak, ya.',
                      "Hiroshima okonomiyaki is delicious, isn't it.", [NO, NE])
 
-P_PARTY = R('Kamu datang ke kedai okonomiyaki bersama keluarga temanmu: dua dewasa dan satu anak. Pelayan bertanya:',
+P_PARTY = R('Di kedai bersama 2 dewasa & 1 anak. Pelayan bertanya:',
             "You come to an okonomiyaki shop with your friend's family: two adults and a child. The server asks:",
             P_IRASSHAI, P_OTONA_KODOMO, [FUTARI_DESU, SANNIN_DESU])
 P_ORDER_TWO = SC('Kamu memesan okonomiyaki untuk dua orang dewasa ...', 'You order okonomiyaki for the two adults ...',

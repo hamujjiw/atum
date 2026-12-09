@@ -43,7 +43,7 @@ def s9(kanji):
           ['rikai', 'shoujiki', 'hantai', 'dekita'], [
               ('{rikai}{dekita}からといって{hanaseru}わけではありません', 'Hanya karena sudah paham, bukan berarti bisa bicara.', "Just because you understand doesn't mean you can speak."),
               ('{expensive}からといって{delicious}わけではありません', 'Hanya karena mahal, bukan berarti enak.', "Just because it's expensive doesn't mean it's good."),
-              ('{shoujiki}だからといって{what}でも{say-v}わけではありません', 'Hanya karena jujur, bukan berarti semua hal diucapkan.', "Just because you're honest doesn't mean you say everything."),
+              ('{shoujiki}だからといって{what}でも{say-v}わけではありません', 'Jujur bukan berarti semua hal harus diucapkan.', "Just because you're honest doesn't mean you say everything."),
               ('{hantai}だからといって{dislike-na}なわけではありません', 'Hanya karena menentang, bukan berarti benci.', "Just because I disagree doesn't mean I dislike it."),
               ('{station}に{near-a}からといって{convenient}とはかぎりません', 'Hanya karena dekat stasiun, belum tentu praktis.', "Just because it's near the station doesn't mean it's convenient."),
           ])

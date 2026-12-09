@@ -290,7 +290,7 @@ why(WHY_NO, KORE_ANIME_GEEMU, ANIME_HON_DOKO)
 T_CAMERA_WHERE = SC('Kamu masuk ke toko elektronik dan mencari kamera. Kamu bertanya ke petugas ...',
                     'You walk into an electronics store looking for cameras. You ask a clerk ...',
                     KAMERA_DOKO, [TEREBI_ASOKO, KONO_KAMERA_KU])
-T_TV_THERE = R('Kamu bekerja di toko elektronik. Pelanggan mencari TV. TV-nya jauh di ujung toko:',
+T_TV_THERE = R('Pelanggan cari TV (letaknya di ujung toko). Jawab:',
                'You work at an electronics store. A customer is looking for TVs. They are at the far end:',
                S('テレビはどこですか。', 'TV-nya di mana?', 'Where are the TVs?', [DOKO]), TEREBI_ASOKO,
                [KAMERA_TAKAI, HAI_SOU])
@@ -352,7 +352,7 @@ why(WHY_KORE, SORE_ENPITSU_Q)
 T_SCHOOL = SC('Besok hari pertama kelas bahasa Jepang. Di toko, kamu bilang ...',
               "Tomorrow is your first Japanese class. At the shop you say ...",
               NOOTO_TO_PEN, [NOOTO_KU, PEN_DOKO])
-T_PEN_PRICE = R('Kamu kasir di toko alat tulis. Pelanggan menunjuk pulpen dan bertanya. Harganya seratus yen:',
+T_PEN_PRICE = R('Kamu kasir; pelanggan tanya harga pulpen (100 yen):',
                 'You are a cashier at a stationery shop. A customer points at a pen and asks. It is 100 yen:',
                 KONO_PEN_IKURA, PEN_HYAKU, [NOOTO_KU, HAI_SOU])
 T_BORROW = SC('Di kelas, kamu salah menulis dan tidak punya penghapus. Kamu bilang ke teman di sebelahmu ...',
@@ -457,7 +457,7 @@ P_FIND = SC('Kamu masuk ke toserba dan ingin membeli oleh-oleh. Kamu bertanya ke
             OMIYAGE_DOKO, [KORE_OMIYAGE, DEPAATO_DOKO])
 P_FOR_WHOM = R('Penjual bertanya. Oleh-oleh itu untuk ibumu:', 'The clerk asks. The souvenir is for your mother:',
                OMIYAGE_DARE_Q, HAHA_OMIYAGE, [KORE_OMIYAGE, HAI_SOU])
-P_TWO = SC('Kamu memilih dua kotak kue: satu di tanganmu, satu di tangan penjual. Kamu bilang ...',
+P_TWO = SC('Pilih 2 kotak kue (di tanganmu & di tangan penjual):',
            'You pick two boxes of sweets: one in your hand and one in the clerk\'s hand. You say ...',
            KORE_TO_SORE, [KORE_MISETE, OMIYAGE_YASUI])
 P_PRICE = SC('Kotak oleh-oleh di tanganmu tidak ada harganya. Kamu bertanya ...',

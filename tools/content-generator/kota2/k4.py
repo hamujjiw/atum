@@ -67,7 +67,7 @@ DENWA_NAKEREBA = S('れんらくがなければ、先に行きます。', 'Kalau
 ISOGOU = S('いそごう。', 'Ayo cepat.', "Let's hurry.")
 
 CARD_BA = card('V(ば)、〜',
-               'Bentuk ば artinya kalau, untuk syarat umum: おせば (kalau ditekan), あれば (kalau ada), すれば (kalau melakukan). Kata sifat -i: 安い → 安ければ, いい → よければ. Bentuk ない → なければ (kalau tidak).',
+               'Bentuk ば = kalau (syarat umum). Sifat -i: -ければ (いい → よければ). Negatif: なければ (kalau tidak).',
                'The ば form means if, for general conditions: おせば (if you press), あれば (if there is), すれば (if you do). i-adjectives: 安い → 安ければ, いい → よければ. ない → なければ (if not).',
                [BOTAN_BA, JIKAN_BA])
 
@@ -150,7 +150,7 @@ JIKAN_NAI_NARA = S('時間がないなら、タクシーで行ったほうがい
 OMIYAGE_Q = S('おみやげは何がいいですか。', 'Oleh-oleh apa yang bagus?', 'What makes a good souvenir?')
 
 CARD_NARA = card('Nなら、〜',
-                 'なら dipakai untuk menanggapi topik yang baru disebut lawan bicara: おみやげなら、きびだんごがいいです (kalau soal oleh-oleh, ...). Bisa juga setelah kata kerja: 島へ行くなら (kalau mau ke pulau).',
+                 'なら menanggapi topik yang baru disebut lawan bicara ("kalau soal …"), bisa setelah kata benda atau kata kerja.',
                  'なら picks up a topic the other person just raised: おみやげなら、きびだんごがいいです (if it is souvenirs, ...). It also follows verbs: 島へ行くなら (if you are going to the island).',
                  [OMIYAGE_NARA, SHIMA_NARA])
 
@@ -260,7 +260,7 @@ MIERU = S('よく見えるように、前にすわりましょう。', 'Supaya k
           "Let's sit at the front so we can see well.", [YOUNI, MASHOU])
 
 CARD_YOUNI = card('V(kamus/nai)ように、〜',
-                  'ように artinya supaya. Biasanya dipasang di kata kerja yang tidak bisa dikendalikan langsung: bentuk bisa (話せるように), bentuk ない (わすれないように), atau kata kerja seperti 見える.',
+                  'ように artinya supaya, dipasang di bentuk bisa (話せる), bentuk ない (わすれない), atau kata kerja tak langsung.',
                   'ように means so that. It usually follows verbs you cannot directly control: the potential (話せるように), the ない form (わすれないように), or verbs like 見える.',
                   [WASURENAI_YOUNI, HANASERU_YOUNI])
 
@@ -332,7 +332,7 @@ NANNO_TAME = S('何のために、日本語をべんきょうしているんで�
 HATARAKU_TAME = S('日本ではたらくためです。', 'Untuk bekerja di Jepang.', 'So I can work in Japan.', [TAMENI])
 
 CARD_TAMENI = card('V(kamus)ために・Nのために',
-                   'ために menyebut tujuan yang sengaja diusahakan: 買うために (untuk membeli), りょこうのために (demi perjalanan). Bedanya dengan ように: ために dipakai setelah kata kerja yang dikendalikan sendiri.',
+                   'ために = demi / untuk tujuan yang sengaja diusahakan (dipakai dengan kata kerja yang dikendalikan sendiri).',
                    'ために states a goal you are working towards: 買うために (in order to buy), りょこうのために (for a trip). Unlike ように, ために follows verbs you control yourself.',
                    [RYOKOU_TAMENI, KAU_TAMENI])
 
@@ -367,7 +367,7 @@ def _r_ganbatte(s):
 
 
 def _r_itsu(s):
-    reply(s, 'Gurumu bertanya sejak kapan kamu bisa membaca kanji. Kamu bilang sekarang sudah bisa:',
+    reply(s, 'Guru tanya soal baca kanji. Bilang sekarang bisa:',
           'Your teacher asks about kanji. You say you can read them now:', ITSU_KARA, KANJI_YOMERU,
           [KAU_TAMENI, MIERU])
 

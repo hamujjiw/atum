@@ -98,7 +98,7 @@ def s2(kanji):
           ['nuide', 'hairemasen', 'kimeraremasen'], [
               ('{shoes}を{nuide}からでないと、{hairemasen}', 'Kalau belum melepas sepatu, tidak bisa masuk.', "You can't go in until you take off your shoes."),
               ('{setsumeisho}を{read-te}からでないと{tsukaemasen}', 'Kalau belum membaca buku petunjuk, tidak bisa memakainya.', "You can't use it until you read the manual."),
-              ('{entrance}で{shoes}を{nuide}からでないと{hairemasen}', 'Kalau belum melepas sepatu di pintu masuk, tidak bisa naik ke dalam.', "You can't step up until you take off your shoes at the entryway."),
+              ('{entrance}で{shoes}を{nuide}からでないと{hairemasen}', 'Sebelum lepas sepatu di pintu, tak bisa masuk.', "You can't step up until you take off your shoes at the entryway."),
               ('{homework}を{do-te}からでないと{part-time}は{cannot-masen}', 'Kalau belum mengerjakan PR, tidak bisa main.', "You can't play until you do your homework."),
               ('{ooya}に{kiite}からでないと{kimeraremasen}', 'Kalau belum bertanya ke pemilik rumah, tidak bisa memutuskan.', "I can't decide until I ask the landlord."),
           ])
@@ -187,7 +187,7 @@ def s4(kanji):
           ('Pakai うえで sesudah bentuk た untuk arti "setelah … baru …"', 'Use うえで after the た form to mean "after … then"'),
           ('Setelah itu baru', 'After doing that'),
           ['sadou', 'shirabeta', 'soudanshita'], [
-              ('{sadou}について{shirabeta}うえで{classroom}に{enter-masu}', 'Saya masuk kelas setelah mencari tahu soal upacara teh.', "I'll join the class after looking into the tea ceremony."),
+              ('{sadou}について{shirabeta}うえで{classroom}に{enter-masu}', 'Saya ikut kelas setelah cari tahu upacara teh.', "I'll join the class after looking into the tea ceremony."),
               ('{family}と{soudanshita}うえで{kimeyou-v}と{think-masu}', 'Saya mau memutuskan setelah berunding dengan keluarga.', "I'll decide after talking it over with my family."),
               ('{price-n}を{shirabeta}うえで{buy-masu}', 'Saya beli setelah mencari tahu harganya.', "I'll buy it after checking the price."),
               ('{teacher}と{soudanshita}うえで{write-masu}', 'Saya menulisnya setelah berunding dengan guru.', "I'll write it after consulting my teacher."),

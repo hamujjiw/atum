@@ -85,7 +85,7 @@ IIE_SUI = S('いいえ、水曜日です。', 'Bukan, hari Rabu.', "No, it's Wed
 T_JOB_DAY = R('Temanmu bertanya. Kerja paruh waktumu hari Senin dan Rabu:',
               'Your friend asks. Your part-time job is on Monday and Wednesday:',
               ARUBAITO_NANYOUBI, ARUBAITO_GETSU_SUI, [ARUBAITO_DO, SUI_YASUMU])
-T_WORK_DAYS = SC('Rekan barumu bertanya jadwal kerjamu. Kamu kerja hari Senin sampai Rabu. Kamu bilang ...',
+T_WORK_DAYS = SC('Beri tahu rekanmu jadwal kerjamu Senin sampai Rabu:',
                  'A new coworker asks your schedule. You work Monday to Wednesday. You say ...',
                  GETSU_SUI, [ARUBAITO_DO, NICHI_YASUMU])
 T_NOT_MON = R('Temanmu menebak. Kerja paruh waktumu sebenarnya hari Rabu:',
@@ -191,7 +191,7 @@ MAISHUU_KIN = S('毎週金曜日に休みます。', 'Setiap minggu saya libur h
 YASUMI_DO_NICHI = S('休みは土曜日と日曜日です。', 'Liburnya hari Sabtu dan Minggu.', 'My days off are Saturday and Sunday.')
 MAISHUU_BENKYOU = S('毎週木曜日にべんきょうします。', 'Setiap hari Kamis saya belajar.', 'I study every Thursday.')
 
-T_ASK_OFF = SC('Kamu mau mengajak teman barumu jalan-jalan, tapi belum tahu hari liburnya. Kamu bertanya ...',
+T_ASK_OFF = SC('Tanyakan hari libur teman barumu:',
                "You want to ask your new friend out, but you don't know their day off. You ask ...",
                YASUMI_NANYOUBI, [KYOU_YASUMI, MOKU_YASUMI])
 T_NOT_FRI = R('Rekan kerjamu bertanya. Kamu libur setiap hari Kamis:', 'Your coworker asks. You have every Thursday off:',
@@ -213,7 +213,7 @@ lesson(
 P_MISE_YASUMI_Q = S('すみません、このみせの休みは何曜日ですか。', 'Permisi, toko ini liburnya hari apa?',
                     'Excuse me, what day is this shop closed?', [KONO, NO])
 P_MISE_SUI = S('休みは水曜日です。', 'Liburnya hari Rabu.', "We're closed on Wednesday.")
-P_MISE_KARA = S('このみせは午前十一時から午後九時までです。', 'Toko ini buka dari jam sebelas pagi sampai jam sembilan malam.',
+P_MISE_KARA = S('このみせは午前十一時から午後九時までです。', 'Toko ini buka jam 11 sampai jam 9 malam.',
                 'This shop is open from 11 a.m. to 9 p.m.', [KONO])
 P_ASHITA_SUI_Q = S('あしたは水曜日ですか。', 'Apakah besok hari Rabu?', 'Is tomorrow Wednesday?')
 P_HAI_SUI = S('はい、水曜日です。', 'Ya, hari Rabu.', "Yes, it's Wednesday.",
@@ -226,7 +226,7 @@ P_HIMA_Q = S('土曜日はひまですか。', 'Apakah hari Sabtu kamu senggang?
 P_HIMA_A = S('はい、ひまです。休みですから。', 'Ya, senggang. Karena libur.', "Yes, I'm free. It's my day off.")
 P_HIMA_JA = S('今日はひまじゃないです。', 'Hari ini saya tidak senggang.', "I'm not free today.", [JA])
 
-P_SHOP_DAY = SC('Kamu suka kedai okonomiyaki di dekat asrama. Kamu bertanya ke pemiliknya kapan kedainya libur ...',
+P_SHOP_DAY = SC('Tanyakan ke pemilik kedai kapan liburnya:',
                 'You love the okonomiyaki shop near your dorm. You ask the owner when the shop is closed ...',
                 P_MISE_YASUMI_Q, [YASUMI_NANYOUBI, MISE_KARA])
 P_SHOP_HOURS = R('Pemilik kedai menunjuk papan jam buka. Temanmu bertanya:',
@@ -415,7 +415,7 @@ KOUEN_DOKO = S('すみません、こうえんはどこですか。', 'Permisi, 
 
 T_NOTHING = R('Senin pagi, temanmu bertanya. Kamu cuma bermalas-malasan:', "Monday morning, your friend asks. You just lazed around:",
               SHUUMATSU_NANI, NANIMO_SHIMASEN, [SHUUMATSU_EIGA, KINOU_BENKYOU_NEG])
-T_NO_BREAKFAST = SC('Perutmu berbunyi saat rapat jam sepuluh. Kamu menjelaskan bahwa tadi pagi kamu tidak makan apa pun ...',
+T_NO_BREAKFAST = SC('Jelaskan kamu belum makan apa pun tadi pagi:',
                     "Your stomach growls during the ten o'clock meeting. You explain you didn't eat anything this morning ...",
                     NANIMO_TABE, [NANIMO_NOMI, UCHI_TABE])
 T_WHERE_LUNCH = R('Rekan barumu bertanya. Kamu selalu makan siang di rumah:', 'A new coworker asks. You always have lunch at home:',
@@ -433,7 +433,7 @@ lesson(
 # ---------- Paw 4: praktik, obrolan Senin pagi ----------
 P_GETSU_ASA = S('おはようございます。しゅうまつは何をしましたか。', 'Selamat pagi. Akhir pekan kamu ngapain?',
                 'Good morning. What did you do on the weekend?')
-P_DO_EIGA = S('土曜日にえいがを見ました。日曜日はうちでねました。', 'Hari Sabtu saya menonton film. Hari Minggu saya tidur di rumah.',
+P_DO_EIGA = S('土曜日にえいがを見ました。日曜日はうちでねました。', 'Sabtu saya nonton film, Minggu tidur di rumah.',
               'I watched a movie on Saturday. I slept in at home on Sunday.')
 P_DOKO_EIGA_Q = S('どこでえいがを見ましたか。', 'Kamu menonton film di mana?', 'Where did you watch the movie?')
 P_EKI_EIGA = S('駅のちかくで見ました。', 'Saya menontonnya di dekat stasiun.', 'I watched it near the station.')

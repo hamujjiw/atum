@@ -52,7 +52,7 @@ DARE_NI = S('だれにしかられたんですか。', 'Kamu dimarahi siapa?', '
 SHIKARARENAI = S('もうしかられませんよ。', 'Saya tidak akan dimarahi lagi, kok.', "I won't get told off again.", [PASS])
 
 CARD_PASS = card('N(orang)にV(pasif)',
-                 'Bentuk pasif artinya di-V. Kata kerja -u: ubah bunyi akhir ke -a lalu tambah れます (しかる → しかられます). Kata kerja -ru: られます (ほめる → ほめられます). する → されます. Pelakunya ditandai に.',
+                 'Pasif = di-V. -u: akhiran -a + れます; -ru: られます; する → されます. Pelakunya ditandai に.',
                  'The passive means to be V-ed. u-verbs: change the last sound to -a and add れます (しかる → しかられます). ru-verbs: られます (ほめる → ほめられます). する → されます. Mark the doer with に.',
                  [SHIKARARETA, HOMERARETA])
 
@@ -84,7 +84,7 @@ DAIJOUBU_KA = S('だいじょうぶですか。', 'Kamu tidak apa-apa?', 'Are yo
 TAIHEN_DESHITA = S('それはたいへんでしたね。', 'Wah, repot sekali, ya.', 'That must have been rough.')
 
 CARD_MEIWAKU = card('N(orang)にNをV(pasif)',
-                    'Pasif juga dipakai untuk hal yang merugikan: さいふをぬすまれました (dompet saya dicuri). Barang milikmu ditandai を, dan kamu sendiri tidak perlu disebut. 雨にふられました artinya kehujanan.',
+                    'Pasif juga dipakai untuk kejadian yang merugikan (mis. kecurian, kehujanan). Barang milikmu ditandai を.',
                     'The passive is also used for things that happen to you against your will: さいふをぬすまれました (my wallet was stolen). Your thing is marked with を, and you are left unsaid. 雨にふられました means I got rained on.',
                     [SAIFU_NUSUMARETA, AME_NI_FURARETA])
 
@@ -125,7 +125,7 @@ EIGO_HANASARETE = S('えいごはいろいろな国で話されています。',
 DOKO_DE_TSUKURARETA = S('これはどこでつくられましたか。', 'Ini dibuat di mana?', 'Where was this made?', [PASS_DE, KA])
 
 CARD_PASS_DE = card('NはN(tempat)でV(pasif)ています',
-                    'Pasif juga dipakai untuk menjelaskan benda tanpa menyebut pelakunya: きびだんごは岡山でつくられています (kibidango dibuat di Okayama). Bentuk ています menunjukkan hal itu berlaku sampai sekarang.',
+                    'Pasif + ています menjelaskan tempat/asal benda tanpa menyebut pelaku (mis. dibuat/diadakan sampai sekarang).',
                     'The passive also describes things without naming who does it: きびだんごは岡山でつくられています (kibidango are made in Okayama). ています shows it is still true now.',
                     [KIBI_TSUKURARETE, MANGA_YOMARETE])
 
@@ -161,7 +161,7 @@ KEISATSU = S('けいさつにれんらくしたほうがいいですよ。', 'Se
 
 
 def _r_doushita(s):
-    reply(s, 'Temanmu melihatmu lesu dan bertanya. Hari ini kamu kehujanan dan dompetmu dicuri:',
+    reply(s, 'Teman lihat kamu lesu (kehujanan & dompet dicuri):',
           'Your friend sees you looking down and asks. Today you got rained on and your wallet was stolen:',
           DOUSHITA_NO, KYOU_WA, [HOMERARETA, MANGA_YOMARETE])
 
@@ -226,7 +226,7 @@ NANI_SASERU = S('子どもに何をさせますか。', 'Kamu menyuruh anakmu me
 SHUKUDAI_SASERU = S('しゅくだいをさせます。', 'Saya suruh mengerjakan PR.', 'I have them do their homework.', [CAUS])
 
 CARD_CAUS = card('N(orang)にV(kausatif)',
-                 'Bentuk kausatif artinya menyuruh atau membuat orang lain V. Kata kerja -u: bunyi akhir ke -a + せます (読む → 読ませます). Kata kerja -ru: させます (食べる → 食べさせます). する → させます. Orang yang disuruh ditandai に.',
+                 'Kausatif = menyuruh/membuat orang V. -u: akhiran -a + せます; -ru & する: させます. Orang yang disuruh ditandai に.',
                  'The causative means making someone V. u-verbs: last sound to -a + せます (読む → 読ませます). ru-verbs: させます (食べる → 食べさせます). する → させます. Mark the person with に.',
                  [SENSEI_YOMASERU, SAKANA_TABESASERU])
 
@@ -242,7 +242,7 @@ lesson(
 
 @exam_extra
 def _r_nani(s):
-    reply(s, 'Temanmu bertanya apa yang kamu suruh anakmu lakukan sepulang sekolah. Mengerjakan PR:',
+    reply(s, 'Ditanya apa yang kamu suruh ke anak pulang sekolah (PR):',
           'Your friend asks what you have your kids do after school. Homework:', NANI_SASERU, SHUKUDAI_SASERU,
           [TENCHOU_HATARAKASE, SAKANA_TABESASERU])
 
@@ -260,7 +260,7 @@ IKASETE = S('子どもを一人で行かせます。', 'Saya membiarkan anak per
             [CAUS_LET])
 
 CARD_LET = card('N(orang)をV(kausatif)',
-                'Kausatif juga berarti membiarkan atau mengizinkan: 子どもをあそばせます (membiarkan anak bermain). Dengan てくれました, artinya ada yang berbaik hati mengizinkan: りゅうがくさせてくれました.',
+                'Kausatif juga berarti mengizinkan/membiarkan. Dengan てくれました, artinya seseorang berbaik hati mengizinkan.',
                 'The causative can also mean letting or allowing: 子どもをあそばせます (I let the kids play). With てくれました, someone kindly let you: りゅうがくさせてくれました.',
                 [KOUEN_ASOBASE, RYUUGAKU_SASETE])
 
@@ -291,7 +291,7 @@ TORASETE_MORATTA = S('ここでしゃしんをとらせてもらいました。'
 YASUMASETE_MORAE = S('あした休ませてもらえませんか。', 'Bolehkah saya libur besok?', 'Could I take tomorrow off?', [SASETE])
 
 CARD_SASETE = card('V(kausatif)てください・てもらいます',
-                   'Untuk minta izin dengan sopan, pakai kausatif + てください: 帰らせてください (izinkan saya pulang). 〜させてもらえませんか lebih halus lagi. 〜させてもらいました artinya diizinkan.',
+                   'Minta izin sopan: kausatif + てください (izinkan saya…). させてもらえませんか lebih halus; させてもらいました = diizinkan.',
                    'To ask permission politely, use the causative + てください: 帰らせてください (please let me go home). 〜させてもらえませんか is even softer. 〜させてもらいました means you were allowed to.',
                    [KAERASETE, KANGAESASETE])
 
@@ -323,7 +323,7 @@ YUKKURI = S('いいですよ。ゆっくり休んでください。', 'Boleh. Is
 
 
 def _r_yasumi(s):
-    reply(s, 'Kamu minta libur besok ke manajer. Dia bertanya kenapa. Kamu demam sejak kemarin:',
+    reply(s, 'Minta libur ke manajer karena demam sejak kemarin:',
           'You ask the manager for tomorrow off. They ask why. You have had a fever since yesterday:', DOUSHITE_YASUMI,
           NETSU_DE, [HARAWASETE, NEKO_NESASERU])
 

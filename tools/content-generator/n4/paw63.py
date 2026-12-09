@@ -41,8 +41,8 @@ def _build():
             'te-hoshii': {
                 'title': 'Vてほしい・Vないでほしい',
                 'reason': text(
-                    'Pakai Vてほしいです untuk berharap orang lain melakukan sesuatu, dan Vないでほしいです untuk berharap mereka tidak melakukannya.',
-                    'Use Vてほしいです when you want someone to do something, and Vないでほしいです when you want them not to.',
+                    'Vてほしいです untuk berharap orang melakukan sesuatu; Vないでほしいです agar tidak.',
+                    'Vてほしいです means wanting someone to do something; Vないでほしいです means not to.',
                 ),
             },
             'te-kurenai': {
@@ -99,7 +99,7 @@ def _build():
                     'Saya diminta orang sebelah mengembalikan buku.',
                     'The person next door told me to return the book.', 'youni-iwareta')
     DENGON_IWARETA = L('{dengon}を{ooya}に{tsutaeru-v}{youni-iwaremashita}',
-                       'Saya diminta menyampaikan pesan titipan ke pemilik rumah.',
+                       'Saya diminta sampaikan pesan ke pemilik rumah.',
                        'I was told to pass the message on to the landlord.', 'youni-iwareta')
     SHINSETSU = L('{next-door}の{person}は{kind-na}です',
                   'Orang sebelah baik hati.',
@@ -258,7 +258,7 @@ def _build():
                     's4-write-dengon',
                     'youni-iwareta',
                     '{dengon}を{ooya}に{tsutaeru-v}{youni-iwaremashita}',
-                    'Teruskan pesannya: saya diminta menyampaikan pesan titipan ke pemilik rumah.',
+                    'Teruskan: saya diminta sampaikan pesan ke pemilik rumah.',
                     'Pass it on: I was told to pass the message on to the landlord.',
                 ),
                 p.write(
@@ -294,7 +294,7 @@ def _build():
                     'palm-iwareta',
                     'youni-iwareta',
                     '{dengon}を{ooya}に{tsutaeru-v}{youni-iwaremashita}',
-                    'Teruskan pesannya: saya diminta menyampaikan pesan titipan ke pemilik rumah.',
+                    'Teruskan: saya diminta sampaikan pesan ke pemilik rumah.',
                     'Pass it on: I was told to pass the message on to the landlord.',
                 ),
                 understand('palm-read-dougu', 'read', [DOUGU_HOSHII, KOZUTSUMI_IWARETA], [HASHIGO_KURENAI, DENGON_IWARETA], [KASA_HOSHII, SHINSETSU]),

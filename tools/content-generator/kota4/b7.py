@@ -55,7 +55,7 @@ PANYA_ASA = S('パン屋は、朝早くから開いています。', 'Toko roti 
               'The bakery is open from early in the morning.', [TE_IMASU])
 
 CARD_TTE = card('(biasa)って',
-                'と言いました mengutip omongan orang dengan rapi: 友だちは、あしたはいそがしいと言いました. そうです artinya katanya: あのパン屋はおいしいそうです. Di obrolan santai keduanya cukup diganti って sesudah bentuk biasa: 友だち、あしたはいそがしいって. Sesudah kata benda dipakai だって: ケーキ屋は、きょう休みだって.',
+                'って (setelah bentuk biasa) adalah versi santai dari と言いました / そうです (katanya). Setelah kata benda pakai だって.',
                 'と言いました quotes someone neatly: 友だちは、あしたはいそがしいと言いました. そうです means I hear: あのパン屋はおいしいそうです. In casual chat, both can be replaced by just って after the plain form: 友だち、あしたはいそがしいって. After a noun, use だって: ケーキ屋は、きょう休みだって.',
                 [TOMO_TO_IU, TOMO_TTE, PANYA_SOU, PANYA_TTE])
 
@@ -78,7 +78,7 @@ CHUUKAGAI_IKOU = S('しゅうまつ、ちゅうかがいへ行こう。', 'Akhir
                    [VOL])
 
 CARD_TTE_WA = card('Nって',
-                   'は menandai topik: ちゅうかがいは、えきの近くです. Di obrolan santai, って sesudah kata benda juga menandai topik, sering untuk bertanya soal hal yang belum kamu kenal, seperti "yang namanya N itu": ちゅうかがいって、どこ？ ぶたまんって、どんな食べもの？',
+                   'って setelah kata benda adalah penanda topik santai pengganti は, sering untuk bertanya ("yang namanya N itu…").',
                    'は marks the topic: ちゅうかがいは、えきの近くです. In casual chat, って after a noun marks the topic too, often to ask about something you don\'t know yet, like "this N thing": ちゅうかがいって、どこ？ ぶたまんって、どんな食べもの？',
                    [CHUUKAGAI_WA, CHUUKAGAI_TTE, BUTAMAN_TTE])
 
@@ -124,7 +124,7 @@ OSHABERI_TANOSHII = S('友だちとのおしゃべりは、たのしいです。
                       'Chatting with friends is fun.')
 
 CARD_KKE = card('(biasa)っけ',
-                'か dipakai untuk bertanya hal yang memang belum kamu tahu: やくそくは何時ですか. っけ di ujung bentuk biasa dipakai untuk hal yang dulu kamu tahu tapi lupa, seperti "apa ya tadi": やくそく、何時だっけ. Sesudah kata benda dan kata sifat -na dipakai だっけ.',
+                'っけ di ujung bentuk biasa untuk memastikan hal yang lupa ("apa ya tadi"). Kata benda & sifat -na pakai だっけ.',
                 "か asks about something you really don't know: やくそくは何時ですか. っけ at the end of the plain form is for something you knew but forgot, like \"what was it again?\": やくそく、何時だっけ. After nouns and na-adjectives, use だっけ.",
                 [YAKUSOKU_KA, YAKUSOKU_KKE, OSHABERI_KAFE])
 
@@ -183,7 +183,7 @@ MECCHA_OOI = S('ちゅうかがい、めっちゃ人が多いね。', 'Pecinan r
                [FUTSUU, NE])
 
 CARD_TOKA = card('NとかNとか',
-                 'や menyebut beberapa contoh benda dengan rapi: ケーキやパンを買いました. とか artinya sama, tapi lebih santai, dan boleh dipakai di setiap contoh: スイーツとかパンとか、いろいろ買いました.',
+                 'とか adalah versi santai dari や untuk menyebut beberapa contoh, dan boleh dipakai di setiap contoh.',
                  'や lists a few example things neatly: ケーキやパンを買いました. とか means the same but sounds more casual, and can go after every example: スイーツとかパンとか、いろいろ買いました.',
                  [KEEKI_YA_PAN, SUIITSU_TOKA, TOKA_OOI])
 
@@ -198,7 +198,7 @@ BUTAMAN_NANKA = S('おみやげは、ぶたまんなんかどうですか。', '
                   'For a souvenir, how about something like pork buns?', [NANKA])
 
 CARD_NANKA = card('Nなんか',
-                  'Untuk menawarkan, kamu sudah bisa bilang コーヒーはどうですか. なんか sesudah kata benda membuat tawarannya lebih lunak, seperti "kopi atau apa gitu": コーヒーなんか、飲まない？ Di awal kalimat, なんか juga berarti entah kenapa: きょうは、なんかつかれた.',
+                  'なんか setelah kata benda melunakkan tawaran ("kopi atau apa gitu"). Di awal kalimat artinya entah kenapa.',
                   'To offer something, you can already say コーヒーはどうですか. なんか after a noun softens the offer, like "coffee or something": コーヒーなんか、飲まない？ At the start of a sentence, なんか also means kind of, somehow: きょうは、なんかつかれた.',
                   [KOOHII_DOU, KOOHII_NANKA, NANKA_TSUKARETA])
 
@@ -237,7 +237,7 @@ SHIGOTO_ISOGASHII = S('しごと、いそがしい？', 'Kerjaan sibuk?', 'Busy 
 MAANE_TANOSHII = S('まあね。でも、たのしいよ。', 'Yah, begitulah. Tapi seru kok.', "Kind of. But it's fun.",
                    [FUTSUU, YO])
 HISASHIBURI_KAFE = S('ひさしぶりに、友だちとカフェでおしゃべりしました。',
-                     'Setelah sekian lama, saya ngobrol lagi dengan teman di kafe.',
+                     'Lama tak jumpa, saya ngobrol di kafe dengan teman.',
                      'For the first time in ages, I chatted with a friend at a café.')
 
 
@@ -315,7 +315,7 @@ IJINKAN_TEMIRU = S('いじんかんへ行ってみたいです。', 'Saya ingin 
                    [TEMIRU, TAI])
 
 CARD_MITAINA = card('NみたいなN',
-                    'みたいです sesudah bentuk biasa artinya kayaknya: あしたは雨みたいです. みたいな sesudah kata benda lalu diikuti kata benda lain artinya yang seperti: いじんかんは、外国みたいな家です. Bentuk rapinya のような, tapi di obrolan lebih sering みたいな.',
+                    'NみたいなN artinya "yang seperti N" (versi santai dari のような), sering dipakai di obrolan sehari-hari.',
                     'みたいです after the plain form means it seems: あしたは雨みたいです. みたいな after a noun, followed by another noun, means an N like: いじんかんは、外国みたいな家です. The formal version is のような, but みたいな is more common in chat.',
                     [AME_MITAI, IJINKAN_MITAINA, PURIN_MITAINA])
 
@@ -373,7 +373,7 @@ TONARI_YASASHII = S('となりの人は、とてもやさしいです。', 'Teta
                     'The person next door is really kind.')
 
 CARD_RASHII_K = card('NらしいN',
-                     'らしいです sesudah bentuk biasa artinya katanya: あしたは雨らしいです. らしい sesudah kata benda artinya khas atau benar-benar seperti N, dan biasanya pujian: こうべらしい景色ですね. 子どもらしいふく artinya baju yang memang cocok untuk anak.',
+                     'NらしいN artinya khas atau benar-benar seperti N (biasanya bernada pujian, mis. こうべらしい景色).',
                      'らしいです after the plain form means apparently: あしたは雨らしいです. らしい after a noun means typical of N, or truly like an N, and is usually praise: こうべらしい景色ですね. 子どもらしいふく means clothes that really suit a kid.',
                      [AME_RASHII, KOBE_RASHII, KODOMO_RASHII])
 
@@ -391,7 +391,7 @@ OTONAPPOI = S('いもうとは、おとなっぽいふくを着ています。',
               'My little sister is wearing grown-up-looking clothes.', [PPOI, TE_IMASU])
 
 CARD_PPOI = card('Nっぽい',
-                 'らしい artinya memang khas N: 子どもらしいふく (baju yang pas untuk anak). っぽい artinya terkesan seperti N padahal bukan, dan sering terdengar kurang memuji: あの人は、ちょっと子どもっぽいです (orang dewasa yang kekanak-kanakan). おとなっぽい artinya terkesan dewasa.',
+                 'っぽい artinya terkesan seperti N (padahal bukan, sering bernada kurang memuji), mis. 子どもっぽい (kekanak-kanakan).',
                  "らしい means truly typical of N: 子どもらしいふく (clothes that suit a kid). っぽい means it comes across like N even though it isn't, and often sounds less flattering: あの人は、ちょっと子どもっぽいです (an adult acting childish). おとなっぽい means grown-up-looking.",
                  [KODOMO_RASHII, KODOMOPPOI, OTONAPPOI])
 
@@ -419,7 +419,7 @@ lesson(
 
 @exam_extra
 def _s_kodomoppoi(s):
-    scene(s, 'Temanmu yang sudah dewasa marah karena hal kecil. Kamu berbisik ke temanmu yang lain:',
+    scene(s, 'Teman dewasa marah karena hal sepele. Bisikkan:',
           'A grown-up friend gets upset over something tiny. You whisper to another friend:', KODOMOPPOI,
           [OSHARE_KAFE, HARU_RASHII])
 
@@ -440,7 +440,7 @@ IKITAGARU = S('いもうとは、ちゅうかがいへ行きたがっていま�
               'My little sister wants to go to Chinatown.', [GARU])
 
 CARD_GARU = card('(A)がります・Vたがります',
-                 'ほしいです dan たいです dipakai untuk keinginanmu sendiri: わたしは、新しいふくがほしいです. Untuk perasaan orang lain, yang hanya kelihatan dari luar, pangkal kata sifat diberi がります: いもうとは、新しいふくをほしがっています. Kata kerja jadi たがります: いもうとは、ちゅうかがいへ行きたがっています. Bendanya ditandai を, bukan が, dan biasanya dipakai bentuk ている.',
+                 'がります / たがります dipakai untuk perasaan atau keinginan orang lain (bukan diri sendiri). Bendanya ditandai を, biasanya bentuk ている.',
                  "ほしいです and たいです are for your own wishes: わたしは、新しいふくがほしいです. For someone else's feelings, which you can only see from outside, add がります to the adjective stem: いもうとは、新しいふくをほしがっています. Verbs become たがります: いもうとは、ちゅうかがいへ行きたがっています. The object takes を, not が, and the ている form is usual.",
                  [WATASHI_HOSHII, IMOUTO_HOSHIGARU, IKITAGARU])
 

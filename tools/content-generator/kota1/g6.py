@@ -121,7 +121,7 @@ MISE_KEEKI = S('このみせのケーキはおいしいです。', 'Kue di toko 
 why(WHY_KONO, KONO_MISE_YASUI, SONO_MISE_TAKAI_Q, ANO_RAAMEN_MISE, MISE_KEEKI)
 why(WHY_NO, KORE_DARE_MISE, T_NO_MISE)
 
-T_FAR_EKI = SC('Kamu melihat gedung besar di ujung jalan dan menduga itu stasiun. Kamu bertanya ke temanmu ...',
+T_FAR_EKI = SC('Tanya temanmu apakah gedung di ujung jalan itu stasiun:',
                'You see a big building at the end of the street and think it is the station. You ask your friend ...',
                ARE_EKI_Q, [EKI_ARE, KORE_BYOUIN_Q])
 T_NOT_EKI = R('Temanmu menunjuk gedung di kejauhan dan bertanya. Itu rumah sakit:',
@@ -224,13 +224,13 @@ HAI_ANNAIJO = S('はい、あんないじょです。', 'Ya, pusat informasi.', 
                          'Answer to "Is that over there the information desk?"'))
 why(WHY_ARE, KAISATSU_ARE, ARE_KAISATSU_Q, EKI_DEGUCHI_Q, ANNAIJO_ARE, ARE_ANNAIJO_Q)
 
-P_GATE = SC('Kamu turun dari kereta dan mencari jalan keluar lewat gerbang tiket. Kamu bertanya singkat ...',
+P_GATE = SC('Baru turun kereta, tanyakan letak gerbang tiket:',
             'You get off the train and look for the ticket gate. You ask quickly ...',
             SUMI_KAISATSU, [SUMI_DEGUCHI, KAISATSU_ARE])
 P_GATE_FAR = R('Turis di sebelahmu bertanya. Gerbang tiketnya jauh di depan kalian:',
                'The tourist next to you asks. The ticket gate is far ahead of you:',
                SUMI_KAISATSU, KAISATSU_ARE, [ARE_KAISATSU_Q, SOU_KA])
-P_INFO = SC('Kamu bingung membaca papan stasiun. Kamu mencari pusat informasi. Kamu bertanya ...',
+P_INFO = SC('Bingung di stasiun, tanyakan letak pusat informasi:',
             "You can't make sense of the station signs. You look for the information desk. You ask ...",
             SUMI_ANNAIJO, [SUMI_KAISATSU, ANNAIJO_ARE])
 P_INFO_THERE = R('Temanmu menunjuk loket di ujung lorong dan bertanya. Itu pusat informasi:',
@@ -361,14 +361,14 @@ why(WHY_KOKO, HOOMU_ASOKO, HOOMU_KOKO_Q, HAI_KOKO, HOOMU_NOT_SOKO, KOKO_DOKO)
 T_NEED_TOILET = SC('Kamu baru turun dari bus dan perlu ke toilet. Kamu bertanya ke petugas ...',
                    'You just got off the bus and need the restroom. You ask the staff ...',
                    SUMI_TOIRE_DOKO, [TOIRE_KOKO, SUMI_EKI_DOKO])
-T_WHERE_AM_I = SC('Kamu keluar dari stasiun dan tidak tahu sedang ada di mana. Kamu bertanya ke orang yang lewat ...',
+T_WHERE_AM_I = SC('Baru keluar stasiun & bingung lokasi. Tanyakan:',
                   "You walk out of the station and have no idea where you are. You ask a passer-by ...",
                   KOKO_DOKO, [SUMI_EKI_DOKO, HOTERU_DOKO])
 T_ASKED_EKI = R('Seorang turis bertanya ke kamu. Stasiunnya terlihat jauh di ujung jalan:',
                 'A tourist asks you. The station is visible far down the street:',
                 SUMI_EKI_DOKO, S('えきはあそこです。', 'Stasiunnya di sana.', 'The station is over there.', [KOKO]),
                 [KOKO_EKI_Q, IIE_EKI_SOKO])
-T_PLATFORM = SC('Keretamu berangkat lima menit lagi, tapi kamu belum tahu peronnya. Kamu bertanya ke petugas ...',
+T_PLATFORM = SC('Kereta berangkat 5 menit lagi. Tanyakan peronnya:',
                 "Your train leaves in five minutes, but you don't know the platform. You ask the staff ...",
                 SUMI_HOOMU, [HOOMU_KOKO_Q, KAISATSU_DOKO])
 T_PLATFORM_HERE = R('Temanmu bertanya. Kalian sudah berdiri di peron yang benar:',
@@ -468,7 +468,7 @@ P_LOST = SC('Kamu tersesat di dalam stasiun besar. Kamu menghampiri petugas dan 
 P_HOTEL_NEAR = R('Kamu bertanya ke petugas di mana hotelmu. Petugas menjawab:',
                  'You ask the staff where your hotel is. The staff member answers:',
                  SUGU_SOKO, WAKARI_ARIGATOU, [WAKARIMASEN, HOTERU_DOKO])
-P_ASK_EKI = SC('Kamu keluar lewat pintu yang salah dan kehilangan arah ke stasiun. Kamu bertanya ...',
+P_ASK_EKI = SC('Keluar pintu yang salah, tanyakan arah stasiun:',
                'You took the wrong exit and lost your way to the station. You ask ...',
                EKI_DOKO_Q, [EKI_SUGU, KOKO_EKI_Q])
 P_AGAIN = SC('Petugas menunjukkan arah, tapi kamu tidak menangkapnya. Kamu bilang ...',

@@ -50,7 +50,7 @@ TABEMONO_HANASHI = S('友だちと、こうべのりょうりについて話し�
                      'I talked with a friend about Kobe food.', [NITSUITE])
 
 CARD_NITSUITE = card('Nについて',
-                     'の hanya menyambung dua kata benda: こうべのちずを買いました. について artinya tentang, untuk topik yang dibicarakan, dijelaskan, atau ditanyakan: ごみのルールについて、お知らせがあります. Sesudah について biasanya datang kata kerja seperti 話します atau しりたいです.',
+                     'について artinya tentang, untuk topik yang dibicarakan, dijelaskan, atau ditanyakan (sering diikuti 話します / しりたいです).',
                      'の just links two nouns: こうべのちずを買いました. について means about, for the topic you talk about, explain, or ask about: ごみのルールについて、お知らせがあります. It usually comes before verbs like 話します or しりたいです.',
                      [KOBE_CHIZU, GOMI_NITSUITE, TABEMONO_HANASHI])
 
@@ -115,7 +115,7 @@ CHIIKI_HITO = S('ちいきの人は、みんなしんせつです。', 'Orang-or
                 'Everyone in the neighborhood is kind.')
 
 CARD_NIYORUTO = card('Nによると、〜そうです',
-                     'そうです saja sudah berarti katanya: このちいきは、しずかだそうです. Untuk menyebut dari mana kabarnya, tambahkan Nによると di depan: お知らせによると、あしたは水が出ないそうです. Ujung kalimatnya tetap そうです.',
+                     'Nによると menyebut sumber kabar ("menurut N…"), selalu berpasangan dengan そうです di ujung kalimat.',
                      'そうです alone already means I hear: このちいきは、しずかだそうです. To say where the news came from, put Nによると in front: お知らせによると、あしたは水が出ないそうです. The sentence still ends with そうです.',
                      [CHIIKI_SHIZUKA, OSHIRASE_NIYORUTO, JICHIKAI_NIYORUTO])
 
@@ -154,7 +154,7 @@ lesson(
 
 @exam_extra
 def _r_chirashi(s):
-    reply(s, 'Tetanggamu bertanya jam berapa acara di taman mulai. Kamu baru membaca selebarannya. Kamu menjawab:',
+    reply(s, 'Tetangga tanya jam mulai acara taman (dari selebaran):',
           'Your neighbor asks what time the park event starts. You just read the flyer. You answer:', EVENT_NANJI,
           CHIRASHI_NIYORUTO, [JICHIKAI_HAIRU, KEIJIBAN_EKI])
 
@@ -174,7 +174,7 @@ MACHI_SOREZORE = S('町によって、ルールがそれぞれ違います。', 
                    'Each town has its own rules.', [NIYOTTE])
 
 CARD_NIYOTTE = card('Nによって',
-                    'によると menyebut sumber kabar: お知らせによると、あしたは水が出ないそうです. によって bentuknya mirip, tapi artinya tergantung N, berbeda menurut N: ちいきによって、ごみの日が違います. Biasanya diikuti 違います atau kata lain yang menunjukkan perbedaan.',
+                    'によって artinya tergantung / berbeda menurut N (sering diikuti 違います). Beda dengan によると (menurut sumber).',
                     'によると names where news came from: お知らせによると、あしたは水が出ないそうです. によって looks similar, but means depending on N: ちいきによって、ごみの日が違います. It usually comes before 違います or another word about difference.',
                     [OSHIRASE_NIYORUTO, CHIIKI_NIYOTTE, HITO_NIYOTTE])
 
@@ -186,7 +186,7 @@ VOLUNTEER_TOSHITE = S('ボランティアとして、おまつりにさんかし
 VOLUNTEER_NARU = S('ボランティアになりたいです。', 'Saya ingin jadi sukarelawan.', 'I want to be a volunteer.', [TAI])
 SANKA_SHIMASENKA = S('いっしょにさんかしませんか。', 'Mau ikut bersama?', 'Do you want to join together?', [MASENKA])
 INDONESIA_TOSHITE = S('インドネシア人として、インドネシアのりょうりを作りました。',
-                      'Sebagai orang Indonesia, saya memasak masakan Indonesia.',
+                      'Sebagai orang Indonesia, saya masak masakan Indonesia.',
                       'As an Indonesian, I cooked Indonesian food.', [TOSHITE])
 SANKA_OOKU = S('イベントには、たくさんの人がさんかしました。', 'Banyak orang ikut acaranya.',
                'Lots of people took part in the event.')
@@ -220,7 +220,7 @@ lesson(
 
 @exam_extra
 def _s_volunteer(s):
-    scene(s, 'Petugas festival bertanya apakah kamu datang sebagai pengunjung. Kamu menjelaskan:',
+    scene(s, 'Petugas festival tanya peranmu. Jelaskan:',
           'A festival staffer asks if you came as a visitor. You explain:', VOLUNTEER_TOSHITE,
           [SANKAHI_IKURA, KASA_CHIGAU])
 
@@ -237,7 +237,7 @@ SANKA_TAI = S('わたしも、さんかしたいです。', 'Saya juga mau ikut.
 
 
 def _r_sankahi(s):
-    reply(s, 'Sesudah rapat warga, tetanggamu bertanya berapa biaya ikut acaranya. Kamu menjawab:',
+    reply(s, 'Tetangga tanya biaya ikut acara warga. Jawab:',
           'After the neighborhood meeting, your neighbor asks how much the event costs. You answer:', SANKAHI_IKURA,
           CHIRASHI_GOHYAKU, [JICHIKAI_HAIRU, EVENT_IKITAI])
 
@@ -302,7 +302,7 @@ TASUKETE_KURETA = S('となりの人が助けてくれました。', 'Tetangga s
                     [TE_KURERU])
 
 CARD_OKAGE = card('〜おかげで、〜',
-                  'ので hanya menyebut alasan: 近いので、あるいて行きます. おかげで menyebut sebab dari hasil yang baik, sambil berterima kasih: 友だちのおかげで、間に合いました. Kata benda diikuti のおかげで, kata kerja bentuk biasa langsung diikuti おかげで: くすりを飲んだおかげで、よくなりました.',
+                  'おかげで menyebut sebab hasil baik (berkat …). Kata benda + のおかげで; kata kerja bentuk biasa + おかげで.',
                   'ので just gives a reason: 近いので、あるいて行きます. おかげで names the cause of a good result, with a sense of thanks: 友だちのおかげで、間に合いました. Nouns take のおかげで, and plain-form verbs take おかげで directly: くすりを飲んだおかげで、よくなりました.',
                   [CHIKAI_NODE, TOMO_OKAGE, KUSURI_OKAGE])
 
@@ -314,7 +314,7 @@ GIRIGIRI_MANIAU = S('ぎりぎり間に合いました。', 'Saya sempat, tapi m
 GIRIGIRI_DERU = S('毎日ぎりぎりに家を出ます。', 'Setiap hari saya berangkat dari rumah mepet waktu.',
                   'I leave home at the last minute every day.')
 MINNA_OKAGE = S('みんなが助けてくれたおかげで、ひっこしが早く終わりました。',
-                'Berkat semua orang yang menolong, pindahannya cepat selesai.',
+                'Berkat bantuan semua, pindahan cepat selesai.',
                 'Thanks to everyone helping, the move finished quickly.', [OKAGE, TE_KURERU])
 
 unten = word('unten', '運転', 'うんてん', meaning='menyetir, mengemudi', english='driving')
@@ -356,7 +356,7 @@ JUUTAI_BASU = S('じゅうたいで、バスが来ません。', 'Karena macet, 
                 "The bus isn't here yet because of the traffic.")
 
 CARD_SEI = card('〜せいで、〜',
-                'おかげで dipakai untuk hasil yang baik: 友だちのおかげで、間に合いました. せいで bentuknya sama, tapi untuk hasil yang buruk, dan terdengar menyalahkan sebabnya: 雨のせいで、でんしゃがおくれました.',
+                'せいで = gara-gara (sebab hasil buruk, nada menyalahkan). Kebalikan dari おかげで (berkat hasil baik).',
                 'おかげで is for good results: 友だちのおかげで、間に合いました. せいで works the same way, but for bad results, and it sounds like you blame the cause: 雨のせいで、でんしゃがおくれました.',
                 [TOMO_OKAGE, AME_SEI, JIKO_JUUTAI])
 
@@ -378,7 +378,7 @@ BENKYOU_TAME = S('にほんごをべんきょうするために、こうべに�
                  'I came to Kobe to study Japanese.', [TAMENI])
 
 CARD_TAME = card('Nのために (sebab)',
-                 'ために yang sudah kamu kenal artinya untuk: にほんごをべんきょうするために、こうべに来ました. ために juga bisa berarti karena, terutama di pengumuman dan berita: 事故のために、でんしゃが動いていません. Kalau sesudahnya menyebut tujuan, artinya untuk. Kalau menyebut kejadian, artinya karena.',
+                 'ために bisa berarti "karena" di berita/pengumuman (diikuti kejadian), bukan hanya "untuk" (diikuti tujuan).',
                  'You already know ために as for, in order to: にほんごをべんきょうするために、こうべに来ました. ために can also mean because of, mostly in announcements and the news: 事故のために、でんしゃが動いていません. If what follows is a goal, it means for. If it is something that happened, it means because of.',
                  [BENKYOU_TAME, JIKO_TAME, JUUTAI_TAME])
 
@@ -404,7 +404,7 @@ lesson(
 
 @exam_extra
 def _s_nebou(s):
-    scene(s, 'Kamu datang terlambat ke kegiatan bersih-bersih lingkungan. Pengurus bertanya kenapa. Kamu bilang:',
+    scene(s, 'Kamu terlambat kerja bakti. Jelaskan alasannya:',
           'You arrive late to the neighborhood cleanup. The organizer asks why. You say:', NEBOU_SEI,
           [OUDAN_WATARU, UNTEN_DEKIRU])
 
@@ -425,7 +425,7 @@ NORIOKURENAI_YOUNI = S('乗り遅れないように、早く出ます。', 'Saya
                        "I'll leave early so I don't miss it.", [YOUNI])
 
 CARD_TOKORO_DESHITA = card('V(kamus)ところでした',
-                           'ところです menyebut saat sesuatu baru mau terjadi: 今、家を出るところです. ところでした sesudah bentuk kamus artinya hampir saja terjadi, tapi tidak jadi: もう少しで、でんしゃに乗り遅れるところでした. Sering didahului もう少しで atau あぶなく.',
+                           'V(kamus) + ところでした = hampir saja terjadi tapi tidak jadi (sering dengan もう少しで / あぶなく).',
                            "ところです says something is just about to happen: 今、家を出るところです. ところでした after the dictionary form means it almost happened, but didn't: もう少しで、でんしゃに乗り遅れるところでした. It often comes after もう少しで or あぶなく.",
                            [IMA_DERU, NORIOKURE_TOKORO, ABUNAKU_CHIKOKU])
 
@@ -467,7 +467,7 @@ lesson(
 
 @exam_extra
 def _s_noriokure(s):
-    scene(s, 'Kamu lari ke peron dan masuk kereta tepat sebelum pintunya tertutup. Kamu bilang ke temanmu:',
+    scene(s, 'Kamu nyaris ketinggalan kereta. Bilang ke temanmu:',
           'You run onto the platform and get on just before the doors close. You tell your friend:', NORIOKURE_TOKORO,
           [OUDAN_JIKO, UNTEN_JOUZU])
 
@@ -489,7 +489,7 @@ def _r_tasukatta(s):
 
 @exam_extra
 def _s_tasukatta(s):
-    scene(s, 'Orang asing memungut dompet yang kamu jatuhkan dan mengembalikannya. Kamu bilang:',
+    scene(s, 'Seseorang mengembalikan dompetmu yang jatuh. Bilang:',
           'A stranger picks up the wallet you dropped and hands it back. You say:', TASUKATTA,
           [NEBOU_SHIMATTA, CHIKOKU_NAIDE])
 

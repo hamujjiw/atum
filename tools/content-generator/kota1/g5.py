@@ -88,7 +88,7 @@ CARD_ARE = card('これ・それ・あれ',
                 'an umbrella.',
                 [ARE_NAN, ARE_KASA])
 
-T_FAR_THING = SC('Di ujung jalan ada benda besar berwarna merah. Kamu bertanya ke orang di sebelahmu ...',
+T_FAR_THING = SC('Tunjuk benda merah besar di ujung jalan & tanya:',
                  "There's a big red thing at the end of the street. You ask the person next to you ...",
                  SUMI_ARE_NAN, [KORE_NAN, ARE_KASA])
 T_RAIN = SC('Tiba-tiba hujan. Kamu masuk ke toko dan bilang ke penjual ...',
@@ -152,7 +152,7 @@ why(WHY_KONO, KONO_KEITAI_TAKAI, KEITAI_IKURA)
 T_HOTEL_KEY = SC('Petugas hotel menyerahkan kunci kamarmu. Kamu bilang ...',
                  'The hotel clerk hands you your room key. You say ...',
                  KAGI_ARIGATOU, [KAGI_ONEGAI, KORE_KAGI_Q])
-T_ASK_KEY = SC('Kamu kembali ke hotel dan mau mengambil kunci kamarmu di meja depan. Kamu bilang ...',
+T_ASK_KEY = SC('Kembali ke hotel, minta kunci kamar di resepsionis:',
                'You come back to the hotel and want your room key from the front desk. You say ...',
                KAGI_ONEGAI, [KAGI_ARIGATOU, KAGI_DOUZO])
 T_KEY_NO = R('Kamu memegang kunci loker nomor tiga. Petugas menunjuknya dan bertanya:',
@@ -223,7 +223,7 @@ CARD_NOMONO = card('N の (punya N)',
                    'When the thing is clear, drop its name: このかさはわたしのです (this umbrella is mine).',
                    [KORE_W, KONO_KASA_DARE], english_title="N の (N's)")
 
-T_WHOSE_KASA = SC('Ada payung tertinggal di meja kafe. Kamu bertanya ke orang-orang di dekat situ ...',
+T_WHOSE_KASA = SC('Ada payung tertinggal di kafe. Tanyakan pemiliknya:',
                   'Someone left an umbrella on a café table. You ask the people nearby ...',
                   KONO_KASA_DARE, [KORE_W_KASA, ARE_KASA_Q])
 T_MINE = R('Petugas mengangkat tas dan bertanya. Itu tasmu:', 'The staff member holds up a bag and asks. It is your bag:',
@@ -267,7 +267,7 @@ JA_ARE_Q = S('じゃ、あれですか。', 'Kalau begitu, yang di sana itu?', '
 why(WHY_ARE, KORE_WASURE_Q, JA_ARE_Q, JA_SORE_KU)
 why(WHY_NOMONO, ANO_KASA_W, JA_KORE_DARE)
 
-P_FOUND = SC('Kamu menemukan payung di kursi kereta. Kamu memberikannya ke petugas dan bilang ...',
+P_FOUND = SC('Menemukan payung di kereta. Serahkan ke petugas:',
              'You find an umbrella on a train seat. You hand it to the staff and say ...',
              SUMI_WASURE, [ANO_KASA_W, KASA_KU])
 P_WHICH = R('Petugas menunjukkan payung biru dan bertanya. Payungmu bukan yang biru:',

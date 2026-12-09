@@ -47,7 +47,7 @@ KAKUREMASHOU = S('つくえの下にかくれましょう。', 'Ayo berlindung d
                  [MASHOU])
 
 CARD_BAAI = card('Nの場合は・V場合は',
-                 'たら dipakai untuk kalau sehari-hari: 雨がふったら、うちにいます. 場合は artinya kalau terjadi atau dalam hal, dan sering muncul di aturan, petunjuk, dan pengumuman: 地震の場合は、つくえの下にかくれてください. Kata benda diikuti の場合は, kata kerja bentuk biasa langsung diikuti 場合は: わからない場合は、先生に聞いてください.',
+                 '場合は artinya kalau terjadi / dalam hal, umum di aturan & petunjuk. Kata benda + の場合は; kata kerja bentuk biasa + 場合は.',
                  'たら is the everyday if: 雨がふったら、うちにいます. 場合は means in case of, and shows up a lot in rules, instructions, and notices: 地震の場合は、つくえの下にかくれてください. Nouns take の場合は, and plain-form verbs take 場合は directly: わからない場合は、先生に聞いてください.',
                  [AME_TARA, JISHIN_BAAI, WAKARANAI_BAAI])
 
@@ -112,7 +112,7 @@ TOSHITARA_HINANJO = S('地震があったとしたら、ひなんじょへ行き
                       'If an earthquake hit, I would go to the evacuation shelter.', [TOSHITARA])
 
 CARD_TOSHITARA = card('(biasa)としたら、〜',
-                      'もし〜たら sudah berarti seandainya: もし時間があったら、てつだいます. としたら sesudah bentuk biasa juga berarti seandainya, tapi untuk membayangkan keadaan yang belum tentu terjadi, lalu bertanya atau memikirkan langkahnya: 今、地震があったとしたら、どこへ逃げますか.',
+                      'としたら (setelah bentuk biasa) artinya seandainya, untuk membayangkan situasi hipotetis lalu memikirkan langkahnya.',
                       'もし〜たら already means if: もし時間があったら、てつだいます. としたら after the plain form also means supposing, for picturing a situation that may not happen and then asking or thinking about what to do: 今、地震があったとしたら、どこへ逃げますか.',
                       [MOSHI_JIKAN, IMA_TOSHITARA, TOSHITARA_HINANJO])
 
@@ -173,7 +173,7 @@ KUNREN_BEKI = S('みんな、ぼうさいについてしるべきです。', 'Se
                 'Everyone should know about disaster preparedness.', [BEKI, NITSUITE])
 
 CARD_BEKI = card('V(kamus)べきです',
-                 'ほうがいいです adalah saran: 早くねたほうがいいです. べきです lebih tegas, artinya seharusnya, untuk hal yang memang benar dilakukan: ひなんじょへ逃げるべきです. Sebelum べき dipakai bentuk kamus.',
+                 'V(kamus) + べきです = seharusnya (lebih tegas dari ほうがいい, untuk hal yang memang patut dilakukan).',
                  'ほうがいいです is advice: 早くねたほうがいいです. べきです is firmer and means should, for what is simply the right thing to do: ひなんじょへ逃げるべきです. Use the dictionary form before べき.',
                  [HAYAKU_NETA_HOU, ANZEN_NIGERU, KUNREN_BEKI])
 
@@ -184,16 +184,16 @@ YURE_MASHITA = S('さっき、ちょっとゆれましたね。', 'Tadi sempat b
 ELE_NAIHOU = S('エレベーターは使わないほうがいいです。', 'Sebaiknya jangan pakai lift.',
                "You'd better not use the elevator.", [NAIHOU])
 YURE_BEKI_NEG = S('ゆれているときは、エレベーターを使うべきではありません。',
-                  'Selama masih berguncang, kita tidak seharusnya memakai lift.',
+                  'Saat masih berguncang, jangan memakai lift.',
                   "While it's shaking, you shouldn't use the elevator.", [BEKI_NEG, TE_IMASU])
 YURE_KAKURE = S('ゆれたら、すぐつくえの下にかくれてください。', 'Kalau berguncang, segera berlindung di bawah meja.',
                 'If it shakes, get under a desk right away.', [TARA, TE_KUDASAI])
 MADO_BEKI_NEG = S('ゆれているときは、まどの近くにいるべきではありません。',
-                  'Selama berguncang, kita tidak seharusnya berada di dekat jendela.',
+                  'Saat gempa, jangan berada di dekat jendela.',
                   "While it's shaking, you shouldn't stay near the windows.", [BEKI_NEG, TE_IMASU])
 
 CARD_BEKI_NEG = card('V(kamus)べきではありません',
-                     'ないほうがいいです artinya sebaiknya tidak: エレベーターは使わないほうがいいです. べきではありません lebih keras, artinya tidak seharusnya: ゆれているときは、エレベーターを使うべきではありません. Kata kerjanya tetap bentuk kamus; yang dibuat negatif ujungnya.',
+                     'べきではありません = tidak seharusnya (lebih tegas dari ないほうがいい). Kata kerja tetap bentuk kamus, ujungnya negatif.',
                      "ないほうがいいです means you'd better not: エレベーターは使わないほうがいいです. べきではありません is stronger and means you shouldn't: ゆれているときは、エレベーターを使うべきではありません. The verb stays in the dictionary form; only the ending turns negative.",
                      [ELE_NAIHOU, YURE_BEKI_NEG, NIGERU_BAAI])
 
@@ -246,7 +246,7 @@ def _r_masaka(s):
 
 @exam_extra
 def _r_kunren(s):
-    reply(s, 'Tetanggamu kaget mendengar alarm di gedung. Kamu sudah tahu hari ini ada latihan. Kamu bilang:',
+    reply(s, 'Tetangga kaget dengar alarm; jelaskan ada latihan:',
           "Your neighbor is startled by the building alarm. You know there's a drill today. You say:", MASAKA,
           KUNREN_DESU, [ANZEN_NIGERU, RAITO_IRETE])
 
@@ -313,7 +313,7 @@ GOMIHIROI_SASERARETA = S('じちかいの人に、ごみひろいをさせられ
 KUSATORI_TSUKARERU = S('くさとりは、つかれます。', 'Mencabut rumput itu bikin capek.', 'Weeding is tiring.')
 
 CARD_CPASS = card('N(orang)にV(kausatif-pasif)',
-                  'Kausatif dilihat dari orang yang menyuruh: 母はわたしにへやをそうじさせました. Kausatif-pasif dilihat dari orang yang disuruh, dan biasanya terasa terpaksa: わたしは母にへやをそうじさせられました. Kata kerja -ru dan する memakai させられます (食べさせられます, させられます). Orang yang menyuruh ditandai に.',
+                  'Kausatif-pasif = disuruh/terpaksa melakukan. Kata kerja -ru & する pakai させられます; orang yang menyuruh ditandai に.',
                   'The causative tells it from the side of the one giving the order: 母はわたしにへやをそうじさせました. The causative-passive tells it from the side of the one who had to do it, usually unwillingly: わたしは母にへやをそうじさせられました. ru-verbs and する take させられます (食べさせられます, させられます). Mark the one giving the order with に.',
                   [HAHA_SOUJI_SASETA, HAHA_NI_SOUJI, KUSATORI_SASERARETA])
 
@@ -324,7 +324,7 @@ conj('vocab:katazukemasu', 'cpass')
 ATOKATAZUKE_SASERARETA = S('イベントのあとかたづけをさせられました。', 'Saya disuruh beres-beres sesudah acara.',
                            'I was made to clean up after the event.', [CPASS])
 HEYA_KATAZUKE = S('子どものとき、毎日へやをかたづけさせられました。',
-                  'Waktu kecil, setiap hari saya disuruh membereskan kamar.',
+                  'Waktu kecil, tiap hari saya disuruh rapikan kamar.',
                   'As a kid, I was made to tidy my room every day.', [CPASS])
 TSUKUE_KATAZUKETE = S('つくえの上をかたづけてください。', 'Tolong bereskan meja.', 'Please clear off the desk.',
                       [TE_KUDASAI])
@@ -376,7 +376,7 @@ NIMOTSU_HAKONDE = S('このにもつを運んでください。', 'Tolong angkut
                     [TE_KUDASAI])
 
 CARD_CPASS_SHORT = card('(V -u)〜(a)されます',
-                        'Kata kerja -ru memakai させられます: さかなを食べさせられました. Kata kerja -u biasanya memakai bentuk pendek, yaitu bunyi akhir ke -a lalu されます: 待つ → 待たされます, 運ぶ → 運ばされます. 友だちに一時間も待たされました artinya teman membuat saya menunggu, dan saya kesal.',
+                        'Kausatif-pasif kata kerja -u memakai bentuk pendek: bunyi akhir ke -a + されます (待つ → 待たされます, 運ぶ → 運ばされます).',
                         "ru-verbs take させられます: さかなを食べさせられました. u-verbs usually take the short form: change the last sound to -a, then add されます: 待つ → 待たされます, 運ぶ → 運ばされます. 友だちに一時間も待たされました means my friend kept me waiting, and I wasn't happy about it.",
                         [YASAI_TABESASERARETA, TOMO_MATASARETA, CHICHI_HAKOBASARETA])
 
@@ -444,7 +444,7 @@ MADO_AKEYOU = S('まどをあけようとしましたが、開きませんでし
                 "I tried to open the window, but it wouldn't open.", [YOUTO])
 
 CARD_YOUTO = card('V(ajakan)とします・としたとき',
-                  'V(ajakan)と思っています artinya berencana: しゅうまつ、こうべへ行こうと思っています. V(ajakan)とします artinya mencoba atau baru mau V, sering dalam bentuk としたとき, yaitu tepat saat mau V: 出かけようとしたとき、地震がありました. Kalau usahanya gagal: まどをあけようとしましたが、開きませんでした.',
+                  'V(ajakan)とします = mencoba / baru mau V. としたとき = tepat saat mau V; としましたが = mencoba tapi gagal.',
                   "V(volitional)と思っています means you're planning to: しゅうまつ、こうべへ行こうと思っています. V(volitional)とします means try to or be about to V, often as としたとき, just as you were about to V: 出かけようとしたとき、地震がありました. When the try fails: まどをあけようとしましたが、開きませんでした.",
                   [KOUBE_IKOU, DEKAKEYOU_TOKI, MADO_AKEYOU])
 
@@ -472,7 +472,7 @@ lesson(
 
 @exam_extra
 def _s_choudo(s):
-    scene(s, 'Kamu baru memakai sepatu dan memegang gagang pintu, lalu temanmu menelepon. Kamu cerita:',
+    scene(s, 'Teman menelepon tepat saat kamu mau keluar. Jawab:',
           'You just put on your shoes and grabbed the doorknob when your friend called. You tell it like this:',
           CHOUDO_DEYOU, [CHOUDO_JUUJI, KUSATORI_NAKANAKA])
 

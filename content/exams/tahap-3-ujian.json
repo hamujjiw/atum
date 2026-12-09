@@ -7,7 +7,7 @@
       "type": "L04",
       "instruction": "Pilih kalimat yang pas",
       "prompt": {
-        "id": "Kamu mau mengajak teman barumu jalan-jalan, tapi belum tahu hari liburnya. Kamu bertanya ..."
+        "id": "Tanyakan hari libur teman barumu:"
       },
       "choices": ["休みは何曜日ですか。", "今日は休みです。", "木曜日は休みです。"],
       "answer": "休みは何曜日ですか。",
@@ -29,7 +29,7 @@
       "type": "L04",
       "instruction": "Pilih kalimat yang pas",
       "prompt": {
-        "id": "Kamu suka kedai okonomiyaki di dekat asrama. Kamu bertanya ke pemiliknya kapan kedainya libur ..."
+        "id": "Tanyakan ke pemilik kedai kapan liburnya:"
       },
       "choices": [
         "すみません、このみせの休みは何曜日ですか。",
@@ -117,12 +117,12 @@
       "id": "e10",
       "type": "L06",
       "prompt": {
-        "jp": "月曜日から金曜日まではたらきます。",
-        "audioText": "げつようびからきんようびまではたらきます"
+        "jp": "毎週木曜日にべんきょうします。",
+        "audioText": "まいしゅうもくようびにべんきょうします"
       },
-      "tokens": ["saya", "kerja", "dari", "hari", "Senin", "sampai", "Jumat"],
-      "distractors": ["bermain", "taman", "melakukan"],
-      "items": ["vocab:getsuyoubi", "vocab:kinyoubi", "vocab:hatarakimasu"]
+      "tokens": ["setiap", "hari", "Kamis", "saya", "belajar"],
+      "distractors": ["taman", "film", "bermain"],
+      "items": ["vocab:maishuu", "vocab:mokuyoubi", "vocab:benkyoushimasu"]
     },
     {
       "id": "e11",
@@ -193,7 +193,7 @@
       "choices": [
         "Hari Minggu saya main dengan teman.",
         "Liburnya hari Sabtu dan Minggu.",
-        "Hari Sabtu saya menonton film. Hari Minggu saya tidur di rumah."
+        "Sabtu saya nonton film, Minggu tidur di rumah."
       ],
       "answer": "Hari Minggu saya main dengan teman.",
       "items": ["vocab:nichiyoubi", "vocab:tomodachi", "vocab:asobimasu"]
@@ -230,29 +230,24 @@
       "id": "e19",
       "type": "L06",
       "prompt": {
-        "jp": "はい、はたらきます。",
-        "audioText": "はい、はたらきます"
+        "jp": "あしたは火曜日ですか。",
+        "audioText": "あしたはかようびですか"
       },
-      "tokens": ["ya", "saya", "kerja"],
-      "distractors": ["taman", "makan", "rumah"],
-      "items": ["vocab:hai", "vocab:hatarakimasu"],
-      "context": "Jawaban untuk \"Apakah besok kamu kerja?\"",
+      "tokens": ["apakah", "besok", "hari", "Selasa"],
+      "distractors": ["melakukan", "film", "bermain"],
+      "items": ["pattern:youbi", "vocab:ashita", "vocab:kayoubi"],
       "bare": true
     },
     {
       "id": "e20",
       "type": "L03",
       "prompt": {
-        "jp": "きのう何時にねましたか。",
-        "audioText": "きのうなんじにねましたか"
+        "jp": "休みは水曜日です。",
+        "audioText": "やすみはすいようびです"
       },
-      "choices": [
-        "Kemarin kamu tidur jam berapa?",
-        "Kemarin saya tidur jam sepuluh.",
-        "Hari Minggu kamu bangun jam berapa?"
-      ],
-      "answer": "Kemarin kamu tidur jam berapa?",
-      "items": ["pattern:mashita", "vocab:kinou", "vocab:nanji", "vocab:nemasu"],
+      "choices": ["Liburnya hari Rabu.", "Hari ini libur.", "Apakah hari Jumat libur?"],
+      "answer": "Liburnya hari Rabu.",
+      "items": ["vocab:yasumi", "vocab:suiyoubi"],
       "bare": true
     }
   ]
