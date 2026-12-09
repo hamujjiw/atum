@@ -20,11 +20,12 @@ export function InstallSheet({ open, onClose }: InstallSheetProps) {
         </Button>
       }
     >
-      <ol className={styles.steps}>
+      <ol className={styles.steps} role="list">
         {t.settings.installIosSteps.map((step, index) => (
           <li key={step} className={styles.step}>
-            <span className={styles.badge} aria-hidden="true">
+            <span className={styles.badge}>
               {index + 1}
+              <span className="sr-only">. </span>
             </span>
             <span>{step}</span>
           </li>
