@@ -492,8 +492,11 @@ const LETTER_SHEET_MAX = 110
 const letterChars = (text) => text.replace(/[。、？！「」…\s]|\{nama\}/g, '').length
 const lettersJson = read('letters.json').letters
 const letterStages = new Set()
+const letterIds = new Set()
 for (const letter of lettersJson) {
   const at = `surat ${letter.id}`
+  if (letterIds.has(letter.id)) problems.push(`${at}: id surat kembar`)
+  letterIds.add(letter.id)
   const stage = stagesJson.stages.find((item) => item.id === letter.stage)
   if (!stage) problems.push(`${at}: tahap ${letter.stage} tidak dikenal`)
   if (letterStages.has(letter.stage)) problems.push(`${at}: dua surat untuk tahap ${letter.stage}`)
