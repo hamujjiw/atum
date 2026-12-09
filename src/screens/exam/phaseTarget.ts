@@ -87,8 +87,8 @@ const STAGE_BASE: Record<PawMapCity, number> = {
  * Daftar Latihan ujian tahap di segmen Ujian: tiap kota peta Paw yang terbuka, ujian tiap tahapnya lalu ujian
  * kotanya. `open` kalau tahapnya tuntas atau ujian kotanya sudah lulus.
  */
-export function practiceList(progress: ProgressDoc) {
-  return PAW_MAP_CITIES.filter((city) => !HIDDEN_CITIES.includes(city)).flatMap((city) => {
+export function practiceList(progress: ProgressDoc, admin = false) {
+  return PAW_MAP_CITIES.filter((city) => admin || !HIDDEN_CITIES.includes(city)).flatMap((city) => {
     const stageIds = new Set([
       ...pawStageExamsOf(city).map((_, index) => STAGE_BASE[city] + index + 1),
       pawCityFinalStage(city),

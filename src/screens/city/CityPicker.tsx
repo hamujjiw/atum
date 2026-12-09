@@ -1,7 +1,8 @@
 import { FeedSoon } from '@/components/app/FeedSoon'
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
+import { Segmented } from '@/components/app/Segmented'
 import { Button, Icon, IconButton } from '@/components/ui'
 import { citiesOf, HIDDEN_CITIES, ticketWait } from '@/domain/city'
 import type { CityView } from '@/domain/courseView'
@@ -29,9 +30,39 @@ export function CityPicker() {
   const [openId, setOpenId] = useState<string | null>(current.meta.id)
   const cards = useRef(new Map<string, HTMLElement>())
   // Kota yang belum rilis tidak tampil di daftar biasa; di sini ditampilkan sebagai kota berikutnya yang segera hadir.
-  const upcoming = citiesOf(course).filter(
-    ({ id }) => HIDDEN_CITIES.includes(id) && !view.cities.some((city) => city.meta.id === id),
+  const upcoming = useMemo(
+    () =>
+      citiesOf(course).filter(
+        ({ id }) => HIDDEN_CITIES.includes(id) && !view.cities.some((city) => city.meta.id === id),
+      ),
+    [view.cities],
   )
+  const levels = useMemo(() => {
+    const raw = [
+      ...view.cities.map((city) => city.meta.jlptLevel),
+      ...upcoming.map((city) => city.jlptLevel),
+    ].filter((level): level is string => Boolean(level))
+    return [...new Set(raw)].sort((a, b) => Number(b.slice(1)) - Number(a.slice(1)))
+  }, [view.cities, upcoming])
+  const [selectedLevel, setSelectedLevel] = useState<string>(
+    () => current.meta.jlptLevel ?? levels[0] ?? '',
+  )
+  const activeLevel = levels.includes(selectedLevel) ? selectedLevel : (levels[0] ?? '')
+  const visibleCities = activeLevel
+    ? view.cities.filter((city) => city.meta.jlptLevel === activeLevel)
+    : view.cities
+  const visibleUpcoming = activeLevel
+    ? upcoming.filter((city) => city.jlptLevel === activeLevel)
+    : upcoming
+  const selectLevel = (nextLevel: string) => {
+    setSelectedLevel(nextLevel)
+    const inLevel = view.cities.filter((city) => city.meta.jlptLevel === nextLevel)
+    if (inLevel.some((city) => city.meta.id === current.meta.id)) {
+      setOpenId(current.meta.id)
+    } else {
+      setOpenId(inLevel[0]?.meta.id ?? null)
+    }
+  }
   const guestBlocked = auth.status === 'guest' && progress.guestLessonUsed
 
   /** Satu kota terbuka sekaligus; kartu yang baru terbuka digulir ke layar setelah geraknya selesai. */
@@ -60,8 +91,17 @@ export function CityPicker() {
         <span aria-hidden="true" />
       </header>
       <main className={styles.body}>
-        {view.cities.map((city, index) => {
-          const previous = view.cities[index - 1]
+        {levels.length > 1 && activeLevel && (
+          <Segmented
+            label={t.city.levelPickerTitle}
+            value={activeLevel}
+            options={levels.map((label) => ({ value: label, label }))}
+            onChange={selectLevel}
+          />
+        )}
+        {visibleCities.map((city) => {
+          const index = view.cities.indexOf(city)
+          const previous = index > 0 ? view.cities[index - 1] : undefined
           const here = city.meta.id === current.meta.id
           const wait = ticketWait(user?.settings.ticketFailedAt?.[city.meta.id], now)
           const open = openId === city.meta.id
@@ -172,7 +212,7 @@ export function CityPicker() {
             </section>
           )
         })}
-        {upcoming.map((city) => (
+        {visibleUpcoming.map((city) => (
           <section key={city.id} className={cx(styles.card, styles.locked)}>
             <div className={styles.header}>
               <StationSign city={city} compact />

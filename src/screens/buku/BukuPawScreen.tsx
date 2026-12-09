@@ -9,6 +9,7 @@ import {
   readDownloadedBukuPaws,
   watermarkText,
 } from '@/domain/bukuPaw'
+import { citiesOf } from '@/domain/city'
 import { nextIncompletePawId, type PawMapCity } from '@/domain/pawMap'
 import { useAdmin, useHomeLearningOpen } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
@@ -43,6 +44,8 @@ export function BukuPawScreen() {
         .filter((group) => group.paws.length > 0),
     [admin],
   )
+  const courseCities = useMemo(() => citiesOf(course), [])
+  const levelOf = (id: string) => courseCities.find((entry) => entry.id === id)?.jlptLevel ?? ''
   const cities = useMemo(
     () =>
       [...new Map(allGroups.map((group) => [group.cityId, group.cityName])).entries()].map(
@@ -50,14 +53,38 @@ export function BukuPawScreen() {
       ),
     [allGroups],
   )
-  // Bawaannya kota yang sedang dijalani: kota pertama yang masih punya Paw belum lulus.
-  const [city, setCity] = useState<PawMapCity>(
+  const levels = useMemo(
     () =>
+      [...new Set(cities.map(({ value }) => levelOf(value)).filter(Boolean))].sort(
+        (a, b) => Number(b.slice(1)) - Number(a.slice(1)),
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [cities],
+  )
+  // Bawaannya kota yang sedang dibuka atau kota pertama yang masih punya Paw belum lulus.
+  const [city, setCity] = useState<PawMapCity>(() => {
+    const currentCity = user?.settings.city as PawMapCity | undefined
+    if (currentCity && cities.some((entry) => entry.value === currentCity)) return currentCity
+    return (
       cities.find(({ value }) => nextIncompletePawId(progress, value))?.value ??
       cities.at(-1)?.value ??
-      'fukuoka',
-  )
-  const groups = allGroups.filter((group) => group.cityId === city)
+      'fukuoka'
+    )
+  })
+  const activeCity = cities.some((entry) => entry.value === city)
+    ? city
+    : (cities[0]?.value ?? 'fukuoka')
+  const activeLevel = levelOf(activeCity)
+  const levelCities = activeLevel
+    ? cities.filter((entry) => levelOf(entry.value) === activeLevel)
+    : cities
+  const selectLevel = (nextLevel: string) => {
+    const inLevel = cities.filter((entry) => levelOf(entry.value) === nextLevel)
+    const next =
+      inLevel.find(({ value }) => nextIncompletePawId(progress, value))?.value ?? inLevel[0]?.value
+    if (next) setCity(next)
+  }
+  const groups = allGroups.filter((group) => group.cityId === activeCity)
   const [downloaded, setDownloaded] = useState<Set<string>>(() => readDownloadedBukuPaws())
   const [busyId, setBusyId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -118,13 +145,25 @@ export function BukuPawScreen() {
         )}
 
         {cities.length > 1 && (
-          <Segmented<PawMapCity>
-            label={t.bukuPaw.cityLabel}
-            value={city}
-            options={cities}
-            onChange={setCity}
-            variant={cities.length > 4 ? 'chips' : undefined}
-          />
+          <div>
+            {levels.length > 1 && activeLevel && (
+              <Segmented
+                label={t.city.levelPickerTitle}
+                value={activeLevel}
+                options={levels.map((label) => ({ value: label, label }))}
+                onChange={selectLevel}
+              />
+            )}
+            {levelCities.length > 1 && (
+              <Segmented<PawMapCity>
+                label={t.bukuPaw.cityLabel}
+                value={activeCity}
+                options={levelCities}
+                onChange={setCity}
+                variant="chips"
+              />
+            )}
+          </div>
         )}
 
         {error && (
