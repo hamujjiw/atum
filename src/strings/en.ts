@@ -1732,6 +1732,11 @@ export const t: Strings = {
       requirement: 'Pass an official N4 simulation attempt',
       earned: 'You passed the N4 simulation!',
     },
+    'lulus-simulasi-n3': {
+      name: 'N3 Simulation Pass',
+      requirement: 'Pass an official N3 simulation attempt',
+      earned: 'You passed the N3 simulation!',
+    },
   },
 
   words: {

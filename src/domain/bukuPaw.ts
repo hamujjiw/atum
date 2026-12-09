@@ -101,17 +101,19 @@ export function bukuPawGroups(course: Course, admin = false): BukuPawStageGroup[
 
   const groups: BukuPawStageGroup[] = []
   for (const [cityId, paws] of byCity) {
+    const ordered = [...paws].sort(
+      (a, b) => Number(a.id.slice('paw-'.length)) - Number(b.id.slice('paw-'.length)),
+    )
     const cityName = cityNames.get(cityId) ?? cityId
-    for (let i = 0; i < paws.length; i += PAWS_PER_STAGE) {
-      const slice = paws.slice(i, i + PAWS_PER_STAGE)
+    for (let i = 0; i < ordered.length; i += PAWS_PER_STAGE) {
+      const slice = ordered.slice(i, i + PAWS_PER_STAGE)
       const stage = Math.floor(i / PAWS_PER_STAGE) + 1
-      const firstNumber = Number(slice[0]!.id.slice('paw-'.length))
       groups.push({
         key: `${cityId}-${stage}`,
         cityId,
         cityName,
         stage,
-        tahapColor: bukuPawStageColor(firstNumber),
+        tahapColor: ((stage - 1) % 8) + 1,
         paws: slice.map((paw) => {
           const number = Number(paw.id.slice('paw-'.length))
           return {

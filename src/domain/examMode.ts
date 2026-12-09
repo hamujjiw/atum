@@ -233,6 +233,7 @@ export function simulationSections(content: SimulationContent, attempt = 0): Exa
 export const SIMULATIONS = {
   N5: { first: 1, last: 36, unit: 'jlpt-n5', badge: 'lulus-simulasi-n5', path: 'simulasi-n5' },
   N4: { first: 37, last: 84, unit: 'jlpt-n4', badge: 'lulus-simulasi-n4', path: 'simulasi-n4' },
+  N3: { first: 85, last: 156, unit: 'jlpt-n3', badge: 'lulus-simulasi-n3', path: 'simulasi-n3' },
 } as const satisfies Record<
   string,
   { first: number; last: number; unit: string; badge: BadgeId; path: string }

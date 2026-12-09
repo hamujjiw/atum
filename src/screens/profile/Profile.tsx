@@ -155,19 +155,20 @@ export function Profile() {
   const { city } = useCity(useCourseView())
   const journey = journeyOf(course, progress, goal, stats.today, city.meta.id)
   const admin = useAdmin()
-  const levelProgress = cityLevelProgressOf(course, progress, city.meta.id)
+  const levelProgress = cityLevelProgressOf(course, progress, city.meta.id, admin)
   const levelExam = levelProgress ? levelExamOf(course, progress, levelProgress.level, admin) : null
   const visited = user?.settings.arrivals ?? []
   const learnedSrs = useMemo(() => learnedSrsOf(srs.items, srs.words), [srs.items, srs.words])
   const level = levelProgress?.level
-  const readinessLevel = level === 'N5' ? 'N5' : level === 'N4' ? 'N4' : null
+  const readinessLevel =
+    level === 'N5' ? 'N5' : level === 'N4' ? 'N4' : level === 'N3' ? 'N3' : null
   const coverage = (levelProgress?.percent ?? 0) / 100
   const readiness = useMemo(
     () =>
       readinessLevel === null
         ? null
-        : levelReadinessOf(readinessLevel, progress, learnedSrs, itemsById, coverage),
-    [readinessLevel, coverage, progress, learnedSrs],
+        : levelReadinessOf(readinessLevel, progress, learnedSrs, itemsById, coverage, admin),
+    [readinessLevel, coverage, progress, learnedSrs, admin],
   )
   const counts = useMemo(() => learningCounts(learnedSrs, itemsById), [learnedSrs])
   // Angka kata sama dengan tab Kata: kata Paw yang sudah dikenalkan di peta.

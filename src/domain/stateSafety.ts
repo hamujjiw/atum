@@ -1,3 +1,4 @@
+import { adminOpen } from './adminAccess'
 import { CITY_IDS, FIRST_CITY, FIRST_UNIT, HIDDEN_CITIES } from './city'
 import { isSet, type SetId } from './costume'
 import { normalizeRestFields } from './goals'
@@ -7,6 +8,7 @@ import type { SrsItem } from './srs'
 import type { AppState, SrsDoc, UserDoc } from '@/services/types'
 
 const VALID_BADGES = new Set<string>(BADGE_IDS)
+const ALL_CITIES = new Set<string>(CITY_IDS)
 const VALID_CITIES = new Set<string>(CITY_IDS.filter((id) => !HIDDEN_CITIES.includes(id)))
 
 /**
@@ -301,7 +303,8 @@ export function sanitizeAppState(
     } else {
       let settingsChanged = false
       let settings = rawSettings
-      if (settings.city !== undefined && !VALID_CITIES.has(settings.city)) {
+      const allowedCities = adminOpen(state) ? ALL_CITIES : VALID_CITIES
+      if (settings.city !== undefined && !allowedCities.has(settings.city)) {
         settings = { ...settings, city: FIRST_CITY }
         settingsChanged = true
       }
@@ -311,7 +314,7 @@ export function sanitizeAppState(
           settingsChanged = true
         } else {
           const filtered = settings.arrivals.filter(
-            (id): id is string => typeof id === 'string' && VALID_CITIES.has(id),
+            (id): id is string => typeof id === 'string' && allowedCities.has(id),
           )
           if (filtered.length !== settings.arrivals.length) {
             settings = { ...settings, arrivals: filtered }

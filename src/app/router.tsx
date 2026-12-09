@@ -150,8 +150,10 @@ const routes: RouteObject[] = [
           { path: 'ujian/jlpt', element: <JlptRoute /> },
           { path: 'ujian/simulasi-n5', element: <SimulationRoute level="N5" /> },
           { path: 'ujian/simulasi-n4', element: <SimulationRoute level="N4" /> },
+          { path: 'ujian/simulasi-n3', element: <SimulationRoute level="N3" /> },
           { path: 'ujian/contoh', element: <SampleRoute level="N5" /> },
           { path: 'ujian/contoh-n4', element: <SampleRoute level="N4" /> },
+          { path: 'ujian/contoh-n3', element: <SampleRoute level="N3" /> },
           {
             path: 'ujian/latsol/:level/:type',
             lazy: async () => ({

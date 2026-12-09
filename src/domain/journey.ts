@@ -88,13 +88,18 @@ export function levelProgressOf(course: Course, progress: ProgressDoc) {
 }
 
 /** Tingkat mengikuti kota aktif, termasuk ketika masuk langsung ke tingkat lebih tinggi. */
-export function cityLevelProgressOf(course: Course, progress: ProgressDoc, city: string) {
+export function cityLevelProgressOf(
+  course: Course,
+  progress: ProgressDoc,
+  city: string,
+  includeHidden = false,
+) {
   const level =
     citiesOf(course).find((entry) => entry.id === city)?.jlptLevel ??
     cityStages(course, city).find((stage) => stage.level)?.level
   if (!level) return null
   const cities = citiesOf(course).flatMap((entry) => {
-    if (HIDDEN_CITIES.includes(entry.id)) return []
+    if (!includeHidden && HIDDEN_CITIES.includes(entry.id)) return []
     const stages = cityStages(course, entry.id)
     if ((entry.jlptLevel ?? stages.find((stage) => stage.level)?.level) !== level) return []
     const units = stages.flatMap((stage) => stage.units)
@@ -223,14 +228,15 @@ export const N5_MEMORY_MIN_LEVEL = 2
 const READINESS_CITIES: Record<ReadinessLevel, readonly string[]> = {
   N5: ['fukuoka', 'hiroshima'],
   N4: ['okayama', 'kobe'],
+  N3: ['osaka', 'kyoto', 'nagoya'],
 }
 
 /**
  * Perkiraan kesiapan materi satu level dari Paw selesai di kota level itu, hafalan SRS kata dan kanjinya
- * (level >= 2), serta skor terbaik simulasinya (`progress.units['jlpt-n5']` atau `'jlpt-n4'`). Kota yang
- * tersembunyi tidak dihitung, sama seperti bilah tingkat di Profil. `materialCoverage` (0..1) adalah cakupan
- * yang tampil di bilah itu; bagian materi memakai yang lebih tinggi dari itu dan Paw selesai, supaya progres
- * unit lama tidak membuat kesiapan 0% di samping N5 50%.
+ * (level >= 2), serta skor terbaik simulasinya (`progress.units['jlpt-n5']`, `'jlpt-n4'`, atau `'jlpt-n3'`). Kota yang
+ * tersembunyi tidak dihitung kecuali `includeHidden` aktif (pratinjau admin), sama seperti bilah tingkat di Profil.
+ * `materialCoverage` (0..1) adalah cakupan yang tampil di bilah itu; bagian materi memakai yang lebih tinggi dari itu
+ * dan Paw selesai, supaya progres unit lama tidak membuat kesiapan 0% di samping N5 50%.
  */
 export function levelReadinessOf(
   level: ReadinessLevel,
@@ -238,8 +244,11 @@ export function levelReadinessOf(
   srs: Readonly<Record<string, SrsItem>>,
   dictionary: Readonly<Record<string, Item>>,
   materialCoverage = 0,
+  includeHidden = false,
 ): LevelReadiness {
-  const cities = READINESS_CITIES[level].filter((city) => !HIDDEN_CITIES.includes(city))
+  const cities = READINESS_CITIES[level].filter(
+    (city) => includeHidden || !HIDDEN_CITIES.includes(city),
+  )
   const paws = cities.flatMap((city) => pawsOfCity(city))
   const pawsTotal = paws.length
   const pawsDone = paws.filter((paw) => pawEvidence(progress, 'palm', paw.id)).length
