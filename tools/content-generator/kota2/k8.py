@@ -339,7 +339,7 @@ def _r_kiwotsukete(s):
 
 
 def _s_deru(s):
-    scene(s, 'Teman menelepon di depan gerbang. Bilang baru berangkat:',
+    scene(s, 'Teman menelepon di gerbang. Bilang baru mau berangkat:',
           "Your friend calls when you're already at the gate. You say you're just about to leave.", DERU_TOKORO,
           [TSUITA_TOKORO, KITA_BAKARI])
 

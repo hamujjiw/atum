@@ -495,7 +495,7 @@ P_GIFT_FROM = R('Pak Tanaka melihat kotak kue di tanganmu dan bertanya. Itu hadi
                 "Mr. Tanaka sees the box of sweets in your hands and asks. It's a present from a friend:",
                 S('そのおかしは？', 'Camilan itu dari mana?', 'Where are those sweets from?', [KONO]),
                 P_PUREZENTO_MORATTA, [P_OKASHI_KURETA, OKASHI_HOSHII])
-P_LET_KNOW = SC('Janji ke Mbak Rina untuk mengabari saat tiba:',
+P_LET_KNOW = SC('Janji ke Mbak Rina beri kabar saat sampai di Okayama:',
                 "Rina is worried about your trip to Okayama. You promise to let her know when you arrive ...",
                 P_OKAYAMA_ITTARA, [EKI_TSUITARA, P_MATA_AU])
 

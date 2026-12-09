@@ -186,7 +186,7 @@ VOLUNTEER_TOSHITE = S('ボランティアとして、おまつりにさんかし
 VOLUNTEER_NARU = S('ボランティアになりたいです。', 'Saya ingin jadi sukarelawan.', 'I want to be a volunteer.', [TAI])
 SANKA_SHIMASENKA = S('いっしょにさんかしませんか。', 'Mau ikut bersama?', 'Do you want to join together?', [MASENKA])
 INDONESIA_TOSHITE = S('インドネシア人として、インドネシアのりょうりを作りました。',
-                      'Sebagai orang Indonesia, saya masak menu lokal.',
+                      'Sebagai orang Indonesia, saya masak masakan Indonesia.',
                       'As an Indonesian, I cooked Indonesian food.', [TOSHITE])
 SANKA_OOKU = S('イベントには、たくさんの人がさんかしました。', 'Banyak orang ikut acaranya.',
                'Lots of people took part in the event.')

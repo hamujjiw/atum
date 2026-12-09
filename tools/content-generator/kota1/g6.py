@@ -121,7 +121,7 @@ MISE_KEEKI = S('このみせのケーキはおいしいです。', 'Kue di toko 
 why(WHY_KONO, KONO_MISE_YASUI, SONO_MISE_TAKAI_Q, ANO_RAAMEN_MISE, MISE_KEEKI)
 why(WHY_NO, KORE_DARE_MISE, T_NO_MISE)
 
-T_FAR_EKI = SC('Tunjuk gedung besar di ujung jalan & tanya temanmu:',
+T_FAR_EKI = SC('Tanya temanmu apakah gedung di ujung jalan itu stasiun:',
                'You see a big building at the end of the street and think it is the station. You ask your friend ...',
                ARE_EKI_Q, [EKI_ARE, KORE_BYOUIN_Q])
 T_NOT_EKI = R('Temanmu menunjuk gedung di kejauhan dan bertanya. Itu rumah sakit:',
