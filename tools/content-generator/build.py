@@ -12,7 +12,7 @@ import re
 import subprocess
 import sys
 
-JLPT_LEVELS = {'fukuoka': 'N5', 'hiroshima': 'N5', 'okayama': 'N4', 'kobe': 'N4', 'osaka': 'N3', 'kyoto': 'N3'}
+JLPT_LEVELS = {'fukuoka': 'N5', 'hiroshima': 'N5', 'okayama': 'N4', 'kobe': 'N4', 'osaka': 'N3', 'kyoto': 'N3', 'nagoya': 'N3'}
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -82,6 +82,10 @@ from n3.kanji_kyoto import KANJI as N3_KYOTO_KANJI, apply as apply_n3_kyoto_kanj
 from n3.kyoto24 import build_kyoto24  # noqa: E402
 from n3.kegiatan_kyoto import build_activities as build_kyoto_activities  # noqa: E402
 from n3.ticket_kyoto import build_ticket_kyoto  # noqa: E402
+from n3.kanji_nagoya import KANJI as N3_NAGOYA_KANJI, apply as apply_n3_nagoya_kanji  # noqa: E402
+from n3.nagoya24 import build_nagoya24  # noqa: E402
+from n3.kegiatan_nagoya import build_activities as build_nagoya_activities  # noqa: E402
+from n3.ticket_nagoya import build_ticket_nagoya  # noqa: E402
 from pattern_markers import mislabeled  # noqa: E402
 
 # Kota 1 (Fukuoka) baru: 16 unit dalam 8 tahap, satu berkas per tahap (Restrukturisasi 2.5, langkah R2).
@@ -100,7 +104,7 @@ def run_specs():
     for char in N5_NEW_ITEMS:
         core.OLD_ITEMS.pop(f'kanji:{char}', None)
     # Kartu kanji N3 Kyoto juga: kanjinya (mis. 晩) boleh muncul berfurigana di kalimat unit lama tanpa diajarkan di sana.
-    for entry in N3_KYOTO_KANJI:
+    for entry in [*N3_KYOTO_KANJI, *N3_NAGOYA_KANJI]:
         core.OLD_ITEMS.pop(f"kanji:{entry['char']}", None)
     importlib.import_module('base')
     # Kota 1 (Fukuoka) untuk pemula: huruf dikenalkan di dalam pelajaran. Kota 2 (Hiroshima, mnn1/t2 sampai t8)
@@ -132,6 +136,8 @@ def run_specs():
     importlib.import_module('n3.kota5')
     # Kota 6 (Kyoto, N3): kerangka kota, tahap, dan papan; materinya 24 Paw di n3/kyoto24.py.
     importlib.import_module('n3.kota6')
+    # Kota 7 (Nagoya, N3): kerangka kota, tahap, dan papan; materinya 24 Paw di n3/nagoya24.py.
+    importlib.import_module('n3.kota7')
 
 
 def dump(path, data):
@@ -370,6 +376,18 @@ def write(root):
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
     for paw in kyoto_paws:
         dump(f"{root}/{paw['id']}.json", kartu_pola.apply_paw(paw))
+    # Nagoya (N3) 24 Paw (133–156), disusun seperti Osaka dan Kyoto.
+    nagoya_paws = build_nagoya24(with_sessions=True, assume_clips=True,
+                                 prior=[*[p for p in paws if int(p['id'][4:]) >= 37], *okayama_paws, *kobe_paws,
+                                        *osaka_paws, *kyoto_paws])
+    nagoya_ranges = type_ranges('nagoya')
+    for paw in nagoya_paws:
+        trim_to_ranges(paw, nagoya_ranges, build_max=build_max)
+    bad = [(paw['id'], *item) for paw in nagoya_paws for item in mislabeled(paw)]
+    if bad:
+        raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
+    for paw in nagoya_paws:
+        dump(f"{root}/{paw['id']}.json", kartu_pola.apply_paw(paw))
     # Indeks ringkas untuk peta dan kata; isi soal lengkap tiap Paw dimuat aplikasi saat dibuka.
     write_paw_index(root)
     # Kobe 24 Paw: kanji juga dibagi 4 per Paw, jadi nomor Paw-nya mengikuti susunan baru.
@@ -385,6 +403,10 @@ def write(root):
     for entry in N3_KYOTO_KANJI:
         entry['paw'] = kyoto_kanji_paw[entry['char']]
         entry['pawId'] = f"paw-{entry['paw']:02d}"
+    nagoya_kanji_paw = {c['char']: int(p['id'][4:]) for p in nagoya_paws for c in p['carriers']}
+    for entry in N3_NAGOYA_KANJI:
+        entry['paw'] = nagoya_kanji_paw[entry['char']]
+        entry['pawId'] = f"paw-{entry['paw']:02d}"
     units, focus, exams, checkpoints, chats, stories = rendered()
     # Osaka tidak punya unit lama: obrolan dan ceritanya langsung tersambung ke Paw (n3/kegiatan_osaka.py).
     osaka_kamus, osaka_chats, osaka_stories = build_osaka_activities([*paws, *okayama_paws, *kobe_paws, *osaka_paws])
@@ -395,6 +417,11 @@ def write(root):
         [*paws, *okayama_paws, *kobe_paws, *osaka_paws, *kyoto_paws])
     chats += kyoto_chats
     stories += kyoto_stories
+    # Nagoya juga tanpa unit lama (n3/kegiatan_nagoya.py).
+    nagoya_kamus, nagoya_chats, nagoya_stories = build_nagoya_activities(
+        [*paws, *okayama_paws, *kobe_paws, *osaka_paws, *kyoto_paws, *nagoya_paws])
+    chats += nagoya_chats
+    stories += nagoya_stories
     kanji_words(units)
     apply_n5_kanji(core.ITEMS, core.en)
     # Untuk kartu N4 Okayama, hanya daftarkan terjemahan Inggris bila teks Indonesia belum ada di kamus core.EN
@@ -409,9 +436,13 @@ def write(root):
                          offset=100 + len(N4_OKAYAMA_KANJI) + len(N4_KOBE_KANJI))
     apply_n3_kyoto_kanji(core.ITEMS, lambda k, v: core.EN.setdefault(k, v),
                          offset=100 + len(N4_OKAYAMA_KANJI) + len(N4_KOBE_KANJI) + len(N3_OSAKA_KANJI))
+    apply_n3_nagoya_kanji(core.ITEMS, lambda k, v: core.EN.setdefault(k, v),
+                          offset=100 + len(N4_OKAYAMA_KANJI) + len(N4_KOBE_KANJI) + len(N3_OSAKA_KANJI)
+                          + len(N3_KYOTO_KANJI))
     letters_data = letters.compile_letters(units)
     letters_data['letters'] += letters.compile_paw_letters(osaka_kamus)
     letters_data['letters'] += letters.compile_paw_letters(kyoto_kamus, city='kyoto')
+    letters_data['letters'] += letters.compile_paw_letters(nagoya_kamus, city='nagoya')
     letter_ids = [lt['id'] for lt in letters_data['letters']]
     if len(set(letter_ids)) != len(letter_ids):
         dup = sorted({i for i in letter_ids if letter_ids.count(i) > 1})
@@ -450,7 +481,7 @@ def write(root):
             kana = carrier['kana'].split('・')[0]
             glossary.append({**carrier, 'kana': kana, 'romaji': core.romaji_of(kana)})
             known_words.add(carrier['jp'])
-    for entry in [*N4_OKAYAMA_KANJI, *N4_KOBE_KANJI, *N3_OSAKA_KANJI, *N3_KYOTO_KANJI]:
+    for entry in [*N4_OKAYAMA_KANJI, *N4_KOBE_KANJI, *N3_OSAKA_KANJI, *N3_KYOTO_KANJI, *N3_NAGOYA_KANJI]:
         carrier = entry['carrier']
         if carrier['jp'] not in known_words:
             kana = carrier['kana'].split('・')[0]
@@ -477,7 +508,7 @@ def write(root):
         read_words.add(spelling)
     # Kata Paw, potongan pola, dan nama di obrolan, cerita, dan surat Osaka (tanpa unit lama, jadi tanpa butir unit).
     shown = read_words | {i['jp'] for i in core.ITEMS.values() if i['type'] == 'kanji'}
-    for kamus in (osaka_kamus, kyoto_kamus):
+    for kamus in (osaka_kamus, kyoto_kamus, nagoya_kamus):
         for jp in sorted(kamus.gloss):
             if jp not in shown and not ejaan.DEFAULT_READING.get(jp):
                 glossary.append(kamus.gloss[jp])
@@ -518,6 +549,8 @@ def write(root):
     dump(f"{root}/{ticket_osaka['id']}.json", ticket_osaka)
     ticket_kyoto = build_ticket_kyoto(osaka_kamus)
     dump(f"{root}/{ticket_kyoto['id']}.json", ticket_kyoto)
+    ticket_nagoya = build_ticket_nagoya(kyoto_kamus)
+    dump(f"{root}/{ticket_nagoya['id']}.json", ticket_nagoya)
 
     placement = json.load(open(f'{root}/placement.json'))
     placement['kosakata'] = checkpoints

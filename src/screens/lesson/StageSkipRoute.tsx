@@ -45,17 +45,19 @@ export function StageSkipRoute() {
               paw: (paw) => (paw.title ? paw.title[localeService.locale] : t.paw01.title),
               step: (title) => title[localeService.locale],
               stage:
-                pawCity === 'kyoto'
-                  ? t.home.kyotoPawStages
-                  : pawCity === 'osaka'
-                    ? t.home.osakaPawStages
-                    : pawCity === 'kobe'
-                      ? t.home.kobePawStages
-                      : pawCity === 'okayama'
-                        ? t.home.okayamaPawStages
-                        : pawCity === 'hiroshima'
-                          ? t.home.hiroshimaPawStages
-                          : t.home.pawStages,
+                pawCity === 'nagoya'
+                  ? t.home.nagoyaPawStages
+                  : pawCity === 'kyoto'
+                    ? t.home.kyotoPawStages
+                    : pawCity === 'osaka'
+                      ? t.home.osakaPawStages
+                      : pawCity === 'kobe'
+                        ? t.home.kobePawStages
+                        : pawCity === 'okayama'
+                          ? t.home.okayamaPawStages
+                          : pawCity === 'hiroshima'
+                            ? t.home.hiroshimaPawStages
+                            : t.home.pawStages,
               exam: '',
             },
             false,
