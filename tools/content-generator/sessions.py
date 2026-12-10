@@ -1732,6 +1732,16 @@ def reorder_safely(exercises, has_cards=False, cards=None):
     else:
         if not cards or g7_ok(cards, exercises):
             return exercises
+    # Perubahan sekecil mungkin dulu: pindahkan satu soal, yang paling dekat dulu, supaya susunan arrange() (soal
+    # pengenalan di depan) tetap terjaga.
+    n = len(exercises)
+    moves = sorted(((i, j) for i in range(n) for j in range(n) if i != j), key=lambda m: (abs(m[0] - m[1]), -m[0]))
+    for i, j in moves:
+        trial = list(exercises)
+        trial.insert(j, trial.pop(i))
+        if (_valid_order(trial, cards) and not (has_cards and exercise_stage(trial[0]) == 2
+                                                and any(exercise_stage(o) < 2 for o in trial))):
+            return trial
     # Cari urutan yang sah dengan runut balik (dibatasi): jenis yang paling banyak tersisa dicoba lebih dulu.
     budget = [20000]
     has_non_prod = any(exercise_stage(o) < 2 for o in exercises)

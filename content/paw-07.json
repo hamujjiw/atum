@@ -2017,6 +2017,55 @@
         },
         {
           "kind": "drill",
+          "type": "L03",
+          "words": ["convenient"],
+          "jp": "便利",
+          "choices": [
+            {
+              "id": "praktis",
+              "en": "handy"
+            },
+            {
+              "id": "daging ayam",
+              "en": "chicken"
+            },
+            {
+              "id": "daging babi",
+              "en": "pork"
+            }
+          ],
+          "answer": 0,
+          "key": "three-330-l03"
+        },
+        {
+          "key": "three-332-l05",
+          "kind": "match",
+          "words": ["healthy", "delicious", "bad-taste", "sweet"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["pretty"],
+          "jp": "きれい",
+          "choices": [
+            {
+              "id": "cantik",
+              "en": "pretty, clean"
+            },
+            {
+              "id": "lama",
+              "en": "old (things)"
+            },
+            {
+              "id": "bagus",
+              "en": "good"
+            }
+          ],
+          "answer": 0,
+          "key": "three-331-l03"
+        },
+        {
+          "kind": "drill",
           "type": "L04",
           "words": ["hot"],
           "meaning": {
@@ -2041,26 +2090,16 @@
           "key": "three-333-l06"
         },
         {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["convenient"],
-          "jp": "便利",
-          "choices": [
-            {
-              "id": "praktis",
-              "en": "handy"
-            },
-            {
-              "id": "daging ayam",
-              "en": "chicken"
-            },
-            {
-              "id": "daging babi",
-              "en": "pork"
-            }
-          ],
-          "answer": 0,
-          "key": "three-330-l03"
+          "kind": "write",
+          "target": "na-adj",
+          "prompt": {
+            "id": "Tulis: “Kelasnya tenang.”",
+            "en": "Write: “The classroom is quiet.”"
+          },
+          "accept": ["^(?:きょうしつ|教室)は(?:しずか|静か)です$"],
+          "example": "きょうしつは静かです",
+          "words": ["classroom", "quiet"],
+          "key": "three-334-l07"
         },
         {
           "kind": "drill",
@@ -2093,43 +2132,17 @@
           "key": "three-347-l04"
         },
         {
-          "key": "three-332-l05",
-          "kind": "match",
-          "words": ["healthy", "delicious", "bad-taste", "sweet"]
-        },
-        {
           "kind": "drill",
-          "type": "L03",
-          "words": ["pretty"],
-          "jp": "きれい",
-          "choices": [
-            {
-              "id": "cantik",
-              "en": "pretty, clean"
-            },
-            {
-              "id": "lama",
-              "en": "old (things)"
-            },
-            {
-              "id": "bagus",
-              "en": "good"
-            }
-          ],
-          "answer": 0,
-          "key": "three-331-l03"
-        },
-        {
-          "kind": "write",
-          "target": "na-adj",
-          "prompt": {
-            "id": "Tulis: “Kelasnya tenang.”",
-            "en": "Write: “The classroom is quiet.”"
+          "type": "L06",
+          "words": ["ramen", "eat-masu"],
+          "trains": "ask",
+          "meaning": {
+            "id": "Apakah kamu makan ramen?",
+            "en": "Do you eat ramen?"
           },
-          "accept": ["^(?:きょうしつ|教室)は(?:しずか|静か)です$"],
-          "example": "きょうしつは静かです",
-          "words": ["classroom", "quiet"],
-          "key": "three-334-l07"
+          "tokens": ["ラーメン", "を", "食べます", "か"],
+          "distractors": ["にぎやか"],
+          "key": "three-336-l06"
         },
         {
           "kind": "drill",
@@ -2142,19 +2155,6 @@
           "choices": ["きれい", "ふるい", "よい"],
           "answer": 0,
           "key": "three-350-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ramen", "eat-masu"],
-          "trains": "ask",
-          "meaning": {
-            "id": "Apakah kamu makan ramen?",
-            "en": "Do you eat ramen?"
-          },
-          "tokens": ["ラーメン", "を", "食べます", "か"],
-          "distractors": ["にぎやか"],
-          "key": "three-336-l06"
         },
         {
           "kind": "drill",
@@ -2570,17 +2570,17 @@
             }
           ],
           "exercises": [
-            "three-353-l04",
-            "three-333-l06",
             "three-330-l03",
-            "na-guided",
-            "three-335-l06j",
-            "three-347-l04",
             "three-332-l05",
             "three-331-l03",
+            "three-353-l04",
+            "na-guided",
+            "three-333-l06",
             "three-334-l07",
-            "three-350-l04",
-            "three-336-l06"
+            "three-335-l06j",
+            "three-347-l04",
+            "three-336-l06",
+            "three-350-l04"
           ]
         },
         {

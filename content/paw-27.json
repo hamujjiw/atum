@@ -2501,6 +2501,40 @@
         },
         {
           "kind": "drill",
+          "type": "L02",
+          "words": ["pond"],
+          "jp": "いけ",
+          "choices": [
+            {
+              "id": "kolam, telaga",
+              "en": "pond"
+            },
+            {
+              "id": "kira-kira sama",
+              "en": "about the same"
+            },
+            {
+              "id": "dunia",
+              "en": "world"
+            }
+          ],
+          "answer": 0,
+          "key": "three-404-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["present"],
+          "meaning": {
+            "id": "hadiah",
+            "en": "present, gift"
+          },
+          "choices": ["プレゼント", "おなじくらい", "より"],
+          "answer": 0,
+          "key": "three-408-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["japan", "cooking", "inside", "okonomiyaki", "most", "delicious"],
           "trains": "ichiban",
@@ -2540,38 +2574,16 @@
           "key": "three-388-l06"
         },
         {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["pond"],
-          "jp": "いけ",
-          "choices": [
-            {
-              "id": "kolam, telaga",
-              "en": "pond"
-            },
-            {
-              "id": "kira-kira sama",
-              "en": "about the same"
-            },
-            {
-              "id": "dunia",
-              "en": "world"
-            }
-          ],
-          "answer": 0,
-          "key": "three-404-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["present"],
-          "meaning": {
-            "id": "hadiah",
-            "en": "present, gift"
+          "kind": "write",
+          "target": "dochira",
+          "prompt": {
+            "id": "Tulis: “Antara musim panas dan musim dingin, mana yang lebih kamu suka?”",
+            "en": "Write: “Between summer and winter, which do you like better?”"
           },
-          "choices": ["プレゼント", "おなじくらい", "より"],
-          "answer": 0,
-          "key": "three-408-l04"
+          "accept": ["^(?:なつ|夏)と(?:ふゆ|冬)と(?:どちら)が(?:すき|好き)ですか$"],
+          "example": "夏と冬とどちらがすきですか",
+          "words": ["summer", "winter", "dochira", "like-na"],
+          "key": "three-389-l07"
         },
         {
           "kind": "drill",
@@ -2592,16 +2604,16 @@
           "key": "three-390-l06j"
         },
         {
-          "kind": "write",
-          "target": "dochira",
-          "prompt": {
-            "id": "Tulis: “Antara musim panas dan musim dingin, mana yang lebih kamu suka?”",
-            "en": "Write: “Between summer and winter, which do you like better?”"
+          "kind": "drill",
+          "type": "L04",
+          "words": ["equal-same"],
+          "meaning": {
+            "id": "kira-kira sama",
+            "en": "about the same"
           },
-          "accept": ["^(?:なつ|夏)と(?:ふゆ|冬)と(?:どちら)が(?:すき|好き)ですか$"],
-          "example": "夏と冬とどちらがすきですか",
-          "words": ["summer", "winter", "dochira", "like-na"],
-          "key": "three-389-l07"
+          "choices": ["おなじくらい", "せかい", "ねだん"],
+          "answer": 0,
+          "key": "three-403-l04"
         },
         {
           "kind": "drill",
@@ -2615,18 +2627,6 @@
           "tokens": ["はい、", "みやじま", "へ", "行きたい", "です"],
           "distractors": ["くらべる"],
           "key": "three-391-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["equal-same"],
-          "meaning": {
-            "id": "kira-kira sama",
-            "en": "about the same"
-          },
-          "choices": ["おなじくらい", "せかい", "ねだん"],
-          "answer": 0,
-          "key": "three-403-l04"
         },
         {
           "kind": "drill",
@@ -2755,14 +2755,14 @@
           ],
           "exercises": [
             "three-387-l03",
-            "three-388-l06",
+            "comp2-words",
             "three-404-l02",
             "three-408-l04",
-            "three-390-l06j",
-            "comp2-words",
+            "three-388-l06",
             "three-389-l07",
-            "three-391-l06",
+            "three-390-l06j",
             "three-403-l04",
+            "three-391-l06",
             "three-409-l02",
             "three-402-l03"
           ]
