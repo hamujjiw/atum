@@ -23,7 +23,9 @@ for (const viewport of [
 
     // 2. Paw map lesson popover: label and heading must not collide
     await page.goto('/belajar')
-    const currentNode = page.locator('button[aria-current="step"], [data-state="current"]').first()
+    await page.keyboard.press('Escape')
+    await expect(page.locator('dialog[open]')).toHaveCount(0)
+    const currentNode = page.locator('button[data-toe][data-current]').first()
     await expect(currentNode).toBeVisible()
     await currentNode.click()
     const popHeading = page.locator('[class*="popTitle"]').first()

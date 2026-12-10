@@ -544,17 +544,23 @@ test('akun migrasi: kata sesi sebelumnya yang belum pernah dilihat tampil sebaga
     words: { key: string; jp: string }[]
     steps: { key: string; sessions: { cards: { words?: string[]; pattern?: string }[] }[] }[]
   }
-  const [first, second] = paw.steps.find((step) => step.key === 'one')!.sessions
-  const words = (cards: { words?: string[] }[]) => cards.flatMap((card) => card.words ?? [])
-  const room = (second!.cards.some((card) => card.pattern) ? 2 : 3) - words(second!.cards).length
-  expect(room).toBeGreaterThan(0)
-  const [missed, ...seen] = words(first!.cards)
+  const sessions = paw.steps.find((step) => step.key === 'one')!.sessions
+  const words = (cards: { words?: string[]; pattern?: string }[]) =>
+    cards.flatMap((card) => card.words ?? [])
+  // Sesi pertama yang masih punya ruang G10 untuk satu kartu tambahan.
+  const index = sessions.findIndex(
+    ({ cards }, i) => i > 0 && (cards.some((card) => card.pattern) ? 2 : 3) > words(cards).length,
+  )
+  expect(index).toBeGreaterThan(0)
+  const earlier = sessions.slice(0, index).flatMap(({ cards }) => words(cards))
+  const missed = earlier.at(-1)!
+  const seen = earlier.slice(0, -1)
   const state = accountState('migrated')
   state.progress.lessons['paw-01:one'] = {
     completedAt: null,
     bestAccuracy: 1,
     timesCompleted: 0,
-    sessionsDone: 1,
+    sessionsDone: index,
   }
   const now = Date.now()
   for (const key of seen)
