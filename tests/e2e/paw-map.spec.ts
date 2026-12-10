@@ -63,7 +63,6 @@ test('akun baru: Paw 1 di peta membuka Kenalkan diri', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Kata baru', exact: true })).toBeVisible()
   const next = page.getByRole('button', { name: 'Lanjut', exact: true })
   await teach01(page, 'one', 0)
-  await next.click()
   await play01(page, 'one', 0)
   await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
   for (let i = 0; i < 5 && !page.url().endsWith('/belajar'); i++)
@@ -73,7 +72,7 @@ test('akun baru: Paw 1 di peta membuka Kenalkan diri', async ({ page }) => {
     /Sebutkan peranmu/,
   )
   await toes(page).and(page.locator('[data-current]')).click()
-  await expect(page.getByText('Sesi 2 dari 3', { exact: true })).toBeVisible()
+  await expect(page.getByText('Sesi 2 dari 4', { exact: true })).toBeVisible()
 })
 
 test('akun migrasi: progres lama tetap, Paw 1 lanjut dari langkah berikutnya', async ({ page }) => {

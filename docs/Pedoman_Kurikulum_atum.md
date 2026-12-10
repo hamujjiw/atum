@@ -132,8 +132,8 @@ Kalau aturan atum memakai angka yang tidak berasal langsung dari riset (misalnya
 **G6. Bentuk paw.** Paw 1 sampai 3 masing-masing satu topik dengan can-do sendiri; paw 4 praktik. Semua kata baru di paw berasal dari situasi paw itu. Pola ikut kalau situasinya butuh, tidak pernah jadi judul. (Irodori dan Marugoto: setiap pelajaran satu tujuan komunikasi **[K]**; Landasan P9)
 
 **G7. Urutan dalam satu paw.** (VanPatten, Erlam dan Ellis **[E]**; Norris dan Ortega **[M]**)
-1. **Kenalkan**: kata dengan gambar dan suara, ungkapan dengan situasi. Pola baru dengan kartu singkat (satu kalimat aturan, dua contoh, satu kontras kalau ada pasangan yang sering tertukar).
-2. **Pahami**: dengar atau baca, lalu pilih arti, gambar, atau situasi. Tidak ada produksi untuk butir yang baru dikenalkan beberapa detik sebelumnya, kecuali satu soal pilih.
+1. **Kenalkan berseling (micro-batch)**: di pemutar sesi Paw (`LessonPlayer` + `buildInterleavedCards`), kartu kata tidak ditumpuk semua di awal, melainkan diselingi latihan ringan: **1–2 kata baru -> langsung soal pengenalan kata (`L02w`/`L03w`/`L04w`/`L05`) -> 1–2 kata berikutnya -> baru kartu pola** tepat sebelum soal kalimat pertama. Pola baru memakai kartu singkat (satu kalimat aturan, dua contoh, satu kontras kalau ada pasangan yang sering tertukar). (keputusan pemilik 10 Desember 2026)
+2. **Pahami**: dengar atau baca, lalu pilih arti, gambar, atau situasi. Soal awal setelah kartu baru khusus pengenalan kata dan pemahaman ringan; tidak pernah membuka soal #1 setelah kartu baru dengan produksi (`L06`/`L06j`/`L07`/`L09`, ditegakkan `scripts/check-paw-sessions.mjs`). Setiap kata baru mendapat latihan pengenalan di sesi perkenalannya (target minimal 2 pertemuan selama pengecoh sekelas G44 tersedia).
 3. **Pakai terbimbing**: isi bagian kosong, susun kalimat, pilih balasan.
 4. **Bukti**: situasi dan balasan tanpa contoh di layar, lalu 2 soal tanpa bantuan.
 Sesi 1 berhenti di langkah 3 untuk pola baru; sesi 2 mulai dari langkah 2 dengan kalimat baru dan sampai langkah 4.
@@ -144,7 +144,7 @@ Sesi 1 berhenti di langkah 3 untuk pola baru; sesi 2 mulai dari langkah 2 dengan
 
 ## 4. Kosakata dan pola: pemilihan dan urutan
 
-**G10. Batas butir baru per sesi**: paling banyak 3 kata atau ungkapan baru dan paling banyak 1 pola baru. Sesi yang mengenalkan pola baru paling banyak 2 kata baru. (beban kognitif **[P]**; Nakata dan Webb 2016 **[E]**: ukuran set bukan penentu ingatan, jadi batas ini **(pilihan desain)** untuk rasa mampu)
+**G10. Batas butir baru per sesi**: paling banyak 3 kata/kanji baru dan paling banyak 1 pola baru. Sesi yang mengenalkan pola baru paling banyak 2 kata/kanji baru. Berlaku merata untuk **seluruh Paw 1–156 (N5, N4, N3)** tanpa pengecualian Paw 1–36, dan **kartu kanji (`carrier`) ikut dihitung** dalam batas butir baru per sesi (ditegakkan `scripts/check-paw-sessions.mjs`; keputusan pemilik 10 Desember 2026). (beban kognitif **[P]**; Nakata dan Webb 2016 **[E]**: ukuran set bukan penentu ingatan, jadi batas ini **(pilihan desain)** untuk rasa mampu)
 
 **G11. Urutan pemilihan butir** (urutan prioritas, yang pertama menang):
 1. **Kebutuhan situasi paw** (analisis kebutuhan, Long **[K]**). Ungkapan yang dibutuhkan untuk menyelesaikan tugas paw masuk walaupun hurufnya belum dikenalkan.

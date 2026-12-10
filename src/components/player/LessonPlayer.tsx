@@ -27,6 +27,7 @@ import {
   runAccuracy,
   runProgress,
 } from '@/domain/lessonQueue'
+import { buildInterleavedCards } from '@/domain/pawInterleave'
 import { useAppState } from '@/hooks/useAppState'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { AidContext, EXERCISE_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
@@ -69,6 +70,7 @@ interface LessonPlayerProps {
   retryMistakes?: boolean
   retryInPlace?: string
   fixedTeaching?: boolean
+  interleaveCards?: boolean
   centerExercises?: boolean
   gradeTyped?: (
     question: TypeQuestion,
@@ -121,6 +123,7 @@ export function LessonPlayer({
   retryMistakes = true,
   retryInPlace,
   fixedTeaching = false,
+  interleaveCards = false,
   centerExercises = false,
   gradeTyped,
   label,
@@ -162,13 +165,26 @@ export function LessonPlayer({
   const [exposures, setExposures] = useState<ReadonlyMap<string, number>>(() => new Map())
   const [taught, setTaught] = useState<ReadonlySet<string>>(() => new Set())
 
+  const cardSchedule = useMemo(
+    () =>
+      interleaveCards
+        ? buildInterleavedCards(cards, questions)
+        : cards.length > 0
+          ? new Map<number, Card[]>([[0, cards]])
+          : new Map<number, Card[]>(),
+    [interleaveCards, cards, questions],
+  )
+  const shownCardSlots = useRef<Set<number>>(new Set())
+
   const [run, setRun] = useState(() =>
     createRun(
       questions.length,
       questions.map((question) => question.bare === true),
     ),
   )
-  const [phase, setPhase] = useState<Phase>(cards.length > 0 ? 'cards' : 'answering')
+  const [phase, setPhase] = useState<Phase>(() =>
+    (cardSchedule.get(0)?.length ?? 0) > 0 ? 'cards' : 'answering',
+  )
   const [cardIndex, setCardIndex] = useState(0)
   const [choice, setChoice] = useState<string | null>(null)
   const [picked, setPicked] = useState<number[]>([])
@@ -281,9 +297,18 @@ export function LessonPlayer({
         )
       setRun(nextRun)
       setPraise(randomPraise())
-      setPhase(isFirstRetry(nextRun) || startsBare ? 'marker' : 'answering')
+      const nextCards =
+        next !== null && !next.retry && !shownCardSlots.current.has(next.index)
+          ? cardSchedule.get(next.index)
+          : undefined
+      if (nextCards && nextCards.length > 0) {
+        setCardIndex(0)
+        setPhase('cards')
+      } else {
+        setPhase(isFirstRetry(nextRun) || startsBare ? 'marker' : 'answering')
+      }
     },
-    [finish, questions, silent],
+    [cardSchedule, finish, questions, silent],
   )
 
   const grade = (correct: boolean) => {
@@ -417,10 +442,11 @@ export function LessonPlayer({
   const activeCombo = silent ? 0 : combo
   const speakerMood = phase === 'checked' && !silent ? (lastCorrect ? 'happy' : 'sad') : 'idle'
 
+  const activeCardSlot = entry?.index ?? 0
+  const activeCards = cardSchedule.get(activeCardSlot) ?? NO_CARDS
   const within = silent ? run.position / Math.max(1, run.count) : runProgress(checkedRun ?? run)
   const [progressFrom, progressTo] = progressRange ?? [0, 1]
-  const progress =
-    phase === 'cards' ? progressFrom : progressFrom + (progressTo - progressFrom) * within
+  const progress = progressFrom + (progressTo - progressFrom) * within
 
   const feedbackDetail = () => {
     if (!question || lastCorrect === null) return undefined
@@ -518,18 +544,23 @@ export function LessonPlayer({
           )}
         </div>
 
-        {phase === 'cards' && (
+        {phase === 'cards' && activeCards.length > 0 && (
           <CardDeck
-            cards={cards}
+            key={`cards-${activeCardSlot}`}
+            cards={activeCards}
             index={cardIndex}
             romajiMode={romajiMode}
             items={items}
             autoAudio={cardAutoAudio}
-            onNext={() =>
-              cardIndex + 1 < cards.length
-                ? setCardIndex((value) => value + 1)
-                : setPhase('answering')
-            }
+            onNext={() => {
+              if (cardIndex + 1 < activeCards.length) {
+                setCardIndex((value) => value + 1)
+              } else {
+                shownCardSlots.current.add(activeCardSlot)
+                setCardIndex(0)
+                setPhase('answering')
+              }
+            }}
           />
         )}
 

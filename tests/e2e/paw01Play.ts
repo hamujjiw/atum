@@ -39,22 +39,53 @@ export const readLines = (question: Exercise) => {
 /** Jawaban soal baca satu kalimat; soal dialog memakai `readLines` (tiap kalimat di barisnya sendiri, G46). */
 export const readAnswer = (question: Exercise) => readLines(question).join(' ')
 
-/** Kartu kata sesi; kartu pola dilewati pemanggil. */
+/** Satu kartu kata yang sedang tampil; verifikasi teks Jepang dan artinya lalu ketuk Lanjut. */
+export async function teachWord01(
+  page: Page,
+  key: string,
+  onWord?: (key: string) => Promise<void>,
+) {
+  const word = pawWords[key]!
+  await expect(page.getByText(word.jp, { exact: true })).toBeVisible()
+  await expect(page.getByText(`= ${word.meaning.id}`, { exact: true })).toBeVisible()
+  await onWord?.(key)
+  await button(page, 'Lanjut').click()
+}
+
+/** Kartu kata sesi; hanya untuk kelompok awal (maks 2 kata) sebelum soal pertama. */
 export async function teach01(
   page: Page,
   step: string,
   index: number,
   onWord?: (key: string) => Promise<void>,
 ) {
-  for (const card of session01(step, index).cards) {
-    if (!('words' in card)) continue
-    for (const key of card.words) {
-      const word = pawWords[key]!
-      await expect(page.getByText(word.jp, { exact: true })).toBeVisible()
-      await expect(page.getByText(`= ${word.meaning.id}`, { exact: true })).toBeVisible()
-      await onWord?.(key)
-      await button(page, 'Lanjut').click()
+  const words = session01(step, index).cards.flatMap((card) => ('words' in card ? card.words : []))
+  for (const key of words.slice(0, 2)) {
+    await teachWord01(page, key, onWord)
+  }
+}
+
+/** Lewati kartu kata atau kartu pola yang muncul di tengah sesi (alur selingan). */
+async function passInterleavedCards(page: Page, onWord?: (key: string) => Promise<void>) {
+  const cardHeading = page.getByRole('heading', { name: /^(?:Kata baru|Kanji baru|〜)/ })
+  const ready = cardHeading
+    .or(button(page, 'Periksa'))
+    .or(page.getByRole('status', { name: /^0 dari/ }))
+  for (let i = 0; i < 6; i++) {
+    await ready.first().waitFor()
+    if (!(await cardHeading.isVisible())) break
+    if (
+      onWord &&
+      (await page.getByRole('heading', { name: 'Kata baru', exact: true }).isVisible())
+    ) {
+      for (const [key, word] of Object.entries(pawWords)) {
+        if (await page.getByText(word.jp, { exact: true }).isVisible()) {
+          await onWord(key)
+          break
+        }
+      }
     }
+    await button(page, 'Lanjut').click()
   }
 }
 
@@ -83,10 +114,19 @@ export async function answer01(page: Page, step: string, key: string) {
   await button(page, 'Lanjut').click()
 }
 
-/** Jawab benar soal sesi dari urutan `from` sampai sebelum `to`. */
-export async function play01(page: Page, step: string, index: number, from = 0, to?: number) {
-  for (const key of session01(step, index).exercises.slice(from, to))
+/** Jawab benar soal sesi dari urutan `from` sampai sebelum `to` (otomatis melewati kartu selingan). */
+export async function play01(
+  page: Page,
+  step: string,
+  index: number,
+  from = 0,
+  to?: number,
+  onWord?: (key: string) => Promise<void>,
+) {
+  for (const key of session01(step, index).exercises.slice(from, to)) {
+    await passInterleavedCards(page, onWord)
     await answer01(page, step, key)
+  }
 }
 
 /** Lewati layar streak, target harian, atau koban sampai sesi berikutnya (atau layar akhir) tampil. */
@@ -111,11 +151,9 @@ export async function leave01(page: Page) {
   await leaveSummary(page)
 }
 
-/** Satu sesi utuh: kartu, soal, ringkasan. */
+/** Satu sesi utuh: kartu (termasuk selingan), soal, ringkasan. */
 export async function session01Play(page: Page, step: string, index: number) {
   await teach01(page, step, index)
-  if (session01(step, index).cards.some((card) => 'pattern' in card))
-    await button(page, 'Lanjut').click()
   await play01(page, step, index)
   await leave01(page)
 }
