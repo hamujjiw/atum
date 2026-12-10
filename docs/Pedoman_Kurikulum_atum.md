@@ -1,6 +1,6 @@
 # Pedoman Kurikulum atum
 
-Status: **berlaku**, disetujui pemilik 14 November 2026 (G1 sampai G43, ditambah G44 dan G45 pada 4 Desember 2026, termasuk keputusan 16.3 dengan romaji dan furigana hanya Nyala atau Mati). Dokumen ini menjadi acuan tertinggi untuk semua spesifikasi konten (`tools/content-generator/`), dokumen kurikulum per kota, dan rencana restrukturisasi. Kalau `docs/Landasan_Kurikulum_atum.md` bertentangan dengan dokumen ini, dokumen ini yang berlaku; Landasan tetap menyimpan catatan riset lama dan keputusan Kota 1 per 30 Oktober.
+Status: **berlaku**, disetujui pemilik 14 November 2026 (G1 sampai G43, ditambah G44 dan G45 pada 4 Desember 2026, G46 pada 5 Desember 2026, serta pembaruan selingan kartu G7 dan batas G10 merata untuk Paw 1–156 pada 10 Desember 2026, termasuk keputusan 16.3 dengan romaji dan furigana hanya Nyala atau Mati). Dokumen ini menjadi acuan tertinggi untuk semua spesifikasi konten (`tools/content-generator/`), dokumen kurikulum per kota, dan rencana restrukturisasi. Kalau `docs/Landasan_Kurikulum_atum.md` bertentangan dengan dokumen ini, dokumen ini yang berlaku; Landasan tetap menyimpan catatan riset lama dan keputusan Kota 1 per 30 Oktober.
 
 Pemicu: pemilik ingin pembelajaran yang "benar dan terarah, bukan hanya game tebak-tebakan kata dengan hadiah koban". Audit 14 November (`docs/Restrukturisasi_Kurikulum_atum.md` bagian 1) menemukan salam dan perkenalan baru muncul di sesi 49 dari 96, paw tanpa topik, satu butir diulang sampai 10 dari 12 soal, dan soal rancu.
 

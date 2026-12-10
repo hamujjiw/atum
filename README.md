@@ -1,6 +1,6 @@
 # atum
 
-**Learn Japanese from zero, a little every day.** atum is a free web app that teaches Japanese to Indonesian speakers (with an English version too), with short daily lessons and a cat you design yourself that grows as you learn.
+**Learn Japanese from zero, a little every day.** atum is a free web app that teaches Japanese to Indonesian speakers (with an English version too), with short daily lessons and a cat you design yourself.
 
 **Try it:** https://atumu.vercel.app · free, no ads, no subscription
 
@@ -8,14 +8,14 @@ _Bahasa Indonesia: atum adalah aplikasi web gratis untuk belajar bahasa Jepang d
 
 ## What's inside
 
-- **A route across Japan.** Each city is one level: Fukuoka (from zero), Hiroshima (basic), and Okayama (upper basic). In total there are 21 stages and 42 units, and your cat travels between cities by Shinkansen.
+- **A route across Japan.** Cities follow the JLPT path: Fukuoka and Hiroshima (N5), Okayama and Kobe (N4), plus Osaka, Kyoto, and Nagoya (N3, staged behind `HIDDEN_CITIES` while in review). Each city is broken into Paw lessons and your cat travels between cities by Shinkansen.
 - **Kana first, then kanji.** Kana is taught inside lessons, at most four new letters per session. Kanji starts gradually only after kana is done. Romaji support switches off once you can read kana.
-- **Every item is taught before it is tested.** Patterns are the backbone and new words fill them. Each session has about 12 questions and ends with a section that has no hints.
+- **Every item is taught before it is tested.** Patterns are the backbone and new words fill them. New words are introduced in small interleaved batches (G7/G10) with immediate recognition practice before sentences.
 - **Spaced repetition** for words, patterns, kana, and kanji, plus practice modes and a 60-second flash challenge.
-- **Placement test.** It adapts as you answer, so people who already know some Japanese start at the right unit.
-- **Character chats and stories.** You role-play with the other cats in 11 settings, and each unit has an illustrated story. Every character has its own voice.
-- **Your own cat.** It grows through five stages as you earn XP. You can collect costume puzzle pieces, earn badges, and keep a streak.
-- **Content:** more than 6,400 exercises, 552 words, 170 grammar patterns, 105 kanji, and about 8,000 recorded voice clips.
+- **Placement test.** It adapts as you answer, so people who already know some Japanese start at the right city or Paw.
+- **Character chats, stories, and letters.** You role-play with the other cats in 11 settings, read illustrated stories, and receive Tegami letters. Every character has its own voice.
+- **Your own cat.** Design your own cat, collect costume sets with Koban, earn badges, and keep your learning streak with automatic rest days.
+- **Content:** 156 Paws across 7 cities (N5–N3), 840+ vocabulary items, 210 grammar patterns, 666 kanji, and 21,000+ recorded voice clips.
 
 ## Tech
 
@@ -57,7 +57,7 @@ src/domain/   pure logic: spaced repetition, streaks, XP, cat growth, session bu
 src/services/ local storage and Supabase sync behind one service layer
 src/screens/  app screens
 tools/        content generator and scene generators
-docs/         product and curriculum documents (in Indonesian)
+docs/         product and curriculum documents in Indonesian (see docs/README.md)
 ```
 
 `CLAUDE.md` holds the project rules: writing style, design tokens, accessibility, and the decisions behind each feature.
