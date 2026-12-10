@@ -12,6 +12,9 @@ const mapping: Record<string, string> = {
   hiroshima: 'N5',
   okayama: 'N4',
   kobe: 'N4',
+  osaka: 'N3',
+  kyoto: 'N3',
+  nagoya: 'N3',
 }
 
 test('JLPT: city levels and final exam names follow the agreed route', () => {
@@ -147,7 +150,8 @@ test('JLPT: progress counts completed units across cities, not exam readiness or
       percent: Math.round(((8 + kobe.length) / (n4.length + kobe.length)) * 100),
     },
   ])
-  expect(HIDDEN_CITIES).toEqual([])
+  // N3 (Osaka, Kyoto, Nagoya) masih tersembunyi sampai rilis, jadi tidak ikut dihitung.
+  expect(HIDDEN_CITIES).toEqual(['osaka', 'kyoto', 'nagoya'])
   for (const unit of n5) progress.units[unit.id] = { status: 'completed' }
   expect(levelProgressOf(course, progress)[0]!.percent).toBe(100)
   expect(levelProgressOf({ ...course, stages: [] }, progress)).toEqual([])
@@ -188,9 +192,7 @@ test('JLPT: onboarding keeps one short curriculum line and fits a small phone', 
   for (const width of [375, 360]) {
     await page.setViewportSize({ width, height: width === 375 ? 660 : 640 })
     await page.goto('/onboarding')
-    await expect(
-      page.getByText('Kurikulumnya ikut JLPT N5, N4, dan N3', { exact: true }),
-    ).toBeVisible()
+    await expect(page.getByText('Kurikulumnya ikut JLPT N5 dan N4', { exact: true })).toBeVisible()
     await expect(page.getByRole('radio')).toHaveCount(4)
     await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeDisabled()
     expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(

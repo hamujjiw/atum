@@ -24,20 +24,19 @@ for (const viewport of [
     // 2. Paw map lesson popover: label and heading must not collide
     await page.goto('/belajar')
     const currentNode = page.locator('button[aria-current="step"], [data-state="current"]').first()
-    if (await currentNode.isVisible().catch(() => false)) {
-      await currentNode.click()
-      const popHeading = page.locator('[class*="popTitle"]').first()
-      const popMicro = page.locator('[class*="popMicro"]').first()
-      if (await popHeading.isVisible().catch(() => false)) {
-        const [microBox, titleBox] = await Promise.all([
-          popMicro.boundingBox(),
-          popHeading.boundingBox(),
-        ])
-        expect(microBox).not.toBeNull()
-        expect(titleBox).not.toBeNull()
-        expect(titleBox!.y - (microBox!.y + microBox!.height)).toBeGreaterThanOrEqual(4)
-      }
-    }
+    await expect(currentNode).toBeVisible()
+    await currentNode.click()
+    const popHeading = page.locator('[class*="popTitle"]').first()
+    const popMicro = page.locator('[class*="popMicro"]').first()
+    await expect(popHeading).toBeVisible()
+    await expect(popMicro).toBeVisible()
+    const [microBox, titleBox] = await Promise.all([
+      popMicro.boundingBox(),
+      popHeading.boundingBox(),
+    ])
+    expect(microBox).not.toBeNull()
+    expect(titleBox).not.toBeNull()
+    expect(titleBox!.y - (microBox!.y + microBox!.height)).toBeGreaterThanOrEqual(4)
 
     // 3. Exercise heading and prompt/bubble must keep clear vertical separation
     await page.goto('/_soal?jenis=L09')
@@ -55,10 +54,9 @@ for (const viewport of [
     if (viewport.width >= 1024) {
       await page.goto('/belajar')
       const cardText = page.locator('[class*="cardText"]').first()
-      if (await cardText.isVisible().catch(() => false)) {
-        const gap = await cardText.evaluate((el) => parseFloat(getComputedStyle(el).rowGap || '0'))
-        expect(gap).toBeGreaterThanOrEqual(4)
-      }
+      await expect(cardText).toBeVisible()
+      const gap = await cardText.evaluate((el) => parseFloat(getComputedStyle(el).rowGap || '0'))
+      expect(gap).toBeGreaterThanOrEqual(4)
     }
 
     // 5. Login form heading & subtitle must keep at least 4px gap

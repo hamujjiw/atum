@@ -784,6 +784,24 @@ const blueprint = checkCities()
 for (const problem of blueprint.problems) problems.push(`Cetak biru kota: ${problem}`)
 console.log(`Cetak biru kota: ${blueprint.problems.length} pelanggaran.`)
 
+{
+  // Kata sifat い yang tetap memakai い sebelum く (大きいくなります): bentuknya harus 大きくなります.
+  const adjKu = /\p{Script=Han}いく(?:な[りるっかい]|て)/u
+  const found = new Set()
+  const walk = (value, file) => {
+    if (typeof value === 'string') {
+      if (adjKu.test(value)) found.add(`${file}: ${value}`)
+    } else if (Array.isArray(value)) value.forEach((entry) => walk(entry, file))
+    else if (value && typeof value === 'object')
+      Object.values(value).forEach((entry) => walk(entry, file))
+  }
+  for (const file of readdirSync(new URL('../content/', import.meta.url)).filter((name) =>
+    name.endsWith('.json'),
+  ))
+    walk(read(file), file)
+  for (const entry of found) problems.push(`Kata sifat い salah bentuk (いく): ${entry}`)
+}
+
 if (problems.length) {
   console.error(problems.join('\n'))
   process.exit(1)

@@ -72,9 +72,9 @@ TO_BUTTON = L('{this-n}{button-n}を{push-v}と、{ticket}が{come-out-masu}',
 TO_MONEY = L('{money}を{put-in-v}と、{change-money}が{come-out-masu}',
              'Kalau memasukkan uang, uang kembalian keluar.',
              'When you put in money, change comes out.', 'to-cond')
-TO_DIAL = L('{here}を{right}へ{turn-dial}と、{sound-n}が{big}くなります',
-            'Kalau memutar ini ke kanan, suaranya menjadi besar.',
-            'When you turn this to the right, the sound gets louder.', 'to-cond')
+TO_DIAL = L('{here}を{right}へ{turn-dial}と、{sound-n}が{come-out-masu}',
+            'Kalau memutar ini ke kanan, suaranya keluar.',
+            'When you turn this to the right, the sound comes out.', 'to-cond')
 TO_STRAIGHT = L('{straight}{go-v}と、{bridge-n}が{aru-masu}', 'Kalau jalan lurus, ada jembatan.',
                 'If you go straight, there is a bridge.', 'to-cond')
 TO_RIGHT = L('{traffic-light}を{right}へ{turn-right-v}と、{bank}が{aru-masu}',

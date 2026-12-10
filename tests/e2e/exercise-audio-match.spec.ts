@@ -492,7 +492,6 @@ test('Mobile 390x844 Paw 01: posisi judul & kartu soal tidak nge-jump (<= 1px) s
 
   // Lewati kartu pengenalan sesi 1 (4 kata + 1 kartu pola)
   await teach01(page, 'one', 0)
-  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
 
   // 1. Soal pilihan pertama (read-student): uji feedback SALAH lalu BENAR -> 0px jump
   const readQ = step01('one').exercises.find((e) => e.key === 'read-student')!

@@ -204,7 +204,7 @@ export const t: Strings = {
   onboarding: {
     step: (current: number, total: number) => `Step ${current} of ${total}`,
     reasonTitle: 'Why are you learning Japanese?',
-    jlpt: 'Follows JLPT N5, N4, and N3',
+    jlpt: 'Follows JLPT N5 and N4',
     reasons: {
       budaya: 'Culture and entertainment',
       kerja: 'Working or interning in Japan',
@@ -437,7 +437,6 @@ export const t: Strings = {
     kanjiBuild: 'Build the word from kanji',
     sign: 'What does this sign say?',
     L05: 'Match the pairs',
-    L05Hint: 'Tap one on the left, then its match on the right.',
     L06: 'Translate this sentence',
     L06Kana: 'Put the characters in order',
     L07: 'Type it in hiragana',
@@ -464,7 +463,6 @@ export const t: Strings = {
     wordBank: 'Word bank',
     typeHint: 'Type romaji, it turns into hiragana automatically.',
     typeHintKata: 'Type romaji, it turns into katakana automatically.',
-    keyboardNote: 'Your phone’s Japanese keyboard works too.',
     playAudio: 'Play audio',
     pairsDone: (done: number, total: number) => `${done} of ${total} pairs matched`,
     newKana: 'New character',

@@ -187,11 +187,13 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
           )}
           {question.label && <span className={styles.traceLabel}>{question.label}</span>}
         </div>
-        {(kanji || !question.guided) && (
-          <p className={styles.traceHelp}>
-            {kanji ? t.questions.traceOrder : t.questions.traceFree}
-          </p>
-        )}
+        <p className={styles.traceHelp}>
+          {kanji
+            ? t.questions.traceOrder
+            : question.guided
+              ? t.questions.traceGuided
+              : t.questions.traceFree}
+        </p>
       </Header>
       {paths ? (
         <Tracer
