@@ -826,8 +826,11 @@ class Builder:
             authored = [e for e in authored if e not in ready]
             role = session_role(key, index, len(groups))
             has_cards = bool(cards)
-            warmup, follow, deferred = (self.intro_drills(cards, ready, pool, paw, step, can_defer=not last)
+            can_defer = not last or (toe and not chunks and len(groups) < MAX_TOE_SESSIONS + 2)
+            warmup, follow, deferred = (self.intro_drills(cards, ready, pool, paw, step, can_defer=can_defer)
                                         if has_cards else ([], [], []))
+            if deferred and last:
+                groups.append([])
             if deferred:
                 # G7 langkah 2: pasangan karangan menunggu sesi berikutnya supaya kata baru sesi ini bisa dilatih
                 # lewat pasangan buatan (kata tanpa pengecoh yang layak dan belum punya kalimat).
@@ -1119,8 +1122,9 @@ class Builder:
             if d1 is not None:
                 d1['_warmup'] = (wi // 2, wi)
                 warmup.append(d1)
-            # Hitungan latihan mengikuti pemutar: soal tulis karangan tidak dihitung (G7 langkah 2).
-            uses = sum(w in practice_ids(e) for e in ready + warmup)
+            # Hitungan latihan mengikuti pemutar: soal tulis karangan tidak dihitung (G7 langkah 2), dan soal baca
+            # atau dengar karangan juga tidak, karena bisa dibuang G44 kalau pengecohnya tidak layak.
+            uses = sum(w in practice_ids(e) for e in ready + warmup if _sure(e))
             if uses < 2:
                 d2 = self.make_line_drill_for_word(w, ('L03', 'L02', 'L04', 'L06'), pool, paw, step)
                 if d2 is None:
@@ -1136,7 +1140,7 @@ class Builder:
             must = missing
             if missing and matches and can_defer:
                 # Kata yang hanya dilatih pasangan karangan ikut masuk pasangan buatan yang menggantikannya.
-                others = [e for e in ready + warmup + follow if e['kind'] != 'match']
+                others = [e for e in ready + warmup + follow if e['kind'] != 'match' and _sure(e)]
                 must = missing + [w for w in fresh_words if w not in missing
                                   and not any(w in practice_ids(e) for e in others)]
             if missing and (not matches or can_defer):
@@ -1604,6 +1608,11 @@ def practice_ids(exercise):
             if key not in out:
                 out.append(key)
     return out
+
+
+def _sure(exercise):
+    """Soal yang pasti tetap di sesinya: soal baca dan dengar karangan bisa dibuang G44 (`similar_choices`)."""
+    return not (exercise['kind'] in ('read', 'listen') and 'sig' not in exercise)
 
 
 SENTENCE_PUNCT = re.compile(r'[。？！?!]')
