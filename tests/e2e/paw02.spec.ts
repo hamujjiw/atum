@@ -1,4 +1,6 @@
-import { stepSessions } from '../../src/domain/pawDrill'
+import { sessionQuestions, stepSessions } from '../../src/domain/pawDrill'
+import { buildInterleavedCards } from '../../src/domain/pawInterleave'
+import { paw02Questions } from '../../src/screens/lesson/pawQuestions'
 import { dialogName } from './dialogName.ts'
 import { answerDrill, leaveSummary } from './pawDrill'
 import { expect, test, type Page } from './base'
@@ -141,59 +143,119 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
         ).toBeVisible()
         await capture('17-review')
       }
-      for (const card of session.cards) {
+      type CardUnit =
+        | { card: { kind: 'word'; itemId: string }; kind: 'word'; key: string }
+        | {
+            card: {
+              kind: 'pattern'
+              title: string
+              body: string
+              examples: { jp: string; meaning: string; audioText: string }[]
+            }
+            kind: 'pattern'
+            source: Extract<(typeof session.cards)[number], { pattern: unknown }>
+          }
+        | { card: { kind: 'word'; itemId: string }; kind: 'carrier'; carrier: string }
+      const stepQuestions = paw02Questions(step)
+      const cardUnits: CardUnit[] = session.cards.flatMap<CardUnit>((card) => {
         if ('words' in card) {
-          for (const key of card.words) {
-            await expect(page.getByText(paw02Words[key]!.jp, { exact: true })).toBeVisible()
-            if (key === 'who') await capture('01-word')
+          return card.words.map((key) => ({
+            card: { kind: 'word' as const, itemId: `vocab:paw-02:${key}` },
+            kind: 'word' as const,
+            key,
+          }))
+        }
+        if ('pattern' in card) {
+          return [
+            {
+              card: {
+                kind: 'pattern' as const,
+                title: card.title,
+                body: card.body.id,
+                examples: card.examples.map(({ jp, meaning }) => ({
+                  jp,
+                  meaning: meaning.id,
+                  audioText: jp,
+                })),
+              },
+              kind: 'pattern' as const,
+              source: card,
+            },
+          ]
+        }
+        return [
+          {
+            card: { kind: 'word' as const, itemId: `kanji:${paw02Carriers[card.carrier]!.char}` },
+            kind: 'carrier' as const,
+            carrier: card.carrier,
+          },
+        ]
+      })
+      const schedule = buildInterleavedCards(
+        cardUnits.map((unit) => unit.card),
+        sessionQuestions(stepQuestions, session.exercises),
+      )
+      const unitByCard = new Map<unknown, CardUnit>(cardUnits.map((unit) => [unit.card, unit]))
+      const playCardSlot = async (slot: number) => {
+        const batch = schedule.get(slot)
+        if (!batch) return
+        for (const item of batch) {
+          const unit = unitByCard.get(item)!
+          if (unit.kind === 'word') {
+            await expect(page.getByText(paw02Words[unit.key]!.jp, { exact: true })).toBeVisible()
+            if (unit.key === 'who') await capture('01-word')
+            await next()
+          } else if (unit.kind === 'pattern') {
+            const card = unit.source
+            await expect(page.getByRole('heading', { name: card.title })).toBeVisible()
+            const speaker = button(page, `Dengarkan ${card.examples[0]!.jp}`)
+            await expect(speaker).toBeVisible()
+            if (card.pattern === 'ask') {
+              const before = await page.evaluate(() => Reflect.get(window, 'pawClips'))
+              await speaker.click()
+              await expect
+                .poll(() => page.evaluate(() => Reflect.get(window, 'pawClips')))
+                .toBeGreaterThan(before)
+              expect(
+                await speaker.evaluate((element) => getComputedStyle(element).boxShadow),
+              ).not.toBe('none')
+            }
+            await capture(
+              { ask: '02', relation: '05', also: '08' }[card.pattern] + `-pattern-${card.pattern}`,
+            )
+            await next()
+          } else {
+            const carrier = paw02.carriers.find(({ word }) => word === unit.carrier)!
+            await expect(page.getByRole('heading', { name: 'Kanji baru' })).toBeVisible()
+            await expect(button(page, 'Dengarkan')).toHaveAttribute('title', 'Dengarkan')
+            await expect(button(page, 'Putar pelan')).toHaveCount(0)
+            await expect(
+              page
+                .locator('[lang="ja"]')
+                .filter({ hasText: new RegExp([...carrier.jp].join('[ぁ-ゖ]*'), 'u') })
+                .first(),
+            ).toBeVisible()
+            const example = page.getByText('Dipakai di', { exact: true })
+            if (carrier.char === carrier.jp) {
+              await expect(example).toHaveCount(0)
+              if (carrier.word === 'person')
+                await expect(page.locator('ruby rt')).toHaveText('ひと')
+              if (carrier.word === 'country')
+                await expect(page.locator('ruby rt')).toHaveText('くに')
+            } else {
+              await expect(example).toBeVisible()
+              await expect(page.locator('ruby rt').first()).toHaveText('な')
+              await expect(page.getByText('nama', { exact: true })).toHaveCount(1)
+            }
+            await capture(`10-kanji-${unit.carrier}`)
             await next()
           }
-        } else if ('pattern' in card) {
-          await expect(page.getByRole('heading', { name: card.title })).toBeVisible()
-          const speaker = button(page, `Dengarkan ${card.examples[0]!.jp}`)
-          await expect(speaker).toBeVisible()
-          if (card.pattern === 'ask') {
-            const before = await page.evaluate(() => Reflect.get(window, 'pawClips'))
-            await speaker.click()
-            await expect
-              .poll(() => page.evaluate(() => Reflect.get(window, 'pawClips')))
-              .toBeGreaterThan(before)
-            expect(
-              await speaker.evaluate((element) => getComputedStyle(element).boxShadow),
-            ).not.toBe('none')
-          }
-          await capture(
-            { ask: '02', relation: '05', also: '08' }[card.pattern] + `-pattern-${card.pattern}`,
-          )
-          await next()
-        } else {
-          const carrier = paw02.carriers.find(({ word }) => word === card.carrier)!
-          await expect(page.getByRole('heading', { name: 'Kanji baru' })).toBeVisible()
-          await expect(button(page, 'Dengarkan')).toHaveAttribute('title', 'Dengarkan')
-          await expect(button(page, 'Putar pelan')).toHaveCount(0)
-          await expect(
-            page
-              .locator('[lang="ja"]')
-              .filter({ hasText: new RegExp([...carrier.jp].join('[ぁ-ゖ]*'), 'u') })
-              .first(),
-          ).toBeVisible()
-          const example = page.getByText('Dipakai di', { exact: true })
-          if (carrier.char === carrier.jp) {
-            await expect(example).toHaveCount(0)
-            if (carrier.word === 'person') await expect(page.locator('ruby rt')).toHaveText('ひと')
-            if (carrier.word === 'country') await expect(page.locator('ruby rt')).toHaveText('くに')
-          } else {
-            await expect(example).toBeVisible()
-            await expect(page.locator('ruby rt').first()).toHaveText('な')
-            await expect(page.getByText('nama', { exact: true })).toHaveCount(1)
-          }
-          await capture(`10-kanji-${card.carrier}`)
-          await next()
         }
       }
       for (const [questionIndex, q] of session.exercises
         .map((key) => step.exercises.find((entry) => entry.key === key)!)
         .entries()) {
+        await playCardSlot(questionIndex)
         const progressValue = String(Math.round((100 * completeCount++) / total))
         await expect(progress()).toHaveAttribute('aria-valuenow', progressValue)
         await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)

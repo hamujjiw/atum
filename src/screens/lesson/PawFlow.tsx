@@ -151,6 +151,7 @@ export function PawFlow({
       questions={session.questions}
       items={items}
       fixedTeaching
+      interleaveCards
       centerExercises
       label={title}
       progressRange={

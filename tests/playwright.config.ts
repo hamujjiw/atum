@@ -64,7 +64,7 @@ export default defineConfig({
     },
     {
       name: 'webkit-paw-map',
-      testMatch: 'paw-map.spec.ts',
+      testMatch: /paw-(?:map|interleave)\.spec\.ts/,
       use: {
         ...devices['iPhone 13 Mini'],
         browserName: 'webkit',
