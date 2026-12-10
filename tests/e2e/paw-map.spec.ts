@@ -534,3 +534,34 @@ for (const admin of [false, true])
         page.getByRole('heading', { name: 'Konten pelajaran ini sedang disiapkan' }),
       ).toBeVisible()
     })
+
+test('akun migrasi: kata sesi sebelumnya yang belum pernah dilihat tampil sebagai Kata baru di sesi berikutnya', async ({
+  page,
+}) => {
+  // Keputusan bagian 1 (Sesi Paw, 10 Desember 2026): pembagian sesi bisa berubah di tengah jari, jadi kata sesi
+  // sebelumnya yang belum ada di hafalan dikenalkan di depan sesi sekarang (src/domain/pawMissed.ts).
+  const paw = JSON.parse(readFileSync('content/paw-01.json', 'utf8')) as {
+    words: { key: string; jp: string }[]
+    steps: { key: string; sessions: { cards: { words?: string[]; pattern?: string }[] }[] }[]
+  }
+  const [first, second] = paw.steps.find((step) => step.key === 'one')!.sessions
+  const words = (cards: { words?: string[] }[]) => cards.flatMap((card) => card.words ?? [])
+  const room = (second!.cards.some((card) => card.pattern) ? 2 : 3) - words(second!.cards).length
+  expect(room).toBeGreaterThan(0)
+  const [missed, ...seen] = words(first!.cards)
+  const state = accountState('migrated')
+  state.progress.lessons['paw-01:one'] = {
+    completedAt: null,
+    bestAccuracy: 1,
+    timesCompleted: 0,
+    sessionsDone: 1,
+  }
+  const now = Date.now()
+  for (const key of seen)
+    state.srs.items[`vocab:paw-01:${key}`] = { lvl: 1, due: now, ok: 1, ng: 0, last: now }
+  await seedAccount(page, state)
+  await page.goto('/pelajaran/paw-01?langkah=one')
+  await expect(page.getByRole('heading', { name: 'Kata baru', exact: true })).toBeVisible()
+  const jp = paw.words.find((word) => word.key === missed)!.jp
+  await expect(page.getByText(jp, { exact: true }).first()).toBeVisible()
+})
