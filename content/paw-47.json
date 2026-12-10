@@ -235,17 +235,17 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["osusume"],
-          "jp": "おすすめ",
+          "type": "L02",
+          "words": ["rekishi"],
+          "jp": "れきし",
           "choices": [
-            {
-              "id": "rekomendasi",
-              "en": "recommendation"
-            },
             {
               "id": "sejarah",
               "en": "history"
+            },
+            {
+              "id": "rekomendasi",
+              "en": "recommendation"
             },
             {
               "id": "tiket masuk, biaya masuk",
@@ -253,7 +253,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-01-l03"
+          "key": "one-02-l02"
         },
         {
           "kind": "drill",
@@ -279,16 +279,18 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["teien", "korakuen", "famous"],
+          "type": "L09",
+          "words": ["rekishi", "okayamajou", "ikeba", "good"],
           "trains": "nara",
           "meaning": {
-            "id": "Kalau soal taman tradisional, Korakuen yang terkenal.",
-            "en": "If it is a traditional garden, Korakuen is famous."
+            "id": "Kalau soal sejarah, sebaiknya ke Kastel Okayama.",
+            "en": "If you like history, you should go to Okayama Castle."
           },
-          "tokens": ["ていえん", "なら、", "後楽園", "が", "有名", "です"],
-          "distractors": ["おすすめ"],
-          "key": "one-11-l06"
+          "before": "れきしなら、岡山城",
+          "after": "行けばよいです",
+          "choices": ["へ", "は", "も"],
+          "answer": 0,
+          "key": "one-17-l09"
         },
         {
           "kind": "drill",
@@ -341,6 +343,24 @@
           "tokens": ["おみやげ", "なら、", "きびだんご", "が", "おすすめ", "です"],
           "distractors": ["置いて"],
           "key": "one-26-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["okayamajou", "dou", "ikeba", "good"],
+          "trains": "ba-ii",
+          "choiceTrains": ["ba-ii", "nara"],
+          "meaning": {
+            "id": "Sebaiknya bagaimana cara pergi ke Kastel Okayama?",
+            "en": "How should I get to Okayama Castle?"
+          },
+          "choices": [
+            "岡山城へどう行けばよいですか",
+            "後楽園へ何に乗ればよいですか",
+            "れきしなら、岡山城へ行けばよいです"
+          ],
+          "answer": 0,
+          "key": "one-38-l04"
         },
         {
           "kind": "drill",
@@ -545,14 +565,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["medicine", "drink-ta"],
-          "trains": "ta-hou-ga-ii",
+          "words": ["medicine", "drink-ta", "kitto", "naoru-v"],
+          "trains": "deshou-kamo",
           "meaning": {
-            "id": "Sebaiknya minum obat.",
-            "en": "You'd better take medicine."
+            "id": "Kalau minum obat, pasti akan sembuh.",
+            "en": "If you take medicine, you'll surely recover."
           },
           "before": "薬",
-          "after": "飲んだほうがいいです",
+          "after": "飲んだら、きっとなおるでしょう",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-86-l09"
@@ -569,6 +589,28 @@
           "tokens": ["急がなければ、", "時間", "に", "間に合いません"],
           "distractors": ["タオル"],
           "key": "one-74-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["rekishi"],
+          "jp": "れきし",
+          "choices": [
+            {
+              "id": "sejarah",
+              "en": "history"
+            },
+            {
+              "id": "rekomendasi",
+              "en": "recommendation"
+            },
+            {
+              "id": "tiket masuk, biaya masuk",
+              "en": "admission fee"
+            }
+          ],
+          "answer": 0,
+          "key": "one-87-l03"
         },
         {
           "kind": "drill",
@@ -625,15 +667,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["hokenshou", "motta"],
-          "trains": "ta-hou-ga-ii",
+          "words": ["onaka-itai", "coffee", "drink-nai"],
+          "trains": "nai-hou-ga-ii",
           "meaning": {
-            "id": "Sebaiknya membawa kartu asuransi.",
-            "en": "You'd better bring your health insurance card."
+            "id": "Karena sakit perut, sebaiknya jangan minum kopi.",
+            "en": "Since your stomach hurts, you'd better not drink coffee."
           },
-          "before": "ほけんしょう",
-          "after": "持ったほうがいいです",
-          "choices": ["を", "も", "の"],
+          "before": "おなかがいたいから、コーヒー",
+          "after": "飲まないほうがいいです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-91-l09"
         },
@@ -712,11 +754,11 @@
             }
           ],
           "exercises": [
-            "one-01-l03",
+            "one-02-l02",
             "s3-match-recommend",
             "one-13-l03",
             "s3-write-omiyage",
-            "one-11-l06",
+            "one-17-l09",
             "s3-write-atari",
             "one-03-l03",
             "one-12-l09"
@@ -726,14 +768,15 @@
           "cards": [],
           "exercises": [
             "one-26-l06",
-            "one-40-l09",
+            "one-38-l04",
             "one-28-l06",
-            "one-41-l04",
-            "one-43-l09",
+            "one-40-l09",
             "one-27-l06j",
+            "one-41-l04",
+            "one-29-l06j",
+            "one-43-l09",
             "one-44-l04",
             "one-46-l09",
-            "one-29-l06j",
             "one-47-l04",
             "one-49-l09"
           ]
@@ -746,8 +789,9 @@
             "one-73-l06j",
             "one-86-l09",
             "one-74-l06",
-            "one-88-l04",
+            "one-87-l03",
             "one-75-l06j",
+            "one-88-l04",
             "one-89-l02",
             "one-91-l09",
             "one-93-l04",
@@ -874,18 +918,6 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["renshuushimasu"],
-          "meaning": {
-            "id": "berlatih (sopan)",
-            "en": "to practice (polite)"
-          },
-          "choices": ["れんしゅうします", "見えます", "間に合います"],
-          "answer": 0,
-          "key": "two-130-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L03",
           "words": ["setooohashi"],
           "jp": "せとおおはし",
@@ -905,6 +937,19 @@
           ],
           "answer": 0,
           "key": "two-143-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["isogeba", "train", "maniamasu"],
+          "trains": "ba",
+          "meaning": {
+            "id": "Kalau buru-buru, masih sempat naik kereta.",
+            "en": "If we hurry, we will make the train."
+          },
+          "tokens": ["急げば、", "電車", "に", "間に合います"],
+          "distractors": ["そうなんだ"],
+          "key": "two-137-l06"
         },
         {
           "kind": "drill",
@@ -1162,6 +1207,19 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["okayama", "experience", "fueru-v", "every-day", "learn-masu"],
+          "trains": "youni",
+          "meaning": {
+            "id": "Supaya pengalaman di Okayama bertambah, saya belajar dari guru setiap hari.",
+            "en": "I learn from my teacher every day so my experience in Okayama grows."
+          },
+          "tokens": ["岡山", "で", "けいけん", "が", "ふえる", "ように、", "毎日", "習います"],
+          "distractors": ["読める"],
+          "key": "two-198-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L04",
           "words": ["atari"],
           "meaning": {
@@ -1170,7 +1228,7 @@
           },
           "choices": ["あたり", "はっきり", "おすすめ"],
           "answer": 0,
-          "key": "two-213-l04"
+          "key": "two-214-l04"
         },
         {
           "kind": "drill",
@@ -1183,7 +1241,7 @@
           },
           "tokens": ["岡山城", "へ", "どう", "行けば", "よい", "ですか"],
           "distractors": ["なれる"],
-          "key": "two-199-l06"
+          "key": "two-200-l06"
         },
         {
           "kind": "drill",
@@ -1223,7 +1281,12 @@
               "en": "clearly"
             }
           ],
-          "key": "two-200-l06j"
+          "key": "two-201-l06j"
+        },
+        {
+          "key": "two-197-l05",
+          "kind": "match",
+          "words": ["kikoeru", "osusume", "rekishi", "yomeru"]
         },
         {
           "kind": "drill",
@@ -1245,7 +1308,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-212-l03"
+          "key": "two-213-l03"
         },
         {
           "kind": "drill",
@@ -1258,7 +1321,7 @@
           },
           "tokens": ["入場料", "の", "きっぷ", "は", "どこ", "で", "買えば", "よい", "ですか"],
           "distractors": ["こえ"],
-          "key": "two-201-l06"
+          "key": "two-202-l06"
         },
         {
           "kind": "drill",
@@ -1270,7 +1333,203 @@
           },
           "choices": ["なれる", "ふえる", "決まる"],
           "answer": 0,
-          "key": "two-218-l04"
+          "key": "two-219-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["which-n", "bridge-n", "watareba", "good"],
+          "trains": "ba-ii",
+          "meaning": {
+            "id": "Sebaiknya menyeberangi jembatan yang mana?",
+            "en": "Which bridge should I cross?"
+          },
+          "tokens": ["どの", "橋", "を", "渡れば", "よい", "ですか"],
+          "distractors": ["はっきり"],
+          "key": "two-239-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["okayama", "experience", "fueru-v", "every-day", "learn-masu"],
+          "trains": "youni",
+          "jp": "岡山でけいけんがふえるように、毎日習います",
+          "meaning": {
+            "id": "Supaya pengalaman di Okayama bertambah, saya belajar dari guru setiap hari.",
+            "en": "I learn from my teacher every day so my experience in Okayama grows."
+          },
+          "decoys": [
+            {
+              "id": "suara",
+              "en": "voice"
+            }
+          ],
+          "key": "two-240-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["atari"],
+          "jp": "あたり",
+          "choices": [
+            {
+              "id": "sekitar sini, daerah sekitar",
+              "en": "around here, vicinity"
+            },
+            {
+              "id": "dengan jelas",
+              "en": "clearly"
+            },
+            {
+              "id": "rekomendasi",
+              "en": "recommendation"
+            }
+          ],
+          "answer": 0,
+          "key": "two-253-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bridge-n", "watareba", "okayamajou", "miemasu"],
+          "trains": "ba",
+          "meaning": {
+            "id": "Kalau menyeberangi jembatan, Kastel Okayama akan terlihat.",
+            "en": "If you cross the bridge, you will see Okayama Castle."
+          },
+          "tokens": ["橋", "を", "渡れば、", "岡山城", "が", "見えます"],
+          "distractors": ["れんしゅうします"],
+          "key": "two-241-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["fueru-v"],
+          "meaning": {
+            "id": "bertambah",
+            "en": "to increase"
+          },
+          "choices": ["ふえる", "なれる", "あたたかくする"],
+          "answer": 0,
+          "key": "two-254-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["traffic-light", "right", "magareba", "park", "aru-masu"],
+          "trains": "ba",
+          "jp": "しんごうを右へまがれば、公園があります",
+          "meaning": {
+            "id": "Kalau belok kanan di lampu lalu lintas, ada taman.",
+            "en": "If you turn right at the traffic light, there is a park."
+          },
+          "decoys": [
+            {
+              "id": "dengan jelas",
+              "en": "clearly"
+            }
+          ],
+          "key": "two-242-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["setooohashi"],
+          "jp": "せとおおはし",
+          "choices": [
+            {
+              "id": "Jembatan Seto Ohashi",
+              "en": "Seto Ohashi Bridge"
+            },
+            {
+              "id": "dengan jelas",
+              "en": "clearly"
+            },
+            {
+              "id": "sewa sepeda",
+              "en": "rental bicycle"
+            }
+          ],
+          "answer": 0,
+          "key": "two-255-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["koe"],
+          "jp": "こえ",
+          "choices": [
+            {
+              "id": "suara",
+              "en": "voice"
+            },
+            {
+              "id": "dengan jelas",
+              "en": "clearly"
+            },
+            {
+              "id": "sejarah",
+              "en": "history"
+            }
+          ],
+          "answer": 0,
+          "key": "two-258-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["watareba"],
+          "meaning": {
+            "id": "kalau menyeberang",
+            "en": "if you cross"
+          },
+          "choices": ["渡れば", "乗れば", "まがれば"],
+          "answer": 0,
+          "key": "two-259-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["benkyou"],
+          "jp": "勉強",
+          "choices": [
+            {
+              "id": "belajar (kata benda)",
+              "en": "study"
+            },
+            {
+              "id": "dengan jelas",
+              "en": "clearly"
+            },
+            {
+              "id": "suara",
+              "en": "voice"
+            }
+          ],
+          "answer": 0,
+          "key": "two-260-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["magareba"],
+          "jp": "まがれば",
+          "choices": [
+            {
+              "id": "kalau belok",
+              "en": "if you turn"
+            },
+            {
+              "id": "kalau naik",
+              "en": "if you ride"
+            },
+            {
+              "id": "kalau menyeberang",
+              "en": "if you cross"
+            }
+          ],
+          "answer": 0,
+          "key": "two-267-l03"
         }
       ],
       "sessions": [
@@ -1317,8 +1576,8 @@
             "two-131-l05",
             "two-135-l02",
             "s1-write-youni",
-            "two-130-l04",
             "two-143-l03",
+            "two-137-l06",
             "two-140-l02",
             "two-147-l03"
           ]
@@ -1352,14 +1611,32 @@
           ],
           "exercises": [
             "two-195-l03",
-            "two-213-l04",
-            "two-199-l06",
+            "two-198-l06",
+            "two-214-l04",
+            "two-200-l06",
             "two-196-l02",
-            "two-200-l06j",
+            "two-201-l06j",
+            "two-197-l05",
+            "two-213-l03",
+            "two-202-l06",
+            "two-219-l04"
+          ]
+        },
+        {
+          "cards": [],
+          "exercises": [
+            "two-239-l06",
             "s1-match-progress",
-            "two-212-l03",
-            "two-201-l06",
-            "two-218-l04"
+            "two-240-l06j",
+            "two-253-l03",
+            "two-241-l06",
+            "two-254-l04",
+            "two-242-l06j",
+            "two-255-l02",
+            "two-258-l03",
+            "two-259-l04",
+            "two-260-l02",
+            "two-267-l03"
           ]
         }
       ]
@@ -1460,19 +1737,6 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["bridge-n", "watareba", "okayamajou", "miemasu"],
-          "trains": "ba",
-          "meaning": {
-            "id": "Kalau menyeberangi jembatan, Kastel Okayama akan terlihat.",
-            "en": "If you cross the bridge, you will see Okayama Castle."
-          },
-          "tokens": ["橋", "を", "渡れば、", "岡山城", "が", "見えます"],
-          "distractors": ["れきし"],
-          "key": "three-243-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
           "words": ["hakkiri"],
           "jp": "はっきり",
@@ -1491,32 +1755,21 @@
             }
           ],
           "answer": 0,
-          "key": "three-245-l02"
+          "key": "three-294-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["traffic-light", "right", "magareba", "park", "aru-masu"],
-          "trains": "ba",
+          "words": ["korakuen", "what", "noreba", "good"],
+          "trains": "ba-ii",
           "meaning": {
-            "id": "Kalau belok kanan di lampu lalu lintas, ada taman.",
-            "en": "If you turn right at the traffic light, there is a park."
+            "id": "Sebaiknya naik apa untuk pergi ke Korakuen?",
+            "en": "What should I take to go to Korakuen?"
           },
-          "tokens": ["しんごう", "を", "右", "へ", "まがれば、", "公園", "が", "あります"],
+          "tokens": ["後楽園", "へ", "何", "に", "乗れば", "よい", "ですか"],
           "distractors": ["れきし"],
-          "key": "three-247-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["fueru-v"],
-          "meaning": {
-            "id": "bertambah",
-            "en": "to increase"
-          },
-          "choices": ["ふえる", "なれる", "あたたかくする"],
-          "answer": 0,
-          "key": "three-274-l04"
+          "alternatives": [["何", "に", "後楽園", "へ", "乗れば", "よい", "ですか"]],
+          "key": "three-295-l06"
         },
         {
           "kind": "drill",
@@ -1538,166 +1791,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-295-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["korakuen", "what", "noreba", "good"],
-          "trains": "ba-ii",
-          "meaning": {
-            "id": "Sebaiknya naik apa untuk pergi ke Korakuen?",
-            "en": "What should I take to go to Korakuen?"
-          },
-          "tokens": ["後楽園", "へ", "何", "に", "乗れば", "よい", "ですか"],
-          "distractors": ["れきし"],
-          "alternatives": [["何", "に", "後楽園", "へ", "乗れば", "よい", "ですか"]],
-          "key": "three-261-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["watareba"],
-          "meaning": {
-            "id": "kalau menyeberang",
-            "en": "if you cross"
-          },
-          "choices": ["渡れば", "乗れば", "まがれば"],
-          "answer": 0,
-          "key": "three-276-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["okayama", "experience", "fueru-v", "every-day", "learn-masu"],
-          "trains": "youni",
-          "jp": "岡山でけいけんがふえるように、毎日習います",
-          "meaning": {
-            "id": "Supaya pengalaman di Okayama bertambah, saya belajar dari guru setiap hari.",
-            "en": "I learn from my teacher every day so my experience in Okayama grows."
-          },
-          "decoys": [
-            {
-              "id": "rekomendasi",
-              "en": "recommendation"
-            }
-          ],
-          "key": "three-262-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["okayamajou", "dou", "ikeba", "good"],
-          "trains": "ba-ii",
-          "choiceTrains": ["ba-ii", "nara"],
-          "jp": "岡山城へどう行けばよいですか",
-          "choices": [
-            "岡山城へどう行けばよいですか",
-            "後楽園へ何に乗ればよいですか",
-            "れきしなら、岡山城へ行けばよいです"
-          ],
-          "answer": 0,
-          "key": "three-292-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["fever", "aru-masu", "murishinai"],
-          "trains": "nai-hou-ga-ii",
-          "meaning": {
-            "id": "Karena demam, sebaiknya jangan memaksakan diri.",
-            "en": "Since you have a fever, you'd better not overdo it."
-          },
-          "tokens": ["熱", "が", "あります", "から、", "むりしない", "ほうがいいです"],
-          "distractors": ["れきし"],
-          "key": "three-263-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["magareba"],
-          "meaning": {
-            "id": "kalau belok",
-            "en": "if you turn"
-          },
-          "choices": ["まがれば", "乗れば", "渡れば"],
-          "answer": 0,
-          "key": "three-278-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["koe"],
-          "jp": "こえ",
-          "choices": [
-            {
-              "id": "suara",
-              "en": "voice"
-            },
-            {
-              "id": "dengan jelas",
-              "en": "clearly"
-            },
-            {
-              "id": "sejarah",
-              "en": "history"
-            }
-          ],
-          "answer": 0,
-          "key": "three-293-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["today", "dekakenai"],
-          "trains": "nai-hou-ga-ii",
-          "meaning": {
-            "id": "Hari ini sebaiknya jangan keluar rumah.",
-            "en": "You'd better not go out today."
-          },
-          "tokens": ["今日", "は", "出かけない", "ほうがいいです"],
-          "distractors": ["こえ"],
-          "key": "three-296-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["fueru-v"],
-          "jp": "ふえる",
-          "choices": [
-            {
-              "id": "bertambah",
-              "en": "to increase"
-            },
-            {
-              "id": "terbiasa",
-              "en": "to get used to"
-            },
-            {
-              "id": "menghangatkan diri",
-              "en": "to keep warm"
-            }
-          ],
-          "answer": 0,
-          "key": "three-309-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["traffic-light", "right", "magareba", "park", "aru-masu"],
-          "trains": "ba",
-          "jp": "しんごうを右へまがれば、公園があります",
-          "meaning": {
-            "id": "Kalau belok kanan di lampu lalu lintas, ada taman.",
-            "en": "If you turn right at the traffic light, there is a park."
-          },
-          "decoys": [
-            {
-              "id": "sejarah",
-              "en": "history"
-            }
-          ],
-          "key": "three-297-l06j"
+          "key": "three-297-l02"
         },
         {
           "kind": "drill",
@@ -1709,94 +1803,7 @@
           },
           "choices": ["間に合います", "れんしゅうします", "見えます"],
           "answer": 0,
-          "key": "three-310-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kaze-cold", "kurashiki", "go-nai"],
-          "trains": "nai-hou-ga-ii",
-          "meaning": {
-            "id": "Karena masuk angin, sebaiknya jangan pergi ke Kurashiki.",
-            "en": "Since you have a cold, you'd better not go to Kurashiki."
-          },
-          "tokens": ["かぜ", "だから、", "くらしき", "へ", "行かない", "ほうがいいです"],
-          "distractors": ["おすすめ"],
-          "key": "three-298-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["setooohashi"],
-          "jp": "せとおおはし",
-          "choices": [
-            {
-              "id": "Jembatan Seto Ohashi",
-              "en": "Seto Ohashi Bridge"
-            },
-            {
-              "id": "dengan jelas",
-              "en": "clearly"
-            },
-            {
-              "id": "sewa sepeda",
-              "en": "rental bicycle"
-            }
-          ],
-          "answer": 0,
-          "key": "three-311-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["korakuen", "what", "noreba", "good"],
-          "trains": "ba-ii",
-          "jp": "後楽園へ何に乗ればよいですか",
-          "meaning": {
-            "id": "Sebaiknya naik apa untuk pergi ke Korakuen?",
-            "en": "What should I take to go to Korakuen?"
-          },
-          "decoys": [
-            {
-              "id": "sejarah",
-              "en": "history"
-            }
-          ],
-          "key": "three-299-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["atari"],
-          "jp": "あたり",
-          "choices": [
-            {
-              "id": "sekitar sini, daerah sekitar",
-              "en": "around here, vicinity"
-            },
-            {
-              "id": "dengan jelas",
-              "en": "clearly"
-            },
-            {
-              "id": "rekomendasi",
-              "en": "recommendation"
-            }
-          ],
-          "answer": 0,
-          "key": "three-313-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["miemasu"],
-          "meaning": {
-            "id": "terlihat",
-            "en": "is visible"
-          },
-          "choices": ["見えます", "れんしゅうします", "間に合います"],
-          "answer": 0,
-          "key": "three-314-l04"
+          "key": "three-328-l04"
         },
         {
           "kind": "drill",
@@ -1818,7 +1825,125 @@
             }
           ],
           "answer": 0,
-          "key": "three-315-l02"
+          "key": "three-349-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["fever", "aru-masu", "murishinai"],
+          "trains": "nai-hou-ga-ii",
+          "meaning": {
+            "id": "Karena demam, sebaiknya jangan memaksakan diri.",
+            "en": "Since you have a fever, you'd better not overdo it."
+          },
+          "tokens": ["熱", "が", "あります", "から、", "むりしない", "ほうがいいです"],
+          "distractors": ["れきし"],
+          "key": "three-315-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["miemasu"],
+          "meaning": {
+            "id": "terlihat",
+            "en": "is visible"
+          },
+          "choices": ["見えます", "れんしゅうします", "間に合います"],
+          "answer": 0,
+          "key": "three-330-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["korakuen", "what", "noreba", "good"],
+          "trains": "ba-ii",
+          "jp": "後楽園へ何に乗ればよいですか",
+          "meaning": {
+            "id": "Sebaiknya naik apa untuk pergi ke Korakuen?",
+            "en": "What should I take to go to Korakuen?"
+          },
+          "decoys": [
+            {
+              "id": "sejarah",
+              "en": "history"
+            }
+          ],
+          "key": "three-316-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["okayamajou", "dou", "ikeba", "good"],
+          "trains": "ba-ii",
+          "choiceTrains": ["ba-ii", "nara"],
+          "jp": "岡山城へどう行けばよいですか",
+          "choices": [
+            "岡山城へどう行けばよいですか",
+            "後楽園へ何に乗ればよいですか",
+            "れきしなら、岡山城へ行けばよいです"
+          ],
+          "answer": 0,
+          "key": "three-346-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["today", "dekakenai"],
+          "trains": "nai-hou-ga-ii",
+          "meaning": {
+            "id": "Hari ini sebaiknya jangan keluar rumah.",
+            "en": "You'd better not go out today."
+          },
+          "tokens": ["今日", "は", "出かけない", "ほうがいいです"],
+          "distractors": ["こえ"],
+          "key": "three-317-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nyuujouryou"],
+          "meaning": {
+            "id": "tiket masuk, biaya masuk",
+            "en": "admission fee"
+          },
+          "choices": ["入場料", "はっきり", "おすすめ"],
+          "answer": 0,
+          "key": "three-332-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["fueru-v"],
+          "jp": "ふえる",
+          "choices": [
+            {
+              "id": "bertambah",
+              "en": "to increase"
+            },
+            {
+              "id": "terbiasa",
+              "en": "to get used to"
+            },
+            {
+              "id": "menghangatkan diri",
+              "en": "to keep warm"
+            }
+          ],
+          "answer": 0,
+          "key": "three-347-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kaze-cold", "kurashiki", "go-nai"],
+          "trains": "nai-hou-ga-ii",
+          "meaning": {
+            "id": "Karena masuk angin, sebaiknya jangan pergi ke Kurashiki.",
+            "en": "Since you have a cold, you'd better not go to Kurashiki."
+          },
+          "tokens": ["かぜ", "だから、", "くらしき", "へ", "行かない", "ほうがいいです"],
+          "distractors": ["おすすめ"],
+          "key": "three-350-l06"
         },
         {
           "kind": "drill",
@@ -1840,19 +1965,170 @@
             }
           ],
           "answer": 0,
-          "key": "three-317-l03"
+          "key": "three-363-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tomorrow", "probably", "hareru-v"],
+          "trains": "deshou-kamo",
+          "meaning": {
+            "id": "Besok kemungkinan besar akan cerah.",
+            "en": "Tomorrow it will probably clear up."
+          },
+          "tokens": ["明日", "は", "多分", "晴れる", "でしょう"],
+          "distractors": ["読める"],
+          "key": "three-351-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nyuujouryou"],
+          "words": ["panfuretto"],
           "meaning": {
-            "id": "tiket masuk, biaya masuk",
-            "en": "admission fee"
+            "id": "brosur, pamflet",
+            "en": "brochure, pamphlet"
           },
-          "choices": ["入場料", "はっきり", "おすすめ"],
+          "choices": ["パンフレット", "はっきり", "レンタサイクル"],
           "answer": 0,
-          "key": "three-318-l04"
+          "key": "three-364-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["moshikashitara", "rain", "fall-v"],
+          "trains": "deshou-kamo",
+          "meaning": {
+            "id": "Jangan-jangan nanti turun hujan.",
+            "en": "It might rain by any chance."
+          },
+          "tokens": ["もしかしたら", "雨", "が", "降る", "かもしれません"],
+          "distractors": ["こえ"],
+          "key": "three-352-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["atari"],
+          "jp": "あたり",
+          "choices": [
+            {
+              "id": "sekitar sini, daerah sekitar",
+              "en": "around here, vicinity"
+            },
+            {
+              "id": "dengan jelas",
+              "en": "clearly"
+            },
+            {
+              "id": "rekomendasi",
+              "en": "recommendation"
+            }
+          ],
+          "answer": 0,
+          "key": "three-365-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["travel", "enki"],
+          "trains": "deshou-kamo",
+          "meaning": {
+            "id": "Perjalanannya mungkin ditunda.",
+            "en": "The trip might be postponed."
+          },
+          "tokens": ["旅行", "は", "えんき", "かもしれません"],
+          "distractors": ["おすすめ"],
+          "key": "three-353-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["maniamasu"],
+          "jp": "間に合います",
+          "choices": [
+            {
+              "id": "sempat, tepat waktu (sopan)",
+              "en": "will make it in time"
+            },
+            {
+              "id": "berlatih (sopan)",
+              "en": "to practice (polite)"
+            },
+            {
+              "id": "terlihat",
+              "en": "is visible"
+            }
+          ],
+          "answer": 0,
+          "key": "three-367-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["koinrokkaa"],
+          "meaning": {
+            "id": "loker koin",
+            "en": "coin locker"
+          },
+          "choices": ["コインロッカー", "はっきり", "れきし"],
+          "answer": 0,
+          "key": "three-368-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["watareba"],
+          "jp": "渡れば",
+          "choices": [
+            {
+              "id": "kalau menyeberang",
+              "en": "if you cross"
+            },
+            {
+              "id": "kalau naik",
+              "en": "if you ride"
+            },
+            {
+              "id": "kalau belok",
+              "en": "if you turn"
+            }
+          ],
+          "answer": 0,
+          "key": "three-369-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["miemasu"],
+          "jp": "見えます",
+          "choices": [
+            {
+              "id": "terlihat",
+              "en": "is visible"
+            },
+            {
+              "id": "berlatih (sopan)",
+              "en": "to practice (polite)"
+            },
+            {
+              "id": "sempat, tepat waktu (sopan)",
+              "en": "will make it in time"
+            }
+          ],
+          "answer": 0,
+          "key": "three-371-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["rentasaikuru"],
+          "meaning": {
+            "id": "sewa sepeda",
+            "en": "rental bicycle"
+          },
+          "choices": ["レンタサイクル", "はっきり", "勉強"],
+          "answer": 0,
+          "key": "three-372-l04"
         }
       ],
       "sessions": [
@@ -1867,13 +2143,13 @@
           ],
           "exercises": [
             "s3-carrier-渡",
-            "s3-write-a",
-            "three-243-l06",
             "s3-match-1",
+            "three-294-l02",
+            "s3-write-a",
             "s3-carrier-園",
             "s3-write-b",
-            "three-245-l02",
-            "three-247-l06"
+            "three-295-l06",
+            "three-297-l02"
           ]
         },
         {
@@ -1887,34 +2163,34 @@
           ],
           "exercises": [
             "s3-carrier-習",
-            "three-274-l04",
-            "three-295-l02",
+            "three-328-l04",
+            "three-349-l02",
             "s3-carrier-勉",
             "s3-write-a2",
-            "three-261-l06",
-            "three-276-l04",
-            "three-262-l06j",
-            "three-292-l02j",
-            "three-263-l06",
-            "three-278-l04",
-            "three-293-l03"
+            "three-315-l06",
+            "three-330-l04",
+            "three-316-l06j",
+            "three-346-l02j",
+            "three-317-l06",
+            "three-332-l04",
+            "three-347-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-296-l06",
-            "three-309-l03",
-            "three-297-l06j",
-            "three-310-l04",
-            "three-298-l06",
-            "three-311-l02",
-            "three-299-l06j",
-            "three-313-l03",
-            "three-314-l04",
-            "three-315-l02",
-            "three-317-l03",
-            "three-318-l04"
+            "three-350-l06",
+            "three-363-l03",
+            "three-351-l06",
+            "three-364-l04",
+            "three-352-l06",
+            "three-365-l02",
+            "three-353-l06",
+            "three-367-l03",
+            "three-368-l04",
+            "three-369-l02",
+            "three-371-l03",
+            "three-372-l04"
           ]
         }
       ]
@@ -2159,88 +2435,6 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["moshikashitara", "rain", "fall-v"],
-          "trains": "deshou-kamo",
-          "meaning": {
-            "id": "Jangan-jangan nanti turun hujan.",
-            "en": "It might rain by any chance."
-          },
-          "tokens": ["もしかしたら", "雨", "が", "降る", "かもしれません"],
-          "distractors": ["こえ"],
-          "key": "four-355-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["travel", "enki"],
-          "trains": "deshou-kamo",
-          "meaning": {
-            "id": "Perjalanannya mungkin ditunda.",
-            "en": "The trip might be postponed."
-          },
-          "tokens": ["旅行", "は", "えんき", "かもしれません"],
-          "distractors": ["おすすめ"],
-          "key": "four-369-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["panfuretto"],
-          "meaning": {
-            "id": "brosur, pamflet",
-            "en": "brochure, pamphlet"
-          },
-          "choices": ["パンフレット", "はっきり", "レンタサイクル"],
-          "answer": 0,
-          "key": "four-370-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["magareba"],
-          "jp": "まがれば",
-          "choices": [
-            {
-              "id": "kalau belok",
-              "en": "if you turn"
-            },
-            {
-              "id": "kalau naik",
-              "en": "if you ride"
-            },
-            {
-              "id": "kalau menyeberang",
-              "en": "if you cross"
-            }
-          ],
-          "answer": 0,
-          "key": "four-392-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["watareba"],
-          "jp": "渡れば",
-          "choices": [
-            {
-              "id": "kalau menyeberang",
-              "en": "if you cross"
-            },
-            {
-              "id": "kalau naik",
-              "en": "if you ride"
-            },
-            {
-              "id": "kalau belok",
-              "en": "if you turn"
-            }
-          ],
-          "answer": 0,
-          "key": "four-394-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["medicine", "drink-ta", "kitto", "naoru-v"],
           "trains": "deshou-kamo",
           "meaning": {
@@ -2249,32 +2443,71 @@
           },
           "tokens": ["薬", "を", "飲んだ", "ら、", "きっと", "なおる", "でしょう"],
           "distractors": ["れんしゅうします"],
-          "key": "four-371-l06"
+          "key": "four-406-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["onaka-itai", "coffee", "drink-nai"],
+          "trains": "nai-hou-ga-ii",
+          "meaning": {
+            "id": "Karena sakit perut, sebaiknya jangan minum kopi.",
+            "en": "Since your stomach hurts, you'd better not drink coffee."
+          },
+          "tokens": ["おなかがいたい", "から、", "コーヒー", "は", "飲まない", "ほうがいいです"],
+          "distractors": ["勉強"],
+          "key": "four-409-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["guai-warui", "dekakenai"],
+          "trains": "nai-hou-ga-ii",
+          "meaning": {
+            "id": "Karena tidak enak badan, sebaiknya jangan keluar rumah.",
+            "en": "Since you feel unwell, you'd better not go out."
+          },
+          "tokens": ["ぐあいがわるい", "から、", "出かけない", "ほうがいいです"],
+          "distractors": ["読める"],
+          "key": "four-423-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["koinrokkaa"],
+          "words": ["noreba"],
           "meaning": {
-            "id": "loker koin",
-            "en": "coin locker"
+            "id": "kalau naik",
+            "en": "if you ride"
           },
-          "choices": ["コインロッカー", "はっきり", "れきし"],
+          "choices": ["乗れば", "まがれば", "渡れば"],
           "answer": 0,
-          "key": "four-372-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["osusume"],
-          "jp": "おすすめ",
-          "choices": ["おすすめ", "はっきり", "レンタサイクル"],
-          "answer": 0,
-          "key": "four-395-l02j"
+          "key": "four-424-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["nyuujouryou"],
+          "jp": "入場料",
+          "choices": [
+            {
+              "id": "tiket masuk, biaya masuk",
+              "en": "admission fee"
+            },
+            {
+              "id": "dengan jelas",
+              "en": "clearly"
+            },
+            {
+              "id": "rekomendasi",
+              "en": "recommendation"
+            }
+          ],
+          "answer": 0,
+          "key": "four-446-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["maniamasu"],
           "jp": "間に合います",
           "choices": [
@@ -2292,58 +2525,92 @@
             }
           ],
           "answer": 0,
-          "key": "four-397-l03"
+          "key": "four-448-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["onaka-itai", "coffee", "drink-nai"],
-          "trains": "nai-hou-ga-ii",
+          "words": ["kibidango", "make-te"],
+          "trains": "te-mimasu",
           "meaning": {
-            "id": "Karena sakit perut, sebaiknya jangan minum kopi.",
-            "en": "Since your stomach hurts, you'd better not drink coffee."
+            "id": "Saya akan mencoba membuat kibidango.",
+            "en": "I'll try making kibidango."
           },
-          "tokens": ["おなかがいたい", "から、", "コーヒー", "は", "飲まない", "ほうがいいです"],
-          "distractors": ["勉強"],
-          "key": "four-373-l06"
+          "tokens": ["きびだんご", "を", "作って", "みます"],
+          "distractors": ["読める"],
+          "key": "four-425-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["rentasaikuru"],
+          "words": ["irereba"],
           "meaning": {
-            "id": "sewa sepeda",
-            "en": "rental bicycle"
+            "id": "kalau menaruh di dalam",
+            "en": "if you put it in"
           },
-          "choices": ["レンタサイクル", "はっきり", "勉強"],
+          "choices": ["入れれば", "まがれば", "渡れば"],
           "answer": 0,
-          "key": "four-374-l04"
+          "key": "four-426-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["magareba"],
-          "jp": "まがれば",
-          "choices": [
-            {
-              "id": "kalau belok",
-              "en": "if you turn"
-            },
-            {
-              "id": "kalau naik",
-              "en": "if you ride"
-            },
-            {
-              "id": "kalau menyeberang",
-              "en": "if you cross"
-            }
-          ],
+          "words": ["osusume"],
+          "jp": "おすすめ",
+          "choices": ["おすすめ", "はっきり", "レンタサイクル"],
           "answer": 0,
-          "key": "four-399-l02"
+          "key": "four-449-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["panfuretto"],
+          "jp": "パンフレット",
+          "choices": [
+            {
+              "id": "brosur, pamflet",
+              "en": "brochure, pamphlet"
+            },
+            {
+              "id": "dengan jelas",
+              "en": "clearly"
+            },
+            {
+              "id": "sewa sepeda",
+              "en": "rental bicycle"
+            }
+          ],
+          "answer": 0,
+          "key": "four-451-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sekkaku", "naoshima", "go-te"],
+          "trains": "te-mimasu",
+          "meaning": {
+            "id": "Mumpung ada kesempatan, saya akan mencoba pergi ke Naoshima.",
+            "en": "Since we're here, I'll try going to Naoshima."
+          },
+          "tokens": ["せっかく", "だから、", "なおしま", "へ", "行って", "みます"],
+          "distractors": ["れきし"],
+          "key": "four-427-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kaze-cold"],
+          "meaning": {
+            "id": "masuk angin, flu ringan",
+            "en": "a cold"
+          },
+          "choices": ["かぜ", "はっきり", "おすすめ"],
+          "answer": 0,
+          "key": "four-428-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["miemasu"],
           "jp": "見えます",
           "choices": [
@@ -2361,7 +2628,29 @@
             }
           ],
           "answer": 0,
-          "key": "four-402-l03"
+          "key": "four-453-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["koinrokkaa"],
+          "jp": "コインロッカー",
+          "choices": [
+            {
+              "id": "loker koin",
+              "en": "coin locker"
+            },
+            {
+              "id": "dengan jelas",
+              "en": "clearly"
+            },
+            {
+              "id": "sejarah",
+              "en": "history"
+            }
+          ],
+          "answer": 0,
+          "key": "four-456-l03"
         }
       ],
       "sessions": [
@@ -2371,28 +2660,29 @@
             "s4-write-b",
             "s4-listen-mix",
             "s4-write-a",
-            "s4-match-1",
+            "four-406-l06",
             "s4-write-a2",
+            "s4-match-1",
             "s4-read-mix",
             "s4-write-b2",
-            "four-355-l06"
+            "four-409-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-369-l06",
-            "four-370-l04",
-            "four-392-l03",
-            "four-394-l02",
-            "four-371-l06",
-            "four-372-l04",
-            "four-395-l02j",
-            "four-397-l03",
-            "four-373-l06",
-            "four-374-l04",
-            "four-399-l02",
-            "four-402-l03"
+            "four-423-l06",
+            "four-424-l04",
+            "four-446-l03",
+            "four-448-l02",
+            "four-425-l06",
+            "four-426-l04",
+            "four-449-l02j",
+            "four-451-l03",
+            "four-427-l06",
+            "four-428-l04",
+            "four-453-l02",
+            "four-456-l03"
           ]
         }
       ]
@@ -2544,50 +2834,52 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["guai-warui", "dekakenai"],
-          "trains": "nai-hou-ga-ii",
+          "words": ["medicine", "drink-ta"],
+          "trains": "ta-hou-ga-ii",
           "meaning": {
-            "id": "Karena tidak enak badan, sebaiknya jangan keluar rumah.",
-            "en": "Since you feel unwell, you'd better not go out."
+            "id": "Sebaiknya minum obat.",
+            "en": "You'd better take medicine."
           },
-          "tokens": ["ぐあいがわるい", "から、", "出かけない", "ほうがいいです"],
+          "tokens": ["薬", "を", "飲んだ", "ほうがいいです"],
           "distractors": ["読める"],
-          "key": "palm-413-l06"
+          "key": "palm-467-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["seki"],
+          "meaning": {
+            "id": "batuk",
+            "en": "cough"
+          },
+          "choices": ["せき", "はっきり", "レンタサイクル"],
+          "answer": 0,
+          "key": "palm-477-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kibidango", "make-te"],
-          "trains": "te-mimasu",
+          "words": ["today", "slowly", "yasunda"],
+          "trains": "ta-hou-ga-ii",
           "meaning": {
-            "id": "Saya akan mencoba membuat kibidango.",
-            "en": "I'll try making kibidango."
+            "id": "Hari ini sebaiknya beristirahat pelan-pelan.",
+            "en": "You'd better rest well today."
           },
-          "tokens": ["きびだんご", "を", "作って", "みます"],
-          "distractors": ["読める"],
-          "key": "palm-414-l06"
+          "tokens": ["今日", "は", "ゆっくり", "休んだ", "ほうがいいです"],
+          "distractors": ["れきし"],
+          "key": "palm-468-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["maniamasu"],
-          "jp": "間に合います",
-          "choices": [
-            {
-              "id": "sempat, tepat waktu (sopan)",
-              "en": "will make it in time"
-            },
-            {
-              "id": "berlatih (sopan)",
-              "en": "to practice (polite)"
-            },
-            {
-              "id": "terlihat",
-              "en": "is visible"
-            }
-          ],
+          "type": "L04",
+          "words": ["taionkei"],
+          "meaning": {
+            "id": "termometer",
+            "en": "thermometer"
+          },
+          "choices": ["体温計", "はっきり", "勉強"],
           "answer": 0,
-          "key": "palm-424-l02"
+          "key": "palm-482-l04"
         }
       ],
       "sessions": [
@@ -2595,13 +2887,14 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-413-l06",
+            "palm-467-l06",
             "palm-write-b",
-            "palm-414-l06",
+            "palm-477-l04",
             "palm-write-a2",
-            "palm-424-l02",
-            "palm-write-b2"
+            "palm-listen",
+            "palm-468-l06",
+            "palm-write-b2",
+            "palm-482-l04"
           ]
         }
       ]
@@ -2766,6 +3059,30 @@
         },
         {
           "kind": "drill",
+          "type": "L02",
+          "words": ["which-n", "bridge-n", "watareba", "good"],
+          "trains": "ba-ii",
+          "choiceTrains": ["ba-ii", "nara"],
+          "jp": "どの橋を渡ればよいですか",
+          "choices": [
+            {
+              "id": "Sebaiknya menyeberangi jembatan yang mana?",
+              "en": "Which bridge should I cross?"
+            },
+            {
+              "id": "Sebaiknya naik apa untuk pergi ke Korakuen?",
+              "en": "What should I take to go to Korakuen?"
+            },
+            {
+              "id": "Ke Kastel Okayama lebih dekat lewat jembatan.",
+              "en": "To Okayama Castle, crossing the bridge is closer."
+            }
+          ],
+          "answer": 0,
+          "key": "review-497-l02"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["okayamajou", "go-v", "bridge-n", "watareba", "near"],
           "trains": "nara",
@@ -2775,7 +3092,7 @@
           },
           "tokens": ["岡山城", "へ", "行く", "なら、", "橋", "を", "渡れば", "近く", "です"],
           "distractors": ["れんしゅうします"],
-          "key": "review-455-l06"
+          "key": "review-509-l06"
         }
       ],
       "sessions": [
@@ -2788,8 +3105,9 @@
             "rev-match-1",
             "rev-write-a2",
             "rev-match-2",
+            "review-497-l02",
             "rev-write-b2",
-            "review-455-l06"
+            "review-509-l06"
           ]
         }
       ]

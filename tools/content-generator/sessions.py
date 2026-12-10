@@ -1153,36 +1153,39 @@ class Builder:
         return warmup, follow, deferred
 
     def make_match_for_words(self, must_words, pool, step, every=False):
-        """Buat satu soal pasangan (L05) yang pasti menyertakan kata baru yang belum punya pengecoh sekelas."""
-        chosen = []
-        meanings, sounds = set(), set()
-        candidates = list(must_words) + sorted(
+        """Buat satu soal pasangan (L05) yang pasti menyertakan kata baru yang belum punya pengecoh sekelas. Kalau
+        susunan kata yang sama sudah pernah dipakai, kata pengisinya digeser."""
+        fillers = sorted(
             (k for k, (w, _age) in pool.words.items() if w is not None and k not in must_words and pool.fresh(True, k)),
             key=lambda k: -pool.born_of(True, k),
         )
-        for k in candidates:
-            entry = pool.words.get(k)
-            if not entry or entry[0] is None:
+        for skip in range(max(1, len(fillers) - 1)):
+            chosen = []
+            meanings, sounds = set(), set()
+            for k in list(must_words) + fillers[skip:]:
+                entry = pool.words.get(k)
+                if not entry or entry[0] is None:
+                    continue
+                w = entry[0]
+                mid, snd = w['meaning']['id'], hira_of(w['jp'])
+                if mid in meanings or snd in sounds:
+                    continue
+                meanings.add(mid)
+                sounds.add(snd)
+                chosen.append(k)
+                if len(chosen) >= 4:
+                    break
+            if len(chosen) < 3 or not any(w in chosen for w in must_words):
+                return None
+            if every and not all(w in chosen for w in must_words):
+                return None
+            sig = ('L05', tuple(sorted(chosen)))
+            if sig in self.used:
                 continue
-            w = entry[0]
-            mid, snd = w['meaning']['id'], hira_of(w['jp'])
-            if mid in meanings or snd in sounds:
-                continue
-            meanings.add(mid)
-            sounds.add(snd)
-            chosen.append(k)
-            if len(chosen) >= 4:
-                break
-        if len(chosen) < 3 or not any(w in chosen for w in must_words):
-            return None
-        if every and not all(w in chosen for w in must_words):
-            return None
-        sig = ('L05', tuple(sorted(chosen)))
-        if sig in self.used:
-            return None
-        self.used.add(sig)
-        self.counter += 1
-        return {'key': f"{step['key']}-{self.counter:02d}-l05", 'kind': 'match', 'words': chosen, 'sig': sig}
+            self.used.add(sig)
+            self.counter += 1
+            return {'key': f"{step['key']}-{self.counter:02d}-l05", 'kind': 'match', 'words': chosen, 'sig': sig}
+        return None
 
     def arrange(self, authored, drills, size, build=0, writes=None, has_cards=False):
         """Urutkan soal sesi: jenis soal tidak sama dua kali berturut-turut, G7 bertahap setelah kartu baru,
