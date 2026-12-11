@@ -90,7 +90,6 @@ test('Profile N5 includes Paw-only progress across Fukuoka and Hiroshima', async
   for (const unit of units.slice(0, 4)) state.progress.units[unit.id] = { status: 'completed' }
   await page.evaluate((state) => localStorage.setItem('atum:v1', JSON.stringify(state)), state)
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'N5 · 19%' })).toBeVisible()
   await expect(page.getByRole('progressbar', { name: 'N5 · 19%' })).toHaveAttribute(
     'aria-valuetext',
     'Fukuoka: 3 dari 18 Paw selesai; Hiroshima: 4 dari 18 unit selesai',
@@ -299,7 +298,6 @@ for (const city of ['hiroshima', 'okayama'].filter((id) => !HIDDEN_CITIES.includ
     await seedAccount(page, state)
     await page.goto('/profil')
     const journey = page.getByRole('region', { name: 'Perjalanan belajar' })
-    await expect(journey).toContainText(city === 'hiroshima' ? 'Hiroshima' : 'Okayama')
     await expect(journey.getByRole('progressbar')).toHaveCount(1)
     await expect(
       journey.getByRole('progressbar', {
@@ -310,7 +308,7 @@ for (const city of ['hiroshima', 'okayama'].filter((id) => !HIDDEN_CITIES.includ
       'aria-valuetext',
       new RegExp(`${city === 'hiroshima' ? 'Hiroshima' : 'Okayama'}: 4 dari`),
     )
-    await expect(journey.getByRole('heading', { name: `${level} · ${percent}%` })).toBeVisible()
+    await expect(journey.getByRole('heading', { name: level, exact: true })).toBeVisible()
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
     expect(saved.progress.units['f-u1']).toBeUndefined()
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
@@ -325,8 +323,8 @@ test('Profile ignores a locked city selection rather than showing a future level
   await seedAccount(page, state)
   await page.goto('/profil')
   const journey = page.getByRole('region', { name: 'Perjalanan belajar' })
-  await expect(journey).toContainText('Fukuoka')
-  await expect(journey.getByRole('heading', { name: 'N5 · 0%' })).toBeVisible()
+  await expect(journey.getByRole('progressbar')).toHaveAttribute('aria-valuetext', /Fukuoka/)
+  await expect(journey.getByRole('heading', { name: 'N5', exact: true })).toBeVisible()
   await expect(journey.getByRole('progressbar')).toHaveCount(1)
 })
 

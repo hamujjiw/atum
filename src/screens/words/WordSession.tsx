@@ -56,7 +56,6 @@ export function WordSession({ mode = 'practice' }: { mode?: 'practice' | 'confus
   return (
     <Summary
       title={result.perfect ? t.summary.perfectTitle : t.words.practiceDone}
-      subtitle={result.perfect ? t.summary.perfectBody : undefined}
       outcome={outcome}
       perfect={result.perfect}
       stats={resultStats({

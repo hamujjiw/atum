@@ -172,7 +172,7 @@ for (const account of ['new', 'migrated'] as const) {
     const journey = page.getByRole('region', { name: 'Perjalanan belajar' })
     await expect(journey.getByRole('progressbar', { name: /^N5 · \d+%$/ })).toBeVisible()
     await expect(journey.getByRole('progressbar')).toHaveCount(1)
-    await expect(journey.getByRole('heading', { name: /^N5 · \d+%$/ })).toBeVisible()
+    await expect(journey.getByRole('heading', { name: 'N5', exact: true })).toBeVisible()
     await expect(journey.getByRole('heading', { name: 'N4 · 0%' })).toHaveCount(0)
     await expect(journey.getByText(/^\d+ \/ \d+$/)).toHaveCount(0)
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))

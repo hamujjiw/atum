@@ -88,7 +88,7 @@ for (const account of ['new', 'migrated'] as const) {
       const journey = main.getByRole('region', { name: 'Perjalanan belajar' })
       await expect(journey.getByRole('progressbar')).toHaveCount(1)
       await expect(journey.getByRole('progressbar', { name: /^N5 · \d+%$/ })).toBeVisible()
-      await expect(journey.getByText(/^N5 · \d+%$/)).toBeVisible()
+      await expect(journey.getByRole('heading', { name: 'N5', exact: true })).toBeVisible()
       await expect(main.getByRole('button', { name: 'Buat akun', exact: true })).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         width,

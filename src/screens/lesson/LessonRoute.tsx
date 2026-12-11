@@ -236,15 +236,11 @@ function CourseLesson({ lessonId }: { lessonId: string }) {
         combo={bestCombo(result.answers)}
         accuracy={result.accuracy}
         title={result.perfect ? t.summary.perfectTitle : t.summary.title}
-        subtitle={
-          result.perfect
-            ? t.summary.perfectBody
-            : `${found.unit.code} · ${found.lesson.title}${
-                found.lesson.sessions > 1
-                  ? ` · ${t.summary.sessionProgress(outcome.sessionsDone, outcome.sessionsTotal)}`
-                  : ''
-              }`
-        }
+        subtitle={`${found.unit.code} · ${found.lesson.title}${
+          found.lesson.sessions > 1
+            ? ` · ${t.summary.sessionProgress(outcome.sessionsDone, outcome.sessionsTotal)}`
+            : ''
+        }`}
         outcome={outcome}
         learning={{
           label: found.lesson.title,
