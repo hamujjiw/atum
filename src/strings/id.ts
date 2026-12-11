@@ -1174,7 +1174,7 @@ export const t = {
   latsol: {
     title: 'Latihan soal',
     types: {
-      kosakata: 'Huruf & kosakata',
+      kosakata: 'Kosakata',
       tatabahasa: 'Tata bahasa',
       membaca: 'Membaca',
       mendengar: 'Mendengar',
@@ -1215,11 +1215,8 @@ export const t = {
     jlptMeta: 'N5 sampai N3',
     jlptOpen: 'Pilih level',
     jlptLevelLabel: 'Level JLPT',
-    jlptBody: (level: string) =>
-      `Versi ringkas JLPT ${level}: kosakata, tata bahasa dan membaca, lalu mendengar.`,
     jlptSoon: (level: string) => `Simulasi ${level} segera hadir.`,
     sampleTitle: 'Contoh soal',
-    sampleMeta: (count: number) => `${count} soal · tanpa nilai`,
     sampleStart: 'Coba contoh soal',
     sections: {
       kosakata: 'Kosakata dan huruf',
@@ -1423,10 +1420,7 @@ export const t = {
     moreSoon: 'Buku Paw berikutnya segera hadir. Mau lebih cepat? Yuk, bantu atum.',
     title: 'Buku Paw',
     back: 'Kembali',
-    intro: 'Cetak di A4 atau baca dari layar. Tiap halaman diberi penanda akunmu.',
     guestTitle: 'Masuk untuk mengunduh Buku Paw',
-    guestBody:
-      'Buku Paw PDF gratis untuk pengguna yang sudah masuk akun. Tidak ada data yang dikirim ke server saat mengunduh.',
     guestCta: 'Masuk atau buat akun',
     stageGroup: (stage: number) => `Tahap ${stage}`,
     cityLabel: 'Pilih kota',
@@ -1788,6 +1782,9 @@ export const t = {
     writeGuided: 'Tulis pakai contoh',
     writeRestart: 'Ulangi dari awal',
     writeBack: 'Kembali ke kanji',
+    writeNext: 'Kanji berikutnya',
+    writeSkip: 'Lewati',
+    writeDrill: 'Menulis',
     title: 'Huruf',
     body: 'Ketuk huruf untuk mendengar dan melihat contoh kata.',
     tabs: { hira: 'Hiragana', kata: 'Katakana', kanji: 'Kanji' },
@@ -2564,8 +2561,8 @@ export const t = {
     none: 'Tanpa kostum',
     nothing: 'Tanpa kostum',
     takeOff: 'Lepas kostum',
-    placement: 'Lolos tes awal',
-    kanaMastery: 'Kuasai Hiragana & Katakana',
+    placement: 'Hadiah tes awal',
+    kanaMastery: 'Hadiah kana',
     wear: (name: string) => `Pakai ${name}`,
     wearing: (name: string) => `${name}, sedang dipakai`,
     entry: 'Lemari kostum',

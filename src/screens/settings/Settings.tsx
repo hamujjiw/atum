@@ -378,7 +378,7 @@ export function Settings() {
         {demoTools && (
           <>
             <h2 className={page.section}>{t.settings.demo}</h2>
-            <section className={styles.demo}>
+            <section className={styles.demo} data-dev-tools="">
               <DemoReturn />
               <span className={page.small}>{t.settings.demoBody}</span>
               <DemoPresets />

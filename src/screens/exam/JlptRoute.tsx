@@ -2,7 +2,8 @@ import { FeedSoon } from '@/components/app/FeedSoon'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { Segmented } from '@/components/app/Segmented'
-import { Button, Cat, Icon, IconButton } from '@/components/ui'
+import { Button, Cat, Icon, IconButton, type IconName } from '@/components/ui'
+import { DrillGrid, DrillTile } from '@/components/app/DrillTile'
 import {
   SIMULATIONS,
   simulationPawProgress,
@@ -10,7 +11,7 @@ import {
   simulationState,
   type SimulationLevel,
 } from '@/domain/examMode'
-import { LATSOL_TYPES, type LatsolLevel } from '@/domain/latsol'
+import { LATSOL_TYPES, type LatsolLevel, type LatsolType } from '@/domain/latsol'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
@@ -63,6 +64,13 @@ export function JlptRoute() {
   )
 }
 
+const LATSOL_ICONS: Record<LatsolType, IconName> = {
+  kosakata: 'cards',
+  tatabahasa: 'pattern',
+  membaca: 'book',
+  mendengar: 'headphones',
+}
+
 /** Latihan soal: set 10 soal per jenis, terbuka untuk semua orang tanpa syarat Paw. */
 function LatsolBlock({ level }: { level: LatsolLevel }) {
   const navigate = useNavigate()
@@ -71,17 +79,16 @@ function LatsolBlock({ level }: { level: LatsolLevel }) {
       <h2 id="latsol-title" className={hub.cardTitle}>
         {t.latsol.title}
       </h2>
-      <div className={hub.latsolGrid}>
+      <DrillGrid>
         {LATSOL_TYPES.map((type) => (
-          <Button
+          <DrillTile
             key={type}
-            variant="secondary"
+            icon={LATSOL_ICONS[type]}
+            title={t.latsol.types[type]}
             onClick={() => navigate(`/ujian/latsol/${level.toLowerCase()}/${type}`)}
-          >
-            {t.latsol.types[type]}
-          </Button>
+          />
         ))}
-      </div>
+      </DrillGrid>
     </section>
   )
 }
@@ -93,7 +100,6 @@ function SimulationPanel({ level }: { level: SimulationLevel }) {
   const content = useAsync(() => contentService.getSimulation(level), [level])
   const paws = simulationPawProgress(progress, level)
   const open = admin || paws.unlocked
-  const samples = content.data?.samples.length ?? 0
   const [now] = useState(() => Date.now())
   const sim = simulationState(progress.units[SIMULATIONS[level].unit], now)
   const minutes = content.data?.sections.reduce((sum, section) => sum + section.minutes, 0) ?? 0
@@ -114,7 +120,6 @@ function SimulationPanel({ level }: { level: SimulationLevel }) {
         <h2 id="sim-title" className={hub.cardTitle}>
           {t.exam.simTitle(level)}
         </h2>
-        <p className={cx(hub.meta, hub.center)}>{t.exam.jlptBody(level)}</p>
         {minutes > 0 && (
           <span className={hub.metaPill}>
             <Icon name="clock" size={15} />
@@ -187,7 +192,7 @@ function SimulationPanel({ level }: { level: SimulationLevel }) {
           </Button>
         )}
         <Button
-          variant="secondary"
+          variant={open ? 'ghost' : 'secondary'}
           block
           onClick={() =>
             navigate(level === 'N5' ? '/ujian/contoh' : `/ujian/contoh-${level.toLowerCase()}`)
@@ -195,7 +200,6 @@ function SimulationPanel({ level }: { level: SimulationLevel }) {
         >
           {t.exam.sampleStart}
         </Button>
-        {samples > 0 && <p className={cx(hub.meta, hub.center)}>{t.exam.sampleMeta(samples)}</p>}
       </div>
     </>
   )

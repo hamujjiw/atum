@@ -40,7 +40,7 @@ export function TabHost({
       >
         <Cat mascot={host} mood={happy ? 'happy' : 'idle'} size={64} label="" />
       </button>
-      <p className={styles.bubble} role="status">
+      <p className={styles.bubble} role="status" data-host-bubble="">
         <span className={styles.plate}>{name}</span>
         <span key={index} className={styles.line}>
           {all[index % all.length]}

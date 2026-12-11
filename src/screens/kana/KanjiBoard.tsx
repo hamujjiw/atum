@@ -5,6 +5,7 @@ import { CollectionProgress } from '@/components/app/CollectionProgress'
 import page from '@/components/app/Page.module.css'
 import { CollectionPicker } from '@/components/app/CollectionPicker'
 import { BottomSheet, Button, Icon, Jp } from '@/components/ui'
+import { DrillGrid, DrillTile } from '@/components/app/DrillTile'
 import type { Item, KanjiWord } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
@@ -56,6 +57,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   const admin = useAdmin()
   const [open, setOpenKanji] = useState<Item | null>(null)
   const [writing, setWriting] = useState(false)
+  const [writeGuided, setWriteGuided] = useState(true)
   const setOpen = (item: Item | null) => {
     setOpenKanji(item)
     setWriting(false)
@@ -72,7 +74,8 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   )
   const upcoming = nextKanjiToLearn(itemsById, srs.items, available)
   const next = new Set(upcoming.map((item) => item.id))
-  const learned = kanji.filter((item) => level(item.id) > 0).length
+  const learnedKanji = kanji.filter((item) => level(item.id) > 0)
+  const learned = learnedKanji.length
   const canConfusable = kanjiConfusableAvailable(itemsById, available)
   const canFlash = kanjiFlashAvailable(itemsById, srs.items)
   const stampedCities = new Set(
@@ -85,6 +88,22 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   const openLevel = open ? level(open.id) : 0
   const words = open?.words ?? []
   const signs = open ? citySigns.filter((sign) => sign.kanji.includes(open.id)) : []
+
+  const nextToWrite = (item: Item) => {
+    const from = kanji.indexOf(item)
+    return (
+      learnedKanji.find((entry) => kanji.indexOf(entry) > from) ??
+      learnedKanji.find((entry) => entry !== item)
+    )
+  }
+  const writeNext = open ? nextToWrite(open) : undefined
+  const startWriting = () => {
+    const first = shelf?.kanji.find((item) => level(item.id) > 0) ?? learnedKanji[0]
+    if (!first) return
+    setOpenKanji(first)
+    setWriteGuided(false)
+    setWriting(true)
+  }
 
   const tap = (item: Item) => {
     audioService.play(item.words?.[0]?.kana ?? item.audioText)
@@ -117,56 +136,30 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
             {t.kana.learnNextKanji(upcoming.length)}
           </Button>
         )}
-        {upcoming.length === 0 && learned > 0 && (
-          <Button block onClick={() => navigate('/latihan-kana/kanji')}>
-            {t.kana.practiceTitle}
-          </Button>
-        )}
-        <div className={styles.drillRow}>
-          {upcoming.length > 0 && learned > 0 && (
-            <Button block variant="secondary" onClick={() => navigate('/latihan-kana/kanji')}>
-              {t.kana.practiceTitle}
-            </Button>
+        <DrillGrid>
+          {learned > 0 && (
+            <DrillTile
+              icon="cards"
+              title={t.kana.practiceTitle}
+              onClick={() => navigate('/latihan-kana/kanji')}
+            />
           )}
-          {canConfusable ? (
-            <Button block variant="secondary" onClick={() => navigate('/latihan-kana/kanji/mirip')}>
-              {t.kana.kanjiConfusableTitle}
-            </Button>
-          ) : (
-            <Button
-              block
-              variant="secondary"
-              disabled
-              className={styles.drillLocked}
-              aria-label={`${t.kana.kanjiConfusableTitle}, ${t.kana.kanjiConfusableLocked}`}
-            >
-              <span className={styles.drillTitle}>
-                <Icon name="lock" size={14} />
-                {t.kana.kanjiConfusableTitle}
-              </span>
-              <span className={styles.drillHint}>{t.kana.kanjiConfusableLocked}</span>
-            </Button>
+          {learned > 0 && (
+            <DrillTile icon="pencil" title={t.kana.writeDrill} onClick={startWriting} />
           )}
-          {canFlash ? (
-            <Button block variant="secondary" onClick={() => navigate('/kana/kilat/kanji')}>
-              {t.kana.flashTitle}
-            </Button>
-          ) : (
-            <Button
-              block
-              variant="secondary"
-              disabled
-              className={styles.drillLocked}
-              aria-label={`${t.kana.flashTitle}, ${t.kana.kanjiFlashLocked}`}
-            >
-              <span className={styles.drillTitle}>
-                <Icon name="lock" size={14} />
-                {t.kana.flashTitle}
-              </span>
-              <span className={styles.drillHint}>{t.kana.kanjiFlashLocked}</span>
-            </Button>
-          )}
-        </div>
+          <DrillTile
+            icon="shuffle"
+            title={t.kana.kanjiConfusableTitle}
+            locked={canConfusable ? undefined : t.kana.kanjiConfusableLocked}
+            onClick={() => navigate('/latihan-kana/kanji/mirip')}
+          />
+          <DrillTile
+            icon="bolt"
+            title={t.kana.flashTitle}
+            locked={canFlash ? undefined : t.kana.kanjiFlashLocked}
+            onClick={() => navigate('/kana/kilat/kanji')}
+          />
+        </DrillGrid>
       </section>
 
       {host}
@@ -216,7 +209,16 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
       )}
 
       <BottomSheet open={open !== null} onClose={() => setOpen(null)}>
-        {open && writing && <KanjiWrite kanji={open} onClose={() => setWriting(false)} />}
+        {open && writing && (
+          <KanjiWrite
+            key={open.id}
+            kanji={open}
+            guided={writeGuided}
+            onGuided={setWriteGuided}
+            onClose={() => setWriting(false)}
+            onNext={writeNext && (() => setOpenKanji(writeNext))}
+          />
+        )}
         {open && !writing && (
           <div className={styles.sheet}>
             <div className={styles.sheetHero}>
@@ -258,7 +260,10 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
               block
               variant="secondary"
               icon={<Icon name="pencil" size={22} />}
-              onClick={() => setWriting(true)}
+              onClick={() => {
+                setWriteGuided(true)
+                setWriting(true)
+              }}
             >
               {t.kana.tryWrite}
             </Button>

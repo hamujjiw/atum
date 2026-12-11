@@ -1146,7 +1146,7 @@ export const t: Strings = {
   latsol: {
     title: 'Practice sets',
     types: {
-      kosakata: 'Letters & vocabulary',
+      kosakata: 'Vocabulary',
       tatabahasa: 'Grammar',
       membaca: 'Reading',
       mendengar: 'Listening',
@@ -1187,11 +1187,8 @@ export const t: Strings = {
     jlptMeta: 'N5 to N3',
     jlptOpen: 'Choose a level',
     jlptLevelLabel: 'JLPT level',
-    jlptBody: (level: string) =>
-      `A short version of JLPT ${level}: vocabulary, grammar and reading, then listening.`,
     jlptSoon: (level: string) => `${level} simulation is coming soon.`,
     sampleTitle: 'Sample questions',
-    sampleMeta: (count: number) => `${count} questions · not scored`,
     sampleStart: 'Try sample questions',
     sections: {
       kosakata: 'Vocabulary and script',
@@ -1394,10 +1391,7 @@ export const t: Strings = {
     moreSoon: 'More Paw books are coming. Want them sooner? Help atum out.',
     title: 'Paw Books',
     back: 'Back',
-    intro: 'Print on A4 or read on screen. Each page carries your account mark.',
     guestTitle: 'Sign in to download Paw Books',
-    guestBody:
-      'Paw Book PDFs are free once you sign in. Nothing is sent to the server when you download.',
     guestCta: 'Sign in or create account',
     stageGroup: (stage: number) => `Stage ${stage}`,
     cityLabel: 'Choose a city',
@@ -1760,6 +1754,9 @@ export const t: Strings = {
     writeGuided: 'Write it with the guide',
     writeRestart: 'Start over',
     writeBack: 'Back to the kanji',
+    writeNext: 'Next kanji',
+    writeSkip: 'Skip',
+    writeDrill: 'Writing',
     title: 'Characters',
     body: 'Tap a character to hear it and see an example word.',
     tabs: { hira: 'Hiragana', kata: 'Katakana', kanji: 'Kanji' },
@@ -2530,8 +2527,8 @@ export const t: Strings = {
     none: 'No costume',
     nothing: 'No costume',
     takeOff: 'Take off the costume',
-    placement: 'Passed the placement test',
-    kanaMastery: 'Mastered Hiragana & Katakana',
+    placement: 'Placement gift',
+    kanaMastery: 'Kana gift',
     wear: (name: string) => `Wear ${name}`,
     wearing: (name: string) => `${name}, currently worn`,
     entry: 'Costume wardrobe',
