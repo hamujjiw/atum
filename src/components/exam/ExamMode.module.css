@@ -249,6 +249,7 @@
 
 .choice {
   font-size: var(--jp-base);
+  text-wrap: balance;
 }
 
 /* Pilihan Indonesia atau Inggris memakai peran teks Latin, bukan skala Jepang (examChoiceSize). */
@@ -589,6 +590,14 @@
 
   .card {
     padding: var(--space-2) var(--space-3);
+  }
+
+  /* Empat kalimat panjang dua baris (soal pemakaian kata N4) atau bacaan empat baris tetap muat di 375 x 660;
+     jarak antarpilihan cukup dari gap, tanpa margin bawah tombol. */
+  .choices > .choice {
+    min-height: 48px;
+    padding-block: var(--space-2);
+    margin-bottom: 0;
   }
 }
 
