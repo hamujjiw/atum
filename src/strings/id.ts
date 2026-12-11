@@ -509,6 +509,7 @@ export const t = {
 
   feedback: {
     replayMascot: 'Ulangi reaksi kucing',
+    skipForNow: 'Lewati dulu',
     praise: ['Betul!', 'Mantap!', 'Keren!', 'Hebat!', 'Sip!', 'Pas!', 'Sugoi!'],
     /** Pasangkan tanpa salah sekali pun. */
     sweep: 'Sapu bersih!',

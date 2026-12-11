@@ -346,13 +346,13 @@ export function LessonPlayer({
   }
 
   const selfPaced = question?.type === 'L05' || question?.type === 'L08'
-  const checkedRun =
+  const checkedRunNow =
     phase === 'checked' && lastCorrect !== null && (lastCorrect || !retryInPlace || selfPaced)
       ? recordAnswer(run, lastCorrect, repeatable && !selfPaced)
       : null
   const reached = comboPages && phase === 'checked' && lastCorrect ? comboPageFor(combo) : null
   const pageAhead =
-    reached !== null && !pagesShown.has(reached) && checkedRun && !isRunDone(checkedRun)
+    reached !== null && !pagesShown.has(reached) && checkedRunNow && !isRunDone(checkedRunNow)
       ? reached
       : null
 
@@ -368,8 +368,10 @@ export function LessonPlayer({
     commit()
   }
 
-  const next = () => {
+  const next = (skip = false) => {
     if (lastCorrect === null || leaving) return
+    // Lewati: jawaban salah dicatat dan soalnya diulang belakangan, bukan dipaksa benar di tempat.
+    const checkedRun = skip ? recordAnswer(run, false, repeatable) : checkedRunNow
     if (!checkedRun) {
       setChoice(null)
       setTypedGrade(undefined)
@@ -444,7 +446,7 @@ export function LessonPlayer({
 
   const activeCardSlot = entry?.index ?? 0
   const activeCards = cardSchedule.get(activeCardSlot) ?? NO_CARDS
-  const within = silent ? run.position / Math.max(1, run.count) : runProgress(checkedRun ?? run)
+  const within = silent ? run.position / Math.max(1, run.count) : runProgress(checkedRunNow ?? run)
   const [progressFrom, progressTo] = progressRange ?? [0, 1]
   const progress = progressFrom + (progressTo - progressFrom) * within
 
@@ -706,7 +708,11 @@ export function LessonPlayer({
                     detail={feedbackDetail()}
                     leaving={leaving}
                     actionLabel={!lastCorrect && !selfPaced ? retryInPlace : undefined}
-                    onContinue={next}
+                    onContinue={() => next()}
+                    secondaryLabel={
+                      !lastCorrect && !selfPaced && retryInPlace ? t.feedback.skipForNow : undefined
+                    }
+                    onSecondary={() => next(true)}
                   />
                 )}
                 {/* Bar bawah tetap memakan tempat saat lembar umpan balik tampil, supaya pilihan tidak bergeser. */}

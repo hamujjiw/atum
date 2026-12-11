@@ -18,6 +18,9 @@ interface FeedbackPanelProps {
   inline?: boolean
   actionLabel?: string
   onContinue: () => void
+  /** Tombol kedua di samping tombol utama, misalnya lewati soal yang belum diketahui. */
+  secondaryLabel?: string
+  onSecondary?: () => void
 }
 
 export function FeedbackPanel({
@@ -30,12 +33,26 @@ export function FeedbackPanel({
   inline = false,
   actionLabel = t.common.continue,
   onContinue,
+  secondaryLabel,
+  onSecondary,
 }: FeedbackPanelProps) {
   const button = useRef<HTMLButtonElement>(null)
   const [replay, setReplay] = useState(0)
   useEffect(() => {
     button.current?.focus({ preventScroll: true })
   }, [])
+
+  const primary = (
+    <Button
+      ref={button}
+      block
+      variant={note ? 'primary' : correct ? 'success' : 'danger'}
+      aria-disabled={leaving || undefined}
+      onClick={onContinue}
+    >
+      {actionLabel}
+    </Button>
+  )
 
   return (
     <section
@@ -85,15 +102,16 @@ export function FeedbackPanel({
           )}
         </div>
       </div>
-      <Button
-        ref={button}
-        block
-        variant={note ? 'primary' : correct ? 'success' : 'danger'}
-        aria-disabled={leaving || undefined}
-        onClick={onContinue}
-      >
-        {actionLabel}
-      </Button>
+      {secondaryLabel && onSecondary ? (
+        <div className={styles.fbActions}>
+          <Button block variant="ghost" aria-disabled={leaving || undefined} onClick={onSecondary}>
+            {secondaryLabel}
+          </Button>
+          {primary}
+        </div>
+      ) : (
+        primary
+      )}
     </section>
   )
 }
