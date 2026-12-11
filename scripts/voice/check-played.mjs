@@ -8,6 +8,8 @@ const server = await createServer({
   appType: 'custom',
   logLevel: 'error',
 })
+const { setVoiceIndex } = await server.ssrLoadModule('/src/services/local/voicePack.ts')
+setVoiceIndex(JSON.parse(readFileSync('src/assets/voice/index.json', 'utf8')))
 const { voiceSource } = await server.ssrLoadModule('/src/services/local/audioService.ts')
 const { coursePawWords } = await server.ssrLoadModule('/src/domain/pawCourse.ts')
 const { pawCourseFull } = await server.ssrLoadModule('/src/domain/pawCourseFull.ts')

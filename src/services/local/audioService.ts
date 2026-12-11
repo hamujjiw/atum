@@ -306,9 +306,13 @@ export function voiceSource(text: string, speaker?: VoiceSpeaker): 'clip' | 'sil
 }
 
 export const audioService: AudioService = {
-  supported: Boolean(synth) || (webAudio && voiceSpeaker !== null),
+  get supported() {
+    return Boolean(synth) || (webAudio && voiceSpeaker !== null)
+  },
   hapticsSupported,
-  voiceCredit: voiceSpeaker,
+  get voiceCredit() {
+    return voiceSpeaker
+  },
 
   // hasVoice tetap false untuk satu suku kata dan kanji tunggal (isSilent), jadi soal dengar tidak dibuat untuknya.
   hasLetter: (kana) => hasClip(kana, false, 'kana'),
