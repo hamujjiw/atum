@@ -92,32 +92,32 @@ test('7 kota (admin): 6 layar dikelompokkan per level JLPT tanpa menumpuk di HP 
   }
 })
 
-test('pengguna biasa: HIDDEN_CITIES tetap tersembunyi di semua layar yang dirapikan', async ({
+test('pengguna biasa: kota N3 terbuka di semua layar yang dirapikan sejak N3 rilis', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 660 })
   await seedAllCities(page, false)
 
-  // Buku Paw: hanya Fukuoka yang siap, tidak ada pemilih kota atau N3.
+  // Buku Paw: hanya Paw yang PDF-nya siap (Fukuoka), jadi belum ada pemilih N3 atau Osaka.
   await page.goto('/buku-paw')
   await expect(page.getByRole('radio', { name: 'N3', exact: true })).toHaveCount(0)
   await expect(page.getByRole('radio', { name: 'Osaka', exact: true })).toHaveCount(0)
 
-  // Pilih Kota: N3 tetap Segera hadir (bukan tombol stasiun aktif).
+  // Pilih Kota: tab N3 berisi papan stasiun Osaka, bukan kartu Segera hadir.
   await page.goto('/kota')
   await page.getByRole('radio', { name: 'N3', exact: true }).click()
-  await expect(page.getByRole('button', { name: /Papan stasiun Osaka/ })).toHaveCount(0)
-  await expect(page.getByText('Segera hadir').first()).toBeVisible()
+  await expect(page.getByRole('button', { name: /Papan stasiun Osaka/ })).toBeVisible()
+  await expectNoHorizontalScroll(page)
 
-  // Latihan Ujian Tahap: hanya N5 dan N4 (tanpa N3).
+  // Latihan Ujian Tahap: N5, N4, dan N3.
   await page.goto('/ulangan')
   await page.getByRole('radio', { name: 'Ujian', exact: true }).click()
   const practiceCard = page.getByRole('region', { name: 'Latihan ujian tahap' })
   await expect(practiceCard.getByRole('radio', { name: 'N5', exact: true })).toBeVisible()
   await expect(practiceCard.getByRole('radio', { name: 'N4', exact: true })).toBeVisible()
-  await expect(practiceCard.getByRole('radio', { name: 'N3', exact: true })).toHaveCount(0)
+  await expect(practiceCard.getByRole('radio', { name: 'N3', exact: true })).toBeVisible()
 
-  // Rute Onboarding: 5 kartu (Kana, N5, N4, N3 segera hadir, N2 segera hadir) muat tanpa gulir.
+  // Rute Onboarding: 5 kartu (Kana, N5, N4, N3, N2 segera hadir) muat tanpa gulir.
   await page.goto('/onboarding')
   await page.getByRole('radio', { name: /Budaya/ }).click()
   const next = page.getByRole('button', { name: 'Lanjut', exact: true })
@@ -127,6 +127,7 @@ test('pengguna biasa: HIDDEN_CITIES tetap tersembunyi di semua layar yang dirapi
   await next.click()
   const route = page.getByRole('list', { name: 'Rute belajarmu' })
   await expect(route.getByRole('listitem')).toHaveCount(5)
-  await expect(route.getByRole('listitem').filter({ hasText: 'Segera hadir' })).toHaveCount(2)
+  await expect(route.getByRole('listitem').filter({ hasText: 'JLPT N3' })).toHaveCount(1)
+  await expect(route.getByRole('listitem').filter({ hasText: 'Segera hadir' })).toHaveCount(1)
   await expectNoHorizontalScroll(page)
 })
