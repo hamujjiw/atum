@@ -564,3 +564,53 @@ test('kanji: coba tulis dari lembar detail tanpa mengubah progres', async ({ pag
   await expect(dialog.getByText(`Goresan 1 dari ${total}`)).toBeVisible()
   expect(await page.evaluate(() => localStorage.getItem('atum:v1'))).toBe(before)
 })
+
+test('kanji: latihan menulis berpindah ke kanji berikutnya tanpa mengubah progres', async ({
+  page,
+}, info) => {
+  const state = accountState('new')
+  for (const char of ['今', '何', '時'])
+    state.srs.items[`kanji:${char}`] = { lvl: 2, due: 0, ok: 1, ng: 0, last: 0 }
+  await seedAccount(page, state)
+  await page.goto('/kana')
+  await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+  await page.screenshot({
+    path: info.outputPath('papan-375x660.png'),
+    animations: 'disabled',
+    scale: 'css',
+  })
+  const before = await page.evaluate(() => localStorage.getItem('atum:v1'))
+  await page.getByRole('button', { name: 'Menulis', exact: true }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByRole('heading', { name: 'Tulis dari ingatan' })).toBeVisible()
+  const first = await dialog.getByText(/^Goresan 1 dari \d+$/).textContent()
+  await settled(page)
+  await page.screenshot({
+    path: info.outputPath('latihan-tulis-375x660.png'),
+    animations: 'disabled',
+    scale: 'css',
+  })
+  const title = async () => (await dialog.locator('h1 + div').textContent()) ?? ''
+  const seen = [await title()]
+  for (let step = 0; step < 3; step += 1) {
+    await dialog.getByRole('button', { name: 'Lewati', exact: true }).click()
+    await expect(dialog.getByRole('heading', { name: 'Tulis dari ingatan' })).toBeVisible()
+    seen.push(await title())
+  }
+  const total = Number(
+    (await dialog.getByText(/^Goresan 1 dari \d+$/).textContent())!.match(/\d+$/)![0],
+  )
+  for (let index = 0; index < total; index += 1) await traceStroke(page, index)
+  await expect(dialog.getByRole('button', { name: 'Kanji berikutnya', exact: true })).toBeVisible()
+  await page.screenshot({
+    path: info.outputPath('selesai-375x660.png'),
+    animations: 'disabled',
+    scale: 'css',
+  })
+  await dialog.getByRole('button', { name: 'Kanji berikutnya', exact: true }).click()
+  await expect(dialog.getByText(/^Goresan 1 dari \d+$/)).toBeVisible()
+  expect(first).toBeTruthy()
+  expect(new Set(seen.slice(0, 3)).size).toBe(3)
+  expect(seen[3]).toBe(seen[0])
+  expect(await page.evaluate(() => localStorage.getItem('atum:v1'))).toBe(before)
+})

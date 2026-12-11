@@ -118,11 +118,14 @@ export function BukuPawScreen() {
       </header>
 
       <main className={styles.main}>
-        <p className={styles.body}>{t.bukuPaw.intro}</p>
-
         {/* Belajar dari buku, lalu cek hasilnya: Paw yang lolos tercatat di peta (Belajar di rumah). */}
         {homeOpen && (
-          <Button variant="secondary" block onClick={() => navigate('/ujian/rumah')}>
+          <Button
+            variant="ghost"
+            block
+            icon={<Icon name="check" size={18} />}
+            onClick={() => navigate('/ujian/rumah')}
+          >
             {t.homeCheck.cardStart}
           </Button>
         )}
@@ -210,7 +213,7 @@ export function BukuPawScreen() {
                       {paw.ready ? (
                         signedIn ? (
                           <Button
-                            variant="secondary"
+                            variant="ghost"
                             className={styles.pdfBtn}
                             loading={isBusy}
                             disabled={busyId !== null && !isBusy}
@@ -226,17 +229,7 @@ export function BukuPawScreen() {
                           >
                             {isBusy ? '…' : 'PDF'}
                           </Button>
-                        ) : (
-                          <Button
-                            variant="secondary"
-                            className={styles.pdfBtn}
-                            disabled
-                            icon={<Icon name="lock" size={15} />}
-                            aria-label={`${t.bukuPaw.download}, ${t.bukuPaw.guestTitle}`}
-                          >
-                            PDF
-                          </Button>
-                        )
+                        ) : null
                       ) : (
                         <span className={styles.soonTag}>{t.bukuPaw.soon}</span>
                       )}

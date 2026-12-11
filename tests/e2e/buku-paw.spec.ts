@@ -97,7 +97,7 @@ test('halaman unduh Buku Paw: tamu melihat ajakan masuk, pengguna masuk bisa und
   await expect(page.getByText(/^Paw 10 ·/)).toHaveCount(0)
   await expect(page.getByText('Segera', { exact: true })).toHaveCount(0)
   await expect(page.getByRole('radio', { name: 'Hiroshima' })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: /Unduh PDF/ }).first()).toBeDisabled()
+  await expect(page.getByRole('button', { name: /Unduh PDF/ })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Feed Atum' })).toBeVisible()
   await page.screenshot({ path: process.env.SHOT ?? 'test-results/buku-kota.png' })
 

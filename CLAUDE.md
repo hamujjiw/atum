@@ -118,6 +118,7 @@ Semua keputusan rinci ada di `docs/Keputusan_atum.md`. Baca bagian yang menyangk
 
 Aturan yang berlaku di hampir semua tugas:
 
+- **Tampilan bersih** (Keputusan bagian 6, Tampilan bersih dan Aturan clean look tambahan): teks seminimal mungkin di bahasa Indonesia dan Inggris, gelembung kucing kecil, tombol 3D hanya untuk aksi utama, tombol suara bawaan, tanpa teks bertumpuk atau label patah lebih dari dua baris, jarak lega dari token. Buktikan dengan screenshot 375 x 660 di kedua bahasa.
 - **Soal cacat tidak pernah boleh lolos** (Pedoman G44): soal sesi Paw yang tidak melatih materi Paw itu atau 6 Paw sebelumnya (misalnya わたしはがくせいです di Paw 36), soal pilih yang pengecohnya tidak mirip jawaban, dan soal pilih kalimat yang jawabannya satu-satunya pilihan berisi kata kunci soal (pokok kalimat harus sama di semua pilihan). `check:content` harus gagal, tanpa pengecualian; sesi lebih pendek lebih baik daripada diisi soal cacat.
 - **Kalimat Paw memakai kanji** (Pedoman G45): mulai Paw 3, kata yang lazim berkanji ditulis kanji dengan furigana untuk kanji yang belum dipelajari; kanji yang sudah diajarkan tidak kembali ditulis kana.
 - **Soal rapi dan konsisten** (Pedoman G46): dialog tampil satu kalimat per baris, tanda akhir lengkap, pilihan sebentuk dengan panjang seimbang (maks 1,5x), terjemahan pilihan maks 60 huruf, dan muat tanpa gulir di 375 x 660.

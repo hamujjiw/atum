@@ -5,13 +5,21 @@ import type { Item } from '@/domain/content'
 import { t } from '@/strings'
 import styles from './KanaTable.module.css'
 
-/** Latihan menulis satu kanji dari lembar detailnya, di luar alur belajar dan tanpa mengubah progres. */
-export function KanjiWrite({ kanji, onClose }: { kanji: Item; onClose: () => void }) {
-  const [guided, setGuided] = useState(true)
+interface KanjiWriteProps {
+  kanji: Item
+  guided: boolean
+  onGuided: (guided: boolean) => void
+  onClose: () => void
+  /** Pindah ke kanji berikutnya yang sudah dipelajari, supaya bisa menulis banyak kanji berturut-turut. */
+  onNext?: () => void
+}
+
+/** Latihan menulis kanji dari lembar detailnya, di luar alur belajar dan tanpa mengubah progres. */
+export function KanjiWrite({ kanji, guided, onGuided, onClose, onNext }: KanjiWriteProps) {
   const [attempt, setAttempt] = useState(0)
   const [done, setDone] = useState(false)
   const again = (withGuide: boolean) => {
-    setGuided(withGuide)
+    onGuided(withGuide)
     setDone(false)
     setAttempt((value) => value + 1)
   }
@@ -30,14 +38,26 @@ export function KanjiWrite({ kanji, onClose }: { kanji: Item; onClose: () => voi
         onDone={() => setDone(true)}
       />
       <div className={styles.writeActions}>
-        {done && (
-          <Button block onClick={() => again(!guided)}>
-            {guided ? t.kana.writeFree : t.kana.writeGuided}
+        {done && onNext && (
+          <Button block onClick={onNext}>
+            {t.kana.writeNext}
           </Button>
         )}
-        <Button block variant="secondary" onClick={done ? onClose : () => again(guided)}>
-          {done ? t.kana.writeBack : t.kana.writeRestart}
-        </Button>
+        <div className={onNext ? styles.writePair : styles.writeActions}>
+          {done && (
+            <Button block variant={onNext ? 'secondary' : 'primary'} onClick={() => again(!guided)}>
+              {guided ? t.kana.writeFree : t.kana.writeGuided}
+            </Button>
+          )}
+          <Button block variant="secondary" onClick={done ? onClose : () => again(guided)}>
+            {done ? t.kana.writeBack : t.kana.writeRestart}
+          </Button>
+          {!done && onNext && (
+            <Button block variant="secondary" onClick={onNext}>
+              {t.kana.writeSkip}
+            </Button>
+          )}
+        </div>
       </div>
     </div>
   )

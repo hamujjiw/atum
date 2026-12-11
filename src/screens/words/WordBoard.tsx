@@ -20,6 +20,7 @@ import { localeService } from '@/services/local/localeService'
 import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
 import { wordItem, wordItems } from './words'
+import { DrillGrid, DrillTile } from '@/components/app/DrillTile'
 import styles from './Words.module.css'
 
 const DOTS = MASTERED_LEVEL - 1
@@ -108,50 +109,20 @@ export function WordBoard() {
             {t.words.practice}
           </Button>
         )}
-        <div className={styles.drillRow}>
-          {canConfusable ? (
-            <Button block variant="secondary" onClick={() => navigate('/latihan-kata/mirip')}>
-              {t.words.confusableTitle}
-            </Button>
-          ) : (
-            <Button
-              block
-              variant="secondary"
-              disabled
-              className={styles.drillLocked}
-              aria-label={`${t.words.confusableTitle}, ${t.words.confusableLocked}`}
-            >
-              <span className={styles.drillTitle}>
-                <Icon name="lock" size={14} />
-                {t.words.confusableTitle}
-              </span>
-              <span className={styles.drillHint}>{t.words.confusableLocked}</span>
-            </Button>
-          )}
-          {canFlash ? (
-            <Button
-              block
-              variant="secondary"
-              onClick={() => navigate('/ulangan/kilat', { state: { from: '/kata' } })}
-            >
-              {t.kana.flashTitle}
-            </Button>
-          ) : (
-            <Button
-              block
-              variant="secondary"
-              disabled
-              className={styles.drillLocked}
-              aria-label={`${t.kana.flashTitle}, ${t.words.flashLocked}`}
-            >
-              <span className={styles.drillTitle}>
-                <Icon name="lock" size={14} />
-                {t.kana.flashTitle}
-              </span>
-              <span className={styles.drillHint}>{t.words.flashLocked}</span>
-            </Button>
-          )}
-        </div>
+        <DrillGrid>
+          <DrillTile
+            icon="shuffle"
+            title={t.words.confusableTitle}
+            locked={canConfusable ? undefined : t.words.confusableLocked}
+            onClick={() => navigate('/latihan-kata/mirip')}
+          />
+          <DrillTile
+            icon="bolt"
+            title={t.kana.flashTitle}
+            locked={canFlash ? undefined : t.words.flashLocked}
+            onClick={() => navigate('/ulangan/kilat', { state: { from: '/kata' } })}
+          />
+        </DrillGrid>
       </section>
       <TabHost tab="kata" lines={[t.hosts.words(collected)]} />
 

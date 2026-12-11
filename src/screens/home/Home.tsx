@@ -45,6 +45,7 @@ import { StreakSheet } from './StreakSheet'
 import { TicketSheet } from './TicketSheet'
 import { UnitSheet } from './UnitSheet'
 import { ActivitiesSheet } from './ActivitiesSheet'
+import { DrillGrid, DrillTile } from '@/components/app/DrillTile'
 import styles from './Home.module.css'
 import { pageZoom } from '@/lib/zoom'
 
@@ -396,22 +397,18 @@ function HomeMap() {
             onChange={() => navigate('/kota')}
           />
           {pawCity && (
-            <div className={styles.cityActions}>
-              <Button
-                variant="secondary"
-                icon={<Icon name="cards" size={18} />}
+            <DrillGrid>
+              <DrillTile
+                icon="cards"
+                title={t.activities.title}
                 onClick={() => setActivitiesOpen(true)}
-              >
-                {t.activities.title}
-              </Button>
-              <Button
-                variant="secondary"
-                icon={<Icon name="book" size={18} />}
+              />
+              <DrillTile
+                icon="book"
+                title={t.bukuPaw.title}
                 onClick={() => navigate('/buku-paw', { state: { fromHome: true } })}
-              >
-                {t.bukuPaw.title}
-              </Button>
-            </div>
+              />
+            </DrillGrid>
           )}
           {chatOffer && (
             <Button
