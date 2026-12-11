@@ -220,7 +220,7 @@ export const t = {
   onboarding: {
     step: (current: number, total: number) => `Langkah ${current} dari ${total}`,
     reasonTitle: 'Kenapa kamu belajar bahasa Jepang?',
-    jlpt: 'Kurikulumnya ikut JLPT N5, N4, dan N3',
+    jlpt: 'Kurikulumnya ikut JLPT N5 dan N4',
     reasons: {
       budaya: 'Budaya dan hiburan',
       kerja: 'Kerja atau magang di Jepang',
@@ -455,7 +455,6 @@ export const t = {
     kanjiBuild: 'Susun katanya dari kanji',
     sign: 'Papan ini artinya apa?',
     L05: 'Pasangkan yang cocok',
-    L05Hint: 'Ketuk satu di kiri, lalu pasangannya di kanan.',
     L06: 'Terjemahkan kalimat ini',
     L06Kana: 'Susun hurufnya',
     L07: 'Ketik dalam hiragana',
@@ -482,7 +481,6 @@ export const t = {
     wordBank: 'Potongan kata',
     typeHint: 'Ketik romaji, otomatis jadi hiragana.',
     typeHintKata: 'Ketik romaji, otomatis jadi katakana.',
-    keyboardNote: 'Keyboard Jepang di HP-mu juga bisa dipakai.',
     playAudio: 'Putar suara',
     pairsDone: (done: number, total: number) => `${done} dari ${total} pasangan cocok`,
     newKana: 'Huruf baru',

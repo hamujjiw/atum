@@ -461,10 +461,10 @@
             }
           ],
           "answer": 0,
-          "key": "one-02-l02"
+          "key": "one-03-l02"
         },
         {
-          "key": "one-06-l05",
+          "key": "one-08-l05",
           "kind": "match",
           "words": ["sweets", "other", "buy-masu", "travel"]
         },
@@ -478,7 +478,7 @@
           },
           "choices": ["旅行", "雪", "外国人"],
           "answer": 0,
-          "key": "one-21-l04"
+          "key": "one-23-l04"
         },
         {
           "kind": "drill",
@@ -493,20 +493,20 @@
           "after": "休みでした",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-17-l09"
+          "key": "one-19-l09"
         },
         {
           "kind": "drill",
-          "type": "L06",
+          "type": "L04",
           "words": ["yesterday", "snow"],
           "trains": "deshita",
           "meaning": {
             "id": "Kemarin turun salju.",
             "en": "It snowed yesterday."
           },
-          "tokens": ["きのう", "は", "雪", "でした"],
-          "distractors": ["水曜日"],
-          "key": "one-26-l06"
+          "choices": ["きのうは雪でした", "きのうは雪じゃなかったです", "きのうは雪です"],
+          "answer": 0,
+          "key": "one-04-l04"
         },
         {
           "kind": "drill",
@@ -528,7 +528,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-03-l03"
+          "key": "one-05-l03"
         },
         {
           "kind": "drill",
@@ -550,34 +550,53 @@
             }
           ],
           "answer": 0,
-          "key": "one-04-l02"
+          "key": "one-06-l02"
         },
         {
           "kind": "drill",
-          "type": "L09",
+          "type": "L03",
           "words": ["yesterday", "rain"],
           "trains": "deshita",
-          "meaning": {
-            "id": "Kemarin hujan.",
-            "en": "It rained yesterday."
-          },
-          "before": "きのう",
-          "after": "雨でした",
-          "choices": ["は", "の", "に"],
+          "choiceTrains": ["deshita", "deshita"],
+          "jp": "きのうは雨でした",
+          "choices": [
+            {
+              "id": "Kemarin hujan.",
+              "en": "It rained yesterday."
+            },
+            {
+              "id": "Apakah kemarin hujan?",
+              "en": "Did it rain yesterday?"
+            },
+            {
+              "id": "Kemarin turun salju.",
+              "en": "It snowed yesterday."
+            }
+          ],
           "answer": 0,
-          "key": "one-09-l09"
+          "key": "one-02-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["foreign"],
-          "meaning": {
-            "id": "luar negeri",
-            "en": "abroad"
-          },
-          "choices": ["外国", "雪", "外国人"],
+          "type": "L02",
+          "words": ["travel"],
+          "jp": "旅行",
+          "choices": [
+            {
+              "id": "perjalanan wisata",
+              "en": "trip"
+            },
+            {
+              "id": "salju",
+              "en": "snow"
+            },
+            {
+              "id": "orang asing",
+              "en": "foreigner"
+            }
+          ],
           "answer": 0,
-          "key": "one-29-l04"
+          "key": "one-14-l02"
         },
         {
           "kind": "drill",
@@ -599,7 +618,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-35-l03"
+          "key": "one-31-l03"
         },
         {
           "kind": "drill",
@@ -621,7 +640,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-37-l02"
+          "key": "one-33-l02"
         },
         {
           "kind": "drill",
@@ -643,10 +662,10 @@
             }
           ],
           "answer": 0,
-          "key": "one-38-l03"
+          "key": "one-35-l03"
         },
         {
-          "key": "one-53-l05",
+          "key": "one-50-l05",
           "kind": "match",
           "words": ["rain", "snow", "cloudy", "tenki"]
         },
@@ -661,7 +680,7 @@
           },
           "tokens": ["きのう", "は", "雨", "でした"],
           "distractors": ["空"],
-          "key": "one-40-l06"
+          "key": "one-37-l06"
         },
         {
           "kind": "write",
@@ -673,7 +692,7 @@
           "accept": ["^(?:きのう|昨日)は(?:やすみ|休み)でした$"],
           "example": "きのうは休みでした",
           "words": ["yesterday", "day-off"],
-          "key": "one-41-l07"
+          "key": "one-38-l07"
         },
         {
           "kind": "drill",
@@ -691,7 +710,7 @@
               "en": "Tuesday"
             }
           ],
-          "key": "one-45-l06j"
+          "key": "one-42-l06j"
         },
         {
           "kind": "write",
@@ -703,7 +722,7 @@
           "accept": ["^(?:はい)(?:あめ|雨)でした$"],
           "example": "はい、雨でした",
           "words": ["yes", "rain"],
-          "key": "one-44-l07"
+          "key": "one-41-l07"
         },
         {
           "kind": "drill",
@@ -715,7 +734,37 @@
           },
           "choices": ["くもり", "空", "雪"],
           "answer": 0,
-          "key": "one-36-l04"
+          "key": "one-32-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yesterday", "tenki", "rain"],
+          "trains": "deshita",
+          "meaning": {
+            "id": "Cuaca kemarin hujan.",
+            "en": "Yesterday's weather was rain."
+          },
+          "choices": [
+            "きのうの天気は雨でした",
+            "きのうの天気は雨じゃなかったです",
+            "きのうの天気は雨です"
+          ],
+          "answer": 0,
+          "key": "one-34-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["souvenir", "buy-mashita"],
+          "trains": "mashita",
+          "meaning": {
+            "id": "Saya membeli oleh-oleh.",
+            "en": "I bought souvenirs."
+          },
+          "tokens": ["おみやげ", "を", "買いました"],
+          "distractors": ["雨"],
+          "key": "one-66-l06"
         },
         {
           "kind": "drill",
@@ -727,22 +776,7 @@
           },
           "choices": ["空", "天気", "雪"],
           "answer": 0,
-          "key": "one-39-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["homework", "do-mashita"],
-          "trains": "mashita",
-          "meaning": {
-            "id": "Apakah kamu sudah mengerjakan PR?",
-            "en": "Did you do your homework?"
-          },
-          "before": "しゅくだい",
-          "after": "しましたか",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "one-75-l09"
+          "key": "one-36-l04"
         },
         {
           "kind": "drill",
@@ -764,7 +798,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-78-l03"
+          "key": "one-72-l03"
         },
         {
           "kind": "drill",
@@ -786,7 +820,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-79-l02"
+          "key": "one-74-l02"
         },
         {
           "kind": "drill",
@@ -798,7 +832,7 @@
           },
           "choices": ["雨", "風", "空"],
           "answer": 0,
-          "key": "one-99-l04"
+          "key": "one-94-l04"
         },
         {
           "kind": "drill",
@@ -811,7 +845,7 @@
           },
           "tokens": ["きのう", "は", "休み", "でした"],
           "distractors": ["天気"],
-          "key": "one-80-l06"
+          "key": "one-75-l06"
         },
         {
           "kind": "write",
@@ -823,7 +857,94 @@
           "accept": ["^(?:きのう|昨日)の(?:てんき|天気)は(?:あめ|雨)でした$"],
           "example": "きのうの天気は雨でした",
           "words": ["yesterday", "tenki", "rain"],
-          "key": "one-81-l07"
+          "key": "one-76-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yesterday", "snow"],
+          "trains": "deshita",
+          "meaning": {
+            "id": "Kemarin turun salju.",
+            "en": "It snowed yesterday."
+          },
+          "tokens": ["きのう", "は", "雪", "でした"],
+          "distractors": ["風"],
+          "key": "one-78-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["yesterday", "airport", "go-mashita"],
+          "trains": "mashita",
+          "meaning": {
+            "id": "Kemarin saya pergi ke bandara.",
+            "en": "I went to the airport yesterday."
+          },
+          "before": "きのう空港",
+          "after": "行きました",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "one-91-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yes", "rain"],
+          "trains": "deshita",
+          "meaning": {
+            "id": "Ya, hujan.",
+            "en": "Yes, it rained."
+          },
+          "tokens": ["はい、", "雨", "でした"],
+          "distractors": ["くもり"],
+          "key": "one-82-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sunny"],
+          "meaning": {
+            "id": "cerah",
+            "en": "sunny"
+          },
+          "choices": ["晴れ", "風", "くもり"],
+          "answer": 0,
+          "key": "one-73-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["snow"],
+          "meaning": {
+            "id": "salju",
+            "en": "snow"
+          },
+          "choices": ["雪", "風", "天気"],
+          "answer": 0,
+          "key": "one-132-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["foreign"],
+          "jp": "外国",
+          "choices": [
+            {
+              "id": "luar negeri",
+              "en": "abroad"
+            },
+            {
+              "id": "angin",
+              "en": "wind"
+            },
+            {
+              "id": "mendung",
+              "en": "cloudy"
+            }
+          ],
+          "answer": 0,
+          "key": "one-133-l02"
         },
         {
           "kind": "drill",
@@ -836,7 +957,7 @@
           },
           "tokens": ["きのう", "は", "雨", "でしたか"],
           "distractors": ["雪"],
-          "key": "one-83-l06"
+          "key": "one-113-l06"
         },
         {
           "kind": "drill",
@@ -851,7 +972,7 @@
           "after": "待ちました",
           "choices": ["で", "は", "も"],
           "answer": 0,
-          "key": "one-96-l09"
+          "key": "one-129-l09"
         },
         {
           "kind": "drill",
@@ -869,118 +990,20 @@
               "en": "weather"
             }
           ],
-          "key": "one-82-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["homework", "do-mashita"],
-          "trains": "mashita",
-          "choiceTrains": ["mashita", "masendeshita"],
-          "meaning": {
-            "id": "Apakah kamu sudah mengerjakan PR?",
-            "en": "Did you do your homework?"
-          },
-          "choices": [
-            "しゅくだいをしましたか",
-            "おみやげを買いました",
-            "きのうしゅくだいをしませんでした"
-          ],
-          "answer": 0,
-          "key": "one-104-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["snow"],
-          "meaning": {
-            "id": "salju",
-            "en": "snow"
-          },
-          "choices": ["雪", "風", "天気"],
-          "answer": 0,
-          "key": "one-140-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["travel"],
-          "jp": "旅行",
-          "choices": [
-            {
-              "id": "perjalanan wisata",
-              "en": "trip"
-            },
-            {
-              "id": "angin",
-              "en": "wind"
-            },
-            {
-              "id": "mendung",
-              "en": "cloudy"
-            }
-          ],
-          "answer": 0,
-          "key": "one-141-l02"
+          "key": "one-114-l06j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yes", "rain"],
+          "words": ["yesterday", "tenki", "rain"],
           "trains": "deshita",
           "meaning": {
-            "id": "Ya, hujan.",
-            "en": "Yes, it rained."
+            "id": "Cuaca kemarin hujan.",
+            "en": "Yesterday's weather was rain."
           },
-          "tokens": ["はい、", "雨", "でした"],
-          "distractors": ["くもり"],
-          "key": "one-121-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["breakfast", "eat-masendeshita"],
-          "trains": "masendeshita",
-          "meaning": {
-            "id": "Saya tidak sarapan.",
-            "en": "I didn't have breakfast."
-          },
-          "before": "朝ご飯",
-          "after": "食べませんでした",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "one-137-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yesterday", "rain"],
-          "trains": "deshita",
-          "jp": "きのうは雨でしたか",
-          "meaning": {
-            "id": "Apakah kemarin hujan?",
-            "en": "Did it rain yesterday?"
-          },
-          "decoys": [
-            {
-              "id": "salju",
-              "en": "snow"
-            }
-          ],
-          "key": "one-122-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yesterday", "airport", "go-mashita"],
-          "trains": "mashita",
-          "meaning": {
-            "id": "Kemarin saya pergi ke bandara.",
-            "en": "I went to the airport yesterday."
-          },
-          "tokens": ["きのう", "空港", "に", "行きました"],
-          "distractors": ["雨"],
-          "key": "one-125-l06"
+          "tokens": ["きのう", "の", "天気", "は", "雨", "でした"],
+          "distractors": ["午前"],
+          "key": "one-115-l06"
         },
         {
           "kind": "drill",
@@ -1004,39 +1027,32 @@
             }
           ],
           "answer": 0,
-          "key": "one-135-l02"
+          "key": "one-127-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["breakfast", "eat-masendeshita"],
-          "trains": "masendeshita",
-          "jp": "朝ご飯を食べませんでした",
+          "words": ["yesterday", "airport", "go-mashita"],
+          "trains": "mashita",
           "meaning": {
-            "id": "Saya tidak sarapan.",
-            "en": "I didn't have breakfast."
+            "id": "Kemarin saya pergi ke bandara.",
+            "en": "I went to the airport yesterday."
           },
-          "decoys": [
-            {
-              "id": "cerah",
-              "en": "sunny"
-            }
-          ],
-          "key": "one-126-l06j"
+          "tokens": ["きのう", "空港", "に", "行きました"],
+          "distractors": ["雨"],
+          "key": "one-117-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["where", "come-mashita"],
-          "trains": "kara-kimashita",
-          "choiceTrains": ["kara-kimashita", "kara-kuru"],
+          "words": ["foreign"],
           "meaning": {
-            "id": "Kamu datang dari mana?",
-            "en": "Where did you come from?"
+            "id": "luar negeri",
+            "en": "abroad"
           },
-          "choices": ["どこから来ましたか", "インドネシアから来ました", "町から来ます"],
+          "choices": ["外国", "風", "くもり"],
           "answer": 0,
-          "key": "one-145-l04"
+          "key": "one-141-l04"
         }
       ],
       "sessions": [
@@ -1080,17 +1096,17 @@
           ],
           "exercises": [
             "one-01-l03",
-            "one-02-l02",
-            "one-06-l05",
-            "one-21-l04",
+            "one-03-l02",
+            "one-08-l05",
+            "one-23-l04",
             "deshita-guided",
-            "one-17-l09",
-            "one-26-l06",
-            "one-03-l03",
-            "one-04-l02",
-            "one-09-l09",
+            "one-19-l09",
+            "one-04-l04",
+            "one-05-l03",
+            "one-06-l02",
+            "one-02-l03",
             "deshita-snow",
-            "one-29-l04"
+            "one-14-l02"
           ]
         },
         {
@@ -1100,18 +1116,19 @@
             }
           ],
           "exercises": [
+            "one-31-l03",
+            "one-33-l02",
             "one-35-l03",
-            "one-37-l02",
-            "one-38-l03",
-            "one-53-l05",
-            "one-40-l06",
+            "one-50-l05",
+            "one-37-l06",
+            "one-38-l07",
+            "one-42-l06j",
             "one-41-l07",
-            "one-45-l06j",
-            "one-44-l07",
-            "one-36-l04",
+            "one-32-l04",
             "ask-listen",
-            "one-39-l04",
-            "one-75-l09"
+            "one-34-l04",
+            "one-66-l06",
+            "one-36-l04"
           ]
         },
         {
@@ -1124,16 +1141,16 @@
             }
           ],
           "exercises": [
-            "one-78-l03",
-            "one-79-l02",
+            "one-72-l03",
+            "one-74-l02",
             "weather-words",
-            "one-99-l04",
-            "one-80-l06",
-            "one-81-l07",
-            "one-83-l06",
-            "one-96-l09",
-            "one-82-l06j",
-            "one-104-l04"
+            "one-94-l04",
+            "one-75-l06",
+            "one-76-l07",
+            "one-78-l06",
+            "one-91-l09",
+            "one-82-l06",
+            "one-73-l04"
           ]
         },
         {
@@ -1148,16 +1165,16 @@
           "exercises": [
             "carrier-tenki",
             "sky-words",
-            "one-140-l04",
-            "one-141-l02",
-            "one-121-l06",
-            "one-137-l09",
-            "one-122-l06j",
+            "one-132-l04",
+            "one-133-l02",
+            "one-113-l06",
+            "one-129-l09",
+            "one-114-l06j",
             "carrier-ame",
-            "one-125-l06",
-            "one-135-l02",
-            "one-126-l06j",
-            "one-145-l04"
+            "one-115-l06",
+            "one-127-l02",
+            "one-117-l06",
+            "one-141-l04"
           ]
         }
       ]
@@ -1361,7 +1378,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-168-l03"
+          "key": "two-160-l03"
         },
         {
           "kind": "drill",
@@ -1383,7 +1400,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-170-l02"
+          "key": "two-162-l02"
         },
         {
           "kind": "drill",
@@ -1395,10 +1412,10 @@
           },
           "choices": ["天気", "風", "晴れ"],
           "answer": 0,
-          "key": "two-174-l04"
+          "key": "two-166-l04"
         },
         {
-          "key": "two-175-l05",
+          "key": "two-167-l05",
           "kind": "match",
           "words": ["sky", "sunny", "wind", "spring"]
         },
@@ -1415,7 +1432,7 @@
           "after": "学生じゃなかったです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-186-l09"
+          "key": "two-178-l09"
         },
         {
           "kind": "drill",
@@ -1427,7 +1444,7 @@
           },
           "choices": ["春", "夏", "休み"],
           "answer": 0,
-          "key": "two-169-l04"
+          "key": "two-161-l04"
         },
         {
           "kind": "drill",
@@ -1440,7 +1457,7 @@
           },
           "tokens": ["きのう", "は", "雨", "じゃなかったです"],
           "distractors": ["春"],
-          "key": "two-179-l06"
+          "key": "two-171-l06"
         },
         {
           "kind": "drill",
@@ -1452,7 +1469,7 @@
           },
           "choices": ["夏", "春", "毎月"],
           "answer": 0,
-          "key": "two-171-l04"
+          "key": "two-163-l04"
         },
         {
           "kind": "drill",
@@ -1465,7 +1482,7 @@
           },
           "tokens": ["きょねん", "は", "学生", "じゃなかったです"],
           "distractors": ["雨"],
-          "key": "two-187-l06"
+          "key": "two-179-l06"
         },
         {
           "kind": "drill",
@@ -1487,7 +1504,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-195-l03"
+          "key": "two-187-l03"
         },
         {
           "kind": "drill",
@@ -1509,7 +1526,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-196-l02"
+          "key": "two-188-l02"
         },
         {
           "kind": "drill",
@@ -1531,7 +1548,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-198-l03"
+          "key": "two-190-l03"
         },
         {
           "kind": "drill",
@@ -1544,7 +1561,7 @@
           },
           "tokens": ["暑い", "夏", "でした"],
           "distractors": ["くもり"],
-          "key": "two-197-l06"
+          "key": "two-189-l06"
         },
         {
           "kind": "write",
@@ -1556,7 +1573,7 @@
           "accept": ["^(?:いいえ)(?:あめ|雨)じゃなかったです$"],
           "example": "いいえ、雨じゃなかったです",
           "words": ["no", "rain"],
-          "key": "two-200-l07"
+          "key": "two-192-l07"
         },
         {
           "kind": "drill",
@@ -1574,7 +1591,7 @@
               "en": "spring"
             }
           ],
-          "key": "two-201-l06j"
+          "key": "two-193-l06j"
         },
         {
           "kind": "write",
@@ -1586,7 +1603,7 @@
           "accept": ["^(?:てんき|天気)は(?:はれ|晴れ)じゃなかったです$"],
           "example": "天気は晴れじゃなかったです",
           "words": ["tenki", "sunny"],
-          "key": "two-203-l07"
+          "key": "two-195-l07"
         },
         {
           "kind": "drill",
@@ -1598,7 +1615,7 @@
           },
           "choices": ["冬", "秋", "夏休み"],
           "answer": 0,
-          "key": "two-215-l04"
+          "key": "two-207-l04"
         },
         {
           "kind": "drill",
@@ -1613,7 +1630,7 @@
           "after": "しませんか",
           "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "two-219-l09"
+          "key": "two-211-l09"
         },
         {
           "kind": "drill",
@@ -1627,7 +1644,7 @@
           },
           "choices": ["きのうは雨じゃなかったです", "きのうは雨でしたか", "きのうは雨でした"],
           "answer": 0,
-          "key": "two-211-l04"
+          "key": "two-203-l04"
         },
         {
           "kind": "drill",
@@ -1642,7 +1659,7 @@
           "after": "晴れじゃなかったです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-214-l09"
+          "key": "two-206-l09"
         },
         {
           "kind": "drill",
@@ -1664,7 +1681,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-240-l03"
+          "key": "two-232-l03"
         },
         {
           "kind": "drill",
@@ -1686,10 +1703,10 @@
             }
           ],
           "answer": 0,
-          "key": "two-241-l02"
+          "key": "two-234-l02"
         },
         {
-          "key": "two-255-l05",
+          "key": "two-248-l05",
           "kind": "match",
           "words": ["winter", "hot-weather", "autumn", "cold-weather"]
         },
@@ -1703,7 +1720,7 @@
           },
           "choices": ["暑い", "すずしい", "遠い"],
           "answer": 0,
-          "key": "two-262-l04"
+          "key": "two-255-l04"
         },
         {
           "kind": "drill",
@@ -1716,7 +1733,7 @@
           },
           "tokens": ["いいえ、", "雨", "じゃなかったです"],
           "distractors": ["暑い"],
-          "key": "two-243-l06"
+          "key": "two-236-l06"
         },
         {
           "kind": "write",
@@ -1728,7 +1745,7 @@
           "accept": ["^(?:あつい|暑い)(?:なつ|夏)でした$"],
           "example": "暑い夏でした",
           "words": ["hot-weather", "summer"],
-          "key": "two-244-l07"
+          "key": "two-237-l07"
         },
         {
           "kind": "drill",
@@ -1746,22 +1763,22 @@
               "en": "winter"
             }
           ],
-          "key": "two-245-l06j"
+          "key": "two-238-l06j"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["tomorrow", "embassy", "go-masu"],
-          "trains": "he-iku",
+          "words": ["car", "go-masu"],
+          "trains": "de-tool",
           "meaning": {
-            "id": "Besok saya pergi ke kedutaan.",
-            "en": "I'm going to the embassy tomorrow."
+            "id": "Saya naik mobil.",
+            "en": "I'm going by car."
           },
-          "before": "明日大使館",
+          "before": "車",
           "after": "行きます",
-          "choices": ["へ", "は", "も"],
+          "choices": ["で", "は", "も"],
           "answer": 0,
-          "key": "two-259-l09"
+          "key": "two-252-l09"
         },
         {
           "kind": "drill",
@@ -1773,7 +1790,20 @@
           },
           "choices": ["すずしい", "寒い", "はやい"],
           "answer": 0,
-          "key": "two-242-l04"
+          "key": "two-235-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["cold-weather", "winter"],
+          "trains": "deshita",
+          "meaning": {
+            "id": "Musim dinginnya dingin.",
+            "en": "It was a cold winter."
+          },
+          "tokens": ["寒い", "冬", "でした"],
+          "distractors": ["夏"],
+          "key": "two-233-l06"
         },
         {
           "kind": "drill",
@@ -1797,53 +1827,19 @@
             }
           ],
           "answer": 0,
-          "key": "two-257-l02"
+          "key": "two-250-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["yesterday", "rain"],
-          "trains": "janakatta",
-          "choiceTrains": ["deshita", "deshita"],
-          "jp": "きのうは雨じゃなかったです",
-          "choices": [
-            {
-              "id": "Kemarin tidak hujan.",
-              "en": "It didn't rain yesterday."
-            },
-            {
-              "id": "Apakah kemarin hujan?",
-              "en": "Did it rain yesterday?"
-            },
-            {
-              "id": "Kemarin hujan.",
-              "en": "It rained yesterday."
-            }
-          ],
+          "type": "L04",
+          "words": ["autumn"],
+          "meaning": {
+            "id": "musim gugur",
+            "en": "autumn"
+          },
+          "choices": ["秋", "冬", "毎月"],
           "answer": 0,
-          "key": "two-260-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["season"],
-          "jp": "きせつ",
-          "choices": [
-            {
-              "id": "musim",
-              "en": "season"
-            },
-            {
-              "id": "angin",
-              "en": "wind"
-            },
-            {
-              "id": "cuaca",
-              "en": "weather"
-            }
-          ],
-          "answer": 0,
-          "key": "two-288-l02"
+          "key": "two-298-l04"
         },
         {
           "kind": "drill",
@@ -1856,37 +1852,7 @@
           },
           "tokens": ["天気", "は", "晴れ", "じゃなかったです"],
           "distractors": ["夏"],
-          "key": "two-289-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["airport"],
-          "meaning": {
-            "id": "bandara",
-            "en": "airport"
-          },
-          "choices": ["空港", "きせつ", "くもり"],
-          "answer": 0,
-          "key": "two-307-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["no", "rain"],
-          "trains": "janakatta",
-          "jp": "いいえ、雨じゃなかったです",
-          "meaning": {
-            "id": "Tidak, tidak hujan.",
-            "en": "No, it didn't rain."
-          },
-          "decoys": [
-            {
-              "id": "musim gugur",
-              "en": "autumn"
-            }
-          ],
-          "key": "two-290-l06j"
+          "key": "two-279-l06"
         },
         {
           "kind": "drill",
@@ -1908,7 +1874,75 @@
             }
           ],
           "answer": 0,
-          "key": "two-287-l03"
+          "key": "two-277-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["no", "rain"],
+          "trains": "janakatta",
+          "jp": "いいえ、雨じゃなかったです",
+          "meaning": {
+            "id": "Tidak, tidak hujan.",
+            "en": "No, it didn't rain."
+          },
+          "decoys": [
+            {
+              "id": "musim gugur",
+              "en": "autumn"
+            }
+          ],
+          "key": "two-280-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["season"],
+          "jp": "きせつ",
+          "choices": [
+            {
+              "id": "musim",
+              "en": "season"
+            },
+            {
+              "id": "angin",
+              "en": "wind"
+            },
+            {
+              "id": "cuaca",
+              "en": "weather"
+            }
+          ],
+          "answer": 0,
+          "key": "two-278-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yesterday", "ramen", "eat-mashita"],
+          "trains": "mashita",
+          "meaning": {
+            "id": "Kemarin saya makan ramen.",
+            "en": "I ate ramen yesterday."
+          },
+          "tokens": ["きのう", "ラーメン", "を", "食べました"],
+          "distractors": ["春"],
+          "key": "two-281-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["town", "go-masu"],
+          "trains": "he-iku",
+          "meaning": {
+            "id": "Saya pergi ke kota.",
+            "en": "I'm going into town."
+          },
+          "before": "町",
+          "after": "行きます",
+          "choices": ["へ", "は", "も"],
+          "answer": 0,
+          "key": "two-295-l09"
         },
         {
           "kind": "drill",
@@ -1926,7 +1960,7 @@
               "en": "summer"
             }
           ],
-          "key": "two-292-l06j"
+          "key": "two-282-l06j"
         },
         {
           "kind": "drill",
@@ -1943,44 +1977,7 @@
             "きょねんは学生じゃないです"
           ],
           "answer": 0,
-          "key": "two-304-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["cold-weather", "winter"],
-          "trains": "deshita",
-          "meaning": {
-            "id": "Musim dinginnya dingin.",
-            "en": "It was a cold winter."
-          },
-          "tokens": ["寒い", "冬", "でした"],
-          "distractors": ["夏"],
-          "key": "two-291-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["movie", "watch-mashou"],
-          "trains": "mashou",
-          "choiceTrains": ["mashou", "masenka"],
-          "jp": "映画を見ましょう",
-          "choices": [
-            {
-              "id": "Ayo nonton film.",
-              "en": "Let's watch a movie."
-            },
-            {
-              "id": "Ayo makan bersama.",
-              "en": "Let's eat together."
-            },
-            {
-              "id": "Apakah kamu mau nonton film bersama?",
-              "en": "Want to watch a movie together?"
-            }
-          ],
-          "answer": 0,
-          "key": "two-303-l02"
+          "key": "two-294-l04"
         }
       ],
       "sessions": [
@@ -2023,17 +2020,17 @@
             }
           ],
           "exercises": [
-            "two-168-l03",
-            "two-170-l02",
-            "two-174-l04",
-            "two-175-l05",
+            "two-160-l03",
+            "two-162-l02",
+            "two-166-l04",
+            "two-167-l05",
             "neg-guided",
-            "two-186-l09",
+            "two-178-l09",
             "neg-listen",
-            "two-169-l04",
-            "two-179-l06",
-            "two-171-l04",
-            "two-187-l06"
+            "two-161-l04",
+            "two-171-l06",
+            "two-163-l04",
+            "two-179-l06"
           ]
         },
         {
@@ -2043,18 +2040,18 @@
             }
           ],
           "exercises": [
-            "two-195-l03",
-            "two-196-l02",
-            "two-198-l03",
+            "two-187-l03",
+            "two-188-l02",
+            "two-190-l03",
             "season-words",
-            "two-197-l06",
-            "two-200-l07",
-            "two-201-l06j",
-            "two-203-l07",
-            "two-215-l04",
-            "two-219-l09",
-            "two-211-l04",
-            "two-214-l09"
+            "two-189-l06",
+            "two-192-l07",
+            "two-193-l06j",
+            "two-195-l07",
+            "two-207-l04",
+            "two-211-l09",
+            "two-203-l04",
+            "two-206-l09"
           ]
         },
         {
@@ -2064,18 +2061,18 @@
             }
           ],
           "exercises": [
-            "two-240-l03",
-            "two-241-l02",
-            "two-255-l05",
-            "two-262-l04",
+            "two-232-l03",
+            "two-234-l02",
+            "two-248-l05",
+            "two-255-l04",
             "season-write",
-            "two-243-l06",
-            "two-244-l07",
-            "two-245-l06j",
-            "two-259-l09",
-            "two-242-l04",
-            "two-257-l02",
-            "two-260-l03"
+            "two-236-l06",
+            "two-237-l07",
+            "two-238-l06j",
+            "two-252-l09",
+            "two-235-l04",
+            "two-233-l06",
+            "two-250-l02"
           ]
         },
         {
@@ -2085,16 +2082,16 @@
             }
           ],
           "exercises": [
-            "two-288-l02",
-            "two-289-l06",
-            "two-307-l04",
-            "two-290-l06j",
-            "two-287-l03",
-            "two-292-l06j",
+            "two-298-l04",
+            "two-279-l06",
+            "two-277-l03",
+            "two-280-l06j",
+            "two-278-l02",
+            "two-281-l06",
             "temp-words",
-            "two-304-l04",
-            "two-291-l06",
-            "two-303-l02"
+            "two-295-l09",
+            "two-282-l06j",
+            "two-294-l04"
           ]
         }
       ]
@@ -2251,7 +2248,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-330-l03"
+          "key": "three-320-l03"
         },
         {
           "kind": "drill",
@@ -2273,24 +2270,24 @@
             }
           ],
           "answer": 0,
-          "key": "three-331-l02"
+          "key": "three-322-l02"
         },
         {
-          "key": "three-336-l05",
+          "key": "three-327-l05",
           "kind": "match",
           "words": ["cool", "warm", "season", "fun-a"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sunny"],
+          "words": ["wind"],
           "meaning": {
-            "id": "cerah",
-            "en": "sunny"
+            "id": "angin",
+            "en": "wind"
           },
-          "choices": ["晴れ", "きせつ", "天気"],
+          "choices": ["風", "きせつ", "くもり"],
           "answer": 0,
-          "key": "three-343-l04"
+          "key": "three-334-l04"
         },
         {
           "kind": "drill",
@@ -2305,7 +2302,7 @@
           "after": "どうでしたか",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-339-l09"
+          "key": "three-330-l09"
         },
         {
           "kind": "drill",
@@ -2318,7 +2315,7 @@
           },
           "tokens": ["きのう", "は", "晴れ", "でした"],
           "distractors": ["雪"],
-          "key": "three-355-l06"
+          "key": "three-339-l06"
         },
         {
           "kind": "drill",
@@ -2330,7 +2327,20 @@
           },
           "choices": ["おもしろい", "楽しい", "あたたかい"],
           "answer": 0,
-          "key": "three-332-l04"
+          "key": "three-323-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["fun-a", "travel"],
+          "trains": "deshita",
+          "meaning": {
+            "id": "Perjalanannya menyenangkan.",
+            "en": "It was a fun trip."
+          },
+          "tokens": ["楽しい", "旅行", "でした"],
+          "distractors": ["天気"],
+          "key": "three-321-l06"
         },
         {
           "kind": "drill",
@@ -2338,11 +2348,11 @@
           "words": ["yesterday", "rain"],
           "trains": "deshita",
           "choiceTrains": ["deshita", "janakatta"],
-          "jp": "きのうは雨でした",
+          "jp": "きのうは雨でしたか",
           "choices": [
             {
-              "id": "Kemarin hujan.",
-              "en": "It rained yesterday."
+              "id": "Apakah kemarin hujan?",
+              "en": "Did it rain yesterday?"
             },
             {
               "id": "Kemarin cerah.",
@@ -2354,7 +2364,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-337-l03"
+          "key": "three-328-l03"
         },
         {
           "kind": "drill",
@@ -2369,20 +2379,7 @@
           "after": "晴れでした",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-347-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tenki", "dou"],
-          "trains": "deshita",
-          "meaning": {
-            "id": "Bagaimana cuacanya?",
-            "en": "How was the weather?"
-          },
-          "tokens": ["天気", "は", "どう", "でしたか"],
-          "distractors": ["くもり"],
-          "key": "three-348-l06"
+          "key": "three-338-l09"
         },
         {
           "kind": "drill",
@@ -2404,12 +2401,12 @@
             }
           ],
           "answer": 0,
-          "key": "three-362-l02"
+          "key": "three-350-l02"
         },
         {
-          "key": "three-377-l05",
+          "key": "three-352-l05",
           "kind": "match",
-          "words": ["fun-a", "interesting", "boring", "umbrella"]
+          "words": ["boring", "rain", "snow", "cloudy"]
         },
         {
           "kind": "drill",
@@ -2421,7 +2418,88 @@
           },
           "choices": ["楽しい", "おもしろい", "寒い"],
           "answer": 0,
-          "key": "three-379-l04"
+          "key": "three-368-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tenki", "dou"],
+          "trains": "deshita",
+          "meaning": {
+            "id": "Bagaimana cuacanya?",
+            "en": "How was the weather?"
+          },
+          "tokens": ["天気", "は", "どう", "でしたか"],
+          "distractors": ["雨"],
+          "key": "three-353-l06"
+        },
+        {
+          "kind": "write",
+          "target": "deshita",
+          "prompt": {
+            "id": "Tulis: “Kemarin cerah.”",
+            "en": "Write: “It was sunny yesterday.”"
+          },
+          "accept": ["^(?:きのう|昨日)は(?:はれ|晴れ)でした$"],
+          "example": "きのうは晴れでした",
+          "words": ["yesterday", "sunny"],
+          "key": "three-357-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yesterday", "rain"],
+          "trains": "deshita",
+          "jp": "きのうは雨でしたか",
+          "meaning": {
+            "id": "Apakah kemarin hujan?",
+            "en": "Did it rain yesterday?"
+          },
+          "decoys": [
+            {
+              "id": "menyenangkan",
+              "en": "fun"
+            }
+          ],
+          "key": "three-355-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["umbrella"],
+          "meaning": {
+            "id": "payung",
+            "en": "umbrella"
+          },
+          "choices": ["かさ", "きせつ", "晴れ"],
+          "answer": 0,
+          "key": "three-351-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["curry", "make-mashita"],
+          "trains": "mashita",
+          "meaning": {
+            "id": "Saya membuat kari.",
+            "en": "I made curry."
+          },
+          "tokens": ["カレー", "を", "作りました"],
+          "distractors": ["かさ"],
+          "key": "three-356-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yesterday", "sunny"],
+          "trains": "deshita",
+          "meaning": {
+            "id": "Kemarin cerah.",
+            "en": "It was sunny yesterday."
+          },
+          "choices": ["きのうは晴れでした", "きのうは晴れじゃなかったです", "きのうは晴れです"],
+          "answer": 0,
+          "key": "three-365-l04"
         },
         {
           "kind": "drill",
@@ -2439,7 +2517,76 @@
               "en": "cloudy"
             }
           ],
-          "key": "three-366-l06j"
+          "key": "three-358-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["interesting"],
+          "jp": "おもしろい",
+          "choices": [
+            {
+              "id": "menarik",
+              "en": "interesting"
+            },
+            {
+              "id": "menyenangkan",
+              "en": "fun"
+            },
+            {
+              "id": "hangat",
+              "en": "warm"
+            }
+          ],
+          "answer": 0,
+          "key": "three-411-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["airport"],
+          "meaning": {
+            "id": "bandara",
+            "en": "airport"
+          },
+          "choices": ["空港", "かさ", "天気"],
+          "answer": 0,
+          "key": "three-412-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["fun-a"],
+          "jp": "楽しい",
+          "choices": [
+            {
+              "id": "menyenangkan",
+              "en": "fun"
+            },
+            {
+              "id": "menarik",
+              "en": "interesting"
+            },
+            {
+              "id": "dingin (cuaca)",
+              "en": "cold (weather)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-413-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hotel", "stay-mashita"],
+          "trains": "mashita",
+          "meaning": {
+            "id": "Saya menginap di hotel.",
+            "en": "I stayed at a hotel."
+          },
+          "tokens": ["ホテル", "に", "とまりました"],
+          "distractors": ["おもしろい"],
+          "key": "three-394-l06"
         },
         {
           "kind": "write",
@@ -2451,58 +2598,7 @@
           "accept": ["^(?:てんき|天気)は(?:どう)でしたか$"],
           "example": "天気はどうでしたか",
           "words": ["tenki", "dou"],
-          "key": "three-365-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["fun-a", "travel"],
-          "trains": "deshita",
-          "meaning": {
-            "id": "Perjalanannya menyenangkan.",
-            "en": "It was a fun trip."
-          },
-          "tokens": ["楽しい", "旅行", "でした"],
-          "distractors": ["雪"],
-          "key": "three-364-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["umbrella"],
-          "meaning": {
-            "id": "payung",
-            "en": "umbrella"
-          },
-          "choices": ["かさ", "きせつ", "晴れ"],
-          "answer": 0,
-          "key": "three-363-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yesterday", "tenki", "rain"],
-          "trains": "deshita",
-          "meaning": {
-            "id": "Cuaca kemarin hujan.",
-            "en": "Yesterday's weather was rain."
-          },
-          "tokens": ["きのう", "の", "天気", "は", "雨", "でした"],
-          "distractors": ["くもり"],
-          "key": "three-367-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yesterday", "sunny"],
-          "trains": "deshita",
-          "meaning": {
-            "id": "Kemarin cerah.",
-            "en": "It was sunny yesterday."
-          },
-          "choices": ["きのうは晴れでした", "きのうは晴れじゃなかったです", "きのうは晴れです"],
-          "answer": 0,
-          "key": "three-376-l04"
+          "key": "three-395-l07"
         },
         {
           "kind": "drill",
@@ -2520,7 +2616,82 @@
               "en": "snow"
             }
           ],
-          "key": "three-369-l06j"
+          "key": "three-396-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["movie", "watch-mashou"],
+          "trains": "mashou",
+          "choiceTrains": ["mashou", "masenka"],
+          "jp": "映画を見ましょう",
+          "choices": [
+            {
+              "id": "Ayo nonton film.",
+              "en": "Let's watch a movie."
+            },
+            {
+              "id": "Ayo makan bersama.",
+              "en": "Let's eat together."
+            },
+            {
+              "id": "Apakah kamu mau nonton film bersama?",
+              "en": "Want to watch a movie together?"
+            }
+          ],
+          "answer": 0,
+          "key": "three-408-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["homework", "do-mashita"],
+          "trains": "mashita",
+          "meaning": {
+            "id": "Apakah kamu sudah mengerjakan PR?",
+            "en": "Did you do your homework?"
+          },
+          "tokens": ["しゅくだい", "を", "しました", "か"],
+          "distractors": ["雨"],
+          "key": "three-397-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yesterday", "rain"],
+          "trains": "deshita",
+          "choiceTrains": ["deshita", "janakatta"],
+          "meaning": {
+            "id": "Kemarin hujan.",
+            "en": "It rained yesterday."
+          },
+          "choices": ["きのうは雨でした", "きのうは晴れでした", "きのうは雨じゃなかったです"],
+          "answer": 0,
+          "key": "three-409-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["where", "come-mashita"],
+          "trains": "kara-kimashita",
+          "choiceTrains": ["kara-kimashita", "kara-kimashita"],
+          "jp": "どこから来ましたか",
+          "choices": [
+            {
+              "id": "Kamu datang dari mana?",
+              "en": "Where did you come from?"
+            },
+            {
+              "id": "Saya datang dari bandara.",
+              "en": "I came from the airport."
+            },
+            {
+              "id": "Saya datang dari Indonesia.",
+              "en": "I came from Indonesia."
+            }
+          ],
+          "answer": 0,
+          "key": "three-418-l03"
         },
         {
           "kind": "drill",
@@ -2544,170 +2715,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-420-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["interesting"],
-          "jp": "おもしろい",
-          "choices": [
-            {
-              "id": "menarik",
-              "en": "interesting"
-            },
-            {
-              "id": "menyenangkan",
-              "en": "fun"
-            },
-            {
-              "id": "hangat",
-              "en": "warm"
-            }
-          ],
-          "answer": 0,
-          "key": "three-423-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hotel"],
-          "meaning": {
-            "id": "hotel",
-            "en": "hotel"
-          },
-          "choices": ["ホテル", "かさ", "風"],
-          "answer": 0,
-          "key": "three-424-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yesterday", "ramen", "eat-mashita"],
-          "trains": "mashita",
-          "meaning": {
-            "id": "Kemarin saya makan ramen.",
-            "en": "I ate ramen yesterday."
-          },
-          "tokens": ["きのう", "ラーメン", "を", "食べました"],
-          "distractors": ["楽しい"],
-          "key": "three-406-l06"
-        },
-        {
-          "kind": "write",
-          "target": "deshita",
-          "prompt": {
-            "id": "Tulis: “Kemarin cerah.”",
-            "en": "Write: “It was sunny yesterday.”"
-          },
-          "accept": ["^(?:きのう|昨日)は(?:はれ|晴れ)でした$"],
-          "example": "きのうは晴れでした",
-          "words": ["yesterday", "sunny"],
-          "key": "three-407-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["cold-weather", "winter"],
-          "trains": "deshita",
-          "jp": "寒い冬でした",
-          "meaning": {
-            "id": "Musim dinginnya dingin.",
-            "en": "It was a cold winter."
-          },
-          "decoys": [
-            {
-              "id": "menarik",
-              "en": "interesting"
-            }
-          ],
-          "key": "three-408-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yesterday", "rain"],
-          "trains": "deshita",
-          "choiceTrains": ["deshita", "janakatta"],
-          "meaning": {
-            "id": "Kemarin hujan.",
-            "en": "It rained yesterday."
-          },
-          "choices": ["きのうは雨でした", "きのうは晴れでした", "きのうは雨じゃなかったです"],
-          "answer": 0,
-          "key": "three-421-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["souvenir", "buy-mashita"],
-          "trains": "mashita",
-          "meaning": {
-            "id": "Saya membeli oleh-oleh.",
-            "en": "I bought souvenirs."
-          },
-          "tokens": ["おみやげ", "を", "買いました"],
-          "distractors": ["楽しい"],
-          "key": "three-409-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["homework", "do-mashita"],
-          "trains": "mashita",
-          "choiceTrains": ["mashita", "masendeshita"],
-          "jp": "しゅくだいをしましたか",
-          "choices": [
-            {
-              "id": "Apakah kamu sudah mengerjakan PR?",
-              "en": "Did you do your homework?"
-            },
-            {
-              "id": "Saya membeli oleh-oleh.",
-              "en": "I bought souvenirs."
-            },
-            {
-              "id": "Kemarin saya tidak mengerjakan PR.",
-              "en": "I didn't do my homework yesterday."
-            }
-          ],
-          "answer": 0,
-          "key": "three-422-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["fun-a"],
-          "jp": "楽しい",
-          "choices": [
-            {
-              "id": "menyenangkan",
-              "en": "fun"
-            },
-            {
-              "id": "menarik",
-              "en": "interesting"
-            },
-            {
-              "id": "dingin (cuaca)",
-              "en": "cold (weather)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-425-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yesterday", "day-off"],
-          "trains": "deshita",
-          "meaning": {
-            "id": "Kemarin hari libur.",
-            "en": "Yesterday was a day off."
-          },
-          "choices": ["きのうは休みでした", "きのうは休みじゃなかったです", "きのうは休みです"],
-          "answer": 0,
-          "key": "three-429-l04"
+          "key": "three-416-l02"
         }
       ],
       "sessions": [
@@ -2718,18 +2726,18 @@
             }
           ],
           "exercises": [
-            "three-330-l03",
-            "three-331-l02",
-            "three-336-l05",
-            "three-343-l04",
+            "three-320-l03",
+            "three-322-l02",
+            "three-327-l05",
+            "three-334-l04",
             "fun-guided",
-            "three-339-l09",
-            "three-355-l06",
+            "three-330-l09",
+            "three-339-l06",
             "feel-listen",
-            "three-332-l04",
-            "three-337-l03",
-            "three-347-l09",
-            "three-348-l06"
+            "three-323-l04",
+            "three-321-l06",
+            "three-328-l03",
+            "three-338-l09"
           ]
         },
         {
@@ -2739,17 +2747,17 @@
             }
           ],
           "exercises": [
-            "three-362-l02",
-            "three-377-l05",
-            "three-379-l04",
+            "three-350-l02",
+            "three-352-l05",
+            "three-368-l04",
             "boring-guided",
-            "three-366-l06j",
-            "three-365-l07",
-            "three-364-l06",
-            "three-363-l04",
-            "three-367-l06",
-            "three-376-l04",
-            "three-369-l06j"
+            "three-353-l06",
+            "three-357-l07",
+            "three-355-l06j",
+            "three-351-l04",
+            "three-356-l06",
+            "three-365-l04",
+            "three-358-l06j"
           ]
         },
         {
@@ -2760,17 +2768,17 @@
           ],
           "exercises": [
             "feel-words",
-            "three-420-l02",
-            "three-423-l03",
-            "three-424-l04",
-            "three-406-l06",
-            "three-407-l07",
-            "three-408-l06j",
-            "three-421-l04",
-            "three-409-l06",
-            "three-422-l03",
-            "three-425-l02",
-            "three-429-l04"
+            "three-411-l03",
+            "three-412-l04",
+            "three-413-l02",
+            "three-394-l06",
+            "three-395-l07",
+            "three-396-l06j",
+            "three-408-l02",
+            "three-397-l06",
+            "three-409-l04",
+            "three-418-l03",
+            "three-416-l02"
           ]
         }
       ]
@@ -2913,27 +2921,27 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["wind"],
+          "words": ["cold-weather"],
           "meaning": {
-            "id": "angin",
-            "en": "wind"
+            "id": "dingin (cuaca)",
+            "en": "cold (weather)"
           },
-          "choices": ["風", "かさ", "天気"],
+          "choices": ["寒い", "おもしろい", "楽しい"],
           "answer": 0,
-          "key": "four-461-l04"
+          "key": "four-449-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["curry", "make-mashita"],
+          "words": ["station", "wait-mashita"],
           "trains": "mashita",
           "meaning": {
-            "id": "Saya membuat kari.",
-            "en": "I made curry."
+            "id": "Saya menunggu di stasiun.",
+            "en": "I waited at the station."
           },
-          "tokens": ["カレー", "を", "作りました"],
-          "distractors": ["天気"],
-          "key": "four-464-l06"
+          "tokens": ["駅", "で", "待ちました"],
+          "distractors": ["雨"],
+          "key": "four-452-l06"
         },
         {
           "kind": "drill",
@@ -2955,7 +2963,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-459-l03"
+          "key": "four-447-l03"
         },
         {
           "kind": "drill",
@@ -2977,32 +2985,106 @@
             }
           ],
           "answer": 0,
-          "key": "four-460-l02"
+          "key": "four-448-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["autumn"],
+          "words": ["warm"],
           "meaning": {
-            "id": "musim gugur",
-            "en": "autumn"
+            "id": "hangat",
+            "en": "warm"
           },
-          "choices": ["秋", "冬", "毎月"],
+          "choices": ["あたたかい", "おもしろい", "はやい"],
           "answer": 0,
-          "key": "four-467-l04"
+          "key": "four-455-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hotel", "stay-mashita"],
-          "trains": "mashita",
+          "words": ["yesterday", "homework", "do-masendeshita"],
+          "trains": "masendeshita",
           "meaning": {
-            "id": "Saya menginap di hotel.",
-            "en": "I stayed at a hotel."
+            "id": "Kemarin saya tidak mengerjakan PR.",
+            "en": "I didn't do my homework yesterday."
           },
-          "tokens": ["ホテル", "に", "とまりました"],
-          "distractors": ["雪"],
-          "key": "four-470-l06"
+          "tokens": ["きのう", "しゅくだい", "を", "しませんでした"],
+          "distractors": ["雨"],
+          "key": "four-458-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yesterday", "rain"],
+          "trains": "janakatta",
+          "choiceTrains": ["deshita", "deshita"],
+          "jp": "きのうは雨じゃなかったです",
+          "choices": [
+            {
+              "id": "Kemarin tidak hujan.",
+              "en": "It didn't rain yesterday."
+            },
+            {
+              "id": "Apakah kemarin hujan?",
+              "en": "Did it rain yesterday?"
+            },
+            {
+              "id": "Kemarin hujan.",
+              "en": "It rained yesterday."
+            }
+          ],
+          "answer": 0,
+          "key": "four-450-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yesterday", "day-off"],
+          "trains": "deshita",
+          "meaning": {
+            "id": "Kemarin hari libur.",
+            "en": "Yesterday was a day off."
+          },
+          "choices": ["きのうは休みでした", "きのうは休みじゃなかったです", "きのうは休みです"],
+          "answer": 0,
+          "key": "four-476-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yesterday", "school", "go-masendeshita"],
+          "trains": "masendeshita",
+          "meaning": {
+            "id": "Kemarin saya tidak pergi ke sekolah.",
+            "en": "I didn't go to school yesterday."
+          },
+          "tokens": ["きのう", "学校", "に", "行きませんでした"],
+          "distractors": ["天気"],
+          "key": "four-477-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["homework", "do-mashita"],
+          "trains": "mashita",
+          "choiceTrains": ["mashita", "masendeshita"],
+          "jp": "しゅくだいをしましたか",
+          "choices": [
+            {
+              "id": "Apakah kamu sudah mengerjakan PR?",
+              "en": "Did you do your homework?"
+            },
+            {
+              "id": "Saya membeli oleh-oleh.",
+              "en": "I bought souvenirs."
+            },
+            {
+              "id": "Kemarin saya tidak mengerjakan PR.",
+              "en": "I didn't do my homework yesterday."
+            }
+          ],
+          "answer": 0,
+          "key": "four-509-l03"
         },
         {
           "kind": "drill",
@@ -3026,117 +3108,32 @@
             }
           ],
           "answer": 0,
-          "key": "four-463-l02"
+          "key": "four-511-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yesterday", "snow"],
-          "trains": "deshita",
+          "words": ["season"],
           "meaning": {
-            "id": "Kemarin turun salju.",
-            "en": "It snowed yesterday."
+            "id": "musim",
+            "en": "season"
           },
-          "choices": ["きのうは雪でした", "きのうは雪じゃなかったです", "きのうは雪です"],
+          "choices": ["きせつ", "かさ", "空"],
           "answer": 0,
-          "key": "four-488-l04"
+          "key": "four-478-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["homework", "do-mashita"],
-          "trains": "mashita",
+          "words": ["breakfast", "eat-masendeshita"],
+          "trains": "masendeshita",
           "meaning": {
-            "id": "Apakah kamu sudah mengerjakan PR?",
-            "en": "Did you do your homework?"
+            "id": "Saya tidak sarapan.",
+            "en": "I didn't have breakfast."
           },
-          "tokens": ["しゅくだい", "を", "しました", "か"],
+          "tokens": ["朝ご飯", "を", "食べませんでした"],
           "distractors": ["晴れ"],
-          "key": "four-489-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["yesterday", "rain"],
-          "trains": "deshita",
-          "choiceTrains": ["deshita", "janakatta"],
-          "jp": "きのうは雨でしたか",
-          "choices": [
-            {
-              "id": "Apakah kemarin hujan?",
-              "en": "Did it rain yesterday?"
-            },
-            {
-              "id": "Kemarin cerah.",
-              "en": "It was sunny yesterday."
-            },
-            {
-              "id": "Kemarin tidak hujan.",
-              "en": "It didn't rain yesterday."
-            }
-          ],
-          "answer": 0,
-          "key": "four-521-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yesterday", "rain"],
-          "trains": "deshita",
-          "choiceTrains": ["deshita", "janakatta"],
-          "jp": "きのうは雨でした",
-          "choices": ["きのうは雨でした", "きのうは晴れでした", "きのうは雨じゃなかったです"],
-          "answer": 0,
-          "key": "four-525-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["cold-weather"],
-          "meaning": {
-            "id": "dingin (cuaca)",
-            "en": "cold (weather)"
-          },
-          "choices": ["寒い", "おもしろい", "楽しい"],
-          "answer": 0,
-          "key": "four-490-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["station", "wait-mashita"],
-          "trains": "mashita",
-          "meaning": {
-            "id": "Saya menunggu di stasiun.",
-            "en": "I waited at the station."
-          },
-          "tokens": ["駅", "で", "待ちました"],
-          "distractors": ["雨"],
-          "key": "four-492-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yesterday", "rain"],
-          "trains": "deshita",
-          "choiceTrains": ["deshita", "janakatta"],
-          "jp": "きのうは雨でしたか",
-          "choices": [
-            {
-              "id": "Apakah kemarin hujan?",
-              "en": "Did it rain yesterday?"
-            },
-            {
-              "id": "Kemarin cerah.",
-              "en": "It was sunny yesterday."
-            },
-            {
-              "id": "Kemarin tidak hujan.",
-              "en": "It didn't rain yesterday."
-            }
-          ],
-          "answer": 0,
-          "key": "four-523-l02"
+          "key": "four-480-l06"
         },
         {
           "kind": "drill",
@@ -3158,32 +3155,43 @@
             }
           ],
           "answer": 0,
-          "key": "four-526-l03"
+          "key": "four-514-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yesterday", "rain"],
+          "trains": "deshita",
+          "choiceTrains": ["deshita", "janakatta"],
+          "jp": "きのうは雨でした",
+          "choices": ["きのうは雨でした", "きのうは晴れでした", "きのうは雨じゃなかったです"],
+          "answer": 0,
+          "key": "four-513-l02j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["warm"],
+          "words": ["hotel"],
           "meaning": {
-            "id": "hangat",
-            "en": "warm"
+            "id": "hotel",
+            "en": "hotel"
           },
-          "choices": ["あたたかい", "おもしろい", "はやい"],
+          "choices": ["ホテル", "かさ", "風"],
           "answer": 0,
-          "key": "four-493-l04"
+          "key": "four-481-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["breakfast", "eat-masendeshita"],
-          "trains": "masendeshita",
+          "words": ["indonesia", "come-mashita"],
+          "trains": "kara-kimashita",
           "meaning": {
-            "id": "Saya tidak sarapan.",
-            "en": "I didn't have breakfast."
+            "id": "Saya datang dari Indonesia.",
+            "en": "I came from Indonesia."
           },
-          "tokens": ["朝ご飯", "を", "食べませんでした"],
-          "distractors": ["晴れ"],
-          "key": "four-501-l06"
+          "tokens": ["インドネシア", "から", "来ました"],
+          "distractors": ["雪"],
+          "key": "four-483-l06"
         },
         {
           "kind": "drill",
@@ -3205,31 +3213,31 @@
             }
           ],
           "answer": 0,
-          "key": "four-528-l02"
+          "key": "four-516-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["where", "come-mashita"],
-          "trains": "kara-kimashita",
-          "choiceTrains": ["kara-kimashita", "kara-kuru"],
-          "jp": "どこから来ましたか",
+          "words": ["movie", "watch-mashou"],
+          "trains": "mashou",
+          "choiceTrains": ["mashou", "masenka"],
+          "jp": "映画を見ましょう",
           "choices": [
             {
-              "id": "Kamu datang dari mana?",
-              "en": "Where did you come from?"
+              "id": "Ayo nonton film.",
+              "en": "Let's watch a movie."
             },
             {
-              "id": "Saya datang dari Indonesia.",
-              "en": "I came from Indonesia."
+              "id": "Ayo makan bersama.",
+              "en": "Let's eat together."
             },
             {
-              "id": "Saya datang dari kota.",
-              "en": "I come from town."
+              "id": "Apakah kamu mau nonton film bersama?",
+              "en": "Want to watch a movie together?"
             }
           ],
           "answer": 0,
-          "key": "four-530-l03"
+          "key": "four-518-l03"
         }
       ],
       "sessions": [
@@ -3238,32 +3246,32 @@
           "exercises": [
             "mix-listen",
             "deshita-transfer",
-            "four-461-l04",
-            "four-464-l06",
+            "four-449-l04",
+            "four-452-l06",
             "neg-transfer",
-            "four-459-l03",
-            "four-460-l02",
-            "four-467-l04",
+            "four-447-l03",
+            "four-448-l02",
+            "four-455-l04",
             "ask-transfer",
-            "four-470-l06",
-            "four-463-l02"
+            "four-458-l06",
+            "four-450-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-488-l04",
-            "four-489-l06",
-            "four-521-l03",
-            "four-525-l02j",
-            "four-490-l04",
-            "four-492-l06",
-            "four-523-l02",
-            "four-526-l03",
-            "four-493-l04",
-            "four-501-l06",
-            "four-528-l02",
-            "four-530-l03"
+            "four-476-l04",
+            "four-477-l06",
+            "four-509-l03",
+            "four-511-l02",
+            "four-478-l04",
+            "four-480-l06",
+            "four-514-l03",
+            "four-513-l02j",
+            "four-481-l04",
+            "four-483-l06",
+            "four-516-l02",
+            "four-518-l03"
           ]
         }
       ]
@@ -3397,15 +3405,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yesterday", "homework", "do-masendeshita"],
-          "trains": "masendeshita",
+          "words": ["foreign", "come-mashita"],
+          "trains": "kara-kimashita",
           "meaning": {
-            "id": "Kemarin saya tidak mengerjakan PR.",
-            "en": "I didn't do my homework yesterday."
+            "id": "Saya datang dari luar negeri.",
+            "en": "I came from abroad."
           },
-          "tokens": ["きのう", "しゅくだい", "を", "しませんでした"],
-          "distractors": ["雨"],
-          "key": "palm-532-l06"
+          "tokens": ["外国", "から", "来ました"],
+          "distractors": ["空"],
+          "key": "palm-520-l06"
         },
         {
           "kind": "drill",
@@ -3419,55 +3427,7 @@
           },
           "choices": ["きのうは雨でしたか", "きのうは晴れでした", "きのうは雨じゃなかったです"],
           "answer": 0,
-          "key": "palm-534-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["movie", "watch-mashou"],
-          "trains": "mashou",
-          "choiceTrains": ["mashou", "masenka"],
-          "jp": "映画を見ましょう",
-          "choices": [
-            {
-              "id": "Ayo nonton film.",
-              "en": "Let's watch a movie."
-            },
-            {
-              "id": "Ayo makan bersama.",
-              "en": "Let's eat together."
-            },
-            {
-              "id": "Apakah kamu mau nonton film bersama?",
-              "en": "Want to watch a movie together?"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-535-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["dochira", "buy-mashouka"],
-          "trains": "mashouka",
-          "choiceTrains": ["to-ya", "mashouka"],
-          "jp": "どちらを買いましょうか",
-          "choices": [
-            {
-              "id": "Kita beli yang mana?",
-              "en": "Which one shall we buy?"
-            },
-            {
-              "id": "Saya beli kue, jus, dan lain-lain.",
-              "en": "I buy sweets, juice and so on."
-            },
-            {
-              "id": "Kita makan apa?",
-              "en": "What shall we eat?"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-537-l02"
+          "key": "palm-522-l04"
         },
         {
           "kind": "drill",
@@ -3491,58 +3451,38 @@
             }
           ],
           "answer": 0,
-          "key": "palm-539-l03"
+          "key": "palm-523-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["indonesia", "come-mashita"],
+          "words": ["where", "come-mashita"],
           "trains": "kara-kimashita",
           "meaning": {
-            "id": "Saya datang dari Indonesia.",
-            "en": "I came from Indonesia."
+            "id": "Kamu datang dari mana?",
+            "en": "Where did you come from?"
           },
-          "tokens": ["インドネシア", "から", "来ました"],
-          "distractors": ["雪"],
-          "key": "palm-540-l06"
+          "tokens": ["どこ", "から", "来ました", "か"],
+          "distractors": ["雨"],
+          "key": "palm-524-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["movie", "watch-mashou"],
-          "trains": "mashou",
-          "choiceTrains": ["mashou", "masenka"],
+          "words": ["homework", "do-mashita"],
+          "trains": "mashita",
+          "choiceTrains": ["mashita", "masendeshita"],
           "meaning": {
-            "id": "Ayo nonton film.",
-            "en": "Let's watch a movie."
+            "id": "Apakah kamu sudah mengerjakan PR?",
+            "en": "Did you do your homework?"
           },
-          "choices": ["映画を見ましょう", "いっしょに食べましょう", "いっしょに映画を見ませんか"],
-          "answer": 0,
-          "key": "palm-542-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["bread", "egg", "eat-masu"],
-          "trains": "to-ya",
-          "choiceTrains": ["to-ya", "masendeshita"],
-          "jp": "パンとたまごを食べます",
           "choices": [
-            {
-              "id": "Saya makan roti dan telur.",
-              "en": "I eat bread and eggs."
-            },
-            {
-              "id": "Roti, telur, dan lain-lain.",
-              "en": "Bread, eggs and so on."
-            },
-            {
-              "id": "Saya tidak sarapan.",
-              "en": "I didn't have breakfast."
-            }
+            "しゅくだいをしましたか",
+            "おみやげを買いました",
+            "きのうしゅくだいをしませんでした"
           ],
           "answer": 0,
-          "key": "palm-541-l02"
+          "key": "palm-526-l04"
         },
         {
           "kind": "drill",
@@ -3557,8 +3497,8 @@
               "en": "What shall we eat?"
             },
             {
-              "id": "Bagaimana kalau bertemu di stasiun?",
-              "en": "Shall we meet at the station?"
+              "id": "Kita bertemu jam berapa?",
+              "en": "What time shall we meet?"
             },
             {
               "id": "Saya tidak sarapan.",
@@ -3566,7 +3506,57 @@
             }
           ],
           "answer": 0,
-          "key": "palm-543-l03"
+          "key": "palm-527-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["dochira", "buy-mashouka"],
+          "trains": "mashouka",
+          "choiceTrains": ["to-ya", "mashouka"],
+          "jp": "どちらを買いましょうか",
+          "choices": [
+            {
+              "id": "Kita beli yang mana?",
+              "en": "Which one shall we buy?"
+            },
+            {
+              "id": "Saya beli kue, jus, dan lain-lain.",
+              "en": "I buy sweets, juice and so on."
+            },
+            {
+              "id": "Kita makan apa?",
+              "en": "What shall we eat?"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-529-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hotel", "dou"],
+          "meaning": {
+            "id": "Hotelnya bagaimana?",
+            "en": "How's the hotel?"
+          },
+          "tokens": ["ホテル", "は", "どう", "ですか"],
+          "distractors": ["晴れ"],
+          "key": "palm-528-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["where", "come-mashita"],
+          "trains": "kara-kimashita",
+          "choiceTrains": ["kara-kimashita", "kara-kuru"],
+          "meaning": {
+            "id": "Kamu datang dari mana?",
+            "en": "Where did you come from?"
+          },
+          "choices": ["どこから来ましたか", "インドネシアから来ました", "町から来ます"],
+          "answer": 0,
+          "key": "palm-530-l04"
         }
       ],
       "sessions": [
@@ -3575,16 +3565,16 @@
           "exercises": [
             "palm-deshita",
             "palm-listen",
-            "palm-532-l06",
-            "palm-534-l04",
-            "palm-535-l03",
+            "palm-520-l06",
+            "palm-522-l04",
+            "palm-523-l03",
             "palm-neg",
-            "palm-537-l02",
-            "palm-539-l03",
-            "palm-540-l06",
-            "palm-542-l04",
-            "palm-541-l02",
-            "palm-543-l03"
+            "palm-524-l06",
+            "palm-526-l04",
+            "palm-527-l03",
+            "palm-529-l02",
+            "palm-528-l06",
+            "palm-530-l04"
           ]
         }
       ]
@@ -3759,49 +3749,70 @@
             }
           ],
           "answer": 0,
-          "key": "review-568-l03"
+          "key": "review-556-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yesterday", "school", "go-masendeshita"],
-          "trains": "masendeshita",
+          "words": ["airport", "come-mashita"],
+          "trains": "kara-kimashita",
           "meaning": {
-            "id": "Kemarin saya tidak pergi ke sekolah.",
-            "en": "I didn't go to school yesterday."
+            "id": "Saya datang dari bandara.",
+            "en": "I came from the airport."
           },
-          "tokens": ["きのう", "学校", "に", "行きませんでした"],
-          "distractors": ["天気"],
-          "key": "review-569-l06"
+          "tokens": ["空港", "から", "来ました"],
+          "distractors": ["雨"],
+          "key": "review-557-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yesterday", "tenki", "rain"],
-          "trains": "deshita",
+          "words": ["movie", "watch-mashou"],
+          "trains": "mashou",
+          "choiceTrains": ["mashou", "masenka"],
           "meaning": {
-            "id": "Cuaca kemarin hujan.",
-            "en": "Yesterday's weather was rain."
+            "id": "Ayo nonton film.",
+            "en": "Let's watch a movie."
           },
+          "choices": ["映画を見ましょう", "いっしょに食べましょう", "いっしょに映画を見ませんか"],
+          "answer": 0,
+          "key": "review-558-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yesterday", "rain"],
+          "trains": "deshita",
+          "choiceTrains": ["deshita", "janakatta"],
+          "jp": "きのうは雨でしたか",
           "choices": [
-            "きのうの天気は雨でした",
-            "きのうの天気は雨じゃなかったです",
-            "きのうの天気は雨です"
+            {
+              "id": "Apakah kemarin hujan?",
+              "en": "Did it rain yesterday?"
+            },
+            {
+              "id": "Kemarin cerah.",
+              "en": "It was sunny yesterday."
+            },
+            {
+              "id": "Kemarin tidak hujan.",
+              "en": "It didn't rain yesterday."
+            }
           ],
           "answer": 0,
-          "key": "review-570-l04"
+          "key": "review-555-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["season"],
+          "words": ["photo"],
           "meaning": {
-            "id": "musim",
-            "en": "season"
+            "id": "foto",
+            "en": "photo"
           },
-          "choices": ["きせつ", "かさ", "空"],
+          "choices": ["写真", "かさ", "天気"],
           "answer": 0,
-          "key": "review-571-l04"
+          "key": "review-559-l04"
         },
         {
           "kind": "drill",
@@ -3823,7 +3834,21 @@
             }
           ],
           "answer": 0,
-          "key": "review-572-l03"
+          "key": "review-560-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["together", "movie", "watch-masenka"],
+          "trains": "masenka",
+          "meaning": {
+            "id": "Apakah kamu mau nonton film bersama?",
+            "en": "Want to watch a movie together?"
+          },
+          "tokens": ["いっしょ", "に", "映画", "を", "見ませんか"],
+          "distractors": ["晴れ"],
+          "alternatives": [["映画", "を", "いっしょ", "に", "見ませんか"]],
+          "key": "review-564-l06"
         },
         {
           "kind": "drill",
@@ -3845,44 +3870,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-573-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["foreign", "come-mashita"],
-          "trains": "kara-kimashita",
-          "meaning": {
-            "id": "Saya datang dari luar negeri.",
-            "en": "I came from abroad."
-          },
-          "tokens": ["外国", "から", "来ました"],
-          "distractors": ["空"],
-          "key": "review-576-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sweets", "juice", "buy-masu"],
-          "trains": "to-ya",
-          "choiceTrains": ["mashita", "to-ya"],
-          "jp": "おかしやジュースを買います",
-          "choices": [
-            {
-              "id": "Saya beli kue, jus, dan lain-lain.",
-              "en": "I buy sweets, juice and so on."
-            },
-            {
-              "id": "Saya membeli oleh-oleh.",
-              "en": "I bought souvenirs."
-            },
-            {
-              "id": "Kue dan jus.",
-              "en": "Sweets and juice."
-            }
-          ],
-          "answer": 0,
-          "key": "review-574-l02"
+          "key": "review-561-l02"
         }
       ],
       "sessions": [
@@ -3892,19 +3880,19 @@
             "review-deshita",
             "review-listen",
             "review-words-weather",
-            "review-568-l03",
-            "review-569-l06",
-            "review-570-l04",
+            "review-556-l03",
+            "review-557-l06",
+            "review-558-l04",
             "review-neg",
             "review-words-sky",
-            "review-571-l04",
+            "review-555-l02",
             "review-words-seasons",
-            "review-572-l03",
+            "review-559-l04",
             "review-words-temp",
-            "review-573-l02",
+            "review-560-l03",
             "review-words-feel",
-            "review-576-l06",
-            "review-574-l02"
+            "review-564-l06",
+            "review-561-l02"
           ]
         }
       ]

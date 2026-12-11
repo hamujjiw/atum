@@ -1,11 +1,43 @@
 // Pemeriksa sesi langkah Paw (tools/content-generator/sessions.py): tiap soal dipakai sekali,
 // jenis soal tidak berturut-turut sama, tidak ada soal kembar, dan soal tambahan hanya memakai kata yang sudah dikenalkan.
+import { buildInterleavedCards } from '../src/domain/pawInterleave.ts'
+
 const latin = /[A-Za-z]/
 const FINGERS = ['one', 'two', 'three']
+const PRODUCTION = ['L06', 'L06j', 'L07', 'L09']
 const typeOf = (q) =>
   q.kind === 'drill'
     ? q.type
     : { write: 'L07', match: 'L05', read: 'L03', carrier: 'L03', listen: 'L02' }[q.kind]
+
+// Butir soal seperti yang dipakai pemutar (pawQuestions.ts): soal tulis tanpa butir, kartu kanji per huruf.
+export const itemsOf = (q) => {
+  if (q.kind === 'drill' || q.kind === 'match') return q.words ?? []
+  if (q.kind === 'write') return []
+  if (q.kind === 'carrier') return (q.chars ?? []).map((char) => `kanji:${char}`)
+  return [...new Set((q.lines ?? []).flatMap((line) => line.words ?? [line.predicate]))]
+}
+
+const playerQuestion = (q) => ({
+  type: typeOf(q),
+  items: itemsOf(q),
+  audioText: q.jp ?? '',
+  prompt: { jp: q.kind === 'carrier' ? '' : (q.jp ?? '') },
+})
+
+const playerCards = (cards) =>
+  cards.flatMap((card) =>
+    card.words
+      ? card.words.map((key) => ({ kind: 'word', itemId: key }))
+      : 'carrier' in card
+        ? [{ kind: 'word', itemId: `kanji:${card.carrier}` }]
+        : [{ kind: 'pattern' }],
+  )
+
+/** Jadwal kartu sesi persis seperti pemutar (`buildInterleavedCards`): indeks soal -> kartu yang tampil sebelumnya. */
+export function cardSlots(cards, questions) {
+  return buildInterleavedCards(playerCards(cards), questions.map(playerQuestion))
+}
 
 export function checkPawSessions(paw, pawWordKeys, priorWords, clips, wordOf) {
   const problems = []
@@ -47,14 +79,24 @@ export function checkPawSessions(paw, pawWordKeys, priorWords, clips, wordOf) {
         newPatterns === 0 || newItems <= 2,
         `${at}: G10 ${newItems} kata/kanji baru pada sesi pola baru (maks 2)`,
       )
-      // G7: setelah pengenalan kartu baru, soal pertama tidak boleh langsung produksi berat (L06/L07/L09).
-      if (cards.length > 0 && exercises.length > 0) {
-        const first = byKey.get(exercises[0])
-        const firstType = first && typeOf(first)
-        need(
-          !['L06', 'L06j', 'L07', 'L09'].includes(firstType),
-          `${at}: G7 soal #1 setelah kartu baru langsung ${firstType} (${exercises[0]})`,
-        )
+      const questions = exercises.map((key) => byKey.get(key)).filter(Boolean)
+      if (cards.length > 0 && questions.length === exercises.length) {
+        // G7: soal tepat sesudah tiap kelompok kartu (awal sesi, kelompok kata di tengah sesi, kartu pola)
+        // tidak boleh produksi berat.
+        for (const [slot, shown] of cardSlots(cards, questions)) {
+          const q = questions[slot]
+          need(
+            shown.length === 0 || !q || !PRODUCTION.includes(typeOf(q)),
+            `${at}: G7 soal sesudah kartu (${shown.length}) di posisi ${slot + 1} langsung ${q && typeOf(q)} (${q?.key})`,
+          )
+        }
+        // G7 langkah 2: tiap kata baru dilatih di sesi perkenalannya sendiri.
+        for (const card of cards)
+          for (const key of card.words ?? [])
+            need(
+              questions.some((q) => itemsOf(q).includes(key)),
+              `${at}: kata baru ${key} tidak dilatih di sesi perkenalannya`,
+            )
       }
       need(exercises.length >= 4 && exercises.length <= 18, `${at}: ${exercises.length} soal`)
       let last

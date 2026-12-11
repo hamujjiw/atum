@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import type { Card, Item, Question, TypeQuestion } from '@/domain/content'
 import { pawEvidence, pawReviewReady, pawSessionsDone } from '@/domain/paw01'
+import { missedPawCards } from '@/domain/pawMissed'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { finishPawStep } from '@/services/local/progressService'
@@ -47,7 +48,7 @@ export function PawFlow({
   gradeTyped,
 }: PawFlowProps) {
   const navigate = useNavigate()
-  const { progress } = useAppState()
+  const { progress, srs } = useAppState()
   const [params] = useSearchParams()
   // Dari peta, tiap jari memainkan satu langkah lalu kembali ke peta.
   const single = params.has('langkah')
@@ -87,11 +88,33 @@ export function PawFlow({
     )
     return next === -1 ? plays.length : next
   })
+  // Kata dari sesi sebelumnya di langkah ini yang belum pernah dikenalkan (pembagian sesi berubah di tengah langkah)
+  // ikut tampil sebagai kartu di depan sesi ini. Dihitung sekali per sesi supaya tidak berubah saat dimainkan.
+  const [missed] = useState(() => new Map<number, Card[]>())
   const [attempt, setAttempt] = useState(0)
   const [result, setResult] = useState<{ play: PlayerResult; outcome: Outcome | null }>()
   const current = plays[section]
   const step = current?.step
-  const session = current?.session
+  const planned = current?.session
+  if (current && planned && section !== replay && !missed.has(section)) {
+    const earlier = (sessions[current.stepIndex] ?? []).slice(0, current.index)
+    missed.set(
+      section,
+      missedPawCards(earlier, planned, (itemId) => Boolean(srs.items[itemId])),
+    )
+  }
+  const extra = missed.get(section) ?? []
+  const session =
+    planned && extra.length > 0
+      ? {
+          ...planned,
+          cards: [...extra, ...planned.cards],
+          taught: [
+            ...extra.flatMap((card) => (card.kind === 'word' ? [card.itemId] : [])),
+            ...planned.taught,
+          ],
+        }
+      : planned
 
   const passedPlays = plays.filter(
     ({ step, index }) => pawSessionsDone(progress, step.key, id) > index,

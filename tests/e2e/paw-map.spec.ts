@@ -100,7 +100,6 @@ test('jari selesai diputar ulang: langkahnya sendiri, bukti lulus tetap, lalu ke
   await expect(page.getByRole('heading', { name: 'Kata baru', exact: true })).toBeVisible()
   const next = page.getByRole('button', { name: 'Lanjut', exact: true })
   await teach01(page, 'one', 0)
-  await next.click()
   await play01(page, 'one', 0)
   await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
   for (let i = 0; i < 5 && !page.url().endsWith('/belajar'); i++)
@@ -467,7 +466,6 @@ for (const admin of [false, true])
     await expect(page).toHaveURL(/\/pelajaran\/paw-01\?langkah=one/)
     const next = page.getByRole('button', { name: 'Lanjut', exact: true })
     await teach01(page, 'one', 0)
-    await next.click()
     await play01(page, 'one', 0)
     for (let round = 0; round < 8 && !page.url().endsWith('/belajar'); round++)
       await next.click({ timeout: 3000 }).catch(() => {})
@@ -536,3 +534,40 @@ for (const admin of [false, true])
         page.getByRole('heading', { name: 'Konten pelajaran ini sedang disiapkan' }),
       ).toBeVisible()
     })
+
+test('akun migrasi: kata sesi sebelumnya yang belum pernah dilihat tampil sebagai Kata baru di sesi berikutnya', async ({
+  page,
+}) => {
+  // Keputusan bagian 1 (Sesi Paw, 10 Desember 2026): pembagian sesi bisa berubah di tengah jari, jadi kata sesi
+  // sebelumnya yang belum ada di hafalan dikenalkan di depan sesi sekarang (src/domain/pawMissed.ts).
+  const paw = JSON.parse(readFileSync('content/paw-01.json', 'utf8')) as {
+    words: { key: string; jp: string }[]
+    steps: { key: string; sessions: { cards: { words?: string[]; pattern?: string }[] }[] }[]
+  }
+  const sessions = paw.steps.find((step) => step.key === 'one')!.sessions
+  const words = (cards: { words?: string[]; pattern?: string }[]) =>
+    cards.flatMap((card) => card.words ?? [])
+  // Sesi pertama yang masih punya ruang G10 untuk satu kartu tambahan.
+  const index = sessions.findIndex(
+    ({ cards }, i) => i > 0 && (cards.some((card) => card.pattern) ? 2 : 3) > words(cards).length,
+  )
+  expect(index).toBeGreaterThan(0)
+  const earlier = sessions.slice(0, index).flatMap(({ cards }) => words(cards))
+  const missed = earlier.at(-1)!
+  const seen = earlier.slice(0, -1)
+  const state = accountState('migrated')
+  state.progress.lessons['paw-01:one'] = {
+    completedAt: null,
+    bestAccuracy: 1,
+    timesCompleted: 0,
+    sessionsDone: index,
+  }
+  const now = Date.now()
+  for (const key of seen)
+    state.srs.items[`vocab:paw-01:${key}`] = { lvl: 1, due: now, ok: 1, ng: 0, last: now }
+  await seedAccount(page, state)
+  await page.goto('/pelajaran/paw-01?langkah=one')
+  await expect(page.getByRole('heading', { name: 'Kata baru', exact: true })).toBeVisible()
+  const jp = paw.words.find((word) => word.key === missed)!.jp
+  await expect(page.getByText(jp, { exact: true }).first()).toBeVisible()
+})

@@ -1,7 +1,11 @@
 # Indeks Dokumentasi atum
 
-Daftar isi seluruh dokumen di `docs/`. Jika ada perbedaan antar dokumen, urutan acuan tertinggi adalah:
-`AGENTS.md` (alur kerja) -> `CLAUDE.md` (produk, bahasa, desain) -> `Pedoman_Kurikulum_atum.md` (kurikulum) -> `Keputusan_atum.md` (keputusan produk & teknis).
+Daftar isi seluruh dokumen di `docs/`. Jika ada perbedaan antar dokumen, acuan yang berlaku bergantung pada bidangnya:
+
+- Alur kerja (cabang, PR, tes, hal terlarang): `AGENTS.md`.
+- Produk, bahasa, desain, dan struktur kode: `CLAUDE.md`. Untuk aturan produk, `CLAUDE.md` berlaku di atas `AGENTS.md`.
+- Kurikulum: `Pedoman_Kurikulum_atum.md`, di atas `Landasan_Kurikulum_atum.md` dan dokumen kurikulum per kota.
+- Keputusan produk dan teknis yang lebih rinci: `Keputusan_atum.md`, selama tidak bertentangan dengan ketiga acuan di atas.
 
 ## Acuan Utama (Source of Truth)
 

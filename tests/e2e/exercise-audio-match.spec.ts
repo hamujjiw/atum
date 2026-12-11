@@ -1,7 +1,7 @@
 import { expect, test } from './base.ts'
 import { accountState, passedKana } from './accounts.ts'
 import { fakeSupabase } from './fakeSupabase.ts'
-import { answer01, readAnswer, step01, teach01 } from './paw01Play.ts'
+import { play01, session01, step01, teach01 } from './paw01Play.ts'
 import { pawWords } from '../../src/domain/paw01.ts'
 import type {
   ChoiceQuestion,
@@ -490,13 +490,15 @@ test('Mobile 390x844 Paw 01: posisi judul & kartu soal tidak nge-jump (<= 1px) s
   await page.locator('form').getByRole('button', { name: 'Masuk', exact: true }).click()
   await expect(page).toHaveURL('http://localhost:5198/pelajaran/paw-01')
 
-  // Lewati kartu pengenalan sesi 1 (4 kata + 1 kartu pola)
+  // Lewati kelompok kartu pertama sesi 1 (kartu kata berseling, G7).
   await teach01(page, 'one', 0)
-  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
 
-  // 1. Soal pilihan pertama (read-student): uji feedback SALAH lalu BENAR -> 0px jump
-  const readQ = step01('one').exercises.find((e) => e.key === 'read-student')!
-  const correctRead = readAnswer(readQ)
+  // 1. Soal pilihan pertama sesi (soal pengenalan kata): uji feedback SALAH lalu BENAR -> 0px jump
+  const order = session01('one', 0).exercises
+  const readQ = step01('one').exercises.find((e) => e.key === order[0])!
+  if (readQ.kind !== 'drill') throw new Error('expected drill')
+  const answer = readQ.choices![readQ.answer ?? 0]!
+  const correctRead = typeof answer === 'string' ? answer : answer.id
   const title = page.locator('h1').first()
   await expect(title).toBeVisible()
   const readYBeforeWrong = (await title.boundingBox())!.y
@@ -522,15 +524,24 @@ test('Mobile 390x844 Paw 01: posisi judul & kartu soal tidak nge-jump (<= 1px) s
   // Pastikan tidak ada pill kotak kombo yang numpuk di atas progress bar
   await expect(page.getByText(/^(?:Kombo|Combo) x\d+$/)).toHaveCount(0)
 
-  // Lanjut ke soal ke-2 (hear-teacher), jawab benar agar masuk ke soal ke-3 (one-04-l05 Match)
+  // Jawab benar soal berikutnya sampai soal L05 Match sesi ini.
   await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
-  await answer01(page, 'one', 'hear-teacher')
+  const matchIndex = order.findIndex(
+    (key) => step01('one').exercises.find((e) => e.key === key)!.kind === 'match',
+  )
+  await play01(page, 'one', 0, 1, matchIndex)
 
   // Pastikan setelah 2 benar berturut-turut pun TIDAK ada pill kotak kombo di atas progress bar
   await expect(page.getByText(/^(?:Kombo|Combo) x\d+$/)).toHaveCount(0)
 
   // 2. Soal L05 Match (one-04-l05): ukur y judul & kartu pertama SEBELUM dan SESUDAH semua pasangan cocok
   const matchTitle = page.getByRole('heading', { name: 'Pasangkan yang cocok', exact: true })
+  const card = page.getByRole('heading', { name: /^(?:Kata baru|〜)/ })
+  await expect(matchTitle.or(card).first()).toBeVisible()
+  while (await card.isVisible()) {
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    await expect(matchTitle.or(card).first()).toBeVisible()
+  }
   await expect(matchTitle).toBeVisible()
   const firstMatchTile = page.locator('button[lang="ja"]').first()
   await expect(firstMatchTile).toBeVisible()
@@ -538,7 +549,7 @@ test('Mobile 390x844 Paw 01: posisi judul & kartu soal tidak nge-jump (<= 1px) s
   const matchTitleYBefore = (await matchTitle.boundingBox())!.y
   const matchTileYBefore = (await firstMatchTile.boundingBox())!.y
 
-  const matchQ = step01('one').exercises.find((e) => e.key === 'one-04-l05')!
+  const matchQ = step01('one').exercises.find((e) => e.key === order[matchIndex])!
   if (matchQ.kind !== 'match') throw new Error('expected match')
   for (const key of matchQ.words) {
     const word = pawWords[key]!

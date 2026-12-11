@@ -1,7 +1,7 @@
 import { expect, test, type Page } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { applyPreset, expectNoHorizontalScroll } from './helpers.ts'
-import { play01, session01, teach01 } from './paw01Play.ts'
+import { play01, session01, step01, teach01 } from './paw01Play.ts'
 import { pawWords } from '../../src/domain/paw01.ts'
 import { pawWordSections, visiblePawWordSections } from '../../src/domain/pawWords.ts'
 import { coursePawWordId } from '../../src/domain/pawCourse.ts'
@@ -12,14 +12,23 @@ const known = { lvl: 1, due: 0, ok: 1, ng: 0, last: 0 }
 const cell = (page: Page, word: string) =>
   page.getByRole('button', { name: new RegExp(`^${word}, `) }).first()
 const city = (page: Page, name: string) => page.getByRole('radio', { name, exact: true })
+const cityWords = (city: string) =>
+  pawWordSections
+    .filter((section) => section.city === city)
+    .reduce((sum, section) => sum + section.words.length, 0)
+const okayamaWords = cityWords('okayama')
+const n5Words = cityWords('fukuoka') + cityWords('hiroshima')
 const level = (page: Page, name: string) =>
   page.getByRole('radiogroup', { name: 'Tingkat JLPT' }).getByRole('radio', { name, exact: true })
 
 test('isi tab Kata: kata kartu Paw, tiap kata sekali, dengan id SRS yang sama dengan peta', () => {
   const ids = pawWordSections.flatMap((section) => section.words.map((word) => word.id))
   expect(new Set(ids).size).toBe(ids.length)
-  expect(pawWordSections.map((section) => section.number)).toEqual(
-    Array.from({ length: 52 }, (_, index) => index + 1),
+  // Paw 1 sampai 84 urut sesuai peta; Paw N3 (85 sampai 156) ikut tercatat walau kotanya masih tersembunyi.
+  const numbers = pawWordSections.map((section) => section.number)
+  expect(numbers.slice(0, 84)).toEqual(Array.from({ length: 84 }, (_, index) => index + 1))
+  expect([...numbers].sort((a, b) => a - b)).toEqual(
+    Array.from({ length: 156 }, (_, index) => index + 1),
   )
   for (const section of pawWordSections)
     for (const word of section.words) expect(word.id).toBe(coursePawWordId(word.key))
@@ -53,15 +62,15 @@ test('akun baru: tab Kata dari Paw, tanpa Pelajari kata, kata tercatat setelah j
   await page.goto('/pelajari-kata')
   await expect(page).not.toHaveURL(/pelajari-kata/)
 
-  // Jari 1 Paw 01: tiga sesi di peta.
-  for (let index = 0; index < 3; index += 1) {
+  // Jari 1 Paw 01: semua sesinya di peta.
+  const sessionCount = step01('one').sessions!.length
+  for (let index = 0; index < sessionCount; index += 1) {
     await page.goto('/belajar')
     await page.locator('button[data-toe][data-current]').click()
     await page.locator('[data-start]').click()
     await expect(page).toHaveURL(/\/pelajaran\/paw-01\?langkah=one/)
     const next = page.getByRole('button', { name: 'Lanjut', exact: true })
     await teach01(page, 'one', index)
-    if (session01('one', index).cards.some((card) => 'pattern' in card)) await next.click()
     await play01(page, 'one', index)
     for (let round = 0; round < 8 && !page.url().endsWith('/belajar'); round++)
       await next.click({ timeout: 3000 }).catch(() => {})
@@ -77,7 +86,7 @@ test('akun baru: tab Kata dari Paw, tanpa Pelajari kata, kata tercatat setelah j
     .toBeTruthy()
   const taught = [
     ...new Set(
-      [0, 1, 2].flatMap((index) =>
+      Array.from({ length: sessionCount }, (_, index) => index).flatMap((index) =>
         session01('one', index).cards.flatMap((card) => ('words' in card ? card.words : [])),
       ),
     ),
@@ -105,14 +114,18 @@ test('tab Kata preset Mulai Okayama langsung menampilkan total dan progres kota'
 
   const bar = page.getByRole('progressbar')
   const mochi = page.getByRole('status').filter({ hasText: 'Mochi' })
-  await expect(bar).toHaveAccessibleName('Okayama: 0 dari 420 kata dikenalkan')
+  await expect(bar).toHaveAccessibleName(`Okayama: 0 dari ${okayamaWords} kata dikenalkan`)
   await expect(city(page, 'Kobe')).toBeDisabled()
-  await expect(mochi).toContainText('971 kata sudah kamu kumpulkan.')
+  await expect(mochi).toContainText(`${n5Words} kata sudah kamu kumpulkan.`)
   await level(page, 'N5').click()
-  await expect(bar).toHaveAccessibleName('Fukuoka: 498 dari 498 kata dikenalkan')
+  await expect(bar).toHaveAccessibleName(
+    `Fukuoka: ${cityWords('fukuoka')} dari ${cityWords('fukuoka')} kata dikenalkan`,
+  )
   await city(page, 'Hiroshima').click()
-  await expect(bar).toHaveAccessibleName('Hiroshima: 473 dari 473 kata dikenalkan')
-  await expect(mochi).toContainText('971 kata sudah kamu kumpulkan.')
+  await expect(bar).toHaveAccessibleName(
+    `Hiroshima: ${cityWords('hiroshima')} dari ${cityWords('hiroshima')} kata dikenalkan`,
+  )
+  await expect(mochi).toContainText(`${n5Words} kata sudah kamu kumpulkan.`)
 })
 
 test('Okayama belum tampil di tab Kata sebelum Paw 36 selesai', async ({ page }) => {
@@ -205,13 +218,13 @@ test('tab Kata memilih kota aktif dan membatasi kartu serta progres ke kota pili
   await level(page, 'N4').click()
   await expect(city(page, 'Okayama')).toBeChecked()
   for (const name of ['Fukuoka', 'Hiroshima']) await expect(city(page, name)).toHaveCount(0)
-  // Akun ini admin: sejak #126 dan #129 admin bisa memilih Kobe, tapi labelnya tetap "Segera hadir".
+  // Kobe sudah rilis (6 Desember 2026), jadi tidak lagi berlabel "Segera hadir".
   await expect(city(page, 'Kobe')).toBeEnabled()
-  await expect(city(page, 'Kobe')).toHaveAccessibleDescription('N4: Segera hadir')
+  await expect(city(page, 'Kobe')).not.toHaveAccessibleDescription(/Segera hadir/)
   await expect(progress.getByText('Okayama', { exact: true })).toBeVisible()
   await expect(progress.getByText('N4', { exact: true })).toBeVisible()
   await expect(page.getByRole('progressbar')).toHaveAccessibleName(
-    'Okayama: 0 dari 420 kata dikenalkan',
+    `Okayama: 0 dari ${okayamaWords} kata dikenalkan`,
   )
   await expect(page.getByRole('status').filter({ hasText: 'Mochi' })).toContainText(
     '3 kata sudah kamu kumpulkan.',

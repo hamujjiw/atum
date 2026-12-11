@@ -21,6 +21,7 @@ import {
   session01,
   session01Play,
   settle01,
+  step01,
   teach01,
 } from './paw01Play.ts'
 
@@ -263,9 +264,23 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await expect
     .poll(() => server.tables.progress.get(profile.id)?.lessons)
     .toMatchObject({ 'paw-01:one': { sessionsDone: 1, completedAt: null } })
-  // Sesi 1: 2 kata baru -> 1 soal pengenalan -> kartu pola 〜は〜です -> latihan kalimat (read-student & hear-teacher).
+  // Sesi 1: 2 kata baru -> soal pengenalan -> kartu pola 〜は〜です tepat sebelum soal kalimat pertama (G7, jadwal
+  // buildInterleavedCards) -> latihan kalimat (read-student & hear-teacher).
+  const intro = session01('one', 1).cards.flatMap((card) => ('words' in card ? card.words : []))
+  const patternAt = session01('one', 1).exercises.findIndex((key) => {
+    const q = step01('one').exercises.find((entry) => entry.key === key)!
+    if (q.kind === 'match') return false
+    return !(
+      q.kind === 'drill' &&
+      ['L02', 'L03', 'L04'].includes(q.type) &&
+      q.words.length === 1 &&
+      intro.includes(q.words[0]!) &&
+      !/[。？！?!]/.test(q.type === 'L04' ? '' : (q.jp ?? ''))
+    )
+  })
+  expect(patternAt).toBeGreaterThan(0)
   await teachWords(page, 'one', 1)
-  await play01(page, 'one', 1, 0, 1)
+  await play01(page, 'one', 1, 0, patternAt)
   await expect(heading(page, '〜は〜です')).toBeVisible()
   await expect(page.getByText('は dibaca わ', { exact: true })).toBeVisible()
   await expect(button(page, 'Dengarkan わたしはがくせいです')).toBeVisible()
@@ -275,24 +290,32 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await forward(page)
   const readIdx = session01('one', 1).exercises.indexOf('read-student')
   const hearIdx = session01('one', 1).exercises.indexOf('hear-teacher')
-  await play01(page, 'one', 1, 1, readIdx)
-  await expect(page.getByRole('heading')).toHaveText('Apa artinya?')
-  await expect(page.getByText('わたしはがくせいです')).toBeVisible()
-  await capture('read')
-  await button(page, 'Saya adalah guru.').click()
-  await check(page)
-  await expect(page.getByRole('status')).toContainText('Belum tepat.')
-  await expectCue(page, 370)
-  await capture('read-wrong')
-  await button(page, 'Coba lagi').click()
-  await choose(page, 'Saya adalah mahasiswa.')
-  await expectCue(page, 1175)
-  await play01(page, 'one', 1, readIdx + 1, hearIdx)
-  await expect(page.getByRole('heading')).toHaveText('Apa yang kamu dengar?')
-  await expectRaisedAudio(page, 'Dengar pembicara 1')
-  await capture('listen')
-  await choose(page, 'Saya adalah guru.')
-  await play01(page, 'one', 1, hearIdx + 1)
+  const read = async () => {
+    await expect(page.getByRole('heading')).toHaveText('Apa artinya?')
+    await expect(page.getByText('わたしはがくせいです')).toBeVisible()
+    await capture('read')
+    await button(page, 'Saya adalah guru.').click()
+    await check(page)
+    await expect(page.getByRole('status')).toContainText('Belum tepat.')
+    await expectCue(page, 370)
+    await capture('read-wrong')
+    await button(page, 'Coba lagi').click()
+    await choose(page, 'Saya adalah mahasiswa.')
+    await expectCue(page, 1175)
+  }
+  const hear = async () => {
+    await expect(page.getByRole('heading')).toHaveText('Apa yang kamu dengar?')
+    await expectRaisedAudio(page, 'Dengar pembicara 1')
+    await capture('listen')
+    await choose(page, 'Saya adalah guru.')
+  }
+  // Urutan soal baca dan dengar mengikuti susunan sesi dari generator.
+  const [first, second] = readIdx < hearIdx ? [readIdx, hearIdx] : [hearIdx, readIdx]
+  await play01(page, 'one', 1, patternAt, first)
+  await (first === readIdx ? read() : hear())
+  await play01(page, 'one', 1, first + 1, second)
+  await (second === readIdx ? read() : hear())
+  await play01(page, 'one', 1, second + 1)
   await leave01(page)
   await expectCue(page, 988)
   await session01Play(page, 'one', 2)
@@ -370,7 +393,8 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   const wrongRole = page.locator('mark')
   await expect(page.getByText('Kenalkan diri', { exact: true })).toBeVisible()
   await expect(wrongRole.locator('rt')).toHaveText('せんせい')
-  await expect(wrongRole.locator('..').locator('rt')).toHaveText(['せんせい'])
+  // Furigana tampil di semua kanji yang belum dipelajari (Keputusan bagian 6); di Paw 1 itu termasuk 私.
+  await expect(wrongRole.locator('..').locator('rt')).toHaveText(['わたし', 'せんせい'])
   expect(
     await wrongRole.locator('..').evaluate((answer) => {
       const copy = answer.cloneNode(true) as HTMLElement
@@ -460,7 +484,8 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   const before = await played()
   await button(page, 'Dengar pembicara 1').click()
   await expect.poll(async () => (await played()).length).toBeGreaterThan(before.length)
-  await button(page, 'Saya adalah guru. / Saya bukan mahasiswa.').click()
+  // G46: kalimat dialog tampil satu per baris, tanpa garis miring.
+  await button(page, 'Saya adalah guru. Saya bukan mahasiswa.').click()
   await check(page)
   await expect(page.getByRole('status')).toContainText('Belum tepat.')
   await forward(page)
@@ -494,6 +519,11 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
     }),
   ).toBe(1)
   await capture('review')
+  // Ulangan dihitung per soal, pasangan per katanya (completePawStep); jumlahnya dibaca dari konten.
+  const reviewWeight = step01('review').exercises.reduce(
+    (total, question) => total + (question.kind === 'match' ? question.words.length : 1),
+    0,
+  )
   await play01(page, 'review', 0)
   await capture('review-summary', true)
   await finishSummary(page, () => capture('review-summary-goal'))
@@ -508,7 +538,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
     .poll(() => server.tables.profiles.get(profile.id))
     .toMatchObject({
       stats: { streakCurrent: 2 },
-      history: { [localDate(tomorrow.getTime())]: { lessons: 1, reviews: 32 } },
+      history: { [localDate(tomorrow.getTime())]: { lessons: 1, reviews: reviewWeight } },
     })
   await page.goto('http://localhost:5198/ulangan/sesi?jenis=pairs')
   await expect(heading(page, 'Pasangkan yang cocok')).toBeVisible()
