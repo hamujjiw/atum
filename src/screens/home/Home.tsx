@@ -396,13 +396,22 @@ function HomeMap() {
             onChange={() => navigate('/kota')}
           />
           {pawCity && (
-            <Button
-              variant="secondary"
-              icon={<Icon name="book" size={18} />}
-              onClick={() => setActivitiesOpen(true)}
-            >
-              {t.activities.title}
-            </Button>
+            <div className={styles.cityActions}>
+              <Button
+                variant="secondary"
+                icon={<Icon name="cards" size={18} />}
+                onClick={() => setActivitiesOpen(true)}
+              >
+                {t.activities.title}
+              </Button>
+              <Button
+                variant="secondary"
+                icon={<Icon name="book" size={18} />}
+                onClick={() => navigate('/buku-paw', { state: { fromHome: true } })}
+              >
+                {t.bukuPaw.title}
+              </Button>
+            </div>
           )}
           {chatOffer && (
             <Button

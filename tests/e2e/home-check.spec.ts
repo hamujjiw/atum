@@ -58,10 +58,8 @@ test('rumah: centang Paw, tes bermode ujian, Paw yang belum lolos menunggu besok
 }) => {
   await page.setViewportSize({ width: 375, height: 660 })
   await applyPreset(page, /Tiba di Fukuoka/)
-  await page.goto('/ulangan')
-  await page.getByRole('radio', { name: 'Ujian' }).click()
-  // Kartu Belajar di rumah paling atas di segmen Ujian (Rancangan Ujian bagian 6).
-  await expect(page.getByRole('heading', { level: 2 }).first()).toHaveText('Belajar di rumah')
+  // Belajar di rumah dimulai dari Buku Paw (tombol di peta, di samping Kafe & cerita), bukan dari segmen Ujian.
+  await page.goto('/buku-paw')
   await page.getByRole('button', { name: 'Cek hasil belajar' }).click()
   await expect(page.getByRole('radio', { name: /^N5/ })).toHaveAttribute('aria-checked', 'true')
   await expect(page.getByRole('radio', { name: /^N4/ })).toBeDisabled()

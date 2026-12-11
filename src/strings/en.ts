@@ -1355,10 +1355,7 @@ export const t: Strings = {
   },
 
   homeCheck: {
-    cardTitle: 'Study at home',
     cardStart: 'Check what I learned',
-    cardBook: 'Open Paw Book',
-    cardSoon: 'Coming soon',
     book: 'Paw books (PDF)',
     title: 'Check what I learned',
     steps: [
