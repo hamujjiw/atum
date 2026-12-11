@@ -45,7 +45,7 @@ def s1(kanji):
           ('Pakai Nにおうじて kalau sesuatu disesuaikan dengan keadaan atau kebutuhan.', 'Use Nにおうじて when something is matched to a situation or need.'),
           ('Pakai におうじて sesudah kata benda untuk arti "sesuai dengan …"', 'Use におうじて after a noun to mean "depending on …"'),
           ('Sesuai dengan', 'Depending on'),
-          ['ryoukin', 'teido', 'reberu', 'seigen'], [
+          ['ryoukin', 'reberu', 'seigen'], [
               ('{nenrei}におうじて{ryoukin}が{kawarimasu}', 'Tarifnya berubah sesuai umur.', 'The fare changes depending on age.'),
               ('{reberu}におうじて{class-n}を{erabu-v}ことができます', 'Kamu bisa memilih kelas sesuai level.', 'You can choose a class to match your level.'),
               ('{japanese-lang}の{reberu}におうじて{kyuuryou}が{kawarimasu}', 'Gajinya berubah sesuai level bahasa Jepang.', 'The pay changes with your Japanese level.'),
@@ -56,7 +56,7 @@ def s1(kanji):
           ('Pakai Nにかぎって untuk "justru saat itu" (biasanya sial), atau "dia sih tidak mungkin".', 'Use Nにかぎって for "of all times" (usually bad luck), or "not them, surely".'),
           ('Pakai にかぎって sesudah kata benda untuk arti "justru …"', 'Use にかぎって after a noun to mean "of all …"'),
           ('Justru saat itu', 'Of all times'),
-          ['isoideiru'], [
+          ['isoideiru', 'teido'], [
               ('{isoideiru}{hi-day}にかぎって{train}が{okuremashita}', 'Justru di hari saya buru-buru, keretanya terlambat.', "Of all days, the train is late when I'm in a hurry."),
               ('{umbrella}を{wasureta}{hi-day}にかぎって{rain}が{fall-v}', 'Justru di hari saya lupa payung, hujan turun.', 'Of all days, it rains when I forget my umbrella.'),
               ('{test-n}の{hi-day}にかぎって{neboushite}しまいます', 'Justru di hari ujian, saya kesiangan.', 'Of all days, I oversleep on test day.'),

@@ -236,7 +236,7 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
         three_cards = [{'carrier': c['char']} for c in kanji]
         three_ex = []
         for c in kanji:
-            others = [x['word'] for x in carriers if x['word'] != c['word']][:2]
+            others = [x['word'] for x in carriers if x['word'] != c['word'] and usable([x['word']])][:2]
             three_ex.append({'key': f's3-carrier-{c["char"]}', 'kind': 'carrier', 'target': c['word'],
                              'chars': [x['char'] for x in kanji if x['word'] == c['word']],
                              'choices': [c['word'], *others]})

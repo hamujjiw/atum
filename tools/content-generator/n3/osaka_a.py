@@ -34,18 +34,18 @@ def s1(kanji):
           ('Pakai ことになっています untuk aturan atau kebiasaan yang sudah ditetapkan.', 'Use ことになっています for a rule or an arrangement that is already set.'),
           ('Pakai ことになっています sesudah kata kerja bentuk kamus untuk aturan yang berlaku', 'Use ことになっています after a dictionary-form verb for a rule that applies'),
           ('Sudah aturannya', 'That is the rule'),
-          ['tabako', 'suwanai', 'shain', 'seifuku', 'chourei'], [
+          ['tabako', 'suwanai', 'shain', 'seifuku'], [
               ('{station}で{tabako}を{suwanai}ことになっています', 'Di stasiun tidak boleh merokok.', 'You are not supposed to smoke at the station.'),
               ('{shain}は{seifuku}を{wear-v}ことになっています', 'Karyawan wajib memakai seragam.', 'Employees are supposed to wear a uniform.'),
-              ('{every-morning}{chourei}を{do-v}ことになっています', 'Setiap pagi ada apel pagi.', 'There is supposed to be a morning meeting every day.'),
-              ('{room}で{tabako}を{suwanai}ことになっています', 'Di kamar tidak boleh merokok.', 'You are not supposed to smoke in the room.'),
               ('{gomi}は{morning-t}{put-out-v}ことになっています', 'Sampah harus dibuang pagi hari.', 'Trash is supposed to go out in the morning.'),
+              ('{room}で{tabako}を{suwanai}ことになっています', 'Di kamar tidak boleh merokok.', 'You are not supposed to smoke in the room.'),
+              ('{every-morning}{chourei}を{do-v}ことになっています', 'Setiap pagi ada apel pagi.', 'There is supposed to be a morning meeting every day.'),
           ])
     s.pat('zuni', 'V(ない)ずに',
           ('Pakai 〜ずに untuk melakukan sesuatu tanpa melakukan hal lain.', 'Use 〜ずに for doing something without doing something else.'),
           ('Ganti ない dengan ずに untuk arti "tanpa"', 'Swap ない for ずに to mean "without"'),
           ('Tanpa', 'Without'),
-          ['tabezuni', 'tsukawazuni', 'nezuni', 'iwazuni'], [
+          ['tabezuni', 'tsukawazuni', 'nezuni', 'iwazuni', 'chourei'], [
               ('{breakfast}を{tabezuni}{company}へ{go-mashita}', 'Saya pergi ke kantor tanpa sarapan.', 'I went to the office without eating breakfast.'),
               ('{map}を{tsukawazuni}{umeda}まで{go-mashita}', 'Saya pergi sampai Umeda tanpa memakai peta.', 'I went to Umeda without using a map.'),
               ('{yesterday}は{nezuni}{benkyou}を{do-mashita}', 'Kemarin saya belajar tanpa tidur.', 'Yesterday I studied without sleeping.'),

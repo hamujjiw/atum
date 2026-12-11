@@ -273,6 +273,19 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["that-n", "person", "osakajin"],
+          "trains": "ppoi",
+          "meaning": {
+            "id": "Orang itu kayaknya orang Osaka.",
+            "en": "That person seems like an Osaka local."
+          },
+          "tokens": ["その", "人", "は", "おおさかじん", "っぽいです"],
+          "distractors": ["寝ずに"],
+          "key": "one-03-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L09",
           "words": ["meeting-n", "tomorrow"],
           "trains": "kke",
@@ -730,6 +743,7 @@
             "one-12-l03",
             "one-13-l02",
             "s3-write-1",
+            "one-03-l06",
             "one-16-l09",
             "one-07-l03",
             "one-01-l06",
@@ -1516,18 +1530,6 @@
           "words": ["hikkoshi", "kagu", "buy-masu"]
         },
         {
-          "key": "s3-write-a2",
-          "kind": "write",
-          "target": "ppoi",
-          "prompt": {
-            "id": "Katakan: orang itu kayaknya orang Osaka.",
-            "en": "Say: that person seems like an Osaka local."
-          },
-          "accept": ["^(?:その)(?:ひと|人)は(?:おおさかじん|大阪人)っぽいです$"],
-          "example": "その人はおおさかじんっぽいです",
-          "words": ["that-n", "person", "osakajin"]
-        },
-        {
           "key": "s3-match-1-2",
           "kind": "match",
           "words": ["wasureppoi", "osakajin", "seikaku", "midousuji", "omoidashimasu", "kawarimasu"]
@@ -1564,7 +1566,7 @@
           },
           "choices": ["必ずしも", "みどうすじ", "かいてんずし"],
           "answer": 0,
-          "key": "three-262-l04"
+          "key": "three-265-l04"
         },
         {
           "kind": "drill",
@@ -1582,23 +1584,37 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shoutengai", "vegetable", "kanarazushimo", "shinsen"],
-          "trains": "wake-dewanai",
+          "words": ["shoutengai", "clerk", "shiranai"],
+          "trains": "wake-ganai",
           "meaning": {
-            "id": "Sayur di jalan pertokoan belum tentu segar.",
-            "en": "Vegetables on the shopping street are not necessarily fresh."
+            "id": "Pegawai toko di jalan pertokoan tidak mungkin tidak tahu.",
+            "en": "There is no way the clerk on the shopping street does not know."
           },
-          "tokens": [
-            "しょうてんがい",
-            "の",
-            "野菜",
-            "が",
-            "必ずしも",
-            "しんせん",
-            "なわけではありません"
-          ],
+          "tokens": ["しょうてんがい", "の", "店員", "が", "知らない", "わけがありません"],
           "distractors": ["思い出します"],
-          "key": "three-251-l06"
+          "key": "three-248-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["gyouza"],
+          "jp": "ギョーザ",
+          "choices": [
+            {
+              "id": "gyoza",
+              "en": "gyoza"
+            },
+            {
+              "id": "Midosuji (jalan besar)",
+              "en": "Midosuji (avenue)"
+            },
+            {
+              "id": "orang Osaka",
+              "en": "Osaka local"
+            }
+          ],
+          "answer": 0,
+          "key": "three-243-l03"
         },
         {
           "kind": "drill",
@@ -1624,6 +1640,28 @@
         },
         {
           "kind": "drill",
+          "type": "L03",
+          "words": ["kanarazushimo"],
+          "jp": "必ずしも",
+          "choices": [
+            {
+              "id": "belum tentu",
+              "en": "not necessarily"
+            },
+            {
+              "id": "Midosuji (jalan besar)",
+              "en": "Midosuji (avenue)"
+            },
+            {
+              "id": "sushi putar",
+              "en": "conveyor-belt sushi"
+            }
+          ],
+          "answer": 0,
+          "key": "three-249-l03"
+        },
+        {
+          "kind": "drill",
           "type": "L04",
           "words": ["honmono"],
           "meaning": {
@@ -1632,7 +1670,7 @@
           },
           "choices": ["本物", "みどうすじ", "ギョーザ"],
           "answer": 0,
-          "key": "three-278-l04"
+          "key": "three-281-l04"
         },
         {
           "kind": "drill",
@@ -1654,114 +1692,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-302-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["gyouza"],
-          "jp": "ギョーザ",
-          "choices": [
-            {
-              "id": "gyoza",
-              "en": "gyoza"
-            },
-            {
-              "id": "Midosuji (jalan besar)",
-              "en": "Midosuji (avenue)"
-            },
-            {
-              "id": "orang Osaka",
-              "en": "Osaka local"
-            }
-          ],
-          "answer": 0,
-          "key": "three-300-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "clock", "honmono"],
-          "trains": "wake-ganai",
-          "meaning": {
-            "id": "Jam ini tidak mungkin asli.",
-            "en": "There is no way this watch is real."
-          },
-          "tokens": ["この", "時計", "が", "本物", "のわけがありません"],
-          "distractors": ["みどうすじ"],
-          "key": "three-265-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yasuuri"],
-          "meaning": {
-            "id": "obral",
-            "en": "bargain sale"
-          },
-          "choices": ["安売り", "みどうすじ", "おおさかじん"],
-          "answer": 0,
-          "key": "three-280-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shoutengai", "clerk", "shiranai"],
-          "trains": "wake-ganai",
-          "meaning": {
-            "id": "Pegawai toko di jalan pertokoan tidak mungkin tidak tahu.",
-            "en": "There is no way the clerk on the shopping street does not know."
-          },
-          "tokens": ["しょうてんがい", "の", "店員", "が", "知らない", "わけがありません"],
-          "distractors": ["思い出します"],
-          "key": "three-266-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["osakajin"],
-          "jp": "おおさかじん",
-          "choices": ["おおさかじん", "みどうすじ", "ギョーザ"],
-          "answer": 0,
-          "key": "three-303-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ninki", "shop", "quiet"],
-          "trains": "wake-ganai",
-          "meaning": {
-            "id": "Toko yang populer tidak mungkin sepi.",
-            "en": "There is no way a popular shop is quiet."
-          },
-          "tokens": ["人気", "の", "店", "が", "静か", "なわけがありません"],
-          "distractors": ["忘れっぽい"],
-          "key": "three-267-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nebiki"],
-          "meaning": {
-            "id": "potongan harga",
-            "en": "discount"
-          },
-          "choices": ["ねびき", "みどうすじ", "せいかく"],
-          "answer": 0,
-          "key": "three-282-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["osaka", "person", "all-n", "interesting"],
-          "trains": "wake-dewanai",
-          "meaning": {
-            "id": "Bukan berarti semua orang Osaka itu lucu.",
-            "en": "Not everyone in Osaka is funny."
-          },
-          "tokens": ["おおさか", "の", "人", "が", "全部", "面白い", "わけではありません"],
-          "distractors": ["変わります"],
-          "key": "three-268-l06"
+          "key": "three-305-l02"
         },
         {
           "kind": "drill",
@@ -1783,7 +1714,122 @@
             }
           ],
           "answer": 0,
-          "key": "three-305-l03"
+          "key": "three-303-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "clock", "honmono"],
+          "trains": "wake-ganai",
+          "meaning": {
+            "id": "Jam ini tidak mungkin asli.",
+            "en": "There is no way this watch is real."
+          },
+          "tokens": ["この", "時計", "が", "本物", "のわけがありません"],
+          "distractors": ["みどうすじ"],
+          "key": "three-268-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yasuuri"],
+          "meaning": {
+            "id": "obral",
+            "en": "bargain sale"
+          },
+          "choices": ["安売り", "みどうすじ", "おおさかじん"],
+          "answer": 0,
+          "key": "three-283-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shoutengai", "vegetable", "kanarazushimo", "shinsen"],
+          "trains": "wake-dewanai",
+          "meaning": {
+            "id": "Sayur di jalan pertokoan belum tentu segar.",
+            "en": "Vegetables on the shopping street are not necessarily fresh."
+          },
+          "tokens": [
+            "しょうてんがい",
+            "の",
+            "野菜",
+            "が",
+            "必ずしも",
+            "しんせん",
+            "なわけではありません"
+          ],
+          "distractors": ["思い出します"],
+          "key": "three-269-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["osakajin"],
+          "jp": "おおさかじん",
+          "choices": ["おおさかじん", "みどうすじ", "ギョーザ"],
+          "answer": 0,
+          "key": "three-306-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ninki", "shop", "quiet"],
+          "trains": "wake-ganai",
+          "meaning": {
+            "id": "Toko yang populer tidak mungkin sepi.",
+            "en": "There is no way a popular shop is quiet."
+          },
+          "tokens": ["人気", "の", "店", "が", "静か", "なわけがありません"],
+          "distractors": ["忘れっぽい"],
+          "key": "three-270-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nebiki"],
+          "meaning": {
+            "id": "potongan harga",
+            "en": "discount"
+          },
+          "choices": ["ねびき", "みどうすじ", "せいかく"],
+          "answer": 0,
+          "key": "three-285-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["osaka", "person", "all-n", "interesting"],
+          "trains": "wake-dewanai",
+          "meaning": {
+            "id": "Bukan berarti semua orang Osaka itu lucu.",
+            "en": "Not everyone in Osaka is funny."
+          },
+          "tokens": ["おおさか", "の", "人", "が", "全部", "面白い", "わけではありません"],
+          "distractors": ["変わります"],
+          "key": "three-271-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["honmono"],
+          "jp": "本物",
+          "choices": [
+            {
+              "id": "barang asli",
+              "en": "the real thing"
+            },
+            {
+              "id": "Midosuji (jalan besar)",
+              "en": "Midosuji (avenue)"
+            },
+            {
+              "id": "gyoza",
+              "en": "gyoza"
+            }
+          ],
+          "answer": 0,
+          "key": "three-308-l03"
         },
         {
           "kind": "drill",
@@ -1796,7 +1842,7 @@
           },
           "tokens": ["たこやき", "が", "食べたくて", "たまりません"],
           "distractors": ["せいかく"],
-          "key": "three-306-l06"
+          "key": "three-309-l06"
         },
         {
           "kind": "drill",
@@ -1809,7 +1855,7 @@
           },
           "tokens": ["今日", "は", "ねびき", "だから、", "安い", "わけです"],
           "distractors": ["思い出します"],
-          "key": "three-307-l06"
+          "key": "three-310-l06"
         },
         {
           "kind": "drill",
@@ -1821,7 +1867,7 @@
           },
           "choices": ["人気", "みどうすじ", "せいかく"],
           "answer": 0,
-          "key": "three-320-l04"
+          "key": "three-323-l04"
         },
         {
           "kind": "drill",
@@ -1834,7 +1880,7 @@
           },
           "tokens": ["かぞく", "に", "会いたくて", "たまりません"],
           "distractors": ["忘れっぽい"],
-          "key": "three-308-l06"
+          "key": "three-311-l06"
         },
         {
           "kind": "drill",
@@ -1856,7 +1902,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-321-l02"
+          "key": "three-324-l02"
         },
         {
           "kind": "drill",
@@ -1868,7 +1914,7 @@
           },
           "choices": ["しょうてんがい", "みどうすじ", "おおさかじん"],
           "answer": 0,
-          "key": "three-324-l04"
+          "key": "three-327-l04"
         },
         {
           "kind": "drill",
@@ -1890,29 +1936,29 @@
             }
           ],
           "answer": 0,
-          "key": "three-325-l02"
+          "key": "three-328-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kanarazushimo"],
-          "jp": "必ずしも",
+          "words": ["nebiki"],
+          "jp": "ねびき",
           "choices": [
             {
-              "id": "belum tentu",
-              "en": "not necessarily"
+              "id": "potongan harga",
+              "en": "discount"
             },
             {
               "id": "Midosuji (jalan besar)",
               "en": "Midosuji (avenue)"
             },
             {
-              "id": "sushi putar",
-              "en": "conveyor-belt sushi"
+              "id": "sifat, watak",
+              "en": "personality"
             }
           ],
           "answer": 0,
-          "key": "three-319-l03"
+          "key": "three-326-l03"
         },
         {
           "kind": "drill",
@@ -1924,7 +1970,7 @@
           },
           "choices": ["売り切れ", "みどうすじ", "ギョーザ"],
           "answer": 0,
-          "key": "three-328-l04"
+          "key": "three-331-l04"
         }
       ],
       "sessions": [
@@ -1944,13 +1990,14 @@
             "s3-carrier-経",
             "s3-match-1-2",
             "three-244-l02",
-            "three-262-l04",
+            "three-265-l04",
             "s3-write-a",
             "three-242-l06",
             "s3-carrier-現",
-            "s3-write-a2",
-            "three-251-l06",
-            "three-247-l02"
+            "three-248-l06",
+            "three-243-l03",
+            "three-247-l02",
+            "three-249-l03"
           ]
         },
         {
@@ -1964,34 +2011,34 @@
           ],
           "exercises": [
             "s3-carrier-当",
-            "three-278-l04",
-            "three-302-l02",
-            "three-300-l03",
-            "three-265-l06",
-            "three-280-l04",
-            "three-266-l06",
-            "three-303-l02j",
-            "three-267-l06",
-            "three-282-l04",
+            "three-281-l04",
+            "three-305-l02",
+            "three-303-l03",
             "three-268-l06",
-            "three-305-l03"
+            "three-283-l04",
+            "three-269-l06",
+            "three-306-l02j",
+            "three-270-l06",
+            "three-285-l04",
+            "three-271-l06",
+            "three-308-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s3-write-b",
-            "three-306-l06",
+            "three-309-l06",
             "s3-carrier-最",
-            "three-307-l06",
-            "three-320-l04",
-            "three-308-l06",
-            "three-321-l02",
+            "three-310-l06",
+            "three-323-l04",
+            "three-311-l06",
+            "three-324-l02",
             "s3-carrier-治",
-            "three-324-l04",
-            "three-325-l02",
-            "three-319-l03",
-            "three-328-l04"
+            "three-327-l04",
+            "three-328-l02",
+            "three-326-l03",
+            "three-331-l04"
           ]
         }
       ]
@@ -2243,7 +2290,7 @@
           "tokens": ["人気", "だから、", "朝", "に", "売り切れ", "に", "なる", "わけです"],
           "distractors": ["変わります"],
           "alternatives": [["人気", "だから、", "売り切れ", "に", "朝", "に", "なる", "わけです"]],
-          "key": "four-353-l06"
+          "key": "four-356-l06"
         },
         {
           "kind": "drill",
@@ -2255,7 +2302,7 @@
           },
           "choices": ["くろもんいちば", "みどうすじ", "せいかく"],
           "answer": 0,
-          "key": "four-370-l04"
+          "key": "four-373-l04"
         },
         {
           "kind": "drill",
@@ -2277,7 +2324,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-355-l02"
+          "key": "four-358-l02"
         },
         {
           "kind": "drill",
@@ -2290,101 +2337,7 @@
           },
           "tokens": ["かんさい", "の", "だし", "は", "かんとう", "ほど", "こくないです"],
           "distractors": ["変わります"],
-          "key": "four-365-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["honmono"],
-          "jp": "本物",
-          "choices": [
-            {
-              "id": "barang asli",
-              "en": "the real thing"
-            },
-            {
-              "id": "Midosuji (jalan besar)",
-              "en": "Midosuji (avenue)"
-            },
-            {
-              "id": "gyoza",
-              "en": "gyoza"
-            }
-          ],
-          "answer": 0,
-          "key": "four-354-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["takoyaki", "tabereba", "eat", "delicious"],
-          "trains": "ba-hodo",
-          "meaning": {
-            "id": "Takoyaki makin dimakan makin enak.",
-            "en": "The more you eat takoyaki, the tastier it gets."
-          },
-          "tokens": ["たこやき", "は", "食べれば", "食べる", "ほど", "おいしい", "です"],
-          "distractors": ["忘れっぽい"],
-          "key": "four-373-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["takoyaki"],
-          "meaning": {
-            "id": "takoyaki",
-            "en": "takoyaki"
-          },
-          "choices": ["たこやき", "みどうすじ", "ケーキ"],
-          "answer": 0,
-          "key": "four-374-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ninki"],
-          "jp": "人気",
-          "choices": [
-            {
-              "id": "populer",
-              "en": "popular"
-            },
-            {
-              "id": "Midosuji (jalan besar)",
-              "en": "Midosuji (avenue)"
-            },
-            {
-              "id": "sifat, watak",
-              "en": "personality"
-            }
-          ],
-          "answer": 0,
-          "key": "four-398-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["osaka", "town", "mireba", "watch-v", "interesting"],
-          "trains": "ba-hodo",
-          "meaning": {
-            "id": "Kota Osaka makin dilihat makin menarik.",
-            "en": "The more you see of Osaka, the more interesting it is."
-          },
-          "tokens": ["おおさか", "の", "町", "は", "見れば", "見る", "ほど", "面白い", "です"],
-          "distractors": ["変わります"],
-          "key": "four-375-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kushikatsu"],
-          "meaning": {
-            "id": "kushikatsu (tusuk goreng)",
-            "en": "kushikatsu (fried skewers)"
-          },
-          "choices": ["くしかつ", "みどうすじ", "かいてんずし"],
-          "answer": 0,
-          "key": "four-376-l04"
+          "key": "four-368-l06"
         },
         {
           "kind": "drill",
@@ -2406,7 +2359,79 @@
             }
           ],
           "answer": 0,
-          "key": "four-396-l03"
+          "key": "four-357-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["takoyaki", "tabereba", "eat", "delicious"],
+          "trains": "ba-hodo",
+          "meaning": {
+            "id": "Takoyaki makin dimakan makin enak.",
+            "en": "The more you eat takoyaki, the tastier it gets."
+          },
+          "tokens": ["たこやき", "は", "食べれば", "食べる", "ほど", "おいしい", "です"],
+          "distractors": ["忘れっぽい"],
+          "key": "four-376-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["takoyaki"],
+          "meaning": {
+            "id": "takoyaki",
+            "en": "takoyaki"
+          },
+          "choices": ["たこやき", "みどうすじ", "ケーキ"],
+          "answer": 0,
+          "key": "four-377-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ninki"],
+          "jp": "人気",
+          "choices": [
+            {
+              "id": "populer",
+              "en": "popular"
+            },
+            {
+              "id": "Midosuji (jalan besar)",
+              "en": "Midosuji (avenue)"
+            },
+            {
+              "id": "sifat, watak",
+              "en": "personality"
+            }
+          ],
+          "answer": 0,
+          "key": "four-401-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["osaka", "town", "mireba", "watch-v", "interesting"],
+          "trains": "ba-hodo",
+          "meaning": {
+            "id": "Kota Osaka makin dilihat makin menarik.",
+            "en": "The more you see of Osaka, the more interesting it is."
+          },
+          "tokens": ["おおさか", "の", "町", "は", "見れば", "見る", "ほど", "面白い", "です"],
+          "distractors": ["変わります"],
+          "key": "four-378-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kushikatsu"],
+          "meaning": {
+            "id": "kushikatsu (tusuk goreng)",
+            "en": "kushikatsu (fried skewers)"
+          },
+          "choices": ["くしかつ", "みどうすじ", "かいてんずし"],
+          "answer": 0,
+          "key": "four-379-l04"
         },
         {
           "kind": "drill",
@@ -2415,7 +2440,29 @@
           "jp": "せいかく",
           "choices": ["せいかく", "みどうすじ", "おおさかじん"],
           "answer": 0,
-          "key": "four-399-l02j"
+          "key": "four-402-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ninki"],
+          "jp": "人気",
+          "choices": [
+            {
+              "id": "populer",
+              "en": "popular"
+            },
+            {
+              "id": "Midosuji (jalan besar)",
+              "en": "Midosuji (avenue)"
+            },
+            {
+              "id": "sifat, watak",
+              "en": "personality"
+            }
+          ],
+          "answer": 0,
+          "key": "four-399-l03"
         },
         {
           "kind": "drill",
@@ -2428,7 +2475,7 @@
           },
           "tokens": ["とうきょう", "の", "うどん", "は", "おおさか", "ほど", "おいしくないです"],
           "distractors": ["おおさかじん"],
-          "key": "four-377-l06"
+          "key": "four-380-l06"
         },
         {
           "kind": "drill",
@@ -2440,33 +2487,11 @@
           },
           "choices": ["だし", "みどうすじ", "ケーキ"],
           "answer": 0,
-          "key": "four-378-l04"
+          "key": "four-381-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nebiki"],
-          "jp": "ねびき",
-          "choices": [
-            {
-              "id": "potongan harga",
-              "en": "discount"
-            },
-            {
-              "id": "Midosuji (jalan besar)",
-              "en": "Midosuji (avenue)"
-            },
-            {
-              "id": "sifat, watak",
-              "en": "personality"
-            }
-          ],
-          "answer": 0,
-          "key": "four-401-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["shoutengai"],
           "jp": "しょうてんがい",
           "choices": [
@@ -2484,7 +2509,16 @@
             }
           ],
           "answer": 0,
-          "key": "four-403-l02"
+          "key": "four-404-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tsuutenkaku"],
+          "jp": "つうてんかく",
+          "choices": ["つうてんかく", "みどうすじ", "おおさかじん"],
+          "answer": 0,
+          "key": "four-407-l02j"
         }
       ],
       "sessions": [
@@ -2494,13 +2528,13 @@
             "s4-listen-mix",
             "s4-write-b",
             "s4-match-1",
-            "four-353-l06",
+            "four-356-l06",
             "s4-write-a",
-            "four-370-l04",
+            "four-373-l04",
             "s4-write-a2",
-            "four-355-l02",
-            "four-365-l06",
-            "four-354-l03",
+            "four-358-l02",
+            "four-368-l06",
+            "four-357-l03",
             "s4-write-b2"
           ]
         },
@@ -2508,17 +2542,17 @@
           "cards": [],
           "exercises": [
             "s4-read-mix",
-            "four-373-l06",
-            "four-374-l04",
-            "four-398-l02",
-            "four-375-l06",
-            "four-376-l04",
-            "four-396-l03",
-            "four-399-l02j",
-            "four-377-l06",
-            "four-378-l04",
-            "four-401-l03",
-            "four-403-l02"
+            "four-376-l06",
+            "four-377-l04",
+            "four-401-l02",
+            "four-378-l06",
+            "four-379-l04",
+            "four-402-l02j",
+            "four-399-l03",
+            "four-380-l06",
+            "four-381-l04",
+            "four-404-l03",
+            "four-407-l02j"
           ]
         }
       ]
@@ -2556,18 +2590,6 @@
           ],
           "example": "この歌を聞くたびにかぞくを思い出します",
           "words": ["this-n", "song", "listen-v", "family", "omoidashimasu"]
-        },
-        {
-          "key": "palm-write-a2",
-          "kind": "write",
-          "target": "ppoi",
-          "prompt": {
-            "id": "Katakan: baju ini kesannya kekanak-kanakan.",
-            "en": "Say: these clothes look childish."
-          },
-          "accept": ["^(?:この)(?:ふく|服)は(?:こども|子ども|子供)っぽいです$"],
-          "example": "この服は子どもっぽいです",
-          "words": ["this-n", "clothes", "child"]
         },
         {
           "key": "palm-write-b2",
@@ -2678,58 +2700,11 @@
           },
           "tokens": ["日本語", "は", "勉強すれば", "勉強する", "ほど", "楽しい", "です"],
           "distractors": ["おおさかじん"],
-          "key": "palm-414-l06"
+          "key": "palm-417-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ninki"],
-          "jp": "人気",
-          "choices": [
-            {
-              "id": "populer",
-              "en": "popular"
-            },
-            {
-              "id": "Midosuji (jalan besar)",
-              "en": "Midosuji (avenue)"
-            },
-            {
-              "id": "sifat, watak",
-              "en": "personality"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-423-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kansai"],
-          "meaning": {
-            "id": "Kansai",
-            "en": "Kansai"
-          },
-          "choices": ["かんさい", "みどうすじ", "ギョーザ"],
-          "answer": 0,
-          "key": "palm-424-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-year", "summer", "last-year", "atsukunai"],
-          "trains": "hodo-nai",
-          "meaning": {
-            "id": "Musim panas tahun ini tidak sepanas tahun lalu.",
-            "en": "This summer is not as hot as last year."
-          },
-          "tokens": ["今年", "の", "夏", "は", "去年", "ほど", "暑くないです"],
-          "distractors": ["おおさかじん"],
-          "key": "palm-415-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["urikire"],
           "jp": "売り切れ",
           "choices": [
@@ -2747,11 +2722,36 @@
             }
           ],
           "answer": 0,
-          "key": "palm-425-l02"
+          "key": "palm-426-l03"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L04",
+          "words": ["kansai"],
+          "meaning": {
+            "id": "Kansai",
+            "en": "Kansai"
+          },
+          "choices": ["かんさい", "みどうすじ", "ギョーザ"],
+          "answer": 0,
+          "key": "palm-427-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-year", "summer", "last-year", "atsukunai"],
+          "trains": "hodo-nai",
+          "meaning": {
+            "id": "Musim panas tahun ini tidak sepanas tahun lalu.",
+            "en": "This summer is not as hot as last year."
+          },
+          "tokens": ["今年", "の", "夏", "は", "去年", "ほど", "暑くないです"],
+          "distractors": ["おおさかじん"],
+          "key": "palm-418-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["shoutengai"],
           "jp": "しょうてんがい",
           "choices": [
@@ -2769,7 +2769,29 @@
             }
           ],
           "answer": 0,
-          "key": "palm-428-l03"
+          "key": "palm-428-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kuromon"],
+          "jp": "くろもんいちば",
+          "choices": [
+            {
+              "id": "Pasar Kuromon",
+              "en": "Kuromon Market"
+            },
+            {
+              "id": "Midosuji (jalan besar)",
+              "en": "Midosuji (avenue)"
+            },
+            {
+              "id": "sifat, watak",
+              "en": "personality"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-431-l03"
         },
         {
           "kind": "drill",
@@ -2781,7 +2803,20 @@
           },
           "choices": ["かんとう", "みどうすじ", "かいてんずし"],
           "answer": 0,
-          "key": "palm-429-l04"
+          "key": "palm-432-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "osaka", "tokubetsu", "town"],
+          "trains": "nitotte",
+          "meaning": {
+            "id": "Bagi saya, Osaka adalah kota yang istimewa.",
+            "en": "For me, Osaka is a special city."
+          },
+          "tokens": ["私", "にとって", "おおさか", "は", "とくべつ", "な", "町", "です"],
+          "distractors": ["忘れっぽい"],
+          "key": "palm-419-l06"
         }
       ],
       "sessions": [
@@ -2790,16 +2825,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-414-l06",
-            "palm-423-l03",
-            "palm-424-l04",
+            "palm-417-l06",
+            "palm-426-l03",
+            "palm-427-l04",
             "palm-write-b",
-            "palm-415-l06",
-            "palm-write-a2",
-            "palm-425-l02",
+            "palm-418-l06",
+            "palm-428-l02",
+            "palm-431-l03",
             "palm-write-b2",
-            "palm-428-l03",
-            "palm-429-l04"
+            "palm-432-l04",
+            "palm-419-l06"
           ]
         }
       ]
@@ -2961,20 +2996,89 @@
           },
           "choices": ["とくべつ", "みどうすじ", "おおさかじん"],
           "answer": 0,
-          "key": "review-445-l04"
+          "key": "review-451-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "osaka", "tokubetsu", "town"],
+          "words": ["family", "self", "taisetsu"],
           "trains": "nitotte",
           "meaning": {
-            "id": "Bagi saya, Osaka adalah kota yang istimewa.",
-            "en": "For me, Osaka is a special city."
+            "id": "Keluarga itu berharga bagi saya.",
+            "en": "My family is precious to me."
           },
-          "tokens": ["私", "にとって", "おおさか", "は", "とくべつ", "な", "町", "です"],
+          "tokens": ["かぞく", "は", "私", "にとって", "大切", "です"],
           "distractors": ["忘れっぽい"],
-          "key": "review-448-l06"
+          "key": "review-454-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["urikire"],
+          "jp": "売り切れ",
+          "choices": [
+            {
+              "id": "habis terjual",
+              "en": "sold out"
+            },
+            {
+              "id": "Midosuji (jalan besar)",
+              "en": "Midosuji (avenue)"
+            },
+            {
+              "id": "gyoza",
+              "en": "gyoza"
+            }
+          ],
+          "answer": 0,
+          "key": "review-453-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["taisetsu"],
+          "meaning": {
+            "id": "berharga, penting",
+            "en": "precious, important"
+          },
+          "choices": ["大切", "みどうすじ", "おおさかじん"],
+          "answer": 0,
+          "key": "review-455-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shinjin", "kisoku", "keep-rule"],
+          "trains": "beki",
+          "meaning": {
+            "id": "Pegawai baru seharusnya menaati peraturan.",
+            "en": "Newcomers should follow the rules."
+          },
+          "tokens": ["新人", "は", "きそく", "を", "守る", "べきです"],
+          "distractors": ["思い出します"],
+          "key": "review-458-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["takoyaki"],
+          "jp": "たこやき",
+          "choices": [
+            {
+              "id": "takoyaki",
+              "en": "takoyaki"
+            },
+            {
+              "id": "Midosuji (jalan besar)",
+              "en": "Midosuji (avenue)"
+            },
+            {
+              "id": "kue",
+              "en": "cake"
+            }
+          ],
+          "answer": 0,
+          "key": "review-452-l03"
         },
         {
           "kind": "drill",
@@ -2996,76 +3100,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-447-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["taisetsu"],
-          "meaning": {
-            "id": "berharga, penting",
-            "en": "precious, important"
-          },
-          "choices": ["大切", "みどうすじ", "おおさかじん"],
-          "answer": 0,
-          "key": "review-449-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["family", "self", "taisetsu"],
-          "trains": "nitotte",
-          "meaning": {
-            "id": "Keluarga itu berharga bagi saya.",
-            "en": "My family is precious to me."
-          },
-          "tokens": ["かぞく", "は", "私", "にとって", "大切", "です"],
-          "distractors": ["忘れっぽい"],
-          "key": "review-452-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["urikire"],
-          "jp": "売り切れ",
-          "choices": [
-            {
-              "id": "habis terjual",
-              "en": "sold out"
-            },
-            {
-              "id": "Midosuji (jalan besar)",
-              "en": "Midosuji (avenue)"
-            },
-            {
-              "id": "gyoza",
-              "en": "gyoza"
-            }
-          ],
-          "answer": 0,
-          "key": "review-446-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["takoyaki"],
-          "jp": "たこやき",
-          "choices": [
-            {
-              "id": "takoyaki",
-              "en": "takoyaki"
-            },
-            {
-              "id": "Midosuji (jalan besar)",
-              "en": "Midosuji (avenue)"
-            },
-            {
-              "id": "kue",
-              "en": "cake"
-            }
-          ],
-          "answer": 0,
-          "key": "review-451-l02"
+          "key": "review-457-l02"
         },
         {
           "kind": "drill",
@@ -3077,7 +3112,7 @@
           },
           "choices": ["じまん", "みどうすじ", "せいかく"],
           "answer": 0,
-          "key": "review-453-l04"
+          "key": "review-459-l04"
         }
       ],
       "sessions": [
@@ -3087,17 +3122,17 @@
             "rev-write-a",
             "rev-listen",
             "rev-match-1",
-            "review-445-l04",
-            "review-448-l06",
+            "review-451-l04",
+            "review-454-l06",
             "rev-write-b",
-            "review-447-l02",
-            "review-449-l04",
-            "review-452-l06",
+            "review-453-l02",
+            "review-455-l04",
+            "review-458-l06",
             "rev-write-a2",
-            "review-446-l03",
+            "review-452-l03",
             "rev-write-b2",
-            "review-451-l02",
-            "review-453-l04"
+            "review-457-l02",
+            "review-459-l04"
           ]
         }
       ]

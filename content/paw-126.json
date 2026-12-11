@@ -1484,18 +1484,6 @@
           "words": ["sweet", "thing-n", "ha", "painful"]
         },
         {
-          "key": "s3-write-a2",
-          "kind": "write",
-          "target": "gimi",
-          "prompt": {
-            "id": "Katakan: kerjaannya banyak, jadi agak capek.",
-            "en": "Say: I've got a lot of work, so I'm a bit tired."
-          },
-          "accept": ["^(?:しごと|仕事)が(?:おおくて|多くて)(?:つかれぎみ|疲れ気味)です$"],
-          "example": "仕事が多くて疲れ気味です",
-          "words": ["work-n", "ookute", "tsukaregimi"]
-        },
-        {
           "key": "s3-match-1-2",
           "kind": "match",
           "words": ["tsukaregimi", "okuregimi", "futorigimi", "kubi", "ha", "nebusoku"]
@@ -1712,6 +1700,19 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["kitsune", "picture-n", "shrine"],
+          "trains": "ni-chigainai",
+          "meaning": {
+            "id": "Ada gambar rubah, jadi pasti ini kuil Shinto.",
+            "en": "There's a fox picture, so it must be a shrine."
+          },
+          "tokens": ["きつね", "の", "絵", "があるから", "神社", "にちがいありません"],
+          "distractors": ["疲れ気味"],
+          "key": "three-256-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L02",
           "words": ["kowai"],
           "jp": "怖い",
@@ -1735,19 +1736,6 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kitsune", "picture-n", "shrine"],
-          "trains": "ni-chigainai",
-          "meaning": {
-            "id": "Ada gambar rubah, jadi pasti ini kuil Shinto.",
-            "en": "There's a fox picture, so it must be a shrine."
-          },
-          "tokens": ["きつね", "の", "絵", "があるから", "神社", "にちがいありません"],
-          "distractors": ["疲れ気味"],
-          "key": "three-294-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["shoujiki", "what", "say-v"],
           "trains": "kara-to-itte",
           "meaning": {
@@ -1756,19 +1744,7 @@
           },
           "tokens": ["正直", "だからといって", "何", "でも", "言う", "わけではありません"],
           "distractors": ["寝不足"],
-          "key": "three-295-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shoujiki"],
-          "meaning": {
-            "id": "jujur",
-            "en": "honest"
-          },
-          "choices": ["正直", "歯", "太り気味"],
-          "answer": 0,
-          "key": "three-308-l04"
+          "key": "three-297-l06"
         },
         {
           "kind": "drill",
@@ -1781,7 +1757,32 @@
           },
           "tokens": ["道", "を", "間違えた", "にちがいありません"],
           "distractors": ["寝不足"],
-          "key": "three-296-l06"
+          "key": "three-298-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shoujiki"],
+          "meaning": {
+            "id": "jujur",
+            "en": "honest"
+          },
+          "choices": ["正直", "歯", "太り気味"],
+          "answer": 0,
+          "key": "three-311-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hantai", "dislike-na"],
+          "trains": "kara-to-itte",
+          "meaning": {
+            "id": "Hanya karena menentang, bukan berarti benci.",
+            "en": "Just because I disagree doesn't mean I dislike it."
+          },
+          "tokens": ["反対", "だからといって", "きらい", "なわけではありません"],
+          "distractors": ["太り気味"],
+          "key": "three-299-l06"
         },
         {
           "kind": "drill",
@@ -1803,20 +1804,23 @@
             }
           ],
           "answer": 0,
-          "key": "three-309-l02"
+          "key": "three-312-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hantai", "dislike-na"],
-          "trains": "kara-to-itte",
+          "words": ["kyoto", "person", "minna", "kyoukotoba", "speak-v"],
+          "trains": "towa-kagiranai",
           "meaning": {
-            "id": "Hanya karena menentang, bukan berarti benci.",
-            "en": "Just because I disagree doesn't mean I dislike it."
+            "id": "Belum tentu semua orang Kyoto bicara dialek Kyoto.",
+            "en": "Not everyone in Kyoto speaks the Kyoto dialect."
           },
-          "tokens": ["反対", "だからといって", "きらい", "なわけではありません"],
+          "tokens": ["京都", "の", "人", "が", "皆", "京ことば", "を", "話す", "とはかぎりません"],
           "distractors": ["太り気味"],
-          "key": "three-297-l06"
+          "alternatives": [
+            ["皆", "京ことば", "を", "京都", "の", "人", "が", "話す", "とはかぎりません"]
+          ],
+          "key": "three-300-l06"
         },
         {
           "kind": "drill",
@@ -1838,7 +1842,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-307-l03"
+          "key": "three-310-l03"
         },
         {
           "kind": "drill",
@@ -1850,7 +1854,7 @@
           },
           "choices": ["反対", "歯", "遅れ気味"],
           "answer": 0,
-          "key": "three-312-l04"
+          "key": "three-315-l04"
         },
         {
           "kind": "drill",
@@ -1872,7 +1876,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-317-l02"
+          "key": "three-320-l02"
         },
         {
           "kind": "drill",
@@ -1894,7 +1898,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-319-l03"
+          "key": "three-321-l03"
         },
         {
           "kind": "drill",
@@ -1906,7 +1910,7 @@
           },
           "choices": ["鳥居", "歯", "疲れ気味"],
           "answer": 0,
-          "key": "three-320-l04"
+          "key": "three-322-l04"
         }
       ],
       "sessions": [
@@ -1949,31 +1953,31 @@
             "three-285-l02",
             "three-287-l03",
             "three-268-l04",
-            "s3-write-a2",
             "three-253-l06",
             "three-283-l03",
             "three-254-l06",
             "three-286-l02j",
             "three-255-l06",
             "three-270-l04",
+            "three-256-l06",
             "three-289-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-294-l06",
-            "s3-carrier-相",
-            "three-295-l06",
-            "three-308-l04",
-            "three-296-l06",
-            "three-309-l02",
             "three-297-l06",
-            "three-307-l03",
-            "three-312-l04",
-            "three-317-l02",
-            "three-319-l03",
-            "three-320-l04"
+            "s3-carrier-相",
+            "three-298-l06",
+            "three-311-l04",
+            "three-299-l06",
+            "three-312-l02",
+            "three-300-l06",
+            "three-310-l03",
+            "three-315-l04",
+            "three-320-l02",
+            "three-321-l03",
+            "three-322-l04"
           ]
         }
       ]
@@ -2214,18 +2218,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kyoto", "person", "minna", "kyoukotoba", "speak-v"],
+          "words": ["famous", "shop", "delicious"],
           "trains": "towa-kagiranai",
           "meaning": {
-            "id": "Belum tentu semua orang Kyoto bicara dialek Kyoto.",
-            "en": "Not everyone in Kyoto speaks the Kyoto dialect."
+            "id": "Toko terkenal belum tentu enak.",
+            "en": "A famous shop isn't necessarily good."
           },
-          "tokens": ["京都", "の", "人", "が", "皆", "京ことば", "を", "話す", "とはかぎりません"],
-          "distractors": ["太り気味"],
-          "alternatives": [
-            ["皆", "京ことば", "を", "京都", "の", "人", "が", "話す", "とはかぎりません"]
-          ],
-          "key": "four-343-l06"
+          "tokens": ["有名", "な", "店", "が", "おいしい", "とはかぎりません"],
+          "distractors": ["疲れ気味"],
+          "key": "four-345-l06"
         },
         {
           "kind": "drill",
@@ -2247,7 +2248,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-344-l03"
+          "key": "four-346-l03"
         },
         {
           "kind": "drill",
@@ -2269,7 +2270,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-345-l02"
+          "key": "four-347-l02"
         },
         {
           "kind": "drill",
@@ -2281,20 +2282,20 @@
           },
           "choices": ["ふしみいなり", "歯", "首"],
           "answer": 0,
-          "key": "four-372-l04"
+          "key": "four-374-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["famous", "shop", "delicious"],
-          "trains": "towa-kagiranai",
+          "words": ["kyoukotoba", "hougen", "bunka"],
+          "trains": "to-iu-yori",
           "meaning": {
-            "id": "Toko terkenal belum tentu enak.",
-            "en": "A famous shop isn't necessarily good."
+            "id": "Dialek Kyoto itu lebih tepatnya budaya, bukan sekadar dialek.",
+            "en": "The Kyoto dialect is more a culture than a dialect."
           },
-          "tokens": ["有名", "な", "店", "が", "おいしい", "とはかぎりません"],
+          "tokens": ["京ことば", "は", "方言", "というより", "文化", "です"],
           "distractors": ["疲れ気味"],
-          "key": "four-346-l06"
+          "key": "four-348-l06"
         },
         {
           "kind": "drill",
@@ -2316,7 +2317,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-347-l03"
+          "key": "four-349-l03"
         },
         {
           "kind": "drill",
@@ -2338,7 +2339,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-351-l02"
+          "key": "four-353-l02"
         },
         {
           "kind": "drill",
@@ -2350,20 +2351,7 @@
           },
           "choices": ["きつね", "歯", "寝不足"],
           "answer": 0,
-          "key": "four-377-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kyoukotoba", "hougen", "bunka"],
-          "trains": "to-iu-yori",
-          "meaning": {
-            "id": "Dialek Kyoto itu lebih tepatnya budaya, bukan sekadar dialek.",
-            "en": "The Kyoto dialect is more a culture than a dialect."
-          },
-          "tokens": ["京ことば", "は", "方言", "というより", "文化", "です"],
-          "distractors": ["疲れ気味"],
-          "key": "four-349-l06"
+          "key": "four-379-l04"
         },
         {
           "kind": "drill",
@@ -2376,19 +2364,7 @@
           },
           "tokens": ["偉い", "人", "が", "親切", "とはかぎりません"],
           "distractors": ["疲れ気味"],
-          "key": "four-378-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kyoukotoba"],
-          "meaning": {
-            "id": "dialek Kyoto",
-            "en": "Kyoto dialect"
-          },
-          "choices": ["京ことば", "歯", "疲れ気味"],
-          "answer": 0,
-          "key": "four-379-l04"
+          "key": "four-351-l06"
         },
         {
           "kind": "drill",
@@ -2406,6 +2382,31 @@
         {
           "kind": "drill",
           "type": "L04",
+          "words": ["kyoukotoba"],
+          "meaning": {
+            "id": "dialek Kyoto",
+            "en": "Kyoto dialect"
+          },
+          "choices": ["京ことば", "歯", "疲れ気味"],
+          "answer": 0,
+          "key": "four-381-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["expensive", "thing-n", "good"],
+          "trains": "towa-kagiranai",
+          "meaning": {
+            "id": "Barang mahal belum tentu bagus.",
+            "en": "Expensive things aren't always good."
+          },
+          "tokens": ["高い", "物", "が", "良い", "とはかぎりません"],
+          "distractors": ["寝不足"],
+          "key": "four-382-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
           "words": ["minna"],
           "meaning": {
             "id": "semua orang",
@@ -2413,7 +2414,7 @@
           },
           "choices": ["皆", "歯", "疲れ気味"],
           "answer": 0,
-          "key": "four-381-l04"
+          "key": "four-383-l04"
         },
         {
           "kind": "drill",
@@ -2435,20 +2436,20 @@
             }
           ],
           "answer": 0,
-          "key": "four-395-l02"
+          "key": "four-397-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["expensive", "thing-n", "good"],
-          "trains": "towa-kagiranai",
+          "words": ["family", "kyoto", "live-te-imasu"],
+          "trains": "to-tomo-ni",
           "meaning": {
-            "id": "Barang mahal belum tentu bagus.",
-            "en": "Expensive things aren't always good."
+            "id": "Saya tinggal di Kyoto bersama keluarga.",
+            "en": "I live in Kyoto with my family."
           },
-          "tokens": ["高い", "物", "が", "良い", "とはかぎりません"],
-          "distractors": ["寝不足"],
-          "key": "four-382-l06"
+          "tokens": ["かぞく", "とともに", "京都", "に", "住んでいます"],
+          "distractors": ["歯"],
+          "key": "four-384-l06"
         }
       ],
       "sessions": [
@@ -2457,16 +2458,16 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-343-l06",
-            "four-344-l03",
-            "four-345-l02",
-            "four-372-l04",
+            "four-345-l06",
+            "four-346-l03",
+            "four-347-l02",
+            "four-374-l04",
             "s4-write-a2",
-            "four-346-l06",
-            "four-347-l03",
-            "four-351-l02",
-            "four-377-l04",
-            "four-349-l06"
+            "four-348-l06",
+            "four-349-l03",
+            "four-353-l02",
+            "four-379-l04",
+            "four-351-l06"
           ]
         },
         {
@@ -2474,14 +2475,14 @@
           "exercises": [
             "s4-listen-mix",
             "s4-write-b2",
-            "four-378-l06",
-            "four-379-l04",
-            "s4-write-a",
             "four-380-l06",
             "four-381-l04",
+            "s4-write-a",
+            "four-382-l06",
+            "four-383-l04",
             "s4-read-mix",
-            "four-395-l02",
-            "four-382-l06"
+            "four-397-l02",
+            "four-384-l06"
           ]
         }
       ]
@@ -2517,18 +2518,6 @@
           "accept": ["^(?:きおん|気温)のせいか(?:くび|首)が(?:いたい|痛い)です$"],
           "example": "気温のせいか首が痛いです",
           "words": ["kion", "kubi", "painful"]
-        },
-        {
-          "key": "palm-write-a2",
-          "kind": "write",
-          "target": "gimi",
-          "prompt": {
-            "id": "Katakan: pekerjaannya agak terlambat.",
-            "en": "Say: work is running a bit behind."
-          },
-          "accept": ["^(?:しごと|仕事)が(?:おくれぎみ|遅れ気味)です$"],
-          "example": "仕事が遅れ気味です",
-          "words": ["work-n", "okuregimi"]
         },
         {
           "key": "palm-write-b2",
@@ -2631,15 +2620,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["family", "kyoto", "live-te-imasu"],
+          "words": ["jidai", "town", "kawarimasu"],
           "trains": "to-tomo-ni",
           "meaning": {
-            "id": "Saya tinggal di Kyoto bersama keluarga.",
-            "en": "I live in Kyoto with my family."
+            "id": "Kota berubah seiring zaman.",
+            "en": "The town changes with the times."
           },
-          "tokens": ["かぞく", "とともに", "京都", "に", "住んでいます"],
+          "tokens": ["時代", "とともに", "町", "が", "変わります"],
           "distractors": ["歯"],
-          "key": "palm-404-l06"
+          "key": "palm-406-l06"
         },
         {
           "kind": "drill",
@@ -2661,7 +2650,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-410-l03"
+          "key": "palm-411-l03"
         },
         {
           "kind": "drill",
@@ -2673,20 +2662,20 @@
           },
           "choices": ["偉い", "歯", "首"],
           "answer": 0,
-          "key": "palm-411-l04"
+          "key": "palm-412-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["jidai", "town", "kawarimasu"],
-          "trains": "to-tomo-ni",
+          "words": ["kyuuryou", "koutsuuhi", "receive-masu"],
+          "trains": "ni-kuwaete",
           "meaning": {
-            "id": "Kota berubah seiring zaman.",
-            "en": "The town changes with the times."
+            "id": "Selain gaji, ongkos transportasi juga dapat.",
+            "en": "On top of the pay, I also get travel costs."
           },
-          "tokens": ["時代", "とともに", "町", "が", "変わります"],
-          "distractors": ["歯"],
-          "key": "palm-405-l06"
+          "tokens": ["給料", "にくわえて", "こうつうひ", "も", "もらいます"],
+          "distractors": ["遅れ気味"],
+          "key": "palm-407-l06"
         },
         {
           "kind": "drill",
@@ -2708,7 +2697,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-412-l02"
+          "key": "palm-413-l02"
         },
         {
           "kind": "drill",
@@ -2730,7 +2719,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-414-l03"
+          "key": "palm-415-l03"
         },
         {
           "kind": "drill",
@@ -2742,7 +2731,20 @@
           },
           "choices": ["ぶぶづけ", "歯", "寝不足"],
           "answer": 0,
-          "key": "palm-415-l04"
+          "key": "palm-416-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kaihatsu", "kankyou", "kawarimasu"],
+          "trains": "to-tomo-ni",
+          "meaning": {
+            "id": "Lingkungannya berubah seiring pembangunan.",
+            "en": "The environment changes along with development."
+          },
+          "tokens": ["開発", "とともに", "かんきょう", "が", "変わります"],
+          "distractors": ["歯"],
+          "key": "palm-408-l06"
         }
       ],
       "sessions": [
@@ -2751,16 +2753,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-404-l06",
-            "palm-410-l03",
-            "palm-411-l04",
+            "palm-406-l06",
+            "palm-411-l03",
+            "palm-412-l04",
             "palm-write-b",
-            "palm-405-l06",
-            "palm-write-a2",
-            "palm-412-l02",
+            "palm-407-l06",
+            "palm-413-l02",
+            "palm-415-l03",
             "palm-write-b2",
-            "palm-414-l03",
-            "palm-415-l04"
+            "palm-416-l04",
+            "palm-408-l06"
           ]
         }
       ]
@@ -2922,7 +2924,7 @@
           },
           "choices": ["時代", "歯", "首"],
           "answer": 0,
-          "key": "review-435-l04"
+          "key": "review-440-l04"
         },
         {
           "kind": "drill",
@@ -2936,7 +2938,7 @@
           "tokens": ["和菓子", "が", "好き", "で", "太り気味", "です"],
           "distractors": ["疲れ気味"],
           "alternatives": [["好き", "で", "和菓子", "が", "太り気味", "です"]],
-          "key": "review-443-l06"
+          "key": "review-448-l06"
         },
         {
           "kind": "drill",
@@ -2958,7 +2960,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-437-l02"
+          "key": "review-442-l02"
         },
         {
           "kind": "drill",
@@ -2973,7 +2975,7 @@
           "after": "好きで太り気味です",
           "choices": ["が", "も", "の"],
           "answer": 0,
-          "key": "review-444-l09"
+          "key": "review-449-l09"
         },
         {
           "kind": "drill",
@@ -2985,20 +2987,20 @@
           },
           "choices": ["かんきょう", "歯", "疲れ気味"],
           "answer": 0,
-          "key": "review-440-l04"
+          "key": "review-445-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kyuuryou", "koutsuuhi", "receive-masu"],
+          "words": ["rain", "wind", "strong-a"],
           "trains": "ni-kuwaete",
           "meaning": {
-            "id": "Selain gaji, ongkos transportasi juga dapat.",
-            "en": "On top of the pay, I also get travel costs."
+            "id": "Selain hujan, anginnya juga kencang.",
+            "en": "On top of the rain, the wind is strong too."
           },
-          "tokens": ["給料", "にくわえて", "こうつうひ", "も", "もらいます"],
-          "distractors": ["遅れ気味"],
-          "key": "review-448-l06"
+          "tokens": ["雨", "にくわえて", "風", "も", "強い", "です"],
+          "distractors": ["太り気味"],
+          "key": "review-453-l06"
         },
         {
           "kind": "drill",
@@ -3020,7 +3022,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-436-l03"
+          "key": "review-441-l03"
         },
         {
           "kind": "drill",
@@ -3032,7 +3034,7 @@
           },
           "choices": ["開発", "歯", "首"],
           "answer": 0,
-          "key": "review-445-l04"
+          "key": "review-450-l04"
         }
       ],
       "sessions": [
@@ -3042,17 +3044,17 @@
             "rev-write-a",
             "rev-listen",
             "rev-match-1",
-            "review-435-l04",
-            "review-443-l06",
-            "rev-write-b",
-            "review-437-l02",
-            "review-444-l09",
             "review-440-l04",
-            "rev-write-a2",
             "review-448-l06",
+            "rev-write-b",
+            "review-442-l02",
+            "review-449-l09",
+            "review-445-l04",
+            "rev-write-a2",
+            "review-453-l06",
             "rev-write-b2",
-            "review-436-l03",
-            "review-445-l04"
+            "review-441-l03",
+            "review-450-l04"
           ]
         }
       ]
