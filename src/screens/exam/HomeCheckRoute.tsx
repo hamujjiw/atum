@@ -25,7 +25,7 @@ import { t } from '@/strings'
 import { homeCheckExam } from '../lesson/pawExam'
 import styles from './HomeCheck.module.css'
 
-const back = '/ulangan'
+const back = '/buku-paw'
 // Level tanpa Paw (kotanya belum dirilis) tidak ditampilkan.
 const LEVELS = HOME_LEVELS.flatMap((level) => {
   const range = homeLevelRange(course, level)

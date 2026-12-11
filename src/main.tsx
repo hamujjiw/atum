@@ -33,9 +33,12 @@ window.addEventListener('vite:preloadError', (event) => {
   location.reload()
 })
 
-const { default: Entry } = __MAINTENANCE_LOCK__
-  ? await import('./app/Maintenance')
-  : await import('./app/NormalApp')
+// Indeks suara diambil bersamaan dengan kode aplikasi; soal yang memilih bentuknya dari ada tidaknya rekaman
+// membutuhkannya sejak render pertama.
+const [{ default: Entry }] = await Promise.all([
+  __MAINTENANCE_LOCK__ ? import('./app/Maintenance') : import('./app/NormalApp'),
+  import('./services/local/voicePack').then(({ voiceReady }) => voiceReady),
+])
 
 createRoot(root).render(
   <StrictMode>

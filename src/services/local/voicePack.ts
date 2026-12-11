@@ -6,9 +6,12 @@ interface VoiceIndex {
   clips: Record<string, [number, number, number]>
 }
 
-// Paket suara bersifat opsional: kalau belum dibuat, semua suara memakai mesin suara perangkat.
-const indexes = import.meta.glob<VoiceIndex>('../../assets/voice/index.json', {
+// Paket suara bersifat opsional: kalau belum dibuat, semua suara memakai mesin suara perangkat. Indeksnya (sekitar
+// 1,7 MB) diambil sebagai berkas data terpisah, bukan dibundel ke kode awal, supaya HP tidak perlu memproses kode
+// sebesar itu sebelum layar pertama; main.tsx menunggu `voiceReady` bersamaan dengan memuat aplikasi.
+const indexUrls = import.meta.glob<string>('../../assets/voice/index.json', {
   eager: true,
+  query: '?url',
   import: 'default',
 })
 // Pratinjau artifact menerbitkan paket di sebelah halaman dengan nama dari pola ini, misalnya voice-{pack}.mp3,
@@ -22,17 +25,36 @@ const bundled = template
       import: 'default',
     })
 
-const index = Object.values(indexes)[0]
-const packUrls = new Map<number, string>(
-  template
-    ? [...new Set(Object.values(index?.clips ?? {}).map(([pack]) => pack))].map(
-        (pack): [number, string] => [pack, template.replace('{pack}', String(pack))],
-      )
+let index: VoiceIndex | undefined
+const packUrls = new Map<number, string>()
+export let voiceSpeaker: string | null = null
+
+/** Pasang indeks suara. Dipakai `voiceReady` dan pemeriksa suara di Node (scripts/voice/check-played.mjs). */
+export function setVoiceIndex(data: VoiceIndex) {
+  index = data
+  voiceSpeaker = data.speaker ?? null
+  const entries: [number, string][] = template
+    ? [...new Set(Object.values(data.clips).map(([pack]) => pack))].map((pack) => [
+        pack,
+        template.replace('{pack}', String(pack)),
+      ])
     : Object.entries(bundled).flatMap(([path, url]): [number, string][] => {
         const pack = Number(/voice-(\d+)\.bin$/.exec(path)?.[1])
         return Number.isInteger(pack) ? [[pack, url]] : []
-      }),
-)
+      })
+  for (const [pack, packUrl] of entries) packUrls.set(pack, packUrl)
+}
+
+export const voiceReady: Promise<void> = (async () => {
+  const url = Object.values(indexUrls)[0]
+  if (!url || typeof window === 'undefined') return
+  try {
+    const response = await fetch(url)
+    if (response.ok) setVoiceIndex((await response.json()) as VoiceIndex)
+  } catch {
+    // Tanpa indeks semua suara memakai mesin suara perangkat.
+  }
+})()
 
 const packs = new Map<number, Promise<ArrayBuffer | null>>()
 const ready = new Set<number>()
@@ -44,8 +66,6 @@ const playable = new Map<string, Clip>()
 // lain menunggu hasilnya supaya server yang mengabaikan Range tidak mengirim paket utuh berkali-kali.
 let ranges: boolean | null = null
 let probe: Promise<unknown> | null = null
-
-export const voiceSpeaker = index?.speaker ?? null
 
 export function hasClip(text: string, slow = false, speaker?: VoiceSpeaker): boolean {
   return Boolean(index?.clips[voiceKey(text, slow, speaker)])

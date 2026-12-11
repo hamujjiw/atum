@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router'
 import { Segmented } from '@/components/app/Segmented'
 import { Button, Icon } from '@/components/ui'
 import { citiesOf } from '@/domain/city'
-import { useAdmin, useHomeLearningOpen } from '@/hooks/useAdmin'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { course } from '@/services/local/contentService'
 import { t } from '@/strings'
@@ -18,8 +18,6 @@ export function ExamHub() {
   const navigate = useNavigate()
   const { progress } = useAppState()
   const admin = useAdmin()
-  // Belajar di rumah dikunci dulu, kecuali untuk admin dan mode demo (RequireHomeLearning).
-  const homeOpen = useHomeLearningOpen()
   const practice = practiceList(progress, admin)
   const practiceOpen = practice.filter((entry) => entry.open)
   const practiceCities = useMemo(
@@ -52,31 +50,6 @@ export function ExamHub() {
 
   return (
     <div className={styles.hub}>
-      <section className={styles.card} aria-labelledby="home-title">
-        <div className={styles.row}>
-          <Icon name="book" size={26} className={styles.icon} />
-          <div className={styles.grow}>
-            <h2 id="home-title" className={styles.cardTitle}>
-              {t.homeCheck.cardTitle}
-            </h2>
-            {!homeOpen && <p className={styles.meta}>{t.homeCheck.book}</p>}
-          </div>
-        </div>
-        {homeOpen ? (
-          <Button variant="secondary" block onClick={() => navigate('/ujian/rumah')}>
-            {t.homeCheck.cardStart}
-          </Button>
-        ) : (
-          <Button
-            variant="secondary"
-            block
-            onClick={() => navigate('/buku-paw', { state: { fromHome: true } })}
-          >
-            {t.homeCheck.cardBook}
-          </Button>
-        )}
-      </section>
-
       <section className={styles.card} aria-labelledby="jlpt-title">
         <div className={styles.row}>
           <Icon name="trophy" size={26} className={styles.icon} />

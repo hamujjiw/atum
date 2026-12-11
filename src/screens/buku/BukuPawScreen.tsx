@@ -112,17 +112,20 @@ export function BukuPawScreen() {
         <IconButton
           icon="chevronLeft"
           label={t.bukuPaw.back}
-          onClick={() =>
-            fromHome
-              ? navigate(-1)
-              : navigate(homeOpen ? '/ujian/rumah' : '/ulangan', { replace: true })
-          }
+          onClick={() => (fromHome ? navigate(-1) : navigate('/', { replace: true }))}
         />
         <h1 className={styles.topTitle}>{t.bukuPaw.title}</h1>
       </header>
 
       <main className={styles.main}>
         <p className={styles.body}>{t.bukuPaw.intro}</p>
+
+        {/* Belajar dari buku, lalu cek hasilnya: Paw yang lolos tercatat di peta (Belajar di rumah). */}
+        {homeOpen && (
+          <Button variant="secondary" block onClick={() => navigate('/ujian/rumah')}>
+            {t.homeCheck.cardStart}
+          </Button>
+        )}
 
         {!signedIn && (
           <section className={styles.guestCard} aria-label={t.bukuPaw.guestTitle}>
