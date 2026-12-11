@@ -1,6 +1,6 @@
 // Pemeriksa suara: teks Jepang yang benar-benar diputar pemutar Paw, obrolan kucing, dan papan kanji tidak boleh jatuh
 // ke suara perangkat, dan setiap teks di texts.json harus sudah punya klip. Dijalankan bersama npm run check:content.
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { createServer } from 'vite'
 
 const server = await createServer({
@@ -56,7 +56,10 @@ for (const item of read('content/items.json'))
   if (item.type === 'kanji') add('papan kanji', item.words?.[0]?.kana ?? item.audioText, item.id)
 
 const clips = read('src/assets/voice/index.json').clips
-const unvoiced = read('scripts/voice/texts.json').filter((entry) => !(entry.key in clips))
+// texts.json hanya ada setelah npm run voice (tidak ikut git), jadi bagian ini dilewati di CI.
+const unvoiced = existsSync('scripts/voice/texts.json')
+  ? read('scripts/voice/texts.json').filter((entry) => !(entry.key in clips))
+  : []
 
 if (device.size) {
   console.error(
