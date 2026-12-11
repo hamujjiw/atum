@@ -493,7 +493,7 @@ test('Mobile 390x844 Paw 01: posisi judul & kartu soal tidak nge-jump (<= 1px) s
   // Lewati kelompok kartu pertama sesi 1 (kartu kata berseling, G7).
   await teach01(page, 'one', 0)
 
-  // 1. Soal pilihan pertama sesi (soal pengenalan kata): uji feedback SALAH lalu BENAR -> 0px jump
+  // 1. Soal pilihan pertama sesi (soal pengenalan kata): uji feedback SALAH -> 0px jump; soal salah lanjut dan diulang di akhir sesi
   const order = session01('one', 0).exercises
   const readQ = step01('one').exercises.find((e) => e.key === order[0])!
   if (readQ.kind !== 'drill') throw new Error('expected drill')
@@ -508,18 +508,10 @@ test('Mobile 390x844 Paw 01: posisi judul & kartu soal tidak nge-jump (<= 1px) s
   const wrongChoice = choiceButtons.filter({ hasNotText: correctRead }).first()
   await wrongChoice.click()
   await page.getByRole('button', { name: 'Periksa', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Coba lagi', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Coba lagi', exact: true })).toHaveCount(0)
   const readYAfterWrong = (await title.boundingBox())!.y
   expect(Math.abs(readYAfterWrong - readYBeforeWrong)).toBeLessThanOrEqual(1)
-
-  // Coba lagi lalu jawab BENAR -> 0px jump
-  await page.getByRole('button', { name: 'Coba lagi', exact: true }).click()
-  const readYBeforeRight = (await title.boundingBox())!.y
-  await page.getByRole('button', { name: correctRead, exact: true }).click()
-  await page.getByRole('button', { name: 'Periksa', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeVisible()
-  const readYAfterRight = (await title.boundingBox())!.y
-  expect(Math.abs(readYAfterRight - readYBeforeRight)).toBeLessThanOrEqual(1)
 
   // Pastikan tidak ada pill kotak kombo yang numpuk di atas progress bar
   await expect(page.getByText(/^(?:Kombo|Combo) x\d+$/)).toHaveCount(0)

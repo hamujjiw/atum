@@ -252,6 +252,7 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
           }
         }
       }
+      let retryLater: string | undefined
       for (const [questionIndex, q] of session.exercises
         .map((key) => step.exercises.find((entry) => entry.key === key)!)
         .entries()) {
@@ -338,7 +339,11 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
             await expect(page.getByRole('status')).toContainText('わたしのともだちです')
             await expect(page.getByRole('status').locator('ruby')).toHaveCount(0)
             await capture('07-write-feedback')
-            await button(page, 'Coba lagi').click()
+            // Jawaban salah lanjut ke soal berikutnya dan diulang di akhir sesi.
+            await next()
+            completeCount--
+            retryLater = q.key
+            continue
           }
           await input.fill(answers[q.key]!)
         } else if (q.kind === 'carrier') {
@@ -359,6 +364,18 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
         await next()
         if (step.key === 'palm' && questionIndex === 0)
           await expect.poll(saved).not.toHaveProperty('paw-02:palm')
+      }
+      if (retryLater) {
+        await expect(page.getByText('Yuk, ulangi yang tadi salah', { exact: true })).toBeVisible()
+        await next()
+        await expect(progress()).toHaveAttribute(
+          'aria-valuenow',
+          String(Math.round((100 * completeCount++) / total)),
+        )
+        await page.getByRole('textbox').fill(answers[retryLater]!)
+        await check()
+        await expect(page.getByRole('status')).not.toContainText('Belum tepat.')
+        await next()
       }
       await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
       if (stepPosition++ === 3) await capture('13-summary')
