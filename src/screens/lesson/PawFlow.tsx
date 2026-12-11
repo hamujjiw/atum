@@ -185,8 +185,7 @@ export function PawFlow({
               (completedQuestions + session.questions.length) / questionTotal,
             ]
       }
-      retryMistakes={false}
-      retryInPlace={step.key === 'palm' || step.key === 'review' ? undefined : copy.tryAgain}
+      retryMistakes={step.key !== 'palm' && step.key !== 'review'}
       gradeTyped={(question, value) => gradeTyped(current.stepIndex, question, value)}
       onExit={exit}
       onFinish={(result) => {
