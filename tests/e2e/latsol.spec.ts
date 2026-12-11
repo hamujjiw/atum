@@ -6,7 +6,7 @@ import { fakeSupabase } from './fakeSupabase.ts'
 
 // Latihan soal JLPT (Keputusan bagian 2): set 10 soal tanpa waktu per jenis, terbuka untuk tamu dan akun baru,
 // dengan penjelasan Indonesia dan Inggris setelah tiap jawaban, tanpa XP, koban, atau SRS.
-const TYPES = ['Huruf & kosakata', 'Tata bahasa', 'Membaca', 'Mendengar']
+const TYPES = ['Kosakata', 'Tata bahasa', 'Membaca', 'Mendengar']
 const SLUGS = ['kosakata', 'tatabahasa', 'membaca', 'mendengar']
 
 const choices = (page: Page) => page.locator('main button:not([aria-label])')
