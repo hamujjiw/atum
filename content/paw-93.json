@@ -1478,20 +1478,6 @@
           "words": ["garden", "mizuyari", "one-day"]
         },
         {
-          "key": "s3-write-a2",
-          "kind": "write",
-          "target": "tsuideni",
-          "prompt": {
-            "id": "Katakan: sekalian jalan-jalan, saya beli susu di minimarket.",
-            "en": "Say: while on a walk, I will buy milk at the convenience store."
-          },
-          "accept": [
-            "^(?:さんぽ|散歩)のついでに(?:こんびに)で(?:ぎゅうにゅう|みるく|牛乳)を(?:かいます|買います)$"
-          ],
-          "example": "散歩のついでにコンビニでぎゅうにゅうを買います",
-          "words": ["sanpo-n", "konbini", "milk", "buy-masu"]
-        },
-        {
           "key": "s3-match-1-2",
           "kind": "match",
           "words": ["konbini", "kakitome", "kuriiningu", "dashimashita"]
@@ -1824,6 +1810,20 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["ninki", "morning-t", "urikire", "naru-v"],
+          "trains": "wake-da",
+          "meaning": {
+            "id": "Karena populer, makanya pagi-pagi sudah habis.",
+            "en": "It is popular, so that is why it sells out in the morning."
+          },
+          "tokens": ["人気", "だから、", "朝", "に", "売り切れ", "に", "なる", "わけです"],
+          "distractors": ["かんじょうせん"],
+          "alternatives": [["人気", "だから、", "売り切れ", "に", "朝", "に", "なる", "わけです"]],
+          "key": "three-297-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L04",
           "words": ["mukashi"],
           "meaning": {
@@ -1944,13 +1944,13 @@
         {
           "cards": [],
           "exercises": [
-            "s3-write-a2",
             "three-294-l06",
             "s3-carrier-初",
             "three-295-l06",
             "three-308-l04",
             "three-296-l06",
             "three-309-l02",
+            "three-297-l06",
             "s3-carrier-指",
             "three-312-l04",
             "three-313-l02",
@@ -2202,16 +2202,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["ninki", "morning-t", "urikire", "naru-v"],
-          "trains": "wake-da",
+          "words": ["takoyaki", "tabereba", "eat", "delicious"],
+          "trains": "ba-hodo",
           "meaning": {
-            "id": "Karena populer, makanya pagi-pagi sudah habis.",
-            "en": "It is popular, so that is why it sells out in the morning."
+            "id": "Takoyaki makin dimakan makin enak.",
+            "en": "The more you eat takoyaki, the tastier it gets."
           },
-          "tokens": ["人気", "だから、", "朝", "に", "売り切れ", "に", "なる", "わけです"],
-          "distractors": ["かんじょうせん"],
-          "alternatives": [["人気", "だから、", "売り切れ", "に", "朝", "に", "なる", "わけです"]],
-          "key": "four-337-l06"
+          "tokens": ["たこやき", "は", "食べれば", "食べる", "ほど", "おいしい", "です"],
+          "distractors": ["コンビニ"],
+          "key": "four-340-l06"
         },
         {
           "kind": "drill",
@@ -2233,7 +2232,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-338-l03"
+          "key": "four-341-l03"
         },
         {
           "kind": "drill",
@@ -2255,7 +2254,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-339-l02"
+          "key": "four-342-l02"
         },
         {
           "kind": "drill",
@@ -2267,20 +2266,20 @@
           },
           "choices": ["かいてんずし", "水やり", "かんじょうせん"],
           "answer": 0,
-          "key": "four-363-l04"
+          "key": "four-366-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["takoyaki", "tabereba", "eat", "delicious"],
+          "words": ["osaka", "town", "mireba", "watch-v", "interesting"],
           "trains": "ba-hodo",
           "meaning": {
-            "id": "Takoyaki makin dimakan makin enak.",
-            "en": "The more you eat takoyaki, the tastier it gets."
+            "id": "Kota Osaka makin dilihat makin menarik.",
+            "en": "The more you see of Osaka, the more interesting it is."
           },
-          "tokens": ["たこやき", "は", "食べれば", "食べる", "ほど", "おいしい", "です"],
-          "distractors": ["コンビニ"],
-          "key": "four-340-l06"
+          "tokens": ["おおさか", "の", "町", "は", "見れば", "見る", "ほど", "面白い", "です"],
+          "distractors": ["かんじょうせん"],
+          "key": "four-343-l06"
         },
         {
           "kind": "drill",
@@ -2302,7 +2301,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-341-l03"
+          "key": "four-344-l03"
         },
         {
           "kind": "drill",
@@ -2324,7 +2323,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-342-l02"
+          "key": "four-345-l02"
         },
         {
           "kind": "drill",
@@ -2336,32 +2335,7 @@
           },
           "choices": ["ギョーザ", "水やり", "ジョギング"],
           "answer": 0,
-          "key": "four-368-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["osaka", "town", "mireba", "watch-v", "interesting"],
-          "trains": "ba-hodo",
-          "meaning": {
-            "id": "Kota Osaka makin dilihat makin menarik.",
-            "en": "The more you see of Osaka, the more interesting it is."
-          },
-          "tokens": ["おおさか", "の", "町", "は", "見れば", "見る", "ほど", "面白い", "です"],
-          "distractors": ["かんじょうせん"],
-          "key": "four-369-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["burando"],
-          "meaning": {
-            "id": "merek",
-            "en": "brand"
-          },
-          "choices": ["ブランド", "水やり", "クリーニング"],
-          "answer": 0,
-          "key": "four-370-l04"
+          "key": "four-371-l04"
         },
         {
           "kind": "drill",
@@ -2374,7 +2348,32 @@
           },
           "tokens": ["とうきょう", "の", "うどん", "は", "おおさか", "ほど", "おいしくないです"],
           "distractors": ["書留"],
-          "key": "four-371-l06"
+          "key": "four-372-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["burando"],
+          "meaning": {
+            "id": "merek",
+            "en": "brand"
+          },
+          "choices": ["ブランド", "水やり", "クリーニング"],
+          "answer": 0,
+          "key": "four-373-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kansai", "dashi", "kantou", "kokunai"],
+          "trains": "hodo-nai",
+          "meaning": {
+            "id": "Kaldu Kansai tidak sepekat kaldu Kanto.",
+            "en": "Soup stock in Kansai is not as strong as in Kanto."
+          },
+          "tokens": ["かんさい", "の", "だし", "は", "かんとう", "ほど", "こくないです"],
+          "distractors": ["かんじょうせん"],
+          "key": "four-374-l06"
         },
         {
           "kind": "drill",
@@ -2386,7 +2385,7 @@
           },
           "choices": ["品質", "水やり", "かいそく"],
           "answer": 0,
-          "key": "four-372-l04"
+          "key": "four-375-l04"
         },
         {
           "kind": "drill",
@@ -2408,20 +2407,20 @@
             }
           ],
           "answer": 0,
-          "key": "four-388-l02"
+          "key": "four-391-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kansai", "dashi", "kantou", "kokunai"],
-          "trains": "hodo-nai",
+          "words": ["japanese-lang", "benkyousureba", "study-v", "fun-a"],
+          "trains": "ba-hodo",
           "meaning": {
-            "id": "Kaldu Kansai tidak sepekat kaldu Kanto.",
-            "en": "Soup stock in Kansai is not as strong as in Kanto."
+            "id": "Bahasa Jepang makin dipelajari makin seru.",
+            "en": "The more you study Japanese, the more fun it is."
           },
-          "tokens": ["かんさい", "の", "だし", "は", "かんとう", "ほど", "こくないです"],
-          "distractors": ["かんじょうせん"],
-          "key": "four-373-l06"
+          "tokens": ["日本語", "は", "勉強すれば", "勉強する", "ほど", "楽しい", "です"],
+          "distractors": ["書留"],
+          "key": "four-376-l06"
         },
         {
           "kind": "drill",
@@ -2433,7 +2432,7 @@
           },
           "choices": ["必ずしも", "水やり", "クリーニング"],
           "answer": 0,
-          "key": "four-374-l04"
+          "key": "four-377-l04"
         }
       ],
       "sessions": [
@@ -2442,16 +2441,16 @@
           "exercises": [
             "s4-write-a",
             "s4-match-1",
-            "four-337-l06",
-            "four-338-l03",
-            "four-339-l02",
-            "four-363-l04",
-            "s4-write-b",
             "four-340-l06",
             "four-341-l03",
-            "s4-write-b2",
             "four-342-l02",
-            "four-368-l04"
+            "four-366-l04",
+            "s4-write-b",
+            "four-343-l06",
+            "four-344-l03",
+            "s4-write-b2",
+            "four-345-l02",
+            "four-371-l04"
           ]
         },
         {
@@ -2459,14 +2458,14 @@
           "exercises": [
             "s4-listen-mix",
             "s4-write-a2",
-            "four-369-l06",
-            "four-370-l04",
-            "four-371-l06",
-            "four-372-l04",
-            "four-388-l02",
+            "four-372-l06",
+            "four-373-l04",
+            "four-374-l06",
+            "four-375-l04",
+            "four-391-l02",
             "s4-read-mix",
-            "four-373-l06",
-            "four-374-l04"
+            "four-376-l06",
+            "four-377-l04"
           ]
         }
       ]
@@ -2504,20 +2503,6 @@
           "accept": ["^(?:いちにち|一日)おきに(?:じょぎんぐ)をします$"],
           "example": "一日おきにジョギングをします",
           "words": ["one-day", "jogingu"]
-        },
-        {
-          "key": "palm-write-a2",
-          "kind": "write",
-          "target": "tsuideni",
-          "prompt": {
-            "id": "Katakan: sekalian ke kantor pos, saya kirim surat tercatat.",
-            "en": "Say: while at the post office, I sent a registered letter."
-          },
-          "accept": [
-            "^(?:ゆうびんきょく|郵便局)に(?:いった|行った)ついでに(?:かきとめ|書留)を(?:おくりました|送りました)$"
-          ],
-          "example": "ゆうびんきょくに行ったついでに書留を送りました",
-          "words": ["post-office", "go-ta", "kakitome", "send-mashita"]
         },
         {
           "key": "palm-write-b2",
@@ -2620,15 +2605,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["japanese-lang", "benkyousureba", "study-v", "fun-a"],
-          "trains": "ba-hodo",
+          "words": ["this-year", "summer", "last-year", "atsukunai"],
+          "trains": "hodo-nai",
           "meaning": {
-            "id": "Bahasa Jepang makin dipelajari makin seru.",
-            "en": "The more you study Japanese, the more fun it is."
+            "id": "Musim panas tahun ini tidak sepanas tahun lalu.",
+            "en": "This summer is not as hot as last year."
           },
-          "tokens": ["日本語", "は", "勉強すれば", "勉強する", "ほど", "楽しい", "です"],
+          "tokens": ["今年", "の", "夏", "は", "去年", "ほど", "暑くないです"],
           "distractors": ["書留"],
-          "key": "palm-398-l06"
+          "key": "palm-401-l06"
         },
         {
           "kind": "drill",
@@ -2650,7 +2635,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-406-l03"
+          "key": "palm-408-l03"
         },
         {
           "kind": "drill",
@@ -2662,20 +2647,20 @@
           },
           "choices": ["本物", "水やり", "かんじょうせん"],
           "answer": 0,
-          "key": "palm-407-l04"
+          "key": "palm-409-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-year", "summer", "last-year", "atsukunai"],
-          "trains": "hodo-nai",
+          "words": ["self", "osaka", "tokubetsu", "town"],
+          "trains": "nitotte",
           "meaning": {
-            "id": "Musim panas tahun ini tidak sepanas tahun lalu.",
-            "en": "This summer is not as hot as last year."
+            "id": "Bagi saya, Osaka adalah kota yang istimewa.",
+            "en": "For me, Osaka is a special city."
           },
-          "tokens": ["今年", "の", "夏", "は", "去年", "ほど", "暑くないです"],
-          "distractors": ["書留"],
-          "key": "palm-399-l06"
+          "tokens": ["私", "にとって", "おおさか", "は", "とくべつ", "な", "町", "です"],
+          "distractors": ["コンビニ"],
+          "key": "palm-402-l06"
         },
         {
           "kind": "drill",
@@ -2697,7 +2682,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-408-l02"
+          "key": "palm-410-l02"
         },
         {
           "kind": "drill",
@@ -2719,7 +2704,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-410-l03"
+          "key": "palm-412-l03"
         },
         {
           "kind": "drill",
@@ -2731,7 +2716,20 @@
           },
           "choices": ["安売り", "水やり", "ジョギング"],
           "answer": 0,
-          "key": "palm-411-l04"
+          "key": "palm-413-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["family", "self", "taisetsu"],
+          "trains": "nitotte",
+          "meaning": {
+            "id": "Keluarga itu berharga bagi saya.",
+            "en": "My family is precious to me."
+          },
+          "tokens": ["かぞく", "は", "私", "にとって", "大切", "です"],
+          "distractors": ["コンビニ"],
+          "key": "palm-403-l06"
         }
       ],
       "sessions": [
@@ -2740,16 +2738,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-398-l06",
-            "palm-406-l03",
-            "palm-407-l04",
+            "palm-401-l06",
+            "palm-408-l03",
+            "palm-409-l04",
             "palm-write-b",
-            "palm-399-l06",
-            "palm-write-a2",
-            "palm-408-l02",
+            "palm-402-l06",
+            "palm-410-l02",
+            "palm-412-l03",
             "palm-write-b2",
-            "palm-410-l03",
-            "palm-411-l04"
+            "palm-413-l04",
+            "palm-403-l06"
           ]
         }
       ]
@@ -2922,7 +2920,7 @@
           },
           "choices": ["食べたくて", "寒くて", "うれしくて"],
           "answer": 0,
-          "key": "review-429-l04"
+          "key": "review-435-l04"
         },
         {
           "kind": "drill",
@@ -2952,7 +2950,7 @@
             ["シャツ", "を", "駅", "に", "行った", "ついでに", "クリーニング", "に", "出しました"],
             ["シャツ", "を", "行った", "ついでに", "クリーニング", "に", "駅", "に", "出しました"]
           ],
-          "key": "review-437-l06"
+          "key": "review-443-l06"
         },
         {
           "kind": "drill",
@@ -2974,7 +2972,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-431-l02"
+          "key": "review-437-l02"
         },
         {
           "kind": "drill",
@@ -2986,20 +2984,20 @@
           },
           "choices": ["ねびき", "水やり", "かいそく"],
           "answer": 0,
-          "key": "review-434-l04"
+          "key": "review-440-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "osaka", "tokubetsu", "town"],
-          "trains": "nitotte",
+          "words": ["shinjin", "kisoku", "keep-rule"],
+          "trains": "beki",
           "meaning": {
-            "id": "Bagi saya, Osaka adalah kota yang istimewa.",
-            "en": "For me, Osaka is a special city."
+            "id": "Pegawai baru seharusnya menaati peraturan.",
+            "en": "Newcomers should follow the rules."
           },
-          "tokens": ["私", "にとって", "おおさか", "は", "とくべつ", "な", "町", "です"],
-          "distractors": ["コンビニ"],
-          "key": "review-442-l06"
+          "tokens": ["新人", "は", "きそく", "を", "守る", "べきです"],
+          "distractors": ["出しました"],
+          "key": "review-448-l06"
         },
         {
           "kind": "drill",
@@ -3021,7 +3019,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-430-l03"
+          "key": "review-436-l03"
         },
         {
           "kind": "drill",
@@ -3033,7 +3031,7 @@
           },
           "choices": ["人気", "水やり", "かいそく"],
           "answer": 0,
-          "key": "review-439-l04"
+          "key": "review-445-l04"
         }
       ],
       "sessions": [
@@ -3043,17 +3041,17 @@
             "rev-write-a",
             "rev-listen",
             "rev-match-1",
-            "review-429-l04",
-            "review-437-l06",
+            "review-435-l04",
+            "review-443-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-431-l02",
-            "review-434-l04",
+            "review-437-l02",
+            "review-440-l04",
             "rev-write-a2",
-            "review-442-l06",
+            "review-448-l06",
             "rev-write-b2",
-            "review-430-l03",
-            "review-439-l04"
+            "review-436-l03",
+            "review-445-l04"
           ]
         }
       ]

@@ -87,8 +87,8 @@ async function signIn(page: Page, admin: boolean, activeCity = 'fukuoka') {
   return server
 }
 
-test('domain: Simulasi N3 dan kesiapan N3 memakai 72 Paw dan tersembunyi selama di HIDDEN_CITIES', () => {
-  expect(HIDDEN_CITIES).toEqual(expect.arrayContaining(['osaka', 'kyoto', 'nagoya']))
+test('domain: Simulasi N3 dan kesiapan N3 memakai 72 Paw dan terbuka sejak N3 rilis', () => {
+  expect(HIDDEN_CITIES).toEqual([])
   expect(SIMULATIONS.N3).toEqual({
     first: 85,
     last: 156,
@@ -96,18 +96,18 @@ test('domain: Simulasi N3 dan kesiapan N3 memakai 72 Paw dan tersembunyi selama 
     badge: 'lulus-simulasi-n3',
     path: 'simulasi-n3',
   })
-  expect(simulationReleased('N3')).toBe(false)
+  expect(simulationReleased('N3')).toBe(true)
 
   const progress = emptyProgress()
   const pawProg = simulationPawProgress(progress, 'N3')
-  expect(pawProg).toEqual({ done: 0, total: 72, released: false, unlocked: false })
+  expect(pawProg).toEqual({ done: 0, total: 72, released: true, unlocked: false })
 
-  // Pengguna biasa (includeHidden = false) tidak melihat kesiapan N3 selama kota N3 tersembunyi.
-  const hiddenReadiness = levelReadinessOf('N3', progress, {}, dictionary)
-  expect(hiddenReadiness.pawsTotal).toBe(0)
-  expect(hiddenReadiness.memoryTotal).toBe(0)
+  // Pengguna biasa (includeHidden = false) sekarang melihat kesiapan N3 untuk 72 Paw N3.
+  const normalReadiness = levelReadinessOf('N3', progress, {}, dictionary)
+  expect(normalReadiness.pawsTotal).toBe(72)
+  expect(normalReadiness.memoryTotal).toBeGreaterThan(0)
 
-  // Admin (includeHidden = true) menghitung semua 72 Paw N3, hafalan SRS, dan simulasi terbaik.
+  // Menghitung semua 72 Paw N3, hafalan SRS, dan simulasi terbaik untuk pengguna biasa.
   const n3Paws = [...pawsOfCity('osaka'), ...pawsOfCity('kyoto'), ...pawsOfCity('nagoya')]
   expect(n3Paws.length).toBe(72)
   for (const paw of n3Paws) {
@@ -136,7 +136,7 @@ test('domain: Simulasi N3 dan kesiapan N3 memakai 72 Paw dan tersembunyi selama 
       srs[item.id] = { lvl: N5_MEMORY_MIN_LEVEL, due: 0, ok: 2, ng: 0, last: 1 }
     }
   }
-  const full = levelReadinessOf('N3', progress, srs, dictionary, 0, true)
+  const full = levelReadinessOf('N3', progress, srs, dictionary)
   expect(full.pawsDone).toBe(72)
   expect(full.pawsTotal).toBe(72)
   expect(full.memoryDone).toBe(full.memoryTotal)
@@ -146,46 +146,67 @@ test('domain: Simulasi N3 dan kesiapan N3 memakai 72 Paw dan tersembunyi selama 
   expect(full.percent).toBe(96)
 })
 
-test('domain: bukuPawGroups menyembunyikan kota N3 dari pengguna biasa dan menampilkannya untuk admin', () => {
-  const normal = bukuPawGroups(course, false)
-  const normalCities = new Set(normal.map((group) => group.cityId))
-  expect(normalCities.has('osaka')).toBe(false)
-  expect(normalCities.has('kyoto')).toBe(false)
-  expect(normalCities.has('nagoya')).toBe(false)
-
+test('domain: bukuPawGroups menyertakan kota N3 untuk pengguna biasa dan admin sejak N3 rilis', () => {
   const expectedStart: Record<'osaka' | 'kyoto' | 'nagoya', number> = {
     osaka: 85,
     kyoto: 109,
     nagoya: 133,
   }
-  const admin = bukuPawGroups(course, true)
-  for (const city of ['osaka', 'kyoto', 'nagoya'] as const) {
-    const cityGroups = admin.filter((group) => group.cityId === city)
-    expect(cityGroups.length).toBe(12)
-    expect(cityGroups.flatMap((group) => group.paws).length).toBe(24)
-    expect(cityGroups[0]!.paws.map((paw) => paw.number)).toEqual([
-      expectedStart[city],
-      expectedStart[city] + 1,
-    ])
-    expect(cityGroups[0]!.tahapColor).toBe(1)
-    expect(cityGroups[8]!.tahapColor).toBe(1)
+  for (const isAdmin of [false, true]) {
+    const groups = bukuPawGroups(course, isAdmin)
+    for (const city of ['osaka', 'kyoto', 'nagoya'] as const) {
+      const cityGroups = groups.filter((group) => group.cityId === city)
+      expect(cityGroups.length).toBe(12)
+      expect(cityGroups.flatMap((group) => group.paws).length).toBe(24)
+      expect(cityGroups[0]!.paws.map((paw) => paw.number)).toEqual([
+        expectedStart[city],
+        expectedStart[city] + 1,
+      ])
+      expect(cityGroups[0]!.tahapColor).toBe(1)
+      expect(cityGroups[8]!.tahapColor).toBe(1)
+    }
   }
 })
 
-test('pengguna biasa tidak melihat Simulasi N3 maupun kota N3 di Buku Paw', async ({ page }) => {
-  await signIn(page, false)
+test('pengguna biasa melihat Simulasi N3, contoh soal N3, dan kesiapan N3 di Profil', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  const server = await signIn(page, false, 'osaka')
+  // Buka akses Osaka lewat tes tiket agar pengguna biasa bisa memilih Osaka di Profil.
+  const prog = server.tables.progress.get(RINA.id) as { units: Record<string, unknown> }
+  prog.units = { 'tiket-osaka': { status: 'completed', testScore: 0.9 } }
 
+  // 1. JLPT -> N3: simulasi tampil dengan progres Paw 0 / 72, contoh soal terbuka.
   await page.goto('/ujian/jlpt')
   await page.getByRole('radio', { name: 'N3', exact: true }).click()
-  await expect(page.getByText(/segera hadir/i)).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Simulasi N3' })).toBeVisible()
+  await expect(page.getByText(/segera hadir/i)).toHaveCount(0)
+  await expect(page.getByText('Selesaikan Paw N3 dulu · 0 / 72')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Mulai simulasi' })).toHaveCount(0)
+  await expectNoHorizontalScroll(page)
 
+  // Simulasi resmi tetap terkunci sampai 72 Paw N3 selesai.
   await page.goto('/ujian/simulasi-n3')
   await expect(page).toHaveURL(/\/ujian\/jlpt$/)
 
+  // Contoh soal N3 terbuka untuk pengguna biasa.
   await page.goto('/ujian/contoh-n3')
-  await expect(page).toHaveURL(/\/ujian\/jlpt$/)
+  await expect(page).toHaveURL(/\/ujian\/contoh-n3$/)
+  await expect(page.getByText('4 soal · tanpa waktu')).toBeVisible()
+  await page.getByRole('button', { name: 'Mulai', exact: true }).click()
+  await expect(page.getByRole('button', { name: /Soal 1 dari 4/i })).toBeVisible()
+  await expectNoHorizontalScroll(page)
 
+  // 2. Kesiapan N3 di Profil tampil untuk pengguna biasa di kota Osaka.
+  await page.goto('/profil')
+  await expect(page.getByRole('heading', { name: /N3 · 0%/ })).toBeVisible()
+  const readinessBtn = page.getByRole('button', { name: /Perkiraan kesiapan materi N3/ })
+  await expect(readinessBtn).toBeVisible()
+  await readinessBtn.click()
+  await expect(page.getByRole('heading', { name: 'Kesiapan N3' })).toBeVisible()
+
+  // 3. Buku Paw: pengguna biasa hanya melihat kota yang PDF-nya siap (Fukuoka).
   await page.goto('/buku-paw')
   await expect(page.getByRole('radio', { name: 'Osaka', exact: true })).toHaveCount(0)
   await expect(page.getByRole('radio', { name: 'Kyoto', exact: true })).toHaveCount(0)

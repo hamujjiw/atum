@@ -103,7 +103,7 @@ for (const viewport of [
     await page.reload()
     await expect(page.getByRole('radio', { name: 'Ujian' })).toHaveAttribute('aria-checked', 'true')
 
-    // Simulasi JLPT: N5 dan N4 (sejak Kobe rilis) terkunci dengan progres Paw, N3 segera hadir.
+    // Simulasi JLPT: N5, N4, dan N3 terkunci dengan progres Paw; contoh soal terbuka untuk semua level.
     await page.getByRole('button', { name: 'Pilih level' }).click()
     await expect(page).toHaveURL(/\/ujian\/jlpt$/)
     await expect(page.getByText('Selesaikan Paw N5 dulu · 0 / 36')).toBeVisible()
@@ -114,17 +114,22 @@ for (const viewport of [
     await expect(page.getByRole('button', { name: 'Mulai simulasi' })).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Coba contoh soal' })).toBeVisible()
     await page.getByRole('radio', { name: 'N3' }).click()
-    await expect(page.getByText('Simulasi N3 segera hadir.')).toBeVisible()
+    await expect(page.getByText('Selesaikan Paw N3 dulu · 0 / 72')).toBeVisible()
+    await expect(page.getByText('Simulasi N3 segera hadir.')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Mulai simulasi' })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Coba contoh soal' })).toBeVisible()
     await page.getByRole('radio', { name: 'N5' }).click()
 
-    // Simulasi resmi baru terbuka setelah Paw levelnya tuntas; contoh soal N4 terbuka sejak Kobe rilis.
-    for (const path of ['/ujian/simulasi-n5', '/ujian/simulasi-n4']) {
+    // Simulasi resmi baru terbuka setelah Paw levelnya tuntas; contoh soal N4 dan N3 terbuka.
+    for (const path of ['/ujian/simulasi-n5', '/ujian/simulasi-n4', '/ujian/simulasi-n3']) {
       await page.goto(path)
       await expect(page).toHaveURL(/\/ujian\/jlpt$/)
     }
-    await page.goto('/ujian/contoh-n4')
-    await expect(page).toHaveURL(/\/ujian\/contoh-n4$/)
-    await expect(page.getByRole('heading', { name: 'Contoh soal' })).toBeVisible()
+    for (const path of ['/ujian/contoh-n4', '/ujian/contoh-n3']) {
+      await page.goto(path)
+      await expect(page).toHaveURL(new RegExp(`${path}$`))
+      await expect(page.getByRole('heading', { name: 'Contoh soal' })).toBeVisible()
+    }
     await page.goto('/ujian/jlpt')
 
     await page.getByRole('button', { name: 'Coba contoh soal' }).click()

@@ -58,8 +58,8 @@ sebagai pengecualian bernama di `scripts/city-blueprint-exceptions.json`, satu e
   membuat semua pelanggaran kota itu (termasuk metrik alur) menjadi catatan, bukan error, **hanya selama kota itu ada
   di `HIDDEN_CITIES`** (`src/domain/city.ts`). Begitu kota dikeluarkan dari daftar itu untuk dirilis, pengecualian ini
   tidak berlaku lagi dan semua metrik diperiksa penuh. Dipakai Kobe (`kobe-sedang-dibangun`, 2 Desember 2026) sampai Kobe
-  dirilis 6 Desember 2026; entrinya sudah dihapus. Dipakai lagi oleh Osaka (`osaka-sedang-dibangun`), Kyoto (`kyoto-sedang-dibangun`), dan Nagoya (`nagoya-sedang-dibangun`, disetujui pemilik 8 Desember 2026) sampai N3 dirilis. Supaya Kobe tetap di patokan, `build.py` memangkas drill
-  generator tiap Paw Kobe ke rentang pengecualian kotanya dan ke batas atas L06/L07 jari 1–3 Paw 1–36
+  dirilis 6 Desember 2026; entrinya sudah dihapus. Dipakai lagi oleh Osaka (`osaka-sedang-dibangun`), Kyoto (`kyoto-sedang-dibangun`), dan Nagoya (`nagoya-sedang-dibangun`, disetujui pemilik 8 Desember 2026) sampai N3 dirilis; ketiga entrinya dihapus di PR rilis N3. Supaya Kobe dan kota N3 tetap di patokan, `build.py` memangkas drill
+  generator tiap Paw Kobe, Osaka, Kyoto, dan Nagoya ke rentang pengecualian kotanya dan ke batas atas L06/L07 jari 1–3 Paw 1–36
   (`trim_to_ranges` dan `build_share` di `sessions.py`, seperti Okayama), tanpa melebarkan pengecualian.
 - **Kota N4 berisi 24 Paw** (`kota-n4-24-paw`, disetujui pemilik 3 Desember 2026, `docs/Rancangan_N4_48_Paw_atum.md`):
   materi N4 sekitar dua kali N5, jadi Okayama (Paw 37–60) dan Kobe (Paw 61–84) masing-masing 24 Paw, 12 tahap, dan
@@ -68,8 +68,16 @@ sebagai pengecualian bernama di `scripts/city-blueprint-exceptions.json`, satu e
   rilis. Kobe yang lama bernomor 53–60 sudah dipindah ke 61–68 (spesifikasi `tools/content-generator/n4/paw61.py` dan
   seterusnya).
 - **Kota N3 berisi 24 Paw** (`docs/Rancangan_N3_atum.md`, disetujui pemilik 8 Desember 2026): tingkat N3 terdiri dari tiga
-  kota masing-masing 24 Paw dan 12 tahap — Osaka (Paw 85–108), Kyoto (Paw 109–132), dan Nagoya (Paw 133–156), total
-  72 Paw. Ketiganya tetap di `HIDDEN_CITIES` sampai rilis N3.
+  kota masing-masing 24 Paw dan 12 tahap, yaitu Osaka (Paw 85–108), Kyoto (Paw 109–132), dan Nagoya (Paw 133–156), total
+  72 Paw. Sejak rilis N3, ketiganya dikeluarkan dari `HIDDEN_CITIES` (pengecualian `*-sedang-dibangun` tidak lagi aktif).
+- **Pengecualian N3** (disetujui pemilik 11 Desember 2026, rilis N3): untuk Osaka, Kyoto, dan Nagoya,
+  `kota-n3-24-paw` (24 Paw, 12 tahap, 13 ujian), `N3-surat-per-tahap` (8 surat), `N3-kanji` (120 kanji per kota, 5 per
+  Paw, sebaran 0), `N3-beban-paw` (13 sesi per Paw seperti Kobe, 3 sampai 12 kata baru per Paw, rata-rata kata baru per
+  sesi 0,48 sampai 0,64), dan `N3-pasangan` (porsi L05). Osaka dan Nagoya juga memakai `N3-pilih-kalimat` (porsi L04).
+  Rentang L04 dan L05 diambil dari hasil build supaya `trim_to_ranges` tidak mengubah konten. Untuk porsi L07, kota N3
+  memakai satu soal tulis lebih sedikit di jari 3 dan telapak (`lean_writes` di `split24.py`) sehingga tetap di patokan
+  N5 tanpa pengecualian. Kata baru Paw pertama (metrik alur) dipenuhi dengan memindah beberapa kata Paw pertama ke Paw
+  kedua di spesifikasi (`n3/osaka_a.py`, `n3/kyoto_a.py`, `n3/nagoya_a.py`).
 
 ## 4. Kanji
 
