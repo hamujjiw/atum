@@ -19,7 +19,6 @@ import { citiesOf, ROUTE_KANA } from '@/domain/city'
 import {
   calendarDays,
   cityLevelProgressOf,
-  journeyOf,
   learnedSrsOf,
   learningCounts,
   levelReadinessOf,
@@ -151,9 +150,7 @@ export function Profile() {
     }
   })
   const weekXp = bars.reduce((sum, bar) => sum + bar.value, 0)
-  const goal = user?.onboarding?.dailyGoal ?? 2
   const { city } = useCity(useCourseView())
-  const journey = journeyOf(course, progress, goal, stats.today, city.meta.id)
   const admin = useAdmin()
   const levelProgress = cityLevelProgressOf(course, progress, city.meta.id, admin)
   const levelExam = levelProgress ? levelExamOf(course, progress, levelProgress.level, admin) : null
@@ -210,14 +207,9 @@ export function Profile() {
           <h2 id="perjalanan" className="sr-only">
             {t.profile.journeyTitle}
           </h2>
-          <span className={styles.journeyCity}>
-            {t.profile.journeyStage(journey.city, journey.stageNumber, journey.stageCount)}
-          </span>
           {levelProgress && (
             <div className={styles.levelProgress}>
-              <h3 className={styles.levelLabel}>
-                {t.profile.levelProgress(levelProgress.level, levelProgress.percent)}
-              </h3>
+              <h3 className={styles.levelLabel}>{levelProgress.level}</h3>
               <ProgressBar
                 value={levelProgress.percent / 100}
                 label={t.profile.levelProgress(levelProgress.level, levelProgress.percent)}

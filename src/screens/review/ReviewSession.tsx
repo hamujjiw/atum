@@ -90,7 +90,6 @@ export function ReviewSession() {
             ? t.summary.reviewTitle
             : t.review.practiceDone
       }
-      subtitle={perfect ? t.summary.perfectBody : undefined}
       outcome={outcome}
       perfect={perfect}
       stats={resultStats({

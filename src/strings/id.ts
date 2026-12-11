@@ -1471,8 +1471,6 @@ export const t = {
     badgesCount: (got: number, total: number) => `${got} dari ${total}`,
     badgeLocked: 'belum didapat',
     journeyTitle: 'Perjalanan belajar',
-    journeyStage: (city: string, id: number, count: number) =>
-      `${city} · Tahap ${id} dari ${count}`,
     journeyUnits: (done: number, total: number) => `${done} dari ${total} unit`,
     levelProgress: (level: string, percent: number) => `${level} · ${percent}%`,
     levelUnits: (level: string, done: number, total: number) =>

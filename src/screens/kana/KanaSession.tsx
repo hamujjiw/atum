@@ -126,7 +126,6 @@ export function KanaSession({ mode }: { mode: Mode }) {
               : t.kana.learnDone
             : t.kana.practiceDone
       }
-      subtitle={result.perfect ? t.summary.perfectBody : undefined}
       outcome={outcome}
       perfect={result.perfect}
       stats={resultStats({

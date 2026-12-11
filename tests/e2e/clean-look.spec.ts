@@ -14,6 +14,12 @@ const SCREENS: [string, string?][] = [
   ['/lemari'],
   ['/ujian/jlpt'],
   ['/buku-paw'],
+  // Layar pelajaran lewat galeri soal dan ringkasan (komponen yang sama dengan sesi sungguhan).
+  ...['L02', 'L03', 'L04', 'L05', 'L06', 'L09'].map((type): [string] => [
+    `/_soal?type=${type}&romaji=0`,
+  ]),
+  ['/_soal?type=L03&state=wrong&romaji=0'],
+  ['/_ringkasan?mode=paw'],
 ]
 
 for (const lang of ['id', 'en'])
@@ -27,7 +33,7 @@ for (const lang of ['id', 'en'])
     await seedAccount(page, state)
     for (const [url, radio] of SCREENS) {
       await page.goto(url)
-      await page.locator('main').first().waitFor()
+      await page.locator('main, [role="dialog"], h1').first().waitFor()
       if (radio) await page.getByRole('radio', { name: radio, exact: true }).click()
       await page.waitForTimeout(500)
       const report = await page.evaluate(() => {

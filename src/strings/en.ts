@@ -1442,7 +1442,6 @@ export const t: Strings = {
     badgesCount: (got: number, total: number) => `${got} of ${total}`,
     badgeLocked: 'not earned yet',
     journeyTitle: 'Learning path',
-    journeyStage: (city: string, id: number, count: number) => `${city} · Stage ${id} of ${count}`,
     journeyUnits: (done: number, total: number) => `${done} of ${total} units`,
     levelProgress: (level: string, percent: number) => `${level} · ${percent}%`,
     levelUnits: (level: string, done: number, total: number) =>
