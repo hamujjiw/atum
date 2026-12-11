@@ -1392,6 +1392,7 @@ export const t: Strings = {
     title: 'Paw Books',
     back: 'Back',
     guestTitle: 'Sign in to download Paw Books',
+    guestBody: 'Nothing is sent to a server when you download.',
     guestCta: 'Sign in or create account',
     stageGroup: (stage: number) => `Stage ${stage}`,
     cityLabel: 'Choose a city',

@@ -136,6 +136,7 @@ export function BukuPawScreen() {
               <Icon name="lock" size={18} />
               <h2 className={styles.guestTitle}>{t.bukuPaw.guestTitle}</h2>
             </div>
+            <p className={styles.guestBody}>{t.bukuPaw.guestBody}</p>
             <Button
               block
               onClick={() =>

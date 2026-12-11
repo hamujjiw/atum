@@ -1421,6 +1421,7 @@ export const t = {
     title: 'Buku Paw',
     back: 'Kembali',
     guestTitle: 'Masuk untuk mengunduh Buku Paw',
+    guestBody: 'Tidak ada data yang dikirim saat mengunduh.',
     guestCta: 'Masuk atau buat akun',
     stageGroup: (stage: number) => `Tahap ${stage}`,
     cityLabel: 'Pilih kota',
