@@ -33,6 +33,15 @@ export function pawPlayedTexts(): PlayedText[] {
       if (q.type === 'L03' && !q.sign && q.showAudio !== false)
         say(paw, q.prompt.audioText ?? q.prompt.jp, false, true)
       if ('audioText' in q && typeof q.audioText === 'string') say(paw, q.audioText)
+      // Soal susun arti memutar kalimat Jepangnya otomatis (dan lewat tombol dengar).
+      if (q.type === 'L06' && 'jp' in q.prompt) {
+        say(paw, q.prompt.audioText ?? q.prompt.jp)
+        say(paw, q.prompt.audioText ?? q.prompt.jp, true)
+      }
+      // Ubin susun kalimat Jepang (L06) dibacakan saat diketuk, termasuk ubin pengecoh.
+      if (q.type === 'L06')
+        for (const token of [...q.tokens, ...(q.distractors ?? [])])
+          if (/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(token)) say(paw, token)
       if ('choices' in q && Array.isArray(q.choices))
         for (const choice of q.choices) if (typeof choice === 'string') say(paw, choice)
     }
