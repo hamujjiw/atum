@@ -10,7 +10,7 @@
     "build:artifact": "vite build --mode artifact && node scripts/build-artifact.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b",
-    "check:content": "node scripts/check-content.mjs",
+    "check:content": "node scripts/check-content.mjs && node scripts/voice/check-played.mjs",
     "voice": "node scripts/voice/texts.mjs && node scripts/voice/synth.mjs",
     "test:e2e": "playwright test -c tests/playwright.config.ts",
     "lint": "eslint . && node scripts/check-tokens.mjs",
