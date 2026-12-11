@@ -46,7 +46,8 @@ test('kanji: pemilih memisahkan kanji dan progres tiap kota, termasuk pratinjau 
 
   await level('N4').click()
   await expect(city('Okayama')).toBeChecked()
-  await expect(city('Kobe')).toHaveAccessibleDescription('N4: Segera hadir')
+  // Kobe sudah berisi kurikulum penuh, jadi tidak lagi berlabel "Segera hadir".
+  await expect(city('Kobe')).toHaveAccessibleDescription('')
   await expect(city('Fukuoka')).toHaveCount(0)
   await expect(city('Hiroshima')).toHaveCount(0)
   await expect(bar).toHaveAccessibleName('Okayama: 1 / 96 tercap')
@@ -59,7 +60,7 @@ test('kanji: pemilih memisahkan kanji dan progres tiap kota, termasuk pratinjau 
 
   await city('Kobe').click()
   await expect(city('Kobe')).toBeChecked()
-  await expect(bar).toHaveAccessibleName('Kobe: 1 / 109 tercap')
+  await expect(bar).toHaveAccessibleName('Kobe: 1 / 110 tercap')
   await expect(progress.getByText('Kobe', { exact: true })).toBeVisible()
   await expect(progress.getByText('N4', { exact: true })).toBeVisible()
   await expect(tile('道')).toHaveCount(0)
@@ -419,7 +420,8 @@ async function sessionScreens(page: Page, info: TestInfo, mode: string, captured
     }
     const left = page.locator('[class*="matchTile"][lang="ja"]:not([disabled])')
     if (await left.count()) {
-      await expect(page.getByText('Ketuk satu di kiri, lalu pasangannya di kanan.')).toBeVisible()
+      // Tampilan bersih: soal pasangkan tanpa kalimat petunjuk (sama seperti paw01.spec).
+      await expect(page.getByText(/Ketuk satu di kiri/)).toHaveCount(0)
       await take('L05-match')
       const jp = await left.first().evaluate((node) => {
         const copy = node.cloneNode(true) as HTMLElement

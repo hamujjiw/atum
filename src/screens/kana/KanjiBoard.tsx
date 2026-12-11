@@ -87,7 +87,14 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   const total = shelf?.kanji.length ?? 0
   const openLevel = open ? level(open.id) : 0
   const words = open?.words ?? []
-  const signs = open ? citySigns.filter((sign) => sign.kanji.includes(open.id)) : []
+  // Papan yang sama bisa muncul di beberapa kota; di lembar detail cukup sekali per kata.
+  const signs = open
+    ? citySigns.filter(
+        (sign, index) =>
+          sign.kanji.includes(open.id) &&
+          citySigns.findIndex((other) => other.jp === sign.jp) === index,
+      )
+    : []
 
   const nextToWrite = (item: Item) => {
     const from = kanji.indexOf(item)
