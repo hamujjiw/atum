@@ -1007,6 +1007,19 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["shokudou", "cheap", "shurui", "few-a"],
+          "trains": "hanmen",
+          "meaning": {
+            "id": "Kantinnya murah, tapi di sisi lain jenis menunya sedikit.",
+            "en": "The cafeteria is cheap, but on the other hand there are few choices."
+          },
+          "tokens": ["食堂", "は", "安い", "はんめん、", "種類", "が", "少ない", "です"],
+          "distractors": ["到着"],
+          "key": "two-123-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L02",
           "words": ["gokai"],
           "jp": "誤解",
@@ -1026,6 +1039,19 @@
           ],
           "answer": 0,
           "key": "two-135-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yosou", "food", "amarimashita"],
+          "trains": "ni-hanshite",
+          "meaning": {
+            "id": "Berlawanan dengan perkiraan, makanannya tersisa.",
+            "en": "Contrary to expectations, food was left over."
+          },
+          "tokens": ["予想", "にはんして、", "食べ物", "が", "余りました"],
+          "distractors": ["モーニング"],
+          "key": "two-127-l06"
         },
         {
           "kind": "drill",
@@ -1424,8 +1450,10 @@
             "s2-write-1",
             "two-130-l02",
             "two-129-l03",
+            "two-123-l06",
             "s2-write-2",
-            "two-135-l02"
+            "two-135-l02",
+            "two-127-l06"
           ]
         },
         {
@@ -1547,20 +1575,6 @@
           "words": ["misokatsu", "delicious", "karorii", "many-a"]
         },
         {
-          "key": "s3-write-a2",
-          "kind": "write",
-          "target": "mono-dakara",
-          "prompt": {
-            "id": "Katakan: soalnya sayap ayamnya enak, aku makan kebanyakan.",
-            "en": "Say: the wings were so good, I ate too much."
-          },
-          "accept": [
-            "^(?:てばさき|手羽先)が(?:おいしい|美味しい)ものだから(?:たべすぎました|食べすぎました)$"
-          ],
-          "example": "てばさきがおいしいものだから、食べすぎました",
-          "words": ["tebasaki", "delicious", "tabesugimashita"]
-        },
-        {
           "key": "s3-match-1",
           "kind": "match",
           "words": ["moorningu", "tebasaki", "kemuri", "shurui"]
@@ -1657,19 +1671,29 @@
             }
           ],
           "answer": 0,
-          "key": "three-290-l02"
+          "key": "three-292-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["shurui"],
-          "meaning": {
-            "id": "jenis",
-            "en": "kind, type"
-          },
-          "choices": ["種類", "カロリー", "煙"],
+          "type": "L03",
+          "words": ["koufuku"],
+          "jp": "幸福",
+          "choices": [
+            {
+              "id": "kebahagiaan",
+              "en": "happiness"
+            },
+            {
+              "id": "kalori",
+              "en": "calories"
+            },
+            {
+              "id": "katsu saus miso",
+              "en": "miso cutlet"
+            }
+          ],
           "answer": 0,
-          "key": "three-270-l04"
+          "key": "three-295-l03"
         },
         {
           "kind": "drill",
@@ -1686,25 +1710,15 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["omamori"],
-          "jp": "お守り",
-          "choices": [
-            {
-              "id": "jimat",
-              "en": "good-luck charm"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "asal-asalan",
-              "en": "careless, random"
-            }
-          ],
+          "type": "L04",
+          "words": ["shurui"],
+          "meaning": {
+            "id": "jenis",
+            "en": "kind, type"
+          },
+          "choices": ["種類", "カロリー", "煙"],
           "answer": 0,
-          "key": "three-288-l03"
+          "key": "three-270-l04"
         },
         {
           "kind": "drill",
@@ -1731,7 +1745,7 @@
           "jp": "モーニング",
           "choices": ["モーニング", "カロリー", "適当"],
           "answer": 0,
-          "key": "three-291-l02j"
+          "key": "three-293-l02j"
         },
         {
           "kind": "drill",
@@ -1773,6 +1787,28 @@
         },
         {
           "kind": "drill",
+          "type": "L03",
+          "words": ["omamori"],
+          "jp": "お守り",
+          "choices": [
+            {
+              "id": "jimat",
+              "en": "good-luck charm"
+            },
+            {
+              "id": "kalori",
+              "en": "calories"
+            },
+            {
+              "id": "asal-asalan",
+              "en": "careless, random"
+            }
+          ],
+          "answer": 0,
+          "key": "three-290-l03"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["musuko", "goukaku", "ureshikatta"],
           "trains": "koto-ka",
@@ -1781,101 +1817,6 @@
             "en": "How happy I was when my son passed."
           },
           "tokens": ["息子", "が", "合格", "したときは、どんなに", "うれしかった", "ことか"],
-          "distractors": ["種類"],
-          "key": "three-293-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["koufuku"],
-          "jp": "幸福",
-          "choices": [
-            {
-              "id": "kebahagiaan",
-              "en": "happiness"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "katsu saus miso",
-              "en": "miso cutlet"
-            }
-          ],
-          "answer": 0,
-          "key": "three-306-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kimi", "met-ta", "ureshikatta"],
-          "trains": "koto-ka",
-          "meaning": {
-            "id": "Betapa senangnya waktu ketemu kamu.",
-            "en": "How happy I was when I met you."
-          },
-          "tokens": ["君", "に", "会った", "ときは、どんなに", "うれしかった", "ことか"],
-          "distractors": ["モーニング"],
-          "key": "three-294-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["gokai"],
-          "meaning": {
-            "id": "salah paham",
-            "en": "misunderstanding"
-          },
-          "choices": ["誤解", "カロリー", "みそカツ"],
-          "answer": 0,
-          "key": "three-307-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that", "uwasa"],
-          "trains": "ni-suginai",
-          "meaning": {
-            "id": "Itu cuma gosip.",
-            "en": "That's only a rumor."
-          },
-          "tokens": ["それ", "は", "うわさ", "にすぎません"],
-          "distractors": ["煙"],
-          "key": "three-295-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["koufuku"],
-          "jp": "幸福",
-          "choices": [
-            {
-              "id": "kebahagiaan",
-              "en": "happiness"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "katsu saus miso",
-              "en": "miso cutlet"
-            }
-          ],
-          "answer": 0,
-          "key": "three-308-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "student"],
-          "trains": "ni-suginai",
-          "meaning": {
-            "id": "Saya cuma mahasiswa.",
-            "en": "I'm just a student."
-          },
-          "tokens": ["私", "は", "学生", "にすぎません"],
           "distractors": ["種類"],
           "key": "three-296-l06"
         },
@@ -1899,23 +1840,84 @@
             }
           ],
           "answer": 0,
-          "key": "three-310-l03"
+          "key": "three-309-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kimi", "met-ta", "ureshikatta"],
+          "trains": "koto-ka",
+          "meaning": {
+            "id": "Betapa senangnya waktu ketemu kamu.",
+            "en": "How happy I was when I met you."
+          },
+          "tokens": ["君", "に", "会った", "ときは、どんなに", "うれしかった", "ことか"],
+          "distractors": ["モーニング"],
+          "key": "three-297-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hitei"],
+          "words": ["gokai"],
           "meaning": {
-            "id": "menyangkal",
-            "en": "denial"
+            "id": "salah paham",
+            "en": "misunderstanding"
           },
-          "choices": ["否定", "カロリー", "食堂"],
+          "choices": ["誤解", "カロリー", "みそカツ"],
           "answer": 0,
-          "key": "three-311-l04"
+          "key": "three-310-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["that", "uwasa"],
+          "trains": "ni-suginai",
+          "meaning": {
+            "id": "Itu cuma gosip.",
+            "en": "That's only a rumor."
+          },
+          "tokens": ["それ", "は", "うわさ", "にすぎません"],
+          "distractors": ["煙"],
+          "key": "three-298-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["koufuku"],
+          "jp": "幸福",
+          "choices": [
+            {
+              "id": "kebahagiaan",
+              "en": "happiness"
+            },
+            {
+              "id": "kalori",
+              "en": "calories"
+            },
+            {
+              "id": "katsu saus miso",
+              "en": "miso cutlet"
+            }
+          ],
+          "answer": 0,
+          "key": "three-311-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "student"],
+          "trains": "ni-suginai",
+          "meaning": {
+            "id": "Saya cuma mahasiswa.",
+            "en": "I'm just a student."
+          },
+          "tokens": ["私", "は", "学生", "にすぎません"],
+          "distractors": ["種類"],
+          "key": "three-299-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["senaka"],
           "jp": "背中",
           "choices": [
@@ -1933,7 +1935,41 @@
             }
           ],
           "answer": 0,
-          "key": "three-316-l02"
+          "key": "three-313-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hitei"],
+          "meaning": {
+            "id": "menyangkal",
+            "en": "denial"
+          },
+          "choices": ["否定", "カロリー", "食堂"],
+          "answer": 0,
+          "key": "three-314-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["seiippai"],
+          "jp": "精一杯",
+          "choices": [
+            {
+              "id": "sekuat tenaga",
+              "en": "with all one's might"
+            },
+            {
+              "id": "kalori",
+              "en": "calories"
+            },
+            {
+              "id": "asal-asalan",
+              "en": "careless, random"
+            }
+          ],
+          "answer": 0,
+          "key": "three-315-l02"
         },
         {
           "kind": "drill",
@@ -1955,7 +1991,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-318-l03"
+          "key": "three-317-l03"
         },
         {
           "kind": "drill",
@@ -1967,7 +2003,7 @@
           },
           "choices": ["お守り", "カロリー", "適当"],
           "answer": 0,
-          "key": "three-315-l04"
+          "key": "three-318-l04"
         }
       ],
       "sessions": [
@@ -2008,33 +2044,33 @@
           "exercises": [
             "s3-carrier-種",
             "three-268-l04",
-            "three-290-l02",
-            "three-270-l04",
-            "s3-write-a2",
+            "three-292-l02",
+            "three-295-l03",
             "three-255-l06",
-            "three-288-l03",
+            "three-270-l04",
             "three-256-l06j",
-            "three-291-l02j",
+            "three-293-l02j",
             "three-257-l06",
             "three-272-l04",
-            "three-258-l06"
+            "three-258-l06",
+            "three-290-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-293-l06",
-            "three-306-l03",
-            "three-294-l06",
-            "three-307-l04",
-            "three-295-l06",
-            "three-308-l02",
             "three-296-l06",
-            "three-310-l03",
-            "three-311-l04",
-            "three-316-l02",
-            "three-318-l03",
-            "three-315-l04"
+            "three-309-l03",
+            "three-297-l06",
+            "three-310-l04",
+            "three-298-l06",
+            "three-311-l02",
+            "three-299-l06",
+            "three-313-l03",
+            "three-314-l04",
+            "three-315-l02",
+            "three-317-l03",
+            "three-318-l04"
           ]
         }
       ]
@@ -2291,71 +2327,11 @@
           },
           "tokens": ["あつたじんぐう", "の", "朝", "は、なんと", "静か", "なことか"],
           "distractors": ["モーニング"],
-          "key": "four-349-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["seiippai"],
-          "jp": "精一杯",
-          "choices": [
-            {
-              "id": "sekuat tenaga",
-              "en": "with all one's might"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "asal-asalan",
-              "en": "careless, random"
-            }
-          ],
-          "answer": 0,
-          "key": "four-351-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that", "guuzen"],
-          "trains": "ni-suginai",
-          "meaning": {
-            "id": "Itu cuma kebetulan.",
-            "en": "That's just a coincidence."
-          },
-          "tokens": ["それ", "は", "偶然", "にすぎません"],
-          "distractors": ["モーニング"],
           "key": "four-352-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["inochi", "taisetsu"],
-          "trains": "koto-ka",
-          "meaning": {
-            "id": "Betapa berharganya nyawa.",
-            "en": "How precious life is."
-          },
-          "tokens": ["命", "は、なんと", "大切", "なことか"],
-          "distractors": ["モーニング"],
-          "key": "four-366-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["karorii"],
-          "meaning": {
-            "id": "kalori",
-            "en": "calories"
-          },
-          "choices": ["カロリー", "適当", "気候"],
-          "answer": 0,
-          "key": "four-367-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["senaka"],
           "jp": "背中",
           "choices": [
@@ -2373,63 +2349,45 @@
             }
           ],
           "answer": 0,
-          "key": "four-389-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["fubuki"],
-          "jp": "吹雪",
-          "choices": [
-            {
-              "id": "badai salju",
-              "en": "snowstorm"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "katsu saus miso",
-              "en": "miso cutlet"
-            }
-          ],
-          "answer": 0,
-          "key": "four-391-l02"
+          "key": "four-354-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shachihoko", "castle", "top", "fish"],
-          "trains": "to-iu-no-wa",
+          "words": ["that", "guuzen"],
+          "trains": "ni-suginai",
           "meaning": {
-            "id": "Shachihoko itu ikan yang ada di atas kastil.",
-            "en": "A shachihoko is the fish on top of a castle."
+            "id": "Itu cuma kebetulan.",
+            "en": "That's just a coincidence."
           },
-          "tokens": ["しゃちほこ", "というのは", "お城", "の", "上", "にある", "魚", "です"],
+          "tokens": ["それ", "は", "偶然", "にすぎません"],
           "distractors": ["モーニング"],
-          "key": "four-368-l06"
+          "key": "four-355-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["inochi", "taisetsu"],
+          "trains": "koto-ka",
+          "meaning": {
+            "id": "Betapa berharganya nyawa.",
+            "en": "How precious life is."
+          },
+          "tokens": ["命", "は、なんと", "大切", "なことか"],
+          "distractors": ["モーニング"],
+          "key": "four-369-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["koufuku"],
+          "words": ["karorii"],
           "meaning": {
-            "id": "kebahagiaan",
-            "en": "happiness"
+            "id": "kalori",
+            "en": "calories"
           },
-          "choices": ["幸福", "カロリー", "みそカツ"],
+          "choices": ["カロリー", "適当", "気候"],
           "answer": 0,
-          "key": "four-369-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tebasaki"],
-          "jp": "てばさき",
-          "choices": ["てばさき", "カロリー", "食堂"],
-          "answer": 0,
-          "key": "four-392-l02j"
+          "key": "four-370-l04"
         },
         {
           "kind": "drill",
@@ -2451,41 +2409,63 @@
             }
           ],
           "answer": 0,
-          "key": "four-394-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["mokuzou", "tree", "make-ta", "building"],
-          "trains": "to-iu-no-wa",
-          "meaning": {
-            "id": "Mokuzou itu bangunan yang dibuat dari kayu.",
-            "en": "Mokuzou means a building made of wood."
-          },
-          "tokens": ["木造", "というのは", "木", "で", "作った", "建物", "のことです"],
-          "distractors": ["モーニング"],
-          "key": "four-370-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["seiippai"],
-          "meaning": {
-            "id": "sekuat tenaga",
-            "en": "with all one's might"
-          },
-          "choices": ["精一杯", "カロリー", "適当"],
-          "answer": 0,
-          "key": "four-371-l04"
+          "key": "four-392-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shurui"],
-          "jp": "種類",
-          "choices": ["種類", "カロリー", "煙"],
+          "words": ["fubuki"],
+          "jp": "吹雪",
+          "choices": [
+            {
+              "id": "badai salju",
+              "en": "snowstorm"
+            },
+            {
+              "id": "kalori",
+              "en": "calories"
+            },
+            {
+              "id": "katsu saus miso",
+              "en": "miso cutlet"
+            }
+          ],
           "answer": 0,
-          "key": "four-397-l02j"
+          "key": "four-394-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shachihoko", "castle", "top", "fish"],
+          "trains": "to-iu-no-wa",
+          "meaning": {
+            "id": "Shachihoko itu ikan yang ada di atas kastil.",
+            "en": "A shachihoko is the fish on top of a castle."
+          },
+          "tokens": ["しゃちほこ", "というのは", "お城", "の", "上", "にある", "魚", "です"],
+          "distractors": ["モーニング"],
+          "key": "four-371-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["koufuku"],
+          "meaning": {
+            "id": "kebahagiaan",
+            "en": "happiness"
+          },
+          "choices": ["幸福", "カロリー", "みそカツ"],
+          "answer": 0,
+          "key": "four-372-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tebasaki"],
+          "jp": "てばさき",
+          "choices": ["てばさき", "カロリー", "食堂"],
+          "answer": 0,
+          "key": "four-395-l02j"
         },
         {
           "kind": "drill",
@@ -2507,7 +2487,76 @@
             }
           ],
           "answer": 0,
-          "key": "four-399-l03"
+          "key": "four-397-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["mokuzou", "tree", "make-ta", "building"],
+          "trains": "to-iu-no-wa",
+          "meaning": {
+            "id": "Mokuzou itu bangunan yang dibuat dari kayu.",
+            "en": "Mokuzou means a building made of wood."
+          },
+          "tokens": ["木造", "というのは", "木", "で", "作った", "建物", "のことです"],
+          "distractors": ["モーニング"],
+          "key": "four-373-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["seiippai"],
+          "meaning": {
+            "id": "sekuat tenaga",
+            "en": "with all one's might"
+          },
+          "choices": ["精一杯", "カロリー", "適当"],
+          "answer": 0,
+          "key": "four-374-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["musuko"],
+          "jp": "息子",
+          "choices": [
+            {
+              "id": "anak laki-laki",
+              "en": "son"
+            },
+            {
+              "id": "kalori",
+              "en": "calories"
+            },
+            {
+              "id": "jenis",
+              "en": "kind, type"
+            }
+          ],
+          "answer": 0,
+          "key": "four-399-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["atsutajinguu"],
+          "jp": "あつたじんぐう",
+          "choices": [
+            {
+              "id": "Kuil Atsuta",
+              "en": "Atsuta Shrine"
+            },
+            {
+              "id": "kalori",
+              "en": "calories"
+            },
+            {
+              "id": "iklim",
+              "en": "climate"
+            }
+          ],
+          "answer": 0,
+          "key": "four-402-l03"
         }
       ],
       "sessions": [
@@ -2517,30 +2566,30 @@
             "s4-listen-mix",
             "s4-write-b",
             "s4-match-1",
-            "four-349-l06",
+            "four-352-l06",
             "s4-write-a",
-            "four-351-l02",
+            "four-354-l02",
             "s4-write-a2",
             "s4-read-mix",
             "s4-write-b2",
-            "four-352-l06"
+            "four-355-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-366-l06",
-            "four-367-l04",
-            "four-389-l03",
-            "four-391-l02",
-            "four-368-l06",
-            "four-369-l04",
-            "four-392-l02j",
-            "four-394-l03",
-            "four-370-l06",
-            "four-371-l04",
-            "four-397-l02j",
-            "four-399-l03"
+            "four-369-l06",
+            "four-370-l04",
+            "four-392-l03",
+            "four-394-l02",
+            "four-371-l06",
+            "four-372-l04",
+            "four-395-l02j",
+            "four-397-l03",
+            "four-373-l06",
+            "four-374-l04",
+            "four-399-l02",
+            "four-402-l03"
           ]
         }
       ]
@@ -2580,20 +2629,6 @@
           ],
           "example": "名古屋の気候は、夏が暑いはんめん、冬は寒いです",
           "words": ["nagoya", "kikou", "summer", "hot-weather", "winter", "cold-weather"]
-        },
-        {
-          "key": "palm-write-a2",
-          "kind": "write",
-          "target": "mono-dakara",
-          "prompt": {
-            "id": "Katakan: soalnya asapnya banyak, aku putuskan buka jendela.",
-            "en": "Say: there was so much smoke, I decided to open the window."
-          },
-          "accept": [
-            "^(?:けむり|煙)が(?:おおい|多い)ものだから(?:まど|窓)を(?:あく|開く)ことにしました$"
-          ],
-          "example": "煙が多いものだから、窓を開くことにしました",
-          "words": ["kemuri", "many-a", "window", "open-v"]
         },
         {
           "key": "palm-write-b2",
@@ -2706,79 +2741,7 @@
           },
           "tokens": ["名古屋", "といえば", "しゃちほこ", "です"],
           "distractors": ["種類"],
-          "key": "palm-410-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["atsutajinguu"],
-          "jp": "あつたじんぐう",
-          "choices": [
-            {
-              "id": "Kuil Atsuta",
-              "en": "Atsuta Shrine"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "iklim",
-              "en": "climate"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-419-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["senaka"],
-          "meaning": {
-            "id": "punggung",
-            "en": "back"
-          },
-          "choices": ["背中", "カロリー", "みそカツ"],
-          "answer": 0,
-          "key": "palm-420-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nagoyajou", "ookina", "ishi", "mon-gate", "famous"],
-          "trains": "to-ieba",
-          "meaning": {
-            "id": "Kalau soal Kastil Nagoya, batu besar dan gerbangnya terkenal.",
-            "en": "Speaking of Nagoya Castle, its huge stones and gate are famous."
-          },
-          "tokens": ["名古屋城", "といえば、", "大きな", "石", "と", "門", "が", "有名", "です"],
-          "distractors": ["煙"],
-          "alternatives": [
-            ["名古屋城", "といえば、", "門", "が", "大きな", "石", "と", "有名", "です"]
-          ],
-          "key": "palm-411-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["musuko"],
-          "jp": "息子",
-          "choices": [
-            {
-              "id": "anak laki-laki",
-              "en": "son"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "jenis",
-              "en": "kind, type"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-421-l02"
+          "key": "palm-413-l06"
         },
         {
           "kind": "drill",
@@ -2800,7 +2763,79 @@
             }
           ],
           "answer": 0,
-          "key": "palm-424-l03"
+          "key": "palm-422-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["senaka"],
+          "meaning": {
+            "id": "punggung",
+            "en": "back"
+          },
+          "choices": ["背中", "カロリー", "みそカツ"],
+          "answer": 0,
+          "key": "palm-423-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nagoyajou", "ookina", "ishi", "mon-gate", "famous"],
+          "trains": "to-ieba",
+          "meaning": {
+            "id": "Kalau soal Kastil Nagoya, batu besar dan gerbangnya terkenal.",
+            "en": "Speaking of Nagoya Castle, its huge stones and gate are famous."
+          },
+          "tokens": ["名古屋城", "といえば、", "大きな", "石", "と", "門", "が", "有名", "です"],
+          "distractors": ["煙"],
+          "alternatives": [
+            ["名古屋城", "といえば、", "門", "が", "大きな", "石", "と", "有名", "です"]
+          ],
+          "key": "palm-414-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["atsutajinguu"],
+          "jp": "あつたじんぐう",
+          "choices": [
+            {
+              "id": "Kuil Atsuta",
+              "en": "Atsuta Shrine"
+            },
+            {
+              "id": "kalori",
+              "en": "calories"
+            },
+            {
+              "id": "iklim",
+              "en": "climate"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-424-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["guuzen"],
+          "jp": "偶然",
+          "choices": [
+            {
+              "id": "kebetulan",
+              "en": "by chance"
+            },
+            {
+              "id": "kalori",
+              "en": "calories"
+            },
+            {
+              "id": "katsu saus miso",
+              "en": "miso cutlet"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-427-l03"
         },
         {
           "kind": "drill",
@@ -2812,7 +2847,20 @@
           },
           "choices": ["吹雪", "カロリー", "みそカツ"],
           "answer": 0,
-          "key": "palm-425-l04"
+          "key": "palm-428-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bushou", "mukashi", "tatakau", "person"],
+          "trains": "to-iu-no-wa",
+          "meaning": {
+            "id": "Bushou itu orang yang dulu bertarung memimpin pasukan.",
+            "en": "A bushou is someone who fought long ago."
+          },
+          "tokens": ["ぶしょう", "というのは", "昔", "戦う", "人", "のことです"],
+          "distractors": ["食堂"],
+          "key": "palm-415-l06"
         }
       ],
       "sessions": [
@@ -2821,16 +2869,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-410-l06",
-            "palm-419-l03",
-            "palm-420-l04",
+            "palm-413-l06",
+            "palm-422-l03",
+            "palm-423-l04",
             "palm-write-b",
-            "palm-411-l06",
-            "palm-write-a2",
-            "palm-421-l02",
+            "palm-414-l06",
+            "palm-424-l02",
+            "palm-427-l03",
             "palm-write-b2",
-            "palm-424-l03",
-            "palm-425-l04"
+            "palm-428-l04",
+            "palm-415-l06"
           ]
         }
       ]
@@ -3005,7 +3053,7 @@
           },
           "choices": ["息子", "カロリー", "種類"],
           "answer": 0,
-          "key": "review-442-l04"
+          "key": "review-448-l04"
         },
         {
           "kind": "drill",
@@ -3027,58 +3075,11 @@
             "がかかりました"
           ],
           "distractors": ["みそカツ"],
-          "key": "review-450-l06"
+          "key": "review-456-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["atsutajinguu"],
-          "jp": "あつたじんぐう",
-          "choices": [
-            {
-              "id": "Kuil Atsuta",
-              "en": "Atsuta Shrine"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "iklim",
-              "en": "climate"
-            }
-          ],
-          "answer": 0,
-          "key": "review-444-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kimi"],
-          "meaning": {
-            "id": "kamu",
-            "en": "you"
-          },
-          "choices": ["君", "カロリー", "適当"],
-          "answer": 0,
-          "key": "review-447-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bushou", "mukashi", "tatakau", "person"],
-          "trains": "to-iu-no-wa",
-          "meaning": {
-            "id": "Bushou itu orang yang dulu bertarung memimpin pasukan.",
-            "en": "A bushou is someone who fought long ago."
-          },
-          "tokens": ["ぶしょう", "というのは", "昔", "戦う", "人", "のことです"],
-          "distractors": ["食堂"],
-          "key": "review-455-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["guuzen"],
           "jp": "偶然",
           "choices": [
@@ -3096,7 +3097,54 @@
             }
           ],
           "answer": 0,
-          "key": "review-443-l03"
+          "key": "review-450-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kimi"],
+          "meaning": {
+            "id": "kamu",
+            "en": "you"
+          },
+          "choices": ["君", "カロリー", "適当"],
+          "answer": 0,
+          "key": "review-453-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["aichiken", "tatoeba", "car", "company", "famous"],
+          "trains": "to-ieba",
+          "meaning": {
+            "id": "Kalau soal Aichi, misalnya perusahaan mobilnya terkenal.",
+            "en": "Speaking of Aichi, its car companies are famous, for example."
+          },
+          "tokens": ["愛知県", "といえば、", "例えば", "車", "の", "会社", "が", "有名", "です"],
+          "distractors": ["食堂"],
+          "key": "review-461-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["mokuzou"],
+          "jp": "木造",
+          "choices": [
+            {
+              "id": "bangunan kayu",
+              "en": "wooden (building)"
+            },
+            {
+              "id": "kalori",
+              "en": "calories"
+            },
+            {
+              "id": "asal-asalan",
+              "en": "careless, random"
+            }
+          ],
+          "answer": 0,
+          "key": "review-449-l03"
         },
         {
           "kind": "drill",
@@ -3108,7 +3156,7 @@
           },
           "choices": ["あつたじんぐう", "カロリー", "気候"],
           "answer": 0,
-          "key": "review-452-l04"
+          "key": "review-458-l04"
         }
       ],
       "sessions": [
@@ -3118,17 +3166,17 @@
             "rev-write-a",
             "rev-listen",
             "rev-match-1",
-            "review-442-l04",
-            "review-450-l06",
+            "review-448-l04",
+            "review-456-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-444-l02",
-            "review-447-l04",
+            "review-450-l02",
+            "review-453-l04",
             "rev-write-a2",
-            "review-455-l06",
+            "review-461-l06",
             "rev-write-b2",
-            "review-443-l03",
-            "review-452-l04"
+            "review-449-l03",
+            "review-458-l04"
           ]
         }
       ]

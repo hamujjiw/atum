@@ -1528,18 +1528,6 @@
           "words": ["bashotori", "hours-time", "arimasen"]
         },
         {
-          "key": "s3-write-a2",
-          "kind": "write",
-          "target": "gachi",
-          "prompt": {
-            "id": "Katakan: kalau sibuk, kita cenderung kurang tidur.",
-            "en": "Say: when busy, we tend not to get enough sleep."
-          },
-          "accept": ["^(?:いそがしい|忙しい)と(?:すいみん|睡眠)(?:ふそく|不足)になりがちです$"],
-          "example": "忙しいとすいみん不足になりがちです",
-          "words": ["busy", "suimin", "fusoku"]
-        },
-        {
           "key": "s3-match-1-2",
           "kind": "match",
           "words": ["wasuregachi", "okuregachi", "kumorigachi", "fusoku"]
@@ -1576,7 +1564,7 @@
           },
           "choices": ["水道", "場所取り", "すいみん"],
           "answer": 0,
-          "key": "three-248-l04"
+          "key": "three-251-l04"
         },
         {
           "kind": "drill",
@@ -1607,6 +1595,28 @@
             ["シャツ", "を", "行った", "ついでに", "クリーニング", "に", "駅", "に", "出しました"]
           ],
           "key": "three-225-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["mikoshi"],
+          "jp": "みこし",
+          "choices": [
+            {
+              "id": "tandu suci",
+              "en": "portable shrine"
+            },
+            {
+              "id": "mengambil tempat duluan",
+              "en": "saving a spot"
+            },
+            {
+              "id": "Festival Tenjin",
+              "en": "Tenjin Festival"
+            }
+          ],
+          "answer": 0,
+          "key": "three-230-l02"
         },
         {
           "kind": "drill",
@@ -1645,25 +1655,16 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["mikoshi"],
-          "jp": "みこし",
-          "choices": [
-            {
-              "id": "tandu suci",
-              "en": "portable shrine"
-            },
-            {
-              "id": "mengambil tempat duluan",
-              "en": "saving a spot"
-            },
-            {
-              "id": "Festival Tenjin",
-              "en": "Tenjin Festival"
-            }
-          ],
-          "answer": 0,
-          "key": "three-230-l02"
+          "type": "L06",
+          "words": ["that-n", "person", "osakajin"],
+          "trains": "ppoi",
+          "meaning": {
+            "id": "Orang itu kayaknya orang Osaka.",
+            "en": "That person seems like an Osaka local."
+          },
+          "tokens": ["その", "人", "は", "おおさかじん", "っぽいです"],
+          "distractors": ["遅れがち"],
+          "key": "three-231-l06"
         },
         {
           "kind": "drill",
@@ -1675,7 +1676,7 @@
           },
           "choices": ["コンビニ", "場所取り", "くもりがち"],
           "answer": 0,
-          "key": "three-263-l04"
+          "key": "three-266-l04"
         },
         {
           "kind": "drill",
@@ -1697,7 +1698,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-284-l03"
+          "key": "three-286-l03"
         },
         {
           "kind": "drill",
@@ -1719,7 +1720,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-286-l02"
+          "key": "three-288-l02"
         },
         {
           "kind": "drill",
@@ -1731,20 +1732,21 @@
           },
           "choices": ["書留", "場所取り", "天神祭"],
           "answer": 0,
-          "key": "three-265-l04"
+          "key": "three-268-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["that-n", "person", "osakajin"],
-          "trains": "ppoi",
+          "words": ["osaka", "come-v", "takoyaki", "eat-masu"],
+          "trains": "tabini",
           "meaning": {
-            "id": "Orang itu kayaknya orang Osaka.",
-            "en": "That person seems like an Osaka local."
+            "id": "Setiap kali datang ke Osaka, saya makan takoyaki.",
+            "en": "Every time I come to Osaka, I eat takoyaki."
           },
-          "tokens": ["その", "人", "は", "おおさかじん", "っぽいです"],
-          "distractors": ["遅れがち"],
-          "key": "three-250-l06"
+          "tokens": ["おおさか", "に", "来る", "たびに", "たこやき", "を", "食べます"],
+          "distractors": ["不足"],
+          "alternatives": [["来る", "たびに", "たこやき", "を", "おおさか", "に", "食べます"]],
+          "key": "three-253-l06"
         },
         {
           "kind": "drill",
@@ -1753,7 +1755,7 @@
           "jp": "不足",
           "choices": ["不足", "場所取り", "くもりがち"],
           "answer": 0,
-          "key": "three-287-l02j"
+          "key": "three-289-l02j"
         },
         {
           "kind": "drill",
@@ -1771,7 +1773,7 @@
               "en": "tend to forget"
             }
           ],
-          "key": "three-251-l06j"
+          "key": "three-254-l06j"
         },
         {
           "kind": "drill",
@@ -1793,33 +1795,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-288-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["osaka", "come-v", "takoyaki", "eat-masu"],
-          "trains": "tabini",
-          "meaning": {
-            "id": "Setiap kali datang ke Osaka, saya makan takoyaki.",
-            "en": "Every time I come to Osaka, I eat takoyaki."
-          },
-          "tokens": ["おおさか", "に", "来る", "たびに", "たこやき", "を", "食べます"],
-          "distractors": ["不足"],
-          "alternatives": [["来る", "たびに", "たこやき", "を", "おおさか", "に", "食べます"]],
-          "key": "three-252-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kuriiningu"],
-          "meaning": {
-            "id": "binatu",
-            "en": "dry cleaner"
-          },
-          "choices": ["クリーニング", "場所取り", "見物"],
-          "answer": 0,
-          "key": "three-267-l04"
+          "key": "three-290-l03"
         },
         {
           "kind": "drill",
@@ -1833,7 +1809,32 @@
           "tokens": ["この", "歌", "を", "聞く", "たびに", "かぞく", "を", "思い出します"],
           "distractors": ["忘れがち"],
           "alternatives": [["聞く", "たびに", "かぞく", "を", "この", "歌", "を", "思い出します"]],
-          "key": "three-253-l06"
+          "key": "three-255-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kuriiningu"],
+          "meaning": {
+            "id": "binatu",
+            "en": "dry cleaner"
+          },
+          "choices": ["クリーニング", "場所取り", "見物"],
+          "answer": 0,
+          "key": "three-270-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "clothes", "child"],
+          "trains": "ppoi",
+          "meaning": {
+            "id": "Baju ini kesannya kekanak-kanakan.",
+            "en": "These clothes look childish."
+          },
+          "tokens": ["この", "服", "は", "子ども", "っぽいです"],
+          "distractors": ["忘れがち"],
+          "key": "three-256-l06"
         },
         {
           "kind": "drill",
@@ -1855,20 +1856,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-290-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "clothes", "child"],
-          "trains": "ppoi",
-          "meaning": {
-            "id": "Baju ini kesannya kekanak-kanakan.",
-            "en": "These clothes look childish."
-          },
-          "tokens": ["この", "服", "は", "子ども", "っぽいです"],
-          "distractors": ["忘れがち"],
-          "key": "three-294-l06"
+          "key": "three-292-l02"
         },
         {
           "kind": "drill",
@@ -1881,19 +1869,7 @@
           },
           "tokens": ["会議", "は", "明日", "だっけ"],
           "distractors": ["くもりがち"],
-          "key": "three-295-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kanjousen"],
-          "meaning": {
-            "id": "jalur lingkar",
-            "en": "loop line"
-          },
-          "choices": ["かんじょうせん", "場所取り", "すいみん"],
-          "answer": 0,
-          "key": "three-308-l04"
+          "key": "three-297-l06"
         },
         {
           "kind": "drill",
@@ -1906,7 +1882,32 @@
           },
           "tokens": ["つうてんかく", "は", "新世界", "にあるんだっけ"],
           "distractors": ["遅れがち"],
-          "key": "three-296-l06"
+          "key": "three-298-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kanjousen"],
+          "meaning": {
+            "id": "jalur lingkar",
+            "en": "loop line"
+          },
+          "choices": ["かんじょうせん", "場所取り", "すいみん"],
+          "answer": 0,
+          "key": "three-311-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["takoyaki", "dou"],
+          "trains": "nanka",
+          "meaning": {
+            "id": "Gimana kalau takoyaki?",
+            "en": "How about takoyaki or something?"
+          },
+          "tokens": ["たこやき", "なんか", "どう", "ですか"],
+          "distractors": ["天神祭"],
+          "key": "three-299-l06"
         },
         {
           "kind": "drill",
@@ -1928,7 +1929,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-309-l02"
+          "key": "three-312-l02"
         },
         {
           "kind": "drill",
@@ -1940,7 +1941,7 @@
           },
           "choices": ["ジョギング", "場所取り", "くもりがち"],
           "answer": 0,
-          "key": "three-312-l04"
+          "key": "three-315-l04"
         },
         {
           "kind": "drill",
@@ -1962,7 +1963,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-313-l02"
+          "key": "three-316-l02"
         }
       ],
       "sessions": [
@@ -1982,13 +1983,13 @@
             "s3-carrier-引",
             "s3-match-1-2",
             "three-227-l02",
-            "three-248-l04",
+            "three-251-l04",
             "s3-write-b",
             "three-225-l06",
-            "s3-write-a2",
+            "three-230-l02",
             "three-228-l06",
             "three-226-l03",
-            "three-230-l02"
+            "three-231-l06"
           ]
         },
         {
@@ -2001,35 +2002,35 @@
             }
           ],
           "exercises": [
-            "three-263-l04",
-            "three-284-l03",
-            "three-286-l02",
-            "three-265-l04",
-            "three-250-l06",
-            "three-287-l02j",
-            "three-251-l06j",
-            "three-288-l03",
-            "three-252-l06",
-            "three-267-l04",
+            "three-266-l04",
+            "three-286-l03",
+            "three-288-l02",
+            "three-268-l04",
             "three-253-l06",
-            "three-290-l02"
+            "three-289-l02j",
+            "three-254-l06j",
+            "three-290-l03",
+            "three-255-l06",
+            "three-270-l04",
+            "three-256-l06",
+            "three-292-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s3-write-a",
-            "three-294-l06",
+            "three-297-l06",
             "s3-carrier-任",
-            "three-295-l06",
-            "three-308-l04",
-            "three-296-l06",
+            "three-298-l06",
+            "three-311-l04",
+            "three-299-l06",
             "s3-carrier-興",
-            "three-309-l02",
+            "three-312-l02",
             "s3-carrier-増",
-            "three-312-l04",
+            "three-315-l04",
             "s3-carrier-確",
-            "three-313-l02"
+            "three-316-l02"
           ]
         }
       ]
@@ -2274,15 +2275,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["takoyaki", "dou"],
+          "words": ["souvenir", "sweets", "dou"],
           "trains": "nanka",
           "meaning": {
-            "id": "Gimana kalau takoyaki?",
-            "en": "How about takoyaki or something?"
+            "id": "Gimana kalau kue manis buat oleh-oleh?",
+            "en": "How about some sweets as a souvenir?"
           },
-          "tokens": ["たこやき", "なんか", "どう", "ですか"],
-          "distractors": ["天神祭"],
-          "key": "four-335-l06"
+          "tokens": ["おみやげ", "に", "おかし", "なんか", "どう", "ですか"],
+          "distractors": ["くもりがち"],
+          "key": "four-338-l06"
         },
         {
           "kind": "drill",
@@ -2304,7 +2305,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-337-l02"
+          "key": "four-340-l02"
         },
         {
           "kind": "drill",
@@ -2316,20 +2317,7 @@
           },
           "choices": ["かいそく", "場所取り", "天神祭"],
           "answer": 0,
-          "key": "four-352-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["souvenir", "sweets", "dou"],
-          "trains": "nanka",
-          "meaning": {
-            "id": "Gimana kalau kue manis buat oleh-oleh?",
-            "en": "How about some sweets as a souvenir?"
-          },
-          "tokens": ["おみやげ", "に", "おかし", "なんか", "どう", "ですか"],
-          "distractors": ["くもりがち"],
-          "key": "four-338-l06"
+          "key": "four-355-l04"
         },
         {
           "kind": "drill",
@@ -2342,7 +2330,20 @@
           },
           "tokens": ["しめきり", "は", "いつ", "だっけ"],
           "distractors": ["忘れがち"],
-          "key": "four-355-l06"
+          "key": "four-341-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["keeki", "eat-nai"],
+          "trains": "nanka",
+          "meaning": {
+            "id": "Aku nggak makan kue segala.",
+            "en": "I do not eat stuff like cake."
+          },
+          "tokens": ["ケーキ", "なんか", "食べない", "よ"],
+          "distractors": ["忘れがち"],
+          "key": "four-358-l06"
         },
         {
           "kind": "drill",
@@ -2354,7 +2355,7 @@
           },
           "choices": ["水やり", "場所取り", "すいみん"],
           "answer": 0,
-          "key": "four-356-l04"
+          "key": "four-359-l04"
         },
         {
           "kind": "drill",
@@ -2376,20 +2377,20 @@
             }
           ],
           "answer": 0,
-          "key": "four-378-l03"
+          "key": "four-381-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["keeki", "eat-nai"],
-          "trains": "nanka",
+          "words": ["nakama", "name", "what"],
+          "trains": "kke",
           "meaning": {
-            "id": "Aku nggak makan kue segala.",
-            "en": "I do not eat stuff like cake."
+            "id": "Nama temanmu siapa, ya?",
+            "en": "What was your buddy's name again?"
           },
-          "tokens": ["ケーキ", "なんか", "食べない", "よ"],
-          "distractors": ["忘れがち"],
-          "key": "four-357-l06"
+          "tokens": ["なかま", "の", "名前", "は", "何", "だっけ"],
+          "distractors": ["遅れがち"],
+          "key": "four-360-l06"
         },
         {
           "kind": "drill",
@@ -2401,7 +2402,7 @@
           },
           "choices": ["おおさかじん", "場所取り", "見物"],
           "answer": 0,
-          "key": "four-358-l04"
+          "key": "four-361-l04"
         },
         {
           "kind": "drill",
@@ -2423,7 +2424,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-380-l02"
+          "key": "four-383-l02"
         },
         {
           "kind": "drill",
@@ -2445,20 +2446,20 @@
             }
           ],
           "answer": 0,
-          "key": "four-388-l03"
+          "key": "four-390-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["nakama", "name", "what"],
-          "trains": "kke",
+          "words": ["burando", "bag", "like-na"],
+          "trains": "wake-dewanai",
           "meaning": {
-            "id": "Nama temanmu siapa, ya?",
-            "en": "What was your buddy's name again?"
+            "id": "Bukan berarti saya suka tas bermerek.",
+            "en": "It is not that I like brand-name bags."
           },
-          "tokens": ["なかま", "の", "名前", "は", "何", "だっけ"],
+          "tokens": ["ブランド", "の", "かばん", "が", "好き", "なわけではありません"],
           "distractors": ["遅れがち"],
-          "key": "four-359-l06"
+          "key": "four-362-l06"
         },
         {
           "kind": "drill",
@@ -2470,7 +2471,7 @@
           },
           "choices": ["せいかく", "場所取り", "みこし"],
           "answer": 0,
-          "key": "four-360-l04"
+          "key": "four-363-l04"
         },
         {
           "kind": "drill",
@@ -2479,7 +2480,7 @@
           "jp": "すいみん",
           "choices": ["すいみん", "場所取り", "くもりがち"],
           "answer": 0,
-          "key": "four-381-l02j"
+          "key": "four-384-l02j"
         },
         {
           "kind": "drill",
@@ -2501,7 +2502,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-383-l03"
+          "key": "four-386-l03"
         }
       ],
       "sessions": [
@@ -2510,13 +2511,13 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-335-l06",
-            "four-337-l02",
+            "four-338-l06",
+            "four-340-l02",
             "s4-write-a",
-            "four-352-l04",
+            "four-355-l04",
             "s4-write-a2",
             "s4-read-mix",
-            "four-338-l06",
+            "four-341-l06",
             "s4-write-b2"
           ]
         },
@@ -2524,17 +2525,17 @@
           "cards": [],
           "exercises": [
             "s4-listen-mix",
-            "four-355-l06",
-            "four-356-l04",
-            "four-378-l03",
-            "four-357-l06",
-            "four-358-l04",
-            "four-380-l02",
-            "four-388-l03",
-            "four-359-l06",
-            "four-360-l04",
-            "four-381-l02j",
-            "four-383-l03"
+            "four-358-l06",
+            "four-359-l04",
+            "four-381-l03",
+            "four-360-l06",
+            "four-361-l04",
+            "four-383-l02",
+            "four-390-l03",
+            "four-362-l06",
+            "four-363-l04",
+            "four-384-l02j",
+            "four-386-l03"
           ]
         }
       ]
@@ -2572,18 +2573,6 @@
           ],
           "example": "見物の人が多くて、歩くことさえ出来ません",
           "words": ["kenbutsu", "person", "ookute", "walk-v", "cannot-masen"]
-        },
-        {
-          "key": "palm-write-a2",
-          "kind": "write",
-          "target": "gachi",
-          "prompt": {
-            "id": "Katakan: saya cenderung lupa kunci.",
-            "en": "Say: I tend to forget my keys."
-          },
-          "accept": ["^(?:わたし|ぼく|僕|私)は(?:かぎ|鍵)を(?:わすれがち|忘れがち)です$"],
-          "example": "私はかぎを忘れがちです",
-          "words": ["self", "kagi", "wasuregachi"]
         },
         {
           "key": "palm-write-b2",
@@ -2686,15 +2675,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["burando", "bag", "like-na"],
+          "words": ["cheap", "shop", "hinshitsu", "bad"],
           "trains": "wake-dewanai",
           "meaning": {
-            "id": "Bukan berarti saya suka tas bermerek.",
-            "en": "It is not that I like brand-name bags."
+            "id": "Bukan berarti kualitas toko murah itu jelek.",
+            "en": "It does not mean cheap shops have bad quality."
           },
-          "tokens": ["ブランド", "の", "かばん", "が", "好き", "なわけではありません"],
+          "tokens": ["安い", "店", "の", "品質", "が", "悪い", "わけではありません"],
           "distractors": ["遅れがち"],
-          "key": "palm-396-l06"
+          "key": "palm-399-l06"
         },
         {
           "kind": "drill",
@@ -2716,7 +2705,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-405-l03"
+          "key": "palm-408-l03"
         },
         {
           "kind": "drill",
@@ -2728,20 +2717,20 @@
           },
           "choices": ["思い出します", "重くて", "下ろします"],
           "answer": 0,
-          "key": "palm-406-l04"
+          "key": "palm-409-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["cheap", "shop", "hinshitsu", "bad"],
-          "trains": "wake-dewanai",
+          "words": ["this-n", "clock", "honmono"],
+          "trains": "wake-ganai",
           "meaning": {
-            "id": "Bukan berarti kualitas toko murah itu jelek.",
-            "en": "It does not mean cheap shops have bad quality."
+            "id": "Jam ini tidak mungkin asli.",
+            "en": "There is no way this watch is real."
           },
-          "tokens": ["安い", "店", "の", "品質", "が", "悪い", "わけではありません"],
-          "distractors": ["遅れがち"],
-          "key": "palm-397-l06"
+          "tokens": ["この", "時計", "が", "本物", "のわけがありません"],
+          "distractors": ["くもりがち"],
+          "key": "palm-400-l06"
         },
         {
           "kind": "drill",
@@ -2763,7 +2752,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-407-l02"
+          "key": "palm-410-l02"
         },
         {
           "kind": "drill",
@@ -2785,7 +2774,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-410-l03"
+          "key": "palm-413-l03"
         },
         {
           "kind": "drill",
@@ -2797,7 +2786,20 @@
           },
           "choices": ["みどうすじ", "場所取り", "すいみん"],
           "answer": 0,
-          "key": "palm-411-l04"
+          "key": "palm-414-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shoutengai", "clerk", "shiranai"],
+          "trains": "wake-ganai",
+          "meaning": {
+            "id": "Pegawai toko di jalan pertokoan tidak mungkin tidak tahu.",
+            "en": "There is no way the clerk on the shopping street does not know."
+          },
+          "tokens": ["しょうてんがい", "の", "店員", "が", "知らない", "わけがありません"],
+          "distractors": ["遅れがち"],
+          "key": "palm-401-l06"
         }
       ],
       "sessions": [
@@ -2806,16 +2808,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-396-l06",
-            "palm-405-l03",
-            "palm-406-l04",
+            "palm-399-l06",
+            "palm-408-l03",
+            "palm-409-l04",
             "palm-write-b",
-            "palm-397-l06",
-            "palm-write-a2",
-            "palm-407-l02",
+            "palm-400-l06",
+            "palm-410-l02",
+            "palm-413-l03",
             "palm-write-b2",
-            "palm-410-l03",
-            "palm-411-l04"
+            "palm-414-l04",
+            "palm-401-l06"
           ]
         }
       ]
@@ -2989,7 +2991,7 @@
           },
           "choices": ["つうてんかく", "場所取り", "見物"],
           "answer": 0,
-          "key": "review-427-l04"
+          "key": "review-433-l04"
         },
         {
           "kind": "drill",
@@ -3002,7 +3004,7 @@
           },
           "tokens": ["今週", "は", "くもりがち", "です"],
           "distractors": ["不足"],
-          "key": "review-430-l06"
+          "key": "review-436-l06"
         },
         {
           "kind": "drill",
@@ -3017,7 +3019,7 @@
           "after": "くもりがちです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "review-431-l09"
+          "key": "review-437-l09"
         },
         {
           "kind": "drill",
@@ -3039,7 +3041,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-429-l02"
+          "key": "review-435-l02"
         },
         {
           "kind": "drill",
@@ -3051,20 +3053,28 @@
           },
           "choices": ["新世界", "場所取り", "くもりがち"],
           "answer": 0,
-          "key": "review-432-l04"
+          "key": "review-438-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "clock", "honmono"],
-          "trains": "wake-ganai",
+          "words": ["shoutengai", "vegetable", "kanarazushimo", "shinsen"],
+          "trains": "wake-dewanai",
           "meaning": {
-            "id": "Jam ini tidak mungkin asli.",
-            "en": "There is no way this watch is real."
+            "id": "Sayur di jalan pertokoan belum tentu segar.",
+            "en": "Vegetables on the shopping street are not necessarily fresh."
           },
-          "tokens": ["この", "時計", "が", "本物", "のわけがありません"],
-          "distractors": ["くもりがち"],
-          "key": "review-435-l06"
+          "tokens": [
+            "しょうてんがい",
+            "の",
+            "野菜",
+            "が",
+            "必ずしも",
+            "しんせん",
+            "なわけではありません"
+          ],
+          "distractors": ["遅れがち"],
+          "key": "review-441-l06"
         }
       ],
       "sessions": [
@@ -3074,17 +3084,17 @@
             "rev-write-a",
             "rev-listen",
             "rev-match-1",
-            "review-427-l04",
-            "review-430-l06",
+            "review-433-l04",
+            "review-436-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-431-l09",
-            "review-429-l02",
+            "review-437-l09",
+            "review-435-l02",
             "rev-write-a2",
-            "review-432-l04",
+            "review-438-l04",
             "rev-match-3",
             "rev-write-b2",
-            "review-435-l06"
+            "review-441-l06"
           ]
         }
       ]

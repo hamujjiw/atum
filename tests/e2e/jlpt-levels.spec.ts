@@ -22,10 +22,10 @@ test('JLPT: city levels and final exam names follow the agreed route', () => {
     expect(city.jlptLevel, city.id).toBe(mapping[city.id])
     const stages = course.stages.filter((stage) => stage.city === city.id)
     expect(stages.every((stage) => stage.level === mapping[city.id])).toBe(true)
-    // Kota N3 masih tersembunyi (HIDDEN_CITIES) dan ujiannya menyusul bersama rilisnya.
-    if (HIDDEN_CITIES.includes(city.id)) continue
-    expect(stages.at(-1)!.exam!.title).toBe(`Ujian ${city.name}`)
-    expect(stages[0]!.exam!.title).toBe('Ujian Tahap 1')
+    if (stages.at(-1)?.exam) {
+      expect(stages.at(-1)!.exam!.title).toBe(`Ujian ${city.name}`)
+      expect(stages[0]!.exam!.title).toBe('Ujian Tahap 1')
+    }
   }
 })
 
@@ -152,8 +152,8 @@ test('JLPT: progress counts completed units across cities, not exam readiness or
       percent: Math.round(((8 + kobe.length) / (n4.length + kobe.length)) * 100),
     },
   ])
-  // N3 (Osaka, Kyoto, Nagoya) masih tersembunyi sampai rilis, jadi tidak ikut dihitung.
-  expect(HIDDEN_CITIES).toEqual(['osaka', 'kyoto', 'nagoya'])
+  // N3 (Osaka, Kyoto, Nagoya) sudah rilis, tetapi tahapnya hanya berisi Paw tanpa unit lama, jadi tidak ikut dihitung.
+  expect(HIDDEN_CITIES).toEqual([])
   for (const unit of n5) progress.units[unit.id] = { status: 'completed' }
   expect(levelProgressOf(course, progress)[0]!.percent).toBe(100)
   expect(levelProgressOf({ ...course, stages: [] }, progress)).toEqual([])
@@ -194,7 +194,9 @@ test('JLPT: onboarding keeps one short curriculum line and fits a small phone', 
   for (const width of [375, 360]) {
     await page.setViewportSize({ width, height: width === 375 ? 660 : 640 })
     await page.goto('/onboarding')
-    await expect(page.getByText('Kurikulumnya ikut JLPT N5 dan N4', { exact: true })).toBeVisible()
+    await expect(
+      page.getByText('Kurikulumnya ikut JLPT N5 sampai N3', { exact: true }),
+    ).toBeVisible()
     await expect(page.getByRole('radio')).toHaveCount(4)
     await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeDisabled()
     expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
@@ -223,8 +225,9 @@ test('JLPT: the full onboarding route fits small phones', async ({ page }) => {
     await expect(route.getByRole('listitem')).toHaveCount(5)
     await expect(route.getByRole('listitem').filter({ hasText: 'JLPT N5' })).toHaveCount(1)
     await expect(route.getByRole('listitem').filter({ hasText: 'JLPT N4' })).toHaveCount(1)
+    await expect(route.getByRole('listitem').filter({ hasText: 'JLPT N3' })).toHaveCount(1)
     const comingSoon = route.getByRole('listitem').filter({ hasText: 'Segera hadir' })
-    await expect(comingSoon).toHaveCount(2)
+    await expect(comingSoon).toHaveCount(1)
     for (const stop of await comingSoon.all()) {
       const atum = stop.locator('[aria-hidden="true"] [data-cat="atum"][data-face]')
       await expect(atum).toBeVisible()

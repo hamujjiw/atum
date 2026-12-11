@@ -160,12 +160,14 @@ def _lines(exercises):
 
 
 def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, prior_paws=(), word_first=False,
-            kanji_per=4):
+            kanji_per=4, lean_writes=False):
     """Bagi 16 Paw lama (48 pola, 96 kanji) menjadi 24 Paw: 2 pola baru, 1 pola ulang, dan 4 kanji per Paw.
 
     `word_first`: kanji yang kata pembawanya baru dikenalkan di Paw sesudahnya (G33) digeser ke Paw itu, dan tempatnya
     diisi kanji berikutnya yang katanya sudah dikenal, supaya tiap Paw tetap 4 kanji.
     `kanji_per`: jumlah kanji per Paw (N3 Osaka 5, `docs/Rancangan_N3_atum.md`).
+    `lean_writes`: jari 3 dan telapak masing-masing satu soal tulis lebih sedikit (N3), supaya porsi L07 tetap di patokan
+    N5 walau sesi N3 lebih pendek.
     """
     fingers = _pattern_steps(old)
     assert len(fingers) == 2 * PAWS, len(fingers)
@@ -234,7 +236,7 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
         three_cards = [{'carrier': c['char']} for c in kanji]
         three_ex = []
         for c in kanji:
-            others = [x['word'] for x in carriers if x['word'] != c['word']][:2]
+            others = [x['word'] for x in carriers if x['word'] != c['word'] and usable([x['word']])][:2]
             three_ex.append({'key': f's3-carrier-{c["char"]}', 'kind': 'carrier', 'target': c['word'],
                              'chars': [x['char'] for x in kanji if x['word'] == c['word']],
                              'choices': [c['word'], *others]})
@@ -263,7 +265,7 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
         three_ex += [
             dict(copy.deepcopy(wa[-1]), key='s3-write-a'),
             dict(copy.deepcopy(wb[-1]), key='s3-write-b'),
-            *([dict(copy.deepcopy(wa[1]), key='s3-write-a2')] if len(wa) > 1 else []),
+            *([dict(copy.deepcopy(wa[1]), key='s3-write-a2')] if len(wa) > 1 and not lean_writes else []),
             # Satu pasangan saja: dua L05 dalam satu sesi tidak boleh.
             match('s3-match-1', list(groups_of(introduced, words_by_key)[0])),
         ]
@@ -283,7 +285,7 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
         palm = step('palm', 'Tantangan', 'Challenge', [], [
             dict(copy.deepcopy(wa[1 % len(wa)]), key='palm-write-a'),
             dict(copy.deepcopy(wb[1 % len(wb)]), key='palm-write-b'),
-            dict(copy.deepcopy(wa[2 % len(wa)]), key='palm-write-a2'),
+            *([] if lean_writes else [dict(copy.deepcopy(wa[2 % len(wa)]), key='palm-write-a2')]),
             dict(copy.deepcopy(wb[2 % len(wb)]), key='palm-write-b2'),
             tidy_understand('palm-listen', 'listen', [la[0], lb[1]], [lb[0], la[1]], [la[1], lb[0]], pools=(la, lb), words=words_by_key),
         ])

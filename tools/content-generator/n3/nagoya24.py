@@ -8,7 +8,7 @@ from n3.kanji_kyoto import CARRIERS as KYOTO_CARRIERS
 from n3.kanji_nagoya import CARRIERS
 from n3.kanji_osaka import CARRIERS as OSAKA_CARRIERS
 from n3.kyoto24 import build_kyoto24
-from n4.kobe24 import KOBE_ROLES
+from n3.osaka24 import N3_ROLES
 from n4.split24 import split24
 
 FIRST = 133
@@ -68,7 +68,7 @@ def build_nagoya24(with_sessions=True, assume_clips=True, prior=None):
     extend_level(c for c, _, _ in [*OSAKA_CARRIERS, *KYOTO_CARRIERS, *CARRIERS])
     try:
         old = build_nagoya_sources()
-        return split24(old, FIRST, TITLES, KOBE_ROLES, with_sessions=with_sessions, assume_clips=assume_clips,
-                       prior_paws=prior, word_first=True, kanji_per=KANJI_PER)
+        return split24(old, FIRST, TITLES, N3_ROLES, with_sessions=with_sessions, assume_clips=assume_clips,
+                       prior_paws=prior, word_first=True, kanji_per=KANJI_PER, lean_writes=True)
     finally:
         extend_level(())

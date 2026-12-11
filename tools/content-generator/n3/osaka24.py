@@ -7,11 +7,22 @@ berubah.
 from ejaan import extend_level
 from n3 import osaka_a, osaka_b
 from n3.kanji_osaka import CARRIERS
-from n4.kobe24 import KOBE_ROLES, build_kobe24
+from n4.kobe24 import build_kobe24
 from n4.split24 import split24
 
 FIRST = 85
 KANJI_PER = 5
+
+# Sesi N3 sama pendeknya dengan Kobe (13 sesi per Paw), jadi pilihan isi sesi mendahulukan pilih kalimat (L04) dan
+# pasangan (L05), dan soal tulis (L07) paling akhir, supaya porsi ketiganya tetap di patokan N5 (Cetak Biru). Dipakai
+# juga oleh Kyoto dan Nagoya.
+N3_ROLES = {
+    'recognize': ['L04', 'L03', 'L05', 'L02', 'L06', 'L09', 'L03w', 'L02w'],
+    'produce': ['L04', 'L06', 'L09', 'L07', 'L04w'],
+    'mix': ['L04', 'L05', 'L03', 'L02', 'L06', 'L09', 'L07', 'L03w', 'L04w', 'L02w'],
+    'review': ['L04', 'L05', 'L03', 'L02', 'L06', 'L09', 'L07', 'L04w', 'L03w', 'L02w'],
+    'any': ['L04', 'L05', 'L03', 'L02', 'L06', 'L09', 'L07', 'L02j', 'L03w', 'L04w', 'L02w', 'L02wj'],
+}
 
 SOURCES = [osaka_a.s1, osaka_a.s2, osaka_a.s3, osaka_a.s4, osaka_a.s5, osaka_a.s6, osaka_a.s7, osaka_a.s8,
            osaka_b.s9, osaka_b.s10, osaka_b.s11, osaka_b.s12, osaka_b.s13, osaka_b.s14, osaka_b.s15, osaka_b.s16]
@@ -65,7 +76,7 @@ def build_osaka24(with_sessions=True, assume_clips=True, prior=None):
     extend_level(c for c, _, _ in CARRIERS)
     try:
         old = build_osaka_sources()
-        return split24(old, FIRST, TITLES, KOBE_ROLES, with_sessions=with_sessions, assume_clips=assume_clips,
-                       prior_paws=prior, word_first=True, kanji_per=KANJI_PER)
+        return split24(old, FIRST, TITLES, N3_ROLES, with_sessions=with_sessions, assume_clips=assume_clips,
+                       prior_paws=prior, word_first=True, kanji_per=KANJI_PER, lean_writes=True)
     finally:
         extend_level(())

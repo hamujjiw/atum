@@ -193,8 +193,14 @@ export function buildCourseView(
     const own = stages.filter((stage) => stage.city === city.id)
     const units = own.flatMap((stage) => stage.units)
     const ticket = ticketPassed(progress, city.id)
-    // Kota pertama selalu terbuka; kota berikutnya kalau unit pertamanya sudah bisa dimainkan.
-    const reached = index === 0 || ticket || (open && (units[0]?.status ?? 'locked') !== 'locked')
+    const prevCity = prevCityOf.get(city.id)
+    const prevPawDone =
+      prevCity !== undefined && isPawMapCity(prevCity) && pawMapDone(progress, prevCity)
+    // Kota pertama selalu terbuka; kota berikutnya kalau unit pertamanya sudah bisa dimainkan atau Paw kota sebelumnya tuntas.
+    const reached =
+      index === 0 ||
+      ticket ||
+      (open && ((units[0]?.status ?? 'locked') !== 'locked' || prevPawDone))
     open = reached
     return {
       meta: city,

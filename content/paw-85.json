@@ -78,15 +78,6 @@
         "en": "uniform"
       },
       "spellings": ["制服"]
-    },
-    {
-      "key": "chourei",
-      "jp": "ちょうれい",
-      "meaning": {
-        "id": "apel pagi",
-        "en": "morning meeting"
-      },
-      "spellings": ["朝礼"]
     }
   ],
   "carriers": [
@@ -635,12 +626,12 @@
             "手を洗った後で、野菜を切ります"
           ],
           "answer": 0,
-          "key": "one-96-l04"
+          "key": "one-95-l04"
         },
         {
-          "key": "one-97-l05",
+          "key": "one-96-l05",
           "kind": "match",
-          "words": ["denwashiyou", "toshitara", "youga", "ikitaidesuka"]
+          "words": ["hikkoshita", "shinseikatsu", "naratta"]
         },
         {
           "kind": "drill",
@@ -705,15 +696,18 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["shinseikatsu"],
+          "type": "L09",
+          "words": ["younger-sister", "kitano", "ikitagatteimasu"],
+          "trains": "garu-tagaru",
           "meaning": {
-            "id": "kehidupan baru",
-            "en": "new life"
+            "id": "Adik perempuan saya ingin pergi ke Kitano.",
+            "en": "My younger sister wants to go to Kitano."
           },
-          "choices": ["しんせいかつ", "うめだ", "もっと"],
+          "before": "妹は北野",
+          "after": "行きたがっています",
+          "choices": ["へ", "は", "も"],
           "answer": 0,
-          "key": "one-102-l04"
+          "key": "one-109-l09"
         }
       ],
       "sessions": [
@@ -798,12 +792,12 @@
             "one-83-l06",
             "s1-write-3",
             "one-84-l06j",
-            "one-96-l04",
-            "one-97-l05",
+            "one-95-l04",
+            "one-96-l05",
             "one-100-l09",
             "one-98-l02",
             "one-101-l03",
-            "one-102-l04"
+            "one-109-l09"
           ]
         }
       ]
@@ -819,7 +813,7 @@
           "words": ["tabako", "suwanai", "shain"]
         },
         {
-          "words": ["seifuku", "chourei"]
+          "words": ["seifuku"]
         },
         {
           "pattern": "koto-ni-natteiru",
@@ -884,17 +878,17 @@
           "kind": "write",
           "target": "koto-ni-natteiru",
           "prompt": {
-            "id": "Katakan: setiap pagi ada apel pagi.",
-            "en": "Say: there is supposed to be a morning meeting every day."
+            "id": "Katakan: sampah harus dibuang pagi hari.",
+            "en": "Say: trash is supposed to go out in the morning."
           },
-          "accept": ["^(?:まいあさ|毎朝)(?:ちょうれい|朝礼)を(?:する)ことになっています$"],
-          "example": "毎朝朝礼をすることになっています",
-          "words": ["every-morning", "chourei", "do-v"]
+          "accept": ["^(?:ごみ)は(?:あさ|朝)(?:だす|出す)ことになっています$"],
+          "example": "ごみは朝出すことになっています",
+          "words": ["gomi", "morning-t", "put-out-v"]
         },
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["tabako", "suwanai", "shain", "seifuku", "chourei"]
+          "words": ["tabako", "suwanai", "shain", "seifuku"]
         },
         {
           "kind": "drill",
@@ -1073,27 +1067,21 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["vegetable", "kitta", "later-adv", "nabe", "put-in-masu"],
+          "type": "L04",
+          "words": ["eat-ta", "later-adv", "plate", "araimasu"],
           "trains": "ta-ato-de",
           "choiceTrains": ["ta-ato-de", "ta-ato-de"],
-          "jp": "野菜を切った後で、なべに入れます",
+          "meaning": {
+            "id": "Sesudah makan, saya mencuci piring.",
+            "en": "After eating, I wash the dishes."
+          },
           "choices": [
-            {
-              "id": "Sesudah memotong sayur, saya masukkan ke nabe.",
-              "en": "After cutting the vegetables, I put them in the pot."
-            },
-            {
-              "id": "Sesudah makan nabe, saya mencuci piring.",
-              "en": "After eating the hot pot, I wash the dishes."
-            },
-            {
-              "id": "Sesudah mencuci tangan, saya memotong sayur.",
-              "en": "After washing my hands, I cut the vegetables."
-            }
+            "食べた後で、さらを洗います",
+            "なべを食べた後で、さらを洗います",
+            "手を洗った後で、野菜を切ります"
           ],
           "answer": 0,
-          "key": "two-132-l03"
+          "key": "two-132-l04"
         },
         {
           "kind": "drill",
@@ -1120,12 +1108,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["naratta"],
+          "words": ["shinseikatsu"],
           "meaning": {
-            "id": "belajar (lampau)",
-            "en": "learned"
+            "id": "kehidupan baru",
+            "en": "new life"
           },
-          "choices": ["習った", "引っ越した", "切った"],
+          "choices": ["しんせいかつ", "せいふく", "たばこ"],
           "answer": 0,
           "key": "two-181-l04"
         },
@@ -1139,7 +1127,7 @@
             "en": "I wish I had taken more photos."
           },
           "tokens": ["写真", "を", "もっと", "とれば", "よかったです"],
-          "distractors": ["朝礼"],
+          "distractors": ["うめだ"],
           "key": "two-166-l06"
         },
         {
@@ -1178,17 +1166,17 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["eat-ta", "later-adv", "plate", "araimasu"],
+          "words": ["nabe", "eat-ta", "later-adv", "plate", "araimasu"],
           "trains": "ta-ato-de",
           "choiceTrains": ["ta-ato-de", "ta-ato-de"],
           "meaning": {
-            "id": "Sesudah makan, saya mencuci piring.",
-            "en": "After eating, I wash the dishes."
+            "id": "Sesudah makan nabe, saya mencuci piring.",
+            "en": "After eating the hot pot, I wash the dishes."
           },
           "choices": [
-            "食べた後で、さらを洗います",
             "なべを食べた後で、さらを洗います",
-            "手を洗った後で、野菜を切ります"
+            "野菜を切った後で、なべに入れます",
+            "食べた後で、さらを洗います"
           ],
           "answer": 0,
           "key": "two-174-l04"
@@ -1218,33 +1206,27 @@
             "en": "You are not supposed to smoke at the station."
           },
           "tokens": ["駅", "で", "たばこ", "を", "すわない", "ことになっています"],
-          "distractors": ["引っ越した"],
+          "distractors": ["しんせいかつ"],
           "alternatives": [["たばこ", "を", "駅", "で", "すわない", "ことになっています"]],
-          "key": "two-200-l06"
+          "key": "two-199-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["eat-ta", "later-adv", "plate", "araimasu"],
-          "trains": "ta-ato-de",
-          "choiceTrains": ["ta-ato-de", "ta-ato-de"],
-          "jp": "食べた後で、さらを洗います",
+          "type": "L04",
+          "words": ["hot", "uchini", "eat-mashou"],
+          "trains": "uchi-ni",
+          "choiceTrains": ["uchi-ni", "ta-ato-de"],
+          "meaning": {
+            "id": "Ayo makan selagi panas.",
+            "en": "Let's eat while it's hot."
+          },
           "choices": [
-            {
-              "id": "Sesudah makan, saya mencuci piring.",
-              "en": "After eating, I wash the dishes."
-            },
-            {
-              "id": "Sesudah makan nabe, saya mencuci piring.",
-              "en": "After eating the hot pot, I wash the dishes."
-            },
-            {
-              "id": "Sesudah mencuci tangan, saya memotong sayur.",
-              "en": "After washing my hands, I cut the vegetables."
-            }
+            "熱いうちに食べましょう",
+            "明るいうちに帰りましょう",
+            "食べた後で、さらを洗います"
           ],
           "answer": 0,
-          "key": "two-212-l03"
+          "key": "two-211-l04"
         },
         {
           "kind": "drill",
@@ -1257,25 +1239,12 @@
           },
           "tokens": ["社員", "は", "せいふく", "を", "着る", "ことになっています"],
           "distractors": ["たばこ"],
-          "key": "two-202-l06"
+          "key": "two-201-l06"
         },
         {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nabe", "eat-ta", "later-adv", "plate", "araimasu"],
-          "trains": "ta-ato-de",
-          "choiceTrains": ["ta-ato-de", "ta-ato-de"],
-          "meaning": {
-            "id": "Sesudah makan nabe, saya mencuci piring.",
-            "en": "After eating the hot pot, I wash the dishes."
-          },
-          "choices": [
-            "なべを食べた後で、さらを洗います",
-            "野菜を切った後で、なべに入れます",
-            "食べた後で、さらを洗います"
-          ],
-          "answer": 0,
-          "key": "two-213-l04"
+          "key": "two-212-l05",
+          "kind": "match",
+          "words": ["suwanai", "shain", "seifuku"]
         },
         {
           "kind": "drill",
@@ -1289,16 +1258,35 @@
           },
           "decoys": [
             {
-              "id": "tidak bisa tidur",
-              "en": "could not sleep"
+              "id": "tidak keluar",
+              "en": "did not come out"
             }
           ],
-          "key": "two-201-l06j"
+          "key": "two-200-l06j"
         },
         {
-          "key": "two-214-l05",
-          "kind": "match",
-          "words": ["kitano", "yooroppa", "mitaina", "rashii-khas"]
+          "kind": "drill",
+          "type": "L03",
+          "words": ["vegetable", "kitta", "later-adv", "nabe", "put-in-masu"],
+          "trains": "ta-ato-de",
+          "choiceTrains": ["ta-ato-de", "ta-ato-de"],
+          "jp": "野菜を切った後で、なべに入れます",
+          "choices": [
+            {
+              "id": "Sesudah memotong sayur, saya masukkan ke nabe.",
+              "en": "After cutting the vegetables, I put them in the pot."
+            },
+            {
+              "id": "Sesudah makan nabe, saya mencuci piring.",
+              "en": "After eating the hot pot, I wash the dishes."
+            },
+            {
+              "id": "Sesudah mencuci tangan, saya memotong sayur.",
+              "en": "After washing my hands, I cut the vegetables."
+            }
+          ],
+          "answer": 0,
+          "key": "two-213-l03"
         },
         {
           "kind": "drill",
@@ -1322,7 +1310,19 @@
             }
           ],
           "answer": 0,
-          "key": "two-215-l02"
+          "key": "two-214-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yakusokushita"],
+          "meaning": {
+            "id": "sudah berjanji",
+            "en": "promised"
+          },
+          "choices": ["やくそくした", "習った", "洗った"],
+          "answer": 0,
+          "key": "two-217-l04"
         },
         {
           "kind": "drill",
@@ -1344,19 +1344,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-217-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yakusokushita"],
-          "meaning": {
-            "id": "sudah berjanji",
-            "en": "promised"
-          },
-          "choices": ["やくそくした", "習った", "洗った"],
-          "answer": 0,
-          "key": "two-218-l04"
+          "key": "two-216-l03"
         },
         {
           "kind": "drill",
@@ -1378,31 +1366,25 @@
             }
           ],
           "answer": 0,
-          "key": "two-219-l02"
+          "key": "two-218-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["nabe", "eat-ta", "later-adv", "plate", "araimasu"],
-          "trains": "ta-ato-de",
-          "choiceTrains": ["ta-ato-de", "ta-ato-de"],
-          "jp": "なべを食べた後で、さらを洗います",
+          "type": "L04",
+          "words": ["every-day", "walk-v", "kotonishiteimasu"],
+          "trains": "koto-ni-shiteiru",
+          "meaning": {
+            "id": "Saya membiasakan diri jalan kaki setiap hari.",
+            "en": "I make it a rule to walk every day."
+          },
           "choices": [
-            {
-              "id": "Sesudah makan nabe, saya mencuci piring.",
-              "en": "After eating the hot pot, I wash the dishes."
-            },
-            {
-              "id": "Sesudah memotong sayur, saya masukkan ke nabe.",
-              "en": "After cutting the vegetables, I put them in the pot."
-            },
-            {
-              "id": "Sesudah makan, saya mencuci piring.",
-              "en": "After eating, I wash the dishes."
-            }
+            "毎日歩くことにしています",
+            "けんこうのために毎日歩くことにしています",
+            "毎日歩くようにしています"
           ],
           "answer": 0,
-          "key": "two-220-l03"
+          "choiceTrains": ["koto-ni-shiteiru"],
+          "key": "two-219-l04"
         }
       ],
       "sessions": [
@@ -1424,13 +1406,13 @@
             "two-135-l02",
             "two-144-l06",
             "two-145-l09",
-            "two-132-l03"
+            "two-132-l04"
           ]
         },
         {
           "cards": [
             {
-              "words": ["seifuku", "chourei"]
+              "words": ["seifuku"]
             },
             {
               "pattern": "koto-ni-natteiru",
@@ -1482,17 +1464,17 @@
           "cards": [],
           "exercises": [
             "s2-write-3",
-            "two-200-l06",
-            "two-212-l03",
-            "two-202-l06",
-            "two-213-l04",
-            "two-201-l06j",
-            "two-214-l05",
-            "two-215-l02",
-            "two-217-l03",
-            "two-218-l04",
-            "two-219-l02",
-            "two-220-l03"
+            "two-199-l06",
+            "two-211-l04",
+            "two-201-l06",
+            "two-212-l05",
+            "two-200-l06j",
+            "two-213-l03",
+            "two-214-l02",
+            "two-217-l04",
+            "two-216-l03",
+            "two-218-l02",
+            "two-219-l04"
           ]
         }
       ]
@@ -1573,24 +1555,12 @@
           "kind": "write",
           "target": "koto-ni-natteiru",
           "prompt": {
-            "id": "Katakan: setiap pagi ada apel pagi.",
-            "en": "Say: there is supposed to be a morning meeting every day."
+            "id": "Katakan: sampah harus dibuang pagi hari.",
+            "en": "Say: trash is supposed to go out in the morning."
           },
-          "accept": ["^(?:まいあさ|毎朝)(?:ちょうれい|朝礼)を(?:する)ことになっています$"],
-          "example": "毎朝朝礼をすることになっています",
-          "words": ["every-morning", "chourei", "do-v"]
-        },
-        {
-          "key": "s3-write-a2",
-          "kind": "write",
-          "target": "ta-bakari",
-          "prompt": {
-            "id": "Katakan: saya baru saja tiba di Stasiun Umeda.",
-            "en": "Say: I just arrived at Umeda Station."
-          },
-          "accept": ["^(?:うめだ)の(?:えき|駅)に(?:ついた|着いた)ばかりです$"],
-          "example": "うめだの駅に着いたばかりです",
-          "words": ["umeda", "station", "tsuita"]
+          "accept": ["^(?:ごみ)は(?:あさ|朝)(?:だす|出す)ことになっています$"],
+          "example": "ごみは朝出すことになっています",
+          "words": ["gomi", "morning-t", "put-out-v"]
         },
         {
           "key": "s3-match-1",
@@ -1617,25 +1587,24 @@
             }
           ],
           "answer": 0,
-          "key": "three-258-l02"
+          "key": "three-257-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hot", "uchini", "eat-mashou"],
-          "trains": "uchi-ni",
-          "choiceTrains": ["uchi-ni", "ta-ato-de"],
+          "words": ["night", "coffee", "drink-nai", "kotonishiteimasu"],
+          "trains": "koto-ni-shiteiru",
           "meaning": {
-            "id": "Ayo makan selagi panas.",
-            "en": "Let's eat while it's hot."
+            "id": "Malam hari saya membiasakan diri tidak minum kopi.",
+            "en": "I make it a rule not to drink coffee at night."
           },
           "choices": [
-            "熱いうちに食べましょう",
-            "明るいうちに帰りましょう",
-            "食べた後で、さらを洗います"
+            "夜はコーヒーを飲まないことにしています",
+            "夜はコーヒーを飲まないようにしています",
+            "夜はコーヒーを飲まないことにしていません"
           ],
           "answer": 0,
-          "key": "three-254-l04"
+          "key": "three-252-l04"
         },
         {
           "kind": "drill",
@@ -1648,7 +1617,7 @@
           },
           "tokens": ["手", "を", "洗った", "後で、", "野菜", "を", "切ります"],
           "distractors": ["うめだ"],
-          "key": "three-256-l06"
+          "key": "three-255-l06"
         },
         {
           "kind": "drill",
@@ -1675,20 +1644,19 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["every-day", "walk-v", "kotonishiteimasu"],
+          "words": ["sun", "movie", "watch-v", "kotonishiteimasu"],
           "trains": "koto-ni-shiteiru",
           "meaning": {
-            "id": "Saya membiasakan diri jalan kaki setiap hari.",
-            "en": "I make it a rule to walk every day."
+            "id": "Hari Minggu saya membiasakan diri menonton film.",
+            "en": "On Sundays I make it a rule to watch a movie."
           },
           "choices": [
-            "毎日歩くことにしています",
-            "けんこうのために毎日歩くことにしています",
-            "毎日歩くようにしています"
+            "日曜日は映画を見ることにしています",
+            "日曜日は映画を見るようにしています",
+            "日曜日は映画を見ることにしていません"
           ],
           "answer": 0,
-          "choiceTrains": ["koto-ni-shiteiru"],
-          "key": "three-259-l04"
+          "key": "three-258-l04"
         },
         {
           "kind": "drill",
@@ -1706,16 +1674,16 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["night", "coffee", "drink-nai", "kotonishiteimasu"],
+          "words": ["kenkou", "every-day", "walk-v", "kotonishiteimasu"],
           "trains": "koto-ni-shiteiru",
           "meaning": {
-            "id": "Malam hari saya membiasakan diri tidak minum kopi.",
-            "en": "I make it a rule not to drink coffee at night."
+            "id": "Demi kesehatan, saya biasakan jalan kaki tiap hari.",
+            "en": "For my health, I make it a habit to walk every day."
           },
           "choices": [
-            "夜はコーヒーを飲まないことにしています",
-            "夜はコーヒーを飲まないようにしています",
-            "夜はコーヒーを飲まないことにしていません"
+            "けんこうのために毎日歩くことにしています",
+            "けんこうのために毎日歩くようにしています",
+            "けんこうのために毎日歩くことにしていません"
           ],
           "answer": 0,
           "key": "three-264-l04"
@@ -1723,28 +1691,41 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["seifuku"],
+          "words": ["naratta"],
           "meaning": {
-            "id": "seragam",
-            "en": "uniform"
+            "id": "belajar (lampau)",
+            "en": "learned"
           },
-          "choices": ["せいふく", "社員", "うめだ"],
+          "choices": ["習った", "引っ越した", "切った"],
           "answer": 0,
-          "key": "three-296-l04"
+          "key": "three-294-l04"
         },
         {
-          "key": "three-317-l05",
+          "key": "three-313-l05",
           "kind": "match",
-          "words": ["takaku", "yasashisou", "ikitagatteimasu", "samugatteimasu"]
+          "words": ["ikitagatteimasu", "samugatteimasu", "hoshigatteimasu", "toritagatteimasu"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["umeda"],
-          "jp": "うめだ",
-          "choices": ["うめだ", "せいふく", "もっと"],
+          "words": ["seifuku"],
+          "jp": "せいふく",
+          "choices": [
+            {
+              "id": "seragam",
+              "en": "uniform"
+            },
+            {
+              "id": "karyawan perusahaan",
+              "en": "company employee"
+            },
+            {
+              "id": "Umeda (Osaka)",
+              "en": "Umeda (Osaka)"
+            }
+          ],
           "answer": 0,
-          "key": "three-322-l02j"
+          "key": "three-318-l02"
         },
         {
           "kind": "drill",
@@ -1757,24 +1738,19 @@
           },
           "tokens": ["熱い", "うちに", "食べましょう"],
           "distractors": ["引っ越した"],
-          "key": "three-282-l06"
+          "key": "three-281-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sun", "movie", "watch-v", "kotonishiteimasu"],
-          "trains": "koto-ni-shiteiru",
+          "words": ["kimasendeshita"],
           "meaning": {
-            "id": "Hari Minggu saya membiasakan diri menonton film.",
-            "en": "On Sundays I make it a rule to watch a movie."
+            "id": "tidak datang",
+            "en": "did not come"
           },
-          "choices": [
-            "日曜日は映画を見ることにしています",
-            "日曜日は映画を見るようにしています",
-            "日曜日は映画を見ることにしていません"
-          ],
+          "choices": ["来ませんでした", "出ませんでした", "ねむれませんでした"],
           "answer": 0,
-          "key": "three-294-l04"
+          "key": "three-298-l04"
         },
         {
           "kind": "drill",
@@ -1792,7 +1768,44 @@
               "en": "new life"
             }
           ],
-          "key": "three-283-l06j"
+          "key": "three-282-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["eat-ta", "later-adv", "plate", "araimasu"],
+          "trains": "ta-ato-de",
+          "choiceTrains": ["ta-ato-de", "ta-ato-de"],
+          "jp": "食べた後で、さらを洗います",
+          "choices": [
+            {
+              "id": "Sesudah makan, saya mencuci piring.",
+              "en": "After eating, I wash the dishes."
+            },
+            {
+              "id": "Sesudah makan nabe, saya mencuci piring.",
+              "en": "After eating the hot pot, I wash the dishes."
+            },
+            {
+              "id": "Sesudah mencuci tangan, saya memotong sayur.",
+              "en": "After washing my hands, I cut the vegetables."
+            }
+          ],
+          "answer": 0,
+          "key": "three-314-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["meat", "kawarini", "toufu", "put-in-masu"],
+          "trains": "kawari-ni",
+          "meaning": {
+            "id": "Sebagai ganti daging, saya masukkan tahu.",
+            "en": "I put in tofu instead of meat."
+          },
+          "tokens": ["肉", "の", "かわりに", "とうふ", "を", "入れます"],
+          "distractors": ["習った"],
+          "key": "three-283-l06"
         },
         {
           "kind": "drill",
@@ -1807,44 +1820,7 @@
             "手を洗った後で、野菜を切ります"
           ],
           "answer": 0,
-          "key": "three-318-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["meat", "kawarini", "toufu", "put-in-masu"],
-          "trains": "kawari-ni",
-          "meaning": {
-            "id": "Sebagai ganti daging, saya masukkan tahu.",
-            "en": "I put in tofu instead of meat."
-          },
-          "tokens": ["肉", "の", "かわりに", "とうふ", "を", "入れます"],
-          "distractors": ["習った"],
-          "key": "three-284-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hot", "uchini", "eat-mashou"],
-          "trains": "uchi-ni",
-          "choiceTrains": ["uchi-ni", "ta-ato-de"],
-          "jp": "熱いうちに食べましょう",
-          "choices": [
-            {
-              "id": "Ayo makan selagi panas.",
-              "en": "Let's eat while it's hot."
-            },
-            {
-              "id": "Ayo pulang selagi masih terang.",
-              "en": "Let's go home while it's still light."
-            },
-            {
-              "id": "Sesudah makan, saya mencuci piring.",
-              "en": "After eating, I wash the dishes."
-            }
-          ],
-          "answer": 0,
-          "key": "three-316-l03"
+          "key": "three-315-l02j"
         },
         {
           "kind": "drill",
@@ -1857,24 +1833,19 @@
           },
           "tokens": ["友だち", "の", "かわりに", "私", "が", "切ります"],
           "distractors": ["うめだ"],
-          "key": "three-286-l06"
+          "key": "three-285-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kenkou", "every-day", "walk-v", "kotonishiteimasu"],
-          "trains": "koto-ni-shiteiru",
+          "words": ["seifuku"],
           "meaning": {
-            "id": "Demi kesehatan, saya biasakan jalan kaki tiap hari.",
-            "en": "For my health, I make it a habit to walk every day."
+            "id": "seragam",
+            "en": "uniform"
           },
-          "choices": [
-            "けんこうのために毎日歩くことにしています",
-            "けんこうのために毎日歩くようにしています",
-            "けんこうのために毎日歩くことにしていません"
-          ],
+          "choices": ["せいふく", "社員", "うめだ"],
           "answer": 0,
-          "key": "three-297-l04"
+          "key": "three-296-l04"
         },
         {
           "kind": "drill",
@@ -1887,7 +1858,7 @@
           },
           "tokens": ["ご飯", "の", "かわりに", "うどん", "を", "入れました"],
           "distractors": ["引っ越した"],
-          "key": "three-323-l06"
+          "key": "three-322-l06"
         },
         {
           "kind": "drill",
@@ -1905,22 +1876,35 @@
               "en": "cigarette"
             }
           ],
-          "key": "three-324-l06j"
+          "key": "three-323-l06j"
         },
         {
-          "key": "three-335-l05",
+          "key": "three-334-l05",
           "kind": "match",
-          "words": ["yasashisou", "ikitagatteimasu", "samugatteimasu", "hoshigatteimasu"]
+          "words": ["hoshigatteimasu", "toritagatteimasu", "nabe", "uchini"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bright-a", "uchini", "kaerimashou"],
+          "trains": "uchi-ni",
+          "meaning": {
+            "id": "Ayo pulang selagi masih terang.",
+            "en": "Let's go home while it's still light."
+          },
+          "tokens": ["明るい", "うちに", "帰りましょう"],
+          "distractors": ["すわない"],
+          "key": "three-324-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kimasendeshita"],
+          "words": ["nareta"],
           "meaning": {
-            "id": "tidak datang",
-            "en": "did not come"
+            "id": "sudah terbiasa",
+            "en": "got used to"
           },
-          "choices": ["来ませんでした", "出ませんでした", "ねむれませんでした"],
+          "choices": ["慣れた", "習った", "引っ越した"],
           "answer": 0,
           "key": "three-338-l04"
         },
@@ -1949,24 +1933,26 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nareta"],
-          "jp": "慣れた",
+          "words": ["nabe", "eat-ta", "later-adv", "plate", "araimasu"],
+          "trains": "ta-ato-de",
+          "choiceTrains": ["ta-ato-de", "ta-ato-de"],
+          "jp": "なべを食べた後で、さらを洗います",
           "choices": [
             {
-              "id": "sudah terbiasa",
-              "en": "got used to"
+              "id": "Sesudah makan nabe, saya mencuci piring.",
+              "en": "After eating the hot pot, I wash the dishes."
             },
             {
-              "id": "belajar (lampau)",
-              "en": "learned"
+              "id": "Sesudah memotong sayur, saya masukkan ke nabe.",
+              "en": "After cutting the vegetables, I put them in the pot."
             },
             {
-              "id": "pindah (lampau)",
-              "en": "moved"
+              "id": "Sesudah makan, saya mencuci piring.",
+              "en": "After eating, I wash the dishes."
             }
           ],
           "answer": 0,
-          "key": "three-337-l03"
+          "key": "three-335-l03"
         },
         {
           "kind": "drill",
@@ -1978,29 +1964,29 @@
           },
           "choices": ["勉強した", "習った", "勉強すれば"],
           "answer": 0,
-          "key": "three-348-l04"
+          "key": "three-344-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["seifuku"],
-          "jp": "せいふく",
+          "words": ["kimasendeshita"],
+          "jp": "来ませんでした",
           "choices": [
             {
-              "id": "seragam",
-              "en": "uniform"
+              "id": "tidak datang",
+              "en": "did not come"
             },
             {
-              "id": "karyawan perusahaan",
-              "en": "company employee"
+              "id": "tidak keluar",
+              "en": "did not come out"
             },
             {
-              "id": "Umeda (Osaka)",
-              "en": "Umeda (Osaka)"
+              "id": "tidak bisa tidur",
+              "en": "could not sleep"
             }
           ],
           "answer": 0,
-          "key": "three-344-l02"
+          "key": "three-345-l02"
         },
         {
           "kind": "drill",
@@ -2022,7 +2008,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-342-l03"
+          "key": "three-337-l03"
         }
       ],
       "sessions": [
@@ -2041,13 +2027,13 @@
           "exercises": [
             "s3-carrier-同",
             "s3-match-1",
-            "three-258-l02",
+            "three-257-l02",
             "s3-carrier-社",
             "s3-write-b",
-            "three-254-l04",
-            "three-256-l06",
+            "three-252-l04",
+            "three-255-l06",
             "three-263-l02",
-            "three-259-l04",
+            "three-258-l04",
             "s3-carrier-員",
             "three-261-l06",
             "three-264-l04"
@@ -2064,34 +2050,34 @@
           ],
           "exercises": [
             "s3-carrier-意",
-            "three-296-l04",
-            "three-317-l05",
-            "three-322-l02j",
-            "three-282-l06",
             "three-294-l04",
-            "three-283-l06j",
-            "three-318-l02j",
-            "three-284-l06",
-            "three-316-l03",
-            "three-286-l06",
-            "three-297-l04"
+            "three-313-l05",
+            "three-318-l02",
+            "three-281-l06",
+            "three-298-l04",
+            "three-282-l06j",
+            "three-314-l03",
+            "three-283-l06",
+            "three-315-l02j",
+            "three-285-l06",
+            "three-296-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s3-write-a",
-            "three-323-l06",
-            "s3-write-a2",
-            "three-324-l06j",
+            "three-322-l06",
             "s3-carrier-題",
-            "three-335-l05",
+            "three-323-l06j",
+            "three-334-l05",
+            "three-324-l06",
             "three-338-l04",
             "three-339-l02",
-            "three-337-l03",
-            "three-348-l04",
-            "three-344-l02",
-            "three-342-l03"
+            "three-335-l03",
+            "three-344-l04",
+            "three-345-l02",
+            "three-337-l03"
           ]
         }
       ]
@@ -2281,11 +2267,11 @@
             [
               {
                 "pattern": "koto-ni-natteiru",
-                "words": ["every-morning", "chourei", "do-v"],
-                "jp": "毎朝朝礼をすることになっています",
+                "words": ["gomi", "morning-t", "put-out-v"],
+                "jp": "ごみは朝出すことになっています",
                 "meaning": {
-                  "id": "Setiap pagi ada apel pagi.",
-                  "en": "There is supposed to be a morning meeting every day."
+                  "id": "Sampah harus dibuang pagi hari.",
+                  "en": "Trash is supposed to go out in the morning."
                 }
               },
               {
@@ -2327,64 +2313,31 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["tabako", "suwanai", "shain", "seifuku", "chourei"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bright-a", "uchini", "kaerimashou"],
-          "trains": "uchi-ni",
-          "meaning": {
-            "id": "Ayo pulang selagi masih terang.",
-            "en": "Let's go home while it's still light."
-          },
-          "tokens": ["明るい", "うちに", "帰りましょう"],
-          "distractors": ["すわない"],
-          "key": "four-371-l06"
+          "words": ["tabako", "suwanai", "shain", "seifuku"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["benkyoushita"],
-          "jp": "勉強した",
+          "words": ["hot", "uchini", "eat-mashou"],
+          "trains": "uchi-ni",
+          "choiceTrains": ["uchi-ni", "ta-ato-de"],
+          "jp": "熱いうちに食べましょう",
           "choices": [
             {
-              "id": "sudah belajar",
-              "en": "studied"
+              "id": "Ayo makan selagi panas.",
+              "en": "Let's eat while it's hot."
             },
             {
-              "id": "belajar (lampau)",
-              "en": "learned"
+              "id": "Ayo pulang selagi masih terang.",
+              "en": "Let's go home while it's still light."
             },
             {
-              "id": "kalau belajar",
-              "en": "if (I) study"
+              "id": "Sesudah makan, saya mencuci piring.",
+              "en": "After eating, I wash the dishes."
             }
           ],
           "answer": 0,
           "key": "four-372-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kimasendeshita"],
-          "jp": "来ませんでした",
-          "choices": [
-            {
-              "id": "tidak datang",
-              "en": "did not come"
-            },
-            {
-              "id": "tidak keluar",
-              "en": "did not come out"
-            },
-            {
-              "id": "tidak bisa tidur",
-              "en": "could not sleep"
-            }
-          ],
-          "answer": 0,
-          "key": "four-373-l02"
         },
         {
           "kind": "drill",
@@ -2397,29 +2350,7 @@
           },
           "tokens": ["妹は", "北野", "へ", "行きたがっています"],
           "distractors": ["引っ越した"],
-          "key": "four-375-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kitta"],
-          "jp": "切った",
-          "choices": [
-            {
-              "id": "memotong (bentuk た)",
-              "en": "cut (ta-form)"
-            },
-            {
-              "id": "belajar (lampau)",
-              "en": "learned"
-            },
-            {
-              "id": "pindah (lampau)",
-              "en": "moved"
-            }
-          ],
-          "answer": 0,
-          "key": "four-376-l03"
+          "key": "four-374-l06"
         },
         {
           "kind": "drill",
@@ -2441,7 +2372,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-377-l02"
+          "key": "four-376-l02"
         },
         {
           "kind": "drill",
@@ -2454,29 +2385,95 @@
           },
           "tokens": ["子ども", "が", "寒がっています"],
           "distractors": ["すわない"],
-          "key": "four-379-l06"
+          "key": "four-378-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["aratta"],
-          "jp": "洗った",
+          "words": ["benkyoushita"],
+          "jp": "勉強した",
           "choices": [
             {
-              "id": "mencuci (bentuk た)",
-              "en": "washed (ta-form)"
+              "id": "sudah belajar",
+              "en": "studied"
             },
             {
               "id": "belajar (lampau)",
               "en": "learned"
             },
             {
-              "id": "memotong (bentuk た)",
-              "en": "cut (ta-form)"
+              "id": "kalau belajar",
+              "en": "if (I) study"
             }
           ],
           "answer": 0,
-          "key": "four-380-l03"
+          "key": "four-379-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kitta"],
+          "jp": "切った",
+          "choices": [
+            {
+              "id": "memotong (bentuk た)",
+              "en": "cut (ta-form)"
+            },
+            {
+              "id": "belajar (lampau)",
+              "en": "learned"
+            },
+            {
+              "id": "pindah (lampau)",
+              "en": "moved"
+            }
+          ],
+          "answer": 0,
+          "key": "four-384-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["nareta"],
+          "jp": "慣れた",
+          "choices": [
+            {
+              "id": "sudah terbiasa",
+              "en": "got used to"
+            },
+            {
+              "id": "belajar (lampau)",
+              "en": "learned"
+            },
+            {
+              "id": "pindah (lampau)",
+              "en": "moved"
+            }
+          ],
+          "answer": 0,
+          "key": "four-375-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["benkyoushita"],
+          "jp": "勉強した",
+          "choices": [
+            {
+              "id": "sudah belajar",
+              "en": "studied"
+            },
+            {
+              "id": "belajar (lampau)",
+              "en": "learned"
+            },
+            {
+              "id": "kalau belajar",
+              "en": "if (I) study"
+            }
+          ],
+          "answer": 0,
+          "key": "four-380-l02"
         },
         {
           "kind": "drill",
@@ -2489,36 +2486,6 @@
           },
           "tokens": ["妹は", "写真", "を", "とりたがっています"],
           "distractors": ["習った"],
-          "key": "four-402-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nareta"],
-          "meaning": {
-            "id": "sudah terbiasa",
-            "en": "got used to"
-          },
-          "choices": ["慣れた", "習った", "引っ越した"],
-          "answer": 0,
-          "key": "four-403-l04"
-        },
-        {
-          "key": "four-418-l05",
-          "kind": "match",
-          "words": ["cut-v", "araimasu", "kitta", "aratta"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["every-day", "walk-v", "kotonishiteimasu"],
-          "trains": "koto-ni-shiteiru",
-          "meaning": {
-            "id": "Saya membiasakan diri jalan kaki setiap hari.",
-            "en": "I make it a rule to walk every day."
-          },
-          "tokens": ["毎日", "歩く", "ことにしています"],
-          "distractors": ["すわない"],
           "key": "four-404-l06"
         },
         {
@@ -2534,6 +2501,36 @@
           "key": "four-405-l04"
         },
         {
+          "key": "four-420-l05",
+          "kind": "match",
+          "words": ["aratta", "motto", "benkyousureba", "kureba"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["every-day", "walk-v", "kotonishiteimasu"],
+          "trains": "koto-ni-shiteiru",
+          "meaning": {
+            "id": "Saya membiasakan diri jalan kaki setiap hari.",
+            "en": "I make it a rule to walk every day."
+          },
+          "tokens": ["毎日", "歩く", "ことにしています"],
+          "distractors": ["すわない"],
+          "key": "four-406-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["aratta"],
+          "meaning": {
+            "id": "mencuci (bentuk た)",
+            "en": "washed (ta-form)"
+          },
+          "choices": ["洗った", "習った", "切った"],
+          "answer": 0,
+          "key": "four-407-l04"
+        },
+        {
           "kind": "drill",
           "type": "L02",
           "words": ["eat-ta", "later-adv", "plate", "araimasu"],
@@ -2546,7 +2543,7 @@
             "手を洗った後で、野菜を切ります"
           ],
           "answer": 0,
-          "key": "four-419-l02j"
+          "key": "four-421-l02j"
         },
         {
           "kind": "drill",
@@ -2559,7 +2556,7 @@
           },
           "tokens": ["夜", "は", "コーヒー", "を", "飲まない", "ことにしています"],
           "distractors": ["うめだ"],
-          "key": "four-406-l06"
+          "key": "four-408-l06"
         }
       ],
       "sessions": [
@@ -2568,16 +2565,16 @@
           "exercises": [
             "s4-write-a",
             "s4-match-1",
-            "four-371-l06",
             "four-372-l03",
-            "four-373-l02",
+            "four-374-l06",
+            "four-376-l02",
             "s4-write-b",
-            "four-375-l06",
-            "four-376-l03",
-            "four-377-l02",
+            "four-378-l06",
+            "four-379-l03",
+            "four-384-l02",
             "s4-write-b2",
-            "four-379-l06",
-            "four-380-l03"
+            "four-375-l03",
+            "four-380-l02"
           ]
         },
         {
@@ -2585,14 +2582,14 @@
           "exercises": [
             "s4-listen-mix",
             "s4-write-a2",
-            "four-402-l06",
-            "four-403-l04",
-            "four-418-l05",
             "four-404-l06",
             "four-405-l04",
+            "four-420-l05",
+            "four-406-l06",
+            "four-407-l04",
             "s4-read-mix",
-            "four-419-l02j",
-            "four-406-l06"
+            "four-421-l02j",
+            "four-408-l06"
           ]
         }
       ]
@@ -2630,28 +2627,16 @@
           "words": ["shain", "seifuku", "wear-v"]
         },
         {
-          "key": "palm-write-a2",
-          "kind": "write",
-          "target": "ta-bakari",
-          "prompt": {
-            "id": "Katakan: kehidupan baru saya baru saja dimulai.",
-            "en": "Say: my new life has just begun."
-          },
-          "accept": ["^(?:しんせいかつ|新生活)は(?:はじまった|始まった)ばかりです$"],
-          "example": "しんせいかつは始まったばかりです",
-          "words": ["shinseikatsu", "hajimatta"]
-        },
-        {
           "key": "palm-write-b2",
           "kind": "write",
           "target": "koto-ni-natteiru",
           "prompt": {
-            "id": "Katakan: setiap pagi ada apel pagi.",
-            "en": "Say: there is supposed to be a morning meeting every day."
+            "id": "Katakan: sampah harus dibuang pagi hari.",
+            "en": "Say: trash is supposed to go out in the morning."
           },
-          "accept": ["^(?:まいあさ|毎朝)(?:ちょうれい|朝礼)を(?:する)ことになっています$"],
-          "example": "毎朝朝礼をすることになっています",
-          "words": ["every-morning", "chourei", "do-v"]
+          "accept": ["^(?:ごみ)は(?:あさ|朝)(?:だす|出す)ことになっています$"],
+          "example": "ごみは朝出すことになっています",
+          "words": ["gomi", "morning-t", "put-out-v"]
         },
         {
           "key": "palm-listen",
@@ -2750,41 +2735,41 @@
           },
           "tokens": ["北野", "には", "ヨーロッパ", "みたいな", "建物", "が", "多い", "です"],
           "distractors": ["習った"],
-          "key": "palm-431-l06"
+          "key": "palm-433-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["motto"],
-          "jp": "もっと",
+          "words": ["kitta"],
+          "jp": "切った",
           "choices": [
             {
-              "id": "lebih banyak lagi",
-              "en": "more"
+              "id": "memotong (bentuk た)",
+              "en": "cut (ta-form)"
             },
             {
-              "id": "seragam",
-              "en": "uniform"
+              "id": "belajar (lampau)",
+              "en": "learned"
             },
             {
-              "id": "kehidupan baru",
-              "en": "new life"
+              "id": "pindah (lampau)",
+              "en": "moved"
             }
           ],
           "answer": 0,
-          "key": "palm-437-l03"
+          "key": "palm-439-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["aratta"],
+          "words": ["motto"],
           "meaning": {
-            "id": "mencuci (bentuk た)",
-            "en": "washed (ta-form)"
+            "id": "lebih banyak lagi",
+            "en": "more"
           },
-          "choices": ["洗った", "習った", "切った"],
+          "choices": ["もっと", "せいふく", "しんせいかつ"],
           "answer": 0,
-          "key": "palm-438-l04"
+          "key": "palm-440-l04"
         },
         {
           "kind": "drill",
@@ -2797,7 +2782,7 @@
           },
           "tokens": ["日曜日", "は", "映画", "を", "見る", "ことにしています"],
           "distractors": ["うめだ"],
-          "key": "palm-432-l06"
+          "key": "palm-434-l06"
         },
         {
           "kind": "drill",
@@ -2812,41 +2797,54 @@
             "食べた後で、さらを洗います"
           ],
           "answer": 0,
-          "key": "palm-436-l02j"
+          "key": "palm-438-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["benkyousureba"],
-          "jp": "勉強すれば",
+          "words": ["aratta"],
+          "jp": "洗った",
           "choices": [
             {
-              "id": "kalau belajar",
-              "en": "if (I) study"
+              "id": "mencuci (bentuk た)",
+              "en": "washed (ta-form)"
             },
             {
-              "id": "sudah belajar",
-              "en": "studied"
+              "id": "belajar (lampau)",
+              "en": "learned"
             },
             {
-              "id": "kalau datang",
-              "en": "if (I) come"
+              "id": "memotong (bentuk た)",
+              "en": "cut (ta-form)"
             }
           ],
           "answer": 0,
-          "key": "palm-442-l03"
+          "key": "palm-444-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["motto"],
+          "words": ["benkyousureba"],
           "meaning": {
-            "id": "lebih banyak lagi",
-            "en": "more"
+            "id": "kalau belajar",
+            "en": "if (I) study"
           },
-          "choices": ["もっと", "せいふく", "しんせいかつ"],
+          "choices": ["勉強すれば", "勉強した", "来れば"],
           "answer": 0,
-          "key": "palm-443-l04"
+          "key": "palm-445-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kenkou", "every-day", "walk-v", "kotonishiteimasu"],
+          "trains": "koto-ni-shiteiru",
+          "meaning": {
+            "id": "Demi kesehatan, saya biasakan jalan kaki tiap hari.",
+            "en": "For my health, I make it a habit to walk every day."
+          },
+          "tokens": ["けんこう", "のために", "毎日", "歩く", "ことにしています"],
+          "distractors": ["すわない"],
+          "key": "palm-435-l06"
         }
       ],
       "sessions": [
@@ -2855,16 +2853,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-431-l06",
-            "palm-437-l03",
-            "palm-438-l04",
+            "palm-433-l06",
+            "palm-439-l03",
+            "palm-440-l04",
             "palm-write-b",
-            "palm-432-l06",
-            "palm-write-a2",
-            "palm-436-l02j",
+            "palm-434-l06",
+            "palm-438-l02j",
+            "palm-444-l03",
             "palm-write-b2",
-            "palm-442-l03",
-            "palm-443-l04"
+            "palm-445-l04",
+            "palm-435-l06"
           ]
         }
       ]
@@ -2894,12 +2892,12 @@
           "kind": "write",
           "target": "koto-ni-natteiru",
           "prompt": {
-            "id": "Katakan: setiap pagi ada apel pagi.",
-            "en": "Say: there is supposed to be a morning meeting every day."
+            "id": "Katakan: sampah harus dibuang pagi hari.",
+            "en": "Say: trash is supposed to go out in the morning."
           },
-          "accept": ["^(?:まいあさ|毎朝)(?:ちょうれい|朝礼)を(?:する)ことになっています$"],
-          "example": "毎朝朝礼をすることになっています",
-          "words": ["every-morning", "chourei", "do-v"]
+          "accept": ["^(?:ごみ)は(?:あさ|朝)(?:だす|出す)ことになっています$"],
+          "example": "ごみは朝出すことになっています",
+          "words": ["gomi", "morning-t", "put-out-v"]
         },
         {
           "key": "rev-write-a2",
@@ -3019,7 +3017,7 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["tabako", "suwanai", "shain", "seifuku", "chourei"]
+          "words": ["tabako", "suwanai", "shain", "seifuku"]
         },
         {
           "kind": "drill",
@@ -3036,54 +3034,7 @@
             "おおさかの言葉は習ったところです"
           ],
           "answer": 0,
-          "key": "review-460-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kenkou", "every-day", "walk-v", "kotonishiteimasu"],
-          "trains": "koto-ni-shiteiru",
-          "meaning": {
-            "id": "Demi kesehatan, saya biasakan jalan kaki tiap hari.",
-            "en": "For my health, I make it a habit to walk every day."
-          },
-          "tokens": ["けんこう", "のために", "毎日", "歩く", "ことにしています"],
-          "distractors": ["すわない"],
-          "key": "review-472-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["benkyousureba"],
-          "meaning": {
-            "id": "kalau belajar",
-            "en": "if (I) study"
-          },
-          "choices": ["勉強すれば", "勉強した", "来れば"],
-          "answer": 0,
-          "key": "review-464-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["benkyoushita"],
-          "jp": "勉強した",
-          "choices": [
-            {
-              "id": "sudah belajar",
-              "en": "studied"
-            },
-            {
-              "id": "belajar (lampau)",
-              "en": "learned"
-            },
-            {
-              "id": "kalau belajar",
-              "en": "if (I) study"
-            }
-          ],
-          "answer": 0,
-          "key": "review-466-l02"
+          "key": "review-465-l04"
         },
         {
           "kind": "drill",
@@ -3096,51 +3047,88 @@
           },
           "tokens": ["外国", "に", "行く", "としたら、", "どこに", "行きたいですか"],
           "distractors": ["習った"],
-          "key": "review-476-l06"
+          "key": "review-477-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L04",
           "words": ["kureba"],
-          "jp": "来れば",
-          "choices": [
-            {
-              "id": "kalau datang",
-              "en": "if (I) come"
-            },
-            {
-              "id": "kalau memotret",
-              "en": "if (I) take (a photo)"
-            },
-            {
-              "id": "kalau belajar",
-              "en": "if (I) study"
-            }
-          ],
+          "meaning": {
+            "id": "kalau datang",
+            "en": "if (I) come"
+          },
+          "choices": ["来れば", "とれば", "勉強すれば"],
           "answer": 0,
-          "key": "review-465-l03"
+          "key": "review-469-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kitta"],
-          "jp": "切った",
+          "words": ["aratta"],
+          "jp": "洗った",
           "choices": [
             {
-              "id": "memotong (bentuk た)",
-              "en": "cut (ta-form)"
+              "id": "mencuci (bentuk た)",
+              "en": "washed (ta-form)"
             },
             {
               "id": "belajar (lampau)",
               "en": "learned"
             },
             {
-              "id": "pindah (lampau)",
-              "en": "moved"
+              "id": "memotong (bentuk た)",
+              "en": "cut (ta-form)"
             }
           ],
           "answer": 0,
           "key": "review-471-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["movie", "watch-v", "toshitara", "youga"],
+          "trains": "to-shitara",
+          "meaning": {
+            "id": "Seandainya nonton film, saya pilih film Barat.",
+            "en": "If I watched a movie, I would pick a western film."
+          },
+          "tokens": ["映画", "を", "見る", "としたら、", "洋画", "がいいです"],
+          "distractors": ["習った"],
+          "key": "review-481-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["motto"],
+          "jp": "もっと",
+          "choices": [
+            {
+              "id": "lebih banyak lagi",
+              "en": "more"
+            },
+            {
+              "id": "seragam",
+              "en": "uniform"
+            },
+            {
+              "id": "kehidupan baru",
+              "en": "new life"
+            }
+          ],
+          "answer": 0,
+          "key": "review-470-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["toreba"],
+          "meaning": {
+            "id": "kalau memotret",
+            "en": "if (I) take (a photo)"
+          },
+          "choices": ["とれば", "来れば", "勉強すれば"],
+          "answer": 0,
+          "key": "review-474-l04"
         }
       ],
       "sessions": [
@@ -3150,17 +3138,17 @@
             "rev-write-a",
             "rev-listen",
             "rev-match-1",
-            "review-460-l04",
-            "review-472-l06",
+            "review-465-l04",
+            "review-477-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-464-l04",
-            "review-466-l02",
+            "review-469-l04",
+            "review-471-l02",
             "rev-write-a2",
-            "review-476-l06",
+            "review-481-l06",
             "rev-write-b2",
-            "review-465-l03",
-            "review-471-l02"
+            "review-470-l03",
+            "review-474-l04"
           ]
         }
       ]

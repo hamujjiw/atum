@@ -35,29 +35,29 @@ def s1(kanji):
           ('Pakai V(て)はじめて untuk hal yang baru terjadi atau baru disadari sesudah V.', 'Use V(te)はじめて for something that only happens or sinks in after V.'),
           ('Pakai はじめて sesudah bentuk て untuk arti "baru setelah …"', 'Use はじめて after the て form to mean "only after …"'),
           ('Baru setelah', 'Only after'),
-          ['kinkakuji', 'maiko', 'machiya', 'sunde', 'mimashita'], [
+          ['maiko', 'machiya', 'sunde', 'mimashita'], [
               ('{kyoto}に{come-te}はじめて{maiko}を{mimashita}', 'Baru setelah datang ke Kyoto, saya melihat maiko.', 'Only after coming to Kyoto did I see a maiko.'),
               ('{machiya}に{sunde}はじめて{futon}で{sleep-mashita}', 'Baru setelah tinggal di rumah kayu, saya tidur di futon.', 'Only after living in a townhouse did I sleep on a futon.'),
-              ('{kinkakuji}を{watch-te}はじめて{kyoto}が{like-na}になりました', 'Baru setelah melihat Kinkakuji, saya jadi suka Kyoto.', 'Only after seeing Kinkakuji did I come to love Kyoto.'),
               ('{japan}に{come-te}はじめて{snow}を{mimashita}', 'Baru setelah datang ke Jepang, saya melihat salju.', 'Only after coming to Japan did I see snow.'),
               ('{machiya}に{sunde}はじめて{kyoto}の{winter}の{samusa}が{understand-masu}', 'Baru setelah tinggal di rumah kayu, saya paham dinginnya musim dingin Kyoto.', 'Only after living in a townhouse do I understand how cold Kyoto winters are.'),
+              ('{kinkakuji}を{watch-te}はじめて{kyoto}が{like-na}になりました', 'Baru setelah melihat Kinkakuji, saya jadi suka Kyoto.', 'Only after seeing Kinkakuji did I come to love Kyoto.'),
           ])
     s.pat('te-irai', 'V(て)いらい',
           ('Pakai V(て)いらい untuk keadaan yang terus berlanjut sejak V.', 'Use V(te)いらい for a state that has continued ever since V.'),
           ('Pakai いらい sesudah bentuk て untuk arti "sejak …"', 'Use いらい after the て form to mean "ever since …"'),
           ('Sejak saat itu', 'Ever since'),
-          ['hikkoshite', 'kazu', 'odoroite', 'tokui'], [
+          ['hikkoshite', 'tokui'], [
               ('{kyoto}に{hikkoshite}いらい{every-day}{tea}を{drink-te-imasu}', 'Sejak pindah ke Kyoto, saya minum teh setiap hari.', 'Ever since moving to Kyoto, I drink tea every day.'),
               ('{machiya}に{sunde}いらい{neighborhood}の{person}と{often}{speak-masu}', 'Sejak tinggal di rumah kayu, saya sering bicara dengan tetangga.', 'Ever since living in a townhouse, I often talk with the neighbors.'),
-              ('{kyoto}に{come-te}いらい{temple}の{kazu}に{odoroite}います', 'Sejak datang ke Kyoto, saya terus kagum dengan jumlah kuilnya.', 'Ever since coming to Kyoto, I keep being amazed by the number of temples.'),
-              ('{kyoto}に{come-te}いらい{cooking}が{tokui}になりました', 'Sejak datang ke Kyoto, saya jadi jago masak.', 'Ever since coming to Kyoto, I have become good at cooking.'),
               ('{maiko}を{watch-te}いらい{kimono}に{kyoumi}があります', 'Sejak melihat maiko, saya tertarik pada kimono.', 'Ever since seeing a maiko, I have been into kimono.'),
+              ('{kyoto}に{come-te}いらい{cooking}が{tokui}になりました', 'Sejak datang ke Kyoto, saya jadi jago masak.', 'Ever since coming to Kyoto, I have become good at cooking.'),
+              ('{kyoto}に{come-te}いらい{temple}の{kazu}に{odoroite}います', 'Sejak datang ke Kyoto, saya terus kagum dengan jumlah kuilnya.', 'Ever since coming to Kyoto, I keep being amazed by the number of temples.'),
           ])
     s.pat('v-shika-nai', 'V(kamus)しかない',
           ('Pakai V(kamus)しかない kalau tidak ada pilihan lain selain V.', 'Use V(dictionary)しかない when there is no choice but V.'),
           ('Pakai しかありません sesudah bentuk kamus untuk arti "terpaksa …"', 'Use しかありません after the dictionary form to mean "have no choice but …"'),
           ('Tidak ada pilihan lain', 'No other choice'),
-          ['nai-v', 'shuuden'], [
+          ['nai-v', 'shuuden', 'kinkakuji', 'kazu', 'odoroite'], [
               ('{bus}が{come-nai}から{walk-v}しかありません', 'Busnya tidak datang, jadi terpaksa jalan kaki.', "The bus isn't coming, so I have no choice but to walk."),
               ('{map}が{nai-v}から{person}に{listen-v}しかありません', 'Tidak ada peta, jadi terpaksa bertanya ke orang.', "There's no map, so I have no choice but to ask someone."),
               ('{shuuden}が{nai-v}から{taxi}に{ride-v}しかありません', 'Kereta terakhir sudah tidak ada, jadi terpaksa naik taksi.', "There's no last train, so I have no choice but to take a taxi."),
