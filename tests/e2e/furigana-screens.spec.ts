@@ -33,7 +33,17 @@ async function setup(page: Page, config: (typeof CONFIGS)[number]) {
         if (id.startsWith('kanji:')) continue
         state.srs.items[id] = { lvl: 2, due: now + 1e9, ok: 3, ng: 0, last: now }
       }
-      for (const unit of stories) state.progress.units[unit] = { status: 'completed' }
+      for (const unit of stories) {
+        // Cerita N3 menempel ke Paw: terbuka begitu telapak Paw itu lulus, bukan dari status unit.
+        if (unit.startsWith('paw-')) {
+          state.progress.lessons[`${unit}:palm`] = {
+            completedAt: now,
+            bestAccuracy: 1,
+            sessionsDone: 1,
+            timesCompleted: 1,
+          }
+        } else state.progress.units[unit] = { status: 'completed' }
+      }
       state.user.settings.romaji = romaji
       state.user.settings.furigana = true
       localStorage.setItem('atum:v1', JSON.stringify(state))
