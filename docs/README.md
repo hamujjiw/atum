@@ -30,6 +30,7 @@ Daftar isi seluruh dokumen di `docs/`. Jika ada perbedaan antar dokumen, acuan y
 | [`Pemetaan_Okayama_N4_atum.md`](Pemetaan_Okayama_N4_atum.md) | Pemetaan Okayama (N4, Paw 37–60). |
 | [`Pemetaan_Kobe_N4_atum.md`](Pemetaan_Kobe_N4_atum.md) | Pemetaan Kobe (N4, Paw 61–84). |
 | [`Penyelarasan_Pola_N4_atum.md`](Penyelarasan_Pola_N4_atum.md) | Penyelarasan pola tata bahasa N4 antara Okayama dan Kobe. |
+| [`Penyelarasan_Pola_N3_atum.md`](Penyelarasan_Pola_N3_atum.md) | Penyelarasan pola tata bahasa N3 (Paw 85–156) dengan buku persiapan dan label level. |
 | [`Rancangan_N4_48_Paw_atum.md`](Rancangan_N4_48_Paw_atum.md) | Pemecahan N4 menjadi 48 Paw (Okayama 24 Paw + Kobe 24 Paw). |
 | [`Rancangan_N3_atum.md`](Rancangan_N3_atum.md) | Rancangan N3 72 Paw (Osaka, Kyoto, Nagoya; Paw 85–156). |
 | [`Pemetaan_Kota1_atum.md`](Pemetaan_Kota1_atum.md) | _Riwayat_: pemetaan awal Kota 1 (digantikan `Kurikulum_Kota1_atum.md` untuk Fukuoka). |
