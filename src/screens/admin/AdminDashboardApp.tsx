@@ -12,6 +12,8 @@ import {
 import { useDashboardDays, type DashboardOutletContext } from './adminContext'
 import { AdminGate } from './components/AdminGate'
 import { AdminLayout } from './components/AdminLayout'
+import { LoginSection } from './sections/LoginSection'
+import { OverviewSection } from './sections/OverviewSection'
 import styles from './AdminSection.module.css'
 
 function PlaceholderSection({ name }: { name: string }) {
@@ -80,8 +82,8 @@ export default function AdminDashboardApp() {
           {
             element: <DashboardShellRoute />,
             children: [
-              { index: true, element: <PlaceholderSection name="Ringkasan" /> },
-              { path: 'login', element: <PlaceholderSection name="Login" /> },
+              { index: true, element: <OverviewSection /> },
+              { path: 'login', element: <LoginSection /> },
               { path: 'progres', element: <PlaceholderSection name="Progres" /> },
               { path: 'latsol', element: <PlaceholderSection name="Latsol" /> },
               { path: 'saweria', element: <PlaceholderSection name="Saweria" /> },

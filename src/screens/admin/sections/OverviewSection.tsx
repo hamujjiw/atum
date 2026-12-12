@@ -1,0 +1,132 @@
+import { cx } from '@/lib/cx'
+import { adminDashboardService, type OverviewCohortRow } from '@/services/adminDashboard'
+import { useDashboardDays } from '../adminContext'
+import styles from '../AdminSection.module.css'
+import { DataTable, type DataColumn } from '../components/DataTable'
+import { KpiGrid } from '../components/KpiCard'
+import { MetricChart } from '../components/MetricChart'
+import { fmtNum, fmtRatioPct, fmtShortDay } from '../format'
+import { useAdminQuery } from '../useAdminQuery'
+
+const COHORT_COLUMNS: DataColumn<OverviewCohortRow>[] = [
+  {
+    key: 'week',
+    label: 'Minggu',
+    sortable: true,
+    sortValue: (row) => row.week,
+    searchText: (row) => `${row.week} ${fmtShortDay(row.week)}`,
+    render: (row) => fmtShortDay(row.week),
+  },
+  {
+    key: 'accounts',
+    label: 'Akun baru',
+    align: 'right',
+    sortable: true,
+    sortValue: (row) => row.accounts,
+    render: (row) => fmtNum(row.accounts),
+  },
+  {
+    key: 'd1',
+    label: 'Retensi D1',
+    align: 'right',
+    sortable: true,
+    sortValue: (row) => (row.d1Eligible ? row.d1Returned / row.d1Eligible : -1),
+    render: (row) => fmtRatioPct(row.d1Returned, row.d1Eligible),
+  },
+  {
+    key: 'd7',
+    label: 'Retensi D7',
+    align: 'right',
+    sortable: true,
+    sortValue: (row) => (row.d7Eligible ? row.d7Returned / row.d7Eligible : -1),
+    render: (row) => fmtRatioPct(row.d7Returned, row.d7Eligible),
+  },
+  {
+    key: 'd30',
+    label: 'Retensi D30',
+    align: 'right',
+    sortable: true,
+    sortValue: (row) => (row.d30Eligible ? row.d30Returned / row.d30Eligible : -1),
+    render: (row) => fmtRatioPct(row.d30Returned, row.d30Eligible),
+  },
+]
+
+export function OverviewSection() {
+  const days = useDashboardDays()
+  const { data, error } = useAdminQuery(`overview:${days}`, () =>
+    adminDashboardService.getOverview(days),
+  )
+
+  if (error && !data) {
+    return (
+      <div className={cx(styles.state, styles.error)} role="alert">
+        Gagal memuat data ringkasan.
+      </div>
+    )
+  }
+
+  if (!data) {
+    return (
+      <div className={styles.state} role="status">
+        Memuat ringkasan...
+      </div>
+    )
+  }
+
+  const { d1, d7, d30 } = data.retention
+
+  return (
+    <>
+      <KpiGrid
+        items={[
+          {
+            label: 'Aktif harian (DAU)',
+            value: fmtNum(data.dau),
+            sub: `WAU ${fmtNum(data.wau)} · MAU ${fmtNum(data.mau)}`,
+            tone: 'primary',
+          },
+          {
+            label: 'Pendaftar baru',
+            value: fmtNum(data.newSignups),
+            sub: `${days} hari · total ${fmtNum(data.totalAccounts)} akun`,
+          },
+          {
+            label: 'Retensi hari ke-1',
+            value: fmtRatioPct(d1.returned, d1.eligible),
+            sub: `${fmtNum(d1.returned)} dari ${fmtNum(d1.eligible)} akun`,
+            tone: 'success',
+          },
+          {
+            label: 'Retensi D7 · D30',
+            value: fmtRatioPct(d7.returned, d7.eligible),
+            sub: `Hari ke-30: ${fmtRatioPct(d30.returned, d30.eligible)}`,
+          },
+        ]}
+      />
+
+      <MetricChart
+        title="Aktivitas & pendaftar harian"
+        caption={`${days} hari terakhir`}
+        primaryLabel="Aktif harian"
+        secondaryLabel="Pendaftar baru"
+        data={data.dailySeries.map((point) => ({
+          key: point.day,
+          label: fmtShortDay(point.day),
+          value: point.active,
+          secondaryValue: point.signups,
+        }))}
+      />
+
+      <DataTable
+        title="Kohort retensi mingguan"
+        columns={COHORT_COLUMNS}
+        rows={data.cohorts}
+        rowKey={(row) => row.week}
+        defaultSortKey="week"
+        defaultSortDir="desc"
+        searchPlaceholder="Cari minggu..."
+        emptyText="Belum ada data kohort pada rentang ini."
+      />
+    </>
+  )
+}
