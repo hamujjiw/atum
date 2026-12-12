@@ -3,7 +3,8 @@ dari paw-*.json yang sudah ditulis. Semua soal milik atum sendiri: kalimat, peng
 Paw yang sudah lolos pemeriksa pedoman (G44), lalu disusun ulang dalam bentuk soal JLPT.
 
 - kosakata: baca kanji (bacaan kata bergaris) dan tulis kanji (tulisan kata bergaris) dari kata Paw berkanji.
-- tatabahasa: partikel atau bentuk yang masuk ke kurung, dari latihan isi partikel Paw yang melatih satu pola.
+- tatabahasa: N5 dan N4: partikel yang masuk ke kurung, dari latihan isi partikel Paw yang melatih satu pola. N3:
+  pola yang masuk ke kurung, empat pilihan, dari spesifikasi tulis tangan di latsol_pola.py (kalimat tetap kalimat Paw).
 - membaca: kalimat Paw tanpa furigana, pilih artinya.
 - mendengar: kalimat Paw diputar (bisa diulang dan diperlambat), pilih artinya.
 
@@ -16,6 +17,7 @@ import sys
 from itertools import zip_longest
 
 from ejaan import kana_of
+from latsol_pola import POLA
 from pattern_markers import MARKERS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,9 +25,9 @@ ROOT = os.path.normpath(os.path.join(HERE, '..', '..', 'content'))
 LEVELS = {'N5': (1, 36), 'N4': (37, 84), 'N3': (85, 156)}
 TYPES = ('kosakata', 'tatabahasa', 'membaca', 'mendengar')
 MIN_POOL = 40
-# Level yang pola Paw-nya belum punya penanda (pattern_markers.py hanya sampai Paw 52): isian kurung dianggap bagian
-# pola kalau jawabannya tertulis di judul pola, kalau tidak penjelasannya fungsi partikel yang mengisi kurung.
-TITLE_MATCH = frozenset({'N3'})
+# Level yang tata bahasanya soal pola (latsol_pola.py, empat pilihan), bukan isian partikel dari latihan Paw: partikel
+# dasar (は, の, に) setara N5, jadi N3 tidak boleh memakainya.
+POLA_LEVELS = frozenset({'N3'})
 # Bank arti yang kurang diisi kalimat latihan susun sampai sebanyak ini.
 FILL = 48
 KANJI_RE = re.compile(r'[一-鿿々]')
@@ -95,6 +97,11 @@ LOOKALIKE = {
     '戸': '声房', '残': '浅銭', '念': '今忘', '世': '也甘', '迎': '仰近',
 }
 
+# Tulisan sungguhan yang tidak ada di materi Paw tetapi tidak boleh jadi pengecoh tulis kanji karena juga benar: kata
+# lain berbacaan sama (放言 dibaca ほうげん seperti 方言) dan ejaan lain (坐った untuk 座った). Tambahkan di sini kalau
+# ada pengecoh baru yang ternyata kata sungguhan.
+REAL_SPELLINGS = frozenset({'放言', '坐った'})
+
 VOICED = dict(zip('かきくけこさしすせそたちつてとはひふへほ', 'がぎぐげござじずぜぞだぢづでどばびぶべぼ'))
 VOICED.update({v: k for k, v in list(VOICED.items())})
 SOKUON_NEXT = set('かきくけこさしすせそたちつてとぱぴぷぺぽ')
@@ -134,6 +141,46 @@ def sentence_of(drill):
     if drill['type'] == 'L06' and isinstance(drill.get('tokens'), list):
         return ''.join(drill['tokens'])
     return None
+
+
+def paw_sentences(last):
+    """Semua kalimat Paw 1 sampai `last`: {kalimat: {'keys': pola yang dilatihnya, 'meaning': arti Indonesia dan
+    Inggris}}. Dari latihan susun dan isi, kalimat dengar dan baca, dan contoh tulis; arti dari latihan dipakai dulu."""
+    drills, lines, writes = [], [], []
+
+    def walk(node):
+        if isinstance(node, dict):
+            if node.get('kind') == 'drill':
+                text = sentence_of(node)
+                if text and node['type'] in ('L06', 'L09') and isinstance(node.get('meaning'), dict):
+                    drills.append((text, node.get('trains'), node['meaning']))
+            elif node.get('kind') in ('listen', 'read'):
+                lines.extend((line['jp'], line.get('pattern'), line['meaning']) for line in node.get('lines', [])
+                             if line.get('jp') and isinstance(line.get('meaning'), dict))
+            elif node.get('kind') == 'write' and node.get('example'):
+                prompt = node['prompt']
+                writes.append((node['example'], node.get('target'),
+                               {lang: sentence_case(prompt[lang].split(': ', 1)[-1]) for lang in ('id', 'en')}))
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    for n in range(1, last + 1):
+        with open(os.path.join(ROOT, f'paw-{n:02d}.json'), encoding='utf-8') as f:
+            walk(json.load(f)['steps'])
+    found = {}
+    for text, key, meaning in [*drills, *lines, *writes]:
+        entry = found.setdefault(text, {'keys': set(), 'meaning': None})
+        if key:
+            entry['keys'].add(key)
+        entry['meaning'] = entry['meaning'] or meaning
+    return found
+
+
+def sentence_case(text):
+    return text[:1].upper() + text[1:]
 
 
 def shuffled(choices, answer, seed):
@@ -299,7 +346,8 @@ class Bank:
                                f'{spelling} is read {reading} and means “{meaning["en"]}”.')
         else:
             wrong = [w for w in dict.fromkeys(miswritings(spelling, len(stem), reading, reading_stem))
-                     if w != spelling and w not in self.spellings and w not in self.spellings_of.get(reading, ())]
+                     if w != spelling and w not in self.spellings and w not in self.spellings_of.get(reading, ())
+                     and w not in REAL_SPELLINGS]
             if len(wrong) < 3:
                 return None
             shown = text.replace(spelling, reading, 1)
@@ -314,7 +362,57 @@ class Bank:
         return {'id': qid, 'kind': kind, 'text': shown, 'mark': mark, 'choices': choices, 'answer': answer,
                 'paws': [n], 'why': why}
 
+    def pola(self):
+        """Tata bahasa level N3 ala JLPT, dari latsol_pola.py: kurung di pola yang diajarkan Paw, empat pilihan.
+        Kalimatnya kalimat Paw sungguhan; tiga pengecohnya ditulis tangan dan harus membuat kalimat yang salah."""
+        sentences = paw_sentences(self.last)
+        introduced = {}
+        for n in range(self.first, self.last + 1):
+            for key, pattern in self.paws[n]['patterns'].items():
+                if 'reason' in pattern:
+                    introduced.setdefault(key, n)
+        out, seen = [], set()
+        for n, key, marked, wrong in POLA:
+            at = f'Latihan soal {self.level} pola {key}'
+            parts = re.fullmatch(r'([^【】]*)【([^【】|]+)(?:\|([^【】|]+))?】([^【】]*)', marked)
+            if not parts or key in seen:
+                self.problems.append(f'{at}: kalimat harus punya satu 【jawaban】 dan satu soal per pola')
+                continue
+            seen.add(key)
+            before, written, kana, after = parts.groups()
+            sentence = before + written + after
+            answer = kana or written
+            entry = sentences.get(sentence)
+            if not entry or key not in entry['keys']:
+                self.problems.append(f'{at}: bukan kalimat Paw untuk pola ini: {sentence}')
+                continue
+            if introduced.get(key) != n:
+                self.problems.append(f'{at}: pola dikenalkan Paw {introduced.get(key)}, bukan Paw {n}')
+                continue
+            choices = [answer, *wrong]
+            if len(wrong) != 3 or len(set(choices)) != 4 or not all(2 <= len(c) <= 8 for c in choices):
+                self.problems.append(f'{at}: butuh tiga pengecoh berbeda, tiap pilihan 2 sampai 8 huruf')
+                continue
+            if not self.bare(sentence + ''.join(choices)) or LATIN_RE.search(sentence) or '{' in sentence:
+                self.problems.append(f'{at}: kanji belum diajarkan atau kalimat bermarkah')
+                continue
+            for c in wrong:
+                if c.startswith(answer) or answer.startswith(c):
+                    self.problems.append(f'{at}: pengecoh {c} berimpit dengan jawaban {answer}')
+                elif before + c + after in sentences:
+                    self.problems.append(f'{at}: pengecoh {c} membuat kalimat yang ada di Paw (G44)')
+            pattern = self.paws[n]['patterns'][key]
+            reason, meaning = pattern['reason'], entry['meaning']
+            why = self.explain(f'{reason["id"]} Artinya: {meaning["id"]}', f'{reason["en"]} It means: {meaning["en"]}')
+            qid = f'{self.prefix}-pola-{key}'
+            shown, index = shuffled(choices, 0, qid)
+            out.append({'id': qid, 'kind': 'pilih', 'text': before + BLANK + after, 'choices': shown,
+                        'answer': index, 'paws': [n], 'why': why})
+        return out
+
     def tatabahasa(self):
+        if self.level in POLA_LEVELS:
+            return self.pola()
         out, seen = [], set()
         for n, drill in self.own_drills():
             if drill['type'] != 'L09' or not drill.get('trains'):
@@ -354,15 +452,10 @@ class Bank:
     def blank_pattern(self, drill, n):
         """Penjelasan isian kurung: alasan pola latihannya kalau penandanya mengenai kurung, kalau tidak fungsi
         partikel yang mengisi kurung, supaya penjelasan tidak membahas bagian kalimat lain."""
-        answer = drill['choices'][drill['answer']]
         found = self.pattern(drill['trains'], n)
-        if found:
-            covered = self.covers(found[0], drill['trains'], drill)
-            if covered is None and self.level in TITLE_MATCH:
-                covered = answer in found[1].get('title', '')
-            if covered is not False:
-                return found[0], found[1]['reason']
-        reason = PARTICLE_WHY.get(answer)
+        if found and self.covers(found[0], drill['trains'], drill) is not False:
+            return found[0], found[1]['reason']
+        reason = PARTICLE_WHY.get(drill['choices'][drill['answer']])
         return (n, reason) if reason else None
 
     @staticmethod
