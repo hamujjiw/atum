@@ -36,7 +36,7 @@ test.describe('Dashboard Admin (1280 & 375)', () => {
       expect(count).toBeGreaterThanOrEqual(item.kpiMin)
       expect(count).toBeLessThanOrEqual(item.kpiMax)
 
-      const rowCount = await page.locator('table tbody tr').count()
+      const rowCount = await page.locator('table:not(.sr-only) tbody tr').count()
       expect(rowCount).toBeGreaterThan(0)
       expect(rowCount).toBeLessThanOrEqual(20)
 
@@ -53,15 +53,15 @@ test.describe('Dashboard Admin (1280 & 375)', () => {
     await expect(page).toHaveURL(/\/login\?hari=90/)
 
     // Tabel Login: email tersamar, maksimal 20 baris per halaman, bisa urut dan cari.
-    await expect(page.locator('table tbody tr')).toHaveCount(20)
-    const firstEmail = await page.locator('table tbody tr td').nth(1).textContent()
-    expect(firstEmail).toContain('***@')
+    await expect(page.getByRole('heading', { name: 'Login terbaru' })).toBeVisible()
+    await expect(page.locator('table:not(.sr-only) tbody tr')).toHaveCount(20)
+    await expect(page.locator('table:not(.sr-only) tbody tr td').nth(1)).toContainText('***@')
 
     await page.getByRole('button', { name: 'Berikutnya' }).click()
-    await expect(page.locator('table tbody tr')).toHaveCount(8)
+    await expect(page.locator('table:not(.sr-only) tbody tr')).toHaveCount(8)
 
     await page.getByPlaceholder('Cari email atau metode...').fill('ha***')
-    await expect(page.locator('table tbody tr').first()).toContainText('ha***')
+    await expect(page.locator('table:not(.sr-only) tbody tr').first()).toContainText('ha***')
 
     await page.getByRole('button', { name: /Metode/ }).click()
     await expect(page.locator('th[aria-sort="descending"], th[aria-sort="ascending"]')).toHaveCount(

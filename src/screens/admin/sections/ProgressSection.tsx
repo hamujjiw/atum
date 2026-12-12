@@ -168,6 +168,7 @@ export function ProgressSection() {
         { value: 'hardest', label: 'Soal tersulit' },
       ]}
       onChange={setTableMode}
+      className={styles.modeSeg}
     />
   )
 

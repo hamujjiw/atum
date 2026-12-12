@@ -111,6 +111,7 @@ export function AdminLayout({
             value={days}
             options={DAYS_OPTIONS.map((value) => ({ value, label: `${value} hari` }))}
             onChange={onDaysChange}
+            className={styles.rangeSeg}
           />
         </header>
 

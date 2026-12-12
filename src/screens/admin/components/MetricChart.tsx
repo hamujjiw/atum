@@ -27,8 +27,8 @@ interface MetricChartProps {
 
 const SVG_W = 860
 const SVG_H = 220
-const PAD_L = 48
-const PAD_R = 16
+const PAD_L = 64
+const PAD_R = 18
 const PAD_T = 16
 const PAD_B = 34
 const PLOT_W = SVG_W - PAD_L - PAD_R
@@ -163,7 +163,10 @@ export function MetricChart({
                   : Math.max(3, (item.secondaryValue / max) * PLOT_H)
                 : 0
             const y2 = PAD_T + PLOT_H - h2
-            const showLabel = idx % labelStep === 0 || idx === data.length - 1
+            const lastIdx = data.length - 1
+            const showLabel =
+              idx === lastIdx ||
+              (idx % labelStep === 0 && lastIdx - idx >= Math.max(2, Math.ceil(labelStep * 0.65)))
 
             return (
               <g
