@@ -12,4 +12,5 @@ export const reportService: ReportService = {
   async listFeedback() {
     return { items: [], hasMore: false }
   },
+  async recordBukuPawDownload() {},
 }

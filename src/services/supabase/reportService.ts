@@ -47,5 +47,15 @@ export function createCloudReports(supabase: SupabaseClient): ReportService {
       }))
       return { items, hasMore }
     },
+    async recordBukuPawDownload(pawId: string) {
+      if (!/^paw-\d{2,3}$/.test(pawId)) return
+      try {
+        const { data } = await supabase.auth.getSession()
+        if (!data.session) return
+        await supabase.from('buku_paw_downloads').insert({ paw_id: pawId })
+      } catch {
+        // Pencatatan statistik tidak pernah menghalangi unduhan pengguna.
+      }
+    },
   }
 }

@@ -7,6 +7,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      buku_paw_downloads: {
+        Row: {
+          created_at: string
+          id: number
+          paw_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: never
+          paw_id: string
+          user_id?: string
+        }
+        Update: Partial<Database['public']['Tables']['buku_paw_downloads']['Insert']>
+        Relationships: []
+      }
+      client_errors: {
+        Row: {
+          app_version: string
+          created_at: string
+          id: number
+          kind: string
+          message: string
+          route: string
+        }
+        Insert: {
+          app_version?: string
+          created_at?: string
+          id?: never
+          kind: string
+          message: string
+          route?: string
+        }
+        Update: Partial<Database['public']['Tables']['client_errors']['Insert']>
+        Relationships: []
+      }
       content_reports: {
         Row: {
           app_version: string
@@ -65,6 +101,50 @@ export type Database = {
           user_id: string
         }
         Update: Partial<Database['public']['Tables']['admins']['Insert']>
+        Relationships: []
+      }
+      login_events: {
+        Row: {
+          id: number
+          logged_in_at: string
+          provider: string
+          user_id: string
+        }
+        Insert: {
+          id?: never
+          logged_in_at?: string
+          provider?: string
+          user_id: string
+        }
+        Update: Partial<Database['public']['Tables']['login_events']['Insert']>
+        Relationships: []
+      }
+      saweria_donations: {
+        Row: {
+          amount_net: number
+          amount_raw: number
+          created_at: string
+          currency: string
+          donated_at: string
+          id: number
+          message: string
+          saweria_id: string
+          source: string
+          supporter_label: string
+        }
+        Insert: {
+          amount_net: number
+          amount_raw: number
+          created_at?: string
+          currency?: string
+          donated_at: string
+          id?: never
+          message?: string
+          saweria_id: string
+          source?: string
+          supporter_label?: string
+        }
+        Update: Partial<Database['public']['Tables']['saweria_donations']['Insert']>
         Relationships: []
       }
       profiles: {
@@ -146,6 +226,43 @@ export type Database = {
     }
     Views: { [_ in never]: never }
     Functions: {
+      admin_dash_buku_paw: { Args: { p_days?: number }; Returns: Json }
+      admin_dash_health: {
+        Args: {
+          p_days?: number
+          p_dir?: string
+          p_page?: number
+          p_page_size?: number
+          p_search?: string
+          p_sort?: string
+        }
+        Returns: Json
+      }
+      admin_dash_latsol: { Args: { p_days?: number }; Returns: Json }
+      admin_dash_logins: {
+        Args: {
+          p_days?: number
+          p_dir?: string
+          p_page?: number
+          p_page_size?: number
+          p_search?: string
+          p_sort?: string
+        }
+        Returns: Json
+      }
+      admin_dash_overview: { Args: { p_days?: number }; Returns: Json }
+      admin_dash_progress: { Args: { p_days?: number }; Returns: Json }
+      admin_dash_saweria: {
+        Args: {
+          p_days?: number
+          p_dir?: string
+          p_page?: number
+          p_page_size?: number
+          p_search?: string
+          p_sort?: string
+        }
+        Returns: Json
+      }
       admin_retention: { Args: never; Returns: Json }
       delete_account: { Args: never; Returns: undefined }
     }

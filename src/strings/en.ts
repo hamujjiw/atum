@@ -1879,6 +1879,7 @@ export const t: Strings = {
     backToAccount: 'Back to my account',
     adminChatUnit: (code: string) => `Unit ${code}`,
     adminLetters: 'Letters',
+    adminDashboardOpen: 'Admin Dashboard',
     adminFeedbackOpen: 'Read feedback',
     adminFeedbackTitle: 'Feedback',
     adminFeedbackEmpty: 'No feedback yet.',
@@ -2163,7 +2164,7 @@ export const t: Strings = {
       },
       {
         title: 'Where it’s stored',
-        body: 'Without an account, study progress stays in your browser and is not synced to a server. With an account, progress is also stored in Supabase’s Seoul region, South Korea. Access to study data is restricted to its owner’s account. Offline changes sync when you reconnect. Feedback sent from Settings or from the one-time invitation in the app is stored in Supabase with the app version and language, plus the account ID when the sender is signed in, and summarized once a day to atum’s inbox through Resend.',
+        body: 'Without an account, study progress stays in your browser and is not synced to a server. With an account, progress is also stored in Supabase’s Seoul region, South Korea. Access to study data is restricted to its owner’s account. Offline changes sync when you reconnect. Feedback sent from Settings or from the one-time invitation in the app is stored in Supabase with the app version and language, plus the account ID when the sender is signed in, and summarized once a day to atum’s inbox through Resend. For admin statistics, Supabase also records account sign-in times, Buku Paw downloads per account, and app errors without identity from signed-in accounts (type, short message, page, and version).',
       },
       {
         title: 'Device storage',
@@ -2190,7 +2191,7 @@ export const t: Strings = {
         body: 'If the way atum stores or uses your data changes, this page will be updated first, along with the date the change takes effect.',
       },
     ],
-    privacyEffective: 'Updated November 30, 2026',
+    privacyEffective: 'Updated December 12, 2026',
   },
 
   status: {
