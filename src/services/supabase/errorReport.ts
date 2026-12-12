@@ -20,14 +20,20 @@ function sendClientError(kind: ClientErrorKind, rawMessage: unknown) {
   seen.add(dedupeKey)
   sentCount += 1
 
-  void supabase
-    .from('client_errors')
-    .insert({
-      kind,
-      message,
-      route,
-      app_version: __APP_VERSION__.slice(0, 20),
-    })
+  const client = supabase
+  // Tamu tidak pernah dikirim ke server: hanya akun yang sedang masuk yang mencatat error.
+  void client.auth
+    .getSession()
+    .then(({ data }) =>
+      data.session
+        ? client.from('client_errors').insert({
+            kind,
+            message,
+            route,
+            app_version: __APP_VERSION__.slice(0, 20),
+          })
+        : undefined,
+    )
     .then(
       () => undefined,
       () => undefined,

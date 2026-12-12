@@ -39,8 +39,13 @@ begin
     else 'other'
   end;
 
-  insert into public.login_events (user_id, provider, logged_in_at)
-  values (new.id, norm_provider, new.last_sign_in_at);
+  -- Pencatatan statistik tidak boleh menggagalkan login: error apa pun di sini ditelan.
+  begin
+    insert into public.login_events (user_id, provider, logged_in_at)
+    values (new.id, norm_provider, new.last_sign_in_at);
+  exception when others then
+    null;
+  end;
 
   return new;
 end;
@@ -115,7 +120,7 @@ create index buku_paw_downloads_paw_idx on public.buku_paw_downloads (paw_id, cr
 
 comment on table public.buku_paw_downloads is 'Jumlah unduhan PDF Buku Paw per akun; hanya bisa ditambah oleh pemiliknya dan dibaca admin lewat RPC.';
 
--- 4. Catatan error klien ringan tanpa data pribadi (tanpa user_id, email, maupun IP).
+-- 4. Catatan error klien ringan tanpa data pribadi (tanpa user_id, email, maupun IP), hanya dari akun yang masuk.
 create table public.client_errors (
   id bigint generated always as identity primary key,
   kind text not null check (kind in ('error', 'unhandledrejection', 'preload', 'sync')),
@@ -128,7 +133,7 @@ create table public.client_errors (
 alter table public.client_errors enable row level security;
 
 create policy "Aplikasi mencatat error klien tanpa identitas" on public.client_errors
-  for insert to anon, authenticated with check (true);
+  for insert to authenticated with check (true);
 
 create function public.limit_client_errors()
 returns trigger

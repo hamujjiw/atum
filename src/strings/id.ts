@@ -2191,7 +2191,7 @@ export const t = {
       },
       {
         title: 'Tempat penyimpanan',
-        body: 'Tanpa akun, progres belajar disimpan di browser dan tidak disinkronkan ke server. Dengan akun, progres juga disimpan di Supabase, wilayah Seoul, Korea Selatan. Akses data belajar dibatasi ke akun pemiliknya. Perubahan saat offline dikirim setelah tersambung kembali. Saran dan kritik yang dikirim dari Pengaturan atau dari ajakan yang tampil sekali di aplikasi disimpan di Supabase bersama versi aplikasi dan bahasa, serta ID akun bila pengirim sedang masuk, dan diringkas sekali sehari ke kotak masuk atum melalui Resend.',
+        body: 'Tanpa akun, progres belajar disimpan di browser dan tidak disinkronkan ke server. Dengan akun, progres juga disimpan di Supabase, wilayah Seoul, Korea Selatan. Akses data belajar dibatasi ke akun pemiliknya. Perubahan saat offline dikirim setelah tersambung kembali. Saran dan kritik yang dikirim dari Pengaturan atau dari ajakan yang tampil sekali di aplikasi disimpan di Supabase bersama versi aplikasi dan bahasa, serta ID akun bila pengirim sedang masuk, dan diringkas sekali sehari ke kotak masuk atum melalui Resend. Untuk statistik admin, Supabase juga mencatat waktu masuk akun, unduhan Buku Paw per akun, dan error aplikasi tanpa identitas dari akun yang masuk (jenis, pesan singkat, halaman, dan versi).',
       },
       {
         title: 'Penyimpanan perangkat',
@@ -2218,7 +2218,7 @@ export const t = {
         body: 'Kalau cara atum menyimpan atau memakai datamu berubah, halaman ini akan diperbarui lebih dulu beserta tanggal berlakunya.',
       },
     ],
-    privacyEffective: 'Diperbarui 30 November 2026',
+    privacyEffective: 'Diperbarui 12 Desember 2026',
   },
 
   status: {

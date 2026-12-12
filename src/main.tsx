@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { isDashboardHost } from './domain/adminDashboardHost'
 import '@fontsource/plus-jakarta-sans/latin-600.css'
 import '@fontsource/plus-jakarta-sans/latin-700.css'
 import '@fontsource/plus-jakarta-sans/latin-800.css'
@@ -36,7 +37,8 @@ window.addEventListener('vite:preloadError', (event) => {
 // Render pertama hanya menunggu kode aplikasi. Indeks suara (sekitar 1,7 MB) mulai diambil bersamaan, tapi ditunggu
 // rute sesi lewat `voiceGate` di router dan oleh useDueReview, bukan di sini, supaya layar pertama tidak tertahan.
 // scripts/check-first-load.mjs menjaga muatan sebelum render pertama tetap di bawah batas.
-void import('./services/local/voicePack')
+// Dashboard admin tidak memutar suara, jadi indeks suara tidak perlu diambil di sana.
+if (!isDashboardHost()) void import('./services/local/voicePack')
 const { default: Entry } = await (__MAINTENANCE_LOCK__
   ? import('./app/Maintenance')
   : import('./app/NormalApp'))
