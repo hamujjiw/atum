@@ -324,11 +324,12 @@ for (const [file, pack] of [
         else addSpoken(jp, who, pack)
       if (question.spoken) for (const choice of question.choices) addSpoken(choice, 'me', pack)
     }
-// Latihan soal mendengar N5 dan N4 (paket 152 dan 153): kalimat soal dengan suara soal pelajaran, versi biasa dan pelan karena
+// Latihan soal mendengar N5, N4, dan N3 (paket 152, 153, dan 155): kalimat soal dengan suara soal pelajaran, versi biasa dan pelan karena
 // bisa diulang dan diperlambat.
 for (const [file, pack] of [
   ['content/latsol-n5.json', 152],
   ['content/latsol-n4.json', 153],
+  ['content/latsol-n3.json', 155],
 ])
   for (const question of read(file).pools.mendengar)
     for (const { jp } of question.audio) [false, true].forEach((slow) => add(jp, slow, pack))

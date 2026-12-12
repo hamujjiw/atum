@@ -26,7 +26,7 @@ const LEVELS = ['N5', 'N4', 'N3', ...UPCOMING_LEVELS] as const
 type JlptLevel = (typeof LEVELS)[number]
 
 /**
- * JLPT: pilih level, lalu Latihan soal (N5 dan N4) dan simulasi: penjelasan singkat, mulai, dan contoh soal. Level yang kotanya belum rilis
+ * JLPT: pilih level, lalu Latihan soal dan simulasi: penjelasan singkat, mulai, dan contoh soal. Level yang kotanya belum rilis
  * (`simulationReleased`) hanya untuk admin. Level yang kotanya belum dibuat (N2, `UPCOMING_LEVELS`) terkunci untuk semua
  * orang dan berisi ajakan Feed Atum.
  */
@@ -56,7 +56,7 @@ export function JlptRoute() {
         />
         {simLevel && ready ? (
           <>
-            {simLevel !== 'N3' && <LatsolBlock level={simLevel} />}
+            <LatsolBlock level={simLevel} />
             <SimulationPanel key={simLevel} level={simLevel} />
           </>
         ) : (

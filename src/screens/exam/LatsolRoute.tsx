@@ -10,6 +10,7 @@ import { simulationReleased } from '@/domain/examMode'
 import { kanaPassed } from '@/domain/kanaGate'
 import { examChoiceSize, examTextSize, JP_TOKEN } from '@/domain/layoutScale'
 import {
+  isLatsolLevel,
   isLatsolType,
   latsolAttempt,
   latsolSet,
@@ -36,15 +37,14 @@ const BLANK = '（　）'
 
 /**
  * Latihan soal JLPT: set 10 soal tanpa waktu, satu per satu, dengan penjelasan Indonesia dan Inggris setelah tiap
- * jawaban. Terbuka untuk tamu dan pengguna baru; levelnya mengikuti rilis simulasi (N3 belum ada).
+ * jawaban. Terbuka untuk tamu dan pengguna baru; levelnya mengikuti rilis simulasi.
  */
 export function LatsolRoute() {
   const params = useParams()
   const admin = useAdmin()
   const level = params.level?.toUpperCase()
   const type = params.type
-  if ((level !== 'N5' && level !== 'N4') || !isLatsolType(type))
-    return <Navigate to="/ujian/jlpt" replace />
+  if (!isLatsolLevel(level) || !isLatsolType(type)) return <Navigate to="/ujian/jlpt" replace />
   if (!admin && !simulationReleased(level)) return <Navigate to="/ujian/jlpt" replace />
   return <LatsolLoader key={`${level}-${type}`} level={level} type={type} />
 }

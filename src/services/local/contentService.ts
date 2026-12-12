@@ -306,9 +306,11 @@ export const contentService: ContentService = {
   },
   async getLatsol(level = 'N5') {
     const content =
-      level === 'N4'
-        ? await import('../../../content/latsol-n4.json')
-        : await import('../../../content/latsol-n5.json')
+      level === 'N3'
+        ? await import('../../../content/latsol-n3.json')
+        : level === 'N4'
+          ? await import('../../../content/latsol-n4.json')
+          : await import('../../../content/latsol-n5.json')
     const latsol = content.default as unknown as LatsolContent
     const english =
       translator ??

@@ -1042,7 +1042,7 @@ if (existsSync(voiceIndex)) {
       for (const key of lines) if (!(key in clips)) letterMissing.push(`${question.id}: ${key}`)
     }
   // Latihan soal mendengar bisa diulang dan diperlambat: tiap kalimat wajib punya klip biasa dan pelan.
-  for (const file of ['latsol-n5.json', 'latsol-n4.json'])
+  for (const file of ['latsol-n5.json', 'latsol-n4.json', 'latsol-n3.json'])
     for (const question of read(file).pools.mendengar)
       for (const line of question.audio ?? [])
         for (const slow of [false, true]) {

@@ -1,9 +1,10 @@
-// Latihan soal JLPT N5 dan N4 (content/latsol-*.json, dibuat tools/content-generator/latsol.py): ukuran bank, bentuk
+// Latihan soal JLPT N5, N4, dan N3 (content/latsol-*.json, dibuat tools/content-generator/latsol.py): ukuran bank, bentuk
 // soal, Paw sumber, penjelasan Indonesia beserta terjemahan Inggrisnya, dan G44 (pengecoh mirip, tidak ada dua jawaban
-// benar). Mengembalikan daftar galat.
+// benar). Tata bahasa N3 soal pola, bukan isian partikel dasar: empat pilihan, jawaban bukan partikel dasar, kalimat
+// jawabannya kalimat Paw dan kalimat dengan tiap pengecoh bukan kalimat Paw. Mengembalikan daftar galat.
 import { existsSync, readFileSync } from 'node:fs'
 
-const LEVELS = { N5: [1, 36], N4: [37, 84] }
+const LEVELS = { N5: [1, 36], N4: [37, 84], N3: [85, 156] }
 const KINDS = {
   kosakata: ['baca', 'tulis'],
   tatabahasa: ['pilih'],
@@ -13,9 +14,73 @@ const KINDS = {
 const MIN_POOL = 40
 const BLANK = '（　）'
 const JAPANESE = /[぀-ヿ一-鿿]/
+const KANJI = /[一-鿿々]/
+const KANA_ONLY = /^[ぁ-ゖー]+$/
+const trailingKana = (text) => text.match(/[ぁ-ゖー]*$/)[0]
+// Level yang tata bahasanya soal pola (latsol_pola.py): partikel dasar setara N5, jadi tidak boleh jadi jawaban.
+const POLA_LEVELS = new Set(['N3'])
+const POLA_CHOICES = 4
+const BASIC_PARTICLES = new Set([...'はがをにでとのもへやか', ...['から', 'まで', 'より']])
 
 const shapeOf = (q) => `${q.kind}|${q.text}|${q.audio?.[0]?.jp ?? ''}|${q.mark ?? ''}`
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'))
+
+// Semua kalimat Paw (latihan susun dan isi, kalimat dengar dan baca, contoh tulis), untuk memeriksa soal pola.
+function collectSentences(node, found) {
+  if (Array.isArray(node)) {
+    for (const value of node) collectSentences(value, found)
+    return
+  }
+  if (!node || typeof node !== 'object') return
+  if (node.kind === 'drill') {
+    if (node.type === 'L02' || node.type === 'L03') found.add(node.jp)
+    else if (node.type === 'L09') found.add(node.before + node.choices[node.answer] + node.after)
+    else if (node.type === 'L06' && Array.isArray(node.tokens)) found.add(node.tokens.join(''))
+  } else if (node.kind === 'listen' || node.kind === 'read') {
+    for (const line of node.lines ?? []) if (line.jp) found.add(line.jp)
+  } else if (node.kind === 'write' && node.example) found.add(node.example)
+  for (const value of Object.values(node)) collectSentences(value, found)
+}
+
+// Soal pola N3: kurung diisi pola yang diajarkan Paw. Kalimat dengan jawabannya harus kalimat Paw (jawaban boleh
+// berbentuk kana dari tulisan kanjinya), dan kalimat dengan tiap pengecoh tidak boleh ada di Paw (G44: hanya satu
+// jawaban benar).
+function polaProblems(q, at, sentences, readingsOf, spellingsOf) {
+  const problems = []
+  const answer = q.choices?.[q.answer]
+  if (q.choices?.length !== POLA_CHOICES)
+    problems.push(
+      `${at}: soal pola ${POLA_CHOICES} pilihan seperti JLPT, bukan ${q.choices?.length}`,
+    )
+  if (BASIC_PARTICLES.has(answer))
+    problems.push(`${at}: jawaban ${answer} partikel dasar (setara N5), bukan pola N3`)
+  if (q.paws?.length !== 1 || q.paws[0] < LEVELS.N3[0])
+    problems.push(`${at}: pola harus dikenalkan Paw ${LEVELS.N3[0]} sampai ${LEVELS.N3[1]}`)
+  const [before = '', after = ''] = q.text.split(BLANK)
+  const fits = [...sentences].filter(
+    (sentence) =>
+      sentence.length > before.length + after.length &&
+      sentence.startsWith(before) &&
+      sentence.endsWith(after),
+  )
+  // Pola yang di Paw bertulisan kanji (最中に, 向け, 合う) dipilihkan dalam kana supaya tulisannya tidak membocorkan
+  // jawaban: jawaban kana dengan okurigana yang sama. Bacaannya ditulis tangan di latsol_pola.py.
+  const same = (written) =>
+    written === answer ||
+    readingsOf.get(written)?.has(answer) ||
+    spellingsOf.get(answer)?.has(written) ||
+    (KANJI.test(written) && KANA_ONLY.test(answer) && answer.endsWith(trailingKana(written)))
+  if (!fits.some((sentence) => same(sentence.slice(before.length, sentence.length - after.length))))
+    problems.push(`${at}: kalimat dengan jawaban ${answer} bukan kalimat Paw`)
+  for (const choice of q.choices ?? []) {
+    if (choice === answer) continue
+    if (choice.startsWith(answer) || answer.startsWith(choice))
+      problems.push(`${at}: pengecoh ${choice} berimpit dengan jawaban ${answer} (G44)`)
+    if (sentences.has(before + choice + after))
+      problems.push(`${at}: pengecoh ${choice} membuat kalimat yang ada di Paw (G44)`)
+  }
+  return problems
+}
 
 export function checkLatsol() {
   const problems = []
@@ -29,10 +94,15 @@ export function checkLatsol() {
     spellingsOf.set(reading, (spellingsOf.get(reading) ?? new Set()).add(spelling))
   }
   for (const item of read('content/items.json')) know(item.jp, item.kana)
-  for (let n = 1; n <= LEVELS.N4[1]; n += 1)
-    for (const word of read(`content/paw-${String(n).padStart(2, '0')}.json`).words ?? [])
+  const sentences = new Set()
+  for (let n = 1; n <= LEVELS.N3[1]; n += 1) {
+    const paw = read(`content/paw-${String(n).padStart(2, '0')}.json`)
+    for (const word of paw.words ?? [])
       for (const spelling of word.spellings ?? []) know(spelling, word.jp)
-  for (const [level, [, last]] of Object.entries(LEVELS)) {
+    collectSentences(paw.steps, sentences)
+  }
+  const levels = Object.entries(LEVELS)
+  for (const [index, [level, [, last]]] of levels.entries()) {
     const file = `content/latsol-${level.toLowerCase()}.json`
     if (!existsSync(new URL(`../${file}`, import.meta.url))) {
       problems.push(`${file} tidak ada; jalankan python3 tools/content-generator/build.py`)
@@ -40,7 +110,10 @@ export function checkLatsol() {
     }
     const latsol = read(file)
     const ids = new Set()
-    const earlier = level === 'N4' ? read('content/latsol-n5.json').pools : null
+    // Level yang lebih rendah: soal yang sama tidak boleh muncul lagi di level ini.
+    const earlier = levels
+      .slice(0, index)
+      .map(([name]) => ({ name, pools: read(`content/latsol-${name.toLowerCase()}.json`).pools }))
     for (const [type, kinds] of Object.entries(KINDS)) {
       const pool = latsol.pools[type] ?? []
       if (pool.length < MIN_POOL)
@@ -53,8 +126,9 @@ export function checkLatsol() {
         if (!kinds.includes(q.kind)) problems.push(`${at}: jenis ${q.kind} bukan untuk ${type}`)
         const shape = shapeOf(q)
         if (shapes.has(shape)) problems.push(`${at}: soal kembar di bank ${type}`)
-        if (earlier?.[type]?.some((other) => shapeOf(other) === shape))
-          problems.push(`${at}: soal sama dengan Latihan soal N5`)
+        for (const { name, pools } of earlier)
+          if (pools[type]?.some((other) => shapeOf(other) === shape))
+            problems.push(`${at}: soal sama dengan Latihan soal ${name}`)
         shapes.add(shape)
         if (!Array.isArray(q.choices) || q.choices.length < 3 || q.choices.length > 4)
           problems.push(`${at}: pilihan harus 3 atau 4`)
@@ -74,6 +148,8 @@ export function checkLatsol() {
         if (q.mark && !q.text.includes(q.mark)) problems.push(`${at}: bagian bergaris tidak ada`)
         if (q.kind === 'pilih' && !q.text.includes(BLANK))
           problems.push(`${at}: kalimat tata bahasa tanpa kurung`)
+        else if (q.kind === 'pilih' && POLA_LEVELS.has(level))
+          problems.push(...polaProblems(q, at, sentences, readingsOf, spellingsOf))
         if (q.kind === 'dengarArti' && (q.text || !q.audio?.length))
           problems.push(`${at}: soal mendengar harus rekaman tanpa teks`)
         if (q.kind === 'bacaArti' && !q.text) problems.push(`${at}: soal membaca tanpa kalimat`)

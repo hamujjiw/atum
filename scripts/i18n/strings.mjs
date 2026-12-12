@@ -132,7 +132,7 @@ export function collectContentStrings(root = 'content') {
     read(join('exams', file)).questions.forEach(question)
   for (const group of read('placement.json').kosakata) group.questions.forEach(question)
   // Latihan soal JLPT: penjelasan dan pilihan arti (pilihan Jepang dilewati `choice`).
-  for (const file of ['latsol-n5.json', 'latsol-n4.json'])
+  for (const file of ['latsol-n5.json', 'latsol-n4.json', 'latsol-n3.json'])
     for (const pool of Object.values(read(file).pools))
       for (const q of pool) {
         add(q.why, 'explanation')
