@@ -1,7 +1,7 @@
 // Latihan soal JLPT N5, N4, dan N3 (content/latsol-*.json, dibuat tools/content-generator/latsol.py): ukuran bank, bentuk
 // soal, Paw sumber, penjelasan Indonesia beserta terjemahan Inggrisnya, dan G44 (pengecoh mirip, tidak ada dua jawaban
-// benar). Tata bahasa N3 soal pola, bukan isian partikel dasar: empat pilihan, jawaban bukan partikel dasar, kalimat
-// jawabannya kalimat Paw dan kalimat dengan tiap pengecoh bukan kalimat Paw. Mengembalikan daftar galat.
+// benar). Tata bahasa N4 dan N3 soal pola, bukan isian partikel dasar: empat pilihan, jawaban bukan partikel dasar,
+// kalimat jawabannya kalimat Paw dan kalimat dengan tiap pengecoh bukan kalimat Paw. Mengembalikan daftar galat.
 import { existsSync, readFileSync } from 'node:fs'
 
 const LEVELS = { N5: [1, 36], N4: [37, 84], N3: [85, 156] }
@@ -18,7 +18,7 @@ const KANJI = /[一-鿿々]/
 const KANA_ONLY = /^[ぁ-ゖー]+$/
 const trailingKana = (text) => text.match(/[ぁ-ゖー]*$/)[0]
 // Level yang tata bahasanya soal pola (latsol_pola.py): partikel dasar setara N5, jadi tidak boleh jadi jawaban.
-const POLA_LEVELS = new Set(['N3'])
+const POLA_LEVELS = new Set(['N4', 'N3'])
 const POLA_CHOICES = 4
 const BASIC_PARTICLES = new Set([...'はがをにでとのもへやか', ...['から', 'まで', 'より']])
 
@@ -42,10 +42,10 @@ function collectSentences(node, found) {
   for (const value of Object.values(node)) collectSentences(value, found)
 }
 
-// Soal pola N3: kurung diisi pola yang diajarkan Paw. Kalimat dengan jawabannya harus kalimat Paw (jawaban boleh
-// berbentuk kana dari tulisan kanjinya), dan kalimat dengan tiap pengecoh tidak boleh ada di Paw (G44: hanya satu
-// jawaban benar).
-function polaProblems(q, at, sentences, readingsOf, spellingsOf) {
+// Soal pola N4 dan N3: kurung diisi pola yang diajarkan Paw level itu. Kalimat dengan jawabannya harus kalimat Paw
+// (jawaban boleh berbentuk kana dari tulisan kanjinya), dan kalimat dengan tiap pengecoh tidak boleh ada di Paw (G44:
+// hanya satu jawaban benar).
+function polaProblems(q, at, sentences, readingsOf, spellingsOf, [first, last]) {
   const problems = []
   const answer = q.choices?.[q.answer]
   if (q.choices?.length !== POLA_CHOICES)
@@ -53,9 +53,9 @@ function polaProblems(q, at, sentences, readingsOf, spellingsOf) {
       `${at}: soal pola ${POLA_CHOICES} pilihan seperti JLPT, bukan ${q.choices?.length}`,
     )
   if (BASIC_PARTICLES.has(answer))
-    problems.push(`${at}: jawaban ${answer} partikel dasar (setara N5), bukan pola N3`)
-  if (q.paws?.length !== 1 || q.paws[0] < LEVELS.N3[0])
-    problems.push(`${at}: pola harus dikenalkan Paw ${LEVELS.N3[0]} sampai ${LEVELS.N3[1]}`)
+    problems.push(`${at}: jawaban ${answer} partikel dasar (setara N5), bukan pola N4 atau N3`)
+  if (q.paws?.length !== 1 || q.paws[0] < first || q.paws[0] > last)
+    problems.push(`${at}: pola harus dikenalkan Paw ${first} sampai ${last}`)
   const [before = '', after = ''] = q.text.split(BLANK)
   const fits = [...sentences].filter(
     (sentence) =>
@@ -102,7 +102,7 @@ export function checkLatsol() {
     collectSentences(paw.steps, sentences)
   }
   const levels = Object.entries(LEVELS)
-  for (const [index, [level, [, last]]] of levels.entries()) {
+  for (const [index, [level, [first, last]]] of levels.entries()) {
     const file = `content/latsol-${level.toLowerCase()}.json`
     if (!existsSync(new URL(`../${file}`, import.meta.url))) {
       problems.push(`${file} tidak ada; jalankan python3 tools/content-generator/build.py`)
@@ -149,7 +149,7 @@ export function checkLatsol() {
         if (q.kind === 'pilih' && !q.text.includes(BLANK))
           problems.push(`${at}: kalimat tata bahasa tanpa kurung`)
         else if (q.kind === 'pilih' && POLA_LEVELS.has(level))
-          problems.push(...polaProblems(q, at, sentences, readingsOf, spellingsOf))
+          problems.push(...polaProblems(q, at, sentences, readingsOf, spellingsOf, [first, last]))
         if (q.kind === 'dengarArti' && (q.text || !q.audio?.length))
           problems.push(`${at}: soal mendengar harus rekaman tanpa teks`)
         if (q.kind === 'bacaArti' && !q.text) problems.push(`${at}: soal membaca tanpa kalimat`)
