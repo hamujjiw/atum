@@ -23,6 +23,7 @@ npm run typecheck
 npm run lint
 npm run format        # rapikan dengan Prettier
 npm run format:check
+npm run check:load      # sesudah build: layar pembuka ada di index.html dan muatan sebelum render pertama di bawah batas
 npm run check:content   # periksa struktur soal, aturan "kenalkan dulu, baru uji", dan cetak biru kota
 node scripts/city-metrics.mjs   # tabel metrik kota berdampingan (Cetak Biru Kota)
 npm run test:e2e        # tes Playwright di tests/e2e (menjalankan server pengembangan sendiri)
@@ -40,7 +41,7 @@ node tools/costume-art/build.mjs [folder]   # bangun ulang gambar 16 set di src/
 node tools/costume-check/check.mjs <sets.json> [folder]   # pemeriksaan otomatis sambungan kostum per frame (PRD Kostum Set 4.7), contoh masukan tools/costume-check/contoh-set.json; set `fill: true` dan `hideArms: true`, markup `head`, `body`, `back` seperti di setArtData.ts
 ```
 
-Sebelum commit, jalankan `typecheck`, `lint`, `format:check`, `check:content`, dan `build`. Jalankan `test:e2e` setelah mengubah alur atau konten.
+Sebelum commit, jalankan `typecheck`, `lint`, `format:check`, `check:content`, `build`, lalu `check:load`. Jalankan `test:e2e` setelah mengubah alur atau konten.
 
 ## Stack
 

@@ -976,7 +976,8 @@ test('tema tersimpan dipasang sejak dokumen dimuat, sebelum aplikasi', async ({ 
     // Aplikasi tidak dimuat sama sekali: atributnya hanya bisa dari skrip awal di index.html.
     await page.route('**/src/main.tsx', (route) => route.abort())
     await page.reload()
-    await expect(page.locator('#root')).toBeEmpty()
+    // Hanya layar pembuka statis dari index.html, belum ada isi aplikasi.
+    await expect(page.locator('#root > .boot')).toBeVisible()
     expect(await page.locator('html').getAttribute('data-theme')).toBe(expected)
     await page.unroute('**/src/main.tsx')
   }
