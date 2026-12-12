@@ -17,6 +17,7 @@ import {
   resolveOrderAutoAudio,
   resolveTypeAutoAudio,
   shouldSpeakMatchTile,
+  speaksChoices,
 } from '../../src/domain/exerciseAudio.ts'
 import { MATCH_PAIRS, pickMatchItems } from '../../src/domain/matchPairs.ts'
 import { drillQuestion } from '../../src/domain/pawDrill.ts'
@@ -375,6 +376,53 @@ test('Audio klik pilihan bahasa Jepang: normal vs no-hint, tes JLPT, L02, dan no
       muteChoiceAudio: true,
     }),
   ).toBeNull()
+})
+
+// Pedoman G47: soal isian yang menutup bagian pola (にたいして, ばかり) tidak punya klip untuk potongannya, jadi diam
+// saat diketuk dan tidak masuk daftar teks yang diputar (scripts/voice). Soal isian partikel tetap berbunyi.
+test('Soal isian L09: pilihan partikel berbunyi, pilihan potongan pola diam', () => {
+  const fill = (choices: string[]): ChoiceQuestion => ({
+    id: 'q-l09',
+    type: 'L09',
+    prompt: { before: 'おおさかに引っ越した', after: 'です', id: 'Saya baru pindah ke Osaka.' },
+    choices,
+    answer: choices[0]!,
+    items: [],
+  })
+  const click = (question: ChoiceQuestion, choice: string) =>
+    resolveChoiceClickAudio({
+      question,
+      choice,
+      aidAudio: true,
+      muteChoiceAudio: false,
+      isKanaText,
+    })
+
+  const particles = fill(['に', 'は', 'も'])
+  expect(speaksChoices(particles)).toBe(true)
+  expect(click(particles, 'に')).toEqual({ text: 'に' })
+  const longParticles = fill(['から', 'は', 'まで'])
+  expect(speaksChoices(longParticles)).toBe(true)
+  expect(click(longParticles, 'から')).toEqual({ text: 'から' })
+
+  const chunks = fill(['ばかり', 'とたん', 'うえで'])
+  expect(speaksChoices(chunks)).toBe(false)
+  for (const choice of chunks.choices) expect(click(chunks, choice)).toBeNull()
+  // Satu pilihan potongan saja sudah membuat soalnya diam, supaya jawabannya tidak bocor lewat bunyi.
+  const mixed = fill(['にたいして', 'に', 'は'])
+  expect(speaksChoices(mixed)).toBe(false)
+  expect(click(mixed, 'に')).toBeNull()
+
+  // Jenis soal lain tidak berubah.
+  const l04: ChoiceQuestion = {
+    id: 'q-l04',
+    type: 'L04',
+    prompt: { id: 'air' },
+    choices: ['ばかり', 'とたん', 'うえで'],
+    answer: 'ばかり',
+    items: [],
+  }
+  expect(speaksChoices(l04)).toBe(true)
 })
 
 test('Sesi Paw: drill L03 punya audio (bukan showAudio: false) dan patuh bare/NO_AID', () => {

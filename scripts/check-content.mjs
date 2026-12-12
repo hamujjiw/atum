@@ -11,6 +11,7 @@ import { checkCities } from './city-metrics.mjs'
 import { checkN5 } from './kanji/check-n5.mjs'
 import { checkG44 } from './check-g44.mjs'
 import { checkG46 } from './check-g46.mjs'
+import { checkG47, loadFit } from './check-g47.mjs'
 import { checkG45, loadKanaOf } from './check-g45.mjs'
 import { checkLatsol } from './check-latsol.mjs'
 
@@ -762,6 +763,15 @@ const blueprint = checkCities()
   for (const f of found)
     problems.push(`G46 butir ${f.rule}: ${f.paw} ${f.step} ${f.key} (${f.detail})`)
   console.log(`Pemeriksaan G46: ${found.length} soal pilih kalimat tidak rapi.`)
+}
+
+// G47 (Pedoman): soal isian Paw menutup bagian pola yang dilatih, dari tabel kurasi pola_isian.json, gagal keras.
+{
+  const found = checkG47(await loadFit())
+  for (const f of found.problems) problems.push(`G47 ${f}`)
+  console.log(
+    `Pemeriksaan G47: ${found.rows} baris tabel, ${found.checked} soal isian Paw ${found.fromPaw} ke atas dari tabel, ${found.problems.length} masalah; ${found.legacy} soal isian sebelum Paw ${found.fromPaw} belum bertabel.`,
+  )
 }
 
 // G45 (Pedoman): kalimat Paw berkanji seperti tulisan Jepang biasa, dengan bacaan yang pasti.

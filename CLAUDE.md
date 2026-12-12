@@ -5,7 +5,7 @@ Aplikasi web belajar bahasa Jepang dari nol untuk penutur bahasa Indonesia (jalu
 Dokumen acuan utama (baca bila perlu detail):
 
 - `docs/README.md`: daftar isi seluruh dokumen aktif dan arsip di `docs/`.
-- `docs/Pedoman_Kurikulum_atum.md`: **acuan tertinggi kurikulum** (G1 sampai G46, termasuk selingan kartu G7 dan batas G10 merata Paw 1–156); kalau berbeda dengan Landasan, Pedoman yang berlaku.
+- `docs/Pedoman_Kurikulum_atum.md`: **acuan tertinggi kurikulum** (G1 sampai G47, termasuk selingan kartu G7 dan batas G10 merata Paw 1–156); kalau berbeda dengan Landasan, Pedoman yang berlaku.
 - `docs/Keputusan_atum.md`: semua keputusan produk dan teknis yang sudah diambil, per topik (lihat bagian Keputusan di bawah).
 - `docs/Cetak_Biru_Kota_atum.md`: patokan bentuk, kepadatan, dan alur kota baru (diukur `node scripts/city-metrics.mjs`, diperiksa `check:content`) beserta pengecualian bernama dan daftar periksa PR kota baru.
 - `docs/Pedoman_Tata_Letak_Soal_atum.md`: skala tipografi dan aturan tata letak teks Jepang di layar belajar.
@@ -122,6 +122,7 @@ Aturan yang berlaku di hampir semua tugas:
 - **Soal cacat tidak pernah boleh lolos** (Pedoman G44): soal sesi Paw yang tidak melatih materi Paw itu atau 6 Paw sebelumnya (misalnya わたしはがくせいです di Paw 36), soal pilih yang pengecohnya tidak mirip jawaban, dan soal pilih kalimat yang jawabannya satu-satunya pilihan berisi kata kunci soal (pokok kalimat harus sama di semua pilihan). `check:content` harus gagal, tanpa pengecualian; sesi lebih pendek lebih baik daripada diisi soal cacat.
 - **Kalimat Paw memakai kanji** (Pedoman G45): mulai Paw 3, kata yang lazim berkanji ditulis kanji dengan furigana untuk kanji yang belum dipelajari; kanji yang sudah diajarkan tidak kembali ditulis kana.
 - **Soal rapi dan konsisten** (Pedoman G46): dialog tampil satu kalimat per baris, tanda akhir lengkap, pilihan sebentuk dengan panjang seimbang (maks 1,5x), terjemahan pilihan maks 60 huruf, dan muat tanpa gulir di 375 x 660.
+- **Soal isian melatih pola** (Pedoman G47): soal isian (L09) di Paw nomor `dari_paw` ke atas hanya dari baris tabel kurasi `tools/content-generator/pola_isian.json`, menutup bagian pola yang dilatih dengan pengecoh yang membuat kalimat salah. Tabel yang sama dibaca Latihan soal N3 (`latsol_pola.py`), jadi satu baris tidak bisa berbeda di dua tempat. `check:content` (`scripts/check-g47.mjs`) gagal untuk soal isian di luar tabel dan untuk kalimat yang dengan salah satu pilihannya lebih dari dua baris di 360 px; potongan pola yang bukan partikel tidak berbunyi dan tidak butuh klip.
 - **Pengenalan kata berseling & batas G10 merata** (Pedoman G7 & G10): di pemutar Paw (`pawInterleave.ts`), kartu kata diselingi latihan pengenalan ringan (1–2 kata baru -> soal pengenalan -> 1–2 kata berikutnya -> kartu pola sebelum kalimat pertama); batas G10 (maks 3 kata/kanji baru atau maks 2 jika ada pola baru, termasuk kartu kanji `carrier`) berlaku merata untuk seluruh Paw 1–156.
 - **Konten dibuat generator.** Jangan mengubah JSON di `content/` langsung: ubah spesifikasi di `tools/content-generator/`, jalankan `python3 tools/content-generator/build.py`, `npm run format`, lalu `npm run check:content`. Generator menolak butir yang belum dikenalkan.
 - **Teks Jepang di konten berubah** berarti `npm run voice` dijalankan ulang (butuh kunci Azure).

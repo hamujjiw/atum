@@ -13,7 +13,7 @@ Daftar isi seluruh dokumen di `docs/`. Jika ada perbedaan antar dokumen, acuan y
 | --- | --- |
 | [`../AGENTS.md`](../AGENTS.md) | Aturan kerja agen: cabang, PR, tes, dan hal terlarang. |
 | [`../CLAUDE.md`](../CLAUDE.md) | Aturan produk, bahasa antarmuka, token desain, tipografi, dan struktur kode. |
-| [`Pedoman_Kurikulum_atum.md`](Pedoman_Kurikulum_atum.md) | **Acuan tertinggi kurikulum** (G1–G46, termasuk aturan selingan kartu G7 dan batas G10 merata untuk Paw 1–156). |
+| [`Pedoman_Kurikulum_atum.md`](Pedoman_Kurikulum_atum.md) | **Acuan tertinggi kurikulum** (G1–G47, termasuk aturan selingan kartu G7 dan batas G10 merata untuk Paw 1–156). |
 | [`Keputusan_atum.md`](Keputusan_atum.md) | Daftar keputusan produk dan teknis yang berlaku, disusun per topik (Bagian 1–10). |
 | [`Cetak_Biru_Kota_atum.md`](Cetak_Biru_Kota_atum.md) | Patokan bentuk, kepadatan, dan alur setiap kota baru (diperiksa `check:content` dengan pengecualian di `scripts/city-blueprint-exceptions.json`). |
 | [`Pedoman_Tata_Letak_Soal_atum.md`](Pedoman_Tata_Letak_Soal_atum.md) | Skala tipografi dan aturan tata letak teks Jepang di layar belajar (`src/domain/layoutScale.ts`). |

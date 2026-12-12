@@ -82,6 +82,32 @@ WINDOW = 6
 SIMILAR = 0.6
 SHAPE_PARTICLES = ('は', 'が', 'を', 'に', 'で', 'へ', 'と', 'も', 'から', 'まで')
 
+# G47 (Pedoman): soal isian (L09) di Paw nomor ISIAN_FROM ke atas hanya dari tabel kurasi pola_isian.json, yang menutup
+# bagian kalimat yang membentuk pola Paw itu. Dibaca juga scripts/check-g47.mjs.
+ISIAN_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pola_isian.json')
+ISIAN_MARK = re.compile(r'【([^】|]+)(?:\|([^】]+))?】')
+
+
+def load_isian():
+    """Tabel isian: kalimat Paw -> baris {paw, key, before, after, written, shown, wrong, flags}. `written` tertulis di
+    kalimat Paw, `shown` jadi pilihan (kana kalau kalimat Paw menulisnya dengan kanji, 【kanji|kana】). `flags` ('arti')
+    dibaca latsol_pola.py: baris bertanda tidak masuk Latihan soal."""
+    with open(ISIAN_FILE, encoding='utf-8') as file:
+        data = json.load(file)
+    rows = {}
+    for paw, key, marked, wrong, *flags in data['baris']:
+        found = ISIAN_MARK.search(marked)
+        before, after, written = marked[:found.start()], marked[found.end():], found.group(1)
+        jp = before + written + after
+        if jp in rows:
+            raise SystemExit(f'pola_isian.json: kalimat dobel {jp}')
+        rows[jp] = {'paw': paw, 'key': key, 'before': before, 'after': after, 'written': written,
+                    'shown': found.group(2) or written, 'wrong': list(wrong), 'flags': set(flags)}
+    return data['dari_paw'], rows
+
+
+ISIAN_FROM, ISIAN = load_isian()
+
 
 class _Born(dict):
     """Tabel kata atau kalimat yang mencatat nomor Paw tempat tiap entri pertama kali masuk."""
@@ -1536,6 +1562,20 @@ class Builder:
 
     def blank(self, base, item, tokens, pool):
         known, particles = pool.blank_meta()
+        if (pool.current or 0) >= ISIAN_FROM:
+            # G47: bagian kalimat yang ditutup adalah bagian pola yang dilatih, dari baris tabel kurasi. Pengecoh yang
+            # kalimatnya sudah dikenal Paw dilewati; dua dari tiga pengecoh dipakai, bergilir menurut nomor Paw supaya
+            # kalimat yang sama diuji lagi dengan pengecoh lain di Paw berikutnya.
+            row = ISIAN.get(item['jp'])
+            if not row or row['key'] != item.get('pattern'):
+                return None
+            wrong = [w for w in row['wrong'] if row['before'] + w + row['after'] not in known]
+            if len(wrong) < 2:
+                return None
+            start = (pool.current or 0) % len(wrong)
+            picks = [wrong[(start + i) % len(wrong)] for i in range(2)]
+            return {**base, 'meaning': item['meaning'], 'before': row['before'], 'after': row['after'],
+                    'choices': [row['shown'], *picks], 'answer': 0, 'sig': ('L09', item['jp'], 0)}
         for index, token in enumerate(tokens):
             if token not in PARTICLES or index == 0:
                 continue
