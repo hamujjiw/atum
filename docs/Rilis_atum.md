@@ -2,6 +2,26 @@
 
 Ringkasan perubahan yang bisa dicoba pengguna, per calon deploy. Bagian terbaru di atas.
 
+## Rilis N3, 11 sampai 12 Desember 2026 (PR #245, #248 sampai #252, sampai `a797161`)
+
+Digabung ke branch utama `claude/new-session-2823kr` pada 11 Desember 2026 (#245 dan #248) sampai 12 Desember 2026 (#252, commit `a797161`). Status deploy production belum dicatat di sini.
+
+### Yang baru untuk pengguna
+
+- **N3 terbuka gratis: Osaka, Kyoto, dan Nagoya** (Paw 85 sampai 156; #245 digabung lewat #248). `HIDDEN_CITIES` kosong, jadi tab N3 di Pilih Kota tampil untuk semua pengguna, dan teks onboarding (id dan en) menyebut N5 sampai N3. Paw pertama tiap kota N3 dibuat lebih ringan (beberapa kata dipindah ke Paw berikutnya), porsi soal tulis L07 diturunkan ke patokan, dan pengecoh soal kanji hanya memakai kata yang sudah dikenal. Klip suara Azure yang kurang untuk N3 (termasuk soal dengar Paw 109) ikut dibuat.
+- **Muat awal lebih ringan** (#249). Indeks klip suara (1,7 MB) dimuat sebagai berkas data terpisah, jadi potongan JavaScript awal turun dari 4,1 MB ke 2,4 MB. Soal tetap memakai rekaman Azure sejak render pertama.
+- **Latihan menulis kanji dan kotak datar** (#250). Kotak Menulis di tab Kanji membuka lembar menulis tanpa contoh, dengan Kanji berikutnya dan Lewati, tanpa timer dan tanpa mengubah progres. Latihan Kanji, latihan Kata, Kafe dan cerita, Buku Paw di peta, dan latihan soal JLPT memakai kotak datar (ikon dan nama); tombol 3D tinggal untuk aksi utama. Teks penjelas dipangkas dan gelembung kucing maksimal 240 px.
+- **Profil dan layar pelajaran lebih bersih** (#251). Kartu perjalanan Profil hanya menyebut tingkat (N5) dan batang progres, ringkasan sesi tanpa subjudul yang mengulang "Nilai sempurna", dan kata Jepang panjang di kartu pasangkan patah dua baris seimbang.
+- **Kartu kata dan pola N3 memakai kanji** (#252, keputusan pemilik). Kata Paw 85 sampai 156 yang lazim berkanji tampil kanji di kartu kata dan aturan kartu pola, dengan furigana untuk kanji yang belum dipelajari.
+- **Perbaikan tata letak** (#252). Simulasi N4 muat tanpa gulir di 375 x 660, kartu kata dan pola berada di tengah layar desktop lebar, dan papan kota yang sama di beberapa kota (出口) tampil sekali di detail kanji.
+
+### Pemeriksaan sebelum deploy
+
+- **Pengecualian cetak biru N3 disetujui pemilik 11 Desember 2026** (35 butir di `scripts/city-blueprint-exceptions.json`: `kota-n3-24-paw`, `N3-surat-per-tahap`, `N3-kanji`, `N3-beban-paw`, `N3-pasangan`, `N3-pilih-kalimat`). `check:content` lolos dengan 0 pelanggaran cetak biru, dan pemeriksa suara mendapati 73.341 teks yang diputar semuanya punya klip.
+- Tiap PR lulus typecheck, lint, format:check, check:content, dan build, ditambah e2e yang terkait: kanji-hidden-city, words-paw, jlpt-levels, seven-city-layout (#248); exam-voice, exercise-audio-match, voice-latency, paw02 (#249); clean-look dan 11 berkas tata letak lain (#250); exam-mode, latsol, costume, kanji-library, pattern-cards, desktop, desktop-center (#252).
+- **Seluruh e2e belum dijalankan** pada basis akhir `a797161` (e2e penuh hanya lewat `e2e-full.yml` manual). Gagal yang sudah ada sebelum rilis ini dan belum tercatat beres: "omits ruby on a carrier" (paw02) dan `furigana-screens` cerita 375 x 660.
+- Tanpa perubahan bentuk data progres dan tanpa migrasi Supabase baru.
+
 ## Rilis 20 November 2026 (sesudah `d0bd5e8`, sampai `55bf1e2`)
 
 Dirilis oleh pilot (deployment `dpl_2sD5YvRjTvcHJG1Ujf1yWxPM571j`, commit `55bf1e2`). Berisi lima perubahan sesudah deploy `d0bd5e8`.
