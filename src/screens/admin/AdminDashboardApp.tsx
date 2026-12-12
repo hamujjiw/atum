@@ -9,25 +9,16 @@ import {
   type DashboardTheme,
   type DaysRange,
 } from '@/services/adminDashboard'
-import { useDashboardDays, type DashboardOutletContext } from './adminContext'
+import type { DashboardOutletContext } from './adminContext'
 import { AdminGate } from './components/AdminGate'
 import { AdminLayout } from './components/AdminLayout'
 import { BukuPawSection } from './sections/BukuPawSection'
+import { HealthSection } from './sections/HealthSection'
 import { LatsolSection } from './sections/LatsolSection'
 import { LoginSection } from './sections/LoginSection'
 import { OverviewSection } from './sections/OverviewSection'
 import { ProgressSection } from './sections/ProgressSection'
 import { SaweriaSection } from './sections/SaweriaSection'
-import styles from './AdminSection.module.css'
-
-function PlaceholderSection({ name }: { name: string }) {
-  const days = useDashboardDays()
-  return (
-    <div className={styles.state}>
-      Bagian {name} siap dipasang ({days} hari terakhir).
-    </div>
-  )
-}
 
 function DashboardShellRoute() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -92,7 +83,7 @@ export default function AdminDashboardApp() {
               { path: 'latsol', element: <LatsolSection /> },
               { path: 'saweria', element: <SaweriaSection /> },
               { path: 'buku-paw', element: <BukuPawSection /> },
-              { path: 'kesehatan', element: <PlaceholderSection name="Kesehatan" /> },
+              { path: 'kesehatan', element: <HealthSection /> },
               { path: '*', element: <Navigate to="/" replace /> },
             ],
           },

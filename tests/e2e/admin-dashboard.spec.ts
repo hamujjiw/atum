@@ -1,0 +1,102 @@
+import { expect, test } from './base'
+
+const NAV_PAGES = [
+  { label: 'Ringkasan', kpiMin: 3, kpiMax: 4 },
+  { label: 'Login', kpiMin: 3, kpiMax: 4 },
+  { label: 'Progres', kpiMin: 3, kpiMax: 4 },
+  { label: 'Latsol', kpiMin: 3, kpiMax: 4 },
+  { label: 'Saweria', kpiMin: 3, kpiMax: 4 },
+  { label: 'Buku Paw', kpiMin: 3, kpiMax: 4 },
+  { label: 'Kesehatan', kpiMin: 3, kpiMax: 4 },
+] as const
+
+test.describe('Dashboard Admin (1280 & 375)', () => {
+  test('semua 7 halaman tampil rapi di desktop 1280 dengan filter global, urut, cari, paginasi <= 20, dan mode gelap', async ({
+    page,
+  }) => {
+    const errors: string[] = []
+    page.on('pageerror', (err) => errors.push(err.message))
+
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.goto('/admin/dashboard')
+
+    const nav = page.getByRole('navigation', { name: 'Navigasi Dashboard' })
+    await expect(nav).toBeVisible()
+    for (const item of NAV_PAGES) {
+      await expect(nav.getByRole('link', { name: item.label })).toBeVisible()
+    }
+
+    for (const item of NAV_PAGES) {
+      await nav.getByRole('link', { name: item.label }).click()
+      await expect(page.getByRole('heading', { level: 1, name: item.label })).toBeVisible()
+
+      const kpiCards = page.locator('section[aria-label="Ringkasan angka"] > article')
+      await expect(kpiCards.first()).toBeVisible()
+      const count = await kpiCards.count()
+      expect(count).toBeGreaterThanOrEqual(item.kpiMin)
+      expect(count).toBeLessThanOrEqual(item.kpiMax)
+
+      const rowCount = await page.locator('table tbody tr').count()
+      expect(rowCount).toBeGreaterThan(0)
+      expect(rowCount).toBeLessThanOrEqual(20)
+
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      )
+      expect(overflow).toBeLessThanOrEqual(1)
+    }
+
+    // Filter global 7 / 30 / 90 hari berlaku lintas halaman.
+    await page.getByRole('radio', { name: '90 hari' }).click()
+    await expect(page).toHaveURL(/hari=90/)
+    await nav.getByRole('link', { name: 'Login' }).click()
+    await expect(page).toHaveURL(/\/login\?hari=90/)
+
+    // Tabel Login: email tersamar, maksimal 20 baris per halaman, bisa urut dan cari.
+    await expect(page.locator('table tbody tr')).toHaveCount(20)
+    const firstEmail = await page.locator('table tbody tr td').nth(1).textContent()
+    expect(firstEmail).toContain('***@')
+
+    await page.getByRole('button', { name: 'Berikutnya' }).click()
+    await expect(page.locator('table tbody tr')).toHaveCount(8)
+
+    await page.getByPlaceholder('Cari email atau metode...').fill('ha***')
+    await expect(page.locator('table tbody tr').first()).toContainText('ha***')
+
+    await page.getByRole('button', { name: /Metode/ }).click()
+    await expect(page.locator('th[aria-sort="descending"], th[aria-sort="ascending"]')).toHaveCount(
+      1,
+    )
+
+    // Mode gelap & terang.
+    await page.getByRole('radio', { name: 'Gelap' }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+    await page.getByRole('radio', { name: 'Terang' }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+
+    expect(errors).toEqual([])
+  })
+
+  test('menolak akun non-admin dan tetap terbaca di HP 375 tanpa gulir samping', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 })
+    await page.goto('/admin/dashboard')
+
+    await expect(page.getByRole('heading', { level: 1, name: 'Ringkasan' })).toBeVisible()
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    )
+    expect(overflow).toBeLessThanOrEqual(1)
+
+    await page.getByRole('button', { name: 'Buka menu navigasi' }).click()
+    await page.getByRole('button', { name: 'Keluar' }).click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Dashboard atum' })).toBeVisible()
+
+    await page.getByLabel('Email').fill('nonadmin@example.com')
+    await page.getByLabel('Kata sandi').fill('rahasia123')
+    await page.getByRole('button', { name: 'Masuk', exact: true }).click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Akses khusus admin' })).toBeVisible()
+    await expect(page.getByText('no***@example.com')).toBeVisible()
+  })
+})

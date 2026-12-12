@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react'
+import { execSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
@@ -36,8 +37,41 @@ function chunkGraph(): Plugin {
   }
 }
 
+function readGitShortCommit(): string {
+  const envCommit = process.env.WORKERS_CI_COMMIT_SHA ?? process.env.GITHUB_SHA
+  if (envCommit) return envCommit.slice(0, 7)
+  try {
+    return execSync('git rev-parse --short HEAD', {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
+  } catch {
+    return '-'
+  }
+}
+
+function emitBuildInfo(mode: string): Plugin {
+  return {
+    name: 'atum-build-info',
+    generateBundle() {
+      if (mode === 'artifact') return
+      const payload = {
+        version: pkg.version,
+        commit: readGitShortCommit(),
+        branch: process.env.WORKERS_CI_BRANCH ?? process.env.GITHUB_REF_NAME ?? 'production',
+        builtAt: new Date().toISOString(),
+      }
+      this.emitFile({
+        type: 'asset',
+        fileName: 'build-info.json',
+        source: `${JSON.stringify(payload, null, 2)}\n`,
+      })
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), ...(mode === 'artifact' ? [] : [chunkGraph()])],
+  plugins: [react(), emitBuildInfo(mode), ...(mode === 'artifact' ? [] : [chunkGraph()])],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __MAINTENANCE_LOCK__: JSON.stringify(
