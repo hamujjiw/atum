@@ -29,6 +29,71 @@ function fixture(paw: CoursePaw, now: number) {
   return state
 }
 
+type PendingCard =
+  | { kind: 'word'; key: string }
+  | { kind: 'kanji' }
+  | { kind: 'pattern'; heading: string; example: string; name: string }
+
+/**
+ * Lewati kartu pengenalan yang sedang tampil (kartu muncul di sela soal, bukan semuanya di awal sesi)
+ * sampai soal berikutnya terlihat; tiap kartu dicocokkan dengan sisa kartu sesi.
+ */
+async function passCards(
+  page: Page,
+  pending: PendingCard[],
+  capture: (name: string) => Promise<void>,
+  next: () => Promise<void>,
+) {
+  const exercise = button(page, 'Periksa').or(page.getByRole('status', { name: /^0 dari/ }))
+  const cardHeading = page.getByRole('heading', {
+    name: /^(?:Kata baru|Kanji baru)$/,
+  })
+  const patternHeadings = pending.flatMap((card) =>
+    card.kind === 'pattern' ? [page.getByRole('heading', { name: card.heading, exact: true })] : [],
+  )
+  const card = patternHeadings.reduce((all, heading) => all.or(heading), cardHeading)
+  while (pending.length > 0) {
+    await card.or(exercise).first().waitFor()
+    if (!(await card.first().isVisible())) return
+    let index = -1
+    if (await cardHeading.filter({ hasText: 'Kata baru' }).isVisible()) {
+      for (const [at, entry] of pending.entries()) {
+        if (
+          entry.kind === 'word' &&
+          (await page
+            .getByText(`= ${coursePawWords[entry.key]!.meaning.id}`, { exact: true })
+            .isVisible())
+        ) {
+          index = at
+          break
+        }
+      }
+      expect(index, `kartu kata yang tampil termasuk sisa kartu sesi`).toBeGreaterThanOrEqual(0)
+      await capture('01-word')
+    } else if (await cardHeading.filter({ hasText: 'Kanji baru' }).isVisible()) {
+      index = pending.findIndex((entry) => entry.kind === 'kanji')
+      expect(index).toBeGreaterThanOrEqual(0)
+      await capture('03-kanji')
+    } else {
+      index = pending.findIndex((entry) => entry.kind === 'pattern' && patternHeadings.length > 0)
+      for (const [at, entry] of pending.entries()) {
+        if (
+          entry.kind === 'pattern' &&
+          (await page.getByRole('heading', { name: entry.heading, exact: true }).isVisible())
+        ) {
+          index = at
+          await expect(button(page, `Dengarkan ${entry.example}`)).toBeVisible()
+          await capture(`02-pattern-${entry.name}`)
+          break
+        }
+      }
+      expect(index).toBeGreaterThanOrEqual(0)
+    }
+    pending.splice(index, 1)
+    await next()
+  }
+}
+
 for (const paw of only) {
   const path = `/pelajaran/${paw.id}`
   const writes = paw.steps.flatMap((step) => step.exercises).filter((q) => q.kind === 'write')
@@ -112,29 +177,34 @@ for (const paw of only) {
           await page.clock.setFixedTime(tomorrow)
           await page.goto(path)
         }
-        for (const card of session.cards) {
-          if ('words' in card) {
-            for (const key of card.words) {
-              await expect(page.getByText(coursePawWords[key]!.jp, { exact: true })).toBeVisible()
-              await capture('01-word')
-              await next()
-            }
-          } else if ('pattern' in card) {
+        // Kartu pengenalan diselingi soal (buildInterleavedCards): tiap kartu dicek saat muncul, di antara soal.
+        const pending = session.cards.flatMap((card): PendingCard[] =>
+          'words' in card
+            ? card.words.map((key) => ({ kind: 'word', key }))
+            : 'pattern' in card
+              ? [
+                  {
+                    kind: 'pattern',
+                    heading: card.use?.id ?? card.title,
+                    example: card.examples[0]!.jp,
+                    name: card.pattern,
+                  },
+                ]
+              : [{ kind: 'kanji' }],
+        )
+        // Jawaban salah memakai Lanjut dan soalnya diulang di akhir sesi (bukan "Coba lagi" di tempat).
+        const queue = session.exercises.map((key) =>
+          step.exercises.find((entry) => entry.key === key)!,
+        )
+        for (let at = 0; at < queue.length; at++) {
+          const q = queue[at]!
+          if (at === session.exercises.length) {
             await expect(
-              page.getByRole('heading', { name: card.use?.id ?? card.title, exact: true }),
+              page.getByRole('heading', { name: 'Yuk, ulangi yang tadi salah' }),
             ).toBeVisible()
-            await expect(button(page, `Dengarkan ${card.examples[0]!.jp}`)).toBeVisible()
-            await capture(`02-pattern-${card.pattern}`)
-            await next()
-          } else {
-            await expect(page.getByRole('heading', { name: 'Kanji baru' })).toBeVisible()
-            await capture('03-kanji')
             await next()
           }
-        }
-        for (const q of session.exercises.map((key) =>
-          step.exercises.find((entry) => entry.key === key)!,
-        )) {
+          await passCards(page, pending, capture, next)
           await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
           const answers = page.locator(
             '[class*="centerExercises"] > div > :is([class*="typeField"], [role="group"][aria-label="Jawabanmu"], [class*="matchGrid"])',
@@ -194,7 +264,9 @@ for (const paw of only) {
                 )
                 .toContain(q.example)
               await capture('05-write-feedback')
-              await button(page, 'Coba lagi').click()
+              await next()
+              queue.push(q)
+              continue
             }
             await input.fill(q.example)
           } else if (q.kind === 'carrier') {
@@ -210,6 +282,8 @@ for (const paw of only) {
           await expect(page.getByText('Belum tepat.', { exact: true })).toHaveCount(0)
           await next()
         }
+        await passCards(page, pending, capture, next)
+        expect(pending, 'semua kartu pengenalan sesi ini sudah tampil').toHaveLength(0)
         await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
         await capture('06-summary')
         await leaveSummary(page)
