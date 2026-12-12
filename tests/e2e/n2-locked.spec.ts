@@ -1,0 +1,97 @@
+import { expect, test } from './base.ts'
+import { accountState, seedAccount } from './accounts.ts'
+import { expectNoHorizontalScroll } from './helpers.ts'
+import { isUpcomingLevel, UPCOMING_LEVELS } from '../../src/domain/city.ts'
+
+// Keputusan pemilik 12 Desember 2026: sejak N3 rilis, N2 menjadi slot terkunci "Segera hadir" yang diisi ajakan
+// Feed Atum (komponen FeedSoon), menggantikan N3 yang dulu terkunci di Pilih Kota dan JLPT.
+const COPY = {
+  id: {
+    soon: 'Segera hadir',
+    invite: 'Mau ini cepat hadir? Yuk, bantu atum.',
+    simulation: 'Simulasi N2 segera hadir.',
+  },
+  en: {
+    soon: 'Coming soon',
+    invite: 'Want this sooner? Help atum out.',
+    simulation: 'N2 simulation is coming soon.',
+  },
+} as const
+
+test('domain: N2 satu-satunya tingkat yang kotanya belum dibuat', () => {
+  expect([...UPCOMING_LEVELS]).toEqual(['N2'])
+  expect(isUpcomingLevel('N2')).toBe(true)
+  for (const level of ['N5', 'N4', 'N3']) expect(isUpcomingLevel(level)).toBe(false)
+})
+
+for (const viewport of [
+  { width: 360, height: 640 },
+  { width: 375, height: 660 },
+  { width: 1280, height: 800 },
+]) {
+  for (const lang of ['id', 'en'] as const) {
+    for (const admin of [false, true]) {
+      // Admin sama dengan pengguna biasa di N2 (tidak ada isi untuk dipratinjau), jadi cukup satu ukuran.
+      if (admin && viewport.width !== 375) continue
+      test(`N2 terkunci berisi Feed Atum di Pilih Kota dan JLPT: ${admin ? 'admin' : 'pengguna biasa'}, ${viewport.width}, ${lang}`, async ({
+        page,
+      }) => {
+        const copy = COPY[lang]
+        await page.setViewportSize(viewport)
+        await page.addInitScript((value) => localStorage.setItem('atum:lang', value), lang)
+        const state = accountState('new')
+        if (admin) state.auth = { status: 'linked', provider: 'email', admin: true }
+        await seedAccount(page, state)
+
+        // Pilih Kota: tab N2 terkunci, isinya kartu Segera hadir dan ajakan Feed Atum, tanpa tombol masuk kota.
+        await page.goto('/kota')
+        const cityTab = page.getByRole('radio', { name: 'N2', exact: true })
+        await expect(cityTab).toHaveAccessibleDescription(copy.soon)
+        await expect(
+          page.getByRole('radio', { name: 'N3', exact: true }),
+        ).not.toHaveAccessibleDescription(copy.soon)
+        await cityTab.click()
+        await expect(cityTab).toHaveAttribute('aria-checked', 'true')
+        await expect(page.getByText(copy.soon, { exact: true })).toBeVisible()
+        await expect(page.getByText('JLPT N2', { exact: true })).toBeVisible()
+        await expect(page.getByText(copy.invite, { exact: true })).toBeVisible()
+        await expect(page.getByRole('main').getByRole('button')).toHaveCount(1)
+        await expectNoHorizontalScroll(page)
+        if (viewport.width < 1024) {
+          expect(
+            await page.evaluate(() => document.documentElement.scrollHeight),
+          ).toBeLessThanOrEqual(viewport.height)
+        }
+        await page.getByRole('button', { name: 'Feed Atum', exact: true }).click()
+        await expect(page).toHaveURL('/feed-atum')
+
+        // JLPT: N2 menampilkan atum tidur, keterangan segera hadir, dan ajakan Feed Atum, tanpa simulasi atau latihan.
+        await page.goto('/ujian/jlpt')
+        await expect(
+          page.getByRole('radio', { name: 'N2', exact: true }),
+        ).toHaveAccessibleDescription(copy.soon)
+        await page.getByRole('radio', { name: 'N2', exact: true }).click()
+        await expect(page.getByText(copy.simulation, { exact: true })).toBeVisible()
+        await expect(page.getByText(copy.invite, { exact: true })).toBeVisible()
+        await expect(page.getByRole('main').getByRole('button')).toHaveCount(1)
+        await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveCount(0)
+        await expectNoHorizontalScroll(page)
+        if (viewport.width < 1024) {
+          expect(
+            await page.evaluate(() => document.documentElement.scrollHeight),
+          ).toBeLessThanOrEqual(viewport.height)
+        }
+        await page.getByRole('button', { name: 'Feed Atum', exact: true }).click()
+        await expect(page).toHaveURL('/feed-atum')
+
+        // N3 sudah terbuka: tidak lagi berisi keterangan segera hadir.
+        await page.goto('/ujian/jlpt')
+        await page.getByRole('radio', { name: 'N3', exact: true }).click()
+        await expect(page.getByText(copy.invite, { exact: true })).toHaveCount(0)
+        await expect(
+          page.getByRole('main').getByRole('heading', { level: 2 }).first(),
+        ).toBeVisible()
+      })
+    }
+  }
+}

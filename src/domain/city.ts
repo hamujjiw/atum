@@ -16,6 +16,16 @@ export type CityId = (typeof CITY_IDS)[number]
 /** Kota yang belum siap dan disembunyikan dari daftar kota dan peta. Kosongkan untuk membukanya lagi. */
 export const HIDDEN_CITIES: readonly string[] = []
 
+/**
+ * Tingkat JLPT di atas kota terakhir yang sudah rilis. Kotanya belum dibuat, jadi Pilih Kota dan JLPT menampilkannya
+ * sebagai slot terkunci "Segera hadir" berisi ajakan Feed Atum (keputusan pemilik 12 Desember 2026), untuk semua
+ * pengguna termasuk admin. Hapus tingkat dari daftar ini saat kota pertamanya dirilis.
+ */
+export const UPCOMING_LEVELS = ['N2'] as const
+export type UpcomingLevel = (typeof UPCOMING_LEVELS)[number]
+export const isUpcomingLevel = (level: string): level is UpcomingLevel =>
+  (UPCOMING_LEVELS as readonly string[]).includes(level)
+
 export const FIRST_CITY: CityId = 'fukuoka'
 /** Unit pertama Kota 1, untuk pengguna baru yang belum bisa kana. */
 export const FIRST_UNIT = 'f-u1'

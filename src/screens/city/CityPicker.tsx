@@ -4,7 +4,13 @@ import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Segmented } from '@/components/app/Segmented'
 import { Button, Icon, IconButton } from '@/components/ui'
-import { citiesOf, HIDDEN_CITIES, ticketWait } from '@/domain/city'
+import {
+  citiesOf,
+  HIDDEN_CITIES,
+  isUpcomingLevel,
+  ticketWait,
+  UPCOMING_LEVELS,
+} from '@/domain/city'
 import type { CityView } from '@/domain/courseView'
 import { pawEvidence } from '@/domain/paw01'
 import { pawsOfCity } from '@/domain/pawMap'
@@ -41,6 +47,7 @@ export function CityPicker() {
     const raw = [
       ...view.cities.map((city) => city.meta.jlptLevel),
       ...upcoming.map((city) => city.jlptLevel),
+      ...UPCOMING_LEVELS,
     ].filter((level): level is string => Boolean(level))
     return [...new Set(raw)].sort((a, b) => Number(b.slice(1)) - Number(a.slice(1)))
   }, [view.cities, upcoming])
@@ -95,7 +102,11 @@ export function CityPicker() {
           <Segmented
             label={t.city.levelPickerTitle}
             value={activeLevel}
-            options={levels.map((label) => ({ value: label, label }))}
+            options={levels.map((label) => ({
+              value: label,
+              label,
+              ...(isUpcomingLevel(label) && { previewDescription: t.city.soon }),
+            }))}
             onChange={selectLevel}
           />
         )}
@@ -228,6 +239,22 @@ export function CityPicker() {
             </div>
           </section>
         ))}
+        {isUpcomingLevel(activeLevel) && (
+          <section className={cx(styles.card, styles.locked)}>
+            <div className={cx(styles.header, styles.soonHeader)}>
+              <div className={styles.levelSign}>
+                <Icon name="lock" size={20} />
+                <span>JLPT {activeLevel}</span>
+              </div>
+              <span className={styles.badges}>
+                <span className={cx(styles.chip, styles.lockBadge)}>{t.city.soon}</span>
+              </span>
+            </div>
+            <div className={styles.content}>
+              <FeedSoon />
+            </div>
+          </section>
+        )}
       </main>
       <TicketSheet
         to={ticketTo}
