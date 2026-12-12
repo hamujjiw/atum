@@ -8,7 +8,8 @@ interface VoiceIndex {
 
 // Paket suara bersifat opsional: kalau belum dibuat, semua suara memakai mesin suara perangkat. Indeksnya (sekitar
 // 1,7 MB) diambil sebagai berkas data terpisah, bukan dibundel ke kode awal, supaya HP tidak perlu memproses kode
-// sebesar itu sebelum layar pertama; main.tsx menunggu `voiceReady` bersamaan dengan memuat aplikasi.
+// sebesar itu sebelum layar pertama. Layar pertama tidak menunggunya: rute sesi menunggu `voiceReady` lewat `voiceGate` di
+// router, dan useDueReview menunggunya sebelum menyusun ulangan.
 const indexUrls = import.meta.glob<string>('../../assets/voice/index.json', {
   eager: true,
   query: '?url',

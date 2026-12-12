@@ -3,12 +3,15 @@ import { buildReviewQuestions } from '@/domain/reviewQuestions'
 import { dueItemIds, type SrsItem } from '@/domain/srs'
 import { audioService, contentService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
+import { voiceReady } from '@/services/local/voicePack'
 import { useAsync } from './useAsync'
 
 const EMPTY: string[] = []
 const MINUTE = 60_000
 
 async function loadDue(items: Record<string, SrsItem>, taught: readonly string[], now: number) {
+  // Soal dengar hanya dibuat untuk teks yang punya suara, jadi tunggu indeks suara (tidak lagi ditunggu main.tsx).
+  await voiceReady
   const ids = practiceUnits('due', items, itemsById, now, course)
   const units = await Promise.all(ids.map((id) => contentService.getUnit(id)))
   const pool = units.flatMap(

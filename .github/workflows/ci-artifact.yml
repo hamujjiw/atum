@@ -55,6 +55,10 @@ jobs:
       - name: Production build check
         run: npm run build
 
+      # Layar pembuka di HTML dan batas muatan sebelum render pertama (laporan layar putih 12 Desember 2026).
+      - name: First load budget
+        run: npm run check:load
+
       - name: Build real full app artifact
         run: |
           npm run build:artifact

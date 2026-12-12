@@ -1,14 +1,43 @@
 import react from '@vitejs/plugin-react'
-import { readFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as {
   version: string
 }
 
+/**
+ * Catat graf potongan build produksi ke node_modules/.cache (bukan dist, jadi tidak ikut terbit) untuk
+ * scripts/check-first-load.mjs, yang menghitung muatan sebelum render pertama.
+ */
+function chunkGraph(): Plugin {
+  return {
+    name: 'atum-chunk-graph',
+    apply: 'build',
+    generateBundle(options, bundle) {
+      const chunks = Object.values(bundle).flatMap((output) =>
+        output.type === 'chunk'
+          ? [
+              {
+                file: output.fileName,
+                entry: output.isEntry,
+                facade: output.facadeModuleId,
+                imports: output.imports,
+                css: [...(output.viteMetadata?.importedCss ?? [])],
+              },
+            ]
+          : [],
+      )
+      const dir = fileURLToPath(new URL('./node_modules/.cache/atum', import.meta.url))
+      mkdirSync(dir, { recursive: true })
+      writeFileSync(`${dir}/chunk-graph.json`, JSON.stringify({ outDir: options.dir, chunks }))
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => ({
-  plugins: [react()],
+  plugins: [react(), ...(mode === 'artifact' ? [] : [chunkGraph()])],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __MAINTENANCE_LOCK__: JSON.stringify(
