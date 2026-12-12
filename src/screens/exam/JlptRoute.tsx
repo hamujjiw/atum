@@ -25,7 +25,7 @@ const LEVELS = ['N5', 'N4', 'N3'] as const
 type JlptLevel = (typeof LEVELS)[number]
 
 /**
- * JLPT: pilih level, lalu Latihan soal (N5 dan N4) dan simulasi: penjelasan singkat, mulai, dan contoh soal. Level yang kotanya belum rilis
+ * JLPT: pilih level, lalu Latihan soal dan simulasi: penjelasan singkat, mulai, dan contoh soal. Level yang kotanya belum rilis
  * (`simulationReleased`) hanya untuk admin.
  */
 export function JlptRoute() {
@@ -49,7 +49,7 @@ export function JlptRoute() {
         />
         {ready ? (
           <>
-            {level !== 'N3' && <LatsolBlock level={level} />}
+            <LatsolBlock level={level} />
             <SimulationPanel key={level} level={level} />
           </>
         ) : (

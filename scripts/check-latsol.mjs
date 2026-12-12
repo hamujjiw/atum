@@ -1,9 +1,9 @@
-// Latihan soal JLPT N5 dan N4 (content/latsol-*.json, dibuat tools/content-generator/latsol.py): ukuran bank, bentuk
+// Latihan soal JLPT N5, N4, dan N3 (content/latsol-*.json, dibuat tools/content-generator/latsol.py): ukuran bank, bentuk
 // soal, Paw sumber, penjelasan Indonesia beserta terjemahan Inggrisnya, dan G44 (pengecoh mirip, tidak ada dua jawaban
 // benar). Mengembalikan daftar galat.
 import { existsSync, readFileSync } from 'node:fs'
 
-const LEVELS = { N5: [1, 36], N4: [37, 84] }
+const LEVELS = { N5: [1, 36], N4: [37, 84], N3: [85, 156] }
 const KINDS = {
   kosakata: ['baca', 'tulis'],
   tatabahasa: ['pilih'],
@@ -29,10 +29,11 @@ export function checkLatsol() {
     spellingsOf.set(reading, (spellingsOf.get(reading) ?? new Set()).add(spelling))
   }
   for (const item of read('content/items.json')) know(item.jp, item.kana)
-  for (let n = 1; n <= LEVELS.N4[1]; n += 1)
+  for (let n = 1; n <= LEVELS.N3[1]; n += 1)
     for (const word of read(`content/paw-${String(n).padStart(2, '0')}.json`).words ?? [])
       for (const spelling of word.spellings ?? []) know(spelling, word.jp)
-  for (const [level, [, last]] of Object.entries(LEVELS)) {
+  const levels = Object.entries(LEVELS)
+  for (const [index, [level, [, last]]] of levels.entries()) {
     const file = `content/latsol-${level.toLowerCase()}.json`
     if (!existsSync(new URL(`../${file}`, import.meta.url))) {
       problems.push(`${file} tidak ada; jalankan python3 tools/content-generator/build.py`)
@@ -40,7 +41,10 @@ export function checkLatsol() {
     }
     const latsol = read(file)
     const ids = new Set()
-    const earlier = level === 'N4' ? read('content/latsol-n5.json').pools : null
+    // Level yang lebih rendah: soal yang sama tidak boleh muncul lagi di level ini.
+    const earlier = levels
+      .slice(0, index)
+      .map(([name]) => ({ name, pools: read(`content/latsol-${name.toLowerCase()}.json`).pools }))
     for (const [type, kinds] of Object.entries(KINDS)) {
       const pool = latsol.pools[type] ?? []
       if (pool.length < MIN_POOL)
@@ -53,8 +57,9 @@ export function checkLatsol() {
         if (!kinds.includes(q.kind)) problems.push(`${at}: jenis ${q.kind} bukan untuk ${type}`)
         const shape = shapeOf(q)
         if (shapes.has(shape)) problems.push(`${at}: soal kembar di bank ${type}`)
-        if (earlier?.[type]?.some((other) => shapeOf(other) === shape))
-          problems.push(`${at}: soal sama dengan Latihan soal N5`)
+        for (const { name, pools } of earlier)
+          if (pools[type]?.some((other) => shapeOf(other) === shape))
+            problems.push(`${at}: soal sama dengan Latihan soal ${name}`)
         shapes.add(shape)
         if (!Array.isArray(q.choices) || q.choices.length < 3 || q.choices.length > 4)
           problems.push(`${at}: pilihan harus 3 atau 4`)

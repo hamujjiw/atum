@@ -1,4 +1,4 @@
-"""Latihan soal JLPT N5 dan N4 (Keputusan bagian 2, Latihan soal): bank soal tanpa waktu per level dan jenis, dibaca
+"""Latihan soal JLPT N5, N4, dan N3 (Keputusan bagian 2, Latihan soal): bank soal tanpa waktu per level dan jenis, dibaca
 dari paw-*.json yang sudah ditulis. Semua soal milik atum sendiri: kalimat, pengecoh, dan pola diambil dari latihan
 Paw yang sudah lolos pemeriksa pedoman (G44), lalu disusun ulang dalam bentuk soal JLPT.
 
@@ -20,9 +20,12 @@ from pattern_markers import MARKERS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', 'content'))
-LEVELS = {'N5': (1, 36), 'N4': (37, 84)}
+LEVELS = {'N5': (1, 36), 'N4': (37, 84), 'N3': (85, 156)}
 TYPES = ('kosakata', 'tatabahasa', 'membaca', 'mendengar')
 MIN_POOL = 40
+# Level yang pola Paw-nya belum punya penanda (pattern_markers.py hanya sampai Paw 52): isian kurung dianggap bagian
+# pola kalau jawabannya tertulis di judul pola, kalau tidak penjelasannya fungsi partikel yang mengisi kurung.
+TITLE_MATCH = frozenset({'N3'})
 # Bank arti yang kurang diisi kalimat latihan susun sampai sebanyak ini.
 FILL = 48
 KANJI_RE = re.compile(r'[一-鿿々]')
@@ -351,10 +354,15 @@ class Bank:
     def blank_pattern(self, drill, n):
         """Penjelasan isian kurung: alasan pola latihannya kalau penandanya mengenai kurung, kalau tidak fungsi
         partikel yang mengisi kurung, supaya penjelasan tidak membahas bagian kalimat lain."""
+        answer = drill['choices'][drill['answer']]
         found = self.pattern(drill['trains'], n)
-        if found and self.covers(found[0], drill['trains'], drill) is not False:
-            return found[0], found[1]['reason']
-        reason = PARTICLE_WHY.get(drill['choices'][drill['answer']])
+        if found:
+            covered = self.covers(found[0], drill['trains'], drill)
+            if covered is None and self.level in TITLE_MATCH:
+                covered = answer in found[1].get('title', '')
+            if covered is not False:
+                return found[0], found[1]['reason']
+        reason = PARTICLE_WHY.get(answer)
         return (n, reason) if reason else None
 
     @staticmethod

@@ -58,14 +58,24 @@ for (const viewport of [
       await expect(page).toHaveURL(/\/ujian\/jlpt$/)
     }
 
-    // N4 sudah rilis: latihan soalnya terbuka; N3 hanya menampilkan simulasi (belum ada Latsol N3).
-    await page.getByRole('radio', { name: 'N4' }).click()
-    await expect(page.getByRole('button', { name: 'Tata bahasa', exact: true })).toBeVisible()
-    await page.getByRole('radio', { name: 'N3' }).click()
+    // N4 dan N3 sudah rilis: latihan soalnya terbuka juga, di atas kartu simulasi masing-masing.
+    for (const level of ['N4', 'N3']) {
+      await page.getByRole('radio', { name: level }).click()
+      await expect(page.getByRole('heading', { name: 'Latihan soal' })).toBeVisible()
+      for (const name of TYPES)
+        await expect(page.getByRole('button', { name, exact: true })).toBeVisible()
+    }
     await expect(page.getByRole('heading', { name: 'Simulasi N3' })).toBeVisible()
     await expect(page.getByText('Simulasi N3 segera hadir.')).toHaveCount(0)
-    await expect(page.getByRole('heading', { name: 'Latihan soal' })).toHaveCount(0)
-    await page.goto('/ujian/latsol/n3/kosakata')
+    // Satu set N3 terbuka lewat tombolnya dan bisa dijawab.
+    await page.getByRole('button', { name: 'Kosakata', exact: true }).click()
+    await expect(page).toHaveURL(/\/ujian\/latsol\/n3\/kosakata$/)
+    await atQuestion(page, 1)
+    await answer(page)
+    await page.getByRole('button', { name: 'Tutup' }).first().click()
+    await expect(page).toHaveURL(/\/ujian\/jlpt$/)
+    // Level yang tidak ada tetap dialihkan ke JLPT.
+    await page.goto('/ujian/latsol/n2/kosakata')
     await expect(page).toHaveURL(/\/ujian\/jlpt$/)
   })
 }

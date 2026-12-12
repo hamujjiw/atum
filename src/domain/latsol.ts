@@ -8,7 +8,8 @@ import type { ExamAttempt, UnitProgress } from './progressModel'
 
 export const LATSOL_TYPES = ['kosakata', 'tatabahasa', 'membaca', 'mendengar'] as const
 export type LatsolType = (typeof LATSOL_TYPES)[number]
-export type LatsolLevel = 'N5' | 'N4'
+export const LATSOL_LEVELS = ['N5', 'N4', 'N3'] as const
+export type LatsolLevel = (typeof LATSOL_LEVELS)[number]
 
 export const LATSOL_SET_SIZE = 10
 
@@ -27,6 +28,9 @@ export interface LatsolContent {
 
 export const isLatsolType = (value: string | undefined): value is LatsolType =>
   (LATSOL_TYPES as readonly string[]).includes(value ?? '')
+
+export const isLatsolLevel = (value: string | undefined): value is LatsolLevel =>
+  (LATSOL_LEVELS as readonly string[]).includes(value ?? '')
 
 export const latsolUnit = (level: LatsolLevel, type: LatsolType) =>
   `latsol-${level.toLowerCase()}-${type}`
