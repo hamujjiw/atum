@@ -77,6 +77,9 @@ export async function fakeSupabase(
   let current: FakeUser | null = null
   let googleAs: string | null = null
   let latency = 0
+  // Gerbang permintaan tabel: selama tertutup, permintaan menunggu (lihat `holdTables`).
+  let gate: Promise<void> | null = null
+  let openGate = () => {}
   /** Tulisan yang ditolak RLS: baris milik akun lain dari token yang sedang dipakai. */
   const denied: { table: string; owner: string; token: string | null }[] = []
   /** Pemilik token di header Authorization (kunci publik tanpa sesi: null). */
@@ -251,6 +254,7 @@ export async function fakeSupabase(
     const table = path.replace('/rest/v1/', '')
     const rows = tables[table]
     if (!rows) return json(route, 404, {})
+    if (gate) await gate
     if (latency) await new Promise((resolve) => setTimeout(resolve, latency))
     if (request.method() === 'GET') {
       // Penolakan sesaat seperti PGRST303 dari server data tepat setelah token dibuat.
@@ -331,6 +335,14 @@ export async function fakeSupabase(
     /** Jeda jawaban tabel (ms), seperti jaringan lambat, supaya sinkron yang berjalan bisa tumpang-tindih. */
     setLatency(ms: number) {
       latency = ms
+    },
+    /** Tahan semua permintaan tabel sampai `releaseTables`, misalnya supaya sambungan sesi lama pasti masih berjalan. */
+    holdTables() {
+      gate ??= new Promise((resolve) => (openGate = resolve))
+    },
+    releaseTables() {
+      gate = null
+      openGate()
     },
     /** Akun Google yang dipilih di halaman Google tiruan berikutnya (bawaan: akun Google pertama). */
     chooseGoogle(id: string) {
