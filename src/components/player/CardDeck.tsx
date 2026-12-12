@@ -3,7 +3,7 @@ import { HintText } from '@/components/exercises/HintText'
 import { groupsOfText, useViewport } from '@/hooks/useLayoutScale'
 import { useAid, useReading } from '@/hooks/useReadingAid'
 import { fitSentence, JP_TOKEN } from '@/domain/layoutScale'
-import { tokenize } from '@/domain/hints'
+import { hasKanji, tokenize } from '@/domain/hints'
 import { displayGlossary, readingOf } from '@/services/local/contentService'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { TeachCard } from './TeachCard'
@@ -194,15 +194,24 @@ function withJp(text: string) {
   return text.split(JP_RUN).map((part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part))
 }
 
+/** Bagian berkanji memakai furigana untuk kanji yang belum dipelajari, sama seperti kalimat contohnya (Pedoman G45). */
+function JpPart({ text }: { text: string }) {
+  return hasKanji(text) ? (
+    <HintText text={text} reading={KANA_RUBY} hints={false} />
+  ) : (
+    <Jp>{text}</Jp>
+  )
+}
+
 /** Teks Jepang dengan bagian dalam [ ] diberi warna. */
 function marked(text: string) {
   return text.split(/\[(.+?)\]/).map((part, index) =>
     index % 2 ? (
       <mark key={index}>
-        <Jp>{part}</Jp>
+        <JpPart text={part} />
       </mark>
     ) : (
-      part && <Jp key={index}>{part}</Jp>
+      part && <JpPart key={index} text={part} />
     ),
   )
 }
@@ -231,7 +240,7 @@ function PatternRules({ body }: { body: string }) {
           while (same < from.length && from[same] === to[same]) same++
           shown = (
             <>
-              <Jp>{from.replace(/[[\]]/g, '')}</Jp>
+              <JpPart text={from.replace(/[[\]]/g, '')} />
               <Icon name="chevronRight" size={16} strokeWidth={3} />
               <span lang="ja">
                 {marked(to.includes('[') ? to : `${to.slice(0, same)}[${to.slice(same)}]`)}

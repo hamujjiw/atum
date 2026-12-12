@@ -172,7 +172,7 @@ export function TeachCard({
     pattern: t.teach.newPattern,
   }[item.type]
   const glyph = item.type === 'kana' || item.type === 'kanji'
-  const wordSize = useChoiceSize('learn', glyph ? [] : [item.jp])
+  const wordSize = useChoiceSize('learn', glyph ? [] : [item.kanji ?? item.jp])
   const Chip = compact ? 'h1' : 'span'
   const Surface = raisedCard ? 'section' : Card
 
@@ -223,7 +223,7 @@ export function TeachCard({
                 )}
               </AidContext>
             ) : (
-              <ReadingWord text={item.jp} kana={item.kana ?? item.audioText} />
+              <ReadingWord text={item.kanji ?? item.jp} kana={item.kana ?? item.audioText} />
             )}
           </Jp>
           {item.type === 'kanji' ? (
