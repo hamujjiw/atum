@@ -12,6 +12,7 @@ import {
 import { useDashboardDays, type DashboardOutletContext } from './adminContext'
 import { AdminGate } from './components/AdminGate'
 import { AdminLayout } from './components/AdminLayout'
+import { BukuPawSection } from './sections/BukuPawSection'
 import { LatsolSection } from './sections/LatsolSection'
 import { LoginSection } from './sections/LoginSection'
 import { OverviewSection } from './sections/OverviewSection'
@@ -90,7 +91,7 @@ export default function AdminDashboardApp() {
               { path: 'progres', element: <ProgressSection /> },
               { path: 'latsol', element: <LatsolSection /> },
               { path: 'saweria', element: <SaweriaSection /> },
-              { path: 'buku-paw', element: <PlaceholderSection name="Buku Paw" /> },
+              { path: 'buku-paw', element: <BukuPawSection /> },
               { path: 'kesehatan', element: <PlaceholderSection name="Kesehatan" /> },
               { path: '*', element: <Navigate to="/" replace /> },
             ],

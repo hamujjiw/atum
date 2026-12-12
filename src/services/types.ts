@@ -391,6 +391,8 @@ export interface ReportService {
   feedback(note: string): Promise<'ok' | 'failed'>
   /** Membaca daftar saran terbaru (khusus admin). Null bila gagal atau tidak punya izin. */
   listFeedback(page: number, pageSize?: number): Promise<FeedbackPage | null>
+  /** Mencatat unduhan PDF Buku Paw secara senyap untuk statistik admin. */
+  recordBukuPawDownload(pawId: string): Promise<void>
 }
 
 export interface ProgressService {
