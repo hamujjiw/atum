@@ -81,14 +81,15 @@ const routes: RouteObject[] = [
         { path: 'tentang/privasi', element: <AboutPrivacy /> },
         { path: 'buku-paw', element: <BukuPawScreen /> },
         { path: 'dengar/:pawId', element: <ListenBookScreen /> },
-        {
-          element: <RequireGuestOrUser />,
-          children: [
-            { path: 'kenalan', element: <Intro /> },
-            { path: 'onboarding', element: <Onboarding /> },
-          ],
-        },
       ]),
+      // Kenalan dan onboarding tidak memakai indeks suara; sambutan memudar ke sini, jadi jangan ditahan.
+      {
+        element: <RequireGuestOrUser />,
+        children: [
+          { path: 'kenalan', element: <Intro /> },
+          { path: 'onboarding', element: <Onboarding /> },
+        ],
+      },
       {
         element: <RequireUser />,
         children: [

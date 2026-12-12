@@ -34,3 +34,12 @@ test('peta tampil walau indeks suara belum datang, sesi menunggunya', async ({ p
   await expect(page.locator('#root > .boot')).toHaveCount(0)
   await expect(page.locator('main').first()).toBeVisible()
 })
+
+test('Mulai belajar langsung ke kenalan walau indeks suara belum datang', async ({ page }) => {
+  await page.route(/assets\/voice\/index[^/]*\.json/, async (route) => {
+    if (route.request().resourceType() !== 'fetch') await route.continue()
+  })
+  await page.goto('/mulai')
+  await page.getByRole('button', { name: 'Mulai belajar', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Halo, ini atum!' })).toBeVisible()
+})
