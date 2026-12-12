@@ -7,7 +7,13 @@ import type { ProgressDoc } from './progressModel'
 import { katakanaToHiragana } from './romaji'
 
 type Text = { id: string; en: string }
-export type CoursePawWord = { key: string; jp: string; meaning: Text; extension?: boolean }
+export type CoursePawWord = {
+  key: string
+  jp: string
+  meaning: Text
+  extension?: boolean
+  spellings?: string[]
+}
 /** `pattern` null: kalimat ini hanya memakai pola lama, bukan uji pola Paw-nya. */
 export type CoursePawLine = { pattern: string | null; words: string[]; jp: string; meaning: Text }
 type Card =

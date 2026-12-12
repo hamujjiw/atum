@@ -98,7 +98,7 @@ for (const account of ['new', 'migrated'] as const) {
           ).toBeLessThanOrEqual(1)
           await expect(sentence.locator('rt[lang="ja-Latn"]')).toHaveCount(0)
           await expect(sentence.locator('rt')).toHaveText(
-            meaning === meanings[0] ? ['くじ', 'さんじ'] : ['じゅうじ', 'はちじ'],
+            meaning === meanings[0] ? ['くじ', 'さん', 'じ'] : ['じゅうじ', 'はち', 'じ'],
           )
           const readingOffsets = await sentence.locator('ruby').evaluateAll((rubies) =>
             rubies.map((ruby) => {

@@ -261,14 +261,14 @@ test('lemari: lemari lama dimigrasi sekali, aksesori dikembalikan, dan kartu bis
   await page.reload()
   await openWardrobe(page)
   // Lemari versi 2 naik sampai versi 4: kartu pemberitahuan koban baru tampil sekali.
-  await expect(page.getByText(/Koban sekarang didapat dari pelajaran baru/)).toBeVisible()
+  await expect(page.getByText(/Koban didapat dari pelajaran/)).toBeVisible()
   await expect(page.getByText('Tanpa kostum').first()).toBeVisible()
   await button(page, 'Oke').click()
   expect(await savedWear(page)).toBeNull()
   expect((await savedCloset(page)).migrated).toBe(4)
-  await expect(page.getByText(/Koban sekarang didapat/)).toHaveCount(0)
+  await expect(page.getByText(/Koban didapat dari pelajaran/)).toHaveCount(0)
   await page.reload()
-  await expect(page.getByText(/Koban sekarang didapat/)).toHaveCount(0)
+  await expect(page.getByText(/Koban didapat dari pelajaran/)).toHaveCount(0)
 })
 
 test('ikon toko: titik merah, pantulan sekali, dan hilang setelah Toko dibuka', async ({

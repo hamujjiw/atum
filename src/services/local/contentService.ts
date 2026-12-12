@@ -48,19 +48,40 @@ export const course = (
 export const itemList = (itemsJson as unknown as Item[]).map((item) =>
   translator ? translator.item(item) : item,
 )
+/** Paw pertama kota N3 (Osaka). */
+const N3_FIRST_PAW = 85
 const pawItems = [
   ...paw01.words.map((word) => ({ word, id: pawWordId(word.key) })),
   ...paw02.words.map((word) => ({ word, id: paw02WordId(word.key) })),
-  ...pawCourse.flatMap(({ words }) =>
-    words.map((word) => ({ word, id: coursePawWordId(word.key) })),
+  ...pawCourse.flatMap(({ id: pawId, words }) =>
+    words.map((word) => ({
+      word,
+      id: coursePawWordId(word.key),
+      // Kartu kata N3 (Paw 85–156) memakai bentuk kanji dengan furigana untuk kanji yang belum dipelajari (Pedoman G45).
+      kanji:
+        Number(pawId.slice('paw-'.length)) >= N3_FIRST_PAW
+          ? word.spellings?.find((spelling) => hasKanji(spelling))
+          : undefined,
+    })),
   ),
-].map(({ word, id }): Item => ({
-  id,
-  type: 'vocab',
-  jp: word.jp,
-  audioText: word.jp,
-  meaning: word.meaning[localeService.locale],
-}))
+].map(
+  ({
+    word,
+    id,
+    kanji,
+  }: {
+    word: { jp: string; meaning: { id: string; en: string } }
+    id: string
+    kanji?: string
+  }): Item => ({
+    id,
+    type: 'vocab',
+    jp: word.jp,
+    audioText: word.jp,
+    meaning: word.meaning[localeService.locale],
+    ...(kanji ? { kanji } : {}),
+  }),
+)
 export const kanaTable = kanaJson as unknown as KanaTable
 /** Cerita bergambar per unit (tugas 22). */
 const stories: Story[] = (storiesJson.stories as unknown as Story[]).map((story) =>
