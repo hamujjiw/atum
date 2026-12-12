@@ -12,6 +12,7 @@ import { checkN5 } from './kanji/check-n5.mjs'
 import { checkG44 } from './check-g44.mjs'
 import { checkG46 } from './check-g46.mjs'
 import { checkG47, loadFit } from './check-g47.mjs'
+import { checkFillReading, loadFillReading } from './check-fill-reading.mjs'
 import { checkG45, loadKanaOf } from './check-g45.mjs'
 import { checkLatsol } from './check-latsol.mjs'
 
@@ -771,6 +772,16 @@ const blueprint = checkCities()
   for (const f of found.problems) problems.push(`G47 ${f}`)
   console.log(
     `Pemeriksaan G47: ${found.rows} baris tabel, ${found.checked} soal isian Paw ${found.fromPaw} ke atas dari tabel, ${found.problems.length} masalah; ${found.legacy} soal isian sebelum Paw ${found.fromPaw} belum bertabel.`,
+  )
+}
+
+// G47 (Pedoman), bacaan potongan kalimat: bagian sebelum dan sesudah rumpang soal isian Paw dan soal pilih Latihan soal
+// dibaca seperti kalimat utuhnya, bukan seperti kanji tunggal (買っ dari 買って tampil か, bukan ばい), gagal keras.
+{
+  const found = checkFillReading(await loadFillReading())
+  for (const f of found.problems) problems.push(`G47 bacaan potongan: ${f}`)
+  console.log(
+    `Pemeriksaan G47 bacaan potongan: ${found.checked} soal berkanji di sekitar rumpang, ${found.problems.length} bacaan salah.`,
   )
 }
 

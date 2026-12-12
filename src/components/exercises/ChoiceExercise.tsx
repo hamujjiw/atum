@@ -8,6 +8,7 @@ import {
   resolveChoiceClickAudio,
 } from '@/domain/exerciseAudio'
 import { dialogLines, isDialog } from '@/domain/dialog'
+import { fillDictionary } from '@/domain/fillReading'
 import { kanjiMeaningPrompt } from '@/domain/kanjiMeaningAudio'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import { shuffle } from '@/domain/shuffle'
@@ -28,6 +29,7 @@ import {
   itemsById,
   kanaOfRomaji,
   kanaTexts,
+  kanjiReadings,
   pictureOf,
 } from '@/services/local/contentService'
 import { t } from '@/strings'
@@ -156,6 +158,20 @@ export function ChoiceExercise({
   const fillText =
     question.type === 'L09' ? question.prompt.before + question.answer + question.prompt.after : ''
   const fillSize = useSentenceFit(fillText, column - 84).size
+  // Rumpang bisa memotong kata berkanji (買っ dari 買って): potongannya dibaca dari kalimat utuh, bukan dari kanji tunggal.
+  const fillWords = useMemo(
+    () =>
+      question.type === 'L09'
+        ? fillDictionary(
+            question.prompt.before,
+            question.answer,
+            question.prompt.after,
+            displayGlossary,
+            kanjiReadings,
+          )
+        : displayGlossary,
+    [question],
+  )
   // Arti kata baru terbuka di bawah kalimat soal, jadi pilihan perlu diberi jarak supaya tidak tertimpa.
   const roomy = question.type === 'L03' && openIds.length > 0
   const word = question.type === 'L10' ? itemsById[question.items[0] ?? ''] : undefined
@@ -397,7 +413,12 @@ export function ChoiceExercise({
             return (
               <p className={styles.fillSentence}>
                 {question.prompt.before && (
-                  <HintText text={question.prompt.before} newIds={newIds} size={fillSize} />
+                  <HintText
+                    text={question.prompt.before}
+                    newIds={newIds}
+                    size={fillSize}
+                    dictionary={fillWords}
+                  />
                 )}
                 <span className={styles.blankKeep}>
                   <span
@@ -413,7 +434,14 @@ export function ChoiceExercise({
                   </span>
                   {afterLead && <HintText text={afterLead} hints={false} size={fillSize} />}
                 </span>
-                {afterRest && <HintText text={afterRest} newIds={newIds} size={fillSize} />}
+                {afterRest && (
+                  <HintText
+                    text={afterRest}
+                    newIds={newIds}
+                    size={fillSize}
+                    dictionary={fillWords}
+                  />
+                )}
               </p>
             )
           })()}
