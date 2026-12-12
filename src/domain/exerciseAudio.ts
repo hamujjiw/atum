@@ -15,6 +15,32 @@ export const mixedParts = (text: string): { text: string; jp: boolean }[] =>
     .filter(Boolean)
     .map((part) => ({ text: part, jp: /[぀-ヿ一-龯]/.test(part) }))
 
+/** Partikel yang jadi pilihan soal isian (L09) sebagai satu huruf atau kata pendek; semuanya punya klip. */
+const PARTICLE_CHOICES = new Set([
+  'は',
+  'が',
+  'を',
+  'に',
+  'で',
+  'へ',
+  'と',
+  'も',
+  'の',
+  'や',
+  'か',
+  'から',
+  'まで',
+  'より',
+])
+
+/**
+ * Pilihan soal yang dibacakan saat diketuk. Soal isian (L09) yang menutup bagian pola (にたいして, ばかり; Pedoman G47)
+ * bukan soal partikel: potongan polanya tidak diputar dan tidak perlu klip, jadi tidak ada di daftar suara.
+ */
+export const speaksChoices = (question: { type: string; choices: readonly unknown[] }): boolean =>
+  question.type !== 'L09' ||
+  question.choices.every((choice) => PARTICLE_CHOICES.has(choice as string))
+
 export interface ChoiceAudioDecision {
   text: string
   speaker?: 'kana'
@@ -91,6 +117,7 @@ export function resolveChoiceClickAudio(params: {
   const { question, choice, aidAudio, muteChoiceAudio, isKanaText, kanaOfRomaji } = params
   if (!aidAudio || muteChoiceAudio || question.type === 'L02') return null
 
+  if (!speaksChoices(question)) return null
   const particleDrill = question.type === 'L09' && question.choices.every((c) => isOneMora(c))
   if (isJapaneseChoice(choice)) {
     if (particleDrill) return { text: choice }

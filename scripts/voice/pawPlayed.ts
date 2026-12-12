@@ -2,6 +2,7 @@
 // (dan tombol pelannya), prompt yang diputar otomatis, kalimat soal baca, kartu kata (dan tombol pelannya), contoh kartu pola, dan
 // pilihan Jepang yang bersuara saat diketuk. Dipakai scripts/voice/texts.mjs lewat Vite.
 import type { Question } from '@/domain/content'
+import { speaksChoices } from '@/domain/exerciseAudio'
 import { paw01, pawWords } from '@/domain/paw01'
 import { paw02, paw02Words } from '@/domain/paw02'
 import { coursePawWords } from '@/domain/pawCourse'
@@ -42,7 +43,7 @@ export function pawPlayedTexts(): PlayedText[] {
       if (q.type === 'L06')
         for (const token of [...q.tokens, ...(q.distractors ?? [])])
           if (/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(token)) say(paw, token)
-      if ('choices' in q && Array.isArray(q.choices))
+      if ('choices' in q && Array.isArray(q.choices) && speaksChoices(q))
         for (const choice of q.choices) if (typeof choice === 'string') say(paw, choice)
     }
   }

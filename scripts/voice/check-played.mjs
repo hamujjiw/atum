@@ -14,6 +14,7 @@ const { voiceSource } = await server.ssrLoadModule('/src/services/local/audioSer
 const { coursePawWords } = await server.ssrLoadModule('/src/domain/pawCourse.ts')
 const { pawCourseFull } = await server.ssrLoadModule('/src/domain/pawCourseFull.ts')
 const { coursePawQuestions } = await server.ssrLoadModule('/src/screens/lesson/pawQuestions.ts')
+const { speaksChoices } = await server.ssrLoadModule('/src/domain/exerciseAudio.ts')
 await server.close()
 
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
@@ -32,7 +33,9 @@ for (const paw of pawCourseFull) {
       const prompt = q.prompt ?? {}
       add(`${q.type} soal`, prompt.audioText ?? prompt.jp, paw.id)
       add(`${q.type} audio`, q.audioText, paw.id)
-      for (const choice of q.choices ?? []) add(`${q.type} pilihan`, choice, paw.id)
+      // Isian yang menutup bagian pola (G47) tidak dibacakan saat diketuk, jadi pilihannya tidak butuh klip.
+      if (speaksChoices(q))
+        for (const choice of q.choices ?? []) add(`${q.type} pilihan`, choice, paw.id)
       if (q.type === 'L06' && !('jp' in prompt))
         for (const tile of [...q.tokens, ...(q.distractors ?? [])]) add('L06 ubin', tile, paw.id)
       for (const pair of q.pairs ?? []) for (const side of pair) add('L05 pasangan', side, paw.id)
