@@ -102,7 +102,7 @@ def load_isian():
         if jp in rows:
             raise SystemExit(f'pola_isian.json: kalimat dobel {jp}')
         rows[jp] = {'paw': paw, 'key': key, 'before': before, 'after': after, 'written': written,
-                    'shown': found.group(2) or written, 'wrong': list(wrong), 'flags': set(flags)}
+                    'shown': found.group(2) or written, 'wrong': list(wrong), 'flags': {flag for group in flags for flag in group}}
     return data['dari_paw'], rows
 
 
