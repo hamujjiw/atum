@@ -15,7 +15,7 @@ import os
 import re
 
 import rapi
-from ejaan import DEFAULT_READING, KANA_OF, display, kana_of
+from ejaan import DEFAULT_READING, KANA_OF, USED, display, kana_of
 from pawkit import KNOWN, KNOWN_SPELLINGS, NAMES, TEMPLATES, text
 from pawkit import hira as hira_of
 
@@ -90,10 +90,14 @@ ISIAN_MARK = re.compile(r'【([^】|]+)(?:\|([^】]+))?】')
 
 def load_isian():
     """Tabel isian: kalimat Paw -> baris {paw, key, before, after, written, shown, wrong, flags}. `written` tertulis di
-    kalimat Paw, `shown` jadi pilihan (kana kalau kalimat Paw menulisnya dengan kanji, 【kanji|kana】). `flags` ('arti')
-    dibaca latsol_pola.py: baris bertanda tidak masuk Latihan soal."""
+    kalimat Paw, `shown` jadi pilihan (kana kalau kalimat Paw menulisnya dengan kanji, 【kanji|kana】). `flags` ('arti',
+    'paw') dibaca latsol_pola.py: baris bertanda tidak masuk Latihan soal."""
     with open(ISIAN_FILE, encoding='utf-8') as file:
         data = json.load(file)
+    # Kata yang terbelah rumpang karena jawabannya tampil dalam kana (助け + あう dari 助け合う): ejaan campuran itu masuk
+    # kamus tampilan supaya potongan sebelum rumpang dibaca たすけ, bukan 助 じょ (scripts/check-fill-reading.mjs).
+    for spelling, kana, meaning in data.get('kamus', []):
+        USED.setdefault(spelling, {}).setdefault(kana, {'jp': kana, 'meaning': {'id': meaning, 'en': meaning}})
     rows = {}
     for paw, key, marked, wrong, *flags in data['baris']:
         found = ISIAN_MARK.search(marked)

@@ -5,6 +5,8 @@ import { buildPractice, practiceSize } from '../../src/domain/practice.ts'
 import { buildReviewQuestions } from '../../src/domain/reviewQuestions.ts'
 import { buildFlashDeck } from '../../src/domain/flash.ts'
 import { kanjiGlyphReading } from '../../src/domain/kanjiGlyph.ts'
+import { fillDictionary } from '../../src/domain/fillReading.ts'
+import type { Gloss } from '../../src/domain/hints.ts'
 
 test('bacaan glyph kanji: bacaan huruf, bukan seluruh kata pembawa, dan data tanpa bacaan', () => {
   const item: Item = {
@@ -1691,6 +1693,49 @@ test('bacaan per huruf: kana kecil, っ, ー, partikel, dan kanji', () => {
   expect(
     missingReadings(readingLetters('漢', dictionary, readings)).map((unit) => unit.text),
   ).toEqual(['漢'])
+})
+
+test('soal isian: kata berkanji yang terbelah rumpang dibaca dari kalimat utuhnya', () => {
+  const word = (kana: string) => ({ romaji: '', meaning: 'arti', kana })
+  // Kamus tampilan memuat kanji tunggal dengan bacaan pertamanya (on), seperti displayGlossary.
+  const dictionary = new Map<string, Gloss>([
+    ['買', word('ばい')],
+    ['買って', word('かって')],
+    ['高', word('こう')],
+    ['高すぎます', word('たかすぎます')],
+    ['手', word('しゅ')],
+    ['伝', word('でん')],
+    ['手伝って', word('てつだって')],
+    ['品物', word('しなもの')],
+    ['おきます', { romaji: 'okimasu', meaning: 'menaruh dulu' }],
+  ])
+  const readings = kanjiReadingMap([
+    { type: 'kanji', jp: '買', on: 'バイ', kun: 'か（う）' },
+    { type: 'kanji', jp: '高', on: 'コウ', kun: 'たか（い）' },
+    { type: 'kanji', jp: '手', on: 'シュ', kun: 'て' },
+    { type: 'kanji', jp: '伝', on: 'デン', kun: 'つた（える）' },
+    { type: 'kanji', jp: '品', on: 'ヒン', kun: 'しな' },
+    { type: 'kanji', jp: '物', on: 'ブツ', kun: 'もの' },
+  ])
+  const kanaOf = (text: string, glosses: ReadonlyMap<string, Gloss>) =>
+    readingLetters(text, glosses, readings)
+      .flatMap((word) => word.units)
+      .map((unit) => (unit.kind === 'kanji' ? unit.kana : unit.text))
+      .join('')
+  // [sebelum, jawaban, sesudah, bacaan sebelum]
+  const cases = [
+    ['あらかじめきっぷを買っ', 'ておきます', '', 'あらかじめきっぷをかっ'],
+    ['この品物はねだんが高', 'すぎ', 'ます', 'このしなものはねだんがたか'],
+    ['ちょっと手伝っ', 'て', 'ください', 'ちょっとてつだっ'],
+  ] as const
+  for (const [before, answer, after, reading] of cases)
+    expect(kanaOf(before, fillDictionary(before, answer, after, dictionary, readings))).toBe(
+      reading,
+    )
+  // Tanpa kamus soal, potongan jatuh ke bacaan kanji tunggal.
+  expect(kanaOf('あらかじめきっぷを買っ', dictionary)).toBe('あらかじめきっぷをばいっ')
+  // Kalimat tanpa kata berkanji yang terbelah memakai kamus tampilan apa adanya.
+  expect(fillDictionary('これは', 'ほん', 'です', dictionary, readings)).toBe(dictionary)
 })
 
 test('pengaturan bacaan cuma Nyala atau Mati; nilai lama Otomatis dibaca Nyala', () => {

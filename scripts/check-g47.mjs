@@ -15,8 +15,11 @@ import { loadPaws } from './check-g44.mjs'
 const MARK = /【([^】|]+)(?:\|([^】]+))?】/u
 /** Partikel dasar (setara N5): jawaban isian hanya boleh satu bila judul polanya memuat partikel itu. */
 export const BASIC = new Set([...'はがをにでとのもへやか', 'から', 'まで', 'より'])
-/** Tanda baris: 'arti' (pengecoh hanya salah menurut arti yang ditampilkan Paw; tidak masuk Latihan soal). */
-const FLAGS = new Set(['arti'])
+/**
+ * Tanda baris, keduanya hanya untuk soal Paw (tidak masuk Latihan soal): 'arti' (pengecoh benar secara tata bahasa,
+ * hanya salah menurut arti yang ditampilkan Paw) dan 'paw' (jawabannya partikel dasar yang memang inti pola).
+ */
+const FLAGS = new Set(['arti', 'paw'])
 const MIN_LENGTH = 1
 const MAX_LENGTH = 8
 export const PAW_CHOICES = 3
@@ -197,11 +200,17 @@ export function checkG47(fit) {
         problems.push(
           `${at}: ${row.before}${text}${row.after} adalah kalimat Paw (dua jawaban benar)`,
         )
-    // Partikel dasar sebagai jawaban hanya sah untuk pola yang berpusat pada partikel itu (judul polanya memuatnya).
-    if (BASIC.has(row.written) && pattern && !(pattern.title ?? '').includes(row.written))
-      problems.push(
-        `${at}: jawaban ${row.written} partikel dasar yang bukan inti pola "${pattern.title}"`,
-      )
+    // Partikel dasar sebagai jawaban hanya sah untuk pola yang berpusat pada partikel itu (judul polanya memuatnya),
+    // dan barisnya bertanda 'paw' supaya tidak masuk Latihan soal (partikel dasar setara N5, bukan soal N4 atau N3).
+    if (BASIC.has(row.written)) {
+      if (pattern && !(pattern.title ?? '').includes(row.written))
+        problems.push(
+          `${at}: jawaban ${row.written} partikel dasar yang bukan inti pola "${pattern.title}"`,
+        )
+      if (!row.flags.has('paw'))
+        problems.push(`${at}: jawaban ${row.written} partikel dasar, barisnya harus bertanda 'paw'`)
+    } else if (row.flags.has('paw'))
+      problems.push(`${at}: tanda 'paw' hanya untuk jawaban partikel dasar`)
     // Muat di layar: rumpang kosong dan tiap pilihan (jawaban dan pengecoh) tidak lebih dari dua baris.
     if (fit) {
       const long = [null, row.shown, ...wrong].filter(

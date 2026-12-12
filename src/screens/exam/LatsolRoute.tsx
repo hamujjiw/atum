@@ -7,6 +7,7 @@ import { ListenButton } from '@/components/exercises/ListenButton'
 import { FeedbackPanel } from '@/components/player/FeedbackPanel'
 import { Button, Cat, ChoiceButton, Icon, IconButton, ProgressBar } from '@/components/ui'
 import { simulationReleased } from '@/domain/examMode'
+import { fillDictionary } from '@/domain/fillReading'
 import { kanaPassed } from '@/domain/kanaGate'
 import { examChoiceSize, examTextSize, JP_TOKEN } from '@/domain/layoutScale'
 import {
@@ -27,6 +28,7 @@ import { useViewport } from '@/hooks/useLayoutScale'
 import { cx } from '@/lib/cx'
 import { Loading } from '@/screens/lesson/NotReady'
 import { audioService, contentService, localeService, progressService } from '@/services'
+import { displayGlossary, kanjiReadings } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './LatsolRoute.module.css'
 
@@ -193,6 +195,20 @@ function Listen({ text }: { text: string }) {
 function Prompt({ question, filled }: { question: LatsolQuestion; filled?: string }) {
   const { desktop } = useViewport()
   const size = examTextSize(question.text, desktop)
+  // Kurung memotong kalimat, dan bisa memotong kata berkanji (買っ dari 買って): potongannya dibaca dari kalimat utuh
+  // dengan jawaban benar, bukan dari kanji tunggal.
+  const words = useMemo(() => {
+    const [before = '', after = ''] = question.text.split(BLANK)
+    return question.kind === 'pilih'
+      ? fillDictionary(
+          before,
+          question.choices[question.answer] ?? '',
+          after,
+          displayGlossary,
+          kanjiReadings,
+        )
+      : displayGlossary
+  }, [question])
   if (question.kind === 'dengarArti') return <Listen text={spokenOf(question)} />
   if (question.kind === 'baca' || question.kind === 'tulis')
     return (
@@ -212,7 +228,16 @@ function Prompt({ question, filled }: { question: LatsolQuestion; filled?: strin
             ) : (
               <span className={styles.blank}>{BLANK}</span>
             ))}
-          {part && <HintText text={part} hints={false} size={size} balance reading={FURIGANA} />}
+          {part && (
+            <HintText
+              text={part}
+              hints={false}
+              size={size}
+              balance
+              reading={FURIGANA}
+              dictionary={words}
+            />
+          )}
         </Fragment>
       ))}
     </p>

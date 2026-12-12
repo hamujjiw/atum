@@ -26,7 +26,8 @@ import { t } from '@/strings'
 /**
  * Halaman uji (hanya `npm run dev`): satu soal dari konten di bingkai layar belajar (bilah atas, isi, tombol atau
  * lembar umpan balik), dipakai untuk tangkapan layar tata letak. Parameter: `q` (teks yang dimuat soal), `type`,
- * `n` (urutan kecocokan), `state` (idle, half, picked, right, wrong), `romaji=0`, `theme=dark`.
+ * `n` (urutan kecocokan), `state` (idle, half, picked, right, wrong), `romaji=0`, `theme=dark`. Soal isian buatan
+ * sendiri: `type=L09&before=…&fill=jawaban&after=…&wrong=pengecoh` (wrong boleh berulang) dan `prompt` (arti).
  */
 const noop = () => undefined
 
@@ -43,6 +44,7 @@ export function QuestionShot() {
       (!filter || JSON.stringify(entry.question).includes(filter)),
   )
   const say = params.get('say')
+  const fill = params.get('fill')
   const entry = say
     ? {
         key: `say ${say}`,
@@ -64,7 +66,23 @@ export function QuestionShot() {
                 items: params.getAll('item'),
               } as unknown as ChoiceQuestion),
       }
-    : matches[Number(params.get('n') ?? 0)]
+    : type === 'L09' && fill !== null
+      ? {
+          key: `fill ${fill}`,
+          question: {
+            id: 'fill',
+            type: 'L09',
+            prompt: {
+              before: params.get('before') ?? '',
+              after: params.get('after') ?? '',
+              id: params.get('prompt') ?? 'Kalimat contoh.',
+            },
+            choices: [fill, ...params.getAll('wrong')],
+            answer: fill,
+            items: [],
+          } as ChoiceQuestion,
+        }
+      : matches[Number(params.get('n') ?? 0)]
   const state = params.get('state') ?? 'idle'
   const romaji = params.get('romaji') !== '0'
   if (!entry) return <p data-missing>tidak ada soal</p>

@@ -3,8 +3,8 @@ dari paw-*.json yang sudah ditulis. Semua soal milik atum sendiri: kalimat, peng
 Paw yang sudah lolos pemeriksa pedoman (G44), lalu disusun ulang dalam bentuk soal JLPT.
 
 - kosakata: baca kanji (bacaan kata bergaris) dan tulis kanji (tulisan kata bergaris) dari kata Paw berkanji.
-- tatabahasa: N5 dan N4: partikel yang masuk ke kurung, dari latihan isi partikel Paw yang melatih satu pola. N3:
-  pola yang masuk ke kurung, empat pilihan, dari spesifikasi tulis tangan di latsol_pola.py (kalimat tetap kalimat Paw).
+- tatabahasa: N5: partikel yang masuk ke kurung, dari latihan isi partikel Paw yang melatih satu pola. N4 dan N3:
+  pola yang masuk ke kurung, empat pilihan, dari baris tulis tangan di latsol_pola.py (kalimat tetap kalimat Paw).
 - membaca: kalimat Paw tanpa furigana, pilih artinya.
 - mendengar: kalimat Paw diputar (bisa diulang dan diperlambat), pilih artinya.
 
@@ -26,8 +26,8 @@ LEVELS = {'N5': (1, 36), 'N4': (37, 84), 'N3': (85, 156)}
 TYPES = ('kosakata', 'tatabahasa', 'membaca', 'mendengar')
 MIN_POOL = 40
 # Level yang tata bahasanya soal pola (latsol_pola.py, empat pilihan), bukan isian partikel dari latihan Paw: partikel
-# dasar (は, の, に) setara N5, jadi N3 tidak boleh memakainya.
-POLA_LEVELS = frozenset({'N3'})
+# dasar (は, の, に) setara N5, jadi N4 dan N3 tidak boleh memakainya.
+POLA_LEVELS = frozenset({'N4', 'N3'})
 # Bank arti yang kurang diisi kalimat latihan susun sampai sebanyak ini.
 FILL = 48
 KANJI_RE = re.compile(r'[一-鿿々]')
@@ -363,7 +363,7 @@ class Bank:
                 'paws': [n], 'why': why}
 
     def pola(self):
-        """Tata bahasa level N3 ala JLPT, dari latsol_pola.py: kurung di pola yang diajarkan Paw, empat pilihan.
+        """Tata bahasa N4 dan N3 ala JLPT, dari latsol_pola.py: kurung di pola yang diajarkan Paw level ini, empat pilihan.
         Kalimatnya kalimat Paw sungguhan; tiga pengecohnya ditulis tangan dan harus membuat kalimat yang salah."""
         sentences = paw_sentences(self.last)
         introduced = {}
@@ -373,6 +373,8 @@ class Bank:
                     introduced.setdefault(key, n)
         out, seen = [], set()
         for n, key, marked, wrong in POLA:
+            if not self.first <= n <= self.last:
+                continue
             at = f'Latihan soal {self.level} pola {key}'
             parts = re.fullmatch(r'([^【】]*)【([^【】|]+)(?:\|([^【】|]+))?】([^【】]*)', marked)
             if not parts or key in seen:

@@ -35,6 +35,8 @@ interface HintTextProps {
   lines?: number
   /** Kartu pola menampilkan bacaan terpisah. */
   reading?: Reading
+  /** Kamus pembaca teks ini kalau bukan kamus tampilan: potongan kalimat soal yang memotong kata berkanji (fillReading.ts). */
+  dictionary?: ReadonlyMap<string, Gloss>
   className?: string
 }
 
@@ -83,13 +85,17 @@ function Letters({
 const displayedUnits = (word: WordLetters, romaji: boolean) =>
   romaji && !word.units.some((unit) => unit.kind === 'kanji') ? romajiUnits(word) : word.units
 
-function contextualWords(text: string, kana: string | null | undefined): WordLetters[] {
+function contextualWords(
+  text: string,
+  kana: string | null | undefined,
+  dictionary: ReadonlyMap<string, Gloss>,
+): WordLetters[] {
   const gloss = displayGlossary.get(text)
   if (kana !== undefined && gloss?.meaning) {
-    const dictionary = new Map([[text, { ...gloss, kana: kana ?? undefined }]])
-    return readingLetters(text, dictionary, kanjiReadings)
+    const single = new Map([[text, { ...gloss, kana: kana ?? undefined }]])
+    return readingLetters(text, single, kanjiReadings)
   }
-  const words = readingLetters(text, displayGlossary, kanjiReadings)
+  const words = readingLetters(text, dictionary, kanjiReadings)
   if (!kana) return words
 
   let partEnd = 0
@@ -175,6 +181,7 @@ export function HintText({
   balance = false,
   lines,
   reading: readingOverride,
+  dictionary = displayGlossary,
   className,
 }: HintTextProps) {
   const { taps } = useAid()
@@ -182,7 +189,7 @@ export function HintText({
   const shownReading = useReading()
   const reading = readingOverride ?? shownReading
   const isKanjiLearned = useKanjiLearned()
-  const words = useMemo(() => contextualWords(text, kana), [text, kana])
+  const words = useMemo(() => contextualWords(text, kana, dictionary), [text, kana, dictionary])
   // Soal cara baca kanji mematikan furigana (`reading.furigana`), supaya bacaannya tidak bocor.
   const hasKanjiReading =
     reading.furigana &&

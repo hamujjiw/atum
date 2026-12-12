@@ -1,7 +1,8 @@
-"""Soal tata bahasa Latihan soal N3 (Keputusan bagian 2, Latihan soal): kurung di pola yang diajarkan Paw 85 sampai 156,
-empat pilihan seperti JLPT N3. Barisnya ada di pola_isian.json, satu tabel dengan soal isian Paw (Pedoman G47), supaya
-Paw dan Latihan soal tidak berbeda isi: (Paw yang mengenalkan pola, kunci pola, kalimat Paw dengan 【jawaban】, tiga
-pengecoh). Baris bertanda (unsur kelima) hanya untuk soal Paw dan tidak dibaca di sini.
+"""Soal tata bahasa Latihan soal N4 dan N3 (Keputusan bagian 2, Latihan soal): kurung di pola yang diajarkan Paw 37
+sampai 156, empat pilihan seperti JLPT. Barisnya ada di pola_isian.json, satu tabel dengan soal isian Paw (Pedoman G47),
+supaya Paw dan Latihan soal tidak berbeda isi: (Paw yang mengenalkan pola, kunci pola, kalimat Paw dengan 【jawaban】, tiga
+pengecoh). Baris bertanda (unsur kelima: 'arti' atau 'paw') hanya untuk soal Paw dan tidak dibaca di sini. Level tiap
+baris ditentukan nomor Paw-nya (latsol.py, Bank.pola); N5 belum punya baris dan tetap isian partikel.
 
 Aturan menulis (G44, soal cacat tidak boleh lolos):
 - Kalimatnya harus kalimat Paw sungguhan untuk pola itu (latihan susun atau isi, kalimat dengar atau baca, atau contoh
