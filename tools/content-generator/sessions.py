@@ -90,8 +90,8 @@ ISIAN_MARK = re.compile(r'【([^】|]+)(?:\|([^】]+))?】')
 
 def load_isian():
     """Tabel isian: kalimat Paw -> baris {paw, key, before, after, written, shown, wrong, flags}. `written` tertulis di
-    kalimat Paw, `shown` jadi pilihan (kana kalau kalimat Paw menulisnya dengan kanji, 【kanji|kana】). `flags` ('arti')
-    dibaca latsol_pola.py: baris bertanda tidak masuk Latihan soal."""
+    kalimat Paw, `shown` jadi pilihan (kana kalau kalimat Paw menulisnya dengan kanji, 【kanji|kana】). `flags` ('arti',
+    'paw') dibaca latsol_pola.py: baris bertanda tidak masuk Latihan soal."""
     with open(ISIAN_FILE, encoding='utf-8') as file:
         data = json.load(file)
     rows = {}

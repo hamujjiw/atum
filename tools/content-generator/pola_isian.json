@@ -1,7 +1,421 @@
 {
-  "_catatan": "Soal isian (L09) Paw dan tata bahasa Latihan soal (Pedoman G47). Satu baris untuk satu pola: [Paw yang mengenalkan pola, kunci pola, kalimat Paw dengan 【jawaban】, tiga pengecoh]. Dibaca sessions.py (blank), latsol_pola.py (Latihan soal, empat pilihan), dan scripts/check-g47.mjs; Paw bernomor dari_paw ke atas hanya punya soal isian dari baris di sini. Kalau kalimat Paw menulis jawabannya dengan kanji, tulis 【kanji|kana】: pilihan tampil dalam kana supaya ejaan tidak membocorkan jawaban. Pengecoh harus membuat kalimat yang salah bagi pembaca mana pun karena soalnya tanpa konteks: bukan sinonim yang juga benar, bukan penghubung sebab, lawan, atau tambahan yang masih masuk akal, tidak membentuk kalimat Paw lain, 2 sampai 8 huruf, dan sebentuk dengan jawabannya. Unsur kelima opsional: daftar tanda, ['arti'] (pengecoh benar secara tata bahasa tetapi artinya lain dari arti yang tampil di soal Paw; hanya untuk soal Paw, bukan Latihan soal). Pola N3 yang tidak berlabel N3 di sumber yang terbaca (kelas F, G, H di docs/Penyelarasan_Pola_N3_atum.md) tidak punya baris sampai polanya diganti.",
-  "dari_paw": 85,
+  "_catatan": "Soal isian (L09) Paw dan tata bahasa Latihan soal (Pedoman G47). Satu baris untuk satu pola: [Paw yang mengenalkan pola, kunci pola, kalimat Paw dengan 【jawaban】, tiga pengecoh]. Dibaca sessions.py (blank), latsol_pola.py (Latihan soal N4 dan N3, empat pilihan), dan scripts/check-g47.mjs; Paw bernomor dari_paw ke atas hanya punya soal isian dari baris di sini. Kalau kalimat Paw menulis jawabannya dengan kanji, tulis 【kanji|kana】: pilihan tampil dalam kana supaya ejaan tidak membocorkan jawaban. Pengecoh harus membuat kalimat yang salah bagi pembaca mana pun karena soal Latihan soal tanpa konteks: bukan sinonim yang juga benar, bukan penghubung sebab, lawan, atau tambahan yang masih masuk akal, tidak membentuk kalimat Paw lain, 2 sampai 8 huruf, dan sebentuk dengan jawabannya. Unsur kelima opsional: daftar tanda. ['arti']: pengecoh benar secara tata bahasa tetapi artinya lain dari arti yang tampil di soal Paw. ['paw']: jawabannya partikel dasar yang memang inti pola. Baris bertanda hanya untuk soal Paw dan tidak masuk Latihan soal. Pola N3 yang tidak berlabel N3 di sumber yang terbaca (kelas F, G, H di docs/Penyelarasan_Pola_N3_atum.md) tidak punya baris sampai polanya diganti. Pola N5 (Paw 1 sampai 36) belum punya baris.",
+  "dari_paw": 37,
   "baris": [
+    [37, "ndesu", "あたまが痛い【んです】", ["ますです", "でしたです", "ませんです"]],
+    [37, "ndesuka", "どこへ行く【んです】か", ["たりです", "ましたです", "なさいです"]],
+    [
+      38,
+      "ndesuga",
+      "案内所へ行きたい【んです】が、近いですか",
+      ["ながらです", "ますです", "でしたです"]
+    ],
+    [
+      38,
+      "kanou",
+      "ひらがなとカタカナが【読めます|よめます】",
+      ["よみます", "よむます", "よめるます"]
+    ],
+    [
+      39,
+      "kanou-neg",
+      "車は運転【できません】",
+      ["しません", "したくありません", "していません"],
+      ["arti"]
+    ],
+    [
+      39,
+      "mou-kanou-neg",
+      "おなかいっぱいです、もう【食べられません|たべられません】",
+      ["たべましょう", "たべてください", "たべたいです"],
+      ["arti"]
+    ],
+    [40, "nagara", "音楽を聞き【ながら】、勉強します", ["ように", "ために", "たり"]],
+    [40, "shi-shi", "このカフェは静か【だし】、ワイファイもありますし", ["なし", "でし", "たし"]],
+    [
+      41,
+      "soreni-kara",
+      "静か【だから】、このカフェで勉強します",
+      ["だけど", "なのに", "かもしれない"],
+      ["arti"]
+    ],
+    [
+      41,
+      "te-arimasu",
+      "部屋にタオルが置い【てあります】",
+      ["ておきます", "てしまいます", "てみます"]
+    ],
+    [
+      42,
+      "te-okimasu",
+      "あらかじめきっぷを買っ【ておきます】",
+      ["てしまいます", "てみます", "てあげます"],
+      ["arti"]
+    ],
+    [
+      42,
+      "te-shimaimashita",
+      "かぎを忘れ【てしまいました】",
+      ["ておきました", "てみました", "てあげました"],
+      ["arti"]
+    ],
+    [
+      43,
+      "ikou",
+      "夏休みになおしまへ【行こう|いこう】と思っています",
+      ["いくよう", "いきよう", "いかよう"]
+    ],
+    [43, "tsumori", "港から船で島へ行く【つもり】です", ["はず", "よう", "そう"], ["arti"]],
+    [44, "ta-hou-ga-ii", "薬を飲んだ【ほう】がいいです", ["ごと", "ずつ", "おき"]],
+    [
+      44,
+      "te-mimasu",
+      "きびだんごを作っ【てみます】",
+      ["ておきます", "てしまいます", "てあげます"],
+      ["arti"]
+    ],
+    [45, "deshou-kamo", "明日は多分晴れる【でしょう】", ["ましょう", "ました", "なさい"]],
+    [45, "nai-hou-ga-ii", "今日は出かけない【ほう】がいいです", ["ごと", "ずつ", "しか"]],
+    [46, "ba", "橋を【渡れば|わたれば】、岡山城が見えます", ["わたるば", "わたりば", "わたけば"]],
+    [46, "ba-ii", "岡山城へどう行【けば】よいですか", ["った", "こう", "かず"]],
+    [47, "nara", "おみやげ【なら】、きびだんごがおすすめです", ["ごと", "ずつ", "しか"]],
+    [47, "youni", "忘れない【ように】、ノートに書きます", ["ので", "のに", "なら"], ["arti"]],
+    [
+      48,
+      "youni-narimashita",
+      "かんじが読める【ように】なりました",
+      ["ことに", "ところに", "ばかりに"],
+      ["arti"]
+    ],
+    [
+      48,
+      "tameni-noni",
+      "くらしきの旅行【のために】、貯金しています",
+      ["のかわりに", "のように", "のせいで"],
+      ["arti"]
+    ],
+    [49, "sou-mitame", "この桃は甘【そう】です", ["たい", "ながら", "ために"]],
+    [49, "sugimasu", "この品物はねだんが高【すぎ】ます", ["やすい", "にくい", "たい"]],
+    [
+      50,
+      "yasui-nikui",
+      "このはこは軽いし、持ち【やすい】です",
+      ["にくい", "そう", "すぎ"],
+      ["arti"]
+    ],
+    [50, "sou-denbun", "こんばん岡山で祭りがある【そう】です", ["やすい", "にくい", "ながら"]],
+    [51, "rashii", "うわさでは、そのラーメン屋は閉店【らしい】です", ["そう", "よう", "はず"]],
+    [51, "you-mitai", "雲が多いし、風が強い【みたい】です", ["ような", "たい", "にくい"]],
+    [52, "ukemi", "先生に褒め【られました】", ["せられました", "らされました", "らせました"]],
+    [
+      52,
+      "ukemi-meiwaku",
+      "道で雨に【降られました|ふられました】",
+      ["ふりました", "ふらせました", "ふっています"]
+    ],
+    [53, "shieki", "店長はスタッフに店をそうじ【させます】", ["せます", "らせます", "られます"]],
+    [
+      53,
+      "ukemi-de",
+      "びぜんやきはせかいじゅうで【知られています|しられています】",
+      ["しっています", "しりました", "しらせています"],
+      ["arti"]
+    ],
+    [54, "sasete-kudasai", "今日は早く帰【らせて】ください", ["りさせて", "るさせて", "れせて"]],
+    [
+      54,
+      "shieki-kyoka",
+      "店長はスタッフをきゅうけいで【休ませました|やすませました】",
+      ["やすめせました", "やすまれました", "やすまらせました"]
+    ],
+    [
+      55,
+      "ka-dou-ka",
+      "明日、びじゅつかんが開いている【かどうか】、調べます",
+      ["ために", "ので", "ように"],
+      ["arti"]
+    ],
+    [55, "no-wa-ga", "びじゅつかんでえを見る【のが】すきです", ["ながら", "ために", "たり"]],
+    [56, "node", "雨【なので】、おおはらびじゅつかんへ来ました", ["ので", "だので", "のので"]],
+    [
+      56,
+      "sonkeigo-tokushu",
+      "先生は明日岡山へ【いらっしゃいます】",
+      ["まいります", "おります", "いたします"],
+      ["arti"]
+    ],
+    [
+      57,
+      "o-kudasai",
+      "フロントでしょうしょう【お待ちください|おまちください】",
+      ["おまちします", "おまちになります", "おまちでした"],
+      ["arti"]
+    ],
+    [
+      57,
+      "o-ni-narimasu",
+      "先生は旅館の案内を【お読みになります|およみになります】",
+      ["およみします", "およみください", "およみでした"],
+      ["arti"]
+    ],
+    [
+      58,
+      "kenjougo-tokushu",
+      "私は岡山に【おります】、どうぞよろしく",
+      ["いらっしゃいます", "おいでになります", "めしあがります"]
+    ],
+    [
+      58,
+      "o-shimasu",
+      "お客様の荷物を【お持ちします|おもちします】",
+      ["おもちになります", "おもちください", "おもちでした"],
+      ["arti"]
+    ],
+    [
+      59,
+      "te-itadakemasenka",
+      "でんわばんごうをおしえて【いただけませんか】",
+      ["あげませんか", "おきませんか", "みませんか"],
+      ["arti"]
+    ],
+    [59, "tokoro", "今、しんかんせんに乗る【ところ】です", ["はず", "ため", "ばかり"], ["arti"]],
+    [60, "ta-bakari", "岡山へ先月来た【ばかり】です", ["ずつ", "おき", "たり"]],
+    [
+      60,
+      "aida-ni",
+      "ホームで待っている【間に|あいだに】、きびだんごを買っておきました",
+      ["たびに", "ばかりに", "くせに"],
+      ["arti"]
+    ],
+    [
+      61,
+      "koto-ni-suru",
+      "神戸に住む【ことにしました】",
+      ["ことになりました", "ようにしました", "つもりでした"],
+      ["arti"]
+    ],
+    [
+      61,
+      "koto-ni-naru",
+      "てんきんで神戸へひっこす【ことになりました】",
+      ["ことにしました", "ようになりました", "そうになりました"],
+      ["arti"]
+    ],
+    [
+      62,
+      "yotei-da",
+      "らいしゅうひっこす【予定|よてい】です",
+      ["はず", "ところ", "ばかり"],
+      ["arti"]
+    ],
+    [
+      62,
+      "youni-shiteiru",
+      "毎朝ごみを出す【ようにしています】",
+      ["ようになりました", "つもりです", "ところです"],
+      ["arti"]
+    ],
+    [
+      63,
+      "made-ni",
+      "自転車は夜【までに】この場所に置くようにしてください",
+      ["から", "ごろ", "より"],
+      ["arti"]
+    ],
+    [
+      63,
+      "youni-shitekudasai",
+      "ごみは分別する【ように】してください",
+      ["ために", "ばかりに", "つもりに"],
+      ["arti"]
+    ],
+    [64, "te-hoshii", "かさを貸し【てほしい】です", ["たほしい", "るほしい", "いほしい"]],
+    [
+      64,
+      "te-kurenai",
+      "ちょっと手伝っ【てくれない】",
+      ["てあげない", "てしまわない", "ておかない"],
+      ["arti"]
+    ],
+    [65, "hazu-da", "今日荷物が届く【はず】です", ["つもり", "よう", "ところ"], ["arti"]],
+    [
+      65,
+      "youni-iwareta",
+      "大家さんに決まりを守る【ように】言われました",
+      ["ために", "ばかりに", "そうに"],
+      ["arti"]
+    ],
+    [
+      66,
+      "hazu-ga-nai",
+      "はいたつが遅れる【はずが】ありません",
+      ["つもりが", "ところが", "ばかりが"],
+      ["arti"]
+    ],
+    [66, "shika-nai", "はこが一つ【しか】ありません", ["も", "ほど", "ずつ"], ["arti"]],
+    [67, "ku-suru", "夜は部屋をしずか【にします】", ["くします", "でします", "がします"]],
+    [67, "mama", "電気をつけた【まま】寝ます", ["うち", "ばかり", "あいだ"]],
+    [68, "aida", "ねている【間|あいだ】ずっとかしつきをつけています", ["まえ", "あと", "ほど"]],
+    [
+      68,
+      "koto-ga-aru",
+      "夜に熱が出る【ことが】あります",
+      ["ものが", "ところが", "わけが"],
+      ["arti"]
+    ],
+    [69, "ga-suru", "寒気【がします】", ["をします", "がなります", "がいます"]],
+    [69, "naide", "朝ご飯をたべ【ないで】来ました", ["なくで", "ないに", "ないを"]],
+    [70, "mieru", "山から海が【見えます|みえます】", ["みます", "みせます", "みつけます"]],
+    [70, "dake-de", "景色を見る【だけ】で楽しいです", ["しか", "ごと", "ずつ"]],
+    [71, "sa", "山の【たかさ】にびっくりしました", ["たかく", "たかい", "たかな"]],
+    [
+      71,
+      "hajimeru",
+      "夜から雨がふり【はじめました】",
+      ["つづけました", "おわりました", "すぎました"],
+      ["arti"]
+    ],
+    [
+      72,
+      "dasu",
+      "急に雨がふり【だしました】",
+      ["おわりました", "すぎました", "なおしました"],
+      ["arti"]
+    ],
+    [
+      72,
+      "te-kuru",
+      "だんだん寒くなっ【てきました】",
+      ["てしまいました", "ておきました", "てみました"],
+      ["arti"]
+    ],
+    [
+      73,
+      "to-iwarete-iru",
+      "神戸は港の町だと【言われて|いわれて】います",
+      ["いわせて", "いえて", "いけて"],
+      ["arti"]
+    ],
+    [
+      73,
+      "to-iu-koto",
+      "祭りはむりょうだと【言うことです|いうことです】",
+      ["いうはずです", "いうつもりです", "いうからです"],
+      ["arti"]
+    ],
+    [74, "igai", "こうみんかんは日曜日【いがい】開いています", ["まで", "から", "だけ"], ["arti"]],
+    [
+      74,
+      "te-yokatta",
+      "電車に間に合っ【てよかった】です",
+      ["てしまいました", "てみました", "ておきました"]
+    ],
+    [
+      75,
+      "okage-sei",
+      "えきいん【のおかげ】で間に合いました",
+      ["のせい", "のため", "のくせ"],
+      ["arti"]
+    ],
+    [75, "te-de-riyuu", "雪【で】バスが遅れました", ["を", "へ", "が"], ["paw"]],
+    [
+      76,
+      "baai-wa",
+      "じしん【の場合|のばあい】はつくえの下に入ってください",
+      ["のあと", "のまえ", "のかわり"],
+      ["arti"]
+    ],
+    [
+      76,
+      "hitsuyou-ga-aru",
+      "水をじゅんびする【必要|ひつよう】があります",
+      ["はず", "つもり", "ところ"],
+      ["arti"]
+    ],
+    [77, "meireikei", "早く逃【げろ】", ["げます", "げたい", "げない"], ["arti"]],
+    [
+      77,
+      "saserareru",
+      "道のそうじを【させられました】",
+      ["されられました", "させれられました", "させせられました"]
+    ],
+    [
+      78,
+      "naosu",
+      "名前をかき【なおしました】",
+      ["はじめました", "つづけました", "おわりました"],
+      ["arti"]
+    ],
+    [
+      78,
+      "nitsuite-niyoruto",
+      "天気予報【によると】、午後は雨だそうです",
+      ["について", "にとって", "にたいして"],
+      ["arti"]
+    ],
+    [
+      79,
+      "you-to-suru",
+      "歌を歌【おうと】しましたが、こえが出ませんでした",
+      ["ったり", "わずに", "いながら"],
+      ["arti"]
+    ],
+    [
+      79,
+      "to-shitara",
+      "外国に行く【としたら】、どこに行きたいですか",
+      ["ために", "ので", "から"],
+      ["arti"]
+    ],
+    [
+      80,
+      "koto-ni-shiteiru",
+      "毎日歩く【ことに】しています",
+      ["ために", "ところに", "ばかりに"],
+      ["arti"]
+    ],
+    [
+      80,
+      "mitaina-rashii",
+      "北野にはヨーロッパ【みたいな】建物が多いです",
+      ["ような", "そうな", "げな"]
+    ],
+    [81, "garu-tagaru", "妹は北野へ行き【たがって】います", ["たくて", "たいと", "たいが"]],
+    [
+      81,
+      "ni-mieru",
+      "このいじんかんは【新しく|あたらしく】見えます",
+      ["あたらしい", "あたらしに", "あたらしで"]
+    ],
+    [
+      82,
+      "kawari-ni",
+      "肉【のかわり】にとうふを入れます",
+      ["のとなり", "のうえ", "のまえ"],
+      ["arti"]
+    ],
+    [82, "uchi-ni", "熱い【うち】に食べましょう", ["まえ", "あと", "ごと"]],
+    [
+      83,
+      "ba-yokatta",
+      "もっと日本語を勉強【すればよかった】です",
+      ["すればいい", "するといい", "するべき"],
+      ["arti"]
+    ],
+    [
+      83,
+      "ta-ato-de",
+      "食べ【た後で|たあとで】、さらを洗います",
+      ["ないあとで", "ているあとで", "ますあとで"]
+    ],
+    [84, "to-ii", "明日晴れる【といい】ですね", ["ばいい", "たいい", "ないい"]],
+    [
+      84,
+      "noni-padahal",
+      "やくそくした【のに】、友だちは来ませんでした",
+      ["ので", "から", "ために"],
+      ["arti"]
+    ],
     [85, "ta-bakari", "おおさかに引っ越した【ばかり】です", ["うえで", "からには", "べき"]],
     [
       86,
