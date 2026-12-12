@@ -11,6 +11,7 @@ import {
   simulationState,
   type SimulationLevel,
 } from '@/domain/examMode'
+import { isUpcomingLevel, UPCOMING_LEVELS } from '@/domain/city'
 import { LATSOL_TYPES, type LatsolLevel, type LatsolType } from '@/domain/latsol'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
@@ -21,18 +22,20 @@ import { t } from '@/strings'
 import hub from './ExamHub.module.css'
 import styles from './HomeCheck.module.css'
 
-const LEVELS = ['N5', 'N4', 'N3'] as const
+const LEVELS = ['N5', 'N4', 'N3', ...UPCOMING_LEVELS] as const
 type JlptLevel = (typeof LEVELS)[number]
 
 /**
  * JLPT: pilih level, lalu Latihan soal (N5 dan N4) dan simulasi: penjelasan singkat, mulai, dan contoh soal. Level yang kotanya belum rilis
- * (`simulationReleased`) hanya untuk admin.
+ * (`simulationReleased`) hanya untuk admin. Level yang kotanya belum dibuat (N2, `UPCOMING_LEVELS`) terkunci untuk semua
+ * orang dan berisi ajakan Feed Atum.
  */
 export function JlptRoute() {
   const navigate = useNavigate()
   const admin = useAdmin()
   const [level, setLevel] = useState<JlptLevel>('N5')
-  const ready = admin || simulationReleased(level)
+  const simLevel = isUpcomingLevel(level) ? null : level
+  const ready = simLevel !== null && (admin || simulationReleased(simLevel))
 
   return (
     <div className={styles.screen}>
@@ -44,13 +47,17 @@ export function JlptRoute() {
         <Segmented<JlptLevel>
           label={t.exam.jlptLevelLabel}
           value={level}
-          options={LEVELS.map((value) => ({ value, label: value }))}
+          options={LEVELS.map((value) => ({
+            value,
+            label: value,
+            ...(isUpcomingLevel(value) && { previewDescription: t.city.soon }),
+          }))}
           onChange={setLevel}
         />
-        {ready ? (
+        {simLevel && ready ? (
           <>
-            {level !== 'N3' && <LatsolBlock level={level} />}
-            <SimulationPanel key={level} level={level} />
+            {simLevel !== 'N3' && <LatsolBlock level={simLevel} />}
+            <SimulationPanel key={simLevel} level={simLevel} />
           </>
         ) : (
           <section className={hub.soon}>
