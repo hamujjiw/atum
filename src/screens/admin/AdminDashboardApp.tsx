@@ -1,0 +1,100 @@
+import { useEffect, useMemo, useState } from 'react'
+import { createBrowserRouter, Navigate, Outlet, useSearchParams } from 'react-router'
+import { RouterProvider } from 'react-router/dom'
+import { dashboardBasename } from '@/domain/adminDashboardHost'
+import {
+  adminDashboardService,
+  parseDaysRange,
+  type AdminSessionState,
+  type DashboardTheme,
+  type DaysRange,
+} from '@/services/adminDashboard'
+import { useDashboardDays, type DashboardOutletContext } from './adminContext'
+import { AdminGate } from './components/AdminGate'
+import { AdminLayout } from './components/AdminLayout'
+import styles from './AdminSection.module.css'
+
+function PlaceholderSection({ name }: { name: string }) {
+  const days = useDashboardDays()
+  return (
+    <div className={styles.state}>
+      Bagian {name} siap dipasang ({days} hari terakhir).
+    </div>
+  )
+}
+
+function DashboardShellRoute() {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const [session, setSession] = useState<AdminSessionState>({ status: 'loading' })
+  const [theme, setTheme] = useState<DashboardTheme>(() => adminDashboardService.readTheme())
+  const days = parseDaysRange(searchParams.get('hari'))
+
+  useEffect(() => {
+    document.title = 'Dashboard atum'
+    adminDashboardService.writeTheme(theme)
+  }, [theme])
+
+  useEffect(() => {
+    let active = true
+    void adminDashboardService.getSession().then((state) => {
+      if (active) setSession(state)
+    })
+    const unsubscribe = adminDashboardService.onSessionChange((state) => {
+      if (active) setSession(state)
+    })
+    return () => {
+      active = false
+      unsubscribe()
+    }
+  }, [])
+
+  function handleDaysChange(next: DaysRange) {
+    const params = new URLSearchParams(searchParams)
+    params.set('hari', String(next))
+    setSearchParams(params, { replace: true })
+  }
+
+  if (session.status !== 'admin') {
+    return <AdminGate session={session} />
+  }
+
+  return (
+    <AdminLayout
+      maskedEmail={session.maskedEmail}
+      days={days}
+      onDaysChange={handleDaysChange}
+      theme={theme}
+      onThemeChange={setTheme}
+      onSignOut={() => void adminDashboardService.signOut()}
+    >
+      <Outlet context={{ days } satisfies DashboardOutletContext} />
+    </AdminLayout>
+  )
+}
+
+export default function AdminDashboardApp() {
+  const router = useMemo(
+    () =>
+      createBrowserRouter(
+        [
+          {
+            element: <DashboardShellRoute />,
+            children: [
+              { index: true, element: <PlaceholderSection name="Ringkasan" /> },
+              { path: 'login', element: <PlaceholderSection name="Login" /> },
+              { path: 'progres', element: <PlaceholderSection name="Progres" /> },
+              { path: 'latsol', element: <PlaceholderSection name="Latsol" /> },
+              { path: 'saweria', element: <PlaceholderSection name="Saweria" /> },
+              { path: 'buku-paw', element: <PlaceholderSection name="Buku Paw" /> },
+              { path: 'kesehatan', element: <PlaceholderSection name="Kesehatan" /> },
+              { path: '*', element: <Navigate to="/" replace /> },
+            ],
+          },
+        ],
+        { basename: dashboardBasename() },
+      ),
+    [],
+  )
+
+  return <RouterProvider router={router} />
+}

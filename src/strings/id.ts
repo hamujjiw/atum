@@ -1905,6 +1905,7 @@ export const t = {
     backToAccount: 'Kembali ke akunku',
     adminChatUnit: (code: string) => `Unit ${code}`,
     adminLetters: 'Surat',
+    adminDashboardOpen: 'Dashboard Admin',
     adminFeedbackOpen: 'Baca saran & kritik',
     adminFeedbackTitle: 'Saran & kritik',
     adminFeedbackEmpty: 'Belum ada saran yang masuk.',

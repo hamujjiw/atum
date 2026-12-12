@@ -1,0 +1,604 @@
+import type {
+  AdminDashboardService,
+  AdminSessionState,
+  BukuPawData,
+  DaysRange,
+  HealthData,
+  HealthErrorRow,
+  LatsolData,
+  LoginRow,
+  LoginsData,
+  OverviewData,
+  ProgressData,
+  SaweriaData,
+  SaweriaRow,
+  TableQuery,
+} from '../adminDashboardTypes'
+import {
+  maskEmailLocal,
+  readStoredDashboardTheme,
+  writeStoredDashboardTheme,
+} from '../supabase/adminDashboard'
+
+const BASE_UTC = Date.UTC(2026, 11, 12, 10, 0, 0)
+const DAY_MS = 24 * 60 * 60 * 1000
+const MOCK_ROLE_KEY = 'atum:admin-mock-role'
+
+function dayIso(offsetDays: number): string {
+  return new Date(BASE_UTC - offsetDays * DAY_MS).toISOString().slice(0, 10)
+}
+
+function isoHoursAgo(hours: number): string {
+  return new Date(BASE_UTC - hours * 3600 * 1000).toISOString()
+}
+
+function readMockRole(): AdminSessionState {
+  try {
+    const mode = window.sessionStorage.getItem(MOCK_ROLE_KEY)
+    if (mode === 'signedOut') return { status: 'signedOut' }
+    if (mode === 'forbidden') return { status: 'forbidden', maskedEmail: 'ta***@example.com' }
+  } catch {
+    // Abaikan kalau sessionStorage diblokir.
+  }
+  return { status: 'admin', maskedEmail: 'ha***@atum.pet' }
+}
+
+function writeMockRole(role: 'admin' | 'signedOut' | 'forbidden') {
+  try {
+    window.sessionStorage.setItem(MOCK_ROLE_KEY, role)
+  } catch {
+    // Abaikan.
+  }
+}
+
+const MOCK_LOGINS: LoginRow[] = Array.from({ length: 28 }, (_, i) => {
+  const names = ['ha', 'ri', 'na', 'bu', 'de', 'yu', 'an', 'fa', 'ke', 'sa']
+  const domains = ['gmail.com', 'yahoo.com', 'icloud.com', 'outlook.com']
+  const provider = i % 3 === 0 ? 'email' : 'google'
+  return {
+    loggedAt: isoHoursAgo(i * 5 + 1),
+    maskedEmail: `${names[i % names.length]}***@${domains[i % domains.length]}`,
+    provider,
+    accountState: i % 4 === 0 ? 'baru' : 'kembali',
+  }
+})
+
+const MOCK_SAWERIA: SaweriaRow[] = Array.from({ length: 24 }, (_, i) => {
+  const amounts = [10000, 15000, 25000, 50000, 20000, 100000]
+  const amountRaw = amounts[i % amounts.length]!
+  const names = ['Rina', 'Budi', 'KucingLover', 'Dina', 'Anonim', 'Taka', 'Nadia', 'Arif']
+  const msgs = [
+    'Semangat kembangin atum!',
+    'Buat jajan ikan atum dan Mochi',
+    'Terima kasih materinya jelas banget',
+    'Ditunggu fitur berikutnya',
+    '',
+    'Bantu kopi buat tim',
+  ]
+  return {
+    donatedAt: isoHoursAgo(i * 18 + 3),
+    supporterLabel: names[i % names.length]!,
+    amountRaw,
+    amountNet: Math.round(amountRaw * 0.95),
+    currency: 'IDR',
+    message: msgs[i % msgs.length]!,
+    source: i < 18 ? 'webhook' : 'csv',
+  }
+})
+
+const MOCK_ERRORS: HealthErrorRow[] = Array.from({ length: 23 }, (_, i) => {
+  const kinds: HealthErrorRow['kind'][] = ['error', 'unhandledrejection', 'preload', 'sync']
+  const routes = ['/belajar', '/ujian/latsol/n5/mendengar', '/buku-paw', '/ngobrol', '/ulangan']
+  const msgs = [
+    'Failed to fetch voice chunk 155',
+    'AbortError: audio decode interrupted',
+    'Vite preload error after deploy',
+    'Network timeout saat sinkron progres',
+  ]
+  return {
+    createdAt: isoHoursAgo(i * 11 + 2),
+    kind: kinds[i % kinds.length]!,
+    message: msgs[i % msgs.length]!,
+    route: routes[i % routes.length]!,
+    appVersion: '1.1.0',
+  }
+})
+
+function paginateAndSort<T>(
+  items: T[],
+  query: TableQuery,
+  match: (item: T, q: string) => boolean,
+  compare: (a: T, b: T, sort: string) => number,
+  defaultSort: string,
+) {
+  const q = (query.search ?? '').trim().toLowerCase()
+  const filtered = q ? items.filter((item) => match(item, q)) : items
+  const sort = query.sort || defaultSort
+  const dir = query.dir === 'asc' ? 1 : -1
+  const sorted = [...filtered].sort((a, b) => compare(a, b, sort) * dir)
+  const pageSize = Math.min(20, Math.max(1, query.pageSize ?? 20))
+  const page = Math.max(1, query.page ?? 1)
+  const start = (page - 1) * pageSize
+  return {
+    totalRows: sorted.length,
+    page,
+    pageSize,
+    rows: sorted.slice(start, start + pageSize),
+  }
+}
+
+/** Implementasi simulasi lokal untuk pengembangan (`npm run dev`) dan tes Playwright tanpa Supabase. */
+export function createLocalAdminDashboard(): AdminDashboardService {
+  const listeners = new Set<(state: AdminSessionState) => void>()
+  const emit = () => {
+    const next = readMockRole()
+    listeners.forEach((listener) => listener(next))
+  }
+
+  return {
+    cloud: false,
+
+    async getSession() {
+      return readMockRole()
+    },
+
+    onSessionChange(listener) {
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    },
+
+    async signInWithGoogle() {
+      writeMockRole('admin')
+      emit()
+      return { ok: true }
+    },
+
+    async signInWithEmail(email: string) {
+      if (email.trim().toLowerCase().includes('nonadmin')) {
+        writeMockRole('forbidden')
+        listeners.forEach((l) => l({ status: 'forbidden', maskedEmail: maskEmailLocal(email) }))
+        return { ok: true }
+      }
+      writeMockRole('admin')
+      emit()
+      return { ok: true }
+    },
+
+    async signOut() {
+      writeMockRole('signedOut')
+      emit()
+    },
+
+    readTheme: readStoredDashboardTheme,
+    writeTheme: writeStoredDashboardTheme,
+
+    async getOverview(days: DaysRange): Promise<OverviewData> {
+      const dailySeries = Array.from({ length: days }, (_, idx) => {
+        const offset = days - 1 - idx
+        return {
+          day: dayIso(offset),
+          signups: 6 + ((idx * 5 + 3) % 14),
+          active: 34 + ((idx * 7 + 9) % 28),
+        }
+      })
+      const newSignups = dailySeries.reduce((sum, item) => sum + item.signups, 0)
+      return {
+        generated: new Date(BASE_UTC).toISOString(),
+        days,
+        totalAccounts: 642,
+        newSignups,
+        dau: 58,
+        wau: 194,
+        mau: 386,
+        retention: {
+          d1: { eligible: 620, returned: 279 },
+          d7: { eligible: 540, returned: 146 },
+          d30: { eligible: 380, returned: 68 },
+        },
+        dailySeries,
+        cohorts: [
+          {
+            week: dayIso(6),
+            accounts: 64,
+            d1Eligible: 58,
+            d1Returned: 28,
+            d7Eligible: 12,
+            d7Returned: 4,
+            d30Eligible: 0,
+            d30Returned: 0,
+          },
+          {
+            week: dayIso(13),
+            accounts: 71,
+            d1Eligible: 71,
+            d1Returned: 33,
+            d7Eligible: 71,
+            d7Returned: 21,
+            d30Eligible: 0,
+            d30Returned: 0,
+          },
+          {
+            week: dayIso(20),
+            accounts: 59,
+            d1Eligible: 59,
+            d1Returned: 26,
+            d7Eligible: 59,
+            d7Returned: 16,
+            d30Eligible: 0,
+            d30Returned: 0,
+          },
+          {
+            week: dayIso(34),
+            accounts: 82,
+            d1Eligible: 82,
+            d1Returned: 37,
+            d7Eligible: 82,
+            d7Returned: 22,
+            d30Eligible: 82,
+            d30Returned: 15,
+          },
+        ],
+      }
+    },
+
+    async getLogins(query: TableQuery): Promise<LoginsData> {
+      const days = query.days
+      const dailySeries = Array.from({ length: days }, (_, idx) => ({
+        day: dayIso(days - 1 - idx),
+        count: 18 + ((idx * 9 + 4) % 34),
+      }))
+      const pageData = paginateAndSort(
+        MOCK_LOGINS,
+        query,
+        (row, q) =>
+          row.maskedEmail.toLowerCase().includes(q) ||
+          row.provider.toLowerCase().includes(q) ||
+          row.accountState.includes(q),
+        (a, b, sort) => {
+          if (sort === 'masked_email') return a.maskedEmail.localeCompare(b.maskedEmail)
+          if (sort === 'provider') return a.provider.localeCompare(b.provider)
+          if (sort === 'account_state') return a.accountState.localeCompare(b.accountState)
+          return a.loggedAt.localeCompare(b.loggedAt)
+        },
+        'logged_in_at',
+      )
+      return {
+        generated: new Date(BASE_UTC).toISOString(),
+        days,
+        totalLogins: dailySeries.reduce((sum, item) => sum + item.count, 0),
+        uniqueAccounts: days === 7 ? 142 : days === 30 ? 318 : 496,
+        googlePct: 68.4,
+        dailySeries,
+        ...pageData,
+      }
+    },
+
+    async getProgress(days: DaysRange): Promise<ProgressData> {
+      const scale = days === 7 ? 0.55 : days === 90 ? 1.35 : 1
+      const byCity = [
+        { cityId: 'kana', cityName: 'Kana', level: 'Kana', users: Math.round(124 * scale) },
+        { cityId: 'fukuoka', cityName: 'Fukuoka', level: 'N5', users: Math.round(188 * scale) },
+        { cityId: 'hiroshima', cityName: 'Hiroshima', level: 'N5', users: Math.round(92 * scale) },
+        { cityId: 'okayama', cityName: 'Okayama', level: 'N4', users: Math.round(64 * scale) },
+        { cityId: 'kobe', cityName: 'Kobe', level: 'N4', users: Math.round(38 * scale) },
+        { cityId: 'osaka', cityName: 'Osaka', level: 'N3', users: Math.round(21 * scale) },
+        { cityId: 'kyoto', cityName: 'Kyoto', level: 'N3', users: Math.round(12 * scale) },
+        { cityId: 'nagoya', cityName: 'Nagoya', level: 'N3', users: Math.round(6 * scale) },
+      ]
+      return {
+        generated: new Date(BASE_UTC).toISOString(),
+        days,
+        learnersInRange: byCity.reduce((sum, row) => sum + row.users, 0),
+        n5Learners: byCity[1]!.users + byCity[2]!.users,
+        n4Learners: byCity[3]!.users + byCity[4]!.users,
+        n3Learners: byCity[5]!.users + byCity[6]!.users + byCity[7]!.users,
+        byCity,
+        droppedPaws: [
+          {
+            pawId: 'paw-03',
+            pawNum: 3,
+            cityName: 'Fukuoka',
+            level: 'N5',
+            stoppedUsers: 41,
+            completedUsers: 210,
+            dropPct: 16.3,
+          },
+          {
+            pawId: 'paw-07',
+            pawNum: 7,
+            cityName: 'Fukuoka',
+            level: 'N5',
+            stoppedUsers: 29,
+            completedUsers: 142,
+            dropPct: 17.0,
+          },
+          {
+            pawId: 'paw-12',
+            pawNum: 12,
+            cityName: 'Fukuoka',
+            level: 'N5',
+            stoppedUsers: 22,
+            completedUsers: 98,
+            dropPct: 18.3,
+          },
+          {
+            pawId: 'paw-21',
+            pawNum: 21,
+            cityName: 'Hiroshima',
+            level: 'N5',
+            stoppedUsers: 18,
+            completedUsers: 66,
+            dropPct: 21.4,
+          },
+          {
+            pawId: 'paw-39',
+            pawNum: 39,
+            cityName: 'Okayama',
+            level: 'N4',
+            stoppedUsers: 11,
+            completedUsers: 44,
+            dropPct: 20.0,
+          },
+        ],
+        hardestItems: [
+          {
+            itemId: 'partikel-ni-de',
+            kind: 'item',
+            totalAnswers: 412,
+            wrongAnswers: 158,
+            wrongPct: 38.3,
+            reports: 3,
+          },
+          {
+            itemId: 'kanji:曜',
+            kind: 'kanji',
+            totalAnswers: 284,
+            wrongAnswers: 101,
+            wrongPct: 35.6,
+            reports: 1,
+          },
+          {
+            itemId: 'bentuk-te-godan',
+            kind: 'item',
+            totalAnswers: 318,
+            wrongAnswers: 107,
+            wrongPct: 33.6,
+            reports: 2,
+          },
+          {
+            itemId: 'kata:にぎやか',
+            kind: 'kata',
+            totalAnswers: 196,
+            wrongAnswers: 61,
+            wrongPct: 31.1,
+            reports: 0,
+          },
+          {
+            itemId: 'kanji:届',
+            kind: 'kanji',
+            totalAnswers: 148,
+            wrongAnswers: 44,
+            wrongPct: 29.7,
+            reports: 1,
+          },
+        ],
+      }
+    },
+
+    async getLatsol(days: DaysRange): Promise<LatsolData> {
+      const mult = days === 7 ? 0.35 : days === 90 ? 2.4 : 1
+      const byLevelType: LatsolData['byLevelType'] = [
+        {
+          level: 'N5',
+          type: 'kosakata',
+          attempts: Math.round(148 * mult),
+          uniqueAccounts: Math.round(74 * mult),
+          avgScorePct: 81.4,
+          lowScoreCount: Math.round(14 * mult),
+        },
+        {
+          level: 'N5',
+          type: 'tatabahasa',
+          attempts: Math.round(132 * mult),
+          uniqueAccounts: Math.round(68 * mult),
+          avgScorePct: 72.8,
+          lowScoreCount: Math.round(28 * mult),
+        },
+        {
+          level: 'N5',
+          type: 'membaca',
+          attempts: Math.round(96 * mult),
+          uniqueAccounts: Math.round(52 * mult),
+          avgScorePct: 76.2,
+          lowScoreCount: Math.round(16 * mult),
+        },
+        {
+          level: 'N5',
+          type: 'mendengar',
+          attempts: Math.round(84 * mult),
+          uniqueAccounts: Math.round(49 * mult),
+          avgScorePct: 68.5,
+          lowScoreCount: Math.round(24 * mult),
+        },
+        {
+          level: 'N4',
+          type: 'kosakata',
+          attempts: Math.round(64 * mult),
+          uniqueAccounts: Math.round(36 * mult),
+          avgScorePct: 74.1,
+          lowScoreCount: Math.round(11 * mult),
+        },
+        {
+          level: 'N4',
+          type: 'tatabahasa',
+          attempts: Math.round(58 * mult),
+          uniqueAccounts: Math.round(32 * mult),
+          avgScorePct: 64.9,
+          lowScoreCount: Math.round(19 * mult),
+        },
+        {
+          level: 'N4',
+          type: 'membaca',
+          attempts: Math.round(41 * mult),
+          uniqueAccounts: Math.round(25 * mult),
+          avgScorePct: 69.3,
+          lowScoreCount: Math.round(10 * mult),
+        },
+        {
+          level: 'N4',
+          type: 'mendengar',
+          attempts: Math.round(35 * mult),
+          uniqueAccounts: Math.round(22 * mult),
+          avgScorePct: 62.4,
+          lowScoreCount: Math.round(13 * mult),
+        },
+        {
+          level: 'N3',
+          type: 'kosakata',
+          attempts: Math.round(22 * mult),
+          uniqueAccounts: Math.round(12 * mult),
+          avgScorePct: 66.0,
+          lowScoreCount: Math.round(6 * mult),
+        },
+        {
+          level: 'N3',
+          type: 'tatabahasa',
+          attempts: Math.round(19 * mult),
+          uniqueAccounts: Math.round(11 * mult),
+          avgScorePct: 58.2,
+          lowScoreCount: Math.round(9 * mult),
+        },
+        {
+          level: 'N3',
+          type: 'membaca',
+          attempts: Math.round(14 * mult),
+          uniqueAccounts: Math.round(9 * mult),
+          avgScorePct: 61.5,
+          lowScoreCount: Math.round(5 * mult),
+        },
+        {
+          level: 'N3',
+          type: 'mendengar',
+          attempts: Math.round(11 * mult),
+          uniqueAccounts: Math.round(8 * mult),
+          avgScorePct: 56.4,
+          lowScoreCount: Math.round(5 * mult),
+        },
+      ]
+      const totalAttempts = byLevelType.reduce((sum, row) => sum + row.attempts, 0)
+      const weighted = byLevelType.reduce((sum, row) => sum + row.avgScorePct * row.attempts, 0)
+      return {
+        generated: new Date(BASE_UTC).toISOString(),
+        days,
+        totalAttempts,
+        uniqueAccounts: Math.round(134 * mult),
+        avgScorePct: totalAttempts ? Math.round((weighted / totalAttempts) * 10) / 10 : 0,
+        byLevelType,
+      }
+    },
+
+    async getSaweria(query: TableQuery): Promise<SaweriaData> {
+      const pageData = paginateAndSort(
+        MOCK_SAWERIA,
+        query,
+        (row, q) =>
+          row.supporterLabel.toLowerCase().includes(q) || row.message.toLowerCase().includes(q),
+        (a, b, sort) => {
+          if (sort === 'supporter_label') return a.supporterLabel.localeCompare(b.supporterLabel)
+          if (sort === 'amount_raw') return a.amountRaw - b.amountRaw
+          if (sort === 'amount_net') return a.amountNet - b.amountNet
+          return a.donatedAt.localeCompare(b.donatedAt)
+        },
+        'donated_at',
+      )
+      const totalGross = MOCK_SAWERIA.reduce((s, r) => s + r.amountRaw, 0)
+      const totalNet = MOCK_SAWERIA.reduce((s, r) => s + r.amountNet, 0)
+      const monthlySeries = Array.from({ length: 12 }, (_, idx) => {
+        const d = new Date(Date.UTC(2026, idx, 1))
+        const gross = idx < 7 ? 0 : 185000 + idx * 65000
+        return {
+          month: d.toISOString().slice(0, 7),
+          totalGross: gross,
+          totalNet: Math.round(gross * 0.95),
+          txCount: idx < 7 ? 0 : 6 + idx,
+        }
+      })
+      return {
+        generated: new Date(BASE_UTC).toISOString(),
+        days: query.days,
+        totalGross,
+        totalNet,
+        txCount: MOCK_SAWERIA.length,
+        avgAmount: Math.round(totalGross / MOCK_SAWERIA.length),
+        monthlySeries,
+        ...pageData,
+      }
+    },
+
+    async getBukuPaw(days: DaysRange): Promise<BukuPawData> {
+      const mult = days === 7 ? 0.35 : days === 90 ? 2.1 : 1
+      const byPaw = Array.from({ length: 12 }, (_, i) => {
+        const pawNum = i + 1
+        const downloads = Math.max(4, Math.round((86 - i * 6) * mult))
+        return {
+          pawId: `paw-${String(pawNum).padStart(2, '0')}`,
+          pawNum,
+          cityName: 'Fukuoka',
+          level: 'N5',
+          downloads,
+          uniqueAccounts: Math.max(3, Math.round(downloads * 0.78)),
+          lastDownloadedAt: isoHoursAgo(i * 6 + 2),
+        }
+      })
+      return {
+        generated: new Date(BASE_UTC).toISOString(),
+        days,
+        totalDownloads: byPaw.reduce((s, r) => s + r.downloads, 0),
+        uniqueAccounts: Math.round(164 * mult),
+        topPawId: byPaw[0]?.pawId ?? null,
+        topPawCount: byPaw[0]?.downloads ?? 0,
+        byPaw,
+      }
+    },
+
+    async getHealth(query: TableQuery): Promise<HealthData> {
+      const days = query.days
+      const dailySeries = Array.from({ length: days }, (_, idx) => ({
+        day: dayIso(days - 1 - idx),
+        count: (idx * 3 + 1) % 5,
+      }))
+      const pageData = paginateAndSort(
+        MOCK_ERRORS,
+        query,
+        (row, q) =>
+          row.message.toLowerCase().includes(q) ||
+          row.route.toLowerCase().includes(q) ||
+          row.kind.toLowerCase().includes(q) ||
+          row.appVersion.toLowerCase().includes(q),
+        (a, b, sort) => {
+          if (sort === 'kind') return a.kind.localeCompare(b.kind)
+          if (sort === 'route') return a.route.localeCompare(b.route)
+          if (sort === 'app_version') return a.appVersion.localeCompare(b.appVersion)
+          return a.createdAt.localeCompare(b.createdAt)
+        },
+        'created_at',
+      )
+      return {
+        generated: new Date(BASE_UTC).toISOString(),
+        days,
+        dbTime: new Date(BASE_UTC).toISOString(),
+        errorCount: MOCK_ERRORS.length,
+        reportCount: 9,
+        dailySeries,
+        ...pageData,
+        buildInfo: {
+          version: __APP_VERSION__,
+          commit: '1b6b3d6',
+          branch: 'claude/new-session-2823kr',
+          builtAt: new Date(BASE_UTC - 2 * 3600 * 1000).toISOString(),
+        },
+        dbLatencyMs: 24,
+      }
+    },
+  }
+}

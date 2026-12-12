@@ -1879,6 +1879,7 @@ export const t: Strings = {
     backToAccount: 'Back to my account',
     adminChatUnit: (code: string) => `Unit ${code}`,
     adminLetters: 'Letters',
+    adminDashboardOpen: 'Admin Dashboard',
     adminFeedbackOpen: 'Read feedback',
     adminFeedbackTitle: 'Feedback',
     adminFeedbackEmpty: 'No feedback yet.',
