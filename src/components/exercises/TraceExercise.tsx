@@ -29,10 +29,12 @@ interface TracerProps {
   paths: string[]
   viewBox: string
   guided: boolean
+  /** Garis putus-putus dan titik biru goresan berikutnya selalu tampil, juga saat menulis dari ingatan. */
+  hint: boolean
   onDone: (hadMistake: boolean, orderSlip: boolean) => void
 }
 
-function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
+function Tracer({ kana, paths, viewBox, guided, hint, onDone }: TracerProps) {
   const svg = useRef<SVGSVGElement>(null)
   const refs = useRef<(SVGPathElement | null)[]>([])
   const [done, setDone] = useState(0)
@@ -45,7 +47,7 @@ function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
   const [shake, setShake] = useState(false)
   const [start, setStart] = useState<Point | null>(null)
   const finished = done >= paths.length
-  const showGuide = !finished && (guided || wrongOrder || misses >= HINT_AFTER_MISSES)
+  const showGuide = !finished && (hint || wrongOrder || misses >= HINT_AFTER_MISSES)
 
   useLayoutEffect(() => {
     const path = refs.current[done]
@@ -92,7 +94,7 @@ function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
       setWrongOrder(false)
       if (next >= paths.length)
         window.setTimeout(
-          () => onDone(guided ? mistakes > MISTAKE_LIMIT : mistakes > 0, orderSlip),
+          () => onDone(hint ? mistakes > MISTAKE_LIMIT : mistakes > 0, orderSlip),
           300,
         )
       return
@@ -156,7 +158,7 @@ function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
           ? t.questions.traceDone
           : wrongOrder
             ? t.questions.traceWrongOrder
-            : misses >= HINT_AFTER_MISSES && !guided
+            : misses >= HINT_AFTER_MISSES && !hint
               ? t.questions.traceHint
               : t.questions.traceStroke(done + 1, paths.length)}
       </p>
@@ -202,6 +204,7 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
           paths={paths}
           viewBox={data.data?.viewBox ?? '0 0 109 109'}
           guided={question.guided}
+          hint={question.guided || kanji}
           onDone={onDone}
         />
       ) : (
