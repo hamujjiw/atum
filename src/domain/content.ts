@@ -27,6 +27,8 @@ export interface Item {
   paw?: number
   carrier?: KanjiWord
   coverageOrder?: number
+  /** Kata Paw: kelas kata kasar (wordClass.ts) untuk memilih pengecoh sejenis. */
+  wordClass?: string
 }
 
 export interface KanjiWord {

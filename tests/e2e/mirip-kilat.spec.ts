@@ -141,7 +141,7 @@ test('kata mirip dan pintasan kilat kata di tab Kata: pengecoh ketat dari pasang
   await expect(kataMirip).toBeEnabled()
   await expect(kilatKata).toBeEnabled()
 
-  // 1. Kata mirip: pilihan hanya dari pasangan minimal, tidak pernah memuat pengecoh acak (みず).
+  // 1. Kata mirip: pasangan minimal plus bentuk lain yang beda satu ciri bunyi, tidak pernah pengecoh acak (みず).
   await kataMirip.click()
   await expect(page).toHaveURL(/\/latihan-kata\/mirip$/)
   const choiceButtons = page
@@ -155,15 +155,14 @@ test('kata mirip dan pintasan kilat kata di tab Kata: pengecoh ketat dari pasang
       return clone.textContent?.trim() ?? ''
     }),
   )
-  expect(rawChoices.length).toBeGreaterThanOrEqual(2)
+  expect(rawChoices.length).toBeGreaterThanOrEqual(3)
   expect(rawChoices).not.toContain('みず')
   const validPairs = [
     ['いいえ', 'いえ'],
     ['てんき', 'でんき'],
-    ['天気', '電気'],
   ]
-  const matchesPair = validPairs.some((pair) => rawChoices.every((choice) => pair.includes(choice)))
-  expect(matchesPair, `Pilihan ${rawChoices.join(', ')} harus dari pasangan minimal`).toBe(true)
+  const matchesPair = validPairs.some((pair) => pair.every((word) => rawChoices.includes(word)))
+  expect(matchesPair, `Pilihan ${rawChoices.join(', ')} harus memuat pasangan minimal`).toBe(true)
 
   for (const viewport of [
     { width: 360, height: 640 },

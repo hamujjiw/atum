@@ -2198,7 +2198,8 @@ test('kata mirip: deteksi pasangan beda satu ciri dan sesi tanpa pengecoh acak',
   expect(wordConfusableAvailable(noPairProgress, words)).toBe(false)
   expect(planWordConfusableSession(noPairProgress, words).questions).toEqual([])
 
-  // Dengan satu pasangan dipelajari: soal L02 hanya memakai pasangannya sebagai pengecoh.
+  // Dengan satu pasangan dipelajari: soal L02 memakai pasangannya, ditambah bentuk lain kata jawaban yang beda satu
+  // ciri bunyi (bukan kata acak seperti みず), sampai minimal tiga pilihan.
   const onePairProgress = { 'vocab:obasan': done, 'vocab:obaasan': done, 'vocab:mizu': done }
   expect(wordConfusableAvailable(onePairProgress, words)).toBe(true)
   const plan = planWordConfusableSession(onePairProgress, words)
@@ -2206,8 +2207,12 @@ test('kata mirip: deteksi pasangan beda satu ciri dan sesi tanpa pengecoh acak',
   for (const q of plan.questions) {
     expect(q.type).toBe('L02')
     if (q.type !== 'L02') continue
-    expect(q.choices.sort()).toEqual(['おばあさん', 'おばさん'])
+    expect(q.choices).toContain('おばさん')
+    expect(q.choices).toContain('おばあさん')
+    expect(q.choices.length).toBeGreaterThanOrEqual(3)
     expect(q.choices).not.toContain('みず')
+    for (const choice of q.choices)
+      if (choice !== q.answer) expect(isConfusableKanaPair(q.answer, choice)).not.toBeNull()
   }
 })
 
@@ -2234,7 +2239,7 @@ test('kanji mirip dan kilat kanji: kelompok pilot, ketersediaan kota, dan syarat
     }
   }
 
-  // Kelompok dengan kurang dari 2 kanji tersedia tidak ikut; kanji tanpa pasangan tersedia tidak ikut.
+  // Kelompok dengan kurang dari 3 kanji tersedia tidak ikut, supaya soalnya selalu tiga pilihan.
   const singleAvailable = new Set(['kanji:人', 'kanji:大', 'kanji:名'])
   expect(confusableKanjiGroups(dictionary, singleAvailable)).toEqual([])
   expect(kanjiConfusableAvailable(dictionary, singleAvailable)).toBe(false)
@@ -2254,7 +2259,8 @@ test('kanji mirip dan kilat kanji: kelompok pilot, ketersediaan kota, dan syarat
     ),
   )
 
-  // Dengan kelompok tersedia (人入八 dan 大犬), setiap soal L04 menampilkan bacaan+arti dan pengecoh dari kelompok yang sama.
+  // Hanya 人入八 yang lengkap tersedia (大犬 tanpa 天 tidak ikut): setiap soal L04 menampilkan bacaan+arti dan dua
+  // pengecoh dari kelompok yang sama.
   const available = new Set([
     'kanji:人',
     'kanji:入',
@@ -2265,10 +2271,11 @@ test('kanji mirip dan kilat kanji: kelompok pilot, ketersediaan kota, dan syarat
   ])
   expect(kanjiConfusableAvailable(dictionary, available)).toBe(true)
   const plan = planKanjiConfusableSession({}, dictionary, available)
-  expect(plan.questions.length).toBe(5)
+  expect(plan.questions.length).toBe(3)
   for (const q of plan.questions) {
     expect(q.type).toBe('L04')
     if (q.type !== 'L04') continue
+    expect(q.choices.length).toBe(3)
     expect(q.prompt.id.length).toBeGreaterThan(0)
     expect(q.prompt.jp?.length ?? 0).toBeGreaterThan(0)
     expect(q.choices).not.toContain('名')

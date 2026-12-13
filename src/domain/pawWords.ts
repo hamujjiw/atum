@@ -3,6 +3,7 @@ import { paw02 } from './paw02'
 import { coursePawWordId, pawCourse } from './pawCourse'
 import { pawCityOf, type PawMapCity } from './pawMap'
 import type { ProgressDoc } from './progressModel'
+import { pawWordClass, type WordClass } from './wordClass'
 
 type Text = { id: string; en: string }
 
@@ -13,6 +14,7 @@ export interface PawWord {
   jp: string
   meaning: Text
   spellings?: string[]
+  wordClass: WordClass
 }
 
 export interface PawWordSection {
@@ -24,7 +26,13 @@ export interface PawWordSection {
   words: PawWord[]
 }
 
-type SourceWord = { key: string; jp: string; meaning: Text; spellings?: string[] }
+type SourceWord = {
+  key: string
+  jp: string
+  meaning: Text
+  spellings?: string[]
+  form?: boolean
+}
 type SourcePaw = { id: string; title?: Text; words: SourceWord[] }
 
 const sources: SourcePaw[] = [paw01, paw02, ...pawCourse]
@@ -41,6 +49,7 @@ export const pawWordSections: PawWordSection[] = sources.map((paw) => ({
     jp: word.jp,
     meaning: word.meaning,
     ...(word.spellings?.length ? { spellings: word.spellings } : {}),
+    wordClass: pawWordClass(word),
   })),
 }))
 

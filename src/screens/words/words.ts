@@ -16,6 +16,7 @@ export function wordItem(word: PawWord): Item {
   return {
     ...(itemsById[word.id] ?? { id: word.id, type: 'vocab', jp: word.jp, audioText: word.jp }),
     meaning: word.meaning[localeService.locale],
+    wordClass: word.wordClass,
     ...(emoji ? { emoji } : {}),
   }
 }
