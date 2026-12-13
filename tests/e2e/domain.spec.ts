@@ -2154,7 +2154,7 @@ test('G44: soal isian materi lama dan pengecoh yang tidak mirip ditolak', async 
 })
 
 test('kata mirip: deteksi pasangan beda satu ciri dan sesi tanpa pengecoh acak', async () => {
-  const { isConfusableKanaPair, findConfusableWordPairs } =
+  const { isConfusableKanaPair, findConfusableWordPairs, centralChoice } =
     await import('../../src/domain/confusable.ts')
   const { wordConfusableAvailable, planWordConfusableSession } =
     await import('../../src/domain/wordSession.ts')
@@ -2198,7 +2198,8 @@ test('kata mirip: deteksi pasangan beda satu ciri dan sesi tanpa pengecoh acak',
   expect(wordConfusableAvailable(noPairProgress, words)).toBe(false)
   expect(planWordConfusableSession(noPairProgress, words).questions).toEqual([])
 
-  // Dengan satu pasangan dipelajari: soal L02 hanya memakai pasangannya sebagai pengecoh.
+  // Dengan satu pasangan dipelajari: soal L02 memakai pasangannya, ditambah bentuk lain kata jawaban yang beda satu
+  // ciri bunyi (bukan kata acak seperti みず), sampai minimal tiga pilihan.
   const onePairProgress = { 'vocab:obasan': done, 'vocab:obaasan': done, 'vocab:mizu': done }
   expect(wordConfusableAvailable(onePairProgress, words)).toBe(true)
   const plan = planWordConfusableSession(onePairProgress, words)
@@ -2206,9 +2207,37 @@ test('kata mirip: deteksi pasangan beda satu ciri dan sesi tanpa pengecoh acak',
   for (const q of plan.questions) {
     expect(q.type).toBe('L02')
     if (q.type !== 'L02') continue
-    expect(q.choices.sort()).toEqual(['おばあさん', 'おばさん'])
+    expect(q.choices).toContain('おばさん')
+    expect(q.choices).toContain('おばあさん')
+    expect(q.choices.length).toBeGreaterThanOrEqual(3)
     expect(q.choices).not.toContain('みず')
+    expect(centralChoice(q.answer, q.choices)).toBe(false)
   }
+
+  // はん dan パン (Paw 4 dan 5): kedua arah selalu jadi soal, apa pun urutan acak bentuk lainnya.
+  const hanPan = [
+    vocab('vocab:han', 'はん', 'はん', 'setengah'),
+    vocab('vocab:pan', 'パン', 'パン', 'roti'),
+  ]
+  const hanPanProgress = { 'vocab:han': done, 'vocab:pan': done }
+  for (let run = 0; run < 20; run += 1) {
+    const questions = planWordConfusableSession(hanPanProgress, hanPan).questions
+    expect(questions.map((q) => (q.type === 'L02' ? q.answer : '')).sort()).toEqual([
+      'はん',
+      'パン',
+    ])
+    for (const q of questions)
+      if (q.type === 'L02') expect(centralChoice(q.answer, q.choices)).toBe(false)
+  }
+
+  // うん dan ううん tidak punya bentuk ketiga yang aman: tidak jadi soal, dan ubin Kata mirip tetap terkunci.
+  const shortPair = [
+    vocab('vocab:un', 'うん', 'うん', 'ya'),
+    vocab('vocab:uun', 'ううん', 'ううん', 'bukan'),
+  ]
+  const shortProgress = { 'vocab:un': done, 'vocab:uun': done }
+  expect(planWordConfusableSession(shortProgress, shortPair).questions).toEqual([])
+  expect(wordConfusableAvailable(shortProgress, shortPair)).toBe(false)
 })
 
 test('kanji mirip dan kilat kanji: kelompok pilot, ketersediaan kota, dan syarat lvl > 0', async () => {
@@ -2234,7 +2263,7 @@ test('kanji mirip dan kilat kanji: kelompok pilot, ketersediaan kota, dan syarat
     }
   }
 
-  // Kelompok dengan kurang dari 2 kanji tersedia tidak ikut; kanji tanpa pasangan tersedia tidak ikut.
+  // Kelompok dengan kurang dari 3 kanji tersedia tidak ikut, supaya soalnya selalu tiga pilihan.
   const singleAvailable = new Set(['kanji:人', 'kanji:大', 'kanji:名'])
   expect(confusableKanjiGroups(dictionary, singleAvailable)).toEqual([])
   expect(kanjiConfusableAvailable(dictionary, singleAvailable)).toBe(false)
@@ -2254,7 +2283,8 @@ test('kanji mirip dan kilat kanji: kelompok pilot, ketersediaan kota, dan syarat
     ),
   )
 
-  // Dengan kelompok tersedia (人入八 dan 大犬), setiap soal L04 menampilkan bacaan+arti dan pengecoh dari kelompok yang sama.
+  // Hanya 人入八 yang lengkap tersedia (大犬 tanpa 天 tidak ikut): setiap soal L04 menampilkan bacaan+arti dan dua
+  // pengecoh dari kelompok yang sama.
   const available = new Set([
     'kanji:人',
     'kanji:入',
@@ -2265,10 +2295,11 @@ test('kanji mirip dan kilat kanji: kelompok pilot, ketersediaan kota, dan syarat
   ])
   expect(kanjiConfusableAvailable(dictionary, available)).toBe(true)
   const plan = planKanjiConfusableSession({}, dictionary, available)
-  expect(plan.questions.length).toBe(5)
+  expect(plan.questions.length).toBe(3)
   for (const q of plan.questions) {
     expect(q.type).toBe('L04')
     if (q.type !== 'L04') continue
+    expect(q.choices.length).toBe(3)
     expect(q.prompt.id.length).toBeGreaterThan(0)
     expect(q.prompt.jp?.length ?? 0).toBeGreaterThan(0)
     expect(q.choices).not.toContain('名')

@@ -17,6 +17,8 @@ import { kanjiGlyphReading } from './kanjiGlyph'
 import { SHELF_THEMES } from './kanjiShelves'
 import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
 import { sharesSense } from './meaningOverlap'
+import { distinctValues, pickDistractors, sameKindFirst } from './distractorPick'
+import { kanjiWordClass } from './wordClass'
 import { kanjiReadingMap } from './readingLetters'
 import { sample, shuffle } from './shuffle'
 import { isKanjiLearned, type SrsItem } from './srs'
@@ -67,7 +69,13 @@ export function nextKanjiToLearn(
     .slice(0, KANJI_BATCH)
 }
 
-/** Pengecoh yang ikut benar (`clash`) dilewati, misalnya kanji lain yang artinya juga "melihat". */
+/** Kelas kanji dari kata pembawanya (見 dari 見る: kata kerja, 高 dari 高い: kata sifat). */
+const kanjiClass = (item: Item) => kanjiWordClass((item.carrier ?? item.words?.[0])?.jp ?? item.jp)
+
+/**
+ * Pengecoh yang ikut benar (`clash`) dilewati, misalnya kanji lain yang artinya juga "melihat". Kanji sejenis
+ * didahulukan, dan kurung di arti tidak boleh hanya ada di jawaban.
+ */
 function others(
   pool: Item[],
   answer: Item,
@@ -75,14 +83,10 @@ function others(
   key: (item: Item) => string,
   clash: (item: Item) => boolean = (item) => sharesSense(meaningOf(item), meaningOf(answer)),
 ) {
-  const values = new Set<string>()
-  for (const item of shuffle(pool)) {
-    if (clash(item)) continue
-    const value = key(item)
-    if (value && value !== key(answer)) values.add(value)
-    if (values.size >= count) break
-  }
-  return [...values]
+  const candidates = sameKindFirst(pool, kanjiClass, kanjiClass(answer)).filter(
+    (item) => !clash(item),
+  )
+  return pickDistractors(key(answer), distinctValues(candidates.map(key), key(answer)), count)
 }
 
 const meaningOf = (item: Item) => item.meaning ?? ''
@@ -135,14 +139,23 @@ export function kanjiSessionDictionary(dictionary: Record<string, Item>): Record
 /** Pengecoh dari kata yang tidak memakai kanji yang sama (出ます dan 出します terlalu mirip untuk dibedakan). */
 const apart = (pool: KanjiWord[], kanji: Item) => pool.filter((word) => !word.jp.includes(kanji.jp))
 
-/** Arti kata lain sebagai pengecoh, tanpa arti yang berbagi makna dengan jawabannya (速い "cepat", 早い "cepat; awal"). */
-const meaningDistractors = (kanji: Item, answer: string, pool: KanjiWord[]) =>
-  shuffle(apart(pool, kanji))
-    .map((other) => other.meaning)
-    .filter(
-      (meaning, index, list) => !sharesSense(meaning, answer) && list.indexOf(meaning) === index,
-    )
-    .slice(0, 2)
+const wordKind = (word: KanjiWord) => kanjiWordClass(word.jp)
+
+/**
+ * Arti kata lain sebagai pengecoh: kata sejenis dulu (食べる dengan kata kerja lain), tanpa arti yang berbagi makna
+ * dengan jawabannya (速い "cepat", 早い "cepat; awal"), dan tanpa kurung yang hanya ada di jawaban.
+ */
+const meaningDistractors = (kanji: Item, word: KanjiWord, pool: KanjiWord[]) =>
+  pickDistractors(
+    word.meaning,
+    distinctValues(
+      sameKindFirst(apart(pool, kanji), wordKind, wordKind(word))
+        .map((other) => other.meaning)
+        .filter((meaning) => !sharesSense(meaning, word.meaning)),
+      word.meaning,
+    ),
+    2,
+  )
 
 /** Kata dengan dua bacaan (七 なな・しち) ditanya dengan bacaan pertamanya saja, supaya tanda ・ tidak membocorkan jawaban. */
 const readingOf = (word: KanjiWord) => word.kana.split('・')[0] ?? word.kana
@@ -150,7 +163,7 @@ const readingOf = (word: KanjiWord) => word.kana.split('・')[0] ?? word.kana
 /** Cara baca satu kata yang memakai kanji ini, tanpa furigana. Pengecohnya bacaan kata lain. */
 function reading(kanji: Item, word: KanjiWord, pool: KanjiWord[]): ChoiceQuestionL04 {
   const answer = readingOf(word)
-  const others = shuffle(apart(pool, kanji))
+  const others = sameKindFirst(apart(pool, kanji), wordKind, wordKind(word))
     .map(readingOf)
     .filter((kana, index, list) => kana !== answer && list.indexOf(kana) === index)
   return {
@@ -170,7 +183,7 @@ function wordMeaning(kanji: Item, word: KanjiWord, pool: KanjiWord[]): ChoiceQue
     id: nextId(),
     type: 'L03',
     prompt: { jp: word.jp, audioText: word.kana },
-    choices: [word.meaning, ...meaningDistractors(kanji, word.meaning, pool)],
+    choices: [word.meaning, ...meaningDistractors(kanji, word, pool)],
     answer: word.meaning,
     items: [kanji.id, kanjiWordId(word.jp)],
   }
@@ -198,12 +211,16 @@ function build(word: KanjiWord, known: Map<string, Item>, spare: Item[]): OrderQ
 
 /** Baca papan di kota: arti tulisan yang ditemui di stasiun, toko, atau toilet. */
 function signQuestion(sign: CitySign, signs: CitySign[]): ChoiceQuestionL03 {
-  const others = shuffle(signs)
-    .map((other) => other.meaning)
-    .filter(
-      (meaning, index, list) =>
-        !sharesSense(meaning, sign.meaning) && list.indexOf(meaning) === index,
-    )
+  const others = pickDistractors(
+    sign.meaning,
+    distinctValues(
+      shuffle(signs)
+        .map((other) => other.meaning)
+        .filter((meaning) => !sharesSense(meaning, sign.meaning)),
+      sign.meaning,
+    ),
+    2,
+  )
   return {
     id: nextId(),
     type: 'L03',
@@ -317,7 +334,7 @@ export function planKanjiSession(
           id: nextId(),
           type: 'L03',
           prompt: { jp: first.jp, audioText: first.kana.split('・')[0] },
-          choices: [first.meaning, ...meaningDistractors(kanji, first.meaning, words)],
+          choices: [first.meaning, ...meaningDistractors(kanji, first, words)],
           answer: first.meaning,
           items: [`kanjicarrier:${kanji.jp}`],
         })
@@ -403,7 +420,7 @@ export function planKanjiSession(
   }
 }
 
-/** Kelompok kanji mirip yang punya minimal 2 kanji tersedia untuk pengguna (`availableKanji`). */
+/** Kelompok kanji mirip yang punya minimal 3 kanji tersedia untuk pengguna (`availableKanji`), supaya soalnya tiga pilihan. */
 export function confusableKanjiGroups(
   dictionary: Record<string, Item>,
   available: ReadonlySet<string>,
@@ -417,7 +434,7 @@ export function confusableKanjiGroups(
     const members = [...new Set([...raw])]
       .map((char) => byGlyph.get(char))
       .filter((item): item is Item => item !== undefined)
-    if (members.length >= 2) groups.push(members)
+    if (members.length >= 3) groups.push(members)
   }
   return groups
 }
@@ -441,20 +458,18 @@ export function planKanjiConfusableSession(
   const groups = confusableKanjiGroups(dictionary, available)
   if (groups.length === 0) return { questions: [], freshIds: [] }
 
-  const matesById = new Map<string, { item: Item; mates: Item[] }>()
+  // Tiap kanji menyimpan kelompoknya masing-masing; satu soal memakai satu kelompok saja (雪 dari 雨雪雲電 atau dari
+  // 曇雲雪, tidak dicampur).
+  const groupsById = new Map<string, { item: Item; groups: Item[][] }>()
   for (const members of groups) {
     for (const item of members) {
-      const entry = matesById.get(item.id) ?? { item, mates: [] }
-      for (const other of members) {
-        if (other.id !== item.id && !entry.mates.some((mate) => mate.id === other.id)) {
-          entry.mates.push(other)
-        }
-      }
-      matesById.set(item.id, entry)
+      const entry = groupsById.get(item.id) ?? { item, groups: [] }
+      entry.groups.push(members)
+      groupsById.set(item.id, entry)
     }
   }
 
-  const ranked = [...matesById.values()].sort((left, right) => {
+  const ranked = [...groupsById.values()].sort((left, right) => {
     const a = srs[left.item.id]
     const b = srs[right.item.id]
     return (a?.lvl ?? 0) - (b?.lvl ?? 0) || (b?.ng ?? 0) - (a?.ng ?? 0)
@@ -462,16 +477,20 @@ export function planKanjiConfusableSession(
 
   const words = new Set(Object.values(dictionary).map((entry) => entry.jp))
   const questions: ChoiceQuestionL04[] = []
-  for (const { item, mates } of shuffle(ranked).slice(0, CONFUSABLE_SIZE)) {
+  for (const { item, groups: own } of shuffle(ranked).slice(0, CONFUSABLE_SIZE)) {
     const prompt = confusablePrompt(item)
     // Pengecoh yang ikut membentuk kata asli di kotak kosong (□い: 近い dan 遠い) membuat soal punya dua jawaban.
     const blank = prompt.audioText ? prompt.jp : undefined
-    const distractors = shuffle(mates)
-      .map((mate) => mate.jp)
-      .filter((jp, index, list) => jp !== item.jp && list.indexOf(jp) === index)
-      .filter((jp) => !blank || !words.has(blank.replace('□', jp)))
-      .slice(0, 3)
-    if (distractors.length === 0) continue
+    const distractors = shuffle(own)
+      .map((members) =>
+        shuffle(members)
+          .filter((mate) => mate.id !== item.id && !sharesSense(meaningOf(mate), meaningOf(item)))
+          .map((mate) => mate.jp)
+          .filter((jp) => !blank || !words.has(blank.replace('□', jp)))
+          .slice(0, 3),
+      )
+      .find((list) => list.length >= 2)
+    if (!distractors) continue
     questions.push({
       id: nextId(),
       type: 'L04',

@@ -1,5 +1,13 @@
 import type { ChoiceQuestionL02, ChoiceQuestionL10, Item, MatchQuestion, Question } from './content'
-import { findConfusableWordPairs, type ConfusableWordPair } from './confusable'
+import {
+  centralChoice,
+  findConfusableWordPairs,
+  kanaVariants,
+  soundKey,
+  type ConfusableWordPair,
+} from './confusable'
+import { distinctValues, pickDistractors, sameKindFirst } from './distractorPick'
+import { hasKanji } from './hints'
 import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
 import { sharesSense } from './meaningOverlap'
 import { sample, shuffle } from './shuffle'
@@ -22,20 +30,20 @@ const wordOf = (item: Item) => item.jp
 
 /**
  * Pengecoh dari kata lain yang emoji dan artinya berbeda, supaya soal tidak punya dua jawaban (kata yang artinya
- * berbagi makna, seperti "pagi" dan "pagi (a.m.)", juga ikut benar).
+ * berbagi makna, seperti "pagi" dan "pagi (a.m.)", juga ikut benar). Kata sejenis didahulukan (kata kerja dengan kata
+ * kerja), dan kurung di arti tidak boleh hanya ada di jawaban.
  */
 function others(pool: Item[], answer: Item, count: number, key: (item: Item) => string) {
-  const values = new Set<string>()
-  for (const item of shuffle(pool)) {
-    // Kata yang tulisannya sama (とまる "berhenti" dan とまる "menginap") tidak bisa dibedakan tanpa kalimat.
-    if (item.id === answer.id || item.jp === answer.jp) continue
-    if (answer.emoji && item.emoji === answer.emoji) continue
-    if (sharesSense(meaningOf(item), meaningOf(answer))) continue
-    const value = key(item)
-    if (value && value !== key(answer)) values.add(value)
-    if (values.size >= count) break
-  }
-  return [...values]
+  const kind = (item: Item) => item.wordClass ?? 'noun'
+  const candidates = sameKindFirst(pool, kind, kind(answer)).filter(
+    (item) =>
+      // Kata yang tulisannya sama (とまる "berhenti" dan とまる "menginap") tidak bisa dibedakan tanpa kalimat.
+      item.id !== answer.id &&
+      item.jp !== answer.jp &&
+      !(answer.emoji && item.emoji === answer.emoji) &&
+      !sharesSense(meaningOf(item), meaningOf(answer)),
+  )
+  return pickDistractors(key(answer), distinctValues(candidates.map(key), key(answer)), count)
 }
 
 function card(
@@ -86,7 +94,35 @@ export function wordConfusableAvailable(
   progress: Record<string, SrsItem>,
   words: readonly Item[],
 ): boolean {
-  return wordConfusablePairs(progress, words).length > 0
+  // Sama dengan penyusun sesinya: pasangan yang tidak bisa jadi soal tiga pilihan (うん, ううん) tidak dihitung.
+  return planWordConfusableSession(progress, words).questions.length > 0
+}
+
+/**
+ * Pilihan soal Kata mirip: kata jawaban, satu pasangan aslinya, dan bentuk lain masing-masing yang beda satu ciri
+ * bunyi (こと, コート, ごと, コード). Dibangun dari pasangan, bukan dari jawaban saja, supaya jawaban tidak ketahuan
+ * sebagai pusat semua pilihan; bunyi yang sama (こうと dan コート) tidak dipakai dua kali. Kata berkanji (天気, 電気)
+ * ditampilkan dalam kana. Tanpa tiga pilihan yang aman, soal dilewati.
+ */
+function confusableChoices(item: Item, mates: Item[]): { answer: string; set: string[] } | null {
+  for (const mate of shuffle(mates)) {
+    const written = hasKanji(item.jp) || hasKanji(mate.jp)
+    const shown = (word: Item) => (written ? word.kana || word.audioText : word.jp)
+    const answer = shown(item)
+    const partner = shown(mate)
+    if (soundKey(answer) === soundKey(partner)) continue
+    // Semua kombinasi bentuk lain dicoba (acak), bukan hanya satu tarikan: ばん + パーン bisa membocorkan パン, tapi
+    // はあん + パーン tidak.
+    const fromAnswer = [...shuffle(kanaVariants(answer)), null]
+    const fromPartner = [...shuffle(kanaVariants(partner)), null]
+    for (const left of fromAnswer)
+      for (const right of fromPartner) {
+        const set = [answer, partner, ...(left ? [left] : []), ...(right ? [right] : [])]
+        if (set.length < 3 || new Set(set.map(soundKey)).size !== set.length) continue
+        if (!centralChoice(answer, set)) return { answer, set }
+      }
+  }
+  return null
 }
 
 /**
@@ -119,17 +155,14 @@ export function planWordConfusableSession(
 
   const questions: ChoiceQuestionL02[] = []
   for (const entry of shuffle(ordered).slice(0, CONFUSABLE_SIZE)) {
-    const distractors = shuffle(entry.mates)
-      .map((mate) => mate.jp)
-      .filter((jp, index, list) => jp !== entry.item.jp && list.indexOf(jp) === index)
-      .slice(0, 3)
-    if (distractors.length === 0) continue
+    const choices = confusableChoices(entry.item, entry.mates)
+    if (!choices) continue
     questions.push({
       id: nextId(),
       type: 'L02',
       audioText: entry.item.audioText || entry.item.kana || entry.item.jp,
-      choices: shuffle([entry.item.jp, ...distractors]),
-      answer: entry.item.jp,
+      choices: shuffle(choices.set),
+      answer: choices.answer,
       items: [entry.item.id],
     })
   }

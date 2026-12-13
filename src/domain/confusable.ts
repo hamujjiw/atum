@@ -24,42 +24,42 @@ const KATA_GROUPS = [
   'ヲヨ',
 ] as const
 
-/** Kelompok kanji kurikulum yang bentuknya mirip (dari pilot). */
+/** Kelompok kanji kurikulum yang bentuknya mirip (dari pilot), masing-masing minimal tiga supaya soal Kanji mirip punya tiga pilihan. */
 export const KANJI_GROUPS = [
   '人入八',
   '大犬天',
   '日目白百自',
   '本木休体',
-  '右左',
-  '左友',
+  '右左石',
+  '左友在',
   '間聞問開閉',
   '言話語読説',
   '持待時',
-  '東車',
-  '小少',
+  '東車束',
+  '小少示',
   '名多外',
-  '足走',
-  '書昼',
-  '今会',
-  '先洗',
-  '方万',
-  '母毎',
-  '西四',
+  '足走定',
+  '書昼建',
+  '今会合',
+  '先洗光',
+  '方万力',
+  '母毎海',
+  '西四要',
   '国図園',
-  '室屋',
-  '族旅',
+  '室屋居',
+  '族旅遊',
   '雨雪雲電',
-  '曇雲',
-  '親新',
-  '帰掃',
-  '心必',
+  '曇雲雪',
+  '親新観',
+  '帰掃婦',
+  '心必忘',
   '食飲飯館',
-  '公分',
-  '使便',
-  '貸借',
-  '近遠',
-  '送返',
-  '者暑',
+  '公分父',
+  '使便更',
+  '貸借代',
+  '近遠迎',
+  '送返迷',
+  '者暑都',
 ] as const
 
 const GROUPS = [...HIRA_GROUPS, ...KATA_GROUPS]
@@ -160,6 +160,90 @@ export function isConfusableKanaPair(rawA: string, rawB: string): ConfusableWord
   if (inserted === 'っ') return 'sokuon'
   if (isLongVowelAfter(long[i - 1]!, inserted)) return 'long-vowel'
   return null
+}
+
+const SMALL = new Set([...'ゃゅょぁぃぅぇぉっ'])
+const LONG_OF = { a: 'あ', i: 'い', u: 'う', e: 'い', o: 'う' } as const
+
+function toKatakana(text: string): string {
+  return [...text]
+    .map((char) => {
+      const code = char.charCodeAt(0)
+      return code >= 0x3041 && code <= 0x3096 ? String.fromCharCode(code + 0x60) : char
+    })
+    .join('')
+}
+
+/**
+ * Bentuk lain sebuah kata kana yang hanya beda satu ciri bunyi (こと: こっと, ことう, ごと), untuk melengkapi soal
+ * Kata mirip yang pasangan aslinya cuma satu. Bukan kata sungguhan, tapi suaranya yang menentukan jawaban.
+ */
+export function kanaVariants(word: string): string[] {
+  const katakana = /^[\u30a0-\u30ff]+$/.test(word)
+  const base = toHiragana(word)
+  if (!/^[\u3040-\u309fー]+$/.test(base)) return []
+  const chars = [...base]
+  const out = new Set<string>()
+  const put = (list: string[]) => out.add(list.join(''))
+  chars.forEach((char, i) => {
+    const bare = char.normalize('NFD')[0] ?? char
+    for (const mark of ['', '\u3099', '\u309a']) {
+      const next = (bare + mark).normalize('NFC')
+      if (next !== char && [...next].length === 1 && !'あいうえお'.includes(bare))
+        put([...chars.slice(0, i), next, ...chars.slice(i + 1)])
+    }
+    const yoon = YOON_TOGGLE[char]
+    if (yoon && i > 0) put([...chars.slice(0, i), yoon, ...chars.slice(i + 1)])
+    if (char === 'っ' || (i > 0 && isLongVowelAfter(chars[i - 1]!, char)))
+      put([...chars.slice(0, i), ...chars.slice(i + 1)])
+    if (
+      i > 0 &&
+      !SMALL.has(char) &&
+      kanaVowel(char) &&
+      !'あいうえおん'.includes(char) &&
+      !'っーん'.includes(chars[i - 1]!)
+    )
+      put([...chars.slice(0, i), 'っ', ...chars.slice(i)])
+    const vowel = kanaVowel(char)
+    if (
+      vowel &&
+      char !== 'ん' &&
+      !SMALL.has(chars[i + 1] ?? '') &&
+      !(chars[i + 1] && isLongVowelAfter(char, chars[i + 1]!)) &&
+      !(i > 0 && isLongVowelAfter(chars[i - 1]!, char))
+    )
+      put([...chars.slice(0, i + 1), katakana ? 'ー' : LONG_OF[vowel], ...chars.slice(i + 1)])
+  })
+  return [...out]
+    .filter((variant) => isConfusableKanaPair(base, variant) !== null)
+    .map((variant) => (katakana ? toKatakana(variant) : variant))
+}
+
+/** Bunyi sebuah kata kana: こうと, こおと, dan コート sama bunyinya, jadi tidak boleh jadi dua pilihan. */
+export function soundKey(word: string): string {
+  const chars = [...toHiragana(word)]
+  return chars
+    .map((char, i) => {
+      const prev = chars[i - 1] ?? ''
+      const vowel = kanaVowel(prev)
+      if (char === 'ー' && vowel) return LONG_OF[vowel]
+      if (char === 'お' && vowel === 'o') return 'う'
+      if (char === 'え' && vowel === 'e') return 'い'
+      return char
+    })
+    .join('')
+}
+
+/**
+ * Jawaban soal dengar ketahuan tanpa suara kalau ia satu-satunya pilihan yang mirip dengan semua pilihan lain
+ * (こと di antara コート, ごと, こうと), atau satu-satunya yang paling sedikit miripnya.
+ */
+export function centralChoice(answer: string, choices: readonly string[]): boolean {
+  const degree = (word: string) =>
+    choices.filter((other) => other !== word && isConfusableKanaPair(word, other) !== null).length
+  const own = degree(answer)
+  const rest = choices.filter((choice) => choice !== answer).map(degree)
+  return rest.every((value) => value < own) || rest.every((value) => value > own)
 }
 
 export interface ConfusableWordPair {

@@ -38,6 +38,7 @@ export async function loadPractice(locale = 'id') {
     word: await load('/src/domain/wordSession.ts'),
     overlap: await load('/src/domain/meaningOverlap.ts'),
     reading: await load('/src/domain/readingLetters.ts'),
+    confusable: await load('/src/domain/confusable.ts'),
   }
   await server.close()
   if (!hadWindow) delete globalThis.window
@@ -45,7 +46,7 @@ export async function loadPractice(locale = 'id') {
 }
 
 export function checkPractice(modules) {
-  const { content, words, kana, kanji, word, overlap, reading } = modules
+  const { content, words, kana, kanji, word, overlap, reading, confusable } = modules
   const { itemsById, citySigns, kanaTable } = content
   const { sharesSense } = overlap
   const problems = new Set()
@@ -68,6 +69,26 @@ export function checkPractice(modules) {
       problems.add(`${where}: jawaban ${q.answer} tidak tepat satu kali di pilihan`)
     return true
   }
+  // Kurung di arti ("semuanya (sapaan)") tidak boleh hanya ada, atau hanya absen, di jawaban kalau pool punya
+  // pengecoh lain yang sama bentuknya.
+  const marked = (text) => /[（(]/.test(text)
+  const markCue = (where, q, pool) => {
+    const others = q.choices.filter((choice) => choice !== q.answer)
+    if (others.length === 0 || others.some((choice) => marked(choice) === marked(q.answer))) return
+    const spare = pool.some(
+      (meaning) =>
+        meaning !== q.answer &&
+        marked(meaning) === marked(q.answer) &&
+        !sharesSense(meaning, q.answer),
+    )
+    if (spare)
+      problems.add(
+        `${where}: hanya jawaban ${q.answer} yang ${marked(q.answer) ? 'berkurung' : 'tanpa kurung'}`,
+      )
+  }
+  const minChoices = (where, q) => {
+    if (q.choices.length < 3) problems.add(`${where}: hanya ${q.choices.length} pilihan`)
+  }
   const meaningAnswer = (where, q) => {
     for (const choice of q.choices)
       if (choice !== q.answer && sharesSense(choice, q.answer))
@@ -78,8 +99,9 @@ export function checkPractice(modules) {
     // Kanji: pelajar yang sudah mengenal n kanji pertama, sesi Pelajari, Latihan, dan Kilat.
     const order = kanji.kanjiOrder(itemsById)
     const available = new Set(order.map((item) => item.id))
-    for (let run = 0; run < RUNS; run += 1) {
-      const count = 2 + Math.floor(Math.random() * (order.length - 2))
+    for (let run = 0; run <= RUNS; run += 1) {
+      // Putaran terakhir: semua kanji sudah dipelajari, supaya kelompok yang tumpang tindih (雪) pasti diuji.
+      const count = run === RUNS ? order.length : 2 + Math.floor(Math.random() * (order.length - 2))
       const srs = Object.fromEntries(order.slice(0, count).map((item, i) => [item.id, level(i)]))
       for (const mode of ['learn', 'practice']) {
         const plan = kanji.planKanjiSession(mode, srs, itemsById, citySigns, {}, available)
@@ -109,11 +131,31 @@ export function checkPractice(modules) {
           }
         }
       }
+      const learnedKanji = order.filter((item) => srs[item.id])
+      const learnedIds = new Set(learnedKanji.map((item) => item.id))
+      for (const q of kanji.planKanjiConfusableSession(srs, itemsById, learnedIds).questions) {
+        const where = `kanji mirip ${q.prompt.jp ?? ''} ${q.prompt.id ?? ''}`
+        if (!basic(where, q)) continue
+        minChoices(where, q)
+        if (
+          !confusable.KANJI_GROUPS.some((group) =>
+            q.choices.every((choice) => group.includes(choice)),
+          )
+        )
+          problems.add(`${where}: pilihan ${q.choices.join(' ')} tidak dari satu kelompok`)
+      }
       const readings = reading.kanjiReadingMap(order)
       for (const q of kanji.buildKanjiFlashDeck(itemsById, srs)) {
         const where = `kanji kilat ${q.type} ${q.prompt.jp}`
         if (!basic(where, q)) continue
-        if (q.type === 'L03') meaningAnswer(where, q)
+        if (q.type === 'L03') {
+          meaningAnswer(where, q)
+          markCue(
+            where,
+            q,
+            learnedKanji.map((item) => item.meaning ?? ''),
+          )
+        }
         if (q.type === 'L04') {
           const valid = readings.get(q.prompt.jp) ?? []
           for (const choice of q.choices)
@@ -147,6 +189,26 @@ export function checkPractice(modules) {
         if (!basic(where, q)) continue
         if (q.face === 'word' || q.face === 'both') {
           meaningAnswer(where, q)
+          const pool = studied.filter(
+            (item) =>
+              item.jp !== asked?.jp && !sharesSense(item.meaning ?? '', asked?.meaning ?? ''),
+          )
+          markCue(
+            where,
+            q,
+            pool.map((item) => item.meaning ?? ''),
+          )
+          // Kata sejenis dulu: kalau pool punya cukup kata sekelas, paling banyak satu pengecoh beda kelas (tempat
+          // yang mungkin dipakai untuk menyeimbangkan kurung).
+          const kind = asked?.wordClass ?? 'noun'
+          const same = new Set(
+            pool.filter((item) => (item.wordClass ?? 'noun') === kind).map((item) => item.meaning),
+          )
+          const others = q.choices.filter((choice) => choice !== q.answer)
+          if (same.size >= others.length && others.filter((choice) => !same.has(choice)).length > 1)
+            problems.add(
+              `${where}: pengecoh tidak sejenis dengan jawaban (${kind}): ${others.join(' | ')}`,
+            )
           for (const twin of wordOrder)
             if (
               twin.jp === asked?.jp &&
@@ -163,6 +225,23 @@ export function checkPractice(modules) {
               sharesSense(meaningOfWord.get(choice) ?? '', asked?.meaning ?? '')
             )
               problems.add(`${where}: kata pengecoh ${choice} juga berarti "${asked?.meaning}"`)
+      }
+    }
+
+    for (let run = 0; run < RUNS; run += 1) {
+      const studied = wordOrder.slice(0, 6 + Math.floor(Math.random() * (wordOrder.length - 6)))
+      const srs = Object.fromEntries(studied.map((item, i) => [item.id, level(i)]))
+      for (const q of word.planWordConfusableSession(srs, Object.values(words.wordItems))
+        .questions) {
+        const where = `kata mirip ${q.audioText}`
+        if (!basic(where, q)) continue
+        minChoices(where, q)
+        if (new Set(q.choices.map(confusable.soundKey)).size !== q.choices.length)
+          problems.add(`${where}: dua pilihan sama bunyinya (${q.choices.join(' ')})`)
+        if (confusable.centralChoice(q.answer, q.choices))
+          problems.add(
+            `${where}: jawaban ${q.answer} ketahuan tanpa suara (${q.choices.join(' ')})`,
+          )
       }
     }
 
