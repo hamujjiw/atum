@@ -126,16 +126,36 @@ export function checkPractice(modules) {
     // Kata: pelajar yang sudah mengenal n kata Paw pertama.
     const wordOrder = words.wordOrder
     const meaningOfWord = new Map(wordOrder.map((item) => [item.jp, item.meaning ?? '']))
-    for (let run = 0; run < RUNS; run += 1) {
-      const count = 6 + Math.floor(Math.random() * (wordOrder.length - 6))
-      const srs = Object.fromEntries(
-        wordOrder.slice(0, count).map((item, i) => [item.id, level(i)]),
-      )
+    // Kata bertulisan sama (とまる "berhenti" dan "menginap") juga diuji berdua dengan sedikit kata lain.
+    const twins = wordOrder.filter((item) =>
+      wordOrder.some((other) => other.jp === item.jp && other.id !== item.id),
+    )
+    const states = [
+      ...Array.from({ length: RUNS }, () =>
+        wordOrder.slice(0, 6 + Math.floor(Math.random() * (wordOrder.length - 6))),
+      ),
+      ...twins.map((item) => [
+        ...wordOrder.filter((other) => other.jp === item.jp),
+        ...wordOrder.slice(0, 6),
+      ]),
+    ]
+    for (const studied of states) {
+      const srs = Object.fromEntries(studied.map((item, i) => [item.id, level(i)]))
       for (const q of word.planWordSession('practice', srs, wordOrder).questions) {
         const asked = wordOrder.find((item) => item.id === q.items[0])
         const where = `kata ${q.type} ${q.face ?? ''} ${asked?.jp ?? ''}`
         if (!basic(where, q)) continue
-        if (q.face === 'word' || q.face === 'both') meaningAnswer(where, q)
+        if (q.face === 'word' || q.face === 'both') {
+          meaningAnswer(where, q)
+          for (const twin of wordOrder)
+            if (
+              twin.jp === asked?.jp &&
+              twin.id !== asked.id &&
+              q.choices.includes(twin.meaning) &&
+              twin.meaning !== q.answer
+            )
+              problems.add(`${where}: pengecoh "${twin.meaning}" juga arti ${twin.jp}`)
+        }
         if (q.face === 'emoji')
           for (const choice of q.choices)
             if (

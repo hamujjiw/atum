@@ -27,7 +27,9 @@ const wordOf = (item: Item) => item.jp
 function others(pool: Item[], answer: Item, count: number, key: (item: Item) => string) {
   const values = new Set<string>()
   for (const item of shuffle(pool)) {
-    if (item.id === answer.id || (answer.emoji && item.emoji === answer.emoji)) continue
+    // Kata yang tulisannya sama (とまる "berhenti" dan とまる "menginap") tidak bisa dibedakan tanpa kalimat.
+    if (item.id === answer.id || item.jp === answer.jp) continue
+    if (answer.emoji && item.emoji === answer.emoji) continue
     if (sharesSense(meaningOf(item), meaningOf(answer))) continue
     const value = key(item)
     if (value && value !== key(answer)) values.add(value)
