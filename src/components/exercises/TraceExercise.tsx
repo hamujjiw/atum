@@ -29,10 +29,15 @@ interface TracerProps {
   paths: string[]
   viewBox: string
   guided: boolean
+  /**
+   * Kanji dari ingatan: titik awal goresan berikutnya selalu tampil dan garis putus-putus muncul setelah sekali
+   * meleset. Bentuk goresannya tetap diingat sendiri, jadi jawaban tanpa meleset tetap sah sebagai produksi mandiri.
+   */
+  startHint: boolean
   onDone: (hadMistake: boolean, orderSlip: boolean) => void
 }
 
-function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
+function Tracer({ kana, paths, viewBox, guided, startHint, onDone }: TracerProps) {
   const svg = useRef<SVGSVGElement>(null)
   const refs = useRef<(SVGPathElement | null)[]>([])
   const [done, setDone] = useState(0)
@@ -45,7 +50,9 @@ function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
   const [shake, setShake] = useState(false)
   const [start, setStart] = useState<Point | null>(null)
   const finished = done >= paths.length
-  const showGuide = !finished && (guided || wrongOrder || misses >= HINT_AFTER_MISSES)
+  const hintAfter = startHint ? 1 : HINT_AFTER_MISSES
+  const showGuide = !finished && (guided || wrongOrder || misses >= hintAfter)
+  const showStart = !finished && (showGuide || startHint)
 
   useLayoutEffect(() => {
     const path = refs.current[done]
@@ -138,11 +145,9 @@ function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
             className={cx(styles.traceBase, index < done && styles.traceDone)}
           />
         ))}
-        {showGuide && paths[done] && (
-          <>
-            <path d={paths[done]} className={styles.traceGuide} />
-            {start && <circle cx={start.x} cy={start.y} r={5} className={styles.traceStart} />}
-          </>
+        {showGuide && paths[done] && <path d={paths[done]} className={styles.traceGuide} />}
+        {showStart && start && (
+          <circle cx={start.x} cy={start.y} r={5} className={styles.traceStart} />
         )}
         {drawn && drawn.length > 1 && (
           <polyline
@@ -156,7 +161,7 @@ function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
           ? t.questions.traceDone
           : wrongOrder
             ? t.questions.traceWrongOrder
-            : misses >= HINT_AFTER_MISSES && !guided
+            : misses >= hintAfter && !guided
               ? t.questions.traceHint
               : t.questions.traceStroke(done + 1, paths.length)}
       </p>
@@ -202,6 +207,7 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
           paths={paths}
           viewBox={data.data?.viewBox ?? '0 0 109 109'}
           guided={question.guided}
+          startHint={!question.guided && kanji}
           onDone={onDone}
         />
       ) : (
