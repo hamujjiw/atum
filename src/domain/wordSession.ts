@@ -1,5 +1,11 @@
 import type { ChoiceQuestionL02, ChoiceQuestionL10, Item, MatchQuestion, Question } from './content'
-import { findConfusableWordPairs, kanaVariants, type ConfusableWordPair } from './confusable'
+import {
+  centralChoice,
+  findConfusableWordPairs,
+  kanaVariants,
+  soundKey,
+  type ConfusableWordPair,
+} from './confusable'
 import { distinctValues, pickDistractors, sameKindFirst } from './distractorPick'
 import { hasKanji } from './hints'
 import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
@@ -88,7 +94,35 @@ export function wordConfusableAvailable(
   progress: Record<string, SrsItem>,
   words: readonly Item[],
 ): boolean {
-  return wordConfusablePairs(progress, words).length > 0
+  // Sama dengan penyusun sesinya: pasangan yang tidak bisa jadi soal tiga pilihan (うん, ううん) tidak dihitung.
+  return planWordConfusableSession(progress, words).questions.length > 0
+}
+
+/**
+ * Pilihan soal Kata mirip: kata jawaban, satu pasangan aslinya, dan bentuk lain masing-masing yang beda satu ciri
+ * bunyi (こと, コート, ごと, コード). Dibangun dari pasangan, bukan dari jawaban saja, supaya jawaban tidak ketahuan
+ * sebagai pusat semua pilihan; bunyi yang sama (こうと dan コート) tidak dipakai dua kali. Kata berkanji (天気, 電気)
+ * ditampilkan dalam kana. Tanpa tiga pilihan yang aman, soal dilewati.
+ */
+function confusableChoices(item: Item, mates: Item[]): { answer: string; set: string[] } | null {
+  for (const mate of shuffle(mates)) {
+    const written = hasKanji(item.jp) || hasKanji(mate.jp)
+    const shown = (word: Item) => (written ? word.kana || word.audioText : word.jp)
+    const answer = shown(item)
+    const partner = shown(mate)
+    const set = [answer, partner]
+    const sounds = new Set(set.map(soundKey))
+    if (sounds.size < 2) continue
+    for (const base of shuffle([answer, partner])) {
+      const extra = shuffle(kanaVariants(base)).find((variant) => !sounds.has(soundKey(variant)))
+      if (extra) {
+        set.push(extra)
+        sounds.add(soundKey(extra))
+      }
+    }
+    if (set.length >= 3 && !centralChoice(answer, set)) return { answer, set }
+  }
+  return null
 }
 
 /**
@@ -121,23 +155,14 @@ export function planWordConfusableSession(
 
   const questions: ChoiceQuestionL02[] = []
   for (const entry of shuffle(ordered).slice(0, CONFUSABLE_SIZE)) {
-    // Pasangan asli dulu, lalu bentuk lain kata itu yang beda satu ciri bunyi (こと: こっと, ことう), supaya
-    // pilihannya minimal tiga.
-    // Kata berkanji (天気, 電気) ditampilkan dalam kana supaya bentuk lainnya sebentuk dengan jawabannya.
-    const written = [entry.item, ...entry.mates].some((word) => hasKanji(word.jp))
-    const shown = (word: Item) => (written ? word.kana || word.audioText : word.jp)
-    const answer = shown(entry.item)
-    const distractors = distinctValues(
-      [...shuffle(entry.mates).map(shown), ...shuffle(kanaVariants(answer))],
-      answer,
-    ).slice(0, 3)
-    if (distractors.length < 2) continue
+    const choices = confusableChoices(entry.item, entry.mates)
+    if (!choices) continue
     questions.push({
       id: nextId(),
       type: 'L02',
       audioText: entry.item.audioText || entry.item.kana || entry.item.jp,
-      choices: shuffle([answer, ...distractors]),
-      answer,
+      choices: shuffle(choices.set),
+      answer: choices.answer,
       items: [entry.item.id],
     })
   }

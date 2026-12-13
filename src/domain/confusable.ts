@@ -219,6 +219,33 @@ export function kanaVariants(word: string): string[] {
     .map((variant) => (katakana ? toKatakana(variant) : variant))
 }
 
+/** Bunyi sebuah kata kana: こうと, こおと, dan コート sama bunyinya, jadi tidak boleh jadi dua pilihan. */
+export function soundKey(word: string): string {
+  const chars = [...toHiragana(word)]
+  return chars
+    .map((char, i) => {
+      const prev = chars[i - 1] ?? ''
+      const vowel = kanaVowel(prev)
+      if (char === 'ー' && vowel) return LONG_OF[vowel]
+      if (char === 'お' && vowel === 'o') return 'う'
+      if (char === 'え' && vowel === 'e') return 'い'
+      return char
+    })
+    .join('')
+}
+
+/**
+ * Jawaban soal dengar ketahuan tanpa suara kalau ia satu-satunya pilihan yang mirip dengan semua pilihan lain
+ * (こと di antara コート, ごと, こうと), atau satu-satunya yang paling sedikit miripnya.
+ */
+export function centralChoice(answer: string, choices: readonly string[]): boolean {
+  const degree = (word: string) =>
+    choices.filter((other) => other !== word && isConfusableKanaPair(word, other) !== null).length
+  const own = degree(answer)
+  const rest = choices.filter((choice) => choice !== answer).map(degree)
+  return rest.every((value) => value < own) || rest.every((value) => value > own)
+}
+
 export interface ConfusableWordPair {
   a: Item
   b: Item

@@ -38,6 +38,7 @@ export async function loadPractice(locale = 'id') {
     word: await load('/src/domain/wordSession.ts'),
     overlap: await load('/src/domain/meaningOverlap.ts'),
     reading: await load('/src/domain/readingLetters.ts'),
+    confusable: await load('/src/domain/confusable.ts'),
   }
   await server.close()
   if (!hadWindow) delete globalThis.window
@@ -45,7 +46,7 @@ export async function loadPractice(locale = 'id') {
 }
 
 export function checkPractice(modules) {
-  const { content, words, kana, kanji, word, overlap, reading } = modules
+  const { content, words, kana, kanji, word, overlap, reading, confusable } = modules
   const { itemsById, citySigns, kanaTable } = content
   const { sharesSense } = overlap
   const problems = new Set()
@@ -98,8 +99,9 @@ export function checkPractice(modules) {
     // Kanji: pelajar yang sudah mengenal n kanji pertama, sesi Pelajari, Latihan, dan Kilat.
     const order = kanji.kanjiOrder(itemsById)
     const available = new Set(order.map((item) => item.id))
-    for (let run = 0; run < RUNS; run += 1) {
-      const count = 2 + Math.floor(Math.random() * (order.length - 2))
+    for (let run = 0; run <= RUNS; run += 1) {
+      // Putaran terakhir: semua kanji sudah dipelajari, supaya kelompok yang tumpang tindih (雪) pasti diuji.
+      const count = run === RUNS ? order.length : 2 + Math.floor(Math.random() * (order.length - 2))
       const srs = Object.fromEntries(order.slice(0, count).map((item, i) => [item.id, level(i)]))
       for (const mode of ['learn', 'practice']) {
         const plan = kanji.planKanjiSession(mode, srs, itemsById, citySigns, {}, available)
@@ -133,7 +135,14 @@ export function checkPractice(modules) {
       const learnedIds = new Set(learnedKanji.map((item) => item.id))
       for (const q of kanji.planKanjiConfusableSession(srs, itemsById, learnedIds).questions) {
         const where = `kanji mirip ${q.prompt.jp ?? ''} ${q.prompt.id ?? ''}`
-        if (basic(where, q)) minChoices(where, q)
+        if (!basic(where, q)) continue
+        minChoices(where, q)
+        if (
+          !confusable.KANJI_GROUPS.some((group) =>
+            q.choices.every((choice) => group.includes(choice)),
+          )
+        )
+          problems.add(`${where}: pilihan ${q.choices.join(' ')} tidak dari satu kelompok`)
       }
       const readings = reading.kanjiReadingMap(order)
       for (const q of kanji.buildKanjiFlashDeck(itemsById, srs)) {
@@ -225,7 +234,14 @@ export function checkPractice(modules) {
       for (const q of word.planWordConfusableSession(srs, Object.values(words.wordItems))
         .questions) {
         const where = `kata mirip ${q.audioText}`
-        if (basic(where, q)) minChoices(where, q)
+        if (!basic(where, q)) continue
+        minChoices(where, q)
+        if (new Set(q.choices.map(confusable.soundKey)).size !== q.choices.length)
+          problems.add(`${where}: dua pilihan sama bunyinya (${q.choices.join(' ')})`)
+        if (confusable.centralChoice(q.answer, q.choices))
+          problems.add(
+            `${where}: jawaban ${q.answer} ketahuan tanpa suara (${q.choices.join(' ')})`,
+          )
       }
     }
 

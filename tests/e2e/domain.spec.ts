@@ -2154,7 +2154,7 @@ test('G44: soal isian materi lama dan pengecoh yang tidak mirip ditolak', async 
 })
 
 test('kata mirip: deteksi pasangan beda satu ciri dan sesi tanpa pengecoh acak', async () => {
-  const { isConfusableKanaPair, findConfusableWordPairs } =
+  const { isConfusableKanaPair, findConfusableWordPairs, centralChoice } =
     await import('../../src/domain/confusable.ts')
   const { wordConfusableAvailable, planWordConfusableSession } =
     await import('../../src/domain/wordSession.ts')
@@ -2211,9 +2211,17 @@ test('kata mirip: deteksi pasangan beda satu ciri dan sesi tanpa pengecoh acak',
     expect(q.choices).toContain('おばあさん')
     expect(q.choices.length).toBeGreaterThanOrEqual(3)
     expect(q.choices).not.toContain('みず')
-    for (const choice of q.choices)
-      if (choice !== q.answer) expect(isConfusableKanaPair(q.answer, choice)).not.toBeNull()
+    expect(centralChoice(q.answer, q.choices)).toBe(false)
   }
+
+  // うん dan ううん tidak punya bentuk ketiga yang aman: tidak jadi soal, dan ubin Kata mirip tetap terkunci.
+  const shortPair = [
+    vocab('vocab:un', 'うん', 'うん', 'ya'),
+    vocab('vocab:uun', 'ううん', 'ううん', 'bukan'),
+  ]
+  const shortProgress = { 'vocab:un': done, 'vocab:uun': done }
+  expect(planWordConfusableSession(shortProgress, shortPair).questions).toEqual([])
+  expect(wordConfusableAvailable(shortProgress, shortPair)).toBe(false)
 })
 
 test('kanji mirip dan kilat kanji: kelompok pilot, ketersediaan kota, dan syarat lvl > 0', async () => {

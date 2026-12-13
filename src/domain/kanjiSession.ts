@@ -458,20 +458,18 @@ export function planKanjiConfusableSession(
   const groups = confusableKanjiGroups(dictionary, available)
   if (groups.length === 0) return { questions: [], freshIds: [] }
 
-  const matesById = new Map<string, { item: Item; mates: Item[] }>()
+  // Tiap kanji menyimpan kelompoknya masing-masing; satu soal memakai satu kelompok saja (雪 dari 雨雪雲電 atau dari
+  // 曇雲雪, tidak dicampur).
+  const groupsById = new Map<string, { item: Item; groups: Item[][] }>()
   for (const members of groups) {
     for (const item of members) {
-      const entry = matesById.get(item.id) ?? { item, mates: [] }
-      for (const other of members) {
-        if (other.id !== item.id && !entry.mates.some((mate) => mate.id === other.id)) {
-          entry.mates.push(other)
-        }
-      }
-      matesById.set(item.id, entry)
+      const entry = groupsById.get(item.id) ?? { item, groups: [] }
+      entry.groups.push(members)
+      groupsById.set(item.id, entry)
     }
   }
 
-  const ranked = [...matesById.values()].sort((left, right) => {
+  const ranked = [...groupsById.values()].sort((left, right) => {
     const a = srs[left.item.id]
     const b = srs[right.item.id]
     return (a?.lvl ?? 0) - (b?.lvl ?? 0) || (b?.ng ?? 0) - (a?.ng ?? 0)
@@ -479,17 +477,20 @@ export function planKanjiConfusableSession(
 
   const words = new Set(Object.values(dictionary).map((entry) => entry.jp))
   const questions: ChoiceQuestionL04[] = []
-  for (const { item, mates } of shuffle(ranked).slice(0, CONFUSABLE_SIZE)) {
+  for (const { item, groups: own } of shuffle(ranked).slice(0, CONFUSABLE_SIZE)) {
     const prompt = confusablePrompt(item)
     // Pengecoh yang ikut membentuk kata asli di kotak kosong (□い: 近い dan 遠い) membuat soal punya dua jawaban.
     const blank = prompt.audioText ? prompt.jp : undefined
-    const distractors = shuffle(mates)
-      .filter((mate) => !sharesSense(meaningOf(mate), meaningOf(item)))
-      .map((mate) => mate.jp)
-      .filter((jp, index, list) => jp !== item.jp && list.indexOf(jp) === index)
-      .filter((jp) => !blank || !words.has(blank.replace('□', jp)))
-      .slice(0, 3)
-    if (distractors.length < 2) continue
+    const distractors = shuffle(own)
+      .map((members) =>
+        shuffle(members)
+          .filter((mate) => mate.id !== item.id && !sharesSense(meaningOf(mate), meaningOf(item)))
+          .map((mate) => mate.jp)
+          .filter((jp) => !blank || !words.has(blank.replace('□', jp)))
+          .slice(0, 3),
+      )
+      .find((list) => list.length >= 2)
+    if (!distractors) continue
     questions.push({
       id: nextId(),
       type: 'L04',
