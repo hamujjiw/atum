@@ -15,6 +15,7 @@ import { checkG47, loadFit } from './check-g47.mjs'
 import { checkFillReading, loadFillReading } from './check-fill-reading.mjs'
 import { checkG45, loadKanaOf } from './check-g45.mjs'
 import { checkLatsol } from './check-latsol.mjs'
+import { checkPractice, loadPractice } from './check-practice.mjs'
 
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`../content/${path}`, import.meta.url), 'utf8'))
@@ -783,6 +784,17 @@ const blueprint = checkCities()
   console.log(
     `Pemeriksaan G47 bacaan potongan: ${found.checked} soal berkanji di sekitar rumpang, ${found.problems.length} bacaan salah.`,
   )
+}
+
+// G44 (Pedoman) untuk soal tab Huruf dan Kata yang disusun saat sesi dibuka: tanpa pengecoh yang ikut benar.
+{
+  for (const locale of ['id', 'en']) {
+    const found = checkPractice(await loadPractice(locale))
+    for (const f of found.problems) problems.push(`G44 latihan Huruf/Kata (${locale}): ${f}`)
+    console.log(
+      `Pemeriksaan latihan Huruf dan Kata (${locale}): ${found.checked} soal pilihan dari sesi kana, kanji, dan kata, ${found.problems.length} masalah.`,
+    )
+  }
 }
 
 // G45 (Pedoman): kalimat Paw berkanji seperti tulisan Jepang biasa, dengan bacaan yang pasti.

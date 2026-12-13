@@ -1,6 +1,7 @@
 import type { ChoiceQuestionL02, ChoiceQuestionL10, Item, MatchQuestion, Question } from './content'
 import { findConfusableWordPairs, type ConfusableWordPair } from './confusable'
 import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
+import { sharesSense } from './meaningOverlap'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
 
@@ -19,11 +20,15 @@ export function nextWordsToLearn(order: Item[], progress: Record<string, SrsItem
 const meaningOf = (item: Item) => item.meaning ?? ''
 const wordOf = (item: Item) => item.jp
 
-/** Pengecoh dari kata lain yang emojinya berbeda, supaya kartu emoji tidak punya dua jawaban. */
+/**
+ * Pengecoh dari kata lain yang emoji dan artinya berbeda, supaya soal tidak punya dua jawaban (kata yang artinya
+ * berbagi makna, seperti "pagi" dan "pagi (a.m.)", juga ikut benar).
+ */
 function others(pool: Item[], answer: Item, count: number, key: (item: Item) => string) {
   const values = new Set<string>()
   for (const item of shuffle(pool)) {
-    if (item.id === answer.id || item.emoji === answer.emoji) continue
+    if (item.id === answer.id || (answer.emoji && item.emoji === answer.emoji)) continue
+    if (sharesSense(meaningOf(item), meaningOf(answer))) continue
     const value = key(item)
     if (value && value !== key(answer)) values.add(value)
     if (values.size >= count) break

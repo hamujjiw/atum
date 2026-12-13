@@ -16,6 +16,8 @@ import { hasKanji } from './hints'
 import { kanjiGlyphReading } from './kanjiGlyph'
 import { SHELF_THEMES } from './kanjiShelves'
 import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
+import { sharesSense } from './meaningOverlap'
+import { kanjiReadingMap } from './readingLetters'
 import { sample, shuffle } from './shuffle'
 import { isKanjiLearned, type SrsItem } from './srs'
 
@@ -65,9 +67,17 @@ export function nextKanjiToLearn(
     .slice(0, KANJI_BATCH)
 }
 
-function others(pool: Item[], answer: Item, count: number, key: (item: Item) => string) {
+/** Pengecoh yang ikut benar (`clash`) dilewati, misalnya kanji lain yang artinya juga "melihat". */
+function others(
+  pool: Item[],
+  answer: Item,
+  count: number,
+  key: (item: Item) => string,
+  clash: (item: Item) => boolean = (item) => sharesSense(meaningOf(item), meaningOf(answer)),
+) {
   const values = new Set<string>()
   for (const item of shuffle(pool)) {
+    if (clash(item)) continue
     const value = key(item)
     if (value && value !== key(answer)) values.add(value)
     if (values.size >= count) break
@@ -125,32 +135,42 @@ export function kanjiSessionDictionary(dictionary: Record<string, Item>): Record
 /** Pengecoh dari kata yang tidak memakai kanji yang sama (出ます dan 出します terlalu mirip untuk dibedakan). */
 const apart = (pool: KanjiWord[], kanji: Item) => pool.filter((word) => !word.jp.includes(kanji.jp))
 
+/** Arti kata lain sebagai pengecoh, tanpa arti yang berbagi makna dengan jawabannya (速い "cepat", 早い "cepat; awal"). */
+const meaningDistractors = (kanji: Item, answer: string, pool: KanjiWord[]) =>
+  shuffle(apart(pool, kanji))
+    .map((other) => other.meaning)
+    .filter(
+      (meaning, index, list) => !sharesSense(meaning, answer) && list.indexOf(meaning) === index,
+    )
+    .slice(0, 2)
+
+/** Kata dengan dua bacaan (七 なな・しち) ditanya dengan bacaan pertamanya saja, supaya tanda ・ tidak membocorkan jawaban. */
+const readingOf = (word: KanjiWord) => word.kana.split('・')[0] ?? word.kana
+
 /** Cara baca satu kata yang memakai kanji ini, tanpa furigana. Pengecohnya bacaan kata lain. */
 function reading(kanji: Item, word: KanjiWord, pool: KanjiWord[]): ChoiceQuestionL04 {
+  const answer = readingOf(word)
   const others = shuffle(apart(pool, kanji))
-    .map((other) => other.kana)
-    .filter((kana, index, list) => kana !== word.kana && list.indexOf(kana) === index)
+    .map(readingOf)
+    .filter((kana, index, list) => kana !== answer && list.indexOf(kana) === index)
   return {
     id: nextId(),
     type: 'L04',
     reading: true,
     prompt: { id: word.meaning, jp: word.jp },
-    choices: [word.kana, ...others.slice(0, 2)],
-    answer: word.kana,
+    choices: [answer, ...others.slice(0, 2)],
+    answer,
     items: [kanji.id, kanjiWordId(word.jp)],
   }
 }
 
 /** Arti kata berkanji. Bacaannya dibacakan, tapi furigana tidak ditampilkan (soal kanji). */
 function wordMeaning(kanji: Item, word: KanjiWord, pool: KanjiWord[]): ChoiceQuestionL03 {
-  const others = shuffle(apart(pool, kanji))
-    .map((other) => other.meaning)
-    .filter((meaning, index, list) => meaning !== word.meaning && list.indexOf(meaning) === index)
   return {
     id: nextId(),
     type: 'L03',
     prompt: { jp: word.jp, audioText: word.kana },
-    choices: [word.meaning, ...others.slice(0, 2)],
+    choices: [word.meaning, ...meaningDistractors(kanji, word.meaning, pool)],
     answer: word.meaning,
     items: [kanji.id, kanjiWordId(word.jp)],
   }
@@ -180,7 +200,10 @@ function build(word: KanjiWord, known: Map<string, Item>, spare: Item[]): OrderQ
 function signQuestion(sign: CitySign, signs: CitySign[]): ChoiceQuestionL03 {
   const others = shuffle(signs)
     .map((other) => other.meaning)
-    .filter((meaning) => meaning !== sign.meaning)
+    .filter(
+      (meaning, index, list) =>
+        !sharesSense(meaning, sign.meaning) && list.indexOf(meaning) === index,
+    )
   return {
     id: nextId(),
     type: 'L03',
@@ -213,14 +236,21 @@ function match(kanji: Item[]): MatchQuestion {
   }
 }
 
-function withBareEnding(questions: Question[]): Question[] {
+/** Soal tanpa bantuan tidak menampilkan furigana, jadi kata yang memuat kanji belum dikenal (勉強 tanpa 強) tidak dipilih. */
+function withBareEnding(questions: Question[], known: ReadonlySet<string>): Question[] {
+  const readable = (question: Question) =>
+    question.type !== 'L03' ||
+    [...(question.prompt.jp ?? '')].every(
+      (char) => !hasKanji(char) || char === '々' || known.has(char),
+    )
   const picked = new Set<Question>()
   for (let i = questions.length - 1; i >= 0 && picked.size < BARE_ENDING; i -= 1) {
     const question = questions[i]
     if (
       question &&
       (question.type === 'L03' || question.type === 'L04') &&
-      !('reading' in question && question.reading)
+      !('reading' in question && question.reading) &&
+      readable(question)
     )
       picked.add(question)
   }
@@ -287,16 +317,7 @@ export function planKanjiSession(
           id: nextId(),
           type: 'L03',
           prompt: { jp: first.jp, audioText: first.kana.split('・')[0] },
-          choices: [
-            first.meaning,
-            ...apart(words, kanji)
-              .map((word) => word.meaning)
-              .filter(
-                (meaning, index, list) =>
-                  meaning !== first.meaning && list.indexOf(meaning) === index,
-              )
-              .slice(0, 2),
-          ],
+          choices: [first.meaning, ...meaningDistractors(kanji, first.meaning, words)],
           answer: first.meaning,
           items: [`kanjicarrier:${kanji.jp}`],
         })
@@ -328,7 +349,10 @@ export function planKanjiSession(
       questions.push(first ? wordMeaning(kanji, first, words) : meaning(kanji, pool, 3))
     }
     return {
-      questions: [...withBareEnding(questions), ...fresh.map((item) => trace(item, false))],
+      questions: [
+        ...withBareEnding(questions, new Set(known.map((item) => item.jp))),
+        ...fresh.map((item) => trace(item, false)),
+      ],
       freshIds: fresh.map((item) => item.id),
     }
   }
@@ -373,7 +397,10 @@ export function planKanjiSession(
   for (const sign of sample(readable(learned), 2)) questions.push(signQuestion(sign, signs))
   for (const kanji of weakest.slice(0, 2))
     questions.push(pickKanji(kanji, pool, 3), trace(kanji, false))
-  return { questions: withBareEnding(questions), freshIds: [] }
+  return {
+    questions: withBareEnding(questions, new Set(learned.map((item) => item.jp))),
+    freshIds: [],
+  }
 }
 
 /** Kelompok kanji mirip yang punya minimal 2 kanji tersedia untuk pengguna (`availableKanji`). */
@@ -501,10 +528,13 @@ export function buildKanjiFlashDeck(
       const readMode = (deck.length + round) % 2 === 1
       const glyphRead = kanjiGlyphReading(item)
       if (readMode && glyphRead) {
-        const readDistractors = others(learned, item, 3, kanjiGlyphReading)
+        // Bacaan kanji lain yang juga bacaan sah kanji ini (子: し dan こ) ikut benar.
+        const valid = new Set(kanjiReadingMap([item]).get(item.jp) ?? [])
+        const clash = (other: Item) => valid.has(kanjiGlyphReading(other))
+        const readDistractors = others(learned, item, 3, kanjiGlyphReading, clash)
         const fill =
           readDistractors.length < 3
-            ? others(allKanji, item, 3, kanjiGlyphReading).filter(
+            ? others(allKanji, item, 3, kanjiGlyphReading, clash).filter(
                 (r) => r !== glyphRead && !readDistractors.includes(r),
               )
             : []
