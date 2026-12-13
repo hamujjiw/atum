@@ -19,8 +19,7 @@ import {
   pawGateProgress,
 } from '@/domain/kanaGate'
 import { MASTERED_LEVEL, type SrsItem } from '@/domain/srs'
-import { useAdmin } from '@/hooks/useAdmin'
-import { useAppState } from '@/hooks/useAppState'
+import { useAdmin, useLearnedView } from '@/hooks/useAdmin'
 import { aidOn } from '@/hooks/useReadingAid'
 import { useKanaLock } from '@/hooks/useKanaLock'
 import { cx } from '@/lib/cx'
@@ -54,7 +53,7 @@ function exampleFor(kana: string, srs: Record<string, SrsItem>): Item | undefine
 
 export function KanaTable() {
   const location = useLocation()
-  const { srs, progress } = useAppState()
+  const { srs, progress } = useLearnedView()
   const admin = useAdmin()
   const locked = !admin && !kanaPassed(progress.kana)
   const showKanaLock = useKanaLock()
@@ -95,7 +94,7 @@ export function KanaTable() {
 
 function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
   const navigate = useNavigate()
-  const { progress, srs, user } = useAppState()
+  const { progress, srs, user } = useLearnedView()
   const showRomaji = aidOn(user?.settings.romaji)
   const [open, setOpen] = useState<KanaCell | null>(null)
 

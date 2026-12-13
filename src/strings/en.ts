@@ -1874,6 +1874,7 @@ export const t: Strings = {
     changeEmailTaken: 'That email is already used by another account.',
     admin: 'Admin',
     adminBody: 'Unlock all lessons, reviews, exams, and chats.',
+    adminAllLearned: 'All kana, kanji & words learned',
     adminChats: 'Chats by unit',
     demoActive: (name: string) => `You're using demo data (${name}). Your account is safe.`,
     backToAccount: 'Back to my account',

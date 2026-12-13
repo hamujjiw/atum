@@ -43,7 +43,7 @@ export function FlashChallenge() {
   const leave = () => navigate(origin)
   const { user, progress } = useAppState()
   const autoAudio = user?.settings.autoAudio ?? true
-  const srs = useActiveSrs()
+  const srs = useActiveSrs(true)
   const [scope, setScope] = useState<FlashScope>('recent')
   const [run, setRun] = useState<Run | null>(null)
   const [now, setNow] = useState(() => Date.now())

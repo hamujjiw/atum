@@ -46,7 +46,7 @@ const LEVEL_GROUPS = [[1], [2, 3], [4, 5], [MASTERED_LEVEL]]
 
 function ReviewPanel() {
   const navigate = useNavigate()
-  const srs = useActiveSrs()
+  const srs = useActiveSrs(true)
   const { due, now } = useStats()
   const items = inCourse(srs.items, itemsById)
   const all = Object.values(items)

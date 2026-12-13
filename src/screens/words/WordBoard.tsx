@@ -11,7 +11,7 @@ import { pawWordCount, visiblePawWordSections, type PawWord } from '@/domain/paw
 import { MASTERED_LEVEL } from '@/domain/srs'
 import { wordConfusableAvailable } from '@/domain/wordSession'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
-import { useAppState } from '@/hooks/useAppState'
+import { useLearnedView } from '@/hooks/useAdmin'
 import { useCollectionCity } from '@/hooks/useCollectionCity'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
@@ -44,7 +44,7 @@ function Level({ level }: { level: number }) {
  */
 export function WordBoard() {
   const navigate = useNavigate()
-  const { srs, progress } = useAppState()
+  const { srs, progress } = useLearnedView()
   const [open, setOpen] = useState<PawWord | null>(null)
   const [showAll, setShowAll] = useState(false)
 
@@ -60,7 +60,7 @@ export function WordBoard() {
   const { shown, hidden } = visiblePawWordSections(progress, introduced, value, showAll)
   const { introduced: learned, total } = pawWordCount(new Set([value]), srs.items)
   const collected = pawWordCount(openCities, srs.items).introduced
-  const activeSrs = useActiveSrs()
+  const activeSrs = useActiveSrs(true)
   const canConfusable = useMemo(
     () => wordConfusableAvailable(srs.items, Object.values(wordItems)),
     [srs.items],
