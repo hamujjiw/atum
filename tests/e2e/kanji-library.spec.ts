@@ -562,8 +562,15 @@ test('kanji: coba tulis dari lembar detail tanpa mengubah progres', async ({ pag
   for (let index = 0; index < total; index += 1) await traceStroke(page, index)
   await dialog.getByRole('button', { name: 'Tulis tanpa contoh', exact: true }).click()
   await expect(dialog.getByRole('heading', { name: 'Tulis dari ingatan' })).toBeVisible()
-  // Menulis dari ingatan tetap memberi petunjuk: garis putus-putus dan titik biru goresan pertama.
+  // Menulis dari ingatan tetap memberi petunjuk: titik biru di awal goresan pertama, bentuknya diingat sendiri.
   await expect(dialog.locator('svg[aria-label] circle')).toHaveCount(1)
+  await expect(dialog.locator('svg[aria-label] [class*="traceGuide"]')).toHaveCount(0)
+  const box = (await dialog.locator('svg[aria-label]').boundingBox())!
+  await page.mouse.move(box.x + box.width * 0.1, box.y + box.height * 0.9)
+  await page.mouse.down()
+  await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.85, { steps: 8 })
+  await page.mouse.up()
+  await expect(dialog.locator('svg[aria-label] [class*="traceGuide"]')).toHaveCount(1)
   await dialog.getByRole('button', { name: 'Ulangi dari awal', exact: true }).click()
   await expect(dialog.getByText(`Goresan 1 dari ${total}`)).toBeVisible()
   expect(await page.evaluate(() => localStorage.getItem('atum:v1'))).toBe(before)
