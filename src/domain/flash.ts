@@ -14,6 +14,7 @@ export const FLASH_BONUS_SECONDS = 2
 /** Butir yang paling baru dipelajari untuk cakupan "Yang baru". */
 const FLASH_RECENT = 20
 export const FLASH_MIN_WORDS = 4
+const FLASH_DECK_MAX = 80
 /** Disimpan di progress.lessons tanpa migrasi: bestAccuracy berisi skor terbaik. */
 export const FLASH_KEY = 'kilat'
 
@@ -57,6 +58,8 @@ export function buildFlashDeck(
   let round = 0
   while (deck.length < 40) {
     for (const item of shuffle(words)) {
+      // Pengecoh dihitung per soal; dengan ribuan kata (tampilan admin) deck yang tak dibatasi membekukan layar.
+      if (deck.length >= FLASH_DECK_MAX) break
       const kind = (deck.length + round) % 3
       const id = `kilat-${deck.length}`
       const jp = () =>

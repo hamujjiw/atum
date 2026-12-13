@@ -6,6 +6,7 @@ export interface DevicePrefs {
 }
 
 const KEY = 'atum:prefs'
+let memory: Partial<DevicePrefs> = {}
 const DEFAULTS: DevicePrefs = { reviewSegment: 'ulangan', adminAllLearned: true }
 
 function readAll(): Partial<DevicePrefs> {
@@ -17,15 +18,26 @@ function readAll(): Partial<DevicePrefs> {
   }
 }
 
+const listeners = new Set<() => void>()
+
 export const prefService = {
+  /** Semua pemakai pilihan yang sama ikut berubah, misalnya bar tab saat saklar admin di Pengaturan diubah. */
+  subscribe(listener: () => void) {
+    listeners.add(listener)
+    return () => {
+      listeners.delete(listener)
+    }
+  },
   get<K extends keyof DevicePrefs>(key: K): DevicePrefs[K] {
-    return readAll()[key] ?? DEFAULTS[key]
+    return readAll()[key] ?? memory[key] ?? DEFAULTS[key]
   },
   set<K extends keyof DevicePrefs>(key: K, value: DevicePrefs[K]) {
     try {
       window.localStorage.setItem(KEY, JSON.stringify({ ...readAll(), [key]: value }))
     } catch {
       // Penyimpanan diblokir (mode privat): pilihan berlaku sampai halaman ditutup.
+      memory = { ...memory, [key]: value }
     }
+    for (const listener of listeners) listener()
   },
 }
