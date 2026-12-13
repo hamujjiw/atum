@@ -88,12 +88,16 @@ const STARTER_KANA_WORDS: readonly (readonly [jp: string, id: string])[] = [
   ['ラジオ', 'radio'],
 ]
 
+/**
+ * Pengecoh huruf: huruf yang mirip bentuknya dulu, lalu huruf sepanjang jawabannya (きゃ dengan huruf gabungan lain,
+ * bukan dengan あ), supaya jawaban tidak bisa ditebak dari panjangnya.
+ */
 function distractors(pool: Item[], answer: Item, count: number, key: (item: Item) => string) {
   const similar = confusablesOf(answer.jp)
-  const ordered = [
-    ...shuffle(pool.filter((item) => similar.includes(item.jp))),
-    ...shuffle(pool.filter((item) => !similar.includes(item.jp))),
-  ]
+  const size = [...answer.jp].length
+  const rank = (item: Item) =>
+    similar.includes(item.jp) ? 0 : [...item.jp].length === size ? 1 : 2
+  const ordered = shuffle(pool).sort((left, right) => rank(left) - rank(right))
   const values = new Set<string>()
   for (const item of ordered) {
     const value = key(item)
@@ -198,8 +202,12 @@ function buildWord(word: ReadingWord, pool: Item[]): OrderQuestion {
   }
 }
 
+/** Pengecoh kata sepanjang kata jawabannya (いけ dengan かお, bukan dengan けいさつ), supaya tidak tertebak dari panjangnya. */
 function readWord(word: ReadingWord, others: ReadingWord[]): ChoiceQuestionL01 | null {
+  const size = [...word.jp].length
+  const gap = (other: ReadingWord) => Math.abs([...other.jp].length - size)
   const wrong = shuffle(others)
+    .sort((left, right) => gap(left) - gap(right))
     .map((other) => other.romaji)
     .filter((romaji, index, list) => romaji !== word.romaji && list.indexOf(romaji) === index)
     .slice(0, 2)
