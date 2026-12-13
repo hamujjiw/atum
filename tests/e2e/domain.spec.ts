@@ -2214,6 +2214,22 @@ test('kata mirip: deteksi pasangan beda satu ciri dan sesi tanpa pengecoh acak',
     expect(centralChoice(q.answer, q.choices)).toBe(false)
   }
 
+  // はん dan パン (Paw 4 dan 5): kedua arah selalu jadi soal, apa pun urutan acak bentuk lainnya.
+  const hanPan = [
+    vocab('vocab:han', 'はん', 'はん', 'setengah'),
+    vocab('vocab:pan', 'パン', 'パン', 'roti'),
+  ]
+  const hanPanProgress = { 'vocab:han': done, 'vocab:pan': done }
+  for (let run = 0; run < 20; run += 1) {
+    const questions = planWordConfusableSession(hanPanProgress, hanPan).questions
+    expect(questions.map((q) => (q.type === 'L02' ? q.answer : '')).sort()).toEqual([
+      'はん',
+      'パン',
+    ])
+    for (const q of questions)
+      if (q.type === 'L02') expect(centralChoice(q.answer, q.choices)).toBe(false)
+  }
+
   // うん dan ううん tidak punya bentuk ketiga yang aman: tidak jadi soal, dan ubin Kata mirip tetap terkunci.
   const shortPair = [
     vocab('vocab:un', 'うん', 'うん', 'ya'),

@@ -110,17 +110,17 @@ function confusableChoices(item: Item, mates: Item[]): { answer: string; set: st
     const shown = (word: Item) => (written ? word.kana || word.audioText : word.jp)
     const answer = shown(item)
     const partner = shown(mate)
-    const set = [answer, partner]
-    const sounds = new Set(set.map(soundKey))
-    if (sounds.size < 2) continue
-    for (const base of shuffle([answer, partner])) {
-      const extra = shuffle(kanaVariants(base)).find((variant) => !sounds.has(soundKey(variant)))
-      if (extra) {
-        set.push(extra)
-        sounds.add(soundKey(extra))
+    if (soundKey(answer) === soundKey(partner)) continue
+    // Semua kombinasi bentuk lain dicoba (acak), bukan hanya satu tarikan: ばん + パーン bisa membocorkan パン, tapi
+    // はあん + パーン tidak.
+    const fromAnswer = [...shuffle(kanaVariants(answer)), null]
+    const fromPartner = [...shuffle(kanaVariants(partner)), null]
+    for (const left of fromAnswer)
+      for (const right of fromPartner) {
+        const set = [answer, partner, ...(left ? [left] : []), ...(right ? [right] : [])]
+        if (set.length < 3 || new Set(set.map(soundKey)).size !== set.length) continue
+        if (!centralChoice(answer, set)) return { answer, set }
       }
-    }
-    if (set.length >= 3 && !centralChoice(answer, set)) return { answer, set }
   }
   return null
 }
