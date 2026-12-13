@@ -1,5 +1,5 @@
 import { expect, test, type Page } from './base.ts'
-import { accountState, seedAccount } from './accounts.ts'
+import { accountState, seedAccount, realProgressView } from './accounts.ts'
 import { KANA_GROUPS, PAW_KANA_GROUPS, kanaQuestions } from '../../src/domain/kanaGate.ts'
 import kanaTable from '../../content/kana.json' with { type: 'json' }
 
@@ -43,6 +43,7 @@ for (const admin of [false, true]) {
     }) => {
       const state = accountState('new')
       state.demo.admin = admin
+      await realProgressView(page)
       state.progress.kana!.passed = Object.fromEntries(
         PAW_KANA_GROUPS.slice(0, scenario.passed).map(({ id }) => [id, true]),
       )

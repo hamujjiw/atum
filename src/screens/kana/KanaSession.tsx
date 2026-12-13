@@ -11,8 +11,7 @@ import {
 } from '@/domain/kanjiSession'
 import { availableKanji } from '@/domain/kanjiAvailability'
 import { useCourseView } from '@/hooks/useCourseView'
-import { useAdmin } from '@/hooks/useAdmin'
-import { useAppState } from '@/hooks/useAppState'
+import { useAdmin, useLearnedView } from '@/hooks/useAdmin'
 import { aidOn } from '@/hooks/useReadingAid'
 import { audioService, progressService } from '@/services'
 import { citySigns, course, itemsById, kanaTable } from '@/services/local/contentService'
@@ -27,7 +26,7 @@ type Mode = 'learn' | 'practice' | 'confusable'
 export function KanaSession({ mode }: { mode: Mode }) {
   const navigate = useNavigate()
   const { script } = useParams()
-  const { srs, progress, user } = useAppState()
+  const { srs, progress, user } = useLearnedView()
   const view = useCourseView()
   const kanaScript = scriptOf(script)
   const admin = useAdmin()

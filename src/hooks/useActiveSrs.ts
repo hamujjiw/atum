@@ -3,11 +3,17 @@ import type { ProgressDoc } from '@/domain/progressModel'
 import type { SrsItem } from '@/domain/srs'
 import { activeSrs, taughtItems } from '@/domain/taught'
 import { course } from '@/services/local/contentService'
+import { useLearnedView } from './useAdmin'
 import { useAppState } from './useAppState'
 
-/** Hafalan tanpa butir kurikulum lama yang belum diajarkan di jalur sekarang (diistirahatkan, tidak dihapus). */
-export function useActiveSrs() {
-  const { srs, progress } = useAppState()
+/**
+ * Hafalan tanpa butir kurikulum lama yang belum diajarkan di jalur sekarang (diistirahatkan, tidak dihapus).
+ * `view` memakai tampilan admin semua dipelajari (`useLearnedView`); pemutar pelajaran memakai hafalan asli.
+ */
+export function useActiveSrs(view = false) {
+  const real = useAppState()
+  const shown = useLearnedView()
+  const { srs, progress } = view ? shown : real
   const items = useMemo(
     () => sharedActive(progress, srs.items, srs.words),
     [srs.items, srs.words, progress],

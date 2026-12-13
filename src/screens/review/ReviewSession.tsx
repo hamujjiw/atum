@@ -14,7 +14,7 @@ import { Summary, SummaryButton } from '../lesson/Summary'
 
 export function ReviewSession() {
   const navigate = useNavigate()
-  const srs = useActiveSrs()
+  const srs = useActiveSrs(true)
   const [params] = useSearchParams()
   const requested = params.get('jenis')
   const kind = isPracticeKind(requested) ? requested : 'due'

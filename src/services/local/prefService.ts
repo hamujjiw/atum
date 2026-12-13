@@ -1,10 +1,12 @@
 /** Pilihan tampilan yang hanya berlaku di perangkat ini (tidak ikut akun), misalnya segmen tab Ulangan. */
 export interface DevicePrefs {
   reviewSegment: 'ulangan' | 'ujian'
+  /** Admin: semua kana, kanji, dan kata tampil sudah dipelajari (hanya tampilan, tidak disimpan ke akun). */
+  adminAllLearned: boolean
 }
 
 const KEY = 'atum:prefs'
-const DEFAULTS: DevicePrefs = { reviewSegment: 'ulangan' }
+const DEFAULTS: DevicePrefs = { reviewSegment: 'ulangan', adminAllLearned: true }
 
 function readAll(): Partial<DevicePrefs> {
   try {

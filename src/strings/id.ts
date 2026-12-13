@@ -1900,6 +1900,7 @@ export const t = {
     changeEmailTaken: 'Email ini sudah dipakai akun lain.',
     admin: 'Admin',
     adminBody: 'Buka semua pelajaran, ulangan, ujian, dan obrolan.',
+    adminAllLearned: 'Semua huruf & kata dipelajari',
     adminChats: 'Obrolan per unit',
     demoActive: (name: string) => `Kamu sedang memakai data demo (${name}). Akunmu tetap aman.`,
     backToAccount: 'Kembali ke akunku',

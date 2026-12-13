@@ -74,3 +74,10 @@ export async function seedAccount(page: Page, state: AppState) {
     sessionStorage.setItem('account-seeded', '1')
   }, state)
 }
+
+/** Admin melihat progres asli akun (saklar "Semua huruf & kata dipelajari" mati), untuk tes yang mengukur progres. */
+export async function realProgressView(page: Page) {
+  await page.addInitScript(() => {
+    localStorage.setItem('atum:prefs', JSON.stringify({ adminAllLearned: false }))
+  })
+}
