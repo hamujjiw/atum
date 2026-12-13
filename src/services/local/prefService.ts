@@ -29,11 +29,13 @@ export const prefService = {
     }
   },
   get<K extends keyof DevicePrefs>(key: K): DevicePrefs[K] {
-    return readAll()[key] ?? memory[key] ?? DEFAULTS[key]
+    return memory[key] ?? readAll()[key] ?? DEFAULTS[key]
   },
   set<K extends keyof DevicePrefs>(key: K, value: DevicePrefs[K]) {
     try {
       window.localStorage.setItem(KEY, JSON.stringify({ ...readAll(), [key]: value }))
+      memory = { ...memory }
+      delete memory[key]
     } catch {
       // Penyimpanan diblokir (mode privat): pilihan berlaku sampai halaman ditutup.
       memory = { ...memory, [key]: value }
