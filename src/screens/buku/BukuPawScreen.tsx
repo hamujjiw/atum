@@ -15,6 +15,7 @@ import { useAdmin, useHomeLearningOpen } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { downloadBukuPawPdf } from '@/services/local/bukuPawPdf'
+import { reportService } from '@/services'
 import { course } from '@/services/local/contentService'
 import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
@@ -99,6 +100,7 @@ export function BukuPawScreen() {
       const label = watermarkText(user?.displayName, user?.email)
       await downloadBukuPawPdf(pawId, label)
       setDownloaded(markBukuPawDownloaded(pawId))
+      void reportService.recordBukuPawDownload(pawId)
     } catch {
       setError(t.bukuPaw.downloadError)
     } finally {

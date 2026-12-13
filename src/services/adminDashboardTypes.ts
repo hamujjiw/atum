@@ -1,0 +1,250 @@
+export type DaysRange = 7 | 30 | 90
+export type SortDir = 'asc' | 'desc'
+export type DashboardTheme = 'light' | 'dark'
+
+export const DAYS_OPTIONS: readonly DaysRange[] = [7, 30, 90]
+
+export function parseDaysRange(raw: string | null | undefined): DaysRange {
+  if (raw === '7') return 7
+  if (raw === '90') return 90
+  return 30
+}
+
+export interface TableQuery {
+  days: DaysRange
+  search?: string
+  sort?: string
+  dir?: SortDir
+  page?: number
+  pageSize?: number
+}
+
+export type AdminSessionState =
+  | { status: 'loading' }
+  | { status: 'signedOut' }
+  | { status: 'forbidden'; maskedEmail: string }
+  | { status: 'admin'; maskedEmail: string }
+
+export interface RetentionStat {
+  eligible: number
+  returned: number
+}
+
+export interface OverviewDailyPoint {
+  day: string
+  signups: number
+  active: number
+}
+
+export interface OverviewCohortRow {
+  week: string
+  accounts: number
+  d1Eligible: number
+  d1Returned: number
+  d7Eligible: number
+  d7Returned: number
+  d30Eligible: number
+  d30Returned: number
+}
+
+export interface OverviewData {
+  generated: string
+  days: DaysRange
+  totalAccounts: number
+  newSignups: number
+  dau: number
+  wau: number
+  mau: number
+  retention: {
+    d1: RetentionStat
+    d7: RetentionStat
+    d30: RetentionStat
+  }
+  dailySeries: OverviewDailyPoint[]
+  cohorts: OverviewCohortRow[]
+}
+
+export interface DailyCountPoint {
+  day: string
+  count: number
+}
+
+export interface LoginRow {
+  loggedAt: string
+  maskedEmail: string
+  provider: 'google' | 'email' | 'other'
+  accountState: 'baru' | 'kembali'
+}
+
+export interface LoginsData {
+  generated: string
+  days: DaysRange
+  totalLogins: number
+  uniqueAccounts: number
+  googlePct: number
+  dailySeries: DailyCountPoint[]
+  totalRows: number
+  page: number
+  pageSize: number
+  rows: LoginRow[]
+}
+
+export interface CitySpreadRow {
+  cityId: string
+  cityName: string
+  level: string
+  users: number
+}
+
+export interface DroppedPawRow {
+  pawId: string
+  pawNum: number
+  cityName: string
+  level: string
+  stoppedUsers: number
+  completedUsers: number
+  dropPct: number
+}
+
+export interface HardestItemRow {
+  itemId: string
+  kind: 'item' | 'kata' | 'kanji'
+  totalAnswers: number
+  wrongAnswers: number
+  wrongPct: number
+  reports: number
+}
+
+export interface ProgressData {
+  generated: string
+  days: DaysRange
+  learnersInRange: number
+  n5Learners: number
+  n4Learners: number
+  n3Learners: number
+  byCity: CitySpreadRow[]
+  droppedPaws: DroppedPawRow[]
+  hardestItems: HardestItemRow[]
+}
+
+export interface LatsolRow {
+  level: 'N5' | 'N4' | 'N3'
+  type: 'kosakata' | 'tatabahasa' | 'membaca' | 'mendengar'
+  attempts: number
+  uniqueAccounts: number
+  avgScorePct: number
+  lowScoreCount: number
+}
+
+export interface LatsolData {
+  generated: string
+  days: DaysRange
+  totalAttempts: number
+  uniqueAccounts: number
+  avgScorePct: number
+  byLevelType: LatsolRow[]
+}
+
+export interface SaweriaMonthPoint {
+  month: string
+  totalGross: number
+  totalNet: number
+  txCount: number
+}
+
+export interface SaweriaRow {
+  donatedAt: string
+  supporterLabel: string
+  amountRaw: number
+  amountNet: number
+  currency: string
+  message: string
+  source: 'webhook' | 'csv'
+}
+
+export interface SaweriaData {
+  generated: string
+  days: DaysRange
+  totalGross: number
+  totalNet: number
+  txCount: number
+  avgAmount: number
+  monthlySeries: SaweriaMonthPoint[]
+  totalRows: number
+  page: number
+  pageSize: number
+  rows: SaweriaRow[]
+}
+
+export interface BukuPawDownloadRow {
+  pawId: string
+  pawNum: number
+  cityName: string
+  level: string
+  downloads: number
+  uniqueAccounts: number
+  lastDownloadedAt: string
+}
+
+export interface BukuPawData {
+  generated: string
+  days: DaysRange
+  totalDownloads: number
+  uniqueAccounts: number
+  topPawId: string | null
+  topPawCount: number
+  byPaw: BukuPawDownloadRow[]
+}
+
+export interface HealthErrorRow {
+  createdAt: string
+  kind: 'error' | 'unhandledrejection' | 'preload' | 'sync'
+  message: string
+  route: string
+  appVersion: string
+}
+
+export interface BuildInfo {
+  version: string
+  commit: string
+  branch: string
+  builtAt: string
+}
+
+export interface HealthData {
+  generated: string
+  days: DaysRange
+  dbTime: string
+  errorCount: number
+  reportCount: number
+  dailySeries: DailyCountPoint[]
+  totalRows: number
+  page: number
+  pageSize: number
+  rows: HealthErrorRow[]
+  buildInfo: BuildInfo | null
+  dbLatencyMs: number
+}
+
+export interface AdminAuthResult {
+  ok: boolean
+  error?: string
+}
+
+export interface AdminDashboardService {
+  readonly cloud: boolean
+  getSession(): Promise<AdminSessionState>
+  onSessionChange(listener: (state: AdminSessionState) => void): () => void
+  signInWithGoogle(): Promise<AdminAuthResult>
+  signInWithEmail(email: string, password: string): Promise<AdminAuthResult>
+  signOut(): Promise<void>
+  readTheme(): DashboardTheme
+  writeTheme(theme: DashboardTheme): void
+  getOverview(days: DaysRange): Promise<OverviewData>
+  getLogins(query: TableQuery): Promise<LoginsData>
+  getProgress(days: DaysRange): Promise<ProgressData>
+  getLatsol(days: DaysRange): Promise<LatsolData>
+  getSaweria(query: TableQuery): Promise<SaweriaData>
+  getBukuPaw(days: DaysRange): Promise<BukuPawData>
+  getHealth(query: TableQuery): Promise<HealthData>
+}

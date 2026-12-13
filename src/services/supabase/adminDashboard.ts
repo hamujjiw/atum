@@ -1,0 +1,200 @@
+import type { Session } from '@supabase/supabase-js'
+import { dashboardBasename } from '@/domain/adminDashboardHost'
+import type {
+  AdminAuthResult,
+  AdminDashboardService,
+  AdminSessionState,
+  BuildInfo,
+  BukuPawData,
+  DashboardTheme,
+  DaysRange,
+  HealthData,
+  LatsolData,
+  LoginsData,
+  OverviewData,
+  ProgressData,
+  SaweriaData,
+  TableQuery,
+} from '../adminDashboardTypes'
+import type { SupabaseClient } from './client'
+
+const THEME_KEY = 'atum:admin-theme'
+
+export function maskEmailLocal(email: string | null | undefined): string {
+  if (!email) return '(tanpa email)'
+  const at = email.indexOf('@')
+  if (at <= 0) return '(tanpa email)'
+  const local = email.slice(0, at)
+  const domain = email.slice(at + 1)
+  const prefix = local.length <= 2 ? local.slice(0, 1) : local.slice(0, 2)
+  return `${prefix}***@${domain}`
+}
+
+export function readStoredDashboardTheme(): DashboardTheme {
+  try {
+    const saved = window.localStorage.getItem(THEME_KEY)
+    if (saved === 'light' || saved === 'dark') return saved
+  } catch {
+    // Abaikan kalau penyimpanan diblokir.
+  }
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
+export function writeStoredDashboardTheme(theme: DashboardTheme): void {
+  document.documentElement.dataset.theme = theme
+  try {
+    window.localStorage.setItem(THEME_KEY, theme)
+  } catch {
+    // Abaikan kalau penyimpanan diblokir.
+  }
+}
+
+async function fetchBuildInfo(): Promise<BuildInfo | null> {
+  try {
+    const response = await fetch('/build-info.json', { cache: 'no-store' })
+    if (!response.ok) return null
+    const data = (await response.json()) as Partial<BuildInfo>
+    if (!data.version) return null
+    return {
+      version: data.version,
+      commit: data.commit ?? '-',
+      branch: data.branch ?? '-',
+      builtAt: data.builtAt ?? '',
+    }
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Layanan Dashboard Admin berbasis Supabase yang ketat baca saja:
+ * - Tidak menjalankan sync progres siswa (`createSync`).
+ * - Hanya membaca `public.admins` dan memanggil fungsi RPC `admin_dash_*` (`STABLE SECURITY DEFINER`).
+ * - Tidak menyediakan mutasi maupun ekspor data.
+ */
+export function createCloudAdminDashboard(supabase: SupabaseClient): AdminDashboardService {
+  async function resolveSession(session: Session | null): Promise<AdminSessionState> {
+    if (!session) return { status: 'signedOut' }
+    const maskedEmail = maskEmailLocal(session.user.email)
+    const { data, error } = await supabase
+      .from('admins')
+      .select('user_id')
+      .eq('user_id', session.user.id)
+      .maybeSingle()
+    if (error || !data) return { status: 'forbidden', maskedEmail }
+    return { status: 'admin', maskedEmail }
+  }
+
+  return {
+    cloud: true,
+
+    async getSession() {
+      const { data } = await supabase.auth.getSession()
+      return resolveSession(data.session)
+    },
+
+    onSessionChange(listener) {
+      const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+        window.setTimeout(() => {
+          void resolveSession(session).then(listener)
+        }, 0)
+      })
+      return () => data.subscription.unsubscribe()
+    },
+
+    async signInWithGoogle(): Promise<AdminAuthResult> {
+      const base = dashboardBasename()
+      const redirectTo = `${window.location.origin}${base === '/' ? '/' : base}`
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo, queryParams: { prompt: 'select_account' } },
+      })
+      return error ? { ok: false, error: 'Gagal membuka login Google.' } : { ok: true }
+    },
+
+    async signInWithEmail(email: string, password: string): Promise<AdminAuthResult> {
+      const { error } = await supabase.auth.signInWithPassword({ email, password })
+      if (error) return { ok: false, error: 'Email atau kata sandi tidak cocok.' }
+      return { ok: true }
+    },
+
+    async signOut() {
+      await supabase.auth.signOut({ scope: 'local' })
+    },
+
+    readTheme: readStoredDashboardTheme,
+    writeTheme: writeStoredDashboardTheme,
+
+    async getOverview(days: DaysRange): Promise<OverviewData> {
+      const { data, error } = await supabase.rpc('admin_dash_overview', { p_days: days })
+      if (error || !data) throw error ?? new Error('Data ringkasan tidak tersedia')
+      return data as unknown as OverviewData
+    },
+
+    async getLogins(query: TableQuery): Promise<LoginsData> {
+      const { data, error } = await supabase.rpc('admin_dash_logins', {
+        p_days: query.days,
+        p_search: query.search ?? '',
+        p_sort: query.sort ?? 'logged_in_at',
+        p_dir: query.dir ?? 'desc',
+        p_page: query.page ?? 1,
+        p_page_size: Math.min(20, query.pageSize ?? 20),
+      })
+      if (error || !data) throw error ?? new Error('Data login tidak tersedia')
+      return data as unknown as LoginsData
+    },
+
+    async getProgress(days: DaysRange): Promise<ProgressData> {
+      const { data, error } = await supabase.rpc('admin_dash_progress', { p_days: days })
+      if (error || !data) throw error ?? new Error('Data progres tidak tersedia')
+      return data as unknown as ProgressData
+    },
+
+    async getLatsol(days: DaysRange): Promise<LatsolData> {
+      const { data, error } = await supabase.rpc('admin_dash_latsol', { p_days: days })
+      if (error || !data) throw error ?? new Error('Data latsol tidak tersedia')
+      return data as unknown as LatsolData
+    },
+
+    async getSaweria(query: TableQuery): Promise<SaweriaData> {
+      const { data, error } = await supabase.rpc('admin_dash_saweria', {
+        p_days: query.days,
+        p_search: query.search ?? '',
+        p_sort: query.sort ?? 'donated_at',
+        p_dir: query.dir ?? 'desc',
+        p_page: query.page ?? 1,
+        p_page_size: Math.min(20, query.pageSize ?? 20),
+      })
+      if (error || !data) throw error ?? new Error('Data Saweria tidak tersedia')
+      return data as unknown as SaweriaData
+    },
+
+    async getBukuPaw(days: DaysRange): Promise<BukuPawData> {
+      const { data, error } = await supabase.rpc('admin_dash_buku_paw', { p_days: days })
+      if (error || !data) throw error ?? new Error('Data Buku Paw tidak tersedia')
+      return data as unknown as BukuPawData
+    },
+
+    async getHealth(query: TableQuery): Promise<HealthData> {
+      const started = performance.now()
+      const [{ data, error }, buildInfo] = await Promise.all([
+        supabase.rpc('admin_dash_health', {
+          p_days: query.days,
+          p_search: query.search ?? '',
+          p_sort: query.sort ?? 'created_at',
+          p_dir: query.dir ?? 'desc',
+          p_page: query.page ?? 1,
+          p_page_size: Math.min(20, query.pageSize ?? 20),
+        }),
+        fetchBuildInfo(),
+      ])
+      const dbLatencyMs = Math.max(1, Math.round(performance.now() - started))
+      if (error || !data) throw error ?? new Error('Data kesehatan tidak tersedia')
+      return {
+        ...(data as unknown as Omit<HealthData, 'buildInfo' | 'dbLatencyMs'>),
+        buildInfo,
+        dbLatencyMs,
+      }
+    },
+  }
+}

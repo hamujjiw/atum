@@ -12,6 +12,7 @@ import { REASONS, type Reason } from '@/domain/focus'
 import { DAILY_GOALS, type DailyGoal } from '@/domain/goals'
 import { CONTACT_EMAIL } from '@/domain/feedback'
 import { FeedbackForm } from '@/components/app/FeedbackForm'
+import { dashboardShortcutUrl } from '@/domain/adminDashboardHost'
 import { JAPAN_SEASONS, japanSeason, type Season } from '@/domain/japanSeason'
 import { cleanNickname, NICKNAME_MAX } from '@/domain/nickname'
 import { InstallSheet } from '@/components/app/InstallSheet'
@@ -367,6 +368,14 @@ export function Settings() {
               </div>
               <AdminRetention />
               <div className={styles.demoLinks}>
+                <Button
+                  variant="secondary"
+                  onClick={() =>
+                    window.open(dashboardShortcutUrl(), '_blank', 'noopener,noreferrer')
+                  }
+                >
+                  {t.settings.adminDashboardOpen}
+                </Button>
                 <Button variant="secondary" onClick={() => navigate('/admin/saran')}>
                   {t.settings.adminFeedbackOpen}
                 </Button>
