@@ -13,12 +13,17 @@ import { useAppState } from './useAppState'
 export function useActiveSrs(view = false) {
   const real = useAppState()
   const shown = useLearnedView()
-  const { srs, progress } = view ? shown : real
+  // Tampilan admin semua dipelajari: semua butir dianggap sudah diajarkan, tanpa diistirahatkan.
+  const allLearned = view && shown !== real
+  const { srs, progress } = allLearned ? shown : real
   const items = useMemo(
-    () => sharedActive(progress, srs.items, srs.words),
-    [srs.items, srs.words, progress],
+    () => (allLearned ? srs.items : sharedActive(progress, srs.items, srs.words)),
+    [allLearned, srs.items, srs.words, progress],
   )
-  const taught = useMemo(() => sharedTaught(progress), [progress])
+  const taught = useMemo(
+    () => (allLearned ? Object.keys(srs.items) : sharedTaught(progress)),
+    [allLearned, srs.items, progress],
+  )
   return { items, taught }
 }
 

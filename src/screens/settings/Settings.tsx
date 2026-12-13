@@ -322,7 +322,7 @@ export function Settings() {
             <h2 className={page.section}>{t.settings.admin}</h2>
             <section className={styles.demo}>
               <span className={page.small}>{t.settings.adminBody}</span>
-              <div className={page.row}>
+              <div className={styles.adminToggle}>
                 <span className={page.grow}>{t.settings.adminAllLearned}</span>
                 <Switch
                   checked={allLearned}
