@@ -24,8 +24,7 @@ import { cx } from '@/lib/cx'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useCollectionCity } from '@/hooks/useCollectionCity'
 import { AidContext, PLACEMENT_AID, useKanjiLearned } from '@/hooks/useReadingAid'
-import { useAdmin } from '@/hooks/useAdmin'
-import { useAppState } from '@/hooks/useAppState'
+import { useAdmin, useLearnedView } from '@/hooks/useAdmin'
 import { audioService } from '@/services'
 import { citySigns, course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
@@ -52,7 +51,7 @@ function WithReading({ word }: { word: KanjiWord }) {
 export function KanjiBoard({ host }: { host: ReactNode }) {
   const isKanjiLearned = useKanjiLearned()
   const navigate = useNavigate()
-  const { srs, progress } = useAppState()
+  const { srs, progress } = useLearnedView()
   const view = useCourseView()
   const admin = useAdmin()
   const [open, setOpenKanji] = useState<Item | null>(null)

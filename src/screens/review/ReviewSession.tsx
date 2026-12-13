@@ -14,7 +14,6 @@ import { Summary, SummaryButton } from '../lesson/Summary'
 
 export function ReviewSession() {
   const navigate = useNavigate()
-  const srs = useActiveSrs()
   const [params] = useSearchParams()
   const requested = params.get('jenis')
   const kind = isPracticeKind(requested) ? requested : 'due'
@@ -22,6 +21,11 @@ export function ReviewSession() {
   const unitMeta = course.stages
     .flatMap((stage) => stage.units)
     .find((unit) => unit.id === params.get('unit'))
+  // Ulangan terjadwal dan ulang unit memakai hafalan asli, sama dengan tombol Mulai; latihan bebas memakai tampilan
+  // admin semua dipelajari.
+  const real = useActiveSrs()
+  const shown = useActiveSrs(true)
+  const srs = kind === 'due' || unitMeta ? real : shown
   const [start] = useState(() => ({ srs: srs.items, taught: srs.taught, now: Date.now() }))
   const pool = useAsync(async () => {
     const unitIds = unitMeta

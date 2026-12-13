@@ -20,7 +20,7 @@ const MODES: { kind: Exclude<PracticeKind, 'due'>; icon: IconName; tone: string 
 export function PracticeModes({ now }: { now: number }) {
   const navigate = useNavigate()
   const { progress } = useAppState()
-  const srs = useActiveSrs()
+  const srs = useActiveSrs(true)
   const flash = flashAvailable(srs.items, itemsById)
   const best = progress.lessons[FLASH_KEY]?.bestAccuracy ?? 0
 

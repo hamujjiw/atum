@@ -17,6 +17,7 @@ import { JAPAN_SEASONS, japanSeason, type Season } from '@/domain/japanSeason'
 import { cleanNickname, NICKNAME_MAX } from '@/domain/nickname'
 import { InstallSheet } from '@/components/app/InstallSheet'
 import { useAdmin, useDemoTools } from '@/hooks/useAdmin'
+import { useDevicePref } from '@/hooks/useDevicePref'
 import { useAppState } from '@/hooks/useAppState'
 import { useDeviceVoice } from '@/hooks/useDeviceVoice'
 import { useInstallPrompt } from '@/hooks/useInstallPrompt'
@@ -133,6 +134,7 @@ export function Settings() {
   const linked = auth.status === 'linked' && user?.provider
   const deviceVoice = useDeviceVoice()
   const admin = useAdmin()
+  const [allLearned, setAllLearned] = useDevicePref('adminAllLearned')
   const [season, setSeason] = useState<Season>(() => japanSeason())
   const { letters } = useLetters()
   const demoTools = useDemoTools()
@@ -320,6 +322,14 @@ export function Settings() {
             <h2 className={page.section}>{t.settings.admin}</h2>
             <section className={styles.demo}>
               <span className={page.small}>{t.settings.adminBody}</span>
+              <div className={styles.adminToggle}>
+                <span className={page.grow}>{t.settings.adminAllLearned}</span>
+                <Switch
+                  checked={allLearned}
+                  label={t.settings.adminAllLearned}
+                  onChange={setAllLearned}
+                />
+              </div>
               <h3 className={styles.adminTitle}>{t.seasons.preview}</h3>
               <Segmented<Season>
                 label={t.seasons.preview}

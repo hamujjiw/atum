@@ -28,8 +28,7 @@ import { paw01, pawEvidence } from '@/domain/paw01'
 import { paw02 } from '@/domain/paw02'
 import { pawCourse } from '@/domain/pawCourse'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
-import { useAdmin } from '@/hooks/useAdmin'
-import { useAppState } from '@/hooks/useAppState'
+import { useAdmin, useLearnedView } from '@/hooks/useAdmin'
 import { useCity } from '@/hooks/useCity'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useKoban } from '@/hooks/useCloset'
@@ -126,7 +125,7 @@ export function Profile() {
     'activity' | 'badges' | 'look' | 'streak' | 'install' | 'readiness' | null
   >(null)
   const { mode: installMode, install: installApp } = useInstallPrompt()
-  const { auth, user, progress, srs } = useAppState()
+  const { auth, user, progress, srs } = useLearnedView()
   const stats = useStats()
   const koban = useKoban()
   const mascot = useMascot()

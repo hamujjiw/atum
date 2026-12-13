@@ -25,7 +25,7 @@ const courseOrder = new Map(
 const PRELOADED = 40
 
 export function WordList() {
-  const srs = useActiveSrs()
+  const srs = useActiveSrs(true)
   const [filter, setFilter] = useState<Filter>('all')
   const [expanded, setExpanded] = useState(false)
 

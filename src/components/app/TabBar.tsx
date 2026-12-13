@@ -3,7 +3,7 @@ import { NavLink, useLocation } from 'react-router'
 import { Icon } from '@/components/ui'
 import { kanaPassed } from '@/domain/kanaGate'
 import { useKanaLock } from '@/hooks/useKanaLock'
-import { useAppState } from '@/hooks/useAppState'
+import { useLearnedView } from '@/hooks/useAdmin'
 import { useLetters } from '@/hooks/useLetters'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
@@ -32,7 +32,7 @@ export function NavItems({
   beforeProfile?: ReactNode
 }) {
   const { due } = useStats()
-  const { srs, progress } = useAppState()
+  const { srs, progress } = useLearnedView()
   const showKanaLock = useKanaLock()
   const locked = !kanaPassed(progress.kana)
   const { pathname, search } = useLocation()

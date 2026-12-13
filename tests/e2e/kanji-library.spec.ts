@@ -1,7 +1,7 @@
 import { expect, test, type Page, type TestInfo } from './base.ts'
 import items from '../../content/items.json' with { type: 'json' }
 import { applyPreset, settled, playUntil, summaryNext } from './helpers.ts'
-import { accountState, seedAccount } from './accounts.ts'
+import { accountState, seedAccount, realProgressView } from './accounts.ts'
 
 test.use({ viewport: { width: 375, height: 660 } })
 
@@ -11,6 +11,7 @@ test('kanji: pemilih memisahkan kanji dan progres tiap kota, termasuk pratinjau 
   const state = accountState('new')
   state.demo.admin = true
   state.user!.settings.city = 'hiroshima'
+  await realProgressView(page)
   const learned = { lvl: 4, due: 0, ok: 1, ng: 0, last: 0 }
   for (const char of ['人', '名', '木', '道', '住']) state.srs.items[`kanji:${char}`] = learned
   await seedAccount(page, state)

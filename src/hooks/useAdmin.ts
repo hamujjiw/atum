@@ -1,5 +1,9 @@
 import { demoBuild, demoEnabled } from '@/demo/applyPreset'
 import { adminOpen } from '@/domain/adminAccess'
+import { learnedAllView } from '@/domain/adminView'
+import { itemsById } from '@/services/local/contentService'
+import type { AppState } from '@/services/types'
+import { useDevicePref } from './useDevicePref'
 import { useAppState } from './useAppState'
 
 /** Akun admin, atau data demo yang dipasang dari akun admin: semua isi terbuka (`adminOpen`). */
@@ -26,4 +30,24 @@ export function useAdminDemo(): boolean {
 export function useHomeLearningOpen(): boolean {
   const admin = useAdmin()
   return admin || demoBuild
+}
+
+let lastView: { source: AppState; value: AppState } | null = null
+
+/**
+ * Keadaan untuk tampilan Huruf, Kanji, Kata, Ulangan, dan Profil. Untuk admin (bisa dimatikan di Pengaturan) semua
+ * kana, kanji, dan kata tampil sudah dipelajari; yang disimpan tetap progres akun yang asli.
+ */
+export function useLearnedView(): AppState {
+  const state = useAppState()
+  const [allLearned] = useDevicePref('adminAllLearned')
+  return allLearned && adminOpen(state) ? sharedLearnedView(state) : state
+}
+
+// Banyak komponen memakai tampilan ini sekaligus; satu hasil per keadaan supaya turunannya tidak dihitung ulang.
+function sharedLearnedView(state: AppState): AppState {
+  if (lastView?.source !== state) {
+    lastView = { source: state, value: learnedAllView(state, Object.values(itemsById)) }
+  }
+  return lastView.value
 }

@@ -8,8 +8,7 @@ import { FLASH_BONUS_SECONDS, FLASH_SECONDS, flashBonus } from '@/domain/flash'
 import { buildKanaFlashDeck, kanaFlashAvailable, kanaFlashKey } from '@/domain/kanaSession'
 import { kanaPassed } from '@/domain/kanaGate'
 import { buildKanjiFlashDeck, KANJI_FLASH_KEY, kanjiFlashAvailable } from '@/domain/kanjiSession'
-import { useAdmin } from '@/hooks/useAdmin'
-import { useAppState } from '@/hooks/useAppState'
+import { useAdmin, useLearnedView } from '@/hooks/useAdmin'
 import { cx } from '@/lib/cx'
 import { audioService, progressService } from '@/services'
 import { itemsById, kanaTable } from '@/services/local/contentService'
@@ -34,7 +33,7 @@ interface Run {
 export function KanaFlashChallenge() {
   const navigate = useNavigate()
   const { script } = useParams()
-  const { user, progress, srs } = useAppState()
+  const { user, progress, srs } = useLearnedView()
   const admin = useAdmin()
   const parsed = scriptOf(script)
   const autoAudio = user?.settings.autoAudio ?? true
