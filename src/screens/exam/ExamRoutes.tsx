@@ -47,6 +47,7 @@ export function SimulationRoute({ level }: { level: SimulationLevel }) {
   return (
     <ExamMode
       title={state.official ? title : `${title} · ${t.exam.practice}`}
+      badge={{ kind: 'jlpt', level }}
       sections={sections}
       resultTitle={t.exam.simResultTitle(level)}
       practice={!state.official}
@@ -90,6 +91,12 @@ export function SampleRoute({ level }: { level: SimulationLevel }) {
   if (!admin && !simulationReleased(level)) return <Navigate to={back} replace />
   if (!sections.length) return null
   return (
-    <ExamMode title={t.exam.sampleTitle} sections={sections} sample onExit={() => navigate(back)} />
+    <ExamMode
+      title={t.exam.sampleTitle}
+      badge={{ kind: 'jlpt', level }}
+      sections={sections}
+      sample
+      onExit={() => navigate(back)}
+    />
   )
 }

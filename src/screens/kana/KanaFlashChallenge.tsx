@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import player from '@/components/player/Player.module.css'
-import { Button, Icon, IconButton, ProgressBar } from '@/components/ui'
+import { Button, Cat, Icon, IconButton, ProgressBar } from '@/components/ui'
 import type { ChoiceQuestion } from '@/domain/content'
 import { FLASH_BONUS_SECONDS, FLASH_SECONDS, flashBonus } from '@/domain/flash'
 import { buildKanaFlashDeck, kanaFlashAvailable, kanaFlashKey } from '@/domain/kanaSession'
@@ -154,17 +154,36 @@ export function KanaFlashChallenge() {
     return (
       <div className={cx(player.screen, styles.introScreen)}>
         <div className={styles.intro}>
-          <span className={styles.introIcon}>
-            <Icon name="bolt" size={40} />
-          </span>
-          <h1 className={styles.title}>{t.kana.flashLabel(name)}</h1>
-          <p className={styles.muted}>
-            {best > 0
-              ? t.kana.flashBest(best)
-              : parsed === 'kanji'
-                ? t.kana.kanjiFlashBody
-                : t.kana.flashBody}
-          </p>
+          <section className={styles.introCard} aria-labelledby="kana-flash-intro-title">
+            <div className={styles.introMascot}>
+              <Cat mascot="ace" mood="happy" size={104} label="" />
+              <span className={styles.boltBadge} aria-hidden="true">
+                <Icon name="bolt" size={18} />
+              </span>
+            </div>
+            <h1 id="kana-flash-intro-title" className={styles.title}>
+              {t.kana.flashLabel(name)}
+            </h1>
+            <div className={styles.introChips}>
+              <span className={styles.introChip}>
+                <Icon name="clock" size={14} />
+                {t.review.flash.seconds(FLASH_SECONDS)}
+              </span>
+              <span className={styles.introChip}>
+                <Icon name="bolt" size={14} />
+                {t.review.flash.comboChip(FLASH_BONUS_SECONDS)}
+              </span>
+              {best > 0 && (
+                <span className={cx(styles.introChip, styles.introChipGold)}>
+                  <Icon name="trophy" size={14} />
+                  {t.review.flash.bestChip(best)}
+                </span>
+              )}
+            </div>
+            <p className={styles.muted}>
+              {parsed === 'kanji' ? t.kana.kanjiFlashBody : t.kana.flashBody}
+            </p>
+          </section>
         </div>
         <div className={player.dock}>
           <div className={player.foot}>

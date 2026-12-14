@@ -54,11 +54,16 @@ export interface ExamItemAnswer {
   correct: boolean
 }
 
+export type ExamHeaderBadge =
+  { kind: 'city'; kanji: string; name: string } | { kind: 'jlpt'; level: string }
+
 interface ExamModeProps {
   title: string
   sections: ExamSection[]
   /** Contoh soal: tanpa waktu, tanpa nilai lulus, dan tidak mengubah progres. */
   sample?: boolean
+  /** Lencana pembeda jenis ujian di layar pembuka: papan stasiun kota atau tingkat JLPT. */
+  badge?: ExamHeaderBadge
   /** Batas lulus (bawaan: simulasi N5). */
   rule?: PassRule
   /** Judul layar hasil (bawaan: hasil simulasi N5). */
@@ -232,6 +237,7 @@ export function ExamMode({
   title,
   sections,
   sample,
+  badge,
   practice,
   reward = null,
   onExit,
@@ -427,8 +433,30 @@ export function ExamMode({
       <section className={styles.center} aria-labelledby="exam-part-title">
         {counting && <Countdown onDone={begin} />}
         <div className={styles.head}>
-          {!sample && <Cat mascot={PROCTOR} host mood="idle" size={88} label={t.exam.proctor} />}
-          {!sample && <span className={styles.chip}>{t.exam.partOf(part + 1, ids.length)}</span>}
+          {sample ? (
+            <Cat mascot="atum" headband mood="happy" size={84} label="" />
+          ) : (
+            <Cat mascot={PROCTOR} host mood="idle" size={84} label={t.exam.proctor} />
+          )}
+          <div className={styles.badges}>
+            {badge?.kind === 'city' && (
+              <span className={styles.cityBadge}>
+                {badge.kanji && (
+                  <span className={styles.cityBadgeKanji} lang="ja" aria-hidden="true">
+                    {badge.kanji}
+                  </span>
+                )}
+                <span>{badge.name}</span>
+              </span>
+            )}
+            {badge?.kind === 'jlpt' && (
+              <span className={styles.jlptBadge}>
+                <Icon name="trophy" size={13} />
+                JLPT {badge.level}
+              </span>
+            )}
+            {!sample && <span className={styles.chip}>{t.exam.partOf(part + 1, ids.length)}</span>}
+          </div>
           <h1 id="exam-part-title" className={styles.title}>
             {sample ? t.exam.sampleTitle : t.exam.sections[section.id]}
           </h1>
@@ -438,7 +466,12 @@ export function ExamMode({
               : t.exam.sampleMetaShort(section.questions.length)}
           </p>
         </div>
-        {!sample && (
+        {sample ? (
+          <ul className={styles.card}>
+            <Rule icon="clock">{t.exam.sampleRules.untimed}</Rule>
+            <Rule icon="check">{t.exam.sampleRules.format}</Rule>
+          </ul>
+        ) : (
           <ul className={styles.card}>
             {listening && (
               <>
@@ -452,11 +485,21 @@ export function ExamMode({
         )}
         {!sample && (
           <ol className={styles.parts}>
-            {ids.map((id, index) => (
-              <li key={id} className={cx(styles.chip, index !== part && styles.chipOff)}>
-                {index + 1} {t.exam.sectionShort[id]}
-              </li>
-            ))}
+            {ids.map((id, index) => {
+              const done = index < part
+              const active = index === part
+              return (
+                <li
+                  key={id}
+                  className={cx(styles.step, active && styles.stepActive, done && styles.stepDone)}
+                >
+                  <span className={styles.stepNum} aria-hidden="true">
+                    {done ? <Icon name="check" size={12} strokeWidth={3} /> : index + 1}
+                  </span>
+                  <span>{t.exam.sectionShort[id]}</span>
+                </li>
+              )
+            })}
           </ol>
         )}
         {timedOut && <p className={styles.note}>{t.exam.timeUp}</p>}

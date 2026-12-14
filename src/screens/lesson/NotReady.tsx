@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router'
-import { Button, Cat, Skeleton } from '@/components/ui'
+import { Button, Cat, Icon, Skeleton } from '@/components/ui'
 import { t } from '@/strings'
 import styles from './Lesson.module.css'
 
@@ -23,7 +23,14 @@ export function NotReady({
 }
 
 export function Loading() {
-  return <main className={styles.state} aria-busy="true" aria-label={t.common.loading} />
+  return (
+    <main className={styles.state} aria-busy="true" aria-label={t.common.loading}>
+      <span className={styles.loadingSpinner} aria-hidden="true">
+        <Icon name="spinner" size={32} />
+      </span>
+      <p className={styles.loadingText}>{t.common.loading}</p>
+    </main>
+  )
 }
 
 /** Kerangka pelajaran selama isi soal Paw dimuat: bar progres, judul, dan tiga pilihan. */
