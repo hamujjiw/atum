@@ -248,7 +248,7 @@ export const t = {
   },
 
   jlpt: {
-    exam: (level: string) => `Ujian ${level}`,
+    exam: (level: string) => `Simulasi ${level}`,
     complete: 'Latihan selesai',
     choose: 'Pilih ujian',
     locked: 'Terbuka setelah semua Paw di level ini selesai.',

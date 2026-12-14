@@ -3,7 +3,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router'
 import { RewardFly, type Reward } from '@/components/app/RewardFly'
 import { StatsBar } from '@/components/app/StatsBar'
 import { useToast } from '@/components/app/Toast'
-import { BottomSheet, Button, Cat, Icon, Skeleton } from '@/components/ui'
+import { Button, Cat, Icon, Skeleton } from '@/components/ui'
 import { levelExamOf } from '@/domain/levelExam'
 import { nextChat } from '@/domain/chat'
 import type { LessonView, StageView, UnitView } from '@/domain/courseView'
@@ -91,7 +91,6 @@ function HomeMap() {
   const [streakOpen, setStreakOpen] = useState(false)
   const [ticketTo, setTicketTo] = useState<CityView | null>(null)
   const [loginFor, setLoginFor] = useState<string | null>(null)
-  const [examSheet, setExamSheet] = useState(false)
   const [activitiesOpen, setActivitiesOpen] = useState(false)
   // Admin bisa membuka pelajaran, ulangan, dan ujian mana pun untuk memeriksa isinya.
   const admin = useAdmin()
@@ -233,19 +232,22 @@ function HomeMap() {
   }
 
   const onExam = (stage: StageView) => {
-    const levelStageId =
-      cityLevelExam && isPawMapCity(city.meta.id)
-        ? pawCityFinalStage(city.meta.id)
-        : cityLevelExam?.stageId
-    if (levelStageId === stage.meta.id) {
-      setExamSheet(true)
-      return
-    }
     if (!stage.exam || (stage.exam.status === 'locked' && !admin)) {
       showToast(t.home.examLocked)
       return
     }
     const path = `/ujian-tahap/${stage.meta.id}`
+    if (guestBlocked) setLoginFor(path)
+    else navigate(path)
+  }
+
+  const onLevelExam = () => {
+    if (!cityLevelExam) return
+    if (!cityLevelExam.unlocked && !admin) {
+      showToast(t.jlpt.locked)
+      return
+    }
+    const path = `/ujian-jlpt/${cityLevelExam.level}`
     if (guestBlocked) setLoginFor(path)
     else navigate(path)
   }
@@ -330,7 +332,6 @@ function HomeMap() {
         legacyCityDone,
       )
     : legacyCityStages
-  const stageExamLocked = !admin && cityStages.at(-1)?.exam?.status === 'locked'
   const levelExamStageId =
     cityLevelExam && pawCity ? pawCityFinalStage(pawCity) : cityLevelExam?.stageId
   const cityUnits = cityStages.flatMap((stage) => stage.units)
@@ -447,6 +448,7 @@ function HomeMap() {
           onToe={onToe}
           onPad={onPad}
           onExam={onExam}
+          onLevelExam={onLevelExam}
           onGuide={onGuide}
           onSkipStage={onSkipStage}
           popover={
@@ -517,51 +519,6 @@ function HomeMap() {
           else navigate(path)
         }}
       />
-      {cityLevelExam && (
-        <BottomSheet open={examSheet} onClose={() => setExamSheet(false)} title={t.jlpt.choose}>
-          <Button
-            block
-            className={styles.levelExamAction}
-            disabled={!cityLevelExam.unlocked}
-            icon={cityLevelExam.unlocked ? undefined : <Icon name="lock" size={18} />}
-            aria-describedby={cityLevelExam.unlocked ? undefined : 'level-exam-locked'}
-            onClick={() => {
-              setExamSheet(false)
-              const path = `/ujian-jlpt/${cityLevelExam.level}`
-              if (guestBlocked) setLoginFor(path)
-              else navigate(path)
-            }}
-          >
-            {t.jlpt.exam(cityLevelExam.level)}
-          </Button>
-          {!cityLevelExam.unlocked && (
-            <p id="level-exam-locked" className={styles.examLockedReason}>
-              {t.jlpt.locked}
-            </p>
-          )}
-          <Button
-            block
-            variant="ghost"
-            disabled={stageExamLocked}
-            icon={stageExamLocked ? <Icon name="lock" size={18} /> : undefined}
-            aria-describedby={stageExamLocked ? 'stage-exam-locked' : undefined}
-            onClick={() => {
-              setExamSheet(false)
-              const targetStageId = cityStages.at(-1)?.meta.id ?? cityLevelExam.stageId
-              const path = `/ujian-tahap/${targetStageId}`
-              if (guestBlocked) setLoginFor(path)
-              else navigate(path)
-            }}
-          >
-            {cityStages.at(-1)?.exam?.title}
-          </Button>
-          {stageExamLocked && (
-            <p id="stage-exam-locked" className={styles.examLockedReason}>
-              {t.jlpt.stageLocked}
-            </p>
-          )}
-        </BottomSheet>
-      )}
       <LoginPrompt
         open={loginFor !== null}
         required
