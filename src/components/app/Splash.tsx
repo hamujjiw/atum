@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Paw } from '@/components/ui'
 import { SeasonalBackdrop } from './SeasonalBackdrop'
 import { setSplashPlaying } from '@/hooks/useSplashDone'
@@ -37,6 +37,12 @@ export function Splash() {
     setShow(false)
     setSplashPlaying(false)
   }
+  // Jaga-jaga bila tab dibuka di latar belakang atau animasi tidak memicu onAnimationEnd.
+  useEffect(() => {
+    if (!show) return
+    const timer = window.setTimeout(hide, 2600)
+    return () => window.clearTimeout(timer)
+  }, [show])
   if (!show) return null
   return (
     <div
