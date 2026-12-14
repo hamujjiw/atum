@@ -49,10 +49,10 @@ export function moraLetter(reading: string, particle: boolean): string {
   return particle ? (PARTICLE_SOUND[clean] ?? clean) : clean
 }
 
-/** Ambang hening awal klip, sekitar -45 dB. */
-const SILENCE_LEVEL = 10 ** (-45 / 20)
-/** Sisa hening sebelum suara pertama supaya serangan konsonan tidak terpotong. */
-const LEAD_PAD = 0.018
+/** Ambang hening awal klip, sekitar -55 dB agar konsonan awal lembut (r, h, f, s) ikut tertangkap. */
+const SILENCE_LEVEL = 10 ** (-55 / 20)
+/** Sisa hening sebelum suara pertama (45 ms) supaya serangan konsonan awal seperti ryugakusei tetap utuh. */
+const LEAD_PAD = 0.045
 
 /**
  * Detik pertama yang perlu diputar dari klip: hening di awal (rekaman Azure punya sekitar 0,1 detik, ditambah jeda

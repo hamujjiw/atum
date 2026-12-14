@@ -62,6 +62,14 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [choices] = useState(() => story?.questions.map((question) => shuffle(question.choices)))
   useEffect(() => () => audioService.stop(), [index, lineIndex])
+  useEffect(() => {
+    if (!story) return
+    audioService.preload(
+      story.panels.flatMap((entry) =>
+        entry.lines.map((item) => ({ text: item.jp, speaker: item.who })),
+      ),
+    )
+  }, [story])
   if (!story || !choices) return null
 
   const panels = story.panels.length

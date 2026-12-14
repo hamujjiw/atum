@@ -284,6 +284,11 @@ export function LetterReader({
     }
   }, [hear, sentences, speaker])
 
+  useEffect(() => {
+    if (sentences.length > 0)
+      audioService.preload(sentences.map((entry) => ({ text: spokenSentence(entry.jp), speaker })))
+  }, [sentences, speaker])
+
   useEffect(() => () => audioService.stop(), [])
 
   const toggleHear = () => {
