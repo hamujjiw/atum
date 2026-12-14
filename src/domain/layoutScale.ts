@@ -36,8 +36,8 @@ export function sizeByCount(kind: FitKind, count: number, desktop: boolean): num
       if (desktop) return count <= 7 ? 22 : count <= 9 ? 20 : 18
       return count <= 5 ? 22 : count === 6 ? 20 : count === 7 ? 18 : 16
     case 'list':
-      if (desktop) return count <= 14 ? 22 : 20
-      return count <= 10 ? 22 : count <= 14 ? 20 : 18
+      if (desktop) return count <= 14 ? 22 : count <= 24 ? 20 : 18
+      return count <= 10 ? 22 : count <= 14 ? 20 : count <= 20 ? 18 : 16
     case 'bank':
       if (desktop) return count <= 8 ? 22 : 20
       return count <= 6 ? 20 : 18

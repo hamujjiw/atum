@@ -349,12 +349,17 @@ for (const size of SIZES)
               '[role="group"], [class*="matchGrid"]',
             )) {
               const isBank = /bank|answerArea/.test(group.className)
+              const uniformHeight = isBank || /matchGrid|grid|Grid/.test(group.className)
               const boxes = [...group.querySelectorAll<HTMLElement>(':scope > button')]
               if (boxes.length > 1) {
                 const rects = boxes.map((box) => box.getBoundingClientRect())
-                const heights = rects.map((rect) => rect.height)
-                if (Math.max(...heights) - Math.min(...heights) > 1)
-                  out.failures.push(`${key}: tinggi kotak tidak seragam ${heights.map(Math.round)}`)
+                if (uniformHeight) {
+                  const heights = rects.map((rect) => rect.height)
+                  if (Math.max(...heights) - Math.min(...heights) > 1)
+                    out.failures.push(
+                      `${key}: tinggi kotak tidak seragam ${heights.map(Math.round)}`,
+                    )
+                }
                 if (!isBank) {
                   const spanning = /grid|Grid/.test(group.className) && boxes.length % 2 === 1
                   const same = (spanning ? rects.slice(0, -1) : rects).map((rect) => rect.width)

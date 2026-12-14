@@ -532,7 +532,9 @@ export function ChoiceExercise({
                         : styles.romaji
                       : jp
                         ? styles.jpChoice
-                        : undefined
+                        : !isDialog(choice) && choice.length > 44
+                          ? styles.latinLong
+                          : undefined
                   }
                 >
                   {label(choice)}

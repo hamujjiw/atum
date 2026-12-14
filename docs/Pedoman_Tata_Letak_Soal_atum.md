@@ -58,17 +58,19 @@ ubah token lama, lalu periksa tab Kata dan Huruf dengan tangkapan layar.
 ## 4. Ukuran teks Jepang menurut panjang
 
 "Huruf" = jumlah karakter kana dan kanji, tanpa tanda baca dan spasi (いらっしゃいませ = 8). Ruang yang
-dihitung: lebar dalam kartu di 360 px. Ambang dihitung per teks, dari jumlah huruf teks itu sendiri. Kotak sejenis
-dalam satu soal (kartu pilihan, kartu pasangkan, pilihan dengar, ubin bank kata Jepang) sama besar: lebarnya dari
+dihitung: lebar dalam kartu di 360 px. Ambang dihitung per teks, dari jumlah huruf teks itu sendiri. Kotak grid sejenis
+dalam satu soal (pilihan 2 kolom, kartu pasangkan, pilihan bergambar, ubin bank kata Jepang) sama besar: lebarnya dari
 kolom, tingginya setinggi kotak tertinggi (`grid-auto-rows: 1fr`, ubin bank kata memakai `--tile-h` dari ukuran
-terbesar). Yang mengecil hanya huruf teks yang lebih panjang; teks pendek di soal yang sama tetap besar. Contoh: kartu
-ソル, ウソ, ソウル sama besar, ソウル berhuruf lebih kecil. Kalau satu teks tetap tidak muat di ambangnya, hanya teks itu
-yang turun lagi (16 px paling kecil). Lebar ubin bank kata tetap mengikuti isi (pilihan pemilik masih ditunggu).
+terbesar); sedangkan daftar pilihan 1 kolom (`.list`) mengikuti tinggi isinya sendiri (batas bawah `52 px`, `48 px` di
+layar pendek) supaya kalimat pendek tidak ikut melar mengikuti kalimat 3 baris. Yang mengecil hanya huruf teks yang lebih
+panjang; teks pendek di soal yang sama tetap besar. Contoh: kartu ソル, ウソ, ソウル sama besar, ソウル berhuruf lebih
+kecil. Kalau satu teks tetap tidak muat di ambangnya, hanya teks itu yang turun lagi (16 px paling kecil). Lebar ubin
+bank kata tetap mengikuti isi.
 
 | Tempat | Ruang di 360 px | Ambang dan ukuran | Desktop (≥ 1024 px) |
 | --- | ---: | --- | --- |
 | Kartu pasangkan, pilihan 2 kolom, pilihan bergambar | ±136 px | ≤ 5: 22 · 6: 20 · 7: 18 · ≥ 8: 16 | ≤ 7: 22 · 8 sampai 9: 20 · ≥ 10: 18 |
-| Pilihan 1 kolom (kalimat) | ±290 px | ≤ 10: 22 · 11 sampai 14: 20 · ≥ 15: 18 | ≤ 14: 22 · ≥ 15: 20 |
+| Pilihan 1 kolom (kalimat) | ±290 px | ≤ 10: 22 · 11 sampai 14: 20 · 15 sampai 20: 18 · ≥ 21: 16 | ≤ 14: 22 · 15 sampai 24: 20 · ≥ 25: 18 |
 | Ubin bank kata Jepang | lebar mengikuti isi | ubin terpanjang ≤ 6: 20 · ≥ 7: 18 | ≤ 8: 22 · ≥ 9: 20 |
 | Kalimat soal (gelembung, dengar, situasi, terjemahan) | 324 px atau 272 px | lihat bagian 4a | lihat bagian 4a |
 | Kalimat isian (L09) | 324 px | bagian 4a (tanpa tombol suara) | bagian 4a |
@@ -134,7 +136,7 @@ perkiraan tinggi untuk satu baris.
 | Tombol suara | ikon 32 px | isi `--color-primary-soft` | | area ketuk 44 px | 8 px ke kalimat | di kiri kalimat, atau kanan baris judul (bagian 4a) | sama |
 | Pertanyaan situasi | `--type-heading` 18 / 1.3 | 700, `--color-text` | | | 12 px ke pilihan | tengah | sama |
 | Teks Indonesia (soal, terjemahan) | `--type-body` 16 / 1.5 | 600, `--color-text` | | | | gelembung rata kiri, lainnya tengah | sama |
-| Pilihan teks 1 kolom | Jepang bagian 4; Latin `--type-body` 16 | 600, isi `--color-surface`, garis `--color-border-strong` | 10 px 16 px | min. 52 px, ±64 px dengan romaji | 10 px antarpilihan | tengah | lebar 480 px |
+| Pilihan teks 1 kolom | Jepang bagian 4; Latin `--type-body` 16 (`--type-caption` 14 bila > 44 huruf) | 600, isi `--color-surface`, garis `--color-border-strong` | 10 px 16 px | min. 52 px, tinggi mengikuti isi | 10 px antarpilihan | tengah | lebar 480 px |
 | Pilihan kata 2 kolom | Jepang bagian 4 | 600, isi `--color-surface`, garis `--color-border-strong` | 10 px 8 px | min. 56 px, ±64 px | celah 10 px | tengah | sama |
 | Pilihan bergambar | emoji 44 px + kata bagian 4 | 600, isi `--color-surface`, garis `--color-border-strong` | 12 px 8 px | isi, ±112 px | celah 10 px, emoji ke kata 6 px | tengah | emoji 56 px |
 | Kartu pasangkan | Jepang bagian 4; Indonesia `--type-body` 16 | 600, isi `--color-surface`, garis `--color-border-strong` | 8 px 8 px | min. 56 px, ±64 px | celah 10 px; baris sama tinggi | tengah | sama |
@@ -197,10 +199,7 @@ Semua tangkapan akhir masuk artifact "Bacaan per huruf".
 1. **Skala Jepang baru dipakai di seluruh aplikasi**: token `--jp-*` lama diubah ke skala bagian 2 (16, 18, 20,
    22, 28, 40, 64), jadi tab Kata, Huruf, papan kanji, dan kartu kenalan ikut mengecil. Huruf besar kartu huruf
    (`--jp-hero`) tetap 64 px.
-2. **Judul soal 20 px** di HP (ketebalan 700, tinggi baris 1.3), desktop tetap `--type-title` 24 px. Tidak ada
-   peran Latin 20 px di skala sekarang; penerapannya menambah satu token khusus judul soal di `tokens.css` (atau
-   peran baru) dan mencatatnya di PRD Tata Letak bagian 2 dan CLAUDE.md aturan 5. Angka 18 px untuk judul soal di
-   tabel bagian 5 diganti 20 px.
+2. **Judul soal 18 px** di HP (`--type-question`, ketebalan 700, tinggi baris 1.3; diperbarui 14 Desember 2026 dari 20 px agar soal utama lebih menonjol dengan jarak lega dari bilah kemajuan), desktop tetap `--type-title` 24 px.
 3. **Tabel kucing bagian 4a seperti lembar versi 3**: 96, 64, atau 40 px; kucing 40 px tetap tampil (tidak
    disembunyikan) di tingkat 3 sampai 5.
 4. **Ukuran dihitung dari tabel** (ambang jumlah huruf di bagian 4 dan lebar kalimat di bagian 4a, fungsi domain
