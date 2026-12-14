@@ -284,7 +284,7 @@ GOMI_ASA = S('ごみは朝八時までに出すことになっています。', 
              'The rule is to put the trash out by eight in the morning.', [NATTEIRU])
 MOERU_YOUBI = S('もえるごみは月曜日と木曜日です。', 'Sampah bakar dibuang hari Senin dan Kamis.',
                 'Burnable trash goes out on Mondays and Thursdays.')
-MOERU_ITSU = S('もえるごみはいつですか。', 'Kapan jadwal sampah bisa dibakar?', 'When is burnable trash day?')
+MOERU_ITSU = S('もえるごみはいつですか。', 'Kapan jadwal buang sampah bisa dibakar?', 'When is burnable trash day?')
 GOMI_YORU_Q = S('よる、ごみを出してもいいですか。', 'Apakah saya boleh mengeluarkan sampah malam hari?',
                 'Can I put the trash out at night?', [KA])
 IIE_ASA = S('いいえ、朝出すことになっています。', 'Tidak, aturannya dikeluarkan pagi hari.',
