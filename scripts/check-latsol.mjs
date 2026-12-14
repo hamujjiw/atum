@@ -17,8 +17,8 @@ const JAPANESE = /[぀-ヿ一-鿿]/
 const KANJI = /[一-鿿々]/
 const KANA_ONLY = /^[ぁ-ゖー]+$/
 const trailingKana = (text) => text.match(/[ぁ-ゖー]*$/)[0]
-// Level yang tata bahasanya soal pola (latsol_pola.py): partikel dasar setara N5, jadi tidak boleh jadi jawaban.
-const POLA_LEVELS = new Set(['N4', 'N3'])
+// Level yang tata bahasanya soal pola (latsol_pola.py): empat pilihan, jawaban bukan partikel dasar.
+const POLA_LEVELS = new Set(['N5', 'N4', 'N3'])
 const POLA_CHOICES = 4
 const BASIC_PARTICLES = new Set([...'はがをにでとのもへやか', ...['から', 'まで', 'より']])
 
@@ -53,7 +53,7 @@ function polaProblems(q, at, sentences, readingsOf, spellingsOf, [first, last]) 
       `${at}: soal pola ${POLA_CHOICES} pilihan seperti JLPT, bukan ${q.choices?.length}`,
     )
   if (BASIC_PARTICLES.has(answer))
-    problems.push(`${at}: jawaban ${answer} partikel dasar (setara N5), bukan pola N4 atau N3`)
+    problems.push(`${at}: jawaban ${answer} partikel dasar, bukan soal pola`)
   if (q.paws?.length !== 1 || q.paws[0] < first || q.paws[0] > last)
     problems.push(`${at}: pola harus dikenalkan Paw ${first} sampai ${last}`)
   const [before = '', after = ''] = q.text.split(BLANK)

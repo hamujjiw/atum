@@ -80,8 +80,28 @@ for (const viewport of [
   })
 }
 
-// Tata bahasa N3 (dan N4, di bawah) bukan isian partikel dasar seperti N5: kurung diisi pola Paw 85 ke atas, empat
-// pilihan seperti JLPT (Keputusan bagian 2, Latihan soal). Pemeriksa isi bank-nya ada di scripts/check-latsol.mjs.
+// Tata bahasa N5, N4, dan N3 bukan isian partikel dasar: kurung diisi pola tiap level, empat pilihan seperti JLPT
+// (Keputusan bagian 2, Latihan soal). Pemeriksa isi bank-nya ada di scripts/check-latsol.mjs.
+test('latsol: tata bahasa N5 menguji pola Paw 3 sampai 36 dengan empat pilihan', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await seedAccount(page, accountState('new'))
+  await page.goto('/ujian/latsol/n5/tatabahasa')
+  for (let n = 1; n <= 10; n += 1) {
+    await atQuestion(page, n)
+    await expect(page.locator('main [lang="ja"]').first()).toContainText('（')
+    await expect(choices(page)).toHaveCount(4)
+    await answer(page)
+    const link = page.getByRole('button', { name: /^Pelajari di Paw \d+$/ })
+    const paw = Number((await link.innerText()).match(/\d+/)![0])
+    expect(paw).toBeGreaterThanOrEqual(3)
+    expect(paw).toBeLessThanOrEqual(36)
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  }
+  await expect(page.getByRole('heading', { name: /^Skor \d+ dari 10$/ })).toBeVisible()
+})
+
 test('latsol: tata bahasa N3 menguji pola Paw 85 ke atas dengan empat pilihan', async ({
   page,
 }) => {

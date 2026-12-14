@@ -180,7 +180,12 @@ export function checkG47(fit) {
     const { at, wrong } = row
     if (seen.has(row.sentence)) problems.push(`${at}: kalimat dobel di tabel`)
     seen.add(row.sentence)
-    byGap.set(`${row.before}\u0000${row.after}`, row)
+    const gapKey = `${row.before}\u0000${row.after}`
+    if (byGap.has(gapKey))
+      problems.push(
+        `${at}: rumpang sama dengan ${byGap.get(gapKey).at} (${row.before}＿${row.after})`,
+      )
+    byGap.set(gapKey, row)
     if (wrong.length !== WRONG_PER_ROW || new Set(wrong).size !== wrong.length)
       problems.push(`${at}: harus ada ${WRONG_PER_ROW} pengecoh yang berbeda`)
     for (const text of [row.written, row.shown, ...wrong])
