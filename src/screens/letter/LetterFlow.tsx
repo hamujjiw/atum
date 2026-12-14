@@ -263,7 +263,12 @@ function Quiz({
         </div>
         <div className={styles.choices} role="group" aria-label={question.prompt}>
           {question.choices.map((choice, position) => (
-            <ChoiceButton key={choice} state={stateOf(position)} onClick={() => pick(position)}>
+            <ChoiceButton
+              key={choice}
+              state={stateOf(position)}
+              className={choice.length > 44 ? styles.choiceLong : undefined}
+              onClick={() => pick(position)}
+            >
               {choice}
             </ChoiceButton>
           ))}

@@ -256,9 +256,15 @@ function LatsolQuestionView({
   const { desktop } = useViewport()
   const native = Boolean(question.native)
   const size = examChoiceSize(question.choices, native, desktop)
-  const look = size.latin
-    ? { className: size.role === 'heading' ? exam.choiceHeading : exam.choiceBody }
-    : { style: { fontSize: `var(${JP_TOKEN[size.size]})` } }
+  const choiceClass = (choice: string) =>
+    size.latin
+      ? choice.length > 44
+        ? exam.choiceCaption
+        : size.role === 'heading'
+          ? exam.choiceHeading
+          : exam.choiceBody
+      : undefined
+  const choiceStyle = size.latin ? undefined : { fontSize: `var(${JP_TOKEN[size.size]})` }
   const short = !native && question.choices.every((choice) => [...choice].length <= SHORT_CHOICE)
 
   useEffect(() => {
@@ -291,8 +297,8 @@ function LatsolQuestionView({
             key={`${question.id}-${index}`}
             align="center"
             lang={native ? undefined : 'ja'}
-            className={cx(exam.choice, look.className)}
-            style={look.style}
+            className={cx(exam.choice, choiceClass(choice))}
+            style={choiceStyle}
             state={state(index)}
             disabled={picked !== null}
             onClick={() => onPick(index)}

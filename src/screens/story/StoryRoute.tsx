@@ -198,7 +198,12 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
           </h1>
           <div className={styles.choices}>
             {(choices[index - panels] ?? []).map((choice) => (
-              <ChoiceButton key={choice} state={stateOf(choice)} onClick={() => choose(choice)}>
+              <ChoiceButton
+                key={choice}
+                state={stateOf(choice)}
+                className={!hasKanji(choice) && choice.length > 44 ? styles.choiceLong : undefined}
+                onClick={() => choose(choice)}
+              >
                 {hasKanji(choice) ? <Jp>{choice}</Jp> : choice}
               </ChoiceButton>
             ))}
