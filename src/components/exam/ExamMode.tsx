@@ -263,9 +263,17 @@ export function ExamMode({
   const run = runs[part]!
   const question = section.questions[run.index]!
   const choiceSize = examChoiceSize(question.choices, Boolean(question.native), desktop)
-  const choiceLook = choiceSize.latin
-    ? { className: choiceSize.role === 'heading' ? styles.choiceHeading : styles.choiceBody }
-    : { style: { fontSize: `var(${JP_TOKEN[choiceSize.size]})` } }
+  const choiceClass = (choice: string) =>
+    choiceSize.latin
+      ? choice.length > 44
+        ? styles.choiceCaption
+        : choiceSize.role === 'heading'
+          ? styles.choiceHeading
+          : styles.choiceBody
+      : undefined
+  const choiceStyle = choiceSize.latin
+    ? undefined
+    : { fontSize: `var(${JP_TOKEN[choiceSize.size]})` }
   const timed = !sample && section.minutes !== null
   const seconds = deadline === null ? null : secondsLeft(deadline, now)
   // Bagian mendengar: rekaman diputar sekali, maju saja, tanpa tandai dan tanpa daftar soal.
@@ -511,10 +519,10 @@ export function ExamMode({
               lang={question.spoken || question.native ? undefined : 'ja'}
               className={cx(
                 styles.choice,
-                !question.spoken && choiceLook.className,
+                !question.spoken && choiceClass(choice),
                 playing?.choice === index && styles.playing,
               )}
-              style={question.spoken ? undefined : choiceLook.style}
+              style={question.spoken ? undefined : choiceStyle}
               aria-label={question.spoken ? t.exam.spokenChoice(index + 1) : undefined}
               state={chosen === index ? 'selected' : 'idle'}
               onClick={() => answer(index)}
@@ -584,8 +592,8 @@ export function ExamMode({
                 key={`${question.id}-${index}`}
                 align="center"
                 lang={question.native ? undefined : 'ja'}
-                className={cx(styles.choice, choiceLook.className)}
-                style={choiceLook.style}
+                className={cx(styles.choice, choiceClass(choice))}
+                style={choiceStyle}
                 state={run.answers[run.index] === index ? 'selected' : 'idle'}
                 onClick={() => answer(index)}
               >

@@ -263,7 +263,12 @@ function Quiz({
         </div>
         <div className={styles.choices} role="group" aria-label={question.prompt}>
           {question.choices.map((choice, position) => (
-            <ChoiceButton key={choice} state={stateOf(position)} onClick={() => pick(position)}>
+            <ChoiceButton
+              key={choice}
+              state={stateOf(position)}
+              className={choice.length > 44 ? styles.choiceLong : undefined}
+              onClick={() => pick(position)}
+            >
               {choice}
             </ChoiceButton>
           ))}
@@ -272,9 +277,9 @@ function Quiz({
       <div className={styles.feedbackDock}>
         {checked ? (
           <FeedbackPanel
+            compact
             correct={picked === question.answer}
             title={picked === question.answer ? praise : t.feedback.wrong}
-            detail={picked === question.answer ? undefined : question.choices[question.answer]}
             actionLabel={t.letters.next}
             onContinue={next}
           />

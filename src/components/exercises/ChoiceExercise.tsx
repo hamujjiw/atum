@@ -12,13 +12,7 @@ import { fillDictionary } from '@/domain/fillReading'
 import { kanjiMeaningPrompt } from '@/domain/kanjiMeaningAudio'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import { shuffle } from '@/domain/shuffle'
-import {
-  useChoiceSize,
-  useChoiceSizes,
-  useSentenceFit,
-  useShortScreen,
-  useViewport,
-} from '@/hooks/useLayoutScale'
+import { useChoiceSize, useChoiceSizes, useSentenceFit, useViewport } from '@/hooks/useLayoutScale'
 import { useAid } from '@/hooks/useReadingAid'
 import { SpeakerCat } from './Speech'
 import { cx } from '@/lib/cx'
@@ -51,8 +45,6 @@ interface ChoiceExerciseProps {
   newIds?: string[]
   openIds?: string[]
   intro?: ReactNode
-  /** Jawaban benar sudah ditampilkan di lembar koreksi; cukup pertahankan pilihan yang dikirim. */
-  reviewingCorrection?: boolean
 }
 
 const isJapanese = isJapaneseChoice
@@ -118,20 +110,11 @@ export function ChoiceExercise({
   newIds = [],
   openIds = [],
   intro,
-  reviewingCorrection = false,
 }: ChoiceExerciseProps) {
   const { audio } = useAid()
   const choices = useMemo(() => shuffle(question.choices), [question])
-  // Di HP pendek dan desktop, saat koreksi hanya pilihan yang dikirim yang tetap tampil; jawaban benarnya ada di
-  // lembar umpan balik. Dengan pilihan panjang, semua pilihan tidak muat bersama lembarnya tanpa gulir (CLAUDE.md
-  // aturan 9). Di HP yang lebih tinggi pilihan tetap di tempatnya supaya soal tidak melompat (8b0ac86).
-  const short = useShortScreen()
-  const { desktop } = useViewport()
-  const review = reviewingCorrection && (short || desktop)
-  const shownChoices =
-    review && checked && selected !== null && selected !== question.answer
-      ? choices.filter((choice) => choice === selected)
-      : choices
+  const isFill = question.type === 'L09'
+  const fillGrid = isFill && choices.every((choice) => [...choice].length <= 7)
   const picture = question.type === 'L04' && question.layout === 'picture'
   const kanjiDrill = question.items.length > 0 && question.items.every(isKanjiId)
   const { audio: meaningAudio, kana: meaningKana } =
@@ -153,11 +136,15 @@ export function ChoiceExercise({
   // Ukuran huruf tiap pilihan dari jumlah hurufnya sendiri (Pedoman tata letak soal, bagian 4); kotaknya seragam.
   const { column } = useViewport()
   const jpChoices = choices.filter((choice) => isJapanese(choice) && !kanaTexts.has(choice))
-  const choiceSizeOf = useChoiceSizes(grid || picture ? 'card' : 'list', jpChoices)
+  const choiceSizeOf = useChoiceSizes(grid || fillGrid || picture ? 'card' : 'list', jpChoices)
   const promptSize = useChoiceSize('learn', question.type === 'L01' ? [question.prompt.jp] : [])
-  const fillText =
-    question.type === 'L09' ? question.prompt.before + question.answer + question.prompt.after : ''
-  const fillSize = useSentenceFit(fillText, column - 84).size
+  const fillWidest = isFill
+    ? choices.reduce((a, b) => ([...b].length > [...a].length ? b : a), question.answer)
+    : ''
+  const fillText = isFill ? question.prompt.before + fillWidest + question.prompt.after : ''
+  // Kalimat isian memakai lebar penuh kolom dikurangi margin/padding rumpang (16 px) dengan batas bawah 18 px
+  // (Pedoman bagian 4a) supaya kalimat tidak lebih kecil daripada pilihan jawabannya.
+  const fillSize = useSentenceFit(fillText, column - 16, [22, 20, 18]).size
   // Rumpang bisa memotong kata berkanji (買っ dari 買って): potongannya dibaca dari kalimat utuh, bukan dari kanji tunggal.
   const fillWords = useMemo(
     () =>
@@ -296,8 +283,17 @@ export function ChoiceExercise({
         kanji={single}
       />
     )
-  } else if (question.type === 'L09' && question.prompt.id) {
-    utterance = <Utterance title={title} plain={question.prompt.id} />
+  } else if (question.type === 'L09') {
+    utterance = (
+      <>
+        <div className={styles.head} style={{ '--speaker-cat': '40px' } as CSSProperties}>
+          <SpeakerCat />
+          <h1 className={styles.title}>{title}</h1>
+          <span className={styles.headEnd} />
+        </div>
+        {question.prompt.id && <p className={styles.fillMeaning}>{question.prompt.id}</p>}
+      </>
+    )
   }
 
   const label = (choice: string) => {
@@ -321,9 +317,17 @@ export function ChoiceExercise({
         text={choice}
         kana={kanjiPick ? null : undefined}
         hints={false}
-        // Saat koreksi lembar umpan balik menutup bagian bawah, jadi pilihan Jepang memakai --jp-xs (CLAUDE.md
-        // aturan 9: soal dan lembar umpan balik muat tanpa gulir).
-        size={review ? Math.min(choiceSizeOf(choice), 16) : choiceSizeOf(choice)}
+        // Pada soal isian (L09), ukuran pilihan dibatasi paling besar sama dengan kalimat soalnya agar hierarki
+        // tetap seimbang; pilihan 7 huruf di grid 2 kolom memakai --jp-xs supaya tidak menyentuh ikon status.
+        size={
+          isFill
+            ? Math.min(
+                choiceSizeOf(choice),
+                fillSize,
+                fillGrid && [...choice].length >= 7 ? 16 : 22,
+              )
+            : choiceSizeOf(choice)
+        }
         className={styles.rubyBox}
       />
     )
@@ -355,7 +359,12 @@ export function ChoiceExercise({
         )}
 
         {question.type === 'L02' && (
-          <div className={styles.audioRow}>
+          <div
+            className={cx(
+              styles.audioRow,
+              choices.some((choice) => [...choice].length >= 16) && styles.audioRowCompact,
+            )}
+          >
             <SpeakerCat />
             {question.audioParts ? (
               question.audioParts.map(({ text, label }) => (
@@ -408,7 +417,7 @@ export function ChoiceExercise({
         {question.type === 'L09' &&
           (() => {
             // Tanda baca langsung sesudah rumpang menempel ke rumpang supaya tidak yatim di awal baris baru.
-            const afterLead = /^[。、？！]+/u.exec(question.prompt.after)?.[0] ?? ''
+            const afterLead = /^[。、？！…]+/u.exec(question.prompt.after)?.[0] ?? ''
             const afterRest = question.prompt.after.slice(afterLead.length)
             return (
               <p className={styles.fillSentence}>
@@ -430,7 +439,16 @@ export function ChoiceExercise({
                     )}
                     aria-label={selected ?? t.questions.blank}
                   >
-                    {selected && <HintText text={selected} hints={false} size={fillSize} />}
+                    {choices.map((choice) => (
+                      <span key={choice} className={styles.blankGhost} aria-hidden="true">
+                        <HintText text={choice} hints={false} size={fillSize} />
+                      </span>
+                    ))}
+                    {selected && (
+                      <span className={styles.blankValue}>
+                        <HintText text={selected} hints={false} size={fillSize} />
+                      </span>
+                    )}
                   </span>
                   {afterLead && <HintText text={afterLead} hints={false} size={fillSize} />}
                 </span>
@@ -455,17 +473,13 @@ export function ChoiceExercise({
           role="group"
           aria-label={t.questions.yourAnswer}
         >
-          {shownChoices.map((choice, index) => (
+          {choices.map((choice, index) => (
             <ChoiceButton
               key={choice}
               align="center"
               shortcut={index + 1}
               state={stateOf(choice)}
-              className={cx(
-                styles.pictureCard,
-                review && styles.reviewChoice,
-                won(choice) && styles.win,
-              )}
+              className={cx(styles.pictureCard, won(choice) && styles.win)}
               onClick={() => choose(choice)}
             >
               <span className={styles.pictureInner}>
@@ -486,11 +500,16 @@ export function ChoiceExercise({
         </div>
       ) : (
         <div
-          className={cx(grid ? styles.grid : styles.list, roomy && styles.roomy)}
+          className={cx(
+            grid || fillGrid ? styles.grid : styles.list,
+            fillGrid && styles.fillGrid,
+            isFill && !fillGrid && styles.fillList,
+            roomy && styles.roomy,
+          )}
           role="group"
           aria-label={t.questions.yourAnswer}
         >
-          {shownChoices.map((choice, index) => {
+          {choices.map((choice, index) => {
             const jp = isJapanese(choice)
             return (
               <ChoiceButton
@@ -500,8 +519,7 @@ export function ChoiceExercise({
                 state={stateOf(choice)}
                 lang={jp ? 'ja' : undefined}
                 className={cx(
-                  !grid && styles.rowChoice,
-                  review && styles.reviewChoice,
+                  fillGrid ? styles.fillGridChoice : !grid && styles.rowChoice,
                   won(choice) && styles.win,
                 )}
                 onClick={() => choose(choice)}
@@ -514,7 +532,9 @@ export function ChoiceExercise({
                         : styles.romaji
                       : jp
                         ? styles.jpChoice
-                        : undefined
+                        : !isDialog(choice) && choice.length > 44
+                          ? styles.latinLong
+                          : undefined
                   }
                 >
                   {label(choice)}

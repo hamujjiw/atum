@@ -16,6 +16,8 @@ interface FeedbackPanelProps {
   note?: boolean
   /** Ikut alur layar dialog agar tidak menutupi percakapan atau pilihan. */
   inline?: boolean
+  /** Lembar ringkas di atas ruang cadangan soal pilihan: tanpa kartu jawaban benar. */
+  compact?: boolean
   actionLabel?: string
   onContinue: () => void
 }
@@ -28,6 +30,7 @@ export function FeedbackPanel({
   peek = true,
   note = false,
   inline = false,
+  compact = false,
   actionLabel = t.common.continue,
   onContinue,
 }: FeedbackPanelProps) {
@@ -42,6 +45,7 @@ export function FeedbackPanel({
       className={cx(
         styles.feedback,
         inline && styles.inline,
+        compact && styles.fbCompact,
         note ? styles.note : correct ? styles.ok : styles.bad,
         leaving && styles.leave,
       )}

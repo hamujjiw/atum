@@ -58,17 +58,19 @@ ubah token lama, lalu periksa tab Kata dan Huruf dengan tangkapan layar.
 ## 4. Ukuran teks Jepang menurut panjang
 
 "Huruf" = jumlah karakter kana dan kanji, tanpa tanda baca dan spasi (いらっしゃいませ = 8). Ruang yang
-dihitung: lebar dalam kartu di 360 px. Ambang dihitung per teks, dari jumlah huruf teks itu sendiri. Kotak sejenis
-dalam satu soal (kartu pilihan, kartu pasangkan, pilihan dengar, ubin bank kata Jepang) sama besar: lebarnya dari
+dihitung: lebar dalam kartu di 360 px. Ambang dihitung per teks, dari jumlah huruf teks itu sendiri. Kotak grid sejenis
+dalam satu soal (pilihan 2 kolom, kartu pasangkan, pilihan bergambar, ubin bank kata Jepang) sama besar: lebarnya dari
 kolom, tingginya setinggi kotak tertinggi (`grid-auto-rows: 1fr`, ubin bank kata memakai `--tile-h` dari ukuran
-terbesar). Yang mengecil hanya huruf teks yang lebih panjang; teks pendek di soal yang sama tetap besar. Contoh: kartu
-ソル, ウソ, ソウル sama besar, ソウル berhuruf lebih kecil. Kalau satu teks tetap tidak muat di ambangnya, hanya teks itu
-yang turun lagi (16 px paling kecil). Lebar ubin bank kata tetap mengikuti isi (pilihan pemilik masih ditunggu).
+terbesar); sedangkan daftar pilihan 1 kolom (`.list`) mengikuti tinggi isinya sendiri (batas bawah `52 px`, `48 px` di
+layar pendek) supaya kalimat pendek tidak ikut melar mengikuti kalimat 3 baris. Yang mengecil hanya huruf teks yang lebih
+panjang; teks pendek di soal yang sama tetap besar. Contoh: kartu ソル, ウソ, ソウル sama besar, ソウル berhuruf lebih
+kecil. Kalau satu teks tetap tidak muat di ambangnya, hanya teks itu yang turun lagi (16 px paling kecil). Lebar ubin
+bank kata tetap mengikuti isi.
 
 | Tempat | Ruang di 360 px | Ambang dan ukuran | Desktop (≥ 1024 px) |
 | --- | ---: | --- | --- |
 | Kartu pasangkan, pilihan 2 kolom, pilihan bergambar | ±136 px | ≤ 5: 22 · 6: 20 · 7: 18 · ≥ 8: 16 | ≤ 7: 22 · 8 sampai 9: 20 · ≥ 10: 18 |
-| Pilihan 1 kolom (kalimat) | ±290 px | ≤ 10: 22 · 11 sampai 14: 20 · ≥ 15: 18 | ≤ 14: 22 · ≥ 15: 20 |
+| Pilihan 1 kolom (kalimat) | ±290 px | ≤ 10: 22 · 11 sampai 14: 20 · 15 sampai 20: 18 · ≥ 21: 16 | ≤ 14: 22 · 15 sampai 24: 20 · ≥ 25: 18 |
 | Ubin bank kata Jepang | lebar mengikuti isi | ubin terpanjang ≤ 6: 20 · ≥ 7: 18 | ≤ 8: 22 · ≥ 9: 20 |
 | Kalimat soal (gelembung, dengar, situasi, terjemahan) | 324 px atau 272 px | lihat bagian 4a | lihat bagian 4a |
 | Kalimat isian (L09) | 324 px | bagian 4a (tanpa tombol suara) | bagian 4a |
@@ -134,16 +136,16 @@ perkiraan tinggi untuk satu baris.
 | Tombol suara | ikon 32 px | isi `--color-primary-soft` | | area ketuk 44 px | 8 px ke kalimat | di kiri kalimat, atau kanan baris judul (bagian 4a) | sama |
 | Pertanyaan situasi | `--type-heading` 18 / 1.3 | 700, `--color-text` | | | 12 px ke pilihan | tengah | sama |
 | Teks Indonesia (soal, terjemahan) | `--type-body` 16 / 1.5 | 600, `--color-text` | | | | gelembung rata kiri, lainnya tengah | sama |
-| Pilihan teks 1 kolom | Jepang bagian 4; Latin `--type-body` 16 | 600 | 10 px 16 px | min. 52 px, ±64 px dengan romaji | 10 px antarpilihan | tengah | lebar 480 px |
-| Pilihan kata 2 kolom | Jepang bagian 4 | 600 | 10 px 8 px | min. 56 px, ±64 px | celah 10 px | tengah | sama |
-| Pilihan bergambar | emoji 44 px + kata bagian 4 | 600 | 12 px 8 px | isi, ±112 px | celah 10 px, emoji ke kata 6 px | tengah | emoji 56 px |
-| Kartu pasangkan | Jepang bagian 4; Indonesia `--type-body` 16 | 600 | 8 px 8 px | min. 56 px, ±64 px | celah 10 px; baris sama tinggi | tengah | sama |
-| Ubin bank kata Jepang | bagian 4 | 600 | 6 px 12 px | min. 48 px | celah 8 px | baris di tengah | sama |
-| Ubin bank kata Indonesia | `--type-body` 16 / 1.5 | **600** (dulu 700 dan 20 px) | 8 px 14 px | min. 44 px | celah 8 px | baris di tengah | sama |
+| Pilihan teks 1 kolom | Jepang bagian 4; Latin `--type-body` 16 (`--type-caption` 14 bila > 44 huruf) | 600, isi `--color-surface`, garis `--color-border-strong` | 10 px 16 px | min. 52 px, tinggi mengikuti isi | 10 px antarpilihan | tengah | lebar 480 px |
+| Pilihan kata 2 kolom | Jepang bagian 4 | 600, isi `--color-surface`, garis `--color-border-strong` | 10 px 8 px | min. 56 px, ±64 px | celah 10 px | tengah | sama |
+| Pilihan bergambar | emoji 44 px + kata bagian 4 | 600, isi `--color-surface`, garis `--color-border-strong` | 12 px 8 px | isi, ±112 px | celah 10 px, emoji ke kata 6 px | tengah | emoji 56 px |
+| Kartu pasangkan | Jepang bagian 4; Indonesia `--type-body` 16 | 600, isi `--color-surface`, garis `--color-border-strong` | 8 px 8 px | min. 56 px, ±64 px | celah 10 px; baris sama tinggi | tengah | sama |
+| Ubin bank kata Jepang | bagian 4 | 600, isi `--color-surface`, garis `--color-border-strong` | 6 px 12 px | min. 48 px | celah 8 px | baris di tengah | sama |
+| Ubin bank kata Indonesia | `--type-body` 16 / 1.5 | **600**, isi `--color-surface`, garis `--color-border-strong` (dulu 700 dan 20 px) | 8 px 14 px | min. 44 px | celah 8 px | baris di tengah | sama |
 | Garis jawaban | garis 2 px `--color-border` | | | 2 baris setinggi ubin + 8 px (Jepang 2 × 56, Indonesia 2 × 52) | 12 px ke bank | | sama |
 | Kartu belajar (kenalan kata) | kata bagian 4, arti `--type-body`, romaji 13 | | 16 px | isi | 12 px antarbagian | tengah | sama |
 | Lembar umpan balik benar | judul `--type-heading` 18, isi `--type-caption` 14 | 700, `--color-success-strong` di atas `--color-success-soft` | 16 px | isi | 12 px ke tombol | kiri | panel di bawah pilihan |
-| Lembar umpan balik salah | sama; kotak jawaban: Jepang 20 (bagian 4), garis `--color-success` | 700, `--color-error-text` di atas `--color-error-soft` | kotak 4 px 12 px | isi | 8 px | kiri | sama |
+| Lembar umpan balik salah | pilihan: ringkas tanpa kartu jawaban benar; susun/tulis: kotak jawaban Jepang 20 (bagian 4), garis `--color-success` | 700, `--color-error-text` di atas `--color-error-soft` | kotak 4 px 12 px | isi | 8 px | kiri | sama |
 | Tombol utama (Periksa, Lanjut) | `--type-body` 16 | 700 | 0 24 px | 52 px | 16 px dari tepi bawah | penuh | 320 px, tepat di bawah pilihan |
 
 Semua warna dari `tokens.css`, terang dan gelap.
@@ -197,10 +199,7 @@ Semua tangkapan akhir masuk artifact "Bacaan per huruf".
 1. **Skala Jepang baru dipakai di seluruh aplikasi**: token `--jp-*` lama diubah ke skala bagian 2 (16, 18, 20,
    22, 28, 40, 64), jadi tab Kata, Huruf, papan kanji, dan kartu kenalan ikut mengecil. Huruf besar kartu huruf
    (`--jp-hero`) tetap 64 px.
-2. **Judul soal 20 px** di HP (ketebalan 700, tinggi baris 1.3), desktop tetap `--type-title` 24 px. Tidak ada
-   peran Latin 20 px di skala sekarang; penerapannya menambah satu token khusus judul soal di `tokens.css` (atau
-   peran baru) dan mencatatnya di PRD Tata Letak bagian 2 dan CLAUDE.md aturan 5. Angka 18 px untuk judul soal di
-   tabel bagian 5 diganti 20 px.
+2. **Judul soal 18 px** di HP (`--type-question`, ketebalan 700, tinggi baris 1.3; diperbarui 14 Desember 2026 dari 20 px agar soal utama lebih menonjol dengan jarak lega dari bilah kemajuan), desktop tetap `--type-title` 24 px.
 3. **Tabel kucing bagian 4a seperti lembar versi 3**: 96, 64, atau 40 px; kucing 40 px tetap tampil (tidak
    disembunyikan) di tingkat 3 sampai 5.
 4. **Ukuran dihitung dari tabel** (ambang jumlah huruf di bagian 4 dan lebar kalimat di bagian 4a, fungsi domain
@@ -217,4 +216,4 @@ Semua tangkapan akhir masuk artifact "Bacaan per huruf".
 
 ## 11. Desktop: satu blok di tengah layar (15 November 2026)
 
-Di lebar ≥ 1024 px, layar satu langkah (pemutar soal dengan atau tanpa lembar umpan balik, kartu belajar) adalah **satu blok**: bilah kemajuan, judul soal, isi, dan tombol utama. Blok dipusatkan vertikal dan horizontal di layar (maksimal 680 px lebar, kartu belajar 480 px). Jarak bilah kemajuan ke judul tetap `--space-6` (24 px). Lembar umpan balik menimpa bagian bawah blok (menempel ke dasar blok) tanpa menambah tinggi blok. Kalau tinggi blok melebihi layar, blok mulai dari atas dengan padding `--space-6`. Ringkasan sesi sudah satu blok tanpa bilah. Diperiksa `tests/e2e/desktop-center.spec.ts` di 1280 x 800 dan 1440 x 900: jarak atas blok dan jarak bawah blok ke tepi layar selisih ≤ 8 px, dan jarak bilah ke judul 23 sampai 25 px.
+Di lebar ≥ 1024 px, layar satu langkah (pemutar soal dengan atau tanpa lembar umpan balik, kartu belajar) adalah **satu blok**: bilah kemajuan, judul soal, isi, dan tombol utama. Blok dipusatkan vertikal dan horizontal di layar (maksimal 680 px lebar, kartu belajar 480 px). Jarak bilah kemajuan ke judul tetap `--space-6` (24 px). Lembar umpan balik menimpa bagian bawah blok (menempel ke dasar blok) tanpa menambah tinggi blok. Untuk semua soal pilihan (`L01`, `L02`, `L03`, `L04`, `L09`, `L10`), tata letaknya dikunci di semua keadaan (sebelum, benar, dan salah) baik di HP maupun desktop: semua pilihan tetap di tempat dengan permukaan `--color-surface` (benar hijau, salah merah), lembar salah ringkas tanpa kartu jawaban benar maupun penjelasan koreksi, dan sel `.dock` desktop (serta `.foot` di HP) sudah memesan tinggi lembar umpan balik sejak awal sehingga lembar tidak menutupi pilihan terakhir dan posisi seluruh elemen tetap sama persis. Khusus soal isian (`L09`), kucing 40 px sejajar judul soal, kartu arti penuh memakai `--color-surface`, rumpang selebar pilihan terpanjang lewat `inline-grid`, dan pilihan memakai grid 2 kolom saat semua pilihan paling panjang 7 huruf. Kalau tinggi blok melebihi layar, blok mulai dari atas dengan padding `--space-6`. Ringkasan sesi sudah satu blok tanpa bilah. Diperiksa `tests/e2e/desktop-center.spec.ts` di 1280 x 800 dan 1440 x 900 (jarak atas blok dan jarak bawah blok ke tepi layar selisih ≤ 8 px, dan jarak bilah ke judul 23 sampai 25 px) serta `tests/e2e/l09-locked-layout.spec.ts`.

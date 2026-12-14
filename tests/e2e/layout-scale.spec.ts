@@ -44,8 +44,10 @@ test('ambang ukuran menurut jumlah huruf (bagian 4)', () => {
   const card = [5, 6, 7, 8].map((n) => sizeByCount('card', n, false))
   expect(card).toEqual([22, 20, 18, 16])
   expect([7, 8, 9, 10].map((n) => sizeByCount('card', n, true))).toEqual([22, 20, 20, 18])
-  expect([10, 11, 14, 15].map((n) => sizeByCount('list', n, false))).toEqual([22, 20, 20, 18])
-  expect([14, 15].map((n) => sizeByCount('list', n, true))).toEqual([22, 20])
+  expect([10, 11, 14, 15, 20, 21].map((n) => sizeByCount('list', n, false))).toEqual([
+    22, 20, 20, 18, 18, 16,
+  ])
+  expect([14, 15, 24, 25].map((n) => sizeByCount('list', n, true))).toEqual([22, 20, 20, 18])
   expect([6, 7].map((n) => sizeByCount('bank', n, false))).toEqual([20, 18])
   expect([8, 9].map((n) => sizeByCount('bank', n, true))).toEqual([22, 20])
   expect([4, 5, 7, 8].map((n) => sizeByCount('learn', n, false))).toEqual([40, 28, 28, 22])
