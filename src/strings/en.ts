@@ -232,7 +232,7 @@ export const t: Strings = {
   },
 
   jlpt: {
-    exam: (level: string) => `${level} exam`,
+    exam: (level: string) => `${level} simulation`,
     complete: 'Practice complete',
     choose: 'Choose an exam',
     locked: 'Opens once every Paw in this level is done.',

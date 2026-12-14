@@ -42,6 +42,7 @@ interface MapHandlers {
   onPad: (unit: UnitView) => void
   onGuide: (unit: UnitView) => void
   onExam: (stage: StageView) => void
+  onLevelExam?: () => void
   /** Lompat ke tahap yang masih terkunci lewat tes berisi materi tahap yang dilewati. */
   onSkipStage: (stage: StageView) => void
 }
@@ -185,39 +186,60 @@ export function PawMap({
               </Fragment>
             )
           })}
-          {stage.exam && (
-            <div className={styles.exam}>
-              <button
-                type="button"
-                className={cx(
-                  styles.examNode,
-                  (levelExam?.stageId === stage.meta.id
-                    ? levelExam.status !== 'locked'
-                    : stage.exam.status === 'done') && styles.examDone,
-                  levelExam?.stageId === stage.meta.id &&
-                    levelExam.status !== 'locked' &&
-                    styles.levelExamNode,
-                  levelExam?.stageId !== stage.meta.id &&
-                    stage.exam.status === 'current' &&
-                    styles.examCurrent,
-                )}
-                aria-label={t.home.examLabel(
-                  levelExam?.stageId === stage.meta.id ? levelExam.title : stage.exam.title,
-                  t.home.status[
-                    levelExam?.stageId === stage.meta.id ? levelExam.status : stage.exam.status
-                  ],
-                )}
-                onClick={() => handlers.onExam(stage)}
-              >
-                <Icon name="trophy" size={34} strokeWidth={2.2} />
-              </button>
-              <span
-                className={levelExam?.stageId === stage.meta.id ? styles.levelExamLabel : undefined}
-              >
-                {levelExam?.stageId === stage.meta.id ? levelExam.title : stage.exam.title}
-              </span>
-            </div>
-          )}
+          {stage.exam &&
+            (levelExam?.stageId === stage.meta.id ? (
+              <div className={styles.examPair}>
+                <div className={styles.exam}>
+                  <button
+                    type="button"
+                    className={cx(
+                      styles.examNode,
+                      stage.exam.status === 'done' && styles.examDone,
+                      stage.exam.status === 'current' && styles.examCurrent,
+                    )}
+                    aria-label={t.home.examLabel(
+                      stage.exam.title,
+                      t.home.status[stage.exam.status],
+                    )}
+                    onClick={() => handlers.onExam(stage)}
+                  >
+                    <Icon name="trophy" size={34} strokeWidth={2.2} />
+                  </button>
+                  <span>{stage.exam.title}</span>
+                </div>
+                <div className={styles.exam}>
+                  <button
+                    type="button"
+                    className={cx(
+                      styles.examNode,
+                      levelExam.status !== 'locked' && styles.examDone,
+                      levelExam.status !== 'locked' && styles.levelExamNode,
+                    )}
+                    aria-label={t.home.examLabel(levelExam.title, t.home.status[levelExam.status])}
+                    onClick={() => handlers.onLevelExam?.()}
+                  >
+                    <Icon name="trophy" size={34} strokeWidth={2.2} />
+                  </button>
+                  <span className={styles.levelExamLabel}>{levelExam.title}</span>
+                </div>
+              </div>
+            ) : (
+              <div className={styles.exam}>
+                <button
+                  type="button"
+                  className={cx(
+                    styles.examNode,
+                    stage.exam.status === 'done' && styles.examDone,
+                    stage.exam.status === 'current' && styles.examCurrent,
+                  )}
+                  aria-label={t.home.examLabel(stage.exam.title, t.home.status[stage.exam.status])}
+                  onClick={() => handlers.onExam(stage)}
+                >
+                  <Icon name="trophy" size={34} strokeWidth={2.2} />
+                </button>
+                <span>{stage.exam.title}</span>
+              </div>
+            ))}
         </section>
       ))}
       {settled && jump && (

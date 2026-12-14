@@ -62,7 +62,7 @@ test('JLPT: N5 unlocks after the entire route, covers both cities, and keeps cit
   })
 })
 
-test('JLPT: one Hiroshima node opens distinct exams and Profile reopens the unlocked N5 practice', async ({
+test('JLPT: Hiroshima shows city exam on left and Simulasi N5 on right, and Profile reopens Simulasi N5', async ({
   page,
 }) => {
   const state = accountState('new')
@@ -73,19 +73,19 @@ test('JLPT: one Hiroshima node opens distinct exams and Profile reopens the unlo
   state.progress.units['jlpt-n5'] = { status: 'completed', testScore: 1 }
   await seedAccount(page, state)
   await page.goto('/belajar')
-  const node = page.getByRole('button', { name: /^Ujian N5,/ })
-  await expect(node).toHaveCount(1)
-  await expect(page.getByText('Ujian Hiroshima', { exact: true })).not.toBeVisible()
-  await node.click()
-  const sheet = page.getByRole('dialog', { name: 'Pilih ujian' })
-  await expect(sheet.getByRole('button', { name: 'Ujian Hiroshima', exact: true })).toBeEnabled()
-  await sheet.getByRole('button', { name: 'Ujian N5', exact: true }).click()
+  const cityNode = page.getByRole('button', { name: /^Ujian Hiroshima,/ })
+  const simNode = page.getByRole('button', { name: /^Simulasi N5,/ })
+  await expect(cityNode).toHaveCount(1)
+  await expect(simNode).toHaveCount(1)
+  const [cityBox, simBox] = await Promise.all([cityNode.boundingBox(), simNode.boundingBox()])
+  expect(cityBox!.x).toBeLessThan(simBox!.x)
+  await simNode.click()
   await expect(page).toHaveURL(/\/ujian-jlpt\/N5$/)
-  await expect(page.getByText('Ujian N5', { exact: true })).toBeVisible()
+  await expect(page.getByText('Simulasi N5', { exact: true })).toBeVisible()
   await page.goto('/profil')
-  await page.getByRole('button', { name: 'Ujian N5', exact: true }).click()
+  await page.getByRole('button', { name: 'Simulasi N5', exact: true }).click()
   await expect(page).toHaveURL(/\/ujian-jlpt\/N5$/)
-  await expect(page.getByText('Ujian N5', { exact: true })).toBeVisible()
+  await expect(page.getByText('Simulasi N5', { exact: true })).toBeVisible()
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
   expect(saved.progress.units['jlpt-n5'].testScore).toBe(1)
 })
@@ -93,10 +93,10 @@ test('JLPT: one Hiroshima node opens distinct exams and Profile reopens the unlo
 test('JLPT: locked levels have no shortcut and cannot be opened directly', async ({ page }) => {
   await seedAccount(page, accountState('new'))
   await page.goto('/profil')
-  await expect(page.getByRole('button', { name: 'Ujian N5', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Simulasi N5', exact: true })).toHaveCount(0)
   for (const level of ['N5', 'N4']) {
     await page.goto(`/ujian-jlpt/${level}`)
-    await expect(page.getByText(`Ujian ${level}`, { exact: true })).toHaveCount(0)
+    await expect(page.getByText(`Simulasi ${level}`, { exact: true })).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Kembali ke peta', exact: true })).toBeVisible()
   }
 })
