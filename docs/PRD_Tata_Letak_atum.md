@@ -78,7 +78,7 @@ Aturan pakai:
 
 ### 2.2 Skala Jepang
 
-Teks Jepang tampil lebih besar dari teks Latin di sekitarnya dan punya skala sendiri. **Diperbarui 15 November 2026** (`docs/Pedoman_Tata_Letak_Soal_atum.md` bagian 2 dan 9): skala 16, 18, 20, 22, 28, 40, 64 px; judul soal 20 px lewat `--type-question` (desktop `--type-title`); angka di tabel di bawah mengikuti skala baru, dan ukuran di layar belajar dihitung dari jumlah huruf, bukan diukur. Ketebalan mengikuti induk (font Jepang sistem), tinggi baris `--jp-leading` 1.35 kecuali ditulis lain di bawah.
+Teks Jepang tampil lebih besar dari teks Latin di sekitarnya dan punya skala sendiri. **Diperbarui 15 November 2026 & 14 Desember 2026** (`docs/Pedoman_Tata_Letak_Soal_atum.md` bagian 2, 4, dan 9): skala 16, 18, 20, 22, 28, 40, 64 px; judul soal 18 px di HP lewat `--type-question` (desktop `--type-title` 24 px); angka di tabel di bawah mengikuti skala baru, dan ukuran di layar belajar dihitung dari jumlah huruf, bukan diukur. Ketebalan mengikuti induk (font Jepang sistem), tinggi baris `--jp-leading` 1.35 kecuali ditulis lain di bawah.
 
 | Token       | Ukuran | Dipakai untuk                                                                         | Menggantikan                         |
 | ----------- | -----: | ------------------------------------------------------------------------------------- | ------------------------------------ |
