@@ -4,6 +4,7 @@ import { gradePawWrite, paw01, pawCorrection, pawLine, type Write } from '@/doma
 import { gradePaw02Write, paw02, paw02Example, type Paw02Write } from '@/domain/paw02'
 import { gradeCoursePawWrite, type CoursePawWrite } from '@/domain/pawCourse'
 import { pawCourseFull as pawCourse } from '@/domain/pawCourseFull'
+import { seededRandom, shuffleIndexedChoices } from '@/domain/shuffle'
 import { localeService } from '@/services/local/localeService'
 import {
   allPawStageExams,
@@ -325,15 +326,7 @@ export const PHASES = {
 } as const
 
 /** Pengacak tetap dari benih: percobaan yang sama mendapat soal yang sama, percobaan berikutnya set lain. */
-function seeded(seed: string) {
-  let h = 1779033703 ^ seed.length
-  for (const char of seed) h = Math.imul(h ^ char.charCodeAt(0), 3432918353)
-  return () => {
-    h = Math.imul(h ^ (h >>> 16), 2246822507)
-    h = Math.imul(h ^ (h >>> 13), 3266489909)
-    return ((h ^= h >>> 16) >>> 0) / 4294967296
-  }
-}
+const seeded = seededRandom
 
 /** Bergiliran antar-Paw (urutan Paw diacak) sampai `count`, supaya soal tersebar ke semua Paw. */
 function spread<T>(lists: T[][], count: number, random: () => number): T[] {
@@ -393,36 +386,45 @@ function sentencesOf(pool: Pool, type: 'L02' | 'L03'): Question[] {
 function choiceOf(
   question: ChoiceQuestionL02 | ChoiceQuestionL03,
   kind: 'dengarArti' | 'bacaArti',
+  random: () => number,
 ): ExamQuestion | null {
   const answer = question.choices.indexOf(question.answer)
   if (answer < 0) return null
   const paw = pawNumber(question.id.split(':')[0] ?? '')
-  return {
-    id: question.id,
-    kind,
-    text: kind === 'bacaArti' && question.type === 'L03' ? question.prompt.jp : '',
-    audio:
-      kind === 'dengarArti'
-        ? [{ who: 'guide', jp: question.type === 'L02' ? question.audioText : spokenOf(question) }]
-        : undefined,
-    choices: question.choices,
-    answer,
-    native: true,
-    paws: paw ? [paw] : [],
-    items: question.items,
-    // Kalimat baca yang dipakai di Dengar dicatat sebagai soal dengar, supaya rincian kemampuan menghitungnya di Menyimak.
-    source:
-      kind === 'dengarArti' && question.type === 'L03'
-        ? {
-            id: question.id,
-            type: 'L02',
-            items: question.items,
-            audioText: spokenOf(question),
-            choices: question.choices,
-            answer: question.answer,
-          }
-        : question,
-  }
+  return shuffleIndexedChoices<ExamQuestion>(
+    {
+      id: question.id,
+      kind,
+      text: kind === 'bacaArti' && question.type === 'L03' ? question.prompt.jp : '',
+      audio:
+        kind === 'dengarArti'
+          ? [
+              {
+                who: 'guide',
+                jp: question.type === 'L02' ? question.audioText : spokenOf(question),
+              },
+            ]
+          : undefined,
+      choices: question.choices,
+      answer,
+      native: true,
+      paws: paw ? [paw] : [],
+      items: question.items,
+      // Kalimat baca yang dipakai di Dengar dicatat sebagai soal dengar, supaya rincian kemampuan menghitungnya di Menyimak.
+      source:
+        kind === 'dengarArti' && question.type === 'L03'
+          ? {
+              id: question.id,
+              type: 'L02',
+              items: question.items,
+              audioText: spokenOf(question),
+              choices: question.choices,
+              answer: question.answer,
+            }
+          : question,
+    },
+    random,
+  )
 }
 
 /**
@@ -465,7 +467,7 @@ export function phaseExam(
       minutes: plan.minutes.dengar,
       questions: listen.flatMap((question) =>
         question.type === 'L02' || question.type === 'L03'
-          ? (choiceOf(question, 'dengarArti') ?? [])
+          ? (choiceOf(question, 'dengarArti', random) ?? [])
           : [],
       ),
     },
@@ -473,7 +475,7 @@ export function phaseExam(
       id: 'baca',
       minutes: plan.minutes.baca,
       questions: read.flatMap((question) =>
-        question.type === 'L03' ? (choiceOf(question, 'bacaArti') ?? []) : [],
+        question.type === 'L03' ? (choiceOf(question, 'bacaArti', random) ?? []) : [],
       ),
     },
     {
@@ -520,7 +522,7 @@ export function homeCheckExam(pawIds: readonly string[], attempt: number): ExamS
       minutes: Math.max(2, listen.length),
       questions: listen.flatMap((question) =>
         question.type === 'L02' || question.type === 'L03'
-          ? (choiceOf(question, 'dengarArti') ?? [])
+          ? (choiceOf(question, 'dengarArti', random) ?? [])
           : [],
       ),
     },
@@ -528,7 +530,7 @@ export function homeCheckExam(pawIds: readonly string[], attempt: number): ExamS
       id: 'baca',
       minutes: Math.max(2, read.length),
       questions: read.flatMap((question) =>
-        question.type === 'L03' ? (choiceOf(question, 'bacaArti') ?? []) : [],
+        question.type === 'L03' ? (choiceOf(question, 'bacaArti', random) ?? []) : [],
       ),
     },
     {

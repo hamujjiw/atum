@@ -5,6 +5,7 @@
  */
 import type { ExamQuestion } from './examMode'
 import type { ExamAttempt, UnitProgress } from './progressModel'
+import { seededRandom, shuffleIndexedChoices } from './shuffle'
 
 export const LATSOL_TYPES = ['kosakata', 'tatabahasa', 'membaca', 'mendengar'] as const
 export type LatsolType = (typeof LATSOL_TYPES)[number]
@@ -48,19 +49,8 @@ export function nextLatsolSet(unit: UnitProgress | undefined): number {
   return numbers.length ? Math.max(...numbers) + 1 : 0
 }
 
-/** Pengacak tetap dari benih, supaya set yang sama selalu berisi soal yang sama. */
-function seeded(seed: string) {
-  let h = 1779033703 ^ seed.length
-  for (const char of seed) h = Math.imul(h ^ char.charCodeAt(0), 3432918353)
-  return () => {
-    h = Math.imul(h ^ (h >>> 16), 2246822507)
-    h = Math.imul(h ^ (h >>> 13), 3266489909)
-    return ((h ^= h >>> 16) >>> 0) / 4294967296
-  }
-}
-
 function shuffled<T>(list: readonly T[], seed: string): T[] {
-  const random = seeded(seed)
+  const random = seededRandom(seed)
   const copy = [...list]
   for (let i = copy.length - 1; i > 0; i -= 1) {
     const j = Math.floor(random() * (i + 1))
@@ -72,6 +62,7 @@ function shuffled<T>(list: readonly T[], seed: string): T[] {
 /**
  * Soal set ke-`number`: bank diacak tetap per putaran dan dibaca berurutan 10 per set, menyambung ke putaran
  * berikutnya, jadi seluruh bank terpakai sebelum soal mana pun muncul lagi dan tidak ada soal kembar dalam satu set.
+ * Urutan pilihan tiap soal juga diacak secara deterministik supaya jawaban tidak condong ke posisi pertama.
  */
 export function latsolSet<T extends { id: string }>(
   pool: readonly T[],
@@ -85,7 +76,23 @@ export function latsolSet<T extends { id: string }>(
     const round = Math.floor(at / pool.length)
     if (!rounds.has(round)) rounds.set(round, shuffled(pool, `${seed}:${round}`))
     const item = rounds.get(round)![at % pool.length]!
-    if (!set.some((other) => other.id === item.id)) set.push(item)
+    if (!set.some((other) => other.id === item.id)) {
+      if (
+        'choices' in item &&
+        Array.isArray(item.choices) &&
+        'answer' in item &&
+        typeof item.answer === 'number'
+      ) {
+        set.push(
+          shuffleIndexedChoices(
+            item as T & { choices: readonly string[]; answer: number; spoken?: boolean },
+            seededRandom(`${seed}:${number}:${item.id}`),
+          ),
+        )
+      } else {
+        set.push(item)
+      }
+    }
   }
   return set
 }
