@@ -338,22 +338,38 @@ export function pawTicketQuestions(
   const pawIds = paws.map((paw) => paw.id)
   const own = pawIds.map((id) => pools.get(id)).filter((pool) => pool !== undefined)
   const said = new Set<string>()
-  const fresh = (question: Question) => !said.has(sentenceOf(question))
-  const take = (question: Question) => {
-    said.add(sentenceOf(question))
-    return bare(question)
+  const pickUnique = (lists: Question[][], count: number) => {
+    const queues = lists.map((list) => [...list].sort(() => random() - 0.5))
+    const order = queues.map((_, index) => index).sort(() => random() - 0.5)
+    const out: Question[] = []
+    while (out.length < count && queues.some((queue) => queue.length)) {
+      for (const index of order) {
+        const queue = queues[index]!
+        while (queue.length && out.length < count) {
+          const next = queue.shift()!
+          const key = sentenceOf(next)
+          if (said.has(key)) continue
+          said.add(key)
+          out.push(next)
+          break
+        }
+      }
+    }
+    return out
   }
 
-  const listen = spread(
+  // Soal dengar kalimat tunggal di tes tiket menanggalkan `audioParts` supaya tombol putarnya tetap wajib tampil
+  // meski autoplay dimatikan (ChoiceExercise menyembunyikan tombol audio per baris pada soal bare / NO_AID).
+  const listen = pickUnique(
     own.map((pool) => onceEach(sentencesOf(pool, 'L02'))),
     PAW_TICKET_PLAN.listen,
-    random,
-  ).map(take)
-  const read = spread(
-    own.map((pool) => sentencesOf(pool, 'L03').filter(fresh)),
+  ).map((question) =>
+    question.type === 'L02' ? { ...bare(question), audioParts: undefined } : bare(question),
+  )
+  const read = pickUnique(
+    own.map((pool) => sentencesOf(pool, 'L03')),
     PAW_TICKET_PLAN.read,
-    random,
-  ).map(take)
+  ).map((question) => bare(question))
   const fill = spread(
     own.map((pool) => pool.fill.filter((question) => question.type === 'L09')),
     PAW_TICKET_PLAN.fill,

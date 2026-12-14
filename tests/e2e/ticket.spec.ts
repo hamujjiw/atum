@@ -157,8 +157,17 @@ test('tes tiket Hiroshima dan Okayama memakai 20 soal Paw tanpa bantuan (dengar,
       }, {})
       if (counts.L02 !== 6 || counts.L03 !== 6 || counts.L09 !== 5 || counts.L07 !== 3)
         problems.push(`${city}: sebaran jenis ${JSON.stringify(counts)}`)
+      const seen = new Set<string>()
       for (const q of qs) {
-        if (q.type === 'L07') {
+        if (q.type === 'L02') {
+          if (q.audioParts) problems.push(`${city}: L02 masih membawa audioParts (${q.id})`)
+          if (seen.has(q.audioText))
+            problems.push(`${city}: kalimat dengar kembar (${q.audioText})`)
+          seen.add(q.audioText)
+        } else if (q.type === 'L03') {
+          if (seen.has(q.prompt.jp)) problems.push(`${city}: kalimat baca kembar (${q.prompt.jp})`)
+          seen.add(q.prompt.jp)
+        } else if (q.type === 'L07') {
           const model = q.accept?.[0] ?? ''
           if (!model) problems.push(`${city}: L07 tanpa contoh ${q.id}`)
           else if (!model.includes('〇〇') && !gradePawTicketWrite(q, model).correct)
