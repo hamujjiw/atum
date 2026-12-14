@@ -17,7 +17,15 @@ const MODES: { kind: Exclude<PracticeKind, 'due'>; icon: IconName; tone: string 
   { kind: 'pairs', icon: 'shuffle', tone: 'toneDone' },
 ]
 
-export function PracticeModes({ now }: { now: number }) {
+export function PracticeModes({
+  now,
+  hasItems,
+  onOpenLatsol,
+}: {
+  now: number
+  hasItems: boolean
+  onOpenLatsol: () => void
+}) {
   const navigate = useNavigate()
   const { progress } = useAppState()
   const srs = useActiveSrs(true)
@@ -32,52 +40,73 @@ export function PracticeModes({ now }: { now: number }) {
         </h2>
       </div>
       <div className={styles.modeGrid}>
-        {MODES.map((mode) => {
-          const size = practiceSize(mode.kind, srs.items, itemsById, now)
-          const copy = t.review.modes[mode.kind]
-          return (
+        {hasItems && (
+          <>
+            {MODES.map((mode) => {
+              const size = practiceSize(mode.kind, srs.items, itemsById, now)
+              const copy = t.review.modes[mode.kind]
+              return (
+                <Button
+                  key={mode.kind}
+                  type="button"
+                  className={styles.mode}
+                  variant="secondary"
+                  disabled={size === 0}
+                  onClick={() => navigate(`/ulangan/sesi?jenis=${mode.kind}`)}
+                >
+                  <span className={styles.modeContent}>
+                    <span className={cx(styles.modeIcon, styles[mode.tone])}>
+                      <Icon name={size === 0 ? 'lock' : mode.icon} size={20} />
+                    </span>
+                    <span className={styles.modeText}>
+                      <span className={styles.modeName}>{copy.name}</span>
+                      {size === 0 && (
+                        <span className={styles.modeDetail}>{t.review.modeLocked(MIN_WORDS)}</span>
+                      )}
+                    </span>
+                  </span>
+                </Button>
+              )
+            })}
             <Button
-              key={mode.kind}
               type="button"
-              className={styles.mode}
+              className={cx(styles.mode, styles.modeWide)}
               variant="secondary"
-              disabled={size === 0}
-              onClick={() => navigate(`/ulangan/sesi?jenis=${mode.kind}`)}
+              disabled={!flash}
+              onClick={() => navigate('/ulangan/kilat')}
             >
               <span className={styles.modeContent}>
-                <span className={cx(styles.modeIcon, styles[mode.tone])}>
-                  <Icon name={size === 0 ? 'lock' : mode.icon} size={20} />
+                <span className={cx(styles.modeIcon, styles.toneDone)}>
+                  <Icon name={flash ? 'bolt' : 'lock'} size={20} />
                 </span>
                 <span className={styles.modeText}>
-                  <span className={styles.modeName}>{copy.name}</span>
-                  {size === 0 && (
-                    <span className={styles.modeDetail}>{t.review.modeLocked(MIN_WORDS)}</span>
+                  <span className={styles.modeName}>{t.review.flash.name}</span>
+                  {(!flash || best > 0) && (
+                    <span className={styles.modeDetail}>
+                      {flash ? t.review.flash.best(best) : t.review.modeLocked(FLASH_MIN_WORDS)}
+                    </span>
                   )}
                 </span>
+                {flash && <Icon name="chevronRight" size={20} className={styles.modeArrow} />}
               </span>
             </Button>
-          )
-        })}
+          </>
+        )}
         <Button
           type="button"
           className={cx(styles.mode, styles.modeWide)}
           variant="secondary"
-          disabled={!flash}
-          onClick={() => navigate('/ulangan/kilat')}
+          onClick={onOpenLatsol}
         >
           <span className={styles.modeContent}>
-            <span className={cx(styles.modeIcon, styles.toneDone)}>
-              <Icon name={flash ? 'bolt' : 'lock'} size={20} />
+            <span className={cx(styles.modeIcon, styles.toneInfo)}>
+              <Icon name="cards" size={20} />
             </span>
             <span className={styles.modeText}>
-              <span className={styles.modeName}>{t.review.flash.name}</span>
-              {(!flash || best > 0) && (
-                <span className={styles.modeDetail}>
-                  {flash ? t.review.flash.best(best) : t.review.modeLocked(FLASH_MIN_WORDS)}
-                </span>
-              )}
+              <span className={styles.modeName}>{t.latsol.hubTitle}</span>
+              <span className={styles.modeDetail}>{t.latsol.subtitle}</span>
             </span>
-            {flash && <Icon name="chevronRight" size={20} className={styles.modeArrow} />}
+            <Icon name="chevronRight" size={20} className={styles.modeArrow} />
           </span>
         </Button>
       </div>

@@ -1180,6 +1180,8 @@ export const t = {
 
   latsol: {
     title: 'Latihan soal',
+    hubTitle: 'Latihan soal JLPT',
+    openTag: 'Terbuka untuk semua',
     subtitle: '10 soal · tanpa batas waktu',
     types: {
       kosakata: 'Kosakata',
