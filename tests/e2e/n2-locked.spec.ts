@@ -14,6 +14,7 @@ const COPY = {
     collection: 'Materi N2 segera hadir.',
     examTab: 'Ujian',
     patternsTab: 'Pola',
+    back: 'Kembali',
   },
   en: {
     soon: 'Coming soon',
@@ -23,6 +24,7 @@ const COPY = {
     collection: 'N2 content is coming soon.',
     examTab: 'Exam',
     patternsTab: 'Patterns',
+    back: 'Back',
   },
 } as const
 
@@ -72,6 +74,8 @@ for (const viewport of [
         }
         await page.getByRole('button', { name: 'Feed Atum', exact: true }).click()
         await expect(page).toHaveURL('/feed-atum')
+        await page.getByRole('button', { name: copy.back, exact: true }).click()
+        await expect(page).toHaveURL('/kota')
 
         // JLPT: N2 menampilkan atum tidur, keterangan segera hadir, dan ajakan Feed Atum, tanpa simulasi atau latihan.
         await page.goto('/ujian/jlpt')
@@ -91,6 +95,8 @@ for (const viewport of [
         }
         await page.getByRole('button', { name: 'Feed Atum', exact: true }).click()
         await expect(page).toHaveURL('/feed-atum')
+        await page.getByRole('button', { name: copy.back, exact: true }).click()
+        await expect(page).toHaveURL('/ujian/jlpt')
 
         // N3 sudah terbuka: tidak lagi berisi keterangan segera hadir.
         await page.goto('/ujian/jlpt')
@@ -111,6 +117,8 @@ for (const viewport of [
         await expectNoHorizontalScroll(page)
         await page.getByRole('button', { name: 'Feed Atum', exact: true }).click()
         await expect(page).toHaveURL('/feed-atum')
+        await page.getByRole('button', { name: copy.back, exact: true }).click()
+        await expect(page).toHaveURL('/ulangan')
 
         // Tab Kata, Kanji, dan Pola: N2 menampilkan Feed Atum melalui CollectionPicker.
         await page.goto('/kata')
@@ -122,6 +130,8 @@ for (const viewport of [
         await expectNoHorizontalScroll(page)
         await page.getByRole('button', { name: 'Feed Atum', exact: true }).click()
         await expect(page).toHaveURL('/feed-atum')
+        await page.getByRole('button', { name: copy.back, exact: true }).click()
+        await expect(page).toHaveURL('/kata')
 
         await page.goto('/kana')
         await page.getByRole('radio', { name: 'Kanji', exact: true }).click()

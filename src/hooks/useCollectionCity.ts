@@ -70,13 +70,10 @@ export function useCollectionCity({
     })),
   ]
   const selectCity = (next: string) => {
-    if (
-      !upcoming &&
-      (next === value || !options.some((option) => option.value === next && canSelect(option)))
-    )
-      return
     if (!options.some((option) => option.value === next && canSelect(option))) return
+    const changed = next !== value
     setUpcoming(null)
+    if (!changed) return
     setSelected(next)
     onCityChange?.()
   }
@@ -84,15 +81,11 @@ export function useCollectionCity({
     if (isUpcomingLevel(next)) {
       if (upcoming === next) return
       setUpcoming(next)
-      onCityChange?.()
       return
     }
     if (!openLevels.has(next)) return
     if (next === level) {
-      if (upcoming !== null) {
-        setUpcoming(null)
-        onCityChange?.()
-      }
+      if (upcoming !== null) setUpcoming(null)
       return
     }
     const to =

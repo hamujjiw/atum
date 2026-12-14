@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Button, Cat, Icon, IconButton } from '@/components/ui'
 import { SAWERIA_URL } from '@/domain/feedAtum'
@@ -59,10 +59,17 @@ export function FeedCat({ small = false }: { small?: boolean }) {
 
 export function FeedAtum() {
   const navigate = useNavigate()
+  const fromPreview = Boolean(
+    (useLocation().state as { fromPreview?: boolean } | null)?.fromPreview,
+  )
   return (
     <main className={styles.screen}>
       <header className={page.topBar}>
-        <IconButton icon="chevronLeft" label={t.common.back} onClick={() => navigate('/profil')} />
+        <IconButton
+          icon="chevronLeft"
+          label={t.common.back}
+          onClick={() => (fromPreview ? navigate(-1) : navigate('/profil'))}
+        />
         <h1 className={page.topTitle}>{t.feed.title}</h1>
         <span aria-hidden="true" />
       </header>
