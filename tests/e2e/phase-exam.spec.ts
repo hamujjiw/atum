@@ -101,6 +101,8 @@ test('soal di semua ujian tahap dan kota: Dengar dan Baca kalimat utuh tanpa glo
     const { PAW_MAP_CITIES, pawCityFinalStage } = await import(served('/src/domain/pawMap.ts'))
     const bases = { fukuoka: 1000, hiroshima: 2000, okayama: 3000 } as Record<string, number>
     const found: string[] = []
+    const answerPositions = new Map<number, number>()
+    let totalChoiceQuestions = 0
     for (const city of PAW_MAP_CITIES) {
       for (let id = bases[city]! + 1; id <= pawCityFinalStage(city); id += 1) {
         const target = phaseTarget(id)
@@ -140,11 +142,18 @@ test('soal di semua ujian tahap dan kota: Dengar dan Baca kalimat utuh tanpa glo
                 found.push(`${target.title} ${section.id}: bukan kalimat "${jp}"`)
               if (hasGloss(question.choices))
                 found.push(`${target.title} ${section.id}: gloss ${question.choices.join(' | ')}`)
+              totalChoiceQuestions += 1
+              answerPositions.set(question.answer, (answerPositions.get(question.answer) ?? 0) + 1)
             }
           }
         }
       }
     }
+    const zeroShare = (answerPositions.get(0) ?? 0) / Math.max(1, totalChoiceQuestions)
+    if (zeroShare > 0.45 || answerPositions.size < 3)
+      found.push(
+        `posisi jawaban ujian condong ke indeks 0 (${(zeroShare * 100).toFixed(1)}%, sebaran ${JSON.stringify([...answerPositions.entries()])})`,
+      )
     return found
   })
   expect(problems).toEqual([])

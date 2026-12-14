@@ -12,6 +12,7 @@ import {
   simulationState,
   type SimulationLevel,
 } from '@/domain/examMode'
+import { seededRandom, shuffleIndexedChoices } from '@/domain/shuffle'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
@@ -74,9 +75,17 @@ export function SampleRoute({ level }: { level: SimulationLevel }) {
   const sections = useMemo(
     () =>
       content.data
-        ? [{ id: 'kosakata' as const, minutes: null, questions: content.data.samples }]
+        ? [
+            {
+              id: 'kosakata' as const,
+              minutes: null,
+              questions: content.data.samples.map((question) =>
+                shuffleIndexedChoices(question, seededRandom(`sample:${level}:${question.id}`)),
+              ),
+            },
+          ]
         : [],
-    [content.data],
+    [content.data, level],
   )
   if (!admin && !simulationReleased(level)) return <Navigate to={back} replace />
   if (!sections.length) return null

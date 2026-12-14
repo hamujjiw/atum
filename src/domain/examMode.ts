@@ -7,6 +7,7 @@ import type { Question } from './content'
 import type { MascotId } from './mascot'
 import { pawEvidence } from './paw01'
 import { allMapPaws, pawReleased } from './pawMap'
+import { seededRandom, shuffleIndexedChoices } from './shuffle'
 import type { BadgeId, ExamAttempt, ProgressDoc, UnitProgress } from './progressModel'
 
 export type ExamKind =
@@ -219,13 +220,26 @@ export const clock = (seconds: number) =>
 export const setFor = <T>(sets: T[], attempt: number): T | undefined =>
   sets.length ? sets[attempt % sets.length] : undefined
 
-/** Bagian simulasi yang soalnya sudah ada di set itu (bagian lain menyusul di PR berikutnya). */
+/** Bagian simulasi yang soalnya sudah ada di set itu, dengan urutan pilihan diacak deterministik per percobaan. */
 export function simulationSections(content: SimulationContent, attempt = 0): ExamSection[] {
   const set = setFor(content.sets, attempt)
   if (!set) return []
   return content.sections.flatMap(({ id, minutes }) => {
     const questions = set.sections[id]
-    return questions?.length ? [{ id, minutes, questions }] : []
+    return questions?.length
+      ? [
+          {
+            id,
+            minutes,
+            questions: questions.map((question) =>
+              shuffleIndexedChoices(
+                question,
+                seededRandom(`${content.id}:${set.id}:${attempt}:${question.id}`),
+              ),
+            ),
+          },
+        ]
+      : []
   })
 }
 
