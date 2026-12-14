@@ -94,8 +94,12 @@ export function wordConfusableAvailable(
   progress: Record<string, SrsItem>,
   words: readonly Item[],
 ): boolean {
-  // Sama dengan penyusun sesinya: pasangan yang tidak bisa jadi soal tiga pilihan (うん, ううん) tidak dihitung.
-  return planWordConfusableSession(progress, words).questions.length > 0
+  // Sama dengan penyusun sesinya: berhenti pada pasangan pertama yang valid menjadi soal 3+ pilihan.
+  const pairs = wordConfusablePairs(progress, words)
+  for (const { a, b } of pairs) {
+    if (confusableChoices(a, [b]) || confusableChoices(b, [a])) return true
+  }
+  return false
 }
 
 /**

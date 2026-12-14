@@ -44,9 +44,10 @@ export function SummaryShot() {
     mode === 'paw'
   const capped = mode === 'capped'
   const repeat = mode === 'repeat' || mode === 'unchanged'
-  const review = mode === 'review' || mode === 'empty'
+  const review = mode === 'review' || mode === 'empty' || mode === 'afterGoal'
   const paw = mode === 'paw'
   const reached = mode === 'reached' || repeat || paw
+  const afterGoal = mode === 'afterGoal'
   const outcome: Outcome = {
     xpGained: 15,
     xpTotal: 1190,
@@ -57,9 +58,9 @@ export function SummaryShot() {
       pattern: repeat || review ? 0 : 1,
     },
     goal: {
-      before: review ? 2 : 1,
-      done: 2,
-      target: reached ? 2 : 3,
+      before: afterGoal ? 4 : review ? 2 : 1,
+      done: afterGoal ? 4 : 2,
+      target: afterGoal ? 4 : reached ? 2 : 3,
       reachedNow: reached,
     },
     streak: { current: Number(params.get('days') ?? 7), increased: params.get('streak') !== '0' },
@@ -68,7 +69,7 @@ export function SummaryShot() {
       : reached
         ? ['streak-7']
         : [],
-    kobanGained: capped || mode === 'empty' ? 0 : reached ? 27 : 7,
+    kobanGained: capped || mode === 'empty' || afterGoal ? 0 : reached ? 27 : 7,
     kobanToday: capped ? 15 : 7,
     kobanBefore: capped ? 15 : 0,
     kobanCapped: capped,

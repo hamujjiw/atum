@@ -261,19 +261,76 @@ export function findConfusableWordPairs(words: readonly Item[]): ConfusableWordP
     seen.add(item.id)
     unique.push(item)
   }
-  const pairs: ConfusableWordPair[] = []
-  for (let i = 0; i < unique.length; i += 1) {
-    const a = unique[i]!
-    const kanaA = a.kana ?? a.audioText
-    if (!kanaA) continue
-    for (let j = i + 1; j < unique.length; j += 1) {
-      const b = unique[j]!
-      if (a.jp === b.jp) continue
-      const kanaB = b.kana ?? b.audioText
-      if (!kanaB) continue
-      const feature = isConfusableKanaPair(kanaA, kanaB)
-      if (feature) pairs.push({ a, b, feature })
+
+  // Indeks O(N * L) berdasarkan bacaan hiragana: menghindari perbandingan kuadrat O(N^2) pada ribuan kata.
+  const entries = unique.map((item, index) => {
+    const raw = item.kana ?? item.audioText ?? ''
+    const hira = toHiragana(raw.trim())
+    return { item, index, raw, hira, chars: hira ? [...hira] : [] }
+  })
+
+  const byHira = new Map<string, number[]>()
+  const buckets = new Map<string, number[]>()
+  const push = (map: Map<string, number[]>, key: string, idx: number) => {
+    const list = map.get(key)
+    if (list) list.push(idx)
+    else map.set(key, [idx])
+  }
+
+  for (const entry of entries) {
+    if (!entry.hira) continue
+    push(byHira, entry.hira, entry.index)
+    const { chars } = entry
+    for (let p = 0; p < chars.length; p += 1) {
+      const char = chars[p]!
+      const prefix = chars.slice(0, p).join('')
+      const suffix = chars.slice(p + 1).join('')
+      const bare = char.normalize('NFD')[0] ?? char
+      push(buckets, `d:${p}:${prefix}\0${bare}\0${suffix}`, entry.index)
+      if (YOON_TOGGLE[char]) {
+        const big = char === 'ゃ' ? 'や' : char === 'ゅ' ? 'ゆ' : char === 'ょ' ? 'よ' : char
+        push(buckets, `y:${p}:${prefix}\0${big}\0${suffix}`, entry.index)
+      }
     }
   }
-  return pairs
+
+  const found = new Map<string, { lo: number; hi: number; feature: ConfusableWordFeature }>()
+  const record = (idxA: number, idxB: number) => {
+    if (idxA === idxB) return
+    const lo = idxA < idxB ? idxA : idxB
+    const hi = idxA < idxB ? idxB : idxA
+    const key = `${lo}:${hi}`
+    if (found.has(key)) return
+    const a = entries[lo]!
+    const b = entries[hi]!
+    if (a.item.jp === b.item.jp || !a.raw || !b.raw) return
+    const feature = isConfusableKanaPair(a.raw, b.raw)
+    if (feature) found.set(key, { lo, hi, feature })
+  }
+
+  // Pasangan sama panjang (dakuten dan yoon).
+  for (const list of buckets.values()) {
+    if (list.length < 2) continue
+    for (let i = 0; i < list.length; i += 1) {
+      for (let j = i + 1; j < list.length; j += 1) record(list[i]!, list[j]!)
+    }
+  }
+
+  // Pasangan selisih satu huruf (sokuon っ dan vokal panjang): cari bentuk pendek langsung di indeks.
+  for (const entry of entries) {
+    const { chars } = entry
+    if (chars.length < 2) continue
+    for (let i = 1; i < chars.length; i += 1) {
+      const char = chars[i]!
+      if (char !== 'っ' && !isLongVowelAfter(chars[i - 1]!, char)) continue
+      const shorter = `${chars.slice(0, i).join('')}${chars.slice(i + 1).join('')}`
+      const matches = byHira.get(shorter)
+      if (!matches) continue
+      for (const other of matches) record(entry.index, other)
+    }
+  }
+
+  return [...found.values()]
+    .sort((left, right) => left.lo - right.lo || left.hi - right.hi)
+    .map(({ lo, hi, feature }) => ({ a: unique[lo]!, b: unique[hi]!, feature }))
 }
