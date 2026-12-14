@@ -12,6 +12,10 @@ const levelLabels = [...new Set(cities.map(({ id }) => levelOf(id)).filter(Boole
   (a, b) => Number(b.slice(1)) - Number(a.slice(1)),
 )
 
+export interface CitySignOption extends SegmentedOption<string> {
+  kanji: string
+}
+
 export function useCollectionCity({
   previewKobe = false,
   stampedCities,
@@ -23,11 +27,12 @@ export function useCollectionCity({
 } = {}) {
   const { open, current } = useOpenCities()
   const [selected, setSelected] = useState<string>()
-  const options: SegmentedOption<string>[] = cities
+  const options: CitySignOption[] = cities
     .filter((city) => open.has(city.id) || city.id === 'kobe' || stampedCities?.has(city.id))
     .map((city) => ({
       value: city.id,
       label: city.name,
+      kanji: city.kanji,
       // Kota yang belum rilis berlabel "Belum rilis", juga untuk admin yang sudah bisa membukanya.
       ...((!open.has(city.id) || HIDDEN_CITIES.includes(city.id)) && {
         disabled:
