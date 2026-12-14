@@ -9,6 +9,7 @@ Dokumen acuan utama (baca bila perlu detail):
 - `docs/Keputusan_atum.md`: semua keputusan produk dan teknis yang sudah diambil, per topik (lihat bagian Keputusan di bawah).
 - `docs/Cetak_Biru_Kota_atum.md`: patokan bentuk, kepadatan, dan alur kota baru (diukur `node scripts/city-metrics.mjs`, diperiksa `check:content`) beserta pengecualian bernama dan daftar periksa PR kota baru.
 - `docs/Pedoman_Tata_Letak_Soal_atum.md`: skala tipografi dan aturan tata letak teks Jepang di layar belajar.
+- `docs/Standar_Kualitas_Produk_atum.md`: **standar kualitas produk satu pintu** untuk layar soal, suara/haptic, layar hasil, Tab Ulangan/Ujian, Rangkuman Pola, performa, dan daftar periksa PR.
 - `docs/Landasan_Kurikulum_atum.md`: landasan kurikulum berbasis riset (prinsip, aturan per sesi, pelajaran, unit, dan kota) yang diikuti semua spesifikasi konten.
 - `docs/Kurikulum_Kota1_atum.md`, `docs/Pemetaan_Hiroshima_atum.md`, `docs/Pemetaan_Okayama_N4_atum.md`, `docs/Pemetaan_Kobe_N4_atum.md`, `docs/Rancangan_N4_48_Paw_atum.md`, `docs/Rancangan_N3_atum.md`: pemetaan kurikulum kota N5, N4, dan N3.
 - Desain acuan (layar, eksplorasi, keputusan visual): kanvas claude.ai https://claude.ai/artifact/LERxh78aDdQutcgKFHvtDG

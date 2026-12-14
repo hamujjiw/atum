@@ -2,7 +2,7 @@
 
 These rules apply to every agent working in this repository (Gemini/Antigravity, Devin, Codex, Claude and others).
 Product, language, design and curriculum rules live in `CLAUDE.md` and the documents it links (`docs/Keputusan_atum.md`,
-`docs/Pedoman_Kurikulum_atum.md`). Read them before changing code in an area. If this file and `CLAUDE.md` disagree on a
+`docs/Pedoman_Kurikulum_atum.md`, `docs/Standar_Kualitas_Produk_atum.md`). Read them before changing code in an area. If this file and `CLAUDE.md` disagree on a
 product rule, `CLAUDE.md` wins; on workflow, this file wins.
 
 ## Branches and pull requests
