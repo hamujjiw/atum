@@ -13,6 +13,7 @@ import { ExamHub } from '@/screens/exam/ExamHub'
 import { useStats } from '@/hooks/useStats'
 import { itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
+import { PatternBoard } from './PatternBoard'
 import { PracticeModes } from './PracticeModes'
 import styles from './Review.module.css'
 import { WordList } from './WordList'
@@ -32,12 +33,13 @@ export function Review() {
         value={segment}
         options={[
           { value: 'ulangan', label: t.exam.segments.ulangan },
+          { value: 'pola', label: t.exam.segments.pola },
           { value: 'ujian', label: t.exam.segments.ujian },
         ]}
         onChange={setSegment}
         className={styles.segment}
       />
-      {segment === 'ujian' ? <ExamHub /> : <ReviewPanel />}
+      {segment === 'ujian' ? <ExamHub /> : segment === 'pola' ? <PatternBoard /> : <ReviewPanel />}
     </main>
   )
 }
