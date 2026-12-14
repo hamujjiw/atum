@@ -47,7 +47,7 @@ export function Review() {
         <ReviewPanel
           onOpenLatsol={() => {
             setSegment('ujian')
-            window.scrollTo({ top: 0, behavior: 'smooth' })
+            window.scrollTo({ top: 0 })
           }}
         />
       )}
@@ -130,7 +130,7 @@ function ReviewPanel({ onOpenLatsol }: { onOpenLatsol: () => void }) {
         <TabHost tab="ulangan" lines={[t.hosts.reviewGreeting]} compact />
       </div>
 
-      {all.length > 0 && <PracticeModes now={now} onOpenLatsol={onOpenLatsol} />}
+      <PracticeModes now={now} hasItems={all.length > 0} onOpenLatsol={onOpenLatsol} />
 
       {all.length > 0 && (
         <section className={styles.levels} aria-labelledby="levels-title">
