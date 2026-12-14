@@ -13,8 +13,9 @@ if (!root) throw new Error('Elemen #root tidak ditemukan')
 
 const RELOAD_KEY = 'atum:reload-after-deploy'
 
-/** Muat ulang sekali setelah deploy baru mengganti potongan kode; bersihkan cache SW lama bila ada. */
+/** Muat ulang sekali setelah deploy baru mengganti potongan kode; pertahankan cache aplikasi saat offline. */
 function reloadOnceAfterDeploy(): boolean {
+  if (navigator.onLine === false) return false
   try {
     const last = Number(sessionStorage.getItem(RELOAD_KEY) ?? 0)
     if (Date.now() - last < 10_000) return false
@@ -22,18 +23,7 @@ function reloadOnceAfterDeploy(): boolean {
   } catch {
     return false
   }
-  const clear =
-    'caches' in window
-      ? caches
-          .keys()
-          .then((keys) =>
-            Promise.all(
-              keys.filter((key) => key.startsWith('atum-v')).map((key) => caches.delete(key)),
-            ),
-          )
-          .catch(() => {})
-      : Promise.resolve()
-  void clear.finally(() => location.reload())
+  location.reload()
   return true
 }
 
