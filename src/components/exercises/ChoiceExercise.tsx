@@ -123,11 +123,12 @@ export function ChoiceExercise({
   const { audio } = useAid()
   const choices = useMemo(() => shuffle(question.choices), [question])
   // Di HP pendek dan desktop, saat koreksi hanya pilihan yang dikirim yang tetap tampil; jawaban benarnya ada di
-  // lembar umpan balik. Dengan pilihan panjang, semua pilihan tidak muat bersama lembarnya tanpa gulir (CLAUDE.md
-  // aturan 9). Di HP yang lebih tinggi pilihan tetap di tempatnya supaya soal tidak melompat (8b0ac86).
+  // lembar umpan balik. Soal isian (L09) dikecualikan karena tata letaknya dikunci: semua pilihan tetap di tempat
+  // (benar hijau, salah merah) dan lembar umpan balik muncul di ruang cadangan di bawahnya.
+  const lockedFill = question.type === 'L09'
   const short = useShortScreen()
   const { desktop } = useViewport()
-  const review = reviewingCorrection && (short || desktop)
+  const review = !lockedFill && reviewingCorrection && (short || desktop)
   const shownChoices =
     review && checked && selected !== null && selected !== question.answer
       ? choices.filter((choice) => choice === selected)
@@ -155,8 +156,10 @@ export function ChoiceExercise({
   const jpChoices = choices.filter((choice) => isJapanese(choice) && !kanaTexts.has(choice))
   const choiceSizeOf = useChoiceSizes(grid || picture ? 'card' : 'list', jpChoices)
   const promptSize = useChoiceSize('learn', question.type === 'L01' ? [question.prompt.jp] : [])
-  const fillText =
-    question.type === 'L09' ? question.prompt.before + question.answer + question.prompt.after : ''
+  const fillWidest = lockedFill
+    ? choices.reduce((a, b) => ([...b].length > [...a].length ? b : a), question.answer)
+    : ''
+  const fillText = lockedFill ? question.prompt.before + fillWidest + question.prompt.after : ''
   const fillSize = useSentenceFit(fillText, column - 84).size
   // Rumpang bisa memotong kata berkanji (買っ dari 買って): potongannya dibaca dari kalimat utuh, bukan dari kanji tunggal.
   const fillWords = useMemo(
@@ -297,7 +300,7 @@ export function ChoiceExercise({
       />
     )
   } else if (question.type === 'L09' && question.prompt.id) {
-    utterance = <Utterance title={title} plain={question.prompt.id} />
+    utterance = <Utterance title={title} plain={question.prompt.id} compact />
   }
 
   const label = (choice: string) => {
@@ -430,7 +433,16 @@ export function ChoiceExercise({
                     )}
                     aria-label={selected ?? t.questions.blank}
                   >
-                    {selected && <HintText text={selected} hints={false} size={fillSize} />}
+                    {choices.map((choice) => (
+                      <span key={choice} className={styles.blankGhost} aria-hidden="true">
+                        <HintText text={choice} hints={false} size={fillSize} />
+                      </span>
+                    ))}
+                    {selected && (
+                      <span className={styles.blankValue}>
+                        <HintText text={selected} hints={false} size={fillSize} />
+                      </span>
+                    )}
                   </span>
                   {afterLead && <HintText text={afterLead} hints={false} size={fillSize} />}
                 </span>
@@ -486,7 +498,11 @@ export function ChoiceExercise({
         </div>
       ) : (
         <div
-          className={cx(grid ? styles.grid : styles.list, roomy && styles.roomy)}
+          className={cx(
+            grid ? styles.grid : styles.list,
+            lockedFill && !grid && styles.fillList,
+            roomy && styles.roomy,
+          )}
           role="group"
           aria-label={t.questions.yourAnswer}
         >

@@ -754,17 +754,28 @@
 }
 
 .blank {
-  display: inline-block;
-  min-width: 80px;
-  min-height: 1.4em;
+  display: inline-grid;
+  align-items: baseline;
+  justify-items: center;
+  min-width: 2em;
   margin: 0 4px;
+  padding: 0 4px;
   border-bottom: 2px solid var(--color-text-muted);
   text-align: center;
 }
 
+.blankGhost,
+.blankValue {
+  grid-area: 1 / 1;
+}
+
+.blankGhost {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
 .blankFilled {
-  min-width: 0;
-  padding: 0 4px;
   border-bottom-color: var(--color-primary);
   color: var(--color-primary-ink);
 }
@@ -1026,6 +1037,33 @@
 
   .bubble {
     margin-bottom: 4px;
+  }
+
+  .compactTitle {
+    margin-bottom: 0;
+  }
+
+  .compactSpeech {
+    margin-top: 0;
+  }
+
+  .compactBubble {
+    margin-bottom: 0;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .fillSentence {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .fillList {
+    gap: 4px;
+  }
+
+  .fillList .rowChoice {
+    min-height: var(--tap-min);
+    padding: 4px var(--space-3);
   }
 
   /* Bank kata panjang (4 baris) tetap di atas tombol Periksa. */

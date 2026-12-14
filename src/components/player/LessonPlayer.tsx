@@ -218,6 +218,7 @@ export function LessonPlayer({
 
   const entry = currentEntry(run)
   const question = entry ? questions[entry.index] : undefined
+  const fillLocked = question?.type === 'L09'
   const reviewingCorrection = phase === 'checked' && lastCorrect === false
   const kanjiQuestion = question?.items.some(
     (id) =>
@@ -461,6 +462,13 @@ export function LessonPlayer({
         : t.feedback.traceRetry
     if (lastCorrect) return combo >= 3 ? t.lesson.combo(combo) : undefined
     if (typedGrade) return typedGrade.detail
+    // Soal isian (L09): semua pilihan tetap tampil dengan jawaban benar hijau dan pilihan salah merah, jadi kartu
+    // jawaban benar dibuang agar lembar salah tetap ringkas di ruang cadangan.
+    if (question.type === 'L09') {
+      return !kanjiQuestion && question.explanation ? (
+        <span>{question.explanation}</span>
+      ) : undefined
+    }
     const answer = isChoiceQuestion(question)
       ? question.answer
       : question.type === 'L06'
@@ -511,9 +519,12 @@ export function LessonPlayer({
         className={cx(
           styles.screen,
           centerExercises && styles.centerExercises,
-          // Saat koreksi jawaban salah di HP pendek/desktop, soal pilihan, susun, dan tulis tetap terlihat di atas lembar.
+          fillLocked && styles.fillLocked,
+          // Saat koreksi jawaban salah di HP pendek/desktop, soal pilihan (selain L09 yang terkunci), susun, dan tulis
+          // tetap terlihat di atas lembar.
           reviewingCorrection &&
             question &&
+            !fillLocked &&
             (isChoiceQuestion(question) || question.type === 'L06' || question.type === 'L07') &&
             styles.reviewing,
         )}
@@ -696,6 +707,7 @@ export function LessonPlayer({
                 {phase === 'checked' && lastCorrect !== null && (
                   <FeedbackPanel
                     correct={lastCorrect}
+                    compact={fillLocked}
                     title={
                       lastCorrect
                         ? question.type === 'L05'
