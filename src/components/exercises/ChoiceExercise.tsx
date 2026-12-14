@@ -160,7 +160,9 @@ export function ChoiceExercise({
     ? choices.reduce((a, b) => ([...b].length > [...a].length ? b : a), question.answer)
     : ''
   const fillText = lockedFill ? question.prompt.before + fillWidest + question.prompt.after : ''
-  const fillSize = useSentenceFit(fillText, column - 84).size
+  // Kalimat isian memakai lebar penuh kolom dikurangi margin/padding rumpang (16 px) dengan batas bawah 18 px
+  // (Pedoman bagian 4a) supaya kalimat tidak lebih kecil daripada pilihan jawabannya.
+  const fillSize = useSentenceFit(fillText, column - 16, [22, 20, 18]).size
   // Rumpang bisa memotong kata berkanji (買っ dari 買って): potongannya dibaca dari kalimat utuh, bukan dari kanji tunggal.
   const fillWords = useMemo(
     () =>
@@ -325,8 +327,15 @@ export function ChoiceExercise({
         kana={kanjiPick ? null : undefined}
         hints={false}
         // Saat koreksi lembar umpan balik menutup bagian bawah, jadi pilihan Jepang memakai --jp-xs (CLAUDE.md
-        // aturan 9: soal dan lembar umpan balik muat tanpa gulir).
-        size={review ? Math.min(choiceSizeOf(choice), 16) : choiceSizeOf(choice)}
+        // aturan 9: soal dan lembar umpan balik muat tanpa gulir). Pada soal isian (L09), ukuran pilihan dibatasi
+        // paling besar sama dengan kalimat soalnya agar hierarki tetap seimbang.
+        size={
+          review
+            ? Math.min(choiceSizeOf(choice), 16)
+            : lockedFill
+              ? Math.min(choiceSizeOf(choice), fillSize)
+              : choiceSizeOf(choice)
+        }
         className={styles.rubyBox}
       />
     )
@@ -411,7 +420,7 @@ export function ChoiceExercise({
         {question.type === 'L09' &&
           (() => {
             // Tanda baca langsung sesudah rumpang menempel ke rumpang supaya tidak yatim di awal baris baru.
-            const afterLead = /^[。、？！]+/u.exec(question.prompt.after)?.[0] ?? ''
+            const afterLead = /^[。、？！…]+/u.exec(question.prompt.after)?.[0] ?? ''
             const afterRest = question.prompt.after.slice(afterLead.length)
             return (
               <p className={styles.fillSentence}>
