@@ -1,6 +1,12 @@
 import { useState } from 'react'
 import type { SegmentedOption } from '@/components/app/Segmented'
-import { citiesOf, HIDDEN_CITIES } from '@/domain/city'
+import {
+  citiesOf,
+  HIDDEN_CITIES,
+  isUpcomingLevel,
+  UPCOMING_LEVELS,
+  type UpcomingLevel,
+} from '@/domain/city'
 import { course } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { useOpenCities } from './useOpenCities'
@@ -27,6 +33,7 @@ export function useCollectionCity({
 } = {}) {
   const { open, current } = useOpenCities()
   const [selected, setSelected] = useState<string>()
+  const [upcoming, setUpcoming] = useState<UpcomingLevel | null>(null)
   const options: CitySignOption[] = cities
     .filter((city) => open.has(city.id) || city.id === 'kobe' || stampedCities?.has(city.id))
     .map((city) => ({
@@ -49,19 +56,45 @@ export function useCollectionCity({
       ? selected
       : current
   const level = levelOf(value)
-  const levels = levelLabels.map((label) => ({
-    value: label,
-    label,
-    disabled: !openLevels.has(label),
-  }))
+  const activeLevel = upcoming ?? level
+  const levels: SegmentedOption<string>[] = [
+    ...levelLabels.map((label) => ({
+      value: label,
+      label,
+      disabled: !openLevels.has(label),
+    })),
+    ...UPCOMING_LEVELS.map((label) => ({
+      value: label,
+      label,
+      previewDescription: t.city.soon,
+    })),
+  ]
   const selectCity = (next: string) => {
-    if (next === value || !options.some((option) => option.value === next && canSelect(option)))
+    if (
+      !upcoming &&
+      (next === value || !options.some((option) => option.value === next && canSelect(option)))
+    )
       return
+    if (!options.some((option) => option.value === next && canSelect(option))) return
+    setUpcoming(null)
     setSelected(next)
     onCityChange?.()
   }
   const selectLevel = (next: string) => {
-    if (next === level || !openLevels.has(next)) return
+    if (isUpcomingLevel(next)) {
+      if (upcoming === next) return
+      setUpcoming(next)
+      onCityChange?.()
+      return
+    }
+    if (!openLevels.has(next)) return
+    if (next === level) {
+      if (upcoming !== null) {
+        setUpcoming(null)
+        onCityChange?.()
+      }
+      return
+    }
     const to =
       levelOf(current) === next
         ? current
@@ -76,13 +109,15 @@ export function useCollectionCity({
     open,
     value,
     city: cityOf(value),
+    upcomingLevel: upcoming,
     picker: {
-      level,
+      level: activeLevel,
       levels,
       selectLevel,
       value,
-      options: options.filter((option) => levelOf(option.value) === level),
+      options: upcoming ? [] : options.filter((option) => levelOf(option.value) === level),
       selectCity,
+      upcomingLevel: upcoming,
     },
   }
 }

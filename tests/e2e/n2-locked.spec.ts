@@ -10,11 +10,19 @@ const COPY = {
     soon: 'Segera hadir',
     invite: 'Mau ini cepat hadir? Yuk, bantu atum.',
     simulation: 'Simulasi N2 segera hadir.',
+    latsol: 'Latihan soal N2 segera hadir.',
+    collection: 'Materi N2 segera hadir.',
+    examTab: 'Ujian',
+    patternsTab: 'Pola',
   },
   en: {
     soon: 'Coming soon',
     invite: 'Want this sooner? Help atum out.',
     simulation: 'N2 simulation is coming soon.',
+    latsol: 'N2 practice sets are coming soon.',
+    collection: 'N2 content is coming soon.',
+    examTab: 'Exam',
+    patternsTab: 'Patterns',
   },
 } as const
 
@@ -91,6 +99,47 @@ for (const viewport of [
         await expect(
           page.getByRole('main').getByRole('heading', { level: 2 }).first(),
         ).toBeVisible()
+
+        // Latihan soal JLPT di tab Ulangan -> Ujian: N2 menampilkan Feed Atum.
+        await page.goto('/ulangan')
+        await page.getByRole('radio', { name: copy.examTab, exact: true }).click()
+        const hubN2 = page.getByRole('radio', { name: 'N2', exact: true })
+        await expect(hubN2).toHaveAccessibleDescription(copy.soon)
+        await hubN2.click()
+        await expect(page.getByText(copy.latsol, { exact: true })).toBeVisible()
+        await expect(page.getByText(copy.invite, { exact: true })).toBeVisible()
+        await expectNoHorizontalScroll(page)
+        await page.getByRole('button', { name: 'Feed Atum', exact: true }).click()
+        await expect(page).toHaveURL('/feed-atum')
+
+        // Tab Kata, Kanji, dan Pola: N2 menampilkan Feed Atum melalui CollectionPicker.
+        await page.goto('/kata')
+        const wordN2 = page.getByRole('radio', { name: 'N2', exact: true })
+        await expect(wordN2).toHaveAccessibleDescription(copy.soon)
+        await wordN2.click()
+        await expect(page.getByText(copy.collection, { exact: true })).toBeVisible()
+        await expect(page.getByText(copy.invite, { exact: true })).toBeVisible()
+        await expectNoHorizontalScroll(page)
+        await page.getByRole('button', { name: 'Feed Atum', exact: true }).click()
+        await expect(page).toHaveURL('/feed-atum')
+
+        await page.goto('/kana')
+        await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+        const kanjiN2 = page.getByRole('radio', { name: 'N2', exact: true })
+        await expect(kanjiN2).toHaveAccessibleDescription(copy.soon)
+        await kanjiN2.click()
+        await expect(page.getByText(copy.collection, { exact: true })).toBeVisible()
+        await expect(page.getByText(copy.invite, { exact: true })).toBeVisible()
+        await expectNoHorizontalScroll(page)
+
+        await page.goto('/ulangan')
+        await page.getByRole('radio', { name: copy.patternsTab, exact: true }).click()
+        const patternN2 = page.getByRole('radio', { name: 'N2', exact: true })
+        await expect(patternN2).toHaveAccessibleDescription(copy.soon)
+        await patternN2.click()
+        await expect(page.getByText(copy.collection, { exact: true })).toBeVisible()
+        await expect(page.getByText(copy.invite, { exact: true })).toBeVisible()
+        await expectNoHorizontalScroll(page)
       })
     }
   }
