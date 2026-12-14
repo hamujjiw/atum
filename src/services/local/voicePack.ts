@@ -63,10 +63,49 @@ const bytes = new Map<string, Promise<ArrayBuffer | null>>()
 const decoded = new Map<string, Promise<AudioBuffer | null>>()
 /** Klip yang sudah didekode, beserta detik suara pertamanya, supaya ketukan berikutnya langsung diputar. */
 const playable = new Map<string, Clip>()
-// Klip diambil sendiri lewat HTTP Range selama server mendukungnya. Permintaan pertama menguji dukungannya; yang
-// lain menunggu hasilnya supaya server yang mengabaikan Range tidak mengirim paket utuh berkali-kali.
-let ranges: boolean | null = null
-let probe: Promise<unknown> | null = null
+// Server produksi (Cloudflare Workers / Vite) mendukung HTTP Range secara paralel; baru turun ke unduh utuh
+// kalau server pernah membalas 200 alih-alih 206.
+let ranges = true
+
+/** Cache persisten browser untuk byte klip suara (termasuk request Range yang dilewati Service Worker). */
+const VOICE_CACHE = 'atum-voice-clips-v1'
+let cachePromise: Promise<Cache | null> | null = null
+
+function voiceCache(): Promise<Cache | null> {
+  if (typeof window === 'undefined' || !('caches' in window)) return Promise.resolve(null)
+  cachePromise ??= window.caches.open(VOICE_CACHE).catch(() => null)
+  return cachePromise
+}
+
+const cacheUrl = (pack: number, offset: number, length: number) =>
+  `https://atum.voice.cache/v1/${pack}/${offset}-${length}`
+
+async function readCache(
+  pack: number,
+  offset: number,
+  length: number,
+): Promise<ArrayBuffer | null> {
+  const cache = await voiceCache()
+  if (!cache) return null
+  try {
+    const hit = await cache.match(cacheUrl(pack, offset, length))
+    return hit ? await hit.arrayBuffer() : null
+  } catch {
+    return null
+  }
+}
+
+function writeCache(pack: number, offset: number, length: number, data: ArrayBuffer) {
+  void voiceCache().then((cache) => {
+    if (!cache) return
+    void cache
+      .put(
+        cacheUrl(pack, offset, length),
+        new Response(data.slice(0), { headers: { 'Content-Type': 'audio/mpeg' } }),
+      )
+      .catch(() => undefined)
+  })
+}
 
 export function hasClip(text: string, slow = false, speaker?: VoiceSpeaker): boolean {
   return Boolean(index?.clips[voiceKey(text, slow, speaker)])
@@ -95,30 +134,34 @@ function remember(pack: number, data: Promise<ArrayBuffer | null>) {
   })
 }
 
-/** Isi satu klip: dipotong dari paket yang sudah ada, atau diambil sendiri supaya tidak menunggu paketnya. */
+/** Isi satu klip: cek Cache API dulu (0 ms), lalu potong paket yang ada, atau ambil Range paralel. */
 async function clipBytes(
   pack: number,
   offset: number,
   length: number,
 ): Promise<ArrayBuffer | null> {
+  const cached = await readCache(pack, offset, length)
+  if (cached) return cached
   const url = packUrls.get(pack)
-  if (ranges === null && probe) await probe
   const whole = () => loadPack(pack).then((data) => data?.slice(offset, offset + length) ?? null)
-  if (ready.has(pack) || ranges === false || !url || url.startsWith('data:')) return whole()
-  const request = fetch(url, { headers: { Range: `bytes=${offset}-${offset + length - 1}` } })
-  if (ranges === null) probe ??= request.catch(() => null)
+  if (ready.has(pack) || !ranges || !url || url.startsWith('data:')) return whole()
   try {
-    const response = await request
+    const response = await fetch(url, {
+      headers: { Range: `bytes=${offset}-${offset + length - 1}` },
+    })
     if (response.status === 206) {
-      ranges = true
-      return await response.arrayBuffer()
+      const data = await response.arrayBuffer()
+      writeCache(pack, offset, length, data)
+      return data
     }
     if (!response.ok) return null
     // Server mengabaikan Range dan mengirim seluruh paket: simpan supaya tidak diunduh ulang.
     ranges = false
     const data = response.arrayBuffer().catch(() => null)
     if (!ready.has(pack)) remember(pack, data)
-    return (await data)?.slice(offset, offset + length) ?? null
+    const slice = (await data)?.slice(offset, offset + length) ?? null
+    if (slice) writeCache(pack, offset, length, slice)
+    return slice
   } catch {
     return whole()
   }
@@ -212,6 +255,9 @@ export function clipBuffer(
 ): Promise<Clip | null> {
   const key = voiceKey(text, slow, speaker)
   if (!index?.clips[key]) return Promise.resolve(null)
+  // Klip aktif yang diketuk pengguna selalu memotong antrean preload latar.
+  const queued = waiting.indexOf(key)
+  if (queued >= 0) waiting.splice(queued, 1)
   let buffer = decoded.get(key)
   if (!buffer) {
     // decodeAudioData melepas isi ArrayBuffer-nya, jadi yang didekode salinannya.
@@ -232,4 +278,20 @@ export function clipBuffer(
     }
     return clip
   })
+}
+
+/**
+ * Pra-dekode beberapa klip terdepan ke AudioBuffer sehingga ketukan pertama langsung berbunyi 0 ms
+ * tanpa menunggu decodeAudioData di tengah interaksi.
+ */
+export function predecodeVoice(context: AudioContext, clips: Iterable<ClipRef>, limit = 5) {
+  let count = 0
+  for (const { text, slow = false, speaker } of clips) {
+    if (count >= limit) break
+    const key = voiceKey(text, slow, speaker)
+    if (!index?.clips[key]) continue
+    count += 1
+    if (playable.has(key) || decoded.has(key)) continue
+    void clipBuffer(context, text, slow, speaker)
+  }
 }

@@ -7,6 +7,7 @@ import { store } from './store'
 import {
   clipBuffer,
   hasClip,
+  predecodeVoice,
   preloadVoice,
   readyClip,
   voiceSpeaker,
@@ -55,6 +56,7 @@ let pendingSpeak: ReturnType<typeof setTimeout> | undefined
 let currentSource: AudioBufferSourceNode | null = null
 let playToken = 0
 let speaking = false
+let lastPreloaded: ClipRef[] = []
 const speakingListeners = new Set<() => void>()
 let music: Music | null = null
 
@@ -226,6 +228,7 @@ if (webAudio) {
       } catch {
         // Tanpa buffer hening resume() tetap dicoba.
       }
+      if (lastPreloaded.length > 0) predecodeVoice(ctx, lastPreloaded, 5)
     }
   }
   for (const type of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'])
@@ -337,7 +340,9 @@ export const audioService: AudioService = {
       const clip = clipFor(text, false, speaker)
       if (typeof clip === 'object' && (clip.speaker === 'kana' || !device)) clips.push(clip)
     }
+    lastPreloaded = clips.slice(0, 8)
     preloadVoice(clips)
+    if (context && context.state !== 'closed') predecodeVoice(context, lastPreloaded, 5)
   },
 
   play(original, options) {
