@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import player from '@/components/player/Player.module.css'
 import { Segmented } from '@/components/app/Segmented'
-import { Button, Cat, Icon, IconButton, ProgressBar } from '@/components/ui'
+import { Button, Icon, IconButton, ProgressBar } from '@/components/ui'
 import {
   buildFlashDeck,
   FLASH_BONUS_SECONDS,
@@ -21,6 +21,7 @@ import { itemsById } from '@/services/local/contentService'
 import type { FlashOutcome } from '@/services/types'
 import { t } from '@/strings'
 import { HabitScreen } from '../lesson/Summary'
+import { FlashResult } from './FlashResult'
 import styles from './Flash.module.css'
 
 /** Jeda singkat memperlihatkan benar atau salah sebelum soal berikutnya. */
@@ -74,6 +75,9 @@ export function FlashChallenge() {
 
   const start = () => {
     const deck = buildFlashDeck(srs.items, itemsById, scope, audioService.hasVoice)
+    audioService.preload(
+      deck.flatMap((entry) => ('audioText' in entry && entry.audioText ? [entry.audioText] : [])),
+    )
     finishing.current = false
     setOutcome(null)
     setStreakShown(false)
@@ -125,37 +129,25 @@ export function FlashChallenge() {
     )
     if (streakShown) return <HabitScreen stack outcome={outcome} actions={exit} />
     return (
-      <div className={cx(player.screen, styles.result)}>
-        <div className={styles.resultBody}>
-          <Cat mood={outcome.record ? 'cheer' : 'happy'} size={132} label="" />
-          <span className={styles.kicker}>
-            {outcome.record ? t.review.flash.recordTitle : t.review.flash.doneTitle}
-          </span>
-          <span className={styles.bigScore}>{run.score}</span>
-          <span className={styles.muted}>{t.review.flash.result(run.score)}</span>
-          <span className={styles.muted}>
-            {outcome.record && outcome.previousBest > 0
-              ? t.review.flash.previous(outcome.previousBest)
-              : t.review.flash.best(Math.max(outcome.previousBest, run.score))}
-            {' · '}+{outcome.xpGained} XP
-          </span>
-        </div>
-        <div className={player.foot}>
-          {outcome.streak.increased ? (
+      <FlashResult
+        score={run.score}
+        outcome={outcome}
+        actions={
+          outcome.streak.increased ? (
             <Button block onClick={() => setStreakShown(true)} autoFocus>
               {t.common.continue}
             </Button>
           ) : (
             exit
-          )}
-        </div>
-      </div>
+          )
+        }
+      />
     )
   }
 
   if (!run || !question) {
     return (
-      <div className={player.screen}>
+      <div className={cx(player.screen, styles.introScreen)}>
         <div className={player.top}>
           <IconButton icon="close" label={t.common.close} onClick={leave} />
         </div>
@@ -177,10 +169,12 @@ export function FlashChallenge() {
           />
           <p className={styles.muted}>{t.review.flash.scopeNote}</p>
         </div>
-        <div className={player.foot}>
-          <Button block onClick={start}>
-            {t.review.flash.start}
-          </Button>
+        <div className={player.dock}>
+          <div className={player.foot}>
+            <Button block onClick={start}>
+              {t.review.flash.start}
+            </Button>
+          </div>
         </div>
       </div>
     )
@@ -188,7 +182,7 @@ export function FlashChallenge() {
 
   const seconds = Math.ceil(left / 1000)
   return (
-    <div className={player.screen}>
+    <div className={cx(player.screen, player.centerExercises, styles.activeScreen)}>
       <div className={player.top}>
         <IconButton icon="close" label={t.common.close} onClick={leave} />
         <div className={styles.timer}>
@@ -222,7 +216,7 @@ export function FlashChallenge() {
           checked={picked !== null}
           selected={picked}
           onSelect={answer}
-          autoAudio={question.type === 'L02' && autoAudio}
+          autoAudio={(question.type === 'L02' || question.type === 'L03') && autoAudio}
         />
       </div>
     </div>

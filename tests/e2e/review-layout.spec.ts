@@ -43,25 +43,10 @@ for (const account of ['new', 'migrated'] as Account[]) {
       await ace.click()
       await expect(greeting).toContainText('Ayo latihan! Aku siap heboh kalau kamu benar.')
       await expect(greeting).not.toContainText(/\d/)
-      const vocabulary = main.getByRole('heading', { name: 'Kosakatamu' })
-      await expect(vocabulary).toBeInViewport()
-      const bounds = (await vocabulary.boundingBox())!
-      // Bilah statistik bersama juga tampil di tab Ulangan sejak e8428ce9 (aturan pemilik, 29 November 2026),
-      // jadi Kosakatamu turun sedikit (443 px); tetap di separuh atas layar 660 px. Segmen Ulangan | Ujian
-      // (disetujui pemilik 2 Desember 2026, docs/Rancangan_Ujian_atum.md bagian 6) menambah tingginya sendiri
-      // beserta jaraknya dari judul; hanya tambahan itu yang dikecualikan dari batas.
-      const title = (await main.getByRole('heading', { level: 1, name: 'Ulangan' }).boundingBox())!
-      const segment = (await main
-        .getByRole('radiogroup', { name: 'Ulangan atau ujian' })
-        .boundingBox())!
-      const segmentShift = segment.y + segment.height - (title.y + title.height)
-      expect(segmentShift).toBeLessThan(70)
-      expect(bounds.y + bounds.height - segmentShift).toBeLessThan(460)
-      await expect(main.getByRole('button', { name: /Pasangkan cepat/ })).toBeHidden()
-
-      const practice = main.locator('summary', { hasText: 'Latihan pilihan' })
-      await practice.focus()
-      await page.keyboard.press('Enter')
+      // Standar Produk bagian 5 (docs/Standar_Kualitas_Produk_atum.md):
+      // Mode latihan tampil langsung sebagai grid 2 kolom (tidak disembunyikan di <details>),
+      // grafik Hafalanmu dipromosikan di atas daftar Kosakatamu, dan Kosakatamu punya kolom cari.
+      await expect(main.getByRole('heading', { name: 'Latihan pilihan' })).toBeVisible()
       for (const name of [
         'Kata lemah',
         'Latihan dengar',
@@ -75,10 +60,13 @@ for (const account of ['new', 'migrated'] as Account[]) {
         expect(await mode.evaluate((button) => getComputedStyle(button).boxShadow)).not.toBe('none')
         expect((await mode.boundingBox())!.height).toBeGreaterThanOrEqual(44)
       }
-      await expect(main.getByText('Yang paling sering salah', { exact: true })).toHaveCount(0)
-      await expect(main.getByText('Dengar, lalu pilih katanya', { exact: true })).toHaveCount(0)
-      await practice.click()
-      await expect(vocabulary).toBeInViewport()
+      const levels = main.getByRole('heading', { name: 'Hafalanmu' })
+      const vocabulary = main.getByRole('heading', { name: 'Kosakatamu' })
+      await expect(levels).toBeVisible()
+      await expect(vocabulary).toBeVisible()
+      expect((await levels.boundingBox())!.y).toBeLessThan((await vocabulary.boundingBox())!.y)
+      const search = main.getByRole('searchbox', { name: 'Cari kosakata' })
+      await expect(search).toBeVisible()
       for (const filter of await main.getByRole('radio').all()) {
         const target = (await filter.boundingBox())!
         expect(target.width).toBeGreaterThanOrEqual(44)
@@ -88,7 +76,6 @@ for (const account of ['new', 'migrated'] as Account[]) {
       await expect(main.getByRole('button', { name: 'Lihat semua (20)' })).toBeVisible()
       await main.getByRole('button', { name: 'Lihat semua (20)' }).click()
       await expect(main.getByRole('button', { name: 'Lihat lebih sedikit' })).toBeVisible()
-      await expect(main.getByRole('heading', { name: 'Tingkat hafalan' })).toBeVisible()
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
       ).toBe(true)
@@ -134,7 +121,7 @@ for (const account of ['new', 'migrated'] as Account[]) {
     await expect(main.getByRole('button', { name: 'Mulai ulangan', exact: true })).toHaveCount(0)
     const next = main.getByRole('button', { name: 'Lanjut belajar', exact: true })
     await expect(next).toBeInViewport()
-    await expect(main.getByRole('heading', { name: 'Kosakatamu' })).toBeInViewport()
+    await expect(main.getByRole('heading', { name: 'Kosakatamu' })).toBeVisible()
     await next.click()
     await expect(page).toHaveURL(/\/belajar$/)
   })

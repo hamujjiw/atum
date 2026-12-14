@@ -43,22 +43,27 @@ export function JlptRoute() {
         <IconButton icon="close" label={t.common.close} onClick={() => navigate('/ulangan')} />
       </header>
       <main className={hub.jlptMain}>
-        <h1 className={styles.title}>{t.exam.jlptTitle}</h1>
-        <Segmented<JlptLevel>
-          label={t.exam.jlptLevelLabel}
-          value={level}
-          options={LEVELS.map((value) => ({
-            value,
-            label: value,
-            ...(isUpcomingLevel(value) && { previewDescription: t.city.soon }),
-          }))}
-          onChange={setLevel}
-        />
+        <div className={hub.jlptHead}>
+          <h1 className={styles.title}>{t.exam.jlptTitle}</h1>
+          <Segmented<JlptLevel>
+            className={hub.jlptSeg}
+            label={t.exam.jlptLevelLabel}
+            value={level}
+            options={LEVELS.map((value) => ({
+              value,
+              label: value,
+              ...(isUpcomingLevel(value) && { previewDescription: t.city.soon }),
+            }))}
+            onChange={setLevel}
+          />
+        </div>
         {simLevel && ready ? (
-          <>
+          <div className={hub.jlptGrid}>
             <LatsolBlock level={simLevel} />
-            <SimulationPanel key={simLevel} level={simLevel} />
-          </>
+            <div className={hub.simCard}>
+              <SimulationPanel key={simLevel} level={simLevel} />
+            </div>
+          </div>
         ) : (
           <section className={hub.soon}>
             <Cat mascot="atum" mood="sleep" size={128} label="" />
@@ -83,9 +88,12 @@ function LatsolBlock({ level }: { level: LatsolLevel }) {
   const navigate = useNavigate()
   return (
     <section className={hub.latsol} aria-labelledby="latsol-title">
-      <h2 id="latsol-title" className={hub.cardTitle}>
-        {t.latsol.title}
-      </h2>
+      <div className={hub.latsolHead}>
+        <h2 id="latsol-title" className={hub.cardTitle}>
+          {t.latsol.title}
+        </h2>
+        <p className={hub.meta}>{t.latsol.subtitle}</p>
+      </div>
       <DrillGrid>
         {LATSOL_TYPES.map((type) => (
           <DrillTile

@@ -1113,6 +1113,8 @@ export const t = {
     title: 'Ulangan',
     readyNow: 'Siap diulang sekarang',
     count: (count: number) => `${count} item`,
+    dueMeta: (weak: number) =>
+      weak > 0 ? `${weak} butuh latihan · ~10 soal per sesi` : 'Siap diulang · ~10 soal per sesi',
     doneTitle: 'Semua beres',
     emptyTitle: 'Belum ada ulangan',
     emptyHint: 'Selesaikan satu pelajaran dulu.',
@@ -1144,6 +1146,8 @@ export const t = {
       seconds: (count: number) => `${count} detik`,
       timeLabel: 'Sisa waktu',
       score: 'Skor',
+      bestLabel: 'Terbaik',
+      xpLabel: 'XP',
       bonus: (seconds: number) => `+${seconds} detik`,
       doneTitle: 'Waktu habis!',
       recordTitle: 'Rekor baru!',
@@ -1164,6 +1168,9 @@ export const t = {
     wordsCount: (count: number) => `${count} dipelajari`,
     filters: { all: 'Semua', vocab: 'Kata', pattern: 'Pola', weak: 'Lemah' },
     filterLabel: 'Saring kosakata',
+    searchPlaceholder: 'Cari kata atau arti...',
+    searchLabel: 'Cari kosakata',
+    clearSearch: 'Hapus pencarian',
     wordsEmpty: 'Belum ada yang cocok di sini.',
     showAll: (count: number) => `Lihat semua (${count})`,
     showLess: 'Lihat lebih sedikit',
@@ -1173,6 +1180,7 @@ export const t = {
 
   latsol: {
     title: 'Latihan soal',
+    subtitle: '10 soal · tanpa batas waktu',
     types: {
       kosakata: 'Kosakata',
       tatabahasa: 'Tata bahasa',

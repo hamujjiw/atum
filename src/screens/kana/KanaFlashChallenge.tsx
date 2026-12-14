@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import player from '@/components/player/Player.module.css'
-import { Button, Cat, Icon, IconButton, ProgressBar } from '@/components/ui'
+import { Button, Icon, IconButton, ProgressBar } from '@/components/ui'
 import type { ChoiceQuestion } from '@/domain/content'
 import { FLASH_BONUS_SECONDS, FLASH_SECONDS, flashBonus } from '@/domain/flash'
 import { buildKanaFlashDeck, kanaFlashAvailable, kanaFlashKey } from '@/domain/kanaSession'
@@ -14,6 +14,7 @@ import { audioService, progressService } from '@/services'
 import { itemsById, kanaTable } from '@/services/local/contentService'
 import type { FlashOutcome } from '@/services/types'
 import { t } from '@/strings'
+import { FlashResult } from '../review/FlashResult'
 import styles from '../review/Flash.module.css'
 import { scriptOf } from './script'
 
@@ -85,6 +86,13 @@ export function KanaFlashChallenge() {
       parsed === 'kanji'
         ? buildKanjiFlashDeck(itemsById, srs.items)
         : buildKanaFlashDeck(kanaTable, parsed, srs.items, itemsById, audioService.hasLetter)
+    audioService.preload(
+      deck.flatMap((entry) =>
+        'audioText' in entry && entry.audioText
+          ? [parsed === 'kanji' ? entry.audioText : { text: entry.audioText, speaker: 'kana' }]
+          : [],
+      ),
+    )
     finishing.current = false
     setOutcome(null)
     setPicked(null)
@@ -124,30 +132,20 @@ export function KanaFlashChallenge() {
 
   if (outcome && run) {
     return (
-      <div className={cx(player.screen, styles.result)}>
-        <div className={styles.resultBody}>
-          <Cat mood={outcome.record ? 'cheer' : 'happy'} size={132} label="" />
-          <span className={styles.kicker}>
-            {outcome.record ? t.review.flash.recordTitle : t.review.flash.doneTitle}
-          </span>
-          <span className={styles.bigScore}>{run.score}</span>
-          <span className={styles.muted}>{t.review.flash.result(run.score)}</span>
-          <span className={styles.muted}>
-            {outcome.record && outcome.previousBest > 0
-              ? t.review.flash.previous(outcome.previousBest)
-              : t.review.flash.best(Math.max(outcome.previousBest, run.score))}
-            {' · '}+{outcome.xpGained} XP
-          </span>
-        </div>
-        <div className={player.foot}>
-          <Button block onClick={start} autoFocus>
-            {t.review.flash.again}
-          </Button>
-          <Button block variant="ghost" onClick={back}>
-            {t.review.flash.back}
-          </Button>
-        </div>
-      </div>
+      <FlashResult
+        score={run.score}
+        outcome={outcome}
+        actions={
+          <>
+            <Button block onClick={start} autoFocus>
+              {t.review.flash.again}
+            </Button>
+            <Button block variant="ghost" onClick={back}>
+              {t.review.flash.back}
+            </Button>
+          </>
+        }
+      />
     )
   }
 
@@ -218,7 +216,7 @@ export function KanaFlashChallenge() {
           checked={picked !== null}
           selected={picked}
           onSelect={answer}
-          autoAudio={question.type === 'L02' && autoAudio}
+          autoAudio={(question.type === 'L02' || question.type === 'L03') && autoAudio}
         />
       </div>
     </div>

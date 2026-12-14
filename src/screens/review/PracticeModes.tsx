@@ -25,14 +25,13 @@ export function PracticeModes({ now }: { now: number }) {
   const best = progress.lessons[FLASH_KEY]?.bestAccuracy ?? 0
 
   return (
-    <details className={styles.modes}>
-      <summary className={styles.modesToggle}>
+    <section className={styles.modes} aria-labelledby="practice-title">
+      <div className={page.cardHead}>
         <h2 id="practice-title" className={page.cardTitle}>
           {t.review.practiceTitle}
         </h2>
-        <Icon name="chevronRight" size={20} className={styles.disclosureIcon} />
-      </summary>
-      <div className={styles.modeList}>
+      </div>
+      <div className={styles.modeGrid}>
         {MODES.map((mode) => {
           const size = practiceSize(mode.kind, srs.items, itemsById, now)
           const copy = t.review.modes[mode.kind]
@@ -47,7 +46,7 @@ export function PracticeModes({ now }: { now: number }) {
             >
               <span className={styles.modeContent}>
                 <span className={cx(styles.modeIcon, styles[mode.tone])}>
-                  <Icon name={size === 0 ? 'lock' : mode.icon} size={22} />
+                  <Icon name={size === 0 ? 'lock' : mode.icon} size={20} />
                 </span>
                 <span className={styles.modeText}>
                   <span className={styles.modeName}>{copy.name}</span>
@@ -55,21 +54,20 @@ export function PracticeModes({ now }: { now: number }) {
                     <span className={styles.modeDetail}>{t.review.modeLocked(MIN_WORDS)}</span>
                   )}
                 </span>
-                {size > 0 && <Icon name="chevronRight" size={20} />}
               </span>
             </Button>
           )
         })}
         <Button
           type="button"
-          className={styles.mode}
+          className={cx(styles.mode, styles.modeWide)}
           variant="secondary"
           disabled={!flash}
           onClick={() => navigate('/ulangan/kilat')}
         >
           <span className={styles.modeContent}>
             <span className={cx(styles.modeIcon, styles.toneDone)}>
-              <Icon name={flash ? 'bolt' : 'lock'} size={22} />
+              <Icon name={flash ? 'bolt' : 'lock'} size={20} />
             </span>
             <span className={styles.modeText}>
               <span className={styles.modeName}>{t.review.flash.name}</span>
@@ -79,10 +77,10 @@ export function PracticeModes({ now }: { now: number }) {
                 </span>
               )}
             </span>
-            {flash && <Icon name="chevronRight" size={20} />}
+            {flash && <Icon name="chevronRight" size={20} className={styles.modeArrow} />}
           </span>
         </Button>
       </div>
-    </details>
+    </section>
   )
 }
