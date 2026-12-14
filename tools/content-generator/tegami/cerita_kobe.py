@@ -74,7 +74,7 @@ STORIES = [
             },
         ],
         'questions': [
-            {'prompt': 'Kapan sampah bakar dibuang?', 'prompt_en': 'When does burnable trash go out?',
+            {'prompt': 'Kapan sampah bisa dibakar dibuang?', 'prompt_en': 'When does burnable trash go out?',
              'answer': ('Senin dan Kamis', 'Monday and Thursday'),
              'wrong': [('Hari Rabu', 'Wednesday'), ('Setiap malam', 'Every night')]},
             {'prompt': 'Sampah dikeluarkan kapan?', 'prompt_en': 'When is trash put out?',

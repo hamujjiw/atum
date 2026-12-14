@@ -272,7 +272,7 @@ def _s_yoru(s):
 
 # ---------- Pelajaran 2: aturannya begitu ----------
 gomi = word('gomi', 'ごみ', meaning='sampah', english='trash', emoji='🗑️')
-moerugomi = word('moerugomi', 'もえるごみ', meaning='sampah bakar', english='burnable trash', emoji='🔥')
+moerugomi = word('moerugomi', 'もえるごみ', meaning='sampah bisa dibakar', english='burnable trash', emoji='🔥')
 shigengomi = word('shigengomi', 'しげんごみ', meaning='sampah daur ulang', english='recyclables', emoji='♻️')
 bin_ = word('bin', 'びん', meaning='botol kaca', english='glass bottle', emoji='🍾')
 kan = word('kan', 'かん', meaning='kaleng', english='can', emoji='🥫')
@@ -284,7 +284,7 @@ GOMI_ASA = S('ごみは朝八時までに出すことになっています。', 
              'The rule is to put the trash out by eight in the morning.', [NATTEIRU])
 MOERU_YOUBI = S('もえるごみは月曜日と木曜日です。', 'Sampah bakar dibuang hari Senin dan Kamis.',
                 'Burnable trash goes out on Mondays and Thursdays.')
-MOERU_ITSU = S('もえるごみはいつですか。', 'Kapan jadwal sampah bakar?', 'When is burnable trash day?')
+MOERU_ITSU = S('もえるごみはいつですか。', 'Kapan jadwal sampah bisa dibakar?', 'When is burnable trash day?')
 GOMI_YORU_Q = S('よる、ごみを出してもいいですか。', 'Apakah saya boleh mengeluarkan sampah malam hari?',
                 'Can I put the trash out at night?', [KA])
 IIE_ASA = S('いいえ、朝出すことになっています。', 'Tidak, aturannya dikeluarkan pagi hari.',
@@ -379,7 +379,7 @@ kanji('燃', 'membakar', 'burn', 'ネン', 'も(える)')
 end_unit()
 
 # Papan lingkungan Kobe yang kanjinya sudah diajarkan di tahap ini.
-sign('燃えるごみ', 'もえるごみ', 'sampah bakar', 'burnable trash', 'jalan')
+sign('燃えるごみ', 'もえるごみ', 'sampah bisa dibakar', 'burnable trash', 'jalan')
 sign('静かに', 'しずかに', 'harap tenang', 'please be quiet', 'jalan')
 
 stage_exam(22)

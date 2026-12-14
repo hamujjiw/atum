@@ -1098,6 +1098,21 @@ if (existsSync(voiceIndex)) {
     )
 }
 
+// Papan jalan tidak boleh punya duplikat jp dan artinya harus wajar dalam bahasa Indonesia.
+{
+  const signs = JSON.parse(readFileSync('content/signs.json', 'utf8')).signs ?? []
+  const seenSigns = new Set()
+  const dupSigns = []
+  for (const sign of signs) {
+    if (seenSigns.has(sign.jp)) dupSigns.push(sign.jp)
+    seenSigns.add(sign.jp)
+  }
+  if (dupSigns.length) {
+    console.error(`Galat: duplikat papan di content/signs.json (${dupSigns.join(', ')}).`)
+    process.exitCode = 1
+  }
+}
+
 // Salinan lisensi yang disajikan halaman Tentang harus sama dengan berkas sumbernya di akar repo.
 for (const [source, copy] of [
   ['LICENSE', 'public/licenses/atum-code.txt'],
