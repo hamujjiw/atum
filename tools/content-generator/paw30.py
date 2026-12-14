@@ -2,8 +2,8 @@ import paw29  # noqa: F401  kata Paw 29 terdaftar lebih dulu
 from pawkit import Paw, carrier, match, step, text, understand, word
 
 
-def form(key, jp, id, en, *spellings):
-    return {**word(key, jp, id, en, *spellings), 'form': True}
+def form(key, jp, id, en, *spellings, new_sense=False):
+    return {**word(key, jp, id, en, *spellings, new_sense=new_sense), 'form': True}
 
 
 WORDS = [
@@ -18,7 +18,7 @@ WORDS = [
     word('peace-park', 'へいわこうえん', 'Taman Perdamaian', 'Peace Park', '平和公園'),
     word('once-t', 'いちど', 'satu kali, sekali', 'once', '一度'),
     word('many-times', 'なんかいも', 'berkali-kali', 'many times', '何回も'),
-    word('toki', 'とき', 'saat, ketika', 'when, at the time', '時'),
+    word('toki', 'とき', 'saat, ketika', 'when, at the time', '時', new_sense=True),
     word('line-up', 'ならぶ', 'mengantre, berbaris', 'to line up', '並ぶ'),
     word('naru-v', 'なる', 'menjadi', 'to become'),
     form('naru-masu', 'なります', 'menjadi (sopan)', 'become (polite)'),
@@ -27,7 +27,7 @@ WORDS = [
     form('eat-ta', 'たべた', 'makan (bentuk た)', 'ate (た-form)', '食べた'),
     form('see-ta', 'みた', 'melihat (bentuk た)', 'saw (た-form)', '見た'),
     form('climb-ta', 'のぼった', 'mendaki (bentuk た)', 'climbed (た-form)', '登った'),
-    form('wear-ta', 'きた', 'memakai baju (bentuk た)', 'wore (た-form)', '着た'),
+    form('wear-ta', 'きた', 'memakai baju (bentuk た)', 'wore (た-form)', '着た', new_sense=True),
     form('enter-ta', 'はいった', 'masuk (bentuk た)', 'entered (た-form)', '入った'),
     form('make-ta', 'つくった', 'membuat (bentuk た)', 'made (た-form)', '作った'),
     form('read-ta', 'よんだ', 'membaca (bentuk た)', 'read (た-form)', '読んだ'),

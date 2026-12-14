@@ -306,7 +306,7 @@ def s6(kanji):
           ['sanjuppun', 'kawaru'], [
               ('{season}ごとに{river}の{color}が{kawarimasu}', 'Setiap musim, warna sungai berganti.', 'The color of the river changes every season.'),
               ('{sanjuppun}ごとに{bus}が{come-masu}', 'Bus datang setiap tiga puluh menit.', 'A bus comes every thirty minutes.'),
-              ('{station}ごとに{train}が{stop-masu-intr}', 'Keretanya berhenti di setiap stasiun.', 'The train stops at every station.'),
+              ('{station}ごとに{train}が{stop-masu}', 'Keretanya berhenti di setiap stasiun.', 'The train stops at every station.'),
               ('{season}ごとに{wagashi}が{kawaru}そうです', 'Katanya kue Jepangnya berganti setiap musim.', 'I hear the sweets change every season.'),
               ('{room}ごとに{window}があります', 'Setiap kamar punya jendela.', 'Every room has a window.'),
           ])

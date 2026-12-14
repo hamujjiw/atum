@@ -2,15 +2,15 @@ import paw03  # noqa: F401  kata Paw 03 terdaftar lebih dulu
 from pawkit import Paw, carrier, match, step, text, understand, word
 
 
-def form(key, jp, id, en, *spellings, extension=False):
-    return {**word(key, jp, id, en, *spellings, extension=extension), 'form': True}
+def form(key, jp, id, en, *spellings, extension=False, new_sense=False):
+    return {**word(key, jp, id, en, *spellings, extension=extension, new_sense=new_sense), 'form': True}
 
 
 NUMBERS = [
     word('zero', 'ゼロ', 'nol', 'zero', '0'),
     word('one', 'いち', 'satu', 'one', '一', '1'),
     word('two', 'に', 'dua', 'two', '二', '2'),
-    word('three', 'さん', 'tiga', 'three', '三', '3'),
+    word('three', 'さん', 'tiga', 'three', '三', '3', new_sense=True),
     word('four', 'よん', 'empat', 'four', '四', 'し', '4'),
     word('five', 'ご', 'lima', 'five', '五', '5'),
     word('six', 'ろく', 'enam', 'six', '六', '6'),
@@ -29,11 +29,11 @@ TSU = [
     form('nanatsu', 'ななつ', 'tujuh (buah)', 'seven (things)', '七つ', '7つ'),
     form('yattsu', 'やっつ', 'delapan (buah)', 'eight (things)', '八つ', '8つ'),
     form('kokonotsu', 'ここのつ', 'sembilan (buah)', 'nine (things)', '九つ', '9つ'),
-    form('too', 'とお', 'sepuluh (buah)', 'ten (things)', '十'),
+    form('too', 'とお', 'sepuluh (buah)', 'ten (things)', '十', new_sense=True),
 ]
 COUNTERS = [
     form('mai', 'まい', 'lembar (benda tipis)', 'sheets (flat things)', '枚'),
-    form('hon-counter', 'ほん', 'batang (benda panjang)', 'long things (counter)', '本'),
+    form('hon-counter', 'ほん', 'batang (benda panjang)', 'long things (counter)', '本', new_sense=True),
     form('ippon', 'いっぽん', 'satu batang', 'one long thing', '一本', '1本'),
     form('sanbon', 'さんぼん', 'tiga batang', 'three long things', '三本', '3本'),
     form('nin', 'にん', 'orang (hitungan)', 'people (counter)', '人'),
@@ -44,7 +44,7 @@ EXTRA_COUNTERS = [
     form('ko', 'こ', 'buah (benda kecil)', 'small things (counter)', '個', extension=True),
     form('dai', 'だい', 'unit (mesin)', 'machines (counter)', '台', extension=True),
     form('hiki', 'ひき', 'ekor (hewan kecil)', 'small animals (counter)', '匹', extension=True),
-    form('hai-counter', 'はい', 'gelas atau mangkuk', 'cups or bowls (counter)', '杯', extension=True),
+    form('hai-counter', 'はい', 'gelas atau mangkuk', 'cups or bowls (counter)', '杯', extension=True, new_sense=True),
     form('satsu', 'さつ', 'buku (hitungan)', 'books (counter)', '冊', extension=True),
 ]
 THINGS = [

@@ -2,8 +2,8 @@ import paw30  # noqa: F401  kata Paw 30 terdaftar lebih dulu
 from pawkit import Paw, carrier, match, step, text, understand, word
 
 
-def form(key, jp, id, en, *spellings):
-    return {**word(key, jp, id, en, *spellings), 'form': True}
+def form(key, jp, id, en, *spellings, new_sense=False):
+    return {**word(key, jp, id, en, *spellings, new_sense=new_sense), 'form': True}
 
 
 WORDS = [
@@ -20,7 +20,7 @@ WORDS = [
     word('again-adv', 'また', 'lagi', 'again'),
     word('later-adv', 'あとで', 'nanti, sesudahnya', 'later', '後で'),
     form('come-nai', 'こない', 'tidak datang (bentuk ない)', 'not come (ない-form)', '来ない'),
-    form('do-ta', 'した', 'melakukan (bentuk た)', 'did (た-form)'),
+    form('do-ta', 'した', 'melakukan (bentuk た)', 'did (た-form)', new_sense=True),
     form('watch-ta', 'みたよ', 'sudah menonton, lho (santai)', 'watched, you know (casual)', '見たよ'),
     form('buy-ta', 'かった', 'membeli (bentuk た)', 'bought (た-form)', '買った'),
     form('drink-ta', 'のんだ', 'minum (bentuk た)', 'drank (た-form)', '飲んだ'),

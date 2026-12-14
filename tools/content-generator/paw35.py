@@ -11,7 +11,6 @@ WORDS = [
     word('think-v', 'おもう', 'berpikir, merasa', 'to think', '思う'),
     word('news-n', 'ニュース', 'berita', 'news'),
     word('opinion-n', 'いけん', 'pendapat', 'opinion', '意見'),
-    word('true-na', 'ほんとう', 'benar, sungguh', 'true, really', '本当'),
     word('study-abroad', 'りゅうがく', 'kuliah di luar negeri', 'studying abroad', '留学'),
     word('probably', 'たぶん', 'mungkin, barangkali', 'probably, maybe', '多分'),
     word('deshou', 'でしょう', '..., kan? / mungkin ...', '..., right? / probably'),
@@ -23,7 +22,6 @@ WORDS = [
     form('say-masu', 'いいます', 'berkata (sopan)', 'say (polite)', '言います'),
     form('say-mashita', 'いいました', 'telah berkata (sopan)', 'said (polite)', '言いました'),
     form('say-te-imasu', 'いっています', 'sedang berkata (sopan)', 'is saying (polite)', '言っています'),
-    form('rain-fall-plain', 'ふる', 'turun (hujan/salju, biasa)', 'fall (rain/snow, plain)', '降る'),
     form('rain-not-fall', 'ふらない', 'tidak turun (hujan, biasa)', 'not fall (rain, plain)', '降らない'),
     form('not-tasty-plain', 'おいしくない', 'tidak enak (biasa)', 'not tasty (plain)'),
     form('will-become-cold', 'さむくなる', 'akan menjadi dingin (biasa)', 'will get cold (plain)', '寒くなる'),
@@ -46,7 +44,7 @@ CARRIERS += [
     carrier('言', 'say-v', 'い'),
 ]
 
-OMOU_RAIN = L('{tomorrow}は{rain}が{rain-fall-plain}と{think-masu}', 'Menurut saya besok turun hujan.',
+OMOU_RAIN = L('{tomorrow}は{rain}が{fall-v}と{think-masu}', 'Menurut saya besok turun hujan.',
               'I think it will rain tomorrow.', 'to-omou')
 OMOU_NO_RAIN = L('{tomorrow}は{rain}が{rain-not-fall}と{think-masu}', 'Menurut saya besok tidak turun hujan.',
                  'I do not think it will rain tomorrow.', 'to-omou')
@@ -64,7 +62,7 @@ OMOU_USEFUL = L('{japanese-lang}は{useful-na}と{think-masu}', 'Menurut saya ba
                 'I think Japanese is useful.', 'to-omou')
 ASK_OPINION = L('{this-n}{design-n}{about-n}、{dou}{think-masu}か', 'Bagaimana pendapatmu tentang desain ini?',
                 'What do you think about this design?', 'to-omou')
-ANS_OPINION = L('{true-na}に{awesome}と{think-masu}', 'Menurut saya benar-benar keren.',
+ANS_OPINION = L('{really}に{awesome}と{think-masu}', 'Menurut saya benar-benar keren.',
                 'I think it is really awesome.', 'to-omou')
 OPINION_PLAIN = L('{opinion-n}を{think-v}、{say-v}。{not-tasty-plain}と{think-masu}',
                   'Memikirkan dan mengatakan pendapat; merasa tidak enak.',
@@ -99,11 +97,11 @@ DESHOU_YES = L('{yes}、{very}{hot-weather}です', 'Ya, sangat panas.',
                'Yes, it is very hot.', None)
 
 GROUPS = {
-    'op-base': ['say-v', 'think-v', 'news-n', 'opinion-n', 'true-na'],
+    'op-base': ['say-v', 'think-v', 'news-n', 'opinion-n'],
     'op-info': ['study-abroad', 'probably', 'deshou', 'weather-forecast'],
     'op-extra': ['design-n', 'useful-na', 'about-n'],
     'op-masu': ['think-masu', 'say-masu', 'say-mashita', 'say-te-imasu'],
-    'op-plain': ['rain-fall-plain', 'rain-not-fall', 'not-tasty-plain', 'will-become-cold'],
+    'op-plain': ['rain-not-fall', 'not-tasty-plain', 'will-become-cold'],
 }
 
 PAW35 = P.build([
@@ -118,7 +116,7 @@ PAW35 = P.build([
         understand('om-read', 'read', [OMOU_NO_RAIN], [OMOU_COME_NAI], [OMOU_GET_COLD]),
         understand('om-more', 'read', [OMOU_USEFUL], [OMOU_MIYAJIMA], [OPINION_PLAIN]),
         P.carrier('carrier-iu', 'say-v', ['say-v', 'speak-v', 'listen-v']),
-        P.write('om-rain-guided', 'to-omou', '{tomorrow}は{rain}が{rain-fall-plain}と{think-masu}',
+        P.write('om-rain-guided', 'to-omou', '{tomorrow}は{rain}が{fall-v}と{think-masu}',
                 'Bilang menurutmu besok turun hujan.', 'Say you think it will rain tomorrow.'),
         P.write('om-miyajima-guided', 'to-omou', '{miyajima}は{very}{pretty}{copula-da}と{think-masu}',
                 'Bilang menurutmu Miyajima sangat indah.', 'Say you think Miyajima is very beautiful.'),
@@ -175,7 +173,7 @@ PAW35 = P.build([
         understand('palm-listen', 'listen', [ASK_OPINION, ANS_OPINION], [DESHOU_HOT, DESHOU_YES], [IU_TEACHER_OFF]),
     ]),
     step('review', 'Ingat lagi', 'Recall it', [], [
-        P.write('review-om', 'to-omou', '{tomorrow}は{rain}が{rain-fall-plain}と{think-masu}',
+        P.write('review-om', 'to-omou', '{tomorrow}は{rain}が{fall-v}と{think-masu}',
                 'Bilang menurutmu besok turun hujan.', 'Say you think it will rain tomorrow.'),
         P.write('review-iu', 'to-iu', '{news-n}は{tomorrow}は{rain}{copula-da}と{say-mashita}',
                 'Bilang berita mengatakan besok hujan.', 'Say the news said it will rain tomorrow.'),

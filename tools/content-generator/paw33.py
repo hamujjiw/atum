@@ -8,26 +8,20 @@ def form(key, jp, id, en, *spellings):
 
 WORDS = [
     word('put-in-v', 'いれる', 'memasukkan', 'to put in, to insert', '入れる'),
-    word('come-out-v', 'でる', 'keluar, muncul', 'to come out, to leave', '出る'),
     word('turn-dial', 'まわす', 'memutar', 'to turn, to twist', '回す'),
     word('sound-n', 'おと', 'suara, bunyi', 'sound', '音'),
-    word('change-money', 'おつり', 'uang kembalian', 'change (money)', 'お釣り'),
     word('crosswalk', 'おうだんほどう', 'penyeberangan jalan', 'crosswalk', '横断歩道'),
-    word('bridge-n', 'はし', 'jembatan', 'bridge', '橋'),
-    word('park-lot-v', 'とまる', 'berhenti', 'to stop (intransitive)', '止まる'),
+    word('bridge-n', 'はし', 'jembatan', 'bridge', '橋', new_sense=True),
     word('move-v', 'うごく', 'bergerak, beroperasi', 'to move, to operate', '動く'),
     word('trouble-v', 'こまる', 'kesulitan, bingung', 'to be troubled', '困る'),
     word('broken-n', 'こしょう', 'rusak (mesin)', 'breakdown, out of order', '故障'),
     word('how-to-do', 'どうやって', 'bagaimana caranya', 'how, in what way'),
     word('free-na', 'ひまな', 'senggang (sebelum とき)', 'free (before とき)', '暇な'),
     word('lonely-a', 'さびしい', 'kesepian, sedih', 'lonely', '寂しい'),
-    form('come-out-masu', 'でます', 'keluar (sopan)', 'comes out (polite)', '出ます'),
-    form('stop-masu-intr', 'とまります', 'berhenti (sopan)', 'stops (polite)', '止まります'),
     form('move-masu', 'うごきます', 'bergerak (sopan)', 'moves (polite)', '動きます'),
     form('trouble-masu', 'こまります', 'kesulitan (sopan)', 'be troubled (polite)', '困ります'),
     form('turn-dial-masu', 'まわします', 'memutar (sopan)', 'turns (polite)', '回します'),
     form('put-in-masu', 'いれます', 'memasukkan (sopan)', 'puts in (polite)', '入れます'),
-    form('turn-right-v', 'まがる', 'belok (bentuk kamus)', 'to turn (dictionary form)', '曲がる'),
 ]
 
 P = Paw(33, text('Ceritakan waktu kejadian dan sebab-akibat mesin/jalan', 'Talk about when things happen and natural results'), WORDS, [], {
@@ -56,7 +50,7 @@ TOKI_LONELY = L('{lonely-a}{toki}、{family}に{phone-n}をします', 'Saat kes
                 'When I am lonely, I call my family.', 'toki-clause')
 TOKI_RAIN = L('{rain}の{toki}、{outside}へ{go-nai}です', 'Saat hujan, tidak pergi ke luar.',
               'When it rains, do not go outside.', 'toki-clause')
-TOKI_GO_OUT = L('{house}を{come-out-v}{toki}、{window}を{close-tr-masu}', 'Saat keluar rumah, saya menutup jendela.',
+TOKI_GO_OUT = L('{house}を{leave-v}{toki}、{window}を{close-tr-masu}', 'Saat keluar rumah, saya menutup jendela.',
                 'When leaving home, I close the window.', 'toki-clause')
 TOKI_TROUBLE = L('{trouble-v}{toki}、{teacher}に{listen-v}', 'Saat kesulitan, bertanya kepada guru.',
                  'When in trouble, ask the teacher.', 'toki-clause')
@@ -66,21 +60,21 @@ TOKI_CROSS = L('{crosswalk}を{cross-v}{toki}、{right}と{left}を{watch-masu}'
 TOKI_RETURN = L('{house}へ{return-v}{toki}、{supermarket}へ{go-masu}', 'Saat pulang ke rumah, saya mampir ke supermarket.',
                 'On my way home, I go to the supermarket.', 'toki-clause')
 
-TO_BUTTON = L('{this-n}{button-n}を{push-v}と、{ticket}が{come-out-masu}',
+TO_BUTTON = L('{this-n}{button-n}を{push-v}と、{ticket}が{leave-masu}',
               'Kalau menekan tombol ini, tiketnya keluar.',
               'When you press this button, the ticket comes out.', 'to-cond')
-TO_MONEY = L('{money}を{put-in-v}と、{change-money}が{come-out-masu}',
+TO_MONEY = L('{money}を{put-in-v}と、{change}が{leave-masu}',
              'Kalau memasukkan uang, uang kembalian keluar.',
              'When you put in money, change comes out.', 'to-cond')
-TO_DIAL = L('{here}を{right}へ{turn-dial}と、{sound-n}が{come-out-masu}',
+TO_DIAL = L('{here}を{right}へ{turn-dial}と、{sound-n}が{leave-masu}',
             'Kalau memutar ini ke kanan, suaranya keluar.',
             'When you turn this to the right, the sound comes out.', 'to-cond')
 TO_STRAIGHT = L('{straight}{go-v}と、{bridge-n}が{aru-masu}', 'Kalau jalan lurus, ada jembatan.',
                 'If you go straight, there is a bridge.', 'to-cond')
-TO_RIGHT = L('{traffic-light}を{right}へ{turn-right-v}と、{bank}が{aru-masu}',
+TO_RIGHT = L('{traffic-light}を{right}へ{turn-v}と、{bank}が{aru-masu}',
              'Kalau belok kanan di lampu lalu lintas, ada bank.',
              'Turn right at the traffic light and you will find the bank.', 'to-cond')
-TO_STOP = L('{red-a}{button-n}を{push-v}と、{machine-n}が{stop-masu-intr}',
+TO_STOP = L('{red-a}{button-n}を{push-v}と、{machine-n}が{stop-masu}',
             'Kalau menekan tombol merah, mesinnya berhenti.',
             'When you press the red button, the machine stops.', 'to-cond')
 TO_MOVE = L('{blue-a}{button-n}を{push-v}と、{machine-n}が{move-masu}',
@@ -103,16 +97,15 @@ HOW_TURN_DIAL = L('{this-n}{machine-n}は{right}へ{turn-dial-masu}', 'Mesin ini
                   'You turn this machine to the right.', None)
 
 GROUPS = {
-    'machine-v': ['put-in-v', 'come-out-v', 'turn-dial', 'sound-n', 'change-money'],
-    'street-n': ['crosswalk', 'bridge-n', 'park-lot-v', 'move-v', 'turn-right-v'],
+    'machine-v': ['put-in-v', 'turn-dial', 'sound-n'],
+    'street-n': ['crosswalk', 'bridge-n', 'move-v'],
     'state-n': ['trouble-v', 'broken-n', 'how-to-do', 'free-na', 'lonely-a'],
-    'masu-c1': ['come-out-masu', 'stop-masu-intr', 'move-masu'],
-    'masu-c2': ['trouble-masu', 'turn-dial-masu', 'put-in-masu'],
+    'masu-c2': ['move-masu', 'trouble-masu', 'turn-dial-masu', 'put-in-masu'],
 }
 
 PAW33 = P.build([
     step('one', 'Menyatakan waktu kejadian (〜とき)', 'Expressing when things happen (〜とき)', [
-        {'words': [*GROUPS['state-n'], 'crosswalk', 'bridge-n', 'come-out-v']},
+        {'words': [*GROUPS['state-n'], 'crosswalk', 'bridge-n']},
         P.pattern('toki-clause', 'Pakai とき untuk "ketika/saat ...": Nのとき, いAとき, なAなとき, Vkamus/Vたとき.',
                   'Use とき for "when ...": Nのとき, い-adjとき, な-adjなとき, V-dict/Vたとき.',
                   TOKI_LONELY, TOKI_RAIN),
@@ -129,7 +122,7 @@ PAW33 = P.build([
         match('state-n-words', GROUPS['state-n']),
     ]),
     step('two', 'Akibat otomatis pada mesin dan rute (Vと)', 'Automatic results on machines and routes (Vと)', [
-        {'words': ['put-in-v', 'turn-dial', 'sound-n', 'change-money', 'park-lot-v', 'move-v', 'turn-right-v', *GROUPS['masu-c1']]},
+        {'words': ['put-in-v', 'turn-dial', 'sound-n', 'move-v']},
         P.pattern('to-cond', 'Vkamus + と menyatakan hasil yang pasti terjadi saat tombol ditekan atau jalan diikuti.',
                   'V-dict + と expresses an automatic result when pressing a button or following directions.',
                   TO_BUTTON, TO_RIGHT),
@@ -137,9 +130,9 @@ PAW33 = P.build([
         understand('to-listen', 'listen', [TO_BUTTON], [TO_MONEY], [TO_RIGHT]),
         understand('to-read', 'read', [TO_STRAIGHT], [TO_STOP], [TO_MOVE]),
         understand('to-more', 'read', [TO_DIAL], [TO_MONEY], [TO_BUTTON]),
-        P.write('to-button-guided', 'to-cond', '{this-n}{button-n}を{push-v}と{ticket}が{come-out-masu}',
+        P.write('to-button-guided', 'to-cond', '{this-n}{button-n}を{push-v}と{ticket}が{leave-masu}',
                 'Bilang kalau menekan tombol ini, tiketnya keluar.', 'Say when you press this button, the ticket comes out.'),
-        P.write('to-right-guided', 'to-cond', '{traffic-light}を{right}へ{turn-right-v}と{bank}が{aru-masu}',
+        P.write('to-right-guided', 'to-cond', '{traffic-light}を{right}へ{turn-v}と{bank}が{aru-masu}',
                 'Bilang kalau belok kanan di lampu lalu lintas, ada bank.',
                 'Say if you turn right at the traffic light, there is a bank.'),
         match('machine-v-words', GROUPS['machine-v']),
@@ -157,15 +150,14 @@ PAW33 = P.build([
                 'Tanya bagaimana cara membeli tiket.', 'Ask how to buy a ticket.'),
         P.write('dy-station-guided', 'douyatte', '{station}まで{how-to-do}{go-masu}か',
                 'Tanya bagaimana cara pergi ke stasiun.', 'Ask how to get to the station.'),
-        match('masu-c1-words', GROUPS['masu-c1']),
         match('masu-c2-words', GROUPS['masu-c2']),
     ]),
     step('four', 'Memandu teman di mesin tiket trem Hiroshima', 'Guiding a friend at the Hiroshima tram ticket machine', [], [
         understand('mix-listen', 'listen', [ASK_HOW_TICKET, ANS_HOW_TICKET], [TO_MONEY], [TO_STOP]),
         understand('mix-read', 'read', [TO_STRAIGHT], [TOKI_CROSS], [TO_BROKEN]),
-        P.write('tk-transfer', 'toki-clause', '{house}を{come-out-v}{toki}{window}を{close-tr-masu}',
+        P.write('tk-transfer', 'toki-clause', '{house}を{leave-v}{toki}{window}を{close-tr-masu}',
                 'Bilang saat keluar rumah, kamu menutup jendela.', 'Say when leaving home, you close the window.'),
-        P.write('to-transfer', 'to-cond', '{money}を{put-in-v}と{change-money}が{come-out-masu}',
+        P.write('to-transfer', 'to-cond', '{money}を{put-in-v}と{change}が{leave-masu}',
                 'Bilang kalau memasukkan uang, uang kembalian keluar.', 'Say when you put in money, change comes out.'),
         P.write('dy-transfer', 'douyatte', '{money}を{put-in-masu}',
                 'Bilang: masukkan uang.', 'Say: put in money.'),
@@ -182,7 +174,7 @@ PAW33 = P.build([
     step('review', 'Ingat lagi', 'Recall it', [], [
         P.write('review-tk', 'toki-clause', '{lonely-a}{toki}{family}に{phone-n}をします',
                 'Bilang saat kesepian, kamu menelepon keluarga.', 'Say when you are lonely, you call your family.'),
-        P.write('review-to', 'to-cond', '{this-n}{button-n}を{push-v}と{ticket}が{come-out-masu}',
+        P.write('review-to', 'to-cond', '{this-n}{button-n}を{push-v}と{ticket}が{leave-masu}',
                 'Bilang kalau menekan tombol ini, tiketnya keluar.', 'Say when you press this button, the ticket comes out.'),
         P.write('review-dy', 'douyatte', '{ticket}は{how-to-do}{buy-masu}か',
                 'Tanya bagaimana cara membeli tiket.', 'Ask how to buy a ticket.'),
