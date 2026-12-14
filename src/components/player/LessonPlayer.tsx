@@ -218,7 +218,7 @@ export function LessonPlayer({
 
   const entry = currentEntry(run)
   const question = entry ? questions[entry.index] : undefined
-  const fillLocked = question?.type === 'L09'
+  const choiceLocked = Boolean(question && isChoiceQuestion(question))
   const reviewingCorrection = phase === 'checked' && lastCorrect === false
   const kanjiQuestion = question?.items.some(
     (id) =>
@@ -462,27 +462,10 @@ export function LessonPlayer({
         : t.feedback.traceRetry
     if (lastCorrect) return combo >= 3 ? t.lesson.combo(combo) : undefined
     if (typedGrade) return typedGrade.detail
-    // Soal isian (L09): semua pilihan tetap tampil dengan jawaban benar hijau dan pilihan salah merah, jadi kartu
-    // jawaban benar dibuang agar lembar salah tetap ringkas di ruang cadangan.
-    if (question.type === 'L09') {
-      return !kanjiQuestion && question.explanation ? (
-        <span>{question.explanation}</span>
-      ) : undefined
-    }
-    const answer = isChoiceQuestion(question)
-      ? question.answer
-      : question.type === 'L06'
-        ? orderAnswerText(question)
-        : (question.accept[0] ?? '')
-    const single = question.items.length === 1 ? items[question.items[0] ?? ''] : undefined
-    const glossLine =
-      single?.type !== 'kana' &&
-      single?.meaning &&
-      !silent &&
-      (question.type === 'L01' || question.type === 'L03') &&
-      !(question.type === 'L03' && question.prompt.jp === single.jp && answer === single.meaning)
-        ? `= ${single.meaning}`
-        : null
+    // Semua soal pilihan: pilihan tetap tampil dengan jawaban benar hijau dan pilihan salah merah, jadi lembar
+    // salah tetap ringkas tanpa kartu jawaban benar maupun penjelasan koreksi.
+    if (isChoiceQuestion(question)) return undefined
+    const answer = question.type === 'L06' ? orderAnswerText(question) : (question.accept[0] ?? '')
     return (
       <>
         {!kanjiQuestion && <span>{t.feedback.correctAnswer}</span>}
@@ -503,11 +486,6 @@ export function LessonPlayer({
             )
           )}
         </div>
-        {!kanjiQuestion && glossLine && single && (
-          <span>
-            <Jp>{single.jp}</Jp> {glossLine}
-          </span>
-        )}
         {!kanjiQuestion && question.explanation && <span>{question.explanation}</span>}
       </>
     )
@@ -519,13 +497,11 @@ export function LessonPlayer({
         className={cx(
           styles.screen,
           centerExercises && styles.centerExercises,
-          fillLocked && styles.fillLocked,
-          // Saat koreksi jawaban salah di HP pendek/desktop, soal pilihan (selain L09 yang terkunci), susun, dan tulis
-          // tetap terlihat di atas lembar.
+          choiceLocked && styles.choiceLocked,
+          // Saat koreksi jawaban salah di HP pendek/desktop, soal susun dan tulis tetap terlihat di atas lembar.
           reviewingCorrection &&
             question &&
-            !fillLocked &&
-            (isChoiceQuestion(question) || question.type === 'L06' || question.type === 'L07') &&
+            (question.type === 'L06' || question.type === 'L07') &&
             styles.reviewing,
         )}
       >
@@ -638,7 +614,6 @@ export function LessonPlayer({
                       <ChoiceExercise
                         question={question}
                         checked={phase === 'checked'}
-                        reviewingCorrection={reviewingCorrection}
                         selected={choice}
                         onSelect={(value) => phase === 'answering' && setChoice(value)}
                         autoAudio={autoAudio}
@@ -707,7 +682,7 @@ export function LessonPlayer({
                 {phase === 'checked' && lastCorrect !== null && (
                   <FeedbackPanel
                     correct={lastCorrect}
-                    compact={fillLocked}
+                    compact={choiceLocked}
                     title={
                       lastCorrect
                         ? question.type === 'L05'

@@ -272,9 +272,9 @@ function Quiz({
       <div className={styles.feedbackDock}>
         {checked ? (
           <FeedbackPanel
+            compact
             correct={picked === question.answer}
             title={picked === question.answer ? praise : t.feedback.wrong}
-            detail={picked === question.answer ? undefined : question.choices[question.answer]}
             actionLabel={t.letters.next}
             onContinue={next}
           />

@@ -4,7 +4,6 @@ import { useChoiceSizes } from '@/hooks/useLayoutScale'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import type { PlayerAnswer, PlayerResult } from '@/components/player/LessonPlayer'
 import { FeedbackPanel } from '@/components/player/FeedbackPanel'
-import playerStyles from '@/components/player/Player.module.css'
 import { Button, Cat, ChoiceButton, Icon, Modal, type ChoiceState } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import type { CatMood } from '@/domain/mascot'
@@ -201,17 +200,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
   }
 
   const feedbackDetail = () => {
-    if (!typing) {
-      if (correct) return undefined
-      return (
-        <>
-          <span>{t.feedback.correctAnswer}</span>
-          <div className={playerStyles.fbAnswer}>
-            <HintText text={turn.answer} hints={false} />
-          </div>
-        </>
-      )
-    }
+    if (!typing) return undefined
     if (!grade || grade.level === 'exact') return undefined
     return (
       <>
@@ -382,6 +371,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
         {phase === 'checked' && (
           <FeedbackPanel
             inline
+            compact={!typing}
             correct={fine}
             note={typing && grade?.level !== 'exact'}
             title={feedbackTitle()}

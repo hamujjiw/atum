@@ -16,7 +16,7 @@ interface FeedbackPanelProps {
   note?: boolean
   /** Ikut alur layar dialog agar tidak menutupi percakapan atau pilihan. */
   inline?: boolean
-  /** Lembar ringkas di atas ruang cadangan soal isian (L09): tanpa kartu jawaban benar. */
+  /** Lembar ringkas di atas ruang cadangan soal pilihan: tanpa kartu jawaban benar. */
   compact?: boolean
   actionLabel?: string
   onContinue: () => void

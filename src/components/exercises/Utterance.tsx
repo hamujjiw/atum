@@ -36,8 +36,6 @@ interface UtteranceProps {
   kanji?: boolean
   /** Furigana di atas kanji; dimatikan di soal cara baca kanji. */
   furigana?: boolean
-  /** Ringkas di HP pendek (soal isian L09 yang tata letaknya dikunci). */
-  compact?: boolean
 }
 
 const asVar = (cat: number) => ({ '--speaker-cat': `${cat}px` }) as CSSProperties
@@ -61,7 +59,6 @@ export function Utterance({
   hints,
   kanji = false,
   furigana = true,
-  compact = false,
 }: UtteranceProps) {
   const { audio: aidAudio } = useAid()
   // Soal dialog: ukuran dari baris terpanjang, lalu tiap baris di barisnya sendiri.
@@ -122,7 +119,7 @@ export function Utterance({
         {context && <span className={styles.bubbleContext}>{context}</span>}
       </>
     ) : null
-  const heading = <h1 className={cx(styles.title, compact && styles.compactTitle)}>{title}</h1>
+  const heading = <h1 className={styles.title}>{title}</h1>
 
   if (!text || kanji || tier.bubble) {
     const cat = kanji ? 96 : text ? tier.cat : 64
@@ -130,14 +127,10 @@ export function Utterance({
       <>
         {heading}
         {before}
-        <div className={cx(styles.speech, compact && styles.compactSpeech)} style={asVar(cat)}>
+        <div className={styles.speech} style={asVar(cat)}>
           <SpeakerCat />
           <div
-            className={cx(
-              styles.bubble,
-              compact && styles.compactBubble,
-              canTapAudio && styles.playable,
-            )}
+            className={cx(styles.bubble, canTapAudio && styles.playable)}
             onClick={canTapAudio ? playPrompt : undefined}
           >
             {listen}

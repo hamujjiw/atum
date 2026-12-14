@@ -756,12 +756,12 @@
 }
 
 /*
- * Soal isian (L09): tata letak dikunci di keadaan idle, benar, dan salah.
+ * Semua soal pilihan (L01, L02, L03, L04, L09, L10): tata letak dikunci di keadaan idle, benar, dan salah.
  * Ruang lembar umpan balik dipesan sejak awal di .foot sehingga lembar menimpa tepat di ruang itu
  * tanpa menggeser isi soal atau menutupi pilihan terakhir.
  */
-.fillLocked {
-  --fill-dock: 152px;
+.choiceLocked {
+  --choice-dock: 152px;
 }
 
 .fbCompact {
@@ -781,24 +781,24 @@
 }
 
 @media (max-width: 1023px) {
-  .fillLocked > .dock > .foot {
+  .choiceLocked > .dock > .foot {
     justify-content: flex-end;
-    min-height: calc(var(--fill-dock) + env(safe-area-inset-bottom));
+    min-height: calc(var(--choice-dock) + env(safe-area-inset-bottom));
     padding: var(--space-3) var(--space-5) calc(var(--space-3) + env(safe-area-inset-bottom));
   }
 }
 
 @media (max-height: 720px) and (max-width: 1023px) {
-  .fillLocked {
-    --fill-dock: 130px;
+  .choiceLocked {
+    --choice-dock: 130px;
   }
 
-  .fillLocked > .body {
-    gap: 4px;
+  .choiceLocked > .body {
+    gap: 6px;
     padding: 0 18px 4px;
   }
 
-  .fillLocked > .dock > .foot {
+  .choiceLocked > .dock > .foot {
     padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom));
   }
 
@@ -861,6 +861,10 @@
 @media (max-height: 720px) and (max-width: 1023px) {
   .centerExercises > .body {
     --exercise-prompt-gap: var(--space-6);
+  }
+
+  .choiceLocked.centerExercises > .body {
+    padding-bottom: var(--space-1);
   }
 }
 
@@ -947,13 +951,13 @@
     inset: auto;
   }
 
-  /* Soal isian (L09): sel dock memesan tinggi lembar ringkas sejak awal sehingga lembar benar maupun salah
+  /* Soal pilihan: sel dock memesan tinggi lembar ringkas sejak awal sehingga lembar benar maupun salah
      menimpa tepat di selnya tanpa menambah tinggi blok atau menutupi pilihan terakhir. */
-  .fillLocked > .dock > .foot {
+  .choiceLocked > .dock > .foot {
     padding: calc(var(--space-8) + var(--space-2)) var(--space-5) 0;
   }
 
-  .fillLocked > .dock > .feedback {
+  .choiceLocked > .dock > .feedback {
     padding: var(--space-4) var(--space-5);
   }
 

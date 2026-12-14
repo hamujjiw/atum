@@ -148,7 +148,7 @@ function LatsolPlayer({
           key={`${number}-${index}`}
           correct={right}
           title={right ? t.latsol.right : t.latsol.wrong}
-          detail={<Explain question={question} showAnswer />}
+          detail={<Explain question={question} showAnswer={false} />}
           actionLabel={t.common.continue}
           onContinue={next}
         />

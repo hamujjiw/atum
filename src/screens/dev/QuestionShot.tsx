@@ -87,8 +87,8 @@ export function QuestionShot() {
   const romaji = params.get('romaji') !== '0'
   if (!entry) return <p data-missing>tidak ada soal</p>
   const { question } = entry
-  const fillLocked = question.type === 'L09'
   const choice = isChoiceQuestion(question) ? question : null
+  const choiceLocked = Boolean(choice)
   const typed = question.type === 'L07' ? (question as TypeQuestion) : null
   const answer = choice
     ? choice.answer
@@ -121,13 +121,10 @@ export function QuestionShot() {
         <div
           className={cx(
             playerStyles.screen,
-            fillLocked && playerStyles.fillLocked,
-            state === 'wrong' && !fillLocked && playerStyles.centerExercises,
+            choiceLocked && playerStyles.choiceLocked,
+            state === 'wrong' && !choiceLocked && playerStyles.centerExercises,
             state === 'wrong' &&
-              !fillLocked &&
-              (isChoiceQuestion(entry.question) ||
-                entry.question.type === 'L06' ||
-                entry.question.type === 'L07') &&
+              (entry.question.type === 'L06' || entry.question.type === 'L07') &&
               playerStyles.reviewing,
           )}
           data-shot={entry.key}
@@ -143,7 +140,6 @@ export function QuestionShot() {
               <ChoiceExercise
                 question={choice}
                 checked={checked}
-                reviewingCorrection={state === 'wrong'}
                 selected={selected ?? null}
                 onSelect={noop}
                 autoAudio={false}
@@ -176,10 +172,10 @@ export function QuestionShot() {
             {checked && (
               <FeedbackPanel
                 correct={state === 'right'}
-                compact={fillLocked}
+                compact={choiceLocked}
                 title={state === 'right' ? t.feedback.praise[0] : t.feedback.wrong}
                 detail={
-                  state === 'wrong' && !fillLocked ? (
+                  state === 'wrong' && !choiceLocked ? (
                     <>
                       <span>{t.feedback.correctAnswer}</span>
                       <div className={playerStyles.fbAnswer}>
@@ -192,8 +188,6 @@ export function QuestionShot() {
                         )}
                       </div>
                     </>
-                  ) : state === 'wrong' && question.explanation ? (
-                    <span>{question.explanation}</span>
                   ) : undefined
                 }
                 onContinue={noop}

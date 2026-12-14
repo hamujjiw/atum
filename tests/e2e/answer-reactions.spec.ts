@@ -132,7 +132,8 @@ for (const mascot of ['atum', 'miko'] as const) {
         )
         .toBe(0)
       if (result === 'wrong') {
-        await expect(page.getByText('Jawaban yang benar:')).toBeVisible()
+        await expect(page.getByText('Belum tepat.', { exact: true })).toBeVisible()
+        await expect(page.locator('[class*="fbAnswer"]')).toHaveCount(0)
         await expect(rig.locator('.streams').first()).toHaveCSS('opacity', '0')
       }
       expect(
@@ -177,7 +178,7 @@ const longCorrections = [
   {
     name: 'Indonesian',
     key: 'units/k4-u5.json.lessons/2.sessions/2.questions/8 q9',
-    answer: 'Saya ingin tidur nyenyak, jadi saya membiasakan tidak minum kopi di malam hari.',
+    answer: 'Selagi cerah, ayo keluarkan futon ke beranda.',
   },
 ]
 
@@ -187,71 +188,49 @@ for (const viewport of [
   { width: 1280, height: 800 },
 ]) {
   for (const sample of longCorrections) {
-    test(`${sample.name} long correction appears once without clipping the submitted choice at ${viewport.width}x${viewport.height}`, async ({
+    test(`${sample.name} long choice question keeps all choices visible above compact feedback at ${viewport.width}x${viewport.height}`, async ({
       page,
     }) => {
       await page.setViewportSize(viewport)
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto(`/_soal?k=${encodeURIComponent(sample.key)}&state=wrong&romaji=0`)
       const answers = page.getByRole('group', { name: 'Jawabanmu', exact: true })
-      // Di HP pendek dan desktop, saat koreksi hanya pilihan yang dikirim yang tampil, supaya muat bersama lembarnya
-      // tanpa gulir (CLAUDE.md aturan 9).
-      await expect(answers.getByRole('button')).toHaveCount(1)
-      await expect(answers.getByRole('button')).toBeDisabled()
+      // Semua soal pilihan memakai tata letak terkunci: semua pilihan tetap tampil (benar hijau, salah merah),
+      // dan lembar salah ringkas tanpa kartu jawaban benar.
+      await answers.getByRole('button').first().waitFor()
+      expect(await answers.getByRole('button').count()).toBeGreaterThanOrEqual(3)
+      await expect(page.locator('[class*="fbAnswer"]')).toHaveCount(0)
       await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeInViewport()
       await page.evaluate(() => document.fonts.ready)
-      // Lembar umpan balik dan ukuran huruf pilihan menetap sesudah satu bingkai tata letak.
       await page.waitForTimeout(500)
       const metrics = await page.evaluate(() => {
-        const correction = document.querySelector<HTMLElement>('[class*="fbAnswer"]')!
-        const sheet = correction.closest('section')!.getBoundingClientRect()
-        const box = correction.getBoundingClientRect()
-        // Pilihan yang dikirim adalah yang membawa ikon status salah.
-        const choiceEl = [
-          ...document.querySelectorAll('[role="group"][aria-label="Jawabanmu"] button'),
-        ].find((button) => button.querySelector('[class*="statusIcon"]'))!
-        const choice = choiceEl.getBoundingClientRect()
-        const icon = choiceEl.querySelector('[class*="statusIcon"]')!.getBoundingClientRect()
-        const submittedText = document.createRange()
-        submittedText.selectNodeContents(choiceEl.firstElementChild!)
-        const choiceTextClear = [...submittedText.getClientRects()].every(
-          (rect) =>
-            rect.left >= choice.left &&
-            rect.right <= choice.right &&
-            rect.top >= choice.top &&
-            rect.bottom <= choice.bottom &&
-            (rect.right <= icon.left ||
-              rect.left >= icon.right ||
-              rect.bottom <= icon.top ||
-              rect.top >= icon.bottom),
-        )
-        const range = document.createRange()
-        range.selectNodeContents(correction)
-        const textInside = [...range.getClientRects()].every(
-          (rect) =>
-            rect.left >= box.left - 1 &&
-            rect.right <= box.right + 1 &&
-            rect.top >= box.top - 1 &&
-            rect.bottom <= box.bottom + 1,
-        )
-        const copy = correction.cloneNode(true) as HTMLElement
+        const sheet = document
+          .querySelector<HTMLElement>('section[class*="feedback"]')!
+          .getBoundingClientRect()
+        const buttons = [
+          ...document.querySelectorAll<HTMLElement>(
+            '[role="group"][aria-label="Jawabanmu"] button',
+          ),
+        ]
+        const correctBtn = buttons.find((button) => /correct/.test(button.className))!
+        const wrongBtn = buttons.find((button) => /wrong/.test(button.className))!
+        const lastBottom = Math.max(...buttons.map((b) => b.getBoundingClientRect().bottom))
+        const copy = correctBtn.cloneNode(true) as HTMLElement
         copy.querySelectorAll('rt, .sr-only').forEach((el) => el.remove())
         return {
           answer: copy.textContent?.trim(),
-          textInside,
-          choiceTextClear,
-          choiceAboveSheet: choice.bottom <= sheet.top && choice.top >= 0,
-          correctionInsideViewport: box.top >= 0 && box.bottom <= innerHeight,
+          hasCorrect: Boolean(correctBtn),
+          hasWrong: Boolean(wrongBtn),
+          allChoicesAboveSheet: lastBottom <= sheet.top + 1,
           noScroll:
             document.documentElement.scrollWidth <= innerWidth &&
             document.documentElement.scrollHeight <= innerHeight,
         }
       })
-      expect(metrics.answer).toBe(sample.answer)
-      expect(metrics.textInside, JSON.stringify(metrics)).toBe(true)
-      expect(metrics.choiceTextClear, JSON.stringify(metrics)).toBe(true)
-      expect(metrics.choiceAboveSheet, JSON.stringify(metrics)).toBe(true)
-      expect(metrics.correctionInsideViewport, JSON.stringify(metrics)).toBe(true)
+      expect(metrics.answer).toContain(sample.answer)
+      expect(metrics.hasCorrect, JSON.stringify(metrics)).toBe(true)
+      expect(metrics.hasWrong, JSON.stringify(metrics)).toBe(true)
+      expect(metrics.allChoicesAboveSheet, JSON.stringify(metrics)).toBe(true)
       expect(metrics.noScroll, JSON.stringify(metrics)).toBe(true)
     })
   }
@@ -328,7 +307,7 @@ test('English feedback uses the same language as the question and Continue', asy
   await page.addInitScript(() => localStorage.setItem('atum:lang', 'en'))
   await page.goto('/_soal?type=L02&state=wrong&romaji=0')
   await expect(page.getByText('Not quite.', { exact: true })).toBeVisible()
-  await expect(page.getByText('Correct answer:', { exact: true })).toBeVisible()
+  await expect(page.locator('[class*="fbAnswer"]')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Continue', exact: true })).toBeVisible()
   await expect(page.getByText('Belum tepat.', { exact: true })).toHaveCount(0)
 })

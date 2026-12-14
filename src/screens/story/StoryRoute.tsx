@@ -225,9 +225,9 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
       {question && picked !== null && (
         <FeedbackPanel
           inline
+          compact
           correct={picked === question.answer}
           title={picked === question.answer ? t.chat.exact : t.feedback.wrong}
-          detail={picked !== question.answer ? question.answer : undefined}
           onContinue={next}
         />
       )}
