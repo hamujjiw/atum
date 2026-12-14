@@ -5,7 +5,16 @@ import { CostumeReward } from '@/components/app/CostumeReward'
 import { KobanAmount, KobanIcon } from '@/components/app/KobanIcon'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Cat, Icon, IconButton } from '@/components/ui'
-import { CATALOG, CLOSET_VERSION, DAILY_CAP, inShop, kobanToday, priceOf } from '@/domain/closet'
+import {
+  CATALOG,
+  catalogEntry,
+  CLOSET_VERSION,
+  DAILY_CAP,
+  inShop,
+  kobanToday,
+  priceOf,
+  type ItemTier,
+} from '@/domain/closet'
 import { localDate } from '@/domain/dates'
 import { SETS, type SetId } from '@/domain/costume'
 import { useCloset, useKoban } from '@/hooks/useCloset'
@@ -22,7 +31,6 @@ function Tile({
   name,
   label,
   active,
-  rare,
   locked,
   onClick,
   sub,
@@ -34,16 +42,23 @@ function Tile({
   name: string
   label: string
   active: boolean
-  rare?: boolean
   locked?: boolean
   onClick?: () => void
   sub?: string
   price?: string
-  tier?: Tier
+  tier?: ItemTier
   afford?: boolean
 }) {
+  const showChip = tier && tier !== 'biasa'
+  const cornerIcon =
+    !locked && tier === 'eksklusif' ? 'crown' : !locked && tier === 'langka' ? 'star' : null
   const inner = (
     <>
+      {cornerIcon && (
+        <span className={cx(styles.emblem, styles[`emblem_${tier}`])} aria-hidden="true">
+          <Icon name={cornerIcon} size={13} strokeWidth={2.8} />
+        </span>
+      )}
       {active && (
         <span className={styles.check} aria-hidden="true">
           <Icon name="check" size={16} strokeWidth={3} />
@@ -57,13 +72,15 @@ function Tile({
       <Cat wear={wear} animated={false} size={92} label="" className={styles.catBox} />
       <span className={styles.name}>{name}</span>
       {sub && <span className={styles.sub}>{sub}</span>}
-      {price && (
+      {(price || showChip) && (
         <span className={styles.priceBox}>
-          <span className={cx(styles.price, !afford && styles.priceOff)}>
-            <KobanIcon size={14} />
-            {price}
-          </span>
-          {tier && <TierChip tier={tier} />}
+          {price && (
+            <span className={cx(styles.price, !afford && styles.priceOff)}>
+              <KobanIcon size={14} />
+              {price}
+            </span>
+          )}
+          {showChip && <TierChip tier={tier} />}
         </span>
       )}
     </>
@@ -77,12 +94,7 @@ function Tile({
   return (
     <button
       type="button"
-      className={cx(
-        styles.tile,
-        active && styles.worn,
-        !active && rare && styles.rare,
-        tier && styles[`edge_${tier}`],
-      )}
+      className={cx(styles.tile, tier && styles[`card_${tier}`], active && styles.worn)}
       aria-pressed={active}
       aria-label={label}
       onClick={onClick}
@@ -92,11 +104,10 @@ function Tile({
   )
 }
 
-type Tier = 'spesial' | 'langka'
-
-function TierChip({ tier }: { tier: Tier }) {
+function TierChip({ tier }: { tier: ItemTier }) {
   return (
     <span className={cx(styles.tier, styles[tier])}>
+      {tier === 'eksklusif' && <Icon name="crown" size={11} strokeWidth={2.8} />}
       {tier === 'langka' && <Icon name="star" size={11} strokeWidth={3} />}
       {t.wardrobe.tier[tier]}
     </span>
@@ -149,6 +160,7 @@ export function Wardrobe() {
   const canAfford = koban >= price
   const trying = tab === 'shop' && preview !== null
   const stagedWear = trying ? preview : worn
+  const stagedEntry = stagedWear ? catalogEntry(stagedWear) : undefined
   const stagedName = stagedWear ? t.sets[stagedWear].name : t.wardrobe.nothing
   // Pengguna lama (yang punya koban lama) membaca kartu ini sekali setelah ekonomi koban baru dipasang.
   const showNotice = closet.migrated === CLOSET_VERSION && !closet.seen && closet.legacy > 0
@@ -204,6 +216,7 @@ export function Wardrobe() {
                       ? t.wardrobe.worn(stagedName)
                       : t.wardrobe.nothing}
                 </span>
+                {stagedEntry && <TierChip tier={stagedEntry.tier} />}
               </div>
             </section>
             <div className={styles.side}>
@@ -241,7 +254,7 @@ export function Wardrobe() {
                       const name = t.sets[id].name
                       const on = worn === id
                       const from = owned[id]?.from
-                      const gift = from === 'placement' || from === 'achievement'
+                      const tier = catalogEntry(id)?.tier ?? 'biasa'
                       const giftLabel =
                         from === 'placement'
                           ? t.wardrobe.placement
@@ -255,7 +268,7 @@ export function Wardrobe() {
                           name={name}
                           label={on ? t.wardrobe.wearing(name) : t.wardrobe.wear(name)}
                           active={on}
-                          rare={gift}
+                          tier={tier}
                           sub={giftLabel}
                           onClick={() => void progressService.setWear(on ? null : id)}
                         />
@@ -296,11 +309,7 @@ export function Wardrobe() {
                         }
                         active={preview === id}
                         price={have ? undefined : String(priceOf(entry))}
-                        tier={
-                          have || entry.tier === 'biasa' || entry.tier === 'eksklusif'
-                            ? undefined
-                            : entry.tier
-                        }
+                        tier={entry.tier}
                         afford={koban >= priceOf(entry)}
                         sub={have ? t.wardrobe.owned : undefined}
                         onClick={() => setPreview(preview === id ? null : id)}
@@ -374,9 +383,7 @@ export function Wardrobe() {
         {preview && (
           <div className={styles.confirm}>
             <Cat wear={preview} animated={false} size={120} label="" />
-            {selected && (selected.tier === 'spesial' || selected.tier === 'langka') && (
-              <TierChip tier={selected.tier} />
-            )}
+            {selected && <TierChip tier={selected.tier} />}
             <p>{t.wardrobe.confirmPrice(price)}</p>
             <p className={styles.sub}>{t.wardrobe.confirmAfter(koban - price)}</p>
           </div>
