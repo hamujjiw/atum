@@ -39,14 +39,25 @@ export function Review() {
         onChange={setSegment}
         className={styles.segment}
       />
-      {segment === 'ujian' ? <ExamHub /> : segment === 'pola' ? <PatternBoard /> : <ReviewPanel />}
+      {segment === 'ujian' ? (
+        <ExamHub />
+      ) : segment === 'pola' ? (
+        <PatternBoard />
+      ) : (
+        <ReviewPanel
+          onOpenLatsol={() => {
+            setSegment('ujian')
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+          }}
+        />
+      )}
     </main>
   )
 }
 
 const LEVEL_GROUPS = [[1], [2, 3], [4, 5], [MASTERED_LEVEL]]
 
-function ReviewPanel() {
+function ReviewPanel({ onOpenLatsol }: { onOpenLatsol: () => void }) {
   const navigate = useNavigate()
   const srs = useActiveSrs(true)
   const { due, now } = useStats()
@@ -119,7 +130,7 @@ function ReviewPanel() {
         <TabHost tab="ulangan" lines={[t.hosts.reviewGreeting]} compact />
       </div>
 
-      {all.length > 0 && <PracticeModes now={now} />}
+      {all.length > 0 && <PracticeModes now={now} onOpenLatsol={onOpenLatsol} />}
 
       {all.length > 0 && (
         <section className={styles.levels} aria-labelledby="levels-title">

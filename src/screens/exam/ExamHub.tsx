@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
+import { DrillGrid, DrillTile } from '@/components/app/DrillTile'
 import { Segmented } from '@/components/app/Segmented'
-import { Button, Icon } from '@/components/ui'
+import { Button, Icon, type IconName } from '@/components/ui'
 import { citiesOf } from '@/domain/city'
 import {
   SIMULATIONS,
@@ -10,8 +11,10 @@ import {
   simulationState,
   type SimulationLevel,
 } from '@/domain/examMode'
+import { LATSOL_TYPES, type LatsolLevel, type LatsolType } from '@/domain/latsol'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
+import { cx } from '@/lib/cx'
 import { course } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './ExamHub.module.css'
@@ -21,19 +24,29 @@ const courseCities = citiesOf(course)
 const levelOfCity = (id: string) => courseCities.find((entry) => entry.id === id)?.jlptLevel ?? ''
 const SIM_LEVELS: SimulationLevel[] = ['N5', 'N4', 'N3']
 
-/** Isi segmen Ujian di tab Ulangan (Rancangan Ujian bagian 6). */
+const LATSOL_ICONS: Record<LatsolType, IconName> = {
+  kosakata: 'cards',
+  tatabahasa: 'pattern',
+  membaca: 'book',
+  mendengar: 'headphones',
+}
+
+/** Isi segmen Ujian di tab Ulangan: Latihan soal JLPT di sorotan utama, diikuti Simulasi JLPT dan latihan ujian tahap. */
 export function ExamHub() {
   const navigate = useNavigate()
   const { progress } = useAppState()
   const admin = useAdmin()
   const [now] = useState(() => Date.now())
-  const levelPills = SIM_LEVELS.filter((level) => admin || simulationReleased(level)).map(
-    (level) => {
-      const paws = simulationPawProgress(progress, level)
-      const sim = simulationState(progress.units[SIMULATIONS[level].unit], now)
-      return { level, done: paws.done, total: paws.total, passed: sim.passed }
-    },
-  )
+  const availableLevels = SIM_LEVELS.filter((level) => admin || simulationReleased(level))
+  const [latsolLevel, setLatsolLevel] = useState<LatsolLevel>('N5')
+  const activeLatsolLevel: LatsolLevel = availableLevels.includes(latsolLevel)
+    ? latsolLevel
+    : (availableLevels[0] ?? 'N5')
+  const levelPills = availableLevels.map((level) => {
+    const paws = simulationPawProgress(progress, level)
+    const sim = simulationState(progress.units[SIMULATIONS[level].unit], now)
+    return { level, done: paws.done, total: paws.total, passed: sim.passed }
+  })
   const practice = practiceList(progress, admin)
   const practiceOpen = practice.filter((entry) => entry.open)
   const practiceCities = useMemo(
@@ -66,6 +79,44 @@ export function ExamHub() {
 
   return (
     <div className={styles.hub}>
+      {availableLevels.length > 0 && (
+        <section className={cx(styles.card, styles.latsolCard)} aria-labelledby="hub-latsol-title">
+          <div className={styles.row}>
+            <span className={styles.latsolIcon}>
+              <Icon name="cards" size={22} />
+            </span>
+            <div className={styles.grow}>
+              <h2 id="hub-latsol-title" className={styles.cardTitle}>
+                {t.latsol.hubTitle}
+              </h2>
+              <p className={styles.meta}>{t.latsol.subtitle}</p>
+            </div>
+            <span className={styles.openTag}>{t.latsol.openTag}</span>
+          </div>
+          {availableLevels.length > 1 && (
+            <Segmented<LatsolLevel>
+              label={t.exam.jlptLevelLabel}
+              value={activeLatsolLevel}
+              options={availableLevels.map((level) => ({ value: level, label: level }))}
+              onChange={setLatsolLevel}
+            />
+          )}
+          <DrillGrid>
+            {LATSOL_TYPES.map((type) => (
+              <DrillTile
+                key={type}
+                icon={LATSOL_ICONS[type]}
+                title={t.latsol.types[type]}
+                onClick={() =>
+                  navigate(`/ujian/latsol/${activeLatsolLevel.toLowerCase()}/${type}`, {
+                    state: { from: '/ulangan' },
+                  })
+                }
+              />
+            ))}
+          </DrillGrid>
+        </section>
+      )}
       <section className={styles.card} aria-labelledby="jlpt-title">
         <div className={styles.row}>
           <Icon name="trophy" size={26} className={styles.icon} />

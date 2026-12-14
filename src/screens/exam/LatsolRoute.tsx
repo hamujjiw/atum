@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
-import { Navigate, useNavigate, useParams } from 'react-router'
+import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { JpPhrases } from '@/components/exam/JpPhrases'
 import exam from '@/components/exam/ExamMode.module.css'
 import { HintText } from '@/components/exercises/HintText'
@@ -73,6 +73,7 @@ function LatsolPlayer({
   pool: LatsolQuestion[]
 }) {
   const navigate = useNavigate()
+  const origin = (useLocation().state as { from?: string } | null)?.from ?? '/ujian/jlpt'
   const { progress } = useAppState()
   const [number, setNumber] = useState(() => nextLatsolSet(progress.units[latsolUnit(level, type)]))
   const questions = useMemo(
@@ -85,7 +86,7 @@ function LatsolPlayer({
   const question = questions[index]!
   const picked = answers.length > index ? answers[index]! : null
   const correct = answers.filter((choice, at) => choice === questions[at]!.answer).length
-  const back = () => navigate('/ujian/jlpt')
+  const back = () => navigate(origin)
 
   useEffect(() => {
     const spoken = questions

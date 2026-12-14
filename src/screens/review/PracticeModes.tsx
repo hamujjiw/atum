@@ -17,7 +17,7 @@ const MODES: { kind: Exclude<PracticeKind, 'due'>; icon: IconName; tone: string 
   { kind: 'pairs', icon: 'shuffle', tone: 'toneDone' },
 ]
 
-export function PracticeModes({ now }: { now: number }) {
+export function PracticeModes({ now, onOpenLatsol }: { now: number; onOpenLatsol: () => void }) {
   const navigate = useNavigate()
   const { progress } = useAppState()
   const srs = useActiveSrs(true)
@@ -78,6 +78,23 @@ export function PracticeModes({ now }: { now: number }) {
               )}
             </span>
             {flash && <Icon name="chevronRight" size={20} className={styles.modeArrow} />}
+          </span>
+        </Button>
+        <Button
+          type="button"
+          className={cx(styles.mode, styles.modeWide)}
+          variant="secondary"
+          onClick={onOpenLatsol}
+        >
+          <span className={styles.modeContent}>
+            <span className={cx(styles.modeIcon, styles.toneInfo)}>
+              <Icon name="cards" size={20} />
+            </span>
+            <span className={styles.modeText}>
+              <span className={styles.modeName}>{t.latsol.hubTitle}</span>
+              <span className={styles.modeDetail}>{t.latsol.subtitle}</span>
+            </span>
+            <Icon name="chevronRight" size={20} className={styles.modeArrow} />
           </span>
         </Button>
       </div>

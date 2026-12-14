@@ -1154,6 +1154,8 @@ export const t: Strings = {
 
   latsol: {
     title: 'Practice sets',
+    hubTitle: 'JLPT practice sets',
+    openTag: 'Open to everyone',
     subtitle: '10 questions · untimed',
     types: {
       kosakata: 'Vocabulary',
