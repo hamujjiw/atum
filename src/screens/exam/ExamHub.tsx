@@ -3,6 +3,13 @@ import { useNavigate } from 'react-router'
 import { Segmented } from '@/components/app/Segmented'
 import { Button, Icon } from '@/components/ui'
 import { citiesOf } from '@/domain/city'
+import {
+  SIMULATIONS,
+  simulationPawProgress,
+  simulationReleased,
+  simulationState,
+  type SimulationLevel,
+} from '@/domain/examMode'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { course } from '@/services/local/contentService'
@@ -12,12 +19,21 @@ import { practiceList } from './phaseTarget'
 
 const courseCities = citiesOf(course)
 const levelOfCity = (id: string) => courseCities.find((entry) => entry.id === id)?.jlptLevel ?? ''
+const SIM_LEVELS: SimulationLevel[] = ['N5', 'N4', 'N3']
 
 /** Isi segmen Ujian di tab Ulangan (Rancangan Ujian bagian 6). */
 export function ExamHub() {
   const navigate = useNavigate()
   const { progress } = useAppState()
   const admin = useAdmin()
+  const [now] = useState(() => Date.now())
+  const levelPills = SIM_LEVELS.filter((level) => admin || simulationReleased(level)).map(
+    (level) => {
+      const paws = simulationPawProgress(progress, level)
+      const sim = simulationState(progress.units[SIMULATIONS[level].unit], now)
+      return { level, done: paws.done, total: paws.total, passed: sim.passed }
+    },
+  )
   const practice = practiceList(progress, admin)
   const practiceOpen = practice.filter((entry) => entry.open)
   const practiceCities = useMemo(
@@ -60,6 +76,22 @@ export function ExamHub() {
             <p className={styles.meta}>{t.exam.jlptMeta}</p>
           </div>
         </div>
+        {levelPills.length > 0 && (
+          <div className={styles.levelPills}>
+            {levelPills.map((entry) => (
+              <span
+                key={entry.level}
+                className={entry.passed ? styles.levelPillOk : styles.levelPill}
+              >
+                {entry.passed && <Icon name="check" size={14} />}
+                <b>{entry.level}</b>
+                <span>
+                  {entry.done}/{entry.total}
+                </span>
+              </span>
+            ))}
+          </div>
+        )}
         <Button block onClick={() => navigate('/ujian/jlpt')}>
           {t.exam.jlptOpen}
         </Button>

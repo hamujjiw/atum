@@ -114,26 +114,94 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
-  padding: var(--space-4);
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-4);
   text-align: center;
+}
+
+.resultStage {
+  position: relative;
+  display: grid;
+  place-items: center;
 }
 
 .kicker {
   color: var(--color-done-text);
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+}
+
+.resultLine {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--type-body);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-leading);
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-2);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.statPrimary {
+  border-color: var(--color-primary-border);
+}
+
+.statGold {
+  border-color: var(--color-done);
+  background: var(--color-done-soft);
+}
+
+.statLabel {
+  color: var(--color-text-muted);
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
 }
 
-.bigScore {
-  color: var(--color-primary-ink);
-  font-size: var(--type-hero);
-  font-weight: var(--type-hero-weight);
+.statValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text);
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
   font-variant-numeric: tabular-nums;
-  line-height: 1;
+  line-height: 1.1;
+}
+
+.statPrimary .statValue {
+  color: var(--color-primary-ink);
+}
+
+.statGold .statValue {
+  color: var(--color-done-text);
+}
+
+.resultFoot {
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
 }
 
 @keyframes bonus-up {
@@ -152,6 +220,12 @@
 }
 
 @media (min-width: 1024px) {
+  .introScreen > :first-child,
+  .activeScreen > :first-child {
+    margin-top: 0;
+    margin-bottom: var(--space-4);
+  }
+
   .scoreRow {
     width: 100%;
     max-width: 680px;
@@ -166,7 +240,7 @@
   }
 
   .activeScreen > .fast {
-    margin-bottom: auto;
+    margin-block: auto;
   }
 }
 

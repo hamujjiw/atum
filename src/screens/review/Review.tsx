@@ -50,6 +50,7 @@ function ReviewPanel() {
   const { due, now } = useStats()
   const items = inCourse(srs.items, itemsById)
   const all = Object.values(items)
+  const weakCount = all.filter((item) => item.lvl <= 2).length
   const upcoming = nextReview(items, now)
 
   // Enam level SRS digabung jadi empat kelompok bernama, menurut jarak ulangnya (4 jam, 1 dan 3 hari, 1 dan 2 minggu, sebulan).
@@ -86,6 +87,7 @@ function ReviewPanel() {
       ) : due.length > 0 ? (
         <section className={styles.summary} aria-label={t.review.readyNow}>
           <span className={styles.summaryCount}>{t.review.count(due.length)}</span>
+          <span className={page.small}>{t.review.dueMeta(weakCount)}</span>
           <Button className={styles.startButton} onClick={() => navigate('/ulangan/sesi')}>
             {t.review.start}
           </Button>
@@ -111,20 +113,24 @@ function ReviewPanel() {
         </section>
       )}
 
-      <TabHost tab="ulangan" lines={[t.hosts.reviewGreeting]} compact />
+      <div className={styles.hostCard}>
+        <TabHost tab="ulangan" lines={[t.hosts.reviewGreeting]} compact />
+      </div>
 
       {all.length > 0 && <PracticeModes now={now} />}
 
-      <WordList />
-
       {all.length > 0 && (
-        <section className={styles.levels}>
+        <section className={styles.levels} aria-labelledby="levels-title">
           <div className={page.cardHead}>
-            <h2 className={page.cardTitle}>{t.review.levels}</h2>
+            <h2 id="levels-title" className={page.cardTitle}>
+              {t.review.levels}
+            </h2>
           </div>
           <BarChart bars={levels} caption={t.review.levels} />
         </section>
       )}
+
+      <WordList />
     </>
   )
 }

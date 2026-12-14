@@ -1083,6 +1083,10 @@ export const t: Strings = {
     title: 'Review',
     readyNow: 'Ready to review now',
     count: (count: number) => `${count} ${plural(count, 'item', 'items')}`,
+    dueMeta: (weak: number) =>
+      weak > 0
+        ? `${weak} weak · ~10 questions per session`
+        : 'Ready now · ~10 questions per session',
     doneTitle: 'All caught up',
     emptyTitle: 'No reviews yet',
     emptyHint: 'Finish one lesson first.',
@@ -1116,6 +1120,8 @@ export const t: Strings = {
       seconds: (count: number) => `${count} seconds`,
       timeLabel: 'Time left',
       score: 'Score',
+      bestLabel: 'Best',
+      xpLabel: 'XP',
       bonus: (seconds: number) => `+${seconds} sec`,
       doneTitle: 'Time’s up!',
       recordTitle: 'New record!',
@@ -1136,6 +1142,9 @@ export const t: Strings = {
     wordsCount: (count: number) => `${count} learned`,
     filters: { all: 'All', vocab: 'Words', pattern: 'Patterns', weak: 'Weak' },
     filterLabel: 'Filter vocabulary',
+    searchPlaceholder: 'Search words or meanings...',
+    searchLabel: 'Search vocabulary',
+    clearSearch: 'Clear search',
     wordsEmpty: 'Nothing here yet.',
     showAll: (count: number) => `Show all (${count})`,
     showLess: 'Show less',
@@ -1145,6 +1154,7 @@ export const t: Strings = {
 
   latsol: {
     title: 'Practice sets',
+    subtitle: '10 questions · untimed',
     types: {
       kosakata: 'Vocabulary',
       tatabahasa: 'Grammar',

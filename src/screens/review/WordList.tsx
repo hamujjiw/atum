@@ -27,6 +27,7 @@ const PRELOADED = 40
 export function WordList() {
   const srs = useActiveSrs(true)
   const [filter, setFilter] = useState<Filter>('all')
+  const [query, setQuery] = useState('')
   const [expanded, setExpanded] = useState(false)
 
   const words = useMemo(
@@ -48,9 +49,18 @@ export function WordList() {
   }, [words])
   if (words.length === 0) return null
 
-  const shown = words.filter(({ item, level }) =>
-    filter === 'all' ? true : filter === 'weak' ? level <= WEAK_LEVEL : item.type === filter,
-  )
+  const needle = query.trim().toLowerCase()
+  const shown = words.filter(({ item, level }) => {
+    const matchFilter =
+      filter === 'all' ? true : filter === 'weak' ? level <= WEAK_LEVEL : item.type === filter
+    if (!matchFilter) return false
+    if (!needle) return true
+    return (
+      item.jp.toLowerCase().includes(needle) ||
+      (item.kana ?? '').toLowerCase().includes(needle) ||
+      (item.meaning ?? '').toLowerCase().includes(needle)
+    )
+  })
   const visible = expanded ? shown : shown.slice(0, COLLAPSED)
 
   return (
@@ -60,6 +70,29 @@ export function WordList() {
           {t.review.wordsTitle}
         </h2>
         <span className={page.small}>{t.review.wordsCount(words.length)}</span>
+      </div>
+      <div className={styles.searchWrap}>
+        <input
+          type="search"
+          className={styles.searchInput}
+          value={query}
+          aria-label={t.review.searchLabel}
+          placeholder={t.review.searchPlaceholder}
+          onChange={(event) => {
+            setQuery(event.target.value)
+            setExpanded(false)
+          }}
+        />
+        {query && (
+          <button
+            type="button"
+            className={styles.searchClear}
+            aria-label={t.review.clearSearch}
+            onClick={() => setQuery('')}
+          >
+            <Icon name="close" size={16} />
+          </button>
+        )}
       </div>
       <Segmented<Filter>
         label={t.review.filterLabel}
