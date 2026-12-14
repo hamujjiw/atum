@@ -1,6 +1,31 @@
+.playerScreen {
+  justify-content: space-between;
+}
+
 /* Latihan soal: soal di tengah layar seperti mode ujian, dengan jarak jelas antara soal dan pilihan. */
 .main {
   justify-content: center;
+}
+
+.dock {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-header);
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.dockReserve {
+  min-height: calc(132px + env(safe-area-inset-bottom));
+}
+
+.explainCompact {
+  gap: 0;
+}
+
+.explainCompact .paw {
+  min-height: 36px;
 }
 
 .question {
@@ -53,7 +78,62 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: var(--space-3);
+}
+
+.heroStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2);
+  width: 100%;
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-2);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.statOk {
+  border-color: var(--color-success-light);
+}
+
+.statBad {
+  border-color: var(--color-error-light);
+}
+
+.statLabel {
+  color: var(--color-text-muted);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
+.statValue {
+  color: var(--color-text);
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.statOk .statValue {
+  color: var(--color-success-strong);
+}
+
+.statBad .statValue {
+  color: var(--color-error-text);
 }
 
 .score {
