@@ -13,7 +13,7 @@ WORDS = [
     word('koto', 'こと', 'hal, kegiatan (nominalisasi)', 'thing, act (nominalizer)', '事'),
     word('piano', 'ピアノ', 'piano', 'piano'),
     word('guitar', 'ギター', 'gitar', 'guitar'),
-    word('play-inst', 'ひく', 'memainkan (alat musik petik/tuts)', 'to play (piano/guitar)', '弾く'),
+    word('play-inst', 'ひく', 'memainkan (alat musik petik/tuts)', 'to play (piano/guitar)', '弾く', new_sense=True),
     word('drive-n', 'うんてん', 'menyetir, mengemudi', 'driving', '運転'),
     word('card-n', 'カード', 'kartu', 'card'),
     word('cash-n', 'げんきん', 'uang tunai', 'cash', '現金'),

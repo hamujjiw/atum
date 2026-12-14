@@ -19,7 +19,7 @@ WORDS = [
     word('autumn', 'あき', 'musim gugur', 'autumn', '秋'),
     word('winter', 'ふゆ', 'musim dingin', 'winter', '冬'),
     word('season', 'きせつ', 'musim', 'season', '季節'),
-    word('hot-weather', 'あつい', 'panas (cuaca)', 'hot (weather)', '暑い'),
+    word('hot-weather', 'あつい', 'panas (cuaca)', 'hot (weather)', '暑い', new_sense=True),
     word('cold-weather', 'さむい', 'dingin (cuaca)', 'cold (weather)', '寒い'),
     word('cool', 'すずしい', 'sejuk', 'cool', '涼しい'),
     word('warm', 'あたたかい', 'hangat', 'warm', '暖かい'),

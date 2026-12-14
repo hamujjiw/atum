@@ -15,7 +15,7 @@ WORDS = [
     word('foreign', 'がいこく', 'luar negeri', 'abroad', '外国'),
     word('airport', 'くうこう', 'bandara', 'airport', '空港'),
     word('hotel', 'ホテル', 'hotel', 'hotel'),
-    word('stay-v', 'とまる', 'menginap', 'to stay over', '泊まる'),
+    word('stay-v', 'とまる', 'menginap', 'to stay over', '泊まる', new_sense=True),
     word('photo', 'しゃしん', 'foto', 'photo', '写真'),
     word('take-photo', 'とる', 'memotret', 'to take (a photo)', '撮る'),
     word('send-v', 'おくる', 'mengirim', 'to send', '送る'),

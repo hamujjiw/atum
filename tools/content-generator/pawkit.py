@@ -14,12 +14,14 @@ def text(id, en):
     return {'id': id, 'en': en}
 
 
-def word(key, jp, id, en, *spellings, extension=False):
+def word(key, jp, id, en, *spellings, extension=False, new_sense=False):
     entry = {'key': key, 'jp': jp, 'meaning': text(id, en)}
     if spellings:
         entry['spellings'] = list(spellings)
     if extension:
         entry['extension'] = True
+    if new_sense:
+        entry['newSense'] = True
     return entry
 
 

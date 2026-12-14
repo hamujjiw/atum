@@ -2,8 +2,8 @@ import paw22  # noqa: F401  kata Paw 22 terdaftar lebih dulu
 from pawkit import Paw, carrier, match, step, text, understand, word
 
 
-def form(key, jp, id, en, *spellings):
-    return {**word(key, jp, id, en, *spellings), 'form': True}
+def form(key, jp, id, en, *spellings, new_sense=False):
+    return {**word(key, jp, id, en, *spellings, new_sense=new_sense), 'form': True}
 
 
 WORDS = [
@@ -49,7 +49,7 @@ WORDS = [
     word('chotto', 'ちょっと', 'sebentar, sedikit', 'a little, a moment'),
     form('wait-te', 'まって', 'tunggu (bentuk て)', 'wait (て-form)', '待って'),
     form('write-te', 'かいて', 'tulis (bentuk て)', 'write (て-form)', '書いて'),
-    form('read-te', 'よんで', 'baca (bentuk て)', 'read (て-form)', '読んで'),
+    form('read-te', 'よんで', 'baca (bentuk て)', 'read (て-form)', '読んで', new_sense=True),
     form('teach-te', 'おしえて', 'beri tahu (bentuk て)', 'tell, teach (て-form)', '教えて'),
     form('watch-te', 'みて', 'lihat (bentuk て)', 'look (て-form)', '見て'),
     form('come-te', 'きて', 'datang (bentuk て)', 'come (て-form)', '来て'),

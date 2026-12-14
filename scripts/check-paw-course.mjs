@@ -7,30 +7,7 @@ const oneMora = (text) =>
 const hira = (text) =>
   text.replace(/[ァ-ヶ]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 0x60))
 
-// Kata N5 lama (Paw 01–36) yang memang homofon/arti berbeda sebelum penanda `newSense` ditambahkan.
-// Paw 37 ke atas (Okayama, Kobe, dst.) tidak boleh memakai daftar ini: arti baru wajib ditandai `newSense: true`.
-const LEGACY_N5_G3_ALLOW = new Set([
-  'paw-04:three',
-  'paw-04:too',
-  'paw-04:hon-counter',
-  'paw-04:hai-counter',
-  'paw-17:stay-v',
-  'paw-18:hot-weather',
-  'paw-23:read-te',
-  'paw-29:play-inst',
-  'paw-30:toki',
-  'paw-30:wear-ta',
-  'paw-31:do-ta',
-  'paw-33:come-out-v',
-  'paw-33:come-out-masu',
-  'paw-33:change-money',
-  'paw-33:bridge-n',
-  'paw-33:park-lot-v',
-  'paw-33:stop-masu-intr',
-  'paw-33:turn-right-v',
-  'paw-35:true-na',
-  'paw-35:rain-fall-plain',
-])
+// G3 berlaku merata untuk seluruh Paw (03–156): kata lama tidak boleh dikenalkan ulang, kecuali arti baru (`newSense: true`).
 
 export function checkPawCourse(paw, priorWords, clips, items, priorLexicon) {
   const problems = []
@@ -79,8 +56,7 @@ export function checkPawCourse(paw, priorWords, clips, items, priorLexicon) {
             localJp.get(sp),
         ])
         .find(([, who]) => Boolean(who))
-      const legacyOk = number <= 36 && LEGACY_N5_G3_ALLOW.has(`${paw.id}:${key}`)
-      if ((hitJp || hitSp) && !newSense && !legacyOk) {
+      if ((hitJp || hitSp) && !newSense) {
         const why = hitJp
           ? `jp "${jp}" sudah ada di ${hitJp}`
           : `ejaan "${hitSp[0]}" sudah ada di ${hitSp[1]}`

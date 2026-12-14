@@ -304,7 +304,7 @@ def s6(kanji):
               ('{kanjousen}の{train}は{gofun}おきに{come-masu}', 'Kereta jalur lingkar datang setiap lima menit.', 'Loop Line trains come every five minutes.'),
               ('{one-day}おきに{jogingu}をします', 'Saya jogging dua hari sekali.', 'I go jogging every other day.'),
               ('{garden}の{mizuyari}は{one-day}おきです', 'Saya menyiram taman dua hari sekali.', 'I water the garden every other day.'),
-              ('{kaisoku}は{gofun}おきに{come-out-masu}', 'Kereta rapid berangkat setiap lima menit.', 'Rapid trains leave every five minutes.'),
+              ('{kaisoku}は{gofun}おきに{leave-masu}', 'Kereta rapid berangkat setiap lima menit.', 'Rapid trains leave every five minutes.'),
               ('{bus}は{gofun}おきに{come-masu}', 'Busnya datang setiap lima menit.', 'The bus comes every five minutes.'),
           ])
     return s.build()

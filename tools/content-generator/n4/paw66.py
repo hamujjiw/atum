@@ -72,7 +72,7 @@ def _build():
         p.make_carrier('心', 'worry-n', 'しん'),
     ]
 
-    NETSU_KOTO = L('{night}に{fever}が{come-out-v}ことがあります',
+    NETSU_KOTO = L('{night}に{fever}が{leave-v}ことがあります',
                    'Kadang saya demam di malam hari.',
                    'Sometimes I get a fever at night.', 'koto-ga-aru')
     ASAGOHAN_KOTO = L('{breakfast}を{eat-nai}ことがあります',
@@ -81,7 +81,7 @@ def _build():
     NEMURENAI_KOTO = L('{night}に{nemurenai}ことがあります',
                        'Kadang saya tidak bisa tidur di malam hari.',
                        'Sometimes I cannot sleep at night.', 'koto-ga-aru')
-    SEKI_KOTO = L('{night}に{seki}が{come-out-v}ことがあります',
+    SEKI_KOTO = L('{night}に{seki}が{leave-v}ことがあります',
                   'Kadang saya batuk di malam hari.',
                   'Sometimes I cough at night.', 'koto-ga-aru')
 
@@ -143,7 +143,7 @@ def _build():
                 p.write(
                     's1-write-netsu',
                     'koto-ga-aru',
-                    '{night}に{fever}が{come-out-v}ことがあります',
+                    '{night}に{fever}が{leave-v}ことがあります',
                     'Katakan: kadang saya demam di malam hari.',
                     'Say: sometimes I get a fever at night.',
                 ),
@@ -258,7 +258,7 @@ def _build():
                 p.write(
                     's4-write-seki',
                     'koto-ga-aru',
-                    '{night}に{seki}が{come-out-v}ことがあります',
+                    '{night}に{seki}が{leave-v}ことがあります',
                     'Katakan: kadang saya batuk di malam hari.',
                     'Say: sometimes I cough at night.',
                 ),

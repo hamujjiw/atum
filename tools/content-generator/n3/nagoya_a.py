@@ -328,7 +328,7 @@ def s7(kanji):
           ('Bukannya, malah', 'Far from'),
           ['taiyou', 'mazushii', 'kanemochi', 'obakeyashiki', 'kyoufu'], [
               ('{koutsuuhi}は{cheap}どころか、{shinkansen}より{expensive}です', 'Ongkos transportnya bukannya murah, malah lebih mahal dari shinkansen.', 'Far from cheap, the fare costs more than the shinkansen.'),
-              ('{taiyou}が{come-out-v}どころか、{rain}が{furidashimashita}', 'Bukannya matahari keluar, malah hujan turun.', 'Far from the sun coming out, it started to rain.'),
+              ('{taiyou}が{leave-v}どころか、{rain}が{furidashimashita}', 'Bukannya matahari keluar, malah hujan turun.', 'Far from the sun coming out, it started to rain.'),
               ('{kare}は{mazushii}どころか、{kanemochi}です', 'Dia bukannya miskin, malah kaya.', "Far from poor, he's rich."),
               ('{obakeyashiki}は{kyoufu}どころか、{was-interesting}です', 'Rumah hantunya bukannya bikin takut, malah lucu.', 'Far from scary, the haunted house was fun.'),
           ])
