@@ -1,4 +1,10 @@
-import type { ChoiceQuestionL02, ChoiceQuestionL03, ExamContent, Question } from '@/domain/content'
+import type {
+  ChoiceQuestionL02,
+  ChoiceQuestionL03,
+  ExamContent,
+  Question,
+  TypeQuestion,
+} from '@/domain/content'
 import type { ExamQuestion, ExamSection } from '@/domain/examMode'
 import { gradePawWrite, paw01, pawCorrection, pawLine, type Write } from '@/domain/paw01'
 import { gradePaw02Write, paw02, paw02Example, type Paw02Write } from '@/domain/paw02'
@@ -21,7 +27,13 @@ import { coursePawQuestions, paw01Questions, paw02Questions } from './pawQuestio
 
 const PASS = 0.8
 
-type Pool = { listen: Question[]; read: Question[]; kanji: Question[]; sentences: Sentence[] }
+type Pool = {
+  listen: Question[]
+  read: Question[]
+  fill: Question[]
+  kanji: Question[]
+  sentences: Sentence[]
+}
 /** Kalimat dengar atau baca beserta pola yang dipakainya, untuk ujian kota. */
 type Sentence = { question: Question; patterns: (string | null)[] }
 type PoolStep = { key: string; questions: Question[]; exercises: readonly object[] }
@@ -71,6 +83,7 @@ function poolOf(id: string, steps: PoolStep[], own: readonly string[] | null): P
   return {
     listen: questions.filter((question) => question.type === 'L02'),
     read,
+    fill: questions.filter((question) => question.type === 'L09'),
     kanji: read.filter(isKanjiCard),
     sentences: kept.filter(
       ({ question, patterns }) =>
@@ -297,6 +310,72 @@ const writes = new Map<string, WriteEntry[]>([
     ),
   ]),
 ])
+
+const writeById = new Map<string, WriteEntry>(
+  [...writes.values()].flat().map((entry) => [entry.id, entry]),
+)
+
+/** Penilai soal ketik L07 yang berasal dari tes tiket kota berbasis Paw. */
+export function gradePawTicketWrite(question: TypeQuestion, value: string) {
+  const entry = writeById.get(question.id)
+  return { correct: entry ? entry.check(value) : false }
+}
+
+/** Jumlah soal tes tiket kota berbasis Paw (Fukuoka -> Hiroshima, Hiroshima -> Okayama): 20 soal tanpa bantuan. */
+const PAW_TICKET_PLAN = { listen: 6, read: 6, fill: 5, write: 3 } as const
+
+/**
+ * Soal tes tiket kota dari kurikulum Paw kota sebelumnya (tanpa bank unit lama): 20 soal tanpa bantuan yang tersebar
+ * ke seluruh Paw kota itu, berisi dengar kalimat utuh, baca kalimat utuh, isian pola Paw, dan ketik kalimat Jepang.
+ */
+export function pawTicketQuestions(
+  fromCityId: string,
+  random: () => number = Math.random,
+): Question[] | null {
+  const paws =
+    fromCityId === 'fukuoka' ? fukuokaPaws : fromCityId === 'hiroshima' ? hiroshimaPaws : null
+  if (!paws) return null
+  const pawIds = paws.map((paw) => paw.id)
+  const own = pawIds.map((id) => pools.get(id)).filter((pool) => pool !== undefined)
+  const said = new Set<string>()
+  const fresh = (question: Question) => !said.has(sentenceOf(question))
+  const take = (question: Question) => {
+    said.add(sentenceOf(question))
+    return bare(question)
+  }
+
+  const listen = spread(
+    own.map((pool) => onceEach(sentencesOf(pool, 'L02'))),
+    PAW_TICKET_PLAN.listen,
+    random,
+  ).map(take)
+  const read = spread(
+    own.map((pool) => sentencesOf(pool, 'L03').filter(fresh)),
+    PAW_TICKET_PLAN.read,
+    random,
+  ).map(take)
+  const fill = spread(
+    own.map((pool) => pool.fill.filter((question) => question.type === 'L09')),
+    PAW_TICKET_PLAN.fill,
+    random,
+  ).map((question) => bare(question))
+  const typed = spread(
+    pawIds.map((id) => writes.get(id) ?? []),
+    PAW_TICKET_PLAN.write,
+    random,
+  ).map((entry): Question => ({
+    id: entry.id,
+    type: 'L07',
+    items: [],
+    instruction: entry.ask,
+    prompt: { id: entry.ask },
+    speakerLine: entry.context,
+    accept: entry.model ? [entry.model] : [],
+    bare: true,
+  }))
+
+  return [...listen, ...read, ...fill, ...typed]
+}
 
 const writeQuestion = (entry: WriteEntry): ExamQuestion => ({
   id: entry.id,

@@ -175,7 +175,9 @@ test('akun yang hanya menuntaskan Paw: ujian Fukuoka di peta menguji isi Paw', a
   await expectPawQuestion(page)
 })
 
-test('ujian tingkat akun Paw memuat bank dari Paw, bukan hanya Hiroshima', async ({ page }) => {
+test('ujian tingkat akun Paw membuka Simulasi JLPT penuh tiga bagian, bukan bank unit lama', async ({
+  page,
+}) => {
   const course = stages as unknown as Course
   const state = accountState('new')
   Object.assign(state.progress.lessons, allPaws)
@@ -187,13 +189,8 @@ test('ujian tingkat akun Paw memuat bank dari Paw, bukan hanya Hiroshima', async
   const loaded: string[] = []
   page.on('request', (request) => loaded.push(request.url()))
   await page.goto('/ujian-jlpt/N5')
-  await expect(
-    page
-      .locator(
-        '[role="group"][aria-label="Jawabanmu"] button, [role="group"][aria-label="Potongan kata"] button, [class*="matchTile"]',
-      )
-      .first(),
-  ).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Kosakata dan huruf' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Mulai bagian 1' })).toBeVisible()
   expect(loaded.some((url) => /content\/exams\/paw-/.test(url))).toBe(false)
 })
 

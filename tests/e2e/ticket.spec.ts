@@ -1,4 +1,3 @@
-import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test } from './base'
 import { applyPreset, LABELS, playUntil, summaryNext, type Answerer } from './helpers'
 import type { Page } from '@playwright/test'
@@ -41,28 +40,23 @@ const type: Answerer = async (page) => {
   return kanaOf.get(meaning) ?? null
 }
 
-/** Soal ujian tahap diganti soal satu pilihan supaya pasti lulus (sama dengan koban.spec). */
+/** Soal tes tiket berbasis Paw diganti soal satu pilihan supaya pasti lulus (sama dengan koban.spec). */
 async function easyExams(page: Page) {
-  for (const file of readdirSync('content/exams').filter((name) => name.endsWith('.json'))) {
-    const exam = JSON.parse(readFileSync(`content/exams/${file}`, 'utf8')) as {
-      questions: { id: string; items: string[]; bare?: boolean }[]
-    }
-    exam.questions = exam.questions.map((question) => ({
-      id: question.id,
-      items: question.items,
-      bare: question.bare,
-      type: 'L09',
-      prompt: { before: 'これは', after: 'です' },
-      choices: ['ほん'],
-      answer: 'ほん',
-    }))
-    await page.route(`**/content/exams/${file}*`, (route) =>
-      route.fulfill({
-        contentType: 'application/javascript',
-        body: `export default ${JSON.stringify(exam)}`,
-      }),
-    )
-  }
+  const sample = Array.from({ length: 6 }, (_, index) => ({
+    id: `easy-ticket-${index}`,
+    items: [],
+    bare: true,
+    type: 'L09',
+    prompt: { before: 'これは', after: 'です' },
+    choices: ['ほん'],
+    answer: 'ほん',
+  }))
+  await page.route('**/src/screens/lesson/pawTicket.ts*', (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `export const pawTicketQuestions = () => ${JSON.stringify(sample)}; export const gradePawTicketWrite = () => ({ correct: true });`,
+    }),
+  )
 }
 
 const SIZES = [
@@ -138,3 +132,41 @@ for (const account of ['baru'] as const) {
     await expect(page.getByRole('img', { name: /Papan stasiun Hiroshima/ })).toBeVisible()
   })
 }
+
+test('tes tiket Hiroshima dan Okayama memakai 20 soal Paw tanpa bantuan (dengar, baca, pola, ketik)', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const report = await page.evaluate(async () => {
+    const served = (path: string) => path
+    const { pawTicketQuestions, gradePawTicketWrite } = await import(
+      served('/src/screens/lesson/pawTicket.ts')
+    )
+    const problems: string[] = []
+    for (const city of ['fukuoka', 'hiroshima']) {
+      const qs = pawTicketQuestions(city)
+      if (!qs || qs.length !== 20) {
+        problems.push(`${city}: jumlah soal ${qs?.length ?? 0}, harus 20`)
+        continue
+      }
+      if (qs.some((q: { bare?: boolean }) => !q.bare))
+        problems.push(`${city}: masih ada soal dengan bantuan`)
+      const counts = qs.reduce((acc: Record<string, number>, q: { type: string }) => {
+        acc[q.type] = (acc[q.type] ?? 0) + 1
+        return acc
+      }, {})
+      if (counts.L02 !== 6 || counts.L03 !== 6 || counts.L09 !== 5 || counts.L07 !== 3)
+        problems.push(`${city}: sebaran jenis ${JSON.stringify(counts)}`)
+      for (const q of qs) {
+        if (q.type === 'L07') {
+          const model = q.accept?.[0] ?? ''
+          if (!model) problems.push(`${city}: L07 tanpa contoh ${q.id}`)
+          else if (!model.includes('〇〇') && !gradePawTicketWrite(q, model).correct)
+            problems.push(`${city}: L07 gagal dinilai ${q.id} (${model})`)
+        }
+      }
+    }
+    return problems
+  })
+  expect(report).toEqual([])
+})

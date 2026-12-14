@@ -43,7 +43,9 @@ export function levelExamOf(course: Course, progress: ProgressDoc, level: string
       open ||
       Boolean(saved) ||
       (units.length > 0 && units.every((unit) => unitDone(course, progress, unit.id))),
-    passed: saved?.status === 'completed',
+    passed:
+      saved?.status === 'completed' ||
+      Boolean(saved?.attempts?.some((attempt) => attempt.official && attempt.passed)),
   }
 }
 
