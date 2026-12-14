@@ -16,7 +16,6 @@ import { KanaStage } from '@/screens/kana/KanaStage'
 import { LetterRoute } from '@/screens/letter/LetterRoute'
 import { LessonRoute } from '@/screens/lesson/LessonRoute'
 import { JlptRoute } from '@/screens/exam/JlptRoute'
-import { TicketRoute } from '@/screens/lesson/TicketRoute'
 import { AuthCallback } from '@/screens/login/AuthCallback'
 import { NewPassword } from '@/screens/login/NewPassword'
 import { Login } from '@/screens/login/Login'
@@ -155,7 +154,12 @@ const routes: RouteObject[] = [
                     Component: (await import('@/screens/lesson/StageSkipRoute')).StageSkipRoute,
                   }),
                 },
-                { path: 'tiket/:city', element: <TicketRoute /> },
+                {
+                  path: 'tiket/:city',
+                  lazy: async () => ({
+                    Component: (await import('@/screens/lesson/TicketRoute')).TicketRoute,
+                  }),
+                },
               ],
             },
             { path: 'ngobrol', element: <ChatRoute /> },

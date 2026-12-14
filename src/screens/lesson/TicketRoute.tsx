@@ -21,6 +21,7 @@ import tiketNagoyaJson from '../../../content/tiket-nagoya.json' with { type: 'j
 import type { Question } from '@/domain/content'
 import { formatDuration } from './format'
 import { Loading, NotReady } from './NotReady'
+import { gradePawTicketWrite, pawTicketQuestions } from './pawTicket'
 import { Summary } from './Summary'
 import { TicketPassed } from './Milestone'
 
@@ -49,12 +50,14 @@ export function TicketRoute() {
             ? tiketNagoyaJson
             : null
   ) as { passScore: number; questions: Question[] } | null
+  const usesPawTicket =
+    !staticTicket && (from?.meta.id === 'fukuoka' || from?.meta.id === 'hiroshima')
   const exams = useAsync(
     () =>
-      staticTicket
+      staticTicket || usesPawTicket
         ? Promise.resolve([])
         : Promise.all(examIds.map((id) => contentService.getExam(id))),
-    [staticTicket ? 'static' : examIds.join()],
+    [staticTicket || usesPawTicket ? 'built-in' : examIds.join()],
   )
   const itemIds = stages.flatMap((stage) => stage.units.flatMap((unit) => unit.items))
   const [phase, setPhase] = useState<Phase>('play')
@@ -69,22 +72,27 @@ export function TicketRoute() {
     () =>
       staticTicket
         ? varyTest(staticTicket.questions, audioService.hasVoice)
-        : loaded
-          ? varyTest(
-              ticketQuestions(loaded, itemsById, itemIds, undefined, srs.items),
-              audioService.hasVoice,
-            )
-          : [],
+        : usesPawTicket && from
+          ? varyTest(pawTicketQuestions(from.meta.id) ?? [], audioService.hasVoice)
+          : loaded
+            ? varyTest(
+                ticketQuestions(loaded, itemsById, itemIds, undefined, srs.items),
+                audioService.hasVoice,
+              )
+            : [],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [exams.data, staticTicket],
+    [exams.data, staticTicket, usesPawTicket, from?.meta.id],
   )
 
   if (!to || !from) return <NotReady />
   // Penjaga hanya menahan mulai tes: lulus membuka kota tujuan, dan layar hasilnya tetap harus tampil.
   if (!outcome) {
     if (!admin && (to.unlocked || wait > 0)) return <NotReady />
-    if (!staticTicket && exams.status === 'loading') return <Loading />
-    if ((!staticTicket && (!loaded || loaded.length !== examIds.length)) || questions.length === 0)
+    if (!staticTicket && !usesPawTicket && exams.status === 'loading') return <Loading />
+    if (
+      (!staticTicket && !usesPawTicket && (!loaded || loaded.length !== examIds.length)) ||
+      questions.length === 0
+    )
       return <NotReady />
   }
 
@@ -114,6 +122,7 @@ export function TicketRoute() {
         items={itemsById}
         mode="test"
         label={t.ticket.label(to.meta.name)}
+        gradeTyped={usesPawTicket ? gradePawTicketWrite : undefined}
         onExit={() => navigate('/belajar')}
         onFinish={finish}
       />

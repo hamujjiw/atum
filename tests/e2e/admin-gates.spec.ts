@@ -112,7 +112,7 @@ for (const viewport of [
     await expect(page).toHaveURL(/\/pelajaran\/paw-05/)
 
     await page.goto('/ujian-jlpt/N5')
-    await expect(player(page)).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Mulai bagian 1' })).toBeVisible()
 
     await page.goto('/tiket/hiroshima')
     await expect(player(page)).toBeVisible()
@@ -155,7 +155,7 @@ test('pengguna biasa: ujian level dan tiket terkunci tampak terkunci dengan alas
   await expect(page.getByText('Terbuka setelah semua Paw di level ini selesai.')).toBeVisible()
   await page.keyboard.press('Escape')
   await page.goto('/ujian-jlpt/N5')
-  await expect(player(page)).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Mulai bagian 1' })).toHaveCount(0)
 })
 
 test('pengguna biasa: tombol layar kunci Paw langsung ke Paw pertama yang belum lulus', async ({
