@@ -37,4 +37,3 @@ sign('名古屋駅', 'なごやえき', 'Stasiun Nagoya', 'Nagoya Station', 'sta
 sign('工場', 'こうじょう', 'pabrik', 'factory', 'jalan')
 sign('水族館', 'すいぞくかん', 'akuarium', 'aquarium', 'jalan')
 sign('警察', 'けいさつ', 'polisi', 'police', 'jalan')
-sign('出口', 'でぐち', 'pintu keluar', 'exit', 'stasiun')

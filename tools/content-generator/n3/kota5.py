@@ -36,5 +36,5 @@ for sid, title, english_title, summary, english_summary, badge in STAGES_OSAKA:
 sign('注意', 'ちゅうい', 'hati-hati', 'caution', 'jalan')
 sign('売店', 'ばいてん', 'kios', 'kiosk', 'stasiun')
 sign('受付', 'うけつけ', 'meja resepsionis', 'reception', 'toko')
-sign('足元注意', 'あしもとちゅうい', 'awas langkahmu', 'watch your step', 'jalan')
+sign('足元注意', 'あしもとちゅうい', 'hati-hati melangkah', 'watch your step', 'jalan')
 sign('回送', 'かいそう', 'tidak melayani penumpang', 'not in service', 'stasiun')
