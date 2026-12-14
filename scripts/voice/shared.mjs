@@ -1,6 +1,7 @@
 // Bagian yang dipakai bersama synth.mjs dan check-pauses.mjs: suara tiap pembicara, kunci klip di cache, dan
 // aturan jeda tanda baca.
 import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 
 /** Suara tiap pembicara. `guide` dipakai soal pelajaran dan semua teks tanpa pembicara. */
 export const VOICES = {
@@ -24,6 +25,67 @@ const MARKS = /[、，。？！]/
 const TRAILING = /[、，。？！\s]+$/
 const LEADING = /^[、，。？！\s]+/
 
+// Kata tunggal berhuruf は yang memang dibaca "wa", bukan "ha": tetap dikirim dalam hiragana.
+const WA_PARTICLE_WORDS = new Set([
+  'こんにちは',
+  'こんばんは',
+  'それでは',
+  'ひつようはありません',
+  'では',
+  'または',
+  'あるいは',
+  'じつは',
+])
+
+let haHeVocab = null
+function standaloneHaHeVocab() {
+  if (haHeVocab) return haHeVocab
+  const set = new Set()
+  const addPaw = (paw) => {
+    for (const word of paw.words ?? []) {
+      const jp = word.jp
+      if (
+        /^[ぁ-ゖー]+$/.test(jp) &&
+        jp.length >= 2 &&
+        /[はへ]/.test(jp) &&
+        !WA_PARTICLE_WORDS.has(jp)
+      ) {
+        set.add(jp)
+      }
+    }
+  }
+  try {
+    addPaw(JSON.parse(readFileSync('content/paw-01.json', 'utf8')))
+    addPaw(JSON.parse(readFileSync('content/paw-02.json', 'utf8')))
+    const index = JSON.parse(readFileSync('content/paw-index.json', 'utf8'))
+    for (const paw of index.paws ?? []) addPaw(paw)
+  } catch {
+    // Jika dipanggil dari luar root repo, daftar kosong tanpa mengganggu kalimat lain.
+  }
+  haHeVocab = set
+  return set
+}
+
+const toKatakana = (text) =>
+  [...text]
+    .map((char) => {
+      const code = char.charCodeAt(0)
+      return code >= 0x3041 && code <= 0x3096 ? String.fromCharCode(code + 0x60) : char
+    })
+    .join('')
+
+/**
+ * Kata tunggal murni hiragana yang mengandung は atau へ (misalnya はなたば, へや) dikirim dalam bentuk Katakana
+ * (ハナタバ, ヘヤ) agar Azure Speech tidak salah membacanya sebagai partikel wa/e (wanataba).
+ */
+export function needsKatakanaHaHe(entry) {
+  if (entry.speaker && entry.speaker !== 'guide') return false
+  const plain = entry.slow ? entry.text.replace(/、/g, '') : entry.text
+  if (!/^[ぁ-ゖー]+$/.test(plain) || !/[はへ]/.test(plain) || WA_PARTICLE_WORDS.has(plain))
+    return false
+  return standaloneHaHeVocab().has(plain)
+}
+
 export const voiceOf = (entry) => VOICES[entry.speaker ?? 'guide']
 
 /** Tanda baca asli di tengah teks (yang di ujung dibuang), berurutan; 、 buatan di versi pelan tidak dihitung. */
@@ -32,12 +94,15 @@ export function midMarks(entry) {
   return [...body].filter((char) => (entry.slow ? /[，。？！]/ : MARKS).test(char))
 }
 
-/** Klip bertanda baca di tengah dibuat dengan jeda eksplisit (versi 2); klip lain tetap berkunci versi 1. */
+/**
+ * Versi hash cache:
+ * 1 = teks biasa, 2 = jeda tanda baca eksplisit, 3 = kata tunggal は/へ dikirim dalam Katakana.
+ */
 export const clipHash = (entry) =>
   createHash('sha1')
     .update(
       JSON.stringify([
-        midMarks(entry).length ? 2 : 1,
+        needsKatakanaHaHe(entry) ? 3 : midMarks(entry).length ? 2 : 1,
         'azure',
         voiceOf(entry),
         entry.text,
@@ -51,9 +116,10 @@ export const escapeXml = (text) =>
 
 /** Isi SSML satu teks: tanda baca di tengah diganti break eksplisit (？ dan ！ tetap ditulis demi intonasi). */
 export function spoken(entry) {
-  const trail = entry.text.match(TRAILING)?.[0] ?? ''
-  const lead = entry.text.match(LEADING)?.[0] ?? ''
-  const body = entry.text.slice(lead.length, entry.text.length - trail.length)
+  const source = needsKatakanaHaHe(entry) ? toKatakana(entry.text) : entry.text
+  const trail = source.match(TRAILING)?.[0] ?? ''
+  const lead = source.match(LEADING)?.[0] ?? ''
+  const body = source.slice(lead.length, source.length - trail.length)
   const pause = entry.slow ? PAUSE.slow : PAUSE.normal
   const out = [...body]
     .map((char) => {
