@@ -68,13 +68,3 @@ Daftar isi seluruh dokumen di `docs/`. Jika ada perbedaan antar dokumen, acuan y
 | --- | --- |
 | [`Rilis_atum.md`](Rilis_atum.md) | Catatan rilis per calon deploy. |
 | [`Backup_Supabase.md`](Backup_Supabase.md) | Prosedur ekspor dan pemulihan data Supabase. |
-| [`Laporan_Supabase_2026-12-03.md`](Laporan_Supabase_2026-12-03.md) | Laporan kesehatan Supabase Advisor (3 Desember 2026). |
-
-## Arsip (`docs/arsip/`)
-
-Dokumen lama yang sudah tidak menjadi acuan aktif disimpan di `docs/arsip/` hanya untuk konteks sejarah:
-
-- **Dokumen lama bernama Manabi**: `PRD_Fase1_Mockup_Manabi.md`, `Master_Konsep_Kurikulum_V1_Manabi.md`, dan `Catatan_Sistem_Fase2_Manabi.md` (rumus SRS/XP dan bentuk data lama yang masih dirujuk sebagian oleh `Keputusan_atum.md`).
-- **Kurikulum lama**: `Silabus_N5_atum.md` (silabus N5 56 unit lama), `Kurikulum_Kota2_atum.md` (rancangan Hiroshima lama).
-- **Portal JLPT yang dibatalkan**: `Gambaran_Portal_JLPT_atum.md`, `PRD_Portal_JLPT_atum.md`, `Rencana_JLPT_atum.md`.
-- **Alur kerja & perbaikan lama yang sudah selesai**: `Rencana_Eksekusi_atum.md`, `Roadmap_atum.md`, `Serah_Terima_Pilot_atum.md`, `Prompt_Opus_atum.md`, `Prompt_Pilot_atum.md`, `Prompt_Sonnet_atum.md`, serta dokumen `Perbaikan_*.md`.
