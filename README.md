@@ -33,7 +33,7 @@ npm install
 npm run dev
 ```
 
-Without Supabase variables the app uses a simulated account stored in the browser, and demo mode is on, so you can jump straight to sample progress. To use a real Supabase project, copy the variables from `.env.example`.
+Without Supabase variables the app uses a simulated account stored in the browser, and demo mode is on, so you can jump straight to sample progress. To connect a real Supabase project locally, create a local `.env` (gitignored) with `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and optionally `VITE_GOOGLE_CLIENT_ID`.
 
 ```sh
 npm run build           # typecheck + production build to dist/

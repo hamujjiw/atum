@@ -27,7 +27,7 @@ const target = join(outDir, 'atum.html')
 writeFileSync(target, html)
 console.log(`${target} (${(html.length / 1024).toFixed(0)} KB)`)
 
-// Paket suara diterbitkan di sebelah halaman, satu berkas per paket (VITE_VOICE_URL di .env.artifact), dan
+// Paket suara diterbitkan di sebelah halaman, satu berkas per paket (VITE_VOICE_URL di vite.config.ts), dan
 // tidak ikut dibundel.
 const voiceDir = 'src/assets/voice'
 for (const name of readdirSync(outDir))
