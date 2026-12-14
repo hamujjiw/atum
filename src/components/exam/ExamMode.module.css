@@ -18,13 +18,13 @@
   background: var(--color-background);
 }
 
-/* Jejak paw di baris kedua bar atas, selebar layar; baris pertama tetap setinggi bar atas. */
-.top:has(> ol) {
+/* Bilah kemajuan di baris kedua bar atas, sejajar dengan lebar konten ujian. */
+.top:has(> .trackRow) {
   grid-template-rows: 56px auto;
-  padding-bottom: var(--space-1);
+  padding-bottom: var(--space-2);
 }
 
-.top > ol {
+.trackRow {
   grid-column: 1 / -1;
 }
 
@@ -60,9 +60,14 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
   color: var(--color-text);
   font-size: var(--type-label);
-  font-weight: var(--type-label-weight);
+  font-weight: var(--font-weight-strong);
   line-height: var(--type-label-leading);
   font-variant-numeric: tabular-nums;
 }
@@ -278,16 +283,18 @@
   align-items: center;
   gap: var(--space-2);
   margin: 0;
-  padding: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--color-border);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
-  color: var(--color-text-muted);
+  color: var(--color-text-2);
   font-size: var(--type-caption);
   font-weight: var(--type-caption-weight);
   line-height: var(--type-caption-leading);
 }
 
 .listenOn {
+  border-color: var(--color-primary-border);
   background: var(--color-primary-soft);
   color: var(--color-primary-ink);
 }
@@ -295,9 +302,11 @@
 .spoken {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
 }
 
 .spoken .choice {
+  min-height: 60px;
   font-size: var(--type-title);
   font-weight: var(--font-weight-heavy);
 }
@@ -608,6 +617,17 @@
 }
 
 @media (min-width: 1024px) {
+  .top {
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+    padding-inline: var(--space-4);
+  }
+
+  .withAside .top {
+    max-width: 900px;
+  }
+
   .main {
     flex: 0 1 auto;
     justify-content: center;
@@ -624,6 +644,7 @@
   }
 
   .withAside .qbtn,
+  .withAside .qpill,
   .withAside .top .timer {
     visibility: hidden;
   }
@@ -631,7 +652,12 @@
   .aside {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: var(--space-3);
+  }
+
+  .aside > .card {
+    width: 100%;
   }
 
   .bottom {
@@ -646,6 +672,8 @@
 }
 
 .timer[data-low] {
+  border-color: var(--color-error-light);
+  background: var(--color-error-soft);
   color: var(--color-error-text);
 }
 

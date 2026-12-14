@@ -5,6 +5,7 @@ import exam from '@/components/exam/ExamMode.module.css'
 import { HintText } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { FeedbackPanel } from '@/components/player/FeedbackPanel'
+import player from '@/components/player/Player.module.css'
 import { Button, Cat, ChoiceButton, Icon, IconButton, ProgressBar } from '@/components/ui'
 import { simulationReleased } from '@/domain/examMode'
 import { fillDictionary } from '@/domain/fillReading'
@@ -27,6 +28,7 @@ import { useAsync } from '@/hooks/useAsync'
 import { useViewport } from '@/hooks/useLayoutScale'
 import { cx } from '@/lib/cx'
 import { Loading } from '@/screens/lesson/NotReady'
+import { Sparkburst } from '@/screens/lesson/Summary'
 import { audioService, contentService, localeService, progressService } from '@/services'
 import { displayGlossary, kanjiReadings } from '@/services/local/contentService'
 import { t } from '@/strings'
@@ -85,11 +87,26 @@ function LatsolPlayer({
   const correct = answers.filter((choice, at) => choice === questions[at]!.answer).length
   const back = () => navigate('/ujian/jlpt')
 
+  useEffect(() => {
+    const spoken = questions
+      .filter((entry) => entry.kind === 'dengarArti')
+      .map((entry) => spokenOf(entry))
+      .filter(Boolean)
+    if (spoken.length > 0) audioService.preload(spoken)
+  }, [questions])
+
+  const pickAnswer = (choice: number) => {
+    if (picked !== null) return
+    audioService.cue(choice === question.answer ? 'correct' : 'wrong')
+    setAnswers((list) => [...list, choice])
+  }
+
   const next = () => {
     if (index + 1 < questions.length) {
       setIndex(index + 1)
       return
     }
+    audioService.cue('done')
     setDone(true)
     void progressService.completeLatsol(
       latsolAttempt(number, type, correct, questions.length, Date.now()),
@@ -125,7 +142,7 @@ function LatsolPlayer({
 
   const right = picked === question.answer
   return (
-    <div className={exam.screen}>
+    <div className={cx(exam.screen, styles.playerScreen)}>
       <header className={exam.top}>
         <IconButton icon="close" label={t.common.close} onClick={back} />
         <ProgressBar
@@ -140,24 +157,36 @@ function LatsolPlayer({
           key={`${number}-${index}`}
           question={question}
           picked={picked}
-          onPick={(choice) => picked === null && setAnswers((list) => [...list, choice])}
+          onPick={pickAnswer}
         />
       </main>
-      {picked !== null && (
-        <FeedbackPanel
-          key={`${number}-${index}`}
-          correct={right}
-          title={right ? t.latsol.right : t.latsol.wrong}
-          detail={<Explain question={question} showAnswer={false} />}
-          actionLabel={t.common.continue}
-          onContinue={next}
-        />
-      )}
+      <div className={cx(player.dock, styles.dock)}>
+        <div className={styles.dockReserve} aria-hidden="true" />
+        {picked !== null && (
+          <FeedbackPanel
+            key={`${number}-${index}`}
+            compact
+            correct={right}
+            title={right ? t.latsol.right : t.latsol.wrong}
+            detail={<Explain question={question} showAnswer={false} compact />}
+            actionLabel={t.common.continue}
+            onContinue={next}
+          />
+        )}
+      </div>
     </div>
   )
 }
 
-function Explain({ question, showAnswer }: { question: LatsolQuestion; showAnswer: boolean }) {
+function Explain({
+  question,
+  showAnswer,
+  compact = false,
+}: {
+  question: LatsolQuestion
+  showAnswer: boolean
+  compact?: boolean
+}) {
   const navigate = useNavigate()
   const admin = useAdmin()
   const { progress } = useAppState()
@@ -165,14 +194,14 @@ function Explain({ question, showAnswer }: { question: LatsolQuestion; showAnswe
   // Sebelum lulus huruf, Paw masih terkunci: tautannya hanya akan membuka layar huruf.
   const paw = admin || kanaPassed(progress.kana) ? question.paws[0] : undefined
   return (
-    <span className={styles.explain}>
+    <span className={cx(styles.explain, compact && styles.explainCompact)}>
       {showAnswer && (
         <span>
           {t.latsol.answer}{' '}
           <b lang={question.native ? undefined : 'ja'}>{question.choices[question.answer]}</b>
         </span>
       )}
-      <span>{why}</span>
+      {!compact && <span>{why}</span>}
       {paw !== undefined && (
         <button type="button" className={styles.paw} onClick={() => navigate(pawPath(paw))}>
           {t.latsol.learn(paw)}
@@ -326,15 +355,19 @@ function LatsolResult({
 }) {
   const missed = questions.filter((question, index) => answers[index] !== question.answer)
   const total = questions.length
+  const pct = total > 0 ? Math.round((correct / total) * 100) : 0
   return (
     <section className={cx(exam.center, styles.result)} aria-labelledby="latsol-score">
       <div className={styles.hero}>
-        <Cat
-          mascot="atum"
-          mood={correct >= Math.ceil(total * 0.7) ? 'happy' : 'idle'}
-          size={104}
-          label=""
-        />
+        <div className={styles.heroStage}>
+          <Sparkburst />
+          <Cat
+            mascot="atum"
+            mood={correct >= Math.ceil(total * 0.7) ? 'cheer' : 'happy'}
+            size={120}
+            label=""
+          />
+        </div>
         <h1
           id="latsol-score"
           className={styles.score}
@@ -342,6 +375,20 @@ function LatsolResult({
         >
           {t.latsol.score(correct, total)}
         </h1>
+        <div className={styles.statGrid}>
+          <div className={cx(styles.statCard, styles.statOk)}>
+            <span className={styles.statLabel}>{t.exam.right}</span>
+            <strong className={styles.statValue}>{correct}</strong>
+          </div>
+          <div className={cx(styles.statCard, missed.length > 0 && styles.statBad)}>
+            <span className={styles.statLabel}>{t.exam.wrong}</span>
+            <strong className={styles.statValue}>{missed.length}</strong>
+          </div>
+          <div className={styles.statCard}>
+            <span className={styles.statLabel}>{t.summary.accuracy}</span>
+            <strong className={styles.statValue}>{pct}%</strong>
+          </div>
+        </div>
       </div>
       {missed.length === 0 ? (
         <p className={cx(exam.meta, styles.centerText)}>{t.latsol.allRight}</p>

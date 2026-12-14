@@ -382,10 +382,10 @@ export function ExamMode({
     <span
       className={styles.timer}
       role="timer"
-      data-low={seconds <= 60 || undefined}
+      data-low={seconds <= 180 || undefined}
       aria-label={t.exam.timeLeft(clock(seconds))}
     >
-      <Icon name="clock" size={18} />
+      <Icon name="clock" size={16} />
       {clock(seconds)}
     </span>
   )
@@ -411,7 +411,11 @@ export function ExamMode({
       )}
       {timer ||
         (phase.kind === 'run' && sample && <span className={styles.topTitle}>{title}</span>)}
-      {phase.kind === 'run' && <PawTrack run={run} />}
+      {phase.kind === 'run' && (
+        <div className={styles.trackRow}>
+          <PawTrack run={run} />
+        </div>
+      )}
     </header>
   )
 
@@ -489,6 +493,7 @@ export function ExamMode({
         className={cx(styles.question, !question.spoken && styles.reading)}
         aria-labelledby="exam-prompt"
       >
+        <span className={styles.chip}>{t.exam.sections[section.id]}</span>
         <p
           className={cx(styles.listen, playing && styles.listenOn)}
           role="status"
@@ -541,23 +546,14 @@ export function ExamMode({
           <Button block disabled={chosen === null} onClick={() => forward(chosen)}>
             {last ? t.exam.finishSection : t.exam.next}
           </Button>
-          <Button variant="secondary" block onClick={() => forward(null)}>
+          <Button variant="ghost" block onClick={() => forward(null)}>
             {t.exam.dontKnow}
           </Button>
         </div>
       </section>
     )
-    aside = (
-      <aside className={styles.aside} aria-label={t.exam.listTitle}>
-        {timer}
-        <div className={styles.card}>
-          <h2 className={styles.cardTitle}>
-            {t.exam.questionOf(run.index + 1, section.questions.length)}
-          </h2>
-          <p className={styles.meta}>{t.exam.rules.noBack}</p>
-        </div>
-      </aside>
-    )
+    // Bagian mendengar memakai tata letak 1 kolom terpusat di desktop tanpa kartu samping kosong dan tanpa nomor soal ganda.
+    aside = null
   } else if (phase.kind === 'run') {
     const last = run.index === section.questions.length - 1
     body = (

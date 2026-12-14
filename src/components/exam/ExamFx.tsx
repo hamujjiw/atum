@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Button, Cat, Icon, Paw } from '@/components/ui'
+import { Button, Cat, Icon } from '@/components/ui'
 import type { SectionRun, SectionScore } from '@/domain/examMode'
 import type { BadgeId } from '@/domain/progressModel'
 import { useCountUp } from '@/hooks/useCountUp'
@@ -32,33 +32,23 @@ export function Countdown({ onDone }: { onDone: () => void }) {
   )
 }
 
-/** Bilah kemajuan berupa jejak paw: terisi saat dijawab, paw sekarang lebih besar, yang ditandai bertitik. */
+/** Bilah kemajuan bagian ujian: terisi sesuai jumlah soal yang sudah dijawab. */
 export function PawTrack({ run }: { run: SectionRun }) {
+  const total = run.answers.length
   const answered = run.answers.filter((answer) => answer !== null).length
+  const pct = total > 0 ? Math.min(100, Math.round((answered / total) * 100)) : 0
   return (
-    <ol
+    <div
       className={styles.track}
       role="progressbar"
       aria-label={t.exam.progressLabel}
       aria-valuemin={0}
-      aria-valuemax={run.answers.length}
+      aria-valuemax={total}
       aria-valuenow={answered}
-      aria-valuetext={t.exam.progressValue(answered, run.answers.length)}
+      aria-valuetext={t.exam.progressValue(answered, total)}
     >
-      {run.answers.map((answer, index) => (
-        <li
-          key={index}
-          className={cx(
-            styles.step,
-            answer !== null && styles.stepDone,
-            index === run.index && styles.stepNow,
-            run.flags[index] && styles.stepFlag,
-          )}
-        >
-          <Paw size={12} filled={answer !== null ? 5 : 0} />
-        </li>
-      ))}
-    </ol>
+      <span className={styles.trackFill} style={{ width: `${pct}%` }} />
+    </div>
   )
 }
 
