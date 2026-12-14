@@ -15,6 +15,7 @@ import { formatNumber, t } from '@/strings'
 import { LessonCelebration } from './LessonCelebration'
 import { MilestoneTrophyMoment } from './MilestoneTrophy'
 import { BadgeCelebration } from './BadgeCelebration'
+import { hasHabitStep } from './habit'
 import styles from './Lesson.module.css'
 
 export interface SummaryStat {
@@ -456,16 +457,17 @@ export function Summary({
   const koban = outcome.kobanGained > 0 || outcome.kobanCapped
   // Jumlah soal saja tidak cukup jadi layar sendiri; tanpa koban atau tambahan, ringkasan berhenti di layar sebelumnya.
   const rewards = koban || extra
-  const habit = outcome.streak.increased ? 'streak' : 'goal'
+  const habit = hasHabitStep(outcome) ? (outcome.streak.increased ? 'streak' : 'goal') : null
   const steps = [
     'score',
     ...(learning || progress ? ['progress'] : []),
-    habit,
+    ...(habit ? [habit] : []),
     ...outcome.badges.map((badge) => `badge:${badge}`),
     ...(rewards ? ['rewards'] : []),
   ]
   const [position, setPosition] = useState(() => {
-    const first = initialStep === 'streak' || initialStep === 'goal' ? habit : initialStep
+    const first =
+      initialStep === 'streak' || initialStep === 'goal' ? (habit ?? undefined) : initialStep
     const idx = first ? steps.indexOf(first) : 0
     return idx >= 0 ? idx : 0
   })

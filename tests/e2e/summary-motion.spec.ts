@@ -374,6 +374,12 @@ test('ringkasan: layar streak sekali sehari, sisanya layar target harian', async
   await page.goto('/_ringkasan?mode=reached&streak=0&step=streak')
   await expect(page.locator('[data-summary-step="goal"]')).toBeVisible()
   await expect(page.getByRole('heading', { name: '2/2 Target tercapai' })).toBeVisible()
+  // Sesudah target harian tercapai (before >= target), layar "Target tercapai" tidak diulang lagi.
+  await page.goto('/_ringkasan?mode=afterGoal&streak=0')
+  await expect(page.locator('[data-summary-step="score"]')).toBeVisible()
+  await next(page).click()
+  await expect(page.locator('[data-summary-step="goal"]')).toHaveCount(0)
+  await expect(page).toHaveURL(/\/(?:belajar|mulai)$/)
 })
 
 test('ringkasan: gerak dikurangi langsung menampilkan hasil dan tidak mengubah simpanan', async ({

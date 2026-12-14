@@ -8,6 +8,7 @@ import type { Outcome } from '@/services/types'
 import type { BadgeId } from '@/domain/progressModel'
 import { t } from '@/strings'
 import { LessonCelebration } from './LessonCelebration'
+import { hasHabitStep } from './habit'
 import { Award, Banner, HabitScreen, Summary, type SummaryStat } from './Summary'
 import { BadgeAwards } from './BadgeCelebration'
 import layout from './Lesson.module.css'
@@ -82,6 +83,7 @@ export function Milestone({
     () => (reducedMotion() ? 'score' : 'praise'),
   )
   const rewards = outcome && (outcome.kobanGained > 0 || outcome.kobanCapped)
+  const showHabit = Boolean(outcome && hasHabitStep(outcome))
   const afterHabit = badges.length ? 'badges' : rewards ? 'rewards' : 'next'
   const awards: SummaryStat[] = stats ?? [
     {
@@ -156,7 +158,9 @@ export function Milestone({
           block
           autoFocus
           onClick={() =>
-            setStep(step === 'score' && outcome ? 'habit' : step === 'score' ? afterHabit : 'next')
+            setStep(
+              step === 'score' && showHabit ? 'habit' : step === 'score' ? afterHabit : 'next',
+            )
           }
         >
           {t.common.continue}

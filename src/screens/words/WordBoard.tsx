@@ -24,6 +24,7 @@ import { DrillGrid, DrillTile } from '@/components/app/DrillTile'
 import styles from './Words.module.css'
 
 const DOTS = MASTERED_LEVEL - 1
+const allWordItems = Object.values(wordItems)
 
 /** Level kata: titik yang terisi sampai dikuasai, lalu bintang emas. */
 function Level({ level }: { level: number }) {
@@ -61,10 +62,7 @@ export function WordBoard() {
   const { introduced: learned, total } = pawWordCount(new Set([value]), srs.items)
   const collected = pawWordCount(openCities, srs.items).introduced
   const activeSrs = useActiveSrs(true)
-  const canConfusable = useMemo(
-    () => wordConfusableAvailable(srs.items, Object.values(wordItems)),
-    [srs.items],
-  )
+  const canConfusable = useMemo(() => wordConfusableAvailable(srs.items, allWordItems), [srs.items])
   const canFlash = useMemo(() => flashAvailable(activeSrs.items, itemsById), [activeSrs.items])
 
   // Kata yang tampil diunduh suaranya lebih awal; tanpa ini setiap ketukan menunggu klipnya diambil dulu.
