@@ -9,6 +9,7 @@ import { audioService } from '@/services'
 import { isVoiceIndexReady, voiceReady } from '@/services/local/voicePack'
 
 const MAX_OPENING_CLIPS = 12
+const HAS_JP = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u
 
 type PrefetchPaw = {
   id: string
@@ -48,7 +49,7 @@ function openingVoiceTexts(paw: PrefetchPaw, progress: ProgressDoc): string[] {
   const seen = new Set<string>()
   const out: string[] = []
   const push = (text: string | undefined) => {
-    if (!text || seen.has(text) || out.length >= MAX_OPENING_CLIPS) return
+    if (!text || !HAS_JP.test(text) || seen.has(text) || out.length >= MAX_OPENING_CLIPS) return
     seen.add(text)
     out.push(text)
   }
