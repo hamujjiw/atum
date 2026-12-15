@@ -127,6 +127,12 @@ test.describe('Dashboard Admin (1280 & 375)', () => {
     await expect(paw52Row).toContainText('Okayama')
     await expect(paw52Row).toContainText('N4')
 
+    await page.getByRole('radio', { name: 'Soal tersulit' }).click()
+    await expect(
+      page.getByRole('heading', { name: /Butir tersulit \(kumulatif SRS · aktif 30 hari\)/ }),
+    ).toBeVisible()
+    await page.getByRole('radio', { name: 'Paw ditinggalkan' }).click()
+
     // Saat ganti filter gagal setelah data lama tampil, peringatan tetap muncul dan tidak diam-diam disembunyikan.
     await page.evaluate(() => window.sessionStorage.setItem('atum:admin-mock-fail', 'progress'))
     await page.getByRole('radio', { name: '7 hari' }).click()

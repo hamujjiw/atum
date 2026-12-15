@@ -99,7 +99,7 @@ const HARDEST_COLUMNS: DataColumn<HardestItemRow>[] = [
   },
   {
     key: 'totalAnswers',
-    label: 'Total jawab',
+    label: 'Jawab (kumulatif)',
     align: 'right',
     sortable: true,
     sortValue: (row) => row.totalAnswers,
@@ -107,7 +107,7 @@ const HARDEST_COLUMNS: DataColumn<HardestItemRow>[] = [
   },
   {
     key: 'wrongAnswers',
-    label: 'Salah',
+    label: 'Salah (kumulatif)',
     align: 'right',
     sortable: true,
     sortValue: (row) => row.wrongAnswers,
@@ -237,7 +237,7 @@ export function ProgressSection() {
       ) : (
         <DataTable
           key="hardest"
-          title="Butir dengan tingkat salah tertinggi"
+          title={`Butir tersulit (kumulatif SRS · aktif ${days} hari)`}
           headerExtra={modeToggle}
           columns={HARDEST_COLUMNS}
           rows={data.hardestItems}
