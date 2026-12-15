@@ -228,7 +228,7 @@ if (webAudio) {
       } catch {
         // Tanpa buffer hening resume() tetap dicoba.
       }
-      if (lastPreloaded.length > 0) predecodeVoice(ctx, lastPreloaded, 5)
+      if (lastPreloaded.length > 0) predecodeVoice(ctx, lastPreloaded, 8)
     }
   }
   for (const type of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'])
@@ -400,23 +400,25 @@ export const audioService: AudioService = {
     return () => voicesListeners.delete(listener)
   },
 
-  preload(entries) {
+  preload(entries, options) {
     if (!webAudio) return
     const device = preferDevice()
     const clips: ClipRef[] = []
     for (const entry of entries) {
-      const { text, speaker } = typeof entry === 'string' ? { text: entry } : entry
-      const clip = clipFor(text, false, speaker)
+      const { text, slow = false, speaker } = typeof entry === 'string' ? { text: entry } : entry
+      const clip = clipFor(text, slow, speaker)
       if (typeof clip === 'object' && (clip.speaker === 'kana' || !device)) {
         clips.push(clip)
       } else if (clip === 'device' && !device) {
-        const parts = clipPartsFor(text, false, speaker)
+        const parts = clipPartsFor(text, slow, speaker)
         if (parts) clips.push(...parts)
       }
     }
-    lastPreloaded = clips.slice(0, 8)
-    preloadVoice(clips)
-    if (context && context.state !== 'closed') predecodeVoice(context, lastPreloaded, 5)
+    const prioritize = options?.prioritize ?? false
+    const limit = prioritize ? 10 : 8
+    lastPreloaded = clips.slice(0, limit)
+    preloadVoice(clips, prioritize)
+    if (context && context.state !== 'closed') predecodeVoice(context, lastPreloaded, limit)
   },
 
   play(original, options) {

@@ -216,6 +216,29 @@ export function LessonPlayer({
     audioService.preload([...cardTexts, ...textsOf([questions, cards])])
   }, [questions, cards, items])
 
+  // Ikuti progres sesi: prioritaskan dan pra-dekode suara soal aktif + 2 soal berikutnya beserta kartunya.
+  useEffect(() => {
+    const upcoming = run.entries.slice(run.position, run.position + 3)
+    if (upcoming.length === 0) return
+    const windowTexts: string[] = []
+    for (const slot of upcoming) {
+      const scheduled = cardSchedule.get(slot.index)
+      if (scheduled) {
+        for (const card of scheduled) {
+          if (card.kind === 'word' || card.kind === 'kana') {
+            const item = items[card.itemId]
+            if (item) windowTexts.push(item.type === 'kana' ? item.jp : item.audioText)
+          } else {
+            windowTexts.push(...textsOf(card))
+          }
+        }
+      }
+      const nextQuestion = questions[slot.index]
+      if (nextQuestion) windowTexts.push(...textsOf(nextQuestion))
+    }
+    if (windowTexts.length > 0) audioService.preload(windowTexts, { prioritize: true })
+  }, [run.entries, run.position, cardSchedule, questions, items])
+
   const entry = currentEntry(run)
   const question = entry ? questions[entry.index] : undefined
   const choiceLocked = Boolean(question && isChoiceQuestion(question))
