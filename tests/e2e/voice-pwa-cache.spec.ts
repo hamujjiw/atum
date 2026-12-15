@@ -1,5 +1,6 @@
 import { expect, test } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
+import { play01, teach01 } from './paw01Play.ts'
 
 const isVoiceBinary = (url: string) => /\/voice-\d+[^?]*\.bin$/.test(url)
 
@@ -187,8 +188,8 @@ test('sesi Paw menyiapkan suara soal aktif dan soal berikutnya lewat Range tanpa
   })
 
   await seedAccount(page, accountState('new'))
-  await page.goto('/paw/paw-01')
-  await expect(page.locator('main')).toBeVisible()
+  await page.goto('/pelajaran/paw-01')
+  await expect(page.getByRole('progressbar', { name: 'Progres pelajaran' })).toBeVisible()
 
   await expect
     .poll(
@@ -205,4 +206,77 @@ test('sesi Paw menyiapkan suara soal aktif dan soal berikutnya lewat Range tanpa
     .toBeGreaterThanOrEqual(3)
 
   expect(wholeRequests, 'preload sesi tidak mengunduh paket utuh').toEqual([])
+})
+
+test('tengah sesi melewati 6 soal pertama: suara soal ke-7 langsung berbunyi tanpa unduhan baru', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const starts: number[] = []
+    ;(window as unknown as { starts: number[] }).starts = starts
+    const start = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (when, offset, duration) {
+      if ((this.buffer?.length ?? 0) > 1) starts.push(performance.now())
+      return start.call(this, when, offset, duration)
+    }
+  })
+
+  const lateVoiceHits: string[] = []
+  let trackLate = false
+  await page.route('**/voice-*.bin*', (route) => {
+    const url = route.request().url()
+    if (trackLate && isVoiceBinary(url)) lateVoiceHits.push(url)
+    return route.continue()
+  })
+
+  await seedAccount(page, accountState('new'))
+  await page.goto('/pelajaran/paw-01')
+
+  // Lewati kartu awal dan 6 soal pertama (melampaui batas predecode lama 5 klip).
+  await teach01(page, 'one', 0)
+  await play01(page, 'one', 0, 0, 6)
+
+  // Sekarang berada di soal ke-7 (one-02-l04, pilih pilihan berbahasa Jepang).
+  const jpChoice = page.locator('button[aria-pressed]').first()
+  await expect(jpChoice).toBeVisible()
+  // Beri sedikit waktu bila predecode soal ke-7 baru selesai, lalu ukur ketukan tanpa jaringan.
+  await page.waitForTimeout(200)
+  trackLate = true
+
+  const beforeCount = await page.evaluate(
+    () => (window as unknown as { starts: number[] }).starts.length,
+  )
+  await jpChoice.evaluate((el) => {
+    el.addEventListener(
+      'click',
+      () => {
+        ;(window as unknown as { tapAt: number }).tapAt = performance.now()
+      },
+      { capture: true, once: true },
+    )
+  })
+  await jpChoice.click()
+
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { starts: number[] }).starts.length), {
+      timeout: 3_000,
+      message: 'suara pilihan di soal ke-7 harus langsung berbunyi',
+    })
+    .toBeGreaterThan(beforeCount)
+
+  const delayMs = await page.evaluate((idx) => {
+    const win = window as unknown as { starts: number[]; tapAt?: number }
+    const started = win.starts[idx]
+    return started == null || win.tapAt == null ? null : started - win.tapAt
+  }, beforeCount)
+
+  expect(
+    delayMs,
+    'jeda mulai suara di soal ke-7 harus sangat singkat (sudah terdecode)',
+  ).not.toBeNull()
+  expect(
+    delayMs!,
+    'jeda mulai suara di soal ke-7 dari event klik < 30 ms (sudah siap di AudioBuffer)',
+  ).toBeLessThan(30)
+  expect(lateVoiceHits, 'soal ke-7 tidak boleh perlu mengunduh klip baru dari jaringan').toEqual([])
 })
