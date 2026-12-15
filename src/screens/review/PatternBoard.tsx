@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import { CollectionPicker } from '@/components/app/CollectionPicker'
 import { CollectionProgress } from '@/components/app/CollectionProgress'
 import page from '@/components/app/Page.module.css'
+import { Segmented } from '@/components/app/Segmented'
 import { HintText } from '@/components/exercises/HintText'
 import { BottomSheet, Button, Icon, Jp } from '@/components/ui'
 import {
@@ -112,24 +113,37 @@ export function PatternBoard() {
               total={total}
               label={t.patterns.count(learned, total)}
             />
-            <div className={styles.searchWrap}>
-              <input
-                type="search"
-                className={styles.searchInput}
-                value={query}
-                aria-label={t.patterns.searchLabel}
-                placeholder={t.patterns.searchPlaceholder}
-                onChange={(event) => setQuery(event.target.value)}
-              />
-              {query && (
-                <button
-                  type="button"
-                  className={styles.searchClear}
-                  aria-label={t.patterns.clearSearch}
-                  onClick={() => setQuery('')}
-                >
-                  <Icon name="close" size={16} />
-                </button>
+            <div className={styles.controls}>
+              <div className={styles.searchWrap}>
+                <input
+                  type="search"
+                  className={styles.searchInput}
+                  value={query}
+                  aria-label={t.patterns.searchLabel}
+                  placeholder={t.patterns.searchPlaceholder}
+                  onChange={(event) => setQuery(event.target.value)}
+                />
+                {query && (
+                  <button
+                    type="button"
+                    className={styles.searchClear}
+                    aria-label={t.patterns.clearSearch}
+                    onClick={() => setQuery('')}
+                  >
+                    <Icon name="close" size={16} />
+                  </button>
+                )}
+              </div>
+              {!needle && upcomingCount > 0 && (
+                <Segmented<'learned' | 'all'>
+                  label={t.patterns.filterLabel}
+                  value={showUpcoming ? 'all' : 'learned'}
+                  options={[
+                    { value: 'learned', label: `${t.patterns.filterLearned} (${learned})` },
+                    { value: 'all', label: `${t.patterns.filterAll} (${total})` },
+                  ]}
+                  onChange={(mode) => setShowUpcoming(mode === 'all')}
+                />
               )}
             </div>
           </>
@@ -153,30 +167,35 @@ export function PatternBoard() {
             {sections.map((section) => (
               <section
                 key={section.pawId}
-                className={styles.section}
+                className={styles.pawCard}
                 aria-labelledby={`pat-${section.pawId}`}
               >
-                <div className={styles.sectionHead}>
-                  <span className={styles.pawBadge}>Paw {section.number}</span>
-                  <h2 id={`pat-${section.pawId}`} className={styles.sectionTitle}>
-                    {section.pawTitle}
-                  </h2>
-                </div>
-                <ul className={styles.cards}>
+                <header className={styles.pawHead}>
+                  <div className={styles.pawHeadMain}>
+                    <span className={styles.pawBadge}>Paw {section.number}</span>
+                    <h2 id={`pat-${section.pawId}`} className={styles.sectionTitle}>
+                      {section.pawTitle}
+                    </h2>
+                  </div>
+                  <span className={styles.pawCount}>
+                    {t.patterns.pawCount(section.matched.length)}
+                  </span>
+                </header>
+                <ul className={styles.rows}>
                   {section.matched.map((entry) => {
                     const done = isPatternLearned(progress, entry, allLearned)
                     return (
-                      <li key={entry.id}>
+                      <li key={entry.id} className={styles.rowItem}>
                         <button
                           type="button"
-                          className={cx(styles.card, !done && styles.cardLocked)}
+                          className={cx(styles.row, !done && styles.rowLocked)}
                           onClick={() => setOpen(entry)}
                         >
-                          <span className={styles.cardMain}>
+                          <span className={styles.rowMain}>
                             <Jp className={styles.formula}>{entry.title}</Jp>
                             <span className={styles.reason}>{entry.reason[locale]}</span>
                           </span>
-                          <span className={styles.cardEnd} aria-hidden="true">
+                          <span className={styles.rowEnd} aria-hidden="true">
                             <Icon name={done ? 'chevronRight' : 'lock'} size={18} />
                           </span>
                         </button>
@@ -188,16 +207,6 @@ export function PatternBoard() {
             ))}
           </div>
         ))}
-
-      {!upcomingLevel && !needle && upcomingCount > 0 && sections.length > 0 && (
-        <button
-          type="button"
-          className={styles.toggleAll}
-          onClick={() => setShowUpcoming((value) => !value)}
-        >
-          {showUpcoming ? t.patterns.onlyLearned : t.patterns.showUpcoming(upcomingCount)}
-        </button>
-      )}
 
       <BottomSheet
         open={open !== null}
@@ -213,10 +222,13 @@ export function PatternBoard() {
       >
         {open && (
           <div className={styles.sheetBody}>
-            <span className={styles.originPill}>
-              Paw {open.pawNumber} · {city?.name ?? open.city}
-            </span>
-            {detail?.use?.[locale] && <p className={styles.useNote}>{detail.use[locale]}</p>}
+            <div className={styles.formulaHero}>
+              <span className={styles.originPill}>
+                Paw {open.pawNumber} · {city?.name ?? open.city}
+              </span>
+              <Jp className={styles.heroFormula}>{open.title}</Jp>
+              {detail?.use?.[locale] && <p className={styles.useNote}>{detail.use[locale]}</p>}
+            </div>
             <p className={styles.detailBody}>{detail?.body?.[locale] || open.reason[locale]}</p>
             {loading && <p className={page.small}>{t.patterns.loadingExamples}</p>}
             {!loading && detail && detail.examples.length > 0 && (
