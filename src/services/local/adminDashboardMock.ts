@@ -100,7 +100,7 @@ const MOCK_ERRORS: HealthErrorRow[] = Array.from({ length: 23 }, (_, i) => {
     kind: kinds[i % kinds.length]!,
     message: msgs[i % msgs.length]!,
     route: routes[i % routes.length]!,
-    appVersion: '1.1.0',
+    appVersion: '1.2.0',
   }
 })
 

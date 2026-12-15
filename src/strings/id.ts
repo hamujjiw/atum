@@ -2074,7 +2074,7 @@ export const t = {
   about: {
     back: 'Kembali',
     version: (version: string) => `Versi ${version}`,
-    updated: 'Diperbarui 30 November 2026',
+    updated: 'Diperbarui 15 Desember 2026',
     copyright: '© 2026 atum',
     seeAlso: 'Lihat juga',
 
