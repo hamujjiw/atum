@@ -219,6 +219,31 @@ export function DataTable<T>({
       </div>
 
       <div className={styles.mobileList}>
+        {columns.some((col) => col.sortable) && (
+          <div className={styles.mobileSortBar} role="group" aria-label={`Urutkan ${title}`}>
+            {columns
+              .filter((col) => col.sortable)
+              .map((col) => {
+                const isSorted = sortKey === col.key
+                return (
+                  <button
+                    key={col.key}
+                    type="button"
+                    className={cx(styles.mobileSortBtn, isSorted && styles.mobileSortBtnActive)}
+                    aria-pressed={isSorted}
+                    onClick={() => handleSort(col.key)}
+                  >
+                    <span>{col.label}</span>
+                    {isSorted && (
+                      <span className={styles.sortMark} aria-hidden="true">
+                        {sortDir === 'asc' ? '↑' : '↓'}
+                      </span>
+                    )}
+                  </button>
+                )
+              })}
+          </div>
+        )}
         {server?.loading ? (
           <p className={styles.empty}>Memuat...</p>
         ) : visibleRows.length === 0 ? (
