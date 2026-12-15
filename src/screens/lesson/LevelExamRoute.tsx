@@ -67,6 +67,7 @@ export function LevelExamRoute() {
   return (
     <ExamMode
       title={state.official ? title : `${title} · ${t.exam.practice}`}
+      badge={{ kind: 'jlpt', level: simLevel }}
       sections={sections}
       resultTitle={t.exam.simResultTitle(simLevel)}
       practice={!state.official}

@@ -32,6 +32,7 @@ export interface PhaseExamTarget {
   badge: BadgeId | null
   city: PawMapCity
   cityName: string
+  cityKanji: string
 }
 
 /** Ujian kota peta Paw (tahap akhir kota) atau ujian satu tahap peta Paw, dari id tahap di alamat. */
@@ -39,7 +40,8 @@ export function phaseTarget(stageId: number): PhaseExamTarget | null {
   const finalCity = PAW_MAP_CITIES.find((city) => stageId === pawCityFinalStage(city))
   if (finalCity) {
     const legacy = cityStages(course, finalCity).at(-1)?.exam
-    const name = citiesOf(course).find((entry) => entry.id === finalCity)?.name ?? finalCity
+    const meta = citiesOf(course).find((entry) => entry.id === finalCity)
+    const name = meta?.name ?? finalCity
     return {
       examId: pawCityExamId(finalCity),
       pawIds: pawsOfCity(finalCity).map((paw) => paw.id),
@@ -48,13 +50,15 @@ export function phaseTarget(stageId: number): PhaseExamTarget | null {
       badge: isBadge(legacy?.badge) ? legacy.badge : null,
       city: finalCity,
       cityName: name,
+      cityKanji: meta?.kanji ?? '',
     }
   }
   const city = pawCityOfStage(stageId)
   const number = pawStageNumberOf(stageId)
   const exam = city && number ? pawStageExamsOf(city)[number - 1] : undefined
   if (!city || !number || !exam) return null
-  const name = citiesOf(course).find((entry) => entry.id === city)?.name ?? city
+  const meta = citiesOf(course).find((entry) => entry.id === city)
+  const name = meta?.name ?? city
   return {
     examId: exam.id,
     pawIds: [...exam.paws],
@@ -63,6 +67,7 @@ export function phaseTarget(stageId: number): PhaseExamTarget | null {
     badge: null,
     city,
     cityName: name,
+    cityKanji: meta?.kanji ?? '',
   }
 }
 

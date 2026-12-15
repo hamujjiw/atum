@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import player from '@/components/player/Player.module.css'
 import { Segmented } from '@/components/app/Segmented'
-import { Button, Icon, IconButton, ProgressBar } from '@/components/ui'
+import { Button, Cat, Icon, IconButton, ProgressBar } from '@/components/ui'
 import {
   buildFlashDeck,
   FLASH_BONUS_SECONDS,
@@ -152,22 +152,44 @@ export function FlashChallenge() {
           <IconButton icon="close" label={t.common.close} onClick={leave} />
         </div>
         <div className={styles.intro}>
-          <span className={styles.introIcon}>
-            <Icon name="bolt" size={40} />
-          </span>
-          <h1 className={styles.title}>{t.review.flash.name}</h1>
-          <p className={styles.muted}>{best > 0 ? t.kana.flashBest(best) : t.review.flash.body}</p>
-          <Segmented<FlashScope>
-            className={styles.scope}
-            label={t.review.flash.scopeLabel}
-            value={scope}
-            options={(['recent', 'all'] as const).map((value) => ({
-              value,
-              label: t.review.flash.scopes[value],
-            }))}
-            onChange={setScope}
-          />
-          <p className={styles.muted}>{t.review.flash.scopeNote}</p>
+          <section className={styles.introCard} aria-labelledby="flash-intro-title">
+            <div className={styles.introMascot}>
+              <Cat mascot="ace" mood="happy" size={104} label="" />
+              <span className={styles.boltBadge} aria-hidden="true">
+                <Icon name="bolt" size={18} />
+              </span>
+            </div>
+            <h1 id="flash-intro-title" className={styles.title}>
+              {t.review.flash.name}
+            </h1>
+            <div className={styles.introChips}>
+              <span className={styles.introChip}>
+                <Icon name="clock" size={14} />
+                {t.review.flash.seconds(FLASH_SECONDS)}
+              </span>
+              <span className={styles.introChip}>
+                <Icon name="bolt" size={14} />
+                {t.review.flash.comboChip(FLASH_BONUS_SECONDS)}
+              </span>
+              {best > 0 && (
+                <span className={cx(styles.introChip, styles.introChipGold)}>
+                  <Icon name="trophy" size={14} />
+                  {t.review.flash.bestChip(best)}
+                </span>
+              )}
+            </div>
+            <Segmented<FlashScope>
+              className={styles.scope}
+              label={t.review.flash.scopeLabel}
+              value={scope}
+              options={(['recent', 'all'] as const).map((value) => ({
+                value,
+                label: t.review.flash.scopes[value],
+              }))}
+              onChange={setScope}
+            />
+            <p className={styles.muted}>{t.review.flash.scopeNote}</p>
+          </section>
         </div>
         <div className={player.dock}>
           <div className={player.foot}>
