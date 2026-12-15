@@ -75,6 +75,7 @@
   align-items: center;
   gap: 4px;
   min-width: 0;
+  overflow: hidden;
   padding: var(--space-2) 6px var(--space-3);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -96,6 +97,10 @@ button.tile {
 @media (hover: hover) {
   button.tile:hover:not(.worn) {
     border-color: var(--color-primary-border);
+  }
+
+  button.tile.card_biasa:hover:not(.worn),
+  button.tile:not([class*='card_']):hover:not(.worn) {
     background: var(--color-primary-faint);
   }
 }
@@ -115,16 +120,128 @@ button.tile:active {
   }
 }
 
+/* Warna dan karakter kartu per kelangkaan: Biasa putih bersih, Spesial biru, Langka ungu, Eksklusif emas berkilau. */
+.card_biasa {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-border-strong);
+}
+
+.card_spesial {
+  border-color: var(--color-primary-border);
+  background: linear-gradient(
+    180deg,
+    var(--color-surface) 0%,
+    var(--color-primary-faint) 52%,
+    var(--color-primary-soft) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 var(--color-shimmer),
+    0 3px 0 var(--color-primary);
+}
+
+.card_spesial:active {
+  box-shadow: 0 1px 0 var(--color-primary);
+}
+
+.card_langka {
+  border-color: var(--color-accent);
+  background: radial-gradient(
+    circle at 50% 18%,
+    var(--color-surface) 0%,
+    var(--color-accent-soft) 74%
+  );
+  box-shadow:
+    inset 0 2px 0 var(--color-shimmer),
+    0 3px 0 var(--tier-langka-bg-end);
+}
+
+.card_langka:active {
+  box-shadow: 0 1px 0 var(--tier-langka-bg-end);
+}
+
+.card_eksklusif {
+  border-color: var(--color-done);
+  background:
+    linear-gradient(125deg, transparent 34%, var(--color-shimmer) 48%, transparent 62%),
+    radial-gradient(circle at 50% 18%, var(--color-surface) 0%, var(--color-done-soft) 72%);
+  box-shadow:
+    inset 0 2px 0 var(--color-shimmer),
+    0 4px 0 var(--color-done-edge);
+}
+
+.card_eksklusif::before {
+  content: '';
+  position: absolute;
+  inset: -40% -70%;
+  background: linear-gradient(115deg, transparent 38%, var(--color-shimmer) 50%, transparent 62%);
+  transform: translateX(65%);
+  pointer-events: none;
+  animation: legend-sheen var(--duration-base) var(--ease-out) 1;
+}
+
+.card_eksklusif:active {
+  box-shadow: 0 1px 0 var(--color-done-edge);
+}
+
+.card_eksklusif .sub {
+  color: var(--color-done-text);
+}
+
+@keyframes legend-sheen {
+  from {
+    transform: translateX(-65%);
+  }
+
+  to {
+    transform: translateX(65%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card_eksklusif::before {
+    display: none;
+  }
+}
+
 .worn {
-  border-color: var(--color-primary-light);
+  border-color: var(--color-primary);
+  box-shadow:
+    0 0 0 2px var(--color-primary-border),
+    0 3px 0 var(--color-primary-dark);
+}
+
+.worn:not(.card_spesial):not(.card_langka):not(.card_eksklusif) {
   background: var(--color-primary-faint);
-  box-shadow: 0 3px 0 var(--color-primary-border);
+}
+
+.emblem {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+
+.emblem_langka {
+  background: linear-gradient(135deg, var(--tier-langka-bg), var(--tier-langka-bg-end));
+  color: var(--tier-ink);
+}
+
+.emblem_eksklusif {
+  background: linear-gradient(135deg, var(--color-done), var(--color-done-edge));
+  color: var(--color-done-ink);
 }
 
 .check {
   position: absolute;
   top: 6px;
   right: 6px;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -150,16 +267,6 @@ button.tile:active {
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
-}
-
-.rare {
-  border-color: var(--color-done-border);
-  background: var(--color-done-soft);
-  box-shadow: 0 3px 0 var(--color-done-edge);
-}
-
-.rare .sub {
-  color: var(--color-done-text);
 }
 
 .shell {
@@ -413,12 +520,12 @@ button.tile:active {
   color: var(--color-locked-ink);
 }
 
-/* Chip tingkat: pil berisi penuh, teks putih (kontras AA di terang dan gelap). Langka bergradasi dengan bintang statis. */
+/* Chip tingkat kelangkaan: warna serasi dengan kartu dan tetap memenuhi kontras AA di mode terang maupun gelap. */
 .tier {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding: 1px 8px;
+  padding: 2px 8px;
   border-radius: var(--radius-pill);
   color: var(--tier-ink);
   font-size: var(--type-label);
@@ -427,19 +534,21 @@ button.tile:active {
   white-space: nowrap;
 }
 
+.biasa {
+  border: 1.5px solid var(--color-border-strong);
+  background: var(--color-background-2);
+  color: var(--color-text-2);
+}
+
 .spesial {
-  background: var(--tier-spesial-bg);
+  background: linear-gradient(135deg, var(--tier-spesial-bg), var(--tier-spesial-bg-end));
 }
 
 .langka {
   background: linear-gradient(135deg, var(--tier-langka-bg), var(--tier-langka-bg-end));
 }
 
-/* Aksen tipis di tepi atas kartu supaya tingkat terbaca sekilas. */
-.edge_spesial:not(.worn) {
-  border-top-color: var(--tier-spesial-bg);
-}
-
-.edge_langka:not(.worn) {
-  border-top-color: var(--tier-langka-bg);
+.eksklusif {
+  background: linear-gradient(135deg, var(--color-done), var(--color-done-edge));
+  color: var(--color-done-ink);
 }

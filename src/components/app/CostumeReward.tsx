@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { Button, Cat, Modal } from '@/components/ui'
+import { catalogEntry } from '@/domain/closet'
 import type { SetId } from '@/domain/costume'
+import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
 import { t } from '@/strings'
 import styles from './CostumeReward.module.css'
@@ -18,6 +20,7 @@ export function CostumeReward({
   useEffect(() => {
     if (item) audioService.cue('celebrate')
   }, [item])
+  const tier = item ? catalogEntry(item)?.tier : undefined
   return (
     <Modal
       open={item !== null}
@@ -25,7 +28,7 @@ export function CostumeReward({
       title={t.costumeReward.title}
       illustration={
         item ? (
-          <span className={styles.frame}>
+          <span className={cx(styles.frame, tier && styles[`frame_${tier}`])}>
             <Cat wear={item} animated={false} size={160} label="" />
           </span>
         ) : undefined
