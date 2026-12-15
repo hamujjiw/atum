@@ -90,6 +90,9 @@ function openingVoiceTexts(paw: PrefetchPaw, progress: ProgressDoc): string[] {
     if ('npc' in exercise) collectLine(exercise.npc)
     if ('lines' in exercise) collectLines(exercise.lines)
     if ('words' in exercise) collectWords(exercise.words)
+    if ('choices' in exercise && Array.isArray(exercise.choices)) {
+      for (const choice of exercise.choices) if (typeof choice === 'string') push(choice)
+    }
     if ('example' in exercise && typeof exercise.example === 'string') push(exercise.example)
   }
   return out
