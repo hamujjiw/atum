@@ -340,3 +340,76 @@ for (const result of ['right', 'wrong'] as const) {
     expect(await speaker.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0)
   })
 }
+
+for (const { paw, lang, title, flagLabel, nextLabel, progressName } of [
+  {
+    paw: 'paw-25',
+    lang: 'id' as const,
+    title: 'Ceritakan kesukaan dan kesan kota',
+    flagLabel: 'Laporkan soal',
+    nextLabel: 'Lanjut',
+    progressName: 'Progres pelajaran',
+  },
+  {
+    paw: 'paw-45',
+    lang: 'id' as const,
+    title: 'Ceritakan waktu kejadian dan sebab-akibat mesin/jalan',
+    flagLabel: 'Laporkan soal',
+    nextLabel: 'Lanjut',
+    progressName: 'Progres pelajaran',
+  },
+  {
+    paw: 'paw-23',
+    lang: 'en' as const,
+    title: 'Talk about what you did not do and where you came from',
+    flagLabel: 'Report question',
+    nextLabel: 'Continue',
+    progressName: 'Lesson progress',
+  },
+]) {
+  test(`bilah progres tetap proporsional dengan judul panjang (${paw} ${lang})`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const state = accountState('new')
+    state.demo.admin = true
+    await page.addInitScript((value) => localStorage.setItem('atum:lang', value), lang)
+    await seedAccount(page, state)
+    await page.goto(`/pelajaran/${paw}?langkah=one&sesi=1`)
+    const bar = page.getByRole('progressbar', { name: progressName })
+    await expect(bar).toBeVisible()
+    const flag = page.getByRole('button', { name: flagLabel })
+    const next = page.getByRole('button', { name: nextLabel, exact: true })
+    for (let step = 0; step < 12; step++) {
+      if (await flag.isVisible()) break
+      await expect(next.or(flag)).toBeVisible()
+      if (await flag.isVisible()) break
+      await next.click()
+    }
+    await expect(flag).toBeVisible()
+
+    const label = page.getByText(title, { exact: true })
+
+    for (const { width, height, minBar } of [
+      { width: 360, height: 640, minBar: 120 },
+      { width: 375, height: 660, minBar: 120 },
+      { width: 1280, height: 800, minBar: 240 },
+    ]) {
+      await page.setViewportSize({ width, height })
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => resolve(0))))
+      await expect(bar).toBeVisible()
+      await expect(label).toBeVisible()
+      const barBox = (await bar.boundingBox())!
+      const labelBox = (await label.boundingBox())!
+      const flagBox = (await flag.boundingBox())!
+      expect(barBox.width).toBeGreaterThanOrEqual(minBar)
+      expect(labelBox.x).toBeGreaterThanOrEqual(barBox.x + barBox.width)
+      expect(labelBox.height).toBeLessThanOrEqual(26)
+      expect(flagBox.x + flagBox.width).toBeLessThanOrEqual(width)
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      )
+      expect(overflow).toBe(false)
+    }
+  })
+}
