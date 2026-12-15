@@ -218,6 +218,38 @@ export function DataTable<T>({
         </table>
       </div>
 
+      <div className={styles.mobileList}>
+        {server?.loading ? (
+          <p className={styles.empty}>Memuat...</p>
+        ) : visibleRows.length === 0 ? (
+          <p className={styles.empty}>{emptyText}</p>
+        ) : (
+          visibleRows.map((row, idx) => {
+            const lead = columns[0]
+            const second = columns[1]
+            const rest = columns.slice(2)
+            return (
+              <article key={rowKey(row, idx)} className={styles.mobileCard}>
+                <div className={styles.mobileTop}>
+                  {lead && <div className={styles.mobileLead}>{lead.render(row)}</div>}
+                  {second && <div className={styles.mobileSecond}>{second.render(row)}</div>}
+                </div>
+                {rest.length > 0 && (
+                  <dl className={styles.mobileMeta}>
+                    {rest.map((col) => (
+                      <div key={col.key} className={styles.mobileMetaItem}>
+                        <dt>{col.label}</dt>
+                        <dd>{col.render(row)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </article>
+            )
+          })
+        )}
+      </div>
+
       <div className={styles.pager}>
         <span className={styles.pagerInfo}>
           {totalRows === 0

@@ -1,3 +1,10 @@
+.bento {
+  display: grid;
+  grid-template-columns: 388px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
 .state {
   padding: var(--space-4) var(--space-5);
   border: 2px solid var(--color-border);
@@ -62,6 +69,13 @@
 .modeSeg button {
   padding-inline: var(--space-3);
   white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
 }
 
 @media (max-width: 520px) {

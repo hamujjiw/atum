@@ -82,58 +82,57 @@ export function OverviewSection() {
           Gagal memperbarui data ringkasan. Menampilkan data sebelumnya.
         </div>
       )}
-      <KpiGrid
-        items={[
-          {
-            label: 'Total pengguna terdaftar',
-            value: fmtNum(data.totalAccounts),
-            sub: 'Semua akun',
-            icon: 'user',
-            featured: true,
-          },
-          {
-            label: 'Aktif harian (DAU)',
-            value: fmtNum(data.dau),
-            sub: `WAU ${fmtNum(data.wau)} · MAU ${fmtNum(data.mau)}`,
-            icon: 'flame',
-            tone: 'streak',
-          },
-          {
-            label: 'Pendaftar baru',
-            value: fmtNum(data.newSignups),
-            sub: `${days} hari terakhir`,
-            icon: 'star',
-            tone: 'info',
-          },
-          {
-            label: 'Retensi D1',
-            value: fmtRatioPct(d1.returned, d1.eligible),
-            sub: `${fmtNum(d1.returned)} / ${fmtNum(d1.eligible)} akun`,
-            icon: 'check',
-            tone: 'success',
-          },
-          {
-            label: 'Retensi D7 · D30',
-            value: fmtRatioPct(d7.returned, d7.eligible),
-            sub: `D30: ${fmtRatioPct(d30.returned, d30.eligible)}`,
-            icon: 'clock',
-            tone: 'accent',
-          },
-        ]}
-      />
+      <div className={styles.bento}>
+        <KpiGrid
+          items={[
+            {
+              label: 'Total pengguna terdaftar',
+              value: fmtNum(data.totalAccounts),
+              icon: 'user',
+              featured: true,
+            },
+            {
+              label: 'Aktif harian (DAU)',
+              value: fmtNum(data.dau),
+              sub: `WAU ${fmtNum(data.wau)} · MAU ${fmtNum(data.mau)}`,
+              icon: 'flame',
+              tone: 'streak',
+            },
+            {
+              label: 'Pendaftar baru',
+              value: fmtNum(data.newSignups),
+              icon: 'star',
+              tone: 'info',
+            },
+            {
+              label: 'Retensi D1',
+              value: fmtRatioPct(d1.returned, d1.eligible),
+              sub: `${fmtNum(d1.returned)} / ${fmtNum(d1.eligible)}`,
+              icon: 'check',
+              tone: 'success',
+            },
+            {
+              label: 'Retensi D7 · D30',
+              value: fmtRatioPct(d7.returned, d7.eligible),
+              sub: `D30 ${fmtRatioPct(d30.returned, d30.eligible)}`,
+              icon: 'clock',
+              tone: 'accent',
+            },
+          ]}
+        />
 
-      <MetricChart
-        title="Aktivitas & pendaftar harian"
-        caption={`${days} hari terakhir`}
-        primaryLabel="Aktif harian"
-        secondaryLabel="Pendaftar baru"
-        data={data.dailySeries.map((point) => ({
-          key: point.day,
-          label: fmtShortDay(point.day),
-          value: point.active,
-          secondaryValue: point.signups,
-        }))}
-      />
+        <MetricChart
+          title="Aktivitas & pendaftar harian"
+          primaryLabel="Aktif harian"
+          secondaryLabel="Pendaftar baru"
+          data={data.dailySeries.map((point) => ({
+            key: point.day,
+            label: fmtShortDay(point.day),
+            value: point.active,
+            secondaryValue: point.signups,
+          }))}
+        />
+      </div>
 
       <DataTable
         title="Kohort retensi mingguan"

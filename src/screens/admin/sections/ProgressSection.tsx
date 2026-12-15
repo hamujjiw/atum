@@ -179,52 +179,53 @@ export function ProgressSection() {
           Gagal memperbarui data progres. Menampilkan data sebelumnya.
         </div>
       )}
-      <KpiGrid
-        items={[
-          {
-            label: 'Aktif belajar',
-            value: fmtNum(data.learnersInRange),
-            sub: `${days} hari terakhir`,
-            icon: 'flame',
-            tone: 'primary',
-          },
-          {
-            label: 'Pengguna N5',
-            value: fmtNum(data.n5Learners),
-            sub: 'Fukuoka · Hiroshima',
-            icon: 'map',
-            tone: 'info',
-          },
-          {
-            label: 'Pengguna N4 · N3',
-            value: `${fmtNum(data.n4Learners)} · ${fmtNum(data.n3Learners)}`,
-            sub: 'Okayama, Kobe · Osaka, Kyoto, Nagoya',
-            icon: 'star',
-            tone: 'success',
-          },
-          {
-            label: 'Drop-off tertinggi',
-            value: topDropped ? `Paw ${topDropped.pawNum}` : '-',
-            sub: topDropped
-              ? `${fmtNum(topDropped.stoppedUsers)} berhenti (${topDropped.cityName})`
-              : 'Belum ada data',
-            icon: 'flag',
-            tone: 'warn',
-          },
-        ]}
-      />
+      <div className={styles.bento}>
+        <KpiGrid
+          items={[
+            {
+              label: 'Aktif belajar',
+              value: fmtNum(data.learnersInRange),
+              icon: 'flame',
+              featured: true,
+            },
+            {
+              label: 'Pengguna N5',
+              value: fmtNum(data.n5Learners),
+              sub: 'Fukuoka · Hiroshima',
+              icon: 'map',
+              tone: 'info',
+            },
+            {
+              label: 'Drop-off tertinggi',
+              value: topDropped ? `Paw ${topDropped.pawNum}` : '-',
+              sub: topDropped
+                ? `${fmtNum(topDropped.stoppedUsers)} berhenti · ${topDropped.cityName}`
+                : 'Belum ada data',
+              icon: 'flag',
+              tone: 'warn',
+            },
+            {
+              label: 'Pengguna N4 · N3',
+              value: `${fmtNum(data.n4Learners)} · ${fmtNum(data.n3Learners)}`,
+              sub: 'Okayama, Kobe · Osaka, Kyoto, Nagoya',
+              icon: 'star',
+              tone: 'success',
+              wide: true,
+            },
+          ]}
+        />
 
-      <MetricChart
-        title="Sebaran pengguna per level dan kota"
-        caption={`Akun aktif ${days} hari terakhir`}
-        layout="horizontal"
-        data={data.byCity.map((row) => ({
-          key: row.cityId,
-          label: row.level === 'Kana' ? 'Kana' : `${row.level} · ${row.cityName}`,
-          value: row.users,
-          tone: row.level === 'N4' ? 'success' : row.level === 'N3' ? 'warn' : 'primary',
-        }))}
-      />
+        <MetricChart
+          title="Sebaran per level dan kota"
+          layout="horizontal"
+          data={data.byCity.map((row) => ({
+            key: row.cityId,
+            label: row.level === 'Kana' ? 'Kana' : `${row.level} · ${row.cityName}`,
+            value: row.users,
+            tone: row.level === 'N4' ? 'success' : row.level === 'N3' ? 'warn' : 'primary',
+          }))}
+        />
+      </div>
 
       {tableMode === 'dropped' ? (
         <DataTable

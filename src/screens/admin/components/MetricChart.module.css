@@ -2,12 +2,14 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  height: 100%;
   margin: 0;
   padding: var(--space-5);
   background: var(--color-surface);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
   box-shadow: 0 3px 0 var(--color-border);
+  min-width: 0;
 }
 
 .head {
@@ -46,56 +48,6 @@
   color: var(--color-primary-ink);
 }
 
-.svgWrap {
-  width: 100%;
-  overflow-x: auto;
-}
-
-.svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.gridLine {
-  stroke: var(--color-border);
-  stroke-width: 1.5;
-  stroke-dasharray: 4 4;
-}
-
-.baseLine {
-  stroke: var(--color-border-strong);
-  stroke-width: 1.5;
-}
-
-.hoverBand {
-  fill: var(--color-primary-faint);
-}
-
-.axisLabel {
-  fill: var(--color-text-muted);
-  font-family: var(--font-sans);
-  font-size: var(--type-label);
-  font-weight: var(--type-label-weight);
-}
-
-.axisLabelActive {
-  fill: var(--color-primary-ink);
-}
-
-.bar {
-  transition: opacity var(--duration-fast) var(--ease-out);
-  cursor: pointer;
-}
-
-.barMuted {
-  opacity: 0.35;
-}
-
-.barZero {
-  fill: var(--color-border-strong);
-}
-
 .legend {
   display: flex;
   flex-wrap: wrap;
@@ -127,15 +79,151 @@
   background: var(--color-success);
 }
 
+.chartBody {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: stretch;
+  min-height: 200px;
+}
+
+.yAxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 24px;
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.plotCol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.plotArea {
+  position: relative;
+  flex: 1;
+  min-height: 168px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.gridLines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.gridLine {
+  display: block;
+  width: 100%;
+  border-top: 1.5px dashed var(--color-border);
+}
+
+.baseLine {
+  display: block;
+  width: 100%;
+  border-top: 1.5px solid var(--color-border-strong);
+}
+
+.bars {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  padding-top: 4px;
+}
+
+.barsDense {
+  gap: 3px;
+}
+
+.barSlot {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.barSlotActive {
+  background: var(--color-primary-faint);
+}
+
+.bar {
+  flex: 1;
+  max-width: 28px;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.barSuccess {
+  background: linear-gradient(180deg, var(--color-success-light) 0%, var(--color-success) 100%);
+}
+
+.barWarn {
+  background: linear-gradient(180deg, var(--color-done-light) 0%, var(--color-done) 100%);
+}
+
+.barDanger {
+  background: linear-gradient(180deg, var(--color-error-light) 0%, var(--color-error) 100%);
+}
+
+.barZero {
+  background: var(--color-border-strong);
+  border-radius: 2px;
+}
+
+.barMuted {
+  opacity: 0.32;
+}
+
+.xAxis {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .horizList {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  margin: auto 0;
 }
 
 .horizRow {
   display: grid;
-  grid-template-columns: 148px minmax(0, 1fr) 56px;
+  grid-template-columns: 148px minmax(0, 1fr) 52px;
   align-items: center;
   gap: var(--space-3);
 }
@@ -214,6 +302,22 @@
     font-size: var(--type-body);
     font-weight: var(--type-heading-weight);
     line-height: var(--type-heading-leading);
+  }
+
+  .chartBody {
+    min-height: 150px;
+  }
+
+  .plotArea {
+    min-height: 122px;
+  }
+
+  .bars {
+    gap: 3px;
+  }
+
+  .barsDense {
+    gap: 2px;
   }
 
   .horizRow {

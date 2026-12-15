@@ -111,45 +111,43 @@ export function LatsolSection() {
           Gagal memperbarui data latsol. Menampilkan data sebelumnya.
         </div>
       )}
-      <KpiGrid
-        items={[
-          {
-            label: 'Total percobaan',
-            value: fmtNum(data.totalAttempts),
-            sub: `${days} hari terakhir`,
-            icon: 'trophy',
-            featured: true,
-          },
-          {
-            label: 'Rata-rata skor',
-            value: data.totalAttempts > 0 ? fmtPct(data.avgScorePct) : '-',
-            sub: 'Semua level',
-            icon: 'star',
-            tone: 'success',
-          },
-          {
-            label: 'Akun peserta',
-            value: fmtNum(data.uniqueAccounts),
-            sub: 'Selesai latsol',
-            icon: 'user',
-            tone: 'info',
-          },
-        ]}
-      />
+      <div className={styles.bento}>
+        <KpiGrid
+          items={[
+            {
+              label: 'Total percobaan',
+              value: fmtNum(data.totalAttempts),
+              icon: 'trophy',
+              featured: true,
+            },
+            {
+              label: 'Rata-rata skor',
+              value: data.totalAttempts > 0 ? fmtPct(data.avgScorePct) : '-',
+              icon: 'star',
+              tone: 'success',
+            },
+            {
+              label: 'Akun peserta',
+              value: fmtNum(data.uniqueAccounts),
+              icon: 'user',
+              tone: 'info',
+            },
+          ]}
+        />
 
-      <MetricChart
-        title="Rata-rata skor per level dan jenis"
-        caption={`Persentase benar (${days} hari terakhir)`}
-        valueFormatter={(val) => `${val}%`}
-        maxValue={100}
-        data={data.byLevelType.map((row) => ({
-          key: `${row.level}-${row.type}`,
-          label: `${row.level} ${SHORT_TYPE[row.type]}`,
-          value: Math.round(row.avgScorePct),
-          tooltip: `${row.level} ${TYPE_LABEL[row.type]}: ${fmtPct(row.avgScorePct)} (${fmtNum(row.attempts)} percobaan)`,
-          tone: row.level === 'N4' ? 'success' : row.level === 'N3' ? 'warn' : 'primary',
-        }))}
-      />
+        <MetricChart
+          title="Skor per level dan jenis"
+          valueFormatter={(val) => `${val}%`}
+          maxValue={100}
+          data={data.byLevelType.map((row) => ({
+            key: `${row.level}-${row.type}`,
+            label: `${row.level} ${SHORT_TYPE[row.type]}`,
+            value: Math.round(row.avgScorePct),
+            tooltip: `${row.level} ${TYPE_LABEL[row.type]}: ${fmtPct(row.avgScorePct)} (${fmtNum(row.attempts)} percobaan)`,
+            tone: row.level === 'N4' ? 'success' : row.level === 'N3' ? 'warn' : 'primary',
+          }))}
+        />
+      </div>
 
       <DataTable
         title="Rincian latsol per level dan jenis"
