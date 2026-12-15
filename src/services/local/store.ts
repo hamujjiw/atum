@@ -15,7 +15,9 @@ import { kanaPassed } from '@/domain/kanaGate'
 import type { KanaTable } from '@/domain/content'
 import kanaJson from '../../../content/kana.json' with { type: 'json' }
 import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
+import { migrateN524Paw, type V13MigrationTable } from '@/domain/migrateV13'
 import { pawEvidence } from '@/domain/paw01'
+import v13MigrationJson from '../../../content/migrations/n5-24paw-v13.json' with { type: 'json' }
 import { pawTeaching } from '@/domain/pawSteps'
 import { emptyProgress, RESET_BEFORE_VERSION } from '@/domain/progressModel'
 import { newSrsItem } from '@/domain/srs'
@@ -177,8 +179,11 @@ export function migrate(input: AppState, now = Date.now()): AppState {
     },
   }
   const base = migrateCloset(resetCurriculum(guarded, now), now)
-  const progress = migrateChatCounter(courseJson as unknown as Course, base.progress)
-  const state = backfillPawSrs(progress === base.progress ? base : { ...base, progress })
+  const upgraded = migrateN524Paw(base, v13MigrationJson as V13MigrationTable)
+  const progress = migrateChatCounter(courseJson as unknown as Course, upgraded.progress)
+  const state = backfillPawSrs(
+    progress === upgraded.progress ? upgraded : { ...upgraded, progress },
+  )
   if (!state.user) return sanitizeAppState(state, VALID_UNIT_IDS, now)
   let user = state.user
   const mascot: unknown = user.mascot

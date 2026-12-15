@@ -9,7 +9,7 @@ from n3.ticket_osaka import build_ticket
 
 TICKET_ID = 'tiket-kyoto'
 TICKET_PASS_SCORE = 0.85
-LIMIT = 108
+LIMIT = 120
 
 S1, S2, S3 = '1. Kantor & Pamitan', '2. Makan & Belanja', '3. Kebiasaan & Rumah'
 S4, S5, S6 = '4. Festival & Cuaca', '5. Rapat & Sekolah', '6. Kenangan Osaka'

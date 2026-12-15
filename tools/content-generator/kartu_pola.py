@@ -1242,7 +1242,9 @@ def apply_paw(paw):
 
 def apply(number, entry):
     """Ganti isi kartu pola dengan kegunaan dan baris aturan dari KARTU, kalau ada."""
-    card = KARTU.get((number, entry['pattern']))
+    from n5.split_n5_24 import NEW_TO_OLD
+    old_num = NEW_TO_OLD.get(number, number)
+    card = KARTU.get((old_num, entry['pattern'])) or KARTU.get((number, entry['pattern']))
     if not card:
         return entry
     use_id, use_en, rules_id, rules_en = card

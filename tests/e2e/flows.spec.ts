@@ -113,27 +113,27 @@ test('tes penempatan: lulus Fukuoka lalu mulai Hiroshima tanpa melewati Paw Hiro
     return answers(page)
   }
   await button(page, 'Lanjut').click()
-  await expect(page.getByText('Fukuoka · 1/45', { exact: true })).toBeVisible()
+  await expect(page.getByText('Fukuoka · 1/60', { exact: true })).toBeVisible()
   await playUntil(page, /Kamu lulus Fukuoka!/, answer)
   await expect(page.getByText('Setara N5 awal', { exact: true })).toBeVisible()
-  await expect(page.getByText('45 dari 45 benar', { exact: true })).toBeVisible()
+  await expect(page.getByText('60 dari 60 benar', { exact: true })).toBeVisible()
   await expectNoHorizontalScroll(page)
   await button(page, 'Lanjut').click()
   await button(page, 'Mulai awal Hiroshima').click()
-  await expect(page.getByRole('heading', { name: 'Langsung ke Paw 19!' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Langsung ke Paw 25!' })).toBeVisible()
   await button(page, 'Pakai Samurai dan mulai').click()
-  await expect(page).toHaveURL(/\/pelajaran\/paw-19$/)
+  await expect(page).toHaveURL(/\/pelajaran\/paw-25$/)
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)
-  expect(saved.placement.result).toBe('paw-19')
-  expect(Object.keys(saved.units).filter((id) => id.startsWith('paw-'))).toHaveLength(18)
-  expect(saved.units['paw-19']).toBeUndefined()
+  expect(saved.placement.result).toBe('paw-25')
+  expect(Object.keys(saved.units).filter((id) => id.startsWith('paw-'))).toHaveLength(24)
+  expect(saved.units['paw-25']).toBeUndefined()
   await page.goto('/kota')
   const fukuoka = page.getByRole('button', { name: /Papan stasiun Fukuoka/ })
   await expect(fukuoka).toContainText('Selesai')
   await fukuoka.click()
-  await expect(page.locator('#kota-fukuoka')).toContainText('18 dari 18 Paw')
+  await expect(page.locator('#kota-fukuoka')).toContainText('24 dari 24 Paw')
   await button(page, /Papan stasiun Hiroshima/).click()
-  await expect(page.locator('#kota-hiroshima')).toContainText('0 dari 18 Paw')
+  await expect(page.locator('#kota-hiroshima')).toContainText('0 dari 24 Paw')
 })
 
 test('tes penempatan: daftar kota mempertahankan cakupan unit akun lama', async ({ page }) => {
@@ -179,7 +179,7 @@ test('tes penempatan: banyak salah di kelompok pertama tetap mulai Paw 01', asyn
   expect(saved.lessons).toEqual({})
 })
 
-test('tes penempatan: lanjut sampai Okayama, gagal mulai Paw 37; kota gagal tidak diselesaikan', async ({
+test('tes penempatan: lanjut sampai Okayama, gagal mulai Paw 49; kota gagal tidak diselesaikan', async ({
   page,
 }) => {
   await beginPlacement(page)
@@ -199,11 +199,11 @@ test('tes penempatan: lanjut sampai Okayama, gagal mulai Paw 37; kota gagal tida
   await playUntil(page, /Mulai dari awal Okayama/, async () => DONT_KNOW)
   await button(page, 'Mulai Okayama').click()
   await button(page, 'Mulai tanpa aksesori').click()
-  await expect(page).toHaveURL(/\/pelajaran\/paw-37$/)
+  await expect(page).toHaveURL(/\/pelajaran\/paw-49$/)
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)
-  expect(saved.placement.result).toBe('paw-37')
-  expect(Object.keys(saved.units).filter((id) => id.startsWith('paw-'))).toHaveLength(36)
-  expect(saved.units['paw-37']).toBeUndefined()
+  expect(saved.placement.result).toBe('paw-49')
+  expect(Object.keys(saved.units).filter((id) => id.startsWith('paw-'))).toHaveLength(48)
+  expect(saved.units['paw-49']).toBeUndefined()
 })
 
 test('tes penempatan: tiga kota lulus, N4 awal, tanpa tawaran Kobe', async ({ page }) => {
@@ -227,20 +227,20 @@ test('tes penempatan: tiga kota lulus, N4 awal, tanpa tawaran Kobe', async ({ pa
   await button(page, 'Lanjut').click()
   await button(page, 'Mulai belajar').click()
   await expect(page.getByRole('heading', { name: 'Kamu lulus Okayama!' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Langsung ke Paw 60!' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Langsung ke Paw 72!' })).toHaveCount(0)
   await expect
     .poll(() => page.evaluate(() => document.documentElement.scrollHeight - innerHeight))
     .toBeLessThanOrEqual(1)
   await button(page, 'Mulai tanpa aksesori').click()
   await expect(page).toHaveURL(/\/belajar$/)
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)
-  expect(Object.keys(saved.units).filter((id) => id.startsWith('paw-'))).toHaveLength(60)
-  // Paw pertama Kobe (61; Okayama 37–60) tidak ikut dibuka.
-  expect(saved.units['paw-61']).toBeUndefined()
+  expect(Object.keys(saved.units).filter((id) => id.startsWith('paw-'))).toHaveLength(72)
+  // Paw pertama Kobe (73; Okayama 49–72) tidak ikut dibuka.
+  expect(saved.units['paw-73']).toBeUndefined()
   await page.goto('/kota')
   for (const [name, id, total] of [
-    ['Fukuoka', 'fukuoka', 18],
-    ['Hiroshima', 'hiroshima', 18],
+    ['Fukuoka', 'fukuoka', 24],
+    ['Hiroshima', 'hiroshima', 24],
     ['Okayama', 'okayama', 24],
   ] as const) {
     const card = page.getByRole('button', { name: new RegExp('Papan stasiun ' + name) })
@@ -250,13 +250,13 @@ test('tes penempatan: tiga kota lulus, N4 awal, tanpa tawaran Kobe', async ({ pa
   }
 })
 
-test('tes penempatan: gagal Hiroshima pada admin menjaga progres lama dan mulai Paw 19', async ({
+test('tes penempatan: gagal Hiroshima pada admin menjaga progres lama dan mulai Paw 25', async ({
   page,
 }) => {
   const state = accountState('new')
   state.auth = { ...state.auth, admin: true }
-  state.progress.units['paw-50'] = { status: 'completed' }
-  state.progress.lessons['paw-50:toe1'] = {
+  state.progress.units['paw-62'] = { status: 'completed' }
+  state.progress.lessons['paw-62:toe1'] = {
     completedAt: 123,
     bestAccuracy: 0.9,
     timesCompleted: 1,
@@ -271,12 +271,12 @@ test('tes penempatan: gagal Hiroshima pada admin menjaga progres lama dan mulai 
   await playUntil(page, /Mulai dari awal Hiroshima/, async () => DONT_KNOW)
   await button(page, 'Mulai Hiroshima').click()
   await button(page, 'Mulai tanpa aksesori').click()
-  await expect(page).toHaveURL(/\/pelajaran\/paw-19$/)
+  await expect(page).toHaveURL(/\/pelajaran\/paw-25$/)
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)
-  expect(saved.units['paw-19']).toBeUndefined()
-  expect(Object.keys(saved.units).filter((id) => id.startsWith('paw-'))).toHaveLength(19)
-  expect(saved.units['paw-50']).toEqual(state.progress.units['paw-50'])
-  expect(saved.lessons['paw-50:toe1']).toEqual(state.progress.lessons['paw-50:toe1'])
+  expect(saved.units['paw-25']).toBeUndefined()
+  expect(Object.keys(saved.units).filter((id) => id.startsWith('paw-'))).toHaveLength(25)
+  expect(saved.units['paw-62']).toEqual(state.progress.units['paw-62'])
+  expect(saved.lessons['paw-62:toe1']).toEqual(state.progress.lessons['paw-62:toe1'])
 })
 
 test('tes penempatan: bank setiap kota menguji semua Paw kota itu saja', async ({ page }) => {
@@ -582,7 +582,7 @@ const routeSkipExam = (page: Page) =>
   page.route('**/src/screens/lesson/pawExam.ts*', (route) =>
     route.fulfill({
       contentType: 'application/javascript',
-      body: `const exam = { id: 'paw-19:lompat', passScore: 0.8, questions: [1, 2, 3, 4].map((n) => ({
+      body: `const exam = { id: 'paw-25:lompat', passScore: 0.8, questions: [1, 2, 3, 4].map((n) => ({
         id: 'q' + n, items: [], type: 'L09', prompt: { before: 'これは', after: 'です' }, choices: ['ほん', 'えき'], answer: 'ほん' })) }
         export const pawExams = {}
         export const pawSkipExam = () => exam
@@ -593,36 +593,36 @@ const routeSkipExam = (page: Page) =>
     }),
   )
 
-/** Langkah Paw 19 yang tercatat di progres. */
-const paw19Steps = (page: Page) =>
+/** Langkah Paw 25 yang tercatat di progres. */
+const paw25Steps = (page: Page) =>
   page.evaluate(() =>
     Object.keys(
       (JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as { progress: { lessons: object } })
         .progress.lessons,
-    ).filter((id) => id.startsWith('paw-19:')),
+    ).filter((id) => id.startsWith('paw-25:')),
   )
 
 test('lompat unit: tes Paw dari lembar unit, gagal tetap di unit itu', async ({ page }) => {
   await routeSkipExam(page)
   await applyPreset(page, /^Mulai kanji/)
-  // Peta Hiroshima kini peta Paw: unit pertamanya Paw 19.
-  await button(page, 'Panduan unit 19').click()
+  // Peta Hiroshima kini peta Paw: unit pertamanya Paw 25.
+  await button(page, 'Panduan unit 25').click()
   await button(page, 'Sudah paham? Lompati unit ini').click()
-  await expect(page).toHaveURL(/\/ulangan-unit\/paw-19\?lompat=1/)
+  await expect(page).toHaveURL(/\/ulangan-unit\/paw-25\?lompat=1/)
   await playUntil(page, /^Belum lulus$/, async () => 'えき')
-  expect(await paw19Steps(page)).toEqual([])
+  expect(await paw25Steps(page)).toEqual([])
 })
 
 test('lompat unit: tes Paw lulus menandai semua langkah Paw itu selesai', async ({ page }) => {
   await routeSkipExam(page)
   await applyPreset(page, /^Mulai kanji/)
-  await button(page, 'Panduan unit 19').click()
+  await button(page, 'Panduan unit 25').click()
   await button(page, 'Sudah paham? Lompati unit ini').click()
-  await expect(page).toHaveURL(/\/ulangan-unit\/paw-19\?lompat=1/)
-  await playUntil(page, /Unit 19 selesai/, async () => 'ほん')
-  const steps = await paw19Steps(page)
+  await expect(page).toHaveURL(/\/ulangan-unit\/paw-25\?lompat=1/)
+  await playUntil(page, /Unit 25 selesai/, async () => 'ほん')
+  const steps = await paw25Steps(page)
   for (const key of ['one', 'two', 'three', 'four', 'palm'])
-    expect(steps).toContain(`paw-19:${key}`)
+    expect(steps).toContain(`paw-25:${key}`)
 })
 
 test('lompat tahap: tes peta Paw memuat bank ujian Paw tahap yang dilewati', async ({ page }) => {

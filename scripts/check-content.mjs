@@ -59,7 +59,7 @@ for (const file of readdirSync(new URL('../content/', import.meta.url))
   const course = read(file)
   const pawNum = Number(course.id.replace('paw-', ''))
   problems.push(...checkPawCourse(course, new Set(pawKeys), pilotClips, byId, priorLexicon))
-  if (pawNum >= 37) {
+  if (pawNum >= 49) {
     g3Checked += course.words.length
     g3NewSense += course.words.filter((entry) => entry.newSense).length
   }
@@ -82,7 +82,7 @@ for (const file of readdirSync(new URL('../content/', import.meta.url))
   for (const course of files) {
     problems.push(...checkPawSessions(course, allKeys, prior, pilotClips, (key) => words.get(key)))
     const pawNum = Number(course.id.replace('paw-', ''))
-    if (pawNum >= 37) {
+    if (pawNum >= 49) {
       for (const step of course.steps) {
         for (const sess of step.sessions ?? []) {
           g10Sessions += 1
@@ -99,12 +99,12 @@ for (const file of readdirSync(new URL('../content/', import.meta.url))
   }
   if (g3Checked > 0) {
     console.log(
-      `Pemeriksaan G3 Paw N4 (37 ke atas): ${g3Checked} kata baru diperiksa, ${g3NewSense} arti baru (newSense), ${problems.filter((p) => p.includes('pelanggaran G3')).length} pelanggaran.`,
+      `Pemeriksaan G3 Paw N4 (49 ke atas): ${g3Checked} kata baru diperiksa, ${g3NewSense} arti baru (newSense), ${problems.filter((p) => p.includes('pelanggaran G3')).length} pelanggaran.`,
     )
   }
   if (g10Sessions > 0) {
     console.log(
-      `Pemeriksaan G10 Paw N4 (37 ke atas): ${g10Sessions} sesi, rata-rata ${(g10WordsTotal / g10Sessions).toFixed(2)} kata/sesi, maks tanpa pola=${g10MaxNoPat}/3, maks dengan pola=${g10MaxWithPat}/2, maks pola=${g10MaxPats}/1, ${problems.filter((p) => p.includes(': G10 ')).length} pelanggaran.`,
+      `Pemeriksaan G10 Paw N4 (49 ke atas): ${g10Sessions} sesi, rata-rata ${(g10WordsTotal / g10Sessions).toFixed(2)} kata/sesi, maks tanpa pola=${g10MaxNoPat}/3, maks dengan pola=${g10MaxWithPat}/2, maks pola=${g10MaxPats}/1, ${problems.filter((p) => p.includes(': G10 ')).length} pelanggaran.`,
     )
   }
 }

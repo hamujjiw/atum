@@ -3,7 +3,7 @@
 # memakai kata, pola, dan kanji sampai Paw pemicunya; diperiksa saat build.
 
 CHATS = [
-    ('paw-111', 'rumah',
+    ('paw-123', 'rumah',
      'Kamu baru pindah ke rumah kayu di Kyoto. {nama}, tetanggamu, mampir menyapa.',
      'You just moved into a wooden townhouse in Kyoto. {nama}, your neighbor, drops by to say hi.', [
          ('京都は、どうですか。', '京都に来てはじめてまいこを見ました。',
@@ -22,7 +22,7 @@ CHATS = [
           'Kamu buang sampah sesuai arahan pemilik rumah.', 'You put out the trash as the landlord said.',
           ['toori']),
      ]),
-    ('paw-113', 'museum',
+    ('paw-125', 'museum',
      'Kamu ikut tur kuil. {nama} jadi pemandu hari ini.',
      "You join a temple tour. {nama} is today's guide.", [
          ('今日は、どこを歩きますか。', 'きよみずでらをちゅうしんに歩きます。',
@@ -40,7 +40,7 @@ CHATS = [
           'Kamu mau cari tahu dulu sebelum ikut kelas.', "You'll look into it before joining the class.",
           ['ta-ue-de']),
      ]),
-    ('paw-117', 'jalan',
+    ('paw-129', 'jalan',
      'Sore-sore kamu jalan di tepi Sungai Kamo bersama {nama}.',
      'In the late afternoon you walk along the Kamo River with {nama}.', [
          ('どこを歩きましょうか。', 'かもがわにそって歩きましょう。',
@@ -57,7 +57,7 @@ CHATS = [
           ['大家さんに十年にわたって住んでいます。', '大家さんは三十分ごとに来ます。'],
           'Kamu kenal pemilik rumah lewat teman.', 'You know the landlord through a friend.', ['wo-tooshite']),
      ]),
-    ('paw-119', 'toko',
+    ('paw-131', 'toko',
      'Kamu mampir ke toko kue Jepang. {nama} perajin di sana.',
      'You drop by a Japanese sweets shop. {nama} is a craftsman there.', [
          ('いらっしゃいませ。これは、でき立てですよ。', 'でき立ての和菓子を食べたいです。',
@@ -73,7 +73,7 @@ CHATS = [
           ['ごみは作りかけです。', 'ごみはでき立てです。'],
           'Kamu buang sampah sesuai aturan.', 'You put out the trash following the rules.', ['ni-shitagatte']),
      ], None, 'celemek'),
-    ('paw-123', 'jalan',
+    ('paw-135', 'jalan',
      'Malam-malam kamu tersesat di antara gerbang torii Fushimi Inari bersama {nama}.',
      "At night you get lost among the torii gates of Fushimi Inari with {nama}.", [
          ('ここは、どこですか。', '鳥居がたくさんあるからふしみいなりにちがいありません。',
@@ -92,7 +92,7 @@ CHATS = [
           'Belum tentu semua orang Kyoto pakai dialek Kyoto.',
           "Not everyone in Kyoto necessarily speaks the Kyoto dialect.", ['towa-kagiranai']),
      ]),
-    ('paw-125', 'rumah',
+    ('paw-137', 'rumah',
      'Kamu diundang makan di rumah {nama}. Di luar mulai mendung.',
      "You're invited to dinner at {nama}'s house. It's getting cloudy outside.", [
          ('どうぞ、こちらのおざしきへ。', 'おどろいたことにおざしきにまいこがいます。',
@@ -110,7 +110,7 @@ CHATS = [
           ['はい。笑わずにはいられません。', 'いいえ、寒くてしょうがありません。'],
           'Besok dikhawatirkan ada topan.', "There's a risk of a typhoon tomorrow.", ['osore-ga-aru']),
      ]),
-    ('paw-129', 'toko',
+    ('paw-141', 'toko',
      'Kamu belanja oleh-oleh di Pasar Nishiki. {nama} menjaga sebuah toko.',
      'You shop for souvenirs at Nishiki Market. {nama} runs a stall.', [
          ('いらっしゃいませ。ぎおんまつりの絵はどうですか。', 'ぎおんまつりは京都ばかりでなくにほんでも有名ですね。',
@@ -127,7 +127,7 @@ CHATS = [
           ['これは子ども向けの本です。', '大人はもちろん子どもも好きです。'],
           'Kamu kaget barangnya semurah itu.', "You're surprised it's so cheap.", ['nante']),
      ], None, 'celemek'),
-    ('paw-131', 'stasiun',
+    ('paw-143', 'stasiun',
      'Hari terakhirmu di Kyoto. {nama} mengantarmu ke stasiun.',
      'Your last day in Kyoto. {nama} sees you off at the station.', [
          ('どうして、にほんが好きになりましたか。', '留学をきっかけににほんが好きになりました。',

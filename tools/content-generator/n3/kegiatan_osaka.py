@@ -14,7 +14,7 @@ from contextlib import contextmanager
 import core
 from ejaan import level_kanji
 
-FIRST = 85
+FIRST = 97
 # Tahap peta Paw Osaka yang punya kegiatan; tahap lama 34..41 (kartu kota) dipetakan berurutan ke tahap ini.
 ACTIVITY_STAGES = [2, 3, 5, 6, 8, 9, 11, 12]
 LETTER_STAGE = {34 + i: k for i, k in enumerate(ACTIVITY_STAGES)}

@@ -3,7 +3,7 @@
 # memakai kata, pola, dan kanji sampai Paw pemicunya; diperiksa saat build.
 
 CHATS = [
-    ('paw-87', 'kantor',
+    ('paw-99', 'kantor',
      'Hari pertama kerja di kantor Osaka. {nama}, seniormu, menyambutmu di meja depan.',
      'Your first day at the Osaka office. {nama}, your senior, greets you at the front desk.', [
          ('おおさかにはいつ来ましたか。', 'せんしゅう、ひっこしたばかりです。',
@@ -19,7 +19,7 @@ CHATS = [
           ['いいえ、せいふくは着ません。', 'せいふくはとくべつな町です。'],
           'Kamu setuju menaati aturan kantor.', 'You agree to follow the office rules.', ['beki']),
      ], None, 'jas'),
-    ('paw-89', 'restoran',
+    ('paw-101', 'restoran',
      'Kamu mampir ke kedai takoyaki di Dotonbori. {nama} menjaga kedainya.',
      'You drop by a takoyaki stand in Dotonbori. {nama} runs the stand.', [
          ('いらっしゃいませ。何にしますか。', 'たこやきが食べたくてたまりません。',
@@ -36,7 +36,7 @@ CHATS = [
           ['だから、高いわけですね。', 'ねびきは食べたくてたまりません。'],
           'Hari ini ada potongan harga, jadi murah.', "There's a discount today, so it's cheap.", ['wake-da']),
      ], None, 'celemek'),
-    ('paw-93', 'jalan',
+    ('paw-105', 'jalan',
      'Akhir pekan, {nama} menemanimu keliling Osaka.',
      'On the weekend, {nama} shows you around Osaka.', [
          ('どこへ行きますか。', '買い物のついでに、銀行へ行きます。',
@@ -52,7 +52,7 @@ CHATS = [
           ['たこやきは五分おきに来ます。', 'ばんごはんはわすれっぽいです。'],
           'Kamu mengusulkan takoyaki.', 'You suggest takoyaki.', ['nanka']),
      ]),
-    ('paw-95', 'rumah',
+    ('paw-107', 'rumah',
      '{nama} main ke apartemenmu. Minggu depan ada Festival Tenjin.',
      "{nama} comes over to your apartment. The Tenjin Festival is next week.", [
          ('へやの電気が、つけっぱなしですよ。', 'すみません。すぐけします。',
@@ -69,7 +69,7 @@ CHATS = [
           'Kamu mau ikut. Festivalnya terkenal sekali.', "You'd love to go. The festival is really famous.",
           ['sae']),
      ]),
-    ('paw-99', 'kantor',
+    ('paw-111', 'kantor',
      'Besok ada rapat besar. {nama}, atasanmu, memeriksa persiapanmu.',
      "There's a big meeting tomorrow. {nama}, your boss, checks how you're preparing.", [
          ('あしたのかいぎのしりょうは、もうおくりましたか。', 'はい、このあんけんにかんして、しりょうをおくりました。',
@@ -87,7 +87,7 @@ CHATS = [
           ['人によって、考え方がちがいます。', 'はっぴょうにかんして、しりょうがありません。'],
           'Tidak perlu khawatir.', 'There is no need to worry.', ['koto-wa-nai']),
      ], None, 'jas'),
-    ('paw-101', 'toko',
+    ('paw-113', 'toko',
      'Jammu rusak. Kamu membawanya ke toko jam. {nama} pegawai tokonya.',
      'Your watch broke. You take it to a watch shop. {nama} works there.', [
          ('このとけい、どうしましたか。', 'きのう、こわれてしまいました。',
@@ -103,7 +103,7 @@ CHATS = [
           ['ええ、知らないふりをしました。', 'はい、なおしようがありません。'],
           'Orang itu sebenarnya tahu.', 'That person actually knows.', ['kuseni']),
      ], None, 'celemek'),
-    ('paw-105', 'sekolah',
+    ('paw-117', 'sekolah',
      'Besok ujian bahasa Jepang. {nama} belajar bersamamu di sekolah.',
      "Tomorrow is your Japanese exam. {nama} is studying with you at school.", [
          ('あしたはしけんですね。', 'はい。だから、休むわけにはいきません。',
@@ -120,7 +120,7 @@ CHATS = [
           'Kamu lulus, dan senang justru karena susah payah.',
           'You passed, and it feels good precisely because it was hard.', ['karakoso']),
      ]),
-    ('paw-107', 'stasiun',
+    ('paw-119', 'stasiun',
      '{nama} datang menengokmu dan kamu menjemputnya di stasiun.',
      '{nama} comes to visit and you pick them up at the station.', [
          ('おおさかは、どうですか。', 'とうきょうにくらべて、やちんが安いです。',

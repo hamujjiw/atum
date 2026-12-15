@@ -22,7 +22,7 @@ from pattern_markers import MARKERS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', 'content'))
-LEVELS = {'N5': (1, 36), 'N4': (37, 84), 'N3': (85, 156)}
+LEVELS = {'N5': (1, 48), 'N4': (49, 96), 'N3': (97, 168)}
 TYPES = ('kosakata', 'tatabahasa', 'membaca', 'mendengar')
 MIN_POOL = 40
 # Level yang tata bahasanya soal pola (latsol_pola.py, empat pilihan), bukan isian partikel dari latihan Paw.

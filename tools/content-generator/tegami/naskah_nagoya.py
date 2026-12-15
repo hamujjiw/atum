@@ -3,7 +3,7 @@
 # Id surat-ng1..ng8 supaya tidak bentrok dengan kota lain (surat-o*, surat-os*, surat-q*, surat-k*, surat-h*).
 
 LETTERS_NAGOYA = [
-dict(id='surat-ng1', limit='paw-136', stage=50, after='Nagoya tahap peta 2', sender='atum', place='Osaka',
+dict(id='surat-ng1', limit='paw-148', stage=50, after='Nagoya tahap peta 2', sender='atum', place='Osaka',
  title=('Kastil Nagoya', 'Nagoya Castle'),
  paras=[
   ('こんにちは。アトムです。げんきですか。', 'Halo. Saya Atum. Apakah kamu sehat?', 'Hello. It is Atum. How are you?'),
@@ -17,7 +17,7 @@ dict(id='surat-ng1', limit='paw-136', stage=50, after='Nagoya tahap peta 2', sen
  reply=('アトムさんへ', 'Jawab: kastilnya bagaimana?', 'Answer: how is the castle?',
         '名古屋城は、とてもいいです。', ['名古屋城は、大きいです。', 'とてもいいです。'])),
 
-dict(id='surat-ng2', limit='paw-138', stage=51, after='Nagoya tahap peta 3', sender='miko', place='Fukuoka',
+dict(id='surat-ng2', limit='paw-150', stage=51, after='Nagoya tahap peta 3', sender='miko', place='Fukuoka',
  title=('Salju di Nagoya', 'Snow in Nagoya'),
  paras=[
   ('こんにちは。ミコです。', 'Halo. Saya Miko.', 'Hello. It is Miko.'),
@@ -30,7 +30,7 @@ dict(id='surat-ng2', limit='paw-138', stage=51, after='Nagoya tahap peta 3', sen
  reply=('ミコさんへ', 'Jawab: sudah berdoa di Kuil Atsuta?', 'Answer: did you pray at Atsuta Shrine?',
         'はい、いのりました。', ['はい、心をこめていのりました。', 'まだです。'])),
 
-dict(id='surat-ng3', limit='paw-142', stage=52, after='Nagoya tahap peta 5', sender='ace', place='Hiroshima',
+dict(id='surat-ng3', limit='paw-154', stage=52, after='Nagoya tahap peta 5', sender='ace', place='Hiroshima',
  title=('Makanan Nagoya', 'Nagoya food'),
  paras=[
   ('こんにちは。エースです。げんきですか。', 'Halo. Saya Ace. Apakah kamu sehat?', 'Hello. It is Ace. How are you?'),
@@ -43,7 +43,7 @@ dict(id='surat-ng3', limit='paw-142', stage=52, after='Nagoya tahap peta 5', sen
  reply=('エースさんへ', 'Jawab: miso katsu bagaimana?', 'Answer: how was the miso katsu?',
         'みそカツは、おいしかったです。', ['おいしかったです。', 'とてもおいしかったです。'])),
 
-dict(id='surat-ng4', limit='paw-144', stage=53, after='Nagoya tahap peta 6', sender='mochi', place='Okayama',
+dict(id='surat-ng4', limit='paw-156', stage=53, after='Nagoya tahap peta 6', sender='mochi', place='Okayama',
  title=('Acara TV', 'A TV show'),
  paras=[
   ('こんにちは。モチです。', 'Halo. Saya Mochi.', 'Hello. It is Mochi.'),
@@ -56,7 +56,7 @@ dict(id='surat-ng4', limit='paw-144', stage=53, after='Nagoya tahap peta 6', sen
  reply=('モチさんへ', 'Jawab: kamu tampil di acara itu?', 'Answer: are you on the show?',
         'はい、出演します。', ['いいえ、出演しません。', 'はい、します。'])),
 
-dict(id='surat-ng5', limit='paw-148', stage=54, after='Nagoya tahap peta 8', sender='atum', place='Osaka',
+dict(id='surat-ng5', limit='paw-160', stage=54, after='Nagoya tahap peta 8', sender='atum', place='Osaka',
  title=('Pabrik mobil', 'The car factory'),
  paras=[
   ('こんにちは。アトムです。', 'Halo. Saya Atum.', 'Hello. It is Atum.'),
@@ -69,7 +69,7 @@ dict(id='surat-ng5', limit='paw-148', stage=54, after='Nagoya tahap peta 8', sen
  reply=('アトムさんへ', 'Jawab: pekerjaanmu bagaimana?', 'Answer: how is your work?',
         '工場の仕事は、たのしいです。', ['たのしいです。', '少し忙しいです。'])),
 
-dict(id='surat-ng6', limit='paw-150', stage=55, after='Nagoya tahap peta 9', sender='miko', place='Fukuoka',
+dict(id='surat-ng6', limit='paw-162', stage=55, after='Nagoya tahap peta 9', sender='miko', place='Fukuoka',
  title=('Akuarium', 'The Aquarium'),
  paras=[
   ('こんにちは。ミコです。', 'Halo. Saya Miko.', 'Hello. It is Miko.'),
@@ -82,7 +82,7 @@ dict(id='surat-ng6', limit='paw-150', stage=55, after='Nagoya tahap peta 9', sen
  reply=('ミコさんへ', 'Jawab: sudah ke akuarium?', 'Answer: have you been to the aquarium?',
         'はい、行きました。', ['いいえ、まだです。', 'まだ行っていません。'])),
 
-dict(id='surat-ng7', limit='paw-154', stage=56, after='Nagoya tahap peta 11', sender='ace', place='Hiroshima',
+dict(id='surat-ng7', limit='paw-166', stage=56, after='Nagoya tahap peta 11', sender='ace', place='Hiroshima',
  title=('Pertandingan bisbol', 'The baseball game'),
  paras=[
   ('こんにちは。エースです。', 'Halo. Saya Ace.', 'Hello. It is Ace.'),
@@ -95,7 +95,7 @@ dict(id='surat-ng7', limit='paw-154', stage=56, after='Nagoya tahap peta 11', se
  reply=('エースさんへ', 'Jawab: kamu suka bisbol?', 'Answer: do you like baseball?',
         'はい、野球が好きです。', ['好きです。', 'はい、好きです。'])),
 
-dict(id='surat-ng8', limit='paw-156', stage=57, after='Nagoya tahap peta 12', sender='bersama', place='Osaka',
+dict(id='surat-ng8', limit='paw-168', stage=57, after='Nagoya tahap peta 12', sender='bersama', place='Osaka',
  title=('Sampai jumpa, Nagoya', 'Goodbye, Nagoya'),
  paras=[
   ('こんにちは。アトムとミコです。', 'Halo. Kami Atum dan Miko.', 'Hello. It is Atum and Miko.'),

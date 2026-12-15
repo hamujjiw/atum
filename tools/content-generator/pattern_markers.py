@@ -97,8 +97,24 @@ def lines_of(node):
             yield from lines_of(value)
 
 
+def _expanded_markers():
+    from n5.split_n5_24 import OLD_TO_NEW
+    out = {}
+    for old_id, pats in MARKERS.items():
+        old_n = int(old_id[4:])
+        if old_n <= 36:
+            for new_n in OLD_TO_NEW[old_n]:
+                out[f'paw-{new_n:02d}'] = pats
+    # Okayama 24 Paw (paw-49..72): cocokkan berdasarkan kunci pola dari paw-37..52 lama.
+    ok_by_pat = {pk: rx for old_id, pats in MARKERS.items() if int(old_id[4:]) >= 37 for pk, rx in pats.items()}
+    return out, ok_by_pat
+
+
 def mislabeled(paw):
-    markers = MARKERS.get(paw['id'], {})
+    expanded, ok_by_pat = _expanded_markers()
+    markers = expanded.get(paw['id'])
+    if markers is None:
+        markers = {pk: ok_by_pat[pk] for pk in paw.get('patterns', {}) if pk in ok_by_pat}
     return sorted({(line['pattern'], line['jp']) for line in lines_of(paw['steps'])
                    if line['pattern'] in markers and not re.search(markers[line['pattern']], hira(kana_of(line['jp'])))})
 

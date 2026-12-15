@@ -153,12 +153,21 @@ import paw153 from '../../content/paw-153.json' with { type: 'json' }
 import paw154 from '../../content/paw-154.json' with { type: 'json' }
 import paw155 from '../../content/paw-155.json' with { type: 'json' }
 import paw156 from '../../content/paw-156.json' with { type: 'json' }
+import paw157 from '../../content/paw-157.json' with { type: 'json' }
+import paw158 from '../../content/paw-158.json' with { type: 'json' }
+import paw159 from '../../content/paw-159.json' with { type: 'json' }
+import paw160 from '../../content/paw-160.json' with { type: 'json' }
+import paw161 from '../../content/paw-161.json' with { type: 'json' }
+import paw162 from '../../content/paw-162.json' with { type: 'json' }
+import paw163 from '../../content/paw-163.json' with { type: 'json' }
+import paw164 from '../../content/paw-164.json' with { type: 'json' }
+import paw165 from '../../content/paw-165.json' with { type: 'json' }
+import paw166 from '../../content/paw-166.json' with { type: 'json' }
+import paw167 from '../../content/paw-167.json' with { type: 'json' }
+import paw168 from '../../content/paw-168.json' with { type: 'json' }
 
-/**
- * Isi lengkap semua Paw 03–156 (soal, contoh, sesi). Hanya untuk ujian dan tes penempatan (rute yang dimuat
- * terpisah) serta tes otomatis; layar lain memakai ringkasan di pawCourse.ts atau `loadCoursePaw`.
- */
-export const pawCourseFull = [
+/** Isi lengkap Paw 03..168 untuk ujian, penempatan, dan bank soal. */
+export const pawCourseFull: CoursePaw[] = [
   paw03,
   paw04,
   paw05,
@@ -313,6 +322,18 @@ export const pawCourseFull = [
   paw154,
   paw155,
   paw156,
+  paw157,
+  paw158,
+  paw159,
+  paw160,
+  paw161,
+  paw162,
+  paw163,
+  paw164,
+  paw165,
+  paw166,
+  paw167,
+  paw168,
 ] as CoursePaw[]
 
 export const coursePawFull = (id: string) => pawCourseFull.find((paw) => paw.id === id)

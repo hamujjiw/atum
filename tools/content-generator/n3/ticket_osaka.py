@@ -8,7 +8,7 @@ from n4.common import text
 
 TICKET_ID = 'tiket-osaka'
 TICKET_PASS_SCORE = 0.85
-LIMIT = 84
+LIMIT = 96
 
 S1, S2, S3 = '1. Pindahan & Tetangga', '2. Paket & Pesan', '3. Kesehatan & Cuaca'
 S4, S5, S6 = '4. Balai Warga & Kereta', '5. Kerja Bakti & Kafe', '6. Makan & Perpisahan'

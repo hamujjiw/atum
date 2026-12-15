@@ -1158,7 +1158,7 @@ test('pustaka kanji: cakupan per paw, lalu kanji lama, dengan hitungan kota', ()
   expect(ordered.slice(100).every((item) => item.jlpt !== 'N5')).toBe(true)
   for (let index = 1; index < 100; index++)
     expect(ordered[index]!.paw!).toBeGreaterThanOrEqual(ordered[index - 1]!.paw!)
-  expect(ordered.filter((item) => item.paw === 27).map((item) => item.jp)).toEqual([
+  expect(ordered.filter((item) => item.paw === 37).map((item) => item.jp)).toEqual([
     '多',
     '少',
     '赤',
@@ -1172,7 +1172,10 @@ test('pustaka kanji: cakupan per paw, lalu kanji lama, dengan hitungan kota', ()
     ['fukuoka', 54],
     ['hiroshima', 46],
     ['okayama', 96],
-    ['kobe', 124],
+    ['kobe', 110],
+    ['osaka', 120],
+    ['kyoto', 120],
+    ['nagoya', 120],
   ])
   expect(kanjiOrder({})).toEqual([])
   expect(kanjiLibrary([])).toEqual([])
@@ -1216,7 +1219,7 @@ test('kanji tersedia: paw belum dikirim, selesai, berikutnya aktif, dan masih te
 })
 
 test('kanji tersedia: Kobe sudah rilis, kanjinya mengikuti aturan Paw biasa', () => {
-  expect([kanjiPawCity(2), kanjiPawCity(19), kanjiPawCity(60), kanjiPawCity(61)]).toEqual([
+  expect([kanjiPawCity(2), kanjiPawCity(25), kanjiPawCity(72), kanjiPawCity(73)]).toEqual([
     'fukuoka',
     'hiroshima',
     'okayama',
@@ -1224,7 +1227,7 @@ test('kanji tersedia: Kobe sudah rilis, kanjinya mengikuti aturan Paw biasa', ()
   ])
   const dictionary = Object.fromEntries((itemsJson as Item[]).map((item) => [item.id, item]))
   const ordered = kanjiOrder(dictionary)
-  const kobe = ordered.filter((item) => item.paw !== undefined && item.paw > 60)
+  const kobe = ordered.filter((item) => item.paw !== undefined && item.paw > 72)
   expect(kobe.map((item) => item.jp).slice(0, 2)).toEqual(['住', '家'])
   const course = { stages: [] } as unknown as Course
   const progress = emptyProgress()
@@ -1232,11 +1235,11 @@ test('kanji tersedia: Kobe sudah rilis, kanjinya mengikuti aturan Paw biasa', ()
   expect(kobe.every((item) => user.has(item.id))).toBe(true)
   const admin = availableKanji(ordered, course, progress, [null], true)
   expect([...user]).toEqual([...admin])
-  // Seperti pengguna yang sudah tamat Okayama: semua kanji ber-Paw sampai Paw 60 sudah dipelajari, jadi kanji
-  // berikutnya datang dari Kobe Paw 61, sama untuk pengguna biasa dan admin.
+  // Seperti pengguna yang sudah tamat Okayama: semua kanji ber-Paw sampai Paw 72 sudah dipelajari, jadi kanji
+  // berikutnya datang dari Kobe Paw 73, sama untuk pengguna biasa dan admin.
   const learned = Object.fromEntries(
     ordered
-      .filter((item) => item.paw !== undefined && item.paw <= 60)
+      .filter((item) => item.paw !== undefined && item.paw <= 72)
       .map((item) => [item.id, { lvl: 1, due: 1, last: 1, ok: 1, ng: 0 }]),
   )
   expect(nextKanjiToLearn(dictionary, learned, user).map((item) => item.jp)).toEqual(['住', '家'])

@@ -64,8 +64,8 @@ test('rumah: centang Paw, tes bermode ujian, Paw yang belum lolos menunggu besok
   await expect(page.getByRole('radio', { name: /^N5/ })).toHaveAttribute('aria-checked', 'true')
   await expect(page.getByRole('radio', { name: /^N4/ })).toBeDisabled()
   // Rentang Paw tiap level dibaca dari data kota (kota tersembunyi tidak ikut), bukan ditulis tetap.
-  await expect(page.getByRole('radio', { name: /^N5/ })).toContainText('N5 · Paw 1 sampai 36')
-  await expect(page.getByRole('radio', { name: /^N4/ })).toContainText(/N4 · Paw 37 sampai \d+/)
+  await expect(page.getByRole('radio', { name: /^N5/ })).toContainText('N5 · Paw 1 sampai 48')
+  await expect(page.getByRole('radio', { name: /^N4/ })).toContainText(/N4 · Paw 49 sampai \d+/)
   await page.getByRole('button', { name: 'Lanjut' }).click()
   await page.getByRole('checkbox', { name: /Paw 2 ·/ }).check()
   await expect(page.getByText(/^\d+ soal · dengar \d+ · baca \d+ · tulis \d+/)).toBeVisible()

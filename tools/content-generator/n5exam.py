@@ -19,7 +19,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', 'content'))
-LAST_PAW = 36
+LAST_PAW = 48
 KANJI_RE = re.compile(r'[一-鿿]')
 LATIN_RE = re.compile(r'[A-Za-z]')
 
@@ -301,10 +301,31 @@ def render(questions, prefix):
     return out
 
 
+def _remap_n5_questions(questions, words):
+    from n5.split_n5_24 import OLD_TO_NEW
+    out = []
+    for question in questions:
+        key = question['key']
+        remapped = []
+        for old_p in question['paws']:
+            news = OLD_TO_NEW[old_p]
+            if len(news) == 2 and key:
+                matched = [n for n in news if key in words[n]]
+                remapped.extend(matched or [news[-1]])
+            else:
+                remapped.append(news[-1])
+        out.append({**question, 'paws': sorted(dict.fromkeys(remapped))})
+    return out
+
+
 def build():
     taught, words = load_paws()
+    set_a = _remap_n5_questions(SET_A, words)
+    set_a_2 = _remap_n5_questions(SET_A_2, words)
+    set_a_3 = _remap_n5_questions(SET_A_3, words)
+    samples = _remap_n5_questions(SAMPLES, words)
     problems = []
-    parts = [(SECTIONS[0], SET_A), (SECTIONS[1], SET_A_2), (SECTIONS[2], SET_A_3)]
+    parts = [(SECTIONS[0], set_a), (SECTIONS[1], set_a_2), (SECTIONS[2], set_a_3)]
     for section, questions in parts:
         counts = {}
         for i, question in enumerate(questions, 1):
@@ -312,10 +333,10 @@ def build():
             counts[question['kind']] = counts.get(question['kind'], 0) + 1
         if counts != section['kinds']:
             problems.append(f'jumlah jenis soal {section["id"]} {counts}, seharusnya {section["kinds"]}')
-    for i, question in enumerate(SAMPLES, 1):
+    for i, question in enumerate(samples, 1):
         problems += check(question, f'contoh {i}', taught, words)
-    used = {(question['text'], question['mark']) for question in SET_A + SET_A_2}
-    if any((question['text'], question['mark']) in used for question in SAMPLES):
+    used = {(question['text'], question['mark']) for question in set_a + set_a_2}
+    if any((question['text'], question['mark']) in used for question in samples):
         problems.append('contoh soal tidak boleh sama dengan soal ujian')
     if problems:
         raise SystemExit('Simulasi N5:\n  ' + '\n  '.join(problems))
@@ -323,11 +344,11 @@ def build():
         'id': 'simulasi-n5',
         'sections': [{'id': s['id'], 'minutes': s['minutes']} for s in SECTIONS],
         'sets': [{'id': 'a', 'sections': {
-            'kosakata': render(SET_A, 'n5-a-kosakata'),
-            'tatabahasa': render(SET_A_2, 'n5-a-tatabahasa'),
-            'mendengar': render(SET_A_3, 'n5-a-mendengar'),
+            'kosakata': render(set_a, 'n5-a-kosakata'),
+            'tatabahasa': render(set_a_2, 'n5-a-tatabahasa'),
+            'mendengar': render(set_a_3, 'n5-a-mendengar'),
         }}],
-        'samples': [{**entry, 'section': 'kosakata'} for entry in render(SAMPLES, 'n5-contoh')],
+        'samples': [{**entry, 'section': 'kosakata'} for entry in render(samples, 'n5-contoh')],
     }
 
 

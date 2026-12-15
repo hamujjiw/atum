@@ -90,8 +90,8 @@ async function signIn(page: Page, admin: boolean, activeCity = 'fukuoka') {
 test('domain: Simulasi N3 dan kesiapan N3 memakai 72 Paw dan terbuka sejak N3 rilis', () => {
   expect(HIDDEN_CITIES).toEqual([])
   expect(SIMULATIONS.N3).toEqual({
-    first: 85,
-    last: 156,
+    first: 97,
+    last: 168,
     unit: 'jlpt-n3',
     badge: 'lulus-simulasi-n3',
     path: 'simulasi-n3',
@@ -148,9 +148,9 @@ test('domain: Simulasi N3 dan kesiapan N3 memakai 72 Paw dan terbuka sejak N3 ri
 
 test('domain: bukuPawGroups menyertakan kota N3 untuk pengguna biasa dan admin sejak N3 rilis', () => {
   const expectedStart: Record<'osaka' | 'kyoto' | 'nagoya', number> = {
-    osaka: 85,
-    kyoto: 109,
-    nagoya: 133,
+    osaka: 97,
+    kyoto: 121,
+    nagoya: 145,
   }
   for (const isAdmin of [false, true]) {
     const groups = bukuPawGroups(course, isAdmin)

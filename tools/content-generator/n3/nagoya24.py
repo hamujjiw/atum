@@ -11,7 +11,7 @@ from n3.kyoto24 import build_kyoto24
 from n3.osaka24 import N3_ROLES
 from n4.split24 import split24
 
-FIRST = 133
+FIRST = 145
 KANJI_PER = 5
 
 SOURCES = [

@@ -211,15 +211,21 @@ class N4Paw:
         }
 
 
+_N5_48_CACHE = None
+
+
 def _seed_n5_pool(sessions_mod, builder):
-    """Isi `Pool` awal dari Paw 01..36 (read-only) agar Paw 37..52 mewarisi kata & kalimat N5 untuk drill L06/L09/SRS."""
-    import importlib
+    """Isi `Pool` awal dari Paw 01..48 (read-only) agar Paw 49..96 mewarisi kata & kalimat N5 untuk drill L06/L09/SRS."""
+    global _N5_48_CACHE
+    if _N5_48_CACHE is None:
+        import importlib
+        from n5.split_n5_24 import build_n5_48
+        raw = [getattr(importlib.import_module(f'paw{n:02d}'), f'PAW{n:02d}') for n in range(1, 37)]
+        _N5_48_CACHE = build_n5_48(raw)
 
     pool = sessions_mod.Pool()
-    for n in range(1, 37):
-        mod = importlib.import_module(f'paw{n:02d}')
-        paw = getattr(mod, f'PAW{n:02d}')
-        pool.current = n
+    for paw in _N5_48_CACHE:
+        pool.current = int(paw['id'].split('-')[1])
         words_by_key = {w['key']: w for w in paw['words']}
         for step in paw['steps']:
             for card in step['cards']:

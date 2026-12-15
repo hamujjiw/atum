@@ -10,14 +10,14 @@ const read = (path) => JSON.parse(readFileSync(new URL(path, ROOT), 'utf8'))
 
 /** Kota peta Paw dan nomor Paw-nya. Kota tanpa berkas Paw dilewati ("belum ada"). */
 export const CITIES = [
-  { id: 'fukuoka', name: 'Fukuoka', range: [1, 18] },
-  { id: 'hiroshima', name: 'Hiroshima', range: [19, 36] },
-  // N4 48 Paw (docs/Rancangan_N4_48_Paw_atum.md): Okayama 37–60 (53–60 menyusul), Kobe 61–84.
-  { id: 'okayama', name: 'Okayama', range: [37, 60] },
-  { id: 'kobe', name: 'Kobe', range: [61, 84] },
-  { id: 'osaka', name: 'Osaka', range: [85, 108] },
-  { id: 'kyoto', name: 'Kyoto', range: [109, 132] },
-  { id: 'nagoya', name: 'Nagoya', range: [133, 156] },
+  { id: 'fukuoka', name: 'Fukuoka', range: [1, 24] },
+  { id: 'hiroshima', name: 'Hiroshima', range: [25, 48] },
+  // Semua kota N5, N4, dan N3 seragam 24 Paw per kota (total 168 Paw).
+  { id: 'okayama', name: 'Okayama', range: [49, 72] },
+  { id: 'kobe', name: 'Kobe', range: [73, 96] },
+  { id: 'osaka', name: 'Osaka', range: [97, 120] },
+  { id: 'kyoto', name: 'Kyoto', range: [121, 144] },
+  { id: 'nagoya', name: 'Nagoya', range: [145, 168] },
 ]
 export const BASELINE = ['fukuoka', 'hiroshima']
 const PAWS_PER_STAGE = 2

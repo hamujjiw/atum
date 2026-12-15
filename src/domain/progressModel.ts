@@ -104,7 +104,7 @@ export type BadgeId = (typeof BADGE_IDS)[number]
  * Versi 12 (rilis N5, jalur Paw) memulai semua akun dari nol (`resetCurriculum` di store), jadi pemetaan versi 8
  * sampai 11 dihapus.
  */
-export const CURRICULUM_VERSION = 12
+export const CURRICULUM_VERSION = 13
 /** Data dari versi sebelum ini diulang dari awal; versi sesudahnya dipindahkan tanpa kehilangan progres. */
 export const RESET_BEFORE_VERSION = 12
 

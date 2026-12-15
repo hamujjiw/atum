@@ -15,7 +15,7 @@ sys.path.insert(0, HERE)
 
 from n5exam import ROOT, check, dengar, load_paws, q, render, susun, ucap  # noqa: E402
 
-FIRST_PAW, LAST_PAW = 85, 156
+FIRST_PAW, LAST_PAW = 97, 168
 
 SECTIONS = [
     {
@@ -204,14 +204,22 @@ SAMPLES = [
 ]
 
 
+def _shift12(questions):
+    return [{**question, 'paws': [p + 12 for p in question['paws']]} for question in questions]
+
+
 def build():
     taught, words = load_paws(LAST_PAW)
+    set_a = _shift12(SET_A)
+    set_a_2 = _shift12(SET_A_2)
+    set_a_3 = _shift12(SET_A_3)
+    samples = _shift12(SAMPLES)
     problems = []
 
     def run(question, where):
         return check(question, where, taught, words, FIRST_PAW, LAST_PAW)
 
-    parts = [(SECTIONS[0], SET_A), (SECTIONS[1], SET_A_2), (SECTIONS[2], SET_A_3)]
+    parts = [(SECTIONS[0], set_a), (SECTIONS[1], set_a_2), (SECTIONS[2], set_a_3)]
     for section, questions in parts:
         counts = {}
         for i, question in enumerate(questions, 1):
@@ -219,10 +227,10 @@ def build():
             counts[question['kind']] = counts.get(question['kind'], 0) + 1
         if counts != section['kinds']:
             problems.append(f'jumlah jenis soal {section["id"]} {counts}, seharusnya {section["kinds"]}')
-    for i, question in enumerate(SAMPLES, 1):
+    for i, question in enumerate(samples, 1):
         problems += run(question, f'contoh {i}')
-    used = {(question['text'], question['mark']) for question in SET_A + SET_A_2}
-    if any((question['text'], question['mark']) in used for question in SAMPLES):
+    used = {(question['text'], question['mark']) for question in set_a + set_a_2}
+    if any((question['text'], question['mark']) in used for question in samples):
         problems.append('contoh soal tidak boleh sama dengan soal ujian')
     if problems:
         raise SystemExit('Simulasi N3:\n  ' + '\n  '.join(problems))
@@ -230,11 +238,11 @@ def build():
         'id': 'simulasi-n3',
         'sections': [{'id': s['id'], 'minutes': s['minutes']} for s in SECTIONS],
         'sets': [{'id': 'a', 'sections': {
-            'kosakata': render(SET_A, 'n3-a-kosakata'),
-            'tatabahasa': render(SET_A_2, 'n3-a-tatabahasa'),
-            'mendengar': render(SET_A_3, 'n3-a-mendengar'),
+            'kosakata': render(set_a, 'n3-a-kosakata'),
+            'tatabahasa': render(set_a_2, 'n3-a-tatabahasa'),
+            'mendengar': render(set_a_3, 'n3-a-mendengar'),
         }}],
-        'samples': [{**entry, 'section': 'kosakata'} for entry in render(SAMPLES, 'n3-contoh')],
+        'samples': [{**entry, 'section': 'kosakata'} for entry in render(samples, 'n3-contoh')],
     }
 
 

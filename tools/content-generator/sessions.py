@@ -25,8 +25,8 @@ TOE_SIZE = 12
 # G10: kata/kanji baru per sesi; dua bila sesi itu juga mengenalkan pola.
 MAX_NEW = 3
 MAX_NEW_WITH_PATTERN = 2
-MAX_TOE_SESSIONS = 8
-MAX_MATCH_SESSIONS = 6
+MAX_TOE_SESSIONS = 4
+MAX_MATCH_SESSIONS = 4
 MIN_SESSION = 6
 # G19: jari 1 sampai 3; soal tulis (L07) paling banyak dua per sesi di jari itu.
 FINGERS = ('one', 'two', 'three')
@@ -68,6 +68,25 @@ def has_clip(jp):
 def has_slow_clip(jp):
     # Tombol pelan di soal dengar juga butuh rekamannya; npm run voice merekam versi pelan teks soal dengar.
     return has_clip(jp)
+
+
+_VOICE_CLIPS = None
+
+
+def _is_recorded(jp):
+    """Periksa apakah teks sudah punya rekaman di src/assets/voice/index.json (termasuk bentuk kananya)."""
+    global _VOICE_CLIPS
+    if _VOICE_CLIPS is None:
+        idx_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src', 'assets', 'voice', 'index.json')
+        try:
+            with open(idx_path, encoding='utf-8') as f:
+                _VOICE_CLIPS = set(json.load(f).get('clips', {}).keys())
+        except OSError:
+            _VOICE_CLIPS = set()
+    if not _VOICE_CLIPS:
+        return True
+    plain = re.sub(r'[。？！?!]+$', '', jp or '')
+    return any(cand in _VOICE_CLIPS for cand in (jp, plain, kana_of(jp), kana_of(plain)))
 
 
 @functools.lru_cache(maxsize=None)
@@ -456,18 +475,18 @@ def fair_pair(answer, candidates, ok=None):
 # Varian jawaban untuk soal pilih kalimat Jepang (L04): bentuk akhir lain dari pola yang sudah diajarkan, jadi
 # pokok dan kata isinya sama tetapi artinya salah. Pasangan (akhiran, ganti, Paw paling awal).
 VARIANT_ENDINGS = [
-    ('ませんでした', 'ました', 17), ('ませんでした', 'ません', 17),
-    ('ました', 'ませんでした', 17), ('ました', 'ます', 17),
-    ('ません', 'ます', 11), ('ません', 'ませんでした', 17),
-    ('ます', 'ません', 11), ('ます', 'ました', 17),
-    ('くなかったです', 'かったです', 20), ('くなかったです', 'くないです', 20),
-    ('かったです', 'くなかったです', 20), ('かったです', 'いです', 20),
-    ('くないです', 'いです', 19), ('くないです', 'かったです', 20),
-    ('じゃなかったです', 'でした', 18), ('じゃなかったです', 'じゃないです', 18),
-    ('じゃないです', 'です', 3), ('じゃないです', 'でした', 18),
-    ('でした', 'じゃなかったです', 18), ('でした', 'です', 18),
-    ('いです', 'くないです', 19), ('いです', 'かったです', 20),
-    ('です', 'じゃないです', 3), ('です', 'でした', 18),
+    ('ませんでした', 'ました', 23), ('ませんでした', 'ません', 23),
+    ('ました', 'ませんでした', 23), ('ました', 'ます', 22),
+    ('ません', 'ます', 14), ('ません', 'ませんでした', 23),
+    ('ます', 'ません', 14), ('ます', 'ました', 22),
+    ('くなかったです', 'かったです', 27), ('くなかったです', 'くないです', 27),
+    ('かったです', 'くなかったです', 27), ('かったです', 'いです', 27),
+    ('くないです', 'いです', 25), ('くないです', 'かったです', 27),
+    ('じゃなかったです', 'でした', 24), ('じゃなかったです', 'じゃないです', 24),
+    ('じゃないです', 'です', 3), ('じゃないです', 'でした', 24),
+    ('でした', 'じゃなかったです', 24), ('でした', 'です', 24),
+    ('いです', 'くないです', 25), ('いです', 'かったです', 27),
+    ('です', 'じゃないです', 3), ('です', 'でした', 24),
 ]
 # Akhiran sopan: (akhiran, sangkal, lampau). Bahasa Indonesia tidak menandai kala, jadi pengecoh yang hanya beda
 # kala dari jawabannya ikut benar, kecuali arti jawabannya punya penanda waktu yang tegas (G44 poin 3).
@@ -516,19 +535,19 @@ def tense_only(answer, other):
 # dan artinya memang beda (bukan sinonim yang juga benar).
 PATTERN_SWAPS = [
     # sesudah bentuk biasa: dikatakan / kabarnya / menurutku / mungkin / seharusnya
-    [('といわれています', 73), ('と言われています', 73), ('そうです', 50), ('とおもいます', 35), ('と思います', 35),
-     ('かもしれません', 45)],
-    [('ことにしました', 61), ('ことになりました', 61)],
-    [('ことにします', 61), ('ことになります', 61)],
-    [('ことにしています', 80), ('ようにしています', 62)],
-    [('てしまいました', 42), ('ておきました', 42), ('てみました', 44)],
-    [('でしまいました', 42), ('でおきました', 42), ('でみました', 44)],
-    [('つもりです', 43), ('よていです', 62), ('予定です', 62)],
-    [('たことがあります', 30), ('たばかりです', 60), ('たところです', 59)],
-    [('だことがあります', 30), ('だばかりです', 60), ('だところです', 59)],
-    [('なければなりません', 28), ('なくてもいいです', 28)],
-    [('てくれました', 34), ('てもらいました', 34)],
-    [('ようになりました', 48), ('ようにしています', 62)],
+    [('といわれています', 85), ('と言われています', 85), ('そうです', 62), ('とおもいます', 47), ('と思います', 47),
+     ('かもしれません', 57)],
+    [('ことにしました', 73), ('ことになりました', 73)],
+    [('ことにします', 73), ('ことになります', 73)],
+    [('ことにしています', 92), ('ようにしています', 74)],
+    [('てしまいました', 54), ('ておきました', 54), ('てみました', 56)],
+    [('でしまいました', 54), ('でおきました', 54), ('でみました', 56)],
+    [('つもりです', 55), ('よていです', 74), ('予定です', 74)],
+    [('たことがあります', 41), ('たばかりです', 72), ('たところです', 71)],
+    [('だことがあります', 41), ('だばかりです', 72), ('だところです', 71)],
+    [('なければなりません', 39), ('なくてもいいです', 39)],
+    [('てくれました', 46), ('てもらいました', 46)],
+    [('ようになりました', 60), ('ようにしています', 74)],
 ]
 
 
@@ -838,7 +857,7 @@ class Builder:
                     pool.lines[line['jp']] = (line, 0)
             pool.bump()
             last = index == len(groups) - 1
-            if (last and toe and not chunks and len(groups) < MAX_TOE_SESSIONS + 2
+            if (last and toe and not chunks and len(groups) < MAX_TOE_SESSIONS
                     and (sum(e['kind'] == 'match' for e in authored) > 1
                          or (key in FINGERS and sum(e['kind'] == 'write' for e in authored) > MAX_WRITES))):
                 # G19: pasangan atau soal tulis karangan yang masih menumpuk mendapat satu sesi latihan lagi tanpa kartu baru.
@@ -856,7 +875,7 @@ class Builder:
             authored = [e for e in authored if e not in ready]
             role = session_role(key, index, len(groups))
             has_cards = bool(cards)
-            can_defer = not last or (toe and not chunks and len(groups) < MAX_TOE_SESSIONS + 2)
+            can_defer = not last or (toe and not chunks and len(groups) < MAX_TOE_SESSIONS)
             warmup, follow, deferred = (self.intro_drills(cards, ready, pool, paw, step, can_defer=can_defer)
                                         if has_cards else ([], [], []))
             if deferred and last:
@@ -1165,9 +1184,30 @@ class Builder:
                     follow.append(d2)
         deferred = []
         if step['key'] not in SIZE:
-            missing = [w for w in fresh_words if not any(w in practice_ids(e) for e in ready + warmup + follow)]
+            missing = [w for w in fresh_words if not any(w in practice_ids(e) for e in ready + warmup + follow if _sure(e))]
             matches = [e for e in ready if e['kind'] == 'match']
             must = missing
+            if missing and matches and not can_defer:
+                # Sesi terakhir jari: gabungkan kata baru yang belum terlatih ke soal pasangan karangan
+                # yang sudah ada (bila aman G20) agar tidak menumpuk 2 L05 dalam satu sesi.
+                target_m = matches[0]
+                used_m = {pool.words[k][0]['meaning']['id'] for k in target_m['words']
+                          if k in pool.words and pool.words[k][0]}
+                used_s = {hira_of(pool.words[k][0]['jp']) for k in target_m['words']
+                          if k in pool.words and pool.words[k][0]}
+                still = []
+                for w in missing:
+                    ent = pool.words.get(w)
+                    if ent and ent[0]:
+                        mid, snd = ent[0]['meaning']['id'], hira_of(ent[0]['jp'])
+                        if w not in target_m['words'] and mid not in used_m and snd not in used_s:
+                            target_m['words'] = [*target_m['words'], w]
+                            used_m.add(mid)
+                            used_s.add(snd)
+                            continue
+                    still.append(w)
+                missing = still
+                must = missing
             if missing and matches and can_defer:
                 # Kata yang hanya dilatih pasangan karangan ikut masuk pasangan buatan yang menggantikannya.
                 others = [e for e in ready + warmup + follow if e['kind'] != 'match' and _sure(e)]
@@ -1180,6 +1220,43 @@ class Builder:
                     m['_needed'] = True
                     warmup.append(m)
                     deferred = matches
+                elif matches:
+                    # Cadangan bila make_match_for_words gagal (mis. sig sudah dipakai): gabung ke matches[0].
+                    target_m = matches[0]
+                    for w in missing:
+                        if w not in target_m['words']:
+                            target_m['words'] = [*target_m['words'], w]
+            # G7: bila sesi ini punya kartu pola, pastikan ada minimal 1 soal bukan warmup-kata dan bukan produksi
+            # agar soal tepat sesudah kartu pola (slot pertama `not _warmup_word_question`) tidak terpaksa L06/L07/L09.
+            pat_cards = [c for c in cards if 'pattern' in c]
+            if pat_cards:
+                intro_set = {w for c in cards for w in (c['words'] if 'words' in c else
+                                                        ['kanji:' + c['carrier']] if 'carrier' in c else [])}
+                def _is_pat_landing(e):
+                    return not _warmup_word_question(e, intro_set) and player_type(e) not in PRODUCTION
+                if not any(_sure(e) and _is_pat_landing(e) for e in ready + warmup + follow):
+                    pat_words = [w for c in pat_cards for ex in c.get('examples', []) for w in ex.get('words', [])]
+                    recent_words = sorted(
+                        (k for k, (w, _) in pool.words.items() if w is not None and k not in intro_set and pool.fresh(True, k)),
+                        key=lambda k: -pool.born_of(True, k),
+                    )
+                    # Utamakan kalimat dari kata contoh pola yang bukan kata baru sesi ini, lalu kalimat segar lain, lalu kata segar.
+                    cand_words = list(dict.fromkeys([w for w in pat_words if w not in intro_set] + recent_words[:12]))
+                    sd = None
+                    for pw in cand_words:
+                        cand = self.make_line_drill_for_word(pw, ('L04', 'L02', 'L03'), pool, paw, step)
+                        if cand is not None and _is_pat_landing(cand):
+                            sd = cand
+                            break
+                    if sd is None:
+                        for pw in recent_words[:12]:
+                            cand = self.make_word_drill(pw, ('L04w', 'L02w', 'L03w'), pool, paw, step)
+                            if cand is not None and _is_pat_landing(cand):
+                                sd = cand
+                                break
+                    if sd is not None:
+                        sd['_warmup'] = (len(fresh_words) // 2 + 1, 0)
+                        warmup.append(sd)
         return warmup, follow, deferred
 
     def make_match_for_words(self, must_words, pool, step, every=False):
@@ -1473,7 +1550,7 @@ class Builder:
                     subject = subject_of(item)
                     real = [o for o in others if subject_of(o) == subject and not tense_only(item, o)
                             and all(k in o.get('words', []) for k in content_keys(item))][:1]
-                    variants = answer_variants(item, pool.current or 0)
+                    variants = [v for v in answer_variants(item, pool.current or 0) if _is_recorded(v)]
                     choices = [*[o['jp'] for o in real], *variants][:2]
                     if len(choices) < 2:
                         return None
@@ -1496,7 +1573,7 @@ class Builder:
             return None
         if kind == 'L06j':
             # Susun arti dari kalimat Jepang yang didengar dan dibaca; ubinnya kata bahasa Indonesia.
-            if not has_clip(jp) or len(meaning['id'].rstrip('.!?').split()) < 3:
+            if not has_clip(jp) or not _is_recorded(jp) or len(meaning['id'].rstrip('.!?').split()) < 3:
                 return None
             decoy = self.decoy_meaning(item, pool, shift)
             if not decoy:
@@ -1594,6 +1671,11 @@ class Builder:
 
     def others(self, item, is_word, pool, limit=6, subject=None):
         """Pengecoh: materi terbaru dulu, pola yang sama dulu, digilir supaya tidak selalu sama."""
+        cache_key = ('others', is_word, item['jp'], item['meaning']['id'], item['meaning']['en'],
+                     item.get('pattern'), limit, subject, pool.current)
+        cached = pool._cache.get(cache_key)
+        if cached is not None:
+            return cached
         entries = pool.sorted_entries(is_word)
         item_jp = item['jp']
         item_id = sense(item['meaning']['id'])
@@ -1635,7 +1717,9 @@ class Builder:
         if len(picks) > 2:
             turn = sum(map(ord, item_jp)) % (len(picks) - 1)
             picks = [picks[0], *picks[1 + turn:], *picks[1:1 + turn]]
-        return picks if is_word else [at_paw(o, pool.current or 0) for o in picks]
+        res = picks if is_word else [at_paw(o, pool.current or 0) for o in picks]
+        pool._cache[cache_key] = res
+        return res
 
 
 def practice_ids(exercise):
@@ -1803,6 +1887,7 @@ def reorder_safely(exercises, has_cards=False, cards=None):
         for e in sorted(
             rest,
             key=lambda e: (
+                1 if (slots and len(out) < 4 and has_non_prod and exercise_stage(e) == 2) else 0,
                 1 if (not out and has_cards and has_non_prod and exercise_stage(e) == 2) else 0,
                 -left[player_type(e)],
                 rest.index(e),

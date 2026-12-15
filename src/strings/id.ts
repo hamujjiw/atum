@@ -2024,11 +2024,11 @@ export const t = {
       },
       tamatHiroshima: {
         name: 'Tamat Hiroshima',
-        detail: '36 Paw selesai, 100 Kanji dasar, surat Hiroshima, & 7 set kostum baru di Lemari',
+        detail: '48 Paw selesai, 100 Kanji dasar, surat Hiroshima, & 7 set kostum baru di Lemari',
       },
       mulaiOkayama: {
         name: 'Mulai Okayama',
-        detail: '36 Paw Fukuoka & Hiroshima selesai + tiket Okayama, siap mulai Paw 37 di Okayama',
+        detail: '48 Paw Fukuoka & Hiroshima selesai + tiket Okayama, siap mulai Paw 49 di Okayama',
       },
       tamatOkayama: {
         name: 'Tamat Okayama',

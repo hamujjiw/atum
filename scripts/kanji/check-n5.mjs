@@ -16,8 +16,8 @@ export function checkN5(items, strokes, source = n5Source()) {
   for (const [label, entries, expected] of [
     ['sumber N5', source.map((entry) => entry.char), 100],
     ['kartu N5', n5.map((item) => item.jp), 100],
-    ['Fukuoka', n5.filter((item) => item.paw >= 1 && item.paw <= 18).map((item) => item.jp), 54],
-    ['Hiroshima', n5.filter((item) => item.paw >= 19 && item.paw <= 36).map((item) => item.jp), 46],
+    ['Fukuoka', n5.filter((item) => item.paw >= 1 && item.paw <= 24).map((item) => item.jp), 54],
+    ['Hiroshima', n5.filter((item) => item.paw >= 25 && item.paw <= 48).map((item) => item.jp), 46],
   ])
     if (entries.length !== expected || new Set(entries).size !== expected)
       problems.push(`${label}: harus ${expected} kanji unik`)

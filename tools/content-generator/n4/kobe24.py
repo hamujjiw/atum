@@ -8,7 +8,7 @@ from n4.kobe_batch1 import build_kobe_batch1
 from n4.okayama24 import build_okayama24
 from n4.split24 import split24
 
-FIRST = 61
+FIRST = 73
 # Seperti Okayama 24, tetapi soal membaca (L03, lalu L04) dan pasangan (L05) didahulukan, supaya tiap Paw Kobe masuk
 # pengecualian N4-lebih-banyak-membaca (L03 paling sedikit 12%, L04 paling banyak 18,6%; keputusan pemilik 5 Desember 2026).
 KOBE_ROLES = {

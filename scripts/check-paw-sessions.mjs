@@ -50,6 +50,8 @@ export function checkPawSessions(paw, pawWordKeys, priorWords, clips, wordOf) {
     const sessions = step.sessions ?? [
       { cards: step.cards, exercises: step.exercises.map((q) => q.key) },
     ]
+    // Batas kepadatan jari Paw (keputusan pemilik 15 Desember 2026): setiap jari (dan telapak/ulangan) maksimal 4 sesi.
+    need(sessions.length <= 4, `${step.key}: ${sessions.length} sesi (maks 4 sesi per jari)`)
     const byKey = new Map(step.exercises.map((q) => [q.key, q]))
     const used = sessions.flatMap(({ exercises }) => exercises)
     need(new Set(used).size === used.length, `${step.key}: soal dipakai dua kali di sesi`)

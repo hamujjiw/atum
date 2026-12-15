@@ -19,7 +19,7 @@ OKAYAMA_ROLES = {
     'review': ['L04', 'L07', 'L05', 'L02', 'L03', 'L06', 'L09', 'L04w', 'L03w', 'L02w'],
     'any': ['L03', 'L04', 'L02', 'L07', 'L05', 'L06', 'L09', 'L02j', 'L03w', 'L04w', 'L02w', 'L02wj'],
 }
-FIRST = 37
+FIRST = 49
 
 # Judul Paw baru (bagian 3 Rancangan, tabel Okayama 24 Paw).
 TITLES = [

@@ -7,7 +7,7 @@ from n4.common import N4_KNOWN, N4Paw, match, step, text, understand
 from n4.split24 import groups_of
 
 STEP_KEYS = ['one', 'two', 'three']
-FIRST = 85
+FIRST = 97
 # Kata pertama yang tetap kapital di perintah "Katakan: ...".
 PROPER = {'Osaka', 'Tokyo', 'Kobe', 'Umeda', 'Kuromon', 'Tsutenkaku', 'Shinsekai', 'Midosuji', 'Kaiyukan', 'USJ',
           'Kansai', 'Kanto', 'Festival', 'Pasar', 'Stasiun', 'Tenjin', 'Kyoto', 'Kinkakuji', 'Kiyomizudera',

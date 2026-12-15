@@ -230,7 +230,6 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
         two = localize(step_b, 'two')
         introduced = [w for st in (one, two) for c in st['cards'] for w in c.get('words', [])]
         known.update(introduced)
-        matched = {w for st in (one, two) for q in st['exercises'] if q['kind'] == 'match' for w in q['words']}
 
         # Jari 3: kanji Paw ini dan ulang satu pola lama (kalimat tanpa label pola).
         three_cards = [{'carrier': c['char']} for c in kanji]
@@ -250,17 +249,115 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
                 three_ex.append(understand('s3-listen-ulang', 'listen', [plain[0]], [plain[1]], [plain[2]]))
                 three_ex.append(understand('s3-read-ulang', 'read', [plain[1]], [plain[2]], [plain[0]]))
 
+        # Seimbangkan jari 1 dan 2 agar tidak melebihi batas G10 4 sesi (maks 11 kata per jari berpola):
+        # kata berlebih beserta soal non-match yang memakainya dipindah ke jari 3 (yang hanya punya 4 kanji = 8 slot kosong).
+        # Kata tetap disisipkan sebelum kartu kanji agar G33 tetap terpenuhi, dan 0 kata hilang.
+        def _ex_words(q):
+            if q['kind'] == 'write':
+                return list(q.get('words', [])) + (q['context'].get('words', []) if q.get('context') else [])
+            if q['kind'] in ('read', 'listen'):
+                return [w for ch in q.get('choices', []) for ln in ch for w in ln.get('words', [])]
+            return []
+
+        moved_to_three = []
+        two_used = {
+            w for c in two['cards'] if 'pattern' in c
+            for ex in c.get('examples', []) for w in ex.get('words', [])
+        } | {
+            w for q in two['exercises']
+            for w in (q.get('words', []) if q['kind'] == 'match' else _ex_words(q))
+        }
+        for st in (one, two):
+            forbidden = two_used if st is one else set()
+            while sum(len(c.get('words', [])) for c in st['cards']) > 11:
+                step_words = [w for c in st['cards'] for w in c.get('words', [])]
+                pat_words = {
+                    w for c in st['cards'] if 'pattern' in c
+                    for ex in c.get('examples', []) for w in ex.get('words', [])
+                }
+                cands = [w for w in step_words if w not in pat_words and w not in forbidden]
+                if not cands:
+                    cands = [w for w in step_words if w not in pat_words] or list(step_words)
+                cands.sort(key=lambda w: (sum(1 for q in st['exercises'] if q['kind'] != 'match' and w in _ex_words(q)),
+                                          -step_words.index(w)))
+                chosen = cands[0]
+                new_cards = []
+                for c in st['cards']:
+                    if 'words' in c and chosen in c['words']:
+                        rest = [w for w in c['words'] if w != chosen]
+                        if rest:
+                            new_cards.append({**c, 'words': rest})
+                    else:
+                        new_cards.append(c)
+                st['cards'] = new_cards
+                moved_to_three.append(chosen)
+                kept_ex = []
+                for q in st['exercises']:
+                    if q['kind'] != 'match' and chosen in _ex_words(q):
+                        three_ex.append(q)
+                    elif q['kind'] == 'match' and chosen in q['words']:
+                        rest = [w for w in q['words'] if w != chosen]
+                        if len(rest) >= 3:
+                            q['words'] = rest
+                            kept_ex.append(q)
+                    else:
+                        kept_ex.append(q)
+                st['exercises'] = kept_ex
+                if st is one and chosen in two_used:
+                    # Jika kata dipakai di jari 2, pindahkan soal non-match jari 2 terkait ke jari 3 juga.
+                    kept_two = []
+                    for q in two['exercises']:
+                        if q['kind'] != 'match' and chosen in _ex_words(q):
+                            three_ex.append(q)
+                        elif q['kind'] == 'match' and chosen in q['words']:
+                            rest = [w for w in q['words'] if w != chosen]
+                            if len(rest) >= 3:
+                                q['words'] = rest
+                                kept_two.append(q)
+                        else:
+                            kept_two.append(q)
+                    two['exercises'] = kept_two
+            # Batasi authored match di jari 1 & 2 maks 1 (sisanya ditutup jari 4) agar 4 sesi tidak bentrok L05.
+            m_seen = 0
+            capped = []
+            for q in st['exercises']:
+                if q['kind'] == 'match':
+                    if m_seen < 1:
+                        capped.append(q)
+                        m_seen += 1
+                else:
+                    capped.append(q)
+            st['exercises'] = capped
+
+        if moved_to_three:
+            three_cards = [{'words': moved_to_three}] + three_cards
+        introduced = [w for st in (one, two) for c in st['cards'] for w in c.get('words', [])] + moved_to_three
+        matched = {w for st in (one, two) for q in st['exercises'] if q['kind'] == 'match' for w in q['words']}
+
         la = [x for x in lines_of[key_a].values() if usable(x['words'])]
         lb = [x for x in lines_of[key_b].values() if usable(x['words'])]
         wa = [x for x in writes_of[key_a].values() if usable(x['words'])]
         wb = [x for x in writes_of[key_b].values() if usable(x['words'])]
         assert len(la) >= 2 and len(lb) >= 2 and wa and wb, (pid, len(la), len(lb), len(wa), len(wb))
-        # Kata yang belum dilatih di jari 1 dan 2 dilatih di jari 4 (pasangan paling sedikit 3 kata).
+        # Kata yang belum dilatih di jari 1 dan 2 dilatih di jari 4 (pasangan paling sedikit 3 kata, maks 4 pasangan
+        # agar jari 4 tidak pernah melampaui 4 sesi).
         loose = [w for w in introduced if w not in matched]
-        practice = [loose[j:j + 4] for j in range(0, len(loose), 4)]
+        practice = groups_of(loose, words_by_key) if loose else []
         if practice and len(practice[-1]) < 3:
             extra = [w for w in introduced if w not in practice[-1]][: 3 - len(practice[-1])]
             practice[-1] += extra
+        while len(practice) > 4:
+            tail = practice.pop()
+            for w in tail:
+                wm = (words_by_key.get(w) or {}).get('meaning', {}).get('id', w)
+                wjp = (words_by_key.get(w) or {}).get('jp', w)
+                target_g = next(
+                    (g for g in sorted(practice, key=len)
+                     if all((words_by_key.get(x) or {}).get('meaning', {}).get('id', x) != wm for x in g)
+                     and all((words_by_key.get(x) or {}).get('jp', x) != wjp for x in g)),
+                    practice[-1],
+                )
+                target_g.append(w)
         # Jari 3 juga menulis ulang kedua pola Paw ini dan memasangkan katanya, supaya porsi L07 dan L05 setara N5.
         three_ex += [
             dict(copy.deepcopy(wa[-1]), key='s3-write-a'),
