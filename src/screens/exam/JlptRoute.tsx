@@ -39,7 +39,7 @@ export function JlptRoute() {
 
   return (
     <div className={styles.screen}>
-      <header className={styles.top}>
+      <header className={cx(styles.top, hub.jlptTop)}>
         <IconButton icon="close" label={t.common.close} onClick={() => navigate('/ulangan')} />
       </header>
       <main className={hub.jlptMain}>

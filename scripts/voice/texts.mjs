@@ -150,12 +150,12 @@ for (const { jp } of read('content/paw-02.json').words) add(jp, false, 1, false,
 // Paw 37–52 milik Okayama (paket unit k2-u1..k2-u16); Paw 53–60 (Okayama 24 Paw) punya paket sendiri 161–168 karena
 // tidak ada unit lama untuknya.
 const OKAYAMA_EXTRA_PACK = 160
-// Osaka (Paw 85–108) punya paket sendiri per tahap peta (401–412), di atas nomor paket kota lama, supaya kalimat
+// Osaka (Paw 97–120) punya paket sendiri per tahap peta (401–412), di atas nomor paket kota lama, supaya kalimat
 // yang sama dengan isi kota lama tetap di paket lamanya.
 const OSAKA_PACK = 400
-// Kyoto (Paw 109–132) sama seperti Osaka: paket sendiri per tahap peta (501–512) dan paket tiket 500.
+// Kyoto (Paw 121–144) sama seperti Osaka: paket sendiri per tahap peta (501–512) dan paket tiket 500.
 const KYOTO_PACK = 500
-// Nagoya (Paw 133–156) juga: paket sendiri per tahap peta (601–612) dan paket tiket 600.
+// Nagoya (Paw 145–168) juga: paket sendiri per tahap peta (601–612) dan paket tiket 600.
 const NAGOYA_PACK = 600
 const pawCityAndPack = (pawNum) => {
   if (pawNum >= 145 && pawNum <= 168) {
@@ -295,7 +295,7 @@ for (const story of read('content/stories.json').stories) {
 const stageLastUnit = new Map(course.stages.map((stage) => [stage.id, stage.units.at(-1)?.id]))
 for (const letter of read('content/letters.json').letters) {
   // Surat Osaka, Kyoto, dan Nagoya tidak punya unit lama: paketnya Paw terakhir tahap peta pemicunya.
-  const pawFirst = { osaka: 85, kyoto: 109, nagoya: 133 }[cityByStage.get(letter.stage)]
+  const pawFirst = { osaka: 97, kyoto: 121, nagoya: 145 }[cityByStage.get(letter.stage)]
   const { pack, city } =
     pawFirst && letter.pawStage
       ? activityVoice(`paw-${pawFirst - 1 + 2 * letter.pawStage}`)

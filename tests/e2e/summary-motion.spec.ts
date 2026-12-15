@@ -244,8 +244,8 @@ test('perayaan: pekan mengikuti hari belajar, termasuk jeda dan pergantian bulan
   }
   await seedAccount(page, state)
   await page.goto('/_ringkasan?mode=review&step=streak&days=1')
-  const saved = await page.evaluate(() => localStorage.getItem('atum:v1'))
   await expect(page.locator('[data-streak-day]')).toHaveCount(7)
+  const saved = await page.evaluate(() => localStorage.getItem('atum:v1'))
   await expect(page.locator('[data-streak-day="2026-11-30"]')).toHaveAttribute(
     'data-studied',
     'true',

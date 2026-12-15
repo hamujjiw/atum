@@ -84,7 +84,8 @@ test('story audio preserves original text and character recording', async ({ pag
       const servicesPath = '/src/services/index.ts'
       const voicesPath = '/src/services/local/voicePack.ts'
       const { audioService } = await import(/* @vite-ignore */ servicesPath)
-      const { hasClip } = await import(/* @vite-ignore */ voicesPath)
+      const { hasClip, voiceReady } = await import(/* @vite-ignore */ voicesPath)
+      await voiceReady
       const play = audioService.play
       audioService.play = (text: string, options: { speaker?: string }) => {
         sessionStorage.setItem('story-played', JSON.stringify({ text, speaker: options?.speaker }))
