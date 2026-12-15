@@ -330,6 +330,7 @@ begin
         bool_or(palm_completed) as completed,
         max(completed_at) as last_at
       from all_paw_steps
+      where content_version >= 13
       group by user_id, paw_id, paw_num
     ),
     stopped_paw as (
@@ -431,6 +432,7 @@ begin
           select count(*)::int
           from recent_reports rr
           where rr.question_id = sg.item_id
+             or rr.question_id = 'r-' || sg.item_id
              or sg.item_id = any(regexp_split_to_array(rr.question_id, '[:/]+'))
         ) as reports
       from srs_grouped sg
