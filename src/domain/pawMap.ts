@@ -69,9 +69,9 @@ export const pawCityPaws: Record<PawMapCity, MapPaw[]> = {
   kyoto: kyotoPaws,
   nagoya: nagoyaPaws,
 }
-/** Daftar Paw Fukuoka (18 Paw), dipertahankan untuk pemanggil dan tes yang sudah ada. */
+/** Daftar Paw Fukuoka (24 Paw), dipertahankan untuk pemanggil dan tes yang sudah ada. */
 export const mapPaws: MapPaw[] = fukuokaPaws
-/** Semua Paw yang terdaftar lintas kota peta Paw (Fukuoka 1..18, Hiroshima 19..36, Okayama 37..60, Kobe 61..84, Osaka 85..108, Kyoto 109..132, Nagoya 133..156). */
+/** Semua Paw yang terdaftar lintas kota peta Paw (Fukuoka 1..24, Hiroshima 25..48, Okayama 49..72, Kobe 73..96, Osaka 97..120, Kyoto 121..144, Nagoya 145..168). */
 export const allMapPaws: MapPaw[] = [
   ...fukuokaPaws,
   ...hiroshimaPaws,
@@ -253,7 +253,7 @@ export const isPawId = (id: string): boolean => allMapPaws.some((entry) => entry
 /** Urutan Paw (0-based) di seluruh jalur Paw, atau -1 kalau bukan id Paw. */
 export const pawIndexOf = (id: string): number => allMapPaws.findIndex((entry) => entry.id === id)
 
-/** Kota pemilik id tahap peta Paw (1001..1009 Fukuoka, 2001..2009 Hiroshima, 3001..3012 Okayama, 4001..4012 Kobe, 5001..5012 Osaka, 6001..6012 Kyoto, 7001..7012 Nagoya), atau null. */
+/** Kota pemilik id tahap peta Paw (1001..1012 Fukuoka, 2001..2012 Hiroshima, 3001..3012 Okayama, 4001..4012 Kobe, 5001..5012 Osaka, 6001..6012 Kyoto, 7001..7012 Nagoya), atau null. */
 export const pawCityOfStage = (stageId: number): PawMapCity | null => {
   if (!Number.isInteger(stageId)) return null
   if (stageId > PAW_STAGE_ID_BASE && stageId <= PAW_STAGE_ID_BASE + PAW_STAGES) return 'fukuoka'
@@ -396,7 +396,7 @@ const pawNumberOf = (id: string, fallback: number): number => {
 }
 
 /**
- * Peta kota dari Paw kurikulum baru (Fukuoka: Paw 1–18, Hiroshima: Paw 19–36): tiap Paw satu unit,
+ * Peta kota dari Paw kurikulum baru (semua 7 kota seragam 24 Paw / 12 tahap): tiap Paw satu unit,
  * empat langkah pertama jadi jari kaki dan telapak jadi bantalan. Paw pertama kota langsung terbuka
  * begitu pengguna masuk ke peta kotanya (mis. lewat tiket/penempatan), tanpa terkunci Paw terakhir
  * kota sebelumnya.
@@ -485,7 +485,9 @@ export function buildPawMap(
     }
   })
 
-  return labels.stage.map((title, index): StageView => {
+  const stageCount = Math.ceil(units.length / PAWS_PER_STAGE)
+  return Array.from({ length: stageCount }, (_, index): StageView => {
+    const title = labels.stage[index] ?? ''
     const own = units.slice(index * PAWS_PER_STAGE, (index + 1) * PAWS_PER_STAGE)
     return {
       meta: {
@@ -499,7 +501,7 @@ export function buildPawMap(
       units: own,
       unitsDone: own.filter((unit) => unit.status === 'completed').length,
       exam:
-        index === labels.stage.length - 1
+        index === stageCount - 1
           ? {
               id: cityExam,
               title: labels.exam,
