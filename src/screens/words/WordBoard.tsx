@@ -56,6 +56,7 @@ export function WordBoard() {
     open: openCities,
     value,
     city,
+    upcomingLevel,
     picker,
   } = useCollectionCity({ onCityChange: () => setShowAll(false) })
   const { shown, hidden } = visiblePawWordSections(progress, introduced, value, showAll)
@@ -95,82 +96,90 @@ export function WordBoard() {
       <section className={styles.hero}>
         <h1 className={page.title}>{t.words.heading}</h1>
         <CollectionPicker {...picker} />
-        <CollectionProgress
-          city={city?.name ?? value}
-          level={city?.jlptLevel}
-          count={learned}
-          total={total}
-          label={t.words.count(learned, total)}
-        />
-        {collected > 0 && (
-          <Button block onClick={() => navigate('/latihan-kata')}>
-            {t.words.practice}
-          </Button>
+        {!upcomingLevel && (
+          <>
+            <CollectionProgress
+              city={city?.name ?? value}
+              level={city?.jlptLevel}
+              count={learned}
+              total={total}
+              label={t.words.count(learned, total)}
+            />
+            {collected > 0 && (
+              <Button block onClick={() => navigate('/latihan-kata')}>
+                {t.words.practice}
+              </Button>
+            )}
+            <DrillGrid>
+              <DrillTile
+                icon="shuffle"
+                title={t.words.confusableTitle}
+                locked={canConfusable ? undefined : t.words.confusableLocked}
+                onClick={() => navigate('/latihan-kata/mirip')}
+              />
+              <DrillTile
+                icon="bolt"
+                title={t.kana.flashTitle}
+                locked={canFlash ? undefined : t.words.flashLocked}
+                onClick={() => navigate('/ulangan/kilat', { state: { from: '/kata' } })}
+              />
+            </DrillGrid>
+          </>
         )}
-        <DrillGrid>
-          <DrillTile
-            icon="shuffle"
-            title={t.words.confusableTitle}
-            locked={canConfusable ? undefined : t.words.confusableLocked}
-            onClick={() => navigate('/latihan-kata/mirip')}
-          />
-          <DrillTile
-            icon="bolt"
-            title={t.kana.flashTitle}
-            locked={canFlash ? undefined : t.words.flashLocked}
-            onClick={() => navigate('/ulangan/kilat', { state: { from: '/kata' } })}
-          />
-        </DrillGrid>
       </section>
-      <TabHost tab="kata" lines={[t.hosts.words(collected)]} />
+      {!upcomingLevel && (
+        <>
+          <TabHost tab="kata" lines={[t.hosts.words(collected)]} />
 
-      {shown.map((section) => {
-        const title = section.title ? section.title[localeService.locale] : t.paw01.title
-        return (
-          <section key={section.pawId} className={styles.section}>
-            <h2 className={page.sectionLabel}>{t.words.section(section.number, title)}</h2>
-            <div className={styles.grid}>
-              {section.words.map((word) => {
-                const item = record(word.id)
-                const level = item?.lvl ?? 0
-                const emoji = wordItem(word).emoji
-                const text = spelling(word)
-                return (
-                  <button
-                    key={word.id}
-                    type="button"
-                    className={cx(
-                      styles.cell,
-                      !item && styles.cellNew,
-                      level >= MASTERED_LEVEL && styles.cellMastered,
-                    )}
-                    aria-label={t.words.cellLabel(text, meaning(word), status(word))}
-                    onClick={() => tap(word)}
-                  >
-                    {emoji ? (
-                      <span className={styles.emoji} aria-hidden="true">
-                        {emoji}
-                      </span>
-                    ) : (
-                      <span className={styles.meaning} aria-hidden="true">
-                        {meaning(word)}
-                      </span>
-                    )}
-                    <Jp className={cx(styles.word, text.length > 6 && styles.wordLong)}>
-                      <ReadingWord text={text} kana={word.jp} />
-                    </Jp>
-                    {level > 0 && <Level level={level} />}
-                  </button>
-                )
-              })}
-            </div>
-          </section>
-        )
-      })}
-      {hidden > 0 && (
-        <Button variant="secondary" block onClick={() => setShowAll(true)}>
-          {t.words.showMore(hidden)}
-        </Button>
+          {shown.map((section) => {
+            const title = section.title ? section.title[localeService.locale] : t.paw01.title
+            return (
+              <section key={section.pawId} className={styles.section}>
+                <h2 className={page.sectionLabel}>{t.words.section(section.number, title)}</h2>
+                <div className={styles.grid}>
+                  {section.words.map((word) => {
+                    const item = record(word.id)
+                    const level = item?.lvl ?? 0
+                    const emoji = wordItem(word).emoji
+                    const text = spelling(word)
+                    return (
+                      <button
+                        key={word.id}
+                        type="button"
+                        className={cx(
+                          styles.cell,
+                          !item && styles.cellNew,
+                          level >= MASTERED_LEVEL && styles.cellMastered,
+                        )}
+                        aria-label={t.words.cellLabel(text, meaning(word), status(word))}
+                        onClick={() => tap(word)}
+                      >
+                        {emoji ? (
+                          <span className={styles.emoji} aria-hidden="true">
+                            {emoji}
+                          </span>
+                        ) : (
+                          <span className={styles.meaning} aria-hidden="true">
+                            {meaning(word)}
+                          </span>
+                        )}
+                        <Jp className={cx(styles.word, text.length > 6 && styles.wordLong)}>
+                          <ReadingWord text={text} kana={word.jp} />
+                        </Jp>
+                        {level > 0 && <Level level={level} />}
+                      </button>
+                    )
+                  })}
+                </div>
+              </section>
+            )
+          })}
+          {hidden > 0 && (
+            <Button variant="secondary" block onClick={() => setShowAll(true)}>
+              {t.words.showMore(hidden)}
+            </Button>
+          )}
+        </>
       )}
 
       <BottomSheet open={open !== null} onClose={() => setOpen(null)}>

@@ -80,7 +80,10 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   const stampedCities = new Set(
     shelves.filter((shelf) => shelf.kanji.some((item) => level(item.id) > 0)).map(({ id }) => id),
   )
-  const { value, city, picker } = useCollectionCity({ previewKobe, stampedCities })
+  const { value, city, upcomingLevel, picker } = useCollectionCity({
+    previewKobe,
+    stampedCities,
+  })
   const shelf = shelves.find((entry) => entry.id === value)
   const stamped = shelf?.kanji.filter((item) => level(item.id) > 0).length ?? 0
   const total = shelf?.kanji.length ?? 0
@@ -130,47 +133,51 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
       <section className={styles.hero}>
         <h1 className="sr-only">{t.kana.kanjiTitle}</h1>
         <CollectionPicker {...picker} />
-        <CollectionProgress
-          city={city?.name ?? value}
-          level={city?.jlptLevel}
-          count={stamped}
-          total={total}
-          label={t.kana.stamped(stamped, total)}
-        />
-        {upcoming.length > 0 && (
-          <Button block onClick={() => navigate('/pelajari-kana/kanji')}>
-            {t.kana.learnNextKanji(upcoming.length)}
-          </Button>
-        )}
-        <DrillGrid>
-          {learned > 0 && (
-            <DrillTile
-              icon="cards"
-              title={t.kana.practiceTitle}
-              onClick={() => navigate('/latihan-kana/kanji')}
+        {!upcomingLevel && (
+          <>
+            <CollectionProgress
+              city={city?.name ?? value}
+              level={city?.jlptLevel}
+              count={stamped}
+              total={total}
+              label={t.kana.stamped(stamped, total)}
             />
-          )}
-          {learned > 0 && (
-            <DrillTile icon="pencil" title={t.kana.writeDrill} onClick={startWriting} />
-          )}
-          <DrillTile
-            icon="shuffle"
-            title={t.kana.kanjiConfusableTitle}
-            locked={canConfusable ? undefined : t.kana.kanjiConfusableLocked}
-            onClick={() => navigate('/latihan-kana/kanji/mirip')}
-          />
-          <DrillTile
-            icon="bolt"
-            title={t.kana.flashTitle}
-            locked={canFlash ? undefined : t.kana.kanjiFlashLocked}
-            onClick={() => navigate('/kana/kilat/kanji')}
-          />
-        </DrillGrid>
+            {upcoming.length > 0 && (
+              <Button block onClick={() => navigate('/pelajari-kana/kanji')}>
+                {t.kana.learnNextKanji(upcoming.length)}
+              </Button>
+            )}
+            <DrillGrid>
+              {learned > 0 && (
+                <DrillTile
+                  icon="cards"
+                  title={t.kana.practiceTitle}
+                  onClick={() => navigate('/latihan-kana/kanji')}
+                />
+              )}
+              {learned > 0 && (
+                <DrillTile icon="pencil" title={t.kana.writeDrill} onClick={startWriting} />
+              )}
+              <DrillTile
+                icon="shuffle"
+                title={t.kana.kanjiConfusableTitle}
+                locked={canConfusable ? undefined : t.kana.kanjiConfusableLocked}
+                onClick={() => navigate('/latihan-kana/kanji/mirip')}
+              />
+              <DrillTile
+                icon="bolt"
+                title={t.kana.flashTitle}
+                locked={canFlash ? undefined : t.kana.kanjiFlashLocked}
+                onClick={() => navigate('/kana/kilat/kanji')}
+              />
+            </DrillGrid>
+          </>
+        )}
       </section>
 
-      {host}
+      {!upcomingLevel && host}
 
-      {shelf && (
+      {!upcomingLevel && shelf && (
         <div className={styles.section}>
           {shelf.paws.map((paw) => (
             <div key={paw.paw ?? 'later'} className={styles.section}>

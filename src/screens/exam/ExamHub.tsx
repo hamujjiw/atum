@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { DrillGrid, DrillTile } from '@/components/app/DrillTile'
+import { FeedSoon } from '@/components/app/FeedSoon'
 import { Segmented } from '@/components/app/Segmented'
-import { Button, Icon, type IconName } from '@/components/ui'
-import { citiesOf } from '@/domain/city'
+import { Button, Cat, Icon, type IconName } from '@/components/ui'
+import { citiesOf, isUpcomingLevel, UPCOMING_LEVELS, type UpcomingLevel } from '@/domain/city'
 import {
   SIMULATIONS,
   simulationPawProgress,
@@ -38,10 +39,12 @@ export function ExamHub() {
   const admin = useAdmin()
   const [now] = useState(() => Date.now())
   const availableLevels = SIM_LEVELS.filter((level) => admin || simulationReleased(level))
-  const [latsolLevel, setLatsolLevel] = useState<LatsolLevel>('N5')
-  const activeLatsolLevel: LatsolLevel = availableLevels.includes(latsolLevel)
+  const latsolLevels: (LatsolLevel | UpcomingLevel)[] = [...availableLevels, ...UPCOMING_LEVELS]
+  const [latsolLevel, setLatsolLevel] = useState<LatsolLevel | UpcomingLevel>('N5')
+  const activeLatsolLevel: LatsolLevel | UpcomingLevel = latsolLevels.includes(latsolLevel)
     ? latsolLevel
     : (availableLevels[0] ?? 'N5')
+  const latsolUpcoming = isUpcomingLevel(activeLatsolLevel)
   const levelPills = availableLevels.map((level) => {
     const paws = simulationPawProgress(progress, level)
     const sim = simulationState(progress.units[SIMULATIONS[level].unit], now)
@@ -93,28 +96,40 @@ export function ExamHub() {
             </div>
             <span className={styles.openTag}>{t.latsol.openTag}</span>
           </div>
-          {availableLevels.length > 1 && (
-            <Segmented<LatsolLevel>
+          {latsolLevels.length > 1 && (
+            <Segmented<LatsolLevel | UpcomingLevel>
               label={t.exam.jlptLevelLabel}
               value={activeLatsolLevel}
-              options={availableLevels.map((level) => ({ value: level, label: level }))}
+              options={latsolLevels.map((level) => ({
+                value: level,
+                label: level,
+                ...(isUpcomingLevel(level) && { previewDescription: t.city.soon }),
+              }))}
               onChange={setLatsolLevel}
             />
           )}
-          <DrillGrid>
-            {LATSOL_TYPES.map((type) => (
-              <DrillTile
-                key={type}
-                icon={LATSOL_ICONS[type]}
-                title={t.latsol.types[type]}
-                onClick={() =>
-                  navigate(`/ujian/latsol/${activeLatsolLevel.toLowerCase()}/${type}`, {
-                    state: { from: '/ulangan' },
-                  })
-                }
-              />
-            ))}
-          </DrillGrid>
+          {latsolUpcoming ? (
+            <div className={styles.latsolSoon}>
+              <Cat mascot="atum" mood="sleep" size={92} label="" />
+              <p className={styles.soonText}>{t.latsol.soon(activeLatsolLevel)}</p>
+              <FeedSoon />
+            </div>
+          ) : (
+            <DrillGrid>
+              {LATSOL_TYPES.map((type) => (
+                <DrillTile
+                  key={type}
+                  icon={LATSOL_ICONS[type]}
+                  title={t.latsol.types[type]}
+                  onClick={() =>
+                    navigate(`/ujian/latsol/${activeLatsolLevel.toLowerCase()}/${type}`, {
+                      state: { from: '/ulangan' },
+                    })
+                  }
+                />
+              ))}
+            </DrillGrid>
+          )}
         </section>
       )}
       <section className={styles.card} aria-labelledby="jlpt-title">

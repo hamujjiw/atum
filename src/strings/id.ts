@@ -626,6 +626,7 @@ export const t = {
     enter: (name: string) => `Masuk ke ${name}`,
     locked: 'Terkunci',
     soon: 'Segera hadir',
+    levelSoon: (level: string) => `Materi ${level} segera hadir.`,
     unreleased: 'Belum rilis',
     unlockHow: (from: string) => `Tamatkan semua unit ${from}, atau lulus tes tiket.`,
     ticketTake: 'Ambil tes tiket',
@@ -1183,6 +1184,7 @@ export const t = {
     hubTitle: 'Latihan soal JLPT',
     openTag: 'Terbuka untuk semua',
     subtitle: '10 soal · tanpa batas waktu',
+    soon: (level: string) => `Latihan soal ${level} segera hadir.`,
     types: {
       kosakata: 'Kosakata',
       tatabahasa: 'Tata bahasa',

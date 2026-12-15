@@ -604,6 +604,7 @@ export const t: Strings = {
     enter: (name: string) => `Go to ${name}`,
     locked: 'Locked',
     soon: 'Coming soon',
+    levelSoon: (level: string) => `${level} content is coming soon.`,
     unreleased: 'Not released',
     unlockHow: (from: string) => `Finish every unit in ${from}, or pass the ticket test.`,
     ticketTake: 'Take the ticket test',
@@ -1157,6 +1158,7 @@ export const t: Strings = {
     hubTitle: 'JLPT practice sets',
     openTag: 'Open to everyone',
     subtitle: '10 questions · untimed',
+    soon: (level: string) => `${level} practice sets are coming soon.`,
     types: {
       kosakata: 'Vocabulary',
       tatabahasa: 'Grammar',

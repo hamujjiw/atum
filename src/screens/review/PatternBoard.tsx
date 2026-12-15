@@ -40,7 +40,7 @@ export function PatternBoard() {
   const [open, setOpen] = useState<PawPattern | null>(null)
   const [loaded, setLoaded] = useState<{ id: string; detail: PawPatternDetail | null } | null>(null)
 
-  const { value, city, picker } = useCollectionCity({
+  const { value, city, upcomingLevel, picker } = useCollectionCity({
     onCityChange: () => {
       setQuery('')
       setShowUpcoming(false)
@@ -103,86 +103,93 @@ export function PatternBoard() {
     <div className={styles.board}>
       <section className={styles.hero}>
         <CollectionPicker {...picker} />
-        <CollectionProgress
-          city={city?.name ?? activeCity}
-          level={city?.jlptLevel}
-          count={learned}
-          total={total}
-          label={t.patterns.count(learned, total)}
-        />
-        <div className={styles.searchWrap}>
-          <input
-            type="search"
-            className={styles.searchInput}
-            value={query}
-            aria-label={t.patterns.searchLabel}
-            placeholder={t.patterns.searchPlaceholder}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-          {query && (
-            <button
-              type="button"
-              className={styles.searchClear}
-              aria-label={t.patterns.clearSearch}
-              onClick={() => setQuery('')}
-            >
-              <Icon name="close" size={16} />
-            </button>
-          )}
-        </div>
+        {!upcomingLevel && (
+          <>
+            <CollectionProgress
+              city={city?.name ?? activeCity}
+              level={city?.jlptLevel}
+              count={learned}
+              total={total}
+              label={t.patterns.count(learned, total)}
+            />
+            <div className={styles.searchWrap}>
+              <input
+                type="search"
+                className={styles.searchInput}
+                value={query}
+                aria-label={t.patterns.searchLabel}
+                placeholder={t.patterns.searchPlaceholder}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+              {query && (
+                <button
+                  type="button"
+                  className={styles.searchClear}
+                  aria-label={t.patterns.clearSearch}
+                  onClick={() => setQuery('')}
+                >
+                  <Icon name="close" size={16} />
+                </button>
+              )}
+            </div>
+          </>
+        )}
       </section>
 
-      {sections.length === 0 ? (
-        <section className={styles.empty}>
-          <p className={page.small}>{needle ? t.patterns.emptySearch : t.patterns.emptyLearned}</p>
-          {!needle && upcomingCount > 0 && !showUpcoming && (
-            <Button variant="secondary" onClick={() => setShowUpcoming(true)}>
-              {t.patterns.showAll(total)}
-            </Button>
-          )}
-        </section>
-      ) : (
-        <div className={styles.sections}>
-          {sections.map((section) => (
-            <section
-              key={section.pawId}
-              className={styles.section}
-              aria-labelledby={`pat-${section.pawId}`}
-            >
-              <div className={styles.sectionHead}>
-                <span className={styles.pawBadge}>Paw {section.number}</span>
-                <h2 id={`pat-${section.pawId}`} className={styles.sectionTitle}>
-                  {section.pawTitle}
-                </h2>
-              </div>
-              <ul className={styles.cards}>
-                {section.matched.map((entry) => {
-                  const done = isPatternLearned(progress, entry, allLearned)
-                  return (
-                    <li key={entry.id}>
-                      <button
-                        type="button"
-                        className={cx(styles.card, !done && styles.cardLocked)}
-                        onClick={() => setOpen(entry)}
-                      >
-                        <span className={styles.cardMain}>
-                          <Jp className={styles.formula}>{entry.title}</Jp>
-                          <span className={styles.reason}>{entry.reason[locale]}</span>
-                        </span>
-                        <span className={styles.cardEnd} aria-hidden="true">
-                          <Icon name={done ? 'chevronRight' : 'lock'} size={18} />
-                        </span>
-                      </button>
-                    </li>
-                  )
-                })}
-              </ul>
-            </section>
-          ))}
-        </div>
-      )}
+      {!upcomingLevel &&
+        (sections.length === 0 ? (
+          <section className={styles.empty}>
+            <p className={page.small}>
+              {needle ? t.patterns.emptySearch : t.patterns.emptyLearned}
+            </p>
+            {!needle && upcomingCount > 0 && !showUpcoming && (
+              <Button variant="secondary" onClick={() => setShowUpcoming(true)}>
+                {t.patterns.showAll(total)}
+              </Button>
+            )}
+          </section>
+        ) : (
+          <div className={styles.sections}>
+            {sections.map((section) => (
+              <section
+                key={section.pawId}
+                className={styles.section}
+                aria-labelledby={`pat-${section.pawId}`}
+              >
+                <div className={styles.sectionHead}>
+                  <span className={styles.pawBadge}>Paw {section.number}</span>
+                  <h2 id={`pat-${section.pawId}`} className={styles.sectionTitle}>
+                    {section.pawTitle}
+                  </h2>
+                </div>
+                <ul className={styles.cards}>
+                  {section.matched.map((entry) => {
+                    const done = isPatternLearned(progress, entry, allLearned)
+                    return (
+                      <li key={entry.id}>
+                        <button
+                          type="button"
+                          className={cx(styles.card, !done && styles.cardLocked)}
+                          onClick={() => setOpen(entry)}
+                        >
+                          <span className={styles.cardMain}>
+                            <Jp className={styles.formula}>{entry.title}</Jp>
+                            <span className={styles.reason}>{entry.reason[locale]}</span>
+                          </span>
+                          <span className={styles.cardEnd} aria-hidden="true">
+                            <Icon name={done ? 'chevronRight' : 'lock'} size={18} />
+                          </span>
+                        </button>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </section>
+            ))}
+          </div>
+        ))}
 
-      {!needle && upcomingCount > 0 && sections.length > 0 && (
+      {!upcomingLevel && !needle && upcomingCount > 0 && sections.length > 0 && (
         <button
           type="button"
           className={styles.toggleAll}
