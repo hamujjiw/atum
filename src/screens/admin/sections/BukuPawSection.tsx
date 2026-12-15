@@ -102,39 +102,42 @@ export function BukuPawSection() {
           Gagal memperbarui data Buku Paw. Menampilkan data sebelumnya.
         </div>
       )}
-      <KpiGrid
-        items={[
-          {
-            label: 'Total unduhan',
-            value: fmtNum(data.totalDownloads),
-            sub: `${days} hari terakhir`,
-            tone: 'primary',
-          },
-          {
-            label: 'Pengunduh unik',
-            value: fmtNum(data.uniqueAccounts),
-            sub: 'Akun yang mengunduh PDF',
-            tone: 'success',
-          },
-          {
-            label: 'Paw terpopuler',
-            value: pawLabel(data.topPawId),
-            sub: data.topPawCount > 0 ? `${fmtNum(data.topPawCount)} unduhan` : 'Belum ada unduhan',
-          },
-        ]}
-      />
+      <div className={styles.bento}>
+        <KpiGrid
+          items={[
+            {
+              label: 'Total unduhan',
+              value: fmtNum(data.totalDownloads),
+              icon: 'download',
+              featured: true,
+            },
+            {
+              label: 'Pengunduh unik',
+              value: fmtNum(data.uniqueAccounts),
+              icon: 'user',
+              tone: 'success',
+            },
+            {
+              label: 'Paw terpopuler',
+              value: pawLabel(data.topPawId),
+              sub: data.topPawCount > 0 ? `${fmtNum(data.topPawCount)} unduhan` : 'Belum ada',
+              icon: 'book',
+              tone: 'accent',
+            },
+          ]}
+        />
 
-      <MetricChart
-        title="Unduhan Buku Paw teratas"
-        caption={`Maksimal 12 Paw teratas (${days} hari terakhir)`}
-        layout="horizontal"
-        data={data.byPaw.slice(0, 12).map((row) => ({
-          key: row.pawId,
-          label: `Paw ${row.pawNum} · ${row.cityName}`,
-          value: row.downloads,
-          tone: row.level === 'N4' ? 'success' : row.level === 'N3' ? 'warn' : 'primary',
-        }))}
-      />
+        <MetricChart
+          title="Unduhan Buku Paw teratas"
+          layout="horizontal"
+          data={data.byPaw.slice(0, 12).map((row) => ({
+            key: row.pawId,
+            label: `Paw ${row.pawNum} · ${row.cityName}`,
+            value: row.downloads,
+            tone: row.level === 'N4' ? 'success' : row.level === 'N3' ? 'warn' : 'primary',
+          }))}
+        />
+      </div>
 
       <DataTable
         title="Unduhan per Paw"

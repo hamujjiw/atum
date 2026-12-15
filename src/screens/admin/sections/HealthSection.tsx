@@ -93,10 +93,10 @@ export function HealthSection() {
     )
   }
 
-  const deployTitle = data.buildInfo
-    ? `v${data.buildInfo.version} · ${data.buildInfo.commit}`
-    : `v${__APP_VERSION__}`
-  const deploySub = data.buildInfo?.builtAt ? fmtWib(data.buildInfo.builtAt) : 'Info build lokal'
+  const deployTitle = data.buildInfo ? `v${data.buildInfo.version}` : `v${__APP_VERSION__}`
+  const deploySub = data.buildInfo?.builtAt
+    ? `${data.buildInfo.commit} · ${fmtWib(data.buildInfo.builtAt)}`
+    : 'Info build lokal'
 
   return (
     <>
@@ -105,44 +105,49 @@ export function HealthSection() {
           Gagal memperbarui status kesehatan. Menampilkan data sebelumnya.
         </div>
       )}
-      <KpiGrid
-        items={[
-          {
-            label: 'Status layanan',
-            value: 'Sehat',
-            sub: `Respon DB ${fmtNum(data.dbLatencyMs)} ms`,
-            tone: 'success',
-          },
-          {
-            label: 'Deploy terakhir',
-            value: deployTitle,
-            sub: deploySub,
-            compact: true,
-          },
-          {
-            label: 'Error tercatat',
-            value: fmtNum(data.errorCount),
-            sub: `${days} hari terakhir`,
-            tone: data.errorCount > 0 ? 'danger' : 'success',
-          },
-          {
-            label: 'Laporan soal',
-            value: fmtNum(data.reportCount),
-            sub: `Masuk ${days} hari terakhir`,
-          },
-        ]}
-      />
+      <div className={styles.bento}>
+        <KpiGrid
+          items={[
+            {
+              label: 'Status layanan',
+              value: 'Sehat',
+              sub: `DB ${fmtNum(data.dbLatencyMs)} ms`,
+              icon: 'check',
+              featured: true,
+            },
+            {
+              label: 'Deploy terakhir',
+              value: deployTitle,
+              sub: deploySub,
+              icon: 'bolt',
+              tone: 'primary',
+              wide: true,
+            },
+            {
+              label: 'Error tercatat',
+              value: fmtNum(data.errorCount),
+              icon: 'alert',
+              tone: data.errorCount > 0 ? 'danger' : 'success',
+            },
+            {
+              label: 'Laporan soal',
+              value: fmtNum(data.reportCount),
+              icon: 'flag',
+              tone: 'warn',
+            },
+          ]}
+        />
 
-      <MetricChart
-        title="Error klien per hari"
-        caption={`${days} hari terakhir`}
-        tone="danger"
-        data={data.dailySeries.map((point) => ({
-          key: point.day,
-          label: fmtShortDay(point.day),
-          value: point.count,
-        }))}
-      />
+        <MetricChart
+          title="Error klien per hari"
+          tone="danger"
+          data={data.dailySeries.map((point) => ({
+            key: point.day,
+            label: fmtShortDay(point.day),
+            value: point.count,
+          }))}
+        />
+      </div>
 
       <DataTable
         title="Error terbaru"

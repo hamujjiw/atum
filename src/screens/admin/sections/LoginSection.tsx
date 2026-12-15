@@ -98,37 +98,39 @@ export function LoginSection() {
           Gagal memperbarui data login. Menampilkan data sebelumnya.
         </div>
       )}
-      <KpiGrid
-        items={[
-          {
-            label: 'Total login',
-            value: fmtNum(data.totalLogins),
-            sub: `${days} hari terakhir`,
-            tone: 'primary',
-          },
-          {
-            label: 'Akun unik',
-            value: fmtNum(data.uniqueAccounts),
-            sub: 'Masuk di rentang ini',
-          },
-          {
-            label: 'Login Google',
-            value: fmtPct(data.googlePct),
-            sub: 'Sisanya lewat email',
-            tone: 'success',
-          },
-        ]}
-      />
+      <div className={styles.bento}>
+        <KpiGrid
+          items={[
+            {
+              label: 'Total login',
+              value: fmtNum(data.totalLogins),
+              icon: 'user',
+              featured: true,
+            },
+            {
+              label: 'Akun unik',
+              value: fmtNum(data.uniqueAccounts),
+              icon: 'seal',
+              tone: 'info',
+            },
+            {
+              label: 'Login Google',
+              value: fmtPct(data.googlePct),
+              icon: 'bolt',
+              tone: 'success',
+            },
+          ]}
+        />
 
-      <MetricChart
-        title="Login per hari"
-        caption={`${days} hari terakhir`}
-        data={data.dailySeries.map((point) => ({
-          key: point.day,
-          label: fmtShortDay(point.day),
-          value: point.count,
-        }))}
-      />
+        <MetricChart
+          title="Login per hari"
+          data={data.dailySeries.map((point) => ({
+            key: point.day,
+            label: fmtShortDay(point.day),
+            value: point.count,
+          }))}
+        />
+      </div>
 
       <DataTable
         title="Login terbaru"

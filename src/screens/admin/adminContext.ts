@@ -10,18 +10,21 @@ export function useDashboardDays(): DaysRange {
   return useOutletContext<DashboardOutletContext>().days
 }
 
+export type AdminTone = 'primary' | 'info' | 'success' | 'warn' | 'streak' | 'accent' | 'danger'
+
 export interface AdminNavItem {
   to: string
   label: string
   icon: IconName
+  tone: AdminTone
 }
 
 export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
-  { to: '/', label: 'Ringkasan', icon: 'home' },
-  { to: '/login', label: 'Login', icon: 'user' },
-  { to: '/progres', label: 'Progres', icon: 'map' },
-  { to: '/latsol', label: 'Latsol', icon: 'trophy' },
-  { to: '/saweria', label: 'Saweria', icon: 'heart' },
-  { to: '/buku-paw', label: 'Buku Paw', icon: 'book' },
-  { to: '/kesehatan', label: 'Kesehatan', icon: 'alert' },
+  { to: '/', label: 'Ringkasan', icon: 'home', tone: 'primary' },
+  { to: '/login', label: 'Login', icon: 'user', tone: 'info' },
+  { to: '/progres', label: 'Progres', icon: 'map', tone: 'success' },
+  { to: '/latsol', label: 'Latsol', icon: 'trophy', tone: 'warn' },
+  { to: '/saweria', label: 'Saweria', icon: 'heart', tone: 'streak' },
+  { to: '/buku-paw', label: 'Buku Paw', icon: 'book', tone: 'accent' },
+  { to: '/kesehatan', label: 'Kesehatan', icon: 'alert', tone: 'danger' },
 ]

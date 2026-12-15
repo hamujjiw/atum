@@ -1,57 +1,86 @@
+.bento {
+  display: grid;
+  grid-template-columns: 388px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
 .state {
-  padding: var(--space-6);
-  border: 1px solid var(--color-border);
+  padding: var(--space-4) var(--space-5);
+  border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-border);
   font-size: var(--type-caption);
-  font-weight: var(--type-caption-weight);
+  font-weight: var(--type-label-weight);
   line-height: var(--type-caption-leading);
-  color: var(--color-text-muted);
+  color: var(--color-text-2);
 }
 
 .error {
-  border-color: var(--color-error-soft);
+  border-color: var(--color-error-text);
   background: var(--color-error-soft);
+  box-shadow: 0 3px 0 var(--color-error-soft);
   color: var(--color-error-text);
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: var(--space-1) var(--space-2);
+  padding: 2px 10px;
+  border: 1.5px solid var(--color-border);
   border-radius: var(--radius-pill);
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
   background: var(--color-background-2);
   color: var(--color-text-2);
+  white-space: nowrap;
 }
 
 .badgePrimary {
+  border-color: var(--color-primary-border);
   background: var(--color-primary-soft);
   color: var(--color-primary-ink);
 }
 
 .badgeSuccess {
+  border-color: color-mix(in srgb, var(--color-success) 45%, transparent);
   background: var(--color-success-soft);
   color: var(--color-success-strong);
 }
 
 .badgeWarn {
+  border-color: var(--color-done-border);
   background: var(--color-done-soft);
   color: var(--color-done-text);
 }
 
 .badgeDanger {
+  border-color: color-mix(in srgb, var(--color-error) 45%, transparent);
   background: var(--color-error-soft);
   color: var(--color-error-text);
 }
 
 .modeSeg {
-  min-width: 280px;
+  min-width: 268px;
 }
 
 .modeSeg button {
   padding-inline: var(--space-3);
   white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+}
+
+@media (max-width: 520px) {
+  .modeSeg {
+    min-width: 0;
+    width: 100%;
+  }
 }

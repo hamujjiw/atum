@@ -99,41 +99,46 @@ export function SaweriaSection() {
           Gagal memperbarui data Saweria. Menampilkan data sebelumnya.
         </div>
       )}
-      <KpiGrid
-        items={[
-          {
-            label: 'Total dukungan',
-            value: fmtRupiah(data.totalGross),
-            sub: `Bersih ${fmtRupiah(data.totalNet)}`,
-            tone: 'warn',
-            compact: true,
-          },
-          {
-            label: 'Jumlah dukungan',
-            value: fmtNum(data.txCount),
-            sub: `${days} hari terakhir`,
-          },
-          {
-            label: 'Rata-rata',
-            value: fmtRupiah(data.avgAmount),
-            sub: 'Per transaksi',
-            compact: true,
-          },
-        ]}
-      />
+      <div className={styles.bento}>
+        <KpiGrid
+          items={[
+            {
+              label: 'Total dukungan',
+              value: fmtRupiah(data.totalGross),
+              sub: `Bersih ${fmtRupiah(data.totalNet)}`,
+              icon: 'heart',
+              featured: true,
+              compact: true,
+            },
+            {
+              label: 'Jumlah dukungan',
+              value: fmtNum(data.txCount),
+              icon: 'star',
+              tone: 'streak',
+            },
+            {
+              label: 'Rata-rata',
+              value: fmtRupiah(data.avgAmount),
+              icon: 'wallet',
+              tone: 'warn',
+              compact: true,
+            },
+          ]}
+        />
 
-      <MetricChart
-        title="Dukungan per bulan"
-        caption="12 bulan terakhir"
-        tone="warn"
-        valueFormatter={fmtRupiahCompact}
-        data={data.monthlySeries.map((point) => ({
-          key: point.month,
-          label: fmtShortMonth(point.month),
-          value: point.totalGross,
-          tooltip: `${fmtShortMonth(point.month)}: ${fmtRupiah(point.totalGross)} (${fmtNum(point.txCount)} transaksi)`,
-        }))}
-      />
+        <MetricChart
+          title="Dukungan per bulan"
+          caption="12 bulan terakhir"
+          tone="warn"
+          valueFormatter={fmtRupiahCompact}
+          data={data.monthlySeries.map((point) => ({
+            key: point.month,
+            label: fmtShortMonth(point.month),
+            value: point.totalGross,
+            tooltip: `${fmtShortMonth(point.month)}: ${fmtRupiah(point.totalGross)} (${fmtNum(point.txCount)} transaksi)`,
+          }))}
+        />
+      </div>
 
       <DataTable
         title="Dukungan terbaru"

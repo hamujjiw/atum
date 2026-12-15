@@ -1,32 +1,44 @@
 import { useState, type ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { Segmented } from '@/components/app/Segmented'
-import { Icon, Logo } from '@/components/ui'
+import { Cat, Icon, Logo } from '@/components/ui'
 import { cx } from '@/lib/cx'
-import { DAYS_OPTIONS, type DashboardTheme, type DaysRange } from '@/services/adminDashboardTypes'
-import { ADMIN_NAV_ITEMS } from '../adminContext'
+import type { DaysRange } from '@/services/adminDashboardTypes'
+import { ADMIN_NAV_ITEMS, type AdminTone } from '../adminContext'
 import styles from './AdminLayout.module.css'
 
+const DAYS_OPTIONS: readonly DaysRange[] = [7, 30, 90]
+
+const TONE_CLASS: Record<AdminTone, string> = {
+  primary: styles.tonePrimary!,
+  info: styles.toneInfo!,
+  success: styles.toneSuccess!,
+  warn: styles.toneWarn!,
+  streak: styles.toneStreak!,
+  accent: styles.toneAccent!,
+  danger: styles.toneDanger!,
+}
+
 interface AdminLayoutProps {
-  maskedEmail: string
   days: DaysRange
-  onDaysChange: (next: DaysRange) => void
-  theme: DashboardTheme
-  onThemeChange: (next: DashboardTheme) => void
+  onDaysChange: (days: DaysRange) => void
+  maskedEmail: string
+  theme: 'light' | 'dark'
+  onThemeChange: (theme: 'light' | 'dark') => void
   onSignOut: () => void
   children: ReactNode
 }
 
 export function AdminLayout({
-  maskedEmail,
   days,
   onDaysChange,
+  maskedEmail,
   theme,
   onThemeChange,
   onSignOut,
   children,
 }: AdminLayoutProps) {
-  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
   const activeItem =
     ADMIN_NAV_ITEMS.find((item) =>
@@ -36,76 +48,138 @@ export function AdminLayout({
   const searchSuffix = `?hari=${days}`
 
   return (
-    <div className={styles.shell}>
-      {drawerOpen && (
-        <button
-          type="button"
-          className={styles.drawerBackdrop}
-          aria-label="Tutup menu"
-          onClick={() => setDrawerOpen(false)}
-        />
-      )}
-
-      <aside className={cx(styles.sidebar, drawerOpen && styles.sidebarOpen)} aria-label="Menu">
-        <div>
+    <div className={cx('mizutama', styles.shell)}>
+      <header className={styles.topBar}>
+        <div className={styles.topInner}>
           <div className={styles.brandRow}>
             <Logo size="sm" />
             <span className={styles.badge}>Admin</span>
           </div>
 
-          <nav className={styles.nav} aria-label="Navigasi Dashboard">
+          <div className={styles.desktopUtils}>
+            <Segmented<'light' | 'dark'>
+              label="Tema tampilan"
+              value={theme}
+              options={[
+                { value: 'light', label: 'Terang' },
+                { value: 'dark', label: 'Gelap' },
+              ]}
+              onChange={onThemeChange}
+              className={styles.themeSeg}
+            />
+            <div className={styles.accountChip} title={maskedEmail}>
+              <Cat mascot="atum" mood="happy" face size={24} animated={false} />
+              <span className={styles.accountText}>{maskedEmail}</span>
+            </div>
+            <button
+              type="button"
+              className={styles.signOutBtn}
+              onClick={onSignOut}
+              aria-label="Keluar"
+            >
+              <Icon name="logOut" size={16} />
+              <span>Keluar</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            className={styles.mobileMenuBtn}
+            aria-label="Buka menu navigasi"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span className={cx(styles.tabIcon, TONE_CLASS[activeItem.tone])} aria-hidden="true">
+              <Icon name={activeItem.icon} size={15} />
+            </span>
+            <span>{activeItem.label}</span>
+            <Icon
+              name={menuOpen ? 'close' : 'chevronRight'}
+              size={15}
+              className={menuOpen ? undefined : styles.chevronDown}
+            />
+          </button>
+        </div>
+
+        <div className={styles.navBar}>
+          <nav className={styles.desktopNav} aria-label="Navigasi Dashboard">
             {ADMIN_NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
                 to={`${item.to}${searchSuffix}`}
                 end={item.to === '/'}
-                className={({ isActive }) => cx(styles.navLink, isActive && styles.navActive)}
-                onClick={() => setDrawerOpen(false)}
+                className={({ isActive }) => cx(styles.navTab, isActive && styles.navTabActive)}
               >
-                <Icon name={item.icon} size={20} />
+                <span className={cx(styles.tabIcon, TONE_CLASS[item.tone])} aria-hidden="true">
+                  <Icon name={item.icon} size={15} />
+                </span>
                 <span>{item.label}</span>
               </NavLink>
             ))}
           </nav>
         </div>
+      </header>
 
-        <div className={styles.sideFoot}>
-          <span className={styles.account} title={maskedEmail}>
-            {maskedEmail}
-          </span>
-          <Segmented<DashboardTheme>
-            label="Tema tampilan"
-            value={theme}
-            options={[
-              { value: 'light', label: 'Terang' },
-              { value: 'dark', label: 'Gelap' },
-            ]}
-            onChange={onThemeChange}
-          />
-          <button type="button" className={styles.signOutBtn} onClick={onSignOut}>
-            <Icon name="logOut" size={18} />
-            <span>Keluar</span>
-          </button>
-        </div>
-      </aside>
-
-      <div className={styles.contentCol}>
-        <div className={styles.mobileBar}>
-          <Logo size="sm" />
+      {menuOpen && (
+        <div className={styles.sheetOverlay}>
           <button
             type="button"
-            className={styles.menuBtn}
-            aria-expanded={drawerOpen}
-            aria-label="Buka menu navigasi"
-            onClick={() => setDrawerOpen((open) => !open)}
-          >
-            <Icon name={drawerOpen ? 'close' : 'settings'} size={18} />
-            <span>Menu</span>
-          </button>
-        </div>
+            className={styles.sheetBackdrop}
+            aria-label="Tutup menu"
+            onClick={() => setMenuOpen(false)}
+          />
+          <div className={styles.sheetPanel} role="dialog" aria-label="Menu navigasi">
+            <nav className={styles.sheetNav} aria-label="Pindah halaman">
+              {ADMIN_NAV_ITEMS.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={`${item.to}${searchSuffix}`}
+                  end={item.to === '/'}
+                  className={({ isActive }) => cx(styles.sheetLink, isActive && styles.sheetLinkOn)}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <span className={cx(styles.sheetIcon, TONE_CLASS[item.tone])} aria-hidden="true">
+                    <Icon name={item.icon} size={17} />
+                  </span>
+                  <span>{item.label}</span>
+                </NavLink>
+              ))}
+            </nav>
 
-        <header className={styles.header}>
-          <h1 className={styles.pageTitle}>{activeItem.label}</h1>
+            <div className={styles.sheetFoot}>
+              <div className={styles.accountChip} title={maskedEmail}>
+                <Cat mascot="atum" mood="happy" face size={26} animated={false} />
+                <span className={styles.accountText}>{maskedEmail}</span>
+              </div>
+              <div className={styles.sheetFootRow}>
+                <Segmented<'light' | 'dark'>
+                  label="Tema tampilan"
+                  value={theme}
+                  options={[
+                    { value: 'light', label: 'Terang' },
+                    { value: 'dark', label: 'Gelap' },
+                  ]}
+                  onChange={onThemeChange}
+                  className={styles.sheetThemeSeg}
+                />
+                <button type="button" className={styles.signOutBtn} onClick={onSignOut}>
+                  <Icon name="logOut" size={16} />
+                  <span>Keluar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className={styles.pageWrap}>
+        <div className={styles.pageHeader}>
+          <div className={styles.titleRow}>
+            <span className={cx(styles.headerIcon, TONE_CLASS[activeItem.tone])} aria-hidden="true">
+              <Icon name={activeItem.icon} size={20} />
+            </span>
+            <h1 className={styles.pageTitle}>{activeItem.label}</h1>
+          </div>
           <Segmented<DaysRange>
             label="Rentang waktu"
             value={days}
@@ -113,7 +187,7 @@ export function AdminLayout({
             onChange={onDaysChange}
             className={styles.rangeSeg}
           />
-        </header>
+        </div>
 
         <main className={styles.main}>{children}</main>
       </div>

@@ -14,7 +14,7 @@ export interface ChartDatum {
 
 interface MetricChartProps {
   title: string
-  caption: string
+  caption?: string
   data: ChartDatum[]
   layout?: 'vertical' | 'horizontal'
   valueFormatter?: (value: number) => string
@@ -24,15 +24,6 @@ interface MetricChartProps {
   maxValue?: number
   emptyText?: string
 }
-
-const SVG_W = 860
-const SVG_H = 220
-const PAD_L = 64
-const PAD_R = 18
-const PAD_T = 16
-const PAD_B = 34
-const PLOT_W = SVG_W - PAD_L - PAD_R
-const PLOT_H = SVG_H - PAD_T - PAD_B
 
 export function MetricChart({
   title,
@@ -75,7 +66,7 @@ export function MetricChart({
       <section className={styles.panel} aria-label={title}>
         <div className={styles.head}>
           <h2 className={styles.title}>{title}</h2>
-          <span className={styles.readout}>{caption}</span>
+          {caption && <span className={styles.readout}>{caption}</span>}
         </div>
         <div className={styles.horizList}>
           {data.map((item) => {
@@ -90,8 +81,9 @@ export function MetricChart({
                       styles.horizFill,
                       barTone === 'success' && styles.horizFillSuccess,
                       barTone === 'warn' && styles.horizFillWarn,
+                      barTone === 'danger' && styles.horizFillDanger,
                     )}
-                    style={{ width: `${item.value === 0 ? 0 : Math.max(2, pct)}%` }}
+                    style={{ width: `${item.value === 0 ? 0 : Math.max(3, pct)}%` }}
                   />
                 </span>
                 <span className={styles.horizVal}>{valueFormatter(item.value)}</span>
@@ -103,123 +95,126 @@ export function MetricChart({
     )
   }
 
-  const slotW = PLOT_W / data.length
-  const barGap = data.length > 40 ? 1.5 : data.length > 16 ? 3 : 8
-  const barW = Math.max(3, hasSecondary ? (slotW - barGap) / 2 : slotW - barGap)
-  const labelStep = Math.max(1, Math.ceil(data.length / 8))
-  const yTicks = [0, 0.5, 1]
+  const midVal = Math.round(max * 0.5)
+  const firstLabel = data[0]?.label ?? ''
+  const midLabel = data[Math.floor((data.length - 1) / 2)]?.label ?? ''
+  const lastLabel = data[data.length - 1]?.label ?? ''
 
   return (
     <figure className={styles.panel}>
       <div className={styles.head}>
         <h2 className={styles.title}>{title}</h2>
-        <span className={styles.readout}>{readoutText}</span>
+        {readoutText && (
+          <span
+            className={cx(
+              styles.readout,
+              activeItem && styles.readoutActive,
+              hasSecondary && !activeItem && styles.readoutMobileHide,
+            )}
+          >
+            {readoutText}
+          </span>
+        )}
       </div>
 
       {hasSecondary && primaryLabel && secondaryLabel && (
         <div className={styles.legend}>
-          <span className={styles.legendItem}>
+          <span className={styles.legendChip}>
             <span className={styles.dot} aria-hidden="true" />
             {primaryLabel}
           </span>
-          <span className={styles.legendItem}>
+          <span className={styles.legendChip}>
             <span className={cx(styles.dot, styles.dotSuccess)} aria-hidden="true" />
             {secondaryLabel}
           </span>
         </div>
       )}
 
-      <div className={styles.svgWrap}>
-        <svg
-          className={styles.svg}
-          viewBox={`0 0 ${SVG_W} ${SVG_H}`}
-          role="img"
-          aria-label={title}
-          onMouseLeave={() => setActiveKey(null)}
-        >
-          {yTicks.map((ratio) => {
-            const y = PAD_T + PLOT_H * (1 - ratio)
-            const tickVal = Math.round(max * ratio)
-            return (
-              <g key={ratio}>
-                <line className={styles.gridLine} x1={PAD_L} y1={y} x2={SVG_W - PAD_R} y2={y} />
-                <text className={styles.axisLabel} x={PAD_L - 8} y={y + 4} textAnchor="end">
-                  {valueFormatter(tickVal)}
-                </text>
-              </g>
-            )
-          })}
+      <div
+        className={styles.chartBody}
+        role="img"
+        aria-label={title}
+        onMouseLeave={() => setActiveKey(null)}
+      >
+        <div className={styles.yAxis} aria-hidden="true">
+          <span>{valueFormatter(max)}</span>
+          <span>{valueFormatter(midVal)}</span>
+          <span>{valueFormatter(0)}</span>
+        </div>
 
-          {data.map((item, idx) => {
-            const x0 = PAD_L + idx * slotW + barGap / 2
-            const h1 = item.value <= 0 ? 2 : Math.max(3, (item.value / max) * PLOT_H)
-            const y1 = PAD_T + PLOT_H - h1
-            const dimmed = activeKey !== null && activeKey !== item.key
-            const barTone = item.tone ?? tone
-            const h2 =
-              item.secondaryValue !== undefined
-                ? item.secondaryValue <= 0
-                  ? 2
-                  : Math.max(3, (item.secondaryValue / max) * PLOT_H)
-                : 0
-            const y2 = PAD_T + PLOT_H - h2
-            const lastIdx = data.length - 1
-            const showLabel =
-              idx === lastIdx ||
-              (idx % labelStep === 0 && lastIdx - idx >= Math.max(2, Math.ceil(labelStep * 0.65)))
+        <div className={styles.plotCol}>
+          <div className={styles.plotArea}>
+            <div className={styles.gridLines} aria-hidden="true">
+              <span className={styles.gridLine} />
+              <span className={styles.gridLine} />
+              <span className={styles.baseLine} />
+            </div>
 
-            return (
-              <g
-                key={item.key}
-                onMouseEnter={() => setActiveKey(item.key)}
-                onFocus={() => setActiveKey(item.key)}
-                onBlur={() => setActiveKey(null)}
-                tabIndex={0}
-                aria-label={item.tooltip ?? `${item.label}: ${valueFormatter(item.value)}`}
-              >
-                <rect
-                  x={x0}
-                  y={y1}
-                  width={Math.max(2, barW - (hasSecondary ? 1 : 0))}
-                  height={h1}
-                  rx={Math.min(4, barW / 2)}
-                  className={cx(
-                    styles.bar,
-                    item.value === 0 && styles.barZero,
-                    item.value > 0 && barTone === 'success' && styles.barSecondary,
-                    item.value > 0 && barTone === 'warn' && styles.barWarn,
-                    item.value > 0 && barTone === 'danger' && styles.barDanger,
-                    dimmed && styles.barMuted,
-                  )}
-                />
-                {hasSecondary && item.secondaryValue !== undefined && (
-                  <rect
-                    x={x0 + barW}
-                    y={y2}
-                    width={Math.max(2, barW - 1)}
-                    height={h2}
-                    rx={Math.min(4, barW / 2)}
-                    className={cx(
-                      styles.bar,
-                      item.secondaryValue === 0 ? styles.barZero : styles.barSecondary,
-                      dimmed && styles.barMuted,
-                    )}
-                  />
-                )}
-                {showLabel && (
-                  <text
-                    className={styles.axisLabel}
-                    x={PAD_L + idx * slotW + slotW / 2}
-                    y={SVG_H - 10}
-                    textAnchor="middle"
+            <div
+              className={cx(
+                styles.bars,
+                data.length > 45 ? styles.barsUltraDense : data.length > 20 && styles.barsDense,
+              )}
+            >
+              {data.map((item) => {
+                const h1 = item.value <= 0 ? 0 : Math.max(4, (item.value / max) * 100)
+                const h2 =
+                  item.secondaryValue !== undefined
+                    ? item.secondaryValue <= 0
+                      ? 0
+                      : Math.max(4, (item.secondaryValue / max) * 100)
+                    : null
+                const isActive = activeKey === item.key
+                const dimmed = activeKey !== null && !isActive
+                const barTone = item.tone ?? tone
+
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    className={cx(styles.barSlot, isActive && styles.barSlotActive)}
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === 'mouse') setActiveKey(item.key)
+                    }}
+                    onFocus={() => setActiveKey(item.key)}
+                    onBlur={() => setActiveKey(null)}
+                    onClick={() => setActiveKey(item.key)}
+                    aria-label={item.tooltip ?? `${item.label}: ${valueFormatter(item.value)}`}
                   >
-                    {item.label}
-                  </text>
-                )}
-              </g>
-            )
-          })}
-        </svg>
+                    <span
+                      className={cx(
+                        styles.bar,
+                        barTone === 'success' && styles.barSuccess,
+                        barTone === 'warn' && styles.barWarn,
+                        barTone === 'danger' && styles.barDanger,
+                        item.value === 0 && styles.barZero,
+                        dimmed && styles.barMuted,
+                      )}
+                      style={{ height: item.value === 0 ? '3px' : `${h1}%` }}
+                    />
+                    {h2 !== null && (
+                      <span
+                        className={cx(
+                          styles.bar,
+                          styles.barSuccess,
+                          item.secondaryValue === 0 && styles.barZero,
+                          dimmed && styles.barMuted,
+                        )}
+                        style={{ height: item.secondaryValue === 0 ? '3px' : `${h2}%` }}
+                      />
+                    )}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          <div className={styles.xAxis} aria-hidden="true">
+            <span>{firstLabel}</span>
+            {data.length >= 3 && <span>{midLabel}</span>}
+            {data.length >= 2 && <span>{lastLabel}</span>}
+          </div>
+        </div>
       </div>
 
       <table className="sr-only">
