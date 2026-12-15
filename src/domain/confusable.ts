@@ -1,4 +1,7 @@
 import type { Item, KanaScript } from './content'
+import { hasKanji } from './hints'
+import { shuffle } from './shuffle'
+import type { SrsItem } from './srs'
 
 const HIRA_GROUPS = [
   'あおめぬ',
@@ -24,8 +27,45 @@ const KATA_GROUPS = [
   'ヲヨ',
 ] as const
 
-/** Kelompok kanji kurikulum yang bentuknya mirip (dari pilot), masing-masing minimal tiga supaya soal Kanji mirip punya tiga pilihan. */
+/**
+ * Kelompok tambahan khusus latihan Huruf mirip (dipisah dari HIRA_GROUPS/KATA_GROUPS agar pemeriksa G27
+ * di generator konten tetap memakai daftar bentrok inti yang sama).
+ */
+const EXTRA_HIRA_GROUPS = [
+  'くへし',
+  'てそと',
+  'のめぬ',
+  'すむあ',
+  'ゆよふ',
+  'かきけ',
+  'せさき',
+  'みむよ',
+  'やゆよ',
+  'えんそ',
+  'ひにこ',
+] as const
+
+const EXTRA_KATA_GROUPS = [
+  'チテナ',
+  'ヲヨコ',
+  'ヌスフ',
+  'サセヒ',
+  'レヘン',
+  'イリト',
+  'カヤタ',
+  'ハホオ',
+  'キセモ',
+  'ミニエ',
+  'ネホオ',
+  'ラヲフ',
+  'ルレム',
+  'マムア',
+  'ロコヨ',
+] as const
+
+/** Kelompok kanji kurikulum yang bentuknya mirip, masing-masing minimal tiga supaya soal Kanji mirip punya tiga pilihan. */
 export const KANJI_GROUPS = [
+  // Kelompok inti awal (34 kelompok)
   '人入八',
   '大犬天',
   '日目白百自',
@@ -60,13 +100,159 @@ export const KANJI_GROUPS = [
   '近遠迎',
   '送返迷',
   '者暑都',
+  // N5 Fukuoka & Hiroshima
+  '日月円',
+  '千午半',
+  '本半来',
+  '上下中',
+  '人八分',
+  '右左名',
+  '手千午',
+  '大小少',
+  '上下土',
+  '口日中',
+  '出入山',
+  '水火木',
+  '先生年',
+  '今会金',
+  '東西車',
+  '四西国',
+  '目見白',
+  '女安子',
+  '万友左',
+  '校木休',
+  '時曜朝',
+  '毎母父',
+  // N4 Okayama & Kobe
+  '道通運',
+  '作住休',
+  '料科和',
+  '味妹未',
+  '音意暗',
+  '病痛疲',
+  '急忘念',
+  '渡度席',
+  '買売員',
+  '重動働',
+  '落着客',
+  '頼顔願',
+  '許計記',
+  '考老者',
+  '質買貸',
+  '座庭広',
+  '届屋居',
+  '始妹姉',
+  '助取最',
+  '礼社祖',
+  '次欠飲',
+  '別列例',
+  '発登祭',
+  '町田界',
+  '守字安',
+  '所近折',
+  '違遠達',
+  '遅送進',
+  '寝家室',
+  '窓空究',
+  '元完光',
+  '悪悲思',
+  '港洗泳',
+  '続読売',
+  '止正歩',
+  '案安室',
+  '明朝期',
+  '転伝運',
+  '地他池',
+  '起走越',
+  '忙忘心',
+  '真直具',
+  '仕住任',
+  '私和秋',
+  '洋海泳',
+  '花草茶菜',
+  '切初分',
+  '神礼社',
+  // N3 Osaka, Kyoto & Nagoya
+  '員買負',
+  '題顔願',
+  '店広度',
+  '台合治',
+  '古右石',
+  '鳥鳴島',
+  '回因困',
+  '連運遠',
+  '米来半',
+  '現見観',
+  '受愛授',
+  '指持待',
+  '将特時',
+  '面西両',
+  '局屋居',
+  '由申田',
+  '葉菜薬',
+  '失夫天',
+  '差着美',
+  '良食娘',
+  '路格客',
+  '速束遠',
+  '苦若草',
+  '込近迎',
+  '宿室家',
+  '覚学労',
+  '散数放',
+  '勤難漢',
+  '絵給続',
+  '夢草暮',
+  '緒者都',
+  '得待特',
+  '関開聞',
+  '交父文',
+  '末未本',
+  '寺持待',
+  '件任住',
+  '菓果草',
+  '両満西',
+  '流法泳',
+  '竹行笑',
+  '宅完室',
+  '倒到例',
+  '杯林村',
+  '正止王',
+  '耳目取',
+  '笑竹答',
+  '箱節答',
+  '想相箱',
+  '太犬大',
+  '段投役',
+  '値直置',
+  '祖組礼',
+  '昨作休',
+  '構橋機',
+  '婚娘婦',
+  '絶色続',
+  '対付村',
+  '途通送',
+  '備借働',
+  '林森村',
+  '追進退',
+  '亡忙忘',
+  '大天太',
+  '青晴静',
+  '金全会',
+  '生先失',
+  '行後待',
+  '車東重',
+  '女安好',
+  '子字学',
 ] as const
 
-const GROUPS = [...HIRA_GROUPS, ...KATA_GROUPS]
+const ALL_HIRA_GROUPS = [...HIRA_GROUPS, ...EXTRA_HIRA_GROUPS]
+const ALL_KATA_GROUPS = [...KATA_GROUPS, ...EXTRA_KATA_GROUPS]
+const GROUPS = [...ALL_HIRA_GROUPS, ...ALL_KATA_GROUPS]
 
 /** Daftar kelompok huruf mirip untuk satu aksara (mis. さ/ち, ぬ/め, シ/ツ, ソ/ン). */
 export function confusableGroupsFor(script: KanaScript): readonly string[] {
-  return script === 'hira' ? HIRA_GROUPS : KATA_GROUPS
+  return script === 'hira' ? ALL_HIRA_GROUPS : ALL_KATA_GROUPS
 }
 
 /** Huruf yang bentuknya mirip, dipakai sebagai pengecoh supaya latihan tidak terlalu mudah. */
@@ -333,4 +519,136 @@ export function findConfusableWordPairs(words: readonly Item[]): ConfusableWordP
   return [...found.values()]
     .sort((left, right) => left.lo - right.lo || left.hi - right.hi)
     .map(({ lo, hi, feature }) => ({ a: unique[lo]!, b: unique[hi]!, feature }))
+}
+
+const PURE_HIRA = /^[\u3040-\u309fー]+$/
+const PURE_KATA = /^[\u30a0-\u30ffー]+$/
+
+/** Bentuk kana yang ditampilkan pada pilihan Kata mirip (kata berkanji ditampilkan dalam bacaan kananya). */
+export function confusableWordDisplay(item: Item): string {
+  const raw = hasKanji(item.jp) ? item.kana || item.audioText || '' : item.jp
+  return raw.trim()
+}
+
+/**
+ * Mengelompokkan kata kurikulum yang sudah dipelajari menjadi gugus pasangan minimal 1 huruf kana
+ * (panjang >= 2, aksara sama, hanya berbeda pada tepat satu posisi, mis. ひと/そと/こと/おと atau
+ * あなた/あした/あった). Setiap gugus minimal 3 kata nyata dengan bunyi (`soundKey`) berbeda.
+ */
+export function findConfusableWordClusters(words: readonly Item[]): Item[][] {
+  const uniqueBySound = new Map<string, { item: Item; display: string; script: 'hira' | 'kata' }>()
+  for (const item of words) {
+    if (item.type !== 'vocab') continue
+    const display = confusableWordDisplay(item)
+    if (!display) continue
+    const script = PURE_HIRA.test(display) ? 'hira' : PURE_KATA.test(display) ? 'kata' : null
+    if (!script) continue
+    if ([...display].length < 2) continue
+    const key = soundKey(display)
+    if (!uniqueBySound.has(key)) uniqueBySound.set(key, { item, display, script })
+  }
+
+  const buckets = new Map<string, Item[]>()
+  for (const { item, display, script } of uniqueBySound.values()) {
+    const chars = [...display]
+    for (let i = 0; i < chars.length; i += 1) {
+      const pattern = `${script}:${chars.slice(0, i).join('')}\0${chars.slice(i + 1).join('')}`
+      const list = buckets.get(pattern)
+      if (list) list.push(item)
+      else buckets.set(pattern, [item])
+    }
+  }
+
+  const clusters: Item[][] = []
+  const seen = new Set<string>()
+  for (const list of buckets.values()) {
+    if (list.length < 3) continue
+    const sig = list
+      .map((item) => item.id)
+      .sort()
+      .join('|')
+    if (seen.has(sig)) continue
+    seen.add(sig)
+    clusters.push(list)
+  }
+  return clusters
+}
+
+const recentConfusableHistory = new Map<string, string[]>()
+
+/** Kosongkan riwayat sesi latihan mirip dalam memori (dipakai pengujian). */
+export function resetConfusableHistory(): void {
+  recentConfusableHistory.clear()
+}
+
+const confusableErrorRate = (item?: SrsItem) =>
+  item ? item.ng / Math.max(1, item.ok + item.ng) : 0
+
+/**
+ * Mengurutkan kandidat latihan mirip agar tidak mengulang soal yang sama terus-menerus antar sesi:
+ * 1. Utamakan kandidat yang belum muncul di riwayat sesi terakhir pada mode yang sama.
+ * 2. Di antara kandidat baru, beri porsi kecil untuk butir yang masih lemah (lvl rendah / sering salah),
+ *    sisanya urutkan dari yang paling lama tidak dilatih (`last`), dengan urutan acak untuk nilai setara.
+ * 3. Jika pool lebih kecil dari ukuran sesi, kandidat lama didaur ulang dari yang paling lama muncul.
+ */
+export function orderConfusableTargets<T>(
+  bucket: string,
+  candidates: readonly T[],
+  srs: Record<string, SrsItem>,
+  count: number,
+  getId: (entry: T) => string,
+): T[] {
+  if (candidates.length <= 1) return [...candidates]
+  const history = recentConfusableHistory.get(bucket) ?? []
+  const recencyIndex = new Map(history.map((id, idx) => [id, idx]))
+  const randomized = shuffle(candidates)
+  const fresh: T[] = []
+  const recent: T[] = []
+  for (const entry of randomized) {
+    if (recencyIndex.has(getId(entry))) recent.push(entry)
+    else fresh.push(entry)
+  }
+
+  const weakQuota = Math.min(Math.floor(count / 3), fresh.length)
+  const weakPool = fresh.filter((entry) => {
+    const rec = srs[getId(entry)]
+    return rec !== undefined && (rec.ng > 0 || rec.lvl === 0)
+  })
+  const weak = [...weakPool]
+    .sort((a, b) => {
+      const left = srs[getId(a)]
+      const right = srs[getId(b)]
+      return (
+        (left?.lvl ?? 0) - (right?.lvl ?? 0) ||
+        confusableErrorRate(right) - confusableErrorRate(left) ||
+        (left?.last ?? 0) - (right?.last ?? 0)
+      )
+    })
+    .slice(0, weakQuota)
+  const weakIds = new Set(weak.map(getId))
+  const restFresh = fresh
+    .filter((entry) => !weakIds.has(getId(entry)))
+    .sort((a, b) => (srs[getId(a)]?.last ?? 0) - (srs[getId(b)]?.last ?? 0))
+  const orderedRecent = recent.sort(
+    (a, b) => (recencyIndex.get(getId(a)) ?? 0) - (recencyIndex.get(getId(b)) ?? 0),
+  )
+
+  return [...weak, ...restFresh, ...orderedRecent]
+}
+
+/** Catat butir yang benar-benar tampil di sesi agar sesi berikutnya berputar ke butir lain dulu. */
+export function rememberConfusableTargets(
+  bucket: string,
+  ids: readonly string[],
+  poolSize: number,
+  sessionSize: number,
+): void {
+  if (ids.length === 0) return
+  const maxWindow = Math.min(
+    Math.max(sessionSize, Math.floor(poolSize * 0.7)),
+    Math.max(sessionSize * 2, 16),
+  )
+  const prev = recentConfusableHistory.get(bucket) ?? []
+  const merged = [...prev.filter((id) => !ids.includes(id)), ...ids]
+  recentConfusableHistory.set(bucket, merged.slice(-maxWindow))
 }

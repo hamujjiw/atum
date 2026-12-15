@@ -2258,10 +2258,12 @@ test('kanji mirip dan kilat kanji: kelompok pilot, ketersediaan kota, dan syarat
   const ordered = kanjiOrder(dictionary)
   const allGlyphs = new Set(ordered.map((item) => item.jp))
 
-  // Semua kanji di 34 kelompok pilot benar-benar ada di kurikulum.
-  expect(KANJI_GROUPS).toHaveLength(34)
+  // Semua kanji di kelompok KANJI_GROUPS benar-benar ada di kurikulum dan tiap kelompok minimal 3 kanji unik.
+  expect(KANJI_GROUPS.length).toBeGreaterThanOrEqual(140)
   for (const group of KANJI_GROUPS) {
-    for (const ch of [...group]) {
+    const chars = [...new Set([...group])]
+    expect(chars.length, `Kelompok ${group} harus minimal 3 kanji`).toBeGreaterThanOrEqual(3)
+    for (const ch of chars) {
       expect(allGlyphs.has(ch), `Kanji ${ch} dari ${group}`).toBe(true)
     }
   }
@@ -2335,6 +2337,95 @@ test('kanji mirip dan kilat kanji: kelompok pilot, ketersediaan kota, dan syarat
   expect(deck.length).toBeGreaterThanOrEqual(40)
   expect(deck.some((q) => q.type === 'L03' && q.bare === true)).toBe(true)
   expect(deck.some((q) => q.type === 'L04' && q.reading === true)).toBe(true)
+})
+
+test('latihan mirip (hiragana, katakana, kanji, kotoba): berotasi antar sesi tanpa pengulangan kaku dan Fukuoka punya variasi luas', async () => {
+  const { resetConfusableHistory, centralChoice, soundKey, findConfusableWordClusters } =
+    await import('../../src/domain/confusable.ts')
+  const { kanaOrder, planKanaSession } = await import('../../src/domain/kanaSession.ts')
+  const { kanjiOrder, confusableKanjiGroups, planKanjiConfusableSession } =
+    await import('../../src/domain/kanjiSession.ts')
+  const { planWordConfusableSession, wordConfusableAvailable } =
+    await import('../../src/domain/wordSession.ts')
+  const { pawWordSections } = await import('../../src/domain/pawWords.ts')
+
+  resetConfusableHistory()
+  const dictionary = Object.fromEntries((itemsJson as Item[]).map((item) => [item.id, item]))
+  const known = { lvl: 2, due: 0, ok: 2, ng: 0, last: 100 }
+
+  // 1. Hiragana & Katakana: dua sesi beruntun memutar huruf fokus (tumpang tindih 0 saat pool luas).
+  const table = kanaJson as unknown as Parameters<typeof kanaOrder>[0]
+  for (const script of ['hira', 'kata'] as const) {
+    const cells = kanaOrder(table, script)
+    const srs = Object.fromEntries(cells.map((cell) => [cell.id, { ...known }]))
+    const s1 = planKanaSession('confusable', table, script, srs, dictionary, () => true)
+    const s2 = planKanaSession('confusable', table, script, srs, dictionary, () => true)
+    const letterIds = (qs: typeof s1.questions) =>
+      new Set(qs.filter((q) => q.type !== 'L05' && q.items.length === 1).map((q) => q.items[0]!))
+    const a = letterIds(s1.questions)
+    const b = letterIds(s2.questions)
+    expect(a.size).toBeGreaterThanOrEqual(6)
+    expect(b.size).toBeGreaterThanOrEqual(6)
+    const overlap = [...a].filter((id) => b.has(id)).length
+    expect(overlap, `Tumpang tindih ${script} terlalu besar: ${overlap}`).toBeLessThanOrEqual(2)
+  }
+
+  // 2. Kanji mirip: Fukuoka saja sudah punya kelompok mirip, dan 2 sesi N5 beruntun berotasi tanpa mengulang sama.
+  const orderedKanji = kanjiOrder(dictionary)
+  const fukuokaKanji = new Set(
+    orderedKanji.filter((item) => (item.paw ?? 999) <= 24).map((item) => item.id),
+  )
+  expect(confusableKanjiGroups(dictionary, fukuokaKanji).length).toBeGreaterThanOrEqual(5)
+
+  const n5Kanji = new Set(
+    orderedKanji.filter((item) => (item.paw ?? 999) <= 48).map((item) => item.id),
+  )
+  const n5KanjiSrs = Object.fromEntries([...n5Kanji].map((id) => [id, { ...known }]))
+  const k1 = planKanjiConfusableSession(n5KanjiSrs, dictionary, n5Kanji)
+  const k2 = planKanjiConfusableSession(n5KanjiSrs, dictionary, n5Kanji)
+  expect(k1.questions.length).toBe(10)
+  expect(k2.questions.length).toBe(10)
+  const k1Ids = new Set(k1.questions.map((q) => q.items[0]!))
+  const k2Ids = new Set(k2.questions.map((q) => q.items[0]!))
+  expect([...k1Ids].filter((id) => k2Ids.has(id)).length).toBe(0)
+
+  // 3. Kata mirip: Fukuoka saja punya puluhan gugus minimal-pair nyata, 2 sesi beruntun punya 0 tumpang tindih,
+  //    tidak ada duplikat bunyi di satu sesi, dan semua pilihan lolos soundKey & !centralChoice.
+  const fukuokaWords: Item[] = pawWordSections
+    .filter((section) => section.city === 'fukuoka')
+    .flatMap((section) =>
+      section.words.map((word) => ({
+        id: word.id,
+        type: 'vocab' as const,
+        jp: word.jp,
+        kana: word.jp,
+        audioText: word.jp,
+        meaning: word.meaning.id,
+      })),
+    )
+  const fukWordSrs = Object.fromEntries(fukuokaWords.map((word) => [word.id, { ...known }]))
+  expect(findConfusableWordClusters(fukuokaWords).length).toBeGreaterThanOrEqual(30)
+  expect(wordConfusableAvailable(fukWordSrs, fukuokaWords)).toBe(true)
+
+  const w1 = planWordConfusableSession(fukWordSrs, fukuokaWords)
+  const w2 = planWordConfusableSession(fukWordSrs, fukuokaWords)
+  expect(w1.questions.length).toBe(10)
+  expect(w2.questions.length).toBe(10)
+  const w1Ids = new Set(w1.questions.map((q) => q.items[0]!))
+  const w2Ids = new Set(w2.questions.map((q) => q.items[0]!))
+  expect([...w1Ids].filter((id) => w2Ids.has(id)).length).toBe(0)
+  for (const plan of [w1, w2]) {
+    const answerSounds = new Set<string>()
+    for (const q of plan.questions) {
+      expect(q.type).toBe('L02')
+      if (q.type !== 'L02') continue
+      expect(q.choices.length).toBeGreaterThanOrEqual(3)
+      expect(new Set(q.choices.map(soundKey)).size).toBe(q.choices.length)
+      expect(centralChoice(q.answer, q.choices)).toBe(false)
+      answerSounds.add(soundKey(q.answer))
+    }
+    expect(answerSounds.size).toBe(plan.questions.length)
+  }
 })
 
 test('G44 poin 3: jawaban yang ketahuan dari satu kata ditolak, varian bentuk akhir lolos', async () => {

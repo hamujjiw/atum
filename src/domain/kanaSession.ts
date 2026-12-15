@@ -13,7 +13,12 @@ import type {
   TraceQuestion,
   TypeQuestion,
 } from './content'
-import { confusableGroupsFor, confusablesOf } from './confusable'
+import {
+  confusableGroupsFor,
+  confusablesOf,
+  orderConfusableTargets,
+  rememberConfusableTargets,
+} from './confusable'
 import { KANA_GROUPS, KATA_TYPE_MAX } from './kanaGate'
 import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
 import { kanaToRomaji } from './romaji'
@@ -402,51 +407,99 @@ export function confusableAvailable(
 
 /**
  * Latihan pembeda huruf mirip (~10–12 soal): memfokuskan pasangan mirip (mis. さ/ち, ぬ/め, シ/ツ, ソ/ン)
- * agar pengecoh selalu huruf yang mirip bentuknya.
+ * agar pengecoh selalu huruf yang mirip bentuknya, bergiliran antar sesi dan memvariasikan jenis soal.
  */
 function kanaConfusableQuestions(
   groups: Item[][],
   pool: Item[],
+  srs: Record<string, SrsItem>,
   words: ReadingWord[],
-  voiced?: Voiced,
+  voiced: Voiced | undefined,
+  script: KanaScript,
 ): Question[] {
   const unique = [...new Map(groups.flat().map((item) => [item.id, item])).values()]
   if (unique.length < 2) return []
-  const base = shuffle(unique)
+  const targetCount = Math.min(8, unique.length)
+  const ordered = orderConfusableTargets(
+    `kana-${script}`,
+    unique,
+    srs,
+    targetCount,
+    (item) => item.id,
+  )
+  const primary = ordered.slice(0, targetCount)
+  rememberConfusableTargets(
+    `kana-${script}`,
+    primary.map((item) => item.id),
+    unique.length,
+    targetCount,
+  )
   const picked =
-    base.length >= 8
-      ? base.slice(0, 8)
-      : [...base, ...shuffle(unique)].slice(0, Math.min(8, base.length * 2))
+    primary.length >= 8
+      ? shuffle(primary)
+      : [...shuffle(primary), ...shuffle(unique)].slice(0, Math.min(8, unique.length * 2))
+
+  // Sebar jenis soal secara seimbang lalu acak urutannya agar kerangka sesi tidak selalu sama.
+  const kinds = shuffle(
+    picked.map((_, index) => (index % 3 === 2 ? 'listen' : index % 3 === 0 ? 'read' : 'pick')),
+  )
+
   const questions: Question[] = []
   picked.forEach((item, index) => {
-    const groupPool = groups.find((g) => g.some((member) => member.id === item.id)) ?? pool
+    const matching = groups.filter((group) => group.some((member) => member.id === item.id))
+    const groupPool = matching.length > 0 ? shuffle(matching)[0]! : pool
     const choicePool = groupPool.length >= 3 ? groupPool : [...groupPool, ...pool]
     const count = Math.min(3, choicePool.length - 1)
-    if (index % 3 === 2 && voiced?.(item.jp)) {
+    const kind = kinds[index]
+    if (kind === 'listen' && voiced?.(item.jp)) {
       questions.push(listenKana(item, choicePool, count))
-    } else if (index % 3 === 0) {
+    } else if (kind === 'read') {
       questions.push(readKana(item, choicePool, count))
     } else {
       questions.push(pickKana(item, choicePool, count))
     }
   })
+
+  const matchCandidates = shuffle([...primary, ...ordered.slice(targetCount)])
   const matchPool = pickMatchItems(
-    sample(unique, MATCH_PAIRS),
+    matchCandidates.slice(0, MATCH_PAIRS),
     pool,
     (item) => ({ id: item.id, left: item.jp, right: item.romaji ?? '' }),
     MATCH_PAIRS,
   )
   if (matchPool.length >= 3) {
-    questions.splice(Math.min(4, questions.length), 0, matchKana(matchPool))
+    const matchSlot = Math.min(3 + Math.floor(Math.random() * 3), questions.length)
+    questions.splice(matchSlot, 0, matchKana(matchPool))
   }
+
   const focusChars = new Set(picked.map((item) => item.jp))
   const contrastWords = words.filter((word) => [...word.jp].some((c) => focusChars.has(c)))
-  const [first, second] = sample(contrastWords.length ? contrastWords : words, 2)
+  const wordSource = contrastWords.length >= 2 ? contrastWords : words
+  const chosenWords = orderConfusableTargets(
+    `kana-word-${script}`,
+    wordSource,
+    {},
+    2,
+    (word) => word.jp,
+  ).slice(0, 2)
+  rememberConfusableTargets(
+    `kana-word-${script}`,
+    chosenWords.map((word) => word.jp),
+    wordSource.length,
+    2,
+  )
+  const [first, second] = chosenWords
   if (first) {
     const question = readWord(first, words)
     if (question) questions.push(question)
   }
-  if (second) questions.push(buildWord(second, pool))
+  if (second) {
+    if (Math.random() < 0.5 && (script !== 'kata' || [...second.jp].length <= KATA_TYPE_MAX)) {
+      questions.push(typeWord(second, script))
+    } else {
+      questions.push(buildWord(second, pool))
+    }
+  }
   return withBareEnding(questions.slice(0, 12))
 }
 
@@ -524,7 +577,7 @@ export function planKanaSession(
       .map(toItems)
       .filter((group) => group.length >= 2)
     return {
-      questions: kanaConfusableQuestions(groups, learned, words, voiced),
+      questions: kanaConfusableQuestions(groups, learned, srs, words, voiced, script),
       freshIds: [],
     }
   }
