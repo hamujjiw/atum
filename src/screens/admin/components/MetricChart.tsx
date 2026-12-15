@@ -173,10 +173,12 @@ export function MetricChart({
                     key={item.key}
                     type="button"
                     className={cx(styles.barSlot, isActive && styles.barSlotActive)}
-                    onMouseEnter={() => setActiveKey(item.key)}
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === 'mouse') setActiveKey(item.key)
+                    }}
                     onFocus={() => setActiveKey(item.key)}
                     onBlur={() => setActiveKey(null)}
-                    onClick={() => setActiveKey((prev) => (prev === item.key ? null : item.key))}
+                    onClick={() => setActiveKey(item.key)}
                     aria-label={item.tooltip ?? `${item.label}: ${valueFormatter(item.value)}`}
                   >
                     <span
