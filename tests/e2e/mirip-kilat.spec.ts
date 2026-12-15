@@ -237,3 +237,73 @@ test('ukuran huruf pilihan Kata mirip seragam saat mencampur 1 huruf kana dan 2+
     expect(measured[0]!.fontSize).toBe(22)
   }
 })
+
+test('ukuran huruf kartu Pasangkan seragam saat mencampur kata 1 huruf kana dan 2+ huruf di HP dan desktop', async ({
+  page,
+}) => {
+  const allWords = pawWordSections.flatMap((section) => section.words)
+  const wanted = ['ご', 'こ', 'いいえ', 'みず', 'いぬ']
+  const picked = wanted.map((jp) => {
+    const found = allWords.find((word) => word.jp === jp)
+    expect(found, `kata ${jp} harus ada di kata Paw`).toBeTruthy()
+    return found!
+  })
+
+  const state = accountState('new')
+  state.progress.units['f-u1'] = { status: 'completed' }
+  for (const word of picked) state.srs.items[word.id] = { ...done }
+  await seedAccount(page, state)
+
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto('/latihan-kata')
+
+  for (let i = 0; i < 4; i++) {
+    const choices = page.getByRole('group', { name: 'Jawabanmu', exact: true }).getByRole('button')
+    await expect(choices.first()).toBeVisible()
+    await choices.first().click()
+    await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  }
+
+  const leftButtons = page.locator('button[lang="ja"]')
+  await expect(leftButtons).toHaveCount(5)
+
+  const measureSizes = () =>
+    leftButtons.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const textEl =
+          node.querySelector<HTMLElement>('[lang="ja"][class*="text"]') ??
+          node.querySelector<HTMLElement>('span') ??
+          node
+        const clone = node.cloneNode(true) as HTMLElement
+        clone.querySelectorAll('rt').forEach((rt) => rt.remove())
+        return {
+          text: clone.textContent?.trim() ?? '',
+          fontSize: parseFloat(getComputedStyle(textEl).fontSize),
+        }
+      }),
+    )
+
+  for (const viewport of [
+    { width: 375, height: 660 },
+    { width: 1280, height: 800 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await settled(page)
+    await expectNoHorizontalScroll(page)
+    const measured = await measureSizes()
+    expect(measured.map((entry) => entry.text).sort()).toEqual([
+      'いいえ',
+      'いぬ',
+      'こ',
+      'ご',
+      'みず',
+    ])
+    const sizes = new Set(measured.map((entry) => entry.fontSize))
+    expect(
+      sizes.size,
+      `Semua kartu kiri di ${viewport.width}x${viewport.height} harus seukuran: ${JSON.stringify(measured)}`,
+    ).toBe(1)
+    expect(measured[0]!.fontSize).toBe(22)
+  }
+})
