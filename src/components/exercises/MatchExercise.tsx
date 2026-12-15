@@ -35,11 +35,9 @@ export function MatchExercise({
     () => shuffle(question.pairs.map((pair, index) => ({ text: pair[1], index }))),
     [question],
   )
+  const kanaDrill = question.pairs.every((pair) => kanaTexts.has(pair[0]))
   // Ukuran tiap kartu Jepang dari panjang tekstnya sendiri; kartu tetap sama besar (Pedoman bagian 4).
-  const sizeOf = useChoiceSizes(
-    'card',
-    question.pairs.map((pair) => pair[0]).filter((text) => !kanaTexts.has(text)),
-  )
+  const sizeOf = useChoiceSizes('card', kanaDrill ? [] : question.pairs.map((pair) => pair[0]))
   const [selected, setSelected] = useState<{ side: Side; index: number } | null>(null)
   const [matched, setMatched] = useState<number[]>([])
   const [wrong, setWrong] = useState<{ left: number; right: number } | null>(null)
@@ -127,7 +125,7 @@ export function MatchExercise({
         disabled={done}
         onClick={() => pick(side, entry.index, entry.text)}
       >
-        {side === 'left' && !kanaTexts.has(entry.text) ? (
+        {side === 'left' && !kanaDrill ? (
           <HintText
             text={entry.text}
             hints={false}
