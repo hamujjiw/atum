@@ -515,6 +515,27 @@
   background: currentColor;
 }
 
+/* Saat sesi lebih dari 4, ganti deret titik jadi bilah mini supaya tidak pernah meluber keluar lingkaran jari. */
+.sessionBar {
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  display: block;
+  width: 32px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, currentColor 35%, transparent);
+  transform: translateX(-50%) rotate(calc(var(--r) * -1));
+}
+
+.sessionBar i {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+
 .tip {
   --tip-shift: clamp(calc(-1 * var(--tip-x)), -50%, calc(var(--u) * 358 - var(--tip-x) - 100%));
 
@@ -897,22 +918,25 @@
   gap: var(--space-2);
 }
 
-/* Pilihan sesi untuk admin. */
+/* Pilihan sesi untuk admin: kisi otomatis supaya label sesi tetap satu baris walau jumlah sesi banyak. */
 .sessionPick {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
   gap: var(--space-2);
 }
 
 .sessionButton {
-  flex: 1;
-  min-height: 44px;
+  min-width: 0;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-2);
   border: 2px solid var(--tahap-soft);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--tahap-ink);
-  font-size: var(--type-caption);
+  font-size: var(--type-label);
   font-weight: var(--font-weight-strong);
-  line-height: var(--type-caption-leading);
+  line-height: var(--type-label-leading);
+  white-space: nowrap;
 }
 
 .sessionButton[aria-pressed='true'] {

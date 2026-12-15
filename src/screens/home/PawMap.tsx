@@ -428,13 +428,26 @@ function UnitBlock({
               }}
             >
               {lesson.status !== 'done' && <LessonIcon lesson={lesson} />}
-              {lesson.meta.sessions > 1 && lesson.status !== 'done' && (
-                <span className={styles.sessionDots} aria-hidden="true">
-                  {Array.from({ length: lesson.meta.sessions }, (_, index) => (
-                    <span key={index} className={cx(index < lesson.sessionsDone && styles.dotOn)} />
-                  ))}
-                </span>
-              )}
+              {lesson.meta.sessions > 1 &&
+                lesson.status !== 'done' &&
+                (lesson.meta.sessions <= 4 ? (
+                  <span className={styles.sessionDots} aria-hidden="true">
+                    {Array.from({ length: lesson.meta.sessions }, (_, index) => (
+                      <span
+                        key={index}
+                        className={cx(index < lesson.sessionsDone && styles.dotOn)}
+                      />
+                    ))}
+                  </span>
+                ) : (
+                  <span className={styles.sessionBar} aria-hidden="true">
+                    <i
+                      style={{
+                        width: `${Math.min(100, Math.round((lesson.sessionsDone / lesson.meta.sessions) * 100))}%`,
+                      }}
+                    />
+                  </span>
+                ))}
             </button>
           )
         })}
