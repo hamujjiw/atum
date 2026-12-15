@@ -37,17 +37,21 @@
 
 .barWrap {
   position: relative;
-  flex: 1;
-  min-width: 0;
+  flex: 1 0 120px;
+  min-width: 120px;
 }
 
 .topLabel {
-  flex-shrink: 0;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
   color: var(--color-text-muted);
   font-size: var(--type-caption);
   font-weight: var(--type-caption-weight);
   line-height: var(--type-caption-leading);
   font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .body {
@@ -894,6 +898,11 @@
   .top {
     position: static;
     margin: auto auto var(--space-6);
+  }
+
+  .barWrap {
+    flex: 1 0 240px;
+    min-width: 240px;
   }
 
   .screen > :is(.body, .marker) {
