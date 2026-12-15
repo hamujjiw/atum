@@ -108,18 +108,22 @@ export function BukuPawSection() {
             label: 'Total unduhan',
             value: fmtNum(data.totalDownloads),
             sub: `${days} hari terakhir`,
-            tone: 'primary',
+            icon: 'download',
+            featured: true,
           },
           {
             label: 'Pengunduh unik',
             value: fmtNum(data.uniqueAccounts),
-            sub: 'Akun yang mengunduh PDF',
+            sub: 'Unduh PDF',
+            icon: 'user',
             tone: 'success',
           },
           {
             label: 'Paw terpopuler',
             value: pawLabel(data.topPawId),
             sub: data.topPawCount > 0 ? `${fmtNum(data.topPawCount)} unduhan` : 'Belum ada unduhan',
+            icon: 'book',
+            tone: 'accent',
           },
         ]}
       />

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import { Button, Logo } from '@/components/ui'
+import { Button, Cat, Logo } from '@/components/ui'
+import { cx } from '@/lib/cx'
 import { adminDashboardService, type AdminSessionState } from '@/services/adminDashboard'
 import styles from './AdminGate.module.css'
 
@@ -15,12 +16,15 @@ export function AdminGate({
 
   if (session.status === 'loading') {
     return (
-      <main className={styles.page}>
+      <main className={cx('mizutama', styles.page)}>
         <div className={styles.card}>
-          <Logo size="sm" />
-          <p className={styles.lead} role="status">
-            Memeriksa akses admin...
-          </p>
+          <div className={styles.head}>
+            <Cat mascot="atum" mood="idle" size={76} />
+            <Logo size="sm" />
+            <p className={styles.lead} role="status">
+              Memeriksa akses admin...
+            </p>
+          </div>
         </div>
       </main>
     )
@@ -28,9 +32,10 @@ export function AdminGate({
 
   if (session.status === 'forbidden') {
     return (
-      <main className={styles.page}>
+      <main className={cx('mizutama', styles.page)}>
         <section className={styles.card} aria-labelledby="admin-forbidden-title">
           <div className={styles.head}>
+            <Cat mascot="atum" mood="sad" size={76} />
             <Logo size="sm" />
             <h1 id="admin-forbidden-title" className={styles.title}>
               Akses khusus admin
@@ -66,14 +71,18 @@ export function AdminGate({
   }
 
   return (
-    <main className={styles.page}>
+    <main className={cx('mizutama', styles.page)}>
       <section className={styles.card} aria-labelledby="admin-login-title">
         <div className={styles.head}>
-          <Logo size="sm" />
+          <Cat mascot="atum" mood="happy" size={76} />
+          <div className={styles.brandRow}>
+            <Logo size="sm" />
+            <span className={styles.badge}>Admin</span>
+          </div>
           <h1 id="admin-login-title" className={styles.title}>
             Dashboard atum
           </h1>
-          <p className={styles.lead}>Masuk dengan akun admin untuk melihat data baca saja.</p>
+          <p className={styles.lead}>Masuk dengan akun admin atum.</p>
         </div>
 
         {error && (

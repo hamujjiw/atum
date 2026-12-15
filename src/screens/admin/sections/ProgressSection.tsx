@@ -185,25 +185,30 @@ export function ProgressSection() {
             label: 'Aktif belajar',
             value: fmtNum(data.learnersInRange),
             sub: `${days} hari terakhir`,
+            icon: 'flame',
             tone: 'primary',
           },
           {
             label: 'Pengguna N5',
             value: fmtNum(data.n5Learners),
             sub: 'Fukuoka · Hiroshima',
+            icon: 'map',
+            tone: 'info',
           },
           {
             label: 'Pengguna N4 · N3',
             value: `${fmtNum(data.n4Learners)} · ${fmtNum(data.n3Learners)}`,
             sub: 'Okayama, Kobe · Osaka, Kyoto, Nagoya',
+            icon: 'star',
             tone: 'success',
           },
           {
             label: 'Drop-off tertinggi',
             value: topDropped ? `Paw ${topDropped.pawNum}` : '-',
             sub: topDropped
-              ? `${fmtNum(topDropped.stoppedUsers)} akun berhenti (${topDropped.cityName})`
+              ? `${fmtNum(topDropped.stoppedUsers)} berhenti (${topDropped.cityName})`
               : 'Belum ada data',
+            icon: 'flag',
             tone: 'warn',
           },
         ]}

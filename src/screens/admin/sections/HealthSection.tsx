@@ -111,24 +111,30 @@ export function HealthSection() {
             label: 'Status layanan',
             value: 'Sehat',
             sub: `Respon DB ${fmtNum(data.dbLatencyMs)} ms`,
+            icon: 'check',
             tone: 'success',
           },
           {
             label: 'Deploy terakhir',
             value: deployTitle,
             sub: deploySub,
+            icon: 'bolt',
+            tone: 'primary',
             compact: true,
           },
           {
             label: 'Error tercatat',
             value: fmtNum(data.errorCount),
             sub: `${days} hari terakhir`,
+            icon: 'alert',
             tone: data.errorCount > 0 ? 'danger' : 'success',
           },
           {
             label: 'Laporan soal',
             value: fmtNum(data.reportCount),
-            sub: `Masuk ${days} hari terakhir`,
+            sub: `${days} hari terakhir`,
+            icon: 'flag',
+            tone: 'warn',
           },
         ]}
       />

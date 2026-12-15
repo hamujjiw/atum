@@ -1,10 +1,10 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { Segmented } from '@/components/app/Segmented'
-import { Icon, Logo } from '@/components/ui'
+import { Cat, Icon, Logo } from '@/components/ui'
 import { cx } from '@/lib/cx'
 import { DAYS_OPTIONS, type DashboardTheme, type DaysRange } from '@/services/adminDashboardTypes'
-import { ADMIN_NAV_ITEMS } from '../adminContext'
+import { ADMIN_NAV_ITEMS, type AdminTone } from '../adminContext'
 import styles from './AdminLayout.module.css'
 
 interface AdminLayoutProps {
@@ -15,6 +15,16 @@ interface AdminLayoutProps {
   onThemeChange: (next: DashboardTheme) => void
   onSignOut: () => void
   children: ReactNode
+}
+
+const TONE_CLASS: Record<AdminTone, string> = {
+  primary: styles.tonePrimary!,
+  info: styles.toneInfo!,
+  success: styles.toneSuccess!,
+  warn: styles.toneWarn!,
+  streak: styles.toneStreak!,
+  accent: styles.toneAccent!,
+  danger: styles.toneDanger!,
 }
 
 export function AdminLayout({
@@ -35,8 +45,15 @@ export function AdminLayout({
 
   const searchSuffix = `?hari=${days}`
 
+  useEffect(() => {
+    const activePill = document.querySelector(`.${styles.mobilePillOn}`)
+    if (activePill instanceof HTMLElement) {
+      activePill.scrollIntoView({ inline: 'center', block: 'nearest' })
+    }
+  }, [location.pathname])
+
   return (
-    <div className={styles.shell}>
+    <div className={cx('mizutama', styles.shell)}>
       {drawerOpen && (
         <button
           type="button"
@@ -47,7 +64,7 @@ export function AdminLayout({
       )}
 
       <aside className={cx(styles.sidebar, drawerOpen && styles.sidebarOpen)} aria-label="Menu">
-        <div>
+        <div className={styles.sideTop}>
           <div className={styles.brandRow}>
             <Logo size="sm" />
             <span className={styles.badge}>Admin</span>
@@ -62,7 +79,9 @@ export function AdminLayout({
                 className={({ isActive }) => cx(styles.navLink, isActive && styles.navActive)}
                 onClick={() => setDrawerOpen(false)}
               >
-                <Icon name={item.icon} size={20} />
+                <span className={cx(styles.navIcon, TONE_CLASS[item.tone])} aria-hidden="true">
+                  <Icon name={item.icon} size={18} />
+                </span>
                 <span>{item.label}</span>
               </NavLink>
             ))}
@@ -70,9 +89,12 @@ export function AdminLayout({
         </div>
 
         <div className={styles.sideFoot}>
-          <span className={styles.account} title={maskedEmail}>
-            {maskedEmail}
-          </span>
+          <div className={styles.accountCard}>
+            <Cat mascot="atum" mood="happy" face size={30} animated={false} />
+            <span className={styles.account} title={maskedEmail}>
+              {maskedEmail}
+            </span>
+          </div>
           <Segmented<DashboardTheme>
             label="Tema tampilan"
             value={theme}
@@ -91,7 +113,10 @@ export function AdminLayout({
 
       <div className={styles.contentCol}>
         <div className={styles.mobileBar}>
-          <Logo size="sm" />
+          <div className={styles.mobileBrand}>
+            <Logo size="sm" />
+            <span className={styles.badge}>Admin</span>
+          </div>
           <button
             type="button"
             className={styles.menuBtn}
@@ -104,8 +129,29 @@ export function AdminLayout({
           </button>
         </div>
 
+        <nav className={styles.mobileNav} aria-label="Pindah halaman">
+          {ADMIN_NAV_ITEMS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={`${item.to}${searchSuffix}`}
+              end={item.to === '/'}
+              className={({ isActive }) => cx(styles.mobilePill, isActive && styles.mobilePillOn)}
+            >
+              <span className={cx(styles.mobilePillIcon, TONE_CLASS[item.tone])} aria-hidden="true">
+                <Icon name={item.icon} size={15} />
+              </span>
+              <span>{item.label}</span>
+            </NavLink>
+          ))}
+        </nav>
+
         <header className={styles.header}>
-          <h1 className={styles.pageTitle}>{activeItem.label}</h1>
+          <div className={styles.titleRow}>
+            <span className={cx(styles.headerIcon, TONE_CLASS[activeItem.tone])} aria-hidden="true">
+              <Icon name={activeItem.icon} size={20} />
+            </span>
+            <h1 className={styles.pageTitle}>{activeItem.label}</h1>
+          </div>
           <Segmented<DaysRange>
             label="Rentang waktu"
             value={days}

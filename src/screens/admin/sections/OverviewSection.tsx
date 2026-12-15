@@ -87,29 +87,37 @@ export function OverviewSection() {
           {
             label: 'Total pengguna terdaftar',
             value: fmtNum(data.totalAccounts),
-            sub: 'Semua akun · tetap di semua rentang',
+            sub: 'Semua akun',
+            icon: 'user',
+            featured: true,
           },
           {
             label: 'Aktif harian (DAU)',
             value: fmtNum(data.dau),
             sub: `WAU ${fmtNum(data.wau)} · MAU ${fmtNum(data.mau)}`,
-            tone: 'primary',
+            icon: 'flame',
+            tone: 'streak',
           },
           {
             label: 'Pendaftar baru',
             value: fmtNum(data.newSignups),
             sub: `${days} hari terakhir`,
+            icon: 'star',
+            tone: 'info',
           },
           {
-            label: 'Retensi hari ke-1',
+            label: 'Retensi D1',
             value: fmtRatioPct(d1.returned, d1.eligible),
-            sub: `${fmtNum(d1.returned)} dari ${fmtNum(d1.eligible)} akun`,
+            sub: `${fmtNum(d1.returned)} / ${fmtNum(d1.eligible)} akun`,
+            icon: 'check',
             tone: 'success',
           },
           {
             label: 'Retensi D7 · D30',
             value: fmtRatioPct(d7.returned, d7.eligible),
-            sub: `Hari ke-30: ${fmtRatioPct(d30.returned, d30.eligible)}`,
+            sub: `D30: ${fmtRatioPct(d30.returned, d30.eligible)}`,
+            icon: 'clock',
+            tone: 'accent',
           },
         ]}
       />

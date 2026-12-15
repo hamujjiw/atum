@@ -117,18 +117,22 @@ export function LatsolSection() {
             label: 'Total percobaan',
             value: fmtNum(data.totalAttempts),
             sub: `${days} hari terakhir`,
-            tone: 'primary',
+            icon: 'trophy',
+            featured: true,
           },
           {
             label: 'Rata-rata skor',
             value: data.totalAttempts > 0 ? fmtPct(data.avgScorePct) : '-',
-            sub: 'Lintas semua level & jenis',
+            sub: 'Semua level',
+            icon: 'star',
             tone: 'success',
           },
           {
             label: 'Akun peserta',
             value: fmtNum(data.uniqueAccounts),
-            sub: 'Pernah selesaikan set latsol',
+            sub: 'Selesai latsol',
+            icon: 'user',
+            tone: 'info',
           },
         ]}
       />

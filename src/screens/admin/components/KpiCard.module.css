@@ -1,17 +1,38 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(var(--kpi-cols, 4), minmax(0, 1fr));
-  gap: var(--space-4);
+  gap: var(--space-3);
+}
+
+.grid[data-count='5'] {
+  grid-template-columns: 1.38fr repeat(4, minmax(0, 1fr));
 }
 
 .card {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: var(--space-2);
-  padding: var(--space-5);
+  padding: var(--space-4);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
+  box-shadow: 0 3px 0 var(--color-border);
+  min-width: 0;
+}
+
+.featured {
+  background: linear-gradient(145deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+  border-color: var(--color-primary-dark);
+  box-shadow: 0 4px 0 var(--color-primary-dark);
+  color: var(--color-on-color);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -22,6 +43,68 @@
   color: var(--color-text-muted);
 }
 
+.featured .label {
+  color: var(--color-on-primary-muted);
+}
+
+.iconChip {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--color-background-2);
+  color: var(--color-text-2);
+}
+
+.iconFeatured {
+  background: color-mix(in srgb, var(--color-on-color) 18%, transparent);
+  color: var(--color-on-color);
+}
+
+.iconPrimary {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+}
+
+.iconInfo {
+  background: var(--color-info-soft);
+  color: var(--color-info-strong);
+}
+
+.iconSuccess {
+  background: var(--color-success-soft);
+  color: var(--color-success-strong);
+}
+
+.iconWarn {
+  background: var(--color-done-soft);
+  color: var(--color-done-text);
+}
+
+.iconStreak {
+  background: var(--color-streak-soft);
+  color: var(--color-streak-text);
+}
+
+.iconAccent {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}
+
+.iconDanger {
+  background: var(--color-error-soft);
+  color: var(--color-error-text);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
 .value {
   font-size: var(--type-display);
   font-weight: var(--type-display-weight);
@@ -29,6 +112,10 @@
   color: var(--color-text);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
+}
+
+.featured .value {
+  color: var(--color-on-color);
 }
 
 .valueCompact {
@@ -41,6 +128,10 @@
   color: var(--color-primary-ink);
 }
 
+.toneInfo {
+  color: var(--color-info-strong);
+}
+
 .toneSuccess {
   color: var(--color-success-strong);
 }
@@ -49,29 +140,80 @@
   color: var(--color-done-text);
 }
 
+.toneStreak {
+  color: var(--color-streak-text);
+}
+
+.toneAccent {
+  color: var(--color-accent-strong);
+}
+
 .toneDanger {
   color: var(--color-error-text);
 }
 
 .sub {
-  font-size: var(--type-caption);
-  font-weight: var(--type-caption-weight);
-  line-height: var(--type-caption-leading);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
   color: var(--color-text-muted);
 }
 
-@media (max-width: 1023px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.featured .sub {
+  color: var(--color-on-primary-muted);
 }
 
-@media (max-width: 520px) {
-  .grid {
-    grid-template-columns: 1fr;
+@media (max-width: 1023px) {
+  .grid,
+  .grid[data-count='5'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
   }
 
   .card {
-    padding: var(--space-4);
+    padding: 10px var(--space-3);
+    gap: var(--space-1);
+    box-shadow: 0 2px 0 var(--color-border);
+  }
+
+  .featured {
+    box-shadow: 0 3px 0 var(--color-primary-dark);
+  }
+
+  .leadSpan {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .leadSpan .top {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: var(--space-2);
+  }
+
+  .leadSpan .body {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .iconChip {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+  }
+
+  .value {
+    font-size: var(--type-title);
+    font-weight: var(--type-title-weight);
+    line-height: var(--type-title-leading);
+  }
+
+  .valueCompact {
+    font-size: var(--type-heading);
+    font-weight: var(--type-title-weight);
+    line-height: var(--type-heading-leading);
   }
 }
