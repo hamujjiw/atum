@@ -49,7 +49,7 @@ export const itemList = (itemsJson as unknown as Item[]).map((item) =>
   translator ? translator.item(item) : item,
 )
 /** Paw pertama kota N3 (Osaka). */
-const N3_FIRST_PAW = 85
+const N3_FIRST_PAW = 97
 const pawItems = [
   ...paw01.words.map((word) => ({ word, id: pawWordId(word.key) })),
   ...paw02.words.map((word) => ({ word, id: paw02WordId(word.key) })),
@@ -57,7 +57,7 @@ const pawItems = [
     words.map((word) => ({
       word,
       id: coursePawWordId(word.key),
-      // Kartu kata N3 (Paw 85–156) memakai bentuk kanji dengan furigana untuk kanji yang belum dipelajari (Pedoman G45).
+      // Kartu kata N3 (Paw 97–168) memakai bentuk kanji dengan furigana untuk kanji yang belum dipelajari (Pedoman G45).
       kanji:
         Number(pawId.slice('paw-'.length)) >= N3_FIRST_PAW
           ? word.spellings?.find((spelling) => hasKanji(spelling))

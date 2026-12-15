@@ -3,6 +3,7 @@ import stagesJson from '../../content/stages.json' with { type: 'json' }
 import placementJson from '../../content/placement.json' with { type: 'json' }
 import lettersJson from '../../content/letters.json' with { type: 'json' }
 import itemsJson from '../../content/items.json' with { type: 'json' }
+import v13MigrationJson from '../../content/migrations/n5-24paw-v13.json' with { type: 'json' }
 import { openCities, inShop, catalogEntry } from '../../src/domain/closet.ts'
 import type { Course, ExamContent, Item } from '../../src/domain/content.ts'
 import { placementCostumes } from '../../src/domain/costume.ts'
@@ -10,6 +11,7 @@ import { buildCourseView } from '../../src/domain/courseView.ts'
 import { kanjiLibrary } from '../../src/domain/kanjiShelves.ts'
 import { unlockedLetters, type LetterScript } from '../../src/domain/letters.ts'
 import { levelExamOf } from '../../src/domain/levelExam.ts'
+import { migrateN524Paw, type V13MigrationTable } from '../../src/domain/migrateV13.ts'
 import {
   coursePaw,
   coursePawReady,
@@ -104,36 +106,36 @@ test('T31a placement: pemetaan hasil Fukuoka ke jalur 18 Paw baru dan kota 2+ te
   expect(midFukuoka.arrivePath).toBe(`/pelajaran/${midFukuoka.startUnit}`)
   expect(placementCostumes(course, midFukuoka.startUnit)).toEqual(['samurai'])
 
-  // Lolos ke Hiroshima -> dipetakan ke Paw Hiroshima (paw-19..paw-36), semua 18 Paw Fukuoka + Paw Hiroshima sebelumnya dilewati, Samurai tetap didapat
+  // Lolos ke Hiroshima -> dipetakan ke Paw Hiroshima (paw-25..paw-48), semua 24 Paw Fukuoka + Paw Hiroshima sebelumnya dilewati, Samurai tetap didapat
   const hiroshima = resolvePlacementOutcome({
     startUnitId: 'h-u9',
     startCity: 'hiroshima',
     fukuokaUnitOrder: fukuokaUnits,
     allUnitOrder,
   })
-  expect(hiroshima.startUnit).toBe('paw-27')
+  expect(hiroshima.startUnit).toBe('paw-36')
   for (const paw of mapPaws) expect(hiroshima.skippedUnitIds).toContain(paw.id)
-  expect(hiroshima.skippedUnitIds).toContain('paw-19')
-  expect(hiroshima.skippedUnitIds).toContain('paw-26')
-  expect(hiroshima.skippedUnitIds).not.toContain('paw-27')
+  expect(hiroshima.skippedUnitIds).toContain('paw-25')
+  expect(hiroshima.skippedUnitIds).toContain('paw-35')
+  expect(hiroshima.skippedUnitIds).not.toContain('paw-36')
   expect(hiroshima.skippedUnitIds).toContain('h-u1')
   expect(hiroshima.skippedUnitIds).toContain('h-u8')
   expect(hiroshima.skippedUnitIds).not.toContain('h-u9')
-  expect(hiroshima.arrivePath).toBe('/pelajaran/paw-27')
+  expect(hiroshima.arrivePath).toBe('/pelajaran/paw-36')
   expect(placementCostumes(course, hiroshima.startUnit)).toEqual(['samurai'])
 
-  // Lolos ke Okayama -> dipetakan ke Paw Okayama (paw-37), semua 36 Paw Fukuoka + Hiroshima ditandai dilewati
+  // Lolos ke Okayama -> dipetakan ke Paw Okayama (paw-49), semua 48 Paw Fukuoka + Hiroshima ditandai dilewati
   const okayama = resolvePlacementOutcome({
     startUnitId: 'k2-u1',
     startCity: 'okayama',
     fukuokaUnitOrder: fukuokaUnits,
     allUnitOrder,
   })
-  expect(okayama.startUnit).toBe('paw-37')
+  expect(okayama.startUnit).toBe('paw-49')
   for (const paw of [...fukuokaPaws, ...hiroshimaPaws])
     expect(okayama.skippedUnitIds).toContain(paw.id)
-  expect(okayama.skippedUnitIds).not.toContain('paw-37')
-  expect(okayama.arrivePath).toBe('/pelajaran/paw-37')
+  expect(okayama.skippedUnitIds).not.toContain('paw-49')
+  expect(okayama.arrivePath).toBe('/pelajaran/paw-49')
 
   // Semua pos placement.json hanya merujuk stage & unit yang valid di stages.json
   const stageIds = new Set(course.stages.map((stage) => stage.id))
@@ -372,27 +374,27 @@ test('T32 safety & migrasi: state legacy/korup/Supabase lama aman, non-destrukti
   expect(nullish.srs.items).toEqual({})
 })
 
-test('H4B Hiroshima Paw Map 19-36: gerbang tiket, lompat tahap, ujian kota, Tegami, Kostum, Kanji, & Preset T33', () => {
-  // 1. Semua 18 Paw Hiroshima (paw-19..paw-36) terdaftar di pawCourse & hiroshimaPaws
-  expect(hiroshimaPawCourse).toHaveLength(18)
+test('H4B Hiroshima Paw Map 25-48: gerbang tiket, lompat tahap, ujian kota, Tegami, Kostum, Kanji, & Preset T33', () => {
+  // 1. Semua 24 Paw Hiroshima (paw-25..paw-48) terdaftar di pawCourse & hiroshimaPaws
+  expect(hiroshimaPawCourse).toHaveLength(24)
   expect(hiroshimaPaws.map((paw) => paw.id)).toEqual(
-    Array.from({ length: 18 }, (_, i) => `paw-${i + 19}`),
+    Array.from({ length: 24 }, (_, i) => `paw-${i + 25}`),
   )
   for (const paw of hiroshimaPawCourse) {
     expect(coursePaw(paw.id)).toBeDefined()
     expect(isPawId(paw.id)).toBe(true)
   }
 
-  // 2. Gerbang paw-19: terkunci untuk akun baru, terbuka lewat tiket-hiroshima ATAU paw-18 selesai
-  const paw19 = coursePaw('paw-19')!
-  const paw20 = coursePaw('paw-20')!
-  expect(coursePawReady(paw19, emptyProgress())).toBe(false)
+  // 2. Gerbang paw-25: terkunci untuk akun baru, terbuka lewat tiket-hiroshima ATAU paw-24 selesai
+  const paw25 = coursePaw('paw-25')!
+  const paw26 = coursePaw('paw-26')!
+  expect(coursePawReady(paw25, emptyProgress())).toBe(false)
   const viaTicket = {
     ...emptyProgress(),
     units: { 'tiket-hiroshima': { status: 'completed' as const } },
   }
-  expect(coursePawReady(paw19, viaTicket)).toBe(true)
-  expect(coursePawReady(paw20, viaTicket)).toBe(false)
+  expect(coursePawReady(paw25, viaTicket)).toBe(true)
+  expect(coursePawReady(paw26, viaTicket)).toBe(false)
   const viaFukuokaDone = {
     ...emptyProgress(),
     lessons: markPawsCompleted(
@@ -401,9 +403,9 @@ test('H4B Hiroshima Paw Map 19-36: gerbang tiket, lompat tahap, ujian kota, Tega
       NOW,
     ),
   }
-  expect(coursePawReady(paw19, viaFukuokaDone)).toBe(true)
+  expect(coursePawReady(paw25, viaFukuokaDone)).toBe(true)
 
-  // 3. buildPawMap untuk Hiroshima: 9 tahap (2001..2009), paw-19 langsung 'current', ujian paw-hiroshima-ujian
+  // 3. buildPawMap untuk Hiroshima: 12 tahap (2001..2012), paw-25 langsung 'current', ujian paw-hiroshima-ujian
   const hLabels = {
     paw: () => '',
     step: () => '',
@@ -411,11 +413,11 @@ test('H4B Hiroshima Paw Map 19-36: gerbang tiket, lompat tahap, ujian kota, Tega
     exam: 'Ujian Hiroshima',
   }
   const hMap = buildPawMap(viaTicket, hLabels, false, 'hiroshima')
-  expect(hMap).toHaveLength(9)
+  expect(hMap).toHaveLength(12)
   expect(hMap[0]!.meta.id).toBe(HIROSHIMA_STAGE_ID_BASE + 1)
   expect(hMap.at(-1)!.meta.id).toBe(HIROSHIMA_CITY_STAGE)
-  expect(hMap[0]!.units[0]!.meta.id).toBe('paw-19')
-  expect(hMap[0]!.units[0]!.meta.code).toBe('19')
+  expect(hMap[0]!.units[0]!.meta.id).toBe('paw-25')
+  expect(hMap[0]!.units[0]!.meta.code).toBe('25')
   expect(hMap[0]!.units[0]!.status).toBe('current')
   expect(hMap[0]!.units[1]!.status).toBe('locked')
   expect(hMap.at(-1)!.exam).toEqual({
@@ -424,18 +426,18 @@ test('H4B Hiroshima Paw Map 19-36: gerbang tiket, lompat tahap, ujian kota, Tega
     status: 'locked',
   })
 
-  // 4. Lompat tahap Hiroshima (mis. ke Tahap 4 = 2004 melewati Paw 19..24 dan exam paw-hiroshima-tahap-1..3)
+  // 4. Lompat tahap Hiroshima (mis. ke Tahap 4 = 2004 melewati Paw 25..30 dan exam paw-hiroshima-tahap-1..3)
   expect(canSkipTo(hMap[0]!)).toBe(false)
   expect(canSkipTo(hMap[3]!)).toBe(true)
   const skippedH = skippedStagesFrom(hMap, HIROSHIMA_STAGE_ID_BASE + 4)
   expect(skippedH.map((stage) => stage.meta.number)).toEqual([1, 2, 3])
   expect(skippedH.flatMap((stage) => stage.units.map((unit) => unit.meta.id))).toEqual([
-    'paw-19',
-    'paw-20',
-    'paw-21',
-    'paw-22',
-    'paw-23',
-    'paw-24',
+    'paw-25',
+    'paw-26',
+    'paw-27',
+    'paw-28',
+    'paw-29',
+    'paw-30',
   ])
   expect(skippedH.map((stage) => stageSkipExamId(stage))).toEqual([
     hiroshimaStageExams[0]!.id,
@@ -449,7 +451,7 @@ test('H4B Hiroshima Paw Map 19-36: gerbang tiket, lompat tahap, ujian kota, Tega
     ...viaTicket,
     lessons: markPawsCompleted(
       {},
-      ['paw-19', 'paw-20', 'paw-21', 'paw-22', 'paw-23', 'paw-24'],
+      ['paw-25', 'paw-26', 'paw-27', 'paw-28', 'paw-29', 'paw-30'],
       NOW,
     ),
   }
@@ -501,27 +503,27 @@ test('H4B Hiroshima Paw Map 19-36: gerbang tiket, lompat tahap, ujian kota, Tega
   expect(hirKanji).toHaveLength(46)
 })
 
-test('Okayama Paw Map 37-60: gerbang tiket, lompat tahap, ujian kota, Tegami, & 96 Kanji N4', () => {
-  // 1. Semua 24 Paw Okayama (paw-37..paw-60, Okayama 24 Paw) terdaftar di pawCourse & okayamaPaws
+test('Okayama Paw Map 49-72: gerbang tiket, lompat tahap, ujian kota, Tegami, & 96 Kanji N4', () => {
+  // 1. Semua 24 Paw Okayama (paw-49..paw-72, Okayama 24 Paw) terdaftar di pawCourse & okayamaPaws
   expect(okayamaPawCourse).toHaveLength(24)
   expect(okayamaPaws.map((paw) => paw.id)).toEqual(
-    Array.from({ length: 24 }, (_, i) => `paw-${i + 37}`),
+    Array.from({ length: 24 }, (_, i) => `paw-${i + 49}`),
   )
   for (const paw of okayamaPawCourse) {
     expect(coursePaw(paw.id)).toBeDefined()
     expect(isPawId(paw.id)).toBe(true)
   }
 
-  // 2. Gerbang paw-37: terkunci untuk akun baru, terbuka lewat tiket-okayama ATAU paw-36 selesai
-  const paw37 = coursePaw('paw-37')!
-  const paw38 = coursePaw('paw-38')!
-  expect(coursePawReady(paw37, emptyProgress())).toBe(false)
+  // 2. Gerbang paw-49: terkunci untuk akun baru, terbuka lewat tiket-okayama ATAU paw-48 selesai
+  const paw49 = coursePaw('paw-49')!
+  const paw50 = coursePaw('paw-50')!
+  expect(coursePawReady(paw49, emptyProgress())).toBe(false)
   const viaTicket = {
     ...emptyProgress(),
     units: { 'tiket-okayama': { status: 'completed' as const } },
   }
-  expect(coursePawReady(paw37, viaTicket)).toBe(true)
-  expect(coursePawReady(paw38, viaTicket)).toBe(false)
+  expect(coursePawReady(paw49, viaTicket)).toBe(true)
+  expect(coursePawReady(paw50, viaTicket)).toBe(false)
   const viaHiroshimaDone = {
     ...emptyProgress(),
     lessons: markPawsCompleted(
@@ -530,9 +532,9 @@ test('Okayama Paw Map 37-60: gerbang tiket, lompat tahap, ujian kota, Tegami, & 
       NOW,
     ),
   }
-  expect(coursePawReady(paw37, viaHiroshimaDone)).toBe(true)
+  expect(coursePawReady(paw49, viaHiroshimaDone)).toBe(true)
 
-  // 3. buildPawMap untuk Okayama: 12 tahap (3001..3012), paw-37 langsung 'current', ujian paw-okayama-ujian
+  // 3. buildPawMap untuk Okayama: 12 tahap (3001..3012), paw-49 langsung 'current', ujian paw-okayama-ujian
   const oLabels = {
     paw: () => '',
     step: () => '',
@@ -543,8 +545,8 @@ test('Okayama Paw Map 37-60: gerbang tiket, lompat tahap, ujian kota, Tegami, & 
   expect(oMap).toHaveLength(12)
   expect(oMap[0]!.meta.id).toBe(OKAYAMA_STAGE_ID_BASE + 1)
   expect(oMap.at(-1)!.meta.id).toBe(OKAYAMA_CITY_STAGE)
-  expect(oMap[0]!.units[0]!.meta.id).toBe('paw-37')
-  expect(oMap[0]!.units[0]!.meta.code).toBe('37')
+  expect(oMap[0]!.units[0]!.meta.id).toBe('paw-49')
+  expect(oMap[0]!.units[0]!.meta.code).toBe('49')
   expect(oMap[0]!.units[0]!.status).toBe('current')
   expect(oMap[0]!.units[1]!.status).toBe('locked')
   expect(oMap.at(-1)!.exam).toEqual({
@@ -553,16 +555,16 @@ test('Okayama Paw Map 37-60: gerbang tiket, lompat tahap, ujian kota, Tegami, & 
     status: 'locked',
   })
 
-  // 4. Lompat tahap Okayama (ke Tahap 3 = 3003 melewati Paw 37..40 dan exam paw-okayama-tahap-1..2)
+  // 4. Lompat tahap Okayama (ke Tahap 3 = 3003 melewati Paw 49..52 dan exam paw-okayama-tahap-1..2)
   expect(canSkipTo(oMap[0]!)).toBe(false)
   expect(canSkipTo(oMap[2]!)).toBe(true)
   const skippedO = skippedStagesFrom(oMap, OKAYAMA_STAGE_ID_BASE + 3)
   expect(skippedO.map((stage) => stage.meta.number)).toEqual([1, 2])
   expect(skippedO.flatMap((stage) => stage.units.map((unit) => unit.meta.id))).toEqual([
-    'paw-37',
-    'paw-38',
-    'paw-39',
-    'paw-40',
+    'paw-49',
+    'paw-50',
+    'paw-51',
+    'paw-52',
   ])
   expect(skippedO.map((stage) => stageSkipExamId(stage))).toEqual([
     okayamaStageExams[0]!.id,
@@ -570,11 +572,11 @@ test('Okayama Paw Map 37-60: gerbang tiket, lompat tahap, ujian kota, Tegami, & 
   ])
 
   // 5. Tegami Okayama (surat-o1..surat-o8) terbuka setelah tahap peta Paw yang memuat akhir materinya
-  // (Okayama 24 Paw: surat-o1 di tahap 2 = Paw 39–40, surat-o2 di tahap 3).
+  // (Okayama 24 Paw: surat-o1 di tahap 2 = Paw 51–52, surat-o2 di tahap 3).
   const letters = (lettersJson as { letters: LetterScript[] }).letters
   const afterO1 = {
     ...viaTicket,
-    lessons: markPawsCompleted({}, ['paw-37', 'paw-38', 'paw-39', 'paw-40'], NOW),
+    lessons: markPawsCompleted({}, ['paw-49', 'paw-50', 'paw-51', 'paw-52'], NOW),
   }
   const unlockedO1 = unlockedLetters(course, afterO1, letters).map((letter) => letter.id)
   expect(unlockedO1).toContain('surat-o1')
@@ -599,4 +601,92 @@ test('Okayama Paw Map 37-60: gerbang tiket, lompat tahap, ujian kota, Tegami, & 
   const library = kanjiLibrary(kanjiItems)
   const okaKanji = library.find((group) => group.id === 'okayama')?.kanji ?? []
   expect(okaKanji).toHaveLength(96)
+})
+
+test('migrasi non-destruktif v12 -> v13: progres Paw, SRS, ujian tahap, dan startUnit dipetakan tanpa reset', () => {
+  const base = initialState()
+  const v12State: AppState = {
+    ...base,
+    user: {
+      ...newUser(NOW - 86_400_000),
+      contentVersion: 12,
+      onboarding: {
+        reason: 'kerja',
+        dailyGoal: 2,
+        kana: 'none',
+        startUnit: 'paw-37',
+        completedAt: NOW - 86_400_000,
+      },
+    },
+    progress: {
+      ...emptyProgress(),
+      placement: { result: 'paw-37', takenAt: NOW - 86_400_000 },
+      lessons: {
+        'paw-04:palm': {
+          completedAt: NOW - 1000,
+          bestAccuracy: 0.95,
+          timesCompleted: 1,
+          sessionsDone: 1,
+        },
+        'paw-18:palm': {
+          completedAt: NOW - 900,
+          bestAccuracy: 1,
+          timesCompleted: 1,
+          sessionsDone: 1,
+        },
+        'paw-19:one': {
+          completedAt: NOW - 800,
+          bestAccuracy: 0.9,
+          timesCompleted: 1,
+          sessionsDone: 3,
+        },
+        'paw-37:palm': {
+          completedAt: NOW - 700,
+          bestAccuracy: 0.88,
+          timesCompleted: 1,
+          sessionsDone: 1,
+        },
+        'chat:paw-87': {
+          completedAt: NOW - 600,
+          bestAccuracy: 1,
+          timesCompleted: 1,
+          sessionsDone: 1,
+        },
+      },
+      units: {
+        'paw-04': { status: 'completed' },
+        'paw-tahap-2-ujian': { status: 'completed', testScore: 0.9 },
+        'paw-hiroshima-tahap-1-ujian': { status: 'completed', testScore: 0.85 },
+      },
+    },
+    srs: {
+      items: {
+        'vocab:paw-01:self': { lvl: 3, due: NOW + 1000, ok: 5, ng: 0, last: NOW - 500 },
+        'vocab:paw-04:hitotsu': { lvl: 2, due: NOW + 1000, ok: 3, ng: 0, last: NOW - 500 },
+        'vocab:paw-04:hitori': { lvl: 2, due: NOW + 1000, ok: 3, ng: 0, last: NOW - 500 },
+        'kanji:一': { lvl: 4, due: NOW + 1000, ok: 6, ng: 0, last: NOW - 500 },
+      },
+    },
+  }
+  const migrated = migrateN524Paw(v12State, v13MigrationJson as V13MigrationTable)
+  expect(migrated.user?.contentVersion).toBe(13)
+  expect(migrated.user?.onboarding?.startUnit).toBe('paw-49')
+  expect(migrated.progress.placement?.result).toBe('paw-49')
+  // paw-04 dipecah menjadi paw-04 dan paw-05 -> keduanya mewarisi progres palm dan unit.
+  expect(migrated.progress.lessons['paw-04:palm']?.completedAt).toBe(NOW - 1000)
+  expect(migrated.progress.lessons['paw-05:palm']?.completedAt).toBe(NOW - 1000)
+  expect(migrated.progress.units['paw-04']?.status).toBe('completed')
+  expect(migrated.progress.units['paw-05']?.status).toBe('completed')
+  // paw-18 (akhir Fukuoka lama) -> paw-24; paw-19 (awal Hiroshima lama) -> paw-25; paw-37 -> paw-49.
+  expect(migrated.progress.lessons['paw-24:palm']?.completedAt).toBe(NOW - 900)
+  expect(migrated.progress.lessons['paw-25:one']?.completedAt).toBe(NOW - 800)
+  expect(migrated.progress.lessons['paw-49:palm']?.completedAt).toBe(NOW - 700)
+  expect(migrated.progress.lessons['chat:paw-99']?.completedAt).toBe(NOW - 600)
+  // SRS kata dari Paw yang dipecah dipetakan tepat ke Paw barunya masing-masing.
+  expect(migrated.srs.items['vocab:paw-01:self']?.lvl).toBe(3)
+  expect(migrated.srs.items['vocab:paw-04:hitotsu']?.lvl).toBe(2)
+  expect(migrated.srs.items['vocab:paw-05:hitori']?.lvl).toBe(2)
+  expect(migrated.srs.items['kanji:一']?.lvl).toBe(4)
+  // Idempoten: menjalankan migrasi kedua kali tidak mengubah apa pun.
+  expect(migrateN524Paw(migrated, v13MigrationJson as V13MigrationTable)).toBe(migrated)
 })

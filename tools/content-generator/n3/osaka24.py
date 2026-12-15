@@ -10,7 +10,7 @@ from n3.kanji_osaka import CARRIERS
 from n4.kobe24 import build_kobe24
 from n4.split24 import split24
 
-FIRST = 85
+FIRST = 97
 KANJI_PER = 5
 
 # Sesi N3 sama pendeknya dengan Kobe (13 sesi per Paw), jadi pilihan isi sesi mendahulukan pilih kalimat (L04) dan

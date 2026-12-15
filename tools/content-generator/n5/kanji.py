@@ -111,10 +111,19 @@ _DATA = """
 35|言|言う|いう|berkata|berkata
 """
 
+from n5.split_n5_24 import OLD_TO_NEW as _OLD_TO_NEW, SPLIT_SPECS as _SPLIT_SPECS
+
 KANJI = []
 for _line in _DATA.strip().splitlines():
     _paw, _char, _jp, _kana, _meaning, _carrier_meaning = _line.split('|')
-    KANJI.append({'paw': int(_paw), 'char': _char, 'meaning': _meaning,
+    _old = int(_paw)
+    _news = _OLD_TO_NEW[_old]
+    if len(_news) == 2:
+        _spec = _SPLIT_SPECS[_old]
+        _new_paw = _news[0] if _char in _spec['carriers'][0] else _news[1]
+    else:
+        _new_paw = _news[0]
+    KANJI.append({'paw': _new_paw, 'char': _char, 'meaning': _meaning,
                   'carrier': {'jp': _jp, 'kana': _kana, 'meaning': _carrier_meaning}})
 KANJI.sort(key=lambda entry: entry['paw'])
 

@@ -3,7 +3,7 @@
 # compile_paw_letters(city='kyoto') dan diperiksa dengan kamus Paw di n3/kegiatan_kyoto.py.
 
 LETTERS_KYOTO = [
-dict(id='surat-q1', limit='paw-112', stage=42, after='Kyoto tahap peta 2', sender='atum', place='Osaka',
+dict(id='surat-q1', limit='paw-124', stage=42, after='Kyoto tahap peta 2', sender='atum', place='Osaka',
  title=('Rumah kayu di Kyoto', 'A townhouse in Kyoto'),
  paras=[
   ('こんにちは。アトムです。げんきですか。', 'Halo. Saya Atum. Apakah kamu sehat?', 'Hello. It is Atum. How are you?'),
@@ -17,7 +17,7 @@ dict(id='surat-q1', limit='paw-112', stage=42, after='Kyoto tahap peta 2', sende
  reply=('アトムさんへ', 'Jawab: rumah kayunya bagaimana?', 'Answer: how is the townhouse?',
         '町家は、とてもいいです。', ['町家は、少しさむいです。', '町家は、たのしいです。'])),
 
-dict(id='surat-q2', limit='paw-114', stage=43, after='Kyoto tahap peta 3', sender='miko', place='Fukuoka',
+dict(id='surat-q2', limit='paw-126', stage=43, after='Kyoto tahap peta 3', sender='miko', place='Fukuoka',
  title=('Kelas upacara teh', 'Tea ceremony class'),
  paras=[
   ('こんにちは。ミコです。', 'Halo. Saya Miko.', 'Hello. It is Miko.'),
@@ -31,7 +31,7 @@ dict(id='surat-q2', limit='paw-114', stage=43, after='Kyoto tahap peta 3', sende
  reply=('ミコさんへ', 'Jawab: sudah makan kue Jepang Kyoto?', 'Answer: have you had Kyoto sweets?',
         'はい、もう食べました。', ['まだ食べていません。', 'いいえ、まだです。'])),
 
-dict(id='surat-q3', limit='paw-118', stage=44, after='Kyoto tahap peta 5', sender='ace', place='Hiroshima',
+dict(id='surat-q3', limit='paw-130', stage=44, after='Kyoto tahap peta 5', sender='ace', place='Hiroshima',
  title=('Daun merah', 'Red leaves'),
  paras=[
   ('こんにちは。エースです。げんきですか。', 'Halo. Saya Ace. Apakah kamu sehat?', 'Hello. It is Ace. How are you?'),
@@ -45,7 +45,7 @@ dict(id='surat-q3', limit='paw-118', stage=44, after='Kyoto tahap peta 5', sende
  reply=('エースさんへ', 'Jawab: sudah jalan di Sungai Kamo?', 'Answer: have you walked along the Kamo River?',
         'はい、もう歩きました。', ['いいえ、まだです。', 'まだです。'])),
 
-dict(id='surat-q4', limit='paw-120', stage=45, after='Kyoto tahap peta 6', sender='mochi', place='Okayama',
+dict(id='surat-q4', limit='paw-132', stage=45, after='Kyoto tahap peta 6', sender='mochi', place='Okayama',
  title=('Roti yang baru matang', 'Freshly baked bread'),
  paras=[
   ('こんにちは。モチです。', 'Halo. Saya Mochi.', 'Hello. It is Mochi.'),
@@ -59,7 +59,7 @@ dict(id='surat-q4', limit='paw-120', stage=45, after='Kyoto tahap peta 6', sende
  reply=('モチさんへ', 'Jawab: di kampus kamu ngapain?', 'Answer: what do you do at the university?',
         'だいがくで、けんきゅうをしています。', ['だいがくで、勉強をしています。', 'だいがくで、日本語を勉強しています。'])),
 
-dict(id='surat-q5', limit='paw-124', stage=46, after='Kyoto tahap peta 8', sender='atum', place='Osaka',
+dict(id='surat-q5', limit='paw-136', stage=46, after='Kyoto tahap peta 8', sender='atum', place='Osaka',
  title=('Gugup sebelum ujian', 'Nervous before the exam'),
  paras=[
   ('こんにちは。アトムです。', 'Halo. Saya Atum.', 'Hello. It is Atum.'),
@@ -73,7 +73,7 @@ dict(id='surat-q5', limit='paw-124', stage=46, after='Kyoto tahap peta 8', sende
  reply=('アトムさんへ', 'Jawab: sudah ke Fushimi Inari?', 'Answer: have you been to Fushimi Inari?',
         'はい、もう行きました。', ['まだ行っていません。', 'いいえ、まだです。'])),
 
-dict(id='surat-q6', limit='paw-126', stage=47, after='Kyoto tahap peta 9', sender='miko', place='Fukuoka',
+dict(id='surat-q6', limit='paw-138', stage=47, after='Kyoto tahap peta 9', sender='miko', place='Fukuoka',
  title=('Topan di Fukuoka', 'A typhoon in Fukuoka'),
  paras=[
   ('こんにちは。ミコです。', 'Halo. Saya Miko.', 'Hello. It is Miko.'),
@@ -87,7 +87,7 @@ dict(id='surat-q6', limit='paw-126', stage=47, after='Kyoto tahap peta 9', sende
  reply=('ミコさんへ', 'Jawab: cuaca di Kyoto bagaimana?', 'Answer: how is the weather in Kyoto?',
         '京都は、いい天気です。', ['京都は、雨です。', '京都は、少しさむいです。'])),
 
-dict(id='surat-q7', limit='paw-130', stage=48, after='Kyoto tahap peta 11', sender='ace', place='Hiroshima',
+dict(id='surat-q7', limit='paw-142', stage=48, after='Kyoto tahap peta 11', sender='ace', place='Hiroshima',
  title=('Gion Matsuri', 'Gion Festival'),
  paras=[
   ('こんにちは。エースです。', 'Halo. Saya Ace.', 'Hello. It is Ace.'),
@@ -101,7 +101,7 @@ dict(id='surat-q7', limit='paw-130', stage=48, after='Kyoto tahap peta 11', send
  reply=('エースさんへ', 'Jawab: Gion Matsuri bagaimana?', 'Answer: how was Gion Festival?',
         'やまぼこが、とてもきれいでした。', ['人が多くて、たいへんでした。', 'とてもたのしかったです。'])),
 
-dict(id='surat-q8', limit='paw-132', stage=49, after='Kyoto tahap peta 12', sender='bersama', place='Osaka',
+dict(id='surat-q8', limit='paw-144', stage=49, after='Kyoto tahap peta 12', sender='bersama', place='Osaka',
  title=('Sampai jumpa, Kyoto', 'Goodbye, Kyoto'),
  paras=[
   ('こんにちは。アトムとミコです。', 'Halo. Kami Atum dan Miko.', 'Hello. It is Atum and Miko.'),

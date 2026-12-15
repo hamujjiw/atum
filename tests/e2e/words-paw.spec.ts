@@ -24,11 +24,11 @@ const level = (page: Page, name: string) =>
 test('isi tab Kata: kata kartu Paw, tiap kata sekali, dengan id SRS yang sama dengan peta', () => {
   const ids = pawWordSections.flatMap((section) => section.words.map((word) => word.id))
   expect(new Set(ids).size).toBe(ids.length)
-  // Paw 1 sampai 84 urut sesuai peta; Paw N3 (85 sampai 156) ikut tercatat walau kotanya masih tersembunyi.
+  // Paw 1 sampai 96 (N5+N4) urut sesuai peta; Paw N3 (97 sampai 168) ikut tercatat.
   const numbers = pawWordSections.map((section) => section.number)
-  expect(numbers.slice(0, 84)).toEqual(Array.from({ length: 84 }, (_, index) => index + 1))
+  expect(numbers.slice(0, 96)).toEqual(Array.from({ length: 96 }, (_, index) => index + 1))
   expect([...numbers].sort((a, b) => a - b)).toEqual(
-    Array.from({ length: 156 }, (_, index) => index + 1),
+    Array.from({ length: 168 }, (_, index) => index + 1),
   )
   for (const section of pawWordSections)
     for (const word of section.words) expect(word.id).toBe(coursePawWordId(word.key))
@@ -36,7 +36,7 @@ test('isi tab Kata: kata kartu Paw, tiap kata sekali, dengan id SRS yang sama de
   const { progress } = initialState()
   const { shown, hidden } = visiblePawWordSections(progress, () => false, 'fukuoka')
   expect(shown.map((section) => section.pawId)).toEqual(['paw-01', 'paw-02'])
-  expect(hidden).toBe(16)
+  expect(hidden).toBe(22)
 })
 
 test('akun baru: tab Kata dari Paw, tanpa Pelajari kata, kata tercatat setelah jari 1 Paw 01', async ({
@@ -128,7 +128,7 @@ test('tab Kata preset Mulai Okayama langsung menampilkan total dan progres kota'
   await expect(mochi).toContainText(`${n5Words} kata sudah kamu kumpulkan.`)
 })
 
-test('Okayama belum tampil di tab Kata sebelum Paw 36 selesai', async ({ page }) => {
+test('Okayama belum tampil di tab Kata sebelum Paw 48 selesai', async ({ page }) => {
   await seedAccount(page, accountState('new'))
   await page.goto('/kata')
   await page.getByRole('button', { name: /^Lihat \d+ Paw berikutnya$/ }).click()
@@ -138,9 +138,9 @@ test('Okayama belum tampil di tab Kata sebelum Paw 36 selesai', async ({ page })
   for (const name of ['Hiroshima', 'Okayama', 'Kobe']) await expect(city(page, name)).toHaveCount(0)
 })
 
-test('Okayama tampil di tab Kata setelah Paw 36 selesai', async ({ page }) => {
+test('Okayama tampil di tab Kata setelah Paw 48 selesai', async ({ page }) => {
   const state = accountState('new')
-  for (let paw = 1; paw <= 36; paw += 1)
+  for (let paw = 1; paw <= 48; paw += 1)
     state.progress.lessons[`paw-${String(paw).padStart(2, '0')}:palm`] = evidence
   await seedAccount(page, state)
   await page.goto('/kata')
@@ -148,9 +148,9 @@ test('Okayama tampil di tab Kata setelah Paw 36 selesai', async ({ page }) => {
   await expect(city(page, 'Okayama')).toBeChecked()
   await expect(city(page, 'Kobe')).toBeDisabled()
   await expect(city(page, 'Fukuoka')).toHaveCount(0)
-  await expect(page.getByText(/Paw 37 · /)).toBeVisible()
-  await expect(page.getByText(/Paw 38 · /)).toBeVisible()
-  await expect(page.getByText(/Paw 39 · /)).toHaveCount(0)
+  await expect(page.getByText(/Paw 49 · /)).toBeVisible()
+  await expect(page.getByText(/Paw 50 · /)).toBeVisible()
+  await expect(page.getByText(/Paw 51 · /)).toHaveCount(0)
 })
 
 for (const size of [
@@ -190,7 +190,7 @@ test('tab Kata memilih kota aktif dan membatasi kartu serta progres ke kota pili
   await expect(city(page, 'Hiroshima')).toBeChecked()
   await expect(city(page, 'Okayama')).toHaveCount(0)
   await expect(city(page, 'Kobe')).toHaveCount(0)
-  await expect(page.getByText(/^Paw 19 · /)).toBeVisible()
+  await expect(page.getByText(/^Paw 25 · /)).toBeVisible()
   await expect(page.getByText(/^Paw 1 · /)).toHaveCount(0)
   await expect(page.getByRole('progressbar')).toHaveAccessibleName(
     `Hiroshima: 1 dari ${hWords.length} kata dikenalkan`,
@@ -201,12 +201,12 @@ test('tab Kata memilih kota aktif dan membatasi kartu serta progres ke kota pili
     '3 kata sudah kamu kumpulkan.',
   )
   await page.getByRole('button', { name: /^Lihat \d+ Paw berikutnya$/ }).click()
-  await expect(page.getByText(/^Paw 36 · /)).toBeAttached()
+  await expect(page.getByText(/^Paw 48 · /)).toBeAttached()
   await expect(page.getByText(/^Paw 1 · /)).toHaveCount(0)
 
   await city(page, 'Fukuoka').click()
   await expect(page.getByText(/^Paw 1 · /)).toBeVisible()
-  await expect(page.getByText(/^Paw 3 · |^Paw 19 · /)).toHaveCount(0)
+  await expect(page.getByText(/^Paw 3 · |^Paw 25 · /)).toHaveCount(0)
   await expect(page.getByRole('progressbar')).toHaveAccessibleName(
     `Fukuoka: 2 dari ${fWords.length} kata dikenalkan`,
   )

@@ -3,7 +3,7 @@
 # memakai kata, pola, dan kanji sampai Paw pemicunya; diperiksa saat build.
 
 CHATS = [
-    ('paw-135', 'jalan',
+    ('paw-147', 'jalan',
      'Kamu baru tiba di Nagoya. {nama} mengajakmu ke Kastil Nagoya.',
      'You just arrived in Nagoya. {nama} takes you to Nagoya Castle.', [
          ('名古屋といえば、何ですか。', '名古屋といえばしゃちほこです。',
@@ -20,7 +20,7 @@ CHATS = [
           ['しゃちほこというのはお城の上にある魚です。', '名古屋城といえば、大きな石と門が有名です。'],
           'Harganya tergantung umur.', 'The price depends on your age.', ['ni-oujite']),
      ]),
-    ('paw-137', 'taman',
+    ('paw-149', 'taman',
      'Kamu berkunjung ke Kuil Atsuta. {nama} ikut menemanimu.',
      'You visit Atsuta Shrine. {nama} comes along.', [
          ('あつたじんぐうで、何をしましたか。', 'あつたじんぐうで心をこめていのりました。',
@@ -38,7 +38,7 @@ CHATS = [
           'Kamu yang memberi sambutan menggantikan ayah.', "You'll give the greeting in place of your dad.",
           ['ni-kawatte']),
      ]),
-    ('paw-141', 'toko',
+    ('paw-153', 'toko',
      'Kamu jalan-jalan di Osu. {nama} menunjukkan toko-toko murah.',
      'You stroll around Osu. {nama} shows you the cheap shops.', [
          ('ここまで、どうやって来ましたか。', '抜け道を行ったところ、早くおおすに着きました。',
@@ -57,7 +57,7 @@ CHATS = [
           'Miso katsu populer, tapi ada juga yang tidak suka.', "Miso katsu is popular, but some people don't like it.",
           ['ippou-de']),
      ]),
-    ('paw-143', 'jalan',
+    ('paw-155', 'jalan',
      'Kamu naik Menara TV Nagoya bersama {nama}.',
      'You go up the Nagoya TV Tower with {nama}.', [
          ('おおすは、どうでしたか。', 'おおすは安いばかりか、種類も多いです。',
@@ -74,7 +74,7 @@ CHATS = [
           ['テレビとうに登るにしろ、チケットが必要です。', '太陽が出るどころか、雨がふりだしました。'],
           'Kalaupun beli, cek harganya dulu.', "Even if you buy, it's best to check the price.", ['ni-shitemo']),
      ]),
-    ('paw-147', 'kantor',
+    ('paw-159', 'kantor',
      'Hari pertamamu kerja di pabrik mobil. {nama} jadi seniormu.',
      'Your first day at the car factory. {nama} is your senior.', [
          ('どうして、ここで働きますか。', '会社の期待にこたえて、私の能力を使います。',
@@ -91,7 +91,7 @@ CHATS = [
           ['はい、工場で働くにあたって、ルールを調べました。', 'いいえ、忙しくて、旅行どころではありません。'],
           'Keputusan asal-asalan bisa bikin kecelakaan.', 'A careless call could cause an accident.', ['kanenai']),
      ]),
-    ('paw-149', 'museum',
+    ('paw-161', 'museum',
      'Kamu ke museum kereta lalu ke akuarium bersama {nama}.',
      'You visit the railway museum, then the aquarium, with {nama}.', [
          ('リニアは、いつできますか。', '未来の電車が完成しつつあります。',
@@ -110,7 +110,7 @@ CHATS = [
           'Kalau memelihara, harus bertanggung jawab.', 'If you raise one, you must take responsibility.',
           ['ijou-wa']),
      ]),
-    ('paw-153', 'jalan',
+    ('paw-165', 'jalan',
      'Kamu jalan-jalan ke Inuyama. {nama} ikut naik kereta bersamamu.',
      'You take a trip to Inuyama. {nama} rides the train with you.', [
          ('犬山まで、歩きますか。', 'いいえ。犬山まで歩いて行けっこないです。',
@@ -126,7 +126,7 @@ CHATS = [
           ['いいえ、老人に道を聞きわすれました。', 'はい、一人で全部食べっこないです。'],
           'Biarpun berat, kamu jalani sampai tuntas.', "It's tough, but you'll see it through.", ['nuku']),
      ]),
-    ('paw-155', 'stasiun',
+    ('paw-167', 'stasiun',
      'Hari terakhirmu di Nagoya. {nama} mengantarmu ke stasiun.',
      'Your last day in Nagoya. {nama} sees you off at the station.', [
          ('明日は、試験です。', '君のことだから、きっと合格するでしょう。',

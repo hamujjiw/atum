@@ -158,29 +158,32 @@ const KYOTO_PACK = 500
 // Nagoya (Paw 133–156) juga: paket sendiri per tahap peta (601–612) dan paket tiket 600.
 const NAGOYA_PACK = 600
 const pawCityAndPack = (pawNum) => {
-  if (pawNum >= 133 && pawNum <= 156) {
-    return { city: 'nagoya', pack: NAGOYA_PACK + Math.ceil((pawNum - 132) / 2), extended: true }
+  if (pawNum >= 145 && pawNum <= 168) {
+    return { city: 'nagoya', pack: NAGOYA_PACK + Math.ceil((pawNum - 144) / 2), extended: true }
   }
-  if (pawNum >= 109 && pawNum <= 132) {
-    return { city: 'kyoto', pack: KYOTO_PACK + Math.ceil((pawNum - 108) / 2), extended: true }
+  if (pawNum >= 121 && pawNum <= 144) {
+    return { city: 'kyoto', pack: KYOTO_PACK + Math.ceil((pawNum - 120) / 2), extended: true }
   }
-  if (pawNum >= 85 && pawNum <= 108) {
-    return { city: 'osaka', pack: OSAKA_PACK + Math.ceil((pawNum - 84) / 2), extended: true }
+  if (pawNum >= 97 && pawNum <= 120) {
+    return { city: 'osaka', pack: OSAKA_PACK + Math.ceil((pawNum - 96) / 2), extended: true }
   }
-  if (pawNum >= 53 && pawNum <= 60) {
-    return { city: 'okayama', pack: OKAYAMA_EXTRA_PACK + pawNum - 52, extended: true }
+  if (pawNum >= 73 && pawNum <= 96) {
+    return { city: 'kobe', pack: OKAYAMA_EXTRA_PACK + pawNum - 72, extended: true }
   }
-  if (pawNum >= 37 && pawNum <= 52) {
+  if (pawNum >= 65 && pawNum <= 72) {
+    return { city: 'okayama', pack: OKAYAMA_EXTRA_PACK + pawNum - 64, extended: true }
+  }
+  if (pawNum >= 49 && pawNum <= 64) {
     return {
       city: 'okayama',
-      pack: unitPack.get(`k2-u${pawNum - 36}`) ?? unitPack.get('k2-u1') ?? 1,
+      pack: unitPack.get(`k2-u${pawNum - 48}`) ?? unitPack.get('k2-u1') ?? 1,
       extended: true,
     }
   }
-  if (pawNum >= 19) {
+  if (pawNum >= 25) {
     return {
       city: 'hiroshima',
-      pack: unitPack.get(`h-u${pawNum - 18}`) ?? unitPack.get('h-u1') ?? 1,
+      pack: unitPack.get(`h-u${Math.min(18, pawNum - 24)}`) ?? unitPack.get('h-u1') ?? 1,
       extended: true,
     }
   }

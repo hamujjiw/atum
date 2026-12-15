@@ -10,7 +10,7 @@ from n3.osaka24 import build_osaka24
 from n3.osaka24 import N3_ROLES
 from n4.split24 import split24
 
-FIRST = 109
+FIRST = 121
 KANJI_PER = 5
 
 SOURCES = [

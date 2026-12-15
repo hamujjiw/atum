@@ -70,6 +70,7 @@ from paw36 import PAW36  # noqa: E402
 from paw_index import write_index as write_paw_index  # noqa: E402
 from sessions import add_sessions, build_share, trim_to_ranges, type_ranges, type_share  # noqa: E402
 from n5.kanji import KANJI as N5_KANJI, NEW_ITEMS as N5_NEW_ITEMS, apply as apply_n5_kanji  # noqa: E402
+from n5.split_n5_24 import build_n5_48, write_v13_migration  # noqa: E402
 from n4.batch3 import build_okayama_all, build_ticket_kobe  # noqa: E402
 from n4.kanji_okayama import KANJI as N4_OKAYAMA_KANJI, apply as apply_n4_okayama_kanji  # noqa: E402
 from n4.kanji_kobe import KANJI as N4_KOBE_KANJI, apply as apply_n4_kobe_kanji  # noqa: E402
@@ -97,7 +98,7 @@ KOTA2H = [f'h{n}' for n in range(1, 10)]
 KOTA2 = ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'k8']
 # Kota 4 (Kobe): b0 memuat kota dan 8 tahap; b1 sampai b8 menambah unitnya per tahap (langkah B4 sampai B11).
 KOTA4 = ['b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8']
-CONTENT_VERSION = 12
+CONTENT_VERSION = 13
 
 
 def run_specs():
@@ -329,10 +330,18 @@ def rendered():
 
 
 def write(root):
-    paws = [PAW01, PAW02, PAW03, PAW04, PAW05, PAW06, PAW07, PAW08, PAW09, PAW10, PAW11, PAW12, PAW13, PAW14,
-            PAW15, PAW16, PAW17, PAW18, PAW19, PAW20, PAW21, PAW22, PAW23, PAW24, PAW25, PAW26, PAW27, PAW28,
-            PAW29, PAW30, PAW31, PAW32, PAW33, PAW34, PAW35, PAW36]
+    raw_n5 = [PAW01, PAW02, PAW03, PAW04, PAW05, PAW06, PAW07, PAW08, PAW09, PAW10, PAW11, PAW12, PAW13, PAW14,
+              PAW15, PAW16, PAW17, PAW18, PAW19, PAW20, PAW21, PAW22, PAW23, PAW24, PAW25, PAW26, PAW27, PAW28,
+              PAW29, PAW30, PAW31, PAW32, PAW33, PAW34, PAW35, PAW36]
+    # Mulai sesi 48 Paw N5: Fukuoka 1-24 tetap angka kanji, Hiroshima 25-48 ke atas angka Arab.
+    ejaan.ARABIC_FROM_PAW = 25
+    paws = build_n5_48(raw_n5)
     add_sessions(paws)
+    n5_kanji_paw = {c['char']: int(p['id'][4:]) for p in paws for c in p.get('carriers', [])}
+    for entry in N5_KANJI:
+        if entry['char'] in n5_kanji_paw:
+            entry['paw'] = n5_kanji_paw[entry['char']]
+            entry['pawId'] = f"paw-{entry['paw']:02d}"
     okayama_paws = build_okayama24(with_sessions=True, assume_clips=True)
     global OKAYAMA24_KANJI_PAW
     OKAYAMA24_KANJI_PAW = {c['char']: int(p['id'][4:]) for p in okayama_paws for c in p['carriers']}
@@ -380,9 +389,9 @@ def write(root):
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
     for paw in kyoto_paws:
         dump(f"{root}/{paw['id']}.json", kartu_pola.apply_paw(paw))
-    # Nagoya (N3) 24 Paw (133–156), disusun seperti Osaka dan Kyoto.
+    # Nagoya (N3) 24 Paw (145–168), disusun seperti Osaka dan Kyoto.
     nagoya_paws = build_nagoya24(with_sessions=True, assume_clips=True,
-                                 prior=[*[p for p in paws if int(p['id'][4:]) >= 37], *okayama_paws, *kobe_paws,
+                                 prior=[*[p for p in paws if int(p['id'][4:]) >= 49], *okayama_paws, *kobe_paws,
                                         *osaka_paws, *kyoto_paws])
     nagoya_ranges = type_ranges('nagoya')
     for paw in nagoya_paws:
@@ -394,6 +403,7 @@ def write(root):
         dump(f"{root}/{paw['id']}.json", kartu_pola.apply_paw(paw))
     # Indeks ringkas untuk peta dan kata; isi soal lengkap tiap Paw dimuat aplikasi saat dibuka.
     write_paw_index(root)
+    write_v13_migration(root, [*paws, *okayama_paws, *kobe_paws, *osaka_paws, *kyoto_paws, *nagoya_paws])
     # Kobe 24 Paw: kanji juga dibagi 4 per Paw, jadi nomor Paw-nya mengikuti susunan baru.
     kobe_kanji_paw = {c['char']: int(p['id'][4:]) for p in kobe_paws for c in p['carriers']}
     for entry in N4_KOBE_KANJI:

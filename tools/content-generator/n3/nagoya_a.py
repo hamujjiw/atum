@@ -2,7 +2,7 @@
 from n4.common import N4_KNOWN, form as F, n4_word as W
 from n3.srcpaw import SrcPaw
 
-FIRST = 133
+FIRST = 145
 
 
 class _NagoyaPaw(SrcPaw):

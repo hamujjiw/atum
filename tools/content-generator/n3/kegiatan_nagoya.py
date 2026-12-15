@@ -11,7 +11,7 @@ import core
 from n3.kegiatan_kyoto import KyotoKamus
 from n3.kegiatan_osaka import chat, story
 
-FIRST = 133
+FIRST = 145
 ACTIVITY_STAGES = [2, 3, 5, 6, 8, 9, 11, 12]
 # Tahap lama 50..57 (kartu kota Nagoya, n3/kota7.py) dipetakan berurutan ke tahap peta Paw yang punya kegiatan.
 LETTER_STAGE = {50 + i: k for i, k in enumerate(ACTIVITY_STAGES)}

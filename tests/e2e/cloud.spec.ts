@@ -4,8 +4,8 @@ import { CLOSET_VERSION, emptyCloset } from '../../src/domain/closet.ts'
 import { kanaQuestions, KANA_GROUPS } from '../../src/domain/kanaGate.ts'
 import stagesJson from '../../content/stages.json' with { type: 'json' }
 import paw05 from '../../content/paw-05.json' with { type: 'json' }
-import paw20 from '../../content/paw-20.json' with { type: 'json' }
-import paw40 from '../../content/paw-40.json' with { type: 'json' }
+import paw26 from '../../content/paw-26.json' with { type: 'json' }
+import paw52 from '../../content/paw-52.json' with { type: 'json' }
 import { FAKE_GOOGLE_CLIENT, fakeSupabase } from './fakeSupabase.ts'
 import { toMap } from './helpers.ts'
 import { accountState, passedKana, seedAccount, type Account } from './accounts.ts'
@@ -674,7 +674,7 @@ function seedEarlyPaw(server: Awaited<ReturnType<typeof fakeSupabase>>) {
   })
 }
 
-const LATER_PAWS = [paw05, paw20, paw40].map(({ id, title }) => ({ id, title: title.id }))
+const LATER_PAWS = [paw05, paw26, paw52].map(({ id, title }) => ({ id, title: title.id }))
 
 for (const viewport of [
   { width: 375, height: 660 },
@@ -698,10 +698,10 @@ for (const viewport of [
       await expect(page).toHaveURL(new RegExp(`/pelajaran/${paw.id}\\?langkah=one$`))
     }
     // Langkah yang dipilih tanpa sesi dimulai dari langkah itu, bukan dari jari pertama yang belum selesai.
-    await page.goto(`/pelajaran/${paw20.id}?langkah=one`)
+    await page.goto(`/pelajaran/${paw26.id}?langkah=one`)
     const first = await page.locator('body').innerText()
-    await page.goto(`/pelajaran/${paw20.id}?langkah=three`)
-    await expect(page.getByText(paw20.title.id, { exact: true })).toBeVisible()
+    await page.goto(`/pelajaran/${paw26.id}?langkah=three`)
+    await expect(page.getByText(paw26.title.id, { exact: true })).toBeVisible()
     await expect.poll(() => page.locator('body').innerText()).not.toBe(first)
 
     // Dari peta: jari terkunci Paw mana pun langsung diputar, tanpa layar kunci.
@@ -729,7 +729,7 @@ test('akun: pengguna biasa yang membuka Paw terkunci tetap diminta menyelesaikan
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
   await toMap(page)
-  await page.goto(`/pelajaran/${paw20.id}?langkah=one`)
+  await page.goto(`/pelajaran/${paw26.id}?langkah=one`)
   await expect(page.getByText(/^Selesaikan telapak/)).toBeVisible()
   await page.goto('/pelajaran/paw-02')
   await expect(page.getByText(/^Selesaikan telapak/)).toBeVisible()

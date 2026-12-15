@@ -18,7 +18,7 @@ async function dismiss(page: Page) {
   }
 }
 
-test('Kobe: admin yang tamat Okayama melihat peta 12 tahap Paw 61–84 dan bisa mulai Paw 61', async ({
+test('Kobe: admin yang tamat Okayama melihat peta 12 tahap Paw 73–96 dan bisa mulai Paw 73', async ({
   page,
 }) => {
   await applyPreset(page, /^Tamat Okayama/)
@@ -30,17 +30,17 @@ test('Kobe: admin yang tamat Okayama melihat peta 12 tahap Paw 61–84 dan bisa 
   await expect(page).toHaveURL(/\/belajar/)
   await expect(page.getByRole('img', { name: /Papan stasiun Kobe/ })).toBeVisible()
   await dismiss(page)
-  await expect(page.getByRole('button', { name: 'Panduan unit 61' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Panduan unit 73' })).toBeVisible()
   await expect(page.getByText('Pamit dari Kobe').first()).toBeAttached()
   await expectNoHorizontalScroll(page)
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/kobe-peta.png` })
 
-  await page.goto('/pelajaran/paw-61?langkah=one')
+  await page.goto('/pelajaran/paw-73?langkah=one')
   await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toBeVisible()
   await expectNoHorizontalScroll(page)
   if (SHOTS) {
     await page.waitForTimeout(600)
-    await page.screenshot({ path: `${SHOTS}/kobe-paw-61.png` })
+    await page.screenshot({ path: `${SHOTS}/kobe-paw-73.png` })
   }
 })
 
@@ -56,31 +56,31 @@ test('Kobe: pengguna biasa yang tamat Okayama bisa masuk Kobe dan melihat petany
   await page.getByRole('button', { name: 'Jelajahi Kobe' }).click()
   await expect(page).toHaveURL(/\/belajar/)
   await dismiss(page)
-  await expect(page.getByRole('button', { name: 'Panduan unit 61' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Panduan unit 73' })).toBeVisible()
   await expectNoHorizontalScroll(page)
 })
 
-test('Kobe: Paw 60 berlanjut ke Paw 61 dan Paw 61 terbuka setelah Okayama tamat', async ({
+test('Kobe: Paw 72 berlanjut ke Paw 73 dan Paw 73 terbuka setelah Okayama tamat', async ({
   page,
 }) => {
   await applyPreset(page, /^Tamat Okayama/)
-  await page.goto('/pelajaran/paw-60')
-  await expect(page.getByText('Paw 60 selesai!')).toBeVisible()
+  await page.goto('/pelajaran/paw-72')
+  await expect(page.getByText('Paw 72 selesai!')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Mulai tinggal di Kobe' })).toBeVisible()
 
-  await page.goto('/pelajaran/paw-61?langkah=one')
+  await page.goto('/pelajaran/paw-73?langkah=one')
   await expect(page.getByText('Paw ini belum rilis.')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toBeVisible()
 
-  // Paw 62 belum terbuka sebelum Paw 61 lulus.
-  await page.goto('/pelajaran/paw-62?langkah=one')
+  // Paw 74 belum terbuka sebelum Paw 73 lulus.
+  await page.goto('/pelajaran/paw-74?langkah=one')
   await expect(page.getByText('Paw ini belum rilis.')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toHaveCount(0)
 })
 
 test('Kobe: tidak terbuka lebih awal untuk pengguna yang belum tamat Okayama', async ({ page }) => {
   await applyPreset(page, /^Mulai Okayama/)
-  await page.goto('/pelajaran/paw-61?langkah=one')
+  await page.goto('/pelajaran/paw-73?langkah=one')
   await expect(page.getByText('Paw ini belum rilis.')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toHaveCount(0)
   await page.goto('/kota')
@@ -88,12 +88,12 @@ test('Kobe: tidak terbuka lebih awal untuk pengguna yang belum tamat Okayama', a
   await expect(page.getByRole('button', { name: 'Masuk ke Kobe' })).toHaveCount(0)
 })
 
-test('demo Siap Paw terbaru menyiapkan Paw 156 tanpa menandainya selesai', async ({ page }) => {
+test('demo Siap Paw terbaru menyiapkan Paw 168 tanpa menandainya selesai', async ({ page }) => {
   await applyPreset(page, /^Siap Paw terbaru/)
   const done = await page.evaluate(() => {
     const state = JSON.parse(localStorage.getItem('atum:v1')!)
     return Object.keys(state.progress.lessons).map((key) => Number(key.split(':')[0]!.slice(4)))
   })
-  expect(done).toContain(155)
-  expect(done.filter((paw) => paw >= 156)).toEqual([])
+  expect(done).toContain(167)
+  expect(done.filter((paw) => paw >= 168)).toEqual([])
 })

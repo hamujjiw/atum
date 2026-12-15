@@ -3,42 +3,42 @@ import { applyPreset, expectNoHorizontalScroll } from './helpers.ts'
 
 const SHOTS = process.env.OSAKA_SHOTS
 
-/** Tamat Okayama ditambah telapak Paw 84 (akhir Kobe), jadi Paw 85 siap dibuka kalau Osaka sudah rilis. */
+/** Tamat Okayama ditambah telapak Paw 96 (akhir Kobe), jadi Paw 97 siap dibuka kalau Osaka sudah rilis. */
 async function kobeDone(page: Page, admin: boolean) {
   await applyPreset(page, /^Tamat Okayama/)
   await page.evaluate((admin) => {
     const state = JSON.parse(localStorage.getItem('atum:v1')!)
-    state.progress.lessons['paw-84:palm'] = { ...state.progress.lessons['paw-60:palm'] }
+    state.progress.lessons['paw-96:palm'] = { ...state.progress.lessons['paw-72:palm'] }
     if (admin) state.demo.admin = true
     localStorage.setItem('atum:v1', JSON.stringify(state))
   }, admin)
 }
 
-test('Osaka: admin yang tamat Kobe bisa membuka Paw 85', async ({ page }) => {
+test('Osaka: admin yang tamat Kobe bisa membuka Paw 97', async ({ page }) => {
   await kobeDone(page, true)
-  await page.goto('/pelajaran/paw-85?langkah=one')
+  await page.goto('/pelajaran/paw-97?langkah=one')
   await expect(page.getByText('Paw ini belum rilis.')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toBeVisible()
   await expectNoHorizontalScroll(page)
   if (SHOTS) {
     await page.waitForTimeout(600)
-    await page.screenshot({ path: `${SHOTS}/osaka-paw-85.png` })
+    await page.screenshot({ path: `${SHOTS}/osaka-paw-97.png` })
   }
-  await page.goto('/pelajaran/paw-108?langkah=one')
+  await page.goto('/pelajaran/paw-120?langkah=one')
   await expect(page.getByText('Paw ini belum rilis.')).toHaveCount(0)
 })
 
-test('Osaka: pengguna biasa yang tamat Kobe bisa membuka Paw 85 dan Paw 86 masih terkunci', async ({
+test('Osaka: pengguna biasa yang tamat Kobe bisa membuka Paw 97 dan Paw 98 masih terkunci', async ({
   page,
 }) => {
   await kobeDone(page, false)
-  await page.goto('/pelajaran/paw-85?langkah=one')
+  await page.goto('/pelajaran/paw-97?langkah=one')
   await expect(page.getByText('Paw ini belum rilis.')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toBeVisible()
   await expectNoHorizontalScroll(page)
 
-  // Paw 86 belum terbuka sebelum Paw 85 lulus.
-  await page.goto('/pelajaran/paw-86?langkah=one')
+  // Paw 98 belum terbuka sebelum Paw 97 lulus.
+  await page.goto('/pelajaran/paw-98?langkah=one')
   await expect(page.getByText('Paw ini belum rilis.')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toHaveCount(0)
 })
@@ -65,10 +65,10 @@ test('Osaka: obrolan, cerita, surat, dan tiket yang tersambung ke tahap Paw terb
   page,
 }) => {
   await kobeDone(page, true)
-  await page.goto('/ngobrol?unit=paw-87')
+  await page.goto('/ngobrol?unit=paw-99')
   await expect(page.getByText('Kamu baru saja pindah minggu lalu.')).toBeVisible()
-  await page.goto('/cerita/paw-88')
-  await expect(page).toHaveURL(/\/cerita\/paw-88$/)
+  await page.goto('/cerita/paw-100')
+  await expect(page).toHaveURL(/\/cerita\/paw-100$/)
   await expect(page.getByText(/Atum menjemputmu di Stasiun Umeda/)).toBeVisible()
   await expectNoHorizontalScroll(page)
   await page.goto('/surat/surat-os1')
@@ -82,7 +82,7 @@ test('Osaka: cerita tetap terkunci sebelum Paw pemicunya lulus dan tiket terbuka
   page,
 }) => {
   await kobeDone(page, false)
-  await page.goto('/cerita/paw-88')
+  await page.goto('/cerita/paw-100')
   await expect(page).toHaveURL(/\/belajar$/)
   await applyPreset(page, /^Tamat Okayama/)
   await page.goto('/tiket/osaka')
@@ -91,15 +91,15 @@ test('Osaka: cerita tetap terkunci sebelum Paw pemicunya lulus dan tiket terbuka
 
 test('Osaka: cerita Paw terbuka begitu telapak Paw pemicunya lulus', async ({ page }) => {
   await kobeDone(page, false)
-  await page.goto('/cerita/paw-88')
+  await page.goto('/cerita/paw-100')
   await expect(page).toHaveURL(/\/belajar$/)
   await page.evaluate(() => {
     const state = JSON.parse(localStorage.getItem('atum:v1')!)
-    state.progress.lessons['paw-88:palm'] = { ...state.progress.lessons['paw-84:palm'] }
+    state.progress.lessons['paw-100:palm'] = { ...state.progress.lessons['paw-96:palm'] }
     localStorage.setItem('atum:v1', JSON.stringify(state))
   })
-  await page.goto('/cerita/paw-88')
-  await expect(page).toHaveURL(/\/cerita\/paw-88$/)
+  await page.goto('/cerita/paw-100')
+  await expect(page).toHaveURL(/\/cerita\/paw-100$/)
   await expect(page.getByText(/Atum menjemputmu di Stasiun Umeda/)).toBeVisible()
 })
 

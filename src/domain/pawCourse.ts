@@ -88,17 +88,20 @@ const pawRange = (first: number, last: number) =>
     return n >= first && n <= last
   })
 
-export const fukuokaPawCourse = pawRange(3, 18)
-export const hiroshimaPawCourse = pawRange(19, 36)
-export const okayamaPawCourse = pawRange(37, 60)
-/** Kobe 24 Paw (61–84). */
-export const kobePawCourse = pawRange(61, 84)
-/** Osaka 24 Paw (85–108), kota N3 pertama. */
-export const osakaPawCourse = pawRange(85, 108)
-/** Kyoto 24 Paw (109–132), kota N3 kedua. */
-export const kyotoPawCourse = pawRange(109, 132)
-/** Nagoya 24 Paw (133–156), kota N3 ketiga. */
-export const nagoyaPawCourse = pawRange(133, 156)
+/** Fukuoka 24 Paw (1–24; Paw 1–2 punya modul sendiri). */
+export const fukuokaPawCourse = pawRange(3, 24)
+/** Hiroshima 24 Paw (25–48). */
+export const hiroshimaPawCourse = pawRange(25, 48)
+/** Okayama 24 Paw (49–72). */
+export const okayamaPawCourse = pawRange(49, 72)
+/** Kobe 24 Paw (73–96). */
+export const kobePawCourse = pawRange(73, 96)
+/** Osaka 24 Paw (97–120), kota N3 pertama. */
+export const osakaPawCourse = pawRange(97, 120)
+/** Kyoto 24 Paw (121–144), kota N3 kedua. */
+export const kyotoPawCourse = pawRange(121, 144)
+/** Nagoya 24 Paw (145–168), kota N3 ketiga. */
+export const nagoyaPawCourse = pawRange(145, 168)
 
 export const pawCourse: CoursePawSummary[] = [
   ...fukuokaPawCourse,
@@ -133,7 +136,7 @@ export const coursePaw = (id: string) => pawCourse.find((paw) => paw.id === id)
 export const nextPaw = (id: string) =>
   id === paw02.id ? pawCourse[0] : pawCourse[pawCourse.findIndex((paw) => paw.id === id) + 1]
 /**
- * Paw pertama Hiroshima (`paw-19`) terbuka begitu pengguna punya akses ke Hiroshima (lulus `paw-18`,
+ * Paw pertama Hiroshima (`paw-25`) terbuka begitu pengguna punya akses ke Hiroshima (lulus `paw-24`,
  * lulus tes tiket `tiket-hiroshima`, selesai unit terakhir Fukuoka lama, atau sudah punya progres
  * Hiroshima dari tes penempatan/migrasi).
  */
@@ -143,7 +146,7 @@ export const hiroshimaPawUnlocked = (progress: ProgressDoc) =>
   progress.units['f-u16']?.status === 'completed' ||
   Object.keys(progress.units).some((id) => id.startsWith('h-u'))
 /**
- * Paw pertama Okayama (`paw-37`) terbuka begitu pengguna punya akses ke Okayama (lulus `paw-36`,
+ * Paw pertama Okayama (`paw-49`) terbuka begitu pengguna punya akses ke Okayama (lulus `paw-48`,
  * lulus tes tiket `tiket-okayama`, selesai unit terakhir Hiroshima lama `h-u18`, atau sudah punya
  * progres Okayama lama `k2-u*` dari tes penempatan/migrasi).
  */
@@ -153,7 +156,7 @@ export const okayamaPawUnlocked = (progress: ProgressDoc) =>
   progress.units['h-u18']?.status === 'completed' ||
   Object.keys(progress.units).some((id) => id.startsWith('k2-u'))
 /**
- * Paw pertama Kobe (`paw-61`) terbuka begitu pengguna punya akses ke Kobe (lulus `paw-60`, lulus tes
+ * Paw pertama Kobe (`paw-73`) terbuka begitu pengguna punya akses ke Kobe (lulus `paw-72`, lulus tes
  * tiket `tiket-kobe`, selesai unit terakhir Okayama lama `k2-u16`, atau sudah punya progres Kobe lama
  * `k4-u*` dari tes penempatan/migrasi).
  */
@@ -162,15 +165,15 @@ export const kobePawUnlocked = (progress: ProgressDoc) =>
   ticketPassed(progress, 'kobe') ||
   progress.units['k2-u16']?.status === 'completed' ||
   Object.keys(progress.units).some((id) => id.startsWith('k4-u'))
-/** Paw pertama Osaka (`paw-85`) terbuka begitu pengguna lulus `paw-84` atau lulus tes tiket `tiket-osaka`. */
+/** Paw pertama Osaka (`paw-97`) terbuka begitu pengguna lulus `paw-96` atau lulus tes tiket `tiket-osaka`. */
 export const osakaPawUnlocked = (progress: ProgressDoc) =>
   Boolean(pawEvidence(progress, 'palm', kobePawCourse.at(-1)!.id)) ||
   ticketPassed(progress, 'osaka')
-/** Paw pertama Kyoto (`paw-109`) terbuka begitu pengguna lulus `paw-108` atau lulus tes tiket `tiket-kyoto`. */
+/** Paw pertama Kyoto (`paw-121`) terbuka begitu pengguna lulus `paw-120` atau lulus tes tiket `tiket-kyoto`. */
 export const kyotoPawUnlocked = (progress: ProgressDoc) =>
   Boolean(pawEvidence(progress, 'palm', osakaPawCourse.at(-1)!.id)) ||
   ticketPassed(progress, 'kyoto')
-/** Paw pertama Nagoya (`paw-133`) terbuka begitu pengguna lulus `paw-132` atau lulus tes tiket `tiket-nagoya`. */
+/** Paw pertama Nagoya (`paw-145`) terbuka begitu pengguna lulus `paw-144` atau lulus tes tiket `tiket-nagoya`. */
 export const nagoyaPawUnlocked = (progress: ProgressDoc) =>
   Boolean(pawEvidence(progress, 'palm', kyotoPawCourse.at(-1)!.id)) ||
   ticketPassed(progress, 'nagoya')

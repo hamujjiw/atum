@@ -18,7 +18,7 @@ test('empty dataset', () => assert.ok(checkN5([], {}).length))
 for (const [label, mutate] of [
   ['missing item', (rows) => rows.pop()],
   ['duplicate character', (rows) => (rows[0].jp = rows[1].jp)],
-  ['wrong city', (rows) => (rows[0].paw = 19)],
+  ['wrong city', (rows) => (rows[0].paw = 25)],
   ['missing carrier', (rows) => delete rows[0].carrier],
   ['wrong reading', (rows) => (rows[0].carrier.kana = 'ちがう')],
   ['wrong word reading', (rows) => (rows[0].words[0].kana = 'ちがう')],

@@ -4,7 +4,7 @@ from n3.cerita_kyoto import _panel
 
 STORIES = [
     {
-        'unit': 'paw-136', 'title': 'Kastil dan kuil', 'title_en': 'The castle and the shrine',
+        'unit': 'paw-148', 'title': 'Kastil dan kuil', 'title_en': 'The castle and the shrine',
         'panels': [
             _panel('stasiun', 'Atum menjemput di Stasiun Nagoya.', 'Atum meets you at Nagoya Station.',
                    {'atum': 'cheer', 'me': 'idle'},
@@ -31,7 +31,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-138', 'title': 'Salju yang tak terduga', 'title_en': 'Unexpected snow',
+        'unit': 'paw-150', 'title': 'Salju yang tak terduga', 'title_en': 'Unexpected snow',
         'panels': [
             _panel('taman', 'Miko berdoa di kuil.', 'Miko prays at the shrine.',
                    {'miko': 'idle', 'me': 'idle'},
@@ -58,7 +58,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-142', 'title': 'Belanja di Osu', 'title_en': 'Shopping in Osu',
+        'unit': 'paw-154', 'title': 'Belanja di Osu', 'title_en': 'Shopping in Osu',
         'panels': [
             _panel('jalan', 'Ace ingin ke Osu secepatnya.', 'Ace wants to get to Osu fast.',
                    {'ace': 'cheer', 'me': 'idle'},
@@ -86,7 +86,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-144', 'title': 'Di Menara TV', 'title_en': 'At the TV Tower',
+        'unit': 'paw-156', 'title': 'Di Menara TV', 'title_en': 'At the TV Tower',
         'panels': [
             _panel('jalan', 'Mochi mengajak naik Menara TV.', 'Mochi suggests going up the TV Tower.',
                    {'mochi': 'cheer', 'me': 'idle'},
@@ -112,7 +112,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-148', 'title': 'Kereta masa depan', 'title_en': 'The train of the future',
+        'unit': 'paw-160', 'title': 'Kereta masa depan', 'title_en': 'The train of the future',
         'panels': [
             _panel('kantor', 'Atum baru pulang kerja dari pabrik.', 'Atum just got back from the factory.',
                    {'atum': 'sad', 'me': 'idle'},
@@ -139,7 +139,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-150', 'title': 'Di akuarium', 'title_en': 'At the aquarium',
+        'unit': 'paw-162', 'title': 'Di akuarium', 'title_en': 'At the aquarium',
         'panels': [
             _panel('museum', 'Miko melihat lumba-lumba diberi makan.', 'Miko watches the dolphins being fed.',
                    {'miko': 'happy', 'me': 'idle'},
@@ -167,7 +167,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-154', 'title': 'Ke Inuyama', 'title_en': 'To Inuyama',
+        'unit': 'paw-166', 'title': 'Ke Inuyama', 'title_en': 'To Inuyama',
         'panels': [
             _panel('stasiun', 'Ace hampir terlambat naik kereta.', 'Ace nearly misses the train.',
                    {'ace': 'sad', 'me': 'idle'},
@@ -194,7 +194,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-156', 'title': 'Sampai jumpa, Nagoya', 'title_en': 'Goodbye, Nagoya',
+        'unit': 'paw-168', 'title': 'Sampai jumpa, Nagoya', 'title_en': 'Goodbye, Nagoya',
         'panels': [
             _panel('rumah', 'Mochi membantu berkemas.', 'Mochi helps you pack.',
                    {'mochi': 'idle', 'me': 'idle'},

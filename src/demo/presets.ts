@@ -382,7 +382,7 @@ const KOTA2_LAST =
   KOTA1_LAST
 
 /**
- * Showcase lengkap Hiroshima: 36 Paw selesai, 100/100 Kanji N5 di Rak Kanji, semua surat Tegami
+ * Showcase lengkap Hiroshima: 48 Paw selesai, 100/100 Kanji N5 di Rak Kanji, semua surat Tegami
  * Hiroshima terbuka (surat-h3..h9), dan seluruh 7 set kostum Batch 1 dimiliki di Lemari.
  */
 function hiroshimaShowcase(now: number): AppState {
@@ -423,7 +423,7 @@ function hiroshimaShowcase(now: number): AppState {
 const KOTA3_LAST =
   course.stages.filter((stage) => cityOfStage(course, stage) === 'okayama').at(-1)?.id ?? KOTA2_LAST
 
-/** Fukuoka & Hiroshima selesai (36 Paw + tiket Okayama), siap mulai Paw 37 di peta Okayama. */
+/** Fukuoka & Hiroshima selesai (48 Paw + tiket Okayama), siap mulai Paw 49 di peta Okayama. */
 function startingOkayama(now: number): AppState {
   const state = stagesDone(now, KOTA2_LAST, 5200)
   state.progress.lessons = markPawsCompleted(

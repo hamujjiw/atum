@@ -63,7 +63,7 @@ export function bukuPawUrl(pawId: string): string {
 
 /** Warna tahap (1..8) sesuai aturan warna tahap di bukukit.py dan tokens.css. */
 export function bukuPawStageColor(pawNumber: number): number {
-  const cityIndex = (pawNumber - 1) % 18
+  const cityIndex = (pawNumber - 1) % 24
   const stage = Math.floor(cityIndex / PAWS_PER_STAGE) + 1
   return ((stage - 1) % 8) + 1
 }

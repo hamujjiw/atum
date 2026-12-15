@@ -9,7 +9,7 @@ from n3.ticket_osaka import build_ticket
 
 TICKET_ID = 'tiket-nagoya'
 TICKET_PASS_SCORE = 0.85
-LIMIT = 132
+LIMIT = 144
 
 S1, S2, S3 = '1. Rumah & Aturan', '2. Kuil & Teh', '3. Musim & Sungai'
 S4, S5, S6 = '4. Kerajinan & Kampus', '5. Dugaan & Perasaan', '6. Pamit dari Kyoto'

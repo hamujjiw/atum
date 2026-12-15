@@ -9,7 +9,7 @@ def _panel(scene, caption, caption_en, cats, lines, outfits=None):
 
 STORIES = [
     {
-        'unit': 'paw-112', 'title': 'Jalan-jalan di Kiyomizudera', 'title_en': 'A walk around Kiyomizudera',
+        'unit': 'paw-124', 'title': 'Jalan-jalan di Kiyomizudera', 'title_en': 'A walk around Kiyomizudera',
         'panels': [
             _panel('rumah', 'Pagi di rumah kayu. Atum sudah menunggu di pintu.',
                    'Morning at the townhouse. Atum is waiting at the door.',
@@ -39,7 +39,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-114', 'title': 'Kelas upacara teh', 'title_en': 'Tea ceremony class',
+        'unit': 'paw-126', 'title': 'Kelas upacara teh', 'title_en': 'Tea ceremony class',
         'panels': [
             _panel('sekolah', 'Miko mengajakmu ikut kelas upacara teh.', 'Miko invites you to a tea ceremony class.',
                    {'miko': 'cheer', 'me': 'idle'},
@@ -68,7 +68,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-118', 'title': 'Bengkel origami', 'title_en': 'The origami workshop',
+        'unit': 'paw-130', 'title': 'Bengkel origami', 'title_en': 'The origami workshop',
         'panels': [
             _panel('toko', 'Ace bekerja paruh waktu di bengkel origami.', 'Ace works part-time at an origami workshop.',
                    {'ace': 'cheer', 'me': 'idle'}, [
@@ -95,7 +95,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-120', 'title': 'Profesor dan roti panggang', 'title_en': 'The professor and fresh bread',
+        'unit': 'paw-132', 'title': 'Profesor dan roti panggang', 'title_en': 'The professor and fresh bread',
         'panels': [
             _panel('sekolah', 'Hari pertama di laboratorium kampus.', 'First day at the campus lab.',
                    {'mochi': 'idle', 'me': 'idle'},
@@ -123,7 +123,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-124', 'title': 'Malam ujian', 'title_en': 'The night before the exam',
+        'unit': 'paw-136', 'title': 'Malam ujian', 'title_en': 'The night before the exam',
         'panels': [
             _panel('rumah', 'Besok ujian. Kucingmu tidak bisa tenang.', "The exam is tomorrow. Your cat can't relax.",
                    {'me': 'sad', 'atum': 'idle'},
@@ -150,7 +150,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-126', 'title': 'Topan datang', 'title_en': 'A typhoon is coming',
+        'unit': 'paw-138', 'title': 'Topan datang', 'title_en': 'A typhoon is coming',
         'panels': [
             _panel('rumah', 'Berita cuaca di televisi.', 'The weather news on TV.',
                    {'miko': 'sad', 'me': 'idle'},
@@ -177,7 +177,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-130', 'title': 'Toko di Pasar Nishiki', 'title_en': 'A stall at Nishiki Market',
+        'unit': 'paw-142', 'title': 'Toko di Pasar Nishiki', 'title_en': 'A stall at Nishiki Market',
         'panels': [
             _panel('toko', 'Ace bekerja di toko oleh-oleh Pasar Nishiki.', 'Ace works at a souvenir stall in Nishiki Market.',
                    {'ace': 'cheer', 'me': 'idle'},
@@ -205,7 +205,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-132', 'title': 'Sampai jumpa, Kyoto', 'title_en': 'Goodbye, Kyoto',
+        'unit': 'paw-144', 'title': 'Sampai jumpa, Kyoto', 'title_en': 'Goodbye, Kyoto',
         'panels': [
             _panel('rumah', 'Kucingmu membereskan barang di rumah kayu.', 'Your cat packs up at the townhouse.',
                    {'me': 'sad', 'mochi': 'idle'},

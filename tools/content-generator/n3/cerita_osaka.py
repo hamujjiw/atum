@@ -3,7 +3,7 @@
 
 STORIES = [
     {
-        'unit': 'paw-88', 'title': 'Takoyaki pertama', 'title_en': 'First takoyaki',
+        'unit': 'paw-100', 'title': 'Takoyaki pertama', 'title_en': 'First takoyaki',
         'panels': [
             {'scene': 'stasiun', 'caption': 'Hari pertama di Osaka. Atum menjemputmu di Stasiun Umeda.',
              'caption_en': 'Your first day in Osaka. Atum meets you at Umeda Station.',
@@ -36,7 +36,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-90', 'title': 'Pasar Kuromon', 'title_en': 'Kuromon Market',
+        'unit': 'paw-102', 'title': 'Pasar Kuromon', 'title_en': 'Kuromon Market',
         'panels': [
             {'scene': 'jalan', 'caption': 'Miko mengajakmu jalan-jalan ke Pasar Kuromon.',
              'caption_en': 'Miko takes you for a stroll to Kuromon Market.',
@@ -67,7 +67,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-94', 'title': 'Teman yang pelupa', 'title_en': 'A forgetful friend',
+        'unit': 'paw-106', 'title': 'Teman yang pelupa', 'title_en': 'A forgetful friend',
         'panels': [
             {'scene': 'rumah', 'caption': 'Ace menginap di apartemenmu selama libur.',
              'caption_en': 'Ace stays at your apartment over the holiday.',
@@ -100,7 +100,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-96', 'title': 'Festival Tenjin', 'title_en': 'The Tenjin Festival',
+        'unit': 'paw-108', 'title': 'Festival Tenjin', 'title_en': 'The Tenjin Festival',
         'panels': [
             {'scene': 'jalan', 'caption': 'Mochi datang dan mengajakmu ke Festival Tenjin.',
              'caption_en': 'Mochi visits and takes you to the Tenjin Festival.',
@@ -131,7 +131,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-100', 'title': 'Nonton manzai', 'title_en': 'Watching manzai',
+        'unit': 'paw-112', 'title': 'Nonton manzai', 'title_en': 'Watching manzai',
         'panels': [
             {'scene': 'kantor', 'caption': 'Jumat sore, Atum mampir ke kantormu.',
              'caption_en': 'Friday evening, Atum drops by your office.',
@@ -162,7 +162,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-102', 'title': 'Hujan tiba-tiba', 'title_en': 'Sudden rain',
+        'unit': 'paw-114', 'title': 'Hujan tiba-tiba', 'title_en': 'Sudden rain',
         'panels': [
             {'scene': 'kantor', 'caption': 'Miko sedang rapat di kantor.',
              'caption_en': 'Miko is in a meeting at the office.',
@@ -193,7 +193,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-106', 'title': 'Menjelang ujian', 'title_en': 'Before the exam',
+        'unit': 'paw-118', 'title': 'Menjelang ujian', 'title_en': 'Before the exam',
         'panels': [
             {'scene': 'sekolah', 'caption': 'Ace belajar sampai malam di sekolah.',
              'caption_en': 'Ace studies late at school.',
@@ -224,7 +224,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-108', 'title': 'Sampai jumpa, Osaka', 'title_en': 'See you, Osaka',
+        'unit': 'paw-120', 'title': 'Sampai jumpa, Osaka', 'title_en': 'See you, Osaka',
         'panels': [
             {'scene': 'rumah', 'caption': 'Hari terakhir di Osaka. Atum dan Miko datang.',
              'caption_en': 'Your last day in Osaka. Atum and Miko come over.',

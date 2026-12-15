@@ -256,15 +256,78 @@ function playClip(text: string, slow: boolean, speaker?: VoiceSpeaker) {
   })
 }
 
-function startClip(ctx: AudioContext, { buffer, start }: Clip) {
+function startClip(ctx: AudioContext, { buffer, start }: Clip, onDone?: () => void) {
   voiceOut ??= louder(ctx, 1.4, -8)
   const source = ctx.createBufferSource()
   source.buffer = buffer
   source.connect(voiceOut)
-  source.onended = () => currentSource === source && setSpeaking(false)
+  source.onended = () => {
+    if (currentSource !== source) return
+    currentSource = null
+    if (onDone) onDone()
+    else setSpeaking(false)
+  }
   source.start(0, start)
   currentSource = source
   setSpeaking(true)
+}
+
+/** Pecah teks multi-kalimat (mis. dialog 2 baris dipisah `。`/`？`/`！`) menjadi potongan berklip. */
+function splitSentences(text: string): string[] {
+  return text
+    .split(/(?<=[。？！?!])\s*/u)
+    .map((part) => part.replace(/。$/u, '').trim())
+    .filter(Boolean)
+}
+
+/**
+ * Jika dialog gabungan tidak punya satu klip tunggal, tetapi tiap baris penyusunnya punya rekaman sendiri,
+ * kembalikan urutan klip tiap baris agar bisa diputar berurutan tanpa jatuh ke suara perangkat.
+ */
+function clipPartsFor(original: string, slow: boolean, own?: VoiceSpeaker): ClipRef[] | null {
+  const parts = splitSentences(original)
+  if (parts.length < 2) return null
+  const refs: ClipRef[] = []
+  for (const part of parts) {
+    const found = clipFor(part, slow, own)
+    if (typeof found !== 'object') return null
+    refs.push(found)
+  }
+  return refs
+}
+
+const PART_GAP_MS = 220
+
+function playClipSequence(refs: ClipRef[], fallbackText: string, slow: boolean) {
+  const ctx = audioContext()
+  const token = playToken
+  const step = (at: number) => {
+    if (token !== playToken) return
+    const ref = refs[at]
+    if (!ref) {
+      setSpeaking(false)
+      return
+    }
+    const next = () => {
+      if (token !== playToken) return
+      if (at + 1 >= refs.length) {
+        setSpeaking(false)
+        return
+      }
+      pendingSpeak = setTimeout(() => step(at + 1), PART_GAP_MS)
+    }
+    const ready = readyClip(ref.text, ref.slow ?? false, ref.speaker)
+    if (ready) {
+      startClip(ctx, ready, next)
+      return
+    }
+    void clipBuffer(ctx, ref.text, ref.slow ?? false, ref.speaker).then((clip) => {
+      if (token !== playToken) return
+      if (clip) startClip(ctx, clip, next)
+      else speak(fallbackText, slow, false)
+    })
+  }
+  step(0)
 }
 
 /**
@@ -299,13 +362,15 @@ function clipFor(
 }
 
 export function hasRecordedVoice(text: string): boolean {
-  return typeof clipFor(text, false) === 'object'
+  return typeof clipFor(text, false) === 'object' || clipPartsFor(text, false) !== null
 }
 
 /** Sumber suara untuk teks ini: rekaman, sengaja diam, atau suara perangkat. Untuk pemeriksaan cakupan rekaman. */
 export function voiceSource(text: string, speaker?: VoiceSpeaker): 'clip' | 'silent' | 'device' {
   const clip = clipFor(text, false, speaker)
-  return typeof clip === 'object' ? 'clip' : clip
+  if (typeof clip === 'object') return 'clip'
+  if (clip === 'device' && clipPartsFor(text, false, speaker) !== null) return 'clip'
+  return clip
 }
 
 export const audioService: AudioService = {
@@ -322,7 +387,11 @@ export const audioService: AudioService = {
 
   hasVoice: (text) =>
     !isSilent(kanaOf(text)) &&
-    (hasClip(text) || hasClip(plainOf(text)) || hasClip(kanaOf(text)) || deviceVoice() !== null),
+    (hasClip(text) ||
+      hasClip(plainOf(text)) ||
+      hasClip(kanaOf(text)) ||
+      clipPartsFor(text, false) !== null ||
+      deviceVoice() !== null),
 
   deviceVoiceName: () => deviceVoice()?.name ?? null,
 
@@ -338,7 +407,12 @@ export const audioService: AudioService = {
     for (const entry of entries) {
       const { text, speaker } = typeof entry === 'string' ? { text: entry } : entry
       const clip = clipFor(text, false, speaker)
-      if (typeof clip === 'object' && (clip.speaker === 'kana' || !device)) clips.push(clip)
+      if (typeof clip === 'object' && (clip.speaker === 'kana' || !device)) {
+        clips.push(clip)
+      } else if (clip === 'device' && !device) {
+        const parts = clipPartsFor(text, false, speaker)
+        if (parts) clips.push(...parts)
+      }
     }
     lastPreloaded = clips.slice(0, 8)
     preloadVoice(clips)
@@ -356,6 +430,13 @@ export const audioService: AudioService = {
     if (webAudio && clip !== 'device' && (letter || !preferDevice())) {
       playClip(clip.text, clip.slow ?? false, clip.speaker)
       return
+    }
+    if (webAudio && clip === 'device' && !preferDevice()) {
+      const parts = clipPartsFor(original, slow, options?.speaker)
+      if (parts) {
+        playClipSequence(parts, kanaOf(original), slow)
+        return
+      }
     }
     if (!letter) speak(kanaOf(original), slow, busy)
   },

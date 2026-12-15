@@ -102,7 +102,7 @@ test('latsol: tata bahasa N5 menguji pola Paw 3 sampai 36 dengan empat pilihan',
   await expect(page.getByRole('heading', { name: /^Skor \d+ dari 10$/ })).toBeVisible()
 })
 
-test('latsol: tata bahasa N3 menguji pola Paw 85 ke atas dengan empat pilihan', async ({
+test('latsol: tata bahasa N3 menguji pola Paw 97 ke atas dengan empat pilihan', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 660 })
@@ -114,13 +114,13 @@ test('latsol: tata bahasa N3 menguji pola Paw 85 ke atas dengan empat pilihan', 
     await expect(choices(page)).toHaveCount(4)
     await answer(page)
     const link = page.getByRole('button', { name: /^Pelajari di Paw \d+$/ })
-    expect(Number((await link.innerText()).match(/\d+/)![0])).toBeGreaterThanOrEqual(85)
+    expect(Number((await link.innerText()).match(/\d+/)![0])).toBeGreaterThanOrEqual(97)
     await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
   }
   await expect(page.getByRole('heading', { name: /^Skor \d+ dari 10$/ })).toBeVisible()
 })
 
-test('latsol: tata bahasa N4 menguji pola Paw 37 sampai 84 dengan empat pilihan', async ({
+test('latsol: tata bahasa N4 menguji pola Paw 49 sampai 96 dengan empat pilihan', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 660 })
@@ -133,8 +133,8 @@ test('latsol: tata bahasa N4 menguji pola Paw 37 sampai 84 dengan empat pilihan'
     await answer(page)
     const link = page.getByRole('button', { name: /^Pelajari di Paw \d+$/ })
     const paw = Number((await link.innerText()).match(/\d+/)![0])
-    expect(paw).toBeGreaterThanOrEqual(37)
-    expect(paw).toBeLessThanOrEqual(84)
+    expect(paw).toBeGreaterThanOrEqual(49)
+    expect(paw).toBeLessThanOrEqual(96)
     await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
   }
   await expect(page.getByRole('heading', { name: /^Skor \d+ dari 10$/ })).toBeVisible()

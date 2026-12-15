@@ -5,11 +5,11 @@ async function seedAllCities(page: Page, admin: boolean) {
   await applyPreset(page, /^Tamat Okayama/)
   await page.evaluate((isAdmin) => {
     const state = JSON.parse(localStorage.getItem('atum:v1')!)
-    const doneLesson = state.progress.lessons['paw-60:palm'] ?? {
+    const doneLesson = state.progress.lessons['paw-72:palm'] ?? {
       completedAt: Date.now(),
       score: 100,
     }
-    for (let i = 1; i <= 156; i++) {
+    for (let i = 1; i <= 168; i++) {
       const id = `paw-${String(i).padStart(2, '0')}`
       state.progress.lessons[`${id}:palm`] = { ...doneLesson }
     }

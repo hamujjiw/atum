@@ -2000,11 +2000,11 @@ export const t: Strings = {
       },
       tamatHiroshima: {
         name: 'Hiroshima complete',
-        detail: '36 Paws done, 100 core kanji, Hiroshima letters, and 7 new costume sets in Closet',
+        detail: '48 Paws done, 100 core kanji, Hiroshima letters, and 7 new costume sets in Closet',
       },
       mulaiOkayama: {
         name: 'Start Okayama',
-        detail: '36 Fukuoka & Hiroshima Paws + Okayama ticket done, ready for Paw 37 in Okayama',
+        detail: '48 Fukuoka & Hiroshima Paws + Okayama ticket done, ready for Paw 49 in Okayama',
       },
       tamatOkayama: {
         name: 'Okayama complete',
@@ -2050,7 +2050,7 @@ export const t: Strings = {
   about: {
     back: 'Back',
     version: (version: string) => `Version ${version}`,
-    updated: 'Updated November 30, 2026',
+    updated: 'Updated December 15, 2026',
     copyright: '© 2026 atum',
     seeAlso: 'See also',
 

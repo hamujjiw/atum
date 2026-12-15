@@ -1,7 +1,7 @@
 import { expect, test } from './base.ts'
 import { applyPreset, expectNoHorizontalScroll } from './helpers.ts'
 
-test('Okayama: peta 12 tahap Paw 37–60 dan mulai pelajaran Paw 37 tanpa gulir samping', async ({
+test('Okayama: peta 12 tahap Paw 49–72 dan mulai pelajaran Paw 49 tanpa gulir samping', async ({
   page,
 }) => {
   await applyPreset(page, /^Mulai Okayama/)
@@ -14,9 +14,9 @@ test('Okayama: peta 12 tahap Paw 37–60 dan mulai pelajaran Paw 37 tanpa gulir 
   await expect(page.getByText('Pamit dari Okayama')).toBeVisible()
   await expectNoHorizontalScroll(page)
 
-  await page.goto('/pelajaran/paw-37?langkah=one')
+  await page.goto('/pelajaran/paw-49?langkah=one')
   await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toBeVisible()
-  await expect(page).toHaveURL(/\/pelajaran\/paw-37\?langkah=one$/)
+  await expect(page).toHaveURL(/\/pelajaran\/paw-49\?langkah=one$/)
   await expectNoHorizontalScroll(page)
 })
 

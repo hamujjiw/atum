@@ -10,7 +10,7 @@ from contextlib import contextmanager
 import core
 from n3.kegiatan_osaka import Kamus, chat, story
 
-FIRST = 109
+FIRST = 121
 ACTIVITY_STAGES = [2, 3, 5, 6, 8, 9, 11, 12]
 # Tahap lama 42..49 (kartu kota Kyoto, n3/kota6.py) dipetakan berurutan ke tahap peta Paw yang punya kegiatan.
 LETTER_STAGE = {42 + i: k for i, k in enumerate(ACTIVITY_STAGES)}

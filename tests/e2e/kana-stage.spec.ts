@@ -536,17 +536,17 @@ for (const partial of [false, true]) {
             .map((q: { answer: string }) => q.answer)
         })
       : []
-    const result = partial ? /^Mulai dari Paw 39$/ : /^Mulai dari awal Hiroshima$/
+    const result = partial ? /^Mulai dari Paw 51$/ : /^Mulai dari awal Hiroshima$/
     await tap(page, 'Lanjut').click()
     await playUntil(page, result, async () => answers.shift() ?? DONT_KNOW)
-    await tap(page, partial ? 'Mulai Paw 39' : 'Mulai Hiroshima').click()
+    await tap(page, partial ? 'Mulai Paw 51' : 'Mulai Hiroshima').click()
     await tap(page, 'Mulai tanpa aksesori').click()
-    const paw = partial ? 'paw-39' : 'paw-19'
+    const paw = partial ? 'paw-51' : 'paw-25'
     await expect(page).toHaveURL(new RegExp(`/pelajaran/${paw}$`))
     const { progress } = await saved(page)
     expect(progress.placement?.result).toBe(paw)
     expect(Object.keys(progress.units).filter((id) => id.startsWith('paw-'))).toHaveLength(
-      partial ? 38 : 18,
+      partial ? 50 : 24,
     )
     expect(progress.units[paw]).toBeUndefined()
   })
