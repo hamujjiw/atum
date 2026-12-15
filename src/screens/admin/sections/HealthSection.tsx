@@ -100,6 +100,11 @@ export function HealthSection() {
 
   return (
     <>
+      {error && (
+        <div className={cx(styles.state, styles.error)} role="alert">
+          Gagal memperbarui status kesehatan. Menampilkan data sebelumnya.
+        </div>
+      )}
       <KpiGrid
         items={[
           {

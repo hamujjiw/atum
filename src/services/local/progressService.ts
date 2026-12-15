@@ -64,7 +64,7 @@ import { contentService, course, kanaTable } from './contentService'
 import { newUser } from './defaults'
 import { store } from './store'
 
-const HISTORY_DAYS = 30
+const HISTORY_DAYS = 95
 
 function countNew(ids: string[]): NewItemCount {
   const count: NewItemCount = { kana: 0, kanji: 0, vocab: 0, pattern: 0 }

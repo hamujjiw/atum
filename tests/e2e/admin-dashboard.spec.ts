@@ -1,7 +1,7 @@
 import { expect, test } from './base'
 
 const NAV_PAGES = [
-  { label: 'Ringkasan', kpiMin: 3, kpiMax: 4 },
+  { label: 'Ringkasan', kpiMin: 3, kpiMax: 5 },
   { label: 'Login', kpiMin: 3, kpiMax: 4 },
   { label: 'Progres', kpiMin: 3, kpiMax: 4 },
   { label: 'Latsol', kpiMin: 3, kpiMax: 4 },
@@ -46,9 +46,15 @@ test.describe('Dashboard Admin (1280 & 375)', () => {
       expect(overflow).toBeLessThanOrEqual(1)
     }
 
-    // Filter global 7 / 30 / 90 hari berlaku lintas halaman.
+    // Filter global 7 / 30 / 90 hari berlaku lintas halaman; Total pengguna terdaftar tetap sama.
+    await nav.getByRole('link', { name: 'Ringkasan' }).click()
+    const totalCard = page.locator('article', { hasText: 'Total pengguna terdaftar' })
+    await expect(totalCard).toContainText('642')
+    await page.getByRole('radio', { name: '7 hari' }).click()
+    await expect(totalCard).toContainText('642')
     await page.getByRole('radio', { name: '90 hari' }).click()
     await expect(page).toHaveURL(/hari=90/)
+    await expect(totalCard).toContainText('642')
     await nav.getByRole('link', { name: 'Login' }).click()
     await expect(page).toHaveURL(/\/login\?hari=90/)
 
@@ -98,5 +104,44 @@ test.describe('Dashboard Admin (1280 & 375)', () => {
     await page.getByRole('button', { name: 'Masuk', exact: true }).click()
     await expect(page.getByRole('heading', { level: 1, name: 'Akses khusus admin' })).toBeVisible()
     await expect(page.getByText('no***@example.com')).toBeVisible()
+  })
+
+  test('Progres memakai batas kota v13 (24 Paw/kota) dan menampilkan peringatan saat gagal memuat ulang data', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.goto('/admin/dashboard/progres')
+
+    await expect(page.getByRole('heading', { level: 1, name: 'Progres' })).toBeVisible()
+    await expect(page.getByText('Okayama, Kobe · Osaka, Kyoto, Nagoya')).toBeVisible()
+
+    const paw21Row = page.locator('table:not(.sr-only) tbody tr', { hasText: 'Paw 21' })
+    await expect(paw21Row).toContainText('Fukuoka')
+    await expect(paw21Row).toContainText('N5')
+
+    const paw39Row = page.locator('table:not(.sr-only) tbody tr', { hasText: 'Paw 39' })
+    await expect(paw39Row).toContainText('Hiroshima')
+    await expect(paw39Row).toContainText('N5')
+
+    const paw52Row = page.locator('table:not(.sr-only) tbody tr', { hasText: 'Paw 52' })
+    await expect(paw52Row).toContainText('Okayama')
+    await expect(paw52Row).toContainText('N4')
+
+    await page.getByRole('radio', { name: 'Soal tersulit' }).click()
+    await expect(
+      page.getByRole('heading', { name: /Butir tersulit \(kumulatif SRS · aktif 30 hari\)/ }),
+    ).toBeVisible()
+    await page.getByRole('radio', { name: 'Paw ditinggalkan' }).click()
+
+    // Saat ganti filter gagal setelah data lama tampil, peringatan tetap muncul dan tidak diam-diam disembunyikan.
+    await page.evaluate(() => window.sessionStorage.setItem('atum:admin-mock-fail', 'progress'))
+    await page.getByRole('radio', { name: '7 hari' }).click()
+    await expect(page.getByRole('alert')).toContainText('Gagal memperbarui data progres')
+    await expect(paw21Row).toBeVisible()
+
+    // Pulih saat permintaan berikutnya berhasil.
+    await page.evaluate(() => window.sessionStorage.removeItem('atum:admin-mock-fail'))
+    await page.getByRole('radio', { name: '90 hari' }).click()
+    await expect(page.getByRole('alert')).toHaveCount(0)
   })
 })

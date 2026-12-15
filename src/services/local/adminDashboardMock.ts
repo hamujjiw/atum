@@ -23,6 +23,16 @@ import {
 const BASE_UTC = Date.UTC(2026, 11, 12, 10, 0, 0)
 const DAY_MS = 24 * 60 * 60 * 1000
 const MOCK_ROLE_KEY = 'atum:admin-mock-role'
+const MOCK_FAIL_KEY = 'atum:admin-mock-fail'
+
+function shouldFailMock(section: string): boolean {
+  try {
+    const raw = window.sessionStorage.getItem(MOCK_FAIL_KEY)
+    return raw === 'all' || raw === section
+  } catch {
+    return false
+  }
+}
 
 function dayIso(offsetDays: number): string {
   return new Date(BASE_UTC - offsetDays * DAY_MS).toISOString().slice(0, 10)
@@ -173,6 +183,7 @@ export function createLocalAdminDashboard(): AdminDashboardService {
     writeTheme: writeStoredDashboardTheme,
 
     async getOverview(days: DaysRange): Promise<OverviewData> {
+      if (shouldFailMock('overview')) throw new Error('Mock overview failure')
       const dailySeries = Array.from({ length: days }, (_, idx) => {
         const offset = days - 1 - idx
         return {
@@ -274,6 +285,7 @@ export function createLocalAdminDashboard(): AdminDashboardService {
     },
 
     async getProgress(days: DaysRange): Promise<ProgressData> {
+      if (shouldFailMock('progress')) throw new Error('Mock progress failure')
       const scale = days === 7 ? 0.55 : days === 90 ? 1.35 : 1
       const byCity = [
         { cityId: 'kana', cityName: 'Kana', level: 'Kana', users: Math.round(124 * scale) },
@@ -324,7 +336,7 @@ export function createLocalAdminDashboard(): AdminDashboardService {
           {
             pawId: 'paw-21',
             pawNum: 21,
-            cityName: 'Hiroshima',
+            cityName: 'Fukuoka',
             level: 'N5',
             stoppedUsers: 18,
             completedUsers: 66,
@@ -333,10 +345,19 @@ export function createLocalAdminDashboard(): AdminDashboardService {
           {
             pawId: 'paw-39',
             pawNum: 39,
-            cityName: 'Okayama',
-            level: 'N4',
+            cityName: 'Hiroshima',
+            level: 'N5',
             stoppedUsers: 11,
             completedUsers: 44,
+            dropPct: 20.0,
+          },
+          {
+            pawId: 'paw-52',
+            pawNum: 52,
+            cityName: 'Okayama',
+            level: 'N4',
+            stoppedUsers: 9,
+            completedUsers: 36,
             dropPct: 20.0,
           },
         ],

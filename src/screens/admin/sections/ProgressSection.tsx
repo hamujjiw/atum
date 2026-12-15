@@ -99,7 +99,7 @@ const HARDEST_COLUMNS: DataColumn<HardestItemRow>[] = [
   },
   {
     key: 'totalAnswers',
-    label: 'Total jawab',
+    label: 'Jawab (kumulatif)',
     align: 'right',
     sortable: true,
     sortValue: (row) => row.totalAnswers,
@@ -107,7 +107,7 @@ const HARDEST_COLUMNS: DataColumn<HardestItemRow>[] = [
   },
   {
     key: 'wrongAnswers',
-    label: 'Salah',
+    label: 'Salah (kumulatif)',
     align: 'right',
     sortable: true,
     sortValue: (row) => row.wrongAnswers,
@@ -174,6 +174,11 @@ export function ProgressSection() {
 
   return (
     <>
+      {error && (
+        <div className={cx(styles.state, styles.error)} role="alert">
+          Gagal memperbarui data progres. Menampilkan data sebelumnya.
+        </div>
+      )}
       <KpiGrid
         items={[
           {
@@ -190,7 +195,7 @@ export function ProgressSection() {
           {
             label: 'Pengguna N4 · N3',
             value: `${fmtNum(data.n4Learners)} · ${fmtNum(data.n3Learners)}`,
-            sub: 'Okayama, Kobe · Osaka, Nagoya',
+            sub: 'Okayama, Kobe · Osaka, Kyoto, Nagoya',
             tone: 'success',
           },
           {
@@ -232,7 +237,7 @@ export function ProgressSection() {
       ) : (
         <DataTable
           key="hardest"
-          title="Butir dengan tingkat salah tertinggi"
+          title={`Butir tersulit (kumulatif SRS · aktif ${days} hari)`}
           headerExtra={modeToggle}
           columns={HARDEST_COLUMNS}
           rows={data.hardestItems}

@@ -9,6 +9,7 @@ import { completeKanaPreparation } from '../local/progressService'
 import { initialState, migrate, store } from '../local/store'
 import type { AppState, Provider, SrsDoc, UserDoc } from '../types'
 import type { SupabaseClient } from './client'
+import { reportSyncError } from './errorReport'
 import type { Json } from './database'
 
 /** Penanda di perangkat: akun yang tersambung dan apakah ada perubahan yang belum terkirim. */
@@ -359,8 +360,9 @@ export function createSync(supabase: SupabaseClient) {
     let remote: Remote | null
     try {
       remote = await pull(uid)
-    } catch {
-      return // Offline: tetap ditandai belum terkirim.
+    } catch (err) {
+      reportSyncError(err)
+      return // Offline atau gagal jaringan: tetap ditandai belum terkirim.
     }
     const local = store.getState()
     if (mine !== epoch || connectedUid !== uid || local.auth.uid !== uid || !local.user) return
@@ -385,7 +387,8 @@ export function createSync(supabase: SupabaseClient) {
     if (!remote || sentOf(rows) !== remote.sent) {
       try {
         await push(rows)
-      } catch {
+      } catch (err) {
+        reportSyncError(err)
         return
       }
     }
@@ -442,7 +445,8 @@ export function createSync(supabase: SupabaseClient) {
       }
       if (next.user) await push(rowsOf(uid, next))
       if (readMeta()?.uid === uid) markBase(uid, next, false)
-    } catch {
+    } catch (err) {
+      reportSyncError(err)
       // Tetap ditandai belum terkirim, tapi isinya sudah tidak ada di perangkat.
     }
   }

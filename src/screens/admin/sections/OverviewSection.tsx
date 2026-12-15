@@ -77,8 +77,18 @@ export function OverviewSection() {
 
   return (
     <>
+      {error && (
+        <div className={cx(styles.state, styles.error)} role="alert">
+          Gagal memperbarui data ringkasan. Menampilkan data sebelumnya.
+        </div>
+      )}
       <KpiGrid
         items={[
+          {
+            label: 'Total pengguna terdaftar',
+            value: fmtNum(data.totalAccounts),
+            sub: 'Semua akun · tetap di semua rentang',
+          },
           {
             label: 'Aktif harian (DAU)',
             value: fmtNum(data.dau),
@@ -88,7 +98,7 @@ export function OverviewSection() {
           {
             label: 'Pendaftar baru',
             value: fmtNum(data.newSignups),
-            sub: `${days} hari · total ${fmtNum(data.totalAccounts)} akun`,
+            sub: `${days} hari terakhir`,
           },
           {
             label: 'Retensi hari ke-1',

@@ -94,6 +94,11 @@ export function SaweriaSection() {
 
   return (
     <>
+      {error && (
+        <div className={cx(styles.state, styles.error)} role="alert">
+          Gagal memperbarui data Saweria. Menampilkan data sebelumnya.
+        </div>
+      )}
       <KpiGrid
         items={[
           {
