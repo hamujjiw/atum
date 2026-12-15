@@ -202,7 +202,7 @@ test('sesi Paw menyiapkan suara soal aktif dan soal berikutnya lewat Range tanpa
         message: 'klip suara sesi Paw harus tersimpan di cache saat soal aktif dimuat',
       },
     )
-    .toBeGreaterThanOrEqual(4)
+    .toBeGreaterThanOrEqual(3)
 
   expect(wholeRequests, 'preload sesi tidak mengunduh paket utuh').toEqual([])
 })

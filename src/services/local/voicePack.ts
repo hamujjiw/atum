@@ -241,17 +241,59 @@ export interface ClipRef {
 
 const PARALLEL = 4
 const waiting: string[] = []
+const wantDecode = new Map<string, AudioContext>()
 let active = 0
+
+function decodeKey(context: AudioContext, key: string): Promise<Clip | null> {
+  let buffer = decoded.get(key)
+  if (!buffer) {
+    // decodeAudioData melepas isi ArrayBuffer-nya, jadi yang didekode salinannya.
+    buffer = clipData(key).then((data) =>
+      data ? context.decodeAudioData(data.slice(0)).catch(() => null) : null,
+    )
+    decoded.set(key, buffer)
+    void buffer.then((result) => {
+      if (!result) decoded.delete(key)
+    })
+  }
+  return buffer.then((result) => {
+    if (!result) return null
+    let clip = playable.get(key)
+    if (!clip) {
+      clip = { buffer: result, start: speechStart(result.getChannelData(0), result.sampleRate) }
+      playable.set(key, clip)
+    }
+    return clip
+  })
+}
 
 function pump() {
   while (active < PARALLEL && waiting.length > 0) {
     const key = waiting.shift() as string
-    if (bytes.has(key)) continue
+    if (bytes.has(key)) {
+      const ctx = wantDecode.get(key)
+      if (ctx) {
+        wantDecode.delete(key)
+        if (ctx.state !== 'closed' && !playable.has(key) && !decoded.has(key)) {
+          void decodeKey(ctx, key)
+        }
+      }
+      continue
+    }
     active += 1
-    void clipData(key).finally(() => {
-      active -= 1
-      pump()
-    })
+    void clipData(key)
+      .then((data) => {
+        const ctx = wantDecode.get(key)
+        if (!ctx) return
+        wantDecode.delete(key)
+        if (data && ctx.state !== 'closed' && !playable.has(key) && !decoded.has(key)) {
+          void decodeKey(ctx, key)
+        }
+      })
+      .finally(() => {
+        active -= 1
+        pump()
+      })
   }
 }
 
@@ -319,40 +361,30 @@ export function clipBuffer(
   // Klip aktif yang diketuk pengguna selalu memotong antrean preload latar.
   const queued = waiting.indexOf(key)
   if (queued >= 0) waiting.splice(queued, 1)
-  let buffer = decoded.get(key)
-  if (!buffer) {
-    // decodeAudioData melepas isi ArrayBuffer-nya, jadi yang didekode salinannya.
-    buffer = clipData(key).then((data) =>
-      data ? context.decodeAudioData(data.slice(0)).catch(() => null) : null,
-    )
-    decoded.set(key, buffer)
-    void buffer.then((result) => {
-      if (!result) decoded.delete(key)
-    })
-  }
-  return buffer.then((result) => {
-    if (!result) return null
-    let clip = playable.get(key)
-    if (!clip) {
-      clip = { buffer: result, start: speechStart(result.getChannelData(0), result.sampleRate) }
-      playable.set(key, clip)
-    }
-    return clip
-  })
+  wantDecode.delete(key)
+  return decodeKey(context, key)
 }
 
 /**
  * Pra-dekode beberapa klip terdepan ke AudioBuffer sehingga ketukan pertama langsung berbunyi 0 ms
- * tanpa menunggu decodeAudioData di tengah interaksi.
+ * tanpa menunggu decodeAudioData di tengah interaksi. Klip yang belum diunduh tetap menunggu giliran
+ * antrean preload (maksimal 4 paralel) agar tidak berebut koneksi dengan klip yang diketuk pengguna.
  */
 export function predecodeVoice(context: AudioContext, clips: Iterable<ClipRef>, limit = 5) {
   let count = 0
   for (const { text, slow = false, speaker } of clips) {
     if (count >= limit) break
     const key = voiceKey(text, slow, speaker)
-    if (!index?.clips[key]) continue
+    const range = index?.clips[key]
+    if (!range) continue
     count += 1
     if (playable.has(key) || decoded.has(key)) continue
-    void clipBuffer(context, text, slow, speaker)
+    if (bytes.has(key) || packs.has(range[0])) {
+      void decodeKey(context, key)
+      continue
+    }
+    wantDecode.set(key, context)
+    if (!waiting.includes(key)) waiting.push(key)
   }
+  pump()
 }
