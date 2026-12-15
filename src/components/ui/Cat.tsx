@@ -1,6 +1,5 @@
-import type { CatMood, CatReaction } from '@/domain/mascot'
+import type { CatExpression, CatFacing, CatMood, CatReaction, MascotId } from '@/domain/mascot'
 import type { SetId } from '@/domain/costume'
-import type { MascotId } from '@/domain/mascot'
 import type { WearableOutfit } from '@/domain/outfit'
 import type { CatLook } from '@/domain/catLook'
 import { useCatLook, useMascot, useWear } from '@/hooks/useMascot'
@@ -11,6 +10,10 @@ import styles from './Cat.module.css'
 
 interface CatProps {
   mood?: CatMood
+  /** Ekspresi wajah 2D anime tertentu; bila kosong mengikuti mood atau reaction. */
+  expression?: CatExpression
+  /** Arah hadap 2D alami (misalnya kiri/kanan saat dua kucing mengobrol). */
+  facing?: CatFacing
   reaction?: CatReaction
   /** Kucing tertentu. Tanpa ini, dipakai kucing yang diadopsi pengguna beserta kostumnya. */
   mascot?: MascotId
@@ -35,6 +38,8 @@ interface CatProps {
 
 export function Cat({
   mood = 'idle',
+  expression,
+  facing = 'front',
   reaction,
   mascot,
   wear,
@@ -59,6 +64,8 @@ export function Cat({
       <CatRig
         mascot={mascot ?? adopted}
         mood={mood}
+        expression={expression}
+        facing={facing}
         reaction={reaction}
         look={applied}
         alt={label ?? t.cat.mood[mood]}

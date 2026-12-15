@@ -86,7 +86,7 @@ function ReviewPanel({ onOpenLatsol }: { onOpenLatsol: () => void }) {
       {all.length === 0 ? (
         <section className={styles.empty} aria-labelledby="empty-review-title">
           <span className={styles.emptyScene}>
-            <Cat mascot="ace" mood="happy" size={112} label="" />
+            <Cat mascot="ace" mood="wave" expression="wink" size={112} label="" />
             <Icon name="book" size={32} className={styles.sceneBadge} />
           </span>
           <h2 id="empty-review-title" className={styles.summaryCount}>

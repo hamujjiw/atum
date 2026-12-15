@@ -156,7 +156,7 @@ export function KanaFlashChallenge() {
         <div className={styles.intro}>
           <section className={styles.introCard} aria-labelledby="kana-flash-intro-title">
             <div className={styles.introMascot}>
-              <Cat mascot="ace" mood="happy" size={104} label="" />
+              <Cat mascot="ace" mood="walk" expression="fired" size={104} label="" />
               <span className={styles.boltBadge} aria-hidden="true">
                 <Icon name="bolt" size={18} />
               </span>

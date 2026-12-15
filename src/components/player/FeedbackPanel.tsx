@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Button, Cat, Icon } from '@/components/ui'
+import type { CatExpression } from '@/domain/mascot'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
 import styles from './Player.module.css'
+
+const OK_EXPRESSIONS: readonly CatExpression[] = ['happy', 'wink', 'smug', 'starry']
+const BAD_EXPRESSIONS: readonly CatExpression[] = ['shock', 'shy', 'dizzy']
 
 interface FeedbackPanelProps {
   correct: boolean
@@ -67,6 +71,11 @@ export function FeedbackPanel({
             <Cat
               key={`${correct}-${replay}`}
               mood={correct ? 'happy' : 'sad'}
+              expression={
+                correct
+                  ? OK_EXPRESSIONS[replay % OK_EXPRESSIONS.length]
+                  : BAD_EXPRESSIONS[replay % BAD_EXPRESSIONS.length]
+              }
               reaction={correct ? 'correct' : 'wrong'}
               size="100%"
               label=""

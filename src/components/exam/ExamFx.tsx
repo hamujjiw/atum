@@ -151,7 +151,12 @@ export function ResultHero({
         )}
         {!sample && (
           <span className={styles.heroCat} data-share-cat>
-            <Cat mood={passed ? 'cheer' : 'wave'} size="100%" label="" />
+            <Cat
+              mood={passed ? 'cheer' : 'wave'}
+              expression={passed ? 'starry' : 'fired'}
+              size="100%"
+              label=""
+            />
           </span>
         )}
       </div>

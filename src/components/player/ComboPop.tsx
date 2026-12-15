@@ -414,7 +414,15 @@ export function ComboPop({ page, wear: shown, onDone }: ComboPopProps) {
           <span className={styles.groundShadow} />
 
           <span className={styles.catWrap}>
-            <Cat wear={wear} mood="cheer" reaction="combo" size="100%" headband={!wear} label="" />
+            <Cat
+              wear={wear}
+              mood="cheer"
+              expression="starry"
+              reaction="combo"
+              size="100%"
+              headband={!wear}
+              label=""
+            />
           </span>
         </div>
       </div>

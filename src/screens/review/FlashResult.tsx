@@ -23,7 +23,12 @@ export function FlashResult({
       <div className={styles.resultBody}>
         <div className={styles.resultStage}>
           <Sparkburst />
-          <Cat mood={outcome.record ? 'cheer' : 'happy'} size={132} label="" />
+          <Cat
+            mood={outcome.record ? 'cheer' : 'happy'}
+            expression={outcome.record ? 'smug' : 'happy'}
+            size={132}
+            label=""
+          />
         </div>
         <span className={styles.kicker}>
           {outcome.record ? t.review.flash.recordTitle : t.review.flash.doneTitle}

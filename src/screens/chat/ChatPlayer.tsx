@@ -298,6 +298,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
                   mascot={partner}
                   outfit={wear(turn.outfits?.them)}
                   mood={entering ? 'cheer' : moodOf('them')}
+                  facing="right"
                   talking={speaking && speaker === 'them' && phase === 'answering'}
                   size="var(--cat-fit)"
                   label=""
@@ -317,6 +318,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
                 <Cat
                   outfit={wear(turn.outfits?.me)}
                   mood={moodOf('me')}
+                  facing="left"
                   talking={speaking && speaker === 'me' && phase === 'answering'}
                   size="var(--cat-fit)"
                   label=""

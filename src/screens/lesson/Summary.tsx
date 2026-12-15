@@ -321,7 +321,7 @@ export function Banner({
             </span>
           ) : (
             <span className={styles.bannerJump}>
-              <Cat mood="cheer" size="100%" label="" />
+              <Cat mood="cheer" expression="starry" size="100%" label="" />
             </span>
           )}
         </span>

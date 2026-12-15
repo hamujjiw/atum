@@ -29,7 +29,20 @@ export function CostumeReward({
       illustration={
         item ? (
           <span className={cx(styles.frame, tier && styles[`frame_${tier}`])}>
-            <Cat wear={item} animated={false} size={160} label="" />
+            <Cat
+              wear={item}
+              mood="happy"
+              expression={
+                tier === 'eksklusif' || tier === 'langka'
+                  ? 'starry'
+                  : tier === 'spesial'
+                    ? 'smug'
+                    : 'happy'
+              }
+              animated={false}
+              size={160}
+              label=""
+            />
           </span>
         ) : undefined
       }
