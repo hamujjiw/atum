@@ -10,7 +10,7 @@ import type {
   Question,
   TraceQuestion,
 } from './content'
-import { KANJI_GROUPS } from './confusable'
+import { KANJI_GROUPS, orderConfusableTargets, rememberConfusableTargets } from './confusable'
 import { FLASH_MIN_WORDS } from './flash'
 import { hasKanji } from './hints'
 import { kanjiGlyphReading } from './kanjiGlyph'
@@ -469,15 +469,18 @@ export function planKanjiConfusableSession(
     }
   }
 
-  const ranked = [...groupsById.values()].sort((left, right) => {
-    const a = srs[left.item.id]
-    const b = srs[right.item.id]
-    return (a?.lvl ?? 0) - (b?.lvl ?? 0) || (b?.ng ?? 0) - (a?.ng ?? 0)
-  })
+  const ordered = orderConfusableTargets(
+    'kanji',
+    [...groupsById.values()],
+    srs,
+    CONFUSABLE_SIZE,
+    (entry) => entry.item.id,
+  )
 
   const words = new Set(Object.values(dictionary).map((entry) => entry.jp))
   const questions: ChoiceQuestionL04[] = []
-  for (const { item, groups: own } of shuffle(ranked).slice(0, CONFUSABLE_SIZE)) {
+  for (const { item, groups: own } of ordered) {
+    if (questions.length >= CONFUSABLE_SIZE) break
     const prompt = confusablePrompt(item)
     // Pengecoh yang ikut membentuk kata asli di kotak kosong (□い: 近い dan 遠い) membuat soal punya dua jawaban.
     const blank = prompt.audioText ? prompt.jp : undefined
@@ -500,7 +503,13 @@ export function planKanjiConfusableSession(
       items: [item.id],
     })
   }
-  return { questions, freshIds: [] }
+  rememberConfusableTargets(
+    'kanji',
+    questions.flatMap((q) => q.items),
+    groupsById.size,
+    CONFUSABLE_SIZE,
+  )
+  return { questions: shuffle(questions), freshIds: [] }
 }
 
 /**

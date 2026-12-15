@@ -1,8 +1,12 @@
 import type { ChoiceQuestionL02, ChoiceQuestionL10, Item, MatchQuestion, Question } from './content'
 import {
   centralChoice,
+  confusableWordDisplay,
+  findConfusableWordClusters,
   findConfusableWordPairs,
   kanaVariants,
+  orderConfusableTargets,
+  rememberConfusableTargets,
   soundKey,
   type ConfusableWordPair,
 } from './confusable'
@@ -81,23 +85,90 @@ interface WordPlan {
   freshIds: string[]
 }
 
+/**
+ * Kata kurikulum yang sudah dipelajari, satu perwakilan per bunyi (`soundKey`) agar kata lama dan kata Paw
+ * yang bacaannya sama (mis. いいえ atau きた) tidak muncul berulang di sesi Kata mirip yang sama.
+ */
+function learnedConfusableWords(progress: Record<string, SrsItem>, words: readonly Item[]): Item[] {
+  const bySound = new Map<string, Item>()
+  for (const item of words) {
+    if (item.type !== 'vocab' || !progress[item.id]) continue
+    const display = confusableWordDisplay(item)
+    if (!display) continue
+    const key = soundKey(display)
+    const prev = bySound.get(key)
+    if (!prev) {
+      bySound.set(key, item)
+      continue
+    }
+    const prevSrs = progress[prev.id]
+    const nextSrs = progress[item.id]
+    const nextBetter =
+      (nextSrs?.lvl ?? 0) < (prevSrs?.lvl ?? 0) ||
+      ((nextSrs?.lvl ?? 0) === (prevSrs?.lvl ?? 0) && (nextSrs?.last ?? 0) < (prevSrs?.last ?? 0))
+    if (nextBetter) bySound.set(key, item)
+  }
+  return [...bySound.values()]
+}
+
 /** Pasangan kata kurikulum yang sudah dipelajari dan kananya hanya beda satu ciri. */
 export function wordConfusablePairs(
   progress: Record<string, SrsItem>,
   words: readonly Item[],
 ): ConfusableWordPair[] {
-  const learned = words.filter((item) => item.type === 'vocab' && Boolean(progress[item.id]))
-  return findConfusableWordPairs(learned)
+  return findConfusableWordPairs(learnedConfusableWords(progress, words))
+}
+
+/** Pilihan soal Kata mirip dari gugus 1 huruf kana yang seluruh anggotanya kata nyata yang sudah dipelajari. */
+function clusterConfusableChoices(
+  item: Item,
+  clusters: readonly Item[][],
+): { answer: string; set: string[] } | null {
+  const answer = confusableWordDisplay(item)
+  if (!answer) return null
+  const answerKey = soundKey(answer)
+  for (const cluster of shuffle(clusters)) {
+    const mates = shuffle(
+      cluster
+        .filter((mate) => mate.id !== item.id)
+        .map((mate) => confusableWordDisplay(mate))
+        .filter((text) => Boolean(text) && soundKey(text) !== answerKey),
+    )
+    const uniqueMates: string[] = []
+    const seenKeys = new Set([answerKey])
+    for (const text of mates) {
+      const key = soundKey(text)
+      if (seenKeys.has(key)) continue
+      seenKeys.add(key)
+      uniqueMates.push(text)
+    }
+    if (uniqueMates.length < 2) continue
+    // Coba 4 pilihan dulu (3 pengecoh nyata), lalu 3 pilihan (2 pengecoh nyata), tetap hindari centralChoice.
+    for (const take of [3, 2]) {
+      if (uniqueMates.length < take) continue
+      const limit = Math.min(uniqueMates.length, 6)
+      for (let start = 0; start <= limit - take; start += 1) {
+        const set = [answer, ...uniqueMates.slice(start, start + take)]
+        if (!centralChoice(answer, set)) return { answer, set }
+      }
+    }
+  }
+  return null
 }
 
 export function wordConfusableAvailable(
   progress: Record<string, SrsItem>,
   words: readonly Item[],
 ): boolean {
-  // Sama dengan penyusun sesinya: berhenti pada pasangan pertama yang valid menjadi soal 3+ pilihan.
-  const pairs = wordConfusablePairs(progress, words)
-  for (const { a, b } of pairs) {
+  const learned = learnedConfusableWords(progress, words)
+  // Sama dengan penyusun sesinya: berhenti pada pasangan/gugus pertama yang valid menjadi soal 3+ pilihan.
+  for (const { a, b } of findConfusableWordPairs(learned)) {
     if (confusableChoices(a, [b]) || confusableChoices(b, [a])) return true
+  }
+  for (const cluster of findConfusableWordClusters(learned)) {
+    for (const item of cluster) {
+      if (clusterConfusableChoices(item, [cluster])) return true
+    }
   }
   return false
 }
@@ -130,47 +201,104 @@ function confusableChoices(item: Item, mates: Item[]): { answer: string; set: st
 }
 
 /**
- * Sesi Kata mirip: putar suara satu kata lalu pilih kata yang benar dari pasangannya.
- * Tanpa pasangan yang sudah dipelajari, mengembalikan daftar kosong (tidak pernah mengisi pengecoh acak).
+ * Sesi Kata mirip: putar suara satu kata lalu pilih kata yang benar dari pasangan atau gugus miripnya.
+ * Mengutamakan pasangan satu ciri bunyi (vokal panjang, っ, tenten/maru, ゃゅょ) lalu melengkapi variasi
+ * dari gugus pasangan minimal 1 huruf kana yang semuanya kata nyata yang sudah dipelajari.
+ * Tanpa pasangan/gugus yang sudah dipelajari, mengembalikan daftar kosong (tidak pernah mengisi pengecoh acak).
  */
 export function planWordConfusableSession(
   progress: Record<string, SrsItem>,
   words: readonly Item[],
 ): WordPlan {
-  const pairs = wordConfusablePairs(progress, words)
-  if (pairs.length === 0) return { questions: [], freshIds: [] }
+  const learned = learnedConfusableWords(progress, words)
+  const pairs = findConfusableWordPairs(learned)
+  const clusters = findConfusableWordClusters(learned)
+  if (pairs.length === 0 && clusters.length === 0) return { questions: [], freshIds: [] }
 
-  const partners = new Map<string, { item: Item; mates: Item[] }>()
-  const addEdge = (from: Item, to: Item) => {
-    const entry = partners.get(from.id) ?? { item: from, mates: [] }
-    if (!entry.mates.some((mate) => mate.id === to.id)) entry.mates.push(to)
-    partners.set(from.id, entry)
+  type Entry = { item: Item; mates: Item[]; clusters: Item[][] }
+  const entriesById = new Map<string, Entry>()
+  const ensure = (item: Item) => {
+    let entry = entriesById.get(item.id)
+    if (!entry) {
+      entry = { item, mates: [], clusters: [] }
+      entriesById.set(item.id, entry)
+    }
+    return entry
   }
   for (const { a, b } of pairs) {
-    addEdge(a, b)
-    addEdge(b, a)
+    const left = ensure(a)
+    if (!left.mates.some((mate) => mate.id === b.id)) left.mates.push(b)
+    const right = ensure(b)
+    if (!right.mates.some((mate) => mate.id === a.id)) right.mates.push(a)
+  }
+  for (const cluster of clusters) {
+    for (const item of cluster) ensure(item).clusters.push(cluster)
   }
 
-  const ordered = [...partners.values()].sort((left, right) => {
-    const a = progress[left.item.id]
-    const b = progress[right.item.id]
-    return (a?.lvl ?? 0) - (b?.lvl ?? 0) || (b?.ng ?? 0) - (a?.ng ?? 0)
-  })
+  const allEntries = [...entriesById.values()]
+  const ordered = orderConfusableTargets(
+    'word',
+    allEntries,
+    progress,
+    CONFUSABLE_SIZE,
+    (entry) => entry.item.id,
+  )
 
-  const questions: ChoiceQuestionL02[] = []
-  for (const entry of shuffle(ordered).slice(0, CONFUSABLE_SIZE)) {
-    const choices = confusableChoices(entry.item, entry.mates)
-    if (!choices) continue
-    questions.push({
+  const makeQuestion = (entry: Entry, strictOnly = false): ChoiceQuestionL02 | null => {
+    const choices =
+      entry.mates.length > 0
+        ? (confusableChoices(entry.item, entry.mates) ??
+          (strictOnly ? null : clusterConfusableChoices(entry.item, entry.clusters)))
+        : strictOnly
+          ? null
+          : clusterConfusableChoices(entry.item, entry.clusters)
+    if (!choices) return null
+    return {
       id: nextId(),
       type: 'L02',
       audioText: entry.item.audioText || entry.item.kana || entry.item.jp,
       choices: shuffle(choices.set),
       answer: choices.answer,
       items: [entry.item.id],
-    })
+    }
   }
-  return { questions, freshIds: [] }
+
+  const questions: ChoiceQuestionL02[] = []
+  const usedIds = new Set<string>()
+  let hasLeadStrict = false
+  // Utamakan satu soal dari pasangan ketat 1 ciri bunyi di awal bila tersedia, lalu campur sisanya
+  // mengikuti urutan rotasi agar setiap sesi terasa beragam dan tetap menonjolkan kontras bunyi inti.
+  for (const entry of ordered) {
+    if (entry.mates.length === 0) continue
+    const first = makeQuestion(entry, true)
+    if (first) {
+      questions.push(first)
+      usedIds.add(entry.item.id)
+      hasLeadStrict = true
+      break
+    }
+  }
+
+  for (const entry of ordered) {
+    if (questions.length >= CONFUSABLE_SIZE) break
+    if (usedIds.has(entry.item.id)) continue
+    const question = makeQuestion(entry)
+    if (!question) continue
+    questions.push(question)
+    usedIds.add(entry.item.id)
+  }
+
+  const finalQuestions =
+    questions.length > 1 && hasLeadStrict
+      ? [questions[0]!, ...shuffle(questions.slice(1))]
+      : questions
+  rememberConfusableTargets(
+    'word',
+    finalQuestions.flatMap((q) => q.items),
+    allEntries.length,
+    CONFUSABLE_SIZE,
+  )
+  return { questions: finalQuestions, freshIds: [] }
 }
 
 /**
