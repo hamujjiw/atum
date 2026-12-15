@@ -41,7 +41,18 @@ export function PatternBoard() {
   const [open, setOpen] = useState<PawPattern | null>(null)
   const [loaded, setLoaded] = useState<{ id: string; detail: PawPatternDetail | null } | null>(null)
 
+  const learnedCities = useMemo(() => {
+    const cities = new Set<string>()
+    for (const section of pawPatternSections) {
+      if (section.patterns.some((entry) => isPatternLearned(progress, entry, allLearned))) {
+        cities.add(section.city)
+      }
+    }
+    return cities
+  }, [progress, allLearned])
+
   const { value, city, upcomingLevel, picker } = useCollectionCity({
+    learnedCities,
     onCityChange: () => {
       setQuery('')
       setShowUpcoming(false)

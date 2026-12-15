@@ -7,8 +7,14 @@ import {
   UPCOMING_LEVELS,
   type UpcomingLevel,
 } from '@/domain/city'
+import {
+  defaultCollectionCityForLevel,
+  resolveCollectionCity,
+  type CollectionCityOption,
+} from '@/domain/collectionCity'
 import { course } from '@/services/local/contentService'
 import { t } from '@/strings'
+import { useAppState } from './useAppState'
 import { useOpenCities } from './useOpenCities'
 
 const cities = citiesOf(course)
@@ -25,15 +31,25 @@ export interface CitySignOption extends SegmentedOption<string> {
 export function useCollectionCity({
   previewKobe = false,
   stampedCities,
+  learnedCities,
   onCityChange,
 }: {
   previewKobe?: boolean
   stampedCities?: ReadonlySet<string>
+  learnedCities?: ReadonlySet<string>
   onCityChange?: () => void
 } = {}) {
+  const { auth, user, demo } = useAppState()
   const { open, current } = useOpenCities()
-  const [selected, setSelected] = useState<string>()
-  const [upcoming, setUpcoming] = useState<UpcomingLevel | null>(null)
+  // Kunci akun agar pilihan kota/level manual satu akun tidak pernah terbawa ke akun lain.
+  const accountKey = `${auth.status}:${auth.uid ?? ''}:${user?.email ?? ''}:${user?.createdAt ?? ''}:${user?.displayName ?? ''}:${demo.admin ? '1' : '0'}`
+  const [selectedState, setSelectedState] = useState<{ account: string; city: string } | null>(null)
+  const [upcomingState, setUpcomingState] = useState<{
+    account: string
+    level: UpcomingLevel
+  } | null>(null)
+  const selected = selectedState?.account === accountKey ? selectedState.city : undefined
+  const upcoming = upcomingState?.account === accountKey ? upcomingState.level : null
   const options: CitySignOption[] = cities
     .filter((city) => open.has(city.id) || city.id === 'kobe' || stampedCities?.has(city.id))
     .map((city) => ({
@@ -51,10 +67,19 @@ export function useCollectionCity({
   const openLevels = new Set([...open, ...(stampedCities ?? [])].map(levelOf))
   const canSelect = (option: SegmentedOption<string>) =>
     !option.disabled && openLevels.has(levelOf(option.value))
-  const value =
-    selected && options.some((option) => option.value === selected && canSelect(option))
-      ? selected
-      : current
+  const resolvedOptions: CollectionCityOption[] = options.map((option) => ({
+    value: option.value,
+    level: levelOf(option.value),
+    open: open.has(option.value),
+    selectable: canSelect(option),
+  }))
+  const value = resolveCollectionCity({
+    options: resolvedOptions,
+    currentCity: current,
+    selectedCity: selected,
+    learnedCities,
+    stampedCities,
+  })
   const level = levelOf(value)
   const activeLevel = upcoming ?? level
   const levels: SegmentedOption<string>[] = [
@@ -72,30 +97,31 @@ export function useCollectionCity({
   const selectCity = (next: string) => {
     if (!options.some((option) => option.value === next && canSelect(option))) return
     const changed = next !== value
-    setUpcoming(null)
+    setUpcomingState(null)
+    // Simpan pilihan manual meski sama dengan nilai bawaan saat ini agar pilihan tidak bergeser
+    // bila progres/kota aktif berubah sesudahnya.
+    setSelectedState({ account: accountKey, city: next })
     if (!changed) return
-    setSelected(next)
     onCityChange?.()
   }
   const selectLevel = (next: string) => {
     if (isUpcomingLevel(next)) {
       if (upcoming === next) return
-      setUpcoming(next)
+      setUpcomingState({ account: accountKey, level: next })
       return
     }
     if (!openLevels.has(next)) return
     if (next === level) {
-      if (upcoming !== null) setUpcoming(null)
+      if (upcoming !== null) setUpcomingState(null)
       return
     }
-    const to =
-      levelOf(current) === next
-        ? current
-        : (options.find((option) => open.has(option.value) && levelOf(option.value) === next)
-            ?.value ??
-          options.find(
-            (option) => stampedCities?.has(option.value) && levelOf(option.value) === next,
-          )?.value)
+    const to = defaultCollectionCityForLevel(
+      resolvedOptions,
+      next,
+      current,
+      learnedCities,
+      stampedCities,
+    )
     if (to) selectCity(to)
   }
   return {

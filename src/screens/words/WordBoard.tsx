@@ -7,7 +7,12 @@ import { BottomSheet, Button, Icon, Jp } from '@/components/ui'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { exerciseSpelling, learnedKanjiOf } from '@/domain/exerciseDisplay'
 import { flashAvailable } from '@/domain/flash'
-import { pawWordCount, visiblePawWordSections, type PawWord } from '@/domain/pawWords'
+import {
+  pawWordCount,
+  pawWordSections,
+  visiblePawWordSections,
+  type PawWord,
+} from '@/domain/pawWords'
 import { MASTERED_LEVEL } from '@/domain/srs'
 import { wordConfusableAvailable } from '@/domain/wordSession'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
@@ -52,13 +57,20 @@ export function WordBoard() {
   const record = (id: string) => srs.items[id]
   const introduced = (id: string) => Boolean(srs.items[id])
   const learnedKanji = useMemo(() => learnedKanjiOf(srs.items), [srs.items])
+  const learnedCities = useMemo(() => {
+    const cities = new Set<string>()
+    for (const section of pawWordSections) {
+      if (section.words.some((word) => Boolean(srs.items[word.id]))) cities.add(section.city)
+    }
+    return cities
+  }, [srs.items])
   const {
     open: openCities,
     value,
     city,
     upcomingLevel,
     picker,
-  } = useCollectionCity({ onCityChange: () => setShowAll(false) })
+  } = useCollectionCity({ learnedCities, onCityChange: () => setShowAll(false) })
   const { shown, hidden } = visiblePawWordSections(progress, introduced, value, showAll)
   const { introduced: learned, total } = pawWordCount(new Set([value]), srs.items)
   const collected = pawWordCount(openCities, srs.items).introduced
