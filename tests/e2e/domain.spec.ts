@@ -2368,6 +2368,15 @@ test('latihan mirip (hiragana, katakana, kanji, kotoba): berotasi antar sesi tan
     expect(b.size).toBeGreaterThanOrEqual(6)
     const overlap = [...a].filter((id) => b.has(id)).length
     expect(overlap, `Tumpang tindih ${script} terlalu besar: ${overlap}`).toBeLessThanOrEqual(2)
+    // Soal pasangkan (L05) juga mengikuti huruf fokus sesi yang sudah dirotasi.
+    for (const [plan, ids] of [
+      [s1, a],
+      [s2, b],
+    ] as const) {
+      const match = plan.questions.find((q) => q.type === 'L05')
+      expect(match).toBeDefined()
+      if (match) expect(match.items.every((id) => ids.has(id))).toBe(true)
+    }
   }
 
   // 2. Kanji mirip: Fukuoka saja sudah punya kelompok mirip, dan 2 sesi N5 beruntun berotasi tanpa mengulang sama.

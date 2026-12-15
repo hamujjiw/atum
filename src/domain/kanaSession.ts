@@ -460,7 +460,7 @@ function kanaConfusableQuestions(
     }
   })
 
-  const matchCandidates = shuffle([...primary, ...ordered.slice(targetCount)])
+  const matchCandidates = shuffle(primary)
   const matchPool = pickMatchItems(
     matchCandidates.slice(0, MATCH_PAIRS),
     pool,
