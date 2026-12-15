@@ -133,9 +133,12 @@ export function ChoiceExercise({
       )) ||
     (kanjiDrill && choices.every((choice) => [...choice].length === 1))
   const introducing = hintIds.length > 0
+  const kanaGrid = grid && (question.type === 'L01' || question.type === 'L02' || kanaPick)
   // Ukuran huruf tiap pilihan dari jumlah hurufnya sendiri (Pedoman tata letak soal, bagian 4); kotaknya seragam.
   const { column } = useViewport()
-  const jpChoices = choices.filter((choice) => isJapanese(choice) && !kanaTexts.has(choice))
+  const jpChoices = choices.filter(
+    (choice) => isJapanese(choice) && !(kanaGrid && kanaTexts.has(choice)),
+  )
   const choiceSizeOf = useChoiceSizes(grid || fillGrid || picture ? 'card' : 'list', jpChoices)
   const promptSize = useChoiceSize('learn', question.type === 'L01' ? [question.prompt.jp] : [])
   const fillWidest = isFill
@@ -308,9 +311,7 @@ export function ChoiceExercise({
         : mixedParts(choice).map((part, index) =>
             part.jp ? <Jp key={index}>{part.text}</Jp> : part.text,
           )
-    const kanaDrill =
-      (question.type === 'L01' || question.type === 'L02' || kanaPick) && kanaTexts.has(choice)
-    if (kanaDrill) return choice
+    if (kanaGrid && kanaTexts.has(choice)) return choice
     const kanjiPick = kanjiDrill && question.type === 'L04' && !question.reading
     return (
       <HintText

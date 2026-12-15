@@ -182,3 +182,58 @@ test('kata mirip dan pintasan kilat kata di tab Kata: pengecoh ketat dari pasang
   await expect(page).toHaveURL(/\/ulangan\/kilat$/)
   await expect(page.getByRole('button', { name: 'Mulai', exact: true })).toBeVisible()
 })
+
+test('ukuran huruf pilihan Kata mirip seragam saat mencampur 1 huruf kana dan 2+ huruf di HP dan desktop', async ({
+  page,
+}) => {
+  const allWords = pawWordSections.flatMap((section) => section.words)
+  const go = allWords.find((word) => word.jp === 'ご')
+  const ko = allWords.find((word) => word.jp === 'こ')
+  expect(go && ko, 'pasangan ご dan こ harus ada di kata Paw').toBeTruthy()
+
+  const state = accountState('new')
+  state.progress.units['f-u1'] = { status: 'completed' }
+  state.srs.items[go!.id] = { ...done }
+  state.srs.items[ko!.id] = { ...done }
+  await seedAccount(page, state)
+
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto('/latihan-kata/mirip')
+  const choiceButtons = page
+    .getByRole('group', { name: 'Jawabanmu', exact: true })
+    .getByRole('button')
+  await expect(choiceButtons).toHaveCount(4)
+
+  const measureSizes = () =>
+    choiceButtons.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const textEl =
+          node.querySelector<HTMLElement>('[lang="ja"][class*="text"]') ??
+          node.querySelector<HTMLElement>('span') ??
+          node
+        const clone = node.cloneNode(true) as HTMLElement
+        clone.querySelectorAll('rt').forEach((rt) => rt.remove())
+        return {
+          text: clone.textContent?.trim() ?? '',
+          fontSize: parseFloat(getComputedStyle(textEl).fontSize),
+        }
+      }),
+    )
+
+  for (const viewport of [
+    { width: 375, height: 660 },
+    { width: 1280, height: 800 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await settled(page)
+    await expectNoHorizontalScroll(page)
+    const measured = await measureSizes()
+    expect(measured.map((entry) => entry.text).sort()).toEqual(['こ', 'こう', 'ご', 'ごう'])
+    const sizes = new Set(measured.map((entry) => entry.fontSize))
+    expect(
+      sizes.size,
+      `Semua pilihan di ${viewport.width}x${viewport.height} harus seukuran: ${JSON.stringify(measured)}`,
+    ).toBe(1)
+    expect(measured[0]!.fontSize).toBe(22)
+  }
+})
