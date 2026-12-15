@@ -1,3 +1,5 @@
+import { t as idStrings } from '../../src/strings/id.ts'
+import { t as enStrings } from '../../src/strings/en.ts'
 import { expect, test } from './base.ts'
 import stagesJson from '../../content/stages.json' with { type: 'json' }
 import placementJson from '../../content/placement.json' with { type: 'json' }
@@ -38,6 +40,7 @@ import {
   okayamaPaws,
   okayamaStageExams,
   PAW_HIROSHIMA_EXAM,
+  PAW_MAP_CITIES,
   PAW_MAP_CITY,
   PAW_OKAYAMA_EXAM,
   PAW_STAGE_ID_BASE,
@@ -689,4 +692,46 @@ test('migrasi non-destruktif v12 -> v13: progres Paw, SRS, ujian tahap, dan star
   expect(migrated.srs.items['kanji:一']?.lvl).toBe(4)
   // Idempoten: menjalankan migrasi kedua kali tidak mengubah apa pun.
   expect(migrateN524Paw(migrated, v13MigrationJson as V13MigrationTable)).toBe(migrated)
+})
+
+test('peta 7 kota: semua kota punya 12 judul tahap (id & en) dan buildPawMap merender lengkap 24 Paw', () => {
+  const stageLabels = (
+    strings: typeof idStrings | typeof enStrings,
+    city: (typeof PAW_MAP_CITIES)[number],
+  ) =>
+    city === 'nagoya'
+      ? strings.home.nagoyaPawStages
+      : city === 'kyoto'
+        ? strings.home.kyotoPawStages
+        : city === 'osaka'
+          ? strings.home.osakaPawStages
+          : city === 'kobe'
+            ? strings.home.kobePawStages
+            : city === 'okayama'
+              ? strings.home.okayamaPawStages
+              : city === 'hiroshima'
+                ? strings.home.hiroshimaPawStages
+                : strings.home.pawStages
+
+  for (const city of PAW_MAP_CITIES) {
+    const idStageTitles = stageLabels(idStrings, city)
+    const enStageTitles = stageLabels(enStrings, city)
+    expect(idStageTitles).toHaveLength(12)
+    expect(enStageTitles).toHaveLength(12)
+    const stages = buildPawMap(
+      emptyProgress(),
+      {
+        paw: (paw) => paw.title?.id ?? paw.id,
+        step: (title) => title.id,
+        stage: idStageTitles,
+        exam: `Ujian ${city}`,
+      },
+      true,
+      city,
+    )
+    expect(stages).toHaveLength(12)
+    expect(stages.flatMap((stage) => stage.units)).toHaveLength(24)
+    expect(stages.every((stage) => stage.meta.title.length > 0)).toBe(true)
+    expect(stages.at(-1)?.exam?.id).toBeTruthy()
+  }
 })
