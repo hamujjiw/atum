@@ -150,7 +150,12 @@ export function MetricChart({
               <span className={styles.baseLine} />
             </div>
 
-            <div className={cx(styles.bars, data.length > 20 && styles.barsDense)}>
+            <div
+              className={cx(
+                styles.bars,
+                data.length > 45 ? styles.barsUltraDense : data.length > 20 && styles.barsDense,
+              )}
+            >
               {data.map((item) => {
                 const h1 = item.value <= 0 ? 0 : Math.max(4, (item.value / max) * 100)
                 const h2 =
