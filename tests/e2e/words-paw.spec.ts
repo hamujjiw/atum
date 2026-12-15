@@ -1,5 +1,5 @@
 import { expect, test, type Page } from './base.ts'
-import { accountState, seedAccount } from './accounts.ts'
+import { accountState, realProgressView, seedAccount } from './accounts.ts'
 import { applyPreset, expectNoHorizontalScroll } from './helpers.ts'
 import { play01, session01, step01, teach01 } from './paw01Play.ts'
 import { pawWords } from '../../src/domain/paw01.ts'
@@ -119,11 +119,11 @@ test('tab Kata preset Mulai Okayama langsung menampilkan total dan progres kota'
   await expect(mochi).toContainText(`${n5Words} kata sudah kamu kumpulkan.`)
   await level(page, 'N5').click()
   await expect(bar).toHaveAccessibleName(
-    `Fukuoka: ${cityWords('fukuoka')} dari ${cityWords('fukuoka')} kata dikenalkan`,
-  )
-  await city(page, 'Hiroshima').click()
-  await expect(bar).toHaveAccessibleName(
     `Hiroshima: ${cityWords('hiroshima')} dari ${cityWords('hiroshima')} kata dikenalkan`,
+  )
+  await city(page, 'Fukuoka').click()
+  await expect(bar).toHaveAccessibleName(
+    `Fukuoka: ${cityWords('fukuoka')} dari ${cityWords('fukuoka')} kata dikenalkan`,
   )
   await expect(mochi).toContainText(`${n5Words} kata sudah kamu kumpulkan.`)
 })
@@ -182,6 +182,7 @@ test('tab Kata memilih kota aktif dan membatasi kartu serta progres ke kota pili
   const hWords = hiroshima.flatMap((section) => section.words)
   for (const word of fWords.slice(0, 2)) admin.srs.items[word.id] = known
   admin.srs.items[hWords[0]!.id] = known
+  await realProgressView(page)
   await seedAccount(page, admin)
   await page.goto('/kota')
   await expect(page.getByRole('button', { name: /Hiroshima/ }).first()).toBeVisible()
@@ -239,7 +240,7 @@ test('Hiroshima yang terbuka lewat tes tiket tampil di tab Kata', async ({ page 
   await seedAccount(page, ticket)
   await page.goto('/kata')
   await city(page, 'Hiroshima').click()
-  await expect(page.getByText(/^Paw 19 · /)).toBeVisible()
+  await expect(page.getByText(/^Paw 25 · /)).toBeVisible()
   await expect(city(page, 'Okayama')).toHaveCount(0)
 })
 
@@ -263,7 +264,7 @@ test('tab Huruf Kanji: hanya kota terbuka yang bisa dipilih, dengan progres kota
 
 test('tab Huruf Kanji: progres N4 Okayama tersedia setelah kotanya terbuka', async ({ page }) => {
   const okayama = accountState('new')
-  for (let paw = 1; paw <= 36; paw += 1)
+  for (let paw = 1; paw <= 48; paw += 1)
     okayama.progress.lessons[`paw-${String(paw).padStart(2, '0')}:palm`] = evidence
   await seedAccount(page, okayama)
   await page.goto('/kana')
