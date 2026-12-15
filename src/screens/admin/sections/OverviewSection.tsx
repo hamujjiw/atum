@@ -88,6 +88,7 @@ export function OverviewSection() {
             {
               label: 'Total pengguna terdaftar',
               value: fmtNum(data.totalAccounts),
+              sub: 'Sejak awal',
               icon: 'user',
               featured: true,
             },
