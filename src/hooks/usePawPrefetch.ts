@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { paw01, pawEvidence } from '@/domain/paw01'
+import { paw01, pawEvidence, pawLine, pawSessionsDone } from '@/domain/paw01'
 import { paw02 } from '@/domain/paw02'
 import { nextPaw, type CoursePaw } from '@/domain/pawCourse'
 import { loadCoursePaw } from '@/domain/pawCourseLoad'
@@ -18,12 +18,31 @@ type PrefetchPaw = {
     key: string
     cards: readonly unknown[]
     exercises: readonly unknown[]
+    sessions?: readonly { cards: readonly unknown[]; exercises: readonly string[] }[]
   }[]
 }
 
 function openingVoiceTexts(paw: PrefetchPaw, progress: ProgressDoc): string[] {
   const step = paw.steps.find((entry) => !pawEvidence(progress, entry.key, paw.id)) ?? paw.steps[0]
   if (!step) return []
+  const done = pawSessionsDone(progress, step.key, paw.id)
+  const session = step.sessions ? (step.sessions[done] ?? step.sessions[0]) : undefined
+  const cards = session ? session.cards : step.cards
+  const exercisesByKey = new Map<string, unknown>()
+  for (const exercise of step.exercises) {
+    if (
+      exercise &&
+      typeof exercise === 'object' &&
+      'key' in exercise &&
+      typeof exercise.key === 'string'
+    ) {
+      exercisesByKey.set(exercise.key, exercise)
+    }
+  }
+  const exercises = session
+    ? session.exercises.map((key) => exercisesByKey.get(key))
+    : step.exercises
+
   const words = new Map(paw.words.map((word) => [word.key, word.jp]))
   const carriers = new Map((paw.carriers ?? []).map((carrier) => [carrier.char, carrier.jp]))
   const seen = new Set<string>()
@@ -37,22 +56,38 @@ function openingVoiceTexts(paw: PrefetchPaw, progress: ProgressDoc): string[] {
     if (!Array.isArray(keys)) return
     for (const key of keys) if (typeof key === 'string') push(words.get(key))
   }
-  const collectLines = (lines: unknown) => {
-    if (!Array.isArray(lines)) return
-    for (const line of lines) {
-      if (line && typeof line === 'object' && 'jp' in line && typeof line.jp === 'string') {
-        push(line.jp)
-      }
+  const collectLine = (line: unknown) => {
+    if (!line || typeof line !== 'object') return
+    if ('jp' in line && typeof line.jp === 'string') {
+      push(line.jp)
+      return
+    }
+    if (
+      paw.id === paw01.id &&
+      'pattern' in line &&
+      'topic' in line &&
+      'predicate' in line &&
+      (line.pattern === 'identity' || line.pattern === 'deny') &&
+      typeof line.topic === 'string' &&
+      typeof line.predicate === 'string'
+    ) {
+      push(pawLine({ pattern: line.pattern, topic: line.topic, predicate: line.predicate }))
     }
   }
-  for (const card of step.cards) {
+  const collectLines = (lines: unknown) => {
+    if (!Array.isArray(lines)) return
+    for (const line of lines) collectLine(line)
+  }
+  for (const card of cards) {
     if (!card || typeof card !== 'object') continue
     if ('words' in card) collectWords(card.words)
     if ('carrier' in card && typeof card.carrier === 'string') push(carriers.get(card.carrier))
     if ('examples' in card) collectLines(card.examples)
   }
-  for (const exercise of step.exercises.slice(0, 3)) {
+  for (const exercise of exercises.slice(0, 3)) {
     if (!exercise || typeof exercise !== 'object') continue
+    if ('jp' in exercise && typeof exercise.jp === 'string') push(exercise.jp)
+    if ('npc' in exercise) collectLine(exercise.npc)
     if ('lines' in exercise) collectLines(exercise.lines)
     if ('words' in exercise) collectWords(exercise.words)
     if ('example' in exercise && typeof exercise.example === 'string') push(exercise.example)
