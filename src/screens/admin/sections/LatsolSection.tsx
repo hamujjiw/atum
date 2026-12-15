@@ -106,6 +106,11 @@ export function LatsolSection() {
 
   return (
     <>
+      {error && (
+        <div className={cx(styles.state, styles.error)} role="alert">
+          Gagal memperbarui data latsol. Menampilkan data sebelumnya.
+        </div>
+      )}
       <KpiGrid
         items={[
           {

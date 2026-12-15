@@ -97,6 +97,11 @@ export function BukuPawSection() {
 
   return (
     <>
+      {error && (
+        <div className={cx(styles.state, styles.error)} role="alert">
+          Gagal memperbarui data Buku Paw. Menampilkan data sebelumnya.
+        </div>
+      )}
       <KpiGrid
         items={[
           {

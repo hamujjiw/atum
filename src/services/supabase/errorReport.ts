@@ -40,6 +40,18 @@ function sendClientError(kind: ClientErrorKind, rawMessage: unknown) {
     )
 }
 
+/** Mencatat kegagalan sinkronisasi cloud saat perangkat daring; tanpa data pribadi. */
+export function reportSyncError(error: unknown) {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return
+  const msg =
+    error instanceof Error
+      ? error.message
+      : typeof error === 'object' && error !== null && 'message' in error
+        ? String((error as { message: unknown }).message)
+        : String(error ?? 'Sync failed')
+  sendClientError('sync', msg)
+}
+
 /**
  * Pencatat error klien ringan tanpa data pribadi (hanya jenis, pesan singkat, pathname rute, dan versi).
  * Tidak mengirim user_id, email, query string, maupun sidik jari perangkat.

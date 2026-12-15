@@ -1,4 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+
+function toErrorMessage(error: unknown): string {
+  if (error instanceof Error && error.message.trim()) return error.message.trim()
+  if (typeof error === 'object' && error !== null && 'message' in error) {
+    const msg = String((error as { message: unknown }).message ?? '').trim()
+    if (msg) return msg
+  }
+  return ''
+}
 
 export function useAdminQuery<T>(key: string, fetcher: () => Promise<T>) {
   const fetcherRef = useRef(fetcher)
@@ -6,30 +15,47 @@ export function useAdminQuery<T>(key: string, fetcher: () => Promise<T>) {
     fetcherRef.current = fetcher
   })
 
+  const [nonce, setNonce] = useState(0)
+  const requestKey = `${key}#${nonce}`
+
   const [result, setResult] = useState<{
     key: string
     data: T | null
     error: boolean
-  }>({ key: '', data: null, error: false })
+    errorMessage: string | null
+  }>({ key: '', data: null, error: false, errorMessage: null })
 
   useEffect(() => {
     let active = true
     void fetcherRef
       .current()
       .then((data) => {
-        if (active) setResult({ key, data, error: false })
+        if (active) setResult({ key: requestKey, data, error: false, errorMessage: null })
       })
-      .catch(() => {
-        if (active) setResult((prev) => ({ key, data: prev.data, error: true }))
+      .catch((err: unknown) => {
+        if (active) {
+          setResult((prev) => ({
+            key: requestKey,
+            data: prev.data,
+            error: true,
+            errorMessage: toErrorMessage(err) || null,
+          }))
+        }
       })
     return () => {
       active = false
     }
-  }, [key])
+  }, [requestKey])
+
+  const reload = useCallback(() => setNonce((n) => n + 1), [])
+  const hasError = result.error && result.key === requestKey
 
   return {
     data: result.data,
-    loading: result.key !== key,
-    error: result.error && result.key === key,
+    loading: result.key !== requestKey,
+    error: hasError,
+    errorMessage: hasError ? result.errorMessage : null,
+    stale: hasError && result.data !== null,
+    reload,
   }
 }
