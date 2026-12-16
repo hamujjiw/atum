@@ -15,8 +15,8 @@ BOOK = Book(
         fill('彼は貧しいどころか、金持ちです', '金持ち', lead='Lengkapi:', hint='orang kaya'),
     ],
     vocab=[
-        ('Menara TV dan acara', ['terebitou', 'bangumi', 'shutsuen', 'kyoushi']),
-        ('Orang dan keadaan', ['ousama', 'fuzai', 'daku']),
+        ('Menara TV dan acara', ['terebitou', 'bangumi', 'shutsuen', 'kyoushi', 'houritsu', 'gimu', 'kyoka', 'shounin-approval']),
+        ('Orang dan keadaan', ['ousama', 'fuzai', 'daku', 'kyouiku', 'shakai', 'yameru']),
     ],
     trace=['fuzai', 'bangumi'],
     spell=['terebitou', 'shutsuen'],
@@ -25,15 +25,15 @@ BOOK = Book(
             'ni-shitemo',
             'Nにしても: biarpun / meskipun N sekalipun',
             'N / V(biasa) + にしても + prinsip / saran',
-            examples=['王様にしても、ルールは守るべきです', '不在にしても、れんらくは欲しいです'],
-            body='Gunakan *にしても* untuk mengakui satu keadaan atau contoh ekstrem ("biarpun raja", "biarpun tidak di tempat", "biarpun mau beli") lalu menegaskan kewajiban atau saran yang tetap berlaku.',
+            examples=['王様にしても、ルールは守るべきです', '忙しいにしても、れんらくは欲しいです'],
+            body='Gunakan *にしても* untuk mengakui satu keadaan atau contoh ekstrem ("biarpun raja", "biarpun sibuk", "biarpun cuma gendong anak") lalu menegaskan kewajiban atau saran yang tetap berlaku.',
             tips=[
-                'Di depan にしても, kata benda dan kata kerja bentuk biasa langsung menempel tanpa だ (王様にしても, 買うにしても).',
+                'Di depan にしても, kata benda, kata sifat い, dan kata kerja bentuk biasa langsung menempel tanpa だ (王様にしても, 忙しいにしても, 抱くにしても).',
             ],
             exercise=[
                 fill('王様にしても、ルールは守るべきです', 'にしても', hint='biarpun'),
-                order('買うにしても、値段を確認するほうがいいです', ['買うにしても、', '値段を', '確認する', 'ほうがいいです']),
-                write('Tulis: "Biarpun tidak di tempat, tetap kabari ya."', '不在にしても、れんらくは欲しいです'),
+                order('子供を抱くにしても、荷物が多いと大変です', ['子供を', '抱くにしても、', '荷物が多いと', '大変です']),
+                write('Tulis: "Biarpun sibuk, saya tetap ingin dikabari."', '忙しいにしても、れんらくは欲しいです'),
             ],
         ),
         Pattern(
@@ -48,7 +48,7 @@ BOOK = Book(
             exercise=[
                 fill('番組に出演するにしろしないにしろ、れんらくをください', 'にしろ', hint='mau ... maupun'),
                 order('番組に出演するにしろしないにしろ、れんらくをください', ['番組に', '出演するにしろ', 'しないにしろ、', 'れんらくをください']),
-                write('Tulis: "Biarpun cuma naik Menara TV, perlu tiket."', 'テレビとうに登るにしろ、チケットが必要です'),
+                write('Tulis: "Baik dewasa maupun anak, perlu tiket."', '大人にしろ子供にしろ、チケットが必要です'),
             ],
         ),
     ],
@@ -64,13 +64,13 @@ BOOK = Book(
         'intro': 'Sato mendapat tawaran tampil di acara lokal dekat Menara TV Nagoya dan berdiskusi dengan Rina soal aturan dan jadwal.',
         'lines': [
             ('Rina', '番組に出演するにしろしないにしろ、れんらくをください'),
-            ('Sato', '不在にしても、れんらくは欲しいです'),
+            ('Sato', '忙しいにしても、れんらくは欲しいです'),
             ('Rina', '王様にしても、ルールは守るべきです'),
-            ('Sato', '買うにしても、値段を確認するほうがいいです'),
+            ('Sato', '大人にしろ子供にしろ、チケットが必要です'),
         ],
         'questions': [
             ask('Apa yang diminta Rina apa pun keputusan Sato soal acara TV itu?', 'Tetap memberi kabar (れんらくをください).'),
-            ask('Apa saran Sato sebelum membeli sesuatu?', 'Sebaiknya mengecek harganya dulu (値段を確認するほうがいいです).'),
+            ask('Siapa saja yang perlu tiket menurut Sato?', 'Baik dewasa maupun anak-anak (大人にしろ子供にしろ).'),
         ],
     },
     culture=[
@@ -86,7 +86,7 @@ BOOK = Book(
     final=[
         read('王様にしても、ルールは守るべきです'),
         read('番組に出演するにしろしないにしろ、れんらくをください'),
-        write('Tulis: "Biarpun mau beli, cek harganya dulu."', '買うにしても、値段を確認するほうがいいです'),
+        write('Tulis: "Biarpun cuma gendong anak, kalau barangnya banyak repot."', '子供を抱くにしても、荷物が多いと大変です'),
         kanji_write(('ふざい', '不在'), ('おうさま', '王様'), ('だく', '抱く'), ('ばんぐみ', '番組'), ('しゅつえん', '出演')),
     ],
     can=[

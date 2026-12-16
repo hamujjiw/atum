@@ -11,12 +11,12 @@ BOOK = Book(
     ],
     warmup=[
         fill('つかれた時は早寝することです', 'ことです', lead='Lengkapi:', hint='sebaiknya'),
-        fill('しっぱいしたからこそ、せいこう出来ました', 'からこそ', lead='Lengkapi:', hint='justru karena'),
+        fill('しっぱいしたからこそ、せいこうできました', 'からこそ', lead='Lengkapi:', hint='justru karena'),
         fill('かんじはくりかえして書くことです', '書く', lead='Lengkapi:', hint='menulis'),
     ],
     vocab=[
-        ('Perbandingan kota dan data', ['kurabete', 'kousuiryou', 'jinkou', 'fuemashita']),
-        ('Kesan usia, porsi, dan gaya', ['nenrei', 'wakai', 'ryou', 'oshare']),
+        ('Perbandingan kota dan data', ['kurabete', 'kousuiryou', 'jinkou', 'fuemashita', 'kotonaru', 'hitoshii', 'heikin']),
+        ('Kesan usia, porsi, dan gaya', ['nenrei', 'wakai', 'ryou', 'oshare', 'wariai', 'goukei', 'kanari']),
     ],
     trace=['jinkou', 'oshare'],
     spell=['nenrei', 'wakai'],
@@ -66,7 +66,7 @@ BOOK = Book(
             ('Tanaka', 'とうきょうにくらべて、おおさかはやちんが安いです'),
             ('Rina', 'この店はねだんのわりにりょうが多いです'),
             ('Tanaka', '去年にくらべて、かんこうきゃくが増えました'),
-            ('Rina', '今年は去年にくらべてこうすいりょうが少ないです'),
+            ('Rina', '神戸にくらべて、おおさかは人口が多いです'),
             ('Tanaka', 'ねんれいのわりにわかいです'),
         ],
         'questions': [

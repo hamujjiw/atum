@@ -11,8 +11,8 @@ BOOK = Book(
     ],
     warmup=[
         fill('夜は電話しないでほしいです', 'しないで', lead='Lengkapi:', hint='jangan menelepon'),
-        fill('はしごを貸してくれない', '貸して', lead='Lengkapi:', hint='pinjamkan'),
-        order('かぎを返してくれない', ['かぎ', 'を', '返して', 'くれない']),
+        fill('はしごを貸してくれない？', '貸して', lead='Lengkapi:', hint='pinjamkan'),
+        order('かぎを返してくれない？', ['かぎ', 'を', '返して', 'くれない？']),
     ],
     vocab=[
         ('Pesan dan pengelola', ['tsutaeru-v', 'dengon', 'youni-iwaremashita', 'rusu', 'kanrinin']),

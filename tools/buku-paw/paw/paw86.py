@@ -11,8 +11,8 @@ BOOK = Book(
     ],
     warmup=[
         fill('この公園のさくらはきれいだと言われています', '言われています', lead='Lengkapi:', hint='disebut'),
-        fill('祭りはむりょうだと言うことです', 'と言うことです', lead='Lengkapi:', hint='katanya'),
-        order('土曜日にこうみんかんでかいぎがあると言うことです', ['土曜日', 'に', 'こうみんかん', 'で', 'かいぎ', 'がある', 'と言うことです']),
+        fill('祭りはむりょうだということです', 'ということです', lead='Lengkapi:', hint='katanya'),
+        order('土曜日にこうみんかんでかいぎがあるということです', ['土曜日', 'に', 'こうみんかん', 'で', 'かいぎ', 'がある', 'ということです']),
     ],
     vocab=[
         ('Pengecualian dan layanan warga', ['igai', 'tsukaemasen', 'sanka-dekimasu', 'aiteimasu', 'sankasha', 'soudan']),
@@ -28,19 +28,19 @@ BOOK = Book(
             examples=[
                 'じゅうみんいがいはちゅうしゃじょうを使えません',
                 'こうみんかんは日曜日いがい開いています',
-                'けいじばんのお知らせのかいぎはじゅうみんいがいもさんかできます',
+                'じゅうみんいがいも祭りにさんかできます',
             ],
             body='Kata *いがい* ("selain ...") menempel langsung di belakang kata benda untuk mengecualikan satu hal '
                  'dari keseluruhan (*日曜日いがい開いています* = buka selain hari Minggu). Tambah *は* untuk larangan/batas '
-                 '(*じゅうみんいがいはちゅうしゃじょうを使えません*), atau *も* untuk menyertakan pihak luar (*じゅうみんいがいもさんかできます*).',
+                 '(*じゅうみんいがいはちゅうしゃじょうを使えません*), atau *も* untuk menyertakan pihak luar (*じゅうみんいがいも祭りにさんかできます*).',
             tips=[
                 'いがい menempel langsung tanpa の di belakang kata benda: 日曜日いがい, bukan ✗{日曜日のいがい}.',
-                'Perhatikan bedanya partikel setelah いがい: じゅうみんいがいはちゅうしゃじょうを使えません (selain warga tidak boleh) vs じゅうみんいがいもさんかできます (selain warga pun boleh ikut).',
+                'Perhatikan bedanya partikel setelah いがい: じゅうみんいがいはちゅうしゃじょうを使えません (selain warga tidak boleh) vs じゅうみんいがいも祭りにさんかできます (selain warga pun boleh ikut festival).',
             ],
             exercise=[
                 fill('こうみんかんは日曜日いがい開いています', 'いがい', hint='selain'),
                 order('じゅうみんいがいも祭りにさんかできます', ['じゅうみん', 'いがい', 'も', '祭り', 'に', 'さんかできます']),
-                write('Tulis: "Selain hari Sabtu bisa konsultasi."', '土曜日いがいはそうだんが出来ます'),
+                write('Tulis: "Selain hari Sabtu bisa konsultasi."', '土曜日いがいはそうだんができます'),
             ],
         ),
         Pattern(
@@ -77,14 +77,14 @@ BOOK = Book(
         'intro': 'Rina dan Tanaka membaca aturan fasilitas balai warga lalu bergegas menuju stasiun tepat waktu.',
         'lines': [
             ('Tanaka', 'こうみんかんは日曜日いがい開いています'),
-            ('Rina', 'けいじばんのお知らせのかいぎはじゅうみんいがいもさんかできます'),
+            ('Rina', 'じゅうみんいがいも祭りにさんかできます'),
             ('Tanaka', 'じゅうみんいがいはちゅうしゃじょうを使えません'),
             ('Rina', '早く家を出てよかったです'),
             ('Tanaka', '電車に間に合ってよかったです'),
         ],
         'questions': [
             ask('Hari apa balai warga tutup menurut Tanaka?', 'Hari Minggu (日曜日いがい開いています).'),
-            ask('Apakah orang selain warga boleh ikut rapat dan memakai tempat parkir?', 'Boleh ikut rapat (じゅうみんいがいもさんかできます), tetapi tidak boleh memakai tempat parkir (ちゅうしゃじょうを使えません).'),
+            ask('Apakah orang selain warga boleh ikut festival dan memakai tempat parkir?', 'Boleh ikut festival (じゅうみんいがいも祭りにさんかできます), tetapi tidak boleh memakai tempat parkir (ちゅうしゃじょうを使えません).'),
             ask('Mengapa Rina dan Tanaka merasa lega di akhir?', 'Karena berangkat dari rumah lebih awal dan sempat naik kereta.'),
         ],
     },

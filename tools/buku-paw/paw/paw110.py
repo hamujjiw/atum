@@ -15,8 +15,8 @@ BOOK = Book(
         fill('早く起きるつもりでした', '起きる', lead='Lengkapi:', hint='bangun'),
     ],
     vocab=[
-        ('Menenangkan lawan bicara', ['aseru-v', 'enryo', 'wazawaza']),
-        ('Keberagaman daerah', ['chiiki', 'hougen', 'kangaekata', 'shuukan', 'chigaimasu']),
+        ('Menenangkan lawan bicara', ['aseru-v', 'enryo', 'wazawaza', 'fuyou', 'hissu', 'fuan', 'anshin']),
+        ('Keberagaman daerah', ['chiiki', 'hougen', 'kangaekata', 'shuukan', 'chigaimasu', 'sorezore', 'chigai', 'tokuchou']),
     ],
     trace=['enryo', 'chiiki'],
     spell=['hougen', 'shuukan'],
@@ -61,9 +61,9 @@ BOOK = Book(
     },
     dialog={
         'title': 'Menyesuaikan diri dengan dialek Kansai',
-        'intro': 'Rina agak cemas karena belum terbiasa dengan dialek Osaka, lalu Yuki menenangkannya.',
+        'intro': 'Rina baru pindah ke Osaka dan agak cemas karena belum terbiasa dengan dialek setempat, lalu Yuki menenangkannya.',
         'lines': [
-            ('Rina', 'おおさかの言葉は習ったばかりです'),
+            ('Rina', 'おおさかに引っ越したばかりです'),
             ('Yuki', '心配することはありません'),
             ('Yuki', 'ちいきによって方言が違います'),
             ('Rina', '国によって習慣が違います'),

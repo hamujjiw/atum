@@ -12,11 +12,11 @@ BOOK = Book(
     warmup=[
         fill('彼の顔からすると、うれしいようです', 'からすると', lead='Lengkapi:', hint='dilihat dari'),
         fill('妻と約束したいじょうは、守るべきです', 'いじょうは', lead='Lengkapi:', hint='karena sudah'),
-        fill('二人の話からすると、共通のしゅみがあるようです', '共通', lead='Lengkapi:', hint='kesamaan'),
+        fill('イルカを育てるいじょうは、責任を持つべきです', '責任', lead='Lengkapi:', hint='tanggung jawab'),
     ],
     vocab=[
-        ('Kejadian nyaris terjadi', ['obore', 'korobi', 'ochi', 'shachi', 'janpu']),
-        ('Laut dalam dan aksi sulit', ['fukai', 'ukabu', 'mi', 'tori', 'aruki']),
+        ('Kejadian nyaris terjadi', ['obore', 'korobi', 'ochi', 'shachi', 'janpu', 'katamuku', 'yureru', 'tokeru']),
+        ('Laut dalam dan aksi sulit', ['fukai', 'ukabu', 'mi', 'tori', 'aruki', 'shizumu', 'nagare', 'hikaru']),
     ],
     trace=['fukai', 'shachi'],
     spell=['ukabu', 'janpu'],
@@ -26,13 +26,13 @@ BOOK = Book(
             'V(ます)そうになる: hampir / nyaris terjadi',
             'V(akar ます) + そうになりました',
             examples=['海でおぼれそうになりました', 'かいだんで転びそうになりました'],
-            body='Gunakan *V(ます)そうになりました* ketika sesuatu yang biasanya tidak diinginkan *nyaris sekali terjadi*, tetapi untungnya tidak jadi sungguhan ("hampir terpeleset di tangga", "topiku hampir jatuh").',
+            body='Gunakan *V(ます)そうになりました* ketika sesuatu yang biasanya tidak diinginkan *nyaris sekali terjadi*, tetapi untungnya tidak jadi sungguhan ("hampir terpeleset di tangga", "hampir tenggelam di laut").',
             tips=[
                 'Bentuk lampau そうになりました hampir selalu menyiratkan rasa lega karena akhirnya berhasil selamat dan tidak benar-benar jatuh/tenggelam.',
             ],
             exercise=[
                 fill('かいだんで転びそうになりました', 'そうになりました', hint='hampir terjadi'),
-                order('シャチの大きなジャンプでぼうしが落ちそうになりました', ['シャチの大きなジャンプで', 'ぼうしが', '落ちそうに', 'なりました']),
+                order('海でおぼれそうになりました', ['海で', 'おぼれそうに', 'なりました']),
                 write('Tulis: "Anak itu hampir jatuh ke air."', '子供が水に落ちそうになりました'),
             ],
         ),
@@ -63,14 +63,14 @@ BOOK = Book(
         'title': 'Menonton pertunjukan paus pembunuh di akuarium',
         'intro': 'Kenji dan Rina menyaksikan atraksi paus pembunuh dan tangki laut dalam di Akuarium Pelabuhan Nagoya.',
         'lines': [
-            ('Kenji', 'シャチの大きなジャンプでぼうしが落ちそうになりました'),
+            ('Kenji', '子供が水に落ちそうになりました'),
             ('Rina', 'かいだんで転びそうになりました'),
             ('Kenji', '深い所の魚は見づらいです'),
             ('Rina', '水に浮かぶぼうしは取りづらいです'),
             ('Kenji', '妻と約束したいじょうは、守るべきです'),
         ],
         'questions': [
-            ask('Kenapa topi Kenji hampir jatuh?', 'Karena lompatan besar paus pembunuh (シャチの大きなジャンプで).'),
+            ask('Kejadian apa yang nyaris menimpa anak kecil itu menurut Kenji?', 'Anak itu hampir jatuh ke air (子供が水に落ちそうになりました).'),
             ask('Dua hal apa yang sulit dilakukan menurut Kenji dan Rina?', 'Ikan di tempat dalam susah dilihat, dan topi yang mengapung di air susah diambil.'),
         ],
     },
@@ -85,7 +85,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('シャチの大きなジャンプでぼうしが落ちそうになりました'),
+        read('子供が水に落ちそうになりました'),
         read('深い所の魚は見づらいです'),
         write('Tulis: "Saya hampir jatuh di tangga."', 'かいだんで転びそうになりました'),
         kanji_write(('うかぶ', '浮かぶ'), ('ふかい', '深い'), ('そだてる', '育てる'), ('あたえる', '与える'), ('つま', '妻')),

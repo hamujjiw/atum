@@ -15,8 +15,8 @@ BOOK = Book(
         fill('お茶さえあれば幸せです', '幸せ', lead='Lengkapi:', hint='bahagia'),
     ],
     vocab=[
-        ('Musim gugur di Kyoto', ['momiji', 'akaku-narimasu', 'kouyou', 'juuichigatsu']),
-        ('Keadaan jalan', ['kouji']),
+        ('Musim gugur di Kyoto', ['momiji', 'akaku-narimasu', 'kouyou', 'juuichigatsu', 'shiki', 'eda', 'nekko', 'tane']),
+        ('Keadaan jalan', ['kouji', 'hikari', 'kage', 'taki', 'saka']),
     ],
     trace=['momiji', 'kouji'],
     spell=['kouyou', 'juuichigatsu'],
@@ -32,7 +32,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('寒くなるにつれてもみじが赤くなります', 'につれて', hint='seiring'),
-                order('れんしゅうが増えるにつれて上手になります', ['れんしゅうが', '増えるにつれて', '上手に', 'なります']),
+                order('すずしくなるにつれて山が赤くなります', ['すずしく', 'なるにつれて', '山が', '赤くなります']),
                 write('Tulis: "Seiring penduduk bertambah, kotanya makin besar."', '人口が増えるにつれて町が大きくなりました'),
             ],
         ),

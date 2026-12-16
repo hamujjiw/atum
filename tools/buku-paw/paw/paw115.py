@@ -15,8 +15,8 @@ BOOK = Book(
         fill('試合の最中に雨がふりだしました', '試合', lead='Lengkapi:', hint='pertandingan'),
     ],
     vocab=[
-        ('Tujuan agar tidak lalai', ['okurenai', 'memo', 'ookiku', 'hikanai']),
-        ('Kemampuan (bentuk negatif)', ['taberarenai', 'ikenai', 'yomenai']),
+        ('Tujuan agar tidak lalai', ['okurenai', 'memo', 'ookiku', 'hikanai', 'joutai', 'kouritsu', 'meikaku']),
+        ('Kemampuan (bentuk negatif)', ['taberarenai', 'ikenai', 'yomenai', 'bunkatsu', 'touitsu', 'chousei']),
     ],
     trace=['memo', 'ookiku'],
     spell=['hikanai', 'yomenai'],
@@ -25,7 +25,7 @@ BOOK = Book(
             'youni-mokuteki',
             'V(kamus/ない)ように: supaya ... (tujuan keadaan)',
             'V(potensial / ない / non-kehendak) + ように + usaha',
-            examples=['忘れないようにメモをします', '遅れないように早く出ます', '聞こえるように大きく話します'],
+            examples=['忘れないようにメモをします', '遅れないように早く出ます', '聞こえるように大きな声で話します'],
             body='Pakai *〜ように* di belakang bentuk *ない* (*忘れないように*, *遅れないように*) atau kata kerja potensial/keadaan (*聞こえるように*) untuk menyatakan tujuan dari usaha yang kita lakukan.',
             tips=[
                 'Bedakan ように (untuk kata kerja keadaan/potensial/negatif) dengan ために (untuk aksi yang bisa kita kendalikan langsung oleh subjek sama).',
@@ -33,7 +33,7 @@ BOOK = Book(
             exercise=[
                 fill('忘れないようにメモをします', 'ように', hint='supaya'),
                 order('遅れないように早く出ます', ['遅れない', 'ように', '早く', '出ます']),
-                write('Tulis: "Saya bicara keras supaya terdengar."', '聞こえるように大きく話します'),
+                write('Tulis: "Saya bicara dengan suara keras supaya terdengar."', '聞こえるように大きな声で話します'),
             ],
         ),
         Pattern(

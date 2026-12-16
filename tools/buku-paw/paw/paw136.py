@@ -15,8 +15,8 @@ BOOK = Book(
         fill('悲しい夢を見たきがします', '悲しい', lead='Lengkapi:', hint='sedih'),
     ],
     vocab=[
-        ('Perasaan tak tertahan', ['kinchou', 'kininatte']),
-        ('Reaksi spontan', ['warau', 'warawazuni', 'nakazuni']),
+        ('Perasaan tak tertahan', ['kinchou', 'kininatte', 'kuyashii', 'urayamashii', 'mendoukusai', 'taikutsu', 'kanjou']),
+        ('Reaksi spontan', ['warau', 'warawazuni', 'nakazuni', 'omowazu', 'ikari', 'kanashimi', 'odoroki']),
     ],
     trace=['warau', 'kinchou'],
     spell=['kininatte', 'nakazuni'],
@@ -26,7 +26,7 @@ BOOK = Book(
             'V(て)／A(くて)しょうがない: ... banget, tidak tertahan',
             'A(くて) / V(て) + しょうがありません',
             examples=['寒くてしょうがありません', '試験の前はきんちょうしてしょうがありません'],
-            body='Mirip *〜てたまらない*, pola *〜てしょうがありません* menyatakan perasaan, sensasi tubuh, atau kekhawatiran yang terasa sangat kuat sampai tidak bisa dibendung (*寒くてしょうがありません*, *気になってしょうがありません*).',
+            body='Mirip *〜てたまらない*, pola *〜てしょうがありません* menyatakan perasaan, sensasi tubuh, atau kekhawatiran yang terasa sangat kuat sampai tidak bisa dibendung (*寒くてしょうがありません*, *眠くてしょうがありません*).',
             tips=[
                 'しょうがない terdengar sedikit lebih santai dan spontan dalam percakapan dibanding たまらない, dan hanya dipakai untuk perasaan yang muncul alami.',
             ],
@@ -60,17 +60,17 @@ BOOK = Book(
         '漢': [('漢じ', 'かんじ', 'kanji')],
     },
     dialog={
-        'title': 'Menunggu hasil tes di musim dingin Kyoto',
+        'title': 'Musim dingin Kyoto dan gugup sebelum ujian',
         'intro': 'Sambil menghangatkan diri di kafe Kyoto, Yuki dan Rina mengobrol tentang udara dingin, rasa gugup sebelum ujian, dan film seru.',
         'lines': [
             ('Yuki', '寒くてしょうがありません'),
             ('Rina', '試験の前はきんちょうしてしょうがありません'),
-            ('Rina', 'テストのけっかが気になってしょうがありません'),
+            ('Rina', '眠くてしょうがありません'),
             ('Yuki', '面白いから笑わずにはいられません'),
             ('Rina', '友達に言わずにはいられません'),
         ],
         'questions': [
-            ask('Dua hal apa yang membuat Rina merasa tak tertahan dengan 〜てしょうがありません?', 'Gugup sebelum ujian dan terus kepikiran hasil tesnya.'),
+            ask('Dua hal apa yang membuat Rina merasa tak tertahan dengan 〜てしょうがありません?', 'Gugup sebelum ujian (きんちょうしてしょうがありません) dan sangat mengantuk (眠くてしょうがありません).'),
             ask('Kenapa Yuki tidak bisa menahan tawa?', 'Karena lucu / menarik (面白いから).'),
         ],
     },
@@ -85,7 +85,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('テストのけっかが気になってしょうがありません'),
+        read('試験の前はきんちょうしてしょうがありません'),
         read('面白いから笑わずにはいられません'),
         write('Tulis: "Dingin banget, tidak tertahan."', '寒くてしょうがありません'),
         kanji_write(('わらう', '笑う'), ('ちょうじょう', '頂上'), ('はこ', '箱'), ('こんばん', '今晩')),

@@ -15,8 +15,8 @@ BOOK = Book(
         fill('あせることはありません', 'あせる', lead='Lengkapi:', hint='panik'),
     ],
     vocab=[
-        ('Etika dan keluhan', ['kujou', 'teinei', 'meue', 'henji']),
-        ('Rapat dan presentasi', ['anken', 'shiryou', 'happyou', 'chousa', 'hanashiaimasu']),
+        ('Etika dan keluhan', ['kujou', 'teinei', 'meue', 'henji', 'kadai', 'taisaku', 'risuku', 'kouka']),
+        ('Rapat dan presentasi', ['anken', 'shiryou', 'happyou', 'chousa', 'hanashiaimasu', 'hanashiai', 'ketsuron', 'kettei']),
     ],
     trace=['teinei', 'shiryou'],
     spell=['henji', 'chousa'],
@@ -32,7 +32,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('お客さんにたいしてていねいに話します', 'にたいして', hint='terhadap'),
-                order('お客さんのくじょうにたいして社長が説明します', ['お客さんの', 'くじょうにたいして', '社長が', '説明します']),
+                order('目上の人にたいしてていねいな言葉を使います', ['目上の人に', 'たいして', 'ていねいな言葉を', '使います']),
                 write('Tulis: "Terhadap keluhan, seharusnya kita cepat membalas."', 'くじょうにたいして早く返事をするべきです'),
             ],
         ),
@@ -64,13 +64,13 @@ BOOK = Book(
         'intro': 'Sebelum rapat kantor dimulai, Tanaka dan Rina mengecek bahan presentasi dan tata cara menanggapi keluhan pelanggan.',
         'lines': [
             ('Rina', 'このあんけんにかんしてしりょうを送りました'),
-            ('Tanaka', 'お客さんのくじょうにたいして社長が説明します'),
+            ('Tanaka', 'くじょうにたいして早く返事をするべきです'),
             ('Tanaka', 'お客さんにたいしてていねいに話します'),
             ('Rina', '目上の人にたいしてていねいな言葉を使います'),
             ('Rina', 'おおさかのれきしにかんしてはっぴょうをします'),
         ],
         'questions': [
-            ask('Siapa yang akan memberi penjelasan atas keluhan pelanggan?', 'Direktur perusahaan (社長).'),
+            ask('Bagaimana sikap yang seharusnya diambil terhadap keluhan menurut Tanaka?', 'Seharusnya cepat membalas (早く返事をするべきです).'),
             ask('Rina akan melakukan presentasi mengenai topik apa?', 'Mengenai sejarah Osaka (おおさかのれきし).'),
         ],
     },

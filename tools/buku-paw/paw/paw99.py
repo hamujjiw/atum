@@ -15,8 +15,8 @@ BOOK = Book(
         fill('きのうは寝ずに勉強をしました', '寝ずに', lead='Lengkapi:', hint='tanpa tidur'),
     ],
     vocab=[
-        ('Nilai dan sudut pandang', ['tokubetsu', 'taisetsu', 'jiman', 'ikigai']),
-        ('Aturan dan sikap kerja', ['shinjin', 'kisoku', 'hayame', 'mendou']),
+        ('Nilai dan sudut pandang', ['tokubetsu', 'taisetsu', 'jiman', 'ikigai', 'shokuba', 'buka', 'gijutsu', 'mokuteki']),
+        ('Aturan dan sikap kerja', ['shinjin', 'kisoku', 'hayame', 'mendou', 'kakunin', 'houkoku', 'gyoumu', 'kaiketsu']),
     ],
     trace=['jiman', 'hayame'],
     spell=['kisoku', 'mendou'],
@@ -26,7 +26,7 @@ BOOK = Book(
             'Nにとって: bagi / menurut sudut pandang N',
             'N (orang / kelompok) + にとって + penilaian',
             examples=['私にとっておおさかはとくべつな町です', 'かぞくは私にとって大切です'],
-            body='Gunakan *Nにとって* untuk menunjukkan dari sudut pandang siapa suatu penilaian berlaku ("bagi saya", "bagi karyawan"). Kalimat di belakangnya biasanya berisi penilaian seperti *大切です*, *とくべつな*, atau *じまんです*.',
+            body='Gunakan *Nにとって* untuk menunjukkan dari sudut pandang siapa suatu penilaian berlaku ("bagi saya", "bagi karyawan"). Kalimat di belakangnya biasanya berisi penilaian seperti *大切です* atau *とくべつな*.',
             tips=[
                 'Jangan pakai にとって untuk fakta objektif murni tanpa penilaian; pola ini selalu membawa sudut pandang atau nilai bagi N.',
             ],
@@ -64,12 +64,12 @@ BOOK = Book(
         'intro': 'Tanaka bercerita kepada Rina tentang makna pekerjaan di Osaka dan sikap yang diharapkan dari pegawai baru.',
         'lines': [
             ('Rina', '私にとっておおさかはとくべつな町です'),
-            ('Tanaka', '社長にとって会社はじまんです'),
+            ('Tanaka', '社員にとって休みは大切です'),
             ('Tanaka', '新人はきそくを守るべきです'),
             ('Rina', 'かぞくは私にとって大切です'),
         ],
         'questions': [
-            ask('Apa arti perusahaan bagi direktur menurut Tanaka?', 'Perusahaannya adalah kebanggaan (じまん).'),
+            ask('Apa yang penting bagi karyawan menurut Tanaka?', 'Hari libur (休み).'),
             ask('Apa yang seharusnya dilakukan pegawai baru?', 'Menaati peraturan (きそくを守るべきです).'),
         ],
     },
@@ -84,7 +84,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('社長にとって会社はじまんです'),
+        read('社員にとって休みは大切です'),
         read('新人はきそくを守るべきです'),
         write('Tulis: "Keluarga itu berharga bagi saya."', 'かぞくは私にとって大切です'),
         kanji_write(('きょうしつ', '教室'), ('うる', '売る'), ('だいどころ', '台所'), ('ひろい', '広い'), ('あし', '足')),

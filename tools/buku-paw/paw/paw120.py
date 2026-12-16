@@ -15,8 +15,8 @@ BOOK = Book(
         fill('冬にしては、あたたかいです', 'あたたかい', lead='Lengkapi:', hint='hangat'),
     ],
     vocab=[
-        ('Pesona kota Osaka', ['koutsuu', 'ninjou', 'koseiteki']),
-        ('Tekad di tahap akhir', ['kimeta', 'saigo', 'yaru-v']),
+        ('Pesona kota Osaka', ['koutsuu', 'ninjou', 'koseiteki', 'manzoku', 'antei', 'kachi']),
+        ('Tekad di tahap akhir', ['kimeta', 'saigo', 'yaru-v', 'jikkou', 'jitsugen', 'shinpo']),
     ],
     trace=['koutsuu', 'ninjou'],
     spell=['saigo', 'koseiteki'],
@@ -32,7 +32,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('この町の人は親切なうえに、面白いです', 'うえに', hint='ditambah lagi'),
-                order('おおさかじんは明るいうえに、こせいてきです', ['おおさかじんは', '明るいうえに、', 'こせいてき', 'です']),
+                order('おおさかはこうつうが便利なうえに、食べ物が安いです', ['おおさかは', 'こうつうが便利な', 'うえに、', '食べ物が安いです']),
                 write('Tulis: "Osaka penuh kehangatan hati, ditambah lagi ramai."', 'おおさかはにんじょうがあるうえに、にぎやかです'),
             ],
         ),
@@ -40,7 +40,7 @@ BOOK = Book(
             'karaniwa',
             'V(た)からには: karena sudah ..., maka harus ...',
             'V(た / kamus) + からには + tekad / kewajiban',
-            examples=['おおさかに来たからには、たこやきを食べたいです', 'やくそくしたからには、守るべきです', '決めたからには、最後までやるつもりです'],
+            examples=['おおさかに来たからには、必ずたこやきを食べます', 'やくそくしたからには、守るべきです', '決めたからには、最後までやるつもりです'],
             body='Pola *〜からには* menyatakan tekad, keinginan kuat, atau kewajiban moral yang muncul karena langkah pertama sudah terjadi ("karena sudah memutuskan, harus dijalankan sampai akhir").',
             tips=[
                 'Klausa belakang selalu berupa tekad, saran, atau kewajiban (たい, べき, つもり), bukan sekadar fakta cuaca atau kejadian acak.',
@@ -48,7 +48,7 @@ BOOK = Book(
             exercise=[
                 fill('決めたからには、最後までやるつもりです', 'からには', hint='karena sudah'),
                 order('やくそくしたからには、守るべきです', ['やくそくした', 'からには、', '守る', 'べきです']),
-                write('Tulis: "Karena sudah datang ke Osaka, saya mau makan takoyaki."', 'おおさかに来たからには、たこやきを食べたいです'),
+                write('Tulis: "Karena sudah datang ke Osaka, saya pasti makan takoyaki."', 'おおさかに来たからには、必ずたこやきを食べます'),
             ],
         ),
     ],
@@ -65,7 +65,7 @@ BOOK = Book(
         'lines': [
             ('Rina', 'おおさかはこうつうが便利なうえに、食べ物が安いです'),
             ('Tanaka', 'この町の人は親切なうえに、面白いです'),
-            ('Yuki', 'おおさかに来たからには、たこやきを食べたいです'),
+            ('Yuki', 'おおさかに来たからには、必ずたこやきを食べます'),
             ('Rina', '決めたからには、最後までやるつもりです'),
             ('Tanaka', 'やくそくしたからには、守るべきです'),
         ],

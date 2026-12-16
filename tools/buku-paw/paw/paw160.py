@@ -15,8 +15,8 @@ BOOK = Book(
         fill('原因が分からないと、同じ事故を起こしかねません', '原因', lead='Lengkapi:', hint='penyebab'),
     ],
     vocab=[
-        ('Kereta masa depan', ['rinia', 'mirai', 'susumi', 'kawari', 'giron']),
-        ('Museum dan pengumuman', ['tetsudoukan', 'toorenai', 'kankei']),
+        ('Kereta masa depan', ['rinia', 'mirai', 'susumi', 'kawari', 'giron', 'tsunagu', 'chijimeru', 'tsuushin']),
+        ('Museum dan pengumuman', ['tetsudoukan', 'toorenai', 'kankei', 'tadashi', 'nozoku', 'fukumeru', 'wakeru']),
     ],
     trace=['mirai', 'giron'],
     spell=['rinia', 'kankei'],
@@ -65,12 +65,12 @@ BOOK = Book(
         'lines': [
             ('Kenji', 'リニアの工事は進みつつあります'),
             ('Rina', '未来の電車が完成しつつあります'),
-            ('Kenji', 'リニアの議論は進みつつあります'),
+            ('Kenji', '名古屋の町は変わりつつあります'),
             ('Rina', '鉄道館は工事につき、休みです'),
             ('Kenji', '工事につき、関係のない人は入れません'),
         ],
         'questions': [
-            ask('Proyek masa depan apa yang sedang terus berjalan di Nagoya?', 'Pembangunan dan diskusi kereta maglev (リニアの工事 dan リニアの議論).'),
+            ask('Proyek masa depan apa yang sedang terus berjalan di Nagoya?', 'Pembangunan kereta maglev (リニアの工事) dan kereta masa depan yang sedang menuju selesai (未来の電車が完成しつつあります).'),
             ask('Kenapa museum kereta tutup dan orang umum tidak boleh masuk?', 'Karena ada pekerjaan konstruksi atau perbaikan (工事につき).'),
         ],
     },

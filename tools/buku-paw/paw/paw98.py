@@ -15,8 +15,8 @@ BOOK = Book(
         fill('ごみは朝出すことになっています', '出す', lead='Lengkapi:', hint='membuang / mengeluarkan'),
     ],
     vocab=[
-        ('Bentuk tanpa (〜ずに)', ['tabezuni', 'tsukawazuni', 'nezuni', 'iwazuni']),
-        ('Peran dan kegiatan kantor', ['chourei', 'tsuuyaku', 'kenshuusei', 'daihyou', 'eigyou']),
+        ('Bentuk tanpa (〜ずに)', ['tabezuni', 'tsukawazuni', 'nezuni', 'iwazuni', 'shussha', 'kekkin', 'yoteihyou']),
+        ('Peran dan kegiatan kantor', ['chourei', 'tsuuyaku', 'kenshuusei', 'daihyou', 'eigyou', 'seishain', 'haken', 'tantou', 'joushi']),
     ],
     trace=['chourei', 'eigyou'],
     spell=['tsuuyaku', 'daihyou'],

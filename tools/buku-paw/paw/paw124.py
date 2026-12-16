@@ -15,8 +15,8 @@ BOOK = Book(
         fill('大家さんがいますからかぎをかけずにすみます', 'かぎ', lead='Lengkapi:', hint='kunci'),
     ],
     vocab=[
-        ('Wisata bersejarah Kyoto', ['kiyomizudera', 'arashiyama', 'kinen', 'shuumatsu']),
-        ('Budaya dan kajian', ['bunka', 'kenkyuu', 'osake']),
+        ('Wisata bersejarah Kyoto', ['kiyomizudera', 'arashiyama', 'kinen', 'shuumatsu', 'kako', 'genzai', 'kodai', 'hozon']),
+        ('Budaya dan kajian', ['bunka', 'kenkyuu', 'osake', 'engeki', 'haiyuu', 'kantoku']),
     ],
     trace=['bunka', 'kinen'],
     spell=['kenkyuu', 'shuumatsu'],
@@ -25,13 +25,13 @@ BOOK = Book(
             'wo-chuushin-ni',
             'Nをちゅうしんに: berpusat / berfokus pada N',
             'N + をちゅうしんに + kegiatan / sebaran',
-            examples=['きよみずでらをちゅうしんに歩きます', '駅をちゅうしんに店がたくさんあります'],
-            body='Gunakan *Nをちゅうしんに* untuk menandai titik pusat secara geografis ("di sekitar stasiun/kuil") maupun fokus utama suatu kajian atau pembicaraan ("berfokus pada budaya Jepang").',
+            examples=['きよみずでらをちゅうしんに歩きます', '京都の歴史をちゅうしんに勉強しています'],
+            body='Gunakan *Nをちゅうしんに* untuk menandai titik pusat secara geografis ("di sekitar kuil") maupun fokus utama suatu kajian atau pembicaraan ("berfokus pada budaya Jepang").',
             tips=[
-                'Partikel di depan ちゅうしんに adalah を (駅をちゅうしんに), bukan ✗{駅にちゅうしんに}.',
+                'Partikel di depan ちゅうしんに adalah を (きよみずでらをちゅうしんに), bukan ✗{きよみずでらにちゅうしんに}.',
             ],
             exercise=[
-                fill('駅をちゅうしんに店がたくさんあります', 'をちゅうしんに', hint='berpusat di'),
+                fill('京都の歴史をちゅうしんに勉強しています', 'をちゅうしんに', hint='berfokus pada'),
                 order('きよみずでらをちゅうしんに歩きます', ['きよみずでらを', 'ちゅうしんに', '歩きます']),
                 write('Tulis: "Saya meneliti dengan fokus pada budaya Jepang."', 'にほんの文化をちゅうしんに研究をします'),
             ],
@@ -65,8 +65,8 @@ BOOK = Book(
         'lines': [
             ('Sato', 'あらしやまをはじめきれいな所が多いです'),
             ('Rina', 'きよみずでらをちゅうしんに歩きます'),
-            ('Sato', '駅をちゅうしんに店がたくさんあります'),
-            ('Rina', '宿題をしてからでないとアルバイトは出来ません'),
+            ('Sato', 'きんかくじをはじめ有名なお寺に行きました'),
+            ('Rina', '京都の歴史をちゅうしんに勉強しています'),
         ],
         'questions': [
             ask('Kawasan wisata mana yang dijadikan fokus jalan-jalan Rina?', 'Kawasan sekitar Kiyomizudera (きよみずでら).'),
@@ -86,7 +86,7 @@ BOOK = Book(
     final=[
         read('きよみずでらをちゅうしんに歩きます'),
         read('あらしやまをはじめきれいな所が多いです'),
-        write('Tulis: "Banyak toko berpusat di sekitar stasiun."', '駅をちゅうしんに店がたくさんあります'),
+        write('Tulis: "Saya belajar dengan fokus pada sejarah Kyoto."', '京都の歴史をちゅうしんに勉強しています'),
         kanji_write(('ぶんか', '文化'), ('ぶんか', '文化'), ('けんきゅう', '研究'), ('けんきゅう', '研究'), ('きねん', '記念')),
     ],
     can=[

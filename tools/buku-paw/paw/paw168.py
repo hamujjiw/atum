@@ -15,8 +15,8 @@ BOOK = Book(
         fill('子供は野菜を食べようとしません', 'としません', lead='Lengkapi:', hint='tidak mau'),
     ],
     vocab=[
-        ('Keluarga dan dukungan', ['fuufu', 'sasaeru', 'sasaete']),
-        ('Berita dan tekad', ['satsujin', 'nidoto']),
+        ('Keluarga dan dukungan', ['fuufu', 'sasaeru', 'sasaete', 'musubu', 'maneku', 'tatamu', 'kawakasu']),
+        ('Berita dan tekad', ['satsujin', 'nidoto', 'mushiro', 'tada', 'terasu', 'mageru', 'tsutsumu']),
     ],
     trace=['fuufu', 'nidoto'],
     spell=['sasaeru', 'satsujin'],
@@ -29,7 +29,7 @@ BOOK = Book(
             body='Tambahkan *も* pada *ながら* menjadi *ながらも* untuk membentuk arti "meskipun ..., tetap ..." pada *subjek yang sama* ("meski miskin, pasangan itu bahagia", "meski toko kecil, toko ini menopang kota").',
             tips=[
                 'Kata kerja memakai akar ます untuk keadaan atau proses yang berlangsung (bukan aksi sesaat), sedangkan kata sifat い dan kata benda langsung menempel (貧しいながらも, 小さな店ながらも).',
-                'Untuk frasa "sayangnya ...", bentuk bakunya adalah 残念ながら (tanpa も).',
+                'Dalam ungkapan "sayangnya ..." (*zannen nagara*), akhiran yang dipakai adalah ながら tanpa も.',
             ],
             exercise=[
                 fill('貧しいながらも、夫婦は幸せです', 'ながらも', hint='meskipun'),
@@ -41,16 +41,16 @@ BOOK = Book(
             'mai',
             'Vまい: tekad "tidak akan pernah ... lagi"',
             'Grup 1: V(kamus) + まい · Grup 2: V(akar ない) + まい',
-            examples=['二度とうそは言うまい', '名古屋の事は忘れるまい'],
+            examples=['二度とうそは言うまい', '名古屋のことはわすれまい'],
             body='Akhiran *まい* menyatakan tekad batin yang tegas dan bergaya tertulis untuk *tidak akan melakukan* sesuatu lagi (*二度とうそは言うまい* = aku tidak akan bohong lagi). Pada kaidah baku, Grup 1 memakai bentuk kamus (*言う* + *まい*), Grup 2 memakai akar ない (*忘れ* + *まい*, *見* + *まい*), sedangkan kata tak beraturan *する* menjadi *sumai / しまい* dan *来る* menjadi *komai*.',
             tips=[
                 'まい sering berpasangan dengan 二度と ("tidak akan untuk kedua kalinya") untuk memperkuat sumpah atau tekad pribadi.',
-                'Dalam ragam lisan atau santai, sebagian penutur juga memakai bentuk kamus untuk Grup 2 seperti 忘れるまい atau 見るまい, tetapi untuk ujian baku utamakan akar ない (*忘れ* + *まい*, *見* + *まい*).',
+                'Untuk Grup 2, bentuk baku memakai akar ない seperti わすれまい dan 見まい (bukan bentuk kamus).',
             ],
             exercise=[
                 fill('二度とうそは言うまい', 'まい', hint='tidak akan'),
-                order('名古屋の事は忘れるまい', ['名古屋の事は', '忘れる', 'まい']),
-                write('Tulis: "Aku tidak akan melupakan Nagoya."', '名古屋の事は忘れるまい'),
+                order('名古屋のことはわすれまい', ['名古屋の', 'ことは', 'わすれまい']),
+                write('Tulis: "Aku tidak akan melupakan Nagoya."', '名古屋のことはわすれまい'),
             ],
         ),
     ],
@@ -68,12 +68,12 @@ BOOK = Book(
             ('Tanaka', '小さな店ながらも、町を支える店です'),
             ('Rina', '貧しいながらも、夫婦は幸せです'),
             ('Tanaka', 'お別れはさびしいですが、また会いましょう'),
-            ('Rina', '名古屋の事は忘れるまい'),
+            ('Rina', '名古屋のことはわすれまい'),
             ('Tanaka', 'また会えるといいですね'),
         ],
         'questions': [
             ask('Bagaimana Tanaka menggambarkan toko kecil langganan mereka?', 'Meski toko kecil, toko itu menopang kota (小さな店ながらも、町を支える店です).'),
-            ask('Tekad apa yang diucapkan Rina sebelum berpisah dari Nagoya?', 'Ia tidak akan melupakan Nagoya (名古屋の事は忘れるまい).'),
+            ask('Tekad apa yang diucapkan Rina sebelum berpisah dari Nagoya?', 'Ia tidak akan melupakan Nagoya (名古屋のことはわすれまい).'),
         ],
     },
     culture=[
@@ -83,13 +83,13 @@ BOOK = Book(
         ),
         (
             'Sapaan perpisahan dan janji kenangan di Jepang',
-            'Saat berpindah kota di Jepang, selain mengucapkan terima kasih atas semua bantuan, orang sering mengungkapkan rasa berat hati secara halus seperti 残念ながら atau お別れはさびしいですが serta tekad menjaga kenangan kota yang ditinggalkan.',
+            'Saat berpindah kota di Jepang, selain mengucapkan terima kasih atas semua bantuan, orang sering mengungkapkan rasa berat hati secara halus seperti *zannen nagara* atau お別れはさびしいですが serta tekad menjaga kenangan kota yang ditinggalkan.',
         ),
     ],
     final=[
         read('貧しいながらも、夫婦は幸せです'),
         read('小さな店ながらも、町を支える店です'),
-        write('Tulis: "Aku tidak akan melupakan Nagoya."', '名古屋の事は忘れるまい'),
+        write('Tulis: "Aku tidak akan melupakan Nagoya."', '名古屋のことはわすれまい'),
         kanji_write(('ささえる', '支える'), ('いんたい', '引退'), ('ぞんじます', '存じます'), ('さつじん', '殺人'), ('ふうふ', '夫婦')),
     ],
     can=[

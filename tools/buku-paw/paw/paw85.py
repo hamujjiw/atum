@@ -5,7 +5,7 @@ BOOK = Book(
     series='Kobe · Tahap 7 · Balai warga',
     goals=[
         'menyampaikan pandangan atau julukan yang umum dikatakan orang banyak dengan 〜と言われています',
-        'meneruskan isi pengumuman atau kabar yang diterima memakai 〜と言うことです',
+        'meneruskan isi pengumuman atau kabar yang diterima memakai 〜ということです',
         'mengenal kosakata balai warga (こうみんかん), papan pengumuman (けいじばん), dan pendaftaran acara',
         'membaca dan menulis 4 kanji: 明 集 建 公',
     ],
@@ -44,23 +44,23 @@ BOOK = Book(
         ),
         Pattern(
             'to-iu-koto',
-            '〜と言うことです: menyampaikan isi pengumuman atau kabar',
-            'kalimat bentuk biasa + と言うことです ("katanya / isinya adalah ...")',
+            '〜ということです: menyampaikan isi pengumuman atau kabar',
+            'kalimat bentuk biasa + ということです ("katanya / isinya adalah ...")',
             examples=[
-                '土曜日にこうみんかんでかいぎがあると言うことです',
-                '祭りはむりょうだと言うことです',
+                '土曜日にこうみんかんでかいぎがあるということです',
+                '祭りはむりょうだということです',
             ],
-            body='Pola *〜と言うことです* (juga ditulis dalam hiragana *ということです*) berfungsi seperti 〜そうです '
-                 '("katanya"), tetapi terdengar sedikit lebih *rapi dan jelas* — sangat pas saat meneruskan isi '
-                 'pengumuman di papan, rapat warga, atau berita resmi (*かいぎがあると言うことです*, *むりょうだと言うことです*).',
+            body='Pola *〜ということです* berfungsi seperti 〜そうです ("katanya"), tetapi terdengar sedikit lebih '
+                 '*rapi dan jelas*, sangat pas saat meneruskan isi pengumuman di papan, rapat warga, atau berita resmi '
+                 '(*かいぎがあるということです*, *むりょうだということです*).',
             tips=[
-                'Sama seperti と言われています, kata benda dan kata sifat な memakai だ sebelum と言うことです: 祭りはむりょうだと言うことです.',
+                'Sama seperti と言われています, kata benda dan kata sifat な memakai だ sebelum ということです: 祭りはむりょうだということです.',
                 'Gunakan pola ini saat merangkum isi けいじばん atau おしらせ kepada teman atau keluarga.',
             ],
             exercise=[
-                fill('祭りはむりょうだと言うことです', 'だと言うことです', hint='katanya gratis'),
-                order('もうしこみのしめきりは金曜日だと言うことです', ['もうしこみ', 'の', 'しめきり', 'は', '金曜日', 'だ', 'と言うことです']),
-                write('Tulis: "Katanya acara melihat sakura hari Minggu batal."', '日曜日の花見は中止だと言うことです'),
+                fill('祭りはむりょうだということです', 'だということです', hint='katanya gratis'),
+                order('もうしこみのしめきりは金曜日だということです', ['もうしこみ', 'の', 'しめきり', 'は', '金曜日', 'だ', 'ということです']),
+                write('Tulis: "Katanya acara melihat sakura hari Minggu batal."', '日曜日の花見は中止だということです'),
             ],
         ),
     ],
@@ -76,8 +76,8 @@ BOOK = Book(
         'lines': [
             ('Tanaka', 'このこうみんかんは町でいちばんふるい建物だと言われています'),
             ('Rina', 'この公園のさくらはきれいだと言われています'),
-            ('Tanaka', '土曜日にこうみんかんでかいぎがあると言うことです'),
-            ('Rina', '祭りはむりょうだと言うことです'),
+            ('Tanaka', '土曜日にこうみんかんでかいぎがあるということです'),
+            ('Rina', '祭りはむりょうだということです'),
         ],
         'questions': [
             ask('Apa julukan balai warga yang mereka kunjungi?', 'Gedung paling tua di kota ini (町でいちばんふるい建物だと言われています).'),
@@ -98,13 +98,13 @@ BOOK = Book(
     ],
     final=[
         read('この公園のさくらはきれいだと言われています'),
-        read('土曜日にこうみんかんでかいぎがあると言うことです'),
-        write('Tulis: "Katanya batas pendaftarannya hari Jumat."', 'もうしこみのしめきりは金曜日だと言うことです'),
+        read('土曜日にこうみんかんでかいぎがあるということです'),
+        write('Tulis: "Katanya batas pendaftarannya hari Jumat."', 'もうしこみのしめきりは金曜日だということです'),
         kanji_write(('あした', '明日'), ('あつまる', '集まる'), ('たてもの', '建物'), ('こうえん', '公園')),
     ],
     can=[
         'menyampaikan hal yang umum dikatakan orang banyak memakai 〜と言われています',
-        'meneruskan isi pengumuman atau kabar dengan 〜と言うことです',
+        'meneruskan isi pengumuman atau kabar dengan 〜ということです',
         'membaca dan menulis kanji 明 集 建 公',
     ],
 )

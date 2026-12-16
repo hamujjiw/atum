@@ -12,11 +12,11 @@ BOOK = Book(
     warmup=[
         fill('命は、なんと大切なことか', 'ことか', lead='Lengkapi:', hint='betapa'),
         fill('それはうわさにすぎません', 'にすぎません', lead='Lengkapi:', hint='cuma'),
-        fill('あつたじんぐうの朝は、なんと静かなことか', '静かな', lead='Lengkapi:', hint='tenang'),
+        fill('それは偶然にすぎません', '偶然', lead='Lengkapi:', hint='kebetulan'),
     ],
     vocab=[
-        ('Doa dan harapan di kuil', ['omamori', 'inorimashita', 'nozomu', 'koufuku']),
-        ('Usaha dan cuaca', ['seiippai', 'senaka', 'fubuki', 'hashirimasu']),
+        ('Doa dan harapan di kuil', ['omamori', 'inorimashita', 'nozomu', 'koufuku', 'arawasu', 'enjo']),
+        ('Usaha dan cuaca', ['seiippai', 'senaka', 'fubuki', 'hashirimasu', 'chikyuu', 'osen', 'iryou', 'fukushi']),
     ],
     trace=['omamori', 'koufuku'],
     spell=['seiippai', 'fubuki'],
@@ -25,14 +25,14 @@ BOOK = Book(
             'wo-komete',
             'Nをこめて: dengan sepenuh N (perasaan tulus)',
             'N (心 / perasaan tulus) + をこめて + tindakan',
-            examples=['あつたじんぐうで心をこめていのりました', 'かぞくの幸福を望む心をこめてお守りを買いました'],
+            examples=['あつたじんぐうで心をこめていのりました', '心をこめてかぞくに手紙を書きます'],
             body='Gunakan *Nをこめて* untuk menggambarkan bahwa suatu tindakan (berdoa, bernyanyi, memberi hadiah, berusaha) dilakukan dengan mencurahkan perasaan tulus seperti *心* (sepenuh hati).',
             tips=[
                 'N di depan をこめて selalu berupa perasaan atau niat batin (seperti 心 atau harapan), bukan benda fisik.',
             ],
             exercise=[
                 fill('あつたじんぐうで心をこめていのりました', '心をこめて', hint='sepenuh hati'),
-                order('心をこめて精一杯がんばります', ['心をこめて', '精一杯', 'がんばります']),
+                order('心をこめてかぞくに手紙を書きます', ['心をこめて', 'かぞくに', '手紙を', '書きます']),
                 write('Tulis: "Saya bernyanyi sepenuh hati."', '心をこめて歌を歌います'),
             ],
         ),
@@ -60,17 +60,17 @@ BOOK = Book(
         '背': [('背中', 'せなか', 'punggung')],
     },
     dialog={
-        'title': 'Membeli omamori dan mewakili sambutan',
-        'intro': 'Selesai berdoa di Kuil Atsuta, Rina dan Tanaka berbincang soal oleh-oleh jimat keluarga dan acara kantor.',
+        'title': 'Berdoa di Kuil Atsuta dan mewakili sambutan',
+        'intro': 'Selesai berdoa di Kuil Atsuta, Rina dan Tanaka berbincang soal surat untuk keluarga dan acara kantor.',
         'lines': [
             ('Rina', 'あつたじんぐうで心をこめていのりました'),
-            ('Rina', 'かぞくの幸福を望む心をこめてお守りを買いました'),
+            ('Rina', '心をこめてかぞくに手紙を書きます'),
             ('Tanaka', '父にかわって私があいさつします'),
             ('Rina', '社長にかわって私が発表します'),
-            ('Rina', '心をこめて精一杯がんばります'),
+            ('Rina', '心をこめて歌を歌います'),
         ],
         'questions': [
-            ask('Dengan harapan apa Rina membeli omamori di Kuil Atsuta?', 'Dengan harapan kebahagiaan keluarganya (かぞくの幸福を望む心をこめて).'),
+            ask('Dua hal apa yang dilakukan Rina sepenuh hati untuk berdoa dan keluarga?', 'Berdoa di Kuil Atsuta (あつたじんぐうで心をこめていのりました) dan menulis surat untuk keluarga (心をこめてかぞくに手紙を書きます).'),
             ask('Siapa yang akan digantikan oleh Tanaka dan Rina?', 'Tanaka memberi sambutan menggantikan ayahnya, dan Rina presentasi menggantikan bosnya.'),
         ],
     },
@@ -87,7 +87,7 @@ BOOK = Book(
     final=[
         read('あつたじんぐうで心をこめていのりました'),
         read('父にかわって私があいさつします'),
-        write('Tulis: "Saya berusaha sekuat tenaga sepenuh hati."', '心をこめて精一杯がんばります'),
+        write('Tulis: "Saya menulis surat sepenuh hati untuk keluarga."', '心をこめてかぞくに手紙を書きます'),
         kanji_write(('こうふく', '幸福'), ('のぞむ', '望む'), ('せいいっぱい', '精一杯'), ('むすこ', '息子'), ('せなか', '背中')),
     ],
     can=[

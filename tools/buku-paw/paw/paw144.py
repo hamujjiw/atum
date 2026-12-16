@@ -15,8 +15,8 @@ BOOK = Book(
         fill('じしんはないもののがんばります', 'がんばります', lead='Lengkapi:', hint='berusaha'),
     ],
     vocab=[
-        ('Perpisahan dan hati', ['iku-toshitemo', 'kokoro']),
-        ('Catatan dan karya cerita', ['nikki', 'shousetsu', 'shujinkou', 'jijitsu']),
+        ('Perpisahan dan hati', ['iku-toshitemo', 'kokoro', 'kesshite', 'yuuki', 'tsuini', 'akogare']),
+        ('Catatan dan karya cerita', ['nikki', 'shousetsu', 'shujinkou', 'jijitsu', 'youyaku', 'kagakuteki']),
     ],
     trace=['nikki', 'kokoro'],
     spell=['jijitsu', 'shousetsu'],
@@ -26,14 +26,14 @@ BOOK = Book(
             '〜としても: kalaupun / seandainya pun ...',
             'bentuk biasa (N / なA + だ) + としても + hasil tetap sama',
             examples=['東京へいくとしても京都を忘れません', '雨だとしても祭りに行きます'],
-            body='Gunakan *〜としても* untuk membuat pengandaian sementara ("kalaupun pergi ke Tokyo", "kalaupun harganya mahal") lalu menegaskan bahwa keputusan atau sikap kita di belakang tetap tidak berubah.',
+            body='Gunakan *〜としても* untuk membuat pengandaian sementara ("kalaupun pergi ke Tokyo", "kalaupun hujan") lalu menegaskan bahwa keputusan atau sikap kita di belakang tetap tidak berubah.',
             tips=[
-                'Kata benda memakai だとしても (雨だとしても), sedangkan kata sifat い dan kata kerja langsung としても (高いとしても, いくとしても).',
+                'Kata benda memakai だとしても (雨だとしても), sedangkan kata kerja langsung としても (いくとしても, はなれるとしても).',
             ],
             exercise=[
                 fill('雨だとしても祭りに行きます', 'だとしても', hint='kalaupun'),
                 order('東京へいくとしても京都を忘れません', ['東京へ', 'いくとしても', '京都を', '忘れません']),
-                write('Tulis: "Kalaupun mahal, saya beli untuk kenangan."', '高いとしても記念に買います'),
+                write('Tulis: "Kalaupun berpisah jauh, hati kita tetap bersama."', '遠くにはなれるとしても、心は一緒です'),
             ],
         ),
         Pattern(
@@ -65,7 +65,7 @@ BOOK = Book(
         'lines': [
             ('Rina', '東京へいくとしても京都を忘れません'),
             ('Sato', '雨だとしても祭りに行きます'),
-            ('Rina', '高いとしても記念に買います'),
+            ('Rina', '遠くにはなれるとしても、心は一緒です'),
             ('Rina', '日記をもとに小説を書きます'),
             ('Sato', 'じじつをもとに映画を作りました'),
         ],

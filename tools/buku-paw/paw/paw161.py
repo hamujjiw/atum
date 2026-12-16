@@ -15,8 +15,8 @@ BOOK = Book(
         fill('鉄道館は工事につき、休みです', '鉄道館', lead='Lengkapi:', hint='museum kereta'),
     ],
     vocab=[
-        ('Penilaian dan kriteria', ['kodomoryoukin', 'naiyou', 'kyoutsuu', 'byoudou']),
-        ('Akuarium dan hewan laut', ['suizokukan', 'iruka', 'sodateru', 'esa', 'ataeru']),
+        ('Penilaian dan kriteria', ['kodomoryoukin', 'naiyou', 'kyoutsuu', 'byoudou', 'mottomo', 'susumu', 'kuwaeru']),
+        ('Akuarium dan hewan laut', ['suizokukan', 'iruka', 'sodateru', 'esa', 'ataeru', 'kooru']),
         ('Keluarga dan aksi', ['tsuma', 'tsukamaeru']),
     ],
     trace=['naiyou', 'iruka'],
@@ -26,16 +26,16 @@ BOOK = Book(
             'kara-suru-to',
             'Nからすると: dilihat dari N / berdasarkan tanda N',
             'N (tanda / isi / wajah / sudut pandang) + からすると + penilaian',
-            examples=['彼の顔からすると、うれしいようです', '二人の話からすると、共通のしゅみがあるようです'],
-            body='Gunakan *Nからすると* saat menarik dugaan atau penilaian berdasarkan satu petunjuk tertentu (*彼の顔からすると* = dilihat dari ekspresi wajahnya, *二人の話からすると* = dari obrolan mereka, *内容からすると* = dilihat dari isinya).',
+            examples=['彼の顔からすると、うれしいようです', '内容からすると、この番組は大人むけです'],
+            body='Gunakan *Nからすると* saat menarik dugaan atau penilaian berdasarkan satu petunjuk tertentu (*彼の顔からすると* = dilihat dari ekspresi wajahnya, *内容からすると* = dilihat dari isinya, *子供料金からすると* = dilihat dari tarif anaknya).',
             tips=[
                 'Klausa belakang biasanya berupa dugaan atau penilaian (ようです, と思います), bukan fakta yang langsung dilihat mata kepala sendiri.',
                 'Ingat beda 向け (むけ, sengaja dirancang khusus untuk sasaran tertentu seperti acara TV atau buku) dan むき (cocok secara alami).',
             ],
             exercise=[
                 fill('彼の顔からすると、うれしいようです', 'からすると', hint='dilihat dari'),
-                order('二人の話からすると、共通のしゅみがあるようです', ['二人の話', 'からすると、', '共通のしゅみが', 'あるようです']),
-                write('Tulis: "Dari obrolan mereka berdua, sepertinya punya hobi yang sama."', '二人の話からすると、共通のしゅみがあるようです'),
+                order('内容からすると、この番組は大人むけです', ['内容からすると、', 'この番組は', '大人むけ', 'です']),
+                write('Tulis: "Dilihat dari tarif anaknya, museum kereta untuk anak."', '子供料金からすると、鉄道館は子供むけです'),
             ],
         ),
         Pattern(
@@ -69,11 +69,11 @@ BOOK = Book(
             ('Yuki', '名古屋の町は変わりつつあります'),
             ('Rina', 'えさを与えるいじょうは、ルールを守るべきです'),
             ('Yuki', '彼の顔からすると、うれしいようです'),
-            ('Rina', '二人の話からすると、共通のしゅみがあるようです'),
+            ('Rina', '子供料金からすると、鉄道館は子供むけです'),
         ],
         'questions': [
             ask('Apa yang harus ditaati kalau sudah memberi pakan menurut Rina?', 'Aturannya harus ditaati (ルールを守るべきです).'),
-            ask('Apa kesimpulan Rina setelah mendengar obrolan dua orang itu?', 'Sepertinya mereka punya hobi yang sama (共通のしゅみがあるようです).'),
+            ask('Apa kesimpulan Rina setelah melihat tarif anak di museum kereta?', 'Museum kereta itu untuk anak-anak (子供料金からすると、鉄道館は子供むけです).'),
         ],
     },
     culture=[
@@ -88,7 +88,7 @@ BOOK = Book(
     ],
     final=[
         read('えさを与えるいじょうは、ルールを守るべきです'),
-        read('二人の話からすると、共通のしゅみがあるようです'),
+        read('内容からすると、この番組は大人むけです'),
         write('Tulis: "Dilihat dari wajahnya, dia sepertinya senang."', '彼の顔からすると、うれしいようです'),
         kanji_write(('こどもりょうきん', '子供料金'), ('ないよう', '内容'), ('きょうつう', '共通'), ('びょうどう', '平等'), ('つかまえる', '捕まえる')),
     ],

@@ -15,8 +15,8 @@ BOOK = Book(
         fill('明日晴れるといいですね', '晴れる', lead='Lengkapi:', hint='cerah'),
     ],
     vocab=[
-        ('Kehidupan baru di Osaka', ['umeda', 'shinseikatsu', 'hikkoshita', 'naratta']),
-        ('Aturan di stasiun dan kantor', ['tabako', 'suwanai', 'shain', 'seifuku']),
+        ('Kehidupan baru di Osaka', ['umeda', 'shinseikatsu', 'hikkoshita', 'naratta', 'nyuusha', 'rirekisho']),
+        ('Aturan di stasiun dan kantor', ['tabako', 'suwanai', 'shain', 'seifuku', 'shukkin', 'kinmu']),
     ],
     trace=['umeda', 'seifuku'],
     spell=['shain', 'tabako'],
@@ -25,7 +25,7 @@ BOOK = Book(
             'ta-bakari',
             'V(た)ばかり: baru saja terjadi',
             'V(た) + ばかりです',
-            examples=['おおさかに引っ越したばかりです', 'おおさかの言葉は習ったばかりです'],
+            examples=['おおさかに引っ越したばかりです', 'うめだ駅に着いたばかりです'],
             body='Pakai *V(た)ばかりです* saat pembicara merasa suatu peristiwa baru saja berlangsung, baik baru beberapa menit lalu maupun beberapa minggu lalu. Tempelkan langsung *ばかりです* di belakang kata kerja bentuk *た* seperti *着いた* atau *始まった*.',
             tips=[
                 'Jangan pakai bentuk kamus atau bentuk ます sebelum ばかり: pakai 着いたばかりです, bukan ✗{着くばかりです} atau ✗{着きましたばかりです}.',
@@ -33,7 +33,7 @@ BOOK = Book(
             exercise=[
                 fill('おおさかに引っ越したばかりです', 'ばかり', hint='baru saja'),
                 order('おおさかに引っ越したばかりです', ['おおさかに', '引っ越した', 'ばかりです']),
-                write('Tulis: "Kehidupan baru saya baru saja dimulai."', 'しんせいかつは始まったばかりです'),
+                write('Tulis: "Kehidupan baru saya baru saja dimulai."', 'しんせいかつが始まったばかりです'),
             ],
         ),
         Pattern(
@@ -66,11 +66,11 @@ BOOK = Book(
             ('Rina', 'おおさかに引っ越したばかりです'),
             ('Tanaka', 'そうなんですか'),
             ('Tanaka', '社員はせいふくを着ることになっています'),
-            ('Rina', 'おおさかの言葉は習ったばかりです'),
+            ('Rina', 'しんせいかつが始まったばかりです'),
             ('Tanaka', 'ごみは朝出すことになっています'),
         ],
         'questions': [
-            ask('Dua hal apa yang baru saja dilakukan Rina dengan pola 〜ばかりです?', 'Baru saja pindah ke Osaka (おおさかに引っ越したばかりです) dan baru saja belajar kata-kata khas Osaka (おおさかの言葉は習ったばかりです).'),
+            ask('Dua hal apa yang baru saja terjadi pada Rina dengan pola 〜ばかりです?', 'Baru saja pindah ke Osaka (おおさかに引っ越したばかりです) dan kehidupan barunya baru saja dimulai (しんせいかつが始まったばかりです).'),
             ask('Dua aturan apa yang disampaikan Tanaka kepada Rina?', 'Karyawan wajib memakai seragam, dan sampah harus dibuang pagi hari.'),
         ],
     },

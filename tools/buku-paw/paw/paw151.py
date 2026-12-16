@@ -12,11 +12,11 @@ BOOK = Book(
     warmup=[
         fill('予報にはんして、雪が積もりました', 'にはんして', lead='Lengkapi:', hint='berlawanan dengan'),
         fill('吹雪が続くかぎり、バスは走りません', 'かぎり', lead='Lengkapi:', hint='selama'),
-        fill('出来るかぎりがんばります', '出来る', lead='Lengkapi:', hint='bisa / mampu'),
+        fill('できるかぎりがんばります', 'できる', lead='Lengkapi:', hint='bisa / mampu'),
     ],
     vocab=[
-        ('Kuliner khas Nagoya', ['moorningu', 'tebasaki', 'misokatsu', 'shokudou']),
-        ('Ciri dan penilaian', ['kemuri', 'shurui', 'kikou', 'tekitou', 'karorii']),
+        ('Kuliner khas Nagoya', ['moorningu', 'tebasaki', 'misokatsu', 'shokudou', 'nougyou', 'seisan', 'inaka']),
+        ('Ciri dan penilaian', ['kemuri', 'shurui', 'kikou', 'tekitou', 'karorii', 'sangyou', 'kougyou']),
     ],
     trace=['shokudou', 'shurui'],
     spell=['tebasaki', 'misokatsu'],
@@ -32,7 +32,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('てばさきがおいしいものだから、食べすぎました', 'ものだから', hint='soalnya'),
-                order('種類が多いものだから、選ぶのに時間がかかりました', ['種類が多い', 'ものだから、', '選ぶのに', '時間がかかりました']),
+                order('煙が多いものだから、窓を開けることにしました', ['煙が多い', 'ものだから、', '窓を開ける', 'ことにしました']),
                 write('Tulis: "Soalnya paket sarapannya murah, aku ke kafe tiap hari."', 'モーニングが安いものだから、毎日きっさてんに行きます'),
             ],
         ),
@@ -65,7 +65,7 @@ BOOK = Book(
         'lines': [
             ('Kenji', 'モーニングが安いものだから、毎日きっさてんに行きます'),
             ('Rina', 'てばさきがおいしいものだから、食べすぎました'),
-            ('Kenji', '種類が多いものだから、選ぶのに時間がかかりました'),
+            ('Kenji', '煙が多いものだから、窓を開けることにしました'),
             ('Rina', '食堂は安いはんめん、種類が少ないです'),
             ('Kenji', '予想にはんして、食べ物が余りました'),
         ],
@@ -87,7 +87,7 @@ BOOK = Book(
     final=[
         read('てばさきがおいしいものだから、食べすぎました'),
         read('食堂は安いはんめん、種類が少ないです'),
-        write('Tulis: "Soalnya jenisnya banyak, milihnya lama."', '種類が多いものだから、選ぶのに時間がかかりました'),
+        write('Tulis: "Soalnya asapnya banyak, aku putuskan buka jendela."', '煙が多いものだから、窓を開けることにしました'),
         kanji_write(('さんせい', '賛成'), ('あまりました', '余りました'), ('しょくどう', '食堂'), ('しゅるい', '種類')),
     ],
     can=[

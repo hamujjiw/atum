@@ -11,7 +11,7 @@ BOOK = Book(
     ],
     warmup=[
         fill('ぶたにくが食べられません', 'られません', lead='Lengkapi:', hint='tidak bisa makan'),
-        fill('おなかいっぱいです、もう食べられません', 'もう', lead='Lengkapi:', hint='sudah tidak sanggup'),
+        fill('おなかいっぱいです。もう食べられません', 'もう', lead='Lengkapi:', hint='sudah tidak sanggup'),
         order('なっとうがまだ食べられません', ['なっとう', 'が', 'まだ', '食べられません']),
     ],
     vocab=[

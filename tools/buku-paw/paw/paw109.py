@@ -15,8 +15,8 @@ BOOK = Book(
         fill('くつがどろだらけになりました', 'どろ', lead='Lengkapi:', hint='lumpur'),
     ],
     vocab=[
-        ('Rencana jalan-jalan', ['kaiyuukan', 'usj', 'chiketto']),
-        ('Memberi izin', ['kamaimasen', 'okuretemo', 'tsukattemo', 'kaettemo']),
+        ('Rencana jalan-jalan', ['kaiyuukan', 'usj', 'chiketto', 'tejun', 'dankai', 'kaishi']),
+        ('Memberi izin', ['kamaimasen', 'okuretemo', 'tsukattemo', 'kaettemo', 'kanou', 'yuukou', 'youi-n3']),
     ],
     trace=['chiketto', 'kaiyuukan'],
     spell=['kamaimasen', 'kaettemo'],

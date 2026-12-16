@@ -12,11 +12,11 @@ BOOK = Book(
     warmup=[
         fill('私は忘れっぽいです', 'っぽい', lead='Lengkapi:', hint='gampang ...'),
         fill('おおさかに来るたびにたこやきを食べます', 'たびに', lead='Lengkapi:', hint='setiap kali'),
-        fill('みどうすじを歩くたびに服を買います', '歩く', lead='Lengkapi:', hint='berjalan'),
+        fill('この歌を聞くたびにかぞくを思い出します', '聞く', lead='Lengkapi:', hint='mendengar'),
     ],
     vocab=[
-        ('Urusan harian dan layanan', ['konbini', 'kakitome', 'kuriiningu', 'dashimashita', 'oroshimasu']),
-        ('Kereta dan rutinitas', ['kanjousen', 'kaisoku', 'jogingu', 'mizuyari']),
+        ('Urusan harian dan layanan', ['konbini', 'kakitome', 'kuriiningu', 'dashimashita', 'oroshimasu', 'tsuukin', 'tsuugaku']),
+        ('Kereta dan rutinitas', ['kanjousen', 'kaisoku', 'jogingu', 'mizuyari', 'teiki', 'koutai', 'kenshin']),
     ],
     trace=['konbini', 'kaisoku'],
     spell=['jogingu', 'mizuyari'],
@@ -25,7 +25,7 @@ BOOK = Book(
             'tsuideni',
             'V(kamus/た)／Nのついでに: sekalian ...',
             'V(kamus / た) / N + の + ついでに + urusan tambahan',
-            examples=['買い物のついでに銀行へ行きます', '駅に行ったついでにクリーニングにシャツを出しました'],
+            examples=['買い物のついでに銀行へ行きます', 'ゆうびんきょくに行ったついでに書留を送りました'],
             body='Gunakan *ついでに* saat kamu memanfaatkan kegiatan utama (di depan) untuk *sekalian* mengerjakan urusan tambahan (di belakang). Kegiatan tambahannya bukan tujuan utama perjalanan.',
             tips=[
                 'Jangan pakai ついでに kalau kegiatan belakang justru jauh lebih penting atau tidak bisa dilakukan sambil lalu.',
@@ -33,7 +33,7 @@ BOOK = Book(
             exercise=[
                 fill('買い物のついでに銀行へ行きます', 'ついでに', hint='sekalian'),
                 order('買い物のついでに銀行へ行きます', ['買い物の', 'ついでに', '銀行へ', '行きます']),
-                write('Tulis: "Sekalian ke stasiun, saya taruh kemeja di binatu."', '駅に行ったついでにクリーニングにシャツを出しました'),
+                write('Tulis: "Sekalian ke kantor pos, saya kirim surat tercatat."', 'ゆうびんきょくに行ったついでに書留を送りました'),
             ],
         ),
         Pattern(
@@ -64,7 +64,7 @@ BOOK = Book(
         'intro': 'Sato bertemu Rina di dekat stasiun Jalur Lingkar Osaka saat sama-sama mengurus keperluan akhir pekan.',
         'lines': [
             ('Rina', '買い物のついでに銀行へ行きます'),
-            ('Sato', '駅に行ったついでにクリーニングにシャツを出しました'),
+            ('Sato', 'ゆうびんきょくに行ったついでに書留を送りました'),
             ('Rina', 'かんじょうせんの電車は5分おきに来ます'),
             ('Sato', '一日おきにジョギングをします'),
         ],

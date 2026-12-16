@@ -12,11 +12,11 @@ BOOK = Book(
     warmup=[
         fill('王様にしても、ルールは守るべきです', 'にしても', lead='Lengkapi:', hint='biarpun'),
         fill('番組に出演するにしろしないにしろ、れんらくをください', '出演', lead='Lengkapi:', hint='tampil'),
-        fill('テレビとうに登るにしろ、チケットが必要です', 'チケット', lead='Lengkapi:', hint='tiket'),
+        fill('大人にしろ子供にしろ、チケットが必要です', 'チケット', lead='Lengkapi:', hint='tiket'),
     ],
     vocab=[
-        ('Dunia siaran dan panggung', ['housou', 'butai', 'kane-bell', 'narasu']),
-        ('Wisata dan reaksi', ['toho', 'odorokimashita']),
+        ('Dunia siaran dan panggung', ['housou', 'butai', 'kane-bell', 'narasu', 'senkyo', 'touhyou', 'borantia', 'katsudou']),
+        ('Wisata dan reaksi', ['toho', 'odorokimashita', 'jiken', 'keisatsu', 'ou']),
     ],
     trace=['butai', 'toho'],
     spell=['housou', 'narasu'],
@@ -65,7 +65,7 @@ BOOK = Book(
         'lines': [
             ('Rina', '君が番組に出演するとは、おどろきました'),
             ('Kenji', '放送とは、テレビやラジオで伝えることです'),
-            ('Rina', 'テレビとうに登るにしろ、チケットが必要です'),
+            ('Rina', '大人にしろ子供にしろ、チケットが必要です'),
             ('Kenji', 'このコースは徒歩の観光客むきです'),
         ],
         'questions': [

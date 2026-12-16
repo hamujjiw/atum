@@ -12,11 +12,11 @@ BOOK = Book(
     warmup=[
         fill('お寺が多いことから寺の町と呼ばれます', 'ことから', lead='Lengkapi:', hint='karena'),
         fill('茶道について調べたうえで教室に入ります', 'うえで', lead='Lengkapi:', hint='setelah'),
-        fill('山が近いことから夏もすずしいです', '近い', lead='Lengkapi:', hint='dekat'),
+        fill('値段を調べたうえで買います', '値段', lead='Lengkapi:', hint='harga'),
     ],
     vocab=[
-        ('Teh dan tata krama', ['matcha', 'wagashi', 'osahou', 'naraeru', 'oboereba']),
-        ('Keluarga dan syarat', ['kikanai', 'ryoushin', 'areba', 'chikara', 'shiawase']),
+        ('Teh dan tata krama', ['matcha', 'wagashi', 'osahou', 'naraeru', 'oboereba', 'kosei', 'sainou']),
+        ('Keluarga dan syarat', ['kikanai', 'ryoushin', 'areba', 'chikara', 'shiawase', 'sonkei', 'kansha']),
     ],
     trace=['matcha', 'chikara'],
     spell=['wagashi', 'shiawase'],
@@ -25,14 +25,14 @@ BOOK = Book(
             'nai-koto-ni-wa',
             'V(ない)ことには: kalau tidak ..., tidak akan ...',
             'V(ない) + ことには + bentuk negatif',
-            examples=['飲まないことにはまっちゃの味は分かりません', '両親に聞かないことには決められません'],
+            examples=['飲まないことにはまっちゃの味は分かりません', '和菓子は食べないことには好きかきらいか分かりません'],
             body='Gunakan *V(ない)ことには* untuk menegaskan bahwa tanpa melakukan V lebih dulu, hasil di belakang mustahil terwujud ("kalau tidak dicicipi, tidak akan tahu rasanya"). Klausa belakang selalu *negatif*.',
             tips=[
                 'Pola ini mirip V(て)からでないと, tetapi memakai bentuk ない di depan (飲まないことには) dan selalu menuntut akhiran negatif.',
             ],
             exercise=[
                 fill('飲まないことにはまっちゃの味は分かりません', 'ことには', hint='kalau tidak'),
-                order('両親に聞かないことには決められません', ['両親に', '聞かない', 'ことには', '決められません']),
+                order('飲まないことにはまっちゃの味は分かりません', ['飲まない', 'ことには', 'まっちゃの味は', '分かりません']),
                 write('Tulis: "Kalau tidak berlatih, tidak akan jadi jago."', 'れんしゅうしないことには上手になりません'),
             ],
         ),
@@ -65,8 +65,8 @@ BOOK = Book(
         'lines': [
             ('Yuki', '飲まないことにはまっちゃの味は分かりません'),
             ('Rina', '時間さえあれば毎日習います'),
-            ('Yuki', '両親に聞かないことには決められません'),
-            ('Rina', '山が近いことから夏もすずしいです'),
+            ('Yuki', '和菓子は食べないことには好きかきらいか分かりません'),
+            ('Rina', 'お茶さえあれば幸せです'),
         ],
         'questions': [
             ask('Apa kata Yuki tentang cara mengetahui rasa matcha?', 'Kalau tidak diminum sendiri, rasanya tidak akan ketahuan (飲まないことにはまっちゃの味は分かりません).'),
@@ -86,7 +86,7 @@ BOOK = Book(
     final=[
         read('飲まないことにはまっちゃの味は分かりません'),
         read('時間さえあれば毎日習います'),
-        write('Tulis: "Kalau tidak bertanya ke orang tua, tidak bisa memutuskan."', '両親に聞かないことには決められません'),
+        write('Tulis: "Kalau tidak berlatih, tidak akan jadi jago."', 'れんしゅうしないことには上手になりません'),
         kanji_write(('おかし', 'お菓子'), ('りょうしん', '両親'), ('ちから', '力'), ('しあわせ', '幸せ'), ('とくべつ', '特別')),
     ],
     can=[

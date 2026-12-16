@@ -15,8 +15,8 @@ BOOK = Book(
         fill('遅れないように早く出ます', '遅れない', lead='Lengkapi:', hint='tidak terlambat'),
     ],
     vocab=[
-        ('Kewajiban dan undangan', ['kotowaru-v', 'nomikai', 'tanomi']),
-        ('Kenangan masa kecil', ['kodomonokoro', 'asonda', 'osananajimi', 'kenkashita']),
+        ('Kewajiban dan undangan', ['kotowaru-v', 'nomikai', 'tanomi', 'shiriai', 'kouryuu', 'shinyou']),
+        ('Kenangan masa kecil', ['kodomonokoro', 'asonda', 'osananajimi', 'kenkashita', 'kenka', 'nakanaori']),
     ],
     trace=['tanomi', 'nomikai'],
     spell=['kotowaru-v', 'asonda'],
@@ -61,15 +61,15 @@ BOOK = Book(
     },
     dialog={
         'title': 'Tugas kantor dan kenangan masa kecil',
-        'intro': 'Sambil rehat sepulang kerja, Tanaka dan Sato mengobrol soal permintaan direktur, tugas warga, dan teman masa kecil.',
+        'intro': 'Sambil rehat sepulang kerja, Tanaka dan Sato mengobrol soal permintaan direktur, acara minum, ujian besok, dan teman masa kecil.',
         'lines': [
             ('Tanaka', '社長の頼みをことわるわけにはいきません'),
-            ('Sato', '自治会の仕事をことわるわけにはいきません'),
+            ('Sato', '飲み会に行かないわけにはいきません'),
             ('Tanaka', '明日は試験だから、休むわけにはいきません'),
             ('Sato', 'おさななじみとはよくけんかしたものです'),
         ],
         'questions': [
-            ask('Dua permintaan apa yang tidak bisa ditolak Tanaka dan Sato?', 'Permintaan direktur (社長の頼み) dan tugas asosiasi warga (自治会の仕事).'),
+            ask('Dua hal apa yang tidak bisa ditolak atau dilewatkan Tanaka dan Sato?', 'Permintaan direktur (社長の頼み) dan acara minum (飲み会).'),
             ask('Kenangan masa kecil apa yang diceritakan Sato?', 'Ia dulu sering bertengkar dengan teman masa kecilnya (おさななじみ).'),
         ],
     },
@@ -84,7 +84,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('自治会の仕事をことわるわけにはいきません'),
+        read('社長の頼みをことわるわけにはいきません'),
         read('おさななじみとはよくけんかしたものです'),
         write('Tulis: "Besok ujian, jadi saya tidak bisa bolos."', '明日は試験だから、休むわけにはいきません'),
         kanji_write(('さんぽ', '散歩'), ('よろこぶ', '喜ぶ'), ('おす', '押す'), ('まがる', '曲がる'), ('はらう', '払う')),

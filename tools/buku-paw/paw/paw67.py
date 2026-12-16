@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 4 kanji: 知 考 質 問',
     ],
     warmup=[
-        fill('店長はスタッフをきゅうけいで休ませました', '休ませました', lead='Lengkapi:', hint='mengizinkan istirahat'),
+        fill('店長はスタッフを少し休ませました', '休ませました', lead='Lengkapi:', hint='mengizinkan istirahat'),
         fill('今日は早く帰らせてください', '帰らせてください', lead='Lengkapi:', hint='izinkan saya pulang'),
         fill('店長はスタッフにじゆうにシフトを選ばせます', '選ばせます', lead='Lengkapi:', hint='membiarkan memilih'),
     ],

@@ -12,11 +12,11 @@ BOOK = Book(
     warmup=[
         fill('やまぼこは大きいばかりでなくきれいです', 'ばかりでなく', lead='Lengkapi:', hint='bukan hanya'),
         fill('大人はもちろん子どもも好きです', 'もちろん', lead='Lengkapi:', hint='sudah pasti'),
-        fill('伝統ばかりでなく新しい文化も大切です', '伝統', lead='Lengkapi:', hint='tradisi'),
+        fill('ぎおんまつりは京都ばかりでなくにほんでも有名です', '有名', lead='Lengkapi:', hint='terkenal'),
     ],
     vocab=[
-        ('Keluarga dan acara', ['kekkonshiki', 'musume', 'sofu', 'sakunen']),
-        ('Pasar Nishiki dan produk', ['nishikiichiba', 'ichiba', 'gaikokujinmuke', 'kodomomuke', 'shouhin']),
+        ('Keluarga dan acara', ['kekkonshiki', 'musume', 'sofu', 'sakunen', 'shakaiteki', 'kifu']),
+        ('Pasar Nishiki dan produk', ['nishikiichiba', 'ichiba', 'gaikokujinmuke', 'kodomomuke', 'shouhin', 'keizaiteki', 'riyou']),
     ],
     trace=['musume', 'ichiba'],
     spell=['sofu', 'shouhin'],
@@ -26,12 +26,12 @@ BOOK = Book(
             'N1も〜ばN2も: ada N1 juga, ada N2 juga',
             'N1 + も + V(ば) + N2 + も + V',
             examples=['娘の部屋は本もあれば絵もあります', '祖父の家は庭もあれば車もあります'],
-            body='Pasangan *N1もあればN2もあります* dipakai untuk menyebutkan bahwa dua hal (atau lebih) sama-sama tersedia atau sama-sama terjadi, memberikan kesan kaya dan lengkap ("ada gunung, ada sungai juga").',
+            body='Pasangan *N1もあればN2もあります* dipakai untuk menyebutkan bahwa dua hal (atau lebih) sama-sama tersedia atau sama-sama terjadi, memberikan kesan kaya dan lengkap ("ada taman, ada mobil juga").',
             tips=[
                 'Perhatikan simetrinya: partikel も dipakai di kedua sisi (本もあれば絵もあります), bukan ✗{本があれば絵もあります}.',
             ],
             exercise=[
-                fill('この町は山もあれば川もあります', 'もあれば', hint='ada ... juga'),
+                fill('娘の部屋は本もあれば絵もあります', 'もあれば', hint='ada ... juga'),
                 order('祖父の家は庭もあれば車もあります', ['祖父の家は', '庭もあれば', '車も', 'あります']),
                 write('Tulis: "Tahun lalu ada pesta pernikahan, ada festival juga."', '昨年はけっこんしきもあれば祭りもありました'),
             ],
@@ -63,14 +63,14 @@ BOOK = Book(
         'title': 'Jalan-jalan ke Pasar Nishiki',
         'intro': 'Sambil menjelajahi Pasar Nishiki dan melihat barang oleh-oleh di Kyoto, Yuki dan Rina bercerita tentang rumah keluarga dan suasana kota.',
         'lines': [
-            ('Yuki', 'この町は山もあれば川もあります'),
+            ('Yuki', '昨年はけっこんしきもあれば祭りもありました'),
             ('Yuki', '祖父の家は庭もあれば車もあります'),
             ('Rina', '娘の部屋は本もあれば絵もあります'),
             ('Rina', 'にしきいちばには外国人向けの店が多いです'),
             ('Yuki', 'これは子ども向けの本です'),
         ],
         'questions': [
-            ask('Dua fitur alam apa yang dimiliki kota itu menurut Yuki?', 'Ada gunung dan ada sungai juga (山もあれば川もあります).'),
+            ask('Dua acara apa yang terjadi tahun lalu menurut Yuki?', 'Ada pesta pernikahan dan ada festival juga (けっこんしきもあれば祭りもありました).'),
             ask('Toko seperti apa yang banyak dijumpai di Pasar Nishiki?', 'Toko khusus untuk orang asing (外国人向けの店).'),
         ],
     },
@@ -87,7 +87,7 @@ BOOK = Book(
     final=[
         read('祖父の家は庭もあれば車もあります'),
         read('にしきいちばには外国人向けの店が多いです'),
-        write('Tulis: "Kota ini ada gunung, ada sungai juga."', 'この町は山もあれば川もあります'),
+        write('Tulis: "Kamar anak perempuan saya ada buku, ada juga lukisan."', '娘の部屋は本もあれば絵もあります'),
         kanji_write(('むすめ', '娘'), ('そふ', '祖父'), ('さくねん', '昨年'), ('いちば', '市場')),
     ],
     can=[

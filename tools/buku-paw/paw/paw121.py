@@ -15,8 +15,8 @@ BOOK = Book(
         fill('やくそくしたからには、守るべきです', '守る', lead='Lengkapi:', hint='menepati'),
     ],
     vocab=[
-        ('Suasana Kyoto', ['maiko', 'machiya', 'tokui']),
-        ('Aktivitas pindah dan tinggal', ['sunde', 'mimashita', 'hikkoshite']),
+        ('Suasana Kyoto', ['maiko', 'machiya', 'tokui', 'inshou', 'fushigi']),
+        ('Aktivitas pindah dan tinggal', ['sunde', 'mimashita', 'hikkoshite', 'kioku', 'souzou', 'risou', 'nyuugaku']),
     ],
     trace=['maiko', 'machiya'],
     spell=['tokui', 'sunde'],

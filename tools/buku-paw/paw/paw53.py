@@ -25,10 +25,10 @@ BOOK = Book(
         Pattern(
             'soreni-kara',
             'それに・(biasa)から・そうなんだ: menambah alasan & sebab',
-            'kalimat 1、それに kalimat 2 · (biasa)から、hasil',
+            'kalimat 1。それに kalimat 2 · (biasa)から、hasil',
             examples=[
-                '駅から近いです、それに静かです',
-                'このカフェはひろいです、それにパフェがおいしいです',
+                '駅から近いです。それに静かです',
+                '静かだから、このカフェで勉強します',
                 'にぎやかだから、友だちと行きます',
             ],
             body='Kata sambung *それに* ("lagipula / selain itu") menambah keunggulan atau fakta searah setelah '
@@ -39,8 +39,8 @@ BOOK = Book(
                 'Pakai それに untuk hal yang senada (sama-sama positif atau sama-sama negatif), bukan hal yang bertentangan.',
             ],
             exercise=[
-                fill('駅から近いです、それに静かです', 'それに', hint='lagipula'),
-                order('このカフェはひろいです、それにパフェがおいしいです', ['この', 'カフェ', 'は', 'ひろい', 'です、', 'それに', 'パフェ', 'が', 'おいしい', 'です']),
+                fill('駅から近いです。それに静かです', 'それに', hint='lagipula'),
+                order('このカフェはひろいです。それにパフェがおいしいです', ['この', 'カフェ', 'は', 'ひろい', 'です。', 'それに', 'パフェ', 'が', 'おいしい', 'です']),
                 write('Tulis: "Karena ramai, saya pergi bersama teman."', 'にぎやかだから、友だちと行きます'),
             ],
         ),
@@ -75,14 +75,14 @@ BOOK = Book(
         'title': 'Memilih kafe dan mengecek kamar',
         'intro': 'Rina dan Tanaka membandingkan tempat di dekat stasiun sebelum masuk ke kamar penginapan.',
         'lines': [
-            ('Tanaka', '駅から近いです、それに静かです'),
+            ('Tanaka', '駅から近いです。それに静かです'),
             ('Rina', 'サービスもよいし、親切だし'),
-            ('Tanaka', 'このカフェはひろいです、それにパフェがおいしいです'),
+            ('Tanaka', '静かだから、このカフェで勉強します'),
             ('Rina', 'にぎやかだから、友だちと行きます'),
             ('Tanaka', 'ドアが閉めてあります'),
         ],
         'questions': [
-            ask('Apa saja keunggulan kafe dan tempat dekat stasiun yang disebut mereka?', 'Dekat dari stasiun, tenang (静か), pelayanannya bagus dan ramah, luas (ひろい), dan parfait-nya enak.'),
+            ask('Apa saja keunggulan kafe dan tempat dekat stasiun yang disebut mereka?', 'Dekat dari stasiun, tenang (静か), serta pelayanannya bagus dan ramah.'),
             ask('Mengapa Rina ingin pergi ke tempat yang ramai bersama temannya?', 'Karena suasananya ramai (にぎやかだから).'),
             ask('Bagaimana kondisi pintu saat mereka mengeceknya?', 'Pintunya sudah ditutup (ドアが閉めてあります).'),
         ],
@@ -100,7 +100,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('駅から近いです、それに静かです'),
+        read('駅から近いです。それに静かです'),
         read('ドアが閉めてあります'),
         write('Tulis: "Dekat dari stasiun, praktis pula."', '駅から近いし、便利だし'),
         kanji_write(('べんり', '便利'), ('あける', '開ける'), ('しめる', '閉める')),

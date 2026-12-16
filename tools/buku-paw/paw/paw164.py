@@ -15,8 +15,8 @@ BOOK = Book(
         fill('一位を争う試合にもかかわらず、お客さんが少ないです', '一位', lead='Lengkapi:', hint='peringkat satu'),
     ],
     vocab=[
-        ('Berjuang sampai tuntas', ['nage', 'hashiri', 'tatakai', 'yari', 'tsurai']),
-        ('Inuyama dan aksi', ['inuyama', 'tabe', 'uma', 'oikakeru', 'oitsuke', 'wakari']),
+        ('Berjuang sampai tuntas', ['nage', 'hashiri', 'tatakai', 'yari', 'tsurai', 'nuku', 'akirameru']),
+        ('Inuyama dan aksi', ['inuyama', 'tabe', 'uma', 'oikakeru', 'oitsuke', 'wakari', 'masaka', 'meguru']),
     ],
     trace=['tsurai', 'inuyama'],
     spell=['uma', 'oikakeru'],
@@ -26,13 +26,13 @@ BOOK = Book(
             'V(ます)ぬく: terus berjuang melakukan sampai tuntas',
             'V(akar ます) + ぬく / ぬきました',
             examples=['彼は最後まで投げぬきました', '名古屋の道を走りぬきました'],
-            body='Tempelkan *ぬく* pada akar *ます* untuk memuji kegigihan melakukan sesuatu yang berat sampai benar-benar tuntas tanpa menyerah (*投げぬきました* = melempar sampai akhir, *戦いぬきました* = bertarung sampai akhir, *やりぬきます* = menuntaskan).',
+            body='Tempelkan *ぬく* pada akar *ます* untuk memuji kegigihan melakukan sesuatu yang berat sampai benar-benar tuntas tanpa menyerah (*投げぬきました* = melempar sampai akhir, *戦いぬきました* = bertarung sampai akhir, *走りぬきました* = berlari sampai tuntas).',
             tips=[
                 'Bedakan V(ます)きる (fokus selesai/habis 100%, seperti 読み切る) dengan V(ます)ぬく (fokus perjuangan keras pantang menyerah sampai akhir).',
             ],
             exercise=[
                 fill('彼は最後まで投げぬきました', '投げぬきました', hint='melempar sampai akhir'),
-                order('つらいけど、最後までやりぬきます', ['つらいけど、', '最後まで', 'やりぬきます']),
+                order('名古屋の道を走りぬきました', ['名古屋の道を', '走り', 'ぬきました']),
                 write('Tulis: "Dragons bertarung sampai akhir."', 'ドラゴンズは最後まで戦いぬきました'),
             ],
         ),
@@ -40,15 +40,15 @@ BOOK = Book(
             'kkonai',
             'V(ます)っこない: mana mungkin ...! (santai)',
             'V(akar ます) + っこない',
-            examples=['犬山まで歩いて行けっこないです'],
+            examples=['犬山まで歩いて行けっこないよ'],
             body='Gunakan *V(ます)っこない* dalam obrolan santai saat pembicara yakin 100% bahwa sesuatu *mustahil terjadi* ("mana mungkin jalan kaki sampai Inuyama!", "mana mungkin terkejar!").',
             tips=[
                 'っこない bernada sangat kasual dan emosional (versi santai dari わけがない); dalam percakapan alami biasanya tidak ditempel です dan dihindari di rapat formal.',
             ],
             exercise=[
-                fill('犬山まで歩いて行けっこないです', 'っこない', hint='mana mungkin'),
-                order('犬山まで歩いて行けっこないです', ['犬山まで', '歩いて', '行けっこない', 'です']),
-                write('Tulis: "Mana mungkin jalan kaki sampai Inuyama."', '犬山まで歩いて行けっこないです'),
+                fill('犬山まで歩いて行けっこないよ', 'っこない', hint='mana mungkin'),
+                order('犬山まで歩いて行けっこないよ', ['犬山まで', '歩いて', '行けっこないよ']),
+                write('Tulis: "Mana mungkin jalan kaki sampai Inuyama."', '犬山まで歩いて行けっこないよ'),
             ],
         ),
     ],
@@ -65,13 +65,13 @@ BOOK = Book(
         'lines': [
             ('Kenji', '彼は最後まで投げぬきました'),
             ('Rina', 'ほんとうにすごいと思います'),
-            ('Kenji', 'つらいけど、最後までやりぬきます'),
-            ('Rina', '犬山まで歩いて行けっこないです'),
+            ('Kenji', 'ドラゴンズは最後まで戦いぬきました'),
+            ('Rina', '犬山まで歩いて行けっこないよ'),
             ('Kenji', '名古屋の道を走りぬきました'),
         ],
         'questions': [
-            ask('Apa tekad Kenji meskipun terasa berat?', 'Ia akan tetap menyelesaikannya sampai tuntas (つらいけど、最後までやりぬきます).'),
-            ask('Kenapa Rina memakai pola 〜っこない tentang perjalanan ke Inuyama?', 'Karena menurutnya mana mungkin berjalan kaki sampai ke Inuyama (犬山まで歩いて行けっこないです).'),
+            ask('Bagaimana perjuangan tim Dragons menurut Kenji?', 'Mereka bertarung sampai akhir (最後まで戦いぬきました).'),
+            ask('Kenapa Rina memakai pola 〜っこない tentang perjalanan ke Inuyama?', 'Karena menurutnya mana mungkin berjalan kaki sampai ke Inuyama (犬山まで歩いて行けっこないよ).'),
         ],
     },
     culture=[
@@ -86,8 +86,8 @@ BOOK = Book(
     ],
     final=[
         read('彼は最後まで投げぬきました'),
-        read('犬山まで歩いて行けっこないです'),
-        write('Tulis: "Biarpun berat, aku lakukan sampai tuntas."', 'つらいけど、最後までやりぬきます'),
+        read('犬山まで歩いて行けっこないよ'),
+        write('Tulis: "Dragons bertarung sampai akhir."', 'ドラゴンズは最後まで戦いぬきました'),
         kanji_write(('いちい', '一位'), ('やぶる', '破る'), ('あらそう', '争う'), ('むら', '村'), ('うま', '馬')),
     ],
     can=[

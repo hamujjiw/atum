@@ -15,8 +15,8 @@ BOOK = Book(
         fill('かぞくに会いたくてたまりません', 'たまりません', lead='Lengkapi:', hint='sangat / tak tertahan'),
     ],
     vocab=[
-        ('Barang dan kualitas', ['burando', 'hinshitsu', 'honmono', 'yasuuri']),
-        ('Nuansa bantahan', ['kanarazushimo', 'shiranai']),
+        ('Barang dan kualitas', ['burando', 'hinshitsu', 'honmono', 'yasuuri', 'waribiki', 'hiyou', 'yuuryou', 'shishutsu']),
+        ('Nuansa bantahan', ['kanarazushimo', 'shiranai', 'nesage', 'neage', 'keihi', 'shiharai']),
     ],
     trace=['honmono', 'yasuuri'],
     spell=['burando', 'hinshitsu'],

@@ -15,8 +15,8 @@ BOOK = Book(
         fill('にほんの文化をちゅうしんに研究をします', '文化', lead='Lengkapi:', hint='budaya'),
     ],
     vocab=[
-        ('Asal-usul dan penamaan', ['tera', 'yobaremasu', 'nite-iru', 'na-n']),
-        ('Persiapan belajar tradisi', ['sadou', 'shirabeta', 'soudanshita']),
+        ('Asal-usul dan penamaan', ['tera', 'yobaremasu', 'nite-iru', 'na-n', 'yurai', 'densetsu', 'hyougen']),
+        ('Persiapan belajar tradisi', ['sadou', 'shirabeta', 'soudanshita', 'ippanteki', 'shinri', 'seishitsu']),
     ],
     trace=['sadou', 'tera'],
     spell=['shirabeta', 'yobaremasu'],
@@ -32,8 +32,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('お寺が多いことから寺の町と呼ばれます', 'ことから', hint='karena (asal julukan)'),
-                order('顔がにていることからきょうだいだと分かります', ['顔が', 'にていることから', 'きょうだいだと', '分かります']),
-                write('Tulis: "Karena dekat gunung, musim panas pun sejuk."', '山が近いことから夏もすずしいです'),
+                order('声がにていることからかぞくだと分かります', ['声が', 'にていることから', 'かぞくだと', '分かります']),
+                write('Tulis: "Karena kuilnya banyak, kota ini disebut kota kuil."', 'お寺が多いことから寺の町と呼ばれます'),
             ],
         ),
         Pattern(
@@ -86,7 +86,7 @@ BOOK = Book(
     final=[
         read('お寺が多いことから寺の町と呼ばれます'),
         read('茶道について調べたうえで教室に入ります'),
-        write('Tulis: "Karena wajahnya mirip, ketahuan mereka bersaudara."', '顔がにていることからきょうだいだと分かります'),
+        write('Tulis: "Dari suaranya yang mirip, tampak mereka sekeluarga."', '声がにていることからかぞくだと分かります'),
         kanji_write(('おさけ', 'お酒'), ('しゅうまつ', '週末'), ('おてら', 'お寺'), ('あんけん', '案件'), ('かんどう', '感動')),
     ],
     can=[

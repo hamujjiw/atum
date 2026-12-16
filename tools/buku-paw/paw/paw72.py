@@ -77,13 +77,13 @@ BOOK = Book(
             ('Rina', '岡山へ先月来たばかりです'),
             ('Tanaka', 'そうなんですか'),
             ('Rina', 'ホームで待っている間に、きびだんごを買っておきました'),
-            ('Rina', '岡山ではお世話になりました、お元気で'),
+            ('Rina', '今、しんかんせんに乗るところです'),
             ('Tanaka', 'お別れはさびしいですが、また会いましょう'),
         ],
         'questions': [
             ask('Sudah berapa lama Rina datang ke Okayama, dan bagaimana perasaannya?', 'Baru bulan lalu (先月来たばかりです), rasanya masih sangat baru.'),
             ask('Apa yang sempat dibeli Rina sambil menunggu di peron?', 'Membeli kibidango dulu (きびだんごを買っておきました).'),
-            ask('Ucapan perpisahan hangat apa yang disampaikan Rina dan Tanaka?', 'Rina mengucap 岡山ではお世話になりました、お元気で, dan Tanaka membalas お別れはさびしいですが、また会いましょう.'),
+            ask('Ucapan perpisahan hangat apa yang disampaikan Tanaka kepada Rina?', 'お別れはさびしいですが、また会いましょう ("Perpisahan memang sedih, tetapi mari bertemu lagi").'),
         ],
     },
     culture=[

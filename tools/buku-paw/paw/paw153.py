@@ -15,8 +15,8 @@ BOOK = Book(
         fill('きっさてんが増えるいっぽうで、食堂はへりました', 'いっぽうで', lead='Lengkapi:', hint='sementara'),
     ],
     vocab=[
-        ('Aktivitas jalan-jalan', ['sugosu', 'ikutsuka', 'kaimono-suru', 'tsukimashita']),
-        ('Reaksi dan komentar', ['iwaremashita', 'kiita', 'tensai']),
+        ('Aktivitas jalan-jalan', ['sugosu', 'ikutsuka', 'kaimono-suru', 'tsukimashita', 'mitsukeru', 'kotaeru']),
+        ('Reaksi dan komentar', ['iwaremashita', 'kiita', 'tensai', 'shiyakusho', 'jichitai', 'shinsei', 'shoumei']),
     ],
     trace=['sugosu', 'tensai'],
     spell=['ikutsuka', 'kiita'],
@@ -25,14 +25,14 @@ BOOK = Book(
             'ta-tokoro',
             'Vたところ: waktu mencoba ..., ternyata hasilnya ...',
             'V(た) + ところ、+ hasil yang baru ketahuan',
-            examples=['抜け道を行ったところ、早くおおすに着きました', '髪を切ったところ、あにに似ていると言われました'],
+            examples=['抜け道をとおったところ、早くおおすに着きました', '髪を切ったところ、あにに似ていると言われました'],
             body='Gunakan *V(た)ところ* untuk menceritakan hasil yang baru kamu ketahui atau temukan tepat setelah mencoba melakukan sesuatu ("waktu lewat jalan pintas, ternyata cepat sampai", "waktu potong rambut, dibilang mirip kakak").',
             tips=[
                 'Bedakan V(た)ところです di akhir kalimat ("baru saja selesai") dengan V(た)ところ、 di tengah kalimat ("ketika dicoba, ternyata hasilnya ...").',
             ],
             exercise=[
-                fill('抜け道を行ったところ、早くおおすに着きました', 'ところ', hint='waktu dicoba, ternyata'),
-                order('おおすで一日過ごすことにしたところ、楽しかったです', ['おおすで', '一日過ごすことにした', 'ところ、', '楽しかったです']),
+                fill('抜け道をとおったところ、早くおおすに着きました', 'ところ', hint='waktu dicoba, ternyata'),
+                order('髪を切ったところ、あにに似ていると言われました', ['髪を切った', 'ところ、', 'あにに似ている', 'と言われました']),
                 write('Tulis: "Waktu tanya ke penjaga toko, ternyata dia kasih tahu beberapa."', '店の人に聞いたところ、幾つか教えてくれました'),
             ],
         ),
@@ -63,8 +63,8 @@ BOOK = Book(
         'title': 'Seharian santai di lorong Osu',
         'intro': 'Selesai menghabiskan hari di kawasan Osu, Kenji dan Rina bertukar cerita tentang jalan pintas, potongan rambut baru, dan cuaca.',
         'lines': [
-            ('Rina', '抜け道を行ったところ、早くおおすに着きました'),
-            ('Kenji', 'おおすで一日過ごすことにしたところ、楽しかったです'),
+            ('Rina', '抜け道をとおったところ、早くおおすに着きました'),
+            ('Kenji', '店の人に聞いたところ、幾つか教えてくれました'),
             ('Kenji', '髪を切ったところ、あにに似ていると言われました'),
             ('Rina', '寒いけど、コートを着るほどではありません'),
             ('Kenji', '彼は日本語が上手だけど、天才ほどではありません'),
@@ -87,7 +87,7 @@ BOOK = Book(
     final=[
         read('髪を切ったところ、あにに似ていると言われました'),
         read('寒いけど、コートを着るほどではありません'),
-        write('Tulis: "Waktu lewat jalan pintas, ternyata cepat sampai di Osu."', '抜け道を行ったところ、早くおおすに着きました'),
+        write('Tulis: "Waktu lewat jalan pintas, ternyata cepat sampai di Osu."', '抜け道をとおったところ、早くおおすに着きました'),
         kanji_write(('すごす', '過ごす'), ('いくつか', '幾つか'), ('にている', '似ている'), ('かけずに', '掛けずに'), ('てんさい', '天才')),
     ],
     can=[

@@ -12,11 +12,11 @@ BOOK = Book(
     warmup=[
         fill('彼は最後まで投げぬきました', 'ぬきました', lead='Lengkapi:', hint='sampai akhir'),
         fill('名古屋の道を走りぬきました', 'ぬきました', lead='Lengkapi:', hint='sampai tuntas'),
-        fill('犬山まで歩いて行けっこないです', '犬山', lead='Lengkapi:', hint='Inuyama'),
+        fill('犬山まで歩いて行けっこないよ', '犬山', lead='Lengkapi:', hint='Inuyama'),
     ],
     vocab=[
-        ('Aksi yang terlupa (〜わすれる)', ['kake', 'kai', 'kiki', 'kaki', 'kaketa', 'oboeta']),
-        ('Suasana Inuyama dan perjuangan', ['roujin', 'hisshi', 'hashitta', 'hayashi', 'tanbo', 'demashita']),
+        ('Aksi yang terlupa (〜わすれる)', ['kake', 'kai', 'kiki', 'kaki', 'kaketa', 'oboeta', 'modosu', 'hirou']),
+        ('Suasana Inuyama dan perjuangan', ['roujin', 'hisshi', 'hashitta', 'hayashi', 'tanbo', 'demashita', 'hodoku']),
     ],
     trace=['hayashi', 'tanbo'],
     spell=['roujin', 'hisshi'],
@@ -26,13 +26,13 @@ BOOK = Book(
             'V(ます)わすれる: lupa melakukan V',
             'V(akar ます) + わすれる / わすれました',
             examples=['かぎを掛けわすれました', 'お土産を買いわすれました'],
-            body='Tempelkan *わすれる* langsung di belakang akar *ます* untuk menyatakan kelupaan mengerjakan satu tindakan (*掛けわすれました* = lupa mengunci, *買いわすれました* = lupa membeli, *書きわすれないでください* = jangan lupa menulis).',
+            body='Tempelkan *わすれる* langsung di belakang akar *ます* untuk menyatakan kelupaan mengerjakan satu tindakan (*掛けわすれました* = lupa mengunci, *買いわすれました* = lupa membeli, *聞きわすれました* = lupa bertanya).',
             tips=[
                 'Pola ini jauh lebih ringkas daripada menyebut 忘れる secara terpisah dan sangat sering dipakai dalam percakapan sehari-hari maupun formulir.',
             ],
             exercise=[
                 fill('お土産を買いわすれました', '買いわすれました', hint='lupa membeli'),
-                order('名前を書きわすれないでください', ['名前を', '書きわすれないで', 'ください']),
+                order('店員に道を聞きわすれました', ['店員に', '道を', '聞きわすれました']),
                 write('Tulis: "Saya lupa mengunci."', 'かぎを掛けわすれました'),
             ],
         ),
@@ -41,13 +41,13 @@ BOOK = Book(
             'Vたつもり: merasa / mengira sudah ... (padahal keliru)',
             'V(た) + つもりでした（が、+ kenyataan berbeda）',
             examples=['かぎを掛けたつもりでした', '必死に走ったつもりでしたが、間に合いませんでした'],
-            body='Berbeda dari *V(kamus)つもり* ("berniat akan"), bentuk *V(た)つもりでした* berarti pembicara *merasa yakin sudah* melakukannya, padahal kenyataannya belum, salah, atau hasilnya meleset ("saya kira sudah mengunci", "saya kira sudah hafal jalan desa").',
+            body='Berbeda dari *V(kamus)つもり* ("berniat akan"), bentuk *V(た)つもりでした* berarti pembicara *merasa yakin sudah* melakukannya, padahal kenyataannya belum, salah, atau hasilnya meleset ("saya kira sudah mengunci", "saya kira sedang jalan di hutan Inuyama").',
             tips=[
                 'Hafalkan bedanya: V(kamus)つもり (berniat akan melakukan, seperti 行くつもりでした) vs V(た)つもり (merasa sudah melakukannya, seperti 掛けたつもりでした).',
             ],
             exercise=[
                 fill('かぎを掛けたつもりでした', 'つもりでした', hint='mengira sudah'),
-                order('村の道を覚えたつもりでした', ['村の道を', '覚えた', 'つもりでした']),
+                order('かぎを掛けたつもりでした', ['かぎを', '掛けた', 'つもりでした']),
                 write('Tulis: "Sudah lari sekuat tenaga, tetap tidak keburu."', '必死に走ったつもりでしたが、間に合いませんでした'),
             ],
         ),

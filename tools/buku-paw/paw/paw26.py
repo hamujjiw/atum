@@ -26,7 +26,6 @@ BOOK = Book(
             '〜が いたい です・どうしましたか: mengeluhkan rasa sakit',
             'どうしましたか · bagian tubuh + が + いたい + です',
             examples=[
-                'どうしましたか',
                 'あたまが痛いです',
                 'のどが痛いです',
                 'おなかが痛いです',
@@ -52,9 +51,9 @@ BOOK = Book(
     },
     dialog={
         'title': 'Kelelahan setelah jalan-jalan',
-        'intro': 'Setelah seharian berjalan di Hiroshima, Tanaka menanyakan keadaan Rina yang tampak lelah.',
+        'intro': 'Setelah seharian berjalan di Hiroshima, Tanaka dan Rina saling bercerita tentang bagian tubuh yang terasa sakit.',
         'lines': [
-            ('Tanaka', 'どうしましたか'),
+            ('Tanaka', 'あたまが痛いです'),
             ('Rina', 'あしが痛いです'),
             ('Rina', '目が痛いです'),
             ('Tanaka', 'のどが痛いです'),
@@ -62,7 +61,7 @@ BOOK = Book(
         ],
         'questions': [
             ask('Bagian tubuh Rina mana saja yang sakit?', 'Kaki (あし) dan mata (め).'),
-            ask('Apa keluhan yang dirasakan Tanaka?', 'Tenggorokannya sakit (のど).'),
+            ask('Apa keluhan yang dirasakan Tanaka?', 'Kepala (あたま) dan tenggorokannya (のど) sakit.'),
             ask('Apa yang sudah dilakukan Rina?', 'Rina sudah membeli obat di apotek.'),
         ],
     },

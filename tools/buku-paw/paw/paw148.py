@@ -12,11 +12,11 @@ BOOK = Book(
     warmup=[
         fill('木造というのは木で作った建物のことです', 'というのは', lead='Lengkapi:', hint='adalah'),
         fill('名古屋といえばしゃちほこです', 'といえば', lead='Lengkapi:', hint='kalau soal'),
-        fill('単語というのは一つの言葉のことです', '単語', lead='Lengkapi:', hint='kosakata'),
+        fill('愛知県といえば、例えば車の会社が有名です', '例えば', lead='Lengkapi:', hint='misalnya'),
     ],
     vocab=[
-        ('Kuil dan keluarga', ['atsutajinguu', 'musuko', 'kimi']),
-        ('Perasaan dan nasib', ['ureshikatta', 'inochi', 'guuzen']),
+        ('Kuil dan keluarga', ['atsutajinguu', 'musuko', 'kimi', 'shinjiru', 'ushinau']),
+        ('Perasaan dan nasib', ['ureshikatta', 'inochi', 'guuzen', 'ichibu', 'zentai', 'nayamu', 'motomeru', 'jiyuu']),
     ],
     trace=['inochi', 'guuzen'],
     spell=['musuko', 'atsutajinguu'],
@@ -33,7 +33,7 @@ BOOK = Book(
             exercise=[
                 fill('命は、なんと大切なことか', 'ことか', hint='betapa ... nya'),
                 order('君に会ったときは、どんなにうれしかったことか', ['君に会ったときは、', 'どんなに', 'うれしかった', 'ことか']),
-                write('Tulis: "Betapa tenangnya pagi di Kuil Atsuta."', 'あつたじんぐうの朝は、なんと静かなことか'),
+                write('Tulis: "Betapa senangnya saat anakku lulus."', '息子が合格したときは、どんなにうれしかったことか'),
             ],
         ),
         Pattern(

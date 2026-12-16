@@ -26,9 +26,9 @@ BOOK = Book(
             'V(kamus)ことができます・Nができます: menyatakan kemampuan',
             'V bentuk kamus + ことができます · N + が + できます',
             examples=[
-                '私は海でおよぐ事が出来ます',
-                'この店でカードを使う事が出来ます',
-                '一万円を使う事が出来ますか',
+                '私は海でおよぐことができます',
+                'この店でカードを使うことができます',
+                '一万円を使うことができますか',
             ],
             body='Tambahkan *こと* di belakang bentuk kamus lalu *ができます* untuk menyatakan kemampuan atau kemungkinan '
                  'fasilitas. Untuk kata benda kegiatan seperti *うんてん*, langsung pakai *ができます*.',
@@ -37,8 +37,8 @@ BOOK = Book(
                 'Dalam tulisan Jepang modern, こと dan できます lazim ditulis memakai hiragana.',
             ],
             exercise=[
-                fill('この店でカードを使う事が出来ます', '事が出来ます', hint='bisa ...'),
-                write('Tulis: "Ayah saya bisa menyetir mobil."', 'ちちは車の運転が出来ます'),
+                fill('この店でカードを使うことができます', 'ことができます', hint='bisa ...'),
+                write('Tulis: "Ayah saya bisa menyetir mobil."', 'ちちは車の運転ができます'),
             ],
         ),
         Pattern(
@@ -47,16 +47,16 @@ BOOK = Book(
             'しゅみ + は + V bentuk kamus + ことです',
             examples=[
                 'しゅみは何ですか',
-                '私のしゅみは切手を集める事です',
-                'しゅみはサッカーを見る事です',
+                '私のしゅみは切手を集めることです',
+                'しゅみはサッカーを見ることです',
             ],
             body='Pakai bentuk kamus + *ことです* untuk menjelaskan hobi berupa kegiatan.',
             tips=[
-                'Jangan lupa こと sebelum です untuk kata kerja: 見る事です, bukan ✗{見るです}.',
+                'Jangan lupa こと sebelum です untuk kata kerja: 見ることです, bukan ✗{見るです}.',
             ],
             exercise=[
-                fill('しゅみはサッカーを見る事です', '見る事', hint='menonton'),
-                order('私のしゅみは切手を集める事です', ['私のしゅみは', '切手を', '集める', '事です']),
+                fill('しゅみはサッカーを見ることです', '見ること', hint='menonton'),
+                order('私のしゅみは切手を集めることです', ['私のしゅみは', '切手を', '集める', 'ことです']),
             ],
         ),
         Pattern(
@@ -87,15 +87,15 @@ BOOK = Book(
         'title': 'Bayar di toko dan ngobrol hobi',
         'intro': 'Rina menanyakan cara pembayaran di sebuah toko lalu mengobrol tentang hobi dengan Tanaka.',
         'lines': [
-            ('Tanaka', 'この店でカードを使う事が出来ます'),
-            ('Rina', '一万円を使う事が出来ますか'),
-            ('Tanaka', 'はい、出来ます'),
+            ('Tanaka', 'この店でカードを使うことができます'),
+            ('Rina', '一万円を使うことができますか'),
+            ('Tanaka', 'はい、できます'),
             ('Tanaka', 'しゅみは何ですか'),
-            ('Rina', 'しゅみはサッカーを見る事です'),
+            ('Rina', 'しゅみはサッカーを見ることです'),
         ],
         'questions': [
             ask('Cara pembayaran apa saja yang bisa dipakai di toko itu?', 'Kartu (カード) dan uang sepuluh ribu yen (一万円).'),
-            ask('Apa hobi Rina dalam percakapan ini?', 'Menonton sepak bola (サッカーを見る事).'),
+            ask('Apa hobi Rina dalam percakapan ini?', 'Menonton sepak bola (サッカーを見ること).'),
         ],
     },
     culture=[
@@ -111,7 +111,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('自分で料理を作る事が出来ます'),
+        read('自分で料理を作ることができます'),
         read('食事の前に薬を飲みます'),
         write('Tulis: "Sebelum membeli tiket, tekan tombol ini."', 'きっぷを買う前にこのボタンをおします'),
         kanji_write(('あたらしい', '新しい'), ('おかね', 'お金'), ('いちまんえん', '一万円')),

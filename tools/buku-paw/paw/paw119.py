@@ -15,8 +15,8 @@ BOOK = Book(
         fill('神戸にくらべて、おおさかは人口が多いです', '人口', lead='Lengkapi:', hint='jumlah penduduk'),
     ],
     vocab=[
-        ('Tingkat kemahiran', ['shoshinsha', 'umai', 'ryuuchou']),
-        ('Tekad dan kenangan', ['tatoe', 'hanaretemo', 'wasuremasen']),
+        ('Tingkat kemahiran', ['shoshinsha', 'umai', 'ryuuchou', 'fukuzatsu', 'tanjun', 'saiten']),
+        ('Tekad dan kenangan', ['tatoe', 'hanaretemo', 'wasuremasen', 'wakare', 'deai', 'saikai']),
     ],
     trace=['tatoe', 'umai'],
     spell=['ryuuchou', 'shoshinsha'],
@@ -65,7 +65,7 @@ BOOK = Book(
         'lines': [
             ('Sato', '外国人にしては、日本語が上手です'),
             ('Rina', '初心者にしては、うまいです'),
-            ('Sato', 'おおさかじんにしては、静かな人です'),
+            ('Sato', '冬にしては、あたたかいです'),
             ('Rina', 'たとえおおさかをはなれても、忘れません'),
             ('Sato', 'たとえ雨が降っても、お祭りに行きます'),
         ],
@@ -86,7 +86,7 @@ BOOK = Book(
     ],
     final=[
         read('外国人にしては、日本語が上手です'),
-        read('おおさかじんにしては、静かな人です'),
+        read('冬にしては、あたたかいです'),
         write('Tulis: "Sekalipun meninggalkan Osaka, saya tidak akan lupa."', 'たとえおおさかをはなれても、忘れません'),
         kanji_write(('はなたば', '花束'), ('ぎょうれつ', '行列'), ('あそぶ', '遊ぶ'), ('まよう', '迷う'), ('ゆめ', '夢')),
     ],

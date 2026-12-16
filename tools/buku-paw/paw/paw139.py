@@ -15,8 +15,8 @@ BOOK = Book(
         fill('甘い物のせいか歯が痛いです', '歯', lead='Lengkapi:', hint='gigi'),
     ],
     vocab=[
-        ('Festival Gion Kyoto', ['gionmatsuri', 'yamaboko', 'chounin', 'hikiteiru']),
-        ('Tradisi dan pariwisata', ['dentou', 'kanko']),
+        ('Festival Gion Kyoto', ['gionmatsuri', 'yamaboko', 'chounin', 'hikiteiru', 'rekishiteki', 'kokusaiteki']),
+        ('Tradisi dan pariwisata', ['dentou', 'kanko', 'chuumoku', 'koufun', 'yutaka', 'muchuu', 'zuibun']),
     ],
     trace=['dentou', 'kanko'],
     spell=['yamaboko', 'chounin'],
@@ -32,7 +32,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('やまぼこは大きいばかりでなくきれいです', 'ばかりでなく', hint='bukan hanya'),
-                order('伝統ばかりでなく新しい文化も大切です', ['伝統', 'ばかりでなく', '新しい文化も', '大切です']),
+                order('住民ばかりでなく観光客も参加できます', ['住民', 'ばかりでなく', '観光客も', '参加できます']),
                 write('Tulis: "Gion Matsuri terkenal bukan hanya di Kyoto, tapi juga di Jepang."', 'ぎおんまつりは京都ばかりでなくにほんでも有名です'),
             ],
         ),
@@ -65,7 +65,7 @@ BOOK = Book(
         'lines': [
             ('Tanaka', 'ぎおんまつりは京都ばかりでなくにほんでも有名です'),
             ('Rina', 'やまぼこは大きいばかりでなくきれいです'),
-            ('Tanaka', '伝統ばかりでなく新しい文化も大切です'),
+            ('Tanaka', '住民ばかりでなく観光客も参加できます'),
             ('Rina', '観光はもちろん勉強にもいいです'),
             ('Tanaka', '大人はもちろん子どもも好きです'),
         ],
@@ -87,7 +87,7 @@ BOOK = Book(
     final=[
         read('ぎおんまつりは京都ばかりでなくにほんでも有名です'),
         read('大人はもちろん子どもも好きです'),
-        write('Tulis: "Bukan hanya tradisi, budaya baru juga penting."', '伝統ばかりでなく新しい文化も大切です'),
+        write('Tulis: "Bukan hanya warga setempat, wisatawan juga bisa ikut."', '住民ばかりでなく観光客も参加できます'),
         kanji_write(('でんとう', '伝統'), ('かんこうきゃく', '観光客'), ('ねだん', '値段'), ('ねびき', '値引き')),
     ],
     can=[

@@ -27,7 +27,7 @@ BOOK = Book(
             'bentuk biasa (tanpa だ untuk N/なA) + らしいです / らしいよ',
             examples=[
                 'うわさでは、そのラーメン屋は閉店らしいです',
-                'ネットによると、おいしいラーメン屋はぎょうれつが出来るらしいよ',
+                'ネットによると、おいしいラーメン屋はぎょうれつができるらしいよ',
             ],
             body='Pola *らしいです* dipakai untuk menyampaikan dugaan berdasarkan *kabar, rumor, atau info dari luar* '
                  '(misalnya *うわさ*, *ネット*, atau *天気予報*). Kata benda dan kata sifat な langsung menempel tanpa '

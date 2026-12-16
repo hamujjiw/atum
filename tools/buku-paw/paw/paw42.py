@@ -9,8 +9,8 @@ BOOK = Book(
         'menjawab "belum pernah sama sekali" dengan いいえ、いちどもありません',
     ],
     warmup=[
-        fill('みやじまへ行った事があります', '行った', lead='Lengkapi:', hint='pernah pergi'),
-        fill('ふじさんに登った事がありますか', '事がありますか', lead='Lengkapi:', hint='apakah pernah'),
+        fill('みやじまへ行ったことがあります', '行った', lead='Lengkapi:', hint='pernah pergi'),
+        fill('ふじさんに登ったことがありますか', 'ことがありますか', lead='Lengkapi:', hint='apakah pernah'),
         fill('はい、いちどあります', 'いちど', lead='Lengkapi:', hint='sekali'),
     ],
     vocab=[
@@ -71,7 +71,7 @@ BOOK = Book(
             ('Tanaka', '春はあたたかくなります'),
             ('Rina', '家へ帰ってから、しゅくだいをします'),
             ('Tanaka', '日本語が上手になりました'),
-            ('Tanaka', 'ふじさんに登った事がありますか'),
+            ('Tanaka', 'ふじさんに登ったことがありますか'),
             ('Rina', 'いいえ、いちどもありません'),
         ],
         'questions': [
@@ -94,7 +94,7 @@ BOOK = Book(
     ],
     final=[
         read('ばんごはんを食べてから、薬を飲みます'),
-        read('お祭りで花火を見た事があります'),
+        read('お祭りで花火を見たことがあります'),
         write('Tulis: "Sudah menjadi malam."', 'もう夜になりました'),
         write('Tulis: "Teman saya menjadi guru."', '友だちは先生になりました'),
     ],

@@ -28,18 +28,18 @@ BOOK = Book(
             examples=[
                 'また会えるといいですね',
                 '明日晴れるといいですね',
-                '新しい町でも友だちが出来るといいですね',
+                '新しい町でも友だちができるといいですね',
             ],
             body='Pola *〜といいですね* dipakai untuk menyampaikan *harapan atau doa baik* bagi lawan bicara maupun '
-                 'untuk kalian berdua (*また会えるといいですね*, *明日晴れるといいですね*, *新しい町でも友だちが出来るといいですね*). '
-                 'Di depannya pakai kata kerja bentuk kamus (sering juga bentuk potensial seperti *会える*, *出来る*).',
+                 'untuk kalian berdua (*また会えるといいですね*, *明日晴れるといいですね*, *新しい町でも友だちができるといいですね*). '
+                 'Di depannya pakai kata kerja bentuk kamus (sering juga bentuk potensial seperti *会える*, *できる*).',
             tips=[
                 'Akhiran といいですね dipakai kepada teman atau lawan bicara agar harapan bersama terdengar hangat dan ramah.',
-                'Ungkapan お世話になりました、また会えるといいですね adalah penutup pamitan yang sangat indah dan alami di Jepang.',
+                'Ungkapan お世話になりました。また会えるといいですね adalah penutup pamitan yang sangat indah dan alami di Jepang.',
             ],
             exercise=[
                 fill('また会えるといいですね', 'といいですね', hint='semoga'),
-                order('新しい町でも友だちが出来るといいですね', ['新しい', '町', 'でも', '友だち', 'が', '出来る', 'といいですね']),
+                order('新しい町でも友だちができるといいですね', ['新しい', '町', 'でも', '友だち', 'が', 'できる', 'といいですね']),
                 write('Tulis ke teman: "Semoga kamu sempat naik shinkansen."', 'しんかんせんに間に合うといいですね'),
             ],
         ),
@@ -78,14 +78,14 @@ BOOK = Book(
         'lines': [
             ('Rina', '神戸になれたのに、ひっこすことになりました'),
             ('Tanaka', '天気がよかったのに、雨がふりだしました'),
-            ('Tanaka', '新しい町でも友だちが出来るといいですね'),
+            ('Tanaka', '新しい町でも友だちができるといいですね'),
             ('Rina', '明日晴れるといいですね'),
-            ('Rina', 'お世話になりました、また会えるといいですね'),
+            ('Rina', 'お世話になりました。また会えるといいですね'),
         ],
         'questions': [
             ask('Apa yang disayangkan Rina saat harus pindah dari Kobe?', 'Padahal ia sudah terbiasa tinggal di Kobe, tetapi harus pindah (神戸になれたのに、ひっこすことになりました).'),
-            ask('Harapan baik apa yang diucapkan Tanaka untuk Rina di kota barunya?', 'Semoga di kota baru juga mendapat teman (新しい町でも友だちが出来るといいですね).'),
-            ask('Bagaimana Rina menutup pamitannya kepada Tanaka?', 'Dengan mengucapkan terima kasih atas bantuan selama ini dan berharap bisa bertemu lagi (お世話になりました、また会えるといいですね).'),
+            ask('Harapan baik apa yang diucapkan Tanaka untuk Rina di kota barunya?', 'Semoga di kota baru juga mendapat teman (新しい町でも友だちができるといいですね).'),
+            ask('Bagaimana Rina menutup pamitannya kepada Tanaka?', 'Dengan mengucapkan terima kasih atas bantuan selama ini dan berharap bisa bertemu lagi (お世話になりました。また会えるといいですね).'),
         ],
     },
     culture=[
@@ -102,7 +102,7 @@ BOOK = Book(
     ],
     final=[
         read('神戸になれたのに、ひっこすことになりました'),
-        read('お世話になりました、また会えるといいですね'),
+        read('お世話になりました。また会えるといいですね'),
         fill('天気がよかったのに、雨がふりだしました', 'のに', lead='Lengkapi:', hint='padahal'),
         kanji_write(('ざんねん', '残念'), ('おせわになりました', 'お世話になりました'), ('むかえる', '迎える')),
     ],

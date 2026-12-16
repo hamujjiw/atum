@@ -15,8 +15,8 @@ BOOK = Book(
         fill('じじつをもとに映画を作りました', '映画', lead='Lengkapi:', hint='film'),
     ],
     vocab=[
-        ('Tiba di Nagoya dan Aichi', ['nagoya', 'touchaku', 'aichiken', 'henkou']),
-        ('Kerja, tarif, dan aturan', ['kyuujin', 'ryoukin', 'reberu', 'seigen']),
+        ('Tiba di Nagoya dan Aichi', ['nagoya', 'touchaku', 'aichiken', 'henkou', 'toshi', 'chihou']),
+        ('Kerja, tarif, dan aturan', ['kyuujin', 'ryoukin', 'reberu', 'seigen', 'jouken', 'suijun']),
     ],
     trace=['nagoya', 'ryoukin'],
     spell=['touchaku', 'henkou'],
@@ -26,9 +26,9 @@ BOOK = Book(
             'Nにともなって: seiring dengan terjadinya perubahan N',
             'N / V(kamus)のに + ともなって + perubahan lain',
             examples=['到着の変更にともなって、予定が変わります', '名古屋の駅は開発にともなって大きくなりました'],
-            body='Gunakan *にともなって* dalam gaya agak resmi saat perubahan di bagian depan membawa perubahan lain yang ikut bergerak bersamaan ("seiring pembangunan, Stasiun Nagoya jadi besar", "seiring penduduk bertambah, lowongan kerja bertambah").',
+            body='Gunakan *にともなって* dalam gaya agak resmi saat perubahan di bagian depan membawa perubahan lain yang ikut bergerak bersamaan ("seiring pembangunan, Stasiun Nagoya jadi besar", "seiring pembangunan, penduduk Prefektur Aichi bertambah").',
             tips=[
-                'Untuk kata benda langsung にともなって (開発にともなって), sedangkan untuk kata kerja tambahkan の dulu (人口が増えるのにともなって).',
+                'Untuk kata benda langsung にともなって (開発にともなって, 変更にともなって), sedangkan untuk kata kerja tambahkan の dulu sebelum にともなって.',
             ],
             exercise=[
                 fill('名古屋の駅は開発にともなって大きくなりました', 'にともなって', hint='seiring dengan'),
@@ -65,12 +65,12 @@ BOOK = Book(
         'lines': [
             ('Rina', '到着の変更にともなって、予定が変わります'),
             ('Tanaka', '名古屋の駅は開発にともなって大きくなりました'),
-            ('Tanaka', '人口が増えるのにともなって、求人も増えました'),
+            ('Tanaka', '愛知県の人口は開発にともなって増えました'),
             ('Rina', 'ねんれいにおうじて料金が変わります'),
             ('Tanaka', 'レベルにおうじて授業を選ぶことができます'),
         ],
         'questions': [
-            ask('Apa yang ikut bertambah seiring bertambahnya penduduk menurut Tanaka?', 'Lowongan kerja juga bertambah (求人も増えました).'),
+            ask('Apa yang bertambah seiring pembangunan menurut Tanaka?', 'Penduduk Prefektur Aichi bertambah (愛知県の人口は開発にともなって増えました).'),
             ask('Tarif dan pilihan kelas disesuaikan berdasarkan apa?', 'Tarif berubah sesuai usia (ねんれい), dan kelas dipilih sesuai level (レベル).'),
         ],
     },

@@ -29,7 +29,7 @@ BOOK = Book(
             examples=[
                 'どうぞ、こちらの席にお座りください',
                 'フロントでしょうしょうお待ちください',
-                'かしこまりました、チェックインの案内をごらんください',
+                'どうぞ、ゆっくりおんせんにお入りください',
             ],
             body='Saat mempersilakan tamu duduk, masuk, atau menunggu di kafe dan penginapan, bentuk 〜てください biasa '
                  'masih kurang formal. Gantilah menjadi *お + pangkal ます + ください* (*座って → お座りください*, '
@@ -40,7 +40,7 @@ BOOK = Book(
             exercise=[
                 fill('どうぞ、こちらの席にお座りください', 'お座りください', hint='silakan duduk (hormat)'),
                 fill('フロントでしょうしょうお待ちください', 'お待ちください', hint='mohon tunggu (hormat)'),
-                fill('かしこまりました、チェックインの案内をごらんください', 'ごらんください', hint='silakan lihat (hormat)'),
+                fill('かしこまりました。チェックインの案内をごらんください', 'ごらんください', hint='silakan lihat (hormat)'),
             ],
         ),
         Pattern(
@@ -71,13 +71,13 @@ BOOK = Book(
     },
     dialog={
         'title': 'Menyambut tamu di penginapan',
-        'intro': 'Staf penginapan di Okayama melayani Rina di meja resepsionis saat check-in dan mencatat jadwal kepulangan direktur.',
+        'intro': 'Staf penginapan di Okayama melayani Rina di meja resepsionis, mencatat jadwal kepulangan direktur, dan mempersilakannya menikmati onsen.',
         'lines': [
             ('Staf', 'フロントでしょうしょうお待ちください'),
             ('Rina', 'ここに座ってもいいですか'),
             ('Staf', 'どうぞ、こちらの席にお座りください'),
             ('Rina', 'しゃちょうは明日お帰りになります'),
-            ('Staf', 'かしこまりました、チェックインの案内をごらんください'),
+            ('Staf', 'どうぞ、ゆっくりおんせんにお入りください'),
         ],
         'questions': [
             ask('Di mana tamu diminta menunggu di awal?', 'Sebentar di meja resepsionis (フロント).'),

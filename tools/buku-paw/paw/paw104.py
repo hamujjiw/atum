@@ -15,8 +15,8 @@ BOOK = Book(
         fill('しめきりはいつだっけ', 'いつ', lead='Lengkapi:', hint='kapan'),
     ],
     vocab=[
-        ('Kesan dan sifat', ['wasureppoi', 'osakajin', 'seikaku']),
-        ('Tempat dan aksi', ['midousuji', 'omoidashimasu', 'kawarimasu']),
+        ('Kesan dan sifat', ['wasureppoi', 'osakajin', 'seikaku', 'taishoku', 'tokuni', 'jissai']),
+        ('Tempat dan aksi', ['midousuji', 'omoidashimasu', 'kawarimasu', 'shutchou', 'juutai', 'houdou-n3', 'jouhou']),
     ],
     trace=['seikaku', 'midousuji'],
     spell=['osakajin', 'wasureppoi'],
@@ -26,7 +26,7 @@ BOOK = Book(
             'N／V(ます)っぽい: terasa seperti / gampang ...',
             'N / V(akar ます) + っぽいです',
             examples=['私は忘れっぽいです', 'その人はおおさかじんっぽいです'],
-            body='Akhiran *っぽい* menempel pada kata benda untuk arti "terkesan seperti" (*おおさかじんっぽい*, *かぜっぽい*), atau pada akar *ます* untuk kecenderungan (*忘れっぽい* = gampang lupa). Seluruh bentuknya berfungsi seperti kata sifat *い*.',
+            body='Akhiran *っぽい* menempel pada kata benda untuk arti "terkesan seperti" (*おおさかじんっぽい*, *子どもっぽい*), atau pada akar *ます* untuk kecenderungan (*忘れっぽい* = gampang lupa). Seluruh bentuknya berfungsi seperti kata sifat *い*.',
             tips=[
                 'Saat berubah ke bentuk negatif atau lampau, っぽい ikut aturan kata sifat い (akhiran い berubah seperti kata sifat い biasa), bukan kata sifat な.',
             ],
@@ -48,7 +48,7 @@ BOOK = Book(
             exercise=[
                 fill('おおさかに来るたびにたこやきを食べます', 'たびに', hint='setiap kali'),
                 order('この歌を聞くたびにかぞくを思い出します', ['この歌を', '聞くたびに', 'かぞくを', '思い出します']),
-                write('Tulis: "Setiap kali menyusuri Midosuji, saya beli baju."', 'みどうすじを歩くたびに服を買います'),
+                write('Tulis: "Setiap kali pindahan, saya membeli perabot."', '引っ越しのたびに家具を買います'),
             ],
         ),
     ],
@@ -64,13 +64,13 @@ BOOK = Book(
         'intro': 'Sambil menyusuri jalan utama Midosuji, Rina dan Yuki saling bercerita tentang kebiasaan mereka tiap berada di Osaka.',
         'lines': [
             ('Yuki', 'おおさかに来るたびにたこやきを食べます'),
-            ('Rina', 'みどうすじを歩くたびに服を買います'),
+            ('Rina', '引っ越しのたびに家具を買います'),
             ('Yuki', 'その人はおおさかじんっぽいです'),
             ('Rina', '私は忘れっぽいです'),
             ('Yuki', 'この歌を聞くたびにかぞくを思い出します'),
         ],
         'questions': [
-            ask('Apa yang selalu dilakukan Rina setiap kali berjalan di Midosuji?', 'Membeli baju (服を買います).'),
+            ask('Apa yang selalu dilakukan Rina setiap kali pindahan?', 'Membeli perabot (家具を買います).'),
             ask('Apa yang teringat oleh Yuki setiap kali mendengar lagu itu?', 'Ia teringat keluarganya (かぞくを思い出します).'),
         ],
     },

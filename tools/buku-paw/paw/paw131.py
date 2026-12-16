@@ -15,8 +15,8 @@ BOOK = Book(
         fill('一日で本を読み切るつもりです', '読み切る', lead='Lengkapi:', hint='membaca sampai habis'),
     ],
     vocab=[
-        ('Baru saja jadi (〜たて)', ['dekitate', 'yakitate', 'toretate']),
-        ('Arahan di kampus', ['kyouju', 'shiji', 'houhou']),
+        ('Baru saja jadi (〜たて)', ['dekitate', 'yakitate', 'toretate', 'bijutsu', 'sakusha', 'hakkou', 'shuppin']),
+        ('Arahan di kampus', ['kyouju', 'shiji', 'houhou', 'koushi', 'zemi', 'sankou', 'inyou', 'teishutsu']),
     ],
     trace=['shiji', 'houhou'],
     spell=['yakitate', 'kyouju'],
@@ -25,14 +25,14 @@ BOOK = Book(
             'tate',
             'V(ます)たて: baru saja jadi / masih segar',
             'V(akar ます) + たての + N',
-            examples=['やきたてのパンはおいしいです', 'でき立てのいすはきれいです'],
+            examples=['やきたてのパンはおいしいです', 'でき立ての和菓子を食べました'],
             body='Tempelkan *たて* pada akar *ます* untuk menonjolkan kesegaran sesuatu yang baru saja selesai dibuat, dipanggang, atau dipetik (*やきたて* = baru dipanggang, *とれたて* = baru dipetik, *でき立て* = baru jadi).',
             tips=[
                 'たて hanya dipakai untuk hasil produksi/keadaan segar yang terasa masih baru (roti, sayur, karya), bukan untuk semua kata kerja seperti ✗{着きたて}.',
             ],
             exercise=[
                 fill('やきたてのパンはおいしいです', 'やきたて', hint='baru dipanggang'),
-                order('でき立てのいすはきれいです', ['でき立ての', 'いすは', 'きれいです']),
+                order('でき立ての和菓子を食べました', ['でき立ての', '和菓子を', '食べました']),
                 write('Tulis: "Saya membeli sayur yang baru dipetik."', 'とれたての野菜を買いました'),
             ],
         ),
@@ -48,7 +48,7 @@ BOOK = Book(
             exercise=[
                 fill('教授の指示にしたがって研究します', 'にしたがって', hint='mengikuti'),
                 order('きそくにしたがってごみを出しました', ['きそくに', 'したがって', 'ごみを', '出しました']),
-                write('Tulis: "Saya berjalan mengikuti peta."', '地図にしたがって歩きます'),
+                write('Tulis: "Saya membuatnya mengikuti cara di buku petunjuk."', '説明書の方法にしたがって作りました'),
             ],
         ),
     ],
@@ -64,14 +64,14 @@ BOOK = Book(
         'intro': 'Sebelum masuk laboratorium kampus di Kyoto, Kenji dan Rina membeli roti hangat dan membahas arahan profesor.',
         'lines': [
             ('Kenji', 'やきたてのパンはおいしいです'),
-            ('Rina', 'でき立てのいすはきれいです'),
+            ('Rina', 'でき立ての和菓子を食べました'),
             ('Kenji', '教授の指示にしたがって研究します'),
             ('Rina', 'きそくにしたがってごみを出しました'),
-            ('Kenji', '地図にしたがって歩きます'),
+            ('Kenji', '説明書の方法にしたがって作りました'),
         ],
         'questions': [
             ask('Kenji meneliti dengan mengikuti arahan siapa?', 'Mengikuti arahan profesor (教授の指示).'),
-            ask('Apa yang sedang dipuji Kenji dan Rina dengan pola 〜たて?', 'Roti yang baru dipanggang (やきたてのパン) dan kursi yang baru jadi (でき立てのいす).'),
+            ask('Dua makanan apa yang disebut Kenji dan Rina dengan pola 〜たて?', 'Roti yang baru dipanggang (やきたてのパン) dan kue Jepang yang baru jadi (でき立ての和菓子).'),
         ],
     },
     culture=[

@@ -10,13 +10,13 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N3: 費 招 貧 恐 陽',
     ],
     warmup=[
-        fill('抜け道を行ったところ、早くおおすに着きました', 'ところ', lead='Lengkapi:', hint='waktu dicoba'),
+        fill('抜け道をとおったところ、早くおおすに着きました', 'ところ', lead='Lengkapi:', hint='waktu dicoba'),
         fill('寒いけど、コートを着るほどではありません', 'ほどではありません', lead='Lengkapi:', hint='tidak sampai'),
         fill('店の人に聞いたところ、幾つか教えてくれました', '幾つか', lead='Lengkapi:', hint='beberapa'),
     ],
     vocab=[
-        ('Kondisi dan kontras', ['taiyou', 'mazushii', 'kanemochi', 'kyoufu']),
-        ('Hiburan dan ramah tamah Osu', ['obakeyashiki', 'manekineko', 'shoutai', 'ogotte']),
+        ('Kondisi dan kontras', ['taiyou', 'mazushii', 'kanemochi', 'kyoufu', 'keiki', 'fukyou']),
+        ('Hiburan dan ramah tamah Osu', ['obakeyashiki', 'manekineko', 'shoutai', 'ogotte', 'shougyou', 'hoshou', 'ukeru', 'kazoeru']),
     ],
     trace=['taiyou', 'shoutai'],
     spell=['kanemochi', 'manekineko'],
@@ -32,7 +32,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('太陽が出るどころか、雨がふりだしました', 'どころか', hint='bukannya ..., malah'),
-                order('おばけやしきは恐怖どころか、おもしろかったです', ['おばけやしきは', '恐怖どころか、', 'おもしろかった', 'です']),
+                order('交通費は安いどころか、しんかんせんより高いです', ['交通費は', '安いどころか、', 'しんかんせんより', '高いです']),
                 write('Tulis: "Dia bukannya miskin, malah kaya."', '彼は貧しいどころか、金持ちです'),
             ],
         ),
@@ -47,7 +47,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('おおすは安いばかりか、種類も多いです', 'ばかりか', hint='bukan cuma'),
-                order('おおすはにほんじんばかりか、外国人にも人気があります', ['おおすは', 'にほんじんばかりか、', '外国人にも', '人気があります']),
+                order('彼は私を招待してくれたばかりか、ご飯もおごってくれました', ['彼は私を', '招待してくれた', 'ばかりか、', 'ご飯もおごってくれました']),
                 write('Tulis: "Kucing pemanggil rezeki bukan cuma lucu, katanya juga membawa kebahagiaan."', 'まねきねこはかわいいばかりか、幸福も呼ぶそうです'),
             ],
         ),
@@ -61,16 +61,16 @@ BOOK = Book(
     },
     dialog={
         'title': 'Kejutan seru saat belanja di Osu',
-        'intro': 'Yuki dan Rina bercerita soal pengalaman mereka di rumah hantu, toko murah, dan traktiran teman di Osu.',
+        'intro': 'Yuki dan Rina bercerita soal pengalaman mereka di toko murah, manekineko, cuaca, dan traktiran teman di Osu.',
         'lines': [
             ('Rina', 'おおすは安いばかりか、種類も多いです'),
-            ('Yuki', 'おおすはにほんじんばかりか、外国人にも人気があります'),
+            ('Yuki', 'まねきねこはかわいいばかりか、幸福も呼ぶそうです'),
             ('Rina', '太陽が出るどころか、雨がふりだしました'),
-            ('Yuki', 'おばけやしきは恐怖どころか、おもしろかったです'),
+            ('Yuki', '彼は貧しいどころか、金持ちです'),
             ('Rina', '彼は私を招待してくれたばかりか、ご飯もおごってくれました'),
         ],
         'questions': [
-            ask('Bagaimana kesan Yuki tentang rumah hantu yang dikunjunginya?', 'Bukannya menyeramkan, malah lucu/seru (恐怖どころか、おもしろかったです).'),
+            ask('Bagaimana kenyataan sebenarnya tentang orang yang dibicarakan Yuki?', 'Bukannya miskin, malah kaya (貧しいどころか、金持ちです).'),
             ask('Selain mengundang Rina, apa lagi yang dilakukan temannya?', 'Ia juga mentraktir makan (ご飯もおごってくれました).'),
         ],
     },

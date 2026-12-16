@@ -302,7 +302,17 @@ def _extract_paw(n, words_so_far):
                 _put_sentence(sentences, node['jp'], node['meaning'])
             if kind == 'write':
                 if isinstance(node.get('example'), str):
-                    _put_sentence(sentences, node['example'], None)
+                    prompt = node.get('prompt')
+                    meaning = None
+                    if (isinstance(prompt, dict) and isinstance(prompt.get('id'), str)
+                            and prompt['id'].startswith('Katakan: ')):
+                        mid = prompt['id'][len('Katakan: '):].strip()
+                        men = (prompt.get('en') or '').removeprefix('Say: ').strip()
+                        if mid:
+                            mid = mid[0].upper() + mid[1:]
+                            men = (men[0].upper() + men[1:]) if men else mid
+                            meaning = {'id': mid, 'en': men}
+                    _put_sentence(sentences, node['example'], meaning)
                 elif data.get('id') == 'paw-02' and node.get('target') in ('ask', 'relation', 'also'):
                     tgt = node['target']
                     subj = node.get('subject')

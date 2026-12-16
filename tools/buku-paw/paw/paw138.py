@@ -15,8 +15,8 @@ BOOK = Book(
         fill('雪で電車が止まるおそれがあります', '止まる', lead='Lengkapi:', hint='berhenti'),
     ],
     vocab=[
-        ('Tanda awal (〜ぎみ)', ['tsukaregimi', 'okuregimi', 'futorigimi']),
-        ('Kesehatan tubuh', ['kubi', 'ha', 'nebusoku']),
+        ('Tanda awal (〜ぎみ)', ['tsukaregimi', 'okuregimi', 'futorigimi', 'gaman', 'tekido', 'ishiki']),
+        ('Kesehatan tubuh', ['kubi', 'ha', 'nebusoku', 'kurushii', 'sukkiri', 'juubun']),
     ],
     trace=['kubi', 'nebusoku'],
     spell=['tsukaregimi', 'futorigimi'],
@@ -40,14 +40,14 @@ BOOK = Book(
             'sei-ka',
             '〜せいか: mungkin karena ... (dugaan penyebab)',
             'V(biasa) / A / N + の + せいか + akibat',
-            examples=['寝不足のせいか頭が痛いです', '気温のせいか首が痛いです'],
+            examples=['寝不足のせいか頭が痛いです', 'エアコンのせいか首が痛いです'],
             body='Tambahkan *か* di belakang *せい* untuk menduga penyebab suatu keadaan yang belum 100% pasti ("mungkin karena kurang tidur, kepala saya sakit"). Kata benda memakai *の* sebelum *せいか*.',
             tips=[
                 'Kalau せいで menuduh penyebab buruk secara pasti, せいか jauh lebih lunak karena hanya menduga-duga penyebabnya.',
             ],
             exercise=[
                 fill('寝不足のせいか頭が痛いです', 'せいか', hint='mungkin karena'),
-                order('疲れたせいか今日は眠いです', ['疲れた', 'せいか', '今日は', '眠いです']),
+                order('エアコンのせいか首が痛いです', ['エアコンの', 'せいか', '首が', '痛いです']),
                 write('Tulis: "Mungkin karena makanan manis, gigi saya sakit."', '甘い物のせいか歯が痛いです'),
             ],
         ),
@@ -66,12 +66,12 @@ BOOK = Book(
             ('Kenji', '今日はかぜぎみです'),
             ('Rina', '仕事が多くて疲れ気味です'),
             ('Kenji', '寝不足のせいか頭が痛いです'),
-            ('Rina', '気温のせいか首が痛いです'),
-            ('Kenji', '疲れたせいか今日は眠いです'),
+            ('Rina', 'エアコンのせいか首が痛いです'),
+            ('Kenji', '甘い物のせいか歯が痛いです'),
         ],
         'questions': [
-            ask('Gejala apa yang dirasakan Kenji hari ini?', 'Ia agak flu (かぜぎみ), sakit kepala mungkin karena kurang tidur, dan mengantuk.'),
-            ask('Kenapa Rina merasa agak lelah dan sakit leher?', 'Lelah karena pekerjaan banyak, dan sakit leher mungkin karena perubahan suhu (気温のせいか).'),
+            ask('Gejala apa yang dirasakan Kenji hari ini?', 'Ia agak flu (かぜぎみ), sakit kepala mungkin karena kurang tidur, dan sakit gigi mungkin karena makanan manis.'),
+            ask('Kenapa Rina merasa agak lelah dan sakit leher?', 'Lelah karena pekerjaan banyak, dan sakit leher mungkin karena AC (エアコンのせいか).'),
         ],
     },
     culture=[
@@ -86,7 +86,7 @@ BOOK = Book(
     ],
     final=[
         read('今日はかぜぎみです'),
-        read('気温のせいか首が痛いです'),
+        read('エアコンのせいか首が痛いです'),
         write('Tulis: "Mungkin karena kurang tidur, kepala saya sakit."', '寝不足のせいか頭が痛いです'),
         kanji_write(('くび', '首'), ('は', '歯'), ('ふとりぎみ', '太り気味'), ('そうだん', '相談'), ('そうだん', '相談')),
     ],

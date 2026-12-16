@@ -26,17 +26,17 @@ BOOK = Book(
             '〜させる (mengizinkan): membiarkan orang lain melakukan hal yang ia mau',
             'atasan / orang tua + は + orang + を/に + V(kausatif)ます',
             examples=[
-                '店長はスタッフをきゅうけいで休ませました',
+                '店長はスタッフを少し休ませました',
                 '店長はスタッフにじゆうにシフトを選ばせます',
             ],
             body='Bentuk kausatif yang sama tidak selalu berarti "memaksa/menyuruh". Jika hal itu memang diinginkan '
                  'oleh orangnya (beristirahat, memilih jadwal dengan bebas), maknanya menjadi *mengizinkan* atau '
                  '*membiarkan* (*休ませました*, *選ばせます*).',
             tips=[
-                'Perhatikan partikelnya: 休む intransitif → スタッフをきゅうけいで休ませました; 選ぶ transitif (ada シフトを) → スタッフにじゆうにシフトを選ばせます.',
+                'Perhatikan partikelnya: 休む intransitif → スタッフを少し休ませました; 選ぶ transitif (ada シフトを) → スタッフにじゆうにシフトを選ばせます.',
             ],
             exercise=[
-                fill('店長はスタッフをきゅうけいで休ませました', '休ませました', hint='mengizinkan beristirahat'),
+                fill('店長はスタッフを少し休ませました', '休ませました', hint='mengizinkan beristirahat'),
                 fill('店長はスタッフにじゆうにシフトを選ばせます', '選ばせます', hint='membiarkan memilih'),
                 fill('店長はスタッフにじゆうにシフトを選ばせます', 'に', hint='partikel penerima izin'),
             ],
@@ -97,7 +97,7 @@ BOOK = Book(
     final=[
         read('店長はスタッフにじゆうにシフトを選ばせます'),
         read('今日は早く帰らせてください'),
-        fill('店長はスタッフをきゅうけいで休ませました', '休ませました', lead='Lengkapi:', hint='mengizinkan istirahat'),
+        fill('店長はスタッフを少し休ませました', '休ませました', lead='Lengkapi:', hint='mengizinkan istirahat'),
         kanji_write(('かえる', '帰る'), ('ゆるす', '許す'), ('たのむ', '頼む'), ('はこぶ', '運ぶ')),
     ],
     can=[

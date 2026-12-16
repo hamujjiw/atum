@@ -11,12 +11,12 @@ BOOK = Book(
     ],
     warmup=[
         fill('名古屋は経済において大切な町です', 'において', lead='Lengkapi:', hint='dalam bidang'),
-        fill('新しい事務所を開くにあたって、皆にあいさつしました', 'にあたって', lead='Lengkapi:', hint='dalam rangka'),
+        fill('新しい事務所をひらくにあたって、皆にあいさつしました', 'にあたって', lead='Lengkapi:', hint='dalam rangka'),
         fill('工場で働くにあたって、ルールを調べました', 'ルール', lead='Lengkapi:', hint='aturan'),
     ],
     vocab=[
-        ('Harapan dan kinerja', ['nouryoku', 'youbou', 'fan', 'kitai', 'kawarimashita', 'sekinin']),
-        ('Kata kerja 〜こむ', ['omoikonde-imashita', 'kakikomimasu', 'tobikomimashita']),
+        ('Harapan dan kinerja', ['nouryoku', 'youbou', 'fan', 'kitai', 'kawarimashita', 'sekinin', 'migaku', 'nobasu', 'susumeru']),
+        ('Kata kerja 〜こむ', ['omoikonde-imashita', 'kakikomimasu', 'tobikomimashita', 'nyuuryoku', 'gamen', 'kumitateru', 'settei']),
     ],
     trace=['kitai', 'sekinin'],
     spell=['nouryoku', 'youbou'],
@@ -32,7 +32,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('お客さんの要望にこたえて、新しい車を作りました', 'にこたえて', hint='memenuhi'),
-                order('会社の期待にこたえて、私の能力を使います', ['会社の期待に', 'こたえて、', '私の能力を', '使います']),
+                order('皆の声にこたえて、食堂のメニューが変わりました', ['皆の声に', 'こたえて、', '食堂のメニューが', '変わりました']),
                 write('Tulis: "Memenuhi harapan penggemar, dia berusaha sekuat tenaga."', 'ファンの声にこたえて、彼は精一杯がんばります'),
             ],
         ),
@@ -65,7 +65,7 @@ BOOK = Book(
         'lines': [
             ('Tanaka', 'お客さんの要望にこたえて、新しい車を作りました'),
             ('Rina', '皆の声にこたえて、食堂のメニューが変わりました'),
-            ('Rina', '会社の期待にこたえて、私の能力を使います'),
+            ('Rina', 'ファンの声にこたえて、彼は精一杯がんばります'),
             ('Tanaka', '彼は責任が私にあると思い込んでいました'),
             ('Rina', '名前と住所を書き込みます'),
         ],

@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 4 kanji kuliner: 理 味 肉 桃',
     ],
     warmup=[
-        fill('バスに乗りたいんですが、えきいんはどこですか', 'んですが', lead='Lengkapi:', hint='pembuka sopan'),
+        fill('後楽園へ行きたいんですが、乗り場はどこですか', 'んですが', lead='Lengkapi:', hint='pembuka sopan'),
         fill('かんじが少し読めます', 'が', lead='Isi partikel:', hint='objek potensial'),
         order('ピアノがひけます', ['ピアノ', 'が', 'ひけます']),
     ],
@@ -49,9 +49,8 @@ BOOK = Book(
             'もうV(potensial)ません・よかったら: sudah tak sanggup & tawaran ramah',
             'もう + V(potensial)ません · よかったら + kalimat tawaran',
             examples=[
-                'おなかいっぱいです、もう食べられません',
-                'もう食べられません',
-                'よかったらきびだんごが食べられますよ',
+                'おなかいっぱいです。もう食べられません',
+                'よかったら、きびだんごを食べませんか',
             ],
             body='Gabungkan *もう* dengan potensial negatif untuk bilang "sudah tidak sanggup lagi" (*もう食べられません*). '
                  'Sebaliknya, saat ingin menawarkan makanan atau ajakan tanpa memaksa, awali dengan *よかったら* '
@@ -60,8 +59,8 @@ BOOK = Book(
                 'Beda nuansa まだ (belum bisa sekarang, mungkin nanti bisa) dan もう (sudah sampai batas, tidak sanggup lagi).',
             ],
             exercise=[
-                fill('おなかいっぱいです、もう食べられません', 'もう', hint='sudah (tidak sanggup lagi)'),
-                order('おなかいっぱいです、もう食べられません', ['おなかいっぱい', 'です、', 'もう', '食べられません']),
+                fill('おなかいっぱいです。もう食べられません', 'もう', hint='sudah (tidak sanggup lagi)'),
+                order('おなかいっぱいです。もう食べられません', ['おなかいっぱい', 'です。', 'もう', '食べられません']),
                 write('Tulis: "Saya sudah tidak sanggup makan lagi."', 'もう食べられません'),
             ],
         ),
@@ -79,8 +78,8 @@ BOOK = Book(
             ('Tanaka', 'なにを食べましょうか'),
             ('Rina', 'ぶたにくが食べられません'),
             ('Rina', 'からい料理がぜんぜん食べられません'),
-            ('Tanaka', 'よかったらきびだんごが食べられますよ'),
-            ('Rina', 'おなかいっぱいです、もう食べられません'),
+            ('Tanaka', 'よかったら、きびだんごを食べませんか'),
+            ('Rina', 'おなかいっぱいです。もう食べられません'),
         ],
         'questions': [
             ask('Dua makanan apa yang tidak bisa dimakan Rina?', 'Daging babi (ぶたにく) dan masakan pedas (からい料理).'),
@@ -103,7 +102,7 @@ BOOK = Book(
     ],
     final=[
         read('からい料理がぜんぜん食べられません'),
-        read('よかったらきびだんごが食べられますよ'),
+        read('よかったら、きびだんごを食べませんか'),
         write('Tulis: "Saya belum bisa makan natto."', 'なっとうがまだ食べられません'),
         kanji_write(('りょうり', '料理'), ('あじ', '味'), ('にく', '肉'), ('もも', '桃')),
     ],

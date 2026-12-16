@@ -15,8 +15,8 @@ BOOK = Book(
         fill('社員にとって休みは大切です', '大切', lead='Lengkapi:', hint='penting'),
     ],
     vocab=[
-        ('Kuliner dan wilayah', ['takoyaki', 'kushikatsu', 'dashi', 'kansai', 'kantou']),
-        ('Bentuk syarat dan rasa', ['tabereba', 'mireba', 'kangaereba', 'kokunai', 'atsukunai']),
+        ('Kuliner dan wilayah', ['takoyaki', 'kushikatsu', 'dashi', 'kansai', 'kantou', 'fuumi', 'ajitsuke', 'eiyou']),
+        ('Bentuk syarat dan rasa', ['tabereba', 'mireba', 'kangaereba', 'kokunai', 'atsukunai', 'hikaku', 'reitou', 'shoumikigen']),
     ],
     trace=['dashi', 'kansai'],
     spell=['takoyaki', 'kantou'],
@@ -25,14 +25,14 @@ BOOK = Book(
             'ba-hodo',
             'V(ば) V(kamus)ほど: makin ..., makin ...',
             'V(ば) + V(kamus) + ほど + hasil',
-            examples=['たこやきは食べれば食べるほどおいしいです', '考えれば考えるほど分かりません'],
-            body='Ulangi kata kerja yang sama dalam bentuk *ば* lalu bentuk kamus + *ほど* untuk menyatakan makin sering atau makin dalam suatu hal dilakukan, hasilnya makin terasa (misalnya *食べれば食べるほど*, *考えれば考えるほど*).',
+            examples=['たこやきは食べれば食べるほどおいしいです', 'おおさかの町は見れば見るほど面白いです'],
+            body='Ulangi kata kerja yang sama dalam bentuk *ば* lalu bentuk kamus + *ほど* untuk menyatakan makin sering atau makin lama suatu hal dilakukan, hasilnya makin terasa (misalnya *食べれば食べるほど*, *見れば見るほど*).',
             tips=[
                 'Kedua kata kerja di depan dan di belakang harus kata yang sama: 食べれば食べるほど, bukan ✗{食べればおいしいほど}.',
             ],
             exercise=[
                 fill('たこやきは食べれば食べるほどおいしいです', '食べれば食べるほど', hint='makin dimakan makin'),
-                order('考えれば考えるほど分かりません', ['考えれば', '考えるほど', '分かりません']),
+                order('おおさかの町は見れば見るほど面白いです', ['おおさかの町は', '見れば', '見るほど', '面白いです']),
                 write('Tulis: "Bahasa Jepang makin dipelajari makin seru."', '日本語は勉強すれば勉強するほど楽しいです'),
             ],
         ),
@@ -47,7 +47,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('かんさいのだしはかんとうほどこくないです', 'ほど', hint='se- (tingkat)'),
-                order('神戸はおおさかほど忙しくないです', ['神戸は', 'おおさかほど', '忙しくないです']),
+                order('とうきょうのうどんはおおさかほどおいしくないです', ['とうきょうのうどんは', 'おおさかほど', 'おいしくないです']),
                 write('Tulis: "Musim panas tahun ini tidak sepanas tahun lalu."', '今年の夏は去年ほど暑くないです'),
             ],
         ),
@@ -67,11 +67,11 @@ BOOK = Book(
             ('Rina', 'たこやきは食べれば食べるほどおいしいです'),
             ('Yuki', 'かんさいのだしはかんとうほどこくないです'),
             ('Rina', 'とうきょうのうどんはおおさかほどおいしくないです'),
-            ('Yuki', '神戸はおおさかほど忙しくないです'),
+            ('Yuki', 'おおさかの町は見れば見るほど面白いです'),
         ],
         'questions': [
             ask('Bagaimana perbandingan kaldu Kansai dan Kanto menurut Yuki?', 'Kaldu Kansai tidak sepekat kaldu Kanto.'),
-            ask('Kota mana yang lebih sibuk menurut Yuki, Kobe atau Osaka?', 'Osaka lebih sibuk (Kobe tidak sesibuk Osaka).'),
+            ask('Bagaimana kesan Yuki terhadap kota Osaka?', 'Makin dilihat makin menarik (おおさかの町は見れば見るほど面白いです).'),
         ],
     },
     culture=[
@@ -86,7 +86,7 @@ BOOK = Book(
     ],
     final=[
         read('かんさいのだしはかんとうほどこくないです'),
-        read('神戸はおおさかほど忙しくないです'),
+        read('今年の夏は去年ほど暑くないです'),
         write('Tulis: "Takoyaki makin dimakan makin enak."', 'たこやきは食べれば食べるほどおいしいです'),
         kanji_write(('ぎんこう', '銀行'), ('しけん', '試験'), ('えいご', '英語'), ('きょねん', '去年'), ('こたえ', '答え')),
     ],

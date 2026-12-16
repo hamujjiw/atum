@@ -15,8 +15,8 @@ BOOK = Book(
         fill('彼は友達というよりかぞくです', 'かぞく', lead='Lengkapi:', hint='keluarga'),
     ],
     vocab=[
-        ('Sikap dan pemahaman', ['rikai', 'shoujiki', 'hantai', 'dekita']),
-        ('Kuil Fushimi Inari', ['fushimiinari', 'torii', 'kitsune', 'machigaeta']),
+        ('Sikap dan pemahaman', ['rikai', 'shoujiki', 'hantai', 'dekita', 'shitsurei', 'sunao', 'kihonteki']),
+        ('Kuil Fushimi Inari', ['fushimiinari', 'torii', 'kitsune', 'machigaeta', 'negai', 'daitai', 'yahari']),
     ],
     trace=['torii', 'kitsune'],
     spell=['rikai', 'shoujiki'],
@@ -25,14 +25,14 @@ BOOK = Book(
             'kara-to-itte',
             '〜からといって: hanya karena ..., bukan berarti ...',
             'bentuk biasa (N / なA + だ) + からといって + 〜わけではありません',
-            examples=['理解出来たからといって話せるわけではありません', '高いからといっておいしいわけではありません'],
+            examples=['理解できたからといって話せるわけではありません', '高いからといっておいしいわけではありません'],
             body='Gunakan *〜からといって* untuk mematahkan kesimpulan terburu-buru dari satu alasan saja ("hanya karena mahal, bukan berarti pasti enak"). Hampir selalu berpasangan dengan akhir negatif seperti *わけではありません* atau *とはかぎりません*.',
             tips=[
                 'Jangan pakai からといって dengan kalimat penutup positif; klausa belakangnya hampir selalu menyangkal kesimpulan mutlak.',
             ],
             exercise=[
                 fill('高いからといっておいしいわけではありません', 'からといって', hint='hanya karena'),
-                order('理解出来たからといって話せるわけではありません', ['理解出来た', 'からといって', '話せる', 'わけではありません']),
+                order('理解できたからといって話せるわけではありません', ['理解できた', 'からといって', '話せる', 'わけではありません']),
                 write('Tulis: "Jujur bukan berarti semua hal harus diucapkan."', '正直だからといって何でも言うわけではありません'),
             ],
         ),
@@ -63,7 +63,7 @@ BOOK = Book(
         'title': 'Menyusuri gerbang merah Fushimi Inari',
         'intro': 'Sambil melihat foto dan berjalan menuju Fushimi Inari, Kenji dan Yuki mengobrol tentang belajar bahasa dan simbol kuil Shinto.',
         'lines': [
-            ('Kenji', '理解出来たからといって話せるわけではありません'),
+            ('Kenji', '理解できたからといって話せるわけではありません'),
             ('Yuki', '正直だからといって何でも言うわけではありません'),
             ('Kenji', '鳥居がたくさんあるからふしみいなりにちがいありません'),
             ('Yuki', 'きつねの絵があるから神社にちがいありません'),

@@ -11,7 +11,7 @@ BOOK = Book(
     ],
     warmup=[
         fill('なおしまで旅館にとまるつもりです', 'つもりです', lead='Lengkapi:', hint='berencana'),
-        fill('きびだんごを食べよう', '食べよう', lead='Lengkapi:', hint='ayo makan'),
+        fill('明日くらしきへ行こう', '行こう', lead='Lengkapi:', hint='ayo pergi'),
         order('ガイドブックでコースを決めよう', ['ガイドブック', 'で', 'コース', 'を', '決めよう']),
     ],
     vocab=[
@@ -74,7 +74,7 @@ BOOK = Book(
         'lines': [
             ('Rina', 'せっかくだから、なおしまへ行ってみます'),
             ('Rina', 'きびだんごを作ってみます'),
-            ('Tanaka', 'きびだんごを食べよう'),
+            ('Tanaka', 'ガイドブックでコースを決めよう'),
             ('Tanaka', '今日はゆっくり休んだほうがいいです'),
         ],
         'questions': [

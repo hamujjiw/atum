@@ -12,11 +12,11 @@ BOOK = Book(
     warmup=[
         fill('ぶっかは上がる一方です', '一方', lead='Lengkapi:', hint='terus-menerus'),
         fill('この時計はなおしようがありません', 'ようがありません', lead='Lengkapi:', hint='tidak ada cara'),
-        fill('気温は下がる一方です', '下がる', lead='Lengkapi:', hint='turun'),
+        fill('おおさかのかんこうきゃくは増える一方です', '増える', lead='Lengkapi:', hint='bertambah'),
     ],
     vocab=[
-        ('Kejadian sesaat', ['deta', 'suwatta', 'haittekimashita', 'kakattekimashita']),
-        ('Di tengah kegiatan', ['saichuu', 'teiden', 'shiai']),
+        ('Kejadian sesaat', ['deta', 'suwatta', 'haittekimashita', 'kakattekimashita', 'kyuugeki', 'kyoufuu', 'niji', 'shidaini']),
+        ('Di tengah kegiatan', ['saichuu', 'teiden', 'shiai', 'chuudan', 'toraburu', 'songai', 'eikyou']),
     ],
     trace=['teiden', 'shiai'],
     spell=['saichuu', 'suwatta'],
@@ -67,7 +67,7 @@ BOOK = Book(
             ('Rina', '会議の最中に電話がかかってきました'),
             ('Kenji', '食事の最中にていでんになりました'),
             ('Rina', '席に座ったとたん、ねました'),
-            ('Kenji', '花火が始まったとたん、子どもがなきだしました'),
+            ('Kenji', '窓をあけたとたん、風が入ってきました'),
         ],
         'questions': [
             ask('Apa yang terjadi begitu Kenji melangkah keluar rumah?', 'Hujan langsung mulai turun (雨がふりだしました).'),

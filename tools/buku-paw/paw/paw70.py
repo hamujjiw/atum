@@ -26,8 +26,8 @@ BOOK = Book(
             'まいります・おります・いたします・申します・いただきます: kenjougo khusus',
             '申します (bernama) · 参ります (pergi/datang) · おります (ada) · いたします (melakukan) · うかがいます (berkunjung)',
             examples=[
-                '私は岡山から参りました、じこしょうかいをいたします',
-                '私は岡山におります、どうぞよろしく',
+                '私は岡山から参りました。じこしょうかいをいたします',
+                '私は岡山におります。どうぞよろしくおねがいします',
             ],
             body='Kebalikan dari sonkeigo adalah *kenjougo* (bahasa rendah hati): kita *merendahkan tindakan sendiri* '
                  'untuk menghormati lawan bicara, tamu, atau guru. Pasangan khusus yang paling sering muncul saat '
@@ -37,9 +37,9 @@ BOOK = Book(
                 'Kenjougo hanya dipakai untuk tindakan diri sendiri (atau kelompok sendiri), BUKAN untuk tamu atau guru: jangan berkata ✗{先生は参りました}.',
             ],
             exercise=[
-                fill('私は岡山から参りました、じこしょうかいをいたします', '参りました', hint='telah datang (rendah hati)'),
-                fill('私は岡山におります、どうぞよろしく', 'おります', hint='tinggal / ada (rendah hati)'),
-                fill('私は岡山から参りました、じこしょうかいをいたします', 'いたします', hint='melakukan (rendah hati)'),
+                fill('私は岡山から参りました。じこしょうかいをいたします', '参りました', hint='telah datang (rendah hati)'),
+                fill('私は岡山におります。どうぞよろしくおねがいします', 'おります', hint='tinggal / ada (rendah hati)'),
+                fill('私は岡山から参りました。じこしょうかいをいたします', 'いたします', hint='melakukan (rendah hati)'),
             ],
         ),
         Pattern(
@@ -59,7 +59,7 @@ BOOK = Book(
             exercise=[
                 fill('お客様の荷物をお持ちします', 'お持ちします', hint='biar saya bawakan (rendah hati)'),
                 fill('こちらの部屋へご案内します', 'ご案内します', hint='biar saya pandu'),
-                fill('駅までお送りします、ごえんりょなくどうぞ', 'お送りします', hint='biar saya antar'),
+                fill('駅までお送りします。ごえんりょなくどうぞ', 'お送りします', hint='biar saya antar'),
             ],
         ),
     ],
@@ -73,9 +73,9 @@ BOOK = Book(
         'title': 'Menyambut tamu dengan ramah di penginapan',
         'intro': 'Rina memperkenalkan diri dengan rendah hati kepada staf penginapan di Okayama, lalu staf menawarkan bantuan dengan sopan.',
         'lines': [
-            ('Rina', '私は岡山から参りました、じこしょうかいをいたします'),
+            ('Rina', '私は岡山から参りました。じこしょうかいをいたします'),
             ('Staf', 'どうぞ、こちらの席にお座りください'),
-            ('Rina', '私は岡山におります、どうぞよろしく'),
+            ('Rina', '私は岡山におります。どうぞよろしくおねがいします'),
             ('Staf', 'お客様の荷物をお持ちします'),
         ],
         'questions': [
@@ -97,8 +97,8 @@ BOOK = Book(
     ],
     final=[
         read('お客様の荷物をお持ちします'),
-        read('私は岡山におります、どうぞよろしく'),
-        fill('駅までお送りします、ごえんりょなくどうぞ', 'ごえんりょなく', lead='Lengkapi:', hint='jangan sungkan'),
+        read('私は岡山におります。どうぞよろしくおねがいします'),
+        fill('駅までお送りします。ごえんりょなくどうぞ', 'ごえんりょなく', lead='Lengkapi:', hint='jangan sungkan'),
         kanji_write(('もうします', '申します'), ('まいります', '参ります'), ('とどける', '届ける'), ('おくる', '送る')),
     ],
     can=[
