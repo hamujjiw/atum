@@ -11,7 +11,9 @@ FIRST = 97
 # Kata pertama yang tetap kapital di perintah "Katakan: ...".
 PROPER = {'Osaka', 'Tokyo', 'Kobe', 'Umeda', 'Kuromon', 'Tsutenkaku', 'Shinsekai', 'Midosuji', 'Kaiyukan', 'USJ',
           'Kansai', 'Kanto', 'Festival', 'Pasar', 'Stasiun', 'Tenjin', 'Kyoto', 'Kinkakuji', 'Kiyomizudera',
-          'Arashiyama', 'Sungai', 'Gion', 'Fushimi', 'Uji', 'Nishiki', 'November', 'I', "I'm", "I'll", "I've", "I'd"}
+          'Arashiyama', 'Sungai', 'Gion', 'Fushimi', 'Uji', 'Nishiki', 'November', 'I', "I'm", "I'll", "I've", "I'd",
+          'Yokohama', 'Minato', 'Chukagai', 'Pecinan', 'Yamashita', 'Shinjuku', 'Shibuya', 'Asakusa', 'Akihabara',
+          'Marunouchi', 'Ueno', 'Ginza', 'Edo', 'Taman', 'Gudang', 'Balai', 'Nagoya', 'Aichi'}
 
 
 def _prompt(sentence):

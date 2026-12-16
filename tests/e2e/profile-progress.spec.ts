@@ -328,7 +328,7 @@ test('Profile ignores a locked city selection rather than showing a future level
   await expect(journey.getByRole('progressbar')).toHaveCount(1)
 })
 
-for (const level of ['N2', 'N1']) {
+for (const level of ['N1']) {
   test(`Profile level selection supports future direct ${level} entry without lower-level completion`, () => {
     const state = accountState('new')
     const stage = course.stages[0]!
@@ -339,25 +339,25 @@ for (const level of ['N2', 'N1']) {
         ...course.cities!,
         {
           ...course.cities![0]!,
-          id: 'yokohama',
-          name: 'Yokohama',
+          id: 'sapporo',
+          name: 'Sapporo',
           jlptLevel: level,
           stages: [900],
         },
-        { ...course.cities![0]!, id: 'tokyo', name: 'Tokyo', jlptLevel: level, stages: [901] },
+        { ...course.cities![0]!, id: 'sendai', name: 'Sendai', jlptLevel: level, stages: [901] },
       ],
       stages: [
         ...course.stages,
-        { ...stage, id: 900, city: 'yokohama', level, units: [{ ...unit, id: 'yokohama-1' }] },
-        { ...stage, id: 901, city: 'tokyo', level, units: [{ ...unit, id: 'tokyo-1' }] },
+        { ...stage, id: 900, city: 'sapporo', level, units: [{ ...unit, id: 'sapporo-1' }] },
+        { ...stage, id: 901, city: 'sendai', level, units: [{ ...unit, id: 'sendai-1' }] },
       ],
     }
-    state.progress.units['yokohama-1'] = { status: 'completed' }
-    expect(cityLevelProgressOf(future, state.progress, 'yokohama')).toMatchObject({
+    state.progress.units['sapporo-1'] = { status: 'completed' }
+    expect(cityLevelProgressOf(future, state.progress, 'sapporo')).toMatchObject({
       level,
       percent: 50,
     })
-    expect(journeyOf(future, state.progress, 2, '2026-11-23', 'yokohama').city).toBe('Yokohama')
+    expect(journeyOf(future, state.progress, 2, '2026-11-23', 'sapporo').city).toBe('Sapporo')
     expect(cityLevelProgressOf(future, state.progress, 'missing')).toBeNull()
     expect(state.progress.units['f-u1']).toBeUndefined()
   })

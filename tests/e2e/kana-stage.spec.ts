@@ -336,14 +336,11 @@ async function onboardWithKana(page: Page, kanaLabel: RegExp) {
   const route = page.getByRole('list', { name: 'Rute belajarmu' })
   await expect(route.getByRole('listitem')).toHaveText([
     /Kana/,
-    /福岡.*N5/,
-    /広島.*N5/,
-    /岡山.*N4/,
-    /神戸.*N4/,
-    /大阪.*N3/,
-    /京都.*N3/,
-    /名古屋.*N3/,
-    /Segera hadir.*N2/,
+    /JLPT N5/,
+    /JLPT N4/,
+    /JLPT N3/,
+    /JLPT N2/,
+    /Segera hadir.*N1/,
   ])
   await expect(page.getByRole('main').locator('p')).toHaveCount(0)
   await expect(tap(page, 'Lanjut')).toBeInViewport({ ratio: 1 })

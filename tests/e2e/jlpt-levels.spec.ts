@@ -15,6 +15,8 @@ const mapping: Record<string, string> = {
   osaka: 'N3',
   kyoto: 'N3',
   nagoya: 'N3',
+  yokohama: 'N2',
+  tokyo: 'N2',
 }
 
 test('JLPT: city levels and final exam names follow the agreed route', () => {

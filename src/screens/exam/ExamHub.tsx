@@ -23,7 +23,7 @@ import { practiceList } from './phaseTarget'
 
 const courseCities = citiesOf(course)
 const levelOfCity = (id: string) => courseCities.find((entry) => entry.id === id)?.jlptLevel ?? ''
-const SIM_LEVELS: SimulationLevel[] = ['N5', 'N4', 'N3']
+const SIM_LEVELS: SimulationLevel[] = ['N5', 'N4', 'N3', 'N2']
 
 const LATSOL_ICONS: Record<LatsolType, IconName> = {
   kosakata: 'cards',

@@ -791,6 +791,7 @@ class Builder:
         self.paws = paws
         self.used = set()
         self.local = set()
+        self.paw_patterns = set()
         self.failed = set()
 
     def build(self):
@@ -804,6 +805,7 @@ class Builder:
         pool.current = int(paw['id'].split('-')[1])
         pool.bump()
         self.local = set()
+        self.paw_patterns = set()
         for exercise in (e for step in paw['steps'] for e in step['exercises']):
             self.used.add(signature(exercise))
             self.local.add(signature(exercise))
@@ -851,6 +853,7 @@ class Builder:
                     pool.words['kanji:' + card['carrier']] = (None, 0)
                 if 'pattern' in card:
                     pool.patterns.add(card['pattern'])
+                    self.paw_patterns.add(card['pattern'])
             extra = paw01_extra(paw, pool.words) if paw['id'] == 'paw-01' else []
             for line in lines + extra:
                 if self.taught(line, pool, paw) and line['jp'] not in pool.lines:
@@ -1408,13 +1411,17 @@ class Builder:
     def teachable(self, exercise, pool, paw):
         own = {card['pattern'] for step in paw['steps'] for card in step['cards'] if 'pattern' in card}
         patterns = {line['pattern'] for line in exercise.get('lines', []) if 'pattern' in line}
-        patterns |= {exercise['target']} if exercise['kind'] == 'write' else set()
+        if exercise['kind'] == 'write':
+            if paw['id'] == 'paw-01':
+                patterns.add('deny' if exercise['target'] == 'deny' else 'identity')
+            else:
+                patterns.add(exercise['target'])
         known = set(pool.words)
         if exercise['kind'] == 'carrier':
             chars = {'kanji:' + c for c in exercise.get('chars', [])}
             if not ('kanji:' + exercise['target'] in known or chars and chars <= known):
                 return False
-        return item_ids(exercise) <= known and patterns & own <= pool.patterns
+        return item_ids(exercise) <= known and patterns & own <= self.paw_patterns
 
     def taught(self, line, pool, paw):
         own = {card['pattern'] for step in paw['steps'] for card in step['cards'] if 'pattern' in card}
@@ -1751,6 +1758,8 @@ MICRO_BATCH = 2
 
 
 def _warmup_word_question(exercise, intro):
+    if exercise.get('kind') in ('read', 'listen'):
+        return False
     kind = player_type(exercise)
     if kind == 'L05':
         return True
@@ -1802,9 +1811,17 @@ def card_slots(cards, exercises):
 
 
 def g7_ok(cards, exercises):
-    """G7: soal tepat sesudah tiap kelompok kartu bukan produksi."""
-    return all(slot >= len(exercises) or player_type(exercises[slot]) not in PRODUCTION
-               for slot in card_slots(cards, exercises))
+    """G7: soal tepat sesudah tiap kelompok kartu bukan produksi, dan tidak ada soal kalimat/pola sebelum kartu pola."""
+    slots = card_slots(cards, exercises)
+    if not all(slot >= len(exercises) or player_type(exercises[slot]) not in PRODUCTION for slot in slots):
+        return False
+    if any('pattern' in card for card in cards):
+        intro = {w for card in cards for w in (card['words'] if 'words' in card else
+                                               ['kanji:' + card['carrier']] if 'carrier' in card else [])}
+        pat_slot = max(slots, default=0)
+        if any(not _warmup_word_question(e, intro) for e in exercises[:pat_slot]):
+            return False
+    return True
 
 
 def _drill_text(exercise):

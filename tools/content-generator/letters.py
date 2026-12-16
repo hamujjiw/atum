@@ -16,6 +16,8 @@ import naskah  # noqa: E402
 import naskah_osaka  # noqa: E402
 import naskah_kyoto  # noqa: E402
 import naskah_nagoya  # noqa: E402
+import naskah_yokohama  # noqa: E402
+import naskah_tokyo  # noqa: E402
 
 
 SENDERS = {'atum', 'miko', 'ace', 'mochi', 'bersama'}
@@ -363,6 +365,12 @@ def compile_paw_letters(kamus, city='osaka'):
     elif city == 'nagoya':
         from n3.kegiatan_nagoya import LETTER_LIMIT, LETTER_STAGE
         source = naskah_nagoya.LETTERS_NAGOYA
+    elif city == 'yokohama':
+        from n2.kegiatan_yokohama import LETTER_LIMIT, LETTER_STAGE
+        source = naskah_yokohama.LETTERS_YOKOHAMA
+    elif city == 'tokyo':
+        from n2.kegiatan_tokyo import LETTER_LIMIT, LETTER_STAGE
+        source = naskah_tokyo.LETTERS_TOKYO
     else:
         from n3.kegiatan_osaka import LETTER_LIMIT, LETTER_STAGE
         source = naskah_osaka.LETTERS_OSAKA

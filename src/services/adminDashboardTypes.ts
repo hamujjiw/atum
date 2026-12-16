@@ -128,7 +128,7 @@ export interface ProgressData {
 }
 
 export interface LatsolRow {
-  level: 'N5' | 'N4' | 'N3'
+  level: 'N5' | 'N4' | 'N3' | 'N2'
   type: 'kosakata' | 'tatabahasa' | 'membaca' | 'mendengar'
   attempts: number
   uniqueAccounts: number

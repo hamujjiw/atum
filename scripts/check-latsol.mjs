@@ -4,7 +4,7 @@
 // kalimat jawabannya kalimat Paw dan kalimat dengan tiap pengecoh bukan kalimat Paw. Mengembalikan daftar galat.
 import { existsSync, readFileSync } from 'node:fs'
 
-const LEVELS = { N5: [1, 48], N4: [49, 96], N3: [97, 168] }
+const LEVELS = { N5: [1, 48], N4: [49, 96], N3: [97, 168], N2: [169, 216] }
 const KINDS = {
   kosakata: ['baca', 'tulis'],
   tatabahasa: ['pilih'],
@@ -18,7 +18,7 @@ const KANJI = /[一-鿿々]/
 const KANA_ONLY = /^[ぁ-ゖー]+$/
 const trailingKana = (text) => text.match(/[ぁ-ゖー]*$/)[0]
 // Level yang tata bahasanya soal pola (latsol_pola.py): empat pilihan, jawaban bukan partikel dasar.
-const POLA_LEVELS = new Set(['N5', 'N4', 'N3'])
+const POLA_LEVELS = new Set(['N5', 'N4', 'N3', 'N2'])
 const POLA_CHOICES = 4
 const BASIC_PARTICLES = new Set([...'はがをにでとのもへやか', ...['から', 'まで', 'より']])
 
@@ -95,7 +95,7 @@ export function checkLatsol() {
   }
   for (const item of read('content/items.json')) know(item.jp, item.kana)
   const sentences = new Set()
-  for (let n = 1; n <= LEVELS.N3[1]; n += 1) {
+  for (let n = 1; n <= LEVELS.N2[1]; n += 1) {
     const paw = read(`content/paw-${String(n).padStart(2, '0')}.json`)
     for (const word of paw.words ?? [])
       for (const spelling of word.spellings ?? []) know(spelling, word.jp)

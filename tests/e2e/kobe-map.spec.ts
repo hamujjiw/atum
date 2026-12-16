@@ -88,12 +88,12 @@ test('Kobe: tidak terbuka lebih awal untuk pengguna yang belum tamat Okayama', a
   await expect(page.getByRole('button', { name: 'Masuk ke Kobe' })).toHaveCount(0)
 })
 
-test('demo Siap Paw terbaru menyiapkan Paw 168 tanpa menandainya selesai', async ({ page }) => {
+test('demo Siap Paw terbaru menyiapkan Paw 216 tanpa menandainya selesai', async ({ page }) => {
   await applyPreset(page, /^Siap Paw terbaru/)
   const done = await page.evaluate(() => {
     const state = JSON.parse(localStorage.getItem('atum:v1')!)
     return Object.keys(state.progress.lessons).map((key) => Number(key.split(':')[0]!.slice(4)))
   })
-  expect(done).toContain(167)
-  expect(done.filter((paw) => paw >= 168)).toEqual([])
+  expect(done).toContain(215)
+  expect(done.filter((paw) => paw >= 216)).toEqual([])
 })
