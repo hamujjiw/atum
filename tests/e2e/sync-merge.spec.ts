@@ -195,9 +195,12 @@ test('streak: tanggal mundur tidak mereset rangkaian, dan sinkron hari berurutan
 
   const yesterday = account((state) => {
     Object.assign(state.user!.stats, {
-      streakCurrent: 4,
-      streakLongest: 4,
+      streakCurrent: 3,
+      streakLongest: 3,
       lastGoalDate: '2026-12-15',
+      restBank: 0,
+      restEarn: 3,
+      restDates: ['2026-12-11'],
     })
   })
   const todayReset = account((state) => {
@@ -205,10 +208,23 @@ test('streak: tanggal mundur tidak mereset rangkaian, dan sinkron hari berurutan
       streakCurrent: 1,
       streakLongest: 1,
       lastGoalDate: '2026-12-16',
+      restBank: 0,
+      restEarn: 1,
+      restDates: [],
     })
   })
   const merged = mergeAccountState(todayReset, yesterday, { preferMine: true }).user!.stats
-  expect(merged.streakCurrent).toBe(5)
-  expect(merged.streakLongest).toBe(5)
-  expect(merged.lastGoalDate).toBe('2026-12-16')
+  expect(merged).toMatchObject({
+    streakCurrent: 4,
+    streakLongest: 4,
+    lastGoalDate: '2026-12-16',
+    restBank: 1,
+    restEarn: 0,
+    restDates: ['2026-12-11'],
+  })
+  // Hari istirahat yang baru didapat menutupi satu hari terlewat berikutnya (2026-12-17).
+  const afterSkip = applyStudied(merged, '2026-12-18')
+  expect(afterSkip.streakCurrent).toBe(5)
+  expect(afterSkip.restBank).toBe(0)
+  expect(afterSkip.restDates).toEqual(['2026-12-11', '2026-12-17'])
 })

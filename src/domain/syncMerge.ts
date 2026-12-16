@@ -1,5 +1,5 @@
 import { mergeClosets, type Closet } from './closet'
-import { dayDiff, type DayHistory } from './goals'
+import { applyStudied, dayDiff, type DayHistory } from './goals'
 import { mergeKanaProgress } from './kanaGate'
 import type { ExamAttempt, LessonProgress, ProgressDoc, UnitProgress } from './progressModel'
 import type { SrsItem } from './srs'
@@ -171,25 +171,25 @@ function mergeStats(
   const bNewer = bDay > aDay || (bDay === aDay && b.streakCurrent > a.streakCurrent)
   const streak = bNewer ? b : a
   const older = bNewer ? a : b
-  const bridged =
+  const resolved =
     streak.lastGoalDate &&
     older.lastGoalDate &&
     older.streakCurrent > 0 &&
     streak.streakCurrent === 1 &&
     dayDiff(older.lastGoalDate, streak.lastGoalDate) === 1
-      ? older.streakCurrent + 1
-      : streak.streakCurrent
+      ? applyStudied(older, streak.lastGoalDate)
+      : streak
   return {
     ...b,
     ...a,
     xpTotal: add(a.xpTotal, b.xpTotal, 'xp'),
     lessonsCompleted: add(a.lessonsCompleted, b.lessonsCompleted, 'lessons'),
-    streakCurrent: bridged,
-    lastGoalDate: streak.lastGoalDate,
-    streakLongest: Math.max(a.streakLongest, b.streakLongest, bridged),
-    restBank: streak.restBank ?? 0,
-    restEarn: streak.restEarn ?? 0,
-    restDates: [...(streak.restDates ?? [])],
+    streakCurrent: resolved.streakCurrent,
+    lastGoalDate: resolved.lastGoalDate,
+    streakLongest: Math.max(a.streakLongest, b.streakLongest, resolved.streakCurrent),
+    restBank: resolved.restBank ?? 0,
+    restEarn: resolved.restEarn ?? 0,
+    restDates: [...(resolved.restDates ?? [])],
   }
 }
 
