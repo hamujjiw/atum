@@ -122,6 +122,7 @@ for (const viewport of [
 
     // Sejak Kobe rilis tidak ada kota berlabel "Belum rilis"; admin tetap bisa masuk kota yang masih terkunci.
     await page.goto('/kota')
+    await page.getByRole('radio', { name: 'N4', exact: true }).click()
     await page.getByRole('button', { name: /Papan stasiun Kobe/ }).click()
     await expect(page.getByRole('button', { name: 'Masuk ke Kobe' })).toBeVisible()
     await expect(page.getByText('Belum rilis')).toHaveCount(0)

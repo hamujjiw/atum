@@ -14,6 +14,7 @@ test('new badges are separate from koban, one per step, without changing saved r
   await seedAccount(page, state)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/_ringkasan?mode=repeat&badges=langkah-pertama,streak-7')
+  await expect(next(page)).toBeVisible()
   const saved = await page.evaluate(() => localStorage.getItem('atum:v1'))
   await next(page).click()
   await next(page).click()
@@ -77,7 +78,11 @@ for (const admin of [false, true]) {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/pelajaran/paw-01?langkah=one')
     await teach01(page, 'one', 0)
-    if (session01('one', 0).cards.some((card) => 'pattern' in card)) await next(page).click()
+    if (
+      session01('one', 0).cards.some((card) => 'pattern' in card) &&
+      (await next(page).isVisible())
+    )
+      await next(page).click()
     await play01(page, 'one', 0)
     for (let step = 0; step < 6 && !(await page.locator('[data-badge-earned]').count()); step++)
       await next(page).click()

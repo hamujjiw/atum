@@ -194,6 +194,7 @@ test('hari istirahat (a): belajar 4 hari berturut-turut memberi 1 hari istirahat
   const day1 = Date.parse('2026-11-20T12:00:00Z')
   await page.clock.setFixedTime(day1)
   const state = accountState('new', day1)
+  state.auth = { status: 'linked', provider: 'email' }
   Object.assign(state.user!.stats, {
     streakCurrent: 0,
     streakLongest: 0,

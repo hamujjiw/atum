@@ -142,7 +142,9 @@ for (const config of CONFIGS) {
     await expect(page.getByRole('heading', { name: 'Koleksi kata' })).toBeVisible()
     await page.getByRole('radio', { name: 'N5', exact: true }).click()
     await page.getByRole('radio', { name: 'Fukuoka', exact: true }).click()
-    const cards = page.locator('main button, [role="main"] button').filter({ hasText: /[一-龯]/ })
+    const cards = page
+      .locator('main button:not([role="radio"]), [role="main"] button:not([role="radio"])')
+      .filter({ hasText: /[一-龯]/ })
     const showMore = page.getByRole('button', { name: /^Lihat \d+ Paw berikutnya$/ })
     if (await showMore.isVisible()) await showMore.click()
     // Tab Kata memakai kata Paw: ejaan kanji baru tampil setelah kanjinya dipelajari, jadi akun tanpa kanji

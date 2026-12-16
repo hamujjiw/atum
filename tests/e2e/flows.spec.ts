@@ -21,6 +21,34 @@ const button = (page: Page, name: string | RegExp) =>
 const tab = (page: Page, name: string) =>
   page.getByRole('navigation').getByRole('link', { name: new RegExp(`^${name}`) })
 
+/** Tautkan akun preset tamu di localStorage lalu muat ulang agar sesi tidak terhenti di kunci 1 sesi tamu. */
+async function linkAccount(page: Page) {
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
+    state.auth = { status: 'linked', provider: 'email' }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.reload()
+}
+
+/** Kosongkan SRS lain agar latihan kanji langsung membuka soal tulis dari ingatan untuk 人. */
+async function seedKanjiTraceOnly(page: Page) {
+  await page.evaluate(async () => {
+    const path = '/src/services/local/contentService.ts'
+    const { itemsById } = await import(/* @vite-ignore */ path)
+    const words = (itemsById['kanji:人']?.words ?? []) as { jp: string }[]
+    const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
+    state.srs.items = { 'kanji:人': { lvl: 5, due: 0, ok: 4, ng: 0, last: 0 } }
+    state.srs.words = {}
+    state.srs.kanji = Object.fromEntries(
+      words
+        .filter((word) => word.jp !== '人')
+        .map((word) => [`kanjiword:${word.jp}`, { lvl: 5, due: 0, ok: 4, ng: 0, last: 0 }]),
+    )
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+}
+
 async function onboard(page: Page, kana: RegExp) {
   await freshStart(page)
   await button(page, 'Mulai belajar').click()
@@ -96,14 +124,40 @@ test('tes penempatan: lulus Fukuoka lalu mulai Hiroshima tanpa melewati Paw Hiro
   await beginPlacement(page)
   const answers = await cityAnswers(page, 'fukuoka')
   // Kartu kanji tanpa bantuan menguji kanjinya, jadi tampil tanpa furigana walau kanjinya belum dipelajari.
-  const kanjiAt = (await page.evaluate(async () => {
-    const path = '/src/screens/lesson/pawExam.ts'
-    const { pawExams } = await import(/* @vite-ignore */ path)
-    return pawExams['paw-fukuoka-ujian'].questions.flatMap((q: { items: string[] }, n: number) =>
-      q.items.some((id) => id.startsWith('kanji:')) ? [n] : [],
-    )
-  })) as number[]
-  expect(kanjiAt.length).toBe(9)
+  const { kanjiAt, pawCount, expectedKanji, expectedSize } = await page.evaluate(async () => {
+    const examPath = '/src/screens/lesson/pawExam.ts'
+    const mapPath = '/src/domain/pawMap.ts'
+    const coursePath = '/src/domain/pawCourse.ts'
+    const paw02Path = '/src/domain/paw02.ts'
+    const { pawExams } = await import(/* @vite-ignore */ examPath)
+    const { pawsOfCity, PAWS_PER_STAGE } = await import(/* @vite-ignore */ mapPath)
+    const { coursePaw } = await import(/* @vite-ignore */ coursePath)
+    const { paw02 } = await import(/* @vite-ignore */ paw02Path)
+    const paws = pawsOfCity('fukuoka') as { id: string }[]
+    let groupsWithKanji = 0
+    for (let i = 0; i < paws.length; i += PAWS_PER_STAGE) {
+      const hasKanji = paws
+        .slice(i, i + PAWS_PER_STAGE)
+        .some((paw) =>
+          paw.id === 'paw-02'
+            ? paw02.carriers.length > 0
+            : (coursePaw(paw.id)?.carriers.length ?? 0) > 0,
+        )
+      if (hasKanji) groupsWithKanji += 1
+    }
+    const questions = pawExams['paw-fukuoka-ujian'].questions as { items: string[] }[]
+    return {
+      kanjiAt: questions.flatMap((q, n) =>
+        q.items.some((id) => id.startsWith('kanji:')) ? [n] : [],
+      ),
+      pawCount: paws.length,
+      expectedKanji: groupsWithKanji,
+      expectedSize: paws.length * 2 + groupsWithKanji,
+    }
+  })
+  expect(pawCount).toBe(24)
+  expect(expectedKanji).toBeGreaterThanOrEqual(9)
+  expect(kanjiAt.length).toBe(expectedKanji)
   let asked = 0
   const answer: Answerer = async (page) => {
     if (kanjiAt.includes(asked++)) {
@@ -113,10 +167,12 @@ test('tes penempatan: lulus Fukuoka lalu mulai Hiroshima tanpa melewati Paw Hiro
     return answers(page)
   }
   await button(page, 'Lanjut').click()
-  await expect(page.getByText('Fukuoka · 1/60', { exact: true })).toBeVisible()
+  await expect(page.getByText(`Fukuoka · 1/${expectedSize}`, { exact: true })).toBeVisible()
   await playUntil(page, /Kamu lulus Fukuoka!/, answer)
   await expect(page.getByText('Setara N5 awal', { exact: true })).toBeVisible()
-  await expect(page.getByText('60 dari 60 benar', { exact: true })).toBeVisible()
+  await expect(
+    page.getByText(`${expectedSize} dari ${expectedSize} benar`, { exact: true }),
+  ).toBeVisible()
   await expectNoHorizontalScroll(page)
   await button(page, 'Lanjut').click()
   await button(page, 'Mulai awal Hiroshima').click()
@@ -238,11 +294,13 @@ test('tes penempatan: tiga kota lulus, N4 awal, tanpa tawaran Kobe', async ({ pa
   // Paw pertama Kobe (73; Okayama 49–72) tidak ikut dibuka.
   expect(saved.units['paw-73']).toBeUndefined()
   await page.goto('/kota')
-  for (const [name, id, total] of [
-    ['Fukuoka', 'fukuoka', 24],
-    ['Hiroshima', 'hiroshima', 24],
-    ['Okayama', 'okayama', 24],
+  for (const [level, name, id, total] of [
+    ['N5', 'Fukuoka', 'fukuoka', 24],
+    ['N5', 'Hiroshima', 'hiroshima', 24],
+    ['N4', 'Okayama', 'okayama', 24],
   ] as const) {
+    const levelTab = page.getByRole('radio', { name: level, exact: true })
+    if ((await levelTab.getAttribute('aria-checked')) !== 'true') await levelTab.click()
     const card = page.getByRole('button', { name: new RegExp('Papan stasiun ' + name) })
     await expect(card).toContainText('Selesai')
     if ((await card.getAttribute('aria-expanded')) !== 'true') await card.click()
@@ -292,9 +350,9 @@ test('tes penempatan: bank setiap kota menguji semua Paw kota itu saja', async (
   })) as { city: string; ids: string[] }[]
   for (const [index, bank] of banks.entries()) {
     const [first, count] = [
-      [1, 18],
-      [19, 18],
-      [37, 24],
+      [1, 24],
+      [25, 24],
+      [49, 24],
     ][index]!
     expect([...new Set(bank.ids)].sort()).toEqual(
       Array.from({ length: count! }, (_, n) => 'paw-' + String(first! + n).padStart(2, '0')).sort(),
@@ -357,6 +415,7 @@ test('jari paw selesai: koban di bilah harian dan hadiah XP tetap terbang di pet
 
 test('kana: pelajari huruf baru dengan kartu kenalan', async ({ page }) => {
   await applyPreset(page, /^Tamu setelah sesi pertama/)
+  await linkAccount(page)
   await tab(page, 'Huruf').click()
   await expect(page.getByRole('heading', { name: 'Ayo belajar hiragana!' })).toBeVisible()
   await button(page, /^Pelajari huruf/).click()
@@ -453,6 +512,18 @@ test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', as
   await page.getByRole('radio', { name: 'Fukuoka', exact: true }).click()
   await expect(page.getByRole('progressbar', { name: 'Fukuoka: 2 / 54 tercap' })).toBeVisible()
   await expect(page.getByText('2 / 54', { exact: true })).toBeVisible()
+  // Furigana kanji baru hilang di tingkat KANJI_READ_LEVEL (4), bukan sesudah sesi kenalan (lvl 1).
+  for (const char of ['人', '名'])
+    await expect(button(page, new RegExp(`^${char},`)).locator('rt')).toHaveCount(1)
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
+    for (const char of ['人', '名'])
+      state.srs.items[`kanji:${char}`] = { ...state.srs.items[`kanji:${char}`], lvl: 4 }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.reload()
+  await page.getByRole('radio', { name: 'Kanji' }).click()
+  await page.getByRole('radio', { name: 'Fukuoka', exact: true }).click()
   for (const char of ['人', '名'])
     await expect(button(page, new RegExp(`^${char},`)).locator('rt')).toHaveCount(0)
   await expect(button(page, /^国,/).locator('rt')).toHaveText('くに')
@@ -1066,6 +1137,7 @@ test('kana: menulis huruf mengikuti urutan goresan', async ({ page }) => {
     }
   })
   await applyPreset(page, /^Tamu setelah sesi pertama/)
+  await linkAccount(page)
   await tab(page, 'Huruf').click()
   await button(page, /^Pelajari huruf/).click()
   for (let step = 0; step < 40; step += 1) {
@@ -1096,6 +1168,7 @@ test('kana: menulis huruf mengikuti urutan goresan', async ({ page }) => {
 
 test('kana: urutan goresan keliru dikoreksi tanpa membuat jawaban salah', async ({ page }) => {
   await applyPreset(page, /^Tamu setelah sesi pertama/)
+  await linkAccount(page)
   await tab(page, 'Huruf').click()
   await button(page, /^Pelajari huruf/).click()
   for (let step = 0; step < 40; step += 1) {
@@ -1151,11 +1224,7 @@ test('kanji: menulis kanji mengikuti urutan goresan dan memperlihatkan artinya',
 test('kanji: titik goresan dalam satu frame tidak hilang', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 660 })
   await applyPreset(page, /^Mulai kanji/)
-  await page.evaluate(() => {
-    const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
-    state.srs.items['kanji:人'] = { lvl: 5, due: 0, ok: 4, ng: 0, last: 0 }
-    localStorage.setItem('atum:v1', JSON.stringify(state))
-  })
+  await seedKanjiTraceOnly(page)
   await page.goto('/latihan-kana/kanji')
   await expect(page.getByRole('heading', { name: 'Tulis dari ingatan' })).toBeVisible()
   await page.locator('svg[aria-label^="Area menulis"]').hover()
@@ -1171,11 +1240,7 @@ for (const mistake of [false, true]) {
   }) => {
     await page.setViewportSize({ width: 375, height: 660 })
     await applyPreset(page, /^Mulai kanji/)
-    await page.evaluate(() => {
-      const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
-      state.srs.items['kanji:人'] = { lvl: 5, due: 0, ok: 4, ng: 0, last: 0 }
-      localStorage.setItem('atum:v1', JSON.stringify(state))
-    })
+    await seedKanjiTraceOnly(page)
     await page.goto('/latihan-kana/kanji')
     await expect(page.getByRole('heading', { name: 'Tulis dari ingatan' })).toBeVisible()
     const canvas = page.locator('svg[aria-label^="Area menulis"]')
@@ -1211,11 +1276,7 @@ for (const mistake of [false, true]) {
 test('kanji: urutan goresan keliru dikoreksi tanpa membuat jawaban salah', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 660 })
   await applyPreset(page, /^Mulai kanji/)
-  await page.evaluate(() => {
-    const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
-    state.srs.items['kanji:人'] = { lvl: 5, due: 0, ok: 4, ng: 0, last: 0 }
-    localStorage.setItem('atum:v1', JSON.stringify(state))
-  })
+  await seedKanjiTraceOnly(page)
   await page.goto('/latihan-kana/kanji')
   await expect(page.getByRole('heading', { name: 'Tulis dari ingatan' })).toBeVisible()
   const canvas = page.locator('svg[aria-label^="Area menulis"]')

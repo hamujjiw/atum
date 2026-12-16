@@ -24,6 +24,7 @@ test('Kobe: admin yang tamat Okayama melihat peta 12 tahap Paw 73–96 dan bisa 
   await applyPreset(page, /^Tamat Okayama/)
   await asAdmin(page)
   await page.goto('/kota')
+  await page.getByRole('radio', { name: 'N4', exact: true }).click()
   await page.getByRole('button', { name: /Papan stasiun Kobe/ }).click()
   await page.getByRole('button', { name: 'Masuk ke Kobe' }).click()
   await page.getByRole('button', { name: 'Jelajahi Kobe' }).click()
@@ -49,6 +50,7 @@ test('Kobe: pengguna biasa yang tamat Okayama bisa masuk Kobe dan melihat petany
 }) => {
   await applyPreset(page, /^Tamat Okayama/)
   await page.goto('/kota')
+  await page.getByRole('radio', { name: 'N4', exact: true }).click()
   await expect(page.getByText('Belum rilis')).toHaveCount(0)
   await expect(page.getByText('Segera hadir')).toHaveCount(0)
   await page.getByRole('button', { name: /Papan stasiun Kobe/ }).click()
@@ -84,16 +86,17 @@ test('Kobe: tidak terbuka lebih awal untuk pengguna yang belum tamat Okayama', a
   await expect(page.getByText('Paw ini belum rilis.')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toHaveCount(0)
   await page.goto('/kota')
+  await page.getByRole('radio', { name: 'N4', exact: true }).click()
   await page.getByRole('button', { name: /Papan stasiun Kobe/ }).click()
   await expect(page.getByRole('button', { name: 'Masuk ke Kobe' })).toHaveCount(0)
 })
 
-test('demo Siap Paw terbaru menyiapkan Paw 216 tanpa menandainya selesai', async ({ page }) => {
+test('demo Siap Paw terbaru menyiapkan Paw 168 tanpa menandainya selesai', async ({ page }) => {
   await applyPreset(page, /^Siap Paw terbaru/)
   const done = await page.evaluate(() => {
     const state = JSON.parse(localStorage.getItem('atum:v1')!)
     return Object.keys(state.progress.lessons).map((key) => Number(key.split(':')[0]!.slice(4)))
   })
-  expect(done).toContain(215)
-  expect(done.filter((paw) => paw >= 216)).toEqual([])
+  expect(done).toContain(167)
+  expect(done.filter((paw) => paw >= 168)).toEqual([])
 })

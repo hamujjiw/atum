@@ -10,12 +10,25 @@ export async function prepareLetterAccount(page: Page, account: LetterAccount) {
   await applyPreset(page, /Mulai Hiroshima/)
   await page.evaluate(() => {
     const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
+    // Akun admin terhubung agar semua surat (termasuk kota N2 tersembunyi) terbuka tanpa mengubah hafalan SRS.
+    state.auth = { status: 'linked', provider: 'email', admin: true }
     for (const lesson of Object.values<{ xpEarned?: number }>(state.progress.lessons))
       lesson.xpEarned ??= 0
     for (let n = 1; n <= 40; n += 1)
       state.progress.units[`tahap-${n}-ujian`] = { status: 'completed' }
-    // Surat Osaka dan Kyoto terbuka lewat ujian tahap peta Paw-nya, bukan ujian tahap lama.
-    for (const city of ['osaka', 'kyoto'])
+    // Surat kota Paw terbuka lewat ujian tahap peta Paw-nya, bukan ujian tahap lama.
+    for (let n = 1; n <= 12; n += 1)
+      state.progress.units[`paw-tahap-${n}-ujian`] = { status: 'completed' }
+    for (const city of [
+      'hiroshima',
+      'okayama',
+      'kobe',
+      'osaka',
+      'kyoto',
+      'nagoya',
+      'yokohama',
+      'tokyo',
+    ])
       for (let n = 1; n <= 12; n += 1)
         state.progress.units[`paw-${city}-tahap-${n}-ujian`] = { status: 'completed' }
     // Kanji Fukuoka dari preset dianggap sudah dihafal (tingkat 4), supaya tampil tanpa furigana.

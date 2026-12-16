@@ -111,6 +111,7 @@ test('Guest kana: the third Hiragana row Koban presentation ends before Feed ope
   await page.setViewportSize({ width: 375, height: 660 })
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   const state = kanaGuest(2)
+  state.auth = { status: 'linked', provider: 'email' }
   state.user!.closet!.bonus = PRICES.biasa - 2
   await seedAccount(page, state)
   await page.goto('/kana')
@@ -402,11 +403,11 @@ for (const viewport of [
         }),
       ).toBeVisible()
       for (const item of lang === 'id'
-        ? ['Server & suara asli Jepang', 'Buku Paw PDF cetak gratis', 'Pengembangan JLPT N1']
+        ? ['Server & suara asli Jepang', 'Buku Paw PDF cetak gratis', 'Pengembangan JLPT N2 & N1']
         : [
             'Servers & native Japanese audio',
-            'Free printable Buku Paw PDFs',
-            'JLPT N1 development',
+            'Free printable Paw Book PDFs',
+            'JLPT N2 & N1 development',
           ]) {
         await expect(page.getByText(item, { exact: true })).toBeVisible()
       }

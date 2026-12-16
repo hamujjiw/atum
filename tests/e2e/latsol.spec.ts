@@ -41,7 +41,7 @@ for (const viewport of [
     await openJlpt(page)
     await expect(page.getByRole('heading', { name: 'JLPT', exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Latihan soal' })).toBeVisible()
-    await expect(page.getByText('Selesaikan Paw N5 dulu · 0 / 36')).toBeVisible()
+    await expect(page.getByText('Selesaikan Paw N5 dulu · 0 / 48')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Mulai simulasi' })).toHaveCount(0)
     await page.goto('/ujian/simulasi-n5')
     await expect(page).toHaveURL(/\/ujian\/jlpt$/)
@@ -85,7 +85,7 @@ for (const viewport of [
 
 // Tata bahasa N5, N4, dan N3 bukan isian partikel dasar: kurung diisi pola tiap level, empat pilihan seperti JLPT
 // (Keputusan bagian 2, Latihan soal). Pemeriksa isi bank-nya ada di scripts/check-latsol.mjs.
-test('latsol: tata bahasa N5 menguji pola Paw 3 sampai 36 dengan empat pilihan', async ({
+test('latsol: tata bahasa N5 menguji pola Paw 3 sampai 48 dengan empat pilihan', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 660 })
@@ -99,7 +99,7 @@ test('latsol: tata bahasa N5 menguji pola Paw 3 sampai 36 dengan empat pilihan',
     const link = page.getByRole('button', { name: /^Pelajari di Paw \d+$/ })
     const paw = Number((await link.innerText()).match(/\d+/)![0])
     expect(paw).toBeGreaterThanOrEqual(3)
-    expect(paw).toBeLessThanOrEqual(36)
+    expect(paw).toBeLessThanOrEqual(48)
     await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
   }
   await expect(page.getByRole('heading', { name: /^Skor \d+ dari 10$/ })).toBeVisible()
@@ -147,7 +147,9 @@ test('latsol: satu set sampai hasil, lalu Lagi membuka set lain tanpa XP atau SR
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 660 })
-  await seedAccount(page, accountState('new'))
+  const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
+  await seedAccount(page, state)
   await page.goto('/ujian/latsol/n5/tatabahasa')
   const before = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
   const first: string[] = []
@@ -202,7 +204,9 @@ test('latsol: skor >= 70% menampilkan kartu dukungan Feed Atum, skor < 70% tidak
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 660 })
-  await seedAccount(page, accountState('new'))
+  const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
+  await seedAccount(page, state)
   const latsolN5 = latsolN5Json as unknown as LatsolContent
   const set0 = latsolSet(latsolN5.pools.kosakata, 0, 'N5-kosakata')
 

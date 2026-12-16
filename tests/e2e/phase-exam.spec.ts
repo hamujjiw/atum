@@ -67,7 +67,7 @@ test('ujian kota resmi: 8/9/7 soal, aturan tiap fase, riwayat, lalu jeda 24 jam 
   page,
 }) => {
   await applyPreset(page, /Mulai Hiroshima/)
-  await page.goto('/ujian-tahap/2009')
+  await page.goto('/ujian-tahap/2012')
   await expect(page.getByText('8 soal · 8 menit')).toBeVisible()
   await expect(page.getByText('Latihan', { exact: false })).toHaveCount(0)
   await playPhase(page, 1, 8)
@@ -83,7 +83,7 @@ test('ujian kota resmi: 8/9/7 soal, aturan tiap fase, riwayat, lalu jeda 24 jam 
   expect(unit.status).toBe('inProgress')
   expect(unit.attempts[0]).toMatchObject({ official: true, passed: false })
   await page.getByRole('button', { name: 'Selesai', exact: true }).click()
-  await page.goto('/ujian-tahap/2009')
+  await page.goto('/ujian-tahap/2012')
   await expect(page.getByText('Ujian Hiroshima · Latihan')).toBeVisible()
 })
 
@@ -94,6 +94,8 @@ test('soal di semua ujian tahap dan kota: Dengar dan Baca kalimat utuh tanpa glo
   const problems = await page.evaluate(async () => {
     // Modul disajikan server uji Vite; jalurnya lewat variabel supaya TypeScript tidak mencarinya.
     const served = (path: string) => path
+    const { voiceReady } = await import(served('/src/services/local/voicePack.ts'))
+    await voiceReady
     const { phaseExam, homeCheckExam, PHASES, isExamSentence, hasGloss } = await import(
       served('/src/screens/lesson/pawExam.ts')
     )
@@ -163,14 +165,14 @@ test('ujian kota resmi lulus: layar hasil mode ujian, lalu perayaan kota lama', 
   page,
 }) => {
   await applyPreset(page, /Mulai Hiroshima/)
-  await page.goto('/ujian-tahap/2009')
+  await page.goto('/ujian-tahap/2012')
   await expect(page.getByText('8 soal · 8 menit')).toBeVisible()
   // Kunci jawaban dari set soal percobaan pertama, dihitung di halaman dengan fungsi yang sama.
   const key = await page.evaluate(async () => {
     const served = (path: string) => path
     const { phaseExam } = await import(served('/src/screens/lesson/pawExam.ts'))
     const { phaseTarget } = await import(served('/src/screens/exam/phaseTarget.ts'))
-    const target = phaseTarget(2009)
+    const target = phaseTarget(2012)
     return phaseExam(target.pawIds, 'city', 0).map(
       (section: { questions: { choices: string[]; answer: number; model?: string }[] }) =>
         section.questions.map((question) => question.model ?? question.choices[question.answer]!),

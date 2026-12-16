@@ -9,8 +9,8 @@ import letters from '../../content/letters.json' with { type: 'json' }
  * aturan 4). Tes contoh dan furigana contoh di peta unit lama dihapus karena fiturnya tidak lagi terjangkau.
  */
 const PAW_CITIES = [
-  { city: 'fukuoka', paws: Array.from({ length: 18 }, (_, index) => index + 1) },
-  { city: 'hiroshima', paws: Array.from({ length: 18 }, (_, index) => index + 19) },
+  { city: 'fukuoka', paws: Array.from({ length: 24 }, (_, index) => index + 1) },
+  { city: 'hiroshima', paws: Array.from({ length: 24 }, (_, index) => index + 25) },
 ]
 
 for (const account of ['new', 'migrated'] as const) {

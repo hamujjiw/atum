@@ -1,11 +1,22 @@
 import { expect, test, type Page } from './base'
 import { dialogName } from './dialogName.ts'
 import { accountState } from './accounts'
-import { coursePawWords, gradeCoursePawWrite, type CoursePaw } from '../../src/domain/pawCourse'
+import type { Card } from '../../src/domain/content'
+import { hasKanji } from '../../src/domain/hints'
+import {
+  coursePawWordId,
+  coursePawWords,
+  gradeCoursePawWrite,
+  type CoursePaw,
+} from '../../src/domain/pawCourse'
 // Tes memutar soal lengkap tiap Paw, bukan ringkasan indeks yang dimuat aplikasi sejak awal.
 import { pawCourseFull as pawCourse } from '../../src/domain/pawCourseFull'
-import { stepSessions } from '../../src/domain/pawDrill'
+import { sessionQuestions, stepSessions } from '../../src/domain/pawDrill'
+import { buildInterleavedCards } from '../../src/domain/pawInterleave'
+import { coursePawQuestions } from '../../src/screens/lesson/pawQuestions'
 import { answerDrill, leaveSummary } from './pawDrill'
+
+const N3_FIRST_PAW = 97
 
 // PAW_VIEWPORT=360x640 memutar ulang Paw di HP terkecil yang didukung; bawaannya 375 x 660.
 const [WIDTH, HEIGHT] = (process.env.PAW_VIEWPORT ?? '375x660').split('x').map(Number) as [
@@ -19,6 +30,7 @@ const only = process.env.PAW ? pawCourse.filter(({ id }) => id === process.env.P
 
 function fixture(paw: CoursePaw, now: number) {
   const state = accountState('new', now)
+  state.auth = { status: 'linked', provider: 'email' }
   for (const key of ['one', 'two', 'three', 'four', 'palm'])
     state.progress.lessons[`${paw.prev}:${key}`] = {
       completedAt: now,
@@ -112,29 +124,100 @@ for (const paw of only) {
           await page.clock.setFixedTime(tomorrow)
           await page.goto(path)
         }
-        for (const card of session.cards) {
+        type CourseCard = (typeof session.cards)[number]
+        type CardUnit =
+          | { card: Card; kind: 'word'; key: string }
+          | { card: Card; kind: 'pattern'; source: Extract<CourseCard, { pattern: unknown }> }
+          | { card: Card; kind: 'carrier'; carrier: string }
+        const cardUnits: CardUnit[] = session.cards.flatMap<CardUnit>((card) => {
           if ('words' in card) {
-            for (const key of card.words) {
-              await expect(page.getByText(coursePawWords[key]!.jp, { exact: true })).toBeVisible()
+            return card.words.map((key) => ({
+              card: { kind: 'word', itemId: coursePawWordId(key) },
+              kind: 'word',
+              key,
+            }))
+          }
+          if ('pattern' in card) {
+            return [
+              {
+                card: {
+                  kind: 'pattern',
+                  title: card.title,
+                  use: card.use?.id,
+                  body: card.body.id,
+                  inline: true,
+                  examples: card.examples.map(({ jp, meaning }) => ({
+                    jp,
+                    meaning: meaning.id,
+                    audioText: jp,
+                  })),
+                },
+                kind: 'pattern',
+                source: card,
+              },
+            ]
+          }
+          return [
+            {
+              card: { kind: 'word', itemId: `kanji:${card.carrier}` },
+              kind: 'carrier',
+              carrier: card.carrier,
+            },
+          ]
+        })
+        const schedule = buildInterleavedCards(
+          cardUnits.map((unit) => unit.card),
+          sessionQuestions(coursePawQuestions(paw, step), session.exercises),
+        )
+        const unitByCard = new Map<Card, CardUnit>(cardUnits.map((unit) => [unit.card, unit]))
+        const playCardSlot = async (slot: number) => {
+          for (const item of schedule.get(slot) ?? []) {
+            const unit = unitByCard.get(item)!
+            if (unit.kind === 'word') {
+              const word = coursePawWords[unit.key]!
+              const owner = Number(/^vocab:paw-(\d+):/.exec(coursePawWordId(unit.key))?.[1] ?? 0)
+              const expectedText =
+                (owner >= N3_FIRST_PAW
+                  ? word.spellings?.find((spelling) => hasKanji(spelling))
+                  : undefined) ?? word.jp
+              await expect(
+                page.getByRole('heading', { name: 'Kata baru', exact: true }),
+              ).toBeVisible()
+              // Kartu kata N3/N2 menampilkan ejaan kanji berfurigana <ruby>; bandingkan teks dasarnya tanpa <rt>.
+              await expect
+                .poll(() =>
+                  page.evaluate(() => {
+                    const node = document.querySelector('[class*="word"][lang="ja"]')
+                    if (!node) return ''
+                    const copy = node.cloneNode(true) as HTMLElement
+                    copy.querySelectorAll('rt').forEach((rt) => rt.remove())
+                    return (copy.textContent ?? '').trim()
+                  }),
+                )
+                .toBe(expectedText)
               await capture('01-word')
               await next()
+            } else if (unit.kind === 'pattern') {
+              const card = unit.source
+              await expect(
+                page.getByRole('heading', { name: card.use?.id ?? card.title, exact: true }),
+              ).toBeVisible()
+              await expect(button(page, `Dengarkan ${card.examples[0]!.jp}`)).toBeVisible()
+              await capture(`02-pattern-${card.pattern}`)
+              await next()
+            } else {
+              await expect(page.getByRole('heading', { name: 'Kanji baru' })).toBeVisible()
+              await capture('03-kanji')
+              await next()
             }
-          } else if ('pattern' in card) {
-            await expect(
-              page.getByRole('heading', { name: card.use?.id ?? card.title, exact: true }),
-            ).toBeVisible()
-            await expect(button(page, `Dengarkan ${card.examples[0]!.jp}`)).toBeVisible()
-            await capture(`02-pattern-${card.pattern}`)
-            await next()
-          } else {
-            await expect(page.getByRole('heading', { name: 'Kanji baru' })).toBeVisible()
-            await capture('03-kanji')
-            await next()
           }
         }
-        for (const q of session.exercises.map((key) =>
+        const exercises = session.exercises.map((key) =>
           step.exercises.find((entry) => entry.key === key)!,
-        )) {
+        )
+        let retryLater: string | undefined
+        for (const [questionIndex, q] of exercises.entries()) {
+          await playCardSlot(questionIndex)
           await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
           const answers = page.locator(
             '[class*="centerExercises"] > div > :is([class*="typeField"], [role="group"][aria-label="Jawabanmu"], [class*="matchGrid"])',
@@ -194,7 +277,9 @@ for (const paw of only) {
                 )
                 .toContain(q.example)
               await capture('05-write-feedback')
-              await button(page, 'Coba lagi').click()
+              await next()
+              retryLater = q.example
+              continue
             }
             await input.fill(q.example)
           } else if (q.kind === 'carrier') {
@@ -206,6 +291,15 @@ for (const paw of only) {
               })
               .click()
           }
+          await check()
+          await expect(page.getByText('Belum tepat.', { exact: true })).toHaveCount(0)
+          await next()
+        }
+        if (exercises.length === 0) await playCardSlot(0)
+        if (retryLater) {
+          await expect(page.getByText('Yuk, ulangi yang tadi salah', { exact: true })).toBeVisible()
+          await next()
+          await page.getByRole('textbox').fill(retryLater)
           await check()
           await expect(page.getByText('Belum tepat.', { exact: true })).toHaveCount(0)
           await next()

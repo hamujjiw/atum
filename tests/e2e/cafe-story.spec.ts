@@ -43,6 +43,7 @@ test('chat: satu petunjuk singkat tanpa paragraf pembuka, tujuan taksi tetap ada
 test('landscape: café dan chat bisa digulir ke Lanjut setelah menjawab', async ({ page }) => {
   await page.setViewportSize({ width: 640, height: 360 })
   const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
   state.user!.settings.city = 'fukuoka'
   state.progress.lessons[CAFE_LESSON] = {
     ...completed(),
@@ -109,6 +110,7 @@ for (const account of ['new', 'migrated'] as Account[]) {
   }) => {
     if (account === 'migrated') await page.setViewportSize({ width: 360, height: 640 })
     const state = migrate(accountState(account), Date.now())
+    state.auth = { status: 'linked', provider: 'email' }
     state.user!.settings.city = 'fukuoka'
     if (account === 'new') state.progress.lessons[`${mapPaws.at(-1)!.id}:palm`] = completed()
     else {

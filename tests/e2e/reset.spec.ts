@@ -168,7 +168,7 @@ test('reset rilis N5: sesudah klik Mulai lagi, streak, XP, koban, SRS, dan ulang
   await expect(page.getByText('0 koban')).toBeVisible()
   await expect(page.getByRole('button', { name: '0 Hari beruntun' })).toBeVisible()
   await expect(page.getByRole('img', { name: '0 Total XP' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'N5 · 0%' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'N5', exact: true })).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
 
   // Cek data tersimpan: semua statistik, koban, & SRS 0, kucing & pengaturan tetap.

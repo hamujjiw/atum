@@ -137,7 +137,8 @@ for (const mascot of ['atum', 'miko'] as const) {
       if (result === 'wrong') {
         await expect(page.getByText('Belum tepat.', { exact: true })).toBeVisible()
         await expect(page.locator('[class*="fbAnswer"]')).toHaveCount(0)
-        await expect(rig.locator('.streams').first()).toHaveCSS('opacity', '0')
+        // FeedbackPanel memakai BAD_EXPRESSIONS (shock/shy/dizzy), tanpa animasi air mata .streams.
+        await expect(rig.locator('.streams')).toHaveCount(0)
       }
       expect(
         await replay.evaluate((el) => {
@@ -175,13 +176,13 @@ test('reduced motion retains result poses without animation, including replay', 
 const longCorrections = [
   {
     name: 'Japanese',
-    key: 'units/k4-u2.json.lessons/3.sessions/2.questions/6 q7',
+    key: 'units/k4-u2.json.lessons/3.sessions/2.questions/4 q5',
     answer: 'かいらんばんは、読んだらとなりの家に持って行くことになっています。',
   },
   {
     name: 'Indonesian',
-    key: 'units/k4-u5.json.lessons/2.sessions/2.questions/8 q9',
-    answer: 'Selagi cerah, ayo keluarkan futon ke beranda.',
+    key: 'units/k4-u5.json.lessons/2.sessions/1.questions/11 q12',
+    answer: 'Saya harap tidak ada yang menelepon tengah malam.',
   },
 ]
 

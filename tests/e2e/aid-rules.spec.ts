@@ -63,6 +63,7 @@ function scan(page: Page): Promise<Scan> {
     for (const el of document.querySelectorAll('[lang="ja-Latn"]'))
       if (el.textContent?.trim()) out.latin.push(el.textContent.trim())
     for (const el of document.querySelectorAll('[lang="ja"]')) {
+      if (el.closest('[aria-hidden="true"]')) continue
       if (el.closest('[lang="ja"]') !== el) continue
       for (const rt of el.querySelectorAll('rt'))
         if (/[A-Za-z]/.test(rt.textContent ?? '')) out.latin.push(rt.textContent!)

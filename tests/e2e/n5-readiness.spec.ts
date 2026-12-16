@@ -19,7 +19,7 @@ test('n5ReadinessOf: akun baru mulai dari 0% tanpa simulasi', () => {
   const result = n5ReadinessOf(emptyProgress(), {}, dictionary)
   expect(result.percent).toBe(0)
   expect(result.pawsDone).toBe(0)
-  expect(result.pawsTotal).toBe(36)
+  expect(result.pawsTotal).toBe(48)
   expect(result.memoryDone).toBe(0)
   expect(result.memoryTotal).toBeGreaterThan(0)
   expect(result.bestSimPercent).toBeNull()
@@ -50,7 +50,7 @@ test('n5ReadinessOf: menggabungkan Paw N5, hafalan SRS level >= 2, dan simulasi 
     .filter((section) => section.city === 'fukuoka' || section.city === 'hiroshima')
     .flatMap((section) => section.words)
   const n5Kanji = Object.values(dictionary).filter(
-    (item) => item.type === 'kanji' && (item.jlpt === 'N5' || (item.paw ?? 999) <= 36),
+    (item) => item.type === 'kanji' && (item.jlpt === 'N5' || (item.paw ?? 999) <= 48),
   )
   for (const word of n5Words) {
     srs[word.id] = { lvl: N5_MEMORY_MIN_LEVEL, due: 0, ok: 2, ng: 0, last: 1 }
@@ -60,7 +60,7 @@ test('n5ReadinessOf: menggabungkan Paw N5, hafalan SRS level >= 2, dan simulasi 
   }
 
   const result = n5ReadinessOf(progress, srs, dictionary)
-  expect(result.pawsDone).toBe(36)
+  expect(result.pawsDone).toBe(48)
   expect(result.memoryDone).toBe(result.memoryTotal)
   expect(result.bestSimPercent).toBe(85)
   // 45% + 35% + 20% * 0.85 = 97%

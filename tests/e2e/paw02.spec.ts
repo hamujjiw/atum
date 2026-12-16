@@ -1,3 +1,4 @@
+import type { Card } from '../../src/domain/content'
 import { sessionQuestions, stepSessions } from '../../src/domain/pawDrill'
 import { buildInterleavedCards } from '../../src/domain/pawInterleave'
 import { paw02Questions } from '../../src/screens/lesson/pawQuestions'
@@ -5,8 +6,72 @@ import { dialogName } from './dialogName.ts'
 import { answerDrill, leaveSummary } from './pawDrill'
 import { expect, test, type Page } from './base'
 import { accountState } from './accounts'
-import { gradePaw02Write, paw02, paw02Carriers, paw02Words } from '../../src/domain/paw02'
-import { newSrsItem } from '../../src/domain/srs'
+import {
+  gradePaw02Write,
+  paw02,
+  paw02Carriers,
+  paw02StepItemIds,
+  paw02WordId,
+  paw02Words,
+  type Paw02Step,
+} from '../../src/domain/paw02'
+import { KANJI_READ_LEVEL, newSrsItem } from '../../src/domain/srs'
+
+type Paw02Card = Paw02Step['cards'][number]
+type Paw02CardUnit =
+  | { card: Card; kind: 'word'; key: string }
+  | { card: Card; kind: 'pattern'; source: Extract<Paw02Card, { pattern: unknown }> }
+  | { card: Card; kind: 'carrier'; carrier: string }
+
+function buildPaw02Schedule(
+  step: Paw02Step,
+  session: ReturnType<typeof stepSessions<Paw02Card>>[number],
+) {
+  const stepQuestions = paw02Questions(step)
+  const cardUnits: Paw02CardUnit[] = session.cards.flatMap<Paw02CardUnit>((card) => {
+    if ('words' in card) {
+      return card.words.map((key) => ({
+        card: { kind: 'word', itemId: paw02WordId(key) },
+        kind: 'word',
+        key,
+      }))
+    }
+    if ('pattern' in card) {
+      return [
+        {
+          card: {
+            kind: 'pattern',
+            title: card.title,
+            body: card.body.id,
+            inline: true,
+            examples: card.examples.map(({ jp, meaning }) => ({
+              jp,
+              meaning: meaning.id,
+              audioText: jp,
+            })),
+          },
+          kind: 'pattern',
+          source: card,
+        },
+      ]
+    }
+    return [
+      {
+        card: { kind: 'word', itemId: `kanji:${paw02Carriers[card.carrier]!.char}` },
+        kind: 'carrier',
+        carrier: card.carrier,
+      },
+    ]
+  })
+  const schedule = buildInterleavedCards(
+    cardUnits.map((unit) => unit.card),
+    sessionQuestions(stepQuestions, session.exercises),
+  )
+  return {
+    schedule,
+    unitByCard: new Map<Card, Paw02CardUnit>(cardUnits.map((unit) => [unit.card, unit])),
+  }
+}
 
 const path = '/pelajaran/paw-02'
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
@@ -55,32 +120,84 @@ test('Paw 02 omits ruby on a carrier the learner already knows', async ({ page }
     timesCompleted: 0,
     bestAccuracy: 1,
   }
-  state.srs.items['kanji:国'] = newSrsItem(Date.now())
-  await page.addInitScript((data) => localStorage.setItem('atum:v1', JSON.stringify(data)), state)
-  await page.goto(path)
-  for (const card of sessions[index]!.cards) {
-    if ('words' in card) {
-      for (const key of card.words) {
-        await expect(page.getByText(paw02Words[key]!.jp, { exact: true })).toBeVisible()
-        await button(page, 'Lanjut').click()
-      }
-    } else if ('carrier' in card && paw02Carriers[card.carrier]!.char !== '国') {
-      await expect(page.locator('ruby rt').first()).toHaveText(/\S/)
-      await button(page, 'Lanjut').click()
-    } else if ('carrier' in card) {
-      await expect(page.getByText('国', { exact: true })).toBeVisible()
-      await expect(page.locator('ruby rt')).toHaveCount(0)
-      break
-    } else {
-      await button(page, 'Lanjut').click()
+  const now = Date.now()
+  for (const earlier of sessions.slice(0, index)) {
+    for (const id of paw02StepItemIds({ ...step, cards: earlier.cards })) {
+      state.srs.items[id] = newSrsItem(now)
     }
   }
+  state.srs.items['kanji:国'] = { ...newSrsItem(now), lvl: KANJI_READ_LEVEL }
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.addInitScript((data) => localStorage.setItem('atum:v1', JSON.stringify(data)), state)
+  await page.goto(path)
+  const session = sessions[index]!
+  const { schedule, unitByCard } = buildPaw02Schedule(step, session)
+  let checkedCountry = false
+  const playSlot = async (slot: number) => {
+    for (const item of schedule.get(slot) ?? []) {
+      const unit = unitByCard.get(item)!
+      if (unit.kind === 'word') {
+        await expect(page.getByText(paw02Words[unit.key]!.jp, { exact: true })).toBeVisible()
+        await button(page, 'Lanjut').click()
+      } else if (unit.kind === 'carrier' && paw02Carriers[unit.carrier]!.char !== '国') {
+        await expect(page.locator('ruby rt').first()).toHaveText(/\S/)
+        await button(page, 'Lanjut').click()
+      } else if (unit.kind === 'carrier') {
+        await expect(page.getByText('国', { exact: true })).toBeVisible()
+        await expect(page.locator('ruby rt')).toHaveCount(0)
+        checkedCountry = true
+        return
+      } else {
+        await button(page, 'Lanjut').click()
+      }
+    }
+  }
+  const exercises = session.exercises.map((key) =>
+    step.exercises.find((entry) => entry.key === key)!,
+  )
+  for (const [questionIndex, q] of exercises.entries()) {
+    await playSlot(questionIndex)
+    if (checkedCountry) break
+    if (q.kind === 'drill') {
+      await answerDrill(page, q)
+      await button(page, 'Periksa').click()
+      await button(page, 'Lanjut').click()
+      continue
+    }
+    if (q.kind === 'match') {
+      for (const key of q.words) {
+        const word = paw02Words[key]!
+        await page
+          .getByRole('button', { name: new RegExp(`^${[...word.jp].join('\\s*')}$`, 'u') })
+          .click()
+        await button(page, word.meaning.id).click()
+      }
+      await button(page, 'Lanjut').click()
+      continue
+    }
+    if (q.kind === 'write') {
+      await page.getByRole('textbox').fill(answers[q.key]!)
+    } else if (q.kind === 'carrier') {
+      await button(page, paw02Words[q.target]!.meaning.id).click()
+    } else {
+      await page
+        .getByRole('button', {
+          name: dialogName(q.choices[0]!.map(({ meaning }) => meaning.id)),
+        })
+        .click()
+    }
+    await button(page, 'Periksa').click()
+    await button(page, 'Lanjut').click()
+  }
+  if (!checkedCountry && exercises.length === 0) await playSlot(0)
+  expect(checkedCountry).toBe(true)
 })
 
 test('Paw 02: teach, understand, produce, and recall the next day', async ({ page }, info) => {
   test.setTimeout(150_000)
   const today = new Date()
   const state = accountState('new', today.getTime())
+  state.auth = { status: 'linked', provider: 'email' }
   state.user!.settings.romaji = 'always'
   for (const key of ['one', 'two', 'three', 'four', 'palm']) {
     state.progress.lessons[`paw-01:${key}`] = {
@@ -126,8 +243,6 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
   const saved = () =>
     page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress.lessons)
   let stepPosition = 0
-  let completeCount = 0
-  const total = paw02.steps.reduce((count, step) => count + step.exercises.length, 0)
   for (const step of paw02.steps)
     for (const [sessionIndex, session] of stepSessions(step).entries()) {
       if (step.key === 'review' && sessionIndex === 0) {
@@ -143,59 +258,7 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
         ).toBeVisible()
         await capture('17-review')
       }
-      type CardUnit =
-        | { card: { kind: 'word'; itemId: string }; kind: 'word'; key: string }
-        | {
-            card: {
-              kind: 'pattern'
-              title: string
-              body: string
-              examples: { jp: string; meaning: string; audioText: string }[]
-            }
-            kind: 'pattern'
-            source: Extract<(typeof session.cards)[number], { pattern: unknown }>
-          }
-        | { card: { kind: 'word'; itemId: string }; kind: 'carrier'; carrier: string }
-      const stepQuestions = paw02Questions(step)
-      const cardUnits: CardUnit[] = session.cards.flatMap<CardUnit>((card) => {
-        if ('words' in card) {
-          return card.words.map((key) => ({
-            card: { kind: 'word' as const, itemId: `vocab:paw-02:${key}` },
-            kind: 'word' as const,
-            key,
-          }))
-        }
-        if ('pattern' in card) {
-          return [
-            {
-              card: {
-                kind: 'pattern' as const,
-                title: card.title,
-                body: card.body.id,
-                examples: card.examples.map(({ jp, meaning }) => ({
-                  jp,
-                  meaning: meaning.id,
-                  audioText: jp,
-                })),
-              },
-              kind: 'pattern' as const,
-              source: card,
-            },
-          ]
-        }
-        return [
-          {
-            card: { kind: 'word' as const, itemId: `kanji:${paw02Carriers[card.carrier]!.char}` },
-            kind: 'carrier' as const,
-            carrier: card.carrier,
-          },
-        ]
-      })
-      const schedule = buildInterleavedCards(
-        cardUnits.map((unit) => unit.card),
-        sessionQuestions(stepQuestions, session.exercises),
-      )
-      const unitByCard = new Map<unknown, CardUnit>(cardUnits.map((unit) => [unit.card, unit]))
+      const { schedule, unitByCard } = buildPaw02Schedule(step, session)
       const playCardSlot = async (slot: number) => {
         const batch = schedule.get(slot)
         if (!batch) return
@@ -253,11 +316,13 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
         }
       }
       let retryLater: string | undefined
+      let sessionDone = 0
+      const sessionTotal = session.exercises.length
       for (const [questionIndex, q] of session.exercises
         .map((key) => step.exercises.find((entry) => entry.key === key)!)
         .entries()) {
         await playCardSlot(questionIndex)
-        const progressValue = String(Math.round((100 * completeCount++) / total))
+        const progressValue = String(Math.round((100 * sessionDone++) / sessionTotal))
         await expect(progress()).toHaveAttribute('aria-valuenow', progressValue)
         await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
         if (q.kind === 'drill') {
@@ -341,7 +406,7 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
             await capture('07-write-feedback')
             // Jawaban salah lanjut ke soal berikutnya dan diulang di akhir sesi.
             await next()
-            completeCount--
+            sessionDone--
             retryLater = q.key
             continue
           }
@@ -370,7 +435,7 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
         await next()
         await expect(progress()).toHaveAttribute(
           'aria-valuenow',
-          String(Math.round((100 * completeCount++) / total)),
+          String(Math.round((100 * sessionDone) / sessionTotal)),
         )
         await page.getByRole('textbox').fill(answers[retryLater]!)
         await check()
