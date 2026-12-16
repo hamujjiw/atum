@@ -640,7 +640,10 @@ export function buildFaceParts(opts: {
 }
 
 const CUSTOM_SVG_EXPRESSIONS = new Set<CatExpression>([
+  'happy',
+  'cry',
   'shock',
+  'sleep',
   'wink',
   'pout',
   'starry',
@@ -671,16 +674,19 @@ export function applyExpressionOverlay(
   if (typeof DOMParser === 'undefined') return svg
   const doc = new DOMParser().parseFromString(svg, 'image/svg+xml')
   const root = doc.documentElement
-  const headMove = root.querySelector('.head .head-move')
+  // Rig SVG punya dua .head .head-move: yang pertama di dalam .ol (lapisan garis tepi di belakang),
+  // yang kedua lapisan wajah tampak. Pilih lapisan wajah agar ekspresi tidak tertutup isi kepala.
+  const headMoves = [...root.querySelectorAll('.head .head-move')]
+  const headMove = headMoves.find((el) => !el.closest('.ol')) ?? headMoves.at(-1)
   if (!headMove) return svg
 
-  // Sembunyikan wajah bawaan SVG supaya ekspresi baru tampil bersih tanpa bertumpuk.
+  // Hapus wajah bawaan SVG supaya aturan CSS mood (.rig[data-mood] .face-*) tidak menumpuk di atas ekspresi baru.
   // Saat sedang bicara, biarkan mulut bawaan (talk-open / talk-shut) tetap aktif bergerak.
   const hideSelector = talking
     ? '.face-idle:not(.mouth), .face-happy:not(.mouth), .face-sad, .face-sleep'
     : '.face-idle, .face-happy, .face-sad, .face-sleep'
-  for (const node of headMove.querySelectorAll(hideSelector)) {
-    node.setAttribute('display', 'none')
+  for (const node of [...headMove.querySelectorAll(hideSelector)]) {
+    node.remove()
   }
 
   const palette = resolvePalette(mascot, look)
