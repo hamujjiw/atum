@@ -11,6 +11,13 @@ const VALID_BADGES = new Set<string>(BADGE_IDS)
 const ALL_CITIES = new Set<string>(CITY_IDS)
 const VALID_CITIES = new Set<string>(CITY_IDS.filter((id) => !HIDDEN_CITIES.includes(id)))
 const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
+export const MAX_DISPLAY_NAME = 120
+const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g
+
+/** Potong nama panggilan berdasarkan code point Unicode (selaras `char_length` PostgreSQL) tanpa surrogate yatim. */
+export function clampDisplayName(value: string): string {
+  return Array.from(value.trim().replace(LONE_SURROGATE, '')).slice(0, MAX_DISPLAY_NAME).join('')
+}
 
 /**
  * Validasi entri SRS agar tidak pernah crash saat dibaca (NaN, null, non-object, atau tipe salah).

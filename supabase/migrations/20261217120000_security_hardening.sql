@@ -365,13 +365,20 @@ returns trigger
 language plpgsql
 set search_path = ''
 as $$
+declare
+  is_client boolean :=
+    current_user in ('anon', 'authenticated')
+    or coalesce(pg_catalog.current_setting('request.jwt.claim.role', true), '') in ('anon', 'authenticated');
 begin
+  -- Klien PostgREST (anon/authenticated) tidak boleh memalsukan created_at; peran pemeliharaan (mis. restore pg_dump)
+  -- tetap mempertahankan timestamp historis bila disertakan.
   if tg_op = 'INSERT' then
-    new.created_at := now();
+    new.created_at := case when is_client then now() else coalesce(new.created_at, now()) end;
+    new.updated_at := case when is_client then now() else coalesce(new.updated_at, now()) end;
   else
-    new.created_at := old.created_at;
+    new.created_at := case when is_client then old.created_at else coalesce(new.created_at, old.created_at) end;
+    new.updated_at := now();
   end if;
-  new.updated_at := now();
   return new;
 end;
 $$;

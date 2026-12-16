@@ -2,7 +2,7 @@ import { expect, test } from './base.ts'
 import { adminOpen } from '../../src/domain/adminAccess.ts'
 import { normalizeCloset } from '../../src/domain/closet.ts'
 import { afterSignInPath, safeReturnPath } from '../../src/domain/returnPath.ts'
-import { sanitizeAppState } from '../../src/domain/stateSafety.ts'
+import { clampDisplayName, sanitizeAppState } from '../../src/domain/stateSafety.ts'
 import { mergeProgress, mergeSrs } from '../../src/domain/syncMerge.ts'
 import { initialState, stripAdminFlags } from '../../src/services/local/store.ts'
 import type { ProgressDoc } from '../../src/domain/progressModel.ts'
@@ -34,6 +34,28 @@ test('stripAdminFlags menghapus auth.admin dan demo.admin tanpa mutasi sambil me
   const strippedFalse = stripAdminFlags(falseAdmin)
   expect(Object.hasOwn(strippedFalse.auth, 'admin')).toBe(false)
   expect(Object.hasOwn(strippedFalse.demo, 'admin')).toBe(false)
+  expect(strippedFalse.demo.preset).toBeUndefined()
+
+  // Preset lama hanya membawa demo.admin: true tanpa demo.preset — harus diubah jadi preset: true non-hak-istimewa.
+  const legacyPreset = {
+    ...initialState(),
+    auth: { status: 'guest' as const, provider: null },
+    demo: { homeStatus: 'normal' as const, admin: true },
+  }
+  const strippedLegacy = stripAdminFlags(legacyPreset)
+  expect(Object.hasOwn(strippedLegacy.demo, 'admin')).toBe(false)
+  expect(strippedLegacy.demo.preset).toBe(true)
+  expect(adminOpen(strippedLegacy)).toBe(false)
+})
+
+test('clampDisplayName memotong per code point Unicode tanpa surrogate yatim', () => {
+  const boundary = 'a'.repeat(119) + '𠮷'
+  expect(boundary.length).toBe(121) // 121 unit UTF-16, 120 code point
+  expect(clampDisplayName(`  ${boundary}  `)).toBe(boundary)
+  expect(clampDisplayName(`${boundary}extra`)).toBe(boundary)
+  expect(clampDisplayName('a'.repeat(120) + '𠮷')).toBe('a'.repeat(120))
+  expect(clampDisplayName('Rina\uD83D')).toBe('Rina')
+  expect(clampDisplayName('   ')).toBe('')
 })
 
 test('safeReturnPath dan afterSignInPath menolak backslash, protocol-relative, dan karakter kontrol', () => {

@@ -50,9 +50,10 @@ export function stripAdminFlags(input: AppState): AppState {
   }
   let demo = rawDemo
   if (hasDemoAdmin) {
-    const { admin: _demoAdmin, ...restDemo } = rawDemo
-    void _demoAdmin
-    demo = restDemo
+    const { admin: demoAdmin, ...restDemo } = rawDemo
+    // Pertahankan penanda non-hak-istimewa `preset` untuk preset lama (sebelum pembaruan) agar reload produksi
+    // tidak menggabungkan data contoh ke akun admin asli saat tersambung kembali.
+    demo = demoAdmin === true ? { ...restDemo, preset: true } : restDemo
   }
   return { ...input, auth, demo }
 }
