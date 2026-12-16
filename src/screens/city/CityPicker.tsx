@@ -38,16 +38,22 @@ export function CityPicker() {
   const [openId, setOpenId] = useState<string | null>(current.meta.id)
   const cards = useRef(new Map<string, HTMLElement>())
   // Kota yang belum rilis tidak tampil di daftar biasa; di sini ditampilkan sebagai kota berikutnya yang segera hadir.
+  // Kota di level `UPCOMING_LEVELS` digabung ke kartu level "Segera hadir" tunggal agar tidak menggandakan kartu.
   const upcoming = useMemo(
     () =>
       citiesOf(course).filter(
-        ({ id }) => HIDDEN_CITIES.includes(id) && !view.cities.some((city) => city.meta.id === id),
+        ({ id, jlptLevel }) =>
+          HIDDEN_CITIES.includes(id) &&
+          !isUpcomingLevel(jlptLevel ?? '') &&
+          !view.cities.some((city) => city.meta.id === id),
       ),
     [view.cities],
   )
   const levels = useMemo(() => {
     const raw = [
-      ...view.cities.map((city) => city.meta.jlptLevel),
+      ...view.cities
+        .map((city) => city.meta.jlptLevel)
+        .filter((level): level is string => typeof level === 'string' && !isUpcomingLevel(level)),
       ...upcoming.map((city) => city.jlptLevel),
       ...UPCOMING_LEVELS,
     ].filter((level): level is string => Boolean(level))
@@ -57,12 +63,16 @@ export function CityPicker() {
     () => current.meta.jlptLevel ?? levels[0] ?? '',
   )
   const activeLevel = levels.includes(selectedLevel) ? selectedLevel : (levels[0] ?? '')
-  const visibleCities = activeLevel
-    ? view.cities.filter((city) => city.meta.jlptLevel === activeLevel)
-    : view.cities
-  const visibleUpcoming = activeLevel
-    ? upcoming.filter((city) => city.jlptLevel === activeLevel)
-    : upcoming
+  const visibleCities = isUpcomingLevel(activeLevel)
+    ? []
+    : activeLevel
+      ? view.cities.filter((city) => city.meta.jlptLevel === activeLevel)
+      : view.cities
+  const visibleUpcoming = isUpcomingLevel(activeLevel)
+    ? []
+    : activeLevel
+      ? upcoming.filter((city) => city.jlptLevel === activeLevel)
+      : upcoming
   const selectLevel = (nextLevel: string) => {
     setSelectedLevel(nextLevel)
     const inLevel = view.cities.filter((city) => city.meta.jlptLevel === nextLevel)

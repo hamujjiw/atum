@@ -40,7 +40,9 @@ export function ExamHub() {
   const { progress } = useAppState()
   const admin = useAdmin()
   const [now] = useState(() => Date.now())
-  const availableLevels = SIM_LEVELS.filter((level) => admin || simulationReleased(level))
+  const availableLevels = SIM_LEVELS.filter(
+    (level) => !isUpcomingLevel(level) && (admin || simulationReleased(level)),
+  )
   const latsolLevels: (LatsolLevel | UpcomingLevel)[] = [...availableLevels, ...UPCOMING_LEVELS]
   const [latsolLevel, setLatsolLevel] = useState<LatsolLevel | UpcomingLevel>('N5')
   const activeLatsolLevel: LatsolLevel | UpcomingLevel = latsolLevels.includes(latsolLevel)
@@ -53,7 +55,9 @@ export function ExamHub() {
     return { level, done: paws.done, total: paws.total, passed: sim.passed }
   })
   const practice = practiceList(progress, admin)
-  const practiceOpen = practice.filter((entry) => entry.open)
+  const practiceOpen = practice.filter(
+    (entry) => entry.open && !isUpcomingLevel(levelOfCity(entry.target.city)),
+  )
   const practiceCities = useMemo(
     () => [
       ...practiceOpen

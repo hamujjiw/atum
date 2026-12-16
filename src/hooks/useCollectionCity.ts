@@ -20,9 +20,13 @@ import { useOpenCities } from './useOpenCities'
 const cities = citiesOf(course)
 const cityOf = (id: string) => cities.find((city) => city.id === id)
 const levelOf = (id: string) => cityOf(id)?.jlptLevel ?? ''
-const levelLabels = [...new Set(cities.map(({ id }) => levelOf(id)).filter(Boolean))].sort(
-  (a, b) => Number(b.slice(1)) - Number(a.slice(1)),
-)
+const levelLabels = [
+  ...new Set(
+    cities
+      .map(({ id }) => levelOf(id))
+      .filter((label): label is string => Boolean(label) && !isUpcomingLevel(label)),
+  ),
+].sort((a, b) => Number(b.slice(1)) - Number(a.slice(1)))
 
 export interface CitySignOption extends SegmentedOption<string> {
   kanji: string
@@ -51,7 +55,11 @@ export function useCollectionCity({
   const selected = selectedState?.account === accountKey ? selectedState.city : undefined
   const upcoming = upcomingState?.account === accountKey ? upcomingState.level : null
   const options: CitySignOption[] = cities
-    .filter((city) => open.has(city.id) || city.id === 'kobe' || stampedCities?.has(city.id))
+    .filter(
+      (city) =>
+        !isUpcomingLevel(city.jlptLevel ?? '') &&
+        (open.has(city.id) || city.id === 'kobe' || stampedCities?.has(city.id)),
+    )
     .map((city) => ({
       value: city.id,
       label: city.name,

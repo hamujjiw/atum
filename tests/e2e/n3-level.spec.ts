@@ -88,7 +88,7 @@ async function signIn(page: Page, admin: boolean, activeCity = 'fukuoka') {
 }
 
 test('domain: Simulasi N3 dan kesiapan N3 memakai 72 Paw dan terbuka sejak N3 rilis', () => {
-  expect(HIDDEN_CITIES).toEqual([])
+  for (const city of ['osaka', 'kyoto', 'nagoya']) expect(HIDDEN_CITIES).not.toContain(city)
   expect(SIMULATIONS.N3).toEqual({
     first: 97,
     last: 168,
