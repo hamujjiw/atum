@@ -8,7 +8,13 @@ import type {
 import type { ExamQuestion, ExamSection } from '@/domain/examMode'
 import { gradePawWrite, paw01, pawCorrection, pawLine, type Write } from '@/domain/paw01'
 import { gradePaw02Write, paw02, paw02Example, type Paw02Write } from '@/domain/paw02'
-import { gradeCoursePawWrite, type CoursePawWrite } from '@/domain/pawCourse'
+import {
+  coursePawWordId,
+  coursePawWords,
+  gradeCoursePawWrite,
+  type CoursePaw,
+  type CoursePawWrite,
+} from '@/domain/pawCourse'
 import { pawCourseFull as pawCourse } from '@/domain/pawCourseFull'
 import { seededRandom, shuffleIndexedChoices } from '@/domain/shuffle'
 import { localeService } from '@/services/local/localeService'
@@ -23,7 +29,7 @@ import {
   PAWS_PER_STAGE,
 } from '@/domain/pawMap'
 import { contentService } from '@/services'
-import { hasClip } from '@/services/local/voicePack'
+import { voiceSource } from '@/services/local/audioService'
 import { coursePawQuestions, paw01Questions, paw02Questions } from './pawQuestions'
 
 const PASS = 0.8
@@ -68,10 +74,11 @@ function onceEach(questions: Question[]): Question[] {
  * kota hanya yang memakai kata baru Paw itu dan pola Paw itu sendiri (`own`), bukan ulangan Paw sebelumnya.
  */
 function poolOf(id: string, steps: PoolStep[], own: readonly string[] | null): Pool {
-  // Langkah utama dulu, lalu review sebagai cadangan kalimat unik (deduplikasi lintas fase tetap dijaga saat perakitan).
+  // Langkah utama dulu, lalu review, lalu fallback kartu/drill sebagai cadangan terakhir.
   const ordered = [
-    ...steps.filter((step) => step.key !== 'review'),
+    ...steps.filter((step) => step.key !== 'review' && step.key !== 'fallback'),
     ...steps.filter((step) => step.key === 'review'),
+    ...steps.filter((step) => step.key === 'fallback'),
   ]
   const tagged = ordered.flatMap((step) =>
     step.questions.map((question, index) => ({
@@ -94,7 +101,11 @@ function poolOf(id: string, steps: PoolStep[], own: readonly string[] | null): P
     listen,
     read,
     fill,
-    kanji: read.filter(isKanjiCard),
+    kanji: onceEach(
+      tagged
+        .map((entry) => entry.question)
+        .filter((question) => question.type === 'L03' && isKanjiCard(question)),
+    ),
     sentences: tagged.filter(
       ({ question, patterns }) =>
         keptSet.has(question) &&
@@ -109,6 +120,133 @@ function poolOf(id: string, steps: PoolStep[], own: readonly string[] | null): P
 const sentencePatterns = new Map<string, (string | null)[]>()
 /** Pola kalimat yang dipakai satu soal bank Paw, untuk pemeriksaan cakupan ujian kota. */
 export const patternsOfQuestion = (id: string) => sentencePatterns.get(id) ?? []
+
+const local = (text: { id: string; en: string }) => text[localeService.locale]
+
+const SENTENCE_END =
+  /(?:[。？?！!]|です|ます|ません|でした|ました|ませんでした|か|ください|ましょう)$/u
+/** Satu kalimat utuh: berakhir dengan predikat atau tanda akhir, tanpa kalimat kedua (percakapan dua baris terlalu
+ * panjang untuk satu layar ujian di 360 x 640). */
+export const isExamSentence = (jp: string) =>
+  SENTENCE_END.test(jp.trim()) && !/[。？?！!]./u.test(jp.trim())
+/** Catatan gloss di pilihan, misalnya "senggang (sebelum とき)", tidak boleh ada di soal ujian. */
+export const hasGloss = (choices: readonly string[]) =>
+  choices.some((choice) => /[()（）]|\s\/\s/.test(choice))
+const textOf = (question: Question) =>
+  question.type === 'L02' ? question.audioText : question.type === 'L03' ? question.prompt.jp : ''
+
+type RawSentence = {
+  jp: string
+  meaning: { id: string; en: string }
+  pattern: string | null
+  words: string[]
+}
+
+function collectPawSentences(paw: CoursePaw): RawSentence[] {
+  const byJp = new Map<string, RawSentence>()
+  const add = (
+    jp: string | undefined,
+    meaning: { id: string; en: string } | undefined,
+    pattern: string | null | undefined,
+    words: readonly string[] | undefined,
+  ) => {
+    const clean = jp?.trim() ?? ''
+    if (!clean || !meaning?.id || !meaning.en) return
+    if (!SENTENCE_END.test(clean) || hasGloss([meaning.id, meaning.en])) return
+    const prev = byJp.get(clean)
+    if (!prev || (!prev.pattern && pattern)) {
+      byJp.set(clean, {
+        jp: clean,
+        meaning,
+        pattern: pattern ?? prev?.pattern ?? null,
+        words: [...new Set([...(prev?.words ?? []), ...(words ?? [])])],
+      })
+    }
+  }
+  for (const step of paw.steps) {
+    for (const card of step.cards) {
+      if ('examples' in card) {
+        for (const example of card.examples)
+          add(example.jp, example.meaning, example.pattern ?? card.pattern, example.words)
+      }
+    }
+    for (const exercise of step.exercises) {
+      if ((exercise.kind === 'listen' || exercise.kind === 'read') && exercise.lines.length === 1) {
+        const line = exercise.lines[0]!
+        add(line.jp, line.meaning, line.pattern, line.words)
+      } else if (exercise.kind === 'drill' && exercise.type === 'L06' && exercise.tokens?.length) {
+        add(exercise.tokens.join(''), exercise.meaning, exercise.trains, exercise.words)
+      } else if (
+        exercise.kind === 'drill' &&
+        exercise.type === 'L04' &&
+        typeof exercise.choices?.[0] === 'string'
+      ) {
+        add(exercise.choices[0], exercise.meaning, exercise.trains, exercise.words)
+      }
+    }
+  }
+  return [...byJp.values()]
+}
+
+const rawSentencesByPaw = pawCourse.map(collectPawSentences)
+
+/**
+ * Cadangan soal kalimat utuh dari contoh kartu pola dan drill L06/L04 Paw itu sendiri, dipakai sesudah soal
+ * listen/read utama habis (terutama untuk Paw N4–N2 yang tidak lagi memakai dialog 2 pembicara buatan dan tahap
+ * 2 Paw yang bank kalimat utamanya terbatas).
+ */
+function fallbackStepOf(pawIndex: number): PoolStep {
+  const paw = pawCourse[pawIndex]!
+  const own = rawSentencesByPaw[pawIndex]!
+  const neighbors: RawSentence[] = []
+  for (let delta = 1; delta <= 6; delta += 1) {
+    if (pawIndex - delta >= 0) neighbors.push(...rawSentencesByPaw[pawIndex - delta]!)
+    if (pawIndex + delta < pawCourse.length) neighbors.push(...rawSentencesByPaw[pawIndex + delta]!)
+  }
+  const random = seededRandom(`exam-fb:${paw.id}`)
+  const pickDistractors = (target: RawSentence): RawSentence[] => {
+    const picked: RawSentence[] = []
+    const seenId = new Set([target.meaning.id])
+    const seenEn = new Set([target.meaning.en])
+    const targetLen = Math.max(1, target.meaning.id.length)
+    const takeFrom = (list: RawSentence[], strictLen: boolean) => {
+      const shuffled = [...list].sort(() => random() - 0.5)
+      for (const cand of shuffled) {
+        if (picked.length >= 2) break
+        if (cand.jp === target.jp || seenId.has(cand.meaning.id) || seenEn.has(cand.meaning.en))
+          continue
+        const ratio =
+          Math.max(cand.meaning.id.length, targetLen) / Math.min(cand.meaning.id.length, targetLen)
+        if (strictLen && ratio > 1.8) continue
+        seenId.add(cand.meaning.id)
+        seenEn.add(cand.meaning.en)
+        picked.push(cand)
+      }
+    }
+    takeFrom(own, true)
+    takeFrom(own, false)
+    takeFrom(neighbors, true)
+    takeFrom(neighbors, false)
+    return picked
+  }
+  const questions: Question[] = []
+  const exercises: object[] = []
+  own.forEach((entry, index) => {
+    const distractors = pickDistractors(entry)
+    if (distractors.length < 2) return
+    const choices = [entry, ...distractors].map((item) => local(item.meaning))
+    questions.push({
+      id: `fb-${index}`,
+      type: 'L03',
+      items: entry.words.filter((key) => coursePawWords[key]).map(coursePawWordId),
+      prompt: { jp: entry.jp },
+      choices,
+      answer: choices[0]!,
+    })
+    exercises.push(entry.pattern ? { lines: [{ pattern: entry.pattern }] } : {})
+  })
+  return { key: 'fallback', questions, exercises }
+}
 
 const pools = new Map<string, Pool>([
   [
@@ -135,15 +273,18 @@ const pools = new Map<string, Pool>([
       null,
     ),
   ],
-  ...pawCourse.map((paw): [string, Pool] => [
+  ...pawCourse.map((paw, pawIndex): [string, Pool] => [
     paw.id,
     poolOf(
       paw.id,
-      paw.steps.map((step) => ({
-        key: step.key,
-        questions: coursePawQuestions(paw, step),
-        exercises: step.exercises,
-      })),
+      [
+        ...paw.steps.map((step) => ({
+          key: step.key,
+          questions: coursePawQuestions(paw, step),
+          exercises: step.exercises,
+        })),
+        fallbackStepOf(pawIndex),
+      ],
       Object.keys(paw.patterns),
     ),
   ]),
@@ -241,14 +382,18 @@ function cityExam(id: string, pawIds: readonly string[]): ExamContent {
 /** Bank ujian tingkat per tahap peta: soal dengar dengan bantuan, soal baca tanpa bantuan. */
 const stageExam = ({ id, paws }: (typeof allPawStageExams)[number]): ExamContent => {
   const own = paws.map((paw) => pools.get(paw)!)
+  const listen = own.flatMap((pool) => pool.listen)
+  const read = own.flatMap((pool) => pool.read.map(bare))
+  // Diselingi supaya bank tahap selalu punya soal dengan dan tanpa bantuan meski teks dengar dan baca beririsan.
+  const mixed: Question[] = []
+  for (let i = 0; i < Math.max(listen.length, read.length); i += 1) {
+    if (listen[i]) mixed.push(listen[i]!)
+    if (read[i]) mixed.push(read[i]!)
+  }
   return {
     id,
     passScore: PASS,
-    // Paw kedua sering mengulang kalimat Paw pertama di sesinya; di bank tahap tetap sekali.
-    questions: onceEach([
-      ...own.flatMap((pool) => pool.listen),
-      ...own.flatMap((pool) => pool.read.map(bare)),
-    ]),
+    questions: onceEach(mixed),
   }
 }
 
@@ -297,7 +442,6 @@ interface WriteEntry {
   check: (value: string) => boolean
 }
 
-const local = (text: { id: string; en: string }) => text[localeService.locale]
 const pawNumber = (id: string) => Number(id.replace('paw-', ''))
 const notReview = <T extends { key: string }>(step: T) => step.key !== 'review'
 
@@ -484,20 +628,6 @@ function spread<T>(lists: T[][], count: number, random: () => number): T[] {
   return out
 }
 
-const SENTENCE_END =
-  /(?:[。？?！!]|です|ます|ません|でした|ました|ませんでした|か|ください|ましょう)$/u
-/** Kalimat utuh: berakhir tanda titik atau tanya, atau berakhir predikat sopan (です, ます, か). */
-/** Satu kalimat utuh: berakhir dengan predikat atau tanda akhir, tanpa kalimat kedua (percakapan dua baris terlalu
- * panjang untuk satu layar ujian di 360 x 640). */
-export const isExamSentence = (jp: string) =>
-  SENTENCE_END.test(jp.trim()) && !/[。？?！!]./u.test(jp.trim())
-/** Catatan gloss di pilihan, misalnya "senggang (sebelum とき)", tidak boleh ada di soal ujian. */
-export const hasGloss = (choices: readonly string[]) =>
-  choices.some((choice) => /[()（）]|\s\/\s/.test(choice))
-
-const textOf = (question: Question) =>
-  question.type === 'L02' ? question.audioText : question.type === 'L03' ? question.prompt.jp : ''
-
 /**
  * Soal kalimat fase Dengar dan Baca: kalimat Paw berpola dengan kata Paw itu sendiri (bank ujian kota) lebih dulu,
  * lalu soal Paw lain yang juga kalimat utuh. Kata lepas, nama tempat, kartu kanji, dan pilihan bergloss tidak dipakai.
@@ -508,7 +638,7 @@ const spokenOf = (question: ChoiceQuestionL03) => question.prompt.audioText ?? q
 const listenOf = (pool: Pool): Question[] => [
   ...sentencesOf(pool, 'L02'),
   ...sentencesOf(pool, 'L03').filter(
-    (question) => question.type === 'L03' && hasClip(spokenOf(question)),
+    (question) => question.type === 'L03' && voiceSource(spokenOf(question)) === 'clip',
   ),
 ]
 

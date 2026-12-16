@@ -8,6 +8,8 @@ export type PawDrill = {
   kind: 'drill'
   type: 'L02' | 'L03' | 'L04' | 'L06' | 'L09'
   words: string[]
+  /** Kunci pola kalimat yang dilatih drill (dipakai L06/L04 susunan generator sesi). */
+  trains?: string
   jp?: string
   meaning?: Text
   choices?: (string | Text)[]
