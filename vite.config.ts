@@ -104,9 +104,6 @@ export default defineConfig(({ mode }) => {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
       },
     },
-    server: {
-      host: true,
-    },
     optimizeDeps: {
       entries: ['index.html'],
     },

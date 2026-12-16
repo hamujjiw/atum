@@ -11,6 +11,9 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 
+const MAX_INT4 = 2_147_483_647
+const BATCH_SIZE = 500
+
 const filePath = process.argv[2]
 const supabaseUrl = process.env.SUPABASE_URL
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -22,28 +25,76 @@ if (!filePath || !supabaseUrl || !serviceKey) {
   process.exit(1)
 }
 
-function parseCsvLine(line) {
-  const cells = []
+let baseUrl
+try {
+  const parsed = new URL(supabaseUrl)
+  if (parsed.protocol !== 'https:' || !parsed.hostname) throw new Error('invalid')
+  baseUrl = parsed.origin + parsed.pathname.replace(/\/+$/, '')
+} catch {
+  console.error('SUPABASE_URL harus berupa URL https:// yang valid.')
+  process.exit(1)
+}
+
+function parseCsv(text) {
+  const records = []
+  let row = []
   let cur = ''
   let inQuotes = false
-  for (let i = 0; i < line.length; i += 1) {
-    const ch = line[i]
-    if (ch === '"') {
-      if (inQuotes && line[i + 1] === '"') {
-        cur += '"'
-        i += 1
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i]
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          cur += '"'
+          i += 1
+        } else {
+          inQuotes = false
+        }
       } else {
-        inQuotes = !inQuotes
+        cur += ch
       }
-    } else if (ch === ',' && !inQuotes) {
-      cells.push(cur.trim())
+    } else if (ch === '"') {
+      inQuotes = true
+    } else if (ch === ',') {
+      row.push(cur.trim())
+      cur = ''
+    } else if (ch === '\r' || ch === '\n') {
+      if (ch === '\r' && text[i + 1] === '\n') i += 1
+      row.push(cur.trim())
+      if (row.some((cell) => cell.length > 0)) records.push(row)
+      row = []
       cur = ''
     } else {
       cur += ch
     }
   }
-  cells.push(cur.trim())
-  return cells
+  if (inQuotes) {
+    throw new Error('Berkas CSV memiliki tanda kutip yang tidak ditutup.')
+  }
+  row.push(cur.trim())
+  if (row.some((cell) => cell.length > 0)) records.push(row)
+  return records
+}
+
+function parseAmount(value) {
+  const cleaned = String(value ?? '').replace(/[^\d.,-]/g, '')
+  if (!cleaned || cleaned.startsWith('-')) return null
+  let normalized
+  if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(cleaned)) {
+    normalized = cleaned.replace(/\./g, '').replace(',', '.')
+  } else if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(cleaned)) {
+    normalized = cleaned.replace(/,/g, '')
+  } else if (/^\d+(,\d+)?$/.test(cleaned)) {
+    normalized = cleaned.replace(',', '.')
+  } else if (/^\d+(\.\d+)?$/.test(cleaned)) {
+    normalized = cleaned
+  } else {
+    return null
+  }
+  const num = Number(normalized)
+  if (!Number.isFinite(num) || num < 0 || num > MAX_INT4) return null
+  const rounded = Math.round(num)
+  return rounded > MAX_INT4 ? null : rounded
 }
 
 function maskIfEmail(value) {
@@ -60,13 +111,19 @@ function maskIfEmail(value) {
 }
 
 const raw = readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '')
-const lines = raw.split(/\r?\n/).filter((line) => line.trim().length > 0)
-if (lines.length < 2) {
+let records
+try {
+  records = parseCsv(raw)
+} catch (error) {
+  console.error(error instanceof Error ? error.message : String(error))
+  process.exit(1)
+}
+if (records.length < 2) {
   console.error('Berkas CSV kosong atau hanya berisi header.')
   process.exit(1)
 }
 
-const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase())
+const headers = records[0].map((h) => h.toLowerCase())
 const col = (...names) => headers.findIndex((h) => names.some((n) => h.includes(n)))
 
 const idIdx = col('id', 'reference', 'order')
@@ -82,19 +139,14 @@ if (dateIdx < 0 || grossIdx < 0) {
 }
 
 const rows = []
-for (let i = 1; i < lines.length; i += 1) {
-  const cells = parseCsvLine(lines[i])
+for (let i = 1; i < records.length; i += 1) {
+  const cells = records[i]
   const parsedDate = Date.parse(cells[dateIdx] ?? '')
-  const amountRaw = Math.max(
-    0,
-    Math.round(Number(String(cells[grossIdx] ?? '').replace(/[^\d.-]/g, ''))),
-  )
-  if (Number.isNaN(parsedDate) || amountRaw <= 0) continue
+  const amountRaw = parseAmount(cells[grossIdx])
+  if (Number.isNaN(parsedDate) || amountRaw === null || amountRaw <= 0) continue
 
-  const amountNet =
-    netIdx >= 0
-      ? Math.max(0, Math.round(Number(String(cells[netIdx] ?? '').replace(/[^\d.-]/g, ''))))
-      : amountRaw
+  const parsedNet = netIdx >= 0 ? parseAmount(cells[netIdx]) : null
+  const amountNet = parsedNet !== null && parsedNet > 0 ? parsedNet : amountRaw
   const supporter = maskIfEmail(nameIdx >= 0 ? cells[nameIdx] : '')
   const message = msgIdx >= 0 ? String(cells[msgIdx] ?? '').slice(0, 500) : ''
   const iso = new Date(parsedDate).toISOString()
@@ -107,7 +159,7 @@ for (let i = 1; i < lines.length; i += 1) {
     saweria_id: saweriaId.slice(0, 120),
     supporter_label: supporter,
     amount_raw: amountRaw,
-    amount_net: amountNet || amountRaw,
+    amount_net: amountNet,
     currency: 'IDR',
     message,
     donated_at: iso,
@@ -115,20 +167,32 @@ for (let i = 1; i < lines.length; i += 1) {
   })
 }
 
-const res = await fetch(`${supabaseUrl}/rest/v1/saweria_donations?on_conflict=saweria_id`, {
-  method: 'POST',
-  headers: {
-    apikey: serviceKey,
-    Authorization: `Bearer ${serviceKey}`,
-    'Content-Type': 'application/json',
-    Prefer: 'resolution=ignore-duplicates',
-  },
-  body: JSON.stringify(rows),
-})
+if (rows.length === 0) {
+  console.log('Tidak ada baris dukungan Saweria yang valid untuk diimpor.')
+  process.exit(0)
+}
 
-if (!res.ok) {
-  console.error('Gagal mengimpor:', res.status, await res.text())
-  process.exit(1)
+for (let i = 0; i < rows.length; i += BATCH_SIZE) {
+  const batch = rows.slice(i, i + BATCH_SIZE)
+  const res = await fetch(`${baseUrl}/rest/v1/saweria_donations?on_conflict=saweria_id`, {
+    method: 'POST',
+    headers: {
+      apikey: serviceKey,
+      Authorization: `Bearer ${serviceKey}`,
+      'Content-Type': 'application/json',
+      Prefer: 'resolution=ignore-duplicates',
+    },
+    body: JSON.stringify(batch),
+  })
+
+  if (!res.ok) {
+    console.error(
+      `Gagal mengimpor batch ${Math.floor(i / BATCH_SIZE) + 1}:`,
+      res.status,
+      await res.text(),
+    )
+    process.exit(1)
+  }
 }
 
 console.log(`Selesai mengimpor ${rows.length} baris dukungan Saweria (duplikat dilewati otomatis).`)
