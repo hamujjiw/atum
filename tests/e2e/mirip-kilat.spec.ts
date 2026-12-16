@@ -307,3 +307,110 @@ test('ukuran huruf kartu Pasangkan seragam saat mencampur kata 1 huruf kana dan 
     expect(measured[0]!.fontSize).toBe(22)
   }
 })
+
+test('kilat 1 menit: layar mulai terpusat di desktop 1440x900 dan audio suara tidak pernah tumpang tindih', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.addInitScript(() => {
+    localStorage.setItem('atum:pref:adminAllLearned', 'true')
+    const tracker = { active: new Set<AudioBufferSourceNode>(), max: 0, starts: 0 }
+    ;(window as unknown as { __flashVoice?: typeof tracker }).__flashVoice = tracker
+    const origStart = AudioBufferSourceNode.prototype.start
+    const origStop = AudioBufferSourceNode.prototype.stop
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      if ((this.buffer?.length ?? 0) > 1) {
+        tracker.starts += 1
+        tracker.active.add(this)
+        if (tracker.active.size > tracker.max) tracker.max = tracker.active.size
+        this.addEventListener('ended', () => tracker.active.delete(this), { once: true })
+      }
+      return origStart.apply(this, args)
+    }
+    AudioBufferSourceNode.prototype.stop = function (...args) {
+      tracker.active.delete(this)
+      return origStop.apply(this, args)
+    }
+  })
+
+  const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email', uid: 'admin-flash-audit', admin: true }
+  if (!state.user) throw new Error('Akun uji belum ada')
+  state.user.settings.autoAudio = true
+  state.user.settings.sfx = true
+  await seedAccount(page, state)
+
+  for (const route of ['/kana/kilat/hira', '/ulangan/kilat']) {
+    await page.goto(route)
+    await expect(page.getByRole('button', { name: 'Mulai', exact: true })).toBeVisible()
+    await settled(page)
+
+    const layout = await page.evaluate(() => {
+      const card = document
+        .querySelector<HTMLElement>('section[aria-labelledby]')!
+        .getBoundingClientRect()
+      const dock = document
+        .querySelector<HTMLElement>('[class*="introDock"]')!
+        .getBoundingClientRect()
+      const top = document
+        .querySelector<HTMLElement>('[class*="introTop"]')
+        ?.getBoundingClientRect()
+      const blockTop = top ? top.top : card.top
+      return {
+        above: blockTop,
+        below: window.innerHeight - dock.bottom,
+        cardLeft: card.left,
+        cardWidth: card.width,
+        dockLeft: dock.left,
+        dockWidth: dock.width,
+        topLeft: top?.left ?? card.left,
+        topWidth: top?.width ?? card.width,
+      }
+    })
+    expect(
+      Math.abs(layout.above - layout.below),
+      `${route}: ${JSON.stringify(layout)}`,
+    ).toBeLessThanOrEqual(8)
+    expect(Math.round(layout.cardWidth), route).toBe(440)
+    expect(Math.abs(layout.cardLeft - layout.dockLeft), route).toBeLessThanOrEqual(1)
+    expect(Math.abs(layout.cardLeft - layout.topLeft), route).toBeLessThanOrEqual(1)
+
+    await page.evaluate(() => {
+      const tracker = (
+        window as unknown as {
+          __flashVoice?: { active: Set<AudioBufferSourceNode>; max: number; starts: number }
+        }
+      ).__flashVoice
+      if (tracker) {
+        tracker.active.clear()
+        tracker.max = 0
+        tracker.starts = 0
+      }
+    })
+
+    await page.getByRole('button', { name: 'Mulai', exact: true }).click()
+    for (let i = 0; i < 6; i += 1) {
+      const choice = page
+        .getByRole('group', { name: 'Jawabanmu', exact: true })
+        .getByRole('button')
+        .first()
+      await expect(choice).toBeVisible()
+      await page.waitForTimeout(180)
+      await choice.click()
+      await page.waitForTimeout(360)
+    }
+
+    const audio = await page.evaluate(() => {
+      const tracker = (
+        window as unknown as {
+          __flashVoice?: { active: Set<AudioBufferSourceNode>; max: number; starts: number }
+        }
+      ).__flashVoice
+      return { max: tracker?.max ?? 0, starts: tracker?.starts ?? 0 }
+    })
+    expect(
+      audio.max,
+      `${route}: audio tumpang tindih (${JSON.stringify(audio)})`,
+    ).toBeLessThanOrEqual(1)
+  }
+})

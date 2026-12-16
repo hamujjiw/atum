@@ -1,5 +1,6 @@
 import { expect, test } from './base.ts'
 import { emptyCloset } from '../../src/domain/closet.ts'
+import { applyStudied } from '../../src/domain/goals.ts'
 import {
   mergeAccountState,
   mergeLesson,
@@ -176,4 +177,38 @@ test('gabung sinkron: melepas kostum tidak boleh ditarik balik dari server, dan 
   expect(
     mergeAccountState(adminEmpty, adminWearing, { preferMine: true }).user!.closet!.wear,
   ).toBeUndefined()
+})
+
+test('streak: tanggal mundur tidak mereset rangkaian, dan sinkron hari berurutan menyambungkan streak 1', () => {
+  const before = {
+    xpTotal: 100,
+    lessonsCompleted: 5,
+    streakCurrent: 4,
+    streakLongest: 4,
+    lastGoalDate: '2026-12-16',
+    timezone: 'Asia/Jakarta',
+    restBank: 1,
+    restEarn: 2,
+    restDates: [],
+  }
+  expect(applyStudied(before, '2026-12-15')).toBe(before)
+
+  const yesterday = account((state) => {
+    Object.assign(state.user!.stats, {
+      streakCurrent: 4,
+      streakLongest: 4,
+      lastGoalDate: '2026-12-15',
+    })
+  })
+  const todayReset = account((state) => {
+    Object.assign(state.user!.stats, {
+      streakCurrent: 1,
+      streakLongest: 1,
+      lastGoalDate: '2026-12-16',
+    })
+  })
+  const merged = mergeAccountState(todayReset, yesterday, { preferMine: true }).user!.stats
+  expect(merged.streakCurrent).toBe(5)
+  expect(merged.streakLongest).toBe(5)
+  expect(merged.lastGoalDate).toBe('2026-12-16')
 })
