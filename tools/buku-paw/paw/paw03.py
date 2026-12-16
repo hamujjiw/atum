@@ -83,13 +83,13 @@ BOOK = Book(
             ('Tanaka', 'これはじしょです'),
             ('Rina', 'どの本ですか'),
             ('Tanaka', 'この本です'),
-            ('Rina', '消しゴムはどれですか'),
-            ('Tanaka', 'そのペンはボールペンです'),
+            ('Rina', 'これは何ですか'),
+            ('Tanaka', 'それはえんぴつです'),
         ],
         'questions': [
             ask('Benda apa yang dipegang Tanaka di awal percakapan?', 'Kamus (じしょ).'),
             ask('Kenapa Rina memakai それ di baris pertama sedangkan Tanaka menjawab これ?', 'Bendanya dekat Tanaka, jadi bagi Rina itu それ dan bagi Tanaka itu これ.'),
-            ask('Buku yang ditunjuk Tanaka di baris keempat dekat siapa?', 'Dekat Tanaka sendiri, karena ia memakai この本.'),
+            ask('Di akhir percakapan, pensilnya dekat siapa, Rina atau Tanaka? Dari kata mana kamu tahu?', 'Dekat Rina. Rina bertanya dengan これ dan Tanaka menjawab dengan それ.'),
         ],
     },
     culture=[

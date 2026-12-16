@@ -90,6 +90,7 @@ _CLIPS_CACHE = None
 _STROKES_CACHE = None
 _GLOSSARY_CACHE = None
 _GLOSSARY_LONGEST = 1
+_KANJI_READINGS_CACHE = None
 _ASSET_CACHE = {}
 _CAT_CACHE = {}
 _FONT_CACHE = {}
@@ -722,6 +723,99 @@ def esc(value):
     return html.escape(value, quote=False)
 
 
+_VOICED = {
+    'か': ('が',), 'き': ('ぎ',), 'く': ('ぐ',), 'け': ('げ',), 'こ': ('ご',),
+    'さ': ('ざ',), 'し': ('じ',), 'す': ('ず',), 'せ': ('ぜ',), 'そ': ('ぞ',),
+    'た': ('だ',), 'ち': ('ぢ', 'じ'), 'つ': ('づ', 'ず'), 'て': ('で',), 'と': ('ど',),
+    'は': ('ば', 'ぱ'), 'ひ': ('び', 'ぴ'), 'ふ': ('ぶ', 'ぷ'), 'へ': ('べ', 'ぺ'), 'ほ': ('ぼ', 'ぽ'),
+}
+
+
+def _kata_to_hira(text):
+    return ''.join(chr(ord(ch) - 0x60) if '\u30a1' <= ch <= '\u30f6' else ch for ch in text)
+
+
+def _get_kanji_readings():
+    """Peta bacaan on/kun tiap kanji dari content/items.json (selaras dengan kanjiReadingMap di readingLetters.ts)."""
+    global _KANJI_READINGS_CACHE
+    if _KANJI_READINGS_CACHE is not None:
+        return _KANJI_READINGS_CACHE
+    readings = {}
+    for item in _load('items.json'):
+        if item.get('type') != 'kanji':
+            continue
+        found = []
+        for field in (item.get('on', ''), item.get('kun', '')):
+            for raw in re.split(r'[、,・]', field):
+                cleaned = re.sub(r'[（(].*?[）)]|[.．].*$', '', raw).strip()
+                cleaned = _kata_to_hira(cleaned)
+                if cleaned and cleaned not in found:
+                    found.append(cleaned)
+        readings[item['jp']] = found
+    _KANJI_READINGS_CACHE = readings
+    return _KANJI_READINGS_CACHE
+
+
+def _reading_variants(reading):
+    """Bentuk bacaan satu kanji di dalam kata: dasar, rendaku di depan, dan っ di belakang."""
+    out = [reading]
+    seen = {reading}
+    head = reading[:1]
+    for voiced in _VOICED.get(head, ()):
+        cand = voiced + reading[1:]
+        if cand not in seen:
+            seen.add(cand)
+            out.append(cand)
+    for form in list(out):
+        if len(form) > 1 and form[-1] in 'つくちき':
+            cand = form[:-1] + 'っ'
+            if cand not in seen:
+                seen.add(cand)
+                out.append(cand)
+    return out
+
+
+def _split_kanji_run(run, reading, readings):
+    """Bagi bacaan kelompok kanji ke tiap kanjinya bila tepat ada satu pembagian cocok (port splitKanjiRun)."""
+    chars = list(run)
+    whole = [(run, reading)]
+    if len(chars) <= 1:
+        return whole
+    options = []
+    for idx, ch in enumerate(chars):
+        own = readings.get(chars[idx - 1] if idx > 0 else '') if ch == '々' else readings.get(ch)
+        if not own:
+            return whole
+        opts = []
+        seen = set()
+        for r in own:
+            for v in _reading_variants(r):
+                if v not in seen:
+                    seen.add(v)
+                    opts.append(v)
+        if not opts:
+            return whole
+        options.append(opts)
+    found = []
+
+    def walk(index, rest, taken):
+        if len(found) > 1:
+            return
+        if index == len(chars):
+            if not rest:
+                found.append(taken)
+            return
+        for opt in options[index]:
+            if rest.startswith(opt):
+                walk(index + 1, rest[len(opt):], taken + [opt])
+
+    walk(0, _kata_to_hira(reading), [])
+    if len(found) != 1:
+        return whole
+    only = found[0]
+    return [(chars[i], only[i]) for i in range(len(chars))]
+
+
 def _furigana_parts(word, kana):
     """Bagi kata berkanji jadi potongan (teks, bacaan_or_None), sama seperti hints.ts."""
     runs = KANJI_RUN.findall(word)
@@ -742,25 +836,109 @@ def _furigana_parts(word, kana):
     return out
 
 
+def _furi_atoms(text, learned):
+    """Pecah teks utuh jadi daftar atom `(start, end, teks, bacaan_or_None)` memakai pembacaan per-kanji (G36/G45).
+
+    Kanji yang sudah dipelajari mendapat `bacaan=None` (tetap polos), sedangkan kanji belum dipelajari
+    mendapat bacaan per hurufnya (port `unreadKanjiPartsFor` dari src/domain/readingLetters.ts), dan jatuh ke
+    ruby gabungan hanya untuk bacaan yang tidak bisa dibagi (mis. jukujikun 今日/大人).
+    """
+    if not KANJI.search(text):
+        return [(i, i + 1, ch, None) for i, ch in enumerate(text)]
+    gloss, _ = _get_glossary()
+    readings = _get_kanji_readings()
+    atoms = []
+    offset = 0
+    for seg, is_known in tokenize_jp(text):
+        seg_len = len(seg)
+        if KANJI.search(seg) and is_known and gloss.get(seg):
+            pos = offset
+            for part, reading in _furigana_parts(seg, gloss[seg]):
+                if not reading:
+                    for ch in part:
+                        atoms.append((pos, pos + 1, ch, None))
+                        pos += 1
+                    continue
+                chars = list(part)
+
+                def _is_known(ch, idx):
+                    if not KANJI.search(ch):
+                        return True
+                    target = chars[idx - 1] if (ch == '々' and idx > 0) else ch
+                    return target in learned
+
+                if all(_is_known(ch, i) for i, ch in enumerate(chars)):
+                    for ch in part:
+                        atoms.append((pos, pos + 1, ch, None))
+                        pos += 1
+                    continue
+                split = _split_kanji_run(part, reading, readings)
+                p_off = 0
+                for piece, kana in split:
+                    piece_chars = list(piece)
+                    piece_known = all(_is_known(ch, p_off + j) for j, ch in enumerate(piece_chars))
+                    p_off += len(piece_chars)
+                    if piece_known:
+                        for ch in piece:
+                            atoms.append((pos, pos + 1, ch, None))
+                            pos += 1
+                    else:
+                        atoms.append((pos, pos + len(piece), piece, kana))
+                        pos += len(piece)
+        else:
+            pos = offset
+            for ch in seg:
+                atoms.append((pos, pos + 1, ch, None))
+                pos += 1
+        offset += seg_len
+    return atoms
+
+
+def _render_atoms(atoms):
+    """Gabungkan atom berurutan (polos dengan polos, ruby belum dipelajari dengan ruby) lalu render HTML."""
+    merged = []
+    for txt, reading in atoms:
+        if merged and merged[-1][1] and reading:
+            prev_t, prev_r = merged[-1]
+            merged[-1] = (prev_t + txt, prev_r + reading)
+        elif merged and not merged[-1][1] and not reading:
+            prev_t, _ = merged[-1]
+            merged[-1] = (prev_t + txt, None)
+        else:
+            merged.append((txt, reading))
+    out = []
+    for txt, reading in merged:
+        if reading:
+            out.append(f'<ruby>{esc(txt)}<rt>{esc(reading)}</rt></ruby>')
+        else:
+            out.append(esc(txt))
+    return ''.join(out)
+
+
+def _render_slice(full_atoms, start, end, learned):
+    """Render rentang `[start, end)` dari atom kalimat utuh agar potongan kata (mis. 暑かった dari 暑かったです) menjaga bacaannya."""
+    if start >= end:
+        return ''
+    selected = []
+    for a_start, a_end, txt, reading in full_atoms:
+        if a_end <= start or a_start >= end:
+            continue
+        if a_start >= start and a_end <= end:
+            selected.append((txt, reading))
+        else:
+            # Potongan jatuh di tengah satu satuan tak terbagi (mis. jukujikun): jatuh ke pembacaan potongan itu.
+            clipped = txt[max(0, start - a_start) : min(a_end, end) - a_start]
+            for _, _, c_txt, c_r in _furi_atoms(clipped, learned):
+                selected.append((c_txt, c_r))
+    return _render_atoms(selected)
+
+
 def furi_inner(text, learned):
-    """Teks Jepang → HTML isi (tanpa span luar): kanji yang belum dipelajari diberi <ruby> (G36/G45)."""
+    """Teks Jepang → HTML isi (tanpa span luar): kanji yang belum dipelajari diberi <ruby> per kanji (G36/G45)."""
     if not KANJI.search(text):
         return esc(text)
-    gloss, _ = _get_glossary()
-    out = []
-    for seg, is_known in tokenize_jp(text):
-        if KANJI.search(seg) and is_known and gloss.get(seg):
-            if all(ch in learned for ch in KANJI.findall(seg)):
-                out.append(esc(seg))
-            else:
-                for part, reading in _furigana_parts(seg, gloss[seg]):
-                    if reading and any(ch not in learned for ch in KANJI.findall(part)):
-                        out.append(f'<ruby>{esc(part)}<rt>{esc(reading)}</rt></ruby>')
-                    else:
-                        out.append(esc(part))
-        else:
-            out.append(esc(seg))
-    return ''.join(out)
+    atoms = _furi_atoms(text, learned)
+    return _render_atoms([(txt, reading) for _, _, txt, reading in atoms])
 
 
 def rich(text, learned=None):
@@ -919,14 +1097,28 @@ class Renderer:
             hint = f' <span class="hint-inline">({self._rich(item.hint)})</span>' if item.hint else ''
             lead = self._rich(item.lead) + ' ' if item.lead else ''
             ends_p = after.endswith(('。', '？', '！', '?', '!')) or (not after and item.answer.endswith(('。', '？', '！', '?', '!')))
-            after_p = after if ends_p else after + '。'
-            return f'{lead}{self._ja(before)}{blank(len(item.answer))}{self._ja(after_p)}{hint}', self._ja(item.answer)
+            # Selesaikan bacaan pada kalimat utuh dulu supaya potongan kata (mis. 暑かった dari 暑かったです) menjaga furigananya.
+            atoms = _furi_atoms(sentence, self.learned)
+            left = len(before)
+            right = left + len(item.answer)
+            before_html = f'<span class="jp" lang="ja">{_render_slice(atoms, 0, left, self.learned)}</span>'
+            answer_html = f'<span class="jp" lang="ja">{_render_slice(atoms, left, right, self.learned)}</span>'
+            after_inner = _render_slice(atoms, right, len(sentence), self.learned) + ('' if ends_p else '。')
+            after_html = f'<span class="jp" lang="ja">{after_inner}</span>'
+            return f'{lead}{before_html}{blank(len(item.answer))}{after_html}{hint}', answer_html
         if isinstance(item, Write):
             lead = self._rich(item.lead) + ' ' if item.lead else ''
             return f'{lead}{self._rich(item.prompt)} {answer_rows(item.sentence)}', self._ja(end_punct(item.sentence))
         if isinstance(item, Order):
-            shown = ' ／ '.join(_shuffle(item.parts))
-            return f'Susun jadi kalimat: {self._ja(shown)} {answer_rows(item.sentence)}', self._ja(end_punct(item.sentence))
+            sentence = norm(item.sentence)
+            atoms = _furi_atoms(sentence, self.learned)
+            part_htmls = []
+            pos = 0
+            for part in item.parts:
+                part_htmls.append(_render_slice(atoms, pos, pos + len(part), self.learned))
+                pos += len(part)
+            shown_html = ' ／ '.join(_shuffle(part_htmls))
+            return f'Susun jadi kalimat: <span class="jp" lang="ja">{shown_html}</span> {answer_rows(item.sentence)}', self._ja(end_punct(item.sentence))
         if isinstance(item, Read):
             meaning = m.meaning(item.sentence)
             return (f'<b>Baca</b>: {self._ja(end_punct(item.sentence))} Artinya: <span class="line"></span>',
