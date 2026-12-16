@@ -491,10 +491,7 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
           />
           <circle cx="44" cy="31" r="2.2" />
         </g>
-        <path
-          className={styles.skyTorii}
-          d="M72 59V41L80 37H124L132 41V59Z"
-        />
+        <path className={styles.skyTorii} d="M72 59V41L80 37H124L132 41V59Z" />
         <path
           className={styles.skyWindow}
           d="M78 44H83V49H78ZM88 44H93V49H88ZM98 44H103V49H98ZM108 44H113V49H108ZM118 44H123V49H118Z"
@@ -527,14 +524,8 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
     right: (
       <>
         <circle className={styles.skySun} cx="28" cy="24" r="11" />
-        <path
-          className={styles.skyBack}
-          d="M14 59C14 40 24 28 36 22C34 36 36 48 40 59Z"
-        />
-        <path
-          className={styles.skyCity}
-          d="M48 59L53 12H67L72 59ZM56 12V7H64V12Z"
-        />
+        <path className={styles.skyBack} d="M14 59C14 40 24 28 36 22C34 36 36 48 40 59Z" />
+        <path className={styles.skyCity} d="M48 59L53 12H67L72 59ZM56 12V7H64V12Z" />
         <path
           className={styles.skyWindow}
           d="M56 18H64V20H56ZM55 25H65V27H55ZM55 32H65V34H55ZM54 39H66V41H54ZM54 46H66V48H54Z"
@@ -573,10 +564,7 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
           className={styles.skyBack}
           d="M0 64V44H16V34H30V44H42V30H56V46H74V16H88V28H98V16H112V46H126V32H142V44H156V26H172V42H186V36H200V64Z"
         />
-        <path
-          className={styles.skyCity}
-          d="M68 64V34H118V64Z"
-        />
+        <path className={styles.skyCity} d="M68 64V34H118V64Z" />
         <path
           className={styles.skyWindow}
           d="M78 21H84V24H78ZM102 21H108V24H102ZM74 40H78V43H74ZM84 40H88V43H84ZM98 40H102V43H98ZM108 40H112V43H108ZM74 48H78V51H74ZM84 48H88V51H84ZM98 48H102V51H98ZM108 48H112V51H108ZM160 32H164V35H160ZM160 39H164V42H160Z"
@@ -593,10 +581,7 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
         <g className={styles.skyCity}>
           <path d="M64 59L70 16H74L80 59H76L72 28L68 59ZM67 28H77V31H67ZM69 18H75V20H69ZM71 16V4H73V16Z" />
         </g>
-        <path
-          className={styles.skyWindow}
-          d="M31 22H35V23.5H31ZM69 29H75V30.5H69Z"
-        />
+        <path className={styles.skyWindow} d="M31 22H35V23.5H31ZM69 29H75V30.5H69Z" />
         <path className={styles.skySea} d="M0 59Q24 57 48 59T96 59V64H0Z" />
       </>
     ),

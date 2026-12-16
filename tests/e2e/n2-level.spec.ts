@@ -130,10 +130,10 @@ test('admin dapat membuka pelajaran Yokohama (Paw 169), Tokyo (Paw 216), serta t
   await expectNoHorizontalScroll(page)
 
   await page.goto('/tiket/yokohama')
-  await expect(page.getByRole('heading', { name: /Yokohama/ })).toBeVisible()
+  await expect(page.getByText('Tes tiket ke Yokohama', { exact: true })).toBeVisible()
   await expectNoHorizontalScroll(page)
 
   await page.goto('/tiket/tokyo')
-  await expect(page.getByRole('heading', { name: /Tokyo/ })).toBeVisible()
+  await expect(page.getByText('Tes tiket ke Tokyo', { exact: true })).toBeVisible()
   await expectNoHorizontalScroll(page)
 })

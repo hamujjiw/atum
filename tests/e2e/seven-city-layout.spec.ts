@@ -81,13 +81,16 @@ test('7 kota (admin): 6 layar dikelompokkan per level JLPT tanpa menumpuk di HP 
     await expect(page.getByRole('button', { name: /Papan stasiun Fukuoka/ })).toHaveCount(0)
     await expectNoHorizontalScroll(page)
 
-    // 5. Latihan Ujian Tahap: tab level N5 / N4 / N3 di kartu latihan.
+    // 5. Latihan Ujian Tahap: tab level N5 / N4 / N3 / N2 di kartu latihan (bawaannya level tertinggi yang terbuka, N2).
     await page.goto('/ulangan')
     await page.getByRole('radio', { name: 'Ujian', exact: true }).click()
     const practiceCard = page.getByRole('region', { name: 'Latihan ujian tahap' })
     await expect(practiceCard.getByRole('radio', { name: 'N5', exact: true })).toBeVisible()
     await expect(practiceCard.getByRole('radio', { name: 'N4', exact: true })).toBeVisible()
     await expect(practiceCard.getByRole('radio', { name: 'N3', exact: true })).toBeVisible()
+    await expect(practiceCard.getByRole('radio', { name: 'N2', exact: true })).toBeVisible()
+    await expect(practiceCard.getByText(/^Yokohama ·/)).toBeVisible()
+    await practiceCard.getByRole('radio', { name: 'N3', exact: true }).click()
     await expect(practiceCard.getByText(/^Osaka ·/)).toBeVisible()
     await expect(practiceCard.getByText(/^Fukuoka ·/)).toHaveCount(0)
     await expectNoHorizontalScroll(page)
