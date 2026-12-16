@@ -10,19 +10,19 @@
       "key": "keiji",
       "jp": "けいじ",
       "meaning": {
-        "id": "papan pengumuman",
+        "id": "pengumuman (tempel)",
         "en": "notice, bulletin"
       },
       "spellings": ["掲示"]
     },
     {
-      "key": "denpa",
-      "jp": "でんぱ",
+      "key": "henshuu",
+      "jp": "へんしゅう",
       "meaning": {
-        "id": "penyebaran informasi",
-        "en": "propagation, spread"
+        "id": "penyuntingan",
+        "en": "editing"
       },
-      "spellings": ["伝播"]
+      "spellings": ["編集"]
     },
     {
       "key": "dokusha",
@@ -32,6 +32,33 @@
         "en": "reader"
       },
       "spellings": ["読者"]
+    },
+    {
+      "key": "midashi",
+      "jp": "みだし",
+      "meaning": {
+        "id": "tajuk berita, judul",
+        "en": "headline"
+      },
+      "spellings": ["見出し"]
+    },
+    {
+      "key": "genkou",
+      "jp": "げんこう",
+      "meaning": {
+        "id": "naskah berita",
+        "en": "manuscript, draft"
+      },
+      "spellings": ["原稿"]
+    },
+    {
+      "key": "koudoku",
+      "jp": "こうどく",
+      "meaning": {
+        "id": "berlangganan bacaan",
+        "en": "subscription"
+      },
+      "spellings": ["購読"]
     },
     {
       "key": "senden",
@@ -59,6 +86,42 @@
         "en": "topic of talk"
       },
       "spellings": ["話題"]
+    },
+    {
+      "key": "tokushuu",
+      "jp": "とくしゅう",
+      "meaning": {
+        "id": "liputan khusus",
+        "en": "special feature"
+      },
+      "spellings": ["特集"]
+    },
+    {
+      "key": "rensai",
+      "jp": "れんさい",
+      "meaning": {
+        "id": "rubrik berseri",
+        "en": "serialization"
+      },
+      "spellings": ["連載"]
+    },
+    {
+      "key": "shuukanshi",
+      "jp": "しゅうかんし",
+      "meaning": {
+        "id": "majalah mingguan",
+        "en": "weekly magazine"
+      },
+      "spellings": ["週刊誌"]
+    },
+    {
+      "key": "choukan",
+      "jp": "ちょうかん",
+      "meaning": {
+        "id": "koran edisi pagi",
+        "en": "morning newspaper"
+      },
+      "spellings": ["朝刊"]
     }
   ],
   "carriers": [
@@ -81,10 +144,10 @@
       "reading": "し"
     },
     {
-      "char": "播",
-      "word": "denpa",
-      "jp": "伝播",
-      "reading": "ぱ"
+      "char": "編",
+      "word": "henshuu",
+      "jp": "編集",
+      "reading": "へん"
     },
     {
       "char": "宣",
@@ -118,10 +181,13 @@
       },
       "cards": [
         {
-          "words": ["denpa", "keiji"]
+          "words": ["henshuu", "keiji"]
         },
         {
-          "words": ["dokusha"]
+          "words": ["dokusha", "midashi", "genkou"]
+        },
+        {
+          "words": ["koudoku"]
         },
         {
           "pattern": "to-sarete-iru",
@@ -142,11 +208,11 @@
             },
             {
               "pattern": "to-sarete-iru",
-              "words": ["bunka", "denpa", "magazine", "book", "taisetsu"],
-              "jp": "文化の伝播には雑誌や本が大切だとされています",
+              "words": ["magazine", "book", "henshuu", "teinei", "kakunin", "hitsuyou"],
+              "jp": "雑誌や本の編集にはていねいな確認が必要だとされています",
               "meaning": {
-                "id": "Buku dan majalah dianggap penting bagi budaya.",
-                "en": "Books and magazines are seen as key for culture."
+                "id": "Penyuntingan majalah dan buku dianggap perlu pengecekan teliti.",
+                "en": "Editing magazines and books is regarded as needing careful checks."
               }
             }
           ],
@@ -176,14 +242,14 @@
           "kind": "write",
           "target": "to-sarete-iru",
           "prompt": {
-            "id": "Katakan: buku dan majalah dianggap penting bagi budaya.",
-            "en": "Say: books and magazines are seen as key for culture."
+            "id": "Katakan: penyuntingan majalah dan buku dianggap perlu pengecekan teliti.",
+            "en": "Say: editing magazines and books is regarded as needing careful checks."
           },
           "accept": [
-            "^(?:ぶんか|文化)の(?:でんぱ|伝播)には(?:ざっし|雑誌)や(?:ほん|本)が(?:たいせつ|大切)だとされています$"
+            "^(?:ざっし|雑誌)や(?:ほん|本)の(?:へんしゅう|編集)には(?:ていねい|丁寧)な(?:かくにん|確認)が(?:ひつよう|必要)だとされています$"
           ],
-          "example": "文化の伝播には雑誌や本が大切だとされています",
-          "words": ["bunka", "denpa", "magazine", "book", "taisetsu"]
+          "example": "雑誌や本の編集にはていねいな確認が必要だとされています",
+          "words": ["magazine", "book", "henshuu", "teinei", "kakunin", "hitsuyou"]
         },
         {
           "key": "s2-write-3",
@@ -202,25 +268,25 @@
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["keiji", "denpa", "dokusha"]
+          "words": ["keiji", "henshuu", "dokusha", "midashi", "genkou", "koudoku"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["denpa"],
-          "jp": "伝播",
+          "words": ["henshuu"],
+          "jp": "編集",
           "choices": [
             {
-              "id": "penyebaran informasi",
-              "en": "propagation, spread"
+              "id": "penyuntingan",
+              "en": "editing"
             },
             {
-              "id": "papan pengumuman",
+              "id": "pengumuman (tempel)",
               "en": "notice, bulletin"
             },
             {
-              "id": "pemuatan artikel",
-              "en": "publication"
+              "id": "peliputan berita",
+              "en": "news coverage"
             }
           ],
           "answer": 0,
@@ -233,16 +299,16 @@
           "jp": "掲示",
           "choices": [
             {
-              "id": "papan pengumuman",
+              "id": "pengumuman (tempel)",
               "en": "notice, bulletin"
             },
             {
-              "id": "penyebaran informasi",
-              "en": "propagation, spread"
+              "id": "penyuntingan",
+              "en": "editing"
             },
             {
-              "id": "artikel berita",
-              "en": "article"
+              "id": "wartawan, jurnalis",
+              "en": "reporter, journalist"
             }
           ],
           "answer": 0,
@@ -256,27 +322,27 @@
             "id": "loket layanan",
             "en": "service counter"
           },
-          "choices": ["窓口", "掲示", "伝播"],
+          "choices": ["窓口", "掲示", "編集"],
           "answer": 0,
           "key": "one-05-l04"
         },
         {
           "key": "one-06-l05",
           "kind": "match",
-          "words": ["taiou", "shouchi", "toiawase", "madoguchi"]
+          "words": ["teineigo", "uketamawaru", "henshin", "madoguchi"]
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["shinkan", "book", "next-year"],
+          "words": ["shinkan", "next-year"],
           "trains": "to-no-koto-da",
           "meaning": {
             "id": "Menurut kabar, buku terbitan baru keluar tahun depan.",
-            "en": "Word has it the new book comes out next year."
+            "en": "Word has it the new publication comes out next year."
           },
-          "before": "新刊の本は来年にでる",
+          "before": "新刊は来年でる",
           "after": "",
-          "choices": ["とのことです", "ばかりに", "ついでに"],
+          "choices": ["とのことです", "べきです", "つもりです"],
           "answer": 0,
           "key": "one-13-l09"
         },
@@ -285,30 +351,30 @@
           "type": "L04",
           "words": ["keiji"],
           "meaning": {
-            "id": "papan pengumuman",
+            "id": "pengumuman (tempel)",
             "en": "notice, bulletin"
           },
-          "choices": ["掲示", "伝播", "記事"],
+          "choices": ["掲示", "編集", "記者"],
           "answer": 0,
           "key": "one-04-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["denpa"],
-          "jp": "伝播",
+          "words": ["henshuu"],
+          "jp": "編集",
           "choices": [
             {
-              "id": "penyebaran informasi",
-              "en": "propagation, spread"
+              "id": "penyuntingan",
+              "en": "editing"
             },
             {
-              "id": "papan pengumuman",
+              "id": "pengumuman (tempel)",
               "en": "notice, bulletin"
             },
             {
-              "id": "pemuatan artikel",
-              "en": "publication"
+              "id": "peliputan berita",
+              "en": "news coverage"
             }
           ],
           "answer": 0,
@@ -325,12 +391,12 @@
               "en": "service counter"
             },
             {
-              "id": "papan pengumuman",
+              "id": "pengumuman (tempel)",
               "en": "notice, bulletin"
             },
             {
-              "id": "penyebaran informasi",
-              "en": "propagation, spread"
+              "id": "penyuntingan",
+              "en": "editing"
             }
           ],
           "answer": 0,
@@ -347,12 +413,12 @@
               "en": "reader"
             },
             {
-              "id": "papan pengumuman",
-              "en": "notice, bulletin"
+              "id": "naskah berita",
+              "en": "manuscript, draft"
             },
             {
-              "id": "buku terbitan baru",
-              "en": "new publication"
+              "id": "wartawan, jurnalis",
+              "en": "reporter, journalist"
             }
           ],
           "answer": 0,
@@ -360,54 +426,83 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["denpa"],
-          "meaning": {
-            "id": "penyebaran informasi",
-            "en": "propagation, spread"
-          },
-          "choices": ["伝播", "読者", "記事"],
+          "type": "L02",
+          "words": ["midashi"],
+          "jp": "見出し",
+          "choices": [
+            {
+              "id": "tajuk berita, judul",
+              "en": "headline"
+            },
+            {
+              "id": "naskah berita",
+              "en": "manuscript, draft"
+            },
+            {
+              "id": "wartawan, jurnalis",
+              "en": "reporter, journalist"
+            }
+          ],
           "answer": 0,
-          "key": "one-44-l04"
+          "key": "one-31-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["genkou"],
+          "jp": "げんこう",
+          "choices": [
+            {
+              "id": "naskah berita",
+              "en": "manuscript, draft"
+            },
+            {
+              "id": "tajuk berita, judul",
+              "en": "headline"
+            },
+            {
+              "id": "wartawan, jurnalis",
+              "en": "reporter, journalist"
+            }
+          ],
+          "answer": 0,
+          "key": "one-33-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["madoguchi", "toiawase", "seijitsu", "taiou", "taisetsu"],
+          "words": ["madoguchi", "taiou", "toiawase", "seijitsu", "taisetsu"],
           "trains": "ni-seyo",
           "meaning": {
-            "id": "Baik di loket maupun pesan, layanan tulus penting.",
-            "en": "At the counter or by inquiry, sincere care matters."
+            "id": "Baik penanganan di loket maupun pertanyaan layanan, menjawab dengan tulus penting.",
+            "en": "Whether counter handling or an inquiry, answering sincerely matters."
           },
           "tokens": [
             "窓口",
+            "での",
+            "対応",
             "にせよ",
             "問い合わせ",
             "にせよ、",
             "せいじつ",
-            "な",
-            "対応",
-            "が",
+            "にこたえることが",
             "大切",
             "です"
           ],
-          "distractors": ["室内"],
-          "key": "one-30-l06"
+          "distractors": ["見出し"],
+          "key": "one-35-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["safe-na", "drive-n", "every-day", "doryoku"],
-          "trains": "ni-hoka-naranai",
+          "type": "L04",
+          "words": ["dokusha"],
           "meaning": {
-            "id": "Operasi aman tak lain hasil usaha tiap hari.",
-            "en": "Safe driving is none other than daily effort."
+            "id": "pembaca",
+            "en": "reader"
           },
-          "before": "安全な運転は、毎日の努力",
-          "after": "",
-          "choices": ["にほかなりません", "つもりです", "べきです"],
+          "choices": ["読者", "げんこう", "記者"],
           "answer": 0,
-          "key": "one-43-l09"
+          "key": "one-30-l04"
         },
         {
           "kind": "drill",
@@ -421,26 +516,23 @@
           },
           "decoys": [
             {
-              "id": "pembaca",
-              "en": "reader"
+              "id": "tajuk berita, judul",
+              "en": "headline"
             }
           ],
-          "key": "one-31-l06j"
+          "key": "one-36-l06j"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["kigyou", "keiei", "sonshitsu"],
-          "trains": "uru-enai",
+          "type": "L04",
+          "words": ["midashi"],
           "meaning": {
-            "id": "Dalam manajemen usaha, kerugian bisa saja terjadi.",
-            "en": "In business management, losses can well occur."
+            "id": "tajuk berita, judul",
+            "en": "headline"
           },
-          "before": "企業の経営では、損失がおこり",
-          "after": "",
-          "choices": ["えます", "べきです", "くせです"],
+          "choices": ["見出し", "げんこう", "記者"],
           "answer": 0,
-          "key": "one-46-l09"
+          "key": "one-32-l04"
         },
         {
           "kind": "drill",
@@ -463,56 +555,89 @@
             "大切",
             "です"
           ],
-          "distractors": ["室内"],
-          "key": "one-32-l06"
+          "distractors": ["整理"],
+          "key": "one-37-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["seijitsu"],
+          "words": ["genkou"],
           "meaning": {
-            "id": "tulus, jujur",
-            "en": "sincere"
+            "id": "naskah berita",
+            "en": "manuscript, draft"
           },
-          "choices": ["せいじつ", "読者", "掲載"],
+          "choices": ["げんこう", "見出し", "記者"],
           "answer": 0,
-          "key": "one-50-l04"
+          "key": "one-34-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["koudoku"],
+          "jp": "こうどく",
+          "choices": [
+            {
+              "id": "berlangganan bacaan",
+              "en": "subscription"
+            },
+            {
+              "id": "naskah berita",
+              "en": "manuscript, draft"
+            },
+            {
+              "id": "berita kilat",
+              "en": "breaking news"
+            }
+          ],
+          "answer": 0,
+          "key": "one-59-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["henshuu"],
+          "meaning": {
+            "id": "penyuntingan",
+            "en": "editing"
+          },
+          "choices": ["編集", "こうどく", "読者"],
+          "answer": 0,
+          "key": "one-75-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["madoguchi"],
+          "jp": "窓口",
+          "choices": [
+            {
+              "id": "loket layanan",
+              "en": "service counter"
+            },
+            {
+              "id": "berlangganan bacaan",
+              "en": "subscription"
+            },
+            {
+              "id": "naskah berita",
+              "en": "manuscript, draft"
+            }
+          ],
+          "answer": 0,
+          "key": "one-76-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shinkan", "book", "next-year"],
+          "words": ["shinkan", "next-year"],
           "trains": "to-no-koto-da",
           "meaning": {
             "id": "Menurut kabar, buku terbitan baru keluar tahun depan.",
-            "en": "Word has it the new book comes out next year."
+            "en": "Word has it the new publication comes out next year."
           },
-          "tokens": ["新刊", "の", "本", "は", "来年", "にでるとのことです"],
-          "distractors": ["読者"],
-          "key": "one-61-l06"
-        },
-        {
-          "key": "one-73-l05",
-          "kind": "match",
-          "words": ["denpa", "keiji", "dokusha", "madoguchi"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bunka", "denpa", "magazine", "book", "taisetsu"],
-          "trains": "to-sarete-iru",
-          "jp": "文化の伝播には雑誌や本が大切だとされています",
-          "meaning": {
-            "id": "Buku dan majalah dianggap penting bagi budaya.",
-            "en": "Books and magazines are seen as key for culture."
-          },
-          "decoys": [
-            {
-              "id": "papan pengumuman",
-              "en": "notice, bulletin"
-            }
-          ],
-          "key": "one-62-l06j"
+          "tokens": ["新刊", "は", "来年", "でるとのことです"],
+          "distractors": ["掲示"],
+          "key": "one-60-l06"
         },
         {
           "kind": "drill",
@@ -525,44 +650,16 @@
               "en": "sincere"
             },
             {
-              "id": "pembaca",
-              "en": "reader"
+              "id": "berlangganan bacaan",
+              "en": "subscription"
             },
             {
-              "id": "pemuatan artikel",
-              "en": "publication"
+              "id": "penyuntingan",
+              "en": "editing"
             }
           ],
           "answer": 0,
-          "key": "one-75-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokohama", "kiji", "magazine", "keisai"],
-          "trains": "to-no-koto-da",
-          "meaning": {
-            "id": "Katanya artikel Yokohama dimuat di majalah.",
-            "en": "I heard the Yokohama article will run in a magazine."
-          },
-          "tokens": ["横浜", "の", "記事", "が", "雑誌", "に", "掲載", "されるとのことです"],
-          "distractors": ["室内"],
-          "alternatives": [
-            ["雑誌", "に", "横浜", "の", "記事", "が", "掲載", "されるとのことです"]
-          ],
-          "key": "one-63-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["dokusha"],
-          "meaning": {
-            "id": "pembaca",
-            "en": "reader"
-          },
-          "choices": ["読者", "掲示", "新刊"],
-          "answer": 0,
-          "key": "one-76-l04"
+          "key": "one-74-l03"
         },
         {
           "kind": "drill",
@@ -576,67 +673,11 @@
           },
           "decoys": [
             {
-              "id": "dalam ruangan",
-              "en": "indoors"
+              "id": "perapian, penataan",
+              "en": "organizing"
             }
           ],
-          "key": "one-64-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["madoguchi"],
-          "jp": "窓口",
-          "choices": [
-            {
-              "id": "loket layanan",
-              "en": "service counter"
-            },
-            {
-              "id": "pembaca",
-              "en": "reader"
-            },
-            {
-              "id": "papan pengumuman",
-              "en": "notice, bulletin"
-            }
-          ],
-          "answer": 0,
-          "key": "one-77-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["keiji"],
-          "jp": "掲示",
-          "choices": [
-            {
-              "id": "papan pengumuman",
-              "en": "notice, bulletin"
-            },
-            {
-              "id": "pembaca",
-              "en": "reader"
-            },
-            {
-              "id": "peliputan berita",
-              "en": "news coverage"
-            }
-          ],
-          "answer": 0,
-          "key": "one-80-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ryoushuusho"],
-          "meaning": {
-            "id": "kuitansi",
-            "en": "receipt"
-          },
-          "choices": ["領収書", "読者", "掲載"],
-          "answer": 0,
-          "key": "one-81-l04"
+          "key": "one-61-l06j"
         },
         {
           "kind": "drill",
@@ -649,45 +690,91 @@
               "en": "reader"
             },
             {
-              "id": "papan pengumuman",
-              "en": "notice, bulletin"
+              "id": "berlangganan bacaan",
+              "en": "subscription"
             },
             {
-              "id": "buku terbitan baru",
-              "en": "new publication"
+              "id": "berita kilat",
+              "en": "breaking news"
             }
           ],
           "answer": 0,
-          "key": "one-82-l02"
+          "key": "one-81-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokohama", "kiji", "magazine", "keisai"],
+          "trains": "to-no-koto-da",
+          "meaning": {
+            "id": "Katanya artikel Yokohama dimuat di majalah.",
+            "en": "I heard the Yokohama article will run in a magazine."
+          },
+          "tokens": ["横浜", "の", "記事", "が", "雑誌", "に", "掲載", "されるとのことです"],
+          "distractors": ["こうどく"],
+          "alternatives": [
+            ["雑誌", "に", "横浜", "の", "記事", "が", "掲載", "されるとのことです"]
+          ],
+          "key": "one-62-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["seijitsu"],
+          "meaning": {
+            "id": "tulus, jujur",
+            "en": "sincere"
+          },
+          "choices": ["せいじつ", "こうどく", "編集"],
+          "answer": 0,
+          "key": "one-80-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["houdou", "tenrankai", "seikou"],
+          "trains": "to-no-koto-da",
+          "jp": "報道によると、てんらんかいはせいこうしたとのことです",
+          "meaning": {
+            "id": "Menurut peliputan, pameran seninya berhasil.",
+            "en": "According to coverage, the exhibition succeeded."
+          },
+          "decoys": [
+            {
+              "id": "pembaca",
+              "en": "reader"
+            }
+          ],
+          "key": "one-63-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shinkan"],
-          "jp": "新刊",
+          "words": ["keiji"],
+          "jp": "掲示",
           "choices": [
             {
-              "id": "buku terbitan baru",
-              "en": "new publication"
+              "id": "pengumuman (tempel)",
+              "en": "notice, bulletin"
             },
             {
-              "id": "pembaca",
-              "en": "reader"
+              "id": "berlangganan bacaan",
+              "en": "subscription"
             },
             {
-              "id": "artikel berita",
-              "en": "article"
+              "id": "tajuk berita, judul",
+              "en": "headline"
             }
           ],
           "answer": 0,
-          "key": "one-89-l03"
+          "key": "one-79-l03"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["denpa", "keiji"]
+              "words": ["henshuu", "keiji"]
             },
             {
               "pattern": "to-sarete-iru",
@@ -708,11 +795,11 @@
                 },
                 {
                   "pattern": "to-sarete-iru",
-                  "words": ["bunka", "denpa", "magazine", "book", "taisetsu"],
-                  "jp": "文化の伝播には雑誌や本が大切だとされています",
+                  "words": ["magazine", "book", "henshuu", "teinei", "kakunin", "hitsuyou"],
+                  "jp": "雑誌や本の編集にはていねいな確認が必要だとされています",
                   "meaning": {
-                    "id": "Buku dan majalah dianggap penting bagi budaya.",
-                    "en": "Books and magazines are seen as key for culture."
+                    "id": "Penyuntingan majalah dan buku dianggap perlu pengecekan teliti.",
+                    "en": "Editing magazines and books is regarded as needing careful checks."
                   }
                 }
               ],
@@ -738,37 +825,41 @@
         {
           "cards": [
             {
-              "words": ["dokusha"]
+              "words": ["dokusha", "midashi", "genkou"]
             }
           ],
           "exercises": [
             "one-29-l03",
-            "s2-match-1",
-            "one-44-l04",
+            "one-31-l02",
+            "one-33-l03",
             "s2-write-3",
-            "one-30-l06",
-            "one-43-l09",
-            "one-31-l06j",
-            "one-46-l09",
-            "one-32-l06",
-            "one-50-l04"
+            "one-35-l06",
+            "one-30-l04",
+            "one-36-l06j",
+            "one-32-l04",
+            "one-37-l06",
+            "one-34-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["koudoku"]
+            }
+          ],
           "exercises": [
-            "one-61-l06",
-            "one-73-l05",
-            "one-62-l06j",
-            "one-75-l03",
-            "one-63-l06",
-            "one-76-l04",
-            "one-64-l06j",
-            "one-77-l02",
-            "one-80-l03",
-            "one-81-l04",
-            "one-82-l02",
-            "one-89-l03"
+            "one-59-l03",
+            "s2-match-1",
+            "one-75-l04",
+            "one-76-l02",
+            "one-60-l06",
+            "one-74-l03",
+            "one-61-l06j",
+            "one-81-l02",
+            "one-62-l06",
+            "one-80-l04",
+            "one-63-l06j",
+            "one-79-l03"
           ]
         }
       ]
@@ -784,7 +875,10 @@
           "words": ["senden", "wadai"]
         },
         {
-          "words": ["kankou-book"]
+          "words": ["kankou-book", "tokushuu", "rensai"]
+        },
+        {
+          "words": ["shuukanshi", "choukan"]
         },
         {
           "pattern": "to-mieru",
@@ -853,19 +947,19 @@
           "kind": "write",
           "target": "to-mieru",
           "prompt": {
-            "id": "Katakan: tampaknya liputan usai, mobil berita sudah pulang.",
-            "en": "Say: seems the interview ended; the news van left."
+            "id": "Katakan: mobil berita sudah pulang, tampaknya liputan sudah usai.",
+            "en": "Say: since the news van left, the interview appears to have ended."
           },
           "accept": [
-            "^(?:しゅざい|取材)が(?:おわった|終わった)とみえて(?:ほうどう|報道)の(?:くるま|車)がかえりました$"
+            "^(?:ほうどう|報道)の(?:くるま|車)がかえったので(?:しゅざい|取材)は(?:おわった|終わった)とみえます$"
           ],
-          "example": "しゅざいが終わったとみえて、報道の車がかえりました",
-          "words": ["kankou-book", "owatta", "houdou", "car"]
+          "example": "報道の車がかえったので、しゅざいは終わったとみえます",
+          "words": ["houdou", "car", "kankou-book", "owatta"]
         },
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["senden", "kankou-book", "wadai"]
+          "words": ["senden", "kankou-book", "wadai", "tokushuu"]
         },
         {
           "kind": "drill",
@@ -882,12 +976,12 @@
               "en": "topic of talk"
             },
             {
-              "id": "pembaca",
-              "en": "reader"
+              "id": "berlangganan bacaan",
+              "en": "subscription"
             }
           ],
           "answer": 0,
-          "key": "two-117-l03"
+          "key": "two-110-l03"
         },
         {
           "kind": "drill",
@@ -904,41 +998,63 @@
               "en": "publicity"
             },
             {
-              "id": "papan pengumuman",
+              "id": "naskah berita",
+              "en": "manuscript, draft"
+            }
+          ],
+          "answer": 0,
+          "key": "two-112-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["midashi"],
+          "jp": "見出し",
+          "choices": [
+            {
+              "id": "tajuk berita, judul",
+              "en": "headline"
+            },
+            {
+              "id": "topik pembicaraan",
+              "en": "topic of talk"
+            },
+            {
+              "id": "pengumuman (tempel)",
               "en": "notice, bulletin"
+            }
+          ],
+          "answer": 0,
+          "key": "two-114-l03"
+        },
+        {
+          "key": "two-115-l05",
+          "kind": "match",
+          "words": ["midashi", "genkou", "koudoku", "senden"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["senden"],
+          "jp": "宣伝",
+          "choices": [
+            {
+              "id": "promosi, iklan",
+              "en": "publicity"
+            },
+            {
+              "id": "topik pembicaraan",
+              "en": "topic of talk"
+            },
+            {
+              "id": "berlangganan bacaan",
+              "en": "subscription"
             }
           ],
           "answer": 0,
           "key": "two-119-l02"
         },
         {
-          "key": "two-122-l05",
-          "kind": "match",
-          "words": ["denpa", "keiji", "dokusha", "senden"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["seijitsu"],
-          "jp": "せいじつ",
-          "choices": [
-            {
-              "id": "tulus, jujur",
-              "en": "sincere"
-            },
-            {
-              "id": "topik pembicaraan",
-              "en": "topic of talk"
-            },
-            {
-              "id": "peliputan berita",
-              "en": "news coverage"
-            }
-          ],
-          "answer": 0,
-          "key": "two-121-l02"
-        },
-        {
           "kind": "drill",
           "type": "L03",
           "words": ["wadai"],
@@ -953,56 +1069,56 @@
               "en": "publicity"
             },
             {
-              "id": "papan pengumuman",
-              "en": "notice, bulletin"
+              "id": "naskah berita",
+              "en": "manuscript, draft"
             }
           ],
           "answer": 0,
-          "key": "two-125-l03"
+          "key": "two-118-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["senden"],
-          "jp": "宣伝",
+          "words": ["genkou"],
+          "jp": "げんこう",
           "choices": [
             {
-              "id": "promosi, iklan",
-              "en": "publicity"
+              "id": "naskah berita",
+              "en": "manuscript, draft"
             },
             {
               "id": "topik pembicaraan",
               "en": "topic of talk"
             },
             {
-              "id": "pembaca",
-              "en": "reader"
+              "id": "pengumuman (tempel)",
+              "en": "notice, bulletin"
             }
           ],
           "answer": 0,
-          "key": "two-126-l02"
+          "key": "two-123-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["ryoushuusho"],
-          "jp": "領収書",
-          "choices": [
-            {
-              "id": "kuitansi",
-              "en": "receipt"
-            },
-            {
-              "id": "topik pembicaraan",
-              "en": "topic of talk"
-            },
-            {
-              "id": "peliputan berita",
-              "en": "news coverage"
-            }
+          "type": "L06",
+          "words": ["keigo", "word-n", "teinei", "speak-v"],
+          "trains": "ni-seyo",
+          "meaning": {
+            "id": "Baik bahasa hormat maupun biasa, bicaralah sopan.",
+            "en": "Honorifics or plain speech, one should speak politely."
+          },
+          "tokens": [
+            "敬語",
+            "にせよふつうの",
+            "言葉",
+            "にせよ、",
+            "ていねい",
+            "に",
+            "話す",
+            "べきです"
           ],
-          "answer": 0,
-          "key": "two-129-l03"
+          "distractors": ["見出し"],
+          "key": "two-116-l06"
         },
         {
           "kind": "drill",
@@ -1015,28 +1131,60 @@
               "en": "news gathering"
             },
             {
-              "id": "topik pembicaraan",
-              "en": "topic of talk"
+              "id": "rubrik berseri",
+              "en": "serialization"
             },
             {
-              "id": "pembaca",
-              "en": "reader"
+              "id": "topik pembicaraan",
+              "en": "topic of talk"
             }
           ],
           "answer": 0,
-          "key": "two-145-l03"
+          "key": "two-138-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["senden"],
-          "meaning": {
-            "id": "promosi, iklan",
-            "en": "publicity"
-          },
-          "choices": ["宣伝", "しゅざい", "話題"],
+          "type": "L02",
+          "words": ["tokushuu"],
+          "jp": "特集",
+          "choices": [
+            {
+              "id": "liputan khusus",
+              "en": "special feature"
+            },
+            {
+              "id": "rubrik berseri",
+              "en": "serialization"
+            },
+            {
+              "id": "berlangganan bacaan",
+              "en": "subscription"
+            }
+          ],
           "answer": 0,
-          "key": "two-159-l04"
+          "key": "two-139-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["rensai"],
+          "jp": "連載",
+          "choices": [
+            {
+              "id": "rubrik berseri",
+              "en": "serialization"
+            },
+            {
+              "id": "liputan khusus",
+              "en": "special feature"
+            },
+            {
+              "id": "promosi, iklan",
+              "en": "publicity"
+            }
+          ],
+          "answer": 0,
+          "key": "two-140-l03"
         },
         {
           "kind": "drill",
@@ -1049,7 +1197,19 @@
           },
           "tokens": ["報道", "によると、", "てんらんかい", "は", "せいこう", "したとのことです"],
           "distractors": ["話題"],
-          "key": "two-146-l06"
+          "key": "two-142-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["rensai"],
+          "meaning": {
+            "id": "rubrik berseri",
+            "en": "serialization"
+          },
+          "choices": ["連載", "特集", "宣伝"],
+          "answer": 0,
+          "key": "two-141-l04"
         },
         {
           "kind": "drill",
@@ -1063,11 +1223,72 @@
           },
           "decoys": [
             {
-              "id": "penyebaran informasi",
-              "en": "propagation, spread"
+              "id": "liputan khusus",
+              "en": "special feature"
             }
           ],
-          "key": "two-147-l06j"
+          "key": "two-143-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["senden"],
+          "meaning": {
+            "id": "promosi, iklan",
+            "en": "publicity"
+          },
+          "choices": ["宣伝", "連載", "特集"],
+          "answer": 0,
+          "key": "two-155-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["okyakusama", "sekkyaku", "practice-n", "every-day"],
+          "trains": "to-areba",
+          "meaning": {
+            "id": "Kalau demi pelanggan, saya latihan melayani setiap hari.",
+            "en": "If it is for customers, I practice serving every day."
+          },
+          "tokens": [
+            "お客様",
+            "のためとあれば、",
+            "接客",
+            "の",
+            "れんしゅう",
+            "を",
+            "毎日",
+            "します"
+          ],
+          "distractors": ["連載"],
+          "key": "two-144-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shuukanshi"],
+          "jp": "週刊誌",
+          "choices": [
+            {
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
+            },
+            {
+              "id": "rubrik berseri",
+              "en": "serialization"
+            },
+            {
+              "id": "topik pembicaraan",
+              "en": "topic of talk"
+            }
+          ],
+          "answer": 0,
+          "key": "two-164-l03"
+        },
+        {
+          "key": "two-166-l05",
+          "kind": "match",
+          "words": ["choukan", "henshuu", "keiji", "dokusha"]
         },
         {
           "kind": "drill",
@@ -1077,76 +1298,56 @@
             "id": "topik pembicaraan",
             "en": "topic of talk"
           },
-          "choices": ["話題", "しゅざい", "読者"],
+          "choices": ["話題", "週刊誌", "特集"],
           "answer": 0,
-          "key": "two-161-l04"
+          "key": "two-182-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["seijitsu"],
+          "jp": "せいじつ",
+          "choices": [
+            {
+              "id": "tulus, jujur",
+              "en": "sincere"
+            },
+            {
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
+            },
+            {
+              "id": "promosi, iklan",
+              "en": "publicity"
+            }
+          ],
+          "answer": 0,
+          "key": "two-183-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["company", "sekkyaku", "do-v", "keigo", "hitsuyou"],
-          "trains": "to-shitara",
+          "words": ["safe-na", "hours-time", "kakunin"],
+          "trains": "to-areba",
           "meaning": {
-            "id": "Andaikan melayani tamu di kantor, perlu bahasa hormat.",
-            "en": "Supposing you serve guests at work, use honorifics."
+            "id": "Kalau demi keselamatan, meski makan waktu saya akan periksa.",
+            "en": "If it is for safety, I check even if it takes time."
           },
-          "tokens": [
-            "会社",
-            "で",
-            "接客",
-            "を",
-            "する",
-            "としたら、",
-            "敬語",
-            "が",
-            "必要",
-            "です"
-          ],
-          "distractors": ["掲示"],
-          "key": "two-148-l06"
+          "tokens": ["安全", "のためとあれば、", "時間", "をかけても", "確認", "します"],
+          "distractors": ["連載"],
+          "key": "two-167-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shinkan"],
+          "words": ["shuukanshi"],
           "meaning": {
-            "id": "buku terbitan baru",
-            "en": "new publication"
+            "id": "majalah mingguan",
+            "en": "weekly magazine"
           },
-          "choices": ["新刊", "しゅざい", "掲示"],
+          "choices": ["週刊誌", "連載", "話題"],
           "answer": 0,
           "key": "two-165-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["taiguu", "shain", "doryoku"],
-          "trains": "to-shitara",
-          "meaning": {
-            "id": "Andaikan fasilitas membaik, semangat staf pun naik.",
-            "en": "Supposing benefits improve, staff effort rises too."
-          },
-          "tokens": ["待遇", "がよくなるとしたら、", "社員", "の", "努力", "もふえます"],
-          "distractors": ["掲示"],
-          "key": "two-150-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["toiawase", "many-a", "taiou", "person"],
-          "trains": "to-suru-to",
-          "meaning": {
-            "id": "Kalau benar pertanyaan banyak, staf penanganan kurang.",
-            "en": "Assuming inquiries are many, response staff is short."
-          },
-          "tokens": ["問い合わせ", "が", "多い", "とすると、", "対応", "の", "人", "がたりません"],
-          "distractors": ["伝播"],
-          "key": "two-175-l06"
-        },
-        {
-          "key": "two-187-l05",
-          "kind": "match",
-          "words": ["senden", "wadai", "kankou-book", "madoguchi"]
         },
         {
           "kind": "drill",
@@ -1164,77 +1365,11 @@
               "en": "publicity"
             }
           ],
-          "key": "two-176-l06j"
+          "key": "two-168-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["keisai"],
-          "jp": "掲載",
-          "choices": [
-            {
-              "id": "pemuatan artikel",
-              "en": "publication"
-            },
-            {
-              "id": "liputan wawancara",
-              "en": "news gathering"
-            },
-            {
-              "id": "penyebaran informasi",
-              "en": "propagation, spread"
-            }
-          ],
-          "answer": 0,
-          "key": "two-189-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shouchi", "tomorrow", "keikaku", "begin-masu"],
-          "trains": "to-suru-to",
-          "meaning": {
-            "id": "Kalau benar disetujui, rencana dimulai besok.",
-            "en": "Assuming it was agreed, the plan starts tomorrow."
-          },
-          "tokens": ["承知", "したとすると、", "明日", "から", "計画", "が", "始まります"],
-          "distractors": ["話題"],
-          "alternatives": [["承知", "したとすると、", "計画", "が", "明日", "から", "始まります"]],
-          "key": "two-177-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kankou-book"],
-          "meaning": {
-            "id": "liputan wawancara",
-            "en": "news gathering"
-          },
-          "choices": ["しゅざい", "話題", "読者"],
-          "answer": 0,
-          "key": "two-190-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["houdou", "tenrankai", "seikou"],
-          "trains": "to-no-koto-da",
-          "jp": "報道によると、てんらんかいはせいこうしたとのことです",
-          "meaning": {
-            "id": "Menurut peliputan, pameran seninya berhasil.",
-            "en": "According to coverage, the exhibition succeeded."
-          },
-          "decoys": [
-            {
-              "id": "topik pembicaraan",
-              "en": "topic of talk"
-            }
-          ],
-          "key": "two-178-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["ryoushuusho"],
           "jp": "領収書",
           "choices": [
@@ -1243,30 +1378,8 @@
               "en": "receipt"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
-            },
-            {
-              "id": "penyebaran informasi",
-              "en": "propagation, spread"
-            }
-          ],
-          "answer": 0,
-          "key": "two-191-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kiji"],
-          "jp": "記事",
-          "choices": [
-            {
-              "id": "artikel berita",
-              "en": "article"
-            },
-            {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
               "id": "promosi, iklan",
@@ -1274,19 +1387,20 @@
             }
           ],
           "answer": 0,
-          "key": "two-194-l03"
+          "key": "two-181-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["keisai"],
+          "type": "L06",
+          "words": ["toiawase", "many-a", "taiou", "person"],
+          "trains": "to-suru-to",
           "meaning": {
-            "id": "pemuatan artikel",
-            "en": "publication"
+            "id": "Kalau benar pertanyaan banyak, staf penanganan kurang.",
+            "en": "Assuming inquiries are many, response staff is short."
           },
-          "choices": ["掲載", "しゅざい", "伝播"],
-          "answer": 0,
-          "key": "two-195-l04"
+          "tokens": ["問い合わせ", "が", "多い", "とすると、", "対応", "の", "人", "がたりません"],
+          "distractors": ["特集"],
+          "key": "two-169-l06"
         },
         {
           "kind": "drill",
@@ -1299,38 +1413,64 @@
               "en": "news gathering"
             },
             {
-              "id": "topik pembicaraan",
-              "en": "topic of talk"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
-              "id": "pembaca",
-              "en": "reader"
+              "id": "liputan khusus",
+              "en": "special feature"
             }
           ],
           "answer": 0,
-          "key": "two-196-l02"
+          "key": "two-188-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["company", "shouchi", "tomorrow", "keikaku", "begin-masu"],
+          "trains": "to-suru-to",
+          "meaning": {
+            "id": "Kalau benar perusahaan setuju, rencana dimulai besok.",
+            "en": "Assuming the company agreed, the plan starts tomorrow."
+          },
+          "tokens": [
+            "会社",
+            "が",
+            "承知",
+            "したとすると、",
+            "明日",
+            "から",
+            "計画",
+            "が",
+            "始まります"
+          ],
+          "distractors": ["週刊誌"],
+          "alternatives": [
+            ["会社", "が", "承知", "したとすると、", "計画", "が", "明日", "から", "始まります"]
+          ],
+          "key": "two-170-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["houdou"],
-          "jp": "報道",
+          "words": ["tokushuu"],
+          "jp": "特集",
           "choices": [
             {
-              "id": "peliputan berita",
-              "en": "news coverage"
+              "id": "liputan khusus",
+              "en": "special feature"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
-              "id": "topik pembicaraan",
-              "en": "topic of talk"
+              "id": "promosi, iklan",
+              "en": "publicity"
             }
           ],
           "answer": 0,
-          "key": "two-199-l03"
+          "key": "two-186-l03"
         }
       ],
       "sessions": [
@@ -1373,51 +1513,56 @@
             }
           ],
           "exercises": [
-            "two-117-l03",
-            "two-119-l02",
-            "two-122-l05",
-            "two-121-l02",
+            "two-110-l03",
+            "two-112-l02",
+            "two-114-l03",
+            "two-115-l05",
             "s3-write-1",
-            "two-125-l03",
-            "two-126-l02",
+            "two-119-l02",
+            "two-118-l03",
             "s3-write-2",
-            "two-129-l03"
+            "two-123-l02",
+            "two-116-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["kankou-book"]
+              "words": ["kankou-book", "tokushuu", "rensai"]
             }
           ],
           "exercises": [
-            "two-145-l03",
+            "two-138-l03",
+            "two-139-l02",
+            "two-140-l03",
             "s3-match-1",
-            "two-159-l04",
-            "two-146-l06",
             "s3-write-3",
-            "two-147-l06j",
-            "two-161-l04",
-            "two-148-l06",
-            "two-165-l04",
-            "two-150-l06"
+            "two-142-l06",
+            "two-141-l04",
+            "two-143-l06j",
+            "two-155-l04",
+            "two-144-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["shuukanshi", "choukan"]
+            }
+          ],
           "exercises": [
-            "two-175-l06",
-            "two-187-l05",
-            "two-176-l06j",
-            "two-189-l03",
-            "two-177-l06",
-            "two-190-l04",
-            "two-178-l06j",
-            "two-191-l02",
-            "two-194-l03",
-            "two-195-l04",
-            "two-196-l02",
-            "two-199-l03"
+            "two-164-l03",
+            "two-166-l05",
+            "two-182-l04",
+            "two-183-l02",
+            "two-167-l06",
+            "two-165-l04",
+            "two-168-l06j",
+            "two-181-l03",
+            "two-169-l06",
+            "two-188-l02",
+            "two-170-l06",
+            "two-186-l03"
           ]
         }
       ]
@@ -1439,7 +1584,7 @@
           "carrier": "誌"
         },
         {
-          "carrier": "播"
+          "carrier": "編"
         },
         {
           "carrier": "宣"
@@ -1468,11 +1613,11 @@
           "choices": ["magazine", "yokohama", "wangan"]
         },
         {
-          "key": "s3-carrier-播",
+          "key": "s3-carrier-編",
           "kind": "carrier",
-          "target": "denpa",
-          "chars": ["播"],
-          "choices": ["denpa", "yokohama", "wangan"]
+          "target": "henshuu",
+          "chars": ["編"],
+          "choices": ["henshuu", "yokohama", "wangan"]
         },
         {
           "key": "s3-carrier-宣",
@@ -1500,76 +1645,66 @@
           "kind": "write",
           "target": "to-mieru",
           "prompt": {
-            "id": "Katakan: tampaknya liputan usai, mobil berita sudah pulang.",
-            "en": "Say: seems the interview ended; the news van left."
+            "id": "Katakan: mobil berita sudah pulang, tampaknya liputan sudah usai.",
+            "en": "Say: since the news van left, the interview appears to have ended."
           },
           "accept": [
-            "^(?:しゅざい|取材)が(?:おわった|終わった)とみえて(?:ほうどう|報道)の(?:くるま|車)がかえりました$"
+            "^(?:ほうどう|報道)の(?:くるま|車)がかえったので(?:しゅざい|取材)は(?:おわった|終わった)とみえます$"
           ],
-          "example": "しゅざいが終わったとみえて、報道の車がかえりました",
-          "words": ["kankou-book", "owatta", "houdou", "car"]
+          "example": "報道の車がかえったので、しゅざいは終わったとみえます",
+          "words": ["houdou", "car", "kankou-book", "owatta"]
         },
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["keiji", "denpa", "dokusha", "senden", "kankou-book", "wadai"]
+          "words": ["keiji", "henshuu", "dokusha", "midashi"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shinkan"],
-          "jp": "新刊",
+          "words": ["koudoku"],
+          "jp": "こうどく",
           "choices": [
             {
-              "id": "buku terbitan baru",
-              "en": "new publication"
+              "id": "berlangganan bacaan",
+              "en": "subscription"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
-              "id": "papan pengumuman",
-              "en": "notice, bulletin"
+              "id": "promosi, iklan",
+              "en": "publicity"
             }
           ],
           "answer": 0,
-          "key": "three-233-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kiji"],
-          "meaning": {
-            "id": "artikel berita",
-            "en": "article"
-          },
-          "choices": ["記事", "しゅざい", "宣伝"],
-          "answer": 0,
-          "key": "three-248-l04"
+          "key": "three-216-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["okyakusama", "ukagau-v", "teinei", "keigo", "use-masu"],
-          "trains": "to-shitara",
+          "words": ["company", "keigo", "benkyou"],
+          "trains": "to-areba",
           "meaning": {
-            "id": "Andaikan bertanya pada tamu, saya pakai bahasa hormat.",
-            "en": "Supposing I ask a guest, I use polite honorifics."
+            "id": "Kalau demi perusahaan, bahasa hormat pun saya pelajari sungguh-sungguh.",
+            "en": "If it is for the company, I will study honorifics hard too."
           },
-          "tokens": [
-            "お客様",
-            "に",
-            "伺う",
-            "としたら、",
-            "ていねい",
-            "な",
-            "敬語",
-            "を",
-            "使います"
-          ],
-          "distractors": ["伝播"],
-          "key": "three-231-l06"
+          "tokens": ["会社", "のためとあれば、", "敬語", "もいっしょうけんめい", "勉強", "します"],
+          "distractors": ["こうどく"],
+          "key": "three-214-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["koudoku"],
+          "meaning": {
+            "id": "berlangganan bacaan",
+            "en": "subscription"
+          },
+          "choices": ["こうどく", "週刊誌", "宣伝"],
+          "answer": 0,
+          "key": "three-231-l04"
         },
         {
           "kind": "drill",
@@ -1581,42 +1716,42 @@
             "en": "If the fee amount is wrong, you should go there."
           },
           "tokens": ["料金", "の", "金額", "がちがうとすると、", "会社", "へ", "行く", "べきです"],
-          "distractors": ["しゅざい"],
-          "key": "three-234-l06"
+          "distractors": ["こうどく"],
+          "key": "three-217-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["houdou"],
+          "words": ["kankou-book"],
           "meaning": {
-            "id": "peliputan berita",
-            "en": "news coverage"
+            "id": "liputan wawancara",
+            "en": "news gathering"
           },
-          "choices": ["報道", "しゅざい", "話題"],
+          "choices": ["しゅざい", "週刊誌", "特集"],
           "answer": 0,
-          "key": "three-264-l04"
+          "key": "three-247-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["keisai"],
-          "jp": "掲載",
+          "words": ["rensai"],
+          "jp": "連載",
           "choices": [
             {
-              "id": "pemuatan artikel",
-              "en": "publication"
+              "id": "rubrik berseri",
+              "en": "serialization"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
-              "id": "penyebaran informasi",
-              "en": "propagation, spread"
+              "id": "topik pembicaraan",
+              "en": "topic of talk"
             }
           ],
           "answer": 0,
-          "key": "three-286-l02"
+          "key": "three-269-l02"
         },
         {
           "kind": "drill",
@@ -1629,41 +1764,52 @@
           },
           "tokens": ["交通網", "の", "せいこう", "は、", "地域", "の", "協力", "にほかなりません"],
           "distractors": ["掲示"],
-          "key": "three-251-l06"
+          "key": "three-234-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sekkyaku"],
+          "words": ["tokushuu"],
           "meaning": {
-            "id": "pelayanan tamu",
-            "en": "customer service"
+            "id": "liputan khusus",
+            "en": "special feature"
           },
-          "choices": ["接客", "しゅざい", "読者"],
+          "choices": ["特集", "週刊誌", "宣伝"],
           "answer": 0,
-          "key": "three-266-l04"
+          "key": "three-249-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kinkou", "seichou", "rosen", "kakudai"],
+          "words": ["kinkou", "seichou", "rosen", "kakudai", "kekka"],
           "trains": "ni-hoka-naranai",
           "meaning": {
-            "id": "Tumbuhnya pinggiran tak lain karena jalur meluas.",
-            "en": "Suburban growth is simply due to rail expansion."
+            "id": "Tumbuhnya pinggiran tak lain hasil perluasan jalur kereta.",
+            "en": "Suburban growth is none other than the result of rail expansion."
           },
-          "tokens": ["近郊", "の", "成長", "は、", "路線", "の", "拡大", "にほかなりません"],
-          "distractors": ["話題"],
-          "key": "three-252-l06"
+          "tokens": [
+            "近郊",
+            "の",
+            "成長",
+            "は、",
+            "路線",
+            "の",
+            "拡大",
+            "の",
+            "けっか",
+            "にほかなりません"
+          ],
+          "distractors": ["見出し"],
+          "key": "three-235-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["denpa"],
-          "jp": "伝播",
-          "choices": ["伝播", "しゅざい", "読者"],
+          "words": ["henshuu"],
+          "jp": "編集",
+          "choices": ["編集", "週刊誌", "しゅざい"],
           "answer": 0,
-          "key": "three-287-l02j"
+          "key": "three-270-l02j"
         },
         {
           "kind": "drill",
@@ -1675,20 +1821,20 @@
             "en": "Eco issues are not limited to the capital region."
           },
           "tokens": ["環境", "の", "問題", "は", "首都圏", "にかぎったことではありません"],
-          "distractors": ["話題"],
-          "key": "three-253-l06"
+          "distractors": ["げんこう"],
+          "key": "three-236-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["taiguu"],
+          "words": ["ryoushuusho"],
           "meaning": {
-            "id": "perlakuan, fasilitas kerja",
-            "en": "treatment, benefits"
+            "id": "kuitansi",
+            "en": "receipt"
           },
-          "choices": ["待遇", "しゅざい", "話題"],
+          "choices": ["領収書", "週刊誌", "宣伝"],
           "answer": 0,
-          "key": "three-268-l04"
+          "key": "three-251-l04"
         },
         {
           "kind": "drill",
@@ -1701,64 +1847,75 @@
           },
           "tokens": ["電車", "のおくれは", "特急", "にかぎったことではありません"],
           "distractors": ["読者"],
-          "key": "three-254-l06"
+          "key": "three-237-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sekkyaku"],
-          "jp": "接客",
+          "words": ["ojigi"],
+          "jp": "おじぎ",
           "choices": [
             {
-              "id": "pelayanan tamu",
-              "en": "customer service"
+              "id": "membungkuk hormat",
+              "en": "bow"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
-              "id": "pembaca",
-              "en": "reader"
+              "id": "promosi, iklan",
+              "en": "publicity"
             }
           ],
           "answer": 0,
-          "key": "three-284-l03"
+          "key": "three-267-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["safe-na", "drive-n", "every-day", "doryoku"],
+          "words": ["safe-na", "drive-n", "every-day", "doryoku", "kekka"],
           "trains": "ni-hoka-naranai",
           "meaning": {
-            "id": "Operasi aman tak lain hasil usaha tiap hari.",
-            "en": "Safe driving is none other than daily effort."
+            "id": "Mengemudi dengan aman tak lain hasil usaha tiap hari.",
+            "en": "Safe driving is none other than the result of daily effort."
           },
-          "tokens": ["安全", "な", "運転", "は、", "毎日", "の", "努力", "にほかなりません"],
-          "distractors": ["掲示"],
-          "key": "three-289-l06"
+          "tokens": [
+            "安全",
+            "な",
+            "運転",
+            "は、",
+            "毎日",
+            "の",
+            "努力",
+            "の",
+            "けっか",
+            "にほかなりません"
+          ],
+          "distractors": ["編集"],
+          "key": "three-272-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["taiguu"],
-          "jp": "待遇",
+          "words": ["raikyaku"],
+          "jp": "来客",
           "choices": [
             {
-              "id": "perlakuan, fasilitas kerja",
-              "en": "treatment, benefits"
+              "id": "tamu kunjungan",
+              "en": "visitor, caller"
+            },
+            {
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
               "id": "liputan wawancara",
               "en": "news gathering"
-            },
-            {
-              "id": "topik pembicaraan",
-              "en": "topic of talk"
             }
           ],
           "answer": 0,
-          "key": "three-302-l03"
+          "key": "three-285-l03"
         },
         {
           "kind": "drill",
@@ -1770,20 +1927,20 @@
             "en": "Population issues are not limited to counties."
           },
           "tokens": ["人口", "の", "問題", "は", "郡", "にかぎったことではありません"],
-          "distractors": ["宣伝"],
-          "key": "three-290-l06"
+          "distractors": ["見出し"],
+          "key": "three-273-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["keigo"],
+          "words": ["ojigi"],
           "meaning": {
-            "id": "bahasa hormat",
-            "en": "honorific language"
+            "id": "membungkuk hormat",
+            "en": "bow"
           },
-          "choices": ["敬語", "しゅざい", "読者"],
+          "choices": ["おじぎ", "週刊誌", "宣伝"],
           "answer": 0,
-          "key": "three-303-l04"
+          "key": "three-286-l04"
         },
         {
           "kind": "drill",
@@ -1805,30 +1962,30 @@
             "利益",
             "があります"
           ],
-          "distractors": ["話題"],
-          "key": "three-291-l06"
+          "distractors": ["げんこう"],
+          "key": "three-274-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kiji"],
-          "jp": "記事",
+          "words": ["shuukanshi"],
+          "jp": "週刊誌",
           "choices": [
             {
-              "id": "artikel berita",
-              "en": "article"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "rubrik berseri",
+              "en": "serialization"
             },
             {
-              "id": "promosi, iklan",
-              "en": "publicity"
+              "id": "topik pembicaraan",
+              "en": "topic of talk"
             }
           ],
           "answer": 0,
-          "key": "three-304-l02"
+          "key": "three-287-l02"
         },
         {
           "kind": "drill",
@@ -1841,55 +1998,21 @@
           },
           "tokens": ["承諾", "は", "社員", "のみならず、", "お客様", "からもえました"],
           "distractors": ["読者"],
-          "key": "three-292-l06"
+          "key": "three-275-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["keigo"],
-          "jp": "敬語",
+          "words": ["shinkan"],
+          "jp": "新刊",
           "choices": [
             {
-              "id": "bahasa hormat",
-              "en": "honorific language"
+              "id": "buku terbitan baru",
+              "en": "new publication"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
-            },
-            {
-              "id": "pembaca",
-              "en": "reader"
-            }
-          ],
-          "answer": 0,
-          "key": "three-306-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["taiou"],
-          "meaning": {
-            "id": "penanganan, respons",
-            "en": "response, handling"
-          },
-          "choices": ["対応", "しゅざい", "伝播"],
-          "answer": 0,
-          "key": "three-307-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["houdou"],
-          "jp": "報道",
-          "choices": [
-            {
-              "id": "peliputan berita",
-              "en": "news coverage"
-            },
-            {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
               "id": "topik pembicaraan",
@@ -1897,21 +2020,33 @@
             }
           ],
           "answer": 0,
-          "key": "three-308-l02"
+          "key": "three-289-l03"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["shouchi"],
-          "jp": "承知",
+          "type": "L04",
+          "words": ["raikyaku"],
+          "meaning": {
+            "id": "tamu kunjungan",
+            "en": "visitor, caller"
+          },
+          "choices": ["来客", "週刊誌", "しゅざい"],
+          "answer": 0,
+          "key": "three-290-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ryoushuusho"],
+          "jp": "領収書",
           "choices": [
             {
-              "id": "maklum, siap dilaksanakan",
-              "en": "acknowledgment"
+              "id": "kuitansi",
+              "en": "receipt"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
               "id": "promosi, iklan",
@@ -1919,19 +2054,41 @@
             }
           ],
           "answer": 0,
-          "key": "three-314-l03"
+          "key": "three-291-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["keisai"],
+          "jp": "掲載",
+          "choices": [
+            {
+              "id": "pemuatan artikel",
+              "en": "publication"
+            },
+            {
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
+            },
+            {
+              "id": "promosi, iklan",
+              "en": "publicity"
+            }
+          ],
+          "answer": 0,
+          "key": "three-293-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["toiawase"],
+          "words": ["shinkan"],
           "meaning": {
-            "id": "pertanyaan layanan",
-            "en": "inquiry"
+            "id": "buku terbitan baru",
+            "en": "new publication"
           },
-          "choices": ["問い合わせ", "しゅざい", "読者"],
+          "choices": ["新刊", "週刊誌", "話題"],
           "answer": 0,
-          "key": "three-315-l04"
+          "key": "three-294-l04"
         }
       ],
       "sessions": [
@@ -1950,14 +2107,14 @@
           "exercises": [
             "s3-carrier-掲",
             "s3-match-1-2",
-            "three-233-l02",
-            "three-248-l04",
-            "s3-write-a",
+            "three-216-l02",
             "s3-carrier-録",
-            "three-231-l06",
+            "s3-write-a",
+            "three-214-l06",
+            "three-231-l04",
             "s3-carrier-誌",
             "s3-write-b",
-            "three-234-l06"
+            "three-217-l06"
           ]
         },
         {
@@ -1966,39 +2123,39 @@
               "carrier": "宣"
             },
             {
-              "carrier": "播"
+              "carrier": "編"
             }
           ],
           "exercises": [
-            "s3-carrier-播",
-            "three-264-l04",
-            "three-286-l02",
+            "s3-carrier-編",
+            "three-247-l04",
+            "three-269-l02",
             "s3-carrier-宣",
-            "three-251-l06",
-            "three-266-l04",
-            "three-252-l06",
-            "three-287-l02j",
-            "three-253-l06",
-            "three-268-l04",
-            "three-254-l06",
-            "three-284-l03"
+            "three-234-l06",
+            "three-249-l04",
+            "three-235-l06",
+            "three-270-l02j",
+            "three-236-l06",
+            "three-251-l04",
+            "three-237-l06",
+            "three-267-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-289-l06",
-            "three-302-l03",
-            "three-290-l06",
-            "three-303-l04",
-            "three-291-l06",
-            "three-304-l02",
-            "three-292-l06",
-            "three-306-l03",
-            "three-307-l04",
-            "three-308-l02",
-            "three-314-l03",
-            "three-315-l04"
+            "three-272-l06",
+            "three-285-l03",
+            "three-273-l06",
+            "three-286-l04",
+            "three-274-l06",
+            "three-287-l02",
+            "three-275-l06",
+            "three-289-l03",
+            "three-290-l04",
+            "three-291-l02",
+            "three-293-l03",
+            "three-294-l04"
           ]
         }
       ]
@@ -2044,14 +2201,14 @@
           "kind": "write",
           "target": "to-sarete-iru",
           "prompt": {
-            "id": "Katakan: buku dan majalah dianggap penting bagi budaya.",
-            "en": "Say: books and magazines are seen as key for culture."
+            "id": "Katakan: penyuntingan majalah dan buku dianggap perlu pengecekan teliti.",
+            "en": "Say: editing magazines and books is regarded as needing careful checks."
           },
           "accept": [
-            "^(?:ぶんか|文化)の(?:でんぱ|伝播)には(?:ざっし|雑誌)や(?:ほん|本)が(?:たいせつ|大切)だとされています$"
+            "^(?:ざっし|雑誌)や(?:ほん|本)の(?:へんしゅう|編集)には(?:ていねい|丁寧)な(?:かくにん|確認)が(?:ひつよう|必要)だとされています$"
           ],
-          "example": "文化の伝播には雑誌や本が大切だとされています",
-          "words": ["bunka", "denpa", "magazine", "book", "taisetsu"]
+          "example": "雑誌や本の編集にはていねいな確認が必要だとされています",
+          "words": ["magazine", "book", "henshuu", "teinei", "kakunin", "hitsuyou"]
         },
         {
           "key": "s4-write-b2",
@@ -2070,7 +2227,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["keiji", "denpa", "dokusha", "senden", "kankou-book", "wadai"]
+          "words": ["rensai", "shuukanshi", "choukan"]
         },
         {
           "kind": "drill",
@@ -2082,112 +2239,107 @@
             "en": "Starting in Yokohama, capital rail lines expanded."
           },
           "tokens": ["横浜", "をかわきりに、", "首都圏", "の", "路線", "が", "拡大", "しました"],
-          "distractors": ["しゅざい"],
-          "key": "four-344-l06"
+          "distractors": ["こうどく"],
+          "key": "four-325-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sekkyaku"],
-          "jp": "接客",
+          "words": ["ojigi"],
+          "jp": "おじぎ",
           "choices": [
             {
-              "id": "pelayanan tamu",
-              "en": "customer service"
+              "id": "membungkuk hormat",
+              "en": "bow"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
-              "id": "pembaca",
-              "en": "reader"
+              "id": "promosi, iklan",
+              "en": "publicity"
             }
           ],
           "answer": 0,
-          "key": "four-346-l02"
+          "key": "four-327-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shouchi"],
+          "words": ["keisai"],
           "meaning": {
-            "id": "maklum, siap dilaksanakan",
-            "en": "acknowledgment"
+            "id": "pemuatan artikel",
+            "en": "publication"
           },
-          "choices": ["承知", "しゅざい", "宣伝"],
+          "choices": ["掲載", "週刊誌", "宣伝"],
           "answer": 0,
-          "key": "four-364-l04"
+          "key": "four-345-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["wangan", "kidou", "koutsuu-n2", "convenient", "naru-mashita"],
+          "words": ["wangan", "kidou", "new", "rosen"],
           "trains": "wo-kawakiri-ni",
           "meaning": {
-            "id": "Dimulai dari jalur teluk, transportasi makin praktis.",
-            "en": "Starting with bay tracks, transit got convenient."
+            "id": "Dimulai dari jalur teluk, rute baru bertambah satu per satu.",
+            "en": "Starting with the bay track, new rail lines increased one by one."
           },
           "tokens": [
             "湾岸",
             "の",
             "軌道",
             "をかわきりに、",
-            "交通網",
-            "が",
-            "便利",
-            "に",
-            "なりました"
+            "新しい",
+            "路線",
+            "がつぎつぎとふえました"
           ],
-          "distractors": ["しゅざい"],
-          "alternatives": [
-            ["湾岸", "の", "軌道", "をかわきりに、", "便利", "に", "交通網", "が", "なりました"]
-          ],
-          "key": "four-347-l06"
+          "distractors": ["こうどく"],
+          "key": "four-328-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["taiguu"],
-          "jp": "待遇",
+          "words": ["raikyaku"],
+          "jp": "来客",
           "choices": [
             {
-              "id": "perlakuan, fasilitas kerja",
-              "en": "treatment, benefits"
+              "id": "tamu kunjungan",
+              "en": "visitor, caller"
+            },
+            {
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
               "id": "liputan wawancara",
               "en": "news gathering"
-            },
-            {
-              "id": "topik pembicaraan",
-              "en": "topic of talk"
             }
           ],
           "answer": 0,
-          "key": "four-349-l02"
+          "key": "four-330-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["taiou"],
-          "jp": "対応",
+          "words": ["kiji"],
+          "jp": "記事",
           "choices": [
             {
-              "id": "penanganan, respons",
-              "en": "response, handling"
+              "id": "artikel berita",
+              "en": "article"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
-              "id": "penyebaran informasi",
-              "en": "propagation, spread"
+              "id": "liputan khusus",
+              "en": "special feature"
             }
           ],
           "answer": 0,
-          "key": "four-345-l03"
+          "key": "four-326-l03"
         },
         {
           "kind": "drill",
@@ -2200,63 +2352,63 @@
           },
           "tokens": ["討論", "では", "譲る", "心", "のみならず、", "合意", "も", "大切", "です"],
           "distractors": ["読者"],
-          "key": "four-367-l06"
+          "key": "four-348-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kinkou"],
+          "words": ["kiji"],
           "meaning": {
-            "id": "pinggiran kota dekat",
-            "en": "suburbs"
+            "id": "artikel berita",
+            "en": "article"
           },
-          "choices": ["近郊", "しゅざい", "伝播"],
+          "choices": ["記事", "週刊誌", "特集"],
           "answer": 0,
-          "key": "four-368-l04"
+          "key": "four-349-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["toiawase"],
-          "jp": "問い合わせ",
+          "words": ["houdou"],
+          "jp": "報道",
           "choices": [
             {
-              "id": "pertanyaan layanan",
-              "en": "inquiry"
+              "id": "peliputan berita",
+              "en": "news coverage"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
-              "id": "pembaca",
-              "en": "reader"
+              "id": "rubrik berseri",
+              "en": "serialization"
             }
           ],
           "answer": 0,
-          "key": "four-390-l03"
+          "key": "four-371-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["keigo"],
-          "jp": "敬語",
+          "words": ["shinkan"],
+          "jp": "新刊",
           "choices": [
             {
-              "id": "bahasa hormat",
-              "en": "honorific language"
+              "id": "buku terbitan baru",
+              "en": "new publication"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
-              "id": "pembaca",
-              "en": "reader"
+              "id": "topik pembicaraan",
+              "en": "topic of talk"
             }
           ],
           "answer": 0,
-          "key": "four-392-l02"
+          "key": "four-373-l02"
         },
         {
           "kind": "drill",
@@ -2269,50 +2421,62 @@
           },
           "tokens": ["首都圏", "をかわきりに、", "環境", "の", "支援", "が", "始まります"],
           "distractors": ["掲示"],
-          "key": "four-369-l06"
+          "key": "four-350-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kuyakusho"],
+          "words": ["kisha"],
           "meaning": {
-            "id": "kantor distrik",
-            "en": "ward office"
+            "id": "wartawan, jurnalis",
+            "en": "reporter, journalist"
           },
-          "choices": ["区役所", "しゅざい", "読者"],
+          "choices": ["記者", "週刊誌", "宣伝"],
           "answer": 0,
-          "key": "four-370-l04"
+          "key": "four-353-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["keiji"],
           "jp": "掲示",
-          "choices": ["掲示", "しゅざい", "宣伝"],
+          "choices": ["掲示", "週刊誌", "特集"],
           "answer": 0,
-          "key": "four-393-l02j"
+          "key": "four-374-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kinkou"],
-          "jp": "近郊",
+          "words": ["sokuhou"],
+          "jp": "速報",
           "choices": [
             {
-              "id": "pinggiran kota dekat",
-              "en": "suburbs"
+              "id": "berita kilat",
+              "en": "breaking news"
+            },
+            {
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
               "id": "liputan wawancara",
               "en": "news gathering"
-            },
-            {
-              "id": "penyebaran informasi",
-              "en": "propagation, spread"
             }
           ],
           "answer": 0,
-          "key": "four-395-l03"
+          "key": "four-381-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["houdou"],
+          "meaning": {
+            "id": "peliputan berita",
+            "en": "news coverage"
+          },
+          "choices": ["報道", "週刊誌", "連載"],
+          "answer": 0,
+          "key": "four-351-l04"
         },
         {
           "kind": "drill",
@@ -2325,63 +2489,51 @@
           },
           "tokens": ["損失", "がおおきくて、", "計画", "を", "撤回", "せざるをえません"],
           "distractors": ["読者"],
-          "key": "four-371-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["gun-county"],
-          "meaning": {
-            "id": "kabupaten",
-            "en": "county"
-          },
-          "choices": ["郡", "しゅざい", "掲示"],
-          "answer": 0,
-          "key": "four-372-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["taiou"],
-          "jp": "対応",
-          "choices": [
-            {
-              "id": "penanganan, respons",
-              "en": "response, handling"
-            },
-            {
-              "id": "liputan wawancara",
-              "en": "news gathering"
-            },
-            {
-              "id": "penyebaran informasi",
-              "en": "propagation, spread"
-            }
-          ],
-          "answer": 0,
-          "key": "four-397-l02"
+          "key": "four-352-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kuyakusho"],
-          "jp": "区役所",
+          "words": ["kisha"],
+          "jp": "記者",
           "choices": [
             {
-              "id": "kantor distrik",
-              "en": "ward office"
+              "id": "wartawan, jurnalis",
+              "en": "reporter, journalist"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
-              "id": "pembaca",
-              "en": "reader"
+              "id": "promosi, iklan",
+              "en": "publicity"
             }
           ],
           "answer": 0,
-          "key": "four-400-l03"
+          "key": "four-376-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["keisai"],
+          "jp": "掲載",
+          "choices": [
+            {
+              "id": "pemuatan artikel",
+              "en": "publication"
+            },
+            {
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
+            },
+            {
+              "id": "promosi, iklan",
+              "en": "publicity"
+            }
+          ],
+          "answer": 0,
+          "key": "four-378-l02"
         }
       ],
       "sessions": [
@@ -2390,32 +2542,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-344-l06",
-            "four-346-l02",
+            "four-325-l06",
+            "four-327-l02",
             "s4-write-a",
-            "four-364-l04",
+            "four-345-l04",
             "s4-write-a2",
-            "four-347-l06",
-            "four-349-l02",
-            "four-345-l03",
+            "four-328-l06",
+            "four-330-l02",
+            "four-326-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-367-l06",
-            "four-368-l04",
-            "four-390-l03",
-            "four-392-l02",
-            "four-369-l06",
-            "four-370-l04",
-            "four-393-l02j",
-            "four-395-l03",
-            "four-371-l06",
-            "four-372-l04",
-            "four-397-l02",
-            "four-400-l03"
+            "four-348-l06",
+            "four-349-l04",
+            "four-371-l03",
+            "four-373-l02",
+            "four-350-l06",
+            "four-353-l04",
+            "four-374-l02j",
+            "four-381-l03",
+            "four-351-l04",
+            "four-352-l06",
+            "four-376-l03",
+            "four-378-l02"
           ]
         }
       ]
@@ -2433,14 +2585,14 @@
           "kind": "write",
           "target": "to-sarete-iru",
           "prompt": {
-            "id": "Katakan: buku dan majalah dianggap penting bagi budaya.",
-            "en": "Say: books and magazines are seen as key for culture."
+            "id": "Katakan: penyuntingan majalah dan buku dianggap perlu pengecekan teliti.",
+            "en": "Say: editing magazines and books is regarded as needing careful checks."
           },
           "accept": [
-            "^(?:ぶんか|文化)の(?:でんぱ|伝播)には(?:ざっし|雑誌)や(?:ほん|本)が(?:たいせつ|大切)だとされています$"
+            "^(?:ざっし|雑誌)や(?:ほん|本)の(?:へんしゅう|編集)には(?:ていねい|丁寧)な(?:かくにん|確認)が(?:ひつよう|必要)だとされています$"
           ],
-          "example": "文化の伝播には雑誌や本が大切だとされています",
-          "words": ["bunka", "denpa", "magazine", "book", "taisetsu"]
+          "example": "雑誌や本の編集にはていねいな確認が必要だとされています",
+          "words": ["magazine", "book", "henshuu", "teinei", "kakunin", "hitsuyou"]
         },
         {
           "key": "palm-write-b",
@@ -2461,14 +2613,14 @@
           "kind": "write",
           "target": "to-mieru",
           "prompt": {
-            "id": "Katakan: tampaknya liputan usai, mobil berita sudah pulang.",
-            "en": "Say: seems the interview ended; the news van left."
+            "id": "Katakan: mobil berita sudah pulang, tampaknya liputan sudah usai.",
+            "en": "Say: since the news van left, the interview appears to have ended."
           },
           "accept": [
-            "^(?:しゅざい|取材)が(?:おわった|終わった)とみえて(?:ほうどう|報道)の(?:くるま|車)がかえりました$"
+            "^(?:ほうどう|報道)の(?:くるま|車)がかえったので(?:しゅざい|取材)は(?:おわった|終わった)とみえます$"
           ],
-          "example": "しゅざいが終わったとみえて、報道の車がかえりました",
-          "words": ["kankou-book", "owatta", "houdou", "car"]
+          "example": "報道の車がかえったので、しゅざいは終わったとみえます",
+          "words": ["houdou", "car", "kankou-book", "owatta"]
         },
         {
           "kind": "drill",
@@ -2480,120 +2632,120 @@
             "en": "For mutual agreement, we had to compromise slightly."
           },
           "tokens": ["合意", "のために、すこし", "妥協", "せざるをえませんでした"],
-          "distractors": ["話題"],
-          "key": "palm-411-l06"
+          "distractors": ["げんこう"],
+          "key": "palm-392-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["gun-county"],
-          "jp": "郡",
+          "words": ["sekkyaku"],
+          "jp": "接客",
           "choices": [
             {
-              "id": "kabupaten",
-              "en": "county"
+              "id": "pelayanan tamu",
+              "en": "customer service"
+            },
+            {
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
               "id": "liputan wawancara",
               "en": "news gathering"
-            },
-            {
-              "id": "papan pengumuman",
-              "en": "notice, bulletin"
             }
           ],
           "answer": 0,
-          "key": "palm-421-l03"
+          "key": "palm-402-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shinkansen-n2"],
+          "words": ["sokuhou"],
           "meaning": {
-            "id": "kereta ekspres terbatas",
-            "en": "limited express"
+            "id": "berita kilat",
+            "en": "breaking news"
           },
-          "choices": ["特急", "しゅざい", "掲示"],
+          "choices": ["速報", "週刊誌", "しゅざい"],
           "answer": 0,
-          "key": "palm-422-l04"
+          "key": "palm-403-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shouchi"],
-          "jp": "承知",
+          "words": ["kiji"],
+          "jp": "記事",
           "choices": [
             {
-              "id": "maklum, siap dilaksanakan",
-              "en": "acknowledgment"
+              "id": "artikel berita",
+              "en": "article"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
-              "id": "promosi, iklan",
-              "en": "publicity"
+              "id": "liputan khusus",
+              "en": "special feature"
             }
           ],
           "answer": 0,
-          "key": "palm-423-l02"
+          "key": "palm-404-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["touron", "giron"],
+          "words": ["touron", "mondai", "minna"],
           "trains": "uru-enai",
           "meaning": {
-            "id": "Dalam debat, perdebatan bisa saja jadi panjang.",
-            "en": "In debate, discussion can possibly drag on."
+            "id": "Dalam debat, semua membahas masalah yang mungkin terjadi.",
+            "en": "In debate, everyone discusses problems that may occur."
           },
-          "tokens": ["討論", "では、", "議論", "がながくなることはありえます"],
-          "distractors": ["読者"],
-          "key": "palm-412-l06"
+          "tokens": ["討論", "では、おこりうる", "問題", "を", "皆", "ではなしあいます"],
+          "distractors": ["編集"],
+          "key": "palm-393-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["dokusha"],
           "jp": "読者",
-          "choices": ["読者", "しゅざい", "報道"],
+          "choices": ["読者", "週刊誌", "宣伝"],
           "answer": 0,
-          "key": "palm-424-l02j"
+          "key": "palm-405-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shinkansen-n2"],
-          "jp": "特急",
+          "words": ["taiguu"],
+          "jp": "待遇",
           "choices": [
             {
-              "id": "kereta ekspres terbatas",
-              "en": "limited express"
+              "id": "perlakuan, fasilitas kerja",
+              "en": "treatment, benefits"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
-              "id": "papan pengumuman",
-              "en": "notice, bulletin"
+              "id": "rubrik berseri",
+              "en": "serialization"
             }
           ],
           "answer": 0,
-          "key": "palm-426-l03"
+          "key": "palm-407-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["unkou"],
+          "words": ["sekkyaku"],
           "meaning": {
-            "id": "pengoperasian kereta",
-            "en": "train operation"
+            "id": "pelayanan tamu",
+            "en": "customer service"
           },
-          "choices": ["運行", "しゅざい", "読者"],
+          "choices": ["接客", "週刊誌", "しゅざい"],
           "answer": 0,
-          "key": "palm-427-l04"
+          "key": "palm-408-l04"
         },
         {
           "kind": "drill",
@@ -2605,8 +2757,8 @@
             "en": "Refusing the referee's judgment is impossible."
           },
           "tokens": ["審判", "の", "判断", "を", "拒否", "することはありえません"],
-          "distractors": ["話題"],
-          "key": "palm-413-l06"
+          "distractors": ["げんこう"],
+          "key": "palm-394-l06"
         }
       ],
       "sessions": [
@@ -2614,17 +2766,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-411-l06",
-            "palm-421-l03",
-            "palm-422-l04",
-            "palm-423-l02",
+            "palm-392-l06",
+            "palm-402-l03",
+            "palm-403-l04",
+            "palm-404-l02",
             "palm-write-b",
-            "palm-412-l06",
-            "palm-424-l02j",
-            "palm-426-l03",
+            "palm-393-l06",
+            "palm-405-l02j",
+            "palm-407-l03",
             "palm-write-b2",
-            "palm-427-l04",
-            "palm-413-l06"
+            "palm-408-l04",
+            "palm-394-l06"
           ]
         }
       ]
@@ -2656,14 +2808,14 @@
           "kind": "write",
           "target": "to-mieru",
           "prompt": {
-            "id": "Katakan: tampaknya liputan usai, mobil berita sudah pulang.",
-            "en": "Say: seems the interview ended; the news van left."
+            "id": "Katakan: mobil berita sudah pulang, tampaknya liputan sudah usai.",
+            "en": "Say: since the news van left, the interview appears to have ended."
           },
           "accept": [
-            "^(?:しゅざい|取材)が(?:おわった|終わった)とみえて(?:ほうどう|報道)の(?:くるま|車)がかえりました$"
+            "^(?:ほうどう|報道)の(?:くるま|車)がかえったので(?:しゅざい|取材)は(?:おわった|終わった)とみえます$"
           ],
-          "example": "しゅざいが終わったとみえて、報道の車がかえりました",
-          "words": ["kankou-book", "owatta", "houdou", "car"]
+          "example": "報道の車がかえったので、しゅざいは終わったとみえます",
+          "words": ["houdou", "car", "kankou-book", "owatta"]
         },
         {
           "key": "rev-write-a2",
@@ -2696,41 +2848,51 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["keiji", "denpa", "dokusha", "senden", "kankou-book", "wadai"]
+          "words": ["keiji", "henshuu", "dokusha", "midashi"]
+        },
+        {
+          "key": "rev-match-2",
+          "kind": "match",
+          "words": ["genkou", "koudoku", "senden", "kankou-book"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["wadai", "tokushuu", "rensai", "shuukanshi", "choukan"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["teisha"],
+          "words": ["taiguu"],
           "meaning": {
-            "id": "berhenti di stasiun",
-            "en": "train stop"
+            "id": "perlakuan, fasilitas kerja",
+            "en": "treatment, benefits"
           },
-          "choices": ["ていしゃ", "しゅざい", "話題"],
+          "choices": ["待遇", "週刊誌", "連載"],
           "answer": 0,
-          "key": "review-447-l04"
+          "key": "review-428-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["toiawase"],
-          "jp": "問い合わせ",
+          "words": ["houdou"],
+          "jp": "報道",
           "choices": [
             {
-              "id": "pertanyaan layanan",
-              "en": "inquiry"
+              "id": "peliputan berita",
+              "en": "news coverage"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
-              "id": "pembaca",
-              "en": "reader"
+              "id": "rubrik berseri",
+              "en": "serialization"
             }
           ],
           "answer": 0,
-          "key": "review-449-l02"
+          "key": "review-430-l02"
         },
         {
           "kind": "drill",
@@ -2753,41 +2915,41 @@
             "せざるをえません"
           ],
           "distractors": ["読者"],
-          "key": "review-454-l06"
+          "key": "review-435-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shoudaku"],
+          "words": ["keigo"],
           "meaning": {
-            "id": "persetujuan",
-            "en": "consent"
+            "id": "bahasa hormat",
+            "en": "honorific language"
           },
-          "choices": ["承諾", "しゅざい", "読者"],
+          "choices": ["敬語", "週刊誌", "しゅざい"],
           "answer": 0,
-          "key": "review-451-l04"
+          "key": "review-432-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kinkou"],
-          "jp": "近郊",
+          "words": ["kisha"],
+          "jp": "記者",
           "choices": [
             {
-              "id": "pinggiran kota dekat",
-              "en": "suburbs"
+              "id": "wartawan, jurnalis",
+              "en": "reporter, journalist"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
-              "id": "penyebaran informasi",
-              "en": "propagation, spread"
+              "id": "promosi, iklan",
+              "en": "publicity"
             }
           ],
           "answer": 0,
-          "key": "review-453-l02"
+          "key": "review-434-l02"
         },
         {
           "kind": "drill",
@@ -2795,68 +2957,34 @@
           "words": ["kigyou", "keiei", "sonshitsu"],
           "trains": "uru-enai",
           "meaning": {
-            "id": "Dalam manajemen usaha, kerugian bisa saja terjadi.",
-            "en": "In business management, losses can well occur."
+            "id": "Dalam manajemen usaha, kerugian adalah hal yang mungkin terjadi.",
+            "en": "In business management, losses are something that can happen."
           },
-          "tokens": ["企業", "の", "経営", "では、", "損失", "がおこりえます"],
-          "distractors": ["掲示"],
-          "key": "review-458-l06"
+          "tokens": ["企業", "の", "経営", "では、", "損失", "はありうることです"],
+          "distractors": ["編集"],
+          "key": "review-439-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["unkou"],
-          "jp": "運行",
+          "words": ["keigo"],
+          "jp": "敬語",
           "choices": [
             {
-              "id": "pengoperasian kereta",
-              "en": "train operation"
+              "id": "bahasa hormat",
+              "en": "honorific language"
+            },
+            {
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
               "id": "liputan wawancara",
               "en": "news gathering"
-            },
-            {
-              "id": "pembaca",
-              "en": "reader"
             }
           ],
           "answer": 0,
-          "key": "review-448-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["iken-n2"],
-          "meaning": {
-            "id": "usulan, proposal",
-            "en": "proposal"
-          },
-          "choices": ["ていあん", "しゅざい", "話題"],
-          "answer": 0,
-          "key": "review-455-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kuyakusho"],
-          "jp": "区役所",
-          "choices": [
-            {
-              "id": "kantor distrik",
-              "en": "ward office"
-            },
-            {
-              "id": "liputan wawancara",
-              "en": "news gathering"
-            },
-            {
-              "id": "pembaca",
-              "en": "reader"
-            }
-          ],
-          "answer": 0,
-          "key": "review-457-l02"
+          "key": "review-429-l03"
         }
       ],
       "sessions": [
@@ -2865,18 +2993,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-447-l04",
-            "review-449-l02",
-            "review-454-l06",
+            "review-428-l04",
+            "review-430-l02",
+            "review-435-l06",
             "rev-write-b",
-            "review-451-l04",
-            "review-453-l02",
-            "review-458-l06",
+            "rev-match-2",
+            "review-432-l04",
+            "review-434-l02",
             "rev-write-a2",
-            "review-448-l03",
+            "review-439-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-455-l04",
-            "review-457-l02"
+            "review-429-l03"
           ]
         }
       ]

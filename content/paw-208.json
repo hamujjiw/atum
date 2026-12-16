@@ -43,6 +43,33 @@
       "spellings": ["雑巾"]
     },
     {
+      "key": "senzai",
+      "jp": "せんざい",
+      "meaning": {
+        "id": "deterjen, sabun cuci",
+        "en": "detergent"
+      },
+      "spellings": ["洗剤"]
+    },
+    {
+      "key": "shiboru",
+      "jp": "しぼる",
+      "meaning": {
+        "id": "memeras",
+        "en": "to wring out, squeeze"
+      },
+      "spellings": ["絞る"]
+    },
+    {
+      "key": "shokki",
+      "jp": "しょっき",
+      "meaning": {
+        "id": "peralatan makan",
+        "en": "tableware, dishes"
+      },
+      "spellings": ["食器"]
+    },
+    {
       "key": "ikuji",
       "jp": "いくじ",
       "meaning": {
@@ -66,8 +93,34 @@
       "meaning": {
         "id": "debu",
         "en": "dust"
+      }
+    },
+    {
+      "key": "hoikuen",
+      "jp": "ほいくえん",
+      "meaning": {
+        "id": "penitipan anak",
+        "en": "daycare, nursery"
       },
-      "spellings": ["埃"]
+      "spellings": ["保育園"]
+    },
+    {
+      "key": "kanbyou",
+      "jp": "かんびょう",
+      "meaning": {
+        "id": "merawat orang sakit",
+        "en": "nursing a sick person"
+      },
+      "spellings": ["看病"]
+    },
+    {
+      "key": "shuunou",
+      "jp": "しゅうのう",
+      "meaning": {
+        "id": "penyimpanan rapi",
+        "en": "storage"
+      },
+      "spellings": ["収納"]
     }
   ],
   "carriers": [
@@ -130,7 +183,10 @@
           "words": ["sentakumono", "fukitoru"]
         },
         {
-          "words": ["yogore", "zoukin"]
+          "words": ["yogore", "zoukin", "senzai"]
+        },
+        {
+          "words": ["shiboru", "shokki"]
         },
         {
           "pattern": "mamire",
@@ -199,14 +255,14 @@
           "kind": "write",
           "target": "mamire",
           "prompt": {
-            "id": "Katakan: saya berniat mengelap bersih kamar penuh noda pakai kain lap.",
-            "en": "Say: I intend to wipe the stain-covered room with a rag."
+            "id": "Katakan: mengelap noda kamar pakai lap itu berat, penuh keringat.",
+            "en": "Say: wiping off room dirt with a rag is sweaty and tough."
           },
           "accept": [
-            "^(?:よごれ|汚れ)まみれの(?:へや|部屋)を(?:ぞうきん|雑巾)で(?:ふきとる|拭き取る)つもりです$"
+            "^(?:へや|部屋)の(?:よごれ|汚れ)を(?:ぞうきん|雑巾)で(?:ふきとる|拭き取る)のは(?:あせ|汗)まみれで(?:たいへん|大変)です$"
           ],
-          "example": "よごれまみれの部屋をぞうきんで拭き取るつもりです",
-          "words": ["yogore", "room", "zoukin", "fukitoru"]
+          "example": "部屋のよごれをぞうきんで拭き取るのは、あせまみれで大変です",
+          "words": ["room", "yogore", "zoukin", "fukitoru", "ase", "tough-na"]
         },
         {
           "key": "s1-match-1",
@@ -224,12 +280,12 @@
               "en": "laundry"
             },
             {
-              "id": "terjemahan",
-              "en": "translation"
+              "id": "teks asli",
+              "en": "original text"
             },
             {
-              "id": "kisah cerita",
-              "en": "tale, story"
+              "id": "daftar isi",
+              "en": "table of contents"
             }
           ],
           "answer": 0,
@@ -248,7 +304,7 @@
             "id": "apresiasi seni",
             "en": "appreciation"
           },
-          "choices": ["鑑賞", "洗濯物", "朗読"],
+          "choices": ["鑑賞", "洗濯物", "物語"],
           "answer": 0,
           "key": "one-04-l04"
         },
@@ -267,8 +323,8 @@
               "en": "laundry"
             },
             {
-              "id": "penerbitan",
-              "en": "publishing"
+              "id": "penerbit",
+              "en": "publisher"
             }
           ],
           "answer": 0,
@@ -285,7 +341,7 @@
           },
           "before": "作家は心配",
           "after": "顔で、翻訳の表現を見ます",
-          "choices": ["げな", "くせに", "ついでに"],
+          "choices": ["げな", "ほどの", "ばかりの"],
           "answer": 0,
           "key": "one-12-l09"
         },
@@ -304,8 +360,8 @@
               "en": "laundry"
             },
             {
-              "id": "pembacaan nyaring",
-              "en": "reading aloud"
+              "id": "kisah cerita",
+              "en": "tale, story"
             }
           ],
           "answer": 0,
@@ -314,15 +370,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["gakkai", "front", "kokoro", "worry-n", "naru-masu"],
+          "words": ["hitori", "fuan", "naru-masu"],
           "trains": "wake-mo-naku",
           "meaning": {
-            "id": "Menjelang konferensi, hatiku cemas tanpa alasan jelas.",
-            "en": "Before the conference, my heart worries for no reason."
+            "id": "Kalau sedang sendiri, tanpa alasan jelas saya merasa cemas.",
+            "en": "When I am alone, I become anxious for no clear reason."
           },
-          "before": "学会の前で、",
-          "after": "心が心配になります",
-          "choices": ["わけもなく", "くせに", "ついでに"],
+          "before": "一人でいると、",
+          "after": "不安になります",
+          "choices": ["わけもなく", "めったに", "もっとも"],
           "answer": 0,
           "key": "one-17-l09"
         },
@@ -341,8 +397,8 @@
               "en": "laundry"
             },
             {
-              "id": "apresiasi seni",
-              "en": "appreciation"
+              "id": "kisah cerita",
+              "en": "tale, story"
             }
           ],
           "answer": 0,
@@ -359,12 +415,12 @@
               "en": "stain, dirt"
             },
             {
-              "id": "kain lap",
-              "en": "cleaning rag"
+              "id": "deterjen, sabun cuci",
+              "en": "detergent"
             },
             {
-              "id": "antologi puisi",
-              "en": "poetry collection"
+              "id": "penerbit",
+              "en": "publisher"
             }
           ],
           "answer": 0,
@@ -381,12 +437,12 @@
               "en": "cleaning rag"
             },
             {
-              "id": "noda kotoran",
-              "en": "stain, dirt"
+              "id": "deterjen, sabun cuci",
+              "en": "detergent"
             },
             {
-              "id": "cucian, jemuran",
-              "en": "laundry"
+              "id": "noda kotoran",
+              "en": "stain, dirt"
             }
           ],
           "answer": 0,
@@ -394,15 +450,25 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["sentakumono"],
-          "meaning": {
-            "id": "cucian, jemuran",
-            "en": "laundry"
-          },
-          "choices": ["洗濯物", "ぞうきん", "よごれ"],
+          "type": "L03",
+          "words": ["senzai"],
+          "jp": "せんざい",
+          "choices": [
+            {
+              "id": "deterjen, sabun cuci",
+              "en": "detergent"
+            },
+            {
+              "id": "kain lap",
+              "en": "cleaning rag"
+            },
+            {
+              "id": "penerbit",
+              "en": "publisher"
+            }
+          ],
           "answer": 0,
-          "key": "one-47-l04"
+          "key": "one-33-l03"
         },
         {
           "kind": "drill",
@@ -415,22 +481,19 @@
           },
           "tokens": ["図書館", "の", "文学", "の", "本", "は、", "全部", "よみきれません"],
           "distractors": ["よごれ"],
-          "key": "one-33-l06"
+          "key": "one-35-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["kenpou", "chiisana", "kisoku", "shirabemasu"],
-          "trains": "ni-itaru-made",
+          "type": "L04",
+          "words": ["senzai"],
           "meaning": {
-            "id": "Dari konstitusi hingga aturan kecil, saya periksa baik-baik.",
-            "en": "From the constitution down to minor rules, I check all."
+            "id": "deterjen, sabun cuci",
+            "en": "detergent"
           },
-          "before": "憲法から小さなきそく",
-          "after": "、よく調べます",
-          "choices": ["にいたるまで", "くせに", "ついでに"],
+          "choices": ["せんざい", "ぞうきん", "出版社"],
           "answer": 0,
-          "key": "one-46-l09"
+          "key": "one-34-l04"
         },
         {
           "kind": "drill",
@@ -444,23 +507,26 @@
           },
           "decoys": [
             {
-              "id": "konstitusi",
-              "en": "constitution"
+              "id": "deterjen, sabun cuci",
+              "en": "detergent"
             }
           ],
-          "key": "one-34-l06j"
+          "key": "one-36-l06j"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["roudoku"],
+          "type": "L09",
+          "words": ["minna", "doryoku", "kankyou", "pretty", "naru-masu"],
+          "trains": "shidai-de",
           "meaning": {
-            "id": "pembacaan nyaring",
-            "en": "reading aloud"
+            "id": "Tergantung usaha semua orang, lingkungan bisa jadi bersih.",
+            "en": "Depending on everyone's effort, the environment becomes clean."
           },
-          "choices": ["朗読", "ぞうきん", "翻訳"],
+          "before": "皆の努力",
+          "after": "、環境はきれいになります",
+          "choices": ["しだいで", "にくらべて", "にしては"],
           "answer": 0,
-          "key": "one-53-l04"
+          "key": "one-48-l09"
         },
         {
           "kind": "drill",
@@ -484,7 +550,68 @@
             "しきれません"
           ],
           "distractors": ["よごれ"],
-          "key": "one-35-l06"
+          "key": "one-37-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shokki"],
+          "jp": "しょっき",
+          "choices": [
+            {
+              "id": "peralatan makan",
+              "en": "tableware, dishes"
+            },
+            {
+              "id": "deterjen, sabun cuci",
+              "en": "detergent"
+            },
+            {
+              "id": "kain lap",
+              "en": "cleaning rag"
+            }
+          ],
+          "answer": 0,
+          "key": "one-59-l02"
+        },
+        {
+          "key": "one-61-l05",
+          "kind": "match",
+          "words": ["shiboru", "sentakumono", "fukitoru", "yogore"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["roudoku"],
+          "jp": "朗読",
+          "choices": [
+            {
+              "id": "pembacaan nyaring",
+              "en": "reading aloud"
+            },
+            {
+              "id": "peralatan makan",
+              "en": "tableware, dishes"
+            },
+            {
+              "id": "noda kotoran",
+              "en": "stain, dirt"
+            }
+          ],
+          "answer": 0,
+          "key": "one-76-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sentakumono"],
+          "meaning": {
+            "id": "cucian, jemuran",
+            "en": "laundry"
+          },
+          "choices": ["洗濯物", "しょっき", "せんざい"],
+          "answer": 0,
+          "key": "one-77-l04"
         },
         {
           "kind": "drill",
@@ -497,12 +624,29 @@
           },
           "tokens": ["物語", "を", "朗読", "する", "子供", "は、とてもたのしげです"],
           "distractors": ["洗濯物"],
-          "key": "one-60-l06"
+          "key": "one-62-l06"
         },
         {
-          "key": "one-72-l05",
-          "kind": "match",
-          "words": ["fukitoru", "yogore", "zoukin"]
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kanshou"],
+          "jp": "鑑賞",
+          "choices": [
+            {
+              "id": "apresiasi seni",
+              "en": "appreciation"
+            },
+            {
+              "id": "peralatan makan",
+              "en": "tableware, dishes"
+            },
+            {
+              "id": "teks asli",
+              "en": "original text"
+            }
+          ],
+          "answer": 0,
+          "key": "one-78-l02"
         },
         {
           "kind": "drill",
@@ -520,105 +664,32 @@
               "en": "to wipe off"
             }
           ],
-          "key": "one-61-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["roudoku"],
-          "jp": "朗読",
-          "choices": [
-            {
-              "id": "pembacaan nyaring",
-              "en": "reading aloud"
-            },
-            {
-              "id": "kain lap",
-              "en": "cleaning rag"
-            },
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            }
-          ],
-          "answer": 0,
-          "key": "one-74-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shuppan", "okuremashita", "kare", "zannen", "koe"],
-          "trains": "ge",
-          "meaning": {
-            "id": "Karena penerbitan tertunda, suaranya tampak penuh sesal.",
-            "en": "Since publishing was late, his voice sounded regretful."
-          },
-          "tokens": [
-            "出版",
-            "が",
-            "遅れました",
-            "ので、",
-            "彼",
-            "は",
-            "残念",
-            "げな",
-            "声",
-            "でした"
-          ],
-          "distractors": ["条約"],
-          "key": "one-62-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yogore"],
-          "meaning": {
-            "id": "noda kotoran",
-            "en": "stain, dirt"
-          },
-          "choices": ["よごれ", "ぞうきん", "ししゅう"],
-          "answer": 0,
-          "key": "one-75-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shishuu", "many-a", "today", "roudoku"],
-          "trains": "kirenai",
-          "jp": "ししゅうが多いので、今日じゅうに朗読しきれません",
-          "meaning": {
-            "id": "Antologi puisinya banyak, tak habis kubaca nyaring hari ini.",
-            "en": "There are too many poems to read aloud all today."
-          },
-          "decoys": [
-            {
-              "id": "noda kotoran",
-              "en": "stain, dirt"
-            }
-          ],
           "key": "one-63-l06j"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["kanshou"],
-          "jp": "鑑賞",
-          "choices": [
-            {
-              "id": "apresiasi seni",
-              "en": "appreciation"
-            },
-            {
-              "id": "kain lap",
-              "en": "cleaning rag"
-            },
-            {
-              "id": "penerbitan",
-              "en": "publishing"
-            }
-          ],
+          "type": "L04",
+          "words": ["shokki"],
+          "meaning": {
+            "id": "peralatan makan",
+            "en": "tableware, dishes"
+          },
+          "choices": ["しょっき", "せんざい", "ぞうきん"],
           "answer": 0,
-          "key": "one-76-l02"
+          "key": "one-60-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shuppan", "kare", "zannen", "koe"],
+          "trains": "ge",
+          "meaning": {
+            "id": "Karena penerbitan tertunda, suaranya tampak penuh sesal.",
+            "en": "Since publishing was delayed, his voice sounded regretful."
+          },
+          "tokens": ["出版", "がおくれたので、", "彼", "は", "残念", "げな", "声", "でした"],
+          "distractors": ["よごれ"],
+          "key": "one-64-l06"
         },
         {
           "kind": "drill",
@@ -631,72 +702,46 @@
               "en": "cleaning rag"
             },
             {
-              "id": "noda kotoran",
-              "en": "stain, dirt"
+              "id": "peralatan makan",
+              "en": "tableware, dishes"
             },
             {
-              "id": "cucian, jemuran",
-              "en": "laundry"
+              "id": "deterjen, sabun cuci",
+              "en": "detergent"
             }
           ],
           "answer": 0,
-          "key": "one-79-l03"
+          "key": "one-81-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shishuu", "many-a", "today", "roudoku"],
+          "trains": "kirenai",
+          "jp": "ししゅうが多いので、今日じゅうに朗読しきれません",
+          "meaning": {
+            "id": "Antologi puisinya banyak, tak habis saya baca nyaring hari ini.",
+            "en": "There are too many poetry books to read aloud today."
+          },
+          "decoys": [
+            {
+              "id": "noda kotoran",
+              "en": "stain, dirt"
+            }
+          ],
+          "key": "one-65-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shishuu"],
+          "words": ["roudoku"],
           "meaning": {
-            "id": "antologi puisi",
-            "en": "poetry collection"
+            "id": "pembacaan nyaring",
+            "en": "reading aloud"
           },
-          "choices": ["ししゅう", "ぞうきん", "出版"],
+          "choices": ["朗読", "しょっき", "よごれ"],
           "answer": 0,
-          "key": "one-80-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sentakumono"],
-          "jp": "洗濯物",
-          "choices": [
-            {
-              "id": "cucian, jemuran",
-              "en": "laundry"
-            },
-            {
-              "id": "kain lap",
-              "en": "cleaning rag"
-            },
-            {
-              "id": "noda kotoran",
-              "en": "stain, dirt"
-            }
-          ],
-          "answer": 0,
-          "key": "one-81-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shuppan"],
-          "jp": "出版",
-          "choices": [
-            {
-              "id": "penerbitan",
-              "en": "publishing"
-            },
-            {
-              "id": "kain lap",
-              "en": "cleaning rag"
-            },
-            {
-              "id": "antologi puisi",
-              "en": "poetry collection"
-            }
-          ],
-          "answer": 0,
-          "key": "one-89-l03"
+          "key": "one-82-l04"
         }
       ],
       "sessions": [
@@ -754,37 +799,41 @@
         {
           "cards": [
             {
-              "words": ["yogore", "zoukin"]
+              "words": ["yogore", "zoukin", "senzai"]
             }
           ],
           "exercises": [
             "one-31-l03",
             "one-32-l02",
+            "one-33-l03",
             "s1-match-1",
-            "one-47-l04",
             "s1-write-3",
-            "one-33-l06",
-            "one-46-l09",
-            "one-34-l06j",
-            "one-53-l04",
-            "one-35-l06"
+            "one-35-l06",
+            "one-34-l04",
+            "one-36-l06j",
+            "one-48-l09",
+            "one-37-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["shiboru", "shokki"]
+            }
+          ],
           "exercises": [
-            "one-60-l06",
-            "one-72-l05",
-            "one-61-l06j",
-            "one-74-l03",
+            "one-59-l02",
+            "one-61-l05",
+            "one-76-l03",
+            "one-77-l04",
             "one-62-l06",
-            "one-75-l04",
+            "one-78-l02",
             "one-63-l06j",
-            "one-76-l02",
-            "one-79-l03",
-            "one-80-l04",
-            "one-81-l02",
-            "one-89-l03"
+            "one-60-l04",
+            "one-64-l06",
+            "one-81-l03",
+            "one-65-l06j",
+            "one-82-l04"
           ]
         }
       ]
@@ -797,17 +846,20 @@
       },
       "cards": [
         {
-          "words": ["ikuji", "kaigo"]
+          "words": ["kaigo", "ikuji"]
         },
         {
-          "words": ["hokori"]
+          "words": ["hokori", "hoikuen", "kanbyou"]
+        },
+        {
+          "words": ["shuunou"]
         },
         {
           "pattern": "zukume",
           "title": "Nづくめ",
           "body": {
             "id": "Hal baik: いいこと[づくめ]\nSerba hitam: 黒[づくめ]",
-            "en": "Good news: いいこと[づくめ]\nAll black: 黒[づくめ]"
+            "en": "Good things: いいこと[づくめ]\nAll black: 黒[づくめ]"
           },
           "examples": [
             {
@@ -821,11 +873,11 @@
             },
             {
               "pattern": "zukume",
-              "words": ["this-week", "ikuji", "kaigo", "busy"],
-              "jp": "今週は育児と介護づくめで、とても忙しいです",
+              "words": ["this-week", "kaigo", "busy"],
+              "jp": "今週は介護づくめで、とても忙しいです",
               "meaning": {
-                "id": "Minggu ini serba urusan asuh anak dan rawat lansia, sibuk sekali.",
-                "en": "This week is all childcare and nursing care, so busy."
+                "id": "Minggu ini serba urusan perawatan lansia, sibuk sekali.",
+                "en": "This week is nothing but nursing care, so very busy."
               }
             }
           ],
@@ -855,59 +907,37 @@
           "kind": "write",
           "target": "zukume",
           "prompt": {
-            "id": "Katakan: minggu ini serba urusan asuh anak dan rawat lansia, sibuk sekali.",
-            "en": "Say: this week is all childcare and nursing care, so busy."
+            "id": "Katakan: minggu ini serba urusan perawatan lansia, sibuk sekali.",
+            "en": "Say: this week is nothing but nursing care, so very busy."
           },
           "accept": [
-            "^(?:こんしゅう|今週)は(?:いくじ|育児)と(?:かいご|介護)づくめでとても(?:いそがしい|忙しい)です$"
+            "^(?:こんしゅう|今週)は(?:かいご|介護)づくめでとても(?:いそがしい|忙しい)です$"
           ],
-          "example": "今週は育児と介護づくめで、とても忙しいです",
-          "words": ["this-week", "ikuji", "kaigo", "busy"]
+          "example": "今週は介護づくめで、とても忙しいです",
+          "words": ["this-week", "kaigo", "busy"]
         },
         {
           "key": "s2-write-3",
           "kind": "write",
           "target": "zukume",
           "prompt": {
-            "id": "Katakan: rumah tua itu serba penuh debu, membereskannya sangat berat.",
-            "en": "Say: the old house is full of dust, so tidying up is tough."
+            "id": "Katakan: minggu depan serba pekerjaan, tak ada waktu beristirahat.",
+            "en": "Say: next week is nothing but work, with no time to rest."
           },
           "accept": [
-            "^(?:ふるい|古い)(?:いえ|家)は(?:ほこり|埃)づくめで(?:かたづける|片付ける)のが(?:たいへん|大変)です$"
+            "^(?:らいしゅう|来週)は(?:しごと|仕事)づくめで(?:やすむ|休む)(?:じかん|時間)がありません$"
           ],
-          "example": "古い家はほこりづくめで、かたづけるのが大変です",
-          "words": ["old", "house", "hokori", "katazukeru-v", "tough-na"]
+          "example": "来週は仕事づくめで、休む時間がありません",
+          "words": ["next-week", "work-n", "rest-v", "hours-time"]
         },
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["ikuji", "kaigo", "hokori"]
+          "words": ["ikuji", "kaigo", "hokori", "hoikuen", "kanbyou", "shuunou"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ikuji"],
-          "jp": "育児",
-          "choices": [
-            {
-              "id": "pengasuhan anak",
-              "en": "childcare"
-            },
-            {
-              "id": "perawatan lansia",
-              "en": "nursing care"
-            },
-            {
-              "id": "kisah cerita",
-              "en": "tale, story"
-            }
-          ],
-          "answer": 0,
-          "key": "two-116-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["kaigo"],
           "jp": "介護",
           "choices": [
@@ -920,51 +950,117 @@
               "en": "childcare"
             },
             {
-              "id": "noda kotoran",
-              "en": "stain, dirt"
+              "id": "deterjen, sabun cuci",
+              "en": "detergent"
             }
           ],
           "answer": 0,
-          "key": "two-118-l02"
-        },
-        {
-          "key": "two-121-l05",
-          "kind": "match",
-          "words": ["fukitoru", "yogore", "zoukin", "ikuji"]
+          "key": "two-109-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yogore"],
-          "jp": "よごれ",
+          "words": ["ikuji"],
+          "jp": "育児",
           "choices": [
             {
-              "id": "noda kotoran",
-              "en": "stain, dirt"
+              "id": "pengasuhan anak",
+              "en": "childcare"
             },
             {
               "id": "perawatan lansia",
               "en": "nursing care"
             },
             {
-              "id": "kisah cerita",
-              "en": "tale, story"
+              "id": "cucian, jemuran",
+              "en": "laundry"
             }
           ],
           "answer": 0,
-          "key": "two-120-l02"
+          "key": "two-111-l02"
+        },
+        {
+          "key": "two-114-l05",
+          "kind": "match",
+          "words": ["senzai", "shiboru", "shokki", "kaigo"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sentakumono"],
+          "jp": "洗濯物",
+          "choices": [
+            {
+              "id": "cucian, jemuran",
+              "en": "laundry"
+            },
+            {
+              "id": "pengasuhan anak",
+              "en": "childcare"
+            },
+            {
+              "id": "perawatan lansia",
+              "en": "nursing care"
+            }
+          ],
+          "answer": 0,
+          "key": "two-113-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kaigo"],
+          "words": ["ikuji"],
           "meaning": {
-            "id": "perawatan lansia",
-            "en": "nursing care"
+            "id": "pengasuhan anak",
+            "en": "childcare"
           },
-          "choices": ["介護", "育児", "よごれ"],
+          "choices": ["育児", "介護", "洗濯物"],
           "answer": 0,
-          "key": "two-119-l04"
+          "key": "two-112-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shokki"],
+          "jp": "しょっき",
+          "choices": [
+            {
+              "id": "peralatan makan",
+              "en": "tableware, dishes"
+            },
+            {
+              "id": "pengasuhan anak",
+              "en": "childcare"
+            },
+            {
+              "id": "perawatan lansia",
+              "en": "nursing care"
+            }
+          ],
+          "answer": 0,
+          "key": "two-121-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shishuu", "many-a", "today", "roudoku"],
+          "trains": "kirenai",
+          "meaning": {
+            "id": "Antologi puisinya banyak, tak habis saya baca nyaring hari ini.",
+            "en": "There are too many poetry books to read aloud today."
+          },
+          "tokens": [
+            "ししゅう",
+            "が",
+            "多い",
+            "ので、",
+            "今日",
+            "じゅうに",
+            "朗読",
+            "しきれません"
+          ],
+          "distractors": ["洗濯物"],
+          "key": "two-120-l06"
         },
         {
           "kind": "drill",
@@ -977,53 +1073,16 @@
               "en": "poetry collection"
             },
             {
-              "id": "perawatan lansia",
-              "en": "nursing care"
+              "id": "pengasuhan anak",
+              "en": "childcare"
             },
             {
-              "id": "terjemahan",
-              "en": "translation"
+              "id": "noda kotoran",
+              "en": "stain, dirt"
             }
           ],
           "answer": 0,
-          "key": "two-128-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["today", "good", "ureshii"],
-          "trains": "zukume",
-          "meaning": {
-            "id": "Hari ini serba hal baik, saya merasa sangat senang.",
-            "en": "Today is full of good things, so I am very happy."
-          },
-          "before": "今日は良いこと",
-          "after": "で、とてもうれしいです",
-          "choices": ["づくめ", "くせに", "ついでに"],
-          "answer": 0,
-          "key": "two-123-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shuppan"],
-          "jp": "出版",
-          "choices": [
-            {
-              "id": "penerbitan",
-              "en": "publishing"
-            },
-            {
-              "id": "perawatan lansia",
-              "en": "nursing care"
-            },
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            }
-          ],
-          "answer": 0,
-          "key": "two-129-l02"
+          "key": "two-125-l03"
         },
         {
           "kind": "drill",
@@ -1036,28 +1095,97 @@
               "en": "dust"
             },
             {
-              "id": "perawatan lansia",
-              "en": "nursing care"
+              "id": "merawat orang sakit",
+              "en": "nursing a sick person"
             },
             {
-              "id": "cucian, jemuran",
-              "en": "laundry"
+              "id": "peralatan makan",
+              "en": "tableware, dishes"
             }
           ],
           "answer": 0,
-          "key": "two-144-l03"
+          "key": "two-131-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hoikuen"],
+          "jp": "保育園",
+          "choices": [
+            {
+              "id": "penitipan anak",
+              "en": "daycare, nursery"
+            },
+            {
+              "id": "merawat orang sakit",
+              "en": "nursing a sick person"
+            },
+            {
+              "id": "deterjen, sabun cuci",
+              "en": "detergent"
+            }
+          ],
+          "answer": 0,
+          "key": "two-133-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kanbyou"],
+          "jp": "かんびょう",
+          "choices": [
+            {
+              "id": "merawat orang sakit",
+              "en": "nursing a sick person"
+            },
+            {
+              "id": "penitipan anak",
+              "en": "daycare, nursery"
+            },
+            {
+              "id": "perawatan lansia",
+              "en": "nursing care"
+            }
+          ],
+          "answer": 0,
+          "key": "two-135-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ikuji"],
+          "words": ["kaigo"],
           "meaning": {
-            "id": "pengasuhan anak",
-            "en": "childcare"
+            "id": "perawatan lansia",
+            "en": "nursing care"
           },
-          "choices": ["育児", "ほこり", "翻訳"],
+          "choices": ["介護", "かんびょう", "ほこり"],
           "answer": 0,
-          "key": "two-158-l04"
+          "key": "two-150-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["today", "good", "ureshii"],
+          "trains": "zukume",
+          "meaning": {
+            "id": "Hari ini serba hal baik, saya merasa sangat senang.",
+            "en": "Today is full of good things, so I am very happy."
+          },
+          "tokens": ["今日", "は", "良い", "ことづくめで、とても", "うれしい", "です"],
+          "distractors": ["介護"],
+          "key": "two-137-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hokori"],
+          "meaning": {
+            "id": "debu",
+            "en": "dust"
+          },
+          "choices": ["ほこり", "かんびょう", "しょっき"],
+          "answer": 0,
+          "key": "two-132-l04"
         },
         {
           "kind": "drill",
@@ -1081,97 +1209,20 @@
             "を",
             "見ます"
           ],
-          "distractors": ["よごれ"],
-          "key": "two-147-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["today", "good", "ureshii"],
-          "trains": "zukume",
-          "meaning": {
-            "id": "Hari ini serba hal baik, saya merasa sangat senang.",
-            "en": "Today is full of good things, so I am very happy."
-          },
-          "tokens": ["今日", "は", "良い", "ことづくめで、とても", "うれしい", "です"],
-          "distractors": ["育児"],
-          "key": "two-145-l06"
+          "distractors": ["洗濯物"],
+          "key": "two-139-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["zoukin"],
+          "words": ["hoikuen"],
           "meaning": {
-            "id": "kain lap",
-            "en": "cleaning rag"
+            "id": "penitipan anak",
+            "en": "daycare, nursery"
           },
-          "choices": ["ぞうきん", "ほこり", "介護"],
+          "choices": ["保育園", "かんびょう", "せんざい"],
           "answer": 0,
-          "key": "two-162-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["old", "kioku", "souzou", "worry-n", "naru-mashita"],
-          "trains": "wake-mo-naku",
-          "meaning": {
-            "id": "Membayangkan ingatan lama, tanpa alasan jelas aku cemas.",
-            "en": "Imagining old memories, I grew anxious for no reason."
-          },
-          "tokens": ["古い", "記憶", "を", "想像", "して、わけもなく", "心配", "に", "なりました"],
-          "distractors": ["育児"],
-          "key": "two-149-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shuppan"],
-          "meaning": {
-            "id": "penerbitan",
-            "en": "publishing"
-          },
-          "choices": ["出版", "ほこり", "洗濯物"],
-          "answer": 0,
-          "key": "two-164-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sakka", "worry-n", "face", "honyaku", "hyougen", "watch-masu"],
-          "trains": "ge",
-          "jp": "作家は心配げな顔で、翻訳の表現を見ます",
-          "meaning": {
-            "id": "Penulis melihat ungkapan terjemahan dengan wajah tampak cemas.",
-            "en": "The author checks the translation looking worried."
-          },
-          "decoys": [
-            {
-              "id": "noda kotoran",
-              "en": "stain, dirt"
-            }
-          ],
-          "key": "two-150-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["gakkai", "front", "kokoro", "worry-n", "naru-masu"],
-          "trains": "wake-mo-naku",
-          "meaning": {
-            "id": "Menjelang konferensi, hatiku cemas tanpa alasan jelas.",
-            "en": "Before the conference, my heart worries for no reason."
-          },
-          "tokens": ["学会", "の", "前", "で、わけもなく", "心", "が", "心配", "に", "なります"],
-          "distractors": ["よごれ"],
-          "alternatives": [
-            ["学会", "の", "前", "で、わけもなく", "心配", "に", "心", "が", "なります"]
-          ],
-          "key": "two-174-l06"
-        },
-        {
-          "key": "two-186-l05",
-          "kind": "match",
-          "words": ["ikuji", "kaigo", "hokori", "kanshou"]
+          "key": "two-134-l04"
         },
         {
           "kind": "drill",
@@ -1185,33 +1236,157 @@
           },
           "decoys": [
             {
-              "id": "pengasuhan anak",
-              "en": "childcare"
+              "id": "perawatan lansia",
+              "en": "nursing care"
             }
           ],
-          "key": "two-175-l06j"
+          "key": "two-138-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["monogatari"],
-          "jp": "物語",
-          "choices": [
-            {
-              "id": "kisah cerita",
-              "en": "tale, story"
-            },
-            {
-              "id": "debu",
-              "en": "dust"
-            },
+          "type": "L04",
+          "words": ["kanbyou"],
+          "meaning": {
+            "id": "merawat orang sakit",
+            "en": "nursing a sick person"
+          },
+          "choices": ["かんびょう", "保育園", "介護"],
+          "answer": 0,
+          "key": "two-136-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sakka", "worry-n", "face", "honyaku", "hyougen", "watch-masu"],
+          "trains": "ge",
+          "jp": "作家は心配げな顔で、翻訳の表現を見ます",
+          "meaning": {
+            "id": "Penulis melihat ungkapan terjemahan dengan wajah tampak cemas.",
+            "en": "The author checks the translation looking worried."
+          },
+          "decoys": [
             {
               "id": "cucian, jemuran",
               "en": "laundry"
             }
           ],
+          "key": "two-140-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shuunou"],
+          "jp": "しゅうのう",
+          "choices": [
+            {
+              "id": "penyimpanan rapi",
+              "en": "storage"
+            },
+            {
+              "id": "merawat orang sakit",
+              "en": "nursing a sick person"
+            },
+            {
+              "id": "penitipan anak",
+              "en": "daycare, nursery"
+            }
+          ],
           "answer": 0,
-          "key": "two-188-l03"
+          "key": "two-161-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["daihon"],
+          "jp": "台本",
+          "choices": [
+            {
+              "id": "skrip panggung",
+              "en": "script, screenplay"
+            },
+            {
+              "id": "penyimpanan rapi",
+              "en": "storage"
+            },
+            {
+              "id": "penitipan anak",
+              "en": "daycare, nursery"
+            }
+          ],
+          "answer": 0,
+          "key": "two-178-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shishuu"],
+          "meaning": {
+            "id": "antologi puisi",
+            "en": "poetry collection"
+          },
+          "choices": ["ししゅう", "しゅうのう", "介護"],
+          "answer": 0,
+          "key": "two-182-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["old", "kioku"],
+          "trains": "wake-mo-naku",
+          "meaning": {
+            "id": "Teringat ingatan lama, tanpa alasan jelas saya merasa sepi.",
+            "en": "Recalling old memories, I grew lonely for no clear reason."
+          },
+          "tokens": ["古い", "記憶", "をおもいだして、わけもなくさびしくなりました"],
+          "distractors": ["しゅうのう"],
+          "key": "two-162-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ikuji"],
+          "jp": "育児",
+          "choices": [
+            {
+              "id": "pengasuhan anak",
+              "en": "childcare"
+            },
+            {
+              "id": "penyimpanan rapi",
+              "en": "storage"
+            },
+            {
+              "id": "peralatan makan",
+              "en": "tableware, dishes"
+            }
+          ],
+          "answer": 0,
+          "key": "two-181-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hitori", "fuan", "naru-masu"],
+          "trains": "wake-mo-naku",
+          "meaning": {
+            "id": "Kalau sedang sendiri, tanpa alasan jelas saya merasa cemas.",
+            "en": "When I am alone, I become anxious for no clear reason."
+          },
+          "tokens": ["一人", "でいると、わけもなく", "不安", "に", "なります"],
+          "distractors": ["介護"],
+          "key": "two-163-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shuunou"],
+          "meaning": {
+            "id": "penyimpanan rapi",
+            "en": "storage"
+          },
+          "choices": ["しゅうのう", "かんびょう", "保育園"],
+          "answer": 0,
+          "key": "two-177-l04"
         },
         {
           "kind": "drill",
@@ -1219,8 +1394,8 @@
           "words": ["meishou", "sakuhin", "word-n", "setsumei", "subarashii"],
           "trains": "gatai",
           "meaning": {
-            "id": "Karya maestro adalah hal indah yang sulit dijelaskan kata.",
-            "en": "The master work is something wonderful beyond words."
+            "id": "Karya maestro itu indah luar biasa, sulit dijelaskan kata.",
+            "en": "The master's work is so wonderful it is hard to explain."
           },
           "tokens": [
             "名匠",
@@ -1230,68 +1405,16 @@
             "言葉",
             "で",
             "説明",
-            "しがたい",
+            "しがたいほど",
             "すばらしい",
-            "ものです"
+            "です"
           ],
-          "distractors": ["拭き取る"],
-          "key": "two-176-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hokori"],
-          "meaning": {
-            "id": "debu",
-            "en": "dust"
-          },
-          "choices": ["ほこり", "介護", "洗濯物"],
-          "answer": 0,
-          "key": "two-189-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-week", "ikuji", "kaigo", "busy"],
-          "trains": "zukume",
-          "jp": "今週は育児と介護づくめで、とても忙しいです",
-          "meaning": {
-            "id": "Minggu ini serba urusan asuh anak dan rawat lansia, sibuk sekali.",
-            "en": "This week is all childcare and nursing care, so busy."
-          },
-          "decoys": [
-            {
-              "id": "noda kotoran",
-              "en": "stain, dirt"
-            }
-          ],
-          "key": "two-177-l06j"
+          "distractors": ["かんびょう"],
+          "key": "two-164-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["monogatari"],
-          "jp": "物語",
-          "choices": [
-            {
-              "id": "kisah cerita",
-              "en": "tale, story"
-            },
-            {
-              "id": "debu",
-              "en": "dust"
-            },
-            {
-              "id": "cucian, jemuran",
-              "en": "laundry"
-            }
-          ],
-          "answer": 0,
-          "key": "two-190-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["kaigo"],
           "jp": "介護",
           "choices": [
@@ -1300,86 +1423,76 @@
               "en": "nursing care"
             },
             {
-              "id": "debu",
-              "en": "dust"
+              "id": "penyimpanan rapi",
+              "en": "storage"
             },
             {
-              "id": "kain lap",
-              "en": "cleaning rag"
+              "id": "penitipan anak",
+              "en": "daycare, nursery"
             }
           ],
           "answer": 0,
-          "key": "two-193-l03"
+          "key": "two-183-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["honyaku"],
+          "type": "L06",
+          "words": ["sakka", "zuihitsu", "word-n", "miryoku", "aru-masu"],
+          "trains": "gatai",
           "meaning": {
-            "id": "terjemahan",
-            "en": "translation"
+            "id": "Esai penulis ini punya pesona yang sulit diungkapkan kata.",
+            "en": "This author's essay has charm hard to put into words."
           },
-          "choices": ["翻訳", "ほこり", "よごれ"],
-          "answer": 0,
-          "key": "two-199-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ikuji"],
-          "jp": "育児",
-          "choices": [
-            {
-              "id": "pengasuhan anak",
-              "en": "childcare"
-            },
-            {
-              "id": "debu",
-              "en": "dust"
-            },
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            }
+          "tokens": [
+            "この",
+            "作家",
+            "の",
+            "随筆",
+            "には",
+            "言葉",
+            "ではあらわしがたい",
+            "魅力",
+            "が",
+            "あります"
           ],
-          "answer": 0,
-          "key": "two-195-l02"
+          "distractors": ["介護"],
+          "key": "two-165-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kousatsu"],
-          "jp": "考察",
+          "words": ["daihon"],
+          "jp": "台本",
           "choices": [
             {
-              "id": "kajian mendalam",
-              "en": "consideration, study"
+              "id": "skrip panggung",
+              "en": "script, screenplay"
             },
             {
-              "id": "debu",
-              "en": "dust"
+              "id": "penyimpanan rapi",
+              "en": "storage"
             },
             {
-              "id": "perawatan lansia",
-              "en": "nursing care"
+              "id": "penitipan anak",
+              "en": "daycare, nursery"
             }
           ],
           "answer": 0,
-          "key": "two-202-l03"
+          "key": "two-176-l03"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["ikuji", "kaigo"]
+              "words": ["kaigo", "ikuji"]
             },
             {
               "pattern": "zukume",
               "title": "Nづくめ",
               "body": {
                 "id": "Hal baik: いいこと[づくめ]\nSerba hitam: 黒[づくめ]",
-                "en": "Good news: いいこと[づくめ]\nAll black: 黒[づくめ]"
+                "en": "Good things: いいこと[づくめ]\nAll black: 黒[づくめ]"
               },
               "examples": [
                 {
@@ -1393,11 +1506,11 @@
                 },
                 {
                   "pattern": "zukume",
-                  "words": ["this-week", "ikuji", "kaigo", "busy"],
-                  "jp": "今週は育児と介護づくめで、とても忙しいです",
+                  "words": ["this-week", "kaigo", "busy"],
+                  "jp": "今週は介護づくめで、とても忙しいです",
                   "meaning": {
-                    "id": "Minggu ini serba urusan asuh anak dan rawat lansia, sibuk sekali.",
-                    "en": "This week is all childcare and nursing care, so busy."
+                    "id": "Minggu ini serba urusan perawatan lansia, sibuk sekali.",
+                    "en": "This week is nothing but nursing care, so very busy."
                   }
                 }
               ],
@@ -1408,52 +1521,58 @@
             }
           ],
           "exercises": [
-            "two-116-l03",
-            "two-118-l02",
-            "two-121-l05",
-            "two-120-l02",
+            "two-109-l03",
+            "two-111-l02",
+            "two-114-l05",
+            "two-113-l02",
             "s2-write-1",
-            "two-119-l04",
-            "two-128-l03",
-            "two-123-l09",
+            "two-112-l04",
+            "two-121-l03",
+            "two-120-l06",
             "s2-write-2",
-            "two-129-l02"
+            "two-125-l03"
           ]
         },
         {
           "cards": [
             {
-              "words": ["hokori"]
+              "words": ["hokori", "hoikuen", "kanbyou"]
             }
           ],
           "exercises": [
-            "two-144-l03",
-            "s2-match-1",
-            "two-158-l04",
-            "two-147-l06",
+            "two-131-l03",
+            "two-133-l02",
+            "two-135-l03",
+            "two-150-l04",
             "s2-write-3",
-            "two-145-l06",
-            "two-162-l04",
-            "two-149-l06",
-            "two-164-l04",
-            "two-150-l06j"
+            "two-137-l06",
+            "two-132-l04",
+            "two-139-l06",
+            "two-134-l04",
+            "two-138-l06j",
+            "two-136-l04",
+            "two-140-l06j"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["shuunou"]
+            }
+          ],
           "exercises": [
-            "two-174-l06",
-            "two-186-l05",
-            "two-175-l06j",
-            "two-188-l03",
-            "two-176-l06",
-            "two-189-l04",
-            "two-177-l06j",
-            "two-190-l02",
-            "two-193-l03",
-            "two-199-l04",
-            "two-195-l02",
-            "two-202-l03"
+            "two-161-l03",
+            "s2-match-1",
+            "two-178-l02",
+            "two-182-l04",
+            "two-162-l06",
+            "two-181-l03",
+            "two-163-l06",
+            "two-177-l04",
+            "two-164-l06",
+            "two-183-l02",
+            "two-165-l06",
+            "two-176-l03"
           ]
         }
       ]
@@ -1522,28 +1641,28 @@
           "kind": "write",
           "target": "mamire",
           "prompt": {
-            "id": "Katakan: saya berniat mengelap bersih kamar penuh noda pakai kain lap.",
-            "en": "Say: I intend to wipe the stain-covered room with a rag."
+            "id": "Katakan: mengelap noda kamar pakai lap itu berat, penuh keringat.",
+            "en": "Say: wiping off room dirt with a rag is sweaty and tough."
           },
           "accept": [
-            "^(?:よごれ|汚れ)まみれの(?:へや|部屋)を(?:ぞうきん|雑巾)で(?:ふきとる|拭き取る)つもりです$"
+            "^(?:へや|部屋)の(?:よごれ|汚れ)を(?:ぞうきん|雑巾)で(?:ふきとる|拭き取る)のは(?:あせ|汗)まみれで(?:たいへん|大変)です$"
           ],
-          "example": "よごれまみれの部屋をぞうきんで拭き取るつもりです",
-          "words": ["yogore", "room", "zoukin", "fukitoru"]
+          "example": "部屋のよごれをぞうきんで拭き取るのは、あせまみれで大変です",
+          "words": ["room", "yogore", "zoukin", "fukitoru", "ase", "tough-na"]
         },
         {
           "key": "s3-write-b",
           "kind": "write",
           "target": "zukume",
           "prompt": {
-            "id": "Katakan: rumah tua itu serba penuh debu, membereskannya sangat berat.",
-            "en": "Say: the old house is full of dust, so tidying up is tough."
+            "id": "Katakan: minggu depan serba pekerjaan, tak ada waktu beristirahat.",
+            "en": "Say: next week is nothing but work, with no time to rest."
           },
           "accept": [
-            "^(?:ふるい|古い)(?:いえ|家)は(?:ほこり|埃)づくめで(?:かたづける|片付ける)のが(?:たいへん|大変)です$"
+            "^(?:らいしゅう|来週)は(?:しごと|仕事)づくめで(?:やすむ|休む)(?:じかん|時間)がありません$"
           ],
-          "example": "古い家はほこりづくめで、かたづけるのが大変です",
-          "words": ["old", "house", "hokori", "katazukeru-v", "tough-na"]
+          "example": "来週は仕事づくめで、休む時間がありません",
+          "words": ["next-week", "work-n", "rest-v", "hours-time"]
         },
         {
           "key": "s3-match-1",
@@ -1553,60 +1672,24 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hokori"],
-          "jp": "ほこり",
+          "words": ["yogore"],
+          "jp": "よごれ",
           "choices": [
             {
-              "id": "debu",
-              "en": "dust"
+              "id": "noda kotoran",
+              "en": "stain, dirt"
+            },
+            {
+              "id": "penyimpanan rapi",
+              "en": "storage"
             },
             {
               "id": "perawatan lansia",
               "en": "nursing care"
-            },
-            {
-              "id": "cucian, jemuran",
-              "en": "laundry"
             }
           ],
           "answer": 0,
-          "key": "three-232-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["monogatari"],
-          "meaning": {
-            "id": "kisah cerita",
-            "en": "tale, story"
-          },
-          "choices": ["物語", "ほこり", "洗濯物"],
-          "answer": 0,
-          "key": "three-247-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sakka", "zuihitsu", "souzou", "miryoku", "aru-masu"],
-          "trains": "gatai",
-          "meaning": {
-            "id": "Esai penulis ini punya pesona yang sulit dibayangkan.",
-            "en": "This author essay has charm that is hard to imagine."
-          },
-          "tokens": [
-            "この",
-            "作家",
-            "の",
-            "随筆",
-            "は",
-            "想像",
-            "しがたい",
-            "魅力",
-            "が",
-            "あります"
-          ],
-          "distractors": ["洗濯物"],
-          "key": "three-230-l06"
+          "key": "three-214-l02"
         },
         {
           "kind": "drill",
@@ -1619,76 +1702,66 @@
           },
           "tokens": ["研究室", "で", "論文", "を", "書く", "のが、わけもなく", "楽しい", "です"],
           "distractors": ["ぞうきん"],
-          "key": "three-233-l06"
+          "key": "three-212-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kousatsu"],
+          "words": ["yogore"],
           "meaning": {
-            "id": "kajian mendalam",
-            "en": "consideration, study"
+            "id": "noda kotoran",
+            "en": "stain, dirt"
           },
-          "choices": ["考察", "ほこり", "介護"],
+          "choices": ["よごれ", "しゅうのう", "介護"],
           "answer": 0,
-          "key": "three-263-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["honyaku"],
-          "jp": "翻訳",
-          "choices": [
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            },
-            {
-              "id": "debu",
-              "en": "dust"
-            },
-            {
-              "id": "noda kotoran",
-              "en": "stain, dirt"
-            }
-          ],
-          "answer": 0,
-          "key": "three-285-l02"
+          "key": "three-229-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["famous", "gikyoku", "bungaku", "rikai", "aru-masu"],
+          "words": ["famous", "gikyoku", "rikai", "aru-masu"],
           "trains": "gatai",
           "meaning": {
-            "id": "Sastra naskah drama terkenal itu punya bagian sulit dipahami.",
-            "en": "Famous drama literature has parts hard to comprehend."
+            "id": "Naskah drama terkenal punya bagian yang sulit dipahami.",
+            "en": "Famous plays also have parts that are hard to comprehend."
           },
-          "tokens": [
-            "有名",
-            "な",
-            "戯曲",
-            "の",
-            "文学",
-            "は",
-            "理解",
-            "しがたいところも",
-            "あります"
-          ],
-          "distractors": ["介護"],
-          "key": "three-250-l06"
+          "tokens": ["有名", "な", "戯曲", "には", "理解", "しがたいところも", "あります"],
+          "distractors": ["しぼる"],
+          "key": "three-215-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ronbun"],
+          "words": ["zoukin"],
           "meaning": {
-            "id": "skripsi, makalah",
-            "en": "thesis, paper"
+            "id": "kain lap",
+            "en": "cleaning rag"
           },
-          "choices": ["論文", "ほこり", "介護"],
+          "choices": ["ぞうきん", "しゅうのう", "かんびょう"],
           "answer": 0,
-          "key": "three-265-l04"
+          "key": "three-245-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["senzai"],
+          "jp": "せんざい",
+          "choices": [
+            {
+              "id": "deterjen, sabun cuci",
+              "en": "detergent"
+            },
+            {
+              "id": "penyimpanan rapi",
+              "en": "storage"
+            },
+            {
+              "id": "perawatan lansia",
+              "en": "nursing care"
+            }
+          ],
+          "answer": 0,
+          "key": "three-267-l02"
         },
         {
           "kind": "drill",
@@ -1712,41 +1785,41 @@
             "というわけです"
           ],
           "distractors": ["よごれ"],
-          "key": "three-251-l06"
+          "key": "three-232-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["daihon"],
+          "meaning": {
+            "id": "skrip panggung",
+            "en": "script, screenplay"
+          },
+          "choices": ["台本", "しゅうのう", "保育園"],
+          "answer": 0,
+          "key": "three-247-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kasetsu", "kenshou", "gen-in"],
+          "trains": "to-iu-wake-da",
+          "meaning": {
+            "id": "Karena hipotesis diverifikasi, penyebabnya terungkap.",
+            "en": "Verifying the hypothesis means the cause became clear."
+          },
+          "tokens": ["仮説", "を", "検証", "したので、", "原因", "がわかったというわけです"],
+          "distractors": ["しぼる"],
+          "key": "three-233-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["sentakumono"],
           "jp": "洗濯物",
-          "choices": ["洗濯物", "ほこり", "介護"],
+          "choices": ["洗濯物", "しゅうのう", "かんびょう"],
           "answer": 0,
-          "key": "three-286-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kasetsu", "shirabeta", "gen-in", "understand-v"],
-          "trains": "to-iu-wake-da",
-          "meaning": {
-            "id": "Karena hipotesis dicek, artinya penyebabnya jadi paham.",
-            "en": "Checking the hypothesis means we understand the cause."
-          },
-          "tokens": ["仮説", "を", "調べた", "ので、", "原因", "が", "分かる", "というわけです"],
-          "distractors": ["よごれ"],
-          "key": "three-252-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kenkyuushitsu"],
-          "meaning": {
-            "id": "ruang riset",
-            "en": "research lab"
-          },
-          "choices": ["研究室", "ほこり", "育児"],
-          "answer": 0,
-          "key": "three-267-l04"
+          "key": "three-268-l02j"
         },
         {
           "kind": "drill",
@@ -1755,7 +1828,7 @@
           "trains": "to-iu-wake-dewa-nai",
           "meaning": {
             "id": "Meski eksperimen berhasil, bukan berarti teorinya tuntas.",
-            "en": "Even if the experiment worked, the theory is not done."
+            "en": "Even if the test worked, the theory is not finished yet."
           },
           "tokens": [
             "じっけん",
@@ -1765,32 +1838,22 @@
             "理論",
             "が",
             "完成",
-            "というわけではありません"
+            "したというわけではありません"
           ],
-          "distractors": ["ぞうきん"],
-          "key": "three-253-l06"
+          "distractors": ["しぼる"],
+          "key": "three-234-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["honyaku"],
-          "jp": "翻訳",
-          "choices": [
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            },
-            {
-              "id": "debu",
-              "en": "dust"
-            },
-            {
-              "id": "noda kotoran",
-              "en": "stain, dirt"
-            }
-          ],
+          "type": "L04",
+          "words": ["koten"],
+          "meaning": {
+            "id": "karya klasik",
+            "en": "classics"
+          },
+          "choices": ["こてん", "しゅうのう", "保育園"],
           "answer": 0,
-          "key": "three-283-l03"
+          "key": "three-249-l04"
         },
         {
           "kind": "drill",
@@ -1799,7 +1862,7 @@
           "trains": "to-iu-wake-dewa-nai",
           "meaning": {
             "id": "Meskipun kuliahnya sulit, bukan berarti tidak bisa paham.",
-            "en": "Just because the lecture is hard does not mean I fail."
+            "en": "A hard lecture does not mean it is impossible to understand."
           },
           "tokens": [
             "講義",
@@ -1810,29 +1873,29 @@
             "というわけではありません"
           ],
           "distractors": ["洗濯物"],
-          "key": "three-288-l06"
+          "key": "three-235-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ronbun"],
-          "jp": "論文",
+          "words": ["hoikuen"],
+          "jp": "保育園",
           "choices": [
             {
-              "id": "skripsi, makalah",
-              "en": "thesis, paper"
+              "id": "penitipan anak",
+              "en": "daycare, nursery"
             },
             {
-              "id": "debu",
-              "en": "dust"
+              "id": "penyimpanan rapi",
+              "en": "storage"
             },
             {
-              "id": "perawatan lansia",
-              "en": "nursing care"
+              "id": "peralatan makan",
+              "en": "tableware, dishes"
             }
           ],
           "answer": 0,
-          "key": "three-301-l03"
+          "key": "three-265-l03"
         },
         {
           "kind": "drill",
@@ -1854,19 +1917,29 @@
             "になったというわけです"
           ],
           "distractors": ["よごれ"],
-          "key": "three-289-l06"
+          "key": "three-270-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["zuihitsu"],
-          "meaning": {
-            "id": "esai sastra",
-            "en": "essay"
-          },
-          "choices": ["随筆", "ほこり", "洗濯物"],
+          "type": "L03",
+          "words": ["koten"],
+          "jp": "こてん",
+          "choices": [
+            {
+              "id": "karya klasik",
+              "en": "classics"
+            },
+            {
+              "id": "penyimpanan rapi",
+              "en": "storage"
+            },
+            {
+              "id": "penitipan anak",
+              "en": "daycare, nursery"
+            }
+          ],
           "answer": 0,
-          "key": "three-302-l04"
+          "key": "three-283-l03"
         },
         {
           "kind": "drill",
@@ -1885,30 +1958,20 @@
             "検証",
             "がいらないというわけではありません"
           ],
-          "distractors": ["育児"],
-          "key": "three-290-l06"
+          "distractors": ["せんざい"],
+          "key": "three-271-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["kousatsu"],
-          "jp": "考察",
-          "choices": [
-            {
-              "id": "kajian mendalam",
-              "en": "consideration, study"
-            },
-            {
-              "id": "debu",
-              "en": "dust"
-            },
-            {
-              "id": "perawatan lansia",
-              "en": "nursing care"
-            }
-          ],
+          "type": "L04",
+          "words": ["byousha"],
+          "meaning": {
+            "id": "penggambaran",
+            "en": "depiction, description"
+          },
+          "choices": ["びょうしゃ", "しゅうのう", "育児"],
           "answer": 0,
-          "key": "three-303-l02"
+          "key": "three-284-l04"
         },
         {
           "kind": "drill",
@@ -1921,55 +1984,21 @@
           },
           "tokens": ["おんだんか", "ゆえに、", "夏", "の", "東京", "はとても", "暑い", "です"],
           "distractors": ["ぞうきん"],
-          "key": "three-291-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kenkyuushitsu"],
-          "jp": "研究室",
-          "choices": [
-            {
-              "id": "ruang riset",
-              "en": "research lab"
-            },
-            {
-              "id": "debu",
-              "en": "dust"
-            },
-            {
-              "id": "pengasuhan anak",
-              "en": "childcare"
-            }
-          ],
-          "answer": 0,
-          "key": "three-305-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sakka"],
-          "meaning": {
-            "id": "penulis, pengarang",
-            "en": "author, writer"
-          },
-          "choices": ["作家", "ほこり", "よごれ"],
-          "answer": 0,
-          "key": "three-306-l04"
+          "key": "three-272-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["ronbun"],
-          "jp": "論文",
+          "words": ["hokori"],
+          "jp": "ほこり",
           "choices": [
-            {
-              "id": "skripsi, makalah",
-              "en": "thesis, paper"
-            },
             {
               "id": "debu",
               "en": "dust"
+            },
+            {
+              "id": "penyimpanan rapi",
+              "en": "storage"
             },
             {
               "id": "perawatan lansia",
@@ -1977,41 +2006,110 @@
             }
           ],
           "answer": 0,
-          "key": "three-307-l02"
+          "key": "three-285-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shigen", "fusoku", "saisei", "gijutsu", "taisetsu"],
+          "trains": "yue-ni",
+          "meaning": {
+            "id": "Oleh karena kekurangan sumber daya, teknologi daur ulang menjadi penting.",
+            "en": "Due to the shortage of resources, recycling technology is important."
+          },
+          "tokens": ["資源", "の", "不足", "ゆえに、", "再生", "の", "技術", "が", "大切", "です"],
+          "distractors": ["洗濯物"],
+          "key": "three-273-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["zuihitsu"],
-          "jp": "随筆",
+          "words": ["byousha"],
+          "jp": "びょうしゃ",
           "choices": [
             {
-              "id": "esai sastra",
-              "en": "essay"
+              "id": "penggambaran",
+              "en": "depiction, description"
             },
             {
-              "id": "debu",
-              "en": "dust"
+              "id": "penyimpanan rapi",
+              "en": "storage"
             },
             {
-              "id": "cucian, jemuran",
-              "en": "laundry"
+              "id": "pengasuhan anak",
+              "en": "childcare"
             }
           ],
           "answer": 0,
-          "key": "three-309-l03"
+          "key": "three-287-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["gikyoku"],
+          "words": ["kessaku"],
           "meaning": {
-            "id": "naskah drama",
-            "en": "play, drama script"
+            "id": "mahakarya",
+            "en": "masterpiece"
           },
-          "choices": ["戯曲", "ほこり", "育児"],
+          "choices": ["けっさく", "しゅうのう", "保育園"],
           "answer": 0,
-          "key": "three-310-l04"
+          "key": "three-288-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kanbyou"],
+          "jp": "かんびょう",
+          "choices": [
+            {
+              "id": "merawat orang sakit",
+              "en": "nursing a sick person"
+            },
+            {
+              "id": "penyimpanan rapi",
+              "en": "storage"
+            },
+            {
+              "id": "pengasuhan anak",
+              "en": "childcare"
+            }
+          ],
+          "answer": 0,
+          "key": "three-289-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shuppan"],
+          "jp": "出版",
+          "choices": [
+            {
+              "id": "penerbitan",
+              "en": "publishing"
+            },
+            {
+              "id": "penyimpanan rapi",
+              "en": "storage"
+            },
+            {
+              "id": "perawatan lansia",
+              "en": "nursing care"
+            }
+          ],
+          "answer": 0,
+          "key": "three-295-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["monogatari"],
+          "meaning": {
+            "id": "kisah cerita",
+            "en": "tale, story"
+          },
+          "choices": ["物語", "しゅうのう", "介護"],
+          "answer": 0,
+          "key": "three-296-l04"
         }
       ],
       "sessions": [
@@ -2030,14 +2128,14 @@
           "exercises": [
             "s3-carrier-濯",
             "s3-match-1",
-            "three-232-l02",
-            "three-247-l04",
-            "s3-write-a",
+            "three-214-l02",
             "s3-carrier-児",
-            "three-230-l06",
+            "s3-write-a",
+            "three-212-l06",
+            "three-229-l04",
             "s3-carrier-介",
             "s3-write-b",
-            "three-233-l06"
+            "three-215-l06"
           ]
         },
         {
@@ -2051,34 +2149,34 @@
           ],
           "exercises": [
             "s3-carrier-拭",
-            "three-263-l04",
-            "three-285-l02",
+            "three-245-l04",
+            "three-267-l02",
             "s3-carrier-鍋",
-            "three-250-l06",
-            "three-265-l04",
-            "three-251-l06",
-            "three-286-l02j",
-            "three-252-l06",
-            "three-267-l04",
-            "three-253-l06",
-            "three-283-l03"
+            "three-232-l06",
+            "three-247-l04",
+            "three-233-l06",
+            "three-268-l02j",
+            "three-234-l06",
+            "three-249-l04",
+            "three-235-l06",
+            "three-265-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-288-l06",
-            "three-301-l03",
-            "three-289-l06",
-            "three-302-l04",
-            "three-290-l06",
-            "three-303-l02",
-            "three-291-l06",
-            "three-305-l03",
-            "three-306-l04",
-            "three-307-l02",
-            "three-309-l03",
-            "three-310-l04"
+            "three-270-l06",
+            "three-283-l03",
+            "three-271-l06",
+            "three-284-l04",
+            "three-272-l06",
+            "three-285-l02",
+            "three-273-l06",
+            "three-287-l03",
+            "three-288-l04",
+            "three-289-l02",
+            "three-295-l03",
+            "three-296-l04"
           ]
         }
       ]
@@ -2138,66 +2236,19 @@
           "kind": "write",
           "target": "zukume",
           "prompt": {
-            "id": "Katakan: minggu ini serba urusan asuh anak dan rawat lansia, sibuk sekali.",
-            "en": "Say: this week is all childcare and nursing care, so busy."
+            "id": "Katakan: minggu ini serba urusan perawatan lansia, sibuk sekali.",
+            "en": "Say: this week is nothing but nursing care, so very busy."
           },
           "accept": [
-            "^(?:こんしゅう|今週)は(?:いくじ|育児)と(?:かいご|介護)づくめでとても(?:いそがしい|忙しい)です$"
+            "^(?:こんしゅう|今週)は(?:かいご|介護)づくめでとても(?:いそがしい|忙しい)です$"
           ],
-          "example": "今週は育児と介護づくめで、とても忙しいです",
-          "words": ["this-week", "ikuji", "kaigo", "busy"]
+          "example": "今週は介護づくめで、とても忙しいです",
+          "words": ["this-week", "kaigo", "busy"]
         },
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["ikuji", "kaigo", "hokori"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shigen", "hozen", "saisei", "gijutsu", "taisetsu"],
-          "trains": "yue-ni",
-          "meaning": {
-            "id": "Oleh karena pelestarian sumber daya, daur ulang penting.",
-            "en": "For resource preservation, recycling technology matters."
-          },
-          "tokens": ["資源", "の", "保全", "ゆえに、", "再生", "の", "技術", "が", "大切", "です"],
-          "distractors": ["介護"],
-          "key": "four-342-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kenkyuushitsu"],
-          "jp": "研究室",
-          "choices": [
-            {
-              "id": "ruang riset",
-              "en": "research lab"
-            },
-            {
-              "id": "debu",
-              "en": "dust"
-            },
-            {
-              "id": "pengasuhan anak",
-              "en": "childcare"
-            }
-          ],
-          "answer": 0,
-          "key": "four-344-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bungaku"],
-          "meaning": {
-            "id": "sastra",
-            "en": "literature"
-          },
-          "choices": ["文学", "ほこり", "ぞうきん"],
-          "answer": 0,
-          "key": "four-362-l04"
+          "words": ["senzai", "shiboru", "shokki"]
         },
         {
           "kind": "drill",
@@ -2210,120 +2261,98 @@
           },
           "tokens": ["寒い", "ひ", "は、", "温泉", "に", "入る", "にかぎります"],
           "distractors": ["よごれ"],
-          "key": "four-345-l06"
+          "key": "four-323-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["zuihitsu"],
-          "jp": "随筆",
+          "words": ["shuunou"],
+          "jp": "しゅうのう",
           "choices": [
             {
-              "id": "esai sastra",
-              "en": "essay"
+              "id": "penyimpanan rapi",
+              "en": "storage"
             },
             {
-              "id": "debu",
-              "en": "dust"
+              "id": "merawat orang sakit",
+              "en": "nursing a sick person"
             },
             {
-              "id": "cucian, jemuran",
-              "en": "laundry"
+              "id": "penitipan anak",
+              "en": "daycare, nursery"
             }
           ],
           "answer": 0,
-          "key": "four-347-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sakka"],
-          "jp": "作家",
-          "choices": [
-            {
-              "id": "penulis, pengarang",
-              "en": "author, writer"
-            },
-            {
-              "id": "debu",
-              "en": "dust"
-            },
-            {
-              "id": "noda kotoran",
-              "en": "stain, dirt"
-            }
-          ],
-          "answer": 0,
-          "key": "four-343-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["haishutsu", "every-day", "setsuden"],
-          "trains": "ni-kagiru",
-          "meaning": {
-            "id": "Untuk menekan emisi, paling mantap hemat listrik tiap hari.",
-            "en": "To cut emissions, nothing beats saving power daily."
-          },
-          "tokens": ["排出", "をへらすには、", "毎日", "の", "節電", "にかぎります"],
-          "distractors": ["洗濯物"],
-          "key": "four-365-l06"
+          "key": "four-325-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kougi"],
+          "words": ["shuppan"],
           "meaning": {
-            "id": "kuliah",
-            "en": "lecture"
+            "id": "penerbitan",
+            "en": "publishing"
           },
-          "choices": ["講義", "ほこり", "介護"],
+          "choices": ["出版", "しゅうのう", "介護"],
           "answer": 0,
-          "key": "four-366-l04"
+          "key": "four-343-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["gikyoku"],
-          "jp": "戯曲",
-          "choices": [
-            {
-              "id": "naskah drama",
-              "en": "play, drama script"
-            },
-            {
-              "id": "debu",
-              "en": "dust"
-            },
-            {
-              "id": "pengasuhan anak",
-              "en": "childcare"
-            }
-          ],
-          "answer": 0,
-          "key": "four-388-l03"
+          "type": "L06",
+          "words": ["gomi", "haishutsu", "saisei"],
+          "trains": "ni-kagiru",
+          "meaning": {
+            "id": "Untuk mengurangi pembuangan sampah, paling mantap memang daur ulang.",
+            "en": "To reduce waste discharge, nothing beats recycling."
+          },
+          "tokens": ["ごみ", "の", "排出", "をへらすには、", "再生", "にかぎります"],
+          "distractors": ["しぼる"],
+          "key": "four-326-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sakka"],
-          "jp": "作家",
+          "words": ["koten"],
+          "jp": "こてん",
           "choices": [
             {
-              "id": "penulis, pengarang",
-              "en": "author, writer"
+              "id": "karya klasik",
+              "en": "classics"
             },
             {
-              "id": "debu",
-              "en": "dust"
+              "id": "penyimpanan rapi",
+              "en": "storage"
             },
             {
-              "id": "noda kotoran",
-              "en": "stain, dirt"
+              "id": "penitipan anak",
+              "en": "daycare, nursery"
             }
           ],
           "answer": 0,
-          "key": "four-390-l02"
+          "key": "four-328-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kessaku"],
+          "jp": "けっさく",
+          "choices": [
+            {
+              "id": "mahakarya",
+              "en": "masterpiece"
+            },
+            {
+              "id": "penyimpanan rapi",
+              "en": "storage"
+            },
+            {
+              "id": "penitipan anak",
+              "en": "daycare, nursery"
+            }
+          ],
+          "answer": 0,
+          "key": "four-324-l03"
         },
         {
           "kind": "drill",
@@ -2336,121 +2365,33 @@
           },
           "tokens": ["廃棄", "の", "問題", "ゆえに、", "新しい", "法律", "を", "じっし", "します"],
           "distractors": ["ぞうきん"],
-          "key": "four-367-l06"
+          "key": "four-346-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kasetsu"],
+          "words": ["honyaku"],
           "meaning": {
-            "id": "hipotesis",
-            "en": "hypothesis"
+            "id": "terjemahan",
+            "en": "translation"
           },
-          "choices": ["仮説", "ほこり", "介護"],
+          "choices": ["翻訳", "しゅうのう", "育児"],
           "answer": 0,
-          "key": "four-368-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yogore"],
-          "jp": "よごれ",
-          "choices": ["よごれ", "ほこり", "翻訳"],
-          "answer": 0,
-          "key": "four-391-l02j"
+          "key": "four-347-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["bungaku"],
-          "jp": "文学",
+          "words": ["monogatari"],
+          "jp": "物語",
           "choices": [
             {
-              "id": "sastra",
-              "en": "literature"
+              "id": "kisah cerita",
+              "en": "tale, story"
             },
             {
-              "id": "debu",
-              "en": "dust"
-            },
-            {
-              "id": "kain lap",
-              "en": "cleaning rag"
-            }
-          ],
-          "answer": 0,
-          "key": "four-393-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tsukareta", "toki", "shokubutsu", "park", "walk-v"],
-          "trains": "ni-kagiru",
-          "meaning": {
-            "id": "Saat lelah, paling mantap jalan santai di taman tumbuhan.",
-            "en": "When tired, nothing beats walking in a plant park."
-          },
-          "tokens": [
-            "疲れた",
-            "時",
-            "は、",
-            "しょくぶつ",
-            "の",
-            "公園",
-            "を",
-            "歩く",
-            "にかぎります"
-          ],
-          "distractors": ["介護"],
-          "key": "four-369-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["gakkai"],
-          "meaning": {
-            "id": "konferensi ilmiah",
-            "en": "academic society"
-          },
-          "choices": ["学会", "ほこり", "介護"],
-          "answer": 0,
-          "key": "four-370-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["gikyoku"],
-          "jp": "戯曲",
-          "choices": [
-            {
-              "id": "naskah drama",
-              "en": "play, drama script"
-            },
-            {
-              "id": "debu",
-              "en": "dust"
-            },
-            {
-              "id": "pengasuhan anak",
-              "en": "childcare"
-            }
-          ],
-          "answer": 0,
-          "key": "four-395-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kougi"],
-          "jp": "講義",
-          "choices": [
-            {
-              "id": "kuliah",
-              "en": "lecture"
-            },
-            {
-              "id": "debu",
-              "en": "dust"
+              "id": "penyimpanan rapi",
+              "en": "storage"
             },
             {
               "id": "perawatan lansia",
@@ -2458,7 +2399,154 @@
             }
           ],
           "answer": 0,
-          "key": "four-398-l03"
+          "key": "four-369-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["byousha"],
+          "jp": "びょうしゃ",
+          "choices": [
+            {
+              "id": "penggambaran",
+              "en": "depiction, description"
+            },
+            {
+              "id": "penyimpanan rapi",
+              "en": "storage"
+            },
+            {
+              "id": "pengasuhan anak",
+              "en": "childcare"
+            }
+          ],
+          "answer": 0,
+          "key": "four-371-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tsukareta", "toki", "shokubutsuen", "walk-v"],
+          "trains": "ni-kagiru",
+          "meaning": {
+            "id": "Saat lelah, paling mantap berjalan-jalan di kebun raya.",
+            "en": "When tired, nothing beats walking in a botanical garden."
+          },
+          "tokens": ["疲れた", "時", "は、", "しょくぶつえん", "を", "歩く", "にかぎります"],
+          "distractors": ["洗濯物"],
+          "key": "four-348-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shuppansha"],
+          "meaning": {
+            "id": "penerbit",
+            "en": "publisher"
+          },
+          "choices": ["出版社", "しゅうのう", "育児"],
+          "answer": 0,
+          "key": "four-349-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yogore"],
+          "jp": "よごれ",
+          "choices": ["よごれ", "しゅうのう", "介護"],
+          "answer": 0,
+          "key": "four-372-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["honyaku"],
+          "jp": "翻訳",
+          "choices": [
+            {
+              "id": "terjemahan",
+              "en": "translation"
+            },
+            {
+              "id": "penyimpanan rapi",
+              "en": "storage"
+            },
+            {
+              "id": "pengasuhan anak",
+              "en": "childcare"
+            }
+          ],
+          "answer": 0,
+          "key": "four-374-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kenpou", "chiisana", "kisoku", "shirabemasu"],
+          "trains": "ni-itaru-made",
+          "meaning": {
+            "id": "Dari konstitusi hingga aturan kecil, saya periksa baik-baik.",
+            "en": "From the constitution down to minor rules, I check all."
+          },
+          "tokens": ["憲法", "から", "小さな", "きそく", "にいたるまで、よく", "調べます"],
+          "distractors": ["ぞうきん"],
+          "key": "four-350-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["mokuji"],
+          "meaning": {
+            "id": "daftar isi",
+            "en": "table of contents"
+          },
+          "choices": ["目次", "しゅうのう", "保育園"],
+          "answer": 0,
+          "key": "four-351-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kessaku"],
+          "jp": "けっさく",
+          "choices": [
+            {
+              "id": "mahakarya",
+              "en": "masterpiece"
+            },
+            {
+              "id": "penyimpanan rapi",
+              "en": "storage"
+            },
+            {
+              "id": "penitipan anak",
+              "en": "daycare, nursery"
+            }
+          ],
+          "answer": 0,
+          "key": "four-376-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shuppansha"],
+          "jp": "出版社",
+          "choices": [
+            {
+              "id": "penerbit",
+              "en": "publisher"
+            },
+            {
+              "id": "penyimpanan rapi",
+              "en": "storage"
+            },
+            {
+              "id": "pengasuhan anak",
+              "en": "childcare"
+            }
+          ],
+          "answer": 0,
+          "key": "four-379-l03"
         }
       ],
       "sessions": [
@@ -2467,32 +2555,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-342-l06",
-            "four-344-l02",
+            "four-323-l06",
+            "four-325-l02",
             "s4-write-a",
-            "four-362-l04",
+            "four-343-l04",
             "s4-write-a2",
-            "four-345-l06",
-            "four-347-l02",
-            "four-343-l03",
+            "four-326-l06",
+            "four-328-l02",
+            "four-324-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-365-l06",
-            "four-366-l04",
-            "four-388-l03",
-            "four-390-l02",
-            "four-367-l06",
-            "four-368-l04",
-            "four-391-l02j",
-            "four-393-l03",
-            "four-369-l06",
-            "four-370-l04",
-            "four-395-l02",
-            "four-398-l03"
+            "four-346-l06",
+            "four-347-l04",
+            "four-369-l03",
+            "four-371-l02",
+            "four-348-l06",
+            "four-349-l04",
+            "four-372-l02j",
+            "four-374-l03",
+            "four-350-l06",
+            "four-351-l04",
+            "four-376-l02",
+            "four-379-l03"
           ]
         }
       ]
@@ -2524,109 +2612,41 @@
           "kind": "write",
           "target": "zukume",
           "prompt": {
-            "id": "Katakan: minggu ini serba urusan asuh anak dan rawat lansia, sibuk sekali.",
-            "en": "Say: this week is all childcare and nursing care, so busy."
+            "id": "Katakan: minggu ini serba urusan perawatan lansia, sibuk sekali.",
+            "en": "Say: this week is nothing but nursing care, so very busy."
           },
           "accept": [
-            "^(?:こんしゅう|今週)は(?:いくじ|育児)と(?:かいご|介護)づくめでとても(?:いそがしい|忙しい)です$"
+            "^(?:こんしゅう|今週)は(?:かいご|介護)づくめでとても(?:いそがしい|忙しい)です$"
           ],
-          "example": "今週は育児と介護づくめで、とても忙しいです",
-          "words": ["this-week", "ikuji", "kaigo", "busy"]
+          "example": "今週は介護づくめで、とても忙しいです",
+          "words": ["this-week", "kaigo", "busy"]
         },
         {
           "key": "palm-write-b2",
           "kind": "write",
           "target": "zukume",
           "prompt": {
-            "id": "Katakan: rumah tua itu serba penuh debu, membereskannya sangat berat.",
-            "en": "Say: the old house is full of dust, so tidying up is tough."
+            "id": "Katakan: minggu depan serba pekerjaan, tak ada waktu beristirahat.",
+            "en": "Say: next week is nothing but work, with no time to rest."
           },
           "accept": [
-            "^(?:ふるい|古い)(?:いえ|家)は(?:ほこり|埃)づくめで(?:かたづける|片付ける)のが(?:たいへん|大変)です$"
+            "^(?:らいしゅう|来週)は(?:しごと|仕事)づくめで(?:やすむ|休む)(?:じかん|時間)がありません$"
           ],
-          "example": "古い家はほこりづくめで、かたづけるのが大変です",
-          "words": ["old", "house", "hokori", "katazukeru-v", "tough-na"]
+          "example": "来週は仕事づくめで、休む時間がありません",
+          "words": ["next-week", "work-n", "rest-v", "hours-time"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kenpou", "chiisana", "kisoku", "shirabemasu"],
+          "words": ["new", "seido", "prep-n", "jisshi", "teinei", "do-mashita"],
           "trains": "ni-itaru-made",
           "meaning": {
-            "id": "Dari konstitusi hingga aturan kecil, saya periksa baik-baik.",
-            "en": "From the constitution down to minor rules, I check all."
-          },
-          "tokens": ["憲法", "から", "小さな", "きそく", "にいたるまで、よく", "調べます"],
-          "distractors": ["ぞうきん"],
-          "key": "palm-409-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kasetsu"],
-          "jp": "仮説",
-          "choices": [
-            {
-              "id": "hipotesis",
-              "en": "hypothesis"
-            },
-            {
-              "id": "debu",
-              "en": "dust"
-            },
-            {
-              "id": "perawatan lansia",
-              "en": "nursing care"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-419-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["riron"],
-          "meaning": {
-            "id": "teori",
-            "en": "theory"
-          },
-          "choices": ["理論", "ほこり", "介護"],
-          "answer": 0,
-          "key": "palm-420-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["bungaku"],
-          "jp": "文学",
-          "choices": [
-            {
-              "id": "sastra",
-              "en": "literature"
-            },
-            {
-              "id": "debu",
-              "en": "dust"
-            },
-            {
-              "id": "kain lap",
-              "en": "cleaning rag"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-421-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["saiban", "prep-n", "jisshi", "teinei", "do-mashita"],
-          "trains": "ni-itaru-made",
-          "meaning": {
-            "id": "Dari persiapan sidang hingga pelaksanaan, dilakukan teliti.",
-            "en": "From trial prep to implementation, it was done carefully."
+            "id": "Dari persiapan hingga pelaksanaan sistem aturan baru, dilakukan dengan teliti.",
+            "en": "From preparation to implementation of the new system, it was done carefully."
           },
           "tokens": [
-            "裁判",
+            "新しい",
+            "制度",
             "の",
             "じゅんび",
             "から",
@@ -2637,30 +2657,55 @@
             "しました"
           ],
           "distractors": ["よごれ"],
-          "key": "palm-410-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["zoukin"],
-          "jp": "ぞうきん",
-          "choices": ["ぞうきん", "ほこり", "介護"],
-          "answer": 0,
-          "key": "palm-422-l02j"
+          "key": "palm-390-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["gakkai"],
-          "jp": "学会",
+          "words": ["mokuji"],
+          "jp": "目次",
           "choices": [
             {
-              "id": "konferensi ilmiah",
-              "en": "academic society"
+              "id": "daftar isi",
+              "en": "table of contents"
             },
             {
-              "id": "debu",
-              "en": "dust"
+              "id": "penyimpanan rapi",
+              "en": "storage"
+            },
+            {
+              "id": "penitipan anak",
+              "en": "daycare, nursery"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-400-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["genbun"],
+          "meaning": {
+            "id": "teks asli",
+            "en": "original text"
+          },
+          "choices": ["原文", "しゅうのう", "保育園"],
+          "answer": 0,
+          "key": "palm-401-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shuppan"],
+          "jp": "出版",
+          "choices": [
+            {
+              "id": "penerbitan",
+              "en": "publishing"
+            },
+            {
+              "id": "penyimpanan rapi",
+              "en": "storage"
             },
             {
               "id": "perawatan lansia",
@@ -2668,19 +2713,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-424-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["jikken"],
-          "meaning": {
-            "id": "eksperimen",
-            "en": "experiment"
-          },
-          "choices": ["じっけん", "ほこり", "ぞうきん"],
-          "answer": 0,
-          "key": "palm-425-l04"
+          "key": "palm-402-l02"
         },
         {
           "kind": "drill",
@@ -2689,11 +2722,78 @@
           "trains": "shidai-de",
           "meaning": {
             "id": "Tergantung usaha semua orang, lingkungan bisa jadi bersih.",
-            "en": "Depending on everyone effort, the environment gets clean."
+            "en": "Depending on everyone's effort, the environment becomes clean."
           },
           "tokens": ["皆", "の", "努力", "しだいで、", "環境", "は", "きれい", "に", "なります"],
           "distractors": ["ぞうきん"],
-          "key": "palm-411-l06"
+          "key": "palm-391-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["zoukin"],
+          "jp": "ぞうきん",
+          "choices": ["ぞうきん", "しゅうのう", "かんびょう"],
+          "answer": 0,
+          "key": "palm-403-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["genbun"],
+          "jp": "原文",
+          "choices": [
+            {
+              "id": "teks asli",
+              "en": "original text"
+            },
+            {
+              "id": "penyimpanan rapi",
+              "en": "storage"
+            },
+            {
+              "id": "penitipan anak",
+              "en": "daycare, nursery"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-405-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kousatsu"],
+          "meaning": {
+            "id": "kajian mendalam",
+            "en": "consideration, study"
+          },
+          "choices": ["考察", "しゅうのう", "かんびょう"],
+          "answer": 0,
+          "key": "palm-406-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["junkan", "seido", "tokyo", "kankyou", "ookiku", "kawarimasu"],
+          "trains": "shidai-de",
+          "meaning": {
+            "id": "Tergantung sistem daurnya, lingkungan Tokyo berubah besar.",
+            "en": "Depending on the recycling system, Tokyo's environment changes."
+          },
+          "tokens": [
+            "循環",
+            "の",
+            "制度",
+            "しだいで、",
+            "東京",
+            "の",
+            "環境",
+            "が",
+            "大きく",
+            "変わります"
+          ],
+          "distractors": ["ぞうきん"],
+          "key": "palm-392-l06"
         }
       ],
       "sessions": [
@@ -2701,17 +2801,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-409-l06",
-            "palm-419-l03",
-            "palm-420-l04",
-            "palm-421-l02",
+            "palm-390-l06",
+            "palm-400-l03",
+            "palm-401-l04",
+            "palm-402-l02",
             "palm-write-b",
-            "palm-410-l06",
-            "palm-422-l02j",
-            "palm-424-l03",
+            "palm-391-l06",
+            "palm-403-l02j",
+            "palm-405-l03",
             "palm-write-b2",
-            "palm-425-l04",
-            "palm-411-l06"
+            "palm-406-l04",
+            "palm-392-l06"
           ]
         }
       ]
@@ -2729,28 +2829,28 @@
           "kind": "write",
           "target": "mamire",
           "prompt": {
-            "id": "Katakan: saya berniat mengelap bersih kamar penuh noda pakai kain lap.",
-            "en": "Say: I intend to wipe the stain-covered room with a rag."
+            "id": "Katakan: mengelap noda kamar pakai lap itu berat, penuh keringat.",
+            "en": "Say: wiping off room dirt with a rag is sweaty and tough."
           },
           "accept": [
-            "^(?:よごれ|汚れ)まみれの(?:へや|部屋)を(?:ぞうきん|雑巾)で(?:ふきとる|拭き取る)つもりです$"
+            "^(?:へや|部屋)の(?:よごれ|汚れ)を(?:ぞうきん|雑巾)で(?:ふきとる|拭き取る)のは(?:あせ|汗)まみれで(?:たいへん|大変)です$"
           ],
-          "example": "よごれまみれの部屋をぞうきんで拭き取るつもりです",
-          "words": ["yogore", "room", "zoukin", "fukitoru"]
+          "example": "部屋のよごれをぞうきんで拭き取るのは、あせまみれで大変です",
+          "words": ["room", "yogore", "zoukin", "fukitoru", "ase", "tough-na"]
         },
         {
           "key": "rev-write-b",
           "kind": "write",
           "target": "zukume",
           "prompt": {
-            "id": "Katakan: rumah tua itu serba penuh debu, membereskannya sangat berat.",
-            "en": "Say: the old house is full of dust, so tidying up is tough."
+            "id": "Katakan: minggu depan serba pekerjaan, tak ada waktu beristirahat.",
+            "en": "Say: next week is nothing but work, with no time to rest."
           },
           "accept": [
-            "^(?:ふるい|古い)(?:いえ|家)は(?:ほこり|埃)づくめで(?:かたづける|片付ける)のが(?:たいへん|大変)です$"
+            "^(?:らいしゅう|来週)は(?:しごと|仕事)づくめで(?:やすむ|休む)(?:じかん|時間)がありません$"
           ],
-          "example": "古い家はほこりづくめで、かたづけるのが大変です",
-          "words": ["old", "house", "hokori", "katazukeru-v", "tough-na"]
+          "example": "来週は仕事づくめで、休む時間がありません",
+          "words": ["next-week", "work-n", "rest-v", "hours-time"]
         },
         {
           "key": "rev-write-a2",
@@ -2788,33 +2888,38 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["ikuji", "kaigo", "hokori"]
+          "words": ["senzai", "shiboru", "shokki", "ikuji"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["kaigo", "hokori", "hoikuen", "kanbyou", "shuunou"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kenshou"],
+          "words": ["ronbun"],
           "meaning": {
-            "id": "verifikasi",
-            "en": "verification"
+            "id": "skripsi, makalah",
+            "en": "thesis, paper"
           },
-          "choices": ["検証", "ほこり", "介護"],
+          "choices": ["論文", "しゅうのう", "かんびょう"],
           "answer": 0,
-          "key": "review-445-l04"
+          "key": "review-426-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kougi"],
-          "jp": "講義",
+          "words": ["monogatari"],
+          "jp": "物語",
           "choices": [
             {
-              "id": "kuliah",
-              "en": "lecture"
+              "id": "kisah cerita",
+              "en": "tale, story"
             },
             {
-              "id": "debu",
-              "en": "dust"
+              "id": "penyimpanan rapi",
+              "en": "storage"
             },
             {
               "id": "perawatan lansia",
@@ -2822,74 +2927,16 @@
             }
           ],
           "answer": 0,
-          "key": "review-447-l02"
+          "key": "review-428-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["junkan", "seido", "tokyo", "town", "pretty"],
-          "trains": "shidai-de",
-          "meaning": {
-            "id": "Tergantung sistem daur, kota Tokyo menjadi lebih bersih.",
-            "en": "Depending on the cycle system, Tokyo becomes cleaner."
-          },
-          "tokens": [
-            "循環",
-            "の",
-            "制度",
-            "しだいで、",
-            "東京",
-            "の",
-            "町",
-            "は",
-            "きれい",
-            "になります"
-          ],
-          "distractors": ["よごれ"],
-          "key": "review-452-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bunseki"],
-          "meaning": {
-            "id": "analisis",
-            "en": "analysis"
-          },
-          "choices": ["分析", "ほこり", "介護"],
-          "answer": 0,
-          "key": "review-449-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kasetsu"],
-          "jp": "仮説",
-          "choices": [
-            {
-              "id": "hipotesis",
-              "en": "hypothesis"
-            },
-            {
-              "id": "debu",
-              "en": "dust"
-            },
-            {
-              "id": "perawatan lansia",
-              "en": "nursing care"
-            }
-          ],
-          "answer": 0,
-          "key": "review-451-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["prohibited", "rule-n", "hogo", "seido", "understand-masu"],
+          "words": ["prohibited", "rule-n", "hogo", "seido", "know-te-imasu"],
           "trains": "ni-itaru-made",
           "meaning": {
-            "id": "Dari aturan larangan hingga sistem perlindungan, saya paham.",
-            "en": "From ban rules to protection systems, I understand all."
+            "id": "Dari aturan larangan hingga sistem perlindungan, saya tahu secara rinci.",
+            "en": "From ban rules to protection systems, I know them in detail."
           },
           "tokens": [
             "禁止",
@@ -2899,45 +2946,80 @@
             "保護",
             "の",
             "制度",
-            "にいたるまで",
-            "分かります"
+            "にいたるまで、くわしく",
+            "知っています"
           ],
           "distractors": ["ぞうきん"],
-          "key": "review-456-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["riron"],
-          "jp": "理論",
-          "choices": [
-            {
-              "id": "teori",
-              "en": "theory"
-            },
-            {
-              "id": "debu",
-              "en": "dust"
-            },
-            {
-              "id": "perawatan lansia",
-              "en": "nursing care"
-            }
-          ],
-          "answer": 0,
-          "key": "review-446-l03"
+          "key": "review-433-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["saisei"],
+          "words": ["kenkyuushitsu"],
           "meaning": {
-            "id": "daur ulang, pemulihan",
-            "en": "recycling, regeneration"
+            "id": "ruang riset",
+            "en": "research lab"
           },
-          "choices": ["再生", "ほこり", "洗濯物"],
+          "choices": ["研究室", "しゅうのう", "保育園"],
           "answer": 0,
-          "key": "review-453-l04"
+          "key": "review-430-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["honyaku"],
+          "jp": "翻訳",
+          "choices": [
+            {
+              "id": "terjemahan",
+              "en": "translation"
+            },
+            {
+              "id": "penyimpanan rapi",
+              "en": "storage"
+            },
+            {
+              "id": "pengasuhan anak",
+              "en": "childcare"
+            }
+          ],
+          "answer": 0,
+          "key": "review-432-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shigen", "hozen", "mirai", "shizen", "kawarimasu"],
+          "trains": "shidai-de",
+          "meaning": {
+            "id": "Tergantung pelestarian sumber daya, alam masa depan berubah.",
+            "en": "Depending on resource preservation, future nature changes."
+          },
+          "tokens": ["資源", "の", "保全", "しだいで、", "未来", "の", "自然", "が", "変わります"],
+          "distractors": ["拭き取る"],
+          "key": "review-437-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kousatsu"],
+          "jp": "考察",
+          "choices": [
+            {
+              "id": "kajian mendalam",
+              "en": "consideration, study"
+            },
+            {
+              "id": "penyimpanan rapi",
+              "en": "storage"
+            },
+            {
+              "id": "merawat orang sakit",
+              "en": "nursing a sick person"
+            }
+          ],
+          "answer": 0,
+          "key": "review-427-l03"
         }
       ],
       "sessions": [
@@ -2946,18 +3028,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-445-l04",
-            "review-447-l02",
-            "review-452-l06",
+            "review-426-l04",
+            "review-428-l02",
+            "review-433-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-449-l04",
-            "review-451-l02",
+            "review-430-l04",
+            "review-432-l02",
             "rev-write-a2",
-            "review-456-l06",
+            "review-437-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-446-l03",
-            "review-453-l04"
+            "review-427-l03"
           ]
         }
       ]

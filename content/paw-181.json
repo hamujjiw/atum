@@ -2,8 +2,8 @@
   "id": "paw-181",
   "prev": "paw-180",
   "title": {
-    "id": "Angin laut & pantai",
-    "en": "Sea breeze & beach"
+    "id": "Sejarah pelabuhan",
+    "en": "Port history"
   },
   "words": [
     {
@@ -43,6 +43,24 @@
       "spellings": ["文化財"]
     },
     {
+      "key": "hakkutsu",
+      "jp": "はっくつ",
+      "meaning": {
+        "id": "penggalian arkeologi",
+        "en": "excavation"
+      },
+      "spellings": ["発掘"]
+    },
+    {
+      "key": "kinenhi",
+      "jp": "きねんひ",
+      "meaning": {
+        "id": "monumen peringatan",
+        "en": "memorial monument"
+      },
+      "spellings": ["記念碑"]
+    },
+    {
       "key": "budou",
       "jp": "ぶどう",
       "meaning": {
@@ -68,6 +86,33 @@
         "en": "negotiation"
       },
       "spellings": ["交渉"]
+    },
+    {
+      "key": "bushi",
+      "jp": "ぶし",
+      "meaning": {
+        "id": "samurai, prajurit",
+        "en": "samurai, warrior"
+      },
+      "spellings": ["武士"]
+    },
+    {
+      "key": "shougun",
+      "jp": "しょうぐん",
+      "meaning": {
+        "id": "syogun, panglima",
+        "en": "shogun, general"
+      },
+      "spellings": ["将軍"]
+    },
+    {
+      "key": "daimyou",
+      "jp": "だいみょう",
+      "meaning": {
+        "id": "penguasa feodal",
+        "en": "feudal lord"
+      },
+      "spellings": ["大名"]
     }
   ],
   "carriers": [
@@ -130,7 +175,10 @@
           "words": ["sekihi", "isan", "iseki"]
         },
         {
-          "words": ["bunkazai"]
+          "words": ["bunkazai", "hakkutsu"]
+        },
+        {
+          "words": ["kinenhi"]
         },
         {
           "pattern": "sue-ni",
@@ -199,19 +247,19 @@
           "kind": "write",
           "target": "sue-ni",
           "prompt": {
-            "id": "Katakan: setelah usaha panjang, pameran cagar budaya dibuat.",
-            "en": "Say: after long effort, a heritage exhibit was made."
+            "id": "Katakan: setelah usaha panjang, pameran cagar budaya dibuka.",
+            "en": "Say: after long effort, a heritage exhibit was opened."
           },
           "accept": [
-            "^(?:どりょく|努力)のすえに(?:ぶんかざい|文化財)の(?:てんじ|展示)を(?:つくりました|作りました)$"
+            "^(?:どりょく|努力)のすえに(?:ぶんかざい|文化財)の(?:てんじ|展示)をひらきました$"
           ],
-          "example": "努力のすえに、文化財の展示を作りました",
-          "words": ["doryoku", "bunkazai", "tenji", "make-mashita"]
+          "example": "努力のすえに、文化財の展示をひらきました",
+          "words": ["doryoku", "bunkazai", "tenji"]
         },
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["sekihi", "isan", "iseki", "bunkazai"]
+          "words": ["sekihi", "isan", "iseki", "bunkazai", "hakkutsu", "kinenhi"]
         },
         {
           "kind": "drill",
@@ -228,8 +276,8 @@
               "en": "historic ruins"
             },
             {
-              "id": "kepercayaan",
-              "en": "trust"
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
             }
           ],
           "answer": 0,
@@ -250,8 +298,8 @@
               "en": "historic ruins"
             },
             {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
+              "id": "kepercayaan",
+              "en": "trust"
             }
           ],
           "answer": 0,
@@ -280,7 +328,7 @@
           "key": "one-05-l03"
         },
         {
-          "key": "one-07-l05",
+          "key": "one-08-l05",
           "kind": "match",
           "words": ["sekihi", "isan", "iseki"]
         },
@@ -292,24 +340,24 @@
             "id": "prasasti batu",
             "en": "stone monument"
           },
-          "choices": ["石碑", "遺跡", "信頼"],
+          "choices": ["石碑", "遺跡", "びちく"],
           "answer": 0,
           "key": "one-02-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["kyuujo", "person", "safe-na"],
+          "words": ["safe-na"],
           "trains": "te-yamanai",
           "meaning": {
-            "id": "Saya tiada henti mendoakan tim penyelamat.",
+            "id": "Saya tiada henti mendoakan keselamatan tim penyelamat.",
             "en": "I pray endlessly for the rescue team's safety."
           },
-          "before": "救助の人の安全をいのって",
+          "before": "きゅうじょたいの安全をいのって",
           "after": "",
-          "choices": ["やみません", "かまいません", "すみません"],
+          "choices": ["やみません", "すみません", "たまりません"],
           "answer": 0,
-          "key": "one-09-l09"
+          "key": "one-11-l09"
         },
         {
           "kind": "drill",
@@ -319,9 +367,22 @@
             "id": "warisan sejarah",
             "en": "heritage"
           },
-          "choices": ["遺産", "遺跡", "避難"],
+          "choices": ["遺産", "遺跡", "信頼"],
           "answer": 0,
           "key": "one-04-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kyuujo", "shien", "kansha"],
+          "trains": "ni-taenai",
+          "meaning": {
+            "id": "Saya amat berterima kasih atas dukungan penyelamatan.",
+            "en": "I am deeply grateful for the rescue support."
+          },
+          "tokens": ["救助", "の", "支援", "には", "感謝", "にたえません"],
+          "distractors": ["促進"],
+          "key": "one-20-l06"
         },
         {
           "kind": "drill",
@@ -337,6 +398,30 @@
         },
         {
           "kind": "drill",
+          "type": "L02",
+          "words": ["safe-na"],
+          "trains": "te-yamanai",
+          "choiceTrains": ["te-yamanai", "te-yamanai"],
+          "jp": "きゅうじょたいの安全をいのってやみません",
+          "choices": [
+            {
+              "id": "Saya tiada henti mendoakan keselamatan tim penyelamat.",
+              "en": "I pray endlessly for the rescue team's safety."
+            },
+            {
+              "id": "Saya terus berharap pertumbuhan dan damai Yokohama.",
+              "en": "I sincerely wish for Yokohama's growth and peace."
+            },
+            {
+              "id": "Usai bencana, saya terus berharap kota tenang.",
+              "en": "After the disaster, I endlessly wish for town peace."
+            }
+          ],
+          "answer": 0,
+          "key": "one-09-l02"
+        },
+        {
+          "kind": "drill",
           "type": "L09",
           "words": ["saigai", "higai", "watch-v"],
           "trains": "ni-taenai",
@@ -346,31 +431,9 @@
           },
           "before": "災害のひがいは見る",
           "after": "",
-          "choices": ["にたえません", "ついでに", "くせに"],
+          "choices": ["にたえません", "はずです", "つもりです"],
           "answer": 0,
-          "key": "one-14-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kyuujo"],
-          "jp": "救助",
-          "choices": [
-            {
-              "id": "penyelamatan",
-              "en": "rescue"
-            },
-            {
-              "id": "situs purbakala",
-              "en": "historic ruins"
-            },
-            {
-              "id": "mitigasi bencana",
-              "en": "disaster prevention"
-            }
-          ],
-          "answer": 0,
-          "key": "one-21-l02"
+          "key": "one-16-l09"
         },
         {
           "kind": "drill",
@@ -383,16 +446,50 @@
               "en": "cultural property"
             },
             {
-              "id": "situs purbakala",
-              "en": "historic ruins"
+              "id": "penggalian arkeologi",
+              "en": "excavation"
             },
             {
-              "id": "es",
-              "en": "ice"
+              "id": "kewaspadaan",
+              "en": "vigilance, caution"
             }
           ],
           "answer": 0,
           "key": "one-33-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hakkutsu"],
+          "jp": "はっくつ",
+          "choices": [
+            {
+              "id": "penggalian arkeologi",
+              "en": "excavation"
+            },
+            {
+              "id": "cagar budaya",
+              "en": "cultural property"
+            },
+            {
+              "id": "warisan sejarah",
+              "en": "heritage"
+            }
+          ],
+          "answer": 0,
+          "key": "one-35-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["heion"],
+          "meaning": {
+            "id": "ketenangan, damai",
+            "en": "peace and calm"
+          },
+          "choices": ["へいおん", "はっくつ", "遺跡"],
+          "answer": 0,
+          "key": "one-52-l04"
         },
         {
           "kind": "drill",
@@ -405,41 +502,41 @@
               "en": "stone monument"
             },
             {
-              "id": "cagar budaya",
-              "en": "cultural property"
+              "id": "penggalian arkeologi",
+              "en": "excavation"
             },
             {
-              "id": "warisan sejarah",
-              "en": "heritage"
+              "id": "situs purbakala",
+              "en": "historic ruins"
             }
           ],
           "answer": 0,
-          "key": "one-34-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kyuujo"],
-          "meaning": {
-            "id": "penyelamatan",
-            "en": "rescue"
-          },
-          "choices": ["救助", "文化財", "信頼"],
-          "answer": 0,
-          "key": "one-51-l04"
+          "key": "one-37-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kyuujo", "person", "safe-na"],
+          "words": ["safe-na"],
           "trains": "te-yamanai",
           "meaning": {
-            "id": "Saya tiada henti mendoakan tim penyelamat.",
+            "id": "Saya tiada henti mendoakan keselamatan tim penyelamat.",
             "en": "I pray endlessly for the rescue team's safety."
           },
-          "tokens": ["救助", "の", "人", "の", "安全", "をいのってやみません"],
+          "tokens": ["きゅうじょたいの", "安全", "をいのってやみません"],
           "distractors": ["文化財"],
-          "key": "one-39-l06"
+          "key": "one-42-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["bunkazai"],
+          "meaning": {
+            "id": "cagar budaya",
+            "en": "cultural property"
+          },
+          "choices": ["文化財", "はっくつ", "けいかい"],
+          "answer": 0,
+          "key": "one-34-l04"
         },
         {
           "kind": "drill",
@@ -457,34 +554,75 @@
               "en": "cultural property"
             }
           ],
-          "key": "one-40-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["kaisei", "shien", "naiyou", "kawarimasu"],
-          "trains": "ni-motozuite",
-          "meaning": {
-            "id": "Berdasarkan revisi aturan, isi dukungan berubah.",
-            "en": "Based on the revision, support details change."
-          },
-          "before": "改正",
-          "after": "、支援の内容が変わります",
-          "choices": ["にもとづいて", "くせに", "ついでに"],
-          "answer": 0,
-          "key": "one-48-l09"
+          "key": "one-43-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["heion"],
+          "words": ["hakkutsu"],
           "meaning": {
-            "id": "ketenangan, damai",
-            "en": "peace and calm"
+            "id": "penggalian arkeologi",
+            "en": "excavation"
           },
-          "choices": ["へいおん", "文化財", "遺産"],
+          "choices": ["はっくつ", "文化財", "遺産"],
           "answer": 0,
-          "key": "one-53-l04"
+          "key": "one-36-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kinenhi"],
+          "jp": "記念碑",
+          "choices": [
+            {
+              "id": "monumen peringatan",
+              "en": "memorial monument"
+            },
+            {
+              "id": "penggalian arkeologi",
+              "en": "excavation"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
+            }
+          ],
+          "answer": 0,
+          "key": "one-64-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hinan"],
+          "meaning": {
+            "id": "evakuasi, pengungsian",
+            "en": "evacuation"
+          },
+          "choices": ["避難", "記念碑", "文化財"],
+          "answer": 0,
+          "key": "one-81-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["iseki"],
+          "jp": "遺跡",
+          "choices": [
+            {
+              "id": "situs purbakala",
+              "en": "historic ruins"
+            },
+            {
+              "id": "monumen peringatan",
+              "en": "memorial monument"
+            },
+            {
+              "id": "penggalian arkeologi",
+              "en": "excavation"
+            }
+          ],
+          "answer": 0,
+          "key": "one-82-l02"
         },
         {
           "kind": "drill",
@@ -496,13 +634,32 @@
             "en": "After a long survey, old ruins were found."
           },
           "tokens": ["長い", "ちょうさ", "のすえに、", "古い", "遺跡", "をみつけました"],
-          "distractors": ["改正"],
-          "key": "one-60-l06"
+          "distractors": ["記念碑"],
+          "key": "one-65-l06"
         },
         {
-          "key": "one-72-l05",
-          "kind": "match",
-          "words": ["isan", "iseki", "bunkazai"]
+          "kind": "drill",
+          "type": "L03",
+          "words": ["safe-na"],
+          "trains": "te-yamanai",
+          "choiceTrains": ["te-yamanai", "te-yamanai"],
+          "jp": "きゅうじょたいの安全をいのってやみません",
+          "choices": [
+            {
+              "id": "Saya tiada henti mendoakan keselamatan tim penyelamat.",
+              "en": "I pray endlessly for the rescue team's safety."
+            },
+            {
+              "id": "Saya terus berharap pertumbuhan dan damai Yokohama.",
+              "en": "I sincerely wish for Yokohama's growth and peace."
+            },
+            {
+              "id": "Usai bencana, saya terus berharap kota tenang.",
+              "en": "After the disaster, I endlessly wish for town peace."
+            }
+          ],
+          "answer": 0,
+          "key": "one-78-l03"
         },
         {
           "kind": "drill",
@@ -515,29 +672,19 @@
           },
           "tokens": ["議論", "のすえに、", "石碑", "を", "遺産", "としてまもることにきめました"],
           "distractors": ["遺跡"],
-          "key": "one-62-l06"
+          "key": "one-67-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kyuujo"],
-          "jp": "救助",
-          "choices": [
-            {
-              "id": "penyelamatan",
-              "en": "rescue"
-            },
-            {
-              "id": "cagar budaya",
-              "en": "cultural property"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            }
-          ],
+          "type": "L04",
+          "words": ["kinenhi"],
+          "meaning": {
+            "id": "monumen peringatan",
+            "en": "memorial monument"
+          },
+          "choices": ["記念碑", "はっくつ", "びちく"],
           "answer": 0,
-          "key": "one-74-l03"
+          "key": "one-86-l04"
         },
         {
           "kind": "drill",
@@ -551,23 +698,11 @@
           },
           "decoys": [
             {
-              "id": "revisi aturan",
-              "en": "revision"
+              "id": "monumen peringatan",
+              "en": "memorial monument"
             }
           ],
-          "key": "one-61-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bunkazai"],
-          "meaning": {
-            "id": "cagar budaya",
-            "en": "cultural property"
-          },
-          "choices": ["文化財", "遺跡", "氷"],
-          "answer": 0,
-          "key": "one-75-l04"
+          "key": "one-66-l06j"
         },
         {
           "kind": "drill",
@@ -580,16 +715,16 @@
               "en": "peace and calm"
             },
             {
-              "id": "cagar budaya",
-              "en": "cultural property"
+              "id": "monumen peringatan",
+              "en": "memorial monument"
             },
             {
-              "id": "warisan sejarah",
-              "en": "heritage"
+              "id": "cagar budaya",
+              "en": "cultural property"
             }
           ],
           "answer": 0,
-          "key": "one-76-l02"
+          "key": "one-87-l02"
         },
         {
           "kind": "drill",
@@ -602,72 +737,16 @@
               "en": "heritage"
             },
             {
-              "id": "cagar budaya",
-              "en": "cultural property"
+              "id": "monumen peringatan",
+              "en": "memorial monument"
             },
             {
-              "id": "es",
-              "en": "ice"
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
             }
           ],
           "answer": 0,
-          "key": "one-79-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hinan"],
-          "meaning": {
-            "id": "evakuasi, pengungsian",
-            "en": "evacuation"
-          },
-          "choices": ["避難", "文化財", "遺産"],
-          "answer": 0,
-          "key": "one-80-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["iseki"],
-          "jp": "遺跡",
-          "choices": [
-            {
-              "id": "situs purbakala",
-              "en": "historic ruins"
-            },
-            {
-              "id": "cagar budaya",
-              "en": "cultural property"
-            },
-            {
-              "id": "warisan sejarah",
-              "en": "heritage"
-            }
-          ],
-          "answer": 0,
-          "key": "one-81-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["heion"],
-          "jp": "へいおん",
-          "choices": [
-            {
-              "id": "ketenangan, damai",
-              "en": "peace and calm"
-            },
-            {
-              "id": "cagar budaya",
-              "en": "cultural property"
-            },
-            {
-              "id": "warisan sejarah",
-              "en": "heritage"
-            }
-          ],
-          "answer": 0,
-          "key": "one-84-l03"
+          "key": "one-80-l03"
         }
       ],
       "sessions": [
@@ -681,19 +760,20 @@
             "one-01-l03",
             "one-03-l02",
             "one-05-l03",
-            "one-07-l05",
+            "one-08-l05",
             "one-02-l04",
-            "one-09-l09",
+            "one-11-l09",
             "one-04-l04",
-            "one-14-l09",
+            "one-20-l06",
             "one-06-l04",
-            "one-21-l02"
+            "one-09-l02",
+            "one-16-l09"
           ]
         },
         {
           "cards": [
             {
-              "words": ["bunkazai"]
+              "words": ["bunkazai", "hakkutsu"]
             },
             {
               "pattern": "sue-ni",
@@ -730,32 +810,36 @@
           ],
           "exercises": [
             "one-33-l03",
-            "one-34-l02",
-            "s1-match-1",
-            "one-51-l04",
+            "one-35-l02",
+            "one-52-l04",
+            "one-37-l02",
             "s1-write-1",
-            "one-39-l06",
+            "one-42-l06",
             "s1-write-2",
-            "one-40-l06j",
-            "one-48-l09",
-            "one-53-l04"
+            "one-34-l04",
+            "one-43-l06j",
+            "one-36-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["kinenhi"]
+            }
+          ],
           "exercises": [
+            "one-64-l03",
+            "s1-match-1",
+            "one-81-l04",
+            "one-82-l02",
             "s1-write-3",
-            "one-60-l06",
-            "one-72-l05",
-            "one-62-l06",
-            "one-74-l03",
-            "one-61-l06j",
-            "one-75-l04",
-            "one-76-l02",
-            "one-79-l03",
-            "one-80-l04",
-            "one-81-l02",
-            "one-84-l03"
+            "one-65-l06",
+            "one-78-l03",
+            "one-67-l06",
+            "one-86-l04",
+            "one-66-l06j",
+            "one-87-l02",
+            "one-80-l03"
           ]
         }
       ]
@@ -771,14 +855,17 @@
           "words": ["koushou", "budou"]
         },
         {
-          "words": ["bakufu"]
+          "words": ["bakufu", "bushi", "shougun"]
+        },
+        {
+          "words": ["daimyou"]
         },
         {
           "pattern": "ageku",
           "title": "Nのあげく",
           "body": {
-            "id": "Berdebat: 議論[のあげく]\nRagu: まよい[のあげく]",
-            "en": "Debate: 議論[のあげく]\nHesitation: まよい[のあげく]"
+            "id": "Debat: 議論[のあげく]\nRagu: 迷った[あげく]",
+            "en": "Debate: 議論[のあげく]\nHesitated: 迷った[あげく]"
           },
           "examples": [
             {
@@ -792,11 +879,11 @@
             },
             {
               "pattern": "ageku",
-              "words": ["giron", "meeting-n", "kaiketsu", "owarimashita"],
-              "jp": "議論のあげく、会議は解決せずに終わりました",
+              "words": ["giron", "mondai", "kaiketsu", "meeting-n"],
+              "jp": "議論のあげく、問題が解決せずに会議がおわりました",
               "meaning": {
-                "id": "Usai debat lama, rapat berakhir tanpa solusi.",
-                "en": "After long debate, the meeting ended unresolved."
+                "id": "Usai debat lama, rapat berakhir tanpa masalah terpecahkan.",
+                "en": "After long debate, the meeting ended with the issue unresolved."
               }
             }
           ],
@@ -826,14 +913,14 @@
           "kind": "write",
           "target": "ageku",
           "prompt": {
-            "id": "Katakan: usai debat lama, rapat berakhir tanpa solusi.",
-            "en": "Say: after long debate, the meeting ended unresolved."
+            "id": "Katakan: usai debat lama, rapat berakhir tanpa masalah terpecahkan.",
+            "en": "Say: after long debate, the meeting ended with the issue unresolved."
           },
           "accept": [
-            "^(?:ぎろん|議論)のあげく(?:かいぎ|会議)は(?:かいけつ|解決)せずに(?:おわりました|終わりました)$"
+            "^(?:ぎろん|議論)のあげく(?:もんだい|問題)が(?:かいけつ|解決)せずに(?:かいぎ|会議)がおわりました$"
           ],
-          "example": "議論のあげく、会議は解決せずに終わりました",
-          "words": ["giron", "meeting-n", "kaiketsu", "owarimashita"]
+          "example": "議論のあげく、問題が解決せずに会議がおわりました",
+          "words": ["giron", "mondai", "kaiketsu", "meeting-n"]
         },
         {
           "key": "s2-write-3",
@@ -841,18 +928,18 @@
           "target": "ageku",
           "prompt": {
             "id": "Katakan: usai latihan bela diri berlebih, badannya cedera.",
-            "en": "Say: after overdoing martial arts, he hurt his body."
+            "en": "Say: after overdoing martial arts training, he hurt his body."
           },
           "accept": [
-            "^むりな(?:ぶどう|武道)の(?:れんしゅう|練習)のあげく(?:からだ|体)をいためてしまいました$"
+            "^(?:かれ|彼)は(?:ぶどう|武道)のむりな(?:れんしゅう|練習)のあげく(?:からだ|体)をいためてしまいました$"
           ],
-          "example": "むりな武道のれんしゅうのあげく、体をいためてしまいました",
-          "words": ["budou", "practice-n", "body"]
+          "example": "彼は武道のむりなれんしゅうのあげく、体をいためてしまいました",
+          "words": ["kare", "budou", "practice-n", "body"]
         },
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["budou", "bakufu", "koushou"]
+          "words": ["budou", "bakufu", "koushou", "bushi", "shougun", "daimyou"]
         },
         {
           "kind": "drill",
@@ -869,12 +956,12 @@
               "en": "martial arts"
             },
             {
-              "id": "cagar budaya",
-              "en": "cultural property"
+              "id": "monumen peringatan",
+              "en": "memorial monument"
             }
           ],
           "answer": 0,
-          "key": "two-113-l03"
+          "key": "two-112-l03"
         },
         {
           "kind": "drill",
@@ -891,17 +978,17 @@
               "en": "negotiation"
             },
             {
-              "id": "warisan sejarah",
-              "en": "heritage"
+              "id": "cagar budaya",
+              "en": "cultural property"
             }
           ],
           "answer": 0,
-          "key": "two-115-l02"
+          "key": "two-114-l02"
         },
         {
-          "key": "two-118-l05",
+          "key": "two-117-l05",
           "kind": "match",
-          "words": ["isan", "iseki", "bunkazai", "koushou"]
+          "words": ["bunkazai", "hakkutsu", "kinenhi", "koushou"]
         },
         {
           "kind": "drill",
@@ -918,12 +1005,12 @@
               "en": "martial arts"
             },
             {
-              "id": "kepercayaan",
-              "en": "trust"
+              "id": "warisan sejarah",
+              "en": "heritage"
             }
           ],
           "answer": 0,
-          "key": "two-117-l02"
+          "key": "two-116-l02"
         },
         {
           "kind": "drill",
@@ -933,44 +1020,53 @@
             "id": "seni bela diri",
             "en": "martial arts"
           },
-          "choices": ["武道", "こうしょう", "遺産"],
+          "choices": ["武道", "こうしょう", "文化財"],
           "answer": 0,
-          "key": "two-116-l04"
+          "key": "two-115-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["giron", "meeting-n", "kaiketsu", "owarimashita"],
+          "words": ["giron", "mondai", "kaiketsu", "meeting-n"],
           "trains": "ageku",
           "meaning": {
-            "id": "Usai debat lama, rapat berakhir tanpa solusi.",
-            "en": "After long debate, the meeting ended unresolved."
+            "id": "Usai debat lama, rapat berakhir tanpa masalah terpecahkan.",
+            "en": "After long debate, the meeting ended with the issue unresolved."
           },
-          "tokens": ["議論", "のあげく、", "会議", "は", "解決", "せずに", "終わりました"],
-          "distractors": ["武道"],
-          "key": "two-119-l06"
+          "tokens": [
+            "議論",
+            "のあげく、",
+            "問題",
+            "が",
+            "解決",
+            "せずに",
+            "会議",
+            "がおわりました"
+          ],
+          "distractors": ["文化財"],
+          "key": "two-118-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hinan"],
-          "jp": "避難",
+          "words": ["hakkutsu"],
+          "jp": "はっくつ",
           "choices": [
             {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
+              "id": "penggalian arkeologi",
+              "en": "excavation"
             },
             {
               "id": "seni bela diri",
               "en": "martial arts"
             },
             {
-              "id": "cagar budaya",
-              "en": "cultural property"
+              "id": "monumen peringatan",
+              "en": "memorial monument"
             }
           ],
           "answer": 0,
-          "key": "two-125-l03"
+          "key": "two-124-l03"
         },
         {
           "kind": "drill",
@@ -983,7 +1079,7 @@
           },
           "tokens": ["災害", "の", "ひがい", "は", "見る", "にたえません"],
           "distractors": ["文化財"],
-          "key": "two-124-l06"
+          "key": "two-123-l06"
         },
         {
           "kind": "drill",
@@ -1005,7 +1101,7 @@
             "終わりました"
           ],
           "distractors": ["武道"],
-          "key": "two-114-l06"
+          "key": "two-113-l06"
         },
         {
           "kind": "drill",
@@ -1018,16 +1114,60 @@
               "en": "shogunate"
             },
             {
-              "id": "seni bela diri",
-              "en": "martial arts"
+              "id": "syogun, panglima",
+              "en": "shogun, general"
             },
             {
-              "id": "situs purbakala",
-              "en": "historic ruins"
+              "id": "perundingan",
+              "en": "negotiation"
             }
           ],
           "answer": 0,
-          "key": "two-138-l03"
+          "key": "two-137-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["bushi"],
+          "jp": "ぶし",
+          "choices": [
+            {
+              "id": "samurai, prajurit",
+              "en": "samurai, warrior"
+            },
+            {
+              "id": "syogun, panglima",
+              "en": "shogun, general"
+            },
+            {
+              "id": "seni bela diri",
+              "en": "martial arts"
+            }
+          ],
+          "answer": 0,
+          "key": "two-139-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shougun"],
+          "jp": "しょうぐん",
+          "choices": [
+            {
+              "id": "syogun, panglima",
+              "en": "shogun, general"
+            },
+            {
+              "id": "samurai, prajurit",
+              "en": "samurai, warrior"
+            },
+            {
+              "id": "penggalian arkeologi",
+              "en": "excavation"
+            }
+          ],
+          "answer": 0,
+          "key": "two-141-l03"
         },
         {
           "kind": "drill",
@@ -1037,31 +1177,34 @@
             "id": "perundingan",
             "en": "negotiation"
           },
-          "choices": ["こうしょう", "幕府", "武道"],
+          "choices": ["こうしょう", "しょうぐん", "ぶし"],
           "answer": 0,
-          "key": "two-152-l04"
+          "key": "two-156-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["budou"],
-          "jp": "武道",
-          "choices": [
-            {
-              "id": "seni bela diri",
-              "en": "martial arts"
-            },
-            {
-              "id": "kesyogunan",
-              "en": "shogunate"
-            },
-            {
-              "id": "situs purbakala",
-              "en": "historic ruins"
-            }
-          ],
+          "type": "L06",
+          "words": ["bousai", "shinrai", "zannen"],
+          "trains": "ni-taenai",
+          "meaning": {
+            "id": "Hilangnya kepercayaan terhadap mitigasi bencana sangat disayangkan.",
+            "en": "Losing trust in disaster prevention is deeply regrettable."
+          },
+          "tokens": ["ぼうさい", "への", "信頼", "をうしなったことは", "残念", "にたえません"],
+          "distractors": ["石碑"],
+          "key": "two-143-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["bakufu"],
+          "meaning": {
+            "id": "kesyogunan",
+            "en": "shogunate"
+          },
+          "choices": ["幕府", "しょうぐん", "こうしょう"],
           "answer": 0,
-          "key": "two-169-l03"
+          "key": "two-138-l04"
         },
         {
           "kind": "drill",
@@ -1079,32 +1222,19 @@
               "en": "martial arts"
             }
           ],
-          "key": "two-140-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bousai", "shinrai", "zannen"],
-          "trains": "ni-taenai",
-          "meaning": {
-            "id": "Hilangnya kepercayaan mitigasi sangat disayangkan.",
-            "en": "Losing trust in disaster safety is deeply sad."
-          },
-          "tokens": ["ぼうさい", "の", "信頼", "をうしなったことは", "残念", "にたえません"],
-          "distractors": ["遺跡"],
-          "key": "two-139-l06"
+          "key": "two-144-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["bakufu"],
+          "words": ["bushi"],
           "meaning": {
-            "id": "kesyogunan",
-            "en": "shogunate"
+            "id": "samurai, prajurit",
+            "en": "samurai, warrior"
           },
-          "choices": ["幕府", "武道", "遺跡"],
+          "choices": ["ぶし", "しょうぐん", "武道"],
           "answer": 0,
-          "key": "two-154-l04"
+          "key": "two-140-l04"
         },
         {
           "kind": "drill",
@@ -1127,32 +1257,88 @@
             "高い",
             "です"
           ],
-          "distractors": ["遺産"],
-          "key": "two-141-l06"
+          "distractors": ["しょうぐん"],
+          "key": "two-145-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["koori"],
+          "words": ["shougun"],
           "meaning": {
-            "id": "es",
-            "en": "ice"
+            "id": "syogun, panglima",
+            "en": "shogun, general"
           },
-          "choices": ["氷", "幕府", "遺産"],
+          "choices": ["しょうぐん", "ぶし", "はっくつ"],
           "answer": 0,
-          "key": "two-156-l04"
+          "key": "two-142-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["daimyou"],
+          "jp": "大名",
+          "choices": [
+            {
+              "id": "penguasa feodal",
+              "en": "feudal lord"
+            },
+            {
+              "id": "syogun, panglima",
+              "en": "shogun, general"
+            },
+            {
+              "id": "kesyogunan",
+              "en": "shogunate"
+            }
+          ],
+          "answer": 0,
+          "key": "two-165-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hinan"],
+          "jp": "避難",
+          "choices": [
+            {
+              "id": "evakuasi, pengungsian",
+              "en": "evacuation"
+            },
+            {
+              "id": "penguasa feodal",
+              "en": "feudal lord"
+            },
+            {
+              "id": "samurai, prajurit",
+              "en": "samurai, warrior"
+            }
+          ],
+          "answer": 0,
+          "key": "two-182-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kyuujo"],
+          "meaning": {
+            "id": "penyelamatan",
+            "en": "rescue"
+          },
+          "choices": ["救助", "大名", "武道"],
+          "answer": 0,
+          "key": "two-186-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hamabe", "sunahama", "pretty", "shiokaze", "strong-a"],
+          "words": ["yokohama", "sunahama", "pretty", "shiokaze", "strong-a"],
           "trains": "koto-wa-koto-da-ga",
           "meaning": {
-            "id": "Pantai berpasir memang indah, tapi anginnya kuat.",
-            "en": "The sandy shore is pretty, but the breeze is strong."
+            "id": "Pantai berpasir Yokohama memang indah, tapi angin lautnya kuat.",
+            "en": "Yokohama's sandy beach is pretty, but the sea breeze is strong."
           },
           "tokens": [
-            "はまべ",
+            "横浜",
             "の",
             "砂浜",
             "は",
@@ -1166,90 +1352,29 @@
             "です"
           ],
           "distractors": ["武道"],
-          "key": "two-143-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["boufuu", "keihou", "family"],
-          "trains": "te-naranai",
-          "meaning": {
-            "id": "Peringatan badai keluar, saya cemas soal keluarga.",
-            "en": "With a storm warning out, I worry deeply for family."
-          },
-          "tokens": ["暴風", "の", "警報", "がでて、", "かぞく", "がしんぱいでなりません"],
-          "distractors": ["遺跡"],
-          "key": "two-171-l06"
-        },
-        {
-          "key": "two-183-l05",
-          "kind": "match",
-          "words": ["koushou", "budou", "bakufu", "kyuujo"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["giron", "meeting-n", "kaiketsu", "owarimashita"],
-          "trains": "ageku",
-          "jp": "議論のあげく、会議は解決せずに終わりました",
-          "meaning": {
-            "id": "Usai debat lama, rapat berakhir tanpa solusi.",
-            "en": "After long debate, the meeting ended unresolved."
-          },
-          "decoys": [
-            {
-              "id": "seni bela diri",
-              "en": "martial arts"
-            }
-          ],
-          "key": "two-172-l06j"
+          "key": "two-166-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["koori"],
-          "jp": "氷",
+          "words": ["heion"],
+          "jp": "へいおん",
           "choices": [
             {
-              "id": "es",
-              "en": "ice"
+              "id": "ketenangan, damai",
+              "en": "peace and calm"
             },
             {
-              "id": "kesyogunan",
-              "en": "shogunate"
+              "id": "penguasa feodal",
+              "en": "feudal lord"
             },
             {
-              "id": "warisan sejarah",
-              "en": "heritage"
+              "id": "samurai, prajurit",
+              "en": "samurai, warrior"
             }
           ],
           "answer": 0,
-          "key": "two-185-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["saigai", "higai", "watch-te"],
-          "trains": "te-naranai",
-          "meaning": {
-            "id": "Melihat kerusakan bencana, saya merasa sangat sedih.",
-            "en": "Seeing disaster damage, I feel unbearably sad."
-          },
-          "tokens": ["災害", "の", "ひがい", "を", "見て、", "かなしくてなりません"],
-          "distractors": ["石碑"],
-          "key": "two-173-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bousai"],
-          "meaning": {
-            "id": "mitigasi bencana",
-            "en": "disaster prevention"
-          },
-          "choices": ["ぼうさい", "幕府", "遺産"],
-          "answer": 0,
-          "key": "two-186-l04"
+          "key": "two-180-l03"
         },
         {
           "kind": "drill",
@@ -1267,63 +1392,32 @@
               "en": "negotiation"
             }
           ],
-          "key": "two-174-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hinan"],
-          "jp": "避難",
-          "choices": [
-            {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
-            },
-            {
-              "id": "kesyogunan",
-              "en": "shogunate"
-            },
-            {
-              "id": "perundingan",
-              "en": "negotiation"
-            }
-          ],
-          "answer": 0,
-          "key": "two-187-l02"
+          "key": "two-167-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shinrai"],
+          "words": ["daimyou"],
           "meaning": {
-            "id": "kepercayaan",
-            "en": "trust"
+            "id": "penguasa feodal",
+            "en": "feudal lord"
           },
-          "choices": ["信頼", "幕府", "こうしょう"],
+          "choices": ["大名", "しょうぐん", "幕府"],
           "answer": 0,
-          "key": "two-191-l04"
+          "key": "two-181-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["bousai"],
-          "jp": "ぼうさい",
-          "choices": [
-            {
-              "id": "mitigasi bencana",
-              "en": "disaster prevention"
-            },
-            {
-              "id": "kesyogunan",
-              "en": "shogunate"
-            },
-            {
-              "id": "warisan sejarah",
-              "en": "heritage"
-            }
-          ],
-          "answer": 0,
-          "key": "two-190-l03"
+          "type": "L06",
+          "words": ["boufuu", "keihou", "family"],
+          "trains": "te-naranai",
+          "meaning": {
+            "id": "Peringatan badai keluar, saya cemas soal keluarga.",
+            "en": "With a storm warning out, I worry deeply for family."
+          },
+          "tokens": ["暴風", "の", "警報", "がでて、", "かぞく", "がしんぱいでなりません"],
+          "distractors": ["大名"],
+          "key": "two-168-l06"
         },
         {
           "kind": "drill",
@@ -1336,28 +1430,51 @@
               "en": "negotiation"
             },
             {
-              "id": "kesyogunan",
-              "en": "shogunate"
+              "id": "penguasa feodal",
+              "en": "feudal lord"
             },
             {
-              "id": "seni bela diri",
-              "en": "martial arts"
+              "id": "syogun, panglima",
+              "en": "shogun, general"
             }
           ],
           "answer": 0,
-          "key": "two-192-l02"
+          "key": "two-187-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["akagai"],
+          "type": "L06",
+          "words": ["saigai", "higai", "watch-te"],
+          "trains": "te-naranai",
           "meaning": {
-            "id": "kerang merah",
-            "en": "ark shell"
+            "id": "Melihat kerusakan bencana, saya merasa sangat sedih.",
+            "en": "Seeing disaster damage, I feel unbearably sad."
           },
-          "choices": ["赤貝", "幕府", "文化財"],
+          "tokens": ["災害", "の", "ひがい", "を", "見て、", "かなしくてなりません"],
+          "distractors": ["ぶし"],
+          "key": "two-169-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["budou"],
+          "jp": "武道",
+          "choices": [
+            {
+              "id": "seni bela diri",
+              "en": "martial arts"
+            },
+            {
+              "id": "penguasa feodal",
+              "en": "feudal lord"
+            },
+            {
+              "id": "kesyogunan",
+              "en": "shogunate"
+            }
+          ],
           "answer": 0,
-          "key": "two-196-l04"
+          "key": "two-185-l03"
         }
       ],
       "sessions": [
@@ -1370,8 +1487,8 @@
               "pattern": "ageku",
               "title": "Nのあげく",
               "body": {
-                "id": "Berdebat: 議論[のあげく]\nRagu: まよい[のあげく]",
-                "en": "Debate: 議論[のあげく]\nHesitation: まよい[のあげく]"
+                "id": "Debat: 議論[のあげく]\nRagu: 迷った[あげく]",
+                "en": "Debate: 議論[のあげく]\nHesitated: 迷った[あげく]"
               },
               "examples": [
                 {
@@ -1385,11 +1502,11 @@
                 },
                 {
                   "pattern": "ageku",
-                  "words": ["giron", "meeting-n", "kaiketsu", "owarimashita"],
-                  "jp": "議論のあげく、会議は解決せずに終わりました",
+                  "words": ["giron", "mondai", "kaiketsu", "meeting-n"],
+                  "jp": "議論のあげく、問題が解決せずに会議がおわりました",
                   "meaning": {
-                    "id": "Usai debat lama, rapat berakhir tanpa solusi.",
-                    "en": "After long debate, the meeting ended unresolved."
+                    "id": "Usai debat lama, rapat berakhir tanpa masalah terpecahkan.",
+                    "en": "After long debate, the meeting ended with the issue unresolved."
                   }
                 }
               ],
@@ -1400,54 +1517,58 @@
             }
           ],
           "exercises": [
-            "two-113-l03",
-            "two-115-l02",
-            "two-118-l05",
-            "two-117-l02",
+            "two-112-l03",
+            "two-114-l02",
+            "two-117-l05",
+            "two-116-l02",
             "s2-write-1",
-            "two-116-l04",
-            "two-119-l06",
-            "two-125-l03",
-            "two-124-l06",
+            "two-115-l04",
+            "two-118-l06",
+            "two-124-l03",
+            "two-123-l06",
             "s2-write-2",
-            "two-114-l06"
+            "two-113-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["bakufu"]
+              "words": ["bakufu", "bushi", "shougun"]
             }
           ],
           "exercises": [
-            "two-138-l03",
-            "s2-match-1",
-            "two-152-l04",
-            "two-169-l03",
-            "two-140-l06j",
-            "s2-write-3",
-            "two-139-l06",
-            "two-154-l04",
-            "two-141-l06",
+            "two-137-l03",
+            "two-139-l02",
+            "two-141-l03",
             "two-156-l04",
-            "two-143-l06"
+            "s2-write-3",
+            "two-143-l06",
+            "two-138-l04",
+            "two-144-l06j",
+            "two-140-l04",
+            "two-145-l06",
+            "two-142-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["daimyou"]
+            }
+          ],
           "exercises": [
-            "two-171-l06",
-            "two-183-l05",
-            "two-172-l06j",
-            "two-185-l03",
-            "two-173-l06",
+            "two-165-l03",
+            "s2-match-1",
+            "two-182-l02",
             "two-186-l04",
-            "two-174-l06j",
+            "two-166-l06",
+            "two-180-l03",
+            "two-167-l06j",
+            "two-181-l04",
+            "two-168-l06",
             "two-187-l02",
-            "two-191-l04",
-            "two-190-l03",
-            "two-192-l02",
-            "two-196-l04"
+            "two-169-l06",
+            "two-185-l03"
           ]
         }
       ]
@@ -1516,14 +1637,14 @@
           "kind": "write",
           "target": "sue-ni",
           "prompt": {
-            "id": "Katakan: setelah usaha panjang, pameran cagar budaya dibuat.",
-            "en": "Say: after long effort, a heritage exhibit was made."
+            "id": "Katakan: setelah usaha panjang, pameran cagar budaya dibuka.",
+            "en": "Say: after long effort, a heritage exhibit was opened."
           },
           "accept": [
-            "^(?:どりょく|努力)のすえに(?:ぶんかざい|文化財)の(?:てんじ|展示)を(?:つくりました|作りました)$"
+            "^(?:どりょく|努力)のすえに(?:ぶんかざい|文化財)の(?:てんじ|展示)をひらきました$"
           ],
-          "example": "努力のすえに、文化財の展示を作りました",
-          "words": ["doryoku", "bunkazai", "tenji", "make-mashita"]
+          "example": "努力のすえに、文化財の展示をひらきました",
+          "words": ["doryoku", "bunkazai", "tenji"]
         },
         {
           "key": "s3-write-b",
@@ -1531,18 +1652,151 @@
           "target": "ageku",
           "prompt": {
             "id": "Katakan: usai latihan bela diri berlebih, badannya cedera.",
-            "en": "Say: after overdoing martial arts, he hurt his body."
+            "en": "Say: after overdoing martial arts training, he hurt his body."
           },
           "accept": [
-            "^むりな(?:ぶどう|武道)の(?:れんしゅう|練習)のあげく(?:からだ|体)をいためてしまいました$"
+            "^(?:かれ|彼)は(?:ぶどう|武道)のむりな(?:れんしゅう|練習)のあげく(?:からだ|体)をいためてしまいました$"
           ],
-          "example": "むりな武道のれんしゅうのあげく、体をいためてしまいました",
-          "words": ["budou", "practice-n", "body"]
+          "example": "彼は武道のむりなれんしゅうのあげく、体をいためてしまいました",
+          "words": ["kare", "budou", "practice-n", "body"]
         },
         {
           "key": "s3-match-1",
           "kind": "match",
           "words": ["sekihi", "isan", "iseki", "bunkazai"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kinenhi"],
+          "jp": "記念碑",
+          "choices": [
+            {
+              "id": "monumen peringatan",
+              "en": "memorial monument"
+            },
+            {
+              "id": "penguasa feodal",
+              "en": "feudal lord"
+            },
+            {
+              "id": "perundingan",
+              "en": "negotiation"
+            }
+          ],
+          "answer": 0,
+          "key": "three-218-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tsunami"],
+          "meaning": {
+            "id": "tsunami",
+            "en": "tsunami"
+          },
+          "choices": ["つなみ", "大名", "幕府"],
+          "answer": 0,
+          "key": "three-234-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["spicy", "food", "eat"],
+          "trains": "koto-wa-koto-da-ga",
+          "meaning": {
+            "id": "Makanan pedas sih saya makan, tapi tidak bisa makan banyak.",
+            "en": "I do eat spicy food, though I cannot eat a lot."
+          },
+          "tokens": [
+            "辛い",
+            "食べ物",
+            "を",
+            "食べる",
+            "ことは",
+            "食べる",
+            "が、たくさんはたべられません"
+          ],
+          "distractors": ["遺産"],
+          "key": "three-216-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kiri", "oki", "boat", "worry-n"],
+          "trains": "te-naranai",
+          "meaning": {
+            "id": "Kabutnya tebal sekali, saya sangat cemas soal kapal di lepas pantai.",
+            "en": "The fog is so thick that I cannot stop worrying about the boats offshore."
+          },
+          "tokens": ["霧", "がこくて、", "沖", "の", "船", "が", "心配", "でなりません"],
+          "distractors": ["石碑"],
+          "key": "three-219-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kasai"],
+          "meaning": {
+            "id": "kebakaran",
+            "en": "fire, conflagration"
+          },
+          "choices": ["火災", "大名", "幕府"],
+          "answer": 0,
+          "key": "three-249-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["safe-na"],
+          "trains": "te-yamanai",
+          "choiceTrains": ["te-yamanai", "te-yamanai"],
+          "jp": "きゅうじょたいの安全をいのってやみません",
+          "choices": [
+            "きゅうじょたいの安全をいのってやみません",
+            "横浜の成長とへいおんをのぞんでやみません",
+            "災害のあと、町のへいおんをのぞんでやみません"
+          ],
+          "answer": 0,
+          "key": "three-269-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yamashita", "park", "near"],
+          "trains": "mono-nara",
+          "meaning": {
+            "id": "Kalau bisa tinggal dekat Taman Yamashita, mau coba.",
+            "en": "If I could live near Yamashita Park, I'd love to."
+          },
+          "tokens": ["山下", "公園", "の", "近く", "にすめるものなら、すんでみたいです"],
+          "distractors": ["文化財"],
+          "key": "three-236-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shinsui"],
+          "meaning": {
+            "id": "kebanjiran, tergenang",
+            "en": "flooding, inundation"
+          },
+          "choices": ["しんすい", "大名", "武道"],
+          "answer": 0,
+          "key": "three-251-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sea", "fish"],
+          "trains": "mono-nara",
+          "meaning": {
+            "id": "Kalau bisa menyelam di laut, saya mau lihat ikan.",
+            "en": "If I could dive in the sea, I'd love to see fish."
+          },
+          "tokens": ["海", "にもぐれるものなら、", "魚", "をみたいです"],
+          "distractors": ["文化財"],
+          "key": "three-237-l06"
         },
         {
           "kind": "drill",
@@ -1555,178 +1809,16 @@
               "en": "shogunate"
             },
             {
-              "id": "seni bela diri",
-              "en": "martial arts"
+              "id": "penguasa feodal",
+              "en": "feudal lord"
             },
-            {
-              "id": "situs purbakala",
-              "en": "historic ruins"
-            }
-          ],
-          "answer": 0,
-          "key": "three-229-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hamabe"],
-          "meaning": {
-            "id": "tepi pantai",
-            "en": "beach shore"
-          },
-          "choices": ["はまべ", "幕府", "文化財"],
-          "answer": 0,
-          "key": "three-244-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shinsen", "food", "eat", "spicy", "dislike-na"],
-          "trains": "koto-wa-koto-da-ga",
-          "meaning": {
-            "id": "Makanan segar sih makan, tapi saya benci pedas.",
-            "en": "I do eat fresh food, but I dislike spicy dishes."
-          },
-          "tokens": [
-            "しんせん",
-            "な",
-            "食べ物",
-            "を",
-            "食べる",
-            "ことは",
-            "食べる",
-            "が、",
-            "辛い",
-            "のは",
-            "きらい",
-            "です"
-          ],
-          "distractors": ["遺跡"],
-          "key": "three-227-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kaminari", "kiri", "oki", "boat"],
-          "trains": "te-naranai",
-          "meaning": {
-            "id": "Petir dan kabut kuat, saya cemas soal kapal laut.",
-            "en": "Thunder and fog are heavy; I worry for the boats."
-          },
-          "tokens": ["雷", "と", "霧", "がつよくて、", "沖", "の", "船", "がしんぱいでなりません"],
-          "distractors": ["武道"],
-          "key": "three-230-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kamome"],
-          "meaning": {
-            "id": "burung camar",
-            "en": "seagull"
-          },
-          "choices": ["かもめ", "幕府", "遺跡"],
-          "answer": 0,
-          "key": "three-260-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["bousai"],
-          "jp": "ぼうさい",
-          "choices": [
-            {
-              "id": "mitigasi bencana",
-              "en": "disaster prevention"
-            },
-            {
-              "id": "kesyogunan",
-              "en": "shogunate"
-            },
-            {
-              "id": "warisan sejarah",
-              "en": "heritage"
-            }
-          ],
-          "answer": 0,
-          "key": "three-282-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yamashita", "park", "near"],
-          "trains": "mono-nara",
-          "meaning": {
-            "id": "Kalau bisa tinggal dekat Taman Yamashita, mau coba.",
-            "en": "If I could live near Yamashita Park, I'd love to."
-          },
-          "tokens": ["山下", "の", "公園", "の", "近く", "にすめるものなら、すんでみたいです"],
-          "distractors": ["武道"],
-          "key": "three-247-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["boufuu"],
-          "meaning": {
-            "id": "angin badai",
-            "en": "windstorm"
-          },
-          "choices": ["暴風", "幕府", "遺跡"],
-          "answer": 0,
-          "key": "three-262-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bousai", "shinrai", "zannen"],
-          "trains": "ni-taenai",
-          "jp": "ぼうさいの信頼をうしなったことは残念にたえません",
-          "meaning": {
-            "id": "Hilangnya kepercayaan mitigasi sangat disayangkan.",
-            "en": "Losing trust in disaster safety is deeply sad."
-          },
-          "decoys": [
             {
               "id": "seni bela diri",
               "en": "martial arts"
             }
           ],
-          "key": "three-248-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sekihi"],
-          "jp": "石碑",
-          "choices": ["石碑", "幕府", "こうしょう"],
           "answer": 0,
-          "key": "three-283-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sea", "moguru", "fish"],
-          "trains": "mono-nara",
-          "meaning": {
-            "id": "Kalau bisa menyelam di laut, saya mau lihat ikan.",
-            "en": "If I could dive in the sea, I'd love to see fish."
-          },
-          "tokens": ["海", "に", "潜る", "ことができるものなら、", "魚", "をみたいです"],
-          "distractors": ["文化財"],
-          "key": "three-249-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["saigai"],
-          "meaning": {
-            "id": "bencana alam",
-            "en": "disaster"
-          },
-          "choices": ["災害", "幕府", "遺産"],
-          "answer": 0,
-          "key": "three-264-l04"
+          "key": "three-272-l02"
         },
         {
           "kind": "drill",
@@ -1739,64 +1831,54 @@
           },
           "tokens": ["早く", "きけばよかったものを、", "失敗", "してしまいました"],
           "distractors": ["遺跡"],
-          "key": "three-250-l06"
+          "key": "three-238-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["shinrai"],
-          "jp": "信頼",
-          "choices": [
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "kesyogunan",
-              "en": "shogunate"
-            },
-            {
-              "id": "perundingan",
-              "en": "negotiation"
-            }
-          ],
+          "type": "L04",
+          "words": ["chuuihou"],
+          "meaning": {
+            "id": "imbauan waspada",
+            "en": "weather advisory"
+          },
+          "choices": ["注意報", "大名", "こうしょう"],
           "answer": 0,
-          "key": "three-280-l03"
+          "key": "three-253-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["ami", "gyogyou", "boat"],
+          "words": ["ami", "boat"],
           "trains": "mono-wo",
           "meaning": {
-            "id": "Padahal kalau jaring dicek, kapal takkan pulang.",
-            "en": "If only we checked the net, yet the boat returned."
+            "id": "Padahal kalau jaring dicek, kapal malah pulang begitu saja.",
+            "en": "If only we had checked the net, yet the boat went straight back."
           },
-          "tokens": ["網", "をしらべればよかったものを、", "漁業", "の", "船", "がかえりました"],
-          "distractors": ["遺産"],
-          "key": "three-285-l06"
+          "tokens": ["網", "をしらべればよかったものを、", "船", "はそのままかえってしまいました"],
+          "distractors": ["文化財"],
+          "key": "three-239-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["akagai"],
-          "jp": "赤貝",
+          "words": ["bushi"],
+          "jp": "ぶし",
           "choices": [
             {
-              "id": "kerang merah",
-              "en": "ark shell"
+              "id": "samurai, prajurit",
+              "en": "samurai, warrior"
+            },
+            {
+              "id": "penguasa feodal",
+              "en": "feudal lord"
             },
             {
               "id": "kesyogunan",
               "en": "shogunate"
-            },
-            {
-              "id": "cagar budaya",
-              "en": "cultural property"
             }
           ],
           "answer": 0,
-          "key": "three-298-l03"
+          "key": "three-270-l03"
         },
         {
           "kind": "drill",
@@ -1809,54 +1891,54 @@
           },
           "tokens": ["潮風", "のふく", "砂浜", "へいけるものなら、", "毎日", "いきたいです"],
           "distractors": ["遺産"],
-          "key": "three-286-l06"
+          "key": "three-274-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["keihou"],
-          "meaning": {
-            "id": "peringatan dini",
-            "en": "weather warning"
-          },
-          "choices": ["警報", "幕府", "遺産"],
+          "type": "L03",
+          "words": ["hinan"],
+          "jp": "避難",
+          "choices": [
+            {
+              "id": "evakuasi, pengungsian",
+              "en": "evacuation"
+            },
+            {
+              "id": "penguasa feodal",
+              "en": "feudal lord"
+            },
+            {
+              "id": "samurai, prajurit",
+              "en": "samurai, warrior"
+            }
+          ],
           "answer": 0,
-          "key": "three-299-l04"
+          "key": "three-287-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["oki", "nami", "umbrella"],
+          "words": ["umbrella"],
           "trains": "mono-wo",
           "meaning": {
-            "id": "Padahal kalau lihat ombak tadi, saya bawa payung.",
-            "en": "If only I checked the waves, I brought no umbrella."
+            "id": "Padahal kalau tadi lihat prakiraan cuaca, saya bahkan tidak membawa payung.",
+            "en": "If only I had checked the forecast, yet I brought no umbrella."
           },
-          "tokens": ["沖", "の", "波", "をみればよかったものを、", "かさ", "ももちませんでした"],
-          "distractors": ["武道"],
-          "key": "three-287-l06"
+          "tokens": ["てんきよほうをみればよかったものを、", "かさ", "ももちませんでした"],
+          "distractors": ["石碑"],
+          "key": "three-275-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["shinrai"],
-          "jp": "信頼",
-          "choices": [
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "kesyogunan",
-              "en": "shogunate"
-            },
-            {
-              "id": "perundingan",
-              "en": "negotiation"
-            }
-          ],
+          "type": "L04",
+          "words": ["koori"],
+          "meaning": {
+            "id": "es",
+            "en": "ice"
+          },
+          "choices": ["氷", "大名", "こうしょう"],
           "answer": 0,
-          "key": "three-300-l02"
+          "key": "three-288-l04"
         },
         {
           "kind": "drill",
@@ -1868,98 +1950,133 @@
             "en": "Having large deposits does not guarantee happiness."
           },
           "tokens": ["預金", "の", "金額", "がおおければ", "幸せ", "というものではありません"],
-          "distractors": ["武道"],
-          "key": "three-288-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hamabe"],
-          "jp": "はまべ",
-          "choices": [
-            {
-              "id": "tepi pantai",
-              "en": "beach shore"
-            },
-            {
-              "id": "kesyogunan",
-              "en": "shogunate"
-            },
-            {
-              "id": "cagar budaya",
-              "en": "cultural property"
-            }
-          ],
-          "answer": 0,
-          "key": "three-302-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["higai"],
-          "meaning": {
-            "id": "kerusakan, dampak",
-            "en": "damage"
-          },
-          "choices": ["ひがい", "幕府", "文化財"],
-          "answer": 0,
-          "key": "three-303-l04"
+          "distractors": ["記念碑"],
+          "key": "three-276-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["akagai"],
-          "jp": "赤貝",
+          "words": ["shougun"],
+          "jp": "しょうぐん",
           "choices": [
             {
-              "id": "kerang merah",
-              "en": "ark shell"
+              "id": "syogun, panglima",
+              "en": "shogun, general"
             },
             {
-              "id": "kesyogunan",
-              "en": "shogunate"
+              "id": "penguasa feodal",
+              "en": "feudal lord"
             },
             {
-              "id": "cagar budaya",
-              "en": "cultural property"
+              "id": "monumen peringatan",
+              "en": "memorial monument"
             }
           ],
           "answer": 0,
-          "key": "three-304-l02"
+          "key": "three-289-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kare", "doryoku", "kandou"],
+          "trains": "mono-ga-aru",
+          "meaning": {
+            "id": "Dalam usahanya ada sesuatu yang sungguh haru.",
+            "en": "There is something truly moving in his effort."
+          },
+          "tokens": ["彼", "の", "努力", "には", "感動", "させるものがあります"],
+          "distractors": ["遺産"],
+          "key": "three-277-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kamome"],
-          "jp": "かもめ",
+          "words": ["kyuujo"],
+          "jp": "救助",
           "choices": [
             {
-              "id": "burung camar",
-              "en": "seagull"
+              "id": "penyelamatan",
+              "en": "rescue"
             },
             {
-              "id": "kesyogunan",
-              "en": "shogunate"
+              "id": "penguasa feodal",
+              "en": "feudal lord"
             },
             {
-              "id": "situs purbakala",
-              "en": "historic ruins"
+              "id": "seni bela diri",
+              "en": "martial arts"
             }
           ],
           "answer": 0,
-          "key": "three-306-l03"
+          "key": "three-291-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yamashita"],
+          "words": ["bousai"],
           "meaning": {
-            "id": "Yamashita",
-            "en": "Yamashita"
+            "id": "mitigasi bencana",
+            "en": "disaster prevention"
           },
-          "choices": ["山下", "幕府", "文化財"],
+          "choices": ["ぼうさい", "大名", "こうしょう"],
           "answer": 0,
-          "key": "three-307-l04"
+          "key": "three-292-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["daimyou"],
+          "jp": "大名",
+          "choices": [
+            {
+              "id": "penguasa feodal",
+              "en": "feudal lord"
+            },
+            {
+              "id": "syogun, panglima",
+              "en": "shogun, general"
+            },
+            {
+              "id": "kesyogunan",
+              "en": "shogunate"
+            }
+          ],
+          "answer": 0,
+          "key": "three-293-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tsunami"],
+          "jp": "つなみ",
+          "choices": [
+            {
+              "id": "tsunami",
+              "en": "tsunami"
+            },
+            {
+              "id": "penguasa feodal",
+              "en": "feudal lord"
+            },
+            {
+              "id": "kesyogunan",
+              "en": "shogunate"
+            }
+          ],
+          "answer": 0,
+          "key": "three-295-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shinrai"],
+          "meaning": {
+            "id": "kepercayaan",
+            "en": "trust"
+          },
+          "choices": ["信頼", "大名", "ぶし"],
+          "answer": 0,
+          "key": "three-296-l04"
         }
       ],
       "sessions": [
@@ -1978,14 +2095,14 @@
           "exercises": [
             "s3-carrier-碑",
             "s3-match-1",
-            "three-229-l02",
-            "three-244-l04",
+            "three-218-l02",
+            "three-234-l04",
             "s3-write-a",
             "s3-carrier-遺",
-            "three-227-l06",
+            "three-216-l06",
             "s3-carrier-跡",
             "s3-write-b",
-            "three-230-l06"
+            "three-219-l06"
           ]
         },
         {
@@ -1999,34 +2116,34 @@
           ],
           "exercises": [
             "s3-carrier-武",
-            "three-260-l04",
-            "three-282-l02",
+            "three-249-l04",
+            "three-269-l02j",
             "s3-carrier-幕",
-            "three-247-l06",
-            "three-262-l04",
-            "three-248-l06j",
-            "three-283-l02j",
-            "three-249-l06",
-            "three-264-l04",
-            "three-250-l06",
-            "three-280-l03"
+            "three-236-l06",
+            "three-251-l04",
+            "three-237-l06",
+            "three-272-l02",
+            "three-238-l06",
+            "three-253-l04",
+            "three-239-l06",
+            "three-270-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-285-l06",
-            "three-298-l03",
-            "three-286-l06",
-            "three-299-l04",
-            "three-287-l06",
-            "three-300-l02",
-            "three-288-l06",
-            "three-302-l03",
-            "three-303-l04",
-            "three-304-l02",
-            "three-306-l03",
-            "three-307-l04"
+            "three-274-l06",
+            "three-287-l03",
+            "three-275-l06",
+            "three-288-l04",
+            "three-276-l06",
+            "three-289-l02",
+            "three-277-l06",
+            "three-291-l03",
+            "three-292-l04",
+            "three-293-l02",
+            "three-295-l03",
+            "three-296-l04"
           ]
         }
       ]
@@ -2086,66 +2203,19 @@
           "kind": "write",
           "target": "ageku",
           "prompt": {
-            "id": "Katakan: usai debat lama, rapat berakhir tanpa solusi.",
-            "en": "Say: after long debate, the meeting ended unresolved."
+            "id": "Katakan: usai debat lama, rapat berakhir tanpa masalah terpecahkan.",
+            "en": "Say: after long debate, the meeting ended with the issue unresolved."
           },
           "accept": [
-            "^(?:ぎろん|議論)のあげく(?:かいぎ|会議)は(?:かいけつ|解決)せずに(?:おわりました|終わりました)$"
+            "^(?:ぎろん|議論)のあげく(?:もんだい|問題)が(?:かいけつ|解決)せずに(?:かいぎ|会議)がおわりました$"
           ],
-          "example": "議論のあげく、会議は解決せずに終わりました",
-          "words": ["giron", "meeting-n", "kaiketsu", "owarimashita"]
+          "example": "議論のあげく、問題が解決せずに会議がおわりました",
+          "words": ["giron", "mondai", "kaiketsu", "meeting-n"]
         },
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["budou", "bakufu", "koushou"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kare", "doryoku", "kandou"],
-          "trains": "mono-ga-aru",
-          "meaning": {
-            "id": "Dalam usahanya ada sesuatu yang sungguh haru.",
-            "en": "There is something truly moving in his effort."
-          },
-          "tokens": ["彼", "の", "努力", "には", "感動", "させるものがあります"],
-          "distractors": ["遺産"],
-          "key": "four-338-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hamabe"],
-          "jp": "はまべ",
-          "choices": [
-            {
-              "id": "tepi pantai",
-              "en": "beach shore"
-            },
-            {
-              "id": "kesyogunan",
-              "en": "shogunate"
-            },
-            {
-              "id": "cagar budaya",
-              "en": "cultural property"
-            }
-          ],
-          "answer": 0,
-          "key": "four-340-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shiokaze"],
-          "meaning": {
-            "id": "angin laut",
-            "en": "sea breeze"
-          },
-          "choices": ["潮風", "幕府", "武道"],
-          "answer": 0,
-          "key": "four-358-l04"
+          "words": ["koushou", "bushi", "shougun", "daimyou"]
         },
         {
           "kind": "drill",
@@ -2157,52 +2227,42 @@
             "en": "There is something noteworthy in trade history."
           },
           "tokens": ["貿易", "の", "歴史", "には", "注目", "すべきものがあります"],
-          "distractors": ["こうしょう"],
-          "key": "four-341-l06"
+          "distractors": ["はっくつ"],
+          "key": "four-326-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kamome"],
-          "jp": "かもめ",
+          "words": ["kyuujo"],
+          "jp": "救助",
           "choices": [
             {
-              "id": "burung camar",
-              "en": "seagull"
+              "id": "penyelamatan",
+              "en": "rescue"
             },
             {
-              "id": "kesyogunan",
-              "en": "shogunate"
+              "id": "penguasa feodal",
+              "en": "feudal lord"
             },
             {
-              "id": "situs purbakala",
-              "en": "historic ruins"
+              "id": "seni bela diri",
+              "en": "martial arts"
             }
           ],
           "answer": 0,
-          "key": "four-343-l02"
+          "key": "four-328-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["boufuu"],
-          "jp": "暴風",
-          "choices": [
-            {
-              "id": "angin badai",
-              "en": "windstorm"
-            },
-            {
-              "id": "kesyogunan",
-              "en": "shogunate"
-            },
-            {
-              "id": "situs purbakala",
-              "en": "historic ruins"
-            }
-          ],
+          "type": "L04",
+          "words": ["hinanjo"],
+          "meaning": {
+            "id": "tempat pengungsian",
+            "en": "evacuation shelter"
+          },
+          "choices": ["避難所", "大名", "しょうぐん"],
           "answer": 0,
-          "key": "four-339-l03"
+          "key": "four-346-l04"
         },
         {
           "kind": "drill",
@@ -2215,119 +2275,120 @@
           },
           "tokens": ["乗車券", "は", "早く", "かえばいいというものではありません"],
           "distractors": ["遺産"],
-          "key": "four-361-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sunahama"],
-          "meaning": {
-            "id": "pantai berpasir",
-            "en": "sandy beach"
-          },
-          "choices": ["砂浜", "幕府", "遺産"],
-          "answer": 0,
-          "key": "four-362-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["saigai"],
-          "jp": "災害",
-          "choices": [
-            {
-              "id": "bencana alam",
-              "en": "disaster"
-            },
-            {
-              "id": "kesyogunan",
-              "en": "shogunate"
-            },
-            {
-              "id": "warisan sejarah",
-              "en": "heritage"
-            }
-          ],
-          "answer": 0,
-          "key": "four-384-l03"
+          "key": "four-329-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["boufuu"],
-          "jp": "暴風",
+          "words": ["tsunami"],
+          "jp": "つなみ",
           "choices": [
             {
-              "id": "angin badai",
-              "en": "windstorm"
+              "id": "tsunami",
+              "en": "tsunami"
+            },
+            {
+              "id": "penguasa feodal",
+              "en": "feudal lord"
             },
             {
               "id": "kesyogunan",
               "en": "shogunate"
-            },
-            {
-              "id": "situs purbakala",
-              "en": "historic ruins"
             }
           ],
           "answer": 0,
-          "key": "four-386-l02"
+          "key": "four-331-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kasai"],
+          "jp": "火災",
+          "choices": [
+            {
+              "id": "kebakaran",
+              "en": "fire, conflagration"
+            },
+            {
+              "id": "penguasa feodal",
+              "en": "feudal lord"
+            },
+            {
+              "id": "kesyogunan",
+              "en": "shogunate"
+            }
+          ],
+          "answer": 0,
+          "key": "four-327-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["koukan", "kakuritsu", "kangaeru-v"],
+          "words": ["seikou", "kakuritsu"],
           "trains": "mono-ga-aru",
           "meaning": {
-            "id": "Dalam peluang tukar ada hal perlu dipikirkan.",
-            "en": "There is something worth weighing in those odds."
+            "id": "Dalam peluang keberhasilan ada hal yang membuat kita berpikir.",
+            "en": "There is something thought-provoking about the odds of success."
           },
-          "tokens": ["交換", "の", "確率", "には", "考える", "べきものがあります"],
-          "distractors": ["遺産"],
-          "key": "four-363-l06"
+          "tokens": ["せいこう", "の", "確率", "にはかんがえさせられるものがあります"],
+          "distractors": ["はっくつ"],
+          "key": "four-349-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["gyogyou"],
+          "words": ["keikai"],
           "meaning": {
-            "id": "perikanan",
-            "en": "fishery"
+            "id": "kewaspadaan",
+            "en": "vigilance, caution"
           },
-          "choices": ["漁業", "幕府", "こうしょう"],
+          "choices": ["けいかい", "大名", "こうしょう"],
           "answer": 0,
-          "key": "four-364-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["isan"],
-          "jp": "遺産",
-          "choices": ["遺産", "幕府", "石碑"],
-          "answer": 0,
-          "key": "four-387-l02j"
+          "key": "four-350-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["keihou"],
-          "jp": "警報",
+          "words": ["shinsui"],
+          "jp": "しんすい",
           "choices": [
             {
-              "id": "peringatan dini",
-              "en": "weather warning"
+              "id": "kebanjiran, tergenang",
+              "en": "flooding, inundation"
+            },
+            {
+              "id": "penguasa feodal",
+              "en": "feudal lord"
+            },
+            {
+              "id": "seni bela diri",
+              "en": "martial arts"
+            }
+          ],
+          "answer": 0,
+          "key": "four-372-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kasai"],
+          "jp": "火災",
+          "choices": [
+            {
+              "id": "kebakaran",
+              "en": "fire, conflagration"
+            },
+            {
+              "id": "penguasa feodal",
+              "en": "feudal lord"
             },
             {
               "id": "kesyogunan",
               "en": "shogunate"
-            },
-            {
-              "id": "warisan sejarah",
-              "en": "heritage"
             }
           ],
           "answer": 0,
-          "key": "four-389-l03"
+          "key": "four-374-l02"
         },
         {
           "kind": "drill",
@@ -2349,64 +2410,131 @@
             "遂げる",
             "ことができました"
           ],
-          "distractors": ["こうしょう"],
-          "key": "four-365-l06"
+          "distractors": ["はっくつ"],
+          "key": "four-351-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ami"],
+          "words": ["bichiku"],
           "meaning": {
-            "id": "jaring",
-            "en": "net"
+            "id": "persediaan darurat",
+            "en": "emergency stockpile"
           },
-          "choices": ["網", "幕府", "遺産"],
+          "choices": ["びちく", "大名", "しょうぐん"],
           "answer": 0,
-          "key": "four-366-l04"
+          "key": "four-352-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["saigai"],
-          "jp": "災害",
-          "choices": [
-            {
-              "id": "bencana alam",
-              "en": "disaster"
-            },
-            {
-              "id": "kesyogunan",
-              "en": "shogunate"
-            },
-            {
-              "id": "warisan sejarah",
-              "en": "heritage"
-            }
-          ],
+          "words": ["sekihi"],
+          "jp": "石碑",
+          "choices": ["石碑", "大名", "ぶし"],
           "answer": 0,
-          "key": "four-391-l02"
+          "key": "four-375-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["higai"],
-          "jp": "ひがい",
+          "words": ["chuuihou"],
+          "jp": "注意報",
           "choices": [
             {
-              "id": "kerusakan, dampak",
-              "en": "damage"
+              "id": "imbauan waspada",
+              "en": "weather advisory"
             },
             {
-              "id": "kesyogunan",
-              "en": "shogunate"
+              "id": "penguasa feodal",
+              "en": "feudal lord"
             },
             {
-              "id": "cagar budaya",
-              "en": "cultural property"
+              "id": "perundingan",
+              "en": "negotiation"
             }
           ],
           "answer": 0,
-          "key": "four-394-l03"
+          "key": "four-377-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokohama", "boueki", "town", "geijutsu"],
+          "trains": "ni-shite",
+          "meaning": {
+            "id": "Yokohama kota perdagangan sekaligus kota seni.",
+            "en": "Yokohama is both a trade city and an art city."
+          },
+          "tokens": [
+            "横浜",
+            "は",
+            "貿易",
+            "の",
+            "町",
+            "にして、",
+            "芸術",
+            "の",
+            "町",
+            "でもあります"
+          ],
+          "distractors": ["文化財"],
+          "key": "four-353-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["akagai"],
+          "meaning": {
+            "id": "kerang merah",
+            "en": "ark shell"
+          },
+          "choices": ["赤貝", "大名", "幕府"],
+          "answer": 0,
+          "key": "four-354-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shinsui"],
+          "jp": "しんすい",
+          "choices": [
+            {
+              "id": "kebanjiran, tergenang",
+              "en": "flooding, inundation"
+            },
+            {
+              "id": "penguasa feodal",
+              "en": "feudal lord"
+            },
+            {
+              "id": "seni bela diri",
+              "en": "martial arts"
+            }
+          ],
+          "answer": 0,
+          "key": "four-379-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["koori"],
+          "jp": "氷",
+          "choices": [
+            {
+              "id": "es",
+              "en": "ice"
+            },
+            {
+              "id": "penguasa feodal",
+              "en": "feudal lord"
+            },
+            {
+              "id": "perundingan",
+              "en": "negotiation"
+            }
+          ],
+          "answer": 0,
+          "key": "four-381-l03"
         }
       ],
       "sessions": [
@@ -2415,32 +2543,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-338-l06",
-            "four-340-l02",
+            "four-326-l06",
+            "four-328-l02",
             "s4-write-a",
-            "four-358-l04",
+            "four-346-l04",
             "s4-write-a2",
-            "four-341-l06",
-            "four-343-l02",
-            "four-339-l03",
+            "four-329-l06",
+            "four-331-l02",
+            "four-327-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-361-l06",
-            "four-362-l04",
-            "four-384-l03",
-            "four-386-l02",
-            "four-363-l06",
-            "four-364-l04",
-            "four-387-l02j",
-            "four-389-l03",
-            "four-365-l06",
-            "four-366-l04",
-            "four-391-l02",
-            "four-394-l03"
+            "four-349-l06",
+            "four-350-l04",
+            "four-372-l03",
+            "four-374-l02",
+            "four-351-l06",
+            "four-352-l04",
+            "four-375-l02j",
+            "four-377-l03",
+            "four-353-l06",
+            "four-354-l04",
+            "four-379-l02",
+            "four-381-l03"
           ]
         }
       ]
@@ -2472,14 +2600,14 @@
           "kind": "write",
           "target": "ageku",
           "prompt": {
-            "id": "Katakan: usai debat lama, rapat berakhir tanpa solusi.",
-            "en": "Say: after long debate, the meeting ended unresolved."
+            "id": "Katakan: usai debat lama, rapat berakhir tanpa masalah terpecahkan.",
+            "en": "Say: after long debate, the meeting ended with the issue unresolved."
           },
           "accept": [
-            "^(?:ぎろん|議論)のあげく(?:かいぎ|会議)は(?:かいけつ|解決)せずに(?:おわりました|終わりました)$"
+            "^(?:ぎろん|議論)のあげく(?:もんだい|問題)が(?:かいけつ|解決)せずに(?:かいぎ|会議)がおわりました$"
           ],
-          "example": "議論のあげく、会議は解決せずに終わりました",
-          "words": ["giron", "meeting-n", "kaiketsu", "owarimashita"]
+          "example": "議論のあげく、問題が解決せずに会議がおわりました",
+          "words": ["giron", "mondai", "kaiketsu", "meeting-n"]
         },
         {
           "key": "palm-write-b2",
@@ -2487,93 +2615,13 @@
           "target": "ageku",
           "prompt": {
             "id": "Katakan: usai latihan bela diri berlebih, badannya cedera.",
-            "en": "Say: after overdoing martial arts, he hurt his body."
+            "en": "Say: after overdoing martial arts training, he hurt his body."
           },
           "accept": [
-            "^むりな(?:ぶどう|武道)の(?:れんしゅう|練習)のあげく(?:からだ|体)をいためてしまいました$"
+            "^(?:かれ|彼)は(?:ぶどう|武道)のむりな(?:れんしゅう|練習)のあげく(?:からだ|体)をいためてしまいました$"
           ],
-          "example": "むりな武道のれんしゅうのあげく、体をいためてしまいました",
-          "words": ["budou", "practice-n", "body"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokohama", "boueki", "town", "geijutsu"],
-          "trains": "ni-shite",
-          "meaning": {
-            "id": "Yokohama kota perdagangan sekaligus kota seni.",
-            "en": "Yokohama is both a trade city and an art city."
-          },
-          "tokens": [
-            "横浜",
-            "は",
-            "貿易",
-            "の",
-            "町",
-            "にして、",
-            "芸術",
-            "の",
-            "町",
-            "でもあります"
-          ],
-          "distractors": ["文化財"],
-          "key": "palm-405-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["yamashita"],
-          "jp": "山下",
-          "choices": [
-            {
-              "id": "Yamashita",
-              "en": "Yamashita"
-            },
-            {
-              "id": "kesyogunan",
-              "en": "shogunate"
-            },
-            {
-              "id": "cagar budaya",
-              "en": "cultural property"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-415-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["oki"],
-          "meaning": {
-            "id": "lepas pantai",
-            "en": "offshore"
-          },
-          "choices": ["沖", "幕府", "文化財"],
-          "answer": 0,
-          "key": "palm-416-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["keihou"],
-          "jp": "警報",
-          "choices": [
-            {
-              "id": "peringatan dini",
-              "en": "weather warning"
-            },
-            {
-              "id": "kesyogunan",
-              "en": "shogunate"
-            },
-            {
-              "id": "warisan sejarah",
-              "en": "heritage"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-417-l02"
+          "example": "彼は武道のむりなれんしゅうのあげく、体をいためてしまいました",
+          "words": ["kare", "budou", "practice-n", "body"]
         },
         {
           "kind": "drill",
@@ -2586,50 +2634,63 @@
           },
           "tokens": ["かわせ", "がかわれば", "ぶっか", "もかわるのが", "経済", "というものです"],
           "distractors": ["遺跡"],
-          "key": "palm-406-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["iseki"],
-          "jp": "遺跡",
-          "choices": ["遺跡", "幕府", "武道"],
-          "answer": 0,
-          "key": "palm-418-l02j"
+          "key": "palm-393-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shiokaze"],
-          "jp": "潮風",
+          "words": ["bousai"],
+          "jp": "ぼうさい",
           "choices": [
             {
-              "id": "angin laut",
-              "en": "sea breeze"
+              "id": "mitigasi bencana",
+              "en": "disaster prevention"
             },
             {
-              "id": "kesyogunan",
-              "en": "shogunate"
+              "id": "penguasa feodal",
+              "en": "feudal lord"
             },
             {
-              "id": "seni bela diri",
-              "en": "martial arts"
+              "id": "perundingan",
+              "en": "negotiation"
             }
           ],
           "answer": 0,
-          "key": "palm-420-l03"
+          "key": "palm-403-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yokin"],
+          "words": ["hamabe"],
           "meaning": {
-            "id": "tabungan bank",
-            "en": "bank deposit"
+            "id": "tepi pantai",
+            "en": "beach shore"
           },
-          "choices": ["預金", "幕府", "遺産"],
+          "choices": ["はまべ", "大名", "幕府"],
           "answer": 0,
-          "key": "palm-421-l04"
+          "key": "palm-404-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["chuuihou"],
+          "jp": "注意報",
+          "choices": [
+            {
+              "id": "imbauan waspada",
+              "en": "weather advisory"
+            },
+            {
+              "id": "penguasa feodal",
+              "en": "feudal lord"
+            },
+            {
+              "id": "perundingan",
+              "en": "negotiation"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-405-l02"
         },
         {
           "kind": "drill",
@@ -2642,7 +2703,63 @@
           },
           "tokens": ["努力", "して", "せいこう", "するのが", "成長", "というものです"],
           "distractors": ["文化財"],
-          "key": "palm-407-l06"
+          "key": "palm-394-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["isan"],
+          "jp": "遺産",
+          "choices": ["遺産", "大名", "こうしょう"],
+          "answer": 0,
+          "key": "palm-406-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shinrai"],
+          "jp": "信頼",
+          "choices": [
+            {
+              "id": "kepercayaan",
+              "en": "trust"
+            },
+            {
+              "id": "penguasa feodal",
+              "en": "feudal lord"
+            },
+            {
+              "id": "samurai, prajurit",
+              "en": "samurai, warrior"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-407-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kamome"],
+          "meaning": {
+            "id": "burung camar",
+            "en": "seagull"
+          },
+          "choices": ["かもめ", "大名", "武道"],
+          "answer": 0,
+          "key": "palm-408-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kare", "teacher", "famous"],
+          "trains": "ni-shite",
+          "meaning": {
+            "id": "Dia seorang guru sekaligus komponis terkenal.",
+            "en": "He is both a teacher and a famous composer."
+          },
+          "tokens": ["彼", "は", "先生", "にして、", "有名", "なさっきょくかでもあります"],
+          "distractors": ["文化財"],
+          "key": "palm-395-l06"
         }
       ],
       "sessions": [
@@ -2650,17 +2767,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-405-l06",
-            "palm-415-l03",
-            "palm-416-l04",
-            "palm-417-l02",
+            "palm-393-l06",
+            "palm-403-l03",
+            "palm-404-l04",
+            "palm-405-l02",
             "palm-write-b",
-            "palm-406-l06",
-            "palm-418-l02j",
-            "palm-420-l03",
+            "palm-394-l06",
+            "palm-406-l02j",
+            "palm-407-l03",
             "palm-write-b2",
-            "palm-421-l04",
-            "palm-407-l06"
+            "palm-408-l04",
+            "palm-395-l06"
           ]
         }
       ]
@@ -2678,14 +2795,14 @@
           "kind": "write",
           "target": "sue-ni",
           "prompt": {
-            "id": "Katakan: setelah usaha panjang, pameran cagar budaya dibuat.",
-            "en": "Say: after long effort, a heritage exhibit was made."
+            "id": "Katakan: setelah usaha panjang, pameran cagar budaya dibuka.",
+            "en": "Say: after long effort, a heritage exhibit was opened."
           },
           "accept": [
-            "^(?:どりょく|努力)のすえに(?:ぶんかざい|文化財)の(?:てんじ|展示)を(?:つくりました|作りました)$"
+            "^(?:どりょく|努力)のすえに(?:ぶんかざい|文化財)の(?:てんじ|展示)をひらきました$"
           ],
-          "example": "努力のすえに、文化財の展示を作りました",
-          "words": ["doryoku", "bunkazai", "tenji", "make-mashita"]
+          "example": "努力のすえに、文化財の展示をひらきました",
+          "words": ["doryoku", "bunkazai", "tenji"]
         },
         {
           "key": "rev-write-b",
@@ -2693,13 +2810,13 @@
           "target": "ageku",
           "prompt": {
             "id": "Katakan: usai latihan bela diri berlebih, badannya cedera.",
-            "en": "Say: after overdoing martial arts, he hurt his body."
+            "en": "Say: after overdoing martial arts training, he hurt his body."
           },
           "accept": [
-            "^むりな(?:ぶどう|武道)の(?:れんしゅう|練習)のあげく(?:からだ|体)をいためてしまいました$"
+            "^(?:かれ|彼)は(?:ぶどう|武道)のむりな(?:れんしゅう|練習)のあげく(?:からだ|体)をいためてしまいました$"
           ],
-          "example": "むりな武道のれんしゅうのあげく、体をいためてしまいました",
-          "words": ["budou", "practice-n", "body"]
+          "example": "彼は武道のむりなれんしゅうのあげく、体をいためてしまいました",
+          "words": ["kare", "budou", "practice-n", "body"]
         },
         {
           "key": "rev-write-a2",
@@ -2737,164 +2854,128 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["budou", "bakufu", "koushou"]
+          "words": ["hakkutsu", "kinenhi", "budou", "bakufu"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["koushou", "bushi", "shougun", "daimyou"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kingaku"],
+          "words": ["kairyuu"],
           "meaning": {
-            "id": "jumlah uang",
-            "en": "amount of money"
+            "id": "arus laut",
+            "en": "ocean current"
           },
-          "choices": ["金額", "幕府", "こうしょう"],
+          "choices": ["海流", "大名", "こうしょう"],
           "answer": 0,
-          "key": "review-442-l04"
+          "key": "review-430-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["higai"],
-          "jp": "ひがい",
+          "words": ["bousai"],
+          "jp": "ぼうさい",
           "choices": [
             {
-              "id": "kerusakan, dampak",
-              "en": "damage"
+              "id": "mitigasi bencana",
+              "en": "disaster prevention"
             },
             {
-              "id": "kesyogunan",
-              "en": "shogunate"
+              "id": "penguasa feodal",
+              "en": "feudal lord"
             },
             {
-              "id": "cagar budaya",
-              "en": "cultural property"
+              "id": "perundingan",
+              "en": "negotiation"
             }
           ],
           "answer": 0,
-          "key": "review-444-l02"
+          "key": "review-432-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kare", "teacher", "famous", "sakkyoku", "person"],
-          "trains": "ni-shite",
-          "meaning": {
-            "id": "Dia seorang guru sekaligus penggubah lagu terkenal.",
-            "en": "He is both a teacher and a famous composer."
-          },
-          "tokens": ["彼", "は", "先生", "にして、", "有名", "な", "作曲", "の", "人", "です"],
-          "distractors": ["武道"],
-          "key": "review-449-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["joushaken"],
-          "meaning": {
-            "id": "tiket naik kendaraan",
-            "en": "boarding ticket"
-          },
-          "choices": ["乗車券", "幕府", "武道"],
-          "answer": 0,
-          "key": "review-446-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yamashita"],
-          "jp": "山下",
-          "choices": [
-            {
-              "id": "Yamashita",
-              "en": "Yamashita"
-            },
-            {
-              "id": "kesyogunan",
-              "en": "shogunate"
-            },
-            {
-              "id": "cagar budaya",
-              "en": "cultural property"
-            }
-          ],
-          "answer": 0,
-          "key": "review-448-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tsuuka", "shihei", "learn-v", "boueki", "taisetsu", "work-n"],
+          "words": ["tsuuka", "shihei", "boueki"],
           "trains": "to-iu-mono-da",
           "meaning": {
-            "id": "Belajar mata uang adalah kerja penting perdagangan.",
-            "en": "Learning currency is vital work in trade."
+            "id": "Mengenal mata uang dan uang kertas, itulah dasar perdagangan.",
+            "en": "Knowing currency and banknotes is the basics of trade."
           },
-          "tokens": [
-            "通貨",
-            "と",
-            "紙幣",
-            "を",
-            "習う",
-            "のは",
-            "貿易",
-            "の",
-            "大切",
-            "な",
-            "仕事",
-            "というものです"
+          "tokens": ["通貨", "と", "紙幣", "をしるのは", "貿易", "のきほんというものです"],
+          "distractors": ["遺跡"],
+          "key": "review-437-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["bouhatei"],
+          "meaning": {
+            "id": "pemecah ombak",
+            "en": "breakwater"
+          },
+          "choices": ["ぼうはてい", "大名", "しょうぐん"],
+          "answer": 0,
+          "key": "review-434-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shinrai"],
+          "jp": "信頼",
+          "choices": [
+            {
+              "id": "kepercayaan",
+              "en": "trust"
+            },
+            {
+              "id": "penguasa feodal",
+              "en": "feudal lord"
+            },
+            {
+              "id": "samurai, prajurit",
+              "en": "samurai, warrior"
+            }
           ],
-          "distractors": ["遺産"],
-          "alternatives": [
-            [
-              "紙幣",
-              "を",
-              "通貨",
-              "と",
-              "習う",
-              "のは",
-              "貿易",
-              "の",
-              "大切",
-              "な",
-              "仕事",
-              "というものです"
-            ]
-          ],
-          "key": "review-453-l06"
+          "answer": 0,
+          "key": "review-436-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["jisseki", "new", "keikaku", "make-mashita"],
+          "trains": "ni-motozuite",
+          "meaning": {
+            "id": "Berdasarkan rekam jejak, kami susun rencana baru.",
+            "en": "Based on our track record, we made a new plan."
+          },
+          "tokens": ["じっせき", "にもとづいて、", "新しい", "計画", "を", "作りました"],
+          "distractors": ["はっくつ"],
+          "key": "review-441-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sunahama"],
-          "jp": "砂浜",
+          "words": ["hinanjo"],
+          "jp": "避難所",
           "choices": [
             {
-              "id": "pantai berpasir",
-              "en": "sandy beach"
+              "id": "tempat pengungsian",
+              "en": "evacuation shelter"
             },
             {
-              "id": "kesyogunan",
-              "en": "shogunate"
+              "id": "penguasa feodal",
+              "en": "feudal lord"
             },
             {
-              "id": "warisan sejarah",
-              "en": "heritage"
+              "id": "syogun, panglima",
+              "en": "shogun, general"
             }
           ],
           "answer": 0,
-          "key": "review-443-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["koukan"],
-          "meaning": {
-            "id": "pertukaran",
-            "en": "exchange"
-          },
-          "choices": ["交換", "幕府", "文化財"],
-          "answer": 0,
-          "key": "review-450-l04"
+          "key": "review-431-l03"
         }
       ],
       "sessions": [
@@ -2903,18 +2984,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-442-l04",
-            "review-444-l02",
-            "review-449-l06",
+            "review-430-l04",
+            "review-432-l02",
+            "review-437-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-446-l04",
-            "review-448-l02",
+            "review-434-l04",
+            "review-436-l02",
             "rev-write-a2",
-            "review-453-l06",
+            "review-441-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-443-l03",
-            "review-450-l04"
+            "review-431-l03"
           ]
         }
       ]

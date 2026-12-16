@@ -34,6 +34,42 @@
       "spellings": ["詩集"]
     },
     {
+      "key": "daihon",
+      "jp": "だいほん",
+      "meaning": {
+        "id": "skrip panggung",
+        "en": "script, screenplay"
+      },
+      "spellings": ["台本"]
+    },
+    {
+      "key": "koten",
+      "jp": "こてん",
+      "meaning": {
+        "id": "karya klasik",
+        "en": "classics"
+      },
+      "spellings": ["古典"]
+    },
+    {
+      "key": "byousha",
+      "jp": "びょうしゃ",
+      "meaning": {
+        "id": "penggambaran",
+        "en": "depiction, description"
+      },
+      "spellings": ["描写"]
+    },
+    {
+      "key": "kessaku",
+      "jp": "けっさく",
+      "meaning": {
+        "id": "mahakarya",
+        "en": "masterpiece"
+      },
+      "spellings": ["傑作"]
+    },
+    {
       "key": "honyaku",
       "jp": "ほんやく",
       "meaning": {
@@ -59,6 +95,33 @@
         "en": "tale, story"
       },
       "spellings": ["物語"]
+    },
+    {
+      "key": "shuppansha",
+      "jp": "しゅっぱんしゃ",
+      "meaning": {
+        "id": "penerbit",
+        "en": "publisher"
+      },
+      "spellings": ["出版社"]
+    },
+    {
+      "key": "mokuji",
+      "jp": "もくじ",
+      "meaning": {
+        "id": "daftar isi",
+        "en": "table of contents"
+      },
+      "spellings": ["目次"]
+    },
+    {
+      "key": "genbun",
+      "jp": "げんぶん",
+      "meaning": {
+        "id": "teks asli",
+        "en": "original text"
+      },
+      "spellings": ["原文"]
     }
   ],
   "carriers": [
@@ -121,7 +184,10 @@
           "words": ["kanshou", "roudoku"]
         },
         {
-          "words": ["shishuu"]
+          "words": ["shishuu", "daihon", "koten"]
+        },
+        {
+          "words": ["byousha", "kessaku"]
         },
         {
           "pattern": "kirenai",
@@ -190,8 +256,8 @@
           "kind": "write",
           "target": "kirenai",
           "prompt": {
-            "id": "Katakan: antologi puisinya banyak, tak habis kubaca nyaring hari ini.",
-            "en": "Say: there are too many poems to read aloud all today."
+            "id": "Katakan: antologi puisinya banyak, tak habis saya baca nyaring hari ini.",
+            "en": "Say: there are too many poetry books to read aloud today."
           },
           "accept": [
             "^(?:ししゅう|詩集)が(?:おおい|多い)ので(?:きょう|今日)じゅうに(?:ろうどく|朗読)しきれません$"
@@ -202,7 +268,7 @@
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["kanshou", "roudoku", "shishuu"]
+          "words": ["kanshou", "roudoku", "shishuu", "daihon"]
         },
         {
           "kind": "drill",
@@ -219,8 +285,8 @@
               "en": "reading aloud"
             },
             {
-              "id": "ruang riset",
-              "en": "research lab"
+              "id": "penulis, pengarang",
+              "en": "author, writer"
             }
           ],
           "answer": 0,
@@ -241,8 +307,8 @@
               "en": "appreciation"
             },
             {
-              "id": "penulis, pengarang",
-              "en": "author, writer"
+              "id": "sastra",
+              "en": "literature"
             }
           ],
           "answer": 0,
@@ -263,20 +329,20 @@
         {
           "key": "one-06-l05",
           "kind": "match",
-          "words": ["jikken", "kenshou", "bunseki", "kousatsu"]
+          "words": ["kansatsu", "teigi", "suisoku", "kousatsu"]
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["gakkai", "front", "kokoro", "worry-n", "naru-masu"],
+          "words": ["hitori", "fuan", "naru-masu"],
           "trains": "wake-mo-naku",
           "meaning": {
-            "id": "Menjelang konferensi, hatiku cemas tanpa alasan jelas.",
-            "en": "Before the conference, my heart worries for no reason."
+            "id": "Kalau sedang sendiri, tanpa alasan jelas saya merasa cemas.",
+            "en": "When I am alone, I become anxious for no clear reason."
           },
-          "before": "学会の前で、",
-          "after": "心が心配になります",
-          "choices": ["わけもなく", "ばかりに", "くせに"],
+          "before": "一人でいると、",
+          "after": "不安になります",
+          "choices": ["わけもなく", "かならず", "めったに"],
           "answer": 0,
           "key": "one-08-l09"
         },
@@ -288,7 +354,7 @@
             "id": "pembacaan nyaring",
             "en": "reading aloud"
           },
-          "choices": ["朗読", "鑑賞", "作家"],
+          "choices": ["朗読", "鑑賞", "文学"],
           "answer": 0,
           "key": "one-04-l04"
         },
@@ -307,8 +373,8 @@
               "en": "reading aloud"
             },
             {
-              "id": "ruang riset",
-              "en": "research lab"
+              "id": "penulis, pengarang",
+              "en": "author, writer"
             }
           ],
           "answer": 0,
@@ -317,15 +383,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["sakka", "zuihitsu", "souzou", "miryoku", "aru-masu"],
+          "words": ["famous", "gikyoku", "rikai", "aru-masu"],
           "trains": "gatai",
           "meaning": {
-            "id": "Esai penulis ini punya pesona yang sulit dibayangkan.",
-            "en": "This author essay has charm that is hard to imagine."
+            "id": "Naskah drama terkenal punya bagian yang sulit dipahami.",
+            "en": "Famous plays also have parts that are hard to comprehend."
           },
-          "before": "この作家の随筆は想像し",
-          "after": "魅力があります",
-          "choices": ["がたい", "ばかり", "くせに"],
+          "before": "有名な戯曲には理解し",
+          "after": "ところもあります",
+          "choices": ["がたい", "かけ", "たて"],
           "answer": 0,
           "key": "one-13-l09"
         },
@@ -340,12 +406,12 @@
               "en": "poetry collection"
             },
             {
-              "id": "pembacaan nyaring",
-              "en": "reading aloud"
+              "id": "karya klasik",
+              "en": "classics"
             },
             {
-              "id": "esai sastra",
-              "en": "essay"
+              "id": "akhir cerita",
+              "en": "ending, conclusion"
             }
           ],
           "answer": 0,
@@ -353,43 +419,72 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kanshou"],
-          "meaning": {
-            "id": "apresiasi seni",
-            "en": "appreciation"
-          },
-          "choices": ["鑑賞", "ししゅう", "随筆"],
+          "type": "L02",
+          "words": ["daihon"],
+          "jp": "台本",
+          "choices": [
+            {
+              "id": "skrip panggung",
+              "en": "script, screenplay"
+            },
+            {
+              "id": "karya klasik",
+              "en": "classics"
+            },
+            {
+              "id": "pembacaan nyaring",
+              "en": "reading aloud"
+            }
+          ],
           "answer": 0,
-          "key": "one-44-l04"
+          "key": "one-30-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["koten"],
+          "jp": "こてん",
+          "choices": [
+            {
+              "id": "karya klasik",
+              "en": "classics"
+            },
+            {
+              "id": "skrip panggung",
+              "en": "script, screenplay"
+            },
+            {
+              "id": "pembacaan nyaring",
+              "en": "reading aloud"
+            }
+          ],
+          "answer": 0,
+          "key": "one-31-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["old", "kioku", "souzou", "worry-n", "naru-mashita"],
+          "words": ["old", "kioku"],
           "trains": "wake-mo-naku",
           "meaning": {
-            "id": "Membayangkan ingatan lama, tanpa alasan jelas aku cemas.",
-            "en": "Imagining old memories, I grew anxious for no reason."
+            "id": "Teringat ingatan lama, tanpa alasan jelas saya merasa sepi.",
+            "en": "Recalling old memories, I grew lonely for no clear reason."
           },
-          "tokens": ["古い", "記憶", "を", "想像", "して、わけもなく", "心配", "に", "なりました"],
-          "distractors": ["鑑賞"],
-          "key": "one-30-l06"
+          "tokens": ["古い", "記憶", "をおもいだして、わけもなくさびしくなりました"],
+          "distractors": ["批判"],
+          "key": "one-33-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["foreigner", "japan", "houritsu", "interesting"],
-          "trains": "kara-mireba",
+          "type": "L04",
+          "words": ["koten"],
           "meaning": {
-            "id": "Dilihat dari orang asing, undang-undang Jepang itu menarik.",
-            "en": "From a foreigner view, Japanese law is interesting."
+            "id": "karya klasik",
+            "en": "classics"
           },
-          "before": "外国人",
-          "after": "、にほんの法律は面白いです",
-          "choices": ["からみれば", "ばかりに", "くせに"],
+          "choices": ["こてん", "台本", "朗読"],
           "answer": 0,
-          "key": "one-43-l09"
+          "key": "one-32-l04"
         },
         {
           "kind": "drill",
@@ -407,50 +502,96 @@
               "en": "poetry collection"
             }
           ],
-          "key": "one-31-l06j"
+          "key": "one-34-l06j"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["mejirushi", "tochou", "shinjuku", "near"],
-          "trains": "kara-iu-to",
+          "words": ["ryoushin", "child", "sentaku-choice", "worry-n"],
+          "trains": "ni-shitara",
           "meaning": {
-            "id": "Dilihat dari patokannya, Balai Kota dekat dari Shinjuku.",
-            "en": "By landmarks, City Hall is right near Shinjuku."
+            "id": "Bagi orang tua, pilihan anak selalu jadi bahan khawatir.",
+            "en": "From parents' view, a child's choice is a real worry."
           },
-          "before": "目印",
-          "after": "、都庁は新宿の近くにあります",
-          "choices": ["からいうと", "ばかりに", "くせに"],
+          "before": "両親",
+          "after": "、子供の選択が心配です",
+          "choices": ["にしたら", "にかわって", "にくらべて"],
           "answer": 0,
           "key": "one-46-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["gakkai", "front", "kokoro", "worry-n", "naru-masu"],
+          "words": ["hitori", "fuan", "naru-masu"],
           "trains": "wake-mo-naku",
           "meaning": {
-            "id": "Menjelang konferensi, hatiku cemas tanpa alasan jelas.",
-            "en": "Before the conference, my heart worries for no reason."
+            "id": "Kalau sedang sendiri, tanpa alasan jelas saya merasa cemas.",
+            "en": "When I am alone, I become anxious for no clear reason."
           },
-          "tokens": ["学会", "の", "前", "で、わけもなく", "心", "が", "心配", "に", "なります"],
-          "distractors": ["評判"],
-          "alternatives": [
-            ["学会", "の", "前", "で、わけもなく", "心配", "に", "心", "が", "なります"]
+          "tokens": ["一人", "でいると、わけもなく", "不安", "に", "なります"],
+          "distractors": ["鑑賞"],
+          "key": "one-35-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["byousha"],
+          "jp": "びょうしゃ",
+          "choices": [
+            {
+              "id": "penggambaran",
+              "en": "depiction, description"
+            },
+            {
+              "id": "mahakarya",
+              "en": "masterpiece"
+            },
+            {
+              "id": "pembacaan nyaring",
+              "en": "reading aloud"
+            }
           ],
-          "key": "one-32-l06"
+          "answer": 0,
+          "key": "one-57-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kessaku"],
+          "jp": "けっさく",
+          "choices": [
+            {
+              "id": "mahakarya",
+              "en": "masterpiece"
+            },
+            {
+              "id": "penggambaran",
+              "en": "depiction, description"
+            },
+            {
+              "id": "skrip panggung",
+              "en": "script, screenplay"
+            }
+          ],
+          "answer": 0,
+          "key": "one-59-l02"
+        },
+        {
+          "key": "one-73-l05",
+          "kind": "match",
+          "words": ["roudoku", "shishuu", "daihon", "koten"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ronbun"],
+          "words": ["kanshou"],
           "meaning": {
-            "id": "skripsi, makalah",
-            "en": "thesis, paper"
+            "id": "apresiasi seni",
+            "en": "appreciation"
           },
-          "choices": ["論文", "ししゅう", "朗読"],
+          "choices": ["鑑賞", "けっさく", "朗読"],
           "answer": 0,
-          "key": "one-49-l04"
+          "key": "one-76-l04"
         },
         {
           "kind": "drill",
@@ -458,8 +599,8 @@
           "words": ["meishou", "sakuhin", "word-n", "setsumei", "subarashii"],
           "trains": "gatai",
           "meaning": {
-            "id": "Karya maestro adalah hal indah yang sulit dijelaskan kata.",
-            "en": "The master work is something wonderful beyond words."
+            "id": "Karya maestro itu indah luar biasa, sulit dijelaskan kata.",
+            "en": "The master's work is so wonderful it is hard to explain."
           },
           "tokens": [
             "名匠",
@@ -469,17 +610,34 @@
             "言葉",
             "で",
             "説明",
-            "しがたい",
+            "しがたいほど",
             "すばらしい",
-            "ものです"
+            "です"
           ],
-          "distractors": ["ひょうか"],
-          "key": "one-60-l06"
+          "distractors": ["こてん"],
+          "key": "one-61-l06"
         },
         {
-          "key": "one-72-l05",
-          "kind": "match",
-          "words": ["kanshou", "roudoku", "shishuu", "kousatsu"]
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kousatsu"],
+          "jp": "考察",
+          "choices": [
+            {
+              "id": "kajian mendalam",
+              "en": "consideration, study"
+            },
+            {
+              "id": "mahakarya",
+              "en": "masterpiece"
+            },
+            {
+              "id": "penggambaran",
+              "en": "depiction, description"
+            }
+          ],
+          "answer": 0,
+          "key": "one-75-l03"
         },
         {
           "kind": "drill",
@@ -493,69 +651,59 @@
           },
           "decoys": [
             {
-              "id": "kritik",
-              "en": "criticism"
+              "id": "skrip panggung",
+              "en": "script, screenplay"
             }
           ],
-          "key": "one-61-l06j"
+          "key": "one-62-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kousatsu"],
-          "jp": "考察",
-          "choices": [
-            {
-              "id": "kajian mendalam",
-              "en": "consideration, study"
-            },
-            {
-              "id": "antologi puisi",
-              "en": "poetry collection"
-            },
-            {
-              "id": "pembacaan nyaring",
-              "en": "reading aloud"
-            }
-          ],
+          "type": "L04",
+          "words": ["byousha"],
+          "meaning": {
+            "id": "penggambaran",
+            "en": "depiction, description"
+          },
+          "choices": ["びょうしゃ", "けっさく", "朗読"],
           "answer": 0,
-          "key": "one-74-l03"
+          "key": "one-58-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sakka", "zuihitsu", "souzou", "miryoku", "aru-masu"],
+          "words": ["sakka", "zuihitsu", "word-n", "miryoku", "aru-masu"],
           "trains": "gatai",
           "meaning": {
-            "id": "Esai penulis ini punya pesona yang sulit dibayangkan.",
-            "en": "This author essay has charm that is hard to imagine."
+            "id": "Esai penulis ini punya pesona yang sulit diungkapkan kata.",
+            "en": "This author's essay has charm hard to put into words."
           },
           "tokens": [
             "この",
             "作家",
             "の",
             "随筆",
-            "は",
-            "想像",
-            "しがたい",
+            "には",
+            "言葉",
+            "ではあらわしがたい",
             "魅力",
             "が",
             "あります"
           ],
           "distractors": ["鑑賞"],
-          "key": "one-62-l06"
+          "key": "one-63-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shishuu"],
+          "words": ["kessaku"],
           "meaning": {
-            "id": "antologi puisi",
-            "en": "poetry collection"
+            "id": "mahakarya",
+            "en": "masterpiece"
           },
-          "choices": ["ししゅう", "朗読", "随筆"],
+          "choices": ["けっさく", "びょうしゃ", "台本"],
           "answer": 0,
-          "key": "one-75-l04"
+          "key": "one-60-l04"
         },
         {
           "kind": "drill",
@@ -569,11 +717,11 @@
           },
           "decoys": [
             {
-              "id": "kritik",
-              "en": "criticism"
+              "id": "skrip panggung",
+              "en": "script, screenplay"
             }
           ],
-          "key": "one-63-l06j"
+          "key": "one-64-l06j"
         },
         {
           "kind": "drill",
@@ -586,94 +734,16 @@
               "en": "consideration, study"
             },
             {
-              "id": "antologi puisi",
-              "en": "poetry collection"
+              "id": "mahakarya",
+              "en": "masterpiece"
             },
             {
-              "id": "pembacaan nyaring",
-              "en": "reading aloud"
+              "id": "penggambaran",
+              "en": "depiction, description"
             }
           ],
           "answer": 0,
-          "key": "one-76-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["roudoku"],
-          "jp": "朗読",
-          "choices": [
-            {
-              "id": "pembacaan nyaring",
-              "en": "reading aloud"
-            },
-            {
-              "id": "antologi puisi",
-              "en": "poetry collection"
-            },
-            {
-              "id": "naskah drama",
-              "en": "play, drama script"
-            }
-          ],
-          "answer": 0,
-          "key": "one-79-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kenkyuushitsu"],
-          "meaning": {
-            "id": "ruang riset",
-            "en": "research lab"
-          },
-          "choices": ["研究室", "ししゅう", "鑑賞"],
-          "answer": 0,
-          "key": "one-80-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shishuu"],
-          "jp": "ししゅう",
-          "choices": [
-            {
-              "id": "antologi puisi",
-              "en": "poetry collection"
-            },
-            {
-              "id": "pembacaan nyaring",
-              "en": "reading aloud"
-            },
-            {
-              "id": "esai sastra",
-              "en": "essay"
-            }
-          ],
-          "answer": 0,
-          "key": "one-81-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ronbun"],
-          "jp": "論文",
-          "choices": [
-            {
-              "id": "skripsi, makalah",
-              "en": "thesis, paper"
-            },
-            {
-              "id": "antologi puisi",
-              "en": "poetry collection"
-            },
-            {
-              "id": "pembacaan nyaring",
-              "en": "reading aloud"
-            }
-          ],
-          "answer": 0,
-          "key": "one-84-l03"
+          "key": "one-77-l02"
         }
       ],
       "sessions": [
@@ -731,37 +801,41 @@
         {
           "cards": [
             {
-              "words": ["shishuu"]
+              "words": ["shishuu", "daihon", "koten"]
             }
           ],
           "exercises": [
             "one-29-l03",
+            "one-30-l02",
+            "one-31-l03",
             "s2-match-1",
-            "one-44-l04",
             "s2-write-3",
-            "one-30-l06",
-            "one-43-l09",
-            "one-31-l06j",
+            "one-33-l06",
+            "one-32-l04",
+            "one-34-l06j",
             "one-46-l09",
-            "one-32-l06",
-            "one-49-l04"
+            "one-35-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["byousha", "kessaku"]
+            }
+          ],
           "exercises": [
-            "one-60-l06",
-            "one-72-l05",
-            "one-61-l06j",
-            "one-74-l03",
-            "one-62-l06",
-            "one-75-l04",
-            "one-63-l06j",
-            "one-76-l02",
-            "one-79-l03",
-            "one-80-l04",
-            "one-81-l02",
-            "one-84-l03"
+            "one-57-l03",
+            "one-59-l02",
+            "one-73-l05",
+            "one-76-l04",
+            "one-61-l06",
+            "one-75-l03",
+            "one-62-l06j",
+            "one-58-l04",
+            "one-63-l06",
+            "one-60-l04",
+            "one-64-l06j",
+            "one-77-l02"
           ]
         }
       ]
@@ -777,7 +851,10 @@
           "words": ["shuppan", "monogatari"]
         },
         {
-          "words": ["honyaku"]
+          "words": ["honyaku", "shuppansha", "mokuji"]
+        },
+        {
+          "words": ["genbun"]
         },
         {
           "pattern": "ge",
@@ -798,11 +875,11 @@
             },
             {
               "pattern": "ge",
-              "words": ["shuppan", "okuremashita", "kare", "zannen", "koe"],
-              "jp": "出版が遅れましたので、彼は残念げな声でした",
+              "words": ["shuppan", "kare", "zannen", "koe"],
+              "jp": "出版がおくれたので、彼は残念げな声でした",
               "meaning": {
                 "id": "Karena penerbitan tertunda, suaranya tampak penuh sesal.",
-                "en": "Since publishing was late, his voice sounded regretful."
+                "en": "Since publishing was delayed, his voice sounded regretful."
               }
             }
           ],
@@ -833,13 +910,13 @@
           "target": "ge",
           "prompt": {
             "id": "Katakan: karena penerbitan tertunda, suaranya tampak penuh sesal.",
-            "en": "Say: since publishing was late, his voice sounded regretful."
+            "en": "Say: since publishing was delayed, his voice sounded regretful."
           },
           "accept": [
-            "^(?:しゅっぱん|出版)が(?:おくれました|遅れました)ので(?:かれ|彼)は(?:ざんねん|残念)げな(?:こえ|声)でした$"
+            "^(?:しゅっぱん|出版)がおくれたので(?:かれ|彼)は(?:ざんねん|残念)げな(?:こえ|声)でした$"
           ],
-          "example": "出版が遅れましたので、彼は残念げな声でした",
-          "words": ["shuppan", "okuremashita", "kare", "zannen", "koe"]
+          "example": "出版がおくれたので、彼は残念げな声でした",
+          "words": ["shuppan", "kare", "zannen", "koe"]
         },
         {
           "key": "s3-write-3",
@@ -858,7 +935,7 @@
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["honyaku", "shuppan", "monogatari"]
+          "words": ["honyaku", "shuppan", "monogatari", "shuppansha", "mokuji", "genbun"]
         },
         {
           "kind": "drill",
@@ -869,121 +946,6 @@
             {
               "id": "penerbitan",
               "en": "publishing"
-            },
-            {
-              "id": "kisah cerita",
-              "en": "tale, story"
-            },
-            {
-              "id": "naskah drama",
-              "en": "play, drama script"
-            }
-          ],
-          "answer": 0,
-          "key": "two-116-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["monogatari"],
-          "jp": "物語",
-          "choices": [
-            {
-              "id": "kisah cerita",
-              "en": "tale, story"
-            },
-            {
-              "id": "penerbitan",
-              "en": "publishing"
-            },
-            {
-              "id": "naskah drama",
-              "en": "play, drama script"
-            }
-          ],
-          "answer": 0,
-          "key": "two-118-l02"
-        },
-        {
-          "key": "two-121-l05",
-          "kind": "match",
-          "words": ["kanshou", "roudoku", "shishuu", "shuppan"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ronbun"],
-          "jp": "論文",
-          "choices": [
-            {
-              "id": "skripsi, makalah",
-              "en": "thesis, paper"
-            },
-            {
-              "id": "kisah cerita",
-              "en": "tale, story"
-            },
-            {
-              "id": "penerbitan",
-              "en": "publishing"
-            }
-          ],
-          "answer": 0,
-          "key": "two-120-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["monogatari"],
-          "jp": "物語",
-          "choices": [
-            {
-              "id": "kisah cerita",
-              "en": "tale, story"
-            },
-            {
-              "id": "penerbitan",
-              "en": "publishing"
-            },
-            {
-              "id": "naskah drama",
-              "en": "play, drama script"
-            }
-          ],
-          "answer": 0,
-          "key": "two-123-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shuppan"],
-          "jp": "出版",
-          "choices": [
-            {
-              "id": "penerbitan",
-              "en": "publishing"
-            },
-            {
-              "id": "kisah cerita",
-              "en": "tale, story"
-            },
-            {
-              "id": "naskah drama",
-              "en": "play, drama script"
-            }
-          ],
-          "answer": 0,
-          "key": "two-124-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kenkyuushitsu"],
-          "jp": "研究室",
-          "choices": [
-            {
-              "id": "ruang riset",
-              "en": "research lab"
             },
             {
               "id": "kisah cerita",
@@ -995,7 +957,135 @@
             }
           ],
           "answer": 0,
-          "key": "two-127-l03"
+          "key": "two-105-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["monogatari"],
+          "jp": "物語",
+          "choices": [
+            {
+              "id": "kisah cerita",
+              "en": "tale, story"
+            },
+            {
+              "id": "penerbitan",
+              "en": "publishing"
+            },
+            {
+              "id": "antologi puisi",
+              "en": "poetry collection"
+            }
+          ],
+          "answer": 0,
+          "key": "two-107-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["roudoku"],
+          "jp": "朗読",
+          "choices": [
+            {
+              "id": "pembacaan nyaring",
+              "en": "reading aloud"
+            },
+            {
+              "id": "kisah cerita",
+              "en": "tale, story"
+            },
+            {
+              "id": "penggambaran",
+              "en": "depiction, description"
+            }
+          ],
+          "answer": 0,
+          "key": "two-109-l03"
+        },
+        {
+          "key": "two-110-l05",
+          "kind": "match",
+          "words": ["koten", "byousha", "kessaku", "shuppan"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shuppan"],
+          "jp": "出版",
+          "choices": [
+            {
+              "id": "penerbitan",
+              "en": "publishing"
+            },
+            {
+              "id": "kisah cerita",
+              "en": "tale, story"
+            },
+            {
+              "id": "antologi puisi",
+              "en": "poetry collection"
+            }
+          ],
+          "answer": 0,
+          "key": "two-113-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["monogatari"],
+          "jp": "物語",
+          "choices": [
+            {
+              "id": "kisah cerita",
+              "en": "tale, story"
+            },
+            {
+              "id": "penerbitan",
+              "en": "publishing"
+            },
+            {
+              "id": "antologi puisi",
+              "en": "poetry collection"
+            }
+          ],
+          "answer": 0,
+          "key": "two-112-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shishuu"],
+          "jp": "ししゅう",
+          "choices": [
+            {
+              "id": "antologi puisi",
+              "en": "poetry collection"
+            },
+            {
+              "id": "kisah cerita",
+              "en": "tale, story"
+            },
+            {
+              "id": "skrip panggung",
+              "en": "script, screenplay"
+            }
+          ],
+          "answer": 0,
+          "key": "two-117-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kenkyuushitsu", "ronbun", "write-v", "fun-a"],
+          "trains": "wake-mo-naku",
+          "meaning": {
+            "id": "Menulis makalah di ruang riset terasa seru tanpa alasan.",
+            "en": "Writing papers in the lab feels fun for no clear reason."
+          },
+          "tokens": ["研究室", "で", "論文", "を", "書く", "のが、わけもなく", "楽しい", "です"],
+          "distractors": ["朗読"],
+          "key": "two-111-l06"
         },
         {
           "kind": "drill",
@@ -1008,51 +1098,85 @@
               "en": "translation"
             },
             {
-              "id": "kisah cerita",
-              "en": "tale, story"
+              "id": "daftar isi",
+              "en": "table of contents"
             },
             {
-              "id": "apresiasi seni",
-              "en": "appreciation"
+              "id": "mahakarya",
+              "en": "masterpiece"
             }
           ],
           "answer": 0,
-          "key": "two-144-l03"
+          "key": "two-133-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["shuppan"],
-          "meaning": {
-            "id": "penerbitan",
-            "en": "publishing"
-          },
-          "choices": ["出版", "翻訳", "文学"],
+          "type": "L02",
+          "words": ["shuppansha"],
+          "jp": "出版社",
+          "choices": [
+            {
+              "id": "penerbit",
+              "en": "publisher"
+            },
+            {
+              "id": "daftar isi",
+              "en": "table of contents"
+            },
+            {
+              "id": "mahakarya",
+              "en": "masterpiece"
+            }
+          ],
           "answer": 0,
-          "key": "two-158-l04"
+          "key": "two-135-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["mokuji"],
+          "jp": "目次",
+          "choices": [
+            {
+              "id": "daftar isi",
+              "en": "table of contents"
+            },
+            {
+              "id": "penerbit",
+              "en": "publisher"
+            },
+            {
+              "id": "kisah cerita",
+              "en": "tale, story"
+            }
+          ],
+          "answer": 0,
+          "key": "two-137-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["famous", "gikyoku", "bungaku", "rikai", "aru-masu"],
+          "words": ["famous", "gikyoku", "rikai", "aru-masu"],
           "trains": "gatai",
           "meaning": {
-            "id": "Sastra naskah drama terkenal itu punya bagian sulit dipahami.",
-            "en": "Famous drama literature has parts hard to comprehend."
+            "id": "Naskah drama terkenal punya bagian yang sulit dipahami.",
+            "en": "Famous plays also have parts that are hard to comprehend."
           },
-          "tokens": [
-            "有名",
-            "な",
-            "戯曲",
-            "の",
-            "文学",
-            "は",
-            "理解",
-            "しがたいところも",
-            "あります"
-          ],
-          "distractors": ["ししゅう"],
-          "key": "two-145-l06"
+          "tokens": ["有名", "な", "戯曲", "には", "理解", "しがたいところも", "あります"],
+          "distractors": ["鑑賞"],
+          "key": "two-139-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["honyaku"],
+          "meaning": {
+            "id": "terjemahan",
+            "en": "translation"
+          },
+          "choices": ["翻訳", "目次", "けっさく"],
+          "answer": 0,
+          "key": "two-134-l04"
         },
         {
           "kind": "drill",
@@ -1070,19 +1194,19 @@
               "en": "publishing"
             }
           ],
-          "key": "two-146-l06j"
+          "key": "two-140-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["monogatari"],
+          "words": ["shuppansha"],
           "meaning": {
-            "id": "kisah cerita",
-            "en": "tale, story"
+            "id": "penerbit",
+            "en": "publisher"
           },
-          "choices": ["物語", "翻訳", "文学"],
+          "choices": ["出版社", "目次", "けっさく"],
           "answer": 0,
-          "key": "two-160-l04"
+          "key": "two-136-l04"
         },
         {
           "kind": "drill",
@@ -1106,32 +1230,110 @@
             "というわけです"
           ],
           "distractors": ["翻訳"],
-          "key": "two-147-l06"
+          "key": "two-141-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["zuihitsu"],
+          "words": ["mokuji"],
           "meaning": {
-            "id": "esai sastra",
-            "en": "essay"
+            "id": "daftar isi",
+            "en": "table of contents"
           },
-          "choices": ["随筆", "翻訳", "鑑賞"],
+          "choices": ["目次", "出版社", "物語"],
           "answer": 0,
-          "key": "two-164-l04"
+          "key": "two-138-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["genbun"],
+          "jp": "原文",
+          "choices": [
+            {
+              "id": "teks asli",
+              "en": "original text"
+            },
+            {
+              "id": "daftar isi",
+              "en": "table of contents"
+            },
+            {
+              "id": "terjemahan",
+              "en": "translation"
+            }
+          ],
+          "answer": 0,
+          "key": "two-161-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shuppan"],
+          "meaning": {
+            "id": "penerbitan",
+            "en": "publishing"
+          },
+          "choices": ["出版", "原文", "けっさく"],
+          "answer": 0,
+          "key": "two-177-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ronbun"],
+          "jp": "論文",
+          "choices": [
+            {
+              "id": "skripsi, makalah",
+              "en": "thesis, paper"
+            },
+            {
+              "id": "teks asli",
+              "en": "original text"
+            },
+            {
+              "id": "daftar isi",
+              "en": "table of contents"
+            }
+          ],
+          "answer": 0,
+          "key": "two-178-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kasetsu", "shirabeta", "gen-in", "understand-v"],
+          "words": ["kasetsu", "kenshou", "gen-in"],
           "trains": "to-iu-wake-da",
           "meaning": {
-            "id": "Karena hipotesis dicek, artinya penyebabnya jadi paham.",
-            "en": "Checking the hypothesis means we understand the cause."
+            "id": "Karena hipotesis diverifikasi, penyebabnya terungkap.",
+            "en": "Verifying the hypothesis means the cause became clear."
           },
-          "tokens": ["仮説", "を", "調べた", "ので、", "原因", "が", "分かる", "というわけです"],
-          "distractors": ["翻訳"],
-          "key": "two-149-l06"
+          "tokens": ["仮説", "を", "検証", "したので、", "原因", "がわかったというわけです"],
+          "distractors": ["原文"],
+          "key": "two-162-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shuppansha"],
+          "jp": "出版社",
+          "choices": [
+            {
+              "id": "penerbit",
+              "en": "publisher"
+            },
+            {
+              "id": "teks asli",
+              "en": "original text"
+            },
+            {
+              "id": "penerbitan",
+              "en": "publishing"
+            }
+          ],
+          "answer": 0,
+          "key": "two-181-l03"
         },
         {
           "kind": "drill",
@@ -1140,7 +1342,7 @@
           "trains": "to-iu-wake-dewa-nai",
           "meaning": {
             "id": "Meski eksperimen berhasil, bukan berarti teorinya tuntas.",
-            "en": "Even if the experiment worked, the theory is not done."
+            "en": "Even if the test worked, the theory is not finished yet."
           },
           "tokens": [
             "じっけん",
@@ -1150,55 +1352,22 @@
             "理論",
             "が",
             "完成",
-            "というわけではありません"
+            "したというわけではありません"
           ],
-          "distractors": ["鑑賞"],
-          "key": "two-174-l06"
-        },
-        {
-          "key": "two-186-l05",
-          "kind": "match",
-          "words": ["shuppan", "monogatari", "honyaku", "kousatsu"]
+          "distractors": ["原文"],
+          "key": "two-163-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["shuppan", "okuremashita", "kare", "zannen", "koe"],
-          "trains": "ge",
-          "jp": "出版が遅れましたので、彼は残念げな声でした",
+          "type": "L04",
+          "words": ["ronbun"],
           "meaning": {
-            "id": "Karena penerbitan tertunda, suaranya tampak penuh sesal.",
-            "en": "Since publishing was late, his voice sounded regretful."
+            "id": "skripsi, makalah",
+            "en": "thesis, paper"
           },
-          "decoys": [
-            {
-              "id": "kritik",
-              "en": "criticism"
-            }
-          ],
-          "key": "two-175-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["zuihitsu"],
-          "jp": "随筆",
-          "choices": [
-            {
-              "id": "esai sastra",
-              "en": "essay"
-            },
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            },
-            {
-              "id": "apresiasi seni",
-              "en": "appreciation"
-            }
-          ],
+          "choices": ["論文", "原文", "目次"],
           "answer": 0,
-          "key": "two-188-l03"
+          "key": "two-182-l04"
         },
         {
           "kind": "drill",
@@ -1207,7 +1376,7 @@
           "trains": "to-iu-wake-dewa-nai",
           "meaning": {
             "id": "Meskipun kuliahnya sulit, bukan berarti tidak bisa paham.",
-            "en": "Just because the lecture is hard does not mean I fail."
+            "en": "A hard lecture does not mean it is impossible to understand."
           },
           "tokens": [
             "講義",
@@ -1218,93 +1387,7 @@
             "というわけではありません"
           ],
           "distractors": ["出版"],
-          "key": "two-176-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["honyaku"],
-          "meaning": {
-            "id": "terjemahan",
-            "en": "translation"
-          },
-          "choices": ["翻訳", "物語", "鑑賞"],
-          "answer": 0,
-          "key": "two-189-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["famous", "gikyoku", "bungaku", "rikai", "aru-masu"],
-          "trains": "gatai",
-          "jp": "有名な戯曲の文学は理解しがたいところもあります",
-          "meaning": {
-            "id": "Sastra naskah drama terkenal itu punya bagian sulit dipahami.",
-            "en": "Famous drama literature has parts hard to comprehend."
-          },
-          "decoys": [
-            {
-              "id": "antologi puisi",
-              "en": "poetry collection"
-            }
-          ],
-          "key": "two-177-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kenkyuushitsu"],
-          "jp": "研究室",
-          "choices": [
-            {
-              "id": "ruang riset",
-              "en": "research lab"
-            },
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            },
-            {
-              "id": "penerbitan",
-              "en": "publishing"
-            }
-          ],
-          "answer": 0,
-          "key": "two-190-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sakka"],
-          "jp": "作家",
-          "choices": [
-            {
-              "id": "penulis, pengarang",
-              "en": "author, writer"
-            },
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            },
-            {
-              "id": "pembacaan nyaring",
-              "en": "reading aloud"
-            }
-          ],
-          "answer": 0,
-          "key": "two-193-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["gikyoku"],
-          "meaning": {
-            "id": "naskah drama",
-            "en": "play, drama script"
-          },
-          "choices": ["戯曲", "翻訳", "出版"],
-          "answer": 0,
-          "key": "two-199-l04"
+          "key": "two-164-l06"
         },
         {
           "kind": "drill",
@@ -1317,38 +1400,60 @@
               "en": "translation"
             },
             {
-              "id": "kisah cerita",
-              "en": "tale, story"
+              "id": "teks asli",
+              "en": "original text"
             },
             {
-              "id": "apresiasi seni",
-              "en": "appreciation"
+              "id": "penerbitan",
+              "en": "publishing"
             }
           ],
           "answer": 0,
-          "key": "two-195-l02"
+          "key": "two-183-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["gakkai", "happyou", "riron", "famous"],
+          "trains": "to-iu-wake-da",
+          "meaning": {
+            "id": "Karena presentasi di konferensi, jadi teorinya terkenal.",
+            "en": "Presenting at the conference means the theory got famous."
+          },
+          "tokens": [
+            "学会",
+            "で",
+            "発表",
+            "したので、",
+            "理論",
+            "が",
+            "有名",
+            "になったというわけです"
+          ],
+          "distractors": ["翻訳"],
+          "key": "two-165-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["bungaku"],
-          "jp": "文学",
+          "words": ["kenkyuushitsu"],
+          "jp": "研究室",
           "choices": [
             {
-              "id": "sastra",
-              "en": "literature"
+              "id": "ruang riset",
+              "en": "research lab"
             },
             {
-              "id": "terjemahan",
-              "en": "translation"
+              "id": "teks asli",
+              "en": "original text"
             },
             {
-              "id": "antologi puisi",
-              "en": "poetry collection"
+              "id": "penerbit",
+              "en": "publisher"
             }
           ],
           "answer": 0,
-          "key": "two-202-l03"
+          "key": "two-186-l03"
         }
       ],
       "sessions": [
@@ -1376,11 +1481,11 @@
                 },
                 {
                   "pattern": "ge",
-                  "words": ["shuppan", "okuremashita", "kare", "zannen", "koe"],
-                  "jp": "出版が遅れましたので、彼は残念げな声でした",
+                  "words": ["shuppan", "kare", "zannen", "koe"],
+                  "jp": "出版がおくれたので、彼は残念げな声でした",
                   "meaning": {
                     "id": "Karena penerbitan tertunda, suaranya tampak penuh sesal.",
-                    "en": "Since publishing was late, his voice sounded regretful."
+                    "en": "Since publishing was delayed, his voice sounded regretful."
                   }
                 }
               ],
@@ -1391,51 +1496,56 @@
             }
           ],
           "exercises": [
-            "two-116-l03",
-            "two-118-l02",
-            "two-121-l05",
-            "two-120-l02",
+            "two-105-l03",
+            "two-107-l02",
+            "two-109-l03",
+            "two-110-l05",
             "s3-write-1",
-            "two-123-l03",
-            "two-124-l02",
+            "two-113-l02",
+            "two-112-l03",
             "s3-write-2",
-            "two-127-l03"
+            "two-117-l02",
+            "two-111-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["honyaku"]
+              "words": ["honyaku", "shuppansha", "mokuji"]
             }
           ],
           "exercises": [
-            "two-144-l03",
-            "s3-match-1",
-            "two-158-l04",
-            "two-145-l06",
+            "two-133-l03",
+            "two-135-l02",
+            "two-137-l03",
             "s3-write-3",
-            "two-146-l06j",
-            "two-160-l04",
-            "two-147-l06",
-            "two-164-l04",
-            "two-149-l06"
+            "two-139-l06",
+            "two-134-l04",
+            "two-140-l06j",
+            "two-136-l04",
+            "two-141-l06",
+            "two-138-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["genbun"]
+            }
+          ],
           "exercises": [
-            "two-174-l06",
-            "two-186-l05",
-            "two-175-l06j",
-            "two-188-l03",
-            "two-176-l06",
-            "two-189-l04",
-            "two-177-l06j",
-            "two-190-l02",
-            "two-193-l03",
-            "two-199-l04",
-            "two-195-l02",
-            "two-202-l03"
+            "two-161-l03",
+            "s3-match-1",
+            "two-177-l04",
+            "two-178-l02",
+            "two-162-l06",
+            "two-181-l03",
+            "two-163-l06",
+            "two-182-l04",
+            "two-164-l06",
+            "two-183-l02",
+            "two-165-l06",
+            "two-186-l03"
           ]
         }
       ]
@@ -1497,8 +1607,8 @@
           "kind": "write",
           "target": "kirenai",
           "prompt": {
-            "id": "Katakan: antologi puisinya banyak, tak habis kubaca nyaring hari ini.",
-            "en": "Say: there are too many poems to read aloud all today."
+            "id": "Katakan: antologi puisinya banyak, tak habis saya baca nyaring hari ini.",
+            "en": "Say: there are too many poetry books to read aloud today."
           },
           "accept": [
             "^(?:ししゅう|詩集)が(?:おおい|多い)ので(?:きょう|今日)じゅうに(?:ろうどく|朗読)しきれません$"
@@ -1523,63 +1633,41 @@
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["kanshou", "roudoku", "shishuu", "honyaku", "shuppan", "monogatari"]
+          "words": ["kanshou", "roudoku", "shishuu", "daihon"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["zuihitsu"],
-          "jp": "随筆",
+          "words": ["koten"],
+          "jp": "こてん",
           "choices": [
             {
-              "id": "esai sastra",
-              "en": "essay"
+              "id": "karya klasik",
+              "en": "classics"
             },
             {
-              "id": "terjemahan",
-              "en": "translation"
+              "id": "teks asli",
+              "en": "original text"
             },
             {
-              "id": "apresiasi seni",
-              "en": "appreciation"
+              "id": "penerbit",
+              "en": "publisher"
             }
           ],
           "answer": 0,
-          "key": "three-232-l02"
+          "key": "three-214-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sakka"],
+          "words": ["shishuu"],
           "meaning": {
-            "id": "penulis, pengarang",
-            "en": "author, writer"
+            "id": "antologi puisi",
+            "en": "poetry collection"
           },
-          "choices": ["作家", "翻訳", "朗読"],
+          "choices": ["ししゅう", "原文", "出版"],
           "answer": 0,
-          "key": "three-250-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["gakkai", "happyou", "riron", "famous"],
-          "trains": "to-iu-wake-da",
-          "meaning": {
-            "id": "Karena presentasi di konferensi, jadi teorinya terkenal.",
-            "en": "Presenting at the conference means the theory got famous."
-          },
-          "tokens": [
-            "学会",
-            "で",
-            "発表",
-            "したので、",
-            "理論",
-            "が",
-            "有名",
-            "になったというわけです"
-          ],
-          "distractors": ["ししゅう"],
-          "key": "three-230-l06"
+          "key": "three-232-l04"
         },
         {
           "kind": "drill",
@@ -1598,64 +1686,8 @@
             "検証",
             "がいらないというわけではありません"
           ],
-          "distractors": ["物語"],
-          "key": "three-233-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sakka"],
-          "jp": "作家",
-          "choices": [
-            {
-              "id": "penulis, pengarang",
-              "en": "author, writer"
-            },
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            },
-            {
-              "id": "pembacaan nyaring",
-              "en": "reading aloud"
-            }
-          ],
-          "answer": 0,
-          "key": "three-235-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bungaku"],
-          "meaning": {
-            "id": "sastra",
-            "en": "literature"
-          },
-          "choices": ["文学", "翻訳", "ししゅう"],
-          "answer": 0,
-          "key": "three-266-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["gikyoku"],
-          "jp": "戯曲",
-          "choices": [
-            {
-              "id": "naskah drama",
-              "en": "play, drama script"
-            },
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            },
-            {
-              "id": "penerbitan",
-              "en": "publishing"
-            }
-          ],
-          "answer": 0,
-          "key": "three-288-l02"
+          "distractors": ["こてん"],
+          "key": "three-212-l06"
         },
         {
           "kind": "drill",
@@ -1667,42 +1699,89 @@
             "en": "Due to global warming, summer in Tokyo is very hot."
           },
           "tokens": ["おんだんか", "ゆえに、", "夏", "の", "東京", "はとても", "暑い", "です"],
-          "distractors": ["出版"],
-          "key": "three-253-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kougi"],
-          "meaning": {
-            "id": "kuliah",
-            "en": "lecture"
-          },
-          "choices": ["講義", "翻訳", "物語"],
-          "answer": 0,
-          "key": "three-268-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shigen", "hozen", "saisei", "gijutsu", "taisetsu"],
-          "trains": "yue-ni",
-          "meaning": {
-            "id": "Oleh karena pelestarian sumber daya, daur ulang penting.",
-            "en": "For resource preservation, recycling technology matters."
-          },
-          "tokens": ["資源", "の", "保全", "ゆえに、", "再生", "の", "技術", "が", "大切", "です"],
-          "distractors": ["翻訳"],
-          "key": "three-254-l06"
+          "distractors": ["台本"],
+          "key": "three-215-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kanshou"],
-          "jp": "鑑賞",
-          "choices": ["鑑賞", "翻訳", "文学"],
+          "words": ["byousha"],
+          "jp": "びょうしゃ",
+          "choices": [
+            {
+              "id": "penggambaran",
+              "en": "depiction, description"
+            },
+            {
+              "id": "teks asli",
+              "en": "original text"
+            },
+            {
+              "id": "kisah cerita",
+              "en": "tale, story"
+            }
+          ],
           "answer": 0,
-          "key": "three-289-l02j"
+          "key": "three-217-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["daihon"],
+          "meaning": {
+            "id": "skrip panggung",
+            "en": "script, screenplay"
+          },
+          "choices": ["台本", "原文", "出版社"],
+          "answer": 0,
+          "key": "three-248-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["mokuji"],
+          "jp": "目次",
+          "choices": [
+            {
+              "id": "daftar isi",
+              "en": "table of contents"
+            },
+            {
+              "id": "teks asli",
+              "en": "original text"
+            },
+            {
+              "id": "terjemahan",
+              "en": "translation"
+            }
+          ],
+          "answer": 0,
+          "key": "three-270-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shigen", "fusoku", "saisei", "gijutsu", "taisetsu"],
+          "trains": "yue-ni",
+          "meaning": {
+            "id": "Oleh karena kekurangan sumber daya, teknologi daur ulang menjadi penting.",
+            "en": "Due to the shortage of resources, recycling technology is important."
+          },
+          "tokens": ["資源", "の", "不足", "ゆえに、", "再生", "の", "技術", "が", "大切", "です"],
+          "distractors": ["鑑賞"],
+          "key": "three-235-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["monogatari"],
+          "meaning": {
+            "id": "kisah cerita",
+            "en": "tale, story"
+          },
+          "choices": ["物語", "原文", "けっさく"],
+          "answer": 0,
+          "key": "three-250-l04"
         },
         {
           "kind": "drill",
@@ -1715,54 +1794,41 @@
           },
           "tokens": ["寒い", "ひ", "は、", "温泉", "に", "入る", "にかぎります"],
           "distractors": ["ししゅう"],
-          "key": "three-255-l06"
+          "key": "three-236-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kasetsu"],
-          "meaning": {
-            "id": "hipotesis",
-            "en": "hypothesis"
-          },
-          "choices": ["仮説", "翻訳", "物語"],
+          "type": "L02",
+          "words": ["kanshou"],
+          "jp": "鑑賞",
+          "choices": ["鑑賞", "原文", "出版"],
           "answer": 0,
-          "key": "three-270-l04"
+          "key": "three-271-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["haishutsu", "every-day", "setsuden"],
+          "words": ["gomi", "haishutsu", "saisei"],
           "trains": "ni-kagiru",
           "meaning": {
-            "id": "Untuk menekan emisi, paling mantap hemat listrik tiap hari.",
-            "en": "To cut emissions, nothing beats saving power daily."
+            "id": "Untuk mengurangi pembuangan sampah, paling mantap memang daur ulang.",
+            "en": "To reduce waste discharge, nothing beats recycling."
           },
-          "tokens": ["排出", "をへらすには、", "毎日", "の", "節電", "にかぎります"],
-          "distractors": ["鑑賞"],
-          "key": "three-256-l06"
+          "tokens": ["ごみ", "の", "排出", "をへらすには、", "再生", "にかぎります"],
+          "distractors": ["びょうしゃ"],
+          "key": "three-237-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["gikyoku"],
-          "jp": "戯曲",
-          "choices": [
-            {
-              "id": "naskah drama",
-              "en": "play, drama script"
-            },
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            },
-            {
-              "id": "penerbitan",
-              "en": "publishing"
-            }
-          ],
+          "type": "L04",
+          "words": ["genbun"],
+          "meaning": {
+            "id": "teks asli",
+            "en": "original text"
+          },
+          "choices": ["原文", "目次", "翻訳"],
           "answer": 0,
-          "key": "three-286-l03"
+          "key": "three-252-l04"
         },
         {
           "kind": "drill",
@@ -1774,65 +1840,65 @@
             "en": "Due to disposal issues, a new law is implemented."
           },
           "tokens": ["廃棄", "の", "問題", "ゆえに、", "新しい", "法律", "を", "じっし", "します"],
-          "distractors": ["出版"],
-          "key": "three-291-l06"
+          "distractors": ["台本"],
+          "key": "three-238-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kougi"],
-          "jp": "講義",
+          "words": ["daihon"],
+          "jp": "台本",
           "choices": [
             {
-              "id": "kuliah",
-              "en": "lecture"
+              "id": "skrip panggung",
+              "en": "script, screenplay"
             },
             {
-              "id": "terjemahan",
-              "en": "translation"
+              "id": "teks asli",
+              "en": "original text"
             },
             {
-              "id": "kisah cerita",
-              "en": "tale, story"
+              "id": "penerbit",
+              "en": "publisher"
             }
           ],
           "answer": 0,
-          "key": "three-304-l03"
+          "key": "three-268-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tsukareta", "toki", "shokubutsu", "park", "walk-v"],
+          "words": ["tsukareta", "toki", "shokubutsuen", "walk-v"],
           "trains": "ni-kagiru",
           "meaning": {
-            "id": "Saat lelah, paling mantap jalan santai di taman tumbuhan.",
-            "en": "When tired, nothing beats walking in a plant park."
+            "id": "Saat lelah, paling mantap berjalan-jalan di kebun raya.",
+            "en": "When tired, nothing beats walking in a botanical garden."
           },
-          "tokens": [
-            "疲れた",
-            "時",
-            "は、",
-            "しょくぶつ",
-            "の",
-            "公園",
-            "を",
-            "歩く",
-            "にかぎります"
-          ],
-          "distractors": ["翻訳"],
-          "key": "three-292-l06"
+          "tokens": ["疲れた", "時", "は、", "しょくぶつえん", "を", "歩く", "にかぎります"],
+          "distractors": ["鑑賞"],
+          "key": "three-273-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["gakkai"],
-          "meaning": {
-            "id": "konferensi ilmiah",
-            "en": "academic society"
-          },
-          "choices": ["学会", "翻訳", "物語"],
+          "type": "L03",
+          "words": ["kessaku"],
+          "jp": "けっさく",
+          "choices": [
+            {
+              "id": "mahakarya",
+              "en": "masterpiece"
+            },
+            {
+              "id": "teks asli",
+              "en": "original text"
+            },
+            {
+              "id": "penerbit",
+              "en": "publisher"
+            }
+          ],
           "answer": 0,
-          "key": "three-305-l04"
+          "key": "three-286-l03"
         },
         {
           "kind": "drill",
@@ -1844,42 +1910,33 @@
             "en": "From the constitution down to minor rules, I check all."
           },
           "tokens": ["憲法", "から", "小さな", "きそく", "にいたるまで、よく", "調べます"],
-          "distractors": ["出版"],
-          "key": "three-293-l06"
+          "distractors": ["台本"],
+          "key": "three-274-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["bungaku"],
-          "jp": "文学",
-          "choices": [
-            {
-              "id": "sastra",
-              "en": "literature"
-            },
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            },
-            {
-              "id": "antologi puisi",
-              "en": "poetry collection"
-            }
-          ],
+          "type": "L04",
+          "words": ["kenkyuushitsu"],
+          "meaning": {
+            "id": "ruang riset",
+            "en": "research lab"
+          },
+          "choices": ["研究室", "原文", "出版社"],
           "answer": 0,
-          "key": "three-306-l02"
+          "key": "three-287-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["saiban", "prep-n", "jisshi", "teinei", "do-mashita"],
+          "words": ["new", "seido", "prep-n", "jisshi", "teinei", "do-mashita"],
           "trains": "ni-itaru-made",
           "meaning": {
-            "id": "Dari persiapan sidang hingga pelaksanaan, dilakukan teliti.",
-            "en": "From trial prep to implementation, it was done carefully."
+            "id": "Dari persiapan hingga pelaksanaan sistem aturan baru, dilakukan dengan teliti.",
+            "en": "From preparation to implementation of the new system, it was done carefully."
           },
           "tokens": [
-            "裁判",
+            "新しい",
+            "制度",
             "の",
             "じゅんび",
             "から",
@@ -1890,97 +1947,132 @@
             "しました"
           ],
           "distractors": ["ししゅう"],
-          "key": "three-294-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kasetsu"],
-          "jp": "仮説",
-          "choices": [
-            {
-              "id": "hipotesis",
-              "en": "hypothesis"
-            },
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            },
-            {
-              "id": "kisah cerita",
-              "en": "tale, story"
-            }
-          ],
-          "answer": 0,
-          "key": "three-308-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["riron"],
-          "meaning": {
-            "id": "teori",
-            "en": "theory"
-          },
-          "choices": ["理論", "翻訳", "物語"],
-          "answer": 0,
-          "key": "three-309-l04"
+          "key": "three-275-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kougi"],
-          "jp": "講義",
+          "words": ["genbun"],
+          "jp": "原文",
           "choices": [
             {
-              "id": "kuliah",
-              "en": "lecture"
+              "id": "teks asli",
+              "en": "original text"
+            },
+            {
+              "id": "daftar isi",
+              "en": "table of contents"
             },
             {
               "id": "terjemahan",
               "en": "translation"
-            },
-            {
-              "id": "kisah cerita",
-              "en": "tale, story"
             }
           ],
           "answer": 0,
-          "key": "three-310-l02"
+          "key": "three-288-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["minna", "doryoku", "kankyou", "pretty", "naru-masu"],
+          "trains": "shidai-de",
+          "meaning": {
+            "id": "Tergantung usaha semua orang, lingkungan bisa jadi bersih.",
+            "en": "Depending on everyone's effort, the environment becomes clean."
+          },
+          "tokens": ["皆", "の", "努力", "しだいで、", "環境", "は", "きれい", "に", "なります"],
+          "distractors": ["台本"],
+          "key": "three-276-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["gakkai"],
-          "jp": "学会",
+          "words": ["ronbun"],
+          "jp": "論文",
           "choices": [
             {
-              "id": "konferensi ilmiah",
-              "en": "academic society"
+              "id": "skripsi, makalah",
+              "en": "thesis, paper"
             },
             {
-              "id": "terjemahan",
-              "en": "translation"
+              "id": "teks asli",
+              "en": "original text"
             },
             {
-              "id": "kisah cerita",
-              "en": "tale, story"
+              "id": "daftar isi",
+              "en": "table of contents"
             }
           ],
           "answer": 0,
-          "key": "three-312-l03"
+          "key": "three-290-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["jikken"],
+          "words": ["bunken"],
           "meaning": {
-            "id": "eksperimen",
-            "en": "experiment"
+            "id": "literatur, pustaka",
+            "en": "literature, references"
           },
-          "choices": ["じっけん", "翻訳", "ししゅう"],
+          "choices": ["ぶんけん", "原文", "目次"],
           "answer": 0,
-          "key": "three-313-l04"
+          "key": "three-291-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kenkyuushitsu"],
+          "jp": "研究室",
+          "choices": [
+            {
+              "id": "ruang riset",
+              "en": "research lab"
+            },
+            {
+              "id": "teks asli",
+              "en": "original text"
+            },
+            {
+              "id": "penerbit",
+              "en": "publisher"
+            }
+          ],
+          "answer": 0,
+          "key": "three-292-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["gakumon"],
+          "jp": "学問",
+          "choices": [
+            {
+              "id": "ilmu pengetahuan",
+              "en": "learning, scholarship"
+            },
+            {
+              "id": "teks asli",
+              "en": "original text"
+            },
+            {
+              "id": "penerbitan",
+              "en": "publishing"
+            }
+          ],
+          "answer": 0,
+          "key": "three-298-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kyouyou"],
+          "meaning": {
+            "id": "wawasan umum",
+            "en": "culture, education"
+          },
+          "choices": ["きょうよう", "原文", "物語"],
+          "answer": 0,
+          "key": "three-299-l04"
         }
       ],
       "sessions": [
@@ -1999,14 +2091,14 @@
           "exercises": [
             "s3-carrier-鑑",
             "s3-match-1-2",
-            "three-232-l02",
-            "three-250-l04",
+            "three-214-l02",
+            "three-232-l04",
             "s3-write-a",
-            "three-230-l06",
+            "three-212-l06",
             "s3-carrier-朗",
             "s3-write-b",
-            "three-233-l06",
-            "three-235-l02"
+            "three-215-l06",
+            "three-217-l02"
           ]
         },
         {
@@ -2020,34 +2112,34 @@
           ],
           "exercises": [
             "s3-carrier-翻",
-            "three-266-l04",
-            "three-288-l02",
+            "three-248-l04",
+            "three-270-l02",
             "s3-carrier-版",
-            "three-253-l06",
-            "three-268-l04",
-            "three-254-l06",
-            "three-289-l02j",
-            "three-255-l06",
-            "three-270-l04",
-            "three-256-l06",
-            "three-286-l03"
+            "three-235-l06",
+            "three-250-l04",
+            "three-236-l06",
+            "three-271-l02j",
+            "three-237-l06",
+            "three-252-l04",
+            "three-238-l06",
+            "three-268-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-291-l06",
-            "three-304-l03",
-            "three-292-l06",
-            "three-305-l04",
-            "three-293-l06",
-            "three-306-l02",
-            "three-294-l06",
-            "three-308-l03",
-            "three-309-l04",
-            "three-310-l02",
-            "three-312-l03",
-            "three-313-l04"
+            "three-273-l06",
+            "three-286-l03",
+            "three-274-l06",
+            "three-287-l04",
+            "three-275-l06",
+            "three-288-l02",
+            "three-276-l06",
+            "three-290-l03",
+            "three-291-l04",
+            "three-292-l02",
+            "three-298-l03",
+            "three-299-l04"
           ]
         }
       ]
@@ -2108,74 +2200,27 @@
           "target": "ge",
           "prompt": {
             "id": "Katakan: karena penerbitan tertunda, suaranya tampak penuh sesal.",
-            "en": "Say: since publishing was late, his voice sounded regretful."
+            "en": "Say: since publishing was delayed, his voice sounded regretful."
           },
           "accept": [
-            "^(?:しゅっぱん|出版)が(?:おくれました|遅れました)ので(?:かれ|彼)は(?:ざんねん|残念)げな(?:こえ|声)でした$"
+            "^(?:しゅっぱん|出版)がおくれたので(?:かれ|彼)は(?:ざんねん|残念)げな(?:こえ|声)でした$"
           ],
-          "example": "出版が遅れましたので、彼は残念げな声でした",
-          "words": ["shuppan", "okuremashita", "kare", "zannen", "koe"]
+          "example": "出版がおくれたので、彼は残念げな声でした",
+          "words": ["shuppan", "kare", "zannen", "koe"]
         },
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["kanshou", "roudoku", "shishuu", "honyaku", "shuppan", "monogatari"]
+          "words": ["koten", "byousha", "kessaku"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["minna", "doryoku", "kankyou", "pretty", "naru-masu"],
+          "words": ["junkan", "seido", "tokyo", "kankyou", "ookiku", "kawarimasu"],
           "trains": "shidai-de",
           "meaning": {
-            "id": "Tergantung usaha semua orang, lingkungan bisa jadi bersih.",
-            "en": "Depending on everyone effort, the environment gets clean."
-          },
-          "tokens": ["皆", "の", "努力", "しだいで、", "環境", "は", "きれい", "に", "なります"],
-          "distractors": ["出版"],
-          "key": "four-344-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kasetsu"],
-          "jp": "仮説",
-          "choices": [
-            {
-              "id": "hipotesis",
-              "en": "hypothesis"
-            },
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            },
-            {
-              "id": "kisah cerita",
-              "en": "tale, story"
-            }
-          ],
-          "answer": 0,
-          "key": "four-346-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kenshou"],
-          "meaning": {
-            "id": "verifikasi",
-            "en": "verification"
-          },
-          "choices": ["検証", "翻訳", "物語"],
-          "answer": 0,
-          "key": "four-364-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["junkan", "seido", "tokyo", "town", "pretty"],
-          "trains": "shidai-de",
-          "meaning": {
-            "id": "Tergantung sistem daur, kota Tokyo menjadi lebih bersih.",
-            "en": "Depending on the cycle system, Tokyo becomes cleaner."
+            "id": "Tergantung sistem daurnya, lingkungan Tokyo berubah besar.",
+            "en": "Depending on the recycling system, Tokyo's environment changes."
           },
           "tokens": [
             "循環",
@@ -2184,66 +2229,56 @@
             "しだいで、",
             "東京",
             "の",
-            "町",
-            "は",
-            "きれい",
-            "になります"
+            "環境",
+            "が",
+            "大きく",
+            "変わります"
           ],
-          "distractors": ["ししゅう"],
-          "key": "four-347-l06"
+          "distractors": ["台本"],
+          "key": "four-325-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["gakkai"],
-          "jp": "学会",
+          "words": ["bunken"],
+          "jp": "ぶんけん",
           "choices": [
             {
-              "id": "konferensi ilmiah",
-              "en": "academic society"
+              "id": "literatur, pustaka",
+              "en": "literature, references"
             },
             {
-              "id": "terjemahan",
-              "en": "translation"
+              "id": "teks asli",
+              "en": "original text"
             },
             {
-              "id": "kisah cerita",
-              "en": "tale, story"
+              "id": "daftar isi",
+              "en": "table of contents"
             }
           ],
           "answer": 0,
-          "key": "four-349-l02"
+          "key": "four-327-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["riron"],
-          "jp": "理論",
-          "choices": [
-            {
-              "id": "teori",
-              "en": "theory"
-            },
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            },
-            {
-              "id": "kisah cerita",
-              "en": "tale, story"
-            }
-          ],
+          "type": "L04",
+          "words": ["gakumon"],
+          "meaning": {
+            "id": "ilmu pengetahuan",
+            "en": "learning, scholarship"
+          },
+          "choices": ["学問", "原文", "出版"],
           "answer": 0,
-          "key": "four-345-l03"
+          "key": "four-345-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["prohibited", "rule-n", "hogo", "seido", "understand-masu"],
+          "words": ["prohibited", "rule-n", "hogo", "seido", "know-te-imasu"],
           "trains": "ni-itaru-made",
           "meaning": {
-            "id": "Dari aturan larangan hingga sistem perlindungan, saya paham.",
-            "en": "From ban rules to protection systems, I understand all."
+            "id": "Dari aturan larangan hingga sistem perlindungan, saya tahu secara rinci.",
+            "en": "From ban rules to protection systems, I know them in detail."
           },
           "tokens": [
             "禁止",
@@ -2253,67 +2288,55 @@
             "保護",
             "の",
             "制度",
-            "にいたるまで",
-            "分かります"
+            "にいたるまで、くわしく",
+            "知っています"
           ],
-          "distractors": ["出版"],
-          "key": "four-367-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bunseki"],
-          "meaning": {
-            "id": "analisis",
-            "en": "analysis"
-          },
-          "choices": ["分析", "翻訳", "物語"],
-          "answer": 0,
-          "key": "four-368-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["jikken"],
-          "jp": "じっけん",
-          "choices": [
-            {
-              "id": "eksperimen",
-              "en": "experiment"
-            },
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            },
-            {
-              "id": "antologi puisi",
-              "en": "poetry collection"
-            }
-          ],
-          "answer": 0,
-          "key": "four-390-l03"
+          "distractors": ["台本"],
+          "key": "four-328-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["riron"],
-          "jp": "理論",
+          "words": ["gakumon"],
+          "jp": "学問",
           "choices": [
             {
-              "id": "teori",
-              "en": "theory"
+              "id": "ilmu pengetahuan",
+              "en": "learning, scholarship"
             },
             {
-              "id": "terjemahan",
-              "en": "translation"
+              "id": "teks asli",
+              "en": "original text"
             },
             {
-              "id": "kisah cerita",
-              "en": "tale, story"
+              "id": "penerbitan",
+              "en": "publishing"
             }
           ],
           "answer": 0,
-          "key": "four-392-l02"
+          "key": "four-330-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["bunken"],
+          "jp": "ぶんけん",
+          "choices": [
+            {
+              "id": "literatur, pustaka",
+              "en": "literature, references"
+            },
+            {
+              "id": "teks asli",
+              "en": "original text"
+            },
+            {
+              "id": "daftar isi",
+              "en": "table of contents"
+            }
+          ],
+          "answer": 0,
+          "key": "four-326-l03"
         },
         {
           "kind": "drill",
@@ -2326,42 +2349,33 @@
           },
           "tokens": ["資源", "の", "保全", "しだいで、", "未来", "の", "自然", "が", "変わります"],
           "distractors": ["朗読"],
-          "key": "four-369-l06"
+          "key": "four-348-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["saisei"],
+          "words": ["anki"],
           "meaning": {
-            "id": "daur ulang, pemulihan",
-            "en": "recycling, regeneration"
+            "id": "hafalan",
+            "en": "memorization"
           },
-          "choices": ["再生", "翻訳", "鑑賞"],
+          "choices": ["暗記", "原文", "出版"],
           "answer": 0,
-          "key": "four-370-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["roudoku"],
-          "jp": "朗読",
-          "choices": ["朗読", "翻訳", "ししゅう"],
-          "answer": 0,
-          "key": "four-393-l02j"
+          "key": "four-349-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kenshou"],
-          "jp": "検証",
+          "words": ["kyouyou"],
+          "jp": "きょうよう",
           "choices": [
             {
-              "id": "verifikasi",
-              "en": "verification"
+              "id": "wawasan umum",
+              "en": "culture, education"
             },
             {
-              "id": "terjemahan",
-              "en": "translation"
+              "id": "teks asli",
+              "en": "original text"
             },
             {
               "id": "kisah cerita",
@@ -2369,7 +2383,16 @@
             }
           ],
           "answer": 0,
-          "key": "four-395-l03"
+          "key": "four-371-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["roudoku"],
+          "jp": "朗読",
+          "choices": ["朗読", "原文", "翻訳"],
+          "answer": 0,
+          "key": "four-374-l02j"
         },
         {
           "kind": "drill",
@@ -2378,59 +2401,37 @@
           "trains": "kara-mireba",
           "meaning": {
             "id": "Dilihat dari orang asing, undang-undang Jepang itu menarik.",
-            "en": "From a foreigner view, Japanese law is interesting."
+            "en": "From a foreigner's view, Japanese law is interesting."
           },
           "tokens": ["外国人", "からみれば、", "にほん", "の", "法律", "は", "面白い", "です"],
-          "distractors": ["物語"],
-          "key": "four-371-l06"
+          "distractors": ["こてん"],
+          "key": "four-350-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ondanka"],
+          "words": ["zuihitsu"],
           "meaning": {
-            "id": "pemanasan global",
-            "en": "global warming"
+            "id": "esai sastra",
+            "en": "essay"
           },
-          "choices": ["おんだんか", "翻訳", "鑑賞"],
+          "choices": ["随筆", "原文", "出版"],
           "answer": 0,
-          "key": "four-372-l04"
+          "key": "four-351-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["jikken"],
-          "jp": "じっけん",
+          "words": ["kyouyou"],
+          "jp": "きょうよう",
           "choices": [
             {
-              "id": "eksperimen",
-              "en": "experiment"
+              "id": "wawasan umum",
+              "en": "culture, education"
             },
             {
-              "id": "terjemahan",
-              "en": "translation"
-            },
-            {
-              "id": "antologi puisi",
-              "en": "poetry collection"
-            }
-          ],
-          "answer": 0,
-          "key": "four-397-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["bunseki"],
-          "jp": "分析",
-          "choices": [
-            {
-              "id": "analisis",
-              "en": "analysis"
-            },
-            {
-              "id": "terjemahan",
-              "en": "translation"
+              "id": "teks asli",
+              "en": "original text"
             },
             {
               "id": "kisah cerita",
@@ -2438,7 +2439,94 @@
             }
           ],
           "answer": 0,
-          "key": "four-400-l03"
+          "key": "four-373-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["anki"],
+          "jp": "暗記",
+          "choices": [
+            {
+              "id": "hafalan",
+              "en": "memorization"
+            },
+            {
+              "id": "teks asli",
+              "en": "original text"
+            },
+            {
+              "id": "penerbitan",
+              "en": "publishing"
+            }
+          ],
+          "answer": 0,
+          "key": "four-376-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kenpou", "kenri", "sekinin", "taisetsu"],
+          "trains": "kara-mireba",
+          "meaning": {
+            "id": "Dilihat dari sudut pandang konstitusi, hak dan tanggung jawab sama-sama penting.",
+            "en": "Seen from the constitution's perspective, rights and duties both matter."
+          },
+          "tokens": [
+            "憲法",
+            "のしてんからみれば、",
+            "権利",
+            "と",
+            "責任",
+            "はどちらも",
+            "大切",
+            "です"
+          ],
+          "distractors": ["ししゅう"],
+          "key": "four-352-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sakka"],
+          "meaning": {
+            "id": "penulis, pengarang",
+            "en": "author, writer"
+          },
+          "choices": ["作家", "原文", "物語"],
+          "answer": 0,
+          "key": "four-353-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shishuu"],
+          "jp": "ししゅう",
+          "choices": ["ししゅう", "原文", "出版"],
+          "answer": 0,
+          "key": "four-379-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["zuihitsu"],
+          "jp": "随筆",
+          "choices": [
+            {
+              "id": "esai sastra",
+              "en": "essay"
+            },
+            {
+              "id": "teks asli",
+              "en": "original text"
+            },
+            {
+              "id": "penerbitan",
+              "en": "publishing"
+            }
+          ],
+          "answer": 0,
+          "key": "four-380-l03"
         }
       ],
       "sessions": [
@@ -2447,32 +2535,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-344-l06",
-            "four-346-l02",
+            "four-325-l06",
+            "four-327-l02",
             "s4-write-a",
-            "four-364-l04",
+            "four-345-l04",
             "s4-write-a2",
-            "four-347-l06",
-            "four-349-l02",
-            "four-345-l03",
+            "four-328-l06",
+            "four-330-l02",
+            "four-326-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-367-l06",
-            "four-368-l04",
-            "four-390-l03",
-            "four-392-l02",
-            "four-369-l06",
-            "four-370-l04",
-            "four-393-l02j",
-            "four-395-l03",
-            "four-371-l06",
-            "four-372-l04",
-            "four-397-l02",
-            "four-400-l03"
+            "four-348-l06",
+            "four-349-l04",
+            "four-371-l03",
+            "four-374-l02j",
+            "four-350-l06",
+            "four-351-l04",
+            "four-373-l02",
+            "four-376-l03",
+            "four-352-l06",
+            "four-353-l04",
+            "four-379-l02j",
+            "four-380-l03"
           ]
         }
       ]
@@ -2505,13 +2593,13 @@
           "target": "ge",
           "prompt": {
             "id": "Katakan: karena penerbitan tertunda, suaranya tampak penuh sesal.",
-            "en": "Say: since publishing was late, his voice sounded regretful."
+            "en": "Say: since publishing was delayed, his voice sounded regretful."
           },
           "accept": [
-            "^(?:しゅっぱん|出版)が(?:おくれました|遅れました)ので(?:かれ|彼)は(?:ざんねん|残念)げな(?:こえ|声)でした$"
+            "^(?:しゅっぱん|出版)がおくれたので(?:かれ|彼)は(?:ざんねん|残念)げな(?:こえ|声)でした$"
           ],
-          "example": "出版が遅れましたので、彼は残念げな声でした",
-          "words": ["shuppan", "okuremashita", "kare", "zannen", "koe"]
+          "example": "出版がおくれたので、彼は残念げな声でした",
+          "words": ["shuppan", "kare", "zannen", "koe"]
         },
         {
           "key": "palm-write-b2",
@@ -2530,75 +2618,6 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kenpou", "kenri", "sekinin", "taisetsu"],
-          "trains": "kara-mireba",
-          "meaning": {
-            "id": "Dilihat dari konstitusi, hak dan tanggung jawab sama penting.",
-            "en": "From the constitution view, rights and duties both matter."
-          },
-          "tokens": ["憲法", "からみれば、", "権利", "と", "責任", "はどちらも", "大切", "です"],
-          "distractors": ["鑑賞"],
-          "key": "palm-411-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["saisei"],
-          "jp": "再生",
-          "choices": [
-            {
-              "id": "daur ulang, pemulihan",
-              "en": "recycling, regeneration"
-            },
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            },
-            {
-              "id": "apresiasi seni",
-              "en": "appreciation"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-421-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["haiki"],
-          "meaning": {
-            "id": "pembuangan limbah",
-            "en": "disposal"
-          },
-          "choices": ["廃棄", "翻訳", "物語"],
-          "answer": 0,
-          "key": "palm-422-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kenshou"],
-          "jp": "検証",
-          "choices": [
-            {
-              "id": "verifikasi",
-              "en": "verification"
-            },
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            },
-            {
-              "id": "kisah cerita",
-              "en": "tale, story"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-423-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["ichinen", "tokyo", "kankoukyaku", "many-a"],
           "trains": "wo-tsuujite",
           "meaning": {
@@ -2607,50 +2626,63 @@
           },
           "tokens": ["1年", "をつうじて、", "東京", "は", "観光客", "が", "多い", "です"],
           "distractors": ["鑑賞"],
-          "key": "palm-412-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shishuu"],
-          "jp": "ししゅう",
-          "choices": ["ししゅう", "翻訳", "文学"],
-          "answer": 0,
-          "key": "palm-424-l02j"
+          "key": "palm-392-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ondanka"],
-          "jp": "おんだんか",
+          "words": ["sakka"],
+          "jp": "作家",
           "choices": [
             {
-              "id": "pemanasan global",
-              "en": "global warming"
+              "id": "penulis, pengarang",
+              "en": "author, writer"
             },
             {
-              "id": "terjemahan",
-              "en": "translation"
+              "id": "teks asli",
+              "en": "original text"
             },
             {
-              "id": "apresiasi seni",
-              "en": "appreciation"
+              "id": "kisah cerita",
+              "en": "tale, story"
             }
           ],
           "answer": 0,
-          "key": "palm-426-l03"
+          "key": "palm-402-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["haishutsu"],
+          "words": ["gikyoku"],
           "meaning": {
-            "id": "emisi, pembuangan",
-            "en": "emission"
+            "id": "naskah drama",
+            "en": "play, drama script"
           },
-          "choices": ["排出", "翻訳", "鑑賞"],
+          "choices": ["戯曲", "原文", "出版社"],
           "answer": 0,
-          "key": "palm-427-l04"
+          "key": "palm-403-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["anki"],
+          "jp": "暗記",
+          "choices": [
+            {
+              "id": "hafalan",
+              "en": "memorization"
+            },
+            {
+              "id": "teks asli",
+              "en": "original text"
+            },
+            {
+              "id": "penerbitan",
+              "en": "publishing"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-404-l02"
         },
         {
           "kind": "drill",
@@ -2662,8 +2694,74 @@
             "en": "Through the trial, the value of the constitution is clear."
           },
           "tokens": ["裁判", "をつうじて、", "憲法", "の", "大切", "さが", "分かります"],
-          "distractors": ["物語"],
-          "key": "palm-413-l06"
+          "distractors": ["こてん"],
+          "key": "palm-393-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["daihon"],
+          "jp": "台本",
+          "choices": ["台本", "原文", "出版社"],
+          "answer": 0,
+          "key": "palm-405-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["gikyoku"],
+          "jp": "戯曲",
+          "choices": [
+            {
+              "id": "naskah drama",
+              "en": "play, drama script"
+            },
+            {
+              "id": "teks asli",
+              "en": "original text"
+            },
+            {
+              "id": "penerbit",
+              "en": "publisher"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-406-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["bungaku"],
+          "meaning": {
+            "id": "sastra",
+            "en": "literature"
+          },
+          "choices": ["文学", "原文", "翻訳"],
+          "answer": 0,
+          "key": "palm-407-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kokusai", "jouyaku", "mondai", "kyouryoku", "hitsuyou"],
+          "trains": "kara-mireba",
+          "meaning": {
+            "id": "Bila dilihat dari perjanjian internasional, masalah ini memerlukan kerja sama.",
+            "en": "Seen from international treaties, this issue requires cooperation."
+          },
+          "tokens": [
+            "国際",
+            "条約",
+            "からみれば、この",
+            "問題",
+            "は",
+            "協力",
+            "が",
+            "必要",
+            "です"
+          ],
+          "distractors": ["びょうしゃ"],
+          "key": "palm-394-l06"
         }
       ],
       "sessions": [
@@ -2671,17 +2769,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-411-l06",
-            "palm-421-l03",
-            "palm-422-l04",
-            "palm-423-l02",
+            "palm-392-l06",
+            "palm-402-l03",
+            "palm-403-l04",
+            "palm-404-l02",
             "palm-write-b",
-            "palm-412-l06",
-            "palm-424-l02j",
-            "palm-426-l03",
+            "palm-393-l06",
+            "palm-405-l02j",
+            "palm-406-l03",
             "palm-write-b2",
-            "palm-427-l04",
-            "palm-413-l06"
+            "palm-407-l04",
+            "palm-394-l06"
           ]
         }
       ]
@@ -2699,8 +2797,8 @@
           "kind": "write",
           "target": "kirenai",
           "prompt": {
-            "id": "Katakan: antologi puisinya banyak, tak habis kubaca nyaring hari ini.",
-            "en": "Say: there are too many poems to read aloud all today."
+            "id": "Katakan: antologi puisinya banyak, tak habis saya baca nyaring hari ini.",
+            "en": "Say: there are too many poetry books to read aloud today."
           },
           "accept": [
             "^(?:ししゅう|詩集)が(?:おおい|多い)ので(?:きょう|今日)じゅうに(?:ろうどく|朗読)しきれません$"
@@ -2753,88 +2851,51 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["kanshou", "roudoku", "shishuu", "honyaku", "shuppan", "monogatari"]
+          "words": ["kanshou", "roudoku", "shishuu", "daihon"]
+        },
+        {
+          "key": "rev-match-2",
+          "kind": "match",
+          "words": ["koten", "byousha", "kessaku", "honyaku"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["shuppan", "monogatari", "shuppansha", "mokuji", "genbun"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["setsuden"],
+          "words": ["ketsumatsu"],
           "meaning": {
-            "id": "hemat listrik",
-            "en": "power saving"
+            "id": "akhir cerita",
+            "en": "ending, conclusion"
           },
-          "choices": ["節電", "翻訳", "朗読"],
+          "choices": ["けつまつ", "原文", "出版"],
           "answer": 0,
-          "key": "review-448-l04"
+          "key": "review-429-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["bunseki"],
-          "jp": "分析",
+          "words": ["zuihitsu"],
+          "jp": "随筆",
           "choices": [
             {
-              "id": "analisis",
-              "en": "analysis"
+              "id": "esai sastra",
+              "en": "essay"
             },
             {
-              "id": "terjemahan",
-              "en": "translation"
+              "id": "teks asli",
+              "en": "original text"
             },
             {
-              "id": "kisah cerita",
-              "en": "tale, story"
+              "id": "penerbitan",
+              "en": "publishing"
             }
           ],
           "answer": 0,
-          "key": "review-450-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["world-n", "jouyaku", "kyouryoku", "hitsuyou"],
-          "trains": "kara-mireba",
-          "meaning": {
-            "id": "Dilihat dari perjanjian dunia, kerja sama sangat perlu.",
-            "en": "Seen from world treaties, cooperation is necessary."
-          },
-          "tokens": ["世界", "の", "条約", "からみれば、", "協力", "が", "必要", "です"],
-          "distractors": ["物語"],
-          "key": "review-455-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sakujo"],
-          "meaning": {
-            "id": "penghapusan data",
-            "en": "deletion, removal"
-          },
-          "choices": ["さくじょ", "翻訳", "鑑賞"],
-          "answer": 0,
-          "key": "review-452-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["saisei"],
-          "jp": "再生",
-          "choices": [
-            {
-              "id": "daur ulang, pemulihan",
-              "en": "recycling, regeneration"
-            },
-            {
-              "id": "terjemahan",
-              "en": "translation"
-            },
-            {
-              "id": "apresiasi seni",
-              "en": "appreciation"
-            }
-          ],
-          "answer": 0,
-          "key": "review-454-l02"
+          "key": "review-431-l02"
         },
         {
           "kind": "drill",
@@ -2847,21 +2908,33 @@
           },
           "tokens": ["訴訟", "をつうじて、", "弁護", "の", "仕事", "を", "調べました"],
           "distractors": ["鑑賞"],
-          "key": "review-459-l06"
+          "key": "review-436-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["haiki"],
-          "jp": "廃棄",
+          "type": "L04",
+          "words": ["shijin"],
+          "meaning": {
+            "id": "penyair",
+            "en": "poet"
+          },
+          "choices": ["しじん", "原文", "出版社"],
+          "answer": 0,
+          "key": "review-433-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sakka"],
+          "jp": "作家",
           "choices": [
             {
-              "id": "pembuangan limbah",
-              "en": "disposal"
+              "id": "penulis, pengarang",
+              "en": "author, writer"
             },
             {
-              "id": "terjemahan",
-              "en": "translation"
+              "id": "teks asli",
+              "en": "original text"
             },
             {
               "id": "kisah cerita",
@@ -2869,41 +2942,52 @@
             }
           ],
           "answer": 0,
-          "key": "review-449-l03"
+          "key": "review-435-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["shokubutsu"],
+          "type": "L06",
+          "words": ["shain", "hihan", "good", "hyouka", "ureshii"],
+          "trains": "ni-shitara",
           "meaning": {
-            "id": "tumbuhan",
-            "en": "plants"
+            "id": "Bagi karyawan, evaluasi baik lebih menyenangkan daripada kritik.",
+            "en": "To an employee, good evaluation feels better than criticism."
           },
-          "choices": ["しょくぶつ", "翻訳", "鑑賞"],
-          "answer": 0,
-          "key": "review-456-l04"
+          "tokens": [
+            "社員",
+            "にしたら、",
+            "批判",
+            "より",
+            "良い",
+            "ひょうか",
+            "が",
+            "うれしい",
+            "です"
+          ],
+          "distractors": ["朗読"],
+          "key": "review-440-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["ondanka"],
-          "jp": "おんだんか",
+          "type": "L03",
+          "words": ["bungaku"],
+          "jp": "文学",
           "choices": [
             {
-              "id": "pemanasan global",
-              "en": "global warming"
+              "id": "sastra",
+              "en": "literature"
+            },
+            {
+              "id": "teks asli",
+              "en": "original text"
             },
             {
               "id": "terjemahan",
               "en": "translation"
-            },
-            {
-              "id": "apresiasi seni",
-              "en": "appreciation"
             }
           ],
           "answer": 0,
-          "key": "review-458-l02"
+          "key": "review-430-l03"
         }
       ],
       "sessions": [
@@ -2912,18 +2996,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-448-l04",
-            "review-450-l02",
-            "review-455-l06",
+            "review-429-l04",
+            "review-431-l02",
+            "review-436-l06",
             "rev-write-b",
-            "review-452-l04",
-            "review-454-l02",
-            "review-459-l06",
+            "rev-match-2",
+            "review-433-l04",
+            "review-435-l02",
             "rev-write-a2",
-            "review-449-l03",
+            "review-440-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-456-l04",
-            "review-458-l02"
+            "review-430-l03"
           ]
         }
       ]

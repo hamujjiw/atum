@@ -34,6 +34,33 @@
       "spellings": ["慕う"]
     },
     {
+      "key": "katamichi",
+      "jp": "かたみち",
+      "meaning": {
+        "id": "sekali jalan",
+        "en": "one-way"
+      },
+      "spellings": ["片道"]
+    },
+    {
+      "key": "henkyaku",
+      "jp": "へんきゃく",
+      "meaning": {
+        "id": "pengembalian pinjaman",
+        "en": "returning borrowed items"
+      },
+      "spellings": ["返却"]
+    },
+    {
+      "key": "tayori",
+      "jp": "たより",
+      "meaning": {
+        "id": "kabar, surat",
+        "en": "news, tidings"
+      },
+      "spellings": ["便り"]
+    },
+    {
       "key": "oshii",
       "jp": "おしい",
       "meaning": {
@@ -50,6 +77,51 @@
         "en": "future path"
       },
       "spellings": ["進路"]
+    },
+    {
+      "key": "miokuri",
+      "jp": "みおくり",
+      "meaning": {
+        "id": "mengantar kepergian",
+        "en": "seeing someone off"
+      },
+      "spellings": ["見送り"]
+    },
+    {
+      "key": "demukae",
+      "jp": "でむかえ",
+      "meaning": {
+        "id": "menyambut kedatangan",
+        "en": "meeting on arrival"
+      },
+      "spellings": ["出迎え"]
+    },
+    {
+      "key": "yukisaki",
+      "jp": "ゆきさき",
+      "meaning": {
+        "id": "tempat tujuan",
+        "en": "destination"
+      },
+      "spellings": ["行き先"]
+    },
+    {
+      "key": "ijuu",
+      "jp": "いじゅう",
+      "meaning": {
+        "id": "pindah menetap",
+        "en": "relocating, migration"
+      },
+      "spellings": ["移住"]
+    },
+    {
+      "key": "kikoku",
+      "jp": "きこく",
+      "meaning": {
+        "id": "pulang ke negara asal",
+        "en": "returning to one's country"
+      },
+      "spellings": ["帰国"]
     }
   ],
   "carriers": [
@@ -112,7 +184,10 @@
           "words": ["shitau", "oufuku"]
         },
         {
-          "words": ["henkan"]
+          "words": ["henkan", "katamichi", "henkyaku"]
+        },
+        {
+          "words": ["tayori"]
         },
         {
           "pattern": "te-kara-to-iu-mono",
@@ -133,11 +208,11 @@
             },
             {
               "pattern": "te-kara-to-iu-mono",
-              "words": ["teacher", "shitau", "benkyou", "nobiru", "naru-mashita"],
-              "jp": "先生を慕うようになってからというもの、勉強が伸びるようになりました",
+              "words": ["teacher", "shitau", "seiseki", "nobiru", "naru-mashita"],
+              "jp": "先生を慕うようになってからというもの、成績が伸びるようになりました",
               "meaning": {
-                "id": "Sejak kagumi guru, belajarku terus berkembang.",
-                "en": "Ever since admiring my teacher, study has grown."
+                "id": "Sejak kagumi guru, nilai saya terus berkembang.",
+                "en": "Ever since admiring my teacher, my grades have kept growing."
               }
             }
           ],
@@ -167,33 +242,33 @@
           "kind": "write",
           "target": "te-kara-to-iu-mono",
           "prompt": {
-            "id": "Katakan: sejak kagumi guru, belajarku terus berkembang.",
-            "en": "Say: ever since admiring my teacher, study has grown."
+            "id": "Katakan: sejak kagumi guru, nilai saya terus berkembang.",
+            "en": "Say: ever since admiring my teacher, my grades have kept growing."
           },
           "accept": [
-            "^(?:せんせい|先生)を(?:したう|慕う)ようになってからというもの(?:べんきょう|勉強)が(?:のびる|伸びる)ように(?:なりました)$"
+            "^(?:せんせい|先生)を(?:したう|慕う)ようになってからというもの(?:せいせき|成績)が(?:のびる|伸びる)ように(?:なりました)$"
           ],
-          "example": "先生を慕うようになってからというもの、勉強が伸びるようになりました",
-          "words": ["teacher", "shitau", "benkyou", "nobiru", "naru-mashita"]
+          "example": "先生を慕うようになってからというもの、成績が伸びるようになりました",
+          "words": ["teacher", "shitau", "seiseki", "nobiru", "naru-mashita"]
         },
         {
           "key": "s2-write-3",
           "kind": "write",
           "target": "te-kara-to-iu-mono",
           "prompt": {
-            "id": "Katakan: sejak beli tiket PP, saya sering ke Tokyo.",
-            "en": "Say: ever since buying a round-trip ticket, I visit Tokyo."
+            "id": "Katakan: sejak bekerja di Tokyo, saya terus pulang-pergi setiap hari.",
+            "en": "Say: ever since working in Tokyo, I have been making the round trip daily."
           },
           "accept": [
-            "^(?:おうふく|往復)の(?:じょうしゃけん|乗車券)をかってからというもの(?:とうきょう|東京)へよく(?:いきます|行きます)$"
+            "^(?:とうきょう|東京)で(?:はたらく|働く)ようになってからというもの(?:まいにち|毎日)(?:おうふく|往復)しています$"
           ],
-          "example": "おうふくの乗車券をかってからというもの、東京へよく行きます",
-          "words": ["oufuku", "joushaken", "tokyo", "go-masu"]
+          "example": "東京で働くようになってからというもの、毎日おうふくしています",
+          "words": ["tokyo", "work-v", "every-day", "oufuku"]
         },
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["oufuku", "henkan", "shitau"]
+          "words": ["oufuku", "henkan", "shitau", "katamichi", "henkyaku", "tayori"]
         },
         {
           "kind": "drill",
@@ -206,12 +281,12 @@
               "en": "round trip"
             },
             {
-              "id": "keberangkatan baru",
-              "en": "setting off on a journey"
+              "id": "reuni sekolah",
+              "en": "class reunion"
             },
             {
-              "id": "meriah, megah",
-              "en": "grand, splendid"
+              "id": "penuh kenangan",
+              "en": "nostalgic"
             }
           ],
           "answer": 0,
@@ -222,17 +297,17 @@
           "type": "L04",
           "words": ["hanabi-n2"],
           "meaning": {
-            "id": "peluncuran kembang api",
-            "en": "launch, fireworks sendoff"
+            "id": "peluncuran; pesta penutup",
+            "en": "launch; wrap-up party"
           },
-          "choices": ["うちあげ", "おうふく", "故郷"],
+          "choices": ["打ち上げ", "おうふく", "旅立ち"],
           "answer": 0,
           "key": "one-04-l04"
         },
         {
           "key": "one-05-l05",
           "kind": "match",
-          "words": ["enkai", "hakushu", "shikisai", "hanabi-n2"]
+          "words": ["gyouji", "seien", "kangeikai", "hanabi-n2"]
         },
         {
           "kind": "drill",
@@ -249,8 +324,8 @@
               "en": "round trip"
             },
             {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
+              "id": "pulang kampung",
+              "en": "returning to hometown"
             }
           ],
           "answer": 0,
@@ -259,24 +334,24 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["teacher", "shitau", "benkyou", "nobiru", "naru-mashita"],
+          "words": ["teacher", "shitau", "seiseki", "nobiru", "naru-mashita"],
           "trains": "te-kara-to-iu-mono",
           "meaning": {
-            "id": "Sejak kagumi guru, belajarku terus berkembang.",
-            "en": "Ever since admiring my teacher, study has grown."
+            "id": "Sejak kagumi guru, nilai saya terus berkembang.",
+            "en": "Ever since admiring my teacher, my grades have kept growing."
           },
           "tokens": [
             "先生",
             "を",
             "慕う",
             "ようになってからというもの、",
-            "勉強",
+            "成績",
             "が",
             "伸びる",
             "ように",
             "なりました"
           ],
-          "distractors": ["おうふく"],
+          "distractors": ["地区"],
           "key": "one-01-l06"
         },
         {
@@ -290,7 +365,7 @@
           },
           "before": "努力して",
           "after": "、能力は伸びるでしょう",
-          "choices": ["こそ", "ばかりに", "くせに"],
+          "choices": ["こそ", "ばかり", "おいて"],
           "answer": 0,
           "key": "one-07-l09"
         },
@@ -302,7 +377,7 @@
             "id": "pulang-pergi",
             "en": "round trip"
           },
-          "choices": ["おうふく", "旅立ち", "せいだい"],
+          "choices": ["おうふく", "同窓会", "懐かしい"],
           "answer": 0,
           "key": "one-03-l04"
         },
@@ -317,7 +392,7 @@
           },
           "before": "今月",
           "after": "、古い倉庫の展示が終わります",
-          "choices": ["をかぎりに", "ばかりに", "くせに"],
+          "choices": ["をかぎりに", "にかわって", "にくらべて"],
           "answer": 0,
           "key": "one-12-l09"
         },
@@ -332,16 +407,60 @@
               "en": "return, restoration"
             },
             {
-              "id": "pulang-pergi",
-              "en": "round trip"
+              "id": "pengembalian pinjaman",
+              "en": "returning borrowed items"
             },
             {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
+              "id": "pulang-pergi",
+              "en": "round trip"
             }
           ],
           "answer": 0,
-          "key": "one-28-l03"
+          "key": "one-25-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["katamichi"],
+          "jp": "かたみち",
+          "choices": [
+            {
+              "id": "sekali jalan",
+              "en": "one-way"
+            },
+            {
+              "id": "pengembalian pinjaman",
+              "en": "returning borrowed items"
+            },
+            {
+              "id": "pulang-pergi",
+              "en": "round trip"
+            }
+          ],
+          "answer": 0,
+          "key": "one-27-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["henkyaku"],
+          "jp": "へんきゃく",
+          "choices": [
+            {
+              "id": "pengembalian pinjaman",
+              "en": "returning borrowed items"
+            },
+            {
+              "id": "sekali jalan",
+              "en": "one-way"
+            },
+            {
+              "id": "keberangkatan baru",
+              "en": "setting off on a journey"
+            }
+          ],
+          "answer": 0,
+          "key": "one-29-l03"
         },
         {
           "kind": "drill",
@@ -351,9 +470,9 @@
             "id": "bingkisan, hadiah",
             "en": "gift"
           },
-          "choices": ["贈り物", "返還", "旅立ち"],
+          "choices": ["贈り物", "へんきゃく", "返還"],
           "answer": 0,
-          "key": "one-46-l04"
+          "key": "one-45-l04"
         },
         {
           "kind": "drill",
@@ -366,34 +485,6 @@
           },
           "tokens": ["横浜", "へきてからというもの、", "毎日", "がたのしくなりました"],
           "distractors": ["慕う"],
-          "key": "one-29-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["yokohama", "boueki", "kiso", "town"],
-          "trains": "to-sarete-iru",
-          "meaning": {
-            "id": "Yokohama dianggap kota pembangun fondasi dagang.",
-            "en": "Yokohama is seen as the city that built trade roots."
-          },
-          "before": "横浜は貿易のきそをつくった町",
-          "after": "",
-          "choices": ["とされています", "ばかりに", "くせに"],
-          "answer": 0,
-          "key": "one-42-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "hanabi-n2", "summer", "kaisai", "end-masu"],
-          "trains": "wo-kagiri-ni",
-          "meaning": {
-            "id": "Dengan kembang api ini, acara musim panas berakhir.",
-            "en": "With this fireworks finale, the summer event ends."
-          },
-          "tokens": ["この", "うちあげ", "をかぎりに、", "夏", "の", "開催", "が", "終わります"],
-          "distractors": ["郡"],
           "key": "one-31-l06"
         },
         {
@@ -404,9 +495,44 @@
             "id": "pengembalian",
             "en": "return, restoration"
           },
-          "choices": ["返還", "おうふく", "懐かしい"],
+          "choices": ["返還", "へんきゃく", "おうふく"],
           "answer": 0,
-          "key": "one-43-l04"
+          "key": "one-26-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "hanabi-n2", "summer", "matsuri", "end-masu"],
+          "trains": "wo-kagiri-ni",
+          "meaning": {
+            "id": "Dengan peluncuran kembang api ini, festival musim panas berakhir.",
+            "en": "With this fireworks launch, the summer festival ends."
+          },
+          "tokens": [
+            "この",
+            "はなびの",
+            "打ち上げ",
+            "をかぎりに、",
+            "夏",
+            "の",
+            "祭り",
+            "が",
+            "終わります"
+          ],
+          "distractors": ["慕う"],
+          "key": "one-33-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["katamichi"],
+          "meaning": {
+            "id": "sekali jalan",
+            "en": "one-way"
+          },
+          "choices": ["かたみち", "へんきゃく", "おうふく"],
+          "answer": 0,
+          "key": "one-28-l04"
         },
         {
           "kind": "drill",
@@ -424,22 +550,78 @@
               "en": "to adore, yearn for"
             }
           ],
-          "key": "one-30-l06j"
+          "key": "one-32-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["henkyaku"],
+          "meaning": {
+            "id": "pengembalian pinjaman",
+            "en": "returning borrowed items"
+          },
+          "choices": ["へんきゃく", "かたみち", "旅立ち"],
+          "answer": 0,
+          "key": "one-30-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["kiji", "wadai", "dokusha", "fuemashita"],
-          "trains": "to-mieru",
+          "words": ["yokohama", "boueki", "kiso", "town"],
+          "trains": "to-sarete-iru",
           "meaning": {
-            "id": "Tampaknya artikel jadi topik, pembacanya naik.",
-            "en": "Seems the article trended; readership grew."
+            "id": "Yokohama dianggap kota pembangun fondasi dagang.",
+            "en": "Yokohama is seen as the city that built trade roots."
           },
-          "before": "記事が話題になった",
-          "after": "、読者が増えました",
-          "choices": ["とみえて", "くせに", "ついでに"],
+          "before": "横浜は貿易のきそをつくった町",
+          "after": "",
+          "choices": ["とされています", "にすぎません", "のおかげです"],
           "answer": 0,
-          "key": "one-45-l09"
+          "key": "one-44-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tayori"],
+          "jp": "便り",
+          "choices": [
+            {
+              "id": "kabar, surat",
+              "en": "news, tidings"
+            },
+            {
+              "id": "pengembalian pinjaman",
+              "en": "returning borrowed items"
+            },
+            {
+              "id": "reuni sekolah",
+              "en": "class reunion"
+            }
+          ],
+          "answer": 0,
+          "key": "one-59-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hanabi-n2"],
+          "jp": "打ち上げ",
+          "choices": [
+            {
+              "id": "peluncuran; pesta penutup",
+              "en": "launch; wrap-up party"
+            },
+            {
+              "id": "kabar, surat",
+              "en": "news, tidings"
+            },
+            {
+              "id": "pengembalian",
+              "en": "return, restoration"
+            }
+          ],
+          "answer": 0,
+          "key": "one-76-l02"
         },
         {
           "kind": "drill",
@@ -449,9 +631,9 @@
             "id": "meriah, megah",
             "en": "grand, splendid"
           },
-          "choices": ["せいだい", "返還", "おうふく"],
+          "choices": ["せいだい", "便り", "へんきゃく"],
           "answer": 0,
-          "key": "one-49-l04"
+          "key": "one-80-l04"
         },
         {
           "kind": "drill",
@@ -463,78 +645,30 @@
             "en": "Only after leaving home do you value your family."
           },
           "tokens": ["故郷", "をはなれてこそ、", "かぞく", "の", "大切", "さが", "分かります"],
-          "distractors": ["近郊"],
-          "key": "one-62-l06"
-        },
-        {
-          "key": "one-74-l05",
-          "kind": "match",
-          "words": ["shitau", "oufuku", "henkan", "hanabi-n2"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["teacher", "shitau", "benkyou", "nobiru", "naru-mashita"],
-          "trains": "te-kara-to-iu-mono",
-          "jp": "先生を慕うようになってからというもの、勉強が伸びるようになりました",
-          "meaning": {
-            "id": "Sejak kagumi guru, belajarku terus berkembang.",
-            "en": "Ever since admiring my teacher, study has grown."
-          },
-          "decoys": [
-            {
-              "id": "pulang-pergi",
-              "en": "round trip"
-            }
-          ],
-          "key": "one-63-l06j"
+          "distractors": ["かたみち"],
+          "key": "one-60-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hanabi-n2"],
-          "jp": "うちあげ",
+          "words": ["oufuku"],
+          "jp": "おうふく",
           "choices": [
             {
-              "id": "peluncuran kembang api",
-              "en": "launch, fireworks sendoff"
+              "id": "pulang-pergi",
+              "en": "round trip"
+            },
+            {
+              "id": "kabar, surat",
+              "en": "news, tidings"
             },
             {
               "id": "pengembalian",
               "en": "return, restoration"
-            },
-            {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
             }
           ],
           "answer": 0,
-          "key": "one-76-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["doryoku", "nouryoku", "nobiru"],
-          "trains": "te-koso",
-          "meaning": {
-            "id": "Dengan berusaha keras, barulah kemampuan tumbuh.",
-            "en": "Only by working hard will your ability grow."
-          },
-          "tokens": ["努力", "してこそ、", "能力", "は", "伸びる", "でしょう"],
-          "distractors": ["おうふく"],
-          "key": "one-64-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kokyou"],
-          "meaning": {
-            "id": "kampung halaman",
-            "en": "hometown"
-          },
-          "choices": ["故郷", "返還", "懐かしい"],
-          "answer": 0,
-          "key": "one-77-l04"
+          "key": "one-79-l03"
         },
         {
           "kind": "drill",
@@ -552,63 +686,32 @@
               "en": "to adore, yearn for"
             }
           ],
-          "key": "one-65-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hanabi-n2"],
-          "jp": "うちあげ",
-          "choices": [
-            {
-              "id": "peluncuran kembang api",
-              "en": "launch, fireworks sendoff"
-            },
-            {
-              "id": "pengembalian",
-              "en": "return, restoration"
-            },
-            {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
-            }
-          ],
-          "answer": 0,
-          "key": "one-78-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["oufuku"],
-          "jp": "おうふく",
-          "choices": [
-            {
-              "id": "pulang-pergi",
-              "en": "round trip"
-            },
-            {
-              "id": "pengembalian",
-              "en": "return, restoration"
-            },
-            {
-              "id": "kampung halaman",
-              "en": "hometown"
-            }
-          ],
-          "answer": 0,
-          "key": "one-81-l03"
+          "key": "one-61-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["natsukashii"],
+          "words": ["tayori"],
           "meaning": {
-            "id": "penuh kenangan",
-            "en": "nostalgic"
+            "id": "kabar, surat",
+            "en": "news, tidings"
           },
-          "choices": ["懐かしい", "返還", "旅立ち"],
+          "choices": ["便り", "へんきゃく", "同窓会"],
           "answer": 0,
-          "key": "one-82-l04"
+          "key": "one-75-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["doryoku", "nouryoku", "nobiru"],
+          "trains": "te-koso",
+          "meaning": {
+            "id": "Dengan berusaha keras, barulah kemampuan tumbuh.",
+            "en": "Only by working hard will your ability grow."
+          },
+          "tokens": ["努力", "してこそ、", "能力", "は", "伸びる", "でしょう"],
+          "distractors": ["おうふく"],
+          "key": "one-62-l06"
         },
         {
           "kind": "drill",
@@ -621,38 +724,56 @@
               "en": "return, restoration"
             },
             {
-              "id": "pulang-pergi",
-              "en": "round trip"
+              "id": "kabar, surat",
+              "en": "news, tidings"
             },
             {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
+              "id": "sekali jalan",
+              "en": "one-way"
             }
           ],
           "answer": 0,
-          "key": "one-83-l02"
+          "key": "one-81-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokohama", "shiokaze", "understand-masu"],
+          "trains": "te-koso",
+          "jp": "横浜にすんでこそ、潮風のよさが分かります",
+          "meaning": {
+            "id": "Setelah tinggal di Yokohama, terasa angin laut.",
+            "en": "Only by living in Yokohama do you love its breeze."
+          },
+          "decoys": [
+            {
+              "id": "mengagumi, merindukan",
+              "en": "to adore, yearn for"
+            }
+          ],
+          "key": "one-63-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["seidai"],
-          "jp": "せいだい",
+          "words": ["hanabi-n2"],
+          "jp": "打ち上げ",
           "choices": [
             {
-              "id": "meriah, megah",
-              "en": "grand, splendid"
+              "id": "peluncuran; pesta penutup",
+              "en": "launch; wrap-up party"
+            },
+            {
+              "id": "kabar, surat",
+              "en": "news, tidings"
             },
             {
               "id": "pengembalian",
               "en": "return, restoration"
-            },
-            {
-              "id": "pulang-pergi",
-              "en": "round trip"
             }
           ],
           "answer": 0,
-          "key": "one-86-l03"
+          "key": "one-74-l03"
         }
       ],
       "sessions": [
@@ -680,11 +801,11 @@
                 },
                 {
                   "pattern": "te-kara-to-iu-mono",
-                  "words": ["teacher", "shitau", "benkyou", "nobiru", "naru-mashita"],
-                  "jp": "先生を慕うようになってからというもの、勉強が伸びるようになりました",
+                  "words": ["teacher", "shitau", "seiseki", "nobiru", "naru-mashita"],
+                  "jp": "先生を慕うようになってからというもの、成績が伸びるようになりました",
                   "meaning": {
-                    "id": "Sejak kagumi guru, belajarku terus berkembang.",
-                    "en": "Ever since admiring my teacher, study has grown."
+                    "id": "Sejak kagumi guru, nilai saya terus berkembang.",
+                    "en": "Ever since admiring my teacher, my grades have kept growing."
                   }
                 }
               ],
@@ -703,45 +824,50 @@
             "one-01-l06",
             "one-07-l09",
             "one-03-l04",
-            "s2-write-2",
-            "one-12-l09"
+            "one-12-l09",
+            "s2-write-2"
           ]
         },
         {
           "cards": [
             {
-              "words": ["henkan"]
+              "words": ["henkan", "katamichi", "henkyaku"]
             }
           ],
           "exercises": [
-            "one-28-l03",
-            "s2-match-1",
-            "one-46-l04",
+            "one-25-l03",
+            "one-27-l02",
+            "one-29-l03",
+            "one-45-l04",
             "s2-write-3",
-            "one-29-l06",
-            "one-42-l09",
             "one-31-l06",
-            "one-43-l04",
-            "one-30-l06j",
-            "one-45-l09",
-            "one-49-l04"
+            "one-26-l04",
+            "one-33-l06",
+            "one-28-l04",
+            "one-32-l06j",
+            "one-30-l04",
+            "one-44-l09"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["tayori"]
+            }
+          ],
           "exercises": [
+            "one-59-l03",
+            "s2-match-1",
+            "one-76-l02",
+            "one-80-l04",
+            "one-60-l06",
+            "one-79-l03",
+            "one-61-l06j",
+            "one-75-l04",
             "one-62-l06",
-            "one-74-l05",
+            "one-81-l02",
             "one-63-l06j",
-            "one-76-l03",
-            "one-64-l06",
-            "one-77-l04",
-            "one-65-l06j",
-            "one-78-l02",
-            "one-81-l03",
-            "one-82-l04",
-            "one-83-l02",
-            "one-86-l03"
+            "one-74-l03"
           ]
         }
       ]
@@ -755,6 +881,12 @@
       "cards": [
         {
           "words": ["oshii", "shuppatsu-n2"]
+        },
+        {
+          "words": ["miokuri", "demukae", "yukisaki"]
+        },
+        {
+          "words": ["ijuu", "kikoku"]
         },
         {
           "pattern": "shidai-da",
@@ -784,7 +916,7 @@
             }
           ],
           "use": {
-            "id": "Buat penutup resmi \"begitulah duduknya\"",
+            "id": "Buat penutup resmi \"begitulah duduk perkaranya\"",
             "en": "For formal closing \"such is how\""
           }
         }
@@ -829,6 +961,11 @@
           "words": ["kansha", "okurimono"]
         },
         {
+          "key": "s3-match-1",
+          "kind": "match",
+          "words": ["oshii", "shuppatsu-n2", "miokuri", "demukae"]
+        },
+        {
           "kind": "drill",
           "type": "L03",
           "words": ["oshii"],
@@ -837,55 +974,6 @@
             {
               "id": "sayang sekali",
               "en": "regrettable"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
-            }
-          ],
-          "answer": 0,
-          "key": "two-118-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shuppatsu-n2"],
-          "jp": "進路",
-          "choices": [
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "sayang sekali",
-              "en": "regrettable"
-            },
-            {
-              "id": "kampung halaman",
-              "en": "hometown"
-            }
-          ],
-          "answer": 0,
-          "key": "two-120-l02"
-        },
-        {
-          "key": "two-123-l05",
-          "kind": "match",
-          "words": ["shitau", "oufuku", "henkan", "oshii"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["okurimono"],
-          "jp": "贈り物",
-          "choices": [
-            {
-              "id": "bingkisan, hadiah",
-              "en": "gift"
             },
             {
               "id": "arah langkah masa depan",
@@ -897,11 +985,11 @@
             }
           ],
           "answer": 0,
-          "key": "two-122-l02"
+          "key": "two-110-l03"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["shuppatsu-n2"],
           "jp": "進路",
           "choices": [
@@ -914,12 +1002,39 @@
               "en": "regrettable"
             },
             {
-              "id": "kampung halaman",
-              "en": "hometown"
+              "id": "pulang-pergi",
+              "en": "round trip"
             }
           ],
           "answer": 0,
-          "key": "two-125-l03"
+          "key": "two-112-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["katamichi"],
+          "jp": "かたみち",
+          "choices": [
+            {
+              "id": "sekali jalan",
+              "en": "one-way"
+            },
+            {
+              "id": "arah langkah masa depan",
+              "en": "future path"
+            },
+            {
+              "id": "kabar, surat",
+              "en": "news, tidings"
+            }
+          ],
+          "answer": 0,
+          "key": "two-114-l03"
+        },
+        {
+          "key": "two-115-l05",
+          "kind": "match",
+          "words": ["katamichi", "henkyaku", "tayori", "oshii"]
         },
         {
           "kind": "drill",
@@ -936,22 +1051,64 @@
               "en": "future path"
             },
             {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
+              "id": "pengembalian",
+              "en": "return, restoration"
             }
           ],
           "answer": 0,
-          "key": "two-126-l02"
+          "key": "two-118-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kokyou"],
-          "jp": "故郷",
+          "words": ["shuppatsu-n2"],
+          "jp": "進路",
           "choices": [
             {
-              "id": "kampung halaman",
-              "en": "hometown"
+              "id": "arah langkah masa depan",
+              "en": "future path"
+            },
+            {
+              "id": "sayang sekali",
+              "en": "regrettable"
+            },
+            {
+              "id": "pulang-pergi",
+              "en": "round trip"
+            }
+          ],
+          "answer": 0,
+          "key": "two-117-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokohama", "oshii", "tokyo"],
+          "trains": "shidai-da",
+          "meaning": {
+            "id": "Sayang tinggalkan Yokohama, begitulah ke Tokyo.",
+            "en": "Sad to leave Yokohama, that's how I go to Tokyo."
+          },
+          "tokens": [
+            "横浜",
+            "をはなれるのは",
+            "惜しい",
+            "ですが、",
+            "東京",
+            "へいくことになったしだいです"
+          ],
+          "distractors": ["おうふく"],
+          "key": "two-111-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["henkyaku"],
+          "jp": "へんきゃく",
+          "choices": [
+            {
+              "id": "pengembalian pinjaman",
+              "en": "returning borrowed items"
             },
             {
               "id": "arah langkah masa depan",
@@ -963,11 +1120,11 @@
             }
           ],
           "answer": 0,
-          "key": "two-129-l03"
+          "key": "two-122-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L03",
           "words": ["seidai"],
           "jp": "せいだい",
           "choices": [
@@ -985,7 +1142,73 @@
             }
           ],
           "answer": 0,
-          "key": "two-130-l02"
+          "key": "two-121-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["miokuri"],
+          "jp": "見送り",
+          "choices": [
+            {
+              "id": "mengantar kepergian",
+              "en": "seeing someone off"
+            },
+            {
+              "id": "tempat tujuan",
+              "en": "destination"
+            },
+            {
+              "id": "menyambut kedatangan",
+              "en": "meeting on arrival"
+            }
+          ],
+          "answer": 0,
+          "key": "two-132-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["demukae"],
+          "jp": "出迎え",
+          "choices": [
+            {
+              "id": "menyambut kedatangan",
+              "en": "meeting on arrival"
+            },
+            {
+              "id": "tempat tujuan",
+              "en": "destination"
+            },
+            {
+              "id": "mengantar kepergian",
+              "en": "seeing someone off"
+            }
+          ],
+          "answer": 0,
+          "key": "two-133-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yukisaki"],
+          "jp": "行き先",
+          "choices": [
+            {
+              "id": "tempat tujuan",
+              "en": "destination"
+            },
+            {
+              "id": "menyambut kedatangan",
+              "en": "meeting on arrival"
+            },
+            {
+              "id": "mengantar kepergian",
+              "en": "seeing someone off"
+            }
+          ],
+          "answer": 0,
+          "key": "two-134-l03"
         },
         {
           "kind": "drill",
@@ -998,19 +1221,19 @@
           },
           "tokens": ["今月", "をかぎりに、", "古い", "倉庫", "の", "展示", "が", "終わります"],
           "distractors": ["惜しい"],
-          "key": "two-140-l06"
+          "key": "two-136-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["oshii"],
+          "words": ["yukisaki"],
           "meaning": {
-            "id": "sayang sekali",
-            "en": "regrettable"
+            "id": "tempat tujuan",
+            "en": "destination"
           },
-          "choices": ["惜しい", "進路", "懐かしい"],
+          "choices": ["行き先", "出迎え", "見送り"],
           "answer": 0,
-          "key": "two-153-l04"
+          "key": "two-135-l04"
         },
         {
           "kind": "drill",
@@ -1024,33 +1247,23 @@
           },
           "decoys": [
             {
-              "id": "pulang-pergi",
-              "en": "round trip"
+              "id": "menyambut kedatangan",
+              "en": "meeting on arrival"
             }
           ],
-          "key": "two-141-l06j"
+          "key": "two-137-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["natsukashii"],
-          "jp": "懐かしい",
-          "choices": [
-            {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "pengembalian",
-              "en": "return, restoration"
-            }
-          ],
+          "type": "L04",
+          "words": ["oshii"],
+          "meaning": {
+            "id": "sayang sekali",
+            "en": "regrettable"
+          },
+          "choices": ["惜しい", "行き先", "便り"],
           "answer": 0,
-          "key": "two-175-l03"
+          "key": "two-149-l04"
         },
         {
           "kind": "drill",
@@ -1063,29 +1276,7 @@
           },
           "tokens": ["横浜", "にすんでこそ、", "潮風", "のよさが", "分かります"],
           "distractors": ["惜しい"],
-          "key": "two-142-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kokyou"],
-          "jp": "故郷",
-          "choices": [
-            {
-              "id": "kampung halaman",
-              "en": "hometown"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "pulang-pergi",
-              "en": "round trip"
-            }
-          ],
-          "answer": 0,
-          "key": "two-177-l02"
+          "key": "two-138-l06"
         },
         {
           "kind": "drill",
@@ -1095,52 +1286,9 @@
             "id": "arah langkah masa depan",
             "en": "future path"
           },
-          "choices": ["進路", "惜しい", "故郷"],
+          "choices": ["進路", "行き先", "へんきゃく"],
           "answer": 0,
-          "key": "two-155-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tabidachi"],
-          "jp": "旅立ち",
-          "choices": [
-            {
-              "id": "keberangkatan baru",
-              "en": "setting off on a journey"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "sayang sekali",
-              "en": "regrettable"
-            }
-          ],
-          "answer": 0,
-          "key": "two-180-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["oshii"],
-          "jp": "惜しい",
-          "choices": ["惜しい", "進路", "懐かしい"],
-          "answer": 0,
-          "key": "two-178-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kangei"],
-          "meaning": {
-            "id": "penyambutan",
-            "en": "welcome"
-          },
-          "choices": ["歓迎", "進路", "懐かしい"],
-          "answer": 0,
-          "key": "two-159-l04"
+          "key": "two-151-l04"
         },
         {
           "kind": "drill",
@@ -1154,11 +1302,72 @@
           },
           "decoys": [
             {
-              "id": "pinggiran kota dekat",
-              "en": "suburbs"
+              "id": "mengagumi, merindukan",
+              "en": "to adore, yearn for"
             }
           ],
-          "key": "two-143-l06j"
+          "key": "two-139-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ijuu"],
+          "jp": "いじゅう",
+          "choices": [
+            {
+              "id": "pindah menetap",
+              "en": "relocating, migration"
+            },
+            {
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
+            },
+            {
+              "id": "menyambut kedatangan",
+              "en": "meeting on arrival"
+            }
+          ],
+          "answer": 0,
+          "key": "two-162-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kikoku"],
+          "jp": "帰国",
+          "choices": [
+            {
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
+            },
+            {
+              "id": "pindah menetap",
+              "en": "relocating, migration"
+            },
+            {
+              "id": "arah langkah masa depan",
+              "en": "future path"
+            }
+          ],
+          "answer": 0,
+          "key": "two-164-l02"
+        },
+        {
+          "key": "two-178-l05",
+          "kind": "match",
+          "words": ["shuppatsu-n2", "miokuri", "demukae", "yukisaki"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["miokuri"],
+          "meaning": {
+            "id": "mengantar kepergian",
+            "en": "seeing someone off"
+          },
+          "choices": ["見送り", "帰国", "いじゅう"],
+          "answer": 0,
+          "key": "two-181-l04"
         },
         {
           "kind": "drill",
@@ -1171,207 +1380,125 @@
           },
           "tokens": ["受賞", "を", "皆", "で", "祝う", "ことができて、", "うれしい", "かぎりです"],
           "distractors": ["進路"],
-          "key": "two-181-l06"
+          "key": "two-166-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kangei"],
-          "jp": "歓迎",
+          "words": ["kinenhin"],
+          "jp": "記念品",
           "choices": [
             {
-              "id": "penyambutan",
-              "en": "welcome"
+              "id": "cenderamata",
+              "en": "keepsake, souvenir"
+            },
+            {
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
             },
             {
               "id": "arah langkah masa depan",
               "en": "future path"
-            },
-            {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
             }
           ],
           "answer": 0,
-          "key": "two-194-l03"
+          "key": "two-180-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yokohama", "shiokaze", "understand-masu"],
-          "trains": "te-koso",
-          "jp": "横浜にすんでこそ、潮風のよさが分かります",
-          "meaning": {
-            "id": "Setelah tinggal di Yokohama, terasa angin laut.",
-            "en": "Only by living in Yokohama do you love its breeze."
-          },
-          "decoys": [
-            {
-              "id": "sayang sekali",
-              "en": "regrettable"
-            }
-          ],
-          "key": "two-182-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tabidachi"],
-          "meaning": {
-            "id": "keberangkatan baru",
-            "en": "setting off on a journey"
-          },
-          "choices": ["旅立ち", "進路", "惜しい"],
-          "answer": 0,
-          "key": "two-195-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokohama", "kangei", "kokoro", "ureshii"],
+          "words": ["yokohama", "kangei", "kokoro"],
           "trains": "kagiri-da",
           "meaning": {
-            "id": "Penyambutan Yokohama sungguh amat membahagiakan.",
-            "en": "Yokohama's warm welcome is truly joyful indeed."
+            "id": "Penyambutan hangat Yokohama sungguh amat saya syukuri.",
+            "en": "Yokohama's warm welcome leaves me deeply grateful."
           },
-          "tokens": ["横浜", "の", "歓迎", "は、", "心", "から", "うれしい", "かぎりです"],
-          "distractors": ["惜しい"],
-          "key": "two-183-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["natsukashii"],
-          "jp": "懐かしい",
-          "choices": [
-            {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "pengembalian",
-              "en": "return, restoration"
-            }
-          ],
-          "answer": 0,
-          "key": "two-196-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "shitteiru", "kaisai", "seikou"],
-          "trains": "kagiri-dewa",
-          "meaning": {
-            "id": "Sejauh yang saya tahu, acaranya berlangsung sukses.",
-            "en": "As far as I know, the event was a success."
-          },
-          "tokens": ["私", "が", "知っている", "かぎりでは、", "開催", "は", "せいこう", "でした"],
-          "distractors": ["近郊"],
-          "key": "two-184-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["jushou"],
-          "jp": "受賞",
-          "choices": [
-            {
-              "id": "menerima penghargaan",
-              "en": "winning an award"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "keberangkatan baru",
-              "en": "setting off on a journey"
-            }
-          ],
-          "answer": 0,
-          "key": "two-198-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tabidachi"],
-          "jp": "旅立ち",
-          "choices": [
-            {
-              "id": "keberangkatan baru",
-              "en": "setting off on a journey"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "sayang sekali",
-              "en": "regrettable"
-            }
-          ],
-          "answer": 0,
-          "key": "two-200-l02"
+          "tokens": ["横浜", "のあたたかい", "歓迎", "は、", "心", "からありがたいかぎりです"],
+          "distractors": ["出迎え"],
+          "key": "two-167-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kaisai"],
+          "words": ["ijuu"],
           "meaning": {
-            "id": "penyelenggaraan acara",
-            "en": "holding an event"
+            "id": "pindah menetap",
+            "en": "relocating, migration"
           },
-          "choices": ["開催", "進路", "旅立ち"],
+          "choices": ["いじゅう", "帰国", "出迎え"],
           "answer": 0,
-          "key": "two-203-l04"
+          "key": "two-163-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["enkai"],
-          "jp": "宴会",
-          "choices": [
-            {
-              "id": "jamuan pesta",
-              "en": "banquet"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
-            }
+          "type": "L06",
+          "words": ["self", "shitteiru", "matsuri", "kaisai", "seikou"],
+          "trains": "kagiri-dewa",
+          "meaning": {
+            "id": "Sejauh yang saya tahu, festivalnya berlangsung sukses.",
+            "en": "As far as I know, the festival was a success."
+          },
+          "tokens": [
+            "私",
+            "が",
+            "知っている",
+            "かぎりでは、",
+            "祭り",
+            "の",
+            "開催",
+            "は",
+            "せいこう",
+            "でした"
           ],
+          "distractors": ["惜しい"],
+          "key": "two-168-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kikoku"],
+          "meaning": {
+            "id": "pulang ke negara asal",
+            "en": "returning to one's country"
+          },
+          "choices": ["帰国", "いじゅう", "進路"],
           "answer": 0,
-          "key": "two-206-l03"
+          "key": "two-165-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kiita", "enkai", "kankoukyaku", "come-masu"],
+          "trains": "kagiri-dewa",
+          "meaning": {
+            "id": "Sejauh yang saya dengar, turis juga datang.",
+            "en": "From what I heard, tourists join the banquet too."
+          },
+          "tokens": ["聞いた", "かぎりでは、", "宴会", "には", "観光客", "も", "来ます"],
+          "distractors": ["出迎え"],
+          "key": "two-169-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kangei"],
-          "jp": "歓迎",
+          "words": ["okurimono"],
+          "jp": "贈り物",
           "choices": [
             {
-              "id": "penyambutan",
-              "en": "welcome"
+              "id": "bingkisan, hadiah",
+              "en": "gift"
             },
             {
-              "id": "arah langkah masa depan",
-              "en": "future path"
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
             },
             {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
+              "id": "tempat tujuan",
+              "en": "destination"
             }
           ],
           "answer": 0,
-          "key": "two-204-l02"
+          "key": "two-182-l02"
         }
       ],
       "sessions": [
@@ -1408,56 +1535,65 @@
                 }
               ],
               "use": {
-                "id": "Buat penutup resmi \"begitulah duduknya\"",
+                "id": "Buat penutup resmi \"begitulah duduk perkaranya\"",
                 "en": "For formal closing \"such is how\""
               }
             }
           ],
           "exercises": [
-            "two-118-l03",
-            "two-120-l02",
-            "two-123-l05",
-            "two-122-l02",
+            "two-110-l03",
+            "two-112-l02",
+            "two-114-l03",
+            "two-115-l05",
             "s3-write-1",
-            "two-125-l03",
-            "two-126-l02",
+            "two-118-l02",
+            "two-117-l03",
+            "two-111-l06",
             "s3-write-2",
-            "two-129-l03",
-            "two-130-l02"
+            "two-122-l02",
+            "two-121-l03"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["miokuri", "demukae", "yukisaki"]
+            }
+          ],
           "exercises": [
+            "two-132-l03",
+            "two-133-l02",
+            "two-134-l03",
+            "s3-match-1",
             "s3-write-3",
-            "two-140-l06",
-            "two-153-l04",
-            "two-141-l06j",
-            "two-175-l03",
-            "two-142-l06",
-            "two-177-l02",
-            "two-155-l04",
-            "two-180-l03",
-            "two-178-l02j",
-            "two-159-l04",
-            "two-143-l06j"
+            "two-136-l06",
+            "two-135-l04",
+            "two-137-l06j",
+            "two-149-l04",
+            "two-138-l06",
+            "two-151-l04",
+            "two-139-l06j"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["ijuu", "kikoku"]
+            }
+          ],
           "exercises": [
-            "two-181-l06",
-            "two-194-l03",
-            "two-182-l06j",
-            "two-195-l04",
-            "two-183-l06",
-            "two-196-l02",
-            "two-184-l06",
-            "two-198-l03",
-            "two-200-l02",
-            "two-203-l04",
-            "two-206-l03",
-            "two-204-l02"
+            "two-162-l03",
+            "two-164-l02",
+            "two-178-l05",
+            "two-181-l04",
+            "two-166-l06",
+            "two-180-l03",
+            "two-167-l06",
+            "two-163-l04",
+            "two-168-l06",
+            "two-165-l04",
+            "two-169-l06",
+            "two-182-l02"
           ]
         }
       ]
@@ -1526,14 +1662,14 @@
           "kind": "write",
           "target": "te-kara-to-iu-mono",
           "prompt": {
-            "id": "Katakan: sejak beli tiket PP, saya sering ke Tokyo.",
-            "en": "Say: ever since buying a round-trip ticket, I visit Tokyo."
+            "id": "Katakan: sejak bekerja di Tokyo, saya terus pulang-pergi setiap hari.",
+            "en": "Say: ever since working in Tokyo, I have been making the round trip daily."
           },
           "accept": [
-            "^(?:おうふく|往復)の(?:じょうしゃけん|乗車券)をかってからというもの(?:とうきょう|東京)へよく(?:いきます|行きます)$"
+            "^(?:とうきょう|東京)で(?:はたらく|働く)ようになってからというもの(?:まいにち|毎日)(?:おうふく|往復)しています$"
           ],
-          "example": "おうふくの乗車券をかってからというもの、東京へよく行きます",
-          "words": ["oufuku", "joushaken", "tokyo", "go-masu"]
+          "example": "東京で働くようになってからというもの、毎日おうふくしています",
+          "words": ["tokyo", "work-v", "every-day", "oufuku"]
         },
         {
           "key": "s3-write-b",
@@ -1548,103 +1684,56 @@
           "words": ["kansha", "okurimono"]
         },
         {
-          "key": "s3-match-1",
+          "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["oufuku", "henkan", "shitau", "oshii", "shuppatsu-n2"]
+          "words": ["oufuku", "henkan", "shitau", "katamichi"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["jushou"],
-          "jp": "受賞",
+          "words": ["tayori"],
+          "jp": "便り",
           "choices": [
             {
-              "id": "menerima penghargaan",
-              "en": "winning an award"
+              "id": "kabar, surat",
+              "en": "news, tidings"
             },
             {
-              "id": "arah langkah masa depan",
-              "en": "future path"
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
             },
             {
-              "id": "keberangkatan baru",
-              "en": "setting off on a journey"
+              "id": "mengantar kepergian",
+              "en": "seeing someone off"
             }
           ],
           "answer": 0,
-          "key": "three-240-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kiita", "enkai", "kankoukyaku", "come-masu"],
-          "trains": "kagiri-dewa",
-          "meaning": {
-            "id": "Sejauh yang saya dengar, turis juga datang.",
-            "en": "From what I heard, tourists join the banquet too."
-          },
-          "tokens": ["聞いた", "かぎりでは、", "宴会", "には", "観光客", "も", "来ます"],
-          "distractors": ["惜しい"],
-          "key": "three-238-l06"
+          "key": "three-212-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["jushou"],
+          "words": ["demukae"],
           "meaning": {
-            "id": "menerima penghargaan",
-            "en": "winning an award"
+            "id": "menyambut kedatangan",
+            "en": "meeting on arrival"
           },
-          "choices": ["受賞", "進路", "旅立ち"],
+          "choices": ["出迎え", "帰国", "いじゅう"],
           "answer": 0,
-          "key": "three-255-l04"
+          "key": "three-227-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kaisai", "seikou", "kandou"],
+          "words": ["matsuri", "kaisai", "seikou"],
           "trains": "kagiri-da",
           "meaning": {
-            "id": "Acara terselenggara sukses, sungguh luar biasa haru.",
-            "en": "With the event succeeding, I'm deeply moved."
+            "id": "Festival terselenggara sukses, sungguh amat menggembirakan.",
+            "en": "With the festival succeeding, it is joyful beyond words."
           },
-          "tokens": ["開催", "が", "せいこう", "して、", "感動", "するかぎりです"],
-          "distractors": ["返還"],
-          "key": "three-241-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["enkai"],
-          "meaning": {
-            "id": "jamuan pesta",
-            "en": "banquet"
-          },
-          "choices": ["宴会", "進路", "懐かしい"],
-          "answer": 0,
-          "key": "three-270-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kaisai"],
-          "jp": "開催",
-          "choices": [
-            {
-              "id": "penyelenggaraan acara",
-              "en": "holding an event"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "keberangkatan baru",
-              "en": "setting off on a journey"
-            }
-          ],
-          "answer": 0,
-          "key": "three-292-l02"
+          "tokens": ["祭り", "の", "開催", "が", "せいこう", "して、よろこばしいかぎりです"],
+          "distractors": ["慕う"],
+          "key": "three-210-l06"
         },
         {
           "kind": "drill",
@@ -1656,20 +1745,42 @@
             "en": "From what I saw, the coloring was the prettiest."
           },
           "tokens": ["見た", "かぎりでは、", "色彩", "がいちばん", "きれい", "でした"],
-          "distractors": ["惜しい"],
-          "key": "three-257-l06"
+          "distractors": ["かたみち"],
+          "key": "three-213-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hakushu"],
+          "words": ["kinenhin"],
           "meaning": {
-            "id": "tepuk tangan",
-            "en": "applause"
+            "id": "cenderamata",
+            "en": "keepsake, souvenir"
           },
-          "choices": ["拍手", "進路", "おうふく"],
+          "choices": ["記念品", "帰国", "進路"],
           "answer": 0,
-          "key": "three-272-l04"
+          "key": "three-243-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["miokuri"],
+          "jp": "見送り",
+          "choices": [
+            {
+              "id": "mengantar kepergian",
+              "en": "seeing someone off"
+            },
+            {
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
+            },
+            {
+              "id": "pindah menetap",
+              "en": "relocating, migration"
+            }
+          ],
+          "answer": 0,
+          "key": "three-265-l02"
         },
         {
           "kind": "drill",
@@ -1682,55 +1793,70 @@
           },
           "tokens": ["横浜", "は", "貿易", "の", "きそ", "をつくった", "町", "とされています"],
           "distractors": ["返還"],
-          "key": "three-258-l06"
+          "key": "three-230-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["soubetsukai"],
+          "meaning": {
+            "id": "pesta perpisahan",
+            "en": "farewell party"
+          },
+          "choices": ["送別会", "帰国", "いじゅう"],
+          "answer": 0,
+          "key": "three-245-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["magazine", "book", "henshuu", "teinei", "kakunin", "hitsuyou"],
+          "trains": "to-sarete-iru",
+          "meaning": {
+            "id": "Penyuntingan majalah dan buku dianggap perlu pengecekan teliti.",
+            "en": "Editing magazines and books is regarded as needing careful checks."
+          },
+          "tokens": [
+            "雑誌",
+            "や",
+            "本",
+            "の",
+            "編集",
+            "には",
+            "ていねい",
+            "な",
+            "確認",
+            "が",
+            "必要",
+            "だとされています"
+          ],
+          "distractors": ["かたみち"],
+          "alternatives": [
+            [
+              "本",
+              "の",
+              "編集",
+              "には",
+              "ていねい",
+              "な",
+              "確認",
+              "が",
+              "雑誌",
+              "や",
+              "必要",
+              "だとされています"
+            ]
+          ],
+          "key": "three-231-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["oufuku"],
           "jp": "おうふく",
-          "choices": ["おうふく", "進路", "旅立ち"],
+          "choices": ["おうふく", "帰国", "出迎え"],
           "answer": 0,
-          "key": "three-293-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bunka", "denpa", "magazine", "book", "taisetsu"],
-          "trains": "to-sarete-iru",
-          "meaning": {
-            "id": "Buku dan majalah dianggap penting bagi budaya.",
-            "en": "Books and magazines are seen as key for culture."
-          },
-          "tokens": [
-            "文化",
-            "の",
-            "伝播",
-            "には",
-            "雑誌",
-            "や",
-            "本",
-            "が",
-            "大切",
-            "だとされています"
-          ],
-          "distractors": ["慕う"],
-          "alternatives": [
-            ["本", "が", "文化", "の", "伝播", "には", "雑誌", "や", "大切", "だとされています"]
-          ],
-          "key": "three-259-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shikisai"],
-          "meaning": {
-            "id": "tata warna",
-            "en": "color, hue"
-          },
-          "choices": ["色彩", "進路", "懐かしい"],
-          "answer": 0,
-          "key": "three-274-l04"
+          "key": "three-266-l02j"
         },
         {
           "kind": "drill",
@@ -1757,29 +1883,19 @@
           "alternatives": [
             ["宣伝", "が", "せいこう", "したとみえて、", "人", "が", "店", "に", "多い", "です"]
           ],
-          "key": "three-260-l06"
+          "key": "three-232-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kaisai"],
-          "jp": "開催",
-          "choices": [
-            {
-              "id": "penyelenggaraan acara",
-              "en": "holding an event"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "keberangkatan baru",
-              "en": "setting off on a journey"
-            }
-          ],
+          "type": "L04",
+          "words": ["shoukin"],
+          "meaning": {
+            "id": "uang hadiah",
+            "en": "prize money"
+          },
+          "choices": ["賞金", "帰国", "行き先"],
           "answer": 0,
-          "key": "three-290-l03"
+          "key": "three-247-l04"
         },
         {
           "kind": "drill",
@@ -1792,29 +1908,29 @@
           },
           "tokens": ["記事", "が", "話題", "になったとみえて、", "読者", "が", "増えました"],
           "distractors": ["慕う"],
-          "key": "three-295-l06"
+          "key": "three-233-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hakushu"],
-          "jp": "拍手",
+          "words": ["demukae"],
+          "jp": "出迎え",
           "choices": [
             {
-              "id": "tepuk tangan",
-              "en": "applause"
+              "id": "menyambut kedatangan",
+              "en": "meeting on arrival"
             },
             {
-              "id": "arah langkah masa depan",
-              "en": "future path"
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
             },
             {
-              "id": "pulang-pergi",
-              "en": "round trip"
+              "id": "pindah menetap",
+              "en": "relocating, migration"
             }
           ],
           "answer": 0,
-          "key": "three-308-l03"
+          "key": "three-263-l03"
         },
         {
           "kind": "drill",
@@ -1826,178 +1942,224 @@
             "en": "This article is said to have moved its readers."
           },
           "tokens": ["この", "記事", "は", "読者", "の", "心", "をうごかしたとされています"],
-          "distractors": ["近郊"],
-          "key": "three-296-l06"
+          "distractors": ["便り"],
+          "key": "three-268-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["denpa"],
-          "meaning": {
-            "id": "penyebaran informasi",
-            "en": "propagation, spread"
-          },
-          "choices": ["伝播", "進路", "おうふく"],
-          "answer": 0,
-          "key": "three-309-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kankou-book", "owatta", "houdou", "car"],
-          "trains": "to-mieru",
-          "meaning": {
-            "id": "Tampaknya liputan usai, mobil berita sudah pulang.",
-            "en": "Seems the interview ended; the news van left."
-          },
-          "tokens": [
-            "しゅざい",
-            "が",
-            "終わった",
-            "とみえて、",
-            "報道",
-            "の",
-            "車",
-            "がかえりました"
-          ],
-          "distractors": ["慕う"],
-          "key": "three-297-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["enkai"],
-          "jp": "宴会",
+          "type": "L03",
+          "words": ["kikoku"],
+          "jp": "帰国",
           "choices": [
             {
-              "id": "jamuan pesta",
-              "en": "banquet"
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
+            },
+            {
+              "id": "pindah menetap",
+              "en": "relocating, migration"
             },
             {
               "id": "arah langkah masa depan",
               "en": "future path"
-            },
-            {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
             }
           ],
           "answer": 0,
-          "key": "three-310-l02"
+          "key": "three-281-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["madoguchi", "toiawase", "seijitsu", "taiou", "taisetsu"],
+          "words": ["houdou", "car", "kankou-book", "owatta"],
+          "trains": "to-mieru",
+          "meaning": {
+            "id": "Mobil berita sudah pulang, tampaknya liputan sudah usai.",
+            "en": "Since the news van left, the interview appears to have ended."
+          },
+          "tokens": [
+            "報道",
+            "の",
+            "車",
+            "がかえったので、",
+            "しゅざい",
+            "は",
+            "終わった",
+            "とみえます"
+          ],
+          "distractors": ["おうふく"],
+          "key": "three-269-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kokyou"],
+          "meaning": {
+            "id": "kampung halaman",
+            "en": "hometown"
+          },
+          "choices": ["故郷", "帰国", "出迎え"],
+          "answer": 0,
+          "key": "three-282-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["madoguchi", "taiou", "toiawase", "seijitsu", "taisetsu"],
           "trains": "ni-seyo",
           "meaning": {
-            "id": "Baik di loket maupun pesan, layanan tulus penting.",
-            "en": "At the counter or by inquiry, sincere care matters."
+            "id": "Baik penanganan di loket maupun pertanyaan layanan, menjawab dengan tulus penting.",
+            "en": "Whether counter handling or an inquiry, answering sincerely matters."
           },
           "tokens": [
             "窓口",
+            "での",
+            "対応",
             "にせよ",
             "問い合わせ",
             "にせよ、",
             "せいじつ",
-            "な",
-            "対応",
-            "が",
+            "にこたえることが",
             "大切",
             "です"
           ],
-          "distractors": ["近郊"],
-          "key": "three-298-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shikisai"],
-          "jp": "色彩",
-          "choices": [
-            {
-              "id": "tata warna",
-              "en": "color, hue"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
-            }
-          ],
-          "answer": 0,
-          "key": "three-312-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["keiji"],
-          "meaning": {
-            "id": "papan pengumuman",
-            "en": "notice, bulletin"
-          },
-          "choices": ["掲示", "進路", "返還"],
-          "answer": 0,
-          "key": "three-313-l04"
+          "distractors": ["かたみち"],
+          "key": "three-270-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hakushu"],
-          "jp": "拍手",
+          "words": ["yukisaki"],
+          "jp": "行き先",
           "choices": [
             {
-              "id": "tepuk tangan",
-              "en": "applause"
+              "id": "tempat tujuan",
+              "en": "destination"
             },
             {
-              "id": "arah langkah masa depan",
-              "en": "future path"
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
             },
             {
-              "id": "pulang-pergi",
-              "en": "round trip"
+              "id": "pindah menetap",
+              "en": "relocating, migration"
             }
           ],
           "answer": 0,
-          "key": "three-314-l02"
+          "key": "three-283-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shain", "okyakusama", "kansha", "kokoro", "taisetsu"],
+          "trains": "ni-seyo",
+          "meaning": {
+            "id": "Baik staf maupun tamu, rasa terima kasih penting.",
+            "en": "Whether staff or guest, gratitude is important."
+          },
+          "tokens": [
+            "社員",
+            "にせよ",
+            "お客様",
+            "にせよ、",
+            "感謝",
+            "の",
+            "心",
+            "が",
+            "大切",
+            "です"
+          ],
+          "distractors": ["便り"],
+          "key": "three-271-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["denpa"],
-          "jp": "伝播",
+          "words": ["soubetsukai"],
+          "jp": "送別会",
           "choices": [
             {
-              "id": "penyebaran informasi",
-              "en": "propagation, spread"
+              "id": "pesta perpisahan",
+              "en": "farewell party"
             },
             {
-              "id": "arah langkah masa depan",
-              "en": "future path"
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
             },
             {
-              "id": "pulang-pergi",
-              "en": "round trip"
+              "id": "pindah menetap",
+              "en": "relocating, migration"
             }
           ],
           "answer": 0,
-          "key": "three-316-l03"
+          "key": "three-285-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["dokusha"],
+          "words": ["nobiru"],
           "meaning": {
-            "id": "pembaca",
-            "en": "reader"
+            "id": "tumbuh, berkembang",
+            "en": "to grow, extend"
           },
-          "choices": ["読者", "進路", "懐かしい"],
+          "choices": ["伸びる", "ふりかえる", "申し上げる"],
           "answer": 0,
-          "key": "three-317-l04"
+          "key": "three-286-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ijuu"],
+          "jp": "いじゅう",
+          "choices": [
+            {
+              "id": "pindah menetap",
+              "en": "relocating, migration"
+            },
+            {
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
+            },
+            {
+              "id": "menyambut kedatangan",
+              "en": "meeting on arrival"
+            }
+          ],
+          "answer": 0,
+          "key": "three-287-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shoukin"],
+          "jp": "賞金",
+          "choices": [
+            {
+              "id": "uang hadiah",
+              "en": "prize money"
+            },
+            {
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
+            },
+            {
+              "id": "tempat tujuan",
+              "en": "destination"
+            }
+          ],
+          "answer": 0,
+          "key": "three-289-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["natsukashii"],
+          "meaning": {
+            "id": "penuh kenangan",
+            "en": "nostalgic"
+          },
+          "choices": ["懐かしい", "帰国", "行き先"],
+          "answer": 0,
+          "key": "three-290-l04"
         }
       ],
       "sessions": [
@@ -2015,15 +2177,15 @@
           ],
           "exercises": [
             "s3-carrier-往",
-            "s3-match-1",
-            "three-240-l02",
-            "s3-carrier-還",
+            "s3-match-1-2",
+            "three-212-l02",
+            "three-227-l04",
             "s3-write-a",
-            "three-238-l06",
-            "three-255-l04",
+            "s3-carrier-還",
+            "three-210-l06",
             "s3-carrier-惜",
             "s3-write-b",
-            "three-241-l06"
+            "three-213-l06"
           ]
         },
         {
@@ -2037,34 +2199,34 @@
           ],
           "exercises": [
             "s3-carrier-慕",
-            "three-270-l04",
-            "three-292-l02",
+            "three-243-l04",
+            "three-265-l02",
             "s3-carrier-伸",
-            "three-257-l06",
-            "three-272-l04",
-            "three-258-l06",
-            "three-293-l02j",
-            "three-259-l06",
-            "three-274-l04",
-            "three-260-l06",
-            "three-290-l03"
+            "three-230-l06",
+            "three-245-l04",
+            "three-231-l06",
+            "three-266-l02j",
+            "three-232-l06",
+            "three-247-l04",
+            "three-233-l06",
+            "three-263-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-295-l06",
-            "three-308-l03",
-            "three-296-l06",
-            "three-309-l04",
-            "three-297-l06",
-            "three-310-l02",
-            "three-298-l06",
-            "three-312-l03",
-            "three-313-l04",
-            "three-314-l02",
-            "three-316-l03",
-            "three-317-l04"
+            "three-268-l06",
+            "three-281-l03",
+            "three-269-l06",
+            "three-282-l04",
+            "three-270-l06",
+            "three-283-l02",
+            "three-271-l06",
+            "three-285-l03",
+            "three-286-l04",
+            "three-287-l02",
+            "three-289-l03",
+            "three-290-l04"
           ]
         }
       ]
@@ -2110,14 +2272,14 @@
           "kind": "write",
           "target": "te-kara-to-iu-mono",
           "prompt": {
-            "id": "Katakan: sejak kagumi guru, belajarku terus berkembang.",
-            "en": "Say: ever since admiring my teacher, study has grown."
+            "id": "Katakan: sejak kagumi guru, nilai saya terus berkembang.",
+            "en": "Say: ever since admiring my teacher, my grades have kept growing."
           },
           "accept": [
-            "^(?:せんせい|先生)を(?:したう|慕う)ようになってからというもの(?:べんきょう|勉強)が(?:のびる|伸びる)ように(?:なりました)$"
+            "^(?:せんせい|先生)を(?:したう|慕う)ようになってからというもの(?:せいせき|成績)が(?:のびる|伸びる)ように(?:なりました)$"
           ],
-          "example": "先生を慕うようになってからというもの、勉強が伸びるようになりました",
-          "words": ["teacher", "shitau", "benkyou", "nobiru", "naru-mashita"]
+          "example": "先生を慕うようになってからというもの、成績が伸びるようになりました",
+          "words": ["teacher", "shitau", "seiseki", "nobiru", "naru-mashita"]
         },
         {
           "key": "s4-write-b2",
@@ -2134,194 +2296,76 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["oshii", "shuppatsu-n2", "oufuku"]
+          "words": ["yukisaki", "ijuu", "kikoku"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shain", "okyakusama", "kansha", "kokoro", "taisetsu"],
-          "trains": "ni-seyo",
-          "meaning": {
-            "id": "Baik staf maupun tamu, rasa terima kasih penting.",
-            "en": "Whether staff or guest, gratitude is important."
-          },
-          "tokens": [
-            "社員",
-            "にせよ",
-            "お客様",
-            "にせよ、",
-            "感謝",
-            "の",
-            "心",
-            "が",
-            "大切",
-            "です"
-          ],
-          "distractors": ["近郊"],
-          "key": "four-351-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shikisai"],
-          "jp": "色彩",
-          "choices": [
-            {
-              "id": "tata warna",
-              "en": "color, hue"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
-            }
-          ],
-          "answer": 0,
-          "key": "four-353-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["senden"],
-          "meaning": {
-            "id": "promosi, iklan",
-            "en": "publicity"
-          },
-          "choices": ["宣伝", "進路", "惜しい"],
-          "answer": 0,
-          "key": "four-371-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shinkan", "book", "next-year"],
+          "words": ["shinkan", "next-year"],
           "trains": "to-no-koto-da",
           "meaning": {
             "id": "Menurut kabar, buku terbitan baru keluar tahun depan.",
-            "en": "Word has it the new book comes out next year."
+            "en": "Word has it the new publication comes out next year."
           },
-          "tokens": ["新刊", "の", "本", "は", "来年", "にでるとのことです"],
-          "distractors": ["返還"],
-          "key": "four-354-l06"
+          "tokens": ["新刊", "は", "来年", "でるとのことです"],
+          "distractors": ["おうふく"],
+          "key": "four-321-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["denpa"],
-          "jp": "伝播",
+          "words": ["seidai"],
+          "jp": "せいだい",
           "choices": [
             {
-              "id": "penyebaran informasi",
-              "en": "propagation, spread"
+              "id": "meriah, megah",
+              "en": "grand, splendid"
             },
             {
-              "id": "arah langkah masa depan",
-              "en": "future path"
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
             },
             {
-              "id": "pulang-pergi",
-              "en": "round trip"
+              "id": "pindah menetap",
+              "en": "relocating, migration"
             }
           ],
           "answer": 0,
-          "key": "four-356-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["keiji"],
-          "jp": "掲示",
-          "choices": [
-            {
-              "id": "papan pengumuman",
-              "en": "notice, bulletin"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "pengembalian",
-              "en": "return, restoration"
-            }
-          ],
-          "answer": 0,
-          "key": "four-352-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokohama", "kiji", "magazine", "keisai"],
-          "trains": "to-no-koto-da",
-          "meaning": {
-            "id": "Katanya artikel Yokohama dimuat di majalah.",
-            "en": "I heard the Yokohama article will run in a magazine."
-          },
-          "tokens": ["横浜", "の", "記事", "が", "雑誌", "に", "掲載", "されるとのことです"],
-          "distractors": ["近郊"],
-          "alternatives": [
-            ["雑誌", "に", "横浜", "の", "記事", "が", "掲載", "されるとのことです"]
-          ],
-          "key": "four-374-l06"
+          "key": "four-323-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["wadai"],
+          "words": ["tabidachi"],
           "meaning": {
-            "id": "topik pembicaraan",
-            "en": "topic of talk"
+            "id": "keberangkatan baru",
+            "en": "setting off on a journey"
           },
-          "choices": ["話題", "進路", "返還"],
+          "choices": ["旅立ち", "帰国", "いじゅう"],
           "answer": 0,
-          "key": "four-375-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["dokusha"],
-          "jp": "読者",
-          "choices": [
-            {
-              "id": "pembaca",
-              "en": "reader"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
-            }
-          ],
-          "answer": 0,
-          "key": "four-397-l03"
+          "key": "four-341-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["keiji"],
-          "jp": "掲示",
+          "words": ["kinenhin"],
+          "jp": "記念品",
           "choices": [
             {
-              "id": "papan pengumuman",
-              "en": "notice, bulletin"
+              "id": "cenderamata",
+              "en": "keepsake, souvenir"
+            },
+            {
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
             },
             {
               "id": "arah langkah masa depan",
               "en": "future path"
-            },
-            {
-              "id": "pengembalian",
-              "en": "return, restoration"
             }
           ],
           "answer": 0,
-          "key": "four-399-l02"
+          "key": "four-326-l02"
         },
         {
           "kind": "drill",
@@ -2342,51 +2386,102 @@
             "話す",
             "べきです"
           ],
-          "distractors": ["近郊"],
-          "key": "four-376-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kankou-book"],
-          "meaning": {
-            "id": "liputan wawancara",
-            "en": "news gathering"
-          },
-          "choices": ["しゅざい", "進路", "返還"],
-          "answer": 0,
-          "key": "four-377-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["henkan"],
-          "jp": "返還",
-          "choices": ["返還", "進路", "おうふく"],
-          "answer": 0,
-          "key": "four-400-l02j"
+          "distractors": ["便り"],
+          "key": "four-327-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["senden"],
-          "jp": "宣伝",
+          "words": ["kokyou"],
+          "jp": "故郷",
           "choices": [
             {
-              "id": "promosi, iklan",
-              "en": "publicity"
+              "id": "kampung halaman",
+              "en": "hometown"
             },
             {
-              "id": "arah langkah masa depan",
-              "en": "future path"
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
             },
             {
-              "id": "sayang sekali",
-              "en": "regrettable"
+              "id": "menyambut kedatangan",
+              "en": "meeting on arrival"
             }
           ],
           "answer": 0,
-          "key": "four-402-l03"
+          "key": "four-322-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokohama", "kiji", "magazine", "keisai"],
+          "trains": "to-no-koto-da",
+          "meaning": {
+            "id": "Katanya artikel Yokohama dimuat di majalah.",
+            "en": "I heard the Yokohama article will run in a magazine."
+          },
+          "tokens": ["横浜", "の", "記事", "が", "雑誌", "に", "掲載", "されるとのことです"],
+          "distractors": ["便り"],
+          "alternatives": [
+            ["雑誌", "に", "横浜", "の", "記事", "が", "掲載", "されるとのことです"]
+          ],
+          "key": "four-344-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kisei"],
+          "meaning": {
+            "id": "pulang kampung",
+            "en": "returning to hometown"
+          },
+          "choices": ["きせい", "帰国", "いじゅう"],
+          "answer": 0,
+          "key": "four-345-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["nobiru"],
+          "jp": "伸びる",
+          "choices": [
+            {
+              "id": "tumbuh, berkembang",
+              "en": "to grow, extend"
+            },
+            {
+              "id": "menoleh ke belakang",
+              "en": "to look back"
+            },
+            {
+              "id": "menyampaikan (rendah hati)",
+              "en": "to state (humble)"
+            }
+          ],
+          "answer": 0,
+          "key": "four-367-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["soubetsukai"],
+          "jp": "送別会",
+          "choices": [
+            {
+              "id": "pesta perpisahan",
+              "en": "farewell party"
+            },
+            {
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
+            },
+            {
+              "id": "pindah menetap",
+              "en": "relocating, migration"
+            }
+          ],
+          "answer": 0,
+          "key": "four-369-l02"
         },
         {
           "kind": "drill",
@@ -2399,63 +2494,128 @@
           },
           "tokens": ["報道", "によると、", "てんらんかい", "は", "せいこう", "したとのことです"],
           "distractors": ["おうふく"],
-          "key": "four-378-l06"
+          "key": "four-346-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["madoguchi"],
+          "words": ["furikaeru"],
           "meaning": {
-            "id": "loket layanan",
-            "en": "service counter"
+            "id": "menoleh ke belakang",
+            "en": "to look back"
           },
-          "choices": ["窓口", "進路", "惜しい"],
+          "choices": ["ふりかえる", "承る", "申し上げる"],
           "answer": 0,
-          "key": "four-379-l04"
+          "key": "four-347-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["dokusha"],
-          "jp": "読者",
-          "choices": [
-            {
-              "id": "pembaca",
-              "en": "reader"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
-            }
-          ],
+          "words": ["henkan"],
+          "jp": "返還",
+          "choices": ["返還", "帰国", "行き先"],
           "answer": 0,
-          "key": "four-404-l02"
+          "key": "four-370-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["wadai"],
-          "jp": "話題",
+          "words": ["natsukashii"],
+          "jp": "懐かしい",
           "choices": [
             {
-              "id": "topik pembicaraan",
-              "en": "topic of talk"
+              "id": "penuh kenangan",
+              "en": "nostalgic"
             },
             {
-              "id": "arah langkah masa depan",
-              "en": "future path"
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
             },
             {
-              "id": "pengembalian",
-              "en": "return, restoration"
+              "id": "tempat tujuan",
+              "en": "destination"
             }
           ],
           "answer": 0,
-          "key": "four-407-l03"
+          "key": "four-372-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["okyakusama", "sekkyaku", "practice-n", "every-day"],
+          "trains": "to-areba",
+          "meaning": {
+            "id": "Kalau demi pelanggan, saya latihan melayani setiap hari.",
+            "en": "If it is for customers, I practice serving every day."
+          },
+          "tokens": [
+            "お客様",
+            "のためとあれば、",
+            "接客",
+            "の",
+            "れんしゅう",
+            "を",
+            "毎日",
+            "します"
+          ],
+          "distractors": ["へんきゃく"],
+          "key": "four-348-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["dousoukai"],
+          "meaning": {
+            "id": "reuni sekolah",
+            "en": "class reunion"
+          },
+          "choices": ["同窓会", "帰国", "進路"],
+          "answer": 0,
+          "key": "four-349-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shoukin"],
+          "jp": "賞金",
+          "choices": [
+            {
+              "id": "uang hadiah",
+              "en": "prize money"
+            },
+            {
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
+            },
+            {
+              "id": "tempat tujuan",
+              "en": "destination"
+            }
+          ],
+          "answer": 0,
+          "key": "four-374-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tabidachi"],
+          "jp": "旅立ち",
+          "choices": [
+            {
+              "id": "keberangkatan baru",
+              "en": "setting off on a journey"
+            },
+            {
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
+            },
+            {
+              "id": "pindah menetap",
+              "en": "relocating, migration"
+            }
+          ],
+          "answer": 0,
+          "key": "four-377-l03"
         }
       ],
       "sessions": [
@@ -2464,32 +2624,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-351-l06",
-            "four-353-l02",
+            "four-321-l06",
+            "four-323-l02",
             "s4-write-a",
-            "four-371-l04",
+            "four-341-l04",
             "s4-write-a2",
-            "four-354-l06",
-            "four-356-l02",
-            "four-352-l03",
+            "four-326-l02",
+            "four-327-l06",
+            "four-322-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-374-l06",
-            "four-375-l04",
-            "four-397-l03",
-            "four-399-l02",
-            "four-376-l06",
-            "four-377-l04",
-            "four-400-l02j",
-            "four-402-l03",
-            "four-378-l06",
-            "four-379-l04",
-            "four-404-l02",
-            "four-407-l03"
+            "four-344-l06",
+            "four-345-l04",
+            "four-367-l03",
+            "four-369-l02",
+            "four-346-l06",
+            "four-347-l04",
+            "four-370-l02j",
+            "four-372-l03",
+            "four-348-l06",
+            "four-349-l04",
+            "four-374-l02",
+            "four-377-l03"
           ]
         }
       ]
@@ -2507,14 +2667,14 @@
           "kind": "write",
           "target": "te-kara-to-iu-mono",
           "prompt": {
-            "id": "Katakan: sejak kagumi guru, belajarku terus berkembang.",
-            "en": "Say: ever since admiring my teacher, study has grown."
+            "id": "Katakan: sejak kagumi guru, nilai saya terus berkembang.",
+            "en": "Say: ever since admiring my teacher, my grades have kept growing."
           },
           "accept": [
-            "^(?:せんせい|先生)を(?:したう|慕う)ようになってからというもの(?:べんきょう|勉強)が(?:のびる|伸びる)ように(?:なりました)$"
+            "^(?:せんせい|先生)を(?:したう|慕う)ようになってからというもの(?:せいせき|成績)が(?:のびる|伸びる)ように(?:なりました)$"
           ],
-          "example": "先生を慕うようになってからというもの、勉強が伸びるようになりました",
-          "words": ["teacher", "shitau", "benkyou", "nobiru", "naru-mashita"]
+          "example": "先生を慕うようになってからというもの、成績が伸びるようになりました",
+          "words": ["teacher", "shitau", "seiseki", "nobiru", "naru-mashita"]
         },
         {
           "key": "palm-write-b",
@@ -2543,138 +2703,71 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["company", "sekkyaku", "do-v", "keigo", "hitsuyou"],
-          "trains": "to-shitara",
+          "words": ["safe-na", "hours-time", "kakunin"],
+          "trains": "to-areba",
           "meaning": {
-            "id": "Andaikan melayani tamu di kantor, perlu bahasa hormat.",
-            "en": "Supposing you serve guests at work, use honorifics."
+            "id": "Kalau demi keselamatan, meski makan waktu saya akan periksa.",
+            "en": "If it is for safety, I check even if it takes time."
           },
-          "tokens": [
-            "会社",
-            "で",
-            "接客",
-            "を",
-            "する",
-            "としたら、",
-            "敬語",
-            "が",
-            "必要",
-            "です"
-          ],
-          "distractors": ["進路"],
-          "key": "palm-418-l06"
+          "tokens": ["安全", "のためとあれば、", "時間", "をかけても", "確認", "します"],
+          "distractors": ["へんきゃく"],
+          "key": "palm-388-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kankou-book"],
-          "jp": "しゅざい",
+          "words": ["kisei"],
+          "jp": "きせい",
           "choices": [
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "pulang kampung",
+              "en": "returning to hometown"
             },
             {
-              "id": "arah langkah masa depan",
-              "en": "future path"
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
             },
             {
-              "id": "pengembalian",
-              "en": "return, restoration"
+              "id": "pindah menetap",
+              "en": "relocating, migration"
             }
           ],
           "answer": 0,
-          "key": "palm-428-l03"
+          "key": "palm-398-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["seijitsu"],
+          "words": ["kangei"],
           "meaning": {
-            "id": "tulus, jujur",
-            "en": "sincere"
+            "id": "penyambutan",
+            "en": "welcome"
           },
-          "choices": ["せいじつ", "進路", "懐かしい"],
+          "choices": ["歓迎", "帰国", "進路"],
           "answer": 0,
-          "key": "palm-429-l04"
+          "key": "palm-399-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["senden"],
-          "jp": "宣伝",
+          "words": ["kokyou"],
+          "jp": "故郷",
           "choices": [
             {
-              "id": "promosi, iklan",
-              "en": "publicity"
+              "id": "kampung halaman",
+              "en": "hometown"
             },
             {
-              "id": "arah langkah masa depan",
-              "en": "future path"
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
             },
             {
-              "id": "sayang sekali",
-              "en": "regrettable"
+              "id": "menyambut kedatangan",
+              "en": "meeting on arrival"
             }
           ],
           "answer": 0,
-          "key": "palm-430-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["taiguu", "shain", "doryoku"],
-          "trains": "to-shitara",
-          "meaning": {
-            "id": "Andaikan fasilitas membaik, semangat staf pun naik.",
-            "en": "Supposing benefits improve, staff effort rises too."
-          },
-          "tokens": ["待遇", "がよくなるとしたら、", "社員", "の", "努力", "もふえます"],
-          "distractors": ["進路"],
-          "key": "palm-419-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shuppatsu-n2"],
-          "jp": "進路",
-          "choices": ["進路", "惜しい", "故郷"],
-          "answer": 0,
-          "key": "palm-431-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["madoguchi"],
-          "jp": "窓口",
-          "choices": [
-            {
-              "id": "loket layanan",
-              "en": "service counter"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "sayang sekali",
-              "en": "regrettable"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-433-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ryoushuusho"],
-          "meaning": {
-            "id": "kuitansi",
-            "en": "receipt"
-          },
-          "choices": ["領収書", "進路", "懐かしい"],
-          "answer": 0,
-          "key": "palm-434-l04"
+          "key": "palm-400-l02"
         },
         {
           "kind": "drill",
@@ -2686,8 +2779,77 @@
             "en": "Assuming inquiries are many, response staff is short."
           },
           "tokens": ["問い合わせ", "が", "多い", "とすると、", "対応", "の", "人", "がたりません"],
-          "distractors": ["惜しい"],
-          "key": "palm-420-l06"
+          "distractors": ["かたみち"],
+          "key": "palm-389-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["katamichi"],
+          "jp": "かたみち",
+          "choices": ["かたみち", "帰国", "行き先"],
+          "answer": 0,
+          "key": "palm-401-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["furikaeru"],
+          "jp": "ふりかえる",
+          "choices": [
+            {
+              "id": "menoleh ke belakang",
+              "en": "to look back"
+            },
+            {
+              "id": "menerima (rendah hati)",
+              "en": "to receive, hear (humble)"
+            },
+            {
+              "id": "menyampaikan (rendah hati)",
+              "en": "to state (humble)"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-403-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["jushou"],
+          "meaning": {
+            "id": "menerima penghargaan",
+            "en": "winning an award"
+          },
+          "choices": ["受賞", "帰国", "見送り"],
+          "answer": 0,
+          "key": "palm-404-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["company", "shouchi", "tomorrow", "keikaku", "begin-masu"],
+          "trains": "to-suru-to",
+          "meaning": {
+            "id": "Kalau benar perusahaan setuju, rencana dimulai besok.",
+            "en": "Assuming the company agreed, the plan starts tomorrow."
+          },
+          "tokens": [
+            "会社",
+            "が",
+            "承知",
+            "したとすると、",
+            "明日",
+            "から",
+            "計画",
+            "が",
+            "始まります"
+          ],
+          "distractors": ["便り"],
+          "alternatives": [
+            ["会社", "が", "承知", "したとすると、", "計画", "が", "明日", "から", "始まります"]
+          ],
+          "key": "palm-390-l06"
         }
       ],
       "sessions": [
@@ -2695,17 +2857,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-418-l06",
-            "palm-428-l03",
-            "palm-429-l04",
-            "palm-430-l02",
+            "palm-388-l06",
+            "palm-398-l03",
+            "palm-399-l04",
+            "palm-400-l02",
             "palm-write-b",
-            "palm-419-l06",
-            "palm-431-l02j",
-            "palm-433-l03",
+            "palm-389-l06",
+            "palm-401-l02j",
+            "palm-403-l03",
             "palm-write-b2",
-            "palm-434-l04",
-            "palm-420-l06"
+            "palm-404-l04",
+            "palm-390-l06"
           ]
         }
       ]
@@ -2723,14 +2885,14 @@
           "kind": "write",
           "target": "te-kara-to-iu-mono",
           "prompt": {
-            "id": "Katakan: sejak beli tiket PP, saya sering ke Tokyo.",
-            "en": "Say: ever since buying a round-trip ticket, I visit Tokyo."
+            "id": "Katakan: sejak bekerja di Tokyo, saya terus pulang-pergi setiap hari.",
+            "en": "Say: ever since working in Tokyo, I have been making the round trip daily."
           },
           "accept": [
-            "^(?:おうふく|往復)の(?:じょうしゃけん|乗車券)をかってからというもの(?:とうきょう|東京)へよく(?:いきます|行きます)$"
+            "^(?:とうきょう|東京)で(?:はたらく|働く)ようになってからというもの(?:まいにち|毎日)(?:おうふく|往復)しています$"
           ],
-          "example": "おうふくの乗車券をかってからというもの、東京へよく行きます",
-          "words": ["oufuku", "joushaken", "tokyo", "go-masu"]
+          "example": "東京で働くようになってからというもの、毎日おうふくしています",
+          "words": ["tokyo", "work-v", "every-day", "oufuku"]
         },
         {
           "key": "rev-write-b",
@@ -2775,168 +2937,133 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["oufuku", "henkan", "shitau", "oshii", "shuppatsu-n2"]
+          "words": ["oufuku", "henkan", "shitau", "katamichi"]
+        },
+        {
+          "key": "rev-match-2",
+          "kind": "match",
+          "words": ["henkyaku", "tayori", "oshii", "shuppatsu-n2"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["miokuri", "demukae", "yukisaki", "ijuu", "kikoku"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shinkan"],
+          "words": ["kaisai"],
           "meaning": {
-            "id": "buku terbitan baru",
-            "en": "new publication"
+            "id": "penyelenggaraan acara",
+            "en": "holding an event"
           },
-          "choices": ["新刊", "進路", "旅立ち"],
+          "choices": ["開催", "帰国", "見送り"],
           "answer": 0,
-          "key": "review-454-l04"
+          "key": "review-424-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["wadai"],
-          "jp": "話題",
+          "words": ["nobiru"],
+          "jp": "伸びる",
           "choices": [
             {
-              "id": "topik pembicaraan",
-              "en": "topic of talk"
+              "id": "tumbuh, berkembang",
+              "en": "to grow, extend"
             },
             {
-              "id": "arah langkah masa depan",
-              "en": "future path"
+              "id": "menoleh ke belakang",
+              "en": "to look back"
             },
             {
-              "id": "pengembalian",
-              "en": "return, restoration"
+              "id": "menyampaikan (rendah hati)",
+              "en": "to state (humble)"
             }
           ],
           "answer": 0,
-          "key": "review-456-l02"
+          "key": "review-426-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shouchi", "tomorrow", "keikaku", "begin-masu"],
+          "words": ["company", "keigo", "benkyou"],
+          "trains": "to-areba",
+          "meaning": {
+            "id": "Kalau demi perusahaan, bahasa hormat pun saya pelajari sungguh-sungguh.",
+            "en": "If it is for the company, I will study honorifics hard too."
+          },
+          "tokens": ["会社", "のためとあれば、", "敬語", "もいっしょうけんめい", "勉強", "します"],
+          "distractors": ["便り"],
+          "key": "review-431-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shikiten"],
+          "meaning": {
+            "id": "upacara resmi",
+            "en": "ceremony"
+          },
+          "choices": ["しきてん", "帰国", "いじゅう"],
+          "answer": 0,
+          "key": "review-428-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["natsukashii"],
+          "jp": "懐かしい",
+          "choices": [
+            {
+              "id": "penuh kenangan",
+              "en": "nostalgic"
+            },
+            {
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
+            },
+            {
+              "id": "tempat tujuan",
+              "en": "destination"
+            }
+          ],
+          "answer": 0,
+          "key": "review-430-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ryoukin", "kingaku", "company", "go-v"],
           "trains": "to-suru-to",
           "meaning": {
-            "id": "Kalau benar disetujui, rencana dimulai besok.",
-            "en": "Assuming it was agreed, the plan starts tomorrow."
+            "id": "Kalau benar tarifnya salah, sebaiknya ke kantor.",
+            "en": "If the fee amount is wrong, you should go there."
           },
-          "tokens": ["承知", "したとすると、", "明日", "から", "計画", "が", "始まります"],
-          "distractors": ["おうふく"],
-          "alternatives": [["承知", "したとすると、", "計画", "が", "明日", "から", "始まります"]],
-          "key": "review-461-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["keisai"],
-          "meaning": {
-            "id": "pemuatan artikel",
-            "en": "publication"
-          },
-          "choices": ["掲載", "進路", "懐かしい"],
-          "answer": 0,
-          "key": "review-458-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kankou-book"],
-          "jp": "しゅざい",
-          "choices": [
-            {
-              "id": "liputan wawancara",
-              "en": "news gathering"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "pengembalian",
-              "en": "return, restoration"
-            }
-          ],
-          "answer": 0,
-          "key": "review-460-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["okyakusama", "ukagau-v", "teinei", "keigo", "use-masu"],
-          "trains": "to-shitara",
-          "meaning": {
-            "id": "Andaikan bertanya pada tamu, saya pakai bahasa hormat.",
-            "en": "Supposing I ask a guest, I use polite honorifics."
-          },
-          "tokens": [
-            "お客様",
-            "に",
-            "伺う",
-            "としたら、",
-            "ていねい",
-            "な",
-            "敬語",
-            "を",
-            "使います"
-          ],
-          "distractors": ["慕う"],
-          "key": "review-465-l06"
+          "tokens": ["料金", "の", "金額", "がちがうとすると、", "会社", "へ", "行く", "べきです"],
+          "distractors": ["便り"],
+          "key": "review-435-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["seijitsu"],
-          "jp": "せいじつ",
+          "words": ["dousoukai"],
+          "jp": "同窓会",
           "choices": [
             {
-              "id": "tulus, jujur",
-              "en": "sincere"
+              "id": "reuni sekolah",
+              "en": "class reunion"
+            },
+            {
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
             },
             {
               "id": "arah langkah masa depan",
               "en": "future path"
-            },
-            {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
             }
           ],
           "answer": 0,
-          "key": "review-455-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kiji"],
-          "meaning": {
-            "id": "artikel berita",
-            "en": "article"
-          },
-          "choices": ["記事", "進路", "返還"],
-          "answer": 0,
-          "key": "review-462-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["madoguchi"],
-          "jp": "窓口",
-          "choices": [
-            {
-              "id": "loket layanan",
-              "en": "service counter"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "sayang sekali",
-              "en": "regrettable"
-            }
-          ],
-          "answer": 0,
-          "key": "review-464-l02"
+          "key": "review-425-l03"
         }
       ],
       "sessions": [
@@ -2945,18 +3072,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-454-l04",
-            "review-456-l02",
-            "review-461-l06",
+            "review-424-l04",
+            "review-426-l02",
+            "review-431-l06",
             "rev-write-b",
-            "review-458-l04",
-            "review-460-l02",
-            "review-465-l06",
+            "rev-match-2",
+            "review-428-l04",
+            "review-430-l02",
             "rev-write-a2",
-            "review-455-l03",
+            "review-435-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-462-l04",
-            "review-464-l02"
+            "review-425-l03"
           ]
         }
       ]

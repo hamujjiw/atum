@@ -2,8 +2,8 @@
   "id": "paw-182",
   "prev": "paw-181",
   "title": {
-    "id": "Siaga cuaca teluk",
-    "en": "Bay weather alert"
+    "id": "Warisan & gaya hidup",
+    "en": "Heritage & lifestyle"
   },
   "words": [
     {
@@ -34,6 +34,42 @@
       "spellings": ["発見"]
     },
     {
+      "key": "seiki",
+      "jp": "せいき",
+      "meaning": {
+        "id": "abad",
+        "en": "century"
+      },
+      "spellings": ["世紀"]
+    },
+    {
+      "key": "nendai",
+      "jp": "ねんだい",
+      "meaning": {
+        "id": "era, kurun waktu",
+        "en": "era, decade"
+      },
+      "spellings": ["年代"]
+    },
+    {
+      "key": "chuusei",
+      "jp": "ちゅうせい",
+      "meaning": {
+        "id": "abad pertengahan",
+        "en": "Middle Ages"
+      },
+      "spellings": ["中世"]
+    },
+    {
+      "key": "senzo",
+      "jp": "せんぞ",
+      "meaning": {
+        "id": "leluhur",
+        "en": "ancestor"
+      },
+      "spellings": ["先祖"]
+    },
+    {
       "key": "soushoku",
       "jp": "そうしょく",
       "meaning": {
@@ -59,6 +95,33 @@
         "en": "mirror"
       },
       "spellings": ["鏡"]
+    },
+    {
+      "key": "ishou",
+      "jp": "いしょう",
+      "meaning": {
+        "id": "kostum, busana",
+        "en": "costume, attire"
+      },
+      "spellings": ["衣装"]
+    },
+    {
+      "key": "sode",
+      "jp": "そで",
+      "meaning": {
+        "id": "lengan baju",
+        "en": "sleeve"
+      },
+      "spellings": ["袖"]
+    },
+    {
+      "key": "yubiwa",
+      "jp": "ゆびわ",
+      "meaning": {
+        "id": "cincin",
+        "en": "finger ring"
+      },
+      "spellings": ["指輪"]
     }
   ],
   "carriers": [
@@ -94,7 +157,7 @@
     }
   ],
   "patterns": {
-    "amari": {
+    "no-amari": {
       "title": "Nのあまり",
       "reason": {
         "id": "Pakai Nのあまり untuk akibat ekstrem yang terjadi karena perasaan terlalu meluap-luap.",
@@ -121,10 +184,13 @@
           "words": ["tou-tower", "hakken"]
         },
         {
-          "words": ["kiso"]
+          "words": ["kiso", "seiki", "nendai"]
         },
         {
-          "pattern": "amari",
+          "words": ["chuusei", "senzo"]
+        },
+        {
+          "pattern": "no-amari",
           "title": "Nのあまり",
           "body": {
             "id": "Terharu: 感動[のあまり]\nSenang: うれしさ[のあまり]",
@@ -132,21 +198,21 @@
           },
           "examples": [
             {
-              "pattern": "amari",
+              "pattern": "no-amari",
               "words": ["kandou", "tou-tower", "word-n"],
               "jp": "感動のあまり、塔のまえで言葉がでませんでした",
               "meaning": {
-                "id": "Karena terlalu haru, saya tak bisa berkata-kata.",
-                "en": "Overwhelmed by emotion, I stood speechless there."
+                "id": "Karena terlalu haru, saya terdiam di depan menara.",
+                "en": "Overwhelmed by emotion, I was speechless in front of the tower."
               }
             },
             {
-              "pattern": "amari",
-              "words": ["hakken", "kekka", "friend"],
-              "jp": "うれしさのあまり、発見のけっかを友達にはなしました",
+              "pattern": "no-amari",
+              "words": ["hakken"],
+              "jp": "うれしさのあまり、発見をきいておもわずなみだがでました",
               "meaning": {
-                "id": "Karena terlalu senang, saya ceritakan penemuan itu.",
-                "en": "Out of sheer joy, I told my friend the discovery."
+                "id": "Karena terlalu senang dengar penemuan itu, air mata menetes.",
+                "en": "Out of sheer joy at hearing the discovery, tears welled up."
               }
             }
           ],
@@ -160,10 +226,10 @@
         {
           "key": "s3-write-1",
           "kind": "write",
-          "target": "amari",
+          "target": "no-amari",
           "prompt": {
-            "id": "Katakan: karena terlalu haru, saya tak bisa berkata-kata.",
-            "en": "Say: overwhelmed by emotion, I stood speechless there."
+            "id": "Katakan: karena terlalu haru, saya terdiam di depan menara.",
+            "en": "Say: overwhelmed by emotion, I was speechless in front of the tower."
           },
           "accept": [
             "^(?:かんどう|感動)のあまり(?:とう|塔)のまえで(?:ことば|言葉)がでませんでした$"
@@ -174,21 +240,19 @@
         {
           "key": "s3-write-2",
           "kind": "write",
-          "target": "amari",
+          "target": "no-amari",
           "prompt": {
-            "id": "Katakan: karena terlalu senang, saya ceritakan penemuan itu.",
-            "en": "Say: out of sheer joy, I told my friend the discovery."
+            "id": "Katakan: karena terlalu senang dengar penemuan itu, air mata menetes.",
+            "en": "Say: out of sheer joy at hearing the discovery, tears welled up."
           },
-          "accept": [
-            "^うれしさのあまり(?:はっけん|発見)の(?:けっか|結果)を(?:ともだち|友だち|友達)にはなしました$"
-          ],
-          "example": "うれしさのあまり、発見のけっかを友達にはなしました",
-          "words": ["hakken", "kekka", "friend"]
+          "accept": ["^うれしさのあまり(?:はっけん|発見)をきいておもわずなみだがでました$"],
+          "example": "うれしさのあまり、発見をきいておもわずなみだがでました",
+          "words": ["hakken"]
         },
         {
           "key": "s3-write-3",
           "kind": "write",
-          "target": "amari",
+          "target": "no-amari",
           "prompt": {
             "id": "Katakan: karena terlalu sedih, hati sakit di depan prasasti.",
             "en": "Say: out of grief, my heart ached before the monument."
@@ -200,7 +264,7 @@
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["tou-tower", "kiso", "hakken"]
+          "words": ["tou-tower", "kiso", "hakken", "seiki"]
         },
         {
           "kind": "drill",
@@ -217,8 +281,8 @@
               "en": "discovery"
             },
             {
-              "id": "kesyogunan",
-              "en": "shogunate"
+              "id": "penguasa feodal",
+              "en": "feudal lord"
             }
           ],
           "answer": 0,
@@ -239,8 +303,8 @@
               "en": "tower"
             },
             {
-              "id": "kesyogunan",
-              "en": "shogunate"
+              "id": "penguasa feodal",
+              "en": "feudal lord"
             }
           ],
           "answer": 0,
@@ -254,27 +318,27 @@
             "id": "prasasti batu",
             "en": "stone monument"
           },
-          "choices": ["石碑", "発見", "幕府"],
+          "choices": ["石碑", "発見", "大名"],
           "answer": 0,
           "key": "one-05-l04"
         },
         {
           "key": "one-06-l05",
           "kind": "match",
-          "words": ["koori", "bousai", "shinrai", "sekihi"]
+          "words": ["hinanjo", "keikai", "bichiku", "sekihi"]
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["giron", "meeting-n", "kaiketsu", "owarimashita"],
+          "words": ["long", "koushou", "keiyaku", "shippai", "owarimashita"],
           "trains": "ageku",
           "meaning": {
-            "id": "Usai debat lama, rapat berakhir tanpa solusi.",
-            "en": "After long debate, the meeting ended unresolved."
+            "id": "Usai rundingan panjang, ujung-ujungnya kontrak gagal.",
+            "en": "After long talks, the contract ended in failure."
           },
-          "before": "議論の",
-          "after": "、会議は解決せずに終わりました",
-          "choices": ["あげく", "かわりに", "ついでに"],
+          "before": "長いこうしょうの",
+          "after": "、契約は失敗に終わりました",
+          "choices": ["あげく", "とおりに", "かわりに"],
           "answer": 0,
           "key": "one-08-l09"
         },
@@ -293,8 +357,8 @@
               "en": "tower"
             },
             {
-              "id": "kesyogunan",
-              "en": "shogunate"
+              "id": "penguasa feodal",
+              "en": "feudal lord"
             }
           ],
           "answer": 0,
@@ -303,17 +367,30 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["doryoku", "bunkazai", "tenji", "make-mashita"],
+          "words": ["doryoku", "bunkazai", "tenji"],
           "trains": "sue-ni",
           "meaning": {
-            "id": "Setelah usaha panjang, pameran cagar budaya dibuat.",
-            "en": "After long effort, a heritage exhibit was made."
+            "id": "Setelah usaha panjang, pameran cagar budaya dibuka.",
+            "en": "After long effort, a heritage exhibit was opened."
           },
           "before": "努力の",
-          "after": "、文化財の展示を作りました",
-          "choices": ["すえに", "とおりに", "くせに"],
+          "after": "、文化財の展示をひらきました",
+          "choices": ["すえに", "かわりに", "わりに"],
           "answer": 0,
           "key": "one-13-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kandou", "tou-tower", "word-n"],
+          "trains": "no-amari",
+          "meaning": {
+            "id": "Karena terlalu haru, saya terdiam di depan menara.",
+            "en": "Overwhelmed by emotion, I was speechless in front of the tower."
+          },
+          "tokens": ["感動", "のあまり、", "塔", "のまえで", "言葉", "がでませんでした"],
+          "distractors": ["ほじょ"],
+          "key": "one-02-l06"
         },
         {
           "kind": "drill",
@@ -326,12 +403,12 @@
               "en": "foundation"
             },
             {
-              "id": "penemuan",
-              "en": "discovery"
+              "id": "era, kurun waktu",
+              "en": "era, decade"
             },
             {
-              "id": "kesyogunan",
-              "en": "shogunate"
+              "id": "penemuan",
+              "en": "discovery"
             }
           ],
           "answer": 0,
@@ -339,15 +416,47 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["tou-tower"],
-          "meaning": {
-            "id": "menara",
-            "en": "tower"
-          },
-          "choices": ["塔", "きそ", "発見"],
+          "type": "L02",
+          "words": ["seiki"],
+          "jp": "せいき",
+          "choices": [
+            {
+              "id": "abad",
+              "en": "century"
+            },
+            {
+              "id": "era, kurun waktu",
+              "en": "era, decade"
+            },
+            {
+              "id": "dasar, fondasi",
+              "en": "foundation"
+            }
+          ],
           "answer": 0,
-          "key": "one-41-l04"
+          "key": "one-27-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["nendai"],
+          "jp": "年代",
+          "choices": [
+            {
+              "id": "era, kurun waktu",
+              "en": "era, decade"
+            },
+            {
+              "id": "abad",
+              "en": "century"
+            },
+            {
+              "id": "menara",
+              "en": "tower"
+            }
+          ],
+          "answer": 0,
+          "key": "one-28-l03"
         },
         {
           "kind": "drill",
@@ -360,7 +469,37 @@
           },
           "tokens": ["議論", "のすえに、", "石碑", "を", "遺産", "としてまもることにきめました"],
           "distractors": ["塔"],
-          "key": "one-27-l06"
+          "key": "one-30-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nendai"],
+          "meaning": {
+            "id": "era, kurun waktu",
+            "en": "era, decade"
+          },
+          "choices": ["年代", "せいき", "塔"],
+          "answer": 0,
+          "key": "one-29-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kandou", "tou-tower", "word-n"],
+          "trains": "no-amari",
+          "jp": "感動のあまり、塔のまえで言葉がでませんでした",
+          "meaning": {
+            "id": "Karena terlalu haru, saya terdiam di depan menara.",
+            "en": "Overwhelmed by emotion, I was speechless in front of the tower."
+          },
+          "decoys": [
+            {
+              "id": "pencapaian",
+              "en": "achievement"
+            }
+          ],
+          "key": "one-31-l06j"
         },
         {
           "kind": "drill",
@@ -373,39 +512,9 @@
           },
           "before": "災害のひがいは見る",
           "after": "",
-          "choices": ["にたえません", "くせに", "ばかりに"],
+          "choices": ["にたえません", "つもりです", "べきです"],
           "answer": 0,
-          "key": "one-40-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kandou", "tou-tower", "word-n"],
-          "trains": "amari",
-          "jp": "感動のあまり、塔のまえで言葉がでませんでした",
-          "meaning": {
-            "id": "Karena terlalu haru, saya tak bisa berkata-kata.",
-            "en": "Overwhelmed by emotion, I stood speechless there."
-          },
-          "decoys": [
-            {
-              "id": "mata uang",
-              "en": "currency"
-            }
-          ],
-          "key": "one-28-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hakken"],
-          "meaning": {
-            "id": "penemuan",
-            "en": "discovery"
-          },
-          "choices": ["発見", "きそ", "塔"],
-          "answer": 0,
-          "key": "one-44-l04"
+          "key": "one-43-l09"
         },
         {
           "kind": "drill",
@@ -427,70 +536,102 @@
             "終わりました"
           ],
           "distractors": ["塔"],
-          "key": "one-29-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["saigai", "higai", "watch-te"],
-          "trains": "te-naranai",
-          "meaning": {
-            "id": "Melihat kerusakan bencana, saya merasa sangat sedih.",
-            "en": "Seeing disaster damage, I feel unbearably sad."
-          },
-          "before": "災害のひがいを見て、かなしくて",
-          "after": "",
-          "choices": ["なりません", "かまいません", "いけません"],
-          "answer": 0,
-          "key": "one-43-l09"
+          "key": "one-32-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kiso"],
+          "words": ["tou-tower"],
           "meaning": {
-            "id": "dasar, fondasi",
-            "en": "foundation"
+            "id": "menara",
+            "en": "tower"
           },
-          "choices": ["きそ", "発見", "幕府"],
+          "choices": ["塔", "年代", "せいき"],
           "answer": 0,
-          "key": "one-47-l04"
+          "key": "one-44-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["giron", "meeting-n", "kaiketsu", "owarimashita"],
-          "trains": "ageku",
-          "meaning": {
-            "id": "Usai debat lama, rapat berakhir tanpa solusi.",
-            "en": "After long debate, the meeting ended unresolved."
-          },
-          "tokens": ["議論", "のあげく、", "会議", "は", "解決", "せずに", "終わりました"],
-          "distractors": ["発見"],
-          "key": "one-61-l06"
+          "type": "L03",
+          "words": ["chuusei"],
+          "jp": "中世",
+          "choices": [
+            {
+              "id": "abad pertengahan",
+              "en": "Middle Ages"
+            },
+            {
+              "id": "leluhur",
+              "en": "ancestor"
+            },
+            {
+              "id": "menara",
+              "en": "tower"
+            }
+          ],
+          "answer": 0,
+          "key": "one-57-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["senzo"],
+          "jp": "先祖",
+          "choices": [
+            {
+              "id": "leluhur",
+              "en": "ancestor"
+            },
+            {
+              "id": "abad pertengahan",
+              "en": "Middle Ages"
+            },
+            {
+              "id": "abad",
+              "en": "century"
+            }
+          ],
+          "answer": 0,
+          "key": "one-59-l02"
         },
         {
           "key": "one-73-l05",
           "kind": "match",
-          "words": ["tou-tower", "hakken", "kiso", "sekihi"]
+          "words": ["hakken", "kiso", "seiki", "nendai"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hakken"],
+          "meaning": {
+            "id": "penemuan",
+            "en": "discovery"
+          },
+          "choices": ["発見", "先祖", "中世"],
+          "answer": 0,
+          "key": "one-76-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hakken", "kekka", "friend"],
-          "trains": "amari",
-          "jp": "うれしさのあまり、発見のけっかを友達にはなしました",
+          "words": ["giron", "mondai", "kaiketsu", "meeting-n"],
+          "trains": "ageku",
           "meaning": {
-            "id": "Karena terlalu senang, saya ceritakan penemuan itu.",
-            "en": "Out of sheer joy, I told my friend the discovery."
+            "id": "Usai debat lama, rapat berakhir tanpa masalah terpecahkan.",
+            "en": "After long debate, the meeting ended with the issue unresolved."
           },
-          "decoys": [
-            {
-              "id": "mata uang",
-              "en": "currency"
-            }
+          "tokens": [
+            "議論",
+            "のあげく、",
+            "問題",
+            "が",
+            "解決",
+            "せずに",
+            "会議",
+            "がおわりました"
           ],
-          "key": "one-62-l06j"
+          "distractors": ["中世"],
+          "key": "one-61-l06"
         },
         {
           "kind": "drill",
@@ -503,12 +644,12 @@
               "en": "stone monument"
             },
             {
-              "id": "dasar, fondasi",
-              "en": "foundation"
+              "id": "leluhur",
+              "en": "ancestor"
             },
             {
-              "id": "menara",
-              "en": "tower"
+              "id": "era, kurun waktu",
+              "en": "era, decade"
             }
           ],
           "answer": 0,
@@ -517,48 +658,74 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["doryoku", "bunkazai", "tenji", "make-mashita"],
+          "words": ["doryoku", "bunkazai", "tenji"],
           "trains": "sue-ni",
           "meaning": {
-            "id": "Setelah usaha panjang, pameran cagar budaya dibuat.",
-            "en": "After long effort, a heritage exhibit was made."
+            "id": "Setelah usaha panjang, pameran cagar budaya dibuka.",
+            "en": "After long effort, a heritage exhibit was opened."
           },
-          "tokens": ["努力", "のすえに、", "文化財", "の", "展示", "を", "作りました"],
-          "distractors": ["遂げる"],
-          "key": "one-63-l06"
+          "tokens": ["努力", "のすえに、", "文化財", "の", "展示", "をひらきました"],
+          "distractors": ["発見"],
+          "key": "one-62-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["isan"],
+          "words": ["chuusei"],
           "meaning": {
-            "id": "warisan sejarah",
-            "en": "heritage"
+            "id": "abad pertengahan",
+            "en": "Middle Ages"
           },
-          "choices": ["遺産", "きそ", "こうしょう"],
+          "choices": ["中世", "先祖", "塔"],
           "answer": 0,
-          "key": "one-76-l04"
+          "key": "one-58-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["budou", "practice-n", "body"],
+          "words": ["kare", "budou", "practice-n", "body"],
           "trains": "ageku",
           "meaning": {
             "id": "Usai latihan bela diri berlebih, badannya cedera.",
-            "en": "After overdoing martial arts, he hurt his body."
+            "en": "After overdoing martial arts training, he hurt his body."
           },
           "tokens": [
-            "むりな",
+            "彼",
+            "は",
             "武道",
-            "の",
+            "のむりな",
             "れんしゅう",
             "のあげく、",
             "体",
             "をいためてしまいました"
           ],
-          "distractors": ["達成"],
-          "key": "one-65-l06"
+          "distractors": ["発見"],
+          "key": "one-63-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["senzo"],
+          "meaning": {
+            "id": "leluhur",
+            "en": "ancestor"
+          },
+          "choices": ["先祖", "中世", "せいき"],
+          "answer": 0,
+          "key": "one-60-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["saigai", "town", "heion"],
+          "trains": "te-yamanai",
+          "meaning": {
+            "id": "Usai bencana, saya terus berharap kota tenang.",
+            "en": "After the disaster, I endlessly wish for town peace."
+          },
+          "tokens": ["災害", "のあと、", "町", "の", "へいおん", "をのぞんでやみません"],
+          "distractors": ["中世"],
+          "key": "one-64-l06"
         },
         {
           "kind": "drill",
@@ -571,84 +738,16 @@
               "en": "stone monument"
             },
             {
-              "id": "dasar, fondasi",
-              "en": "foundation"
+              "id": "leluhur",
+              "en": "ancestor"
             },
             {
-              "id": "menara",
-              "en": "tower"
+              "id": "era, kurun waktu",
+              "en": "era, decade"
             }
           ],
           "answer": 0,
           "key": "one-77-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["iseki"],
-          "meaning": {
-            "id": "situs purbakala",
-            "en": "historic ruins"
-          },
-          "choices": ["遺跡", "きそ", "発見"],
-          "answer": 0,
-          "key": "one-81-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["isan"],
-          "jp": "遺産",
-          "choices": [
-            {
-              "id": "warisan sejarah",
-              "en": "heritage"
-            },
-            {
-              "id": "dasar, fondasi",
-              "en": "foundation"
-            },
-            {
-              "id": "perundingan",
-              "en": "negotiation"
-            }
-          ],
-          "answer": 0,
-          "key": "one-80-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kiso"],
-          "jp": "きそ",
-          "choices": [
-            {
-              "id": "dasar, fondasi",
-              "en": "foundation"
-            },
-            {
-              "id": "penemuan",
-              "en": "discovery"
-            },
-            {
-              "id": "kesyogunan",
-              "en": "shogunate"
-            }
-          ],
-          "answer": 0,
-          "key": "one-82-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bunkazai"],
-          "meaning": {
-            "id": "cagar budaya",
-            "en": "cultural property"
-          },
-          "choices": ["文化財", "きそ", "こうしょう"],
-          "answer": 0,
-          "key": "one-86-l04"
         }
       ],
       "sessions": [
@@ -658,7 +757,7 @@
               "words": ["tou-tower", "hakken"]
             },
             {
-              "pattern": "amari",
+              "pattern": "no-amari",
               "title": "Nのあまり",
               "body": {
                 "id": "Terharu: 感動[のあまり]\nSenang: うれしさ[のあまり]",
@@ -666,21 +765,21 @@
               },
               "examples": [
                 {
-                  "pattern": "amari",
+                  "pattern": "no-amari",
                   "words": ["kandou", "tou-tower", "word-n"],
                   "jp": "感動のあまり、塔のまえで言葉がでませんでした",
                   "meaning": {
-                    "id": "Karena terlalu haru, saya tak bisa berkata-kata.",
-                    "en": "Overwhelmed by emotion, I stood speechless there."
+                    "id": "Karena terlalu haru, saya terdiam di depan menara.",
+                    "en": "Overwhelmed by emotion, I was speechless in front of the tower."
                   }
                 },
                 {
-                  "pattern": "amari",
-                  "words": ["hakken", "kekka", "friend"],
-                  "jp": "うれしさのあまり、発見のけっかを友達にはなしました",
+                  "pattern": "no-amari",
+                  "words": ["hakken"],
+                  "jp": "うれしさのあまり、発見をきいておもわずなみだがでました",
                   "meaning": {
-                    "id": "Karena terlalu senang, saya ceritakan penemuan itu.",
-                    "en": "Out of sheer joy, I told my friend the discovery."
+                    "id": "Karena terlalu senang dengar penemuan itu, air mata menetes.",
+                    "en": "Out of sheer joy at hearing the discovery, tears welled up."
                   }
                 }
               ],
@@ -699,44 +798,49 @@
             "one-08-l09",
             "one-09-l03",
             "s3-write-2",
-            "one-13-l09"
+            "one-13-l09",
+            "one-02-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["kiso"]
+              "words": ["kiso", "seiki", "nendai"]
             }
           ],
           "exercises": [
             "one-26-l03",
+            "one-27-l02",
+            "one-28-l03",
             "s3-match-1",
-            "one-41-l04",
             "s3-write-3",
-            "one-27-l06",
-            "one-40-l09",
-            "one-28-l06j",
-            "one-44-l04",
-            "one-29-l06",
+            "one-30-l06",
+            "one-29-l04",
+            "one-31-l06j",
             "one-43-l09",
-            "one-47-l04"
+            "one-32-l06",
+            "one-44-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["chuusei", "senzo"]
+            }
+          ],
           "exercises": [
-            "one-61-l06",
+            "one-57-l03",
+            "one-59-l02",
             "one-73-l05",
-            "one-62-l06j",
-            "one-75-l03",
-            "one-63-l06",
             "one-76-l04",
-            "one-65-l06",
-            "one-77-l02",
-            "one-81-l04",
-            "one-80-l03",
-            "one-82-l02",
-            "one-86-l04"
+            "one-61-l06",
+            "one-75-l03",
+            "one-62-l06",
+            "one-58-l04",
+            "one-63-l06",
+            "one-60-l04",
+            "one-64-l06",
+            "one-77-l02"
           ]
         }
       ]
@@ -752,7 +856,10 @@
           "words": ["ifuku", "kagami"]
         },
         {
-          "words": ["soushoku"]
+          "words": ["soushoku", "ishou", "sode"]
+        },
+        {
+          "words": ["yubiwa"]
         },
         {
           "pattern": "kiri",
@@ -829,7 +936,7 @@
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["soushoku", "ifuku", "kagami"]
+          "words": ["soushoku", "ifuku", "kagami", "ishou", "sode", "yubiwa"]
         },
         {
           "kind": "drill",
@@ -846,34 +953,24 @@
               "en": "mirror"
             },
             {
-              "id": "kesyogunan",
-              "en": "shogunate"
+              "id": "abad",
+              "en": "century"
             }
           ],
           "answer": 0,
-          "key": "two-117-l03"
+          "key": "two-105-l03"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["isan"],
-          "jp": "遺産",
-          "choices": [
-            {
-              "id": "warisan sejarah",
-              "en": "heritage"
-            },
-            {
-              "id": "cermin",
-              "en": "mirror"
-            },
-            {
-              "id": "kesyogunan",
-              "en": "shogunate"
-            }
-          ],
+          "type": "L04",
+          "words": ["kiso"],
+          "meaning": {
+            "id": "dasar, fondasi",
+            "en": "foundation"
+          },
+          "choices": ["きそ", "鏡", "先祖"],
           "answer": 0,
-          "key": "two-121-l02"
+          "key": "two-109-l04"
         },
         {
           "kind": "drill",
@@ -890,17 +987,17 @@
               "en": "clothing"
             },
             {
-              "id": "menara",
-              "en": "tower"
+              "id": "era, kurun waktu",
+              "en": "era, decade"
             }
           ],
           "answer": 0,
-          "key": "two-119-l03"
+          "key": "two-107-l03"
         },
         {
-          "key": "two-122-l05",
+          "key": "two-110-l05",
           "kind": "match",
-          "words": ["tou-tower", "hakken", "kiso", "ifuku"]
+          "words": ["nendai", "chuusei", "senzo", "ifuku"]
         },
         {
           "kind": "drill",
@@ -917,22 +1014,22 @@
               "en": "mirror"
             },
             {
-              "id": "kesyogunan",
-              "en": "shogunate"
+              "id": "abad",
+              "en": "century"
             }
           ],
           "answer": 0,
-          "key": "two-126-l02"
+          "key": "two-114-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["iseki"],
-          "jp": "遺跡",
+          "words": ["seiki"],
+          "jp": "せいき",
           "choices": [
             {
-              "id": "situs purbakala",
-              "en": "historic ruins"
+              "id": "abad",
+              "en": "century"
             },
             {
               "id": "cermin",
@@ -944,29 +1041,42 @@
             }
           ],
           "answer": 0,
-          "key": "two-125-l03"
+          "key": "two-113-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kagami", "room"],
+          "trains": "kiri",
+          "meaning": {
+            "id": "Cermin itu sejak ditaruh di kamar tak dipakai.",
+            "en": "Since putting the mirror in the room, it sits unused."
+          },
+          "tokens": ["鏡", "は", "部屋", "においたきり、つかっていません"],
+          "distractors": ["きそ"],
+          "key": "two-108-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["bunkazai"],
-          "jp": "文化財",
+          "words": ["kiso"],
+          "jp": "きそ",
           "choices": [
             {
-              "id": "cagar budaya",
-              "en": "cultural property"
+              "id": "dasar, fondasi",
+              "en": "foundation"
             },
             {
               "id": "cermin",
               "en": "mirror"
             },
             {
-              "id": "kesyogunan",
-              "en": "shogunate"
+              "id": "leluhur",
+              "en": "ancestor"
             }
           ],
           "answer": 0,
-          "key": "two-134-l02"
+          "key": "two-118-l02"
         },
         {
           "kind": "drill",
@@ -979,16 +1089,60 @@
               "en": "decoration"
             },
             {
-              "id": "cermin",
-              "en": "mirror"
+              "id": "lengan baju",
+              "en": "sleeve"
             },
             {
-              "id": "kesyogunan",
-              "en": "shogunate"
+              "id": "abad pertengahan",
+              "en": "Middle Ages"
             }
           ],
           "answer": 0,
-          "key": "two-142-l03"
+          "key": "two-130-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ishou"],
+          "jp": "衣装",
+          "choices": [
+            {
+              "id": "kostum, busana",
+              "en": "costume, attire"
+            },
+            {
+              "id": "lengan baju",
+              "en": "sleeve"
+            },
+            {
+              "id": "pakaian",
+              "en": "clothing"
+            }
+          ],
+          "answer": 0,
+          "key": "two-132-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sode"],
+          "jp": "そで",
+          "choices": [
+            {
+              "id": "lengan baju",
+              "en": "sleeve"
+            },
+            {
+              "id": "kostum, busana",
+              "en": "costume, attire"
+            },
+            {
+              "id": "pakaian",
+              "en": "clothing"
+            }
+          ],
+          "answer": 0,
+          "key": "two-134-l03"
         },
         {
           "kind": "drill",
@@ -998,31 +1152,34 @@
             "id": "pakaian",
             "en": "clothing"
           },
-          "choices": ["衣服", "装飾", "塔"],
+          "choices": ["衣服", "そで", "先祖"],
           "answer": 0,
-          "key": "two-156-l04"
+          "key": "two-149-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["bunkazai"],
-          "jp": "文化財",
-          "choices": [
-            {
-              "id": "cagar budaya",
-              "en": "cultural property"
-            },
-            {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
-            },
-            {
-              "id": "menara",
-              "en": "tower"
-            }
-          ],
+          "type": "L06",
+          "words": ["kyuujo", "shien", "kansha"],
+          "trains": "ni-taenai",
+          "meaning": {
+            "id": "Saya amat berterima kasih atas dukungan penyelamatan.",
+            "en": "I am deeply grateful for the rescue support."
+          },
+          "tokens": ["救助", "の", "支援", "には", "感謝", "にたえません"],
+          "distractors": ["塔"],
+          "key": "two-136-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["soushoku"],
+          "meaning": {
+            "id": "dekorasi, hiasan",
+            "en": "decoration"
+          },
+          "choices": ["装飾", "そで", "中世"],
           "answer": 0,
-          "key": "two-173-l03"
+          "key": "two-131-l04"
         },
         {
           "kind": "drill",
@@ -1036,61 +1193,23 @@
           },
           "decoys": [
             {
-              "id": "menuntaskan",
-              "en": "to accomplish"
+              "id": "penemuan",
+              "en": "discovery"
             }
           ],
-          "key": "two-144-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kyuujo", "person", "safe-na"],
-          "trains": "te-yamanai",
-          "meaning": {
-            "id": "Saya tiada henti mendoakan tim penyelamat.",
-            "en": "I pray endlessly for the rescue team's safety."
-          },
-          "tokens": ["救助", "の", "人", "の", "安全", "をいのってやみません"],
-          "distractors": ["塔"],
-          "key": "two-143-l06"
+          "key": "two-137-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kagami"],
+          "words": ["ishou"],
           "meaning": {
-            "id": "cermin",
-            "en": "mirror"
+            "id": "kostum, busana",
+            "en": "costume, attire"
           },
-          "choices": ["鏡", "装飾", "発見"],
+          "choices": ["衣装", "そで", "衣服"],
           "answer": 0,
-          "key": "two-158-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kyuujo", "shien", "kandou"],
-          "trains": "ni-taenai",
-          "meaning": {
-            "id": "Saya sungguh terharu atas dukungan penyelamatan.",
-            "en": "I am deeply moved by the rescue support."
-          },
-          "tokens": ["救助", "の", "支援", "には", "感動", "にたえません"],
-          "distractors": ["塔"],
-          "key": "two-145-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["soushoku"],
-          "meaning": {
-            "id": "dekorasi, hiasan",
-            "en": "decoration"
-          },
-          "choices": ["装飾", "鏡", "幕府"],
-          "answer": 0,
-          "key": "two-160-l04"
+          "key": "two-133-l04"
         },
         {
           "kind": "drill",
@@ -1102,8 +1221,76 @@
             "en": "The disaster damage is unbearable to witness."
           },
           "tokens": ["災害", "の", "ひがい", "は", "見る", "にたえません"],
-          "distractors": ["きそ"],
-          "key": "two-147-l06"
+          "distractors": ["塔"],
+          "key": "two-138-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sode"],
+          "meaning": {
+            "id": "lengan baju",
+            "en": "sleeve"
+          },
+          "choices": ["そで", "衣装", "衣服"],
+          "answer": 0,
+          "key": "two-135-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yubiwa"],
+          "jp": "ゆびわ",
+          "choices": [
+            {
+              "id": "cincin",
+              "en": "finger ring"
+            },
+            {
+              "id": "lengan baju",
+              "en": "sleeve"
+            },
+            {
+              "id": "dekorasi, hiasan",
+              "en": "decoration"
+            }
+          ],
+          "answer": 0,
+          "key": "two-158-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kagami"],
+          "meaning": {
+            "id": "cermin",
+            "en": "mirror"
+          },
+          "choices": ["鏡", "ゆびわ", "装飾"],
+          "answer": 0,
+          "key": "two-174-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["isan"],
+          "jp": "遺産",
+          "choices": [
+            {
+              "id": "warisan sejarah",
+              "en": "heritage"
+            },
+            {
+              "id": "cincin",
+              "en": "finger ring"
+            },
+            {
+              "id": "pakaian",
+              "en": "clothing"
+            }
+          ],
+          "answer": 0,
+          "key": "two-175-l02"
         },
         {
           "kind": "drill",
@@ -1115,13 +1302,30 @@
             "en": "I sincerely wish for Yokohama's growth and peace."
           },
           "tokens": ["横浜", "の", "成長", "と", "へいおん", "をのぞんでやみません"],
-          "distractors": ["塔"],
-          "key": "two-175-l06"
+          "distractors": ["衣装"],
+          "key": "two-159-l06"
         },
         {
-          "key": "two-187-l05",
-          "kind": "match",
-          "words": ["ifuku", "kagami", "soushoku", "sekihi"]
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ishou"],
+          "jp": "衣装",
+          "choices": [
+            {
+              "id": "kostum, busana",
+              "en": "costume, attire"
+            },
+            {
+              "id": "cincin",
+              "en": "finger ring"
+            },
+            {
+              "id": "cermin",
+              "en": "mirror"
+            }
+          ],
+          "answer": 0,
+          "key": "two-178-l03"
         },
         {
           "kind": "drill",
@@ -1135,33 +1339,23 @@
           },
           "decoys": [
             {
-              "id": "penemuan",
-              "en": "discovery"
+              "id": "lengan baju",
+              "en": "sleeve"
             }
           ],
-          "key": "two-176-l06j"
+          "key": "two-160-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["koushou"],
-          "jp": "こうしょう",
-          "choices": [
-            {
-              "id": "perundingan",
-              "en": "negotiation"
-            },
-            {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
-            },
-            {
-              "id": "cermin",
-              "en": "mirror"
-            }
-          ],
+          "type": "L04",
+          "words": ["isan"],
+          "meaning": {
+            "id": "warisan sejarah",
+            "en": "heritage"
+          },
+          "choices": ["遺産", "ゆびわ", "衣服"],
           "answer": 0,
-          "key": "two-189-l03"
+          "key": "two-179-l04"
         },
         {
           "kind": "drill",
@@ -1169,86 +1363,12 @@
           "words": ["bousai", "shinrai", "zannen"],
           "trains": "ni-taenai",
           "meaning": {
-            "id": "Hilangnya kepercayaan mitigasi sangat disayangkan.",
-            "en": "Losing trust in disaster safety is deeply sad."
+            "id": "Hilangnya kepercayaan terhadap mitigasi bencana sangat disayangkan.",
+            "en": "Losing trust in disaster prevention is deeply regrettable."
           },
-          "tokens": ["ぼうさい", "の", "信頼", "をうしなったことは", "残念", "にたえません"],
-          "distractors": ["きそ"],
-          "key": "two-177-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["iseki"],
-          "jp": "遺跡",
-          "choices": [
-            {
-              "id": "situs purbakala",
-              "en": "historic ruins"
-            },
-            {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
-            },
-            {
-              "id": "cermin",
-              "en": "mirror"
-            }
-          ],
-          "answer": 0,
-          "key": "two-191-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["doryoku", "bunkazai", "tenji", "make-mashita"],
-          "trains": "sue-ni",
-          "jp": "努力のすえに、文化財の展示を作りました",
-          "meaning": {
-            "id": "Setelah usaha panjang, pameran cagar budaya dibuat.",
-            "en": "After long effort, a heritage exhibit was made."
-          },
-          "decoys": [
-            {
-              "id": "menara",
-              "en": "tower"
-            }
-          ],
-          "key": "two-178-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["koushou"],
-          "meaning": {
-            "id": "perundingan",
-            "en": "negotiation"
-          },
-          "choices": ["こうしょう", "装飾", "鏡"],
-          "answer": 0,
-          "key": "two-190-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["budou"],
-          "jp": "武道",
-          "choices": [
-            {
-              "id": "seni bela diri",
-              "en": "martial arts"
-            },
-            {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
-            },
-            {
-              "id": "dasar, fondasi",
-              "en": "foundation"
-            }
-          ],
-          "answer": 0,
-          "key": "two-194-l03"
+          "tokens": ["ぼうさい", "への", "信頼", "をうしなったことは", "残念", "にたえません"],
+          "distractors": ["ゆびわ"],
+          "key": "two-161-l06"
         },
         {
           "kind": "drill",
@@ -1261,50 +1381,62 @@
               "en": "decoration"
             },
             {
-              "id": "cermin",
-              "en": "mirror"
+              "id": "cincin",
+              "en": "finger ring"
             },
             {
-              "id": "kesyogunan",
-              "en": "shogunate"
+              "id": "leluhur",
+              "en": "ancestor"
             }
           ],
           "answer": 0,
-          "key": "two-196-l02"
+          "key": "two-180-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["bakufu"],
+          "type": "L06",
+          "words": ["akagai", "delicious", "price-n", "expensive"],
+          "trains": "koto-wa-koto-da-ga",
           "meaning": {
-            "id": "kesyogunan",
-            "en": "shogunate"
+            "id": "Kerang merah memang enak sih, tapi harganya mahal.",
+            "en": "Ark shell is tasty indeed, but the price is high."
           },
-          "choices": ["幕府", "装飾", "きそ"],
-          "answer": 0,
-          "key": "two-200-l04"
+          "tokens": [
+            "赤貝",
+            "は",
+            "おいしい",
+            "ことは",
+            "おいしい",
+            "が、",
+            "値段",
+            "が",
+            "高い",
+            "です"
+          ],
+          "distractors": ["そで"],
+          "key": "two-162-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kyuujo"],
-          "jp": "救助",
+          "words": ["iseki"],
+          "jp": "遺跡",
           "choices": [
             {
-              "id": "penyelamatan",
-              "en": "rescue"
+              "id": "situs purbakala",
+              "en": "historic ruins"
             },
             {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
+              "id": "cincin",
+              "en": "finger ring"
             },
             {
-              "id": "penemuan",
-              "en": "discovery"
+              "id": "lengan baju",
+              "en": "sleeve"
             }
           ],
           "answer": 0,
-          "key": "two-203-l03"
+          "key": "two-183-l03"
         }
       ],
       "sessions": [
@@ -1347,52 +1479,57 @@
             }
           ],
           "exercises": [
-            "two-117-l03",
-            "two-121-l02",
-            "two-119-l03",
-            "two-122-l05",
-            "s1-write-1",
-            "two-126-l02",
-            "two-125-l03",
+            "two-105-l03",
+            "two-109-l04",
+            "two-107-l03",
+            "two-110-l05",
             "s1-write-2",
-            "two-134-l02"
+            "two-114-l02",
+            "two-113-l03",
+            "two-108-l06",
+            "two-118-l02",
+            "s1-write-1"
           ]
         },
         {
           "cards": [
             {
-              "words": ["soushoku"]
+              "words": ["soushoku", "ishou", "sode"]
             }
           ],
           "exercises": [
-            "two-142-l03",
-            "s1-match-1",
-            "two-156-l04",
-            "two-173-l03",
-            "two-144-l06j",
+            "two-130-l03",
+            "two-132-l02",
+            "two-134-l03",
+            "two-149-l04",
             "s1-write-3",
-            "two-143-l06",
-            "two-158-l04",
-            "two-145-l06",
-            "two-160-l04",
-            "two-147-l06"
+            "two-136-l06",
+            "two-131-l04",
+            "two-137-l06j",
+            "two-133-l04",
+            "two-138-l06",
+            "two-135-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["yubiwa"]
+            }
+          ],
           "exercises": [
-            "two-175-l06",
-            "two-187-l05",
-            "two-176-l06j",
-            "two-189-l03",
-            "two-177-l06",
-            "two-191-l02",
-            "two-178-l06j",
-            "two-190-l04",
-            "two-194-l03",
-            "two-196-l02",
-            "two-200-l04",
-            "two-203-l03"
+            "two-158-l03",
+            "s1-match-1",
+            "two-174-l04",
+            "two-175-l02",
+            "two-159-l06",
+            "two-178-l03",
+            "two-160-l06j",
+            "two-179-l04",
+            "two-161-l06",
+            "two-180-l02",
+            "two-162-l06",
+            "two-183-l03"
           ]
         }
       ]
@@ -1452,7 +1589,7 @@
         {
           "key": "s3-write-a",
           "kind": "write",
-          "target": "amari",
+          "target": "no-amari",
           "prompt": {
             "id": "Katakan: karena terlalu sedih, hati sakit di depan prasasti.",
             "en": "Say: out of grief, my heart ached before the monument."
@@ -1476,77 +1613,53 @@
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["tou-tower", "kiso", "hakken", "soushoku", "ifuku", "kagami"]
+          "words": ["tou-tower", "kiso", "hakken", "seiki"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["koushou"],
-          "jp": "こうしょう",
+          "words": ["nendai"],
+          "jp": "年代",
           "choices": [
             {
-              "id": "perundingan",
-              "en": "negotiation"
+              "id": "era, kurun waktu",
+              "en": "era, decade"
+            },
+            {
+              "id": "cincin",
+              "en": "finger ring"
             },
             {
               "id": "dekorasi, hiasan",
               "en": "decoration"
-            },
-            {
-              "id": "cermin",
-              "en": "mirror"
             }
           ],
           "answer": 0,
-          "key": "three-233-l02"
+          "key": "three-211-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["budou"],
+          "words": ["seiki"],
           "meaning": {
-            "id": "seni bela diri",
-            "en": "martial arts"
+            "id": "abad",
+            "en": "century"
           },
-          "choices": ["武道", "装飾", "きそ"],
+          "choices": ["せいき", "ゆびわ", "そで"],
           "answer": 0,
-          "key": "three-248-l04"
+          "key": "three-226-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["akagai", "delicious", "price-n", "expensive"],
+          "words": ["yokohama", "sunahama", "pretty", "shiokaze", "strong-a"],
           "trains": "koto-wa-koto-da-ga",
           "meaning": {
-            "id": "Kerang merah memang enak sih, tapi harganya mahal.",
-            "en": "Ark shell is tasty indeed, but the price is high."
+            "id": "Pantai berpasir Yokohama memang indah, tapi angin lautnya kuat.",
+            "en": "Yokohama's sandy beach is pretty, but the sea breeze is strong."
           },
           "tokens": [
-            "赤貝",
-            "は",
-            "おいしい",
-            "ことは",
-            "おいしい",
-            "が、",
-            "値段",
-            "が",
-            "高い",
-            "です"
-          ],
-          "distractors": ["鏡"],
-          "key": "three-231-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hamabe", "sunahama", "pretty", "shiokaze", "strong-a"],
-          "trains": "koto-wa-koto-da-ga",
-          "meaning": {
-            "id": "Pantai berpasir memang indah, tapi anginnya kuat.",
-            "en": "The sandy shore is pretty, but the breeze is strong."
-          },
-          "tokens": [
-            "はまべ",
+            "横浜",
             "の",
             "砂浜",
             "は",
@@ -1560,63 +1673,7 @@
             "です"
           ],
           "distractors": ["発見"],
-          "key": "three-234-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kyuujo"],
-          "meaning": {
-            "id": "penyelamatan",
-            "en": "rescue"
-          },
-          "choices": ["救助", "装飾", "発見"],
-          "answer": 0,
-          "key": "three-264-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["budou"],
-          "jp": "武道",
-          "choices": [
-            {
-              "id": "seni bela diri",
-              "en": "martial arts"
-            },
-            {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
-            },
-            {
-              "id": "dasar, fondasi",
-              "en": "foundation"
-            }
-          ],
-          "answer": 0,
-          "key": "three-288-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["bakufu"],
-          "jp": "幕府",
-          "choices": [
-            {
-              "id": "kesyogunan",
-              "en": "shogunate"
-            },
-            {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
-            },
-            {
-              "id": "dasar, fondasi",
-              "en": "foundation"
-            }
-          ],
-          "answer": 0,
-          "key": "three-286-l03"
+          "key": "three-209-l06"
         },
         {
           "kind": "drill",
@@ -1628,47 +1685,64 @@
             "en": "With a storm warning out, I worry deeply for family."
           },
           "tokens": ["暴風", "の", "警報", "がでて、", "かぞく", "がしんぱいでなりません"],
-          "distractors": ["装飾"],
-          "key": "three-251-l06"
+          "distractors": ["中世"],
+          "key": "three-212-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["heion"],
+          "words": ["yubiwa"],
           "meaning": {
-            "id": "ketenangan, damai",
-            "en": "peace and calm"
+            "id": "cincin",
+            "en": "finger ring"
           },
-          "choices": ["へいおん", "装飾", "衣服"],
+          "choices": ["ゆびわ", "そで", "装飾"],
           "answer": 0,
-          "key": "three-266-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["budou", "practice-n", "body"],
-          "trains": "ageku",
-          "jp": "むりな武道のれんしゅうのあげく、体をいためてしまいました",
-          "meaning": {
-            "id": "Usai latihan bela diri berlebih, badannya cedera.",
-            "en": "After overdoing martial arts, he hurt his body."
-          },
-          "decoys": [
-            {
-              "id": "cermin",
-              "en": "mirror"
-            }
-          ],
-          "key": "three-252-l06j"
+          "key": "three-242-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hakken"],
-          "jp": "発見",
-          "choices": ["発見", "装飾", "鏡"],
+          "words": ["chuusei"],
+          "jp": "中世",
+          "choices": [
+            {
+              "id": "abad pertengahan",
+              "en": "Middle Ages"
+            },
+            {
+              "id": "cincin",
+              "en": "finger ring"
+            },
+            {
+              "id": "pakaian",
+              "en": "clothing"
+            }
+          ],
           "answer": 0,
-          "key": "three-289-l02j"
+          "key": "three-262-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["senzo"],
+          "jp": "先祖",
+          "choices": [
+            {
+              "id": "leluhur",
+              "en": "ancestor"
+            },
+            {
+              "id": "cincin",
+              "en": "finger ring"
+            },
+            {
+              "id": "kostum, busana",
+              "en": "costume, attire"
+            }
+          ],
+          "answer": 0,
+          "key": "three-260-l03"
         },
         {
           "kind": "drill",
@@ -1680,100 +1754,102 @@
             "en": "Seeing disaster damage, I feel unbearably sad."
           },
           "tokens": ["災害", "の", "ひがい", "を", "見て、", "かなしくてなりません"],
-          "distractors": ["衣服"],
-          "key": "three-253-l06"
+          "distractors": ["せいき"],
+          "key": "three-229-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hinan"],
+          "words": ["iseki"],
           "meaning": {
-            "id": "evakuasi, pengungsian",
-            "en": "evacuation"
+            "id": "situs purbakala",
+            "en": "historic ruins"
           },
-          "choices": ["避難", "装飾", "衣服"],
+          "choices": ["遺跡", "ゆびわ", "そで"],
           "answer": 0,
-          "key": "three-268-l04"
+          "key": "three-244-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["not-much", "tv", "watch-masen"],
-          "trains": "amari",
-          "jp": "あまりテレビを見ません",
-          "meaning": {
-            "id": "Saya jarang menonton TV.",
-            "en": "I don't watch much TV."
-          },
-          "decoys": [
-            {
-              "id": "menara",
-              "en": "tower"
-            }
-          ],
-          "key": "three-254-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["heion"],
-          "jp": "へいおん",
-          "choices": [
-            {
-              "id": "ketenangan, damai",
-              "en": "peace and calm"
-            },
-            {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
-            },
-            {
-              "id": "pakaian",
-              "en": "clothing"
-            }
-          ],
-          "answer": 0,
-          "key": "three-291-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shinsen", "food", "eat", "spicy", "dislike-na"],
+          "words": ["spicy", "food", "eat"],
           "trains": "koto-wa-koto-da-ga",
           "meaning": {
-            "id": "Makanan segar sih makan, tapi saya benci pedas.",
-            "en": "I do eat fresh food, but I dislike spicy dishes."
+            "id": "Makanan pedas sih saya makan, tapi tidak bisa makan banyak.",
+            "en": "I do eat spicy food, though I cannot eat a lot."
           },
           "tokens": [
-            "しんせん",
-            "な",
+            "辛い",
             "食べ物",
             "を",
             "食べる",
             "ことは",
             "食べる",
-            "が、",
-            "辛い",
-            "のは",
-            "きらい",
-            "です"
+            "が、たくさんはたべられません"
           ],
-          "distractors": ["きそ"],
-          "key": "three-292-l06"
+          "distractors": ["発見"],
+          "key": "three-230-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hakken"],
+          "jp": "発見",
+          "choices": ["発見", "ゆびわ", "そで"],
+          "answer": 0,
+          "key": "three-263-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kiri", "oki", "boat", "worry-n"],
+          "trains": "te-naranai",
+          "meaning": {
+            "id": "Kabutnya tebal sekali, saya sangat cemas soal kapal di lepas pantai.",
+            "en": "The fog is so thick that I cannot stop worrying about the boats offshore."
+          },
+          "tokens": ["霧", "がこくて、", "沖", "の", "船", "が", "心配", "でなりません"],
+          "distractors": ["塔"],
+          "key": "three-231-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["bunkazai"],
+          "meaning": {
+            "id": "cagar budaya",
+            "en": "cultural property"
+          },
+          "choices": ["文化財", "ゆびわ", "衣服"],
+          "answer": 0,
+          "key": "three-246-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yamashita", "park", "near"],
+          "trains": "mono-nara",
+          "meaning": {
+            "id": "Kalau bisa tinggal dekat Taman Yamashita, mau coba.",
+            "en": "If I could live near Yamashita Park, I'd love to."
+          },
+          "tokens": ["山下", "公園", "の", "近く", "にすめるものなら、すんでみたいです"],
+          "distractors": ["せいき"],
+          "key": "three-232-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hinan"],
-          "jp": "避難",
+          "words": ["isan"],
+          "jp": "遺産",
           "choices": [
             {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
+              "id": "warisan sejarah",
+              "en": "heritage"
             },
             {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
+              "id": "cincin",
+              "en": "finger ring"
             },
             {
               "id": "pakaian",
@@ -1781,180 +1857,205 @@
             }
           ],
           "answer": 0,
-          "key": "three-305-l03"
+          "key": "three-264-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["not-much", "coffee", "drink-masen"],
-          "trains": "amari",
-          "jp": "あまりコーヒーを飲みません",
+          "words": ["sea", "fish"],
+          "trains": "mono-nara",
           "meaning": {
-            "id": "Saya jarang minum kopi.",
-            "en": "I don't drink much coffee."
+            "id": "Kalau bisa menyelam di laut, saya mau lihat ikan.",
+            "en": "If I could dive in the sea, I'd love to see fish."
           },
-          "decoys": [
+          "tokens": ["海", "にもぐれるものなら、", "魚", "をみたいです"],
+          "distractors": ["せいき"],
+          "key": "three-270-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["bunkazai"],
+          "jp": "文化財",
+          "choices": [
+            {
+              "id": "cagar budaya",
+              "en": "cultural property"
+            },
+            {
+              "id": "cincin",
+              "en": "finger ring"
+            },
+            {
+              "id": "pakaian",
+              "en": "clothing"
+            }
+          ],
+          "answer": 0,
+          "key": "three-283-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hayaku", "shippai"],
+          "trains": "mono-wo",
+          "meaning": {
+            "id": "Padahal kalau tadi cepat tanya, takkan gagal.",
+            "en": "If only I had asked earlier, yet I went and failed."
+          },
+          "tokens": ["早く", "きけばよかったものを、", "失敗", "してしまいました"],
+          "distractors": ["きそ"],
+          "key": "three-271-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hakkutsu"],
+          "meaning": {
+            "id": "penggalian arkeologi",
+            "en": "excavation"
+          },
+          "choices": ["はっくつ", "ゆびわ", "衣装"],
+          "answer": 0,
+          "key": "three-284-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ami", "boat"],
+          "trains": "mono-wo",
+          "meaning": {
+            "id": "Padahal kalau jaring dicek, kapal malah pulang begitu saja.",
+            "en": "If only we had checked the net, yet the boat went straight back."
+          },
+          "tokens": ["網", "をしらべればよかったものを、", "船", "はそのままかえってしまいました"],
+          "distractors": ["せいき"],
+          "key": "three-272-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sode"],
+          "jp": "そで",
+          "choices": [
+            {
+              "id": "lengan baju",
+              "en": "sleeve"
+            },
+            {
+              "id": "cincin",
+              "en": "finger ring"
+            },
             {
               "id": "cermin",
               "en": "mirror"
             }
           ],
-          "key": "three-293-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["koori"],
-          "meaning": {
-            "id": "es",
-            "en": "ice"
-          },
-          "choices": ["氷", "装飾", "塔"],
           "answer": 0,
-          "key": "three-306-l04"
+          "key": "three-285-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kaminari", "kiri", "oki", "boat"],
-          "trains": "te-naranai",
+          "words": ["shiokaze", "sunahama", "every-day"],
+          "trains": "mono-nara",
           "meaning": {
-            "id": "Petir dan kabut kuat, saya cemas soal kapal laut.",
-            "en": "Thunder and fog are heavy; I worry for the boats."
+            "id": "Kalau bisa ke pantai berangin, saya mau tiap hari.",
+            "en": "If I could visit the breezy beach, I'd go daily."
           },
-          "tokens": ["雷", "と", "霧", "がつよくて、", "沖", "の", "船", "がしんぱいでなりません"],
-          "distractors": ["装飾"],
-          "key": "three-294-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["bakufu"],
-          "jp": "幕府",
-          "choices": [
-            {
-              "id": "kesyogunan",
-              "en": "shogunate"
-            },
-            {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
-            },
-            {
-              "id": "dasar, fondasi",
-              "en": "foundation"
-            }
-          ],
-          "answer": 0,
-          "key": "three-307-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["not-much", "book", "read-masen"],
-          "trains": "amari",
-          "jp": "あまり本を読みません",
-          "meaning": {
-            "id": "Saya jarang membaca buku.",
-            "en": "I don't read much."
-          },
-          "decoys": [
-            {
-              "id": "menara",
-              "en": "tower"
-            }
-          ],
-          "key": "three-295-l06j"
+          "tokens": ["潮風", "のふく", "砂浜", "へいけるものなら、", "毎日", "いきたいです"],
+          "distractors": ["発見"],
+          "key": "three-273-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["koori"],
-          "jp": "氷",
+          "words": ["hakkutsu"],
+          "jp": "はっくつ",
           "choices": [
             {
-              "id": "es",
-              "en": "ice"
+              "id": "penggalian arkeologi",
+              "en": "excavation"
             },
             {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
+              "id": "cincin",
+              "en": "finger ring"
             },
             {
-              "id": "menara",
-              "en": "tower"
+              "id": "kostum, busana",
+              "en": "costume, attire"
             }
           ],
           "answer": 0,
-          "key": "three-309-l03"
+          "key": "three-287-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["bousai"],
+          "words": ["kinenhi"],
           "meaning": {
-            "id": "mitigasi bencana",
-            "en": "disaster prevention"
+            "id": "monumen peringatan",
+            "en": "memorial monument"
           },
-          "choices": ["ぼうさい", "装飾", "塔"],
+          "choices": ["記念碑", "ゆびわ", "衣服"],
           "answer": 0,
-          "key": "three-310-l04"
+          "key": "three-288-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kyuujo"],
-          "jp": "救助",
+          "words": ["yubiwa"],
+          "jp": "ゆびわ",
           "choices": [
             {
-              "id": "penyelamatan",
-              "en": "rescue"
+              "id": "cincin",
+              "en": "finger ring"
+            },
+            {
+              "id": "lengan baju",
+              "en": "sleeve"
             },
             {
               "id": "dekorasi, hiasan",
               "en": "decoration"
-            },
-            {
-              "id": "penemuan",
-              "en": "discovery"
             }
           ],
           "answer": 0,
-          "key": "three-311-l02"
+          "key": "three-289-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shinrai"],
-          "jp": "信頼",
+          "words": ["koushou"],
+          "jp": "こうしょう",
           "choices": [
             {
-              "id": "kepercayaan",
-              "en": "trust"
+              "id": "perundingan",
+              "en": "negotiation"
             },
             {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
+              "id": "cincin",
+              "en": "finger ring"
             },
             {
-              "id": "pakaian",
-              "en": "clothing"
+              "id": "lengan baju",
+              "en": "sleeve"
             }
           ],
           "answer": 0,
-          "key": "three-317-l03"
+          "key": "three-295-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["akagai"],
+          "words": ["budou"],
           "meaning": {
-            "id": "kerang merah",
-            "en": "ark shell"
+            "id": "seni bela diri",
+            "en": "martial arts"
           },
-          "choices": ["赤貝", "装飾", "きそ"],
+          "choices": ["武道", "ゆびわ", "装飾"],
           "answer": 0,
-          "key": "three-318-l04"
+          "key": "three-296-l04"
         }
       ],
       "sessions": [
@@ -1973,14 +2074,14 @@
           "exercises": [
             "s3-carrier-府",
             "s3-match-1-2",
-            "three-233-l02",
-            "three-248-l04",
+            "three-211-l02",
+            "three-226-l04",
             "s3-write-a",
             "s3-carrier-塔",
-            "three-231-l06",
+            "three-209-l06",
             "s3-carrier-礎",
             "s3-write-b",
-            "three-234-l06"
+            "three-212-l06"
           ]
         },
         {
@@ -1994,34 +2095,34 @@
           ],
           "exercises": [
             "s3-carrier-装",
-            "three-264-l04",
-            "three-288-l02",
-            "three-286-l03",
-            "three-251-l06",
-            "three-266-l04",
-            "three-252-l06j",
-            "three-289-l02j",
-            "three-253-l06",
-            "three-268-l04",
-            "three-254-l06j",
-            "three-291-l03"
+            "three-242-l04",
+            "three-262-l02",
+            "three-260-l03",
+            "three-229-l06",
+            "three-244-l04",
+            "three-230-l06",
+            "three-263-l02j",
+            "three-231-l06",
+            "three-246-l04",
+            "three-232-l06",
+            "three-264-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-292-l06",
-            "three-305-l03",
-            "three-293-l06j",
-            "three-306-l04",
-            "three-294-l06",
-            "three-307-l02",
-            "three-295-l06j",
-            "three-309-l03",
-            "three-310-l04",
-            "three-311-l02",
-            "three-317-l03",
-            "three-318-l04"
+            "three-270-l06",
+            "three-283-l03",
+            "three-271-l06",
+            "three-284-l04",
+            "three-272-l06",
+            "three-285-l02",
+            "three-273-l06",
+            "three-287-l03",
+            "three-288-l04",
+            "three-289-l02",
+            "three-295-l03",
+            "three-296-l04"
           ]
         }
       ]
@@ -2037,10 +2138,10 @@
         {
           "key": "s4-write-a",
           "kind": "write",
-          "target": "amari",
+          "target": "no-amari",
           "prompt": {
-            "id": "Katakan: karena terlalu haru, saya tak bisa berkata-kata.",
-            "en": "Say: overwhelmed by emotion, I stood speechless there."
+            "id": "Katakan: karena terlalu haru, saya terdiam di depan menara.",
+            "en": "Say: overwhelmed by emotion, I was speechless in front of the tower."
           },
           "accept": [
             "^(?:かんどう|感動)のあまり(?:とう|塔)のまえで(?:ことば|言葉)がでませんでした$"
@@ -2065,16 +2166,14 @@
         {
           "key": "s4-write-a2",
           "kind": "write",
-          "target": "amari",
+          "target": "no-amari",
           "prompt": {
-            "id": "Katakan: karena terlalu senang, saya ceritakan penemuan itu.",
-            "en": "Say: out of sheer joy, I told my friend the discovery."
+            "id": "Katakan: karena terlalu senang dengar penemuan itu, air mata menetes.",
+            "en": "Say: out of sheer joy at hearing the discovery, tears welled up."
           },
-          "accept": [
-            "^うれしさのあまり(?:はっけん|発見)の(?:けっか|結果)を(?:ともだち|友だち|友達)にはなしました$"
-          ],
-          "example": "うれしさのあまり、発見のけっかを友達にはなしました",
-          "words": ["hakken", "kekka", "friend"]
+          "accept": ["^うれしさのあまり(?:はっけん|発見)をきいておもわずなみだがでました$"],
+          "example": "うれしさのあまり、発見をきいておもわずなみだがでました",
+          "words": ["hakken"]
         },
         {
           "key": "s4-write-b2",
@@ -2091,34 +2190,81 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["tou-tower", "kiso", "hakken", "soushoku", "ifuku", "kagami"]
+          "words": ["nendai", "chuusei", "senzo"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yamashita", "park", "near"],
-          "trains": "mono-nara",
+          "words": ["umbrella"],
+          "trains": "mono-wo",
           "meaning": {
-            "id": "Kalau bisa tinggal dekat Taman Yamashita, mau coba.",
-            "en": "If I could live near Yamashita Park, I'd love to."
+            "id": "Padahal kalau tadi lihat prakiraan cuaca, saya bahkan tidak membawa payung.",
+            "en": "If only I had checked the forecast, yet I brought no umbrella."
           },
-          "tokens": ["山下", "の", "公園", "の", "近く", "にすめるものなら、すんでみたいです"],
-          "distractors": ["装飾"],
-          "key": "four-348-l06"
+          "tokens": ["てんきよほうをみればよかったものを、", "かさ", "ももちませんでした"],
+          "distractors": ["塔"],
+          "key": "four-319-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["heion"],
-          "jp": "へいおん",
+          "words": ["iseki"],
+          "jp": "遺跡",
           "choices": [
             {
-              "id": "ketenangan, damai",
-              "en": "peace and calm"
+              "id": "situs purbakala",
+              "en": "historic ruins"
             },
             {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
+              "id": "cincin",
+              "en": "finger ring"
+            },
+            {
+              "id": "lengan baju",
+              "en": "sleeve"
+            }
+          ],
+          "answer": 0,
+          "key": "four-321-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["koushou"],
+          "meaning": {
+            "id": "perundingan",
+            "en": "negotiation"
+          },
+          "choices": ["こうしょう", "ゆびわ", "そで"],
+          "answer": 0,
+          "key": "four-339-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokin", "kingaku", "shiawase"],
+          "trains": "to-iu-mono-dewa-nai",
+          "meaning": {
+            "id": "Bukan berarti tabungan banyak pasti bahagia.",
+            "en": "Having large deposits does not guarantee happiness."
+          },
+          "tokens": ["預金", "の", "金額", "がおおければ", "幸せ", "というものではありません"],
+          "distractors": ["中世"],
+          "key": "four-322-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["bunkazai"],
+          "jp": "文化財",
+          "choices": [
+            {
+              "id": "cagar budaya",
+              "en": "cultural property"
+            },
+            {
+              "id": "cincin",
+              "en": "finger ring"
             },
             {
               "id": "pakaian",
@@ -2126,46 +2272,21 @@
             }
           ],
           "answer": 0,
-          "key": "four-350-l02"
+          "key": "four-324-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["shinrai"],
-          "meaning": {
-            "id": "kepercayaan",
-            "en": "trust"
-          },
-          "choices": ["信頼", "装飾", "衣服"],
-          "answer": 0,
-          "key": "four-368-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sea", "moguru", "fish"],
-          "trains": "mono-nara",
-          "meaning": {
-            "id": "Kalau bisa menyelam di laut, saya mau lihat ikan.",
-            "en": "If I could dive in the sea, I'd love to see fish."
-          },
-          "tokens": ["海", "に", "潜る", "ことができるものなら、", "魚", "をみたいです"],
-          "distractors": ["衣服"],
-          "key": "four-351-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hinan"],
-          "jp": "避難",
+          "type": "L03",
+          "words": ["kinenhi"],
+          "jp": "記念碑",
           "choices": [
             {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
+              "id": "monumen peringatan",
+              "en": "memorial monument"
             },
             {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
+              "id": "cincin",
+              "en": "finger ring"
             },
             {
               "id": "pakaian",
@@ -2173,193 +2294,171 @@
             }
           ],
           "answer": 0,
-          "key": "four-353-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["bousai"],
-          "jp": "ぼうさい",
-          "choices": [
-            {
-              "id": "mitigasi bencana",
-              "en": "disaster prevention"
-            },
-            {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
-            },
-            {
-              "id": "menara",
-              "en": "tower"
-            }
-          ],
-          "answer": 0,
-          "key": "four-349-l03"
+          "key": "four-320-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hayaku", "shippai"],
-          "trains": "mono-wo",
+          "words": ["kare", "doryoku", "kandou"],
+          "trains": "mono-ga-aru",
           "meaning": {
-            "id": "Padahal kalau tadi cepat tanya, takkan gagal.",
-            "en": "If only I had asked earlier, yet I went and failed."
+            "id": "Dalam usahanya ada sesuatu yang sungguh haru.",
+            "en": "There is something truly moving in his effort."
           },
-          "tokens": ["早く", "きけばよかったものを、", "失敗", "してしまいました"],
-          "distractors": ["きそ"],
-          "key": "four-371-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hamabe"],
-          "meaning": {
-            "id": "tepi pantai",
-            "en": "beach shore"
-          },
-          "choices": ["はまべ", "装飾", "きそ"],
-          "answer": 0,
-          "key": "four-372-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["akagai"],
-          "jp": "赤貝",
-          "choices": [
-            {
-              "id": "kerang merah",
-              "en": "ark shell"
-            },
-            {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
-            },
-            {
-              "id": "dasar, fondasi",
-              "en": "foundation"
-            }
-          ],
-          "answer": 0,
-          "key": "four-394-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["bousai"],
-          "jp": "ぼうさい",
-          "choices": [
-            {
-              "id": "mitigasi bencana",
-              "en": "disaster prevention"
-            },
-            {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
-            },
-            {
-              "id": "menara",
-              "en": "tower"
-            }
-          ],
-          "answer": 0,
-          "key": "four-396-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ami", "gyogyou", "boat"],
-          "trains": "mono-wo",
-          "meaning": {
-            "id": "Padahal kalau jaring dicek, kapal takkan pulang.",
-            "en": "If only we checked the net, yet the boat returned."
-          },
-          "tokens": ["網", "をしらべればよかったものを、", "漁業", "の", "船", "がかえりました"],
+          "tokens": ["彼", "の", "努力", "には", "感動", "させるものがあります"],
           "distractors": ["発見"],
-          "key": "four-373-l06"
+          "key": "four-342-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kamome"],
+          "words": ["bakufu"],
           "meaning": {
-            "id": "burung camar",
-            "en": "seagull"
+            "id": "kesyogunan",
+            "en": "shogunate"
           },
-          "choices": ["かもめ", "装飾", "発見"],
+          "choices": ["幕府", "ゆびわ", "装飾"],
           "answer": 0,
-          "key": "four-374-l04"
+          "key": "four-343-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["budou"],
+          "jp": "武道",
+          "choices": [
+            {
+              "id": "seni bela diri",
+              "en": "martial arts"
+            },
+            {
+              "id": "cincin",
+              "en": "finger ring"
+            },
+            {
+              "id": "dekorasi, hiasan",
+              "en": "decoration"
+            }
+          ],
+          "answer": 0,
+          "key": "four-363-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hakkutsu"],
+          "jp": "はっくつ",
+          "choices": [
+            {
+              "id": "penggalian arkeologi",
+              "en": "excavation"
+            },
+            {
+              "id": "cincin",
+              "en": "finger ring"
+            },
+            {
+              "id": "kostum, busana",
+              "en": "costume, attire"
+            }
+          ],
+          "answer": 0,
+          "key": "four-365-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["boueki", "rekishi", "chuumoku"],
+          "trains": "mono-ga-aru",
+          "meaning": {
+            "id": "Dalam sejarah dagang ada hal yang patut disorot.",
+            "en": "There is something noteworthy in trade history."
+          },
+          "tokens": ["貿易", "の", "歴史", "には", "注目", "すべきものがあります"],
+          "distractors": ["年代"],
+          "key": "four-344-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["bushi"],
+          "meaning": {
+            "id": "samurai, prajurit",
+            "en": "samurai, warrior"
+          },
+          "choices": ["ぶし", "ゆびわ", "衣装"],
+          "answer": 0,
+          "key": "four-345-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["kiso"],
           "jp": "きそ",
-          "choices": ["きそ", "装飾", "衣服"],
+          "choices": ["きそ", "ゆびわ", "衣装"],
           "answer": 0,
-          "key": "four-397-l02j"
+          "key": "four-366-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hamabe"],
-          "jp": "はまべ",
+          "words": ["bakufu"],
+          "jp": "幕府",
           "choices": [
             {
-              "id": "tepi pantai",
-              "en": "beach shore"
+              "id": "kesyogunan",
+              "en": "shogunate"
+            },
+            {
+              "id": "cincin",
+              "en": "finger ring"
             },
             {
               "id": "dekorasi, hiasan",
               "en": "decoration"
-            },
-            {
-              "id": "dasar, fondasi",
-              "en": "foundation"
             }
           ],
           "answer": 0,
-          "key": "four-399-l03"
+          "key": "four-367-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shiokaze", "sunahama", "every-day"],
-          "trains": "mono-nara",
+          "words": ["joushaken", "hayaku"],
+          "trains": "to-iu-mono-dewa-nai",
           "meaning": {
-            "id": "Kalau bisa ke pantai berangin, saya mau tiap hari.",
-            "en": "If I could visit the breezy beach, I'd go daily."
+            "id": "Tiket bukan soal asal cepat beli saja.",
+            "en": "Buying a ticket is not just about buying early."
           },
-          "tokens": ["潮風", "のふく", "砂浜", "へいけるものなら、", "毎日", "いきたいです"],
+          "tokens": ["乗車券", "は", "早く", "かえばいいというものではありません"],
           "distractors": ["発見"],
-          "key": "four-375-l06"
+          "key": "four-346-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["boufuu"],
+          "words": ["shougun"],
           "meaning": {
-            "id": "angin badai",
-            "en": "windstorm"
+            "id": "syogun, panglima",
+            "en": "shogun, general"
           },
-          "choices": ["暴風", "装飾", "発見"],
+          "choices": ["しょうぐん", "ゆびわ", "衣服"],
           "answer": 0,
-          "key": "four-376-l04"
+          "key": "four-347-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shinrai"],
-          "jp": "信頼",
+          "words": ["kinenhi"],
+          "jp": "記念碑",
           "choices": [
             {
-              "id": "kepercayaan",
-              "en": "trust"
+              "id": "monumen peringatan",
+              "en": "memorial monument"
             },
             {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
+              "id": "cincin",
+              "en": "finger ring"
             },
             {
               "id": "pakaian",
@@ -2367,29 +2466,29 @@
             }
           ],
           "answer": 0,
-          "key": "four-401-l02"
+          "key": "four-369-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kamome"],
-          "jp": "かもめ",
+          "words": ["bushi"],
+          "jp": "ぶし",
           "choices": [
             {
-              "id": "burung camar",
-              "en": "seagull"
+              "id": "samurai, prajurit",
+              "en": "samurai, warrior"
             },
             {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
+              "id": "cincin",
+              "en": "finger ring"
             },
             {
-              "id": "penemuan",
-              "en": "discovery"
+              "id": "kostum, busana",
+              "en": "costume, attire"
             }
           ],
           "answer": 0,
-          "key": "four-404-l03"
+          "key": "four-371-l03"
         }
       ],
       "sessions": [
@@ -2398,32 +2497,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-348-l06",
-            "four-350-l02",
+            "four-319-l06",
+            "four-321-l02",
             "s4-write-a",
-            "four-368-l04",
+            "four-339-l04",
             "s4-write-a2",
-            "four-351-l06",
-            "four-353-l02",
-            "four-349-l03",
+            "four-322-l06",
+            "four-324-l02",
+            "four-320-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-371-l06",
-            "four-372-l04",
-            "four-394-l03",
-            "four-396-l02",
-            "four-373-l06",
-            "four-374-l04",
-            "four-397-l02j",
-            "four-399-l03",
-            "four-375-l06",
-            "four-376-l04",
-            "four-401-l02",
-            "four-404-l03"
+            "four-342-l06",
+            "four-343-l04",
+            "four-363-l03",
+            "four-365-l02",
+            "four-344-l06",
+            "four-345-l04",
+            "four-366-l02j",
+            "four-367-l03",
+            "four-346-l06",
+            "four-347-l04",
+            "four-369-l02",
+            "four-371-l03"
           ]
         }
       ]
@@ -2439,16 +2538,14 @@
         {
           "key": "palm-write-a",
           "kind": "write",
-          "target": "amari",
+          "target": "no-amari",
           "prompt": {
-            "id": "Katakan: karena terlalu senang, saya ceritakan penemuan itu.",
-            "en": "Say: out of sheer joy, I told my friend the discovery."
+            "id": "Katakan: karena terlalu senang dengar penemuan itu, air mata menetes.",
+            "en": "Say: out of sheer joy at hearing the discovery, tears welled up."
           },
-          "accept": [
-            "^うれしさのあまり(?:はっけん|発見)の(?:けっか|結果)を(?:ともだち|友だち|友達)にはなしました$"
-          ],
-          "example": "うれしさのあまり、発見のけっかを友達にはなしました",
-          "words": ["hakken", "kekka", "friend"]
+          "accept": ["^うれしさのあまり(?:はっけん|発見)をきいておもわずなみだがでました$"],
+          "example": "うれしさのあまり、発見をきいておもわずなみだがでました",
+          "words": ["hakken"]
         },
         {
           "key": "palm-write-b",
@@ -2477,140 +2574,161 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["oki", "nami", "umbrella"],
-          "trains": "mono-wo",
-          "meaning": {
-            "id": "Padahal kalau lihat ombak tadi, saya bawa payung.",
-            "en": "If only I checked the waves, I brought no umbrella."
-          },
-          "tokens": ["沖", "の", "波", "をみればよかったものを、", "かさ", "ももちませんでした"],
-          "distractors": ["装飾"],
-          "key": "palm-415-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["boufuu"],
-          "jp": "暴風",
-          "choices": [
-            {
-              "id": "angin badai",
-              "en": "windstorm"
-            },
-            {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
-            },
-            {
-              "id": "penemuan",
-              "en": "discovery"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-425-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["saigai"],
-          "meaning": {
-            "id": "bencana alam",
-            "en": "disaster"
-          },
-          "choices": ["災害", "装飾", "塔"],
-          "answer": 0,
-          "key": "palm-426-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["akagai"],
-          "jp": "赤貝",
-          "choices": [
-            {
-              "id": "kerang merah",
-              "en": "ark shell"
-            },
-            {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
-            },
-            {
-              "id": "dasar, fondasi",
-              "en": "foundation"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-427-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokin", "kingaku", "shiawase"],
-          "trains": "to-iu-mono-dewa-nai",
-          "meaning": {
-            "id": "Bukan berarti tabungan banyak pasti bahagia.",
-            "en": "Having large deposits does not guarantee happiness."
-          },
-          "tokens": ["預金", "の", "金額", "がおおければ", "幸せ", "というものではありません"],
-          "distractors": ["装飾"],
-          "key": "palm-416-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ifuku"],
-          "jp": "衣服",
-          "choices": ["衣服", "装飾", "塔"],
-          "answer": 0,
-          "key": "palm-428-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["saigai"],
-          "jp": "災害",
-          "choices": [
-            {
-              "id": "bencana alam",
-              "en": "disaster"
-            },
-            {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
-            },
-            {
-              "id": "menara",
-              "en": "tower"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-430-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["keihou"],
-          "meaning": {
-            "id": "peringatan dini",
-            "en": "weather warning"
-          },
-          "choices": ["警報", "装飾", "塔"],
-          "answer": 0,
-          "key": "palm-431-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kare", "doryoku", "kandou"],
+          "words": ["seikou", "kakuritsu"],
           "trains": "mono-ga-aru",
           "meaning": {
-            "id": "Dalam usahanya ada sesuatu yang sungguh haru.",
-            "en": "There is something truly moving in his effort."
+            "id": "Dalam peluang keberhasilan ada hal yang membuat kita berpikir.",
+            "en": "There is something thought-provoking about the odds of success."
           },
-          "tokens": ["彼", "の", "努力", "には", "感動", "させるものがあります"],
-          "distractors": ["発見"],
-          "key": "palm-417-l06"
+          "tokens": ["せいこう", "の", "確率", "にはかんがえさせられるものがあります"],
+          "distractors": ["年代"],
+          "key": "palm-386-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shougun"],
+          "jp": "しょうぐん",
+          "choices": [
+            {
+              "id": "syogun, panglima",
+              "en": "shogun, general"
+            },
+            {
+              "id": "cincin",
+              "en": "finger ring"
+            },
+            {
+              "id": "pakaian",
+              "en": "clothing"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-393-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["daimyou"],
+          "meaning": {
+            "id": "penguasa feodal",
+            "en": "feudal lord"
+          },
+          "choices": ["大名", "ゆびわ", "衣装"],
+          "answer": 0,
+          "key": "palm-394-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["koushou"],
+          "jp": "こうしょう",
+          "choices": [
+            {
+              "id": "perundingan",
+              "en": "negotiation"
+            },
+            {
+              "id": "cincin",
+              "en": "finger ring"
+            },
+            {
+              "id": "lengan baju",
+              "en": "sleeve"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-395-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kare", "student", "ookina", "seichou", "togeru"],
+          "trains": "ni-shite",
+          "meaning": {
+            "id": "Masih mahasiswa, dia mencapai pertumbuhan besar.",
+            "en": "Still a student, he achieved great growth."
+          },
+          "tokens": [
+            "彼",
+            "は",
+            "学生",
+            "にして、",
+            "大きな",
+            "成長",
+            "を",
+            "遂げる",
+            "ことができました"
+          ],
+          "distractors": ["年代"],
+          "key": "palm-387-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["seiki"],
+          "jp": "せいき",
+          "choices": ["せいき", "ゆびわ", "そで"],
+          "answer": 0,
+          "key": "palm-396-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["daimyou"],
+          "jp": "大名",
+          "choices": [
+            {
+              "id": "penguasa feodal",
+              "en": "feudal lord"
+            },
+            {
+              "id": "cincin",
+              "en": "finger ring"
+            },
+            {
+              "id": "kostum, busana",
+              "en": "costume, attire"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-397-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["heion"],
+          "meaning": {
+            "id": "ketenangan, damai",
+            "en": "peace and calm"
+          },
+          "choices": ["へいおん", "ゆびわ", "衣装"],
+          "answer": 0,
+          "key": "palm-398-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokohama", "boueki", "town", "geijutsu"],
+          "trains": "ni-shite",
+          "meaning": {
+            "id": "Yokohama kota perdagangan sekaligus kota seni.",
+            "en": "Yokohama is both a trade city and an art city."
+          },
+          "tokens": [
+            "横浜",
+            "は",
+            "貿易",
+            "の",
+            "町",
+            "にして、",
+            "芸術",
+            "の",
+            "町",
+            "でもあります"
+          ],
+          "distractors": ["せいき"],
+          "key": "palm-388-l06"
         }
       ],
       "sessions": [
@@ -2618,17 +2736,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-415-l06",
-            "palm-425-l03",
-            "palm-426-l04",
-            "palm-427-l02",
+            "palm-386-l06",
+            "palm-393-l03",
+            "palm-394-l04",
+            "palm-395-l02",
             "palm-write-b",
-            "palm-416-l06",
-            "palm-428-l02j",
-            "palm-430-l03",
+            "palm-387-l06",
+            "palm-396-l02j",
+            "palm-397-l03",
             "palm-write-b2",
-            "palm-431-l04",
-            "palm-417-l06"
+            "palm-398-l04",
+            "palm-388-l06"
           ]
         }
       ]
@@ -2644,7 +2762,7 @@
         {
           "key": "rev-write-a",
           "kind": "write",
-          "target": "amari",
+          "target": "no-amari",
           "prompt": {
             "id": "Katakan: karena terlalu sedih, hati sakit di depan prasasti.",
             "en": "Say: out of grief, my heart ached before the monument."
@@ -2668,10 +2786,10 @@
         {
           "key": "rev-write-a2",
           "kind": "write",
-          "target": "amari",
+          "target": "no-amari",
           "prompt": {
-            "id": "Katakan: karena terlalu haru, saya tak bisa berkata-kata.",
-            "en": "Say: overwhelmed by emotion, I stood speechless there."
+            "id": "Katakan: karena terlalu haru, saya terdiam di depan menara.",
+            "en": "Say: overwhelmed by emotion, I was speechless in front of the tower."
           },
           "accept": [
             "^(?:かんどう|感動)のあまり(?:とう|塔)のまえで(?:ことば|言葉)がでませんでした$"
@@ -2696,157 +2814,133 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["tou-tower", "kiso", "hakken", "soushoku", "ifuku", "kagami"]
+          "words": ["tou-tower", "kiso", "hakken", "seiki"]
+        },
+        {
+          "key": "rev-match-2",
+          "kind": "match",
+          "words": ["nendai", "chuusei", "senzo", "soushoku"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["ifuku", "kagami", "ishou", "sode", "yubiwa"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["higai"],
+          "words": ["hinan"],
           "meaning": {
-            "id": "kerusakan, dampak",
-            "en": "damage"
+            "id": "evakuasi, pengungsian",
+            "en": "evacuation"
           },
-          "choices": ["ひがい", "装飾", "きそ"],
+          "choices": ["避難", "ゆびわ", "衣装"],
           "answer": 0,
-          "key": "review-451-l04"
+          "key": "review-422-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hamabe"],
-          "jp": "はまべ",
+          "words": ["budou"],
+          "jp": "武道",
           "choices": [
             {
-              "id": "tepi pantai",
-              "en": "beach shore"
+              "id": "seni bela diri",
+              "en": "martial arts"
+            },
+            {
+              "id": "cincin",
+              "en": "finger ring"
             },
             {
               "id": "dekorasi, hiasan",
               "en": "decoration"
-            },
-            {
-              "id": "dasar, fondasi",
-              "en": "foundation"
             }
           ],
           "answer": 0,
-          "key": "review-453-l02"
+          "key": "review-424-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["boueki", "rekishi", "chuumoku"],
-          "trains": "mono-ga-aru",
+          "words": ["kawase", "bukka", "keizai"],
+          "trains": "to-iu-mono-da",
           "meaning": {
-            "id": "Dalam sejarah dagang ada hal yang patut disorot.",
-            "en": "There is something noteworthy in trade history."
+            "id": "Kurs berubah harga pun berubah, begitulah ekonomi.",
+            "en": "Rates shift and prices shift; that is economics."
           },
-          "tokens": ["貿易", "の", "歴史", "には", "注目", "すべきものがあります"],
-          "distractors": ["鏡"],
-          "key": "review-458-l06"
+          "tokens": ["かわせ", "がかわれば", "ぶっか", "もかわるのが", "経済", "というものです"],
+          "distractors": ["きそ"],
+          "key": "review-429-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yamashita"],
+          "words": ["kyuujo"],
           "meaning": {
-            "id": "Yamashita",
-            "en": "Yamashita"
+            "id": "penyelamatan",
+            "en": "rescue"
           },
-          "choices": ["山下", "装飾", "きそ"],
+          "choices": ["救助", "ゆびわ", "鏡"],
           "answer": 0,
-          "key": "review-455-l04"
+          "key": "review-426-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kamome"],
-          "jp": "かもめ",
+          "words": ["bakufu"],
+          "jp": "幕府",
           "choices": [
             {
-              "id": "burung camar",
-              "en": "seagull"
+              "id": "kesyogunan",
+              "en": "shogunate"
+            },
+            {
+              "id": "cincin",
+              "en": "finger ring"
             },
             {
               "id": "dekorasi, hiasan",
               "en": "decoration"
-            },
-            {
-              "id": "penemuan",
-              "en": "discovery"
             }
           ],
           "answer": 0,
-          "key": "review-457-l02"
+          "key": "review-428-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["joushaken", "hayaku"],
-          "trains": "to-iu-mono-dewa-nai",
+          "words": ["doryoku", "seikou", "seichou"],
+          "trains": "to-iu-mono-da",
           "meaning": {
-            "id": "Tiket bukan soal asal cepat beli saja.",
-            "en": "Buying a ticket is not just about buying early."
+            "id": "Berusaha keras lalu berhasil, begitulah bertumbuh.",
+            "en": "Working hard to succeed is what growth really is."
           },
-          "tokens": ["乗車券", "は", "早く", "かえばいいというものではありません"],
-          "distractors": ["発見"],
-          "key": "review-462-l06"
+          "tokens": ["努力", "して", "せいこう", "するのが", "成長", "というものです"],
+          "distractors": ["せいき"],
+          "key": "review-433-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["keihou"],
-          "jp": "警報",
+          "words": ["heion"],
+          "jp": "へいおん",
           "choices": [
             {
-              "id": "peringatan dini",
-              "en": "weather warning"
+              "id": "ketenangan, damai",
+              "en": "peace and calm"
             },
             {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
+              "id": "cincin",
+              "en": "finger ring"
             },
             {
-              "id": "menara",
-              "en": "tower"
+              "id": "kostum, busana",
+              "en": "costume, attire"
             }
           ],
           "answer": 0,
-          "key": "review-452-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shiokaze"],
-          "meaning": {
-            "id": "angin laut",
-            "en": "sea breeze"
-          },
-          "choices": ["潮風", "装飾", "鏡"],
-          "answer": 0,
-          "key": "review-459-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["boufuu"],
-          "jp": "暴風",
-          "choices": [
-            {
-              "id": "angin badai",
-              "en": "windstorm"
-            },
-            {
-              "id": "dekorasi, hiasan",
-              "en": "decoration"
-            },
-            {
-              "id": "penemuan",
-              "en": "discovery"
-            }
-          ],
-          "answer": 0,
-          "key": "review-461-l02"
+          "key": "review-423-l03"
         }
       ],
       "sessions": [
@@ -2855,18 +2949,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-451-l04",
-            "review-453-l02",
-            "review-458-l06",
+            "review-422-l04",
+            "review-424-l02",
+            "review-429-l06",
             "rev-write-b",
-            "review-455-l04",
-            "review-457-l02",
-            "review-462-l06",
+            "rev-match-2",
+            "review-426-l04",
+            "review-428-l02",
             "rev-write-a2",
-            "review-452-l03",
+            "review-433-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-459-l04",
-            "review-461-l02"
+            "review-423-l03"
           ]
         }
       ]

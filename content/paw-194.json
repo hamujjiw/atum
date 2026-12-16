@@ -43,13 +43,31 @@
       "spellings": ["首都"]
     },
     {
+      "key": "meisho",
+      "jp": "めいしょ",
+      "meaning": {
+        "id": "tempat terkenal",
+        "en": "famous spot, landmark"
+      },
+      "spellings": ["名所"]
+    },
+    {
+      "key": "ensen",
+      "jp": "えんせん",
+      "meaning": {
+        "id": "sepanjang jalur kereta",
+        "en": "along the railway line"
+      },
+      "spellings": ["沿線"]
+    },
+    {
       "key": "sentan",
       "jp": "せんたん",
       "meaning": {
         "id": "ujung terdepan",
         "en": "cutting edge"
       },
-      "spellings": ["尖端"]
+      "spellings": ["先端"]
     },
     {
       "key": "miryoku",
@@ -77,6 +95,24 @@
         "en": "Ginza"
       },
       "spellings": ["銀座"]
+    },
+    {
+      "key": "kousou",
+      "jp": "こうそう",
+      "meaning": {
+        "id": "bertingkat tinggi",
+        "en": "high-rise"
+      },
+      "spellings": ["高層"]
+    },
+    {
+      "key": "saisentan",
+      "jp": "さいせんたん",
+      "meaning": {
+        "id": "paling mutakhir",
+        "en": "forefront, leading edge"
+      },
+      "spellings": ["最先端"]
     }
   ],
   "carriers": [
@@ -99,15 +135,15 @@
       "reading": "やなぎ"
     },
     {
-      "char": "尖",
-      "word": "sentan",
-      "jp": "尖端",
-      "reading": "せん"
+      "char": "層",
+      "word": "kousou",
+      "jp": "高層",
+      "reading": "そう"
     },
     {
       "char": "端",
       "word": "sentan",
-      "jp": "尖端",
+      "jp": "先端",
       "reading": "たん"
     }
   ],
@@ -139,14 +175,17 @@
           "words": ["ueno", "asakusa"]
         },
         {
-          "words": ["yanagi", "shuto"]
+          "words": ["yanagi", "shuto", "meisho"]
+        },
+        {
+          "words": ["ensen"]
         },
         {
           "pattern": "wa-sateoki",
           "title": "Nはさておき",
           "body": {
-            "id": "Nanti dulu: 仕事[はさておき]\nBiaya: お金[はさておき]",
-            "en": "Aside first: 仕事[はさておき]\nCost: お金[はさておき]"
+            "id": "Pekerjaan: 仕事[はさておき]\nUang: お金[はさておき]",
+            "en": "Work: 仕事[はさておき]\nMoney: お金[はさておき]"
           },
           "examples": [
             {
@@ -154,7 +193,7 @@
               "words": ["other", "yotei", "mazu", "asakusa", "go-masu"],
               "jp": "他の予定はさておき、まずあさくさへ行きます",
               "meaning": {
-                "id": "Kesampingkan jadwal lain dulu, ayo ke Asakusa.",
+                "id": "Kesampingkan jadwal lain dulu, saya pergi ke Asakusa terlebih dahulu.",
                 "en": "Other plans aside, I will head to Asakusa first."
               }
             },
@@ -163,7 +202,7 @@
               "words": ["lunch", "ueno", "bijutsukan", "go-masu"],
               "jp": "昼ご飯はさておき、上野の美術館へ行きます",
               "meaning": {
-                "id": "Kesampingkan makan siang dulu, aku ke museum Ueno.",
+                "id": "Kesampingkan makan siang dulu, saya pergi ke museum seni Ueno.",
                 "en": "Lunch aside, I am heading to the Ueno museum."
               }
             }
@@ -180,7 +219,7 @@
           "kind": "write",
           "target": "wa-sateoki",
           "prompt": {
-            "id": "Katakan: kesampingkan jadwal lain dulu, ayo ke Asakusa.",
+            "id": "Katakan: kesampingkan jadwal lain dulu, saya pergi ke Asakusa terlebih dahulu.",
             "en": "Say: other plans aside, I will head to Asakusa first."
           },
           "accept": [
@@ -194,7 +233,7 @@
           "kind": "write",
           "target": "wa-sateoki",
           "prompt": {
-            "id": "Katakan: kesampingkan makan siang dulu, aku ke museum Ueno.",
+            "id": "Katakan: kesampingkan makan siang dulu, saya pergi ke museum seni Ueno.",
             "en": "Say: lunch aside, I am heading to the Ueno museum."
           },
           "accept": [
@@ -208,19 +247,19 @@
           "kind": "write",
           "target": "wa-sateoki",
           "prompt": {
-            "id": "Katakan: kesampingkan harga dulu, aku mau lihat pohon dedalu Ueno.",
-            "en": "Say: price aside, I will see the willows in Ueno."
+            "id": "Katakan: kesampingkan belanja dulu, saya melihat pohon dedalu Ueno.",
+            "en": "Say: shopping aside, I will look at the willows in Ueno."
           },
           "accept": [
-            "^(?:ねだん|値段)はさておき(?:うえの|上野)の(?:やなぎ|柳)を(?:みます|見ます)$"
+            "^(?:かいもの|買い物|買物)はさておき(?:うえの|上野)の(?:やなぎ|柳)を(?:みます|見ます)$"
           ],
-          "example": "値段はさておき、上野の柳を見ます",
-          "words": ["price-n", "ueno", "yanagi", "watch-masu"]
+          "example": "買い物はさておき、上野の柳を見ます",
+          "words": ["shopping", "ueno", "yanagi", "watch-masu"]
         },
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["yanagi", "ueno", "asakusa", "shuto"]
+          "words": ["yanagi", "ueno", "asakusa", "shuto", "meisho", "ensen"]
         },
         {
           "kind": "drill",
@@ -237,8 +276,8 @@
               "en": "Asakusa"
             },
             {
-              "id": "hutan pinus",
-              "en": "pine grove"
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
             }
           ],
           "answer": 0,
@@ -259,8 +298,8 @@
               "en": "Ueno"
             },
             {
-              "id": "merah muda sakura",
-              "en": "cherry blossom pink"
+              "id": "ruang terbuka hijau",
+              "en": "green space"
             }
           ],
           "answer": 0,
@@ -274,27 +313,27 @@
             "id": "jalan menanjak",
             "en": "sloped road"
           },
-          "choices": ["坂道", "あさくさ", "梅"],
+          "choices": ["坂道", "あさくさ", "住宅街"],
           "answer": 0,
           "key": "one-05-l04"
         },
         {
           "key": "one-06-l05",
           "kind": "match",
-          "words": ["henkan", "oshii", "shuppatsu-n2", "sakamichi"]
+          "words": ["seien", "kangeikai", "hanabi-n2", "okurimono"]
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["sakamichi", "road", "wide-a"],
+          "words": ["sakamichi", "town", "road", "wide-a"],
           "trains": "wo-nozoite",
           "meaning": {
-            "id": "Kecuali jalan menanjak, jalan ini lebar.",
-            "en": "Except for the sloped road, this road is wide."
+            "id": "Kecuali jalan menanjaknya, jalan di kota ini lebar.",
+            "en": "Except for the sloped road, the roads in this town are wide."
           },
           "before": "坂道",
-          "after": "、この道は広いです",
-          "choices": ["をのぞいて", "ついでに", "ばかりに"],
+          "after": "、この町の道は広いです",
+          "choices": ["をのぞいて", "にとって", "にかわって"],
           "answer": 0,
           "key": "one-08-l09"
         },
@@ -313,8 +352,8 @@
               "en": "Ueno"
             },
             {
-              "id": "merah muda sakura",
-              "en": "cherry blossom pink"
+              "id": "ruang terbuka hijau",
+              "en": "green space"
             }
           ],
           "answer": 0,
@@ -335,8 +374,8 @@
               "en": "Asakusa"
             },
             {
-              "id": "hutan pinus",
-              "en": "pine grove"
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
             }
           ],
           "answer": 0,
@@ -348,12 +387,12 @@
           "words": ["price-n", "sakurairo", "clothes", "like-na"],
           "trains": "wa-betsu-toshite",
           "meaning": {
-            "id": "Terlepas dari harga, aku suka baju warna sakura.",
+            "id": "Terlepas dari harganya, saya suka baju warna merah muda sakura.",
             "en": "Price aside, I like the cherry-pink clothes."
           },
           "before": "値段",
           "after": "、桜色の服が好きです",
-          "choices": ["はべつとして", "ついでに", "ばかりに"],
+          "choices": ["はべつとして", "にとって", "にかわって"],
           "answer": 0,
           "key": "one-13-l09"
         },
@@ -368,12 +407,12 @@
               "en": "willow tree"
             },
             {
-              "id": "ibu kota",
-              "en": "capital city"
+              "id": "tempat terkenal",
+              "en": "famous spot, landmark"
             },
             {
-              "id": "Asakusa",
-              "en": "Asakusa"
+              "id": "ibu kota",
+              "en": "capital city"
             }
           ],
           "answer": 0,
@@ -390,56 +429,63 @@
               "en": "capital city"
             },
             {
-              "id": "pohon dedalu",
-              "en": "willow tree"
+              "id": "tempat terkenal",
+              "en": "famous spot, landmark"
             },
             {
-              "id": "hutan pinus",
-              "en": "pine grove"
+              "id": "kawasan permukiman",
+              "en": "residential area"
             }
           ],
           "answer": 0,
-          "key": "one-30-l02"
+          "key": "one-31-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["ueno"],
-          "meaning": {
-            "id": "Ueno",
-            "en": "Ueno"
-          },
-          "choices": ["上野", "首都", "あさくさ"],
+          "type": "L03",
+          "words": ["meisho"],
+          "jp": "名所",
+          "choices": [
+            {
+              "id": "tempat terkenal",
+              "en": "famous spot, landmark"
+            },
+            {
+              "id": "ibu kota",
+              "en": "capital city"
+            },
+            {
+              "id": "Asakusa",
+              "en": "Asakusa"
+            }
+          ],
           "answer": 0,
-          "key": "one-45-l04"
+          "key": "one-33-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sakamichi", "road", "wide-a"],
+          "words": ["sakamichi", "town", "road", "wide-a"],
           "trains": "wo-nozoite",
           "meaning": {
-            "id": "Kecuali jalan menanjak, jalan ini lebar.",
-            "en": "Except for the sloped road, this road is wide."
+            "id": "Kecuali jalan menanjaknya, jalan di kota ini lebar.",
+            "en": "Except for the sloped road, the roads in this town are wide."
           },
-          "tokens": ["坂道", "をのぞいて、この", "道", "は", "広い", "です"],
+          "tokens": ["坂道", "をのぞいて、この", "町", "の", "道", "は", "広い", "です"],
           "distractors": ["上野"],
-          "key": "one-31-l06"
+          "key": "one-35-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["yokohama", "boueki", "kiso", "town"],
-          "trains": "to-sarete-iru",
+          "type": "L04",
+          "words": ["yanagi"],
           "meaning": {
-            "id": "Yokohama dianggap kota pembangun fondasi dagang.",
-            "en": "Yokohama is seen as the city that built trade roots."
+            "id": "pohon dedalu",
+            "en": "willow tree"
           },
-          "before": "横浜は貿易のきそをつくった町",
-          "after": "",
-          "choices": ["とされています", "ついでに", "ばかりに"],
+          "choices": ["柳", "名所", "首都"],
           "answer": 0,
-          "key": "one-44-l09"
+          "key": "one-30-l04"
         },
         {
           "kind": "drill",
@@ -448,31 +494,28 @@
           "trains": "wa-sateoki",
           "jp": "他の予定はさておき、まずあさくさへ行きます",
           "meaning": {
-            "id": "Kesampingkan jadwal lain dulu, ayo ke Asakusa.",
+            "id": "Kesampingkan jadwal lain dulu, saya pergi ke Asakusa terlebih dahulu.",
             "en": "Other plans aside, I will head to Asakusa first."
           },
           "decoys": [
             {
-              "id": "loket layanan",
-              "en": "service counter"
+              "id": "tempat terkenal",
+              "en": "famous spot, landmark"
             }
           ],
-          "key": "one-32-l06j"
+          "key": "one-36-l06j"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["kiji", "wadai", "dokusha", "fuemashita"],
-          "trains": "to-mieru",
+          "type": "L04",
+          "words": ["shuto"],
           "meaning": {
-            "id": "Tampaknya artikel jadi topik, pembacanya naik.",
-            "en": "Seems the article trended; readership grew."
+            "id": "ibu kota",
+            "en": "capital city"
           },
-          "before": "記事が話題になった",
-          "after": "、読者が増えました",
-          "choices": ["とみえて", "たびに", "くせに"],
+          "choices": ["首都", "名所", "住宅街"],
           "answer": 0,
-          "key": "one-47-l09"
+          "key": "one-32-l04"
         },
         {
           "kind": "drill",
@@ -485,108 +528,53 @@
           },
           "tokens": ["丘", "をのぞいて、この", "公園", "は", "静か", "です"],
           "distractors": ["首都"],
-          "key": "one-33-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["price-n", "sakurairo", "clothes", "like-na"],
-          "trains": "wa-betsu-toshite",
-          "meaning": {
-            "id": "Terlepas dari harga, aku suka baju warna sakura.",
-            "en": "Price aside, I like the cherry-pink clothes."
-          },
-          "tokens": ["値段", "はべつとして、", "桜色", "の", "服", "が", "好き", "です"],
-          "distractors": ["柳"],
-          "key": "one-60-l06"
-        },
-        {
-          "key": "one-72-l05",
-          "kind": "match",
-          "words": ["asakusa", "yanagi", "shuto"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["lunch", "ueno", "bijutsukan", "go-masu"],
-          "trains": "wa-sateoki",
-          "jp": "昼ご飯はさておき、上野の美術館へ行きます",
-          "meaning": {
-            "id": "Kesampingkan makan siang dulu, aku ke museum Ueno.",
-            "en": "Lunch aside, I am heading to the Ueno museum."
-          },
-          "decoys": [
-            {
-              "id": "tulus, jujur",
-              "en": "sincere"
-            }
-          ],
-          "key": "one-61-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sakamichi"],
-          "jp": "坂道",
-          "choices": [
-            {
-              "id": "jalan menanjak",
-              "en": "sloped road"
-            },
-            {
-              "id": "ibu kota",
-              "en": "capital city"
-            },
-            {
-              "id": "Asakusa",
-              "en": "Asakusa"
-            }
-          ],
-          "answer": 0,
-          "key": "one-74-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hours-time", "matsubayashi", "park", "go-masu"],
-          "trains": "wa-betsu-toshite",
-          "meaning": {
-            "id": "Terlepas dari waktu, aku pergi ke taman hutan pinus.",
-            "en": "Time aside, I will go to the pine grove park."
-          },
-          "tokens": ["時間", "はべつとして、", "松林", "の", "公園", "へ", "行きます"],
-          "distractors": ["上野"],
-          "key": "one-62-l06"
+          "key": "one-37-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["asakusa"],
+          "words": ["meisho"],
           "meaning": {
-            "id": "Asakusa",
-            "en": "Asakusa"
+            "id": "tempat terkenal",
+            "en": "famous spot, landmark"
           },
-          "choices": ["あさくさ", "首都", "梅"],
+          "choices": ["名所", "首都", "あさくさ"],
           "answer": 0,
-          "key": "one-75-l04"
+          "key": "one-34-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["tani", "tokyo", "road", "convenient"],
-          "trains": "wo-nozoite",
-          "jp": "谷をのぞいて、東京の道は便利です",
-          "meaning": {
-            "id": "Kecuali lembahnya, jalan Tokyo itu praktis.",
-            "en": "Except for the valley, Tokyo roads are handy."
-          },
-          "decoys": [
+          "type": "L03",
+          "words": ["ensen"],
+          "jp": "えんせん",
+          "choices": [
             {
-              "id": "Asakusa",
-              "en": "Asakusa"
+              "id": "sepanjang jalur kereta",
+              "en": "along the railway line"
+            },
+            {
+              "id": "tempat terkenal",
+              "en": "famous spot, landmark"
+            },
+            {
+              "id": "kawasan permukiman",
+              "en": "residential area"
             }
           ],
-          "key": "one-63-l06j"
+          "answer": 0,
+          "key": "one-59-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ueno"],
+          "meaning": {
+            "id": "Ueno",
+            "en": "Ueno"
+          },
+          "choices": ["上野", "えんせん", "首都"],
+          "answer": 0,
+          "key": "one-75-l04"
         },
         {
           "kind": "drill",
@@ -599,16 +587,29 @@
               "en": "sloped road"
             },
             {
-              "id": "ibu kota",
-              "en": "capital city"
+              "id": "sepanjang jalur kereta",
+              "en": "along the railway line"
             },
             {
-              "id": "Asakusa",
-              "en": "Asakusa"
+              "id": "ibu kota",
+              "en": "capital city"
             }
           ],
           "answer": 0,
           "key": "one-76-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["price-n", "sakurairo", "clothes", "like-na"],
+          "trains": "wa-betsu-toshite",
+          "meaning": {
+            "id": "Terlepas dari harganya, saya suka baju warna merah muda sakura.",
+            "en": "Price aside, I like the cherry-pink clothes."
+          },
+          "tokens": ["値段", "はべつとして、", "桜色", "の", "服", "が", "好き", "です"],
+          "distractors": ["柳"],
+          "key": "one-60-l06"
         },
         {
           "kind": "drill",
@@ -621,16 +622,34 @@
               "en": "capital city"
             },
             {
-              "id": "pohon dedalu",
-              "en": "willow tree"
+              "id": "sepanjang jalur kereta",
+              "en": "along the railway line"
             },
             {
-              "id": "hutan pinus",
-              "en": "pine grove"
+              "id": "Ueno",
+              "en": "Ueno"
             }
           ],
           "answer": 0,
           "key": "one-79-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["lunch", "ueno", "bijutsukan", "go-masu"],
+          "trains": "wa-sateoki",
+          "jp": "昼ご飯はさておき、上野の美術館へ行きます",
+          "meaning": {
+            "id": "Kesampingkan makan siang dulu, saya pergi ke museum seni Ueno.",
+            "en": "Lunch aside, I am heading to the Ueno museum."
+          },
+          "decoys": [
+            {
+              "id": "sepanjang jalur kereta",
+              "en": "along the railway line"
+            }
+          ],
+          "key": "one-61-l06j"
         },
         {
           "kind": "drill",
@@ -640,23 +659,36 @@
             "id": "bukit kecil",
             "en": "hill"
           },
-          "choices": ["丘", "首都", "柳"],
+          "choices": ["丘", "えんせん", "名所"],
           "answer": 0,
           "key": "one-80-l04"
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["basho", "matsubayashi", "park", "quiet"],
+          "trains": "wa-betsu-toshite",
+          "meaning": {
+            "id": "Terlepas dari lokasinya, taman hutan pinus itu sangat tenang.",
+            "en": "Location aside, the pine grove park is very quiet."
+          },
+          "tokens": ["場所", "はべつとして、", "松林", "の", "公園", "はとても", "静か", "です"],
+          "distractors": ["上野"],
+          "key": "one-62-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L02",
-          "words": ["sakurairo"],
-          "jp": "桜色",
+          "words": ["meisho"],
+          "jp": "名所",
           "choices": [
             {
-              "id": "merah muda sakura",
-              "en": "cherry blossom pink"
+              "id": "tempat terkenal",
+              "en": "famous spot, landmark"
             },
             {
-              "id": "ibu kota",
-              "en": "capital city"
+              "id": "sepanjang jalur kereta",
+              "en": "along the railway line"
             },
             {
               "id": "pohon dedalu",
@@ -668,25 +700,43 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["aji", "ume", "color", "pretty"],
+          "trains": "wa-betsu-toshite",
+          "jp": "味はべつとして、梅の色はとてもきれいです",
+          "meaning": {
+            "id": "Terlepas dari rasanya, warna buah prem sangat cantik.",
+            "en": "Taste aside, the color of plums is very pretty."
+          },
+          "decoys": [
+            {
+              "id": "Ueno",
+              "en": "Ueno"
+            }
+          ],
+          "key": "one-63-l06j"
+        },
+        {
+          "kind": "drill",
           "type": "L03",
-          "words": ["tani"],
-          "jp": "谷",
+          "words": ["sakamichi"],
+          "jp": "坂道",
           "choices": [
             {
-              "id": "lembah",
-              "en": "valley"
+              "id": "jalan menanjak",
+              "en": "sloped road"
+            },
+            {
+              "id": "sepanjang jalur kereta",
+              "en": "along the railway line"
             },
             {
               "id": "ibu kota",
               "en": "capital city"
-            },
-            {
-              "id": "bunga prem",
-              "en": "plum blossom"
             }
           ],
           "answer": 0,
-          "key": "one-89-l03"
+          "key": "one-74-l03"
         }
       ],
       "sessions": [
@@ -699,8 +749,8 @@
               "pattern": "wa-sateoki",
               "title": "Nはさておき",
               "body": {
-                "id": "Nanti dulu: 仕事[はさておき]\nBiaya: お金[はさておき]",
-                "en": "Aside first: 仕事[はさておき]\nCost: お金[はさておき]"
+                "id": "Pekerjaan: 仕事[はさておき]\nUang: お金[はさておき]",
+                "en": "Work: 仕事[はさておき]\nMoney: お金[はさておき]"
               },
               "examples": [
                 {
@@ -708,7 +758,7 @@
                   "words": ["other", "yotei", "mazu", "asakusa", "go-masu"],
                   "jp": "他の予定はさておき、まずあさくさへ行きます",
                   "meaning": {
-                    "id": "Kesampingkan jadwal lain dulu, ayo ke Asakusa.",
+                    "id": "Kesampingkan jadwal lain dulu, saya pergi ke Asakusa terlebih dahulu.",
                     "en": "Other plans aside, I will head to Asakusa first."
                   }
                 },
@@ -717,7 +767,7 @@
                   "words": ["lunch", "ueno", "bijutsukan", "go-masu"],
                   "jp": "昼ご飯はさておき、上野の美術館へ行きます",
                   "meaning": {
-                    "id": "Kesampingkan makan siang dulu, aku ke museum Ueno.",
+                    "id": "Kesampingkan makan siang dulu, saya pergi ke museum seni Ueno.",
                     "en": "Lunch aside, I am heading to the Ueno museum."
                   }
                 }
@@ -744,37 +794,41 @@
         {
           "cards": [
             {
-              "words": ["yanagi", "shuto"]
+              "words": ["yanagi", "shuto", "meisho"]
             }
           ],
           "exercises": [
             "one-29-l03",
-            "one-30-l02",
-            "s3-match-1",
-            "one-45-l04",
+            "one-31-l02",
+            "one-33-l03",
             "s3-write-3",
-            "one-31-l06",
-            "one-44-l09",
-            "one-32-l06j",
-            "one-47-l09",
-            "one-33-l06"
+            "one-35-l06",
+            "one-30-l04",
+            "one-36-l06j",
+            "one-32-l04",
+            "one-37-l06",
+            "one-34-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["ensen"]
+            }
+          ],
           "exercises": [
-            "one-60-l06",
-            "one-72-l05",
-            "one-61-l06j",
-            "one-74-l03",
-            "one-62-l06",
+            "one-59-l03",
+            "s3-match-1",
             "one-75-l04",
-            "one-63-l06j",
             "one-76-l02",
+            "one-60-l06",
             "one-79-l03",
+            "one-61-l06j",
             "one-80-l04",
+            "one-62-l06",
             "one-81-l02",
-            "one-89-l03"
+            "one-63-l06j",
+            "one-74-l03"
           ]
         }
       ]
@@ -787,10 +841,13 @@
       },
       "cards": [
         {
-          "words": ["sentan", "shibuya"]
+          "words": ["shibuya", "saisentan"]
         },
         {
-          "words": ["miryoku", "ginza"]
+          "words": ["sentan", "miryoku", "ginza"]
+        },
+        {
+          "words": ["kousou"]
         },
         {
           "pattern": "dake-no-koto-wa-aru",
@@ -802,20 +859,20 @@
           "examples": [
             {
               "pattern": "dake-no-koto-wa-aru",
-              "words": ["tokyo", "shuto", "town"],
-              "jp": "東京は首都の町だけのことはあります",
+              "words": ["tokyo", "japan", "shuto"],
+              "jp": "東京はにほんの首都だけのことはあります",
               "meaning": {
-                "id": "Tokyo memang sepadan dengan namanya sebagai ibu kota.",
-                "en": "Tokyo truly lives up to being the capital city."
+                "id": "Tokyo memang sepadan dengan namanya sebagai ibu kota Jepang.",
+                "en": "Tokyo truly lives up to being Japan's capital city."
               }
             },
             {
               "pattern": "dake-no-koto-wa-aru",
-              "words": ["shibuya", "sentan", "town"],
-              "jp": "しぶやは尖端の町だけのことはあります",
+              "words": ["shibuya", "saisentan", "town"],
+              "jp": "しぶやは最先端の町だけのことはあります",
               "meaning": {
-                "id": "Tokyo bagian Shibuya memang sepadan sebagai kota terdepan.",
-                "en": "The Shibuya area truly lives up to a cutting-edge town."
+                "id": "Shibuya memang sepadan sebagai kota paling mutakhir.",
+                "en": "Shibuya truly lives up to being a cutting-edge town."
               }
             }
           ],
@@ -831,24 +888,24 @@
           "kind": "write",
           "target": "dake-no-koto-wa-aru",
           "prompt": {
-            "id": "Katakan: Tokyo memang sepadan dengan namanya sebagai ibu kota.",
-            "en": "Say: Tokyo truly lives up to being the capital city."
+            "id": "Katakan: Tokyo memang sepadan dengan namanya sebagai ibu kota Jepang.",
+            "en": "Say: Tokyo truly lives up to being Japan's capital city."
           },
-          "accept": ["^(?:とうきょう|東京)は(?:しゅと|首都)の(?:まち|町)だけのことはあります$"],
-          "example": "東京は首都の町だけのことはあります",
-          "words": ["tokyo", "shuto", "town"]
+          "accept": ["^(?:とうきょう|東京)は(?:にほん)の(?:しゅと|首都)だけのことはあります$"],
+          "example": "東京はにほんの首都だけのことはあります",
+          "words": ["tokyo", "japan", "shuto"]
         },
         {
           "key": "s1-write-2",
           "kind": "write",
           "target": "dake-no-koto-wa-aru",
           "prompt": {
-            "id": "Katakan: Tokyo bagian Shibuya memang sepadan sebagai kota terdepan.",
-            "en": "Say: the Shibuya area truly lives up to a cutting-edge town."
+            "id": "Katakan: Shibuya memang sepadan sebagai kota paling mutakhir.",
+            "en": "Say: Shibuya truly lives up to being a cutting-edge town."
           },
-          "accept": ["^(?:しぶや|渋谷)は(?:せんたん|尖端)の(?:まち|町)だけのことはあります$"],
-          "example": "しぶやは尖端の町だけのことはあります",
-          "words": ["shibuya", "sentan", "town"]
+          "accept": ["^(?:しぶや|渋谷)は(?:さいせんたん|最先端)の(?:まち|町)だけのことはあります$"],
+          "example": "しぶやは最先端の町だけのことはあります",
+          "words": ["shibuya", "saisentan", "town"]
         },
         {
           "key": "s1-write-3",
@@ -865,29 +922,80 @@
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["sentan", "miryoku", "shibuya", "ginza"]
+          "words": ["sentan", "miryoku", "shibuya", "ginza", "kousou", "saisentan"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sentan"],
-          "jp": "尖端",
+          "words": ["shibuya"],
+          "jp": "しぶや",
           "choices": [
             {
-              "id": "ujung terdepan",
-              "en": "cutting edge"
+              "id": "Shibuya",
+              "en": "Shibuya"
+            },
+            {
+              "id": "paling mutakhir",
+              "en": "forefront, leading edge"
+            },
+            {
+              "id": "tempat terkenal",
+              "en": "famous spot, landmark"
+            }
+          ],
+          "answer": 0,
+          "key": "two-110-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["saisentan"],
+          "jp": "最先端",
+          "choices": [
+            {
+              "id": "paling mutakhir",
+              "en": "forefront, leading edge"
             },
             {
               "id": "Shibuya",
               "en": "Shibuya"
             },
             {
-              "id": "Asakusa",
-              "en": "Asakusa"
+              "id": "tempat terkenal",
+              "en": "famous spot, landmark"
             }
           ],
           "answer": 0,
-          "key": "two-116-l03"
+          "key": "two-112-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["asakusa"],
+          "meaning": {
+            "id": "Asakusa",
+            "en": "Asakusa"
+          },
+          "choices": ["あさくさ", "最先端", "名所"],
+          "answer": 0,
+          "key": "two-114-l04"
+        },
+        {
+          "key": "two-115-l05",
+          "kind": "match",
+          "words": ["natsukashii", "tabidachi", "kisei", "furikaeru"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["saisentan"],
+          "meaning": {
+            "id": "paling mutakhir",
+            "en": "forefront, leading edge"
+          },
+          "choices": ["最先端", "しぶや", "名所"],
+          "answer": 0,
+          "key": "two-113-l04"
         },
         {
           "kind": "drill",
@@ -900,12 +1008,12 @@
               "en": "Shibuya"
             },
             {
-              "id": "ujung terdepan",
-              "en": "cutting edge"
+              "id": "paling mutakhir",
+              "en": "forefront, leading edge"
             },
             {
-              "id": "pohon dedalu",
-              "en": "willow tree"
+              "id": "tempat terkenal",
+              "en": "famous spot, landmark"
             }
           ],
           "answer": 0,
@@ -913,54 +1021,16 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["yanagi"],
+          "type": "L06",
+          "words": ["tokyo", "japan", "shuto"],
+          "trains": "dake-no-koto-wa-aru",
           "meaning": {
-            "id": "pohon dedalu",
-            "en": "willow tree"
+            "id": "Tokyo memang sepadan dengan namanya sebagai ibu kota Jepang.",
+            "en": "Tokyo truly lives up to being Japan's capital city."
           },
-          "choices": ["柳", "しぶや", "尖端"],
-          "answer": 0,
-          "key": "two-120-l04"
-        },
-        {
-          "key": "two-121-l05",
-          "kind": "match",
-          "words": ["asakusa", "yanagi", "shuto", "sentan"]
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shibuya"],
-          "meaning": {
-            "id": "Shibuya",
-            "en": "Shibuya"
-          },
-          "choices": ["しぶや", "尖端", "柳"],
-          "answer": 0,
-          "key": "two-119-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sentan"],
-          "jp": "尖端",
-          "choices": [
-            {
-              "id": "ujung terdepan",
-              "en": "cutting edge"
-            },
-            {
-              "id": "Shibuya",
-              "en": "Shibuya"
-            },
-            {
-              "id": "Asakusa",
-              "en": "Asakusa"
-            }
-          ],
-          "answer": 0,
-          "key": "two-124-l02"
+          "tokens": ["東京", "は", "にほん", "の", "首都", "だけのことはあります"],
+          "distractors": ["上野"],
+          "key": "two-116-l06"
         },
         {
           "kind": "drill",
@@ -973,45 +1043,55 @@
               "en": "hill"
             },
             {
-              "id": "Shibuya",
-              "en": "Shibuya"
+              "id": "paling mutakhir",
+              "en": "forefront, leading edge"
             },
             {
-              "id": "ujung terdepan",
-              "en": "cutting edge"
+              "id": "Shibuya",
+              "en": "Shibuya"
             }
           ],
           "answer": 0,
-          "key": "two-127-l03"
+          "key": "two-121-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tani", "tokyo", "road", "convenient"],
+          "words": ["oodoori", "town", "road", "narrow-a"],
           "trains": "wo-nozoite",
           "meaning": {
-            "id": "Kecuali lembahnya, jalan Tokyo itu praktis.",
-            "en": "Except for the valley, Tokyo roads are handy."
+            "id": "Kecuali jalan raya utamanya, jalan di kota ini sempit.",
+            "en": "Except for the main street, the roads in this town are narrow."
           },
-          "tokens": ["谷", "をのぞいて、", "東京", "の", "道", "は", "便利", "です"],
+          "tokens": ["大通り", "をのぞいて、この", "町", "の", "道", "は", "せまい", "です"],
           "distractors": ["しぶや"],
-          "key": "two-126-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sentan"],
-          "meaning": {
-            "id": "ujung terdepan",
-            "en": "cutting edge"
-          },
-          "choices": ["尖端", "銀座", "首都"],
-          "answer": 0,
-          "key": "two-159-l04"
+          "key": "two-120-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["sentan"],
+          "jp": "先端",
+          "choices": [
+            {
+              "id": "ujung terdepan",
+              "en": "cutting edge"
+            },
+            {
+              "id": "Ginza",
+              "en": "Ginza"
+            },
+            {
+              "id": "Shibuya",
+              "en": "Shibuya"
+            }
+          ],
+          "answer": 0,
+          "key": "two-138-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["miryoku"],
           "jp": "魅力",
           "choices": [
@@ -1024,16 +1104,16 @@
               "en": "Ginza"
             },
             {
-              "id": "ujung terdepan",
-              "en": "cutting edge"
+              "id": "paling mutakhir",
+              "en": "forefront, leading edge"
             }
           ],
           "answer": 0,
-          "key": "two-144-l03"
+          "key": "two-140-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L03",
           "words": ["ginza"],
           "jp": "銀座",
           "choices": [
@@ -1046,12 +1126,12 @@
               "en": "charm, appeal"
             },
             {
-              "id": "Shibuya",
-              "en": "Shibuya"
+              "id": "ujung terdepan",
+              "en": "cutting edge"
             }
           ],
           "answer": 0,
-          "key": "two-145-l02"
+          "key": "two-142-l03"
         },
         {
           "kind": "drill",
@@ -1059,12 +1139,54 @@
           "words": ["aji", "ume", "color", "pretty"],
           "trains": "wa-betsu-toshite",
           "meaning": {
-            "id": "Terlepas dari rasa, warna bunga prem sangat cantik.",
-            "en": "Taste aside, the color of plum blossoms is pretty."
+            "id": "Terlepas dari rasanya, warna buah prem sangat cantik.",
+            "en": "Taste aside, the color of plums is very pretty."
           },
           "tokens": ["味", "はべつとして、", "梅", "の", "色", "はとても", "きれい", "です"],
-          "distractors": ["尖端"],
-          "key": "two-146-l06"
+          "distractors": ["しぶや"],
+          "key": "two-144-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sentan"],
+          "meaning": {
+            "id": "ujung terdepan",
+            "en": "cutting edge"
+          },
+          "choices": ["先端", "銀座", "しぶや"],
+          "answer": 0,
+          "key": "two-139-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokohama", "boueki", "kiso", "town"],
+          "trains": "to-sarete-iru",
+          "jp": "横浜は貿易のきそをつくった町とされています",
+          "meaning": {
+            "id": "Yokohama dianggap kota pembangun fondasi dagang.",
+            "en": "Yokohama is seen as the city that built trade roots."
+          },
+          "decoys": [
+            {
+              "id": "ujung terdepan",
+              "en": "cutting edge"
+            }
+          ],
+          "key": "two-145-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["miryoku"],
+          "meaning": {
+            "id": "daya tarik",
+            "en": "charm, appeal"
+          },
+          "choices": ["魅力", "銀座", "最先端"],
+          "answer": 0,
+          "key": "two-141-l04"
         },
         {
           "kind": "drill",
@@ -1076,61 +1198,161 @@
             "en": "Ever since coming to Yokohama, every day is fun."
           },
           "tokens": ["横浜", "へきてからというもの、", "毎日", "がたのしくなりました"],
-          "distractors": ["尖端"],
-          "key": "two-148-l06"
+          "distractors": ["しぶや"],
+          "key": "two-146-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["miryoku"],
+          "words": ["ginza"],
           "meaning": {
-            "id": "daya tarik",
-            "en": "charm, appeal"
+            "id": "Ginza",
+            "en": "Ginza"
           },
-          "choices": ["魅力", "銀座", "尖端"],
+          "choices": ["銀座", "魅力", "先端"],
           "answer": 0,
-          "key": "two-161-l04"
+          "key": "two-143-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kousou"],
+          "jp": "高層",
+          "choices": [
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
+            },
+            {
+              "id": "Ginza",
+              "en": "Ginza"
+            },
+            {
+              "id": "Shibuya",
+              "en": "Shibuya"
+            }
+          ],
+          "answer": 0,
+          "key": "two-166-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shibuya"],
+          "meaning": {
+            "id": "Shibuya",
+            "en": "Shibuya"
+          },
+          "choices": ["しぶや", "高層", "魅力"],
+          "answer": 0,
+          "key": "two-182-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["oodoori"],
+          "jp": "大通り",
+          "choices": [
+            {
+              "id": "jalan raya utama",
+              "en": "main street"
+            },
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
+            },
+            {
+              "id": "Ginza",
+              "en": "Ginza"
+            }
+          ],
+          "answer": 0,
+          "key": "two-183-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["teacher", "shitau", "benkyou", "nobiru", "naru-mashita"],
+          "words": ["teacher", "shitau", "seiseki", "nobiru", "naru-mashita"],
           "trains": "te-kara-to-iu-mono",
           "meaning": {
-            "id": "Sejak kagumi guru, belajarku terus berkembang.",
-            "en": "Ever since admiring my teacher, study has grown."
+            "id": "Sejak kagumi guru, nilai saya terus berkembang.",
+            "en": "Ever since admiring my teacher, my grades have kept growing."
           },
           "tokens": [
             "先生",
             "を",
             "慕う",
             "ようになってからというもの、",
-            "勉強",
+            "成績",
             "が",
             "伸びる",
             "ように",
             "なりました"
           ],
-          "distractors": ["尖端"],
-          "key": "two-150-l06"
+          "distractors": ["銀座"],
+          "key": "two-167-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tani"],
+          "jp": "谷",
+          "choices": [
+            {
+              "id": "lembah",
+              "en": "valley"
+            },
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
+            },
+            {
+              "id": "paling mutakhir",
+              "en": "forefront, leading edge"
+            }
+          ],
+          "answer": 0,
+          "key": "two-181-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tokyo", "shuto", "town"],
-          "trains": "dake-no-koto-wa-aru",
-          "jp": "東京は首都の町だけのことはあります",
+          "words": ["senden", "seikou", "shop", "person", "many-a"],
+          "trains": "to-mieru",
+          "jp": "宣伝がせいこうしたとみえて、店に人が多いです",
           "meaning": {
-            "id": "Tokyo memang sepadan dengan namanya sebagai ibu kota.",
-            "en": "Tokyo truly lives up to being the capital city."
+            "id": "Tampaknya promosi sukses, banyak orang di toko.",
+            "en": "Apparently the ad worked; the shop is crowded."
           },
           "decoys": [
             {
-              "id": "Shibuya",
-              "en": "Shibuya"
+              "id": "ujung terdepan",
+              "en": "cutting edge"
             }
           ],
-          "key": "two-147-l06j"
+          "key": "two-168-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sentan"],
+          "jp": "先端",
+          "choices": [
+            {
+              "id": "ujung terdepan",
+              "en": "cutting edge"
+            },
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
+            },
+            {
+              "id": "paling mutakhir",
+              "en": "forefront, leading edge"
+            }
+          ],
+          "answer": 0,
+          "key": "two-188-l02"
         },
         {
           "kind": "drill",
@@ -1149,140 +1371,8 @@
             "東京",
             "へいくことになったしだいです"
           ],
-          "distractors": ["魅力"],
-          "key": "two-172-l06"
-        },
-        {
-          "key": "two-184-l05",
-          "kind": "match",
-          "words": ["shibuya", "miryoku", "ginza"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shibuya", "sentan", "town"],
-          "trains": "dake-no-koto-wa-aru",
-          "jp": "しぶやは尖端の町だけのことはあります",
-          "meaning": {
-            "id": "Tokyo bagian Shibuya memang sepadan sebagai kota terdepan.",
-            "en": "The Shibuya area truly lives up to a cutting-edge town."
-          },
-          "decoys": [
-            {
-              "id": "Ginza",
-              "en": "Ginza"
-            }
-          ],
-          "key": "two-173-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sakurairo"],
-          "jp": "桜色",
-          "choices": [
-            {
-              "id": "merah muda sakura",
-              "en": "cherry blossom pink"
-            },
-            {
-              "id": "Ginza",
-              "en": "Ginza"
-            },
-            {
-              "id": "daya tarik",
-              "en": "charm, appeal"
-            }
-          ],
-          "answer": 0,
-          "key": "two-186-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shuppatsu-n2", "tabidachi"],
-          "trains": "shidai-da",
-          "meaning": {
-            "id": "Usai pikirkan masa depan, saya putuskan berangkat.",
-            "en": "After weighing my path, I decided to set off."
-          },
-          "tokens": ["進路", "をかんがえたすえに、", "旅立ち", "をきめたしだいです"],
-          "distractors": ["上野"],
-          "key": "two-174-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ginza"],
-          "meaning": {
-            "id": "Ginza",
-            "en": "Ginza"
-          },
-          "choices": ["銀座", "魅力", "しぶや"],
-          "answer": 0,
-          "key": "two-187-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["aji", "ume", "color", "pretty"],
-          "trains": "wa-betsu-toshite",
-          "jp": "味はべつとして、梅の色はとてもきれいです",
-          "meaning": {
-            "id": "Terlepas dari rasa, warna bunga prem sangat cantik.",
-            "en": "Taste aside, the color of plum blossoms is pretty."
-          },
-          "decoys": [
-            {
-              "id": "ujung terdepan",
-              "en": "cutting edge"
-            }
-          ],
-          "key": "two-175-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["matsubayashi"],
-          "jp": "松林",
-          "choices": [
-            {
-              "id": "hutan pinus",
-              "en": "pine grove"
-            },
-            {
-              "id": "Ginza",
-              "en": "Ginza"
-            },
-            {
-              "id": "ujung terdepan",
-              "en": "cutting edge"
-            }
-          ],
-          "answer": 0,
-          "key": "two-188-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shibuya"],
-          "jp": "しぶや",
-          "choices": [
-            {
-              "id": "Shibuya",
-              "en": "Shibuya"
-            },
-            {
-              "id": "Ginza",
-              "en": "Ginza"
-            },
-            {
-              "id": "ujung terdepan",
-              "en": "cutting edge"
-            }
-          ],
-          "answer": 0,
-          "key": "two-191-l03"
+          "distractors": ["先端"],
+          "key": "two-169-l06"
         },
         {
           "kind": "drill",
@@ -1292,60 +1382,56 @@
             "id": "lembah",
             "en": "valley"
           },
-          "choices": ["谷", "銀座", "首都"],
+          "choices": ["谷", "高層", "最先端"],
           "answer": 0,
-          "key": "two-192-l04"
+          "key": "two-187-l04"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["miryoku"],
-          "jp": "魅力",
-          "choices": [
+          "type": "L06",
+          "words": ["kiji", "wadai", "dokusha", "fuemashita"],
+          "trains": "to-mieru",
+          "jp": "記事が話題になったとみえて、読者が増えました",
+          "meaning": {
+            "id": "Tampaknya artikel jadi topik, pembacanya naik.",
+            "en": "Seems the article trended; readership grew."
+          },
+          "decoys": [
             {
-              "id": "daya tarik",
-              "en": "charm, appeal"
-            },
-            {
-              "id": "Ginza",
-              "en": "Ginza"
-            },
-            {
-              "id": "ujung terdepan",
-              "en": "cutting edge"
+              "id": "Shibuya",
+              "en": "Shibuya"
             }
           ],
-          "answer": 0,
-          "key": "two-193-l02"
+          "key": "two-170-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["matsubayashi"],
-          "jp": "松林",
+          "words": ["saisentan"],
+          "jp": "最先端",
           "choices": [
             {
-              "id": "hutan pinus",
-              "en": "pine grove"
+              "id": "paling mutakhir",
+              "en": "forefront, leading edge"
             },
             {
-              "id": "Ginza",
-              "en": "Ginza"
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
             },
             {
-              "id": "ujung terdepan",
-              "en": "cutting edge"
+              "id": "daya tarik",
+              "en": "charm, appeal"
             }
           ],
           "answer": 0,
-          "key": "two-196-l03"
+          "key": "two-186-l03"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["sentan", "shibuya"]
+              "words": ["shibuya", "saisentan"]
             },
             {
               "pattern": "dake-no-koto-wa-aru",
@@ -1357,20 +1443,20 @@
               "examples": [
                 {
                   "pattern": "dake-no-koto-wa-aru",
-                  "words": ["tokyo", "shuto", "town"],
-                  "jp": "東京は首都の町だけのことはあります",
+                  "words": ["tokyo", "japan", "shuto"],
+                  "jp": "東京はにほんの首都だけのことはあります",
                   "meaning": {
-                    "id": "Tokyo memang sepadan dengan namanya sebagai ibu kota.",
-                    "en": "Tokyo truly lives up to being the capital city."
+                    "id": "Tokyo memang sepadan dengan namanya sebagai ibu kota Jepang.",
+                    "en": "Tokyo truly lives up to being Japan's capital city."
                   }
                 },
                 {
                   "pattern": "dake-no-koto-wa-aru",
-                  "words": ["shibuya", "sentan", "town"],
-                  "jp": "しぶやは尖端の町だけのことはあります",
+                  "words": ["shibuya", "saisentan", "town"],
+                  "jp": "しぶやは最先端の町だけのことはあります",
                   "meaning": {
-                    "id": "Tokyo bagian Shibuya memang sepadan sebagai kota terdepan.",
-                    "en": "The Shibuya area truly lives up to a cutting-edge town."
+                    "id": "Shibuya memang sepadan sebagai kota paling mutakhir.",
+                    "en": "Shibuya truly lives up to being a cutting-edge town."
                   }
                 }
               ],
@@ -1381,52 +1467,57 @@
             }
           ],
           "exercises": [
-            "two-116-l03",
-            "two-118-l02",
-            "two-120-l04",
-            "two-121-l05",
+            "two-110-l03",
+            "two-112-l02",
+            "two-114-l04",
+            "two-115-l05",
             "s1-write-1",
-            "two-119-l04",
-            "two-124-l02",
+            "two-113-l04",
+            "two-118-l02",
+            "two-116-l06",
             "s1-write-2",
-            "two-127-l03",
-            "two-126-l06"
+            "two-121-l03",
+            "two-120-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["miryoku", "ginza"]
+              "words": ["sentan", "miryoku", "ginza"]
             }
           ],
           "exercises": [
-            "two-159-l04",
-            "two-144-l03",
-            "two-145-l02",
-            "two-146-l06",
-            "s1-match-1",
-            "two-148-l06",
-            "two-161-l04",
-            "two-150-l06",
+            "two-138-l03",
+            "two-140-l02",
+            "two-142-l03",
             "s1-write-3",
-            "two-147-l06j"
+            "two-144-l06",
+            "two-139-l04",
+            "two-145-l06j",
+            "two-141-l04",
+            "two-146-l06",
+            "two-143-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["kousou"]
+            }
+          ],
           "exercises": [
-            "two-172-l06",
-            "two-184-l05",
-            "two-173-l06j",
-            "two-186-l03",
-            "two-174-l06",
-            "two-187-l04",
-            "two-175-l06j",
+            "two-166-l03",
+            "s1-match-1",
+            "two-182-l04",
+            "two-183-l02",
+            "two-167-l06",
+            "two-181-l03",
+            "two-168-l06j",
             "two-188-l02",
-            "two-191-l03",
-            "two-192-l04",
-            "two-193-l02",
-            "two-196-l03"
+            "two-169-l06",
+            "two-187-l04",
+            "two-170-l06j",
+            "two-186-l03"
           ]
         }
       ]
@@ -1448,7 +1539,7 @@
           "carrier": "柳"
         },
         {
-          "carrier": "尖"
+          "carrier": "層"
         },
         {
           "carrier": "端"
@@ -1477,10 +1568,17 @@
           "choices": ["yanagi", "sakamichi", "tani"]
         },
         {
-          "key": "s3-carrier-尖",
+          "key": "s3-carrier-層",
+          "kind": "carrier",
+          "target": "kousou",
+          "chars": ["層"],
+          "choices": ["kousou", "sakamichi", "tani"]
+        },
+        {
+          "key": "s3-carrier-端",
           "kind": "carrier",
           "target": "sentan",
-          "chars": ["尖", "端"],
+          "chars": ["端"],
           "choices": ["sentan", "sakamichi", "tani"]
         },
         {
@@ -1488,14 +1586,14 @@
           "kind": "write",
           "target": "wa-sateoki",
           "prompt": {
-            "id": "Katakan: kesampingkan harga dulu, aku mau lihat pohon dedalu Ueno.",
-            "en": "Say: price aside, I will see the willows in Ueno."
+            "id": "Katakan: kesampingkan belanja dulu, saya melihat pohon dedalu Ueno.",
+            "en": "Say: shopping aside, I will look at the willows in Ueno."
           },
           "accept": [
-            "^(?:ねだん|値段)はさておき(?:うえの|上野)の(?:やなぎ|柳)を(?:みます|見ます)$"
+            "^(?:かいもの|買い物|買物)はさておき(?:うえの|上野)の(?:やなぎ|柳)を(?:みます|見ます)$"
           ],
-          "example": "値段はさておき、上野の柳を見ます",
-          "words": ["price-n", "ueno", "yanagi", "watch-masu"]
+          "example": "買い物はさておき、上野の柳を見ます",
+          "words": ["shopping", "ueno", "yanagi", "watch-masu"]
         },
         {
           "key": "s3-write-b",
@@ -1517,46 +1615,79 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["oufuku"],
-          "jp": "往復",
+          "words": ["ensen"],
+          "jp": "えんせん",
           "choices": [
             {
-              "id": "pulang-pergi",
-              "en": "round trip"
+              "id": "sepanjang jalur kereta",
+              "en": "along the railway line"
             },
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
+            },
+            {
+              "id": "Shibuya",
+              "en": "Shibuya"
+            }
+          ],
+          "answer": 0,
+          "key": "three-220-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ginza"],
+          "jp": "銀座",
+          "choices": [
             {
               "id": "Ginza",
               "en": "Ginza"
             },
             {
-              "id": "ujung terdepan",
-              "en": "cutting edge"
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
+            },
+            {
+              "id": "daya tarik",
+              "en": "charm, appeal"
             }
           ],
           "answer": 0,
-          "key": "three-230-l02"
+          "key": "three-224-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["shuto"],
+          "type": "L06",
+          "words": ["today", "enkai", "yokohama", "work-n", "end-masu"],
+          "trains": "wo-kagiri-ni",
           "meaning": {
-            "id": "ibu kota",
-            "en": "capital city"
+            "id": "Dengan jamuan hari ini, kerja di Yokohama usai.",
+            "en": "Ending with today's banquet, Yokohama work ends."
           },
-          "choices": ["首都", "銀座", "柳"],
-          "answer": 0,
-          "key": "three-251-l04"
+          "tokens": [
+            "今日",
+            "の",
+            "宴会",
+            "をかぎりに、",
+            "横浜",
+            "の",
+            "仕事",
+            "が",
+            "終わります"
+          ],
+          "distractors": ["柳"],
+          "key": "three-222-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["henkan"],
-          "jp": "返還",
+          "words": ["kousou"],
+          "jp": "高層",
           "choices": [
             {
-              "id": "pengembalian",
-              "en": "return, restoration"
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
             },
             {
               "id": "Ginza",
@@ -1568,7 +1699,69 @@
             }
           ],
           "answer": 0,
-          "key": "three-233-l02"
+          "key": "three-228-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "hanabi-n2", "summer", "matsuri", "end-masu"],
+          "trains": "wo-kagiri-ni",
+          "meaning": {
+            "id": "Dengan peluncuran kembang api ini, festival musim panas berakhir.",
+            "en": "With this fireworks launch, the summer festival ends."
+          },
+          "tokens": [
+            "この",
+            "はなびの",
+            "打ち上げ",
+            "をかぎりに、",
+            "夏",
+            "の",
+            "祭り",
+            "が",
+            "終わります"
+          ],
+          "distractors": ["上野"],
+          "key": "three-226-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ensen"],
+          "meaning": {
+            "id": "sepanjang jalur kereta",
+            "en": "along the railway line"
+          },
+          "choices": ["えんせん", "高層", "しぶや"],
+          "answer": 0,
+          "key": "three-256-l04"
+        },
+        {
+          "key": "three-269-l05",
+          "kind": "match",
+          "words": ["demukae", "yukisaki", "ijuu", "kikoku"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shuuhen"],
+          "jp": "しゅうへん",
+          "choices": [
+            {
+              "id": "wilayah sekitar",
+              "en": "surroundings, vicinity"
+            },
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
+            },
+            {
+              "id": "ujung terdepan",
+              "en": "cutting edge"
+            }
+          ],
+          "answer": 0,
+          "key": "three-272-l02"
         },
         {
           "kind": "drill",
@@ -1581,63 +1774,37 @@
           },
           "tokens": ["故郷", "をはなれてこそ、", "かぞく", "の", "大切", "さが", "分かります"],
           "distractors": ["首都"],
-          "key": "three-234-l06"
+          "key": "three-243-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shain", "okyakusama", "kansha", "kokoro", "taisetsu"],
+          "trains": "ni-seyo",
+          "jp": "社員にせよお客様にせよ、感謝の心が大切です",
+          "meaning": {
+            "id": "Baik staf maupun tamu, rasa terima kasih penting.",
+            "en": "Whether staff or guest, gratitude is important."
+          },
+          "decoys": [
+            {
+              "id": "sepanjang jalur kereta",
+              "en": "along the railway line"
+            }
+          ],
+          "key": "three-244-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sakurairo"],
+          "words": ["kousou"],
           "meaning": {
-            "id": "merah muda sakura",
-            "en": "cherry blossom pink"
+            "id": "bertingkat tinggi",
+            "en": "high-rise"
           },
-          "choices": ["桜色", "銀座", "魅力"],
+          "choices": ["高層", "銀座", "しぶや"],
           "answer": 0,
-          "key": "three-267-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["oshii"],
-          "jp": "惜しい",
-          "choices": [
-            {
-              "id": "sayang sekali",
-              "en": "regrettable"
-            },
-            {
-              "id": "Ginza",
-              "en": "Ginza"
-            },
-            {
-              "id": "ibu kota",
-              "en": "capital city"
-            }
-          ],
-          "answer": 0,
-          "key": "three-286-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ginza"],
-          "jp": "銀座",
-          "choices": [
-            {
-              "id": "Ginza",
-              "en": "Ginza"
-            },
-            {
-              "id": "daya tarik",
-              "en": "charm, appeal"
-            },
-            {
-              "id": "Shibuya",
-              "en": "Shibuya"
-            }
-          ],
-          "answer": 0,
-          "key": "three-284-l03"
+          "key": "three-258-l04"
         },
         {
           "kind": "drill",
@@ -1650,46 +1817,46 @@
           },
           "tokens": ["努力", "してこそ、", "能力", "は", "伸びる", "でしょう"],
           "distractors": ["あさくさ"],
-          "key": "three-254-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["matsubayashi"],
-          "meaning": {
-            "id": "hutan pinus",
-            "en": "pine grove"
-          },
-          "choices": ["松林", "銀座", "尖端"],
-          "answer": 0,
-          "key": "three-269-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kokyou", "family", "taisetsu", "understand-masu"],
-          "trains": "te-koso",
-          "jp": "故郷をはなれてこそ、かぞくの大切さが分かります",
-          "meaning": {
-            "id": "Setelah tinggalkan kampung, baru terasa keluarga.",
-            "en": "Only after leaving home do you value your family."
-          },
-          "decoys": [
-            {
-              "id": "ibu kota",
-              "en": "capital city"
-            }
-          ],
-          "key": "three-255-l06j"
+          "key": "three-245-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["ueno"],
           "jp": "上野",
-          "choices": ["上野", "銀座", "しぶや"],
+          "choices": ["上野", "高層", "魅力"],
           "answer": 0,
-          "key": "three-287-l02j"
+          "key": "three-273-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokohama", "kiji", "magazine", "keisai"],
+          "trains": "to-no-koto-da",
+          "jp": "横浜の記事が雑誌に掲載されるとのことです",
+          "meaning": {
+            "id": "Katanya artikel Yokohama dimuat di majalah.",
+            "en": "I heard the Yokohama article will run in a magazine."
+          },
+          "decoys": [
+            {
+              "id": "sepanjang jalur kereta",
+              "en": "along the railway line"
+            }
+          ],
+          "key": "three-246-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["oodoori"],
+          "meaning": {
+            "id": "jalan raya utama",
+            "en": "main street"
+          },
+          "choices": ["大通り", "高層", "銀座"],
+          "answer": 0,
+          "key": "three-260-l04"
         },
         {
           "kind": "drill",
@@ -1702,191 +1869,166 @@
           },
           "tokens": ["受賞", "を", "皆", "で", "祝う", "ことができて、", "うれしい", "かぎりです"],
           "distractors": ["あさくさ"],
-          "key": "three-256-l06"
+          "key": "three-281-l06"
         },
         {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ume"],
-          "meaning": {
-            "id": "bunga prem",
-            "en": "plum blossom"
-          },
-          "choices": ["梅", "銀座", "魅力"],
-          "answer": 0,
-          "key": "three-271-l04"
+          "key": "three-293-l05",
+          "kind": "match",
+          "words": ["kikoku", "sakamichi", "oka", "tani"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["doryoku", "nouryoku", "nobiru"],
-          "trains": "te-koso",
-          "jp": "努力してこそ、能力は伸びるでしょう",
-          "meaning": {
-            "id": "Dengan berusaha keras, barulah kemampuan tumbuh.",
-            "en": "Only by working hard will your ability grow."
-          },
-          "decoys": [
-            {
-              "id": "Asakusa",
-              "en": "Asakusa"
-            }
-          ],
-          "key": "three-257-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shuppatsu-n2"],
-          "jp": "進路",
-          "choices": [
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "Ginza",
-              "en": "Ginza"
-            },
-            {
-              "id": "pohon dedalu",
-              "en": "willow tree"
-            }
-          ],
-          "answer": 0,
-          "key": "three-290-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokohama", "kangei", "kokoro", "ureshii"],
+          "words": ["yokohama", "kangei", "kokoro"],
           "trains": "kagiri-da",
           "meaning": {
-            "id": "Penyambutan Yokohama sungguh amat membahagiakan.",
-            "en": "Yokohama's warm welcome is truly joyful indeed."
+            "id": "Penyambutan hangat Yokohama sungguh amat saya syukuri.",
+            "en": "Yokohama's warm welcome leaves me deeply grateful."
           },
-          "tokens": ["横浜", "の", "歓迎", "は、", "心", "から", "うれしい", "かぎりです"],
-          "distractors": ["上野"],
-          "key": "three-295-l06"
+          "tokens": ["横浜", "のあたたかい", "歓迎", "は、", "心", "からありがたいかぎりです"],
+          "distractors": ["首都"],
+          "key": "three-282-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ume"],
-          "jp": "梅",
+          "words": ["miryoku"],
+          "jp": "魅力",
           "choices": [
-            {
-              "id": "bunga prem",
-              "en": "plum blossom"
-            },
-            {
-              "id": "Ginza",
-              "en": "Ginza"
-            },
             {
               "id": "daya tarik",
               "en": "charm, appeal"
-            }
-          ],
-          "answer": 0,
-          "key": "three-308-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["jushou", "minna", "iwau", "ureshii"],
-          "trains": "kagiri-da",
-          "jp": "受賞を皆で祝うことができて、うれしいかぎりです",
-          "meaning": {
-            "id": "Bisa rayakan penghargaan bersama, sungguh bahagia.",
-            "en": "Celebrating the award together brings pure joy."
-          },
-          "decoys": [
+            },
             {
-              "id": "Asakusa",
-              "en": "Asakusa"
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
+            },
+            {
+              "id": "ujung terdepan",
+              "en": "cutting edge"
             }
           ],
-          "key": "three-296-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["oufuku"],
-          "meaning": {
-            "id": "pulang-pergi",
-            "en": "round trip"
-          },
-          "choices": ["往復", "銀座", "尖端"],
           "answer": 0,
-          "key": "three-309-l04"
+          "key": "three-294-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "shitteiru", "kaisai", "seikou"],
+          "words": ["self", "shitteiru", "matsuri", "kaisai", "seikou"],
           "trains": "kagiri-dewa",
           "meaning": {
-            "id": "Sejauh yang saya tahu, acaranya berlangsung sukses.",
-            "en": "As far as I know, the event was a success."
+            "id": "Sejauh yang saya tahu, festivalnya berlangsung sukses.",
+            "en": "As far as I know, the festival was a success."
           },
-          "tokens": ["私", "が", "知っている", "かぎりでは、", "開催", "は", "せいこう", "でした"],
-          "distractors": ["しぶや"],
-          "key": "three-297-l06"
+          "tokens": [
+            "私",
+            "が",
+            "知っている",
+            "かぎりでは、",
+            "祭り",
+            "の",
+            "開催",
+            "は",
+            "せいこう",
+            "でした"
+          ],
+          "distractors": ["上野"],
+          "key": "three-283-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["hanabi-n2"],
-          "jp": "うちあげ",
-          "choices": [
-            {
-              "id": "peluncuran kembang api",
-              "en": "launch, fireworks sendoff"
-            },
-            {
-              "id": "Ginza",
-              "en": "Ginza"
-            },
-            {
-              "id": "ujung terdepan",
-              "en": "cutting edge"
-            }
-          ],
+          "type": "L04",
+          "words": ["shuuhen"],
+          "meaning": {
+            "id": "wilayah sekitar",
+            "en": "surroundings, vicinity"
+          },
+          "choices": ["しゅうへん", "高層", "先端"],
           "answer": 0,
-          "key": "three-310-l02"
+          "key": "three-295-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yokohama", "kangei", "kokoro", "ureshii"],
-          "trains": "kagiri-da",
-          "jp": "横浜の歓迎は、心からうれしいかぎりです",
+          "words": ["kiita", "enkai", "kankoukyaku", "come-masu"],
+          "trains": "kagiri-dewa",
           "meaning": {
-            "id": "Penyambutan Yokohama sungguh amat membahagiakan.",
-            "en": "Yokohama's warm welcome is truly joyful indeed."
+            "id": "Sejauh yang saya dengar, turis juga datang.",
+            "en": "From what I heard, tourists join the banquet too."
           },
-          "decoys": [
-            {
-              "id": "Ueno",
-              "en": "Ueno"
-            }
-          ],
-          "key": "three-298-l06j"
+          "tokens": ["聞いた", "かぎりでは、", "宴会", "には", "観光客", "も", "来ます"],
+          "distractors": ["首都"],
+          "key": "three-284-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["oufuku"],
-          "jp": "往復",
+          "type": "L02",
+          "words": ["chikei"],
+          "jp": "地形",
           "choices": [
             {
-              "id": "pulang-pergi",
-              "en": "round trip"
+              "id": "bentuk permukaan tanah",
+              "en": "terrain, topography"
+            },
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
             },
             {
               "id": "Ginza",
               "en": "Ginza"
+            }
+          ],
+          "answer": 0,
+          "key": "three-296-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["oodoori"],
+          "jp": "大通り",
+          "choices": [
+            {
+              "id": "jalan raya utama",
+              "en": "main street"
+            },
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
+            },
+            {
+              "id": "Ginza",
+              "en": "Ginza"
+            }
+          ],
+          "answer": 0,
+          "key": "three-298-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sakurairo"],
+          "meaning": {
+            "id": "merah muda sakura",
+            "en": "cherry blossom pink"
+          },
+          "choices": ["桜色", "高層", "銀座"],
+          "answer": 0,
+          "key": "three-303-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["matsubayashi"],
+          "jp": "松林",
+          "choices": [
+            {
+              "id": "hutan pinus",
+              "en": "pine grove"
+            },
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
             },
             {
               "id": "ujung terdepan",
@@ -1894,75 +2036,29 @@
             }
           ],
           "answer": 0,
-          "key": "three-312-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["henkan"],
-          "meaning": {
-            "id": "pengembalian",
-            "en": "return, restoration"
-          },
-          "choices": ["返還", "銀座", "しぶや"],
-          "answer": 0,
-          "key": "three-313-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["okurimono"],
-          "jp": "贈り物",
-          "choices": [
-            {
-              "id": "bingkisan, hadiah",
-              "en": "gift"
-            },
-            {
-              "id": "Ginza",
-              "en": "Ginza"
-            },
-            {
-              "id": "Shibuya",
-              "en": "Shibuya"
-            }
-          ],
-          "answer": 0,
-          "key": "three-314-l02"
+          "key": "three-304-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["oshii"],
-          "jp": "惜しい",
+          "words": ["shuuhen"],
+          "jp": "しゅうへん",
           "choices": [
             {
-              "id": "sayang sekali",
-              "en": "regrettable"
+              "id": "wilayah sekitar",
+              "en": "surroundings, vicinity"
             },
             {
-              "id": "Ginza",
-              "en": "Ginza"
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
             },
             {
-              "id": "ibu kota",
-              "en": "capital city"
+              "id": "ujung terdepan",
+              "en": "cutting edge"
             }
           ],
           "answer": 0,
-          "key": "three-320-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shuppatsu-n2"],
-          "meaning": {
-            "id": "arah langkah masa depan",
-            "en": "future path"
-          },
-          "choices": ["進路", "銀座", "柳"],
-          "answer": 0,
-          "key": "three-321-l04"
+          "key": "three-302-l03"
         }
       ],
       "sessions": [
@@ -1981,14 +2077,15 @@
           "exercises": [
             "s3-carrier-松",
             "s3-match-1-2",
-            "three-230-l02",
-            "three-251-l04",
-            "s3-write-a",
+            "three-220-l02",
             "s3-carrier-梅",
+            "s3-write-a",
+            "three-224-l02",
             "s3-write-b",
+            "three-222-l06",
             "s3-carrier-柳",
-            "three-233-l02",
-            "three-234-l06"
+            "three-228-l02",
+            "three-226-l06"
           ]
         },
         {
@@ -1997,39 +2094,39 @@
               "carrier": "端"
             },
             {
-              "carrier": "尖"
+              "carrier": "層"
             }
           ],
           "exercises": [
-            "s3-carrier-尖",
-            "three-267-l04",
-            "three-286-l02",
-            "three-284-l03",
-            "three-254-l06",
-            "three-269-l04",
-            "three-255-l06j",
-            "three-287-l02j",
-            "three-256-l06",
-            "three-271-l04",
-            "three-257-l06j",
-            "three-290-l02"
+            "s3-carrier-層",
+            "three-256-l04",
+            "three-269-l05",
+            "three-272-l02",
+            "three-243-l06",
+            "s3-carrier-端",
+            "three-244-l06j",
+            "three-258-l04",
+            "three-245-l06",
+            "three-273-l02j",
+            "three-246-l06j",
+            "three-260-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-295-l06",
-            "three-308-l03",
-            "three-296-l06j",
-            "three-309-l04",
-            "three-297-l06",
-            "three-310-l02",
-            "three-298-l06j",
-            "three-312-l03",
-            "three-313-l04",
-            "three-314-l02",
-            "three-320-l03",
-            "three-321-l04"
+            "three-281-l06",
+            "three-293-l05",
+            "three-282-l06",
+            "three-294-l03",
+            "three-283-l06",
+            "three-295-l04",
+            "three-284-l06",
+            "three-296-l02",
+            "three-298-l03",
+            "three-303-l04",
+            "three-304-l02",
+            "three-302-l03"
           ]
         }
       ]
@@ -2047,7 +2144,7 @@
           "kind": "write",
           "target": "wa-sateoki",
           "prompt": {
-            "id": "Katakan: kesampingkan jadwal lain dulu, ayo ke Asakusa.",
+            "id": "Katakan: kesampingkan jadwal lain dulu, saya pergi ke Asakusa terlebih dahulu.",
             "en": "Say: other plans aside, I will head to Asakusa first."
           },
           "accept": [
@@ -2061,19 +2158,19 @@
           "kind": "write",
           "target": "dake-no-koto-wa-aru",
           "prompt": {
-            "id": "Katakan: Tokyo memang sepadan dengan namanya sebagai ibu kota.",
-            "en": "Say: Tokyo truly lives up to being the capital city."
+            "id": "Katakan: Tokyo memang sepadan dengan namanya sebagai ibu kota Jepang.",
+            "en": "Say: Tokyo truly lives up to being Japan's capital city."
           },
-          "accept": ["^(?:とうきょう|東京)は(?:しゅと|首都)の(?:まち|町)だけのことはあります$"],
-          "example": "東京は首都の町だけのことはあります",
-          "words": ["tokyo", "shuto", "town"]
+          "accept": ["^(?:とうきょう|東京)は(?:にほん)の(?:しゅと|首都)だけのことはあります$"],
+          "example": "東京はにほんの首都だけのことはあります",
+          "words": ["tokyo", "japan", "shuto"]
         },
         {
           "key": "s4-write-a2",
           "kind": "write",
           "target": "wa-sateoki",
           "prompt": {
-            "id": "Katakan: kesampingkan makan siang dulu, aku ke museum Ueno.",
+            "id": "Katakan: kesampingkan makan siang dulu, saya pergi ke museum seni Ueno.",
             "en": "Say: lunch aside, I am heading to the Ueno museum."
           },
           "accept": [
@@ -2087,64 +2184,17 @@
           "kind": "write",
           "target": "dake-no-koto-wa-aru",
           "prompt": {
-            "id": "Katakan: Tokyo bagian Shibuya memang sepadan sebagai kota terdepan.",
-            "en": "Say: the Shibuya area truly lives up to a cutting-edge town."
+            "id": "Katakan: Shibuya memang sepadan sebagai kota paling mutakhir.",
+            "en": "Say: Shibuya truly lives up to being a cutting-edge town."
           },
-          "accept": ["^(?:しぶや|渋谷)は(?:せんたん|尖端)の(?:まち|町)だけのことはあります$"],
-          "example": "しぶやは尖端の町だけのことはあります",
-          "words": ["shibuya", "sentan", "town"]
+          "accept": ["^(?:しぶや|渋谷)は(?:さいせんたん|最先端)の(?:まち|町)だけのことはあります$"],
+          "example": "しぶやは最先端の町だけのことはあります",
+          "words": ["shibuya", "saisentan", "town"]
         },
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["sentan", "miryoku", "shibuya", "ginza"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kiita", "enkai", "kankoukyaku", "come-masu"],
-          "trains": "kagiri-dewa",
-          "meaning": {
-            "id": "Sejauh yang saya dengar, turis juga datang.",
-            "en": "From what I heard, tourists join the banquet too."
-          },
-          "tokens": ["聞いた", "かぎりでは、", "宴会", "には", "観光客", "も", "来ます"],
-          "distractors": ["首都"],
-          "key": "four-345-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["seidai"],
-          "jp": "せいだい",
-          "choices": [
-            {
-              "id": "meriah, megah",
-              "en": "grand, splendid"
-            },
-            {
-              "id": "Ginza",
-              "en": "Ginza"
-            },
-            {
-              "id": "daya tarik",
-              "en": "charm, appeal"
-            }
-          ],
-          "answer": 0,
-          "key": "four-347-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["oshii"],
-          "meaning": {
-            "id": "sayang sekali",
-            "en": "regrettable"
-          },
-          "choices": ["惜しい", "銀座", "首都"],
-          "answer": 0,
-          "key": "four-365-l04"
+          "words": ["shibuya", "ginza", "kousou", "saisentan"]
         },
         {
           "kind": "drill",
@@ -2157,134 +2207,115 @@
           },
           "tokens": ["横浜", "は", "貿易", "の", "きそ", "をつくった", "町", "とされています"],
           "distractors": ["柳"],
-          "key": "four-348-l06"
+          "key": "four-338-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kokyou"],
-          "jp": "故郷",
+          "words": ["sakurairo"],
+          "jp": "桜色",
           "choices": [
             {
-              "id": "kampung halaman",
-              "en": "hometown"
+              "id": "merah muda sakura",
+              "en": "cherry blossom pink"
+            },
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
             },
             {
               "id": "Ginza",
               "en": "Ginza"
-            },
-            {
-              "id": "ujung terdepan",
-              "en": "cutting edge"
             }
           ],
           "answer": 0,
-          "key": "four-350-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["henkan"],
-          "jp": "返還",
-          "choices": [
-            {
-              "id": "pengembalian",
-              "en": "return, restoration"
-            },
-            {
-              "id": "Ginza",
-              "en": "Ginza"
-            },
-            {
-              "id": "Shibuya",
-              "en": "Shibuya"
-            }
-          ],
-          "answer": 0,
-          "key": "four-346-l03"
+          "key": "four-340-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["bunka", "denpa", "magazine", "book", "taisetsu"],
+          "words": ["magazine", "book", "henshuu", "teinei", "kakunin", "hitsuyou"],
           "trains": "to-sarete-iru",
           "meaning": {
-            "id": "Buku dan majalah dianggap penting bagi budaya.",
-            "en": "Books and magazines are seen as key for culture."
+            "id": "Penyuntingan majalah dan buku dianggap perlu pengecekan teliti.",
+            "en": "Editing magazines and books is regarded as needing careful checks."
           },
           "tokens": [
-            "文化",
-            "の",
-            "伝播",
-            "には",
             "雑誌",
             "や",
             "本",
+            "の",
+            "編集",
+            "には",
+            "ていねい",
+            "な",
+            "確認",
             "が",
-            "大切",
+            "必要",
             "だとされています"
           ],
-          "distractors": ["上野"],
+          "distractors": ["首都"],
           "alternatives": [
-            ["本", "が", "文化", "の", "伝播", "には", "雑誌", "や", "大切", "だとされています"]
+            [
+              "本",
+              "の",
+              "編集",
+              "には",
+              "ていねい",
+              "な",
+              "確認",
+              "が",
+              "雑誌",
+              "や",
+              "必要",
+              "だとされています"
+            ]
           ],
-          "key": "four-368-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hanabi-n2"],
-          "meaning": {
-            "id": "peluncuran kembang api",
-            "en": "launch, fireworks sendoff"
-          },
-          "choices": ["うちあげ", "銀座", "尖端"],
-          "answer": 0,
-          "key": "four-369-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shuppatsu-n2"],
-          "jp": "進路",
-          "choices": [
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "Ginza",
-              "en": "Ginza"
-            },
-            {
-              "id": "pohon dedalu",
-              "en": "willow tree"
-            }
-          ],
-          "answer": 0,
-          "key": "four-386-l03"
+          "key": "four-342-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["natsukashii"],
-          "jp": "懐かしい",
+          "words": ["ryokuchi"],
+          "jp": "りょくち",
           "choices": [
             {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
+              "id": "ruang terbuka hijau",
+              "en": "green space"
+            },
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
+            },
+            {
+              "id": "daya tarik",
+              "en": "charm, appeal"
+            }
+          ],
+          "answer": 0,
+          "key": "four-344-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["chikei"],
+          "jp": "地形",
+          "choices": [
+            {
+              "id": "bentuk permukaan tanah",
+              "en": "terrain, topography"
+            },
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
             },
             {
               "id": "Ginza",
               "en": "Ginza"
-            },
-            {
-              "id": "Shibuya",
-              "en": "Shibuya"
             }
           ],
           "answer": 0,
-          "key": "four-388-l02"
+          "key": "four-339-l03"
         },
         {
           "kind": "drill",
@@ -2311,50 +2342,68 @@
           "alternatives": [
             ["宣伝", "が", "せいこう", "したとみえて、", "人", "が", "店", "に", "多い", "です"]
           ],
-          "key": "four-370-l06"
+          "key": "four-360-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["okurimono"],
+          "words": ["chikei"],
           "meaning": {
-            "id": "bingkisan, hadiah",
-            "en": "gift"
+            "id": "bentuk permukaan tanah",
+            "en": "terrain, topography"
           },
-          "choices": ["贈り物", "銀座", "しぶや"],
+          "choices": ["地形", "高層", "銀座"],
           "answer": 0,
-          "key": "four-371-l04"
+          "key": "four-361-l04"
         },
         {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["asakusa"],
-          "jp": "あさくさ",
-          "choices": ["あさくさ", "銀座", "尖端"],
-          "answer": 0,
-          "key": "four-389-l02j"
+          "key": "four-377-l05",
+          "kind": "match",
+          "words": ["shuukanshi", "choukan", "madoguchi", "seijitsu"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hanabi-n2"],
-          "jp": "うちあげ",
+          "words": ["sakurairo"],
+          "jp": "桜色",
           "choices": [
             {
-              "id": "peluncuran kembang api",
-              "en": "launch, fireworks sendoff"
+              "id": "merah muda sakura",
+              "en": "cherry blossom pink"
+            },
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
             },
             {
               "id": "Ginza",
               "en": "Ginza"
-            },
-            {
-              "id": "ujung terdepan",
-              "en": "cutting edge"
             }
           ],
           "answer": 0,
-          "key": "four-390-l03"
+          "key": "four-378-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["namikimichi"],
+          "jp": "なみきみち",
+          "choices": [
+            {
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
+            },
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
+            },
+            {
+              "id": "Shibuya",
+              "en": "Shibuya"
+            }
+          ],
+          "answer": 0,
+          "key": "four-380-l02"
         },
         {
           "kind": "drill",
@@ -2367,63 +2416,108 @@
           },
           "tokens": ["記事", "が", "話題", "になったとみえて、", "読者", "が", "増えました"],
           "distractors": ["上野"],
-          "key": "four-372-l06"
+          "key": "four-362-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["seidai"],
+          "words": ["matsubayashi"],
           "meaning": {
-            "id": "meriah, megah",
-            "en": "grand, splendid"
+            "id": "hutan pinus",
+            "en": "pine grove"
           },
-          "choices": ["せいだい", "銀座", "魅力"],
+          "choices": ["松林", "高層", "先端"],
           "answer": 0,
-          "key": "four-373-l04"
+          "key": "four-363-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tabidachi"],
-          "jp": "旅立ち",
-          "choices": [
-            {
-              "id": "keberangkatan baru",
-              "en": "setting off on a journey"
-            },
-            {
-              "id": "Ginza",
-              "en": "Ginza"
-            },
-            {
-              "id": "daya tarik",
-              "en": "charm, appeal"
-            }
-          ],
+          "words": ["asakusa"],
+          "jp": "あさくさ",
+          "choices": ["あさくさ", "高層", "先端"],
           "answer": 0,
-          "key": "four-392-l02"
+          "key": "four-381-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["okurimono"],
-          "jp": "贈り物",
+          "words": ["ume"],
+          "jp": "梅",
           "choices": [
             {
-              "id": "bingkisan, hadiah",
-              "en": "gift"
+              "id": "prem, bunga prem",
+              "en": "plum, plum blossom"
+            },
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
             },
             {
               "id": "Ginza",
               "en": "Ginza"
-            },
-            {
-              "id": "Shibuya",
-              "en": "Shibuya"
             }
           ],
           "answer": 0,
-          "key": "four-394-l03"
+          "key": "four-388-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["madoguchi", "taiou", "toiawase", "seijitsu", "taisetsu"],
+          "trains": "ni-seyo",
+          "meaning": {
+            "id": "Baik penanganan di loket maupun pertanyaan layanan, menjawab dengan tulus penting.",
+            "en": "Whether counter handling or an inquiry, answering sincerely matters."
+          },
+          "tokens": [
+            "窓口",
+            "での",
+            "対応",
+            "にせよ",
+            "問い合わせ",
+            "にせよ、",
+            "せいじつ",
+            "にこたえることが",
+            "大切",
+            "です"
+          ],
+          "distractors": ["首都"],
+          "key": "four-364-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ryokuchi"],
+          "meaning": {
+            "id": "ruang terbuka hijau",
+            "en": "green space"
+          },
+          "choices": ["りょくち", "高層", "魅力"],
+          "answer": 0,
+          "key": "four-367-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["matsubayashi"],
+          "jp": "松林",
+          "choices": [
+            {
+              "id": "hutan pinus",
+              "en": "pine grove"
+            },
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
+            },
+            {
+              "id": "ujung terdepan",
+              "en": "cutting edge"
+            }
+          ],
+          "answer": 0,
+          "key": "four-383-l03"
         }
       ],
       "sessions": [
@@ -2432,32 +2526,31 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-345-l06",
-            "four-347-l02",
+            "four-338-l06",
+            "four-340-l02",
             "s4-write-a",
-            "four-365-l04",
+            "four-342-l06",
             "s4-write-a2",
-            "four-348-l06",
-            "four-350-l02",
-            "four-346-l03",
-            "s4-write-b2"
+            "four-344-l02",
+            "s4-write-b2",
+            "four-339-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-368-l06",
-            "four-369-l04",
-            "four-386-l03",
-            "four-388-l02",
-            "four-370-l06",
-            "four-371-l04",
-            "four-389-l02j",
-            "four-390-l03",
-            "four-372-l06",
-            "four-373-l04",
-            "four-392-l02",
-            "four-394-l03"
+            "four-360-l06",
+            "four-361-l04",
+            "four-377-l05",
+            "four-378-l03",
+            "four-380-l02",
+            "four-362-l06",
+            "four-363-l04",
+            "four-381-l02j",
+            "four-388-l03",
+            "four-364-l06",
+            "four-367-l04",
+            "four-383-l03"
           ]
         }
       ]
@@ -2475,7 +2568,7 @@
           "kind": "write",
           "target": "wa-sateoki",
           "prompt": {
-            "id": "Katakan: kesampingkan makan siang dulu, aku ke museum Ueno.",
+            "id": "Katakan: kesampingkan makan siang dulu, saya pergi ke museum seni Ueno.",
             "en": "Say: lunch aside, I am heading to the Ueno museum."
           },
           "accept": [
@@ -2489,12 +2582,12 @@
           "kind": "write",
           "target": "dake-no-koto-wa-aru",
           "prompt": {
-            "id": "Katakan: Tokyo bagian Shibuya memang sepadan sebagai kota terdepan.",
-            "en": "Say: the Shibuya area truly lives up to a cutting-edge town."
+            "id": "Katakan: Shibuya memang sepadan sebagai kota paling mutakhir.",
+            "en": "Say: Shibuya truly lives up to being a cutting-edge town."
           },
-          "accept": ["^(?:しぶや|渋谷)は(?:せんたん|尖端)の(?:まち|町)だけのことはあります$"],
-          "example": "しぶやは尖端の町だけのことはあります",
-          "words": ["shibuya", "sentan", "town"]
+          "accept": ["^(?:しぶや|渋谷)は(?:さいせんたん|最先端)の(?:まち|町)だけのことはあります$"],
+          "example": "しぶやは最先端の町だけのことはあります",
+          "words": ["shibuya", "saisentan", "town"]
         },
         {
           "key": "palm-write-b2",
@@ -2507,86 +2600,6 @@
           "accept": ["^(?:ぎんざ|銀座)は(?:せかい|世界)で(?:ゆうめい|有名)なだけのことはあります$"],
           "example": "銀座は世界で有名なだけのことはあります",
           "words": ["ginza", "world-n", "famous"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["madoguchi", "toiawase", "seijitsu", "taiou", "taisetsu"],
-          "trains": "ni-seyo",
-          "meaning": {
-            "id": "Baik di loket maupun pesan, layanan tulus penting.",
-            "en": "At the counter or by inquiry, sincere care matters."
-          },
-          "tokens": [
-            "窓口",
-            "にせよ",
-            "問い合わせ",
-            "にせよ、",
-            "せいじつ",
-            "な",
-            "対応",
-            "が",
-            "大切",
-            "です"
-          ],
-          "distractors": ["しぶや"],
-          "key": "palm-412-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["seidai"],
-          "jp": "せいだい",
-          "choices": [
-            {
-              "id": "meriah, megah",
-              "en": "grand, splendid"
-            },
-            {
-              "id": "Ginza",
-              "en": "Ginza"
-            },
-            {
-              "id": "daya tarik",
-              "en": "charm, appeal"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-416-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kokyou"],
-          "meaning": {
-            "id": "kampung halaman",
-            "en": "hometown"
-          },
-          "choices": ["故郷", "銀座", "尖端"],
-          "answer": 0,
-          "key": "palm-417-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kangei"],
-          "jp": "歓迎",
-          "choices": [
-            {
-              "id": "penyambutan",
-              "en": "welcome"
-            },
-            {
-              "id": "Ginza",
-              "en": "Ginza"
-            },
-            {
-              "id": "pohon dedalu",
-              "en": "willow tree"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-418-l02"
         },
         {
           "kind": "drill",
@@ -2609,64 +2622,136 @@
             "大切",
             "です"
           ],
-          "distractors": ["しぶや"],
-          "key": "palm-413-l06"
+          "distractors": ["えんせん"],
+          "key": "palm-404-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ryokuchi"],
+          "jp": "りょくち",
+          "choices": [
+            {
+              "id": "ruang terbuka hijau",
+              "en": "green space"
+            },
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
+            },
+            {
+              "id": "daya tarik",
+              "en": "charm, appeal"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-407-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ume"],
+          "meaning": {
+            "id": "prem, bunga prem",
+            "en": "plum, plum blossom"
+          },
+          "choices": ["梅", "高層", "銀座"],
+          "answer": 0,
+          "key": "palm-408-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["juutakugai"],
+          "jp": "住宅街",
+          "choices": [
+            {
+              "id": "kawasan permukiman",
+              "en": "residential area"
+            },
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
+            },
+            {
+              "id": "Ginza",
+              "en": "Ginza"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-409-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shinkan", "next-year"],
+          "trains": "to-no-koto-da",
+          "meaning": {
+            "id": "Menurut kabar, buku terbitan baru keluar tahun depan.",
+            "en": "Word has it the new publication comes out next year."
+          },
+          "tokens": ["新刊", "は", "来年", "でるとのことです"],
+          "distractors": ["あさくさ"],
+          "key": "palm-405-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["shuto"],
           "jp": "首都",
-          "choices": ["首都", "銀座", "柳"],
+          "choices": ["首都", "高層", "最先端"],
           "answer": 0,
-          "key": "palm-419-l02j"
+          "key": "palm-410-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kokyou"],
-          "jp": "故郷",
+          "words": ["namikimichi"],
+          "jp": "なみきみち",
           "choices": [
             {
-              "id": "kampung halaman",
-              "en": "hometown"
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
             },
             {
-              "id": "Ginza",
-              "en": "Ginza"
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
             },
             {
-              "id": "ujung terdepan",
-              "en": "cutting edge"
+              "id": "Shibuya",
+              "en": "Shibuya"
             }
           ],
           "answer": 0,
-          "key": "palm-420-l03"
+          "key": "palm-411-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["natsukashii"],
+          "words": ["juutakugai"],
           "meaning": {
-            "id": "penuh kenangan",
-            "en": "nostalgic"
+            "id": "kawasan permukiman",
+            "en": "residential area"
           },
-          "choices": ["懐かしい", "銀座", "しぶや"],
+          "choices": ["住宅街", "高層", "銀座"],
           "answer": 0,
-          "key": "palm-421-l04"
+          "key": "palm-416-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shinkan", "book", "next-year"],
+          "words": ["yokohama", "kiji", "magazine", "keisai"],
           "trains": "to-no-koto-da",
           "meaning": {
-            "id": "Menurut kabar, buku terbitan baru keluar tahun depan.",
-            "en": "Word has it the new book comes out next year."
+            "id": "Katanya artikel Yokohama dimuat di majalah.",
+            "en": "I heard the Yokohama article will run in a magazine."
           },
-          "tokens": ["新刊", "の", "本", "は", "来年", "にでるとのことです"],
-          "distractors": ["柳"],
-          "key": "palm-414-l06"
+          "tokens": ["横浜", "の", "記事", "が", "雑誌", "に", "掲載", "されるとのことです"],
+          "distractors": ["えんせん"],
+          "alternatives": [
+            ["雑誌", "に", "横浜", "の", "記事", "が", "掲載", "されるとのことです"]
+          ],
+          "key": "palm-406-l06"
         }
       ],
       "sessions": [
@@ -2674,17 +2759,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-412-l06",
-            "palm-416-l03",
-            "palm-417-l04",
-            "palm-418-l02",
+            "palm-404-l06",
+            "palm-407-l03",
+            "palm-408-l04",
+            "palm-409-l02",
             "palm-write-b",
-            "palm-413-l06",
-            "palm-419-l02j",
-            "palm-420-l03",
+            "palm-405-l06",
+            "palm-410-l02j",
+            "palm-411-l03",
             "palm-write-b2",
-            "palm-421-l04",
-            "palm-414-l06"
+            "palm-416-l04",
+            "palm-406-l06"
           ]
         }
       ]
@@ -2702,14 +2787,14 @@
           "kind": "write",
           "target": "wa-sateoki",
           "prompt": {
-            "id": "Katakan: kesampingkan harga dulu, aku mau lihat pohon dedalu Ueno.",
-            "en": "Say: price aside, I will see the willows in Ueno."
+            "id": "Katakan: kesampingkan belanja dulu, saya melihat pohon dedalu Ueno.",
+            "en": "Say: shopping aside, I will look at the willows in Ueno."
           },
           "accept": [
-            "^(?:ねだん|値段)はさておき(?:うえの|上野)の(?:やなぎ|柳)を(?:みます|見ます)$"
+            "^(?:かいもの|買い物|買物)はさておき(?:うえの|上野)の(?:やなぎ|柳)を(?:みます|見ます)$"
           ],
-          "example": "値段はさておき、上野の柳を見ます",
-          "words": ["price-n", "ueno", "yanagi", "watch-masu"]
+          "example": "買い物はさておき、上野の柳を見ます",
+          "words": ["shopping", "ueno", "yanagi", "watch-masu"]
         },
         {
           "key": "rev-write-b",
@@ -2728,7 +2813,7 @@
           "kind": "write",
           "target": "wa-sateoki",
           "prompt": {
-            "id": "Katakan: kesampingkan jadwal lain dulu, ayo ke Asakusa.",
+            "id": "Katakan: kesampingkan jadwal lain dulu, saya pergi ke Asakusa terlebih dahulu.",
             "en": "Say: other plans aside, I will head to Asakusa first."
           },
           "accept": [
@@ -2742,12 +2827,12 @@
           "kind": "write",
           "target": "dake-no-koto-wa-aru",
           "prompt": {
-            "id": "Katakan: Tokyo memang sepadan dengan namanya sebagai ibu kota.",
-            "en": "Say: Tokyo truly lives up to being the capital city."
+            "id": "Katakan: Tokyo memang sepadan dengan namanya sebagai ibu kota Jepang.",
+            "en": "Say: Tokyo truly lives up to being Japan's capital city."
           },
-          "accept": ["^(?:とうきょう|東京)は(?:しゅと|首都)の(?:まち|町)だけのことはあります$"],
-          "example": "東京は首都の町だけのことはあります",
-          "words": ["tokyo", "shuto", "town"]
+          "accept": ["^(?:とうきょう|東京)は(?:にほん)の(?:しゅと|首都)だけのことはあります$"],
+          "example": "東京はにほんの首都だけのことはあります",
+          "words": ["tokyo", "japan", "shuto"]
         },
         {
           "key": "rev-match-1",
@@ -2757,147 +2842,136 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["sentan", "miryoku", "shibuya", "ginza"]
+          "words": ["meisho", "ensen", "sentan", "miryoku"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["shibuya", "ginza", "kousou", "saisentan"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tabidachi"],
+          "words": ["namikimichi"],
           "meaning": {
-            "id": "keberangkatan baru",
-            "en": "setting off on a journey"
+            "id": "jalan berpohon sejajar",
+            "en": "tree-lined street"
           },
-          "choices": ["旅立ち", "銀座", "魅力"],
+          "choices": ["なみきみち", "高層", "しぶや"],
           "answer": 0,
-          "key": "review-449-l04"
+          "key": "review-441-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["jushou"],
-          "jp": "受賞",
+          "words": ["oufuku"],
+          "jp": "往復",
           "choices": [
             {
-              "id": "menerima penghargaan",
-              "en": "winning an award"
+              "id": "pulang-pergi",
+              "en": "round trip"
             },
             {
-              "id": "Ginza",
-              "en": "Ginza"
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
             },
             {
-              "id": "ibu kota",
-              "en": "capital city"
+              "id": "ujung terdepan",
+              "en": "cutting edge"
             }
           ],
           "answer": 0,
-          "key": "review-451-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokohama", "kiji", "magazine", "keisai"],
-          "trains": "to-no-koto-da",
-          "meaning": {
-            "id": "Katanya artikel Yokohama dimuat di majalah.",
-            "en": "I heard the Yokohama article will run in a magazine."
-          },
-          "tokens": ["横浜", "の", "記事", "が", "雑誌", "に", "掲載", "されるとのことです"],
-          "distractors": ["しぶや"],
-          "alternatives": [
-            ["雑誌", "に", "横浜", "の", "記事", "が", "掲載", "されるとのことです"]
-          ],
-          "key": "review-456-l06"
+          "key": "review-443-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kangei"],
+          "words": ["oufuku"],
           "meaning": {
-            "id": "penyambutan",
-            "en": "welcome"
+            "id": "pulang-pergi",
+            "en": "round trip"
           },
-          "choices": ["歓迎", "銀座", "柳"],
+          "choices": ["往復", "高層", "先端"],
           "answer": 0,
-          "key": "review-453-l04"
+          "key": "review-445-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kaisai"],
-          "jp": "開催",
+          "words": ["henkan"],
+          "jp": "返還",
           "choices": [
             {
-              "id": "penyelenggaraan acara",
-              "en": "holding an event"
+              "id": "pengembalian",
+              "en": "return, restoration"
             },
             {
-              "id": "Ginza",
-              "en": "Ginza"
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
             },
             {
-              "id": "ibu kota",
-              "en": "capital city"
+              "id": "daya tarik",
+              "en": "charm, appeal"
             }
           ],
           "answer": 0,
-          "key": "review-455-l02"
+          "key": "review-447-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["natsukashii"],
-          "jp": "懐かしい",
+          "words": ["juutakugai"],
+          "jp": "住宅街",
           "choices": [
             {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
+              "id": "kawasan permukiman",
+              "en": "residential area"
+            },
+            {
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
             },
             {
               "id": "Ginza",
               "en": "Ginza"
-            },
-            {
-              "id": "Shibuya",
-              "en": "Shibuya"
             }
           ],
           "answer": 0,
-          "key": "review-450-l03"
+          "key": "review-442-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["jushou"],
+          "words": ["henkan"],
           "meaning": {
-            "id": "menerima penghargaan",
-            "en": "winning an award"
+            "id": "pengembalian",
+            "en": "return, restoration"
           },
-          "choices": ["受賞", "銀座", "首都"],
+          "choices": ["返還", "高層", "魅力"],
           "answer": 0,
-          "key": "review-457-l04"
+          "key": "review-448-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["enkai"],
-          "jp": "宴会",
+          "words": ["katamichi"],
+          "jp": "かたみち",
           "choices": [
             {
-              "id": "jamuan pesta",
-              "en": "banquet"
+              "id": "sekali jalan",
+              "en": "one-way"
             },
             {
-              "id": "Ginza",
-              "en": "Ginza"
+              "id": "bertingkat tinggi",
+              "en": "high-rise"
             },
             {
-              "id": "pohon dedalu",
-              "en": "willow tree"
+              "id": "daya tarik",
+              "en": "charm, appeal"
             }
           ],
           "answer": 0,
-          "key": "review-459-l02"
+          "key": "review-450-l02"
         }
       ],
       "sessions": [
@@ -2906,18 +2980,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-449-l04",
-            "review-451-l02",
-            "review-456-l06",
+            "review-441-l04",
+            "review-443-l02",
             "rev-write-b",
             "rev-match-2",
-            "review-453-l04",
-            "review-455-l02",
+            "review-445-l04",
+            "review-447-l02",
             "rev-write-a2",
-            "review-450-l03",
+            "rev-match-3",
+            "review-442-l03",
             "rev-write-b2",
-            "review-457-l04",
-            "review-459-l02"
+            "review-448-l04",
+            "review-450-l02"
           ]
         }
       ]

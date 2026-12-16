@@ -34,6 +34,33 @@
       "spellings": ["丘"]
     },
     {
+      "key": "oodoori",
+      "jp": "おおどおり",
+      "meaning": {
+        "id": "jalan raya utama",
+        "en": "main street"
+      },
+      "spellings": ["大通り"]
+    },
+    {
+      "key": "shuuhen",
+      "jp": "しゅうへん",
+      "meaning": {
+        "id": "wilayah sekitar",
+        "en": "surroundings, vicinity"
+      },
+      "spellings": ["周辺"]
+    },
+    {
+      "key": "chikei",
+      "jp": "ちけい",
+      "meaning": {
+        "id": "bentuk permukaan tanah",
+        "en": "terrain, topography"
+      },
+      "spellings": ["地形"]
+    },
+    {
       "key": "sakurairo",
       "jp": "さくらいろ",
       "meaning": {
@@ -55,10 +82,37 @@
       "key": "ume",
       "jp": "うめ",
       "meaning": {
-        "id": "bunga prem",
-        "en": "plum blossom"
+        "id": "prem, bunga prem",
+        "en": "plum, plum blossom"
       },
       "spellings": ["梅"]
+    },
+    {
+      "key": "ryokuchi",
+      "jp": "りょくち",
+      "meaning": {
+        "id": "ruang terbuka hijau",
+        "en": "green space"
+      },
+      "spellings": ["緑地"]
+    },
+    {
+      "key": "namikimichi",
+      "jp": "なみきみち",
+      "meaning": {
+        "id": "jalan berpohon sejajar",
+        "en": "tree-lined street"
+      },
+      "spellings": ["並木道"]
+    },
+    {
+      "key": "juutakugai",
+      "jp": "じゅうたくがい",
+      "meaning": {
+        "id": "kawasan permukiman",
+        "en": "residential area"
+      },
+      "spellings": ["住宅街"]
     }
   ],
   "carriers": [
@@ -121,7 +175,10 @@
           "words": ["sakamichi", "oka"]
         },
         {
-          "words": ["tani"]
+          "words": ["tani", "oodoori", "shuuhen"]
+        },
+        {
+          "words": ["chikei"]
         },
         {
           "pattern": "wo-nozoite",
@@ -133,11 +190,11 @@
           "examples": [
             {
               "pattern": "wo-nozoite",
-              "words": ["sakamichi", "road", "wide-a"],
-              "jp": "坂道をのぞいて、この道は広いです",
+              "words": ["sakamichi", "town", "road", "wide-a"],
+              "jp": "坂道をのぞいて、この町の道は広いです",
               "meaning": {
-                "id": "Kecuali jalan menanjak, jalan ini lebar.",
-                "en": "Except for the sloped road, this road is wide."
+                "id": "Kecuali jalan menanjaknya, jalan di kota ini lebar.",
+                "en": "Except for the sloped road, the roads in this town are wide."
               }
             },
             {
@@ -162,12 +219,14 @@
           "kind": "write",
           "target": "wo-nozoite",
           "prompt": {
-            "id": "Katakan: kecuali jalan menanjak, jalan ini lebar.",
-            "en": "Say: except for the sloped road, this road is wide."
+            "id": "Katakan: kecuali jalan menanjaknya, jalan di kota ini lebar.",
+            "en": "Say: except for the sloped road, the roads in this town are wide."
           },
-          "accept": ["^(?:さかみち|坂道)をのぞいてこの(?:みち|道)は(?:ひろい|広い)です$"],
-          "example": "坂道をのぞいて、この道は広いです",
-          "words": ["sakamichi", "road", "wide-a"]
+          "accept": [
+            "^(?:さかみち|坂道)をのぞいてこの(?:まち|町)の(?:みち|道)は(?:ひろい|広い)です$"
+          ],
+          "example": "坂道をのぞいて、この町の道は広いです",
+          "words": ["sakamichi", "town", "road", "wide-a"]
         },
         {
           "key": "s1-write-2",
@@ -186,19 +245,19 @@
           "kind": "write",
           "target": "wo-nozoite",
           "prompt": {
-            "id": "Katakan: kecuali lembahnya, jalan Tokyo itu praktis.",
-            "en": "Say: except for the valley, Tokyo roads are handy."
+            "id": "Katakan: kecuali jalan raya utamanya, jalan di kota ini sempit.",
+            "en": "Say: except for the main street, the roads in this town are narrow."
           },
           "accept": [
-            "^(?:たに|谷)をのぞいて(?:とうきょう|東京)の(?:みち|道)は(?:べんり|便利)です$"
+            "^(?:おおどおり|大通り)をのぞいてこの(?:まち|町)の(?:みち|道)は(?:せまい|狭い)です$"
           ],
-          "example": "谷をのぞいて、東京の道は便利です",
-          "words": ["tani", "tokyo", "road", "convenient"]
+          "example": "大通りをのぞいて、この町の道はせまいです",
+          "words": ["oodoori", "town", "road", "narrow-a"]
         },
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["sakamichi", "tani", "oka"]
+          "words": ["sakamichi", "tani", "oka", "oodoori", "shuuhen", "chikei"]
         },
         {
           "kind": "drill",
@@ -215,8 +274,8 @@
               "en": "hill"
             },
             {
-              "id": "sayang sekali",
-              "en": "regrettable"
+              "id": "pindah menetap",
+              "en": "relocating, migration"
             }
           ],
           "answer": 0,
@@ -230,7 +289,7 @@
             "id": "pulang-pergi",
             "en": "round trip"
           },
-          "choices": ["往復", "丘", "惜しい"],
+          "choices": ["往復", "丘", "いじゅう"],
           "answer": 0,
           "key": "one-05-l04"
         },
@@ -249,17 +308,74 @@
               "en": "sloped road"
             },
             {
-              "id": "arah langkah masa depan",
-              "en": "future path"
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
             }
           ],
           "answer": 0,
           "key": "one-03-l03"
         },
         {
-          "key": "one-06-l05",
+          "key": "one-08-l05",
           "kind": "match",
-          "words": ["sekkyaku", "taiguu", "keigo", "taiou"]
+          "words": ["sekkyaku", "taiguu", "keigo", "sonkeigo"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hitsuyou"],
+          "trains": "to-areba",
+          "choiceTrains": ["to-areba", "to-areba"],
+          "jp": "必要なこととあれば、いつでもてつだいます",
+          "choices": [
+            {
+              "id": "Kalau memang hal yang perlu, saya siap membantu kapan saja.",
+              "en": "If it is something necessary, I will gladly help anytime."
+            },
+            {
+              "id": "Kalau demi keselamatan, meski makan waktu saya akan periksa.",
+              "en": "If it is for safety, I check even if it takes time."
+            },
+            {
+              "id": "Kalau demi pelanggan, saya latihan melayani setiap hari.",
+              "en": "If it is for customers, I practice serving every day."
+            }
+          ],
+          "answer": 0,
+          "key": "one-09-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["doryoku", "nouryoku", "nobiru"],
+          "trains": "te-koso",
+          "meaning": {
+            "id": "Dengan berusaha keras, barulah kemampuan tumbuh.",
+            "en": "Only by working hard will your ability grow."
+          },
+          "before": "努力して",
+          "after": "、能力は伸びるでしょう",
+          "choices": ["こそ", "おいて", "しまって"],
+          "answer": 0,
+          "key": "one-16-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hitsuyou"],
+          "trains": "to-areba",
+          "choiceTrains": ["to-areba", "to-areba"],
+          "meaning": {
+            "id": "Kalau memang hal yang perlu, saya siap membantu kapan saja.",
+            "en": "If it is something necessary, I will gladly help anytime."
+          },
+          "choices": [
+            "必要なこととあれば、いつでもてつだいます",
+            "安全のためとあれば、時間をかけても確認します",
+            "お客様のためとあれば、接客のれんしゅうを毎日します"
+          ],
+          "answer": 0,
+          "key": "one-06-l04"
         },
         {
           "kind": "drill",
@@ -276,64 +392,12 @@
               "en": "hill"
             },
             {
-              "id": "sayang sekali",
-              "en": "regrettable"
+              "id": "pindah menetap",
+              "en": "relocating, migration"
             }
           ],
           "answer": 0,
-          "key": "one-10-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["doryoku", "nouryoku", "nobiru"],
-          "trains": "te-koso",
-          "meaning": {
-            "id": "Dengan berusaha keras, barulah kemampuan tumbuh.",
-            "en": "Only by working hard will your ability grow."
-          },
-          "before": "努力して",
-          "after": "、能力は伸びるでしょう",
-          "choices": ["こそ", "くせに", "ついでに"],
-          "answer": 0,
-          "key": "one-13-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["oufuku"],
-          "jp": "往復",
-          "choices": [
-            {
-              "id": "pulang-pergi",
-              "en": "round trip"
-            },
-            {
-              "id": "bukit kecil",
-              "en": "hill"
-            },
-            {
-              "id": "sayang sekali",
-              "en": "regrettable"
-            }
-          ],
-          "answer": 0,
-          "key": "one-15-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["yokohama", "kangei", "kokoro", "ureshii"],
-          "trains": "kagiri-da",
-          "meaning": {
-            "id": "Penyambutan Yokohama sungguh amat membahagiakan.",
-            "en": "Yokohama's warm welcome is truly joyful indeed."
-          },
-          "before": "横浜の歓迎は、心からうれしい",
-          "after": "",
-          "choices": ["かぎりです", "たびに", "くせに"],
-          "answer": 0,
-          "key": "one-18-l09"
+          "key": "one-13-l02"
         },
         {
           "kind": "drill",
@@ -346,12 +410,12 @@
               "en": "valley"
             },
             {
-              "id": "bukit kecil",
-              "en": "hill"
+              "id": "wilayah sekitar",
+              "en": "surroundings, vicinity"
             },
             {
-              "id": "pengembalian",
-              "en": "return, restoration"
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
             }
           ],
           "answer": 0,
@@ -359,15 +423,47 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["sakamichi"],
-          "meaning": {
-            "id": "jalan menanjak",
-            "en": "sloped road"
-          },
-          "choices": ["坂道", "谷", "進路"],
+          "type": "L02",
+          "words": ["oodoori"],
+          "jp": "大通り",
+          "choices": [
+            {
+              "id": "jalan raya utama",
+              "en": "main street"
+            },
+            {
+              "id": "wilayah sekitar",
+              "en": "surroundings, vicinity"
+            },
+            {
+              "id": "lembah",
+              "en": "valley"
+            }
+          ],
           "answer": 0,
-          "key": "one-44-l04"
+          "key": "one-31-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shuuhen"],
+          "jp": "しゅうへん",
+          "choices": [
+            {
+              "id": "wilayah sekitar",
+              "en": "surroundings, vicinity"
+            },
+            {
+              "id": "jalan raya utama",
+              "en": "main street"
+            },
+            {
+              "id": "jalan menanjak",
+              "en": "sloped road"
+            }
+          ],
+          "answer": 0,
+          "key": "one-33-l03"
         },
         {
           "kind": "drill",
@@ -380,90 +476,140 @@
           },
           "tokens": ["横浜", "へきてからというもの、", "毎日", "がたのしくなりました"],
           "distractors": ["坂道"],
-          "key": "one-30-l06"
+          "key": "one-35-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["kiji", "wadai", "dokusha", "fuemashita"],
-          "trains": "to-mieru",
+          "type": "L04",
+          "words": ["tani"],
           "meaning": {
-            "id": "Tampaknya artikel jadi topik, pembacanya naik.",
-            "en": "Seems the article trended; readership grew."
+            "id": "lembah",
+            "en": "valley"
           },
-          "before": "記事が話題になった",
-          "after": "、読者が増えました",
-          "choices": ["とみえて", "ついでに", "たびに"],
+          "choices": ["谷", "しゅうへん", "帰国"],
           "answer": 0,
-          "key": "one-43-l09"
+          "key": "one-30-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sakamichi", "road", "wide-a"],
+          "words": ["oka", "park", "quiet"],
           "trains": "wo-nozoite",
-          "jp": "坂道をのぞいて、この道は広いです",
+          "jp": "丘をのぞいて、この公園は静かです",
           "meaning": {
-            "id": "Kecuali jalan menanjak, jalan ini lebar.",
-            "en": "Except for the sloped road, this road is wide."
+            "id": "Kecuali bukit kecilnya, taman ini tenang.",
+            "en": "Except for the small hill, this park is quiet."
           },
           "decoys": [
             {
-              "id": "bukit kecil",
-              "en": "hill"
+              "id": "wilayah sekitar",
+              "en": "surroundings, vicinity"
             }
           ],
-          "key": "one-31-l06j"
+          "key": "one-36-l06j"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["shinkan", "book", "next-year"],
-          "trains": "to-no-koto-da",
+          "type": "L04",
+          "words": ["oodoori"],
           "meaning": {
-            "id": "Menurut kabar, buku terbitan baru keluar tahun depan.",
-            "en": "Word has it the new book comes out next year."
+            "id": "jalan raya utama",
+            "en": "main street"
           },
-          "before": "新刊の本は来年にでる",
-          "after": "",
-          "choices": ["とのことです", "ついでに", "くせに"],
+          "choices": ["大通り", "しゅうへん", "谷"],
           "answer": 0,
-          "key": "one-46-l09"
+          "key": "one-32-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["teacher", "shitau", "benkyou", "nobiru", "naru-mashita"],
+          "words": ["teacher", "shitau", "seiseki", "nobiru", "naru-mashita"],
           "trains": "te-kara-to-iu-mono",
           "meaning": {
-            "id": "Sejak kagumi guru, belajarku terus berkembang.",
-            "en": "Ever since admiring my teacher, study has grown."
+            "id": "Sejak kagumi guru, nilai saya terus berkembang.",
+            "en": "Ever since admiring my teacher, my grades have kept growing."
           },
           "tokens": [
             "先生",
             "を",
             "慕う",
             "ようになってからというもの、",
-            "勉強",
+            "成績",
             "が",
             "伸びる",
             "ように",
             "なりました"
           ],
-          "distractors": ["坂道"],
-          "key": "one-32-l06"
+          "distractors": ["しゅうへん"],
+          "key": "one-37-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["oka"],
+          "words": ["shuuhen"],
           "meaning": {
-            "id": "bukit kecil",
-            "en": "hill"
+            "id": "wilayah sekitar",
+            "en": "surroundings, vicinity"
           },
-          "choices": ["丘", "谷", "坂道"],
+          "choices": ["しゅうへん", "大通り", "坂道"],
           "answer": 0,
-          "key": "one-47-l04"
+          "key": "one-34-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["chikei"],
+          "jp": "地形",
+          "choices": [
+            {
+              "id": "bentuk permukaan tanah",
+              "en": "terrain, topography"
+            },
+            {
+              "id": "wilayah sekitar",
+              "en": "surroundings, vicinity"
+            },
+            {
+              "id": "jalan raya utama",
+              "en": "main street"
+            }
+          ],
+          "answer": 0,
+          "key": "one-61-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["henkan"],
+          "meaning": {
+            "id": "pengembalian",
+            "en": "return, restoration"
+          },
+          "choices": ["返還", "地形", "大通り"],
+          "answer": 0,
+          "key": "one-78-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shuuhen"],
+          "jp": "しゅうへん",
+          "choices": [
+            {
+              "id": "wilayah sekitar",
+              "en": "surroundings, vicinity"
+            },
+            {
+              "id": "bentuk permukaan tanah",
+              "en": "terrain, topography"
+            },
+            {
+              "id": "bukit kecil",
+              "en": "hill"
+            }
+          ],
+          "answer": 0,
+          "key": "one-79-l02"
         },
         {
           "kind": "drill",
@@ -483,77 +629,31 @@
             "へいくことになったしだいです"
           ],
           "distractors": ["谷"],
-          "key": "one-63-l06"
-        },
-        {
-          "key": "one-75-l05",
-          "kind": "match",
-          "words": ["toiawase", "madoguchi", "seijitsu", "ryoushuusho"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["oka", "park", "quiet"],
-          "trains": "wo-nozoite",
-          "jp": "丘をのぞいて、この公園は静かです",
-          "meaning": {
-            "id": "Kecuali bukit kecilnya, taman ini tenang.",
-            "en": "Except for the small hill, this park is quiet."
-          },
-          "decoys": [
-            {
-              "id": "perlakuan, fasilitas kerja",
-              "en": "treatment, benefits"
-            }
-          ],
-          "key": "one-64-l06j"
+          "key": "one-62-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["oufuku"],
-          "jp": "往復",
+          "words": ["hitsuyou"],
+          "trains": "to-areba",
+          "choiceTrains": ["to-areba", "to-areba"],
+          "jp": "必要なこととあれば、いつでもてつだいます",
           "choices": [
             {
-              "id": "pulang-pergi",
-              "en": "round trip"
+              "id": "Kalau memang hal yang perlu, saya siap membantu kapan saja.",
+              "en": "If it is something necessary, I will gladly help anytime."
             },
             {
-              "id": "lembah",
-              "en": "valley"
+              "id": "Kalau demi keselamatan, meski makan waktu saya akan periksa.",
+              "en": "If it is for safety, I check even if it takes time."
             },
             {
-              "id": "arah langkah masa depan",
-              "en": "future path"
+              "id": "Kalau demi pelanggan, saya latihan melayani setiap hari.",
+              "en": "If it is for customers, I practice serving every day."
             }
           ],
           "answer": 0,
-          "key": "one-77-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shuppatsu-n2", "tabidachi"],
-          "trains": "shidai-da",
-          "meaning": {
-            "id": "Usai pikirkan masa depan, saya putuskan berangkat.",
-            "en": "After weighing my path, I decided to set off."
-          },
-          "tokens": ["進路", "をかんがえたすえに、", "旅立ち", "をきめたしだいです"],
-          "distractors": ["待遇"],
-          "key": "one-65-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tani"],
-          "meaning": {
-            "id": "lembah",
-            "en": "valley"
-          },
-          "choices": ["谷", "丘", "返還"],
-          "answer": 0,
-          "key": "one-78-l04"
+          "key": "one-75-l03"
         },
         {
           "kind": "drill",
@@ -571,107 +671,94 @@
               "en": "sloped road"
             }
           ],
-          "key": "one-66-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["henkan"],
-          "jp": "返還",
-          "choices": [
-            {
-              "id": "pengembalian",
-              "en": "return, restoration"
-            },
-            {
-              "id": "lembah",
-              "en": "valley"
-            },
-            {
-              "id": "jalan menanjak",
-              "en": "sloped road"
-            }
-          ],
-          "answer": 0,
-          "key": "one-79-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["oshii"],
-          "jp": "惜しい",
-          "choices": [
-            {
-              "id": "sayang sekali",
-              "en": "regrettable"
-            },
-            {
-              "id": "lembah",
-              "en": "valley"
-            },
-            {
-              "id": "pengembalian",
-              "en": "return, restoration"
-            }
-          ],
-          "answer": 0,
-          "key": "one-87-l03"
+          "key": "one-63-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shuppatsu-n2"],
+          "words": ["sakamichi"],
           "meaning": {
-            "id": "arah langkah masa depan",
-            "en": "future path"
+            "id": "jalan menanjak",
+            "en": "sloped road"
           },
-          "choices": ["進路", "谷", "往復"],
+          "choices": ["坂道", "地形", "大通り"],
           "answer": 0,
-          "key": "one-93-l04"
+          "key": "one-83-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shuppatsu-n2", "tabidachi"],
+          "trains": "shidai-da",
+          "meaning": {
+            "id": "Usai pikirkan masa depan, saya putuskan berangkat.",
+            "en": "After weighing my path, I decided to set off."
+          },
+          "tokens": ["進路", "をかんがえたすえに、", "旅立ち", "をきめたしだいです"],
+          "distractors": ["しゅうへん"],
+          "key": "one-64-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hanabi-n2"],
-          "jp": "うちあげ",
+          "words": ["oufuku"],
+          "jp": "往復",
           "choices": [
             {
-              "id": "peluncuran kembang api",
-              "en": "launch, fireworks sendoff"
+              "id": "pulang-pergi",
+              "en": "round trip"
+            },
+            {
+              "id": "bentuk permukaan tanah",
+              "en": "terrain, topography"
             },
             {
               "id": "lembah",
               "en": "valley"
-            },
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
             }
           ],
           "answer": 0,
-          "key": "one-94-l02"
+          "key": "one-84-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokohama", "oshii", "tokyo"],
+          "trains": "shidai-da",
+          "jp": "横浜をはなれるのは惜しいですが、東京へいくことになったしだいです",
+          "meaning": {
+            "id": "Sayang tinggalkan Yokohama, begitulah ke Tokyo.",
+            "en": "Sad to leave Yokohama, that's how I go to Tokyo."
+          },
+          "decoys": [
+            {
+              "id": "lembah",
+              "en": "valley"
+            }
+          ],
+          "key": "one-65-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["henkan"],
-          "jp": "返還",
+          "words": ["oodoori"],
+          "jp": "大通り",
           "choices": [
             {
-              "id": "pengembalian",
-              "en": "return, restoration"
+              "id": "jalan raya utama",
+              "en": "main street"
             },
             {
-              "id": "lembah",
-              "en": "valley"
+              "id": "bentuk permukaan tanah",
+              "en": "terrain, topography"
             },
             {
-              "id": "jalan menanjak",
-              "en": "sloped road"
+              "id": "wilayah sekitar",
+              "en": "surroundings, vicinity"
             }
           ],
           "answer": 0,
-          "key": "one-82-l03"
+          "key": "one-77-l03"
         }
       ],
       "sessions": [
@@ -690,11 +777,11 @@
               "examples": [
                 {
                   "pattern": "wo-nozoite",
-                  "words": ["sakamichi", "road", "wide-a"],
-                  "jp": "坂道をのぞいて、この道は広いです",
+                  "words": ["sakamichi", "town", "road", "wide-a"],
+                  "jp": "坂道をのぞいて、この町の道は広いです",
                   "meaning": {
-                    "id": "Kecuali jalan menanjak, jalan ini lebar.",
-                    "en": "Except for the sloped road, this road is wide."
+                    "id": "Kecuali jalan menanjaknya, jalan di kota ini lebar.",
+                    "en": "Except for the sloped road, the roads in this town are wide."
                   }
                 },
                 {
@@ -717,49 +804,53 @@
             "one-01-l03",
             "one-05-l04",
             "one-03-l03",
-            "one-06-l05",
+            "one-08-l05",
             "s1-write-1",
-            "one-10-l02",
-            "one-13-l09",
+            "one-09-l02",
+            "one-16-l09",
             "s1-write-2",
-            "one-15-l02",
-            "one-18-l09"
+            "one-06-l04",
+            "one-13-l02"
           ]
         },
         {
           "cards": [
             {
-              "words": ["tani"]
+              "words": ["tani", "oodoori", "shuuhen"]
             }
           ],
           "exercises": [
             "one-29-l03",
-            "s1-match-1",
-            "one-44-l04",
+            "one-31-l02",
+            "one-33-l03",
             "s1-write-3",
-            "one-30-l06",
-            "one-43-l09",
-            "one-31-l06j",
-            "one-46-l09",
-            "one-32-l06",
-            "one-47-l04"
+            "one-35-l06",
+            "one-30-l04",
+            "one-36-l06j",
+            "one-32-l04",
+            "one-37-l06",
+            "one-34-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["chikei"]
+            }
+          ],
           "exercises": [
-            "one-63-l06",
-            "one-75-l05",
-            "one-64-l06j",
-            "one-77-l03",
-            "one-65-l06",
+            "one-61-l03",
+            "s1-match-1",
             "one-78-l04",
-            "one-66-l06j",
             "one-79-l02",
-            "one-87-l03",
-            "one-93-l04",
-            "one-94-l02",
-            "one-82-l03"
+            "one-62-l06",
+            "one-75-l03",
+            "one-63-l06j",
+            "one-83-l04",
+            "one-64-l06",
+            "one-84-l02",
+            "one-65-l06j",
+            "one-77-l03"
           ]
         }
       ]
@@ -775,7 +866,10 @@
           "words": ["sakurairo", "matsubayashi"]
         },
         {
-          "words": ["ume"]
+          "words": ["ume", "ryokuchi", "namikimichi"]
+        },
+        {
+          "words": ["juutakugai"]
         },
         {
           "pattern": "wa-betsu-toshite",
@@ -790,17 +884,17 @@
               "words": ["price-n", "sakurairo", "clothes", "like-na"],
               "jp": "値段はべつとして、桜色の服が好きです",
               "meaning": {
-                "id": "Terlepas dari harga, aku suka baju warna sakura.",
+                "id": "Terlepas dari harganya, saya suka baju warna merah muda sakura.",
                 "en": "Price aside, I like the cherry-pink clothes."
               }
             },
             {
               "pattern": "wa-betsu-toshite",
-              "words": ["hours-time", "matsubayashi", "park", "go-masu"],
-              "jp": "時間はべつとして、松林の公園へ行きます",
+              "words": ["basho", "matsubayashi", "park", "quiet"],
+              "jp": "場所はべつとして、松林の公園はとても静かです",
               "meaning": {
-                "id": "Terlepas dari waktu, aku pergi ke taman hutan pinus.",
-                "en": "Time aside, I will go to the pine grove park."
+                "id": "Terlepas dari lokasinya, taman hutan pinus itu sangat tenang.",
+                "en": "Location aside, the pine grove park is very quiet."
               }
             }
           ],
@@ -816,7 +910,7 @@
           "kind": "write",
           "target": "wa-betsu-toshite",
           "prompt": {
-            "id": "Katakan: terlepas dari harga, aku suka baju warna sakura.",
+            "id": "Katakan: terlepas dari harganya, saya suka baju warna merah muda sakura.",
             "en": "Say: price aside, I like the cherry-pink clothes."
           },
           "accept": [
@@ -830,22 +924,22 @@
           "kind": "write",
           "target": "wa-betsu-toshite",
           "prompt": {
-            "id": "Katakan: terlepas dari waktu, aku pergi ke taman hutan pinus.",
-            "en": "Say: time aside, I will go to the pine grove park."
+            "id": "Katakan: terlepas dari lokasinya, taman hutan pinus itu sangat tenang.",
+            "en": "Say: location aside, the pine grove park is very quiet."
           },
           "accept": [
-            "^(?:じかん|時間)はべつとして(?:まつばやし|松林)の(?:こうえん|公園)へ(?:いきます|行きます)$"
+            "^(?:ばしょ|場所)はべつとして(?:まつばやし|松林)の(?:こうえん|公園)はとても(?:しずか|静か)です$"
           ],
-          "example": "時間はべつとして、松林の公園へ行きます",
-          "words": ["hours-time", "matsubayashi", "park", "go-masu"]
+          "example": "場所はべつとして、松林の公園はとても静かです",
+          "words": ["basho", "matsubayashi", "park", "quiet"]
         },
         {
           "key": "s2-write-3",
           "kind": "write",
           "target": "wa-betsu-toshite",
           "prompt": {
-            "id": "Katakan: terlepas dari rasa, warna bunga prem sangat cantik.",
-            "en": "Say: taste aside, the color of plum blossoms is pretty."
+            "id": "Katakan: terlepas dari rasanya, warna buah prem sangat cantik.",
+            "en": "Say: taste aside, the color of plums is very pretty."
           },
           "accept": [
             "^(?:あじ|味)はべつとして(?:うめ|梅)の(?:いろ|色)はとても(?:きれい|綺麗)です$"
@@ -856,7 +950,7 @@
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["sakurairo", "matsubayashi", "ume"]
+          "words": ["sakurairo", "matsubayashi", "ume", "ryokuchi", "namikimichi", "juutakugai"]
         },
         {
           "kind": "drill",
@@ -873,12 +967,12 @@
               "en": "pine grove"
             },
             {
-              "id": "lembah",
-              "en": "valley"
+              "id": "bentuk permukaan tanah",
+              "en": "terrain, topography"
             }
           ],
           "answer": 0,
-          "key": "two-119-l03"
+          "key": "two-112-l03"
         },
         {
           "kind": "drill",
@@ -895,8 +989,69 @@
               "en": "cherry blossom pink"
             },
             {
-              "id": "jalan menanjak",
-              "en": "sloped road"
+              "id": "jalan raya utama",
+              "en": "main street"
+            }
+          ],
+          "answer": 0,
+          "key": "two-114-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["oka"],
+          "meaning": {
+            "id": "bukit kecil",
+            "en": "hill"
+          },
+          "choices": ["丘", "松林", "桜色"],
+          "answer": 0,
+          "key": "two-116-l04"
+        },
+        {
+          "key": "two-117-l05",
+          "kind": "match",
+          "words": ["shazai", "teineigo", "uketamawaru", "henshin"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["matsubayashi"],
+          "jp": "松林",
+          "choices": [
+            {
+              "id": "hutan pinus",
+              "en": "pine grove"
+            },
+            {
+              "id": "merah muda sakura",
+              "en": "cherry blossom pink"
+            },
+            {
+              "id": "jalan raya utama",
+              "en": "main street"
+            }
+          ],
+          "answer": 0,
+          "key": "two-120-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sakurairo"],
+          "jp": "桜色",
+          "choices": [
+            {
+              "id": "merah muda sakura",
+              "en": "cherry blossom pink"
+            },
+            {
+              "id": "hutan pinus",
+              "en": "pine grove"
+            },
+            {
+              "id": "bentuk permukaan tanah",
+              "en": "terrain, topography"
             }
           ],
           "answer": 0,
@@ -904,86 +1059,38 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["henkan"],
+          "type": "L06",
+          "words": ["price-n", "sakurairo", "clothes", "like-na"],
+          "trains": "wa-betsu-toshite",
           "meaning": {
-            "id": "pengembalian",
-            "en": "return, restoration"
+            "id": "Terlepas dari harganya, saya suka baju warna merah muda sakura.",
+            "en": "Price aside, I like the cherry-pink clothes."
           },
-          "choices": ["返還", "松林", "谷"],
-          "answer": 0,
-          "key": "two-123-l04"
-        },
-        {
-          "key": "two-124-l05",
-          "kind": "match",
-          "words": ["keiji", "dokusha", "senden", "wadai"]
+          "tokens": ["値段", "はべつとして、", "桜色", "の", "服", "が", "好き", "です"],
+          "distractors": ["丘"],
+          "key": "two-113-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["matsubayashi"],
-          "jp": "松林",
+          "words": ["oufuku"],
+          "jp": "往復",
           "choices": [
             {
-              "id": "hutan pinus",
-              "en": "pine grove"
-            },
-            {
-              "id": "merah muda sakura",
-              "en": "cherry blossom pink"
-            },
-            {
-              "id": "jalan menanjak",
-              "en": "sloped road"
-            }
-          ],
-          "answer": 0,
-          "key": "two-127-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sakurairo"],
-          "jp": "桜色",
-          "choices": [
-            {
-              "id": "merah muda sakura",
-              "en": "cherry blossom pink"
+              "id": "pulang-pergi",
+              "en": "round trip"
             },
             {
               "id": "hutan pinus",
               "en": "pine grove"
             },
             {
-              "id": "lembah",
-              "en": "valley"
+              "id": "wilayah sekitar",
+              "en": "surroundings, vicinity"
             }
           ],
           "answer": 0,
-          "key": "two-128-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shuppatsu-n2"],
-          "jp": "進路",
-          "choices": [
-            {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "hutan pinus",
-              "en": "pine grove"
-            },
-            {
-              "id": "sayang sekali",
-              "en": "regrettable"
-            }
-          ],
-          "answer": 0,
-          "key": "two-131-l03"
+          "key": "two-124-l03"
         },
         {
           "kind": "drill",
@@ -1006,7 +1113,7 @@
             "終わります"
           ],
           "distractors": ["坂道"],
-          "key": "two-125-l06"
+          "key": "two-118-l06"
         },
         {
           "kind": "drill",
@@ -1015,45 +1122,99 @@
           "jp": "梅",
           "choices": [
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "prem, bunga prem",
+              "en": "plum, plum blossom"
+            },
+            {
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
+            },
+            {
+              "id": "ruang terbuka hijau",
+              "en": "green space"
+            }
+          ],
+          "answer": 0,
+          "key": "two-140-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ryokuchi"],
+          "jp": "りょくち",
+          "choices": [
+            {
+              "id": "ruang terbuka hijau",
+              "en": "green space"
+            },
+            {
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
             },
             {
               "id": "hutan pinus",
               "en": "pine grove"
-            },
-            {
-              "id": "merah muda sakura",
-              "en": "cherry blossom pink"
             }
           ],
           "answer": 0,
-          "key": "two-147-l03"
+          "key": "two-142-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["sakurairo"],
-          "meaning": {
-            "id": "merah muda sakura",
-            "en": "cherry blossom pink"
-          },
-          "choices": ["桜色", "梅", "松林"],
+          "type": "L03",
+          "words": ["namikimichi"],
+          "jp": "なみきみち",
+          "choices": [
+            {
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
+            },
+            {
+              "id": "ruang terbuka hijau",
+              "en": "green space"
+            },
+            {
+              "id": "wilayah sekitar",
+              "en": "surroundings, vicinity"
+            }
+          ],
           "answer": 0,
-          "key": "two-161-l04"
+          "key": "two-144-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "hanabi-n2", "summer", "kaisai", "end-masu"],
+          "words": ["this-n", "hanabi-n2", "summer", "matsuri", "end-masu"],
           "trains": "wo-kagiri-ni",
           "meaning": {
-            "id": "Dengan kembang api ini, acara musim panas berakhir.",
-            "en": "With this fireworks finale, the summer event ends."
+            "id": "Dengan peluncuran kembang api ini, festival musim panas berakhir.",
+            "en": "With this fireworks launch, the summer festival ends."
           },
-          "tokens": ["この", "うちあげ", "をかぎりに、", "夏", "の", "開催", "が", "終わります"],
-          "distractors": ["谷"],
-          "key": "two-148-l06"
+          "tokens": [
+            "この",
+            "はなびの",
+            "打ち上げ",
+            "をかぎりに、",
+            "夏",
+            "の",
+            "祭り",
+            "が",
+            "終わります"
+          ],
+          "distractors": ["桜色"],
+          "key": "two-146-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ume"],
+          "meaning": {
+            "id": "prem, bunga prem",
+            "en": "plum, plum blossom"
+          },
+          "choices": ["梅", "なみきみち", "りょくち"],
+          "answer": 0,
+          "key": "two-141-l04"
         },
         {
           "kind": "drill",
@@ -1062,28 +1223,28 @@
           "trains": "wa-betsu-toshite",
           "jp": "値段はべつとして、桜色の服が好きです",
           "meaning": {
-            "id": "Terlepas dari harga, aku suka baju warna sakura.",
+            "id": "Terlepas dari harganya, saya suka baju warna merah muda sakura.",
             "en": "Price aside, I like the cherry-pink clothes."
           },
           "decoys": [
             {
-              "id": "jalan menanjak",
-              "en": "sloped road"
+              "id": "ruang terbuka hijau",
+              "en": "green space"
             }
           ],
-          "key": "two-149-l06j"
+          "key": "two-147-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["matsubayashi"],
+          "words": ["ryokuchi"],
           "meaning": {
-            "id": "hutan pinus",
-            "en": "pine grove"
+            "id": "ruang terbuka hijau",
+            "en": "green space"
           },
-          "choices": ["松林", "梅", "丘"],
+          "choices": ["りょくち", "なみきみち", "松林"],
           "answer": 0,
-          "key": "two-163-l04"
+          "key": "two-143-l04"
         },
         {
           "kind": "drill",
@@ -1095,20 +1256,76 @@
             "en": "Only after leaving home do you value your family."
           },
           "tokens": ["故郷", "をはなれてこそ、", "かぞく", "の", "大切", "さが", "分かります"],
-          "distractors": ["坂道"],
-          "key": "two-150-l06"
+          "distractors": ["りょくち"],
+          "key": "two-148-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["oshii"],
+          "words": ["namikimichi"],
           "meaning": {
-            "id": "sayang sekali",
-            "en": "regrettable"
+            "id": "jalan berpohon sejajar",
+            "en": "tree-lined street"
           },
-          "choices": ["惜しい", "梅", "丘"],
+          "choices": ["なみきみち", "りょくち", "しゅうへん"],
           "answer": 0,
-          "key": "two-167-l04"
+          "key": "two-145-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["juutakugai"],
+          "jp": "住宅街",
+          "choices": [
+            {
+              "id": "kawasan permukiman",
+              "en": "residential area"
+            },
+            {
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
+            },
+            {
+              "id": "ruang terbuka hijau",
+              "en": "green space"
+            }
+          ],
+          "answer": 0,
+          "key": "two-168-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sakurairo"],
+          "meaning": {
+            "id": "merah muda sakura",
+            "en": "cherry blossom pink"
+          },
+          "choices": ["桜色", "住宅街", "なみきみち"],
+          "answer": 0,
+          "key": "two-184-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["henkan"],
+          "jp": "返還",
+          "choices": [
+            {
+              "id": "pengembalian",
+              "en": "return, restoration"
+            },
+            {
+              "id": "kawasan permukiman",
+              "en": "residential area"
+            },
+            {
+              "id": "ruang terbuka hijau",
+              "en": "green space"
+            }
+          ],
+          "answer": 0,
+          "key": "two-185-l02"
         },
         {
           "kind": "drill",
@@ -1121,7 +1338,59 @@
           },
           "tokens": ["努力", "してこそ、", "能力", "は", "伸びる", "でしょう"],
           "distractors": ["松林"],
-          "key": "two-152-l06"
+          "key": "two-169-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ryokuchi"],
+          "jp": "りょくち",
+          "choices": [
+            {
+              "id": "ruang terbuka hijau",
+              "en": "green space"
+            },
+            {
+              "id": "kawasan permukiman",
+              "en": "residential area"
+            },
+            {
+              "id": "prem, bunga prem",
+              "en": "plum, plum blossom"
+            }
+          ],
+          "answer": 0,
+          "key": "two-188-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shuppatsu-n2", "tabidachi"],
+          "trains": "shidai-da",
+          "jp": "進路をかんがえたすえに、旅立ちをきめたしだいです",
+          "meaning": {
+            "id": "Usai pikirkan masa depan, saya putuskan berangkat.",
+            "en": "After weighing my path, I decided to set off."
+          },
+          "decoys": [
+            {
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
+            }
+          ],
+          "key": "two-170-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["katamichi"],
+          "meaning": {
+            "id": "sekali jalan",
+            "en": "one-way"
+          },
+          "choices": ["かたみち", "住宅街", "りょくち"],
+          "answer": 0,
+          "key": "two-189-l04"
         },
         {
           "kind": "drill",
@@ -1134,195 +1403,69 @@
           },
           "tokens": ["受賞", "を", "皆", "で", "祝う", "ことができて、", "うれしい", "かぎりです"],
           "distractors": ["松林"],
-          "key": "two-177-l06"
-        },
-        {
-          "key": "two-189-l05",
-          "kind": "match",
-          "words": ["jushou", "kaisai", "enkai", "hakushu"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hours-time", "matsubayashi", "park", "go-masu"],
-          "trains": "wa-betsu-toshite",
-          "jp": "時間はべつとして、松林の公園へ行きます",
-          "meaning": {
-            "id": "Terlepas dari waktu, aku pergi ke taman hutan pinus.",
-            "en": "Time aside, I will go to the pine grove park."
-          },
-          "decoys": [
-            {
-              "id": "merah muda sakura",
-              "en": "cherry blossom pink"
-            }
-          ],
-          "key": "two-178-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hanabi-n2"],
-          "jp": "うちあげ",
-          "choices": [
-            {
-              "id": "peluncuran kembang api",
-              "en": "launch, fireworks sendoff"
-            },
-            {
-              "id": "bunga prem",
-              "en": "plum blossom"
-            },
-            {
-              "id": "lembah",
-              "en": "valley"
-            }
-          ],
-          "answer": 0,
-          "key": "two-191-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokohama", "kangei", "kokoro", "ureshii"],
-          "trains": "kagiri-da",
-          "meaning": {
-            "id": "Penyambutan Yokohama sungguh amat membahagiakan.",
-            "en": "Yokohama's warm welcome is truly joyful indeed."
-          },
-          "tokens": ["横浜", "の", "歓迎", "は、", "心", "から", "うれしい", "かぎりです"],
-          "distractors": ["桜色"],
-          "key": "two-179-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ume"],
-          "meaning": {
-            "id": "bunga prem",
-            "en": "plum blossom"
-          },
-          "choices": ["梅", "松林", "桜色"],
-          "answer": 0,
-          "key": "two-192-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["teacher", "shitau", "benkyou", "nobiru", "naru-mashita"],
-          "trains": "te-kara-to-iu-mono",
-          "jp": "先生を慕うようになってからというもの、勉強が伸びるようになりました",
-          "meaning": {
-            "id": "Sejak kagumi guru, belajarku terus berkembang.",
-            "en": "Ever since admiring my teacher, study has grown."
-          },
-          "decoys": [
-            {
-              "id": "merah muda sakura",
-              "en": "cherry blossom pink"
-            }
-          ],
-          "key": "two-180-l06j"
+          "key": "two-171-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["oshii"],
-          "jp": "惜しい",
+          "words": ["namikimichi"],
+          "jp": "なみきみち",
           "choices": [
             {
-              "id": "sayang sekali",
-              "en": "regrettable"
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
             },
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "kawasan permukiman",
+              "en": "residential area"
             },
             {
-              "id": "bukit kecil",
-              "en": "hill"
+              "id": "bentuk permukaan tanah",
+              "en": "terrain, topography"
             }
           ],
           "answer": 0,
-          "key": "two-193-l02"
+          "key": "two-190-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["okurimono"],
-          "jp": "贈り物",
-          "choices": [
-            {
-              "id": "bingkisan, hadiah",
-              "en": "gift"
-            },
-            {
-              "id": "bunga prem",
-              "en": "plum blossom"
-            },
-            {
-              "id": "merah muda sakura",
-              "en": "cherry blossom pink"
-            }
-          ],
-          "answer": 0,
-          "key": "two-196-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hanabi-n2"],
+          "type": "L06",
+          "words": ["today", "enkai", "yokohama", "work-n", "end-masu"],
+          "trains": "wo-kagiri-ni",
+          "jp": "今日の宴会をかぎりに、横浜の仕事が終わります",
           "meaning": {
-            "id": "peluncuran kembang api",
-            "en": "launch, fireworks sendoff"
+            "id": "Dengan jamuan hari ini, kerja di Yokohama usai.",
+            "en": "Ending with today's banquet, Yokohama work ends."
           },
-          "choices": ["うちあげ", "梅", "谷"],
-          "answer": 0,
-          "key": "two-197-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shuppatsu-n2"],
-          "jp": "進路",
-          "choices": [
+          "decoys": [
             {
-              "id": "arah langkah masa depan",
-              "en": "future path"
-            },
-            {
-              "id": "bunga prem",
-              "en": "plum blossom"
-            },
-            {
-              "id": "jalan menanjak",
-              "en": "sloped road"
+              "id": "prem, bunga prem",
+              "en": "plum, plum blossom"
             }
           ],
-          "answer": 0,
-          "key": "two-198-l02"
+          "key": "two-172-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["seidai"],
-          "jp": "せいだい",
+          "words": ["henkan"],
+          "jp": "返還",
           "choices": [
             {
-              "id": "meriah, megah",
-              "en": "grand, splendid"
+              "id": "pengembalian",
+              "en": "return, restoration"
             },
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "kawasan permukiman",
+              "en": "residential area"
             },
             {
-              "id": "hutan pinus",
-              "en": "pine grove"
+              "id": "ruang terbuka hijau",
+              "en": "green space"
             }
           ],
           "answer": 0,
-          "key": "two-201-l03"
+          "key": "two-183-l03"
         }
       ],
       "sessions": [
@@ -1344,17 +1487,17 @@
                   "words": ["price-n", "sakurairo", "clothes", "like-na"],
                   "jp": "値段はべつとして、桜色の服が好きです",
                   "meaning": {
-                    "id": "Terlepas dari harga, aku suka baju warna sakura.",
+                    "id": "Terlepas dari harganya, saya suka baju warna merah muda sakura.",
                     "en": "Price aside, I like the cherry-pink clothes."
                   }
                 },
                 {
                   "pattern": "wa-betsu-toshite",
-                  "words": ["hours-time", "matsubayashi", "park", "go-masu"],
-                  "jp": "時間はべつとして、松林の公園へ行きます",
+                  "words": ["basho", "matsubayashi", "park", "quiet"],
+                  "jp": "場所はべつとして、松林の公園はとても静かです",
                   "meaning": {
-                    "id": "Terlepas dari waktu, aku pergi ke taman hutan pinus.",
-                    "en": "Time aside, I will go to the pine grove park."
+                    "id": "Terlepas dari lokasinya, taman hutan pinus itu sangat tenang.",
+                    "en": "Location aside, the pine grove park is very quiet."
                   }
                 }
               ],
@@ -1365,52 +1508,57 @@
             }
           ],
           "exercises": [
-            "two-119-l03",
-            "two-121-l02",
-            "two-123-l04",
-            "two-124-l05",
+            "two-112-l03",
+            "two-114-l02",
+            "two-116-l04",
+            "two-117-l05",
             "s2-write-1",
-            "two-127-l03",
-            "two-128-l02",
+            "two-120-l03",
+            "two-121-l02",
+            "two-113-l06",
             "s2-write-2",
-            "two-131-l03",
-            "two-125-l06"
+            "two-124-l03",
+            "two-118-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["ume"]
+              "words": ["ume", "ryokuchi", "namikimichi"]
             }
           ],
           "exercises": [
-            "two-147-l03",
-            "s2-match-1",
-            "two-161-l04",
-            "two-148-l06",
+            "two-140-l03",
+            "two-142-l02",
+            "two-144-l03",
             "s2-write-3",
-            "two-149-l06j",
-            "two-163-l04",
-            "two-150-l06",
-            "two-167-l04",
-            "two-152-l06"
+            "two-146-l06",
+            "two-141-l04",
+            "two-147-l06j",
+            "two-143-l04",
+            "two-148-l06",
+            "two-145-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["juutakugai"]
+            }
+          ],
           "exercises": [
-            "two-177-l06",
-            "two-189-l05",
-            "two-178-l06j",
-            "two-191-l03",
-            "two-179-l06",
-            "two-192-l04",
-            "two-180-l06j",
-            "two-193-l02",
-            "two-196-l03",
-            "two-197-l04",
-            "two-198-l02",
-            "two-201-l03"
+            "two-168-l03",
+            "s2-match-1",
+            "two-184-l04",
+            "two-185-l02",
+            "two-169-l06",
+            "two-188-l03",
+            "two-170-l06j",
+            "two-189-l04",
+            "two-171-l06",
+            "two-190-l02",
+            "two-172-l06j",
+            "two-183-l03"
           ]
         }
       ]
@@ -1479,22 +1627,22 @@
           "kind": "write",
           "target": "wo-nozoite",
           "prompt": {
-            "id": "Katakan: kecuali lembahnya, jalan Tokyo itu praktis.",
-            "en": "Say: except for the valley, Tokyo roads are handy."
+            "id": "Katakan: kecuali jalan raya utamanya, jalan di kota ini sempit.",
+            "en": "Say: except for the main street, the roads in this town are narrow."
           },
           "accept": [
-            "^(?:たに|谷)をのぞいて(?:とうきょう|東京)の(?:みち|道)は(?:べんり|便利)です$"
+            "^(?:おおどおり|大通り)をのぞいてこの(?:まち|町)の(?:みち|道)は(?:せまい|狭い)です$"
           ],
-          "example": "谷をのぞいて、東京の道は便利です",
-          "words": ["tani", "tokyo", "road", "convenient"]
+          "example": "大通りをのぞいて、この町の道はせまいです",
+          "words": ["oodoori", "town", "road", "narrow-a"]
         },
         {
           "key": "s3-write-b",
           "kind": "write",
           "target": "wa-betsu-toshite",
           "prompt": {
-            "id": "Katakan: terlepas dari rasa, warna bunga prem sangat cantik.",
-            "en": "Say: taste aside, the color of plum blossoms is pretty."
+            "id": "Katakan: terlepas dari rasanya, warna buah prem sangat cantik.",
+            "en": "Say: taste aside, the color of plums is very pretty."
           },
           "accept": [
             "^(?:あじ|味)はべつとして(?:うめ|梅)の(?:いろ|色)はとても(?:きれい|綺麗)です$"
@@ -1505,73 +1653,142 @@
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["sakamichi", "tani", "oka", "sakurairo", "matsubayashi", "ume"]
+          "words": ["sakamichi", "tani", "oka", "oodoori"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["okurimono"],
-          "jp": "贈り物",
+          "words": ["chikei"],
+          "jp": "地形",
           "choices": [
             {
-              "id": "bingkisan, hadiah",
-              "en": "gift"
+              "id": "bentuk permukaan tanah",
+              "en": "terrain, topography"
             },
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "kawasan permukiman",
+              "en": "residential area"
             },
             {
-              "id": "merah muda sakura",
-              "en": "cherry blossom pink"
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
             }
           ],
           "answer": 0,
-          "key": "three-236-l02"
+          "key": "three-222-l02"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["seidai"],
-          "jp": "せいだい",
+          "words": ["juutakugai"],
+          "jp": "住宅街",
           "choices": [
             {
-              "id": "meriah, megah",
-              "en": "grand, splendid"
+              "id": "kawasan permukiman",
+              "en": "residential area"
             },
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
             },
             {
-              "id": "hutan pinus",
-              "en": "pine grove"
+              "id": "ruang terbuka hijau",
+              "en": "green space"
             }
           ],
           "answer": 0,
-          "key": "three-240-l02"
+          "key": "three-226-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "shitteiru", "matsuri", "kaisai", "seikou"],
+          "trains": "kagiri-dewa",
+          "meaning": {
+            "id": "Sejauh yang saya tahu, festivalnya berlangsung sukses.",
+            "en": "As far as I know, the festival was a success."
+          },
+          "tokens": [
+            "私",
+            "が",
+            "知っている",
+            "かぎりでは、",
+            "祭り",
+            "の",
+            "開催",
+            "は",
+            "せいこう",
+            "でした"
+          ],
+          "distractors": ["坂道"],
+          "key": "three-224-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kokyou"],
-          "jp": "故郷",
+          "words": ["katamichi"],
+          "jp": "かたみち",
           "choices": [
             {
-              "id": "kampung halaman",
-              "en": "hometown"
+              "id": "sekali jalan",
+              "en": "one-way"
             },
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "kawasan permukiman",
+              "en": "residential area"
             },
             {
-              "id": "lembah",
-              "en": "valley"
+              "id": "ruang terbuka hijau",
+              "en": "green space"
             }
           ],
           "answer": 0,
-          "key": "three-244-l02"
+          "key": "three-230-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kiita", "enkai", "kankoukyaku", "come-masu"],
+          "trains": "kagiri-dewa",
+          "meaning": {
+            "id": "Sejauh yang saya dengar, turis juga datang.",
+            "en": "From what I heard, tourists join the banquet too."
+          },
+          "tokens": ["聞いた", "かぎりでは、", "宴会", "には", "観光客", "も", "来ます"],
+          "distractors": ["大通り"],
+          "key": "three-228-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["chikei"],
+          "meaning": {
+            "id": "bentuk permukaan tanah",
+            "en": "terrain, topography"
+          },
+          "choices": ["地形", "住宅街", "なみきみち"],
+          "answer": 0,
+          "key": "three-258-l04"
+        },
+        {
+          "key": "three-273-l05",
+          "kind": "match",
+          "words": ["henshuu", "keiji", "dokusha", "midashi"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hitsuyou"],
+          "trains": "to-areba",
+          "choiceTrains": ["to-areba", "to-areba"],
+          "jp": "必要なこととあれば、いつでもてつだいます",
+          "choices": [
+            "必要なこととあれば、いつでもてつだいます",
+            "安全のためとあれば、時間をかけても確認します",
+            "お客様のためとあれば、接客のれんしゅうを毎日します"
+          ],
+          "answer": 0,
+          "key": "three-274-l02j"
         },
         {
           "kind": "drill",
@@ -1584,38 +1801,93 @@
           },
           "tokens": ["横浜", "は", "貿易", "の", "きそ", "をつくった", "町", "とされています"],
           "distractors": ["谷"],
-          "key": "three-242-l06"
+          "key": "three-245-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kokyou", "family", "taisetsu", "understand-masu"],
+          "trains": "te-koso",
+          "jp": "故郷をはなれてこそ、かぞくの大切さが分かります",
+          "meaning": {
+            "id": "Setelah tinggalkan kampung, baru terasa keluarga.",
+            "en": "Only after leaving home do you value your family."
+          },
+          "decoys": [
+            {
+              "id": "jalan raya utama",
+              "en": "main street"
+            }
+          ],
+          "key": "three-246-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["okurimono"],
+          "words": ["matsubayashi"],
           "meaning": {
-            "id": "bingkisan, hadiah",
-            "en": "gift"
+            "id": "hutan pinus",
+            "en": "pine grove"
           },
-          "choices": ["贈り物", "梅", "桜色"],
+          "choices": ["松林", "住宅街", "梅"],
           "answer": 0,
-          "key": "three-272-l04"
+          "key": "three-260-l04"
         },
         {
-          "key": "three-288-l05",
-          "kind": "match",
-          "words": ["oufuku", "henkan", "oshii", "shuppatsu-n2"]
+          "kind": "drill",
+          "type": "L06",
+          "words": ["magazine", "book", "henshuu", "teinei", "kakunin", "hitsuyou"],
+          "trains": "to-sarete-iru",
+          "meaning": {
+            "id": "Penyuntingan majalah dan buku dianggap perlu pengecekan teliti.",
+            "en": "Editing magazines and books is regarded as needing careful checks."
+          },
+          "tokens": [
+            "雑誌",
+            "や",
+            "本",
+            "の",
+            "編集",
+            "には",
+            "ていねい",
+            "な",
+            "確認",
+            "が",
+            "必要",
+            "だとされています"
+          ],
+          "distractors": ["大通り"],
+          "alternatives": [
+            [
+              "本",
+              "の",
+              "編集",
+              "には",
+              "ていねい",
+              "な",
+              "確認",
+              "が",
+              "雑誌",
+              "や",
+              "必要",
+              "だとされています"
+            ]
+          ],
+          "key": "three-247-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["natsukashii"],
-          "jp": "懐かしい",
+          "words": ["henkyaku"],
+          "jp": "へんきゃく",
           "choices": [
             {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
+              "id": "pengembalian pinjaman",
+              "en": "returning borrowed items"
             },
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "kawasan permukiman",
+              "en": "residential area"
             },
             {
               "id": "merah muda sakura",
@@ -1623,64 +1895,37 @@
             }
           ],
           "answer": 0,
-          "key": "three-291-l02"
+          "key": "three-277-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["bunka", "denpa", "magazine", "book", "taisetsu"],
-          "trains": "to-sarete-iru",
+          "words": ["doryoku", "nouryoku", "nobiru"],
+          "trains": "te-koso",
+          "jp": "努力してこそ、能力は伸びるでしょう",
           "meaning": {
-            "id": "Buku dan majalah dianggap penting bagi budaya.",
-            "en": "Books and magazines are seen as key for culture."
-          },
-          "tokens": [
-            "文化",
-            "の",
-            "伝播",
-            "には",
-            "雑誌",
-            "や",
-            "本",
-            "が",
-            "大切",
-            "だとされています"
-          ],
-          "distractors": ["坂道"],
-          "alternatives": [
-            ["本", "が", "文化", "の", "伝播", "には", "雑誌", "や", "大切", "だとされています"]
-          ],
-          "key": "three-259-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokohama", "oshii", "tokyo"],
-          "trains": "shidai-da",
-          "jp": "横浜をはなれるのは惜しいですが、東京へいくことになったしだいです",
-          "meaning": {
-            "id": "Sayang tinggalkan Yokohama, begitulah ke Tokyo.",
-            "en": "Sad to leave Yokohama, that's how I go to Tokyo."
+            "id": "Dengan berusaha keras, barulah kemampuan tumbuh.",
+            "en": "Only by working hard will your ability grow."
           },
           "decoys": [
             {
-              "id": "lembah",
-              "en": "valley"
+              "id": "bukit kecil",
+              "en": "hill"
             }
           ],
-          "key": "three-260-l06j"
+          "key": "three-248-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["seidai"],
+          "words": ["juutakugai"],
           "meaning": {
-            "id": "meriah, megah",
-            "en": "grand, splendid"
+            "id": "kawasan permukiman",
+            "en": "residential area"
           },
-          "choices": ["せいだい", "梅", "松林"],
+          "choices": ["住宅街", "なみきみち", "りょくち"],
           "answer": 0,
-          "key": "three-274-l04"
+          "key": "three-262-l04"
         },
         {
           "kind": "drill",
@@ -1707,46 +1952,52 @@
           "alternatives": [
             ["宣伝", "が", "せいこう", "したとみえて、", "人", "が", "店", "に", "多い", "です"]
           ],
-          "key": "three-261-l06"
+          "key": "three-283-l06"
         },
         {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sakamichi"],
-          "jp": "坂道",
-          "choices": ["坂道", "梅", "桜色"],
-          "answer": 0,
-          "key": "three-292-l02j"
+          "key": "three-295-l05",
+          "kind": "match",
+          "words": ["dokusha", "midashi", "genkou", "koudoku"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shuppatsu-n2", "tabidachi"],
-          "trains": "shidai-da",
-          "jp": "進路をかんがえたすえに、旅立ちをきめたしだいです",
+          "words": ["jushou", "minna", "iwau", "ureshii"],
+          "trains": "kagiri-da",
+          "jp": "受賞を皆で祝うことができて、うれしいかぎりです",
           "meaning": {
-            "id": "Usai pikirkan masa depan, saya putuskan berangkat.",
-            "en": "After weighing my path, I decided to set off."
+            "id": "Bisa rayakan penghargaan bersama, sungguh bahagia.",
+            "en": "Celebrating the award together brings pure joy."
           },
           "decoys": [
             {
-              "id": "hutan pinus",
-              "en": "pine grove"
+              "id": "bukit kecil",
+              "en": "hill"
             }
           ],
-          "key": "three-262-l06j"
+          "key": "three-284-l06j"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kokyou"],
-          "meaning": {
-            "id": "kampung halaman",
-            "en": "hometown"
-          },
-          "choices": ["故郷", "梅", "谷"],
+          "type": "L03",
+          "words": ["katamichi"],
+          "jp": "かたみち",
+          "choices": [
+            {
+              "id": "sekali jalan",
+              "en": "one-way"
+            },
+            {
+              "id": "kawasan permukiman",
+              "en": "residential area"
+            },
+            {
+              "id": "ruang terbuka hijau",
+              "en": "green space"
+            }
+          ],
           "answer": 0,
-          "key": "three-276-l04"
+          "key": "three-297-l03"
         },
         {
           "kind": "drill",
@@ -1759,120 +2010,51 @@
           },
           "tokens": ["記事", "が", "話題", "になったとみえて、", "読者", "が", "増えました"],
           "distractors": ["坂道"],
-          "key": "three-297-l06"
-        },
-        {
-          "key": "three-309-l05",
-          "kind": "match",
-          "words": ["sakurairo", "matsubayashi", "ume", "shitau"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["today", "enkai", "yokohama", "work-n", "end-masu"],
-          "trains": "wo-kagiri-ni",
-          "jp": "今日の宴会をかぎりに、横浜の仕事が終わります",
-          "meaning": {
-            "id": "Dengan jamuan hari ini, kerja di Yokohama usai.",
-            "en": "Ending with today's banquet, Yokohama work ends."
-          },
-          "decoys": [
-            {
-              "id": "lembah",
-              "en": "valley"
-            }
-          ],
-          "key": "three-298-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kokyou"],
-          "jp": "故郷",
-          "choices": [
-            {
-              "id": "kampung halaman",
-              "en": "hometown"
-            },
-            {
-              "id": "bunga prem",
-              "en": "plum blossom"
-            },
-            {
-              "id": "lembah",
-              "en": "valley"
-            }
-          ],
-          "answer": 0,
-          "key": "three-311-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["madoguchi", "toiawase", "seijitsu", "taiou", "taisetsu"],
-          "trains": "ni-seyo",
-          "meaning": {
-            "id": "Baik di loket maupun pesan, layanan tulus penting.",
-            "en": "At the counter or by inquiry, sincere care matters."
-          },
-          "tokens": [
-            "窓口",
-            "にせよ",
-            "問い合わせ",
-            "にせよ、",
-            "せいじつ",
-            "な",
-            "対応",
-            "が",
-            "大切",
-            "です"
-          ],
-          "distractors": ["梅"],
-          "key": "three-299-l06"
+          "key": "three-285-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["natsukashii"],
+          "words": ["henkyaku"],
           "meaning": {
-            "id": "penuh kenangan",
-            "en": "nostalgic"
+            "id": "pengembalian pinjaman",
+            "en": "returning borrowed items"
           },
-          "choices": ["懐かしい", "梅", "桜色"],
+          "choices": ["へんきゃく", "住宅街", "桜色"],
           "answer": 0,
-          "key": "three-312-l04"
+          "key": "three-298-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "hanabi-n2", "summer", "kaisai", "end-masu"],
-          "trains": "wo-kagiri-ni",
-          "jp": "このうちあげをかぎりに、夏の開催が終わります",
+          "words": ["kiita", "enkai", "kankoukyaku", "come-masu"],
+          "trains": "kagiri-dewa",
+          "jp": "聞いたかぎりでは、宴会には観光客も来ます",
           "meaning": {
-            "id": "Dengan kembang api ini, acara musim panas berakhir.",
-            "en": "With this fireworks finale, the summer event ends."
+            "id": "Sejauh yang saya dengar, turis juga datang.",
+            "en": "From what I heard, tourists join the banquet too."
           },
           "decoys": [
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "jalan raya utama",
+              "en": "main street"
             }
           ],
-          "key": "three-300-l06j"
+          "key": "three-286-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tabidachi"],
-          "jp": "旅立ち",
+          "words": ["tayori"],
+          "jp": "便り",
           "choices": [
             {
-              "id": "keberangkatan baru",
-              "en": "setting off on a journey"
+              "id": "kabar, surat",
+              "en": "news, tidings"
             },
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "kawasan permukiman",
+              "en": "residential area"
             },
             {
               "id": "hutan pinus",
@@ -1880,33 +2062,33 @@
             }
           ],
           "answer": 0,
-          "key": "three-313-l02"
+          "key": "three-299-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kangei"],
+          "words": ["oshii"],
           "meaning": {
-            "id": "penyambutan",
-            "en": "welcome"
+            "id": "sayang sekali",
+            "en": "regrettable"
           },
-          "choices": ["歓迎", "梅", "坂道"],
+          "choices": ["惜しい", "住宅街", "松林"],
           "answer": 0,
-          "key": "three-322-l04"
+          "key": "three-308-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["natsukashii"],
-          "jp": "懐かしい",
+          "words": ["henkyaku"],
+          "jp": "へんきゃく",
           "choices": [
             {
-              "id": "penuh kenangan",
-              "en": "nostalgic"
+              "id": "pengembalian pinjaman",
+              "en": "returning borrowed items"
             },
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "kawasan permukiman",
+              "en": "residential area"
             },
             {
               "id": "merah muda sakura",
@@ -1914,41 +2096,41 @@
             }
           ],
           "answer": 0,
-          "key": "three-316-l03"
+          "key": "three-302-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["jushou"],
-          "jp": "受賞",
+          "words": ["shuppatsu-n2"],
+          "jp": "進路",
           "choices": [
             {
-              "id": "menerima penghargaan",
-              "en": "winning an award"
+              "id": "arah langkah masa depan",
+              "en": "future path"
             },
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "kawasan permukiman",
+              "en": "residential area"
             },
             {
-              "id": "bukit kecil",
-              "en": "hill"
+              "id": "merah muda sakura",
+              "en": "cherry blossom pink"
             }
           ],
           "answer": 0,
-          "key": "three-323-l02"
+          "key": "three-309-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tabidachi"],
+          "words": ["tayori"],
           "meaning": {
-            "id": "keberangkatan baru",
-            "en": "setting off on a journey"
+            "id": "kabar, surat",
+            "en": "news, tidings"
           },
-          "choices": ["旅立ち", "梅", "松林"],
+          "choices": ["便り", "住宅街", "松林"],
           "answer": 0,
-          "key": "three-317-l04"
+          "key": "three-303-l04"
         }
       ],
       "sessions": [
@@ -1967,14 +2149,15 @@
           "exercises": [
             "s3-carrier-坂",
             "s3-match-1",
-            "three-236-l02",
+            "three-222-l02",
             "s3-carrier-谷",
             "s3-write-a",
-            "three-240-l02",
+            "three-226-l02",
             "s3-write-b",
+            "three-224-l06",
             "s3-carrier-丘",
-            "three-244-l02",
-            "three-242-l06"
+            "three-230-l02",
+            "three-228-l06"
           ]
         },
         {
@@ -1988,34 +2171,34 @@
           ],
           "exercises": [
             "s3-carrier-泉",
-            "three-272-l04",
-            "three-288-l05",
-            "three-291-l02",
-            "three-259-l06",
+            "three-258-l04",
+            "three-273-l05",
+            "three-274-l02j",
+            "three-245-l06",
             "s3-carrier-桜",
-            "three-260-l06j",
-            "three-274-l04",
-            "three-261-l06",
-            "three-292-l02j",
-            "three-262-l06j",
-            "three-276-l04"
+            "three-246-l06j",
+            "three-260-l04",
+            "three-247-l06",
+            "three-277-l02",
+            "three-248-l06j",
+            "three-262-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-297-l06",
-            "three-309-l05",
-            "three-298-l06j",
-            "three-311-l03",
-            "three-299-l06",
-            "three-312-l04",
-            "three-300-l06j",
-            "three-313-l02",
-            "three-322-l04",
-            "three-316-l03",
-            "three-323-l02",
-            "three-317-l04"
+            "three-283-l06",
+            "three-295-l05",
+            "three-284-l06j",
+            "three-297-l03",
+            "three-285-l06",
+            "three-298-l04",
+            "three-286-l06j",
+            "three-299-l02",
+            "three-308-l04",
+            "three-302-l03",
+            "three-309-l02",
+            "three-303-l04"
           ]
         }
       ]
@@ -2033,19 +2216,21 @@
           "kind": "write",
           "target": "wo-nozoite",
           "prompt": {
-            "id": "Katakan: kecuali jalan menanjak, jalan ini lebar.",
-            "en": "Say: except for the sloped road, this road is wide."
+            "id": "Katakan: kecuali jalan menanjaknya, jalan di kota ini lebar.",
+            "en": "Say: except for the sloped road, the roads in this town are wide."
           },
-          "accept": ["^(?:さかみち|坂道)をのぞいてこの(?:みち|道)は(?:ひろい|広い)です$"],
-          "example": "坂道をのぞいて、この道は広いです",
-          "words": ["sakamichi", "road", "wide-a"]
+          "accept": [
+            "^(?:さかみち|坂道)をのぞいてこの(?:まち|町)の(?:みち|道)は(?:ひろい|広い)です$"
+          ],
+          "example": "坂道をのぞいて、この町の道は広いです",
+          "words": ["sakamichi", "town", "road", "wide-a"]
         },
         {
           "key": "s4-write-b",
           "kind": "write",
           "target": "wa-betsu-toshite",
           "prompt": {
-            "id": "Katakan: terlepas dari harga, aku suka baju warna sakura.",
+            "id": "Katakan: terlepas dari harganya, saya suka baju warna merah muda sakura.",
             "en": "Say: price aside, I like the cherry-pink clothes."
           },
           "accept": [
@@ -2071,19 +2256,65 @@
           "kind": "write",
           "target": "wa-betsu-toshite",
           "prompt": {
-            "id": "Katakan: terlepas dari waktu, aku pergi ke taman hutan pinus.",
-            "en": "Say: time aside, I will go to the pine grove park."
+            "id": "Katakan: terlepas dari lokasinya, taman hutan pinus itu sangat tenang.",
+            "en": "Say: location aside, the pine grove park is very quiet."
           },
           "accept": [
-            "^(?:じかん|時間)はべつとして(?:まつばやし|松林)の(?:こうえん|公園)へ(?:いきます|行きます)$"
+            "^(?:ばしょ|場所)はべつとして(?:まつばやし|松林)の(?:こうえん|公園)はとても(?:しずか|静か)です$"
           ],
-          "example": "時間はべつとして、松林の公園へ行きます",
-          "words": ["hours-time", "matsubayashi", "park", "go-masu"]
+          "example": "場所はべつとして、松林の公園はとても静かです",
+          "words": ["basho", "matsubayashi", "park", "quiet"]
         },
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["sakamichi", "tani", "oka", "sakurairo", "matsubayashi", "ume"]
+          "words": ["ume", "ryokuchi", "namikimichi", "juutakugai"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["madoguchi", "taiou", "toiawase", "seijitsu", "taisetsu"],
+          "trains": "ni-seyo",
+          "meaning": {
+            "id": "Baik penanganan di loket maupun pertanyaan layanan, menjawab dengan tulus penting.",
+            "en": "Whether counter handling or an inquiry, answering sincerely matters."
+          },
+          "tokens": [
+            "窓口",
+            "での",
+            "対応",
+            "にせよ",
+            "問い合わせ",
+            "にせよ、",
+            "せいじつ",
+            "にこたえることが",
+            "大切",
+            "です"
+          ],
+          "distractors": ["大通り"],
+          "key": "four-340-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["oshii"],
+          "jp": "惜しい",
+          "choices": [
+            {
+              "id": "sayang sekali",
+              "en": "regrettable"
+            },
+            {
+              "id": "kawasan permukiman",
+              "en": "residential area"
+            },
+            {
+              "id": "hutan pinus",
+              "en": "pine grove"
+            }
+          ],
+          "answer": 0,
+          "key": "four-342-l02"
         },
         {
           "kind": "drill",
@@ -2106,79 +2337,44 @@
             "大切",
             "です"
           ],
-          "distractors": ["梅"],
-          "key": "four-354-l06"
+          "distractors": ["地形"],
+          "key": "four-344-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kangei"],
-          "jp": "歓迎",
+          "words": ["miokuri"],
+          "jp": "見送り",
           "choices": [
             {
-              "id": "penyambutan",
-              "en": "welcome"
+              "id": "mengantar kepergian",
+              "en": "seeing someone off"
             },
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "kawasan permukiman",
+              "en": "residential area"
             },
             {
-              "id": "jalan menanjak",
-              "en": "sloped road"
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
             }
           ],
           "answer": 0,
-          "key": "four-356-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shinkan", "book", "next-year"],
-          "trains": "to-no-koto-da",
-          "meaning": {
-            "id": "Menurut kabar, buku terbitan baru keluar tahun depan.",
-            "en": "Word has it the new book comes out next year."
-          },
-          "tokens": ["新刊", "の", "本", "は", "来年", "にでるとのことです"],
-          "distractors": ["谷"],
-          "key": "four-358-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kaisai"],
-          "jp": "開催",
-          "choices": [
-            {
-              "id": "penyelenggaraan acara",
-              "en": "holding an event"
-            },
-            {
-              "id": "bunga prem",
-              "en": "plum blossom"
-            },
-            {
-              "id": "bukit kecil",
-              "en": "hill"
-            }
-          ],
-          "answer": 0,
-          "key": "four-360-l02"
+          "key": "four-346-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tabidachi"],
-          "jp": "旅立ち",
+          "words": ["tayori"],
+          "jp": "便り",
           "choices": [
             {
-              "id": "keberangkatan baru",
-              "en": "setting off on a journey"
+              "id": "kabar, surat",
+              "en": "news, tidings"
             },
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "kawasan permukiman",
+              "en": "residential area"
             },
             {
               "id": "hutan pinus",
@@ -2186,7 +2382,81 @@
             }
           ],
           "answer": 0,
-          "key": "four-355-l03"
+          "key": "four-341-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shinkan", "next-year"],
+          "trains": "to-no-koto-da",
+          "meaning": {
+            "id": "Menurut kabar, buku terbitan baru keluar tahun depan.",
+            "en": "Word has it the new publication comes out next year."
+          },
+          "tokens": ["新刊", "は", "来年", "でるとのことです"],
+          "distractors": ["丘"],
+          "key": "four-362-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shuppatsu-n2"],
+          "meaning": {
+            "id": "arah langkah masa depan",
+            "en": "future path"
+          },
+          "choices": ["進路", "住宅街", "桜色"],
+          "answer": 0,
+          "key": "four-363-l04"
+        },
+        {
+          "key": "four-379-l05",
+          "kind": "match",
+          "words": ["hyoushou", "enkai", "hakushu", "shikisai"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["oshii"],
+          "jp": "惜しい",
+          "choices": [
+            {
+              "id": "sayang sekali",
+              "en": "regrettable"
+            },
+            {
+              "id": "kawasan permukiman",
+              "en": "residential area"
+            },
+            {
+              "id": "hutan pinus",
+              "en": "pine grove"
+            }
+          ],
+          "answer": 0,
+          "key": "four-380-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["demukae"],
+          "jp": "出迎え",
+          "choices": [
+            {
+              "id": "menyambut kedatangan",
+              "en": "meeting on arrival"
+            },
+            {
+              "id": "kawasan permukiman",
+              "en": "residential area"
+            },
+            {
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
+            }
+          ],
+          "answer": 0,
+          "key": "four-382-l02"
         },
         {
           "kind": "drill",
@@ -2198,186 +2468,110 @@
             "en": "I heard the Yokohama article will run in a magazine."
           },
           "tokens": ["横浜", "の", "記事", "が", "雑誌", "に", "掲載", "されるとのことです"],
-          "distractors": ["梅"],
+          "distractors": ["地形"],
           "alternatives": [
             ["雑誌", "に", "横浜", "の", "記事", "が", "掲載", "されるとのことです"]
           ],
-          "key": "four-376-l06"
+          "key": "four-364-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["jushou"],
+          "words": ["miokuri"],
           "meaning": {
-            "id": "menerima penghargaan",
-            "en": "winning an award"
+            "id": "mengantar kepergian",
+            "en": "seeing someone off"
           },
-          "choices": ["受賞", "梅", "丘"],
+          "choices": ["見送り", "住宅街", "なみきみち"],
           "answer": 0,
-          "key": "four-377-l04"
-        },
-        {
-          "key": "four-394-l05",
-          "kind": "match",
-          "words": ["kiji", "houdou", "sekkyaku", "taiguu"]
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kangei"],
-          "jp": "歓迎",
-          "choices": [
-            {
-              "id": "penyambutan",
-              "en": "welcome"
-            },
-            {
-              "id": "bunga prem",
-              "en": "plum blossom"
-            },
-            {
-              "id": "jalan menanjak",
-              "en": "sloped road"
-            }
-          ],
-          "answer": 0,
-          "key": "four-395-l03"
+          "key": "four-365-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["enkai"],
-          "jp": "宴会",
+          "words": ["sakamichi"],
+          "jp": "坂道",
+          "choices": ["坂道", "住宅街", "りょくち"],
+          "answer": 0,
+          "key": "four-383-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shuppatsu-n2"],
+          "jp": "進路",
           "choices": [
             {
-              "id": "jamuan pesta",
-              "en": "banquet"
+              "id": "arah langkah masa depan",
+              "en": "future path"
             },
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "kawasan permukiman",
+              "en": "residential area"
             },
             {
-              "id": "jalan menanjak",
-              "en": "sloped road"
+              "id": "merah muda sakura",
+              "en": "cherry blossom pink"
             }
           ],
           "answer": 0,
-          "key": "four-397-l02"
+          "key": "four-385-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["company", "sekkyaku", "do-v", "keigo", "hitsuyou"],
-          "trains": "to-shitara",
+          "words": ["okyakusama", "sekkyaku", "practice-n", "every-day"],
+          "trains": "to-areba",
           "meaning": {
-            "id": "Andaikan melayani tamu di kantor, perlu bahasa hormat.",
-            "en": "Supposing you serve guests at work, use honorifics."
+            "id": "Kalau demi pelanggan, saya latihan melayani setiap hari.",
+            "en": "If it is for customers, I practice serving every day."
           },
           "tokens": [
-            "会社",
-            "で",
+            "お客様",
+            "のためとあれば、",
             "接客",
+            "の",
+            "れんしゅう",
             "を",
-            "する",
-            "としたら、",
-            "敬語",
-            "が",
-            "必要",
-            "です"
+            "毎日",
+            "します"
           ],
-          "distractors": ["松林"],
-          "key": "four-378-l06"
+          "distractors": ["しゅうへん"],
+          "key": "four-366-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kaisai"],
+          "words": ["demukae"],
           "meaning": {
-            "id": "penyelenggaraan acara",
-            "en": "holding an event"
+            "id": "menyambut kedatangan",
+            "en": "meeting on arrival"
           },
-          "choices": ["開催", "梅", "丘"],
+          "choices": ["出迎え", "住宅街", "なみきみち"],
           "answer": 0,
-          "key": "four-379-l04"
+          "key": "four-367-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sakurairo"],
-          "jp": "桜色",
-          "choices": ["桜色", "梅", "松林"],
-          "answer": 0,
-          "key": "four-398-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["jushou"],
-          "jp": "受賞",
+          "words": ["yukisaki"],
+          "jp": "行き先",
           "choices": [
             {
-              "id": "menerima penghargaan",
-              "en": "winning an award"
+              "id": "tempat tujuan",
+              "en": "destination"
             },
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "kawasan permukiman",
+              "en": "residential area"
             },
             {
-              "id": "bukit kecil",
-              "en": "hill"
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
             }
           ],
           "answer": 0,
-          "key": "four-400-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["taiguu", "shain", "doryoku"],
-          "trains": "to-shitara",
-          "meaning": {
-            "id": "Andaikan fasilitas membaik, semangat staf pun naik.",
-            "en": "Supposing benefits improve, staff effort rises too."
-          },
-          "tokens": ["待遇", "がよくなるとしたら、", "社員", "の", "努力", "もふえます"],
-          "distractors": ["松林"],
-          "key": "four-380-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["enkai"],
-          "meaning": {
-            "id": "jamuan pesta",
-            "en": "banquet"
-          },
-          "choices": ["宴会", "梅", "坂道"],
-          "answer": 0,
-          "key": "four-381-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hakushu"],
-          "jp": "拍手",
-          "choices": [
-            {
-              "id": "tepuk tangan",
-              "en": "applause"
-            },
-            {
-              "id": "bunga prem",
-              "en": "plum blossom"
-            },
-            {
-              "id": "lembah",
-              "en": "valley"
-            }
-          ],
-          "answer": 0,
-          "key": "four-402-l02"
+          "key": "four-387-l02"
         }
       ],
       "sessions": [
@@ -2386,31 +2580,31 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-354-l06",
-            "four-356-l02",
+            "four-340-l06",
+            "four-342-l02",
             "s4-write-a",
-            "four-358-l06",
+            "four-344-l06",
             "s4-write-a2",
-            "four-360-l02",
+            "four-346-l02",
             "s4-write-b2",
-            "four-355-l03"
+            "four-341-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-376-l06",
-            "four-377-l04",
-            "four-394-l05",
-            "four-395-l03",
-            "four-397-l02",
-            "four-378-l06",
-            "four-379-l04",
-            "four-398-l02j",
-            "four-400-l03",
-            "four-380-l06",
-            "four-381-l04",
-            "four-402-l02"
+            "four-362-l06",
+            "four-363-l04",
+            "four-379-l05",
+            "four-380-l03",
+            "four-382-l02",
+            "four-364-l06",
+            "four-365-l04",
+            "four-383-l02j",
+            "four-385-l03",
+            "four-366-l06",
+            "four-367-l04",
+            "four-387-l02"
           ]
         }
       ]
@@ -2440,28 +2634,97 @@
           "kind": "write",
           "target": "wa-betsu-toshite",
           "prompt": {
-            "id": "Katakan: terlepas dari waktu, aku pergi ke taman hutan pinus.",
-            "en": "Say: time aside, I will go to the pine grove park."
+            "id": "Katakan: terlepas dari lokasinya, taman hutan pinus itu sangat tenang.",
+            "en": "Say: location aside, the pine grove park is very quiet."
           },
           "accept": [
-            "^(?:じかん|時間)はべつとして(?:まつばやし|松林)の(?:こうえん|公園)へ(?:いきます|行きます)$"
+            "^(?:ばしょ|場所)はべつとして(?:まつばやし|松林)の(?:こうえん|公園)はとても(?:しずか|静か)です$"
           ],
-          "example": "時間はべつとして、松林の公園へ行きます",
-          "words": ["hours-time", "matsubayashi", "park", "go-masu"]
+          "example": "場所はべつとして、松林の公園はとても静かです",
+          "words": ["basho", "matsubayashi", "park", "quiet"]
         },
         {
           "key": "palm-write-b2",
           "kind": "write",
           "target": "wa-betsu-toshite",
           "prompt": {
-            "id": "Katakan: terlepas dari rasa, warna bunga prem sangat cantik.",
-            "en": "Say: taste aside, the color of plum blossoms is pretty."
+            "id": "Katakan: terlepas dari rasanya, warna buah prem sangat cantik.",
+            "en": "Say: taste aside, the color of plums is very pretty."
           },
           "accept": [
             "^(?:あじ|味)はべつとして(?:うめ|梅)の(?:いろ|色)はとても(?:きれい|綺麗)です$"
           ],
           "example": "味はべつとして、梅の色はとてもきれいです",
           "words": ["aji", "ume", "color", "pretty"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["safe-na", "hours-time", "kakunin"],
+          "trains": "to-areba",
+          "meaning": {
+            "id": "Kalau demi keselamatan, meski makan waktu saya akan periksa.",
+            "en": "If it is for safety, I check even if it takes time."
+          },
+          "tokens": ["安全", "のためとあれば、", "時間", "をかけても", "確認", "します"],
+          "distractors": ["しゅうへん"],
+          "key": "palm-406-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["miokuri"],
+          "jp": "見送り",
+          "choices": [
+            {
+              "id": "mengantar kepergian",
+              "en": "seeing someone off"
+            },
+            {
+              "id": "kawasan permukiman",
+              "en": "residential area"
+            },
+            {
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-409-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yukisaki"],
+          "meaning": {
+            "id": "tempat tujuan",
+            "en": "destination"
+          },
+          "choices": ["行き先", "住宅街", "なみきみち"],
+          "answer": 0,
+          "key": "palm-410-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ijuu"],
+          "jp": "いじゅう",
+          "choices": [
+            {
+              "id": "pindah menetap",
+              "en": "relocating, migration"
+            },
+            {
+              "id": "kawasan permukiman",
+              "en": "residential area"
+            },
+            {
+              "id": "ruang terbuka hijau",
+              "en": "green space"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-411-l02"
         },
         {
           "kind": "drill",
@@ -2473,134 +2736,77 @@
             "en": "Assuming inquiries are many, response staff is short."
           },
           "tokens": ["問い合わせ", "が", "多い", "とすると、", "対応", "の", "人", "がたりません"],
-          "distractors": ["桜色"],
-          "key": "palm-420-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kaisai"],
-          "jp": "開催",
-          "choices": [
-            {
-              "id": "penyelenggaraan acara",
-              "en": "holding an event"
-            },
-            {
-              "id": "bunga prem",
-              "en": "plum blossom"
-            },
-            {
-              "id": "bukit kecil",
-              "en": "hill"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-424-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hakushu"],
-          "meaning": {
-            "id": "tepuk tangan",
-            "en": "applause"
-          },
-          "choices": ["拍手", "梅", "谷"],
-          "answer": 0,
-          "key": "palm-425-l04"
+          "distractors": ["大通り"],
+          "key": "palm-407-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shikisai"],
-          "jp": "色彩",
+          "words": ["oodoori"],
+          "jp": "大通り",
+          "choices": ["大通り", "住宅街", "なみきみち"],
+          "answer": 0,
+          "key": "palm-412-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["demukae"],
+          "jp": "出迎え",
           "choices": [
             {
-              "id": "tata warna",
-              "en": "color, hue"
+              "id": "menyambut kedatangan",
+              "en": "meeting on arrival"
             },
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "kawasan permukiman",
+              "en": "residential area"
             },
             {
-              "id": "jalan menanjak",
-              "en": "sloped road"
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
             }
           ],
           "answer": 0,
-          "key": "palm-426-l02"
+          "key": "palm-413-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ijuu"],
+          "meaning": {
+            "id": "pindah menetap",
+            "en": "relocating, migration"
+          },
+          "choices": ["いじゅう", "住宅街", "りょくち"],
+          "answer": 0,
+          "key": "palm-414-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shouchi", "tomorrow", "keikaku", "begin-masu"],
+          "words": ["company", "shouchi", "tomorrow", "keikaku", "begin-masu"],
           "trains": "to-suru-to",
           "meaning": {
-            "id": "Kalau benar disetujui, rencana dimulai besok.",
-            "en": "Assuming it was agreed, the plan starts tomorrow."
+            "id": "Kalau benar perusahaan setuju, rencana dimulai besok.",
+            "en": "Assuming the company agreed, the plan starts tomorrow."
           },
-          "tokens": ["承知", "したとすると、", "明日", "から", "計画", "が", "始まります"],
-          "distractors": ["丘"],
-          "alternatives": [["承知", "したとすると、", "計画", "が", "明日", "から", "始まります"]],
-          "key": "palm-421-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["matsubayashi"],
-          "jp": "松林",
-          "choices": ["松林", "梅", "丘"],
-          "answer": 0,
-          "key": "palm-427-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["enkai"],
-          "jp": "宴会",
-          "choices": [
-            {
-              "id": "jamuan pesta",
-              "en": "banquet"
-            },
-            {
-              "id": "bunga prem",
-              "en": "plum blossom"
-            },
-            {
-              "id": "jalan menanjak",
-              "en": "sloped road"
-            }
+          "tokens": [
+            "会社",
+            "が",
+            "承知",
+            "したとすると、",
+            "明日",
+            "から",
+            "計画",
+            "が",
+            "始まります"
           ],
-          "answer": 0,
-          "key": "palm-428-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shikisai"],
-          "meaning": {
-            "id": "tata warna",
-            "en": "color, hue"
-          },
-          "choices": ["色彩", "梅", "坂道"],
-          "answer": 0,
-          "key": "palm-429-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["foreign", "go-v", "toshitara", "ikitaidesuka"],
-          "trains": "to-shitara",
-          "meaning": {
-            "id": "Seandainya pergi ke luar negeri, kamu mau ke mana?",
-            "en": "If you went abroad, where would you like to go?"
-          },
-          "tokens": ["外国", "に", "行く", "としたら、", "どこに", "行きたいですか"],
-          "distractors": ["桜色"],
-          "key": "palm-422-l06"
+          "distractors": ["地形"],
+          "alternatives": [
+            ["会社", "が", "承知", "したとすると、", "計画", "が", "明日", "から", "始まります"]
+          ],
+          "key": "palm-408-l06"
         }
       ],
       "sessions": [
@@ -2608,17 +2814,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-420-l06",
-            "palm-424-l03",
-            "palm-425-l04",
-            "palm-426-l02",
+            "palm-406-l06",
+            "palm-409-l03",
+            "palm-410-l04",
+            "palm-411-l02",
             "palm-write-b",
-            "palm-421-l06",
-            "palm-427-l02j",
-            "palm-428-l03",
+            "palm-407-l06",
+            "palm-412-l02j",
+            "palm-413-l03",
             "palm-write-b2",
-            "palm-429-l04",
-            "palm-422-l06"
+            "palm-414-l04",
+            "palm-408-l06"
           ]
         }
       ]
@@ -2636,22 +2842,22 @@
           "kind": "write",
           "target": "wo-nozoite",
           "prompt": {
-            "id": "Katakan: kecuali lembahnya, jalan Tokyo itu praktis.",
-            "en": "Say: except for the valley, Tokyo roads are handy."
+            "id": "Katakan: kecuali jalan raya utamanya, jalan di kota ini sempit.",
+            "en": "Say: except for the main street, the roads in this town are narrow."
           },
           "accept": [
-            "^(?:たに|谷)をのぞいて(?:とうきょう|東京)の(?:みち|道)は(?:べんり|便利)です$"
+            "^(?:おおどおり|大通り)をのぞいてこの(?:まち|町)の(?:みち|道)は(?:せまい|狭い)です$"
           ],
-          "example": "谷をのぞいて、東京の道は便利です",
-          "words": ["tani", "tokyo", "road", "convenient"]
+          "example": "大通りをのぞいて、この町の道はせまいです",
+          "words": ["oodoori", "town", "road", "narrow-a"]
         },
         {
           "key": "rev-write-b",
           "kind": "write",
           "target": "wa-betsu-toshite",
           "prompt": {
-            "id": "Katakan: terlepas dari rasa, warna bunga prem sangat cantik.",
-            "en": "Say: taste aside, the color of plum blossoms is pretty."
+            "id": "Katakan: terlepas dari rasanya, warna buah prem sangat cantik.",
+            "en": "Say: taste aside, the color of plums is very pretty."
           },
           "accept": [
             "^(?:あじ|味)はべつとして(?:うめ|梅)の(?:いろ|色)はとても(?:きれい|綺麗)です$"
@@ -2664,19 +2870,21 @@
           "kind": "write",
           "target": "wo-nozoite",
           "prompt": {
-            "id": "Katakan: kecuali jalan menanjak, jalan ini lebar.",
-            "en": "Say: except for the sloped road, this road is wide."
+            "id": "Katakan: kecuali jalan menanjaknya, jalan di kota ini lebar.",
+            "en": "Say: except for the sloped road, the roads in this town are wide."
           },
-          "accept": ["^(?:さかみち|坂道)をのぞいてこの(?:みち|道)は(?:ひろい|広い)です$"],
-          "example": "坂道をのぞいて、この道は広いです",
-          "words": ["sakamichi", "road", "wide-a"]
+          "accept": [
+            "^(?:さかみち|坂道)をのぞいてこの(?:まち|町)の(?:みち|道)は(?:ひろい|広い)です$"
+          ],
+          "example": "坂道をのぞいて、この町の道は広いです",
+          "words": ["sakamichi", "town", "road", "wide-a"]
         },
         {
           "key": "rev-write-b2",
           "kind": "write",
           "target": "wa-betsu-toshite",
           "prompt": {
-            "id": "Katakan: terlepas dari harga, aku suka baju warna sakura.",
+            "id": "Katakan: terlepas dari harganya, saya suka baju warna merah muda sakura.",
             "en": "Say: price aside, I like the cherry-pink clothes."
           },
           "accept": [
@@ -2688,136 +2896,65 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["sakamichi", "tani", "oka", "sakurairo", "matsubayashi", "ume"]
+          "words": ["sakamichi", "tani", "oka", "oodoori"]
+        },
+        {
+          "key": "rev-match-2",
+          "kind": "match",
+          "words": ["shuuhen", "chikei", "sakurairo", "matsubayashi"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["ume", "ryokuchi", "namikimichi", "juutakugai"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["denpa"],
+          "words": ["kikoku"],
           "meaning": {
-            "id": "penyebaran informasi",
-            "en": "propagation, spread"
+            "id": "pulang ke negara asal",
+            "en": "returning to one's country"
           },
-          "choices": ["伝播", "梅", "谷"],
+          "choices": ["帰国", "住宅街", "松林"],
           "answer": 0,
-          "key": "review-456-l04"
+          "key": "review-442-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["keiji"],
-          "jp": "掲示",
+          "words": ["hanabi-n2"],
+          "jp": "打ち上げ",
           "choices": [
             {
-              "id": "papan pengumuman",
-              "en": "notice, bulletin"
+              "id": "peluncuran; pesta penutup",
+              "en": "launch; wrap-up party"
             },
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "kawasan permukiman",
+              "en": "residential area"
             },
             {
-              "id": "merah muda sakura",
-              "en": "cherry blossom pink"
+              "id": "prem, bunga prem",
+              "en": "plum, plum blossom"
             }
           ],
           "answer": 0,
-          "key": "review-462-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["movie", "watch-v", "toshitara", "youga"],
-          "trains": "to-shitara",
-          "meaning": {
-            "id": "Seandainya nonton film, saya pilih film Barat.",
-            "en": "If I watched a movie, I would pick a western film."
-          },
-          "tokens": ["映画", "を", "見る", "としたら、", "洋画", "がいいです"],
-          "distractors": ["桜色"],
-          "key": "review-463-l06"
+          "key": "review-448-l02"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["denpa"],
-          "jp": "伝播",
+          "words": ["kikoku"],
+          "jp": "帰国",
           "choices": [
             {
-              "id": "penyebaran informasi",
-              "en": "propagation, spread"
+              "id": "pulang ke negara asal",
+              "en": "returning to one's country"
             },
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
-            },
-            {
-              "id": "lembah",
-              "en": "valley"
-            }
-          ],
-          "answer": 0,
-          "key": "review-458-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["keiji"],
-          "meaning": {
-            "id": "papan pengumuman",
-            "en": "notice, bulletin"
-          },
-          "choices": ["掲示", "梅", "桜色"],
-          "answer": 0,
-          "key": "review-460-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hakushu"],
-          "jp": "拍手",
-          "choices": [
-            {
-              "id": "tepuk tangan",
-              "en": "applause"
-            },
-            {
-              "id": "bunga prem",
-              "en": "plum blossom"
-            },
-            {
-              "id": "lembah",
-              "en": "valley"
-            }
-          ],
-          "answer": 0,
-          "key": "review-457-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["dokusha"],
-          "meaning": {
-            "id": "pembaca",
-            "en": "reader"
-          },
-          "choices": ["読者", "梅", "坂道"],
-          "answer": 0,
-          "key": "review-464-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["senden"],
-          "jp": "宣伝",
-          "choices": [
-            {
-              "id": "promosi, iklan",
-              "en": "publicity"
-            },
-            {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "kawasan permukiman",
+              "en": "residential area"
             },
             {
               "id": "hutan pinus",
@@ -2825,29 +2962,75 @@
             }
           ],
           "answer": 0,
-          "key": "review-469-l02"
+          "key": "review-444-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hanabi-n2"],
+          "meaning": {
+            "id": "peluncuran; pesta penutup",
+            "en": "launch; wrap-up party"
+          },
+          "choices": ["打ち上げ", "住宅街", "梅"],
+          "answer": 0,
+          "key": "review-446-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shikisai"],
-          "jp": "色彩",
+          "words": ["yukisaki"],
+          "jp": "行き先",
           "choices": [
             {
-              "id": "tata warna",
-              "en": "color, hue"
+              "id": "tempat tujuan",
+              "en": "destination"
             },
             {
-              "id": "bunga prem",
-              "en": "plum blossom"
+              "id": "kawasan permukiman",
+              "en": "residential area"
             },
             {
-              "id": "jalan menanjak",
-              "en": "sloped road"
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
             }
           ],
           "answer": 0,
-          "key": "review-461-l03"
+          "key": "review-443-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["okurimono"],
+          "meaning": {
+            "id": "bingkisan, hadiah",
+            "en": "gift"
+          },
+          "choices": ["贈り物", "住宅街", "りょくち"],
+          "answer": 0,
+          "key": "review-449-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["seidai"],
+          "jp": "せいだい",
+          "choices": [
+            {
+              "id": "meriah, megah",
+              "en": "grand, splendid"
+            },
+            {
+              "id": "kawasan permukiman",
+              "en": "residential area"
+            },
+            {
+              "id": "jalan berpohon sejajar",
+              "en": "tree-lined street"
+            }
+          ],
+          "answer": 0,
+          "key": "review-454-l02"
         }
       ],
       "sessions": [
@@ -2856,18 +3039,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-456-l04",
-            "review-462-l02",
-            "review-463-l06",
+            "review-442-l04",
+            "review-448-l02",
             "rev-write-b",
-            "review-458-l02",
-            "review-460-l04",
+            "rev-match-2",
+            "review-444-l02",
+            "review-446-l04",
             "rev-write-a2",
-            "review-457-l03",
-            "review-464-l04",
+            "rev-match-3",
+            "review-443-l03",
             "rev-write-b2",
-            "review-469-l02",
-            "review-461-l03"
+            "review-449-l04",
+            "review-454-l02"
           ]
         }
       ]

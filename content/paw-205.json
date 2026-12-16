@@ -52,6 +52,15 @@
       "spellings": ["検証"]
     },
     {
+      "key": "jikken",
+      "jp": "じっけん",
+      "meaning": {
+        "id": "eksperimen",
+        "en": "experiment"
+      },
+      "spellings": ["実験"]
+    },
+    {
       "key": "bunseki",
       "jp": "ぶんせき",
       "meaning": {
@@ -61,13 +70,49 @@
       "spellings": ["分析"]
     },
     {
-      "key": "jikken",
-      "jp": "じっけん",
+      "key": "daigakuin",
+      "jp": "だいがくいん",
       "meaning": {
-        "id": "eksperimen",
-        "en": "experiment"
+        "id": "pascasarjana",
+        "en": "graduate school"
       },
-      "spellings": ["実験"]
+      "spellings": ["大学院"]
+    },
+    {
+      "key": "gakusha",
+      "jp": "がくしゃ",
+      "meaning": {
+        "id": "cendekiawan, ilmuwan",
+        "en": "scholar"
+      },
+      "spellings": ["学者"]
+    },
+    {
+      "key": "kansatsu",
+      "jp": "かんさつ",
+      "meaning": {
+        "id": "pengamatan",
+        "en": "observation"
+      },
+      "spellings": ["観察"]
+    },
+    {
+      "key": "teigi",
+      "jp": "ていぎ",
+      "meaning": {
+        "id": "definisi",
+        "en": "definition"
+      },
+      "spellings": ["定義"]
+    },
+    {
+      "key": "suisoku",
+      "jp": "すいそく",
+      "meaning": {
+        "id": "dugaan, perkiraan",
+        "en": "conjecture, guess"
+      },
+      "spellings": ["推測"]
     }
   ],
   "carriers": [
@@ -127,10 +172,13 @@
       },
       "cards": [
         {
-          "words": ["kougi", "kasetsu"]
+          "words": ["kougi", "kasetsu", "kenshou"]
         },
         {
           "words": ["gakkai", "riron"]
+        },
+        {
+          "words": ["jikken"]
         },
         {
           "pattern": "to-iu-wake-da",
@@ -151,11 +199,11 @@
             },
             {
               "pattern": "to-iu-wake-da",
-              "words": ["kasetsu", "shirabeta", "gen-in", "understand-v"],
-              "jp": "仮説を調べたので、原因が分かるというわけです",
+              "words": ["kasetsu", "kenshou", "gen-in"],
+              "jp": "仮説を検証したので、原因がわかったというわけです",
               "meaning": {
-                "id": "Karena hipotesis dicek, artinya penyebabnya jadi paham.",
-                "en": "Checking the hypothesis means we understand the cause."
+                "id": "Karena hipotesis diverifikasi, penyebabnya terungkap.",
+                "en": "Verifying the hypothesis means the cause became clear."
               }
             }
           ],
@@ -185,14 +233,14 @@
           "kind": "write",
           "target": "to-iu-wake-da",
           "prompt": {
-            "id": "Katakan: karena hipotesis dicek, artinya penyebabnya jadi paham.",
-            "en": "Say: checking the hypothesis means we understand the cause."
+            "id": "Katakan: karena hipotesis diverifikasi, penyebabnya terungkap.",
+            "en": "Say: verifying the hypothesis means the cause became clear."
           },
           "accept": [
-            "^(?:かせつ|仮説)を(?:しらべた|調べた)ので(?:げんいん|原因)が(?:わかる|分かる)というわけです$"
+            "^(?:かせつ|仮説)を(?:けんしょう|検証)したので(?:げんいん|原因)がわかったというわけです$"
           ],
-          "example": "仮説を調べたので、原因が分かるというわけです",
-          "words": ["kasetsu", "shirabeta", "gen-in", "understand-v"]
+          "example": "仮説を検証したので、原因がわかったというわけです",
+          "words": ["kasetsu", "kenshou", "gen-in"]
         },
         {
           "key": "s1-write-3",
@@ -211,7 +259,7 @@
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["kougi", "kasetsu", "gakkai", "riron"]
+          "words": ["kougi", "kasetsu", "gakkai", "riron", "kenshou", "jikken"]
         },
         {
           "kind": "drill",
@@ -224,12 +272,12 @@
               "en": "lecture"
             },
             {
-              "id": "hipotesis",
-              "en": "hypothesis"
+              "id": "verifikasi",
+              "en": "verification"
             },
             {
-              "id": "tumbuhan",
-              "en": "plants"
+              "id": "hipotesis",
+              "en": "hypothesis"
             }
           ],
           "answer": 0,
@@ -246,12 +294,12 @@
               "en": "hypothesis"
             },
             {
-              "id": "kuliah",
-              "en": "lecture"
+              "id": "verifikasi",
+              "en": "verification"
             },
             {
-              "id": "tumbuhan",
-              "en": "plants"
+              "id": "kuliah",
+              "en": "lecture"
             }
           ],
           "answer": 0,
@@ -259,79 +307,55 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["saisei"],
-          "meaning": {
-            "id": "daur ulang, pemulihan",
-            "en": "recycling, regeneration"
-          },
-          "choices": ["再生", "仮説", "排出"],
+          "type": "L03",
+          "words": ["kenshou"],
+          "jp": "検証",
+          "choices": [
+            {
+              "id": "verifikasi",
+              "en": "verification"
+            },
+            {
+              "id": "hipotesis",
+              "en": "hypothesis"
+            },
+            {
+              "id": "kuliah",
+              "en": "lecture"
+            }
+          ],
           "answer": 0,
-          "key": "one-05-l04"
+          "key": "one-05-l03"
         },
         {
-          "key": "one-06-l05",
+          "key": "one-07-l05",
           "kind": "match",
-          "words": ["hozen", "shigen", "shizen", "saisei"]
+          "words": ["kougi", "kasetsu", "kenshou"]
         },
         {
           "kind": "drill",
-          "type": "L09",
+          "type": "L04",
+          "words": ["kougi"],
+          "meaning": {
+            "id": "kuliah",
+            "en": "lecture"
+          },
+          "choices": ["講義", "検証", "仮説"],
+          "answer": 0,
+          "key": "one-02-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["ondanka", "summer", "tokyo", "hot-weather"],
           "trains": "yue-ni",
           "meaning": {
             "id": "Oleh karena pemanasan global, musim panas Tokyo amat terik.",
             "en": "Due to global warming, summer in Tokyo is very hot."
           },
-          "before": "おんだんか",
-          "after": "、夏の東京はとても暑いです",
-          "choices": ["ゆえに", "ついでに", "たびに"],
-          "answer": 0,
-          "key": "one-13-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kasetsu"],
-          "jp": "仮説",
-          "choices": [
-            {
-              "id": "hipotesis",
-              "en": "hypothesis"
-            },
-            {
-              "id": "kuliah",
-              "en": "lecture"
-            },
-            {
-              "id": "tumbuhan",
-              "en": "plants"
-            }
-          ],
-          "answer": 0,
-          "key": "one-09-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kougi"],
-          "jp": "講義",
-          "choices": [
-            {
-              "id": "kuliah",
-              "en": "lecture"
-            },
-            {
-              "id": "hipotesis",
-              "en": "hypothesis"
-            },
-            {
-              "id": "tumbuhan",
-              "en": "plants"
-            }
-          ],
-          "answer": 0,
-          "key": "one-10-l02"
+          "tokens": ["おんだんか", "ゆえに、", "夏", "の", "東京", "はとても", "暑い", "です"],
+          "distractors": ["まるのうち"],
+          "key": "one-08-l06"
         },
         {
           "kind": "drill",
@@ -344,9 +368,83 @@
           },
           "before": "寒いひは、温泉に入る",
           "after": "",
-          "choices": ["にかぎります", "くせに", "ついでに"],
+          "choices": ["にかぎります", "せいです", "わけがない"],
           "answer": 0,
-          "key": "one-18-l09"
+          "key": "one-14-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kasetsu"],
+          "meaning": {
+            "id": "hipotesis",
+            "en": "hypothesis"
+          },
+          "choices": ["仮説", "検証", "講義"],
+          "answer": 0,
+          "key": "one-04-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shigen", "fusoku", "saisei", "gijutsu", "taisetsu"],
+          "trains": "yue-ni",
+          "meaning": {
+            "id": "Oleh karena kekurangan sumber daya, teknologi daur ulang menjadi penting.",
+            "en": "Due to the shortage of resources, recycling technology is important."
+          },
+          "tokens": ["資源", "の", "不足", "ゆえに、", "再生", "の", "技術", "が", "大切", "です"],
+          "distractors": ["講義"],
+          "key": "one-13-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kenshou"],
+          "meaning": {
+            "id": "verifikasi",
+            "en": "verification"
+          },
+          "choices": ["検証", "仮説", "講義"],
+          "answer": 0,
+          "key": "one-06-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["ondanka", "summer", "tokyo", "hot-weather"],
+          "trains": "yue-ni",
+          "meaning": {
+            "id": "Oleh karena pemanasan global, musim panas Tokyo amat terik.",
+            "en": "Due to global warming, summer in Tokyo is very hot."
+          },
+          "before": "おんだんか",
+          "after": "、夏の東京はとても暑いです",
+          "choices": ["ゆえに", "にくらべて", "にしては"],
+          "answer": 0,
+          "key": "one-09-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["saisei"],
+          "jp": "再生",
+          "choices": [
+            {
+              "id": "daur ulang, pemulihan",
+              "en": "recycling, regeneration"
+            },
+            {
+              "id": "verifikasi",
+              "en": "verification"
+            },
+            {
+              "id": "tumbuhan",
+              "en": "plants"
+            }
+          ],
+          "answer": 0,
+          "key": "one-21-l02"
         },
         {
           "kind": "drill",
@@ -363,12 +461,12 @@
               "en": "theory"
             },
             {
-              "id": "hipotesis",
-              "en": "hypothesis"
+              "id": "verifikasi",
+              "en": "verification"
             }
           ],
           "answer": 0,
-          "key": "one-29-l03"
+          "key": "one-33-l03"
         },
         {
           "kind": "drill",
@@ -385,70 +483,59 @@
               "en": "academic society"
             },
             {
-              "id": "hipotesis",
-              "en": "hypothesis"
+              "id": "verifikasi",
+              "en": "verification"
             }
           ],
           "answer": 0,
-          "key": "one-30-l02"
+          "key": "one-35-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
+          "words": ["saisei"],
+          "meaning": {
+            "id": "daur ulang, pemulihan",
+            "en": "recycling, regeneration"
+          },
+          "choices": ["再生", "理論", "しょくぶつえん"],
+          "answer": 0,
+          "key": "one-52-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["kougi"],
-          "meaning": {
-            "id": "kuliah",
-            "en": "lecture"
-          },
-          "choices": ["講義", "理論", "学会"],
-          "answer": 0,
-          "key": "one-45-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ondanka", "summer", "tokyo", "hot-weather"],
-          "trains": "yue-ni",
-          "meaning": {
-            "id": "Oleh karena pemanasan global, musim panas Tokyo amat terik.",
-            "en": "Due to global warming, summer in Tokyo is very hot."
-          },
-          "tokens": ["おんだんか", "ゆえに、", "夏", "の", "東京", "はとても", "暑い", "です"],
-          "distractors": ["理論"],
-          "key": "one-31-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["minna", "doryoku", "kankyou", "pretty", "naru-masu"],
-          "trains": "shidai-de",
-          "meaning": {
-            "id": "Tergantung usaha semua orang, lingkungan bisa jadi bersih.",
-            "en": "Depending on everyone effort, the environment gets clean."
-          },
-          "before": "皆の努力",
-          "after": "、環境はきれいになります",
-          "choices": ["しだいで", "くせに", "ついでに"],
-          "answer": 0,
-          "key": "one-44-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["university", "kougi", "owatta", "tomorrow", "day-off"],
-          "trains": "to-iu-wake-da",
-          "jp": "大学の講義が終わったので、明日は休みというわけです",
-          "meaning": {
-            "id": "Karena kuliah universitas usai, berarti besok libur.",
-            "en": "University lectures ended, so tomorrow is a day off."
-          },
-          "decoys": [
+          "jp": "講義",
+          "choices": [
+            {
+              "id": "kuliah",
+              "en": "lecture"
+            },
             {
               "id": "teori",
               "en": "theory"
+            },
+            {
+              "id": "konferensi ilmiah",
+              "en": "academic society"
             }
           ],
-          "key": "one-32-l06j"
+          "answer": 0,
+          "key": "one-37-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kasetsu", "kenshou", "gen-in"],
+          "trains": "to-iu-wake-da",
+          "meaning": {
+            "id": "Karena hipotesis diverifikasi, penyebabnya terungkap.",
+            "en": "Verifying the hypothesis means the cause became clear."
+          },
+          "tokens": ["仮説", "を", "検証", "したので、", "原因", "がわかったというわけです"],
+          "distractors": ["専門"],
+          "key": "one-40-l06"
         },
         {
           "kind": "drill",
@@ -457,109 +544,13 @@
           "trains": "kara-mireba",
           "meaning": {
             "id": "Dilihat dari orang asing, undang-undang Jepang itu menarik.",
-            "en": "From a foreigner view, Japanese law is interesting."
+            "en": "From a foreigner's view, Japanese law is interesting."
           },
           "before": "外国人",
           "after": "、にほんの法律は面白いです",
-          "choices": ["からみれば", "くせに", "ついでに"],
+          "choices": ["からみれば", "にくらべて", "にそって"],
           "answer": 0,
-          "key": "one-47-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shigen", "hozen", "saisei", "gijutsu", "taisetsu"],
-          "trains": "yue-ni",
-          "meaning": {
-            "id": "Oleh karena pelestarian sumber daya, daur ulang penting.",
-            "en": "For resource preservation, recycling technology matters."
-          },
-          "tokens": ["資源", "の", "保全", "ゆえに、", "再生", "の", "技術", "が", "大切", "です"],
-          "distractors": ["まるのうち"],
-          "key": "one-33-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["cold-weather", "hi-day", "onsen", "enter-v"],
-          "trains": "ni-kagiru",
-          "meaning": {
-            "id": "Di hari dingin, paling mantap memang berendam onsen.",
-            "en": "On a cold day, nothing beats soaking in a hot spring."
-          },
-          "tokens": ["寒い", "ひ", "は、", "温泉", "に", "入る", "にかぎります"],
-          "distractors": ["学会"],
-          "key": "one-60-l06"
-        },
-        {
-          "key": "one-72-l05",
-          "kind": "match",
-          "words": ["kasetsu", "gakkai", "riron"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kasetsu", "shirabeta", "gen-in", "understand-v"],
-          "trains": "to-iu-wake-da",
-          "jp": "仮説を調べたので、原因が分かるというわけです",
-          "meaning": {
-            "id": "Karena hipotesis dicek, artinya penyebabnya jadi paham.",
-            "en": "Checking the hypothesis means we understand the cause."
-          },
-          "decoys": [
-            {
-              "id": "teori",
-              "en": "theory"
-            }
-          ],
-          "key": "one-61-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["saisei"],
-          "jp": "再生",
-          "choices": [
-            {
-              "id": "daur ulang, pemulihan",
-              "en": "recycling, regeneration"
-            },
-            {
-              "id": "teori",
-              "en": "theory"
-            },
-            {
-              "id": "penghapusan data",
-              "en": "deletion, removal"
-            }
-          ],
-          "answer": 0,
-          "key": "one-74-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["haishutsu", "every-day", "setsuden"],
-          "trains": "ni-kagiru",
-          "meaning": {
-            "id": "Untuk menekan emisi, paling mantap hemat listrik tiap hari.",
-            "en": "To cut emissions, nothing beats saving power daily."
-          },
-          "tokens": ["排出", "をへらすには、", "毎日", "の", "節電", "にかぎります"],
-          "distractors": ["講義"],
-          "key": "one-62-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kasetsu"],
-          "meaning": {
-            "id": "hipotesis",
-            "en": "hypothesis"
-          },
-          "choices": ["仮説", "理論", "学会"],
-          "answer": 0,
-          "key": "one-75-l04"
+          "key": "one-51-l09"
         },
         {
           "kind": "drill",
@@ -573,47 +564,49 @@
           },
           "decoys": [
             {
-              "id": "teori",
-              "en": "theory"
+              "id": "konferensi ilmiah",
+              "en": "academic society"
             }
           ],
-          "key": "one-63-l06j"
+          "key": "one-41-l06j"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["saisei"],
-          "jp": "再生",
-          "choices": [
-            {
-              "id": "daur ulang, pemulihan",
-              "en": "recycling, regeneration"
-            },
-            {
-              "id": "teori",
-              "en": "theory"
-            },
-            {
-              "id": "penghapusan data",
-              "en": "deletion, removal"
-            }
-          ],
+          "type": "L04",
+          "words": ["gakkai"],
+          "meaning": {
+            "id": "konferensi ilmiah",
+            "en": "academic society"
+          },
+          "choices": ["学会", "理論", "検証"],
           "answer": 0,
-          "key": "one-76-l02"
+          "key": "one-34-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["riron"],
+          "meaning": {
+            "id": "teori",
+            "en": "theory"
+          },
+          "choices": ["理論", "学会", "検証"],
+          "answer": 0,
+          "key": "one-36-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["riron"],
-          "jp": "理論",
+          "words": ["jikken"],
+          "jp": "じっけん",
           "choices": [
+            {
+              "id": "eksperimen",
+              "en": "experiment"
+            },
             {
               "id": "teori",
               "en": "theory"
-            },
-            {
-              "id": "konferensi ilmiah",
-              "en": "academic society"
             },
             {
               "id": "hipotesis",
@@ -621,7 +614,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-79-l03"
+          "key": "one-65-l03"
         },
         {
           "kind": "drill",
@@ -631,60 +624,163 @@
             "id": "pemanasan global",
             "en": "global warming"
           },
-          "choices": ["おんだんか", "理論", "さくじょ"],
+          "choices": ["おんだんか", "じっけん", "講義"],
           "answer": 0,
-          "key": "one-80-l04"
+          "key": "one-82-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["gakkai"],
-          "jp": "学会",
+          "words": ["kenshou"],
+          "jp": "検証",
           "choices": [
             {
-              "id": "konferensi ilmiah",
-              "en": "academic society"
+              "id": "verifikasi",
+              "en": "verification"
+            },
+            {
+              "id": "eksperimen",
+              "en": "experiment"
             },
             {
               "id": "teori",
               "en": "theory"
-            },
-            {
-              "id": "hipotesis",
-              "en": "hypothesis"
             }
           ],
           "answer": 0,
-          "key": "one-81-l02"
+          "key": "one-83-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["haiki"],
-          "jp": "廃棄",
-          "choices": [
-            {
-              "id": "pembuangan limbah",
-              "en": "disposal"
-            },
-            {
-              "id": "teori",
-              "en": "theory"
-            },
+          "type": "L06",
+          "words": ["university", "kougi", "owatta", "tomorrow", "day-off"],
+          "trains": "to-iu-wake-da",
+          "meaning": {
+            "id": "Karena kuliah universitas usai, berarti besok libur.",
+            "en": "University lectures ended, so tomorrow is a day off."
+          },
+          "tokens": [
+            "大学",
+            "の",
+            "講義",
+            "が",
+            "終わった",
+            "ので、",
+            "明日",
+            "は",
+            "休み",
+            "というわけです"
+          ],
+          "distractors": ["学会"],
+          "key": "one-66-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["rule-n", "kennin", "mondai"],
+          "trains": "ue-de-wa",
+          "meaning": {
+            "id": "Menurut aturan, rangkap jabatan tidak ada masalah.",
+            "en": "Under the rules, a concurrent post is no problem."
+          },
+          "before": "ルールの",
+          "after": "、兼任は問題がありません",
+          "choices": ["うえでは", "わりに", "かわりに"],
+          "answer": 0,
+          "key": "one-80-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["cold-weather", "hi-day", "onsen", "enter-v"],
+          "trains": "ni-kagiru",
+          "meaning": {
+            "id": "Di hari dingin, paling mantap memang berendam onsen.",
+            "en": "On a cold day, nothing beats soaking in a hot spring."
+          },
+          "tokens": ["寒い", "ひ", "は、", "温泉", "に", "入る", "にかぎります"],
+          "distractors": ["検証"],
+          "key": "one-68-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["jikken"],
+          "meaning": {
+            "id": "eksperimen",
+            "en": "experiment"
+          },
+          "choices": ["じっけん", "理論", "仮説"],
+          "answer": 0,
+          "key": "one-87-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["university", "kougi", "owatta", "tomorrow", "day-off"],
+          "trains": "to-iu-wake-da",
+          "jp": "大学の講義が終わったので、明日は休みというわけです",
+          "meaning": {
+            "id": "Karena kuliah universitas usai, berarti besok libur.",
+            "en": "University lectures ended, so tomorrow is a day off."
+          },
+          "decoys": [
             {
               "id": "konferensi ilmiah",
               "en": "academic society"
             }
           ],
+          "key": "one-67-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ondanka"],
+          "jp": "おんだんか",
+          "choices": [
+            {
+              "id": "pemanasan global",
+              "en": "global warming"
+            },
+            {
+              "id": "eksperimen",
+              "en": "experiment"
+            },
+            {
+              "id": "kuliah",
+              "en": "lecture"
+            }
+          ],
           "answer": 0,
-          "key": "one-89-l03"
+          "key": "one-88-l02"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["kougi", "kasetsu"]
+              "words": ["kougi", "kasetsu", "kenshou"]
+            }
+          ],
+          "exercises": [
+            "one-01-l03",
+            "one-03-l02",
+            "one-05-l03",
+            "one-07-l05",
+            "one-02-l04",
+            "one-08-l06",
+            "one-14-l09",
+            "one-04-l04",
+            "one-13-l06",
+            "one-06-l04",
+            "one-09-l09",
+            "one-21-l02"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["gakkai", "riron"]
             },
             {
               "pattern": "to-iu-wake-da",
@@ -705,11 +801,11 @@
                 },
                 {
                   "pattern": "to-iu-wake-da",
-                  "words": ["kasetsu", "shirabeta", "gen-in", "understand-v"],
-                  "jp": "仮説を調べたので、原因が分かるというわけです",
+                  "words": ["kasetsu", "kenshou", "gen-in"],
+                  "jp": "仮説を検証したので、原因がわかったというわけです",
                   "meaning": {
-                    "id": "Karena hipotesis dicek, artinya penyebabnya jadi paham.",
-                    "en": "Checking the hypothesis means we understand the cause."
+                    "id": "Karena hipotesis diverifikasi, penyebabnya terungkap.",
+                    "en": "Verifying the hypothesis means the cause became clear."
                   }
                 }
               ],
@@ -720,52 +816,37 @@
             }
           ],
           "exercises": [
-            "one-01-l03",
-            "one-03-l02",
-            "one-05-l04",
-            "one-06-l05",
+            "one-33-l03",
+            "one-35-l02",
+            "one-52-l04",
+            "one-37-l02",
             "s1-write-1",
-            "one-13-l09",
-            "one-09-l03",
+            "one-40-l06",
+            "one-51-l09",
+            "one-41-l06j",
+            "one-34-l04",
             "s1-write-2",
-            "one-10-l02",
-            "one-18-l09"
+            "one-36-l04"
           ]
         },
         {
           "cards": [
             {
-              "words": ["gakkai", "riron"]
+              "words": ["jikken"]
             }
           ],
           "exercises": [
-            "one-29-l03",
-            "one-30-l02",
+            "one-65-l03",
             "s1-match-1",
-            "one-45-l04",
+            "one-82-l04",
+            "one-83-l02",
             "s1-write-3",
-            "one-31-l06",
-            "one-44-l09",
-            "one-32-l06j",
-            "one-47-l09",
-            "one-33-l06"
-          ]
-        },
-        {
-          "cards": [],
-          "exercises": [
-            "one-60-l06",
-            "one-72-l05",
-            "one-61-l06j",
-            "one-74-l03",
-            "one-62-l06",
-            "one-75-l04",
-            "one-63-l06j",
-            "one-76-l02",
-            "one-79-l03",
-            "one-80-l04",
-            "one-81-l02",
-            "one-89-l03"
+            "one-66-l06",
+            "one-80-l09",
+            "one-68-l06",
+            "one-87-l04",
+            "one-67-l06j",
+            "one-88-l02"
           ]
         }
       ]
@@ -778,26 +859,29 @@
       },
       "cards": [
         {
-          "words": ["jikken", "kenshou"]
+          "words": ["bunseki", "daigakuin"]
         },
         {
-          "words": ["bunseki"]
+          "words": ["gakusha", "kansatsu", "teigi"]
+        },
+        {
+          "words": ["suisoku"]
         },
         {
           "pattern": "to-iu-wake-dewa-nai",
           "title": "〜というわけではない",
           "body": {
-            "id": "Tak paham: 分からない[というわけではない]\nSelesai: 完成[というわけではない]",
-            "en": "Not know: 分からない[というわけではない]\nDone: 完成[というわけではない]"
+            "id": "Tak paham: 分からない[というわけではない]\nSelesai: 完成した[というわけではない]",
+            "en": "Not know: 分からない[というわけではない]\nDone: 完成した[というわけではない]"
           },
           "examples": [
             {
               "pattern": "to-iu-wake-dewa-nai",
               "words": ["jikken", "seikou", "riron", "kansei"],
-              "jp": "じっけんがせいこうしたからといって、理論が完成というわけではありません",
+              "jp": "じっけんがせいこうしたからといって、理論が完成したというわけではありません",
               "meaning": {
                 "id": "Meski eksperimen berhasil, bukan berarti teorinya tuntas.",
-                "en": "Even if the experiment worked, the theory is not done."
+                "en": "Even if the test worked, the theory is not finished yet."
               }
             },
             {
@@ -806,7 +890,7 @@
               "jp": "講義が難しいからといって、分からないというわけではありません",
               "meaning": {
                 "id": "Meskipun kuliahnya sulit, bukan berarti tidak bisa paham.",
-                "en": "Just because the lecture is hard does not mean I fail."
+                "en": "A hard lecture does not mean it is impossible to understand."
               }
             }
           ],
@@ -823,12 +907,12 @@
           "target": "to-iu-wake-dewa-nai",
           "prompt": {
             "id": "Katakan: meski eksperimen berhasil, bukan berarti teorinya tuntas.",
-            "en": "Say: even if the experiment worked, the theory is not done."
+            "en": "Say: even if the test worked, the theory is not finished yet."
           },
           "accept": [
-            "^(?:じっけん|実験)が(?:せいこう|成功)したからといって(?:りろん|理論)が(?:かんせい|完成)というわけではありません$"
+            "^(?:じっけん|実験)が(?:せいこう|成功)したからといって(?:りろん|理論)が(?:かんせい|完成)したというわけではありません$"
           ],
-          "example": "じっけんがせいこうしたからといって、理論が完成というわけではありません",
+          "example": "じっけんがせいこうしたからといって、理論が完成したというわけではありません",
           "words": ["jikken", "seikou", "riron", "kansei"]
         },
         {
@@ -837,7 +921,7 @@
           "target": "to-iu-wake-dewa-nai",
           "prompt": {
             "id": "Katakan: meskipun kuliahnya sulit, bukan berarti tidak bisa paham.",
-            "en": "Say: just because the lecture is hard does not mean I fail."
+            "en": "Say: A hard lecture does not mean it is impossible to understand."
           },
           "accept": [
             "^(?:こうぎ|講義)が(?:むずかしい|難しい)からといって(?:わからない|分からない)というわけではありません$"
@@ -862,124 +946,7 @@
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["kenshou", "bunseki", "jikken"]
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["jikken"],
-          "jp": "じっけん",
-          "choices": [
-            {
-              "id": "eksperimen",
-              "en": "experiment"
-            },
-            {
-              "id": "verifikasi",
-              "en": "verification"
-            },
-            {
-              "id": "hipotesis",
-              "en": "hypothesis"
-            }
-          ],
-          "answer": 0,
-          "key": "two-116-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kenshou"],
-          "jp": "検証",
-          "choices": [
-            {
-              "id": "verifikasi",
-              "en": "verification"
-            },
-            {
-              "id": "eksperimen",
-              "en": "experiment"
-            },
-            {
-              "id": "teori",
-              "en": "theory"
-            }
-          ],
-          "answer": 0,
-          "key": "two-118-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["gakkai"],
-          "meaning": {
-            "id": "konferensi ilmiah",
-            "en": "academic society"
-          },
-          "choices": ["学会", "検証", "じっけん"],
-          "answer": 0,
-          "key": "two-120-l04"
-        },
-        {
-          "key": "two-121-l05",
-          "kind": "match",
-          "words": ["kasetsu", "gakkai", "riron", "jikken"]
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kenshou"],
-          "meaning": {
-            "id": "verifikasi",
-            "en": "verification"
-          },
-          "choices": ["検証", "じっけん", "理論"],
-          "answer": 0,
-          "key": "two-119-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["jikken"],
-          "jp": "じっけん",
-          "choices": [
-            {
-              "id": "eksperimen",
-              "en": "experiment"
-            },
-            {
-              "id": "verifikasi",
-              "en": "verification"
-            },
-            {
-              "id": "hipotesis",
-              "en": "hypothesis"
-            }
-          ],
-          "answer": 0,
-          "key": "two-124-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ondanka"],
-          "jp": "おんだんか",
-          "choices": [
-            {
-              "id": "pemanasan global",
-              "en": "global warming"
-            },
-            {
-              "id": "verifikasi",
-              "en": "verification"
-            },
-            {
-              "id": "kuliah",
-              "en": "lecture"
-            }
-          ],
-          "answer": 0,
-          "key": "two-127-l03"
+          "words": ["bunseki", "daigakuin", "gakusha", "kansatsu", "teigi", "suisoku"]
         },
         {
           "kind": "drill",
@@ -992,8 +959,8 @@
               "en": "analysis"
             },
             {
-              "id": "verifikasi",
-              "en": "verification"
+              "id": "pascasarjana",
+              "en": "graduate school"
             },
             {
               "id": "eksperimen",
@@ -1001,72 +968,371 @@
             }
           ],
           "answer": 0,
-          "key": "two-144-l03"
+          "key": "two-110-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["daigakuin"],
+          "jp": "大学院",
+          "choices": [
+            {
+              "id": "pascasarjana",
+              "en": "graduate school"
+            },
+            {
+              "id": "analisis",
+              "en": "analysis"
+            },
+            {
+              "id": "konferensi ilmiah",
+              "en": "academic society"
+            }
+          ],
+          "answer": 0,
+          "key": "two-112-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kasetsu"],
+          "jp": "仮説",
+          "choices": [
+            {
+              "id": "hipotesis",
+              "en": "hypothesis"
+            },
+            {
+              "id": "pascasarjana",
+              "en": "graduate school"
+            },
+            {
+              "id": "analisis",
+              "en": "analysis"
+            }
+          ],
+          "answer": 0,
+          "key": "two-114-l03"
+        },
+        {
+          "key": "two-115-l05",
+          "kind": "match",
+          "words": ["gakkai", "riron", "jikken", "bunseki"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["jikken"],
+          "words": ["bunseki"],
           "meaning": {
-            "id": "eksperimen",
-            "en": "experiment"
+            "id": "analisis",
+            "en": "analysis"
           },
-          "choices": ["じっけん", "分析", "学会"],
+          "choices": ["分析", "大学院", "じっけん"],
           "answer": 0,
-          "key": "two-158-l04"
+          "key": "two-111-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tsukareta", "toki", "shokubutsu", "park", "walk-v"],
+          "words": ["gomi", "haishutsu", "saisei"],
           "trains": "ni-kagiru",
           "meaning": {
-            "id": "Saat lelah, paling mantap jalan santai di taman tumbuhan.",
-            "en": "When tired, nothing beats walking in a plant park."
+            "id": "Untuk mengurangi pembuangan sampah, paling mantap memang daur ulang.",
+            "en": "To reduce waste discharge, nothing beats recycling."
           },
-          "tokens": [
-            "疲れた",
-            "時",
-            "は、",
-            "しょくぶつ",
-            "の",
-            "公園",
-            "を",
-            "歩く",
-            "にかぎります"
-          ],
+          "tokens": ["ごみ", "の", "排出", "をへらすには、", "再生", "にかぎります"],
           "distractors": ["学会"],
-          "key": "two-145-l06"
+          "key": "two-124-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["daigakuin"],
+          "meaning": {
+            "id": "pascasarjana",
+            "en": "graduate school"
+          },
+          "choices": ["大学院", "分析", "学会"],
+          "answer": 0,
+          "key": "two-113-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["riron"],
+          "jp": "理論",
+          "choices": [
+            {
+              "id": "teori",
+              "en": "theory"
+            },
+            {
+              "id": "pascasarjana",
+              "en": "graduate school"
+            },
+            {
+              "id": "analisis",
+              "en": "analysis"
+            }
+          ],
+          "answer": 0,
+          "key": "two-121-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["haiki", "mondai", "new", "houritsu", "jisshi"],
+          "trains": "yue-ni",
+          "meaning": {
+            "id": "Oleh karena masalah limbah, undang-undang baru dijalankan.",
+            "en": "Due to disposal issues, a new law is implemented."
+          },
+          "tokens": ["廃棄", "の", "問題", "ゆえに、", "新しい", "法律", "を", "じっし", "します"],
+          "distractors": ["仮説"],
+          "key": "two-128-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["gakusha"],
+          "jp": "学者",
+          "choices": [
+            {
+              "id": "cendekiawan, ilmuwan",
+              "en": "scholar"
+            },
+            {
+              "id": "definisi",
+              "en": "definition"
+            },
+            {
+              "id": "pengamatan",
+              "en": "observation"
+            }
+          ],
+          "answer": 0,
+          "key": "two-132-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kansatsu"],
+          "jp": "観察",
+          "choices": [
+            {
+              "id": "pengamatan",
+              "en": "observation"
+            },
+            {
+              "id": "definisi",
+              "en": "definition"
+            },
+            {
+              "id": "teori",
+              "en": "theory"
+            }
+          ],
+          "answer": 0,
+          "key": "two-134-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["teigi"],
+          "jp": "定義",
+          "choices": [
+            {
+              "id": "definisi",
+              "en": "definition"
+            },
+            {
+              "id": "pengamatan",
+              "en": "observation"
+            },
+            {
+              "id": "analisis",
+              "en": "analysis"
+            }
+          ],
+          "answer": 0,
+          "key": "two-136-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["haiki"],
+          "meaning": {
+            "id": "pembuangan limbah",
+            "en": "disposal"
+          },
+          "choices": ["廃棄", "定義", "観察"],
+          "answer": 0,
+          "key": "two-151-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["jikken", "seikou", "riron", "kansei"],
           "trains": "to-iu-wake-dewa-nai",
-          "jp": "じっけんがせいこうしたからといって、理論が完成というわけではありません",
           "meaning": {
             "id": "Meski eksperimen berhasil, bukan berarti teorinya tuntas.",
-            "en": "Even if the experiment worked, the theory is not done."
+            "en": "Even if the test worked, the theory is not finished yet."
           },
-          "decoys": [
-            {
-              "id": "hipotesis",
-              "en": "hypothesis"
-            }
+          "tokens": [
+            "じっけん",
+            "が",
+            "せいこう",
+            "したからといって、",
+            "理論",
+            "が",
+            "完成",
+            "したというわけではありません"
           ],
-          "key": "two-146-l06j"
+          "distractors": ["講義"],
+          "key": "two-138-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["riron"],
+          "words": ["gakusha"],
           "meaning": {
-            "id": "teori",
-            "en": "theory"
+            "id": "cendekiawan, ilmuwan",
+            "en": "scholar"
           },
-          "choices": ["理論", "分析", "検証"],
+          "choices": ["学者", "定義", "観察"],
           "answer": 0,
-          "key": "two-162-l04"
+          "key": "two-133-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kougi", "difficult-a", "wakaranai"],
+          "trains": "to-iu-wake-dewa-nai",
+          "jp": "講義が難しいからといって、分からないというわけではありません",
+          "meaning": {
+            "id": "Meskipun kuliahnya sulit, bukan berarti tidak bisa paham.",
+            "en": "A hard lecture does not mean it is impossible to understand."
+          },
+          "decoys": [
+            {
+              "id": "analisis",
+              "en": "analysis"
+            }
+          ],
+          "key": "two-139-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kansatsu"],
+          "meaning": {
+            "id": "pengamatan",
+            "en": "observation"
+          },
+          "choices": ["観察", "定義", "理論"],
+          "answer": 0,
+          "key": "two-135-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tsukareta", "toki", "shokubutsuen", "walk-v"],
+          "trains": "ni-kagiru",
+          "meaning": {
+            "id": "Saat lelah, paling mantap berjalan-jalan di kebun raya.",
+            "en": "When tired, nothing beats walking in a botanical garden."
+          },
+          "tokens": ["疲れた", "時", "は、", "しょくぶつえん", "を", "歩く", "にかぎります"],
+          "distractors": ["分析"],
+          "key": "two-141-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["teigi"],
+          "meaning": {
+            "id": "definisi",
+            "en": "definition"
+          },
+          "choices": ["定義", "観察", "分析"],
+          "answer": 0,
+          "key": "two-137-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kougi", "difficult-a", "wakaranai"],
+          "trains": "to-iu-wake-dewa-nai",
+          "meaning": {
+            "id": "Meskipun kuliahnya sulit, bukan berarti tidak bisa paham.",
+            "en": "A hard lecture does not mean it is impossible to understand."
+          },
+          "tokens": [
+            "講義",
+            "が",
+            "難しい",
+            "からといって、",
+            "分からない",
+            "というわけではありません"
+          ],
+          "distractors": ["分析"],
+          "key": "two-140-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["suisoku"],
+          "jp": "すいそく",
+          "choices": [
+            {
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
+            },
+            {
+              "id": "definisi",
+              "en": "definition"
+            },
+            {
+              "id": "cendekiawan, ilmuwan",
+              "en": "scholar"
+            }
+          ],
+          "answer": 0,
+          "key": "two-162-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["haiki"],
+          "jp": "廃棄",
+          "choices": [
+            {
+              "id": "pembuangan limbah",
+              "en": "disposal"
+            },
+            {
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
+            },
+            {
+              "id": "definisi",
+              "en": "definition"
+            }
+          ],
+          "answer": 0,
+          "key": "two-179-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["haikibutsu"],
+          "meaning": {
+            "id": "limbah, sampah buangan",
+            "en": "waste material"
+          },
+          "choices": ["廃棄物", "すいそく", "分析"],
+          "answer": 0,
+          "key": "two-183-l04"
         },
         {
           "kind": "drill",
@@ -1078,50 +1344,43 @@
             "en": "From the constitution down to minor rules, I check all."
           },
           "tokens": ["憲法", "から", "小さな", "きそく", "にいたるまで、よく", "調べます"],
-          "distractors": ["講義"],
-          "key": "two-147-l06"
+          "distractors": ["観察"],
+          "key": "two-163-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["haiki"],
-          "meaning": {
-            "id": "pembuangan limbah",
-            "en": "disposal"
-          },
-          "choices": ["廃棄", "分析", "検証"],
-          "answer": 0,
-          "key": "two-164-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kougi", "difficult-a", "wakaranai"],
-          "trains": "to-iu-wake-dewa-nai",
-          "jp": "講義が難しいからといって、分からないというわけではありません",
-          "meaning": {
-            "id": "Meskipun kuliahnya sulit, bukan berarti tidak bisa paham.",
-            "en": "Just because the lecture is hard does not mean I fail."
-          },
-          "decoys": [
+          "type": "L03",
+          "words": ["saisei"],
+          "jp": "再生",
+          "choices": [
             {
-              "id": "eksperimen",
-              "en": "experiment"
+              "id": "daur ulang, pemulihan",
+              "en": "recycling, regeneration"
+            },
+            {
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
+            },
+            {
+              "id": "analisis",
+              "en": "analysis"
             }
           ],
-          "key": "two-148-l06j"
+          "answer": 0,
+          "key": "two-177-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["saiban", "prep-n", "jisshi", "teinei", "do-mashita"],
+          "words": ["new", "seido", "prep-n", "jisshi", "teinei", "do-mashita"],
           "trains": "ni-itaru-made",
           "meaning": {
-            "id": "Dari persiapan sidang hingga pelaksanaan, dilakukan teliti.",
-            "en": "From trial prep to implementation, it was done carefully."
+            "id": "Dari persiapan hingga pelaksanaan sistem aturan baru, dilakukan dengan teliti.",
+            "en": "From preparation to implementation of the new system, it was done carefully."
           },
           "tokens": [
-            "裁判",
+            "新しい",
+            "制度",
             "の",
             "じゅんび",
             "から",
@@ -1131,53 +1390,20 @@
             "に",
             "しました"
           ],
-          "distractors": ["分析"],
-          "key": "two-174-l06"
-        },
-        {
-          "key": "two-186-l05",
-          "kind": "match",
-          "words": ["jikken", "kenshou", "bunseki", "saisei"]
+          "distractors": ["学者"],
+          "key": "two-164-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["tsukareta", "toki", "shokubutsu", "park", "walk-v"],
-          "trains": "ni-kagiru",
-          "jp": "疲れた時は、しょくぶつの公園を歩くにかぎります",
+          "type": "L04",
+          "words": ["suisoku"],
           "meaning": {
-            "id": "Saat lelah, paling mantap jalan santai di taman tumbuhan.",
-            "en": "When tired, nothing beats walking in a plant park."
+            "id": "dugaan, perkiraan",
+            "en": "conjecture, guess"
           },
-          "decoys": [
-            {
-              "id": "konferensi ilmiah",
-              "en": "academic society"
-            }
-          ],
-          "key": "two-175-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["haishutsu"],
-          "jp": "排出",
-          "choices": [
-            {
-              "id": "emisi, pembuangan",
-              "en": "emission"
-            },
-            {
-              "id": "analisis",
-              "en": "analysis"
-            },
-            {
-              "id": "hipotesis",
-              "en": "hypothesis"
-            }
-          ],
+          "choices": ["すいそく", "定義", "学者"],
           "answer": 0,
-          "key": "two-188-l03"
+          "key": "two-178-l04"
         },
         {
           "kind": "drill",
@@ -1186,103 +1412,11 @@
           "trains": "shidai-de",
           "meaning": {
             "id": "Tergantung usaha semua orang, lingkungan bisa jadi bersih.",
-            "en": "Depending on everyone effort, the environment gets clean."
+            "en": "Depending on everyone's effort, the environment becomes clean."
           },
           "tokens": ["皆", "の", "努力", "しだいで、", "環境", "は", "きれい", "に", "なります"],
-          "distractors": ["講義"],
-          "key": "two-176-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bunseki"],
-          "meaning": {
-            "id": "analisis",
-            "en": "analysis"
-          },
-          "choices": ["分析", "検証", "じっけん"],
-          "answer": 0,
-          "key": "two-189-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["junkan", "seido", "tokyo", "town", "pretty"],
-          "trains": "shidai-de",
-          "meaning": {
-            "id": "Tergantung sistem daur, kota Tokyo menjadi lebih bersih.",
-            "en": "Depending on the cycle system, Tokyo becomes cleaner."
-          },
-          "tokens": [
-            "循環",
-            "の",
-            "制度",
-            "しだいで、",
-            "東京",
-            "の",
-            "町",
-            "は",
-            "きれい",
-            "になります"
-          ],
-          "distractors": ["分析"],
-          "key": "two-177-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ondanka"],
-          "jp": "おんだんか",
-          "choices": [
-            {
-              "id": "pemanasan global",
-              "en": "global warming"
-            },
-            {
-              "id": "analisis",
-              "en": "analysis"
-            },
-            {
-              "id": "hipotesis",
-              "en": "hypothesis"
-            }
-          ],
-          "answer": 0,
-          "key": "two-190-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kenshou"],
-          "jp": "検証",
-          "choices": [
-            {
-              "id": "verifikasi",
-              "en": "verification"
-            },
-            {
-              "id": "analisis",
-              "en": "analysis"
-            },
-            {
-              "id": "eksperimen",
-              "en": "experiment"
-            }
-          ],
-          "answer": 0,
-          "key": "two-193-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["haishutsu"],
-          "meaning": {
-            "id": "emisi, pembuangan",
-            "en": "emission"
-          },
-          "choices": ["排出", "分析", "仮説"],
-          "answer": 0,
-          "key": "two-194-l04"
+          "distractors": ["観察"],
+          "key": "two-165-l06"
         },
         {
           "kind": "drill",
@@ -1295,61 +1429,85 @@
               "en": "analysis"
             },
             {
-              "id": "verifikasi",
-              "en": "verification"
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
-              "id": "eksperimen",
-              "en": "experiment"
+              "id": "definisi",
+              "en": "definition"
             }
           ],
           "answer": 0,
-          "key": "two-195-l02"
+          "key": "two-184-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["junkan", "seido", "tokyo", "kankyou", "ookiku", "kawarimasu"],
+          "trains": "shidai-de",
+          "meaning": {
+            "id": "Tergantung sistem daurnya, lingkungan Tokyo berubah besar.",
+            "en": "Depending on the recycling system, Tokyo's environment changes."
+          },
+          "tokens": [
+            "循環",
+            "の",
+            "制度",
+            "しだいで、",
+            "東京",
+            "の",
+            "環境",
+            "が",
+            "大きく",
+            "変わります"
+          ],
+          "distractors": ["観察"],
+          "key": "two-166-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["setsuden"],
-          "jp": "節電",
+          "words": ["daigakuin"],
+          "jp": "大学院",
           "choices": [
             {
-              "id": "hemat listrik",
-              "en": "power saving"
+              "id": "pascasarjana",
+              "en": "graduate school"
             },
             {
-              "id": "analisis",
-              "en": "analysis"
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
-              "id": "konferensi ilmiah",
-              "en": "academic society"
+              "id": "cendekiawan, ilmuwan",
+              "en": "scholar"
             }
           ],
           "answer": 0,
-          "key": "two-198-l03"
+          "key": "two-182-l03"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["jikken", "kenshou"]
+              "words": ["bunseki", "daigakuin"]
             },
             {
               "pattern": "to-iu-wake-dewa-nai",
               "title": "〜というわけではない",
               "body": {
-                "id": "Tak paham: 分からない[というわけではない]\nSelesai: 完成[というわけではない]",
-                "en": "Not know: 分からない[というわけではない]\nDone: 完成[というわけではない]"
+                "id": "Tak paham: 分からない[というわけではない]\nSelesai: 完成した[というわけではない]",
+                "en": "Not know: 分からない[というわけではない]\nDone: 完成した[というわけではない]"
               },
               "examples": [
                 {
                   "pattern": "to-iu-wake-dewa-nai",
                   "words": ["jikken", "seikou", "riron", "kansei"],
-                  "jp": "じっけんがせいこうしたからといって、理論が完成というわけではありません",
+                  "jp": "じっけんがせいこうしたからといって、理論が完成したというわけではありません",
                   "meaning": {
                     "id": "Meski eksperimen berhasil, bukan berarti teorinya tuntas.",
-                    "en": "Even if the experiment worked, the theory is not done."
+                    "en": "Even if the test worked, the theory is not finished yet."
                   }
                 },
                 {
@@ -1358,7 +1516,7 @@
                   "jp": "講義が難しいからといって、分からないというわけではありません",
                   "meaning": {
                     "id": "Meskipun kuliahnya sulit, bukan berarti tidak bisa paham.",
-                    "en": "Just because the lecture is hard does not mean I fail."
+                    "en": "A hard lecture does not mean it is impossible to understand."
                   }
                 }
               ],
@@ -1369,51 +1527,59 @@
             }
           ],
           "exercises": [
-            "two-116-l03",
-            "two-118-l02",
-            "two-120-l04",
-            "two-121-l05",
+            "two-110-l03",
+            "two-112-l02",
+            "two-114-l03",
+            "two-115-l05",
             "s2-write-1",
-            "two-119-l04",
-            "two-124-l02",
+            "two-111-l04",
+            "two-124-l06",
             "s2-write-2",
-            "two-127-l03"
+            "two-113-l04",
+            "two-121-l03",
+            "two-128-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["bunseki"]
+              "words": ["gakusha", "kansatsu", "teigi"]
             }
           ],
           "exercises": [
-            "two-144-l03",
-            "s2-match-1",
-            "two-158-l04",
-            "two-145-l06",
+            "two-132-l03",
+            "two-134-l02",
+            "two-136-l03",
+            "two-151-l04",
             "s2-write-3",
-            "two-146-l06j",
-            "two-162-l04",
-            "two-147-l06",
-            "two-164-l04",
-            "two-148-l06j"
+            "two-138-l06",
+            "two-133-l04",
+            "two-139-l06j",
+            "two-135-l04",
+            "two-141-l06",
+            "two-137-l04",
+            "two-140-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["suisoku"]
+            }
+          ],
           "exercises": [
-            "two-174-l06",
-            "two-186-l05",
-            "two-175-l06j",
-            "two-188-l03",
-            "two-176-l06",
-            "two-189-l04",
-            "two-177-l06",
-            "two-190-l02",
-            "two-193-l03",
-            "two-194-l04",
-            "two-195-l02",
-            "two-198-l03"
+            "two-162-l03",
+            "s2-match-1",
+            "two-179-l02",
+            "two-183-l04",
+            "two-163-l06",
+            "two-177-l03",
+            "two-164-l06",
+            "two-178-l04",
+            "two-165-l06",
+            "two-184-l02",
+            "two-166-l06",
+            "two-182-l03"
           ]
         }
       ]
@@ -1499,45 +1665,45 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["haiki"],
-          "jp": "廃棄",
+          "words": ["gakkai"],
+          "jp": "学会",
           "choices": [
             {
-              "id": "pembuangan limbah",
-              "en": "disposal"
+              "id": "konferensi ilmiah",
+              "en": "academic society"
             },
             {
-              "id": "analisis",
-              "en": "analysis"
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
-              "id": "verifikasi",
-              "en": "verification"
+              "id": "definisi",
+              "en": "definition"
             }
           ],
           "answer": 0,
-          "key": "three-232-l02"
+          "key": "three-215-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["setsuden"],
+          "words": ["toboshii"],
           "meaning": {
-            "id": "hemat listrik",
-            "en": "power saving"
+            "id": "serba kurang, minim",
+            "en": "scarce, meager"
           },
-          "choices": ["節電", "分析", "学会"],
+          "choices": ["とぼしい", "すいそく", "定義"],
           "answer": 0,
-          "key": "three-250-l04"
+          "key": "three-233-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["prohibited", "rule-n", "hogo", "seido", "understand-masu"],
+          "words": ["prohibited", "rule-n", "hogo", "seido", "know-te-imasu"],
           "trains": "ni-itaru-made",
           "meaning": {
-            "id": "Dari aturan larangan hingga sistem perlindungan, saya paham.",
-            "en": "From ban rules to protection systems, I understand all."
+            "id": "Dari aturan larangan hingga sistem perlindungan, saya tahu secara rinci.",
+            "en": "From ban rules to protection systems, I know them in detail."
           },
           "tokens": [
             "禁止",
@@ -1547,11 +1713,11 @@
             "保護",
             "の",
             "制度",
-            "にいたるまで",
-            "分かります"
+            "にいたるまで、くわしく",
+            "知っています"
           ],
-          "distractors": ["理論"],
-          "key": "three-230-l06"
+          "distractors": ["学会"],
+          "key": "three-213-l06"
         },
         {
           "kind": "drill",
@@ -1564,85 +1730,85 @@
           },
           "tokens": ["資源", "の", "保全", "しだいで、", "未来", "の", "自然", "が", "変わります"],
           "distractors": ["仮説"],
-          "key": "three-233-l06"
+          "key": "three-216-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["haishutsu"],
-          "jp": "排出",
+          "words": ["jikken"],
+          "jp": "じっけん",
           "choices": [
             {
-              "id": "emisi, pembuangan",
-              "en": "emission"
+              "id": "eksperimen",
+              "en": "experiment"
             },
             {
-              "id": "analisis",
-              "en": "analysis"
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
-              "id": "hipotesis",
-              "en": "hypothesis"
+              "id": "cendekiawan, ilmuwan",
+              "en": "scholar"
             }
           ],
           "answer": 0,
-          "key": "three-235-l02"
+          "key": "three-218-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sakujo"],
+          "words": ["yasei"],
           "meaning": {
-            "id": "penghapusan data",
-            "en": "deletion, removal"
+            "id": "liar, alami",
+            "en": "wild"
           },
-          "choices": ["さくじょ", "分析", "仮説"],
+          "choices": ["野生", "すいそく", "定義"],
           "answer": 0,
-          "key": "three-266-l04"
+          "key": "three-249-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["setsuden"],
-          "jp": "節電",
+          "words": ["gakusha"],
+          "jp": "学者",
           "choices": [
             {
-              "id": "hemat listrik",
-              "en": "power saving"
+              "id": "cendekiawan, ilmuwan",
+              "en": "scholar"
             },
             {
-              "id": "analisis",
-              "en": "analysis"
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
-              "id": "konferensi ilmiah",
-              "en": "academic society"
+              "id": "definisi",
+              "en": "definition"
             }
           ],
           "answer": 0,
-          "key": "three-290-l02"
+          "key": "three-273-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shokubutsu"],
-          "jp": "しょくぶつ",
+          "words": ["kansatsu"],
+          "jp": "観察",
           "choices": [
             {
-              "id": "tumbuhan",
-              "en": "plants"
+              "id": "pengamatan",
+              "en": "observation"
             },
             {
-              "id": "analisis",
-              "en": "analysis"
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
-              "id": "hipotesis",
-              "en": "hypothesis"
+              "id": "eksperimen",
+              "en": "experiment"
             }
           ],
           "answer": 0,
-          "key": "three-292-l03"
+          "key": "three-271-l03"
         },
         {
           "kind": "drill",
@@ -1651,23 +1817,23 @@
           "trains": "kara-mireba",
           "meaning": {
             "id": "Dilihat dari orang asing, undang-undang Jepang itu menarik.",
-            "en": "From a foreigner view, Japanese law is interesting."
+            "en": "From a foreigner's view, Japanese law is interesting."
           },
           "tokens": ["外国人", "からみれば、", "にほん", "の", "法律", "は", "面白い", "です"],
-          "distractors": ["じっけん"],
-          "key": "three-253-l06"
+          "distractors": ["理論"],
+          "key": "three-236-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["jisshi"],
+          "words": ["sakugen"],
           "meaning": {
-            "id": "pelaksanaan",
-            "en": "implementation"
+            "id": "pengurangan, pemangkasan",
+            "en": "reduction, cutback"
           },
-          "choices": ["じっし", "分析", "学会"],
+          "choices": ["さくげん", "すいそく", "定義"],
           "answer": 0,
-          "key": "three-270-l04"
+          "key": "three-251-l04"
         },
         {
           "kind": "drill",
@@ -1675,21 +1841,30 @@
           "words": ["kenpou", "kenri", "sekinin", "taisetsu"],
           "trains": "kara-mireba",
           "meaning": {
-            "id": "Dilihat dari konstitusi, hak dan tanggung jawab sama penting.",
-            "en": "From the constitution view, rights and duties both matter."
+            "id": "Dilihat dari sudut pandang konstitusi, hak dan tanggung jawab sama-sama penting.",
+            "en": "Seen from the constitution's perspective, rights and duties both matter."
           },
-          "tokens": ["憲法", "からみれば、", "権利", "と", "責任", "はどちらも", "大切", "です"],
-          "distractors": ["講義"],
-          "key": "three-254-l06"
+          "tokens": [
+            "憲法",
+            "のしてんからみれば、",
+            "権利",
+            "と",
+            "責任",
+            "はどちらも",
+            "大切",
+            "です"
+          ],
+          "distractors": ["検証"],
+          "key": "three-237-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["kougi"],
           "jp": "講義",
-          "choices": ["講義", "分析", "検証"],
+          "choices": ["講義", "すいそく", "定義"],
           "answer": 0,
-          "key": "three-291-l02j"
+          "key": "three-274-l02j"
         },
         {
           "kind": "drill",
@@ -1702,19 +1877,19 @@
           },
           "tokens": ["1年", "をつうじて、", "東京", "は", "観光客", "が", "多い", "です"],
           "distractors": ["講義"],
-          "key": "three-255-l06"
+          "key": "three-238-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shokubutsu"],
+          "words": ["haishutsu"],
           "meaning": {
-            "id": "tumbuhan",
-            "en": "plants"
+            "id": "emisi, pembuangan",
+            "en": "emission"
           },
-          "choices": ["しょくぶつ", "分析", "仮説"],
+          "choices": ["排出", "すいそく", "分析"],
           "answer": 0,
-          "key": "three-268-l04"
+          "key": "three-253-l04"
         },
         {
           "kind": "drill",
@@ -1726,65 +1901,75 @@
             "en": "Through the trial, the value of the constitution is clear."
           },
           "tokens": ["裁判", "をつうじて、", "憲法", "の", "大切", "さが", "分かります"],
-          "distractors": ["じっけん"],
-          "key": "three-256-l06"
+          "distractors": ["理論"],
+          "key": "three-239-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sakujo"],
-          "jp": "さくじょ",
+          "words": ["ondanka"],
+          "jp": "おんだんか",
           "choices": [
             {
-              "id": "penghapusan data",
-              "en": "deletion, removal"
+              "id": "pemanasan global",
+              "en": "global warming"
+            },
+            {
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
               "id": "analisis",
               "en": "analysis"
-            },
-            {
-              "id": "hipotesis",
-              "en": "hypothesis"
             }
           ],
           "answer": 0,
-          "key": "three-288-l03"
+          "key": "three-275-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["world-n", "jouyaku", "kyouryoku", "hitsuyou"],
+          "words": ["kokusai", "jouyaku", "mondai", "kyouryoku", "hitsuyou"],
           "trains": "kara-mireba",
           "meaning": {
-            "id": "Dilihat dari perjanjian dunia, kerja sama sangat perlu.",
-            "en": "Seen from world treaties, cooperation is necessary."
+            "id": "Bila dilihat dari perjanjian internasional, masalah ini memerlukan kerja sama.",
+            "en": "Seen from international treaties, this issue requires cooperation."
           },
-          "tokens": ["世界", "の", "条約", "からみれば、", "協力", "が", "必要", "です"],
+          "tokens": [
+            "国際",
+            "条約",
+            "からみれば、この",
+            "問題",
+            "は",
+            "協力",
+            "が",
+            "必要",
+            "です"
+          ],
           "distractors": ["じっけん"],
-          "key": "three-294-l06"
+          "key": "three-277-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["jisshi"],
-          "jp": "じっし",
+          "words": ["haiki"],
+          "jp": "廃棄",
           "choices": [
             {
-              "id": "pelaksanaan",
-              "en": "implementation"
+              "id": "pembuangan limbah",
+              "en": "disposal"
             },
             {
-              "id": "analisis",
-              "en": "analysis"
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
-              "id": "konferensi ilmiah",
-              "en": "academic society"
+              "id": "definisi",
+              "en": "definition"
             }
           ],
           "answer": 0,
-          "key": "three-307-l03"
+          "key": "three-290-l03"
         },
         {
           "kind": "drill",
@@ -1797,19 +1982,19 @@
           },
           "tokens": ["訴訟", "をつうじて、", "弁護", "の", "仕事", "を", "調べました"],
           "distractors": ["講義"],
-          "key": "three-295-l06"
+          "key": "three-278-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hogo"],
+          "words": ["sakujo"],
           "meaning": {
-            "id": "perlindungan",
-            "en": "protection"
+            "id": "penghapusan",
+            "en": "deletion, removal"
           },
-          "choices": ["保護", "分析", "学会"],
+          "choices": ["さくじょ", "すいそく", "分析"],
           "answer": 0,
-          "key": "three-308-l04"
+          "key": "three-291-l04"
         },
         {
           "kind": "drill",
@@ -1832,29 +2017,29 @@
             "です"
           ],
           "distractors": ["仮説"],
-          "key": "three-296-l06"
+          "key": "three-279-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sakujo"],
-          "jp": "さくじょ",
+          "words": ["teigi"],
+          "jp": "定義",
           "choices": [
             {
-              "id": "penghapusan data",
-              "en": "deletion, removal"
+              "id": "definisi",
+              "en": "definition"
             },
             {
-              "id": "analisis",
-              "en": "analysis"
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
-              "id": "hipotesis",
-              "en": "hypothesis"
+              "id": "pascasarjana",
+              "en": "graduate school"
             }
           ],
           "answer": 0,
-          "key": "three-309-l02"
+          "key": "three-292-l02"
         },
         {
           "kind": "drill",
@@ -1863,101 +2048,101 @@
           "trains": "ni-shitara",
           "meaning": {
             "id": "Bagi orang tua, pilihan anak selalu jadi bahan khawatir.",
-            "en": "From parents view, a child choice is a real worry."
+            "en": "From parents' view, a child's choice is a real worry."
           },
           "tokens": ["両親", "にしたら、", "子供", "の", "選択", "が", "心配", "です"],
-          "distractors": ["検証"],
-          "key": "three-297-l06"
+          "distractors": ["じっけん"],
+          "key": "three-280-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hogo"],
-          "jp": "保護",
+          "words": ["haikibutsu"],
+          "jp": "廃棄物",
           "choices": [
             {
-              "id": "perlindungan",
-              "en": "protection"
+              "id": "limbah, sampah buangan",
+              "en": "waste material"
+            },
+            {
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
               "id": "analisis",
               "en": "analysis"
-            },
-            {
-              "id": "konferensi ilmiah",
-              "en": "academic society"
             }
           ],
           "answer": 0,
-          "key": "three-311-l03"
+          "key": "three-294-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["seido"],
+          "words": ["setsuden"],
           "meaning": {
-            "id": "sistem aturan",
-            "en": "system, institution"
+            "id": "hemat listrik",
+            "en": "power saving"
           },
-          "choices": ["制度", "分析", "学会"],
+          "choices": ["節電", "すいそく", "大学院"],
           "answer": 0,
-          "key": "three-312-l04"
+          "key": "three-295-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shokubutsu"],
-          "jp": "しょくぶつ",
+          "words": ["suisoku"],
+          "jp": "すいそく",
           "choices": [
             {
-              "id": "tumbuhan",
-              "en": "plants"
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
-              "id": "analisis",
-              "en": "analysis"
+              "id": "definisi",
+              "en": "definition"
             },
             {
-              "id": "hipotesis",
-              "en": "hypothesis"
+              "id": "cendekiawan, ilmuwan",
+              "en": "scholar"
             }
           ],
           "answer": 0,
-          "key": "three-313-l02"
+          "key": "three-296-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["junkan"],
-          "jp": "循環",
+          "words": ["toboshii"],
+          "jp": "とぼしい",
           "choices": [
             {
-              "id": "sirkulasi, daur",
-              "en": "circulation, cycle"
+              "id": "serba kurang, minim",
+              "en": "scarce, meager"
             },
             {
-              "id": "analisis",
-              "en": "analysis"
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
-              "id": "verifikasi",
-              "en": "verification"
+              "id": "definisi",
+              "en": "definition"
             }
           ],
           "answer": 0,
-          "key": "three-319-l03"
+          "key": "three-298-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hozen"],
+          "words": ["shokubutsu"],
           "meaning": {
-            "id": "pelestarian",
-            "en": "preservation"
+            "id": "tumbuhan",
+            "en": "plants"
           },
-          "choices": ["保全", "分析", "じっけん"],
+          "choices": ["しょくぶつ", "すいそく", "分析"],
           "answer": 0,
-          "key": "three-320-l04"
+          "key": "three-299-l04"
         }
       ],
       "sessions": [
@@ -1976,14 +2161,14 @@
           "exercises": [
             "s3-carrier-講",
             "s3-match-1",
-            "three-232-l02",
-            "three-250-l04",
+            "three-215-l02",
+            "three-233-l04",
             "s3-write-a",
-            "three-230-l06",
+            "three-213-l06",
             "s3-carrier-仮",
             "s3-write-b",
-            "three-233-l06",
-            "three-235-l02"
+            "three-216-l06",
+            "three-218-l02"
           ]
         },
         {
@@ -1997,34 +2182,34 @@
           ],
           "exercises": [
             "s3-carrier-検",
-            "three-266-l04",
-            "three-290-l02",
-            "three-292-l03",
-            "three-253-l06",
-            "three-270-l04",
-            "three-254-l06",
-            "three-291-l02j",
-            "three-255-l06",
-            "three-268-l04",
-            "three-256-l06",
-            "three-288-l03"
+            "three-249-l04",
+            "three-273-l02",
+            "three-271-l03",
+            "three-236-l06",
+            "three-251-l04",
+            "three-237-l06",
+            "three-274-l02j",
+            "three-238-l06",
+            "three-253-l04",
+            "three-239-l06",
+            "three-275-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-294-l06",
-            "three-307-l03",
-            "three-295-l06",
-            "three-308-l04",
-            "three-296-l06",
-            "three-309-l02",
-            "three-297-l06",
-            "three-311-l03",
-            "three-312-l04",
-            "three-313-l02",
-            "three-319-l03",
-            "three-320-l04"
+            "three-277-l06",
+            "three-290-l03",
+            "three-278-l06",
+            "three-291-l04",
+            "three-279-l06",
+            "three-292-l02",
+            "three-280-l06",
+            "three-294-l03",
+            "three-295-l04",
+            "three-296-l02",
+            "three-298-l03",
+            "three-299-l04"
           ]
         }
       ]
@@ -2057,12 +2242,12 @@
           "target": "to-iu-wake-dewa-nai",
           "prompt": {
             "id": "Katakan: meski eksperimen berhasil, bukan berarti teorinya tuntas.",
-            "en": "Say: even if the experiment worked, the theory is not done."
+            "en": "Say: even if the test worked, the theory is not finished yet."
           },
           "accept": [
-            "^(?:じっけん|実験)が(?:せいこう|成功)したからといって(?:りろん|理論)が(?:かんせい|完成)というわけではありません$"
+            "^(?:じっけん|実験)が(?:せいこう|成功)したからといって(?:りろん|理論)が(?:かんせい|完成)したというわけではありません$"
           ],
-          "example": "じっけんがせいこうしたからといって、理論が完成というわけではありません",
+          "example": "じっけんがせいこうしたからといって、理論が完成したというわけではありません",
           "words": ["jikken", "seikou", "riron", "kansei"]
         },
         {
@@ -2070,14 +2255,14 @@
           "kind": "write",
           "target": "to-iu-wake-da",
           "prompt": {
-            "id": "Katakan: karena hipotesis dicek, artinya penyebabnya jadi paham.",
-            "en": "Say: checking the hypothesis means we understand the cause."
+            "id": "Katakan: karena hipotesis diverifikasi, penyebabnya terungkap.",
+            "en": "Say: verifying the hypothesis means the cause became clear."
           },
           "accept": [
-            "^(?:かせつ|仮説)を(?:しらべた|調べた)ので(?:げんいん|原因)が(?:わかる|分かる)というわけです$"
+            "^(?:かせつ|仮説)を(?:けんしょう|検証)したので(?:げんいん|原因)がわかったというわけです$"
           ],
-          "example": "仮説を調べたので、原因が分かるというわけです",
-          "words": ["kasetsu", "shirabeta", "gen-in", "understand-v"]
+          "example": "仮説を検証したので、原因がわかったというわけです",
+          "words": ["kasetsu", "kenshou", "gen-in"]
         },
         {
           "key": "s4-write-b2",
@@ -2085,7 +2270,7 @@
           "target": "to-iu-wake-dewa-nai",
           "prompt": {
             "id": "Katakan: meskipun kuliahnya sulit, bukan berarti tidak bisa paham.",
-            "en": "Say: just because the lecture is hard does not mean I fail."
+            "en": "Say: A hard lecture does not mean it is impossible to understand."
           },
           "accept": [
             "^(?:こうぎ|講義)が(?:むずかしい|難しい)からといって(?:わからない|分からない)というわけではありません$"
@@ -2096,7 +2281,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["kenshou", "bunseki", "jikken"]
+          "words": ["gakusha", "kansatsu", "teigi", "suisoku"]
         },
         {
           "kind": "drill",
@@ -2108,42 +2293,42 @@
             "en": "By the criteria, this application document is good."
           },
           "tokens": ["きじゅん", "からいうと、この", "志願", "書類", "は", "良い", "です"],
-          "distractors": ["じっけん"],
-          "key": "four-347-l06"
+          "distractors": ["理論"],
+          "key": "four-330-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["jisshi"],
-          "jp": "じっし",
+          "words": ["haikibutsu"],
+          "jp": "廃棄物",
           "choices": [
             {
-              "id": "pelaksanaan",
-              "en": "implementation"
+              "id": "limbah, sampah buangan",
+              "en": "waste material"
+            },
+            {
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
               "id": "analisis",
               "en": "analysis"
-            },
-            {
-              "id": "konferensi ilmiah",
-              "en": "academic society"
             }
           ],
           "answer": 0,
-          "key": "four-349-l02"
+          "key": "four-332-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["junkan"],
+          "words": ["kaishuu"],
           "meaning": {
-            "id": "sirkulasi, daur",
-            "en": "circulation, cycle"
+            "id": "pengumpulan kembali",
+            "en": "collection, recovery"
           },
-          "choices": ["循環", "分析", "検証"],
+          "choices": ["回収", "すいそく", "大学院"],
           "answer": 0,
-          "key": "four-367-l04"
+          "key": "four-350-l04"
         },
         {
           "kind": "drill",
@@ -2165,51 +2350,51 @@
             "があります"
           ],
           "distractors": ["仮説"],
-          "key": "four-350-l06"
+          "key": "four-333-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hogo"],
-          "jp": "保護",
+          "words": ["toboshii"],
+          "jp": "とぼしい",
           "choices": [
             {
-              "id": "perlindungan",
-              "en": "protection"
+              "id": "serba kurang, minim",
+              "en": "scarce, meager"
             },
             {
-              "id": "analisis",
-              "en": "analysis"
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
-              "id": "konferensi ilmiah",
-              "en": "academic society"
+              "id": "definisi",
+              "en": "definition"
             }
           ],
           "answer": 0,
-          "key": "four-352-l02"
+          "key": "four-335-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["seido"],
-          "jp": "制度",
+          "words": ["yasei"],
+          "jp": "野生",
           "choices": [
             {
-              "id": "sistem aturan",
-              "en": "system, institution"
+              "id": "liar, alami",
+              "en": "wild"
             },
             {
-              "id": "analisis",
-              "en": "analysis"
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
-              "id": "konferensi ilmiah",
-              "en": "academic society"
+              "id": "definisi",
+              "en": "definition"
             }
           ],
           "answer": 0,
-          "key": "four-348-l03"
+          "key": "four-331-l03"
         },
         {
           "kind": "drill",
@@ -2218,123 +2403,135 @@
           "trains": "ni-shitara",
           "meaning": {
             "id": "Bagi mahasiswa, ujian perekrutan terasa sangat sulit.",
-            "en": "From a student view, the hiring exam feels difficult."
+            "en": "From a student's view, the hiring exam feels difficult."
           },
           "tokens": ["学生", "にしたら、", "採用", "の", "試験", "は", "難しい", "です"],
-          "distractors": ["検証"],
-          "key": "four-370-l06"
+          "distractors": ["じっけん"],
+          "key": "four-353-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shigen"],
+          "words": ["shokubutsuen"],
           "meaning": {
-            "id": "sumber daya",
-            "en": "resources"
+            "id": "kebun raya",
+            "en": "botanical garden"
           },
-          "choices": ["資源", "分析", "検証"],
+          "choices": ["しょくぶつえん", "すいそく", "分析"],
           "answer": 0,
-          "key": "four-371-l04"
+          "key": "four-354-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hozen"],
-          "jp": "保全",
+          "words": ["sakugen"],
+          "jp": "さくげん",
           "choices": [
             {
-              "id": "pelestarian",
-              "en": "preservation"
+              "id": "pengurangan, pemangkasan",
+              "en": "reduction, cutback"
             },
             {
-              "id": "analisis",
-              "en": "analysis"
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
-              "id": "eksperimen",
-              "en": "experiment"
+              "id": "definisi",
+              "en": "definition"
             }
           ],
           "answer": 0,
-          "key": "four-393-l03"
+          "key": "four-376-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["seido"],
-          "jp": "制度",
+          "words": ["yasei"],
+          "jp": "野生",
           "choices": [
             {
-              "id": "sistem aturan",
-              "en": "system, institution"
+              "id": "liar, alami",
+              "en": "wild"
             },
             {
-              "id": "analisis",
-              "en": "analysis"
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
-              "id": "konferensi ilmiah",
-              "en": "academic society"
+              "id": "definisi",
+              "en": "definition"
             }
           ],
           "answer": 0,
-          "key": "four-395-l02"
+          "key": "four-378-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["mejirushi", "tochou", "shinjuku", "near"],
+          "words": ["basho", "tochou", "shinjuku", "station", "near", "convenient"],
           "trains": "kara-iu-to",
           "meaning": {
-            "id": "Dilihat dari patokannya, Balai Kota dekat dari Shinjuku.",
-            "en": "By landmarks, City Hall is right near Shinjuku."
+            "id": "Dilihat dari lokasinya, Balai Kota Tokyo dekat dari Stasiun Shinjuku sehingga praktis.",
+            "en": "In terms of location, Tokyo Metro Gov is near Shinjuku Station and convenient."
           },
-          "tokens": ["目印", "からいうと、", "都庁", "は", "新宿", "の", "近く", "にあります"],
-          "distractors": ["理論"],
-          "key": "four-372-l06"
+          "tokens": [
+            "場所",
+            "からいうと、",
+            "都庁",
+            "は",
+            "新宿",
+            "駅",
+            "の",
+            "近く",
+            "にあって",
+            "便利",
+            "です"
+          ],
+          "distractors": ["講義"],
+          "key": "four-355-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shizen"],
+          "words": ["jisshi"],
           "meaning": {
-            "id": "alam",
-            "en": "nature"
+            "id": "pelaksanaan",
+            "en": "implementation"
           },
-          "choices": ["自然", "分析", "検証"],
+          "choices": ["じっし", "すいそく", "大学院"],
           "answer": 0,
-          "key": "four-373-l04"
+          "key": "four-356-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["kasetsu"],
           "jp": "仮説",
-          "choices": ["仮説", "分析", "検証"],
+          "choices": ["仮説", "すいそく", "定義"],
           "answer": 0,
-          "key": "four-396-l02j"
+          "key": "four-379-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shigen"],
-          "jp": "資源",
+          "words": ["haishutsu"],
+          "jp": "排出",
           "choices": [
             {
-              "id": "sumber daya",
-              "en": "resources"
+              "id": "emisi, pembuangan",
+              "en": "emission"
+            },
+            {
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
               "id": "analisis",
               "en": "analysis"
-            },
-            {
-              "id": "verifikasi",
-              "en": "verification"
             }
           ],
           "answer": 0,
-          "key": "four-398-l03"
+          "key": "four-381-l03"
         },
         {
           "kind": "drill",
@@ -2355,64 +2552,64 @@
             "終わった",
             "ことにはなりません"
           ],
-          "distractors": ["検証"],
-          "key": "four-374-l06"
+          "distractors": ["じっけん"],
+          "key": "four-357-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kenpou"],
+          "words": ["seido"],
           "meaning": {
-            "id": "konstitusi",
-            "en": "constitution"
+            "id": "sistem aturan",
+            "en": "system, institution"
           },
-          "choices": ["憲法", "分析", "検証"],
+          "choices": ["制度", "すいそく", "大学院"],
           "answer": 0,
-          "key": "four-375-l04"
+          "key": "four-358-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["junkan"],
-          "jp": "循環",
+          "words": ["sakugen"],
+          "jp": "さくげん",
           "choices": [
             {
-              "id": "sirkulasi, daur",
-              "en": "circulation, cycle"
+              "id": "pengurangan, pemangkasan",
+              "en": "reduction, cutback"
             },
             {
-              "id": "analisis",
-              "en": "analysis"
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
-              "id": "verifikasi",
-              "en": "verification"
+              "id": "definisi",
+              "en": "definition"
             }
           ],
           "answer": 0,
-          "key": "four-400-l02"
+          "key": "four-383-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shizen"],
-          "jp": "自然",
+          "words": ["sakujo"],
+          "jp": "さくじょ",
           "choices": [
             {
-              "id": "alam",
-              "en": "nature"
+              "id": "penghapusan",
+              "en": "deletion, removal"
+            },
+            {
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
               "id": "analisis",
               "en": "analysis"
-            },
-            {
-              "id": "verifikasi",
-              "en": "verification"
             }
           ],
           "answer": 0,
-          "key": "four-403-l03"
+          "key": "four-386-l03"
         }
       ],
       "sessions": [
@@ -2421,32 +2618,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-347-l06",
-            "four-349-l02",
+            "four-330-l06",
+            "four-332-l02",
             "s4-write-a",
-            "four-367-l04",
+            "four-350-l04",
             "s4-write-a2",
-            "four-350-l06",
-            "four-352-l02",
-            "four-348-l03",
+            "four-333-l06",
+            "four-335-l02",
+            "four-331-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-370-l06",
-            "four-371-l04",
-            "four-393-l03",
-            "four-395-l02",
-            "four-372-l06",
-            "four-373-l04",
-            "four-396-l02j",
-            "four-398-l03",
-            "four-374-l06",
-            "four-375-l04",
-            "four-400-l02",
-            "four-403-l03"
+            "four-353-l06",
+            "four-354-l04",
+            "four-376-l03",
+            "four-378-l02",
+            "four-355-l06",
+            "four-356-l04",
+            "four-379-l02j",
+            "four-381-l03",
+            "four-357-l06",
+            "four-358-l04",
+            "four-383-l02",
+            "four-386-l03"
           ]
         }
       ]
@@ -2464,14 +2661,14 @@
           "kind": "write",
           "target": "to-iu-wake-da",
           "prompt": {
-            "id": "Katakan: karena hipotesis dicek, artinya penyebabnya jadi paham.",
-            "en": "Say: checking the hypothesis means we understand the cause."
+            "id": "Katakan: karena hipotesis diverifikasi, penyebabnya terungkap.",
+            "en": "Say: verifying the hypothesis means the cause became clear."
           },
           "accept": [
-            "^(?:かせつ|仮説)を(?:しらべた|調べた)ので(?:げんいん|原因)が(?:わかる|分かる)というわけです$"
+            "^(?:かせつ|仮説)を(?:けんしょう|検証)したので(?:げんいん|原因)がわかったというわけです$"
           ],
-          "example": "仮説を調べたので、原因が分かるというわけです",
-          "words": ["kasetsu", "shirabeta", "gen-in", "understand-v"]
+          "example": "仮説を検証したので、原因がわかったというわけです",
+          "words": ["kasetsu", "kenshou", "gen-in"]
         },
         {
           "key": "palm-write-b",
@@ -2479,7 +2676,7 @@
           "target": "to-iu-wake-dewa-nai",
           "prompt": {
             "id": "Katakan: meskipun kuliahnya sulit, bukan berarti tidak bisa paham.",
-            "en": "Say: just because the lecture is hard does not mean I fail."
+            "en": "Say: A hard lecture does not mean it is impossible to understand."
           },
           "accept": [
             "^(?:こうぎ|講義)が(?:むずかしい|難しい)からといって(?:わからない|分からない)というわけではありません$"
@@ -2520,64 +2717,64 @@
             "理解",
             "したことにはなりません"
           ],
-          "distractors": ["理論"],
-          "key": "palm-414-l06"
+          "distractors": ["学会"],
+          "key": "palm-397-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kenpou"],
-          "jp": "憲法",
+          "words": ["setsuden"],
+          "jp": "節電",
           "choices": [
             {
-              "id": "konstitusi",
-              "en": "constitution"
+              "id": "hemat listrik",
+              "en": "power saving"
             },
             {
-              "id": "analisis",
-              "en": "analysis"
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
-              "id": "verifikasi",
-              "en": "verification"
+              "id": "pascasarjana",
+              "en": "graduate school"
             }
           ],
           "answer": 0,
-          "key": "palm-424-l03"
+          "key": "palm-407-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["jouyaku"],
+          "words": ["hogo"],
           "meaning": {
-            "id": "perjanjian internasional",
-            "en": "treaty"
+            "id": "perlindungan",
+            "en": "protection"
           },
-          "choices": ["条約", "分析", "仮説"],
+          "choices": ["保護", "すいそく", "大学院"],
           "answer": 0,
-          "key": "palm-425-l04"
+          "key": "palm-408-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hozen"],
-          "jp": "保全",
+          "words": ["haishutsu"],
+          "jp": "排出",
           "choices": [
             {
-              "id": "pelestarian",
-              "en": "preservation"
+              "id": "emisi, pembuangan",
+              "en": "emission"
+            },
+            {
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
               "id": "analisis",
               "en": "analysis"
-            },
-            {
-              "id": "eksperimen",
-              "en": "experiment"
             }
           ],
           "answer": 0,
-          "key": "palm-426-l02"
+          "key": "palm-409-l02"
         },
         {
           "kind": "drill",
@@ -2602,63 +2799,63 @@
             "です"
           ],
           "distractors": ["講義"],
-          "key": "palm-415-l06"
+          "key": "palm-398-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["gakkai"],
-          "jp": "学会",
-          "choices": ["学会", "分析", "検証"],
+          "words": ["kenshou"],
+          "jp": "検証",
+          "choices": ["検証", "すいそく", "定義"],
           "answer": 0,
-          "key": "palm-427-l02j"
+          "key": "palm-410-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["jouyaku"],
-          "jp": "条約",
+          "words": ["shokubutsu"],
+          "jp": "しょくぶつ",
           "choices": [
             {
-              "id": "perjanjian internasional",
-              "en": "treaty"
+              "id": "tumbuhan",
+              "en": "plants"
+            },
+            {
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
               "id": "analisis",
               "en": "analysis"
-            },
-            {
-              "id": "hipotesis",
-              "en": "hypothesis"
             }
           ],
           "answer": 0,
-          "key": "palm-429-l03"
+          "key": "palm-412-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["houtei"],
+          "words": ["kiyaku"],
           "meaning": {
-            "id": "ruang sidang",
-            "en": "courtroom"
+            "id": "ketentuan, tata tertib",
+            "en": "terms, agreement"
           },
-          "choices": ["ほうてい", "分析", "検証"],
+          "choices": ["規約", "すいそく", "学者"],
           "answer": 0,
-          "key": "palm-430-l04"
+          "key": "palm-413-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["jinjibu", "saiyou", "shimekiri", "keep-rule"],
+          "words": ["jinjibu", "saiyou", "rule-n", "keep-rule"],
           "trains": "to-shite-wa",
           "meaning": {
-            "id": "Sebagai bagian SDM, kami wajib menjaga tenggat perekrutan.",
-            "en": "As the HR department, we must keep the hiring deadline."
+            "id": "Sebagai bagian SDM, kami seharusnya mematuhi aturan perekrutan.",
+            "en": "As the HR department, we should follow the hiring rules."
           },
-          "tokens": ["人事部", "としては、", "採用", "の", "締め切り", "を", "守る", "べきです"],
-          "distractors": ["講義"],
-          "key": "palm-416-l06"
+          "tokens": ["人事部", "としては、", "採用", "の", "ルール", "を", "守る", "べきです"],
+          "distractors": ["検証"],
+          "key": "palm-399-l06"
         }
       ],
       "sessions": [
@@ -2666,17 +2863,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-414-l06",
-            "palm-424-l03",
-            "palm-425-l04",
-            "palm-426-l02",
+            "palm-397-l06",
+            "palm-407-l03",
+            "palm-408-l04",
+            "palm-409-l02",
             "palm-write-b",
-            "palm-415-l06",
-            "palm-427-l02j",
-            "palm-429-l03",
+            "palm-398-l06",
+            "palm-410-l02j",
+            "palm-412-l03",
             "palm-write-b2",
-            "palm-430-l04",
-            "palm-416-l06"
+            "palm-413-l04",
+            "palm-399-l06"
           ]
         }
       ]
@@ -2737,12 +2934,12 @@
           "target": "to-iu-wake-dewa-nai",
           "prompt": {
             "id": "Katakan: meski eksperimen berhasil, bukan berarti teorinya tuntas.",
-            "en": "Say: even if the experiment worked, the theory is not done."
+            "en": "Say: even if the test worked, the theory is not finished yet."
           },
           "accept": [
-            "^(?:じっけん|実験)が(?:せいこう|成功)したからといって(?:りろん|理論)が(?:かんせい|完成)というわけではありません$"
+            "^(?:じっけん|実験)が(?:せいこう|成功)したからといって(?:りろん|理論)が(?:かんせい|完成)したというわけではありません$"
           ],
-          "example": "じっけんがせいこうしたからといって、理論が完成というわけではありません",
+          "example": "じっけんがせいこうしたからといって、理論が完成したというわけではありません",
           "words": ["jikken", "seikou", "riron", "kansei"]
         },
         {
@@ -2753,41 +2950,46 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["kenshou", "bunseki", "jikken"]
+          "words": ["kenshou", "jikken", "bunseki", "daigakuin"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["gakusha", "kansatsu", "teigi", "suisoku"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["saiban"],
+          "words": ["saibansho"],
           "meaning": {
-            "id": "persidangan",
-            "en": "trial"
+            "id": "gedung pengadilan",
+            "en": "courthouse, court"
           },
-          "choices": ["裁判", "分析", "仮説"],
+          "choices": ["裁判所", "すいそく", "学者"],
           "answer": 0,
-          "key": "review-450-l04"
+          "key": "review-433-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shigen"],
-          "jp": "資源",
+          "words": ["sakujo"],
+          "jp": "さくじょ",
           "choices": [
             {
-              "id": "sumber daya",
-              "en": "resources"
+              "id": "penghapusan",
+              "en": "deletion, removal"
+            },
+            {
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
               "id": "analisis",
               "en": "analysis"
-            },
-            {
-              "id": "verifikasi",
-              "en": "verification"
             }
           ],
           "answer": 0,
-          "key": "review-452-l02"
+          "key": "review-435-l02"
         },
         {
           "kind": "drill",
@@ -2799,42 +3001,42 @@
             "en": "Just getting promoted does not amount to full success."
           },
           "tokens": ["昇進", "しただけでは、", "せいこう", "したことにはなりません"],
-          "distractors": ["学会"],
-          "key": "review-457-l06"
+          "distractors": ["検証"],
+          "key": "review-440-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["soshou"],
+          "words": ["hourei"],
           "meaning": {
-            "id": "gugatan hukum",
-            "en": "lawsuit"
+            "id": "peraturan perundangan",
+            "en": "laws and ordinances"
           },
-          "choices": ["訴訟", "分析", "理論"],
+          "choices": ["ほうれい", "すいそく", "大学院"],
           "answer": 0,
-          "key": "review-454-l04"
+          "key": "review-437-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shizen"],
-          "jp": "自然",
+          "words": ["setsuden"],
+          "jp": "節電",
           "choices": [
             {
-              "id": "alam",
-              "en": "nature"
+              "id": "hemat listrik",
+              "en": "power saving"
             },
             {
-              "id": "analisis",
-              "en": "analysis"
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
-              "id": "verifikasi",
-              "en": "verification"
+              "id": "pascasarjana",
+              "en": "graduate school"
             }
           ],
           "answer": 0,
-          "key": "review-456-l02"
+          "key": "review-439-l02"
         },
         {
           "kind": "drill",
@@ -2846,42 +3048,30 @@
             "en": "For my part, I think this choice is the best one."
           },
           "tokens": ["私", "としては、この", "選択", "がいちばん", "良い", "と", "思います"],
-          "distractors": ["学会"],
-          "key": "review-461-l06"
+          "distractors": ["検証"],
+          "key": "review-444-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["houtei"],
-          "jp": "ほうてい",
+          "words": ["kaishuu"],
+          "jp": "回収",
           "choices": [
             {
-              "id": "ruang sidang",
-              "en": "courtroom"
+              "id": "pengumpulan kembali",
+              "en": "collection, recovery"
             },
             {
-              "id": "analisis",
-              "en": "analysis"
+              "id": "dugaan, perkiraan",
+              "en": "conjecture, guess"
             },
             {
-              "id": "verifikasi",
-              "en": "verification"
+              "id": "pascasarjana",
+              "en": "graduate school"
             }
           ],
           "answer": 0,
-          "key": "review-451-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bengo"],
-          "meaning": {
-            "id": "pembelaan hukum",
-            "en": "legal defense"
-          },
-          "choices": ["弁護", "分析", "じっけん"],
-          "answer": 0,
-          "key": "review-458-l04"
+          "key": "review-434-l03"
         }
       ],
       "sessions": [
@@ -2890,18 +3080,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-450-l04",
-            "review-452-l02",
-            "review-457-l06",
+            "review-433-l04",
+            "review-435-l02",
+            "review-440-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-454-l04",
-            "review-456-l02",
+            "review-437-l04",
+            "review-439-l02",
             "rev-write-a2",
-            "review-461-l06",
+            "review-444-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-451-l03",
-            "review-458-l04"
+            "review-434-l03"
           ]
         }
       ]

@@ -33,6 +33,33 @@
       }
     },
     {
+      "key": "rinri",
+      "jp": "りんり",
+      "meaning": {
+        "id": "etika, kesusilaan",
+        "en": "ethics, morality"
+      },
+      "spellings": ["倫理"]
+    },
+    {
+      "key": "chuukoku",
+      "jp": "ちゅうこく",
+      "meaning": {
+        "id": "nasihat peringatan",
+        "en": "warning, advice"
+      },
+      "spellings": ["忠告"]
+    },
+    {
+      "key": "hairyo",
+      "jp": "はいりょ",
+      "meaning": {
+        "id": "tenggang rasa",
+        "en": "consideration, care"
+      },
+      "spellings": ["配慮"]
+    },
+    {
       "key": "genshu",
       "jp": "げんしゅ",
       "meaning": {
@@ -67,6 +94,33 @@
         "en": "action, behavior"
       },
       "spellings": ["行動"]
+    },
+    {
+      "key": "sonchou",
+      "jp": "そんちょう",
+      "meaning": {
+        "id": "penghormatan",
+        "en": "respect, esteem"
+      },
+      "spellings": ["尊重"]
+    },
+    {
+      "key": "jikaku",
+      "jp": "じかく",
+      "meaning": {
+        "id": "kesadaran diri",
+        "en": "self-awareness"
+      },
+      "spellings": ["自覚"]
+    },
+    {
+      "key": "genkaku",
+      "jp": "げんかく",
+      "meaning": {
+        "id": "sangat ketat",
+        "en": "strict, stern"
+      },
+      "spellings": ["厳格"]
     }
   ],
   "carriers": [
@@ -129,7 +183,10 @@
           "words": ["shobatsu", "manaa"]
         },
         {
-          "words": ["doutoku"]
+          "words": ["doutoku", "rinri", "chuukoku"]
+        },
+        {
+          "words": ["hairyo"]
         },
         {
           "pattern": "nai-mono-ka",
@@ -195,18 +252,18 @@
           "target": "nai-mono-ka",
           "prompt": {
             "id": "Katakan: tidak bisakah ya semua orang menjaga etika moral?",
-            "en": "Say: if only everyone would uphold morals and ethics."
+            "en": "Say: if only everyone could come to uphold moral ethics."
           },
           "accept": [
             "^(?:みんな|皆)が(?:どうとく|道徳)を(?:まもる|守る)ようにならないものでしょうか$"
           ],
-          "example": "皆が道徳を守るように、ならないものでしょうか",
+          "example": "皆が道徳を守るようにならないものでしょうか",
           "words": ["minna", "doutoku", "keep-rule"]
         },
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["doutoku", "shobatsu", "manaa"]
+          "words": ["doutoku", "shobatsu", "manaa", "rinri", "chuukoku", "hairyo"]
         },
         {
           "kind": "drill",
@@ -223,8 +280,8 @@
               "en": "manners"
             },
             {
-              "id": "ketertiban umum",
-              "en": "public order"
+              "id": "pelanggaran",
+              "en": "violation"
             }
           ],
           "answer": 0,
@@ -245,8 +302,8 @@
               "en": "punishment, penalty"
             },
             {
-              "id": "pelanggaran",
-              "en": "violation"
+              "id": "dilarang masuk",
+              "en": "keep out, no entry"
             }
           ],
           "answer": 0,
@@ -260,14 +317,14 @@
             "id": "keseharian",
             "en": "everyday life"
           },
-          "choices": ["にちじょう", "マナー", "秩序"],
+          "choices": ["にちじょう", "マナー", "違反"],
           "answer": 0,
           "key": "one-05-l04"
         },
         {
           "key": "one-06-l05",
           "kind": "match",
-          "words": ["ikuji", "kaigo", "hokori", "hosu"]
+          "words": ["hoikuen", "kanbyou", "shuunou", "hosu"]
         },
         {
           "kind": "drill",
@@ -280,7 +337,7 @@
           },
           "before": "ほうていで写真をとる",
           "after": "と書いてあります",
-          "choices": ["べからず", "ばかりに", "くせに"],
+          "choices": ["べからず", "はずです", "つもりだ"],
           "answer": 0,
           "key": "one-08-l09"
         },
@@ -299,8 +356,8 @@
               "en": "punishment, penalty"
             },
             {
-              "id": "pelanggaran",
-              "en": "violation"
+              "id": "dilarang masuk",
+              "en": "keep out, no entry"
             }
           ],
           "answer": 0,
@@ -321,8 +378,8 @@
               "en": "manners"
             },
             {
-              "id": "ketertiban umum",
-              "en": "public order"
+              "id": "pelanggaran",
+              "en": "violation"
             }
           ],
           "answer": 0,
@@ -331,15 +388,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["old", "tatami", "yogore", "every-day", "fueru-v"],
-          "trains": "bakari-da",
+          "words": ["doro", "shoes", "sentakumono", "araimasu"],
+          "trains": "mamire",
           "meaning": {
-            "id": "Noda di tikar tatami lama terus bertambah setiap hari.",
-            "en": "Stains on the old tatami mat only keep growing daily."
+            "id": "Saya mencuci sepatu dan cucian yang berlumuran lumpur.",
+            "en": "I wash the mud-covered shoes and laundry."
           },
-          "before": "古い畳のよごれは、毎日増える",
-          "after": "",
-          "choices": ["ばかりです", "くせに", "ついでに"],
+          "before": "どろ",
+          "after": "の靴と洗濯物を洗います",
+          "choices": ["まみれ", "むき", "おき"],
           "answer": 0,
           "key": "one-13-l09"
         },
@@ -354,12 +411,12 @@
               "en": "morals, ethics"
             },
             {
-              "id": "tata krama",
-              "en": "manners"
+              "id": "nasihat peringatan",
+              "en": "warning, advice"
             },
             {
-              "id": "sanksi, hukuman",
-              "en": "punishment, penalty"
+              "id": "etika, kesusilaan",
+              "en": "ethics, morality"
             }
           ],
           "answer": 0,
@@ -367,43 +424,72 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["shobatsu"],
-          "meaning": {
-            "id": "sanksi, hukuman",
-            "en": "punishment, penalty"
-          },
-          "choices": ["処罰", "道徳", "違反"],
+          "type": "L02",
+          "words": ["rinri"],
+          "jp": "りんり",
+          "choices": [
+            {
+              "id": "etika, kesusilaan",
+              "en": "ethics, morality"
+            },
+            {
+              "id": "nasihat peringatan",
+              "en": "warning, advice"
+            },
+            {
+              "id": "sanksi, hukuman",
+              "en": "punishment, penalty"
+            }
+          ],
           "answer": 0,
-          "key": "one-44-l04"
+          "key": "one-31-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["chuukoku"],
+          "jp": "ちゅうこく",
+          "choices": [
+            {
+              "id": "nasihat peringatan",
+              "en": "warning, advice"
+            },
+            {
+              "id": "etika, kesusilaan",
+              "en": "ethics, morality"
+            },
+            {
+              "id": "sanksi, hukuman",
+              "en": "punishment, penalty"
+            }
+          ],
+          "answer": 0,
+          "key": "one-33-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["rain", "hosu", "sentakumono", "fueru-v"],
+          "words": ["rain", "hosu", "sentakumono", "tamaru"],
           "trains": "bakari-da",
           "meaning": {
-            "id": "Karena hujan tak bisa jemur, cucian terus bertambah saja.",
+            "id": "Karena hujan tak bisa jemur, cucian terus menumpuk saja.",
             "en": "Unable to dry in the rain, laundry just keeps piling up."
           },
-          "tokens": ["雨", "で", "干す", "ことができず、", "洗濯物", "は", "増える", "ばかりです"],
-          "distractors": ["廃棄"],
-          "key": "one-30-l06"
+          "tokens": ["雨", "で", "干す", "ことができず、", "洗濯物", "は", "たまる", "ばかりです"],
+          "distractors": ["再生"],
+          "key": "one-35-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["sakka", "worry-n", "face", "honyaku", "hyougen", "watch-masu"],
-          "trains": "ge",
+          "type": "L04",
+          "words": ["doutoku"],
           "meaning": {
-            "id": "Penulis melihat ungkapan terjemahan dengan wajah tampak cemas.",
-            "en": "The author checks the translation looking worried."
+            "id": "moral, etika",
+            "en": "morals, ethics"
           },
-          "before": "作家は心配",
-          "after": "顔で、翻訳の表現を見ます",
-          "choices": ["げな", "ばかりの", "くせに"],
+          "choices": ["道徳", "ちゅうこく", "りんり"],
           "answer": 0,
-          "key": "one-43-l09"
+          "key": "one-30-l04"
         },
         {
           "kind": "drill",
@@ -417,35 +503,32 @@
           },
           "decoys": [
             {
-              "id": "pembuangan limbah",
-              "en": "disposal"
+              "id": "daur ulang, pemulihan",
+              "en": "recycling, regeneration"
             }
           ],
-          "key": "one-31-l06j"
+          "key": "one-36-l06j"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["kasetsu", "shirabeta", "gen-in", "understand-v"],
-          "trains": "to-iu-wake-da",
+          "type": "L04",
+          "words": ["rinri"],
           "meaning": {
-            "id": "Karena hipotesis dicek, artinya penyebabnya jadi paham.",
-            "en": "Checking the hypothesis means we understand the cause."
+            "id": "etika, kesusilaan",
+            "en": "ethics, morality"
           },
-          "before": "仮説を調べたので、原因が分かる",
-          "after": "",
-          "choices": ["というわけです", "ばかりに", "くせに"],
+          "choices": ["りんり", "ちゅうこく", "処罰"],
           "answer": 0,
-          "key": "one-46-l09"
+          "key": "one-32-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["nichijou", "kaigo", "ikuji", "hours-time", "heru-v"],
+          "words": ["nichijou", "kaigo", "ikuji", "self-by", "hours-time", "heru-v"],
           "trains": "bakari-da",
           "meaning": {
-            "id": "Dengan rawat lansia dan asuh anak harian, waktu terus berkurang.",
-            "en": "With daily care and childcare, free time keeps shrinking."
+            "id": "Karena rawat lansia dan asuh anak, waktu sendiri kian berkurang.",
+            "en": "With daily care and childcare, my own time keeps shrinking."
           },
           "tokens": [
             "にちじょう",
@@ -454,25 +537,83 @@
             "と",
             "育児",
             "で、",
+            "自分",
+            "の",
             "時間",
             "は",
             "へる",
             "ばかりです"
           ],
           "distractors": ["マナー"],
-          "key": "one-32-l06"
+          "key": "one-37-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["manaa"],
+          "words": ["chuukoku"],
           "meaning": {
-            "id": "tata krama",
-            "en": "manners"
+            "id": "nasihat peringatan",
+            "en": "warning, advice"
           },
-          "choices": ["マナー", "道徳", "処罰"],
+          "choices": ["ちゅうこく", "りんり", "処罰"],
           "answer": 0,
-          "key": "one-47-l04"
+          "key": "one-34-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hairyo"],
+          "jp": "はいりょ",
+          "choices": [
+            {
+              "id": "tenggang rasa",
+              "en": "consideration, care"
+            },
+            {
+              "id": "nasihat peringatan",
+              "en": "warning, advice"
+            },
+            {
+              "id": "dilarang masuk",
+              "en": "keep out, no entry"
+            }
+          ],
+          "answer": 0,
+          "key": "one-58-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shobatsu"],
+          "meaning": {
+            "id": "sanksi, hukuman",
+            "en": "punishment, penalty"
+          },
+          "choices": ["処罰", "はいりょ", "りんり"],
+          "answer": 0,
+          "key": "one-74-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["nichijou"],
+          "jp": "にちじょう",
+          "choices": [
+            {
+              "id": "keseharian",
+              "en": "everyday life"
+            },
+            {
+              "id": "tenggang rasa",
+              "en": "consideration, care"
+            },
+            {
+              "id": "moral, etika",
+              "en": "morals, ethics"
+            }
+          ],
+          "answer": 0,
+          "key": "one-75-l02"
         },
         {
           "kind": "drill",
@@ -484,16 +625,33 @@
             "en": "It is written that taking photos in court is forbidden."
           },
           "tokens": ["ほうてい", "で", "写真", "を", "とる", "べからずと", "書いて", "あります"],
-          "distractors": ["廃棄"],
+          "distractors": ["はいりょ"],
           "alternatives": [
             ["写真", "を", "ほうてい", "で", "とる", "べからずと", "書いて", "あります"]
           ],
-          "key": "one-61-l06"
+          "key": "one-59-l06"
         },
         {
-          "key": "one-73-l05",
-          "kind": "match",
-          "words": ["shobatsu", "manaa", "doutoku", "hosu"]
+          "kind": "drill",
+          "type": "L03",
+          "words": ["rinri"],
+          "jp": "りんり",
+          "choices": [
+            {
+              "id": "etika, kesusilaan",
+              "en": "ethics, morality"
+            },
+            {
+              "id": "tenggang rasa",
+              "en": "consideration, care"
+            },
+            {
+              "id": "tata krama",
+              "en": "manners"
+            }
+          ],
+          "answer": 0,
+          "key": "one-78-l03"
         },
         {
           "kind": "drill",
@@ -507,132 +665,50 @@
           },
           "decoys": [
             {
-              "id": "daur ulang, pemulihan",
-              "en": "recycling, regeneration"
+              "id": "etika, kesusilaan",
+              "en": "ethics, morality"
             }
           ],
-          "key": "one-62-l06j"
+          "key": "one-60-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["nichijou"],
-          "jp": "にちじょう",
-          "choices": [
-            {
-              "id": "keseharian",
-              "en": "everyday life"
-            },
-            {
-              "id": "moral, etika",
-              "en": "morals, ethics"
-            },
-            {
-              "id": "pelanggaran",
-              "en": "violation"
-            }
-          ],
+          "type": "L04",
+          "words": ["tatami"],
+          "meaning": {
+            "id": "tikar tatami",
+            "en": "tatami mat"
+          },
+          "choices": ["畳", "はいりょ", "りんり"],
           "answer": 0,
-          "key": "one-75-l03"
+          "key": "one-79-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["koukyou", "park", "haiki", "write-te"],
+          "words": ["koukyou", "basho", "gomi", "haiki", "write-te"],
           "trains": "bekarazu",
           "meaning": {
-            "id": "Tertulis dilarang keras membuang limbah di taman umum.",
-            "en": "The sign says disposal in the public park is forbidden."
+            "id": "Tertulis dilarang keras membuang sampah di tempat umum.",
+            "en": "The sign says dumping trash in public places is forbidden."
           },
-          "tokens": ["公共", "の", "公園", "に", "廃棄", "するべからずと", "書いて", "あります"],
-          "distractors": ["再生"],
-          "key": "one-63-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["doutoku"],
-          "meaning": {
-            "id": "moral, etika",
-            "en": "morals, ethics"
-          },
-          "choices": ["道徳", "マナー", "処罰"],
-          "answer": 0,
-          "key": "one-76-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["old", "tatami", "yogore", "every-day", "fueru-v"],
-          "trains": "bakari-da",
-          "jp": "古い畳のよごれは、毎日増えるばかりです",
-          "meaning": {
-            "id": "Noda di tikar tatami lama terus bertambah setiap hari.",
-            "en": "Stains on the old tatami mat only keep growing daily."
-          },
-          "decoys": [
-            {
-              "id": "tata krama",
-              "en": "manners"
-            }
+          "tokens": [
+            "公共",
+            "の",
+            "場所",
+            "に",
+            "ごみ",
+            "を",
+            "廃棄",
+            "すべからずと",
+            "書いて",
+            "あります"
           ],
-          "key": "one-64-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["nichijou"],
-          "jp": "にちじょう",
-          "choices": [
-            {
-              "id": "keseharian",
-              "en": "everyday life"
-            },
-            {
-              "id": "moral, etika",
-              "en": "morals, ethics"
-            },
-            {
-              "id": "pelanggaran",
-              "en": "violation"
-            }
+          "distractors": ["マナー"],
+          "alternatives": [
+            ["ごみ", "を", "公共", "の", "場所", "に", "廃棄", "すべからずと", "書いて", "あります"]
           ],
-          "answer": 0,
-          "key": "one-77-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tatami"],
-          "jp": "畳",
-          "choices": [
-            {
-              "id": "tikar tatami",
-              "en": "tatami mat"
-            },
-            {
-              "id": "moral, etika",
-              "en": "morals, ethics"
-            },
-            {
-              "id": "sanksi, hukuman",
-              "en": "punishment, penalty"
-            }
-          ],
-          "answer": 0,
-          "key": "one-80-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["koukyou"],
-          "meaning": {
-            "id": "publik, umum",
-            "en": "public"
-          },
-          "choices": ["公共", "道徳", "マナー"],
-          "answer": 0,
-          "key": "one-86-l04"
+          "key": "one-61-l06"
         },
         {
           "kind": "drill",
@@ -645,38 +721,51 @@
               "en": "morals, ethics"
             },
             {
-              "id": "tata krama",
-              "en": "manners"
+              "id": "tenggang rasa",
+              "en": "consideration, care"
             },
             {
-              "id": "sanksi, hukuman",
-              "en": "punishment, penalty"
+              "id": "nasihat peringatan",
+              "en": "warning, advice"
             }
           ],
           "answer": 0,
-          "key": "one-82-l02"
+          "key": "one-80-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["old", "tatami", "joutai", "every-day"],
+          "trains": "bakari-da",
+          "meaning": {
+            "id": "Kondisi tikar tatami lama terus memburuk setiap hari.",
+            "en": "The old tatami mat's condition keeps getting worse daily."
+          },
+          "tokens": ["古い", "畳", "の", "じょうたい", "は、", "毎日", "わるくなるばかりです"],
+          "distractors": ["マナー"],
+          "key": "one-62-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kiritsu"],
-          "jp": "規律",
+          "words": ["nichijou"],
+          "jp": "にちじょう",
           "choices": [
             {
-              "id": "disiplin, aturan",
-              "en": "discipline, order"
+              "id": "keseharian",
+              "en": "everyday life"
+            },
+            {
+              "id": "tenggang rasa",
+              "en": "consideration, care"
             },
             {
               "id": "moral, etika",
               "en": "morals, ethics"
-            },
-            {
-              "id": "publik, umum",
-              "en": "public"
             }
           ],
           "answer": 0,
-          "key": "one-89-l03"
+          "key": "one-73-l03"
         }
       ],
       "sessions": [
@@ -734,37 +823,41 @@
         {
           "cards": [
             {
-              "words": ["doutoku"]
+              "words": ["doutoku", "rinri", "chuukoku"]
             }
           ],
           "exercises": [
             "one-29-l03",
-            "s2-match-1",
-            "one-44-l04",
+            "one-31-l02",
+            "one-33-l03",
             "s2-write-3",
-            "one-30-l06",
-            "one-43-l09",
-            "one-31-l06j",
-            "one-46-l09",
-            "one-32-l06",
-            "one-47-l04"
+            "one-35-l06",
+            "one-30-l04",
+            "one-36-l06j",
+            "one-32-l04",
+            "one-37-l06",
+            "one-34-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["hairyo"]
+            }
+          ],
           "exercises": [
+            "one-58-l03",
+            "s2-match-1",
+            "one-74-l04",
+            "one-75-l02",
+            "one-59-l06",
+            "one-78-l03",
+            "one-60-l06j",
+            "one-79-l04",
             "one-61-l06",
-            "one-73-l05",
-            "one-62-l06j",
-            "one-75-l03",
-            "one-63-l06",
-            "one-76-l04",
-            "one-64-l06j",
-            "one-77-l02",
-            "one-80-l03",
-            "one-86-l04",
-            "one-82-l02",
-            "one-89-l03"
+            "one-80-l02",
+            "one-62-l06",
+            "one-73-l03"
           ]
         }
       ]
@@ -780,7 +873,10 @@
           "words": ["joushiki", "koudou"]
         },
         {
-          "words": ["genshu", "hansei"]
+          "words": ["genshu", "hansei", "sonchou"]
+        },
+        {
+          "words": ["jikaku", "genkaku"]
         },
         {
           "pattern": "mono-dewa-nai",
@@ -874,12 +970,12 @@
               "en": "action, behavior"
             },
             {
-              "id": "sanksi, hukuman",
-              "en": "punishment, penalty"
+              "id": "etika, kesusilaan",
+              "en": "ethics, morality"
             }
           ],
           "answer": 0,
-          "key": "two-117-l03"
+          "key": "two-109-l03"
         },
         {
           "kind": "drill",
@@ -896,29 +992,29 @@
               "en": "common sense"
             },
             {
-              "id": "moral, etika",
-              "en": "morals, ethics"
+              "id": "tenggang rasa",
+              "en": "consideration, care"
             }
           ],
           "answer": 0,
-          "key": "two-119-l02"
+          "key": "two-111-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tatami"],
+          "words": ["manaa"],
           "meaning": {
-            "id": "tikar tatami",
-            "en": "tatami mat"
+            "id": "tata krama",
+            "en": "manners"
           },
-          "choices": ["畳", "行動", "道徳"],
+          "choices": ["マナー", "行動", "じょうしき"],
           "answer": 0,
-          "key": "two-121-l04"
+          "key": "two-113-l04"
         },
         {
-          "key": "two-122-l05",
+          "key": "two-114-l05",
           "kind": "match",
-          "words": ["shobatsu", "manaa", "doutoku", "joushiki"]
+          "words": ["rinri", "chuukoku", "hairyo", "joushiki"]
         },
         {
           "kind": "drill",
@@ -928,9 +1024,9 @@
             "id": "tindakan, perilaku",
             "en": "action, behavior"
           },
-          "choices": ["行動", "じょうしき", "道徳"],
+          "choices": ["行動", "じょうしき", "はいりょ"],
           "answer": 0,
-          "key": "two-120-l04"
+          "key": "two-112-l04"
         },
         {
           "kind": "drill",
@@ -947,46 +1043,47 @@
               "en": "action, behavior"
             },
             {
-              "id": "sanksi, hukuman",
-              "en": "punishment, penalty"
+              "id": "etika, kesusilaan",
+              "en": "ethics, morality"
             }
           ],
           "answer": 0,
-          "key": "two-125-l02"
+          "key": "two-117-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["koukyou"],
-          "jp": "公共",
+          "words": ["tatami"],
+          "jp": "畳",
           "choices": [
             {
-              "id": "publik, umum",
-              "en": "public"
+              "id": "tikar tatami",
+              "en": "tatami mat"
             },
             {
               "id": "tindakan, perilaku",
               "en": "action, behavior"
             },
             {
-              "id": "akal sehat, norma",
-              "en": "common sense"
+              "id": "tenggang rasa",
+              "en": "consideration, care"
             }
           ],
           "answer": 0,
-          "key": "two-128-l03"
+          "key": "two-120-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["joushiki"],
+          "type": "L06",
+          "words": ["school", "kisoku", "ihan", "kimari"],
+          "trains": "bekarazu",
           "meaning": {
-            "id": "akal sehat, norma",
-            "en": "common sense"
+            "id": "Ketentuannya: dilarang keras melanggar peraturan sekolah.",
+            "en": "The rule states one must not violate school rules."
           },
-          "choices": ["じょうしき", "反省", "道徳"],
-          "answer": 0,
-          "key": "two-160-l04"
+          "tokens": ["学校", "の", "きそく", "に", "違反", "すべからずという", "決まり", "です"],
+          "distractors": ["りんり"],
+          "key": "two-119-l06"
         },
         {
           "kind": "drill",
@@ -999,16 +1096,16 @@
               "en": "strict observance"
             },
             {
-              "id": "introspeksi",
-              "en": "self-reflection"
+              "id": "penghormatan",
+              "en": "respect, esteem"
             },
             {
-              "id": "akal sehat, norma",
-              "en": "common sense"
+              "id": "tindakan, perilaku",
+              "en": "action, behavior"
             }
           ],
           "answer": 0,
-          "key": "two-145-l03"
+          "key": "two-137-l03"
         },
         {
           "kind": "drill",
@@ -1021,29 +1118,38 @@
               "en": "self-reflection"
             },
             {
-              "id": "kepatuhan ketat",
-              "en": "strict observance"
+              "id": "penghormatan",
+              "en": "respect, esteem"
             },
             {
-              "id": "sanksi, hukuman",
-              "en": "punishment, penalty"
+              "id": "nasihat peringatan",
+              "en": "warning, advice"
             }
           ],
           "answer": 0,
-          "key": "two-146-l02"
+          "key": "two-138-l02"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["school", "kiritsu", "ihan", "kisoku"],
-          "trains": "bekarazu",
-          "meaning": {
-            "id": "Peraturannya adalah dilarang keras melanggar disiplin sekolah.",
-            "en": "The rule states one must not violate school discipline."
-          },
-          "tokens": ["学校", "の", "規律", "に", "違反", "するべからずという", "きそく", "です"],
-          "distractors": ["厳守"],
-          "key": "two-147-l06"
+          "type": "L03",
+          "words": ["sonchou"],
+          "jp": "そんちょう",
+          "choices": [
+            {
+              "id": "penghormatan",
+              "en": "respect, esteem"
+            },
+            {
+              "id": "introspeksi",
+              "en": "self-reflection"
+            },
+            {
+              "id": "akal sehat, norma",
+              "en": "common sense"
+            }
+          ],
+          "answer": 0,
+          "key": "two-139-l03"
         },
         {
           "kind": "drill",
@@ -1055,35 +1161,21 @@
             "en": "The child comes home from the park covered in mud."
           },
           "tokens": ["子供", "が", "どろ", "まみれで", "公園", "から", "帰ります"],
-          "distractors": ["処罰"],
+          "distractors": ["そんちょう"],
           "alternatives": [["どろ", "まみれで", "公園", "から", "子供", "が", "帰ります"]],
-          "key": "two-149-l06"
+          "key": "two-141-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["genshu"],
+          "words": ["sonchou"],
           "meaning": {
-            "id": "kepatuhan ketat",
-            "en": "strict observance"
+            "id": "penghormatan",
+            "en": "respect, esteem"
           },
-          "choices": ["厳守", "反省", "じょうしき"],
+          "choices": ["そんちょう", "反省", "じょうしき"],
           "answer": 0,
-          "key": "two-162-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["doro", "shoes", "sentakumono", "araimasu"],
-          "trains": "mamire",
-          "meaning": {
-            "id": "Saya mencuci sepatu dan cucian yang berlumuran lumpur.",
-            "en": "I wash the mud-covered shoes and laundry."
-          },
-          "tokens": ["どろ", "まみれの", "靴", "と", "洗濯物", "を", "洗います"],
-          "distractors": ["じょうしき"],
-          "alternatives": [["洗濯物", "を", "どろ", "まみれの", "靴", "と", "洗います"]],
-          "key": "two-151-l06"
+          "key": "two-140-l04"
         },
         {
           "kind": "drill",
@@ -1101,7 +1193,94 @@
               "en": "action, behavior"
             }
           ],
-          "key": "two-148-l06j"
+          "key": "two-142-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["joushiki"],
+          "meaning": {
+            "id": "akal sehat, norma",
+            "en": "common sense"
+          },
+          "choices": ["じょうしき", "そんちょう", "行動"],
+          "answer": 0,
+          "key": "two-154-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["doro", "shoes", "sentakumono", "araimasu"],
+          "trains": "mamire",
+          "meaning": {
+            "id": "Saya mencuci sepatu dan cucian yang berlumuran lumpur.",
+            "en": "I wash the mud-covered shoes and laundry."
+          },
+          "tokens": ["どろ", "まみれの", "靴", "と", "洗濯物", "を", "洗います"],
+          "distractors": ["じょうしき"],
+          "alternatives": [["洗濯物", "を", "どろ", "まみれの", "靴", "と", "洗います"]],
+          "key": "two-143-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["jikaku"],
+          "jp": "自覚",
+          "choices": [
+            {
+              "id": "kesadaran diri",
+              "en": "self-awareness"
+            },
+            {
+              "id": "sangat ketat",
+              "en": "strict, stern"
+            },
+            {
+              "id": "introspeksi",
+              "en": "self-reflection"
+            }
+          ],
+          "answer": 0,
+          "key": "two-163-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["genkaku"],
+          "jp": "厳格",
+          "choices": [
+            {
+              "id": "sangat ketat",
+              "en": "strict, stern"
+            },
+            {
+              "id": "kesadaran diri",
+              "en": "self-awareness"
+            },
+            {
+              "id": "penghormatan",
+              "en": "respect, esteem"
+            }
+          ],
+          "answer": 0,
+          "key": "two-165-l02"
+        },
+        {
+          "key": "two-179-l05",
+          "kind": "match",
+          "words": ["koudou", "genshu", "hansei", "sonchou"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["genshu"],
+          "meaning": {
+            "id": "kepatuhan ketat",
+            "en": "strict observance"
+          },
+          "choices": ["厳守", "厳格", "そんちょう"],
+          "answer": 0,
+          "key": "two-182-l04"
         },
         {
           "kind": "drill",
@@ -1114,12 +1293,29 @@
           },
           "tokens": ["今日", "は", "良い", "ことづくめで、とても", "うれしい", "です"],
           "distractors": ["じょうしき"],
-          "key": "two-173-l06"
+          "key": "two-167-l06"
         },
         {
-          "key": "two-185-l05",
-          "kind": "match",
-          "words": ["koudou", "genshu", "hansei"]
+          "kind": "drill",
+          "type": "L03",
+          "words": ["suihanki"],
+          "jp": "すいはんき",
+          "choices": [
+            {
+              "id": "penanak nasi",
+              "en": "rice cooker"
+            },
+            {
+              "id": "sangat ketat",
+              "en": "strict, stern"
+            },
+            {
+              "id": "introspeksi",
+              "en": "self-reflection"
+            }
+          ],
+          "answer": 0,
+          "key": "two-181-l03"
         },
         {
           "kind": "drill",
@@ -1133,176 +1329,96 @@
           },
           "decoys": [
             {
-              "id": "moral, etika",
-              "en": "morals, ethics"
+              "id": "sangat ketat",
+              "en": "strict, stern"
             }
           ],
-          "key": "two-174-l06j"
+          "key": "two-168-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["chitsujo"],
-          "jp": "秩序",
-          "choices": [
-            {
-              "id": "ketertiban umum",
-              "en": "public order"
-            },
-            {
-              "id": "introspeksi",
-              "en": "self-reflection"
-            },
-            {
-              "id": "akal sehat, norma",
-              "en": "common sense"
-            }
-          ],
+          "type": "L04",
+          "words": ["jikaku"],
+          "meaning": {
+            "id": "kesadaran diri",
+            "en": "self-awareness"
+          },
+          "choices": ["自覚", "厳格", "反省"],
           "answer": 0,
-          "key": "two-187-l03"
+          "key": "two-164-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-week", "ikuji", "kaigo", "busy"],
+          "words": ["this-week", "kaigo", "busy"],
           "trains": "zukume",
           "meaning": {
-            "id": "Minggu ini serba urusan asuh anak dan rawat lansia, sibuk sekali.",
-            "en": "This week is all childcare and nursing care, so busy."
+            "id": "Minggu ini serba urusan perawatan lansia, sibuk sekali.",
+            "en": "This week is nothing but nursing care, so very busy."
           },
-          "tokens": ["今週", "は", "育児", "と", "介護", "づくめで、とても", "忙しい", "です"],
-          "distractors": ["反省"],
-          "key": "two-175-l06"
+          "tokens": ["今週", "は", "介護", "づくめで、とても", "忙しい", "です"],
+          "distractors": ["自覚"],
+          "key": "two-169-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hansei"],
+          "words": ["genkaku"],
           "meaning": {
-            "id": "introspeksi",
-            "en": "self-reflection"
+            "id": "sangat ketat",
+            "en": "strict, stern"
           },
-          "choices": ["反省", "厳守", "処罰"],
+          "choices": ["厳格", "自覚", "そんちょう"],
           "answer": 0,
-          "key": "two-188-l04"
+          "key": "two-166-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["school", "kiritsu", "ihan", "kisoku"],
-          "trains": "bekarazu",
-          "jp": "学校の規律に違反するべからずというきそくです",
+          "words": ["room", "yogore", "zoukin", "fukitoru", "ase", "tough-na"],
+          "trains": "mamire",
           "meaning": {
-            "id": "Peraturannya adalah dilarang keras melanggar disiplin sekolah.",
-            "en": "The rule states one must not violate school discipline."
+            "id": "Mengelap noda kamar pakai lap itu berat, penuh keringat.",
+            "en": "Wiping off room dirt with a rag is sweaty and tough."
           },
-          "decoys": [
-            {
-              "id": "kepatuhan ketat",
-              "en": "strict observance"
-            }
+          "tokens": [
+            "部屋",
+            "の",
+            "よごれ",
+            "を",
+            "ぞうきん",
+            "で",
+            "拭き取る",
+            "のは、",
+            "あせ",
+            "まみれで",
+            "大変",
+            "です"
           ],
-          "key": "two-176-l06j"
+          "distractors": ["厳守"],
+          "key": "two-170-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["koukyou"],
-          "jp": "公共",
+          "words": ["suihanki"],
+          "jp": "すいはんき",
           "choices": [
             {
-              "id": "publik, umum",
-              "en": "public"
+              "id": "penanak nasi",
+              "en": "rice cooker"
+            },
+            {
+              "id": "sangat ketat",
+              "en": "strict, stern"
             },
             {
               "id": "introspeksi",
               "en": "self-reflection"
-            },
-            {
-              "id": "kepatuhan ketat",
-              "en": "strict observance"
             }
           ],
           "answer": 0,
-          "key": "two-189-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["koudou"],
-          "jp": "行動",
-          "choices": [
-            {
-              "id": "tindakan, perilaku",
-              "en": "action, behavior"
-            },
-            {
-              "id": "introspeksi",
-              "en": "self-reflection"
-            },
-            {
-              "id": "kepatuhan ketat",
-              "en": "strict observance"
-            }
-          ],
-          "answer": 0,
-          "key": "two-192-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kiritsu"],
-          "meaning": {
-            "id": "disiplin, aturan",
-            "en": "discipline, order"
-          },
-          "choices": ["規律", "反省", "マナー"],
-          "answer": 0,
-          "key": "two-193-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["genshu"],
-          "jp": "厳守",
-          "choices": [
-            {
-              "id": "kepatuhan ketat",
-              "en": "strict observance"
-            },
-            {
-              "id": "introspeksi",
-              "en": "self-reflection"
-            },
-            {
-              "id": "akal sehat, norma",
-              "en": "common sense"
-            }
-          ],
-          "answer": 0,
-          "key": "two-194-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ihan"],
-          "jp": "違反",
-          "choices": [
-            {
-              "id": "pelanggaran",
-              "en": "violation"
-            },
-            {
-              "id": "introspeksi",
-              "en": "self-reflection"
-            },
-            {
-              "id": "kepatuhan ketat",
-              "en": "strict observance"
-            }
-          ],
-          "answer": 0,
-          "key": "two-197-l03"
+          "key": "two-183-l02"
         }
       ],
       "sessions": [
@@ -1345,51 +1461,56 @@
             }
           ],
           "exercises": [
-            "two-117-l03",
-            "two-119-l02",
-            "two-121-l04",
-            "two-122-l05",
+            "two-109-l03",
+            "two-111-l02",
+            "two-113-l04",
+            "two-114-l05",
             "s3-write-1",
-            "two-120-l04",
-            "two-125-l02",
+            "two-112-l04",
+            "two-117-l02",
             "s3-write-2",
-            "two-128-l03"
+            "two-120-l03",
+            "two-119-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["genshu", "hansei"]
+              "words": ["genshu", "hansei", "sonchou"]
             }
           ],
           "exercises": [
-            "two-160-l04",
-            "two-145-l03",
-            "two-146-l02",
-            "two-147-l06",
+            "two-137-l03",
+            "two-138-l02",
+            "two-139-l03",
             "s3-match-1",
-            "two-149-l06",
-            "two-162-l04",
-            "two-151-l06",
             "s3-write-3",
-            "two-148-l06j"
+            "two-141-l06",
+            "two-140-l04",
+            "two-142-l06j",
+            "two-154-l04",
+            "two-143-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["jikaku", "genkaku"]
+            }
+          ],
           "exercises": [
-            "two-173-l06",
-            "two-185-l05",
-            "two-174-l06j",
-            "two-187-l03",
-            "two-175-l06",
-            "two-188-l04",
-            "two-176-l06j",
-            "two-189-l02",
-            "two-192-l03",
-            "two-193-l04",
-            "two-194-l02",
-            "two-197-l03"
+            "two-163-l03",
+            "two-165-l02",
+            "two-179-l05",
+            "two-182-l04",
+            "two-167-l06",
+            "two-181-l03",
+            "two-168-l06j",
+            "two-164-l04",
+            "two-169-l06",
+            "two-166-l04",
+            "two-170-l06",
+            "two-183-l02"
           ]
         }
       ]
@@ -1459,12 +1580,12 @@
           "target": "nai-mono-ka",
           "prompt": {
             "id": "Katakan: tidak bisakah ya semua orang menjaga etika moral?",
-            "en": "Say: if only everyone would uphold morals and ethics."
+            "en": "Say: if only everyone could come to uphold moral ethics."
           },
           "accept": [
             "^(?:みんな|皆)が(?:どうとく|道徳)を(?:まもる|守る)ようにならないものでしょうか$"
           ],
-          "example": "皆が道徳を守るように、ならないものでしょうか",
+          "example": "皆が道徳を守るようにならないものでしょうか",
           "words": ["minna", "doutoku", "keep-rule"]
         },
         {
@@ -1482,123 +1603,54 @@
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["doutoku", "shobatsu", "manaa", "genshu"]
+          "words": ["doutoku", "shobatsu", "manaa", "rinri"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kiritsu"],
-          "jp": "規律",
+          "words": ["chuukoku"],
+          "jp": "ちゅうこく",
           "choices": [
             {
-              "id": "disiplin, aturan",
-              "en": "discipline, order"
+              "id": "nasihat peringatan",
+              "en": "warning, advice"
+            },
+            {
+              "id": "sangat ketat",
+              "en": "strict, stern"
             },
             {
               "id": "introspeksi",
               "en": "self-reflection"
-            },
-            {
-              "id": "tata krama",
-              "en": "manners"
             }
           ],
           "answer": 0,
-          "key": "three-231-l02"
+          "key": "three-213-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["chitsujo"],
+          "words": ["hairyo"],
           "meaning": {
-            "id": "ketertiban umum",
-            "en": "public order"
+            "id": "tenggang rasa",
+            "en": "consideration, care"
           },
-          "choices": ["秩序", "反省", "じょうしき"],
+          "choices": ["はいりょ", "厳格", "行動"],
           "answer": 0,
-          "key": "three-246-l04"
+          "key": "three-228-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yogore", "room", "zoukin", "fukitoru"],
-          "trains": "mamire",
-          "meaning": {
-            "id": "Saya berniat mengelap bersih kamar penuh noda pakai kain lap.",
-            "en": "I intend to wipe the stain-covered room with a rag."
-          },
-          "tokens": [
-            "よごれ",
-            "まみれの",
-            "部屋",
-            "を",
-            "ぞうきん",
-            "で",
-            "拭き取る",
-            "つもりです"
-          ],
-          "distractors": ["行動"],
-          "alternatives": [
-            ["ぞうきん", "で", "よごれ", "まみれの", "部屋", "を", "拭き取る", "つもりです"]
-          ],
-          "key": "three-229-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["old", "house", "hokori", "katazukeru-v", "tough-na"],
+          "words": ["next-week", "work-n", "rest-v", "hours-time"],
           "trains": "zukume",
           "meaning": {
-            "id": "Rumah tua itu serba penuh debu, membereskannya sangat berat.",
-            "en": "The old house is full of dust, so tidying up is tough."
+            "id": "Minggu depan serba pekerjaan, tak ada waktu beristirahat.",
+            "en": "Next week is nothing but work, with no time to rest."
           },
-          "tokens": [
-            "古い",
-            "家",
-            "は",
-            "ほこり",
-            "づくめで、",
-            "かたづける",
-            "のが",
-            "大変",
-            "です"
-          ],
-          "distractors": ["厳守"],
-          "key": "three-232-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ihan"],
-          "meaning": {
-            "id": "pelanggaran",
-            "en": "violation"
-          },
-          "choices": ["違反", "反省", "厳守"],
-          "answer": 0,
-          "key": "three-262-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["chitsujo"],
-          "jp": "秩序",
-          "choices": [
-            {
-              "id": "ketertiban umum",
-              "en": "public order"
-            },
-            {
-              "id": "introspeksi",
-              "en": "self-reflection"
-            },
-            {
-              "id": "akal sehat, norma",
-              "en": "common sense"
-            }
-          ],
-          "answer": 0,
-          "key": "three-284-l02"
+          "tokens": ["来週", "は", "仕事", "づくめで、", "休む", "時間", "がありません"],
+          "distractors": ["ちゅうこく"],
+          "key": "three-211-l06"
         },
         {
           "kind": "drill",
@@ -1611,19 +1663,41 @@
           },
           "tokens": ["図書館", "の", "文学", "の", "本", "は、", "全部", "よみきれません"],
           "distractors": ["道徳"],
-          "key": "three-249-l06"
+          "key": "three-214-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sentakumono"],
+          "words": ["hansei"],
           "meaning": {
-            "id": "cucian, jemuran",
-            "en": "laundry"
+            "id": "introspeksi",
+            "en": "self-reflection"
           },
-          "choices": ["洗濯物", "反省", "厳守"],
+          "choices": ["反省", "厳格", "じょうしき"],
           "answer": 0,
-          "key": "three-264-l04"
+          "key": "three-244-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hairyo"],
+          "jp": "はいりょ",
+          "choices": [
+            {
+              "id": "tenggang rasa",
+              "en": "consideration, care"
+            },
+            {
+              "id": "sangat ketat",
+              "en": "strict, stern"
+            },
+            {
+              "id": "tindakan, perilaku",
+              "en": "action, behavior"
+            }
+          ],
+          "answer": 0,
+          "key": "three-266-l02"
         },
         {
           "kind": "drill",
@@ -1647,16 +1721,19 @@
             "しきれません"
           ],
           "distractors": ["道徳"],
-          "key": "three-250-l06"
+          "key": "three-231-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["shobatsu"],
-          "jp": "処罰",
-          "choices": ["処罰", "反省", "行動"],
+          "type": "L04",
+          "words": ["suihanki"],
+          "meaning": {
+            "id": "penanak nasi",
+            "en": "rice cooker"
+          },
+          "choices": ["すいはんき", "厳格", "反省"],
           "answer": 0,
-          "key": "three-285-l02j"
+          "key": "three-246-l04"
         },
         {
           "kind": "drill",
@@ -1669,65 +1746,41 @@
           },
           "tokens": ["物語", "を", "朗読", "する", "子供", "は、とてもたのしげです"],
           "distractors": ["処罰"],
-          "key": "three-251-l06"
+          "key": "three-232-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["yogore"],
-          "meaning": {
-            "id": "noda kotoran",
-            "en": "stain, dirt"
-          },
-          "choices": ["よごれ", "反省", "マナー"],
+          "type": "L02",
+          "words": ["shobatsu"],
+          "jp": "処罰",
+          "choices": ["処罰", "厳格", "そんちょう"],
           "answer": 0,
-          "key": "three-266-l04"
+          "key": "three-267-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shuppan", "okuremashita", "kare", "zannen", "koe"],
+          "words": ["shuppan", "kare", "zannen", "koe"],
           "trains": "ge",
           "meaning": {
             "id": "Karena penerbitan tertunda, suaranya tampak penuh sesal.",
-            "en": "Since publishing was late, his voice sounded regretful."
+            "en": "Since publishing was delayed, his voice sounded regretful."
           },
-          "tokens": [
-            "出版",
-            "が",
-            "遅れました",
-            "ので、",
-            "彼",
-            "は",
-            "残念",
-            "げな",
-            "声",
-            "でした"
-          ],
-          "distractors": ["厳守"],
-          "key": "three-252-l06"
+          "tokens": ["出版", "がおくれたので、", "彼", "は", "残念", "げな", "声", "でした"],
+          "distractors": ["道徳"],
+          "key": "three-233-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["hansei"],
-          "jp": "反省",
-          "choices": [
-            {
-              "id": "introspeksi",
-              "en": "self-reflection"
-            },
-            {
-              "id": "kepatuhan ketat",
-              "en": "strict observance"
-            },
-            {
-              "id": "sanksi, hukuman",
-              "en": "punishment, penalty"
-            }
-          ],
+          "type": "L04",
+          "words": ["kondate"],
+          "meaning": {
+            "id": "menu masakan",
+            "en": "menu, meal plan"
+          },
+          "choices": ["こんだて", "厳格", "自覚"],
           "answer": 0,
-          "key": "three-282-l03"
+          "key": "three-248-l04"
         },
         {
           "kind": "drill",
@@ -1735,8 +1788,8 @@
           "words": ["shishuu", "many-a", "today", "roudoku"],
           "trains": "kirenai",
           "meaning": {
-            "id": "Antologi puisinya banyak, tak habis kubaca nyaring hari ini.",
-            "en": "There are too many poems to read aloud all today."
+            "id": "Antologi puisinya banyak, tak habis saya baca nyaring hari ini.",
+            "en": "There are too many poetry books to read aloud today."
           },
           "tokens": [
             "ししゅう",
@@ -1749,29 +1802,29 @@
             "しきれません"
           ],
           "distractors": ["道徳"],
-          "key": "three-287-l06"
+          "key": "three-234-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sentakumono"],
-          "jp": "洗濯物",
+          "words": ["koudou"],
+          "jp": "行動",
           "choices": [
             {
-              "id": "cucian, jemuran",
-              "en": "laundry"
+              "id": "tindakan, perilaku",
+              "en": "action, behavior"
             },
             {
-              "id": "introspeksi",
-              "en": "self-reflection"
+              "id": "sangat ketat",
+              "en": "strict, stern"
             },
             {
-              "id": "kepatuhan ketat",
-              "en": "strict observance"
+              "id": "kesadaran diri",
+              "en": "self-awareness"
             }
           ],
           "answer": 0,
-          "key": "three-300-l03"
+          "key": "three-264-l03"
         },
         {
           "kind": "drill",
@@ -1795,119 +1848,162 @@
             "を",
             "見ます"
           ],
-          "distractors": ["厳守"],
-          "key": "three-288-l06"
+          "distractors": ["はいりょ"],
+          "key": "three-269-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["zoukin"],
-          "meaning": {
-            "id": "kain lap",
-            "en": "cleaning rag"
-          },
-          "choices": ["ぞうきん", "反省", "厳守"],
+          "type": "L03",
+          "words": ["hansei"],
+          "jp": "反省",
+          "choices": [
+            {
+              "id": "introspeksi",
+              "en": "self-reflection"
+            },
+            {
+              "id": "sangat ketat",
+              "en": "strict, stern"
+            },
+            {
+              "id": "akal sehat, norma",
+              "en": "common sense"
+            }
+          ],
           "answer": 0,
-          "key": "three-301-l04"
+          "key": "three-282-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["old", "kioku", "souzou", "worry-n", "naru-mashita"],
+          "words": ["old", "kioku"],
           "trains": "wake-mo-naku",
           "meaning": {
-            "id": "Membayangkan ingatan lama, tanpa alasan jelas aku cemas.",
-            "en": "Imagining old memories, I grew anxious for no reason."
+            "id": "Teringat ingatan lama, tanpa alasan jelas saya merasa sepi.",
+            "en": "Recalling old memories, I grew lonely for no clear reason."
           },
-          "tokens": ["古い", "記憶", "を", "想像", "して、わけもなく", "心配", "に", "なりました"],
+          "tokens": ["古い", "記憶", "をおもいだして、わけもなくさびしくなりました"],
+          "distractors": ["はいりょ"],
+          "key": "three-270-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["koukyou"],
+          "meaning": {
+            "id": "publik, umum",
+            "en": "public"
+          },
+          "choices": ["公共", "厳格", "自覚"],
+          "answer": 0,
+          "key": "three-283-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hitori", "fuan", "naru-masu"],
+          "trains": "wake-mo-naku",
+          "meaning": {
+            "id": "Kalau sedang sendiri, tanpa alasan jelas saya merasa cemas.",
+            "en": "When I am alone, I become anxious for no clear reason."
+          },
+          "tokens": ["一人", "でいると、わけもなく", "不安", "に", "なります"],
           "distractors": ["処罰"],
-          "key": "three-289-l06"
+          "key": "three-271-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["ihan"],
-          "jp": "違反",
+          "words": ["genshu"],
+          "jp": "厳守",
           "choices": [
-            {
-              "id": "pelanggaran",
-              "en": "violation"
-            },
-            {
-              "id": "introspeksi",
-              "en": "self-reflection"
-            },
             {
               "id": "kepatuhan ketat",
               "en": "strict observance"
+            },
+            {
+              "id": "sangat ketat",
+              "en": "strict, stern"
+            },
+            {
+              "id": "penghormatan",
+              "en": "respect, esteem"
             }
           ],
           "answer": 0,
-          "key": "three-302-l02"
+          "key": "three-284-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["gakkai", "front", "kokoro", "worry-n", "naru-masu"],
-          "trains": "wake-mo-naku",
+          "words": ["meishou", "sakuhin", "word-n", "setsumei", "subarashii"],
+          "trains": "gatai",
           "meaning": {
-            "id": "Menjelang konferensi, hatiku cemas tanpa alasan jelas.",
-            "en": "Before the conference, my heart worries for no reason."
+            "id": "Karya maestro itu indah luar biasa, sulit dijelaskan kata.",
+            "en": "The master's work is so wonderful it is hard to explain."
           },
-          "tokens": ["学会", "の", "前", "で、わけもなく", "心", "が", "心配", "に", "なります"],
-          "distractors": ["厳守"],
-          "alternatives": [
-            ["学会", "の", "前", "で、わけもなく", "心配", "に", "心", "が", "なります"]
+          "tokens": [
+            "名匠",
+            "の",
+            "作品",
+            "は",
+            "言葉",
+            "で",
+            "説明",
+            "しがたいほど",
+            "すばらしい",
+            "です"
           ],
-          "key": "three-290-l06"
+          "distractors": ["ちゅうこく"],
+          "key": "three-272-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yogore"],
-          "jp": "よごれ",
+          "words": ["genkaku"],
+          "jp": "厳格",
           "choices": [
             {
-              "id": "noda kotoran",
-              "en": "stain, dirt"
+              "id": "sangat ketat",
+              "en": "strict, stern"
             },
             {
-              "id": "introspeksi",
-              "en": "self-reflection"
+              "id": "kesadaran diri",
+              "en": "self-awareness"
             },
             {
-              "id": "tata krama",
-              "en": "manners"
+              "id": "penghormatan",
+              "en": "respect, esteem"
             }
           ],
           "answer": 0,
-          "key": "three-304-l03"
+          "key": "three-286-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ikuji"],
+          "words": ["kiritsu"],
           "meaning": {
-            "id": "pengasuhan anak",
-            "en": "childcare"
+            "id": "disiplin, aturan",
+            "en": "discipline, order"
           },
-          "choices": ["育児", "反省", "マナー"],
+          "choices": ["規律", "厳格", "行動"],
           "answer": 0,
-          "key": "three-305-l04"
+          "key": "three-287-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sentakumono"],
-          "jp": "洗濯物",
+          "words": ["sonchou"],
+          "jp": "そんちょう",
           "choices": [
             {
-              "id": "cucian, jemuran",
-              "en": "laundry"
+              "id": "penghormatan",
+              "en": "respect, esteem"
             },
             {
-              "id": "introspeksi",
-              "en": "self-reflection"
+              "id": "sangat ketat",
+              "en": "strict, stern"
             },
             {
               "id": "kepatuhan ketat",
@@ -1915,41 +2011,41 @@
             }
           ],
           "answer": 0,
-          "key": "three-306-l02"
+          "key": "three-288-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["zoukin"],
-          "jp": "ぞうきん",
+          "words": ["kondate"],
+          "jp": "こんだて",
           "choices": [
             {
-              "id": "kain lap",
-              "en": "cleaning rag"
+              "id": "menu masakan",
+              "en": "menu, meal plan"
             },
             {
-              "id": "introspeksi",
-              "en": "self-reflection"
+              "id": "sangat ketat",
+              "en": "strict, stern"
             },
             {
-              "id": "kepatuhan ketat",
-              "en": "strict observance"
+              "id": "kesadaran diri",
+              "en": "self-awareness"
             }
           ],
           "answer": 0,
-          "key": "three-308-l03"
+          "key": "three-290-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kaigo"],
+          "words": ["chitsujo"],
           "meaning": {
-            "id": "perawatan lansia",
-            "en": "nursing care"
+            "id": "ketertiban umum",
+            "en": "public order"
           },
-          "choices": ["介護", "反省", "行動"],
+          "choices": ["秩序", "厳格", "反省"],
           "answer": 0,
-          "key": "three-309-l04"
+          "key": "three-291-l04"
         }
       ],
       "sessions": [
@@ -1968,14 +2064,14 @@
           "exercises": [
             "s3-carrier-序",
             "s3-match-1-2",
-            "three-231-l02",
-            "three-246-l04",
+            "three-213-l02",
+            "three-228-l04",
             "s3-write-a",
             "s3-carrier-徳",
-            "three-229-l06",
+            "three-211-l06",
             "s3-carrier-罰",
             "s3-write-b",
-            "three-232-l06"
+            "three-214-l06"
           ]
         },
         {
@@ -1989,34 +2085,34 @@
           ],
           "exercises": [
             "s3-carrier-厳",
-            "three-262-l04",
-            "three-284-l02",
+            "three-244-l04",
+            "three-266-l02",
             "s3-carrier-省",
-            "three-249-l06",
-            "three-264-l04",
-            "three-250-l06",
-            "three-285-l02j",
-            "three-251-l06",
-            "three-266-l04",
-            "three-252-l06",
-            "three-282-l03"
+            "three-231-l06",
+            "three-246-l04",
+            "three-232-l06",
+            "three-267-l02j",
+            "three-233-l06",
+            "three-248-l04",
+            "three-234-l06",
+            "three-264-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-287-l06",
-            "three-300-l03",
-            "three-288-l06",
-            "three-301-l04",
-            "three-289-l06",
-            "three-302-l02",
-            "three-290-l06",
-            "three-304-l03",
-            "three-305-l04",
-            "three-306-l02",
-            "three-308-l03",
-            "three-309-l04"
+            "three-269-l06",
+            "three-282-l03",
+            "three-270-l06",
+            "three-283-l04",
+            "three-271-l06",
+            "three-284-l02",
+            "three-272-l06",
+            "three-286-l03",
+            "three-287-l04",
+            "three-288-l02",
+            "three-290-l03",
+            "three-291-l04"
           ]
         }
       ]
@@ -2082,133 +2178,65 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["hansei", "joushiki", "koudou"]
+          "words": ["sonchou", "jikaku", "genkaku"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["meishou", "sakuhin", "word-n", "setsumei", "subarashii"],
+          "words": ["sakka", "zuihitsu", "word-n", "miryoku", "aru-masu"],
           "trains": "gatai",
           "meaning": {
-            "id": "Karya maestro adalah hal indah yang sulit dijelaskan kata.",
-            "en": "The master work is something wonderful beyond words."
-          },
-          "tokens": [
-            "名匠",
-            "の",
-            "作品",
-            "は",
-            "言葉",
-            "で",
-            "説明",
-            "しがたい",
-            "すばらしい",
-            "ものです"
-          ],
-          "distractors": ["行動"],
-          "key": "four-340-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yogore"],
-          "jp": "よごれ",
-          "choices": [
-            {
-              "id": "noda kotoran",
-              "en": "stain, dirt"
-            },
-            {
-              "id": "introspeksi",
-              "en": "self-reflection"
-            },
-            {
-              "id": "tata krama",
-              "en": "manners"
-            }
-          ],
-          "answer": 0,
-          "key": "four-342-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hokori"],
-          "meaning": {
-            "id": "debu",
-            "en": "dust"
-          },
-          "choices": ["ほこり", "反省", "道徳"],
-          "answer": 0,
-          "key": "four-360-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sakka", "zuihitsu", "souzou", "miryoku", "aru-masu"],
-          "trains": "gatai",
-          "meaning": {
-            "id": "Esai penulis ini punya pesona yang sulit dibayangkan.",
-            "en": "This author essay has charm that is hard to imagine."
+            "id": "Esai penulis ini punya pesona yang sulit diungkapkan kata.",
+            "en": "This author's essay has charm hard to put into words."
           },
           "tokens": [
             "この",
             "作家",
             "の",
             "随筆",
-            "は",
-            "想像",
-            "しがたい",
+            "には",
+            "言葉",
+            "ではあらわしがたい",
             "魅力",
             "が",
             "あります"
           ],
           "distractors": ["処罰"],
-          "key": "four-343-l06"
+          "key": "four-321-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["zoukin"],
-          "jp": "ぞうきん",
+          "words": ["jikaku"],
+          "jp": "自覚",
           "choices": [
             {
-              "id": "kain lap",
-              "en": "cleaning rag"
+              "id": "kesadaran diri",
+              "en": "self-awareness"
+            },
+            {
+              "id": "sangat ketat",
+              "en": "strict, stern"
             },
             {
               "id": "introspeksi",
               "en": "self-reflection"
-            },
-            {
-              "id": "kepatuhan ketat",
-              "en": "strict observance"
             }
           ],
           "answer": 0,
-          "key": "four-345-l02"
+          "key": "four-323-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["ikuji"],
-          "jp": "育児",
-          "choices": [
-            {
-              "id": "pengasuhan anak",
-              "en": "childcare"
-            },
-            {
-              "id": "introspeksi",
-              "en": "self-reflection"
-            },
-            {
-              "id": "tata krama",
-              "en": "manners"
-            }
-          ],
+          "type": "L04",
+          "words": ["ihan"],
+          "meaning": {
+            "id": "pelanggaran",
+            "en": "violation"
+          },
+          "choices": ["違反", "厳格", "自覚"],
           "answer": 0,
-          "key": "four-341-l03"
+          "key": "four-341-l04"
         },
         {
           "kind": "drill",
@@ -2220,34 +2248,44 @@
             "en": "Writing papers in the lab feels fun for no clear reason."
           },
           "tokens": ["研究室", "で", "論文", "を", "書く", "のが、わけもなく", "楽しい", "です"],
-          "distractors": ["じょうしき"],
-          "key": "four-363-l06"
+          "distractors": ["りんり"],
+          "key": "four-324-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kanshou"],
-          "meaning": {
-            "id": "apresiasi seni",
-            "en": "appreciation"
-          },
-          "choices": ["鑑賞", "反省", "マナー"],
+          "type": "L02",
+          "words": ["kondate"],
+          "jp": "こんだて",
+          "choices": [
+            {
+              "id": "menu masakan",
+              "en": "menu, meal plan"
+            },
+            {
+              "id": "sangat ketat",
+              "en": "strict, stern"
+            },
+            {
+              "id": "kesadaran diri",
+              "en": "self-awareness"
+            }
+          ],
           "answer": 0,
-          "key": "four-364-l04"
+          "key": "four-326-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kaigo"],
-          "jp": "介護",
+          "words": ["kiritsu"],
+          "jp": "規律",
           "choices": [
             {
-              "id": "perawatan lansia",
-              "en": "nursing care"
+              "id": "disiplin, aturan",
+              "en": "discipline, order"
             },
             {
-              "id": "introspeksi",
-              "en": "self-reflection"
+              "id": "sangat ketat",
+              "en": "strict, stern"
             },
             {
               "id": "tindakan, perilaku",
@@ -2255,95 +2293,63 @@
             }
           ],
           "answer": 0,
-          "key": "four-386-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ikuji"],
-          "jp": "育児",
-          "choices": [
-            {
-              "id": "pengasuhan anak",
-              "en": "childcare"
-            },
-            {
-              "id": "introspeksi",
-              "en": "self-reflection"
-            },
-            {
-              "id": "tata krama",
-              "en": "manners"
-            }
-          ],
-          "answer": 0,
-          "key": "four-388-l02"
+          "key": "four-325-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["famous", "gikyoku", "bungaku", "rikai", "aru-masu"],
+          "words": ["famous", "gikyoku", "rikai", "aru-masu"],
           "trains": "gatai",
           "meaning": {
-            "id": "Sastra naskah drama terkenal itu punya bagian sulit dipahami.",
-            "en": "Famous drama literature has parts hard to comprehend."
+            "id": "Naskah drama terkenal punya bagian yang sulit dipahami.",
+            "en": "Famous plays also have parts that are hard to comprehend."
           },
-          "tokens": [
-            "有名",
-            "な",
-            "戯曲",
-            "の",
-            "文学",
-            "は",
-            "理解",
-            "しがたいところも",
-            "あります"
-          ],
-          "distractors": ["厳守"],
-          "key": "four-365-l06"
+          "tokens": ["有名", "な", "戯曲", "には", "理解", "しがたいところも", "あります"],
+          "distractors": ["はいりょ"],
+          "key": "four-344-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["roudoku"],
+          "words": ["tachiirikinshi"],
           "meaning": {
-            "id": "pembacaan nyaring",
-            "en": "reading aloud"
+            "id": "dilarang masuk",
+            "en": "keep out, no entry"
           },
-          "choices": ["朗読", "反省", "じょうしき"],
+          "choices": ["立入禁止", "厳格", "自覚"],
           "answer": 0,
-          "key": "four-366-l04"
+          "key": "four-345-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["koukyou"],
+          "jp": "公共",
+          "choices": [
+            {
+              "id": "publik, umum",
+              "en": "public"
+            },
+            {
+              "id": "sangat ketat",
+              "en": "strict, stern"
+            },
+            {
+              "id": "kesadaran diri",
+              "en": "self-awareness"
+            }
+          ],
+          "answer": 0,
+          "key": "four-367-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["manaa"],
           "jp": "マナー",
-          "choices": ["マナー", "反省", "厳守"],
+          "choices": ["マナー", "厳格", "自覚"],
           "answer": 0,
-          "key": "four-389-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hokori"],
-          "jp": "ほこり",
-          "choices": [
-            {
-              "id": "debu",
-              "en": "dust"
-            },
-            {
-              "id": "introspeksi",
-              "en": "self-reflection"
-            },
-            {
-              "id": "moral, etika",
-              "en": "morals, ethics"
-            }
-          ],
-          "answer": 0,
-          "key": "four-391-l03"
+          "key": "four-370-l02j"
         },
         {
           "kind": "drill",
@@ -2367,33 +2373,102 @@
             "というわけです"
           ],
           "distractors": ["道徳"],
-          "key": "four-367-l06"
+          "key": "four-346-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shishuu"],
+          "words": ["sentakumono"],
           "meaning": {
-            "id": "antologi puisi",
-            "en": "poetry collection"
+            "id": "cucian, jemuran",
+            "en": "laundry"
           },
-          "choices": ["ししゅう", "反省", "マナー"],
+          "choices": ["洗濯物", "厳格", "自覚"],
           "answer": 0,
-          "key": "four-368-l04"
+          "key": "four-347-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kaigo"],
-          "jp": "介護",
+          "words": ["koukyou"],
+          "jp": "公共",
           "choices": [
             {
-              "id": "perawatan lansia",
-              "en": "nursing care"
+              "id": "publik, umum",
+              "en": "public"
+            },
+            {
+              "id": "sangat ketat",
+              "en": "strict, stern"
+            },
+            {
+              "id": "kesadaran diri",
+              "en": "self-awareness"
+            }
+          ],
+          "answer": 0,
+          "key": "four-369-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["chitsujo"],
+          "jp": "秩序",
+          "choices": [
+            {
+              "id": "ketertiban umum",
+              "en": "public order"
+            },
+            {
+              "id": "sangat ketat",
+              "en": "strict, stern"
             },
             {
               "id": "introspeksi",
               "en": "self-reflection"
+            }
+          ],
+          "answer": 0,
+          "key": "four-372-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kasetsu", "kenshou", "gen-in"],
+          "trains": "to-iu-wake-da",
+          "meaning": {
+            "id": "Karena hipotesis diverifikasi, penyebabnya terungkap.",
+            "en": "Verifying the hypothesis means the cause became clear."
+          },
+          "tokens": ["仮説", "を", "検証", "したので、", "原因", "がわかったというわけです"],
+          "distractors": ["はいりょ"],
+          "key": "four-348-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yogore"],
+          "meaning": {
+            "id": "noda kotoran",
+            "en": "stain, dirt"
+          },
+          "choices": ["よごれ", "厳格", "行動"],
+          "answer": 0,
+          "key": "four-349-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kiritsu"],
+          "jp": "規律",
+          "choices": [
+            {
+              "id": "disiplin, aturan",
+              "en": "discipline, order"
+            },
+            {
+              "id": "sangat ketat",
+              "en": "strict, stern"
             },
             {
               "id": "tindakan, perilaku",
@@ -2401,29 +2476,29 @@
             }
           ],
           "answer": 0,
-          "key": "four-393-l02"
+          "key": "four-374-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kanshou"],
-          "jp": "鑑賞",
+          "words": ["ihan"],
+          "jp": "違反",
           "choices": [
             {
-              "id": "apresiasi seni",
-              "en": "appreciation"
+              "id": "pelanggaran",
+              "en": "violation"
             },
             {
-              "id": "introspeksi",
-              "en": "self-reflection"
+              "id": "sangat ketat",
+              "en": "strict, stern"
             },
             {
-              "id": "tata krama",
-              "en": "manners"
+              "id": "kesadaran diri",
+              "en": "self-awareness"
             }
           ],
           "answer": 0,
-          "key": "four-396-l03"
+          "key": "four-376-l03"
         }
       ],
       "sessions": [
@@ -2432,32 +2507,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-340-l06",
-            "four-342-l02",
+            "four-321-l06",
+            "four-323-l02",
             "s4-write-a",
-            "four-360-l04",
+            "four-341-l04",
             "s4-write-a2",
-            "four-343-l06",
-            "four-345-l02",
-            "four-341-l03",
+            "four-324-l06",
+            "four-326-l02",
+            "four-325-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-363-l06",
-            "four-364-l04",
-            "four-386-l03",
-            "four-388-l02",
-            "four-365-l06",
-            "four-366-l04",
-            "four-389-l02j",
-            "four-391-l03",
-            "four-367-l06",
-            "four-368-l04",
-            "four-393-l02",
-            "four-396-l03"
+            "four-344-l06",
+            "four-345-l04",
+            "four-367-l03",
+            "four-370-l02j",
+            "four-346-l06",
+            "four-347-l04",
+            "four-369-l02",
+            "four-372-l03",
+            "four-348-l06",
+            "four-349-l04",
+            "four-374-l02",
+            "four-376-l03"
           ]
         }
       ]
@@ -2509,80 +2584,11 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kasetsu", "shirabeta", "gen-in", "understand-v"],
-          "trains": "to-iu-wake-da",
-          "meaning": {
-            "id": "Karena hipotesis dicek, artinya penyebabnya jadi paham.",
-            "en": "Checking the hypothesis means we understand the cause."
-          },
-          "tokens": ["仮説", "を", "調べた", "ので、", "原因", "が", "分かる", "というわけです"],
-          "distractors": ["道徳"],
-          "key": "palm-407-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["roudoku"],
-          "jp": "朗読",
-          "choices": [
-            {
-              "id": "pembacaan nyaring",
-              "en": "reading aloud"
-            },
-            {
-              "id": "introspeksi",
-              "en": "self-reflection"
-            },
-            {
-              "id": "akal sehat, norma",
-              "en": "common sense"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-417-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shuppan"],
-          "meaning": {
-            "id": "penerbitan",
-            "en": "publishing"
-          },
-          "choices": ["出版", "反省", "マナー"],
-          "answer": 0,
-          "key": "palm-418-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hokori"],
-          "jp": "ほこり",
-          "choices": [
-            {
-              "id": "debu",
-              "en": "dust"
-            },
-            {
-              "id": "introspeksi",
-              "en": "self-reflection"
-            },
-            {
-              "id": "moral, etika",
-              "en": "morals, ethics"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-419-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["jikken", "seikou", "riron", "kansei"],
           "trains": "to-iu-wake-dewa-nai",
           "meaning": {
             "id": "Meski eksperimen berhasil, bukan berarti teorinya tuntas.",
-            "en": "Even if the experiment worked, the theory is not done."
+            "en": "Even if the test worked, the theory is not finished yet."
           },
           "tokens": [
             "じっけん",
@@ -2592,53 +2598,66 @@
             "理論",
             "が",
             "完成",
-            "というわけではありません"
+            "したというわけではありません"
           ],
-          "distractors": ["じょうしき"],
-          "key": "palm-408-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["doutoku"],
-          "jp": "道徳",
-          "choices": ["道徳", "反省", "厳守"],
-          "answer": 0,
-          "key": "palm-420-l02j"
+          "distractors": ["はいりょ"],
+          "key": "palm-388-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shishuu"],
-          "jp": "ししゅう",
+          "words": ["tachiirikinshi"],
+          "jp": "立入禁止",
           "choices": [
             {
-              "id": "antologi puisi",
-              "en": "poetry collection"
+              "id": "dilarang masuk",
+              "en": "keep out, no entry"
             },
             {
-              "id": "introspeksi",
-              "en": "self-reflection"
+              "id": "sangat ketat",
+              "en": "strict, stern"
             },
             {
-              "id": "tata krama",
-              "en": "manners"
+              "id": "kesadaran diri",
+              "en": "self-awareness"
             }
           ],
           "answer": 0,
-          "key": "palm-422-l03"
+          "key": "palm-398-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["monogatari"],
+          "words": ["zoukin"],
           "meaning": {
-            "id": "kisah cerita",
-            "en": "tale, story"
+            "id": "kain lap",
+            "en": "cleaning rag"
           },
-          "choices": ["物語", "反省", "マナー"],
+          "choices": ["ぞうきん", "厳格", "自覚"],
           "answer": 0,
-          "key": "palm-423-l04"
+          "key": "palm-399-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["chitsujo"],
+          "jp": "秩序",
+          "choices": [
+            {
+              "id": "ketertiban umum",
+              "en": "public order"
+            },
+            {
+              "id": "sangat ketat",
+              "en": "strict, stern"
+            },
+            {
+              "id": "introspeksi",
+              "en": "self-reflection"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-400-l02"
         },
         {
           "kind": "drill",
@@ -2647,7 +2666,7 @@
           "trains": "to-iu-wake-dewa-nai",
           "meaning": {
             "id": "Meskipun kuliahnya sulit, bukan berarti tidak bisa paham.",
-            "en": "Just because the lecture is hard does not mean I fail."
+            "en": "A hard lecture does not mean it is impossible to understand."
           },
           "tokens": [
             "講義",
@@ -2658,7 +2677,72 @@
             "というわけではありません"
           ],
           "distractors": ["処罰"],
-          "key": "palm-409-l06"
+          "key": "palm-389-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["doutoku"],
+          "jp": "道徳",
+          "choices": ["道徳", "厳格", "自覚"],
+          "answer": 0,
+          "key": "palm-401-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sentakumono"],
+          "jp": "洗濯物",
+          "choices": [
+            {
+              "id": "cucian, jemuran",
+              "en": "laundry"
+            },
+            {
+              "id": "sangat ketat",
+              "en": "strict, stern"
+            },
+            {
+              "id": "kesadaran diri",
+              "en": "self-awareness"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-402-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["senzai"],
+          "meaning": {
+            "id": "deterjen, sabun cuci",
+            "en": "detergent"
+          },
+          "choices": ["せんざい", "厳格", "行動"],
+          "answer": 0,
+          "key": "palm-403-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["gakkai", "happyou", "riron", "famous"],
+          "trains": "to-iu-wake-da",
+          "meaning": {
+            "id": "Karena presentasi di konferensi, jadi teorinya terkenal.",
+            "en": "Presenting at the conference means the theory got famous."
+          },
+          "tokens": [
+            "学会",
+            "で",
+            "発表",
+            "したので、",
+            "理論",
+            "が",
+            "有名",
+            "になったというわけです"
+          ],
+          "distractors": ["道徳"],
+          "key": "palm-390-l06"
         }
       ],
       "sessions": [
@@ -2666,17 +2750,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-407-l06",
-            "palm-417-l03",
-            "palm-418-l04",
-            "palm-419-l02",
+            "palm-388-l06",
+            "palm-398-l03",
+            "palm-399-l04",
+            "palm-400-l02",
             "palm-write-b",
-            "palm-408-l06",
-            "palm-420-l02j",
-            "palm-422-l03",
+            "palm-389-l06",
+            "palm-401-l02j",
+            "palm-402-l03",
             "palm-write-b2",
-            "palm-423-l04",
-            "palm-409-l06"
+            "palm-403-l04",
+            "palm-390-l06"
           ]
         }
       ]
@@ -2695,12 +2779,12 @@
           "target": "nai-mono-ka",
           "prompt": {
             "id": "Katakan: tidak bisakah ya semua orang menjaga etika moral?",
-            "en": "Say: if only everyone would uphold morals and ethics."
+            "en": "Say: if only everyone could come to uphold moral ethics."
           },
           "accept": [
             "^(?:みんな|皆)が(?:どうとく|道徳)を(?:まもる|守る)ようにならないものでしょうか$"
           ],
-          "example": "皆が道徳を守るように、ならないものでしょうか",
+          "example": "皆が道徳を守るようにならないものでしょうか",
           "words": ["minna", "doutoku", "keep-rule"]
         },
         {
@@ -2744,102 +2828,51 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["doutoku", "shobatsu", "manaa", "genshu"]
+          "words": ["doutoku", "shobatsu", "manaa", "rinri"]
         },
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["hansei", "joushiki", "koudou"]
+          "words": ["chuukoku", "hairyo", "genshu", "hansei"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["joushiki", "koudou", "sonchou", "jikaku", "genkaku"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["honyaku"],
+          "words": ["shokki"],
           "meaning": {
-            "id": "terjemahan",
-            "en": "translation"
+            "id": "peralatan makan",
+            "en": "tableware, dishes"
           },
-          "choices": ["翻訳", "反省", "道徳"],
+          "choices": ["しょっき", "厳格", "自覚"],
           "answer": 0,
-          "key": "review-443-l04"
+          "key": "review-424-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kanshou"],
-          "jp": "鑑賞",
+          "words": ["ihan"],
+          "jp": "違反",
           "choices": [
             {
-              "id": "apresiasi seni",
-              "en": "appreciation"
+              "id": "pelanggaran",
+              "en": "violation"
             },
             {
-              "id": "introspeksi",
-              "en": "self-reflection"
+              "id": "sangat ketat",
+              "en": "strict, stern"
             },
             {
-              "id": "tata krama",
-              "en": "manners"
+              "id": "kesadaran diri",
+              "en": "self-awareness"
             }
           ],
           "answer": 0,
-          "key": "review-445-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["gakkai", "happyou", "riron", "famous"],
-          "trains": "to-iu-wake-da",
-          "meaning": {
-            "id": "Karena presentasi di konferensi, jadi teorinya terkenal.",
-            "en": "Presenting at the conference means the theory got famous."
-          },
-          "tokens": [
-            "学会",
-            "で",
-            "発表",
-            "したので、",
-            "理論",
-            "が",
-            "有名",
-            "になったというわけです"
-          ],
-          "distractors": ["道徳"],
-          "key": "review-450-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kousatsu"],
-          "meaning": {
-            "id": "kajian mendalam",
-            "en": "consideration, study"
-          },
-          "choices": ["考察", "反省", "厳守"],
-          "answer": 0,
-          "key": "review-447-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["roudoku"],
-          "jp": "朗読",
-          "choices": [
-            {
-              "id": "pembacaan nyaring",
-              "en": "reading aloud"
-            },
-            {
-              "id": "introspeksi",
-              "en": "self-reflection"
-            },
-            {
-              "id": "akal sehat, norma",
-              "en": "common sense"
-            }
-          ],
-          "answer": 0,
-          "key": "review-449-l02"
+          "key": "review-426-l02"
         },
         {
           "kind": "drill",
@@ -2858,42 +2891,77 @@
             "検証",
             "がいらないというわけではありません"
           ],
-          "distractors": ["行動"],
-          "key": "review-454-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shuppan"],
-          "jp": "出版",
-          "choices": [
-            {
-              "id": "penerbitan",
-              "en": "publishing"
-            },
-            {
-              "id": "introspeksi",
-              "en": "self-reflection"
-            },
-            {
-              "id": "tata krama",
-              "en": "manners"
-            }
-          ],
-          "answer": 0,
-          "key": "review-444-l03"
+          "distractors": ["ちゅうこく"],
+          "key": "review-431-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ronbun"],
+          "words": ["kaigo"],
           "meaning": {
-            "id": "skripsi, makalah",
-            "en": "thesis, paper"
+            "id": "perawatan lansia",
+            "en": "nursing care"
           },
-          "choices": ["論文", "反省", "厳守"],
+          "choices": ["介護", "厳格", "そんちょう"],
           "answer": 0,
-          "key": "review-451-l04"
+          "key": "review-428-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tachiirikinshi"],
+          "jp": "立入禁止",
+          "choices": [
+            {
+              "id": "dilarang masuk",
+              "en": "keep out, no entry"
+            },
+            {
+              "id": "sangat ketat",
+              "en": "strict, stern"
+            },
+            {
+              "id": "kesadaran diri",
+              "en": "self-awareness"
+            }
+          ],
+          "answer": 0,
+          "key": "review-430-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ondanka", "summer", "tokyo", "hot-weather"],
+          "trains": "yue-ni",
+          "meaning": {
+            "id": "Oleh karena pemanasan global, musim panas Tokyo amat terik.",
+            "en": "Due to global warming, summer in Tokyo is very hot."
+          },
+          "tokens": ["おんだんか", "ゆえに、", "夏", "の", "東京", "はとても", "暑い", "です"],
+          "distractors": ["りんり"],
+          "key": "review-435-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yogore"],
+          "jp": "よごれ",
+          "choices": [
+            {
+              "id": "noda kotoran",
+              "en": "stain, dirt"
+            },
+            {
+              "id": "sangat ketat",
+              "en": "strict, stern"
+            },
+            {
+              "id": "tindakan, perilaku",
+              "en": "action, behavior"
+            }
+          ],
+          "answer": 0,
+          "key": "review-425-l03"
         }
       ],
       "sessions": [
@@ -2902,18 +2970,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-443-l04",
-            "review-445-l02",
-            "review-450-l06",
+            "review-424-l04",
+            "review-426-l02",
+            "review-431-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-447-l04",
-            "review-449-l02",
+            "review-428-l04",
+            "review-430-l02",
             "rev-write-a2",
-            "review-454-l06",
+            "review-435-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-444-l03",
-            "review-451-l04"
+            "review-425-l03"
           ]
         }
       ]

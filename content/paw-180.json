@@ -2,8 +2,8 @@
   "id": "paw-180",
   "prev": "paw-179",
   "title": {
-    "id": "Taman Yamashita",
-    "en": "Yamashita Park"
+    "id": "Siaga bencana & harapan",
+    "en": "Disaster safety & hope"
   },
   "words": [
     {
@@ -34,6 +34,42 @@
       "spellings": ["平穏"]
     },
     {
+      "key": "tsunami",
+      "jp": "つなみ",
+      "meaning": {
+        "id": "tsunami",
+        "en": "tsunami"
+      },
+      "spellings": ["津波"]
+    },
+    {
+      "key": "kasai",
+      "jp": "かさい",
+      "meaning": {
+        "id": "kebakaran",
+        "en": "fire, conflagration"
+      },
+      "spellings": ["火災"]
+    },
+    {
+      "key": "shinsui",
+      "jp": "しんすい",
+      "meaning": {
+        "id": "kebanjiran, tergenang",
+        "en": "flooding, inundation"
+      },
+      "spellings": ["浸水"]
+    },
+    {
+      "key": "chuuihou",
+      "jp": "ちゅういほう",
+      "meaning": {
+        "id": "imbauan waspada",
+        "en": "weather advisory"
+      },
+      "spellings": ["注意報"]
+    },
+    {
       "key": "koori",
       "jp": "こおり",
       "meaning": {
@@ -59,6 +95,33 @@
         "en": "trust"
       },
       "spellings": ["信頼"]
+    },
+    {
+      "key": "hinanjo",
+      "jp": "ひなんじょ",
+      "meaning": {
+        "id": "tempat pengungsian",
+        "en": "evacuation shelter"
+      },
+      "spellings": ["避難所"]
+    },
+    {
+      "key": "keikai",
+      "jp": "けいかい",
+      "meaning": {
+        "id": "kewaspadaan",
+        "en": "vigilance, caution"
+      },
+      "spellings": ["警戒"]
+    },
+    {
+      "key": "bichiku",
+      "jp": "びちく",
+      "meaning": {
+        "id": "persediaan darurat",
+        "en": "emergency stockpile"
+      },
+      "spellings": ["備蓄"]
     }
   ],
   "carriers": [
@@ -102,10 +165,10 @@
       }
     },
     "ni-taenai": {
-      "title": "Nにたえない",
+      "title": "N／V(kamus)にたえない",
       "reason": {
-        "id": "Pakai Nにたえない untuk rasa yang terlalu berat ditahan, atau rasa terima kasih yang mendalam.",
-        "en": "Use Nにたえない for something unbearable to witness, or deep gratitude/regret."
+        "id": "Pakai N／V(kamus)にたえない untuk rasa yang terlalu berat ditahan, atau rasa terima kasih yang mendalam.",
+        "en": "Use N or dictionary-form V + にたえない for something unbearable to witness, or deep gratitude/regret."
       }
     }
   },
@@ -118,10 +181,13 @@
       },
       "cards": [
         {
-          "words": ["kyuujo", "heion"]
+          "words": ["heion", "hinan"]
         },
         {
-          "words": ["hinan"]
+          "words": ["kyuujo", "tsunami", "kasai"]
+        },
+        {
+          "words": ["shinsui", "chuuihou"]
         },
         {
           "pattern": "te-yamanai",
@@ -142,10 +208,10 @@
             },
             {
               "pattern": "te-yamanai",
-              "words": ["kyuujo", "person", "safe-na"],
-              "jp": "救助の人の安全をいのってやみません",
+              "words": ["safe-na"],
+              "jp": "きゅうじょたいの安全をいのってやみません",
               "meaning": {
-                "id": "Saya tiada henti mendoakan tim penyelamat.",
+                "id": "Saya tiada henti mendoakan keselamatan tim penyelamat.",
                 "en": "I pray endlessly for the rescue team's safety."
               }
             }
@@ -170,16 +236,66 @@
           "words": ["saigai", "town", "heion"]
         },
         {
+          "key": "s2-read",
+          "kind": "read",
+          "lines": [
+            {
+              "pattern": "te-yamanai",
+              "words": ["safe-na"],
+              "jp": "きゅうじょたいの安全をいのってやみません",
+              "meaning": {
+                "id": "Saya tiada henti mendoakan keselamatan tim penyelamat.",
+                "en": "I pray endlessly for the rescue team's safety."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "te-yamanai",
+                "words": ["safe-na"],
+                "jp": "きゅうじょたいの安全をいのってやみません",
+                "meaning": {
+                  "id": "Saya tiada henti mendoakan keselamatan tim penyelamat.",
+                  "en": "I pray endlessly for the rescue team's safety."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-yamanai",
+                "words": ["yokohama", "seichou", "heion"],
+                "jp": "横浜の成長とへいおんをのぞんでやみません",
+                "meaning": {
+                  "id": "Saya terus berharap pertumbuhan dan damai Yokohama.",
+                  "en": "I sincerely wish for Yokohama's growth and peace."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-yamanai",
+                "words": ["friend", "seikou", "kokoro"],
+                "jp": "友達のせいこうを心からいのってやみません",
+                "meaning": {
+                  "id": "Saya mendoakan sukses teman sepenuh hati.",
+                  "en": "I pray endlessly from the heart for my friend."
+                }
+              }
+            ]
+          ]
+        },
+        {
           "key": "s2-write-2",
           "kind": "write",
           "target": "te-yamanai",
           "prompt": {
-            "id": "Katakan: saya tiada henti mendoakan tim penyelamat.",
+            "id": "Katakan: saya tiada henti mendoakan keselamatan tim penyelamat.",
             "en": "Say: I pray endlessly for the rescue team's safety."
           },
-          "accept": ["^(?:きゅうじょ|救助)の(?:ひと|人)の(?:あんぜん|安全)をいのってやみません$"],
-          "example": "救助の人の安全をいのってやみません",
-          "words": ["kyuujo", "person", "safe-na"]
+          "accept": ["^きゅうじょたいの(?:あんぜん|安全)をいのってやみません$"],
+          "example": "きゅうじょたいの安全をいのってやみません",
+          "words": ["safe-na"]
         },
         {
           "key": "s2-write-3",
@@ -198,33 +314,11 @@
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["hinan", "kyuujo", "heion"]
+          "words": ["hinan", "kyuujo", "heion", "tsunami"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kyuujo"],
-          "jp": "救助",
-          "choices": [
-            {
-              "id": "penyelamatan",
-              "en": "rescue"
-            },
-            {
-              "id": "ketenangan, damai",
-              "en": "peace and calm"
-            },
-            {
-              "id": "angin badai",
-              "en": "windstorm"
-            }
-          ],
-          "answer": 0,
-          "key": "one-01-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["heion"],
           "jp": "へいおん",
           "choices": [
@@ -233,12 +327,34 @@
               "en": "peace and calm"
             },
             {
-              "id": "penyelamatan",
-              "en": "rescue"
+              "id": "evakuasi, pengungsian",
+              "en": "evacuation"
             },
             {
-              "id": "peringatan dini",
-              "en": "weather warning"
+              "id": "hujan sangat lebat",
+              "en": "torrential rain"
+            }
+          ],
+          "answer": 0,
+          "key": "one-01-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hinan"],
+          "jp": "避難",
+          "choices": [
+            {
+              "id": "evakuasi, pengungsian",
+              "en": "evacuation"
+            },
+            {
+              "id": "ketenangan, damai",
+              "en": "peace and calm"
+            },
+            {
+              "id": "hujan sangat lebat",
+              "en": "torrential rain"
             }
           ],
           "answer": 0,
@@ -252,14 +368,14 @@
             "id": "kerang merah",
             "en": "ark shell"
           },
-          "choices": ["赤貝", "へいおん", "警報"],
+          "choices": ["赤貝", "避難", "ごうう"],
           "answer": 0,
           "key": "one-05-l04"
         },
         {
           "key": "one-06-l05",
           "kind": "match",
-          "words": ["gyogyou", "ami", "oki", "akagai"]
+          "words": ["tsuru", "gyosen", "engan", "akagai"]
         },
         {
           "kind": "drill",
@@ -278,47 +394,15 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["heion"],
-          "jp": "へいおん",
-          "choices": [
-            {
-              "id": "ketenangan, damai",
-              "en": "peace and calm"
-            },
-            {
-              "id": "penyelamatan",
-              "en": "rescue"
-            },
-            {
-              "id": "peringatan dini",
-              "en": "weather warning"
-            }
-          ],
+          "type": "L04",
+          "words": ["hinan"],
+          "meaning": {
+            "id": "evakuasi, pengungsian",
+            "en": "evacuation"
+          },
+          "choices": ["避難", "へいおん", "ごうう"],
           "answer": 0,
-          "key": "one-09-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["akagai"],
-          "jp": "赤貝",
-          "choices": [
-            {
-              "id": "kerang merah",
-              "en": "ark shell"
-            },
-            {
-              "id": "ketenangan, damai",
-              "en": "peace and calm"
-            },
-            {
-              "id": "peringatan dini",
-              "en": "weather warning"
-            }
-          ],
-          "answer": 0,
-          "key": "one-14-l03"
+          "key": "one-04-l04"
         },
         {
           "kind": "drill",
@@ -330,26 +414,26 @@
             "en": "After the disaster, I endlessly wish for town peace."
           },
           "tokens": ["災害", "のあと、", "町", "の", "へいおん", "をのぞんでやみません"],
-          "distractors": ["利益"],
-          "key": "one-04-l06"
+          "distractors": ["供給"],
+          "key": "one-02-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hinan"],
-          "jp": "避難",
+          "words": ["kyuujo"],
+          "jp": "救助",
           "choices": [
             {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
+              "id": "penyelamatan",
+              "en": "rescue"
             },
             {
-              "id": "ketenangan, damai",
-              "en": "peace and calm"
+              "id": "kebakaran",
+              "en": "fire, conflagration"
             },
             {
-              "id": "kerusakan, dampak",
-              "en": "damage"
+              "id": "kabut tebal",
+              "en": "dense fog"
             }
           ],
           "answer": 0,
@@ -357,56 +441,72 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kyuujo"],
-          "meaning": {
-            "id": "penyelamatan",
-            "en": "rescue"
-          },
-          "choices": ["救助", "避難", "災害"],
+          "type": "L02",
+          "words": ["tsunami"],
+          "jp": "つなみ",
+          "choices": [
+            {
+              "id": "tsunami",
+              "en": "tsunami"
+            },
+            {
+              "id": "kebakaran",
+              "en": "fire, conflagration"
+            },
+            {
+              "id": "ketenangan, damai",
+              "en": "peace and calm"
+            }
+          ],
           "answer": 0,
-          "key": "one-38-l04"
+          "key": "one-24-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kasai"],
+          "jp": "火災",
+          "choices": [
+            {
+              "id": "kebakaran",
+              "en": "fire, conflagration"
+            },
+            {
+              "id": "tsunami",
+              "en": "tsunami"
+            },
+            {
+              "id": "ketenangan, damai",
+              "en": "peace and calm"
+            }
+          ],
+          "answer": 0,
+          "key": "one-25-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hamabe", "sunahama", "pretty", "shiokaze", "strong-a"],
-          "trains": "koto-wa-koto-da-ga",
+          "words": ["safe-na"],
+          "trains": "te-yamanai",
           "meaning": {
-            "id": "Pantai berpasir memang indah, tapi anginnya kuat.",
-            "en": "The sandy shore is pretty, but the breeze is strong."
+            "id": "Saya tiada henti mendoakan keselamatan tim penyelamat.",
+            "en": "I pray endlessly for the rescue team's safety."
           },
-          "tokens": [
-            "はまべ",
-            "の",
-            "砂浜",
-            "は",
-            "きれい",
-            "なことは",
-            "きれい",
-            "だが、",
-            "潮風",
-            "が",
-            "強い",
-            "です"
-          ],
-          "distractors": ["へいおん"],
-          "key": "one-24-l06"
+          "tokens": ["きゅうじょたいの", "安全", "をいのってやみません"],
+          "distractors": ["つなみ"],
+          "key": "one-27-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["sea", "moguru", "fish"],
-          "trains": "mono-nara",
+          "type": "L04",
+          "words": ["kasai"],
           "meaning": {
-            "id": "Kalau bisa menyelam di laut, saya mau lihat ikan.",
-            "en": "If I could dive in the sea, I'd love to see fish."
+            "id": "kebakaran",
+            "en": "fire, conflagration"
           },
-          "before": "海に潜ることができる",
-          "after": "、魚をみたいです",
-          "choices": ["ものなら", "ばかりに", "くせに"],
+          "choices": ["火災", "つなみ", "へいおん"],
           "answer": 0,
-          "key": "one-37-l09"
+          "key": "one-26-l04"
         },
         {
           "kind": "drill",
@@ -420,23 +520,26 @@
           },
           "decoys": [
             {
-              "id": "transaksi bisnis",
-              "en": "business transaction"
+              "id": "penjualan",
+              "en": "sales"
             }
           ],
-          "key": "one-25-l06j"
+          "key": "one-28-l06j"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["heion"],
+          "type": "L09",
+          "words": ["sea", "fish"],
+          "trains": "mono-nara",
           "meaning": {
-            "id": "ketenangan, damai",
-            "en": "peace and calm"
+            "id": "Kalau bisa menyelam di laut, saya mau lihat ikan.",
+            "en": "If I could dive in the sea, I'd love to see fish."
           },
-          "choices": ["へいおん", "避難", "ひがい"],
+          "before": "海にもぐれる",
+          "after": "、魚をみたいです",
+          "choices": ["ものなら", "くせに", "わりに"],
           "answer": 0,
-          "key": "one-41-l04"
+          "key": "one-40-l09"
         },
         {
           "kind": "drill",
@@ -448,8 +551,20 @@
             "en": "With a storm warning out, I worry deeply for family."
           },
           "tokens": ["暴風", "の", "警報", "がでて、", "かぞく", "がしんぱいでなりません"],
-          "distractors": ["損失"],
-          "key": "one-26-l06"
+          "distractors": ["株式"],
+          "key": "one-29-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["heion"],
+          "meaning": {
+            "id": "ketenangan, damai",
+            "en": "peace and calm"
+          },
+          "choices": ["へいおん", "火災", "救助"],
+          "answer": 0,
+          "key": "one-41-l04"
         },
         {
           "kind": "drill",
@@ -462,36 +577,70 @@
           },
           "before": "早くきけばよかった",
           "after": "、失敗してしまいました",
-          "choices": ["ものを", "ついでに", "たびに"],
+          "choices": ["ものを", "ついでに", "わりに"],
           "answer": 0,
-          "key": "one-40-l09"
+          "key": "one-43-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shinsui"],
+          "jp": "しんすい",
+          "choices": [
+            {
+              "id": "kebanjiran, tergenang",
+              "en": "flooding, inundation"
+            },
+            {
+              "id": "imbauan waspada",
+              "en": "weather advisory"
+            },
+            {
+              "id": "evakuasi, pengungsian",
+              "en": "evacuation"
+            }
+          ],
+          "answer": 0,
+          "key": "one-58-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["chuuihou"],
+          "jp": "注意報",
+          "choices": [
+            {
+              "id": "imbauan waspada",
+              "en": "weather advisory"
+            },
+            {
+              "id": "kebanjiran, tergenang",
+              "en": "flooding, inundation"
+            },
+            {
+              "id": "ketenangan, damai",
+              "en": "peace and calm"
+            }
+          ],
+          "answer": 0,
+          "key": "one-60-l02"
+        },
+        {
+          "key": "one-74-l05",
+          "kind": "match",
+          "words": ["hinan", "kyuujo", "tsunami", "kasai"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hinan"],
+          "words": ["kyuujo"],
           "meaning": {
-            "id": "evakuasi, pengungsian",
-            "en": "evacuation"
+            "id": "penyelamatan",
+            "en": "rescue"
           },
-          "choices": ["避難", "へいおん", "ひがい"],
+          "choices": ["救助", "注意報", "避難"],
           "answer": 0,
-          "key": "one-44-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["kare", "doryoku", "kandou"],
-          "trains": "mono-ga-aru",
-          "meaning": {
-            "id": "Dalam usahanya ada sesuatu yang sungguh haru.",
-            "en": "There is something truly moving in his effort."
-          },
-          "before": "彼の努力には感動させる",
-          "after": "",
-          "choices": ["ものがあります", "つもりです", "おかげです"],
-          "answer": 0,
-          "key": "one-43-l09"
+          "key": "one-77-l04"
         },
         {
           "kind": "drill",
@@ -503,79 +652,101 @@
             "en": "Seeing disaster damage, I feel unbearably sad."
           },
           "tokens": ["災害", "の", "ひがい", "を", "見て、", "かなしくてなりません"],
-          "distractors": ["株式"],
-          "key": "one-59-l06"
-        },
-        {
-          "key": "one-71-l05",
-          "kind": "match",
-          "words": ["kyuujo", "heion", "hinan", "akagai"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kyuujo", "person", "safe-na"],
-          "trains": "te-yamanai",
-          "jp": "救助の人の安全をいのってやみません",
-          "meaning": {
-            "id": "Saya tiada henti mendoakan tim penyelamat.",
-            "en": "I pray endlessly for the rescue team's safety."
-          },
-          "decoys": [
-            {
-              "id": "penjualan",
-              "en": "sales"
-            }
-          ],
-          "key": "one-60-l06j"
+          "distractors": ["つなみ"],
+          "key": "one-62-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hamabe"],
-          "jp": "はまべ",
+          "words": ["akagai"],
+          "jp": "赤貝",
           "choices": [
             {
-              "id": "tepi pantai",
-              "en": "beach shore"
+              "id": "kerang merah",
+              "en": "ark shell"
             },
             {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
+              "id": "imbauan waspada",
+              "en": "weather advisory"
             },
             {
-              "id": "kerusakan, dampak",
-              "en": "damage"
+              "id": "tsunami",
+              "en": "tsunami"
             }
           ],
           "answer": 0,
-          "key": "one-73-l03"
+          "key": "one-76-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shinsen", "food", "eat", "spicy", "dislike-na"],
+          "words": ["spicy", "food", "eat"],
           "trains": "koto-wa-koto-da-ga",
           "meaning": {
-            "id": "Makanan segar sih makan, tapi saya benci pedas.",
-            "en": "I do eat fresh food, but I dislike spicy dishes."
+            "id": "Makanan pedas sih saya makan, tapi tidak bisa makan banyak.",
+            "en": "I do eat spicy food, though I cannot eat a lot."
           },
           "tokens": [
-            "しんせん",
-            "な",
+            "辛い",
             "食べ物",
             "を",
             "食べる",
             "ことは",
             "食べる",
-            "が、",
-            "辛い",
-            "のは",
-            "きらい",
-            "です"
+            "が、たくさんはたべられません"
           ],
           "distractors": ["避難"],
-          "key": "one-61-l06"
+          "key": "one-63-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shinsui"],
+          "meaning": {
+            "id": "kebanjiran, tergenang",
+            "en": "flooding, inundation"
+          },
+          "choices": ["しんすい", "注意報", "避難"],
+          "answer": 0,
+          "key": "one-59-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kiri", "oki", "boat", "worry-n"],
+          "trains": "te-naranai",
+          "meaning": {
+            "id": "Kabutnya tebal sekali, saya sangat cemas soal kapal di lepas pantai.",
+            "en": "The fog is so thick that I cannot stop worrying about the boats offshore."
+          },
+          "tokens": ["霧", "がこくて、", "沖", "の", "船", "が", "心配", "でなりません"],
+          "distractors": ["へいおん"],
+          "key": "one-64-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["chuuihou"],
+          "meaning": {
+            "id": "imbauan waspada",
+            "en": "weather advisory"
+          },
+          "choices": ["注意報", "しんすい", "へいおん"],
+          "answer": 0,
+          "key": "one-61-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yamashita", "park", "near"],
+          "trains": "mono-nara",
+          "meaning": {
+            "id": "Kalau bisa tinggal dekat Taman Yamashita, mau coba.",
+            "en": "If I could live near Yamashita Park, I'd love to."
+          },
+          "tokens": ["山下", "公園", "の", "近く", "にすめるものなら、すんでみたいです"],
+          "distractors": ["つなみ"],
+          "key": "one-65-l06"
         },
         {
           "kind": "drill",
@@ -588,126 +759,23 @@
               "en": "ark shell"
             },
             {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
+              "id": "imbauan waspada",
+              "en": "weather advisory"
             },
             {
-              "id": "kerusakan, dampak",
-              "en": "damage"
+              "id": "tsunami",
+              "en": "tsunami"
             }
           ],
           "answer": 0,
-          "key": "one-75-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kaminari", "kiri", "oki", "boat"],
-          "trains": "te-naranai",
-          "meaning": {
-            "id": "Petir dan kabut kuat, saya cemas soal kapal laut.",
-            "en": "Thunder and fog are heavy; I worry for the boats."
-          },
-          "tokens": ["雷", "と", "霧", "がつよくて、", "沖", "の", "船", "がしんぱいでなりません"],
-          "distractors": ["損失"],
-          "key": "one-63-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hamabe"],
-          "meaning": {
-            "id": "tepi pantai",
-            "en": "beach shore"
-          },
-          "choices": ["はまべ", "避難", "ひがい"],
-          "answer": 0,
-          "key": "one-74-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kamome"],
-          "jp": "かもめ",
-          "choices": [
-            {
-              "id": "burung camar",
-              "en": "seagull"
-            },
-            {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
-            },
-            {
-              "id": "peringatan dini",
-              "en": "weather warning"
-            }
-          ],
-          "answer": 0,
-          "key": "one-78-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kyuujo"],
-          "jp": "救助",
-          "choices": [
-            {
-              "id": "penyelamatan",
-              "en": "rescue"
-            },
-            {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
-            },
-            {
-              "id": "bencana alam",
-              "en": "disaster"
-            }
-          ],
-          "answer": 0,
-          "key": "one-80-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["boufuu"],
-          "meaning": {
-            "id": "angin badai",
-            "en": "windstorm"
-          },
-          "choices": ["暴風", "避難", "警報"],
-          "answer": 0,
-          "key": "one-84-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["saigai"],
-          "jp": "災害",
-          "choices": [
-            {
-              "id": "bencana alam",
-              "en": "disaster"
-            },
-            {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
-            },
-            {
-              "id": "angin badai",
-              "en": "windstorm"
-            }
-          ],
-          "answer": 0,
-          "key": "one-87-l03"
+          "key": "one-78-l02"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["kyuujo", "heion"]
+              "words": ["heion", "hinan"]
             },
             {
               "pattern": "te-yamanai",
@@ -728,10 +796,10 @@
                 },
                 {
                   "pattern": "te-yamanai",
-                  "words": ["kyuujo", "person", "safe-na"],
-                  "jp": "救助の人の安全をいのってやみません",
+                  "words": ["safe-na"],
+                  "jp": "きゅうじょたいの安全をいのってやみません",
                   "meaning": {
-                    "id": "Saya tiada henti mendoakan tim penyelamat.",
+                    "id": "Saya tiada henti mendoakan keselamatan tim penyelamat.",
                     "en": "I pray endlessly for the rescue team's safety."
                   }
                 }
@@ -749,48 +817,52 @@
             "one-06-l05",
             "s2-write-1",
             "one-13-l09",
-            "one-09-l03",
+            "s2-read",
+            "one-04-l04",
             "s2-write-2",
-            "one-14-l03",
-            "one-04-l06"
+            "one-02-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["hinan"]
+              "words": ["kyuujo", "tsunami", "kasai"]
             }
           ],
           "exercises": [
             "one-23-l03",
+            "one-24-l02",
+            "one-25-l03",
             "s2-match-1",
-            "one-38-l04",
             "s2-write-3",
-            "one-24-l06",
-            "one-37-l09",
-            "one-25-l06j",
-            "one-41-l04",
-            "one-26-l06",
+            "one-27-l06",
+            "one-26-l04",
+            "one-28-l06j",
             "one-40-l09",
-            "one-44-l04",
+            "one-29-l06",
+            "one-41-l04",
             "one-43-l09"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["shinsui", "chuuihou"]
+            }
+          ],
           "exercises": [
-            "one-59-l06",
-            "one-71-l05",
-            "one-60-l06j",
-            "one-73-l03",
-            "one-61-l06",
-            "one-75-l02",
+            "one-58-l03",
+            "one-60-l02",
+            "one-74-l05",
+            "one-77-l04",
+            "one-62-l06",
+            "one-76-l03",
             "one-63-l06",
-            "one-74-l04",
-            "one-78-l03",
-            "one-80-l02",
-            "one-84-l04",
-            "one-87-l03"
+            "one-59-l04",
+            "one-64-l06",
+            "one-61-l04",
+            "one-65-l06",
+            "one-78-l02"
           ]
         }
       ]
@@ -806,23 +878,26 @@
           "words": ["koori", "bousai"]
         },
         {
-          "words": ["shinrai"]
+          "words": ["shinrai", "hinanjo", "keikai"]
+        },
+        {
+          "words": ["bichiku"]
         },
         {
           "pattern": "ni-taenai",
-          "title": "Nにたえない",
+          "title": "N／V(kamus)にたえない",
           "body": {
-            "id": "Terharu: 感動[にたえない]\nDilihat: 見る[にたえない]",
-            "en": "Moved: 感動[にたえない]\nWitness: 見る[にたえない]"
+            "id": "Terima kasih: 感謝[にたえない]\nDilihat: 見る[にたえない]",
+            "en": "Grateful: 感謝[にたえない]\nWitness: 見る[にたえない]"
           },
           "examples": [
             {
               "pattern": "ni-taenai",
-              "words": ["kyuujo", "shien", "kandou"],
-              "jp": "救助の支援には感動にたえません",
+              "words": ["kyuujo", "shien", "kansha"],
+              "jp": "救助の支援には感謝にたえません",
               "meaning": {
-                "id": "Saya sungguh terharu atas dukungan penyelamatan.",
-                "en": "I am deeply moved by the rescue support."
+                "id": "Saya amat berterima kasih atas dukungan penyelamatan.",
+                "en": "I am deeply grateful for the rescue support."
               }
             },
             {
@@ -847,12 +922,12 @@
           "kind": "write",
           "target": "ni-taenai",
           "prompt": {
-            "id": "Katakan: saya sungguh terharu atas dukungan penyelamatan.",
-            "en": "Say: I am deeply moved by the rescue support."
+            "id": "Katakan: saya amat berterima kasih atas dukungan penyelamatan.",
+            "en": "Say: I am deeply grateful for the rescue support."
           },
-          "accept": ["^(?:きゅうじょ|救助)の(?:しえん|支援)には(?:かんどう|感動)にたえません$"],
-          "example": "救助の支援には感動にたえません",
-          "words": ["kyuujo", "shien", "kandou"]
+          "accept": ["^(?:きゅうじょ|救助)の(?:しえん|支援)には(?:かんしゃ|感謝)にたえません$"],
+          "example": "救助の支援には感謝にたえません",
+          "words": ["kyuujo", "shien", "kansha"]
         },
         {
           "key": "s3-write-2",
@@ -871,19 +946,19 @@
           "kind": "write",
           "target": "ni-taenai",
           "prompt": {
-            "id": "Katakan: hilangnya kepercayaan mitigasi sangat disayangkan.",
-            "en": "Say: losing trust in disaster safety is deeply sad."
+            "id": "Katakan: hilangnya kepercayaan terhadap mitigasi bencana sangat disayangkan.",
+            "en": "Say: losing trust in disaster prevention is deeply regrettable."
           },
           "accept": [
-            "^(?:ぼうさい|防災)の(?:しんらい|信頼)をうしなったことは(?:ざんねん|残念)にたえません$"
+            "^(?:ぼうさい|防災)への(?:しんらい|信頼)をうしなったことは(?:ざんねん|残念)にたえません$"
           ],
-          "example": "ぼうさいの信頼をうしなったことは残念にたえません",
+          "example": "ぼうさいへの信頼をうしなったことは残念にたえません",
           "words": ["bousai", "shinrai", "zannen"]
         },
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["koori", "bousai", "shinrai"]
+          "words": ["koori", "bousai", "shinrai", "hinanjo", "keikai", "bichiku"]
         },
         {
           "kind": "drill",
@@ -900,12 +975,12 @@
               "en": "disaster prevention"
             },
             {
-              "id": "peringatan dini",
-              "en": "weather warning"
+              "id": "penyelamatan",
+              "en": "rescue"
             }
           ],
           "answer": 0,
-          "key": "two-115-l03"
+          "key": "two-106-l03"
         },
         {
           "kind": "drill",
@@ -922,39 +997,39 @@
               "en": "ice"
             },
             {
-              "id": "peringatan dini",
-              "en": "weather warning"
+              "id": "penyelamatan",
+              "en": "rescue"
             }
           ],
           "answer": 0,
-          "key": "two-117-l02"
+          "key": "two-108-l02"
         },
         {
-          "key": "two-120-l05",
+          "key": "two-111-l05",
           "kind": "match",
-          "words": ["kyuujo", "heion", "hinan", "koori"]
+          "words": ["shinsui", "chuuihou", "koori", "bousai"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hinan"],
-          "jp": "避難",
+          "words": ["heion"],
+          "jp": "へいおん",
           "choices": [
             {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
+              "id": "ketenangan, damai",
+              "en": "peace and calm"
             },
             {
               "id": "mitigasi bencana",
               "en": "disaster prevention"
             },
             {
-              "id": "ketenangan, damai",
-              "en": "peace and calm"
+              "id": "imbauan waspada",
+              "en": "weather advisory"
             }
           ],
           "answer": 0,
-          "key": "two-119-l02"
+          "key": "two-110-l02"
         },
         {
           "kind": "drill",
@@ -964,9 +1039,9 @@
             "id": "es",
             "en": "ice"
           },
-          "choices": ["氷", "ぼうさい", "警報"],
+          "choices": ["氷", "ぼうさい", "救助"],
           "answer": 0,
-          "key": "two-116-l04"
+          "key": "two-107-l04"
         },
         {
           "kind": "drill",
@@ -979,9 +1054,9 @@
           },
           "before": "災害のひがいは見る",
           "after": "",
-          "choices": ["にたえません", "ばかりに", "ついでに"],
+          "choices": ["にたえません", "べきです", "はずです"],
           "answer": 0,
-          "key": "two-122-l09"
+          "key": "two-113-l09"
         },
         {
           "kind": "drill",
@@ -991,44 +1066,44 @@
             "id": "mitigasi bencana",
             "en": "disaster prevention"
           },
-          "choices": ["ぼうさい", "氷", "警報"],
+          "choices": ["ぼうさい", "氷", "救助"],
           "answer": 0,
-          "key": "two-118-l04"
+          "key": "two-109-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["boufuu"],
-          "jp": "暴風",
+          "words": ["hinan"],
+          "jp": "避難",
           "choices": [
             {
-              "id": "angin badai",
-              "en": "windstorm"
+              "id": "evakuasi, pengungsian",
+              "en": "evacuation"
             },
             {
               "id": "mitigasi bencana",
               "en": "disaster prevention"
             },
             {
-              "id": "penyelamatan",
-              "en": "rescue"
+              "id": "imbauan waspada",
+              "en": "weather advisory"
             }
           ],
           "answer": 0,
-          "key": "two-127-l03"
+          "key": "two-118-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kyuujo", "shien", "kandou"],
+          "words": ["kyuujo", "shien", "kansha"],
           "trains": "ni-taenai",
           "meaning": {
-            "id": "Saya sungguh terharu atas dukungan penyelamatan.",
-            "en": "I am deeply moved by the rescue support."
+            "id": "Saya amat berterima kasih atas dukungan penyelamatan.",
+            "en": "I am deeply grateful for the rescue support."
           },
-          "tokens": ["救助", "の", "支援", "には", "感動", "にたえません"],
-          "distractors": ["避難"],
-          "key": "two-121-l06"
+          "tokens": ["救助", "の", "支援", "には", "感謝", "にたえません"],
+          "distractors": ["火災"],
+          "key": "two-112-l06"
         },
         {
           "kind": "drill",
@@ -1041,28 +1116,60 @@
               "en": "trust"
             },
             {
-              "id": "mitigasi bencana",
-              "en": "disaster prevention"
+              "id": "kewaspadaan",
+              "en": "vigilance, caution"
             },
             {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
+              "id": "mitigasi bencana",
+              "en": "disaster prevention"
             }
           ],
           "answer": 0,
-          "key": "two-143-l03"
+          "key": "two-134-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kamome"],
-          "meaning": {
-            "id": "burung camar",
-            "en": "seagull"
-          },
-          "choices": ["かもめ", "信頼", "へいおん"],
+          "type": "L02",
+          "words": ["hinanjo"],
+          "jp": "避難所",
+          "choices": [
+            {
+              "id": "tempat pengungsian",
+              "en": "evacuation shelter"
+            },
+            {
+              "id": "kewaspadaan",
+              "en": "vigilance, caution"
+            },
+            {
+              "id": "kepercayaan",
+              "en": "trust"
+            }
+          ],
           "answer": 0,
-          "key": "two-159-l04"
+          "key": "two-136-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["keikai"],
+          "jp": "けいかい",
+          "choices": [
+            {
+              "id": "kewaspadaan",
+              "en": "vigilance, caution"
+            },
+            {
+              "id": "tempat pengungsian",
+              "en": "evacuation shelter"
+            },
+            {
+              "id": "kebanjiran, tergenang",
+              "en": "flooding, inundation"
+            }
+          ],
+          "answer": 0,
+          "key": "two-138-l03"
         },
         {
           "kind": "drill",
@@ -1074,75 +1181,20 @@
             "en": "The disaster damage is unbearable to witness."
           },
           "tokens": ["災害", "の", "ひがい", "は", "見る", "にたえません"],
-          "distractors": ["避難"],
-          "key": "two-144-l06"
+          "distractors": ["へいおん"],
+          "key": "two-140-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["saigai"],
+          "words": ["shinrai"],
           "meaning": {
-            "id": "bencana alam",
-            "en": "disaster"
+            "id": "kepercayaan",
+            "en": "trust"
           },
-          "choices": ["災害", "信頼", "救助"],
+          "choices": ["信頼", "けいかい", "ぼうさい"],
           "answer": 0,
-          "key": "two-161-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kyuujo", "shien", "kandou"],
-          "trains": "ni-taenai",
-          "jp": "救助の支援には感動にたえません",
-          "meaning": {
-            "id": "Saya sungguh terharu atas dukungan penyelamatan.",
-            "en": "I am deeply moved by the rescue support."
-          },
-          "decoys": [
-            {
-              "id": "ketenangan, damai",
-              "en": "peace and calm"
-            }
-          ],
-          "key": "two-145-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["keihou"],
-          "meaning": {
-            "id": "peringatan dini",
-            "en": "weather warning"
-          },
-          "choices": ["警報", "信頼", "救助"],
-          "answer": 0,
-          "key": "two-163-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sea", "moguru", "fish"],
-          "trains": "mono-nara",
-          "meaning": {
-            "id": "Kalau bisa menyelam di laut, saya mau lihat ikan.",
-            "en": "If I could dive in the sea, I'd love to see fish."
-          },
-          "tokens": ["海", "に", "潜る", "ことができるものなら、", "魚", "をみたいです"],
-          "distractors": ["救助"],
-          "key": "two-146-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["higai"],
-          "meaning": {
-            "id": "kerusakan, dampak",
-            "en": "damage"
-          },
-          "choices": ["ひがい", "信頼", "避難"],
-          "answer": 0,
-          "key": "two-165-l04"
+          "key": "two-135-l04"
         },
         {
           "kind": "drill",
@@ -1155,12 +1207,135 @@
           },
           "tokens": ["早く", "きけばよかったものを、", "失敗", "してしまいました"],
           "distractors": ["信頼"],
-          "key": "two-173-l06"
+          "key": "two-142-l06"
         },
         {
-          "key": "two-185-l05",
-          "kind": "match",
-          "words": ["koori", "bousai", "shinrai", "akagai"]
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hinanjo"],
+          "meaning": {
+            "id": "tempat pengungsian",
+            "en": "evacuation shelter"
+          },
+          "choices": ["避難所", "けいかい", "信頼"],
+          "answer": 0,
+          "key": "two-137-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ami", "boat"],
+          "trains": "mono-wo",
+          "meaning": {
+            "id": "Padahal kalau jaring dicek, kapal malah pulang begitu saja.",
+            "en": "If only we had checked the net, yet the boat went straight back."
+          },
+          "tokens": ["網", "をしらべればよかったものを、", "船", "はそのままかえってしまいました"],
+          "distractors": ["避難所"],
+          "key": "two-143-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["keikai"],
+          "meaning": {
+            "id": "kewaspadaan",
+            "en": "vigilance, caution"
+          },
+          "choices": ["けいかい", "避難所", "しんすい"],
+          "answer": 0,
+          "key": "two-139-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["bichiku"],
+          "jp": "びちく",
+          "choices": [
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
+            },
+            {
+              "id": "kewaspadaan",
+              "en": "vigilance, caution"
+            },
+            {
+              "id": "tempat pengungsian",
+              "en": "evacuation shelter"
+            }
+          ],
+          "answer": 0,
+          "key": "two-162-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hamabe"],
+          "jp": "はまべ",
+          "choices": [
+            {
+              "id": "tepi pantai",
+              "en": "beach shore"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
+            },
+            {
+              "id": "kepercayaan",
+              "en": "trust"
+            }
+          ],
+          "answer": 0,
+          "key": "two-179-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tsunami"],
+          "meaning": {
+            "id": "tsunami",
+            "en": "tsunami"
+          },
+          "choices": ["つなみ", "びちく", "信頼"],
+          "answer": 0,
+          "key": "two-188-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shiokaze", "sunahama", "every-day"],
+          "trains": "mono-nara",
+          "meaning": {
+            "id": "Kalau bisa ke pantai berangin, saya mau tiap hari.",
+            "en": "If I could visit the breezy beach, I'd go daily."
+          },
+          "tokens": ["潮風", "のふく", "砂浜", "へいけるものなら、", "毎日", "いきたいです"],
+          "distractors": ["ぼうさい"],
+          "key": "two-163-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["bousai"],
+          "jp": "ぼうさい",
+          "choices": [
+            {
+              "id": "mitigasi bencana",
+              "en": "disaster prevention"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
+            },
+            {
+              "id": "imbauan waspada",
+              "en": "weather advisory"
+            }
+          ],
+          "answer": 0,
+          "key": "two-182-l03"
         },
         {
           "kind": "drill",
@@ -1174,132 +1349,36 @@
           },
           "decoys": [
             {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
             }
           ],
-          "key": "two-174-l06j"
+          "key": "two-164-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["keihou"],
-          "jp": "警報",
-          "choices": [
-            {
-              "id": "peringatan dini",
-              "en": "weather warning"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "penyelamatan",
-              "en": "rescue"
-            }
-          ],
+          "type": "L04",
+          "words": ["bichiku"],
+          "meaning": {
+            "id": "persediaan darurat",
+            "en": "emergency stockpile"
+          },
+          "choices": ["びちく", "けいかい", "避難所"],
           "answer": 0,
-          "key": "two-187-l03"
+          "key": "two-178-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["ami", "gyogyou", "boat"],
+          "words": ["umbrella"],
           "trains": "mono-wo",
           "meaning": {
-            "id": "Padahal kalau jaring dicek, kapal takkan pulang.",
-            "en": "If only we checked the net, yet the boat returned."
+            "id": "Padahal kalau tadi lihat prakiraan cuaca, saya bahkan tidak membawa payung.",
+            "en": "If only I had checked the forecast, yet I brought no umbrella."
           },
-          "tokens": ["網", "をしらべればよかったものを、", "漁業", "の", "船", "がかえりました"],
-          "distractors": ["ぼうさい"],
-          "key": "two-175-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shinrai"],
-          "meaning": {
-            "id": "kepercayaan",
-            "en": "trust"
-          },
-          "choices": ["信頼", "ぼうさい", "避難"],
-          "answer": 0,
-          "key": "two-188-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shinsen", "food", "eat", "spicy", "dislike-na"],
-          "trains": "koto-wa-koto-da-ga",
-          "jp": "しんせんな食べ物を食べることは食べるが、辛いのはきらいです",
-          "meaning": {
-            "id": "Makanan segar sih makan, tapi saya benci pedas.",
-            "en": "I do eat fresh food, but I dislike spicy dishes."
-          },
-          "decoys": [
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            }
-          ],
-          "key": "two-176-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hamabe"],
-          "jp": "はまべ",
-          "choices": [
-            {
-              "id": "tepi pantai",
-              "en": "beach shore"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
-            }
-          ],
-          "answer": 0,
-          "key": "two-189-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["bousai"],
-          "jp": "ぼうさい",
-          "choices": [
-            {
-              "id": "mitigasi bencana",
-              "en": "disaster prevention"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "kerusakan, dampak",
-              "en": "damage"
-            }
-          ],
-          "answer": 0,
-          "key": "two-192-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yamashita"],
-          "meaning": {
-            "id": "Yamashita",
-            "en": "Yamashita"
-          },
-          "choices": ["山下", "信頼", "避難"],
-          "answer": 0,
-          "key": "two-193-l04"
+          "tokens": ["てんきよほうをみればよかったものを、", "かさ", "ももちませんでした"],
+          "distractors": ["氷"],
+          "key": "two-165-l06"
         },
         {
           "kind": "drill",
@@ -1312,38 +1391,51 @@
               "en": "trust"
             },
             {
-              "id": "mitigasi bencana",
-              "en": "disaster prevention"
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
             },
             {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
+              "id": "tempat pengungsian",
+              "en": "evacuation shelter"
             }
           ],
           "answer": 0,
-          "key": "two-194-l02"
+          "key": "two-184-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokin", "kingaku", "shiawase"],
+          "trains": "to-iu-mono-dewa-nai",
+          "meaning": {
+            "id": "Bukan berarti tabungan banyak pasti bahagia.",
+            "en": "Having large deposits does not guarantee happiness."
+          },
+          "tokens": ["預金", "の", "金額", "がおおければ", "幸せ", "というものではありません"],
+          "distractors": ["びちく"],
+          "key": "two-166-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["higai"],
-          "jp": "ひがい",
+          "words": ["hamabe"],
+          "jp": "はまべ",
           "choices": [
             {
-              "id": "kerusakan, dampak",
-              "en": "damage"
+              "id": "tepi pantai",
+              "en": "beach shore"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
             },
             {
               "id": "kepercayaan",
               "en": "trust"
-            },
-            {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
             }
           ],
           "answer": 0,
-          "key": "two-197-l03"
+          "key": "two-177-l03"
         }
       ],
       "sessions": [
@@ -1354,19 +1446,19 @@
             },
             {
               "pattern": "ni-taenai",
-              "title": "Nにたえない",
+              "title": "N／V(kamus)にたえない",
               "body": {
-                "id": "Terharu: 感動[にたえない]\nDilihat: 見る[にたえない]",
-                "en": "Moved: 感動[にたえない]\nWitness: 見る[にたえない]"
+                "id": "Terima kasih: 感謝[にたえない]\nDilihat: 見る[にたえない]",
+                "en": "Grateful: 感謝[にたえない]\nWitness: 見る[にたえない]"
               },
               "examples": [
                 {
                   "pattern": "ni-taenai",
-                  "words": ["kyuujo", "shien", "kandou"],
-                  "jp": "救助の支援には感動にたえません",
+                  "words": ["kyuujo", "shien", "kansha"],
+                  "jp": "救助の支援には感謝にたえません",
                   "meaning": {
-                    "id": "Saya sungguh terharu atas dukungan penyelamatan.",
-                    "en": "I am deeply moved by the rescue support."
+                    "id": "Saya amat berterima kasih atas dukungan penyelamatan.",
+                    "en": "I am deeply grateful for the rescue support."
                   }
                 },
                 {
@@ -1386,53 +1478,57 @@
             }
           ],
           "exercises": [
-            "two-115-l03",
-            "two-117-l02",
-            "two-120-l05",
-            "two-119-l02",
+            "two-106-l03",
+            "two-108-l02",
+            "two-111-l05",
+            "two-110-l02",
             "s3-write-1",
-            "two-116-l04",
-            "two-122-l09",
-            "two-118-l04",
-            "two-127-l03",
+            "two-107-l04",
+            "two-113-l09",
+            "two-109-l04",
+            "two-118-l03",
             "s3-write-2",
-            "two-121-l06"
+            "two-112-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["shinrai"]
+              "words": ["shinrai", "hinanjo", "keikai"]
             }
           ],
           "exercises": [
-            "two-143-l03",
-            "s3-match-1",
-            "two-159-l04",
+            "two-134-l03",
+            "two-136-l02",
+            "two-138-l03",
             "s3-write-3",
-            "two-144-l06",
-            "two-161-l04",
-            "two-145-l06j",
-            "two-163-l04",
-            "two-146-l06",
-            "two-165-l04"
+            "two-140-l06",
+            "two-135-l04",
+            "two-142-l06",
+            "two-137-l04",
+            "two-143-l06",
+            "two-139-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["bichiku"]
+            }
+          ],
           "exercises": [
-            "two-173-l06",
-            "two-185-l05",
-            "two-174-l06j",
-            "two-187-l03",
-            "two-175-l06",
+            "two-162-l03",
+            "s3-match-1",
+            "two-179-l02",
             "two-188-l04",
-            "two-176-l06j",
-            "two-189-l02",
-            "two-192-l03",
-            "two-193-l04",
-            "two-194-l02",
-            "two-197-l03"
+            "two-163-l06",
+            "two-182-l03",
+            "two-164-l06j",
+            "two-178-l04",
+            "two-165-l06",
+            "two-184-l02",
+            "two-166-l06",
+            "two-177-l03"
           ]
         }
       ]
@@ -1515,165 +1611,53 @@
           "kind": "write",
           "target": "ni-taenai",
           "prompt": {
-            "id": "Katakan: hilangnya kepercayaan mitigasi sangat disayangkan.",
-            "en": "Say: losing trust in disaster safety is deeply sad."
+            "id": "Katakan: hilangnya kepercayaan terhadap mitigasi bencana sangat disayangkan.",
+            "en": "Say: losing trust in disaster prevention is deeply regrettable."
           },
           "accept": [
-            "^(?:ぼうさい|防災)の(?:しんらい|信頼)をうしなったことは(?:ざんねん|残念)にたえません$"
+            "^(?:ぼうさい|防災)への(?:しんらい|信頼)をうしなったことは(?:ざんねん|残念)にたえません$"
           ],
-          "example": "ぼうさいの信頼をうしなったことは残念にたえません",
+          "example": "ぼうさいへの信頼をうしなったことは残念にたえません",
           "words": ["bousai", "shinrai", "zannen"]
         },
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["hinan", "kyuujo", "heion", "koori", "bousai", "shinrai"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kamome"],
-          "jp": "かもめ",
-          "choices": [
-            {
-              "id": "burung camar",
-              "en": "seagull"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "ketenangan, damai",
-              "en": "peace and calm"
-            }
-          ],
-          "answer": 0,
-          "key": "three-231-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shiokaze"],
-          "meaning": {
-            "id": "angin laut",
-            "en": "sea breeze"
-          },
-          "choices": ["潮風", "信頼", "ぼうさい"],
-          "answer": 0,
-          "key": "three-246-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shiokaze", "sunahama", "every-day"],
-          "trains": "mono-nara",
-          "meaning": {
-            "id": "Kalau bisa ke pantai berangin, saya mau tiap hari.",
-            "en": "If I could visit the breezy beach, I'd go daily."
-          },
-          "tokens": ["潮風", "のふく", "砂浜", "へいけるものなら、", "毎日", "いきたいです"],
-          "distractors": ["へいおん"],
-          "key": "three-229-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["oki", "nami", "umbrella"],
-          "trains": "mono-wo",
-          "meaning": {
-            "id": "Padahal kalau lihat ombak tadi, saya bawa payung.",
-            "en": "If only I checked the waves, I brought no umbrella."
-          },
-          "tokens": ["沖", "の", "波", "をみればよかったものを、", "かさ", "ももちませんでした"],
-          "distractors": ["信頼"],
-          "key": "three-232-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sunahama"],
-          "meaning": {
-            "id": "pantai berpasir",
-            "en": "sandy beach"
-          },
-          "choices": ["砂浜", "信頼", "救助"],
-          "answer": 0,
-          "key": "three-262-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["boufuu"],
-          "jp": "暴風",
-          "choices": [
-            {
-              "id": "angin badai",
-              "en": "windstorm"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "ketenangan, damai",
-              "en": "peace and calm"
-            }
-          ],
-          "answer": 0,
-          "key": "three-284-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokin", "kingaku", "shiawase"],
-          "trains": "to-iu-mono-dewa-nai",
-          "meaning": {
-            "id": "Bukan berarti tabungan banyak pasti bahagia.",
-            "en": "Having large deposits does not guarantee happiness."
-          },
-          "tokens": ["預金", "の", "金額", "がおおければ", "幸せ", "というものではありません"],
-          "distractors": ["信頼"],
-          "key": "three-249-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["gyogyou"],
-          "meaning": {
-            "id": "perikanan",
-            "en": "fishery"
-          },
-          "choices": ["漁業", "信頼", "氷"],
-          "answer": 0,
-          "key": "three-264-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kaminari", "kiri", "oki", "boat"],
-          "trains": "te-naranai",
-          "jp": "雷と霧がつよくて、沖の船がしんぱいでなりません",
-          "meaning": {
-            "id": "Petir dan kabut kuat, saya cemas soal kapal laut.",
-            "en": "Thunder and fog are heavy; I worry for the boats."
-          },
-          "decoys": [
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            }
-          ],
-          "key": "three-250-l06j"
+          "words": ["hinan", "kyuujo", "heion", "tsunami"]
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["kyuujo"],
           "jp": "救助",
-          "choices": ["救助", "信頼", "へいおん"],
+          "choices": [
+            {
+              "id": "penyelamatan",
+              "en": "rescue"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
+            },
+            {
+              "id": "mitigasi bencana",
+              "en": "disaster prevention"
+            }
+          ],
           "answer": 0,
-          "key": "three-285-l02j"
+          "key": "three-215-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hamabe"],
+          "meaning": {
+            "id": "tepi pantai",
+            "en": "beach shore"
+          },
+          "choices": ["はまべ", "びちく", "信頼"],
+          "answer": 0,
+          "key": "three-230-l04"
         },
         {
           "kind": "drill",
@@ -1685,20 +1669,8 @@
             "en": "There is something truly moving in his effort."
           },
           "tokens": ["彼", "の", "努力", "には", "感動", "させるものがあります"],
-          "distractors": ["へいおん"],
-          "key": "three-251-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ami"],
-          "meaning": {
-            "id": "jaring",
-            "en": "net"
-          },
-          "choices": ["網", "信頼", "救助"],
-          "answer": 0,
-          "key": "three-266-l04"
+          "distractors": ["避難"],
+          "key": "three-213-l06"
         },
         {
           "kind": "drill",
@@ -1710,30 +1682,42 @@
             "en": "There is something noteworthy in trade history."
           },
           "tokens": ["貿易", "の", "歴史", "には", "注目", "すべきものがあります"],
-          "distractors": ["ぼうさい"],
-          "key": "three-252-l06"
+          "distractors": ["火災"],
+          "key": "three-216-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["yamashita"],
-          "jp": "山下",
+          "type": "L04",
+          "words": ["kamome"],
+          "meaning": {
+            "id": "burung camar",
+            "en": "seagull"
+          },
+          "choices": ["かもめ", "びちく", "ぼうさい"],
+          "answer": 0,
+          "key": "three-246-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kasai"],
+          "jp": "火災",
           "choices": [
             {
-              "id": "Yamashita",
-              "en": "Yamashita"
+              "id": "kebakaran",
+              "en": "fire, conflagration"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
             },
             {
               "id": "kepercayaan",
               "en": "trust"
-            },
-            {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
             }
           ],
           "answer": 0,
-          "key": "three-282-l03"
+          "key": "three-265-l02"
         },
         {
           "kind": "drill",
@@ -1745,55 +1729,42 @@
             "en": "Buying a ticket is not just about buying early."
           },
           "tokens": ["乗車券", "は", "早く", "かえばいいというものではありません"],
-          "distractors": ["へいおん"],
-          "key": "three-287-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shiokaze"],
-          "jp": "潮風",
-          "choices": [
-            {
-              "id": "angin laut",
-              "en": "sea breeze"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "mitigasi bencana",
-              "en": "disaster prevention"
-            }
-          ],
-          "answer": 0,
-          "key": "three-300-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["koukan", "kakuritsu", "kangaeru-v"],
-          "trains": "mono-ga-aru",
-          "meaning": {
-            "id": "Dalam peluang tukar ada hal perlu dipikirkan.",
-            "en": "There is something worth weighing in those odds."
-          },
-          "tokens": ["交換", "の", "確率", "には", "考える", "べきものがあります"],
-          "distractors": ["へいおん"],
-          "key": "three-288-l06"
+          "distractors": ["避難"],
+          "key": "three-233-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["oki"],
+          "words": ["kairyuu"],
           "meaning": {
-            "id": "lepas pantai",
-            "en": "offshore"
+            "id": "arus laut",
+            "en": "ocean current"
           },
-          "choices": ["沖", "信頼", "避難"],
+          "choices": ["海流", "びちく", "氷"],
           "answer": 0,
-          "key": "three-301-l04"
+          "key": "three-248-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["seikou", "kakuritsu"],
+          "trains": "mono-ga-aru",
+          "meaning": {
+            "id": "Dalam peluang keberhasilan ada hal yang membuat kita berpikir.",
+            "en": "There is something thought-provoking about the odds of success."
+          },
+          "tokens": ["せいこう", "の", "確率", "にはかんがえさせられるものがあります"],
+          "distractors": ["火災"],
+          "key": "three-234-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["heion"],
+          "jp": "へいおん",
+          "choices": ["へいおん", "びちく", "避難所"],
+          "answer": 0,
+          "key": "three-266-l02j"
         },
         {
           "kind": "drill",
@@ -1815,30 +1786,20 @@
             "遂げる",
             "ことができました"
           ],
-          "distractors": ["ぼうさい"],
-          "key": "three-289-l06"
+          "distractors": ["火災"],
+          "key": "three-235-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["saigai"],
-          "jp": "災害",
-          "choices": [
-            {
-              "id": "bencana alam",
-              "en": "disaster"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "penyelamatan",
-              "en": "rescue"
-            }
-          ],
+          "type": "L04",
+          "words": ["bouhatei"],
+          "meaning": {
+            "id": "pemecah ombak",
+            "en": "breakwater"
+          },
+          "choices": ["ぼうはてい", "びちく", "けいかい"],
           "answer": 0,
-          "key": "three-302-l02"
+          "key": "three-250-l04"
         },
         {
           "kind": "drill",
@@ -1861,78 +1822,57 @@
             "町",
             "でもあります"
           ],
-          "distractors": ["氷"],
-          "key": "three-290-l06"
+          "distractors": ["つなみ"],
+          "key": "three-236-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sunahama"],
-          "jp": "砂浜",
+          "words": ["tsunami"],
+          "jp": "つなみ",
           "choices": [
             {
-              "id": "pantai berpasir",
-              "en": "sandy beach"
+              "id": "tsunami",
+              "en": "tsunami"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
             },
             {
               "id": "kepercayaan",
               "en": "trust"
-            },
-            {
-              "id": "penyelamatan",
-              "en": "rescue"
             }
           ],
           "answer": 0,
-          "key": "three-304-l03"
+          "key": "three-263-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["yokin"],
+          "type": "L06",
+          "words": ["kawase", "bukka", "keizai"],
+          "trains": "to-iu-mono-da",
           "meaning": {
-            "id": "tabungan bank",
-            "en": "bank deposit"
+            "id": "Kurs berubah harga pun berubah, begitulah ekonomi.",
+            "en": "Rates shift and prices shift; that is economics."
           },
-          "choices": ["預金", "信頼", "救助"],
-          "answer": 0,
-          "key": "three-305-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["keihou"],
-          "jp": "警報",
-          "choices": [
-            {
-              "id": "peringatan dini",
-              "en": "weather warning"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "penyelamatan",
-              "en": "rescue"
-            }
-          ],
-          "answer": 0,
-          "key": "three-306-l02"
+          "tokens": ["かわせ", "がかわれば", "ぶっか", "もかわるのが", "経済", "というものです"],
+          "distractors": ["救助"],
+          "key": "three-271-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["gyogyou"],
-          "jp": "漁業",
+          "words": ["chuuihou"],
+          "jp": "注意報",
           "choices": [
             {
-              "id": "perikanan",
-              "en": "fishery"
+              "id": "imbauan waspada",
+              "en": "weather advisory"
             },
             {
-              "id": "kepercayaan",
-              "en": "trust"
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
             },
             {
               "id": "es",
@@ -1940,19 +1880,170 @@
             }
           ],
           "answer": 0,
-          "key": "three-308-l03"
+          "key": "three-284-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["doryoku", "seikou", "seichou"],
+          "trains": "to-iu-mono-da",
+          "meaning": {
+            "id": "Berusaha keras lalu berhasil, begitulah bertumbuh.",
+            "en": "Working hard to succeed is what growth really is."
+          },
+          "tokens": ["努力", "して", "せいこう", "するのが", "成長", "というものです"],
+          "distractors": ["つなみ"],
+          "key": "three-272-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kingaku"],
+          "words": ["kaisui"],
           "meaning": {
-            "id": "jumlah uang",
-            "en": "amount of money"
+            "id": "air laut",
+            "en": "seawater"
           },
-          "choices": ["金額", "信頼", "氷"],
+          "choices": ["海水", "びちく", "信頼"],
           "answer": 0,
-          "key": "three-309-l04"
+          "key": "three-285-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kare", "teacher", "famous"],
+          "trains": "ni-shite",
+          "meaning": {
+            "id": "Dia seorang guru sekaligus komponis terkenal.",
+            "en": "He is both a teacher and a famous composer."
+          },
+          "tokens": ["彼", "は", "先生", "にして、", "有名", "なさっきょくかでもあります"],
+          "distractors": ["つなみ"],
+          "key": "three-273-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shinsui"],
+          "jp": "しんすい",
+          "choices": [
+            {
+              "id": "kebanjiran, tergenang",
+              "en": "flooding, inundation"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
+            },
+            {
+              "id": "mitigasi bencana",
+              "en": "disaster prevention"
+            }
+          ],
+          "answer": 0,
+          "key": "three-286-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tsuuka", "shihei", "boueki"],
+          "trains": "to-iu-mono-da",
+          "meaning": {
+            "id": "Mengenal mata uang dan uang kertas, itulah dasar perdagangan.",
+            "en": "Knowing currency and banknotes is the basics of trade."
+          },
+          "tokens": ["通貨", "と", "紙幣", "をしるのは", "貿易", "のきほんというものです"],
+          "distractors": ["救助"],
+          "key": "three-274-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hinanjo"],
+          "jp": "避難所",
+          "choices": [
+            {
+              "id": "tempat pengungsian",
+              "en": "evacuation shelter"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
+            },
+            {
+              "id": "kewaspadaan",
+              "en": "vigilance, caution"
+            }
+          ],
+          "answer": 0,
+          "key": "three-288-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["boufuu"],
+          "meaning": {
+            "id": "angin badai",
+            "en": "windstorm"
+          },
+          "choices": ["暴風", "びちく", "ぼうさい"],
+          "answer": 0,
+          "key": "three-289-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["keikai"],
+          "jp": "けいかい",
+          "choices": [
+            {
+              "id": "kewaspadaan",
+              "en": "vigilance, caution"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
+            },
+            {
+              "id": "imbauan waspada",
+              "en": "weather advisory"
+            }
+          ],
+          "answer": 0,
+          "key": "three-290-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kamome"],
+          "jp": "かもめ",
+          "choices": [
+            {
+              "id": "burung camar",
+              "en": "seagull"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
+            },
+            {
+              "id": "mitigasi bencana",
+              "en": "disaster prevention"
+            }
+          ],
+          "answer": 0,
+          "key": "three-292-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["saigai"],
+          "meaning": {
+            "id": "bencana alam",
+            "en": "disaster"
+          },
+          "choices": ["災害", "びちく", "氷"],
+          "answer": 0,
+          "key": "three-293-l04"
         }
       ],
       "sessions": [
@@ -1971,14 +2062,14 @@
           "exercises": [
             "s3-carrier-霧",
             "s3-match-1-2",
-            "three-231-l02",
-            "three-246-l04",
+            "three-215-l02",
+            "three-230-l04",
             "s3-write-a",
             "s3-carrier-氷",
-            "three-229-l06",
+            "three-213-l06",
             "s3-carrier-災",
             "s3-write-b",
-            "three-232-l06"
+            "three-216-l06"
           ]
         },
         {
@@ -1992,34 +2083,34 @@
           ],
           "exercises": [
             "s3-carrier-避",
-            "three-262-l04",
-            "three-284-l02",
+            "three-246-l04",
+            "three-265-l02",
             "s3-carrier-救",
-            "three-249-l06",
-            "three-264-l04",
-            "three-250-l06j",
-            "three-285-l02j",
-            "three-251-l06",
-            "three-266-l04",
-            "three-252-l06",
-            "three-282-l03"
+            "three-233-l06",
+            "three-248-l04",
+            "three-234-l06",
+            "three-266-l02j",
+            "three-235-l06",
+            "three-250-l04",
+            "three-236-l06",
+            "three-263-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-287-l06",
-            "three-300-l03",
-            "three-288-l06",
-            "three-301-l04",
-            "three-289-l06",
-            "three-302-l02",
-            "three-290-l06",
-            "three-304-l03",
-            "three-305-l04",
-            "three-306-l02",
-            "three-308-l03",
-            "three-309-l04"
+            "three-271-l06",
+            "three-284-l03",
+            "three-272-l06",
+            "three-285-l04",
+            "three-273-l06",
+            "three-286-l02",
+            "three-274-l06",
+            "three-288-l03",
+            "three-289-l04",
+            "three-290-l02",
+            "three-292-l03",
+            "three-293-l04"
           ]
         }
       ]
@@ -2032,6 +2123,56 @@
       },
       "cards": [],
       "exercises": [
+        {
+          "key": "s4-listen-mix",
+          "kind": "listen",
+          "lines": [
+            {
+              "pattern": "te-yamanai",
+              "words": ["safe-na"],
+              "jp": "きゅうじょたいの安全をいのってやみません",
+              "meaning": {
+                "id": "Saya tiada henti mendoakan keselamatan tim penyelamat.",
+                "en": "I pray endlessly for the rescue team's safety."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "te-yamanai",
+                "words": ["safe-na"],
+                "jp": "きゅうじょたいの安全をいのってやみません",
+                "meaning": {
+                  "id": "Saya tiada henti mendoakan keselamatan tim penyelamat.",
+                  "en": "I pray endlessly for the rescue team's safety."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-yamanai",
+                "words": ["saigai", "town", "heion"],
+                "jp": "災害のあと、町のへいおんをのぞんでやみません",
+                "meaning": {
+                  "id": "Usai bencana, saya terus berharap kota tenang.",
+                  "en": "After the disaster, I endlessly wish for town peace."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-yamanai",
+                "words": ["yokohama", "seichou", "heion"],
+                "jp": "横浜の成長とへいおんをのぞんでやみません",
+                "meaning": {
+                  "id": "Saya terus berharap pertumbuhan dan damai Yokohama.",
+                  "en": "I sincerely wish for Yokohama's growth and peace."
+                }
+              }
+            ]
+          ]
+        },
         {
           "key": "s4-write-a",
           "kind": "write",
@@ -2049,24 +2190,74 @@
           "kind": "write",
           "target": "ni-taenai",
           "prompt": {
-            "id": "Katakan: saya sungguh terharu atas dukungan penyelamatan.",
-            "en": "Say: I am deeply moved by the rescue support."
+            "id": "Katakan: saya amat berterima kasih atas dukungan penyelamatan.",
+            "en": "Say: I am deeply grateful for the rescue support."
           },
-          "accept": ["^(?:きゅうじょ|救助)の(?:しえん|支援)には(?:かんどう|感動)にたえません$"],
-          "example": "救助の支援には感動にたえません",
-          "words": ["kyuujo", "shien", "kandou"]
+          "accept": ["^(?:きゅうじょ|救助)の(?:しえん|支援)には(?:かんしゃ|感謝)にたえません$"],
+          "example": "救助の支援には感謝にたえません",
+          "words": ["kyuujo", "shien", "kansha"]
+        },
+        {
+          "key": "s4-read-mix",
+          "kind": "read",
+          "lines": [
+            {
+              "pattern": "te-yamanai",
+              "words": ["safe-na"],
+              "jp": "きゅうじょたいの安全をいのってやみません",
+              "meaning": {
+                "id": "Saya tiada henti mendoakan keselamatan tim penyelamat.",
+                "en": "I pray endlessly for the rescue team's safety."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "te-yamanai",
+                "words": ["safe-na"],
+                "jp": "きゅうじょたいの安全をいのってやみません",
+                "meaning": {
+                  "id": "Saya tiada henti mendoakan keselamatan tim penyelamat.",
+                  "en": "I pray endlessly for the rescue team's safety."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-yamanai",
+                "words": ["saigai", "town", "heion"],
+                "jp": "災害のあと、町のへいおんをのぞんでやみません",
+                "meaning": {
+                  "id": "Usai bencana, saya terus berharap kota tenang.",
+                  "en": "After the disaster, I endlessly wish for town peace."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-yamanai",
+                "words": ["yokohama", "seichou", "heion"],
+                "jp": "横浜の成長とへいおんをのぞんでやみません",
+                "meaning": {
+                  "id": "Saya terus berharap pertumbuhan dan damai Yokohama.",
+                  "en": "I sincerely wish for Yokohama's growth and peace."
+                }
+              }
+            ]
+          ]
         },
         {
           "key": "s4-write-a2",
           "kind": "write",
           "target": "te-yamanai",
           "prompt": {
-            "id": "Katakan: saya tiada henti mendoakan tim penyelamat.",
+            "id": "Katakan: saya tiada henti mendoakan keselamatan tim penyelamat.",
             "en": "Say: I pray endlessly for the rescue team's safety."
           },
-          "accept": ["^(?:きゅうじょ|救助)の(?:ひと|人)の(?:あんぜん|安全)をいのってやみません$"],
-          "example": "救助の人の安全をいのってやみません",
-          "words": ["kyuujo", "person", "safe-na"]
+          "accept": ["^きゅうじょたいの(?:あんぜん|安全)をいのってやみません$"],
+          "example": "きゅうじょたいの安全をいのってやみません",
+          "words": ["safe-na"]
         },
         {
           "key": "s4-write-b2",
@@ -2083,265 +2274,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["hinan", "kyuujo", "heion", "koori", "bousai", "shinrai"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kawase", "bukka", "keizai"],
-          "trains": "to-iu-mono-da",
-          "meaning": {
-            "id": "Kurs berubah harga pun berubah, begitulah ekonomi.",
-            "en": "Rates shift and prices shift; that is economics."
-          },
-          "tokens": ["かわせ", "がかわれば", "ぶっか", "もかわるのが", "経済", "というものです"],
-          "distractors": ["避難"],
-          "key": "four-340-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["higai"],
-          "jp": "ひがい",
-          "choices": [
-            {
-              "id": "kerusakan, dampak",
-              "en": "damage"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
-            }
-          ],
-          "answer": 0,
-          "key": "four-342-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["joushaken"],
-          "meaning": {
-            "id": "tiket naik kendaraan",
-            "en": "boarding ticket"
-          },
-          "choices": ["乗車券", "信頼", "ぼうさい"],
-          "answer": 0,
-          "key": "four-360-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["doryoku", "seikou", "seichou"],
-          "trains": "to-iu-mono-da",
-          "meaning": {
-            "id": "Berusaha keras lalu berhasil, begitulah bertumbuh.",
-            "en": "Working hard to succeed is what growth really is."
-          },
-          "tokens": ["努力", "して", "せいこう", "するのが", "成長", "というものです"],
-          "distractors": ["氷"],
-          "key": "four-343-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yamashita"],
-          "jp": "山下",
-          "choices": [
-            {
-              "id": "Yamashita",
-              "en": "Yamashita"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
-            }
-          ],
-          "answer": 0,
-          "key": "four-345-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ami"],
-          "jp": "網",
-          "choices": [
-            {
-              "id": "jaring",
-              "en": "net"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "penyelamatan",
-              "en": "rescue"
-            }
-          ],
-          "answer": 0,
-          "key": "four-341-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kare", "teacher", "famous", "sakkyoku", "person"],
-          "trains": "ni-shite",
-          "meaning": {
-            "id": "Dia seorang guru sekaligus penggubah lagu terkenal.",
-            "en": "He is both a teacher and a famous composer."
-          },
-          "tokens": ["彼", "は", "先生", "にして、", "有名", "な", "作曲", "の", "人", "です"],
-          "distractors": ["信頼"],
-          "key": "four-363-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["koukan"],
-          "meaning": {
-            "id": "pertukaran",
-            "en": "exchange"
-          },
-          "choices": ["交換", "信頼", "避難"],
-          "answer": 0,
-          "key": "four-364-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["oki"],
-          "jp": "沖",
-          "choices": [
-            {
-              "id": "lepas pantai",
-              "en": "offshore"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
-            }
-          ],
-          "answer": 0,
-          "key": "four-386-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shiokaze"],
-          "jp": "潮風",
-          "choices": [
-            {
-              "id": "angin laut",
-              "en": "sea breeze"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "mitigasi bencana",
-              "en": "disaster prevention"
-            }
-          ],
-          "answer": 0,
-          "key": "four-388-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tsuuka", "shihei", "learn-v", "boueki", "taisetsu", "work-n"],
-          "trains": "to-iu-mono-da",
-          "meaning": {
-            "id": "Belajar mata uang adalah kerja penting perdagangan.",
-            "en": "Learning currency is vital work in trade."
-          },
-          "tokens": [
-            "通貨",
-            "と",
-            "紙幣",
-            "を",
-            "習う",
-            "のは",
-            "貿易",
-            "の",
-            "大切",
-            "な",
-            "仕事",
-            "というものです"
-          ],
-          "distractors": ["へいおん"],
-          "alternatives": [
-            [
-              "紙幣",
-              "を",
-              "通貨",
-              "と",
-              "習う",
-              "のは",
-              "貿易",
-              "の",
-              "大切",
-              "な",
-              "仕事",
-              "というものです"
-            ]
-          ],
-          "key": "four-365-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kakuritsu"],
-          "meaning": {
-            "id": "probabilitas, peluang",
-            "en": "probability"
-          },
-          "choices": ["確率", "信頼", "救助"],
-          "answer": 0,
-          "key": "four-366-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["heion"],
-          "jp": "へいおん",
-          "choices": ["へいおん", "信頼", "氷"],
-          "answer": 0,
-          "key": "four-389-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["yokin"],
-          "jp": "預金",
-          "choices": [
-            {
-              "id": "tabungan bank",
-              "en": "bank deposit"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "penyelamatan",
-              "en": "rescue"
-            }
-          ],
-          "answer": 0,
-          "key": "four-391-l03"
+          "words": ["kasai", "shinsui", "chuuihou"]
         },
         {
           "kind": "drill",
@@ -2353,56 +2286,44 @@
             "en": "Based on our track record, we made a new plan."
           },
           "tokens": ["じっせき", "にもとづいて、", "新しい", "計画", "を", "作りました"],
-          "distractors": ["ぼうさい"],
-          "key": "four-367-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tassei"],
-          "meaning": {
-            "id": "pencapaian",
-            "en": "achievement"
-          },
-          "choices": ["達成", "信頼", "ぼうさい"],
-          "answer": 0,
-          "key": "four-368-l04"
+          "distractors": ["火災"],
+          "key": "four-320-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sunahama"],
-          "jp": "砂浜",
+          "words": ["bichiku"],
+          "jp": "びちく",
           "choices": [
             {
-              "id": "pantai berpasir",
-              "en": "sandy beach"
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
             },
             {
-              "id": "kepercayaan",
-              "en": "trust"
+              "id": "kewaspadaan",
+              "en": "vigilance, caution"
             },
             {
-              "id": "penyelamatan",
-              "en": "rescue"
+              "id": "tempat pengungsian",
+              "en": "evacuation shelter"
             }
           ],
           "answer": 0,
-          "key": "four-393-l02"
+          "key": "four-322-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kingaku"],
-          "jp": "金額",
+          "words": ["kairyuu"],
+          "jp": "海流",
           "choices": [
             {
-              "id": "jumlah uang",
-              "en": "amount of money"
+              "id": "arus laut",
+              "en": "ocean current"
             },
             {
-              "id": "kepercayaan",
-              "en": "trust"
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
             },
             {
               "id": "es",
@@ -2410,41 +2331,234 @@
             }
           ],
           "answer": 0,
-          "key": "four-396-l03"
+          "key": "four-321-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kaisei", "shien", "naiyou", "kawarimasu"],
+          "trains": "ni-motozuite",
+          "meaning": {
+            "id": "Berdasarkan revisi aturan, isi dukungan berubah.",
+            "en": "Based on the revision, support details change."
+          },
+          "tokens": ["改正", "にもとづいて、", "支援", "の", "内容", "が", "変わります"],
+          "distractors": ["しんすい"],
+          "key": "four-337-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["keihou"],
+          "meaning": {
+            "id": "peringatan dini",
+            "en": "warning, alarm"
+          },
+          "choices": ["警報", "びちく", "氷"],
+          "answer": 0,
+          "key": "four-338-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["bouhatei"],
+          "jp": "ぼうはてい",
+          "choices": [
+            {
+              "id": "pemecah ombak",
+              "en": "breakwater"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
+            },
+            {
+              "id": "kewaspadaan",
+              "en": "vigilance, caution"
+            }
+          ],
+          "answer": 0,
+          "key": "four-359-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kamome"],
+          "jp": "かもめ",
+          "choices": [
+            {
+              "id": "burung camar",
+              "en": "seagull"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
+            },
+            {
+              "id": "mitigasi bencana",
+              "en": "disaster prevention"
+            }
+          ],
+          "answer": 0,
+          "key": "four-361-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["eigyou", "kare", "company", "strong-a"],
+          "trains": "ni-kakete-wa",
+          "meaning": {
+            "id": "Soal penjualan, dia paling tangguh di perusahaan.",
+            "en": "When it comes to sales, he is strongest at work."
+          },
+          "tokens": ["営業", "にかけては、", "彼", "は", "会社", "でいちばん", "強い", "です"],
+          "distractors": ["しんすい"],
+          "key": "four-339-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["higai"],
+          "meaning": {
+            "id": "kerusakan, dampak",
+            "en": "damage"
+          },
+          "choices": ["ひがい", "びちく", "信頼"],
+          "answer": 0,
+          "key": "four-340-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hinan"],
+          "jp": "避難",
+          "choices": ["避難", "びちく", "避難所"],
+          "answer": 0,
+          "key": "four-362-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kaisui"],
+          "jp": "海水",
+          "choices": [
+            {
+              "id": "air laut",
+              "en": "seawater"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
+            },
+            {
+              "id": "kepercayaan",
+              "en": "trust"
+            }
+          ],
+          "answer": 0,
+          "key": "four-363-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kare", "chousen", "who"],
+          "trains": "ni-kakete-wa",
+          "meaning": {
+            "id": "Soal semangat menantang, dia tak kalah dari siapa pun.",
+            "en": "In spirit of challenge, he loses to no one."
+          },
+          "tokens": ["彼", "は", "挑戦", "するきもちにかけては、", "だれ", "にもまけません"],
+          "distractors": ["避難"],
+          "key": "four-341-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["gouu"],
+          "meaning": {
+            "id": "hujan sangat lebat",
+            "en": "torrential rain"
+          },
+          "choices": ["ごうう", "びちく", "ぼうさい"],
+          "answer": 0,
+          "key": "four-342-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kairyuu"],
+          "jp": "海流",
+          "choices": [
+            {
+              "id": "arus laut",
+              "en": "ocean current"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
+            },
+            {
+              "id": "es",
+              "en": "ice"
+            }
+          ],
+          "answer": 0,
+          "key": "four-365-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["boufuu"],
+          "jp": "暴風",
+          "choices": [
+            {
+              "id": "angin badai",
+              "en": "windstorm"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
+            },
+            {
+              "id": "mitigasi bencana",
+              "en": "disaster prevention"
+            }
+          ],
+          "answer": 0,
+          "key": "four-367-l03"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
+            "s4-listen-mix",
             "s4-write-b",
             "s4-match-1",
-            "four-340-l06",
-            "four-342-l02",
+            "four-320-l06",
             "s4-write-a",
-            "four-360-l04",
+            "four-322-l02",
             "s4-write-a2",
-            "four-343-l06",
-            "four-345-l02",
-            "four-341-l03",
-            "s4-write-b2"
+            "four-321-l03",
+            "s4-write-b2",
+            "s4-read-mix"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-363-l06",
-            "four-364-l04",
-            "four-386-l03",
-            "four-388-l02",
-            "four-365-l06",
-            "four-366-l04",
-            "four-389-l02j",
-            "four-391-l03",
-            "four-367-l06",
-            "four-368-l04",
-            "four-393-l02",
-            "four-396-l03"
+            "four-337-l06",
+            "four-338-l04",
+            "four-359-l03",
+            "four-361-l02",
+            "four-339-l06",
+            "four-340-l04",
+            "four-362-l02j",
+            "four-363-l03",
+            "four-341-l06",
+            "four-342-l04",
+            "four-365-l02",
+            "four-367-l03"
           ]
         }
       ]
@@ -2462,12 +2576,12 @@
           "kind": "write",
           "target": "te-yamanai",
           "prompt": {
-            "id": "Katakan: saya tiada henti mendoakan tim penyelamat.",
+            "id": "Katakan: saya tiada henti mendoakan keselamatan tim penyelamat.",
             "en": "Say: I pray endlessly for the rescue team's safety."
           },
-          "accept": ["^(?:きゅうじょ|救助)の(?:ひと|人)の(?:あんぜん|安全)をいのってやみません$"],
-          "example": "救助の人の安全をいのってやみません",
-          "words": ["kyuujo", "person", "safe-na"]
+          "accept": ["^きゅうじょたいの(?:あんぜん|安全)をいのってやみません$"],
+          "example": "きゅうじょたいの安全をいのってやみません",
+          "words": ["safe-na"]
         },
         {
           "key": "palm-write-b",
@@ -2486,75 +2600,101 @@
           "kind": "write",
           "target": "ni-taenai",
           "prompt": {
-            "id": "Katakan: hilangnya kepercayaan mitigasi sangat disayangkan.",
-            "en": "Say: losing trust in disaster safety is deeply sad."
+            "id": "Katakan: hilangnya kepercayaan terhadap mitigasi bencana sangat disayangkan.",
+            "en": "Say: losing trust in disaster prevention is deeply regrettable."
           },
           "accept": [
-            "^(?:ぼうさい|防災)の(?:しんらい|信頼)をうしなったことは(?:ざんねん|残念)にたえません$"
+            "^(?:ぼうさい|防災)への(?:しんらい|信頼)をうしなったことは(?:ざんねん|残念)にたえません$"
           ],
-          "example": "ぼうさいの信頼をうしなったことは残念にたえません",
+          "example": "ぼうさいへの信頼をうしなったことは残念にたえません",
           "words": ["bousai", "shinrai", "zannen"]
+        },
+        {
+          "key": "palm-listen",
+          "kind": "listen",
+          "lines": [
+            {
+              "pattern": "te-yamanai",
+              "words": ["safe-na"],
+              "jp": "きゅうじょたいの安全をいのってやみません",
+              "meaning": {
+                "id": "Saya tiada henti mendoakan keselamatan tim penyelamat.",
+                "en": "I pray endlessly for the rescue team's safety."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "te-yamanai",
+                "words": ["safe-na"],
+                "jp": "きゅうじょたいの安全をいのってやみません",
+                "meaning": {
+                  "id": "Saya tiada henti mendoakan keselamatan tim penyelamat.",
+                  "en": "I pray endlessly for the rescue team's safety."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-yamanai",
+                "words": ["saigai", "town", "heion"],
+                "jp": "災害のあと、町のへいおんをのぞんでやみません",
+                "meaning": {
+                  "id": "Usai bencana, saya terus berharap kota tenang.",
+                  "en": "After the disaster, I endlessly wish for town peace."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-yamanai",
+                "words": ["yokohama", "seichou", "heion"],
+                "jp": "横浜の成長とへいおんをのぞんでやみません",
+                "meaning": {
+                  "id": "Saya terus berharap pertumbuhan dan damai Yokohama.",
+                  "en": "I sincerely wish for Yokohama's growth and peace."
+                }
+              }
+            ]
+          ]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kaisei", "shien", "naiyou", "kawarimasu"],
+          "words": ["kenkyuu", "kekka", "hanbai", "sokushin", "hajimemasu"],
           "trains": "ni-motozuite",
           "meaning": {
-            "id": "Berdasarkan revisi aturan, isi dukungan berubah.",
-            "en": "Based on the revision, support details change."
+            "id": "Berdasarkan hasil riset, kami mulai mendorong penjualan.",
+            "en": "Based on research results, we start sales promotion."
           },
-          "tokens": ["改正", "にもとづいて、", "支援", "の", "内容", "が", "変わります"],
-          "distractors": ["信頼"],
-          "key": "palm-407-l06"
+          "tokens": [
+            "研究",
+            "の",
+            "けっか",
+            "にもとづいて、",
+            "販売",
+            "の",
+            "促進",
+            "を",
+            "始めます"
+          ],
+          "distractors": ["つなみ"],
+          "key": "palm-381-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["joushaken"],
-          "jp": "乗車券",
+          "words": ["saigai"],
+          "jp": "災害",
           "choices": [
             {
-              "id": "tiket naik kendaraan",
-              "en": "boarding ticket"
+              "id": "bencana alam",
+              "en": "disaster"
             },
             {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "mitigasi bencana",
-              "en": "disaster prevention"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-417-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kawase"],
-          "meaning": {
-            "id": "kurs valuta asing",
-            "en": "exchange rate"
-          },
-          "choices": ["かわせ", "信頼", "へいおん"],
-          "answer": 0,
-          "key": "palm-418-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["gyogyou"],
-          "jp": "漁業",
-          "choices": [
-            {
-              "id": "perikanan",
-              "en": "fishery"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
             },
             {
               "id": "es",
@@ -2562,76 +2702,101 @@
             }
           ],
           "answer": 0,
-          "key": "palm-419-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["eigyou", "kare", "company", "strong-a"],
-          "trains": "ni-kakete-wa",
-          "meaning": {
-            "id": "Soal penjualan, dia paling tangguh di perusahaan.",
-            "en": "When it comes to sales, he is strongest at work."
-          },
-          "tokens": ["営業", "にかけては、", "彼", "は", "会社", "でいちばん", "強い", "です"],
-          "distractors": ["信頼"],
-          "key": "palm-408-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hinan"],
-          "jp": "避難",
-          "choices": ["避難", "信頼", "氷"],
-          "answer": 0,
-          "key": "palm-420-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["koukan"],
-          "jp": "交換",
-          "choices": [
-            {
-              "id": "pertukaran",
-              "en": "exchange"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-422-l03"
+          "key": "palm-389-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tsuuka"],
+          "words": ["noumu"],
           "meaning": {
-            "id": "mata uang",
-            "en": "currency"
+            "id": "kabut tebal",
+            "en": "dense fog"
           },
-          "choices": ["通貨", "信頼", "救助"],
+          "choices": ["のうむ", "びちく", "信頼"],
           "answer": 0,
-          "key": "palm-423-l04"
+          "key": "palm-390-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["chousen", "kokoro", "who"],
+          "words": ["cooking", "chishiki", "teacher", "subarashii"],
           "trains": "ni-kakete-wa",
           "meaning": {
-            "id": "Soal semangat menantang, dia tak kalah dari siapa pun.",
-            "en": "In spirit of challenge, he loses to no one."
+            "id": "Soal pengetahuan masakan, guru itu luar biasa.",
+            "en": "In cooking knowledge, the teacher is wonderful."
           },
-          "tokens": ["挑戦", "の", "心", "にかけては、", "だれ", "にもまけません"],
-          "distractors": ["へいおん"],
-          "key": "palm-409-l06"
+          "tokens": ["料理", "の", "知識", "にかけては、", "先生", "が", "すばらしい", "です"],
+          "distractors": ["しんすい"],
+          "key": "palm-382-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["bouhatei"],
+          "jp": "ぼうはてい",
+          "choices": [
+            {
+              "id": "pemecah ombak",
+              "en": "breakwater"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
+            },
+            {
+              "id": "kewaspadaan",
+              "en": "vigilance, caution"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-391-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["keihou"],
+          "jp": "警報",
+          "choices": [
+            {
+              "id": "peringatan dini",
+              "en": "warning, alarm"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
+            },
+            {
+              "id": "es",
+              "en": "ice"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-393-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yamashita"],
+          "meaning": {
+            "id": "Yamashita",
+            "en": "Yamashita"
+          },
+          "choices": ["山下", "びちく", "信頼"],
+          "answer": 0,
+          "key": "palm-394-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["zeikin", "mondai", "giron"],
+          "trains": "wo-megutte",
+          "meaning": {
+            "id": "Perdebatan seputar masalah pajak terus berlanjut.",
+            "en": "Debate over the tax issue continues."
+          },
+          "tokens": ["税金", "の", "問題", "をめぐって、", "議論", "がつづいています"],
+          "distractors": ["しんすい"],
+          "key": "palm-383-l06"
         }
       ],
       "sessions": [
@@ -2639,17 +2804,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-407-l06",
-            "palm-417-l03",
-            "palm-418-l04",
-            "palm-419-l02",
+            "palm-381-l06",
+            "palm-389-l03",
+            "palm-390-l04",
+            "palm-listen",
             "palm-write-b",
-            "palm-408-l06",
-            "palm-420-l02j",
-            "palm-422-l03",
+            "palm-382-l06",
+            "palm-391-l02",
+            "palm-393-l03",
             "palm-write-b2",
-            "palm-423-l04",
-            "palm-409-l06"
+            "palm-394-l04",
+            "palm-383-l06"
           ]
         }
       ]
@@ -2681,13 +2846,13 @@
           "kind": "write",
           "target": "ni-taenai",
           "prompt": {
-            "id": "Katakan: hilangnya kepercayaan mitigasi sangat disayangkan.",
-            "en": "Say: losing trust in disaster safety is deeply sad."
+            "id": "Katakan: hilangnya kepercayaan terhadap mitigasi bencana sangat disayangkan.",
+            "en": "Say: losing trust in disaster prevention is deeply regrettable."
           },
           "accept": [
-            "^(?:ぼうさい|防災)の(?:しんらい|信頼)をうしなったことは(?:ざんねん|残念)にたえません$"
+            "^(?:ぼうさい|防災)への(?:しんらい|信頼)をうしなったことは(?:ざんねん|残念)にたえません$"
           ],
-          "example": "ぼうさいの信頼をうしなったことは残念にたえません",
+          "example": "ぼうさいへの信頼をうしなったことは残念にたえません",
           "words": ["bousai", "shinrai", "zannen"]
         },
         {
@@ -2707,167 +2872,177 @@
           "kind": "write",
           "target": "ni-taenai",
           "prompt": {
-            "id": "Katakan: saya sungguh terharu atas dukungan penyelamatan.",
-            "en": "Say: I am deeply moved by the rescue support."
+            "id": "Katakan: saya amat berterima kasih atas dukungan penyelamatan.",
+            "en": "Say: I am deeply grateful for the rescue support."
           },
-          "accept": ["^(?:きゅうじょ|救助)の(?:しえん|支援)には(?:かんどう|感動)にたえません$"],
-          "example": "救助の支援には感動にたえません",
-          "words": ["kyuujo", "shien", "kandou"]
+          "accept": ["^(?:きゅうじょ|救助)の(?:しえん|支援)には(?:かんしゃ|感謝)にたえません$"],
+          "example": "救助の支援には感謝にたえません",
+          "words": ["kyuujo", "shien", "kansha"]
+        },
+        {
+          "key": "rev-listen",
+          "kind": "listen",
+          "lines": [
+            {
+              "pattern": "te-yamanai",
+              "words": ["safe-na"],
+              "jp": "きゅうじょたいの安全をいのってやみません",
+              "meaning": {
+                "id": "Saya tiada henti mendoakan keselamatan tim penyelamat.",
+                "en": "I pray endlessly for the rescue team's safety."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "te-yamanai",
+                "words": ["safe-na"],
+                "jp": "きゅうじょたいの安全をいのってやみません",
+                "meaning": {
+                  "id": "Saya tiada henti mendoakan keselamatan tim penyelamat.",
+                  "en": "I pray endlessly for the rescue team's safety."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-yamanai",
+                "words": ["saigai", "town", "heion"],
+                "jp": "災害のあと、町のへいおんをのぞんでやみません",
+                "meaning": {
+                  "id": "Usai bencana, saya terus berharap kota tenang.",
+                  "en": "After the disaster, I endlessly wish for town peace."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-yamanai",
+                "words": ["yokohama", "seichou", "heion"],
+                "jp": "横浜の成長とへいおんをのぞんでやみません",
+                "meaning": {
+                  "id": "Saya terus berharap pertumbuhan dan damai Yokohama.",
+                  "en": "I sincerely wish for Yokohama's growth and peace."
+                }
+              }
+            ]
+          ]
         },
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["hinan", "kyuujo", "heion", "koori", "bousai", "shinrai"]
+          "words": ["hinan", "kyuujo", "heion", "tsunami"]
+        },
+        {
+          "key": "rev-match-2",
+          "kind": "match",
+          "words": ["kasai", "shinsui", "chuuihou", "koori"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["bousai", "shinrai", "hinanjo", "keikai", "bichiku"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shihei"],
+          "words": ["shiokaze"],
           "meaning": {
-            "id": "uang kertas",
-            "en": "banknote"
+            "id": "angin laut",
+            "en": "sea breeze"
           },
-          "choices": ["紙幣", "信頼", "救助"],
+          "choices": ["潮風", "びちく", "けいかい"],
           "answer": 0,
-          "key": "review-443-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yokin"],
-          "jp": "預金",
-          "choices": [
-            {
-              "id": "tabungan bank",
-              "en": "bank deposit"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "penyelamatan",
-              "en": "rescue"
-            }
-          ],
-          "answer": 0,
-          "key": "review-445-l02"
+          "key": "review-415-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kenkyuu", "kekka", "sokushin", "hajimemasu"],
-          "trains": "ni-motozuite",
+          "words": ["kabushiki", "mondai", "kigyou"],
+          "trains": "wo-megutte",
           "meaning": {
-            "id": "Berdasarkan hasil riset, kami mulai percepatan.",
-            "en": "Based on research results, we start promotion."
+            "id": "Di perusahaan, pendapat terbelah seputar masalah saham.",
+            "en": "Opinions are divided at the enterprise over the stock issue."
           },
-          "tokens": ["研究", "の", "けっか", "にもとづいて、", "促進", "を", "始めます"],
-          "distractors": ["ぼうさい"],
-          "key": "review-450-l06"
+          "tokens": ["株式", "の", "問題", "をめぐって、", "企業", "でいけんがわかれています"],
+          "distractors": ["避難"],
+          "key": "review-422-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shikin"],
+          "words": ["safe-na"],
+          "trains": "te-yamanai",
+          "choiceTrains": ["te-yamanai", "te-yamanai"],
           "meaning": {
-            "id": "dana, modal",
-            "en": "funds, capital"
+            "id": "Saya tiada henti mendoakan keselamatan tim penyelamat.",
+            "en": "I pray endlessly for the rescue team's safety."
           },
-          "choices": ["資金", "信頼", "ぼうさい"],
+          "choices": [
+            "きゅうじょたいの安全をいのってやみません",
+            "横浜の成長とへいおんをのぞんでやみません",
+            "災害のあと、町のへいおんをのぞんでやみません"
+          ],
           "answer": 0,
-          "key": "review-447-l04"
+          "key": "review-413-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kingaku"],
-          "jp": "金額",
+          "words": ["kaisui"],
+          "jp": "海水",
           "choices": [
             {
-              "id": "jumlah uang",
-              "en": "amount of money"
+              "id": "air laut",
+              "en": "seawater"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
             },
             {
               "id": "kepercayaan",
               "en": "trust"
-            },
-            {
-              "id": "es",
-              "en": "ice"
             }
           ],
           "answer": 0,
-          "key": "review-449-l02"
+          "key": "review-417-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["cooking", "chishiki", "teacher", "subarashii"],
-          "trains": "ni-kakete-wa",
+          "words": ["shippai", "experience", "new", "keikaku", "make-mashita"],
+          "trains": "wo-fumaete",
           "meaning": {
-            "id": "Soal pengetahuan masakan, guru itu luar biasa.",
-            "en": "In cooking knowledge, the teacher is wonderful."
+            "id": "Mempertimbangkan kegagalan, kami buat rencana baru.",
+            "en": "Taking failure into account, we made a new plan."
           },
-          "tokens": ["料理", "の", "知識", "にかけては、", "先生", "が", "すばらしい", "です"],
-          "distractors": ["信頼"],
-          "key": "review-454-l06"
+          "tokens": ["失敗", "の", "経験", "をふまえて、", "新しい", "計画", "を", "作りました"],
+          "distractors": ["しんすい"],
+          "key": "review-426-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kakuritsu"],
-          "jp": "確率",
+          "words": ["higai"],
+          "jp": "ひがい",
           "choices": [
             {
-              "id": "probabilitas, peluang",
-              "en": "probability"
+              "id": "kerusakan, dampak",
+              "en": "damage"
+            },
+            {
+              "id": "persediaan darurat",
+              "en": "emergency stockpile"
             },
             {
               "id": "kepercayaan",
               "en": "trust"
-            },
-            {
-              "id": "penyelamatan",
-              "en": "rescue"
             }
           ],
           "answer": 0,
-          "key": "review-444-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shien"],
-          "meaning": {
-            "id": "dukungan",
-            "en": "support"
-          },
-          "choices": ["支援", "信頼", "ぼうさい"],
-          "answer": 0,
-          "key": "review-451-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["joushaken"],
-          "jp": "乗車券",
-          "choices": [
-            {
-              "id": "tiket naik kendaraan",
-              "en": "boarding ticket"
-            },
-            {
-              "id": "kepercayaan",
-              "en": "trust"
-            },
-            {
-              "id": "mitigasi bencana",
-              "en": "disaster prevention"
-            }
-          ],
-          "answer": 0,
-          "key": "review-453-l02"
+          "key": "review-416-l03"
         }
       ],
       "sessions": [
@@ -2875,19 +3050,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
+            "rev-listen",
             "rev-match-1",
-            "review-443-l04",
-            "review-445-l02",
-            "review-450-l06",
+            "review-415-l04",
+            "review-422-l06",
             "rev-write-b",
-            "review-447-l04",
-            "review-449-l02",
-            "review-454-l06",
+            "rev-match-2",
+            "review-413-l04",
+            "review-417-l02",
             "rev-write-a2",
-            "review-444-l03",
+            "review-426-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-451-l04",
-            "review-453-l02"
+            "review-416-l03"
           ]
         }
       ]

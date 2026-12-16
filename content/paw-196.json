@@ -43,6 +43,24 @@
       "spellings": ["工芸"]
     },
     {
+      "key": "gihou",
+      "jp": "ぎほう",
+      "meaning": {
+        "id": "teknik seni, metode",
+        "en": "technique, artistic method"
+      },
+      "spellings": ["技法"]
+    },
+    {
+      "key": "denshou",
+      "jp": "でんしょう",
+      "meaning": {
+        "id": "pewarisan turun-temurun",
+        "en": "handing down, folklore"
+      },
+      "spellings": ["伝承"]
+    },
+    {
       "key": "kitaeru",
       "jp": "きたえる",
       "meaning": {
@@ -59,6 +77,51 @@
         "en": "rigorous training"
       },
       "spellings": ["鍛錬"]
+    },
+    {
+      "key": "jukuren",
+      "jp": "じゅくれん",
+      "meaning": {
+        "id": "kemahiran, terampil",
+        "en": "skill, mastery"
+      },
+      "spellings": ["熟練"]
+    },
+    {
+      "key": "shugyou",
+      "jp": "しゅぎょう",
+      "meaning": {
+        "id": "latihan disiplin, berguru",
+        "en": "training, apprenticeship"
+      },
+      "spellings": ["修行"]
+    },
+    {
+      "key": "deshi",
+      "jp": "でし",
+      "meaning": {
+        "id": "murid pengrajin",
+        "en": "apprentice, disciple"
+      },
+      "spellings": ["弟子"]
+    },
+    {
+      "key": "shishou",
+      "jp": "ししょう",
+      "meaning": {
+        "id": "mahaguru, guru ahli",
+        "en": "master, teacher"
+      },
+      "spellings": ["師匠"]
+    },
+    {
+      "key": "sensai",
+      "jp": "せんさい",
+      "meaning": {
+        "id": "halus, lembut",
+        "en": "delicate, subtle"
+      },
+      "spellings": ["繊細"]
     }
   ],
   "carriers": [
@@ -121,7 +184,10 @@
           "words": ["koubou", "kougei"]
         },
         {
-          "words": ["keishou", "meishou"]
+          "words": ["keishou", "meishou", "gihou"]
+        },
+        {
+          "words": ["denshou"]
         },
         {
           "pattern": "ni-hikikae",
@@ -142,11 +208,11 @@
             },
             {
               "pattern": "ni-hikikae",
-              "words": ["old", "kougei", "saishin", "sentan", "fast-a"],
-              "jp": "古い工芸にひきかえ、最新の尖端は速いです",
+              "words": ["old", "kougei", "saishin", "machine-n", "fast-a"],
+              "jp": "古い工芸にひきかえ、最新の機械は速いです",
               "meaning": {
-                "id": "Berbanding terbalik dengan kerajinan lama, teknologi baru cepat.",
-                "en": "In contrast to old craft, cutting-edge tech is fast."
+                "id": "Berbanding terbalik dengan kerajinan lama, mesin terbaru cepat.",
+                "en": "In contrast to old crafts, the latest machines are fast."
               }
             }
           ],
@@ -176,33 +242,33 @@
           "kind": "write",
           "target": "ni-hikikae",
           "prompt": {
-            "id": "Katakan: berbanding terbalik dengan kerajinan lama, teknologi baru cepat.",
-            "en": "Say: in contrast to old craft, cutting-edge tech is fast."
+            "id": "Katakan: berbanding terbalik dengan kerajinan lama, mesin terbaru cepat.",
+            "en": "Say: in contrast to old crafts, the latest machines are fast."
           },
           "accept": [
-            "^(?:ふるい|古い)(?:こうげい|工芸)にひきかえ(?:さいしん|最新)の(?:せんたん|尖端)は(?:はやい|速い)です$"
+            "^(?:ふるい|古い)(?:こうげい|工芸)にひきかえ(?:さいしん|最新)の(?:きかい|機械)は(?:はやい|速い)です$"
           ],
-          "example": "古い工芸にひきかえ、最新の尖端は速いです",
-          "words": ["old", "kougei", "saishin", "sentan", "fast-a"]
+          "example": "古い工芸にひきかえ、最新の機械は速いです",
+          "words": ["old", "kougei", "saishin", "machine-n", "fast-a"]
         },
         {
           "key": "s1-write-3",
           "kind": "write",
           "target": "ni-hikikae",
           "prompt": {
-            "id": "Katakan: berbanding terbalik dengan pewarisan maestro, saya masih belajar.",
-            "en": "Say: in contrast to the master legacy, I am still learning."
+            "id": "Katakan: berbanding terbalik dengan teknik maestro, saya masih belajar.",
+            "en": "Say: in contrast to the master's skill, I am still learning."
           },
           "accept": [
-            "^(?:めいしょう|名匠)の(?:けいしょう|継承)にひきかえ(?:わたし|ぼく|僕|私)はまだ(?:べんきょう|勉強)しています$"
+            "^(?:めいしょう|名匠)の(?:ぎじゅつ|技術)にひきかえ(?:わたし|ぼく|僕|私)はまだ(?:べんきょう|勉強)しています$"
           ],
-          "example": "名匠の継承にひきかえ、私はまだ勉強しています",
-          "words": ["meishou", "keishou", "self", "benkyou"]
+          "example": "名匠の技術にひきかえ、私はまだ勉強しています",
+          "words": ["meishou", "gijutsu", "self", "benkyou"]
         },
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["keishou", "meishou", "koubou", "kougei"]
+          "words": ["keishou", "meishou", "koubou", "kougei", "gihou", "denshou"]
         },
         {
           "kind": "drill",
@@ -219,8 +285,8 @@
               "en": "handicraft"
             },
             {
-              "id": "tren mode",
-              "en": "trend, fashion"
+              "id": "terbaru, mutakhir",
+              "en": "latest"
             }
           ],
           "answer": 0,
@@ -241,8 +307,8 @@
               "en": "workshop, studio"
             },
             {
-              "id": "toko legendaris",
-              "en": "long-established shop"
+              "id": "gerai, toko",
+              "en": "store, shop"
             }
           ],
           "answer": 0,
@@ -256,27 +322,27 @@
             "id": "tren mode",
             "en": "trend, fashion"
           },
-          "choices": ["流行", "工芸", "純粋"],
+          "choices": ["流行", "工芸", "しにせ"],
           "answer": 0,
           "key": "one-05-l04"
         },
         {
           "key": "one-06-l05",
           "kind": "match",
-          "words": ["shibuya", "miryoku", "ginza", "odoroku"]
+          "words": ["miryoku", "ginza", "kousou", "odoroku"]
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["price-n", "ueno", "yanagi", "watch-masu"],
+          "words": ["shopping", "ueno", "yanagi", "watch-masu"],
           "trains": "wa-sateoki",
           "meaning": {
-            "id": "Kesampingkan harga dulu, aku mau lihat pohon dedalu Ueno.",
-            "en": "Price aside, I will see the willows in Ueno."
+            "id": "Kesampingkan belanja dulu, saya melihat pohon dedalu Ueno.",
+            "en": "Shopping aside, I will look at the willows in Ueno."
           },
-          "before": "値段",
+          "before": "買い物",
           "after": "、上野の柳を見ます",
-          "choices": ["はさておき", "くせに", "ついでに"],
+          "choices": ["はさておき", "にくらべて", "にとって"],
           "answer": 0,
           "key": "one-13-l09"
         },
@@ -295,8 +361,8 @@
               "en": "workshop, studio"
             },
             {
-              "id": "toko legendaris",
-              "en": "long-established shop"
+              "id": "gerai, toko",
+              "en": "store, shop"
             }
           ],
           "answer": 0,
@@ -317,8 +383,8 @@
               "en": "handicraft"
             },
             {
-              "id": "tren mode",
-              "en": "trend, fashion"
+              "id": "terbaru, mutakhir",
+              "en": "latest"
             }
           ],
           "answer": 0,
@@ -327,29 +393,17 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["sakamichi", "road", "wide-a"],
+          "words": ["sakamichi", "town", "road", "wide-a"],
           "trains": "wo-nozoite",
           "meaning": {
-            "id": "Kecuali jalan menanjak, jalan ini lebar.",
-            "en": "Except for the sloped road, this road is wide."
+            "id": "Kecuali jalan menanjaknya, jalan di kota ini lebar.",
+            "en": "Except for the sloped road, the roads in this town are wide."
           },
           "before": "坂道",
-          "after": "、この道は広いです",
-          "choices": ["をのぞいて", "くせに", "ついでに"],
+          "after": "、この町の道は広いです",
+          "choices": ["をのぞいて", "にくらべて", "にとって"],
           "answer": 0,
           "key": "one-18-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["koubou"],
-          "meaning": {
-            "id": "bengkel seni",
-            "en": "workshop, studio"
-          },
-          "choices": ["こうぼう", "名匠", "こうそう"],
-          "answer": 0,
-          "key": "one-44-l04"
         },
         {
           "kind": "drill",
@@ -362,12 +416,12 @@
               "en": "inheritance, succession"
             },
             {
-              "id": "maestro pengrajin",
-              "en": "master craftsman"
+              "id": "teknik seni, metode",
+              "en": "technique, artistic method"
             },
             {
-              "id": "bengkel seni",
-              "en": "workshop, studio"
+              "id": "kerajinan tangan",
+              "en": "handicraft"
             }
           ],
           "answer": 0,
@@ -384,16 +438,38 @@
               "en": "master craftsman"
             },
             {
-              "id": "pewarisan",
-              "en": "inheritance, succession"
+              "id": "teknik seni, metode",
+              "en": "technique, artistic method"
             },
             {
-              "id": "pencakar langit",
-              "en": "high-rise"
+              "id": "terpoles, berkelas",
+              "en": "refinement, sophistication"
             }
           ],
           "answer": 0,
-          "key": "one-30-l02"
+          "key": "one-31-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["gihou"],
+          "jp": "技法",
+          "choices": [
+            {
+              "id": "teknik seni, metode",
+              "en": "technique, artistic method"
+            },
+            {
+              "id": "maestro pengrajin",
+              "en": "master craftsman"
+            },
+            {
+              "id": "pewarisan",
+              "en": "inheritance, succession"
+            }
+          ],
+          "answer": 0,
+          "key": "one-33-l03"
         },
         {
           "kind": "drill",
@@ -416,46 +492,20 @@
             "近い",
             "だけましです"
           ],
-          "distractors": ["歓迎"],
-          "key": "one-31-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["odoroku", "busy", "work-n", "be-thing"],
-          "trains": "dake-mashi-da",
-          "meaning": {
-            "id": "Sibuknya bikin terkejut, tapi mending masih ada kerja.",
-            "en": "Shockingly busy, yet at least there is work to do."
-          },
-          "tokens": ["驚く", "ほど", "忙しい", "けど、", "仕事", "が", "ある", "だけましです"],
-          "distractors": ["歓迎"],
-          "key": "one-33-l06"
+          "distractors": ["祝う"],
+          "key": "one-35-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kougei"],
+          "words": ["keishou"],
           "meaning": {
-            "id": "kerajinan tangan",
-            "en": "handicraft"
+            "id": "pewarisan",
+            "en": "inheritance, succession"
           },
-          "choices": ["工芸", "名匠", "継承"],
+          "choices": ["継承", "技法", "工芸"],
           "answer": 0,
-          "key": "one-46-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["junsui", "opinion-n", "worry-n"],
-          "trains": "hodo-no-koto-dewa-nai",
-          "meaning": {
-            "id": "Karena pendapat murni, tidak perlu sampai khawatir.",
-            "en": "Being a pure opinion, it is nothing to worry over."
-          },
-          "tokens": ["純粋", "な", "意見", "なので、", "心配", "するほどのことではありません"],
-          "distractors": ["継承"],
-          "key": "one-35-l06"
+          "key": "one-30-l04"
         },
         {
           "kind": "drill",
@@ -469,51 +519,86 @@
           },
           "decoys": [
             {
-              "id": "menerima penghargaan",
-              "en": "winning an award"
+              "id": "penyambutan",
+              "en": "welcome"
             }
           ],
-          "key": "one-32-l06j"
+          "key": "one-36-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["meishou"],
+          "meaning": {
+            "id": "maestro pengrajin",
+            "en": "master craftsman"
+          },
+          "choices": ["名匠", "技法", "せんれん"],
+          "answer": 0,
+          "key": "one-32-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kousou", "building", "climb-v"],
-          "trains": "hodo-no-koto-dewa-nai",
+          "words": ["odoroku", "busy", "work-n", "be-thing"],
+          "trains": "dake-mashi-da",
           "meaning": {
-            "id": "Itu bukan hal besar sampai harus naik gedung tinggi.",
-            "en": "It is not worth going up the high-rise building for."
+            "id": "Sibuknya bikin terkejut, tapi mending masih ada kerja.",
+            "en": "Shockingly busy, yet at least there is work to do."
           },
-          "tokens": ["こうそう", "建物", "へ", "登る", "ほどのことではありません"],
+          "tokens": ["驚く", "ほど", "忙しい", "けど、", "仕事", "が", "ある", "だけましです"],
           "distractors": ["祝う"],
-          "key": "one-57-l06"
-        },
-        {
-          "key": "one-69-l05",
-          "kind": "match",
-          "words": ["kougei", "keishou", "meishou"]
+          "key": "one-37-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["old", "kougei", "saishin", "sentan", "fast-a"],
-          "trains": "ni-hikikae",
-          "jp": "古い工芸にひきかえ、最新の尖端は速いです",
+          "type": "L04",
+          "words": ["gihou"],
           "meaning": {
-            "id": "Berbanding terbalik dengan kerajinan lama, teknologi baru cepat.",
-            "en": "In contrast to old craft, cutting-edge tech is fast."
+            "id": "teknik seni, metode",
+            "en": "technique, artistic method"
           },
-          "decoys": [
-            {
-              "id": "maestro pengrajin",
-              "en": "master craftsman"
-            }
-          ],
-          "key": "one-58-l06j"
+          "choices": ["技法", "名匠", "継承"],
+          "answer": 0,
+          "key": "one-34-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["denshou"],
+          "jp": "伝承",
+          "choices": [
+            {
+              "id": "pewarisan turun-temurun",
+              "en": "handing down, folklore"
+            },
+            {
+              "id": "teknik seni, metode",
+              "en": "technique, artistic method"
+            },
+            {
+              "id": "kerajinan tangan",
+              "en": "handicraft"
+            }
+          ],
+          "answer": 0,
+          "key": "one-57-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["koubou"],
+          "meaning": {
+            "id": "bengkel seni",
+            "en": "workshop, studio"
+          },
+          "choices": ["こうぼう", "伝承", "てんぽ"],
+          "answer": 0,
+          "key": "one-73-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["ryuukou"],
           "jp": "流行",
           "choices": [
@@ -522,16 +607,121 @@
               "en": "trend, fashion"
             },
             {
+              "id": "pewarisan turun-temurun",
+              "en": "handing down, folklore"
+            },
+            {
+              "id": "bengkel seni",
+              "en": "workshop, studio"
+            }
+          ],
+          "answer": 0,
+          "key": "one-74-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["junsui", "question-n", "worry-n"],
+          "trains": "hodo-no-koto-dewa-nai",
+          "meaning": {
+            "id": "Karena pertanyaan murni, bukan hal besar sampai harus khawatir.",
+            "en": "Being a pure question, it is nothing to worry over."
+          },
+          "tokens": ["純粋", "な", "質問", "なので、", "心配", "するほどのことではありません"],
+          "distractors": ["伝承"],
+          "key": "one-58-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["meishou"],
+          "jp": "名匠",
+          "choices": [
+            {
               "id": "maestro pengrajin",
               "en": "master craftsman"
             },
             {
-              "id": "terbaru, mutakhir",
-              "en": "latest"
+              "id": "pewarisan turun-temurun",
+              "en": "handing down, folklore"
+            },
+            {
+              "id": "gerai, toko",
+              "en": "store, shop"
             }
           ],
           "answer": 0,
-          "key": "one-71-l03"
+          "key": "one-77-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["akogareru", "ginza", "room", "narrow-a", "quiet"],
+          "trains": "dake-mashi-da",
+          "jp": "憧れる銀座の部屋はせまいけど、静かなだけましです",
+          "meaning": {
+            "id": "Kamar impian di Ginza sempit, tapi mending tenang.",
+            "en": "The longed-for Ginza room is small, yet at least quiet."
+          },
+          "decoys": [
+            {
+              "id": "pewarisan turun-temurun",
+              "en": "handing down, folklore"
+            }
+          ],
+          "key": "one-59-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hankagai"],
+          "meaning": {
+            "id": "pusat keramaian kota",
+            "en": "downtown shopping district"
+          },
+          "choices": ["はんかがい", "伝承", "継承"],
+          "answer": 0,
+          "key": "one-78-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shinise", "price-n", "worry-n"],
+          "trains": "hodo-no-koto-dewa-nai",
+          "jp": "しにせの値段は心配するほどのことではありません",
+          "meaning": {
+            "id": "Harga di toko legendaris bukan hal yang perlu dicemaskan.",
+            "en": "Prices at the historic shop are nothing to worry about."
+          },
+          "decoys": [
+            {
+              "id": "pewarisan",
+              "en": "inheritance, succession"
+            }
+          ],
+          "key": "one-61-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["keishou"],
+          "jp": "継承",
+          "choices": [
+            {
+              "id": "pewarisan",
+              "en": "inheritance, succession"
+            },
+            {
+              "id": "pewarisan turun-temurun",
+              "en": "handing down, folklore"
+            },
+            {
+              "id": "maestro pengrajin",
+              "en": "master craftsman"
+            }
+          ],
+          "answer": 0,
+          "key": "one-79-l02"
         },
         {
           "kind": "drill",
@@ -553,37 +743,12 @@
             "静か",
             "なだけましです"
           ],
-          "distractors": ["歓迎"],
-          "key": "one-59-l06"
+          "distractors": ["伝承"],
+          "key": "one-60-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["keishou"],
-          "meaning": {
-            "id": "pewarisan",
-            "en": "inheritance, succession"
-          },
-          "choices": ["継承", "名匠", "こうぼう"],
-          "answer": 0,
-          "key": "one-72-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shinise", "price-n", "worry-n"],
-          "trains": "hodo-no-koto-dewa-nai",
-          "meaning": {
-            "id": "Harga di toko legendaris bukan hal yang perlu dicemaskan.",
-            "en": "Prices at the historic shop are nothing to worry about."
-          },
-          "tokens": ["しにせ", "の", "値段", "は", "心配", "するほどのことではありません"],
-          "distractors": ["継承"],
-          "key": "one-61-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
+          "type": "L03",
           "words": ["ryuukou"],
           "jp": "流行",
           "choices": [
@@ -592,64 +757,8 @@
               "en": "trend, fashion"
             },
             {
-              "id": "maestro pengrajin",
-              "en": "master craftsman"
-            },
-            {
-              "id": "terbaru, mutakhir",
-              "en": "latest"
-            }
-          ],
-          "answer": 0,
-          "key": "one-73-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["meishou"],
-          "jp": "名匠",
-          "choices": [
-            {
-              "id": "maestro pengrajin",
-              "en": "master craftsman"
-            },
-            {
-              "id": "pewarisan",
-              "en": "inheritance, succession"
-            },
-            {
-              "id": "pencakar langit",
-              "en": "high-rise"
-            }
-          ],
-          "answer": 0,
-          "key": "one-76-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["junsui"],
-          "meaning": {
-            "id": "murni",
-            "en": "pure, genuine"
-          },
-          "choices": ["純粋", "名匠", "継承"],
-          "answer": 0,
-          "key": "one-77-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["keishou"],
-          "jp": "継承",
-          "choices": [
-            {
-              "id": "pewarisan",
-              "en": "inheritance, succession"
-            },
-            {
-              "id": "maestro pengrajin",
-              "en": "master craftsman"
+              "id": "pewarisan turun-temurun",
+              "en": "handing down, folklore"
             },
             {
               "id": "bengkel seni",
@@ -657,29 +766,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-78-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kousou"],
-          "jp": "こうそう",
-          "choices": [
-            {
-              "id": "pencakar langit",
-              "en": "high-rise"
-            },
-            {
-              "id": "maestro pengrajin",
-              "en": "master craftsman"
-            },
-            {
-              "id": "toko legendaris",
-              "en": "long-established shop"
-            }
-          ],
-          "answer": 0,
-          "key": "one-86-l03"
+          "key": "one-72-l03"
         }
       ],
       "sessions": [
@@ -707,11 +794,11 @@
                 },
                 {
                   "pattern": "ni-hikikae",
-                  "words": ["old", "kougei", "saishin", "sentan", "fast-a"],
-                  "jp": "古い工芸にひきかえ、最新の尖端は速いです",
+                  "words": ["old", "kougei", "saishin", "machine-n", "fast-a"],
+                  "jp": "古い工芸にひきかえ、最新の機械は速いです",
                   "meaning": {
-                    "id": "Berbanding terbalik dengan kerajinan lama, teknologi baru cepat.",
-                    "en": "In contrast to old craft, cutting-edge tech is fast."
+                    "id": "Berbanding terbalik dengan kerajinan lama, mesin terbaru cepat.",
+                    "en": "In contrast to old crafts, the latest machines are fast."
                   }
                 }
               ],
@@ -737,37 +824,41 @@
         {
           "cards": [
             {
-              "words": ["keishou", "meishou"]
+              "words": ["keishou", "meishou", "gihou"]
             }
           ],
           "exercises": [
-            "one-44-l04",
             "one-29-l03",
-            "one-30-l02",
-            "one-31-l06",
-            "s1-match-1",
-            "one-33-l06",
-            "one-46-l04",
-            "one-35-l06",
+            "one-31-l02",
+            "one-33-l03",
             "s1-write-3",
-            "one-32-l06j"
+            "one-35-l06",
+            "one-30-l04",
+            "one-36-l06j",
+            "one-32-l04",
+            "one-37-l06",
+            "one-34-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["denshou"]
+            }
+          ],
           "exercises": [
-            "one-57-l06",
-            "one-69-l05",
-            "one-58-l06j",
-            "one-71-l03",
-            "one-59-l06",
-            "one-72-l04",
-            "one-61-l06",
-            "one-73-l02",
-            "one-76-l03",
-            "one-77-l04",
-            "one-78-l02",
-            "one-86-l03"
+            "one-57-l03",
+            "s1-match-1",
+            "one-73-l04",
+            "one-74-l02",
+            "one-58-l06",
+            "one-77-l03",
+            "one-59-l06j",
+            "one-78-l04",
+            "one-61-l06j",
+            "one-79-l02",
+            "one-60-l06",
+            "one-72-l03"
           ]
         }
       ]
@@ -781,6 +872,12 @@
       "cards": [
         {
           "words": ["tanren", "kitaeru"]
+        },
+        {
+          "words": ["jukuren", "shugyou", "deshi"]
+        },
+        {
+          "words": ["shishou", "sensai"]
         },
         {
           "pattern": "to-wa-ie",
@@ -850,13 +947,18 @@
           "target": "to-wa-ie",
           "prompt": {
             "id": "Katakan: meskipun sekadar hobi, melatih badan tetap berat.",
-            "en": "Say: even though it is a hobby, training hard is tough."
+            "en": "Say: even though it is a hobby, training the body is tough."
           },
           "accept": [
             "^(?:しゅみ|趣味)とはいえ(?:からだ|体)を(?:きたえる|鍛える)のは(?:たいへん|大変)です$"
           ],
           "example": "趣味とはいえ、体を鍛えるのは大変です",
           "words": ["hobby", "body", "kitaeru", "tough-na"]
+        },
+        {
+          "key": "s2-match-1",
+          "kind": "match",
+          "words": ["kitaeru", "tanren", "jukuren", "shugyou"]
         },
         {
           "kind": "drill",
@@ -869,16 +971,16 @@
               "en": "rigorous training"
             },
             {
-              "id": "maestro pengrajin",
-              "en": "master craftsman"
+              "id": "pewarisan turun-temurun",
+              "en": "handing down, folklore"
             },
             {
-              "id": "kerajinan tangan",
-              "en": "handicraft"
+              "id": "maestro pengrajin",
+              "en": "master craftsman"
             }
           ],
           "answer": 0,
-          "key": "two-113-l03"
+          "key": "two-108-l03"
         },
         {
           "kind": "drill",
@@ -900,24 +1002,24 @@
             }
           ],
           "answer": 0,
-          "key": "two-115-l02"
+          "key": "two-110-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["meishou"],
+          "words": ["kougei"],
           "meaning": {
-            "id": "maestro pengrajin",
-            "en": "master craftsman"
+            "id": "kerajinan tangan",
+            "en": "handicraft"
           },
-          "choices": ["名匠", "鍛錬", "最新"],
+          "choices": ["工芸", "鍛錬", "伝承"],
           "answer": 0,
-          "key": "two-117-l04"
+          "key": "two-112-l04"
         },
         {
-          "key": "two-118-l05",
+          "key": "two-113-l05",
           "kind": "match",
-          "words": ["kougei", "keishou", "meishou", "tanren"]
+          "words": ["meishou", "gihou", "denshou", "tanren"]
         },
         {
           "kind": "drill",
@@ -929,7 +1031,7 @@
           },
           "choices": ["鍛える", "憧れる", "伸びる"],
           "answer": 0,
-          "key": "two-116-l04"
+          "key": "two-111-l04"
         },
         {
           "kind": "drill",
@@ -942,29 +1044,95 @@
               "en": "rigorous training"
             },
             {
-              "id": "maestro pengrajin",
-              "en": "master craftsman"
+              "id": "pewarisan turun-temurun",
+              "en": "handing down, folklore"
             },
             {
-              "id": "kerajinan tangan",
-              "en": "handicraft"
+              "id": "maestro pengrajin",
+              "en": "master craftsman"
             }
           ],
           "answer": 0,
-          "key": "two-121-l02"
+          "key": "two-116-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["lunch", "ueno", "bijutsukan", "go-masu"],
+          "words": ["other", "yotei", "mazu", "asakusa", "go-masu"],
           "trains": "wa-sateoki",
           "meaning": {
-            "id": "Kesampingkan makan siang dulu, aku ke museum Ueno.",
-            "en": "Lunch aside, I am heading to the Ueno museum."
+            "id": "Kesampingkan jadwal lain dulu, saya pergi ke Asakusa terlebih dahulu.",
+            "en": "Other plans aside, I will head to Asakusa first."
           },
-          "tokens": ["昼ご飯", "はさておき、", "上野", "の", "美術館", "へ", "行きます"],
-          "distractors": ["継承"],
-          "key": "two-127-l06"
+          "tokens": ["他", "の", "予定", "はさておき、", "まず", "あさくさ", "へ", "行きます"],
+          "distractors": ["工芸"],
+          "key": "two-122-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["jukuren"],
+          "jp": "じゅくれん",
+          "choices": [
+            {
+              "id": "kemahiran, terampil",
+              "en": "skill, mastery"
+            },
+            {
+              "id": "murid pengrajin",
+              "en": "apprentice, disciple"
+            },
+            {
+              "id": "pewarisan turun-temurun",
+              "en": "handing down, folklore"
+            }
+          ],
+          "answer": 0,
+          "key": "two-130-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shugyou"],
+          "jp": "修行",
+          "choices": [
+            {
+              "id": "latihan disiplin, berguru",
+              "en": "training, apprenticeship"
+            },
+            {
+              "id": "murid pengrajin",
+              "en": "apprentice, disciple"
+            },
+            {
+              "id": "teknik seni, metode",
+              "en": "technique, artistic method"
+            }
+          ],
+          "answer": 0,
+          "key": "two-131-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["deshi"],
+          "jp": "でし",
+          "choices": [
+            {
+              "id": "murid pengrajin",
+              "en": "apprentice, disciple"
+            },
+            {
+              "id": "latihan disiplin, berguru",
+              "en": "training, apprenticeship"
+            },
+            {
+              "id": "penempaan diri",
+              "en": "rigorous training"
+            }
+          ],
+          "answer": 0,
+          "key": "two-132-l03"
         },
         {
           "kind": "drill",
@@ -976,8 +1144,33 @@
             "en": "Even though a master artisan, mistakes happen too."
           },
           "tokens": ["名匠", "とはいえ、", "ときどき", "失敗", "することもあります"],
-          "distractors": ["継承"],
-          "key": "two-135-l06"
+          "distractors": ["でし"],
+          "key": "two-134-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["deshi"],
+          "meaning": {
+            "id": "murid pengrajin",
+            "en": "apprentice, disciple"
+          },
+          "choices": ["でし", "修行", "鍛錬"],
+          "answer": 0,
+          "key": "two-133-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["lunch", "ueno", "bijutsukan", "go-masu"],
+          "trains": "wa-sateoki",
+          "meaning": {
+            "id": "Kesampingkan makan siang dulu, saya pergi ke museum seni Ueno.",
+            "en": "Lunch aside, I am heading to the Ueno museum."
+          },
+          "tokens": ["昼ご飯", "はさておき、", "上野", "の", "美術館", "へ", "行きます"],
+          "distractors": ["でし"],
+          "key": "two-136-l06"
         },
         {
           "kind": "drill",
@@ -987,44 +1180,9 @@
             "id": "penempaan diri",
             "en": "rigorous training"
           },
-          "choices": ["鍛錬", "名匠", "工芸"],
+          "choices": ["鍛錬", "でし", "じゅくれん"],
           "answer": 0,
-          "key": "two-148-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tokyo", "shuto", "town"],
-          "trains": "dake-no-koto-wa-aru",
-          "meaning": {
-            "id": "Tokyo memang sepadan dengan namanya sebagai ibu kota.",
-            "en": "Tokyo truly lives up to being the capital city."
-          },
-          "tokens": ["東京", "は", "首都", "の", "町", "だけのことはあります"],
-          "distractors": ["鍛える"],
-          "key": "two-137-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kitaeru"],
-          "jp": "鍛える",
-          "choices": [
-            {
-              "id": "melatih keras",
-              "en": "to forge, train"
-            },
-            {
-              "id": "mendambakan",
-              "en": "to admire, long for"
-            },
-            {
-              "id": "tumbuh, berkembang",
-              "en": "to grow, extend"
-            }
-          ],
-          "answer": 0,
-          "key": "two-170-l03"
+          "key": "two-147-l04"
         },
         {
           "kind": "drill",
@@ -1038,135 +1196,23 @@
           },
           "decoys": [
             {
-              "id": "pewarisan",
-              "en": "inheritance, succession"
+              "id": "murid pengrajin",
+              "en": "apprentice, disciple"
             }
           ],
-          "key": "two-136-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["akogareru"],
-          "jp": "憧れる",
-          "choices": [
-            {
-              "id": "mendambakan",
-              "en": "to admire, long for"
-            },
-            {
-              "id": "melatih keras",
-              "en": "to forge, train"
-            },
-            {
-              "id": "tumbuh, berkembang",
-              "en": "to grow, extend"
-            }
-          ],
-          "answer": 0,
-          "key": "two-172-l02"
+          "key": "two-135-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kousou"],
+          "words": ["jukuren"],
           "meaning": {
-            "id": "pencakar langit",
-            "en": "high-rise"
+            "id": "kemahiran, terampil",
+            "en": "skill, mastery"
           },
-          "choices": ["こうそう", "鍛錬", "こうぼう"],
+          "choices": ["じゅくれん", "でし", "伝承"],
           "answer": 0,
-          "key": "two-152-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tanren"],
-          "jp": "鍛錬",
-          "choices": ["鍛錬", "名匠", "工芸"],
-          "answer": 0,
-          "key": "two-173-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["saishin"],
-          "meaning": {
-            "id": "terbaru, mutakhir",
-            "en": "latest"
-          },
-          "choices": ["最新", "鍛錬", "しにせ"],
-          "answer": 0,
-          "key": "two-154-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["akogareru"],
-          "jp": "憧れる",
-          "choices": [
-            {
-              "id": "mendambakan",
-              "en": "to admire, long for"
-            },
-            {
-              "id": "melatih keras",
-              "en": "to forge, train"
-            },
-            {
-              "id": "tumbuh, berkembang",
-              "en": "to grow, extend"
-            }
-          ],
-          "answer": 0,
-          "key": "two-175-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shinise"],
-          "meaning": {
-            "id": "toko legendaris",
-            "en": "long-established shop"
-          },
-          "choices": ["しにせ", "鍛錬", "最新"],
-          "answer": 0,
-          "key": "two-156-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shibuya", "sentan", "town"],
-          "trains": "dake-no-koto-wa-aru",
-          "meaning": {
-            "id": "Tokyo bagian Shibuya memang sepadan sebagai kota terdepan.",
-            "en": "The Shibuya area truly lives up to a cutting-edge town."
-          },
-          "tokens": ["しぶや", "は", "尖端", "の", "町", "だけのことはあります"],
-          "distractors": ["鍛える"],
-          "key": "two-176-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["junsui"],
-          "jp": "純粋",
-          "choices": [
-            {
-              "id": "murni",
-              "en": "pure, genuine"
-            },
-            {
-              "id": "penempaan diri",
-              "en": "rigorous training"
-            },
-            {
-              "id": "maestro pengrajin",
-              "en": "master craftsman"
-            }
-          ],
-          "answer": 0,
-          "key": "two-189-l03"
+          "key": "two-149-l04"
         },
         {
           "kind": "drill",
@@ -1180,166 +1226,192 @@
           },
           "decoys": [
             {
-              "id": "kerajinan tangan",
-              "en": "handicraft"
+              "id": "latihan disiplin, berguru",
+              "en": "training, apprenticeship"
             }
           ],
-          "key": "two-177-l06j"
+          "key": "two-137-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shishou"],
+          "jp": "師匠",
+          "choices": [
+            {
+              "id": "mahaguru, guru ahli",
+              "en": "master, teacher"
+            },
+            {
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
+            },
+            {
+              "id": "latihan disiplin, berguru",
+              "en": "training, apprenticeship"
+            }
+          ],
+          "answer": 0,
+          "key": "two-160-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sensai"],
+          "jp": "せんさい",
+          "choices": [
+            {
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
+            },
+            {
+              "id": "mahaguru, guru ahli",
+              "en": "master, teacher"
+            },
+            {
+              "id": "penempaan diri",
+              "en": "rigorous training"
+            }
+          ],
+          "answer": 0,
+          "key": "two-162-l02"
+        },
+        {
+          "key": "two-176-l05",
+          "kind": "match",
+          "words": ["kitaeru", "jukuren", "shugyou", "deshi"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["akogareru"],
+          "words": ["shugyou"],
           "meaning": {
-            "id": "mendambakan",
-            "en": "to admire, long for"
+            "id": "latihan disiplin, berguru",
+            "en": "training, apprenticeship"
           },
-          "choices": ["憧れる", "鍛える", "伸びる"],
+          "choices": ["修行", "せんさい", "鍛錬"],
           "answer": 0,
-          "key": "two-190-l04"
+          "key": "two-179-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["price-n", "ueno", "yanagi", "watch-masu"],
+          "words": ["tokyo", "japan", "shuto"],
+          "trains": "dake-no-koto-wa-aru",
+          "meaning": {
+            "id": "Tokyo memang sepadan dengan namanya sebagai ibu kota Jepang.",
+            "en": "Tokyo truly lives up to being Japan's capital city."
+          },
+          "tokens": ["東京", "は", "にほん", "の", "首都", "だけのことはあります"],
+          "distractors": ["じゅくれん"],
+          "key": "two-164-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["akogareru"],
+          "jp": "憧れる",
+          "choices": [
+            {
+              "id": "mendambakan",
+              "en": "to admire, long for"
+            },
+            {
+              "id": "melatih keras",
+              "en": "to forge, train"
+            },
+            {
+              "id": "menoleh ke belakang",
+              "en": "to look back"
+            }
+          ],
+          "answer": 0,
+          "key": "two-178-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shibuya", "saisentan", "town"],
+          "trains": "dake-no-koto-wa-aru",
+          "meaning": {
+            "id": "Shibuya memang sepadan sebagai kota paling mutakhir.",
+            "en": "Shibuya truly lives up to being a cutting-edge town."
+          },
+          "tokens": ["しぶや", "は", "最先端", "の", "町", "だけのことはあります"],
+          "distractors": ["師匠"],
+          "key": "two-165-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shishou"],
+          "meaning": {
+            "id": "mahaguru, guru ahli",
+            "en": "master, teacher"
+          },
+          "choices": ["師匠", "せんさい", "修行"],
+          "answer": 0,
+          "key": "two-161-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shopping", "ueno", "yanagi", "watch-masu"],
           "trains": "wa-sateoki",
           "meaning": {
-            "id": "Kesampingkan harga dulu, aku mau lihat pohon dedalu Ueno.",
-            "en": "Price aside, I will see the willows in Ueno."
+            "id": "Kesampingkan belanja dulu, saya melihat pohon dedalu Ueno.",
+            "en": "Shopping aside, I will look at the willows in Ueno."
           },
-          "tokens": ["値段", "はさておき、", "上野", "の", "柳", "を", "見ます"],
-          "distractors": ["継承"],
-          "key": "two-178-l06"
+          "tokens": ["買い物", "はさておき、", "上野", "の", "柳", "を", "見ます"],
+          "distractors": ["修行"],
+          "key": "two-166-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["junsui"],
-          "jp": "純粋",
-          "choices": [
-            {
-              "id": "murni",
-              "en": "pure, genuine"
-            },
-            {
-              "id": "penempaan diri",
-              "en": "rigorous training"
-            },
-            {
-              "id": "maestro pengrajin",
-              "en": "master craftsman"
-            }
-          ],
+          "type": "L04",
+          "words": ["sensai"],
+          "meaning": {
+            "id": "halus, lembut",
+            "en": "delicate, subtle"
+          },
+          "choices": ["せんさい", "師匠", "鍛錬"],
           "answer": 0,
-          "key": "two-191-l02"
+          "key": "two-163-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["akogareru", "ginza", "room", "narrow-a", "quiet"],
-          "trains": "dake-mashi-da",
-          "jp": "憧れる銀座の部屋はせまいけど、静かなだけましです",
+          "words": ["ginza", "world-n", "famous"],
+          "trains": "dake-no-koto-wa-aru",
           "meaning": {
-            "id": "Kamar impian di Ginza sempit, tapi mending tenang.",
-            "en": "The longed-for Ginza room is small, yet at least quiet."
+            "id": "Distrik Ginza memang sepadan dengan ketenaran dunianya.",
+            "en": "The Ginza district truly lives up to its world fame."
           },
-          "decoys": [
-            {
-              "id": "maestro pengrajin",
-              "en": "master craftsman"
-            }
-          ],
-          "key": "two-179-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["saishin"],
-          "jp": "最新",
-          "choices": [
-            {
-              "id": "terbaru, mutakhir",
-              "en": "latest"
-            },
-            {
-              "id": "penempaan diri",
-              "en": "rigorous training"
-            },
-            {
-              "id": "toko legendaris",
-              "en": "long-established shop"
-            }
-          ],
-          "answer": 0,
-          "key": "two-193-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ueno"],
-          "meaning": {
-            "id": "Ueno",
-            "en": "Ueno"
-          },
-          "choices": ["上野", "鍛錬", "継承"],
-          "answer": 0,
-          "key": "two-194-l04"
+          "tokens": ["銀座", "は", "世界", "で", "有名", "なだけのことはあります"],
+          "distractors": ["修行"],
+          "key": "two-167-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kousou"],
-          "jp": "こうそう",
+          "words": ["akogareru"],
+          "jp": "憧れる",
           "choices": [
             {
-              "id": "pencakar langit",
-              "en": "high-rise"
+              "id": "mendambakan",
+              "en": "to admire, long for"
             },
             {
-              "id": "penempaan diri",
-              "en": "rigorous training"
+              "id": "melatih keras",
+              "en": "to forge, train"
             },
             {
-              "id": "bengkel seni",
-              "en": "workshop, studio"
+              "id": "menoleh ke belakang",
+              "en": "to look back"
             }
           ],
           "answer": 0,
-          "key": "two-195-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shinise"],
-          "jp": "しにせ",
-          "choices": [
-            {
-              "id": "toko legendaris",
-              "en": "long-established shop"
-            },
-            {
-              "id": "penempaan diri",
-              "en": "rigorous training"
-            },
-            {
-              "id": "terbaru, mutakhir",
-              "en": "latest"
-            }
-          ],
-          "answer": 0,
-          "key": "two-197-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["asakusa"],
-          "meaning": {
-            "id": "Asakusa",
-            "en": "Asakusa"
-          },
-          "choices": ["あさくさ", "鍛錬", "工芸"],
-          "answer": 0,
-          "key": "two-198-l04"
+          "key": "two-180-l02"
         }
       ],
       "sessions": [
@@ -1382,49 +1454,57 @@
             }
           ],
           "exercises": [
-            "two-113-l03",
-            "two-115-l02",
-            "two-117-l04",
-            "two-118-l05",
+            "two-108-l03",
+            "two-110-l02",
+            "two-112-l04",
+            "two-113-l05",
             "s2-write-1",
-            "two-116-l04",
-            "two-121-l02",
+            "two-111-l04",
+            "two-116-l02",
             "s2-write-2",
-            "two-127-l06"
+            "two-122-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["jukuren", "shugyou", "deshi"]
+            }
+          ],
           "exercises": [
+            "two-130-l03",
+            "two-131-l02",
+            "two-132-l03",
+            "s2-match-1",
             "s2-write-3",
-            "two-135-l06",
-            "two-148-l04",
-            "two-137-l06",
-            "two-170-l03",
-            "two-136-l06j",
-            "two-172-l02",
-            "two-152-l04",
-            "two-173-l02j",
-            "two-154-l04",
-            "two-175-l03",
-            "two-156-l04"
+            "two-134-l06",
+            "two-133-l04",
+            "two-136-l06",
+            "two-147-l04",
+            "two-135-l06j",
+            "two-149-l04",
+            "two-137-l06j"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["shishou", "sensai"]
+            }
+          ],
           "exercises": [
-            "two-176-l06",
-            "two-189-l03",
-            "two-177-l06j",
-            "two-190-l04",
-            "two-178-l06",
-            "two-191-l02",
-            "two-179-l06j",
-            "two-193-l03",
-            "two-194-l04",
-            "two-195-l02",
-            "two-197-l03",
-            "two-198-l04"
+            "two-160-l03",
+            "two-162-l02",
+            "two-176-l05",
+            "two-179-l04",
+            "two-164-l06",
+            "two-178-l03",
+            "two-165-l06",
+            "two-161-l04",
+            "two-166-l06",
+            "two-163-l04",
+            "two-167-l06",
+            "two-180-l02"
           ]
         }
       ]
@@ -1493,14 +1573,14 @@
           "kind": "write",
           "target": "ni-hikikae",
           "prompt": {
-            "id": "Katakan: berbanding terbalik dengan pewarisan maestro, saya masih belajar.",
-            "en": "Say: in contrast to the master legacy, I am still learning."
+            "id": "Katakan: berbanding terbalik dengan teknik maestro, saya masih belajar.",
+            "en": "Say: in contrast to the master's skill, I am still learning."
           },
           "accept": [
-            "^(?:めいしょう|名匠)の(?:けいしょう|継承)にひきかえ(?:わたし|ぼく|僕|私)はまだ(?:べんきょう|勉強)しています$"
+            "^(?:めいしょう|名匠)の(?:ぎじゅつ|技術)にひきかえ(?:わたし|ぼく|僕|私)はまだ(?:べんきょう|勉強)しています$"
           ],
-          "example": "名匠の継承にひきかえ、私はまだ勉強しています",
-          "words": ["meishou", "keishou", "self", "benkyou"]
+          "example": "名匠の技術にひきかえ、私はまだ勉強しています",
+          "words": ["meishou", "gijutsu", "self", "benkyou"]
         },
         {
           "key": "s3-write-b",
@@ -1508,7 +1588,7 @@
           "target": "to-wa-ie",
           "prompt": {
             "id": "Katakan: meskipun sekadar hobi, melatih badan tetap berat.",
-            "en": "Say: even though it is a hobby, training hard is tough."
+            "en": "Say: even though it is a hobby, training the body is tough."
           },
           "accept": [
             "^(?:しゅみ|趣味)とはいえ(?:からだ|体)を(?:きたえる|鍛える)のは(?:たいへん|大変)です$"
@@ -1519,88 +1599,41 @@
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["keishou", "meishou", "koubou", "kougei", "kitaeru", "tanren"]
+          "words": ["keishou", "meishou", "koubou", "kougei"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["saishin"],
-          "jp": "最新",
+          "words": ["gihou"],
+          "jp": "技法",
           "choices": [
             {
-              "id": "terbaru, mutakhir",
-              "en": "latest"
+              "id": "teknik seni, metode",
+              "en": "technique, artistic method"
             },
             {
-              "id": "penempaan diri",
-              "en": "rigorous training"
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
             },
             {
-              "id": "toko legendaris",
-              "en": "long-established shop"
+              "id": "mahaguru, guru ahli",
+              "en": "master, teacher"
             }
           ],
           "answer": 0,
-          "key": "three-235-l02"
+          "key": "three-210-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yanagi"],
+          "words": ["denshou"],
           "meaning": {
-            "id": "pohon dedalu",
-            "en": "willow tree"
+            "id": "pewarisan turun-temurun",
+            "en": "handing down, folklore"
           },
-          "choices": ["柳", "鍛錬", "名匠"],
+          "choices": ["伝承", "せんさい", "修行"],
           "answer": 0,
-          "key": "three-250-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sakamichi", "road", "wide-a"],
-          "trains": "wo-nozoite",
-          "meaning": {
-            "id": "Kecuali jalan menanjak, jalan ini lebar.",
-            "en": "Except for the sloped road, this road is wide."
-          },
-          "tokens": ["坂道", "をのぞいて、この", "道", "は", "広い", "です"],
-          "distractors": ["こうぼう"],
-          "key": "three-236-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shuto"],
-          "meaning": {
-            "id": "ibu kota",
-            "en": "capital city"
-          },
-          "choices": ["首都", "鍛錬", "こうぼう"],
-          "answer": 0,
-          "key": "three-265-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shinise"],
-          "jp": "しにせ",
-          "choices": [
-            {
-              "id": "toko legendaris",
-              "en": "long-established shop"
-            },
-            {
-              "id": "penempaan diri",
-              "en": "rigorous training"
-            },
-            {
-              "id": "terbaru, mutakhir",
-              "en": "latest"
-            }
-          ],
-          "answer": 0,
-          "key": "three-282-l02"
+          "key": "three-225-l04"
         },
         {
           "kind": "drill",
@@ -1613,46 +1646,41 @@
           },
           "tokens": ["丘", "をのぞいて、この", "公園", "は", "静か", "です"],
           "distractors": ["名匠"],
-          "key": "three-252-l06"
+          "key": "three-211-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sentan"],
+          "words": ["akogareru"],
           "meaning": {
-            "id": "ujung terdepan",
-            "en": "cutting edge"
+            "id": "mendambakan",
+            "en": "to admire, long for"
           },
-          "choices": ["尖端", "鍛錬", "工芸"],
+          "choices": ["憧れる", "鍛える", "ふりかえる"],
           "answer": 0,
-          "key": "three-267-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shinise", "price-n", "worry-n"],
-          "trains": "hodo-no-koto-dewa-nai",
-          "jp": "しにせの値段は心配するほどのことではありません",
-          "meaning": {
-            "id": "Harga di toko legendaris bukan hal yang perlu dicemaskan.",
-            "en": "Prices at the historic shop are nothing to worry about."
-          },
-          "decoys": [
-            {
-              "id": "pewarisan",
-              "en": "inheritance, succession"
-            }
-          ],
-          "key": "three-253-l06j"
+          "key": "three-241-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["koubou"],
-          "jp": "こうぼう",
-          "choices": ["こうぼう", "鍛錬", "最新"],
+          "words": ["denshou"],
+          "jp": "伝承",
+          "choices": [
+            {
+              "id": "pewarisan turun-temurun",
+              "en": "handing down, folklore"
+            },
+            {
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
+            },
+            {
+              "id": "latihan disiplin, berguru",
+              "en": "training, apprenticeship"
+            }
+          ],
           "answer": 0,
-          "key": "three-283-l02j"
+          "key": "three-256-l02"
         },
         {
           "kind": "drill",
@@ -1660,94 +1688,71 @@
           "words": ["price-n", "sakurairo", "clothes", "like-na"],
           "trains": "wa-betsu-toshite",
           "meaning": {
-            "id": "Terlepas dari harga, aku suka baju warna sakura.",
+            "id": "Terlepas dari harganya, saya suka baju warna merah muda sakura.",
             "en": "Price aside, I like the cherry-pink clothes."
           },
           "tokens": ["値段", "はべつとして、", "桜色", "の", "服", "が", "好き", "です"],
           "distractors": ["継承"],
-          "key": "three-254-l06"
+          "key": "three-228-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shibuya"],
+          "words": ["fukusou"],
           "meaning": {
-            "id": "Shibuya",
-            "en": "Shibuya"
+            "id": "busana, cara berpakaian",
+            "en": "attire, clothing"
           },
-          "choices": ["しぶや", "鍛錬", "継承"],
+          "choices": ["服装", "せんさい", "でし"],
           "answer": 0,
-          "key": "three-269-l04"
+          "key": "three-243-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hours-time", "matsubayashi", "park", "go-masu"],
+          "words": ["basho", "matsubayashi", "park", "quiet"],
           "trains": "wa-betsu-toshite",
           "meaning": {
-            "id": "Terlepas dari waktu, aku pergi ke taman hutan pinus.",
-            "en": "Time aside, I will go to the pine grove park."
+            "id": "Terlepas dari lokasinya, taman hutan pinus itu sangat tenang.",
+            "en": "Location aside, the pine grove park is very quiet."
           },
-          "tokens": ["時間", "はべつとして、", "松林", "の", "公園", "へ", "行きます"],
+          "tokens": ["場所", "はべつとして、", "松林", "の", "公園", "はとても", "静か", "です"],
           "distractors": ["こうぼう"],
-          "key": "three-255-l06"
+          "key": "three-229-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["ueno"],
-          "jp": "上野",
-          "choices": [
-            {
-              "id": "Ueno",
-              "en": "Ueno"
-            },
-            {
-              "id": "penempaan diri",
-              "en": "rigorous training"
-            },
-            {
-              "id": "pewarisan",
-              "en": "inheritance, succession"
-            }
-          ],
+          "type": "L02",
+          "words": ["koubou"],
+          "jp": "こうぼう",
+          "choices": ["こうぼう", "せんさい", "鍛錬"],
           "answer": 0,
-          "key": "three-280-l03"
+          "key": "three-257-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tani", "tokyo", "road", "convenient"],
+          "words": ["oodoori", "town", "road", "narrow-a"],
           "trains": "wo-nozoite",
           "meaning": {
-            "id": "Kecuali lembahnya, jalan Tokyo itu praktis.",
-            "en": "Except for the valley, Tokyo roads are handy."
+            "id": "Kecuali jalan raya utamanya, jalan di kota ini sempit.",
+            "en": "Except for the main street, the roads in this town are narrow."
           },
-          "tokens": ["谷", "をのぞいて、", "東京", "の", "道", "は", "便利", "です"],
-          "distractors": ["工芸"],
-          "key": "three-290-l06"
+          "tokens": ["大通り", "をのぞいて、この", "町", "の", "道", "は", "せまい", "です"],
+          "distractors": ["こうぼう"],
+          "key": "three-230-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["asakusa"],
-          "jp": "あさくさ",
-          "choices": [
-            {
-              "id": "Asakusa",
-              "en": "Asakusa"
-            },
-            {
-              "id": "penempaan diri",
-              "en": "rigorous training"
-            },
-            {
-              "id": "kerajinan tangan",
-              "en": "handicraft"
-            }
-          ],
+          "type": "L04",
+          "words": ["hanayaka"],
+          "meaning": {
+            "id": "meriah, gemerlap",
+            "en": "gorgeous, vibrant"
+          },
+          "choices": ["華やか", "せんさい", "でし"],
           "answer": 0,
-          "key": "three-303-l03"
+          "key": "three-245-l04"
         },
         {
           "kind": "drill",
@@ -1755,24 +1760,34 @@
           "words": ["aji", "ume", "color", "pretty"],
           "trains": "wa-betsu-toshite",
           "meaning": {
-            "id": "Terlepas dari rasa, warna bunga prem sangat cantik.",
-            "en": "Taste aside, the color of plum blossoms is pretty."
+            "id": "Terlepas dari rasanya, warna buah prem sangat cantik.",
+            "en": "Taste aside, the color of plums is very pretty."
           },
           "tokens": ["味", "はべつとして、", "梅", "の", "色", "はとても", "きれい", "です"],
           "distractors": ["こうぼう"],
-          "key": "three-291-l06"
+          "key": "three-231-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["miryoku"],
-          "meaning": {
-            "id": "daya tarik",
-            "en": "charm, appeal"
-          },
-          "choices": ["魅力", "鍛錬", "継承"],
+          "type": "L03",
+          "words": ["kitaeru"],
+          "jp": "鍛える",
+          "choices": [
+            {
+              "id": "melatih keras",
+              "en": "to forge, train"
+            },
+            {
+              "id": "mendambakan",
+              "en": "to admire, long for"
+            },
+            {
+              "id": "tumbuh, berkembang",
+              "en": "to grow, extend"
+            }
+          ],
           "answer": 0,
-          "key": "three-304-l04"
+          "key": "three-254-l03"
         },
         {
           "kind": "drill",
@@ -1785,142 +1800,209 @@
           },
           "tokens": ["横浜", "へきてからというもの、", "毎日", "がたのしくなりました"],
           "distractors": ["こうぼう"],
-          "key": "three-292-l06"
+          "key": "three-266-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["ueno"],
-          "jp": "上野",
+          "type": "L03",
+          "words": ["hankagai"],
+          "jp": "はんかがい",
           "choices": [
             {
-              "id": "Ueno",
-              "en": "Ueno"
+              "id": "pusat keramaian kota",
+              "en": "downtown shopping district"
             },
             {
-              "id": "penempaan diri",
-              "en": "rigorous training"
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
             },
             {
-              "id": "pewarisan",
-              "en": "inheritance, succession"
+              "id": "latihan disiplin, berguru",
+              "en": "training, apprenticeship"
             }
           ],
           "answer": 0,
-          "key": "three-305-l02"
+          "key": "three-278-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["teacher", "shitau", "benkyou", "nobiru", "naru-mashita"],
+          "words": ["teacher", "shitau", "seiseki", "nobiru", "naru-mashita"],
           "trains": "te-kara-to-iu-mono",
           "meaning": {
-            "id": "Sejak kagumi guru, belajarku terus berkembang.",
-            "en": "Ever since admiring my teacher, study has grown."
+            "id": "Sejak kagumi guru, nilai saya terus berkembang.",
+            "en": "Ever since admiring my teacher, my grades have kept growing."
           },
           "tokens": [
             "先生",
             "を",
             "慕う",
             "ようになってからというもの、",
-            "勉強",
+            "成績",
             "が",
             "伸びる",
             "ように",
             "なりました"
           ],
-          "distractors": ["こうぼう"],
-          "key": "three-293-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["yanagi"],
-          "jp": "柳",
-          "choices": [
-            {
-              "id": "pohon dedalu",
-              "en": "willow tree"
-            },
-            {
-              "id": "penempaan diri",
-              "en": "rigorous training"
-            },
-            {
-              "id": "maestro pengrajin",
-              "en": "master craftsman"
-            }
-          ],
-          "answer": 0,
-          "key": "three-307-l03"
+          "distractors": ["技法"],
+          "key": "three-267-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ginza"],
+          "words": ["junsui"],
           "meaning": {
-            "id": "Ginza",
-            "en": "Ginza"
+            "id": "murni",
+            "en": "pure, genuine"
           },
-          "choices": ["銀座", "鍛錬", "名匠"],
+          "choices": ["純粋", "せんさい", "師匠"],
           "answer": 0,
-          "key": "three-308-l04"
+          "key": "three-279-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokohama", "oshii", "tokyo"],
+          "trains": "shidai-da",
+          "meaning": {
+            "id": "Sayang tinggalkan Yokohama, begitulah ke Tokyo.",
+            "en": "Sad to leave Yokohama, that's how I go to Tokyo."
+          },
+          "tokens": [
+            "横浜",
+            "をはなれるのは",
+            "惜しい",
+            "ですが、",
+            "東京",
+            "へいくことになったしだいです"
+          ],
+          "distractors": ["継承"],
+          "key": "three-268-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["asakusa"],
-          "jp": "あさくさ",
+          "words": ["hankagai"],
+          "jp": "はんかがい",
           "choices": [
             {
-              "id": "Asakusa",
-              "en": "Asakusa"
+              "id": "pusat keramaian kota",
+              "en": "downtown shopping district"
             },
             {
-              "id": "penempaan diri",
-              "en": "rigorous training"
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
             },
             {
-              "id": "kerajinan tangan",
-              "en": "handicraft"
+              "id": "latihan disiplin, berguru",
+              "en": "training, apprenticeship"
             }
           ],
           "answer": 0,
-          "key": "three-309-l02"
+          "key": "three-280-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shuppatsu-n2", "tabidachi"],
+          "trains": "shidai-da",
+          "meaning": {
+            "id": "Usai pikirkan masa depan, saya putuskan berangkat.",
+            "en": "After weighing my path, I decided to set off."
+          },
+          "tokens": ["進路", "をかんがえたすえに、", "旅立ち", "をきめたしだいです"],
+          "distractors": ["技法"],
+          "key": "three-269-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shuto"],
-          "jp": "首都",
+          "words": ["shugyou"],
+          "jp": "修行",
           "choices": [
             {
-              "id": "ibu kota",
-              "en": "capital city"
+              "id": "latihan disiplin, berguru",
+              "en": "training, apprenticeship"
+            },
+            {
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
             },
             {
               "id": "penempaan diri",
               "en": "rigorous training"
-            },
-            {
-              "id": "bengkel seni",
-              "en": "workshop, studio"
             }
           ],
           "answer": 0,
-          "key": "three-310-l03"
+          "key": "three-281-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sakamichi"],
+          "words": ["kousoubiru"],
           "meaning": {
-            "id": "jalan menanjak",
-            "en": "sloped road"
+            "id": "gedung pencakar langit",
+            "en": "high-rise building"
           },
-          "choices": ["坂道", "鍛錬", "継承"],
+          "choices": ["高層ビル", "せんさい", "師匠"],
           "answer": 0,
-          "key": "three-311-l04"
+          "key": "three-282-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["jukuren"],
+          "jp": "じゅくれん",
+          "choices": [
+            {
+              "id": "kemahiran, terampil",
+              "en": "skill, mastery"
+            },
+            {
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
+            },
+            {
+              "id": "latihan disiplin, berguru",
+              "en": "training, apprenticeship"
+            }
+          ],
+          "answer": 0,
+          "key": "three-283-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["fukusou"],
+          "jp": "服装",
+          "choices": [
+            {
+              "id": "busana, cara berpakaian",
+              "en": "attire, clothing"
+            },
+            {
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
+            },
+            {
+              "id": "murid pengrajin",
+              "en": "apprentice, disciple"
+            }
+          ],
+          "answer": 0,
+          "key": "three-284-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["saishin"],
+          "meaning": {
+            "id": "terbaru, mutakhir",
+            "en": "latest"
+          },
+          "choices": ["最新", "せんさい", "鍛錬"],
+          "answer": 0,
+          "key": "three-285-l04"
         }
       ],
       "sessions": [
@@ -1939,13 +2021,13 @@
           "exercises": [
             "s3-carrier-継",
             "s3-match-1",
-            "three-235-l02",
-            "three-250-l04",
+            "three-210-l02",
+            "three-225-l04",
             "s3-write-a",
             "s3-carrier-匠",
             "s3-write-b",
             "s3-carrier-技",
-            "three-236-l06"
+            "three-211-l06"
           ]
         },
         {
@@ -1959,34 +2041,34 @@
           ],
           "exercises": [
             "s3-carrier-鍛",
-            "three-265-l04",
-            "three-282-l02",
+            "three-241-l04",
+            "three-256-l02",
             "s3-carrier-錬",
-            "three-252-l06",
-            "three-267-l04",
-            "three-253-l06j",
-            "three-283-l02j",
-            "three-254-l06",
-            "three-269-l04",
-            "three-255-l06",
-            "three-280-l03"
+            "three-228-l06",
+            "three-243-l04",
+            "three-229-l06",
+            "three-257-l02j",
+            "three-230-l06",
+            "three-245-l04",
+            "three-231-l06",
+            "three-254-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-290-l06",
-            "three-303-l03",
-            "three-291-l06",
-            "three-304-l04",
-            "three-292-l06",
-            "three-305-l02",
-            "three-293-l06",
-            "three-307-l03",
-            "three-308-l04",
-            "three-309-l02",
-            "three-310-l03",
-            "three-311-l04"
+            "three-266-l06",
+            "three-278-l03",
+            "three-267-l06",
+            "three-279-l04",
+            "three-268-l06",
+            "three-280-l02",
+            "three-269-l06",
+            "three-281-l03",
+            "three-282-l04",
+            "three-283-l02",
+            "three-284-l03",
+            "three-285-l04"
           ]
         }
       ]
@@ -2032,14 +2114,14 @@
           "kind": "write",
           "target": "ni-hikikae",
           "prompt": {
-            "id": "Katakan: berbanding terbalik dengan kerajinan lama, teknologi baru cepat.",
-            "en": "Say: in contrast to old craft, cutting-edge tech is fast."
+            "id": "Katakan: berbanding terbalik dengan kerajinan lama, mesin terbaru cepat.",
+            "en": "Say: in contrast to old crafts, the latest machines are fast."
           },
           "accept": [
-            "^(?:ふるい|古い)(?:こうげい|工芸)にひきかえ(?:さいしん|最新)の(?:せんたん|尖端)は(?:はやい|速い)です$"
+            "^(?:ふるい|古い)(?:こうげい|工芸)にひきかえ(?:さいしん|最新)の(?:きかい|機械)は(?:はやい|速い)です$"
           ],
-          "example": "古い工芸にひきかえ、最新の尖端は速いです",
-          "words": ["old", "kougei", "saishin", "sentan", "fast-a"]
+          "example": "古い工芸にひきかえ、最新の機械は速いです",
+          "words": ["old", "kougei", "saishin", "machine-n", "fast-a"]
         },
         {
           "key": "s4-write-b2",
@@ -2058,118 +2140,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["kitaeru", "tanren", "keishou"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokohama", "oshii", "tokyo"],
-          "trains": "shidai-da",
-          "meaning": {
-            "id": "Sayang tinggalkan Yokohama, begitulah ke Tokyo.",
-            "en": "Sad to leave Yokohama, that's how I go to Tokyo."
-          },
-          "tokens": [
-            "横浜",
-            "をはなれるのは",
-            "惜しい",
-            "ですが、",
-            "東京",
-            "へいくことになったしだいです"
-          ],
-          "distractors": ["継承"],
-          "key": "four-337-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shuto"],
-          "jp": "首都",
-          "choices": [
-            {
-              "id": "ibu kota",
-              "en": "capital city"
-            },
-            {
-              "id": "penempaan diri",
-              "en": "rigorous training"
-            },
-            {
-              "id": "bengkel seni",
-              "en": "workshop, studio"
-            }
-          ],
-          "answer": 0,
-          "key": "four-339-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["oka"],
-          "meaning": {
-            "id": "bukit kecil",
-            "en": "hill"
-          },
-          "choices": ["丘", "鍛錬", "名匠"],
-          "answer": 0,
-          "key": "four-357-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shuppatsu-n2", "tabidachi"],
-          "trains": "shidai-da",
-          "meaning": {
-            "id": "Usai pikirkan masa depan, saya putuskan berangkat.",
-            "en": "After weighing my path, I decided to set off."
-          },
-          "tokens": ["進路", "をかんがえたすえに、", "旅立ち", "をきめたしだいです"],
-          "distractors": ["鍛錬"],
-          "key": "four-340-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sentan"],
-          "jp": "尖端",
-          "choices": [
-            {
-              "id": "ujung terdepan",
-              "en": "cutting edge"
-            },
-            {
-              "id": "penempaan diri",
-              "en": "rigorous training"
-            },
-            {
-              "id": "kerajinan tangan",
-              "en": "handicraft"
-            }
-          ],
-          "answer": 0,
-          "key": "four-342-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shibuya"],
-          "jp": "しぶや",
-          "choices": [
-            {
-              "id": "Shibuya",
-              "en": "Shibuya"
-            },
-            {
-              "id": "penempaan diri",
-              "en": "rigorous training"
-            },
-            {
-              "id": "pewarisan",
-              "en": "inheritance, succession"
-            }
-          ],
-          "answer": 0,
-          "key": "four-341-l03"
+          "words": ["deshi", "shishou", "sensai"]
         },
         {
           "kind": "drill",
@@ -2192,119 +2163,108 @@
             "終わります"
           ],
           "distractors": ["継承"],
-          "key": "four-360-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tani"],
-          "meaning": {
-            "id": "lembah",
-            "en": "valley"
-          },
-          "choices": ["谷", "鍛錬", "こうぼう"],
-          "answer": 0,
-          "key": "four-361-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sentan"],
-          "jp": "尖端",
-          "choices": [
-            {
-              "id": "ujung terdepan",
-              "en": "cutting edge"
-            },
-            {
-              "id": "penempaan diri",
-              "en": "rigorous training"
-            },
-            {
-              "id": "kerajinan tangan",
-              "en": "handicraft"
-            }
-          ],
-          "answer": 0,
-          "key": "four-379-l03"
+          "key": "four-311-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shibuya"],
-          "jp": "しぶや",
+          "words": ["deshi"],
+          "jp": "でし",
           "choices": [
             {
-              "id": "Shibuya",
-              "en": "Shibuya"
+              "id": "murid pengrajin",
+              "en": "apprentice, disciple"
             },
             {
-              "id": "penempaan diri",
-              "en": "rigorous training"
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
             },
             {
-              "id": "pewarisan",
-              "en": "inheritance, succession"
+              "id": "latihan disiplin, berguru",
+              "en": "training, apprenticeship"
             }
           ],
           "answer": 0,
-          "key": "four-381-l02"
+          "key": "four-313-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shinise"],
+          "meaning": {
+            "id": "toko legendaris",
+            "en": "long-established shop"
+          },
+          "choices": ["しにせ", "せんさい", "鍛錬"],
+          "answer": 0,
+          "key": "four-331-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "hanabi-n2", "summer", "kaisai", "end-masu"],
+          "words": ["this-n", "hanabi-n2", "summer", "matsuri", "end-masu"],
           "trains": "wo-kagiri-ni",
           "meaning": {
-            "id": "Dengan kembang api ini, acara musim panas berakhir.",
-            "en": "With this fireworks finale, the summer event ends."
+            "id": "Dengan peluncuran kembang api ini, festival musim panas berakhir.",
+            "en": "With this fireworks launch, the summer festival ends."
           },
-          "tokens": ["この", "うちあげ", "をかぎりに、", "夏", "の", "開催", "が", "終わります"],
-          "distractors": ["鍛える"],
-          "key": "four-362-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sakurairo"],
-          "meaning": {
-            "id": "merah muda sakura",
-            "en": "cherry blossom pink"
-          },
-          "choices": ["桜色", "鍛錬", "名匠"],
-          "answer": 0,
-          "key": "four-363-l04"
+          "tokens": [
+            "この",
+            "はなびの",
+            "打ち上げ",
+            "をかぎりに、",
+            "夏",
+            "の",
+            "祭り",
+            "が",
+            "終わります"
+          ],
+          "distractors": ["こうぼう"],
+          "key": "four-314-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kougei"],
-          "jp": "工芸",
-          "choices": ["工芸", "鍛錬", "名匠"],
+          "words": ["shishou"],
+          "jp": "師匠",
+          "choices": [
+            {
+              "id": "mahaguru, guru ahli",
+              "en": "master, teacher"
+            },
+            {
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
+            },
+            {
+              "id": "latihan disiplin, berguru",
+              "en": "training, apprenticeship"
+            }
+          ],
           "answer": 0,
-          "key": "four-382-l02j"
+          "key": "four-316-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["miryoku"],
-          "jp": "魅力",
+          "words": ["sensai"],
+          "jp": "せんさい",
           "choices": [
             {
-              "id": "daya tarik",
-              "en": "charm, appeal"
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
+            },
+            {
+              "id": "mahaguru, guru ahli",
+              "en": "master, teacher"
             },
             {
               "id": "penempaan diri",
               "en": "rigorous training"
-            },
-            {
-              "id": "pewarisan",
-              "en": "inheritance, succession"
             }
           ],
           "answer": 0,
-          "key": "four-383-l03"
+          "key": "four-312-l03"
         },
         {
           "kind": "drill",
@@ -2317,50 +2277,188 @@
           },
           "tokens": ["故郷", "をはなれてこそ、", "かぞく", "の", "大切", "さが", "分かります"],
           "distractors": ["名匠"],
-          "key": "four-364-l06"
+          "key": "four-334-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["matsubayashi"],
+          "words": ["koukyuu"],
           "meaning": {
-            "id": "hutan pinus",
-            "en": "pine grove"
+            "id": "mewah, kelas atas",
+            "en": "high-class, luxury"
           },
-          "choices": ["松林", "鍛錬", "工芸"],
+          "choices": ["こうきゅう", "せんさい", "じゅくれん"],
           "answer": 0,
-          "key": "four-365-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["keishou"],
-          "jp": "継承",
-          "choices": ["継承", "鍛錬", "工芸"],
-          "answer": 0,
-          "key": "four-386-l02j"
+          "key": "four-335-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ginza"],
-          "jp": "銀座",
+          "words": ["hanayaka"],
+          "jp": "華やか",
           "choices": [
             {
-              "id": "Ginza",
-              "en": "Ginza"
+              "id": "meriah, gemerlap",
+              "en": "gorgeous, vibrant"
             },
             {
-              "id": "penempaan diri",
-              "en": "rigorous training"
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
             },
             {
-              "id": "maestro pengrajin",
-              "en": "master craftsman"
+              "id": "murid pengrajin",
+              "en": "apprentice, disciple"
             }
           ],
           "answer": 0,
-          "key": "four-387-l03"
+          "key": "four-351-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["fukusou"],
+          "jp": "服装",
+          "choices": [
+            {
+              "id": "busana, cara berpakaian",
+              "en": "attire, clothing"
+            },
+            {
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
+            },
+            {
+              "id": "murid pengrajin",
+              "en": "apprentice, disciple"
+            }
+          ],
+          "answer": 0,
+          "key": "four-353-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["doryoku", "nouryoku", "nobiru"],
+          "trains": "te-koso",
+          "meaning": {
+            "id": "Dengan berusaha keras, barulah kemampuan tumbuh.",
+            "en": "Only by working hard will your ability grow."
+          },
+          "tokens": ["努力", "してこそ、", "能力", "は", "伸びる", "でしょう"],
+          "distractors": ["工芸"],
+          "key": "four-336-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["senren"],
+          "meaning": {
+            "id": "terpoles, berkelas",
+            "en": "refinement, sophistication"
+          },
+          "choices": ["せんれん", "せんさい", "修行"],
+          "answer": 0,
+          "key": "four-337-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kougei"],
+          "jp": "工芸",
+          "choices": ["工芸", "せんさい", "師匠"],
+          "answer": 0,
+          "key": "four-354-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["junsui"],
+          "jp": "純粋",
+          "choices": [
+            {
+              "id": "murni",
+              "en": "pure, genuine"
+            },
+            {
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
+            },
+            {
+              "id": "mahaguru, guru ahli",
+              "en": "master, teacher"
+            }
+          ],
+          "answer": 0,
+          "key": "four-355-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["jushou", "minna", "iwau", "ureshii"],
+          "trains": "kagiri-da",
+          "meaning": {
+            "id": "Bisa rayakan penghargaan bersama, sungguh bahagia.",
+            "en": "Celebrating the award together brings pure joy."
+          },
+          "tokens": ["受賞", "を", "皆", "で", "祝う", "ことができて、", "うれしい", "かぎりです"],
+          "distractors": ["工芸"],
+          "key": "four-338-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tenpo"],
+          "meaning": {
+            "id": "gerai, toko",
+            "en": "store, shop"
+          },
+          "choices": ["てんぽ", "せんさい", "じゅくれん"],
+          "answer": 0,
+          "key": "four-339-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hanayaka"],
+          "jp": "華やか",
+          "choices": [
+            {
+              "id": "meriah, gemerlap",
+              "en": "gorgeous, vibrant"
+            },
+            {
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
+            },
+            {
+              "id": "murid pengrajin",
+              "en": "apprentice, disciple"
+            }
+          ],
+          "answer": 0,
+          "key": "four-357-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kousoubiru"],
+          "jp": "高層ビル",
+          "choices": [
+            {
+              "id": "gedung pencakar langit",
+              "en": "high-rise building"
+            },
+            {
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
+            },
+            {
+              "id": "mahaguru, guru ahli",
+              "en": "master, teacher"
+            }
+          ],
+          "answer": 0,
+          "key": "four-359-l03"
         }
       ],
       "sessions": [
@@ -2369,32 +2467,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-337-l06",
-            "four-339-l02",
+            "four-311-l06",
+            "four-313-l02",
             "s4-write-a",
-            "four-357-l04",
+            "four-331-l04",
             "s4-write-a2",
-            "four-340-l06",
-            "four-342-l02",
-            "four-341-l03",
+            "four-314-l06",
+            "four-316-l02",
+            "four-312-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-360-l06",
-            "four-361-l04",
-            "four-379-l03",
-            "four-381-l02",
-            "four-362-l06",
-            "four-363-l04",
-            "four-382-l02j",
-            "four-383-l03",
-            "four-364-l06",
-            "four-365-l04",
-            "four-386-l02j",
-            "four-387-l03"
+            "four-334-l06",
+            "four-335-l04",
+            "four-351-l03",
+            "four-353-l02",
+            "four-336-l06",
+            "four-337-l04",
+            "four-354-l02j",
+            "four-355-l03",
+            "four-338-l06",
+            "four-339-l04",
+            "four-357-l02",
+            "four-359-l03"
           ]
         }
       ]
@@ -2412,14 +2510,14 @@
           "kind": "write",
           "target": "ni-hikikae",
           "prompt": {
-            "id": "Katakan: berbanding terbalik dengan kerajinan lama, teknologi baru cepat.",
-            "en": "Say: in contrast to old craft, cutting-edge tech is fast."
+            "id": "Katakan: berbanding terbalik dengan kerajinan lama, mesin terbaru cepat.",
+            "en": "Say: in contrast to old crafts, the latest machines are fast."
           },
           "accept": [
-            "^(?:ふるい|古い)(?:こうげい|工芸)にひきかえ(?:さいしん|最新)の(?:せんたん|尖端)は(?:はやい|速い)です$"
+            "^(?:ふるい|古い)(?:こうげい|工芸)にひきかえ(?:さいしん|最新)の(?:きかい|機械)は(?:はやい|速い)です$"
           ],
-          "example": "古い工芸にひきかえ、最新の尖端は速いです",
-          "words": ["old", "kougei", "saishin", "sentan", "fast-a"]
+          "example": "古い工芸にひきかえ、最新の機械は速いです",
+          "words": ["old", "kougei", "saishin", "machine-n", "fast-a"]
         },
         {
           "key": "palm-write-b",
@@ -2441,7 +2539,7 @@
           "target": "to-wa-ie",
           "prompt": {
             "id": "Katakan: meskipun sekadar hobi, melatih badan tetap berat.",
-            "en": "Say: even though it is a hobby, training hard is tough."
+            "en": "Say: even though it is a hobby, training the body is tough."
           },
           "accept": [
             "^(?:しゅみ|趣味)とはいえ(?:からだ|体)を(?:きたえる|鍛える)のは(?:たいへん|大変)です$"
@@ -2452,140 +2550,151 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["doryoku", "nouryoku", "nobiru"],
-          "trains": "te-koso",
+          "words": ["yokohama", "kangei", "kokoro"],
+          "trains": "kagiri-da",
           "meaning": {
-            "id": "Dengan berusaha keras, barulah kemampuan tumbuh.",
-            "en": "Only by working hard will your ability grow."
+            "id": "Penyambutan hangat Yokohama sungguh amat saya syukuri.",
+            "en": "Yokohama's warm welcome leaves me deeply grateful."
           },
-          "tokens": ["努力", "してこそ、", "能力", "は", "伸びる", "でしょう"],
-          "distractors": ["工芸"],
-          "key": "palm-404-l06"
+          "tokens": ["横浜", "のあたたかい", "歓迎", "は、", "心", "からありがたいかぎりです"],
+          "distractors": ["名匠"],
+          "key": "palm-378-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sakamichi"],
-          "jp": "坂道",
+          "words": ["saishin"],
+          "jp": "最新",
           "choices": [
             {
-              "id": "jalan menanjak",
-              "en": "sloped road"
+              "id": "terbaru, mutakhir",
+              "en": "latest"
+            },
+            {
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
             },
             {
               "id": "penempaan diri",
               "en": "rigorous training"
-            },
-            {
-              "id": "pewarisan",
-              "en": "inheritance, succession"
             }
           ],
           "answer": 0,
-          "key": "palm-409-l03"
+          "key": "palm-381-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ume"],
+          "words": ["ueno"],
           "meaning": {
-            "id": "bunga prem",
-            "en": "plum blossom"
+            "id": "Ueno",
+            "en": "Ueno"
           },
-          "choices": ["梅", "鍛錬", "名匠"],
+          "choices": ["上野", "せんさい", "でし"],
           "answer": 0,
-          "key": "palm-410-l04"
+          "key": "palm-382-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["miryoku"],
-          "jp": "魅力",
+          "words": ["junsui"],
+          "jp": "純粋",
           "choices": [
             {
-              "id": "daya tarik",
-              "en": "charm, appeal"
+              "id": "murni",
+              "en": "pure, genuine"
             },
             {
-              "id": "penempaan diri",
-              "en": "rigorous training"
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
             },
             {
-              "id": "pewarisan",
-              "en": "inheritance, succession"
+              "id": "mahaguru, guru ahli",
+              "en": "master, teacher"
             }
           ],
           "answer": 0,
-          "key": "palm-411-l02"
+          "key": "palm-383-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["jushou", "minna", "iwau", "ureshii"],
-          "trains": "kagiri-da",
+          "words": ["self", "shitteiru", "matsuri", "kaisai", "seikou"],
+          "trains": "kagiri-dewa",
           "meaning": {
-            "id": "Bisa rayakan penghargaan bersama, sungguh bahagia.",
-            "en": "Celebrating the award together brings pure joy."
+            "id": "Sejauh yang saya tahu, festivalnya berlangsung sukses.",
+            "en": "As far as I know, the festival was a success."
           },
-          "tokens": ["受賞", "を", "皆", "で", "祝う", "ことができて、", "うれしい", "かぎりです"],
-          "distractors": ["工芸"],
-          "key": "palm-405-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["meishou"],
-          "jp": "名匠",
-          "choices": ["名匠", "鍛錬", "最新"],
-          "answer": 0,
-          "key": "palm-412-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["oka"],
-          "jp": "丘",
-          "choices": [
-            {
-              "id": "bukit kecil",
-              "en": "hill"
-            },
-            {
-              "id": "penempaan diri",
-              "en": "rigorous training"
-            },
-            {
-              "id": "maestro pengrajin",
-              "en": "master craftsman"
-            }
+          "tokens": [
+            "私",
+            "が",
+            "知っている",
+            "かぎりでは、",
+            "祭り",
+            "の",
+            "開催",
+            "は",
+            "せいこう",
+            "でした"
           ],
-          "answer": 0,
-          "key": "palm-413-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["oufuku"],
-          "meaning": {
-            "id": "pulang-pergi",
-            "en": "round trip"
-          },
-          "choices": ["往復", "鍛錬", "工芸"],
-          "answer": 0,
-          "key": "palm-414-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokohama", "kangei", "kokoro", "ureshii"],
-          "trains": "kagiri-da",
-          "meaning": {
-            "id": "Penyambutan Yokohama sungguh amat membahagiakan.",
-            "en": "Yokohama's warm welcome is truly joyful indeed."
-          },
-          "tokens": ["横浜", "の", "歓迎", "は、", "心", "から", "うれしい", "かぎりです"],
           "distractors": ["こうぼう"],
-          "key": "palm-406-l06"
+          "key": "palm-379-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["keishou"],
+          "jp": "継承",
+          "choices": ["継承", "せんさい", "でし"],
+          "answer": 0,
+          "key": "palm-384-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shinise"],
+          "jp": "しにせ",
+          "choices": [
+            {
+              "id": "toko legendaris",
+              "en": "long-established shop"
+            },
+            {
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
+            },
+            {
+              "id": "penempaan diri",
+              "en": "rigorous training"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-385-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["asakusa"],
+          "meaning": {
+            "id": "Asakusa",
+            "en": "Asakusa"
+          },
+          "choices": ["あさくさ", "せんさい", "修行"],
+          "answer": 0,
+          "key": "palm-386-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kiita", "enkai", "kankoukyaku", "come-masu"],
+          "trains": "kagiri-dewa",
+          "meaning": {
+            "id": "Sejauh yang saya dengar, turis juga datang.",
+            "en": "From what I heard, tourists join the banquet too."
+          },
+          "tokens": ["聞いた", "かぎりでは、", "宴会", "には", "観光客", "も", "来ます"],
+          "distractors": ["名匠"],
+          "key": "palm-380-l06"
         }
       ],
       "sessions": [
@@ -2593,17 +2702,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-404-l06",
-            "palm-409-l03",
-            "palm-410-l04",
-            "palm-411-l02",
+            "palm-378-l06",
+            "palm-381-l03",
+            "palm-382-l04",
+            "palm-383-l02",
             "palm-write-b",
-            "palm-405-l06",
-            "palm-412-l02j",
-            "palm-413-l03",
+            "palm-379-l06",
+            "palm-384-l02j",
+            "palm-385-l03",
             "palm-write-b2",
-            "palm-414-l04",
-            "palm-406-l06"
+            "palm-386-l04",
+            "palm-380-l06"
           ]
         }
       ]
@@ -2621,14 +2730,14 @@
           "kind": "write",
           "target": "ni-hikikae",
           "prompt": {
-            "id": "Katakan: berbanding terbalik dengan pewarisan maestro, saya masih belajar.",
-            "en": "Say: in contrast to the master legacy, I am still learning."
+            "id": "Katakan: berbanding terbalik dengan teknik maestro, saya masih belajar.",
+            "en": "Say: in contrast to the master's skill, I am still learning."
           },
           "accept": [
-            "^(?:めいしょう|名匠)の(?:けいしょう|継承)にひきかえ(?:わたし|ぼく|僕|私)はまだ(?:べんきょう|勉強)しています$"
+            "^(?:めいしょう|名匠)の(?:ぎじゅつ|技術)にひきかえ(?:わたし|ぼく|僕|私)はまだ(?:べんきょう|勉強)しています$"
           ],
-          "example": "名匠の継承にひきかえ、私はまだ勉強しています",
-          "words": ["meishou", "keishou", "self", "benkyou"]
+          "example": "名匠の技術にひきかえ、私はまだ勉強しています",
+          "words": ["meishou", "gijutsu", "self", "benkyou"]
         },
         {
           "key": "rev-write-b",
@@ -2636,7 +2745,7 @@
           "target": "to-wa-ie",
           "prompt": {
             "id": "Katakan: meskipun sekadar hobi, melatih badan tetap berat.",
-            "en": "Say: even though it is a hobby, training hard is tough."
+            "en": "Say: even though it is a hobby, training the body is tough."
           },
           "accept": [
             "^(?:しゅみ|趣味)とはいえ(?:からだ|体)を(?:きたえる|鍛える)のは(?:たいへん|大変)です$"
@@ -2675,157 +2784,141 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["keishou", "meishou", "koubou", "kougei", "kitaeru", "tanren"]
+          "words": ["keishou", "meishou", "koubou", "kougei"]
+        },
+        {
+          "key": "rev-match-2",
+          "kind": "match",
+          "words": ["gihou", "denshou", "kitaeru", "tanren"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["jukuren", "shugyou", "deshi", "shishou", "sensai"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["henkan"],
+          "words": ["yanagi"],
           "meaning": {
-            "id": "pengembalian",
-            "en": "return, restoration"
+            "id": "pohon dedalu",
+            "en": "willow tree"
           },
-          "choices": ["返還", "鍛錬", "継承"],
+          "choices": ["柳", "せんさい", "師匠"],
           "answer": 0,
-          "key": "review-441-l04"
+          "key": "review-415-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["ginza"],
-          "jp": "銀座",
+          "words": ["kousoubiru"],
+          "jp": "高層ビル",
           "choices": [
             {
-              "id": "Ginza",
-              "en": "Ginza"
+              "id": "gedung pencakar langit",
+              "en": "high-rise building"
             },
             {
-              "id": "penempaan diri",
-              "en": "rigorous training"
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
             },
             {
-              "id": "maestro pengrajin",
-              "en": "master craftsman"
+              "id": "mahaguru, guru ahli",
+              "en": "master, teacher"
             }
           ],
           "answer": 0,
-          "key": "review-443-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "shitteiru", "kaisai", "seikou"],
-          "trains": "kagiri-dewa",
-          "meaning": {
-            "id": "Sejauh yang saya tahu, acaranya berlangsung sukses.",
-            "en": "As far as I know, the event was a success."
-          },
-          "tokens": ["私", "が", "知っている", "かぎりでは、", "開催", "は", "せいこう", "でした"],
-          "distractors": ["鍛える"],
-          "key": "review-448-l06"
+          "key": "review-417-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["oshii"],
+          "words": ["shuto"],
           "meaning": {
-            "id": "sayang sekali",
-            "en": "regrettable"
+            "id": "ibu kota",
+            "en": "capital city"
           },
-          "choices": ["惜しい", "鍛錬", "こうぼう"],
+          "choices": ["首都", "せんさい", "じゅくれん"],
           "answer": 0,
-          "key": "review-445-l04"
+          "key": "review-419-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sakamichi"],
-          "jp": "坂道",
+          "words": ["saishin"],
+          "jp": "最新",
           "choices": [
             {
-              "id": "jalan menanjak",
-              "en": "sloped road"
+              "id": "terbaru, mutakhir",
+              "en": "latest"
+            },
+            {
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
             },
             {
               "id": "penempaan diri",
               "en": "rigorous training"
-            },
-            {
-              "id": "pewarisan",
-              "en": "inheritance, succession"
             }
           ],
           "answer": 0,
-          "key": "review-447-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kiita", "enkai", "kankoukyaku", "come-masu"],
-          "trains": "kagiri-dewa",
-          "meaning": {
-            "id": "Sejauh yang saya dengar, turis juga datang.",
-            "en": "From what I heard, tourists join the banquet too."
-          },
-          "tokens": ["聞いた", "かぎりでは、", "宴会", "には", "観光客", "も", "来ます"],
-          "distractors": ["名匠"],
-          "key": "review-452-l06"
+          "key": "review-421-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tani"],
-          "jp": "谷",
+          "words": ["koukyuu"],
+          "jp": "こうきゅう",
           "choices": [
             {
-              "id": "lembah",
-              "en": "valley"
+              "id": "mewah, kelas atas",
+              "en": "high-class, luxury"
             },
             {
-              "id": "penempaan diri",
-              "en": "rigorous training"
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
             },
             {
-              "id": "bengkel seni",
-              "en": "workshop, studio"
+              "id": "kemahiran, terampil",
+              "en": "skill, mastery"
             }
           ],
           "answer": 0,
-          "key": "review-442-l03"
+          "key": "review-416-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shuppatsu-n2"],
+          "words": ["meisho"],
           "meaning": {
-            "id": "arah langkah masa depan",
-            "en": "future path"
+            "id": "tempat terkenal",
+            "en": "famous spot, landmark"
           },
-          "choices": ["進路", "鍛錬", "しにせ"],
+          "choices": ["名所", "せんさい", "でし"],
           "answer": 0,
-          "key": "review-449-l04"
+          "key": "review-422-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sakurairo"],
-          "jp": "桜色",
+          "words": ["shinise"],
+          "jp": "しにせ",
           "choices": [
             {
-              "id": "merah muda sakura",
-              "en": "cherry blossom pink"
+              "id": "toko legendaris",
+              "en": "long-established shop"
+            },
+            {
+              "id": "halus, lembut",
+              "en": "delicate, subtle"
             },
             {
               "id": "penempaan diri",
               "en": "rigorous training"
-            },
-            {
-              "id": "maestro pengrajin",
-              "en": "master craftsman"
             }
           ],
           "answer": 0,
-          "key": "review-451-l02"
+          "key": "review-424-l02"
         }
       ],
       "sessions": [
@@ -2834,18 +2927,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-441-l04",
-            "review-443-l02",
-            "review-448-l06",
+            "review-415-l04",
+            "review-417-l02",
             "rev-write-b",
-            "review-445-l04",
-            "review-447-l02",
-            "review-452-l06",
+            "rev-match-2",
+            "review-419-l04",
+            "review-421-l02",
             "rev-write-a2",
-            "review-442-l03",
+            "rev-match-3",
+            "review-416-l03",
             "rev-write-b2",
-            "review-449-l04",
-            "review-451-l02"
+            "review-422-l04",
+            "review-424-l02"
           ]
         }
       ]

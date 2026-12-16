@@ -10,8 +10,8 @@
       "key": "geijutsu",
       "jp": "げいじゅつ",
       "meaning": {
-        "id": "seni rupa",
-        "en": "art"
+        "id": "seni, kesenian",
+        "en": "art, the arts"
       },
       "spellings": ["芸術"]
     },
@@ -32,6 +32,33 @@
         "en": "music composition"
       },
       "spellings": ["作曲"]
+    },
+    {
+      "key": "gasshou",
+      "jp": "がっしょう",
+      "meaning": {
+        "id": "paduan suara",
+        "en": "chorus, choir"
+      },
+      "spellings": ["合唱"]
+    },
+    {
+      "key": "gakufu",
+      "jp": "がくふ",
+      "meaning": {
+        "id": "partitur",
+        "en": "sheet music"
+      },
+      "spellings": ["楽譜"]
+    },
+    {
+      "key": "onkyou",
+      "jp": "おんきょう",
+      "meaning": {
+        "id": "tata suara, akustik",
+        "en": "acoustics, sound"
+      },
+      "spellings": ["音響"]
     },
     {
       "key": "kigyou",
@@ -59,6 +86,42 @@
         "en": "tax"
       },
       "spellings": ["税金"]
+    },
+    {
+      "key": "kabuka",
+      "jp": "かぶか",
+      "meaning": {
+        "id": "harga saham",
+        "en": "stock price"
+      },
+      "spellings": ["株価"]
+    },
+    {
+      "key": "kabunushi",
+      "jp": "かぶぬし",
+      "meaning": {
+        "id": "pemegang saham",
+        "en": "shareholder"
+      },
+      "spellings": ["株主"]
+    },
+    {
+      "key": "keiri",
+      "jp": "けいり",
+      "meaning": {
+        "id": "akuntansi",
+        "en": "accounting"
+      },
+      "spellings": ["経理"]
+    },
+    {
+      "key": "kessan",
+      "jp": "けっさん",
+      "meaning": {
+        "id": "tutup buku keuangan",
+        "en": "settlement of accounts"
+      },
+      "spellings": ["決算"]
     }
   ],
   "carriers": [
@@ -121,6 +184,12 @@
           "words": ["geijutsu", "ensou", "sakkyoku"]
         },
         {
+          "words": ["gasshou", "gakufu"]
+        },
+        {
+          "words": ["onkyou"]
+        },
+        {
           "pattern": "kara-shite",
           "title": "Nからして",
           "body": {
@@ -140,10 +209,10 @@
             {
               "pattern": "kara-shite",
               "words": ["kare", "sakkyoku", "ensou", "sound-n", "subarashii"],
-              "jp": "彼の作曲は演奏の音からしてすばらしいです",
+              "jp": "彼が作曲したきょくは演奏の音からしてすばらしいです",
               "meaning": {
-                "id": "Lagunya dari bunyi permainannya saja luar biasa.",
-                "en": "Even from the performance sound, his piece is great."
+                "id": "Lagu gubahannya dari bunyi permainannya saja sudah luar biasa.",
+                "en": "Even from the performance sound, the piece he composed is great."
               }
             }
           ],
@@ -173,13 +242,13 @@
           "kind": "write",
           "target": "kara-shite",
           "prompt": {
-            "id": "Katakan: lagunya dari bunyi permainannya saja luar biasa.",
-            "en": "Say: even from the performance sound, his piece is great."
+            "id": "Katakan: lagu gubahannya dari bunyi permainannya saja sudah luar biasa.",
+            "en": "Say: even from the performance sound, the piece he composed is great."
           },
           "accept": [
-            "^(?:かれ|彼)の(?:さっきょく|作曲)は(?:えんそう|演奏)の(?:おと|音)からして(?:すばらしい|素晴らしい)です$"
+            "^(?:かれ|彼)が(?:さっきょく|作曲)したきょくは(?:えんそう|演奏)の(?:おと|音)からして(?:すばらしい|素晴らしい)です$"
           ],
-          "example": "彼の作曲は演奏の音からしてすばらしいです",
+          "example": "彼が作曲したきょくは演奏の音からしてすばらしいです",
           "words": ["kare", "sakkyoku", "ensou", "sound-n", "subarashii"]
         },
         {
@@ -187,19 +256,17 @@
           "kind": "write",
           "target": "kara-shite",
           "prompt": {
-            "id": "Katakan: ukiran itu dari warna kuasnya saja sudah istimewa.",
-            "en": "Say: judging even from brush colors, it looks special."
+            "id": "Katakan: ukiran itu dari bentuknya saja sudah istimewa.",
+            "en": "Say: judging even from its shape, the sculpture is special."
           },
-          "accept": [
-            "^(?:ちょうこく|彫刻)は(?:ふで|筆)の(?:いろ|色)からして(?:とくべつ|特別)です$"
-          ],
-          "example": "彫刻は筆の色からして特別です",
-          "words": ["choukoku", "fude", "color", "tokubetsu"]
+          "accept": ["^(?:ちょうこく|彫刻)はかたちからして(?:とくべつ|特別)です$"],
+          "example": "彫刻はかたちからして特別です",
+          "words": ["choukoku", "tokubetsu"]
         },
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["geijutsu", "ensou", "sakkyoku"]
+          "words": ["geijutsu", "ensou", "sakkyoku", "gasshou", "gakufu", "onkyou"]
         },
         {
           "kind": "drill",
@@ -208,16 +275,16 @@
           "jp": "芸術",
           "choices": [
             {
-              "id": "seni rupa",
-              "en": "art"
+              "id": "seni, kesenian",
+              "en": "art, the arts"
             },
             {
               "id": "penggubahan lagu",
               "en": "music composition"
             },
             {
-              "id": "patung ukiran",
-              "en": "sculpture"
+              "id": "kursi penonton",
+              "en": "audience seating"
             }
           ],
           "answer": 0,
@@ -238,12 +305,12 @@
               "en": "music composition"
             },
             {
-              "id": "mahakarya",
-              "en": "masterpiece"
+              "id": "komedi",
+              "en": "comedy"
             }
           ],
           "answer": 0,
-          "key": "one-02-l02"
+          "key": "one-03-l02"
         },
         {
           "kind": "drill",
@@ -260,49 +327,80 @@
               "en": "musical performance"
             },
             {
-              "id": "seni rupa",
-              "en": "art"
+              "id": "seni, kesenian",
+              "en": "art, the arts"
             }
           ],
           "answer": 0,
-          "key": "one-03-l03"
+          "key": "one-05-l03"
+        },
+        {
+          "key": "one-07-l05",
+          "kind": "match",
+          "words": ["geijutsu", "ensou", "sakkyoku"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["geijutsu"],
+          "meaning": {
+            "id": "seni, kesenian",
+            "en": "art, the arts"
+          },
+          "choices": ["芸術", "作曲", "客席"],
+          "answer": 0,
+          "key": "one-02-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["akarenga", "souko", "rekishi", "kankoukyaku", "many-a"],
+          "trains": "dake-ni",
+          "meaning": {
+            "id": "Karena gudang bata merah bersejarah, turis ramai.",
+            "en": "Because the red brick warehouse has history, it's busy."
+          },
+          "tokens": [
+            "あかれんが",
+            "の",
+            "倉庫",
+            "は",
+            "歴史",
+            "があるだけに、",
+            "観光客",
+            "が",
+            "多い",
+            "です"
+          ],
+          "distractors": ["演奏"],
+          "key": "one-08-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["fude", "wasureta", "tenji"],
+          "words": ["fude", "wasureta", "class-n"],
           "trains": "bakari-ni",
           "meaning": {
-            "id": "Hanya gara-gara lupa kuas, saya telat ke pameran.",
-            "en": "Just because I forgot my brush, I missed the show."
+            "id": "Hanya gara-gara lupa kuas, saya telat masuk kelas.",
+            "en": "Just because I forgot my brush, I was late for class."
           },
           "before": "筆を忘れた",
-          "after": "、展示にまにあいませんでした",
-          "choices": ["ばかりに", "とおりに", "ついでに"],
+          "after": "、授業にまにあいませんでした",
+          "choices": ["ばかりに", "くせに", "ついでに"],
           "answer": 0,
-          "key": "one-06-l09"
+          "key": "one-09-l09"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["geijutsu"],
-          "jp": "芸術",
-          "choices": [
-            {
-              "id": "seni rupa",
-              "en": "art"
-            },
-            {
-              "id": "penggubahan lagu",
-              "en": "music composition"
-            },
-            {
-              "id": "patung ukiran",
-              "en": "sculpture"
-            }
-          ],
+          "type": "L04",
+          "words": ["ensou"],
+          "meaning": {
+            "id": "pertunjukan musik",
+            "en": "musical performance"
+          },
+          "choices": ["演奏", "作曲", "喜劇"],
           "answer": 0,
-          "key": "one-08-l02"
+          "key": "one-04-l04"
         },
         {
           "kind": "drill",
@@ -310,12 +408,12 @@
           "words": ["tenrankai", "doryoku", "big", "kandou"],
           "trains": "dake-ni",
           "meaning": {
-            "id": "Karena usaha pameran besar, rasa harunya pun besar.",
-            "en": "Because exhibition effort was huge, emotion is huge."
+            "id": "Karena usaha untuk pameran besar, rasa harunya pun besar.",
+            "en": "Because the effort for the exhibition was huge, the emotion is huge."
           },
           "tokens": [
             "てんらんかい",
-            "の",
+            "のための",
             "努力",
             "が",
             "大きい",
@@ -325,8 +423,20 @@
             "大きい",
             "です"
           ],
-          "distractors": ["作曲"],
-          "key": "one-10-l06"
+          "distractors": ["芸術"],
+          "key": "one-13-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sakkyoku"],
+          "meaning": {
+            "id": "penggubahan lagu",
+            "en": "music composition"
+          },
+          "choices": ["作曲", "演奏", "芸術"],
+          "answer": 0,
+          "key": "one-06-l04"
         },
         {
           "kind": "drill",
@@ -339,38 +449,20 @@
           },
           "before": "展示が有名な",
           "after": "、週末は人が多いです",
-          "choices": ["だけに", "たびに", "くせに"],
+          "choices": ["だけに", "ものの", "わりに"],
           "answer": 0,
-          "key": "one-11-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ensou"],
-          "jp": "演奏",
-          "choices": [
-            {
-              "id": "pertunjukan musik",
-              "en": "musical performance"
-            },
-            {
-              "id": "penggubahan lagu",
-              "en": "music composition"
-            },
-            {
-              "id": "mahakarya",
-              "en": "masterpiece"
-            }
-          ],
-          "answer": 0,
-          "key": "one-07-l03"
+          "key": "one-14-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sakkyoku"],
-          "jp": "作曲",
+          "words": ["souko"],
+          "jp": "倉庫",
           "choices": [
+            {
+              "id": "gudang",
+              "en": "warehouse"
+            },
             {
               "id": "penggubahan lagu",
               "en": "music composition"
@@ -378,64 +470,88 @@
             {
               "id": "pertunjukan musik",
               "en": "musical performance"
-            },
-            {
-              "id": "seni rupa",
-              "en": "art"
             }
           ],
           "answer": 0,
-          "key": "one-13-l02"
+          "key": "one-21-l02"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["fude", "wasureta", "tenji"],
-          "trains": "bakari-ni",
-          "meaning": {
-            "id": "Hanya gara-gara lupa kuas, saya telat ke pameran.",
-            "en": "Just because I forgot my brush, I missed the show."
-          },
-          "tokens": ["筆", "を", "忘れた", "ばかりに、", "展示", "にまにあいませんでした"],
-          "distractors": ["亡くなる"],
-          "key": "one-15-l06"
+          "type": "L03",
+          "words": ["gasshou"],
+          "jp": "がっしょう",
+          "choices": [
+            {
+              "id": "paduan suara",
+              "en": "chorus, choir"
+            },
+            {
+              "id": "partitur",
+              "en": "sheet music"
+            },
+            {
+              "id": "seni, kesenian",
+              "en": "art, the arts"
+            }
+          ],
+          "answer": 0,
+          "key": "one-33-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["gakufu"],
+          "jp": "がくふ",
+          "choices": [
+            {
+              "id": "partitur",
+              "en": "sheet music"
+            },
+            {
+              "id": "paduan suara",
+              "en": "chorus, choir"
+            },
+            {
+              "id": "pertunjukan musik",
+              "en": "musical performance"
+            }
+          ],
+          "answer": 0,
+          "key": "one-35-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
+          "words": ["souko"],
+          "meaning": {
+            "id": "gudang",
+            "en": "warehouse"
+          },
+          "choices": ["倉庫", "がくふ", "がっしょう"],
+          "answer": 0,
+          "key": "one-52-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["geijutsu"],
-          "meaning": {
-            "id": "seni rupa",
-            "en": "art"
-          },
-          "choices": ["芸術", "作曲", "彫刻"],
+          "jp": "芸術",
+          "choices": [
+            {
+              "id": "seni, kesenian",
+              "en": "art, the arts"
+            },
+            {
+              "id": "partitur",
+              "en": "sheet music"
+            },
+            {
+              "id": "penggubahan lagu",
+              "en": "music composition"
+            }
+          ],
           "answer": 0,
-          "key": "one-36-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ticket", "wasureta", "gekijou"],
-          "trains": "bakari-ni",
-          "meaning": {
-            "id": "Hanya gara-gara lupa tiket, saya tak bisa masuk.",
-            "en": "Just because I forgot my ticket, I couldn't enter."
-          },
-          "tokens": ["きっぷ", "を", "忘れた", "ばかりに、", "劇場", "にはいれませんでした"],
-          "distractors": ["帰ろう"],
-          "key": "one-41-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ensou"],
-          "meaning": {
-            "id": "pertunjukan musik",
-            "en": "musical performance"
-          },
-          "choices": ["演奏", "作曲", "名作"],
-          "answer": 0,
-          "key": "one-51-l04"
+          "key": "one-37-l02"
         },
         {
           "kind": "drill",
@@ -453,61 +569,100 @@
               "en": "musical performance"
             }
           ],
-          "key": "one-42-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["nikuman", "country", "like-na", "person", "many-a"],
-          "trains": "wo-towazu",
-          "meaning": {
-            "id": "Bakpao daging disukai orang tanpa memandang negara.",
-            "en": "People love steamed buns regardless of country."
-          },
-          "before": "肉まんは国",
-          "after": "好きな人が多いです",
-          "choices": ["をとわず", "くせに", "ばかりに"],
-          "answer": 0,
-          "key": "one-50-l09"
+          "key": "one-41-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
+          "words": ["gasshou"],
+          "meaning": {
+            "id": "paduan suara",
+            "en": "chorus, choir"
+          },
+          "choices": ["がっしょう", "がくふ", "芸術"],
+          "answer": 0,
+          "key": "one-34-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["fude", "wasureta", "class-n"],
+          "trains": "bakari-ni",
+          "meaning": {
+            "id": "Hanya gara-gara lupa kuas, saya telat masuk kelas.",
+            "en": "Just because I forgot my brush, I was late for class."
+          },
+          "tokens": ["筆", "を", "忘れた", "ばかりに、", "授業", "にまにあいませんでした"],
+          "distractors": ["がくふ"],
+          "key": "one-42-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["gakufu"],
+          "meaning": {
+            "id": "partitur",
+            "en": "sheet music"
+          },
+          "choices": ["がくふ", "がっしょう", "演奏"],
+          "answer": 0,
+          "key": "one-36-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["onkyou"],
+          "jp": "おんきょう",
+          "choices": [
+            {
+              "id": "tata suara, akustik",
+              "en": "acoustics, sound"
+            },
+            {
+              "id": "partitur",
+              "en": "sheet music"
+            },
+            {
+              "id": "seni, kesenian",
+              "en": "art, the arts"
+            }
+          ],
+          "answer": 0,
+          "key": "one-65-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["akarenga"],
+          "meaning": {
+            "id": "bata merah",
+            "en": "red brick"
+          },
+          "choices": ["あかれんが", "おんきょう", "芸術"],
+          "answer": 0,
+          "key": "one-82-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["sakkyoku"],
-          "meaning": {
-            "id": "penggubahan lagu",
-            "en": "music composition"
-          },
-          "choices": ["作曲", "演奏", "芸術"],
+          "jp": "作曲",
+          "choices": [
+            {
+              "id": "penggubahan lagu",
+              "en": "music composition"
+            },
+            {
+              "id": "tata suara, akustik",
+              "en": "acoustics, sound"
+            },
+            {
+              "id": "partitur",
+              "en": "sheet music"
+            }
+          ],
           "answer": 0,
-          "key": "one-54-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["mazushii", "fuufu", "shiawase"],
-          "trains": "nagara-mo",
-          "meaning": {
-            "id": "Meski miskin, pasangan itu bahagia.",
-            "en": "Although poor, the couple is happy."
-          },
-          "before": "貧しい",
-          "after": "、夫婦は幸せです",
-          "choices": ["ながらも", "とおりに", "ついでに"],
-          "answer": 0,
-          "key": "one-53-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["souko"],
-          "meaning": {
-            "id": "gudang",
-            "en": "warehouse"
-          },
-          "choices": ["倉庫", "作曲", "演奏"],
-          "answer": 0,
-          "key": "one-57-l04"
+          "key": "one-83-l02"
         },
         {
           "kind": "drill",
@@ -520,29 +675,22 @@
           },
           "tokens": ["あかれんが", "の", "倉庫", "は", "建物", "からして", "芸術", "のようです"],
           "distractors": ["演奏"],
-          "key": "one-68-l06"
+          "key": "one-66-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["souko"],
-          "jp": "倉庫",
-          "choices": [
-            {
-              "id": "gudang",
-              "en": "warehouse"
-            },
-            {
-              "id": "penggubahan lagu",
-              "en": "music composition"
-            },
-            {
-              "id": "pertunjukan musik",
-              "en": "musical performance"
-            }
-          ],
+          "type": "L09",
+          "words": ["child", "vegetable", "tabeyou-v"],
+          "trains": "you-to-shinai",
+          "meaning": {
+            "id": "Anak itu tidak mau makan sayur.",
+            "en": "The child won't eat vegetables."
+          },
+          "before": "子供は野菜を食べ",
+          "after": "しません",
+          "choices": ["ようと", "ずに", "ように"],
           "answer": 0,
-          "key": "one-81-l03"
+          "key": "one-80-l09"
         },
         {
           "kind": "drill",
@@ -550,14 +698,14 @@
           "words": ["kare", "sakkyoku", "ensou", "sound-n", "subarashii"],
           "trains": "kara-shite",
           "meaning": {
-            "id": "Lagunya dari bunyi permainannya saja luar biasa.",
-            "en": "Even from the performance sound, his piece is great."
+            "id": "Lagu gubahannya dari bunyi permainannya saja sudah luar biasa.",
+            "en": "Even from the performance sound, the piece he composed is great."
           },
           "tokens": [
             "彼",
-            "の",
+            "が",
             "作曲",
-            "は",
+            "したきょくは",
             "演奏",
             "の",
             "音",
@@ -565,20 +713,30 @@
             "すばらしい",
             "です"
           ],
-          "distractors": ["帰ろう"],
-          "key": "one-70-l06"
+          "distractors": ["話そう"],
+          "key": "one-68-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["akarenga"],
-          "meaning": {
-            "id": "bata merah",
-            "en": "red brick"
-          },
-          "choices": ["あかれんが", "作曲", "筆"],
+          "type": "L03",
+          "words": ["ensou"],
+          "jp": "演奏",
+          "choices": [
+            {
+              "id": "pertunjukan musik",
+              "en": "musical performance"
+            },
+            {
+              "id": "tata suara, akustik",
+              "en": "acoustics, sound"
+            },
+            {
+              "id": "kursi penonton",
+              "en": "audience seating"
+            }
+          ],
           "answer": 0,
-          "key": "one-82-l04"
+          "key": "one-81-l03"
         },
         {
           "kind": "drill",
@@ -596,45 +754,23 @@
               "en": "musical performance"
             }
           ],
-          "key": "one-69-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["souko"],
-          "jp": "倉庫",
-          "choices": [
-            {
-              "id": "gudang",
-              "en": "warehouse"
-            },
-            {
-              "id": "penggubahan lagu",
-              "en": "music composition"
-            },
-            {
-              "id": "pertunjukan musik",
-              "en": "musical performance"
-            }
-          ],
-          "answer": 0,
-          "key": "one-83-l02"
+          "key": "one-67-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tenrankai"],
+          "words": ["onkyou"],
           "meaning": {
-            "id": "pameran seni",
-            "en": "art exhibition"
+            "id": "tata suara, akustik",
+            "en": "acoustics, sound"
           },
-          "choices": ["てんらんかい", "作曲", "筆"],
+          "choices": ["おんきょう", "がくふ", "芸術"],
           "answer": 0,
-          "key": "one-86-l04"
+          "key": "one-87-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["akarenga"],
           "jp": "あかれんが",
           "choices": [
@@ -643,72 +779,16 @@
               "en": "red brick"
             },
             {
-              "id": "penggubahan lagu",
-              "en": "music composition"
+              "id": "tata suara, akustik",
+              "en": "acoustics, sound"
             },
             {
-              "id": "kuas tulis",
-              "en": "writing brush"
+              "id": "seni, kesenian",
+              "en": "art, the arts"
             }
           ],
           "answer": 0,
-          "key": "one-85-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["meisaku"],
-          "jp": "名作",
-          "choices": [
-            {
-              "id": "mahakarya",
-              "en": "masterpiece"
-            },
-            {
-              "id": "penggubahan lagu",
-              "en": "music composition"
-            },
-            {
-              "id": "gedung teater",
-              "en": "theater"
-            }
-          ],
-          "answer": 0,
-          "key": "one-95-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["fude"],
-          "meaning": {
-            "id": "kuas tulis",
-            "en": "writing brush"
-          },
-          "choices": ["筆", "作曲", "芸術"],
-          "answer": 0,
-          "key": "one-94-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tenrankai"],
-          "jp": "てんらんかい",
-          "choices": [
-            {
-              "id": "pameran seni",
-              "en": "art exhibition"
-            },
-            {
-              "id": "penggubahan lagu",
-              "en": "music composition"
-            },
-            {
-              "id": "kuas tulis",
-              "en": "writing brush"
-            }
-          ],
-          "answer": 0,
-          "key": "one-89-l03"
+          "key": "one-88-l02"
         }
       ],
       "sessions": [
@@ -720,20 +800,24 @@
           ],
           "exercises": [
             "one-01-l03",
-            "one-02-l02",
-            "one-03-l03",
-            "s3-match-1",
-            "one-06-l09",
-            "one-08-l02",
-            "one-10-l06",
-            "one-11-l09",
-            "one-07-l03",
-            "one-13-l02",
-            "one-15-l06"
+            "one-03-l02",
+            "one-05-l03",
+            "one-07-l05",
+            "one-02-l04",
+            "one-08-l06",
+            "one-09-l09",
+            "one-04-l04",
+            "one-13-l06",
+            "one-06-l04",
+            "one-14-l09",
+            "one-21-l02"
           ]
         },
         {
           "cards": [
+            {
+              "words": ["gasshou", "gakufu"]
+            },
             {
               "pattern": "kara-shite",
               "title": "Nからして",
@@ -754,10 +838,10 @@
                 {
                   "pattern": "kara-shite",
                   "words": ["kare", "sakkyoku", "ensou", "sound-n", "subarashii"],
-                  "jp": "彼の作曲は演奏の音からしてすばらしいです",
+                  "jp": "彼が作曲したきょくは演奏の音からしてすばらしいです",
                   "meaning": {
-                    "id": "Lagunya dari bunyi permainannya saja luar biasa.",
-                    "en": "Even from the performance sound, his piece is great."
+                    "id": "Lagu gubahannya dari bunyi permainannya saja sudah luar biasa.",
+                    "en": "Even from the performance sound, the piece he composed is great."
                   }
                 }
               ],
@@ -768,33 +852,37 @@
             }
           ],
           "exercises": [
-            "one-36-l04",
-            "one-41-l06",
-            "one-51-l04",
+            "one-33-l03",
+            "one-35-l02",
+            "one-52-l04",
+            "one-37-l02",
             "s3-write-1",
-            "one-42-l06j",
+            "one-41-l06j",
             "s3-write-2",
-            "one-50-l09",
-            "one-54-l04",
-            "one-53-l09",
-            "one-57-l04"
+            "one-34-l04",
+            "one-42-l06",
+            "one-36-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["onkyou"]
+            }
+          ],
           "exercises": [
+            "one-65-l03",
+            "s3-match-1",
+            "one-82-l04",
+            "one-83-l02",
             "s3-write-3",
+            "one-66-l06",
+            "one-80-l09",
             "one-68-l06",
             "one-81-l03",
-            "one-70-l06",
-            "one-82-l04",
-            "one-69-l06j",
-            "one-83-l02",
-            "one-86-l04",
-            "one-85-l03",
-            "one-95-l02",
-            "one-94-l04",
-            "one-89-l03"
+            "one-67-l06j",
+            "one-87-l04",
+            "one-88-l02"
           ]
         }
       ]
@@ -808,6 +896,12 @@
       "cards": [
         {
           "words": ["kigyou", "keiei", "zeikin"]
+        },
+        {
+          "words": ["kabuka", "kabunushi"]
+        },
+        {
+          "words": ["keiri", "kessan"]
         },
         {
           "pattern": "ni-tsukete",
@@ -828,11 +922,11 @@
             },
             {
               "pattern": "ni-tsukete",
-              "words": ["zeikin", "news-n", "listen-v", "keizai", "shirabemasu"],
-              "jp": "税金のニュースを聞くにつけて、経済を調べます",
+              "words": ["zeikin", "news-n", "listen-v", "keizai", "naru-masu"],
+              "jp": "税金のニュースを聞くにつけて、経済がしんぱいになります",
               "meaning": {
-                "id": "Tiap dengar berita pajak, saya memeriksa ekonomi.",
-                "en": "Whenever I hear tax news, I check the economy."
+                "id": "Tiap dengar berita pajak, saya jadi khawatir soal ekonomi.",
+                "en": "Whenever I hear tax news, I grow worried about the economy."
               }
             }
           ],
@@ -862,14 +956,14 @@
           "kind": "write",
           "target": "ni-tsukete",
           "prompt": {
-            "id": "Katakan: tiap dengar berita pajak, saya memeriksa ekonomi.",
-            "en": "Say: whenever I hear tax news, I check the economy."
+            "id": "Katakan: tiap dengar berita pajak, saya jadi khawatir soal ekonomi.",
+            "en": "Say: whenever I hear tax news, I grow worried about the economy."
           },
           "accept": [
-            "^(?:ぜいきん|税金)の(?:にゅーす)を(?:きく|聞く)につけて(?:けいざい|経済)を(?:しらべます|調べます)$"
+            "^(?:ぜいきん|税金)の(?:にゅーす)を(?:きく|聞く)につけて(?:けいざい|経済)がしんぱいに(?:なります)$"
           ],
-          "example": "税金のニュースを聞くにつけて、経済を調べます",
-          "words": ["zeikin", "news-n", "listen-v", "keizai", "shirabemasu"]
+          "example": "税金のニュースを聞くにつけて、経済がしんぱいになります",
+          "words": ["zeikin", "news-n", "listen-v", "keizai", "naru-masu"]
         },
         {
           "key": "s1-write-3",
@@ -877,231 +971,89 @@
           "target": "ni-tsukete",
           "prompt": {
             "id": "Katakan: tiap melihat laut Yokohama, saya teringat keluarga.",
-            "en": "Say: whenever I see Yokohama sea, I think of my family."
+            "en": "Say: whenever I see the Yokohama sea, I think of my family."
           },
           "accept": [
-            "^(?:よこはま|横浜)の(?:うみ|海)を(?:みる|見る)につけて(?:かぞく)を(?:おもいます|思います)$"
+            "^(?:よこはま|横浜)の(?:うみ|海)を(?:みる|見る)につけて(?:かぞく)を(?:おもいだします|思い出します)$"
           ],
-          "example": "横浜の海を見るにつけて、かぞくを思います",
-          "words": ["yokohama", "sea", "watch-v", "family", "think-masu"]
+          "example": "横浜の海を見るにつけて、かぞくを思い出します",
+          "words": ["yokohama", "sea", "watch-v", "family", "omoidashimasu"]
         },
         {
           "key": "s1-match-1",
           "kind": "match",
+          "words": ["kigyou", "keiei", "zeikin", "kabuka"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kigyou"],
+          "jp": "企業",
+          "choices": [
+            {
+              "id": "perusahaan, korporasi",
+              "en": "enterprise"
+            },
+            {
+              "id": "pajak",
+              "en": "tax"
+            },
+            {
+              "id": "partitur",
+              "en": "sheet music"
+            }
+          ],
+          "answer": 0,
+          "key": "two-113-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["keiei"],
+          "jp": "経営",
+          "choices": [
+            {
+              "id": "manajemen usaha",
+              "en": "business management"
+            },
+            {
+              "id": "pajak",
+              "en": "tax"
+            },
+            {
+              "id": "tata suara, akustik",
+              "en": "acoustics, sound"
+            }
+          ],
+          "answer": 0,
+          "key": "two-115-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["zeikin"],
+          "jp": "税金",
+          "choices": [
+            {
+              "id": "pajak",
+              "en": "tax"
+            },
+            {
+              "id": "manajemen usaha",
+              "en": "business management"
+            },
+            {
+              "id": "tata suara, akustik",
+              "en": "acoustics, sound"
+            }
+          ],
+          "answer": 0,
+          "key": "two-117-l03"
+        },
+        {
+          "key": "two-119-l05",
+          "kind": "match",
           "words": ["kigyou", "keiei", "zeikin"]
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kigyou"],
-          "jp": "企業",
-          "choices": [
-            {
-              "id": "perusahaan, korporasi",
-              "en": "enterprise"
-            },
-            {
-              "id": "pajak",
-              "en": "tax"
-            },
-            {
-              "id": "pertunjukan musik",
-              "en": "musical performance"
-            }
-          ],
-          "answer": 0,
-          "key": "two-121-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["keiei"],
-          "jp": "経営",
-          "choices": [
-            {
-              "id": "manajemen usaha",
-              "en": "business management"
-            },
-            {
-              "id": "pajak",
-              "en": "tax"
-            },
-            {
-              "id": "penggubahan lagu",
-              "en": "music composition"
-            }
-          ],
-          "answer": 0,
-          "key": "two-122-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["zeikin"],
-          "jp": "税金",
-          "choices": [
-            {
-              "id": "pajak",
-              "en": "tax"
-            },
-            {
-              "id": "manajemen usaha",
-              "en": "business management"
-            },
-            {
-              "id": "penggubahan lagu",
-              "en": "music composition"
-            }
-          ],
-          "answer": 0,
-          "key": "two-123-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kigyou"],
-          "jp": "企業",
-          "choices": [
-            {
-              "id": "perusahaan, korporasi",
-              "en": "enterprise"
-            },
-            {
-              "id": "pajak",
-              "en": "tax"
-            },
-            {
-              "id": "pertunjukan musik",
-              "en": "musical performance"
-            }
-          ],
-          "answer": 0,
-          "key": "two-127-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["keiei"],
-          "jp": "経営",
-          "choices": [
-            {
-              "id": "manajemen usaha",
-              "en": "business management"
-            },
-            {
-              "id": "pajak",
-              "en": "tax"
-            },
-            {
-              "id": "penggubahan lagu",
-              "en": "music composition"
-            }
-          ],
-          "answer": 0,
-          "key": "two-126-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["choukoku", "watch-v", "fude"],
-          "trains": "bakari-ni",
-          "meaning": {
-            "id": "Gara-gara buru-buru lihat ukiran, saya lupa kuas.",
-            "en": "Rushing to view the sculpture, I forgot my brush."
-          },
-          "tokens": ["彫刻", "を", "見る", "のをいそいだばかりに、", "筆", "をわすれました"],
-          "distractors": ["企業"],
-          "key": "two-129-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["zeikin"],
-          "jp": "税金",
-          "choices": [
-            {
-              "id": "pajak",
-              "en": "tax"
-            },
-            {
-              "id": "manajemen usaha",
-              "en": "business management"
-            },
-            {
-              "id": "penggubahan lagu",
-              "en": "music composition"
-            }
-          ],
-          "answer": 0,
-          "key": "two-131-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["meisaku"],
-          "jp": "名作",
-          "choices": [
-            {
-              "id": "mahakarya",
-              "en": "masterpiece"
-            },
-            {
-              "id": "pajak",
-              "en": "tax"
-            },
-            {
-              "id": "pertunjukan musik",
-              "en": "musical performance"
-            }
-          ],
-          "answer": 0,
-          "key": "two-130-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["chuukagai", "kaori", "food", "hinshitsu", "subarashii"],
-          "trains": "wa-motoyori",
-          "meaning": {
-            "id": "Pecinan bukan hanya harum, kualitasnya juga hebat.",
-            "en": "Chinatown has great aroma and wonderful food too."
-          },
-          "tokens": [
-            "中華街",
-            "は",
-            "香り",
-            "はもとより",
-            "食べ物",
-            "の",
-            "品質",
-            "も",
-            "すばらしい",
-            "です"
-          ],
-          "distractors": ["作曲"],
-          "key": "two-133-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["akarenga"],
-          "jp": "あかれんが",
-          "choices": [
-            {
-              "id": "bata merah",
-              "en": "red brick"
-            },
-            {
-              "id": "pajak",
-              "en": "tax"
-            },
-            {
-              "id": "seni rupa",
-              "en": "art"
-            }
-          ],
-          "answer": 0,
-          "key": "two-135-l02"
         },
         {
           "kind": "drill",
@@ -1111,9 +1063,218 @@
             "id": "perusahaan, korporasi",
             "en": "enterprise"
           },
-          "choices": ["企業", "税金", "演奏"],
+          "choices": ["企業", "税金", "がくふ"],
           "answer": 0,
-          "key": "two-156-l04"
+          "key": "two-114-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ticket", "wasureta", "gekijou"],
+          "trains": "bakari-ni",
+          "meaning": {
+            "id": "Hanya gara-gara lupa tiket, saya tak bisa masuk.",
+            "en": "Just because I forgot my ticket, I couldn't enter."
+          },
+          "tokens": ["きっぷ", "を", "忘れた", "ばかりに、", "劇場", "にはいれませんでした"],
+          "distractors": ["作曲"],
+          "key": "two-120-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["gasshou"],
+          "jp": "がっしょう",
+          "choices": [
+            {
+              "id": "paduan suara",
+              "en": "chorus, choir"
+            },
+            {
+              "id": "pajak",
+              "en": "tax"
+            },
+            {
+              "id": "tata suara, akustik",
+              "en": "acoustics, sound"
+            }
+          ],
+          "answer": 0,
+          "key": "two-130-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["keiei"],
+          "meaning": {
+            "id": "manajemen usaha",
+            "en": "business management"
+          },
+          "choices": ["経営", "税金", "おんきょう"],
+          "answer": 0,
+          "key": "two-116-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tenji", "famous", "shuumatsu", "person", "many-a"],
+          "trains": "dake-ni",
+          "meaning": {
+            "id": "Karena pamerannya terkenal, akhir pekan ramai.",
+            "en": "Because the exhibition is famous, weekends are full."
+          },
+          "tokens": ["展示", "が", "有名", "なだけに、", "週末", "は", "人", "が", "多い", "です"],
+          "distractors": ["経営"],
+          "key": "two-124-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["zeikin"],
+          "meaning": {
+            "id": "pajak",
+            "en": "tax"
+          },
+          "choices": ["税金", "経営", "おんきょう"],
+          "answer": 0,
+          "key": "two-118-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["gakufu"],
+          "jp": "がくふ",
+          "choices": [
+            {
+              "id": "partitur",
+              "en": "sheet music"
+            },
+            {
+              "id": "pajak",
+              "en": "tax"
+            },
+            {
+              "id": "perusahaan, korporasi",
+              "en": "enterprise"
+            }
+          ],
+          "answer": 0,
+          "key": "two-125-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["choukoku", "watch-v", "camera"],
+          "trains": "bakari-ni",
+          "meaning": {
+            "id": "Gara-gara buru-buru lihat ukiran, saya lupa kamera.",
+            "en": "Rushing to view the sculpture, I forgot my camera."
+          },
+          "tokens": ["彫刻", "を", "見る", "のをいそいだばかりに、", "カメラ", "をわすれました"],
+          "distractors": ["経営"],
+          "key": "two-128-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kabuka"],
+          "jp": "かぶか",
+          "choices": [
+            {
+              "id": "harga saham",
+              "en": "stock price"
+            },
+            {
+              "id": "pemegang saham",
+              "en": "shareholder"
+            },
+            {
+              "id": "perusahaan, korporasi",
+              "en": "enterprise"
+            }
+          ],
+          "answer": 0,
+          "key": "two-145-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kabunushi"],
+          "jp": "株主",
+          "choices": [
+            {
+              "id": "pemegang saham",
+              "en": "shareholder"
+            },
+            {
+              "id": "harga saham",
+              "en": "stock price"
+            },
+            {
+              "id": "pajak",
+              "en": "tax"
+            }
+          ],
+          "answer": 0,
+          "key": "two-146-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["onkyou"],
+          "jp": "おんきょう",
+          "choices": [
+            {
+              "id": "tata suara, akustik",
+              "en": "acoustics, sound"
+            },
+            {
+              "id": "pemegang saham",
+              "en": "shareholder"
+            },
+            {
+              "id": "perusahaan, korporasi",
+              "en": "enterprise"
+            }
+          ],
+          "answer": 0,
+          "key": "two-148-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["chuukagai", "kaori", "food", "hinshitsu", "subarashii"],
+          "trains": "wa-motoyori",
+          "meaning": {
+            "id": "Di Pecinan, bukan hanya aromanya, kualitas makanannya juga luar biasa.",
+            "en": "In Chinatown, not only the aroma, but the food quality is wonderful too."
+          },
+          "tokens": [
+            "中華街",
+            "では、",
+            "香り",
+            "はもとより",
+            "食べ物",
+            "の",
+            "品質",
+            "も",
+            "すばらしい",
+            "です"
+          ],
+          "distractors": ["経営"],
+          "key": "two-152-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kabunushi"],
+          "meaning": {
+            "id": "pemegang saham",
+            "en": "shareholder"
+          },
+          "choices": ["株主", "かぶか", "税金"],
+          "answer": 0,
+          "key": "two-147-l04"
         },
         {
           "kind": "drill",
@@ -1125,93 +1286,81 @@
             "en": "Not only ingredients, steaming or grilling matters."
           },
           "tokens": ["しょくざい", "はもとより、", "蒸す", "か", "焼く", "かも", "大切", "です"],
-          "distractors": ["芸術"],
-          "key": "two-161-l06"
+          "distractors": ["かぶか"],
+          "key": "two-153-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["keiei"],
+          "words": ["kabuka"],
           "meaning": {
-            "id": "manajemen usaha",
-            "en": "business management"
+            "id": "harga saham",
+            "en": "stock price"
           },
-          "choices": ["経営", "税金", "作曲"],
+          "choices": ["かぶか", "株主", "企業"],
           "answer": 0,
-          "key": "two-170-l04"
+          "key": "two-162-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["kare", "sakkyoku", "ensou", "sound-n", "subarashii"],
-          "trains": "kara-shite",
-          "jp": "彼の作曲は演奏の音からしてすばらしいです",
-          "meaning": {
-            "id": "Lagunya dari bunyi permainannya saja luar biasa.",
-            "en": "Even from the performance sound, his piece is great."
-          },
-          "decoys": [
+          "type": "L03",
+          "words": ["keiri"],
+          "jp": "経理",
+          "choices": [
             {
-              "id": "seni rupa",
-              "en": "art"
+              "id": "akuntansi",
+              "en": "accounting"
+            },
+            {
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
+            },
+            {
+              "id": "harga saham",
+              "en": "stock price"
             }
           ],
-          "key": "two-162-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["zeikin"],
-          "meaning": {
-            "id": "pajak",
-            "en": "tax"
-          },
-          "choices": ["税金", "経営", "作曲"],
           "answer": 0,
-          "key": "two-172-l04"
+          "key": "two-171-l03"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["honba", "ryouriya", "kaori", "subarashii"],
-          "trains": "dake-atte",
-          "meaning": {
-            "id": "Sesuai reputasi kedai asli, aromanya luar biasa.",
-            "en": "True to an authentic eatery, the aroma is lovely."
-          },
-          "tokens": ["本場", "の", "料理屋", "だけあって、", "香り", "が", "すばらしい", "です"],
-          "distractors": ["経営"],
-          "key": "two-163-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["meisaku"],
-          "meaning": {
-            "id": "mahakarya",
-            "en": "masterpiece"
-          },
-          "choices": ["名作", "税金", "演奏"],
-          "answer": 0,
-          "key": "two-174-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["choukoku", "watch-v", "fude"],
-          "trains": "bakari-ni",
-          "jp": "彫刻を見るのをいそいだばかりに、筆をわすれました",
-          "meaning": {
-            "id": "Gara-gara buru-buru lihat ukiran, saya lupa kuas.",
-            "en": "Rushing to view the sculpture, I forgot my brush."
-          },
-          "decoys": [
+          "type": "L02",
+          "words": ["kessan"],
+          "jp": "けっさん",
+          "choices": [
+            {
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
+            },
+            {
+              "id": "akuntansi",
+              "en": "accounting"
+            },
             {
               "id": "perusahaan, korporasi",
               "en": "enterprise"
             }
           ],
-          "key": "two-164-l06j"
+          "answer": 0,
+          "key": "two-173-l02"
+        },
+        {
+          "key": "two-187-l05",
+          "kind": "match",
+          "words": ["keiei", "zeikin", "kabuka", "kabunushi"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tenrankai"],
+          "meaning": {
+            "id": "pameran seni",
+            "en": "art exhibition"
+          },
+          "choices": ["てんらんかい", "けっさん", "経営"],
+          "answer": 0,
+          "key": "two-190-l04"
         },
         {
           "kind": "drill",
@@ -1235,39 +1384,29 @@
             "だと",
             "思います"
           ],
-          "distractors": ["演奏"],
-          "key": "two-186-l06"
+          "distractors": ["株主"],
+          "key": "two-175-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["fude"],
-          "jp": "筆",
-          "choices": [
-            {
-              "id": "kuas tulis",
-              "en": "writing brush"
-            },
-            {
-              "id": "pajak",
-              "en": "tax"
-            },
-            {
-              "id": "perusahaan, korporasi",
-              "en": "enterprise"
-            }
-          ],
+          "type": "L04",
+          "words": ["keiri"],
+          "meaning": {
+            "id": "akuntansi",
+            "en": "accounting"
+          },
+          "choices": ["経理", "けっさん", "かぶか"],
           "answer": 0,
-          "key": "two-199-l03"
+          "key": "two-172-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["zeikin", "news-n", "listen-v", "keizai", "shirabemasu"],
+          "words": ["zeikin", "news-n", "listen-v", "keizai", "naru-masu"],
           "trains": "ni-tsukete",
           "meaning": {
-            "id": "Tiap dengar berita pajak, saya memeriksa ekonomi.",
-            "en": "Whenever I hear tax news, I check the economy."
+            "id": "Tiap dengar berita pajak, saya jadi khawatir soal ekonomi.",
+            "en": "Whenever I hear tax news, I grow worried about the economy."
           },
           "tokens": [
             "税金",
@@ -1277,23 +1416,33 @@
             "聞く",
             "につけて、",
             "経済",
-            "を",
-            "調べます"
+            "がしんぱいに",
+            "なります"
           ],
-          "distractors": ["話そう"],
-          "key": "two-188-l06"
+          "distractors": ["けっさん"],
+          "key": "two-177-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["gekijou"],
-          "meaning": {
-            "id": "gedung teater",
-            "en": "theater"
-          },
-          "choices": ["劇場", "税金", "作曲"],
+          "type": "L03",
+          "words": ["souko"],
+          "jp": "倉庫",
+          "choices": [
+            {
+              "id": "gudang",
+              "en": "warehouse"
+            },
+            {
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
+            },
+            {
+              "id": "akuntansi",
+              "en": "accounting"
+            }
+          ],
           "answer": 0,
-          "key": "two-200-l04"
+          "key": "two-189-l03"
         },
         {
           "kind": "drill",
@@ -1307,11 +1456,23 @@
           },
           "decoys": [
             {
-              "id": "pertunjukan musik",
-              "en": "musical performance"
+              "id": "pemegang saham",
+              "en": "shareholder"
             }
           ],
-          "key": "two-187-l06j"
+          "key": "two-176-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kessan"],
+          "meaning": {
+            "id": "tutup buku keuangan",
+            "en": "settlement of accounts"
+          },
+          "choices": ["けっさん", "経理", "企業"],
+          "answer": 0,
+          "key": "two-174-l04"
         },
         {
           "kind": "drill",
@@ -1324,106 +1485,16 @@
               "en": "art exhibition"
             },
             {
-              "id": "pajak",
-              "en": "tax"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
-              "id": "seni rupa",
-              "en": "art"
+              "id": "manajemen usaha",
+              "en": "business management"
             }
           ],
           "answer": 0,
-          "key": "two-201-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["choukoku"],
-          "meaning": {
-            "id": "patung ukiran",
-            "en": "sculpture"
-          },
-          "choices": ["彫刻", "税金", "芸術"],
-          "answer": 0,
-          "key": "two-204-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["gekijou"],
-          "jp": "劇場",
-          "choices": [
-            {
-              "id": "gedung teater",
-              "en": "theater"
-            },
-            {
-              "id": "pajak",
-              "en": "tax"
-            },
-            {
-              "id": "penggubahan lagu",
-              "en": "music composition"
-            }
-          ],
-          "answer": 0,
-          "key": "two-203-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kaori"],
-          "jp": "香り",
-          "choices": [
-            {
-              "id": "aroma, wangi",
-              "en": "fragrance, scent"
-            },
-            {
-              "id": "pajak",
-              "en": "tax"
-            },
-            {
-              "id": "perusahaan, korporasi",
-              "en": "enterprise"
-            }
-          ],
-          "answer": 0,
-          "key": "two-213-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shokuzai"],
-          "meaning": {
-            "id": "bahan masakan",
-            "en": "ingredients"
-          },
-          "choices": ["しょくざい", "税金", "経営"],
-          "answer": 0,
-          "key": "two-212-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["choukoku"],
-          "jp": "彫刻",
-          "choices": [
-            {
-              "id": "patung ukiran",
-              "en": "sculpture"
-            },
-            {
-              "id": "pajak",
-              "en": "tax"
-            },
-            {
-              "id": "seni rupa",
-              "en": "art"
-            }
-          ],
-          "answer": 0,
-          "key": "two-207-l03"
+          "key": "two-191-l02"
         }
       ],
       "sessions": [
@@ -1434,21 +1505,25 @@
             }
           ],
           "exercises": [
-            "two-121-l03",
-            "two-122-l02",
-            "two-123-l03",
-            "s1-match-1",
-            "two-127-l02",
-            "two-126-l03",
-            "two-129-l06",
-            "two-131-l02",
-            "two-130-l03",
-            "two-133-l06",
-            "two-135-l02"
+            "two-113-l03",
+            "two-115-l02",
+            "two-117-l03",
+            "two-119-l05",
+            "two-114-l04",
+            "two-120-l06",
+            "two-130-l02",
+            "two-116-l04",
+            "two-124-l06",
+            "two-118-l04",
+            "two-125-l03",
+            "two-128-l06"
           ]
         },
         {
           "cards": [
+            {
+              "words": ["kabuka", "kabunushi"]
+            },
             {
               "pattern": "ni-tsukete",
               "title": "〜につけて",
@@ -1475,11 +1550,11 @@
                 },
                 {
                   "pattern": "ni-tsukete",
-                  "words": ["zeikin", "news-n", "listen-v", "keizai", "shirabemasu"],
-                  "jp": "税金のニュースを聞くにつけて、経済を調べます",
+                  "words": ["zeikin", "news-n", "listen-v", "keizai", "naru-masu"],
+                  "jp": "税金のニュースを聞くにつけて、経済がしんぱいになります",
                   "meaning": {
-                    "id": "Tiap dengar berita pajak, saya memeriksa ekonomi.",
-                    "en": "Whenever I hear tax news, I check the economy."
+                    "id": "Tiap dengar berita pajak, saya jadi khawatir soal ekonomi.",
+                    "en": "Whenever I hear tax news, I grow worried about the economy."
                   }
                 }
               ],
@@ -1490,33 +1565,37 @@
             }
           ],
           "exercises": [
-            "two-156-l04",
-            "two-161-l06",
-            "two-170-l04",
+            "two-145-l03",
+            "two-146-l02",
+            "s1-match-1",
+            "two-148-l02",
             "s1-write-1",
-            "two-162-l06j",
+            "two-152-l06",
             "s1-write-2",
-            "two-172-l04",
-            "two-163-l06",
-            "two-174-l04",
-            "two-164-l06j"
+            "two-147-l04",
+            "two-153-l06",
+            "two-162-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["keiri", "kessan"]
+            }
+          ],
           "exercises": [
+            "two-171-l03",
+            "two-173-l02",
+            "two-187-l05",
+            "two-190-l04",
             "s1-write-3",
-            "two-186-l06",
-            "two-199-l03",
-            "two-188-l06",
-            "two-200-l04",
-            "two-187-l06j",
-            "two-201-l02",
-            "two-204-l04",
-            "two-203-l03",
-            "two-213-l02",
-            "two-212-l04",
-            "two-207-l03"
+            "two-175-l06",
+            "two-172-l04",
+            "two-177-l06",
+            "two-189-l03",
+            "two-176-l06j",
+            "two-174-l04",
+            "two-191-l02"
           ]
         }
       ]
@@ -1585,14 +1664,12 @@
           "kind": "write",
           "target": "kara-shite",
           "prompt": {
-            "id": "Katakan: ukiran itu dari warna kuasnya saja sudah istimewa.",
-            "en": "Say: judging even from brush colors, it looks special."
+            "id": "Katakan: ukiran itu dari bentuknya saja sudah istimewa.",
+            "en": "Say: judging even from its shape, the sculpture is special."
           },
-          "accept": [
-            "^(?:ちょうこく|彫刻)は(?:ふで|筆)の(?:いろ|色)からして(?:とくべつ|特別)です$"
-          ],
-          "example": "彫刻は筆の色からして特別です",
-          "words": ["choukoku", "fude", "color", "tokubetsu"]
+          "accept": ["^(?:ちょうこく|彫刻)はかたちからして(?:とくべつ|特別)です$"],
+          "example": "彫刻はかたちからして特別です",
+          "words": ["choukoku", "tokubetsu"]
         },
         {
           "key": "s3-write-b",
@@ -1600,76 +1677,65 @@
           "target": "ni-tsukete",
           "prompt": {
             "id": "Katakan: tiap melihat laut Yokohama, saya teringat keluarga.",
-            "en": "Say: whenever I see Yokohama sea, I think of my family."
+            "en": "Say: whenever I see the Yokohama sea, I think of my family."
           },
           "accept": [
-            "^(?:よこはま|横浜)の(?:うみ|海)を(?:みる|見る)につけて(?:かぞく)を(?:おもいます|思います)$"
+            "^(?:よこはま|横浜)の(?:うみ|海)を(?:みる|見る)につけて(?:かぞく)を(?:おもいだします|思い出します)$"
           ],
-          "example": "横浜の海を見るにつけて、かぞくを思います",
-          "words": ["yokohama", "sea", "watch-v", "family", "think-masu"]
+          "example": "横浜の海を見るにつけて、かぞくを思い出します",
+          "words": ["yokohama", "sea", "watch-v", "family", "omoidashimasu"]
         },
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["geijutsu", "ensou", "sakkyoku", "kigyou", "keiei", "zeikin"]
+          "words": ["geijutsu", "ensou", "sakkyoku", "gasshou"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["gekijou"],
-          "jp": "劇場",
+          "words": ["kigyou"],
+          "jp": "企業",
           "choices": [
             {
-              "id": "gedung teater",
-              "en": "theater"
+              "id": "perusahaan, korporasi",
+              "en": "enterprise"
             },
             {
-              "id": "pajak",
-              "en": "tax"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
-              "id": "penggubahan lagu",
-              "en": "music composition"
+              "id": "harga saham",
+              "en": "stock price"
             }
           ],
           "answer": 0,
-          "key": "three-241-l02"
+          "key": "three-218-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kaori"],
+          "words": ["meisaku"],
           "meaning": {
-            "id": "aroma, wangi",
-            "en": "fragrance, scent"
+            "id": "mahakarya",
+            "en": "masterpiece"
           },
-          "choices": ["香り", "税金", "企業"],
+          "choices": ["名作", "けっさん", "税金"],
           "answer": 0,
-          "key": "three-256-l04"
+          "key": "three-233-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["honba", "shokuzai", "use-v", "nikuman", "delicious"],
+          "words": ["honba", "ryouriya", "kaori", "subarashii"],
           "trains": "dake-atte",
           "meaning": {
-            "id": "Pakai bahan asli, pantas bakpaonya enak sekali.",
-            "en": "Using authentic ingredients, the bun is delicious."
+            "id": "Sesuai reputasi kedai asli, aromanya luar biasa.",
+            "en": "True to an authentic eatery, the aroma is lovely."
           },
-          "tokens": [
-            "本場",
-            "の",
-            "しょくざい",
-            "を",
-            "使う",
-            "だけあって、",
-            "肉まん",
-            "が",
-            "おいしい",
-            "です"
-          ],
-          "distractors": ["作曲"],
-          "key": "three-239-l06"
+          "tokens": ["本場", "の", "料理屋", "だけあって、", "香り", "が", "すばらしい", "です"],
+          "distractors": ["演奏"],
+          "key": "three-216-l06"
         },
         {
           "kind": "drill",
@@ -1681,42 +1747,76 @@
             "en": "Not only spicy food, meat buns are tasty too."
           },
           "tokens": ["辛い", "食べ物", "はもとより、", "肉まん", "も", "おいしい", "です"],
-          "distractors": ["税金"],
-          "key": "three-242-l06"
+          "distractors": ["おんきょう"],
+          "key": "three-222-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["honba"],
+          "words": ["gaka"],
           "meaning": {
-            "id": "tempat asli, autentik",
-            "en": "authentic home"
+            "id": "pelukis",
+            "en": "painter"
           },
-          "choices": ["本場", "税金", "企業"],
+          "choices": ["画家", "けっさん", "かぶか"],
           "answer": 0,
-          "key": "three-272-l04"
+          "key": "three-249-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["choukoku"],
-          "jp": "彫刻",
+          "words": ["zeikin"],
+          "jp": "税金",
           "choices": [
-            {
-              "id": "patung ukiran",
-              "en": "sculpture"
-            },
             {
               "id": "pajak",
               "en": "tax"
             },
             {
-              "id": "seni rupa",
-              "en": "art"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
+            },
+            {
+              "id": "pemegang saham",
+              "en": "shareholder"
             }
           ],
           "answer": 0,
-          "key": "three-293-l02"
+          "key": "three-270-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["honba", "shokuzai", "nikuman", "delicious"],
+          "trains": "dake-atte",
+          "meaning": {
+            "id": "Karena memakai bahan asli, pantas bakpaonya enak sekali.",
+            "en": "Since it uses authentic ingredients, no wonder the meat bun is delicious."
+          },
+          "tokens": [
+            "本場",
+            "の",
+            "しょくざい",
+            "をつかっているだけあって、",
+            "肉まん",
+            "が",
+            "おいしい",
+            "です"
+          ],
+          "distractors": ["芸術"],
+          "key": "three-236-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["aburae"],
+          "meaning": {
+            "id": "lukisan cat minyak",
+            "en": "oil painting"
+          },
+          "choices": ["あぶらえ", "けっさん", "経理"],
+          "answer": 0,
+          "key": "three-251-l04"
         },
         {
           "kind": "drill",
@@ -1739,120 +1839,80 @@
             "ていねい",
             "です"
           ],
-          "distractors": ["税金"],
-          "key": "three-259-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ryouriya"],
-          "meaning": {
-            "id": "kedai masakan",
-            "en": "eatery"
-          },
-          "choices": ["料理屋", "税金", "演奏"],
-          "answer": 0,
-          "key": "three-274-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["zeikin", "news-n", "listen-v", "keizai", "shirabemasu"],
-          "trains": "ni-tsukete",
-          "jp": "税金のニュースを聞くにつけて、経済を調べます",
-          "meaning": {
-            "id": "Tiap dengar berita pajak, saya memeriksa ekonomi.",
-            "en": "Whenever I hear tax news, I check the economy."
-          },
-          "decoys": [
-            {
-              "id": "mau bicara",
-              "en": "let's talk (volitional)"
-            }
-          ],
-          "key": "three-260-l06j"
+          "distractors": ["おんきょう"],
+          "key": "three-237-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["geijutsu"],
           "jp": "芸術",
-          "choices": ["芸術", "税金", "企業"],
+          "choices": ["芸術", "けっさん", "株主"],
           "answer": 0,
-          "key": "three-294-l02j"
+          "key": "three-271-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["koukai", "toudai", "sea", "nagameru"],
+          "words": ["koukai", "toudai", "sea", "safe-na", "shirabemasu"],
           "trains": "ni-sakidatte",
           "meaning": {
-            "id": "Menjelang pelayaran, saya memandang mercusuar.",
-            "en": "Prior to a voyage, I gaze at the lighthouse."
+            "id": "Menjelang pelayaran, saya memeriksa keselamatan mercusuar dan laut.",
+            "en": "Prior to the voyage, I check the safety of the lighthouse and sea."
           },
-          "tokens": [
-            "航海",
-            "にさきだって、",
-            "灯台",
-            "と",
-            "海",
-            "を",
-            "眺める",
-            "ことにしています"
-          ],
-          "distractors": ["経営"],
+          "tokens": ["航海", "にさきだって、", "灯台", "や", "海", "の", "安全", "を", "調べます"],
+          "distractors": ["芸術"],
           "alternatives": [
-            ["航海", "にさきだって、", "海", "を", "灯台", "と", "眺める", "ことにしています"]
+            ["航海", "にさきだって、", "海", "の", "安全", "を", "灯台", "や", "調べます"]
           ],
-          "key": "three-261-l06"
+          "key": "three-238-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["chouri"],
+          "words": ["fude"],
           "meaning": {
-            "id": "pengolahan masakan",
-            "en": "cooking, preparation"
+            "id": "kuas tulis",
+            "en": "writing brush"
           },
-          "choices": ["調理", "税金", "作曲"],
+          "choices": ["筆", "けっさん", "株主"],
           "answer": 0,
-          "key": "three-276-l04"
+          "key": "three-253-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kaikoku", "wangan", "giron", "begin-masu"],
+          "words": ["kaikoku", "yokohama", "giron"],
           "trains": "ni-sakidatte",
           "meaning": {
-            "id": "Menjelang buka pelabuhan, diskusi dimulai di teluk.",
-            "en": "Prior to opening the port, debate begins at the bay."
+            "id": "Menjelang pembukaan negara, diskusi dimulai di Yokohama.",
+            "en": "Prior to opening the country, debate began in Yokohama."
           },
-          "tokens": ["開国", "にさきだって、", "湾岸", "で", "議論", "が", "始まります"],
-          "distractors": ["経営"],
-          "alternatives": [["開国", "にさきだって、", "議論", "が", "湾岸", "で", "始まります"]],
-          "key": "three-262-l06"
+          "tokens": ["開国", "にさきだって、", "横浜", "で", "議論", "がはじまりました"],
+          "distractors": ["がっしょう"],
+          "key": "three-239-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kaori"],
-          "jp": "香り",
+          "words": ["keiei"],
+          "jp": "経営",
           "choices": [
             {
-              "id": "aroma, wangi",
-              "en": "fragrance, scent"
+              "id": "manajemen usaha",
+              "en": "business management"
             },
             {
-              "id": "pajak",
-              "en": "tax"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
-              "id": "perusahaan, korporasi",
-              "en": "enterprise"
+              "id": "pemegang saham",
+              "en": "shareholder"
             }
           ],
           "answer": 0,
-          "key": "three-291-l03"
+          "key": "three-268-l03"
         },
         {
           "kind": "drill",
@@ -1864,30 +1924,30 @@
             "en": "Chinatown has many tourists regardless of weather."
           },
           "tokens": ["中華街", "は", "天気", "をとわず", "観光客", "が", "多い", "です"],
-          "distractors": ["企業"],
-          "key": "three-297-l06"
+          "distractors": ["がっしょう"],
+          "key": "three-274-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shokuzai"],
-          "jp": "しょくざい",
+          "words": ["kabunushi"],
+          "jp": "株主",
           "choices": [
             {
-              "id": "bahan masakan",
-              "en": "ingredients"
+              "id": "pemegang saham",
+              "en": "shareholder"
             },
             {
-              "id": "pajak",
-              "en": "tax"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
-              "id": "manajemen usaha",
-              "en": "business management"
+              "id": "akuntansi",
+              "en": "accounting"
             }
           ],
           "answer": 0,
-          "key": "three-310-l03"
+          "key": "three-287-l03"
         },
         {
           "kind": "drill",
@@ -1899,20 +1959,20 @@
             "en": "People love steamed buns regardless of country."
           },
           "tokens": ["肉まん", "は", "国", "をとわず", "好き", "な", "人", "が", "多い", "です"],
-          "distractors": ["企業"],
-          "key": "three-298-l06"
+          "distractors": ["がっしょう"],
+          "key": "three-275-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nagameru"],
+          "words": ["gekijou"],
           "meaning": {
-            "id": "memandang",
-            "en": "to gaze at"
+            "id": "gedung teater",
+            "en": "theater"
           },
-          "choices": ["眺める", "亡くなる", "支える"],
+          "choices": ["劇場", "けっさん", "かぶか"],
           "answer": 0,
-          "key": "three-311-l04"
+          "key": "three-288-l04"
         },
         {
           "kind": "drill",
@@ -1925,56 +1985,56 @@
           },
           "tokens": ["みなとみらい", "の", "計画", "にさきだって、", "内容", "を", "調べます"],
           "distractors": ["作曲"],
-          "key": "three-299-l06"
+          "key": "three-276-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shokuzai"],
-          "jp": "しょくざい",
+          "words": ["kabuka"],
+          "jp": "かぶか",
           "choices": [
             {
-              "id": "bahan masakan",
-              "en": "ingredients"
+              "id": "harga saham",
+              "en": "stock price"
+            },
+            {
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
               "id": "pajak",
               "en": "tax"
-            },
-            {
-              "id": "manajemen usaha",
-              "en": "business management"
             }
           ],
           "answer": 0,
-          "key": "three-312-l02"
+          "key": "three-289-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yokohama", "chuukagai", "hi-day", "lively"],
+          "words": ["yokohama", "chuukagai", "lively"],
           "trains": "wo-towazu",
           "meaning": {
             "id": "Pecinan Yokohama ramai tanpa memandang harinya.",
-            "en": "Yokohama Chinatown is lively regardless of the day."
+            "en": "Yokohama Chinatown is lively regardless of the day of the week."
           },
-          "tokens": ["横浜", "の", "中華街", "は", "ひ", "をとわず", "にぎやか", "です"],
-          "distractors": ["演奏"],
-          "key": "three-300-l06"
+          "tokens": ["横浜", "の", "中華街", "はようびをとわず", "にぎやか", "です"],
+          "distractors": ["がくふ"],
+          "key": "three-277-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["honba"],
-          "jp": "本場",
+          "words": ["kessan"],
+          "jp": "けっさん",
           "choices": [
             {
-              "id": "tempat asli, autentik",
-              "en": "authentic home"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
-              "id": "pajak",
-              "en": "tax"
+              "id": "akuntansi",
+              "en": "accounting"
             },
             {
               "id": "perusahaan, korporasi",
@@ -1982,75 +2042,75 @@
             }
           ],
           "answer": 0,
-          "key": "three-314-l03"
+          "key": "three-291-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["toudai"],
+          "words": ["choukoku"],
           "meaning": {
-            "id": "mercusuar",
-            "en": "lighthouse"
+            "id": "patung ukiran",
+            "en": "sculpture"
           },
-          "choices": ["灯台", "税金", "経営"],
+          "choices": ["彫刻", "けっさん", "経営"],
           "answer": 0,
-          "key": "three-315-l04"
+          "key": "three-292-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["ryouriya"],
-          "jp": "料理屋",
+          "words": ["keiri"],
+          "jp": "経理",
           "choices": [
             {
-              "id": "kedai masakan",
-              "en": "eatery"
+              "id": "akuntansi",
+              "en": "accounting"
             },
             {
-              "id": "pajak",
-              "en": "tax"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
-              "id": "pertunjukan musik",
-              "en": "musical performance"
+              "id": "harga saham",
+              "en": "stock price"
             }
           ],
           "answer": 0,
-          "key": "three-320-l02"
+          "key": "three-293-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["chouri"],
-          "jp": "調理",
+          "words": ["akarenga"],
+          "jp": "あかれんが",
           "choices": [
             {
-              "id": "pengolahan masakan",
-              "en": "cooking, preparation"
+              "id": "bata merah",
+              "en": "red brick"
             },
             {
-              "id": "pajak",
-              "en": "tax"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
-              "id": "penggubahan lagu",
-              "en": "music composition"
+              "id": "manajemen usaha",
+              "en": "business management"
             }
           ],
           "answer": 0,
-          "key": "three-322-l03"
+          "key": "three-295-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kaikoku"],
+          "words": ["kigeki"],
           "meaning": {
-            "id": "pembukaan pelabuhan",
-            "en": "opening of the port"
+            "id": "komedi",
+            "en": "comedy"
           },
-          "choices": ["開国", "税金", "作曲"],
+          "choices": ["喜劇", "けっさん", "経理"],
           "answer": 0,
-          "key": "three-319-l04"
+          "key": "three-296-l04"
         }
       ],
       "sessions": [
@@ -2069,14 +2129,14 @@
           "exercises": [
             "s3-carrier-劇",
             "s3-match-1-2",
-            "three-241-l02",
-            "three-256-l04",
+            "three-218-l02",
+            "three-233-l04",
             "s3-write-a",
             "s3-carrier-芸",
-            "three-239-l06",
+            "three-216-l06",
             "s3-carrier-奏",
             "s3-write-b",
-            "three-242-l06"
+            "three-222-l06"
           ]
         },
         {
@@ -2090,34 +2150,34 @@
           ],
           "exercises": [
             "s3-carrier-営",
-            "three-272-l04",
-            "three-293-l02",
+            "three-249-l04",
+            "three-270-l02",
             "s3-carrier-企",
-            "three-259-l06",
-            "three-274-l04",
-            "three-260-l06j",
-            "three-294-l02j",
-            "three-261-l06",
-            "three-276-l04",
-            "three-262-l06",
-            "three-291-l03"
+            "three-236-l06",
+            "three-251-l04",
+            "three-237-l06",
+            "three-271-l02j",
+            "three-238-l06",
+            "three-253-l04",
+            "three-239-l06",
+            "three-268-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-297-l06",
-            "three-310-l03",
-            "three-298-l06",
-            "three-311-l04",
-            "three-299-l06",
-            "three-312-l02",
-            "three-300-l06",
-            "three-314-l03",
-            "three-315-l04",
-            "three-320-l02",
-            "three-322-l03",
-            "three-319-l04"
+            "three-274-l06",
+            "three-287-l03",
+            "three-275-l06",
+            "three-288-l04",
+            "three-276-l06",
+            "three-289-l02",
+            "three-277-l06",
+            "three-291-l03",
+            "three-292-l04",
+            "three-293-l02",
+            "three-295-l03",
+            "three-296-l04"
           ]
         }
       ]
@@ -2163,13 +2223,13 @@
           "kind": "write",
           "target": "kara-shite",
           "prompt": {
-            "id": "Katakan: lagunya dari bunyi permainannya saja luar biasa.",
-            "en": "Say: even from the performance sound, his piece is great."
+            "id": "Katakan: lagu gubahannya dari bunyi permainannya saja sudah luar biasa.",
+            "en": "Say: even from the performance sound, the piece he composed is great."
           },
           "accept": [
-            "^(?:かれ|彼)の(?:さっきょく|作曲)は(?:えんそう|演奏)の(?:おと|音)からして(?:すばらしい|素晴らしい)です$"
+            "^(?:かれ|彼)が(?:さっきょく|作曲)したきょくは(?:えんそう|演奏)の(?:おと|音)からして(?:すばらしい|素晴らしい)です$"
           ],
-          "example": "彼の作曲は演奏の音からしてすばらしいです",
+          "example": "彼が作曲したきょくは演奏の音からしてすばらしいです",
           "words": ["kare", "sakkyoku", "ensou", "sound-n", "subarashii"]
         },
         {
@@ -2177,19 +2237,19 @@
           "kind": "write",
           "target": "ni-tsukete",
           "prompt": {
-            "id": "Katakan: tiap dengar berita pajak, saya memeriksa ekonomi.",
-            "en": "Say: whenever I hear tax news, I check the economy."
+            "id": "Katakan: tiap dengar berita pajak, saya jadi khawatir soal ekonomi.",
+            "en": "Say: whenever I hear tax news, I grow worried about the economy."
           },
           "accept": [
-            "^(?:ぜいきん|税金)の(?:にゅーす)を(?:きく|聞く)につけて(?:けいざい|経済)を(?:しらべます|調べます)$"
+            "^(?:ぜいきん|税金)の(?:にゅーす)を(?:きく|聞く)につけて(?:けいざい|経済)がしんぱいに(?:なります)$"
           ],
-          "example": "税金のニュースを聞くにつけて、経済を調べます",
-          "words": ["zeikin", "news-n", "listen-v", "keizai", "shirabemasu"]
+          "example": "税金のニュースを聞くにつけて、経済がしんぱいになります",
+          "words": ["zeikin", "news-n", "listen-v", "keizai", "naru-masu"]
         },
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["geijutsu", "ensou", "sakkyoku", "kigyou", "keiei", "zeikin"]
+          "words": ["kabunushi", "keiri", "kessan"]
         },
         {
           "kind": "drill",
@@ -2202,41 +2262,41 @@
           },
           "tokens": ["契約", "にさいして、", "内容", "をよく", "考えます"],
           "distractors": ["作曲"],
-          "key": "four-348-l06"
+          "key": "four-325-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["honba"],
-          "jp": "本場",
+          "words": ["meisaku"],
+          "jp": "名作",
           "choices": [
             {
-              "id": "tempat asli, autentik",
-              "en": "authentic home"
+              "id": "mahakarya",
+              "en": "masterpiece"
+            },
+            {
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
               "id": "pajak",
               "en": "tax"
-            },
-            {
-              "id": "perusahaan, korporasi",
-              "en": "enterprise"
             }
           ],
           "answer": 0,
-          "key": "four-350-l02"
+          "key": "four-327-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["minatomirai"],
+          "words": ["higeki"],
           "meaning": {
-            "id": "Minato Mirai",
-            "en": "Minato Mirai"
+            "id": "tragedi",
+            "en": "tragedy"
           },
-          "choices": ["みなとみらい", "税金", "作曲"],
+          "choices": ["悲劇", "けっさん", "かぶか"],
           "answer": 0,
-          "key": "four-368-l04"
+          "key": "four-345-l04"
         },
         {
           "kind": "drill",
@@ -2249,107 +2309,120 @@
           },
           "tokens": ["横浜", "での", "宿泊", "にさいして、", "予定", "をきめました"],
           "distractors": ["作曲"],
-          "key": "four-351-l06"
+          "key": "four-328-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["chouri"],
-          "jp": "調理",
+          "words": ["gaka"],
+          "jp": "画家",
           "choices": [
             {
-              "id": "pengolahan masakan",
-              "en": "cooking, preparation"
+              "id": "pelukis",
+              "en": "painter"
             },
             {
-              "id": "pajak",
-              "en": "tax"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
-              "id": "penggubahan lagu",
-              "en": "music composition"
+              "id": "harga saham",
+              "en": "stock price"
             }
           ],
           "answer": 0,
-          "key": "four-353-l02"
+          "key": "four-330-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ryouriya"],
-          "jp": "料理屋",
+          "words": ["tenrankai"],
+          "jp": "てんらんかい",
           "choices": [
             {
-              "id": "kedai masakan",
-              "en": "eatery"
+              "id": "pameran seni",
+              "en": "art exhibition"
             },
             {
-              "id": "pajak",
-              "en": "tax"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
-              "id": "pertunjukan musik",
-              "en": "musical performance"
+              "id": "manajemen usaha",
+              "en": "business management"
             }
           ],
           "answer": 0,
-          "key": "four-349-l03"
+          "key": "four-326-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["boueki", "yokohama", "ookiku", "kawarimasu"],
+          "words": ["boueki", "yokohama", "ookiku", "kawarimashita"],
           "trains": "wo-keiki-ni",
           "meaning": {
             "id": "Berawal dari perdagangan, Yokohama berubah besar.",
-            "en": "With trade as a catalyst, Yokohama changes greatly."
+            "en": "With trade as a catalyst, Yokohama changed greatly."
           },
-          "tokens": ["貿易", "をけいきに、", "横浜", "は", "大きく", "変わります"],
-          "distractors": ["税金"],
-          "key": "four-371-l06"
+          "tokens": ["貿易", "をけいきに、", "横浜", "は", "大きく", "変わりました"],
+          "distractors": ["作曲"],
+          "key": "four-348-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["chuukagai"],
+          "words": ["enshutsu"],
           "meaning": {
-            "id": "Pecinan (Chukagai)",
-            "en": "Chinatown"
+            "id": "penyutradaraan",
+            "en": "direction, staging"
           },
-          "choices": ["中華街", "税金", "作曲"],
+          "choices": ["演出", "けっさん", "経営"],
           "answer": 0,
-          "key": "four-372-l04"
+          "key": "four-349-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nagameru"],
-          "jp": "眺める",
+          "words": ["meisaku"],
+          "jp": "名作",
           "choices": [
             {
-              "id": "memandang",
-              "en": "to gaze at"
+              "id": "mahakarya",
+              "en": "masterpiece"
             },
             {
-              "id": "meninggal",
-              "en": "to pass away"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
-              "id": "mendukung, menopang",
-              "en": "to support"
+              "id": "pajak",
+              "en": "tax"
             }
           ],
           "answer": 0,
-          "key": "four-394-l03"
+          "key": "four-371-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["ensou"],
-          "jp": "演奏",
-          "choices": ["演奏", "税金", "彫刻"],
+          "words": ["aburae"],
+          "jp": "あぶらえ",
+          "choices": [
+            {
+              "id": "lukisan cat minyak",
+              "en": "oil painting"
+            },
+            {
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
+            },
+            {
+              "id": "akuntansi",
+              "en": "accounting"
+            }
+          ],
           "answer": 0,
-          "key": "four-397-l02j"
+          "key": "four-373-l02"
         },
         {
           "kind": "drill",
@@ -2371,121 +2444,123 @@
             "ように",
             "なりました"
           ],
-          "distractors": ["税金"],
-          "key": "four-373-l06"
+          "distractors": ["おんきょう"],
+          "key": "four-350-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nikuman"],
+          "words": ["kyakuseki"],
           "meaning": {
-            "id": "bakpao daging",
-            "en": "steamed meat bun"
+            "id": "kursi penonton",
+            "en": "audience seating"
           },
-          "choices": ["肉まん", "税金", "企業"],
+          "choices": ["客席", "けっさん", "経理"],
           "answer": 0,
-          "key": "four-374-l04"
+          "key": "four-351-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["nagameru"],
-          "jp": "眺める",
-          "choices": [
-            {
-              "id": "memandang",
-              "en": "to gaze at"
-            },
-            {
-              "id": "meninggal",
-              "en": "to pass away"
-            },
-            {
-              "id": "mendukung, menopang",
-              "en": "to support"
-            }
-          ],
+          "words": ["ensou"],
+          "jp": "演奏",
+          "choices": ["演奏", "けっさん", "経営"],
           "answer": 0,
-          "key": "four-396-l02"
+          "key": "four-374-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["toudai"],
-          "jp": "灯台",
+          "words": ["gaka"],
+          "jp": "画家",
           "choices": [
             {
-              "id": "mercusuar",
-              "en": "lighthouse"
+              "id": "pelukis",
+              "en": "painter"
             },
             {
-              "id": "pajak",
-              "en": "tax"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
-              "id": "manajemen usaha",
-              "en": "business management"
+              "id": "harga saham",
+              "en": "stock price"
             }
           ],
           "answer": 0,
-          "key": "four-398-l03"
+          "key": "four-375-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["keiyaku", "shain", "teinei", "speak-masu"],
+          "words": ["keiyaku", "shain", "teinei", "setsumei"],
           "trains": "ni-saishite",
           "meaning": {
             "id": "Saat kontrak, karyawan menjelaskan dengan sopan.",
-            "en": "Upon signing the contract, staff explains politely."
+            "en": "Upon signing the contract, an employee explains politely."
           },
-          "tokens": ["契約", "にさいして、", "社員", "が", "ていねい", "に", "話します"],
-          "distractors": ["税金"],
-          "alternatives": [["契約", "にさいして、", "ていねい", "に", "社員", "が", "話します"]],
-          "key": "four-375-l06"
+          "tokens": ["契約", "にさいして、", "社員", "が", "ていねい", "に", "説明", "します"],
+          "distractors": ["芸術"],
+          "alternatives": [
+            ["契約", "にさいして、", "ていねい", "に", "社員", "が", "説明", "します"]
+          ],
+          "key": "four-352-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yokohama"],
+          "words": ["kaori"],
           "meaning": {
-            "id": "Yokohama",
-            "en": "Yokohama"
+            "id": "aroma, wangi",
+            "en": "fragrance, scent"
           },
-          "choices": ["横浜", "税金", "演奏"],
+          "choices": ["香り", "けっさん", "株主"],
           "answer": 0,
-          "key": "four-376-l04"
+          "key": "four-353-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sakkyoku"],
-          "jp": "作曲",
-          "choices": ["作曲", "税金", "経営"],
+          "words": ["gekijou"],
+          "jp": "劇場",
+          "choices": [
+            {
+              "id": "gedung teater",
+              "en": "theater"
+            },
+            {
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
+            },
+            {
+              "id": "harga saham",
+              "en": "stock price"
+            }
+          ],
           "answer": 0,
-          "key": "four-401-l02j"
+          "key": "four-377-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kaikoku"],
-          "jp": "開国",
+          "words": ["aburae"],
+          "jp": "あぶらえ",
           "choices": [
             {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
+              "id": "lukisan cat minyak",
+              "en": "oil painting"
             },
             {
-              "id": "pajak",
-              "en": "tax"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
-              "id": "penggubahan lagu",
-              "en": "music composition"
+              "id": "akuntansi",
+              "en": "accounting"
             }
           ],
           "answer": 0,
-          "key": "four-402-l03"
+          "key": "four-379-l03"
         }
       ],
       "sessions": [
@@ -2494,32 +2569,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-348-l06",
-            "four-350-l02",
+            "four-325-l06",
+            "four-327-l02",
             "s4-write-a",
-            "four-368-l04",
+            "four-345-l04",
             "s4-write-a2",
-            "four-351-l06",
-            "four-353-l02",
-            "four-349-l03",
+            "four-328-l06",
+            "four-330-l02",
+            "four-326-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-371-l06",
-            "four-372-l04",
-            "four-394-l03",
-            "four-397-l02j",
-            "four-373-l06",
-            "four-374-l04",
-            "four-396-l02",
-            "four-398-l03",
-            "four-375-l06",
-            "four-376-l04",
-            "four-401-l02j",
-            "four-402-l03"
+            "four-348-l06",
+            "four-349-l04",
+            "four-371-l03",
+            "four-373-l02",
+            "four-350-l06",
+            "four-351-l04",
+            "four-374-l02j",
+            "four-375-l03",
+            "four-352-l06",
+            "four-353-l04",
+            "four-377-l02",
+            "four-379-l03"
           ]
         }
       ]
@@ -2537,13 +2612,13 @@
           "kind": "write",
           "target": "kara-shite",
           "prompt": {
-            "id": "Katakan: lagunya dari bunyi permainannya saja luar biasa.",
-            "en": "Say: even from the performance sound, his piece is great."
+            "id": "Katakan: lagu gubahannya dari bunyi permainannya saja sudah luar biasa.",
+            "en": "Say: even from the performance sound, the piece he composed is great."
           },
           "accept": [
-            "^(?:かれ|彼)の(?:さっきょく|作曲)は(?:えんそう|演奏)の(?:おと|音)からして(?:すばらしい|素晴らしい)です$"
+            "^(?:かれ|彼)が(?:さっきょく|作曲)したきょくは(?:えんそう|演奏)の(?:おと|音)からして(?:すばらしい|素晴らしい)です$"
           ],
-          "example": "彼の作曲は演奏の音からしてすばらしいです",
+          "example": "彼が作曲したきょくは演奏の音からしてすばらしいです",
           "words": ["kare", "sakkyoku", "ensou", "sound-n", "subarashii"]
         },
         {
@@ -2551,14 +2626,14 @@
           "kind": "write",
           "target": "ni-tsukete",
           "prompt": {
-            "id": "Katakan: tiap dengar berita pajak, saya memeriksa ekonomi.",
-            "en": "Say: whenever I hear tax news, I check the economy."
+            "id": "Katakan: tiap dengar berita pajak, saya jadi khawatir soal ekonomi.",
+            "en": "Say: whenever I hear tax news, I grow worried about the economy."
           },
           "accept": [
-            "^(?:ぜいきん|税金)の(?:にゅーす)を(?:きく|聞く)につけて(?:けいざい|経済)を(?:しらべます|調べます)$"
+            "^(?:ぜいきん|税金)の(?:にゅーす)を(?:きく|聞く)につけて(?:けいざい|経済)がしんぱいに(?:なります)$"
           ],
-          "example": "税金のニュースを聞くにつけて、経済を調べます",
-          "words": ["zeikin", "news-n", "listen-v", "keizai", "shirabemasu"]
+          "example": "税金のニュースを聞くにつけて、経済がしんぱいになります",
+          "words": ["zeikin", "news-n", "listen-v", "keizai", "naru-masu"]
         },
         {
           "key": "palm-write-b2",
@@ -2566,13 +2641,13 @@
           "target": "ni-tsukete",
           "prompt": {
             "id": "Katakan: tiap melihat laut Yokohama, saya teringat keluarga.",
-            "en": "Say: whenever I see Yokohama sea, I think of my family."
+            "en": "Say: whenever I see the Yokohama sea, I think of my family."
           },
           "accept": [
-            "^(?:よこはま|横浜)の(?:うみ|海)を(?:みる|見る)につけて(?:かぞく)を(?:おもいます|思います)$"
+            "^(?:よこはま|横浜)の(?:うみ|海)を(?:みる|見る)につけて(?:かぞく)を(?:おもいだします|思い出します)$"
           ],
-          "example": "横浜の海を見るにつけて、かぞくを思います",
-          "words": ["yokohama", "sea", "watch-v", "family", "think-masu"]
+          "example": "横浜の海を見るにつけて、かぞくを思い出します",
+          "words": ["yokohama", "sea", "watch-v", "family", "omoidashimasu"]
         },
         {
           "kind": "drill",
@@ -2580,12 +2655,12 @@
           "words": ["wangan", "boueki", "town", "lively", "naru-mashita"],
           "trains": "wo-keiki-ni",
           "meaning": {
-            "id": "Berawal dari dagang teluk, kota jadi ramai.",
+            "id": "Berawal dari perdagangan di tepi teluk, kota jadi ramai.",
             "en": "With bayfront trade, the town became lively."
           },
           "tokens": [
             "湾岸",
-            "の",
+            "での",
             "貿易",
             "をけいきに、",
             "町",
@@ -2594,56 +2669,56 @@
             "に",
             "なりました"
           ],
-          "distractors": ["企業"],
-          "key": "palm-415-l06"
+          "distractors": ["がくふ"],
+          "key": "palm-392-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["minatomirai"],
-          "jp": "みなとみらい",
+          "words": ["fude"],
+          "jp": "筆",
           "choices": [
             {
-              "id": "Minato Mirai",
-              "en": "Minato Mirai"
+              "id": "kuas tulis",
+              "en": "writing brush"
             },
             {
-              "id": "pajak",
-              "en": "tax"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
-              "id": "penggubahan lagu",
-              "en": "music composition"
+              "id": "pemegang saham",
+              "en": "shareholder"
             }
           ],
           "answer": 0,
-          "key": "palm-424-l03"
+          "key": "palm-401-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["keiyaku"],
+          "words": ["shokuzai"],
           "meaning": {
-            "id": "kontrak",
-            "en": "contract"
+            "id": "bahan masakan",
+            "en": "ingredients"
           },
-          "choices": ["契約", "税金", "作曲"],
+          "choices": ["しょくざい", "けっさん", "経理"],
           "answer": 0,
-          "key": "palm-425-l04"
+          "key": "palm-402-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["toudai"],
-          "jp": "灯台",
+          "words": ["choukoku"],
+          "jp": "彫刻",
           "choices": [
             {
-              "id": "mercusuar",
-              "en": "lighthouse"
+              "id": "patung ukiran",
+              "en": "sculpture"
             },
             {
-              "id": "pajak",
-              "en": "tax"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
               "id": "manajemen usaha",
@@ -2651,7 +2726,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-426-l02"
+          "key": "palm-403-l02"
         },
         {
           "kind": "drill",
@@ -2663,51 +2738,51 @@
             "en": "Although poor, the couple is happy."
           },
           "tokens": ["貧しい", "ながらも、", "夫婦", "は", "幸せ", "です"],
-          "distractors": ["税金"],
-          "key": "palm-416-l06"
+          "distractors": ["おんきょう"],
+          "key": "palm-393-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kigyou"],
-          "jp": "企業",
-          "choices": ["企業", "税金", "演奏"],
+          "words": ["sakkyoku"],
+          "jp": "作曲",
+          "choices": ["作曲", "けっさん", "経理"],
           "answer": 0,
-          "key": "palm-427-l02j"
+          "key": "palm-404-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["chuukagai"],
-          "jp": "中華街",
+          "words": ["gekijou"],
+          "jp": "劇場",
           "choices": [
             {
-              "id": "Pecinan (Chukagai)",
-              "en": "Chinatown"
+              "id": "gedung teater",
+              "en": "theater"
             },
             {
-              "id": "pajak",
-              "en": "tax"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
-              "id": "penggubahan lagu",
-              "en": "music composition"
+              "id": "harga saham",
+              "en": "stock price"
             }
           ],
           "answer": 0,
-          "key": "palm-428-l03"
+          "key": "palm-405-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shukuhaku"],
+          "words": ["shiokarai"],
           "meaning": {
-            "id": "penginapan",
-            "en": "lodging"
+            "id": "asin",
+            "en": "salty"
           },
-          "choices": ["宿泊", "税金", "芸術"],
+          "choices": ["しおからい", "けっさん", "株主"],
           "answer": 0,
-          "key": "palm-429-l04"
+          "key": "palm-406-l04"
         },
         {
           "kind": "drill",
@@ -2720,7 +2795,7 @@
           },
           "tokens": ["忙しい", "ながらも、", "彼", "は", "ドラゴンズ", "を", "支えて", "います"],
           "distractors": ["作曲"],
-          "key": "palm-417-l06"
+          "key": "palm-394-l06"
         }
       ],
       "sessions": [
@@ -2728,17 +2803,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-415-l06",
-            "palm-424-l03",
-            "palm-425-l04",
-            "palm-426-l02",
+            "palm-392-l06",
+            "palm-401-l03",
+            "palm-402-l04",
+            "palm-403-l02",
             "palm-write-b",
-            "palm-416-l06",
-            "palm-427-l02j",
-            "palm-428-l03",
+            "palm-393-l06",
+            "palm-404-l02j",
+            "palm-405-l03",
             "palm-write-b2",
-            "palm-429-l04",
-            "palm-417-l06"
+            "palm-406-l04",
+            "palm-394-l06"
           ]
         }
       ]
@@ -2756,14 +2831,12 @@
           "kind": "write",
           "target": "kara-shite",
           "prompt": {
-            "id": "Katakan: ukiran itu dari warna kuasnya saja sudah istimewa.",
-            "en": "Say: judging even from brush colors, it looks special."
+            "id": "Katakan: ukiran itu dari bentuknya saja sudah istimewa.",
+            "en": "Say: judging even from its shape, the sculpture is special."
           },
-          "accept": [
-            "^(?:ちょうこく|彫刻)は(?:ふで|筆)の(?:いろ|色)からして(?:とくべつ|特別)です$"
-          ],
-          "example": "彫刻は筆の色からして特別です",
-          "words": ["choukoku", "fude", "color", "tokubetsu"]
+          "accept": ["^(?:ちょうこく|彫刻)はかたちからして(?:とくべつ|特別)です$"],
+          "example": "彫刻はかたちからして特別です",
+          "words": ["choukoku", "tokubetsu"]
         },
         {
           "key": "rev-write-b",
@@ -2771,13 +2844,13 @@
           "target": "ni-tsukete",
           "prompt": {
             "id": "Katakan: tiap melihat laut Yokohama, saya teringat keluarga.",
-            "en": "Say: whenever I see Yokohama sea, I think of my family."
+            "en": "Say: whenever I see the Yokohama sea, I think of my family."
           },
           "accept": [
-            "^(?:よこはま|横浜)の(?:うみ|海)を(?:みる|見る)につけて(?:かぞく)を(?:おもいます|思います)$"
+            "^(?:よこはま|横浜)の(?:うみ|海)を(?:みる|見る)につけて(?:かぞく)を(?:おもいだします|思い出します)$"
           ],
-          "example": "横浜の海を見るにつけて、かぞくを思います",
-          "words": ["yokohama", "sea", "watch-v", "family", "think-masu"]
+          "example": "横浜の海を見るにつけて、かぞくを思い出します",
+          "words": ["yokohama", "sea", "watch-v", "family", "omoidashimasu"]
         },
         {
           "key": "rev-write-a2",
@@ -2810,41 +2883,51 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["geijutsu", "ensou", "sakkyoku", "kigyou", "keiei", "zeikin"]
+          "words": ["geijutsu", "ensou", "sakkyoku", "gasshou"]
+        },
+        {
+          "key": "rev-match-2",
+          "kind": "match",
+          "words": ["gakufu", "onkyou", "kigyou", "keiei"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["zeikin", "kabuka", "kabunushi", "keiri", "kessan"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["boueki"],
+          "words": ["yuge"],
           "meaning": {
-            "id": "perdagangan",
-            "en": "trade"
+            "id": "uap panas",
+            "en": "steam"
           },
-          "choices": ["貿易", "税金", "経営"],
+          "choices": ["ゆげ", "けっさん", "かぶか"],
           "answer": 0,
-          "key": "review-452-l04"
+          "key": "review-429-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kaikoku"],
-          "jp": "開国",
+          "words": ["kigeki"],
+          "jp": "喜劇",
           "choices": [
             {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
+              "id": "komedi",
+              "en": "comedy"
             },
             {
-              "id": "pajak",
-              "en": "tax"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
-              "id": "penggubahan lagu",
-              "en": "music composition"
+              "id": "akuntansi",
+              "en": "accounting"
             }
           ],
           "answer": 0,
-          "key": "review-454-l02"
+          "key": "review-431-l02"
         },
         {
           "kind": "drill",
@@ -2856,42 +2939,42 @@
             "en": "I will never lie again."
           },
           "tokens": ["二度と", "うそ", "は", "言う", "まい"],
-          "distractors": ["経営"],
-          "key": "review-460-l06"
+          "distractors": ["がくふ"],
+          "key": "review-437-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["koukai"],
+          "words": ["honba"],
           "meaning": {
-            "id": "pelayaran",
-            "en": "voyage"
+            "id": "tempat asli, autentik",
+            "en": "authentic home"
           },
-          "choices": ["航海", "税金", "演奏"],
+          "choices": ["本場", "けっさん", "株主"],
           "answer": 0,
-          "key": "review-457-l04"
+          "key": "review-434-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["minatomirai"],
-          "jp": "みなとみらい",
+          "words": ["higeki"],
+          "jp": "悲劇",
           "choices": [
             {
-              "id": "Minato Mirai",
-              "en": "Minato Mirai"
+              "id": "tragedi",
+              "en": "tragedy"
             },
             {
-              "id": "pajak",
-              "en": "tax"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
-              "id": "penggubahan lagu",
-              "en": "music composition"
+              "id": "harga saham",
+              "en": "stock price"
             }
           ],
           "answer": 0,
-          "key": "review-459-l02"
+          "key": "review-436-l02"
         },
         {
           "kind": "drill",
@@ -2903,64 +2986,30 @@
             "en": "I will never watch a horror movie again."
           },
           "tokens": ["ホラー", "映画", "は", "二度と", "見", "まい"],
-          "distractors": ["税金"],
-          "key": "review-464-l06"
+          "distractors": ["おんきょう"],
+          "key": "review-441-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nikuman"],
-          "jp": "肉まん",
+          "words": ["choukoku"],
+          "jp": "彫刻",
           "choices": [
             {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
+              "id": "patung ukiran",
+              "en": "sculpture"
             },
             {
-              "id": "pajak",
-              "en": "tax"
+              "id": "tutup buku keuangan",
+              "en": "settlement of accounts"
             },
             {
-              "id": "perusahaan, korporasi",
-              "en": "enterprise"
+              "id": "manajemen usaha",
+              "en": "business management"
             }
           ],
           "answer": 0,
-          "key": "review-453-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["wangan"],
-          "meaning": {
-            "id": "tepi teluk",
-            "en": "bayfront"
-          },
-          "choices": ["湾岸", "税金", "経営"],
-          "answer": 0,
-          "key": "review-461-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["chuukagai"],
-          "jp": "中華街",
-          "choices": [
-            {
-              "id": "Pecinan (Chukagai)",
-              "en": "Chinatown"
-            },
-            {
-              "id": "pajak",
-              "en": "tax"
-            },
-            {
-              "id": "penggubahan lagu",
-              "en": "music composition"
-            }
-          ],
-          "answer": 0,
-          "key": "review-463-l02"
+          "key": "review-430-l03"
         }
       ],
       "sessions": [
@@ -2969,18 +3018,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-452-l04",
-            "review-454-l02",
-            "review-460-l06",
+            "review-429-l04",
+            "review-431-l02",
+            "review-437-l06",
             "rev-write-b",
-            "review-457-l04",
-            "review-459-l02",
-            "review-464-l06",
+            "rev-match-2",
+            "review-434-l04",
+            "review-436-l02",
             "rev-write-a2",
-            "review-453-l03",
+            "review-441-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-461-l04",
-            "review-463-l02"
+            "review-430-l03"
           ]
         }
       ]

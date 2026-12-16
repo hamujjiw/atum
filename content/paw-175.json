@@ -2,8 +2,8 @@
   "id": "paw-175",
   "prev": "paw-174",
   "title": {
-    "id": "Perdebatan pasar",
-    "en": "Market debate"
+    "id": "Proyek & kerja tim",
+    "en": "Projects & teamwork"
   },
   "words": [
     {
@@ -43,6 +43,24 @@
       "spellings": ["実績"]
     },
     {
+      "key": "buntan",
+      "jp": "ぶんたん",
+      "meaning": {
+        "id": "pembagian tugas",
+        "en": "sharing tasks, allotment"
+      },
+      "spellings": ["分担"]
+    },
+    {
+      "key": "shukushou",
+      "jp": "しゅくしょう",
+      "meaning": {
+        "id": "penyusutan",
+        "en": "reduction, shrinking"
+      },
+      "spellings": ["縮小"]
+    },
+    {
       "key": "kakudai",
       "jp": "かくだい",
       "meaning": {
@@ -68,6 +86,33 @@
         "en": "results, grades"
       },
       "spellings": ["成績"]
+    },
+    {
+      "key": "renkei",
+      "jp": "れんけい",
+      "meaning": {
+        "id": "koordinasi",
+        "en": "coordination, linkage"
+      },
+      "spellings": ["連携"]
+    },
+    {
+      "key": "suikou",
+      "jp": "すいこう",
+      "meaning": {
+        "id": "pelaksanaan tugas",
+        "en": "execution, carrying out"
+      },
+      "spellings": ["遂行"]
+    },
+    {
+      "key": "tanshuku",
+      "jp": "たんしゅく",
+      "meaning": {
+        "id": "pemendekan waktu",
+        "en": "shortening"
+      },
+      "spellings": ["短縮"]
     }
   ],
   "carriers": [
@@ -130,7 +175,10 @@
           "words": ["shien", "kaisei", "jisseki"]
         },
         {
-          "words": ["sokushin"]
+          "words": ["sokushin", "buntan"]
+        },
+        {
+          "words": ["shukushou"]
         },
         {
           "pattern": "ni-motozuite",
@@ -199,19 +247,19 @@
           "kind": "write",
           "target": "ni-motozuite",
           "prompt": {
-            "id": "Katakan: berdasarkan hasil riset, kami mulai percepatan.",
-            "en": "Say: based on research results, we start promotion."
+            "id": "Katakan: berdasarkan hasil riset, kami mulai mendorong penjualan.",
+            "en": "Say: based on research results, we start sales promotion."
           },
           "accept": [
-            "^(?:けんきゅう|研究)の(?:けっか|結果)にもとづいて(?:そくしん|促進)を(?:はじめます|始めます)$"
+            "^(?:けんきゅう|研究)の(?:けっか|結果)にもとづいて(?:はんばい|販売)の(?:そくしん|促進)を(?:はじめます|始めます)$"
           ],
-          "example": "研究のけっかにもとづいて、促進を始めます",
-          "words": ["kenkyuu", "kekka", "sokushin", "hajimemasu"]
+          "example": "研究のけっかにもとづいて、販売の促進を始めます",
+          "words": ["kenkyuu", "kekka", "hanbai", "sokushin", "hajimemasu"]
         },
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["shien", "sokushin", "kaisei", "jisseki"]
+          "words": ["shien", "sokushin", "kaisei", "jisseki", "buntan", "shukushou"]
         },
         {
           "kind": "drill",
@@ -250,8 +298,8 @@
               "en": "track record"
             },
             {
-              "id": "kerugian",
-              "en": "loss"
+              "id": "defisit",
+              "en": "deficit, in the red"
             }
           ],
           "answer": 0,
@@ -272,8 +320,8 @@
               "en": "revision"
             },
             {
-              "id": "keuntungan",
-              "en": "profit"
+              "id": "distribusi barang",
+              "en": "distribution, circulation"
             }
           ],
           "answer": 0,
@@ -305,22 +353,22 @@
             "id": "Perdebatan seputar masalah pajak terus berlanjut.",
             "en": "Debate over the tax issue continues."
           },
-          "tokens": ["税金", "の", "問題", "をめぐって、", "議論", "がつづきます"],
-          "distractors": ["支援"],
+          "tokens": ["税金", "の", "問題", "をめぐって、", "議論", "がつづいています"],
+          "distractors": ["宿泊"],
           "key": "one-08-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["sonshitsu", "kaiketsu", "keikaku"],
+          "words": ["shippai", "experience", "new", "keikaku", "make-mashita"],
           "trains": "wo-fumaete",
           "meaning": {
-            "id": "Mempertimbangkan rugi, kami buat rencana solusi.",
-            "en": "Taking the loss into account, we set a solution."
+            "id": "Mempertimbangkan kegagalan, kami buat rencana baru.",
+            "en": "Taking failure into account, we made a new plan."
           },
-          "before": "損失",
-          "after": "、解決の計画をきめました",
-          "choices": ["をふまえて", "くせに", "どころか"],
+          "before": "失敗の経験",
+          "after": "、新しい計画を作りました",
+          "choices": ["をふまえて", "にくらべて", "にかぎって"],
           "answer": 0,
           "key": "one-14-l09"
         },
@@ -332,34 +380,21 @@
             "id": "revisi aturan",
             "en": "revision"
           },
-          "choices": ["改正", "じっせき", "損失"],
+          "choices": ["改正", "じっせき", "赤字"],
           "answer": 0,
           "key": "one-04-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kabushiki", "mondai", "kigyou", "giron", "begin-masu"],
+          "words": ["kabushiki", "mondai", "kigyou"],
           "trains": "wo-megutte",
           "meaning": {
-            "id": "Di perusahaan, diskusi dimulai seputar saham.",
-            "en": "Discussion starts at the enterprise over stocks."
+            "id": "Di perusahaan, pendapat terbelah seputar masalah saham.",
+            "en": "Opinions are divided at the enterprise over the stock issue."
           },
-          "tokens": [
-            "株式",
-            "の",
-            "問題",
-            "をめぐって、",
-            "企業",
-            "で",
-            "議論",
-            "が",
-            "始まります"
-          ],
-          "distractors": ["支援"],
-          "alternatives": [
-            ["株式", "の", "問題", "をめぐって、", "議論", "が", "企業", "で", "始まります"]
-          ],
+          "tokens": ["株式", "の", "問題", "をめぐって、", "企業", "でいけんがわかれています"],
+          "distractors": ["改正"],
           "key": "one-13-l06"
         },
         {
@@ -370,7 +405,7 @@
             "id": "rekam jejak",
             "en": "track record"
           },
-          "choices": ["じっせき", "改正", "利益"],
+          "choices": ["じっせき", "改正", "流通"],
           "answer": 0,
           "key": "one-06-l04"
         },
@@ -384,8 +419,8 @@
             "en": "Debate over the tax issue continues."
           },
           "before": "税金の問題",
-          "after": "、議論がつづきます",
-          "choices": ["をめぐって", "くせに", "ついでに"],
+          "after": "、議論がつづいています",
+          "choices": ["をめぐって", "にくらべて", "にそって"],
           "answer": 0,
           "key": "one-09-l09"
         },
@@ -404,8 +439,8 @@
               "en": "track record"
             },
             {
-              "id": "transaksi bisnis",
-              "en": "business transaction"
+              "id": "surplus",
+              "en": "surplus, in the black"
             }
           ],
           "answer": 0,
@@ -422,16 +457,50 @@
               "en": "promotion"
             },
             {
-              "id": "rekam jejak",
-              "en": "track record"
+              "id": "pembagian tugas",
+              "en": "sharing tasks, allotment"
             },
             {
-              "id": "keuntungan",
-              "en": "profit"
+              "id": "omzet",
+              "en": "sales, turnover"
             }
           ],
           "answer": 0,
           "key": "one-33-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["buntan"],
+          "jp": "ぶんたん",
+          "choices": [
+            {
+              "id": "pembagian tugas",
+              "en": "sharing tasks, allotment"
+            },
+            {
+              "id": "dorongan, percepatan",
+              "en": "promotion"
+            },
+            {
+              "id": "distribusi barang",
+              "en": "distribution, circulation"
+            }
+          ],
+          "answer": 0,
+          "key": "one-35-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kabushiki"],
+          "meaning": {
+            "id": "saham",
+            "en": "stock, shares"
+          },
+          "choices": ["株式", "ぶんたん", "売り上げ"],
+          "answer": 0,
+          "key": "one-52-l04"
         },
         {
           "kind": "drill",
@@ -444,28 +513,16 @@
               "en": "support"
             },
             {
-              "id": "dorongan, percepatan",
-              "en": "promotion"
+              "id": "pembagian tugas",
+              "en": "sharing tasks, allotment"
             },
             {
-              "id": "rekam jejak",
-              "en": "track record"
+              "id": "dorongan, percepatan",
+              "en": "promotion"
             }
           ],
           "answer": 0,
-          "key": "one-34-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kabushiki"],
-          "meaning": {
-            "id": "saham",
-            "en": "stock, shares"
-          },
-          "choices": ["株式", "促進", "利益"],
-          "answer": 0,
-          "key": "one-52-l04"
+          "key": "one-37-l02"
         },
         {
           "kind": "drill",
@@ -477,56 +534,111 @@
             "en": "Taking failure into account, we made a new plan."
           },
           "tokens": ["失敗", "の", "経験", "をふまえて、", "新しい", "計画", "を", "作りました"],
-          "distractors": ["契約"],
-          "key": "one-39-l06"
+          "distractors": ["横浜"],
+          "key": "one-42-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["fude", "wasureta", "tenji"],
-          "trains": "bakari-ni",
+          "type": "L04",
+          "words": ["sokushin"],
           "meaning": {
-            "id": "Hanya gara-gara lupa kuas, saya telat ke pameran.",
-            "en": "Just because I forgot my brush, I missed the show."
+            "id": "dorongan, percepatan",
+            "en": "promotion"
           },
-          "before": "筆を忘れた",
-          "after": "、展示にまにあいませんでした",
-          "choices": ["ばかりに", "たびに", "とおりに"],
+          "choices": ["促進", "ぶんたん", "売り上げ"],
           "answer": 0,
-          "key": "one-51-l09"
+          "key": "one-34-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sonshitsu", "riyuu", "shain", "speak-masu"],
-          "trains": "wo-megutte",
-          "jp": "損失の理由をめぐって、社員が話します",
+          "words": ["torihiki", "kekka", "hanbai", "keikaku", "kangaemasu"],
+          "trains": "wo-fumaete",
           "meaning": {
-            "id": "Para karyawan berdiskusi seputar alasan kerugian.",
-            "en": "Employees talk over the reason for the loss."
+            "id": "Berdasarkan hasil transaksi, saya memikirkan rencana penjualan.",
+            "en": "Based on transaction results, I think over the sales plan."
           },
-          "decoys": [
-            {
-              "id": "rekam jejak",
-              "en": "track record"
-            }
+          "tokens": [
+            "取引",
+            "の",
+            "けっか",
+            "をふまえて、",
+            "販売",
+            "の",
+            "計画",
+            "を",
+            "考えます"
           ],
-          "key": "one-40-l06j"
+          "distractors": ["ぶんたん"],
+          "key": "one-43-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["tenji", "famous", "shuumatsu", "person", "many-a"],
-          "trains": "dake-ni",
+          "type": "L04",
+          "words": ["buntan"],
           "meaning": {
-            "id": "Karena pamerannya terkenal, akhir pekan ramai.",
-            "en": "Because the exhibition is famous, weekends are full."
+            "id": "pembagian tugas",
+            "en": "sharing tasks, allotment"
           },
-          "before": "展示が有名な",
-          "after": "、週末は人が多いです",
-          "choices": ["だけに", "ついでに", "たびに"],
+          "choices": ["ぶんたん", "促進", "流通"],
           "answer": 0,
-          "key": "one-54-l09"
+          "key": "one-36-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shukushou"],
+          "jp": "しゅくしょう",
+          "choices": [
+            {
+              "id": "penyusutan",
+              "en": "reduction, shrinking"
+            },
+            {
+              "id": "pembagian tugas",
+              "en": "sharing tasks, allotment"
+            },
+            {
+              "id": "omzet",
+              "en": "sales, turnover"
+            }
+          ],
+          "answer": 0,
+          "key": "one-65-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hanbai"],
+          "meaning": {
+            "id": "penjualan",
+            "en": "sales"
+          },
+          "choices": ["販売", "しゅくしょう", "ぶんたん"],
+          "answer": 0,
+          "key": "one-82-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["jisseki"],
+          "jp": "じっせき",
+          "choices": [
+            {
+              "id": "rekam jejak",
+              "en": "track record"
+            },
+            {
+              "id": "penyusutan",
+              "en": "reduction, shrinking"
+            },
+            {
+              "id": "revisi aturan",
+              "en": "revision"
+            }
+          ],
+          "answer": 0,
+          "key": "one-83-l02"
         },
         {
           "kind": "drill",
@@ -538,13 +650,23 @@
             "en": "Based on our track record, we made a new plan."
           },
           "tokens": ["じっせき", "にもとづいて、", "新しい", "計画", "を", "作りました"],
-          "distractors": ["契約"],
-          "key": "one-65-l06"
+          "distractors": ["しゅくしょう"],
+          "key": "one-66-l06"
         },
         {
-          "key": "one-77-l05",
-          "kind": "match",
-          "words": ["kaisei", "jisseki", "sokushin"]
+          "kind": "drill",
+          "type": "L09",
+          "words": ["nikuman", "country", "like-na", "person", "many-a"],
+          "trains": "wo-towazu",
+          "meaning": {
+            "id": "Bakpao daging disukai orang tanpa memandang negara.",
+            "en": "People love steamed buns regardless of country."
+          },
+          "before": "肉まんは国",
+          "after": "好きな人が多いです",
+          "choices": ["をとわず", "にとって", "にそって"],
+          "answer": 0,
+          "key": "one-80-l09"
         },
         {
           "kind": "drill",
@@ -556,23 +678,30 @@
             "en": "Based on the revision, support details change."
           },
           "tokens": ["改正", "にもとづいて、", "支援", "の", "内容", "が", "変わります"],
-          "distractors": ["貿易"],
-          "key": "one-67-l06"
+          "distractors": ["契約"],
+          "key": "one-68-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["boueki", "yokohama", "ookiku", "kawarimasu"],
-          "trains": "wo-keiki-ni",
-          "meaning": {
-            "id": "Berawal dari perdagangan, Yokohama berubah besar.",
-            "en": "With trade as a catalyst, Yokohama changes greatly."
-          },
-          "before": "貿易",
-          "after": "、横浜は大きく変わります",
-          "choices": ["をけいきに", "くせに", "どころか"],
+          "type": "L03",
+          "words": ["kaisei"],
+          "jp": "改正",
+          "choices": [
+            {
+              "id": "revisi aturan",
+              "en": "revision"
+            },
+            {
+              "id": "penyusutan",
+              "en": "reduction, shrinking"
+            },
+            {
+              "id": "omzet",
+              "en": "sales, turnover"
+            }
+          ],
           "answer": 0,
-          "key": "one-79-l09"
+          "key": "one-81-l03"
         },
         {
           "kind": "drill",
@@ -586,123 +715,38 @@
           },
           "decoys": [
             {
-              "id": "kontrak",
-              "en": "contract"
+              "id": "penyusutan",
+              "en": "reduction, shrinking"
             }
           ],
-          "key": "one-66-l06j"
+          "key": "one-67-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kaisei"],
-          "jp": "改正",
-          "choices": [
-            {
-              "id": "revisi aturan",
-              "en": "revision"
-            },
-            {
-              "id": "dorongan, percepatan",
-              "en": "promotion"
-            },
-            {
-              "id": "transaksi bisnis",
-              "en": "business transaction"
-            }
-          ],
+          "type": "L09",
+          "words": ["keiyaku", "naiyou", "kangaemasu"],
+          "trains": "ni-saishite",
+          "meaning": {
+            "id": "Pada saat kontrak, saya pikirkan isinya baik-baik.",
+            "en": "On signing the contract, I think it over carefully."
+          },
+          "before": "契約",
+          "after": "、内容をよく考えます",
+          "choices": ["にさいして", "にくらべて", "にとって"],
           "answer": 0,
-          "key": "one-80-l03"
+          "key": "one-86-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hanbai"],
+          "words": ["sonshitsu"],
           "meaning": {
-            "id": "penjualan",
-            "en": "sales"
+            "id": "kerugian",
+            "en": "loss"
           },
-          "choices": ["販売", "促進", "じっせき"],
+          "choices": ["損失", "しゅくしょう", "支援"],
           "answer": 0,
-          "key": "one-81-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["jisseki"],
-          "jp": "じっせき",
-          "choices": [
-            {
-              "id": "rekam jejak",
-              "en": "track record"
-            },
-            {
-              "id": "dorongan, percepatan",
-              "en": "promotion"
-            },
-            {
-              "id": "tenaga andalan",
-              "en": "key strength"
-            }
-          ],
-          "answer": 0,
-          "key": "one-82-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kabushiki"],
-          "jp": "株式",
-          "choices": [
-            {
-              "id": "saham",
-              "en": "stock, shares"
-            },
-            {
-              "id": "dorongan, percepatan",
-              "en": "promotion"
-            },
-            {
-              "id": "keuntungan",
-              "en": "profit"
-            }
-          ],
-          "answer": 0,
-          "key": "one-85-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sokushin"],
-          "meaning": {
-            "id": "dorongan, percepatan",
-            "en": "promotion"
-          },
-          "choices": ["促進", "じっせき", "利益"],
-          "answer": 0,
-          "key": "one-86-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hanbai"],
-          "jp": "販売",
-          "choices": [
-            {
-              "id": "penjualan",
-              "en": "sales"
-            },
-            {
-              "id": "dorongan, percepatan",
-              "en": "promotion"
-            },
-            {
-              "id": "rekam jejak",
-              "en": "track record"
-            }
-          ],
-          "answer": 0,
-          "key": "one-87-l02"
+          "key": "one-88-l04"
         }
       ],
       "sessions": [
@@ -730,7 +774,7 @@
         {
           "cards": [
             {
-              "words": ["sokushin"]
+              "words": ["sokushin", "buntan"]
             },
             {
               "pattern": "ni-motozuite",
@@ -767,32 +811,36 @@
           ],
           "exercises": [
             "one-33-l03",
-            "one-34-l02",
-            "s1-match-1",
+            "one-35-l02",
             "one-52-l04",
+            "one-37-l02",
             "s1-write-1",
-            "one-39-l06",
+            "one-42-l06",
             "s1-write-2",
-            "one-51-l09",
-            "one-40-l06j",
-            "one-54-l09"
+            "one-34-l04",
+            "one-43-l06",
+            "one-36-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["shukushou"]
+            }
+          ],
           "exercises": [
+            "one-65-l03",
+            "s1-match-1",
+            "one-82-l04",
+            "one-83-l02",
             "s1-write-3",
-            "one-65-l06",
-            "one-77-l05",
-            "one-67-l06",
-            "one-79-l09",
-            "one-66-l06j",
-            "one-80-l03",
-            "one-81-l04",
-            "one-82-l02",
-            "one-85-l03",
-            "one-86-l04",
-            "one-87-l02"
+            "one-66-l06",
+            "one-80-l09",
+            "one-68-l06",
+            "one-81-l03",
+            "one-67-l06j",
+            "one-86-l09",
+            "one-88-l04"
           ]
         }
       ]
@@ -808,7 +856,10 @@
           "words": ["chousen", "kakudai"]
         },
         {
-          "words": ["seiseki"]
+          "words": ["seiseki", "renkei", "suikou"]
+        },
+        {
+          "words": ["tanshuku"]
         },
         {
           "pattern": "ni-kakete-wa",
@@ -829,8 +880,8 @@
             },
             {
               "pattern": "ni-kakete-wa",
-              "words": ["chousen", "kokoro", "who"],
-              "jp": "挑戦の心にかけては、だれにもまけません",
+              "words": ["kare", "chousen", "who"],
+              "jp": "彼は挑戦するきもちにかけては、だれにもまけません",
               "meaning": {
                 "id": "Soal semangat menantang, dia tak kalah dari siapa pun.",
                 "en": "In spirit of challenge, he loses to no one."
@@ -866,9 +917,11 @@
             "id": "Katakan: soal semangat menantang, dia tak kalah dari siapa pun.",
             "en": "Say: in spirit of challenge, he loses to no one."
           },
-          "accept": ["^(?:ちょうせん|挑戦)の(?:こころ|心)にかけては(?:だれ)にもまけません$"],
-          "example": "挑戦の心にかけては、だれにもまけません",
-          "words": ["chousen", "kokoro", "who"]
+          "accept": [
+            "^(?:かれ|彼)は(?:ちょうせん|挑戦)するきもちにかけては(?:だれ)にもまけません$"
+          ],
+          "example": "彼は挑戦するきもちにかけては、だれにもまけません",
+          "words": ["kare", "chousen", "who"]
         },
         {
           "key": "s2-write-3",
@@ -887,7 +940,7 @@
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["kakudai", "chousen", "seiseki"]
+          "words": ["kakudai", "chousen", "seiseki", "renkei", "suikou", "tanshuku"]
         },
         {
           "kind": "drill",
@@ -904,12 +957,12 @@
               "en": "expansion"
             },
             {
-              "id": "dorongan, percepatan",
-              "en": "promotion"
+              "id": "penyusutan",
+              "en": "reduction, shrinking"
             }
           ],
           "answer": 0,
-          "key": "two-118-l03"
+          "key": "two-113-l03"
         },
         {
           "kind": "drill",
@@ -926,17 +979,17 @@
               "en": "challenge"
             },
             {
-              "id": "dorongan, percepatan",
-              "en": "promotion"
+              "id": "penyusutan",
+              "en": "reduction, shrinking"
             }
           ],
           "answer": 0,
-          "key": "two-120-l02"
+          "key": "two-115-l02"
         },
         {
-          "key": "two-123-l05",
+          "key": "two-118-l05",
           "kind": "match",
-          "words": ["kaisei", "jisseki", "sokushin", "chousen"]
+          "words": ["sokushin", "buntan", "shukushou", "chousen"]
         },
         {
           "kind": "drill",
@@ -953,25 +1006,25 @@
               "en": "expansion"
             },
             {
-              "id": "dukungan",
-              "en": "support"
+              "id": "rekam jejak",
+              "en": "track record"
             }
           ],
           "answer": 0,
-          "key": "two-122-l02"
+          "key": "two-117-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["chousen", "kokoro", "who"],
+          "words": ["kare", "chousen", "who"],
           "trains": "ni-kakete-wa",
           "meaning": {
             "id": "Soal semangat menantang, dia tak kalah dari siapa pun.",
             "en": "In spirit of challenge, he loses to no one."
           },
-          "tokens": ["挑戦", "の", "心", "にかけては、", "だれ", "にもまけません"],
+          "tokens": ["彼", "は", "挑戦", "するきもちにかけては、", "だれ", "にもまけません"],
           "distractors": ["支援"],
-          "key": "two-119-l06"
+          "key": "two-114-l06"
         },
         {
           "kind": "drill",
@@ -981,76 +1034,66 @@
             "id": "perluasan",
             "en": "expansion"
           },
-          "choices": ["拡大", "挑戦", "促進"],
+          "choices": ["拡大", "挑戦", "しゅくしょう"],
           "answer": 0,
-          "key": "two-121-l04"
+          "key": "two-116-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hanbai"],
-          "jp": "販売",
+          "words": ["buntan"],
+          "jp": "ぶんたん",
           "choices": [
             {
-              "id": "penjualan",
-              "en": "sales"
+              "id": "pembagian tugas",
+              "en": "sharing tasks, allotment"
             },
             {
               "id": "perluasan",
               "en": "expansion"
             },
             {
-              "id": "tantangan",
-              "en": "challenge"
+              "id": "revisi aturan",
+              "en": "revision"
             }
           ],
           "answer": 0,
-          "key": "two-130-l03"
+          "key": "two-125-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["torihiki", "kekka", "hanbai", "riyuu", "kangaemasu"],
-          "trains": "wo-fumaete",
+          "words": ["sonshitsu", "riyuu", "shain"],
+          "trains": "wo-megutte",
           "meaning": {
-            "id": "Berdasarkan hasil transaksi, saya pikirkan penjualan.",
-            "en": "Based on transaction results, I review sales."
+            "id": "Para karyawan saling berdiskusi seputar alasan kerugian.",
+            "en": "Employees are discussing the reason for the loss."
           },
-          "tokens": [
-            "取引",
-            "の",
-            "けっか",
-            "をふまえて、",
-            "販売",
-            "の",
-            "理由",
-            "を",
-            "考えます"
-          ],
-          "distractors": ["挑戦"],
-          "key": "two-129-l06"
+          "tokens": ["損失", "の", "理由", "をめぐって、", "社員", "がはなしあっています"],
+          "distractors": ["改正"],
+          "key": "two-124-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sonshitsu"],
-          "jp": "損失",
+          "words": ["kabushiki"],
+          "jp": "株式",
           "choices": [
             {
-              "id": "kerugian",
-              "en": "loss"
+              "id": "saham",
+              "en": "stock, shares"
             },
             {
               "id": "perluasan",
               "en": "expansion"
             },
             {
-              "id": "dukungan",
-              "en": "support"
+              "id": "rekam jejak",
+              "en": "track record"
             }
           ],
           "answer": 0,
-          "key": "two-134-l03"
+          "key": "two-129-l03"
         },
         {
           "kind": "drill",
@@ -1063,16 +1106,60 @@
               "en": "results, grades"
             },
             {
-              "id": "perluasan",
-              "en": "expansion"
+              "id": "pelaksanaan tugas",
+              "en": "execution, carrying out"
             },
             {
-              "id": "dukungan",
-              "en": "support"
+              "id": "pembagian tugas",
+              "en": "sharing tasks, allotment"
             }
           ],
           "answer": 0,
-          "key": "two-140-l03"
+          "key": "two-135-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["renkei"],
+          "jp": "れんけい",
+          "choices": [
+            {
+              "id": "koordinasi",
+              "en": "coordination, linkage"
+            },
+            {
+              "id": "pelaksanaan tugas",
+              "en": "execution, carrying out"
+            },
+            {
+              "id": "penyusutan",
+              "en": "reduction, shrinking"
+            }
+          ],
+          "answer": 0,
+          "key": "two-137-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["suikou"],
+          "jp": "遂行",
+          "choices": [
+            {
+              "id": "pelaksanaan tugas",
+              "en": "execution, carrying out"
+            },
+            {
+              "id": "koordinasi",
+              "en": "coordination, linkage"
+            },
+            {
+              "id": "tantangan",
+              "en": "challenge"
+            }
+          ],
+          "answer": 0,
+          "key": "two-139-l03"
         },
         {
           "kind": "drill",
@@ -1082,31 +1169,9 @@
             "id": "tantangan",
             "en": "challenge"
           },
-          "choices": ["挑戦", "成績", "拡大"],
+          "choices": ["挑戦", "遂行", "れんけい"],
           "answer": 0,
           "key": "two-154-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kakudai"],
-          "jp": "拡大",
-          "choices": [
-            {
-              "id": "perluasan",
-              "en": "expansion"
-            },
-            {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
-            },
-            {
-              "id": "tantangan",
-              "en": "challenge"
-            }
-          ],
-          "answer": 0,
-          "key": "two-173-l03"
         },
         {
           "kind": "drill",
@@ -1118,43 +1183,8 @@
             "en": "When it comes to sales, he is strongest at work."
           },
           "tokens": ["営業", "にかけては、", "彼", "は", "会社", "でいちばん", "強い", "です"],
-          "distractors": ["じっせき"],
+          "distractors": ["支援"],
           "key": "two-141-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["chousen"],
-          "jp": "挑戦",
-          "choices": [
-            {
-              "id": "tantangan",
-              "en": "challenge"
-            },
-            {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
-            },
-            {
-              "id": "perluasan",
-              "en": "expansion"
-            }
-          ],
-          "answer": 0,
-          "key": "two-175-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sonshitsu", "riyuu", "shain", "speak-masu"],
-          "trains": "wo-megutte",
-          "meaning": {
-            "id": "Para karyawan berdiskusi seputar alasan kerugian.",
-            "en": "Employees talk over the reason for the loss."
-          },
-          "tokens": ["損失", "の", "理由", "をめぐって、", "社員", "が", "話します"],
-          "distractors": ["成績"],
-          "key": "two-143-l06"
         },
         {
           "kind": "drill",
@@ -1164,9 +1194,34 @@
             "id": "prestasi, nilai",
             "en": "results, grades"
           },
-          "choices": ["成績", "拡大", "支援"],
+          "choices": ["成績", "遂行", "ぶんたん"],
           "answer": 0,
-          "key": "two-156-l04"
+          "key": "two-136-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sonshitsu", "riyuu", "kaiketsu"],
+          "trains": "wo-fumaete",
+          "meaning": {
+            "id": "Mempertimbangkan alasan kerugian, kami menentukan cara penyelesaiannya.",
+            "en": "Taking the reason for the loss into account, we decided how to solve it."
+          },
+          "tokens": ["損失", "の", "理由", "をふまえて、", "解決", "のほうほうをきめました"],
+          "distractors": ["成績"],
+          "key": "two-143-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["renkei"],
+          "meaning": {
+            "id": "koordinasi",
+            "en": "coordination, linkage"
+          },
+          "choices": ["れんけい", "遂行", "しゅくしょう"],
+          "answer": 0,
+          "key": "two-138-l04"
         },
         {
           "kind": "drill",
@@ -1180,8 +1235,8 @@
           },
           "decoys": [
             {
-              "id": "rekam jejak",
-              "en": "track record"
+              "id": "dukungan",
+              "en": "support"
             }
           ],
           "key": "two-142-l06j"
@@ -1189,50 +1244,14 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sonshitsu"],
+          "words": ["suikou"],
           "meaning": {
-            "id": "kerugian",
-            "en": "loss"
+            "id": "pelaksanaan tugas",
+            "en": "execution, carrying out"
           },
-          "choices": ["損失", "成績", "改正"],
+          "choices": ["遂行", "れんけい", "挑戦"],
           "answer": 0,
-          "key": "two-158-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["chousen", "kokoro", "who"],
-          "trains": "ni-kakete-wa",
-          "jp": "挑戦の心にかけては、だれにもまけません",
-          "meaning": {
-            "id": "Soal semangat menantang, dia tak kalah dari siapa pun.",
-            "en": "In spirit of challenge, he loses to no one."
-          },
-          "decoys": [
-            {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
-            }
-          ],
-          "key": "two-144-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sonshitsu", "kaiketsu", "keikaku"],
-          "trains": "wo-fumaete",
-          "meaning": {
-            "id": "Mempertimbangkan rugi, kami buat rencana solusi.",
-            "en": "Taking the loss into account, we set a solution."
-          },
-          "tokens": ["損失", "をふまえて、", "解決", "の", "計画", "をきめました"],
-          "distractors": ["成績"],
-          "key": "two-176-l06"
-        },
-        {
-          "key": "two-188-l05",
-          "kind": "match",
-          "words": ["chousen", "kakudai", "seiseki", "kabushiki"]
+          "key": "two-140-l04"
         },
         {
           "kind": "drill",
@@ -1246,33 +1265,67 @@
           },
           "decoys": [
             {
-              "id": "Yokohama",
-              "en": "Yokohama"
+              "id": "rekam jejak",
+              "en": "track record"
             }
           ],
-          "key": "two-177-l06j"
+          "key": "two-144-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["torihiki"],
-          "jp": "取引",
+          "words": ["tanshuku"],
+          "jp": "たんしゅく",
           "choices": [
             {
-              "id": "transaksi bisnis",
-              "en": "business transaction"
+              "id": "pemendekan waktu",
+              "en": "shortening"
+            },
+            {
+              "id": "pelaksanaan tugas",
+              "en": "execution, carrying out"
             },
             {
               "id": "prestasi, nilai",
               "en": "results, grades"
-            },
-            {
-              "id": "perluasan",
-              "en": "expansion"
             }
           ],
           "answer": 0,
-          "key": "two-190-l03"
+          "key": "two-165-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hanbai"],
+          "jp": "販売",
+          "choices": [
+            {
+              "id": "penjualan",
+              "en": "sales"
+            },
+            {
+              "id": "pemendekan waktu",
+              "en": "shortening"
+            },
+            {
+              "id": "pelaksanaan tugas",
+              "en": "execution, carrying out"
+            }
+          ],
+          "answer": 0,
+          "key": "two-182-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["juyou"],
+          "meaning": {
+            "id": "permintaan pasar",
+            "en": "demand"
+          },
+          "choices": ["じゅよう", "たんしゅく", "挑戦"],
+          "answer": 0,
+          "key": "two-186-l04"
         },
         {
           "kind": "drill",
@@ -1285,137 +1338,157 @@
           },
           "tokens": ["あかれんが", "の", "倉庫", "は", "建物", "からして", "芸術", "のようです"],
           "distractors": ["挑戦"],
-          "key": "two-178-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sonshitsu"],
-          "jp": "損失",
-          "choices": [
-            {
-              "id": "kerugian",
-              "en": "loss"
-            },
-            {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
-            },
-            {
-              "id": "revisi aturan",
-              "en": "revision"
-            }
-          ],
-          "answer": 0,
-          "key": "two-192-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sonshitsu", "kaiketsu", "keikaku"],
-          "trains": "wo-fumaete",
-          "jp": "損失をふまえて、解決の計画をきめました",
-          "meaning": {
-            "id": "Mempertimbangkan rugi, kami buat rencana solusi.",
-            "en": "Taking the loss into account, we set a solution."
-          },
-          "decoys": [
-            {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
-            }
-          ],
-          "key": "two-179-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["torihiki"],
-          "meaning": {
-            "id": "transaksi bisnis",
-            "en": "business transaction"
-          },
-          "choices": ["取引", "成績", "拡大"],
-          "answer": 0,
-          "key": "two-191-l04"
+          "key": "two-166-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["rieki"],
-          "jp": "利益",
+          "words": ["kakudai"],
+          "jp": "拡大",
           "choices": [
-            {
-              "id": "keuntungan",
-              "en": "profit"
-            },
-            {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
-            },
-            {
-              "id": "tantangan",
-              "en": "challenge"
-            }
-          ],
-          "answer": 0,
-          "key": "two-195-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["seiseki"],
-          "jp": "成績",
-          "choices": [
-            {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
-            },
             {
               "id": "perluasan",
               "en": "expansion"
             },
             {
-              "id": "dukungan",
-              "en": "support"
+              "id": "pemendekan waktu",
+              "en": "shortening"
+            },
+            {
+              "id": "pelaksanaan tugas",
+              "en": "execution, carrying out"
             }
           ],
           "answer": 0,
-          "key": "two-197-l02"
+          "key": "two-185-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kare", "sakkyoku", "ensou", "sound-n", "subarashii"],
+          "trains": "kara-shite",
+          "meaning": {
+            "id": "Lagu gubahannya dari bunyi permainannya saja sudah luar biasa.",
+            "en": "Even from the performance sound, the piece he composed is great."
+          },
+          "tokens": [
+            "彼",
+            "が",
+            "作曲",
+            "したきょくは",
+            "演奏",
+            "の",
+            "音",
+            "からして",
+            "すばらしい",
+            "です"
+          ],
+          "distractors": ["遂行"],
+          "key": "two-167-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["senryoku"],
+          "words": ["tanshuku"],
           "meaning": {
-            "id": "tenaga andalan",
-            "en": "key strength"
+            "id": "pemendekan waktu",
+            "en": "shortening"
           },
-          "choices": ["戦力", "成績", "拡大"],
+          "choices": ["たんしゅく", "遂行", "成績"],
           "answer": 0,
-          "key": "two-201-l04"
+          "key": "two-181-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kigyou", "keiei", "kangaeru-v", "experience", "taisetsu", "think-masu"],
+          "trains": "ni-tsukete",
+          "meaning": {
+            "id": "Tiap pikirkan manajemen, pengalaman terasa penting.",
+            "en": "Whenever thinking of management, experience matters."
+          },
+          "tokens": [
+            "企業",
+            "の",
+            "経営",
+            "を",
+            "考える",
+            "につけて、",
+            "経験",
+            "が",
+            "大切",
+            "だと",
+            "思います"
+          ],
+          "distractors": ["成績"],
+          "key": "two-168-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["chousen"],
+          "jp": "挑戦",
+          "choices": [
+            {
+              "id": "tantangan",
+              "en": "challenge"
+            },
+            {
+              "id": "pemendekan waktu",
+              "en": "shortening"
+            },
+            {
+              "id": "pelaksanaan tugas",
+              "en": "execution, carrying out"
+            }
+          ],
+          "answer": 0,
+          "key": "two-187-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["zeikin", "news-n", "listen-v", "keizai", "naru-masu"],
+          "trains": "ni-tsukete",
+          "meaning": {
+            "id": "Tiap dengar berita pajak, saya jadi khawatir soal ekonomi.",
+            "en": "Whenever I hear tax news, I grow worried about the economy."
+          },
+          "tokens": [
+            "税金",
+            "の",
+            "ニュース",
+            "を",
+            "聞く",
+            "につけて、",
+            "経済",
+            "がしんぱいに",
+            "なります"
+          ],
+          "distractors": ["たんしゅく"],
+          "key": "two-169-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["geijutsu"],
-          "jp": "芸術",
+          "words": ["hanbai"],
+          "jp": "販売",
           "choices": [
             {
-              "id": "seni rupa",
-              "en": "art"
+              "id": "penjualan",
+              "en": "sales"
             },
             {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
+              "id": "pemendekan waktu",
+              "en": "shortening"
             },
             {
-              "id": "tantangan",
-              "en": "challenge"
+              "id": "pelaksanaan tugas",
+              "en": "execution, carrying out"
             }
           ],
           "answer": 0,
-          "key": "two-204-l03"
+          "key": "two-180-l03"
         }
       ],
       "sessions": [
@@ -1443,8 +1516,8 @@
                 },
                 {
                   "pattern": "ni-kakete-wa",
-                  "words": ["chousen", "kokoro", "who"],
-                  "jp": "挑戦の心にかけては、だれにもまけません",
+                  "words": ["kare", "chousen", "who"],
+                  "jp": "彼は挑戦するきもちにかけては、だれにもまけません",
                   "meaning": {
                     "id": "Soal semangat menantang, dia tak kalah dari siapa pun.",
                     "en": "In spirit of challenge, he loses to no one."
@@ -1458,55 +1531,59 @@
             }
           ],
           "exercises": [
-            "two-118-l03",
-            "two-120-l02",
-            "two-123-l05",
-            "two-122-l02",
+            "two-113-l03",
+            "two-115-l02",
+            "two-118-l05",
+            "two-117-l02",
             "s2-write-1",
-            "two-119-l06",
-            "two-121-l04",
-            "two-130-l03",
-            "two-129-l06",
+            "two-114-l06",
+            "two-116-l04",
+            "two-125-l03",
+            "two-124-l06",
             "s2-write-2",
-            "two-134-l03"
+            "two-129-l03"
           ]
         },
         {
           "cards": [
             {
-              "words": ["seiseki"]
+              "words": ["seiseki", "renkei", "suikou"]
             }
           ],
           "exercises": [
-            "two-140-l03",
-            "s2-match-1",
+            "two-135-l03",
+            "two-137-l02",
+            "two-139-l03",
             "two-154-l04",
-            "two-173-l03",
             "s2-write-3",
             "two-141-l06",
-            "two-175-l02",
+            "two-136-l04",
             "two-143-l06",
-            "two-156-l04",
+            "two-138-l04",
             "two-142-l06j",
-            "two-158-l04",
+            "two-140-l04",
             "two-144-l06j"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["tanshuku"]
+            }
+          ],
           "exercises": [
-            "two-176-l06",
-            "two-188-l05",
-            "two-177-l06j",
-            "two-190-l03",
-            "two-178-l06",
-            "two-192-l02",
-            "two-179-l06j",
-            "two-191-l04",
-            "two-195-l03",
-            "two-197-l02",
-            "two-201-l04",
-            "two-204-l03"
+            "two-165-l03",
+            "s2-match-1",
+            "two-182-l02",
+            "two-186-l04",
+            "two-166-l06",
+            "two-185-l03",
+            "two-167-l06",
+            "two-181-l04",
+            "two-168-l06",
+            "two-187-l02",
+            "two-169-l06",
+            "two-180-l03"
           ]
         }
       ]
@@ -1575,14 +1652,14 @@
           "kind": "write",
           "target": "ni-motozuite",
           "prompt": {
-            "id": "Katakan: berdasarkan hasil riset, kami mulai percepatan.",
-            "en": "Say: based on research results, we start promotion."
+            "id": "Katakan: berdasarkan hasil riset, kami mulai mendorong penjualan.",
+            "en": "Say: based on research results, we start sales promotion."
           },
           "accept": [
-            "^(?:けんきゅう|研究)の(?:けっか|結果)にもとづいて(?:そくしん|促進)を(?:はじめます|始めます)$"
+            "^(?:けんきゅう|研究)の(?:けっか|結果)にもとづいて(?:はんばい|販売)の(?:そくしん|促進)を(?:はじめます|始めます)$"
           ],
-          "example": "研究のけっかにもとづいて、促進を始めます",
-          "words": ["kenkyuu", "kekka", "sokushin", "hajimemasu"]
+          "example": "研究のけっかにもとづいて、販売の促進を始めます",
+          "words": ["kenkyuu", "kekka", "hanbai", "sokushin", "hajimemasu"]
         },
         {
           "key": "s3-write-b",
@@ -1606,99 +1683,16 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["torihiki"],
-          "jp": "取引",
+          "words": ["shukushou"],
+          "jp": "しゅくしょう",
           "choices": [
             {
-              "id": "transaksi bisnis",
-              "en": "business transaction"
+              "id": "penyusutan",
+              "en": "reduction, shrinking"
             },
             {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
-            },
-            {
-              "id": "perluasan",
-              "en": "expansion"
-            }
-          ],
-          "answer": 0,
-          "key": "three-234-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["rieki"],
-          "meaning": {
-            "id": "keuntungan",
-            "en": "profit"
-          },
-          "choices": ["利益", "成績", "挑戦"],
-          "answer": 0,
-          "key": "three-249-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kare", "sakkyoku", "ensou", "sound-n", "subarashii"],
-          "trains": "kara-shite",
-          "meaning": {
-            "id": "Lagunya dari bunyi permainannya saja luar biasa.",
-            "en": "Even from the performance sound, his piece is great."
-          },
-          "tokens": [
-            "彼",
-            "の",
-            "作曲",
-            "は",
-            "演奏",
-            "の",
-            "音",
-            "からして",
-            "すばらしい",
-            "です"
-          ],
-          "distractors": ["促進"],
-          "key": "three-232-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["choukoku", "fude", "color", "tokubetsu"],
-          "trains": "kara-shite",
-          "meaning": {
-            "id": "Ukiran itu dari warna kuasnya saja sudah istimewa.",
-            "en": "Judging even from brush colors, it looks special."
-          },
-          "tokens": ["彫刻", "は", "筆", "の", "色", "からして", "特別", "です"],
-          "distractors": ["挑戦"],
-          "key": "three-241-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["geijutsu"],
-          "meaning": {
-            "id": "seni rupa",
-            "en": "art"
-          },
-          "choices": ["芸術", "成績", "挑戦"],
-          "answer": 0,
-          "key": "three-265-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["rieki"],
-          "jp": "利益",
-          "choices": [
-            {
-              "id": "keuntungan",
-              "en": "profit"
-            },
-            {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
+              "id": "pemendekan waktu",
+              "en": "shortening"
             },
             {
               "id": "tantangan",
@@ -1706,101 +1700,32 @@
             }
           ],
           "answer": 0,
-          "key": "three-287-l02"
+          "key": "three-218-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kigyou", "keiei", "kangaeru-v", "experience", "taisetsu", "think-masu"],
-          "trains": "ni-tsukete",
+          "words": ["choukoku", "tokubetsu"],
+          "trains": "kara-shite",
           "meaning": {
-            "id": "Tiap pikirkan manajemen, pengalaman terasa penting.",
-            "en": "Whenever thinking of management, experience matters."
+            "id": "Ukiran itu dari bentuknya saja sudah istimewa.",
+            "en": "Judging even from its shape, the sculpture is special."
           },
-          "tokens": [
-            "企業",
-            "の",
-            "経営",
-            "を",
-            "考える",
-            "につけて、",
-            "経験",
-            "が",
-            "大切",
-            "だと",
-            "思います"
-          ],
-          "distractors": ["じっせき"],
-          "key": "three-252-l06"
+          "tokens": ["彫刻", "はかたちからして", "特別", "です"],
+          "distractors": ["促進"],
+          "key": "three-216-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ensou"],
+          "words": ["shukushou"],
           "meaning": {
-            "id": "pertunjukan musik",
-            "en": "musical performance"
+            "id": "penyusutan",
+            "en": "reduction, shrinking"
           },
-          "choices": ["演奏", "成績", "改正"],
+          "choices": ["しゅくしょう", "たんしゅく", "挑戦"],
           "answer": 0,
-          "key": "three-267-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["zeikin", "news-n", "listen-v", "keizai", "shirabemasu"],
-          "trains": "ni-tsukete",
-          "meaning": {
-            "id": "Tiap dengar berita pajak, saya memeriksa ekonomi.",
-            "en": "Whenever I hear tax news, I check the economy."
-          },
-          "tokens": [
-            "税金",
-            "の",
-            "ニュース",
-            "を",
-            "聞く",
-            "につけて、",
-            "経済",
-            "を",
-            "調べます"
-          ],
-          "distractors": ["拡大"],
-          "key": "three-253-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shien"],
-          "jp": "支援",
-          "choices": ["支援", "成績", "拡大"],
-          "answer": 0,
-          "key": "three-288-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokohama", "sea", "watch-v", "family", "think-masu"],
-          "trains": "ni-tsukete",
-          "meaning": {
-            "id": "Tiap melihat laut Yokohama, saya teringat keluarga.",
-            "en": "Whenever I see Yokohama sea, I think of my family."
-          },
-          "tokens": ["横浜", "の", "海", "を", "見る", "につけて、", "かぞく", "を", "思います"],
-          "distractors": ["じっせき"],
-          "key": "three-254-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sakkyoku"],
-          "meaning": {
-            "id": "penggubahan lagu",
-            "en": "music composition"
-          },
-          "choices": ["作曲", "成績", "拡大"],
-          "answer": 0,
-          "key": "three-269-l04"
+          "key": "three-233-l04"
         },
         {
           "kind": "drill",
@@ -1824,29 +1749,76 @@
             "です"
           ],
           "distractors": ["改正"],
-          "key": "three-255-l06"
+          "key": "three-222-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["senryoku"],
-          "jp": "戦力",
+          "type": "L04",
+          "words": ["kyoukyuu"],
+          "meaning": {
+            "id": "pasokan",
+            "en": "supply"
+          },
+          "choices": ["供給", "たんしゅく", "遂行"],
+          "answer": 0,
+          "key": "three-249-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["seiseki"],
+          "jp": "成績",
           "choices": [
-            {
-              "id": "tenaga andalan",
-              "en": "key strength"
-            },
             {
               "id": "prestasi, nilai",
               "en": "results, grades"
             },
             {
-              "id": "perluasan",
-              "en": "expansion"
+              "id": "pemendekan waktu",
+              "en": "shortening"
+            },
+            {
+              "id": "penyusutan",
+              "en": "reduction, shrinking"
             }
           ],
           "answer": 0,
-          "key": "three-285-l03"
+          "key": "three-271-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokohama", "sea", "watch-v", "family", "omoidashimasu"],
+          "trains": "ni-tsukete",
+          "meaning": {
+            "id": "Tiap melihat laut Yokohama, saya teringat keluarga.",
+            "en": "Whenever I see the Yokohama sea, I think of my family."
+          },
+          "tokens": [
+            "横浜",
+            "の",
+            "海",
+            "を",
+            "見る",
+            "につけて、",
+            "かぞく",
+            "を",
+            "思い出します"
+          ],
+          "distractors": ["促進"],
+          "key": "three-236-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shouhizei"],
+          "meaning": {
+            "id": "pajak konsumsi",
+            "en": "consumption tax"
+          },
+          "choices": ["消費税", "たんしゅく", "挑戦"],
+          "answer": 0,
+          "key": "three-251-l04"
         },
         {
           "kind": "drill",
@@ -1854,12 +1826,12 @@
           "words": ["tenrankai", "doryoku", "big", "kandou"],
           "trains": "dake-ni",
           "meaning": {
-            "id": "Karena usaha pameran besar, rasa harunya pun besar.",
-            "en": "Because exhibition effort was huge, emotion is huge."
+            "id": "Karena usaha untuk pameran besar, rasa harunya pun besar.",
+            "en": "Because the effort for the exhibition was huge, the emotion is huge."
           },
           "tokens": [
             "てんらんかい",
-            "の",
+            "のための",
             "努力",
             "が",
             "大きい",
@@ -1869,55 +1841,42 @@
             "大きい",
             "です"
           ],
-          "distractors": ["じっせき"],
-          "key": "three-290-l06"
+          "distractors": ["支援"],
+          "key": "three-237-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["ensou"],
-          "jp": "演奏",
-          "choices": [
-            {
-              "id": "pertunjukan musik",
-              "en": "musical performance"
-            },
-            {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
-            },
-            {
-              "id": "revisi aturan",
-              "en": "revision"
-            }
-          ],
+          "type": "L02",
+          "words": ["shien"],
+          "jp": "支援",
+          "choices": ["支援", "たんしゅく", "遂行"],
           "answer": 0,
-          "key": "three-303-l03"
+          "key": "three-272-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["fude", "wasureta", "tenji"],
+          "words": ["fude", "wasureta", "class-n"],
           "trains": "bakari-ni",
           "meaning": {
-            "id": "Hanya gara-gara lupa kuas, saya telat ke pameran.",
-            "en": "Just because I forgot my brush, I missed the show."
+            "id": "Hanya gara-gara lupa kuas, saya telat masuk kelas.",
+            "en": "Just because I forgot my brush, I was late for class."
           },
-          "tokens": ["筆", "を", "忘れた", "ばかりに、", "展示", "にまにあいませんでした"],
-          "distractors": ["挑戦"],
-          "key": "three-291-l06"
+          "tokens": ["筆", "を", "忘れた", "ばかりに、", "授業", "にまにあいませんでした"],
+          "distractors": ["ぶんたん"],
+          "key": "three-238-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kigyou"],
+          "words": ["torihiki"],
           "meaning": {
-            "id": "perusahaan, korporasi",
-            "en": "enterprise"
+            "id": "transaksi bisnis",
+            "en": "business transaction"
           },
-          "choices": ["企業", "成績", "促進"],
+          "choices": ["取引", "たんしゅく", "遂行"],
           "answer": 0,
-          "key": "three-304-l04"
+          "key": "three-253-l04"
         },
         {
           "kind": "drill",
@@ -1929,30 +1888,30 @@
             "en": "Just because I forgot my ticket, I couldn't enter."
           },
           "tokens": ["きっぷ", "を", "忘れた", "ばかりに、", "劇場", "にはいれませんでした"],
-          "distractors": ["拡大"],
-          "key": "three-292-l06"
+          "distractors": ["しゅくしょう"],
+          "key": "three-239-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["senryoku"],
-          "jp": "戦力",
+          "type": "L03",
+          "words": ["renkei"],
+          "jp": "れんけい",
           "choices": [
             {
-              "id": "tenaga andalan",
-              "en": "key strength"
+              "id": "koordinasi",
+              "en": "coordination, linkage"
             },
             {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
+              "id": "pemendekan waktu",
+              "en": "shortening"
             },
             {
-              "id": "perluasan",
-              "en": "expansion"
+              "id": "tantangan",
+              "en": "challenge"
             }
           ],
           "answer": 0,
-          "key": "three-305-l02"
+          "key": "three-269-l03"
         },
         {
           "kind": "drill",
@@ -1965,55 +1924,21 @@
           },
           "tokens": ["展示", "が", "有名", "なだけに、", "週末", "は", "人", "が", "多い", "です"],
           "distractors": ["改正"],
-          "key": "three-293-l06"
+          "key": "three-274-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sakkyoku"],
-          "jp": "作曲",
+          "words": ["sonshitsu"],
+          "jp": "損失",
           "choices": [
             {
-              "id": "penggubahan lagu",
-              "en": "music composition"
+              "id": "kerugian",
+              "en": "loss"
             },
             {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
-            },
-            {
-              "id": "perluasan",
-              "en": "expansion"
-            }
-          ],
-          "answer": 0,
-          "key": "three-307-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["keiei"],
-          "meaning": {
-            "id": "manajemen usaha",
-            "en": "business management"
-          },
-          "choices": ["経営", "成績", "挑戦"],
-          "answer": 0,
-          "key": "three-308-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["geijutsu"],
-          "jp": "芸術",
-          "choices": [
-            {
-              "id": "seni rupa",
-              "en": "art"
-            },
-            {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
+              "id": "pemendekan waktu",
+              "en": "shortening"
             },
             {
               "id": "tantangan",
@@ -2021,41 +1946,181 @@
             }
           ],
           "answer": 0,
-          "key": "three-309-l02"
+          "key": "three-287-l03"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kigyou"],
-          "jp": "企業",
-          "choices": [
-            {
-              "id": "perusahaan, korporasi",
-              "en": "enterprise"
-            },
-            {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
-            },
-            {
-              "id": "dorongan, percepatan",
-              "en": "promotion"
-            }
-          ],
-          "answer": 0,
-          "key": "three-311-l03"
+          "type": "L06",
+          "words": ["choukoku", "watch-v", "camera"],
+          "trains": "bakari-ni",
+          "meaning": {
+            "id": "Gara-gara buru-buru lihat ukiran, saya lupa kamera.",
+            "en": "Rushing to view the sculpture, I forgot my camera."
+          },
+          "tokens": ["彫刻", "を", "見る", "のをいそいだばかりに、", "カメラ", "をわすれました"],
+          "distractors": ["改正"],
+          "key": "three-275-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["zeikin"],
+          "words": ["rieki"],
           "meaning": {
-            "id": "pajak",
-            "en": "tax"
+            "id": "keuntungan",
+            "en": "profit"
           },
-          "choices": ["税金", "成績", "挑戦"],
+          "choices": ["利益", "たんしゅく", "れんけい"],
           "answer": 0,
-          "key": "three-312-l04"
+          "key": "three-288-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["chuukagai", "kaori", "food", "hinshitsu", "subarashii"],
+          "trains": "wa-motoyori",
+          "meaning": {
+            "id": "Di Pecinan, bukan hanya aromanya, kualitas makanannya juga luar biasa.",
+            "en": "In Chinatown, not only the aroma, but the food quality is wonderful too."
+          },
+          "tokens": [
+            "中華街",
+            "では、",
+            "香り",
+            "はもとより",
+            "食べ物",
+            "の",
+            "品質",
+            "も",
+            "すばらしい",
+            "です"
+          ],
+          "distractors": ["改正"],
+          "key": "three-276-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["suikou"],
+          "jp": "遂行",
+          "choices": [
+            {
+              "id": "pelaksanaan tugas",
+              "en": "execution, carrying out"
+            },
+            {
+              "id": "pemendekan waktu",
+              "en": "shortening"
+            },
+            {
+              "id": "perluasan",
+              "en": "expansion"
+            }
+          ],
+          "answer": 0,
+          "key": "three-289-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shokuzai", "musu", "yaku", "taisetsu"],
+          "trains": "wa-motoyori",
+          "meaning": {
+            "id": "Bukan hanya bahan, cara kukus atau panggang penting.",
+            "en": "Not only ingredients, steaming or grilling matters."
+          },
+          "tokens": ["しょくざい", "はもとより、", "蒸す", "か", "焼く", "かも", "大切", "です"],
+          "distractors": ["促進"],
+          "key": "three-277-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["juyou"],
+          "jp": "じゅよう",
+          "choices": [
+            {
+              "id": "permintaan pasar",
+              "en": "demand"
+            },
+            {
+              "id": "pemendekan waktu",
+              "en": "shortening"
+            },
+            {
+              "id": "tantangan",
+              "en": "challenge"
+            }
+          ],
+          "answer": 0,
+          "key": "three-291-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["senryoku"],
+          "meaning": {
+            "id": "tenaga andalan",
+            "en": "key strength"
+          },
+          "choices": ["戦力", "たんしゅく", "遂行"],
+          "answer": 0,
+          "key": "three-292-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tanshuku"],
+          "jp": "たんしゅく",
+          "choices": [
+            {
+              "id": "pemendekan waktu",
+              "en": "shortening"
+            },
+            {
+              "id": "pelaksanaan tugas",
+              "en": "execution, carrying out"
+            },
+            {
+              "id": "prestasi, nilai",
+              "en": "results, grades"
+            }
+          ],
+          "answer": 0,
+          "key": "three-293-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kyoukyuu"],
+          "jp": "供給",
+          "choices": [
+            {
+              "id": "pasokan",
+              "en": "supply"
+            },
+            {
+              "id": "pemendekan waktu",
+              "en": "shortening"
+            },
+            {
+              "id": "pelaksanaan tugas",
+              "en": "execution, carrying out"
+            }
+          ],
+          "answer": 0,
+          "key": "three-295-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["akaji"],
+          "meaning": {
+            "id": "defisit",
+            "en": "deficit, in the red"
+          },
+          "choices": ["赤字", "たんしゅく", "拡大"],
+          "answer": 0,
+          "key": "three-296-l04"
         }
       ],
       "sessions": [
@@ -2074,14 +2139,14 @@
           "exercises": [
             "s3-carrier-協",
             "s3-match-1",
-            "three-234-l02",
-            "three-249-l04",
-            "s3-write-a",
+            "three-218-l02",
             "s3-carrier-援",
-            "three-232-l06",
+            "s3-write-a",
+            "three-216-l06",
+            "three-233-l04",
             "s3-carrier-促",
             "s3-write-b",
-            "three-241-l06"
+            "three-222-l06"
           ]
         },
         {
@@ -2095,34 +2160,34 @@
           ],
           "exercises": [
             "s3-carrier-改",
-            "three-265-l04",
-            "three-287-l02",
+            "three-249-l04",
+            "three-271-l02",
             "s3-carrier-拡",
-            "three-252-l06",
-            "three-267-l04",
-            "three-253-l06",
-            "three-288-l02j",
-            "three-254-l06",
-            "three-269-l04",
-            "three-255-l06",
-            "three-285-l03"
+            "three-236-l06",
+            "three-251-l04",
+            "three-237-l06",
+            "three-272-l02j",
+            "three-238-l06",
+            "three-253-l04",
+            "three-239-l06",
+            "three-269-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-290-l06",
-            "three-303-l03",
-            "three-291-l06",
-            "three-304-l04",
-            "three-292-l06",
-            "three-305-l02",
-            "three-293-l06",
-            "three-307-l03",
-            "three-308-l04",
-            "three-309-l02",
-            "three-311-l03",
-            "three-312-l04"
+            "three-274-l06",
+            "three-287-l03",
+            "three-275-l06",
+            "three-288-l04",
+            "three-276-l06",
+            "three-289-l02",
+            "three-277-l06",
+            "three-291-l03",
+            "three-292-l04",
+            "three-293-l02",
+            "three-295-l03",
+            "three-296-l04"
           ]
         }
       ]
@@ -2185,198 +2250,16 @@
             "id": "Katakan: soal semangat menantang, dia tak kalah dari siapa pun.",
             "en": "Say: in spirit of challenge, he loses to no one."
           },
-          "accept": ["^(?:ちょうせん|挑戦)の(?:こころ|心)にかけては(?:だれ)にもまけません$"],
-          "example": "挑戦の心にかけては、だれにもまけません",
-          "words": ["chousen", "kokoro", "who"]
+          "accept": [
+            "^(?:かれ|彼)は(?:ちょうせん|挑戦)するきもちにかけては(?:だれ)にもまけません$"
+          ],
+          "example": "彼は挑戦するきもちにかけては、だれにもまけません",
+          "words": ["kare", "chousen", "who"]
         },
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["kakudai", "chousen", "seiseki"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["choukoku", "watch-v", "fude"],
-          "trains": "bakari-ni",
-          "meaning": {
-            "id": "Gara-gara buru-buru lihat ukiran, saya lupa kuas.",
-            "en": "Rushing to view the sculpture, I forgot my brush."
-          },
-          "tokens": ["彫刻", "を", "見る", "のをいそいだばかりに、", "筆", "をわすれました"],
-          "distractors": ["支援"],
-          "key": "four-346-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ensou"],
-          "jp": "演奏",
-          "choices": [
-            {
-              "id": "pertunjukan musik",
-              "en": "musical performance"
-            },
-            {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
-            },
-            {
-              "id": "revisi aturan",
-              "en": "revision"
-            }
-          ],
-          "answer": 0,
-          "key": "four-348-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["souko"],
-          "meaning": {
-            "id": "gudang",
-            "en": "warehouse"
-          },
-          "choices": ["倉庫", "成績", "拡大"],
-          "answer": 0,
-          "key": "four-366-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["chuukagai", "kaori", "food", "hinshitsu", "subarashii"],
-          "trains": "wa-motoyori",
-          "meaning": {
-            "id": "Pecinan bukan hanya harum, kualitasnya juga hebat.",
-            "en": "Chinatown has great aroma and wonderful food too."
-          },
-          "tokens": [
-            "中華街",
-            "は",
-            "香り",
-            "はもとより",
-            "食べ物",
-            "の",
-            "品質",
-            "も",
-            "すばらしい",
-            "です"
-          ],
-          "distractors": ["拡大"],
-          "key": "four-349-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sakkyoku"],
-          "jp": "作曲",
-          "choices": [
-            {
-              "id": "penggubahan lagu",
-              "en": "music composition"
-            },
-            {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
-            },
-            {
-              "id": "perluasan",
-              "en": "expansion"
-            }
-          ],
-          "answer": 0,
-          "key": "four-351-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["keiei"],
-          "jp": "経営",
-          "choices": [
-            {
-              "id": "manajemen usaha",
-              "en": "business management"
-            },
-            {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
-            },
-            {
-              "id": "tantangan",
-              "en": "challenge"
-            }
-          ],
-          "answer": 0,
-          "key": "four-347-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shokuzai", "musu", "yaku", "taisetsu"],
-          "trains": "wa-motoyori",
-          "meaning": {
-            "id": "Bukan hanya bahan, cara kukus atau panggang penting.",
-            "en": "Not only ingredients, steaming or grilling matters."
-          },
-          "tokens": ["しょくざい", "はもとより、", "蒸す", "か", "焼く", "かも", "大切", "です"],
-          "distractors": ["促進"],
-          "key": "four-369-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["akarenga"],
-          "meaning": {
-            "id": "bata merah",
-            "en": "red brick"
-          },
-          "choices": ["あかれんが", "成績", "改正"],
-          "answer": 0,
-          "key": "four-370-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["zeikin"],
-          "jp": "税金",
-          "choices": [
-            {
-              "id": "pajak",
-              "en": "tax"
-            },
-            {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
-            },
-            {
-              "id": "tantangan",
-              "en": "challenge"
-            }
-          ],
-          "answer": 0,
-          "key": "four-392-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kigyou"],
-          "jp": "企業",
-          "choices": [
-            {
-              "id": "perusahaan, korporasi",
-              "en": "enterprise"
-            },
-            {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
-            },
-            {
-              "id": "dorongan, percepatan",
-              "en": "promotion"
-            }
-          ],
-          "answer": 0,
-          "key": "four-394-l02"
+          "words": ["seiseki", "renkei", "suikou", "tanshuku"]
         },
         {
           "kind": "drill",
@@ -2389,100 +2272,21 @@
           },
           "tokens": ["本場", "の", "料理屋", "だけあって、", "香り", "が", "すばらしい", "です"],
           "distractors": ["改正"],
-          "key": "four-371-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tenrankai"],
-          "meaning": {
-            "id": "pameran seni",
-            "en": "art exhibition"
-          },
-          "choices": ["てんらんかい", "成績", "改正"],
-          "answer": 0,
-          "key": "four-372-l04"
+          "key": "four-327-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kaisei"],
-          "jp": "改正",
-          "choices": ["改正", "成績", "支援"],
-          "answer": 0,
-          "key": "four-395-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["souko"],
-          "jp": "倉庫",
+          "words": ["sonshitsu"],
+          "jp": "損失",
           "choices": [
             {
-              "id": "gudang",
-              "en": "warehouse"
+              "id": "kerugian",
+              "en": "loss"
             },
             {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
-            },
-            {
-              "id": "perluasan",
-              "en": "expansion"
-            }
-          ],
-          "answer": 0,
-          "key": "four-397-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["honba", "shokuzai", "use-v", "nikuman", "delicious"],
-          "trains": "dake-atte",
-          "meaning": {
-            "id": "Pakai bahan asli, pantas bakpaonya enak sekali.",
-            "en": "Using authentic ingredients, the bun is delicious."
-          },
-          "tokens": [
-            "本場",
-            "の",
-            "しょくざい",
-            "を",
-            "使う",
-            "だけあって、",
-            "肉まん",
-            "が",
-            "おいしい",
-            "です"
-          ],
-          "distractors": ["じっせき"],
-          "key": "four-373-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["meisaku"],
-          "meaning": {
-            "id": "mahakarya",
-            "en": "masterpiece"
-          },
-          "choices": ["名作", "成績", "じっせき"],
-          "answer": 0,
-          "key": "four-374-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["keiei"],
-          "jp": "経営",
-          "choices": [
-            {
-              "id": "manajemen usaha",
-              "en": "business management"
-            },
-            {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
+              "id": "pemendekan waktu",
+              "en": "shortening"
             },
             {
               "id": "tantangan",
@@ -2490,29 +2294,293 @@
             }
           ],
           "answer": 0,
-          "key": "four-399-l02"
+          "key": "four-329-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kuroji"],
+          "meaning": {
+            "id": "surplus",
+            "en": "surplus, in the black"
+          },
+          "choices": ["黒字", "たんしゅく", "成績"],
+          "answer": 0,
+          "key": "four-347-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["honba", "shokuzai", "nikuman", "delicious"],
+          "trains": "dake-atte",
+          "meaning": {
+            "id": "Karena memakai bahan asli, pantas bakpaonya enak sekali.",
+            "en": "Since it uses authentic ingredients, no wonder the meat bun is delicious."
+          },
+          "tokens": [
+            "本場",
+            "の",
+            "しょくざい",
+            "をつかっているだけあって、",
+            "肉まん",
+            "が",
+            "おいしい",
+            "です"
+          ],
+          "distractors": ["支援"],
+          "key": "four-330-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["juyou"],
+          "jp": "じゅよう",
+          "choices": [
+            {
+              "id": "permintaan pasar",
+              "en": "demand"
+            },
+            {
+              "id": "pemendekan waktu",
+              "en": "shortening"
+            },
+            {
+              "id": "tantangan",
+              "en": "challenge"
+            }
+          ],
+          "answer": 0,
+          "key": "four-332-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["akarenga"],
-          "jp": "あかれんが",
+          "words": ["shouhizei"],
+          "jp": "消費税",
           "choices": [
             {
-              "id": "bata merah",
-              "en": "red brick"
+              "id": "pajak konsumsi",
+              "en": "consumption tax"
             },
             {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
+              "id": "pemendekan waktu",
+              "en": "shortening"
             },
             {
-              "id": "revisi aturan",
-              "en": "revision"
+              "id": "tantangan",
+              "en": "challenge"
             }
           ],
           "answer": 0,
-          "key": "four-402-l03"
+          "key": "four-328-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["spicy", "food", "nikuman", "delicious"],
+          "trains": "wa-motoyori",
+          "meaning": {
+            "id": "Bukan hanya makanan pedas, bakpao juga enak.",
+            "en": "Not only spicy food, meat buns are tasty too."
+          },
+          "tokens": ["辛い", "食べ物", "はもとより、", "肉まん", "も", "おいしい", "です"],
+          "distractors": ["しゅくしょう"],
+          "key": "four-350-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ryuutsuu"],
+          "meaning": {
+            "id": "distribusi barang",
+            "en": "distribution, circulation"
+          },
+          "choices": ["流通", "たんしゅく", "れんけい"],
+          "answer": 0,
+          "key": "four-351-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["torihiki"],
+          "jp": "取引",
+          "choices": [
+            {
+              "id": "transaksi bisnis",
+              "en": "business transaction"
+            },
+            {
+              "id": "pemendekan waktu",
+              "en": "shortening"
+            },
+            {
+              "id": "pelaksanaan tugas",
+              "en": "execution, carrying out"
+            }
+          ],
+          "answer": 0,
+          "key": "four-373-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kyoukyuu"],
+          "jp": "供給",
+          "choices": [
+            {
+              "id": "pasokan",
+              "en": "supply"
+            },
+            {
+              "id": "pemendekan waktu",
+              "en": "shortening"
+            },
+            {
+              "id": "pelaksanaan tugas",
+              "en": "execution, carrying out"
+            }
+          ],
+          "answer": 0,
+          "key": "four-375-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["chuukagai", "famous", "ryouriya", "chouri", "teinei"],
+          "trains": "dake-atte",
+          "meaning": {
+            "id": "Sesuai kedai terkenal Pecinan, masakannya teliti.",
+            "en": "True to a famous Chinatown eatery, cooking is neat."
+          },
+          "tokens": [
+            "中華街",
+            "で",
+            "有名",
+            "な",
+            "料理屋",
+            "だけあって、",
+            "調理",
+            "が",
+            "ていねい",
+            "です"
+          ],
+          "distractors": ["しゅくしょう"],
+          "key": "four-352-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["uriage"],
+          "meaning": {
+            "id": "omzet",
+            "en": "sales, turnover"
+          },
+          "choices": ["売り上げ", "たんしゅく", "拡大"],
+          "answer": 0,
+          "key": "four-353-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kaisei"],
+          "jp": "改正",
+          "choices": ["改正", "たんしゅく", "挑戦"],
+          "answer": 0,
+          "key": "four-376-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["rieki"],
+          "jp": "利益",
+          "choices": [
+            {
+              "id": "keuntungan",
+              "en": "profit"
+            },
+            {
+              "id": "pemendekan waktu",
+              "en": "shortening"
+            },
+            {
+              "id": "koordinasi",
+              "en": "coordination, linkage"
+            }
+          ],
+          "answer": 0,
+          "key": "four-378-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["koukai", "toudai", "sea", "safe-na", "shirabemasu"],
+          "trains": "ni-sakidatte",
+          "meaning": {
+            "id": "Menjelang pelayaran, saya memeriksa keselamatan mercusuar dan laut.",
+            "en": "Prior to the voyage, I check the safety of the lighthouse and sea."
+          },
+          "tokens": ["航海", "にさきだって、", "灯台", "や", "海", "の", "安全", "を", "調べます"],
+          "distractors": ["支援"],
+          "alternatives": [
+            ["航海", "にさきだって、", "海", "の", "安全", "を", "灯台", "や", "調べます"]
+          ],
+          "key": "four-354-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["geijutsu"],
+          "meaning": {
+            "id": "seni, kesenian",
+            "en": "art, the arts"
+          },
+          "choices": ["芸術", "たんしゅく", "れんけい"],
+          "answer": 0,
+          "key": "four-355-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shouhizei"],
+          "jp": "消費税",
+          "choices": [
+            {
+              "id": "pajak konsumsi",
+              "en": "consumption tax"
+            },
+            {
+              "id": "pemendekan waktu",
+              "en": "shortening"
+            },
+            {
+              "id": "tantangan",
+              "en": "challenge"
+            }
+          ],
+          "answer": 0,
+          "key": "four-380-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["senryoku"],
+          "jp": "戦力",
+          "choices": [
+            {
+              "id": "tenaga andalan",
+              "en": "key strength"
+            },
+            {
+              "id": "pemendekan waktu",
+              "en": "shortening"
+            },
+            {
+              "id": "pelaksanaan tugas",
+              "en": "execution, carrying out"
+            }
+          ],
+          "answer": 0,
+          "key": "four-383-l03"
         }
       ],
       "sessions": [
@@ -2521,32 +2589,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-346-l06",
-            "four-348-l02",
+            "four-327-l06",
+            "four-329-l02",
             "s4-write-a",
-            "four-366-l04",
+            "four-347-l04",
             "s4-write-a2",
-            "four-349-l06",
-            "four-351-l02",
-            "four-347-l03",
+            "four-330-l06",
+            "four-332-l02",
+            "four-328-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-369-l06",
-            "four-370-l04",
-            "four-392-l03",
-            "four-394-l02",
-            "four-371-l06",
-            "four-372-l04",
-            "four-395-l02j",
-            "four-397-l03",
-            "four-373-l06",
-            "four-374-l04",
-            "four-399-l02",
-            "four-402-l03"
+            "four-350-l06",
+            "four-351-l04",
+            "four-373-l03",
+            "four-375-l02",
+            "four-352-l06",
+            "four-353-l04",
+            "four-376-l02j",
+            "four-378-l03",
+            "four-354-l06",
+            "four-355-l04",
+            "four-380-l02",
+            "four-383-l03"
           ]
         }
       ]
@@ -2581,9 +2649,11 @@
             "id": "Katakan: soal semangat menantang, dia tak kalah dari siapa pun.",
             "en": "Say: in spirit of challenge, he loses to no one."
           },
-          "accept": ["^(?:ちょうせん|挑戦)の(?:こころ|心)にかけては(?:だれ)にもまけません$"],
-          "example": "挑戦の心にかけては、だれにもまけません",
-          "words": ["chousen", "kokoro", "who"]
+          "accept": [
+            "^(?:かれ|彼)は(?:ちょうせん|挑戦)するきもちにかけては(?:だれ)にもまけません$"
+          ],
+          "example": "彼は挑戦するきもちにかけては、だれにもまけません",
+          "words": ["kare", "chousen", "who"]
         },
         {
           "key": "palm-write-b2",
@@ -2602,163 +2672,140 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["spicy", "food", "nikuman", "delicious"],
-          "trains": "wa-motoyori",
+          "words": ["kaikoku", "yokohama", "giron"],
+          "trains": "ni-sakidatte",
           "meaning": {
-            "id": "Bukan hanya makanan pedas, bakpao juga enak.",
-            "en": "Not only spicy food, meat buns are tasty too."
+            "id": "Menjelang pembukaan negara, diskusi dimulai di Yokohama.",
+            "en": "Prior to opening the country, debate began in Yokohama."
           },
-          "tokens": ["辛い", "食べ物", "はもとより、", "肉まん", "も", "おいしい", "です"],
-          "distractors": ["拡大"],
-          "key": "palm-413-l06"
+          "tokens": ["開国", "にさきだって、", "横浜", "で", "議論", "がはじまりました"],
+          "distractors": ["促進"],
+          "key": "palm-394-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tenrankai"],
-          "jp": "てんらんかい",
+          "words": ["akaji"],
+          "jp": "赤字",
           "choices": [
             {
-              "id": "pameran seni",
-              "en": "art exhibition"
+              "id": "defisit",
+              "en": "deficit, in the red"
             },
             {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
+              "id": "pemendekan waktu",
+              "en": "shortening"
             },
             {
-              "id": "revisi aturan",
-              "en": "revision"
+              "id": "perluasan",
+              "en": "expansion"
             }
           ],
           "answer": 0,
-          "key": "palm-423-l03"
+          "key": "palm-404-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["fude"],
+          "words": ["ensou"],
           "meaning": {
-            "id": "kuas tulis",
-            "en": "writing brush"
+            "id": "pertunjukan musik",
+            "en": "musical performance"
           },
-          "choices": ["筆", "成績", "挑戦"],
+          "choices": ["演奏", "たんしゅく", "挑戦"],
           "answer": 0,
-          "key": "palm-424-l04"
+          "key": "palm-405-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["zeikin"],
-          "jp": "税金",
+          "words": ["torihiki"],
+          "jp": "取引",
           "choices": [
             {
-              "id": "pajak",
-              "en": "tax"
+              "id": "transaksi bisnis",
+              "en": "business transaction"
             },
             {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
+              "id": "pemendekan waktu",
+              "en": "shortening"
             },
             {
-              "id": "tantangan",
-              "en": "challenge"
+              "id": "pelaksanaan tugas",
+              "en": "execution, carrying out"
             }
           ],
           "answer": 0,
-          "key": "palm-425-l02"
+          "key": "palm-406-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["chuukagai", "famous", "ryouriya", "chouri", "teinei"],
-          "trains": "dake-atte",
+          "words": ["chuukagai", "tenki", "kankoukyaku", "many-a"],
+          "trains": "wo-towazu",
           "meaning": {
-            "id": "Sesuai kedai terkenal Pecinan, masakannya teliti.",
-            "en": "True to a famous Chinatown eatery, cooking is neat."
+            "id": "Pecinan ramai turis tanpa memandang cuaca.",
+            "en": "Chinatown has many tourists regardless of weather."
           },
-          "tokens": [
-            "中華街",
-            "で",
-            "有名",
-            "な",
-            "料理屋",
-            "だけあって、",
-            "調理",
-            "が",
-            "ていねい",
-            "です"
-          ],
-          "distractors": ["拡大"],
-          "key": "palm-414-l06"
+          "tokens": ["中華街", "は", "天気", "をとわず", "観光客", "が", "多い", "です"],
+          "distractors": ["促進"],
+          "key": "palm-395-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["jisseki"],
           "jp": "じっせき",
-          "choices": ["じっせき", "成績", "促進"],
+          "choices": ["じっせき", "たんしゅく", "成績"],
           "answer": 0,
-          "key": "palm-426-l02j"
+          "key": "palm-407-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["meisaku"],
-          "jp": "名作",
+          "words": ["kuroji"],
+          "jp": "黒字",
           "choices": [
             {
-              "id": "mahakarya",
-              "en": "masterpiece"
+              "id": "surplus",
+              "en": "surplus, in the black"
+            },
+            {
+              "id": "pemendekan waktu",
+              "en": "shortening"
             },
             {
               "id": "prestasi, nilai",
               "en": "results, grades"
-            },
-            {
-              "id": "rekam jejak",
-              "en": "track record"
             }
           ],
           "answer": 0,
-          "key": "palm-428-l03"
+          "key": "palm-409-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["gekijou"],
+          "words": ["sakkyoku"],
           "meaning": {
-            "id": "gedung teater",
-            "en": "theater"
+            "id": "penggubahan lagu",
+            "en": "music composition"
           },
-          "choices": ["劇場", "成績", "促進"],
+          "choices": ["作曲", "たんしゅく", "遂行"],
           "answer": 0,
-          "key": "palm-429-l04"
+          "key": "palm-410-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["koukai", "toudai", "sea", "nagameru"],
-          "trains": "ni-sakidatte",
+          "words": ["nikuman", "country", "like-na", "person", "many-a"],
+          "trains": "wo-towazu",
           "meaning": {
-            "id": "Menjelang pelayaran, saya memandang mercusuar.",
-            "en": "Prior to a voyage, I gaze at the lighthouse."
+            "id": "Bakpao daging disukai orang tanpa memandang negara.",
+            "en": "People love steamed buns regardless of country."
           },
-          "tokens": [
-            "航海",
-            "にさきだって、",
-            "灯台",
-            "と",
-            "海",
-            "を",
-            "眺める",
-            "ことにしています"
-          ],
-          "distractors": ["挑戦"],
-          "alternatives": [
-            ["航海", "にさきだって、", "海", "を", "灯台", "と", "眺める", "ことにしています"]
-          ],
-          "key": "palm-415-l06"
+          "tokens": ["肉まん", "は", "国", "をとわず", "好き", "な", "人", "が", "多い", "です"],
+          "distractors": ["促進"],
+          "key": "palm-396-l06"
         }
       ],
       "sessions": [
@@ -2766,17 +2813,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-413-l06",
-            "palm-423-l03",
-            "palm-424-l04",
-            "palm-425-l02",
+            "palm-394-l06",
+            "palm-404-l03",
+            "palm-405-l04",
+            "palm-406-l02",
             "palm-write-b",
-            "palm-414-l06",
-            "palm-426-l02j",
-            "palm-428-l03",
+            "palm-395-l06",
+            "palm-407-l02j",
+            "palm-409-l03",
             "palm-write-b2",
-            "palm-429-l04",
-            "palm-415-l06"
+            "palm-410-l04",
+            "palm-396-l06"
           ]
         }
       ]
@@ -2794,14 +2841,14 @@
           "kind": "write",
           "target": "ni-motozuite",
           "prompt": {
-            "id": "Katakan: berdasarkan hasil riset, kami mulai percepatan.",
-            "en": "Say: based on research results, we start promotion."
+            "id": "Katakan: berdasarkan hasil riset, kami mulai mendorong penjualan.",
+            "en": "Say: based on research results, we start sales promotion."
           },
           "accept": [
-            "^(?:けんきゅう|研究)の(?:けっか|結果)にもとづいて(?:そくしん|促進)を(?:はじめます|始めます)$"
+            "^(?:けんきゅう|研究)の(?:けっか|結果)にもとづいて(?:はんばい|販売)の(?:そくしん|促進)を(?:はじめます|始めます)$"
           ],
-          "example": "研究のけっかにもとづいて、促進を始めます",
-          "words": ["kenkyuu", "kekka", "sokushin", "hajimemasu"]
+          "example": "研究のけっかにもとづいて、販売の促進を始めます",
+          "words": ["kenkyuu", "kekka", "hanbai", "sokushin", "hajimemasu"]
         },
         {
           "key": "rev-write-b",
@@ -2853,136 +2900,128 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["kakudai", "chousen", "seiseki"]
+          "words": ["buntan", "shukushou", "kakudai", "chousen"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["seiseki", "renkei", "suikou", "tanshuku"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["choukoku"],
+          "words": ["gasshou"],
           "meaning": {
-            "id": "patung ukiran",
-            "en": "sculpture"
+            "id": "paduan suara",
+            "en": "chorus, choir"
           },
-          "choices": ["彫刻", "成績", "改正"],
+          "choices": ["がっしょう", "たんしゅく", "成績"],
           "answer": 0,
-          "key": "review-449-l04"
+          "key": "review-430-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["souko"],
-          "jp": "倉庫",
+          "words": ["rieki"],
+          "jp": "利益",
           "choices": [
             {
-              "id": "gudang",
-              "en": "warehouse"
+              "id": "keuntungan",
+              "en": "profit"
             },
             {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
+              "id": "pemendekan waktu",
+              "en": "shortening"
             },
             {
-              "id": "perluasan",
-              "en": "expansion"
+              "id": "koordinasi",
+              "en": "coordination, linkage"
             }
           ],
           "answer": 0,
-          "key": "review-451-l02"
+          "key": "review-432-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kaikoku", "wangan", "giron", "begin-masu"],
+          "words": ["minatomirai", "keikaku", "naiyou", "shirabemasu"],
           "trains": "ni-sakidatte",
           "meaning": {
-            "id": "Menjelang buka pelabuhan, diskusi dimulai di teluk.",
-            "en": "Prior to opening the port, debate begins at the bay."
+            "id": "Menjelang rencana Minato Mirai, saya cek isinya.",
+            "en": "Ahead of the Minato Mirai plan, I check details."
           },
-          "tokens": ["開国", "にさきだって、", "湾岸", "で", "議論", "が", "始まります"],
-          "distractors": ["挑戦"],
-          "alternatives": [["開国", "にさきだって、", "議論", "が", "湾岸", "で", "始まります"]],
-          "key": "review-456-l06"
+          "tokens": ["みなとみらい", "の", "計画", "にさきだって、", "内容", "を", "調べます"],
+          "distractors": ["じっせき"],
+          "key": "review-437-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kaori"],
+          "words": ["gakufu"],
           "meaning": {
-            "id": "aroma, wangi",
-            "en": "fragrance, scent"
+            "id": "partitur",
+            "en": "sheet music"
           },
-          "choices": ["香り", "成績", "挑戦"],
+          "choices": ["がくふ", "たんしゅく", "れんけい"],
           "answer": 0,
-          "key": "review-453-l04"
+          "key": "review-434-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["akarenga"],
-          "jp": "あかれんが",
+          "words": ["senryoku"],
+          "jp": "戦力",
           "choices": [
             {
-              "id": "bata merah",
-              "en": "red brick"
+              "id": "tenaga andalan",
+              "en": "key strength"
             },
             {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
+              "id": "pemendekan waktu",
+              "en": "shortening"
             },
             {
-              "id": "revisi aturan",
-              "en": "revision"
+              "id": "pelaksanaan tugas",
+              "en": "execution, carrying out"
             }
           ],
           "answer": 0,
-          "key": "review-455-l02"
+          "key": "review-436-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["chuukagai", "tenki", "kankoukyaku", "many-a"],
+          "words": ["yokohama", "chuukagai", "lively"],
           "trains": "wo-towazu",
           "meaning": {
-            "id": "Pecinan ramai turis tanpa memandang cuaca.",
-            "en": "Chinatown has many tourists regardless of weather."
+            "id": "Pecinan Yokohama ramai tanpa memandang harinya.",
+            "en": "Yokohama Chinatown is lively regardless of the day of the week."
           },
-          "tokens": ["中華街", "は", "天気", "をとわず", "観光客", "が", "多い", "です"],
-          "distractors": ["促進"],
-          "key": "review-460-l06"
+          "tokens": ["横浜", "の", "中華街", "はようびをとわず", "にぎやか", "です"],
+          "distractors": ["ぶんたん"],
+          "key": "review-441-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["fude"],
-          "jp": "筆",
+          "words": ["ryuutsuu"],
+          "jp": "流通",
           "choices": [
             {
-              "id": "kuas tulis",
-              "en": "writing brush"
+              "id": "distribusi barang",
+              "en": "distribution, circulation"
             },
             {
-              "id": "prestasi, nilai",
-              "en": "results, grades"
+              "id": "pemendekan waktu",
+              "en": "shortening"
             },
             {
-              "id": "tantangan",
-              "en": "challenge"
+              "id": "koordinasi",
+              "en": "coordination, linkage"
             }
           ],
           "answer": 0,
-          "key": "review-450-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shokuzai"],
-          "meaning": {
-            "id": "bahan masakan",
-            "en": "ingredients"
-          },
-          "choices": ["しょくざい", "成績", "拡大"],
-          "answer": 0,
-          "key": "review-457-l04"
+          "key": "review-431-l03"
         }
       ],
       "sessions": [
@@ -2991,18 +3030,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-449-l04",
-            "review-451-l02",
-            "review-456-l06",
+            "review-430-l04",
+            "review-432-l02",
+            "review-437-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-453-l04",
-            "review-455-l02",
+            "review-434-l04",
+            "review-436-l02",
             "rev-write-a2",
-            "review-460-l06",
+            "review-441-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-450-l03",
-            "review-457-l04"
+            "review-431-l03"
           ]
         }
       ]

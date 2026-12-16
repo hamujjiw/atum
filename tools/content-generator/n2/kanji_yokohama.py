@@ -27,7 +27,7 @@ _DATA = """
 169|彫|チョウ|ほ.る|mengukir|carve, sculpt|彫刻|ちょうこく|patung ukiran|sculpture
 169|筆|ヒツ|ふで|kuas tulis|writing brush|筆|ふで|kuas tulis|writing brush
 169|劇|ゲキ|-|drama; teater|drama, play|劇場|げきじょう|gedung teater|theater
-169|芸|ゲイ|-|seni; keterampilan|art, craft|芸術|げいじゅつ|seni rupa|art
+169|芸|ゲイ|-|seni; keterampilan|art, craft|芸術|げいじゅつ|seni, kesenian|art, the arts
 169|奏|ソウ|かな.でる|memainkan musik|play music|演奏|えんそう|pertunjukan musik|musical performance
 169|営|エイ|いとな.む|menjalankan usaha|manage, operate|営業|えいぎょう|penjualan, operasional|sales, business
 169|販|ハン|-|menjual; niaga|marketing, sell|販売|はんばい|penjualan|sales
@@ -52,7 +52,7 @@ _DATA = """
 169|額|ガク|ひたい|jumlah uang; bingkai|amount; forehead|金額|きんがく|jumlah uang|amount of money
 169|率|リツ・ソツ|ひき.いる|rasio; memimpin|ratio, rate|確率|かくりつ|peluang, probabilitas|probability
 169|波|ハ|なみ|ombak; gelombang|wave|波|なみ|ombak|wave
-169|潮|チョウ|しお|pasang surut; angin laut|tide, salt water|潮風|しおかぜ|angin laut|sea breeze
+169|潮|チョウ|しお|pasang surut; air laut|tide, salt water|潮風|しおかぜ|angin laut|sea breeze
 169|砂|サ・シャ|すな|pasir|sand|砂浜|すなはま|pantai berpasir|sandy beach
 169|沖|チュウ|おき|lepas pantai|open sea|沖|おき|lepas pantai|offshore
 169|漁|ギョ・リョウ|-|perikanan|fishing|漁業|ぎょぎょう|perikanan|fishery
@@ -99,7 +99,7 @@ _DATA = """
 169|接|セツ|つ.ぐ|menyambung; melayani|touch, contact|接客|せっきゃく|pelayanan tamu|customer service
 169|遇|グウ|-|perlakuan; bertemu|treat, encounter|待遇|たいぐう|perlakuan, fasilitas|treatment, pay
 169|応|オウ|こた.える|menanggapi; sesuai|respond, apply|対応|たいおう|penanganan, respons|response, handling
-169|伺|シ|うかが.う|bertanya; berkunjung (hormat)|inquire, visit (humble)|伺う|うかがう|bertanya, berkunjung (rendah hati)|to ask, visit (humble)
+169|伺|シ|うかが.う|bertanya; berkunjung (rendah hati)|inquire, visit (humble)|伺う|うかがう|bertanya, berkunjung (rendah hati)|to ask, visit (humble)
 169|承|ショウ|うけたまわ.る|menerima; mengerti|acquiesce, hear|承知|しょうち|maklum, siap|acknowledgment
 169|敬|ケイ|うやま.う|menghormati|respect, revere|敬語|けいご|bahasa hormat|honorific language
 169|謝|シャ|あやま.る|berterima kasih; minta maaf|apologize, thank|感謝|かんしゃ|rasa terima kasih|gratitude
@@ -109,7 +109,7 @@ _DATA = """
 169|掲|ケイ|かか.げる|memasang pengumuman|put up, display|掲示|けいじ|pengumuman|notice, bulletin
 169|録|ロク|-|mencatat; merekam|record|記録|きろく|catatan, rekor|record
 169|誌|シ|-|majalah; catatan|document, magazine|雑誌|ざっし|majalah|magazine
-169|播|ハ|ま.く|menyebarkan; menabur|sow, broadcast|伝播|でんぱ|penyebaran|propagation, spread
+169|編|ヘン|あ.む|menyunting; merajut|compile, edit, knit|編集|へんしゅう|penyuntingan|editing
 169|宣|セン|-|mengumumkan|proclaim, announce|宣伝|せんでん|promosi, iklan|publicity, promotion
 169|祝|シュク・シュウ|いわ.う|merayakan|celebrate|祝う|いわう|merayakan|to celebrate
 169|催|サイ|もよお.す|mengadakan acara|sponsor, hold|開催|かいさい|penyelenggaraan|holding (an event)
@@ -234,7 +234,7 @@ CARRIERS = [
     ('掲', 'keiji', 'けい'),
     ('録', 'kiroku', 'ろく'),
     ('誌', 'magazine', 'し'),
-    ('播', 'denpa', 'ぱ'),
+    ('編', 'henshuu', 'へん'),
     ('宣', 'senden', 'せん'),
     ('祝', 'iwau', 'いわ'),
     ('催', 'kaisai', 'さい'),

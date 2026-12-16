@@ -2,8 +2,8 @@
   "id": "paw-186",
   "prev": "paw-185",
   "title": {
-    "id": "Rapat & negosiasi",
-    "en": "Meetings & negotiation"
+    "id": "Jalur kereta teluk",
+    "en": "Bay rail lines"
   },
   "words": [
     {
@@ -34,6 +34,33 @@
       "spellings": ["郡"]
     },
     {
+      "key": "chiku",
+      "jp": "ちく",
+      "meaning": {
+        "id": "distrik, kawasan",
+        "en": "district, area"
+      },
+      "spellings": ["地区"]
+    },
+    {
+      "key": "kenchou",
+      "jp": "けんちょう",
+      "meaning": {
+        "id": "kantor prefektur",
+        "en": "prefectural office"
+      },
+      "spellings": ["県庁"]
+    },
+    {
+      "key": "jikokuhyou",
+      "jp": "じこくひょう",
+      "meaning": {
+        "id": "jadwal kereta",
+        "en": "timetable"
+      },
+      "spellings": ["時刻表"]
+    },
+    {
       "key": "unkou",
       "jp": "うんこう",
       "meaning": {
@@ -59,6 +86,42 @@
         "en": "train stop"
       },
       "spellings": ["停車"]
+    },
+    {
+      "key": "shihatsu",
+      "jp": "しはつ",
+      "meaning": {
+        "id": "kereta pertama",
+        "en": "first train"
+      },
+      "spellings": ["始発"]
+    },
+    {
+      "key": "shuuten",
+      "jp": "しゅうてん",
+      "meaning": {
+        "id": "stasiun akhir",
+        "en": "terminus, last stop"
+      },
+      "spellings": ["終点"]
+    },
+    {
+      "key": "sharyou",
+      "jp": "しゃりょう",
+      "meaning": {
+        "id": "gerbong kereta",
+        "en": "train car"
+      },
+      "spellings": ["車両"]
+    },
+    {
+      "key": "chien",
+      "jp": "ちえん",
+      "meaning": {
+        "id": "keterlambatan",
+        "en": "delay"
+      },
+      "spellings": ["遅延"]
     }
   ],
   "carriers": [
@@ -121,7 +184,10 @@
           "words": ["kinkou", "kuyakusho"]
         },
         {
-          "words": ["gun-county"]
+          "words": ["gun-county", "chiku", "kenchou"]
+        },
+        {
+          "words": ["jikokuhyou"]
         },
         {
           "pattern": "ni-hoka-naranai",
@@ -142,11 +208,11 @@
             },
             {
               "pattern": "ni-hoka-naranai",
-              "words": ["kinkou", "seichou", "rosen", "kakudai"],
-              "jp": "近郊の成長は、路線の拡大にほかなりません",
+              "words": ["kinkou", "seichou", "rosen", "kakudai", "kekka"],
+              "jp": "近郊の成長は、路線の拡大のけっかにほかなりません",
               "meaning": {
-                "id": "Tumbuhnya pinggiran tak lain karena jalur meluas.",
-                "en": "Suburban growth is simply due to rail expansion."
+                "id": "Tumbuhnya pinggiran tak lain hasil perluasan jalur kereta.",
+                "en": "Suburban growth is none other than the result of rail expansion."
               }
             }
           ],
@@ -176,33 +242,33 @@
           "kind": "write",
           "target": "ni-hoka-naranai",
           "prompt": {
-            "id": "Katakan: tumbuhnya pinggiran tak lain karena jalur meluas.",
-            "en": "Say: suburban growth is simply due to rail expansion."
+            "id": "Katakan: tumbuhnya pinggiran tak lain hasil perluasan jalur kereta.",
+            "en": "Say: suburban growth is none other than the result of rail expansion."
           },
           "accept": [
-            "^(?:きんこう|近郊)の(?:せいちょう|成長)は(?:ろせん|路線)の(?:かくだい|拡大)にほかなりません$"
+            "^(?:きんこう|近郊)の(?:せいちょう|成長)は(?:ろせん|路線)の(?:かくだい|拡大)の(?:けっか|結果)にほかなりません$"
           ],
-          "example": "近郊の成長は、路線の拡大にほかなりません",
-          "words": ["kinkou", "seichou", "rosen", "kakudai"]
+          "example": "近郊の成長は、路線の拡大のけっかにほかなりません",
+          "words": ["kinkou", "seichou", "rosen", "kakudai", "kekka"]
         },
         {
           "key": "s2-write-3",
           "kind": "write",
           "target": "ni-hoka-naranai",
           "prompt": {
-            "id": "Katakan: operasi aman tak lain hasil usaha tiap hari.",
-            "en": "Say: safe driving is none other than daily effort."
+            "id": "Katakan: mengemudi dengan aman tak lain hasil usaha tiap hari.",
+            "en": "Say: safe driving is none other than the result of daily effort."
           },
           "accept": [
-            "^(?:あんぜん|安全)な(?:うんてん|運転)は(?:まいにち|毎日)の(?:どりょく|努力)にほかなりません$"
+            "^(?:あんぜん|安全)な(?:うんてん|運転)は(?:まいにち|毎日)の(?:どりょく|努力)の(?:けっか|結果)にほかなりません$"
           ],
-          "example": "安全な運転は、毎日の努力にほかなりません",
-          "words": ["safe-na", "drive-n", "every-day", "doryoku"]
+          "example": "安全な運転は、毎日の努力のけっかにほかなりません",
+          "words": ["safe-na", "drive-n", "every-day", "doryoku", "kekka"]
         },
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["kinkou", "kuyakusho", "gun-county"]
+          "words": ["kinkou", "kuyakusho", "gun-county", "chiku", "kenchou", "jikokuhyou"]
         },
         {
           "kind": "drill",
@@ -219,8 +285,8 @@
               "en": "ward office"
             },
             {
-              "id": "usulan, proposal",
-              "en": "proposal"
+              "id": "wilayah ibu kota",
+              "en": "capital region"
             }
           ],
           "answer": 0,
@@ -241,8 +307,8 @@
               "en": "suburbs"
             },
             {
-              "id": "wilayah ibu kota",
-              "en": "capital region"
+              "id": "jaringan transportasi",
+              "en": "transit network"
             }
           ],
           "answer": 0,
@@ -256,14 +322,14 @@
             "id": "persetujuan",
             "en": "consent"
           },
-          "choices": ["承諾", "区役所", "路線"],
+          "choices": ["承諾", "区役所", "鉄道"],
           "answer": 0,
           "key": "one-05-l04"
         },
         {
           "key": "one-06-l05",
           "kind": "match",
-          "words": ["touron", "kyohi", "shinpan", "shoudaku"]
+          "words": ["gidai", "gichou", "hatsugen", "shoudaku"]
         },
         {
           "kind": "drill",
@@ -276,7 +342,7 @@
           },
           "before": "承諾は社員",
           "after": "、お客様からもえました",
-          "choices": ["のみならず", "ばかりに", "くせに"],
+          "choices": ["のみならず", "にかわって", "にくらべて"],
           "answer": 0,
           "key": "one-08-l09"
         },
@@ -288,7 +354,7 @@
             "id": "kantor distrik",
             "en": "ward office"
           },
-          "choices": ["区役所", "近郊", "首都圏"],
+          "choices": ["区役所", "近郊", "交通網"],
           "answer": 0,
           "key": "one-04-l04"
         },
@@ -303,7 +369,7 @@
           },
           "before": "首都圏",
           "after": "、環境の支援が始まります",
-          "choices": ["をかわきりに", "ばかりに", "くせに"],
+          "choices": ["をかわきりに", "にかわって", "にくらべて"],
           "answer": 0,
           "key": "one-13-l09"
         },
@@ -318,16 +384,60 @@
               "en": "county"
             },
             {
-              "id": "kantor distrik",
-              "en": "ward office"
+              "id": "kantor prefektur",
+              "en": "prefectural office"
             },
             {
-              "id": "wilayah ibu kota",
-              "en": "capital region"
+              "id": "rel kereta api",
+              "en": "railway track"
             }
           ],
           "answer": 0,
           "key": "one-26-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["chiku"],
+          "jp": "地区",
+          "choices": [
+            {
+              "id": "distrik, kawasan",
+              "en": "district, area"
+            },
+            {
+              "id": "kantor prefektur",
+              "en": "prefectural office"
+            },
+            {
+              "id": "pinggiran kota dekat",
+              "en": "suburbs"
+            }
+          ],
+          "answer": 0,
+          "key": "one-28-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kenchou"],
+          "jp": "けんちょう",
+          "choices": [
+            {
+              "id": "kantor prefektur",
+              "en": "prefectural office"
+            },
+            {
+              "id": "distrik, kawasan",
+              "en": "district, area"
+            },
+            {
+              "id": "kabupaten",
+              "en": "county"
+            }
+          ],
+          "answer": 0,
+          "key": "one-30-l03"
         },
         {
           "kind": "drill",
@@ -337,9 +447,9 @@
             "id": "pinggiran kota dekat",
             "en": "suburbs"
           },
-          "choices": ["近郊", "郡", "軌道"],
+          "choices": ["近郊", "けんちょう", "鉄道"],
           "answer": 0,
-          "key": "one-41-l04"
+          "key": "one-46-l04"
         },
         {
           "kind": "drill",
@@ -352,22 +462,19 @@
           },
           "tokens": ["交通網", "の", "せいこう", "は、", "地域", "の", "協力", "にほかなりません"],
           "distractors": ["区役所"],
-          "key": "one-27-l06"
+          "key": "one-32-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["doryoku", "kurashi"],
-          "trains": "koto-naku",
+          "type": "L04",
+          "words": ["gun-county"],
           "meaning": {
-            "id": "Tanpa henti berusaha, kehidupan pun membaik.",
-            "en": "Without stopping effort, daily living improved."
+            "id": "kabupaten",
+            "en": "county"
           },
-          "before": "努力をやめる",
-          "after": "、暮らしをよくしました",
-          "choices": ["ことなく", "くせに", "ついでに"],
+          "choices": ["郡", "けんちょう", "線路"],
           "answer": 0,
-          "key": "one-40-l09"
+          "key": "one-27-l04"
         },
         {
           "kind": "drill",
@@ -380,19 +487,19 @@
           },
           "tokens": ["承諾", "は", "社員", "のみならず、", "お客様", "からもえました"],
           "distractors": ["郡"],
-          "key": "one-29-l06"
+          "key": "one-34-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["gun-county"],
+          "words": ["chiku"],
           "meaning": {
-            "id": "kabupaten",
-            "en": "county"
+            "id": "distrik, kawasan",
+            "en": "district, area"
           },
-          "choices": ["郡", "区役所", "首都圏"],
+          "choices": ["地区", "けんちょう", "近郊"],
           "answer": 0,
-          "key": "one-44-l04"
+          "key": "one-29-l04"
         },
         {
           "kind": "drill",
@@ -410,22 +517,63 @@
               "en": "ward office"
             }
           ],
-          "key": "one-28-l06j"
+          "key": "one-33-l06j"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["doryoku", "bunkazai", "tenji", "make-mashita"],
-          "trains": "sue-ni",
+          "type": "L04",
+          "words": ["kenchou"],
           "meaning": {
-            "id": "Setelah usaha panjang, pameran cagar budaya dibuat.",
-            "en": "After long effort, a heritage exhibit was made."
+            "id": "kantor prefektur",
+            "en": "prefectural office"
           },
-          "before": "努力の",
-          "after": "、文化財の展示を作りました",
-          "choices": ["すえに", "くせに", "ついでに"],
+          "choices": ["けんちょう", "地区", "郡"],
           "answer": 0,
-          "key": "one-43-l09"
+          "key": "one-31-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["jikokuhyou"],
+          "jp": "時刻表",
+          "choices": [
+            {
+              "id": "jadwal kereta",
+              "en": "timetable"
+            },
+            {
+              "id": "kantor prefektur",
+              "en": "prefectural office"
+            },
+            {
+              "id": "kantor distrik",
+              "en": "ward office"
+            }
+          ],
+          "answer": 0,
+          "key": "one-57-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shoudaku"],
+          "jp": "承諾",
+          "choices": [
+            {
+              "id": "persetujuan",
+              "en": "consent"
+            },
+            {
+              "id": "jadwal kereta",
+              "en": "timetable"
+            },
+            {
+              "id": "kabupaten",
+              "en": "county"
+            }
+          ],
+          "answer": 0,
+          "key": "one-74-l02"
         },
         {
           "kind": "drill",
@@ -435,9 +583,9 @@
             "id": "usulan, proposal",
             "en": "proposal"
           },
-          "choices": ["ていあん", "郡", "区役所"],
+          "choices": ["ていあん", "時刻表", "けんちょう"],
           "answer": 0,
-          "key": "one-47-l04"
+          "key": "one-78-l04"
         },
         {
           "kind": "drill",
@@ -449,91 +597,30 @@
             "en": "Starting in Yokohama, capital rail lines expanded."
           },
           "tokens": ["横浜", "をかわきりに、", "首都圏", "の", "路線", "が", "拡大", "しました"],
-          "distractors": ["避難"],
-          "key": "one-59-l06"
-        },
-        {
-          "key": "one-71-l05",
-          "kind": "match",
-          "words": ["kinkou", "kuyakusho", "gun-county", "shoudaku"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kinkou", "seichou", "rosen", "kakudai"],
-          "trains": "ni-hoka-naranai",
-          "jp": "近郊の成長は、路線の拡大にほかなりません",
-          "meaning": {
-            "id": "Tumbuhnya pinggiran tak lain karena jalur meluas.",
-            "en": "Suburban growth is simply due to rail expansion."
-          },
-          "decoys": [
-            {
-              "id": "evakuasi, pengungsian",
-              "en": "evacuation"
-            }
-          ],
-          "key": "one-60-l06j"
+          "distractors": ["時刻表"],
+          "key": "one-58-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shoudaku"],
-          "jp": "承諾",
+          "words": ["kuyakusho"],
+          "jp": "区役所",
           "choices": [
             {
-              "id": "persetujuan",
-              "en": "consent"
+              "id": "kantor distrik",
+              "en": "ward office"
+            },
+            {
+              "id": "jadwal kereta",
+              "en": "timetable"
             },
             {
               "id": "kabupaten",
               "en": "county"
-            },
-            {
-              "id": "jaringan transportasi",
-              "en": "transit network"
             }
           ],
           "answer": 0,
-          "key": "one-73-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["wangan", "kidou", "koutsuu-n2", "convenient", "naru-mashita"],
-          "trains": "wo-kawakiri-ni",
-          "meaning": {
-            "id": "Dimulai dari jalur teluk, transportasi makin praktis.",
-            "en": "Starting with bay tracks, transit got convenient."
-          },
-          "tokens": [
-            "湾岸",
-            "の",
-            "軌道",
-            "をかわきりに、",
-            "交通網",
-            "が",
-            "便利",
-            "に",
-            "なりました"
-          ],
-          "distractors": ["避難"],
-          "alternatives": [
-            ["湾岸", "の", "軌道", "をかわきりに、", "便利", "に", "交通網", "が", "なりました"]
-          ],
-          "key": "one-61-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kidou"],
-          "meaning": {
-            "id": "lintasan, jalur rel",
-            "en": "orbit, track"
-          },
-          "choices": ["軌道", "郡", "近郊"],
-          "answer": 0,
-          "key": "one-74-l04"
+          "key": "one-77-l03"
         },
         {
           "kind": "drill",
@@ -551,63 +638,40 @@
               "en": "county"
             }
           ],
-          "key": "one-62-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shoudaku"],
-          "jp": "承諾",
-          "choices": [
-            {
-              "id": "persetujuan",
-              "en": "consent"
-            },
-            {
-              "id": "kabupaten",
-              "en": "county"
-            },
-            {
-              "id": "jaringan transportasi",
-              "en": "transit network"
-            }
-          ],
-          "answer": 0,
-          "key": "one-75-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kuyakusho"],
-          "jp": "区役所",
-          "choices": [
-            {
-              "id": "kantor distrik",
-              "en": "ward office"
-            },
-            {
-              "id": "kabupaten",
-              "en": "county"
-            },
-            {
-              "id": "rute jalur kereta",
-              "en": "rail line"
-            }
-          ],
-          "answer": 0,
-          "key": "one-78-l03"
+          "key": "one-59-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shutoken"],
+          "words": ["jikokuhyou"],
           "meaning": {
-            "id": "wilayah ibu kota",
-            "en": "capital region"
+            "id": "jadwal kereta",
+            "en": "timetable"
           },
-          "choices": ["首都圏", "郡", "交通網"],
+          "choices": ["時刻表", "けんちょう", "区役所"],
           "answer": 0,
-          "key": "one-79-l04"
+          "key": "one-73-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["wangan", "kidou", "new", "rosen"],
+          "trains": "wo-kawakiri-ni",
+          "meaning": {
+            "id": "Dimulai dari jalur teluk, rute baru bertambah satu per satu.",
+            "en": "Starting with the bay track, new rail lines increased one by one."
+          },
+          "tokens": [
+            "湾岸",
+            "の",
+            "軌道",
+            "をかわきりに、",
+            "新しい",
+            "路線",
+            "がつぎつぎとふえました"
+          ],
+          "distractors": ["時刻表"],
+          "key": "one-60-l06"
         },
         {
           "kind": "drill",
@@ -620,38 +684,56 @@
               "en": "suburbs"
             },
             {
-              "id": "kabupaten",
-              "en": "county"
+              "id": "jadwal kereta",
+              "en": "timetable"
             },
             {
-              "id": "lintasan, jalur rel",
-              "en": "orbit, track"
+              "id": "rel kereta api",
+              "en": "railway track"
             }
           ],
           "answer": 0,
-          "key": "one-80-l02"
+          "key": "one-79-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["iken-n2"],
-          "jp": "ていあん",
-          "choices": [
-            {
-              "id": "usulan, proposal",
-              "en": "proposal"
-            },
-            {
-              "id": "kabupaten",
-              "en": "county"
-            },
+          "type": "L06",
+          "words": ["shutoken", "kankyou", "shien", "begin-masu"],
+          "trains": "wo-kawakiri-ni",
+          "jp": "首都圏をかわきりに、環境の支援が始まります",
+          "meaning": {
+            "id": "Dimulai dari ibu kota, dukungan lingkungan dimulai.",
+            "en": "Starting in the capital, eco support begins."
+          },
+          "decoys": [
             {
               "id": "kantor distrik",
               "en": "ward office"
             }
           ],
+          "key": "one-61-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shoudaku"],
+          "jp": "承諾",
+          "choices": [
+            {
+              "id": "persetujuan",
+              "en": "consent"
+            },
+            {
+              "id": "jadwal kereta",
+              "en": "timetable"
+            },
+            {
+              "id": "kabupaten",
+              "en": "county"
+            }
+          ],
           "answer": 0,
-          "key": "one-83-l03"
+          "key": "one-72-l03"
         }
       ],
       "sessions": [
@@ -679,11 +761,11 @@
                 },
                 {
                   "pattern": "ni-hoka-naranai",
-                  "words": ["kinkou", "seichou", "rosen", "kakudai"],
-                  "jp": "近郊の成長は、路線の拡大にほかなりません",
+                  "words": ["kinkou", "seichou", "rosen", "kakudai", "kekka"],
+                  "jp": "近郊の成長は、路線の拡大のけっかにほかなりません",
                   "meaning": {
-                    "id": "Tumbuhnya pinggiran tak lain karena jalur meluas.",
-                    "en": "Suburban growth is simply due to rail expansion."
+                    "id": "Tumbuhnya pinggiran tak lain hasil perluasan jalur kereta.",
+                    "en": "Suburban growth is none other than the result of rail expansion."
                   }
                 }
               ],
@@ -708,38 +790,42 @@
         {
           "cards": [
             {
-              "words": ["gun-county"]
+              "words": ["gun-county", "chiku", "kenchou"]
             }
           ],
           "exercises": [
             "one-26-l03",
-            "s2-match-1",
-            "one-41-l04",
+            "one-28-l02",
+            "one-30-l03",
+            "one-46-l04",
             "s2-write-3",
-            "one-27-l06",
-            "one-40-l09",
-            "one-29-l06",
-            "one-44-l04",
-            "one-28-l06j",
-            "one-43-l09",
-            "one-47-l04"
+            "one-32-l06",
+            "one-27-l04",
+            "one-34-l06",
+            "one-29-l04",
+            "one-33-l06j",
+            "one-31-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["jikokuhyou"]
+            }
+          ],
           "exercises": [
-            "one-59-l06",
-            "one-71-l05",
-            "one-60-l06j",
-            "one-73-l03",
-            "one-61-l06",
-            "one-74-l04",
-            "one-62-l06j",
-            "one-75-l02",
-            "one-78-l03",
-            "one-79-l04",
-            "one-80-l02",
-            "one-83-l03"
+            "one-57-l03",
+            "s2-match-1",
+            "one-74-l02",
+            "one-78-l04",
+            "one-58-l06",
+            "one-77-l03",
+            "one-59-l06j",
+            "one-73-l04",
+            "one-60-l06",
+            "one-79-l02",
+            "one-61-l06j",
+            "one-72-l03"
           ]
         }
       ]
@@ -755,7 +841,10 @@
           "words": ["shinkansen-n2", "unkou"]
         },
         {
-          "words": ["teisha"]
+          "words": ["teisha", "shihatsu", "shuuten"]
+        },
+        {
+          "words": ["sharyou", "chien"]
         },
         {
           "pattern": "ni-kagitta-koto-dewa-nai",
@@ -836,7 +925,7 @@
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["unkou", "shinkansen-n2", "teisha"]
+          "words": ["unkou", "shinkansen-n2", "teisha", "shihatsu"]
         },
         {
           "kind": "drill",
@@ -853,12 +942,12 @@
               "en": "train operation"
             },
             {
-              "id": "jaringan transportasi",
-              "en": "transit network"
+              "id": "kabupaten",
+              "en": "county"
             }
           ],
           "answer": 0,
-          "key": "two-115-l03"
+          "key": "two-108-l03"
         },
         {
           "kind": "drill",
@@ -875,21 +964,77 @@
               "en": "limited express"
             },
             {
-              "id": "pinggiran kota dekat",
-              "en": "suburbs"
+              "id": "distrik, kawasan",
+              "en": "district, area"
             }
           ],
           "answer": 0,
-          "key": "two-117-l02"
+          "key": "two-110-l02"
         },
         {
-          "key": "two-120-l05",
+          "kind": "drill",
+          "type": "L03",
+          "words": ["chiku"],
+          "jp": "地区",
+          "choices": [
+            {
+              "id": "distrik, kawasan",
+              "en": "district, area"
+            },
+            {
+              "id": "pengoperasian kereta",
+              "en": "train operation"
+            },
+            {
+              "id": "kantor prefektur",
+              "en": "prefectural office"
+            }
+          ],
+          "answer": 0,
+          "key": "two-112-l03"
+        },
+        {
+          "key": "two-113-l05",
           "kind": "match",
-          "words": ["kinkou", "kuyakusho", "gun-county", "shinkansen-n2"]
+          "words": ["chiku", "kenchou", "jikokuhyou", "shinkansen-n2"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["unkou"],
+          "meaning": {
+            "id": "pengoperasian kereta",
+            "en": "train operation"
+          },
+          "choices": ["運行", "特急", "地区"],
+          "answer": 0,
+          "key": "two-111-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["shinkansen-n2"],
+          "jp": "特急",
+          "choices": [
+            {
+              "id": "kereta ekspres terbatas",
+              "en": "limited express"
+            },
+            {
+              "id": "pengoperasian kereta",
+              "en": "train operation"
+            },
+            {
+              "id": "kabupaten",
+              "en": "county"
+            }
+          ],
+          "answer": 0,
+          "key": "two-116-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["iken-n2"],
           "jp": "ていあん",
           "choices": [
@@ -907,54 +1052,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-119-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["unkou"],
-          "meaning": {
-            "id": "pengoperasian kereta",
-            "en": "train operation"
-          },
-          "choices": ["運行", "特急", "近郊"],
-          "answer": 0,
-          "key": "two-118-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kidou"],
-          "jp": "軌道",
-          "choices": [
-            {
-              "id": "lintasan, jalur rel",
-              "en": "orbit, track"
-            },
-            {
-              "id": "pengoperasian kereta",
-              "en": "train operation"
-            },
-            {
-              "id": "kabupaten",
-              "en": "county"
-            }
-          ],
-          "answer": 0,
-          "key": "two-126-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shutoken", "kankyou", "shien", "begin-masu"],
-          "trains": "wo-kawakiri-ni",
-          "meaning": {
-            "id": "Dimulai dari ibu kota, dukungan lingkungan dimulai.",
-            "en": "Starting in the capital, eco support begins."
-          },
-          "tokens": ["首都圏", "をかわきりに、", "環境", "の", "支援", "が", "始まります"],
-          "distractors": ["運行"],
-          "key": "two-129-l06"
+          "key": "two-119-l03"
         },
         {
           "kind": "drill",
@@ -967,8 +1065,30 @@
               "en": "train stop"
             },
             {
-              "id": "pengoperasian kereta",
-              "en": "train operation"
+              "id": "stasiun akhir",
+              "en": "terminus, last stop"
+            },
+            {
+              "id": "kereta pertama",
+              "en": "first train"
+            }
+          ],
+          "answer": 0,
+          "key": "two-133-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shihatsu"],
+          "jp": "始発",
+          "choices": [
+            {
+              "id": "kereta pertama",
+              "en": "first train"
+            },
+            {
+              "id": "stasiun akhir",
+              "en": "terminus, last stop"
             },
             {
               "id": "kereta ekspres terbatas",
@@ -976,54 +1096,42 @@
             }
           ],
           "answer": 0,
-          "key": "two-140-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shinkansen-n2"],
-          "meaning": {
-            "id": "kereta ekspres terbatas",
-            "en": "limited express"
-          },
-          "choices": ["特急", "ていしゃ", "近郊"],
-          "answer": 0,
-          "key": "two-154-l04"
+          "key": "two-134-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["unkou"],
-          "jp": "運行",
+          "words": ["shuuten"],
+          "jp": "終点",
           "choices": [
             {
-              "id": "pengoperasian kereta",
-              "en": "train operation"
+              "id": "stasiun akhir",
+              "en": "terminus, last stop"
             },
             {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
+              "id": "kereta pertama",
+              "en": "first train"
             },
             {
-              "id": "kantor distrik",
-              "en": "ward office"
+              "id": "kantor prefektur",
+              "en": "prefectural office"
             }
           ],
           "answer": 0,
-          "key": "two-171-l03"
+          "key": "two-135-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sonshitsu", "keikaku", "tekkai"],
-          "trains": "zaru-wo-enai",
+          "words": ["shutoken", "kankyou", "shien", "begin-masu"],
+          "trains": "wo-kawakiri-ni",
           "meaning": {
-            "id": "Kerugian terlalu besar, rencana terpaksa dicabut.",
-            "en": "With huge losses, we must withdraw the plan."
+            "id": "Dimulai dari ibu kota, dukungan lingkungan dimulai.",
+            "en": "Starting in the capital, eco support begins."
           },
-          "tokens": ["損失", "がおおきくて、", "計画", "を", "撤回", "せざるをえません"],
-          "distractors": ["ていしゃ"],
-          "key": "two-143-l06"
+          "tokens": ["首都圏", "をかわきりに、", "環境", "の", "支援", "が", "始まります"],
+          "distractors": ["運行"],
+          "key": "two-139-l06"
         },
         {
           "kind": "drill",
@@ -1035,20 +1143,20 @@
             "en": "Eco issues are not limited to the capital region."
           },
           "tokens": ["環境", "の", "問題", "は", "首都圏", "にかぎったことではありません"],
-          "distractors": ["区役所"],
-          "key": "two-141-l06"
+          "distractors": ["終点"],
+          "key": "two-137-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["teisha"],
+          "words": ["shuuten"],
           "meaning": {
-            "id": "berhenti di stasiun",
-            "en": "train stop"
+            "id": "stasiun akhir",
+            "en": "terminus, last stop"
           },
-          "choices": ["ていしゃ", "運行", "特急"],
+          "choices": ["終点", "始発", "けんちょう"],
           "answer": 0,
-          "key": "two-156-l04"
+          "key": "two-136-l04"
         },
         {
           "kind": "drill",
@@ -1062,23 +1170,97 @@
           },
           "decoys": [
             {
-              "id": "kantor distrik",
-              "en": "ward office"
+              "id": "stasiun akhir",
+              "en": "terminus, last stop"
             }
           ],
-          "key": "two-142-l06j"
+          "key": "two-138-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["rosen"],
+          "words": ["shinkansen-n2"],
           "meaning": {
-            "id": "rute jalur kereta",
-            "en": "rail line"
+            "id": "kereta ekspres terbatas",
+            "en": "limited express"
           },
-          "choices": ["路線", "ていしゃ", "区役所"],
+          "choices": ["特急", "終点", "時刻表"],
           "answer": 0,
-          "key": "two-158-l04"
+          "key": "two-150-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sonshitsu", "keikaku", "tekkai"],
+          "trains": "zaru-wo-enai",
+          "meaning": {
+            "id": "Kerugian terlalu besar, rencana terpaksa dicabut.",
+            "en": "With huge losses, we must withdraw the plan."
+          },
+          "tokens": ["損失", "がおおきくて、", "計画", "を", "撤回", "せざるをえません"],
+          "distractors": ["ていしゃ"],
+          "key": "two-141-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sharyou"],
+          "jp": "車両",
+          "choices": [
+            {
+              "id": "gerbong kereta",
+              "en": "train car"
+            },
+            {
+              "id": "keterlambatan",
+              "en": "delay"
+            },
+            {
+              "id": "kereta pertama",
+              "en": "first train"
+            }
+          ],
+          "answer": 0,
+          "key": "two-161-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["chien"],
+          "jp": "ちえん",
+          "choices": [
+            {
+              "id": "keterlambatan",
+              "en": "delay"
+            },
+            {
+              "id": "gerbong kereta",
+              "en": "train car"
+            },
+            {
+              "id": "stasiun akhir",
+              "en": "terminus, last stop"
+            }
+          ],
+          "answer": 0,
+          "key": "two-163-l02"
+        },
+        {
+          "key": "two-177-l05",
+          "kind": "match",
+          "words": ["unkou", "teisha", "shihatsu", "shuuten"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["teisha"],
+          "meaning": {
+            "id": "berhenti di stasiun",
+            "en": "train stop"
+          },
+          "choices": ["ていしゃ", "ちえん", "車両"],
+          "answer": 0,
+          "key": "two-180-l04"
         },
         {
           "kind": "drill",
@@ -1090,26 +1272,30 @@
             "en": "For mutual agreement, we had to compromise slightly."
           },
           "tokens": ["合意", "のために、すこし", "妥協", "せざるをえませんでした"],
-          "distractors": ["区役所"],
-          "key": "two-145-l06"
+          "distractors": ["終点"],
+          "key": "two-165-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["touron", "giron"],
-          "trains": "uru-enai",
-          "meaning": {
-            "id": "Dalam debat, perdebatan bisa saja jadi panjang.",
-            "en": "In debate, discussion can possibly drag on."
-          },
-          "tokens": ["討論", "では、", "議論", "がながくなることはありえます"],
-          "distractors": ["ていしゃ"],
-          "key": "two-173-l06"
-        },
-        {
-          "key": "two-185-l05",
-          "kind": "match",
-          "words": ["shinkansen-n2", "unkou", "teisha", "shoudaku"]
+          "type": "L03",
+          "words": ["shikai"],
+          "jp": "しかい",
+          "choices": [
+            {
+              "id": "moderator, pemandu",
+              "en": "moderator, MC"
+            },
+            {
+              "id": "keterlambatan",
+              "en": "delay"
+            },
+            {
+              "id": "pengoperasian kereta",
+              "en": "train operation"
+            }
+          ],
+          "answer": 0,
+          "key": "two-179-l03"
         },
         {
           "kind": "drill",
@@ -1123,33 +1309,48 @@
           },
           "decoys": [
             {
-              "id": "pinggiran kota dekat",
-              "en": "suburbs"
+              "id": "kereta pertama",
+              "en": "first train"
             }
           ],
-          "key": "two-174-l06j"
+          "key": "two-166-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["shutoken"],
-          "jp": "首都圏",
-          "choices": [
-            {
-              "id": "wilayah ibu kota",
-              "en": "capital region"
-            },
-            {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
-            },
-            {
-              "id": "kabupaten",
-              "en": "county"
-            }
-          ],
+          "type": "L04",
+          "words": ["sharyou"],
+          "meaning": {
+            "id": "gerbong kereta",
+            "en": "train car"
+          },
+          "choices": ["車両", "ちえん", "始発"],
           "answer": 0,
-          "key": "two-187-l03"
+          "key": "two-162-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["touron", "mondai", "minna"],
+          "trains": "uru-enai",
+          "meaning": {
+            "id": "Dalam debat, semua membahas masalah yang mungkin terjadi.",
+            "en": "In debate, everyone discusses problems that may occur."
+          },
+          "tokens": ["討論", "では、おこりうる", "問題", "を", "皆", "ではなしあいます"],
+          "distractors": ["特急"],
+          "key": "two-167-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["chien"],
+          "meaning": {
+            "id": "keterlambatan",
+            "en": "delay"
+          },
+          "choices": ["ちえん", "車両", "終点"],
+          "answer": 0,
+          "key": "two-164-l04"
         },
         {
           "kind": "drill",
@@ -1161,138 +1362,30 @@
             "en": "Refusing the referee's judgment is impossible."
           },
           "tokens": ["審判", "の", "判断", "を", "拒否", "することはありえません"],
-          "distractors": ["区役所"],
-          "key": "two-175-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["koutsuu-n2"],
-          "meaning": {
-            "id": "jaringan transportasi",
-            "en": "transit network"
-          },
-          "choices": ["交通網", "ていしゃ", "特急"],
-          "answer": 0,
-          "key": "two-188-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shutoken", "kankyou", "shien", "begin-masu"],
-          "trains": "wo-kawakiri-ni",
-          "jp": "首都圏をかわきりに、環境の支援が始まります",
-          "meaning": {
-            "id": "Dimulai dari ibu kota, dukungan lingkungan dimulai.",
-            "en": "Starting in the capital, eco support begins."
-          },
-          "decoys": [
-            {
-              "id": "pengoperasian kereta",
-              "en": "train operation"
-            }
-          ],
-          "key": "two-176-l06j"
+          "distractors": ["終点"],
+          "key": "two-168-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kidou"],
-          "jp": "軌道",
+          "words": ["iken-n2"],
+          "jp": "ていあん",
           "choices": [
             {
-              "id": "lintasan, jalur rel",
-              "en": "orbit, track"
+              "id": "usulan, proposal",
+              "en": "proposal"
             },
             {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
-              "id": "kereta ekspres terbatas",
-              "en": "limited express"
+              "id": "gerbong kereta",
+              "en": "train car"
             }
           ],
           "answer": 0,
-          "key": "two-189-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["rosen"],
-          "jp": "路線",
-          "choices": [
-            {
-              "id": "rute jalur kereta",
-              "en": "rail line"
-            },
-            {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
-            },
-            {
-              "id": "kantor distrik",
-              "en": "ward office"
-            }
-          ],
-          "answer": 0,
-          "key": "two-192-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["dakyou"],
-          "meaning": {
-            "id": "kompromi",
-            "en": "compromise"
-          },
-          "choices": ["妥協", "ていしゃ", "運行"],
-          "answer": 0,
-          "key": "two-193-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shinkansen-n2"],
-          "jp": "特急",
-          "choices": [
-            {
-              "id": "kereta ekspres terbatas",
-              "en": "limited express"
-            },
-            {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
-            },
-            {
-              "id": "pinggiran kota dekat",
-              "en": "suburbs"
-            }
-          ],
-          "answer": 0,
-          "key": "two-194-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["koutsuu-n2"],
-          "jp": "交通網",
-          "choices": [
-            {
-              "id": "jaringan transportasi",
-              "en": "transit network"
-            },
-            {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
-            },
-            {
-              "id": "kereta ekspres terbatas",
-              "en": "limited express"
-            }
-          ],
-          "answer": 0,
-          "key": "two-197-l03"
+          "key": "two-181-l02"
         }
       ],
       "sessions": [
@@ -1335,52 +1428,56 @@
             }
           ],
           "exercises": [
-            "two-115-l03",
-            "two-117-l02",
-            "two-120-l05",
-            "two-119-l02",
+            "two-108-l03",
+            "two-110-l02",
+            "two-112-l03",
+            "two-113-l05",
             "s3-write-1",
-            "two-118-l04",
-            "two-126-l03",
+            "two-111-l04",
+            "two-116-l02",
             "s3-write-2",
-            "two-129-l06"
+            "two-119-l03"
           ]
         },
         {
           "cards": [
             {
-              "words": ["teisha"]
+              "words": ["teisha", "shihatsu", "shuuten"]
             }
           ],
           "exercises": [
-            "two-140-l03",
+            "two-133-l03",
+            "two-134-l02",
+            "two-135-l03",
             "s3-match-1",
-            "two-154-l04",
-            "two-171-l03",
-            "two-143-l06",
+            "two-139-l06",
             "s3-write-3",
-            "two-141-l06",
-            "two-156-l04",
-            "two-142-l06j",
-            "two-158-l04",
-            "two-145-l06"
+            "two-137-l06",
+            "two-136-l04",
+            "two-138-l06j",
+            "two-150-l04",
+            "two-141-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["sharyou", "chien"]
+            }
+          ],
           "exercises": [
-            "two-173-l06",
-            "two-185-l05",
-            "two-174-l06j",
-            "two-187-l03",
-            "two-175-l06",
-            "two-188-l04",
-            "two-176-l06j",
-            "two-189-l02",
-            "two-192-l03",
-            "two-193-l04",
-            "two-194-l02",
-            "two-197-l03"
+            "two-161-l03",
+            "two-163-l02",
+            "two-177-l05",
+            "two-180-l04",
+            "two-165-l06",
+            "two-179-l03",
+            "two-166-l06j",
+            "two-162-l04",
+            "two-167-l06",
+            "two-164-l04",
+            "two-168-l06",
+            "two-181-l02"
           ]
         }
       ]
@@ -1449,14 +1546,14 @@
           "kind": "write",
           "target": "ni-hoka-naranai",
           "prompt": {
-            "id": "Katakan: operasi aman tak lain hasil usaha tiap hari.",
-            "en": "Say: safe driving is none other than daily effort."
+            "id": "Katakan: mengemudi dengan aman tak lain hasil usaha tiap hari.",
+            "en": "Say: safe driving is none other than the result of daily effort."
           },
           "accept": [
-            "^(?:あんぜん|安全)な(?:うんてん|運転)は(?:まいにち|毎日)の(?:どりょく|努力)にほかなりません$"
+            "^(?:あんぜん|安全)な(?:うんてん|運転)は(?:まいにち|毎日)の(?:どりょく|努力)の(?:けっか|結果)にほかなりません$"
           ],
-          "example": "安全な運転は、毎日の努力にほかなりません",
-          "words": ["safe-na", "drive-n", "every-day", "doryoku"]
+          "example": "安全な運転は、毎日の努力のけっかにほかなりません",
+          "words": ["safe-na", "drive-n", "every-day", "doryoku", "kekka"]
         },
         {
           "key": "s3-write-b",
@@ -1475,41 +1572,64 @@
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["kinkou", "kuyakusho", "gun-county", "unkou", "shinkansen-n2", "teisha"]
+          "words": ["kinkou", "kuyakusho", "gun-county", "chiku"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["teisha"],
-          "jp": "ていしゃ",
+          "words": ["kenchou"],
+          "jp": "けんちょう",
           "choices": [
             {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
+              "id": "kantor prefektur",
+              "en": "prefectural office"
             },
             {
-              "id": "pengoperasian kereta",
-              "en": "train operation"
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
-              "id": "kereta ekspres terbatas",
-              "en": "limited express"
+              "id": "gerbong kereta",
+              "en": "train car"
             }
           ],
           "answer": 0,
-          "key": "three-231-l02"
+          "key": "three-211-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tekkai"],
+          "words": ["shihatsu"],
           "meaning": {
-            "id": "pencabutan",
-            "en": "withdrawal"
+            "id": "kereta pertama",
+            "en": "first train"
           },
-          "choices": ["撤回", "ていしゃ", "特急"],
+          "choices": ["始発", "ちえん", "ていしゃ"],
           "answer": 0,
-          "key": "three-246-l04"
+          "key": "three-226-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ryoukin", "mondai", "old", "seigen", "haishi"],
+          "trains": "zaru-wo-enai",
+          "meaning": {
+            "id": "Karena soal tarif, aturan lama terpaksa dihapus.",
+            "en": "Due to fare issues, we must abolish the old limit."
+          },
+          "tokens": [
+            "料金",
+            "の",
+            "問題",
+            "で、",
+            "古い",
+            "制限",
+            "を",
+            "廃止",
+            "せざるをえません"
+          ],
+          "distractors": ["郡"],
+          "key": "three-209-l06"
         },
         {
           "kind": "drill",
@@ -1517,46 +1637,46 @@
           "words": ["kigyou", "keiei", "sonshitsu"],
           "trains": "uru-enai",
           "meaning": {
-            "id": "Dalam manajemen usaha, kerugian bisa saja terjadi.",
-            "en": "In business management, losses can well occur."
+            "id": "Dalam manajemen usaha, kerugian adalah hal yang mungkin terjadi.",
+            "en": "In business management, losses are something that can happen."
           },
-          "tokens": ["企業", "の", "経営", "では、", "損失", "がおこりえます"],
-          "distractors": ["区役所"],
-          "key": "three-232-l06"
+          "tokens": ["企業", "の", "経営", "では、", "損失", "はありうることです"],
+          "distractors": ["近郊"],
+          "key": "three-212-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["goui"],
+          "words": ["shikai"],
           "meaning": {
-            "id": "kesepakatan bersama",
-            "en": "mutual agreement"
+            "id": "moderator, pemandu",
+            "en": "moderator, MC"
           },
-          "choices": ["合意", "ていしゃ", "特急"],
+          "choices": ["しかい", "ちえん", "運行"],
           "answer": 0,
-          "key": "three-262-l04"
+          "key": "three-242-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shutoken"],
-          "jp": "首都圏",
+          "words": ["jikokuhyou"],
+          "jp": "時刻表",
           "choices": [
             {
-              "id": "wilayah ibu kota",
-              "en": "capital region"
+              "id": "jadwal kereta",
+              "en": "timetable"
             },
             {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
-              "id": "kabupaten",
-              "en": "county"
+              "id": "kereta pertama",
+              "en": "first train"
             }
           ],
           "answer": 0,
-          "key": "three-284-l02"
+          "key": "three-264-l02"
         },
         {
           "kind": "drill",
@@ -1569,77 +1689,75 @@
           },
           "tokens": ["彼", "は", "毎日", "やすむことなく、", "部屋", "の", "整理", "をつづけます"],
           "distractors": ["近郊"],
-          "key": "three-249-l06"
+          "key": "three-229-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["haishi"],
+          "words": ["tasuuketsu"],
           "meaning": {
-            "id": "penghapusan",
-            "en": "abolition"
+            "id": "suara terbanyak",
+            "en": "majority vote"
           },
-          "choices": ["廃止", "ていしゃ", "運行"],
+          "choices": ["多数決", "ちえん", "車両"],
           "answer": 0,
-          "key": "three-264-l04"
+          "key": "three-244-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shitsunai", "seiketsu", "mondai", "safe-na"],
+          "words": ["shitsunai", "seiketsu", "mondai", "anshin"],
           "trains": "koto-naku",
           "meaning": {
-            "id": "Dalam ruangan bersih dan aman tanpa masalah.",
-            "en": "Indoors is clean and safe without any trouble."
+            "id": "Dalam ruangan bersih, bisa tinggal tenang tanpa masalah.",
+            "en": "Indoors is clean, letting you live peacefully without trouble."
           },
-          "tokens": ["室内", "は", "せいけつ", "で、", "問題", "がおきることなく", "安全", "です"],
+          "tokens": [
+            "室内",
+            "は",
+            "せいけつ",
+            "で、",
+            "問題",
+            "がおきることなく",
+            "安心",
+            "してくらせます"
+          ],
           "distractors": ["郡"],
-          "key": "three-250-l06"
+          "key": "three-230-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["kinkou"],
           "jp": "近郊",
-          "choices": ["近郊", "ていしゃ", "交通網"],
+          "choices": ["近郊", "ちえん", "運行"],
           "answer": 0,
-          "key": "three-285-l02j"
+          "key": "three-265-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "shitsunai", "kufuu", "watch-v", "person", "kandou"],
+          "words": ["this-n", "shitsunai", "kufuu", "person"],
           "trains": "zu-ni-wa-okanai",
           "meaning": {
-            "id": "Kiat ruang ini pasti membuat penonton terharu.",
-            "en": "This room's ingenuity cannot fail to move viewers."
+            "id": "Kiat ruang ini pasti membuat orang yang melihatnya takjub.",
+            "en": "This room's ingenuity cannot fail to amaze those who see it."
           },
-          "tokens": [
-            "この",
-            "室内",
-            "の",
-            "くふう",
-            "は",
-            "見る",
-            "人",
-            "を",
-            "感動",
-            "させずにはおきません"
-          ],
-          "distractors": ["近郊"],
-          "key": "three-251-l06"
+          "tokens": ["この", "室内", "の", "工夫", "はみる", "人", "をおどろかせずにはおきません"],
+          "distractors": ["けんちょう"],
+          "key": "three-231-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["touron"],
+          "words": ["igi"],
           "meaning": {
-            "id": "diskusi, debat",
-            "en": "debate"
+            "id": "keberatan",
+            "en": "objection"
           },
-          "choices": ["討論", "ていしゃ", "近郊"],
+          "choices": ["いぎ", "ちえん", "始発"],
           "answer": 0,
-          "key": "three-266-l04"
+          "key": "three-246-l04"
         },
         {
           "kind": "drill",
@@ -1651,30 +1769,30 @@
             "en": "The decor's naturalness is sure to delight guests."
           },
           "tokens": ["装飾", "の", "自然さ", "は", "お客様", "をよろこばせずにはおきません"],
-          "distractors": ["ていしゃ"],
-          "key": "three-252-l06"
+          "distractors": ["時刻表"],
+          "key": "three-232-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["dakyou"],
-          "jp": "妥協",
+          "words": ["unkou"],
+          "jp": "運行",
           "choices": [
-            {
-              "id": "kompromi",
-              "en": "compromise"
-            },
-            {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
-            },
             {
               "id": "pengoperasian kereta",
               "en": "train operation"
+            },
+            {
+              "id": "keterlambatan",
+              "en": "delay"
+            },
+            {
+              "id": "kereta pertama",
+              "en": "first train"
             }
           ],
           "answer": 0,
-          "key": "three-282-l03"
+          "key": "three-262-l03"
         },
         {
           "kind": "drill",
@@ -1687,29 +1805,29 @@
           },
           "tokens": ["努力", "をやめることなく、", "暮らし", "をよくしました"],
           "distractors": ["近郊"],
-          "key": "three-287-l06"
+          "key": "three-267-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tekkai"],
-          "jp": "撤回",
+          "words": ["shihatsu"],
+          "jp": "始発",
           "choices": [
             {
-              "id": "pencabutan",
-              "en": "withdrawal"
+              "id": "kereta pertama",
+              "en": "first train"
+            },
+            {
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
               "id": "berhenti di stasiun",
               "en": "train stop"
-            },
-            {
-              "id": "kereta ekspres terbatas",
-              "en": "limited express"
             }
           ],
           "answer": 0,
-          "key": "three-300-l03"
+          "key": "three-280-l03"
         },
         {
           "kind": "drill",
@@ -1725,121 +1843,121 @@
             "な",
             "暮らし",
             "の",
-            "くふう",
+            "工夫",
             "は",
             "注目",
             "をあつめずにはおきません"
           ],
-          "distractors": ["特急"],
-          "key": "three-288-l06"
+          "distractors": ["時刻表"],
+          "key": "three-268-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kyohi"],
+          "words": ["kidou"],
           "meaning": {
-            "id": "penolakan",
-            "en": "refusal"
+            "id": "lintasan, jalur rel",
+            "en": "orbit, track"
           },
-          "choices": ["拒否", "ていしゃ", "運行"],
+          "choices": ["軌道", "ちえん", "終点"],
           "answer": 0,
-          "key": "three-301-l04"
+          "key": "three-281-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["kandou", "tou-tower", "word-n"],
-          "trains": "amari",
+          "trains": "no-amari",
           "meaning": {
-            "id": "Karena terlalu haru, saya tak bisa berkata-kata.",
-            "en": "Overwhelmed by emotion, I stood speechless there."
+            "id": "Karena terlalu haru, saya terdiam di depan menara.",
+            "en": "Overwhelmed by emotion, I was speechless in front of the tower."
           },
           "tokens": ["感動", "のあまり、", "塔", "のまえで", "言葉", "がでませんでした"],
-          "distractors": ["ていしゃ"],
-          "key": "three-289-l06"
+          "distractors": ["時刻表"],
+          "key": "three-269-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["rosen"],
-          "jp": "路線",
+          "words": ["teisha"],
+          "jp": "ていしゃ",
           "choices": [
-            {
-              "id": "rute jalur kereta",
-              "en": "rail line"
-            },
             {
               "id": "berhenti di stasiun",
               "en": "train stop"
             },
             {
-              "id": "kantor distrik",
-              "en": "ward office"
+              "id": "keterlambatan",
+              "en": "delay"
+            },
+            {
+              "id": "gerbong kereta",
+              "en": "train car"
             }
           ],
           "answer": 0,
-          "key": "three-302-l02"
+          "key": "three-282-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hakken", "kekka", "friend"],
-          "trains": "amari",
+          "words": ["hakken"],
+          "trains": "no-amari",
           "meaning": {
-            "id": "Karena terlalu senang, saya ceritakan penemuan itu.",
-            "en": "Out of sheer joy, I told my friend the discovery."
+            "id": "Karena terlalu senang dengar penemuan itu, air mata menetes.",
+            "en": "Out of sheer joy at hearing the discovery, tears welled up."
           },
-          "tokens": ["うれしさのあまり、", "発見", "の", "けっか", "を", "友達", "にはなしました"],
-          "distractors": ["ていしゃ"],
-          "key": "three-290-l06"
+          "tokens": ["うれしさのあまり、", "発見", "をきいておもわずなみだがでました"],
+          "distractors": ["近郊"],
+          "key": "three-270-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["goui"],
-          "jp": "合意",
+          "words": ["chien"],
+          "jp": "ちえん",
           "choices": [
             {
-              "id": "kesepakatan bersama",
-              "en": "mutual agreement"
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
+              "id": "gerbong kereta",
+              "en": "train car"
             },
             {
-              "id": "kereta ekspres terbatas",
-              "en": "limited express"
+              "id": "stasiun akhir",
+              "en": "terminus, last stop"
             }
           ],
           "answer": 0,
-          "key": "three-304-l03"
+          "key": "three-284-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shinpan"],
+          "words": ["shutoken"],
           "meaning": {
-            "id": "penilaian, wasit",
-            "en": "referee, judgment"
+            "id": "wilayah ibu kota",
+            "en": "capital region"
           },
-          "choices": ["審判", "ていしゃ", "特急"],
+          "choices": ["首都圏", "ちえん", "始発"],
           "answer": 0,
-          "key": "three-305-l04"
+          "key": "three-285-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["koutsuu-n2"],
-          "jp": "交通網",
+          "words": ["shuuten"],
+          "jp": "終点",
           "choices": [
             {
-              "id": "jaringan transportasi",
-              "en": "transit network"
+              "id": "stasiun akhir",
+              "en": "terminus, last stop"
             },
             {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
               "id": "kereta ekspres terbatas",
@@ -1847,41 +1965,41 @@
             }
           ],
           "answer": 0,
-          "key": "three-306-l02"
+          "key": "three-286-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["haishi"],
-          "jp": "廃止",
+          "words": ["tasuuketsu"],
+          "jp": "多数決",
           "choices": [
             {
-              "id": "penghapusan",
-              "en": "abolition"
+              "id": "suara terbanyak",
+              "en": "majority vote"
             },
             {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
-              "id": "pengoperasian kereta",
-              "en": "train operation"
+              "id": "gerbong kereta",
+              "en": "train car"
             }
           ],
           "answer": 0,
-          "key": "three-308-l03"
+          "key": "three-288-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["seiri"],
+          "words": ["rosen"],
           "meaning": {
-            "id": "perapian, penataan",
-            "en": "organizing"
+            "id": "rute jalur kereta",
+            "en": "rail line"
           },
-          "choices": ["整理", "ていしゃ", "特急"],
+          "choices": ["路線", "ちえん", "ていしゃ"],
           "answer": 0,
-          "key": "three-309-l04"
+          "key": "three-289-l04"
         }
       ],
       "sessions": [
@@ -1900,13 +2018,14 @@
           "exercises": [
             "s3-carrier-域",
             "s3-match-1-2",
-            "three-231-l02",
-            "three-246-l04",
+            "three-211-l02",
+            "three-226-l04",
             "s3-write-a",
             "s3-carrier-圏",
-            "s3-write-b",
+            "three-209-l06",
             "s3-carrier-郊",
-            "three-232-l06"
+            "s3-write-b",
+            "three-212-l06"
           ]
         },
         {
@@ -1920,34 +2039,34 @@
           ],
           "exercises": [
             "s3-carrier-区",
-            "three-262-l04",
-            "three-284-l02",
+            "three-242-l04",
+            "three-264-l02",
             "s3-carrier-郡",
-            "three-249-l06",
-            "three-264-l04",
-            "three-250-l06",
-            "three-285-l02j",
-            "three-251-l06",
-            "three-266-l04",
-            "three-252-l06",
-            "three-282-l03"
+            "three-229-l06",
+            "three-244-l04",
+            "three-230-l06",
+            "three-265-l02j",
+            "three-231-l06",
+            "three-246-l04",
+            "three-232-l06",
+            "three-262-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-287-l06",
-            "three-300-l03",
-            "three-288-l06",
-            "three-301-l04",
-            "three-289-l06",
-            "three-302-l02",
-            "three-290-l06",
-            "three-304-l03",
-            "three-305-l04",
-            "three-306-l02",
-            "three-308-l03",
-            "three-309-l04"
+            "three-267-l06",
+            "three-280-l03",
+            "three-268-l06",
+            "three-281-l04",
+            "three-269-l06",
+            "three-282-l02",
+            "three-270-l06",
+            "three-284-l03",
+            "three-285-l04",
+            "three-286-l02",
+            "three-288-l03",
+            "three-289-l04"
           ]
         }
       ]
@@ -1993,14 +2112,14 @@
           "kind": "write",
           "target": "ni-hoka-naranai",
           "prompt": {
-            "id": "Katakan: tumbuhnya pinggiran tak lain karena jalur meluas.",
-            "en": "Say: suburban growth is simply due to rail expansion."
+            "id": "Katakan: tumbuhnya pinggiran tak lain hasil perluasan jalur kereta.",
+            "en": "Say: suburban growth is none other than the result of rail expansion."
           },
           "accept": [
-            "^(?:きんこう|近郊)の(?:せいちょう|成長)は(?:ろせん|路線)の(?:かくだい|拡大)にほかなりません$"
+            "^(?:きんこう|近郊)の(?:せいちょう|成長)は(?:ろせん|路線)の(?:かくだい|拡大)の(?:けっか|結果)にほかなりません$"
           ],
-          "example": "近郊の成長は、路線の拡大にほかなりません",
-          "words": ["kinkou", "seichou", "rosen", "kakudai"]
+          "example": "近郊の成長は、路線の拡大のけっかにほかなりません",
+          "words": ["kinkou", "seichou", "rosen", "kakudai", "kekka"]
         },
         {
           "key": "s4-write-b2",
@@ -2019,7 +2138,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["kinkou", "kuyakusho", "gun-county", "unkou", "shinkansen-n2", "teisha"]
+          "words": ["shuuten", "sharyou", "chien"]
         },
         {
           "kind": "drill",
@@ -2031,42 +2150,42 @@
             "en": "Since buying these clothes, I have never worn them."
           },
           "tokens": ["この", "衣服", "は", "買った", "きり、いちども", "着た", "ことがありません"],
-          "distractors": ["ていしゃ"],
-          "key": "four-343-l06"
+          "distractors": ["時刻表"],
+          "key": "four-320-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["dakyou"],
-          "jp": "妥協",
+          "words": ["sharyou"],
+          "jp": "車両",
           "choices": [
             {
-              "id": "kompromi",
-              "en": "compromise"
+              "id": "gerbong kereta",
+              "en": "train car"
             },
             {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
-              "id": "pengoperasian kereta",
-              "en": "train operation"
+              "id": "kereta pertama",
+              "en": "first train"
             }
           ],
           "answer": 0,
-          "key": "four-345-l02"
+          "key": "four-322-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["seiketsu"],
+          "words": ["koutsuu-n2"],
           "meaning": {
-            "id": "kebersihan",
-            "en": "cleanliness"
+            "id": "jaringan transportasi",
+            "en": "transit network"
           },
-          "choices": ["せいけつ", "ていしゃ", "郡"],
+          "choices": ["交通網", "ちえん", "終点"],
           "answer": 0,
-          "key": "four-363-l04"
+          "key": "four-340-l04"
         },
         {
           "kind": "drill",
@@ -2078,91 +2197,22 @@
             "en": "Since putting the mirror in the room, it sits unused."
           },
           "tokens": ["鏡", "は", "部屋", "においたきり、つかっていません"],
-          "distractors": ["特急"],
-          "key": "four-346-l06"
+          "distractors": ["地区"],
+          "key": "four-323-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tekkai"],
-          "jp": "撤回",
+          "words": ["shikai"],
+          "jp": "しかい",
           "choices": [
             {
-              "id": "pencabutan",
-              "en": "withdrawal"
+              "id": "moderator, pemandu",
+              "en": "moderator, MC"
             },
             {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
-            },
-            {
-              "id": "kereta ekspres terbatas",
-              "en": "limited express"
-            }
-          ],
-          "answer": 0,
-          "key": "four-348-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["touron"],
-          "jp": "討論",
-          "choices": [
-            {
-              "id": "diskusi, debat",
-              "en": "debate"
-            },
-            {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
-            },
-            {
-              "id": "pinggiran kota dekat",
-              "en": "suburbs"
-            }
-          ],
-          "answer": 0,
-          "key": "four-344-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sekihi", "kokoro"],
-          "trains": "amari",
-          "meaning": {
-            "id": "Karena terlalu sedih, hati sakit di depan prasasti.",
-            "en": "Out of grief, my heart ached before the monument."
-          },
-          "tokens": ["かなしみのあまり、", "石碑", "のまえで", "心", "がいたくなりました"],
-          "distractors": ["運行"],
-          "key": "four-366-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shitsunai"],
-          "meaning": {
-            "id": "dalam ruangan",
-            "en": "indoors"
-          },
-          "choices": ["室内", "ていしゃ", "区役所"],
-          "answer": 0,
-          "key": "four-367-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kyohi"],
-          "jp": "拒否",
-          "choices": [
-            {
-              "id": "penolakan",
-              "en": "refusal"
-            },
-            {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
               "id": "pengoperasian kereta",
@@ -2170,29 +2220,98 @@
             }
           ],
           "answer": 0,
-          "key": "four-389-l03"
+          "key": "four-325-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["igi"],
+          "jp": "いぎ",
+          "choices": [
+            {
+              "id": "keberatan",
+              "en": "objection"
+            },
+            {
+              "id": "keterlambatan",
+              "en": "delay"
+            },
+            {
+              "id": "kereta pertama",
+              "en": "first train"
+            }
+          ],
+          "answer": 0,
+          "key": "four-321-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sekihi", "kokoro"],
+          "trains": "no-amari",
+          "meaning": {
+            "id": "Karena terlalu sedih, hati sakit di depan prasasti.",
+            "en": "Out of grief, my heart ached before the monument."
+          },
+          "tokens": ["かなしみのあまり、", "石碑", "のまえで", "心", "がいたくなりました"],
+          "distractors": ["けんちょう"],
+          "key": "four-343-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tetsudou"],
+          "meaning": {
+            "id": "perkeretaapian",
+            "en": "railway"
+          },
+          "choices": ["鉄道", "ちえん", "運行"],
+          "answer": 0,
+          "key": "four-344-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kidou"],
+          "jp": "軌道",
+          "choices": [
+            {
+              "id": "lintasan, jalur rel",
+              "en": "orbit, track"
+            },
+            {
+              "id": "keterlambatan",
+              "en": "delay"
+            },
+            {
+              "id": "stasiun akhir",
+              "en": "terminus, last stop"
+            }
+          ],
+          "answer": 0,
+          "key": "four-366-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["goui"],
-          "jp": "合意",
+          "words": ["tasuuketsu"],
+          "jp": "多数決",
           "choices": [
             {
-              "id": "kesepakatan bersama",
-              "en": "mutual agreement"
+              "id": "suara terbanyak",
+              "en": "majority vote"
             },
             {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
-              "id": "kereta ekspres terbatas",
-              "en": "limited express"
+              "id": "gerbong kereta",
+              "en": "train car"
             }
           ],
           "answer": 0,
-          "key": "four-391-l02"
+          "key": "four-368-l02"
         },
         {
           "kind": "drill",
@@ -2205,50 +2324,50 @@
           },
           "tokens": ["帽子", "を", "袋", "にいれたきり、わすれていました"],
           "distractors": ["近郊"],
-          "key": "four-368-l06"
+          "key": "four-345-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kurashi"],
+          "words": ["senro"],
           "meaning": {
-            "id": "kehidupan sehari-hari",
-            "en": "daily living"
+            "id": "rel kereta api",
+            "en": "railway track"
           },
-          "choices": ["暮らし", "ていしゃ", "郡"],
+          "choices": ["線路", "ちえん", "ていしゃ"],
           "answer": 0,
-          "key": "four-369-l04"
+          "key": "four-346-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["kuyakusho"],
           "jp": "区役所",
-          "choices": ["区役所", "ていしゃ", "郡"],
+          "choices": ["区役所", "ちえん", "始発"],
           "answer": 0,
-          "key": "four-392-l02j"
+          "key": "four-369-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shinpan"],
-          "jp": "審判",
+          "words": ["shutoken"],
+          "jp": "首都圏",
           "choices": [
             {
-              "id": "penilaian, wasit",
-              "en": "referee, judgment"
+              "id": "wilayah ibu kota",
+              "en": "capital region"
             },
             {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
-              "id": "kereta ekspres terbatas",
-              "en": "limited express"
+              "id": "kereta pertama",
+              "en": "first train"
             }
           ],
           "answer": 0,
-          "key": "four-394-l03"
+          "key": "four-371-l03"
         },
         {
           "kind": "drill",
@@ -2260,64 +2379,64 @@
             "en": "After a long survey, old ruins were found."
           },
           "tokens": ["長い", "ちょうさ", "のすえに、", "古い", "遺跡", "をみつけました"],
-          "distractors": ["運行"],
-          "key": "four-370-l06"
+          "distractors": ["けんちょう"],
+          "key": "four-347-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kufuu"],
+          "words": ["dakyou"],
           "meaning": {
-            "id": "akal, kiat kreatif",
-            "en": "ingenuity, device"
+            "id": "kompromi",
+            "en": "compromise"
           },
-          "choices": ["くふう", "ていしゃ", "運行"],
+          "choices": ["妥協", "ちえん", "車両"],
           "answer": 0,
-          "key": "four-371-l04"
+          "key": "four-348-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["haishi"],
-          "jp": "廃止",
+          "words": ["igi"],
+          "jp": "いぎ",
           "choices": [
             {
-              "id": "penghapusan",
-              "en": "abolition"
+              "id": "keberatan",
+              "en": "objection"
             },
             {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
-              "id": "pengoperasian kereta",
-              "en": "train operation"
+              "id": "kereta pertama",
+              "en": "first train"
             }
           ],
           "answer": 0,
-          "key": "four-396-l02"
+          "key": "four-373-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["seiri"],
-          "jp": "整理",
+          "words": ["rosen"],
+          "jp": "路線",
           "choices": [
             {
-              "id": "perapian, penataan",
-              "en": "organizing"
+              "id": "rute jalur kereta",
+              "en": "rail line"
+            },
+            {
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
               "id": "berhenti di stasiun",
               "en": "train stop"
-            },
-            {
-              "id": "kereta ekspres terbatas",
-              "en": "limited express"
             }
           ],
           "answer": 0,
-          "key": "four-399-l03"
+          "key": "four-376-l03"
         }
       ],
       "sessions": [
@@ -2326,32 +2445,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-343-l06",
-            "four-345-l02",
+            "four-320-l06",
+            "four-322-l02",
             "s4-write-a",
-            "four-363-l04",
+            "four-340-l04",
             "s4-write-a2",
-            "four-346-l06",
-            "four-348-l02",
-            "four-344-l03",
+            "four-323-l06",
+            "four-325-l02",
+            "four-321-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-366-l06",
-            "four-367-l04",
-            "four-389-l03",
-            "four-391-l02",
-            "four-368-l06",
-            "four-369-l04",
-            "four-392-l02j",
-            "four-394-l03",
-            "four-370-l06",
-            "four-371-l04",
-            "four-396-l02",
-            "four-399-l03"
+            "four-343-l06",
+            "four-344-l04",
+            "four-366-l03",
+            "four-368-l02",
+            "four-345-l06",
+            "four-346-l04",
+            "four-369-l02j",
+            "four-371-l03",
+            "four-347-l06",
+            "four-348-l04",
+            "four-373-l02",
+            "four-376-l03"
           ]
         }
       ]
@@ -2369,14 +2488,14 @@
           "kind": "write",
           "target": "ni-hoka-naranai",
           "prompt": {
-            "id": "Katakan: tumbuhnya pinggiran tak lain karena jalur meluas.",
-            "en": "Say: suburban growth is simply due to rail expansion."
+            "id": "Katakan: tumbuhnya pinggiran tak lain hasil perluasan jalur kereta.",
+            "en": "Say: suburban growth is none other than the result of rail expansion."
           },
           "accept": [
-            "^(?:きんこう|近郊)の(?:せいちょう|成長)は(?:ろせん|路線)の(?:かくだい|拡大)にほかなりません$"
+            "^(?:きんこう|近郊)の(?:せいちょう|成長)は(?:ろせん|路線)の(?:かくだい|拡大)の(?:けっか|結果)にほかなりません$"
           ],
-          "example": "近郊の成長は、路線の拡大にほかなりません",
-          "words": ["kinkou", "seichou", "rosen", "kakudai"]
+          "example": "近郊の成長は、路線の拡大のけっかにほかなりません",
+          "words": ["kinkou", "seichou", "rosen", "kakudai", "kekka"]
         },
         {
           "key": "palm-write-b",
@@ -2417,63 +2536,63 @@
           },
           "tokens": ["議論", "のすえに、", "石碑", "を", "遺産", "としてまもることにきめました"],
           "distractors": ["近郊"],
-          "key": "palm-410-l06"
+          "key": "palm-387-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["seiketsu"],
-          "jp": "せいけつ",
+          "words": ["koutsuu-n2"],
+          "jp": "交通網",
           "choices": [
             {
-              "id": "kebersihan",
-              "en": "cleanliness"
+              "id": "jaringan transportasi",
+              "en": "transit network"
             },
             {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
-              "id": "kabupaten",
-              "en": "county"
+              "id": "stasiun akhir",
+              "en": "terminus, last stop"
             }
           ],
           "answer": 0,
-          "key": "palm-420-l03"
+          "key": "palm-397-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shizensa"],
+          "words": ["tekkai"],
           "meaning": {
-            "id": "kealamian",
-            "en": "naturalness"
+            "id": "pencabutan",
+            "en": "withdrawal"
           },
-          "choices": ["自然さ", "ていしゃ", "区役所"],
+          "choices": ["撤回", "ちえん", "終点"],
           "answer": 0,
-          "key": "palm-421-l04"
+          "key": "palm-398-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["touron"],
-          "jp": "討論",
+          "words": ["kidou"],
+          "jp": "軌道",
           "choices": [
             {
-              "id": "diskusi, debat",
-              "en": "debate"
+              "id": "lintasan, jalur rel",
+              "en": "orbit, track"
             },
             {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
-              "id": "pinggiran kota dekat",
-              "en": "suburbs"
+              "id": "stasiun akhir",
+              "en": "terminus, last stop"
             }
           ],
           "answer": 0,
-          "key": "palm-422-l02"
+          "key": "palm-399-l02"
         },
         {
           "kind": "drill",
@@ -2495,63 +2614,72 @@
             "終わりました"
           ],
           "distractors": ["近郊"],
-          "key": "palm-411-l06"
+          "key": "palm-388-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shinkansen-n2"],
-          "jp": "特急",
-          "choices": ["特急", "ていしゃ", "近郊"],
+          "words": ["chiku"],
+          "jp": "地区",
+          "choices": ["地区", "ちえん", "始発"],
           "answer": 0,
-          "key": "palm-423-l02j"
+          "key": "palm-400-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shitsunai"],
-          "jp": "室内",
+          "words": ["tetsudou"],
+          "jp": "鉄道",
           "choices": [
             {
-              "id": "dalam ruangan",
-              "en": "indoors"
+              "id": "perkeretaapian",
+              "en": "railway"
             },
             {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
-              "id": "kantor distrik",
-              "en": "ward office"
+              "id": "pengoperasian kereta",
+              "en": "train operation"
             }
           ],
           "answer": 0,
-          "key": "palm-425-l03"
+          "key": "palm-402-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kaiteki"],
+          "words": ["goui"],
           "meaning": {
-            "id": "nyaman",
-            "en": "comfortable"
+            "id": "kesepakatan bersama",
+            "en": "mutual agreement"
           },
-          "choices": ["かいてき", "ていしゃ", "近郊"],
+          "choices": ["合意", "ちえん", "終点"],
           "answer": 0,
-          "key": "palm-426-l04"
+          "key": "palm-403-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["giron", "meeting-n", "kaiketsu", "owarimashita"],
+          "words": ["giron", "mondai", "kaiketsu", "meeting-n"],
           "trains": "ageku",
           "meaning": {
-            "id": "Usai debat lama, rapat berakhir tanpa solusi.",
-            "en": "After long debate, the meeting ended unresolved."
+            "id": "Usai debat lama, rapat berakhir tanpa masalah terpecahkan.",
+            "en": "After long debate, the meeting ended with the issue unresolved."
           },
-          "tokens": ["議論", "のあげく、", "会議", "は", "解決", "せずに", "終わりました"],
-          "distractors": ["区役所"],
-          "key": "palm-412-l06"
+          "tokens": [
+            "議論",
+            "のあげく、",
+            "問題",
+            "が",
+            "解決",
+            "せずに",
+            "会議",
+            "がおわりました"
+          ],
+          "distractors": ["時刻表"],
+          "key": "palm-389-l06"
         }
       ],
       "sessions": [
@@ -2559,17 +2687,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-410-l06",
-            "palm-420-l03",
-            "palm-421-l04",
-            "palm-422-l02",
+            "palm-387-l06",
+            "palm-397-l03",
+            "palm-398-l04",
+            "palm-399-l02",
             "palm-write-b",
-            "palm-411-l06",
-            "palm-423-l02j",
-            "palm-425-l03",
+            "palm-388-l06",
+            "palm-400-l02j",
+            "palm-402-l03",
             "palm-write-b2",
-            "palm-426-l04",
-            "palm-412-l06"
+            "palm-403-l04",
+            "palm-389-l06"
           ]
         }
       ]
@@ -2587,14 +2715,14 @@
           "kind": "write",
           "target": "ni-hoka-naranai",
           "prompt": {
-            "id": "Katakan: operasi aman tak lain hasil usaha tiap hari.",
-            "en": "Say: safe driving is none other than daily effort."
+            "id": "Katakan: mengemudi dengan aman tak lain hasil usaha tiap hari.",
+            "en": "Say: safe driving is none other than the result of daily effort."
           },
           "accept": [
-            "^(?:あんぜん|安全)な(?:うんてん|運転)は(?:まいにち|毎日)の(?:どりょく|努力)にほかなりません$"
+            "^(?:あんぜん|安全)な(?:うんてん|運転)は(?:まいにち|毎日)の(?:どりょく|努力)の(?:けっか|結果)にほかなりません$"
           ],
-          "example": "安全な運転は、毎日の努力にほかなりません",
-          "words": ["safe-na", "drive-n", "every-day", "doryoku"]
+          "example": "安全な運転は、毎日の努力のけっかにほかなりません",
+          "words": ["safe-na", "drive-n", "every-day", "doryoku", "kekka"]
         },
         {
           "key": "rev-write-b",
@@ -2641,165 +2769,142 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["kinkou", "kuyakusho", "gun-county", "unkou", "shinkansen-n2", "teisha"]
+          "words": ["kinkou", "kuyakusho", "gun-county", "chiku"]
+        },
+        {
+          "key": "rev-match-2",
+          "kind": "match",
+          "words": ["kenchou", "jikokuhyou", "unkou", "shinkansen-n2"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["teisha", "shihatsu", "shuuten", "sharyou", "chien"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tou-tower"],
+          "words": ["haishi"],
           "meaning": {
-            "id": "menara",
-            "en": "tower"
+            "id": "penghapusan",
+            "en": "abolition"
           },
-          "choices": ["塔", "ていしゃ", "運行"],
+          "choices": ["廃止", "ちえん", "車両"],
           "answer": 0,
-          "key": "review-447-l04"
+          "key": "review-423-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kyohi"],
-          "jp": "拒否",
+          "words": ["shutoken"],
+          "jp": "首都圏",
           "choices": [
             {
-              "id": "penolakan",
-              "en": "refusal"
+              "id": "wilayah ibu kota",
+              "en": "capital region"
             },
             {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
-              "id": "pengoperasian kereta",
-              "en": "train operation"
+              "id": "kereta pertama",
+              "en": "first train"
             }
           ],
           "answer": 0,
-          "key": "review-449-l02"
+          "key": "review-425-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["doryoku", "bunkazai", "tenji", "make-mashita"],
+          "words": ["doryoku", "bunkazai", "tenji"],
           "trains": "sue-ni",
           "meaning": {
-            "id": "Setelah usaha panjang, pameran cagar budaya dibuat.",
-            "en": "After long effort, a heritage exhibit was made."
+            "id": "Setelah usaha panjang, pameran cagar budaya dibuka.",
+            "en": "After long effort, a heritage exhibit was opened."
           },
-          "tokens": ["努力", "のすえに、", "文化財", "の", "展示", "を", "作りました"],
-          "distractors": ["特急"],
-          "key": "review-454-l06"
+          "tokens": ["努力", "のすえに、", "文化財", "の", "展示", "をひらきました"],
+          "distractors": ["区役所"],
+          "key": "review-430-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hakken"],
+          "words": ["jouho"],
           "meaning": {
-            "id": "penemuan",
-            "en": "discovery"
+            "id": "konsesi, kelonggaran",
+            "en": "concession"
           },
-          "choices": ["発見", "ていしゃ", "運行"],
+          "choices": ["譲歩", "ちえん", "ていしゃ"],
           "answer": 0,
-          "key": "review-451-l04"
+          "key": "review-427-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shinpan"],
-          "jp": "審判",
+          "words": ["rosen"],
+          "jp": "路線",
           "choices": [
             {
-              "id": "penilaian, wasit",
-              "en": "referee, judgment"
+              "id": "rute jalur kereta",
+              "en": "rail line"
+            },
+            {
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
               "id": "berhenti di stasiun",
               "en": "train stop"
-            },
-            {
-              "id": "kereta ekspres terbatas",
-              "en": "limited express"
             }
           ],
           "answer": 0,
-          "key": "review-453-l02"
+          "key": "review-429-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["budou", "practice-n", "body"],
+          "words": ["kare", "budou", "practice-n", "body"],
           "trains": "ageku",
           "meaning": {
             "id": "Usai latihan bela diri berlebih, badannya cedera.",
-            "en": "After overdoing martial arts, he hurt his body."
+            "en": "After overdoing martial arts training, he hurt his body."
           },
           "tokens": [
-            "むりな",
+            "彼",
+            "は",
             "武道",
-            "の",
+            "のむりな",
             "れんしゅう",
             "のあげく、",
             "体",
             "をいためてしまいました"
           ],
-          "distractors": ["運行"],
-          "key": "review-458-l06"
+          "distractors": ["区役所"],
+          "key": "review-434-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kurashi"],
-          "jp": "暮らし",
+          "words": ["senro"],
+          "jp": "線路",
           "choices": [
             {
-              "id": "kehidupan sehari-hari",
-              "en": "daily living"
+              "id": "rel kereta api",
+              "en": "railway track"
+            },
+            {
+              "id": "keterlambatan",
+              "en": "delay"
             },
             {
               "id": "berhenti di stasiun",
               "en": "train stop"
-            },
-            {
-              "id": "kabupaten",
-              "en": "county"
             }
           ],
           "answer": 0,
-          "key": "review-448-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kiso"],
-          "meaning": {
-            "id": "dasar, fondasi",
-            "en": "foundation"
-          },
-          "choices": ["きそ", "ていしゃ", "特急"],
-          "answer": 0,
-          "key": "review-455-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["seiri"],
-          "jp": "整理",
-          "choices": [
-            {
-              "id": "perapian, penataan",
-              "en": "organizing"
-            },
-            {
-              "id": "berhenti di stasiun",
-              "en": "train stop"
-            },
-            {
-              "id": "kereta ekspres terbatas",
-              "en": "limited express"
-            }
-          ],
-          "answer": 0,
-          "key": "review-457-l02"
+          "key": "review-424-l03"
         }
       ],
       "sessions": [
@@ -2808,18 +2913,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-447-l04",
-            "review-449-l02",
-            "review-454-l06",
+            "review-423-l04",
+            "review-425-l02",
+            "review-430-l06",
             "rev-write-b",
-            "review-451-l04",
-            "review-453-l02",
-            "review-458-l06",
+            "rev-match-2",
+            "review-427-l04",
+            "review-429-l02",
             "rev-write-a2",
-            "review-448-l03",
+            "review-434-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-455-l04",
-            "review-457-l02"
+            "review-424-l03"
           ]
         }
       ]

@@ -25,13 +25,40 @@
       "spellings": ["条約"]
     },
     {
-      "key": "houtei",
-      "jp": "ほうてい",
+      "key": "saiban",
+      "jp": "さいばん",
       "meaning": {
-        "id": "ruang sidang",
-        "en": "courtroom"
+        "id": "persidangan",
+        "en": "trial"
       },
-      "spellings": ["法廷"]
+      "spellings": ["裁判"]
+    },
+    {
+      "key": "bengoshi",
+      "jp": "べんごし",
+      "meaning": {
+        "id": "pengacara",
+        "en": "lawyer"
+      },
+      "spellings": ["弁護士"]
+    },
+    {
+      "key": "saibankan",
+      "jp": "さいばんかん",
+      "meaning": {
+        "id": "hakim",
+        "en": "judge"
+      },
+      "spellings": ["裁判官"]
+    },
+    {
+      "key": "jinken",
+      "jp": "じんけん",
+      "meaning": {
+        "id": "hak asasi manusia",
+        "en": "human rights"
+      },
+      "spellings": ["人権"]
     },
     {
       "key": "soshou",
@@ -52,13 +79,40 @@
       "spellings": ["弁護"]
     },
     {
-      "key": "saiban",
-      "jp": "さいばん",
+      "key": "houtei",
+      "jp": "ほうてい",
       "meaning": {
-        "id": "persidangan",
-        "en": "trial"
+        "id": "ruang sidang",
+        "en": "courtroom"
       },
-      "spellings": ["裁判"]
+      "spellings": ["法廷"]
+    },
+    {
+      "key": "hanketsu",
+      "jp": "はんけつ",
+      "meaning": {
+        "id": "putusan pengadilan",
+        "en": "verdict, judgment"
+      },
+      "spellings": ["判決"]
+    },
+    {
+      "key": "shouko",
+      "jp": "しょうこ",
+      "meaning": {
+        "id": "barang bukti",
+        "en": "evidence, proof"
+      },
+      "spellings": ["証拠"]
+    },
+    {
+      "key": "shougen",
+      "jp": "しょうげん",
+      "meaning": {
+        "id": "kesaksian",
+        "en": "testimony"
+      },
+      "spellings": ["証言"]
     }
   ],
   "carriers": [
@@ -98,7 +152,7 @@
       "title": "Nからみれば",
       "reason": {
         "id": "Pakai Nからみれば untuk menilai suatu hal bila dilihat dari sudut pandang N.",
-        "en": "Use Nからみれば to evaluate something when viewed from N perspective."
+        "en": "Use Nからみれば to evaluate something when viewed from N's perspective."
       }
     },
     "wo-tsuujite": {
@@ -121,7 +175,10 @@
           "words": ["kenpou", "jouyaku"]
         },
         {
-          "words": ["houtei"]
+          "words": ["saiban", "bengoshi", "saibankan"]
+        },
+        {
+          "words": ["jinken"]
         },
         {
           "pattern": "kara-mireba",
@@ -137,16 +194,16 @@
               "jp": "外国人からみれば、にほんの法律は面白いです",
               "meaning": {
                 "id": "Dilihat dari orang asing, undang-undang Jepang itu menarik.",
-                "en": "From a foreigner view, Japanese law is interesting."
+                "en": "From a foreigner's view, Japanese law is interesting."
               }
             },
             {
               "pattern": "kara-mireba",
               "words": ["kenpou", "kenri", "sekinin", "taisetsu"],
-              "jp": "憲法からみれば、権利と責任はどちらも大切です",
+              "jp": "憲法のしてんからみれば、権利と責任はどちらも大切です",
               "meaning": {
-                "id": "Dilihat dari konstitusi, hak dan tanggung jawab sama penting.",
-                "en": "From the constitution view, rights and duties both matter."
+                "id": "Dilihat dari sudut pandang konstitusi, hak dan tanggung jawab sama-sama penting.",
+                "en": "Seen from the constitution's perspective, rights and duties both matter."
               }
             }
           ],
@@ -163,7 +220,7 @@
           "target": "kara-mireba",
           "prompt": {
             "id": "Katakan: dilihat dari orang asing, undang-undang Jepang itu menarik.",
-            "en": "Say: from a foreigner view, Japanese law is interesting."
+            "en": "Say: from a foreigner's view, Japanese law is interesting."
           },
           "accept": [
             "^(?:がいこくじん|外国人)からみれば(?:にほん)の(?:ほうりつ|法律)は(?:おもしろい|面白い)です$"
@@ -176,13 +233,13 @@
           "kind": "write",
           "target": "kara-mireba",
           "prompt": {
-            "id": "Katakan: dilihat dari konstitusi, hak dan tanggung jawab sama penting.",
-            "en": "Say: from the constitution view, rights and duties both matter."
+            "id": "Katakan: dilihat dari sudut pandang konstitusi, hak dan tanggung jawab sama-sama penting.",
+            "en": "Say: seen from the constitution's perspective, rights and duties both matter."
           },
           "accept": [
-            "^(?:けんぽう|憲法)からみれば(?:けんり|権利)と(?:せきにん|責任)はどちらも(?:たいせつ|大切)です$"
+            "^(?:けんぽう|憲法)のしてんからみれば(?:けんり|権利)と(?:せきにん|責任)はどちらも(?:たいせつ|大切)です$"
           ],
-          "example": "憲法からみれば、権利と責任はどちらも大切です",
+          "example": "憲法のしてんからみれば、権利と責任はどちらも大切です",
           "words": ["kenpou", "kenri", "sekinin", "taisetsu"]
         },
         {
@@ -190,19 +247,19 @@
           "kind": "write",
           "target": "kara-mireba",
           "prompt": {
-            "id": "Katakan: dilihat dari perjanjian dunia, kerja sama sangat perlu.",
-            "en": "Say: seen from world treaties, cooperation is necessary."
+            "id": "Katakan: bila dilihat dari perjanjian internasional, masalah ini memerlukan kerja sama.",
+            "en": "Say: seen from international treaties, this issue requires cooperation."
           },
           "accept": [
-            "^(?:せかい|世界)の(?:じょうやく|条約)からみれば(?:きょうりょく|協力)が(?:ひつよう|必要)です$"
+            "^(?:こくさい|国際)(?:じょうやく|条約)からみればこの(?:もんだい|問題)は(?:きょうりょく|協力)が(?:ひつよう|必要)です$"
           ],
-          "example": "世界の条約からみれば、協力が必要です",
-          "words": ["world-n", "jouyaku", "kyouryoku", "hitsuyou"]
+          "example": "国際条約からみれば、この問題は協力が必要です",
+          "words": ["kokusai", "jouyaku", "mondai", "kyouryoku", "hitsuyou"]
         },
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["kenpou", "jouyaku", "houtei"]
+          "words": ["kenpou", "jouyaku", "saiban", "bengoshi", "saibankan", "jinken"]
         },
         {
           "kind": "drill",
@@ -219,8 +276,8 @@
               "en": "treaty"
             },
             {
-              "id": "tanda tangan",
-              "en": "signature"
+              "id": "pegawai negeri",
+              "en": "civil servant"
             }
           ],
           "answer": 0,
@@ -241,8 +298,8 @@
               "en": "constitution"
             },
             {
-              "id": "reputasi, ulasan",
-              "en": "reputation, review"
+              "id": "standar, acuan",
+              "en": "standard, criteria"
             }
           ],
           "answer": 0,
@@ -256,14 +313,14 @@
             "id": "kritik",
             "en": "criticism"
           },
-          "choices": ["批判", "条約", "署名"],
+          "choices": ["批判", "条約", "公務員"],
           "answer": 0,
           "key": "one-05-l04"
         },
         {
           "key": "one-06-l05",
           "kind": "match",
-          "words": ["jinjibu", "sentaku-choice", "shorui", "hihan"]
+          "words": ["shorui", "jinji", "oubo", "hihan"]
         },
         {
           "kind": "drill",
@@ -272,11 +329,11 @@
           "trains": "ni-shitara",
           "meaning": {
             "id": "Bagi orang tua, pilihan anak selalu jadi bahan khawatir.",
-            "en": "From parents view, a child choice is a real worry."
+            "en": "From parents' view, a child's choice is a real worry."
           },
           "before": "両親",
           "after": "、子供の選択が心配です",
-          "choices": ["にしたら", "くせに", "ついでに"],
+          "choices": ["にしたら", "にくらべて", "にそって"],
           "answer": 0,
           "key": "one-13-l09"
         },
@@ -288,7 +345,7 @@
             "id": "perjanjian internasional",
             "en": "treaty"
           },
-          "choices": ["条約", "憲法", "評判"],
+          "choices": ["条約", "憲法", "きじゅん"],
           "answer": 0,
           "key": "one-04-l04"
         },
@@ -307,8 +364,8 @@
               "en": "treaty"
             },
             {
-              "id": "tanda tangan",
-              "en": "signature"
+              "id": "pegawai negeri",
+              "en": "civil servant"
             }
           ],
           "answer": 0,
@@ -317,16 +374,60 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["houtei"],
-          "jp": "ほうてい",
+          "words": ["saiban"],
+          "jp": "裁判",
           "choices": [
             {
-              "id": "ruang sidang",
-              "en": "courtroom"
+              "id": "persidangan",
+              "en": "trial"
+            },
+            {
+              "id": "hakim",
+              "en": "judge"
+            },
+            {
+              "id": "ketenagakerjaan",
+              "en": "employment"
+            }
+          ],
+          "answer": 0,
+          "key": "one-26-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["bengoshi"],
+          "jp": "べんごし",
+          "choices": [
+            {
+              "id": "pengacara",
+              "en": "lawyer"
+            },
+            {
+              "id": "hakim",
+              "en": "judge"
             },
             {
               "id": "perjanjian internasional",
               "en": "treaty"
+            }
+          ],
+          "answer": 0,
+          "key": "one-28-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["saibankan"],
+          "jp": "裁判官",
+          "choices": [
+            {
+              "id": "hakim",
+              "en": "judge"
+            },
+            {
+              "id": "pengacara",
+              "en": "lawyer"
             },
             {
               "id": "konstitusi",
@@ -334,7 +435,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-26-l03"
+          "key": "one-30-l03"
         },
         {
           "kind": "drill",
@@ -344,9 +445,9 @@
             "id": "konstitusi",
             "en": "constitution"
           },
-          "choices": ["憲法", "ほうてい", "条約"],
+          "choices": ["憲法", "裁判官", "べんごし"],
           "answer": 0,
-          "key": "one-41-l04"
+          "key": "one-46-l04"
         },
         {
           "kind": "drill",
@@ -355,26 +456,23 @@
           "trains": "kara-mireba",
           "meaning": {
             "id": "Dilihat dari orang asing, undang-undang Jepang itu menarik.",
-            "en": "From a foreigner view, Japanese law is interesting."
+            "en": "From a foreigner's view, Japanese law is interesting."
           },
           "tokens": ["外国人", "からみれば、", "にほん", "の", "法律", "は", "面白い", "です"],
-          "distractors": ["工芸"],
-          "key": "one-27-l06"
+          "distractors": ["裁判官"],
+          "key": "one-32-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["senmon", "chishiki", "sekkei", "good"],
-          "trains": "ue-de-wa",
+          "type": "L04",
+          "words": ["saiban"],
           "meaning": {
-            "id": "Secara pengetahuan keahlian, rancangan ini bagus.",
-            "en": "In terms of specialist knowledge, this design is good."
+            "id": "persidangan",
+            "en": "trial"
           },
-          "before": "専門の知識の",
-          "after": "、この設計が良いです",
-          "choices": ["うえでは", "ばかりに", "ついでに"],
+          "choices": ["裁判", "裁判官", "こよう"],
           "answer": 0,
-          "key": "one-40-l09"
+          "key": "one-27-l04"
         },
         {
           "kind": "drill",
@@ -383,23 +481,23 @@
           "trains": "ni-shitara",
           "meaning": {
             "id": "Bagi orang tua, pilihan anak selalu jadi bahan khawatir.",
-            "en": "From parents view, a child choice is a real worry."
+            "en": "From parents' view, a child's choice is a real worry."
           },
           "tokens": ["両親", "にしたら、", "子供", "の", "選択", "が", "心配", "です"],
-          "distractors": ["継承"],
-          "key": "one-29-l06"
+          "distractors": ["こうぼう"],
+          "key": "one-34-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["houtei"],
+          "words": ["bengoshi"],
           "meaning": {
-            "id": "ruang sidang",
-            "en": "courtroom"
+            "id": "pengacara",
+            "en": "lawyer"
           },
-          "choices": ["ほうてい", "条約", "憲法"],
+          "choices": ["べんごし", "裁判官", "条約"],
           "answer": 0,
-          "key": "one-44-l04"
+          "key": "one-29-l04"
         },
         {
           "kind": "drill",
@@ -409,30 +507,71 @@
           "jp": "外国人からみれば、にほんの法律は面白いです",
           "meaning": {
             "id": "Dilihat dari orang asing, undang-undang Jepang itu menarik.",
-            "en": "From a foreigner view, Japanese law is interesting."
+            "en": "From a foreigner's view, Japanese law is interesting."
           },
           "decoys": [
             {
-              "id": "kerajinan tangan",
-              "en": "handicraft"
+              "id": "hakim",
+              "en": "judge"
             }
           ],
-          "key": "one-28-l06j"
+          "key": "one-33-l06j"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["shoushin", "sekinin", "effort-masu"],
-          "trains": "ue-wa",
+          "type": "L04",
+          "words": ["saibankan"],
           "meaning": {
-            "id": "Karena sudah naik jabatan, aku berusaha penuh tanggung jawab.",
-            "en": "Now that I got promoted, I will work responsibly."
+            "id": "hakim",
+            "en": "judge"
           },
-          "before": "昇進した",
-          "after": "、責任をもってがんばります",
-          "choices": ["うえは", "ついでに", "たびに"],
+          "choices": ["裁判官", "べんごし", "憲法"],
           "answer": 0,
-          "key": "one-43-l09"
+          "key": "one-31-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["jinken"],
+          "jp": "人権",
+          "choices": [
+            {
+              "id": "hak asasi manusia",
+              "en": "human rights"
+            },
+            {
+              "id": "hakim",
+              "en": "judge"
+            },
+            {
+              "id": "pengacara",
+              "en": "lawyer"
+            }
+          ],
+          "answer": 0,
+          "key": "one-58-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hihan"],
+          "jp": "批判",
+          "choices": [
+            {
+              "id": "kritik",
+              "en": "criticism"
+            },
+            {
+              "id": "hak asasi manusia",
+              "en": "human rights"
+            },
+            {
+              "id": "pengacara",
+              "en": "lawyer"
+            }
+          ],
+          "answer": 0,
+          "key": "one-75-l02"
         },
         {
           "kind": "drill",
@@ -442,9 +581,9 @@
             "id": "evaluasi, penilaian",
             "en": "evaluation"
           },
-          "choices": ["ひょうか", "ほうてい", "憲法"],
+          "choices": ["ひょうか", "人権", "べんごし"],
           "answer": 0,
-          "key": "one-47-l04"
+          "key": "one-79-l04"
         },
         {
           "kind": "drill",
@@ -456,53 +595,60 @@
             "en": "By the criteria, this application document is good."
           },
           "tokens": ["きじゅん", "からいうと、この", "志願", "書類", "は", "良い", "です"],
-          "distractors": ["工芸"],
+          "distractors": ["裁判官"],
           "key": "one-59-l06"
         },
         {
-          "key": "one-71-l05",
-          "kind": "match",
-          "words": ["jouyaku", "houtei", "hihan", "hyouka"]
+          "kind": "drill",
+          "type": "L03",
+          "words": ["jouyaku"],
+          "jp": "条約",
+          "choices": [
+            {
+              "id": "perjanjian internasional",
+              "en": "treaty"
+            },
+            {
+              "id": "hak asasi manusia",
+              "en": "human rights"
+            },
+            {
+              "id": "pegawai negeri",
+              "en": "civil servant"
+            }
+          ],
+          "answer": 0,
+          "key": "one-78-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kenpou", "kenri", "sekinin", "taisetsu"],
-          "trains": "kara-mireba",
-          "jp": "憲法からみれば、権利と責任はどちらも大切です",
+          "words": ["student", "saiyou", "exam-n", "difficult-a"],
+          "trains": "ni-shitara",
+          "jp": "学生にしたら、採用の試験は難しいです",
           "meaning": {
-            "id": "Dilihat dari konstitusi, hak dan tanggung jawab sama penting.",
-            "en": "From the constitution view, rights and duties both matter."
+            "id": "Bagi mahasiswa, ujian perekrutan terasa sangat sulit.",
+            "en": "From a student's view, the hiring exam feels difficult."
           },
           "decoys": [
             {
-              "id": "perjanjian internasional",
-              "en": "treaty"
+              "id": "hak asasi manusia",
+              "en": "human rights"
             }
           ],
           "key": "one-60-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["hyouka"],
-          "jp": "ひょうか",
-          "choices": [
-            {
-              "id": "evaluasi, penilaian",
-              "en": "evaluation"
-            },
-            {
-              "id": "ruang sidang",
-              "en": "courtroom"
-            },
-            {
-              "id": "konstitusi",
-              "en": "constitution"
-            }
-          ],
+          "type": "L04",
+          "words": ["jinken"],
+          "meaning": {
+            "id": "hak asasi manusia",
+            "en": "human rights"
+          },
+          "choices": ["人権", "裁判官", "べんごし"],
           "answer": 0,
-          "key": "one-73-l03"
+          "key": "one-74-l04"
         },
         {
           "kind": "drill",
@@ -528,92 +674,6 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["hyouban"],
-          "meaning": {
-            "id": "reputasi, ulasan",
-            "en": "reputation, review"
-          },
-          "choices": ["評判", "ほうてい", "目印"],
-          "answer": 0,
-          "key": "one-74-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["student", "saiyou", "exam-n", "difficult-a"],
-          "trains": "ni-shitara",
-          "jp": "学生にしたら、採用の試験は難しいです",
-          "meaning": {
-            "id": "Bagi mahasiswa, ujian perekrutan terasa sangat sulit.",
-            "en": "From a student view, the hiring exam feels difficult."
-          },
-          "decoys": [
-            {
-              "id": "pewarisan",
-              "en": "inheritance, succession"
-            }
-          ],
-          "key": "one-62-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hihan"],
-          "jp": "批判",
-          "choices": [
-            {
-              "id": "kritik",
-              "en": "criticism"
-            },
-            {
-              "id": "ruang sidang",
-              "en": "courtroom"
-            },
-            {
-              "id": "konstitusi",
-              "en": "constitution"
-            }
-          ],
-          "answer": 0,
-          "key": "one-75-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["jouyaku"],
-          "jp": "条約",
-          "choices": [
-            {
-              "id": "perjanjian internasional",
-              "en": "treaty"
-            },
-            {
-              "id": "ruang sidang",
-              "en": "courtroom"
-            },
-            {
-              "id": "lamaran, pendaftaran",
-              "en": "application"
-            }
-          ],
-          "answer": 0,
-          "key": "one-78-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shigan"],
-          "meaning": {
-            "id": "lamaran, pendaftaran",
-            "en": "application"
-          },
-          "choices": ["志願", "ほうてい", "きじゅん"],
-          "answer": 0,
-          "key": "one-79-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
           "words": ["kenpou"],
           "jp": "憲法",
@@ -623,12 +683,12 @@
               "en": "constitution"
             },
             {
-              "id": "ruang sidang",
-              "en": "courtroom"
+              "id": "hak asasi manusia",
+              "en": "human rights"
             },
             {
-              "id": "perjanjian internasional",
-              "en": "treaty"
+              "id": "hakim",
+              "en": "judge"
             }
           ],
           "answer": 0,
@@ -636,25 +696,38 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["student", "saiyou", "exam-n", "difficult-a"],
+          "trains": "ni-shitara",
+          "meaning": {
+            "id": "Bagi mahasiswa, ujian perekrutan terasa sangat sulit.",
+            "en": "From a student's view, the hiring exam feels difficult."
+          },
+          "tokens": ["学生", "にしたら、", "採用", "の", "試験", "は", "難しい", "です"],
+          "distractors": ["人権"],
+          "key": "one-62-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L03",
-          "words": ["hyouban"],
-          "jp": "評判",
+          "words": ["hyouka"],
+          "jp": "ひょうか",
           "choices": [
             {
-              "id": "reputasi, ulasan",
-              "en": "reputation, review"
+              "id": "evaluasi, penilaian",
+              "en": "evaluation"
             },
             {
-              "id": "ruang sidang",
-              "en": "courtroom"
+              "id": "hak asasi manusia",
+              "en": "human rights"
             },
             {
-              "id": "tanda patokan",
-              "en": "landmark, mark"
+              "id": "pengacara",
+              "en": "lawyer"
             }
           ],
           "answer": 0,
-          "key": "one-82-l03"
+          "key": "one-73-l03"
         }
       ],
       "sessions": [
@@ -677,16 +750,16 @@
                   "jp": "外国人からみれば、にほんの法律は面白いです",
                   "meaning": {
                     "id": "Dilihat dari orang asing, undang-undang Jepang itu menarik.",
-                    "en": "From a foreigner view, Japanese law is interesting."
+                    "en": "From a foreigner's view, Japanese law is interesting."
                   }
                 },
                 {
                   "pattern": "kara-mireba",
                   "words": ["kenpou", "kenri", "sekinin", "taisetsu"],
-                  "jp": "憲法からみれば、権利と責任はどちらも大切です",
+                  "jp": "憲法のしてんからみれば、権利と責任はどちらも大切です",
                   "meaning": {
-                    "id": "Dilihat dari konstitusi, hak dan tanggung jawab sama penting.",
-                    "en": "From the constitution view, rights and duties both matter."
+                    "id": "Dilihat dari sudut pandang konstitusi, hak dan tanggung jawab sama-sama penting.",
+                    "en": "Seen from the constitution's perspective, rights and duties both matter."
                   }
                 }
               ],
@@ -711,38 +784,42 @@
         {
           "cards": [
             {
-              "words": ["houtei"]
+              "words": ["saiban", "bengoshi", "saibankan"]
             }
           ],
           "exercises": [
             "one-26-l03",
-            "s1-match-1",
-            "one-41-l04",
+            "one-28-l02",
+            "one-30-l03",
+            "one-46-l04",
             "s1-write-3",
-            "one-27-l06",
-            "one-40-l09",
-            "one-29-l06",
-            "one-44-l04",
-            "one-28-l06j",
-            "one-43-l09",
-            "one-47-l04"
+            "one-32-l06",
+            "one-27-l04",
+            "one-34-l06",
+            "one-29-l04",
+            "one-33-l06j",
+            "one-31-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["jinken"]
+            }
+          ],
           "exercises": [
-            "one-59-l06",
-            "one-71-l05",
-            "one-60-l06j",
-            "one-73-l03",
-            "one-61-l06",
-            "one-74-l04",
-            "one-62-l06j",
+            "one-58-l03",
+            "s1-match-1",
             "one-75-l02",
-            "one-78-l03",
             "one-79-l04",
+            "one-59-l06",
+            "one-78-l03",
+            "one-60-l06j",
+            "one-74-l04",
+            "one-61-l06",
             "one-80-l02",
-            "one-82-l03"
+            "one-62-l06",
+            "one-73-l03"
           ]
         }
       ]
@@ -755,10 +832,13 @@
       },
       "cards": [
         {
-          "words": ["saiban", "soshou"]
+          "words": ["soshou", "bengo"]
         },
         {
-          "words": ["bengo"]
+          "words": ["houtei", "hanketsu", "shouko"]
+        },
+        {
+          "words": ["shougen"]
         },
         {
           "pattern": "wo-tsuujite",
@@ -839,33 +919,11 @@
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["soshou", "bengo", "saiban"]
+          "words": ["soshou", "bengo", "houtei", "hanketsu", "shouko", "shougen"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["saiban"],
-          "jp": "裁判",
-          "choices": [
-            {
-              "id": "persidangan",
-              "en": "trial"
-            },
-            {
-              "id": "gugatan hukum",
-              "en": "lawsuit"
-            },
-            {
-              "id": "tanda patokan",
-              "en": "landmark, mark"
-            }
-          ],
-          "answer": 0,
-          "key": "two-115-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["soshou"],
           "jp": "訴訟",
           "choices": [
@@ -874,118 +932,20 @@
               "en": "lawsuit"
             },
             {
-              "id": "persidangan",
-              "en": "trial"
+              "id": "pembelaan hukum",
+              "en": "legal defense"
             },
             {
-              "id": "konstitusi",
-              "en": "constitution"
+              "id": "pengacara",
+              "en": "lawyer"
             }
           ],
           "answer": 0,
-          "key": "two-117-l02"
-        },
-        {
-          "key": "two-120-l05",
-          "kind": "match",
-          "words": ["kenpou", "jouyaku", "houtei", "saiban"]
+          "key": "two-109-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["houtei"],
-          "jp": "ほうてい",
-          "choices": [
-            {
-              "id": "ruang sidang",
-              "en": "courtroom"
-            },
-            {
-              "id": "gugatan hukum",
-              "en": "lawsuit"
-            },
-            {
-              "id": "persidangan",
-              "en": "trial"
-            }
-          ],
-          "answer": 0,
-          "key": "two-119-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["soshou"],
-          "meaning": {
-            "id": "gugatan hukum",
-            "en": "lawsuit"
-          },
-          "choices": ["訴訟", "裁判", "憲法"],
-          "answer": 0,
-          "key": "two-118-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shigan"],
-          "jp": "志願",
-          "choices": [
-            {
-              "id": "lamaran, pendaftaran",
-              "en": "application"
-            },
-            {
-              "id": "gugatan hukum",
-              "en": "lawsuit"
-            },
-            {
-              "id": "tanda tangan",
-              "en": "signature"
-            }
-          ],
-          "answer": 0,
-          "key": "two-127-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["ichinen", "tokyo", "kankoukyaku", "many-a"],
-          "trains": "wo-tsuujite",
-          "meaning": {
-            "id": "Sepanjang satu tahun, Tokyo selalu ramai wisatawan.",
-            "en": "Throughout the whole year, Tokyo has many tourists."
-          },
-          "before": "1年",
-          "after": "、東京は観光客が多いです",
-          "choices": ["をつうじて", "くせに", "ついでに"],
-          "answer": 0,
-          "key": "two-122-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hyouka"],
-          "jp": "ひょうか",
-          "choices": [
-            {
-              "id": "evaluasi, penilaian",
-              "en": "evaluation"
-            },
-            {
-              "id": "gugatan hukum",
-              "en": "lawsuit"
-            },
-            {
-              "id": "ruang sidang",
-              "en": "courtroom"
-            }
-          ],
-          "answer": 0,
-          "key": "two-128-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["bengo"],
           "jp": "弁護",
           "choices": [
@@ -998,62 +958,63 @@
               "en": "lawsuit"
             },
             {
-              "id": "ruang sidang",
-              "en": "courtroom"
+              "id": "hakim",
+              "en": "judge"
             }
           ],
           "answer": 0,
-          "key": "two-143-l03"
+          "key": "two-111-l02"
+        },
+        {
+          "key": "two-114-l05",
+          "kind": "match",
+          "words": ["bengoshi", "saibankan", "jinken", "soshou"]
         },
         {
           "kind": "drill",
-          "type": "L04",
+          "type": "L02",
           "words": ["saiban"],
-          "meaning": {
-            "id": "persidangan",
-            "en": "trial"
-          },
-          "choices": ["裁判", "弁護", "署名"],
+          "jp": "裁判",
+          "choices": [
+            {
+              "id": "persidangan",
+              "en": "trial"
+            },
+            {
+              "id": "pembelaan hukum",
+              "en": "legal defense"
+            },
+            {
+              "id": "perjanjian internasional",
+              "en": "treaty"
+            }
+          ],
           "answer": 0,
-          "key": "two-157-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["mejirushi", "tochou", "shinjuku", "near"],
-          "trains": "kara-iu-to",
-          "meaning": {
-            "id": "Dilihat dari patokannya, Balai Kota dekat dari Shinjuku.",
-            "en": "By landmarks, City Hall is right near Shinjuku."
-          },
-          "tokens": ["目印", "からいうと、", "都庁", "は", "新宿", "の", "近く", "にあります"],
-          "distractors": ["憲法"],
-          "key": "two-146-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ichinen", "tokyo", "kankoukyaku", "many-a"],
-          "trains": "wo-tsuujite",
-          "meaning": {
-            "id": "Sepanjang satu tahun, Tokyo selalu ramai wisatawan.",
-            "en": "Throughout the whole year, Tokyo has many tourists."
-          },
-          "tokens": ["1年", "をつうじて、", "東京", "は", "観光客", "が", "多い", "です"],
-          "distractors": ["裁判"],
-          "key": "two-144-l06"
+          "key": "two-113-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kijun"],
+          "words": ["soshou"],
           "meaning": {
-            "id": "standar acuan",
-            "en": "standard, criteria"
+            "id": "gugatan hukum",
+            "en": "lawsuit"
           },
-          "choices": ["きじゅん", "弁護", "ほうてい"],
+          "choices": ["訴訟", "弁護", "べんごし"],
           "answer": 0,
-          "key": "two-161-l04"
+          "key": "two-110-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["bengo"],
+          "meaning": {
+            "id": "pembelaan hukum",
+            "en": "legal defense"
+          },
+          "choices": ["弁護", "訴訟", "裁判官"],
+          "answer": 0,
+          "key": "two-112-l04"
         },
         {
           "kind": "drill",
@@ -1074,38 +1035,240 @@
             "終わった",
             "ことにはなりません"
           ],
-          "distractors": ["ほうてい"],
-          "key": "two-148-l06"
+          "distractors": ["べんごし"],
+          "key": "two-128-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["houtei"],
+          "jp": "ほうてい",
+          "choices": [
+            {
+              "id": "ruang sidang",
+              "en": "courtroom"
+            },
+            {
+              "id": "barang bukti",
+              "en": "evidence, proof"
+            },
+            {
+              "id": "putusan pengadilan",
+              "en": "verdict, judgment"
+            }
+          ],
+          "answer": 0,
+          "key": "two-131-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hanketsu"],
+          "jp": "判決",
+          "choices": [
+            {
+              "id": "putusan pengadilan",
+              "en": "verdict, judgment"
+            },
+            {
+              "id": "barang bukti",
+              "en": "evidence, proof"
+            },
+            {
+              "id": "pembelaan hukum",
+              "en": "legal defense"
+            }
+          ],
+          "answer": 0,
+          "key": "two-133-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shouko"],
+          "jp": "証拠",
+          "choices": [
+            {
+              "id": "barang bukti",
+              "en": "evidence, proof"
+            },
+            {
+              "id": "putusan pengadilan",
+              "en": "verdict, judgment"
+            },
+            {
+              "id": "gugatan hukum",
+              "en": "lawsuit"
+            }
+          ],
+          "answer": 0,
+          "key": "two-135-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["mejirushi"],
+          "words": ["hyouban"],
           "meaning": {
-            "id": "tanda patokan",
-            "en": "landmark, mark"
+            "id": "reputasi, ulasan",
+            "en": "reputation, review"
           },
-          "choices": ["目印", "弁護", "訴訟"],
+          "choices": ["評判", "証拠", "訴訟"],
           "answer": 0,
-          "key": "two-163-l04"
+          "key": "two-150-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["mejirushi", "tochou", "shinjuku", "near"],
-          "trains": "kara-iu-to",
-          "jp": "目印からいうと、都庁は新宿の近くにあります",
+          "words": ["ichinen", "tokyo", "kankoukyaku", "many-a"],
+          "trains": "wo-tsuujite",
           "meaning": {
-            "id": "Dilihat dari patokannya, Balai Kota dekat dari Shinjuku.",
-            "en": "By landmarks, City Hall is right near Shinjuku."
+            "id": "Sepanjang satu tahun, Tokyo selalu ramai wisatawan.",
+            "en": "Throughout the whole year, Tokyo has many tourists."
+          },
+          "tokens": ["1年", "をつうじて、", "東京", "は", "観光客", "が", "多い", "です"],
+          "distractors": ["訴訟"],
+          "key": "two-137-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["houtei"],
+          "meaning": {
+            "id": "ruang sidang",
+            "en": "courtroom"
+          },
+          "choices": ["ほうてい", "証拠", "判決"],
+          "answer": 0,
+          "key": "two-132-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["saiban", "kenpou", "taisetsu", "understand-masu"],
+          "trains": "wo-tsuujite",
+          "meaning": {
+            "id": "Melalui persidangan, pentingnya konstitusi jadi dipahami.",
+            "en": "Through the trial, the value of the constitution is clear."
+          },
+          "tokens": ["裁判", "をつうじて、", "憲法", "の", "大切", "さが", "分かります"],
+          "distractors": ["証拠"],
+          "key": "two-139-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hanketsu"],
+          "meaning": {
+            "id": "putusan pengadilan",
+            "en": "verdict, judgment"
+          },
+          "choices": ["判決", "証拠", "弁護"],
+          "answer": 0,
+          "key": "two-134-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ichinen", "tokyo", "kankoukyaku", "many-a"],
+          "trains": "wo-tsuujite",
+          "jp": "1年をつうじて、東京は観光客が多いです",
+          "meaning": {
+            "id": "Sepanjang satu tahun, Tokyo selalu ramai wisatawan.",
+            "en": "Throughout the whole year, Tokyo has many tourists."
           },
           "decoys": [
             {
-              "id": "konstitusi",
-              "en": "constitution"
+              "id": "gugatan hukum",
+              "en": "lawsuit"
             }
           ],
-          "key": "two-149-l06j"
+          "key": "two-138-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shouko"],
+          "meaning": {
+            "id": "barang bukti",
+            "en": "evidence, proof"
+          },
+          "choices": ["証拠", "判決", "訴訟"],
+          "answer": 0,
+          "key": "two-136-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["saiban", "kenpou", "taisetsu", "understand-masu"],
+          "trains": "wo-tsuujite",
+          "jp": "裁判をつうじて、憲法の大切さが分かります",
+          "meaning": {
+            "id": "Melalui persidangan, pentingnya konstitusi jadi dipahami.",
+            "en": "Through the trial, the value of the constitution is clear."
+          },
+          "decoys": [
+            {
+              "id": "barang bukti",
+              "en": "evidence, proof"
+            }
+          ],
+          "key": "two-140-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shougen"],
+          "jp": "証言",
+          "choices": [
+            {
+              "id": "kesaksian",
+              "en": "testimony"
+            },
+            {
+              "id": "barang bukti",
+              "en": "evidence, proof"
+            },
+            {
+              "id": "ruang sidang",
+              "en": "courtroom"
+            }
+          ],
+          "answer": 0,
+          "key": "two-161-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hyouka"],
+          "jp": "ひょうか",
+          "choices": [
+            {
+              "id": "evaluasi, penilaian",
+              "en": "evaluation"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
+            },
+            {
+              "id": "putusan pengadilan",
+              "en": "verdict, judgment"
+            }
+          ],
+          "answer": 0,
+          "key": "two-178-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shoukyuu"],
+          "meaning": {
+            "id": "kenaikan gaji",
+            "en": "pay raise"
+          },
+          "choices": ["昇給", "証言", "証拠"],
+          "answer": 0,
+          "key": "two-182-l04"
         },
         {
           "kind": "drill",
@@ -1126,53 +1289,30 @@
             "理解",
             "したことにはなりません"
           ],
-          "distractors": ["憲法"],
-          "key": "two-173-l06"
-        },
-        {
-          "key": "two-185-l05",
-          "kind": "match",
-          "words": ["saiban", "soshou", "bengo", "hihan"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ichinen", "tokyo", "kankoukyaku", "many-a"],
-          "trains": "wo-tsuujite",
-          "jp": "1年をつうじて、東京は観光客が多いです",
-          "meaning": {
-            "id": "Sepanjang satu tahun, Tokyo selalu ramai wisatawan.",
-            "en": "Throughout the whole year, Tokyo has many tourists."
-          },
-          "decoys": [
-            {
-              "id": "persidangan",
-              "en": "trial"
-            }
-          ],
-          "key": "two-174-l06j"
+          "distractors": ["判決"],
+          "key": "two-162-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kijun"],
-          "jp": "きじゅん",
+          "words": ["hyouban"],
+          "jp": "評判",
           "choices": [
             {
-              "id": "standar acuan",
-              "en": "standard, criteria"
+              "id": "reputasi, ulasan",
+              "en": "reputation, review"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
             },
             {
               "id": "pembelaan hukum",
               "en": "legal defense"
-            },
-            {
-              "id": "ruang sidang",
-              "en": "courtroom"
             }
           ],
           "answer": 0,
-          "key": "two-187-l03"
+          "key": "two-176-l03"
         },
         {
           "kind": "drill",
@@ -1196,64 +1336,37 @@
             "欲しい",
             "です"
           ],
-          "distractors": ["裁判"],
-          "key": "two-175-l06"
+          "distractors": ["訴訟"],
+          "key": "two-163-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["bengo"],
+          "words": ["shougen"],
           "meaning": {
-            "id": "pembelaan hukum",
-            "en": "legal defense"
+            "id": "kesaksian",
+            "en": "testimony"
           },
-          "choices": ["弁護", "訴訟", "ほうてい"],
+          "choices": ["証言", "証拠", "ほうてい"],
           "answer": 0,
-          "key": "two-188-l04"
+          "key": "two-177-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["saiban", "kenpou", "taisetsu", "understand-masu"],
-          "trains": "wo-tsuujite",
-          "jp": "裁判をつうじて、憲法の大切さが分かります",
+          "words": ["jinjibu", "saiyou", "rule-n", "keep-rule"],
+          "trains": "to-shite-wa",
           "meaning": {
-            "id": "Melalui persidangan, pentingnya konstitusi jadi dipahami.",
-            "en": "Through the trial, the value of the constitution is clear."
+            "id": "Sebagai bagian SDM, kami seharusnya mematuhi aturan perekrutan.",
+            "en": "As the HR department, we should follow the hiring rules."
           },
-          "decoys": [
-            {
-              "id": "bengkel seni",
-              "en": "workshop, studio"
-            }
-          ],
-          "key": "two-176-l06j"
+          "tokens": ["人事部", "としては、", "採用", "の", "ルール", "を", "守る", "べきです"],
+          "distractors": ["ほうてい"],
+          "key": "two-164-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hyouban"],
-          "jp": "評判",
-          "choices": [
-            {
-              "id": "reputasi, ulasan",
-              "en": "reputation, review"
-            },
-            {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
-            },
-            {
-              "id": "perjanjian internasional",
-              "en": "treaty"
-            }
-          ],
-          "answer": 0,
-          "key": "two-189-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["soshou"],
           "jp": "訴訟",
           "choices": [
@@ -1262,79 +1375,58 @@
               "en": "lawsuit"
             },
             {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
+              "id": "kesaksian",
+              "en": "testimony"
             },
             {
-              "id": "perjanjian internasional",
-              "en": "treaty"
+              "id": "ruang sidang",
+              "en": "courtroom"
             }
           ],
           "answer": 0,
-          "key": "two-192-l03"
+          "key": "two-183-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["shomei"],
+          "type": "L06",
+          "words": ["shoushin", "seikou"],
+          "trains": "koto-ni-wa-naranai",
           "meaning": {
-            "id": "tanda tangan",
-            "en": "signature"
+            "id": "Hanya karena naik jabatan, bukan berarti sudah sukses.",
+            "en": "Just getting promoted does not amount to full success."
           },
-          "choices": ["署名", "弁護", "裁判"],
-          "answer": 0,
-          "key": "two-193-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["saiban"],
-          "jp": "裁判",
-          "choices": [
-            {
-              "id": "persidangan",
-              "en": "trial"
-            },
-            {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
-            },
-            {
-              "id": "tanda tangan",
-              "en": "signature"
-            }
-          ],
-          "answer": 0,
-          "key": "two-194-l02"
+          "tokens": ["昇進", "しただけでは、", "せいこう", "したことにはなりません"],
+          "distractors": ["ほうてい"],
+          "key": "two-165-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["mejirushi"],
-          "jp": "目印",
+          "words": ["bengo"],
+          "jp": "弁護",
           "choices": [
-            {
-              "id": "tanda patokan",
-              "en": "landmark, mark"
-            },
             {
               "id": "pembelaan hukum",
               "en": "legal defense"
             },
             {
-              "id": "gugatan hukum",
-              "en": "lawsuit"
+              "id": "kesaksian",
+              "en": "testimony"
+            },
+            {
+              "id": "putusan pengadilan",
+              "en": "verdict, judgment"
             }
           ],
           "answer": 0,
-          "key": "two-197-l03"
+          "key": "two-181-l03"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["saiban", "soshou"]
+              "words": ["soshou", "bengo"]
             },
             {
               "pattern": "wo-tsuujite",
@@ -1370,52 +1462,57 @@
             }
           ],
           "exercises": [
-            "two-115-l03",
-            "two-117-l02",
-            "two-120-l05",
-            "two-119-l02",
+            "two-109-l03",
+            "two-111-l02",
+            "two-114-l05",
+            "two-113-l02",
             "s2-write-1",
-            "two-118-l04",
-            "two-127-l03",
-            "two-122-l09",
-            "s2-write-2",
-            "two-128-l02"
+            "two-110-l04",
+            "two-128-l06",
+            "two-112-l04",
+            "s2-write-2"
           ]
         },
         {
           "cards": [
             {
-              "words": ["bengo"]
+              "words": ["houtei", "hanketsu", "shouko"]
             }
           ],
           "exercises": [
-            "two-143-l03",
-            "s2-match-1",
-            "two-157-l04",
-            "two-146-l06",
+            "two-131-l03",
+            "two-133-l02",
+            "two-135-l03",
+            "two-150-l04",
             "s2-write-3",
-            "two-144-l06",
-            "two-161-l04",
-            "two-148-l06",
-            "two-163-l04",
-            "two-149-l06j"
+            "two-137-l06",
+            "two-132-l04",
+            "two-139-l06",
+            "two-134-l04",
+            "two-138-l06j",
+            "two-136-l04",
+            "two-140-l06j"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["shougen"]
+            }
+          ],
           "exercises": [
-            "two-173-l06",
-            "two-185-l05",
-            "two-174-l06j",
-            "two-187-l03",
-            "two-175-l06",
-            "two-188-l04",
-            "two-176-l06j",
-            "two-189-l02",
-            "two-192-l03",
-            "two-193-l04",
-            "two-194-l02",
-            "two-197-l03"
+            "two-161-l03",
+            "s2-match-1",
+            "two-178-l02",
+            "two-182-l04",
+            "two-162-l06",
+            "two-176-l03",
+            "two-163-l06",
+            "two-177-l04",
+            "two-164-l06",
+            "two-183-l02",
+            "two-165-l06",
+            "two-181-l03"
           ]
         }
       ]
@@ -1477,14 +1574,14 @@
           "kind": "write",
           "target": "kara-mireba",
           "prompt": {
-            "id": "Katakan: dilihat dari perjanjian dunia, kerja sama sangat perlu.",
-            "en": "Say: seen from world treaties, cooperation is necessary."
+            "id": "Katakan: bila dilihat dari perjanjian internasional, masalah ini memerlukan kerja sama.",
+            "en": "Say: seen from international treaties, this issue requires cooperation."
           },
           "accept": [
-            "^(?:せかい|世界)の(?:じょうやく|条約)からみれば(?:きょうりょく|協力)が(?:ひつよう|必要)です$"
+            "^(?:こくさい|国際)(?:じょうやく|条約)からみればこの(?:もんだい|問題)は(?:きょうりょく|協力)が(?:ひつよう|必要)です$"
           ],
-          "example": "世界の条約からみれば、協力が必要です",
-          "words": ["world-n", "jouyaku", "kyouryoku", "hitsuyou"]
+          "example": "国際条約からみれば、この問題は協力が必要です",
+          "words": ["kokusai", "jouyaku", "mondai", "kyouryoku", "hitsuyou"]
         },
         {
           "key": "s3-write-b",
@@ -1503,21 +1600,21 @@
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["kenpou", "jouyaku", "houtei", "soshou", "bengo", "saiban"]
+          "words": ["kenpou", "jouyaku", "saiban", "bengoshi"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["bengo"],
-          "jp": "弁護",
+          "words": ["saibankan"],
+          "jp": "裁判官",
           "choices": [
             {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
+              "id": "hakim",
+              "en": "judge"
             },
             {
-              "id": "gugatan hukum",
-              "en": "lawsuit"
+              "id": "kesaksian",
+              "en": "testimony"
             },
             {
               "id": "ruang sidang",
@@ -1525,126 +1622,19 @@
             }
           ],
           "answer": 0,
-          "key": "three-231-l02"
+          "key": "three-214-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tochou"],
+          "words": ["keireki"],
           "meaning": {
-            "id": "Balai Kota Tokyo",
-            "en": "Tokyo Metro Gov"
+            "id": "riwayat karier",
+            "en": "career history"
           },
-          "choices": ["都庁", "弁護", "条約"],
+          "choices": ["経歴", "証言", "弁護"],
           "answer": 0,
-          "key": "three-249-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["jinjibu", "saiyou", "shimekiri", "keep-rule"],
-          "trains": "to-shite-wa",
-          "meaning": {
-            "id": "Sebagai bagian SDM, kami wajib menjaga tenggat perekrutan.",
-            "en": "As the HR department, we must keep the hiring deadline."
-          },
-          "tokens": ["人事部", "としては、", "採用", "の", "締め切り", "を", "守る", "べきです"],
-          "distractors": ["憲法"],
-          "key": "three-229-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shoushin", "seikou"],
-          "trains": "koto-ni-wa-naranai",
-          "meaning": {
-            "id": "Hanya karena naik jabatan, bukan berarti sudah sukses.",
-            "en": "Just getting promoted does not amount to full success."
-          },
-          "tokens": ["昇進", "しただけでは、", "せいこう", "したことにはなりません"],
-          "distractors": ["ほうてい"],
-          "key": "three-232-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shigan"],
-          "jp": "志願",
-          "choices": [
-            {
-              "id": "lamaran, pendaftaran",
-              "en": "application"
-            },
-            {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
-            },
-            {
-              "id": "konstitusi",
-              "en": "constitution"
-            }
-          ],
-          "answer": 0,
-          "key": "three-234-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["gyousei"],
-          "meaning": {
-            "id": "administrasi pemerintahan",
-            "en": "public administration"
-          },
-          "choices": ["行政", "弁護", "ほうてい"],
-          "answer": 0,
-          "key": "three-265-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kijun"],
-          "jp": "きじゅん",
-          "choices": [
-            {
-              "id": "standar acuan",
-              "en": "standard, criteria"
-            },
-            {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
-            },
-            {
-              "id": "ruang sidang",
-              "en": "courtroom"
-            }
-          ],
-          "answer": 0,
-          "key": "three-287-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "sentaku-choice", "good", "think-masu"],
-          "trains": "to-shite-wa",
-          "meaning": {
-            "id": "Dari posisi saya, pilihan ini saya rasa yang terbaik.",
-            "en": "For my part, I think this choice is the best one."
-          },
-          "tokens": ["私", "としては、この", "選択", "がいちばん", "良い", "と", "思います"],
-          "distractors": ["ほうてい"],
-          "key": "three-252-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["saiketsu"],
-          "meaning": {
-            "id": "keputusan resmi",
-            "en": "ruling, decision"
-          },
-          "choices": ["裁決", "弁護", "裁判"],
-          "answer": 0,
-          "key": "three-267-l04"
+          "key": "three-232-l04"
         },
         {
           "kind": "drill",
@@ -1665,42 +1655,89 @@
             "明日",
             "終わります"
           ],
-          "distractors": ["訴訟"],
-          "key": "three-253-l06"
+          "distractors": ["裁判官"],
+          "key": "three-215-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kenpou"],
-          "jp": "憲法",
-          "choices": ["憲法", "弁護", "訴訟"],
+          "words": ["jinken"],
+          "jp": "人権",
+          "choices": [
+            {
+              "id": "hak asasi manusia",
+              "en": "human rights"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
+            },
+            {
+              "id": "barang bukti",
+              "en": "evidence, proof"
+            }
+          ],
           "answer": 0,
-          "key": "three-288-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["senmon", "chishiki", "sekkei", "good"],
-          "trains": "ue-de-wa",
-          "meaning": {
-            "id": "Secara pengetahuan keahlian, rancangan ini bagus.",
-            "en": "In terms of specialist knowledge, this design is good."
-          },
-          "tokens": ["専門", "の", "知識", "のうえでは、この", "設計", "が", "良い", "です"],
-          "distractors": ["裁判"],
-          "key": "three-254-l06"
+          "key": "three-217-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shinjuku"],
+          "words": ["tenshoku"],
           "meaning": {
-            "id": "Shinjuku",
-            "en": "Shinjuku"
+            "id": "pindah kerja",
+            "en": "job change"
           },
-          "choices": ["新宿", "弁護", "憲法"],
+          "choices": ["転職", "証言", "証拠"],
           "answer": 0,
-          "key": "three-269-l04"
+          "key": "three-248-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["houtei"],
+          "jp": "ほうてい",
+          "choices": [
+            {
+              "id": "ruang sidang",
+              "en": "courtroom"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
+            },
+            {
+              "id": "barang bukti",
+              "en": "evidence, proof"
+            }
+          ],
+          "answer": 0,
+          "key": "three-270-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shiryou", "sekkei", "good"],
+          "trains": "ue-de-wa",
+          "meaning": {
+            "id": "Menurut dokumen, rancangan ini yang paling bagus.",
+            "en": "On paper, based on the documents, this design is the best."
+          },
+          "tokens": ["資料", "のうえでは、この", "設計", "がいちばん", "良い", "です"],
+          "distractors": ["憲法"],
+          "key": "three-235-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["gyouseki"],
+          "meaning": {
+            "id": "kinerja, capaian",
+            "en": "achievement, performance"
+          },
+          "choices": ["業績", "証言", "判決"],
+          "answer": 0,
+          "key": "three-250-l04"
         },
         {
           "kind": "drill",
@@ -1708,34 +1745,21 @@
           "words": ["kennin", "kimeta", "seiippai", "work-masu"],
           "trains": "ue-wa",
           "meaning": {
-            "id": "Karena sudah memutuskan rangkap jabatan, aku bekerja keras.",
+            "id": "Karena sudah memutuskan rangkap jabatan, saya bekerja sekuat tenaga.",
             "en": "Now that I chose a dual post, I will work my hardest."
           },
           "tokens": ["兼任", "を", "決めた", "うえは、", "精一杯", "働きます"],
-          "distractors": ["裁判"],
-          "key": "three-255-l06"
+          "distractors": ["べんごし"],
+          "key": "three-236-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["shomei"],
-          "jp": "署名",
-          "choices": [
-            {
-              "id": "tanda tangan",
-              "en": "signature"
-            },
-            {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
-            },
-            {
-              "id": "persidangan",
-              "en": "trial"
-            }
-          ],
+          "type": "L02",
+          "words": ["kenpou"],
+          "jp": "憲法",
+          "choices": ["憲法", "証言", "証拠"],
           "answer": 0,
-          "key": "three-285-l03"
+          "key": "three-271-l02j"
         },
         {
           "kind": "drill",
@@ -1743,34 +1767,24 @@
           "words": ["shoushin", "sekinin", "effort-masu"],
           "trains": "ue-wa",
           "meaning": {
-            "id": "Karena sudah naik jabatan, aku berusaha penuh tanggung jawab.",
+            "id": "Karena sudah naik jabatan, saya berusaha dengan penuh tanggung jawab.",
             "en": "Now that I got promoted, I will work responsibly."
           },
           "tokens": ["昇進", "したうえは、", "責任", "をもって", "がんばります"],
           "distractors": ["条約"],
-          "key": "three-290-l06"
+          "key": "three-237-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["tochou"],
-          "jp": "都庁",
-          "choices": [
-            {
-              "id": "Balai Kota Tokyo",
-              "en": "Tokyo Metro Gov"
-            },
-            {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
-            },
-            {
-              "id": "perjanjian internasional",
-              "en": "treaty"
-            }
-          ],
+          "type": "L04",
+          "words": ["shigan"],
+          "meaning": {
+            "id": "lamaran, pendaftaran",
+            "en": "application"
+          },
+          "choices": ["志願", "証言", "訴訟"],
           "answer": 0,
-          "key": "three-303-l03"
+          "key": "three-252-l04"
         },
         {
           "kind": "drill",
@@ -1782,29 +1796,39 @@
             "en": "Under the rules, a concurrent post is no problem."
           },
           "tokens": ["ルール", "のうえでは、", "兼任", "は", "問題", "がありません"],
-          "distractors": ["ほうてい"],
-          "key": "three-291-l06"
+          "distractors": ["裁判"],
+          "key": "three-238-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["saiyou"],
-          "meaning": {
-            "id": "perekrutan",
-            "en": "hiring, adoption"
-          },
-          "choices": ["採用", "弁護", "裁判"],
+          "type": "L03",
+          "words": ["bengoshi"],
+          "jp": "べんごし",
+          "choices": [
+            {
+              "id": "pengacara",
+              "en": "lawyer"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
+            },
+            {
+              "id": "putusan pengadilan",
+              "en": "verdict, judgment"
+            }
+          ],
           "answer": 0,
-          "key": "three-304-l04"
+          "key": "three-268-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["new", "houshin", "kimeta", "senryaku", "keep-rule"],
+          "words": ["new", "houshin", "kimeta", "senryaku", "jikkou"],
           "trains": "ue-wa",
           "meaning": {
-            "id": "Karena sudah menentukan arah baru, kita ikuti strateginya.",
-            "en": "Now that we set the policy, we intend to keep it."
+            "id": "Karena sudah menentukan arah kebijakan baru, kami berniat menjalankan strateginya.",
+            "en": "Now that we set a new policy, we intend to execute the strategy."
           },
           "tokens": [
             "新しい",
@@ -1814,33 +1838,33 @@
             "うえは、",
             "戦略",
             "を",
-            "守る",
-            "つもりです"
+            "じっこう",
+            "するつもりです"
           ],
-          "distractors": ["条約"],
-          "key": "three-292-l06"
+          "distractors": ["裁判"],
+          "key": "three-273-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["mejirushi"],
-          "jp": "目印",
+          "type": "L03",
+          "words": ["hanketsu"],
+          "jp": "判決",
           "choices": [
             {
-              "id": "tanda patokan",
-              "en": "landmark, mark"
+              "id": "putusan pengadilan",
+              "en": "verdict, judgment"
             },
             {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
+              "id": "kesaksian",
+              "en": "testimony"
             },
             {
-              "id": "gugatan hukum",
-              "en": "lawsuit"
+              "id": "ruang sidang",
+              "en": "courtroom"
             }
           ],
           "answer": 0,
-          "key": "three-305-l02"
+          "key": "three-286-l03"
         },
         {
           "kind": "drill",
@@ -1852,22 +1876,116 @@
             "en": "Without money, I cannot go to Akihabara even if I try."
           },
           "tokens": ["お金", "がなくて、", "秋葉原", "へいこうにもいけません"],
-          "distractors": ["弁護"],
-          "key": "three-293-l06"
+          "distractors": ["人権"],
+          "key": "three-274-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["gyousei"],
-          "jp": "行政",
+          "type": "L04",
+          "words": ["kijun"],
+          "meaning": {
+            "id": "standar, acuan",
+            "en": "standard, criteria"
+          },
+          "choices": ["きじゅん", "証言", "ほうてい"],
+          "answer": 0,
+          "key": "three-287-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["buhin", "machine-n", "kudou"],
+          "trains": "you-ni-mo-nai",
+          "meaning": {
+            "id": "Karena tak ada komponen, mau menggerakkan mesin pun tak bisa.",
+            "en": "Without parts, I cannot drive the machine even if I try."
+          },
+          "tokens": ["部品", "がなくて、", "機械", "を", "駆動", "させようにもできません"],
+          "distractors": ["憲法"],
+          "key": "three-275-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shouko"],
+          "jp": "証拠",
           "choices": [
             {
-              "id": "administrasi pemerintahan",
-              "en": "public administration"
+              "id": "barang bukti",
+              "en": "evidence, proof"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
             },
             {
               "id": "pembelaan hukum",
               "en": "legal defense"
+            }
+          ],
+          "answer": 0,
+          "key": "three-288-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "sekkei", "meishou", "gijutsu"],
+          "trains": "ni-wa-oyobanai",
+          "meaning": {
+            "id": "Rancangan saya masih tak sebanding dengan teknik maestro.",
+            "en": "My design is no match for the master craftsman's skill."
+          },
+          "tokens": ["私", "の", "設計", "は", "名匠", "の", "技術", "にはおよびません"],
+          "distractors": ["憲法"],
+          "key": "three-276-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shoukyuu"],
+          "jp": "昇給",
+          "choices": [
+            {
+              "id": "kenaikan gaji",
+              "en": "pay raise"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
+            },
+            {
+              "id": "barang bukti",
+              "en": "evidence, proof"
+            }
+          ],
+          "answer": 0,
+          "key": "three-290-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["mejirushi"],
+          "meaning": {
+            "id": "tanda patokan",
+            "en": "landmark, mark"
+          },
+          "choices": ["目印", "証言", "証拠"],
+          "answer": 0,
+          "key": "three-291-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shougen"],
+          "jp": "証言",
+          "choices": [
+            {
+              "id": "kesaksian",
+              "en": "testimony"
+            },
+            {
+              "id": "barang bukti",
+              "en": "evidence, proof"
             },
             {
               "id": "ruang sidang",
@@ -1875,75 +1993,41 @@
             }
           ],
           "answer": 0,
-          "key": "three-307-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["jinjibu"],
-          "meaning": {
-            "id": "bagian SDM",
-            "en": "HR department"
-          },
-          "choices": ["人事部", "弁護", "条約"],
-          "answer": 0,
-          "key": "three-308-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shomei"],
-          "jp": "署名",
-          "choices": [
-            {
-              "id": "tanda tangan",
-              "en": "signature"
-            },
-            {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
-            },
-            {
-              "id": "persidangan",
-              "en": "trial"
-            }
-          ],
-          "answer": 0,
-          "key": "three-309-l02"
+          "key": "three-292-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["saiketsu"],
-          "jp": "裁決",
+          "words": ["keireki"],
+          "jp": "経歴",
           "choices": [
             {
-              "id": "keputusan resmi",
-              "en": "ruling, decision"
+              "id": "riwayat karier",
+              "en": "career history"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
             },
             {
               "id": "pembelaan hukum",
               "en": "legal defense"
-            },
-            {
-              "id": "persidangan",
-              "en": "trial"
             }
           ],
           "answer": 0,
-          "key": "three-311-l03"
+          "key": "three-294-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sentaku-choice"],
+          "words": ["shomei"],
           "meaning": {
-            "id": "pilihan",
-            "en": "choice, selection"
+            "id": "tanda tangan",
+            "en": "signature"
           },
-          "choices": ["選択", "弁護", "憲法"],
+          "choices": ["署名", "証言", "判決"],
           "answer": 0,
-          "key": "three-312-l04"
+          "key": "three-295-l04"
         }
       ],
       "sessions": [
@@ -1962,14 +2046,13 @@
           "exercises": [
             "s3-carrier-憲",
             "s3-match-1",
-            "three-231-l02",
-            "three-249-l04",
+            "three-214-l02",
+            "three-232-l04",
             "s3-write-a",
-            "three-229-l06",
             "s3-carrier-条",
             "s3-write-b",
-            "three-232-l06",
-            "three-234-l02"
+            "three-215-l06",
+            "three-217-l02"
           ]
         },
         {
@@ -1983,34 +2066,34 @@
           ],
           "exercises": [
             "s3-carrier-訴",
-            "three-265-l04",
-            "three-287-l02",
+            "three-248-l04",
+            "three-270-l02",
             "s3-carrier-弁",
-            "three-252-l06",
-            "three-267-l04",
-            "three-253-l06",
-            "three-288-l02j",
-            "three-254-l06",
-            "three-269-l04",
-            "three-255-l06",
-            "three-285-l03"
+            "three-235-l06",
+            "three-250-l04",
+            "three-236-l06",
+            "three-271-l02j",
+            "three-237-l06",
+            "three-252-l04",
+            "three-238-l06",
+            "three-268-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-290-l06",
-            "three-303-l03",
-            "three-291-l06",
-            "three-304-l04",
-            "three-292-l06",
-            "three-305-l02",
-            "three-293-l06",
-            "three-307-l03",
-            "three-308-l04",
-            "three-309-l02",
-            "three-311-l03",
-            "three-312-l04"
+            "three-273-l06",
+            "three-286-l03",
+            "three-274-l06",
+            "three-287-l04",
+            "three-275-l06",
+            "three-288-l02",
+            "three-276-l06",
+            "three-290-l03",
+            "three-291-l04",
+            "three-292-l02",
+            "three-294-l03",
+            "three-295-l04"
           ]
         }
       ]
@@ -2029,7 +2112,7 @@
           "target": "kara-mireba",
           "prompt": {
             "id": "Katakan: dilihat dari orang asing, undang-undang Jepang itu menarik.",
-            "en": "Say: from a foreigner view, Japanese law is interesting."
+            "en": "Say: from a foreigner's view, Japanese law is interesting."
           },
           "accept": [
             "^(?:がいこくじん|外国人)からみれば(?:にほん)の(?:ほうりつ|法律)は(?:おもしろい|面白い)です$"
@@ -2056,13 +2139,13 @@
           "kind": "write",
           "target": "kara-mireba",
           "prompt": {
-            "id": "Katakan: dilihat dari konstitusi, hak dan tanggung jawab sama penting.",
-            "en": "Say: from the constitution view, rights and duties both matter."
+            "id": "Katakan: dilihat dari sudut pandang konstitusi, hak dan tanggung jawab sama-sama penting.",
+            "en": "Say: seen from the constitution's perspective, rights and duties both matter."
           },
           "accept": [
-            "^(?:けんぽう|憲法)からみれば(?:けんり|権利)と(?:せきにん|責任)はどちらも(?:たいせつ|大切)です$"
+            "^(?:けんぽう|憲法)のしてんからみれば(?:けんり|権利)と(?:せきにん|責任)はどちらも(?:たいせつ|大切)です$"
           ],
-          "example": "憲法からみれば、権利と責任はどちらも大切です",
+          "example": "憲法のしてんからみれば、権利と責任はどちらも大切です",
           "words": ["kenpou", "kenri", "sekinin", "taisetsu"]
         },
         {
@@ -2082,111 +2165,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["kenpou", "jouyaku", "houtei", "soshou", "bengo", "saiban"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["buhin", "machine-n", "kudou"],
-          "trains": "you-ni-mo-nai",
-          "meaning": {
-            "id": "Karena tak ada komponen, mau menggerakkan mesin pun tak bisa.",
-            "en": "Without parts, I cannot drive the machine even if I try."
-          },
-          "tokens": ["部品", "がなくて、", "機械", "を", "駆動", "させようにもできません"],
-          "distractors": ["憲法"],
-          "key": "four-344-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tochou"],
-          "jp": "都庁",
-          "choices": [
-            {
-              "id": "Balai Kota Tokyo",
-              "en": "Tokyo Metro Gov"
-            },
-            {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
-            },
-            {
-              "id": "perjanjian internasional",
-              "en": "treaty"
-            }
-          ],
-          "answer": 0,
-          "key": "four-346-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shorui"],
-          "meaning": {
-            "id": "dokumen berkas",
-            "en": "documents"
-          },
-          "choices": ["書類", "弁護", "裁判"],
-          "answer": 0,
-          "key": "four-364-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "sekkei", "meishou", "gijutsu"],
-          "trains": "ni-wa-oyobanai",
-          "meaning": {
-            "id": "Rancangan saya masih tak sebanding dengan teknik maestro.",
-            "en": "My design is no match for the master craftsman skill."
-          },
-          "tokens": ["私", "の", "設計", "は", "名匠", "の", "技術", "にはおよびません"],
-          "distractors": ["憲法"],
-          "key": "four-347-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["gyousei"],
-          "jp": "行政",
-          "choices": [
-            {
-              "id": "administrasi pemerintahan",
-              "en": "public administration"
-            },
-            {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
-            },
-            {
-              "id": "ruang sidang",
-              "en": "courtroom"
-            }
-          ],
-          "answer": 0,
-          "key": "four-349-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shinjuku"],
-          "jp": "新宿",
-          "choices": [
-            {
-              "id": "Shinjuku",
-              "en": "Shinjuku"
-            },
-            {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
-            },
-            {
-              "id": "konstitusi",
-              "en": "constitution"
-            }
-          ],
-          "answer": 0,
-          "key": "four-345-l03"
+          "words": ["houtei", "hanketsu", "shouko", "shougen"]
         },
         {
           "kind": "drill",
@@ -2198,129 +2177,108 @@
             "en": "There is no need to worry over prototype measurements."
           },
           "tokens": ["試作", "の", "測定", "は", "心配", "するにはおよびません"],
-          "distractors": ["ほうてい"],
-          "key": "four-367-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["senmon"],
-          "meaning": {
-            "id": "bidang keahlian",
-            "en": "specialty"
-          },
-          "choices": ["専門", "弁護", "ほうてい"],
-          "answer": 0,
-          "key": "four-368-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["saiyou"],
-          "jp": "採用",
-          "choices": [
-            {
-              "id": "perekrutan",
-              "en": "hiring, adoption"
-            },
-            {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
-            },
-            {
-              "id": "persidangan",
-              "en": "trial"
-            }
-          ],
-          "answer": 0,
-          "key": "four-390-l03"
+          "distractors": ["裁判"],
+          "key": "four-325-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["saiketsu"],
-          "jp": "裁決",
+          "words": ["hyouban"],
+          "jp": "評判",
           "choices": [
             {
-              "id": "keputusan resmi",
-              "en": "ruling, decision"
+              "id": "reputasi, ulasan",
+              "en": "reputation, review"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
             },
             {
               "id": "pembelaan hukum",
               "en": "legal defense"
-            },
-            {
-              "id": "persidangan",
-              "en": "trial"
             }
           ],
           "answer": 0,
-          "key": "four-392-l02"
+          "key": "four-327-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["koyou"],
+          "meaning": {
+            "id": "ketenagakerjaan",
+            "en": "employment"
+          },
+          "choices": ["こよう", "証言", "弁護"],
+          "answer": 0,
+          "key": "four-345-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kokuban", "small", "buhin", "setsumei"],
+          "words": ["kokuban", "small", "all-n", "buhin"],
           "trains": "you-ni-mo-nai",
           "meaning": {
-            "id": "Papan tulisnya kecil, mau menjelaskan komponen pun tak bisa.",
-            "en": "The blackboard is small, so I cannot explain parts at all."
+            "id": "Papan tulisnya kecil, mau menggambar semua komponen pun tidak bisa.",
+            "en": "The blackboard is small, so I cannot draw all the parts even if I try."
           },
           "tokens": [
             "黒板",
             "が",
             "小さい",
             "ので、",
-            "部品",
+            "全部",
             "の",
-            "説明",
-            "をしようにもできません"
+            "部品",
+            "をかこうにもかけません"
           ],
-          "distractors": ["ほうてい"],
-          "key": "four-369-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["marunouchi"],
-          "meaning": {
-            "id": "Marunouchi",
-            "en": "Marunouchi"
-          },
-          "choices": ["まるのうち", "弁護", "ほうてい"],
-          "answer": 0,
-          "key": "four-370-l04"
+          "distractors": ["べんごし"],
+          "key": "four-328-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["jouyaku"],
-          "jp": "条約",
-          "choices": ["条約", "弁護", "署名"],
+          "words": ["shoukyuu"],
+          "jp": "昇給",
+          "choices": [
+            {
+              "id": "kenaikan gaji",
+              "en": "pay raise"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
+            },
+            {
+              "id": "barang bukti",
+              "en": "evidence, proof"
+            }
+          ],
           "answer": 0,
-          "key": "four-393-l02j"
+          "key": "four-330-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["jinjibu"],
-          "jp": "人事部",
+          "words": ["tenshoku"],
+          "jp": "転職",
           "choices": [
             {
-              "id": "bagian SDM",
-              "en": "HR department"
+              "id": "pindah kerja",
+              "en": "job change"
             },
             {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
+              "id": "kesaksian",
+              "en": "testimony"
             },
             {
-              "id": "perjanjian internasional",
-              "en": "treaty"
+              "id": "barang bukti",
+              "en": "evidence, proof"
             }
           ],
           "answer": 0,
-          "key": "four-395-l03"
+          "key": "four-326-l03"
         },
         {
           "kind": "drill",
@@ -2328,68 +2286,193 @@
           "words": ["sochi", "kaizou", "akihabara", "go-v"],
           "trains": "ni-wa-oyobanai",
           "meaning": {
-            "id": "Untuk modifikasi alat, tidak perlu sampai ke Akihabara.",
-            "en": "There is no need to go to Akihabara to modify the device."
+            "id": "Kalau untuk modifikasi alat, tidak perlu sampai pergi ke Akihabara.",
+            "en": "For modifying the device, there is no need to go to Akihabara."
           },
-          "tokens": ["装置", "の", "改造", "は", "秋葉原", "へ", "行く", "にはおよびません"],
-          "distractors": ["訴訟"],
-          "key": "four-371-l06"
+          "tokens": ["装置", "の", "改造", "なら、", "秋葉原", "へ", "行く", "にはおよびません"],
+          "distractors": ["人権"],
+          "key": "four-348-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shippitsu"],
+          "words": ["koumuin"],
           "meaning": {
-            "id": "penulisan karya",
-            "en": "writing an article"
+            "id": "pegawai negeri",
+            "en": "civil servant"
           },
-          "choices": ["執筆", "弁護", "憲法"],
+          "choices": ["公務員", "証言", "判決"],
           "answer": 0,
-          "key": "four-372-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shinjuku"],
-          "jp": "新宿",
-          "choices": [
-            {
-              "id": "Shinjuku",
-              "en": "Shinjuku"
-            },
-            {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
-            },
-            {
-              "id": "konstitusi",
-              "en": "constitution"
-            }
-          ],
-          "answer": 0,
-          "key": "four-397-l02"
+          "key": "four-349-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sentaku-choice"],
-          "jp": "選択",
+          "words": ["gyouseki"],
+          "jp": "業績",
           "choices": [
             {
-              "id": "pilihan",
-              "en": "choice, selection"
+              "id": "kinerja, capaian",
+              "en": "achievement, performance"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
+            },
+            {
+              "id": "putusan pengadilan",
+              "en": "verdict, judgment"
+            }
+          ],
+          "answer": 0,
+          "key": "four-371-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["keireki"],
+          "jp": "経歴",
+          "choices": [
+            {
+              "id": "riwayat karier",
+              "en": "career history"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
             },
             {
               "id": "pembelaan hukum",
               "en": "legal defense"
-            },
-            {
-              "id": "konstitusi",
-              "en": "constitution"
             }
           ],
           "answer": 0,
-          "key": "four-400-l03"
+          "key": "four-373-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["worry-n", "shodou", "tanren", "tsuzukeru-v"],
+          "trains": "tsutsu-mo",
+          "meaning": {
+            "id": "Meskipun merasa cemas, saya berniat meneruskan latihan kaligrafi.",
+            "en": "Even while worrying, I intend to keep practicing calligraphy."
+          },
+          "tokens": ["心配", "しつつも、", "書道", "の", "鍛錬", "を", "続ける", "つもりです"],
+          "distractors": ["裁判"],
+          "key": "four-350-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tochou"],
+          "meaning": {
+            "id": "Balai Kota Tokyo",
+            "en": "Tokyo Metro Gov"
+          },
+          "choices": ["都庁", "証言", "弁護"],
+          "answer": 0,
+          "key": "four-351-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["jouyaku"],
+          "jp": "条約",
+          "choices": ["条約", "証言", "訴訟"],
+          "answer": 0,
+          "key": "four-374-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shigan"],
+          "jp": "志願",
+          "choices": [
+            {
+              "id": "lamaran, pendaftaran",
+              "en": "application"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
+            },
+            {
+              "id": "gugatan hukum",
+              "en": "lawsuit"
+            }
+          ],
+          "answer": 0,
+          "key": "four-376-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["doryoku", "meishou", "gijutsu"],
+          "trains": "tsutsu-mo",
+          "meaning": {
+            "id": "Meski terus berusaha, saya masih belum sebanding dengan teknik maestro.",
+            "en": "Even while working hard, I am still no match for the master's skill."
+          },
+          "tokens": ["努力", "しつつも、", "名匠", "の", "技術", "にはまだおよびません"],
+          "distractors": ["裁判官"],
+          "key": "four-352-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["gyousei"],
+          "meaning": {
+            "id": "administrasi pemerintahan",
+            "en": "public administration"
+          },
+          "choices": ["行政", "証言", "ほうてい"],
+          "answer": 0,
+          "key": "four-353-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tenshoku"],
+          "jp": "転職",
+          "choices": [
+            {
+              "id": "pindah kerja",
+              "en": "job change"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
+            },
+            {
+              "id": "barang bukti",
+              "en": "evidence, proof"
+            }
+          ],
+          "answer": 0,
+          "key": "four-378-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kijun"],
+          "jp": "きじゅん",
+          "choices": [
+            {
+              "id": "standar, acuan",
+              "en": "standard, criteria"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
+            },
+            {
+              "id": "ruang sidang",
+              "en": "courtroom"
+            }
+          ],
+          "answer": 0,
+          "key": "four-380-l03"
         }
       ],
       "sessions": [
@@ -2398,32 +2481,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-344-l06",
-            "four-346-l02",
+            "four-325-l06",
+            "four-327-l02",
             "s4-write-a",
-            "four-364-l04",
+            "four-345-l04",
             "s4-write-a2",
-            "four-347-l06",
-            "four-349-l02",
-            "four-345-l03",
+            "four-328-l06",
+            "four-330-l02",
+            "four-326-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-367-l06",
-            "four-368-l04",
-            "four-390-l03",
-            "four-392-l02",
-            "four-369-l06",
-            "four-370-l04",
-            "four-393-l02j",
-            "four-395-l03",
-            "four-371-l06",
-            "four-372-l04",
-            "four-397-l02",
-            "four-400-l03"
+            "four-348-l06",
+            "four-349-l04",
+            "four-371-l03",
+            "four-373-l02",
+            "four-350-l06",
+            "four-351-l04",
+            "four-374-l02j",
+            "four-376-l03",
+            "four-352-l06",
+            "four-353-l04",
+            "four-378-l02",
+            "four-380-l03"
           ]
         }
       ]
@@ -2441,13 +2524,13 @@
           "kind": "write",
           "target": "kara-mireba",
           "prompt": {
-            "id": "Katakan: dilihat dari konstitusi, hak dan tanggung jawab sama penting.",
-            "en": "Say: from the constitution view, rights and duties both matter."
+            "id": "Katakan: dilihat dari sudut pandang konstitusi, hak dan tanggung jawab sama-sama penting.",
+            "en": "Say: seen from the constitution's perspective, rights and duties both matter."
           },
           "accept": [
-            "^(?:けんぽう|憲法)からみれば(?:けんり|権利)と(?:せきにん|責任)はどちらも(?:たいせつ|大切)です$"
+            "^(?:けんぽう|憲法)のしてんからみれば(?:けんり|権利)と(?:せきにん|責任)はどちらも(?:たいせつ|大切)です$"
           ],
-          "example": "憲法からみれば、権利と責任はどちらも大切です",
+          "example": "憲法のしてんからみれば、権利と責任はどちらも大切です",
           "words": ["kenpou", "kenri", "sekinin", "taisetsu"]
         },
         {
@@ -2481,140 +2564,150 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["worry-n", "shodou", "tanren", "tsuzukeru-v"],
-          "trains": "tsutsu-mo",
-          "meaning": {
-            "id": "Meskipun merasa cemas, saya berniat meneruskan latihan kaligrafi.",
-            "en": "Even while worrying, I intend to keep practicing calligraphy."
-          },
-          "tokens": ["心配", "しつつも、", "書道", "の", "鍛錬", "を", "続ける", "つもりです"],
-          "distractors": ["ほうてい"],
-          "key": "palm-411-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shorui"],
-          "jp": "書類",
-          "choices": [
-            {
-              "id": "dokumen berkas",
-              "en": "documents"
-            },
-            {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
-            },
-            {
-              "id": "persidangan",
-              "en": "trial"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-421-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kennin"],
-          "meaning": {
-            "id": "rangkap jabatan",
-            "en": "concurrent post"
-          },
-          "choices": ["兼任", "弁護", "憲法"],
-          "answer": 0,
-          "key": "palm-422-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["saiyou"],
-          "jp": "採用",
-          "choices": [
-            {
-              "id": "perekrutan",
-              "en": "hiring, adoption"
-            },
-            {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
-            },
-            {
-              "id": "persidangan",
-              "en": "trial"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-423-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["doryoku", "meishou", "gijutsu", "far-a"],
-          "trains": "tsutsu-mo",
-          "meaning": {
-            "id": "Meski terus berusaha, teknik saya masih jauh dari maestro.",
-            "en": "Even while working hard, I am still far from the master."
-          },
-          "tokens": ["努力", "しつつも、", "名匠", "の", "技術", "にはまだ", "遠い", "です"],
-          "distractors": ["条約"],
-          "key": "palm-412-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["houtei"],
-          "jp": "ほうてい",
-          "choices": ["ほうてい", "弁護", "訴訟"],
-          "answer": 0,
-          "key": "palm-424-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["senmon"],
-          "jp": "専門",
-          "choices": [
-            {
-              "id": "bidang keahlian",
-              "en": "specialty"
-            },
-            {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
-            },
-            {
-              "id": "ruang sidang",
-              "en": "courtroom"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-426-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shoushin"],
-          "meaning": {
-            "id": "kenaikan jabatan",
-            "en": "promotion"
-          },
-          "choices": ["昇進", "弁護", "裁判"],
-          "answer": 0,
-          "key": "palm-427-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["meishou", "story-n", "listen-v", "naiyou"],
           "trains": "ni-taru",
           "meaning": {
             "id": "Cerita sang maestro berisi hal yang layak didengar.",
-            "en": "The master artisan story is well worth hearing."
+            "en": "The master artisan's story is well worth hearing."
           },
           "tokens": ["名匠", "の", "話", "は", "聞く", "にたる", "内容", "です"],
           "distractors": ["条約"],
-          "key": "palm-413-l06"
+          "key": "palm-392-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["mejirushi"],
+          "jp": "目印",
+          "choices": [
+            {
+              "id": "tanda patokan",
+              "en": "landmark, mark"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
+            },
+            {
+              "id": "barang bukti",
+              "en": "evidence, proof"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-402-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["saiketsu"],
+          "meaning": {
+            "id": "keputusan resmi",
+            "en": "ruling, decision"
+          },
+          "choices": ["裁決", "証言", "判決"],
+          "answer": 0,
+          "key": "palm-403-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["gyouseki"],
+          "jp": "業績",
+          "choices": [
+            {
+              "id": "kinerja, capaian",
+              "en": "achievement, performance"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
+            },
+            {
+              "id": "putusan pengadilan",
+              "en": "verdict, judgment"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-404-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["seimitsu", "sekkei", "shinrai", "gijutsu"],
+          "trains": "ni-taru",
+          "meaning": {
+            "id": "Rancangan presisi ini adalah teknologi yang layak dipercaya.",
+            "en": "This precision design is technology worthy of trust."
+          },
+          "tokens": ["この", "精密", "な", "設計", "は", "信頼", "にたる", "技術", "です"],
+          "distractors": ["裁判官"],
+          "key": "palm-393-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["saiban"],
+          "jp": "裁判",
+          "choices": ["裁判", "証言", "訴訟"],
+          "answer": 0,
+          "key": "palm-405-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shomei"],
+          "jp": "署名",
+          "choices": [
+            {
+              "id": "tanda tangan",
+              "en": "signature"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
+            },
+            {
+              "id": "putusan pengadilan",
+              "en": "verdict, judgment"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-406-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shinjuku"],
+          "meaning": {
+            "id": "Shinjuku",
+            "en": "Shinjuku"
+          },
+          "choices": ["新宿", "証言", "訴訟"],
+          "answer": 0,
+          "key": "palm-407-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sumi-ink", "washi", "write-v", "difficult-a", "effort-masu"],
+          "trains": "tsutsu-mo",
+          "meaning": {
+            "id": "Meski tahu menulis di washi pakai tinta sulit, saya berusaha.",
+            "en": "Knowing ink on washi is hard, I still try my best."
+          },
+          "tokens": [
+            "墨",
+            "で",
+            "和紙",
+            "に",
+            "書く",
+            "のは",
+            "難しい",
+            "としりつつも、",
+            "がんばります"
+          ],
+          "distractors": ["条約"],
+          "key": "palm-394-l06"
         }
       ],
       "sessions": [
@@ -2622,17 +2715,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-411-l06",
-            "palm-421-l03",
-            "palm-422-l04",
-            "palm-423-l02",
+            "palm-392-l06",
+            "palm-402-l03",
+            "palm-403-l04",
+            "palm-404-l02",
             "palm-write-b",
-            "palm-412-l06",
-            "palm-424-l02j",
-            "palm-426-l03",
+            "palm-393-l06",
+            "palm-405-l02j",
+            "palm-406-l03",
             "palm-write-b2",
-            "palm-427-l04",
-            "palm-413-l06"
+            "palm-407-l04",
+            "palm-394-l06"
           ]
         }
       ]
@@ -2650,14 +2743,14 @@
           "kind": "write",
           "target": "kara-mireba",
           "prompt": {
-            "id": "Katakan: dilihat dari perjanjian dunia, kerja sama sangat perlu.",
-            "en": "Say: seen from world treaties, cooperation is necessary."
+            "id": "Katakan: bila dilihat dari perjanjian internasional, masalah ini memerlukan kerja sama.",
+            "en": "Say: seen from international treaties, this issue requires cooperation."
           },
           "accept": [
-            "^(?:せかい|世界)の(?:じょうやく|条約)からみれば(?:きょうりょく|協力)が(?:ひつよう|必要)です$"
+            "^(?:こくさい|国際)(?:じょうやく|条約)からみればこの(?:もんだい|問題)は(?:きょうりょく|協力)が(?:ひつよう|必要)です$"
           ],
-          "example": "世界の条約からみれば、協力が必要です",
-          "words": ["world-n", "jouyaku", "kyouryoku", "hitsuyou"]
+          "example": "国際条約からみれば、この問題は協力が必要です",
+          "words": ["kokusai", "jouyaku", "mondai", "kyouryoku", "hitsuyou"]
         },
         {
           "key": "rev-write-b",
@@ -2679,7 +2772,7 @@
           "target": "kara-mireba",
           "prompt": {
             "id": "Katakan: dilihat dari orang asing, undang-undang Jepang itu menarik.",
-            "en": "Say: from a foreigner view, Japanese law is interesting."
+            "en": "Say: from a foreigner's view, Japanese law is interesting."
           },
           "accept": [
             "^(?:がいこくじん|外国人)からみれば(?:にほん)の(?:ほうりつ|法律)は(?:おもしろい|面白い)です$"
@@ -2704,125 +2797,90 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["kenpou", "jouyaku", "houtei", "soshou", "bengo", "saiban"]
+          "words": ["kenpou", "jouyaku", "saiban", "bengoshi"]
+        },
+        {
+          "key": "rev-match-2",
+          "kind": "match",
+          "words": ["saibankan", "jinken", "soshou", "bengo"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["houtei", "hanketsu", "shouko", "shougen"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["houshin"],
+          "words": ["shingi"],
           "meaning": {
-            "id": "arah kebijakan",
-            "en": "policy, course"
+            "id": "pembahasan, musyawarah",
+            "en": "deliberation"
           },
-          "choices": ["方針", "弁護", "憲法"],
+          "choices": ["審議", "証言", "判決"],
           "answer": 0,
-          "key": "review-447-l04"
+          "key": "review-428-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["jinjibu"],
-          "jp": "人事部",
+          "words": ["shigan"],
+          "jp": "志願",
           "choices": [
             {
-              "id": "bagian SDM",
-              "en": "HR department"
+              "id": "lamaran, pendaftaran",
+              "en": "application"
             },
             {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
+              "id": "kesaksian",
+              "en": "testimony"
             },
             {
-              "id": "perjanjian internasional",
-              "en": "treaty"
+              "id": "gugatan hukum",
+              "en": "lawsuit"
             }
           ],
           "answer": 0,
-          "key": "review-449-l02"
+          "key": "review-430-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["seimitsu", "sekkei", "kitai", "gijutsu"],
+          "words": ["akihabara", "saishin", "machine-n", "odoroku"],
           "trains": "ni-taru",
           "meaning": {
-            "id": "Rancangan presisi ini adalah teknologi yang layak diharapkan.",
-            "en": "This precision design is technology worthy of hope."
+            "id": "Mesin terbaru di Akihabara adalah sesuatu yang layak membuat terkejut.",
+            "en": "The latest machines in Akihabara are truly remarkable."
           },
-          "tokens": ["この", "精密", "な", "設計", "は", "期待", "にたる", "技術", "です"],
-          "distractors": ["裁判"],
-          "key": "review-454-l06"
+          "tokens": ["秋葉原", "の", "最新", "の", "機械", "は", "驚く", "にたるものです"],
+          "distractors": ["人権"],
+          "key": "review-435-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["senryaku"],
+          "words": ["gikai"],
           "meaning": {
-            "id": "strategi",
-            "en": "strategy"
+            "id": "dewan perwakilan",
+            "en": "assembly, council"
           },
-          "choices": ["戦略", "弁護", "裁判"],
+          "choices": ["議会", "証言", "証拠"],
           "answer": 0,
-          "key": "review-451-l04"
+          "key": "review-432-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sentaku-choice"],
-          "jp": "選択",
+          "words": ["kijun"],
+          "jp": "きじゅん",
           "choices": [
             {
-              "id": "pilihan",
-              "en": "choice, selection"
+              "id": "standar, acuan",
+              "en": "standard, criteria"
             },
             {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
-            },
-            {
-              "id": "konstitusi",
-              "en": "constitution"
-            }
-          ],
-          "answer": 0,
-          "key": "review-453-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sumi-ink", "washi", "write-v", "difficult-a", "effort-masu"],
-          "trains": "tsutsu-mo",
-          "meaning": {
-            "id": "Meski tahu menulis di washi pakai tinta sulit, saya berusaha.",
-            "en": "Knowing ink on washi is hard, I still try my best."
-          },
-          "tokens": [
-            "墨",
-            "で",
-            "和紙",
-            "に",
-            "書く",
-            "のは",
-            "難しい",
-            "としりつつも、",
-            "がんばります"
-          ],
-          "distractors": ["条約"],
-          "key": "review-458-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["marunouchi"],
-          "jp": "まるのうち",
-          "choices": [
-            {
-              "id": "Marunouchi",
-              "en": "Marunouchi"
-            },
-            {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
+              "id": "kesaksian",
+              "en": "testimony"
             },
             {
               "id": "ruang sidang",
@@ -2830,41 +2888,51 @@
             }
           ],
           "answer": 0,
-          "key": "review-448-l03"
+          "key": "review-434-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kudou"],
+          "type": "L06",
+          "words": ["quiet", "koubou", "shibuya", "lively"],
+          "trains": "ni-hikikae",
           "meaning": {
-            "id": "penggerak",
-            "en": "drive, propulsion"
+            "id": "Berbanding terbalik dengan bengkel tenang, Shibuya sangat ramai.",
+            "en": "In contrast to the quiet workshop, Shibuya is very lively."
           },
-          "choices": ["駆動", "弁護", "条約"],
-          "answer": 0,
-          "key": "review-455-l04"
+          "tokens": [
+            "静か",
+            "な",
+            "こうぼう",
+            "にひきかえ、",
+            "しぶや",
+            "はとても",
+            "にぎやか",
+            "です"
+          ],
+          "distractors": ["人権"],
+          "key": "review-439-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["shorui"],
-          "jp": "書類",
+          "type": "L03",
+          "words": ["koyou"],
+          "jp": "こよう",
           "choices": [
             {
-              "id": "dokumen berkas",
-              "en": "documents"
+              "id": "ketenagakerjaan",
+              "en": "employment"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
             },
             {
               "id": "pembelaan hukum",
               "en": "legal defense"
-            },
-            {
-              "id": "persidangan",
-              "en": "trial"
             }
           ],
           "answer": 0,
-          "key": "review-457-l02"
+          "key": "review-429-l03"
         }
       ],
       "sessions": [
@@ -2873,18 +2941,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-447-l04",
-            "review-449-l02",
-            "review-454-l06",
+            "review-428-l04",
+            "review-430-l02",
+            "review-435-l06",
             "rev-write-b",
-            "review-451-l04",
-            "review-453-l02",
-            "review-458-l06",
+            "rev-match-2",
+            "review-432-l04",
+            "review-434-l02",
             "rev-write-a2",
-            "review-448-l03",
+            "review-439-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-455-l04",
-            "review-457-l02"
+            "review-429-l03"
           ]
         }
       ]

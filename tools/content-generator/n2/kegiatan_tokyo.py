@@ -32,8 +32,8 @@ GRAMMAR = {
     'つつも': 'meskipun sambil', 'しつつも': 'meskipun sambil', 'しりつつも': 'meski tahu',
     'にたる': 'layak untuk', 'たる': 'layak untuk',
     'ようにも': 'mau dilakukan pun', 'いこうにも': 'mau pergi pun', 'しようにも': 'mau lakukan pun',
-    'させようにも': 'mau menggerakkan pun', 'はいろうにも': 'mau masuk pun', 'はいれません': 'tidak bisa masuk',
-    'にはおよばない': 'tidak perlu sampai', 'にはおよびません': 'tidak perlu sampai',
+    'させようにも': 'mau membuat / menyuruh melakukan pun', 'はいろうにも': 'mau masuk pun', 'はいれません': 'tidak bisa masuk',
+    'にはおよばない': 'tidak perlu sampai / tak sebanding', 'にはおよびません': 'tidak perlu sampai / tak sebanding',
     'およばない': 'tak sebanding', 'およびません': 'tak sebanding',
     'のうえでは': 'di atas kertas / secara teori', 'うえでは': 'di atas kertas / secara teori',
     'うえは': 'karena sudah terlanjur',
@@ -56,11 +56,11 @@ GRAMMAR = {
     'しきれない': 'tak sanggup selesai', 'しきれません': 'tak sanggup selesai',
     'よみきれません': 'tak habis dibaca',
     'げ': 'tampak berkesan', 'げな': 'tampak berkesan',
-    'たのしげ': 'tampak gembira', 'うれしげ': 'tampak senang', 'ありげな': 'tampak penuh',
+    'たのしげ': 'tampak gembira', 'うれしげ': 'tampak senang', 'ありげな': 'tampak ada / tampak memiliki',
     'まみれ': 'berlumuran',
     'づくめ': 'serba penuh',
     'ばかりだ': 'terus-menerus saja', 'ばかりです': 'terus-menerus saja',
-    'べからず': 'dilarang keras',
+    'べからず': 'dilarang keras', 'すべからず': 'dilarang keras melakukan',
     'ないものか': 'tidak bisakah ya', 'ないものでしょうか': 'tidak bisakah ya',
     'よくならないものでしょうか': 'tidak bisakah membaik', 'まもれないものでしょうか': 'tidak bisakah menjaga',
     'ならないものでしょうか': 'tidak bisakah menjadi', 'できないものでしょうか': 'tidak bisakah dilakukan',
@@ -78,15 +78,24 @@ GRAMMAR = {
     'ところで': 'kalaupun tetap percuma',
     'ことなしに': 'tanpa melalui',
     'のみ': 'hanya semata (resmi)',
-    'こそすれ': 'memang namun takkan', 'しこそすれ': 'memang namun takkan',
-    'をもって': 'dengan batas (resmi)', 'もって': 'dengan batas (resmi)',
+    'こそすれ': 'memang namun takkan',
+    'をもって': 'dengan / terhitung mulai (resmi)',
     'にいたる': 'berujung pada', 'にいたりました': 'berujung pada', 'いたりました': 'berujung pada',
     'となると': 'kalau sudah menyangkut',
     'あきらめる': 'menyerah', 'あきらめます': 'menyerah', 'こえられません': 'tak bisa melewati',
     'みとめます': 'mengakui', 'された': 'di- (pasif lampau)',
-    'じゅうに': 'sepanjang (hari ini)', 'いりませんか': 'tidakkah perlu', 'あらいます': 'mencuci',
-    'により': 'berkat / melalui', 'どちらもあります': 'keduanya ada', 'どちらも': 'keduanya',
+    'じゅうに': 'dalam rentang / sebelum berakhir', 'いりませんか': 'tidakkah perlu', 'あらいます': 'mencuci',
+    'により': 'karena / oleh / melalui (resmi)', 'どちらもあります': 'keduanya ada', 'どちらも': 'keduanya',
+    'である': 'adalah (ragam resmi)', 'くわしく': 'secara rinci / mendetail',
+    'みだす': 'mengacaukan / mengganggu', 'つながる': 'mengarah / terhubung ke',
 }
+# Bacaan kanji/ubahan tambahan untuk kegiatan Tokyo (dimuat sesudah kata Paw agar ejaan Paw tetap didahulukan).
+READINGS = [
+    ('先端', 'せんたん', 'ujung terdepan', 'cutting edge'),
+    ('思い出して', 'おもいだして', 'mengingat kembali (bentuk te)', 'recall (te-form)'),
+    ('拭く', 'ふく', 'mengelap (kain lap)', 'wipe'),
+    ('耐え', 'たえ', 'bertahan / menahan', 'endure'),
+]
 
 
 class TokyoKamus(YokohamaKamus):
@@ -105,7 +114,17 @@ class TokyoKamus(YokohamaKamus):
                 added.append(jp)
         try:
             with super().active():
-                yield self
+                added_readings = []
+                for jp, kana, meaning, en in READINGS:
+                    if jp not in core.DICT:
+                        core.DICT[jp] = {'kana': kana, 'romaji': core.romaji_of(kana), 'meaning': meaning, 'en': en,
+                                         'item': None, 'pos': 'x', 'form': 'base', 'gloss': False}
+                        added_readings.append(jp)
+                try:
+                    yield self
+                finally:
+                    for jp in added_readings:
+                        del core.DICT[jp]
         finally:
             for jp in added:
                 del core.DICT[jp]

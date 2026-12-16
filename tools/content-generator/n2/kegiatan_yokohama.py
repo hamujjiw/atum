@@ -26,7 +26,7 @@ GRAMMAR = {
     'をとわず': 'tanpa memandang', 'とわず': 'tanpa memandang',
     'はもとより': 'bukan hanya', 'もとより': 'bukan hanya',
     'だけあって': 'sesuai reputasi', 'だけに': 'justru karena', 'ばかりに': 'hanya gara-gara',
-    'からして': 'dilihat dari saja', 'につけて': 'setiap kali',
+    'からして': 'dilihat dari … saja', 'につけて': 'setiap kali',
     'をめぐって': 'seputar', 'めぐって': 'seputar',
     'をふまえて': 'mempertimbangkan', 'ふまえて': 'mempertimbangkan',
     'にもとづいて': 'berdasarkan', 'もとづいて': 'berdasarkan',
@@ -37,12 +37,12 @@ GRAMMAR = {
     'ものなら': 'kalau memang bisa', 'ものを': 'padahal seandainya',
     'てならない': 'terasa sangat', 'てなりません': 'terasa sangat', 'でなりません': 'terasa sangat',
     'てやまない': 'tiada henti', 'てやみません': 'tiada henti', 'でやみません': 'tiada henti',
-    'にたえない': 'tak tertahan', 'にたえません': 'tak tertahan', 'たえません': 'tak tertahan',
+    'にたえない': 'tak tertahan / sangat mendalam', 'にたえません': 'tak tertahan / sangat mendalam', 'たえません': 'tak tertahan / sangat mendalam',
     'のすえに': 'setelah proses panjang', 'すえに': 'setelah proses panjang',
     'のあげく': 'ujung-ujungnya', 'あげく': 'ujung-ujungnya',
     'のあまり': 'karena terlalu', 'あまり': 'karena terlalu',
     'きり': 'sejak itu tak lagi', 'ことなく': 'tanpa sama sekali', 'せずに': 'tanpa',
-    'ずにはおかない': 'pasti membuat', 'ずにはおきません': 'pasti membuat',
+    'ずにはおかない': 'pasti (melakukan) / tak bisa tidak', 'ずにはおきません': 'pasti (melakukan) / tak bisa tidak',
     'させずにはおかない': 'pasti membuat', 'させずにはおきません': 'pasti membuat',
     'される': 'di- (pasif)', 'されます': 'di- (pasif)', 'されました': 'di- (pasif, lampau)',
     'ざるをえない': 'terpaksa harus', 'ざるをえません': 'terpaksa harus', 'ざるをえませんでした': 'terpaksa harus',
@@ -53,18 +53,31 @@ GRAMMAR = {
     'をかわきりに': 'dimulai dari', 'かわきりに': 'dimulai dari',
     'にほかならない': 'tidak lain adalah', 'にほかなりません': 'tidak lain adalah',
     'にかぎったことではない': 'tidak terbatas pada', 'にかぎったことではありません': 'tidak terbatas pada',
-    'としたら': 'andaikan', 'とすると': 'kalau benar begitu', 'にせよ': 'baik maupun (resmi)',
+    'とあれば': 'kalau demi / kalau memang', 'とすると': 'kalau benar begitu', 'にせよ': 'baik … maupun … (resmi)',
     'とのことだ': 'katanya (resmi)', 'とのことです': 'katanya (resmi)',
     'とされている': 'dianggap sebagai', 'とされています': 'dianggap sebagai',
     'とみえる': 'tampaknya', 'とみえて': 'tampaknya', 'とみえます': 'tampaknya',
     'かぎりだ': 'sungguh sangat', 'かぎりです': 'sungguh sangat',
-    'かぎりでは': 'sejauh yang tahu',
+    'かぎりでは': 'sejauh yang saya tahu',
     'をかぎりに': 'berakhir di batas', 'かぎりに': 'berakhir di batas',
     'てこそ': 'justru setelah', 'でこそ': 'justru setelah',
     'てからというもの': 'sejak itu terus berubah', 'でからというもの': 'sejak itu terus berubah',
     'からというもの': 'sejak itu terus berubah',
     'しだいだ': 'begitulah kronologinya', 'しだいです': 'begitulah kronologinya',
+    'こくて': 'tebal / pekat (kabut, rasa)', 'うつくしい': 'indah / cantik',
+    'おどろかせ': 'membuat terkejut / takjub',
+    'おどろかせずにはおきません': 'pasti membuat terkejut / takjub',
+    'ためとあれば': 'kalau demi',
 }
+# Bacaan kanji/ubahan tambahan untuk kegiatan Yokohama (dimuat sesudah kata Paw agar ejaan Paw tetap didahulukan).
+READINGS = [
+    ('望んで', 'のぞんで', 'mengharapkan', 'wish for'),
+    ('望んでやみません', 'のぞんでやみません', 'tiada henti mengharapkan', 'endlessly wish for'),
+    ('聞けば', 'きけば', 'kalau bertanya / mendengar', 'if asking / listening'),
+    ('変える', 'かえる', 'mengubah', 'to change'),
+    ('山下公園', 'やましたこうえん', 'Taman Yamashita', 'Yamashita Park'),
+    ('住める', 'すめる', 'bisa tinggal', 'can live'),
+]
 
 
 class YokohamaKamus(NagoyaKamus):
@@ -78,7 +91,17 @@ class YokohamaKamus(NagoyaKamus):
                 added.append(jp)
         try:
             with super().active():
-                yield self
+                added_readings = []
+                for jp, kana, meaning, en in READINGS:
+                    if jp not in core.DICT:
+                        core.DICT[jp] = {'kana': kana, 'romaji': core.romaji_of(kana), 'meaning': meaning, 'en': en,
+                                         'item': None, 'pos': 'x', 'form': 'base', 'gloss': False}
+                        added_readings.append(jp)
+                try:
+                    yield self
+                finally:
+                    for jp in added_readings:
+                        del core.DICT[jp]
         finally:
             for jp in added:
                 del core.DICT[jp]
