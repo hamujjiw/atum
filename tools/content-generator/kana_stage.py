@@ -115,7 +115,7 @@ WORD_BANKS = {
             ("ジュース", "jus", "juice"),
             ("メニュー", "menu", "menu"),
             ("チョコレート", "cokelat", "chocolate"),
-            ("シャワー", "pancuran", "shower"),
+            ("シャワー", "shower", "shower"),
         ],
     ],
     'kata-double': [
@@ -124,7 +124,7 @@ WORD_BANKS = {
             ("チケット", "tiket", "ticket"),
             ("ベッド", "tempat tidur", "bed"),
             ("サッカー", "sepak bola", "soccer"),
-            ("ペット", "peliharaan", "pet"),
+            ("ペット", "hewan peliharaan", "pet"),
         ],
     ],
     'kata-loan': [

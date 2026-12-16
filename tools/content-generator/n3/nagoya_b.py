@@ -37,7 +37,7 @@ def s9(kanji):
           ('Menjelang', 'On the occasion of'),
           ['mensetsu', 'onsha', 'shirabemashita', 'jimusho'], [
               ('{mensetsu}にあたって、{onsha}について{shirabemashita}', 'Menjelang wawancara, saya mencari tahu tentang perusahaan Anda.', 'Before the interview, I researched your company.'),
-              ('{new}{jimusho}を{open-v}にあたって、{minna}に{aisatsu}しました', 'Dalam rangka membuka kantor baru, saya menyapa semua orang.', 'When opening the new office, I greeted everyone.'),
+              ('{new}{jimusho}をひらくにあたって、{minna}に{aisatsu}しました', 'Dalam rangka membuka kantor baru, saya menyapa semua orang.', 'When opening the new office, I greeted everyone.'),
               ('{koujou}で{work-v}にあたって、{rule-n}を{shirabemashita}', 'Menjelang kerja di pabrik, saya mencari tahu aturannya.', 'Before working at the factory, I looked up the rules.'),
               ('{yushutsu}にあたって、{country}の{rule-n}を{shirabemashita}', 'Menjelang ekspor, saya mencari tahu aturan negaranya.', "Before exporting, I looked up the country's rules."),
           ])
@@ -67,7 +67,7 @@ def s10(kanji):
         W('gen-in', 'げんいん', 'penyebab', 'cause', '原因'),
         W('taisho', 'たいしょ', 'penanganan', 'dealing with', '対処'),
         F('okoshi', 'おこし', 'menimbulkan', 'cause (stem)', '起こし'),
-        F('nari', 'なり', 'menjadi', 'become (stem)', '成り'),
+        F('nari', 'なり', 'menjadi', 'become (stem)'),
         F('itakute', 'いたくて', 'sakit (dan)', 'hurts, so', '痛くて'),
     ], kanji)
     s.pat('komu', 'V(ます)こむ',
@@ -87,7 +87,7 @@ def s10(kanji):
           ['doryoku', 'kesseki', 'isogashikute', 'itakute'], [
               ('{isogashikute}、{travel}どころではありません', 'Saking sibuknya, bukan saatnya liburan.', "I'm so busy, travel is out of the question."),
               ('{test-n}の{front}で、{play-v}どころではありません', 'Mau ujian, bukan saatnya main.', "The test is coming, no time for fun."),
-              ('{kesseki}が{many-a}{student}は、{doryoku}どころではありません', 'Murid yang sering absen, boro-boro usaha keras.', "Students who miss a lot aren't even trying."),
+              ('{money}が{nai-v}ので、{shopping}どころではありません', 'Tidak punya uang, bukan saatnya belanja.', 'I have no money, shopping is out of the question.'),
               ('{stomach}が{itakute}、{meal}どころではありません', 'Perutku sakit, bukan saatnya makan.', "My stomach hurts, I can't even think of eating."),
           ])
     s.pat('kanenai', 'V(ます)かねない',
@@ -133,7 +133,7 @@ def s11(kanji):
           ('Pakai につき sesudah kata benda untuk arti "karena …" atau "per …"', 'Use につき after a noun to mean "due to …" or "per …"'),
           ('Karena, per', 'Due to, per'),
           ['tetsudoukan', 'toorenai', 'kankei'], [
-              ('{kouji}につき、{this-n}{road}は{toorenai}です', 'Karena ada konstruksi, jalan ini tidak bisa dilewati.', 'Due to construction, this road is closed.'),
+              ('{kouji}につき、{this-n}{road}はとおれません', 'Karena ada konstruksi, jalan ini tidak bisa dilewati.', 'Due to construction, this road is closed.'),
               ('{kouji}につき、{kankei}のない{person}は{hairemasen}', 'Karena ada konstruksi, yang tidak berkepentingan dilarang masuk.', 'Due to construction, no unauthorized entry.'),
               ('{tetsudoukan}は{kouji}につき、{day-off}です', 'Museum kereta tutup karena ada perbaikan.', 'The railway museum is closed due to repairs.'),
               ('{souvenir}は{hitori}につき{hitotsu}です', 'Oleh-olehnya satu per orang.', 'Souvenirs are one per person.'),
@@ -143,9 +143,9 @@ def s11(kanji):
           ('Pakai からすると sesudah kata benda untuk arti "dilihat dari …"', 'Use からすると after a noun to mean "judging from …"'),
           ('Dilihat dari', 'Judging from'),
           ['kodomoryoukin', 'naiyou', 'kyoutsuu', 'byoudou'], [
-              ('{naiyou}からすると、{this-n}{bangumi}は{adult}むきです', 'Dilihat dari isinya, acara ini untuk orang dewasa.', 'Judging from the content, this show is for adults.'),
+              ('{naiyou}からすると、{this-n}{bangumi}は{adult}むけです', 'Dilihat dari isinya, acara ini untuk orang dewasa.', 'Judging from the content, this show is for adults.'),
               ('{kare}の{face}からすると、{ureshii}ようです', 'Dilihat dari wajahnya, dia sepertinya senang.', 'Judging from his face, he seems happy.'),
-              ('{kodomoryoukin}からすると、{tetsudoukan}は{child}むきです', 'Dilihat dari tarif anaknya, museum kereta cocok untuk anak.', 'Judging from the child fare, the railway museum suits kids.'),
+              ('{kodomoryoukin}からすると、{tetsudoukan}は{child}むけです', 'Dilihat dari tarif anaknya, museum kereta untuk anak.', 'Judging from the child fare, the railway museum is for kids.'),
               ('{futari}の{story-n}からすると、{kyoutsuu}の{hobby}があるようです', 'Dari obrolan mereka berdua, sepertinya punya hobi yang sama.', 'From how the two talk, they seem to share a hobby.'),
               ('{self}からすると、{minna}は{byoudou}であるべきです', 'Menurutku, semua orang harus setara.', 'From my point of view, everyone should be equal.'),
           ])
@@ -177,9 +177,9 @@ def s12(kanji):
           ('Pakai いじょうは sesudah bentuk biasa untuk arti "karena sudah …, maka"', 'Use いじょうは after the plain form to mean "now that …"'),
           ('Karena sudah', 'Now that'),
           ['suizokukan', 'iruka', 'sodateru', 'esa', 'ataeru', 'tsuma', 'tsukamaeru'], [
+              ('{tsuma}と{promise-n}したいじょうは、{keep-rule}べきです', 'Karena sudah janji dengan istri, harus ditepati.', 'Now that I promised my wife, I must keep it.'),
               ('{iruka}を{sodateru}いじょうは、{sekinin}を{hold-v}べきです', 'Karena memelihara lumba-lumba, harus bertanggung jawab.', 'Now that you raise dolphins, you must take responsibility.'),
               ('{esa}を{ataeru}いじょうは、{rule-n}を{keep-rule}べきです', 'Kalau sudah memberi pakan, aturannya harus ditaati.', 'If you feed them, you have to follow the rules.'),
-              ('{tsuma}と{promise-n}したいじょうは、{keep-rule}べきです', 'Karena sudah janji dengan istri, harus ditepati.', 'Now that I promised my wife, I must keep it.'),
               ('{nagoya}に{come-v}いじょうは、{suizokukan}に{go-v}べきです', 'Karena sudah datang ke Nagoya, wajib ke akuarium.', "Now that you're in Nagoya, you should visit the aquarium."),
               ('{fish}を{tsukamaeru}いじょうは、{taisetsu}に{eat}べきです', 'Kalau sudah menangkap ikan, harus dimakan dengan baik.', 'If you catch a fish, you should eat it with care.'),
           ])
@@ -244,7 +244,7 @@ def s13(kanji):
               ('{rain}にもかかわらず、{fan}が{many}{come-mashita}', 'Meski hujan, banyak penggemar datang.', 'Despite the rain, lots of fans came.'),
               ('{doragonzu}は{tokuten}が{many-a}にもかかわらず、{makemashita}', 'Meski skornya banyak, Dragons kalah.', 'Despite scoring a lot, the Dragons lost.'),
               ('{ichii}を{arasou}{shiai}にもかかわらず、{customer}が{few-a}です', 'Meski pertandingan perebutan peringkat satu, penontonnya sedikit.', 'Despite it being a game for first place, the crowd is small.'),
-              ('{kare}は{kiroku}を{yaburu}にもかかわらず、{quiet}です', 'Meski memecahkan rekor, dia tetap kalem.', "Despite breaking the record, he stays calm."),
+              ('{kare}は{kiroku}をやぶったにもかかわらず、{quiet}です', 'Meski memecahkan rekor, dia tetap tenang.', 'Despite breaking the record, he stays calm.'),
           ])
     s.pat('nuku', 'V(ます)ぬく',
           ('Pakai Vぬく untuk melakukan sesuatu sampai tuntas, walau berat.', 'Use Vぬく for doing something all the way through, even when hard.'),
@@ -285,10 +285,10 @@ def s14(kanji):
           ('Pakai っこない sesudah bentuk ます tanpa ます untuk arti "mana mungkin …"', 'Use っこない after the ます stem to mean "there\'s no way …"'),
           ('Mana mungkin', 'No way'),
           ['inuyama', 'tabe', 'uma', 'oikakeru', 'oitsuke', 'wakari'], [
-              ('{hitori}で{all-n}{tabe}っこないです', 'Mana mungkin habis dimakan sendirian.', "There's no way I can eat it all alone."),
-              ('{child}が{uma}を{oikakeru}けど、{oitsuke}っこないです', 'Anak itu mengejar kuda, tapi mana mungkin terkejar.', "The kid chases the horse, but there's no way he'll catch it."),
-              ('{inuyama}まで{aruite}{ike}っこないです', 'Mana mungkin jalan kaki sampai Inuyama.', "There's no way you can walk to Inuyama."),
-              ('{that}は{kimi}には{wakari}っこないです', 'Mana mungkin kamu ngerti itu.', "There's no way you'd understand that."),
+              ('{hitori}で{all-n}{tabe}きれっこないよ', 'Mana mungkin habis dimakan sendirian.', "There's no way I can eat it all alone."),
+              ('{child}が{uma}をおいかけても、{oitsuke}っこないよ', 'Biarpun anak itu mengejar kuda, mana mungkin terkejar.', "Even if the kid chases the horse, he'll never catch it."),
+              ('{inuyama}まで{aruite}{ike}っこないよ', 'Mana mungkin jalan kaki sampai Inuyama.', "There's no way you can walk to Inuyama."),
+              ('{that}は{kimi}には{wakari}っこないよ', 'Mana mungkin kamu ngerti itu.', "There's no way you'd understand that."),
           ])
     s.pat('wasureru', 'V(ます)わすれる',
           ('Pakai Vわすれる untuk lupa melakukan sesuatu.', 'Use Vわすれる for forgetting to do something.'),
@@ -297,7 +297,7 @@ def s14(kanji):
           ['kake', 'kai', 'roujin', 'kiki', 'kaki'], [
               ('{kagi}を{kake}わすれました', 'Saya lupa mengunci.', 'I forgot to lock the door.'),
               ('{souvenir}を{kai}わすれました', 'Saya lupa beli oleh-oleh.', 'I forgot to buy souvenirs.'),
-              ('{roujin}に{road}を{kiki}わすれました', 'Saya lupa tanya jalan ke bapak tua itu.', 'I forgot to ask the old man the way.'),
+              ('{clerk}に{road}を{kiki}わすれました', 'Saya lupa tanya jalan ke pegawai toko.', 'I forgot to ask the clerk the way.'),
               ('{name}を{kaki}わすれないでください', 'Jangan lupa tulis namamu.', "Don't forget to write your name."),
           ])
     s.pat('ta-tsumori', 'Vたつもり',
@@ -306,8 +306,8 @@ def s14(kanji):
           ('Merasa sudah', 'Thought I had'),
           ['hisshi', 'hashitta', 'hayashi', 'tanbo', 'demashita', 'kaketa', 'oboeta'], [
               ('{kagi}を{kaketa}つもりでした', 'Saya kira sudah mengunci.', 'I thought I had locked it.'),
-              ('{hisshi}に{hashitta}つもりでしたが、{maniaimasen}でした', 'Sudah lari sekuat tenaga, tetap tidak keburu.', "I thought I ran my hardest, but I didn't make it."),
-              ('{inuyama}の{hayashi}を{aruita}つもりでしたが、{tanbo}に{demashita}', 'Saya kira jalan di hutan Inuyama, ternyata keluar di sawah.', 'I thought I was walking through the Inuyama woods, but came out at rice fields.'),
+              ('{hisshi}に{hashitta}つもりでしたが、{maniaimasen}でした', 'Saya kira sudah lari sekuat tenaga, tapi tak keburu.', "I thought I ran my hardest, but I didn't make it."),
+              ('{inuyama}の{hayashi}を{aruite}いるつもりでしたが、{tanbo}に{demashita}', 'Saya kira sedang jalan di hutan Inuyama, ternyata keluar di sawah.', 'I thought I was walking in Inuyama woods, but hit rice fields.'),
               ('{village}の{road}を{oboeta}つもりでした', 'Saya kira sudah hafal jalan desa.', 'I thought I had learned the village roads.'),
           ])
     return s.build()
@@ -327,10 +327,10 @@ def s15(kanji):
           ('Pakai のことだから sesudah orang untuk arti "karena dia itu …, pasti"', 'Use のことだから after a person to mean "knowing them, surely"'),
           ('Karena dia itu', 'Knowing them'),
           ['ganko'], [
-              ('{older-brother}のことだから、{probably}{chikoku}するでしょう', 'Kakakku sih, pasti terlambat lagi.', "Knowing my brother, he'll probably be late."),
+              ('{older-brother}のことだから、{probably}{chikoku}するでしょう', 'Kakakku sih, mungkin akan terlambat.', "Knowing my brother, he'll probably be late."),
               ('{older-sister}のことだから、{all-right}です', 'Kakak perempuanku sih, pasti beres.', "Knowing my sister, she'll be fine."),
               ('{kimi}のことだから、{kitto}{goukaku}するでしょう', 'Kamu sih, pasti lulus.', "Knowing you, you'll surely pass."),
-              ('{ganko}な{grandpa}のことだから、{kitto}{hayaku}{wake-v}でしょう', 'Kakek kan keras kepala, pasti tetap bangun pagi.', 'Knowing stubborn Grandpa, he surely still gets up early.'),
+              ('{ganko}なおじいさんのことだから、{kitto}{hayaku}{wake-v}でしょう', 'Kakek kan keras kepala, pasti tetap bangun pagi.', 'Knowing stubborn Grandpa, he surely still gets up early.'),
           ])
     s.pat('mono-ka', 'V(kamus)ものか',
           ('Pakai Vものか untuk tekad kuat: "mana mungkin aku …!"', 'Use Vものか for strong resolve: "no way will I …!"'),
@@ -349,7 +349,7 @@ def s15(kanji):
           ['hanasou', 'nakunaru', 'kaerou'], [
               ('{kare}は{keisatsukan}に{hanasou}としません', 'Dia tidak mau bicara ke polisi.', "He won't talk to the police."),
               ('{child}は{vegetable}を{tabeyou-v}としません', 'Anak itu tidak mau makan sayur.', "The child won't eat vegetables."),
-              ('{grandpa}が{nakunaru}{front}、{older-sister}は{hospital}から{kaerou}としませんでした', 'Sebelum kakek meninggal, kakak tidak mau pulang dari rumah sakit.', "Before Grandpa passed, my sister wouldn't leave the hospital."),
+              ('おじいさんが{nakunaru}{front}、{older-sister}は{hospital}から{kaerou}としませんでした', 'Sebelum kakek meninggal, kakak tidak mau pulang dari rumah sakit.', "Before Grandpa passed, my sister wouldn't leave the hospital."),
               ('{older-brother}は{that-n}{hanzai}について{hanasou}としません', 'Kakak tidak mau bicara soal kejahatan itu.', "My brother won't talk about that crime."),
           ])
     return s.build()
@@ -373,9 +373,9 @@ def s16(kanji):
           ('Pakai かねます sesudah bentuk ます tanpa ます untuk arti "sulit untuk …" (sopan)', 'Use かねます after the ます stem to mean "I can\'t quite …" (polite)'),
           ('Sulit untuk', 'Unable to'),
           ['seiji', 'shinji', 'intai', 'kenri', 'zonjimasu'], [
-              ('{onsha}の{koto}は{zonjimasu}が、{that}は{wakari}かねます', 'Saya tahu soal perusahaan Anda, tapi hal itu sulit saya pahami.', "I know about your company, but I can't quite understand that."),
+              ('{onsha}のことはぞんじておりますが、{that}は{wakari}かねます', 'Saya tahu perusahaan Anda, tapi hal itu tak bisa saya jawab.', "I know of your company, but I can't answer that."),
               ('{seiji}の{story-n}には{sansei}しかねます', 'Soal politik itu, saya sulit setuju.', "I can't quite agree on that political point."),
-              ('{kare}の{intai}は{shinji}かねます', 'Sulit dipercaya dia pensiun.', "I can hardly believe he's retiring."),
+              ('{that-n}{tanomi}はおうけしかねます', 'Maaf, permintaan itu tidak bisa saya terima.', "I'm afraid I'm unable to accept that request."),
               ('{kenri}の{mondai}は、{self}には{handan}しかねます', 'Soal hak, saya sulit menilainya.', "I'm unable to judge the matter of rights."),
           ])
     s.pat('nagara-mo', '〜ながらも',
@@ -384,18 +384,18 @@ def s16(kanji):
           ('Meskipun', 'Although'),
           ['fuufu', 'sasaeru', 'sasaete'], [
               ('{mazushii}ながらも、{fuufu}は{shiawase}です', 'Meski miskin, pasangan itu bahagia.', 'Although poor, the couple is happy.'),
-              ('{kare}は{intai}しながらも、{doragonzu}を{sasaete}います', 'Meski sudah pensiun, dia tetap mendukung Dragons.', 'Although retired, he still supports the Dragons.'),
+              ('{busy}ながらも、{kare}は{doragonzu}を{sasaete}います', 'Meski sibuk, dia tetap mendukung Dragons.', 'Although busy, he still supports the Dragons.'),
               ('{chiisana}{shop}ながらも、{town}を{sasaeru}{shop}です', 'Meski toko kecil, toko ini menopang kota.', 'Although small, this shop supports the town.'),
-              ('{zannen}ながらも、{nagoya}を{leave-v}ことにしました', 'Meski sayang, aku memutuskan meninggalkan Nagoya.', "Though it's a shame, I've decided to leave Nagoya."),
+              ('{small}{town}ながらも、{rekishi}があります', 'Meski kota kecil, kota ini punya sejarah.', 'Although a small town, it has history.'),
           ])
-    s.pat('mai', 'V(kamus)まい',
-          ('Pakai Vまい untuk tekad tidak akan melakukan sesuatu.', 'Use Vまい for a resolve not to do something.'),
-          ('Pakai まい sesudah kata kerja bentuk kamus untuk arti "tidak akan …"', 'Use まい after a dictionary verb to mean "will never …"'),
+    s.pat('mai', 'V(kamus)／V(ない stem)まい',
+          ('Pakai Vまい untuk tekad tidak akan melakukan sesuatu. Grup 1 pakai bentuk kamus, grup 2 pakai batang ない, する→すまい/しまい, 来る→こまい.', 'Use Vまい for resolve not to do something. Group 1 uses dictionary form, group 2 uses the ない stem, する→すまい/しまい, 来る→こまい.'),
+          ('Pakai まい sesudah bentuk kamus (grup 1) atau batang ない (grup 2) untuk "tidak akan …"', 'Use まい after dict. form (group 1) or ない stem (group 2) to mean "will never …"'),
           ('Tidak akan', 'Will never'),
           ['satsujin', 'nidoto'], [
               ('{nidoto}{uso}は{say-v}まい', 'Aku tidak akan bohong lagi.', 'I will never lie again.'),
-              ('{satsujin}の{movie}は{nidoto}{watch-v}まい', 'Aku tidak akan nonton film pembunuhan lagi.', 'I will never watch a murder movie again.'),
-              ('{nagoya}の{koto}は{forget-v}まい', 'Aku tidak akan melupakan Nagoya.', 'I will never forget Nagoya.'),
-              ('{nidoto}{kagi}を{kake}わすれるまい', 'Aku tidak akan lupa mengunci lagi.', 'I will never forget to lock up again.'),
+              ('ホラー{movie}は{nidoto}{mi}まい', 'Aku tidak akan nonton film horor lagi.', 'I will never watch a horror movie again.'),
+              ('{nagoya}のことはわすれまい', 'Aku tidak akan melupakan Nagoya.', 'I will never forget Nagoya.'),
+              ('{nidoto}{kagi}を{kake}わすれまい', 'Aku tidak akan lupa mengunci lagi.', 'I will never forget to lock up again.'),
           ])
     return s.build()

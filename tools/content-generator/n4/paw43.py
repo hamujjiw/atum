@@ -16,7 +16,7 @@ def _build():
         n4_word('shiro', 'しろ', 'kastel, benteng', 'castle', '城', new_sense=True),
         n4_word('okayamajou', 'おかやまじょう', 'Kastel Okayama', 'Okayama Castle', '岡山城'),
         n4_word('tsukiatari', 'つきあたり', 'ujung jalan', 'end of the street', '突き当たり'),
-        n4_word('nyuujouryou', 'にゅうじょうりょう', 'tiket masuk, biaya masuk', 'admission fee', '入場料'),
+        n4_word('nyuujouryou', 'にゅうじょうりょう', 'biaya masuk', 'admission fee', '入場料'),
         n4_word('panfuretto', 'パンフレット', 'brosur, pamflet', 'brochure, pamphlet'),
         n4_word('koinrokkaa', 'コインロッカー', 'loker koin', 'coin locker'),
         n4_word('osusume', 'おすすめ', 'rekomendasi', 'recommendation', 'お勧め'),
@@ -86,24 +86,24 @@ def _build():
     MASSUGU_ARUKU = L('{straight}{arukeba}、{korakuen}に{arrive-masu}', 'Kalau jalan lurus terus, akan sampai di Taman Korakuen.', 'If you walk straight, you will reach Korakuen Garden.', 'ba')
     HASHI_WATARU = L('{bridge-n}を{watareba}、{okayamajou}が{miemasu}', 'Kalau menyeberangi jembatan, Kastel Okayama akan terlihat.', 'If you cross the bridge, you will see Okayama Castle.', 'ba')
     SHINGOU_MAGARU = L('{traffic-light}を{right}へ{magareba}、{park}が{aru-masu}', 'Kalau belok kanan di lampu lalu lintas, ada taman.', 'If you turn right at the traffic light, there is a park.', 'ba')
-    KADO_MAGARU = L('{intersection}の{corner}を{left}へ{magareba}、{near}です', 'Kalau belok kiri di tikungan persimpangan, sudah dekat.', 'If you turn left at the intersection corner, it is close.', 'ba')
+    KADO_MAGARU = L('{intersection}の{corner}を{left}へ{magareba}、{near-a}です', 'Kalau belok kiri di tikungan persimpangan, sudah dekat.', 'If you turn left at the intersection corner, it is close.', 'ba')
     TSUKIATARI_BA = L('{tsukiatari}を{right}へ{magareba}、{shiro}が{miemasu}', 'Kalau belok kanan di ujung jalan, kastelnya terlihat.', 'If you turn right at the end of the street, the castle comes into view.', 'ba')
 
     # --- Langkah 2: ba-ii (bertanya rute & cara terbaik) ---
-    DOU_IKEBA = L('{okayamajou}へ{dou}{ikeba}{good}ですか', 'Sebaiknya bagaimana cara pergi ke Kastel Okayama?', 'How should I get to Okayama Castle?', 'ba-ii')
-    DOKO_WATAREBA = L('{which-n}{bridge-n}を{watareba}{good}ですか', 'Sebaiknya menyeberangi jembatan yang mana?', 'Which bridge should I cross?', 'ba-ii')
-    DOKO_KAEBA = L('{nyuujouryou}の{ticket}は{where}で{kaeba}{good}ですか', 'Sebaiknya beli tiket masuk di mana?', 'Where should I buy the admission ticket?', 'ba-ii')
-    DOKO_IREREBA = L('{suutsukeesu}は{where}の{koinrokkaa}に{irereba}{good}ですか', 'Sebaiknya koper ditaruh di loker koin sebelah mana?', 'Which coin locker should I put my suitcase in?', 'ba-ii')
-    NANI_NOREBA = L('{korakuen}へ{what}に{noreba}{good}ですか', 'Sebaiknya naik apa untuk pergi ke Korakuen?', 'What should I take to go to Korakuen?', 'ba-ii')
-    PANFU_DOKO = L('{panfuretto}は{where}で{kaeba}{good}ですか', 'Brosurnya sebaiknya dicari atau dibeli di mana?', 'Where should I get the brochure?', 'ba-ii')
+    DOU_IKEBA = L('{okayamajou}へ{dou}{ikeba}いいですか', 'Sebaiknya bagaimana cara pergi ke Kastel Okayama?', 'How should I get to Okayama Castle?', 'ba-ii')
+    DOKO_WATAREBA = L('{which-n}{bridge-n}を{watareba}いいですか', 'Sebaiknya menyeberangi jembatan yang mana?', 'Which bridge should I cross?', 'ba-ii')
+    DOKO_KAEBA = L('{ticket}は{where}で{kaeba}いいですか', 'Di mana sebaiknya saya membeli tiket?', 'Where should I buy the ticket?', 'ba-ii')
+    DOKO_IREREBA = L('{suutsukeesu}は{where}の{koinrokkaa}に{irereba}いいですか', 'Sebaiknya koper ditaruh di loker koin sebelah mana?', 'Which coin locker should I put my suitcase in?', 'ba-ii')
+    NANI_NOREBA = L('{korakuen}へ{what}に{noreba}いいですか', 'Sebaiknya naik apa untuk pergi ke Korakuen?', 'What should I take to go to Korakuen?', 'ba-ii')
+    PANFU_DOKO = L('{panfuretto}は{where}で{kaeba}いいですか', 'Di mana sebaiknya saya membeli brosurnya?', 'Where should I buy the brochure?', 'ba-ii')
 
     # --- Langkah 3: nara (rekomendasi berdasarkan topik lawan bicara) ---
     OMIYAGE_NARA = L('{souvenir}なら、{kibidango}が{osusume}です', 'Kalau soal oleh-oleh, rekomendasinya kibidango.', 'If it is souvenirs, I recommend kibidango.', 'nara')
     TEIEN_NARA = L('{teien}なら、{korakuen}が{famous}です', 'Kalau soal taman tradisional, Korakuen yang terkenal.', 'If it is a traditional garden, Korakuen is famous.', 'nara')
-    REKISHI_NARA = L('{rekishi}なら、{okayamajou}へ{ikeba}{good}です', 'Kalau soal sejarah, sebaiknya ke Kastel Okayama.', 'If you like history, you should go to Okayama Castle.', 'nara')
+    REKISHI_NARA = L('{rekishi}なら、{okayamajou}へ{ikeba}いいです', 'Kalau soal sejarah, sebaiknya ke Kastel Okayama.', 'If you like history, you should go to Okayama Castle.', 'nara')
     ATARI_NARA = L('{this-n}{atari}なら、{rentasaikuru}が{convenient}です', 'Kalau di sekitar sini, sewa sepeda sangat praktis.', 'Around this area, a rental bicycle is convenient.', 'nara')
     SETO_NARA = L('{sea}の{scenery}なら、{setooohashi}が{osusume}です', 'Kalau soal pemandangan laut, rekomendasinya Jembatan Seto Ohashi.', 'For ocean views, Seto Ohashi Bridge is recommended.', 'nara')
-    KAWAI_NARA = L('{okayamajou}へ{go-v}なら、{bridge-n}を{watareba}{near}です', 'Ke Kastel Okayama lebih dekat lewat jembatan.', 'To Okayama Castle, crossing the bridge is closer.', 'nara')
+    KAWAI_NARA = L('{okayamajou}へ{go-v}なら、{bridge-n}を{watareba}{near-a}です', 'Ke Kastel Okayama lebih dekat lewat jembatan.', 'To Okayama Castle, crossing the bridge is closer.', 'nara')
 
     groups = {
         'landmarks': ['shiro', 'okayamajou', 'teien', 'setooohashi', 'tsukiatari', 'atari'],
@@ -184,16 +184,16 @@ def _build():
                 p.write(
                     's2-write-dou',
                     'ba-ii',
-                    '{okayamajou}へ{dou}{ikeba}{good}ですか',
+                    ['{okayamajou}へ{dou}{ikeba}いいですか', '{okayamajou}へ{dou}{ikeba}{good}ですか'],
                     'Tanyakan sebaiknya bagaimana cara pergi ke Kastel Okayama.',
                     'Ask how you should get to Okayama Castle.',
                 ),
                 p.write(
                     's2-write-doko',
                     'ba-ii',
-                    '{nyuujouryou}の{ticket}は{where}で{kaeba}{good}ですか',
-                    'Tanyakan sebaiknya beli tiket masuk di mana.',
-                    'Ask where you should buy the admission ticket.',
+                    ['{ticket}は{where}で{kaeba}いいですか', '{ticket}は{where}で{kaeba}{good}ですか'],
+                    'Tanyakan di mana sebaiknya membeli tiket.',
+                    'Ask where you should buy the ticket.',
                 ),
                 match('s2-match-tourist', groups['tourist']),
                 match('s2-match-ba-ask', groups['ba-ask']),
@@ -273,7 +273,7 @@ def _build():
                 p.write(
                     'palm-ba-ii',
                     'ba-ii',
-                    '{which-n}{bridge-n}を{watareba}{good}ですか',
+                    ['{which-n}{bridge-n}を{watareba}いいですか', '{which-n}{bridge-n}を{watareba}{good}ですか'],
                     'Tanyakan sebaiknya menyeberangi jembatan yang mana.',
                     'Ask which bridge you should cross.',
                 ),
@@ -303,14 +303,14 @@ def _build():
                 p.write(
                     'rev-ba-ii',
                     'ba-ii',
-                    '{korakuen}へ{what}に{noreba}{good}ですか',
+                    ['{korakuen}へ{what}に{noreba}いいですか', '{korakuen}へ{what}に{noreba}{good}ですか'],
                     'Tanyakan sebaiknya naik apa untuk pergi ke Korakuen.',
                     'Ask what you should take to go to Korakuen.',
                 ),
                 p.write(
                     'rev-nara',
                     'nara',
-                    '{rekishi}なら、{okayamajou}へ{ikeba}{good}です',
+                    ['{rekishi}なら、{okayamajou}へ{ikeba}いいです', '{rekishi}なら、{okayamajou}へ{ikeba}{good}です'],
                     'Beri saran: kalau soal sejarah, sebaiknya pergi ke Kastel Okayama.',
                     'Advise: if you like history, you should go to Okayama Castle.',
                 ),

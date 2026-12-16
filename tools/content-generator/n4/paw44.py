@@ -81,9 +81,9 @@ def _build():
     KANJI_YOUNI = L('{kanji-n}が{yomeru}ように、{every-day}{renshuushimasu}',
                     'Supaya bisa membaca kanji, saya berlatih setiap hari.',
                     'I practice every day so that I can read kanji.', 'youni')
-    KAIWA_YOUNI = L('{kaiwa}が{hanaseru}ように、{classroom}へ{kayotteimasu}',
-                    'Supaya bisa bercakap-cakap, saya rutin datang ke kelas.',
-                    'I attend class regularly so that I can hold conversations.', 'youni')
+    KAIWA_YOUNI = L('{japanese-lang}が{hanaseru}ように、{classroom}へ{kayotteimasu}',
+                    'Supaya bisa bicara bahasa Jepang, saya rutin ke kelas.',
+                    'I attend class regularly so I can speak Japanese.', 'youni')
     WASURENAI_YOUNI = L('{forget-nai}ように、{notebook}に{write-masu}',
                         'Supaya tidak lupa, saya menulisnya di buku catatan.',
                         'I write it down in my notebook so I will not forget.', 'youni')
@@ -96,9 +96,9 @@ def _build():
     HATSUON_NARIMASHITA = L('{hatsuon}に{nareru-v}ように{naru-mashita}',
                             'Sekarang saya mulai terbiasa dengan pelafalannya.',
                             'I have started getting used to the pronunciation.', 'youni-narimashita')
-    KAIWA_NARIMASHITA = L('{teacher}と{kaiwa}が{hanaseru}ように{naru-mashita}',
-                          'Sekarang saya sudah bisa bercakap dengan guru.',
-                          'I have become able to chat with the teacher.', 'youni-narimashita')
+    KAIWA_NARIMASHITA = L('{teacher}と{japanese-lang}で{hanaseru}ように{naru-mashita}',
+                          'Sekarang saya bisa bicara bahasa Jepang dengan guru.',
+                          'I can now speak Japanese with the teacher.', 'youni-narimashita')
     KEIKEN_FUERU = L('{okayama}で{experience}が{fueru-v}ように、{every-day}{learn-masu}',
                      'Supaya pengalaman di Okayama bertambah, saya belajar dari guru setiap hari.',
                      'I learn from my teacher every day so my experience in Okayama grows.', 'youni')
@@ -107,24 +107,24 @@ def _build():
     TRAVEL_TAMENI = L('{kurashiki}の{travel}のために、{chokinshiteimasu}',
                       'Demi perjalanan ke Kurashiki, saya sedang menabung.',
                       'I am saving money for the trip to Kurashiki.', 'tameni-noni')
-    SHIKEN_TAMENI = L('{exam-n}の{goukaku}のために、{benkyou}を{renshuushimasu}',
-                      'Demi lulus ujian, saya rajin latihan belajar.',
-                      'I practice studying in order to pass the exam.', 'tameni-noni')
+    SHIKEN_TAMENI = L('{exam-n}の{goukaku}のために、{every-day}{study-masu}',
+                      'Demi lulus ujian, saya belajar setiap hari.',
+                      'I study every day in order to pass the exam.', 'tameni-noni')
     SHOURAI_TAMENI = L('{shourai}の{dream-n}のために、{kaiwa}を{learn-masu}',
                        'Demi impian masa depan, saya belajar percakapan.',
                        'For my future dream, I learn conversation.', 'tameni-noni')
-    MOKUHYOU_TAMENI = L('{mokuhyou}のために、{homework}を{every-day}{study-masu}',
-                        'Demi target, saya mengerjakan PR dan belajar setiap hari.',
-                        'For my goal, I study my homework every day.', 'tameni-noni')
+    MOKUHYOU_TAMENI = L('{mokuhyou}のために、{homework}を{every-day}します',
+                        'Demi target, saya mengerjakan PR setiap hari.',
+                        'For my goal, I do my homework every day.', 'tameni-noni')
     APURI_NONI = L('{this-n}{apuri}は{kanji-n}を{learn-v}のに{convenient}です',
                    'Aplikasi ini praktis untuk belajar kanji.',
                    'This app is convenient for learning kanji.', 'tameni-noni')
     JISHO_NONI = L('{dictionary}は{kanji-n}を{learn-v}のに{yakunitachimasu}',
                    'Kamus berguna untuk belajar kanji.',
                    'A dictionary is useful for learning kanji.', 'tameni-noni')
-    NOTE_NONI = L('{notebook}は{difficult-a}{benkyou}の{practice-n}に{use-masu}',
-                  'Buku catatan dipakai untuk latihan pelajaran yang sulit.',
-                  'I use a notebook for practicing difficult studies.', None)
+    NOTE_NONI = L('{notebook}は{difficult-a}{kanji-n}の{practice-n}に{use-masu}',
+                  'Buku catatan dipakai untuk latihan kanji yang sulit.',
+                  'I use a notebook for practicing difficult kanji.', None)
     NARUHODO_LINE = L('{naruhodone}、{apuri}は{practice-n}するのに{yakunitachimasu}',
                       'Oh begitu ya, aplikasi berguna untuk berlatih.',
                       'I see, an app is useful for practicing.', 'tameni-noni')
@@ -275,9 +275,9 @@ def _build():
                 p.write(
                     's4-write-kaiwa',
                     'youni-narimashita',
-                    '{teacher}と{kaiwa}が{hanaseru}ように{naru-mashita}',
-                    'Ceritakan ke temanmu: sekarang saya sudah bisa bercakap dengan guru.',
-                    'Tell your friend: I have become able to chat with the teacher.',
+                    ['{teacher}と{japanese-lang}で{hanaseru}ように{naru-mashita}', '{teacher}と{japanese-lang}が{hanaseru}ように{naru-mashita}'],
+                    'Ceritakan ke temanmu: sekarang saya bisa bicara bahasa Jepang dengan guru.',
+                    'Tell your friend: I have become able to speak Japanese with the teacher.',
                 ),
                 p.write(
                     's4-write-jisho',
@@ -297,9 +297,9 @@ def _build():
                 p.write(
                     'palm-youni',
                     'youni',
-                    '{kaiwa}が{hanaseru}ように、{classroom}へ{kayotteimasu}',
-                    'Bilang supaya bisa bercakap-cakap, saya rutin datang ke kelas.',
-                    'Say you attend class regularly so that you can hold conversations.',
+                    '{japanese-lang}が{hanaseru}ように、{classroom}へ{kayotteimasu}',
+                    'Bilang supaya bisa bicara bahasa Jepang, saya rutin ke kelas.',
+                    'Say you attend class regularly so you can speak Japanese.',
                 ),
                 p.write(
                     'palm-nari',
@@ -311,9 +311,9 @@ def _build():
                 p.write(
                     'palm-tameni',
                     'tameni-noni',
-                    '{exam-n}の{goukaku}のために、{benkyou}を{renshuushimasu}',
-                    'Bilang demi lulus ujian, saya rajin latihan belajar.',
-                    'Say you practice studying in order to pass the exam.',
+                    '{exam-n}の{goukaku}のために、{every-day}{study-masu}',
+                    'Bilang demi lulus ujian, saya belajar setiap hari.',
+                    'Say you study every day in order to pass the exam.',
                 ),
                 understand('palm-listen', 'listen', [TRAVEL_TAMENI, APURI_NONI], [KANJI_YOUNI, KANJI_NARIMASHITA], [WASURENAI_YOUNI, KOE_YOUNI]),
             ],

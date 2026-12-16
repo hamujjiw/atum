@@ -644,6 +644,8 @@ SIGN_PLACES = {
     'jalan': ('Papan di jalan', 'Street sign'),
     'restoran': ('Menu restoran', 'Restaurant menu'),
     'cuaca': ('Papan cuaca', 'Weather board'),
+    'sampah': ('Tempat sampah', 'Trash bin'),
+    'gedung': ('Papan di dalam gedung', 'Indoor sign'),
 }
 for _p, (_i, _e) in SIGN_PLACES.items():
     en(_i, _e)

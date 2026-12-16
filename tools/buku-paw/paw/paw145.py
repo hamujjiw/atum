@@ -88,7 +88,7 @@ BOOK = Book(
         read('名古屋の駅は開発にともなって大きくなりました'),
         read('レベルにおうじて授業を選ぶことができます'),
         write('Tulis: "Tarifnya berubah sesuai umur."', 'ねんれいにおうじて料金が変わります'),
-        kanji_write(('とうちゃく', '到着'), ('あいちけん', '愛知県'), ('あいちけん', '愛知県'), ('へんこう', '変更'), ('きゅうじん', '求人')),
+        kanji_write(('とうちゃく', '到着'), ('あいちけん', '愛知県'), ('へんこう', '変更'), ('きゅうじん', '求人')),
     ],
     can=[
         'menyatakan perubahan yang berjalan seiring perubahan lain dengan Nにともなって',

@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N3: 寄 果 竹 池 宅',
     ],
     warmup=[
-        fill('十年にわたってここに住んでいます', 'にわたって', lead='Lengkapi:', hint='selama'),
+        fill('長い間にわたってこの祭りが開かれています', 'にわたって', lead='Lengkapi:', hint='selama'),
         fill('かもがわにそって歩きます', 'にそって', lead='Lengkapi:', hint='menyusuri'),
         fill('道にそって小さい店がならんでいます', '小さい店', lead='Lengkapi:', hint='toko kecil'),
     ],
@@ -26,7 +26,7 @@ BOOK = Book(
             'Nをとおして: melalui / lewat perantara N',
             'N (orang / media / pengalaman) + をとおして',
             examples=['友達をとおして大家さんを知っています', 'アルバイトをとおしていろいろな経験をしました'],
-            body='Gunakan *Nをとおして* untuk menyebut perantara—baik orang, media (*インターネット*), maupun kegiatan (*アルバイト*, *試験のけっか*)—yang membuat kamu mengenal atau memperoleh sesuatu.',
+            body='Gunakan *Nをとおして* untuk menyebut perantara, baik orang, media (*インターネット*), maupun kegiatan (*アルバイト*, *試験のけっか*), yang membuat kamu mengenal atau memperoleh sesuatu.',
             tips=[
                 'Partikel di depan とおして adalah を (友達をとおして, アルバイトをとおして), dan bisa juga berarti "sepanjang suatu rentang waktu".',
             ],

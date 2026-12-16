@@ -34,6 +34,7 @@ BOOK = Book(
                  'fasilitas. Untuk kata benda kegiatan seperti *うんてん*, langsung pakai *ができます*.',
             tips=[
                 'Sebelum ことができます pakai bentuk kamus (およぐ, ひく), bukan ✗{およぎますことができます}.',
+                'Dalam tulisan Jepang modern, こと dan できます lazim ditulis memakai hiragana.',
             ],
             exercise=[
                 fill('この店でカードを使う事が出来ます', '事が出来ます', hint='bisa ...'),
@@ -93,7 +94,7 @@ BOOK = Book(
             ('Rina', 'しゅみはサッカーを見る事です'),
         ],
         'questions': [
-            ask('Cara pembayaran apa saja yang bisa dipakai di toko tersebut?', 'Kartu (カード) dan uang sepuluh ribu yen (一万円).'),
+            ask('Cara pembayaran apa saja yang bisa dipakai di toko itu?', 'Kartu (カード) dan uang sepuluh ribu yen (一万円).'),
             ask('Apa hobi Rina dalam percakapan ini?', 'Menonton sepak bola (サッカーを見る事).'),
         ],
     },

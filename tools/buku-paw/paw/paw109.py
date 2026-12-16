@@ -61,16 +61,17 @@ BOOK = Book(
     },
     dialog={
         'title': 'Rencana akhir pekan berubah',
-        'intro': 'Rina bercerita kepada Tanaka tentang rencana akhir pekannya di Osaka yang batal, lalu mereka membahas aturan fleksibel di kantor.',
+        'intro': 'Rina bercerita kepada Tanaka tentang rencananya yang sempat bergeser, dan Tanaka menenangkannya dengan berbagai kelonggaran.',
         'lines': [
-            ('Rina', '土曜日にかいゆうかんへ行くつもりでした'),
-            ('Rina', 'ユーエスジェーのチケットを買うつもりでした'),
-            ('Tanaka', 'こんばんはじすいするつもりでした'),
+            ('Rina', '早く起きるつもりでした'),
             ('Tanaka', '5分遅れてもかまいません'),
+            ('Rina', 'ユーエスジェーのチケットを買うつもりでした'),
             ('Tanaka', 'カードを使ってもかまいません'),
+            ('Rina', '土曜日にかいゆうかんへ行くつもりでした'),
+            ('Tanaka', '明日晴れるといいですね'),
         ],
         'questions': [
-            ask('Dua rencana akhir pekan apa yang tadinya mau dilakukan Rina?', 'Pergi ke Kaiyukan hari Sabtu dan membeli tiket USJ.'),
+            ask('Dua rencana akhir pekan apa yang tadinya mau dilakukan Rina?', 'Membeli tiket USJ dan pergi ke Kaiyukan hari Sabtu.'),
             ask('Dua kelonggaran apa yang diberikan Tanaka?', 'Terlambat 5 menit tidak apa-apa dan memakai kartu juga tidak apa-apa.'),
         ],
     },

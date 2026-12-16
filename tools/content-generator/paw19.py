@@ -96,8 +96,8 @@ GO_ISLAND_WHY = L('{island}は{lovely}ですから、{ferry}で{go-masu}', 'Kare
                   'Because the island is lovely, I go by ferry.', 'kara-why')
 PARK_TREES = L('{park}に{tree}と{leaf}が{aru-masu}', 'Di taman ada pohon dan daun.',
                'There are trees and leaves in the park.', None)
-WOODS_SEPARATE = L('{woods}の{boat}は{separate}です', 'Perahu di hutan itu berbeda.',
-                   'The boat by the woods is a different one.', None)
+WOODS_SEPARATE = L('{ferry}と{boat}は{separate}です', 'Feri dan perahu itu berbeda.',
+                   'A ferry and a boat are different.', None)
 
 GROUPS = {
     'nature': ['tree', 'leaf', 'woods', 'deer'],

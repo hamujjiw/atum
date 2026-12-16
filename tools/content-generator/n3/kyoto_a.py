@@ -87,7 +87,7 @@ def s2(kanji):
           ['ooya', 'itta', 'kaite-aru', 'setsumeisho'], [
               ('{ooya}が{itta}とおりに{gomi}を{dashimashita}', 'Saya membuang sampah sesuai yang dikatakan pemilik rumah.', 'I put out the trash just as the landlord said.'),
               ('{setsumeisho}のとおりに{make-mashita}', 'Saya membuatnya sesuai buku petunjuk.', 'I made it according to the manual.'),
-              ('{map}に{kaite-aru}とおりに{walk-masu}', 'Saya berjalan sesuai yang tertulis di peta.', 'I walked just as the map showed.'),
+              ('{map}に{kaite-aru}とおりに{walk-masu}', 'Saya berjalan sesuai yang tertulis di peta.', 'I walk just as the map shows.'),
               ('{teacher}が{itta}とおりに{practice-n}します', 'Saya berlatih sesuai yang dikatakan guru.', 'I practice just as the teacher said.'),
               ('{ooya}の{setsumei}のとおりに{window}を{close-tr-masu}', 'Saya menutup jendela sesuai penjelasan pemilik rumah.', "I close the windows just as the landlord explained."),
           ])
@@ -98,8 +98,8 @@ def s2(kanji):
           ['nuide', 'hairemasen', 'kimeraremasen'], [
               ('{shoes}を{nuide}からでないと、{hairemasen}', 'Kalau belum melepas sepatu, tidak bisa masuk.', "You can't go in until you take off your shoes."),
               ('{setsumeisho}を{read-te}からでないと{tsukaemasen}', 'Kalau belum membaca buku petunjuk, tidak bisa memakainya.', "You can't use it until you read the manual."),
-              ('{entrance}で{shoes}を{nuide}からでないと{hairemasen}', 'Sebelum lepas sepatu di pintu, tak bisa masuk.', "You can't step up until you take off your shoes at the entryway."),
-              ('{homework}を{do-te}からでないと{part-time}は{cannot-masen}', 'Kalau belum mengerjakan PR, tidak bisa main.', "You can't play until you do your homework."),
+              ('{chiketto}を{buy-te}からでないと{hairemasen}', 'Kalau belum beli tiket, tidak bisa masuk.', "You can't go in until you buy a ticket."),
+              ('{homework}を{do-te}からでないと{part-time}は{cannot-masen}', 'Kalau belum mengerjakan PR, tidak bisa kerja sambilan.', "You can't work part time until you do your homework."),
               ('{ooya}に{kiite}からでないと{kimeraremasen}', 'Kalau belum bertanya ke pemilik rumah, tidak bisa memutuskan.', "I can't decide until I ask the landlord."),
           ])
     s.pat('zuni-sumu', 'V(ない)ずにすむ',
@@ -108,10 +108,10 @@ def s2(kanji):
           ('Untung tidak perlu', 'Luckily did not have to'),
           ['kami-hair', 'kawakasazuni', 'kakezuni', 'matazuni'], [
               ('{friend}が{come-te}くれたので{matazuni}すみました', 'Teman datang, jadi saya tidak perlu menunggu.', 'My friend came, so I did not have to wait.'),
-              ('{warm}から{kami-hair}を{kawakasazuni}すみました', 'Karena hangat, saya tidak perlu mengeringkan rambut.', "It was warm, so I didn't have to dry my hair."),
+              ('{umbrella}があったから、{kami-hair}を{kawakasazuni}すみました', 'Karena bawa payung, saya tidak perlu mengeringkan rambut.', "I had an umbrella, so I didn't have to dry my hair."),
               ('{ooya}が{iru-masu}から{kagi}を{kakezuni}すみます', 'Karena pemilik rumah ada, saya tidak perlu mengunci.', "The landlord is home, so I don't have to lock up."),
               ('{station}が{near-a}から{map}を{tsukawazuni}すみました', 'Karena stasiunnya dekat, saya tidak perlu pakai peta.', "The station was close, so I didn't need a map."),
-              ('{yesterday}は{free-time}だったから{nezuni}すみました', 'Kemarin saya senggang, jadi tidak perlu begadang.', "I was free yesterday, so I didn't have to stay up all night."),
+              ('{yesterday}は{free-time}だったから{work-n}をせずにすみました', 'Kemarin saya senggang, jadi tidak perlu bekerja.', "I was free yesterday, so I didn't have to work."),
           ])
     return s.build()
 
@@ -159,7 +159,7 @@ def s3(kanji):
           ['tera', 'yobaremasu', 'nite-iru', 'na-n'], [
               ('{water}が{pretty}なことから{kiyomizudera}という{na-n}になりました', 'Karena airnya jernih, kuil itu diberi nama Kiyomizudera.', 'Because the water is clear, it got the name Kiyomizudera.'),
               ('{temple}が{many-a}ことから{tera}の{town}と{yobaremasu}', 'Karena kuilnya banyak, kota ini disebut kota kuil.', 'Because there are so many temples, it is called a temple town.'),
-              ('{mountain}が{near-a}ことから{summer}も{cool}です', 'Karena dekat gunung, musim panas pun sejuk.', 'Because the mountains are close, even summer is cool.'),
+              ('{koe}が{nite-iru}ことから{family}だと{understand-masu}', 'Dari suaranya yang mirip, tampak mereka sekeluarga.', 'From their similar voices, you can tell they are family.'),
               ('{face}が{nite-iru}ことから{siblings}だと{understand-masu}', 'Karena wajahnya mirip, ketahuan mereka bersaudara.', 'From how alike their faces are, I could tell they were siblings.'),
               ('{sakura}が{many-a}ことから{this-n}{road}は{famous}です', 'Karena banyak sakuranya, jalan ini terkenal.', 'Because of all the cherry trees, this road is famous.'),
           ])
@@ -223,7 +223,7 @@ def s5(kanji):
         W('momiji', 'もみじ', 'daun merah musim gugur', 'autumn leaves'),
         F('akaku-narimasu', 'あかくなります', 'jadi merah', 'turn red', '赤くなります'),
         W('kouyou', 'こうよう', 'masa daun berubah warna', 'leaf-viewing season', '紅葉'),
-        W('juuichigatsu', 'じゅういちがつ', 'November', 'November', '十一月'),
+        W('juuichigatsu', 'じゅういちがつ', 'November', 'November', '十一月', '11月'),
         W('kouji', 'こうじ', 'pekerjaan konstruksi', 'construction work', '工事'),
         W('nagai-aida', 'ながいあいだ', 'lama sekali', 'for a long time', '長い間'),
         W('juunen', 'じゅうねん', 'sepuluh tahun', 'ten years', '十年'),
@@ -245,7 +245,7 @@ def s5(kanji):
           ('Pakai からN2にかけて untuk arti "dari … sampai sekitar …"', 'Use からN2にかけて to mean "from … through …"'),
           ('Dari sampai sekitar', 'From through'),
           ['kouyou', 'juuichigatsu', 'kouji'], [
-              ('{autumn}から{juuichigatsu}にかけて{kouyou}が{pretty}です', 'Dari awal musim gugur sampai November, daunnya indah.', 'From early autumn through November, the leaves are beautiful.'),
+              ('{ten}{month-o}から{juuichigatsu}にかけて{kouyou}が{pretty}です', 'Dari Oktober sampai November, daun gugurnya indah.', 'From October through November, the autumn leaves are pretty.'),
               ('{am}から{noon}にかけて{rain}が{futta}そうです', 'Katanya dari pagi sampai siang hujan.', 'I hear it rained from morning through noon.'),
               ('{station}から{temple}にかけて{kouji}があります', 'Ada pekerjaan konstruksi dari stasiun sampai kuil.', "There's construction from the station to the temple."),
               ('{fri}から{sun}にかけて{travel}をします', 'Saya jalan-jalan dari Jumat sampai Minggu.', "I'm traveling from Friday through Sunday."),
@@ -256,11 +256,11 @@ def s5(kanji):
           ('Pakai にわたって sesudah jangka waktu atau tempat untuk arti "selama / di sepanjang …"', 'Use にわたって after a period or area to mean "over / throughout …"'),
           ('Selama itu', 'Throughout'),
           ['nagai-aida', 'juunen', 'ichinenjuu'], [
-              ('{juunen}にわたって{here}に{live-te-imasu}', 'Saya tinggal di sini selama sepuluh tahun.', 'I have lived here for ten years.'),
+              ('{juunen}にわたって{kyoto}の{rekishi}を{kenkyuu}しています', 'Selama sepuluh tahun, saya meneliti sejarah Kyoto.', 'I have researched Kyoto history for ten years.'),
               ('{nagai-aida}にわたって{this-n}{matsuri}が{hirakareteimasu}', 'Festival ini berlangsung selama waktu yang lama.', 'This festival has continued for a long time.'),
               ('{nagai-aida}にわたって{rain}が{furitsuzukete-imasu}', 'Hujan terus turun selama waktu yang lama.', 'It has kept raining for a long time.'),
               ('{ichinenjuu}{kankoukyaku}が{come-masu}', 'Wisatawan datang sepanjang tahun.', 'Tourists come all year round.'),
-          ])
+          ], writes=2)
     return s.build()
 
 
@@ -343,7 +343,7 @@ def s7(kanji):
           ('Ganti ます dengan きる untuk arti "… sampai habis"', 'Swap ます for きる to mean "… all the way"'),
           ('Sampai habis', 'All the way'),
           ['shokunin', 'tsukaikiru', 'hashirikiru', 'yomikiru'], [
-              ('{shokunin}は{kami-hair}を{tsukaikiru}そうです', 'Katanya perajin memakai kertasnya sampai habis.', 'I hear craftspeople use up every bit of the paper.'),
+              ('{shokunin}は{paper}を{tsukaikiru}そうです', 'Katanya perajin memakai kertasnya sampai habis.', 'I hear craftspeople use up every bit of the paper.'),
               ('{saigo}まで{hashirikiru}つもりです', 'Saya berniat berlari sampai akhir.', 'I plan to run all the way to the end.'),
               ('{one-day}で{book}を{yomikiru}つもりです', 'Saya berniat membaca buku sampai habis dalam sehari.', 'I plan to read the whole book in one day.'),
               ('{hitori}で{hashirikiru}のは{difficult-a}です', 'Sulit berlari sampai akhir sendirian.', "It's hard to run all the way on your own."),

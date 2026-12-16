@@ -40,7 +40,7 @@ BOOK = Book(
             'hanmen',
             '〜はんめん: di satu sisi ..., namun di sisi lain ...',
             'V(biasa) / いA / なA + な + はんめん + sisi berlawanan',
-            examples=['食堂は安いはんめん、種類が少ないです'],
+            examples=['食堂は安いはんめん、種類が少ないです', '名古屋の気候は、夏が暑いはんめん、冬は寒いです'],
             body='Pakai *〜はんめん* untuk membandingkan kelebihan dan kekurangan dari *satu objek yang sama* ("kantinnya murah, di sisi lain menunya sedikit", "miso katsu enak, di sisi lain kalorinya tinggi").',
             tips=[
                 'Berbeda dari うえに (dua sisi searah), はんめん selalu memasangkan dua sisi yang bertolak belakang (plus vs minus) dari hal yang sama.',
@@ -48,7 +48,7 @@ BOOK = Book(
             exercise=[
                 fill('食堂は安いはんめん、種類が少ないです', 'はんめん', hint='di sisi lain'),
                 order('食堂は安いはんめん、種類が少ないです', ['食堂は', '安いはんめん、', '種類が', '少ないです']),
-                write('Tulis: "Katsu miso enak, tapi di sisi lain kalorinya tinggi."', 'みそカツはおいしいはんめん、カロリーが多いです'),
+                write('Tulis: "Iklim Nagoya panas di musim panas, tapi dingin di musim dingin."', '名古屋の気候は、夏が暑いはんめん、冬は寒いです'),
             ],
         ),
     ],
@@ -88,7 +88,7 @@ BOOK = Book(
         read('てばさきがおいしいものだから、食べすぎました'),
         read('食堂は安いはんめん、種類が少ないです'),
         write('Tulis: "Soalnya jenisnya banyak, milihnya lama."', '種類が多いものだから、選ぶのに時間がかかりました'),
-        kanji_write(('さんせい', '賛成'), ('あまりました', '余りました'), ('しょくどう', '食堂'), ('しゅるい', '種類'), ('しゅるい', '種類')),
+        kanji_write(('さんせい', '賛成'), ('あまりました', '余りました'), ('しょくどう', '食堂'), ('しゅるい', '種類')),
     ],
     can=[
         'menyampaikan alasan pribadi dengan lembut memakai 〜ものだから',

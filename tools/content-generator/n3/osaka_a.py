@@ -5,7 +5,7 @@ from n3.srcpaw import SrcPaw
 
 def s1(kanji):
     s = SrcPaw(1, ('Tiba di Osaka', 'Arriving in Osaka'), [
-        W('umeda', 'うめだ', 'Umeda (Osaka)', 'Umeda (Osaka)'),
+        W('umeda', 'うめだ', 'Umeda (Osaka)', 'Umeda (Osaka)', '梅田'),
         W('shinseikatsu', 'しんせいかつ', 'kehidupan baru', 'new life', '新生活'),
         F('hikkoshita', 'ひっこした', 'pindah (lampau)', 'moved', '引っ越した'),
         F('naratta', 'ならった', 'belajar (lampau)', 'learned', '習った'),
@@ -25,8 +25,8 @@ def s1(kanji):
           ('Baru saja', 'Just now'),
           ['umeda', 'shinseikatsu', 'hikkoshita', 'naratta'], [
               ('{osaka}に{hikkoshita}ばかりです', 'Saya baru saja pindah ke Osaka.', 'I just moved to Osaka.'),
-              ('{umeda}の{station}に{tsuita}ばかりです', 'Saya baru saja tiba di Stasiun Umeda.', 'I just arrived at Umeda Station.'),
-              ('{shinseikatsu}は{hajimatta}ばかりです', 'Kehidupan baru saya baru saja dimulai.', 'My new life has just begun.'),
+              ('{umeda}[の]{station}に{tsuita}ばかりです', 'Saya baru saja tiba di Stasiun Umeda.', 'I just arrived at Umeda Station.'),
+              ('{shinseikatsu}が{hajimatta}ばかりです', 'Kehidupan baru saya baru saja dimulai.', 'My new life has just begun.'),
               ('{osaka}の{word-n}は{naratta}ばかりです', 'Saya baru saja belajar kata-kata khas Osaka.', 'I just learned some Osaka words.'),
               ('{lunch}を{eat-ta}ばかりです', 'Saya baru saja makan siang.', 'I just had lunch.'),
           ])

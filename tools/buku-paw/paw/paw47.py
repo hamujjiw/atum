@@ -5,7 +5,7 @@ BOOK = Book(
     series='Hiroshima · Tahap 12 · Pendapat dan rencana',
     goals=[
         'menyampaikan pendapat dan dugaan memakai (bentuk biasa)と思います',
-        'menyampaikan ucapan orang lain atau berita memakai (bentuk biasa)と言いました',
+        'menyampaikan ucapan orang lain memakai (bentuk biasa)と言いました',
         'memastikan perkiraan kepada lawan bicara memakai (bentuk biasa)でしょう？',
         'membaca dan menulis kanji 言',
     ],
@@ -44,18 +44,17 @@ BOOK = Book(
         Pattern(
             'to-iu',
             '(bentuk biasa)と言いました: menyampaikan kabar dan ucapan',
-            'sumberは + kalimat bentuk biasa + と + いいました / いっています',
+            'orangは + kalimat bentuk biasa + と + いいました',
             examples=[
-                'ニュースは明日は雨だと言いました',
                 '先生は明日は休みだと言いました',
             ],
-            body='Ganti おもいます menjadi *いいました* ("berkata") untuk menyampaikan ucapan orang, *ニュース*, atau '
-                 '*てんきよほう*. Kata benda tetap memakai *だ* sebelum と (*雨だと言いました*).',
+            body='Ganti おもいます menjadi *いいました* ("berkata") untuk menyampaikan ucapan orang lain. '
+                 'Kata benda tetap memakai *だ* sebelum と (*休みだと言いました*).',
             tips=[
                 'Partikel と di sini penanda kutipan ("bahwa"), bukan kata sambung "dan".',
             ],
             exercise=[
-                fill('ニュースは明日は雨だと言いました', '雨だと', hint='bahwa hujan'),
+                fill('先生は明日は休みだと言いました', '休みだと', hint='bahwa libur'),
                 write('Tulis: "Teman bilang akan pergi ke Kyoto."', '友だちはきょうとへ行くと言いました'),
             ],
         ),
@@ -83,18 +82,18 @@ BOOK = Book(
         '言': [('言う', 'いう', 'berkata, menyebut')],
     },
     dialog={
-        'title': 'Membahas desain dan cuaca besok',
-        'intro': 'Tanaka meminta pendapat Rina tentang sebuah desain, lalu mereka membahas prakiraan cuaca besok.',
+        'title': 'Membahas desain dan rencana besok',
+        'intro': 'Tanaka meminta pendapat Rina tentang desain, lalu mereka membahas kabar libur dan cuaca besok.',
         'lines': [
             ('Tanaka', 'このデザインについて、どう思いますか'),
             ('Rina', 'ほんとうにすごいと思います'),
-            ('Rina', 'ニュースは明日は雨だと言いました'),
+            ('Rina', '先生は明日は休みだと言いました'),
             ('Tanaka', '明日は雨が降らないと思います'),
-            ('Tanaka', '明日も寒いでしょう？'),
+            ('Rina', '明日も寒いでしょう？'),
         ],
         'questions': [
-            ask('Bagaimana pendapat Rina tentang desain tersebut?', 'Benar-benar keren (ほんとうにすごいと思います).'),
-            ask('Apa kata berita soal cuaca besok, dan apakah Tanaka setuju?', 'Berita bilang hujan, tapi menurut Tanaka tidak akan turun hujan.'),
+            ask('Bagaimana pendapat Rina tentang desain itu?', 'Benar-benar keren (ほんとうにすごいと思います).'),
+            ask('Apa kata guru menurut Rina, dan bagaimana dugaan Tanaka soal hujan besok?', 'Guru bilang besok libur, dan menurut Tanaka besok tidak akan turun hujan.'),
         ],
     },
     culture=[
@@ -117,7 +116,7 @@ BOOK = Book(
     ],
     can=[
         'menyampaikan pendapat dan dugaan dengan (bentuk biasa)と思います',
-        'melaporkan ucapan orang atau berita dengan (bentuk biasa)と言いました',
+        'melaporkan ucapan orang lain dengan (bentuk biasa)と言いました',
         'memastikan perkiraan dengan (bentuk biasa)でしょう？',
         'membaca dan menulis kanji 言',
     ],

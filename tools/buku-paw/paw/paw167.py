@@ -80,14 +80,14 @@ BOOK = Book(
         ),
         (
             'Bahasa merendah 存じます dalam surat dan kantor',
-            'Kata 存じます adalah bentuk rendah hati (kenjougo) dari 知っています ("mengetahui"). Kamu akan sering menjumpainya pada surat resmi, resepsionis, dan percakapan bisnis N3 ke atas.',
+            'Kata 存じます adalah bentuk rendah hati (kenjougo) dari 思います ("mengira / merasa"). Untuk arti "mengetahui" (知っています) dalam bahasa bisnis, bentuk rendah hati yang baku adalah *zonjite orimasu*.',
         ),
     ],
     final=[
         read('彼は警察官に話そうとしません'),
         read('政治の話には賛成しかねます'),
         write('Tulis: "Anak itu tidak mau makan sayur."', '子供は野菜を食べようとしません'),
-        kanji_write(('なくなる', '亡くなる'), ('はんざい', '犯罪'), ('はんざい', '犯罪'), ('せいじ', '政治'), ('けんり', '権利')),
+        kanji_write(('なくなる', '亡くなる'), ('はんざい', '犯罪'), ('せいじ', '政治'), ('けんり', '権利')),
     ],
     can=[
         'menggambarkan orang lain yang sama sekali tidak mau melakukan aksi memakai V(よう)としません',

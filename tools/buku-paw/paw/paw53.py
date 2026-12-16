@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 4 kanji: 利 室 開 閉',
     ],
     warmup=[
-        fill('このカフェは静かだし、ワイファイもありますし', '静かだし', lead='Lengkapi:', hint='tenang dan...'),
+        fill('駅から近いし、便利だし', '便利だし', lead='Lengkapi:', hint='praktis pula'),
         fill('カフェでコーヒーを飲みながら、本を読みます', '飲みながら', lead='Lengkapi:', hint='sambil minum'),
         order('パフェを食べながら、友だちと話します', ['パフェ', 'を', '食べながら、', '友だち', 'と', '話します']),
     ],
@@ -32,7 +32,7 @@ BOOK = Book(
                 'にぎやかだから、友だちと行きます',
             ],
             body='Kata sambung *それに* ("lagipula / selain itu") menambah keunggulan atau fakta searah setelah '
-                 'kalimat pertama. Untuk sebab yang lebih santai, tempelkan *から* setelah bentuk biasa — ingat '
+                 'kalimat pertama. Untuk sebab yang lebih santai, tempelkan *から* setelah bentuk biasa; ingat '
                  'memakai *だから* untuk kata sifat な dan kata benda (*にぎやかだから*).',
             tips=[
                 'Kata sifat な sebelum から butuh だ: にぎやかだから, bukan ✗{にぎやかから}.',
@@ -76,13 +76,13 @@ BOOK = Book(
         'intro': 'Rina dan Tanaka membandingkan tempat di dekat stasiun sebelum masuk ke kamar penginapan.',
         'lines': [
             ('Tanaka', '駅から近いです、それに静かです'),
-            ('Rina', 'このカフェは静かだし、ワイファイもありますし'),
+            ('Rina', 'サービスもよいし、親切だし'),
             ('Tanaka', 'このカフェはひろいです、それにパフェがおいしいです'),
             ('Rina', 'にぎやかだから、友だちと行きます'),
             ('Tanaka', 'ドアが閉めてあります'),
         ],
         'questions': [
-            ask('Apa saja keunggulan kafe dan tempat dekat stasiun yang disebut mereka?', 'Dekat dari stasiun, tenang (静か), ada Wi-Fi, luas (ひろい), dan parfait-nya enak.'),
+            ask('Apa saja keunggulan kafe dan tempat dekat stasiun yang disebut mereka?', 'Dekat dari stasiun, tenang (静か), pelayanannya bagus dan ramah, luas (ひろい), dan parfait-nya enak.'),
             ask('Mengapa Rina ingin pergi ke tempat yang ramai bersama temannya?', 'Karena suasananya ramai (にぎやかだから).'),
             ask('Bagaimana kondisi pintu saat mereka mengeceknya?', 'Pintunya sudah ditutup (ドアが閉めてあります).'),
         ],
@@ -91,7 +91,7 @@ BOOK = Book(
         (
             'Menginap di りょかん (penginapan tradisional)',
             'Di りょかん, tamu tidur di atas ふとん (kasur lipat) yang digelar di lantai tatami. Staf biasanya sudah '
-            'menata kamar, handuk (タオル), dan teh sebelum tamu tiba — situasi persis di mana pola 〜てあります sering dipakai.',
+            'menata kamar, handuk (タオル), dan teh sebelum tamu tiba, tepat saat pola 〜てあります sering dipakai.',
         ),
         (
             'Kunci dan listrik kamar penginapan',

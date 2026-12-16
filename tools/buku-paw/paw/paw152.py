@@ -12,7 +12,7 @@ BOOK = Book(
     warmup=[
         fill('てばさきがおいしいものだから、食べすぎました', 'ものだから', lead='Lengkapi:', hint='soalnya'),
         fill('食堂は安いはんめん、種類が少ないです', 'はんめん', lead='Lengkapi:', hint='di sisi lain'),
-        fill('みそカツはおいしいはんめん、カロリーが多いです', 'カロリー', lead='Lengkapi:', hint='kalori'),
+        fill('名古屋の気候は、夏が暑いはんめん、冬は寒いです', '気候', lead='Lengkapi:', hint='iklim'),
     ],
     vocab=[
         ('Perubahan menu dan tren', ['kansei', 'menyuu', 'owarimashita', 'herimashita']),
@@ -64,7 +64,7 @@ BOOK = Book(
         'intro': 'Sambil mencari jalan menuju kawasan belanja Osu, Yuki dan Rina mengobrol tentang rasa miso katsu dan rute tercepat.',
         'lines': [
             ('Yuki', 'みそカツは人気があるいっぽうで、きらいな人もいます'),
-            ('Rina', 'みそカツはおいしいはんめん、カロリーが多いです'),
+            ('Rina', '名古屋の気候は、夏が暑いはんめん、冬は寒いです'),
             ('Yuki', '新しいメニューが完成したいっぽうで、古いメニューは終わりました'),
             ('Rina', '電車を待つくらいなら、歩いて行きます'),
             ('Yuki', '高い店で買うくらいなら、おおすで買うほうがいいです'),

@@ -219,7 +219,7 @@ SENSEI_YOMASERU = S('先生はがくせいに本を読ませます。', 'Guru me
                     'The teacher has the students read books.', [CAUS])
 SAKANA_TABESASERU = S('子どもにさかなを食べさせます。', 'Saya menyuruh anak makan ikan.', 'I make my kids eat fish.',
                       [CAUS])
-TENCHOU_HATARAKASE = S('てんちょうはわたしに九時まではたらかせました。', 'Manajer menyuruh saya kerja sampai jam sembilan.',
+TENCHOU_HATARAKASE = S('てんちょうはわたしを九時まではたらかせました。', 'Manajer menyuruh saya kerja sampai jam sembilan.',
                        'The manager made me work until nine.', [CAUS])
 NANI_SASERU = S('子どもに何をさせますか。', 'Kamu menyuruh anakmu melakukan apa?', 'What do you have your kids do?',
                 [CAUS, KA])

@@ -23,9 +23,10 @@ import naskah_tokyo  # noqa: E402
 SENDERS = {'atum', 'miko', 'ace', 'mochi', 'bersama'}
 PAPERS = SENDERS
 NAME_TAG = '{nama}'
-# Nama kucing pengguna menggantikan クロ/Kuro, nama contoh di naskah.
+# Nama kucing pengguna menggantikan クロ/Kuro, nama contoh di naskah (batas kata Latin agar Kuromon tidak terganti).
 NAMEHOLDER_JP = 'クロ'
 NAMEHOLDER_ID = 'Kuro'
+NAMEHOLDER_ID_RE = re.compile(rf'\b{re.escape(NAMEHOLDER_ID)}\b')
 SHEET_MAX = 110
 # Kertas surat di HP 360 px memuat sekitar 14 huruf per baris dan 11 baris isi; tiap paragraf mulai di baris baru.
 LINE_CHARS = 14
@@ -118,7 +119,7 @@ def _chars(text):
 
 
 def _with_name(text):
-    return text.replace(NAMEHOLDER_JP, NAME_TAG).replace(NAMEHOLDER_ID, NAME_TAG)
+    return NAMEHOLDER_ID_RE.sub(NAME_TAG, text.replace(NAMEHOLDER_JP, NAME_TAG))
 
 
 def _stage_last_unit(stage):
@@ -228,11 +229,15 @@ def _registered_new(lid, new):
     return surfaces
 
 
+# Hiroshima 24 Paw (12 tahap peta): 7 surat (surat-h3..h9, tahap lama 4..8, 20, 21) dipetakan monoton mulai tahap 3
+# (selaras tes placement-migration-safety) sampai tahap 12 agar surat-h9 terbuka setelah paw-hiroshima-ujian / paw-48.
+HIROSHIMA24_LETTER_TAHAP = {4: 3, 5: 5, 6: 6, 7: 8, 8: 9, 20: 11, 21: 12}
 # Okayama 24 Paw (docs/Rancangan_N4_48_Paw_atum.md): tahap lama t berakhir di tahap peta Paw ceil(3t/2), jadi surat
 # tahap lama 9..16 (Okayama Tahap 1..8) terbuka setelah tahap peta Paw yang memuat akhir materinya.
 OKAYAMA24_LETTER_TAHAP = {9: 2, 10: 3, 11: 5, 12: 6, 13: 8, 14: 9, 15: 11, 16: 12}
 # Kobe juga 24 Paw dalam 12 tahap peta, jadi tahap lama 22..29 (Kobe Tahap 1..8) mengikuti rumus yang sama.
 OKAYAMA24_LETTER_TAHAP.update({22: 2, 23: 3, 24: 5, 25: 6, 26: 8, 27: 9, 28: 11, 29: 12})
+OKAYAMA24_LETTER_TAHAP.update(HIROSHIMA24_LETTER_TAHAP)
 
 
 def compile_letters(units):
@@ -276,7 +281,7 @@ def compile_letters(units):
         for p in lt['paras']:
             jp = _with_name(p['jp'])
             meaning = _with_name(p['meaning']) if p['meaning'] else None
-            english = p['english'].replace(NAMEHOLDER_ID, NAME_TAG) if p['english'] else None
+            english = _with_name(p['english']) if p['english'] else None
             items, tokens = _check_text(lid, jp, known, new_surfaces, stats)
             core.USED_TOKENS.update(tokens)
             shown = core.render_text(jp, unit)
@@ -349,8 +354,8 @@ def _questions(lid, raw_questions):
 
 def _audio(text):
     """Kana untuk suara; `{nama}` tetap dibiarkan supaya pembuat suara memutuskan."""
-    parts = text.split(NAME_TAG)
-    return NAME_TAG.join(core.kana_of(p) if p else '' for p in parts)
+    from n3.kegiatan_osaka import audio_kana
+    return audio_kana(text, NAME_TAG)
 
 
 def compile_paw_letters(kamus, city='osaka'):
@@ -398,7 +403,7 @@ def compile_paw_letters(kamus, city='osaka'):
             for p in lt['paras']:
                 jp = _with_name(p['jp'])
                 meaning = _with_name(p['meaning']) if p['meaning'] else None
-                english = p['english'].replace(NAMEHOLDER_ID, NAME_TAG) if p['english'] else None
+                english = _with_name(p['english']) if p['english'] else None
                 items, _ = kamus.check(lid, jp, limit)
                 entry = {'kind': p['kind'], 'jp': jp, 'audioText': _audio(jp)}
                 if meaning:

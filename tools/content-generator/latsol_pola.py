@@ -25,5 +25,24 @@ Aturan menulis (G44, soal cacat tidak boleh lolos):
 import json
 import os
 
+# Perbaikan khusus Latihan soal (tanpa mengubah pola_isian.json yang dipakai bersama soal L09 Paw):
+# hilangkan kalimat ambigu (かみは二まい tanpa kanji) dan pengecoh bentuk palsu (でしたです, たばます, させせられました).
+_OVERRIDES = {
+    (5, 'counter'): ('ペンは【一本|いっぽん】です', ['いちまい', 'ひとり', 'いっさい']),
+    (7, 'masu'): ('先生は【食べます|たべます】', ['たべたり', 'たべたら', 'たべても']),
+    (9, 'aru'): ('テレビが【あります】', ['います', 'あったら', 'あっても']),
+    (9, 'iru'): ('ねこが【います】', ['あります', 'いたら', 'いても']),
+    (49, 'ndesu'): ('あたまが痛い【んです】', ['なんです', 'なのです', 'だからです']),
+    (49, 'ndesuka'): ('どこへ行く【んです】か', ['なんです', 'なのです', 'でした']),
+    (50, 'ndesuga'): ('案内所へ行きたい【んです】が、近いですか', ['なんです', 'なのです', 'でした']),
+    (50, 'kanou'): ('ひらがなとカタカナが【読めます|よめます】', ['よみます', 'よんだり', 'よんだら']),
+    (66, 'shieki-kyoka'): ('店長はスタッフにじゆうにシフトを【選ばせます|えらばせます】', ['えらばせたら', 'えらばせたり', 'えらばせても']),
+    (89, 'saserareru'): ('道のそうじを【させられました】', ['させられたら', 'させられたり', 'させられても']),
+}
+
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pola_isian.json'), encoding='utf-8') as _file:
-    POLA = [(paw, key, marked, wrong) for paw, key, marked, wrong, *flags in json.load(_file)['baris'] if not flags]
+    POLA = [
+        (paw, key, *_OVERRIDES[(paw, key)]) if (paw, key) in _OVERRIDES else (paw, key, marked, wrong)
+        for paw, key, marked, wrong, *flags in json.load(_file)['baris']
+        if not flags
+    ]

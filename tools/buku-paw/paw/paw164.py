@@ -39,15 +39,15 @@ BOOK = Book(
         Pattern(
             'kkonai',
             'V(ます)っこない: mana mungkin ...! (santai)',
-            'V(akar ます) + っこないです',
-            examples=['一人で全部食べっこないです'],
-            body='Gunakan *V(ます)っこないです* dalam obrolan santai saat pembicara yakin 100% bahwa sesuatu *mustahil terjadi* ("mana mungkin habis dimakan sendirian!", "mana mungkin jalan kaki sampai Inuyama!").',
+            'V(akar ます) + っこない',
+            examples=['犬山まで歩いて行けっこないです'],
+            body='Gunakan *V(ます)っこない* dalam obrolan santai saat pembicara yakin 100% bahwa sesuatu *mustahil terjadi* ("mana mungkin jalan kaki sampai Inuyama!", "mana mungkin terkejar!").',
             tips=[
-                'っこない bernada sangat kasual dan emosional (versi santai dari わけがない); hindari memakainya dalam pidato atau rapat formal.',
+                'っこない bernada sangat kasual dan emosional (versi santai dari わけがない); dalam percakapan alami biasanya tidak ditempel です dan dihindari di rapat formal.',
             ],
             exercise=[
-                fill('一人で全部食べっこないです', 'っこないです', hint='mana mungkin'),
-                order('一人で全部食べっこないです', ['一人で', '全部', '食べっこない', 'です']),
+                fill('犬山まで歩いて行けっこないです', 'っこない', hint='mana mungkin'),
+                order('犬山まで歩いて行けっこないです', ['犬山まで', '歩いて', '行けっこない', 'です']),
                 write('Tulis: "Mana mungkin jalan kaki sampai Inuyama."', '犬山まで歩いて行けっこないです'),
             ],
         ),
@@ -61,23 +61,23 @@ BOOK = Book(
     },
     dialog={
         'title': 'Semangat sampai akhir dan rencana ke Inuyama',
-        'intro': 'Selesai pertandingan bisbol di Nagoya, Kenji dan Rina memuji semangat pemain dan bercanda soal porsi makan serta jalan ke Inuyama.',
+        'intro': 'Selesai pertandingan bisbol di Nagoya, Kenji dan Rina memuji semangat pemain lalu bercanda soal rencana jalan kaki ke Inuyama.',
         'lines': [
             ('Kenji', '彼は最後まで投げぬきました'),
-            ('Rina', '名古屋の道を走りぬきました'),
+            ('Rina', 'ほんとうにすごいと思います'),
             ('Kenji', 'つらいけど、最後までやりぬきます'),
-            ('Rina', '一人で全部食べっこないです'),
-            ('Kenji', '一位を争う試合にもかかわらず、お客さんが少ないです'),
+            ('Rina', '犬山まで歩いて行けっこないです'),
+            ('Kenji', '名古屋の道を走りぬきました'),
         ],
         'questions': [
-            ask('Apa tekad Kenji meskipun pekerjaannya terasa berat?', 'Ia akan tetap menyelesaikannya sampai tuntas (つらいけど、最後までやりぬきます).'),
-            ask('Kenapa Rina memakai pola 〜っこないです tentang makanannya?', 'Karena menurutnya mana mungkin makanan sebanyak itu habis dimakan sendirian.'),
+            ask('Apa tekad Kenji meskipun terasa berat?', 'Ia akan tetap menyelesaikannya sampai tuntas (つらいけど、最後までやりぬきます).'),
+            ask('Kenapa Rina memakai pola 〜っこない tentang perjalanan ke Inuyama?', 'Karena menurutnya mana mungkin berjalan kaki sampai ke Inuyama (犬山まで歩いて行けっこないです).'),
         ],
     },
     culture=[
         (
             'Kota kastil tua 犬山 (Inuyama) di utara Aichi',
-            '犬山 berjarak sekitar 30 menit naik kereta Meitetsu dari Nagoya dan terkenal dengan Kastil Inuyama—salah satu dari 12 menara kastil kayu asli zaman feodal yang masih berdiri utuh di Jepang.',
+            '犬山 berjarak sekitar 30 menit naik kereta Meitetsu dari Nagoya dan terkenal dengan Kastil Inuyama, salah satu dari 12 menara kastil kayu asli zaman feodal yang masih berdiri utuh di Jepang.',
         ),
         (
             'Maraton dan olahraga di Nagoya',
@@ -86,7 +86,7 @@ BOOK = Book(
     ],
     final=[
         read('彼は最後まで投げぬきました'),
-        read('一人で全部食べっこないです'),
+        read('犬山まで歩いて行けっこないです'),
         write('Tulis: "Biarpun berat, aku lakukan sampai tuntas."', 'つらいけど、最後までやりぬきます'),
         kanji_write(('いちい', '一位'), ('やぶる', '破る'), ('あらそう', '争う'), ('むら', '村'), ('うま', '馬')),
     ],

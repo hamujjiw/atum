@@ -96,9 +96,9 @@ def s2(kanji):
           ('Pakai というのは sesudah kata benda untuk arti "yang disebut … itu"', 'Use というのは after a noun to mean "what … means is"'),
           ('Yang disebut', 'What it means'),
           ['mokuzou', 'bushou', 'tatakau', 'tango', 'meieki'], [
-              ('{shachihoko}というのは{castle}の{top}にある{fish}です', 'Shachihoko itu ikan yang ada di atas kastil.', 'A shachihoko is the fish on top of a castle.'),
+              ('{shachihoko}というのは{castle}の{top}にある{fish}のようなかざりです', 'Shachihoko itu hiasan mirip ikan di atas kastil.', 'A shachihoko is a fish-like ornament on a castle.'),
               ('{mokuzou}というのは{tree}で{make-ta}{building}のことです', 'Mokuzou itu bangunan yang dibuat dari kayu.', 'Mokuzou means a building made of wood.'),
-              ('{bushou}というのは{mukashi}{tatakau}{person}のことです', 'Bushou itu orang yang dulu bertarung memimpin pasukan.', 'A bushou is someone who fought long ago.'),
+              ('{bushou}というのは{mukashi}たたかった{person}のことです', 'Bushou itu orang yang bertarung di zaman dulu.', 'A bushou is someone who fought long ago.'),
               ('{tango}というのは{hitotsu}の{word-n}のことです', 'Tango itu maksudnya satu kata.', 'A tango means a single word.'),
               ('{meieki}というのは{nagoya}{station}のことです', 'Meieki itu maksudnya Stasiun Nagoya.', 'Meieki means Nagoya Station.'),
           ])
@@ -138,8 +138,8 @@ def s3(kanji):
           ['atsutajinguu', 'musuko', 'ureshikatta', 'inochi', 'kimi'], [
               ('{musuko}が{goukaku}したときは、どんなに{ureshikatta}ことか', 'Betapa senangnya saat anakku lulus.', 'How happy I was when my son passed.'),
               ('{kimi}に{met-ta}ときは、どんなに{ureshikatta}ことか', 'Betapa senangnya waktu ketemu kamu.', 'How happy I was when I met you.'),
-              ('{atsutajinguu}の{morning-t}は、なんと{quiet}なことか', 'Betapa tenangnya pagi di Kuil Atsuta.', 'How quiet mornings at Atsuta Shrine are.'),
               ('{inochi}は、なんと{taisetsu}なことか', 'Betapa berharganya nyawa.', 'How precious life is.'),
+              ('{atsutajinguu}の{morning-t}は、なんと{quiet}なことか', 'Betapa tenangnya pagi di Kuil Atsuta.', 'How quiet mornings at Atsuta Shrine are.'),
           ])
     s.pat('ni-suginai', 'Nにすぎない',
           ('Pakai Nにすぎない untuk bilang sesuatu "cuma itu, tidak lebih".', 'Use Nにすぎない to say something is "just that, nothing more".'),
@@ -157,7 +157,7 @@ def s3(kanji):
           ('Dengan penuh', 'Filled with'),
           ['omamori', 'inorimashita', 'nozomu', 'koufuku', 'seiippai', 'senaka'], [
               ('{atsutajinguu}で{kokoro}をこめて{inorimashita}', 'Saya berdoa sepenuh hati di Kuil Atsuta.', 'I prayed with all my heart at Atsuta Shrine.'),
-              ('{family}の{koufuku}を{nozomu}{kokoro}をこめて{omamori}を{buy-mashita}', 'Aku beli jimat sambil berharap keluarga bahagia.', 'I bought a charm, wishing my family happiness.'),
+              ('{kokoro}をこめて{family}に{letter}を{write-masu}', 'Saya menulis surat sepenuh hati untuk keluarga.', 'I write a letter to my family with all my heart.'),
               ('{kokoro}をこめて{song}を{sing-masu}', 'Saya bernyanyi sepenuh hati.', 'I sing with all my heart.'),
               ('{kokoro}をこめて{seiippai}{effort-masu}', 'Saya berusaha sekuat tenaga sepenuh hati.', "I'll do my very best with all my heart."),
               ('{kokoro}をこめて{musuko}の{senaka}を{push-v}', 'Aku menepuk punggung anakku dengan sepenuh hati.', "I push my son's back on with all my heart."),
@@ -236,7 +236,7 @@ def s5(kanji):
           ['moorningu', 'tebasaki', 'kemuri', 'shurui'], [
               ('{moorningu}が{cheap}ものだから、{every-day}{kissaten}に{go-masu}', 'Soalnya paket sarapannya murah, aku ke kafe tiap hari.', 'The breakfast set is so cheap, I go to the cafe every day.'),
               ('{tebasaki}が{delicious}ものだから、{tabesugimashita}', 'Soalnya sayap ayamnya enak, aku makan kebanyakan.', 'The wings were so good, I ate too much.'),
-              ('{kemuri}が{many-a}ものだから、{window}を{open-v}ことにしました', 'Soalnya asapnya banyak, aku putuskan buka jendela.', 'There was so much smoke, I decided to open the window.'),
+              ('{kemuri}が{many-a}ものだから、{window}を{open-tr}ことにしました', 'Soalnya asapnya banyak, aku putuskan buka jendela.', 'There was so much smoke, I decided to open the window.'),
               ('{shurui}が{many-a}ものだから、{erabu-v}のに{hours-time}がかかりました', 'Soalnya jenisnya banyak, milihnya lama.', 'There were so many kinds, choosing took a while.'),
           ])
     s.pat('hanmen', '〜はんめん',
@@ -246,8 +246,8 @@ def s5(kanji):
           ['shokudou', 'kikou', 'misokatsu', 'tekitou', 'karorii'], [
               ('{shokudou}は{cheap}はんめん、{shurui}が{few-a}です', 'Kantinnya murah, tapi di sisi lain jenis menunya sedikit.', 'The cafeteria is cheap, but on the other hand there are few choices.'),
               ('{nagoya}の{kikou}は、{summer}が{hot-weather}はんめん、{winter}は{cold-weather}です', 'Iklim Nagoya panas di musim panas, tapi dingin di musim dingin.', "Nagoya's climate is hot in summer, but cold in winter."),
-              ('{misokatsu}は{delicious}はんめん、{karorii}が{many-a}です', 'Katsu miso enak, tapi di sisi lain kalorinya tinggi.', 'Miso cutlet is tasty, but on the other hand high in calories.'),
-              ('{kare}は{interesting}はんめん、{tekitou}なところがあります', 'Dia baik, tapi di sisi lain agak asal-asalan.', "He's kind, but on the other hand a bit careless."),
+              ('{misokatsu}は{delicious}はんめん、{karorii}が{expensive}です', 'Katsu miso enak, tapi di sisi lain kalorinya tinggi.', 'Miso cutlet is tasty, but on the other hand high in calories.'),
+              ('{kare}は{interesting}はんめん、{tekitou}なところがあります', 'Dia seru, tapi di sisi lain agak asal-asalan.', "He's fun, but on the other hand a bit careless."),
           ])
     s.pat('ippou-de', '〜いっぽうで',
           ('Pakai 〜いっぽうで untuk dua hal yang berjalan bersamaan atau berbeda arah.', 'Use 〜いっぽうで for two things happening side by side or going opposite ways.'),
@@ -290,7 +290,7 @@ def s6(kanji):
           ('Pakai ところ sesudah kata kerja bentuk た untuk arti "setelah …, ternyata"', 'Use ところ after the た form to mean "when I did …, it turned out"'),
           ('Ternyata', 'It turned out'),
           ['sugosu', 'ikutsuka', 'iwaremashita', 'tsukimashita', 'kiita'], [
-              ('{nukemichi}を{go-ta}ところ、{hayaku}{oosu}に{tsukimashita}', 'Waktu lewat jalan pintas, ternyata cepat sampai di Osu.', 'When I took the shortcut, I reached Osu right away.'),
+              ('{nukemichi}をとおったところ、{hayaku}{oosu}に{tsukimashita}', 'Waktu lewat jalan pintas, ternyata cepat sampai di Osu.', 'When I took the shortcut, I reached Osu right away.'),
               ('{kami-hair}を{kitta}ところ、{older-brother}に{nite-iru}と{iwaremashita}', 'Waktu potong rambut, ternyata aku dibilang mirip kakak.', 'When I cut my hair, I was told I look like my brother.'),
               ('{shop}の{person}に{kiita}ところ、{ikutsuka}{teach-te}くれました', 'Waktu tanya ke penjaga toko, ternyata dia kasih tahu beberapa.', 'When I asked the shop staff, they told me several.'),
               ('{oosu}で{one-day}{sugosu}ことにしたところ、{fun-past}', 'Waktu aku memutuskan seharian di Osu, ternyata seru.', 'When I spent a whole day in Osu, it was fun.'),
@@ -348,7 +348,7 @@ def s7(kanji):
           ('Biarpun', 'Even if'),
           ['ousama', 'fuzai', 'daku'], [
               ('{ousama}にしても、{rule-n}は{keep-rule}べきです', 'Biarpun raja, aturan harus ditaati.', 'Even a king has to follow the rules.'),
-              ('{fuzai}にしても、{contact-n}は{want-thing}です', 'Biarpun tidak di tempat, tetap kabari ya.', "Even if you're out, I'd like a message."),
+              ('{busy}にしても、{contact-n}は{want-thing}です', 'Biarpun sibuk, saya tetap ingin dikabari.', "Even if you're busy, I'd like a message."),
               ('{child}を{daku}にしても、{luggage}が{many-a}と{tough-na}です', 'Biarpun cuma gendong anak, kalau barangnya banyak repot.', "Even just holding a child, it's tough with lots of bags."),
               ('{buy-v}にしても、{price-n}を{kakunin-suru}ほうがいいです', 'Biarpun mau beli, cek harganya dulu.', 'Even if you buy it, check the price first.'),
           ])
@@ -375,18 +375,18 @@ def s8(kanji):
           ['terebitou', 'bangumi', 'shutsuen', 'kyoushi'], [
               ('{kyoushi}にしろ{pupil}にしろ、{rule-n}は{same}です', 'Baik guru maupun murid, aturannya sama.', "Whether teacher or student, the rules are the same."),
               ('{bangumi}に{shutsuen}するにしろ{shinai}にしろ、{contact-n}をください', 'Mau tampil di acara atau tidak, kabari ya.', "Whether you appear on the show or not, let me know."),
-              ('{terebitou}に{climb-v}にしろ、{chiketto}が{hitsuyou}です', 'Biarpun cuma naik Menara TV, perlu tiket.', 'Even to go up the TV tower, you need a ticket.'),
+              ('{adult}にしろ{child}にしろ、{chiketto}が{hitsuyou}です', 'Baik dewasa maupun anak, perlu tiket.', 'Whether adult or child, you need a ticket.'),
               ('{summer}にしろ{winter}にしろ、{terebitou}は{kankoukyaku}が{many-a}です', 'Baik musim panas maupun dingin, Menara TV ramai turis.', 'Summer or winter, the TV tower has lots of tourists.'),
           ])
     s.pat('muki', 'Nむき',
-          ('Pakai Nむき untuk sesuatu yang cocok bagi N.', 'Use Nむき for something that suits N.'),
+          ('Pakai Nむき untuk sesuatu yang sifatnya cocok bagi N.', 'Use Nむき for something naturally suited to N.'),
           ('Pakai むき sesudah kata benda untuk arti "cocok untuk …"', 'Use むき after a noun to mean "suited for …"'),
           ('Cocok untuk', 'Suited for'),
           ['housou', 'toho'], [
-              ('{this-n}{bangumi}は{child}むきです', 'Acara ini cocok untuk anak-anak.', 'This show is suited for kids.'),
-              ('{this-n}{koosu}は{toho}の{kankoukyaku}むきです', 'Rute ini cocok untuk turis yang jalan kaki.', 'This route suits tourists on foot.'),
-              ('{terebitou}の{restaurant}は{kankoukyaku}むきです', 'Restoran di Menara TV cocok untuk turis.', 'The restaurant in the TV tower is aimed at tourists.'),
-              ('{this-n}{housou}は{adult}むきで、{child}には{difficult-a}です', 'Siaran ini untuk orang dewasa, susah buat anak-anak.', 'This broadcast is for adults, too hard for kids.'),
+              ('{this-n}{room}は{hitorigurashi}むきです', 'Kamar ini cocok untuk tinggal sendiri.', 'This room is suited for living alone.'),
+              ('{this-n}{koosu}は{toho}の{kankoukyaku}むきです', 'Rute ini cocok untuk turis yang jalan kaki.', 'This route is suited for tourists on foot.'),
+              ('{this-n}{shoes}は{long}{sanpo-n}むきです', 'Sepatu ini cocok untuk jalan-jalan jauh.', 'These shoes are suited for long walks.'),
+              ('{this-n}{shop}は{quiet}で{benkyou}むきです', 'Toko ini tenang dan cocok untuk belajar.', 'This shop is quiet and suited for studying.'),
           ])
     s.pat('to-wa', 'Nとは',
           ('Pakai Nとは untuk menjelaskan arti, atau untuk rasa kaget "tak disangka".', 'Use Nとは to define a word, or for surprise: "who knew".'),

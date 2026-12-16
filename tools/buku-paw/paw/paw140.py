@@ -12,7 +12,7 @@ BOOK = Book(
     warmup=[
         fill('やまぼこは大きいばかりでなくきれいです', 'ばかりでなく', lead='Lengkapi:', hint='bukan hanya'),
         fill('大人はもちろん子どもも好きです', 'もちろん', lead='Lengkapi:', hint='sudah pasti'),
-        fill('町人ばかりでなく観光客も参加できます', '観光客', lead='Lengkapi:', hint='wisatawan'),
+        fill('伝統ばかりでなく新しい文化も大切です', '伝統', lead='Lengkapi:', hint='tradisi'),
     ],
     vocab=[
         ('Keluarga dan acara', ['kekkonshiki', 'musume', 'sofu', 'sakunen']),
@@ -41,7 +41,7 @@ BOOK = Book(
             'Nむけ: dibuat / ditujukan khusus untuk N',
             'N (sasaran) + 向け（むけ）の + N',
             examples=['にしきいちばには外国人向けの店が多いです', 'これは子ども向けの本です'],
-            body='Akhiran *向け* (*むけ*) menempel pada kelompok sasaran (*外国人向け*, *子ども向け*, *観光客むけ*) untuk menyatakan bahwa barang, buku, atau toko tersebut *sengaja dibuat khusus* bagi mereka.',
+            body='Akhiran *向け* (*むけ*) menempel pada kelompok sasaran (*外国人向け*, *子ども向け*, *観光客むけ*) untuk menyatakan bahwa barang, buku, atau toko itu *sengaja dibuat khusus* bagi mereka.',
             tips=[
                 'Sebelum kata benda pakai の (子ども向けの本, 外国人向けの店), sedangkan di akhir kalimat cukup tambahkan です langsung di belakang 向け.',
             ],

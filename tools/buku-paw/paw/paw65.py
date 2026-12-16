@@ -29,8 +29,8 @@ BOOK = Book(
             examples=[
                 'びじゅつかんでイベントが開かれています',
             ],
-            body='Saat menjelaskan fakta umum — seperti di mana sebuah produk dibuat, acara diadakan, atau tempat '
-                 'dikenal luas — kita tidak perlu menyebut siapa pelakunya. Gabungkan bentuk pasif dengan *ています* '
+            body='Saat menjelaskan fakta umum, seperti di mana sebuah produk dibuat, acara diadakan, atau tempat '
+                 'dikenal luas, kita tidak perlu menyebut siapa pelakunya. Gabungkan bentuk pasif dengan *ています* '
                  '(*開かれています*, *つくられています*, *しられています*).',
             tips=[
                 'Tempat berlangsungnya acara atau pembuatan memakai partikel で: びじゅつかんでイベントが開かれています.',
@@ -74,15 +74,15 @@ BOOK = Book(
         'title': 'Suasana kerja paruh waktu dekat museum',
         'intro': 'Rina menceritakan jadwal kerja paruh waktunya di kafe dekat museum seni di Okayama kepada Tanaka.',
         'lines': [
+            ('Tanaka', '仕事は大変でしょう？'),
             ('Rina', 'びじゅつかんでイベントが開かれています'),
             ('Rina', '店長はスタッフに店をそうじさせます'),
-            ('Rina', 'はっきり聞こえるように、大きいこえで話します'),
-            ('Tanaka', '先生に褒められましたから、ほっとしました'),
+            ('Tanaka', 'そうなんですか'),
+            ('Rina', '店長は私にレジを手伝わせました'),
         ],
         'questions': [
             ask('Acara apa yang sedang berlangsung di dekat tempat kerja Rina?', 'Di museum seni sedang diadakan acara (びじゅつかんでイベントが開かれています).'),
-            ask('Apa tugas yang disuruh manajer toko kepada para staf?', 'Membersihkan toko (店をそうじさせます).'),
-            ask('Kenapa Rina berbicara dengan suara keras?', 'Supaya terdengar jelas (はっきり聞こえるように).'),
+            ask('Apa tugas yang disuruh manajer toko kepada para staf dan Rina?', 'Staf disuruh membersihkan toko (店をそうじさせます), dan Rina disuruh membantu di kasir (レジを手伝わせました).'),
         ],
     },
     culture=[

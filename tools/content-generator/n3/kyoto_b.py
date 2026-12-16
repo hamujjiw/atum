@@ -12,7 +12,7 @@ def s9(kanji):
         W('rikai', 'りかい', 'pemahaman', 'understanding', '理解'),
         W('shoujiki', 'しょうじき', 'jujur', 'honest', '正直'),
         W('hantai', 'はんたい', 'menentang, berlawanan', 'opposed', '反対'),
-        F('dekita', 'できた', 'bisa (lampau)', 'could', '出来た'),
+        F('dekita', 'できた', 'bisa (lampau)', 'could'),
     ], kanji)
     s.pat('towa-kagiranai', '〜とはかぎらない',
           ('Pakai 〜とはかぎらない untuk bilang sesuatu belum tentu benar.', 'Use 〜とはかぎらない to say something is not always true.'),
@@ -139,11 +139,11 @@ def s11(kanji):
           ('Pakai ことに sesudah kata sifat perasaan untuk arti "yang membuat …, ternyata …"', 'Use ことに after a feeling word to mean "to my …, …"'),
           ('Yang bikin', 'To my surprise'),
           ['ozashiki', 'kanshin', 'odoroita', 'hazukashii'], [
-              ('{odoroita}ことに{ozashiki}に{maiko}が{iru-masu}', 'Yang bikin kaget, ada maiko di ruang tatami tamu.', 'To my surprise, there is a maiko in the tatami room.'),
+              ('{odoroita}ことに{ozashiki}に{maiko}がいました', 'Yang bikin kaget, ada maiko di ruang tatami tamu.', 'To my surprise, there was a maiko in the tatami room.'),
               ('{zannen}なことに{rain}で{matsuri}が{chuushi}になりました', 'Sayang sekali, festivalnya batal karena hujan.', 'Sadly, the festival was canceled because of rain.'),
               ('{hazukashii}ことに{road}を{machigaeta}んです', 'Yang bikin malu, saya salah jalan.', 'Embarrassingly, I took the wrong road.'),
               ('{kanshin}なことに{kare}は{every-day}{renshuushimasu}', 'Yang bikin kagum, dia berlatih tiap hari.', 'Impressively, he practices every day.'),
-              ('{zannen}なことに{that-n}{shop}は{shut-masu}', 'Sayang sekali, toko itu sudah tutup.', 'Unfortunately, that shop was closed.'),
+              ('{zannen}なことに{that-n}{shop}はしまっていました', 'Sayang sekali, toko itu sudah tutup.', 'Unfortunately, that shop was closed.'),
           ])
     return s.build()
 
@@ -186,7 +186,7 @@ def s12(kanji):
           ('Mungkin karena', 'Maybe because'),
           ['kubi', 'ha', 'nebusoku'], [
               ('{nebusoku}のせいか{head}が{painful}です', 'Mungkin karena kurang tidur, kepala saya sakit.', 'Maybe from lack of sleep, I have a headache.'),
-              ('{kion}のせいか{kubi}が{painful}です', 'Mungkin karena suhunya, leher saya sakit.', 'Maybe because of the temperature, my neck hurts.'),
+              ('{eakon}のせいか{kubi}が{painful}です', 'Mungkin karena AC, leher saya sakit.', 'Maybe because of the AC, my neck hurts.'),
               ('{sweet}{thing-n}のせいか{ha}が{painful}です', 'Mungkin karena makanan manis, gigi saya sakit.', 'Maybe because of sweet food, my tooth hurts.'),
               ('{tsukareta}せいか{today}は{sleepy}です', 'Mungkin karena capek, hari ini ngantuk.', "Maybe because I'm tired, I'm sleepy today."),
               ('{rain}のせいか{kankoukyaku}が{few-a}です', 'Mungkin karena hujan, wisatawannya sedikit.', 'Maybe because of the rain, there are few tourists.'),
@@ -198,7 +198,7 @@ def s13(kanji):
     s = _src(13, ('Gion Matsuri', 'Gion Festival'), [
         W('gionmatsuri', 'ぎおんまつり', 'Gion Matsuri', 'Gion Festival', '祇園祭'),
         W('yamaboko', 'やまぼこ', 'kereta hias festival', 'festival float'),
-        W('chounin', 'ちょうにん', 'warga kota', 'townspeople', '町人'),
+        W('chounin', 'ちょうにん', 'warga kota (zaman Edo)', 'townspeople (Edo era)', '町人'),
         W('dentou', 'でんとう', 'tradisi', 'tradition', '伝統'),
         W('kanko', 'かんこう', 'wisata', 'sightseeing', '観光'),
         W('hikiteiru', 'ひいている', 'sedang menarik', 'is pulling', '引いている'),
@@ -214,7 +214,7 @@ def s13(kanji):
           ['gionmatsuri', 'yamaboko', 'chounin', 'dentou'], [
               ('{gionmatsuri}は{kyoto}ばかりでなく{japan}でも{famous}です', 'Gion Matsuri terkenal bukan hanya di Kyoto, tapi juga di Jepang.', 'The Gion Festival is famous not only in Kyoto but across Japan.'),
               ('{yamaboko}は{big}ばかりでなく{pretty}です', 'Kereta hiasnya bukan hanya besar, tapi juga indah.', 'The floats are not only big but beautiful.'),
-              ('{chounin}ばかりでなく{kankoukyaku}も{sanka-dekimasu}', 'Bukan hanya warga kota, wisatawan juga bisa ikut.', 'Not only townspeople but tourists can take part too.'),
+              ('{juumin}ばかりでなく{kankoukyaku}も{sanka-dekimasu}', 'Bukan hanya warga setempat, wisatawan juga bisa ikut.', 'Not only local residents but tourists can take part too.'),
               ('{dentou}ばかりでなく{new}{bunka}も{taisetsu}です', 'Bukan hanya tradisi, budaya baru juga penting.', 'Not only tradition but new culture matters too.'),
               ('{matsuri}は{night}ばかりでなく{noon}も{lively}です', 'Festival itu bukan hanya malam, siang pun ramai.', 'The festival is lively not only at night but in the day too.'),
           ])
@@ -367,7 +367,7 @@ def s16(kanji):
           ['iku-toshitemo', 'kokoro'], [
               ('{tokyo}へ{iku-toshitemo}{kyoto}を{wasuremasen}', 'Kalaupun pergi ke Tokyo, saya tidak akan lupa Kyoto.', "Even if I go to Tokyo, I won't forget Kyoto."),
               ('{rain}だとしても{matsuri}に{go-masu}', 'Kalaupun hujan, saya tetap ke festival.', "Even if it rains, I'm going to the festival."),
-              ('{hanaretemo}{kokoro}は{together}です', 'Meski berpisah, hati kita tetap bersama.', 'Even apart, our hearts are together.'),
+              ('{tooku}にはなれるとしても、{kokoro}は{together}です', 'Kalaupun berpisah jauh, hati kita tetap bersama.', 'Even if we live far apart, our hearts are together.'),
               ('{expensive}としても{kinen}に{buy-masu}', 'Kalaupun mahal, saya beli untuk kenangan.', "Even if it's pricey, I'll buy it as a keepsake."),
               ('{where}に{iku-toshitemo}{this-n}{memory-n}は{taisetsu}です', 'Ke mana pun pergi, kenangan ini berharga.', 'Wherever I go, this memory is precious.'),
           ])
@@ -378,7 +378,7 @@ def s16(kanji):
           ['nikki', 'shousetsu', 'shujinkou', 'jijitsu'], [
               ('{nikki}をもとに{shousetsu}を{write-masu}', 'Saya menulis novel berdasarkan buku harian.', "I'm writing a novel based on my diary."),
               ('{jijitsu}をもとに{movie}を{make-mashita}', 'Film dibuat berdasarkan fakta.', 'They made a film based on real events.'),
-              ('{kyoto}の{memory-n}をもとに{picture-n}を{write-masu}', 'Saya menggambar berdasarkan kenangan Kyoto.', "I'm drawing based on my Kyoto memories."),
+              ('{kyoto}の{memory-n}をもとに{picture-n}をかきます', 'Saya menggambar berdasarkan kenangan Kyoto.', "I'm drawing based on my Kyoto memories."),
               ('{sofu}の{story-n}をもとに{shujinkou}を{write-masu}', 'Saya menulis tokoh utama berdasarkan cerita kakek.', 'I write the main character based on my grandfather\'s stories.'),
               ('{kekka}をもとに{new}{shouhin}を{make-mashita}', 'Barang baru dibuat berdasarkan hasilnya.', 'They made a new product based on the results.'),
           ])

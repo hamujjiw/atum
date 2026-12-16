@@ -69,7 +69,7 @@ def _build():
     p.carriers += [
         p.make_carrier('住', 'live-v', 'す'),
         p.make_carrier('家', 'house', 'いえ', 'ooya'),
-        p.make_carrier('部', 'room', 'へ'),
+        p.make_carrier('部', 'room', 'へ', 'all-n'),
         p.make_carrier('屋', 'room', 'や'),
     ]
 
@@ -90,7 +90,7 @@ def _build():
                     'Karena pindah tugas, saya jadi pindah ke Kobe.',
                     'Because of a job transfer, I am moving to Kobe.', 'koto-ni-naru')
     KEIYAKU_NARU = L('{ooya}と{keiyaku-suru}{kotoninarimashita}',
-                     'Diputuskan saya kontrak dengan pemilik rumah.',
+                     'Saya jadi menandatangani kontrak dengan pemilik rumah.',
                      'It was decided I sign a contract with the landlord.', 'koto-ni-naru')
     KAISHA_NARU = L('{kobe}の{company}で{work-v}{kotoninarimashita}',
                     'Sudah diputuskan saya kerja di perusahaan Kobe.',

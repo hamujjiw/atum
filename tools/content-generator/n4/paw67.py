@@ -65,7 +65,7 @@ def _build():
     p.carriers += [
         p.make_carrier('海', 'sea', 'うみ'),
         p.make_carrier('港', 'minato', 'みなと'),
-        p.make_carrier('景', 'scenery', 'け'),
+        p.make_carrier('景', 'scenery', 'け', 'yakei'),
         p.make_carrier('登', 'climb-v', 'のぼ'),
         p.make_carrier('色', 'color', 'いろ'),
         p.make_carrier('寒', 'cold-weather', 'さむ'),

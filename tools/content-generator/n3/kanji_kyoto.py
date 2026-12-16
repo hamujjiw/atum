@@ -33,7 +33,7 @@ _DATA = """
 109|菓|カ||kue; manisan|candy, cakes|和菓子|わがし|kue Jepang|Japanese sweets
 109|両|リョウ|てる・ふたつ|kedua; dua-duanya|both, old japanese coin|両親|りょうしん|orang tua|parents
 109|力|リョク・リキ|ちから|tenaga; kekuatan|power, strength|力|ちから|tenaga, kekuatan|strength
-109|幸|コウ|さいわ.い・さち|bahagia; untung|happiness, blessing|幸せ|しあわせ|bahagia|happy
+109|幸|コウ|さいわ.い・さち・しあわ.せ|bahagia; untung|happiness, blessing|幸せ|しあわせ|bahagia|happy
 109|件|ケン|くだん|perkara; urusan|affair, case|案件|あんけん|urusan, proyek|matter, case
 109|感|カン||rasa; merasa|emotion, feeling|感動|かんどう|terharu|being moved
 109|特|トク||khusus|special|特別|とくべつ|istimewa|special
@@ -57,7 +57,7 @@ _DATA = """
 109|労|ロウ|ろう.する・いたわ.る|kerja keras|labor, thank for|苦労|くろう|susah payah|hardship
 109|若|ジャク・ニャク|わか.い・わか-|muda|young, if|若い|わかい|muda|young
 109|敗|ハイ|やぶ.れる|kalah; gagal|failure, defeat|失敗|しっぱい|kegagalan|failure
-109|易|エキ・イ|やさ.しい・やす.い|mudah|easy, ready to|易しい|やさしい|mudah, ramah|easy, kind
+109|易|エキ・イ|やさ.しい・やす.い|mudah|easy, ready to|易しい|やさしい|mudah, sederhana|easy, simple
 109|倒|トウ|たお.れる・-だお.れ|jatuh; roboh|overthrow, fall|面倒|めんどう|merepotkan|troublesome
 109|昔|セキ・シャク|むかし|dulu kala|once upon a time, antiquity|昔|むかし|dulu|long ago
 109|授|ジュ|さず.ける・さず.かる|memberi; mengajar|impart, instruct|教授|きょうじゅ|profesor|professor
@@ -156,7 +156,7 @@ CARRIERS = [
     ('酒', 'osake', 'さけ'),
     ('末', 'shuumatsu', 'まつ'),
     ('寺', 'temple', 'てら'),
-    ('菓', 'wagashi', 'か'),
+    ('菓', 'wagashi', 'が'),
     ('両', 'ryoushin', 'りょう'),
     ('力', 'chikara', 'ちから'),
     ('幸', 'shiawase', 'しあわ'),

@@ -271,7 +271,7 @@ kanji('全', 'semua, utuh', 'whole, all', 'ゼン', 'まった(く)')
 kanji('非', 'bukan, salah', 'non-, wrong', 'ヒ', '')
 kanji('常', 'biasa, selalu', 'usual, always', 'ジョウ', 'つね')
 kanji('逃', 'lari, kabur', 'escape', 'トウ', 'に(げる)')
-sign('非常口', 'ひじょうぐち', 'pintu darurat', 'emergency exit', 'jalan')
+sign('非常口', 'ひじょうぐち', 'pintu darurat', 'emergency exit', 'gedung')
 sign('危険', 'きけん', 'bahaya', 'danger', 'jalan')
 end_unit()
 

@@ -113,7 +113,7 @@ def s11(kanji):
         F('wakaranai', 'わからない', 'tidak mengerti', 'not understand', '分からない'),
         F('shitteiru', 'しっている', 'tahu', 'know', '知っている'),
         F('iwanai', 'いわない', 'tidak bilang', 'not say', '言わない'),
-        F('dekinai', 'できない', 'tidak bisa', 'cannot', '出来ない'),
+        F('dekinai', 'できない', 'tidak bisa', 'cannot'),
         W('monku', 'もんく', 'protes, keluhan', 'grumbling', '文句'),
         W('nanimo', 'なにも', 'apa pun (+negatif)', 'nothing (+negative)', '何も'),
         F('shinai', 'しない', 'tidak melakukan', 'not do'),
@@ -122,9 +122,9 @@ def s11(kanji):
         F('naoshiyou', 'なおしよう', 'cara memperbaiki', 'way to fix', '直しよう'),
         F('renrakushiyou', 'れんらくしよう', 'cara menghubungi', 'way to contact', '連絡しよう'),
     ], kanji)
-    s.pat('furi', 'V(た/ない)ふりをする',
+    s.pat('furi', 'V(た/ない/ている)ふりをする',
           ('Pakai 〜ふりをします untuk berpura-pura.', 'Use 〜ふりをします for pretending.'),
-          ('Pakai ふりをしました sesudah kata kerja bentuk た atau ない untuk arti "pura-pura"', 'Use ふりをしました after a た or ない form to mean "pretended"'),
+          ('Pakai ふりをしました sesudah bentuk た, ない, atau ている untuk arti "pura-pura"', 'Use ふりをしました after a た, ない, or ている form to mean "pretended"'),
           ('Pura-pura', 'Pretend'),
           ['manzai', 'geinin', 'okotta', 'wakaranai'], [
               ('{shiranai}ふりをしました', 'Saya pura-pura tidak tahu.', 'I pretended not to know.'),
@@ -228,7 +228,7 @@ def s13(kanji):
           ['okurenai', 'memo', 'ookiku', 'hikanai'], [
               ('{forget-nai}ように{memo}をします', 'Saya mencatat supaya tidak lupa.', 'I take notes so I will not forget.'),
               ('{okurenai}ように{hayaku}{leave-masu}', 'Saya berangkat lebih awal supaya tidak terlambat.', 'I leave early so I will not be late.'),
-              ('{kikoeru}ように{ookiku}{speak-masu}', 'Saya bicara keras supaya terdengar.', 'I speak up so people can hear.'),
+              ('{kikoeru}ように{ookina}{koe}で{speak-masu}', 'Saya bicara dengan suara keras supaya terdengar.', 'I speak in a loud voice so people can hear.'),
               ('{kaze-cold}を{hikanai}ように{atsugi}をします', 'Saya pakai baju tebal supaya tidak masuk angin.', 'I dress warmly so I will not catch a cold.'),
               ('{maniau-v}ように{taxi}に{ride-masu}', 'Saya naik taksi supaya keburu.', 'I take a taxi so I will make it in time.'),
           ])
@@ -271,7 +271,7 @@ def s14(kanji):
         W('ureshii', 'うれしい', 'senang', 'happy', '嬉しい'),
         W('shippai', 'しっぱい', 'kegagalan', 'failure', '失敗'),
         W('seikou', 'せいこう', 'keberhasilan', 'success', '成功'),
-        F('dekimashita', 'できました', 'berhasil, bisa', 'was able to', '出来ました'),
+        F('dekimashita', 'できました', 'berhasil, bisa', 'was able to'),
     ], kanji)
     s.pat('mono-da', 'V(た)ものだ',
           ('Pakai 〜たものです untuk mengenang kebiasaan di masa lalu.', 'Use 〜たものです to recall a past habit.'),
@@ -347,7 +347,7 @@ def s15(kanji):
           ])
     s.pat('nishitewa', 'Nにしては',
           ('Pakai Nにしては untuk hasil yang mengejutkan bila dilihat dari N.', 'Use Nにしては for a result that is surprising given N.'),
-          ('Pakai にしては sesudah kata benda untuk arti "untuk ukuran seorang"', 'Use にしては after a noun to mean "for a"'),
+          ('Pakai にしては sesudah kata benda untuk arti "untuk ukuran"', 'Use にしては after a noun to mean "for a"'),
           ('Untuk ukuran', 'For a'),
           ['shoshinsha', 'umai', 'ryuuchou'], [
               ('{foreigner}にしては、{japanese-lang}が{skilled}です', 'Untuk ukuran orang asing, bahasa Jepangnya jago.', 'For a foreigner, their Japanese is good.'),
@@ -398,7 +398,7 @@ def s16(kanji):
           ('Pakai からには sesudah bentuk た untuk arti "karena sudah"', 'Use からには after the た form to mean "now that"'),
           ('Karena sudah', 'Now that'),
           ['kimeta', 'saigo', 'yaru-v'], [
-              ('{osaka}に{kita-plain}からには、{takoyaki}を{eat-tai}です', 'Karena sudah datang ke Osaka, saya mau makan takoyaki.', 'Now that I have come to Osaka, I want to eat takoyaki.'),
+              ('{osaka}に{kita-plain}からには、{surely}{takoyaki}を{eat-masu}', 'Karena sudah datang ke Osaka, saya pasti makan takoyaki.', 'Now that I have come to Osaka, I will definitely eat takoyaki.'),
               ('{yakusokushita}からには、{keep-rule}べきです', 'Karena sudah berjanji, seharusnya ditepati.', 'Now that you have promised, you should keep it.'),
               ('{kimeta}からには、{saigo}まで{yaru-v}つもりです', 'Karena sudah memutuskan, saya mau lakukan sampai akhir.', 'Now that I have decided, I intend to see it through.'),
               ('{japan}に{kita-plain}からには、{japanese-lang}を{benkyou}します', 'Karena sudah datang ke Jepang, saya belajar bahasa Jepang.', 'Now that I have come to Japan, I will study Japanese.'),

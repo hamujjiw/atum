@@ -4,7 +4,15 @@
 Tema: hari terakhir di Kobe sebelum pindah ke Osaka. Tag butirnya dihitung dari kalimat jawaban lewat kamus Paw
 (n3/kegiatan_osaka.py), jadi hanya kata, pola, dan kanji yang sudah diajarkan sampai Paw 84 yang boleh muncul.
 """
+import core
 from n4.common import text
+
+# Tag homofon palsu dari pemotong kamus (mis. わけ -> 分ける, くらい -> 暗い, にとって -> 取る).
+_HOMOPHONE_DROPS = (
+    ({'wake-da', 'wake-ganai', 'wake-ni-wa-ikanai'}, '分け', 'vocab:wakemasu'),
+    ({'kurai'}, '暗', 'vocab:paw-37:dark-a'),
+    ({'nitotte'}, '取', 'vocab:torimasu'),
+)
 
 TICKET_ID = 'tiket-osaka'
 TICKET_PASS_SCORE = 0.85
@@ -39,7 +47,7 @@ SPEC = [
       'ときどき、あたまがいたくなることにしました。'],
      'ときどき、あたまがいたくなることがあります。', ['koto-ga-aru']),
     ('L04', S3, ['K3'], 'Dari dapur tercium bau enak. Beri tahu temanmu:',
-     ['いいにおいがします。', 'いいにおいを見ます。', 'いいにおいがききます。'],
+     ['いいにおいがします。', 'いいにおいが見えます。', 'いいにおいを聞きます。'],
      'いいにおいがします。', ['ga-suru']),
     ('L04', S3, ['K3'], 'Tadi cerah, lalu tiba-tiba hujan mulai turun:',
      ['きゅうに雨がふりだしました。', 'きゅうに雨がふりおわりました。', 'きゅうに雨がふるはずです。'],
@@ -63,7 +71,7 @@ SPEC = [
      ['毎朝、さんぽすることにしています。', '毎朝、さんぽすることになりました。', '毎朝、さんぽしたことがあります。'],
      '毎朝、さんぽすることにしています。', ['koto-ni-shiteiru']),
     ('L04', S6, ['K4'], 'Nabe sudah matang. Ajak teman makan sebelum dingin:',
-     ['さめないうちに食べましょう。', 'さめたうちに食べましょう。', 'さめないあいだに食べました。'],
+     ['さめないうちに食べましょう。', 'さめてから食べましょう。', 'さめないあいだに食べました。'],
      'さめないうちに食べましょう。', ['uchi-ni']),
     ('L04', S6, ['K4'], 'Kamu menyesal dulu kurang belajar:',
      ['もっとべんきょうすればよかったです。', 'もっとべんきょうしたらいいです。', 'もっとべんきょうするはずです。'],
@@ -73,10 +81,33 @@ SPEC = [
       'やくそくしたから、ともだちは来ました。'],
      'やくそくしたのに、ともだちは来ませんでした。', ['noni-padahal']),
     ('L07', S6, ['K1'], 'Tulis ke Atum: "Saya memutuskan pindah ke Osaka."',
-     ['おおさかにひっこすことにしました', 'おおさかへひっこすことにしました'], None, ['koto-ni-suru']),
+     [
+         'おおさかにひっこすことにしました',
+         'おおさかへひっこすことにしました',
+         '大阪に引っ越すことにしました',
+         '大阪へ引っ越すことにしました',
+         '大阪にひっこすことにしました',
+         '大阪へひっこすことにしました',
+         'おおさかに引っ越すことにしました',
+         'おおさかへ引っ越すことにしました',
+         '大阪に引越すことにしました',
+         '大阪へ引越すことにしました',
+     ], None, ['koto-ni-suru']),
     ('L07', S6, ['K4'], 'Di peron, kabari Atum: "Semoga kita bisa bertemu lagi di Osaka."',
-     ['またおおさかであえるといいですね', 'おおさかでまたあえるといいですね', 'またおおさかであえるといいです'],
-     None, ['to-ii']),
+     [
+         'またおおさかであえるといいですね',
+         'おおさかでまたあえるといいですね',
+         'またおおさかであえるといいです',
+         'また大阪で会えるといいですね',
+         'また大阪で会えるといいです',
+         '大阪でまた会えるといいですね',
+         '大阪でまた会えるといいです',
+         'また、大阪で会えるといいですね',
+         'また、おおさかであえるといいですね',
+         '大阪で、また会えるといいですね',
+         'また大阪であえるといいですね',
+         'またおおさかで会えるといいですね',
+     ], None, ['to-ii']),
 ]
 
 
@@ -86,33 +117,75 @@ def build_ticket_osaka(kamus):
                         text('Hari Terakhir di Kobe sebelum Pindah ke Osaka', 'Last Day in Kobe before Moving to Osaka'))
 
 
-def build_ticket(kamus, spec, limit, prefix, ticket_id, from_city, to_city, pass_score, title, theme):
+def _expand_accept(variants):
+    """Sertakan versi tanpa koma internal (、) agar pengetikan dengan atau tanpa koma sama-sama diterima."""
+    out = []
+    for variant in variants:
+        if variant not in out:
+            out.append(variant)
+        if '、' in variant:
+            stripped = variant.replace('、', '')
+            if stripped not in out:
+                out.append(stripped)
+    return out
+
+
+def _clean_items(qid, canonical, pats, items, item_fixes=None):
+    pat_set = set(pats)
+    drop = set()
+    add = []
+    for required_pats, keep_kanji, bad_item in _HOMOPHONE_DROPS:
+        if (pat_set & required_pats) and keep_kanji not in canonical:
+            drop.add(bad_item)
+    if item_fixes and qid in item_fixes:
+        q_drop, q_add = item_fixes[qid]
+        drop.update(q_drop)
+        add.extend(q_add)
+    return list(dict.fromkeys([item for item in items if item not in drop] + add))
+
+
+def build_ticket(kamus, spec, limit, prefix, ticket_id, from_city, to_city, pass_score, title, theme,
+                 names=(), item_fixes=None):
     """Tes tiket kota tanpa unit lama: tag butir dihitung dari kalimat jawaban lewat kamus Paw sampai Paw `limit`."""
     questions = []
     with kamus.active():
-        for n, (kind, section, can_do, prompt, choices, answer, pats) in enumerate(spec, 1):
-            qid = f'{prefix}-{n:02d}'
-            base = {'id': qid, 'type': kind}
-            if kind == 'L04':
-                for choice in choices:
-                    kamus.check(qid, choice, limit)
-                items, _ = kamus.check(qid, answer, limit, pats)
-                q = {**base, 'instruction': 'Pilih kalimat yang pas', 'prompt': {'id': prompt}, 'choices': choices,
-                     'answer': answer, 'contextual': True}
-            elif kind == 'L09':
-                before, after, options = choices
-                for option in options:
-                    kamus.check(qid, before + option + after, limit)
-                items, _ = kamus.check(qid, before + answer + after, limit, pats)
-                q = {**base, 'prompt': {'id': prompt, 'before': before, 'after': after}, 'choices': options,
-                     'answer': answer, 'contextual': False}
-            else:
-                for accept in choices:
-                    kamus.check(qid, accept, limit)
-                items, _ = kamus.check(qid, choices[0], limit, pats)
-                q = {**base, 'prompt': {'id': prompt}, 'accept': choices, 'contextual': True}
-            q.update({'items': items, 'bare': True, 'section': section, 'canDo': can_do})
-            questions.append(q)
+        added_names = []
+        for jp, kana, romaji in names:
+            if jp not in core.DICT:
+                core.DICT[jp] = {'kana': kana, 'romaji': romaji.lower(), 'meaning': romaji, 'en': romaji,
+                                 'item': None, 'pos': 'name', 'form': 'base', 'gloss': False}
+                added_names.append(jp)
+        try:
+            for n, (kind, section, can_do, prompt, choices, answer, pats) in enumerate(spec, 1):
+                qid = f'{prefix}-{n:02d}'
+                base = {'id': qid, 'type': kind}
+                if kind == 'L04':
+                    for choice in choices:
+                        kamus.check(qid, choice, limit)
+                    canonical = answer
+                    items, _ = kamus.check(qid, canonical, limit, pats)
+                    q = {**base, 'instruction': 'Pilih kalimat yang pas', 'prompt': {'id': prompt}, 'choices': choices,
+                         'answer': answer, 'contextual': True}
+                elif kind == 'L09':
+                    before, after, options = choices
+                    for option in options:
+                        kamus.check(qid, before + option + after, limit)
+                    canonical = before + answer + after
+                    items, _ = kamus.check(qid, canonical, limit, pats)
+                    q = {**base, 'prompt': {'id': prompt, 'before': before, 'after': after}, 'choices': options,
+                         'answer': answer, 'contextual': False}
+                else:
+                    # Hanya jawaban contoh utama (choices[0]) yang wajib memakai kanji Paw <= limit;
+                    # varian accept lain (mis. ketikan kanji alami dari IME) tetap diterima penilai.
+                    canonical = choices[0]
+                    items, _ = kamus.check(qid, canonical, limit, pats)
+                    q = {**base, 'prompt': {'id': prompt}, 'accept': _expand_accept(choices), 'contextual': True}
+                q.update({'items': _clean_items(qid, canonical, pats, items, item_fixes),
+                          'bare': True, 'section': section, 'canDo': can_do})
+                questions.append(q)
+        finally:
+            for jp in added_names:
+                del core.DICT[jp]
     return {
         'id': ticket_id,
         'fromCity': from_city,

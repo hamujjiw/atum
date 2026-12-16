@@ -171,7 +171,7 @@ def build_ticket_kobe():
             'から、傘を忘れないでね。',
             ['かもしれません', 'はずです', 'ところです'],
             'かもしれません',
-            ['pattern:kamoshiremasen', 'kanji:忘', 'kanji:晴', 'vocab:forget-v'],
+            ['pattern:kamoshiremasen', 'kanji:忘', 'kanji:雨', 'kanji:降', 'vocab:forget-v'],
         ),
 
         # === Bagian 3: Rute & Usaha (Soal 7-9 · Can-do O2, O6) ===
@@ -208,7 +208,7 @@ def build_ticket_kobe():
             'tk-09',
             '3. Rute & Usaha',
             ['O2', 'O6'],
-            'Saya menabung demi perjalanan berikutnya ke Kobe, dan sekarang sudah bisa membaca banyak kanji.',
+            'Saya menabung demi perjalanan berikutnya ke Kobe.',
             '次の旅行の',
             '、毎日貯金しています。',
             ['ために', 'のに', 'そうに'],
@@ -239,8 +239,8 @@ def build_ticket_kobe():
             'Koper oleh-olehmu ternyata terlalu berat untuk dibawa naik tangga, jadi kamu memilih kotak kibidango yang mudah dijinjing:',
             [
                 'この箱は重すぎますから、持ちやすい方にします。',
-                'この箱は重くても、持ちにくいです。',
-                'この箱は重いらしいので、食べます。',
+                'この箱は重すぎるので、持ちにくい方にします。',
+                'この箱は軽すぎますから、重い方にします。',
             ],
             'この箱は重すぎますから、持ちやすい方にします。',
             ['pattern:sugimasu', 'pattern:yasui-nikui', 'kanji:重', 'kanji:軽', 'vocab:mochiyasui'],
@@ -253,8 +253,8 @@ def build_ticket_kobe():
             'Menurut prakiraan cuaca dan kabar warga yang kamu dengar, malam ini ada festival di dekat Kastel Okayama dan sepertinya cuaca akan cerah:',
             [
                 '天気予報によると、今夜はお祭りがあって、晴れるそうです。',
-                '天気予報によると、今夜はお祭りがありすぎます。',
-                '天気予報によると、今夜はお祭りに行かせます。',
+                '天気予報によると、今夜はお祭りがあって、雨が降るそうです。',
+                '天気予報によると、今夜はお祭りがないそうです。',
             ],
             '天気予報によると、今夜はお祭りがあって、晴れるそうです。',
             ['pattern:sou-denbun', 'kanji:祭', 'kanji:予', 'kanji:報', 'vocab:tenkiyohou', 'vocab:matsuri'],
@@ -269,8 +269,8 @@ def build_ticket_kobe():
             'Sepulang kerja paruh waktu di kedai Okayama, kamu kehujanan di jalan karena tidak membawa payung. Kamu bercerita kepada temanmu:',
             [
                 '帰る途中で雨に降られてしまいました。',
-                '帰る途中で雨が降らせました。',
-                '帰る途中で雨を降っておきました。',
+                '帰る途中で雨が降りそうでした。',
+                '帰る途中で雨が降ったそうです。',
             ],
             '帰る途中で雨に降られてしまいました。',
             ['pattern:ukemi-meiwaku', 'kanji:帰', 'vocab:furaremashita'],
@@ -283,8 +283,8 @@ def build_ticket_kobe():
             'Kamu sangat senang karena hari ini dipuji oleh manajer toko atas kerja kerasmu melayani tamu:',
             [
                 '今日、店長に褒められました。',
-                '今日、店長を褒めさせました。',
-                '今日、店長に褒めておきました。',
+                '今日、店長を褒めました。',
+                '今日、店長を褒めておきました。',
             ],
             '今日、店長に褒められました。',
             ['pattern:ukemi', 'kanji:褒', 'kanji:働', 'vocab:tenchou', 'vocab:homeraremashita'],
@@ -341,6 +341,8 @@ def build_ticket_kobe():
             [
                 'おにもつをおもちします',
                 'お荷物をお持ちします',
+                'おにもつをお持ちします',
+                'お荷物をおもちします',
                 'にもつをおもちします',
                 '荷物をお持ちします',
             ],

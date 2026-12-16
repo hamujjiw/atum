@@ -61,17 +61,17 @@ BOOK = Book(
     },
     dialog={
         'title': 'Hari sial dan rencana ke Kastil Nagoya',
-        'intro': 'Kenji mengeluh soal cuaca dan kereta yang terlambat, lalu Yuki menyemangatinya dengan cerita tentang Kastil Nagoya.',
+        'intro': 'Kenji dan Yuki saling mengeluh soal hari sial, lalu Yuki menyemangatinya dengan cerita tentang Kastil Nagoya.',
         'lines': [
             ('Kenji', '急いでいるひにかぎって電車が遅れました'),
-            ('Kenji', 'かさを忘れたひにかぎって雨が降る'),
+            ('Yuki', 'かさを忘れたひにかぎって雨が降る'),
             ('Kenji', '休みのひにかぎって天気が悪いです'),
+            ('Yuki', '明日晴れるといいですね'),
             ('Yuki', '名古屋城はにほんじんにかぎらず外国人にも人気があります'),
-            ('Yuki', 'しゃちほこは名古屋城にかぎらず他のお城にもあります'),
         ],
         'questions': [
-            ask('Kejadian sial apa saja yang dikeluhkan Kenji dengan 〜にかぎって?', 'Kereta telat pas buru-buru, hujan pas lupa payung, dan cuaca buruk pas hari libur.'),
-            ask('Apakah shachihoko hanya ada di Kastil Nagoya?', 'Tidak, shachihoko juga ada di kastil-kastil lain (他のお城にもあります).'),
+            ask('Kejadian sial apa saja yang diceritakan Kenji dan Yuki dengan 〜にかぎって?', 'Kereta telat pas buru-buru, hujan pas lupa payung, dan cuaca buruk pas hari libur.'),
+            ask('Bagi siapa saja Kastil Nagoya populer menurut Yuki?', 'Bukan hanya bagi orang Jepang, tetapi juga orang asing (にほんじんにかぎらず外国人にも人気があります).'),
         ],
     },
     culture=[

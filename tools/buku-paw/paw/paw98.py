@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N3: 不 用 度 以 界',
     ],
     warmup=[
-        fill('うめだの駅に着いたばかりです', '着いた', lead='Lengkapi:', hint='tiba (lampau)'),
+        fill('おおさかに引っ越したばかりです', '引っ越した', lead='Lengkapi:', hint='pindah (lampau)'),
         fill('社員はせいふくを着ることになっています', '着る', lead='Lengkapi:', hint='memakai'),
         fill('ごみは朝出すことになっています', '出す', lead='Lengkapi:', hint='membuang / mengeluarkan'),
     ],

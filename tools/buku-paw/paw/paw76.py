@@ -74,22 +74,21 @@ BOOK = Book(
         'title': 'Saling pinjam alat dengan tetangga sebelah',
         'intro': 'Rina mulai akrab dengan tetangganya di apartemen Kobe dan saling meminjam perkakas rumah.',
         'lines': [
+            ('Rina', 'ちょっと手伝ってくれない'),
+            ('Tetangga', 'どうしたんですか'),
             ('Rina', 'かさを貸してほしいです'),
             ('Rina', 'どうぐを貸してほしいです'),
-            ('Rina', 'はしごを貸してくれない'),
             ('Tetangga', '夜は電話しないでほしいです'),
-            ('Tetangga', 'もえるごみは月曜日に出すようにしてください'),
         ],
         'questions': [
-            ask('Tiga barang apa yang ingin dipinjam Rina?', 'Payung (かさ), perkakas/alat (どうぐ), dan tangga lipat (はしご).'),
+            ask('Dua barang apa yang ingin dipinjam Rina?', 'Payung (かさ) dan perkakas/alat (どうぐ).'),
             ask('Apa harapan tetangga kepada Rina pada malam hari?', 'Agar Rina tidak menelepon di malam hari (夜は電話しないでほしいです).'),
-            ask('Pengingat apa yang juga disampaikan tetangga di akhir?', 'Mengeluarkan sampah yang bisa dibakar pada hari Senin.'),
         ],
     },
     culture=[
         (
             'おすそわけ, おかえし, dan semangat おたがいさま',
-            'Saat mendapat banyak buah atau oleh-oleh, warga Jepang sering berbagi ke 隣 (tetangga sebelah) — tradisi '
+            'Saat mendapat banyak buah atau oleh-oleh, warga Jepang sering berbagi ke 隣 (tetangga sebelah), tradisi '
             'ini disebut おすそわけ. Bila teman merasa sungkan (もうしわけない), balasan hangatnya adalah おたがいさま ("kita saling bantu kok").',
         ),
         (

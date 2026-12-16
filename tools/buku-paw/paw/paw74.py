@@ -73,16 +73,17 @@ BOOK = Book(
     },
     dialog={
         'title': 'Membiasakan diri dengan aturan kota baru',
-        'intro': 'Setelah pindah ke apartemen baru di Kobe, Rina bercerita kepada Tanaka tentang kebiasaan barunya.',
+        'intro': 'Rina dan Tanaka saling berbagi rencana pindah serta kebiasaan baru di Kobe.',
         'lines': [
-            ('Rina', '駅から近いしんきょに住むことにしました'),
-            ('Rina', '大家さんとけいやくすることになりました'),
-            ('Rina', '毎朝ごみを出すようにしています'),
+            ('Rina', 'らいしゅうひっこす予定です'),
+            ('Tanaka', 'そうなんですか'),
+            ('Rina', 'しんきょでは毎日じすいする予定です'),
+            ('Tanaka', '毎朝ごみを出すようにしています'),
             ('Rina', '町の決まりを守るようにしています'),
         ],
         'questions': [
-            ask('Apa dua kebiasaan baru yang berusaha dijalankan Rina di tempat tinggal barunya?', 'Mengeluarkan sampah setiap pagi (毎朝ごみを出すようにしています) dan menaati peraturan kota (町の決まりを守るようにしています).'),
-            ask('Dari pola ようにしています, kesan apa yang muncul soal sikap Rina?', 'Ia bersungguh-sungguh berusaha menjaga disiplin sebagai warga baru di lingkungannya.'),
+            ask('Apa dua rencana Rina yang memakai pola 予定です?', 'Pindah minggu depan (らいしゅうひっこす予定です) dan masak sendiri setiap hari di rumah baru (毎日じすいする予定です).'),
+            ask('Kebiasaan baik apa yang berusaha dijalankan Tanaka dan Rina?', 'Tanaka berusaha mengeluarkan sampah setiap pagi (毎朝ごみを出すようにしています), dan Rina berusaha menaati peraturan kota (町の決まりを守るようにしています).'),
         ],
     },
     culture=[

@@ -26,14 +26,14 @@ BOOK = Book(
             'Nむき: cocok / pas untuk N',
             'N (kelompok pengguna) + むきです',
             examples=['このコースは徒歩の観光客むきです'],
-            body='Gunakan *Nむき* untuk menilai bahwa sifat suatu tempat, rute, atau restoran secara alami *cocok* bagi kelompok N ("rute ini cocok untuk turis pejalan kaki", "restoran di Menara TV cocok untuk turis").',
+            body='Gunakan *Nむき* untuk menilai bahwa sifat suatu tempat, rute, atau benda secara alami *cocok* bagi kelompok N ("rute ini cocok untuk turis pejalan kaki").',
             tips=[
-                'Bedakan N向け (dibuat khusus dengan niat untuk N) dengan Nむき (sifatnya kebetulan cocok/sesuai untuk N).',
+                'Bedakan N向け (むけ, sengaja dibuat atau dirancang khusus untuk target N, misalnya acara TV atau buku) dengan Nむき (sifatnya secara alami cocok atau sesuai untuk N).',
             ],
             exercise=[
                 fill('このコースは徒歩の観光客むきです', 'むき', hint='cocok untuk'),
                 order('このコースは徒歩の観光客むきです', ['このコースは', '徒歩の', '観光客むき', 'です']),
-                write('Tulis: "Restoran di Menara TV cocok untuk turis."', 'テレビとうのレストランは観光客むきです'),
+                write('Tulis: "Rute ini cocok untuk turis yang jalan kaki."', 'このコースは徒歩の観光客むきです'),
             ],
         ),
         Pattern(

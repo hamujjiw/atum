@@ -29,7 +29,7 @@ BOOK = Book(
             examples=[
                 'どうぞ、こちらの席にお座りください',
                 'フロントでしょうしょうお待ちください',
-                'ゆかたでおんせんにお入りください',
+                'かしこまりました、チェックインの案内をごらんください',
             ],
             body='Saat mempersilakan tamu duduk, masuk, atau menunggu di kafe dan penginapan, bentuk 〜てください biasa '
                  'masih kurang formal. Gantilah menjadi *お + pangkal ます + ください* (*座って → お座りください*, '
@@ -40,7 +40,7 @@ BOOK = Book(
             exercise=[
                 fill('どうぞ、こちらの席にお座りください', 'お座りください', hint='silakan duduk (hormat)'),
                 fill('フロントでしょうしょうお待ちください', 'お待ちください', hint='mohon tunggu (hormat)'),
-                fill('ゆかたでおんせんにお入りください', 'お入りください', hint='silakan masuk (hormat)'),
+                fill('かしこまりました、チェックインの案内をごらんください', 'ごらんください', hint='silakan lihat (hormat)'),
             ],
         ),
         Pattern(
@@ -54,7 +54,7 @@ BOOK = Book(
                  'buat bentuk hormat teratur dengan mengapit pangkal ます memakai *お〜になります*: '
                  '*帰ります → お帰りになります*, *読みます → およみになります*, *休む → おやすみになります*.',
             tips=[
-                'お〜になります hanya dipakai untuk tindakan tamu, guru, atau atasan — bukan untuk diri sendiri.',
+                'お〜になります hanya dipakai untuk tindakan tamu, guru, atau atasan, bukan untuk diri sendiri.',
             ],
             exercise=[
                 fill('朝食のあと、お客様はチェックアウトしてお帰りになります', 'お帰りになります', hint='pulang (hormat)'),
@@ -70,17 +70,18 @@ BOOK = Book(
         '様': [('お客様', 'おきゃくさま', 'tamu, pelanggan (hormat)')],
     },
     dialog={
-        'title': 'Menyambut tamu di penginapan dan ruang teh',
-        'intro': 'Staf penginapan di Okayama melayani tamu mulai dari meja resepsionis sampai persiapan check-out.',
+        'title': 'Menyambut tamu di penginapan',
+        'intro': 'Staf penginapan di Okayama melayani Rina di meja resepsionis saat check-in dan mencatat jadwal kepulangan direktur.',
         'lines': [
             ('Staf', 'フロントでしょうしょうお待ちください'),
+            ('Rina', 'ここに座ってもいいですか'),
             ('Staf', 'どうぞ、こちらの席にお座りください'),
-            ('Staf', 'ざぶとんにお座りください、きびだんごをめしあがりますか'),
-            ('Rina', '朝食のあと、お客様はチェックアウトしてお帰りになります'),
+            ('Rina', 'しゃちょうは明日お帰りになります'),
+            ('Staf', 'かしこまりました、チェックインの案内をごらんください'),
         ],
         'questions': [
-            ask('Di mana tamu diminta menunggu dan camilan apa yang ditawarkan?', 'Menunggu sebentar di meja resepsionis (フロント), lalu ditawarkan きびだんご.'),
-            ask('Kapan tamu akan melakukan check-out lalu pulang?', 'Setelah sarapan (朝食のあと).'),
+            ask('Di mana tamu diminta menunggu di awal?', 'Sebentar di meja resepsionis (フロント).'),
+            ask('Kapan Pak Direktur akan pulang menurut Rina?', 'Besok (明日お帰りになります).'),
         ],
     },
     culture=[
@@ -91,7 +92,7 @@ BOOK = Book(
         ),
         (
             'Cara mengenakan ゆかた menuju おんせん',
-            'Saat menginap di 旅館, tamu boleh memakai ゆかた untuk bersantai atau pergi ke pemandian air panas. '
+            'Saat menginap di 旅館, tamu boleh memakai ゆかた untuk bersantai atau berjalan menuju ruang ganti pemandian air panas (saat masuk kolam, ゆかた tetap dilepas). '
             'Selalu lipat sisi kiri ゆかた di atas sisi kanan (kanan di atas kiri hanya dipakai untuk jenazah di Jepang).',
         ),
     ],

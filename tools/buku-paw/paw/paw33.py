@@ -61,13 +61,14 @@ BOOK = Book(
             ('Rina', '出口はどこですか'),
             ('Petugas', 'このドアをおしてください'),
             ('Petugas', '東口を出て、右にまがってください'),
+            ('Rina', 'ここに入ってもいいですか'),
+            ('Petugas', 'いいえ、だめです'),
             ('Petugas', 'まっすぐ行って、こうさてんを右にまがってください'),
-            ('Petugas', 'しんごうを渡って、左にまがってください'),
         ],
         'questions': [
             ask('Dari pintu mana Rina diminta keluar?', 'Dari pintu timur (東口).'),
+            ask('Apakah Rina boleh masuk ke tempat yang ia tanyakan?', 'Tidak boleh (いいえ、だめです).'),
             ask('Setelah jalan lurus sampai persimpangan, Rina harus belok ke mana?', 'Belok ke kanan (右).'),
-            ask('Apa yang harus dilakukan setelah menyeberang di lampu lalu lintas?', 'Belok ke kiri (左).'),
         ],
     },
     culture=[

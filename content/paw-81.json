@@ -13,7 +13,9 @@
         "id": "rasa menggigil",
         "en": "chills"
       },
-      "spellings": ["寒気"]
+      "spellings": [
+        "寒気"
+      ]
     },
     {
       "key": "memai",
@@ -30,7 +32,9 @@
         "id": "rasa mual",
         "en": "nausea"
       },
-      "spellings": ["吐き気"]
+      "spellings": [
+        "吐き気"
+      ]
     },
     {
       "key": "nioi",
@@ -39,7 +43,9 @@
         "id": "bau",
         "en": "smell"
       },
-      "spellings": ["匂い"]
+      "spellings": [
+        "匂い"
+      ]
     },
     {
       "key": "zukizuki",
@@ -56,7 +62,9 @@
         "id": "gatal",
         "en": "itchy"
       },
-      "spellings": ["痒い"]
+      "spellings": [
+        "痒い"
+      ]
     },
     {
       "key": "yakkyoku",
@@ -65,7 +73,9 @@
         "id": "apotek",
         "en": "pharmacy"
       },
-      "spellings": ["薬局"]
+      "spellings": [
+        "薬局"
+      ]
     },
     {
       "key": "shohousen",
@@ -74,7 +84,9 @@
         "id": "resep obat",
         "en": "prescription"
       },
-      "spellings": ["処方箋"]
+      "spellings": [
+        "処方箋"
+      ]
     },
     {
       "key": "tabenaide",
@@ -119,7 +131,9 @@
         "id": "kartu periksa klinik",
         "en": "patient card"
       },
-      "spellings": ["診察券"]
+      "spellings": [
+        "診察券"
+      ]
     }
   ],
   "carriers": [
@@ -139,7 +153,15 @@
       "char": "景",
       "word": "scenery",
       "jp": "景色",
-      "reading": "け"
+      "reading": "け",
+      "example": {
+        "jp": "夜景",
+        "kana": "やけい",
+        "meaning": {
+          "id": "pemandangan malam",
+          "en": "night view"
+        }
+      }
     },
     {
       "char": "登",
@@ -173,13 +195,24 @@
       },
       "cards": [
         {
-          "words": ["samuke", "nioi"]
+          "words": [
+            "samuke",
+            "nioi"
+          ]
         },
         {
-          "words": ["memai", "hakike", "zukizuki"]
+          "words": [
+            "memai",
+            "hakike",
+            "zukizuki"
+          ]
         },
         {
-          "words": ["kayui", "yakkyoku", "shohousen"]
+          "words": [
+            "kayui",
+            "yakkyoku",
+            "shohousen"
+          ]
         },
         {
           "pattern": "ga-suru",
@@ -191,7 +224,9 @@
           "examples": [
             {
               "pattern": "ga-suru",
-              "words": ["samuke"],
+              "words": [
+                "samuke"
+              ],
               "jp": "寒気がします",
               "meaning": {
                 "id": "Saya merasa menggigil.",
@@ -200,7 +235,10 @@
             },
             {
               "pattern": "ga-suru",
-              "words": ["medicine", "nioi"],
+              "words": [
+                "medicine",
+                "nioi"
+              ],
               "jp": "薬のにおいがします",
               "meaning": {
                 "id": "Tercium bau obat.",
@@ -223,9 +261,13 @@
             "id": "Katakan: saya merasa pusing.",
             "en": "Say: I feel dizzy."
           },
-          "accept": ["^(?:めまい)がします$"],
+          "accept": [
+            "^(?:めまい)がします$"
+          ],
           "example": "めまいがします",
-          "words": ["memai"]
+          "words": [
+            "memai"
+          ]
         },
         {
           "key": "s2-write-nioi",
@@ -235,19 +277,31 @@
             "id": "Katakan: tercium bau obat.",
             "en": "Say: it smells like medicine."
           },
-          "accept": ["^(?:くすり|薬)の(?:におい|匂い)がします$"],
+          "accept": [
+            "^(?:くすり|薬)の(?:におい|匂い)がします$"
+          ],
           "example": "薬のにおいがします",
-          "words": ["medicine", "nioi"]
+          "words": [
+            "medicine",
+            "nioi"
+          ]
         },
         {
           "key": "s2-match-feel",
           "kind": "match",
-          "words": ["samuke", "memai", "hakike", "nioi"]
+          "words": [
+            "samuke",
+            "memai",
+            "hakike",
+            "nioi"
+          ]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["samuke"],
+          "words": [
+            "samuke"
+          ],
           "jp": "寒気",
           "choices": [
             {
@@ -269,7 +323,9 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["nioi"],
+          "words": [
+            "nioi"
+          ],
           "jp": "におい",
           "choices": [
             {
@@ -291,37 +347,66 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kanki"],
+          "words": [
+            "kanki"
+          ],
           "meaning": {
             "id": "ganti udara",
             "en": "airing out"
           },
-          "choices": ["かんき", "におい", "待合室"],
+          "choices": [
+            "かんき",
+            "におい",
+            "待合室"
+          ],
           "answer": 0,
           "key": "one-05-l04"
         },
         {
           "key": "one-06-l05",
           "kind": "match",
-          "words": ["yutanpo", "atsugi", "hiekomu", "tsuketeimasu"]
+          "words": [
+            "yutanpo",
+            "atsugi",
+            "hiekomu",
+            "tsuketeimasu"
+          ]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["night", "aida", "zutto", "danbou", "tsuketeimasu"],
+          "words": [
+            "night",
+            "aida",
+            "zutto",
+            "danbou",
+            "tsuketeimasu"
+          ],
           "trains": "aida",
           "meaning": {
             "id": "Sepanjang malam saya terus menyalakan pemanas.",
             "en": "I keep the heater on all night."
           },
-          "tokens": ["夜", "の", "間", "ずっと", "だんぼう", "を", "つけています"],
-          "distractors": ["ようにしてください"],
+          "tokens": [
+            "夜",
+            "の",
+            "間",
+            "ずっと",
+            "だんぼう",
+            "を",
+            "つけています"
+          ],
+          "distractors": [
+            "ようにしてください"
+          ],
           "key": "one-07-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["samuke"],
+          "words": [
+            "samuke"
+          ],
           "trains": "ga-suru",
           "meaning": {
             "id": "Saya merasa menggigil.",
@@ -329,39 +414,61 @@
           },
           "before": "寒気",
           "after": "",
-          "choices": ["がします", "をします", "がなります"],
+          "choices": [
+            "がします",
+            "をします",
+            "がなります"
+          ],
           "answer": 0,
           "key": "one-08-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["samuke"],
+          "words": [
+            "samuke"
+          ],
           "meaning": {
             "id": "rasa menggigil",
             "en": "chills"
           },
-          "choices": ["寒気", "におい", "もんしんひょう"],
+          "choices": [
+            "寒気",
+            "におい",
+            "もんしんひょう"
+          ],
           "answer": 0,
           "key": "one-02-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["medicine", "nioi"],
+          "words": [
+            "medicine",
+            "nioi"
+          ],
           "trains": "ga-suru",
           "meaning": {
             "id": "Tercium bau obat.",
             "en": "It smells like medicine."
           },
-          "tokens": ["薬", "の", "におい", "がします"],
-          "distractors": ["分別する"],
+          "tokens": [
+            "薬",
+            "の",
+            "におい",
+            "がします"
+          ],
+          "distractors": [
+            "分別する"
+          ],
           "key": "one-04-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nioi"],
+          "words": [
+            "nioi"
+          ],
           "jp": "におい",
           "choices": [
             {
@@ -383,7 +490,13 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["neteiru", "aida", "zutto", "kashitsuki", "tsuketeimasu"],
+          "words": [
+            "neteiru",
+            "aida",
+            "zutto",
+            "kashitsuki",
+            "tsuketeimasu"
+          ],
           "trains": "aida",
           "meaning": {
             "id": "Selama tidur, saya terus menyalakan pelembap udara.",
@@ -391,14 +504,20 @@
           },
           "before": "ねている",
           "after": "ずっとかしつきをつけています",
-          "choices": ["あいだ", "まえ", "あと"],
+          "choices": [
+            "あいだ",
+            "まえ",
+            "あと"
+          ],
           "answer": 0,
           "key": "one-13-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kanki"],
+          "words": [
+            "kanki"
+          ],
           "jp": "かんき",
           "choices": [
             {
@@ -420,7 +539,9 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["memai"],
+          "words": [
+            "memai"
+          ],
           "jp": "めまい",
           "choices": [
             {
@@ -442,7 +563,9 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hakike"],
+          "words": [
+            "hakike"
+          ],
           "jp": "はきけ",
           "choices": [
             {
@@ -464,7 +587,9 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["zukizuki"],
+          "words": [
+            "zukizuki"
+          ],
           "jp": "ずきずき",
           "choices": [
             {
@@ -486,7 +611,9 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["samuke"],
+          "words": [
+            "samuke"
+          ],
           "trains": "ga-suru",
           "jp": "寒気がします",
           "meaning": {
@@ -504,45 +631,84 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["winter", "aida", "zutto", "eakon", "tsuketeimasu"],
+          "words": [
+            "winter",
+            "aida",
+            "zutto",
+            "eakon",
+            "tsuketeimasu"
+          ],
           "trains": "aida",
           "meaning": {
-            "id": "Sepanjang musim dingin saya terus menyalakan AC.",
+            "id": "Sepanjang musim dingin saya terus menyalakan AC (pemanas).",
             "en": "I keep the air conditioner on all winter."
           },
-          "tokens": ["冬", "の", "間", "ずっと", "エアコン", "を", "つけています"],
-          "distractors": ["ずきずき"],
+          "tokens": [
+            "冬",
+            "の",
+            "間",
+            "ずっと",
+            "エアコン",
+            "を",
+            "つけています"
+          ],
+          "distractors": [
+            "ずきずき"
+          ],
           "key": "one-36-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["zukizuki"],
+          "words": [
+            "zukizuki"
+          ],
           "meaning": {
             "id": "berdenyut (nyeri)",
             "en": "throbbing (pain)"
           },
-          "choices": ["ずきずき", "はきけ", "におい"],
+          "choices": [
+            "ずきずき",
+            "はきけ",
+            "におい"
+          ],
           "answer": 0,
           "key": "one-35-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["neteiru", "aida", "zutto", "kashitsuki", "tsuketeimasu"],
+          "words": [
+            "neteiru",
+            "aida",
+            "zutto",
+            "kashitsuki",
+            "tsuketeimasu"
+          ],
           "trains": "aida",
           "meaning": {
             "id": "Selama tidur, saya terus menyalakan pelembap udara.",
             "en": "I keep the humidifier on the whole time I sleep."
           },
-          "tokens": ["ねている", "間", "ずっと", "かしつき", "を", "つけています"],
-          "distractors": ["はきけ"],
+          "tokens": [
+            "ねている",
+            "間",
+            "ずっと",
+            "かしつき",
+            "を",
+            "つけています"
+          ],
+          "distractors": [
+            "はきけ"
+          ],
           "key": "one-38-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yakkyoku"],
+          "words": [
+            "yakkyoku"
+          ],
           "jp": "やっきょく",
           "choices": [
             {
@@ -564,7 +730,9 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shohousen"],
+          "words": [
+            "shohousen"
+          ],
           "jp": "しょほうせん",
           "choices": [
             {
@@ -586,38 +754,75 @@
         {
           "key": "one-64-l05",
           "kind": "match",
-          "words": ["kayui", "samuke", "nioi", "memai"]
+          "words": [
+            "kayui",
+            "samuke",
+            "nioi",
+            "memai"
+          ]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["madogiwa"],
+          "words": [
+            "madogiwa"
+          ],
           "meaning": {
             "id": "dekat jendela",
             "en": "by the window"
           },
-          "choices": ["まどぎわ", "しょほうせん", "におい"],
+          "choices": [
+            "まどぎわ",
+            "しょほうせん",
+            "におい"
+          ],
           "answer": 0,
           "key": "one-81-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["night", "fever", "leave-v"],
+          "words": [
+            "night",
+            "fever",
+            "leave-v"
+          ],
           "trains": "koto-ga-aru",
           "meaning": {
             "id": "Kadang saya demam di malam hari.",
             "en": "Sometimes I get a fever at night."
           },
-          "tokens": ["夜", "に", "熱", "が", "出る", "ことがあります"],
-          "distractors": ["かゆい"],
-          "alternatives": [["熱", "が", "夜", "に", "出る", "ことがあります"]],
+          "tokens": [
+            "夜",
+            "に",
+            "熱",
+            "が",
+            "出る",
+            "ことがあります"
+          ],
+          "distractors": [
+            "かゆい"
+          ],
+          "alternatives": [
+            [
+              "熱",
+              "が",
+              "夜",
+              "に",
+              "出る",
+              "ことがあります"
+            ]
+          ],
           "key": "one-65-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["umbrella", "lend-te", "hoshii-te"],
+          "words": [
+            "umbrella",
+            "lend-te",
+            "hoshii-te"
+          ],
           "trains": "te-hoshii",
           "meaning": {
             "id": "Saya ingin kamu meminjamkan payung.",
@@ -625,14 +830,21 @@
           },
           "before": "かさを貸し",
           "after": "です",
-          "choices": ["てほしい", "たほしい", "るほしい"],
+          "choices": [
+            "てほしい",
+            "たほしい",
+            "るほしい"
+          ],
           "answer": 0,
           "key": "one-79-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["medicine", "nioi"],
+          "words": [
+            "medicine",
+            "nioi"
+          ],
           "trains": "ga-suru",
           "jp": "薬のにおいがします",
           "meaning": {
@@ -650,44 +862,68 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yakkyoku"],
+          "words": [
+            "yakkyoku"
+          ],
           "meaning": {
             "id": "apotek",
             "en": "pharmacy"
           },
-          "choices": ["やっきょく", "しょほうせん", "めまい"],
+          "choices": [
+            "やっきょく",
+            "しょほうせん",
+            "めまい"
+          ],
           "answer": 0,
           "key": "one-61-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["breakfast", "eat-nai"],
+          "words": [
+            "breakfast",
+            "eat-nai"
+          ],
           "trains": "koto-ga-aru",
           "meaning": {
             "id": "Kadang saya tidak sarapan.",
             "en": "Sometimes I skip breakfast."
           },
-          "tokens": ["朝ご飯", "を", "食べない", "ことがあります"],
-          "distractors": ["めまい"],
+          "tokens": [
+            "朝ご飯",
+            "を",
+            "食べない",
+            "ことがあります"
+          ],
+          "distractors": [
+            "めまい"
+          ],
           "key": "one-67-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shohousen"],
+          "words": [
+            "shohousen"
+          ],
           "meaning": {
             "id": "resep obat",
             "en": "prescription"
           },
-          "choices": ["しょほうせん", "やっきょく", "はきけ"],
+          "choices": [
+            "しょほうせん",
+            "やっきょく",
+            "はきけ"
+          ],
           "answer": 0,
           "key": "one-63-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hakike"],
+          "words": [
+            "hakike"
+          ],
           "trains": "ga-suru",
           "jp": "はきけがします",
           "meaning": {
@@ -705,7 +941,9 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hakike"],
+          "words": [
+            "hakike"
+          ],
           "jp": "はきけ",
           "choices": [
             {
@@ -729,7 +967,10 @@
         {
           "cards": [
             {
-              "words": ["samuke", "nioi"]
+              "words": [
+                "samuke",
+                "nioi"
+              ]
             },
             {
               "pattern": "ga-suru",
@@ -741,7 +982,9 @@
               "examples": [
                 {
                   "pattern": "ga-suru",
-                  "words": ["samuke"],
+                  "words": [
+                    "samuke"
+                  ],
                   "jp": "寒気がします",
                   "meaning": {
                     "id": "Saya merasa menggigil.",
@@ -750,7 +993,10 @@
                 },
                 {
                   "pattern": "ga-suru",
-                  "words": ["medicine", "nioi"],
+                  "words": [
+                    "medicine",
+                    "nioi"
+                  ],
                   "jp": "薬のにおいがします",
                   "meaning": {
                     "id": "Tercium bau obat.",
@@ -782,7 +1028,11 @@
         {
           "cards": [
             {
-              "words": ["memai", "hakike", "zukizuki"]
+              "words": [
+                "memai",
+                "hakike",
+                "zukizuki"
+              ]
             }
           ],
           "exercises": [
@@ -800,7 +1050,11 @@
         {
           "cards": [
             {
-              "words": ["kayui", "yakkyoku", "shohousen"]
+              "words": [
+                "kayui",
+                "yakkyoku",
+                "shohousen"
+              ]
             }
           ],
           "exercises": [
@@ -828,10 +1082,17 @@
       },
       "cards": [
         {
-          "words": ["tabenaide", "motanaide", "shinsatsuken"]
+          "words": [
+            "tabenaide",
+            "motanaide",
+            "shinsatsuken"
+          ]
         },
         {
-          "words": ["nomanaide", "sleep-mashita"]
+          "words": [
+            "nomanaide",
+            "sleep-mashita"
+          ]
         },
         {
           "pattern": "naide",
@@ -843,7 +1104,11 @@
           "examples": [
             {
               "pattern": "naide",
-              "words": ["breakfast", "tabenaide", "come-mashita"],
+              "words": [
+                "breakfast",
+                "tabenaide",
+                "come-mashita"
+              ],
               "jp": "朝ご飯をたべないで来ました",
               "meaning": {
                 "id": "Saya datang tanpa sarapan.",
@@ -852,7 +1117,11 @@
             },
             {
               "pattern": "naide",
-              "words": ["shinsatsuken", "motanaide", "come-mashita"],
+              "words": [
+                "shinsatsuken",
+                "motanaide",
+                "come-mashita"
+              ],
               "jp": "しんさつけんをもたないで来ました",
               "meaning": {
                 "id": "Saya datang tanpa membawa kartu periksa.",
@@ -873,7 +1142,11 @@
           "lines": [
             {
               "pattern": "naide",
-              "words": ["breakfast", "tabenaide", "come-mashita"],
+              "words": [
+                "breakfast",
+                "tabenaide",
+                "come-mashita"
+              ],
               "jp": "朝ご飯をたべないで来ました",
               "meaning": {
                 "id": "Saya datang tanpa sarapan.",
@@ -885,7 +1158,11 @@
             [
               {
                 "pattern": "naide",
-                "words": ["breakfast", "tabenaide", "come-mashita"],
+                "words": [
+                  "breakfast",
+                  "tabenaide",
+                  "come-mashita"
+                ],
                 "jp": "朝ご飯をたべないで来ました",
                 "meaning": {
                   "id": "Saya datang tanpa sarapan.",
@@ -896,7 +1173,11 @@
             [
               {
                 "pattern": "naide",
-                "words": ["medicine", "nomanaide", "sleep-mashita"],
+                "words": [
+                  "medicine",
+                  "nomanaide",
+                  "sleep-mashita"
+                ],
                 "jp": "薬をのまないでねました",
                 "meaning": {
                   "id": "Saya tidur tanpa minum obat.",
@@ -907,7 +1188,10 @@
             [
               {
                 "pattern": null,
-                "words": ["breakfast", "eat-nai"],
+                "words": [
+                  "breakfast",
+                  "eat-nai"
+                ],
                 "jp": "朝ご飯を食べないことがあります",
                 "meaning": {
                   "id": "Kadang saya tidak sarapan.",
@@ -925,9 +1209,15 @@
             "id": "Katakan: saya tidur tanpa minum obat.",
             "en": "Say: I slept without taking my medicine."
           },
-          "accept": ["^(?:くすり|薬)を(?:のまないで)(?:ねました)$"],
+          "accept": [
+            "^(?:くすり|薬)を(?:のまないで)(?:ねました)$"
+          ],
           "example": "薬をのまないでねました",
-          "words": ["medicine", "nomanaide", "sleep-mashita"]
+          "words": [
+            "medicine",
+            "nomanaide",
+            "sleep-mashita"
+          ]
         },
         {
           "key": "s3-write-hokenshou",
@@ -937,19 +1227,32 @@
             "id": "Katakan: saya datang tanpa membawa kartu asuransi.",
             "en": "Say: I came without my insurance card."
           },
-          "accept": ["^(?:ほけんしょう|保険証)を(?:もたないで)(?:きました|来ました)$"],
+          "accept": [
+            "^(?:ほけんしょう|保険証)を(?:もたないで)(?:きました|来ました)$"
+          ],
           "example": "ほけんしょうをもたないで来ました",
-          "words": ["hokenshou", "motanaide", "come-mashita"]
+          "words": [
+            "hokenshou",
+            "motanaide",
+            "come-mashita"
+          ]
         },
         {
           "key": "s3-match-naide",
           "kind": "match",
-          "words": ["tabenaide", "nomanaide", "motanaide", "sleep-mashita"]
+          "words": [
+            "tabenaide",
+            "nomanaide",
+            "motanaide",
+            "sleep-mashita"
+          ]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tabenaide"],
+          "words": [
+            "tabenaide"
+          ],
           "jp": "たべないで",
           "choices": [
             {
@@ -971,7 +1274,9 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["motanaide"],
+          "words": [
+            "motanaide"
+          ],
           "jp": "もたないで",
           "choices": [
             {
@@ -993,7 +1298,9 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shinsatsuken"],
+          "words": [
+            "shinsatsuken"
+          ],
           "jp": "しんさつけん",
           "choices": [
             {
@@ -1015,27 +1322,49 @@
         {
           "key": "two-114-l05",
           "kind": "match",
-          "words": ["tabenaide", "motanaide", "shinsatsuken"]
+          "words": [
+            "tabenaide",
+            "motanaide",
+            "shinsatsuken"
+          ]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shinsatsuken", "motanaide", "come-mashita"],
+          "words": [
+            "shinsatsuken",
+            "motanaide",
+            "come-mashita"
+          ],
           "trains": "naide",
           "meaning": {
             "id": "Saya datang tanpa membawa kartu periksa.",
             "en": "I came without my patient card."
           },
-          "tokens": ["しんさつけん", "を", "もたないで", "来ました"],
-          "distractors": ["はきけ"],
+          "tokens": [
+            "しんさつけん",
+            "を",
+            "もたないで",
+            "来ました"
+          ],
+          "distractors": [
+            "はきけ"
+          ],
           "key": "two-109-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["breakfast", "tabenaide", "come-mashita"],
+          "words": [
+            "breakfast",
+            "tabenaide",
+            "come-mashita"
+          ],
           "trains": "naide",
-          "choiceTrains": ["naide", "koto-ga-aru"],
+          "choiceTrains": [
+            "naide",
+            "koto-ga-aru"
+          ],
           "meaning": {
             "id": "Saya datang tanpa sarapan.",
             "en": "I came without eating breakfast."
@@ -1051,9 +1380,15 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["breakfast", "eat-nai"],
+          "words": [
+            "breakfast",
+            "eat-nai"
+          ],
           "trains": "koto-ga-aru",
-          "choiceTrains": ["naide", "koto-ga-aru"],
+          "choiceTrains": [
+            "naide",
+            "koto-ga-aru"
+          ],
           "jp": "朝ご飯を食べないことがあります",
           "choices": [
             {
@@ -1075,34 +1410,58 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hokenshou", "motanaide", "come-mashita"],
+          "words": [
+            "hokenshou",
+            "motanaide",
+            "come-mashita"
+          ],
           "trains": "naide",
           "meaning": {
             "id": "Saya datang tanpa membawa kartu asuransi.",
             "en": "I came without my insurance card."
           },
-          "tokens": ["ほけんしょう", "を", "もたないで", "来ました"],
-          "distractors": ["たべないで"],
+          "tokens": [
+            "ほけんしょう",
+            "を",
+            "もたないで",
+            "来ました"
+          ],
+          "distractors": [
+            "たべないで"
+          ],
           "key": "two-122-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shinsatsuken"],
+          "words": [
+            "shinsatsuken"
+          ],
           "meaning": {
             "id": "kartu periksa klinik",
             "en": "patient card"
           },
-          "choices": ["しんさつけん", "しょほうせん", "やっきょく"],
+          "choices": [
+            "しんさつけん",
+            "しょほうせん",
+            "やっきょく"
+          ],
           "answer": 0,
           "key": "two-111-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["breakfast", "tabenaide", "come-mashita"],
+          "words": [
+            "breakfast",
+            "tabenaide",
+            "come-mashita"
+          ],
           "trains": "naide",
-          "choiceTrains": ["naide", "koto-ga-aru"],
+          "choiceTrains": [
+            "naide",
+            "koto-ga-aru"
+          ],
           "jp": "朝ご飯をたべないで来ました",
           "choices": [
             {
@@ -1124,22 +1483,38 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["night", "nemurenai"],
+          "words": [
+            "night",
+            "nemurenai"
+          ],
           "trains": "koto-ga-aru",
           "meaning": {
             "id": "Kadang saya tidak bisa tidur di malam hari.",
             "en": "Sometimes I cannot sleep at night."
           },
-          "tokens": ["夜", "に", "ねむれない", "ことがあります"],
-          "distractors": ["しんさつけん"],
+          "tokens": [
+            "夜",
+            "に",
+            "ねむれない",
+            "ことがあります"
+          ],
+          "distractors": [
+            "しんさつけん"
+          ],
           "key": "two-126-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["breakfast", "eat-nai"],
+          "words": [
+            "breakfast",
+            "eat-nai"
+          ],
           "trains": "koto-ga-aru",
-          "choiceTrains": ["naide", "koto-ga-aru"],
+          "choiceTrains": [
+            "naide",
+            "koto-ga-aru"
+          ],
           "meaning": {
             "id": "Kadang saya tidak sarapan.",
             "en": "Sometimes I skip breakfast."
@@ -1155,7 +1530,9 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nomanaide"],
+          "words": [
+            "nomanaide"
+          ],
           "jp": "のまないで",
           "choices": [
             {
@@ -1177,9 +1554,15 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["breakfast", "eat-nai"],
+          "words": [
+            "breakfast",
+            "eat-nai"
+          ],
           "trains": "koto-ga-aru",
-          "choiceTrains": ["naide", "koto-ga-aru"],
+          "choiceTrains": [
+            "naide",
+            "koto-ga-aru"
+          ],
           "jp": "朝ご飯を食べないことがあります",
           "choices": [
             {
@@ -1201,9 +1584,14 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["worry-nai"],
+          "words": [
+            "worry-nai"
+          ],
           "trains": "naide",
-          "choiceTrains": ["naide", "naide"],
+          "choiceTrains": [
+            "naide",
+            "naide"
+          ],
           "meaning": {
             "id": "Tolong jangan khawatir.",
             "en": "Please do not worry."
@@ -1219,34 +1607,71 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["breakfast", "tabenaide", "come-mashita"],
+          "words": [
+            "breakfast",
+            "tabenaide",
+            "come-mashita"
+          ],
           "trains": "naide",
           "meaning": {
             "id": "Saya datang tanpa sarapan.",
             "en": "I came without eating breakfast."
           },
-          "tokens": ["朝ご飯", "を", "たべないで", "来ました"],
-          "distractors": ["もたないで"],
+          "tokens": [
+            "朝ご飯",
+            "を",
+            "たべないで",
+            "来ました"
+          ],
+          "distractors": [
+            "もたないで"
+          ],
           "key": "two-140-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["night", "seki", "leave-v"],
+          "words": [
+            "night",
+            "seki",
+            "leave-v"
+          ],
           "trains": "koto-ga-aru",
           "meaning": {
             "id": "Kadang saya batuk di malam hari.",
             "en": "Sometimes I cough at night."
           },
-          "tokens": ["夜", "に", "せき", "が", "出る", "ことがあります"],
-          "distractors": ["たべないで"],
-          "alternatives": [["せき", "が", "夜", "に", "出る", "ことがあります"]],
+          "tokens": [
+            "夜",
+            "に",
+            "せき",
+            "が",
+            "出る",
+            "ことがあります"
+          ],
+          "distractors": [
+            "たべないで"
+          ],
+          "alternatives": [
+            [
+              "せき",
+              "が",
+              "夜",
+              "に",
+              "出る",
+              "ことがあります"
+            ]
+          ],
           "key": "two-142-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["sakura", "flower", "touch-nai"],
+          "words": [
+            "sakura",
+            "flower",
+            "touch-nai"
+          ],
           "trains": "naide",
           "meaning": {
             "id": "Tolong jangan menyentuh bunga sakura.",
@@ -1254,32 +1679,56 @@
           },
           "before": "さくらの花にさわら",
           "after": "ください",
-          "choices": ["ないで", "なくて", "なく"],
+          "choices": [
+            "ないで",
+            "なくて",
+            "なく"
+          ],
           "answer": 0,
           "key": "two-154-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["room", "warm-ku", "shimasu-make"],
+          "words": [
+            "room",
+            "warm-ku",
+            "shimasu-make"
+          ],
           "trains": "ku-suru",
           "meaning": {
             "id": "Saya menghangatkan kamar.",
             "en": "I make the room warm."
           },
-          "tokens": ["部屋", "を", "あたたかく", "します"],
-          "distractors": ["のまないで"],
+          "tokens": [
+            "部屋",
+            "を",
+            "あたたかく",
+            "します"
+          ],
+          "distractors": [
+            "のまないで"
+          ],
           "key": "two-164-l06"
         },
         {
           "key": "two-176-l05",
           "kind": "match",
-          "words": ["tabenaide", "motanaide", "shinsatsuken", "nomanaide"]
+          "words": [
+            "tabenaide",
+            "motanaide",
+            "shinsatsuken",
+            "nomanaide"
+          ]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["breakfast", "tabenaide", "come-mashita"],
+          "words": [
+            "breakfast",
+            "tabenaide",
+            "come-mashita"
+          ],
           "trains": "naide",
           "jp": "朝ご飯をたべないで来ました",
           "meaning": {
@@ -1297,7 +1746,9 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kanki"],
+          "words": [
+            "kanki"
+          ],
           "jp": "かんき",
           "choices": [
             {
@@ -1319,32 +1770,56 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["night", "room", "shizuka-ni", "shimasu-make"],
+          "words": [
+            "night",
+            "room",
+            "shizuka-ni",
+            "shimasu-make"
+          ],
           "trains": "ku-suru",
           "meaning": {
             "id": "Malam hari saya membuat kamar tenang.",
             "en": "At night I keep the room quiet."
           },
-          "tokens": ["夜", "は", "部屋", "を", "しずかに", "します"],
-          "distractors": ["のまないで"],
+          "tokens": [
+            "夜",
+            "は",
+            "部屋",
+            "を",
+            "しずかに",
+            "します"
+          ],
+          "distractors": [
+            "のまないで"
+          ],
           "key": "two-166-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tabenaide"],
+          "words": [
+            "tabenaide"
+          ],
           "meaning": {
             "id": "tanpa makan",
             "en": "without eating"
           },
-          "choices": ["たべないで", "のまないで", "しないで"],
+          "choices": [
+            "たべないで",
+            "のまないで",
+            "しないで"
+          ],
           "answer": 0,
           "key": "two-179-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shinsatsuken", "motanaide", "come-mashita"],
+          "words": [
+            "shinsatsuken",
+            "motanaide",
+            "come-mashita"
+          ],
           "trains": "naide",
           "jp": "しんさつけんをもたないで来ました",
           "meaning": {
@@ -1362,7 +1837,9 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["madogiwa"],
+          "words": [
+            "madogiwa"
+          ],
           "jp": "まどぎわ",
           "choices": [
             {
@@ -1384,7 +1861,9 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["motanaide"],
+          "words": [
+            "motanaide"
+          ],
           "jp": "もたないで",
           "choices": [
             {
@@ -1406,19 +1885,27 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kaze-gimi"],
+          "words": [
+            "kaze-gimi"
+          ],
           "meaning": {
             "id": "agak masuk angin",
             "en": "a bit of a cold"
           },
-          "choices": ["かぜぎみ", "しんさつけん", "めまい"],
+          "choices": [
+            "かぜぎみ",
+            "しんさつけん",
+            "めまい"
+          ],
           "answer": 0,
           "key": "two-184-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tabenaide"],
+          "words": [
+            "tabenaide"
+          ],
           "jp": "たべないで",
           "choices": [
             {
@@ -1440,7 +1927,9 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["madogiwa"],
+          "words": [
+            "madogiwa"
+          ],
           "jp": "まどぎわ",
           "choices": [
             {
@@ -1464,7 +1953,11 @@
         {
           "cards": [
             {
-              "words": ["tabenaide", "motanaide", "shinsatsuken"]
+              "words": [
+                "tabenaide",
+                "motanaide",
+                "shinsatsuken"
+              ]
             }
           ],
           "exercises": [
@@ -1485,7 +1978,10 @@
         {
           "cards": [
             {
-              "words": ["nomanaide", "sleep-mashita"]
+              "words": [
+                "nomanaide",
+                "sleep-mashita"
+              ]
             },
             {
               "pattern": "naide",
@@ -1497,7 +1993,11 @@
               "examples": [
                 {
                   "pattern": "naide",
-                  "words": ["breakfast", "tabenaide", "come-mashita"],
+                  "words": [
+                    "breakfast",
+                    "tabenaide",
+                    "come-mashita"
+                  ],
                   "jp": "朝ご飯をたべないで来ました",
                   "meaning": {
                     "id": "Saya datang tanpa sarapan.",
@@ -1506,7 +2006,11 @@
                 },
                 {
                   "pattern": "naide",
-                  "words": ["shinsatsuken", "motanaide", "come-mashita"],
+                  "words": [
+                    "shinsatsuken",
+                    "motanaide",
+                    "come-mashita"
+                  ],
                   "jp": "しんさつけんをもたないで来ました",
                   "meaning": {
                     "id": "Saya datang tanpa membawa kartu periksa.",
@@ -1577,29 +2081,53 @@
           "key": "s3-carrier-海",
           "kind": "carrier",
           "target": "sea",
-          "chars": ["海"],
-          "choices": ["sea", "live-v", "house"]
+          "chars": [
+            "海"
+          ],
+          "choices": [
+            "sea",
+            "live-v",
+            "house"
+          ]
         },
         {
           "key": "s3-carrier-港",
           "kind": "carrier",
           "target": "minato",
-          "chars": ["港"],
-          "choices": ["minato", "live-v", "house"]
+          "chars": [
+            "港"
+          ],
+          "choices": [
+            "minato",
+            "live-v",
+            "house"
+          ]
         },
         {
           "key": "s3-carrier-景",
           "kind": "carrier",
           "target": "scenery",
-          "chars": ["景"],
-          "choices": ["scenery", "live-v", "house"]
+          "chars": [
+            "景"
+          ],
+          "choices": [
+            "scenery",
+            "live-v",
+            "house"
+          ]
         },
         {
           "key": "s3-carrier-登",
           "kind": "carrier",
           "target": "climb-v",
-          "chars": ["登"],
-          "choices": ["climb-v", "live-v", "house"]
+          "chars": [
+            "登"
+          ],
+          "choices": [
+            "climb-v",
+            "live-v",
+            "house"
+          ]
         },
         {
           "key": "s3-listen-ulang",
@@ -1607,7 +2135,11 @@
           "lines": [
             {
               "pattern": null,
-              "words": ["window", "aketa", "mama"],
+              "words": [
+                "window",
+                "aketa",
+                "mama"
+              ],
               "jp": "窓をあけたままです",
               "meaning": {
                 "id": "Jendelanya masih dibiarkan terbuka.",
@@ -1619,7 +2151,11 @@
             [
               {
                 "pattern": null,
-                "words": ["window", "aketa", "mama"],
+                "words": [
+                  "window",
+                  "aketa",
+                  "mama"
+                ],
                 "jp": "窓をあけたままです",
                 "meaning": {
                   "id": "Jendelanya masih dibiarkan terbuka.",
@@ -1630,7 +2166,11 @@
             [
               {
                 "pattern": null,
-                "words": ["window", "shimeta", "mama"],
+                "words": [
+                  "window",
+                  "shimeta",
+                  "mama"
+                ],
                 "jp": "窓をしめたままです",
                 "meaning": {
                   "id": "Jendelanya tetap tertutup.",
@@ -1641,7 +2181,12 @@
             [
               {
                 "pattern": null,
-                "words": ["denki", "tsuketa", "mama", "sleep-masu"],
+                "words": [
+                  "denki",
+                  "tsuketa",
+                  "mama",
+                  "sleep-masu"
+                ],
                 "jp": "電気をつけたまま寝ます",
                 "meaning": {
                   "id": "Saya tidur dengan lampu tetap menyala.",
@@ -1657,7 +2202,11 @@
           "lines": [
             {
               "pattern": null,
-              "words": ["window", "shimeta", "mama"],
+              "words": [
+                "window",
+                "shimeta",
+                "mama"
+              ],
               "jp": "窓をしめたままです",
               "meaning": {
                 "id": "Jendelanya tetap tertutup.",
@@ -1669,7 +2218,11 @@
             [
               {
                 "pattern": null,
-                "words": ["window", "shimeta", "mama"],
+                "words": [
+                  "window",
+                  "shimeta",
+                  "mama"
+                ],
                 "jp": "窓をしめたままです",
                 "meaning": {
                   "id": "Jendelanya tetap tertutup.",
@@ -1680,7 +2233,12 @@
             [
               {
                 "pattern": null,
-                "words": ["denki", "tsuketa", "mama", "sleep-masu"],
+                "words": [
+                  "denki",
+                  "tsuketa",
+                  "mama",
+                  "sleep-masu"
+                ],
                 "jp": "電気をつけたまま寝ます",
                 "meaning": {
                   "id": "Saya tidur dengan lampu tetap menyala.",
@@ -1691,7 +2249,11 @@
             [
               {
                 "pattern": null,
-                "words": ["window", "aketa", "mama"],
+                "words": [
+                  "window",
+                  "aketa",
+                  "mama"
+                ],
                 "jp": "窓をあけたままです",
                 "meaning": {
                   "id": "Jendelanya masih dibiarkan terbuka.",
@@ -1709,9 +2271,13 @@
             "id": "Katakan: saya merasa mual.",
             "en": "Say: I feel sick to my stomach."
           },
-          "accept": ["^(?:はきけ|吐き気)がします$"],
+          "accept": [
+            "^(?:はきけ|吐き気)がします$"
+          ],
           "example": "はきけがします",
-          "words": ["hakike"]
+          "words": [
+            "hakike"
+          ]
         },
         {
           "key": "s3-write-b",
@@ -1721,9 +2287,15 @@
             "id": "Katakan: saya datang tanpa sarapan.",
             "en": "Say: I came without eating breakfast."
           },
-          "accept": ["^(?:あさごはん|朝ごはん|朝ご飯)を(?:たべないで)(?:きました|来ました)$"],
+          "accept": [
+            "^(?:あさごはん|朝ごはん|朝ご飯)を(?:たべないで)(?:きました|来ました)$"
+          ],
           "example": "朝ご飯をたべないで来ました",
-          "words": ["breakfast", "tabenaide", "come-mashita"]
+          "words": [
+            "breakfast",
+            "tabenaide",
+            "come-mashita"
+          ]
         },
         {
           "key": "s3-write-a2",
@@ -1733,19 +2305,31 @@
             "id": "Katakan: tercium bau obat.",
             "en": "Say: it smells like medicine."
           },
-          "accept": ["^(?:くすり|薬)の(?:におい|匂い)がします$"],
+          "accept": [
+            "^(?:くすり|薬)の(?:におい|匂い)がします$"
+          ],
           "example": "薬のにおいがします",
-          "words": ["medicine", "nioi"]
+          "words": [
+            "medicine",
+            "nioi"
+          ]
         },
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["samuke", "memai", "hakike", "nioi"]
+          "words": [
+            "samuke",
+            "memai",
+            "hakike",
+            "nioi"
+          ]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["samuke"],
+          "words": [
+            "samuke"
+          ],
           "jp": "寒気",
           "choices": [
             {
@@ -1767,47 +2351,101 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nioi"],
+          "words": [
+            "nioi"
+          ],
           "meaning": {
             "id": "bau",
             "en": "smell"
           },
-          "choices": ["におい", "しんさつけん", "はきけ"],
+          "choices": [
+            "におい",
+            "しんさつけん",
+            "はきけ"
+          ],
           "answer": 0,
           "key": "three-241-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["eakon", "room", "warm-ku", "shimasu-make"],
+          "words": [
+            "eakon",
+            "room",
+            "warm-ku",
+            "shimasu-make"
+          ],
           "trains": "ku-suru",
           "meaning": {
-            "id": "Saya menghangatkan kamar dengan AC.",
+            "id": "Saya menghangatkan kamar dengan AC (pemanas).",
             "en": "I warm the room with the air conditioner."
           },
-          "tokens": ["エアコン", "で", "部屋", "を", "あたたかく", "します"],
-          "distractors": ["寒気"],
-          "alternatives": [["部屋", "を", "エアコン", "で", "あたたかく", "します"]],
+          "tokens": [
+            "エアコン",
+            "で",
+            "部屋",
+            "を",
+            "あたたかく",
+            "します"
+          ],
+          "distractors": [
+            "寒気"
+          ],
+          "alternatives": [
+            [
+              "部屋",
+              "を",
+              "エアコン",
+              "で",
+              "あたたかく",
+              "します"
+            ]
+          ],
           "key": "three-220-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["danbou", "room", "warm-ku", "shimasu-make"],
+          "words": [
+            "danbou",
+            "room",
+            "warm-ku",
+            "shimasu-make"
+          ],
           "trains": "ku-suru",
           "meaning": {
             "id": "Saya menghangatkan kamar dengan pemanas.",
             "en": "I warm the room with the heater."
           },
-          "tokens": ["だんぼう", "で", "部屋", "を", "あたたかく", "します"],
-          "distractors": ["はきけ"],
-          "alternatives": [["部屋", "を", "だんぼう", "で", "あたたかく", "します"]],
+          "tokens": [
+            "だんぼう",
+            "で",
+            "部屋",
+            "を",
+            "あたたかく",
+            "します"
+          ],
+          "distractors": [
+            "はきけ"
+          ],
+          "alternatives": [
+            [
+              "部屋",
+              "を",
+              "だんぼう",
+              "で",
+              "あたたかく",
+              "します"
+            ]
+          ],
           "key": "three-223-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["memai"],
+          "words": [
+            "memai"
+          ],
           "jp": "めまい",
           "choices": [
             {
@@ -1829,19 +2467,27 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["memai"],
+          "words": [
+            "memai"
+          ],
           "meaning": {
             "id": "pusing berputar",
             "en": "dizziness"
           },
-          "choices": ["めまい", "しんさつけん", "ずきずき"],
+          "choices": [
+            "めまい",
+            "しんさつけん",
+            "ずきずき"
+          ],
           "answer": 0,
           "key": "three-256-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["zukizuki"],
+          "words": [
+            "zukizuki"
+          ],
           "jp": "ずきずき",
           "choices": [
             {
@@ -1863,32 +2509,52 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["window", "aketa", "mama"],
+          "words": [
+            "window",
+            "aketa",
+            "mama"
+          ],
           "trains": "mama",
           "meaning": {
             "id": "Jendelanya masih dibiarkan terbuka.",
             "en": "The window is still left open."
           },
-          "tokens": ["窓", "を", "あけた", "まま", "です"],
-          "distractors": ["はきけ"],
+          "tokens": [
+            "窓",
+            "を",
+            "あけた",
+            "まま",
+            "です"
+          ],
+          "distractors": [
+            "はきけ"
+          ],
           "key": "three-243-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hakike"],
+          "words": [
+            "hakike"
+          ],
           "meaning": {
             "id": "rasa mual",
             "en": "nausea"
           },
-          "choices": ["はきけ", "しんさつけん", "めまい"],
+          "choices": [
+            "はきけ",
+            "しんさつけん",
+            "めまい"
+          ],
           "answer": 0,
           "key": "three-258-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["memai"],
+          "words": [
+            "memai"
+          ],
           "trains": "ga-suru",
           "jp": "めまいがします",
           "meaning": {
@@ -1906,9 +2572,16 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["breakfast", "tabenaide", "come-mashita"],
+          "words": [
+            "breakfast",
+            "tabenaide",
+            "come-mashita"
+          ],
           "trains": "naide",
-          "choiceTrains": ["naide", "koto-ga-aru"],
+          "choiceTrains": [
+            "naide",
+            "koto-ga-aru"
+          ],
           "jp": "朝ご飯をたべないで来ました",
           "choices": [
             "朝ご飯をたべないで来ました",
@@ -1921,32 +2594,53 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["denki", "tsuketa", "mama", "sleep-masu"],
+          "words": [
+            "denki",
+            "tsuketa",
+            "mama",
+            "sleep-masu"
+          ],
           "trains": "mama",
           "meaning": {
             "id": "Saya tidur dengan lampu tetap menyala.",
             "en": "I sleep with the light left on."
           },
-          "tokens": ["電気", "を", "つけた", "まま", "寝ます"],
-          "distractors": ["めまい"],
+          "tokens": [
+            "電気",
+            "を",
+            "つけた",
+            "まま",
+            "寝ます"
+          ],
+          "distractors": [
+            "めまい"
+          ],
           "key": "three-245-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["motanaide"],
+          "words": [
+            "motanaide"
+          ],
           "meaning": {
             "id": "tanpa membawa",
             "en": "without bringing"
           },
-          "choices": ["もたないで", "のまないで", "たべないで"],
+          "choices": [
+            "もたないで",
+            "のまないで",
+            "たべないで"
+          ],
           "answer": 0,
           "key": "three-260-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yakkyoku"],
+          "words": [
+            "yakkyoku"
+          ],
           "jp": "やっきょく",
           "choices": [
             {
@@ -1968,20 +2662,34 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["window", "shimeta", "mama"],
+          "words": [
+            "window",
+            "shimeta",
+            "mama"
+          ],
           "trains": "mama",
           "meaning": {
             "id": "Jendelanya tetap tertutup.",
             "en": "The window stays closed."
           },
-          "tokens": ["窓", "を", "しめた", "まま", "です"],
-          "distractors": ["寒気"],
+          "tokens": [
+            "窓",
+            "を",
+            "しめた",
+            "まま",
+            "です"
+          ],
+          "distractors": [
+            "寒気"
+          ],
           "key": "three-278-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kaze-gimi"],
+          "words": [
+            "kaze-gimi"
+          ],
           "jp": "かぜぎみ",
           "choices": [
             {
@@ -2003,7 +2711,11 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hokenshou", "motanaide", "come-mashita"],
+          "words": [
+            "hokenshou",
+            "motanaide",
+            "come-mashita"
+          ],
           "trains": "naide",
           "jp": "ほけんしょうをもたないで来ました",
           "meaning": {
@@ -2021,32 +2733,51 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shoujou"],
+          "words": [
+            "shoujou"
+          ],
           "meaning": {
             "id": "gejala",
             "en": "symptom"
           },
-          "choices": ["しょうじょう", "しんさつけん", "はきけ"],
+          "choices": [
+            "しょうじょう",
+            "しんさつけん",
+            "はきけ"
+          ],
           "answer": 0,
           "key": "three-292-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["haitatsu", "okureru-v", "hazuganai"],
+          "words": [
+            "haitatsu",
+            "okureru-v",
+            "hazuganai"
+          ],
           "trains": "hazu-ga-nai",
           "meaning": {
             "id": "Tidak mungkin pengantarannya terlambat.",
             "en": "There is no way the delivery is late."
           },
-          "tokens": ["はいたつ", "が", "遅れる", "はずがありません"],
-          "distractors": ["かゆい"],
+          "tokens": [
+            "はいたつ",
+            "が",
+            "遅れる",
+            "はずがありません"
+          ],
+          "distractors": [
+            "かゆい"
+          ],
           "key": "three-280-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shohousen"],
+          "words": [
+            "shohousen"
+          ],
           "jp": "しょほうせん",
           "choices": [
             {
@@ -2068,17 +2799,20 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
-          "trains": "hazu-da",
-          "jp": "さいはいたつは明日来るはずです",
+          "words": [
+            "passport",
+            "forget-nai"
+          ],
+          "trains": "naide",
+          "jp": "パスポートを忘れないでください",
           "meaning": {
-            "id": "Pengantaran ulangnya seharusnya datang besok.",
-            "en": "The redelivery should come tomorrow."
+            "id": "Tolong jangan lupa paspornya.",
+            "en": "Please do not forget your passport."
           },
           "decoys": [
             {
-              "id": "pusing berputar",
-              "en": "dizziness"
+              "id": "gatal",
+              "en": "itchy"
             }
           ],
           "key": "three-281-l06j"
@@ -2086,7 +2820,9 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shoujou"],
+          "words": [
+            "shoujou"
+          ],
           "jp": "しょうじょう",
           "choices": [
             {
@@ -2108,19 +2844,27 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kenkou"],
+          "words": [
+            "kenkou"
+          ],
           "meaning": {
             "id": "kesehatan",
             "en": "health"
           },
-          "choices": ["けんこう", "しんさつけん", "はきけ"],
+          "choices": [
+            "けんこう",
+            "しんさつけん",
+            "はきけ"
+          ],
           "answer": 0,
           "key": "three-296-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shinsatsuken"],
+          "words": [
+            "shinsatsuken"
+          ],
           "jp": "しんさつけん",
           "choices": [
             {
@@ -2142,7 +2886,9 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["monshinhyou"],
+          "words": [
+            "monshinhyou"
+          ],
           "jp": "もんしんひょう",
           "choices": [
             {
@@ -2164,12 +2910,18 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["machiaishitsu"],
+          "words": [
+            "machiaishitsu"
+          ],
           "meaning": {
             "id": "ruang tunggu",
             "en": "waiting room"
           },
-          "choices": ["待合室", "しんさつけん", "ずきずき"],
+          "choices": [
+            "待合室",
+            "しんさつけん",
+            "ずきずき"
+          ],
           "answer": 0,
           "key": "three-304-l04"
         }
@@ -2251,92 +3003,6 @@
       "cards": [],
       "exercises": [
         {
-          "key": "s4-listen-mix",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ga-suru",
-              "words": ["samuke"],
-              "jp": "寒気がします",
-              "meaning": {
-                "id": "Saya merasa menggigil.",
-                "en": "I have the chills."
-              }
-            },
-            {
-              "pattern": "naide",
-              "words": ["breakfast", "tabenaide", "come-mashita"],
-              "jp": "朝ご飯をたべないで来ました",
-              "meaning": {
-                "id": "Saya datang tanpa sarapan.",
-                "en": "I came without eating breakfast."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ga-suru",
-                "words": ["samuke"],
-                "jp": "寒気がします",
-                "meaning": {
-                  "id": "Saya merasa menggigil.",
-                  "en": "I have the chills."
-                }
-              },
-              {
-                "pattern": "naide",
-                "words": ["breakfast", "tabenaide", "come-mashita"],
-                "jp": "朝ご飯をたべないで来ました",
-                "meaning": {
-                  "id": "Saya datang tanpa sarapan.",
-                  "en": "I came without eating breakfast."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ga-suru",
-                "words": ["memai"],
-                "jp": "めまいがします",
-                "meaning": {
-                  "id": "Saya merasa pusing.",
-                  "en": "I feel dizzy."
-                }
-              },
-              {
-                "pattern": "naide",
-                "words": ["breakfast", "tabenaide", "come-mashita"],
-                "jp": "朝ご飯をたべないで来ました",
-                "meaning": {
-                  "id": "Saya datang tanpa sarapan.",
-                  "en": "I came without eating breakfast."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ga-suru",
-                "words": ["hakike"],
-                "jp": "はきけがします",
-                "meaning": {
-                  "id": "Saya merasa mual.",
-                  "en": "I feel sick to my stomach."
-                }
-              },
-              {
-                "pattern": "ga-suru",
-                "words": ["samuke"],
-                "jp": "寒気がします",
-                "meaning": {
-                  "id": "Saya merasa menggigil.",
-                  "en": "I have the chills."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s4-write-a",
           "kind": "write",
           "target": "ga-suru",
@@ -2344,9 +3010,13 @@
             "id": "Katakan: saya merasa pusing.",
             "en": "Say: I feel dizzy."
           },
-          "accept": ["^(?:めまい)がします$"],
+          "accept": [
+            "^(?:めまい)がします$"
+          ],
           "example": "めまいがします",
-          "words": ["memai"]
+          "words": [
+            "memai"
+          ]
         },
         {
           "key": "s4-write-b",
@@ -2356,94 +3026,14 @@
             "id": "Katakan: saya tidur tanpa minum obat.",
             "en": "Say: I slept without taking my medicine."
           },
-          "accept": ["^(?:くすり|薬)を(?:のまないで)(?:ねました)$"],
-          "example": "薬をのまないでねました",
-          "words": ["medicine", "nomanaide", "sleep-mashita"]
-        },
-        {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "naide",
-              "words": ["medicine", "nomanaide", "sleep-mashita"],
-              "jp": "薬をのまないでねました",
-              "meaning": {
-                "id": "Saya tidur tanpa minum obat.",
-                "en": "I slept without taking my medicine."
-              }
-            },
-            {
-              "pattern": "ga-suru",
-              "words": ["memai"],
-              "jp": "めまいがします",
-              "meaning": {
-                "id": "Saya merasa pusing.",
-                "en": "I feel dizzy."
-              }
-            }
+          "accept": [
+            "^(?:くすり|薬)を(?:のまないで)(?:ねました)$"
           ],
-          "choices": [
-            [
-              {
-                "pattern": "naide",
-                "words": ["medicine", "nomanaide", "sleep-mashita"],
-                "jp": "薬をのまないでねました",
-                "meaning": {
-                  "id": "Saya tidur tanpa minum obat.",
-                  "en": "I slept without taking my medicine."
-                }
-              },
-              {
-                "pattern": "ga-suru",
-                "words": ["memai"],
-                "jp": "めまいがします",
-                "meaning": {
-                  "id": "Saya merasa pusing.",
-                  "en": "I feel dizzy."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "naide",
-                "words": ["breakfast", "tabenaide", "come-mashita"],
-                "jp": "朝ご飯をたべないで来ました",
-                "meaning": {
-                  "id": "Saya datang tanpa sarapan.",
-                  "en": "I came without eating breakfast."
-                }
-              },
-              {
-                "pattern": "ga-suru",
-                "words": ["samuke"],
-                "jp": "寒気がします",
-                "meaning": {
-                  "id": "Saya merasa menggigil.",
-                  "en": "I have the chills."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ga-suru",
-                "words": ["memai"],
-                "jp": "めまいがします",
-                "meaning": {
-                  "id": "Saya merasa pusing.",
-                  "en": "I feel dizzy."
-                }
-              },
-              {
-                "pattern": "ga-suru",
-                "words": ["medicine", "nioi"],
-                "jp": "薬のにおいがします",
-                "meaning": {
-                  "id": "Tercium bau obat.",
-                  "en": "It smells like medicine."
-                }
-              }
-            ]
+          "example": "薬をのまないでねました",
+          "words": [
+            "medicine",
+            "nomanaide",
+            "sleep-mashita"
           ]
         },
         {
@@ -2454,9 +3044,14 @@
             "id": "Katakan: tercium bau obat.",
             "en": "Say: it smells like medicine."
           },
-          "accept": ["^(?:くすり|薬)の(?:におい|匂い)がします$"],
+          "accept": [
+            "^(?:くすり|薬)の(?:におい|匂い)がします$"
+          ],
           "example": "薬のにおいがします",
-          "words": ["medicine", "nioi"]
+          "words": [
+            "medicine",
+            "nioi"
+          ]
         },
         {
           "key": "s4-write-b2",
@@ -2466,32 +3061,33 @@
             "id": "Katakan: saya datang tanpa membawa kartu asuransi.",
             "en": "Say: I came without my insurance card."
           },
-          "accept": ["^(?:ほけんしょう|保険証)を(?:もたないで)(?:きました|来ました)$"],
+          "accept": [
+            "^(?:ほけんしょう|保険証)を(?:もたないで)(?:きました|来ました)$"
+          ],
           "example": "ほけんしょうをもたないで来ました",
-          "words": ["hokenshou", "motanaide", "come-mashita"]
+          "words": [
+            "hokenshou",
+            "motanaide",
+            "come-mashita"
+          ]
         },
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["zukizuki", "kayui", "yakkyoku", "shohousen", "shinsatsuken"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["luggage", "chigau-v", "hazuganai"],
-          "trains": "hazu-ga-nai",
-          "meaning": {
-            "id": "Tidak mungkin barangnya salah.",
-            "en": "There is no way it is the wrong package."
-          },
-          "tokens": ["荷物", "が", "違う", "はずがありません"],
-          "distractors": ["寒気"],
-          "key": "four-337-l06"
+          "words": [
+            "zukizuki",
+            "kayui",
+            "yakkyoku",
+            "shohousen",
+            "shinsatsuken"
+          ]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["nomanaide"],
+          "words": [
+            "nomanaide"
+          ],
           "jp": "のまないで",
           "choices": [
             {
@@ -2513,60 +3109,33 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["machigai", "be-thing", "hazuganai"],
+          "words": [
+            "luggage",
+            "chigau-v",
+            "hazuganai"
+          ],
           "trains": "hazu-ga-nai",
           "meaning": {
-            "id": "Tidak mungkin ada kesalahan.",
-            "en": "There is no way there is a mistake."
+            "id": "Tidak mungkin barangnya salah.",
+            "en": "There is no way it is the wrong package."
           },
-          "tokens": ["間違い", "が", "ある", "はずがありません"],
-          "distractors": ["寒気"],
-          "key": "four-340-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["medicine", "nomanaide", "sleep-mashita"],
-          "trains": "naide",
-          "meaning": {
-            "id": "Saya tidur tanpa minum obat.",
-            "en": "I slept without taking my medicine."
-          },
-          "tokens": ["薬", "を", "のまないで", "ねました"],
-          "distractors": ["ずきずき"],
-          "key": "four-351-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nomanaide"],
-          "meaning": {
-            "id": "tanpa minum",
-            "en": "without drinking"
-          },
-          "choices": ["のまないで", "もたないで", "しないで"],
-          "answer": 0,
-          "key": "four-352-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["breakfast", "eat-nai"],
-          "trains": "koto-ga-aru",
-          "choiceTrains": ["naide", "koto-ga-aru"],
-          "jp": "朝ご飯を食べないことがあります",
-          "choices": [
-            "朝ご飯を食べないことがあります",
-            "朝ご飯をたべないで来ました",
-            "夜にねむれないことがあります"
+          "tokens": [
+            "荷物",
+            "が",
+            "違う",
+            "はずがありません"
           ],
-          "answer": 0,
-          "key": "four-374-l02j"
+          "distractors": [
+            "寒気"
+          ],
+          "key": "four-337-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kenkou"],
+          "words": [
+            "kenkou"
+          ],
           "jp": "けんこう",
           "choices": [
             {
@@ -2583,37 +3152,32 @@
             }
           ],
           "answer": 0,
-          "key": "four-375-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["okurijou", "juusho", "chigau-v", "hazuganai"],
-          "trains": "hazu-ga-nai",
-          "meaning": {
-            "id": "Tidak mungkin alamat di label pengirimannya salah.",
-            "en": "There is no way the address on the label is wrong."
-          },
-          "tokens": ["おくりじょう", "の", "住所", "が", "違う", "はずがありません"],
-          "distractors": ["かゆい"],
-          "key": "four-353-l06"
+          "key": "four-335-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["monshinhyou"],
+          "words": [
+            "nomanaide"
+          ],
           "meaning": {
-            "id": "formulir keluhan",
-            "en": "medical questionnaire"
+            "id": "tanpa minum",
+            "en": "without drinking"
           },
-          "choices": ["もんしんひょう", "しんさつけん", "やっきょく"],
+          "choices": [
+            "のまないで",
+            "もたないで",
+            "しないで"
+          ],
           "answer": 0,
-          "key": "four-354-l04"
+          "key": "four-355-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kaze-gimi"],
+          "words": [
+            "kaze-gimi"
+          ],
           "jp": "かぜぎみ",
           "choices": [
             {
@@ -2630,12 +3194,77 @@
             }
           ],
           "answer": 0,
-          "key": "four-377-l02"
+          "key": "four-339-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "medicine",
+            "nomanaide",
+            "sleep-mashita"
+          ],
+          "trains": "naide",
+          "meaning": {
+            "id": "Saya tidur tanpa minum obat.",
+            "en": "I slept without taking my medicine."
+          },
+          "tokens": [
+            "薬",
+            "を",
+            "のまないで",
+            "ねました"
+          ],
+          "distractors": [
+            "ずきずき"
+          ],
+          "key": "four-357-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": [
+            "monshinhyou"
+          ],
+          "meaning": {
+            "id": "formulir keluhan",
+            "en": "medical questionnaire"
+          },
+          "choices": [
+            "もんしんひょう",
+            "しんさつけん",
+            "やっきょく"
+          ],
+          "answer": 0,
+          "key": "four-358-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": [
+            "breakfast",
+            "eat-nai"
+          ],
+          "trains": "koto-ga-aru",
+          "choiceTrains": [
+            "naide",
+            "koto-ga-aru"
+          ],
+          "jp": "朝ご飯を食べないことがあります",
+          "choices": [
+            "朝ご飯を食べないことがあります",
+            "朝ご飯をたべないで来ました",
+            "夜にねむれないことがあります"
+          ],
+          "answer": 0,
+          "key": "four-380-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["machiaishitsu"],
+          "words": [
+            "machiaishitsu"
+          ],
           "jp": "待合室",
           "choices": [
             {
@@ -2657,41 +3286,75 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["box", "hitotsu", "shika-only", "arimasen"],
-          "trains": "shika-nai",
+          "words": [
+            "machigai",
+            "be-thing",
+            "hazuganai"
+          ],
+          "trains": "hazu-ga-nai",
           "meaning": {
-            "id": "Hanya ada satu kotak.",
-            "en": "There is only one box."
+            "id": "Tidak mungkin ada kesalahan.",
+            "en": "There is no way there is a mistake."
           },
-          "tokens": ["はこ", "が", "一つ", "しか", "ありません"],
-          "distractors": ["めまい"],
-          "key": "four-355-l06"
+          "tokens": [
+            "間違い",
+            "が",
+            "ある",
+            "はずがありません"
+          ],
+          "distractors": [
+            "寒気"
+          ],
+          "key": "four-359-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kangoshi"],
+          "words": [
+            "kangoshi"
+          ],
           "meaning": {
             "id": "perawat",
             "en": "nurse"
           },
-          "choices": ["かんごし", "しんさつけん", "しょほうせん"],
+          "choices": [
+            "かんごし",
+            "しんさつけん",
+            "しょほうせん"
+          ],
           "answer": 0,
-          "key": "four-356-l04"
+          "key": "four-360-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["samuke"],
-          "jp": "寒気",
-          "choices": ["寒気", "しんさつけん", "はきけ"],
+          "words": [
+            "shoujou"
+          ],
+          "jp": "しょうじょう",
+          "choices": [
+            {
+              "id": "gejala",
+              "en": "symptom"
+            },
+            {
+              "id": "kartu periksa klinik",
+              "en": "patient card"
+            },
+            {
+              "id": "rasa mual",
+              "en": "nausea"
+            }
+          ],
           "answer": 0,
-          "key": "four-378-l02j"
+          "key": "four-383-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["chuusha"],
+          "words": [
+            "chuusha"
+          ],
           "jp": "ちゅうしゃ",
           "choices": [
             {
@@ -2708,40 +3371,124 @@
             }
           ],
           "answer": 0,
-          "key": "four-391-l03"
+          "key": "four-392-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "okurijou",
+            "juusho",
+            "chigau-v",
+            "hazuganai"
+          ],
+          "trains": "hazu-ga-nai",
+          "meaning": {
+            "id": "Tidak mungkin alamat di label pengirimannya salah.",
+            "en": "There is no way the address on the label is wrong."
+          },
+          "tokens": [
+            "おくりじょう",
+            "の",
+            "住所",
+            "が",
+            "違う",
+            "はずがありません"
+          ],
+          "distractors": [
+            "かゆい"
+          ],
+          "key": "four-361-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": [
+            "danbou"
+          ],
+          "meaning": {
+            "id": "pemanas ruangan",
+            "en": "heater"
+          },
+          "choices": [
+            "だんぼう",
+            "しんさつけん",
+            "めまい"
+          ],
+          "answer": 0,
+          "key": "four-364-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": [
+            "samuke"
+          ],
+          "jp": "寒気",
+          "choices": [
+            "寒気",
+            "しんさつけん",
+            "はきけ"
+          ],
+          "answer": 0,
+          "key": "four-384-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": [
+            "kangoshi"
+          ],
+          "jp": "かんごし",
+          "choices": [
+            {
+              "id": "perawat",
+              "en": "nurse"
+            },
+            {
+              "id": "kartu periksa klinik",
+              "en": "patient card"
+            },
+            {
+              "id": "resep obat",
+              "en": "prescription"
+            }
+          ],
+          "answer": 0,
+          "key": "four-387-l03"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
             "s4-write-a",
             "s4-match-1",
+            "four-336-l02",
             "four-337-l06",
             "s4-write-b",
-            "s4-read-mix",
+            "four-335-l03",
             "s4-write-a2",
-            "four-336-l02",
+            "four-355-l04",
             "s4-write-b2",
-            "four-340-l06"
+            "four-339-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-351-l06",
-            "four-352-l04",
-            "four-374-l02j",
-            "four-375-l03",
-            "four-353-l06",
-            "four-354-l04",
-            "four-377-l02",
+            "four-357-l06",
+            "four-358-l04",
+            "four-380-l02j",
             "four-381-l03",
-            "four-355-l06",
-            "four-356-l04",
-            "four-378-l02j",
-            "four-391-l03"
+            "four-359-l06",
+            "four-360-l04",
+            "four-383-l02",
+            "four-392-l03",
+            "four-361-l06",
+            "four-364-l04",
+            "four-384-l02j",
+            "four-387-l03"
           ]
         }
       ]
@@ -2762,9 +3509,14 @@
             "id": "Katakan: tercium bau obat.",
             "en": "Say: it smells like medicine."
           },
-          "accept": ["^(?:くすり|薬)の(?:におい|匂い)がします$"],
+          "accept": [
+            "^(?:くすり|薬)の(?:におい|匂い)がします$"
+          ],
           "example": "薬のにおいがします",
-          "words": ["medicine", "nioi"]
+          "words": [
+            "medicine",
+            "nioi"
+          ]
         },
         {
           "key": "palm-write-b",
@@ -2774,9 +3526,15 @@
             "id": "Katakan: saya datang tanpa membawa kartu asuransi.",
             "en": "Say: I came without my insurance card."
           },
-          "accept": ["^(?:ほけんしょう|保険証)を(?:もたないで)(?:きました|来ました)$"],
+          "accept": [
+            "^(?:ほけんしょう|保険証)を(?:もたないで)(?:きました|来ました)$"
+          ],
           "example": "ほけんしょうをもたないで来ました",
-          "words": ["hokenshou", "motanaide", "come-mashita"]
+          "words": [
+            "hokenshou",
+            "motanaide",
+            "come-mashita"
+          ]
         },
         {
           "key": "palm-write-a2",
@@ -2786,9 +3544,13 @@
             "id": "Katakan: saya merasa menggigil.",
             "en": "Say: I have the chills."
           },
-          "accept": ["^(?:さむけ|寒気)がします$"],
+          "accept": [
+            "^(?:さむけ|寒気)がします$"
+          ],
           "example": "寒気がします",
-          "words": ["samuke"]
+          "words": [
+            "samuke"
+          ]
         },
         {
           "key": "palm-write-b2",
@@ -2798,162 +3560,53 @@
             "id": "Katakan: saya datang tanpa membawa kartu periksa.",
             "en": "Say: I came without my patient card."
           },
-          "accept": ["^(?:しんさつけん|診察券)を(?:もたないで)(?:きました|来ました)$"],
-          "example": "しんさつけんをもたないで来ました",
-          "words": ["shinsatsuken", "motanaide", "come-mashita"]
-        },
-        {
-          "key": "palm-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ga-suru",
-              "words": ["samuke"],
-              "jp": "寒気がします",
-              "meaning": {
-                "id": "Saya merasa menggigil.",
-                "en": "I have the chills."
-              }
-            },
-            {
-              "pattern": "naide",
-              "words": ["medicine", "nomanaide", "sleep-mashita"],
-              "jp": "薬をのまないでねました",
-              "meaning": {
-                "id": "Saya tidur tanpa minum obat.",
-                "en": "I slept without taking my medicine."
-              }
-            }
+          "accept": [
+            "^(?:しんさつけん|診察券)を(?:もたないで)(?:きました|来ました)$"
           ],
-          "choices": [
-            [
-              {
-                "pattern": "ga-suru",
-                "words": ["samuke"],
-                "jp": "寒気がします",
-                "meaning": {
-                  "id": "Saya merasa menggigil.",
-                  "en": "I have the chills."
-                }
-              },
-              {
-                "pattern": "naide",
-                "words": ["medicine", "nomanaide", "sleep-mashita"],
-                "jp": "薬をのまないでねました",
-                "meaning": {
-                  "id": "Saya tidur tanpa minum obat.",
-                  "en": "I slept without taking my medicine."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "naide",
-                "words": ["breakfast", "tabenaide", "come-mashita"],
-                "jp": "朝ご飯をたべないで来ました",
-                "meaning": {
-                  "id": "Saya datang tanpa sarapan.",
-                  "en": "I came without eating breakfast."
-                }
-              },
-              {
-                "pattern": "naide",
-                "words": ["medicine", "nomanaide", "sleep-mashita"],
-                "jp": "薬をのまないでねました",
-                "meaning": {
-                  "id": "Saya tidur tanpa minum obat.",
-                  "en": "I slept without taking my medicine."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ga-suru",
-                "words": ["samuke"],
-                "jp": "寒気がします",
-                "meaning": {
-                  "id": "Saya merasa menggigil.",
-                  "en": "I have the chills."
-                }
-              },
-              {
-                "pattern": "naide",
-                "words": ["breakfast", "tabenaide", "come-mashita"],
-                "jp": "朝ご飯をたべないで来ました",
-                "meaning": {
-                  "id": "Saya datang tanpa sarapan.",
-                  "en": "I came without eating breakfast."
-                }
-              }
-            ]
+          "example": "しんさつけんをもたないで来ました",
+          "words": [
+            "shinsatsuken",
+            "motanaide",
+            "come-mashita"
           ]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["luggage", "hitotsu", "shika-only", "arimasen"],
-          "trains": "shika-nai",
-          "meaning": {
-            "id": "Barangnya hanya ada satu.",
-            "en": "There is only one package."
-          },
-          "tokens": ["荷物", "は", "一つ", "しか", "ありません"],
-          "distractors": ["はきけ"],
-          "key": "palm-395-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kangoshi"],
-          "jp": "かんごし",
-          "choices": [
-            {
-              "id": "perawat",
-              "en": "nurse"
-            },
-            {
-              "id": "kartu periksa klinik",
-              "en": "patient card"
-            },
-            {
-              "id": "resep obat",
-              "en": "prescription"
-            }
+          "words": [
+            "box",
+            "hitotsu",
+            "shika-only",
+            "arimasen"
           ],
-          "answer": 0,
-          "key": "palm-405-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["chuusha"],
-          "meaning": {
-            "id": "suntikan",
-            "en": "injection"
-          },
-          "choices": ["ちゅうしゃ", "しんさつけん", "はきけ"],
-          "answer": 0,
-          "key": "palm-406-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hyousatsu", "name", "hitotsu", "shika-only", "arimasen"],
           "trains": "shika-nai",
           "meaning": {
-            "id": "Di papan nama hanya ada satu nama.",
-            "en": "There is only one name on the nameplate."
+            "id": "Hanya ada satu kotak.",
+            "en": "There is only one box."
           },
-          "tokens": ["ひょうさつ", "には", "名前", "が", "一つ", "しか", "ありません"],
-          "distractors": ["寒気"],
-          "key": "palm-396-l06"
+          "tokens": [
+            "はこ",
+            "が",
+            "一つ",
+            "しか",
+            "ありません"
+          ],
+          "distractors": [
+            "めまい"
+          ],
+          "key": "palm-401-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["worry-nai"],
+          "words": [
+            "worry-nai"
+          ],
           "trains": "naide",
-          "choiceTrains": ["naide", "naide"],
+          "choiceTrains": [
+            "naide",
+            "naide"
+          ],
           "jp": "しんぱいしないでください",
           "choices": [
             "しんぱいしないでください",
@@ -2961,12 +3614,14 @@
             "かさを忘れないでください"
           ],
           "answer": 0,
-          "key": "palm-404-l02j"
+          "key": "palm-410-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["danbou"],
+          "words": [
+            "danbou"
+          ],
           "jp": "だんぼう",
           "choices": [
             {
@@ -2983,19 +3638,117 @@
             }
           ],
           "answer": 0,
-          "key": "palm-410-l03"
+          "key": "palm-411-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ondo"],
+          "words": [
+            "chuusha"
+          ],
           "meaning": {
-            "id": "suhu",
-            "en": "temperature"
+            "id": "suntikan",
+            "en": "injection"
           },
-          "choices": ["おんど", "しんさつけん", "しょほうせん"],
+          "choices": [
+            "ちゅうしゃ",
+            "しんさつけん",
+            "はきけ"
+          ],
           "answer": 0,
-          "key": "palm-416-l04"
+          "key": "palm-412-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "luggage",
+            "hitotsu",
+            "shika-only",
+            "arimasen"
+          ],
+          "trains": "shika-nai",
+          "meaning": {
+            "id": "Barangnya hanya ada satu.",
+            "en": "There is only one package."
+          },
+          "tokens": [
+            "荷物",
+            "は",
+            "一つ",
+            "しか",
+            "ありません"
+          ],
+          "distractors": [
+            "はきけ"
+          ],
+          "key": "palm-402-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": [
+            "kenkou"
+          ],
+          "jp": "けんこう",
+          "choices": [
+            {
+              "id": "kesehatan",
+              "en": "health"
+            },
+            {
+              "id": "kartu periksa klinik",
+              "en": "patient card"
+            },
+            {
+              "id": "rasa mual",
+              "en": "nausea"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-413-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": [
+            "ondo"
+          ],
+          "jp": "おんど",
+          "choices": [
+            {
+              "id": "suhu",
+              "en": "temperature"
+            },
+            {
+              "id": "kartu periksa klinik",
+              "en": "patient card"
+            },
+            {
+              "id": "resep obat",
+              "en": "prescription"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-416-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": [
+            "shitsudo"
+          ],
+          "meaning": {
+            "id": "kelembapan",
+            "en": "humidity"
+          },
+          "choices": [
+            "しつど",
+            "しんさつけん",
+            "やっきょく"
+          ],
+          "answer": 0,
+          "key": "palm-422-l04"
         }
       ],
       "sessions": [
@@ -3003,17 +3756,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-395-l06",
-            "palm-405-l03",
-            "palm-406-l04",
+            "palm-401-l06",
+            "palm-410-l02j",
+            "palm-411-l03",
+            "palm-412-l04",
             "palm-write-b",
-            "palm-396-l06",
+            "palm-402-l06",
             "palm-write-a2",
-            "palm-404-l02j",
+            "palm-413-l02",
             "palm-write-b2",
-            "palm-410-l03",
-            "palm-416-l04"
+            "palm-416-l03",
+            "palm-422-l04"
           ]
         }
       ]
@@ -3034,9 +3787,13 @@
             "id": "Katakan: saya merasa mual.",
             "en": "Say: I feel sick to my stomach."
           },
-          "accept": ["^(?:はきけ|吐き気)がします$"],
+          "accept": [
+            "^(?:はきけ|吐き気)がします$"
+          ],
           "example": "はきけがします",
-          "words": ["hakike"]
+          "words": [
+            "hakike"
+          ]
         },
         {
           "key": "rev-write-b",
@@ -3046,9 +3803,15 @@
             "id": "Katakan: saya datang tanpa sarapan.",
             "en": "Say: I came without eating breakfast."
           },
-          "accept": ["^(?:あさごはん|朝ごはん|朝ご飯)を(?:たべないで)(?:きました|来ました)$"],
+          "accept": [
+            "^(?:あさごはん|朝ごはん|朝ご飯)を(?:たべないで)(?:きました|来ました)$"
+          ],
           "example": "朝ご飯をたべないで来ました",
-          "words": ["breakfast", "tabenaide", "come-mashita"]
+          "words": [
+            "breakfast",
+            "tabenaide",
+            "come-mashita"
+          ]
         },
         {
           "key": "rev-write-a2",
@@ -3058,9 +3821,13 @@
             "id": "Katakan: saya merasa pusing.",
             "en": "Say: I feel dizzy."
           },
-          "accept": ["^(?:めまい)がします$"],
+          "accept": [
+            "^(?:めまい)がします$"
+          ],
           "example": "めまいがします",
-          "words": ["memai"]
+          "words": [
+            "memai"
+          ]
         },
         {
           "key": "rev-write-b2",
@@ -3070,204 +3837,211 @@
             "id": "Katakan: saya tidur tanpa minum obat.",
             "en": "Say: I slept without taking my medicine."
           },
-          "accept": ["^(?:くすり|薬)を(?:のまないで)(?:ねました)$"],
-          "example": "薬をのまないでねました",
-          "words": ["medicine", "nomanaide", "sleep-mashita"]
-        },
-        {
-          "key": "rev-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "naide",
-              "words": ["breakfast", "tabenaide", "come-mashita"],
-              "jp": "朝ご飯をたべないで来ました",
-              "meaning": {
-                "id": "Saya datang tanpa sarapan.",
-                "en": "I came without eating breakfast."
-              }
-            },
-            {
-              "pattern": "ga-suru",
-              "words": ["medicine", "nioi"],
-              "jp": "薬のにおいがします",
-              "meaning": {
-                "id": "Tercium bau obat.",
-                "en": "It smells like medicine."
-              }
-            }
+          "accept": [
+            "^(?:くすり|薬)を(?:のまないで)(?:ねました)$"
           ],
-          "choices": [
-            [
-              {
-                "pattern": "naide",
-                "words": ["breakfast", "tabenaide", "come-mashita"],
-                "jp": "朝ご飯をたべないで来ました",
-                "meaning": {
-                  "id": "Saya datang tanpa sarapan.",
-                  "en": "I came without eating breakfast."
-                }
-              },
-              {
-                "pattern": "ga-suru",
-                "words": ["medicine", "nioi"],
-                "jp": "薬のにおいがします",
-                "meaning": {
-                  "id": "Tercium bau obat.",
-                  "en": "It smells like medicine."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ga-suru",
-                "words": ["samuke"],
-                "jp": "寒気がします",
-                "meaning": {
-                  "id": "Saya merasa menggigil.",
-                  "en": "I have the chills."
-                }
-              },
-              {
-                "pattern": "ga-suru",
-                "words": ["medicine", "nioi"],
-                "jp": "薬のにおいがします",
-                "meaning": {
-                  "id": "Tercium bau obat.",
-                  "en": "It smells like medicine."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "naide",
-                "words": ["breakfast", "tabenaide", "come-mashita"],
-                "jp": "朝ご飯をたべないで来ました",
-                "meaning": {
-                  "id": "Saya datang tanpa sarapan.",
-                  "en": "I came without eating breakfast."
-                }
-              },
-              {
-                "pattern": "ga-suru",
-                "words": ["memai"],
-                "jp": "めまいがします",
-                "meaning": {
-                  "id": "Saya merasa pusing.",
-                  "en": "I feel dizzy."
-                }
-              }
-            ]
+          "example": "薬をのまないでねました",
+          "words": [
+            "medicine",
+            "nomanaide",
+            "sleep-mashita"
           ]
         },
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["samuke", "memai", "hakike", "nioi"]
+          "words": [
+            "samuke",
+            "memai",
+            "hakike",
+            "nioi"
+          ]
         },
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["zukizuki", "kayui", "yakkyoku", "shohousen"]
+          "words": [
+            "zukizuki",
+            "kayui",
+            "yakkyoku",
+            "shohousen"
+          ]
         },
         {
           "key": "rev-match-3",
           "kind": "match",
-          "words": ["tabenaide", "nomanaide", "motanaide", "sleep-mashita", "shinsatsuken"]
+          "words": [
+            "tabenaide",
+            "nomanaide",
+            "motanaide",
+            "sleep-mashita",
+            "shinsatsuken"
+          ]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["uketoru-v", "person", "hitori", "shika-only", "imasen"],
+          "words": [
+            "hyousatsu",
+            "name",
+            "hitotsu",
+            "shika-only",
+            "arimasen"
+          ],
+          "trains": "shika-nai",
+          "meaning": {
+            "id": "Di papan nama hanya ada satu nama.",
+            "en": "There is only one name on the nameplate."
+          },
+          "tokens": [
+            "ひょうさつ",
+            "には",
+            "名前",
+            "が",
+            "一つ",
+            "しか",
+            "ありません"
+          ],
+          "distractors": [
+            "寒気"
+          ],
+          "key": "review-433-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": [
+            "ondo"
+          ],
+          "meaning": {
+            "id": "suhu",
+            "en": "temperature"
+          },
+          "choices": [
+            "おんど",
+            "しんさつけん",
+            "しょほうせん"
+          ],
+          "answer": 0,
+          "key": "review-434-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": [
+            "monshinhyou"
+          ],
+          "jp": "もんしんひょう",
+          "choices": [
+            {
+              "id": "formulir keluhan",
+              "en": "medical questionnaire"
+            },
+            {
+              "id": "kartu periksa klinik",
+              "en": "patient card"
+            },
+            {
+              "id": "apotek",
+              "en": "pharmacy"
+            }
+          ],
+          "answer": 0,
+          "key": "review-436-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "uketoru-v",
+            "person",
+            "hitori",
+            "shika-only",
+            "imasen"
+          ],
           "trains": "shika-nai",
           "meaning": {
             "id": "Yang menerima hanya satu orang.",
             "en": "Only one person can receive it."
           },
-          "tokens": ["うけとる", "人", "は", "一人", "しか", "いません"],
-          "distractors": ["におい"],
-          "key": "review-424-l06"
+          "tokens": [
+            "うけとる",
+            "人",
+            "は",
+            "一人",
+            "しか",
+            "いません"
+          ],
+          "distractors": [
+            "におい"
+          ],
+          "key": "review-437-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["danbou"],
+          "words": [
+            "kashitsuki"
+          ],
           "meaning": {
-            "id": "pemanas ruangan",
-            "en": "heater"
+            "id": "pelembap udara",
+            "en": "humidifier"
           },
-          "choices": ["だんぼう", "しんさつけん", "めまい"],
+          "choices": [
+            "かしつき",
+            "しんさつけん",
+            "やっきょく"
+          ],
           "answer": 0,
-          "key": "review-425-l04"
+          "key": "review-438-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shoujou"],
-          "jp": "しょうじょう",
+          "words": [
+            "machiaishitsu"
+          ],
+          "jp": "待合室",
           "choices": [
             {
-              "id": "gejala",
-              "en": "symptom"
+              "id": "ruang tunggu",
+              "en": "waiting room"
             },
             {
               "id": "kartu periksa klinik",
               "en": "patient card"
             },
             {
-              "id": "rasa mual",
-              "en": "nausea"
+              "id": "berdenyut (nyeri)",
+              "en": "throbbing (pain)"
             }
           ],
           "answer": 0,
-          "key": "review-427-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kanrinin", "shika-only", "imasen"],
-          "trains": "shika-nai",
-          "meaning": {
-            "id": "Hanya ada pengelola gedung.",
-            "en": "Only the building manager is here."
-          },
-          "tokens": ["かんりにん", "しか", "いません"],
-          "distractors": ["めまい"],
-          "key": "review-428-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shitsudo"],
-          "meaning": {
-            "id": "kelembapan",
-            "en": "humidity"
-          },
-          "choices": ["しつど", "しんさつけん", "やっきょく"],
-          "answer": 0,
-          "key": "review-429-l04"
+          "key": "review-440-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ondo"],
-          "jp": "おんど",
+          "words": [
+            "shitsudo"
+          ],
+          "jp": "しつど",
           "choices": [
             {
-              "id": "suhu",
-              "en": "temperature"
+              "id": "kelembapan",
+              "en": "humidity"
             },
             {
               "id": "kartu periksa klinik",
               "en": "patient card"
             },
             {
-              "id": "resep obat",
-              "en": "prescription"
+              "id": "apotek",
+              "en": "pharmacy"
             }
           ],
           "answer": 0,
-          "key": "review-426-l03"
+          "key": "review-435-l03"
         }
       ],
       "sessions": [
@@ -3275,19 +4049,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-listen",
             "rev-match-1",
-            "review-424-l06",
-            "review-425-l04",
+            "review-433-l06",
+            "review-434-l04",
+            "review-436-l02",
             "rev-write-b",
             "rev-match-2",
-            "review-427-l02",
-            "review-428-l06",
+            "review-437-l06",
+            "review-438-l04",
             "rev-write-a2",
-            "review-429-l04",
+            "review-440-l02",
             "rev-match-3",
             "rev-write-b2",
-            "review-426-l03"
+            "review-435-l03"
           ]
         }
       ]

@@ -40,6 +40,7 @@ BOOK = Book(
             tips=[
                 'Pakai Vたことがあります untuk pengalaman hidup secara umum, bukan kejadian rutin seperti "kemarin makan nasi".',
                 'Jangan memakai ました di depan ことがあります: bukan ✗{行きました事があります}, melainkan 行った事があります.',
+                'Dalam tulisan Jepang modern, こと pada pola ことがあります lazim ditulis dalam hiragana.',
             ],
             exercise=[
                 fill('みやじまへ行った事があります', '行った', hint='pergi (bentuk た)'),
@@ -59,14 +60,14 @@ BOOK = Book(
             ('Tanaka', 'ふじさんに登った事がありますか'),
             ('Rina', 'はい、いちどあります'),
             ('Rina', 'みやじまへ行った事があります'),
-            ('Rina', 'なんかいもおこのみやきを食べた事があります'),
             ('Tanaka', 'おんせんに入った事があります'),
-            ('Rina', '着物を着た事があります'),
+            ('Rina', 'なんかいもおこのみやきを食べた事があります'),
+            ('Tanaka', '着物を着た事があります'),
         ],
         'questions': [
             ask('Apakah Rina pernah mendaki Gunung Fuji? Berapa kali?', 'Ya, pernah sekali (はい、いちどあります).'),
             ask('Seberapa sering Rina pernah makan okonomiyaki?', 'Sudah berkali-kali (なんかいも).'),
-            ask('Pengalaman apa yang diceritakan Tanaka?', 'Pernah berendam di onsen (おんせんに入った事があります).'),
+            ask('Dua pengalaman apa yang diceritakan Tanaka?', 'Pernah berendam di onsen (おんせんに入った事があります) dan memakai kimono (着物を着た事があります).'),
         ],
     },
     culture=[

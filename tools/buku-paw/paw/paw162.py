@@ -10,9 +10,9 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N3: 浮 深 育 与 妻',
     ],
     warmup=[
-        fill('内容からすると、この番組は大人むきです', 'からすると', lead='Lengkapi:', hint='dilihat dari'),
+        fill('彼の顔からすると、うれしいようです', 'からすると', lead='Lengkapi:', hint='dilihat dari'),
         fill('妻と約束したいじょうは、守るべきです', 'いじょうは', lead='Lengkapi:', hint='karena sudah'),
-        fill('子供料金からすると、鉄道館は子供むきです', '子供料金', lead='Lengkapi:', hint='tarif anak'),
+        fill('二人の話からすると、共通のしゅみがあるようです', '共通', lead='Lengkapi:', hint='kesamaan'),
     ],
     vocab=[
         ('Kejadian nyaris terjadi', ['obore', 'korobi', 'ochi', 'shachi', 'janpu']),

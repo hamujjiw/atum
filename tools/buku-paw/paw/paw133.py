@@ -64,10 +64,10 @@ BOOK = Book(
         'intro': 'Di kantin kampus Kyoto, Tanaka menjelaskan seluk-beluk dialek Kyoto dan kisah terkenal soal bubuzuke kepada Rina.',
         'lines': [
             ('Tanaka', '京都の人が皆京ことばを話すとはかぎりません'),
+            ('Rina', 'そうなんですか'),
             ('Tanaka', '京ことばは方言というより文化です'),
+            ('Rina', 'ほんとうにすごいと思います'),
             ('Tanaka', 'ぶぶづけは料理というよりあいさつです'),
-            ('Rina', '有名な店がおいしいとはかぎりません'),
-            ('Rina', '高い物が良いとはかぎりません'),
         ],
         'questions': [
             ask('Apakah semua warga Kyoto berbicara memakai dialek Kyoto?', 'Belum tentu semua orang Kyoto berbicara dialek Kyoto.'),

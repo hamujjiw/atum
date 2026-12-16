@@ -28,7 +28,7 @@ BOOK = Book(
             examples=[
                 'おみやげなら、きびだんごがおすすめです',
                 'れきしなら、岡山城へ行けばよいです',
-                '岡山城へ行くなら、橋を渡れば近くです',
+                'このあたりなら、レンタサイクルが便利です',
             ],
             body='Pakai *なら* untuk menangkap topik yang disebut atau dicari lawan bicara, lalu langsung memberikan '
                  'rekomendasi atau informasi yang cocok (*おみやげなら、きびだんごがおすすめです*). Berbeda dari たら '
@@ -77,14 +77,15 @@ BOOK = Book(
         'title': 'Rekomendasi wisata dan tips mencatat',
         'intro': 'Rina meminta rekomendasi tempat bersejarah dan oleh-oleh khas Okayama kepada Tanaka.',
         'lines': [
-            ('Rina', 'どの橋を渡ればよいですか'),
-            ('Tanaka', '岡山城へ行くなら、橋を渡れば近くです'),
+            ('Rina', '後楽園は駅から遠いんですか'),
+            ('Tanaka', 'ていえんなら、後楽園が有名です'),
             ('Tanaka', 'れきしなら、岡山城へ行けばよいです'),
+            ('Rina', 'そうなんですか'),
             ('Tanaka', 'おみやげなら、きびだんごがおすすめです'),
             ('Rina', '忘れないように、ノートに書きます'),
         ],
         'questions': [
-            ask('Bagaimana cara terdekat menuju Kastel Okayama menurut Tanaka?', 'Menyeberangi jembatan (橋を渡れば近くです).'),
+            ask('Taman tradisional apa yang terkenal menurut Tanaka?', 'Taman Korakuen (後楽園).'),
             ask('Apa rekomendasi Tanaka untuk sejarah dan untuk oleh-oleh?', 'Untuk sejarah: Kastel Okayama (岡山城); untuk oleh-oleh: きびだんご.'),
             ask('Apa yang dilakukan Rina supaya tidak lupa semua rekomendasi itu?', 'Mencatatnya di buku catatan (忘れないように、ノートに書きます).'),
         ],

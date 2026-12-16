@@ -30,8 +30,8 @@ KARTU = {
     (4, 'tsu'): (
         'Buat menghitung benda',
         'To count things',
-        'Satu, dua, tiga: [ひとつ]・[ふたつ]・[三つ]\nBerapa: [いくつ]ですか',
-        'One, two, three: [ひとつ]・[ふたつ]・[三つ]\nHow many: [いくつ]ですか',
+        'Satu, dua, tiga: [ひとつ]・[ふたつ]・[みっつ]\nBerapa: [いくつ]ですか',
+        'One, two, three: [ひとつ]・[ふたつ]・[みっつ]\nHow many: [いくつ]ですか',
     ),
     (4, 'counter'): (
         'Hitung benda tipis & panjang',
@@ -384,8 +384,8 @@ KARTU = {
     (23, 'te-form'): (
         'Bentuk て untuk minta tolong & pola',
         'The て form for requests & patterns',
-        'Buka: 開けます → 開けて\nMelakukan: します → して\nDatang: きます → きて',
-        'Open: 開けます → 開けて\nDo: します → して\nCome: きます → きて',
+        'Menunggu: 待ちます → 待って\nMenulis: 書きます → 書いて\nMembaca: 読みます → 読んで\nPergi: 行きます → 行って',
+        'Wait: 待ちます → 待って\nWrite: 書きます → 書いて\nRead: 読みます → 読んで\nGo: 行きます → 行って',
     ),
     (24, 'temoii'): (
         'Buat minta izin',
@@ -480,8 +480,8 @@ KARTU = {
     (29, 'koto-dekiru'): (
         'Bilang kamu bisa melakukan …',
         'Say you can do something',
-        'Berenang: およぐ → およぐ事が出来ます\nTidak bisa: 出来ます jadi 出来ません',
-        'Swim: およぐ → およぐ事が出来ます\nCan’t: 出来ます becomes 出来ません',
+        'Berenang: およぐ → およぐことができます\nTidak bisa: できます jadi できません',
+        'Swim: およぐ → およぐことができます\nCan’t: できます becomes できません',
     ),
     (29, 'shumi-koto'): (
         'Buat cerita hobimu',
@@ -498,8 +498,8 @@ KARTU = {
     (30, 'ta-koto'): (
         'Buat cerita pengalaman',
         'To talk about experiences',
-        'Pernah pergi: 行った[事があります]\nPernah memakai: 着た[事があります]',
-        'Have been: 行った[事があります]\nHave worn: 着た[事があります]',
+        'Pernah pergi: 行った[ことがあります]\nPernah memakai: 着た[ことがあります]',
+        'Have been: 行った[ことがあります]\nHave worn: 着た[ことがあります]',
     ),
     (30, 'te-kara'): (
         'Buat bilang "setelah itu, baru …"',
@@ -594,8 +594,8 @@ KARTU = {
     (35, 'to-iu'): (
         'Buat menyampaikan kata orang lain',
         'To pass on what someone said',
-        'Berita bilang: ニュースは\nBesok hujan: 雨だ → 雨だと言いました',
-        'The news said: ニュースは\nRain tomorrow: 雨だ → 雨だと言いました',
+        'Ibu bilang: 母は\nBesok hujan: 雨だ → 雨だと言いました',
+        'My mother said: 母は\nRain tomorrow: 雨だ → 雨だと言いました',
     ),
     (35, 'deshou-q'): (
         'Buat bilang "…, kan?"',
@@ -792,8 +792,8 @@ KARTU = {
     (51, 'rashii'): (
         'Sampaikan kabar yang didengar',
         'Pass on something you heard',
-        'Katanya tutup: 閉店[らしいです]\nSantai: 出来る[らしいよ]',
-        'Seems closed: 閉店[らしいです]\nCasual: 出来る[らしいよ]',
+        'Katanya tutup: 閉店[らしいです]\nSantai: できる[らしいよ]',
+        'Seems closed: 閉店[らしいです]\nCasual: できる[らしいよ]',
     ),
     (51, 'you-mitai'): (
         'Bilang "sepertinya" dari tampilan',
@@ -1062,8 +1062,8 @@ KARTU = {
     (73, 'to-iu-koto'): (
         'Sampaikan info yang kamu terima',
         'Pass on info you received',
-        'Ada rapat: ある[と言うことです]\nGratis: むりょうだ[と言うことです]',
-        "There's a meeting: ある[と言うことです]\nFree: むりょうだ[と言うことです]",
+        'Ada rapat: ある[ということです]\nGratis: むりょうだ[ということです]',
+        "There's a meeting: ある[ということです]\nFree: むりょうだ[ということです]",
     ),
     (74, 'igai'): (
         'Buat bilang "selain …"',

@@ -135,7 +135,7 @@ class N4Paw:
             elif kind == ']':
                 out += ')?'
             elif kind == 'text':
-                out += _js_escape(hira(value).replace('、', ''))
+                out += _js_escape(re.sub(r'[、,。.!！？?\s]', '', hira(value)))
             else:
                 forms = []
                 for key in value:

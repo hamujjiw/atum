@@ -11,7 +11,7 @@ BOOK = Book(
     ],
     warmup=[
         fill('寒くなるにつれてもみじが赤くなります', 'につれて', lead='Lengkapi:', hint='seiring'),
-        fill('秋から十一月にかけて紅葉がきれいです', 'にかけて', lead='Lengkapi:', hint='sampai sekitar'),
+        fill('午前から昼にかけて雨が降ったそうです', 'にかけて', lead='Lengkapi:', hint='sampai sekitar'),
         fill('駅からお寺にかけて工事があります', '工事', lead='Lengkapi:', hint='konstruksi'),
     ],
     vocab=[
@@ -25,15 +25,15 @@ BOOK = Book(
             'ni-watatte',
             'Nにわたって: sepanjang / selama N penuh',
             'N (durasi / luas / jumlah besar) + にわたって',
-            examples=['十年にわたってここに住んでいます', '長い間にわたってこの祭りが開かれています'],
-            body='Gunakan *Nにわたって* untuk menekankan betapa panjang rentang waktu atau betapa luas cakupan wilayah suatu kejadian ("selama sepuluh tahun penuh", "dalam kurun waktu panjang").',
+            examples=['長い間にわたってこの祭りが開かれています', '長い間にわたって雨がふりつづけています'],
+            body='Gunakan *Nにわたって* untuk menekankan betapa panjang rentang waktu atau betapa luas cakupan wilayah suatu kejadian, festival, atau proyek ("dalam kurun waktu panjang").',
             tips=[
-                'にわたって menekankan skala besar atau panjang, jadi terasa kurang pas untuk durasi super singkat seperti ✗{一分にわたって}.',
+                'にわたって menekankan skala besar atau panjang, jadi terasa kurang pas untuk durasi singkat atau sekadar lama tinggal pribadi.',
             ],
             exercise=[
-                fill('十年にわたってここに住んでいます', 'にわたって', hint='selama ... penuh'),
-                order('長い間にわたってこの祭りが開かれています', ['長い間に', 'わたって', 'この祭りが', '開かれています']),
-                write('Tulis: "Hujan terus turun selama waktu yang lama."', '長い間にわたって雨がふりつづけています'),
+                fill('長い間にわたってこの祭りが開かれています', 'にわたって', hint='selama ... penuh'),
+                order('長い間にわたって雨がふりつづけています', ['長い間に', 'わたって', '雨が', 'ふりつづけています']),
+                write('Tulis: "Festival ini berlangsung selama waktu yang lama."', '長い間にわたってこの祭りが開かれています'),
             ],
         ),
         Pattern(
@@ -64,13 +64,14 @@ BOOK = Book(
         'intro': 'Sato mengajak Rina berjalan santai di tepi Sungai Kamo sambil bercerita tentang festival lama di Kyoto.',
         'lines': [
             ('Sato', 'かもがわにそって歩きます'),
-            ('Sato', '十年にわたってここに住んでいます'),
+            ('Rina', '道にそって小さい店がならんでいます'),
             ('Sato', '長い間にわたってこの祭りが開かれています'),
-            ('Rina', '駅からお寺にかけて工事があります'),
+            ('Rina', 'ほんとうにすごいと思います'),
+            ('Sato', '一年中観光客が来ます'),
         ],
         'questions': [
-            ask('Sudah berapa lama Sato tinggal di tempat itu?', 'Selama sepuluh tahun (十年にわたって).'),
-            ask('Mereka berjalan kaki menyusuri sungai apa?', 'Sungai Kamo (かもがわ).'),
+            ask('Mereka berjalan kaki menyusuri sungai apa, dan apa yang berjajar di sepanjang jalan?', 'Menyusuri Sungai Kamo (かもがわ), dan toko-toko kecil berjajar di sepanjang jalan (道にそって小さい店がならんでいます).'),
+            ask('Kapan wisatawan datang ke tempat itu menurut Sato?', 'Sepanjang tahun (一年中観光客が来ます).'),
         ],
     },
     culture=[
@@ -84,7 +85,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('十年にわたってここに住んでいます'),
+        read('長い間にわたってこの祭りが開かれています'),
         read('かもがわにそって歩きます'),
         write('Tulis: "Festival ini berlangsung selama waktu yang lama."', '長い間にわたってこの祭りが開かれています'),
         kanji_write(('なんさい', '何歳'), ('ことわる', '断る'), ('ながれる', '流れる'), ('きし', '岸')),

@@ -6,9 +6,8 @@
 from core import *
 
 city('fukuoka', 'Fukuoka', '福岡', 'ふくおか',
-     'Mulai dari nol: salam, kenalan, makan, belanja, dan jalan-jalan di kota, sambil belajar semua kana.',
-     'Start from zero: greetings, meeting people, eating, shopping, and getting around town, while learning '
-     'all the kana.', beginner=True, strict=True, sessions=128, kana_end='f-u16',
+     'Mulai dari nol: salam, kenalan, makan, belanja, dan jalan-jalan di kota.',
+     'Start from zero: greetings, meeting people, eating, shopping, and getting around town.', beginner=True, strict=True, sessions=128, kana_end='f-u16',
      level=('Mulai dari nol', 'Starting from zero'),
      can=[('Menyapa, berterima kasih, dan minta maaf sesuai situasi',
            'Greet, thank, and apologize in a way that fits the moment'),
@@ -17,8 +16,8 @@ city('fukuoka', 'Fukuoka', '福岡', 'ふくおか',
           ('Memperkenalkan diri: nama, asal, dan pekerjaan', 'Introduce yourself: your name, country, and job'),
           ('Memesan makanan dan minuman, menanyakan harga, lalu membayar',
            'Order food and drinks, ask the price, and pay'),
-          ('Menanyakan tempat, naik kendaraan, dan membaca semua kana',
-           'Ask where places are, ride transport, and read all the kana')])
+          ('Menanyakan tempat dan naik kendaraan di kota',
+           'Ask where places are and ride transport around town')])
 
 stage(1, 'Hari Pertama', 'First Day',
       'Menyapa, berterima kasih, minta maaf, dan bilang kalau belum paham.',

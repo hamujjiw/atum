@@ -19,7 +19,7 @@ WORDS = [
     word('there-p', 'そこ', 'situ', 'there'),
     word('yonder', 'あそこ', 'sana', 'over there'),
     word('where', 'どこ', 'mana', 'where'),
-    word('way-in', 'いりぐち', 'pintu masuk gedung', 'entrance', '入口', '入り口'),
+    word('way-in', 'いりぐち', 'pintu masuk', 'entrance', '入口', '入り口'),
     word('way-out', 'でぐち', 'pintu keluar', 'exit', '出口'),
     word('first-floor', 'いっかい', 'lantai satu', 'first floor', '一階', '1階', '1かい'),
     word('elevator', 'エレベーター', 'lift', 'elevator'),
@@ -74,7 +74,7 @@ TOILET_LEFT = L('{toilet}は{left}に{aru-masu}', 'Toiletnya ada di kiri.', 'The
 KITCHEN_RIGHT = L('{kitchen}は{right}に{aru-masu}', 'Dapurnya ada di kanan.', 'The kitchen is on the right.', 'wa-ni')
 FRIEND_OUTSIDE = L('{friend}は{outside}に{iru-masu}', 'Temanku ada di luar.', 'My friend is outside.', 'wa-ni')
 DICT_DESK = L('{dictionary}は{desk}の{top}に{aru-masu}', 'Kamusnya ada di atas meja.', 'The dictionary is on the desk.', 'wa-ni')
-ELEV_NEAR = L('{elevator}は{way-in}の{near}に{aru-masu}', 'Liftnya ada di dekat pintu masuk gedung.',
+ELEV_NEAR = L('{elevator}は{way-in}の{near}に{aru-masu}', 'Liftnya ada di dekat pintu masuk.',
               'The elevator is near the entrance.', 'wa-ni')
 SHOP_FLOOR = L('{shop}は{first-floor}に{aru-masu}', 'Tokonya ada di lantai satu.', 'The shop is on the first floor.', 'wa-ni')
 TEACHER_BUILDING = L('{teacher}は{building}の{inside}に{iru-masu}', 'Gurunya ada di dalam gedung.',

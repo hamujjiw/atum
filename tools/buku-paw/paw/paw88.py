@@ -34,7 +34,7 @@ BOOK = Book(
                  '(*じしんの場合は*, *火事の場合は*, *雨の場合は*). Kata benda di depannya wajib memakai *の*.',
             tips=[
                 'Jangan lupakan の setelah kata benda: じしんの場合は, bukan ✗{じしん場合は}.',
-                'Pola 場合は terasa resmi dan rapi — jauh lebih umum di papan instruksi dan latihan darurat dibanding たら biasa.',
+                'Pola 場合は terasa resmi dan rapi, jauh lebih umum di papan instruksi dan latihan darurat dibanding たら biasa.',
             ],
             exercise=[
                 fill('じしんの場合はつくえの下に入ってください', '場合は', hint='kalau terjadi'),
@@ -75,14 +75,14 @@ BOOK = Book(
         'intro': 'Dalam latihan darurat warga di Kobe, petugas menjelaskan langkah keselamatan saat gempa dan kebakaran.',
         'lines': [
             ('Petugas', 'じしんの場合はつくえの下に入ってください'),
-            ('Petugas', '火事の場合はエレベーターを使わないでください'),
-            ('Petugas', '危険な所に入ってはいけません'),
             ('Rina', '水をじゅんびする必要があります'),
-            ('Tanaka', 'ひなんばしょをかくにんする必要があります'),
+            ('Petugas', '火事の場合はエレベーターを使わないでください'),
+            ('Rina', 'ひなんばしょをかくにんする必要があります'),
+            ('Petugas', '危険な所に入ってはいけません'),
         ],
         'questions': [
             ask('Apa yang harus dilakukan jika terjadi gempa dan jika terjadi kebakaran?', 'Saat gempa: masuk ke bawah meja (つくえの下に入ってください); saat kebakaran: jangan memakai lift (エレベーターを使わないでください).'),
-            ask('Dua persiapan apa yang perlu dilakukan Rina dan Tanaka sejak sebelum bencana?', 'Menyiapkan air (水をじゅんびする) dan mengecek tempat evakuasi (ひなんばしょをかくにんする).'),
+            ask('Dua persiapan apa yang perlu dilakukan Rina sejak sebelum bencana?', 'Menyiapkan air (水をじゅんびする) dan mengecek tempat evakuasi (ひなんばしょをかくにんする).'),
         ],
     },
     culture=[

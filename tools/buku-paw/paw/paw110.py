@@ -63,15 +63,15 @@ BOOK = Book(
         'title': 'Menyesuaikan diri dengan dialek Kansai',
         'intro': 'Rina agak cemas karena belum terbiasa dengan dialek Osaka, lalu Yuki menenangkannya.',
         'lines': [
+            ('Rina', 'おおさかの言葉は習ったばかりです'),
             ('Yuki', '心配することはありません'),
-            ('Yuki', 'あせることはありません'),
             ('Yuki', 'ちいきによって方言が違います'),
-            ('Rina', '人によって考え方が違います'),
-            ('Yuki', 'えんりょすることはありません'),
+            ('Rina', '国によって習慣が違います'),
+            ('Yuki', 'あせることはありません'),
         ],
         'questions': [
-            ask('Bagaimana cara Yuki menenangkan Rina?', 'Ia bilang tidak perlu khawatir, tidak perlu panik, dan tidak perlu sungkan.'),
-            ask('Apa yang berbeda-beda tergantung daerah dan tergantung orang?', 'Dialek (方言) berbeda tergantung daerah, dan cara berpikir (考え方) berbeda tergantung orang.'),
+            ask('Bagaimana cara Yuki menenangkan Rina?', 'Ia bilang tidak perlu khawatir (心配することはありません) dan tidak perlu panik (あせることはありません).'),
+            ask('Apa yang berbeda-beda tergantung daerah dan tergantung negara?', 'Dialek (方言) berbeda tergantung daerah, dan kebiasaan (習慣) berbeda tergantung negara.'),
         ],
     },
     culture=[

@@ -29,7 +29,10 @@ STORIES = [
                 'caption_en': 'A week after the move. Atum comes to stay and help you tidy up.',
                 'cats': {'atum': 'cheer', 'me': 'happy'},
                 'outfits': {'atum': 'koper'},
-                'lines': [('atum', 'もえるごみはいつですか。'), ('me', 'もえるごみは月曜日と木曜日です。')],
+                'lines': [('atum', 'もえるごみはいつですか。'),
+                          ('me', 'もえるごみは月曜日と木曜日です。',
+                           'Sampah yang bisa dibakar dibuang hari Senin dan Kamis.',
+                           'Burnable trash goes out on Mondays and Thursdays.')],
             },
             {
                 'scene': 'rumah',
@@ -179,7 +182,9 @@ STORIES = [
                 'caption_en': 'Ace takes your cat to a clinic near the station. In the waiting room, Ace teases your cat.',
                 'cats': {'ace': 'happy', 'me': 'sad'},
                 'outfits': {},
-                'lines': [('ace', 'きょうはちゅうしゃをしますか。'), ('me', 'ちゅうしゃはきらいです。')],
+                'lines': [('ace', 'きょうはちゅうしゃをしますか。',
+                           'Apakah hari ini kamu disuntik?', 'Will you get a shot today?'),
+                          ('me', 'ちゅうしゃはきらいです。')],
             },
             {
                 'scene': 'klinik',

@@ -114,9 +114,9 @@ def _build():
     GAIDO_JOUZU = L('{gaido}は{tenji}を{setsumei}するのが{skilled}です',
                     'Pemandunya pandai menjelaskan pameran.',
                     'The guide is good at explaining the exhibition.', 'no-wa-ga')
-    SATSUEI_KINSHI = L('{satsuei}は{prohibited}なので、{photo}を{watch-masen}',
-                       'Karena pemotretan dilarang, saya tidak memotret di sini.',
-                       'Since photography is prohibited, I do not take photos here.', 'node')
+    SATSUEI_KINSHI = L('{satsuei}は{prohibited}なので、{photo}をとりません',
+                       'Karena pemotretan dilarang, saya tidak memotret.',
+                       'Since photography is prohibited, I will not take photos.', 'node')
     AME_NODE = L('{rain}なので、{oohara}へ{come-mashita}',
                  'Karena hujan, saya datang ke Museum Seni Ohara.',
                  'Since it is raining, I came to the Ohara Museum of Art.', 'node')
@@ -125,9 +125,9 @@ def _build():
                   'Since I am interested in the exhibition, I came to Kurashiki.', 'node')
 
     # --- Langkah 3: kontras から vs ので & ungkapan bertamu おじゃまします ---
-    OJAMA_LINE = L('{ojamashimasu}、{temiyage}に{kibidango}を{motta}',
-                   'Permisi masuk; saya membawa kibidango sebagai buah tangan.',
-                   'Excuse me for intruding; I brought kibidango as a small gift.', None)
+    OJAMA_LINE = L('{ojamashimasu}。{temiyage}に{kibidango}を{carry-te}きました',
+                   'Permisi. Saya membawa kibidango sebagai buah tangan.',
+                   'Excuse me for intruding. I brought kibidango as a gift.', None)
     SUBARASHII_KANSOU = L('{tenji}は{igaito}{subarashii}ので、{kansou}を{write-masu}',
                           'Karena pamerannya ternyata luar biasa, saya menulis kesan saya.',
                           'Since the exhibition is surprisingly wonderful, I will write my impressions.', 'node')

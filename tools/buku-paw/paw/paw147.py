@@ -33,7 +33,7 @@ BOOK = Book(
             exercise=[
                 fill('木造というのは木で作った建物のことです', 'というのは', hint='yang dimaksud ... adalah'),
                 order('しゃちほこというのはお城の上にある魚です', ['しゃちほこというのは', 'お城の上に', 'ある', '魚です']),
-                write('Tulis: "Bushou itu orang yang dulu bertarung memimpin pasukan."', 'ぶしょうというのは昔戦う人のことです'),
+                write('Tulis: "Tango itu maksudnya satu kata."', '単語というのは一つの言葉のことです'),
             ],
         ),
         Pattern(

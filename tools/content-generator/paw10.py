@@ -55,7 +55,7 @@ L = P.line
 CARRIERS = P.carriers
 
 
-TIME_CARRIERS = [carrier('時', 'ichiji', 'じ'), carrier('分', 'ippun', 'ふん'), carrier('半', 'ichijihan', 'はん')]
+TIME_CARRIERS = [carrier('時', 'ichiji', 'じ'), carrier('分', 'ippun', 'ぷん'), carrier('半', 'ichijihan', 'はん')]
 DATE_CARRIERS = [carrier('日', 'one-day', 'にち'), carrier('月', 'ichigatsu', 'がつ'), carrier('年', 'ichinen', 'ねん')]
 CARRIERS += [*TIME_CARRIERS, *DATE_CARRIERS]
 
@@ -73,17 +73,17 @@ TONIGHT_RAMEN = L('{tonight}{ramen}を{eat-masu}', 'Malam ini saya makan ramen.'
 TODAY_COFFEE = L('{today}{coffee}を{drink-masu}', 'Hari ini saya minum kopi.', "I'll drink coffee today.", None)
 ASK_WHEN = L('{nanji}に{eat-masu}か', 'Jam berapa kamu makan?', 'What time do you eat?', 'when')
 
-BDAY_MARCH = L('{birthday}は{three}{month-o}です', 'Ulang tahunku bulan Maret.', 'My birthday is in March.', 'date')
-BDAY_MAY = L('{birthday}は{five}{month-o}です', 'Ulang tahunku bulan Mei.', 'My birthday is in May.', 'date')
-BDAY_OCT = L('{birthday}は{ten}{month-o}です', 'Ulang tahunku bulan Oktober.', 'My birthday is in October.', 'date')
+BDAY_MARCH = L('{birthday}は{three}{month-o}です', 'Ulang tahun saya bulan Maret.', 'My birthday is in March.', 'date')
+BDAY_MAY = L('{birthday}は{five}{month-o}です', 'Ulang tahun saya bulan Mei.', 'My birthday is in May.', 'date')
+BDAY_OCT = L('{birthday}は{ten}{month-o}です', 'Ulang tahun saya bulan Oktober.', 'My birthday is in October.', 'date')
 ASK_BDAY = L('{birthday}は{nangatsu}ですか', 'Ulang tahunmu bulan apa?', 'Which month is your birthday?', 'date')
 SAY_JUNE = L('{six}{month-o}です', 'Bulan Juni.', "It's in June.", 'date')
 SAY_FEB = L('{two}{month-o}です', 'Bulan Februari.', "It's in February.", 'date')
 
 ASK_AGE = L('{nansai}ですか', 'Umurnya berapa?', 'How old are you?', 'age')
-SELF_TWENTY = L('{self}は{twenty-age}です', 'Umurku dua puluh tahun.', "I'm twenty.", 'age')
+SELF_TWENTY = L('{self}は{twenty-age}です', 'Umur saya dua puluh tahun.', "I'm twenty.", 'age')
 CHILD_FIVE = L('{child}は{five}{age-o}です', 'Anak itu umur lima tahun.', 'The child is five.', 'age')
-SISTER_THREE = L('{younger-sister}は{three}{age-o}です', 'Adik perempuanku umur tiga tahun.', 'My little sister is three.', 'age')
+SISTER_THREE = L('{younger-sister}は{three}{age-o}です', 'Adik perempuan saya umur tiga tahun.', 'My little sister is three.', 'age')
 SAY_TWENTY = L('{twenty-age}です', 'Dua puluh tahun.', "I'm twenty.", 'age')
 SAY_SIX = L('{six}{age-o}です', 'Enam tahun.', "I'm six.", 'age')
 

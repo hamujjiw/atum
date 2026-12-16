@@ -10,9 +10,9 @@ BOOK = Book(
         'membaca dan menulis 4 kanji: 助 礼 始 終',
     ],
     warmup=[
-        fill('メールでれんらくさきをお届けします', 'お届けします', lead='Lengkapi:', hint='saya sampaikan'),
-        fill('駅までお送りします、ごえんりょなくどうぞ', 'お送りします', lead='Lengkapi:', hint='biar saya antar'),
-        order('メールでれんらくさきをお届けします', ['メール', 'で', 'れんらくさき', 'を', 'お届けします']),
+        fill('お客様の荷物をお持ちします', 'お持ちします', lead='Lengkapi:', hint='biar saya bawakan'),
+        fill('こちらの部屋へご案内します', 'ご案内します', lead='Lengkapi:', hint='biar saya pandu'),
+        order('お客様の荷物をお持ちします', ['お客様', 'の', '荷物', 'を', 'お持ちします']),
     ],
     vocab=[
         ('Kontak dan terima kasih', ['meishi', 'denwabangou', 'nimotsu-motsu', 'shoukai', 'osewaninaru', 'okagesamade', 'haikenshimashita']),
@@ -26,22 +26,20 @@ BOOK = Book(
         Pattern(
             'te-itadakemasenka',
             'Vていただけませんか: meminta tolong dengan sangat sopan',
-            'Vて + いただけませんか ("sudikah Anda ...?")',
+            'Vて + いただけませんか ("bisakah Anda ...?")',
             examples=[
                 'でんわばんごうをおしえていただけませんか',
-                'お礼にきびだんごをいただきます、まことにありがとうございます',
             ],
             body='Untuk meminta tolong kepada guru, atasan, atau kenalan baru dengan tingkat kesopanan tinggi, ganti '
                  '〜てください menjadi *Vていただけませんか* (*おしえていただけませんか*, *てつだっていただけませんか*, '
                  '*おくっていただけませんか*). Harfiahnya: "bolehkah saya menerima kebaikan Anda melakukan...?".',
             tips=[
-                'Urutan kesopanan meminta tolong dari santai ke resmi: 〜てください → 〜ていただけませんか.',
-                'Saat menerima hadiah atau tanda terima kasih, jawab dengan rendah hati: お礼にきびだんごをいただきます.',
+                'Kesopanan minta tolong: 〜てください → 〜ていただけませんか. Hindari ごえんりょなく saat meminta bantuan.',
             ],
             exercise=[
-                fill('でんわばんごうをおしえていただけませんか', 'おしえていただけませんか', hint='sudikah memberitahu'),
+                fill('でんわばんごうをおしえていただけませんか', 'おしえていただけませんか', hint='bisakah memberitahu'),
                 order('でんわばんごうをおしえていただけませんか', ['でんわばんごう', 'を', 'おしえていただけませんか']),
-                write('Tulis: "Sudikah Anda memberitahu nomor teleponnya?"', 'でんわばんごうをおしえていただけませんか'),
+                write('Tulis: "Bisakah Anda memberitahu nomor teleponnya?"', 'でんわばんごうをおしえていただけませんか'),
             ],
         ),
         Pattern(
@@ -74,19 +72,17 @@ BOOK = Book(
         '終': [('終わる', 'おわる', 'selesai'), ('終わります', 'おわります', 'selesai (sopan)')],
     },
     dialog={
-        'title': 'Berkemas sebelum pindah ke Kobe',
-        'intro': 'Rina hampir selesai mengepak barang untuk pindah dari Okayama ke Kobe dan berpamitan dengan Tanaka.',
+        'title': 'Pamit di peron sebelum pindah ke Kobe',
+        'intro': 'Rina baru saja tiba di peron Stasiun Okayama untuk pindah ke Kobe dan berpamitan dengan Tanaka.',
         'lines': [
-            ('Rina', '今、ひっこしのにづくりしているところです'),
-            ('Rina', 'さっきにづくりが終わったところです'),
+            ('Rina', 'ちょうどホームに着いたところです'),
             ('Tanaka', 'でんわばんごうをおしえていただけませんか'),
-            ('Tanaka', 'お礼にきびだんごをいただきます、まことにありがとうございます'),
             ('Rina', '今、しんかんせんに乗るところです'),
+            ('Tanaka', 'お別れはさびしいですが、また会いましょう'),
         ],
         'questions': [
-            ask('Apa status persiapan pindahan Rina di awal lalu di baris kedua?', 'Awalnya sedang di tengah berkemas (にづくりしているところです), lalu baru saja selesai (さっきにづくりが終わったところです).'),
+            ask('Apa yang baru saja dilakukan Rina di awal?', 'Baru saja tiba di peron (ちょうどホームに着いたところです).'),
             ask('Apa yang diminta Tanaka secara sangat sopan?', 'Nomor telepon Rina (でんわばんごうをおしえていただけませんか).'),
-            ask('Apa yang baru akan dilakukan Rina di akhir percakapan?', 'Baru akan naik Shinkansen (今、しんかんせんに乗るところです).'),
         ],
     },
     culture=[

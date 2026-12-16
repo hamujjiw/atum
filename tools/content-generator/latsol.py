@@ -22,6 +22,22 @@ from pattern_markers import MARKERS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', 'content'))
+VOICE_INDEX = os.path.normpath(os.path.join(HERE, '..', '..', 'src', 'assets', 'voice', 'index.json'))
+if os.path.exists(VOICE_INDEX):
+    with open(VOICE_INDEX, encoding='utf-8') as _vf:
+        _SLOW_CLIPS = frozenset(k[5:].replace('、', '').replace('。', '')
+                                for k in json.load(_vf).get('clips', {}) if k.startswith('slow:'))
+else:
+    _SLOW_CLIPS = None
+
+
+def _has_slow_clip(text):
+    if _SLOW_CLIPS is None:
+        return True
+    norm = re.sub(r'[。．.！!\s、]+', '', text)
+    if norm in _SLOW_CLIPS:
+        return True
+    return re.sub(r'[。．.！!\s、]+', '', kana_of(text)) in _SLOW_CLIPS
 LEVELS = {'N5': (1, 48), 'N4': (49, 96), 'N3': (97, 168), 'N2': (169, 216)}
 TYPES = ('kosakata', 'tatabahasa', 'membaca', 'mendengar')
 MIN_POOL = 40
@@ -131,12 +147,40 @@ LOOKALIKE = {
 # lain berbacaan sama (放言 dibaca ほうげん seperti 方言) dan ejaan lain (坐った untuk 座った). Tambahkan di sini kalau
 # ada pengecoh baru yang ternyata kata sungguhan.
 REAL_SPELLINGS = frozenset({'放言', '坐った'})
+# Akhiran terikat tanpa konteks (月 = がつ) dan kata bantu yang lazim ditulis kana (出来る) tidak dijadikan soal baca/tulis.
+SKIP_VOCAB = frozenset({'month-o', 'can-v'})
+KANA_PREFERRED = frozenset({'出来る', '出来', '有る', '在る', '居る', '成る'})
+# Frasa kalimat panjang (mis. 手伝っていただけませんか) tidak masuk bank baca/tulis kosakata tunggal.
+MAX_VOCAB_SPELLING = 8
 
-VOICED = dict(zip('かきくけこさしすせそたちつてとはひふへほ', 'がぎぐげござじずぜぞだぢづでどばびぶべぼ'))
+# Hindari menghasilkan ぢ/づ baru (sangat jarang di ejaan modern, mudah ketahuan sebagai pengecoh palsu).
+VOICED = dict(zip('かきくけこさしすせそたてとはひふへほ', 'がぎぐげござじずぜぞだでどばびぶべぼ'))
 VOICED.update({v: k for k, v in list(VOICED.items())})
+VOICED.update({'ぢ': 'ち', 'づ': 'つ'})
 SOKUON_NEXT = set('かきくけこさしすせそたちつてとぱぴぷぺぽ')
-O_U = set('こそとのほもよろごぞどぼぽくすつぬふむゆるぐずづぶぷ')
+O_ROW = set('こそとのほもよろごぞどぼぽ')
+U_LONG = set('くすつふゆ')
 SMALL = set('ゃゅょぁぃぅぇぉ')
+SMALL_LONG = set('ゅょ')
+VOWEL_SWAP = {
+    'あ': 'お', 'い': 'え', 'う': 'お', 'え': 'い', 'お': 'あ',
+    'か': 'こ', 'き': 'け', 'く': 'こ', 'け': 'き', 'こ': 'く',
+    'さ': 'そ', 'し': 'せ', 'す': 'そ', 'せ': 'し', 'そ': 'さ',
+    'た': 'と', 'ち': 'て', 'つ': 'と', 'て': 'ち', 'と': 'た',
+    'な': 'の', 'に': 'ね', 'ぬ': 'の', 'ね': 'に', 'の': 'な',
+    'は': 'ほ', 'ひ': 'へ', 'ふ': 'ほ', 'へ': 'ひ', 'ほ': 'は',
+    'ま': 'も', 'み': 'め', 'む': 'も', 'め': 'み', 'も': 'ま',
+    'ら': 'ろ', 'り': 'れ', 'る': 'ろ', 'れ': 'り', 'ろ': 'ら',
+}
+# Penjaga kemiripan pilihan arti Indonesia agar dua terjemahan yang maknanya praktis sama tidak muncul bersama.
+ID_STOP = frozenset({
+    'yang', 'di', 'ke', 'dari', 'dan', 'atau', 'ini', 'itu', 'adalah', 'ada',
+    'dengan', 'untuk', 'pada', 'dalam', 'karena', 'sebab', 'jadi', 'kalau', 'jika', 'bila',
+    'sudah', 'telah', 'sedang', 'akan', 'masih', 'saja', 'hanya', 'cuma', 'juga', 'pun',
+    'ya', 'sih', 'nih', 'lho', 'deh', 'kan', 'dong', 'nya', 'saat', 'ketika', 'waktu',
+})
+ID_NORM = {'tak': 'tidak', 'nggak': 'tidak', 'gak': 'tidak', 'enggak': 'tidak', 'sebelum': 'belum'}
+ID_NEG = frozenset({'tidak', 'bukan', 'jangan', 'belum', 'tanpa', 'apakah'})
 
 
 def load():
@@ -229,35 +273,108 @@ def tail_of(spelling, reading):
 
 
 def valid_kana(text):
+    """Tolak bacaan yang melanggar fonotaktik kana modern (mis. ゃう, うう, っ ganda, んっ, うっ)."""
     if not text or text[0] in 'っんー' or text[0] in SMALL or text[-1] == 'っ':
+        return False
+    if text.count('っ') > 1:
+        return False
+    if any(bad in text for bad in ('うう', 'っっ', 'んっ', 'ーっ', 'うっ')):
         return False
     for a, b in zip(text, text[1:]):
         if a == 'っ' and b not in SOKUON_NEXT:
             return False
+        if a in SMALL and b in SMALL:
+            return False
+        if a in SMALL and a not in SMALL_LONG and b == 'う':
+            return False
     return True
 
 
-def misreadings(stem):
-    """Bacaan salah yang mirip: panjang-pendek vokal, tenten, dan tsu kecil, bergantian jenisnya."""
-    long_, voice, sokuon = [], [], []
+def misreadings(stem, tail='', kanji_len=2):
+    """Bacaan salah yang mirip dan tetap sah secara fonotaktik: panjang-pendek vokal, tenten, dan tsu kecil."""
+    long_, voice, sokuon, shift, long_kun = [], [], [], [], []
+    has_sokuon = 'っ' in (stem + tail)
     for i, ch in enumerate(stem):
-        nxt = stem[i + 1] if i + 1 < len(stem) else ''
-        if ch in O_U and nxt != 'う' and nxt not in SMALL:
+        nxt = stem[i + 1] if i + 1 < len(stem) else tail[:1]
+        prev = stem[i - 1] if i > 0 else ''
+        if ch in O_ROW and nxt != 'う' and nxt not in SMALL and prev not in SMALL:
+            if kanji_len >= 2:
+                if i + 1 < len(stem) or len(stem) >= 2:
+                    long_.append(stem[:i + 1] + 'う' + stem[i + 1:])
+            elif i + 1 < len(stem) and len(stem) >= 2:
+                long_kun.append(stem[:i + 1] + 'う' + stem[i + 1:])
+        if ch in U_LONG and kanji_len >= 2 and i + 1 < len(stem) and nxt != 'う' and nxt not in SMALL:
             long_.append(stem[:i + 1] + 'う' + stem[i + 1:])
         if ch == 'う' and i > 0:
             long_.append(stem[:i] + stem[i + 1:])
-        if ch in SMALL and nxt != 'う':
+        if ch in SMALL_LONG and nxt != 'う':
             long_.append(stem[:i + 1] + 'う' + stem[i + 1:])
         if ch in VOICED:
             voice.append(stem[:i] + VOICED[ch] + stem[i + 1:])
         if ch == 'っ':
             sokuon.append(stem[:i] + stem[i + 1:])
-        elif i > 0 and ch in SOKUON_NEXT and stem[i - 1] != 'っ':
+        elif (not has_sokuon and kanji_len >= 2 and i > 0 and ch in SOKUON_NEXT
+              and prev not in 'っんーう' and prev not in SMALL and nxt not in SMALL):
             sokuon.append(stem[:i] + 'っ' + stem[i:])
+        if (ch in VOWEL_SWAP and nxt not in SMALL and prev not in SMALL
+                and not (ch == 'う' and prev in (O_ROW | U_LONG | SMALL_LONG))):
+            shift.append(stem[:i] + VOWEL_SWAP[ch] + stem[i + 1:])
+        if ch == 'ん' and i > 0:
+            shift.append(stem[:i] + stem[i + 1:])
     out = []
-    for group in zip(*(g + [None] * (len(stem) * 2) for g in (long_, voice, sokuon))):
+    for group in zip_longest(long_, voice, sokuon):
         out += [x for x in group if x]
+    return out + shift + long_kun
+
+
+def _id_tokens(text):
+    out = set()
+    for word in re.findall(r'[a-z]+', text.lower()):
+        word = ID_NORM.get(word, word)
+        if word in ID_STOP:
+            continue
+        if len(word) >= 6:
+            for suf in ('nya', 'kan', 'lah', 'kah'):
+                if word.endswith(suf) and len(word) - len(suf) >= 4:
+                    word = word[:-len(suf)]
+                    break
+            for pre in ('meng', 'meny', 'mem', 'men', 'me', 'ber', 'ter', 'per', 'di'):
+                if word.startswith(pre) and len(word) - len(pre) >= 4:
+                    word = word[len(pre):]
+                    break
+        out.add(word)
     return out
+
+
+def _too_similar(a, b):
+    if a.strip().lower() == b.strip().lower():
+        return True
+    if a.rstrip().endswith('?') != b.rstrip().endswith('?'):
+        return False
+    ta, tb = _id_tokens(a), _id_tokens(b)
+    if not ta or not tb or (ta & ID_NEG) != (tb & ID_NEG):
+        return False
+    inter = len(ta & tb)
+    return ta == tb or (inter >= 3 and inter / len(ta | tb) >= 0.72)
+
+
+def _has_similar_choices(choices):
+    texts = [c['id'] if isinstance(c, dict) else c for c in choices]
+    for i in range(len(texts)):
+        for j in range(i + 1, len(texts)):
+            if _too_similar(texts[i], texts[j]):
+                return True
+    return False
+
+
+def _interleave_by_paw(entries):
+    grouped = {}
+    for entry in entries:
+        grouped.setdefault(entry['source'], []).append(entry)
+    for paw in grouped:
+        grouped[paw].sort(key=lambda e: (e['n'] != e['source'],))
+    ordered_keys = sorted(grouped)
+    return [e for row in zip_longest(*(grouped[k] for k in ordered_keys)) for e in row if e]
 
 
 def miswritings(spelling, stem_len, reading, reading_stem):
@@ -343,6 +460,9 @@ class Bank:
         if not spellings:
             return None
         spelling, reading = spellings[0], word['jp']
+        if (word['key'] in SKIP_VOCAB or spelling in KANA_PREFERRED
+                or word['meaning']['id'].endswith('-') or len(spelling) > MAX_VOCAB_SPELLING):
+            return None
         if not KANA_RE.match(reading) or not self.bare(spelling):
             return None
         tail = tail_of(spelling, reading)
@@ -366,7 +486,8 @@ class Bank:
         _, drill, text = sentences[index]
         meaning = word['meaning']
         if kind == 'baca':
-            wrong = [w + reading[len(reading_stem):] for w in misreadings(reading_stem) if valid_kana(w)]
+            rtail = reading[len(reading_stem):]
+            wrong = [w + rtail for w in misreadings(reading_stem, rtail, len(stem)) if valid_kana(w + rtail)]
             wrong = [w for w in dict.fromkeys(wrong)
                      if w != reading and w not in self.readings and w not in self.readings_of.get(spelling, ())]
             if len(wrong) < 3:
@@ -497,27 +618,59 @@ class Bank:
         return 'の' in wrong and NOUNISH.match(drill['before'][-1:]) and NOUNISH.match(drill['after'][:1])
 
     def sentence_pools(self):
-        """Kalimat Paw beserta pilihan artinya: latihan dengar ke Mendengar, latihan baca ke Membaca. Kalau satu
-        bank kurang dari batas, kelebihan bank lain dipindah dari belakang."""
-        listen, read, seen = [], [], set(self.skip)
+        """Kalimat Paw beserta pilihan artinya: latihan dengar ke Mendengar, latihan baca ke Membaca. Disebar merata
+        per Paw (maks 2 per Paw sumber dulu, baru longgar bila bank belum cukup) supaya satu Paw tidak mendominasi."""
+        listen_raw, read_raw, seen = [], [], set(self.skip)
         for n, drill in self.own_drills():
             if drill['type'] not in ('L02', 'L03') or not isinstance(drill['choices'][0], dict):
                 continue
             text = drill['jp']
             answer = drill['choices'][drill['answer']]
-            if text in seen or not self.bare(text) or not SENTENCE_END.search(answer['id']):
+            if (text in seen or not self.bare(text) or not SENTENCE_END.search(answer['id'])
+                    or _has_similar_choices(drill['choices'])):
                 continue
             entry = self.meaning_question(n, drill)
             if entry:
                 seen.add(text)
-                (listen if drill['type'] == 'L02' else read).append(entry)
-        for short, long_ in ((listen, read), (read, listen)):
-            while len(short) < MIN_POOL and len(long_) > MIN_POOL:
-                short.append(long_.pop())
+                (listen_raw if drill['type'] == 'L02' else read_raw).append(entry)
         extra = self.bank_sentences(seen)
-        for pool in (read, listen):
-            while len(pool) < FILL and extra:
-                pool.append(extra.pop(0))
+        read_cands = _interleave_by_paw(read_raw)
+        listen_cands = sorted(_interleave_by_paw(listen_raw), key=lambda e: not _has_slow_clip(e['drill']['jp']))
+        extra_cands = _interleave_by_paw(extra)
+        listen_extra = sorted(extra_cands, key=lambda e: not _has_slow_clip(e['drill']['jp']))
+        read, listen = [], []
+        read_src, listen_src = {}, {}
+        read_paw, listen_paw = {}, {}
+        used = set()
+
+        def try_take(pool, src_counts, paw_counts, candidates, cap):
+            for entry in candidates:
+                if len(pool) >= FILL:
+                    break
+                text = entry['drill']['jp']
+                if text in used:
+                    continue
+                src, paw = entry['source'], entry['n']
+                if src_counts.get(src, 0) >= cap or paw_counts.get(paw, 0) >= cap:
+                    continue
+                used.add(text)
+                pool.append(entry)
+                src_counts[src] = src_counts.get(src, 0) + 1
+                paw_counts[paw] = paw_counts.get(paw, 0) + 1
+
+        # Isi bergiliran dengan batas ketat (1 lalu 2 per Paw) agar Membaca dan Mendengar sama-sama merata.
+        for cap in (1, 2):
+            try_take(read, read_src, read_paw, read_cands, cap)
+            try_take(listen, listen_src, listen_paw, listen_cands, cap)
+            try_take(read, read_src, read_paw, extra_cands, cap)
+            try_take(listen, listen_src, listen_paw, listen_extra, cap)
+        # Kalau masih kurang dari FILL, longgarkan batas bertahap dan boleh pinjam dari bank pasangan.
+        listen_fallback = sorted(read_cands, key=lambda e: not _has_slow_clip(e['drill']['jp']))
+        for cap in range(2, FILL + 1):
+            if len(read) >= FILL and len(listen) >= FILL:
+                break
+            try_take(read, read_src, read_paw, read_cands + extra_cands + listen_cands, cap)
+            try_take(listen, listen_src, listen_paw, listen_cands + listen_extra + listen_fallback, cap)
         listen = [self.finish(entry, 'dengarArti') for entry in listen]
         read = [self.finish(entry, 'bacaArti') for entry in read]
         return read, listen
@@ -546,7 +699,19 @@ class Bank:
             others = sorted((e for e in group if e['drill']['meaning']['id'] != meaning['id']),
                             key=lambda e: (-len(words & set(e['drill'].get('words', []))), e['n'] != entry['n'],
                                            abs(group.index(e) - group.index(entry))))
-            wrong = list({e['drill']['meaning']['id']: e['drill']['meaning'] for e in others}.values())[:2]
+            wrong = []
+            seen_ids = set()
+            for cand in others:
+                cm = cand['drill']['meaning']
+                cid = cm['id']
+                if cid in seen_ids or _too_similar(meaning['id'], cid):
+                    continue
+                if any(_too_similar(prev['id'], cid) for prev in wrong):
+                    continue
+                seen_ids.add(cid)
+                wrong.append(cm)
+                if len(wrong) == 2:
+                    break
             if len(wrong) < 2:
                 continue
             drill = {**drill, 'choices': [meaning, *wrong], 'answer': 0}

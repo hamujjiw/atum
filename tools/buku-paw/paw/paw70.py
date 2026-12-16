@@ -47,18 +47,19 @@ BOOK = Book(
             'おV(pangkal ます)します・ごNします: menawarkan bantuan dengan sopan',
             'お + V(pangkal ます) + します · ご + kata benda する + します',
             examples=[
-                'メールでれんらくさきをお届けします',
+                'お客様の荷物をお持ちします',
+                'こちらの部屋へご案内します',
             ],
             body='Saat menawarkan bantuan kepada tamu atau orang yang dihormati ("biar saya bawakan / antarkan / '
                  'sampaikan / pandu"), gunakan *お + pangkal ます + します* (*お届けします*, *おおくりします*, '
                  '*おもちします*) atau *ご + kata benda + します* untuk kata serapan Tionghoa (*ごあんないします*).',
             tips=[
-                'Bedakan akhiran keduanya: お〜になります (tindakan tamu/atasan) vs お〜します (tindakan kita sendiri untuk membantu tamu).',
+                'Bedakan お〜になります (tindakan tamu/atasan) vs お〜します (tindakan kita membantu tamu).',
             ],
             exercise=[
-                fill('メールでれんらくさきをお届けします', 'お届けします', hint='saya sampaikan (rendah hati)'),
+                fill('お客様の荷物をお持ちします', 'お持ちします', hint='biar saya bawakan (rendah hati)'),
+                fill('こちらの部屋へご案内します', 'ご案内します', hint='biar saya pandu'),
                 fill('駅までお送りします、ごえんりょなくどうぞ', 'お送りします', hint='biar saya antar'),
-                fill('駅までお送りします、ごえんりょなくどうぞ', 'ごえんりょなく', hint='jangan sungkan'),
             ],
         ),
     ],
@@ -69,17 +70,17 @@ BOOK = Book(
         '送': [('送る', 'おくる', 'mengirim')],
     },
     dialog={
-        'title': 'Melayani tamu dengan ramah di penginapan',
-        'intro': 'Staf penginapan menyambut tamu di resepsionis lalu menawarkan pengiriman info kontak melalui surel.',
+        'title': 'Menyambut tamu dengan ramah di penginapan',
+        'intro': 'Rina memperkenalkan diri dengan rendah hati kepada staf penginapan di Okayama, lalu staf menawarkan bantuan dengan sopan.',
         'lines': [
-            ('Staf', 'フロントでしょうしょうお待ちください'),
+            ('Rina', '私は岡山から参りました、じこしょうかいをいたします'),
             ('Staf', 'どうぞ、こちらの席にお座りください'),
-            ('Staf', 'メールでれんらくさきをお届けします'),
-            ('Staf', '朝食のあと、お客様はチェックアウトしてお帰りになります'),
+            ('Rina', '私は岡山におります、どうぞよろしく'),
+            ('Staf', 'お客様の荷物をお持ちします'),
         ],
         'questions': [
-            ask('Bagaimana cara staf menyampaikan info kontak kepada tamu?', 'Melalui surel (メールでれんらくさきをお届けします).'),
-            ask('Mana kalimat yang memakai bentuk rendah hati (kenjougo) dan mana yang memakai bentuk hormat (sonkeigo)?', 'お届けします adalah bentuk rendah hati (tindakan staf), sedangkan お座りください, お待ちください, dan お帰りになります adalah bentuk hormat untuk tamu.'),
+            ask('Ungkapan rendah hati apa yang dipakai Rina saat datang dari Okayama?', '参りました dan いたします.'),
+            ask('Mana kalimat kenjougo dan mana sonkeigo di percakapan ini?', '参りました, いたします, おります, お持ちします (kenjougo); お座りください (sonkeigo).'),
         ],
     },
     culture=[
@@ -90,12 +91,12 @@ BOOK = Book(
         ),
         (
             'Nuansa hangat ごえんりょなく',
-            'Orang Jepang cenderung sungkan merepotkan orang lain. Dengan menambahkan ごえんりょなくどうぞ ("jangan '
-            'sungkan, silakan"), tuan rumah atau staf memberi ruang nyaman agar tamu tidak ragu menerima bantuan.',
+            'Saat tuan rumah atau staf menawarkan bantuan, ごえんりょなくどうぞ ("jangan sungkan, silakan") membuat '
+            'tamu nyaman menerimanya. Jangan pakai kata ini ketika kamu sendiri yang meminta bantuan.',
         ),
     ],
     final=[
-        read('メールでれんらくさきをお届けします'),
+        read('お客様の荷物をお持ちします'),
         read('私は岡山におります、どうぞよろしく'),
         fill('駅までお送りします、ごえんりょなくどうぞ', 'ごえんりょなく', lead='Lengkapi:', hint='jangan sungkan'),
         kanji_write(('もうします', '申します'), ('まいります', '参ります'), ('とどける', '届ける'), ('おくる', '送る')),

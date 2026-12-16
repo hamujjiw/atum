@@ -103,16 +103,16 @@ def _build():
     AME_FURARETA = L('{road}で{rain}に{furaremashita}', 'Saya kehujanan di jalan.', 'I got caught in the rain on the road.', 'ukemi-meiwaku')
     AME_NURETA = L('{rain}に{furaremashita}から、{all-n}{nuremashita}', 'Karena kehujanan, semuanya basah kuyup.', 'Because I got rained on, everything got soaked.', 'ukemi-meiwaku')
     ASHI_FUMARETA = L('{manindensha}で{person}に{foot}を{fumaremashita}', 'Di kereta penuh sesak, kaki saya terinjak orang.', 'On the packed train, someone stepped on my foot.', 'ukemi-meiwaku')
-    MANIN_OSARETA = L('{manindensha}で{osaremashita}、{hidoi-a}です', 'Di kereta penuh saya terdorong, parah sekali.', 'I got pushed on the packed train; it was awful.', 'ukemi-meiwaku')
+    MANIN_OSARETA = L('{manindensha}で{osaremashita}。{hidoi-a}です', 'Di kereta penuh saya terdorong. Parah sekali.', 'I got pushed on the packed train. It was awful.', 'ukemi-meiwaku')
     JITENSHA_NUSUMU = L('{station}の{near}で{bicycle}を{nusumaremashita}', 'Di dekat stasiun sepeda saya dicuri.', 'My bicycle was stolen near the station.', 'ukemi-meiwaku')
     KOPPU_WARARETA = L('{child}に{cup}とお{plate}を{wararemashita}', 'Gelas dan piring saya dipecahkan anak-anak.', 'My glass and plate were broken by a child.', 'ukemi-meiwaku')
-    BAG_KOWASARETA = L('{bag}を{kowasaremashita}、{saiaku}です', 'Tas saya dirusak, sial banget.', 'My bag got broken; it is the worst.', 'ukemi-meiwaku')
-    CHILD_NAKARETA = L('{bus}で{child}に{nakaremashita}、{meiwaku}でした', 'Di bus saya terganggu anak yang menangis, merepotkan.', 'A child cried next to me on the bus; it was troublesome.', 'ukemi-meiwaku')
+    BAG_KOWASARETA = L('{bag}を{kowasaremashita}。{saiaku}です', 'Tas saya dirusak. Sial sekali.', 'My bag got broken. It is the worst.', 'ukemi-meiwaku')
+    CHILD_NAKARETA = L('{bus}で{child}に{nakaremashita}。{meiwaku}でした', 'Di bus saya terganggu anak yang menangis. Merepotkan.', 'A child cried next to me on the bus. It was troublesome.', 'ukemi-meiwaku')
 
     # --- Langkah 3: ukemi-de (pasif fakta produk & acara Okayama) ---
-    MOMO_OKAYAMA = L('{oishisou}な{momo}は{okayama}で{tsukurareteimasu}',
-                     'Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.',
-                     'Delicious-looking peaches are produced in Okayama.', 'ukemi-de')
+    MOMO_OKAYAMA = L('{delicious}{momo}は{okayama}で{tsukurareteimasu}',
+                     'Buah persik yang enak dihasilkan di Okayama.',
+                     'Delicious peaches are grown in Okayama.', 'ukemi-de')
     BIZEN_SEKAI = L('{bizenyaki}は{sekaijuu}で{aishite-rarete}',
                     'Keramik Bizen dikenal di seluruh dunia.',
                     'Bizen pottery is known around the world.', 'ukemi-de')
@@ -299,9 +299,9 @@ def _build():
                 p.write(
                     'palm-de',
                     'ukemi-de',
-                    '{oishisou}な{momo}は{okayama}で{tsukurareteimasu}',
-                    'Jelaskan: buah persik yang kelihatan enak dihasilkan di Okayama.',
-                    'Explain: delicious-looking peaches are produced in Okayama.',
+                    '{delicious}{momo}は{okayama}で{tsukurareteimasu}',
+                    'Jelaskan: buah persik yang enak dihasilkan di Okayama.',
+                    'Explain: delicious peaches are grown in Okayama.',
                 ),
                 understand('palm-listen', 'listen', [AME_FURARETA, SENSEI_HOMERU], [ASHI_FUMARETA, FRIEND_SASOU], [JITENSHA_NUSUMU, BIZEN_SEKAI]),
             ],

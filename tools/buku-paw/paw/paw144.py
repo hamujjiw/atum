@@ -48,7 +48,7 @@ BOOK = Book(
             exercise=[
                 fill('じじつをもとに映画を作りました', 'をもとに', hint='berdasarkan'),
                 order('日記をもとに小説を書きます', ['日記を', 'もとに', '小説を', '書きます']),
-                write('Tulis: "Saya menggambar berdasarkan kenangan Kyoto."', '京都の思い出をもとに絵を書きます'),
+                write('Tulis: "Saya menulis novel berdasarkan buku harian."', '日記をもとに小説を書きます'),
             ],
         ),
     ],

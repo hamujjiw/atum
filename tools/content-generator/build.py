@@ -548,6 +548,9 @@ def write(root):
     for jp, e in core.DICT.items():
         if not e['gloss'] or jp in item_jp or (jp not in core.USED_TOKENS and jp not in core.ALWAYS_GLOSS):
             continue
+        # Jangan pernah masukkan entri hiragana murni yang bacaannya berbeda dari tulisannya (mis. し -> よん).
+        if all('\u3040' <= c <= '\u309f' for c in jp) and e['kana'] != jp:
+            continue
         entry = {'jp': jp}
         if e['kana'] != jp:
             entry['kana'] = e['kana']
@@ -596,6 +599,12 @@ def write(root):
             if jp not in shown and not ejaan.DEFAULT_READING.get(jp):
                 glossary.append(kamus.gloss[jp])
                 shown.add(jp)
+    # Saring ulang entri hiragana murni yang bacaannya berbeda dari tulisannya (mis. し -> よん dari kamus.gloss).
+    glossary = [
+        g for g in glossary
+        if not (g.get('jp') and all('\u3040' <= c <= '\u309f' for c in g['jp'])
+                and g.get('kana') and g['kana'] != g['jp'])
+    ]
     dump(f'{root}/glossary.json', glossary)
 
     units_dir = f'{root}/units'

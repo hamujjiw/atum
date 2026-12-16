@@ -29,8 +29,8 @@ BOOK = Book(
                 '薬のにおいがします',
                 'はきけがします',
             ],
-            body='Untuk menyatakan sensasi yang *terasa sendiri oleh indra atau tubuh* — seperti bau (*におい*), '
-                 'rasa pusing (*めまい*), mual (*はきけ*), menggigil (*さむけ*), suara, atau rasa makanan — gunakan '
+            body='Untuk menyatakan sensasi yang *terasa sendiri oleh indra atau tubuh*, seperti bau (*におい*), '
+                 'rasa pusing (*めまい*), mual (*はきけ*), menggigil (*さむけ*), suara, atau rasa makanan, gunakan '
                  'pola tetap *Nがします* (*薬のにおいがします*, *めまいがします*).',
             tips=[
                 'Di pola ini partikelnya selalu が (bukan を): はきけがします, bukan ✗{はきけをします}.',
@@ -71,18 +71,19 @@ BOOK = Book(
         '登': [('登る', 'のぼる', 'mendaki'), ('登りたい', 'のぼりたい', 'ingin mendaki')],
     },
     dialog={
-        'title': 'Di meja pendaftaran klinik dan apotek',
-        'intro': 'Rina lupa membawa kartu periksa saat datang ke klinik karena merasa kurang sehat sejak malam.',
+        'title': 'Periksa keluhan di klinik Kobe',
+        'intro': 'Karena merasa kurang sehat sejak semalam, Rina memeriksakan diri ke dokter di klinik dekat apartemennya.',
         'lines': [
-            ('Rina', '薬のにおいがします'),
+            ('Dokter', 'どうしましたか'),
             ('Rina', 'はきけがします'),
-            ('Rina', 'しんさつけんをもたないで来ました'),
+            ('Rina', 'めまいがします'),
+            ('Dokter', 'そうなんですか'),
             ('Rina', '薬をのまないでねました'),
             ('Dokter', '今日はゆっくり休んだほうがいいです'),
         ],
         'questions': [
-            ask('Apa yang tercium dan dirasakan Rina saat di klinik?', 'Tercium bau obat (薬のにおいがします) dan ia merasa mual (はきけがします).'),
-            ask('Dua hal apa yang terlewat tidak dilakukan Rina?', 'Ia datang tanpa membawa kartu periksa (しんさつけん) dan tidur tanpa minum obat.'),
+            ask('Dua gejala apa yang dirasakan Rina?', 'Ia merasa mual (はきけがします) dan pusing (めまいがします).'),
+            ask('Apa yang terlewat tidak dilakukan Rina semalam, dan apa saran dokter?', 'Ia tidur tanpa minum obat (薬をのまないでねました); dokter menyarankan beristirahat pelan-pelan hari ini.'),
         ],
     },
     culture=[

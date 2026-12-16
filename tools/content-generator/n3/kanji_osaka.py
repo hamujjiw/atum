@@ -45,7 +45,7 @@ _DATA = """
 92|最|サイ・シュ|もっと.も・つま|paling|utmost, most|最悪|さいあく|parah sekali, sial banget|the worst
 92|現|ゲン|あらわ.れる・あらわ.す|muncul; sekarang|present, existing|現金|げんきん|uang tunai|cash
 92|当|トウ|あ.たる・あ.たり|kena; tepat|hit, right|本当|ほんとう|sungguh|really
-92|治|ジ・チ|おさ.める・おさ.まる|sembuh; memerintah|reign, be at peace|治る|なおる|sembuh|to recover, to heal
+92|治|ジ・チ|おさ.める・おさ.まる・なお.る|sembuh; memerintah|reign, be at peace|治る|なおる|sembuh|to recover, to heal
 93|取|シュ|と.る・と.り|mengambil|take, fetch|間取り|まどり|denah ruangan|floor plan
 93|加|カ|くわ.える・くわ.わる|menambah|add, addition|参加者|さんかしゃ|peserta|participant
 93|受|ジュ|う.ける・-う.け|menerima|accept, undergo|受け取る|うけとる|menerima|to receive
@@ -59,7 +59,7 @@ _DATA = """
 95|任|ニン|まか.せる・まか.す|tugas; mempercayakan|responsibility, duty|任せる|まかせる|mempercayakan, menyerahkan tugas|to entrust, to leave to someone
 95|引|イン|ひ.く・ひ.き|menarik|pull, tug|引く|ひく|menarik|to pull
 95|興|コウ・キョウ|おこ.る|minat; bangkit|interest, entertain|興味|きょうみ|minat, ketertarikan|interest
-95|増|ゾウ|ま.す・ま.し|bertambah|increase, add|増える|ふえる|bertambah|to increase
+95|増|ゾウ|ま.す・ま.し・ふ.える|bertambah|increase, add|増える|ふえる|bertambah|to increase
 95|確|カク・コウ|たし.か・たし.かめる|pasti|assurance, firm|確かに|たしかに|betul juga, memang|indeed, certainly
 96|標|ヒョウ|しるべ|tanda; sasaran|signpost, target|目標|もくひょう|target, tujuan|goal, target
 96|格|カク・コウ||tingkat; status|status, rank|合格|ごうかく|lulus (ujian)|passing (an exam)
@@ -69,7 +69,7 @@ _DATA = """
 97|役|ヤク・エキ||peran; tugas|duty, war|役所|やくしょ|kantor pemerintah kota|city office
 97|付|フ|つ.ける・-つ.ける|menempel|adhere, attach|受付|うけつけ|meja resepsionis, loket informasi|reception desk
 97|由|ユ・ユウ|よし・よ.る|alasan; asal|wherefore, a reason|理由|りゆう|alasan|reason
-97|難|ナン|かた.い・-がた.い|sulit|difficult, impossible|難しい|むずかしい|sulit, susah|difficult, hard
+97|難|ナン|かた.い・-がた.い・むずか.しい|sulit|difficult, impossible|難しい|むずかしい|sulit, susah|difficult, hard
 97|優|ユウ・ウ|やさ.しい・すぐ.れる|ramah; unggul|tenderness, excel|優しそう|やさしそう|kelihatan baik hati|looks kind
 98|収|シュウ|おさ.める・おさ.まる|mengumpulkan; menerima|income, obtain|収集日|しゅうしゅうび|hari pengambilan sampah|collection day
 98|番|バン|つが.い|giliran; nomor|turn, number in a series|一番|いちばん|paling|most, number one
@@ -93,7 +93,7 @@ _DATA = """
 101|他|タ|ほか|lain|other, another|他|ほか|yang lain|other
 102|速|ソク|はや.い・はや-|cepat|quick, fast|速い|はやい|cepat|fast
 102|号|ゴウ|さけ.ぶ・よびな|nomor|nickname, number|号室|ごうしつ|nomor kamar|room number
-102|苦|ク|くる.しい・-ぐる.しい|pahit; susah|suffering, trial|苦い|にがい|pahit|bitter
+102|苦|ク|くる.しい・-ぐる.しい・にが.い|pahit; susah|suffering, trial|苦い|にがい|pahit|bitter
 102|具|グ|そな.える・つぶさ.に|alat|tool, utensil|家具|かぐ|perabot|furniture
 102|辞|ジ|や.める・いな.む|kata; mundur|resign, word|辞書|じしょ|kamus|dictionary
 103|込||-こ.む・こ.む|masuk; padat|crowded, mixture|申し込み|もうしこみ|pendaftaran|application
@@ -172,7 +172,7 @@ CARRIERS = [
     ('現', 'cash-n', 'げん'),
     ('当', 'really', 'とう'),
     ('治', 'naoru-v', 'なお'),
-    ('取', 'madori', 'と'),
+    ('取', 'madori', 'ど'),
     ('加', 'sankasha', 'か'),
     ('受', 'uketoru-v', 'う'),
     ('初', 'hajimete', 'はじ'),

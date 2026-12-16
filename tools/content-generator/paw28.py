@@ -96,8 +96,8 @@ NOT_REMEMBER_ALL = L('{all-n}{remember-nai}でください', 'Tolong jangan meng
 NOT_GO_OUT = L('{today}は{outside}へ{go-nai}でください', 'Hari ini tolong jangan pergi ke luar.',
                'Please do not go outside today.', 'naide')
 
-NEEDNT_PAY = L('{child}は{money}を{pay-nakutemo}いいです', 'Anak-anak tidak perlu membayar uang.',
-               'Children do not have to pay money.', 'nakutemo')
+NEEDNT_PAY = L('{child}は{money}を{pay-nakutemo}いいです', 'Anak-anak tidak perlu membayar.',
+               'Children do not have to pay.', 'nakutemo')
 NEEDNT_SHOES = L('{here}で{shoes}を{take-off-nakutemo}いいです', 'Di sini tidak perlu melepas sepatu.',
                  'You do not have to take off your shoes here.', 'nakutemo')
 NEEDNT_GO = L('{tomorrow}は{company}へ{go-nakutemo}いいです', 'Besok tidak perlu pergi ke perusahaan.',
@@ -176,7 +176,7 @@ PAW28 = P.build([
         understand('neednt-read', 'read', [NEEDNT_PAY], [NOT_PAY_YET], [NOT_RETURN_YET]),
         understand('neednt-more', 'read', [NOT_TAKE_OFF], [NEEDNT_SHOES], [NEEDNT_GO]),
         P.write('neednt-pay-guided', 'nakutemo', '{child}は{money}を{pay-nakutemo}いいです',
-                'Bilang anak-anak tidak perlu membayar uang.', 'Say children do not have to pay money.'),
+                'Bilang anak-anak tidak perlu membayar.', 'Say children do not have to pay.'),
         P.write('neednt-shoes-guided', 'nakutemo', '{here}で{shoes}を{take-off-nakutemo}いいです',
                 'Bilang di sini tidak perlu melepas sepatu.', 'Say you do not have to take off your shoes here.'),
         match('nai3-words', GROUPS['nai3']),
@@ -199,7 +199,7 @@ PAW28 = P.build([
         P.write('palm-must', 'nakereba', '{water}を{drink-nakereba}なりません',
                 'Bilang kamu harus minum air.', 'Say you must drink water.'),
         P.write('palm-neednt', 'nakutemo', '{child}は{money}を{pay-nakutemo}いいです',
-                'Bilang anak-anak tidak perlu membayar uang.', 'Say children do not have to pay money.'),
+                'Bilang anak-anak tidak perlu membayar.', 'Say children do not have to pay.'),
         understand('palm-listen', 'listen', [ASK_SHOES, YES_NEEDNT],
                    [ASK_PAY, YES_FREE], [DONT_FORGET_PASS]),
     ]),

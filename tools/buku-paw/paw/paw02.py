@@ -26,7 +26,7 @@ BOOK = Book(
     spell=['mother', 'child', 'yes', 'no'],
     patterns=[
         Pattern(
-            'ask-ka',
+            'ask',
             '〜ですか dan どなたですか: bertanya sopan',
             'kalimat + か · どなたですか',
             examples=['がくせいですか', 'はい、がくせいです', 'はい、せんせいです', 'どなたですか'],
@@ -44,7 +44,7 @@ BOOK = Book(
             ],
         ),
         Pattern(
-            'no-part',
+            'relation',
             'AのB: kepemilikan dan hubungan',
             'pemilik / kelompok + の + benda atau orang',
             examples=['リナさんはわたしのともだちです', 'リナさんのともだちです', 'わたしのあねです'],
@@ -62,7 +62,7 @@ BOOK = Book(
             ],
         ),
         Pattern(
-            'mo-part',
+            'also',
             'AもBです: "A juga B"',
             'orang + も + peran + です',
             examples=['わたしもがくせいです', 'ともだちもがくせいです'],
@@ -86,19 +86,19 @@ BOOK = Book(
     },
     dialog={
         'title': 'Kenalkan teman',
-        'intro': 'Tanaka bertemu Rina bersama temannya di lorong kampus. Perhatikan cara memakai の dan も.',
+        'intro': 'Tanaka bertemu Yuki bersama temannya, Rina, di lorong kampus. Perhatikan cara memakai の dan も.',
         'lines': [
             ('Tanaka', 'どなたですか'),
-            ('Rina', 'リナさんのともだちです'),
+            ('Yuki', 'リナさんはわたしのともだちです'),
             ('Tanaka', 'がくせいですか'),
-            ('Rina', 'はい、がくせいです'),
+            ('Yuki', 'はい、がくせいです'),
             ('Tanaka', 'わたしもがくせいです'),
-            ('Rina', 'ともだちもがくせいです'),
+            ('Yuki', 'ともだちもがくせいです'),
         ],
         'questions': [
-            ask('Apa hubungan orang yang baru datang dengan Rina?', 'Teman Rina.'),
+            ask('Apa hubungan Rina dengan Yuki?', 'Teman Yuki (わたしのともだち).'),
             ask('Apakah Tanaka juga mahasiswa? Dari kata apa kamu tahu?', 'Ya. Tanaka memakai も di わたしもがくせいです.'),
-            ask('Apakah teman yang datang itu juga mahasiswa?', 'Ya, Rina mengatakan はい、がくせいです dan ともだちもがくせいです.'),
+            ask('Apakah teman Yuki juga mahasiswa?', 'Ya, Yuki mengatakan はい、がくせいです dan ともだちもがくせいです.'),
         ],
     },
     culture=[

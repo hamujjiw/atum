@@ -33,7 +33,7 @@ BOOK = Book(
             exercise=[
                 fill('やまぼこは大きいばかりでなくきれいです', 'ばかりでなく', hint='bukan hanya'),
                 order('伝統ばかりでなく新しい文化も大切です', ['伝統', 'ばかりでなく', '新しい文化も', '大切です']),
-                write('Tulis: "Bukan hanya warga kota, wisatawan juga bisa ikut."', '町人ばかりでなく観光客も参加できます'),
+                write('Tulis: "Gion Matsuri terkenal bukan hanya di Kyoto, tapi juga di Jepang."', 'ぎおんまつりは京都ばかりでなくにほんでも有名です'),
             ],
         ),
         Pattern(
@@ -88,7 +88,7 @@ BOOK = Book(
         read('ぎおんまつりは京都ばかりでなくにほんでも有名です'),
         read('大人はもちろん子どもも好きです'),
         write('Tulis: "Bukan hanya tradisi, budaya baru juga penting."', '伝統ばかりでなく新しい文化も大切です'),
-        kanji_write(('でんとう', '伝統'), ('かんこうきゃく', '観光客'), ('かんこうきゃく', '観光客'), ('ねだん', '値段'), ('ねびき', '値引き')),
+        kanji_write(('でんとう', '伝統'), ('かんこうきゃく', '観光客'), ('ねだん', '値段'), ('ねびき', '値引き')),
     ],
     can=[
         'memperluas pernyataan dengan 〜ばかりでなく',

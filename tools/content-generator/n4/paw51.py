@@ -23,7 +23,7 @@ def _build():
         n4_word('aisatsu', 'あいさつ', 'salam, sambutan', 'greeting, address', '挨拶'),
         n4_word('shoukai', 'しょうかい', 'perkenalan, memperkenalkan', 'introduction', '紹介'),
         n4_word('jikoshoukai', 'じこしょうかい', 'perkenalan diri', 'self-introduction', '自己紹介'),
-        n4_word('osewaninaru', 'おせわになる', 'menerima bantuan, merepotkan dengan hormat', 'to be in someone\'s care', 'お世話になる'),
+        n4_word('osewaninaru', 'おせわになる', 'menerima bantuan, dibantu', 'to be in someone\'s care', 'お世話になる'),
         n4_word('meishi', 'めいし', 'kartu nama', 'business card', '名刺'),
         n4_word('renrakusaki', 'れんらくさき', 'info kontak', 'contact details', '連絡先'),
         n4_word('denwabangou', 'でんわばんごう', 'nomor telepon', 'phone number', '電話番号'),
@@ -44,9 +44,9 @@ def _build():
         form('goannaishimasu', 'ごあんないします', 'biar saya pandu (rendah hati)', 'I will guide you (humble)', 'ご案内します'),
         form('ookurishimasu', 'おおくりします', 'biar saya kirimkan / antarkan (rendah hati)', 'I will send / escort you (humble)', 'お送りします'),
         form('otodokeshimasu', 'おとどけします', 'biar saya antarkan (rendah hati)', 'I will deliver it (humble)', 'お届けします'),
-        form('oshiete-itadakemasenka', 'おしえていただけませんか', 'sudikah Anda memberitahu saya?', 'could you kindly tell me?', '教えていただけませんか'),
-        form('tetsudatte-itadakemasenka', 'てつだっていただけませんか', 'sudikah Anda membantu saya?', 'could you kindly help me?', '手伝っていただけませんか'),
-        form('okutte-itadakemasenka', 'おくっていただけませんか', 'sudikah Anda mengirimkannya?', 'could you kindly send it?', '送っていただけませんか'),
+        form('oshiete-itadakemasenka', 'おしえていただけませんか', 'bisakah Anda memberi tahu saya?', 'could you please tell me?', '教えていただけませんか'),
+        form('tetsudatte-itadakemasenka', 'てつだっていただけませんか', 'bisakah Anda membantu saya?', 'could you please help me?', '手伝っていただけませんか'),
+        form('okutte-itadakemasenka', 'おくっていただけませんか', 'bisakah Anda mengirimkannya?', 'could you please send it?', '送っていただけませんか'),
         form('todokimashita', 'とどきました', 'telah tiba / sampai (paket)', 'arrived (package)', '届きました'),
         form('tasukete-itadakimashita', 'たすけていただきました', 'telah ditolong (rendah hati)', 'was kindly helped (humble)', '助けていただきました'),
     ]
@@ -92,61 +92,61 @@ def _build():
     ]
 
     # --- Langkah 1: kenjougo-tokushu (perkenalan resmi & merendahkan diri di Okayama) ---
-    MOUSHIMASU_LINE = L('{self}は{okayama}から{mairimashita}、{jikoshoukai}を{itashimasu}',
-                        'Saya datang dari Okayama; perkenankan saya memperkenalkan diri.',
-                        'I came from Okayama; allow me to introduce myself.', 'kenjougo-tokushu')
-    ORIMASU_LINE = L('{self}は{okayama}に{orimasu}、{douzoyoroshiku}',
-                     'Saya tinggal di Okayama; mohon bantuannya.',
-                     'I reside in Okayama; pleased to meet you.', 'kenjougo-tokushu')
-    ITADAKIMASU_LINE = L('{orei}に{kibidango}を{itadakimasu-n4}、{makotoni}{thanks}ございます',
-                         'Saya terima kibidango ini; terima kasih banyak.',
-                         'I humbly accept the kibidango with gratitude; thank you very much indeed.', 'kenjougo-tokushu')
+    MOUSHIMASU_LINE = L('{self}は{okayama}から{mairimashita}。{jikoshoukai}を{itashimasu}',
+                        'Saya datang dari Okayama. Izinkan saya memperkenalkan diri.',
+                        'I came from Okayama. Allow me to introduce myself.', 'kenjougo-tokushu')
+    ORIMASU_LINE = L('{self}は{okayama}に{orimasu}。{douzoyoroshiku}{onegaishimasu}',
+                     'Saya tinggal di Okayama. Mohon bantuannya.',
+                     'I reside in Okayama. Pleased to meet you.', 'kenjougo-tokushu')
+    ITADAKIMASU_LINE = L('{orei}に{kibidango}を{itadakimasu-n4}。{makotoni}{thanks}ございます',
+                         'Saya terima kibidango ini. Terima kasih banyak.',
+                         'I humbly accept the kibidango. Thank you very much.', 'kenjougo-tokushu')
     UKAGAU_LINE = L('{tomorrow}、{teacher}の{house}へ{ukagaimasu}',
-                    'Besok saya akan berkunjung ke rumah guru (rendah hati).',
+                    'Besok saya akan berkunjung ke rumah guru.',
                     'Tomorrow I will humbly visit the teacher\'s home.', 'kenjougo-tokushu')
-    HAIKEN_LINE = L('{meishi}を{haikenshimashita}、{okagesamade}{tasukete-itadakimashita}',
-                    'Saya telah melihat kartu nama Anda; berkat Anda saya sangat terbantu.',
-                    'I humbly looked at your business card; thanks to you I was helped.', 'kenjougo-tokushu')
-    AISATSU_MAIRU = L('{aisatsu}に{mairimasu}、{name}を{moushimasu}',
-                      'Saya datang untuk memberi salam dan menyebutkan nama saya.',
+    HAIKEN_LINE = L('{meishi}を{haikenshimashita}。{okagesamade}{tasukete-itadakimashita}',
+                    'Saya telah melihat kartu nama Anda. Saya sangat terbantu.',
+                    'I looked at your business card. Thanks for your help.', 'kenjougo-tokushu')
+    AISATSU_MAIRU = L('{aisatsu}に{mairimasu}。{name}を{moushimasu}',
+                      'Saya datang untuk memberi salam dan menyebut nama saya.',
                       'I am coming to pay my respects and state my name.', 'kenjougo-tokushu')
 
     # --- Langkah 2: o-shimasu & te-itadakemasenka (menawarkan bantuan & permintaan sangat sopan) ---
     OMOCHI_LINE = L('{okyakusama}の{luggage}を{omochishimasu}',
-                    'Biar saya bawakan barang bawaan tamu.',
+                    'Biar saya bawakan barang bawaan Anda.',
                     'Let me carry your luggage for you.', 'o-shimasu')
     GOANNAI_LINE = L('{kochira}の{room}へ{goannaishimasu}',
                      'Biar saya pandu Anda ke kamar sebelah sini.',
                      'Let me show you to the room this way.', 'o-shimasu')
-    OOKURI_LINE = L('{station}まで{ookurishimasu}、{goenryonaku}{please}',
-                    'Biar saya antarkan sampai stasiun; jangan sungkan, silakan.',
-                    'Let me see you off to the station; please do not hesitate.', 'o-shimasu')
-    OTODOKE_LINE = L('{email}で{renrakusaki}を{otodokeshimasu}',
-                     'Saya akan menyampaikan info kontak melalui surel.',
-                     'I will deliver the contact details by email.', 'o-shimasu')
+    OOKURI_LINE = L('{station}まで{ookurishimasu}。{goenryonaku}{please}',
+                    'Biar saya antarkan sampai stasiun. Jangan sungkan, silakan.',
+                    'Let me see you off to the station. Please feel free.', 'o-shimasu')
+    OTODOKE_LINE = L('{email}で{renrakusaki}を{ookurishimasu}',
+                     'Saya akan mengirimkan info kontak lewat email.',
+                     'I will send the contact details by email.', 'o-shimasu')
     OSHIETE_ITADAKU = L('{denwabangou}を{oshiete-itadakemasenka}',
-                        'Sudikah Anda memberitahu nomor teleponnya?',
-                        'Could you kindly tell me the phone number?', 'te-itadakemasenka')
-    TETSUDAU_ITADAKU = L('{goenryonaku}、{nimotsu-motsu}のを{tetsudatte-itadakemasenka}',
-                         'Mohon maaf merepotkan, sudikah Anda membantu membawakan barang ini?',
-                         'Excuse me, could you kindly help carry the luggage?', 'te-itadakemasenka')
+                        'Bisakah Anda memberi tahu nomor teleponnya?',
+                        'Could you please tell me the phone number?', 'te-itadakemasenka')
+    TETSUDAU_ITADAKU = L('{sorry}が、{nimotsu-motsu}のを{tetsudatte-itadakemasenka}',
+                         'Maaf merepotkan, bisakah Anda membantu membawa barang?',
+                         'Excuse me, could you help carry the luggage?', 'te-itadakemasenka')
 
     # --- Langkah 3: membedakan hormat & rendah hati di acara ramah-tamah warga Okayama ---
     OKUTTE_ITADAKU = L('{photo}を{email}で{okutte-itadakemasenka}',
-                       'Sudikah Anda mengirimkan fotonya lewat surel?',
-                       'Could you kindly send the photos by email?', 'te-itadakemasenka')
+                       'Bisakah Anda mengirimkan fotonya lewat email?',
+                       'Could you please send the photos by email?', 'te-itadakemasenka')
     TODOITA_OREI = L('{momo}が{todokimashita}ので、{orei}の{aisatsu}を{itashimasu}',
                      'Karena buah persiknya telah sampai, saya menyampaikan salam terima kasih.',
                      'Since the peaches arrived, I am expressing my thanks.', 'kenjougo-tokushu')
-    SHOUKAI_LINE = L('{friend}を{shoukai}{itashimasu}、{osewaninaru}ことになりました',
-                     'Izinkan saya kenalkan teman; mohon bantuannya.',
-                     'Allow me to introduce my friend; we will be in your care.', 'kenjougo-tokushu')
+    SHOUKAI_LINE = L('{friend}を{shoukai}{itashimasu}。{osewaninaru}ことになりました',
+                     'Izinkan saya kenalkan teman. Mohon bantuannya.',
+                     'Allow me to introduce my friend. We will be in your care.', 'kenjougo-tokushu')
     KONTRAST_LINE = L('{teacher}は{ryokan}へ{irasshaimasu}が、{self}は{station}へ{mairimasu}',
-                      'Guru pergi ke penginapan (hormat), saya ke stasiun (rendah hati).',
-                      'The teacher goes to the ryokan (honorific), I to the station (humble).', 'kenjougo-tokushu')
-    GOENRYO_TEA = L('{goenryonaku}{tea}を{meshiagarimasuka}、{self}が{omochishimasu}',
-                    'Jangan sungkan, apakah Anda berkenan minum teh? Biar saya bawakan.',
-                    'Please do not hesitate, would you like tea? I will bring it for you.', 'o-shimasu')
+                      'Guru pergi ke penginapan, saya pergi ke stasiun.',
+                      'The teacher goes to the ryokan, and I go to the station.', 'kenjougo-tokushu')
+    GOENRYO_TEA = L('{self}が{tea}を{omochishimasu}。{goenryonaku}{please}',
+                    'Biar saya bawakan tehnya. Jangan sungkan, silakan.',
+                    'I will bring you some tea. Please feel free to enjoy it.', 'o-shimasu')
 
     groups = {
         'intro': ['aisatsu', 'jikoshoukai', 'makotoni', 'douzoyoroshiku', 'orei'],
@@ -185,9 +185,9 @@ def _build():
                 p.write(
                     's1-write-orimasu',
                     'kenjougo-tokushu',
-                    '{self}は{okayama}に{orimasu}、{douzoyoroshiku}',
-                    'Kenalkan diri rendah hati: saya tinggal di Okayama.',
-                    'Introduce yourself humbly: I reside in Okayama; pleased to meet you.',
+                    ['{self}は{okayama}に{orimasu}。{douzoyoroshiku}{onegaishimasu}', '{self}は{okayama}に{orimasu}。{douzoyoroshiku}おねがい{itashimasu}'],
+                    'Kenalkan diri rendah hati: saya tinggal di Okayama. Mohon bantuannya.',
+                    'Introduce yourself humbly: I reside in Okayama. Pleased to meet you.',
                 ),
                 p.write(
                     's1-write-ukagau',
@@ -227,7 +227,7 @@ def _build():
                     's2-write-omochi',
                     'o-shimasu',
                     '{okyakusama}の{luggage}を{omochishimasu}',
-                    'Tawarkan dengan rendah hati: biar saya bawakan barang bawaan tamu.',
+                    'Tawarkan dengan rendah hati: biar saya bawakan barang bawaan Anda.',
                     'Offer humbly: let me carry your luggage for you.',
                 ),
                 p.write(
@@ -249,7 +249,7 @@ def _build():
                 {'words': ['meishi', 'denwabangou', 'nimotsu-motsu', *groups['greeting'], *groups['forms-c']]},
                 p.pattern(
                     'te-itadakemasenka',
-                    'Minta tolong secara sangat sopan memakai 〜ていただけませんか: でんわばんごうをおしえていただけませんか (sudikah Anda memberitahu nomor teleponnya?).',
+                    'Minta tolong secara sangat sopan memakai 〜ていただけませんか: でんわばんごうをおしえていただけませんか (bisakah Anda memberi tahu nomor teleponnya?).',
                     'Ask a favor very politely with 〜ていただけませんか: でんわばんごうをおしえていただけませんか (could you kindly tell me the phone number?).',
                     OSHIETE_ITADAKU,
                     OKUTTE_ITADAKU,
@@ -263,14 +263,14 @@ def _build():
                     's2-write-oshiete',
                     'te-itadakemasenka',
                     '{denwabangou}を{oshiete-itadakemasenka}',
-                    'Minta dengan sangat sopan: sudikah Anda memberitahu nomor teleponnya?',
+                    'Minta dengan sangat sopan: bisakah Anda memberi tahu nomor teleponnya?',
                     'Ask very politely: could you kindly tell me the phone number?',
                 ),
                 p.write(
                     's3-write-okutte',
                     'te-itadakemasenka',
                     '{photo}を{email}で{okutte-itadakemasenka}',
-                    'Minta dengan sangat sopan: sudikah Anda mengirimkan fotonya lewat surel?',
+                    'Minta dengan sangat sopan: bisakah Anda mengirimkan fotonya lewat email?',
                     'Ask very politely: could you kindly send the photos by email?',
                 ),
                 match('s2-match-contact', groups['contact']),
@@ -289,7 +289,7 @@ def _build():
                 p.write(
                     's4-write-ookuri',
                     'o-shimasu',
-                    '{station}まで{ookurishimasu}、{goenryonaku}{please}',
+                    '{station}まで{ookurishimasu}。{goenryonaku}{please}',
                     'Tawarkan rendah hati: biar saya antar ke stasiun, jangan sungkan.',
                     'Offer humbly: let me see you to the station, please do not hesitate.',
                 ),
@@ -311,22 +311,22 @@ def _build():
                 p.write(
                     'palm-kenjougo',
                     'kenjougo-tokushu',
-                    '{self}は{okayama}に{orimasu}、{douzoyoroshiku}',
-                    'Kenalkan diri rendah hati: saya tinggal di Okayama.',
-                    'Introduce yourself humbly: I reside in Okayama; pleased to meet you.',
+                    ['{self}は{okayama}に{orimasu}。{douzoyoroshiku}{onegaishimasu}', '{self}は{okayama}に{orimasu}。{douzoyoroshiku}おねがい{itashimasu}'],
+                    'Kenalkan diri rendah hati: saya tinggal di Okayama. Mohon bantuannya.',
+                    'Introduce yourself humbly: I reside in Okayama. Pleased to meet you.',
                 ),
                 p.write(
                     'palm-oshimasu',
                     'o-shimasu',
                     '{okyakusama}の{luggage}を{omochishimasu}',
-                    'Tawarkan dengan rendah hati: biar saya bawakan barang bawaan tamu.',
+                    'Tawarkan dengan rendah hati: biar saya bawakan barang bawaan Anda.',
                     'Offer humbly: let me carry your luggage for you.',
                 ),
                 p.write(
                     'palm-itadakemasenka',
                     'te-itadakemasenka',
                     '{denwabangou}を{oshiete-itadakemasenka}',
-                    'Minta dengan sangat sopan: sudikah Anda memberitahu nomor teleponnya?',
+                    'Minta dengan sangat sopan: bisakah Anda memberi tahu nomor teleponnya?',
                     'Ask very politely: could you kindly tell me the phone number?',
                 ),
                 understand('palm-listen', 'listen', [GOANNAI_LINE, TODOITA_OREI], [UKAGAU_LINE, OKUTTE_ITADAKU], [GOENRYO_TEA, HAIKEN_LINE]),
@@ -356,7 +356,7 @@ def _build():
                     'rev-itadakemasenka',
                     'te-itadakemasenka',
                     '{photo}を{email}で{okutte-itadakemasenka}',
-                    'Minta dengan sangat sopan: sudikah Anda mengirimkan fotonya lewat surel?',
+                    'Minta dengan sangat sopan: bisakah Anda mengirimkan fotonya lewat email?',
                     'Ask very politely: could you kindly send the photos by email?',
                 ),
                 understand('rev-listen', 'listen', [MOUSHIMASU_LINE, OOKURI_LINE], [KONTRAST_LINE, OTODOKE_LINE], [SHOUKAI_LINE, ITADAKIMASU_LINE]),

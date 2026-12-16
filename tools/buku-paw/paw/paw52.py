@@ -49,19 +49,21 @@ BOOK = Book(
             '(biasa)し、(biasa)し: menyebut beberapa alasan atau keunggulan',
             'kalimat biasa + し、 + kalimat biasa + し',
             examples=[
-                'このカフェは静かだし、ワイファイもありますし',
+                '駅から近いし、便利だし',
+                'サービスもよいし、親切だし',
+                '部屋はひろいし、明るいし、落ち着く',
             ],
             body='Kalau kamu mau memuji sebuah tempat atau menyebut *lebih dari satu alasan*, gunakan *〜し、〜し*. '
-                 'Di belakang kata benda dan kata sifat な, pakai *だし* (*静かだし*). Dalam percakapan sopan, '
-                 'bentuk ます juga boleh menempel pada し (*ワイファイもありますし*).',
+                 'Di belakang kata sifat い tempelkan langsung *し* (*近いし*, *よいし*), sedangkan di belakang kata benda '
+                 'dan kata sifat な pakai *だし* (*便利だし*, *親切だし*).',
             tips=[
-                'Jangan lupakan だ pada kata sifat な sebelum し: 静かだし, bukan ✗{静かし}.',
+                'Jangan lupakan だ pada kata sifat な sebelum し: 便利だし dan 親切だし, bukan ✗{便利し}.',
                 'Menaruh し juga di akhir kalimat menyiratkan masih ada keunggulan lain selain yang disebutkan.',
             ],
             exercise=[
-                fill('このカフェは静かだし、ワイファイもありますし', '静かだし', hint='tenang dan...'),
-                fill('このカフェは静かだし、ワイファイもありますし', 'ありますし', hint='ada juga...'),
-                ask('Mengapa pembicara menyukai kafe pada kalimat このカフェは静かだし、ワイファイもありますし?', 'Karena kafenya tenang (静か) dan ada Wi-Fi juga (ワイファイもあります).'),
+                fill('駅から近いし、便利だし', '近いし', hint='dekat dan...'),
+                fill('サービスもよいし、親切だし', '親切だし', hint='ramah pula'),
+                ask('Apa dua keunggulan yang disebut pada kalimat 駅から近いし、便利だし?', 'Dekat dari stasiun (駅から近い) dan praktis (便利).'),
             ],
         ),
     ],
@@ -75,15 +77,15 @@ BOOK = Book(
         'title': 'Bersantai di kafe dekat Stasiun Okayama',
         'intro': 'Rina dan Tanaka mampir ke kafe buah dekat stasiun sambil berbincang tentang kebiasaan mereka di kafe.',
         'lines': [
-            ('Tanaka', 'このカフェは静かだし、ワイファイもありますし'),
+            ('Tanaka', '駅から近いし、便利だし'),
             ('Rina', 'カフェでコーヒーを飲みながら、本を読みます'),
             ('Tanaka', 'パフェを食べながら、友だちと話します'),
-            ('Rina', 'もう食べられません'),
+            ('Rina', 'サービスもよいし、親切だし'),
         ],
         'questions': [
-            ask('Apa dua keunggulan kafe menurut Tanaka?', 'Tenang (静か) dan tersedia Wi-Fi.'),
+            ask('Apa dua keunggulan lokasi kafe menurut Tanaka?', 'Dekat dari stasiun (駅から近い) dan praktis (便利).'),
             ask('Apa yang biasanya dilakukan Rina di kafe?', 'Membaca buku sambil minum kopi.'),
-            ask('Apa yang dilakukan Tanaka sambil makan parfait?', 'Mengobrol dengan teman (友だちと話します).'),
+            ask('Bagaimana kesan Rina soal pelayanan kafe itu?', 'Pelayanannya bagus dan ramah (サービスもよいし、親切だし).'),
         ],
     },
     culture=[
@@ -100,7 +102,7 @@ BOOK = Book(
     ],
     final=[
         read('カフェでコーヒーを飲みながら、本を読みます'),
-        read('このカフェは静かだし、ワイファイもありますし'),
+        read('サービスもよいし、親切だし'),
         write('Tulis: "Saya mengobrol dengan teman sambil makan parfait."', 'パフェを食べながら、友だちと話します'),
         kanji_write(('おんがく', '音楽'), ('たのしい', '楽しい'), ('しずか', '静か')),
     ],

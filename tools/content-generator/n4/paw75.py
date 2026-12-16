@@ -111,7 +111,7 @@ def _build():
            'Sesudah mencuci tangan, saya memotong sayur.',
            'After washing my hands, I cut the vegetables.', 'ta-ato-de')
 
-    JUNBAN = L('{junban}に{nabe}の{shinamono}を{hold-v}ことにしました',
+    JUNBAN = L('{junban}に{nabe}のざいりょうを{carry-te}くることにしました',
                'Kami memutuskan membawa bahan nabe bergiliran.',
                'We decided to bring the hot pot ingredients in turns.', None)
 

@@ -371,7 +371,7 @@ jibunde = word('jibunde', 'じぶんで', meaning='sendiri', english='by oneself
 kanji_form('jibunde', '自分で')
 yorokobu = verb('yorokobimasu', 'よろこぶ', 'よろこぶ', 'u', 'senang, gembira', 'be glad', '😊')
 
-NYUUSU_AME = S('ニュースはあしたは雨だと言いました。', 'Berita bilang besok hujan.', 'The news said it will rain tomorrow.', [TO_IU])
+NYUUSU_AME = S('ニュースであしたは雨だと言っていました。', 'Berita bilang besok hujan.', 'The news said it will rain tomorrow.', [TO_IU])
 TANAKA_YASUMI = S('たなかさんはあしたは休みだと言いました。', 'Pak Tanaka bilang besok dia libur.',
                   'Mr. Tanaka said he is off tomorrow.', [SAN, TO_IU])
 OBAASAN_YOROKOBU = S('おばあさんはとてもよろこびました。', 'Nenek sangat senang.', 'Grandma was really happy.')

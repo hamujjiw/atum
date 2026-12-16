@@ -76,14 +76,14 @@ BOOK = Book(
         'title': 'Makan di kedai lokal Okayama',
         'intro': 'Tanaka mengajak Rina mencicipi makanan di kedai dekat stasiun. Rina menjelaskan pantangannya dulu.',
         'lines': [
+            ('Tanaka', 'なにを食べましょうか'),
             ('Rina', 'ぶたにくが食べられません'),
             ('Rina', 'からい料理がぜんぜん食べられません'),
-            ('Rina', 'わさびが食べられません'),
             ('Tanaka', 'よかったらきびだんごが食べられますよ'),
             ('Rina', 'おなかいっぱいです、もう食べられません'),
         ],
         'questions': [
-            ask('Makanan apa saja yang tidak bisa dimakan Rina?', 'Daging babi (ぶたにく), masakan pedas (からい料理), dan wasabi (わさび).'),
+            ask('Dua makanan apa yang tidak bisa dimakan Rina?', 'Daging babi (ぶたにく) dan masakan pedas (からい料理).'),
             ask('Kue khas Okayama apa yang ditawarkan Tanaka?', 'きびだんご.'),
             ask('Kenapa Rina akhirnya tidak makan lagi?', 'Karena perutnya sudah sangat kenyang (おなかいっぱいです).'),
         ],

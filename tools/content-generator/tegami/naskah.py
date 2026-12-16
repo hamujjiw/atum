@@ -110,7 +110,7 @@ dict(id='surat-h9', limit='h-u18', stage=21, after='Hiroshima Tahap 9 (Teman di 
  paras=[
   ('こんにちは。エースとモチです。', 'Halo. Kami Ace dan Mochi.', 'Hello. It is Ace and Mochi.'),
   ('クロさんはもうおかやまにつきましたか。', 'Kuro, kamu sudah sampai di Okayama?', 'Kuro, have you arrived in Okayama yet?'),
-  ('ニュースはおかやまは雨だと言いました。かさをわすれないでください。', 'Kata berita, di Okayama hujan. Jangan lupa payung, ya.', 'The news said it is raining in Okayama. Do not forget your umbrella.'),
+  ('ニュースでおかやまは雨だと言っていました。かさをわすれないでください。', 'Kata berita, di Okayama hujan. Jangan lupa payung, ya.', 'The news said it is raining in Okayama. Do not forget your umbrella.'),
   ('おかやまについたら、電話してください。', 'Kalau sudah sampai di Okayama, telepon kami, ya.', 'When you get to Okayama, give us a call.'),
   ('むずかしくても、がんばってください。', 'Walaupun sulit, semangat, ya.', 'Even if it is hard, do your best.'),
   ('また会いましょう。', 'Sampai jumpa lagi.', "Let's meet again."),
@@ -197,7 +197,7 @@ dict(id='surat-o5', limit='k2-u10', stage=13, after='Okayama Tahap 5 (Kelihatann
  ],
  sign='アトムより', new=[],
  ask=[('Ada acara apa di Fukuoka minggu depan?', 'What is happening in Fukuoka next week?', ['Festival', 'Ujian', 'Pameran kucing', 'Lomba lari'], ['A festival', 'An exam', 'A cat show', 'A race']),
-      ('Kenapa Atum makan terlalu banyak?', 'What did Atum eat too much of?', ['Ramen Ace', 'Kue Mochi', 'Persik', 'Kibidango'], ["Ace's ramen", "Mochi's cake", 'Peaches', 'Kibidango']),
+      ('Apa yang terlalu banyak dimakan Atum?', 'What did Atum eat too much of?', ['Ramen Ace', 'Kue Mochi', 'Persik', 'Kibidango'], ["Ace's ramen", "Mochi's cake", 'Peaches', 'Kibidango']),
       ('Bagaimana keadaan Miko?', 'How is Miko?', ['Sepertinya mengantuk setiap hari', 'Sedang sakit', 'Ada di Okayama', 'Sedang libur'], ['She seems sleepy every day', 'She is sick', 'She is in Okayama', 'She is on vacation'])],
  reply=('アトムさんへ', 'Jawab: ceritakan satu kabar yang kamu dengar.', 'Answer: share one piece of news you heard.',
         'おかやまのももは、とてもおいしいそうです。', ['あしたは雨だそうです。', 'おかやまでも、おまつりがあるそうです。'])),
@@ -245,7 +245,7 @@ dict(id='surat-o8', limit='k2-u16', stage=16, after='Okayama Tahap 8 (Sampai Jum
  ask=[('Kuro sekarang mau apa?', 'What is Kuro about to do?', ['Berangkat dari Okayama', 'Bekerja di hotel', 'Pergi ke Hiroshima', 'Menonton festival'], ['Leave Okayama', 'Working at a hotel', 'Going to Hiroshima', 'Watching a festival']),
       ('Bagaimana yatai Ace sekarang?', "How is Ace's yatai now?", ['Masih ramai', 'Sudah tutup', 'Pindah ke Okayama', 'Sepi'], ['Still busy', 'Closed', 'Moved to Okayama', 'Empty']),
       ('Ke kota mana Kuro pergi berikutnya?', 'Which city is Kuro heading to next?', ['Kobe', 'Fukuoka', 'Hiroshima', 'Kurashiki'], ['Kobe', 'Fukuoka', 'Hiroshima', 'Kurashiki'])],
- reply=('アトムさんへ', 'Jawab: tulis bahwa kamu akan berangkat ke Kobe dan semangat di sana.', 'Answer: say that you are heading to Kobe and will do your best there.',
+ reply=('みんなへ', 'Jawab: tulis bahwa kamu akan berangkat ke Kobe dan semangat di sana.', 'Answer: say that you are heading to Kobe and will do your best there.',
         'こうべへ行きます。がんばります。', ['こうべでもがんばります。また会いましょう。', 'ありがとうございます。また会いましょう。']))
 ]
 
@@ -341,7 +341,7 @@ dict(id='surat-k6', limit='k4-u12', stage=27, after='Kobe Tahap 6 (Siaga)', send
  ],
  sign='ミコより', new=[],
  ask=[('Kenapa mereka tidak jadi jalan-jalan hari Minggu?', 'Why could they not go for a walk on Sunday?', ['Disuruh mencabut rumput', 'Turun hujan', 'Ada gempa', 'Mereka kesiangan'], ['They had to pull weeds', 'It rained', 'There was an earthquake', 'They overslept']),
-      ('Apa yang Miko disuruh kemarin di kafe?', 'What did Miko get stuck with yesterday at the cafe?', ['Beres-beres sesudah acara', 'Membuat kue', 'Mencuci piring', 'Menyanyi'], ['Cleaning up after an event', 'Baking cakes', 'Washing dishes', 'Singing']),
+      ('Kemarin di kafe, Miko disuruh melakukan apa?', 'What did Miko get stuck with yesterday at the cafe?', ['Beres-beres sesudah acara', 'Membuat kue', 'Mencuci piring', 'Menyanyi'], ['Cleaning up after an event', 'Baking cakes', 'Washing dishes', 'Singing']),
       ('Apa yang Miko siapkan?', 'What did Miko get ready?', ['Air botol', 'Senter', 'Makanan darurat', 'Tas baru'], ['Bottled water', 'A flashlight', 'Emergency food', 'A new bag'])],
  reply=('ミコさんへ', 'Jawab: seandainya ada gempa, ke mana kamu lari?', 'Answer: if there were an earthquake, where would you go?',
         'ひなんじょへ逃げます。', ['地震があったとしたら、ひなんじょへ行きます。', 'つくえの下にかくれます。'])),
@@ -374,6 +374,6 @@ dict(id='surat-k8', limit='k4-u16', stage=29, after='Kobe Tahap 8 (Sampai Jumpa,
  sign='アトムとミコとエースとモチより', new=[],
  ask=[('Apa yang mereka sesali?', 'What do they regret?', ['Tidak melihat pelabuhan bersama lebih awal', 'Tidak datang ke pesta', 'Tidak mengirim kue', 'Tidak menulis surat'], ['Not seeing the harbor together sooner', 'Not coming to the party', 'Not sending sweets', 'Not writing a letter']),
       ('Mereka titip salam untuk siapa?', 'Who do they send their regards to?', ['Nenek sebelah', 'Agen properti', 'Dokter', 'Teman di kafe'], ['The grandma next door', 'The real estate agent', 'Doctor', 'A friend at the cafe'])],
- reply=('アトムさんへ', 'Jawab: ucapkan terima kasih dan sampai jumpa.', 'Answer: say thank you and see you again.',
+ reply=('みんなへ', 'Jawab: ucapkan terima kasih dan sampai jumpa.', 'Answer: say thank you and see you again.',
         'いろいろおせわになりました。また会いましょう。', ['ありがとう。また会いましょう。', 'なつやすみに、また神戸に戻ります。'])),
 ]

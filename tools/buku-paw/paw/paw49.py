@@ -54,7 +54,7 @@ BOOK = Book(
                 'どこへ行くんですか',
                 'いいえ、近いんです',
             ],
-            body='Saat kamu melihat sesuatu yang mencolok — misalnya teman tampak bingung, lelah, atau membawa koper — '
+            body='Saat kamu melihat sesuatu yang mencolok, misalnya teman tampak bingung, lelah, atau membawa koper, '
                  'pakai *〜んですか* untuk menanyakan keadaan atau alasannya dengan perhatian. Ungkapan paling sering '
                  'dipakai adalah *どうしたんですか* ("Ada apa / kenapa?").',
             tips=[
@@ -81,13 +81,13 @@ BOOK = Book(
             ('Rina', '道にまよったんです'),
             ('Rina', '岡山ははじめてなんです'),
             ('Tanaka', 'どこへ行くんですか'),
+            ('Rina', '後楽園は駅から遠いんですか'),
             ('Tanaka', 'いいえ、近いんです'),
-            ('Rina', 'おなかが空いたんです'),
         ],
         'questions': [
             ask('Mengapa Rina tampak bingung di Stasiun Okayama?', 'Ia tersesat di jalan dan baru pertama kali datang ke Okayama.'),
-            ask('Apakah tujuan Rina jauh dari situ? Dari kalimat mana kamu tahu?', 'Tidak jauh. Tanaka menjawab いいえ、近いんです.'),
-            ask('Selain tersesat, apa yang sedang dirasakan Rina?', 'Ia merasa lapar (おなかが空いたんです).'),
+            ask('Tempat apa yang ditanyakan Rina kepada Tanaka?', 'Taman Korakuen (後楽園).'),
+            ask('Apakah Taman Korakuen jauh dari stasiun? Dari kalimat mana kamu tahu?', 'Tidak jauh. Tanaka menjawab いいえ、近いんです.'),
         ],
     },
     culture=[

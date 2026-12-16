@@ -45,7 +45,6 @@ BOOK = Book(
             examples=[
                 'らいしゅうみやじまへ行きたいです',
                 '雨ですから、外へ行きたくないです',
-                '冷たい何かを飲みたいです',
             ],
             body='Lepas *ます* lalu ganti *たいです* ("ingin") atau *たくないです* ("tidak ingin"). Tanya "sudah?" '
                  'dengan *もう* dan jawab "belum" dengan *いいえ、まだです*.',
@@ -110,7 +109,7 @@ BOOK = Book(
     ],
     final=[
         read('デパートへ買い物に行きます'),
-        read('冷たい何かを飲みたいです'),
+        read('はい、みやじまへ行きたいです'),
         write('Tulis: "Saya ingin mendaki gunung itu."', 'その山に登りたいです'),
         kanji_write(('やま', '山'), ('かわ', '川'), ('しろい', '白い')),
     ],

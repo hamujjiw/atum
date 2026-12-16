@@ -74,7 +74,7 @@ def _build():
                        'Saya menghangatkan kamar.',
                        'I make the room warm.', 'ku-suru')
     EAKON_ATATAKAKU = L('{eakon}で{room}を{warm-ku}{shimasu-make}',
-                        'Saya menghangatkan kamar dengan AC.',
+                        'Saya menghangatkan kamar dengan AC (pemanas).',
                         'I warm the room with the air conditioner.', 'ku-suru')
     DANBOU_ATATAKAKU = L('{danbou}で{room}を{warm-ku}{shimasu-make}',
                          'Saya menghangatkan kamar dengan pemanas.',
@@ -103,7 +103,7 @@ def _build():
                      'Selama tidur, saya terus menyalakan pelembap udara.',
                      'I keep the humidifier on the whole time I sleep.', 'aida')
     FUYU_AIDA = L('{winter}の{aida}{zutto}{eakon}を{tsuketeimasu}',
-                  'Sepanjang musim dingin saya terus menyalakan AC.',
+                  'Sepanjang musim dingin saya terus menyalakan AC (pemanas).',
                   'I keep the air conditioner on all winter.', 'aida')
 
     groups = {
@@ -225,7 +225,7 @@ def _build():
                     's3-write-fuyu',
                     'aida',
                     '{winter}の{aida}{zutto}{eakon}を{tsuketeimasu}',
-                    'Katakan: sepanjang musim dingin saya terus menyalakan AC.',
+                    'Katakan: sepanjang musim dingin saya terus menyalakan AC (pemanas).',
                     'Say: I keep the air conditioner on all winter.',
                 ),
                 match('s3-match-aida', groups['aida-g']),
@@ -267,7 +267,7 @@ def _build():
                     'palm-ku',
                     'ku-suru',
                     '{eakon}で{room}を{warm-ku}{shimasu-make}',
-                    'Katakan: saya menghangatkan kamar dengan AC.',
+                    'Katakan: saya menghangatkan kamar dengan AC (pemanas).',
                     'Say: I warm the room with the air conditioner.',
                 ),
                 p.write(

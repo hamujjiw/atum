@@ -40,13 +40,13 @@ BOOK = Book(
             'ni-tsuki',
             'Nにつき: karena N (pengumuman resmi)',
             'N (sebab resmi) + につき、+ pemberitahuan',
-            examples=['工事につき、この道は通れないです', '工事につき、関係のない人は入れません'],
+            examples=['工事につき、関係のない人は入れません', '鉄道館は工事につき、休みです'],
             body='Pola *Nにつき* sangat sering muncul pada papan pengumuman di stasiun, jalan, dan toko untuk menyatakan alasan singkat secara formal ("karena ada konstruksi, jalan tidak bisa dilewati"). Di konteks tarif, *につき* juga berarti "per (satuan)".',
             tips=[
                 'Nにつき khusus untuk bahasa papan pengumuman atau tulisan resmi, bukan percakapan santai dengan teman.',
             ],
             exercise=[
-                fill('工事につき、この道は通れないです', 'につき', hint='karena (pengumuman)'),
+                fill('鉄道館は工事につき、休みです', 'につき', hint='karena (pengumuman)'),
                 order('工事につき、関係のない人は入れません', ['工事につき、', '関係のない人は', '入れません']),
                 write('Tulis: "Museum kereta tutup karena ada perbaikan."', '鉄道館は工事につき、休みです'),
             ],
@@ -66,12 +66,12 @@ BOOK = Book(
             ('Kenji', 'リニアの工事は進みつつあります'),
             ('Rina', '未来の電車が完成しつつあります'),
             ('Kenji', 'リニアの議論は進みつつあります'),
-            ('Rina', '工事につき、この道は通れないです'),
+            ('Rina', '鉄道館は工事につき、休みです'),
             ('Kenji', '工事につき、関係のない人は入れません'),
         ],
         'questions': [
             ask('Proyek masa depan apa yang sedang terus berjalan di Nagoya?', 'Pembangunan dan diskusi kereta maglev (リニアの工事 dan リニアの議論).'),
-            ask('Kenapa jalan di dekat sana tidak bisa dilewati orang umum?', 'Karena ada pekerjaan konstruksi (工事につき).'),
+            ask('Kenapa museum kereta tutup dan orang umum tidak boleh masuk?', 'Karena ada pekerjaan konstruksi atau perbaikan (工事につき).'),
         ],
     },
     culture=[

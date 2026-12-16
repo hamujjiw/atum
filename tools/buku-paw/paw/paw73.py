@@ -28,7 +28,7 @@ BOOK = Book(
             examples=[
                 '駅から近いしんきょに住むことにしました',
             ],
-            body='Saat kamu sendiri yang menentukan pilihan — misalnya memilih apartemen baru atau memulai sesuatu — '
+            body='Saat kamu sendiri yang menentukan pilihan, misalnya memilih apartemen baru atau memulai sesuatu, '
                  'gunakan *V(kamus)ことにしました* (*住むことにしました*, *ひっこす* + *ことにしました*). Kata kerja '
                  'di depannya memakai bentuk kamus (atau bentuk ない bila memutuskan *tidak* melakukan sesuatu).',
             tips=[
@@ -49,7 +49,7 @@ BOOK = Book(
                 '大家さんとけいやくすることになりました',
             ],
             body='Kebalikan dari ことにしました, pola *V(kamus)ことになりました* dipakai saat keputusan datang dari '
-                 '*luar dirimu* — misalnya aturan kantor (*てんきん*), kesepakatan dengan pemilik rumah (*大家さん*), '
+                 '*luar dirimu*, misalnya aturan kantor (*てんきん*), kesepakatan dengan pemilik rumah (*大家さん*), '
                  'atau hasil pembicaraan bersama (*大家さんとけいやくすることになりました*).',
             tips=[
                 'Bedakan nuansanya: ことにしました ("aku yang memutuskan") vs ことになりました ("sudah diputuskan / jadinya begitu").',
@@ -70,16 +70,18 @@ BOOK = Book(
     },
     dialog={
         'title': 'Mulai hidup baru di apartemen Kobe',
-        'intro': 'Rina baru selesai berkemas dan mengabari Tanaka bahwa kontrak rumah barunya di Kobe sudah beres.',
+        'intro': 'Rina mengabari Tanaka bahwa ia pindah tugas ke Kobe dan kontrak apartemen barunya sudah ditetapkan.',
         'lines': [
-            ('Rina', '今、ひっこしのにづくりしているところです'),
-            ('Rina', 'さっきにづくりが終わったところです'),
+            ('Tanaka', 'どこへ行くんですか'),
+            ('Rina', 'てんきんで神戸へひっこすことになりました'),
+            ('Tanaka', 'そうなんですか'),
             ('Rina', '駅から近いしんきょに住むことにしました'),
             ('Rina', '大家さんとけいやくすることになりました'),
+            ('Tanaka', 'お別れはさびしいですが、また会いましょう'),
         ],
         'questions': [
-            ask('Di mana lokasi rumah baru yang dipilih Rina?', 'Dekat dari stasiun (駅から近いしんきょ).'),
-            ask('Apa perbedaan alasan Rina memakai ことにしました di baris ketiga dan ことになりました di baris keempat?', 'Tinggal dekat stasiun adalah keputusannya sendiri (ことにしました), sedangkan kontrak dengan pemilik rumah merupakan kesepakatan bersama (ことになりました).'),
+            ask('Mengapa Rina pindah ke Kobe, dan di mana lokasi rumah barunya?', 'Karena pindah tugas (てんきん); rumah barunya dekat dari stasiun (駅から近いしんきょ).'),
+            ask('Apa perbedaan alasan Rina memakai ことにしました di baris keempat dan ことになりました di baris kelima?', 'Tinggal dekat stasiun adalah keputusannya sendiri (ことにしました), sedangkan kontrak dengan pemilik rumah merupakan kesepakatan bersama (ことになりました).'),
         ],
     },
     culture=[

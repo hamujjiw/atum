@@ -75,7 +75,7 @@ BOOK = Book(
         'intro': 'Rina menceritakan pesan dari pemilik rumah dan tetangganya kepada Tanaka sambil menunggu kiriman paket.',
         'lines': [
             ('Rina', '大家さんに決まりを守るように言われました'),
-            ('Rina', '伝言を大家さんに伝えるように言われました'),
+            ('Tanaka', 'そうなんですか'),
             ('Rina', 'るすの間にこづつみをあずかるように言われました'),
             ('Tanaka', '今日荷物が届くはずです'),
             ('Tanaka', '荷物はドアの前にあるはずです'),
