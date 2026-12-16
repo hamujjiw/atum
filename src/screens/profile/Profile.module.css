@@ -65,12 +65,18 @@
 .bubbleSlot {
   position: absolute;
   z-index: 1;
-  right: calc(var(--tap-min) * 2 + var(--space-2));
+  right: calc(var(--tap-min) * 2 - 4px);
   bottom: calc(var(--cat-head) + 4px);
-  left: calc(var(--tap-min) * 2 + var(--space-2));
+  left: calc(var(--tap-min) * 2 - 4px);
   display: flex;
   justify-content: center;
   pointer-events: none;
+}
+
+@media (max-width: 374px) {
+  .bubble {
+    padding: var(--space-1) var(--space-2);
+  }
 }
 
 .bubble {

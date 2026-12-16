@@ -139,3 +139,41 @@ test('gabung sinkron: streak ikut hari belajar terbaru, lencana dan kota tetap d
   expect(merged.settings.arrivals).toEqual(['fukuoka', 'hiroshima'])
   expect(merged.settings.theme).toBe('dark')
 })
+
+test('gabung sinkron: melepas kostum tidak boleh ditarik balik dari server, dan kostum admin tetap terjaga', () => {
+  const ownedRamen = { ramen: { at: 100, price: 150, from: 'shop' as const } }
+  const localUnequipped = account((state) => {
+    state.user!.closet = { ...state.user!.closet!, owned: ownedRamen }
+    delete state.user!.closet!.wear
+  })
+  const remoteWearing = account((state) => {
+    state.user!.closet = { ...state.user!.closet!, owned: ownedRamen, wear: 'ramen' }
+  })
+
+  // 1. Pengguna baru saja melepas kostum di perangkat ini (preferMine: true) sementara server masih memakai ramen.
+  expect(
+    mergeAccountState(localUnequipped, remoteWearing, { preferMine: true }).user!.closet!.wear,
+  ).toBeUndefined()
+
+  // 2. Perangkat lain sudah melepas kostum di server (preferMine: false) sementara perangkat ini masih memakai ramen.
+  expect(
+    mergeAccountState(remoteWearing, localUnequipped, { preferMine: false }).user!.closet!.wear,
+  ).toBeUndefined()
+
+  // 3. Akun admin yang memakai set yang belum dibeli tetap terjaga saat sinkron, dan tetap lepas saat dilepas.
+  const adminWearing = account((state) => {
+    state.auth = { status: 'linked', provider: 'email', uid: 'admin-1', admin: true }
+    state.user!.closet = { ...state.user!.closet!, owned: {}, wear: 'samurai' }
+  })
+  const adminEmpty = account((state) => {
+    state.auth = { status: 'linked', provider: 'email', uid: 'admin-1', admin: true }
+    state.user!.closet = { ...state.user!.closet!, owned: {} }
+    delete state.user!.closet!.wear
+  })
+  expect(mergeAccountState(adminWearing, adminEmpty, { preferMine: true }).user!.closet!.wear).toBe(
+    'samurai',
+  )
+  expect(
+    mergeAccountState(adminEmpty, adminWearing, { preferMine: true }).user!.closet!.wear,
+  ).toBeUndefined()
+})

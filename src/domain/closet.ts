@@ -122,7 +122,7 @@ export const emptyCloset = (migrated = 0): Closet => ({
 })
 
 /** Bentuk data dari penyimpanan lama atau server (kolom kosong `{}`) dirapikan jadi `Closet`. Id yang bukan set dibuang. */
-export function normalizeCloset(input: unknown): Closet {
+export function normalizeCloset(input: unknown, allowAnyWear = false): Closet {
   const raw = (input && typeof input === 'object' ? input : {}) as Partial<Record<string, unknown>>
   // Lemari versi 2 menyimpan id aksesori yang dibuang di bawah, jadi diubah dulu sebelum dirapikan.
   if (raw.migrated === 2) return migrateSetCloset(raw)
@@ -144,7 +144,7 @@ export function normalizeCloset(input: unknown): Closet {
   const day = raw.today as { d?: unknown; n?: unknown } | null | undefined
   return {
     owned,
-    ...(isSet(wear) && owned[wear] ? { wear } : {}),
+    ...(isSet(wear) && (owned[wear] || allowAnyWear) ? { wear } : {}),
     spent: count(raw.spent),
     bonus: count(raw.bonus),
     legacy: count(raw.legacy),
@@ -163,6 +163,7 @@ export function normalizeCloset(input: unknown): Closet {
 /** Memakai (atau melepas, dengan `null`) satu set. Set yang belum dimiliki ditolak, kecuali `any` (akun admin). */
 export function setWear(closet: Closet, id: SetId | null, any = false): Closet {
   if (id === null) {
+    if (closet.wear === undefined) return closet
     const rest = { ...closet }
     delete rest.wear
     return rest

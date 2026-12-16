@@ -26,7 +26,10 @@ for (const { width, height, admin } of [
     const session = session01('one', index)
     await expect(bar).toHaveAttribute('aria-valuenow', '0')
     await teach01(page, 'one', index)
-    if (session.cards.some((card) => 'pattern' in card))
+    if (
+      session.cards.some((card) => 'pattern' in card) &&
+      (await page.getByRole('button', { name: 'Lanjut', exact: true }).isVisible())
+    )
       await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
     await checkAnswer01(page, 'one', session.exercises[0]!)
     await expect(bar).toHaveAttribute(
