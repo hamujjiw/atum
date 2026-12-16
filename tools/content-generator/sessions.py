@@ -928,6 +928,7 @@ class Builder:
         self.spread_matches(sessions, known)
         if key in FINGERS:
             self.spread_writes(sessions, known, paw)
+            self.balance_build(sessions, known)
         for session in sessions:
             # Soal yang tidak bisa dibuat (G44 poin 3) bisa membuat dua jenis soal sama berdampingan.
             session['exercises'] = reorder_safely(session['exercises'], has_cards=bool(session['cards']),
@@ -1150,6 +1151,43 @@ class Builder:
                 if swap is not None:
                     sessions[dest]['exercises'].remove(swap)
                     session['exercises'].append(swap)
+
+    def balance_build(self, sessions, known):
+        """G19: pastikan sesi ke-2 dan seterusnya di jari 1 sampai 3 minimal sepertiga L06/L07."""
+        taught = []
+        seen = set(known)
+        for session in sessions:
+            seen = seen | {w for card in session['cards'] for w in card.get('words', [])}
+            taught.append(seen)
+        for index in range(1, len(sessions)):
+            exs = sessions[index]['exercises']
+            while len(exs) < 18 and 3 * sum(player_type(e) in BUILD for e in exs) < len(exs):
+                moved = None
+                for donor_idx in range(len(sessions)):
+                    if donor_idx == index:
+                        continue
+                    donor = sessions[donor_idx]['exercises']
+                    if len(donor) <= 4:
+                        continue
+                    d_build = sum(player_type(e) in BUILD for e in donor)
+                    if donor_idx > 0 and 3 * (d_build - 1) < len(donor) - 1:
+                        continue
+                    cand = next(
+                        (
+                            e for e in reversed(donor)
+                            if e['kind'] == 'drill' and player_type(e) == 'L06'
+                            and e.get('_warmup') is None and e.get('_cover') is None
+                            and not e.get('_needed') and item_ids(e) <= taught[index]
+                        ),
+                        None,
+                    )
+                    if cand is not None:
+                        donor.remove(cand)
+                        exs.append(cand)
+                        moved = cand
+                        break
+                if moved is None:
+                    break
 
     def make_word_drill(self, word_key, kinds, pool, paw, step):
         entry = pool.words.get(word_key)

@@ -31,15 +31,40 @@
       }
     },
     {
+      "key": "tejun",
+      "jp": "てじゅん",
+      "meaning": {
+        "id": "prosedur, langkah-langkah",
+        "en": "procedure, process"
+      },
+      "spellings": ["手順"]
+    },
+    {
+      "key": "dankai",
+      "jp": "だんかい",
+      "meaning": {
+        "id": "tahap, tingkatan",
+        "en": "stage, phase"
+      },
+      "spellings": ["段階"]
+    },
+    {
+      "key": "kaishi",
+      "jp": "かいし",
+      "meaning": {
+        "id": "dimulai, permulaan",
+        "en": "start, beginning"
+      },
+      "spellings": ["開始"]
+    },
+    {
       "key": "kamaimasen",
       "jp": "かまいません",
       "meaning": {
         "id": "tidak apa-apa",
         "en": "it is fine"
       },
-      "spellings": [
-        "構いません"
-      ],
+      "spellings": ["構いません"],
       "form": true
     },
     {
@@ -49,9 +74,7 @@
         "id": "meskipun terlambat",
         "en": "even if late"
       },
-      "spellings": [
-        "遅れても"
-      ],
+      "spellings": ["遅れても"],
       "form": true
     },
     {
@@ -61,9 +84,7 @@
         "id": "meskipun memakai",
         "en": "even if you use"
       },
-      "spellings": [
-        "使っても"
-      ],
+      "spellings": ["使っても"],
       "form": true
     },
     {
@@ -73,10 +94,35 @@
         "id": "meskipun pulang",
         "en": "even if you go home"
       },
-      "spellings": [
-        "帰っても"
-      ],
+      "spellings": ["帰っても"],
       "form": true
+    },
+    {
+      "key": "kanou",
+      "jp": "かのう",
+      "meaning": {
+        "id": "mungkin, dapat dilakukan",
+        "en": "possible"
+      },
+      "spellings": ["可能"]
+    },
+    {
+      "key": "yuukou",
+      "jp": "ゆうこう",
+      "meaning": {
+        "id": "berlaku, efektif",
+        "en": "valid, effective"
+      },
+      "spellings": ["有効"]
+    },
+    {
+      "key": "youi-n3",
+      "jp": "ようい",
+      "meaning": {
+        "id": "mudah, gampang",
+        "en": "easy, simple"
+      },
+      "spellings": ["容易"]
     }
   ],
   "carriers": [
@@ -136,11 +182,13 @@
       },
       "cards": [
         {
-          "words": [
-            "kaiyuukan",
-            "usj",
-            "chiketto"
-          ]
+          "words": ["kaiyuukan", "usj", "chiketto"]
+        },
+        {
+          "words": ["tejun", "dankai"]
+        },
+        {
+          "words": ["kaishi"]
         },
         {
           "pattern": "tsumori-datta",
@@ -152,11 +200,7 @@
           "examples": [
             {
               "pattern": "tsumori-datta",
-              "words": [
-                "sat",
-                "kaiyuukan",
-                "go-v"
-              ],
+              "words": ["sat", "kaiyuukan", "go-v"],
               "jp": "土曜日にかいゆうかんへ行くつもりでした",
               "meaning": {
                 "id": "Rencananya hari Sabtu saya mau ke Kaiyukan.",
@@ -165,11 +209,7 @@
             },
             {
               "pattern": "tsumori-datta",
-              "words": [
-                "usj",
-                "chiketto",
-                "buy-v"
-              ],
+              "words": ["usj", "chiketto", "buy-v"],
               "jp": "ユーエスジェーのチケットを買うつもりでした",
               "meaning": {
                 "id": "Rencananya saya mau beli tiket USJ.",
@@ -192,15 +232,9 @@
             "id": "Katakan: rencananya hari Sabtu saya mau ke Kaiyukan.",
             "en": "Say: I was planning to go to Kaiyukan on Saturday."
           },
-          "accept": [
-            "^(?:どようび|土曜日|土曜)に(?:かいゆうかん)へ(?:いく|行く)つもりでした$"
-          ],
+          "accept": ["^(?:どようび|土曜日|土曜)に(?:かいゆうかん)へ(?:いく|行く)つもりでした$"],
           "example": "土曜日にかいゆうかんへ行くつもりでした",
-          "words": [
-            "sat",
-            "kaiyuukan",
-            "go-v"
-          ]
+          "words": ["sat", "kaiyuukan", "go-v"]
         },
         {
           "key": "s1-write-2",
@@ -210,15 +244,9 @@
             "id": "Katakan: rencananya saya mau beli tiket USJ.",
             "en": "Say: I was going to buy USJ tickets."
           },
-          "accept": [
-            "^(?:ゆーえすじぇー)の(?:ちけっと)を(?:かう|買う)つもりでした$"
-          ],
+          "accept": ["^(?:ゆーえすじぇー)の(?:ちけっと)を(?:かう|買う)つもりでした$"],
           "example": "ユーエスジェーのチケットを買うつもりでした",
-          "words": [
-            "usj",
-            "chiketto",
-            "buy-v"
-          ]
+          "words": ["usj", "chiketto", "buy-v"]
         },
         {
           "key": "s1-write-3",
@@ -228,30 +256,19 @@
             "id": "Katakan: rencananya saya mau bangun pagi.",
             "en": "Say: I meant to get up early."
           },
-          "accept": [
-            "^(?:はやく|早く)(?:おきる|起きる)つもりでした$"
-          ],
+          "accept": ["^(?:はやく|早く)(?:おきる|起きる)つもりでした$"],
           "example": "早く起きるつもりでした",
-          "words": [
-            "hayaku",
-            "wake-v"
-          ]
+          "words": ["hayaku", "wake-v"]
         },
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": [
-            "kaiyuukan",
-            "usj",
-            "chiketto"
-          ]
+          "words": ["kaiyuukan", "usj", "chiketto", "tejun", "dankai", "kaishi"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": [
-            "kaiyuukan"
-          ],
+          "words": ["kaiyuukan"],
           "jp": "かいゆうかん",
           "choices": [
             {
@@ -263,8 +280,8 @@
               "en": "ticket (event)"
             },
             {
-              "id": "keringat",
-              "en": "sweat"
+              "id": "rasa lelah",
+              "en": "fatigue, tiredness"
             }
           ],
           "answer": 0,
@@ -273,9 +290,7 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": [
-            "usj"
-          ],
+          "words": ["usj"],
           "jp": "ユーエスジェー",
           "choices": [
             {
@@ -287,19 +302,17 @@
               "en": "ticket (event)"
             },
             {
-              "id": "terharu",
-              "en": "being moved"
+              "id": "keringat",
+              "en": "sweat"
             }
           ],
           "answer": 0,
-          "key": "one-02-l02"
+          "key": "one-03-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": [
-            "chiketto"
-          ],
+          "words": ["chiketto"],
           "jp": "チケット",
           "choices": [
             {
@@ -311,20 +324,47 @@
               "en": "USJ (theme park)"
             },
             {
-              "id": "keringat",
-              "en": "sweat"
+              "id": "rasa lelah",
+              "en": "fatigue, tiredness"
             }
           ],
           "answer": 0,
-          "key": "one-03-l03"
+          "key": "one-05-l03"
+        },
+        {
+          "key": "one-07-l05",
+          "kind": "match",
+          "words": ["kaiyuukan", "usj", "chiketto"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kaiyuukan"],
+          "meaning": {
+            "id": "Kaiyukan (akuarium)",
+            "en": "Kaiyukan (aquarium)"
+          },
+          "choices": ["かいゆうかん", "チケット", "つかれ"],
+          "answer": 0,
+          "key": "one-02-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["fireworks", "nakitai", "pretty"],
+          "trains": "kurai",
+          "meaning": {
+            "id": "Kembang apinya indah sampai mau nangis.",
+            "en": "The fireworks were so beautiful I could have cried."
+          },
+          "tokens": ["花火", "は", "なきたい", "くらい", "きれい", "でした"],
+          "distractors": ["ユーエスジェー"],
+          "key": "one-08-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": [
-            "park",
-            "gomi"
-          ],
+          "words": ["park", "gomi"],
           "trains": "darake",
           "meaning": {
             "id": "Tamannya penuh sampah.",
@@ -332,82 +372,52 @@
           },
           "before": "公園はごみ",
           "after": "です",
-          "choices": [
-            "だらけ",
-            "ぎみ",
-            "ごと"
-          ],
+          "choices": ["だらけ", "ぎみ", "ごと"],
           "answer": 0,
-          "key": "one-11-l09"
+          "key": "one-14-l09"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": [
-            "kaiyuukan"
-          ],
-          "jp": "かいゆうかん",
-          "choices": [
-            {
-              "id": "Kaiyukan (akuarium)",
-              "en": "Kaiyukan (aquarium)"
-            },
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "keringat",
-              "en": "sweat"
-            }
-          ],
+          "type": "L04",
+          "words": ["usj"],
+          "meaning": {
+            "id": "USJ (taman hiburan)",
+            "en": "USJ (theme park)"
+          },
+          "choices": ["ユーエスジェー", "チケット", "あせ"],
           "answer": 0,
-          "key": "one-08-l02"
+          "key": "one-04-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "hitogomi",
-            "front",
-            "mienai"
-          ],
+          "words": ["hitogomi", "front", "mienai"],
           "trains": "kurai",
           "meaning": {
             "id": "Kerumunannya sampai depan tidak kelihatan.",
             "en": "The crowd was so thick I could not see ahead."
           },
-          "tokens": [
-            "人込み",
-            "で",
-            "前",
-            "が",
-            "みえない",
-            "くらいでした"
-          ],
-          "distractors": [
-            "ユーエスジェー"
-          ],
-          "alternatives": [
-            [
-              "前",
-              "が",
-              "人込み",
-              "で",
-              "みえない",
-              "くらいでした"
-            ]
-          ],
-          "key": "one-10-l06"
+          "tokens": ["人込み", "で", "前", "が", "みえない", "くらいでした"],
+          "distractors": ["ユーエスジェー"],
+          "alternatives": [["前", "が", "人込み", "で", "みえない", "くらいでした"]],
+          "key": "one-13-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["chiketto"],
+          "meaning": {
+            "id": "tiket (acara)",
+            "en": "ticket (event)"
+          },
+          "choices": ["チケット", "ユーエスジェー", "つかれ"],
+          "answer": 0,
+          "key": "one-06-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": [
-            "fireworks",
-            "nakitai",
-            "pretty"
-          ],
+          "words": ["fireworks", "nakitai", "pretty"],
           "trains": "kurai",
           "meaning": {
             "id": "Kembang apinya indah sampai mau nangis.",
@@ -415,109 +425,14 @@
           },
           "before": "花火はなきたい",
           "after": "きれいでした",
-          "choices": [
-            "くらい",
-            "ように",
-            "ために"
-          ],
+          "choices": ["くらい", "ように", "ために"],
           "answer": 0,
-          "key": "one-06-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "usj"
-          ],
-          "jp": "ユーエスジェー",
-          "choices": [
-            {
-              "id": "USJ (taman hiburan)",
-              "en": "USJ (theme park)"
-            },
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "terharu",
-              "en": "being moved"
-            }
-          ],
-          "answer": 0,
-          "key": "one-07-l03"
+          "key": "one-09-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": [
-            "chiketto"
-          ],
-          "jp": "チケット",
-          "choices": [
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "USJ (taman hiburan)",
-              "en": "USJ (theme park)"
-            },
-            {
-              "id": "keringat",
-              "en": "sweat"
-            }
-          ],
-          "answer": 0,
-          "key": "one-13-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "park",
-            "gomi"
-          ],
-          "trains": "darake",
-          "meaning": {
-            "id": "Tamannya penuh sampah.",
-            "en": "The park is full of trash."
-          },
-          "tokens": [
-            "公園",
-            "は",
-            "ごみ",
-            "だらけです"
-          ],
-          "distractors": [
-            "かいゆうかん"
-          ],
-          "key": "one-15-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "kaiyuukan"
-          ],
-          "meaning": {
-            "id": "Kaiyukan (akuarium)",
-            "en": "Kaiyukan (aquarium)"
-          },
-          "choices": [
-            "かいゆうかん",
-            "チケット",
-            "あせ"
-          ],
-          "answer": 0,
-          "key": "one-36-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "hitogomi"
-          ],
+          "words": ["hitogomi"],
           "jp": "人込み",
           "choices": [
             {
@@ -534,67 +449,21 @@
             }
           ],
           "answer": 0,
-          "key": "one-68-l03"
+          "key": "one-21-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": [
-            "usj"
-          ],
-          "meaning": {
-            "id": "USJ (taman hiburan)",
-            "en": "USJ (theme park)"
-          },
-          "choices": [
-            "ユーエスジェー",
-            "チケット",
-            "かんどう"
-          ],
-          "answer": 0,
-          "key": "one-50-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "usj",
-            "chiketto",
-            "buy-v"
-          ],
-          "trains": "tsumori-datta",
-          "meaning": {
-            "id": "Rencananya saya mau beli tiket USJ.",
-            "en": "I was going to buy USJ tickets."
-          },
-          "tokens": [
-            "ユーエスジェー",
-            "の",
-            "チケット",
-            "を",
-            "買う",
-            "つもりでした"
-          ],
-          "distractors": [
-            "つうてんかく"
-          ],
-          "key": "one-39-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": [
-            "hitogomi"
-          ],
-          "jp": "人込み",
+          "type": "L03",
+          "words": ["tejun"],
+          "jp": "てじゅん",
           "choices": [
             {
-              "id": "kerumunan orang",
-              "en": "crowd"
+              "id": "prosedur, langkah-langkah",
+              "en": "procedure, process"
             },
             {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
+              "id": "tahap, tingkatan",
+              "en": "stage, phase"
             },
             {
               "id": "Kaiyukan (akuarium)",
@@ -602,353 +471,302 @@
             }
           ],
           "answer": 0,
-          "key": "one-70-l02"
+          "key": "one-33-l03"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": [
-            "shoes",
-            "doro"
+          "type": "L02",
+          "words": ["dankai"],
+          "jp": "だんかい",
+          "choices": [
+            {
+              "id": "tahap, tingkatan",
+              "en": "stage, phase"
+            },
+            {
+              "id": "prosedur, langkah-langkah",
+              "en": "procedure, process"
+            },
+            {
+              "id": "situasi, kondisi",
+              "en": "situation, circumstances"
+            }
           ],
-          "trains": "darake",
-          "meaning": {
-            "id": "Sepatu saya jadi penuh lumpur.",
-            "en": "My shoes got covered in mud."
-          },
-          "tokens": [
-            "くつ",
-            "が",
-            "どろ",
-            "だらけになりました"
-          ],
-          "distractors": [
-            "新世界"
-          ],
-          "key": "one-41-l06"
+          "answer": 0,
+          "key": "one-35-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": [
-            "chiketto"
-          ],
+          "words": ["hitogomi"],
           "meaning": {
-            "id": "tiket (acara)",
-            "en": "ticket (event)"
+            "id": "kerumunan orang",
+            "en": "crowd"
           },
-          "choices": [
-            "チケット",
-            "ユーエスジェー",
-            "あせ"
-          ],
+          "choices": ["人込み", "だんかい", "チケット"],
           "answer": 0,
           "key": "one-52-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": [
-            "kaiyuukan"
-          ],
+          "words": ["kaiyuukan"],
           "jp": "かいゆうかん",
           "choices": [
-            "かいゆうかん",
-            "チケット",
-            "あせ"
+            {
+              "id": "Kaiyukan (akuarium)",
+              "en": "Kaiyukan (aquarium)"
+            },
+            {
+              "id": "tahap, tingkatan",
+              "en": "stage, phase"
+            },
+            {
+              "id": "USJ (taman hiburan)",
+              "en": "USJ (theme park)"
+            }
           ],
           "answer": 0,
-          "key": "one-71-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "kandou"
-          ],
-          "meaning": {
-            "id": "terharu",
-            "en": "being moved"
-          },
-          "choices": [
-            "かんどう",
-            "チケット",
-            "どろ"
-          ],
-          "answer": 0,
-          "key": "one-56-l04"
+          "key": "one-37-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "sat",
-            "kaiyuukan",
-            "go-v"
+          "words": ["usj", "chiketto", "buy-v"],
+          "trains": "tsumori-datta",
+          "meaning": {
+            "id": "Rencananya saya mau beli tiket USJ.",
+            "en": "I was going to buy USJ tickets."
+          },
+          "tokens": ["ユーエスジェー", "の", "チケット", "を", "買う", "つもりでした"],
+          "distractors": ["てじゅん"],
+          "key": "one-40-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["osaka", "come-v", "takoyaki", "eat-masu"],
+          "trains": "tabini",
+          "meaning": {
+            "id": "Setiap kali datang ke Osaka, saya makan takoyaki.",
+            "en": "Every time I come to Osaka, I eat takoyaki."
+          },
+          "before": "おおさかに来る",
+          "after": "たこやきを食べます",
+          "choices": ["たびに", "ように", "ばかりに"],
+          "answer": 0,
+          "key": "one-51-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["park", "gomi"],
+          "trains": "darake",
+          "meaning": {
+            "id": "Tamannya penuh sampah.",
+            "en": "The park is full of trash."
+          },
+          "tokens": ["公園", "は", "ごみ", "だらけです"],
+          "distractors": ["かいゆうかん"],
+          "key": "one-42-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tejun"],
+          "meaning": {
+            "id": "prosedur, langkah-langkah",
+            "en": "procedure, process"
+          },
+          "choices": ["てじゅん", "だんかい", "かいゆうかん"],
+          "answer": 0,
+          "key": "one-34-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["dankai"],
+          "meaning": {
+            "id": "tahap, tingkatan",
+            "en": "stage, phase"
+          },
+          "choices": ["だんかい", "てじゅん", "じょうきょう"],
+          "answer": 0,
+          "key": "one-36-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["takoyaki", "dou"],
+          "trains": "nanka",
+          "meaning": {
+            "id": "Gimana kalau takoyaki?",
+            "en": "How about takoyaki or something?"
+          },
+          "before": "たこやき",
+          "after": "どうですか",
+          "choices": ["なんか", "ごと", "ずつ"],
+          "answer": 0,
+          "key": "one-54-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kaishi"],
+          "jp": "開始",
+          "choices": [
+            {
+              "id": "dimulai, permulaan",
+              "en": "start, beginning"
+            },
+            {
+              "id": "tahap, tingkatan",
+              "en": "stage, phase"
+            },
+            {
+              "id": "situasi, kondisi",
+              "en": "situation, circumstances"
+            }
           ],
+          "answer": 0,
+          "key": "one-64-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kandou"],
+          "jp": "かんどう",
+          "choices": [
+            {
+              "id": "terharu",
+              "en": "being moved"
+            },
+            {
+              "id": "dimulai, permulaan",
+              "en": "start, beginning"
+            },
+            {
+              "id": "Kaiyukan (akuarium)",
+              "en": "Kaiyukan (aquarium)"
+            }
+          ],
+          "answer": 0,
+          "key": "one-81-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nigiwai"],
+          "meaning": {
+            "id": "keramaian",
+            "en": "bustle, liveliness"
+          },
+          "choices": ["にぎわい", "開始", "ユーエスジェー"],
+          "answer": 0,
+          "key": "one-90-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sat", "kaiyuukan", "go-v"],
           "trains": "tsumori-datta",
           "meaning": {
             "id": "Rencananya hari Sabtu saya mau ke Kaiyukan.",
             "en": "I was planning to go to Kaiyukan on Saturday."
           },
-          "tokens": [
-            "土曜日",
-            "に",
-            "かいゆうかん",
-            "へ",
-            "行く",
-            "つもりでした"
-          ],
-          "distractors": [
-            "つうてんかく"
-          ],
-          "alternatives": [
-            [
-              "かいゆうかん",
-              "へ",
-              "土曜日",
-              "に",
-              "行く",
-              "つもりでした"
-            ]
-          ],
-          "key": "one-37-l06"
+          "tokens": ["土曜日", "に", "かいゆうかん", "へ", "行く", "つもりでした"],
+          "distractors": ["てじゅん"],
+          "alternatives": [["かいゆうかん", "へ", "土曜日", "に", "行く", "つもりでした"]],
+          "key": "one-65-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "mikoshi",
-            "katsuide",
-            "ase"
-          ],
+          "words": ["shoes", "doro"],
+          "trains": "darake",
+          "meaning": {
+            "id": "Sepatu saya jadi penuh lumpur.",
+            "en": "My shoes got covered in mud."
+          },
+          "tokens": ["くつ", "が", "どろ", "だらけになりました"],
+          "distractors": ["だんかい"],
+          "key": "one-67-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kaishi"],
+          "meaning": {
+            "id": "dimulai, permulaan",
+            "en": "start, beginning"
+          },
+          "choices": ["開始", "だんかい", "じょうきょう"],
+          "answer": 0,
+          "key": "one-80-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["mikoshi", "katsuide", "ase"],
           "trains": "darake",
           "meaning": {
             "id": "Habis menggotong tandu, saya penuh keringat.",
             "en": "After carrying the shrine, I am covered in sweat."
           },
-          "tokens": [
-            "みこし",
-            "を",
-            "かついで、",
-            "あせ",
-            "だらけです"
-          ],
-          "distractors": [
-            "ユーエスジェー"
-          ],
-          "key": "one-72-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "hitogomi"
-          ],
-          "meaning": {
-            "id": "kerumunan orang",
-            "en": "crowd"
-          },
-          "choices": [
-            "人込み",
-            "チケット",
-            "かいゆうかん"
-          ],
-          "answer": 0,
-          "key": "one-86-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "winter",
-            "undou",
-            "fusoku"
-          ],
-          "trains": "gachi",
-          "meaning": {
-            "id": "Saat musim dingin, kita cenderung kurang olahraga.",
-            "en": "In winter we tend not to get enough exercise."
-          },
-          "tokens": [
-            "冬",
-            "は",
-            "運動",
-            "不足",
-            "になりがちです"
-          ],
-          "distractors": [
-            "ユーエスジェー"
-          ],
-          "key": "one-74-l06"
+          "tokens": ["みこし", "を", "かついで、", "あせ", "だらけです"],
+          "distractors": ["ユーエスジェー"],
+          "key": "one-69-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": [
-            "kandou"
-          ],
-          "jp": "かんどう",
+          "words": ["hitogomi"],
+          "jp": "人込み",
           "choices": [
             {
-              "id": "terharu",
-              "en": "being moved"
+              "id": "kerumunan orang",
+              "en": "crowd"
             },
             {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
+              "id": "dimulai, permulaan",
+              "en": "start, beginning"
             },
             {
-              "id": "lumpur",
-              "en": "mud"
+              "id": "prosedur, langkah-langkah",
+              "en": "procedure, process"
             }
           ],
           "answer": 0,
-          "key": "one-85-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": [
-            "doro"
-          ],
-          "jp": "どろ",
-          "choices": [
-            {
-              "id": "lumpur",
-              "en": "mud"
-            },
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "goresan, luka",
-              "en": "scratch"
-            }
-          ],
-          "answer": 0,
-          "key": "one-91-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "busy",
-            "suimin",
-            "fusoku"
-          ],
-          "trains": "gachi",
-          "meaning": {
-            "id": "Kalau sibuk, kita cenderung kurang tidur.",
-            "en": "When busy, we tend not to get enough sleep."
-          },
-          "tokens": [
-            "忙しい",
-            "と",
-            "すいみん",
-            "不足",
-            "になりがちです"
-          ],
-          "distractors": [
-            "なかま"
-          ],
-          "key": "one-76-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "ase"
-          ],
-          "meaning": {
-            "id": "keringat",
-            "en": "sweat"
-          },
-          "choices": [
-            "あせ",
-            "チケット",
-            "どろ"
-          ],
-          "answer": 0,
-          "key": "one-94-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "kizu"
-          ],
-          "jp": "きず",
-          "choices": [
-            {
-              "id": "goresan, luka",
-              "en": "scratch"
-            },
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "lumpur",
-              "en": "mud"
-            }
-          ],
-          "answer": 0,
-          "key": "one-97-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": [
-            "kandou"
-          ],
-          "jp": "かんどう",
-          "choices": [
-            {
-              "id": "terharu",
-              "en": "being moved"
-            },
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "lumpur",
-              "en": "mud"
-            }
-          ],
-          "answer": 0,
-          "key": "one-87-l02"
+          "key": "one-79-l03"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": [
-                "kaiyuukan",
-                "usj",
-                "chiketto"
-              ]
+              "words": ["kaiyuukan", "usj", "chiketto"]
             }
           ],
           "exercises": [
             "one-01-l03",
-            "one-02-l02",
-            "one-03-l03",
-            "s1-match-1",
-            "one-11-l09",
-            "one-08-l02",
-            "one-10-l06",
-            "one-06-l09",
-            "one-07-l03",
-            "one-13-l02",
-            "one-15-l06"
+            "one-03-l02",
+            "one-05-l03",
+            "one-07-l05",
+            "one-02-l04",
+            "one-08-l06",
+            "one-14-l09",
+            "one-04-l04",
+            "one-13-l06",
+            "one-06-l04",
+            "one-09-l09",
+            "one-21-l02"
           ]
         },
         {
           "cards": [
+            {
+              "words": ["tejun", "dankai"]
+            },
             {
               "pattern": "tsumori-datta",
               "title": "V(kamus)つもりだった",
@@ -959,11 +777,7 @@
               "examples": [
                 {
                   "pattern": "tsumori-datta",
-                  "words": [
-                    "sat",
-                    "kaiyuukan",
-                    "go-v"
-                  ],
+                  "words": ["sat", "kaiyuukan", "go-v"],
                   "jp": "土曜日にかいゆうかんへ行くつもりでした",
                   "meaning": {
                     "id": "Rencananya hari Sabtu saya mau ke Kaiyukan.",
@@ -972,11 +786,7 @@
                 },
                 {
                   "pattern": "tsumori-datta",
-                  "words": [
-                    "usj",
-                    "chiketto",
-                    "buy-v"
-                  ],
+                  "words": ["usj", "chiketto", "buy-v"],
                   "jp": "ユーエスジェーのチケットを買うつもりでした",
                   "meaning": {
                     "id": "Rencananya saya mau beli tiket USJ.",
@@ -991,33 +801,37 @@
             }
           ],
           "exercises": [
-            "one-36-l04",
-            "one-68-l03",
-            "one-50-l04",
-            "s1-write-1",
-            "one-39-l06",
-            "one-70-l02",
-            "one-41-l06",
+            "one-33-l03",
+            "one-35-l02",
             "one-52-l04",
+            "one-37-l02",
+            "s1-write-1",
+            "one-40-l06",
+            "one-51-l09",
+            "one-42-l06",
+            "one-34-l04",
             "s1-write-2",
-            "one-71-l02j",
-            "one-56-l04",
-            "one-37-l06"
+            "one-36-l04",
+            "one-54-l09"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["kaishi"]
+            }
+          ],
           "exercises": [
-            "one-72-l06",
-            "one-86-l04",
-            "one-74-l06",
-            "one-85-l03",
-            "one-91-l02",
+            "one-64-l03",
+            "s1-match-1",
+            "one-81-l02",
+            "one-90-l04",
+            "one-65-l06",
             "s1-write-3",
-            "one-76-l06",
-            "one-94-l04",
-            "one-97-l03",
-            "one-87-l02"
+            "one-67-l06",
+            "one-80-l04",
+            "one-69-l06",
+            "one-79-l03"
           ]
         }
       ]
@@ -1030,16 +844,13 @@
       },
       "cards": [
         {
-          "words": [
-            "kamaimasen",
-            "okuretemo",
-            "tsukattemo"
-          ]
+          "words": ["kamaimasen", "okuretemo", "tsukattemo"]
         },
         {
-          "words": [
-            "kaettemo"
-          ]
+          "words": ["kaettemo", "kanou"]
+        },
+        {
+          "words": ["yuukou", "youi-n3"]
         },
         {
           "pattern": "temo-kamawanai",
@@ -1051,11 +862,7 @@
           "examples": [
             {
               "pattern": "temo-kamawanai",
-              "words": [
-                "gofun",
-                "okuretemo",
-                "kamaimasen"
-              ],
+              "words": ["gofun", "okuretemo", "kamaimasen"],
               "jp": "5分遅れてもかまいません",
               "meaning": {
                 "id": "Telat lima menit juga tidak apa-apa.",
@@ -1064,11 +871,7 @@
             },
             {
               "pattern": "temo-kamawanai",
-              "words": [
-                "card-n",
-                "tsukattemo",
-                "kamaimasen"
-              ],
+              "words": ["card-n", "tsukattemo", "kamaimasen"],
               "jp": "カードを使ってもかまいません",
               "meaning": {
                 "id": "Pakai kartu juga tidak apa-apa.",
@@ -1091,15 +894,9 @@
             "id": "Katakan: telat lima menit juga tidak apa-apa.",
             "en": "Say: it is fine even if you are five minutes late."
           },
-          "accept": [
-            "^(?:ごふん|5分|五分)(?:おくれても|遅れても)(?:かまいません|構いません)$"
-          ],
+          "accept": ["^(?:ごふん|5分|五分)(?:おくれても|遅れても)(?:かまいません|構いません)$"],
           "example": "5分遅れてもかまいません",
-          "words": [
-            "gofun",
-            "okuretemo",
-            "kamaimasen"
-          ]
+          "words": ["gofun", "okuretemo", "kamaimasen"]
         },
         {
           "key": "s2-write-2",
@@ -1109,15 +906,9 @@
             "id": "Katakan: pakai kartu juga tidak apa-apa.",
             "en": "Say: you may use a card."
           },
-          "accept": [
-            "^(?:かーど)を(?:つかっても|使っても)(?:かまいません|構いません)$"
-          ],
+          "accept": ["^(?:かーど)を(?:つかっても|使っても)(?:かまいません|構いません)$"],
           "example": "カードを使ってもかまいません",
-          "words": [
-            "card-n",
-            "tsukattemo",
-            "kamaimasen"
-          ]
+          "words": ["card-n", "tsukattemo", "kamaimasen"]
         },
         {
           "key": "s2-write-3",
@@ -1127,32 +918,19 @@
             "id": "Katakan: pulang lebih awal juga tidak apa-apa.",
             "en": "Say: you may go home early."
           },
-          "accept": [
-            "^(?:はやく|早く)(?:かえっても|帰っても)(?:かまいません|構いません)$"
-          ],
+          "accept": ["^(?:はやく|早く)(?:かえっても|帰っても)(?:かまいません|構いません)$"],
           "example": "早く帰ってもかまいません",
-          "words": [
-            "hayaku",
-            "kaettemo",
-            "kamaimasen"
-          ]
+          "words": ["hayaku", "kaettemo", "kamaimasen"]
         },
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": [
-            "kamaimasen",
-            "okuretemo",
-            "tsukattemo",
-            "kaettemo"
-          ]
+          "words": ["kamaimasen", "okuretemo", "tsukattemo", "kaettemo"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": [
-            "okuretemo"
-          ],
+          "words": ["okuretemo"],
           "jp": "遅れても",
           "choices": [
             {
@@ -1169,266 +947,200 @@
             }
           ],
           "answer": 0,
-          "key": "two-119-l02"
+          "key": "two-106-l02"
         },
         {
-          "key": "two-121-l05",
+          "key": "two-108-l05",
           "kind": "match",
-          "words": [
-            "kamaimasen",
-            "tsukattemo",
-            "kaiyuukan",
-            "usj"
-          ]
+          "words": ["kamaimasen", "tsukattemo", "kaiyuukan", "usj"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": [
-            "doro"
-          ],
-          "jp": "どろ",
+          "words": ["usj"],
+          "jp": "ユーエスジェー",
           "choices": [
             {
-              "id": "lumpur",
-              "en": "mud"
+              "id": "USJ (taman hiburan)",
+              "en": "USJ (theme park)"
             },
             {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
+              "id": "dimulai, permulaan",
+              "en": "start, beginning"
             },
             {
-              "id": "goresan, luka",
-              "en": "scratch"
+              "id": "situasi, kondisi",
+              "en": "situation, circumstances"
             }
           ],
           "answer": 0,
-          "key": "two-128-l03"
+          "key": "two-115-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": [
-            "ase"
-          ],
-          "jp": "あせ",
+          "words": ["chiketto"],
+          "jp": "チケット",
           "choices": [
-            {
-              "id": "keringat",
-              "en": "sweat"
-            },
             {
               "id": "tiket (acara)",
               "en": "ticket (event)"
             },
             {
-              "id": "lumpur",
-              "en": "mud"
+              "id": "dimulai, permulaan",
+              "en": "start, beginning"
+            },
+            {
+              "id": "USJ (taman hiburan)",
+              "en": "USJ (theme park)"
             }
           ],
           "answer": 0,
-          "key": "two-125-l02"
+          "key": "two-112-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": [
-            "okuretemo"
-          ],
+          "words": ["okuretemo"],
           "meaning": {
             "id": "meskipun terlambat",
             "en": "even if late"
           },
-          "choices": [
-            "遅れても",
-            "使っても",
-            "遅れがち"
-          ],
+          "choices": ["遅れても", "使っても", "遅れがち"],
           "answer": 0,
-          "key": "two-120-l04"
+          "key": "two-107-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "tenjinmatsuri",
-            "child",
-            "know-te-imasu"
+          "words": ["winter", "undou", "fusoku"],
+          "trains": "gachi",
+          "meaning": {
+            "id": "Saat musim dingin, kita cenderung kurang olahraga.",
+            "en": "In winter we tend not to get enough exercise."
+          },
+          "tokens": ["冬", "は", "運動", "不足", "になりがちです"],
+          "distractors": ["遅れても"],
+          "key": "two-110-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["dankai"],
+          "jp": "だんかい",
+          "choices": [
+            {
+              "id": "tahap, tingkatan",
+              "en": "stage, phase"
+            },
+            {
+              "id": "dimulai, permulaan",
+              "en": "start, beginning"
+            },
+            {
+              "id": "Kaiyukan (akuarium)",
+              "en": "Kaiyukan (aquarium)"
+            }
           ],
+          "answer": 0,
+          "key": "two-119-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tejun"],
+          "jp": "てじゅん",
+          "choices": [
+            {
+              "id": "prosedur, langkah-langkah",
+              "en": "procedure, process"
+            },
+            {
+              "id": "dimulai, permulaan",
+              "en": "start, beginning"
+            },
+            {
+              "id": "USJ (taman hiburan)",
+              "en": "USJ (theme park)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-116-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["busy", "suimin", "fusoku"],
+          "trains": "gachi",
+          "meaning": {
+            "id": "Kalau sibuk, kita cenderung kurang tidur.",
+            "en": "When busy, we tend not to get enough sleep."
+          },
+          "tokens": ["忙しい", "と", "すいみん", "不足", "になりがちです"],
+          "distractors": ["チケット"],
+          "key": "two-114-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kandou"],
+          "jp": "かんどう",
+          "choices": [
+            {
+              "id": "terharu",
+              "en": "being moved"
+            },
+            {
+              "id": "dimulai, permulaan",
+              "en": "start, beginning"
+            },
+            {
+              "id": "Kaiyukan (akuarium)",
+              "en": "Kaiyukan (aquarium)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-123-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kaishi"],
+          "jp": "開始",
+          "choices": [
+            {
+              "id": "dimulai, permulaan",
+              "en": "start, beginning"
+            },
+            {
+              "id": "tahap, tingkatan",
+              "en": "stage, phase"
+            },
+            {
+              "id": "situasi, kondisi",
+              "en": "situation, circumstances"
+            }
+          ],
+          "answer": 0,
+          "key": "two-120-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tenjinmatsuri", "child", "know-te-imasu"],
           "trains": "sae",
           "meaning": {
             "id": "Festival Tenjin bahkan anak kecil pun tahu.",
             "en": "Even children know the Tenjin Festival."
           },
-          "tokens": [
-            "天神祭",
-            "は",
-            "子ども",
-            "さえ",
-            "知っています"
-          ],
-          "distractors": [
-            "使っても"
-          ],
-          "key": "two-123-l06"
+          "tokens": ["天神祭", "は", "子ども", "さえ", "知っています"],
+          "distractors": ["使っても"],
+          "key": "two-118-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": [
-            "fusoku"
-          ],
-          "jp": "不足",
-          "choices": [
-            {
-              "id": "kurang",
-              "en": "shortage"
-            },
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "keringat",
-              "en": "sweat"
-            }
-          ],
-          "answer": 0,
-          "key": "two-136-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": [
-            "kizu"
-          ],
-          "jp": "きず",
-          "choices": [
-            {
-              "id": "goresan, luka",
-              "en": "scratch"
-            },
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "lumpur",
-              "en": "mud"
-            }
-          ],
-          "answer": 0,
-          "key": "two-129-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "kenbutsu",
-            "person",
-            "ookute",
-            "walk-v",
-            "cannot-masen"
-          ],
-          "trains": "sae",
-          "meaning": {
-            "id": "Penontonnya banyak sekali, jalan pun tidak bisa.",
-            "en": "There were so many spectators that I could not even walk."
-          },
-          "tokens": [
-            "見物",
-            "の",
-            "人",
-            "が",
-            "多くて、",
-            "歩く",
-            "ことさえ",
-            "できません"
-          ],
-          "distractors": [
-            "かまいません"
-          ],
-          "key": "two-127-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "ase"
-          ],
-          "jp": "あせ",
-          "choices": [
-            {
-              "id": "keringat",
-              "en": "sweat"
-            },
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "lumpur",
-              "en": "mud"
-            }
-          ],
-          "answer": 0,
-          "key": "two-132-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": [
-            "fusoku"
-          ],
-          "jp": "不足",
-          "choices": [
-            {
-              "id": "kurang",
-              "en": "shortage"
-            },
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "keringat",
-              "en": "sweat"
-            }
-          ],
-          "answer": 0,
-          "key": "two-133-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "bashotori",
-            "hours-time",
-            "arimasen"
-          ],
-          "trains": "sae",
-          "meaning": {
-            "id": "Waktu untuk ambil tempat pun tidak ada.",
-            "en": "There is not even time to save a spot."
-          },
-          "tokens": [
-            "場所取り",
-            "の",
-            "時間",
-            "さえ",
-            "ありません"
-          ],
-          "distractors": [
-            "使っても"
-          ],
-          "key": "two-131-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "kaettemo"
-          ],
+          "words": ["kaettemo"],
           "jp": "帰っても",
           "choices": [
             {
@@ -1445,14 +1157,34 @@
             }
           ],
           "answer": 0,
-          "key": "two-157-l03"
+          "key": "two-144-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kanou"],
+          "jp": "かのう",
+          "choices": [
+            {
+              "id": "mungkin, dapat dilakukan",
+              "en": "possible"
+            },
+            {
+              "id": "dimulai, permulaan",
+              "en": "start, beginning"
+            },
+            {
+              "id": "Kaiyukan (akuarium)",
+              "en": "Kaiyukan (aquarium)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-145-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": [
-            "okuretemo"
-          ],
+          "words": ["okuretemo"],
           "jp": "遅れても",
           "choices": [
             {
@@ -1469,99 +1201,50 @@
             }
           ],
           "answer": 0,
-          "key": "two-158-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "tsukattemo"
-          ],
-          "meaning": {
-            "id": "meskipun memakai",
-            "en": "even if you use"
-          },
-          "choices": [
-            "使っても",
-            "帰っても",
-            "遅れても"
-          ],
-          "answer": 0,
-          "key": "two-173-l04"
+          "key": "two-147-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "card-n",
-            "tsukattemo",
-            "kamaimasen"
-          ],
+          "words": ["card-n", "tsukattemo", "kamaimasen"],
           "trains": "temo-kamawanai",
           "meaning": {
             "id": "Pakai kartu juga tidak apa-apa.",
             "en": "You may use a card."
           },
-          "tokens": [
-            "カード",
-            "を",
-            "使っても",
-            "かまいません"
-          ],
-          "distractors": [
-            "つうてんかく"
-          ],
-          "key": "two-161-l06"
+          "tokens": ["カード", "を", "使っても", "かまいません"],
+          "distractors": ["チケット"],
+          "key": "two-150-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": [
-            "kaettemo"
-          ],
+          "words": ["kanou"],
           "meaning": {
-            "id": "meskipun pulang",
-            "en": "even if you go home"
+            "id": "mungkin, dapat dilakukan",
+            "en": "possible"
           },
-          "choices": [
-            "帰っても",
-            "使っても",
-            "遅れても"
-          ],
+          "choices": ["かのう", "開始", "かいゆうかん"],
           "answer": 0,
-          "key": "two-175-l04"
+          "key": "two-146-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "day-off",
-            "nete"
-          ],
-          "trains": "te-bakari",
+          "words": ["kenbutsu", "person", "ookute", "walk-v", "cannot-masen"],
+          "trains": "sae",
           "meaning": {
-            "id": "Kalau libur, saya tidur melulu.",
-            "en": "On days off, I do nothing but sleep."
+            "id": "Penontonnya banyak sekali, jalan pun tidak bisa.",
+            "en": "There were so many spectators that I could not even walk."
           },
-          "tokens": [
-            "休み",
-            "は",
-            "寝て",
-            "ばかりいます"
-          ],
-          "distractors": [
-            "かまいません"
-          ],
-          "key": "two-163-l06"
+          "tokens": ["見物", "の", "人", "が", "多くて、", "歩く", "ことさえ", "できません"],
+          "distractors": ["かまいません"],
+          "key": "two-152-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": [
-            "gofun",
-            "okuretemo",
-            "kamaimasen"
-          ],
+          "words": ["gofun", "okuretemo", "kamaimasen"],
           "trains": "temo-kamawanai",
           "meaning": {
             "id": "Telat lima menit juga tidak apa-apa.",
@@ -1569,40 +1252,26 @@
           },
           "before": "5分遅れ",
           "after": "かまいません",
-          "choices": [
-            "ても",
-            "てまで",
-            "てから"
-          ],
+          "choices": ["ても", "てまで", "てから"],
           "answer": 0,
-          "key": "two-172-l09"
+          "key": "two-161-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": [
-            "doro"
-          ],
+          "words": ["tsukattemo"],
           "meaning": {
-            "id": "lumpur",
-            "en": "mud"
+            "id": "meskipun memakai",
+            "en": "even if you use"
           },
-          "choices": [
-            "どろ",
-            "チケット",
-            "きず"
-          ],
+          "choices": ["使っても", "帰っても", "遅れても"],
           "answer": 0,
-          "key": "two-177-l04"
+          "key": "two-162-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "sat",
-            "kaiyuukan",
-            "go-v"
-          ],
+          "words": ["sat", "kaiyuukan", "go-v"],
           "trains": "tsumori-datta",
           "jp": "土曜日にかいゆうかんへ行くつもりでした",
           "meaning": {
@@ -1615,231 +1284,159 @@
               "en": "even if you use"
             }
           ],
-          "key": "two-164-l06j"
+          "key": "two-153-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yuukou"],
+          "jp": "ゆうこう",
+          "choices": [
+            {
+              "id": "berlaku, efektif",
+              "en": "valid, effective"
+            },
+            {
+              "id": "mudah, gampang",
+              "en": "easy, simple"
+            },
+            {
+              "id": "tiket (acara)",
+              "en": "ticket (event)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-173-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["youi-n3"],
+          "jp": "ようい",
+          "choices": [
+            {
+              "id": "mudah, gampang",
+              "en": "easy, simple"
+            },
+            {
+              "id": "berlaku, efektif",
+              "en": "valid, effective"
+            },
+            {
+              "id": "prosedur, langkah-langkah",
+              "en": "procedure, process"
+            }
+          ],
+          "answer": 0,
+          "key": "two-175-l02"
+        },
+        {
+          "key": "two-189-l05",
+          "kind": "match",
+          "words": ["okuretemo", "tsukattemo", "kaettemo", "kanou"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kaettemo"],
+          "meaning": {
+            "id": "meskipun pulang",
+            "en": "even if you go home"
+          },
+          "choices": ["帰っても", "使っても", "遅れても"],
+          "answer": 0,
+          "key": "two-192-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "gofun",
-            "okuretemo",
-            "kamaimasen"
-          ],
+          "words": ["gofun", "okuretemo", "kamaimasen"],
           "trains": "temo-kamawanai",
           "meaning": {
             "id": "Telat lima menit juga tidak apa-apa.",
             "en": "It is fine even if you are five minutes late."
           },
-          "tokens": [
-            "5分",
-            "遅れても",
-            "かまいません"
-          ],
-          "distractors": [
-            "ユーエスジェー"
-          ],
-          "key": "two-188-l06"
+          "tokens": ["5分", "遅れても", "かまいません"],
+          "distractors": ["ゆうこう"],
+          "key": "two-177-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "younger-brother",
-            "geemu",
-            "asonde"
-          ],
+          "words": ["bashotori", "hours-time", "arimasen"],
+          "trains": "sae",
+          "meaning": {
+            "id": "Waktu untuk ambil tempat pun tidak ada.",
+            "en": "There is not even time to save a spot."
+          },
+          "tokens": ["場所取り", "の", "時間", "さえ", "ありません"],
+          "distractors": ["使っても"],
+          "key": "two-179-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yuukou"],
+          "meaning": {
+            "id": "berlaku, efektif",
+            "en": "valid, effective"
+          },
+          "choices": ["ゆうこう", "ようい", "チケット"],
+          "answer": 0,
+          "key": "two-174-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["day-off", "nete"],
           "trains": "te-bakari",
           "meaning": {
-            "id": "Adik saya main gim melulu.",
-            "en": "My little brother does nothing but play video games."
+            "id": "Kalau libur, saya tidur melulu.",
+            "en": "On days off, I do nothing but sleep."
           },
-          "tokens": [
-            "おとうと",
-            "は",
-            "ゲーム",
-            "で",
-            "遊んで",
-            "ばかりいます"
-          ],
-          "distractors": [
-            "かいゆうかん"
-          ],
-          "key": "two-190-l06"
-        },
-        {
-          "key": "two-200-l05",
-          "kind": "match",
-          "words": [
-            "okuretemo",
-            "tsukattemo",
-            "kaettemo",
-            "nakitai"
-          ]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "window",
-            "akeppanashi"
-          ],
-          "trains": "ppanashi",
-          "meaning": {
-            "id": "Jendelanya dibiarkan terbuka.",
-            "en": "The window was left open."
-          },
-          "tokens": [
-            "窓",
-            "が",
-            "開けっぱなし",
-            "でした"
-          ],
-          "distractors": [
-            "帰っても"
-          ],
-          "key": "two-192-l06"
+          "tokens": ["休み", "は", "寝て", "ばかりいます"],
+          "distractors": ["かまいません"],
+          "key": "two-181-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": [
-            "kizu"
-          ],
+          "words": ["youi-n3"],
           "meaning": {
-            "id": "goresan, luka",
-            "en": "scratch"
+            "id": "mudah, gampang",
+            "en": "easy, simple"
           },
-          "choices": [
-            "きず",
-            "チケット",
-            "どろ"
-          ],
+          "choices": ["ようい", "ゆうこう", "てじゅん"],
           "answer": 0,
-          "key": "two-203-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "suimin"
-          ],
-          "jp": "すいみん",
-          "choices": [
-            {
-              "id": "tidur (istirahat)",
-              "en": "sleep"
-            },
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "keringat",
-              "en": "sweat"
-            }
-          ],
-          "answer": 0,
-          "key": "two-202-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": [
-            "tsukattemo"
-          ],
-          "jp": "使っても",
-          "choices": [
-            {
-              "id": "meskipun memakai",
-              "en": "even if you use"
-            },
-            {
-              "id": "meskipun pulang",
-              "en": "even if you go home"
-            },
-            {
-              "id": "meskipun terlambat",
-              "en": "even if late"
-            }
-          ],
-          "answer": 0,
-          "key": "two-209-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "fusoku"
-          ],
-          "meaning": {
-            "id": "kurang",
-            "en": "shortage"
-          },
-          "choices": [
-            "不足",
-            "チケット",
-            "あせ"
-          ],
-          "answer": 0,
-          "key": "two-208-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "kumorigachi"
-          ],
-          "jp": "くもりがち",
-          "choices": [
-            {
-              "id": "sering mendung",
-              "en": "often cloudy"
-            },
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "USJ (taman hiburan)",
-              "en": "USJ (theme park)"
-            }
-          ],
-          "answer": 0,
-          "key": "two-212-l03"
+          "key": "two-176-l04"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": [
-                "kamaimasen",
-                "okuretemo",
-                "tsukattemo"
-              ]
+              "words": ["kamaimasen", "okuretemo", "tsukattemo"]
             }
           ],
           "exercises": [
-            "two-119-l02",
-            "two-121-l05",
-            "two-128-l03",
-            "two-125-l02",
-            "two-120-l04",
-            "two-123-l06",
-            "two-136-l03",
-            "two-129-l02",
-            "two-127-l06",
-            "two-132-l03",
-            "two-133-l02",
-            "two-131-l06"
+            "two-106-l02",
+            "two-108-l05",
+            "two-115-l03",
+            "two-112-l02",
+            "two-107-l04",
+            "two-110-l06",
+            "two-119-l03",
+            "two-116-l02",
+            "two-114-l06",
+            "two-123-l03",
+            "two-120-l02",
+            "two-118-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": [
-                "kaettemo"
-              ]
+              "words": ["kaettemo", "kanou"]
             },
             {
               "pattern": "temo-kamawanai",
@@ -1851,11 +1448,7 @@
               "examples": [
                 {
                   "pattern": "temo-kamawanai",
-                  "words": [
-                    "gofun",
-                    "okuretemo",
-                    "kamaimasen"
-                  ],
+                  "words": ["gofun", "okuretemo", "kamaimasen"],
                   "jp": "5分遅れてもかまいません",
                   "meaning": {
                     "id": "Telat lima menit juga tidak apa-apa.",
@@ -1864,11 +1457,7 @@
                 },
                 {
                   "pattern": "temo-kamawanai",
-                  "words": [
-                    "card-n",
-                    "tsukattemo",
-                    "kamaimasen"
-                  ],
+                  "words": ["card-n", "tsukattemo", "kamaimasen"],
                   "jp": "カードを使ってもかまいません",
                   "meaning": {
                     "id": "Pakai kartu juga tidak apa-apa.",
@@ -1883,33 +1472,37 @@
             }
           ],
           "exercises": [
-            "two-157-l03",
+            "two-144-l03",
+            "two-145-l02",
+            "two-147-l03",
             "s2-match-1",
-            "two-158-l03",
-            "two-173-l04",
             "s2-write-1",
-            "two-161-l06",
-            "two-175-l04",
-            "two-163-l06",
-            "two-172-l09",
+            "two-150-l06",
+            "two-146-l04",
+            "two-152-l06",
+            "two-161-l09",
             "s2-write-2",
-            "two-177-l04",
-            "two-164-l06j"
+            "two-162-l04",
+            "two-153-l06j"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["yuukou", "youi-n3"]
+            }
+          ],
           "exercises": [
-            "two-188-l06",
+            "two-173-l03",
+            "two-175-l02",
+            "two-189-l05",
+            "two-192-l04",
+            "two-177-l06",
             "s2-write-3",
-            "two-190-l06",
-            "two-200-l05",
-            "two-192-l06",
-            "two-203-l04",
-            "two-202-l03",
-            "two-209-l02",
-            "two-208-l04",
-            "two-212-l03"
+            "two-179-l06",
+            "two-174-l04",
+            "two-181-l06",
+            "two-176-l04"
           ]
         }
       ]
@@ -1942,66 +1535,36 @@
           "key": "s3-carrier-役",
           "kind": "carrier",
           "target": "yakusho",
-          "chars": [
-            "役"
-          ],
-          "choices": [
-            "yakusho",
-            "same",
-            "company"
-          ]
+          "chars": ["役"],
+          "choices": ["yakusho", "same", "company"]
         },
         {
           "key": "s3-carrier-付",
           "kind": "carrier",
           "target": "uketsuke",
-          "chars": [
-            "付"
-          ],
-          "choices": [
-            "uketsuke",
-            "same",
-            "company"
-          ]
+          "chars": ["付"],
+          "choices": ["uketsuke", "same", "company"]
         },
         {
           "key": "s3-carrier-由",
           "kind": "carrier",
           "target": "riyuu",
-          "chars": [
-            "由"
-          ],
-          "choices": [
-            "riyuu",
-            "same",
-            "company"
-          ]
+          "chars": ["由"],
+          "choices": ["riyuu", "same", "company"]
         },
         {
           "key": "s3-carrier-難",
           "kind": "carrier",
           "target": "difficult-a",
-          "chars": [
-            "難"
-          ],
-          "choices": [
-            "difficult-a",
-            "same",
-            "company"
-          ]
+          "chars": ["難"],
+          "choices": ["difficult-a", "same", "company"]
         },
         {
           "key": "s3-carrier-優",
           "kind": "carrier",
           "target": "yasashisou",
-          "chars": [
-            "優"
-          ],
-          "choices": [
-            "yasashisou",
-            "same",
-            "company"
-          ]
+          "chars": ["優"],
+          "choices": ["yasashisou", "same", "company"]
         },
         {
           "key": "s3-write-a",
@@ -2011,14 +1574,9 @@
             "id": "Katakan: rencananya saya mau bangun pagi.",
             "en": "Say: I meant to get up early."
           },
-          "accept": [
-            "^(?:はやく|早く)(?:おきる|起きる)つもりでした$"
-          ],
+          "accept": ["^(?:はやく|早く)(?:おきる|起きる)つもりでした$"],
           "example": "早く起きるつもりでした",
-          "words": [
-            "hayaku",
-            "wake-v"
-          ]
+          "words": ["hayaku", "wake-v"]
         },
         {
           "key": "s3-write-b",
@@ -2028,141 +1586,19 @@
             "id": "Katakan: pulang lebih awal juga tidak apa-apa.",
             "en": "Say: you may go home early."
           },
-          "accept": [
-            "^(?:はやく|早く)(?:かえっても|帰っても)(?:かまいません|構いません)$"
-          ],
+          "accept": ["^(?:はやく|早く)(?:かえっても|帰っても)(?:かまいません|構いません)$"],
           "example": "早く帰ってもかまいません",
-          "words": [
-            "hayaku",
-            "kaettemo",
-            "kamaimasen"
-          ]
+          "words": ["hayaku", "kaettemo", "kamaimasen"]
         },
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": [
-            "kaiyuukan",
-            "usj",
-            "chiketto",
-            "kamaimasen"
-          ]
+          "words": ["kaiyuukan", "usj", "chiketto", "tejun"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": [
-            "kaettemo"
-          ],
-          "jp": "帰っても",
-          "choices": [
-            {
-              "id": "meskipun pulang",
-              "en": "even if you go home"
-            },
-            {
-              "id": "meskipun memakai",
-              "en": "even if you use"
-            },
-            {
-              "id": "meskipun terlambat",
-              "en": "even if late"
-            }
-          ],
-          "answer": 0,
-          "key": "three-237-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "suimin"
-          ],
-          "meaning": {
-            "id": "tidur (istirahat)",
-            "en": "sleep"
-          },
-          "choices": [
-            "すいみん",
-            "チケット",
-            "あせ"
-          ],
-          "answer": 0,
-          "key": "three-261-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "sumaho",
-            "watch-te"
-          ],
-          "trains": "te-bakari",
-          "meaning": {
-            "id": "Saya lihat ponsel melulu.",
-            "en": "I am always looking at my phone."
-          },
-          "tokens": [
-            "スマホ",
-            "を",
-            "見て",
-            "ばかりいます"
-          ],
-          "distractors": [
-            "かまいません"
-          ],
-          "key": "three-235-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "kumorigachi"
-          ],
-          "meaning": {
-            "id": "sering mendung",
-            "en": "often cloudy"
-          },
-          "choices": [
-            "くもりがち",
-            "チケット",
-            "ユーエスジェー"
-          ],
-          "answer": 0,
-          "key": "three-266-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "suidou",
-            "water",
-            "dashippanashi"
-          ],
-          "trains": "ppanashi",
-          "meaning": {
-            "id": "Air kerannya dibiarkan mengalir.",
-            "en": "The tap has been left running."
-          },
-          "tokens": [
-            "水道",
-            "の",
-            "水",
-            "が",
-            "出しっぱなし",
-            "です"
-          ],
-          "distractors": [
-            "使っても"
-          ],
-          "key": "three-238-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "tsukattemo"
-          ],
+          "words": ["tsukattemo"],
           "jp": "使っても",
           "choices": [
             {
@@ -2179,153 +1615,188 @@
             }
           ],
           "answer": 0,
-          "key": "three-236-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": [
-            "suimin"
-          ],
-          "jp": "すいみん",
-          "choices": [
-            {
-              "id": "tidur (istirahat)",
-              "en": "sleep"
-            },
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "keringat",
-              "en": "sweat"
-            }
-          ],
-          "answer": 0,
-          "key": "three-240-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "shopping",
-            "bank",
-            "go-masu"
-          ],
-          "trains": "tsuideni",
-          "meaning": {
-            "id": "Sekalian belanja, saya ke bank.",
-            "en": "While I am out shopping, I will go to the bank."
-          },
-          "tokens": [
-            "買い物",
-            "のついでに",
-            "銀行",
-            "へ",
-            "行きます"
-          ],
-          "distractors": [
-            "かいゆうかん"
-          ],
-          "key": "three-241-l06"
+          "key": "three-215-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": [
-            "tenjinmatsuri"
-          ],
+          "words": ["kandou"],
           "meaning": {
-            "id": "Festival Tenjin",
-            "en": "Tenjin Festival"
+            "id": "terharu",
+            "en": "being moved"
           },
-          "choices": [
-            "天神祭",
-            "チケット",
-            "どろ"
-          ],
+          "choices": ["かんどう", "ようい", "てじゅん"],
           "answer": 0,
-          "key": "three-280-l04"
+          "key": "three-239-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["younger-brother", "geemu", "asonde"],
+          "trains": "te-bakari",
+          "meaning": {
+            "id": "Adik saya main gim melulu.",
+            "en": "My little brother does nothing but play video games."
+          },
+          "tokens": ["おとうと", "は", "ゲーム", "で", "遊んで", "ばかりいます"],
+          "distractors": ["だんかい"],
+          "key": "three-213-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": [
-            "kumorigachi"
-          ],
-          "jp": "くもりがち",
+          "words": ["kaettemo"],
+          "jp": "帰っても",
           "choices": [
             {
-              "id": "sering mendung",
-              "en": "often cloudy"
+              "id": "meskipun pulang",
+              "en": "even if you go home"
+            },
+            {
+              "id": "meskipun memakai",
+              "en": "even if you use"
+            },
+            {
+              "id": "meskipun terlambat",
+              "en": "even if late"
+            }
+          ],
+          "answer": 0,
+          "key": "three-218-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["window", "akeppanashi"],
+          "trains": "ppanashi",
+          "meaning": {
+            "id": "Jendelanya dibiarkan terbuka.",
+            "en": "The window was left open."
+          },
+          "tokens": ["窓", "が", "開けっぱなし", "でした"],
+          "distractors": ["てじゅん"],
+          "key": "three-216-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tsukattemo"],
+          "jp": "使っても",
+          "choices": [
+            {
+              "id": "meskipun memakai",
+              "en": "even if you use"
+            },
+            {
+              "id": "meskipun pulang",
+              "en": "even if you go home"
+            },
+            {
+              "id": "meskipun terlambat",
+              "en": "even if late"
+            }
+          ],
+          "answer": 0,
+          "key": "three-214-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sumaho", "watch-te"],
+          "trains": "te-bakari",
+          "meaning": {
+            "id": "Saya lihat ponsel melulu.",
+            "en": "I am always looking at my phone."
+          },
+          "tokens": ["スマホ", "を", "見て", "ばかりいます"],
+          "distractors": ["てじゅん"],
+          "key": "three-219-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yuukou"],
+          "jp": "ゆうこう",
+          "choices": [
+            {
+              "id": "berlaku, efektif",
+              "en": "valid, effective"
+            },
+            {
+              "id": "mudah, gampang",
+              "en": "easy, simple"
             },
             {
               "id": "tiket (acara)",
               "en": "ticket (event)"
-            },
-            {
-              "id": "USJ (taman hiburan)",
-              "en": "USJ (theme park)"
             }
           ],
           "answer": 0,
-          "key": "three-298-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "kanjousen",
-            "train",
-            "gofun",
-            "come-masu"
-          ],
-          "trains": "okini",
-          "meaning": {
-            "id": "Kereta jalur lingkar datang setiap lima menit.",
-            "en": "Loop Line trains come every five minutes."
-          },
-          "tokens": [
-            "かんじょうせん",
-            "の",
-            "電車",
-            "は",
-            "5分",
-            "おきに",
-            "来ます"
-          ],
-          "distractors": [
-            "チケット"
-          ],
-          "key": "three-267-l06"
+          "key": "three-221-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": [
-            "kenbutsu"
-          ],
+          "words": ["kankyaku"],
           "meaning": {
-            "id": "menonton (wisata)",
-            "en": "sightseeing, watching"
+            "id": "penonton",
+            "en": "audience, spectators"
           },
+          "choices": ["かんきゃく", "ようい", "てじゅん"],
+          "answer": 0,
+          "key": "three-257-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["nigiwai"],
+          "jp": "にぎわい",
           "choices": [
-            "見物",
-            "チケット",
-            "あせ"
+            {
+              "id": "keramaian",
+              "en": "bustle, liveliness"
+            },
+            {
+              "id": "mudah, gampang",
+              "en": "easy, simple"
+            },
+            {
+              "id": "tahap, tingkatan",
+              "en": "stage, phase"
+            }
           ],
           "answer": 0,
-          "key": "three-282-l04"
+          "key": "three-277-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "usj",
-            "chiketto",
-            "buy-v"
-          ],
+          "words": ["suidou", "water", "dashippanashi"],
+          "trains": "ppanashi",
+          "meaning": {
+            "id": "Air kerannya dibiarkan mengalir.",
+            "en": "The tap has been left running."
+          },
+          "tokens": ["水道", "の", "水", "が", "出しっぱなし", "です"],
+          "distractors": ["開始"],
+          "key": "three-244-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["rizumu"],
+          "meaning": {
+            "id": "ritme, irama",
+            "en": "rhythm"
+          },
+          "choices": ["リズム", "ようい", "だんかい"],
+          "answer": 0,
+          "key": "three-259-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["usj", "chiketto", "buy-v"],
           "trains": "tsumori-datta",
           "jp": "ユーエスジェーのチケットを買うつもりでした",
           "meaning": {
@@ -2334,76 +1805,50 @@
           },
           "decoys": [
             {
-              "id": "meskipun terlambat",
-              "en": "even if late"
+              "id": "tahap, tingkatan",
+              "en": "stage, phase"
             }
           ],
-          "key": "three-268-l06j"
+          "key": "three-245-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": [
-            "usj"
-          ],
-          "jp": "ユーエスジェー",
-          "choices": [
-            "ユーエスジェー",
-            "チケット",
-            "かんどう"
-          ],
+          "words": ["kaiyuukan"],
+          "jp": "かいゆうかん",
+          "choices": ["かいゆうかん", "ようい", "開始"],
           "answer": 0,
-          "key": "three-299-l02j"
+          "key": "three-278-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "one-day",
-            "jogingu"
-          ],
-          "trains": "okini",
+          "words": ["shopping", "bank", "go-masu"],
+          "trains": "tsuideni",
           "meaning": {
-            "id": "Saya jogging dua hari sekali.",
-            "en": "I go jogging every other day."
+            "id": "Sekalian belanja, saya ke bank.",
+            "en": "While I am out shopping, I will go to the bank."
           },
-          "tokens": [
-            "一日",
-            "おきに",
-            "ジョギング",
-            "をします"
-          ],
-          "distractors": [
-            "ユーエスジェー"
-          ],
-          "key": "three-269-l06"
+          "tokens": ["買い物", "のついでに", "銀行", "へ", "行きます"],
+          "distractors": ["かいゆうかん"],
+          "key": "three-246-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": [
-            "mikoshi"
-          ],
+          "words": ["doro"],
           "meaning": {
-            "id": "tandu suci",
-            "en": "portable shrine"
+            "id": "lumpur",
+            "en": "mud"
           },
-          "choices": [
-            "みこし",
-            "チケット",
-            "かいゆうかん"
-          ],
+          "choices": ["どろ", "ようい", "開始"],
           "answer": 0,
-          "key": "three-284-l04"
+          "key": "three-261-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "gofun",
-            "okuretemo",
-            "kamaimasen"
-          ],
+          "words": ["gofun", "okuretemo", "kamaimasen"],
           "trains": "temo-kamawanai",
           "jp": "5分遅れてもかまいません",
           "meaning": {
@@ -2412,83 +1857,51 @@
           },
           "decoys": [
             {
-              "id": "dulu",
-              "en": "long ago"
+              "id": "meskipun memakai",
+              "en": "even if you use"
             }
           ],
-          "key": "three-270-l06j"
+          "key": "three-247-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": [
-            "tenjinmatsuri"
-          ],
-          "jp": "天神祭",
+          "words": ["kanou"],
+          "jp": "かのう",
           "choices": [
             {
-              "id": "Festival Tenjin",
-              "en": "Tenjin Festival"
+              "id": "mungkin, dapat dilakukan",
+              "en": "possible"
+            },
+            {
+              "id": "mudah, gampang",
+              "en": "easy, simple"
             },
             {
               "id": "tiket (acara)",
               "en": "ticket (event)"
-            },
-            {
-              "id": "lumpur",
-              "en": "mud"
             }
           ],
           "answer": 0,
-          "key": "three-296-l03"
+          "key": "three-275-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "post-office",
-            "go-ta",
-            "kakitome",
-            "send-mashita"
-          ],
-          "trains": "tsuideni",
+          "words": ["kanjousen", "train", "gofun", "come-masu"],
+          "trains": "okini",
           "meaning": {
-            "id": "Sekalian ke kantor pos, saya kirim surat tercatat.",
-            "en": "While at the post office, I sent a registered letter."
+            "id": "Kereta jalur lingkar datang setiap lima menit.",
+            "en": "Loop Line trains come every five minutes."
           },
-          "tokens": [
-            "ゆうびんきょく",
-            "に",
-            "行った",
-            "ついでに",
-            "書留",
-            "を",
-            "送りました"
-          ],
-          "distractors": [
-            "遅れても"
-          ],
-          "alternatives": [
-            [
-              "行った",
-              "ついでに",
-              "書留",
-              "を",
-              "ゆうびんきょく",
-              "に",
-              "送りました"
-            ]
-          ],
-          "key": "three-305-l06"
+          "tokens": ["かんじょうせん", "の", "電車", "は", "5分", "おきに", "来ます"],
+          "distractors": ["チケット"],
+          "key": "three-282-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "card-n",
-            "tsukattemo",
-            "kamaimasen"
-          ],
+          "words": ["card-n", "tsukattemo", "kamaimasen"],
           "trains": "temo-kamawanai",
           "jp": "カードを使ってもかまいません",
           "meaning": {
@@ -2497,137 +1910,113 @@
           },
           "decoys": [
             {
-              "id": "sushi putar",
-              "en": "conveyor-belt sushi"
+              "id": "mungkin, dapat dilakukan",
+              "en": "possible"
             }
           ],
-          "key": "three-306-l06j"
+          "key": "three-283-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": [
-            "bashotori"
-          ],
+          "words": ["ase"],
           "meaning": {
-            "id": "mengambil tempat duluan",
-            "en": "saving a spot"
+            "id": "keringat",
+            "en": "sweat"
           },
-          "choices": [
-            "場所取り",
-            "チケット",
-            "かいゆうかん"
-          ],
+          "choices": ["あせ", "ようい", "だんかい"],
           "answer": 0,
-          "key": "three-319-l04"
+          "key": "three-296-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": [
-            "tenjinmatsuri"
-          ],
-          "jp": "天神祭",
+          "words": ["kankyaku"],
+          "jp": "かんきゃく",
           "choices": [
             {
-              "id": "Festival Tenjin",
-              "en": "Tenjin Festival"
+              "id": "penonton",
+              "en": "audience, spectators"
             },
             {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
+              "id": "mudah, gampang",
+              "en": "easy, simple"
             },
             {
-              "id": "lumpur",
-              "en": "mud"
+              "id": "prosedur, langkah-langkah",
+              "en": "procedure, process"
             }
           ],
           "answer": 0,
-          "key": "three-320-l02"
+          "key": "three-297-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": [
-            "omokute"
-          ],
+          "words": ["kizu"],
           "meaning": {
-            "id": "berat, jadi",
-            "en": "being heavy"
+            "id": "goresan, luka",
+            "en": "scratch"
           },
-          "choices": [
-            "重くて",
-            "思い出します",
-            "寝て"
-          ],
+          "choices": ["きず", "ようい", "だんかい"],
           "answer": 0,
-          "key": "three-323-l04"
+          "key": "three-300-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": [
-            "kenbutsu"
-          ],
-          "jp": "見物",
+          "words": ["rizumu"],
+          "jp": "リズム",
           "choices": [
             {
-              "id": "menonton (wisata)",
-              "en": "sightseeing, watching"
+              "id": "ritme, irama",
+              "en": "rhythm"
             },
             {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
+              "id": "mudah, gampang",
+              "en": "easy, simple"
             },
             {
-              "id": "keringat",
-              "en": "sweat"
+              "id": "tahap, tingkatan",
+              "en": "stage, phase"
             }
           ],
           "answer": 0,
-          "key": "three-324-l02"
+          "key": "three-301-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": [
-            "mikoshi"
-          ],
-          "jp": "みこし",
+          "words": ["youi-n3"],
+          "jp": "ようい",
           "choices": [
             {
-              "id": "tandu suci",
-              "en": "portable shrine"
+              "id": "mudah, gampang",
+              "en": "easy, simple"
             },
             {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
+              "id": "berlaku, efektif",
+              "en": "valid, effective"
             },
             {
-              "id": "Kaiyukan (akuarium)",
-              "en": "Kaiyukan (aquarium)"
+              "id": "prosedur, langkah-langkah",
+              "en": "procedure, process"
             }
           ],
           "answer": 0,
-          "key": "three-322-l03"
+          "key": "three-295-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": [
-            "geemu"
-          ],
+          "words": ["tsukare"],
           "meaning": {
-            "id": "gim",
-            "en": "video game"
+            "id": "rasa lelah",
+            "en": "fatigue, tiredness"
           },
-          "choices": [
-            "ゲーム",
-            "チケット",
-            "あせ"
-          ],
+          "choices": ["つかれ", "ようい", "てじゅん"],
           "answer": 0,
-          "key": "three-327-l04"
+          "key": "three-304-l04"
         }
       ],
       "sessions": [
@@ -2646,14 +2035,14 @@
           "exercises": [
             "s3-carrier-役",
             "s3-match-1",
-            "three-237-l02",
-            "three-261-l04",
-            "three-235-l06",
-            "three-266-l04",
-            "three-238-l06",
-            "three-236-l03",
-            "three-240-l02",
-            "three-241-l06"
+            "three-215-l02",
+            "three-239-l04",
+            "three-213-l06",
+            "three-218-l02",
+            "three-216-l06",
+            "three-214-l03",
+            "three-219-l06",
+            "three-221-l02"
           ]
         },
         {
@@ -2667,34 +2056,34 @@
           ],
           "exercises": [
             "s3-carrier-難",
-            "three-280-l04",
-            "three-298-l02",
+            "three-257-l04",
+            "three-277-l02",
             "s3-carrier-優",
-            "three-267-l06",
-            "three-282-l04",
-            "three-268-l06j",
-            "three-299-l02j",
-            "three-269-l06",
-            "three-284-l04",
-            "three-270-l06j",
-            "three-296-l03"
+            "three-244-l06",
+            "three-259-l04",
+            "three-245-l06j",
+            "three-278-l02j",
+            "three-246-l06",
+            "three-261-l04",
+            "three-247-l06j",
+            "three-275-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s3-write-a",
-            "three-305-l06",
+            "three-282-l06",
             "s3-write-b",
-            "three-306-l06j",
+            "three-283-l06j",
             "s3-carrier-付",
-            "three-319-l04",
-            "three-320-l02",
+            "three-296-l04",
+            "three-297-l02",
             "s3-carrier-由",
-            "three-323-l04",
-            "three-324-l02",
-            "three-322-l03",
-            "three-327-l04"
+            "three-300-l04",
+            "three-301-l02",
+            "three-295-l03",
+            "three-304-l04"
           ]
         }
       ]
@@ -2713,10 +2102,7 @@
           "lines": [
             {
               "pattern": "tsumori-datta",
-              "words": [
-                "hayaku",
-                "wake-v"
-              ],
+              "words": ["hayaku", "wake-v"],
               "jp": "早く起きるつもりでした",
               "meaning": {
                 "id": "Rencananya saya mau bangun pagi.",
@@ -2728,10 +2114,7 @@
             [
               {
                 "pattern": "tsumori-datta",
-                "words": [
-                  "hayaku",
-                  "wake-v"
-                ],
+                "words": ["hayaku", "wake-v"],
                 "jp": "早く起きるつもりでした",
                 "meaning": {
                   "id": "Rencananya saya mau bangun pagi.",
@@ -2742,11 +2125,7 @@
             [
               {
                 "pattern": "tsumori-datta",
-                "words": [
-                  "sat",
-                  "kaiyuukan",
-                  "go-v"
-                ],
+                "words": ["sat", "kaiyuukan", "go-v"],
                 "jp": "土曜日にかいゆうかんへ行くつもりでした",
                 "meaning": {
                   "id": "Rencananya hari Sabtu saya mau ke Kaiyukan.",
@@ -2757,11 +2136,7 @@
             [
               {
                 "pattern": "tsumori-datta",
-                "words": [
-                  "usj",
-                  "chiketto",
-                  "buy-v"
-                ],
+                "words": ["usj", "chiketto", "buy-v"],
                 "jp": "ユーエスジェーのチケットを買うつもりでした",
                 "meaning": {
                   "id": "Rencananya saya mau beli tiket USJ.",
@@ -2779,15 +2154,9 @@
             "id": "Katakan: rencananya hari Sabtu saya mau ke Kaiyukan.",
             "en": "Say: I was planning to go to Kaiyukan on Saturday."
           },
-          "accept": [
-            "^(?:どようび|土曜日|土曜)に(?:かいゆうかん)へ(?:いく|行く)つもりでした$"
-          ],
+          "accept": ["^(?:どようび|土曜日|土曜)に(?:かいゆうかん)へ(?:いく|行く)つもりでした$"],
           "example": "土曜日にかいゆうかんへ行くつもりでした",
-          "words": [
-            "sat",
-            "kaiyuukan",
-            "go-v"
-          ]
+          "words": ["sat", "kaiyuukan", "go-v"]
         },
         {
           "key": "s4-write-b",
@@ -2797,15 +2166,9 @@
             "id": "Katakan: telat lima menit juga tidak apa-apa.",
             "en": "Say: it is fine even if you are five minutes late."
           },
-          "accept": [
-            "^(?:ごふん|5分|五分)(?:おくれても|遅れても)(?:かまいません|構いません)$"
-          ],
+          "accept": ["^(?:ごふん|5分|五分)(?:おくれても|遅れても)(?:かまいません|構いません)$"],
           "example": "5分遅れてもかまいません",
-          "words": [
-            "gofun",
-            "okuretemo",
-            "kamaimasen"
-          ]
+          "words": ["gofun", "okuretemo", "kamaimasen"]
         },
         {
           "key": "s4-read-mix",
@@ -2813,11 +2176,7 @@
           "lines": [
             {
               "pattern": "temo-kamawanai",
-              "words": [
-                "hayaku",
-                "kaettemo",
-                "kamaimasen"
-              ],
+              "words": ["hayaku", "kaettemo", "kamaimasen"],
               "jp": "早く帰ってもかまいません",
               "meaning": {
                 "id": "Pulang lebih awal juga tidak apa-apa.",
@@ -2829,11 +2188,7 @@
             [
               {
                 "pattern": "temo-kamawanai",
-                "words": [
-                  "hayaku",
-                  "kaettemo",
-                  "kamaimasen"
-                ],
+                "words": ["hayaku", "kaettemo", "kamaimasen"],
                 "jp": "早く帰ってもかまいません",
                 "meaning": {
                   "id": "Pulang lebih awal juga tidak apa-apa.",
@@ -2844,11 +2199,7 @@
             [
               {
                 "pattern": "temo-kamawanai",
-                "words": [
-                  "gofun",
-                  "okuretemo",
-                  "kamaimasen"
-                ],
+                "words": ["gofun", "okuretemo", "kamaimasen"],
                 "jp": "5分遅れてもかまいません",
                 "meaning": {
                   "id": "Telat lima menit juga tidak apa-apa.",
@@ -2859,11 +2210,7 @@
             [
               {
                 "pattern": "temo-kamawanai",
-                "words": [
-                  "card-n",
-                  "tsukattemo",
-                  "kamaimasen"
-                ],
+                "words": ["card-n", "tsukattemo", "kamaimasen"],
                 "jp": "カードを使ってもかまいません",
                 "meaning": {
                   "id": "Pakai kartu juga tidak apa-apa.",
@@ -2881,15 +2228,9 @@
             "id": "Katakan: rencananya saya mau beli tiket USJ.",
             "en": "Say: I was going to buy USJ tickets."
           },
-          "accept": [
-            "^(?:ゆーえすじぇー)の(?:ちけっと)を(?:かう|買う)つもりでした$"
-          ],
+          "accept": ["^(?:ゆーえすじぇー)の(?:ちけっと)を(?:かう|買う)つもりでした$"],
           "example": "ユーエスジェーのチケットを買うつもりでした",
-          "words": [
-            "usj",
-            "chiketto",
-            "buy-v"
-          ]
+          "words": ["usj", "chiketto", "buy-v"]
         },
         {
           "key": "s4-write-b2",
@@ -2899,410 +2240,271 @@
             "id": "Katakan: pakai kartu juga tidak apa-apa.",
             "en": "Say: you may use a card."
           },
-          "accept": [
-            "^(?:かーど)を(?:つかっても|使っても)(?:かまいません|構いません)$"
-          ],
+          "accept": ["^(?:かーど)を(?:つかっても|使っても)(?:かまいません|構いません)$"],
           "example": "カードを使ってもかまいません",
-          "words": [
-            "card-n",
-            "tsukattemo",
-            "kamaimasen"
-          ]
+          "words": ["card-n", "tsukattemo", "kamaimasen"]
         },
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": [
-            "okuretemo",
-            "tsukattemo",
-            "kaettemo"
-          ]
+          "words": ["kanou", "yuukou", "youi-n3"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "garden",
-            "mizuyari",
-            "one-day"
+          "words": ["one-day", "jogingu"],
+          "trains": "okini",
+          "meaning": {
+            "id": "Saya jogging dua hari sekali.",
+            "en": "I go jogging every other day."
+          },
+          "tokens": ["一日", "おきに", "ジョギング", "をします"],
+          "distractors": ["ユーエスジェー"],
+          "key": "four-323-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["doro"],
+          "jp": "どろ",
+          "choices": [
+            {
+              "id": "lumpur",
+              "en": "mud"
+            },
+            {
+              "id": "mudah, gampang",
+              "en": "easy, simple"
+            },
+            {
+              "id": "dimulai, permulaan",
+              "en": "start, beginning"
+            }
           ],
+          "answer": 0,
+          "key": "four-325-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["joukyou"],
+          "meaning": {
+            "id": "situasi, kondisi",
+            "en": "situation, circumstances"
+          },
+          "choices": ["じょうきょう", "ようい", "だんかい"],
+          "answer": 0,
+          "key": "four-343-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["post-office", "go-ta", "kakitome", "send-mashita"],
+          "trains": "tsuideni",
+          "meaning": {
+            "id": "Sekalian ke kantor pos, saya kirim surat tercatat.",
+            "en": "While at the post office, I sent a registered letter."
+          },
+          "tokens": ["ゆうびんきょく", "に", "行った", "ついでに", "書留", "を", "送りました"],
+          "distractors": ["だんかい"],
+          "alternatives": [
+            ["行った", "ついでに", "書留", "を", "ゆうびんきょく", "に", "送りました"]
+          ],
+          "key": "four-326-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ase"],
+          "jp": "あせ",
+          "choices": [
+            {
+              "id": "keringat",
+              "en": "sweat"
+            },
+            {
+              "id": "mudah, gampang",
+              "en": "easy, simple"
+            },
+            {
+              "id": "tahap, tingkatan",
+              "en": "stage, phase"
+            }
+          ],
+          "answer": 0,
+          "key": "four-328-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["nigiwai"],
+          "jp": "にぎわい",
+          "choices": [
+            {
+              "id": "keramaian",
+              "en": "bustle, liveliness"
+            },
+            {
+              "id": "mudah, gampang",
+              "en": "easy, simple"
+            },
+            {
+              "id": "tahap, tingkatan",
+              "en": "stage, phase"
+            }
+          ],
+          "answer": 0,
+          "key": "four-324-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["garden", "mizuyari", "one-day"],
           "trains": "okini",
           "meaning": {
             "id": "Saya menyiram taman dua hari sekali.",
             "en": "I water the garden every other day."
           },
-          "tokens": [
-            "庭",
-            "の",
-            "水やり",
-            "は",
-            "一日",
-            "おきです"
-          ],
-          "distractors": [
-            "遅れても"
-          ],
-          "key": "four-344-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": [
-            "mikoshi"
-          ],
-          "jp": "みこし",
-          "choices": [
-            {
-              "id": "tandu suci",
-              "en": "portable shrine"
-            },
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "Kaiyukan (akuarium)",
-              "en": "Kaiyukan (aquarium)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-346-l02"
+          "tokens": ["庭", "の", "水やり", "は", "一日", "おきです"],
+          "distractors": ["だんかい"],
+          "key": "four-346-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": [
-            "sumaho"
-          ],
+          "words": ["fusoku"],
           "meaning": {
-            "id": "ponsel",
-            "en": "smartphone"
+            "id": "kurang",
+            "en": "shortage"
           },
+          "choices": ["不足", "ようい", "だんかい"],
+          "answer": 0,
+          "key": "four-347-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kankyaku"],
+          "jp": "かんきゃく",
           "choices": [
-            "スマホ",
-            "チケット",
-            "ユーエスジェー"
+            {
+              "id": "penonton",
+              "en": "audience, spectators"
+            },
+            {
+              "id": "mudah, gampang",
+              "en": "easy, simple"
+            },
+            {
+              "id": "prosedur, langkah-langkah",
+              "en": "procedure, process"
+            }
           ],
           "answer": 0,
-          "key": "four-364-l04"
+          "key": "four-367-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "self",
-            "wasureppoi"
-          ],
+          "words": ["self", "wasureppoi"],
           "trains": "ppoi",
           "meaning": {
             "id": "Saya pelupa.",
             "en": "I am forgetful."
           },
-          "tokens": [
-            "私",
-            "は",
-            "忘れっぽい",
-            "です"
-          ],
-          "distractors": [
-            "遅れても"
-          ],
-          "key": "four-347-l06"
+          "tokens": ["私", "は", "忘れっぽい", "です"],
+          "distractors": ["だんかい"],
+          "key": "four-348-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["suimin"],
+          "meaning": {
+            "id": "tidur (istirahat)",
+            "en": "sleep"
+          },
+          "choices": ["すいみん", "ようい", "だんかい"],
+          "answer": 0,
+          "key": "four-349-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": [
-            "bashotori"
-          ],
-          "jp": "場所取り",
+          "words": ["kizu"],
+          "jp": "きず",
           "choices": [
             {
-              "id": "mengambil tempat duluan",
-              "en": "saving a spot"
+              "id": "goresan, luka",
+              "en": "scratch"
             },
             {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
+              "id": "mudah, gampang",
+              "en": "easy, simple"
             },
             {
-              "id": "Kaiyukan (akuarium)",
-              "en": "Kaiyukan (aquarium)"
+              "id": "tahap, tingkatan",
+              "en": "stage, phase"
             }
           ],
           "answer": 0,
-          "key": "four-349-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "kenbutsu"
-          ],
-          "jp": "見物",
-          "choices": [
-            {
-              "id": "menonton (wisata)",
-              "en": "sightseeing, watching"
-            },
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "keringat",
-              "en": "sweat"
-            }
-          ],
-          "answer": 0,
-          "key": "four-345-l03"
+          "key": "four-369-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "that-n",
-            "person",
-            "osakajin"
-          ],
+          "words": ["that-n", "person", "osakajin"],
           "trains": "ppoi",
           "meaning": {
             "id": "Orang itu kayaknya orang Osaka.",
             "en": "That person seems like an Osaka local."
           },
-          "tokens": [
-            "その",
-            "人",
-            "は",
-            "おおさかじん",
-            "っぽいです"
-          ],
-          "distractors": [
-            "かまいません"
-          ],
-          "key": "four-367-l06"
+          "tokens": ["その", "人", "は", "おおさかじん", "っぽいです"],
+          "distractors": ["てじゅん"],
+          "key": "four-350-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": [
-            "undou"
-          ],
+          "words": ["kumorigachi"],
           "meaning": {
-            "id": "olahraga",
-            "en": "exercise"
+            "id": "sering mendung",
+            "en": "often cloudy"
           },
-          "choices": [
-            "運動",
-            "チケット",
-            "どろ"
-          ],
+          "choices": ["くもりがち", "ようい", "ゆうこう"],
           "answer": 0,
-          "key": "four-368-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "bashotori"
-          ],
-          "jp": "場所取り",
-          "choices": [
-            {
-              "id": "mengambil tempat duluan",
-              "en": "saving a spot"
-            },
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "Kaiyukan (akuarium)",
-              "en": "Kaiyukan (aquarium)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-387-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "osaka",
-            "come-v",
-            "takoyaki",
-            "eat-masu"
-          ],
-          "trains": "tabini",
-          "meaning": {
-            "id": "Setiap kali datang ke Osaka, saya makan takoyaki.",
-            "en": "Every time I come to Osaka, I eat takoyaki."
-          },
-          "tokens": [
-            "おおさか",
-            "に",
-            "来る",
-            "たびに",
-            "たこやき",
-            "を",
-            "食べます"
-          ],
-          "distractors": [
-            "かいゆうかん"
-          ],
-          "alternatives": [
-            [
-              "来る",
-              "たびに",
-              "たこやき",
-              "を",
-              "おおさか",
-              "に",
-              "食べます"
-            ]
-          ],
-          "key": "four-369-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "suidou"
-          ],
-          "meaning": {
-            "id": "keran air",
-            "en": "tap"
-          },
-          "choices": [
-            "水道",
-            "チケット",
-            "どろ"
-          ],
-          "answer": 0,
-          "key": "four-370-l04"
+          "key": "four-351-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": [
-            "omokute"
-          ],
-          "jp": "重くて",
-          "choices": [
-            {
-              "id": "berat, jadi",
-              "en": "being heavy"
-            },
-            {
-              "id": "teringat",
-              "en": "think of, recall"
-            },
-            {
-              "id": "tidur (bentuk て)",
-              "en": "sleeping"
-            }
-          ],
+          "words": ["usj"],
+          "jp": "ユーエスジェー",
+          "choices": ["ユーエスジェー", "ようい", "てじゅん"],
           "answer": 0,
-          "key": "four-389-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "this-n",
-            "song",
-            "listen-v",
-            "family",
-            "omoidashimasu"
-          ],
-          "trains": "tabini",
-          "meaning": {
-            "id": "Setiap kali mendengar lagu ini, saya teringat keluarga.",
-            "en": "Every time I hear this song, I think of my family."
-          },
-          "tokens": [
-            "この",
-            "歌",
-            "を",
-            "聞く",
-            "たびに",
-            "かぞく",
-            "を",
-            "思い出します"
-          ],
-          "distractors": [
-            "チケット"
-          ],
-          "alternatives": [
-            [
-              "聞く",
-              "たびに",
-              "かぞく",
-              "を",
-              "この",
-              "歌",
-              "を",
-              "思い出します"
-            ]
-          ],
-          "key": "four-371-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "konbini"
-          ],
-          "meaning": {
-            "id": "minimarket",
-            "en": "convenience store"
-          },
-          "choices": [
-            "コンビニ",
-            "チケット",
-            "あせ"
-          ],
-          "answer": 0,
-          "key": "four-372-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": [
-            "chiketto"
-          ],
-          "jp": "チケット",
-          "choices": [
-            "チケット",
-            "ユーエスジェー",
-            "あせ"
-          ],
-          "answer": 0,
-          "key": "four-390-l02j"
+          "key": "four-370-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": [
-            "omokute"
-          ],
-          "jp": "重くて",
+          "words": ["rizumu"],
+          "jp": "リズム",
           "choices": [
             {
-              "id": "berat, jadi",
-              "en": "being heavy"
+              "id": "ritme, irama",
+              "en": "rhythm"
             },
             {
-              "id": "teringat",
-              "en": "think of, recall"
+              "id": "mudah, gampang",
+              "en": "easy, simple"
             },
             {
-              "id": "tidur (bentuk て)",
-              "en": "sleeping"
+              "id": "tahap, tingkatan",
+              "en": "stage, phase"
             }
           ],
           "answer": 0,
-          "key": "four-391-l03"
+          "key": "four-372-l03"
         }
       ],
       "sessions": [
@@ -3311,14 +2513,14 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-344-l06",
-            "four-346-l02",
+            "four-323-l06",
+            "four-325-l02",
             "s4-write-a",
-            "four-364-l04",
+            "four-343-l04",
             "s4-write-a2",
-            "four-347-l06",
-            "four-349-l02",
-            "four-345-l03",
+            "four-326-l06",
+            "four-328-l02",
+            "four-324-l03",
             "s4-write-b2"
           ]
         },
@@ -3327,16 +2529,16 @@
           "exercises": [
             "s4-listen-mix",
             "s4-read-mix",
-            "four-367-l06",
-            "four-368-l04",
-            "four-387-l03",
-            "four-369-l06",
-            "four-370-l04",
-            "four-389-l02",
-            "four-371-l06",
-            "four-372-l04",
-            "four-390-l02j",
-            "four-391-l03"
+            "four-346-l06",
+            "four-347-l04",
+            "four-367-l03",
+            "four-348-l06",
+            "four-349-l04",
+            "four-369-l02",
+            "four-350-l06",
+            "four-351-l04",
+            "four-370-l02j",
+            "four-372-l03"
           ]
         }
       ]
@@ -3357,15 +2559,9 @@
             "id": "Katakan: rencananya saya mau beli tiket USJ.",
             "en": "Say: I was going to buy USJ tickets."
           },
-          "accept": [
-            "^(?:ゆーえすじぇー)の(?:ちけっと)を(?:かう|買う)つもりでした$"
-          ],
+          "accept": ["^(?:ゆーえすじぇー)の(?:ちけっと)を(?:かう|買う)つもりでした$"],
           "example": "ユーエスジェーのチケットを買うつもりでした",
-          "words": [
-            "usj",
-            "chiketto",
-            "buy-v"
-          ]
+          "words": ["usj", "chiketto", "buy-v"]
         },
         {
           "key": "palm-write-b",
@@ -3375,15 +2571,9 @@
             "id": "Katakan: pakai kartu juga tidak apa-apa.",
             "en": "Say: you may use a card."
           },
-          "accept": [
-            "^(?:かーど)を(?:つかっても|使っても)(?:かまいません|構いません)$"
-          ],
+          "accept": ["^(?:かーど)を(?:つかっても|使っても)(?:かまいません|構いません)$"],
           "example": "カードを使ってもかまいません",
-          "words": [
-            "card-n",
-            "tsukattemo",
-            "kamaimasen"
-          ]
+          "words": ["card-n", "tsukattemo", "kamaimasen"]
         },
         {
           "key": "palm-write-b2",
@@ -3393,15 +2583,9 @@
             "id": "Katakan: pulang lebih awal juga tidak apa-apa.",
             "en": "Say: you may go home early."
           },
-          "accept": [
-            "^(?:はやく|早く)(?:かえっても|帰っても)(?:かまいません|構いません)$"
-          ],
+          "accept": ["^(?:はやく|早く)(?:かえっても|帰っても)(?:かまいません|構いません)$"],
           "example": "早く帰ってもかまいません",
-          "words": [
-            "hayaku",
-            "kaettemo",
-            "kamaimasen"
-          ]
+          "words": ["hayaku", "kaettemo", "kamaimasen"]
         },
         {
           "key": "palm-listen",
@@ -3409,10 +2593,7 @@
           "lines": [
             {
               "pattern": "tsumori-datta",
-              "words": [
-                "hayaku",
-                "wake-v"
-              ],
+              "words": ["hayaku", "wake-v"],
               "jp": "早く起きるつもりでした",
               "meaning": {
                 "id": "Rencananya saya mau bangun pagi.",
@@ -3424,10 +2605,7 @@
             [
               {
                 "pattern": "tsumori-datta",
-                "words": [
-                  "hayaku",
-                  "wake-v"
-                ],
+                "words": ["hayaku", "wake-v"],
                 "jp": "早く起きるつもりでした",
                 "meaning": {
                   "id": "Rencananya saya mau bangun pagi.",
@@ -3438,11 +2616,7 @@
             [
               {
                 "pattern": "tsumori-datta",
-                "words": [
-                  "sat",
-                  "kaiyuukan",
-                  "go-v"
-                ],
+                "words": ["sat", "kaiyuukan", "go-v"],
                 "jp": "土曜日にかいゆうかんへ行くつもりでした",
                 "meaning": {
                   "id": "Rencananya hari Sabtu saya mau ke Kaiyukan.",
@@ -3453,11 +2627,7 @@
             [
               {
                 "pattern": "tsumori-datta",
-                "words": [
-                  "usj",
-                  "chiketto",
-                  "buy-v"
-                ],
+                "words": ["usj", "chiketto", "buy-v"],
                 "jp": "ユーエスジェーのチケットを買うつもりでした",
                 "meaning": {
                   "id": "Rencananya saya mau beli tiket USJ.",
@@ -3470,181 +2640,133 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "this-n",
-            "clothes",
-            "child"
+          "words": ["osaka", "come-v", "takoyaki", "eat-masu"],
+          "trains": "tabini",
+          "meaning": {
+            "id": "Setiap kali datang ke Osaka, saya makan takoyaki.",
+            "en": "Every time I come to Osaka, I eat takoyaki."
+          },
+          "tokens": ["おおさか", "に", "来る", "たびに", "たこやき", "を", "食べます"],
+          "distractors": ["かいゆうかん"],
+          "alternatives": [["来る", "たびに", "たこやき", "を", "おおさか", "に", "食べます"]],
+          "key": "palm-384-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["doro"],
+          "jp": "どろ",
+          "choices": [
+            {
+              "id": "lumpur",
+              "en": "mud"
+            },
+            {
+              "id": "mudah, gampang",
+              "en": "easy, simple"
+            },
+            {
+              "id": "dimulai, permulaan",
+              "en": "start, beginning"
+            }
           ],
+          "answer": 0,
+          "key": "palm-393-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["taichou"],
+          "meaning": {
+            "id": "kondisi fisik",
+            "en": "physical condition"
+          },
+          "choices": ["体調", "ようい", "ゆうこう"],
+          "answer": 0,
+          "key": "palm-394-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "song", "listen-v", "family", "omoidashimasu"],
+          "trains": "tabini",
+          "meaning": {
+            "id": "Setiap kali mendengar lagu ini, saya teringat keluarga.",
+            "en": "Every time I hear this song, I think of my family."
+          },
+          "tokens": ["この", "歌", "を", "聞く", "たびに", "かぞく", "を", "思い出します"],
+          "distractors": ["チケット"],
+          "alternatives": [["聞く", "たびに", "かぞく", "を", "この", "歌", "を", "思い出します"]],
+          "key": "palm-385-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tsukare"],
+          "jp": "つかれ",
+          "choices": [
+            {
+              "id": "rasa lelah",
+              "en": "fatigue, tiredness"
+            },
+            {
+              "id": "mudah, gampang",
+              "en": "easy, simple"
+            },
+            {
+              "id": "prosedur, langkah-langkah",
+              "en": "procedure, process"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-395-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ase"],
+          "jp": "あせ",
+          "choices": [
+            {
+              "id": "keringat",
+              "en": "sweat"
+            },
+            {
+              "id": "mudah, gampang",
+              "en": "easy, simple"
+            },
+            {
+              "id": "tahap, tingkatan",
+              "en": "stage, phase"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-397-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["taion"],
+          "meaning": {
+            "id": "suhu tubuh",
+            "en": "body temperature"
+          },
+          "choices": ["体温", "ようい", "かのう"],
+          "answer": 0,
+          "key": "palm-398-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "clothes", "child"],
           "trains": "ppoi",
           "meaning": {
             "id": "Baju ini kesannya kekanak-kanakan.",
             "en": "These clothes look childish."
           },
-          "tokens": [
-            "この",
-            "服",
-            "は",
-            "子ども",
-            "っぽいです"
-          ],
-          "distractors": [
-            "チケット"
-          ],
-          "key": "palm-405-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "geemu"
-          ],
-          "jp": "ゲーム",
-          "choices": [
-            {
-              "id": "gim",
-              "en": "video game"
-            },
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "keringat",
-              "en": "sweat"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-412-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "kakitome"
-          ],
-          "meaning": {
-            "id": "surat tercatat",
-            "en": "registered mail"
-          },
-          "choices": [
-            "書留",
-            "チケット",
-            "きず"
-          ],
-          "answer": 0,
-          "key": "palm-413-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "meeting-n",
-            "tomorrow"
-          ],
-          "trains": "kke",
-          "meaning": {
-            "id": "Rapatnya besok, ya?",
-            "en": "Was the meeting tomorrow?"
-          },
-          "tokens": [
-            "会議",
-            "は",
-            "明日",
-            "だっけ"
-          ],
-          "distractors": [
-            "遅れても"
-          ],
-          "key": "palm-406-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": [
-            "geemu"
-          ],
-          "jp": "ゲーム",
-          "choices": [
-            {
-              "id": "gim",
-              "en": "video game"
-            },
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "keringat",
-              "en": "sweat"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-414-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "sumaho"
-          ],
-          "jp": "スマホ",
-          "choices": [
-            {
-              "id": "ponsel",
-              "en": "smartphone"
-            },
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "USJ (taman hiburan)",
-              "en": "USJ (theme park)"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-416-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "kuriiningu"
-          ],
-          "meaning": {
-            "id": "binatu",
-            "en": "dry cleaner"
-          },
-          "choices": [
-            "クリーニング",
-            "チケット",
-            "かいゆうかん"
-          ],
-          "answer": 0,
-          "key": "palm-417-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "tsuutenkaku",
-            "shinsekai"
-          ],
-          "trains": "kke",
-          "meaning": {
-            "id": "Tsutenkaku ada di Shinsekai, ya?",
-            "en": "Tsutenkaku is in Shinsekai, right?"
-          },
-          "tokens": [
-            "つうてんかく",
-            "は",
-            "新世界",
-            "にあるんだっけ"
-          ],
-          "distractors": [
-            "かまいません"
-          ],
-          "key": "palm-407-l06"
+          "tokens": ["この", "服", "は", "子ども", "っぽいです"],
+          "distractors": ["チケット"],
+          "key": "palm-386-l06"
         }
       ],
       "sessions": [
@@ -3653,16 +2775,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-405-l06",
-            "palm-412-l03",
-            "palm-413-l04",
+            "palm-384-l06",
+            "palm-393-l03",
+            "palm-394-l04",
             "palm-write-b",
-            "palm-406-l06",
-            "palm-414-l02",
-            "palm-416-l03",
+            "palm-385-l06",
+            "palm-395-l02",
+            "palm-397-l03",
             "palm-write-b2",
-            "palm-417-l04",
-            "palm-407-l06"
+            "palm-398-l04",
+            "palm-386-l06"
           ]
         }
       ]
@@ -3683,14 +2805,9 @@
             "id": "Katakan: rencananya saya mau bangun pagi.",
             "en": "Say: I meant to get up early."
           },
-          "accept": [
-            "^(?:はやく|早く)(?:おきる|起きる)つもりでした$"
-          ],
+          "accept": ["^(?:はやく|早く)(?:おきる|起きる)つもりでした$"],
           "example": "早く起きるつもりでした",
-          "words": [
-            "hayaku",
-            "wake-v"
-          ]
+          "words": ["hayaku", "wake-v"]
         },
         {
           "key": "rev-read-a",
@@ -3698,10 +2815,7 @@
           "lines": [
             {
               "pattern": "tsumori-datta",
-              "words": [
-                "hayaku",
-                "wake-v"
-              ],
+              "words": ["hayaku", "wake-v"],
               "jp": "早く起きるつもりでした",
               "meaning": {
                 "id": "Rencananya saya mau bangun pagi.",
@@ -3713,10 +2827,7 @@
             [
               {
                 "pattern": "tsumori-datta",
-                "words": [
-                  "hayaku",
-                  "wake-v"
-                ],
+                "words": ["hayaku", "wake-v"],
                 "jp": "早く起きるつもりでした",
                 "meaning": {
                   "id": "Rencananya saya mau bangun pagi.",
@@ -3727,11 +2838,7 @@
             [
               {
                 "pattern": "tsumori-datta",
-                "words": [
-                  "sat",
-                  "kaiyuukan",
-                  "go-v"
-                ],
+                "words": ["sat", "kaiyuukan", "go-v"],
                 "jp": "土曜日にかいゆうかんへ行くつもりでした",
                 "meaning": {
                   "id": "Rencananya hari Sabtu saya mau ke Kaiyukan.",
@@ -3742,11 +2849,7 @@
             [
               {
                 "pattern": "tsumori-datta",
-                "words": [
-                  "usj",
-                  "chiketto",
-                  "buy-v"
-                ],
+                "words": ["usj", "chiketto", "buy-v"],
                 "jp": "ユーエスジェーのチケットを買うつもりでした",
                 "meaning": {
                   "id": "Rencananya saya mau beli tiket USJ.",
@@ -3764,15 +2867,9 @@
             "id": "Katakan: pulang lebih awal juga tidak apa-apa.",
             "en": "Say: you may go home early."
           },
-          "accept": [
-            "^(?:はやく|早く)(?:かえっても|帰っても)(?:かまいません|構いません)$"
-          ],
+          "accept": ["^(?:はやく|早く)(?:かえっても|帰っても)(?:かまいません|構いません)$"],
           "example": "早く帰ってもかまいません",
-          "words": [
-            "hayaku",
-            "kaettemo",
-            "kamaimasen"
-          ]
+          "words": ["hayaku", "kaettemo", "kamaimasen"]
         },
         {
           "key": "rev-read-b",
@@ -3780,11 +2877,7 @@
           "lines": [
             {
               "pattern": "temo-kamawanai",
-              "words": [
-                "hayaku",
-                "kaettemo",
-                "kamaimasen"
-              ],
+              "words": ["hayaku", "kaettemo", "kamaimasen"],
               "jp": "早く帰ってもかまいません",
               "meaning": {
                 "id": "Pulang lebih awal juga tidak apa-apa.",
@@ -3796,11 +2889,7 @@
             [
               {
                 "pattern": "temo-kamawanai",
-                "words": [
-                  "hayaku",
-                  "kaettemo",
-                  "kamaimasen"
-                ],
+                "words": ["hayaku", "kaettemo", "kamaimasen"],
                 "jp": "早く帰ってもかまいません",
                 "meaning": {
                   "id": "Pulang lebih awal juga tidak apa-apa.",
@@ -3811,11 +2900,7 @@
             [
               {
                 "pattern": "temo-kamawanai",
-                "words": [
-                  "card-n",
-                  "tsukattemo",
-                  "kamaimasen"
-                ],
+                "words": ["card-n", "tsukattemo", "kamaimasen"],
                 "jp": "カードを使ってもかまいません",
                 "meaning": {
                   "id": "Pakai kartu juga tidak apa-apa.",
@@ -3826,11 +2911,7 @@
             [
               {
                 "pattern": "temo-kamawanai",
-                "words": [
-                  "gofun",
-                  "okuretemo",
-                  "kamaimasen"
-                ],
+                "words": ["gofun", "okuretemo", "kamaimasen"],
                 "jp": "5分遅れてもかまいません",
                 "meaning": {
                   "id": "Telat lima menit juga tidak apa-apa.",
@@ -3848,15 +2929,9 @@
             "id": "Katakan: rencananya hari Sabtu saya mau ke Kaiyukan.",
             "en": "Say: I was planning to go to Kaiyukan on Saturday."
           },
-          "accept": [
-            "^(?:どようび|土曜日|土曜)に(?:かいゆうかん)へ(?:いく|行く)つもりでした$"
-          ],
+          "accept": ["^(?:どようび|土曜日|土曜)に(?:かいゆうかん)へ(?:いく|行く)つもりでした$"],
           "example": "土曜日にかいゆうかんへ行くつもりでした",
-          "words": [
-            "sat",
-            "kaiyuukan",
-            "go-v"
-          ]
+          "words": ["sat", "kaiyuukan", "go-v"]
         },
         {
           "key": "rev-write-b2",
@@ -3866,15 +2941,9 @@
             "id": "Katakan: telat lima menit juga tidak apa-apa.",
             "en": "Say: it is fine even if you are five minutes late."
           },
-          "accept": [
-            "^(?:ごふん|5分|五分)(?:おくれても|遅れても)(?:かまいません|構いません)$"
-          ],
+          "accept": ["^(?:ごふん|5分|五分)(?:おくれても|遅れても)(?:かまいません|構いません)$"],
           "example": "5分遅れてもかまいません",
-          "words": [
-            "gofun",
-            "okuretemo",
-            "kamaimasen"
-          ]
+          "words": ["gofun", "okuretemo", "kamaimasen"]
         },
         {
           "key": "rev-listen",
@@ -3882,11 +2951,7 @@
           "lines": [
             {
               "pattern": "temo-kamawanai",
-              "words": [
-                "hayaku",
-                "kaettemo",
-                "kamaimasen"
-              ],
+              "words": ["hayaku", "kaettemo", "kamaimasen"],
               "jp": "早く帰ってもかまいません",
               "meaning": {
                 "id": "Pulang lebih awal juga tidak apa-apa.",
@@ -3898,11 +2963,7 @@
             [
               {
                 "pattern": "temo-kamawanai",
-                "words": [
-                  "hayaku",
-                  "kaettemo",
-                  "kamaimasen"
-                ],
+                "words": ["hayaku", "kaettemo", "kamaimasen"],
                 "jp": "早く帰ってもかまいません",
                 "meaning": {
                   "id": "Pulang lebih awal juga tidak apa-apa.",
@@ -3913,11 +2974,7 @@
             [
               {
                 "pattern": "temo-kamawanai",
-                "words": [
-                  "gofun",
-                  "okuretemo",
-                  "kamaimasen"
-                ],
+                "words": ["gofun", "okuretemo", "kamaimasen"],
                 "jp": "5分遅れてもかまいません",
                 "meaning": {
                   "id": "Telat lima menit juga tidak apa-apa.",
@@ -3928,11 +2985,7 @@
             [
               {
                 "pattern": "temo-kamawanai",
-                "words": [
-                  "card-n",
-                  "tsukattemo",
-                  "kamaimasen"
-                ],
+                "words": ["card-n", "tsukattemo", "kamaimasen"],
                 "jp": "カードを使ってもかまいません",
                 "meaning": {
                   "id": "Pakai kartu juga tidak apa-apa.",
@@ -3945,177 +2998,111 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": [
-            "kaiyuukan",
-            "usj",
-            "chiketto",
-            "kamaimasen"
-          ]
+          "words": ["kaiyuukan", "usj", "chiketto", "tejun"]
         },
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": [
-            "okuretemo",
-            "tsukattemo",
-            "kaettemo"
-          ]
+          "words": ["dankai", "kaishi", "kamaimasen", "okuretemo"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["tsukattemo", "kaettemo", "kanou", "yuukou", "youi-n3"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "takoyaki",
-            "dou"
-          ],
-          "trains": "nanka",
+          "words": ["meeting-n", "tomorrow"],
+          "trains": "kke",
           "meaning": {
-            "id": "Gimana kalau takoyaki?",
-            "en": "How about takoyaki or something?"
+            "id": "Rapatnya besok, ya?",
+            "en": "Was the meeting tomorrow?"
           },
-          "tokens": [
-            "たこやき",
-            "なんか",
-            "どう",
-            "ですか"
-          ],
-          "distractors": [
-            "使っても"
-          ],
-          "key": "review-437-l06"
+          "tokens": ["会議", "は", "明日", "だっけ"],
+          "distractors": ["だんかい"],
+          "key": "review-416-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": [
-            "kanjousen"
-          ],
+          "words": ["kibun"],
           "meaning": {
-            "id": "jalur lingkar",
-            "en": "loop line"
+            "id": "suasana hati, perasaan",
+            "en": "mood, feeling"
           },
-          "choices": [
-            "かんじょうせん",
-            "チケット",
-            "どろ"
-          ],
+          "choices": ["気分", "ようい", "かのう"],
           "answer": 0,
-          "key": "review-438-l04"
+          "key": "review-417-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": [
-            "sumaho"
-          ],
-          "jp": "スマホ",
+          "words": ["joukyou"],
+          "jp": "じょうきょう",
           "choices": [
             {
-              "id": "ponsel",
-              "en": "smartphone"
+              "id": "situasi, kondisi",
+              "en": "situation, circumstances"
             },
             {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
+              "id": "mudah, gampang",
+              "en": "easy, simple"
             },
             {
-              "id": "USJ (taman hiburan)",
-              "en": "USJ (theme park)"
+              "id": "tahap, tingkatan",
+              "en": "stage, phase"
             }
           ],
           "answer": 0,
-          "key": "review-440-l02"
+          "key": "review-419-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "souvenir",
-            "sweets",
-            "dou"
-          ],
-          "trains": "nanka",
+          "words": ["tsuutenkaku", "shinsekai"],
+          "trains": "kke",
           "meaning": {
-            "id": "Gimana kalau kue manis buat oleh-oleh?",
-            "en": "How about some sweets as a souvenir?"
+            "id": "Tsutenkaku ada di Shinsekai, ya?",
+            "en": "Tsutenkaku is in Shinsekai, right?"
           },
-          "tokens": [
-            "おみやげ",
-            "に",
-            "おかし",
-            "なんか",
-            "どう",
-            "ですか"
-          ],
-          "distractors": [
-            "遅れても"
-          ],
-          "key": "review-441-l06"
+          "tokens": ["つうてんかく", "は", "新世界", "にあるんだっけ"],
+          "distractors": ["てじゅん"],
+          "key": "review-420-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": [
-            "jogingu"
-          ],
+          "words": ["tenjinmatsuri"],
           "meaning": {
-            "id": "jogging",
-            "en": "jogging"
+            "id": "Festival Tenjin",
+            "en": "Tenjin Festival"
           },
-          "choices": [
-            "ジョギング",
-            "チケット",
-            "あせ"
-          ],
+          "choices": ["天神祭", "ようい", "てじゅん"],
           "answer": 0,
-          "key": "review-442-l04"
+          "key": "review-421-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": [
-            "undou"
-          ],
-          "jp": "運動",
+          "words": ["kizu"],
+          "jp": "きず",
           "choices": [
             {
-              "id": "olahraga",
-              "en": "exercise"
+              "id": "goresan, luka",
+              "en": "scratch"
             },
             {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
+              "id": "mudah, gampang",
+              "en": "easy, simple"
             },
             {
-              "id": "lumpur",
-              "en": "mud"
+              "id": "tahap, tingkatan",
+              "en": "stage, phase"
             }
           ],
           "answer": 0,
-          "key": "review-439-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "shimekiri",
-            "when-q"
-          ],
-          "trains": "kke",
-          "meaning": {
-            "id": "Tenggatnya kapan, ya?",
-            "en": "When was the deadline again?"
-          },
-          "tokens": [
-            "しめきり",
-            "は",
-            "いつ",
-            "だっけ"
-          ],
-          "distractors": [
-            "チケット"
-          ],
-          "key": "review-445-l06"
+          "key": "review-418-l03"
         }
       ],
       "sessions": [
@@ -4125,19 +3112,19 @@
             "rev-write-a",
             "rev-read-b",
             "rev-match-1",
-            "review-437-l06",
-            "review-438-l04",
+            "review-416-l06",
+            "review-417-l04",
             "rev-listen",
             "rev-read-a",
             "rev-write-a2",
             "rev-match-2",
-            "review-440-l02",
-            "review-441-l06",
+            "review-419-l02",
+            "review-420-l06",
             "rev-write-b",
-            "review-442-l04",
+            "review-421-l04",
+            "rev-match-3",
             "rev-write-b2",
-            "review-439-l03",
-            "review-445-l06"
+            "review-418-l03"
           ]
         }
       ]

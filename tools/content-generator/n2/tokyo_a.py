@@ -132,7 +132,6 @@ def s3(kanji):
     s = _src(3, ('Pengrajin Asakusa & Tradisi', 'Asakusa Artisans & Tradition'), [
         W('keishou', 'けいしょう', 'pewarisan', 'inheritance, succession', '継承'),
         W('meishou', 'めいしょう', 'maestro pengrajin', 'master craftsman', '名匠'),
-        W('gijutsu', 'ぎじゅつ', 'teknologi, teknik', 'technology, skill', '技術'),
         W('kitaeru', 'きたえる', 'melatih keras', 'to forge, train', '鍛える'),
         W('tanren', 'たんれん', 'penempaan diri', 'rigorous training', '鍛錬'),
         W('yuuga', 'ゆうが', 'anggun', 'graceful, elegant', '優雅'),
@@ -161,7 +160,7 @@ def s3(kanji):
           ('Pakai とはいえ sesudah kata benda atau bentuk biasa untuk arti "meskipun begitu …"',
            'Use とはいえ after a noun or plain clause to mean "even though …"'),
           ('Meskipun begitu', 'Even though'),
-          ['gijutsu', 'kitaeru', 'tanren'], [
+          ['kitaeru', 'tanren'], [
               ('{meishou}とはいえ、{sometimes}{shippai}することもあります', 'Meskipun seorang maestro, kadang bisa gagal juga.', 'Even though a master artisan, mistakes happen too.'),
               ('{gijutsu}が{good}とはいえ、{every-day}の{tanren}が{hitsuyou}です', 'Meskipun tekniknya bagus, penempaan tiap hari tetap perlu.', 'Even though the skill is good, daily training is needed.'),
               ('{hobby}とはいえ、{body}を{kitaeru}のは{tough-na}です', 'Meskipun sekadar hobi, melatih badan tetap berat.', 'Even though it is a hobby, training hard is tough.'),
@@ -362,9 +361,7 @@ def s7(kanji):
         W('jisshi', 'じっし', 'pelaksanaan', 'implementation', '実施'),
         W('saiban', 'さいばん', 'persidangan', 'trial', '裁判'),
         W('houtei', 'ほうてい', 'ruang sidang', 'courtroom', '法廷'),
-        W('gimu', 'ぎむ', 'kewajiban', 'duty, obligation', '義務'),
         W('seido', 'せいど', 'sistem aturan', 'system, institution', '制度'),
-        W('houritsu', 'ほうりつ', 'undang-undang', 'law', '法律'),
     ], kanji)
     s.pat('kara-mireba', 'Nからみれば',
           ('Pakai Nからみれば untuk menilai suatu hal bila dilihat dari sudut pandang N.',
@@ -372,7 +369,7 @@ def s7(kanji):
           ('Pakai からみれば sesudah kata benda untuk arti "bila dilihat dari …"',
            'Use からみれば after a noun to mean "seen from the perspective of …"'),
           ('Bila dilihat dari', 'Seen from'),
-          ['kenpou', 'jouyaku', 'houritsu', 'houtei'], [
+          ['kenpou', 'jouyaku', 'houtei'], [
               ('{foreigner}からみれば、{japan}の{houritsu}は{interesting}です', 'Dilihat dari orang asing, undang-undang Jepang itu menarik.', 'From a foreigner view, Japanese law is interesting.'),
               ('{kenpou}からみれば、{kenri}と{sekinin}はどちらも{taisetsu}です', 'Dilihat dari konstitusi, hak dan tanggung jawab sama penting.', 'From the constitution view, rights and duties both matter.'),
               ('{world-n}の{jouyaku}からみれば、{kyouryoku}が{hitsuyou}です', 'Dilihat dari perjanjian dunia, kerja sama sangat perlu.', 'Seen from world treaties, cooperation is necessary.'),
@@ -398,7 +395,7 @@ def s7(kanji):
           ('Pakai にいたるまで sesudah kata benda untuk arti "hingga sampai ke …"',
            'Use にいたるまで after a noun to mean "all the way down to …"'),
           ('Hingga sampai ke', 'All the way to'),
-          ['hogo', 'jisshi', 'gimu', 'seido'], [
+          ['hogo', 'jisshi', 'seido'], [
               ('{kenpou}から{chiisana}{kisoku}にいたるまで、よく{shirabemasu}', 'Dari konstitusi hingga aturan kecil, saya periksa baik-baik.', 'From the constitution down to minor rules, I check all.'),
               ('{saiban}の{prep-n}から{jisshi}にいたるまで、{teinei}に{do-mashita}', 'Dari persiapan sidang hingga pelaksanaan, dilakukan teliti.', 'From trial prep to implementation, it was done carefully.'),
               ('{prohibited}の{rule-n}から{hogo}の{seido}にいたるまで{understand-masu}', 'Dari aturan larangan hingga sistem perlindungan, saya paham.', 'From ban rules to protection systems, I understand all.'),
