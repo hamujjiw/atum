@@ -21,8 +21,9 @@ export const itemsOf = (q) => {
 const playerQuestion = (q) => ({
   type: typeOf(q),
   items: itemsOf(q),
-  audioText: q.jp ?? '',
-  prompt: { jp: q.kind === 'carrier' ? '' : (q.jp ?? '') },
+  audioText: q.jp ?? (q.lines ? '。' : ''),
+  prompt: { jp: q.kind === 'carrier' ? '' : (q.jp ?? (q.lines ? '。' : '')) },
+  answer: q.lines ? '.' : '',
 })
 
 const playerCards = (cards) =>
@@ -77,9 +78,10 @@ export function checkPawSessions(paw, pawWordKeys, priorWords, clips, wordOf) {
       const newPatterns = cards.filter((card) => 'pattern' in card).length
       need(newPatterns <= 1, `${at}: G10 ${newPatterns} pola baru (maks 1)`)
       need(newItems <= 3, `${at}: G10 ${newItems} kata/kanji baru (maks 3)`)
+      const maxWithPattern = paw.id === 'paw-01' && step.key === 'one' && index === 0 ? 3 : 2
       need(
-        newPatterns === 0 || newItems <= 2,
-        `${at}: G10 ${newItems} kata/kanji baru pada sesi pola baru (maks 2)`,
+        newPatterns === 0 || newItems <= maxWithPattern,
+        `${at}: G10 ${newItems} kata/kanji baru pada sesi pola baru (maks ${maxWithPattern})`,
       )
       const questions = exercises.map((key) => byKey.get(key)).filter(Boolean)
       if (cards.length > 0 && questions.length === exercises.length) {

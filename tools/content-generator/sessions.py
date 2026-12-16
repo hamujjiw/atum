@@ -791,6 +791,7 @@ class Builder:
         self.paws = paws
         self.used = set()
         self.local = set()
+        self.paw_patterns = set()
         self.failed = set()
 
     def build(self):
@@ -804,6 +805,7 @@ class Builder:
         pool.current = int(paw['id'].split('-')[1])
         pool.bump()
         self.local = set()
+        self.paw_patterns = set()
         for exercise in (e for step in paw['steps'] for e in step['exercises']):
             self.used.add(signature(exercise))
             self.local.add(signature(exercise))
@@ -822,7 +824,7 @@ class Builder:
         key = step['key']
         toe = key not in SIZE
         known = set(pool.words)
-        groups = split_cards(step['cards'], BASE[key], toe)
+        groups = split_cards(step['cards'], BASE[key], toe, bootstrap=(paw['id'] == 'paw-01' and key == 'one'))
         for card in step['cards']:
             card.pop('session', None)
         lines = lines_of(paw, step)
@@ -851,6 +853,7 @@ class Builder:
                     pool.words['kanji:' + card['carrier']] = (None, 0)
                 if 'pattern' in card:
                     pool.patterns.add(card['pattern'])
+                    self.paw_patterns.add(card['pattern'])
             extra = paw01_extra(paw, pool.words) if paw['id'] == 'paw-01' else []
             for line in lines + extra:
                 if self.taught(line, pool, paw) and line['jp'] not in pool.lines:
@@ -1408,13 +1411,17 @@ class Builder:
     def teachable(self, exercise, pool, paw):
         own = {card['pattern'] for step in paw['steps'] for card in step['cards'] if 'pattern' in card}
         patterns = {line['pattern'] for line in exercise.get('lines', []) if 'pattern' in line}
-        patterns |= {exercise['target']} if exercise['kind'] == 'write' else set()
+        if exercise['kind'] == 'write':
+            if paw['id'] == 'paw-01':
+                patterns.add('deny' if exercise['target'] == 'deny' else 'identity')
+            else:
+                patterns.add(exercise['target'])
         known = set(pool.words)
         if exercise['kind'] == 'carrier':
             chars = {'kanji:' + c for c in exercise.get('chars', [])}
             if not ('kanji:' + exercise['target'] in known or chars and chars <= known):
                 return False
-        return item_ids(exercise) <= known and patterns & own <= pool.patterns
+        return item_ids(exercise) <= known and patterns & own <= self.paw_patterns
 
     def taught(self, line, pool, paw):
         own = {card['pattern'] for step in paw['steps'] for card in step['cards'] if 'pattern' in card}
@@ -1751,6 +1758,8 @@ MICRO_BATCH = 2
 
 
 def _warmup_word_question(exercise, intro):
+    if exercise.get('kind') in ('read', 'listen'):
+        return False
     kind = player_type(exercise)
     if kind == 'L05':
         return True
@@ -1802,9 +1811,17 @@ def card_slots(cards, exercises):
 
 
 def g7_ok(cards, exercises):
-    """G7: soal tepat sesudah tiap kelompok kartu bukan produksi."""
-    return all(slot >= len(exercises) or player_type(exercises[slot]) not in PRODUCTION
-               for slot in card_slots(cards, exercises))
+    """G7: soal tepat sesudah tiap kelompok kartu bukan produksi, dan tidak ada soal kalimat/pola sebelum kartu pola."""
+    slots = card_slots(cards, exercises)
+    if not all(slot >= len(exercises) or player_type(exercises[slot]) not in PRODUCTION for slot in slots):
+        return False
+    if any('pattern' in card for card in cards):
+        intro = {w for card in cards for w in (card['words'] if 'words' in card else
+                                               ['kanji:' + card['carrier']] if 'carrier' in card else [])}
+        pat_slot = max(slots, default=0)
+        if any(not _warmup_word_question(e, intro) for e in exercises[:pat_slot]):
+            return False
+    return True
 
 
 def _drill_text(exercise):
@@ -1887,7 +1904,7 @@ def reorder_safely(exercises, has_cards=False, cards=None):
         for e in sorted(
             rest,
             key=lambda e: (
-                1 if (slots and len(out) < 4 and has_non_prod and exercise_stage(e) == 2) else 0,
+                1 if (slots and len(out) < 8 and has_non_prod and exercise_stage(e) == 2) else 0,
                 1 if (not out and has_cards and has_non_prod and exercise_stage(e) == 2) else 0,
                 -left[player_type(e)],
                 rest.index(e),
@@ -1986,7 +2003,7 @@ def _push_item(group, moved):
     group.append({**template, 'words': [word]})
 
 
-def _rebalance_g10(groups):
+def _rebalance_g10(groups, bootstrap=False):
     """Pastikan setiap sesi memenuhi G10: maks 1 pola, maks 3 kata/kanji baru (atau maks 2 bila ada kartu pola)."""
     s = 0
     while s < len(groups):
@@ -1998,7 +2015,9 @@ def _rebalance_g10(groups):
             if s + 1 >= len(groups):
                 groups.append([])
             groups[s + 1].append(extra_p)
-        cap = _group_cap(group)
+        # Paw 01 jari 1 sesi 1 mulai dari 0 kata dikenal: butuh 3 kata awal (わたし・がくせい・せんせい) untuk membentuk
+        # 2 kalimat pembanding dan pilihan ganda 3 opsi bersama kartu pola pertama 〜は〜です.
+        cap = 3 if (bootstrap and s == 0) else _group_cap(group)
         # Sebar 4 kanji di S1 jadi 2 + 2 ke S2 kalau S2 masih kosong (N4/N3 jari 3).
         target = 2 if (
             s == 0
@@ -2029,7 +2048,7 @@ def _rebalance_g10(groups):
     return groups
 
 
-def split_cards(cards, base, toe):
+def split_cards(cards, base, toe, bootstrap=False):
     if any('session' in card for card in cards):
         # Kartu yang sudah menentukan sesinya sendiri (Paw 01 dan Paw N4/N3) tetap diseimbangkan terhadap G10.
         need = max((card.get('session', 0) + 1 for card in cards), default=0)
@@ -2037,7 +2056,7 @@ def split_cards(cards, base, toe):
         for card in cards:
             copied = {k: (list(v) if k == 'words' else v) for k, v in card.items() if k != 'session'}
             groups[card.get('session', 0)].append(copied)
-        return _rebalance_g10(groups)
+        return _rebalance_g10(groups, bootstrap=bootstrap)
     items = [(i, w) for i, card in enumerate(cards) for w in card.get('words', [])]
     items += [(i, None) for i, card in enumerate(cards) if 'carrier' in card]
     patterns = [card for card in cards if 'pattern' in card]

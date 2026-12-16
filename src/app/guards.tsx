@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react'
-import { Navigate, Outlet, useLocation } from 'react-router'
+import { useState, type ReactNode } from 'react'
+import { Navigate, Outlet, useLocation, useNavigate } from 'react-router'
 import { useAdmin, useDemoTools, useHomeLearningOpen } from '@/hooks/useAdmin'
 import { seasonOverride } from '@/domain/japanSeason'
 import { useAppState } from '@/hooks/useAppState'
 import { kanaPassed, KANA_STAGE_PATH } from '@/domain/kanaGate'
+import { LoginPrompt } from '@/screens/login/LoginPrompt'
 
 export function RequireKana({ children }: { children?: ReactNode }) {
   const { progress } = useAppState()
@@ -61,6 +62,35 @@ export function RequireSignedOut() {
 /** Halaman demo (gerak kucing) hanya untuk mode demo dan admin. */
 export function RequireDemoTools({ children }: { children: ReactNode }) {
   return useDemoTools() ? children : <Navigate to="/" replace />
+}
+
+/**
+ * Tamu non-akun hanya boleh memainkan 1 sesi pelajaran pertama di mana pun (Kana, Paw, Kata, Ulangan, dll.).
+ * Status dibekukan per navigasi supaya sesi pertama tetap boleh menampilkan layar ringkasan sebelum terkunci.
+ */
+function GuestQuotaGate() {
+  const { auth, progress } = useAppState()
+  const admin = useAdmin()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [blocked] = useState(() => !admin && auth.status === 'guest' && progress.guestLessonUsed)
+  if (!blocked || admin || auth.status !== 'guest' || !progress.guestLessonUsed) return <Outlet />
+  const fallback = kanaPassed(progress.kana) ? '/belajar' : '/kana'
+  const returnTo = `${location.pathname}${location.search}`
+  return (
+    <LoginPrompt
+      open
+      required
+      returnTo={returnTo}
+      onClose={() => navigate(fallback, { replace: true })}
+      onLinked={() => navigate(returnTo, { replace: true })}
+    />
+  )
+}
+
+export function RequireGuestQuota() {
+  const location = useLocation()
+  return <GuestQuotaGate key={location.key} />
 }
 
 /** Halaman khusus admin (tabel public.admins). */

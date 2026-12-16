@@ -705,13 +705,16 @@ export function LessonPlayer({
                 {phase === 'checked' && lastCorrect !== null && (
                   <FeedbackPanel
                     correct={lastCorrect}
+                    warn={question.type === 'L05' && !lastCorrect}
                     compact={choiceLocked}
                     title={
                       lastCorrect
                         ? question.type === 'L05'
                           ? t.feedback.sweep
                           : praise
-                        : t.feedback.wrong
+                        : question.type === 'L05'
+                          ? t.feedback.matchSlip
+                          : t.feedback.wrong
                     }
                     detail={feedbackDetail()}
                     leaving={leaving}

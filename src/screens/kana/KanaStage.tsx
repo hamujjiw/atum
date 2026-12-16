@@ -400,7 +400,7 @@ function KanaAttempt({
         const next = [...answers, answer]
         setAnswers(next)
         if (next.length === questions.length)
-          setResult(progressService.recordKanaAttempt(attempt.ids, next))
+          setResult(progressService.recordKanaAttempt(attempt.ids, next, { verification }))
       }}
     />
   )

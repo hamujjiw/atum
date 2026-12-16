@@ -229,6 +229,10 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
       ...(nextCloset === closetNow && user.closet ? {} : { closet: nextCloset }),
     },
     srs: { ...state.srs, items: srsItems },
+    progress: {
+      ...state.progress,
+      guestLessonUsed: state.progress.guestLessonUsed || state.auth.status === 'guest',
+    },
   }
 
   const outcome: Outcome = {
@@ -339,11 +343,19 @@ export function finishPawStep(
 }
 
 export const progressService: ProgressService = {
-  recordKanaAttempt(ids, answers) {
+  recordKanaAttempt(ids, answers, options) {
     const groups = KANA_GROUPS.filter((group) => ids.includes(group.id))
     const state = store.getState()
     const result = gradeKanaAttempt(state.progress.kana, groups, answers)
-    const next = { ...state, progress: { ...state.progress, kana: result.progress } }
+    const consume = !options?.verification && state.auth.status === 'guest'
+    const next = {
+      ...state,
+      progress: {
+        ...state.progress,
+        kana: result.progress,
+        guestLessonUsed: state.progress.guestLessonUsed || consume,
+      },
+    }
     store.replace(kanaPassed(result.progress) ? completeKanaPreparation(next, Date.now()) : next)
     return result.missed
   },
@@ -352,7 +364,14 @@ export const progressService: ProgressService = {
     store.setState((state) => {
       const kana = kanaProgress(state.progress.kana)
       if (kana.marksLesson) return state
-      return { ...state, progress: { ...state.progress, kana: { ...kana, marksLesson: true } } }
+      return {
+        ...state,
+        progress: {
+          ...state.progress,
+          kana: { ...kana, marksLesson: true },
+          guestLessonUsed: state.progress.guestLessonUsed || state.auth.status === 'guest',
+        },
+      }
     })
   },
 
@@ -800,6 +819,7 @@ export const progressService: ProgressService = {
       ...state,
       progress: {
         ...progress,
+        guestLessonUsed: progress.guestLessonUsed || state.auth.status === 'guest',
         lessons: {
           ...progress.lessons,
           [key]: {

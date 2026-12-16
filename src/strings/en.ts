@@ -493,6 +493,7 @@ export const t: Strings = {
     replayMascot: 'Replay cat reaction',
     praise: ['Correct!', 'Nice!', 'Great!', 'Awesome!', 'Yes!', 'Spot on!', 'Sugoi!'],
     sweep: 'Clean sweep!',
+    matchSlip: 'Some pairs were off.',
     wrong: 'Not quite.',
     correctAnswer: 'Correct answer:',
     retryMarker: 'Let’s redo the ones you missed',

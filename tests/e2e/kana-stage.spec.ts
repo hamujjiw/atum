@@ -141,6 +141,7 @@ test('new learner studies a section, then completes the independent kana test', 
   page,
 }) => {
   const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
   delete state.progress.kana
   delete state.user!.settings.arrivals
   await seedAccount(page, state)
@@ -336,13 +337,9 @@ async function onboardWithKana(page: Page, kanaLabel: RegExp) {
   const route = page.getByRole('list', { name: 'Rute belajarmu' })
   await expect(route.getByRole('listitem')).toHaveText([
     /Kana/,
-    /福岡.*N5/,
-    /広島.*N5/,
-    /岡山.*N4/,
-    /神戸.*N4/,
-    /大阪.*N3/,
-    /京都.*N3/,
-    /名古屋.*N3/,
+    /JLPT N5/,
+    /JLPT N4/,
+    /JLPT N3/,
     /Segera hadir.*N2/,
   ])
   await expect(page.getByRole('main').locator('p')).toHaveCount(0)
@@ -387,6 +384,7 @@ test('kana retry screen shows each correction on one line at 375 × 667', async 
 
 test('kana listening questions play their audio on their own', async ({ page }) => {
   const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
   delete state.progress.kana
   delete state.user!.settings.arrivals
   state.user!.settings.autoAudio = true
@@ -559,6 +557,15 @@ test('new learner choosing Hiragana dan katakana can leave the shortcut and pass
   await expect(page).toHaveURL(/\/persiapan-kana\/tes$/)
   await tap(page, 'Belajar kana dulu saja').click()
   await expect(page).toHaveURL(/\/kana$/)
+  // Pengguna tamu dikunci setelah 1 pelajaran (Huruf bertitik); kaitkan akun untuk menguji alur penuh bertitik → tes → Paw 1.
+  await page.evaluate(() => {
+    const raw = localStorage.getItem('atum:v1')
+    if (!raw) return
+    const next = JSON.parse(raw)
+    next.auth = { status: 'linked', provider: 'email' }
+    localStorage.setItem('atum:v1', JSON.stringify(next))
+  })
+  await page.reload()
   await tap(page, 'Tes kana').click()
   await playMarksLesson(page)
   await tap(page, 'Lanjut').click()
@@ -704,6 +711,7 @@ for (const [width, height] of [
   }, info) => {
     await page.setViewportSize({ width, height })
     const state = accountState('new')
+    state.auth = { status: 'linked', provider: 'email' }
     state.progress.kana = { version: 1, passed: {} }
     await seedAccount(page, state)
     await page.goto('/persiapan-kana/bertitik')

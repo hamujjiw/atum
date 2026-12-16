@@ -1,6 +1,5 @@
 import { Mastery } from '@/components/ui/Mastery'
 import { useState, type ReactNode } from 'react'
-import { useNavigate } from 'react-router'
 import { CollectionProgress } from '@/components/app/CollectionProgress'
 import page from '@/components/app/Page.module.css'
 import { CollectionPicker } from '@/components/app/CollectionPicker'
@@ -25,6 +24,7 @@ import { useCourseView } from '@/hooks/useCourseView'
 import { useCollectionCity } from '@/hooks/useCollectionCity'
 import { AidContext, PLACEMENT_AID, useKanjiLearned } from '@/hooks/useReadingAid'
 import { useAdmin, useLearnedView } from '@/hooks/useAdmin'
+import { useGuestGate } from '@/hooks/useGuestGate'
 import { audioService } from '@/services'
 import { citySigns, course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
@@ -50,7 +50,7 @@ function WithReading({ word }: { word: KanjiWord }) {
 /** Tab Huruf bagian Kanji: kanji dari Tahap 2 dan seterusnya, dilatih di dalam kata, belajar 2 per sesi. */
 export function KanjiBoard({ host }: { host: ReactNode }) {
   const isKanjiLearned = useKanjiLearned()
-  const navigate = useNavigate()
+  const { blocked: guestBlocked, go, prompt: guestPrompt } = useGuestGate()
   const { srs, progress } = useLearnedView()
   const view = useCourseView()
   const admin = useAdmin()
@@ -107,6 +107,10 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   }
   const writeNext = open ? nextToWrite(open) : undefined
   const startWriting = () => {
+    if (guestBlocked) {
+      go('/kana', { state: { script: 'kanji' } })
+      return
+    }
     const first = shelf?.kanji.find((item) => level(item.id) > 0) ?? learnedKanji[0]
     if (!first) return
     setOpenKanji(first)
@@ -143,7 +147,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
               label={t.kana.stamped(stamped, total)}
             />
             {upcoming.length > 0 && (
-              <Button block onClick={() => navigate('/pelajari-kana/kanji')}>
+              <Button block onClick={() => go('/pelajari-kana/kanji')}>
                 {t.kana.learnNextKanji(upcoming.length)}
               </Button>
             )}
@@ -152,7 +156,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                 <DrillTile
                   icon="cards"
                   title={t.kana.practiceTitle}
-                  onClick={() => navigate('/latihan-kana/kanji')}
+                  onClick={() => go('/latihan-kana/kanji')}
                 />
               )}
               {learned > 0 && (
@@ -162,13 +166,13 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                 icon="shuffle"
                 title={t.kana.kanjiConfusableTitle}
                 locked={canConfusable ? undefined : t.kana.kanjiConfusableLocked}
-                onClick={() => navigate('/latihan-kana/kanji/mirip')}
+                onClick={() => go('/latihan-kana/kanji/mirip')}
               />
               <DrillTile
                 icon="bolt"
                 title={t.kana.flashTitle}
                 locked={canFlash ? undefined : t.kana.kanjiFlashLocked}
-                onClick={() => navigate('/kana/kilat/kanji')}
+                onClick={() => go('/kana/kilat/kanji')}
               />
             </DrillGrid>
           </>
@@ -320,6 +324,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
           </div>
         )}
       </BottomSheet>
+      {guestPrompt}
     </AidContext>
   )
 }

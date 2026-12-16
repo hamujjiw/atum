@@ -9,6 +9,7 @@ import { useAppState } from '@/hooks/useAppState'
 import { finishPawStep } from '@/services/local/progressService'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
+import { LoginPrompt } from '../login/LoginPrompt'
 import { NotReady } from './NotReady'
 import { PawSummary } from './PawSummary'
 
@@ -48,7 +49,7 @@ export function PawFlow({
   gradeTyped,
 }: PawFlowProps) {
   const navigate = useNavigate()
-  const { progress, srs } = useAppState()
+  const { auth, progress, srs } = useAppState()
   const [params] = useSearchParams()
   // Dari peta, tiap jari memainkan satu langkah lalu kembali ke peta.
   const single = params.has('langkah')
@@ -93,11 +94,13 @@ export function PawFlow({
   const [missed] = useState(() => new Map<number, Card[]>())
   const [attempt, setAttempt] = useState(0)
   const [result, setResult] = useState<{ play: PlayerResult; outcome: Outcome | null }>()
+  const [showLogin, setShowLogin] = useState(false)
   const current = plays[section]
   const step = current?.step
   const planned = current?.session
   if (current && planned && section !== replay && !missed.has(section)) {
-    const earlier = (sessions[current.stepIndex] ?? []).slice(0, current.index)
+    const earlier =
+      admin && params.has('sesi') ? [] : (sessions[current.stepIndex] ?? []).slice(0, current.index)
     missed.set(
       section,
       missedPawCards(earlier, planned, (itemId) => Boolean(srs.items[itemId])),
@@ -119,8 +122,8 @@ export function PawFlow({
   const passedPlays = plays.filter(
     ({ step, index }) => pawSessionsDone(progress, step.key, id) > index,
   ).length
-  const questionTotal = plays.reduce((total, { session }) => total + session.questions.length, 0)
   const exit = () => navigate('/belajar')
+  const guestBlocked = !admin && auth.status === 'guest' && progress.guestLessonUsed
   if (!current || !step || !session) return <NotReady message={mastered} action={next} />
   if (step.key === 'review' && !admin && !pawReviewReady(progress, undefined, id))
     return <NotReady message={copy.wait} />
@@ -140,33 +143,50 @@ export function PawFlow({
         />
       )
     }
+    const advanceNext = () => {
+      if (single) return exit()
+      setSection(section + 1)
+      setAttempt(0)
+      setResult(undefined)
+    }
+    const returnTo = single ? `/pelajaran/${id}?langkah=${step.key}` : `/pelajaran/${id}`
     return (
-      <PawSummary
-        number={Number(id.replace('paw-', ''))}
-        milestone={replay === -1 && step.key === 'palm' && current.index === current.total - 1}
-        play={play}
-        outcome={outcome}
-        questionCount={session.questions.length}
-        learning={{
-          label: title,
-          kind: 'steps',
-          before: replay === -1 ? section : passedPlays,
-          done: replay === -1 ? section + 1 : passedPlays,
-          total: plays.length,
-        }}
-        onContinue={() => {
-          if (single) return exit()
-          setSection(section + 1)
-          setAttempt(0)
-          setResult(undefined)
-        }}
-      />
+      <>
+        <PawSummary
+          number={Number(id.replace('paw-', ''))}
+          milestone={replay === -1 && step.key === 'palm' && current.index === current.total - 1}
+          play={play}
+          outcome={outcome}
+          questionCount={session.questions.length}
+          learning={{
+            label: title,
+            kind: 'steps',
+            before: replay === -1 ? section : passedPlays,
+            done: replay === -1 ? section + 1 : passedPlays,
+            total: plays.length,
+          }}
+          onContinue={() => {
+            if (guestBlocked) {
+              setShowLogin(true)
+              return
+            }
+            advanceNext()
+          }}
+        />
+        <LoginPrompt
+          open={showLogin}
+          required
+          returnTo={returnTo}
+          onClose={exit}
+          onLinked={() => {
+            setShowLogin(false)
+            advanceNext()
+          }}
+        />
+      </>
     )
   }
 
-  const completedQuestions = plays
-    .slice(0, section)
-    .reduce((total, { session }) => total + session.questions.length, 0)
   return (
     <LessonPlayer
       key={`${step.key}:${current.index}:${attempt}`}
@@ -177,14 +197,6 @@ export function PawFlow({
       interleaveCards
       centerExercises
       label={title}
-      progressRange={
-        single
-          ? undefined
-          : [
-              completedQuestions / questionTotal,
-              (completedQuestions + session.questions.length) / questionTotal,
-            ]
-      }
       retryMistakes={step.key !== 'palm' && step.key !== 'review'}
       gradeTyped={(question, value) => gradeTyped(current.stepIndex, question, value)}
       onExit={exit}

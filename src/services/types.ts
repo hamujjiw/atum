@@ -396,7 +396,11 @@ export interface ReportService {
 }
 
 export interface ProgressService {
-  recordKanaAttempt(groups: readonly KanaGroupId[], answers: readonly string[]): KanaGroupId[]
+  recordKanaAttempt(
+    groups: readonly KanaGroupId[],
+    answers: readonly string[],
+    options?: { verification?: boolean },
+  ): KanaGroupId[]
   /** Pelajaran "Huruf bertitik" selesai (aturan ゛ ゜, sebelum tes kana). */
   completeMarksLesson(): void
   chooseKanaStart(): void
