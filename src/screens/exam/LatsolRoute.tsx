@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
+import { FeedNote } from '@/components/app/FeedNote'
 import { JpPhrases } from '@/components/exam/JpPhrases'
 import exam from '@/components/exam/ExamMode.module.css'
 import { HintText } from '@/components/exercises/HintText'
@@ -356,7 +357,9 @@ function LatsolResult({
 }) {
   const missed = questions.filter((question, index) => answers[index] !== question.answer)
   const total = questions.length
-  const pct = total > 0 ? Math.round((correct / total) * 100) : 0
+  const ratio = total > 0 ? correct / total : 0
+  const pct = Math.round(ratio * 100)
+  const showSupport = ratio >= 0.7
   return (
     <section className={cx(exam.center, styles.result)} aria-labelledby="latsol-score">
       <div className={styles.hero}>
@@ -417,13 +420,16 @@ function LatsolResult({
           </ol>
         </div>
       )}
-      <div className={styles.actions}>
-        <Button block onClick={onAgain}>
-          {t.latsol.again}
-        </Button>
-        <Button block variant="secondary" onClick={onBack}>
-          {t.latsol.back}
-        </Button>
+      <div className={styles.footer}>
+        <div className={styles.actions}>
+          <Button block onClick={onAgain}>
+            {t.latsol.again}
+          </Button>
+          <Button block variant="secondary" onClick={onBack}>
+            {t.latsol.back}
+          </Button>
+        </div>
+        {showSupport && <FeedNote source="latsol" text={t.feed.latsolSupport} />}
       </div>
     </section>
   )

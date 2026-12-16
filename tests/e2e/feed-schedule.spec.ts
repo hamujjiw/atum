@@ -208,3 +208,53 @@ test('Feed schedule: seven full days between prompts, no backlog, no lifetime op
   expect(feedPromptDue({ handled: [], pendingAt: now }, now + day)).toBe(false)
   expect(feedPromptDue({ handled: [], pendingAt: now + 1 }, now)).toBe(false)
 })
+
+test('Feed schedule: streak 14 & 30, half-city midpoint Paws, and JLPT simulations trigger milestones', () => {
+  const before = learner()
+
+  // Streak 14 dan 30 hari terpisah dari streak 7 hari.
+  const s14 = structuredClone(before)
+  s14.user!.stats.streakLongest = 14
+  expect(feedMilestones(s14, course)).toEqual(
+    expect.arrayContaining(['streak-seven', 'streak-fourteen']),
+  )
+  expect(feedMilestones(s14, course)).not.toContain('streak-thirty')
+
+  const s30 = structuredClone(s14)
+  s30.user!.stats.streakLongest = 30
+  const queued30 = recordFeedMilestones(s14, s30, course, now)
+  expect(queued30.user!.settings.feedPrompt?.handled).toEqual(['streak-thirty'])
+  expect(feedPromptDue(queued30.user!.settings.feedPrompt, now)).toBe(true)
+
+  // Pertengahan kota (Paw ke-12 tiap kota Paw): butuh bukti palm, bukan sekadar step one.
+  for (const [city, pawId] of [
+    ['fukuoka', 'paw-12'],
+    ['hiroshima', 'paw-36'],
+    ['okayama', 'paw-60'],
+    ['kobe', 'paw-84'],
+    ['osaka', 'paw-108'],
+    ['kyoto', 'paw-132'],
+    ['nagoya', 'paw-156'],
+  ] as const) {
+    const partial = structuredClone(before)
+    partial.progress.lessons[`${pawId}:one`] = completed
+    expect(feedMilestones(partial, course)).not.toContain(`half-city:${city}`)
+
+    const halfDone = structuredClone(partial)
+    halfDone.progress.lessons[`${pawId}:palm`] = completed
+    const queuedHalf = recordFeedMilestones(partial, halfDone, course, now)
+    expect(queuedHalf.user!.settings.feedPrompt?.handled).toEqual([`half-city:${city}`])
+  }
+
+  // Kelulusan simulasi JLPT N5-N2: hanya status completed yang memicu sim:<level>.
+  for (const level of ['n5', 'n4', 'n3', 'n2'] as const) {
+    const inProgress = structuredClone(before)
+    inProgress.progress.units[`jlpt-${level}`] = { status: 'inProgress' }
+    expect(feedMilestones(inProgress, course)).not.toContain(`sim:${level}`)
+
+    const passed = structuredClone(inProgress)
+    passed.progress.units[`jlpt-${level}`] = { status: 'completed' }
+    const queuedSim = recordFeedMilestones(inProgress, passed, course, now)
+    expect(queuedSim.user!.settings.feedPrompt?.handled).toEqual([`sim:${level}`])
+  }
+})

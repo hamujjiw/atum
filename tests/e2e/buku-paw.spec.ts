@@ -112,6 +112,32 @@ test('halaman unduh Buku Paw: tamu melihat ajakan masuk, pengguna masuk bisa und
   expect(pdfDoc.getPageCount()).toBe(8)
 
   await expect(page.getByText('Sudah diunduh', { exact: true }).first()).toBeVisible()
+
+  // Setelah unduh PDF, tampil kartu terima kasih lembut yang bisa ditutup dan tidak menghalangi unduhan berikutnya.
+  const feedBanner = page.locator('[data-feed-note="buku-paw"]')
+  await expect(feedBanner).toBeVisible()
+  await expect(feedBanner).toContainText('Buku Paw gratis untuk semua')
+  await expectNoHorizontalScroll(page)
+
+  // Klik tombol Feed Atum di banner mengarah ke /feed-atum dan tombol Kembali pulang ke /buku-paw.
+  await feedBanner.getByRole('button', { name: 'Feed Atum', exact: true }).click()
+  await expect(page).toHaveURL('/feed-atum')
+  await page.getByRole('button', { name: 'Kembali', exact: true }).click()
+  await expect(page).toHaveURL('/buku-paw')
+
+  // Unduh lagi memunculkan banner sekali per kunjungan; setelah ditutup tidak muncul lagi walau unduh PDF lain.
+  const secondDownloadBtn = page.getByRole('button', { name: 'Unduh PDF', exact: true }).first()
+  const [download2] = await Promise.all([page.waitForEvent('download'), secondDownloadBtn.click()])
+  expect(download2.suggestedFilename()).toBe('atum-paw-02.pdf')
+  await expect(feedBanner).toBeVisible()
+  await feedBanner.getByRole('button', { name: 'Tutup', exact: true }).click()
+  await expect(feedBanner).toHaveCount(0)
+
+  const thirdDownloadBtn = page.getByRole('button', { name: 'Unduh PDF', exact: true }).first()
+  const [download3] = await Promise.all([page.waitForEvent('download'), thirdDownloadBtn.click()])
+  expect(download3.suggestedFilename()).toBe('atum-paw-03.pdf')
+  await expect(feedBanner).toHaveCount(0)
+
   await page.reload()
   await expect(page.getByText('Sudah diunduh', { exact: true }).first()).toBeVisible()
 })

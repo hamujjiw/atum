@@ -1,5 +1,6 @@
 import { CitySignPicker } from '@/components/app/CitySignPicker'
 import pickerStyles from '@/components/app/CollectionPicker.module.css'
+import { FeedNote } from '@/components/app/FeedNote'
 import { FeedSoon } from '@/components/app/FeedSoon'
 import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
@@ -95,6 +96,7 @@ export function BukuPawScreen() {
   const [downloaded, setDownloaded] = useState<Set<string>>(() => readDownloadedBukuPaws())
   const [busyId, setBusyId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [feedBanner, setFeedBanner] = useState<'idle' | 'open' | 'dismissed'>('idle')
 
   const locale = localeService.locale
 
@@ -106,6 +108,7 @@ export function BukuPawScreen() {
       const label = watermarkText(user?.displayName, user?.email)
       await downloadBukuPawPdf(pawId, label)
       setDownloaded(markBukuPawDownloaded(pawId))
+      setFeedBanner((current) => (current === 'idle' ? 'open' : current))
       void reportService.recordBukuPawDownload(pawId)
     } catch {
       setError(t.bukuPaw.downloadError)
@@ -183,6 +186,14 @@ export function BukuPawScreen() {
           <p className={styles.error} role="alert">
             {error}
           </p>
+        )}
+
+        {feedBanner === 'open' && (
+          <FeedNote
+            source="buku-paw"
+            text={t.bukuPaw.downloadFeed}
+            onDismiss={() => setFeedBanner('dismissed')}
+          />
         )}
 
         {groups.map((group) => (

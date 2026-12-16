@@ -1,0 +1,73 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3);
+  border: 1.5px solid var(--color-done-border);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--color-done-soft) 58%, var(--color-surface));
+  color: var(--color-text);
+  animation: feed-note-in var(--duration-base) var(--ease-out);
+}
+
+@keyframes feed-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--color-done-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-streak-text);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding-top: 2px;
+  color: var(--color-text-2);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+}
+
+.close {
+  flex: none;
+  margin: -8px -8px -8px 0;
+}
+
+.actions {
+  display: flex;
+  padding-inline-start: calc(32px + var(--space-2));
+}
+
+.btn {
+  min-height: var(--tap-min);
+  padding: var(--space-1) var(--space-4);
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--type-caption-leading);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}

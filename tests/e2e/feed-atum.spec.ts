@@ -397,6 +397,20 @@ for (const viewport of [
       })
       await expect(action).toBeVisible()
       await expect(
+        page.getByText(lang === 'id' ? '100% gratis · tanpa iklan' : '100% free · no ads', {
+          exact: true,
+        }),
+      ).toBeVisible()
+      for (const item of lang === 'id'
+        ? ['Server & suara asli Jepang', 'Buku Paw PDF cetak gratis', 'Pengembangan JLPT N1']
+        : [
+            'Servers & native Japanese audio',
+            'Free printable Buku Paw PDFs',
+            'JLPT N1 development',
+          ]) {
+        await expect(page.getByText(item, { exact: true })).toBeVisible()
+      }
+      await expect(
         page.getByText(
           lang === 'id' ? 'Sukarela. Belajar tetap gratis.' : 'Optional. Learning stays free.',
         ),

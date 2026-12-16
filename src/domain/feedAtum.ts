@@ -2,12 +2,13 @@ import { citiesOf, cityStages, HIDDEN_CITIES } from './city'
 import type { Course } from './content'
 import { kanaPassed } from './kanaGate'
 import { pawEvidence } from './paw01'
-import { isPawMapCity, pawCityExamId } from './pawMap'
+import { isPawMapCity, pawCityExamId, pawsOfCity } from './pawMap'
 import type { AppState } from '@/services/types'
 import kanaJson from '../../content/kana.json' with { type: 'json' }
 
 export const SAWERIA_URL = 'https://saweria.co/atumpet'
 export const FEED_COOLDOWN = 7 * 24 * 60 * 60 * 1000
+const SIMULATION_MILESTONE_LEVELS = ['n5', 'n4', 'n3', 'n2'] as const
 const PENDING_LIFETIME = 24 * 60 * 60 * 1000
 const KANA_ROWS = [kanaJson.hira, kanaJson.kata].flatMap((table) =>
   [...table.gojuon, ...table.dakuten, ...table.yoon].map((row) =>
@@ -54,6 +55,14 @@ export function feedMilestones(state: AppState, course: Course): string[] {
   if (pawEvidence(progress, 'palm', 'paw-05')) milestones.push('paw-five')
   for (const city of citiesOf(course)) {
     if (HIDDEN_CITIES.includes(city.id)) continue
+    if (isPawMapCity(city.id)) {
+      const midpoint = [...pawsOfCity(city.id)].sort(
+        (a, b) => Number(a.id.slice('paw-'.length)) - Number(b.id.slice('paw-'.length)),
+      )[11]
+      if (midpoint && pawEvidence(progress, 'palm', midpoint.id)) {
+        milestones.push(`half-city:${city.id}`)
+      }
+    }
     const stages = cityStages(course, city.id)
     const complete = isPawMapCity(city.id)
       ? progress.units[pawCityExamId(city.id)]?.status === 'completed'
@@ -61,7 +70,14 @@ export function feedMilestones(state: AppState, course: Course): string[] {
         stages.every((stage) => stage.exam && progress.units[stage.exam.id]?.status === 'completed')
     if (complete) milestones.push(`city:${city.id}`)
   }
+  for (const level of SIMULATION_MILESTONE_LEVELS) {
+    if (progress.units[`jlpt-${level}`]?.status === 'completed') {
+      milestones.push(`sim:${level}`)
+    }
+  }
   if (user.stats.streakLongest >= 7) milestones.push('streak-seven')
+  if (user.stats.streakLongest >= 14) milestones.push('streak-fourteen')
+  if (user.stats.streakLongest >= 30) milestones.push('streak-thirty')
   return milestones
 }
 

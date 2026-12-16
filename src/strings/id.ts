@@ -31,12 +31,16 @@ export const t = {
     entry: 'Beri atum semangat',
     heading: 'Temani atum tumbuh',
     body: 'Dukunganmu bantu hadirkan materi baru.',
+    freeBadge: '100% gratis · tanpa iklan',
+    purposes: ['Server & suara asli Jepang', 'Buku Paw PDF cetak gratis', 'Pengembangan JLPT N1'],
     action: 'Feed lewat Saweria',
     optional: 'Sukarela. Belajar tetap gratis.',
     promptTitle: 'Suka belajar bareng atum?',
     promptBody: 'Yuk, dukung atum dengan seporsi semangat.',
     later: 'Nanti aja',
     soonInvite: 'Mau ini cepat hadir? Yuk, bantu atum.',
+    examSupport: 'Selamat lulus! Kalau terbantu, yuk bantu atum tetap gratis untuk semua.',
+    latsolSupport: 'Skor mantap! Kalau latihan ini membantu, yuk dukung atum tetap gratis.',
   },
   feedbackAsk: {
     title: 'Ada saran buat atum?',
@@ -1478,6 +1482,7 @@ export const t = {
     soon: 'Segera',
     listenLink: 'Dengar audio',
     downloadError: 'Gagal menyiapkan PDF. Coba lagi sebentar.',
+    downloadFeed: 'Buku Paw gratis untuk semua. Kalau terbantu, traktir atum lewat Feed Atum.',
     listenTitle: (paw: number) => `Audio Buku Paw ${paw}`,
     listenIntro: 'Ketuk tombol suara untuk mendengar pelafalan kata dan kalimat bab ini.',
     listenNav: {
@@ -2683,6 +2688,11 @@ export const t = {
     back: 'Kembali',
     next: 'Lanjut',
     finish: 'Mulai belajar',
+    installStep: {
+      title: 'Pasang di layar utama',
+      body: 'Buka atum langsung dari layar utama seperti aplikasi, lebih cepat dan lega.',
+      action: 'Pasang sekarang',
+    },
     steps: [
       {
         title: 'Jejak Paw & Kafe',

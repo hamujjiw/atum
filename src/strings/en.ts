@@ -14,12 +14,20 @@ export const t: Strings = {
     entry: 'Give atum a little boost',
     heading: 'Help atum grow',
     body: 'Your support helps bring new lessons.',
+    freeBadge: '100% free · no ads',
+    purposes: [
+      'Servers & native Japanese audio',
+      'Free printable Buku Paw PDFs',
+      'JLPT N1 development',
+    ],
     action: 'Feed via Saweria',
     optional: 'Optional. Learning stays free.',
     promptTitle: 'Enjoy learning with atum?',
     promptBody: 'Give atum a little boost to keep growing.',
     later: 'Maybe later',
     soonInvite: 'Want this sooner? Help atum out.',
+    examSupport: 'Congrats on passing! If atum helped, help keep it free for everyone.',
+    latsolSupport: 'Great score! If this drill helped, help keep atum free.',
   },
   feedbackAsk: {
     title: 'Got feedback for atum?',
@@ -1450,6 +1458,7 @@ export const t: Strings = {
     soon: 'Soon',
     listenLink: 'Listen',
     downloadError: 'Could not prepare the PDF. Please try again.',
+    downloadFeed: 'Paw Books are free for everyone. If they help, treat atum via Feed Atum.',
     listenTitle: (paw: number) => `Paw ${paw} Book Audio`,
     listenIntro: 'Tap a play button to hear the words and sentences in this chapter.',
     listenNav: {
@@ -2651,6 +2660,11 @@ export const t: Strings = {
     back: 'Back',
     next: 'Next',
     finish: 'Start learning',
+    installStep: {
+      title: 'Add to home screen',
+      body: 'Open atum straight from your home screen like an app for faster, fuller study.',
+      action: 'Install now',
+    },
     steps: [
       {
         title: 'Paw Trail & Cafe',

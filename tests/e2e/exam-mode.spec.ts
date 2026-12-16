@@ -1,6 +1,9 @@
 import { expect, test, type Page } from './base.ts'
+import { expectNoHorizontalScroll } from './helpers.ts'
 import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
 import { CLOSET_VERSION, emptyCloset } from '../../src/domain/closet.ts'
+import { simulationSections, type SimulationContent } from '../../src/domain/examMode.ts'
+import simN5Json from '../../content/simulasi-n5.json' with { type: 'json' }
 import { fakeSupabase } from './fakeSupabase.ts'
 import { passedKana } from './accounts.ts'
 
@@ -361,4 +364,43 @@ test('ujian: waktu habis menutup bagian dan soal yang belum dijawab dihitung', a
   await expect(page.getByRole('heading', { name: 'Hasil simulasi N5' })).toBeVisible()
   await expect(page.getByText('0/20', { exact: true })).toBeVisible()
   await expect(page.getByText(/dilewati/).first()).toBeVisible()
+  await expect(page.locator('[data-feed-note="exam"]')).toHaveCount(0)
+})
+
+test('ujian: lulus simulasi JLPT N5 menampilkan kartu dukungan Feed Atum yang sopan', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await signIn(page, true)
+  const sections = simulationSections(simN5Json as unknown as SimulationContent, 0)
+  await page.goto('/ujian/simulasi-n5')
+
+  for (const [partIndex, section] of sections.entries()) {
+    await page.getByRole('button', { name: `Mulai bagian ${partIndex + 1}` }).click()
+    for (let index = 0; index < section.questions.length; index += 1) {
+      const q = section.questions[index]!
+      const last = index === section.questions.length - 1
+      await page.getByRole('group').getByRole('button').nth(q.answer).click()
+      if (section.id === 'mendengar') {
+        await page.getByRole('button', { name: last ? 'Selesaikan bagian' : 'Berikutnya' }).click()
+      } else {
+        await page
+          .getByRole('button', { name: last ? 'Cek bagian' : 'Berikutnya' })
+          .first()
+          .click()
+      }
+    }
+    if (section.id !== 'mendengar') {
+      await page.getByRole('button', { name: 'Selesaikan bagian' }).click()
+      await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    }
+  }
+
+  await expect(page.getByRole('heading', { name: 'Hasil simulasi N5' })).toBeVisible()
+  await expect(page.getByText('Lulus', { exact: true })).toBeVisible()
+  const supportCard = page.locator('[data-feed-note="exam"]')
+  await expect(supportCard).toBeVisible()
+  await expectNoHorizontalScroll(page)
+  await supportCard.getByRole('button', { name: 'Feed Atum', exact: true }).click()
+  await expect(page).toHaveURL('/feed-atum')
 })

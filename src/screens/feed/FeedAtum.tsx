@@ -57,6 +57,8 @@ export function FeedCat({ small = false }: { small?: boolean }) {
   )
 }
 
+const purposeIcons = ['volume', 'book', 'trophy'] as const
+
 export function FeedAtum() {
   const navigate = useNavigate()
   const fromPreview = Boolean(
@@ -79,6 +81,22 @@ export function FeedAtum() {
           <h2 className={page.title}>{t.feed.heading}</h2>
           <p className={styles.body}>{t.feed.body}</p>
         </div>
+        <section className={styles.purpose} aria-label={t.feed.freeBadge} data-feed-purpose="">
+          <span className={styles.freeBadge}>
+            <Icon name="check" size={13} strokeWidth={3} />
+            {t.feed.freeBadge}
+          </span>
+          <ul className={styles.purposeList}>
+            {t.feed.purposes.map((label, index) => (
+              <li key={label} className={styles.purposeItem}>
+                <span className={styles.purposeIcon} aria-hidden="true">
+                  <Icon name={purposeIcons[index] ?? 'check'} size={15} />
+                </span>
+                <span>{label}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
         <div className={styles.actions}>
           <Button block onClick={() => window.location.assign(SAWERIA_URL)}>
             {t.feed.action}

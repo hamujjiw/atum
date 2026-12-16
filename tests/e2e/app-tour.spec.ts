@@ -270,3 +270,119 @@ test('rute belajarmu: muat tanpa gulir di 360x640 & 375x660 dengan kota dan Atum
     expect(fits).toEqual({ widthOk: true, heightOk: true })
   }
 })
+
+test('tur pengenalan: langkah terakhir Pasang di layar utama muncul saat beforeinstallprompt dan memicu pasang', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await seedAccount(page, firstTimeState(true))
+  await page.goto('/belajar')
+
+  await expect(page.getByRole('dialog', { name: ID_STEPS[0].title })).toBeVisible()
+
+  await page.evaluate(() => {
+    const win = window as Window & { __tourInstallPrompts?: number }
+    win.__tourInstallPrompts = 0
+    const event = new Event('beforeinstallprompt', { cancelable: true }) as Event & {
+      prompt: () => Promise<void>
+      userChoice: Promise<{ outcome: 'accepted'; platform: string }>
+    }
+    event.prompt = async () => {
+      win.__tourInstallPrompts = (win.__tourInstallPrompts ?? 0) + 1
+    }
+    event.userChoice = Promise.resolve({ outcome: 'accepted', platform: 'web' })
+    window.dispatchEvent(event)
+  })
+
+  for (let index = 0; index < ID_STEPS.length; index += 1) {
+    const step = ID_STEPS[index]!
+    const card = page.getByRole('dialog', { name: step.title })
+    await expect(card).toBeVisible()
+    await expect(card.getByText(`${index + 1} / 7`, { exact: true })).toBeVisible()
+    await card.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  }
+
+  const installCard = page.getByRole('dialog', { name: 'Pasang di layar utama' })
+  await expect(installCard).toBeVisible()
+  await expect(installCard.getByText('7 / 7', { exact: true })).toBeVisible()
+  await expect(page.locator('[data-tour-spotlight]')).toHaveCount(0)
+  await expectCardFitsViewport(page, 375, 660)
+  await expect(
+    installCard.getByRole('button', { name: 'Mulai belajar', exact: true }),
+  ).toBeVisible()
+
+  await installCard.getByRole('button', { name: 'Pasang sekarang', exact: true }).click()
+  expect(
+    await page.evaluate(
+      () => (window as Window & { __tourInstallPrompts?: number }).__tourInstallPrompts,
+    ),
+  ).toBe(1)
+  await expect(page.locator('[data-tour-card]')).toHaveCount(0)
+  expect(await tourSeen(page)).toBe(true)
+})
+
+test('tur pengenalan: Safari iOS menampilkan langkah Pasang di layar utama di /belajar & /kana dan membuka InstallSheet', async ({
+  browser,
+}) => {
+  const iosUA =
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
+
+  // 1. Tur /belajar (7 langkah) -> klik Pasang sekarang membuka InstallSheet lalu menutup tur.
+  const homeContext = await browser.newContext({
+    viewport: { width: 375, height: 660 },
+    userAgent: iosUA,
+  })
+  const homePage = await homeContext.newPage()
+  await homePage.addInitScript(() => localStorage.setItem('atum:lang', 'id'))
+  await seedAccount(homePage, firstTimeState(true))
+  await homePage.goto('/belajar')
+
+  for (let index = 0; index < ID_STEPS.length; index += 1) {
+    const card = homePage.getByRole('dialog', { name: ID_STEPS[index]!.title })
+    await expect(card).toBeVisible()
+    await expect(card.getByText(`${index + 1} / 7`, { exact: true })).toBeVisible()
+    await card.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  }
+
+  const installCard = homePage.getByRole('dialog', { name: 'Pasang di layar utama' })
+  await expect(installCard).toBeVisible()
+  await expect(installCard.getByText('7 / 7', { exact: true })).toBeVisible()
+  await expect(homePage.locator('[data-tour-spotlight]')).toHaveCount(0)
+  await expectCardFitsViewport(homePage, 375, 660)
+
+  await installCard.getByRole('button', { name: 'Pasang sekarang', exact: true }).click()
+  const sheet = homePage.getByRole('dialog', { name: 'Pasang atum di iPhone' })
+  await expect(sheet).toBeVisible()
+  await expect(sheet).toContainText('Tambah ke Layar Utama')
+  await sheet.getByRole('button', { name: 'Mengerti', exact: true }).click()
+  await expect(sheet).toBeHidden()
+  await expect(homePage.locator('[data-tour-card]')).toHaveCount(0)
+  expect(await tourSeen(homePage)).toBe(true)
+  await homeContext.close()
+
+  // 2. Tur /kana (6 langkah) -> Mulai belajar langsung selesai tanpa wajib pasang.
+  const kanaContext = await browser.newContext({
+    viewport: { width: 375, height: 660 },
+    userAgent: iosUA,
+  })
+  const kanaPage = await kanaContext.newPage()
+  await kanaPage.addInitScript(() => localStorage.setItem('atum:lang', 'id'))
+  await seedAccount(kanaPage, firstTimeState(true, false))
+  await kanaPage.goto('/kana')
+
+  for (let index = 0; index < KANA_STEPS.length; index += 1) {
+    const card = kanaPage.getByRole('dialog', { name: KANA_STEPS[index]!.title })
+    await expect(card).toBeVisible()
+    await expect(card.getByText(`${index + 1} / 6`, { exact: true })).toBeVisible()
+    await card.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  }
+
+  const kanaInstall = kanaPage.getByRole('dialog', { name: 'Pasang di layar utama' })
+  await expect(kanaInstall).toBeVisible()
+  await expect(kanaInstall.getByText('6 / 6', { exact: true })).toBeVisible()
+  await expectCardFitsViewport(kanaPage, 375, 660)
+  await kanaInstall.getByRole('button', { name: 'Mulai belajar', exact: true }).click()
+  await expect(kanaPage.locator('[data-tour-card]')).toHaveCount(0)
+  expect(await tourSeen(kanaPage)).toBe(true)
+  await kanaContext.close()
+})

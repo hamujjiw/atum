@@ -10,11 +10,11 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-6);
+  gap: var(--space-5);
   width: 100%;
   max-width: var(--layout-max-width);
   margin-inline: auto;
-  padding: var(--space-6) var(--space-5);
+  padding: var(--space-5) var(--space-5);
   text-align: center;
 }
 
@@ -30,8 +30,8 @@
 }
 
 .cat {
-  width: 220px;
-  height: 220px;
+  width: 196px;
+  height: 196px;
 }
 
 .smallCat {
@@ -121,13 +121,74 @@
 .actions {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
   width: 100%;
+}
+
+.copy {
+  gap: var(--space-1);
 }
 
 .body {
   color: var(--color-text-2);
   text-wrap: balance;
+}
+
+.purpose {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  text-align: left;
+}
+
+.freeBadge {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  gap: 5px;
+  padding: 3px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-success-soft);
+  color: var(--color-success-strong);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
+.purposeList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.purposeItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+}
+
+.purposeIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-small);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
 }
 
 .entry {
@@ -173,13 +234,27 @@
 
 @media (max-height: 680px) {
   .content {
-    gap: var(--space-5);
-    padding-block: var(--space-4);
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
   }
 
   .content > .cat {
-    width: 180px;
-    height: 180px;
+    width: 144px;
+    height: 144px;
+  }
+
+  .purpose {
+    gap: var(--space-2);
+    padding: 10px var(--space-3);
+  }
+
+  .purposeList {
+    gap: 6px;
+  }
+
+  .purposeIcon {
+    width: 24px;
+    height: 24px;
   }
 }
 
@@ -191,6 +266,6 @@
   .content {
     flex: 0;
     margin-block: auto;
-    padding-block: var(--space-8);
+    padding-block: var(--space-6);
   }
 }

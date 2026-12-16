@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
+import { FeedNote } from '@/components/app/FeedNote'
 import { BottomSheet, Button, Cat, ChoiceButton, Icon, IconButton, Modal } from '@/components/ui'
 import {
   choose,
@@ -876,31 +877,36 @@ export function ExamMode({
             )}
           </ol>
         )}
-        <div className={styles.pair}>
-          {sample ? (
-            <Button variant="secondary" onClick={() => setReview((open) => !open)}>
-              {review ? t.exam.hideAnswers : t.exam.showAnswers}
-            </Button>
-          ) : !shareable ? null : (
-            <Button
-              variant="secondary"
-              icon={<Icon name="download" size={20} />}
-              aria-label={t.exam.shareCard}
-              onClick={() =>
-                void shareResultCard({
-                  title: resultTitle ?? t.exam.shareTitle,
-                  ratio: verdict.ratio,
-                  passed: verdict.passed,
-                  scores,
-                  label: (id) => t.exam.sections[id],
-                  cat: document.querySelector('[data-share-cat] svg'),
-                })
-              }
-            >
-              {t.exam.shareShort}
-            </Button>
+        <div className={styles.resultFooter}>
+          <div className={styles.pair}>
+            {sample ? (
+              <Button variant="secondary" onClick={() => setReview((open) => !open)}>
+                {review ? t.exam.hideAnswers : t.exam.showAnswers}
+              </Button>
+            ) : !shareable ? null : (
+              <Button
+                variant="secondary"
+                icon={<Icon name="download" size={20} />}
+                aria-label={t.exam.shareCard}
+                onClick={() =>
+                  void shareResultCard({
+                    title: resultTitle ?? t.exam.shareTitle,
+                    ratio: verdict.ratio,
+                    passed: verdict.passed,
+                    scores,
+                    label: (id) => t.exam.sections[id],
+                    cat: document.querySelector('[data-share-cat] svg'),
+                  })
+                }
+              >
+                {t.exam.shareShort}
+              </Button>
+            )}
+            <Button onClick={onExit}>{t.exam.done}</Button>
+          </div>
+          {!sample && verdict.passed && shareable && (
+            <FeedNote source="exam" text={t.feed.examSupport} />
           )}
-          <Button onClick={onExit}>{t.exam.done}</Button>
         </div>
       </section>
     )
