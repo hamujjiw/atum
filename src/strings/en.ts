@@ -91,7 +91,7 @@ export const t: Strings = {
   app: {
     name: 'atum',
     tagline: 'まいにち、すこしずつ',
-    description: 'Learn Japanese from zero to JLPT N3, a little every day.',
+    description: 'Learn Japanese from zero to JLPT N2, a little every day.',
   },
 
   report: {
@@ -189,7 +189,7 @@ export const t: Strings = {
     slides: [
       {
         title: 'Hi, this is atum!',
-        body: 'Learn Japanese from zero up to JLPT N3.',
+        body: 'Learn Japanese from zero up to JLPT N2.',
       },
       {
         title: 'A little, every day',
@@ -197,7 +197,7 @@ export const t: Strings = {
       },
       {
         title: 'Follow the paw prints',
-        body: 'Each Paw is one real situation. Sentence patterns build up slowly from N5 to N3.',
+        body: 'Each Paw is one real situation. Sentence patterns build up slowly from N5 to N2.',
       },
       {
         title: 'Someone to keep you company',
@@ -212,7 +212,7 @@ export const t: Strings = {
   onboarding: {
     step: (current: number, total: number) => `Step ${current} of ${total}`,
     reasonTitle: 'Why are you learning Japanese?',
-    jlpt: 'Follows JLPT N5 to N3',
+    jlpt: 'Follows JLPT N5 to N2',
     reasons: {
       budaya: 'Culture and entertainment',
       kerja: 'Working or interning in Japan',
@@ -660,6 +660,8 @@ export const t: Strings = {
       osaka: 'Osaka',
       kyoto: 'Kyoto',
       nagoya: 'Nagoya',
+      yokohama: 'Yokohama',
+      tokyo: 'Tokyo',
     } as Record<string, string>,
     sheet: (n: number, total: number) => `Page ${n} of ${total}`,
     sheetDot: (n: number) => `Go to page ${n}`,
@@ -1020,6 +1022,34 @@ export const t: Strings = {
       'Inuyama',
       'Leaving Nagoya',
     ],
+    yokohamaPawStages: [
+      'Port of Yokohama',
+      'Chinatown & Red Brick',
+      'Art & business',
+      'Markets & teamwork',
+      'Results & economy',
+      'Yamashita Park',
+      'Bay coast & weather',
+      'Hopes & history',
+      'Lifestyle & meetings',
+      'Railways & service',
+      'Media & festival',
+      'Bound for Tokyo',
+    ],
+    tokyoPawStages: [
+      'Arriving in Tokyo',
+      'Shibuya & Asakusa',
+      'Tradition & Akihabara',
+      'Marunouchi',
+      'Decisions & law',
+      'Nature & science',
+      'Campus & research',
+      'Literature & daily life',
+      'Public rules',
+      'Critical opinions',
+      'Changing eras',
+      'Peak of Tokyo',
+    ],
     unitBarKicker: (stage: number, code: string) => `Stage ${stage} · Unit ${code}`,
     unitBarGuide: (code: string) => `Open the unit ${code} guide`,
     jumpToCurrent: 'Back to your lesson',
@@ -1234,7 +1264,7 @@ export const t: Strings = {
       `${date}, ${kind}, ${score}%, ${passed ? 'passed' : 'not passed yet'}`,
     lockedLabel: 'Locked',
     jlptTitle: 'JLPT',
-    jlptMeta: 'N5 to N3',
+    jlptMeta: 'N5 to N2',
     jlptOpen: 'Choose a level',
     jlptLevelLabel: 'JLPT level',
     jlptSoon: (level: string) => `${level} simulation is coming soon.`,
@@ -1779,6 +1809,11 @@ export const t: Strings = {
       requirement: 'Pass an official N3 simulation attempt',
       earned: 'You passed the N3 simulation!',
     },
+    'lulus-simulasi-n2': {
+      name: 'N2 Simulation Pass',
+      requirement: 'Pass an official N2 simulation attempt',
+      earned: 'You passed the N2 simulation!',
+    },
   },
 
   words: {
@@ -2075,7 +2110,7 @@ export const t: Strings = {
     title: 'About atum',
     whatTitle: 'What is atum',
     whatBody: [
-      'atum is a web app for learning Japanese following JLPT N5 to N3 levels, available in Indonesian and English.',
+      'atum is a web app for learning Japanese following JLPT N5 to N2 levels, available in Indonesian and English.',
       'Learn characters, words, and sentence patterns through short sessions with Atum, Miko, Ace, and Mochi.',
     ],
     howTitle: 'How it works',
@@ -2099,7 +2134,7 @@ export const t: Strings = {
     ],
     curriculumTitle: 'How the lessons are ordered',
     curriculumBody: [
-      'Learn hiragana and katakana before starting the Paw path. Material starts at N5 in Fukuoka and Hiroshima, continues to N4 in Okayama and Kobe, then N3 in Osaka, Kyoto, and Nagoya, with practice and exams along the way.',
+      'Learn hiragana and katakana before starting the Paw path. Material starts at N5 in Fukuoka and Hiroshima, continues to N4 in Okayama and Kobe, N3 in Osaka, Kyoto, and Nagoya, then N2 in Yokohama and Tokyo, with practice and exams along the way.',
       'Use familiar words and patterns again in chats, stories, and Tegami letters. The material and exercises are written by the atum team.',
     ],
     freeTitle: 'Completely free',

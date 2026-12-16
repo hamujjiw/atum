@@ -165,8 +165,56 @@ import paw165 from '../../content/paw-165.json' with { type: 'json' }
 import paw166 from '../../content/paw-166.json' with { type: 'json' }
 import paw167 from '../../content/paw-167.json' with { type: 'json' }
 import paw168 from '../../content/paw-168.json' with { type: 'json' }
+import paw169 from '../../content/paw-169.json' with { type: 'json' }
+import paw170 from '../../content/paw-170.json' with { type: 'json' }
+import paw171 from '../../content/paw-171.json' with { type: 'json' }
+import paw172 from '../../content/paw-172.json' with { type: 'json' }
+import paw173 from '../../content/paw-173.json' with { type: 'json' }
+import paw174 from '../../content/paw-174.json' with { type: 'json' }
+import paw175 from '../../content/paw-175.json' with { type: 'json' }
+import paw176 from '../../content/paw-176.json' with { type: 'json' }
+import paw177 from '../../content/paw-177.json' with { type: 'json' }
+import paw178 from '../../content/paw-178.json' with { type: 'json' }
+import paw179 from '../../content/paw-179.json' with { type: 'json' }
+import paw180 from '../../content/paw-180.json' with { type: 'json' }
+import paw181 from '../../content/paw-181.json' with { type: 'json' }
+import paw182 from '../../content/paw-182.json' with { type: 'json' }
+import paw183 from '../../content/paw-183.json' with { type: 'json' }
+import paw184 from '../../content/paw-184.json' with { type: 'json' }
+import paw185 from '../../content/paw-185.json' with { type: 'json' }
+import paw186 from '../../content/paw-186.json' with { type: 'json' }
+import paw187 from '../../content/paw-187.json' with { type: 'json' }
+import paw188 from '../../content/paw-188.json' with { type: 'json' }
+import paw189 from '../../content/paw-189.json' with { type: 'json' }
+import paw190 from '../../content/paw-190.json' with { type: 'json' }
+import paw191 from '../../content/paw-191.json' with { type: 'json' }
+import paw192 from '../../content/paw-192.json' with { type: 'json' }
+import paw193 from '../../content/paw-193.json' with { type: 'json' }
+import paw194 from '../../content/paw-194.json' with { type: 'json' }
+import paw195 from '../../content/paw-195.json' with { type: 'json' }
+import paw196 from '../../content/paw-196.json' with { type: 'json' }
+import paw197 from '../../content/paw-197.json' with { type: 'json' }
+import paw198 from '../../content/paw-198.json' with { type: 'json' }
+import paw199 from '../../content/paw-199.json' with { type: 'json' }
+import paw200 from '../../content/paw-200.json' with { type: 'json' }
+import paw201 from '../../content/paw-201.json' with { type: 'json' }
+import paw202 from '../../content/paw-202.json' with { type: 'json' }
+import paw203 from '../../content/paw-203.json' with { type: 'json' }
+import paw204 from '../../content/paw-204.json' with { type: 'json' }
+import paw205 from '../../content/paw-205.json' with { type: 'json' }
+import paw206 from '../../content/paw-206.json' with { type: 'json' }
+import paw207 from '../../content/paw-207.json' with { type: 'json' }
+import paw208 from '../../content/paw-208.json' with { type: 'json' }
+import paw209 from '../../content/paw-209.json' with { type: 'json' }
+import paw210 from '../../content/paw-210.json' with { type: 'json' }
+import paw211 from '../../content/paw-211.json' with { type: 'json' }
+import paw212 from '../../content/paw-212.json' with { type: 'json' }
+import paw213 from '../../content/paw-213.json' with { type: 'json' }
+import paw214 from '../../content/paw-214.json' with { type: 'json' }
+import paw215 from '../../content/paw-215.json' with { type: 'json' }
+import paw216 from '../../content/paw-216.json' with { type: 'json' }
 
-/** Isi lengkap Paw 03..168 untuk ujian, penempatan, dan bank soal. */
+/** Isi lengkap Paw 03..216 untuk ujian, penempatan, dan bank soal. */
 export const pawCourseFull: CoursePaw[] = [
   paw03,
   paw04,
@@ -334,6 +382,54 @@ export const pawCourseFull: CoursePaw[] = [
   paw166,
   paw167,
   paw168,
+  paw169,
+  paw170,
+  paw171,
+  paw172,
+  paw173,
+  paw174,
+  paw175,
+  paw176,
+  paw177,
+  paw178,
+  paw179,
+  paw180,
+  paw181,
+  paw182,
+  paw183,
+  paw184,
+  paw185,
+  paw186,
+  paw187,
+  paw188,
+  paw189,
+  paw190,
+  paw191,
+  paw192,
+  paw193,
+  paw194,
+  paw195,
+  paw196,
+  paw197,
+  paw198,
+  paw199,
+  paw200,
+  paw201,
+  paw202,
+  paw203,
+  paw204,
+  paw205,
+  paw206,
+  paw207,
+  paw208,
+  paw209,
+  paw210,
+  paw211,
+  paw212,
+  paw213,
+  paw214,
+  paw215,
+  paw216,
 ] as CoursePaw[]
 
 export const coursePawFull = (id: string) => pawCourseFull.find((paw) => paw.id === id)

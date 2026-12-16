@@ -1066,9 +1066,12 @@ if (existsSync(voiceIndex)) {
     const key = text.replace(/\s+/g, '').replace(/[。．.！!]+$/, '')
     return who === 'guide' ? key : `${who}|${key}`
   }
-  for (const set of ['simulasi-n5.json', 'simulasi-n4.json', 'simulasi-n3.json'].flatMap(
-    (file) => read(file).sets,
-  ))
+  for (const set of [
+    'simulasi-n5.json',
+    'simulasi-n4.json',
+    'simulasi-n3.json',
+    'simulasi-n2.json',
+  ].flatMap((file) => read(file).sets))
     for (const question of set.sections.mendengar ?? []) {
       const lines = [
         ...(question.audio ?? []).map((line) => clipKey(line.jp, line.who)),
@@ -1077,7 +1080,7 @@ if (existsSync(voiceIndex)) {
       for (const key of lines) if (!(key in clips)) letterMissing.push(`${question.id}: ${key}`)
     }
   // Latihan soal mendengar bisa diulang dan diperlambat: tiap kalimat wajib punya klip biasa dan pelan.
-  for (const file of ['latsol-n5.json', 'latsol-n4.json', 'latsol-n3.json'])
+  for (const file of ['latsol-n5.json', 'latsol-n4.json', 'latsol-n3.json', 'latsol-n2.json'])
     for (const question of read(file).pools.mendengar)
       for (const line of question.audio ?? [])
         for (const slow of [false, true]) {

@@ -57,7 +57,7 @@ const pawItems = [
     words.map((word) => ({
       word,
       id: coursePawWordId(word.key),
-      // Kartu kata N3 (Paw 97–168) memakai bentuk kanji dengan furigana untuk kanji yang belum dipelajari (Pedoman G45).
+      // Kartu kata N3 & N2 (Paw 97–216) memakai bentuk kanji dengan furigana untuk kanji yang belum dipelajari (Pedoman G45).
       kanji:
         Number(pawId.slice('paw-'.length)) >= N3_FIRST_PAW
           ? word.spellings?.find((spelling) => hasKanji(spelling))
@@ -297,20 +297,24 @@ export const contentService: ContentService = {
   },
   async getSimulation(level = 'N5') {
     const content =
-      level === 'N3'
-        ? await import('../../../content/simulasi-n3.json')
-        : level === 'N4'
-          ? await import('../../../content/simulasi-n4.json')
-          : await import('../../../content/simulasi-n5.json')
+      level === 'N2'
+        ? await import('../../../content/simulasi-n2.json')
+        : level === 'N3'
+          ? await import('../../../content/simulasi-n3.json')
+          : level === 'N4'
+            ? await import('../../../content/simulasi-n4.json')
+            : await import('../../../content/simulasi-n5.json')
     return content.default as SimulationContent
   },
   async getLatsol(level = 'N5') {
     const content =
-      level === 'N3'
-        ? await import('../../../content/latsol-n3.json')
-        : level === 'N4'
-          ? await import('../../../content/latsol-n4.json')
-          : await import('../../../content/latsol-n5.json')
+      level === 'N2'
+        ? await import('../../../content/latsol-n2.json')
+        : level === 'N3'
+          ? await import('../../../content/latsol-n3.json')
+          : level === 'N4'
+            ? await import('../../../content/latsol-n4.json')
+            : await import('../../../content/latsol-n5.json')
     const latsol = content.default as unknown as LatsolContent
     const english =
       translator ??

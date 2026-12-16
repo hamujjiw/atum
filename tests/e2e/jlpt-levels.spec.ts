@@ -15,6 +15,8 @@ const mapping: Record<string, string> = {
   osaka: 'N3',
   kyoto: 'N3',
   nagoya: 'N3',
+  yokohama: 'N2',
+  tokyo: 'N2',
 }
 
 test('JLPT: city levels and final exam names follow the agreed route', () => {
@@ -195,7 +197,7 @@ test('JLPT: onboarding keeps one short curriculum line and fits a small phone', 
     await page.setViewportSize({ width, height: width === 375 ? 660 : 640 })
     await page.goto('/onboarding')
     await expect(
-      page.getByText('Kurikulumnya ikut JLPT N5 sampai N3', { exact: true }),
+      page.getByText('Kurikulumnya ikut JLPT N5 sampai N2', { exact: true }),
     ).toBeVisible()
     await expect(page.getByRole('radio')).toHaveCount(4)
     await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeDisabled()
@@ -222,10 +224,11 @@ test('JLPT: the full onboarding route fits small phones', async ({ page }) => {
     await page.getByRole('radio', { name: /Belum sama sekali/ }).click()
     await next.click()
     const route = page.getByRole('list', { name: 'Rute belajarmu' })
-    await expect(route.getByRole('listitem')).toHaveCount(5)
+    await expect(route.getByRole('listitem')).toHaveCount(6)
     await expect(route.getByRole('listitem').filter({ hasText: 'JLPT N5' })).toHaveCount(1)
     await expect(route.getByRole('listitem').filter({ hasText: 'JLPT N4' })).toHaveCount(1)
     await expect(route.getByRole('listitem').filter({ hasText: 'JLPT N3' })).toHaveCount(1)
+    await expect(route.getByRole('listitem').filter({ hasText: 'JLPT N2' })).toHaveCount(1)
     const comingSoon = route.getByRole('listitem').filter({ hasText: 'Segera hadir' })
     await expect(comingSoon).toHaveCount(1)
     for (const stop of await comingSoon.all()) {

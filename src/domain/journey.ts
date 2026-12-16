@@ -229,6 +229,7 @@ const READINESS_CITIES: Record<ReadinessLevel, readonly string[]> = {
   N5: ['fukuoka', 'hiroshima'],
   N4: ['okayama', 'kobe'],
   N3: ['osaka', 'kyoto', 'nagoya'],
+  N2: ['yokohama', 'tokyo'],
 }
 
 /**

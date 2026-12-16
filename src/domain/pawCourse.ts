@@ -102,6 +102,10 @@ export const osakaPawCourse = pawRange(97, 120)
 export const kyotoPawCourse = pawRange(121, 144)
 /** Nagoya 24 Paw (145–168), kota N3 ketiga. */
 export const nagoyaPawCourse = pawRange(145, 168)
+/** Yokohama 24 Paw (169–192), kota N2 pertama. */
+export const yokohamaPawCourse = pawRange(169, 192)
+/** Tokyo 24 Paw (193–216), kota N2 kedua. */
+export const tokyoPawCourse = pawRange(193, 216)
 
 export const pawCourse: CoursePawSummary[] = [
   ...fukuokaPawCourse,
@@ -111,6 +115,8 @@ export const pawCourse: CoursePawSummary[] = [
   ...osakaPawCourse,
   ...kyotoPawCourse,
   ...nagoyaPawCourse,
+  ...yokohamaPawCourse,
+  ...tokyoPawCourse,
 ]
 
 const HIROSHIMA_FIRST_PAW = hiroshimaPawCourse[0]!.id
@@ -119,6 +125,8 @@ const KOBE_FIRST_PAW = kobePawCourse[0]!.id
 const OSAKA_FIRST_PAW = osakaPawCourse[0]!.id
 const KYOTO_FIRST_PAW = kyotoPawCourse[0]!.id
 const NAGOYA_FIRST_PAW = nagoyaPawCourse[0]!.id
+const YOKOHAMA_FIRST_PAW = yokohamaPawCourse[0]?.id ?? 'paw-169'
+const TOKYO_FIRST_PAW = tokyoPawCourse[0]?.id ?? 'paw-193'
 
 const wordIds = new Map<string, string>()
 for (const { key } of [...paw01.words, ...paw02.words]) wordIds.set(key, paw02WordId(key))
@@ -177,6 +185,14 @@ export const kyotoPawUnlocked = (progress: ProgressDoc) =>
 export const nagoyaPawUnlocked = (progress: ProgressDoc) =>
   Boolean(pawEvidence(progress, 'palm', kyotoPawCourse.at(-1)!.id)) ||
   ticketPassed(progress, 'nagoya')
+/** Paw pertama Yokohama (`paw-169`) terbuka begitu pengguna lulus `paw-168` atau lulus tes tiket `tiket-yokohama`. */
+export const yokohamaPawUnlocked = (progress: ProgressDoc) =>
+  Boolean(pawEvidence(progress, 'palm', nagoyaPawCourse.at(-1)!.id)) ||
+  ticketPassed(progress, 'yokohama')
+/** Paw pertama Tokyo (`paw-193`) terbuka begitu pengguna lulus `paw-192` atau lulus tes tiket `tiket-tokyo`. */
+export const tokyoPawUnlocked = (progress: ProgressDoc) =>
+  Boolean(pawEvidence(progress, 'palm', yokohamaPawCourse.at(-1)?.id ?? 'paw-192')) ||
+  ticketPassed(progress, 'tokyo')
 export const coursePawReady = (paw: { id: string; prev: string }, progress: ProgressDoc) =>
   Boolean(pawEvidence(progress, 'palm', paw.prev)) ||
   (paw.id === HIROSHIMA_FIRST_PAW && hiroshimaPawUnlocked(progress)) ||
@@ -184,7 +200,9 @@ export const coursePawReady = (paw: { id: string; prev: string }, progress: Prog
   (paw.id === KOBE_FIRST_PAW && kobePawUnlocked(progress)) ||
   (paw.id === OSAKA_FIRST_PAW && osakaPawUnlocked(progress)) ||
   (paw.id === KYOTO_FIRST_PAW && kyotoPawUnlocked(progress)) ||
-  (paw.id === NAGOYA_FIRST_PAW && nagoyaPawUnlocked(progress))
+  (paw.id === NAGOYA_FIRST_PAW && nagoyaPawUnlocked(progress)) ||
+  (paw.id === YOKOHAMA_FIRST_PAW && yokohamaPawUnlocked(progress)) ||
+  (paw.id === TOKYO_FIRST_PAW && tokyoPawUnlocked(progress))
 export const coursePawStepItemIds = (step: { cards: readonly (Card | CoursePawCardSummary)[] }) =>
   step.cards.flatMap((card) => {
     if ('words' in card) return card.words.map(coursePawWordId)

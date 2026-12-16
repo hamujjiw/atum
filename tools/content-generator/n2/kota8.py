@@ -1,0 +1,42 @@
+# Kota 8 (Yokohama, N2): kerangka kota dan delapan tahap lama (id tahap 58 sampai 65) untuk kartu kota dan surat;
+# materinya 24 Paw (169–192) di n2/yokohama24.py, petanya 12 tahap Paw seperti Osaka, Kyoto, dan Nagoya.
+from core import *
+
+city('yokohama', 'Yokohama', '横浜', 'よこはま',
+     'Menengah atas: pelabuhan modern, Minato Mirai, bisnis internasional, seni, dan diskusi mendalam.',
+     'Upper intermediate: modern port, Minato Mirai, international business, art, and deeper discussion.',
+     level=('Menengah atas', 'Upper intermediate'),
+     can=[('Menjelaskan syarat, alasan, dan titik balik secara resmi', 'Explain conditions, reasons, and turning points formally'),
+          ('Membahas isu bisnis, ekonomi, dan berita masyarakat', 'Discuss business, economy, and social news'),
+          ('Menyampaikan nuansa perasaan, penyesalan, dan penekanan', 'Express nuanced feelings, regret, and emphasis'),
+          ('Memahami pengumuman resmi dan percakapan kerja', 'Understand formal notices and workplace conversations')])
+
+STAGES_YOKOHAMA = [
+    (58, 'Pelabuhan Yokohama', 'Port of Yokohama', 'Dalam rangka, menjadikan titik balik, dan menjelang.',
+     'On the occasion of, as a turning point, and ahead of.', 'warga-yokohama'),
+    (59, 'Gudang Bata Merah', 'Red Brick Warehouse', 'Sesuai reputasi, hanya gara-gara, dan dilihat dari.',
+     'True to reputation, just because, and judging even from.', 'seni-yokohama'),
+    (60, 'Proyek & Bisnis', 'Projects & Business', 'Berdasarkan, kalau soal keahlian, dan memang begitulah.',
+     'Based on, when it comes to skill, and that is what it is.', 'bisnis-yokohama'),
+    (61, 'Taman Yamashita', 'Yamashita Park', 'Kalau bisa, padahal seandainya, dan terasa tak tertahan.',
+     'If only I could, even though, and unbearably felt.', 'taman-yokohama'),
+    (62, 'Sejarah Pelabuhan', 'Port History', 'Setelah proses panjang, ujung-ujungnya, dan karena terlalu.',
+     'After a long process, in the end, and out of excessive.', 'sejarah-yokohama'),
+    (63, 'Rapat & Negosiasi', 'Meetings & Negotiation', 'Terpaksa harus, bukan hanya, dan tak lain adalah.',
+     'Forced to, not only, and none other than.', 'rapat-yokohama'),
+    (64, 'Berita & Media', 'News & Media', 'Andaikan, menurut kabar, dan dianggap sebagai.',
+     'Supposing, word has it, and widely regarded as.', 'media-yokohama'),
+    (65, 'Menuju Tokyo', 'Bound for Tokyo', 'Sangat luar biasa, sejauh yang tahu, dan justru setelah.',
+     'To the utmost, as far as I know, and precisely after.', 'tamat-yokohama'),
+]
+for sid, title, english_title, summary, english_summary, badge in STAGES_YOKOHAMA:
+    stage(sid, title, english_title, summary, english_summary, badge)
+
+# Papan kota Yokohama: hanya kanji yang sudah diajarkan sampai Paw 192.
+sign('横浜駅', 'よこはまえき', 'Stasiun Yokohama', 'Yokohama Station', 'stasiun')
+sign('中華街', 'ちゅうかがい', 'Pecinan (Chukagai)', 'Chinatown', 'jalan')
+sign('避難所', 'ひなんじょ', 'tempat pengungsian', 'evacuation shelter', 'jalan')
+sign('展示室', 'てんじしつ', 'ruang pameran', 'exhibition room', 'jalan')
+
+# Kata komposit N2 supaya pemotong glosarium tidak memecah 撤回する menjadi 撤 + 回す.
+gloss('撤回する', 'てっかいする', 'mencabut / menarik kembali', 'withdraw / revoke', always=True)

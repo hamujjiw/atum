@@ -23,7 +23,7 @@ import { t } from '@/strings'
 import hub from './ExamHub.module.css'
 import styles from './HomeCheck.module.css'
 
-const LEVELS = ['N5', 'N4', 'N3', ...UPCOMING_LEVELS] as const
+const LEVELS = ['N5', 'N4', 'N3', 'N2', ...UPCOMING_LEVELS] as const
 type JlptLevel = (typeof LEVELS)[number]
 
 /**

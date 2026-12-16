@@ -9,7 +9,7 @@ async function seedAllCities(page: Page, admin: boolean) {
       completedAt: Date.now(),
       score: 100,
     }
-    for (let i = 1; i <= 168; i++) {
+    for (let i = 1; i <= 216; i++) {
       const id = `paw-${String(i).padStart(2, '0')}`
       state.progress.lessons[`${id}:palm`] = { ...doneLesson }
     }
@@ -23,6 +23,8 @@ async function seedAllCities(page: Page, admin: boolean) {
       'osaka',
       'kyoto',
       'nagoya',
+      'yokohama',
+      'tokyo',
     ]
     localStorage.setItem('atum:v1', JSON.stringify(state))
   }, admin)
@@ -79,13 +81,16 @@ test('7 kota (admin): 6 layar dikelompokkan per level JLPT tanpa menumpuk di HP 
     await expect(page.getByRole('button', { name: /Papan stasiun Fukuoka/ })).toHaveCount(0)
     await expectNoHorizontalScroll(page)
 
-    // 5. Latihan Ujian Tahap: tab level N5 / N4 / N3 di kartu latihan.
+    // 5. Latihan Ujian Tahap: tab level N5 / N4 / N3 / N2 di kartu latihan (bawaannya level tertinggi yang terbuka, N2).
     await page.goto('/ulangan')
     await page.getByRole('radio', { name: 'Ujian', exact: true }).click()
     const practiceCard = page.getByRole('region', { name: 'Latihan ujian tahap' })
     await expect(practiceCard.getByRole('radio', { name: 'N5', exact: true })).toBeVisible()
     await expect(practiceCard.getByRole('radio', { name: 'N4', exact: true })).toBeVisible()
     await expect(practiceCard.getByRole('radio', { name: 'N3', exact: true })).toBeVisible()
+    await expect(practiceCard.getByRole('radio', { name: 'N2', exact: true })).toBeVisible()
+    await expect(practiceCard.getByText(/^Yokohama ·/)).toBeVisible()
+    await practiceCard.getByRole('radio', { name: 'N3', exact: true }).click()
     await expect(practiceCard.getByText(/^Osaka ·/)).toBeVisible()
     await expect(practiceCard.getByText(/^Fukuoka ·/)).toHaveCount(0)
     await expectNoHorizontalScroll(page)
@@ -118,7 +123,7 @@ test('pengguna biasa: kota N3 terbuka di semua layar yang dirapikan sejak N3 ril
   await expect(practiceCard.getByRole('radio', { name: 'N4', exact: true })).toBeVisible()
   await expect(practiceCard.getByRole('radio', { name: 'N3', exact: true })).toBeVisible()
 
-  // Rute Onboarding: 5 kartu (Kana, N5, N4, N3, N2 segera hadir) muat tanpa gulir.
+  // Rute Onboarding: 6 kartu (Kana, N5, N4, N3, N2, N1 segera hadir) muat tanpa gulir.
   await page.goto('/onboarding')
   await page.getByRole('radio', { name: /Budaya/ }).click()
   const next = page.getByRole('button', { name: 'Lanjut', exact: true })
@@ -127,8 +132,8 @@ test('pengguna biasa: kota N3 terbuka di semua layar yang dirapikan sejak N3 ril
   await page.getByRole('radio', { name: /Belum sama sekali/ }).click()
   await next.click()
   const route = page.getByRole('list', { name: 'Rute belajarmu' })
-  await expect(route.getByRole('listitem')).toHaveCount(5)
-  await expect(route.getByRole('listitem').filter({ hasText: 'JLPT N3' })).toHaveCount(1)
+  await expect(route.getByRole('listitem')).toHaveCount(6)
+  await expect(route.getByRole('listitem').filter({ hasText: 'JLPT N2' })).toHaveCount(1)
   await expect(route.getByRole('listitem').filter({ hasText: 'Segera hadir' })).toHaveCount(1)
   await expectNoHorizontalScroll(page)
 })

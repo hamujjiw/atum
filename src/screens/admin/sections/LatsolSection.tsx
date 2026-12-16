@@ -35,6 +35,7 @@ const LATSOL_COLUMNS: DataColumn<LatsolRow>[] = [
           row.level === 'N5' && styles.badgePrimary,
           row.level === 'N4' && styles.badgeSuccess,
           row.level === 'N3' && styles.badgeWarn,
+          row.level === 'N2' && styles.badgeWarn,
         )}
       >
         {row.level}
@@ -144,7 +145,12 @@ export function LatsolSection() {
             label: `${row.level} ${SHORT_TYPE[row.type]}`,
             value: Math.round(row.avgScorePct),
             tooltip: `${row.level} ${TYPE_LABEL[row.type]}: ${fmtPct(row.avgScorePct)} (${fmtNum(row.attempts)} percobaan)`,
-            tone: row.level === 'N4' ? 'success' : row.level === 'N3' ? 'warn' : 'primary',
+            tone:
+              row.level === 'N4'
+                ? 'success'
+                : row.level === 'N3' || row.level === 'N2'
+                  ? 'warn'
+                  : 'primary',
           }))}
         />
       </div>

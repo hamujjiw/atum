@@ -157,7 +157,15 @@ export function Profile() {
   const learnedSrs = useMemo(() => learnedSrsOf(srs.items, srs.words), [srs.items, srs.words])
   const level = levelProgress?.level
   const readinessLevel =
-    level === 'N5' ? 'N5' : level === 'N4' ? 'N4' : level === 'N3' ? 'N3' : null
+    level === 'N5'
+      ? 'N5'
+      : level === 'N4'
+        ? 'N4'
+        : level === 'N3'
+          ? 'N3'
+          : level === 'N2'
+            ? 'N2'
+            : null
   const coverage = (levelProgress?.percent ?? 0) / 100
   const readiness = useMemo(
     () =>

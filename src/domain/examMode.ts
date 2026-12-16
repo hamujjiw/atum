@@ -248,6 +248,7 @@ export const SIMULATIONS = {
   N5: { first: 1, last: 48, unit: 'jlpt-n5', badge: 'lulus-simulasi-n5', path: 'simulasi-n5' },
   N4: { first: 49, last: 96, unit: 'jlpt-n4', badge: 'lulus-simulasi-n4', path: 'simulasi-n4' },
   N3: { first: 97, last: 168, unit: 'jlpt-n3', badge: 'lulus-simulasi-n3', path: 'simulasi-n3' },
+  N2: { first: 169, last: 216, unit: 'jlpt-n2', badge: 'lulus-simulasi-n2', path: 'simulasi-n2' },
 } as const satisfies Record<
   string,
   { first: number; last: number; unit: string; badge: BadgeId; path: string }

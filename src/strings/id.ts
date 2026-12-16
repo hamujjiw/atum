@@ -104,7 +104,7 @@ export const t = {
   app: {
     name: 'atum',
     tagline: 'まいにち、すこしずつ',
-    description: 'Belajar bahasa Jepang dari nol sampai JLPT N3, sedikit tiap hari.',
+    description: 'Belajar bahasa Jepang dari nol sampai JLPT N2, sedikit tiap hari.',
   },
 
   report: {
@@ -201,7 +201,7 @@ export const t = {
     slides: [
       {
         title: 'Halo, ini atum!',
-        body: 'Belajar bahasa Jepang dari nol sampai tingkat JLPT N3.',
+        body: 'Belajar bahasa Jepang dari nol sampai tingkat JLPT N2.',
       },
       {
         title: 'Sedikit, tapi tiap hari',
@@ -209,7 +209,7 @@ export const t = {
       },
       {
         title: 'Ikuti jejaknya',
-        body: 'Tiap Paw satu situasi nyata. Pola kalimatnya naik pelan-pelan dari N5 sampai N3.',
+        body: 'Tiap Paw satu situasi nyata. Pola kalimatnya naik pelan-pelan dari N5 sampai N2.',
       },
       {
         title: 'Ada yang menemanimu',
@@ -224,7 +224,7 @@ export const t = {
   onboarding: {
     step: (current: number, total: number) => `Langkah ${current} dari ${total}`,
     reasonTitle: 'Kenapa kamu belajar bahasa Jepang?',
-    jlpt: 'Kurikulumnya ikut JLPT N5 sampai N3',
+    jlpt: 'Kurikulumnya ikut JLPT N5 sampai N2',
     reasons: {
       budaya: 'Budaya dan hiburan',
       kerja: 'Kerja atau magang di Jepang',
@@ -678,6 +678,8 @@ export const t = {
       osaka: 'Osaka',
       kyoto: 'Kyoto',
       nagoya: 'Nagoya',
+      yokohama: 'Yokohama',
+      tokyo: 'Tokyo',
     } as Record<string, string>,
     sheet: (n: number, total: number) => `Lembar ${n} dari ${total}`,
     sheetDot: (n: number) => `Ke lembar ${n}`,
@@ -1048,6 +1050,34 @@ export const t = {
       'Inuyama',
       'Pamit dari Nagoya',
     ],
+    yokohamaPawStages: [
+      'Pelabuhan Yokohama',
+      'Pecinan dan Gudang Bata',
+      'Seni dan bisnis',
+      'Pasar dan kerja tim',
+      'Prestasi dan ekonomi',
+      'Taman Yamashita',
+      'Pantai dan cuaca teluk',
+      'Harapan dan sejarah',
+      'Gaya hidup dan rapat',
+      'Kereta dan layanan',
+      'Media dan festival',
+      'Menuju Tokyo',
+    ],
+    tokyoPawStages: [
+      'Tiba di Tokyo',
+      'Shibuya dan Asakusa',
+      'Tradisi dan Akihabara',
+      'Marunouchi',
+      'Keputusan dan hukum',
+      'Alam dan sains',
+      'Kampus dan riset',
+      'Sastra dan keseharian',
+      'Aturan publik',
+      'Opini kritis',
+      'Perubahan zaman',
+      'Puncak Tokyo',
+    ],
     unitBarKicker: (stage: number, code: string) => `Tahap ${stage} · Unit ${code}`,
     unitBarGuide: (code: string) => `Buka panduan unit ${code}`,
     jumpToCurrent: 'Kembali ke pelajaranmu',
@@ -1257,7 +1287,7 @@ export const t = {
       `${date}, ${kind}, ${score}%, ${passed ? 'lulus' : 'belum lulus'}`,
     lockedLabel: 'Terkunci',
     jlptTitle: 'JLPT',
-    jlptMeta: 'N5 sampai N3',
+    jlptMeta: 'N5 sampai N2',
     jlptOpen: 'Pilih level',
     jlptLevelLabel: 'Level JLPT',
     jlptSoon: (level: string) => `Simulasi ${level} segera hadir.`,
@@ -1801,6 +1831,11 @@ export const t = {
       requirement: 'Lulus percobaan resmi Simulasi N3',
       earned: 'Kamu lulus Simulasi N3!',
     },
+    'lulus-simulasi-n2': {
+      name: 'Lulus Simulasi N2',
+      requirement: 'Lulus percobaan resmi Simulasi N2',
+      earned: 'Kamu lulus Simulasi N2!',
+    },
   } satisfies Record<BadgeId, { name: string; requirement: string; earned: string }>,
 
   words: {
@@ -2096,7 +2131,7 @@ export const t = {
     title: 'Tentang atum',
     whatTitle: 'Apa itu atum',
     whatBody: [
-      'atum adalah aplikasi web belajar bahasa Jepang yang mengikuti tingkat JLPT N5 sampai N3, tersedia dalam bahasa Indonesia dan Inggris.',
+      'atum adalah aplikasi web belajar bahasa Jepang yang mengikuti tingkat JLPT N5 sampai N2, tersedia dalam bahasa Indonesia dan Inggris.',
       'Belajar huruf, kata, dan pola kalimat melalui sesi singkat bersama Atum, Miko, Ace, dan Mochi.',
     ],
     howTitle: 'Cara belajarnya',
@@ -2120,7 +2155,7 @@ export const t = {
     ],
     curriculumTitle: 'Urutan materi',
     curriculumBody: [
-      'Kuasai hiragana dan katakana sebelum masuk ke jalur Paw. Materi dimulai dari tingkat N5 di Fukuoka dan Hiroshima, berlanjut ke N4 di Okayama dan Kobe, lalu N3 di Osaka, Kyoto, dan Nagoya, lengkap dengan latihan dan ujian.',
+      'Kuasai hiragana dan katakana sebelum masuk ke jalur Paw. Materi dimulai dari tingkat N5 di Fukuoka dan Hiroshima, berlanjut ke N4 di Okayama dan Kobe, N3 di Osaka, Kyoto, dan Nagoya, lalu N2 di Yokohama dan Tokyo, lengkap dengan latihan dan ujian.',
       'Kata dan pola yang sudah dipelajari dipakai kembali dalam obrolan, cerita, serta surat Tegami. Materi dan soal disusun oleh tim atum.',
     ],
     freeTitle: 'Gratis sepenuhnya',
@@ -2700,7 +2735,7 @@ export const t = {
       },
       {
         title: 'Papan Kota',
-        body: 'Setiap kota punya 24 Paw. Ketuk papan stasiun untuk lihat rute N5 sampai N3 atau pindah kota.',
+        body: 'Setiap kota punya 24 Paw. Ketuk papan stasiun untuk lihat rute N5 sampai N2 atau pindah kota.',
       },
       {
         title: 'Ulangan, Pola & JLPT',

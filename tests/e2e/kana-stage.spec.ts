@@ -340,7 +340,8 @@ async function onboardWithKana(page: Page, kanaLabel: RegExp) {
     /JLPT N5.*Fukuoka · Hiroshima/,
     /JLPT N4.*Okayama · Kobe/,
     /JLPT N3.*Osaka · Kyoto · Nagoya/,
-    /Segera hadir.*N2/,
+    /JLPT N2.*Yokohama · Tokyo/,
+    /Segera hadir.*N1/,
   ])
   await expect(page.getByRole('main').locator('p')).toHaveCount(0)
   await expect(tap(page, 'Lanjut')).toBeInViewport({ ratio: 1 })

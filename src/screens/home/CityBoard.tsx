@@ -468,6 +468,124 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
       </>
     ),
   },
+  // Yokohama: bianglala Cosmo Clock dan Gudang Bata Merah di kiri, Jembatan Bay Bridge di tengah, Landmark Tower dan hotel layar di kanan.
+  yokohama: {
+    left: (
+      <>
+        <path
+          className={styles.skyCloud}
+          d="M8 17H40A3 3 0 0 0 40 11H34A5 5 0 0 0 25 9A5 5 0 0 0 17 11H8A3 3 0 0 0 8 17Z"
+        />
+        <path
+          className={cx(styles.skyCloud, styles.skyCloudSlow)}
+          d="M92 14H120A2.5 2.5 0 0 0 120 9H115A4 4 0 0 0 108 7.5A4 4 0 0 0 101 9H92A2.5 2.5 0 0 0 92 14Z"
+        />
+        <g className={styles.skyStone}>
+          <circle cx="44" cy="31" r="15" fill="none" stroke="currentColor" strokeWidth="2.4" />
+          <circle cx="44" cy="31" r="9" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <path
+            d="M44 16V46M29 31H59M33.5 20.5L54.5 41.5M54.5 20.5L33.5 41.5M34 59L44 33L54 59"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+          />
+          <circle cx="44" cy="31" r="2.2" />
+        </g>
+        <path className={styles.skyTorii} d="M72 59V41L80 37H124L132 41V59Z" />
+        <path
+          className={styles.skyWindow}
+          d="M78 44H83V49H78ZM88 44H93V49H88ZM98 44H103V49H98ZM108 44H113V49H108ZM118 44H123V49H118Z"
+        />
+        <path className={styles.skySea} d="M0 60Q35 57 70 60T140 60V64H0Z" />
+      </>
+    ),
+    middle: (
+      <>
+        <path
+          className={styles.skyBack}
+          d="M0 64V44H16V34H30V44H44V38H58V48H142V38H156V30H172V42H186V36H200V64Z"
+        />
+        <g className={styles.skyStone}>
+          <path d="M52 59V20H56V59ZM144 59V20H148V59ZM30 48H170V51H30Z" />
+          <path
+            d="M54 22L28 48M54 22L78 48M54 29L38 48M54 29L68 48M146 22L122 48M146 22L172 48M146 29L132 48M146 29L162 48"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.3"
+          />
+        </g>
+        <path
+          className={styles.skyWindow}
+          d="M20 38H24V41H20ZM160 35H164V38H160ZM160 41H164V44H160ZM190 40H194V43H190Z"
+        />
+        <path className={styles.skySea} d="M0 59Q50 57 100 59T200 59V64H0Z" />
+      </>
+    ),
+    right: (
+      <>
+        <circle className={styles.skySun} cx="28" cy="24" r="11" />
+        <path className={styles.skyBack} d="M14 59C14 40 24 28 36 22C34 36 36 48 40 59Z" />
+        <path className={styles.skyCity} d="M48 59L53 12H67L72 59ZM56 12V7H64V12Z" />
+        <path
+          className={styles.skyWindow}
+          d="M56 18H64V20H56ZM55 25H65V27H55ZM55 32H65V34H55ZM54 39H66V41H54ZM54 46H66V48H54Z"
+        />
+        <path className={styles.skySea} d="M0 59Q24 57 48 59T96 59V64H0Z" />
+      </>
+    ),
+  },
+  // Tokyo: pagoda Senso-ji di kiri, Menara Kembar Balai Kota Tokyo (Shinjuku) di tengah, Tokyo Tower dan Skytree di kanan.
+  tokyo: {
+    left: (
+      <>
+        <path
+          className={styles.skyCloud}
+          d="M78 16H114A3 3 0 0 0 114 10H107A5 5 0 0 0 98 8A5 5 0 0 0 90 10H78A3 3 0 0 0 78 16Z"
+        />
+        <path
+          className={cx(styles.skyCloud, styles.skyCloudSlow)}
+          d="M6 20H30A2.5 2.5 0 0 0 30 15H25A4 4 0 0 0 18 13.5A4 4 0 0 0 12 15H6A2.5 2.5 0 0 0 6 20Z"
+        />
+        <path className={styles.skyBack} d="M0 59V46H26V59ZM78 59V44H116V59Z" />
+        <path
+          className={styles.skyTorii}
+          d="M32 52L36 49H66L70 52ZM38 59V52H64V59ZM34 44L38 41H64L68 44ZM40 49V44H62V49ZM36 36L40 33H62L66 36ZM42 41V36H60V41ZM38 28L42 25H60L64 28ZM44 33V28H58V33ZM40 20L44 17H58L62 20ZM46 25V20H56V25ZM50 8V17H52V8Z"
+        />
+        <path
+          className={styles.skyWindow}
+          d="M84 48H88V52H84ZM94 48H98V52H94ZM104 48H108V52H104Z"
+        />
+        <path className={styles.skySea} d="M0 60Q35 58 70 60T140 60V64H0Z" />
+      </>
+    ),
+    middle: (
+      <>
+        <path
+          className={styles.skyBack}
+          d="M0 64V44H16V34H30V44H42V30H56V46H74V16H88V28H98V16H112V46H126V32H142V44H156V26H172V42H186V36H200V64Z"
+        />
+        <path className={styles.skyCity} d="M68 64V34H118V64Z" />
+        <path
+          className={styles.skyWindow}
+          d="M78 21H84V24H78ZM102 21H108V24H102ZM74 40H78V43H74ZM84 40H88V43H84ZM98 40H102V43H98ZM108 40H112V43H108ZM74 48H78V51H74ZM84 48H88V51H84ZM98 48H102V51H98ZM108 48H112V51H108ZM160 32H164V35H160ZM160 39H164V42H160Z"
+        />
+        <path className={styles.skySea} d="M0 60H200V64H0Z" />
+      </>
+    ),
+    right: (
+      <>
+        <circle className={styles.skySun} cx="26" cy="24" r="12" />
+        <g className={styles.skyTorii}>
+          <path d="M22 59L31 24H35L44 59H39L33 34L27 59ZM27 36H39V39H27ZM30 24H36V21H30ZM32 21V9H34V21Z" />
+        </g>
+        <g className={styles.skyCity}>
+          <path d="M64 59L70 16H74L80 59H76L72 28L68 59ZM67 28H77V31H67ZM69 18H75V20H69ZM71 16V4H73V16Z" />
+        </g>
+        <path className={styles.skyWindow} d="M31 22H35V23.5H31ZM69 29H75V30.5H69Z" />
+        <path className={styles.skySea} d="M0 59Q24 57 48 59T96 59V64H0Z" />
+      </>
+    ),
+  },
 }
 
 export function CitySkyline({ city }: { city: string }) {

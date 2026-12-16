@@ -9,7 +9,7 @@ import { seededRandom, shuffleIndexedChoices } from './shuffle'
 
 export const LATSOL_TYPES = ['kosakata', 'tatabahasa', 'membaca', 'mendengar'] as const
 export type LatsolType = (typeof LATSOL_TYPES)[number]
-export const LATSOL_LEVELS = ['N5', 'N4', 'N3'] as const
+export const LATSOL_LEVELS = ['N5', 'N4', 'N3', 'N2'] as const
 export type LatsolLevel = (typeof LATSOL_LEVELS)[number]
 
 export const LATSOL_SET_SIZE = 10

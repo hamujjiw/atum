@@ -10,6 +10,8 @@ export const CITY_IDS = [
   'osaka',
   'kyoto',
   'nagoya',
+  'yokohama',
+  'tokyo',
 ] as const
 export type CityId = (typeof CITY_IDS)[number]
 
@@ -21,7 +23,7 @@ export const HIDDEN_CITIES: readonly string[] = []
  * sebagai slot terkunci "Segera hadir" berisi ajakan Feed Atum (keputusan pemilik 12 Desember 2026), untuk semua
  * pengguna termasuk admin. Hapus tingkat dari daftar ini saat kota pertamanya dirilis.
  */
-export const UPCOMING_LEVELS = ['N2'] as const
+export const UPCOMING_LEVELS = ['N1'] as const
 export type UpcomingLevel = (typeof UPCOMING_LEVELS)[number]
 export const isUpcomingLevel = (level: string): level is UpcomingLevel =>
   (UPCOMING_LEVELS as readonly string[]).includes(level)
