@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 4 kanji: 旅 館 置 忘',
     ],
     warmup=[
-        fill('駅から近いです、それに静かです', 'それに', lead='Lengkapi:', hint='lagipula'),
+        fill('駅から近いです。それに静かです', 'それに', lead='Lengkapi:', hint='lagipula'),
         fill('にぎやかだから、友だちと行きます', 'だから', lead='Lengkapi:', hint='karena ramai'),
         order('ドアが閉めてあります', ['ドア', 'が', '閉めて', 'あります']),
     ],

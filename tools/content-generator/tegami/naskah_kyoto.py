@@ -106,7 +106,7 @@ dict(id='surat-q8', limit='paw-144', stage=49, after='Kyoto tahap peta 12', send
  paras=[
   ('こんにちは。アトムとミコです。', 'Halo. Kami Atum dan Miko.', 'Hello. It is Atum and Miko.'),
   ('クロさん、京都は、どうでしたか。', 'Kuro, Kyoto bagaimana?', 'Kuro, how was Kyoto?'),
-  ('京都をはなれても、心は一緒です。とうきょうへいくとしても、また会いましょう。', 'Meski meninggalkan Kyoto, hati kita tetap bersama. Kalaupun kamu ke Tokyo, ayo ketemu lagi.', 'Even if you leave Kyoto, our hearts are together. Even if you go to Tokyo, let us meet again.'),
+  ('京都をはなれても、心は一緒です。名古屋へいくとしても、また会いましょう。', 'Meski meninggalkan Kyoto, hati kita tetap bersama. Kalaupun kamu ke Nagoya, ayo ketemu lagi.', 'Even if you leave Kyoto, our hearts are together. Even if you go to Nagoya, let us meet again.'),
   ('クロさんの日記をもとに、本を作りたいです。', 'Kami mau bikin buku berdasarkan buku harian Kuro.', 'We want to make a book together based on your diary.'),
  ],
  sign='アトムとミコより', new=[],

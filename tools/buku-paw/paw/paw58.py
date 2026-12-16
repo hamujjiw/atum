@@ -5,7 +5,7 @@ BOOK = Book(
     series='Okayama · Tahap 5 · Klinik dan jalan',
     goals=[
         'menyatakan syarat "kalau ..." dan "kalau tidak ..." memakai bentuk ば dan なければ',
-        'menanyakan cara atau pilihan terbaik dengan pola (kata tanya) + Vばよいですか',
+        'menanyakan cara atau pilihan terbaik dengan pola (kata tanya) + Vばいいですか',
         'mengenal petunjuk arah dan fasilitas wisata di sekitar 岡山城 dan Taman Korakuen',
         'membaca dan menulis 4 kanji perjalanan: 急 城 橋 歩',
     ],
@@ -44,21 +44,21 @@ BOOK = Book(
         ),
         Pattern(
             'ba-ii',
-            '(kata tanya) Vばよいですか: bertanya "sebaiknya bagaimana?"',
-            'どう / どこ / 何 + V(ば) + よいですか',
+            '(kata tanya) Vばいいですか: bertanya "sebaiknya bagaimana?"',
+            'どう / どこ / 何 + V(ば) + いいですか',
             examples=[
-                '岡山城へどう行けばよいですか',
+                '岡山城へどう行けばいいですか',
             ],
-            body='Gabungkan kata tanya (*どう*, *どこで*, *何に*) dengan kata kerja bentuk *ば* + *よいですか* '
-                 '(atau *いいですか* dalam obrolan santai) untuk meminta saran cara terbaik melakukan sesuatu.',
+            body='Gabungkan kata tanya (*どう*, *どこで*, *何に*) dengan kata kerja bentuk *ば* + *いいですか* '
+                 'untuk meminta saran cara terbaik melakukan sesuatu.',
             tips=[
-                'Jangan lupa kata tanyanya sebelum bentuk ば: 岡山城へどう行けばよいですか ("Sebaiknya bagaimana cara ke Kastel Okayama?").',
-                'よいですか terasa sedikit lebih rapi dan tertulis, sedangkan いいですか sangat umum dipakai saat berbicara langsung.',
+                'Jangan lupa kata tanyanya sebelum bentuk ば: 岡山城へどう行けばいいですか ("Sebaiknya bagaimana cara ke Kastel Okayama?").',
+                'Pola 〜ばいいですか terdengar alami dan sopan dipakai saat bertanya arah atau saran langsung.',
             ],
             exercise=[
-                fill('岡山城へどう行けばよいですか', '行けば', hint='kalau pergi'),
-                fill('岡山城へどう行けばよいですか', 'どう', hint='bagaimana'),
-                order('岡山城へどう行けばよいですか', ['岡山城', 'へ', 'どう', '行けば', 'よい', 'ですか']),
+                fill('岡山城へどう行けばいいですか', '行けば', hint='kalau pergi'),
+                fill('岡山城へどう行けばいいですか', 'どう', hint='bagaimana'),
+                order('岡山城へどう行けばいいですか', ['岡山城', 'へ', 'どう', '行けば', 'いい', 'ですか']),
             ],
         ),
     ],
@@ -72,10 +72,10 @@ BOOK = Book(
         'title': 'Menanyakan arah ke Kastel Okayama',
         'intro': 'Rina sudah sembuh dan bertanya arah dari dekat stasiun menuju Kastel Okayama kepada Tanaka.',
         'lines': [
-            ('Rina', '岡山城へどう行けばよいですか'),
+            ('Rina', '岡山城へどう行けばいいですか'),
             ('Tanaka', 'つきあたりを右へまがれば、城が見えます'),
-            ('Rina', 'いいえ、近いんです'),
-            ('Tanaka', '駅から近いです、それに静かです'),
+            ('Rina', 'そうなんですか'),
+            ('Tanaka', '駅から近いです。それに静かです'),
         ],
         'questions': [
             ask('Ke mana Rina ingin pergi?', 'Ke Kastel Okayama (岡山城).'),
@@ -96,14 +96,14 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('岡山城へどう行けばよいですか'),
+        read('岡山城へどう行けばいいですか'),
         read('つきあたりを右へまがれば、城が見えます'),
-        fill('ぐあいがわるいから、出かけないほうがいいです', '出かけない', lead='Lengkapi:', hint='jangan keluar rumah'),
+        fill('今日は出かけないほうがいいです', '出かけない', lead='Lengkapi:', hint='jangan keluar rumah'),
         kanji_write(('いそぐ', '急ぐ'), ('おかやまじょう', '岡山城'), ('はし', '橋'), ('あるく', '歩く')),
     ],
     can=[
         'menyatakan syarat dengan bentuk ば dan negatifnya なければ',
-        'meminta saran cara terbaik memakai (kata tanya) + Vばよいですか',
+        'meminta saran cara terbaik memakai (kata tanya) + Vばいいですか',
         'membaca dan menulis kanji 急 城 橋 歩',
     ],
 )

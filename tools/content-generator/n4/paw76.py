@@ -57,8 +57,8 @@ def _build():
     )
     L = p.line
     p.carriers += [
-        p.make_carrier('神', 'kobe', 'こう'),
-        p.make_carrier('戸', 'kobe', 'べ'),
+        p.make_carrier('神', 'kobe', 'こう', 'shrine'),
+        p.make_carrier('戸', 'kobe', 'べ', 'setooohashi'),
         p.make_carrier('残', 'zannen', 'ざん'),
         p.make_carrier('念', 'zannen', 'ねん'),
         p.make_carrier('世', 'osewaninarimashita', 'せ'),
@@ -104,9 +104,9 @@ def _build():
                'Padahal sudah terbiasa di Kobe, harus pindah.',
                'Just when I got used to Kobe, I have to move.', 'noni-padahal')
 
-    OSEWA = L('{osewaninarimashita}、{again-adv}{aeru}{toiidesune}',
-              'Terima kasih atas bantuannya, semoga kita bisa bertemu lagi.',
-              'Thank you for everything, I hope we can meet again.', 'to-ii')
+    OSEWA = L('{osewaninarimashita}。{again-adv}{aeru}{toiidesune}',
+              'Terima kasih atas bantuannya. Semoga kita bisa bertemu lagi.',
+              'Thank you for everything. I hope we can meet again.', 'to-ii')
     MUKAE = L('{station}まで{friend}が{mukaeni}{come-masu}',
               'Teman datang menjemput saya sampai stasiun.',
               'My friend comes to pick me up at the station.', None)

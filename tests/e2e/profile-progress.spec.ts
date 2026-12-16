@@ -75,12 +75,12 @@ test('Profile N5 includes Paw-only progress across Fukuoka and Hiroshima', async
   }
   await seedAccount(page, state)
   await page.goto('/profil')
-  const bar = page.getByRole('progressbar', { name: 'N5 · 8%' })
-  await expect(bar).toHaveAttribute('aria-valuenow', '8')
+  const bar = page.getByRole('progressbar', { name: 'N5 · 6%' })
+  await expect(bar).toHaveAttribute('aria-valuenow', '6')
   await expect(bar).toHaveAttribute(
     'aria-valuetext',
-    // Hiroshima juga kota peta Paw (N5 = 36 Paw, Keputusan bagian 2).
-    'Fukuoka: 3 dari 18 Paw selesai; Hiroshima: 0 dari 18 Paw selesai',
+    // Hiroshima juga kota peta Paw (N5 = 48 Paw, Keputusan bagian 2).
+    'Fukuoka: 3 dari 24 Paw selesai; Hiroshima: 0 dari 24 Paw selesai',
   )
   state.user!.settings.city = 'hiroshima'
   state.progress.units['tiket-hiroshima'] = { status: 'completed' }
@@ -90,9 +90,9 @@ test('Profile N5 includes Paw-only progress across Fukuoka and Hiroshima', async
   for (const unit of units.slice(0, 4)) state.progress.units[unit.id] = { status: 'completed' }
   await page.evaluate((state) => localStorage.setItem('atum:v1', JSON.stringify(state)), state)
   await page.reload()
-  await expect(page.getByRole('progressbar', { name: 'N5 · 19%' })).toHaveAttribute(
+  await expect(page.getByRole('progressbar', { name: 'N5 · 17%' })).toHaveAttribute(
     'aria-valuetext',
-    'Fukuoka: 3 dari 18 Paw selesai; Hiroshima: 4 dari 18 unit selesai',
+    'Fukuoka: 3 dari 24 Paw selesai; Hiroshima: 4 dari 18 unit selesai',
   )
 })
 
@@ -111,12 +111,12 @@ test('Profile retains the best city coverage, never adds overlapping Paw and leg
     state.progress.lessons[`paw-${String(id).padStart(2, '0')}:palm`] = completed
   }
   expect(cityLevelProgressOf(course, state.progress, 'fukuoka')).toEqual(before)
-  for (let id = 4; id <= 18; id++) {
+  for (let id = 4; id <= 24; id++) {
     state.progress.lessons[`paw-${String(id).padStart(2, '0')}:palm`] = completed
   }
   const after = cityLevelProgressOf(course, state.progress, 'hiroshima')!
   expect(after.percent).toBe(50)
-  expect(after.cities[0]).toMatchObject({ kind: 'paws', done: 18, total: 18 })
+  expect(after.cities[0]).toMatchObject({ kind: 'paws', done: 24, total: 24 })
   for (const unit of hiroshima) state.progress.units[unit.id] = { status: 'completed' }
   expect(cityLevelProgressOf(course, state.progress, 'hiroshima')!.percent).toBe(100)
   // Kota tersembunyi (HIDDEN_CITIES) tidak punya kemajuan tingkat.

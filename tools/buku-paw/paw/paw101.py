@@ -15,8 +15,8 @@ BOOK = Book(
         fill('日本語は勉強すれば勉強するほど楽しいです', '楽しいです', lead='Lengkapi:', hint='seru'),
     ],
     vocab=[
-        ('Perasaan yang meluap', ['tabetakute', 'nemukute', 'aitakute', 'ureshikute', 'samukute']),
-        ('Belanja di Kuromon dan shoutengai', ['shoutengai', 'nebiki', 'urikire', 'ninki', 'kuromon']),
+        ('Perasaan yang meluap', ['tabetakute', 'nemukute', 'aitakute', 'ureshikute', 'samukute', 'shokuyoku', 'chuumon', 'kaikei']),
+        ('Belanja di Kuromon dan shoutengai', ['shoutengai', 'nebiki', 'urikire', 'ninki', 'kuromon', 'kakaku', 'yosan', 'shuunyuu']),
     ],
     trace=['ninki', 'nebiki'],
     spell=['urikire', 'kuromon'],

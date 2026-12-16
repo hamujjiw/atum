@@ -27,7 +27,7 @@ BOOK = Book(
             '〜よう・〜ようと思っています: ajakan santai & menyatakan niat',
             'V(volisional) · V(volisional) + と思っています',
             examples=[
-                'きびだんごを食べよう',
+                '明日くらしきへ行こう',
             ],
             body='Bentuk volisional adalah versi santai dari 〜ましょう untuk mengajak teman akrab (*食べます → 食べよう*, '
                  '*決める → 決めよう*, *行きます → いこう*, *します → しよう*). Jika di belakangnya ditambahkan '
@@ -36,8 +36,8 @@ BOOK = Book(
                 'Golongan II cukup ganti ます jadi よう (食べよう, 決めよう); golongan I ubah bunyi i menjadi o + う (いこう, のろう, とろう).',
             ],
             exercise=[
-                fill('きびだんごを食べよう', '食べよう', hint='ayo makan (santai)'),
-                order('きびだんごを食べよう', ['きびだんご', 'を', '食べよう']),
+                fill('明日くらしきへ行こう', '行こう', hint='ayo pergi (santai)'),
+                order('明日くらしきへ行こう', ['明日', 'くらしき', 'へ', '行こう']),
                 fill('ガイドブックでコースを決めよう', '決めよう', hint='ayo putuskan'),
             ],
         ),
@@ -71,14 +71,14 @@ BOOK = Book(
         'intro': 'Rina dan Tanaka membahas rencana perjalanan dari Okayama ke Pulau Naoshima saat akhir pekan.',
         'lines': [
             ('Tanaka', 'なおしまで旅館にとまるつもりです'),
-            ('Rina', 'きびだんごを食べよう'),
+            ('Rina', '明日くらしきへ行こう'),
             ('Tanaka', 'タオルをここに置いておきます'),
             ('Rina', 'きっぷをなくしてしまいました'),
             ('Tanaka', 'どうしたんですか'),
         ],
         'questions': [
             ask('Apa rencana Tanaka saat pergi ke Naoshima?', 'Menginap di ryokan di Naoshima (なおしまで旅館にとまるつもりです).'),
-            ask('Apa ajakan Rina dan kejadian tak terduga apa yang menimpanya?', 'Rina mengajak makan kibidango (きびだんごを食べよう), lalu tiketnya hilang (きっぷをなくしてしまいました).'),
+            ask('Apa ajakan Rina dan kejadian tak terduga apa yang menimpanya?', 'Rina mengajak pergi ke Kurashiki besok (明日くらしきへ行こう), lalu tiketnya hilang (きっぷをなくしてしまいました).'),
         ],
     },
     culture=[

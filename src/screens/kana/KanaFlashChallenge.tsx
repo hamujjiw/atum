@@ -180,9 +180,6 @@ export function KanaFlashChallenge() {
                 </span>
               )}
             </div>
-            <p className={styles.muted}>
-              {parsed === 'kanji' ? t.kana.kanjiFlashBody : t.kana.flashBody}
-            </p>
           </section>
         </div>
         <div className={player.dock}>

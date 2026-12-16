@@ -56,6 +56,24 @@
       "form": true
     },
     {
+      "key": "modosu",
+      "jp": "もどす",
+      "meaning": {
+        "id": "mengembalikan ke semula",
+        "en": "to put back"
+      },
+      "spellings": ["戻す"]
+    },
+    {
+      "key": "hirou",
+      "jp": "ひろう",
+      "meaning": {
+        "id": "memungut",
+        "en": "to pick up"
+      },
+      "spellings": ["拾う"]
+    },
+    {
       "key": "hisshi",
       "jp": "ひっし",
       "meaning": {
@@ -121,6 +139,15 @@
       },
       "spellings": ["覚えた"],
       "form": true
+    },
+    {
+      "key": "hodoku",
+      "jp": "ほどく",
+      "meaning": {
+        "id": "melepas ikatan",
+        "en": "to untie"
+      },
+      "spellings": ["解く"]
     }
   ],
   "carriers": [
@@ -152,7 +179,7 @@
       "char": "死",
       "word": "hisshi",
       "jp": "必死",
-      "reading": "ひっ"
+      "reading": "し"
     }
   ],
   "patterns": {
@@ -184,6 +211,9 @@
         },
         {
           "words": ["roujin", "kiki", "kaki"]
+        },
+        {
+          "words": ["modosu", "hirou"]
         },
         {
           "pattern": "wasureru",
@@ -248,88 +278,78 @@
           "kind": "write",
           "target": "wasureru",
           "prompt": {
-            "id": "Katakan: saya lupa tanya jalan ke bapak tua itu.",
-            "en": "Say: I forgot to ask the old man the way."
+            "id": "Katakan: saya lupa tanya jalan ke pegawai toko.",
+            "en": "Say: I forgot to ask the clerk the way."
           },
-          "accept": ["^(?:ろうじん|老人)に(?:みち|道)を(?:きき|聞き)わすれました$"],
-          "example": "老人に道を聞きわすれました",
-          "words": ["roujin", "road", "kiki"]
+          "accept": ["^(?:てんいん|店員)に(?:みち|道)を(?:きき|聞き)わすれました$"],
+          "example": "店員に道を聞きわすれました",
+          "words": ["clerk", "road", "kiki"]
         },
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["kake", "kai", "roujin", "kiki", "kaki"]
+          "words": ["kake", "kai", "roujin", "kiki"]
         },
         {
-          "key": "one-03-l05",
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tsurai"],
+          "meaning": {
+            "id": "berat, menyiksa",
+            "en": "tough, painful"
+          },
+          "choices": ["つらい", "まさか", "おうえん"],
+          "answer": 0,
+          "key": "one-03-l04"
+        },
+        {
+          "key": "one-04-l05",
           "kind": "match",
-          "words": ["ichii", "arasou", "yaburu", "hashiri"]
+          "words": ["yaburu", "tasu", "tsukamu", "hashiri"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tsurai"],
-          "jp": "つらい",
+          "words": ["nuku"],
+          "jp": "抜く",
           "choices": [
             {
-              "id": "berat, menyiksa",
-              "en": "tough, painful"
+              "id": "mencabut, melewati",
+              "en": "to pull out"
             },
             {
-              "id": "Inuyama",
-              "en": "Inuyama"
+              "id": "mengecualikan",
+              "en": "to exclude, remove"
             },
             {
-              "id": "Dragons (tim bisbol Nagoya)",
-              "en": "the Dragons (Nagoya baseball team)"
+              "id": "miring, condong",
+              "en": "to lean, incline"
             }
           ],
           "answer": 0,
-          "key": "one-05-l03"
+          "key": "one-12-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["oikakeru"],
-          "jp": "追いかける",
+          "words": ["akirameru"],
+          "jp": "あきらめる",
           "choices": [
             {
-              "id": "mengejar",
-              "en": "to chase"
+              "id": "menyerah",
+              "en": "to give up"
             },
             {
-              "id": "menangkap",
-              "en": "to catch"
+              "id": "berkeliling",
+              "en": "to go around, tour"
             },
             {
-              "id": "memberi",
-              "en": "to give"
+              "id": "kalah",
+              "en": "to lose"
             }
           ],
           "answer": 0,
-          "key": "one-10-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["uma"],
-          "jp": "馬",
-          "choices": [
-            {
-              "id": "kuda",
-              "en": "horse"
-            },
-            {
-              "id": "Inuyama",
-              "en": "Inuyama"
-            },
-            {
-              "id": "skor",
-              "en": "score"
-            }
-          ],
-          "answer": 0,
-          "key": "one-09-l03"
+          "key": "one-18-l02"
         },
         {
           "kind": "drill",
@@ -346,37 +366,40 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["tsurai"],
+          "type": "L09",
+          "words": ["kare", "saigo", "nage"],
+          "trains": "nuku",
           "meaning": {
-            "id": "berat, menyiksa",
-            "en": "tough, painful"
+            "id": "Dia melempar sampai akhir.",
+            "en": "He pitched to the very end."
           },
-          "choices": ["つらい", "犬山", "ドラゴンズ"],
+          "before": "彼は最後まで投げ",
+          "after": "",
+          "choices": ["ぬきました", "べきでした", "はずでした"],
           "answer": 0,
-          "key": "one-34-l04"
+          "key": "one-11-l09"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["inuyama"],
-          "jp": "犬山",
+          "type": "L03",
+          "words": ["tsurai"],
+          "jp": "つらい",
           "choices": [
             {
-              "id": "Inuyama",
-              "en": "Inuyama"
+              "id": "berat, menyiksa",
+              "en": "tough, painful"
             },
             {
-              "id": "peringkat satu",
-              "en": "first place"
+              "id": "masa iya, tidak mungkin",
+              "en": "no way, surely not"
             },
             {
-              "id": "skor",
-              "en": "score"
+              "id": "dukungan, menyemangati",
+              "en": "cheering"
             }
           ],
           "answer": 0,
-          "key": "one-14-l02"
+          "key": "one-07-l03"
         },
         {
           "kind": "drill",
@@ -393,25 +416,40 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["oikakeru"],
-          "jp": "追いかける",
+          "type": "L02",
+          "words": ["nuku"],
+          "jp": "抜く",
           "choices": [
             {
-              "id": "mengejar",
-              "en": "to chase"
+              "id": "mencabut, melewati",
+              "en": "to pull out"
             },
             {
-              "id": "menangkap",
-              "en": "to catch"
+              "id": "mengecualikan",
+              "en": "to exclude, remove"
             },
             {
-              "id": "memberi",
-              "en": "to give"
+              "id": "miring, condong",
+              "en": "to lean, incline"
             }
           ],
           "answer": 0,
-          "key": "one-13-l03"
+          "key": "one-13-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["inuyama", "aruite", "ike"],
+          "trains": "kkonai",
+          "meaning": {
+            "id": "Mana mungkin jalan kaki sampai Inuyama.",
+            "en": "There's no way you can walk to Inuyama."
+          },
+          "before": "犬山まで歩いて行け",
+          "after": "よ",
+          "choices": ["っこない", "ながら", "ばかり"],
+          "answer": 0,
+          "key": "one-16-l09"
         },
         {
           "kind": "drill",
@@ -424,41 +462,61 @@
               "en": "elderly person"
             },
             {
-              "id": "Inuyama",
-              "en": "Inuyama"
+              "id": "masa iya, tidak mungkin",
+              "en": "no way, surely not"
             },
             {
-              "id": "skor",
-              "en": "score"
+              "id": "peringkat satu",
+              "en": "first place"
             }
           ],
           "answer": 0,
-          "key": "one-35-l03"
+          "key": "one-33-l03"
+        },
+        {
+          "key": "one-34-l05",
+          "kind": "match",
+          "words": ["kaki", "kiki", "kake", "kai"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["uma"],
+          "words": ["nuku"],
           "meaning": {
-            "id": "kuda",
-            "en": "horse"
+            "id": "mencabut, melewati",
+            "en": "to pull out"
           },
-          "choices": ["馬", "老人", "一位"],
+          "choices": ["抜く", "のぞく", "かたむく"],
           "answer": 0,
-          "key": "one-51-l04"
+          "key": "one-52-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["nagoya", "road", "hashiri"],
+          "words": ["kare", "saigo", "nage"],
           "trains": "nuku",
           "meaning": {
-            "id": "Saya berlari menyusuri jalan Nagoya sampai tuntas.",
-            "en": "I ran the Nagoya course to the end."
+            "id": "Dia melempar sampai akhir.",
+            "en": "He pitched to the very end."
           },
-          "tokens": ["名古屋", "の", "道", "を", "走り", "ぬきました"],
-          "distractors": ["書き"],
-          "key": "one-36-l06"
+          "tokens": ["彼", "は", "最後", "まで", "投げ", "ぬきました"],
+          "distractors": ["掛け"],
+          "key": "one-35-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["sea", "obore"],
+          "trains": "sou-ni-naru",
+          "meaning": {
+            "id": "Saya hampir tenggelam di laut.",
+            "en": "I almost drowned in the sea."
+          },
+          "before": "海でおぼれ",
+          "after": "なりました",
+          "choices": ["そうに", "ように", "ために"],
+          "answer": 0,
+          "key": "one-48-l09"
         },
         {
           "kind": "drill",
@@ -476,19 +534,108 @@
               "en": "write (stem)"
             }
           ],
-          "key": "one-37-l06j"
+          "key": "one-36-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["oikakeru"],
+          "words": ["roujin"],
           "meaning": {
-            "id": "mengejar",
-            "en": "to chase"
+            "id": "lansia",
+            "en": "elderly person"
           },
-          "choices": ["追いかける", "捕まえる", "与える"],
+          "choices": ["老人", "まさか", "一位"],
           "answer": 0,
-          "key": "one-53-l04"
+          "key": "one-49-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nagoya", "road", "hashiri"],
+          "trains": "nuku",
+          "meaning": {
+            "id": "Saya berlari menyusuri jalan Nagoya sampai tuntas.",
+            "en": "I ran the Nagoya course to the end."
+          },
+          "tokens": ["名古屋", "の", "道", "を", "走り", "ぬきました"],
+          "distractors": ["書き"],
+          "key": "one-37-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["this-n", "shoes", "aruki"],
+          "trains": "zurai",
+          "meaning": {
+            "id": "Sepatu ini susah dipakai jalan.",
+            "en": "These shoes are hard to walk in."
+          },
+          "before": "この靴は歩き",
+          "after": "です",
+          "choices": ["づらい", "ばかり", "どころ"],
+          "answer": 0,
+          "key": "one-51-l09"
+        },
+        {
+          "key": "one-67-l05",
+          "kind": "match",
+          "words": ["modosu", "hirou", "kake", "kai"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["akirameru"],
+          "jp": "あきらめる",
+          "choices": [
+            {
+              "id": "menyerah",
+              "en": "to give up"
+            },
+            {
+              "id": "berkeliling",
+              "en": "to go around, tour"
+            },
+            {
+              "id": "kalah",
+              "en": "to lose"
+            }
+          ],
+          "answer": 0,
+          "key": "one-82-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tsurai"],
+          "jp": "つらい",
+          "choices": [
+            {
+              "id": "berat, menyiksa",
+              "en": "tough, painful"
+            },
+            {
+              "id": "lansia",
+              "en": "elderly person"
+            },
+            {
+              "id": "skor",
+              "en": "score"
+            }
+          ],
+          "answer": 0,
+          "key": "one-84-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["uma"],
+          "meaning": {
+            "id": "kuda",
+            "en": "horse"
+          },
+          "choices": ["馬", "老人", "つらい"],
+          "answer": 0,
+          "key": "one-88-l04"
         },
         {
           "kind": "drill",
@@ -499,21 +646,31 @@
             "id": "Mana mungkin habis dimakan sendirian.",
             "en": "There's no way I can eat it all alone."
           },
-          "tokens": ["一人", "で", "全部", "食べ", "っこないです"],
-          "distractors": ["買い"],
-          "key": "one-38-l06"
+          "tokens": ["一人", "で", "全部", "食べ", "きれっこないよ"],
+          "distractors": ["掛け"],
+          "key": "one-68-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["inuyama"],
-          "meaning": {
-            "id": "Inuyama",
-            "en": "Inuyama"
-          },
-          "choices": ["犬山", "老人", "つらい"],
+          "type": "L02",
+          "words": ["roujin"],
+          "jp": "老人",
+          "choices": [
+            {
+              "id": "lansia",
+              "en": "elderly person"
+            },
+            {
+              "id": "masa iya, tidak mungkin",
+              "en": "no way, surely not"
+            },
+            {
+              "id": "peringkat satu",
+              "en": "first place"
+            }
+          ],
           "answer": 0,
-          "key": "one-55-l04"
+          "key": "one-89-l02"
         },
         {
           "kind": "drill",
@@ -531,25 +688,54 @@
               "en": "elderly person"
             }
           ],
-          "key": "one-39-l06j"
+          "key": "one-69-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["akirameru"],
+          "meaning": {
+            "id": "menyerah",
+            "en": "to give up"
+          },
+          "choices": ["あきらめる", "めぐる", "負ける"],
+          "answer": 0,
+          "key": "one-83-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["child", "uma", "oikakeru", "oitsuke"],
+          "words": ["child", "uma", "oitsuke"],
           "trains": "kkonai",
           "meaning": {
-            "id": "Anak itu mengejar kuda, tapi mana mungkin terkejar.",
-            "en": "The kid chases the horse, but there's no way he'll catch it."
+            "id": "Biarpun anak itu mengejar kuda, mana mungkin terkejar.",
+            "en": "Even if the kid chases the horse, he'll never catch it."
           },
-          "tokens": ["子供", "が", "馬", "を", "追いかける", "けど、", "追いつけ", "っこないです"],
+          "tokens": ["子供", "が", "馬", "をおいかけても、", "追いつけ", "っこないよ"],
           "distractors": ["書き"],
-          "key": "one-65-l06"
+          "key": "one-70-l06"
         },
         {
-          "key": "one-77-l05",
-          "kind": "match",
-          "words": ["roujin", "kiki", "kaki"]
+          "kind": "drill",
+          "type": "L03",
+          "words": ["uma"],
+          "jp": "馬",
+          "choices": [
+            {
+              "id": "kuda",
+              "en": "horse"
+            },
+            {
+              "id": "lansia",
+              "en": "elderly person"
+            },
+            {
+              "id": "berat, menyiksa",
+              "en": "tough, painful"
+            }
+          ],
+          "answer": 0,
+          "key": "one-87-l03"
         },
         {
           "kind": "drill",
@@ -567,7 +753,45 @@
               "en": "lock, hang (stem)"
             }
           ],
-          "key": "one-66-l06j"
+          "key": "one-71-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["inuyama"],
+          "meaning": {
+            "id": "Inuyama",
+            "en": "Inuyama"
+          },
+          "choices": ["犬山", "老人", "馬"],
+          "answer": 0,
+          "key": "one-93-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["doragonzu", "saigo", "tatakai"],
+          "trains": "nuku",
+          "meaning": {
+            "id": "Dragons bertarung sampai akhir.",
+            "en": "The Dragons fought to the very end."
+          },
+          "tokens": ["ドラゴンズ", "は", "最後", "まで", "戦い", "ぬきました"],
+          "distractors": ["掛け"],
+          "key": "one-121-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["inuyama", "aruite", "ike"],
+          "trains": "kkonai",
+          "meaning": {
+            "id": "Mana mungkin jalan kaki sampai Inuyama.",
+            "en": "There's no way you can walk to Inuyama."
+          },
+          "tokens": ["犬山", "まで", "歩いて", "行け", "っこないよ"],
+          "distractors": ["掛け"],
+          "key": "one-122-l06"
         },
         {
           "kind": "drill",
@@ -584,155 +808,151 @@
               "en": "elderly person"
             },
             {
-              "id": "berat, menyiksa",
-              "en": "tough, painful"
+              "id": "kuda",
+              "en": "horse"
             }
           ],
           "answer": 0,
-          "key": "one-79-l03"
+          "key": "one-134-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["inuyama", "aruite", "ike"],
-          "trains": "kkonai",
-          "jp": "犬山まで歩いて行けっこないです",
+          "words": ["katsu", "makeru", "fan", "doragonzu", "ouen"],
+          "trains": "ni-kakawarazu",
           "meaning": {
-            "id": "Mana mungkin jalan kaki sampai Inuyama.",
-            "en": "There's no way you can walk to Inuyama."
+            "id": "Menang atau kalah, penggemar tetap mendukung Dragons.",
+            "en": "Win or lose, the fans cheer for the Dragons."
           },
-          "decoys": [
-            {
-              "id": "lansia",
-              "en": "elderly person"
-            }
+          "tokens": [
+            "勝つ",
+            "か",
+            "負ける",
+            "かにかかわらず、",
+            "ファン",
+            "は",
+            "ドラゴンズ",
+            "を",
+            "おうえん",
+            "します"
           ],
-          "key": "one-68-l06j"
+          "distractors": ["もどす"],
+          "key": "one-123-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["roujin"],
+          "words": ["oikakeru"],
           "meaning": {
-            "id": "lansia",
-            "en": "elderly person"
+            "id": "mengejar",
+            "en": "to chase"
           },
-          "choices": ["老人", "犬山", "得点"],
+          "choices": ["追いかける", "めぐる", "投げる"],
           "answer": 0,
-          "key": "one-80-l04"
+          "key": "one-135-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["doragonzu", "saigo", "tatakai"],
-          "trains": "nuku",
+          "words": ["tenki", "shiai", "aru-masu"],
+          "trains": "ni-kakawarazu",
           "meaning": {
-            "id": "Dragons bertarung sampai akhir.",
-            "en": "The Dragons fought to the very end."
+            "id": "Apa pun cuacanya, pertandingan tetap ada.",
+            "en": "The game is on regardless of the weather."
           },
-          "tokens": ["ドラゴンズ", "は", "最後", "まで", "戦い", "ぬきました"],
-          "distractors": ["掛け"],
-          "key": "one-67-l06"
+          "tokens": ["天気", "にかかわらず、", "試合", "は", "あります"],
+          "distractors": ["老人"],
+          "key": "one-124-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tsurai"],
-          "jp": "つらい",
+          "words": ["inuyama"],
+          "jp": "犬山",
           "choices": [
             {
-              "id": "berat, menyiksa",
-              "en": "tough, painful"
+              "id": "Inuyama",
+              "en": "Inuyama"
             },
             {
               "id": "lansia",
               "en": "elderly person"
             },
             {
-              "id": "dukungan, menyemangati",
-              "en": "cheering"
+              "id": "kuda",
+              "en": "horse"
             }
           ],
           "answer": 0,
-          "key": "one-81-l02"
+          "key": "one-136-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["masaka"],
+          "meaning": {
+            "id": "masa iya, tidak mungkin",
+            "en": "no way, surely not"
+          },
+          "choices": ["まさか", "老人", "犬山"],
+          "answer": 0,
+          "key": "one-139-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["oikakeru"],
+          "jp": "追いかける",
+          "choices": [
+            {
+              "id": "mengejar",
+              "en": "to chase"
+            },
+            {
+              "id": "melempar",
+              "en": "to throw"
+            },
+            {
+              "id": "kalah",
+              "en": "to lose"
+            }
+          ],
+          "answer": 0,
+          "key": "one-138-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["meguru"],
+          "jp": "めぐる",
+          "choices": [
+            {
+              "id": "berkeliling",
+              "en": "to go around, tour"
+            },
+            {
+              "id": "melempar",
+              "en": "to throw"
+            },
+            {
+              "id": "kalah",
+              "en": "to lose"
+            }
+          ],
+          "answer": 0,
+          "key": "one-148-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
           "words": ["doragonzu"],
-          "jp": "ドラゴンズ",
-          "choices": [
-            {
-              "id": "Dragons (tim bisbol Nagoya)",
-              "en": "the Dragons (Nagoya baseball team)"
-            },
-            {
-              "id": "lansia",
-              "en": "elderly person"
-            },
-            {
-              "id": "peringkat satu",
-              "en": "first place"
-            }
-          ],
-          "answer": 0,
-          "key": "one-84-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["makeru"],
           "meaning": {
-            "id": "kalah",
-            "en": "to lose"
+            "id": "Dragons (tim bisbol Nagoya)",
+            "en": "the Dragons (Nagoya baseball team)"
           },
-          "choices": ["負ける", "追いかける", "破る"],
+          "choices": ["ドラゴンズ", "老人", "つらい"],
           "answer": 0,
-          "key": "one-90-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["roujin"],
-          "jp": "老人",
-          "choices": [
-            {
-              "id": "lansia",
-              "en": "elderly person"
-            },
-            {
-              "id": "Inuyama",
-              "en": "Inuyama"
-            },
-            {
-              "id": "skor",
-              "en": "score"
-            }
-          ],
-          "answer": 0,
-          "key": "one-86-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ouen"],
-          "jp": "おうえん",
-          "choices": [
-            {
-              "id": "dukungan, menyemangati",
-              "en": "cheering"
-            },
-            {
-              "id": "lansia",
-              "en": "elderly person"
-            },
-            {
-              "id": "Inuyama",
-              "en": "Inuyama"
-            }
-          ],
-          "answer": 0,
-          "key": "one-94-l03"
+          "key": "one-147-l04"
         }
       ],
       "sessions": [
@@ -775,17 +995,18 @@
             }
           ],
           "exercises": [
-            "one-03-l05",
-            "one-05-l03",
-            "one-10-l02",
-            "one-09-l03",
+            "one-03-l04",
+            "one-04-l05",
+            "one-12-l03",
+            "one-18-l02",
             "s2-write-1",
             "one-02-l06",
-            "one-34-l04",
-            "one-14-l02",
+            "one-11-l09",
+            "one-07-l03",
             "one-01-l06",
             "s2-write-2",
-            "one-13-l03"
+            "one-13-l02",
+            "one-16-l09"
           ]
         },
         {
@@ -795,33 +1016,54 @@
             }
           ],
           "exercises": [
-            "one-35-l03",
-            "s2-match-1",
-            "one-51-l04",
-            "one-36-l06",
+            "one-33-l03",
+            "one-34-l05",
+            "one-52-l04",
             "s2-write-3",
-            "one-37-l06j",
-            "one-53-l04",
-            "one-38-l06",
-            "one-55-l04",
-            "one-39-l06j"
+            "one-35-l06",
+            "one-48-l09",
+            "one-36-l06j",
+            "one-49-l04",
+            "one-37-l06",
+            "one-51-l09"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["modosu", "hirou"]
+            }
+          ],
+          "exercises": [
+            "one-67-l05",
+            "one-82-l03",
+            "one-84-l02",
+            "one-88-l04",
+            "one-68-l06",
+            "one-89-l02",
+            "one-69-l06j",
+            "one-83-l04",
+            "one-70-l06",
+            "one-87-l03",
+            "one-71-l06j",
+            "one-93-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "one-65-l06",
-            "one-77-l05",
-            "one-66-l06j",
-            "one-79-l03",
-            "one-68-l06j",
-            "one-80-l04",
-            "one-67-l06",
-            "one-81-l02",
-            "one-84-l03",
-            "one-90-l04",
-            "one-86-l02",
-            "one-94-l03"
+            "one-121-l06",
+            "s2-match-1",
+            "one-122-l06",
+            "one-134-l03",
+            "one-123-l06",
+            "one-135-l04",
+            "one-124-l06",
+            "one-136-l02",
+            "one-139-l04",
+            "one-138-l03",
+            "one-148-l02",
+            "one-147-l04"
           ]
         }
       ]
@@ -840,7 +1082,7 @@
           "words": ["hayashi", "tanbo"]
         },
         {
-          "words": ["demashita", "oboeta"]
+          "words": ["demashita", "oboeta", "hodoku"]
         },
         {
           "pattern": "ta-tsumori",
@@ -864,7 +1106,7 @@
               "words": ["hisshi", "hashitta", "maniaimasen"],
               "jp": "必死に走ったつもりでしたが、間に合いませんでした",
               "meaning": {
-                "id": "Sudah lari sekuat tenaga, tetap tidak keburu.",
+                "id": "Saya kira sudah lari sekuat tenaga, tapi tak keburu.",
                 "en": "I thought I ran my hardest, but I didn't make it."
               }
             }
@@ -876,56 +1118,6 @@
         }
       ],
       "exercises": [
-        {
-          "key": "s3-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ta-tsumori",
-              "words": ["kagi", "kaketa"],
-              "jp": "かぎを掛けたつもりでした",
-              "meaning": {
-                "id": "Saya kira sudah mengunci.",
-                "en": "I thought I had locked it."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ta-tsumori",
-                "words": ["kagi", "kaketa"],
-                "jp": "かぎを掛けたつもりでした",
-                "meaning": {
-                  "id": "Saya kira sudah mengunci.",
-                  "en": "I thought I had locked it."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ta-tsumori",
-                "words": ["hisshi", "hashitta", "maniaimasen"],
-                "jp": "必死に走ったつもりでしたが、間に合いませんでした",
-                "meaning": {
-                  "id": "Sudah lari sekuat tenaga, tetap tidak keburu.",
-                  "en": "I thought I ran my hardest, but I didn't make it."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wasureru",
-                "words": ["kagi", "kake"],
-                "jp": "かぎを掛けわすれました",
-                "meaning": {
-                  "id": "Saya lupa mengunci.",
-                  "en": "I forgot to lock the door."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "s3-write-1",
           "kind": "write",
@@ -943,7 +1135,7 @@
           "kind": "write",
           "target": "ta-tsumori",
           "prompt": {
-            "id": "Katakan: sudah lari sekuat tenaga, tetap tidak keburu.",
+            "id": "Katakan: saya kira sudah lari sekuat tenaga, tapi tak keburu.",
             "en": "Say: I thought I ran my hardest, but I didn't make it."
           },
           "accept": [
@@ -957,24 +1149,19 @@
           "kind": "write",
           "target": "ta-tsumori",
           "prompt": {
-            "id": "Katakan: saya kira jalan di hutan Inuyama, ternyata keluar di sawah.",
-            "en": "Say: I thought I was walking through the Inuyama woods, but came out at rice fields."
+            "id": "Katakan: saya kira sedang jalan di hutan Inuyama, ternyata keluar di sawah.",
+            "en": "Say: I thought I was walking in Inuyama woods, but hit rice fields."
           },
           "accept": [
-            "^(?:いぬやま|犬山)の(?:はやし|林)を(?:あるいた|歩いた)つもりでしたが(?:たんぼ|田んぼ)に(?:でました|出ました)$"
+            "^(?:いぬやま|犬山)の(?:はやし|林)を(?:あるいて|歩いて)いるつもりでしたが(?:たんぼ|田んぼ)に(?:でました|出ました)$"
           ],
-          "example": "犬山の林を歩いたつもりでしたが、田んぼに出ました",
-          "words": ["inuyama", "hayashi", "aruita", "tanbo", "demashita"]
+          "example": "犬山の林を歩いているつもりでしたが、田んぼに出ました",
+          "words": ["inuyama", "hayashi", "aruite", "tanbo", "demashita"]
         },
         {
           "key": "s3-match-1",
           "kind": "match",
           "words": ["hisshi", "hashitta", "hayashi", "tanbo"]
-        },
-        {
-          "key": "s3-match-2",
-          "kind": "match",
-          "words": ["demashita", "kaketa", "oboeta"]
         },
         {
           "kind": "drill",
@@ -991,15 +1178,15 @@
               "en": "elderly person"
             },
             {
-              "id": "skor",
-              "en": "score"
+              "id": "peringkat satu",
+              "en": "first place"
             }
           ],
           "answer": 0,
-          "key": "two-121-l03"
+          "key": "two-174-l03"
         },
         {
-          "key": "two-125-l05",
+          "key": "two-178-l05",
           "kind": "match",
           "words": ["hashitta", "kake", "kai", "roujin"]
         },
@@ -1023,7 +1210,97 @@
             }
           ],
           "answer": 0,
-          "key": "two-123-l03"
+          "key": "two-176-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["oikakeru"],
+          "jp": "追いかける",
+          "choices": [
+            {
+              "id": "mengejar",
+              "en": "to chase"
+            },
+            {
+              "id": "berkeliling",
+              "en": "to go around, tour"
+            },
+            {
+              "id": "melempar",
+              "en": "to throw"
+            }
+          ],
+          "answer": 0,
+          "key": "two-190-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hisshi"],
+          "meaning": {
+            "id": "mati-matian",
+            "en": "desperate"
+          },
+          "choices": ["必死", "老人", "一位"],
+          "answer": 0,
+          "key": "two-175-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["masaka"],
+          "jp": "まさか",
+          "choices": [
+            {
+              "id": "masa iya, tidak mungkin",
+              "en": "no way, surely not"
+            },
+            {
+              "id": "mati-matian",
+              "en": "desperate"
+            },
+            {
+              "id": "lansia",
+              "en": "elderly person"
+            }
+          ],
+          "answer": 0,
+          "key": "two-194-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kaketa"],
+          "meaning": {
+            "id": "mengunci (lampau)",
+            "en": "locked"
+          },
+          "choices": ["掛けた", "走った", "掛け"],
+          "answer": 0,
+          "key": "two-177-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["meguru"],
+          "jp": "めぐる",
+          "choices": [
+            {
+              "id": "berkeliling",
+              "en": "to go around, tour"
+            },
+            {
+              "id": "melempar",
+              "en": "to throw"
+            },
+            {
+              "id": "kalah",
+              "en": "to lose"
+            }
+          ],
+          "answer": 0,
+          "key": "two-185-l03"
         },
         {
           "kind": "drill",
@@ -1040,102 +1317,25 @@
               "en": "desperate"
             },
             {
-              "id": "berat, menyiksa",
-              "en": "tough, painful"
+              "id": "kuda",
+              "en": "horse"
             }
           ],
           "answer": 0,
-          "key": "two-137-l02"
+          "key": "two-198-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["hisshi"],
+          "type": "L06",
+          "words": ["nenrei", "baseball", "tanoshimu"],
+          "trains": "ni-kakawarazu",
           "meaning": {
-            "id": "mati-matian",
-            "en": "desperate"
+            "id": "Tanpa memandang umur, semua bisa menikmati bisbol.",
+            "en": "Anyone can enjoy baseball regardless of age."
           },
-          "choices": ["必死", "老人", "得点"],
-          "answer": 0,
-          "key": "two-122-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["makeru"],
-          "jp": "負ける",
-          "choices": [
-            {
-              "id": "kalah",
-              "en": "to lose"
-            },
-            {
-              "id": "mengejar",
-              "en": "to chase"
-            },
-            {
-              "id": "memecahkan",
-              "en": "to break"
-            }
-          ],
-          "answer": 0,
-          "key": "two-141-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kaketa"],
-          "meaning": {
-            "id": "mengunci (lampau)",
-            "en": "locked"
-          },
-          "choices": ["掛けた", "走った", "掛け"],
-          "answer": 0,
-          "key": "two-124-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["nageru"],
-          "jp": "投げる",
-          "choices": [
-            {
-              "id": "melempar",
-              "en": "to throw"
-            },
-            {
-              "id": "mengejar",
-              "en": "to chase"
-            },
-            {
-              "id": "kalah",
-              "en": "to lose"
-            }
-          ],
-          "answer": 0,
-          "key": "two-132-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ouen"],
-          "jp": "おうえん",
-          "choices": [
-            {
-              "id": "dukungan, menyemangati",
-              "en": "cheering"
-            },
-            {
-              "id": "mati-matian",
-              "en": "desperate"
-            },
-            {
-              "id": "lansia",
-              "en": "elderly person"
-            }
-          ],
-          "answer": 0,
-          "key": "two-145-l02"
+          "tokens": ["ねんれい", "にかかわらず、", "野球", "を", "楽しむ", "ことができます"],
+          "distractors": ["掛け"],
+          "key": "two-188-l06"
         },
         {
           "kind": "drill",
@@ -1152,12 +1352,12 @@
               "en": "rice field"
             },
             {
-              "id": "berat, menyiksa",
-              "en": "tough, painful"
+              "id": "kuda",
+              "en": "horse"
             }
           ],
           "answer": 0,
-          "key": "two-155-l03"
+          "key": "two-208-l03"
         },
         {
           "kind": "drill",
@@ -1179,19 +1379,29 @@
             }
           ],
           "answer": 0,
-          "key": "two-156-l02"
+          "key": "two-209-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["doragonzu"],
-          "meaning": {
-            "id": "Dragons (tim bisbol Nagoya)",
-            "en": "the Dragons (Nagoya baseball team)"
-          },
-          "choices": ["ドラゴンズ", "田んぼ", "犬山"],
+          "type": "L02",
+          "words": ["hisshi"],
+          "jp": "必死",
+          "choices": [
+            {
+              "id": "mati-matian",
+              "en": "desperate"
+            },
+            {
+              "id": "sawah",
+              "en": "rice field"
+            },
+            {
+              "id": "kuda",
+              "en": "horse"
+            }
+          ],
           "answer": 0,
-          "key": "two-176-l04"
+          "key": "two-210-l02"
         },
         {
           "kind": "drill",
@@ -1199,12 +1409,12 @@
           "words": ["hisshi", "hashitta", "maniaimasen"],
           "trains": "ta-tsumori",
           "meaning": {
-            "id": "Sudah lari sekuat tenaga, tetap tidak keburu.",
+            "id": "Saya kira sudah lari sekuat tenaga, tapi tak keburu.",
             "en": "I thought I ran my hardest, but I didn't make it."
           },
           "tokens": ["必死", "に", "走った", "つもりでしたが、", "間に合いません", "でした"],
           "distractors": ["掛けた"],
-          "key": "two-159-l06"
+          "key": "two-213-l06"
         },
         {
           "kind": "drill",
@@ -1214,40 +1424,47 @@
             "id": "hutan kecil",
             "en": "grove"
           },
-          "choices": ["林", "田んぼ", "つらい"],
+          "choices": ["林", "田んぼ", "馬"],
           "answer": 0,
-          "key": "two-171-l04"
+          "key": "two-225-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tenki", "shiai", "aru-masu"],
-          "trains": "ni-kakawarazu",
+          "words": ["ichii", "arasou", "shiai", "customer", "few-a"],
+          "trains": "ni-mo-kakawarazu",
           "meaning": {
-            "id": "Apa pun cuacanya, pertandingan tetap ada.",
-            "en": "The game is on regardless of the weather."
+            "id": "Meski pertandingan perebutan peringkat satu, penontonnya sedikit.",
+            "en": "Despite it being a game for first place, the crowd is small."
           },
-          "tokens": ["天気", "にかかわらず、", "試合", "は", "あります"],
-          "distractors": ["掛けた"],
-          "key": "two-161-l06"
+          "tokens": [
+            "一位",
+            "を",
+            "争う",
+            "試合",
+            "にもかかわらず、",
+            "お客さん",
+            "が",
+            "少ない",
+            "です"
+          ],
+          "distractors": ["林"],
+          "key": "two-215-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
+          "type": "L09",
           "words": ["kagi", "kaketa"],
           "trains": "ta-tsumori",
-          "choiceTrains": ["ta-tsumori", "wasureru"],
           "meaning": {
             "id": "Saya kira sudah mengunci.",
             "en": "I thought I had locked it."
           },
-          "choices": [
-            "かぎを掛けたつもりでした",
-            "必死に走ったつもりでしたが、間に合いませんでした",
-            "かぎを掛けわすれました"
-          ],
+          "before": "かぎを掛けた",
+          "after": "でした",
+          "choices": ["つもり", "ながら", "たびに"],
           "answer": 0,
-          "key": "two-169-l04"
+          "key": "two-224-l09"
         },
         {
           "kind": "drill",
@@ -1259,25 +1476,20 @@
           },
           "choices": ["田んぼ", "林", "必死"],
           "answer": 0,
-          "key": "two-174-l04"
+          "key": "two-227-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tsurai", "saigo", "yari"],
-          "trains": "nuku",
-          "jp": "つらいけど、最後までやりぬきます",
+          "words": ["sea", "obore"],
+          "trains": "sou-ni-naru",
           "meaning": {
-            "id": "Biarpun berat, aku lakukan sampai tuntas.",
-            "en": "It's tough, but I'll see it through."
+            "id": "Saya hampir tenggelam di laut.",
+            "en": "I almost drowned in the sea."
           },
-          "decoys": [
-            {
-              "id": "hutan kecil",
-              "en": "grove"
-            }
-          ],
-          "key": "two-162-l06j"
+          "tokens": ["海", "で", "おぼれ", "そうになりました"],
+          "distractors": ["必死"],
+          "key": "two-216-l06"
         },
         {
           "kind": "drill",
@@ -1299,29 +1511,34 @@
             }
           ],
           "answer": 0,
-          "key": "two-187-l02"
+          "key": "two-238-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["makeru"],
-          "jp": "負ける",
+          "words": ["hodoku"],
+          "jp": "解く",
           "choices": [
             {
-              "id": "kalah",
-              "en": "to lose"
+              "id": "melepas ikatan",
+              "en": "to untie"
             },
             {
-              "id": "mengejar",
-              "en": "to chase"
+              "id": "mencabut, melewati",
+              "en": "to pull out"
             },
             {
-              "id": "memecahkan",
-              "en": "to break"
+              "id": "miring, condong",
+              "en": "to lean, incline"
             }
           ],
           "answer": 0,
-          "key": "two-204-l03"
+          "key": "two-240-l03"
+        },
+        {
+          "key": "two-242-l05",
+          "kind": "match",
+          "words": ["demashita", "kake", "kai", "roujin"]
         },
         {
           "kind": "drill",
@@ -1333,7 +1550,7 @@
           },
           "choices": ["走った", "覚えた", "掛けた"],
           "answer": 0,
-          "key": "two-205-l04"
+          "key": "two-258-l04"
         },
         {
           "kind": "drill",
@@ -1346,72 +1563,57 @@
           },
           "tokens": ["かぎ", "を", "掛けた", "つもりでした"],
           "distractors": ["覚えた"],
-          "key": "two-188-l06"
+          "key": "two-243-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["rain", "fan", "many", "come-mashita"],
-          "trains": "ni-mo-kakawarazu",
+          "words": ["stairs", "korobi"],
+          "trains": "sou-ni-naru",
           "meaning": {
-            "id": "Meski hujan, banyak penggemar datang.",
-            "en": "Despite the rain, lots of fans came."
+            "id": "Saya hampir jatuh di tangga.",
+            "en": "I almost fell on the stairs."
           },
-          "tokens": ["雨", "にもかかわらず、", "ファン", "が", "たくさん", "来ました"],
+          "tokens": ["かいだん", "で", "転び", "そうになりました"],
           "distractors": ["必死"],
-          "key": "two-190-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["nageru"],
-          "jp": "投げる",
-          "choices": [
-            {
-              "id": "melempar",
-              "en": "to throw"
-            },
-            {
-              "id": "mengejar",
-              "en": "to chase"
-            },
-            {
-              "id": "kalah",
-              "en": "to lose"
-            }
-          ],
-          "answer": 0,
-          "key": "two-206-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["doragonzu", "tokuten", "many-a", "makemashita"],
-          "trains": "ni-mo-kakawarazu",
-          "meaning": {
-            "id": "Meski skornya banyak, Dragons kalah.",
-            "en": "Despite scoring a lot, the Dragons lost."
-          },
-          "tokens": ["ドラゴンズ", "は", "得点", "が", "多い", "にもかかわらず、", "負けました"],
-          "distractors": ["走った"],
-          "key": "two-192-l06"
+          "key": "two-245-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hisshi", "hashitta", "maniaimasen"],
-          "trains": "ta-tsumori",
+          "words": ["oboeta"],
           "meaning": {
-            "id": "Sudah lari sekuat tenaga, tetap tidak keburu.",
-            "en": "I thought I ran my hardest, but I didn't make it."
+            "id": "hafal (lampau)",
+            "en": "memorized"
           },
-          "choices": [
-            "必死に走ったつもりでしたが、間に合いませんでした",
-            "必死に走ったつもりでしたが、間に合いました",
-            "必死に走ったつもりでしたが、間に合いません"
-          ],
+          "choices": ["覚えた", "掛けた", "おぼれ"],
           "answer": 0,
-          "key": "two-200-l04"
+          "key": "two-239-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["fukai", "place-n", "fish", "mi"],
+          "trains": "zurai",
+          "meaning": {
+            "id": "Ikan di tempat yang dalam susah dilihat.",
+            "en": "Fish in deep places are hard to see."
+          },
+          "tokens": ["深い", "所", "の", "魚", "は", "見", "づらいです"],
+          "distractors": ["出ました"],
+          "key": "two-247-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hodoku"],
+          "meaning": {
+            "id": "melepas ikatan",
+            "en": "to untie"
+          },
+          "choices": ["解く", "抜く", "かたむく"],
+          "answer": 0,
+          "key": "two-241-l04"
         }
       ],
       "sessions": [
@@ -1422,15 +1624,16 @@
             }
           ],
           "exercises": [
-            "two-121-l03",
-            "two-125-l05",
-            "two-123-l03",
-            "two-137-l02",
-            "two-122-l04",
-            "two-141-l02",
-            "two-124-l04",
-            "two-132-l03",
-            "two-145-l02"
+            "two-174-l03",
+            "two-178-l05",
+            "two-176-l03",
+            "two-190-l02",
+            "two-175-l04",
+            "two-194-l02",
+            "two-177-l04",
+            "two-185-l03",
+            "two-198-l02",
+            "two-188-l06"
           ]
         },
         {
@@ -1460,7 +1663,7 @@
                   "words": ["hisshi", "hashitta", "maniaimasen"],
                   "jp": "必死に走ったつもりでしたが、間に合いませんでした",
                   "meaning": {
-                    "id": "Sudah lari sekuat tenaga, tetap tidak keburu.",
+                    "id": "Saya kira sudah lari sekuat tenaga, tapi tak keburu.",
                     "en": "I thought I ran my hardest, but I didn't make it."
                   }
                 }
@@ -1472,38 +1675,37 @@
             }
           ],
           "exercises": [
-            "two-155-l03",
-            "two-156-l02",
+            "two-208-l03",
+            "two-209-l02",
             "s3-match-1",
-            "two-176-l04",
+            "two-210-l02",
             "s3-write-1",
-            "two-159-l06",
-            "two-171-l04",
-            "two-161-l06",
-            "two-169-l04",
+            "two-213-l06",
+            "two-225-l04",
+            "two-215-l06",
+            "two-224-l09",
             "s3-write-2",
-            "two-174-l04",
-            "two-162-l06j"
+            "two-227-l04",
+            "two-216-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["demashita", "oboeta"]
+              "words": ["demashita", "oboeta", "hodoku"]
             }
           ],
           "exercises": [
-            "two-187-l02",
-            "s3-match-2",
-            "two-204-l03",
-            "two-205-l04",
-            "two-188-l06",
+            "two-238-l02",
+            "two-240-l03",
+            "two-242-l05",
+            "two-258-l04",
+            "two-243-l06",
             "s3-write-3",
-            "two-190-l06",
-            "two-206-l02",
-            "two-192-l06",
-            "s3-listen",
-            "two-200-l04"
+            "two-245-l06",
+            "two-239-l04",
+            "two-247-l06",
+            "two-241-l04"
           ]
         }
       ]
@@ -1572,76 +1774,31 @@
           "kind": "write",
           "target": "wasureru",
           "prompt": {
-            "id": "Katakan: saya lupa tanya jalan ke bapak tua itu.",
-            "en": "Say: I forgot to ask the old man the way."
+            "id": "Katakan: saya lupa tanya jalan ke pegawai toko.",
+            "en": "Say: I forgot to ask the clerk the way."
           },
-          "accept": ["^(?:ろうじん|老人)に(?:みち|道)を(?:きき|聞き)わすれました$"],
-          "example": "老人に道を聞きわすれました",
-          "words": ["roujin", "road", "kiki"]
+          "accept": ["^(?:てんいん|店員)に(?:みち|道)を(?:きき|聞き)わすれました$"],
+          "example": "店員に道を聞きわすれました",
+          "words": ["clerk", "road", "kiki"]
         },
         {
           "key": "s3-write-b",
           "kind": "write",
           "target": "ta-tsumori",
           "prompt": {
-            "id": "Katakan: saya kira jalan di hutan Inuyama, ternyata keluar di sawah.",
-            "en": "Say: I thought I was walking through the Inuyama woods, but came out at rice fields."
+            "id": "Katakan: saya kira sedang jalan di hutan Inuyama, ternyata keluar di sawah.",
+            "en": "Say: I thought I was walking in Inuyama woods, but hit rice fields."
           },
           "accept": [
-            "^(?:いぬやま|犬山)の(?:はやし|林)を(?:あるいた|歩いた)つもりでしたが(?:たんぼ|田んぼ)に(?:でました|出ました)$"
+            "^(?:いぬやま|犬山)の(?:はやし|林)を(?:あるいて|歩いて)いるつもりでしたが(?:たんぼ|田んぼ)に(?:でました|出ました)$"
           ],
-          "example": "犬山の林を歩いたつもりでしたが、田んぼに出ました",
-          "words": ["inuyama", "hayashi", "aruita", "tanbo", "demashita"]
+          "example": "犬山の林を歩いているつもりでしたが、田んぼに出ました",
+          "words": ["inuyama", "hayashi", "aruite", "tanbo", "demashita"]
         },
         {
           "key": "s3-match-1-2",
           "kind": "match",
           "words": ["kake", "kai", "roujin", "kiki"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hisshi"],
-          "jp": "必死",
-          "choices": [
-            {
-              "id": "mati-matian",
-              "en": "desperate"
-            },
-            {
-              "id": "sawah",
-              "en": "rice field"
-            },
-            {
-              "id": "berat, menyiksa",
-              "en": "tough, painful"
-            }
-          ],
-          "answer": 0,
-          "key": "three-233-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ichii", "arasou", "shiai", "customer", "few-a"],
-          "trains": "ni-mo-kakawarazu",
-          "meaning": {
-            "id": "Meski pertandingan perebutan peringkat satu, penontonnya sedikit.",
-            "en": "Despite it being a game for first place, the crowd is small."
-          },
-          "tokens": [
-            "一位",
-            "を",
-            "争う",
-            "試合",
-            "にもかかわらず、",
-            "お客さん",
-            "が",
-            "少ない",
-            "です"
-          ],
-          "distractors": ["聞き"],
-          "key": "three-235-l06"
         },
         {
           "kind": "drill",
@@ -1663,19 +1820,35 @@
             }
           ],
           "answer": 0,
-          "key": "three-237-l02"
+          "key": "three-278-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["oboeta"],
+          "type": "L06",
+          "words": ["water", "ukabu", "hat", "tori"],
+          "trains": "zurai",
           "meaning": {
-            "id": "hafal (lampau)",
-            "en": "memorized"
+            "id": "Topi yang mengapung di air susah diambil.",
+            "en": "A hat floating on water is hard to grab."
           },
-          "choices": ["覚えた", "掛けた", "おぼれ"],
-          "answer": 0,
-          "key": "three-262-l04"
+          "tokens": ["水", "に", "浮かぶ", "ぼうし", "は", "取り", "づらいです"],
+          "distractors": ["掛け"],
+          "alternatives": [["浮かぶ", "ぼうし", "は", "水", "に", "取り", "づらいです"]],
+          "key": "three-276-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["child", "water", "ochi"],
+          "trains": "sou-ni-naru",
+          "meaning": {
+            "id": "Anak itu hampir jatuh ke air.",
+            "en": "The child almost fell into the water."
+          },
+          "tokens": ["子供", "が", "水", "に", "落ち", "そうになりました"],
+          "distractors": ["掛け"],
+          "alternatives": [["水", "に", "子供", "が", "落ち", "そうになりました"]],
+          "key": "three-280-l06"
         },
         {
           "kind": "drill",
@@ -1697,42 +1870,66 @@
             }
           ],
           "answer": 0,
-          "key": "three-286-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nageru", "person", "utsu", "nenrei", "effort-masu"],
-          "trains": "ni-kakawarazu",
-          "meaning": {
-            "id": "Pelempar maupun pemukul, tanpa memandang umur, berusaha keras.",
-            "en": "Pitchers and batters alike work hard regardless of age."
-          },
-          "tokens": [
-            "投げる",
-            "人",
-            "も",
-            "打つ",
-            "人",
-            "も、",
-            "ねんれい",
-            "にかかわらず",
-            "がんばります"
-          ],
-          "distractors": ["必死"],
-          "key": "three-249-l06"
+          "key": "three-282-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ouen"],
+          "words": ["meguru"],
           "meaning": {
-            "id": "dukungan, menyemangati",
-            "en": "cheering"
+            "id": "berkeliling",
+            "en": "to go around, tour"
           },
-          "choices": ["おうえん", "田んぼ", "林"],
+          "choices": ["めぐる", "投げる", "負ける"],
           "answer": 0,
-          "key": "three-264-l04"
+          "key": "three-308-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hodoku"],
+          "jp": "解く",
+          "choices": [
+            {
+              "id": "melepas ikatan",
+              "en": "to untie"
+            },
+            {
+              "id": "mencabut, melewati",
+              "en": "to pull out"
+            },
+            {
+              "id": "miring, condong",
+              "en": "to lean, incline"
+            }
+          ],
+          "answer": 0,
+          "key": "three-328-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "shoes", "aruki"],
+          "trains": "zurai",
+          "meaning": {
+            "id": "Sepatu ini susah dipakai jalan.",
+            "en": "These shoes are hard to walk in."
+          },
+          "tokens": ["この", "靴", "は", "歩き", "づらいです"],
+          "distractors": ["老人"],
+          "key": "three-295-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["makeru"],
+          "meaning": {
+            "id": "kalah",
+            "en": "to lose"
+          },
+          "choices": ["負ける", "めぐる", "追いかける"],
+          "answer": 0,
+          "key": "three-310-l04"
         },
         {
           "kind": "drill",
@@ -1746,11 +1943,63 @@
           },
           "decoys": [
             {
-              "id": "mati-matian",
-              "en": "desperate"
+              "id": "mengembalikan ke semula",
+              "en": "to put back"
             }
           ],
-          "key": "three-250-l06j"
+          "key": "three-296-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["roujin"],
+          "jp": "老人",
+          "choices": ["老人", "田んぼ", "犬山"],
+          "answer": 0,
+          "key": "three-329-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["naiyou", "this-n", "bangumi", "adult"],
+          "trains": "kara-suru-to",
+          "meaning": {
+            "id": "Dilihat dari isinya, acara ini untuk orang dewasa.",
+            "en": "Judging from the content, this show is for adults."
+          },
+          "tokens": ["内容", "からすると、", "この", "番組", "は", "大人", "むけです"],
+          "distractors": ["買い"],
+          "key": "three-297-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ouen"],
+          "meaning": {
+            "id": "dukungan, menyemangati",
+            "en": "cheering"
+          },
+          "choices": ["おうえん", "田んぼ", "林"],
+          "answer": 0,
+          "key": "three-312-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hisshi", "hashitta", "maniaimasen"],
+          "trains": "ta-tsumori",
+          "jp": "必死に走ったつもりでしたが、間に合いませんでした",
+          "meaning": {
+            "id": "Saya kira sudah lari sekuat tenaga, tapi tak keburu.",
+            "en": "I thought I ran my hardest, but I didn't make it."
+          },
+          "decoys": [
+            {
+              "id": "mengunci, menggantung",
+              "en": "lock, hang (stem)"
+            }
+          ],
+          "key": "three-298-l06j"
         },
         {
           "kind": "drill",
@@ -1772,20 +2021,55 @@
             }
           ],
           "answer": 0,
-          "key": "three-284-l03"
+          "key": "three-326-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sea", "obore"],
-          "trains": "sou-ni-naru",
+          "words": ["kare", "face", "ureshii"],
+          "trains": "kara-suru-to",
           "meaning": {
-            "id": "Saya hampir tenggelam di laut.",
-            "en": "I almost drowned in the sea."
+            "id": "Dilihat dari wajahnya, dia sepertinya senang.",
+            "en": "Judging from his face, he seems happy."
           },
-          "tokens": ["海", "で", "おぼれ", "そうになりました"],
+          "tokens": ["彼", "の", "顔", "からすると、", "うれしい", "ようです"],
+          "distractors": ["書き"],
+          "key": "three-333-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tanbo"],
+          "jp": "田んぼ",
+          "choices": [
+            {
+              "id": "sawah",
+              "en": "rice field"
+            },
+            {
+              "id": "hutan kecil",
+              "en": "grove"
+            },
+            {
+              "id": "mati-matian",
+              "en": "desperate"
+            }
+          ],
+          "answer": 0,
+          "key": "three-346-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tsuma", "promise-n", "keep-rule"],
+          "trains": "ijou-wa",
+          "meaning": {
+            "id": "Karena sudah janji dengan istri, harus ditepati.",
+            "en": "Now that I promised my wife, I must keep it."
+          },
+          "tokens": ["妻", "と", "約束", "したいじょうは、", "守る", "べきです"],
           "distractors": ["掛け"],
-          "key": "three-251-l06"
+          "key": "three-334-l06"
         },
         {
           "kind": "drill",
@@ -1795,92 +2079,135 @@
             "id": "melempar",
             "en": "to throw"
           },
-          "choices": ["投げる", "捕まえる", "与える"],
+          "choices": ["投げる", "めぐる", "あきらめる"],
           "answer": 0,
-          "key": "three-266-l04"
+          "key": "three-347-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hisshi", "hashitta", "maniaimasen"],
-          "trains": "ta-tsumori",
-          "jp": "必死に走ったつもりでしたが、間に合いませんでした",
+          "words": ["iruka", "sodateru", "sekinin", "hold-v"],
+          "trains": "ijou-wa",
           "meaning": {
-            "id": "Sudah lari sekuat tenaga, tetap tidak keburu.",
-            "en": "I thought I ran my hardest, but I didn't make it."
+            "id": "Karena memelihara lumba-lumba, harus bertanggung jawab.",
+            "en": "Now that you raise dolphins, you must take responsibility."
           },
-          "decoys": [
-            {
-              "id": "mengunci, menggantung",
-              "en": "lock, hang (stem)"
-            }
-          ],
-          "key": "three-252-l06j"
+          "tokens": ["イルカ", "を", "育てる", "いじょうは、", "責任", "を", "持つ", "べきです"],
+          "distractors": ["老人"],
+          "key": "three-335-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kagi", "kaketa"],
-          "trains": "ta-tsumori",
-          "choiceTrains": ["ta-tsumori", "wasureru"],
-          "jp": "かぎを掛けたつもりでした",
+          "words": ["makeru"],
+          "jp": "負ける",
           "choices": [
-            "かぎを掛けたつもりでした",
-            "必死に走ったつもりでしたが、間に合いませんでした",
-            "かぎを掛けわすれました"
+            {
+              "id": "kalah",
+              "en": "to lose"
+            },
+            {
+              "id": "berkeliling",
+              "en": "to go around, tour"
+            },
+            {
+              "id": "mengejar",
+              "en": "to chase"
+            }
           ],
           "answer": 0,
-          "key": "three-283-l02j"
+          "key": "three-348-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["stairs", "korobi"],
-          "trains": "sou-ni-naru",
+          "words": ["kodomoryoukin", "tetsudoukan", "child"],
+          "trains": "kara-suru-to",
           "meaning": {
-            "id": "Saya hampir jatuh di tangga.",
-            "en": "I almost fell on the stairs."
+            "id": "Dilihat dari tarif anaknya, museum kereta untuk anak.",
+            "en": "Judging from the child fare, the railway museum is for kids."
           },
-          "tokens": ["かいだん", "で", "転び", "そうになりました"],
-          "distractors": ["掛け"],
-          "key": "three-287-l06"
+          "tokens": ["子供料金", "からすると、", "鉄道館", "は", "子供", "むけです"],
+          "distractors": ["書き"],
+          "key": "three-336-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kagi", "kaketa"],
-          "trains": "ta-tsumori",
-          "choiceTrains": ["ta-tsumori", "wasureru"],
-          "jp": "かぎを掛けたつもりでした",
+          "words": ["oboeta"],
+          "jp": "覚えた",
           "choices": [
             {
-              "id": "Saya kira sudah mengunci.",
-              "en": "I thought I had locked it."
+              "id": "hafal (lampau)",
+              "en": "memorized"
             },
             {
-              "id": "Sudah lari sekuat tenaga, tetap tidak keburu.",
-              "en": "I thought I ran my hardest, but I didn't make it."
+              "id": "mengunci (lampau)",
+              "en": "locked"
             },
             {
-              "id": "Saya lupa mengunci.",
-              "en": "I forgot to lock the door."
+              "id": "tenggelam",
+              "en": "drown (stem)"
             }
           ],
           "answer": 0,
-          "key": "three-299-l03"
+          "key": "three-350-l03"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["fukai", "place-n", "fish", "mi"],
-          "trains": "zurai",
+          "type": "L04",
+          "words": ["hibiku"],
           "meaning": {
-            "id": "Ikan di tempat yang dalam susah dilihat.",
-            "en": "Fish in deep places are hard to see."
+            "id": "bergema, berdampak",
+            "en": "to echo, resound"
           },
-          "tokens": ["深い", "所", "の", "魚", "は", "見", "づらいです"],
-          "distractors": ["必死"],
-          "key": "three-288-l06"
+          "choices": ["ひびく", "解く", "のぞく"],
+          "answer": 0,
+          "key": "three-351-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ouen"],
+          "jp": "おうえん",
+          "choices": [
+            {
+              "id": "dukungan, menyemangati",
+              "en": "cheering"
+            },
+            {
+              "id": "sawah",
+              "en": "rice field"
+            },
+            {
+              "id": "hutan kecil",
+              "en": "grove"
+            }
+          ],
+          "answer": 0,
+          "key": "three-352-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["masaka"],
+          "jp": "まさか",
+          "choices": [
+            {
+              "id": "masa iya, tidak mungkin",
+              "en": "no way, surely not"
+            },
+            {
+              "id": "sawah",
+              "en": "rice field"
+            },
+            {
+              "id": "hutan kecil",
+              "en": "grove"
+            }
+          ],
+          "answer": 0,
+          "key": "three-354-l03"
         },
         {
           "kind": "drill",
@@ -1890,149 +2217,9 @@
             "id": "skor",
             "en": "score"
           },
-          "choices": ["得点", "田んぼ", "馬"],
+          "choices": ["得点", "田んぼ", "犬山"],
           "answer": 0,
-          "key": "three-302-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["water", "ukabu", "hat", "tori"],
-          "trains": "zurai",
-          "meaning": {
-            "id": "Topi yang mengapung di air susah diambil.",
-            "en": "A hat floating on water is hard to grab."
-          },
-          "tokens": ["水", "に", "浮かぶ", "ぼうし", "は", "取り", "づらいです"],
-          "distractors": ["掛け"],
-          "alternatives": [["浮かぶ", "ぼうし", "は", "水", "に", "取り", "づらいです"]],
-          "key": "three-289-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ichii"],
-          "jp": "一位",
-          "choices": [
-            {
-              "id": "peringkat satu",
-              "en": "first place"
-            },
-            {
-              "id": "sawah",
-              "en": "rice field"
-            },
-            {
-              "id": "lansia",
-              "en": "elderly person"
-            }
-          ],
-          "answer": 0,
-          "key": "three-307-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["child", "water", "ochi"],
-          "trains": "sou-ni-naru",
-          "meaning": {
-            "id": "Anak itu hampir jatuh ke air.",
-            "en": "The child almost fell into the water."
-          },
-          "tokens": ["子供", "が", "水", "に", "落ち", "そうになりました"],
-          "distractors": ["掛け"],
-          "alternatives": [["水", "に", "子供", "が", "落ち", "そうになりました"]],
-          "key": "three-290-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tokuten"],
-          "jp": "得点",
-          "choices": [
-            {
-              "id": "skor",
-              "en": "score"
-            },
-            {
-              "id": "sawah",
-              "en": "rice field"
-            },
-            {
-              "id": "kuda",
-              "en": "horse"
-            }
-          ],
-          "answer": 0,
-          "key": "three-301-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yaburu"],
-          "meaning": {
-            "id": "memecahkan",
-            "en": "to break"
-          },
-          "choices": ["破る", "与える", "育てる"],
-          "answer": 0,
-          "key": "three-310-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shachi"],
-          "jp": "シャチ",
-          "choices": [
-            {
-              "id": "paus pembunuh",
-              "en": "orca"
-            },
-            {
-              "id": "sawah",
-              "en": "rice field"
-            },
-            {
-              "id": "lansia",
-              "en": "elderly person"
-            }
-          ],
-          "answer": 0,
-          "key": "three-315-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ichii"],
-          "jp": "一位",
-          "choices": [
-            {
-              "id": "peringkat satu",
-              "en": "first place"
-            },
-            {
-              "id": "sawah",
-              "en": "rice field"
-            },
-            {
-              "id": "lansia",
-              "en": "elderly person"
-            }
-          ],
-          "answer": 0,
-          "key": "three-305-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["janpu"],
-          "meaning": {
-            "id": "lompatan",
-            "en": "jump"
-          },
-          "choices": ["ジャンプ", "田んぼ", "必死"],
-          "answer": 0,
-          "key": "three-318-l04"
+          "key": "three-355-l04"
         }
       ],
       "sessions": [
@@ -2051,13 +2238,14 @@
           "exercises": [
             "s3-carrier-田",
             "s3-match-1-2",
-            "three-233-l02",
+            "three-278-l02",
             "s3-carrier-林",
             "s3-write-a",
+            "three-276-l06",
             "s3-carrier-老",
             "s3-write-b",
-            "three-235-l06",
-            "three-237-l02"
+            "three-280-l06",
+            "three-282-l02"
           ]
         },
         {
@@ -2071,34 +2259,34 @@
           ],
           "exercises": [
             "s3-carrier-追",
-            "three-262-l04",
-            "three-286-l02",
+            "three-308-l04",
+            "three-328-l02",
             "s3-carrier-死",
-            "three-249-l06",
-            "three-264-l04",
-            "three-250-l06j",
-            "three-284-l03",
-            "three-251-l06",
-            "three-266-l04",
-            "three-252-l06j",
-            "three-283-l02j"
+            "three-295-l06",
+            "three-310-l04",
+            "three-296-l06j",
+            "three-329-l02j",
+            "three-297-l06",
+            "three-312-l04",
+            "three-298-l06j",
+            "three-326-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-287-l06",
-            "three-299-l03",
-            "three-288-l06",
-            "three-302-l04",
-            "three-289-l06",
-            "three-307-l02",
-            "three-290-l06",
-            "three-301-l03",
-            "three-310-l04",
-            "three-315-l02",
-            "three-305-l03",
-            "three-318-l04"
+            "three-333-l06",
+            "three-346-l03",
+            "three-334-l06",
+            "three-347-l04",
+            "three-335-l06",
+            "three-348-l02",
+            "three-336-l06",
+            "three-350-l03",
+            "three-351-l04",
+            "three-352-l02",
+            "three-354-l03",
+            "three-355-l04"
           ]
         }
       ]
@@ -2111,92 +2299,6 @@
       },
       "cards": [],
       "exercises": [
-        {
-          "key": "s4-listen-mix",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "wasureru",
-              "words": ["kagi", "kake"],
-              "jp": "かぎを掛けわすれました",
-              "meaning": {
-                "id": "Saya lupa mengunci.",
-                "en": "I forgot to lock the door."
-              }
-            },
-            {
-              "pattern": "ta-tsumori",
-              "words": ["kagi", "kaketa"],
-              "jp": "かぎを掛けたつもりでした",
-              "meaning": {
-                "id": "Saya kira sudah mengunci.",
-                "en": "I thought I had locked it."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "wasureru",
-                "words": ["kagi", "kake"],
-                "jp": "かぎを掛けわすれました",
-                "meaning": {
-                  "id": "Saya lupa mengunci.",
-                  "en": "I forgot to lock the door."
-                }
-              },
-              {
-                "pattern": "ta-tsumori",
-                "words": ["kagi", "kaketa"],
-                "jp": "かぎを掛けたつもりでした",
-                "meaning": {
-                  "id": "Saya kira sudah mengunci.",
-                  "en": "I thought I had locked it."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wasureru",
-                "words": ["souvenir", "kai"],
-                "jp": "お土産を買いわすれました",
-                "meaning": {
-                  "id": "Saya lupa beli oleh-oleh.",
-                  "en": "I forgot to buy souvenirs."
-                }
-              },
-              {
-                "pattern": "ta-tsumori",
-                "words": ["kagi", "kaketa"],
-                "jp": "かぎを掛けたつもりでした",
-                "meaning": {
-                  "id": "Saya kira sudah mengunci.",
-                  "en": "I thought I had locked it."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wasureru",
-                "words": ["roujin", "road", "kiki"],
-                "jp": "老人に道を聞きわすれました",
-                "meaning": {
-                  "id": "Saya lupa tanya jalan ke bapak tua itu.",
-                  "en": "I forgot to ask the old man the way."
-                }
-              },
-              {
-                "pattern": "wasureru",
-                "words": ["kagi", "kake"],
-                "jp": "かぎを掛けわすれました",
-                "meaning": {
-                  "id": "Saya lupa mengunci.",
-                  "en": "I forgot to lock the door."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "s4-write-a",
           "kind": "write",
@@ -2222,92 +2324,6 @@
           "words": ["kagi", "kaketa"]
         },
         {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ta-tsumori",
-              "words": ["hisshi", "hashitta", "maniaimasen"],
-              "jp": "必死に走ったつもりでしたが、間に合いませんでした",
-              "meaning": {
-                "id": "Sudah lari sekuat tenaga, tetap tidak keburu.",
-                "en": "I thought I ran my hardest, but I didn't make it."
-              }
-            },
-            {
-              "pattern": "wasureru",
-              "words": ["souvenir", "kai"],
-              "jp": "お土産を買いわすれました",
-              "meaning": {
-                "id": "Saya lupa beli oleh-oleh.",
-                "en": "I forgot to buy souvenirs."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ta-tsumori",
-                "words": ["hisshi", "hashitta", "maniaimasen"],
-                "jp": "必死に走ったつもりでしたが、間に合いませんでした",
-                "meaning": {
-                  "id": "Sudah lari sekuat tenaga, tetap tidak keburu.",
-                  "en": "I thought I ran my hardest, but I didn't make it."
-                }
-              },
-              {
-                "pattern": "wasureru",
-                "words": ["souvenir", "kai"],
-                "jp": "お土産を買いわすれました",
-                "meaning": {
-                  "id": "Saya lupa beli oleh-oleh.",
-                  "en": "I forgot to buy souvenirs."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ta-tsumori",
-                "words": ["kagi", "kaketa"],
-                "jp": "かぎを掛けたつもりでした",
-                "meaning": {
-                  "id": "Saya kira sudah mengunci.",
-                  "en": "I thought I had locked it."
-                }
-              },
-              {
-                "pattern": "ta-tsumori",
-                "words": ["hisshi", "hashitta", "maniaimasen"],
-                "jp": "必死に走ったつもりでしたが、間に合いませんでした",
-                "meaning": {
-                  "id": "Sudah lari sekuat tenaga, tetap tidak keburu.",
-                  "en": "I thought I ran my hardest, but I didn't make it."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wasureru",
-                "words": ["souvenir", "kai"],
-                "jp": "お土産を買いわすれました",
-                "meaning": {
-                  "id": "Saya lupa beli oleh-oleh.",
-                  "en": "I forgot to buy souvenirs."
-                }
-              },
-              {
-                "pattern": "wasureru",
-                "words": ["roujin", "road", "kiki"],
-                "jp": "老人に道を聞きわすれました",
-                "meaning": {
-                  "id": "Saya lupa tanya jalan ke bapak tua itu.",
-                  "en": "I forgot to ask the old man the way."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s4-write-a2",
           "kind": "write",
           "target": "wasureru",
@@ -2324,7 +2340,7 @@
           "kind": "write",
           "target": "ta-tsumori",
           "prompt": {
-            "id": "Katakan: sudah lari sekuat tenaga, tetap tidak keburu.",
+            "id": "Katakan: saya kira sudah lari sekuat tenaga, tapi tak keburu.",
             "en": "Say: I thought I ran my hardest, but I didn't make it."
           },
           "accept": [
@@ -2336,20 +2352,163 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["tanbo", "demashita", "kaketa", "oboeta"]
+          "words": ["kaki", "modosu", "hirou", "demashita"]
+        },
+        {
+          "key": "s4-match-2",
+          "kind": "match",
+          "words": ["kaketa", "oboeta", "hodoku"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "shoes", "aruki"],
-          "trains": "zurai",
+          "words": ["esa", "ataeru", "rule-n", "keep-rule"],
+          "trains": "ijou-wa",
           "meaning": {
-            "id": "Sepatu ini susah dipakai jalan.",
-            "en": "These shoes are hard to walk in."
+            "id": "Kalau sudah memberi pakan, aturannya harus ditaati.",
+            "en": "If you feed them, you have to follow the rules."
           },
-          "tokens": ["この", "靴", "は", "歩き", "づらいです"],
-          "distractors": ["老人"],
-          "key": "four-343-l06"
+          "tokens": ["えさ", "を", "与える", "いじょうは、", "ルール", "を", "守る", "べきです"],
+          "distractors": ["掛け"],
+          "key": "four-383-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["nageru"],
+          "jp": "投げる",
+          "choices": [
+            {
+              "id": "melempar",
+              "en": "to throw"
+            },
+            {
+              "id": "menyerah",
+              "en": "to give up"
+            },
+            {
+              "id": "memecahkan",
+              "en": "to break"
+            }
+          ],
+          "answer": 0,
+          "key": "four-385-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ichii"],
+          "meaning": {
+            "id": "peringkat satu",
+            "en": "first place"
+          },
+          "choices": ["一位", "田んぼ", "老人"],
+          "answer": 0,
+          "key": "four-403-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["rinia", "kouji", "susumi"],
+          "trains": "tsutsu-aru",
+          "meaning": {
+            "id": "Pembangunan kereta maglev sedang terus berjalan.",
+            "en": "Construction of the maglev is moving forward."
+          },
+          "tokens": ["リニア", "の", "工事", "は", "進み", "つつあります"],
+          "distractors": ["書き"],
+          "key": "four-386-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hibiku"],
+          "jp": "ひびく",
+          "choices": [
+            {
+              "id": "bergema, berdampak",
+              "en": "to echo, resound"
+            },
+            {
+              "id": "melepas ikatan",
+              "en": "to untie"
+            },
+            {
+              "id": "mengecualikan",
+              "en": "to exclude, remove"
+            }
+          ],
+          "answer": 0,
+          "key": "four-388-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["doragonzu"],
+          "jp": "ドラゴンズ",
+          "choices": [
+            {
+              "id": "Dragons (tim bisbol Nagoya)",
+              "en": "the Dragons (Nagoya baseball team)"
+            },
+            {
+              "id": "sawah",
+              "en": "rice field"
+            },
+            {
+              "id": "masa iya, tidak mungkin",
+              "en": "no way, surely not"
+            }
+          ],
+          "answer": 0,
+          "key": "four-384-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["mirai", "train", "kansei"],
+          "trains": "tsutsu-aru",
+          "meaning": {
+            "id": "Kereta masa depan sedang menuju selesai.",
+            "en": "The train of the future is nearing completion."
+          },
+          "tokens": ["未来", "の", "電車", "が", "完成", "しつつあります"],
+          "distractors": ["掛け"],
+          "key": "four-406-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yaburu"],
+          "meaning": {
+            "id": "memecahkan",
+            "en": "to break"
+          },
+          "choices": ["破る", "負ける", "光る"],
+          "answer": 0,
+          "key": "four-407-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["makeru"],
+          "jp": "負ける",
+          "choices": [
+            {
+              "id": "kalah",
+              "en": "to lose"
+            },
+            {
+              "id": "berkeliling",
+              "en": "to go around, tour"
+            },
+            {
+              "id": "mengejar",
+              "en": "to chase"
+            }
+          ],
+          "answer": 0,
+          "key": "four-428-l03"
         },
         {
           "kind": "drill",
@@ -2366,120 +2525,25 @@
               "en": "rice field"
             },
             {
-              "id": "kuda",
-              "en": "horse"
+              "id": "Inuyama",
+              "en": "Inuyama"
             }
           ],
           "answer": 0,
-          "key": "four-345-l02"
+          "key": "four-430-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shachi", "ookina", "janpu", "hat", "ochi"],
-          "trains": "sou-ni-naru",
+          "words": ["kouji", "this-n", "road"],
+          "trains": "ni-tsuki",
           "meaning": {
-            "id": "Karena lompatan besar paus pembunuh, topiku hampir jatuh.",
-            "en": "The orca's big jump almost knocked my hat off."
+            "id": "Karena ada konstruksi, jalan ini tidak bisa dilewati.",
+            "en": "Due to construction, this road is closed."
           },
-          "tokens": [
-            "シャチ",
-            "の",
-            "大きな",
-            "ジャンプ",
-            "で",
-            "ぼうし",
-            "が",
-            "落ち",
-            "そうになりました"
-          ],
+          "tokens": ["工事", "につき、", "この", "道", "はとおれません"],
           "distractors": ["掛け"],
-          "alternatives": [
-            ["ぼうし", "が", "シャチ", "の", "大きな", "ジャンプ", "で", "落ち", "そうになりました"]
-          ],
-          "key": "four-346-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["naiyou", "this-n", "bangumi", "adult"],
-          "trains": "kara-suru-to",
-          "meaning": {
-            "id": "Dilihat dari isinya, acara ini untuk orang dewasa.",
-            "en": "Judging from the content, this show is for adults."
-          },
-          "tokens": ["内容", "からすると、", "この", "番組", "は", "大人", "むきです"],
-          "distractors": ["聞き"],
-          "key": "four-360-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ichii"],
-          "meaning": {
-            "id": "peringkat satu",
-            "en": "first place"
-          },
-          "choices": ["一位", "田んぼ", "老人"],
-          "answer": 0,
-          "key": "four-361-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tanbo"],
-          "jp": "田んぼ",
-          "choices": [
-            {
-              "id": "sawah",
-              "en": "rice field"
-            },
-            {
-              "id": "hutan kecil",
-              "en": "grove"
-            },
-            {
-              "id": "mati-matian",
-              "en": "desperate"
-            }
-          ],
-          "answer": 0,
-          "key": "four-383-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yaburu"],
-          "jp": "破る",
-          "choices": [
-            {
-              "id": "memecahkan",
-              "en": "to break"
-            },
-            {
-              "id": "memberi",
-              "en": "to give"
-            },
-            {
-              "id": "membesarkan, memelihara",
-              "en": "to raise"
-            }
-          ],
-          "answer": 0,
-          "key": "four-385-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kare", "face", "ureshii"],
-          "trains": "kara-suru-to",
-          "meaning": {
-            "id": "Dilihat dari wajahnya, dia sepertinya senang.",
-            "en": "Judging from his face, he seems happy."
-          },
-          "tokens": ["彼", "の", "顔", "からすると、", "うれしい", "ようです"],
-          "distractors": ["書き"],
-          "key": "four-362-l06"
+          "key": "four-408-l06"
         },
         {
           "kind": "drill",
@@ -2491,140 +2555,119 @@
           },
           "choices": ["シャチ", "田んぼ", "老人"],
           "answer": 0,
-          "key": "four-363-l04"
+          "key": "four-409-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["roujin"],
-          "jp": "老人",
-          "choices": ["老人", "田んぼ", "馬"],
+          "words": ["hisshi"],
+          "jp": "必死",
+          "choices": ["必死", "田んぼ", "馬"],
           "answer": 0,
-          "key": "four-386-l02j"
+          "key": "four-431-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["oboeta"],
-          "jp": "覚えた",
+          "words": ["ouen"],
+          "jp": "おうえん",
           "choices": [
             {
-              "id": "hafal (lampau)",
-              "en": "memorized"
-            },
-            {
-              "id": "mengunci (lampau)",
-              "en": "locked"
-            },
-            {
-              "id": "tenggelam",
-              "en": "drown (stem)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-388-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["iruka", "sodateru", "sekinin", "hold-v"],
-          "trains": "ijou-wa",
-          "meaning": {
-            "id": "Karena memelihara lumba-lumba, harus bertanggung jawab.",
-            "en": "Now that you raise dolphins, you must take responsibility."
-          },
-          "tokens": ["イルカ", "を", "育てる", "いじょうは、", "責任", "を", "持つ", "べきです"],
-          "distractors": ["老人"],
-          "key": "four-364-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["fukai"],
-          "meaning": {
-            "id": "dalam",
-            "en": "deep"
-          },
-          "choices": ["深い", "田んぼ", "馬"],
-          "answer": 0,
-          "key": "four-365-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["janpu"],
-          "jp": "ジャンプ",
-          "choices": [
-            {
-              "id": "lompatan",
-              "en": "jump"
+              "id": "dukungan, menyemangati",
+              "en": "cheering"
             },
             {
               "id": "sawah",
               "en": "rice field"
             },
             {
-              "id": "mati-matian",
-              "en": "desperate"
+              "id": "hutan kecil",
+              "en": "grove"
             }
           ],
           "answer": 0,
-          "key": "four-390-l02"
+          "key": "four-432-l03"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["yaburu"],
-          "jp": "破る",
+          "type": "L06",
+          "words": ["kouji", "kankei", "person", "hairemasen"],
+          "trains": "ni-tsuki",
+          "meaning": {
+            "id": "Karena ada konstruksi, yang tidak berkepentingan dilarang masuk.",
+            "en": "Due to construction, no unauthorized entry."
+          },
+          "tokens": ["工事", "につき、", "関係", "のない", "人", "は", "入れません"],
+          "distractors": ["もどす"],
+          "key": "four-410-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["janpu"],
+          "meaning": {
+            "id": "lompatan",
+            "en": "jump"
+          },
+          "choices": ["ジャンプ", "田んぼ", "必死"],
+          "answer": 0,
+          "key": "four-411-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ichii"],
+          "jp": "一位",
           "choices": [
             {
-              "id": "memecahkan",
-              "en": "to break"
+              "id": "peringkat satu",
+              "en": "first place"
             },
             {
-              "id": "memberi",
-              "en": "to give"
+              "id": "sawah",
+              "en": "rice field"
             },
             {
-              "id": "membesarkan, memelihara",
-              "en": "to raise"
+              "id": "lansia",
+              "en": "elderly person"
             }
           ],
           "answer": 0,
-          "key": "four-393-l03"
+          "key": "four-434-l02"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
             "s4-write-b",
             "s4-match-1",
-            "four-343-l06",
+            "four-383-l06",
+            "four-385-l02",
             "s4-write-a",
-            "four-345-l02",
+            "four-403-l04",
             "s4-write-a2",
-            "s4-read-mix",
-            "s4-write-b2",
-            "four-346-l06"
+            "four-386-l06",
+            "four-388-l02",
+            "four-384-l03",
+            "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-360-l06",
-            "four-361-l04",
-            "four-383-l03",
-            "four-385-l02",
-            "four-362-l06",
-            "four-363-l04",
-            "four-386-l02j",
-            "four-388-l03",
-            "four-364-l06",
-            "four-365-l04",
-            "four-390-l02",
-            "four-393-l03"
+            "s4-match-2",
+            "four-406-l06",
+            "four-407-l04",
+            "four-428-l03",
+            "four-430-l02",
+            "four-408-l06",
+            "four-409-l04",
+            "four-431-l02j",
+            "four-432-l03",
+            "four-410-l06",
+            "four-411-l04",
+            "four-434-l02"
           ]
         }
       ]
@@ -2654,7 +2697,7 @@
           "kind": "write",
           "target": "ta-tsumori",
           "prompt": {
-            "id": "Katakan: sudah lari sekuat tenaga, tetap tidak keburu.",
+            "id": "Katakan: saya kira sudah lari sekuat tenaga, tapi tak keburu.",
             "en": "Say: I thought I ran my hardest, but I didn't make it."
           },
           "accept": [
@@ -2668,229 +2711,152 @@
           "kind": "write",
           "target": "ta-tsumori",
           "prompt": {
-            "id": "Katakan: saya kira jalan di hutan Inuyama, ternyata keluar di sawah.",
-            "en": "Say: I thought I was walking through the Inuyama woods, but came out at rice fields."
+            "id": "Katakan: saya kira sedang jalan di hutan Inuyama, ternyata keluar di sawah.",
+            "en": "Say: I thought I was walking in Inuyama woods, but hit rice fields."
           },
           "accept": [
-            "^(?:いぬやま|犬山)の(?:はやし|林)を(?:あるいた|歩いた)つもりでしたが(?:たんぼ|田んぼ)に(?:でました|出ました)$"
+            "^(?:いぬやま|犬山)の(?:はやし|林)を(?:あるいて|歩いて)いるつもりでしたが(?:たんぼ|田んぼ)に(?:でました|出ました)$"
           ],
-          "example": "犬山の林を歩いたつもりでしたが、田んぼに出ました",
-          "words": ["inuyama", "hayashi", "aruita", "tanbo", "demashita"]
-        },
-        {
-          "key": "palm-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "wasureru",
-              "words": ["kagi", "kake"],
-              "jp": "かぎを掛けわすれました",
-              "meaning": {
-                "id": "Saya lupa mengunci.",
-                "en": "I forgot to lock the door."
-              }
-            },
-            {
-              "pattern": "ta-tsumori",
-              "words": ["hisshi", "hashitta", "maniaimasen"],
-              "jp": "必死に走ったつもりでしたが、間に合いませんでした",
-              "meaning": {
-                "id": "Sudah lari sekuat tenaga, tetap tidak keburu.",
-                "en": "I thought I ran my hardest, but I didn't make it."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "wasureru",
-                "words": ["kagi", "kake"],
-                "jp": "かぎを掛けわすれました",
-                "meaning": {
-                  "id": "Saya lupa mengunci.",
-                  "en": "I forgot to lock the door."
-                }
-              },
-              {
-                "pattern": "ta-tsumori",
-                "words": ["hisshi", "hashitta", "maniaimasen"],
-                "jp": "必死に走ったつもりでしたが、間に合いませんでした",
-                "meaning": {
-                  "id": "Sudah lari sekuat tenaga, tetap tidak keburu.",
-                  "en": "I thought I ran my hardest, but I didn't make it."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ta-tsumori",
-                "words": ["kagi", "kaketa"],
-                "jp": "かぎを掛けたつもりでした",
-                "meaning": {
-                  "id": "Saya kira sudah mengunci.",
-                  "en": "I thought I had locked it."
-                }
-              },
-              {
-                "pattern": "ta-tsumori",
-                "words": ["hisshi", "hashitta", "maniaimasen"],
-                "jp": "必死に走ったつもりでしたが、間に合いませんでした",
-                "meaning": {
-                  "id": "Sudah lari sekuat tenaga, tetap tidak keburu.",
-                  "en": "I thought I ran my hardest, but I didn't make it."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wasureru",
-                "words": ["kagi", "kake"],
-                "jp": "かぎを掛けわすれました",
-                "meaning": {
-                  "id": "Saya lupa mengunci.",
-                  "en": "I forgot to lock the door."
-                }
-              },
-              {
-                "pattern": "ta-tsumori",
-                "words": ["village", "road", "oboeta"],
-                "jp": "村の道を覚えたつもりでした",
-                "meaning": {
-                  "id": "Saya kira sudah hafal jalan desa.",
-                  "en": "I thought I had learned the village roads."
-                }
-              }
-            ]
-          ]
+          "example": "犬山の林を歩いているつもりでしたが、田んぼに出ました",
+          "words": ["inuyama", "hayashi", "aruite", "tanbo", "demashita"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["esa", "ataeru", "rule-n", "keep-rule"],
-          "trains": "ijou-wa",
+          "words": ["nagoya", "town", "kawari"],
+          "trains": "tsutsu-aru",
           "meaning": {
-            "id": "Kalau sudah memberi pakan, aturannya harus ditaati.",
-            "en": "If you feed them, you have to follow the rules."
+            "id": "Kota Nagoya sedang terus berubah.",
+            "en": "Nagoya is in the middle of changing."
           },
-          "tokens": ["えさ", "を", "与える", "いじょうは、", "ルール", "を", "守る", "べきです"],
-          "distractors": ["掛け"],
-          "key": "palm-404-l06"
+          "tokens": ["名古屋", "の", "町", "は", "変わり", "つつあります"],
+          "distractors": ["書き"],
+          "key": "palm-447-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shachi"],
-          "jp": "シャチ",
+          "words": ["nageru"],
+          "jp": "投げる",
           "choices": [
             {
-              "id": "paus pembunuh",
-              "en": "orca"
+              "id": "melempar",
+              "en": "to throw"
             },
             {
-              "id": "sawah",
-              "en": "rice field"
+              "id": "berkeliling",
+              "en": "to go around, tour"
             },
             {
-              "id": "lansia",
-              "en": "elderly person"
+              "id": "menyerah",
+              "en": "to give up"
             }
           ],
           "answer": 0,
-          "key": "palm-413-l03"
+          "key": "palm-455-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["naiyou"],
+          "words": ["katamuku"],
           "meaning": {
-            "id": "isi",
-            "en": "content"
+            "id": "miring, condong",
+            "en": "to lean, incline"
           },
-          "choices": ["内容", "田んぼ", "老人"],
+          "choices": ["かたむく", "解く", "のぞく"],
           "answer": 0,
-          "key": "palm-414-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kodomoryoukin", "tetsudoukan", "child"],
-          "trains": "kara-suru-to",
-          "meaning": {
-            "id": "Dilihat dari tarif anaknya, museum kereta cocok untuk anak.",
-            "en": "Judging from the child fare, the railway museum suits kids."
-          },
-          "tokens": ["子供料金", "からすると、", "鉄道館", "は", "子供", "むきです"],
-          "distractors": ["掛け"],
-          "key": "palm-405-l06"
+          "key": "palm-456-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["fukai"],
-          "jp": "深い",
+          "words": ["yaburu"],
+          "jp": "破る",
           "choices": [
             {
-              "id": "dalam",
-              "en": "deep"
+              "id": "memecahkan",
+              "en": "to break"
             },
             {
-              "id": "sawah",
-              "en": "rice field"
+              "id": "kalah",
+              "en": "to lose"
             },
             {
-              "id": "kuda",
-              "en": "horse"
+              "id": "bersinar, berkilau",
+              "en": "to shine"
             }
           ],
           "answer": 0,
-          "key": "palm-415-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["janpu"],
-          "jp": "ジャンプ",
-          "choices": [
-            {
-              "id": "lompatan",
-              "en": "jump"
-            },
-            {
-              "id": "sawah",
-              "en": "rice field"
-            },
-            {
-              "id": "mati-matian",
-              "en": "desperate"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-418-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kodomoryoukin"],
-          "meaning": {
-            "id": "tarif anak",
-            "en": "child fare"
-          },
-          "choices": ["子供料金", "田んぼ", "馬"],
-          "answer": 0,
-          "key": "palm-419-l04"
+          "key": "palm-457-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tsuma", "promise-n", "keep-rule"],
-          "trains": "ijou-wa",
+          "words": ["tetsudoukan", "kouji", "day-off"],
+          "trains": "ni-tsuki",
           "meaning": {
-            "id": "Karena sudah janji dengan istri, harus ditepati.",
-            "en": "Now that I promised my wife, I must keep it."
+            "id": "Museum kereta tutup karena ada perbaikan.",
+            "en": "The railway museum is closed due to repairs."
           },
-          "tokens": ["妻", "と", "約束", "したいじょうは、", "守る", "べきです"],
+          "tokens": ["鉄道館", "は", "工事", "につき、", "休み", "です"],
+          "distractors": ["買い"],
+          "key": "palm-448-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hashitta"],
+          "jp": "走った",
+          "choices": ["走った", "覚えた", "掛けた"],
+          "answer": 0,
+          "key": "palm-458-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hibiku"],
+          "jp": "ひびく",
+          "choices": [
+            {
+              "id": "bergema, berdampak",
+              "en": "to echo, resound"
+            },
+            {
+              "id": "melepas ikatan",
+              "en": "to untie"
+            },
+            {
+              "id": "mengecualikan",
+              "en": "to exclude, remove"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-459-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yureru"],
+          "meaning": {
+            "id": "bergoyang, bergetar",
+            "en": "to shake, sway"
+          },
+          "choices": ["ゆれる", "破る", "投げる"],
+          "answer": 0,
+          "key": "palm-460-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["isogashikute", "travel"],
+          "trains": "dokoro-dewa-nai",
+          "meaning": {
+            "id": "Saking sibuknya, bukan saatnya liburan.",
+            "en": "I'm so busy, travel is out of the question."
+          },
+          "tokens": ["忙しくて、", "旅行", "どころではありません"],
           "distractors": ["掛け"],
-          "key": "palm-406-l06"
+          "key": "palm-449-l06"
         }
       ],
       "sessions": [
@@ -2898,17 +2864,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-404-l06",
-            "palm-413-l03",
-            "palm-414-l04",
+            "palm-447-l06",
+            "palm-455-l03",
+            "palm-456-l04",
+            "palm-457-l02",
             "palm-write-b",
-            "palm-405-l06",
-            "palm-415-l02",
-            "palm-418-l03",
+            "palm-448-l06",
+            "palm-458-l02j",
+            "palm-459-l03",
             "palm-write-b2",
-            "palm-419-l04",
-            "palm-406-l06"
+            "palm-460-l04",
+            "palm-449-l06"
           ]
         }
       ]
@@ -2926,26 +2892,26 @@
           "kind": "write",
           "target": "wasureru",
           "prompt": {
-            "id": "Katakan: saya lupa tanya jalan ke bapak tua itu.",
-            "en": "Say: I forgot to ask the old man the way."
+            "id": "Katakan: saya lupa tanya jalan ke pegawai toko.",
+            "en": "Say: I forgot to ask the clerk the way."
           },
-          "accept": ["^(?:ろうじん|老人)に(?:みち|道)を(?:きき|聞き)わすれました$"],
-          "example": "老人に道を聞きわすれました",
-          "words": ["roujin", "road", "kiki"]
+          "accept": ["^(?:てんいん|店員)に(?:みち|道)を(?:きき|聞き)わすれました$"],
+          "example": "店員に道を聞きわすれました",
+          "words": ["clerk", "road", "kiki"]
         },
         {
           "key": "rev-write-b",
           "kind": "write",
           "target": "ta-tsumori",
           "prompt": {
-            "id": "Katakan: saya kira jalan di hutan Inuyama, ternyata keluar di sawah.",
-            "en": "Say: I thought I was walking through the Inuyama woods, but came out at rice fields."
+            "id": "Katakan: saya kira sedang jalan di hutan Inuyama, ternyata keluar di sawah.",
+            "en": "Say: I thought I was walking in Inuyama woods, but hit rice fields."
           },
           "accept": [
-            "^(?:いぬやま|犬山)の(?:はやし|林)を(?:あるいた|歩いた)つもりでしたが(?:たんぼ|田んぼ)に(?:でました|出ました)$"
+            "^(?:いぬやま|犬山)の(?:はやし|林)を(?:あるいて|歩いて)いるつもりでしたが(?:たんぼ|田んぼ)に(?:でました|出ました)$"
           ],
-          "example": "犬山の林を歩いたつもりでしたが、田んぼに出ました",
-          "words": ["inuyama", "hayashi", "aruita", "tanbo", "demashita"]
+          "example": "犬山の林を歩いているつもりでしたが、田んぼに出ました",
+          "words": ["inuyama", "hayashi", "aruite", "tanbo", "demashita"]
         },
         {
           "key": "rev-write-a2",
@@ -2972,92 +2938,6 @@
           "words": ["kagi", "kaketa"]
         },
         {
-          "key": "rev-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ta-tsumori",
-              "words": ["kagi", "kaketa"],
-              "jp": "かぎを掛けたつもりでした",
-              "meaning": {
-                "id": "Saya kira sudah mengunci.",
-                "en": "I thought I had locked it."
-              }
-            },
-            {
-              "pattern": "wasureru",
-              "words": ["name", "kaki"],
-              "jp": "名前を書きわすれないでください",
-              "meaning": {
-                "id": "Jangan lupa tulis namamu.",
-                "en": "Don't forget to write your name."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ta-tsumori",
-                "words": ["kagi", "kaketa"],
-                "jp": "かぎを掛けたつもりでした",
-                "meaning": {
-                  "id": "Saya kira sudah mengunci.",
-                  "en": "I thought I had locked it."
-                }
-              },
-              {
-                "pattern": "wasureru",
-                "words": ["name", "kaki"],
-                "jp": "名前を書きわすれないでください",
-                "meaning": {
-                  "id": "Jangan lupa tulis namamu.",
-                  "en": "Don't forget to write your name."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wasureru",
-                "words": ["kagi", "kake"],
-                "jp": "かぎを掛けわすれました",
-                "meaning": {
-                  "id": "Saya lupa mengunci.",
-                  "en": "I forgot to lock the door."
-                }
-              },
-              {
-                "pattern": "wasureru",
-                "words": ["souvenir", "kai"],
-                "jp": "お土産を買いわすれました",
-                "meaning": {
-                  "id": "Saya lupa beli oleh-oleh.",
-                  "en": "I forgot to buy souvenirs."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wasureru",
-                "words": ["name", "kaki"],
-                "jp": "名前を書きわすれないでください",
-                "meaning": {
-                  "id": "Jangan lupa tulis namamu.",
-                  "en": "Don't forget to write your name."
-                }
-              },
-              {
-                "pattern": "wasureru",
-                "words": ["souvenir", "kai"],
-                "jp": "お土産を買いわすれました",
-                "meaning": {
-                  "id": "Saya lupa beli oleh-oleh.",
-                  "en": "I forgot to buy souvenirs."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-match-1",
           "kind": "match",
           "words": ["kake", "kai", "roujin", "kiki"]
@@ -3065,47 +2945,39 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["kaki", "hisshi", "hashitta", "hayashi"]
+          "words": ["kaki", "modosu", "hirou", "hisshi"]
         },
         {
           "key": "rev-match-3",
           "kind": "match",
-          "words": ["tanbo", "demashita", "kaketa", "oboeta"]
+          "words": ["hashitta", "hayashi", "tanbo", "demashita"]
+        },
+        {
+          "key": "rev-match-4",
+          "kind": "match",
+          "words": ["kaketa", "oboeta", "hodoku"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kyoutsuu"],
+          "words": ["tokeru"],
           "meaning": {
-            "id": "kesamaan",
-            "en": "in common"
+            "id": "mencair, larut",
+            "en": "to melt, dissolve"
           },
-          "choices": ["共通", "田んぼ", "老人"],
+          "choices": ["とける", "投げる", "負ける"],
           "answer": 0,
-          "key": "review-437-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["name", "kaki"],
-          "trains": "wasureru",
-          "meaning": {
-            "id": "Jangan lupa tulis namamu.",
-            "en": "Don't forget to write your name."
-          },
-          "tokens": ["名前", "を", "書き", "わすれないでください"],
-          "distractors": ["掛け"],
-          "key": "review-444-l06"
+          "key": "review-483-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["naiyou"],
-          "jp": "内容",
+          "words": ["shachi"],
+          "jp": "シャチ",
           "choices": [
             {
-              "id": "isi",
-              "en": "content"
+              "id": "paus pembunuh",
+              "en": "orca"
             },
             {
               "id": "sawah",
@@ -3117,54 +2989,67 @@
             }
           ],
           "answer": 0,
-          "key": "review-439-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["byoudou"],
-          "meaning": {
-            "id": "setara",
-            "en": "equal"
-          },
-          "choices": ["平等", "田んぼ", "林"],
-          "answer": 0,
-          "key": "review-441-l04"
+          "key": "review-485-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["futari", "story-n", "kyoutsuu", "hobby"],
-          "trains": "kara-suru-to",
+          "words": ["test-n", "front", "play-v"],
+          "trains": "dokoro-dewa-nai",
           "meaning": {
-            "id": "Dari obrolan mereka berdua, sepertinya punya hobi yang sama.",
-            "en": "From how the two talk, they seem to share a hobby."
+            "id": "Mau ujian, bukan saatnya main.",
+            "en": "The test is coming, no time for fun."
           },
-          "tokens": ["二人", "の", "話", "からすると、", "共通", "の", "しゅみ", "があるようです"],
-          "distractors": ["必死"],
-          "key": "review-448-l06"
+          "tokens": ["テスト", "の", "前", "で、", "遊ぶ", "どころではありません"],
+          "distractors": ["聞き"],
+          "key": "review-490-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L04",
           "words": ["fukai"],
-          "jp": "深い",
+          "meaning": {
+            "id": "dalam",
+            "en": "deep"
+          },
+          "choices": ["深い", "田んぼ", "犬山"],
+          "answer": 0,
+          "key": "review-487-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["janpu"],
+          "jp": "ジャンプ",
           "choices": [
             {
-              "id": "dalam",
-              "en": "deep"
+              "id": "lompatan",
+              "en": "jump"
             },
             {
               "id": "sawah",
               "en": "rice field"
             },
             {
-              "id": "kuda",
-              "en": "horse"
+              "id": "mati-matian",
+              "en": "desperate"
             }
           ],
           "answer": 0,
-          "key": "review-438-l03"
+          "key": "review-489-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tekitou", "handan", "jiko", "okoshi"],
+          "trains": "kanenai",
+          "meaning": {
+            "id": "Penilaian asal-asalan bisa-bisa menimbulkan kecelakaan.",
+            "en": "Careless judgment could well cause an accident."
+          },
+          "tokens": ["適当", "な", "判断", "は", "事故", "を", "起こし", "かねません"],
+          "distractors": ["聞き"],
+          "key": "review-494-l06"
         }
       ],
       "sessions": [
@@ -3172,19 +3057,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-listen",
             "rev-match-1",
-            "review-437-l04",
-            "review-444-l06",
+            "review-483-l04",
+            "review-485-l02",
+            "review-490-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-439-l02",
-            "review-441-l04",
+            "review-487-l04",
+            "review-489-l02",
             "rev-write-a2",
-            "review-448-l06",
             "rev-match-3",
             "rev-write-b2",
-            "review-438-l03"
+            "rev-match-4",
+            "review-494-l06"
           ]
         }
       ]

@@ -26,6 +26,51 @@
       "form": true
     },
     {
+      "key": "kuyashii",
+      "jp": "くやしい",
+      "meaning": {
+        "id": "kesal, menyesal",
+        "en": "frustrated, regretful"
+      },
+      "spellings": ["悔しい"]
+    },
+    {
+      "key": "urayamashii",
+      "jp": "うらやましい",
+      "meaning": {
+        "id": "iri hati",
+        "en": "envious"
+      },
+      "spellings": ["羨ましい"]
+    },
+    {
+      "key": "mendoukusai",
+      "jp": "めんどうくさい",
+      "meaning": {
+        "id": "merepotkan sekali",
+        "en": "bothersome"
+      },
+      "spellings": ["面倒くさい"]
+    },
+    {
+      "key": "taikutsu",
+      "jp": "たいくつ",
+      "meaning": {
+        "id": "membosankan",
+        "en": "boring"
+      },
+      "spellings": ["退屈"]
+    },
+    {
+      "key": "kanjou",
+      "jp": "かんじょう",
+      "meaning": {
+        "id": "emosi, perasaan",
+        "en": "emotion"
+      },
+      "spellings": ["感情"]
+    },
+    {
       "key": "warawazuni",
       "jp": "わらわずに",
       "meaning": {
@@ -53,6 +98,42 @@
       },
       "spellings": ["泣かずに"],
       "form": true
+    },
+    {
+      "key": "omowazu",
+      "jp": "おもわず",
+      "meaning": {
+        "id": "tanpa sadar, spontan",
+        "en": "unintentionally"
+      },
+      "spellings": ["思わず"]
+    },
+    {
+      "key": "ikari",
+      "jp": "いかり",
+      "meaning": {
+        "id": "kemarahan",
+        "en": "anger"
+      },
+      "spellings": ["怒り"]
+    },
+    {
+      "key": "kanashimi",
+      "jp": "かなしみ",
+      "meaning": {
+        "id": "kesedihan",
+        "en": "sadness"
+      },
+      "spellings": ["悲しみ"]
+    },
+    {
+      "key": "odoroki",
+      "jp": "おどろき",
+      "meaning": {
+        "id": "rasa terkejut",
+        "en": "surprise"
+      },
+      "spellings": ["驚き"]
     }
   ],
   "carriers": [
@@ -113,6 +194,12 @@
       "cards": [
         {
           "words": ["kinchou", "kininatte"]
+        },
+        {
+          "words": ["kuyashii", "urayamashii", "mendoukusai"]
+        },
+        {
+          "words": ["taikutsu", "kanjou"]
         },
         {
           "pattern": "te-shouganai",
@@ -185,6 +272,11 @@
           "words": ["nemukute"]
         },
         {
+          "key": "s1-match-1",
+          "kind": "match",
+          "words": ["kinchou", "kininatte", "kuyashii", "urayamashii"]
+        },
+        {
           "kind": "drill",
           "type": "L03",
           "words": ["kinchou"],
@@ -195,12 +287,12 @@
               "en": "nervousness"
             },
             {
-              "id": "sedih",
-              "en": "sad"
+              "id": "lucu, aneh",
+              "en": "funny, strange"
             },
             {
-              "id": "bohong",
-              "en": "lie"
+              "id": "barangkali, kemungkinan besar",
+              "en": "perhaps, likely"
             }
           ],
           "answer": 0,
@@ -229,31 +321,36 @@
           "key": "one-03-l02"
         },
         {
-          "key": "one-05-l05",
+          "kind": "drill",
+          "type": "L04",
+          "words": ["uso"],
+          "meaning": {
+            "id": "bohong",
+            "en": "lie"
+          },
+          "choices": ["うそ", "きんちょう", "少なくとも"],
+          "answer": 0,
+          "key": "one-05-l04"
+        },
+        {
+          "key": "one-06-l05",
           "kind": "match",
-          "words": ["torii", "kitsune", "machigaeta", "uso"]
+          "words": ["negai", "daitai", "yahari", "uso"]
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["uso"],
-          "jp": "うそ",
-          "choices": [
-            {
-              "id": "bohong",
-              "en": "lie"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
-            }
-          ],
+          "type": "L09",
+          "words": ["this-n", "road", "front", "aruita"],
+          "trains": "ki-ga-suru",
+          "meaning": {
+            "id": "Rasanya jalan ini pernah saya lewati.",
+            "en": "I feel like I have walked this road before."
+          },
+          "before": "この道は前にも歩いた",
+          "after": "します",
+          "choices": ["きが", "ものが", "はずが"],
           "answer": 0,
-          "key": "one-13-l03"
+          "key": "one-08-l09"
         },
         {
           "kind": "drill",
@@ -270,39 +367,83 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["this-n", "road", "front", "aruita"],
-          "trains": "ki-ga-suru",
+          "words": ["expensive", "delicious"],
+          "trains": "kara-to-itte",
           "meaning": {
-            "id": "Rasanya jalan ini pernah saya lewati.",
-            "en": "I feel like I have walked this road before."
+            "id": "Hanya karena mahal, bukan berarti enak.",
+            "en": "Just because it's expensive doesn't mean it's good."
           },
-          "before": "この道は前にも歩いた",
-          "after": "します",
-          "choices": ["きが", "ものが", "はずが"],
+          "before": "高い",
+          "after": "おいしいわけではありません",
+          "choices": ["からといって", "ついでに", "ように"],
           "answer": 0,
-          "key": "one-07-l09"
+          "key": "one-13-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kowai"],
-          "jp": "怖い",
+          "words": ["kuyashii"],
+          "jp": "くやしい",
           "choices": [
             {
-              "id": "seram, takut",
-              "en": "scary"
+              "id": "kesal, menyesal",
+              "en": "frustrated, regretful"
             },
             {
-              "id": "gugup",
-              "en": "nervousness"
+              "id": "merepotkan sekali",
+              "en": "bothersome"
             },
             {
-              "id": "gerbang torii",
-              "en": "torii gate"
+              "id": "mencurigakan",
+              "en": "suspicious"
             }
           ],
           "answer": 0,
-          "key": "one-18-l03"
+          "key": "one-23-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["urayamashii"],
+          "jp": "うらやましい",
+          "choices": [
+            {
+              "id": "iri hati",
+              "en": "envious"
+            },
+            {
+              "id": "merepotkan sekali",
+              "en": "bothersome"
+            },
+            {
+              "id": "mencurigakan",
+              "en": "suspicious"
+            }
+          ],
+          "answer": 0,
+          "key": "one-24-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["mendoukusai"],
+          "jp": "面倒くさい",
+          "choices": [
+            {
+              "id": "merepotkan sekali",
+              "en": "bothersome"
+            },
+            {
+              "id": "iri hati",
+              "en": "envious"
+            },
+            {
+              "id": "barangkali, kemungkinan besar",
+              "en": "perhaps, likely"
+            }
+          ],
+          "answer": 0,
+          "key": "one-25-l03"
         },
         {
           "kind": "drill",
@@ -314,8 +455,78 @@
             "en": "Mountains at night are scary, of course."
           },
           "tokens": ["夜", "の", "山", "は", "怖い", "にきまっています"],
-          "distractors": ["折り紙"],
-          "key": "one-25-l06"
+          "distractors": ["くやしい"],
+          "key": "one-27-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["mendoukusai"],
+          "meaning": {
+            "id": "merepotkan sekali",
+            "en": "bothersome"
+          },
+          "choices": ["面倒くさい", "うらやましい", "おそらく"],
+          "answer": 0,
+          "key": "one-26-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["samukute"],
+          "trains": "te-shouganai",
+          "jp": "寒くてしょうがありません",
+          "meaning": {
+            "id": "Dingin banget, tidak tertahan.",
+            "en": "I'm so cold I can't stand it."
+          },
+          "decoys": [
+            {
+              "id": "setengah dibaca",
+              "en": "half-read"
+            }
+          ],
+          "key": "one-28-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["famous", "shop", "delicious"],
+          "trains": "towa-kagiranai",
+          "meaning": {
+            "id": "Toko terkenal belum tentu enak.",
+            "en": "A famous shop isn't necessarily good."
+          },
+          "before": "有名な店がおいしい",
+          "after": "かぎりません",
+          "choices": ["とは", "わけは", "ものは"],
+          "answer": 0,
+          "key": "one-40-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "road", "front", "aruita"],
+          "trains": "ki-ga-suru",
+          "meaning": {
+            "id": "Rasanya jalan ini pernah saya lewati.",
+            "en": "I feel like I have walked this road before."
+          },
+          "tokens": ["この", "道", "は", "前", "にも", "歩いた", "きがします"],
+          "distractors": ["くやしい"],
+          "key": "one-29-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kinchou"],
+          "meaning": {
+            "id": "gugup",
+            "en": "nervousness"
+          },
+          "choices": ["きんちょう", "面倒くさい", "くやしい"],
+          "answer": 0,
+          "key": "one-41-l04"
         },
         {
           "kind": "drill",
@@ -330,126 +541,103 @@
           "after": "のパンはおいしいです",
           "choices": ["たて", "ぎみ", "づらい"],
           "answer": 0,
-          "key": "one-38-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["samukute"],
-          "trains": "te-shouganai",
-          "jp": "寒くてしょうがありません",
-          "meaning": {
-            "id": "Dingin banget, tidak tertahan.",
-            "en": "I'm so cold I can't stand it."
-          },
-          "decoys": [
-            {
-              "id": "memakai sampai habis",
-              "en": "use up"
-            }
-          ],
-          "key": "one-26-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kinchou"],
-          "meaning": {
-            "id": "gugup",
-            "en": "nervousness"
-          },
-          "choices": ["きんちょう", "悲しい", "うそ"],
-          "answer": 0,
-          "key": "one-39-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "road", "front", "aruita"],
-          "trains": "ki-ga-suru",
-          "meaning": {
-            "id": "Rasanya jalan ini pernah saya lewati.",
-            "en": "I feel like I have walked this road before."
-          },
-          "tokens": ["この", "道", "は", "前", "にも", "歩いた", "きがします"],
-          "distractors": ["折り紙"],
-          "key": "one-27-l06"
-        },
-        {
-          "key": "one-61-l05",
-          "kind": "match",
-          "words": ["kininatte", "uso", "kowai", "hi-day"]
+          "key": "one-43-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kininatte"],
-          "jp": "気になって",
+          "words": ["taikutsu"],
+          "jp": "たいくつ",
           "choices": [
             {
-              "id": "kepikiran (bentuk て)",
-              "en": "on your mind (te form)"
+              "id": "membosankan",
+              "en": "boring"
             },
             {
-              "id": "baru dipetik",
-              "en": "freshly picked"
+              "id": "emosi, perasaan",
+              "en": "emotion"
             },
             {
-              "id": "baru dipanggang",
-              "en": "freshly baked"
+              "id": "lucu, aneh",
+              "en": "funny, strange"
             }
           ],
           "answer": 0,
-          "key": "one-63-l03"
+          "key": "one-57-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kinchou"],
-          "jp": "きんちょう",
+          "words": ["kanjou"],
+          "jp": "感情",
           "choices": [
             {
-              "id": "gugup",
-              "en": "nervousness"
+              "id": "emosi, perasaan",
+              "en": "emotion"
             },
             {
-              "id": "sedih",
-              "en": "sad"
+              "id": "membosankan",
+              "en": "boring"
             },
             {
-              "id": "bohong",
-              "en": "lie"
+              "id": "merepotkan sekali",
+              "en": "bothersome"
             }
           ],
           "answer": 0,
-          "key": "one-65-l02"
+          "key": "one-59-l02"
         },
         {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["kyouju", "shiji", "kenkyuu"],
-          "trains": "ni-shitagatte",
-          "meaning": {
-            "id": "Saya meneliti mengikuti arahan profesor.",
-            "en": "I do my research following the professor's instructions."
-          },
-          "before": "教授の指示",
-          "after": "研究します",
-          "choices": ["にしたがって", "にくらべて", "にわたって"],
-          "answer": 0,
-          "key": "one-41-l09"
+          "key": "one-73-l05",
+          "kind": "match",
+          "words": ["kininatte", "kuyashii", "urayamashii", "mendoukusai"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["uso"],
+          "words": ["kuyashii"],
           "meaning": {
-            "id": "bohong",
-            "en": "lie"
+            "id": "kesal, menyesal",
+            "en": "frustrated, regretful"
           },
-          "choices": ["うそ", "きんちょう", "ふしみいなり"],
+          "choices": ["くやしい", "感情", "きんちょう"],
           "answer": 0,
-          "key": "one-42-l04"
+          "key": "one-76-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["who", "self", "sagashite-iru"],
+          "trains": "ki-ga-suru",
+          "meaning": {
+            "id": "Rasanya ada yang sedang mencari saya.",
+            "en": "I have a feeling someone is looking for me."
+          },
+          "tokens": ["だれ", "かが", "私", "を", "探している", "きがします"],
+          "distractors": ["うらやましい"],
+          "key": "one-61-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["uso"],
+          "jp": "うそ",
+          "choices": [
+            {
+              "id": "bohong",
+              "en": "lie"
+            },
+            {
+              "id": "emosi, perasaan",
+              "en": "emotion"
+            },
+            {
+              "id": "gugup",
+              "en": "nervousness"
+            }
+          ],
+          "answer": 0,
+          "key": "one-75-l03"
         },
         {
           "kind": "drill",
@@ -463,116 +651,23 @@
           },
           "decoys": [
             {
-              "id": "setengah dimakan",
-              "en": "half-eaten"
+              "id": "merepotkan sekali",
+              "en": "bothersome"
             }
           ],
-          "key": "one-28-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["who", "self", "sagashite-iru"],
-          "trains": "ki-ga-suru",
-          "meaning": {
-            "id": "Rasanya ada yang sedang mencari saya.",
-            "en": "I have a feeling someone is looking for me."
-          },
-          "tokens": ["だれ", "かが", "私", "を", "探している", "きがします"],
-          "distractors": ["作りかけ"],
-          "key": "one-66-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kanashii"],
-          "jp": "悲しい",
-          "choices": [
-            {
-              "id": "sedih",
-              "en": "sad"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "gerbang torii",
-              "en": "torii gate"
-            }
-          ],
-          "answer": 0,
-          "key": "one-79-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kanashii", "dream-n", "see-ta"],
-          "trains": "ki-ga-suru",
-          "jp": "悲しい夢を見たきがします",
-          "meaning": {
-            "id": "Rasanya saya mimpi sedih.",
-            "en": "I feel like I had a sad dream."
-          },
-          "decoys": [
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            }
-          ],
-          "key": "one-67-l06j"
+          "key": "one-62-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kowai"],
+          "words": ["taikutsu"],
           "meaning": {
-            "id": "seram, takut",
-            "en": "scary"
+            "id": "membosankan",
+            "en": "boring"
           },
-          "choices": ["怖い", "きんちょう", "鳥居"],
+          "choices": ["たいくつ", "感情", "おかしい"],
           "answer": 0,
-          "key": "one-80-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["matcha", "wagashi", "delicious"],
-          "trains": "ni-kimatteiru",
-          "jp": "まっちゃの和菓子はおいしいにきまっています",
-          "meaning": {
-            "id": "Kue Jepang rasa matcha sudah pasti enak.",
-            "en": "Matcha sweets are delicious, of course."
-          },
-          "decoys": [
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            }
-          ],
-          "key": "one-69-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["uso"],
-          "jp": "うそ",
-          "choices": [
-            {
-              "id": "bohong",
-              "en": "lie"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
-            }
-          ],
-          "answer": 0,
-          "key": "one-81-l02"
+          "key": "one-58-l04"
         },
         {
           "kind": "drill",
@@ -585,97 +680,54 @@
           },
           "tokens": ["悲しい", "夢", "を", "見た", "きがします"],
           "distractors": ["きんちょう"],
-          "key": "one-68-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["rikai"],
-          "jp": "理解",
-          "choices": [
-            {
-              "id": "pemahaman",
-              "en": "understanding"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "sedih",
-              "en": "sad"
-            }
-          ],
-          "answer": 0,
-          "key": "one-83-l03"
+          "key": "one-63-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kanashii"],
+          "words": ["kanjou"],
           "meaning": {
-            "id": "sedih",
-            "en": "sad"
+            "id": "emosi, perasaan",
+            "en": "emotion"
           },
-          "choices": ["悲しい", "きんちょう", "鳥居"],
+          "choices": ["感情", "たいくつ", "面倒くさい"],
           "answer": 0,
-          "key": "one-84-l04"
+          "key": "one-60-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["expensive", "delicious"],
+          "trains": "kara-to-itte",
+          "meaning": {
+            "id": "Hanya karena mahal, bukan berarti enak.",
+            "en": "Just because it's expensive doesn't mean it's good."
+          },
+          "tokens": ["高い", "からといって", "おいしい", "わけではありません"],
+          "distractors": ["面倒くさい"],
+          "key": "one-65-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kowai"],
-          "jp": "怖い",
+          "words": ["uso"],
+          "jp": "うそ",
           "choices": [
-            {
-              "id": "seram, takut",
-              "en": "scary"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "gerbang torii",
-              "en": "torii gate"
-            }
-          ],
-          "answer": 0,
-          "key": "one-85-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shoujiki"],
-          "jp": "正直",
-          "choices": [
-            {
-              "id": "jujur",
-              "en": "honest"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
             {
               "id": "bohong",
               "en": "lie"
+            },
+            {
+              "id": "emosi, perasaan",
+              "en": "emotion"
+            },
+            {
+              "id": "gugup",
+              "en": "nervousness"
             }
           ],
           "answer": 0,
-          "key": "one-87-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["rikai"],
-          "meaning": {
-            "id": "pemahaman",
-            "en": "understanding"
-          },
-          "choices": ["理解", "きんちょう", "悲しい"],
-          "answer": 0,
-          "key": "one-88-l04"
+          "key": "one-77-l02"
         }
       ],
       "sessions": [
@@ -720,47 +772,55 @@
           "exercises": [
             "one-01-l03",
             "one-03-l02",
-            "one-05-l05",
-            "one-13-l03",
+            "one-05-l04",
+            "one-06-l05",
             "s1-write-1",
+            "one-08-l09",
             "one-04-l04",
-            "one-07-l09",
-            "s1-write-2",
-            "one-18-l03"
+            "one-13-l09",
+            "s1-write-2"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["kuyashii", "urayamashii", "mendoukusai"]
+            }
+          ],
           "exercises": [
+            "one-23-l03",
+            "one-24-l02",
+            "one-25-l03",
+            "s1-match-1",
             "s1-write-3",
-            "one-25-l06",
-            "one-38-l09",
-            "one-26-l06j",
-            "one-39-l04",
             "one-27-l06",
-            "one-61-l05",
-            "one-63-l03",
-            "one-65-l02",
-            "one-41-l09",
-            "one-42-l04",
-            "one-28-l06j"
+            "one-26-l04",
+            "one-28-l06j",
+            "one-40-l09",
+            "one-29-l06",
+            "one-41-l04",
+            "one-43-l09"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["taikutsu", "kanjou"]
+            }
+          ],
           "exercises": [
-            "one-66-l06",
-            "one-79-l03",
-            "one-67-l06j",
-            "one-80-l04",
-            "one-69-l06j",
-            "one-81-l02",
-            "one-68-l06",
-            "one-83-l03",
-            "one-84-l04",
-            "one-85-l02",
-            "one-87-l03",
-            "one-88-l04"
+            "one-57-l03",
+            "one-59-l02",
+            "one-73-l05",
+            "one-76-l04",
+            "one-61-l06",
+            "one-75-l03",
+            "one-62-l06j",
+            "one-58-l04",
+            "one-63-l06",
+            "one-60-l04",
+            "one-65-l06",
+            "one-77-l02"
           ]
         }
       ]
@@ -776,7 +836,10 @@
           "words": ["warawazuni", "warau"]
         },
         {
-          "words": ["nakazuni"]
+          "words": ["nakazuni", "omowazu", "ikari"]
+        },
+        {
+          "words": ["kanashimi", "odoroki"]
         },
         {
           "pattern": "zuni-wa-irarenai",
@@ -851,228 +914,251 @@
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["warawazuni", "warau", "nakazuni"]
+          "words": ["warawazuni", "warau", "nakazuni", "omowazu"]
         },
         {
-          "key": "two-123-l05",
+          "key": "two-106-l05",
           "kind": "match",
-          "words": ["warau", "kinchou", "kininatte", "warawazuni"]
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hantai"],
-          "jp": "反対",
-          "choices": [
-            {
-              "id": "menentang, berlawanan",
-              "en": "opposed"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "rubah",
-              "en": "fox"
-            }
-          ],
-          "answer": 0,
-          "key": "two-127-l03"
+          "words": ["warau", "kinchou", "kininatte", "kuyashii"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kanashii"],
-          "jp": "悲しい",
+          "words": ["kinchou"],
+          "jp": "きんちょう",
           "choices": [
-            {
-              "id": "sedih",
-              "en": "sad"
-            },
             {
               "id": "gugup",
               "en": "nervousness"
             },
             {
-              "id": "gerbang torii",
-              "en": "torii gate"
+              "id": "emosi, perasaan",
+              "en": "emotion"
+            },
+            {
+              "id": "merepotkan sekali",
+              "en": "bothersome"
             }
           ],
           "answer": 0,
-          "key": "two-128-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shoujiki"],
-          "meaning": {
-            "id": "jujur",
-            "en": "honest"
-          },
-          "choices": ["正直", "きんちょう", "うそ"],
-          "answer": 0,
-          "key": "two-154-l04"
+          "key": "two-107-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["fushimiinari"],
-          "jp": "ふしみいなり",
+          "words": ["kininatte"],
+          "jp": "気になって",
           "choices": [
             {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
+              "id": "kepikiran (bentuk て)",
+              "en": "on your mind (te form)"
             },
             {
-              "id": "gugup",
-              "en": "nervousness"
+              "id": "baru dipetik",
+              "en": "freshly picked"
             },
             {
-              "id": "seram, takut",
-              "en": "scary"
+              "id": "baru dipanggang",
+              "en": "freshly baked"
             }
           ],
           "answer": 0,
-          "key": "two-131-l03"
+          "key": "two-111-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["rikai"],
-          "jp": "理解",
+          "words": ["kuyashii"],
+          "jp": "くやしい",
           "choices": [
             {
-              "id": "pemahaman",
-              "en": "understanding"
+              "id": "kesal, menyesal",
+              "en": "frustrated, regretful"
+            },
+            {
+              "id": "emosi, perasaan",
+              "en": "emotion"
             },
             {
               "id": "gugup",
               "en": "nervousness"
-            },
-            {
-              "id": "sedih",
-              "en": "sad"
             }
           ],
           "answer": 0,
-          "key": "two-132-l02"
+          "key": "two-112-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["torii"],
-          "jp": "鳥居",
+          "words": ["urayamashii"],
+          "jp": "うらやましい",
           "choices": [
             {
-              "id": "gerbang torii",
-              "en": "torii gate"
+              "id": "iri hati",
+              "en": "envious"
+            },
+            {
+              "id": "emosi, perasaan",
+              "en": "emotion"
             },
             {
               "id": "gugup",
               "en": "nervousness"
-            },
-            {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
             }
           ],
           "answer": 0,
-          "key": "two-135-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hantai"],
-          "meaning": {
-            "id": "menentang, berlawanan",
-            "en": "opposed"
-          },
-          "choices": ["反対", "きんちょう", "きつね"],
-          "answer": 0,
-          "key": "two-169-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kitsune"],
-          "jp": "きつね",
-          "choices": [
-            {
-              "id": "rubah",
-              "en": "fox"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "sedih",
-              "en": "sad"
-            }
-          ],
-          "answer": 0,
-          "key": "two-188-l03"
+          "key": "two-115-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shoujiki"],
-          "jp": "正直",
+          "words": ["mendoukusai"],
+          "jp": "面倒くさい",
           "choices": [
             {
-              "id": "jujur",
-              "en": "honest"
+              "id": "merepotkan sekali",
+              "en": "bothersome"
             },
             {
-              "id": "gugup",
-              "en": "nervousness"
+              "id": "emosi, perasaan",
+              "en": "emotion"
             },
             {
-              "id": "bohong",
-              "en": "lie"
+              "id": "lucu, aneh",
+              "en": "funny, strange"
             }
           ],
           "answer": 0,
-          "key": "two-190-l02"
+          "key": "two-116-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["expensive", "delicious"],
-          "trains": "kara-to-itte",
+          "words": ["interesting", "warawazuni"],
+          "trains": "zuni-wa-irarenai",
           "meaning": {
-            "id": "Hanya karena mahal, bukan berarti enak.",
-            "en": "Just because it's expensive doesn't mean it's good."
+            "id": "Lucu, jadi saya tidak bisa tidak tertawa.",
+            "en": "It's funny, so I can't help laughing."
           },
-          "tokens": ["高い", "からといって", "おいしい", "わけではありません"],
+          "tokens": ["面白い", "から", "笑わずに", "はいられません"],
           "distractors": ["気になって"],
-          "key": "two-156-l06"
+          "key": "two-105-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kanjou"],
+          "jp": "感情",
+          "choices": [
+            {
+              "id": "emosi, perasaan",
+              "en": "emotion"
+            },
+            {
+              "id": "membosankan",
+              "en": "boring"
+            },
+            {
+              "id": "merepotkan sekali",
+              "en": "bothersome"
+            }
+          ],
+          "answer": 0,
+          "key": "two-119-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["omowazu"],
+          "jp": "思わず",
+          "choices": [
+            {
+              "id": "tanpa sadar, spontan",
+              "en": "unintentionally"
+            },
+            {
+              "id": "kemarahan",
+              "en": "anger"
+            },
+            {
+              "id": "kesal, menyesal",
+              "en": "frustrated, regretful"
+            }
+          ],
+          "answer": 0,
+          "key": "two-137-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ikari"],
+          "jp": "怒り",
+          "choices": [
+            {
+              "id": "kemarahan",
+              "en": "anger"
+            },
+            {
+              "id": "tanpa sadar, spontan",
+              "en": "unintentionally"
+            },
+            {
+              "id": "emosi, perasaan",
+              "en": "emotion"
+            }
+          ],
+          "answer": 0,
+          "key": "two-138-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["urayamashii"],
+          "meaning": {
+            "id": "iri hati",
+            "en": "envious"
+          },
+          "choices": ["うらやましい", "怒り", "面倒くさい"],
+          "answer": 0,
+          "key": "two-155-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["torii", "many", "fushimiinari"],
+          "words": ["kitsune", "picture-n", "shrine"],
           "trains": "ni-chigainai",
           "meaning": {
-            "id": "Banyak gerbang torii, jadi pasti ini Fushimi Inari.",
-            "en": "There are so many torii gates, so this must be Fushimi Inari."
+            "id": "Ada gambar rubah, jadi pasti ini kuil Shinto.",
+            "en": "There's a fox picture, so it must be a shrine."
           },
-          "tokens": ["鳥居", "が", "たくさん", "あるから", "ふしみいなり", "にちがいありません"],
-          "distractors": ["気になって"],
-          "key": "two-158-l06"
+          "tokens": ["きつね", "の", "絵", "があるから", "神社", "にちがいありません"],
+          "distractors": ["笑わずに"],
+          "key": "two-140-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shoujiki", "what", "say-v"],
+          "trains": "kara-to-itte",
+          "meaning": {
+            "id": "Jujur bukan berarti semua hal harus diucapkan.",
+            "en": "Just because you're honest doesn't mean you say everything."
+          },
+          "tokens": ["正直", "だからといって", "何", "でも", "言う", "わけではありません"],
+          "distractors": ["怒り"],
+          "key": "two-142-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["fushimiinari"],
+          "words": ["ikari"],
           "meaning": {
-            "id": "Fushimi Inari",
-            "en": "Fushimi Inari"
+            "id": "kemarahan",
+            "en": "anger"
           },
-          "choices": ["ふしみいなり", "きんちょう", "怖い"],
+          "choices": ["怒り", "思わず", "感情"],
           "answer": 0,
-          "key": "two-171-l04"
+          "key": "two-139-l04"
         },
         {
           "kind": "drill",
@@ -1090,19 +1176,19 @@
               "en": "without crying"
             }
           ],
-          "key": "two-159-l06j"
+          "key": "two-143-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["torii"],
+          "words": ["omowazu"],
           "meaning": {
-            "id": "gerbang torii",
-            "en": "torii gate"
+            "id": "tanpa sadar, spontan",
+            "en": "unintentionally"
           },
-          "choices": ["鳥居", "きんちょう", "ふしみいなり"],
+          "choices": ["思わず", "怒り", "くやしい"],
           "answer": 0,
-          "key": "two-173-l04"
+          "key": "two-153-l04"
         },
         {
           "kind": "drill",
@@ -1116,64 +1202,60 @@
           },
           "decoys": [
             {
-              "id": "origami",
-              "en": "origami"
+              "id": "kemarahan",
+              "en": "anger"
             }
           ],
-          "key": "two-157-l06j"
+          "key": "two-141-l06j"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["kitsune", "picture-n", "shrine"],
-          "trains": "ni-chigainai",
-          "meaning": {
-            "id": "Ada gambar rubah, jadi pasti ini kuil Shinto.",
-            "en": "There's a fox picture, so it must be a shrine."
-          },
-          "tokens": ["きつね", "の", "絵", "があるから", "神社", "にちがいありません"],
-          "distractors": ["笑わずに"],
-          "key": "two-191-l06"
+          "type": "L03",
+          "words": ["kanashimi"],
+          "jp": "悲しみ",
+          "choices": [
+            {
+              "id": "kesedihan",
+              "en": "sadness"
+            },
+            {
+              "id": "rasa terkejut",
+              "en": "surprise"
+            },
+            {
+              "id": "emosi, perasaan",
+              "en": "emotion"
+            }
+          ],
+          "answer": 0,
+          "key": "two-166-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hantai"],
-          "jp": "反対",
+          "words": ["odoroki"],
+          "jp": "おどろき",
           "choices": [
             {
-              "id": "menentang, berlawanan",
-              "en": "opposed"
+              "id": "rasa terkejut",
+              "en": "surprise"
             },
             {
-              "id": "gugup",
-              "en": "nervousness"
+              "id": "kesedihan",
+              "en": "sadness"
             },
             {
-              "id": "rubah",
-              "en": "fox"
+              "id": "merepotkan sekali",
+              "en": "bothersome"
             }
           ],
           "answer": 0,
-          "key": "two-207-l02"
+          "key": "two-168-l02"
         },
         {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shoujiki", "what", "say-v"],
-          "trains": "kara-to-itte",
-          "meaning": {
-            "id": "Jujur bukan berarti semua hal harus diucapkan.",
-            "en": "Just because you're honest doesn't mean you say everything."
-          },
-          "tokens": ["正直", "だからといって", "何", "でも", "言う", "わけではありません"],
-          "distractors": ["気になって"],
-          "key": "two-192-l06"
-        },
-        {
-          "key": "two-203-l05",
+          "key": "two-182-l05",
           "kind": "match",
-          "words": ["warawazuni", "warau", "nakazuni", "uso"]
+          "words": ["warau", "nakazuni", "omowazu", "ikari"]
         },
         {
           "kind": "drill",
@@ -1185,111 +1267,113 @@
             "en": "I must have taken the wrong road."
           },
           "tokens": ["道", "を", "間違えた", "にちがいありません"],
-          "distractors": ["気になって"],
-          "key": "two-193-l06"
+          "distractors": ["怒り"],
+          "key": "two-170-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kitsune"],
+          "words": ["kowai"],
           "meaning": {
-            "id": "rubah",
-            "en": "fox"
+            "id": "seram, takut",
+            "en": "scary"
           },
-          "choices": ["きつね", "きんちょう", "悲しい"],
+          "choices": ["怖い", "おどろき", "感情"],
           "answer": 0,
-          "key": "two-206-l04"
+          "key": "two-185-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hantai", "dislike-na"],
-          "trains": "kara-to-itte",
+          "words": ["kanashii", "dream-n", "see-ta"],
+          "trains": "ki-ga-suru",
+          "jp": "悲しい夢を見たきがします",
           "meaning": {
-            "id": "Hanya karena menentang, bukan berarti benci.",
-            "en": "Just because I disagree doesn't mean I dislike it."
+            "id": "Rasanya saya mimpi sedih.",
+            "en": "I feel like I had a sad dream."
           },
-          "tokens": ["反対", "だからといって", "きらい", "なわけではありません"],
-          "distractors": ["なかずに"],
-          "key": "two-194-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kyoukotoba"],
-          "jp": "京ことば",
-          "choices": [
+          "decoys": [
             {
-              "id": "dialek Kyoto",
-              "en": "Kyoto dialect"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "gerbang torii",
-              "en": "torii gate"
+              "id": "tanpa tertawa",
+              "en": "without laughing"
             }
           ],
-          "answer": 0,
-          "key": "two-205-l03"
+          "key": "two-171-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["minna"],
+          "words": ["kanashimi"],
           "meaning": {
-            "id": "semua orang",
-            "en": "everyone"
+            "id": "kesedihan",
+            "en": "sadness"
           },
-          "choices": ["皆", "きんちょう", "鳥居"],
+          "choices": ["悲しみ", "おどろき", "感情"],
           "answer": 0,
-          "key": "two-216-l04"
+          "key": "two-167-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kyoto", "person", "minna", "kyoukotoba", "speak-v"],
+          "trains": "towa-kagiranai",
+          "meaning": {
+            "id": "Belum tentu semua orang Kyoto bicara dialek Kyoto.",
+            "en": "Not everyone in Kyoto speaks the Kyoto dialect."
+          },
+          "tokens": ["京都", "の", "人", "が", "皆", "京ことば", "を", "話す", "とはかぎりません"],
+          "distractors": ["なかずに"],
+          "alternatives": [
+            ["皆", "京ことば", "を", "京都", "の", "人", "が", "話す", "とはかぎりません"]
+          ],
+          "key": "two-172-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["odoroki"],
+          "meaning": {
+            "id": "rasa terkejut",
+            "en": "surprise"
+          },
+          "choices": ["おどろき", "悲しみ", "面倒くさい"],
+          "answer": 0,
+          "key": "two-169-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["famous", "shop", "delicious"],
+          "trains": "towa-kagiranai",
+          "meaning": {
+            "id": "Toko terkenal belum tentu enak.",
+            "en": "A famous shop isn't necessarily good."
+          },
+          "tokens": ["有名", "な", "店", "が", "おいしい", "とはかぎりません"],
+          "distractors": ["笑わずに"],
+          "key": "two-173-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["fushimiinari"],
-          "jp": "ふしみいなり",
+          "words": ["kowai"],
+          "jp": "怖い",
           "choices": [
-            {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
             {
               "id": "seram, takut",
               "en": "scary"
+            },
+            {
+              "id": "rasa terkejut",
+              "en": "surprise"
+            },
+            {
+              "id": "emosi, perasaan",
+              "en": "emotion"
             }
           ],
           "answer": 0,
-          "key": "two-212-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["erai"],
-          "jp": "偉い",
-          "choices": [
-            {
-              "id": "hebat, berkedudukan tinggi",
-              "en": "important, great"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "seram, takut",
-              "en": "scary"
-            }
-          ],
-          "answer": 0,
-          "key": "two-215-l03"
+          "key": "two-186-l02"
         }
       ],
       "sessions": [
@@ -1332,51 +1416,56 @@
             }
           ],
           "exercises": [
-            "two-123-l05",
-            "two-127-l03",
-            "two-128-l02",
-            "two-154-l04",
+            "two-106-l05",
+            "two-107-l02",
+            "two-111-l03",
+            "two-112-l02",
             "s2-write-1",
-            "two-131-l03",
-            "two-132-l02",
+            "two-115-l03",
+            "two-116-l02",
+            "two-105-l06",
             "s2-write-2",
-            "two-135-l03"
+            "two-119-l03"
           ]
         },
         {
           "cards": [
             {
-              "words": ["nakazuni"]
+              "words": ["nakazuni", "omowazu", "ikari"]
             }
           ],
           "exercises": [
+            "two-137-l02",
+            "two-138-l03",
             "s2-match-1",
-            "two-169-l04",
-            "two-188-l03",
-            "two-190-l02",
-            "two-156-l06",
+            "two-155-l04",
+            "two-140-l06",
             "s2-write-3",
-            "two-158-l06",
-            "two-171-l04",
-            "two-159-l06j",
-            "two-173-l04",
-            "two-157-l06j"
+            "two-142-l06",
+            "two-139-l04",
+            "two-143-l06j",
+            "two-153-l04",
+            "two-141-l06j"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["kanashimi", "odoroki"]
+            }
+          ],
           "exercises": [
-            "two-191-l06",
-            "two-207-l02",
-            "two-192-l06",
-            "two-203-l05",
-            "two-193-l06",
-            "two-206-l04",
-            "two-194-l06",
-            "two-205-l03",
-            "two-216-l04",
-            "two-212-l02",
-            "two-215-l03"
+            "two-166-l03",
+            "two-168-l02",
+            "two-182-l05",
+            "two-170-l06",
+            "two-185-l04",
+            "two-171-l06j",
+            "two-167-l04",
+            "two-172-l06",
+            "two-169-l04",
+            "two-173-l06",
+            "two-186-l02"
           ]
         }
       ]
@@ -1467,135 +1556,41 @@
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["kinchou", "kininatte", "warawazuni", "warau", "nakazuni"]
+          "words": ["kinchou", "kininatte", "kuyashii", "urayamashii"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["torii"],
-          "jp": "鳥居",
+          "words": ["taikutsu"],
+          "jp": "たいくつ",
           "choices": [
             {
-              "id": "gerbang torii",
-              "en": "torii gate"
+              "id": "membosankan",
+              "en": "boring"
             },
             {
-              "id": "gugup",
-              "en": "nervousness"
+              "id": "rasa terkejut",
+              "en": "surprise"
             },
             {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
+              "id": "merepotkan sekali",
+              "en": "bothersome"
             }
           ],
           "answer": 0,
-          "key": "three-246-l02"
+          "key": "three-214-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kyoukotoba"],
+          "words": ["touzen"],
           "meaning": {
-            "id": "dialek Kyoto",
-            "en": "Kyoto dialect"
+            "id": "wajar, tentu saja",
+            "en": "natural, of course"
           },
-          "choices": ["京ことば", "きんちょう", "鳥居"],
+          "choices": ["当然", "おどろき", "悲しみ"],
           "answer": 0,
-          "key": "three-264-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["famous", "shop", "delicious"],
-          "trains": "towa-kagiranai",
-          "meaning": {
-            "id": "Toko terkenal belum tentu enak.",
-            "en": "A famous shop isn't necessarily good."
-          },
-          "tokens": ["有名", "な", "店", "が", "おいしい", "とはかぎりません"],
-          "distractors": ["きんちょう"],
-          "key": "three-247-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kitsune"],
-          "jp": "きつね",
-          "choices": [
-            {
-              "id": "rubah",
-              "en": "fox"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "sedih",
-              "en": "sad"
-            }
-          ],
-          "answer": 0,
-          "key": "three-249-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["erai"],
-          "meaning": {
-            "id": "hebat, berkedudukan tinggi",
-            "en": "important, great"
-          },
-          "choices": ["偉い", "きんちょう", "怖い"],
-          "answer": 0,
-          "key": "three-280-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kyoukotoba"],
-          "jp": "京ことば",
-          "choices": [
-            {
-              "id": "dialek Kyoto",
-              "en": "Kyoto dialect"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "gerbang torii",
-              "en": "torii gate"
-            }
-          ],
-          "answer": 0,
-          "key": "three-302-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kyoukotoba", "hougen", "bunka"],
-          "trains": "to-iu-yori",
-          "meaning": {
-            "id": "Dialek Kyoto itu lebih tepatnya budaya, bukan sekadar dialek.",
-            "en": "The Kyoto dialect is more a culture than a dialect."
-          },
-          "tokens": ["京ことば", "は", "方言", "というより", "文化", "です"],
-          "distractors": ["きんちょう"],
-          "key": "three-267-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bubuzuke"],
-          "meaning": {
-            "id": "nasi siram teh ala Kyoto",
-            "en": "Kyoto rice in tea"
-          },
-          "choices": ["ぶぶづけ", "きんちょう", "悲しい"],
-          "answer": 0,
-          "key": "three-282-l04"
+          "key": "three-233-l04"
         },
         {
           "kind": "drill",
@@ -1608,16 +1603,63 @@
           },
           "tokens": ["偉い", "人", "が", "親切", "とはかぎりません"],
           "distractors": ["きんちょう"],
-          "key": "three-268-l06"
+          "key": "three-216-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kinchou"],
-          "jp": "きんちょう",
-          "choices": ["きんちょう", "悲しい", "うそ"],
+          "words": ["ikari"],
+          "jp": "怒り",
+          "choices": [
+            {
+              "id": "kemarahan",
+              "en": "anger"
+            },
+            {
+              "id": "rasa terkejut",
+              "en": "surprise"
+            },
+            {
+              "id": "kesedihan",
+              "en": "sadness"
+            }
+          ],
           "answer": 0,
-          "key": "three-303-l02j"
+          "key": "three-218-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hotondo"],
+          "meaning": {
+            "id": "hampir semuanya",
+            "en": "almost all"
+          },
+          "choices": ["ほとんど", "おどろき", "怒り"],
+          "answer": 0,
+          "key": "three-247-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kanashimi"],
+          "jp": "悲しみ",
+          "choices": [
+            {
+              "id": "kesedihan",
+              "en": "sadness"
+            },
+            {
+              "id": "rasa terkejut",
+              "en": "surprise"
+            },
+            {
+              "id": "emosi, perasaan",
+              "en": "emotion"
+            }
+          ],
+          "answer": 0,
+          "key": "three-263-l02"
         },
         {
           "kind": "drill",
@@ -1630,54 +1672,19 @@
           },
           "tokens": ["彼", "は", "友達", "というより", "かぞく", "です"],
           "distractors": ["きんちょう"],
-          "key": "three-269-l06"
+          "key": "three-234-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["jidai"],
+          "words": ["sukunakutomo"],
           "meaning": {
-            "id": "zaman",
-            "en": "era"
+            "id": "setidaknya",
+            "en": "at least"
           },
-          "choices": ["時代", "きんちょう", "怖い"],
+          "choices": ["少なくとも", "おどろき", "悲しみ"],
           "answer": 0,
-          "key": "three-284-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["expensive", "thing-n", "good"],
-          "trains": "towa-kagiranai",
-          "meaning": {
-            "id": "Barang mahal belum tentu bagus.",
-            "en": "Expensive things aren't always good."
-          },
-          "tokens": ["高い", "物", "が", "良い", "とはかぎりません"],
-          "distractors": ["なかずに"],
-          "key": "three-270-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["minna"],
-          "jp": "皆",
-          "choices": [
-            {
-              "id": "semua orang",
-              "en": "everyone"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "gerbang torii",
-              "en": "torii gate"
-            }
-          ],
-          "answer": 0,
-          "key": "three-300-l03"
+          "key": "three-249-l04"
         },
         {
           "kind": "drill",
@@ -1689,8 +1696,17 @@
             "en": "I live in Kyoto with my family."
           },
           "tokens": ["かぞく", "とともに", "京都", "に", "住んでいます"],
-          "distractors": ["折り紙"],
-          "key": "three-305-l06"
+          "distractors": ["たいくつ"],
+          "key": "three-235-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kinchou"],
+          "jp": "きんちょう",
+          "choices": ["きんちょう", "おどろき", "怒り"],
+          "answer": 0,
+          "key": "three-264-l02j"
         },
         {
           "kind": "drill",
@@ -1702,20 +1718,20 @@
             "en": "The town changes with the times."
           },
           "tokens": ["時代", "とともに", "町", "が", "変わります"],
-          "distractors": ["折り紙"],
-          "key": "three-306-l06"
+          "distractors": ["たいくつ"],
+          "key": "three-236-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kankyou"],
+          "words": ["kanashii"],
           "meaning": {
-            "id": "lingkungan",
-            "en": "environment"
+            "id": "sedih",
+            "en": "sad"
           },
-          "choices": ["かんきょう", "きんちょう", "鳥居"],
+          "choices": ["悲しい", "おどろき", "感情"],
           "answer": 0,
-          "key": "three-319-l04"
+          "key": "three-251-l04"
         },
         {
           "kind": "drill",
@@ -1728,29 +1744,29 @@
           },
           "tokens": ["給料", "にくわえて", "こうつうひ", "も", "もらいます"],
           "distractors": ["気になって"],
-          "key": "three-307-l06"
+          "key": "three-237-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["erai"],
-          "jp": "偉い",
+          "type": "L03",
+          "words": ["omowazu"],
+          "jp": "思わず",
           "choices": [
             {
-              "id": "hebat, berkedudukan tinggi",
-              "en": "important, great"
+              "id": "tanpa sadar, spontan",
+              "en": "unintentionally"
             },
             {
-              "id": "gugup",
-              "en": "nervousness"
+              "id": "rasa terkejut",
+              "en": "surprise"
             },
             {
-              "id": "seram, takut",
-              "en": "scary"
+              "id": "merepotkan sekali",
+              "en": "bothersome"
             }
           ],
           "answer": 0,
-          "key": "three-320-l02"
+          "key": "three-261-l03"
         },
         {
           "kind": "drill",
@@ -1762,98 +1778,171 @@
             "en": "The environment changes along with development."
           },
           "tokens": ["開発", "とともに", "かんきょう", "が", "変わります"],
-          "distractors": ["折り紙"],
-          "key": "three-308-l06"
+          "distractors": ["たいくつ"],
+          "key": "three-272-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["bubuzuke"],
-          "jp": "ぶぶづけ",
-          "choices": [
-            {
-              "id": "nasi siram teh ala Kyoto",
-              "en": "Kyoto rice in tea"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "sedih",
-              "en": "sad"
-            }
-          ],
-          "answer": 0,
-          "key": "three-318-l03"
+          "type": "L06",
+          "words": ["rain", "wind", "strong-a"],
+          "trains": "ni-kuwaete",
+          "meaning": {
+            "id": "Selain hujan, anginnya juga kencang.",
+            "en": "On top of the rain, the wind is strong too."
+          },
+          "tokens": ["雨", "にくわえて", "風", "も", "強い", "です"],
+          "distractors": ["くやしい"],
+          "key": "three-273-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kaihatsu"],
+          "words": ["osoraku"],
           "meaning": {
-            "id": "pengembangan",
-            "en": "development"
+            "id": "barangkali, kemungkinan besar",
+            "en": "perhaps, likely"
           },
-          "choices": ["開発", "きんちょう", "怖い"],
+          "choices": ["おそらく", "おどろき", "悲しみ"],
           "answer": 0,
-          "key": "three-323-l04"
+          "key": "three-286-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["dekitate", "wagashi", "eat-mashita"],
+          "trains": "tate",
+          "meaning": {
+            "id": "Saya makan kue Jepang yang baru jadi.",
+            "en": "I ate a freshly made sweet."
+          },
+          "tokens": ["でき立て", "の", "和菓子", "を", "食べました"],
+          "distractors": ["面倒くさい"],
+          "key": "three-274-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["jidai"],
-          "jp": "時代",
+          "words": ["touzen"],
+          "jp": "当然",
           "choices": [
             {
-              "id": "zaman",
-              "en": "era"
+              "id": "wajar, tentu saja",
+              "en": "natural, of course"
             },
             {
-              "id": "gugup",
-              "en": "nervousness"
+              "id": "rasa terkejut",
+              "en": "surprise"
             },
             {
-              "id": "seram, takut",
-              "en": "scary"
+              "id": "kesedihan",
+              "en": "sadness"
             }
           ],
           "answer": 0,
-          "key": "three-328-l02"
+          "key": "three-287-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yakitate", "bread", "delicious"],
+          "trains": "tate",
+          "meaning": {
+            "id": "Roti yang baru dipanggang enak.",
+            "en": "Freshly baked bread is delicious."
+          },
+          "tokens": ["やきたて", "の", "パン", "は", "おいしい", "です"],
+          "distractors": ["くやしい"],
+          "key": "three-275-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kankyou"],
-          "jp": "かんきょう",
+          "words": ["odoroki"],
+          "jp": "おどろき",
           "choices": [
             {
-              "id": "lingkungan",
-              "en": "environment"
+              "id": "rasa terkejut",
+              "en": "surprise"
             },
             {
-              "id": "gugup",
-              "en": "nervousness"
+              "id": "kesedihan",
+              "en": "sadness"
             },
             {
-              "id": "gerbang torii",
-              "en": "torii gate"
+              "id": "merepotkan sekali",
+              "en": "bothersome"
             }
           ],
           "answer": 0,
-          "key": "three-326-l03"
+          "key": "three-285-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kyuuryou"],
+          "words": ["ayashii"],
           "meaning": {
-            "id": "gaji",
-            "en": "salary"
+            "id": "mencurigakan",
+            "en": "suspicious"
           },
-          "choices": ["給料", "きんちょう", "怖い"],
+          "choices": ["あやしい", "おどろき", "悲しみ"],
           "answer": 0,
-          "key": "three-327-l04"
+          "key": "three-289-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hotondo"],
+          "jp": "ほとんど",
+          "choices": [
+            {
+              "id": "hampir semuanya",
+              "en": "almost all"
+            },
+            {
+              "id": "rasa terkejut",
+              "en": "surprise"
+            },
+            {
+              "id": "kemarahan",
+              "en": "anger"
+            }
+          ],
+          "answer": 0,
+          "key": "three-290-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kowai"],
+          "jp": "怖い",
+          "choices": [
+            {
+              "id": "seram, takut",
+              "en": "scary"
+            },
+            {
+              "id": "rasa terkejut",
+              "en": "surprise"
+            },
+            {
+              "id": "emosi, perasaan",
+              "en": "emotion"
+            }
+          ],
+          "answer": 0,
+          "key": "three-288-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["okashii"],
+          "meaning": {
+            "id": "lucu, aneh",
+            "en": "funny, strange"
+          },
+          "choices": ["おかしい", "おどろき", "怒り"],
+          "answer": 0,
+          "key": "three-292-l04"
         }
       ],
       "sessions": [
@@ -1872,13 +1961,13 @@
           "exercises": [
             "s3-carrier-笑",
             "s3-match-1",
-            "three-246-l02",
-            "three-264-l04",
+            "three-214-l02",
+            "three-233-l04",
             "s3-write-a",
             "s3-carrier-箱",
             "s3-write-b",
-            "three-247-l06",
-            "three-249-l02"
+            "three-216-l06",
+            "three-218-l02"
           ]
         },
         {
@@ -1892,34 +1981,34 @@
           ],
           "exercises": [
             "s3-carrier-晩",
-            "three-280-l04",
-            "three-302-l02",
+            "three-247-l04",
+            "three-263-l02",
             "s3-carrier-漢",
-            "three-267-l06",
-            "three-282-l04",
-            "three-268-l06",
-            "three-303-l02j",
-            "three-269-l06",
-            "three-284-l04",
-            "three-270-l06",
-            "three-300-l03"
+            "three-234-l06",
+            "three-249-l04",
+            "three-235-l06",
+            "three-264-l02j",
+            "three-236-l06",
+            "three-251-l04",
+            "three-237-l06",
+            "three-261-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-305-l06",
+            "three-272-l06",
             "s3-carrier-頂",
-            "three-306-l06",
-            "three-319-l04",
-            "three-307-l06",
-            "three-320-l02",
-            "three-308-l06",
-            "three-318-l03",
-            "three-323-l04",
-            "three-328-l02",
-            "three-326-l03",
-            "three-327-l04"
+            "three-273-l06",
+            "three-286-l04",
+            "three-274-l06",
+            "three-287-l02",
+            "three-275-l06",
+            "three-285-l03",
+            "three-289-l04",
+            "three-290-l02",
+            "three-288-l03",
+            "three-292-l04"
           ]
         }
       ]
@@ -1932,92 +2021,6 @@
       },
       "cards": [],
       "exercises": [
-        {
-          "key": "s4-listen-mix",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "te-shouganai",
-              "words": ["samukute"],
-              "jp": "寒くてしょうがありません",
-              "meaning": {
-                "id": "Dingin banget, tidak tertahan.",
-                "en": "I'm so cold I can't stand it."
-              }
-            },
-            {
-              "pattern": "zuni-wa-irarenai",
-              "words": ["interesting", "warawazuni"],
-              "jp": "面白いから笑わずにはいられません",
-              "meaning": {
-                "id": "Lucu, jadi saya tidak bisa tidak tertawa.",
-                "en": "It's funny, so I can't help laughing."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "te-shouganai",
-                "words": ["samukute"],
-                "jp": "寒くてしょうがありません",
-                "meaning": {
-                  "id": "Dingin banget, tidak tertahan.",
-                  "en": "I'm so cold I can't stand it."
-                }
-              },
-              {
-                "pattern": "zuni-wa-irarenai",
-                "words": ["interesting", "warawazuni"],
-                "jp": "面白いから笑わずにはいられません",
-                "meaning": {
-                  "id": "Lucu, jadi saya tidak bisa tidak tertawa.",
-                  "en": "It's funny, so I can't help laughing."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-shouganai",
-                "words": ["exam-n", "front", "kinchou"],
-                "jp": "試験の前はきんちょうしてしょうがありません",
-                "meaning": {
-                  "id": "Sebelum ujian, gugup banget.",
-                  "en": "Before exams I get so nervous I can't help it."
-                }
-              },
-              {
-                "pattern": "zuni-wa-irarenai",
-                "words": ["friend", "iwazuni"],
-                "jp": "友達に言わずにはいられません",
-                "meaning": {
-                  "id": "Saya tidak bisa tidak cerita ke teman.",
-                  "en": "I can't help telling my friend."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-shouganai",
-                "words": ["nemukute"],
-                "jp": "眠くてしょうがありません",
-                "meaning": {
-                  "id": "Ngantuk banget, tidak tertahan.",
-                  "en": "I'm so sleepy I can't help it."
-                }
-              },
-              {
-                "pattern": "zuni-wa-irarenai",
-                "words": ["interesting", "warawazuni"],
-                "jp": "面白いから笑わずにはいられません",
-                "meaning": {
-                  "id": "Lucu, jadi saya tidak bisa tidak tertawa.",
-                  "en": "It's funny, so I can't help laughing."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "s4-write-a",
           "kind": "write",
@@ -2041,92 +2044,6 @@
           "accept": ["^(?:おもしろい|面白い)から(?:わらわずに|笑わずに)はいられません$"],
           "example": "面白いから笑わずにはいられません",
           "words": ["interesting", "warawazuni"]
-        },
-        {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "zuni-wa-irarenai",
-              "words": ["friend", "iwazuni"],
-              "jp": "友達に言わずにはいられません",
-              "meaning": {
-                "id": "Saya tidak bisa tidak cerita ke teman.",
-                "en": "I can't help telling my friend."
-              }
-            },
-            {
-              "pattern": "te-shouganai",
-              "words": ["exam-n", "front", "kinchou"],
-              "jp": "試験の前はきんちょうしてしょうがありません",
-              "meaning": {
-                "id": "Sebelum ujian, gugup banget.",
-                "en": "Before exams I get so nervous I can't help it."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "zuni-wa-irarenai",
-                "words": ["friend", "iwazuni"],
-                "jp": "友達に言わずにはいられません",
-                "meaning": {
-                  "id": "Saya tidak bisa tidak cerita ke teman.",
-                  "en": "I can't help telling my friend."
-                }
-              },
-              {
-                "pattern": "te-shouganai",
-                "words": ["exam-n", "front", "kinchou"],
-                "jp": "試験の前はきんちょうしてしょうがありません",
-                "meaning": {
-                  "id": "Sebelum ujian, gugup banget.",
-                  "en": "Before exams I get so nervous I can't help it."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "zuni-wa-irarenai",
-                "words": ["interesting", "warawazuni"],
-                "jp": "面白いから笑わずにはいられません",
-                "meaning": {
-                  "id": "Lucu, jadi saya tidak bisa tidak tertawa.",
-                  "en": "It's funny, so I can't help laughing."
-                }
-              },
-              {
-                "pattern": "te-shouganai",
-                "words": ["exam-n", "front", "kinchou"],
-                "jp": "試験の前はきんちょうしてしょうがありません",
-                "meaning": {
-                  "id": "Sebelum ujian, gugup banget.",
-                  "en": "Before exams I get so nervous I can't help it."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "zuni-wa-irarenai",
-                "words": ["kanashii", "movie", "nakazuni"],
-                "jp": "悲しい映画でなかずにはいられません",
-                "meaning": {
-                  "id": "Film sedih, saya tidak bisa tidak menangis.",
-                  "en": "It's a sad movie, so I can't help crying."
-                }
-              },
-              {
-                "pattern": "zuni-wa-irarenai",
-                "words": ["friend", "iwazuni"],
-                "jp": "友達に言わずにはいられません",
-                "meaning": {
-                  "id": "Saya tidak bisa tidak cerita ke teman.",
-                  "en": "I can't help telling my friend."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "s4-write-a2",
@@ -2155,180 +2072,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["kinchou", "kininatte", "warawazuni"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["rain", "wind", "strong-a"],
-          "trains": "ni-kuwaete",
-          "meaning": {
-            "id": "Selain hujan, anginnya juga kencang.",
-            "en": "On top of the rain, the wind is strong too."
-          },
-          "tokens": ["雨", "にくわえて", "風", "も", "強い", "です"],
-          "distractors": ["笑わずに"],
-          "key": "four-357-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["bubuzuke"],
-          "jp": "ぶぶづけ",
-          "choices": [
-            {
-              "id": "nasi siram teh ala Kyoto",
-              "en": "Kyoto rice in tea"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "sedih",
-              "en": "sad"
-            }
-          ],
-          "answer": 0,
-          "key": "four-359-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["dekitate", "wagashi", "eat-mashita"],
-          "trains": "tate",
-          "meaning": {
-            "id": "Saya makan kue Jepang yang baru jadi.",
-            "en": "I ate a freshly made sweet."
-          },
-          "tokens": ["でき立て", "の", "和菓子", "を", "食べました"],
-          "distractors": ["なかずに"],
-          "key": "four-363-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["friend", "kenkyuu"],
-          "trains": "to-tomo-ni",
-          "meaning": {
-            "id": "Saya meneliti bersama teman.",
-            "en": "I do research together with friends."
-          },
-          "tokens": ["友達", "とともに", "研究", "をします"],
-          "distractors": ["笑わずに"],
-          "key": "four-374-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["koutsuuhi"],
-          "meaning": {
-            "id": "ongkos transportasi",
-            "en": "travel costs"
-          },
-          "choices": ["こうつうひ", "きんちょう", "うそ"],
-          "answer": 0,
-          "key": "four-375-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["jidai"],
-          "jp": "時代",
-          "choices": [
-            {
-              "id": "zaman",
-              "en": "era"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "seram, takut",
-              "en": "scary"
-            }
-          ],
-          "answer": 0,
-          "key": "four-397-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kankyou"],
-          "jp": "かんきょう",
-          "choices": [
-            {
-              "id": "lingkungan",
-              "en": "environment"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "gerbang torii",
-              "en": "torii gate"
-            }
-          ],
-          "answer": 0,
-          "key": "four-398-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yakitate", "bread", "delicious"],
-          "trains": "tate",
-          "meaning": {
-            "id": "Roti yang baru dipanggang enak.",
-            "en": "Freshly baked bread is delicious."
-          },
-          "tokens": ["やきたて", "の", "パン", "は", "おいしい", "です"],
-          "distractors": ["笑わずに"],
-          "key": "four-376-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kare"],
-          "meaning": {
-            "id": "dia (laki-laki)",
-            "en": "he"
-          },
-          "choices": ["彼", "きんちょう", "怖い"],
-          "answer": 0,
-          "key": "four-377-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kininatte"],
-          "jp": "気になって",
-          "choices": ["気になって", "とれたて", "やきたて"],
-          "answer": 0,
-          "key": "four-399-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kaihatsu"],
-          "jp": "開発",
-          "choices": [
-            {
-              "id": "pengembangan",
-              "en": "development"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "seram, takut",
-              "en": "scary"
-            }
-          ],
-          "answer": 0,
-          "key": "four-401-l03"
+          "words": ["mendoukusai", "taikutsu", "kanjou", "ikari", "kanashimi", "odoroki"]
         },
         {
           "kind": "drill",
@@ -2340,84 +2084,328 @@
             "en": "I do my research following the professor's instructions."
           },
           "tokens": ["教授", "の", "指示", "にしたがって", "研究", "します"],
-          "distractors": ["なかずに"],
-          "key": "four-378-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["dekitate"],
-          "meaning": {
-            "id": "baru jadi",
-            "en": "freshly made"
-          },
-          "choices": ["でき立て", "きんちょう", "鳥居"],
-          "answer": 0,
-          "key": "four-379-l04"
+          "distractors": ["面倒くさい"],
+          "key": "four-318-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["uso"],
-          "jp": "うそ",
-          "choices": ["うそ", "きんちょう", "ふしみいなり"],
+          "words": ["sukunakutomo"],
+          "jp": "少なくとも",
+          "choices": [
+            {
+              "id": "setidaknya",
+              "en": "at least"
+            },
+            {
+              "id": "rasa terkejut",
+              "en": "surprise"
+            },
+            {
+              "id": "kesedihan",
+              "en": "sadness"
+            }
+          ],
           "answer": 0,
-          "key": "four-403-l02j"
+          "key": "four-320-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["rikai"],
+          "meaning": {
+            "id": "pemahaman",
+            "en": "understanding"
+          },
+          "choices": ["理解", "おどろき", "悲しみ"],
+          "answer": 0,
+          "key": "four-338-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["toretate", "vegetable", "buy-mashita"],
+          "trains": "tate",
+          "meaning": {
+            "id": "Saya membeli sayur yang baru dipetik.",
+            "en": "I bought freshly picked vegetables."
+          },
+          "tokens": ["とれたて", "の", "野菜", "を", "買いました"],
+          "distractors": ["面倒くさい"],
+          "key": "four-321-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kanashii"],
+          "jp": "悲しい",
+          "choices": [
+            {
+              "id": "sedih",
+              "en": "sad"
+            },
+            {
+              "id": "rasa terkejut",
+              "en": "surprise"
+            },
+            {
+              "id": "emosi, perasaan",
+              "en": "emotion"
+            }
+          ],
+          "answer": 0,
+          "key": "four-323-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kyuuryou"],
-          "jp": "給料",
+          "words": ["touzen"],
+          "jp": "当然",
           "choices": [
             {
-              "id": "gaji",
-              "en": "salary"
+              "id": "wajar, tentu saja",
+              "en": "natural, of course"
             },
             {
-              "id": "gugup",
-              "en": "nervousness"
+              "id": "rasa terkejut",
+              "en": "surprise"
             },
             {
-              "id": "seram, takut",
-              "en": "scary"
+              "id": "kesedihan",
+              "en": "sadness"
             }
           ],
           "answer": 0,
-          "key": "four-404-l03"
+          "key": "four-319-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["setsumeisho", "houhou", "make-mashita"],
+          "trains": "ni-shitagatte",
+          "meaning": {
+            "id": "Saya membuatnya mengikuti cara di buku petunjuk.",
+            "en": "I made it following the method in the manual."
+          },
+          "tokens": ["説明書", "の", "方法", "にしたがって", "作りました"],
+          "distractors": ["きんちょう"],
+          "key": "four-341-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shoujiki"],
+          "meaning": {
+            "id": "jujur",
+            "en": "honest"
+          },
+          "choices": ["正直", "おどろき", "思わず"],
+          "answer": 0,
+          "key": "four-342-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hotondo"],
+          "jp": "ほとんど",
+          "choices": [
+            {
+              "id": "hampir semuanya",
+              "en": "almost all"
+            },
+            {
+              "id": "rasa terkejut",
+              "en": "surprise"
+            },
+            {
+              "id": "kemarahan",
+              "en": "anger"
+            }
+          ],
+          "answer": 0,
+          "key": "four-359-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["osoraku"],
+          "jp": "おそらく",
+          "choices": [
+            {
+              "id": "barangkali, kemungkinan besar",
+              "en": "perhaps, likely"
+            },
+            {
+              "id": "rasa terkejut",
+              "en": "surprise"
+            },
+            {
+              "id": "kesedihan",
+              "en": "sadness"
+            }
+          ],
+          "answer": 0,
+          "key": "four-361-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tsukurikake", "origami", "desk"],
+          "trains": "kake",
+          "meaning": {
+            "id": "Ada origami setengah jadi di meja.",
+            "en": "There's a half-made origami on the desk."
+          },
+          "tokens": ["作りかけ", "の", "折り紙", "が", "つくえ", "にあります"],
+          "distractors": ["面倒くさい"],
+          "key": "four-343-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hantai"],
+          "meaning": {
+            "id": "menentang, berlawanan",
+            "en": "opposed"
+          },
+          "choices": ["反対", "おどろき", "感情"],
+          "answer": 0,
+          "key": "four-344-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kininatte"],
+          "jp": "気になって",
+          "choices": ["気になって", "とれたて", "やきたて"],
+          "answer": 0,
+          "key": "four-362-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sukunakutomo"],
+          "jp": "少なくとも",
+          "choices": [
+            {
+              "id": "setidaknya",
+              "en": "at least"
+            },
+            {
+              "id": "rasa terkejut",
+              "en": "surprise"
+            },
+            {
+              "id": "kesedihan",
+              "en": "sadness"
+            }
+          ],
+          "answer": 0,
+          "key": "four-363-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yomikake", "book", "train", "read-masu"],
+          "trains": "kake",
+          "meaning": {
+            "id": "Saya membaca buku yang setengah dibaca di kereta.",
+            "en": "I read my half-finished book on the train."
+          },
+          "tokens": ["読みかけ", "の", "本", "を", "電車", "で", "読みます"],
+          "distractors": ["たいくつ"],
+          "alternatives": [["電車", "で", "読みかけ", "の", "本", "を", "読みます"]],
+          "key": "four-345-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shitsurei"],
+          "meaning": {
+            "id": "tidak sopan, permisi",
+            "en": "rudeness"
+          },
+          "choices": ["失礼", "おどろき", "思わず"],
+          "answer": 0,
+          "key": "four-346-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ayashii"],
+          "jp": "あやしい",
+          "choices": [
+            {
+              "id": "mencurigakan",
+              "en": "suspicious"
+            },
+            {
+              "id": "rasa terkejut",
+              "en": "surprise"
+            },
+            {
+              "id": "kesedihan",
+              "en": "sadness"
+            }
+          ],
+          "answer": 0,
+          "key": "four-365-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kanashii"],
+          "jp": "悲しい",
+          "choices": [
+            {
+              "id": "sedih",
+              "en": "sad"
+            },
+            {
+              "id": "rasa terkejut",
+              "en": "surprise"
+            },
+            {
+              "id": "emosi, perasaan",
+              "en": "emotion"
+            }
+          ],
+          "answer": 0,
+          "key": "four-367-l03"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
             "s4-write-b",
             "s4-match-1",
-            "four-357-l06",
+            "four-318-l06",
+            "four-320-l02",
             "s4-write-a",
-            "four-359-l02",
+            "four-338-l04",
             "s4-write-a2",
-            "s4-read-mix",
-            "s4-write-b2",
-            "four-363-l06"
+            "four-321-l06",
+            "four-323-l02",
+            "four-319-l03",
+            "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-374-l06",
-            "four-375-l04",
-            "four-397-l03",
-            "four-398-l02",
-            "four-376-l06",
-            "four-377-l04",
-            "four-399-l02j",
-            "four-401-l03",
-            "four-378-l06",
-            "four-379-l04",
-            "four-403-l02j",
-            "four-404-l03"
+            "four-341-l06",
+            "four-342-l04",
+            "four-359-l03",
+            "four-361-l02",
+            "four-343-l06",
+            "four-344-l04",
+            "four-362-l02j",
+            "four-363-l03",
+            "four-345-l06",
+            "four-346-l04",
+            "four-365-l02",
+            "four-367-l03"
           ]
         }
       ]
@@ -2467,219 +2455,143 @@
           "words": ["kanashii", "movie", "nakazuni"]
         },
         {
-          "key": "palm-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "te-shouganai",
-              "words": ["samukute"],
-              "jp": "寒くてしょうがありません",
-              "meaning": {
-                "id": "Dingin banget, tidak tertahan.",
-                "en": "I'm so cold I can't stand it."
-              }
-            },
-            {
-              "pattern": "zuni-wa-irarenai",
-              "words": ["friend", "iwazuni"],
-              "jp": "友達に言わずにはいられません",
-              "meaning": {
-                "id": "Saya tidak bisa tidak cerita ke teman.",
-                "en": "I can't help telling my friend."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "te-shouganai",
-                "words": ["samukute"],
-                "jp": "寒くてしょうがありません",
-                "meaning": {
-                  "id": "Dingin banget, tidak tertahan.",
-                  "en": "I'm so cold I can't stand it."
-                }
-              },
-              {
-                "pattern": "zuni-wa-irarenai",
-                "words": ["friend", "iwazuni"],
-                "jp": "友達に言わずにはいられません",
-                "meaning": {
-                  "id": "Saya tidak bisa tidak cerita ke teman.",
-                  "en": "I can't help telling my friend."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "zuni-wa-irarenai",
-                "words": ["interesting", "warawazuni"],
-                "jp": "面白いから笑わずにはいられません",
-                "meaning": {
-                  "id": "Lucu, jadi saya tidak bisa tidak tertawa.",
-                  "en": "It's funny, so I can't help laughing."
-                }
-              },
-              {
-                "pattern": "zuni-wa-irarenai",
-                "words": ["friend", "iwazuni"],
-                "jp": "友達に言わずにはいられません",
-                "meaning": {
-                  "id": "Saya tidak bisa tidak cerita ke teman.",
-                  "en": "I can't help telling my friend."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-shouganai",
-                "words": ["exam-n", "front", "kinchou"],
-                "jp": "試験の前はきんちょうしてしょうがありません",
-                "meaning": {
-                  "id": "Sebelum ujian, gugup banget.",
-                  "en": "Before exams I get so nervous I can't help it."
-                }
-              },
-              {
-                "pattern": "zuni-wa-irarenai",
-                "words": ["interesting", "warawazuni"],
-                "jp": "面白いから笑わずにはいられません",
-                "meaning": {
-                  "id": "Lucu, jadi saya tidak bisa tidak tertawa.",
-                  "en": "It's funny, so I can't help laughing."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "kind": "drill",
           "type": "L06",
-          "words": ["toretate", "vegetable", "buy-mashita"],
-          "trains": "tate",
+          "words": ["shokunin", "paper", "tsukaikiru"],
+          "trains": "kiru",
           "meaning": {
-            "id": "Saya membeli sayur yang baru dipetik.",
-            "en": "I bought freshly picked vegetables."
+            "id": "Katanya perajin memakai kertasnya sampai habis.",
+            "en": "I hear craftspeople use up every bit of the paper."
           },
-          "tokens": ["とれたて", "の", "野菜", "を", "買いました"],
-          "distractors": ["なかずに"],
-          "key": "palm-416-l06"
+          "tokens": ["職人", "は", "紙", "を", "使い切る", "そうです"],
+          "distractors": ["たいくつ"],
+          "key": "palm-385-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["koutsuuhi"],
-          "jp": "こうつうひ",
+          "words": ["osoraku"],
+          "jp": "おそらく",
           "choices": [
             {
-              "id": "ongkos transportasi",
-              "en": "travel costs"
+              "id": "barangkali, kemungkinan besar",
+              "en": "perhaps, likely"
             },
             {
-              "id": "gugup",
-              "en": "nervousness"
+              "id": "rasa terkejut",
+              "en": "surprise"
             },
             {
-              "id": "bohong",
-              "en": "lie"
+              "id": "kesedihan",
+              "en": "sadness"
             }
           ],
           "answer": 0,
-          "key": "palm-425-l03"
+          "key": "palm-389-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yakitate"],
+          "words": ["sunao"],
           "meaning": {
-            "id": "baru dipanggang",
-            "en": "freshly baked"
+            "id": "polos, penurut",
+            "en": "obedient, candid"
           },
-          "choices": ["やきたて", "気になって", "とれたて"],
+          "choices": ["すなお", "おどろき", "感情"],
           "answer": 0,
-          "key": "palm-426-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["setsumeisho", "houhou", "make-mashita"],
-          "trains": "ni-shitagatte",
-          "meaning": {
-            "id": "Saya membuatnya mengikuti cara di buku petunjuk.",
-            "en": "I made it following the method in the manual."
-          },
-          "tokens": ["説明書", "の", "方法", "にしたがって", "作りました"],
-          "distractors": ["きんちょう"],
-          "key": "palm-417-l06"
+          "key": "palm-390-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kaihatsu"],
-          "jp": "開発",
+          "words": ["okashii"],
+          "jp": "おかしい",
           "choices": [
             {
-              "id": "pengembangan",
-              "en": "development"
+              "id": "lucu, aneh",
+              "en": "funny, strange"
             },
             {
-              "id": "gugup",
-              "en": "nervousness"
+              "id": "rasa terkejut",
+              "en": "surprise"
             },
             {
-              "id": "seram, takut",
-              "en": "scary"
+              "id": "kemarahan",
+              "en": "anger"
             }
           ],
           "answer": 0,
-          "key": "palm-427-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kare"],
-          "jp": "彼",
-          "choices": [
-            {
-              "id": "dia (laki-laki)",
-              "en": "he"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "seram, takut",
-              "en": "scary"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-430-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["toretate"],
-          "meaning": {
-            "id": "baru dipetik",
-            "en": "freshly picked"
-          },
-          "choices": ["とれたて", "気になって", "やきたて"],
-          "answer": 0,
-          "key": "palm-431-l04"
+          "key": "palm-391-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["dekitate", "chair", "pretty"],
-          "trains": "tate",
+          "words": ["saigo", "hashirikiru"],
+          "trains": "kiru",
           "meaning": {
-            "id": "Kursi yang baru jadi itu bagus.",
-            "en": "The freshly made chair looks lovely."
+            "id": "Saya berniat berlari sampai akhir.",
+            "en": "I plan to run all the way to the end."
           },
-          "tokens": ["でき立て", "の", "いす", "は", "きれい", "です"],
-          "distractors": ["なかずに"],
-          "key": "palm-418-l06"
+          "tokens": ["最後", "まで", "走り切る", "つもりです"],
+          "distractors": ["うらやましい"],
+          "key": "palm-386-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kuyashii"],
+          "jp": "くやしい",
+          "choices": ["くやしい", "おどろき", "感情"],
+          "answer": 0,
+          "key": "palm-392-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ayashii"],
+          "jp": "あやしい",
+          "choices": [
+            {
+              "id": "mencurigakan",
+              "en": "suspicious"
+            },
+            {
+              "id": "rasa terkejut",
+              "en": "surprise"
+            },
+            {
+              "id": "kesedihan",
+              "en": "sadness"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-393-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kihonteki"],
+          "meaning": {
+            "id": "mendasar, pokok",
+            "en": "basic, fundamental"
+          },
+          "choices": ["きほんてき", "おどろき", "怒り"],
+          "answer": 0,
+          "key": "palm-394-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tabekake", "wagashi", "cat", "eat-mashita"],
+          "trains": "kake",
+          "meaning": {
+            "id": "Kucing memakan kue Jepang yang setengah dimakan.",
+            "en": "The cat ate my half-eaten sweet."
+          },
+          "tokens": ["食べかけ", "の", "和菓子", "を", "ねこ", "が", "食べました"],
+          "distractors": ["たいくつ"],
+          "alternatives": [["ねこ", "が", "食べかけ", "の", "和菓子", "を", "食べました"]],
+          "key": "palm-387-l06"
         }
       ],
       "sessions": [
@@ -2687,17 +2599,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-416-l06",
-            "palm-425-l03",
-            "palm-426-l04",
+            "palm-385-l06",
+            "palm-389-l03",
+            "palm-390-l04",
+            "palm-391-l02",
             "palm-write-b",
-            "palm-417-l06",
-            "palm-427-l02",
-            "palm-430-l03",
+            "palm-386-l06",
+            "palm-392-l02j",
+            "palm-393-l03",
             "palm-write-b2",
-            "palm-431-l04",
-            "palm-418-l06"
+            "palm-394-l04",
+            "palm-387-l06"
           ]
         }
       ]
@@ -2759,229 +2671,135 @@
           "words": ["interesting", "warawazuni"]
         },
         {
-          "key": "rev-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "zuni-wa-irarenai",
-              "words": ["interesting", "warawazuni"],
-              "jp": "面白いから笑わずにはいられません",
-              "meaning": {
-                "id": "Lucu, jadi saya tidak bisa tidak tertawa.",
-                "en": "It's funny, so I can't help laughing."
-              }
-            },
-            {
-              "pattern": "te-shouganai",
-              "words": ["test-n", "kekka", "kininatte"],
-              "jp": "テストのけっかが気になってしょうがありません",
-              "meaning": {
-                "id": "Hasil tesnya kepikiran terus.",
-                "en": "I can't stop thinking about the test results."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "zuni-wa-irarenai",
-                "words": ["interesting", "warawazuni"],
-                "jp": "面白いから笑わずにはいられません",
-                "meaning": {
-                  "id": "Lucu, jadi saya tidak bisa tidak tertawa.",
-                  "en": "It's funny, so I can't help laughing."
-                }
-              },
-              {
-                "pattern": "te-shouganai",
-                "words": ["test-n", "kekka", "kininatte"],
-                "jp": "テストのけっかが気になってしょうがありません",
-                "meaning": {
-                  "id": "Hasil tesnya kepikiran terus.",
-                  "en": "I can't stop thinking about the test results."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-shouganai",
-                "words": ["samukute"],
-                "jp": "寒くてしょうがありません",
-                "meaning": {
-                  "id": "Dingin banget, tidak tertahan.",
-                  "en": "I'm so cold I can't stand it."
-                }
-              },
-              {
-                "pattern": "te-shouganai",
-                "words": ["test-n", "kekka", "kininatte"],
-                "jp": "テストのけっかが気になってしょうがありません",
-                "meaning": {
-                  "id": "Hasil tesnya kepikiran terus.",
-                  "en": "I can't stop thinking about the test results."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "zuni-wa-irarenai",
-                "words": ["friend", "iwazuni"],
-                "jp": "友達に言わずにはいられません",
-                "meaning": {
-                  "id": "Saya tidak bisa tidak cerita ke teman.",
-                  "en": "I can't help telling my friend."
-                }
-              },
-              {
-                "pattern": "zuni-wa-irarenai",
-                "words": ["interesting", "warawazuni"],
-                "jp": "面白いから笑わずにはいられません",
-                "meaning": {
-                  "id": "Lucu, jadi saya tidak bisa tidak tertawa.",
-                  "en": "It's funny, so I can't help laughing."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["kinchou", "kininatte", "warawazuni", "warau", "nakazuni"]
+          "words": ["kinchou", "kininatte", "kuyashii", "urayamashii"]
+        },
+        {
+          "key": "rev-match-2",
+          "kind": "match",
+          "words": ["mendoukusai", "taikutsu", "kanjou", "warawazuni"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["warau", "nakazuni", "omowazu", "ikari", "kanashimi", "odoroki"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kyouju"],
+          "words": ["fushimiinari"],
           "meaning": {
-            "id": "profesor",
-            "en": "professor"
+            "id": "Fushimi Inari",
+            "en": "Fushimi Inari"
           },
-          "choices": ["教授", "きんちょう", "きつね"],
+          "choices": ["ふしみいなり", "おどろき", "怒り"],
           "answer": 0,
-          "key": "review-450-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["test-n", "kekka", "kininatte"],
-          "trains": "te-shouganai",
-          "meaning": {
-            "id": "Hasil tesnya kepikiran terus.",
-            "en": "I can't stop thinking about the test results."
-          },
-          "tokens": ["テスト", "の", "けっか", "が", "気になって", "しょうがありません"],
-          "distractors": ["なかずに"],
-          "key": "review-454-l06"
+          "key": "review-421-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kyuuryou"],
-          "jp": "給料",
+          "words": ["rikai"],
+          "jp": "理解",
           "choices": [
             {
-              "id": "gaji",
-              "en": "salary"
+              "id": "pemahaman",
+              "en": "understanding"
             },
             {
-              "id": "gugup",
-              "en": "nervousness"
+              "id": "rasa terkejut",
+              "en": "surprise"
             },
             {
-              "id": "seram, takut",
-              "en": "scary"
+              "id": "kesedihan",
+              "en": "sadness"
             }
           ],
           "answer": 0,
-          "key": "review-452-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["samukute"],
-          "trains": "te-shouganai",
-          "meaning": {
-            "id": "Dingin banget, tidak tertahan.",
-            "en": "I'm so cold I can't stand it."
-          },
-          "choices": [
-            "寒くてしょうがありません",
-            "眠くてしょうがありません",
-            "寒くてしょうがあります"
-          ],
-          "answer": 0,
-          "choiceTrains": ["te-shouganai"],
-          "key": "review-453-l04"
+          "key": "review-423-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tsukurikake", "origami", "desk"],
-          "trains": "kake",
+          "words": ["one-day", "book", "yomikiru"],
+          "trains": "kiru",
           "meaning": {
-            "id": "Ada origami setengah jadi di meja.",
-            "en": "There's a half-made origami on the desk."
+            "id": "Saya berniat membaca buku sampai habis dalam sehari.",
+            "en": "I plan to read the whole book in one day."
           },
-          "tokens": ["作りかけ", "の", "折り紙", "が", "つくえ", "にあります"],
-          "distractors": ["なかずに"],
-          "key": "review-458-l06"
+          "tokens": ["一日", "で", "本", "を", "読み切る", "つもりです"],
+          "distractors": ["くやしい"],
+          "alternatives": [["本", "を", "一日", "で", "読み切る", "つもりです"]],
+          "key": "review-424-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["torii"],
+          "meaning": {
+            "id": "gerbang torii",
+            "en": "torii gate"
+          },
+          "choices": ["鳥居", "おどろき", "たいくつ"],
+          "answer": 0,
+          "key": "review-425-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shoujiki"],
+          "jp": "正直",
+          "choices": [
+            {
+              "id": "jujur",
+              "en": "honest"
+            },
+            {
+              "id": "rasa terkejut",
+              "en": "surprise"
+            },
+            {
+              "id": "tanpa sadar, spontan",
+              "en": "unintentionally"
+            }
+          ],
+          "answer": 0,
+          "key": "review-427-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["dekitate"],
-          "jp": "でき立て",
+          "words": ["okashii"],
+          "jp": "おかしい",
           "choices": [
             {
-              "id": "baru jadi",
-              "en": "freshly made"
+              "id": "lucu, aneh",
+              "en": "funny, strange"
             },
             {
-              "id": "gugup",
-              "en": "nervousness"
+              "id": "rasa terkejut",
+              "en": "surprise"
             },
             {
-              "id": "gerbang torii",
-              "en": "torii gate"
+              "id": "kemarahan",
+              "en": "anger"
             }
           ],
           "answer": 0,
-          "key": "review-451-l03"
+          "key": "review-422-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shiji"],
+          "words": ["kitsune"],
           "meaning": {
-            "id": "arahan, instruksi",
-            "en": "instructions"
+            "id": "rubah",
+            "en": "fox"
           },
-          "choices": ["指示", "きんちょう", "怖い"],
+          "choices": ["きつね", "おどろき", "悲しみ"],
           "answer": 0,
-          "key": "review-455-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["koutsuuhi"],
-          "jp": "こうつうひ",
-          "choices": [
-            {
-              "id": "ongkos transportasi",
-              "en": "travel costs"
-            },
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "bohong",
-              "en": "lie"
-            }
-          ],
-          "answer": 0,
-          "key": "review-457-l02"
+          "key": "review-428-l04"
         }
       ],
       "sessions": [
@@ -2989,19 +2807,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-listen",
             "rev-match-1",
-            "review-450-l04",
-            "review-454-l06",
+            "review-421-l04",
+            "review-423-l02",
+            "review-424-l06",
             "rev-write-b",
-            "review-452-l02",
-            "review-453-l04",
-            "review-458-l06",
-            "rev-write-b2",
-            "review-451-l03",
+            "rev-match-2",
+            "review-425-l04",
+            "review-427-l02",
             "rev-write-a2",
-            "review-455-l04",
-            "review-457-l02"
+            "rev-match-3",
+            "rev-write-b2",
+            "review-422-l03",
+            "review-428-l04"
           ]
         }
       ]

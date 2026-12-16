@@ -18,7 +18,7 @@ def _build():
         n4_word('atsumaru-v', 'あつまる', 'berkumpul', 'to gather', '集まる'),
         n4_word('sanka-suru', 'さんかする', 'ikut serta', 'to take part', '参加する'),
         n4_word('muryou', 'むりょう', 'gratis', 'free of charge', '無料'),
-        form('toiukotodesu', 'ということです', 'katanya, isinya', 'it says that', 'と言うことです'),
+        form('toiukotodesu', 'ということです', 'katanya, isinya', 'it says that'),
         n4_word('moushikomi', 'もうしこみ', 'pendaftaran', 'application', '申し込み', '申込み'),
         n4_word('shimekiri', 'しめきり', 'batas waktu', 'deadline', '締め切り', '締切'),
         n4_word('igai', 'いがい', 'selain', 'except, other than', '以外'),

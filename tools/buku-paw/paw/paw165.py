@@ -11,12 +11,12 @@ BOOK = Book(
     ],
     warmup=[
         fill('彼は最後まで投げぬきました', 'ぬきました', lead='Lengkapi:', hint='sampai akhir'),
-        fill('一人で全部食べっこないです', 'っこない', lead='Lengkapi:', hint='mana mungkin'),
-        fill('犬山まで歩いて行けっこないです', '犬山', lead='Lengkapi:', hint='Inuyama'),
+        fill('名古屋の道を走りぬきました', 'ぬきました', lead='Lengkapi:', hint='sampai tuntas'),
+        fill('犬山まで歩いて行けっこないよ', '犬山', lead='Lengkapi:', hint='Inuyama'),
     ],
     vocab=[
-        ('Aksi yang terlupa (〜わすれる)', ['kake', 'kai', 'kiki', 'kaki', 'kaketa', 'oboeta']),
-        ('Suasana Inuyama dan perjuangan', ['roujin', 'hisshi', 'hashitta', 'hayashi', 'tanbo', 'demashita']),
+        ('Aksi yang terlupa (〜わすれる)', ['kake', 'kai', 'kiki', 'kaki', 'kaketa', 'oboeta', 'modosu', 'hirou']),
+        ('Suasana Inuyama dan perjuangan', ['roujin', 'hisshi', 'hashitta', 'hayashi', 'tanbo', 'demashita', 'hodoku']),
     ],
     trace=['hayashi', 'tanbo'],
     spell=['roujin', 'hisshi'],
@@ -26,14 +26,14 @@ BOOK = Book(
             'V(ます)わすれる: lupa melakukan V',
             'V(akar ます) + わすれる / わすれました',
             examples=['かぎを掛けわすれました', 'お土産を買いわすれました'],
-            body='Tempelkan *わすれる* langsung di belakang akar *ます* untuk menyatakan kelupaan mengerjakan satu tindakan (*掛けわすれました* = lupa mengunci, *買いわすれました* = lupa membeli, *書きわすれないでください* = jangan lupa menulis).',
+            body='Tempelkan *わすれる* langsung di belakang akar *ます* untuk menyatakan kelupaan mengerjakan satu tindakan (*掛けわすれました* = lupa mengunci, *買いわすれました* = lupa membeli, *聞きわすれました* = lupa bertanya).',
             tips=[
                 'Pola ini jauh lebih ringkas daripada menyebut 忘れる secara terpisah dan sangat sering dipakai dalam percakapan sehari-hari maupun formulir.',
             ],
             exercise=[
                 fill('お土産を買いわすれました', '買いわすれました', hint='lupa membeli'),
-                order('名前を書きわすれないでください', ['名前を', '書きわすれないで', 'ください']),
-                write('Tulis: "Saya lupa tanya jalan ke bapak tua itu."', '老人に道を聞きわすれました'),
+                order('店員に道を聞きわすれました', ['店員に', '道を', '聞きわすれました']),
+                write('Tulis: "Saya lupa mengunci."', 'かぎを掛けわすれました'),
             ],
         ),
         Pattern(
@@ -41,14 +41,14 @@ BOOK = Book(
             'Vたつもり: merasa / mengira sudah ... (padahal keliru)',
             'V(た) + つもりでした（が、+ kenyataan berbeda）',
             examples=['かぎを掛けたつもりでした', '必死に走ったつもりでしたが、間に合いませんでした'],
-            body='Berbeda dari *V(kamus)つもり* ("berniat akan"), bentuk *V(た)つもりでした* berarti pembicara *merasa yakin sudah* melakukannya, padahal kenyataannya belum, salah, atau hasilnya meleset ("saya kira sudah mengunci", "saya kira sudah hafal jalan desa").',
+            body='Berbeda dari *V(kamus)つもり* ("berniat akan"), bentuk *V(た)つもりでした* berarti pembicara *merasa yakin sudah* melakukannya, padahal kenyataannya belum, salah, atau hasilnya meleset ("saya kira sudah mengunci", "saya kira sedang jalan di hutan Inuyama").',
             tips=[
                 'Hafalkan bedanya: V(kamus)つもり (berniat akan melakukan, seperti 行くつもりでした) vs V(た)つもり (merasa sudah melakukannya, seperti 掛けたつもりでした).',
             ],
             exercise=[
                 fill('かぎを掛けたつもりでした', 'つもりでした', hint='mengira sudah'),
-                order('村の道を覚えたつもりでした', ['村の道を', '覚えた', 'つもりでした']),
-                write('Tulis: "Saya kira jalan di hutan Inuyama, ternyata keluar di sawah."', '犬山の林を歩いたつもりでしたが、田んぼに出ました'),
+                order('かぎを掛けたつもりでした', ['かぎを', '掛けた', 'つもりでした']),
+                write('Tulis: "Sudah lari sekuat tenaga, tetap tidak keburu."', '必死に走ったつもりでしたが、間に合いませんでした'),
             ],
         ),
     ],
@@ -61,17 +61,17 @@ BOOK = Book(
     },
     dialog={
         'title': 'Cerita lucu jalan-jalan di Inuyama',
-        'intro': 'Pulang dari jalan-jalan ke kawasan kastil dan pedesaan Inuyama, Kenji menceritakan berbagai kelupaannya kepada Yuki.',
+        'intro': 'Pulang dari jalan-jalan ke kawasan kastil dan pedesaan Inuyama, Kenji dan Yuki saling menceritakan kelupaan mereka.',
         'lines': [
             ('Kenji', 'かぎを掛けたつもりでした'),
             ('Kenji', 'かぎを掛けわすれました'),
-            ('Kenji', 'お土産を買いわすれました'),
+            ('Yuki', 'そうなんですか'),
             ('Kenji', '必死に走ったつもりでしたが、間に合いませんでした'),
-            ('Yuki', '名前を書きわすれないでください'),
+            ('Yuki', 'お土産を買いわすれました'),
         ],
         'questions': [
-            ask('Dua hal apa yang lupa dilakukan Kenji?', 'Ia lupa mengunci (かぎを掛けわすれました) dan lupa membeli oleh-oleh (お土産を買いわすれました).'),
-            ask('Apa yang terjadi meski Kenji merasa sudah berlari mati-matian?', 'Ia tetap tidak sempat / terlambat (間に合いませんでした).'),
+            ask('Apa yang lupa dilakukan Kenji padahal ia kira sudah melakukannya?', 'Ia lupa mengunci (かぎを掛けわすれました) padahal ia kira sudah mengunci (かぎを掛けたつもりでした).'),
+            ask('Apa yang terjadi saat Kenji berlari, dan apa yang lupa dibeli Yuki?', 'Kenji tidak sempat (間に合いませんでした), dan Yuki lupa membeli oleh-oleh (お土産を買いわすれました).'),
         ],
     },
     culture=[

@@ -12,11 +12,11 @@ BOOK = Book(
     warmup=[
         fill('王様にしても、ルールは守るべきです', 'にしても', lead='Lengkapi:', hint='biarpun'),
         fill('番組に出演するにしろしないにしろ、れんらくをください', '出演', lead='Lengkapi:', hint='tampil'),
-        fill('テレビとうに登るにしろ、チケットが必要です', 'チケット', lead='Lengkapi:', hint='tiket'),
+        fill('大人にしろ子供にしろ、チケットが必要です', 'チケット', lead='Lengkapi:', hint='tiket'),
     ],
     vocab=[
-        ('Dunia siaran dan panggung', ['housou', 'butai', 'kane-bell', 'narasu']),
-        ('Wisata dan reaksi', ['toho', 'odorokimashita']),
+        ('Dunia siaran dan panggung', ['housou', 'butai', 'kane-bell', 'narasu', 'senkyo', 'touhyou', 'borantia', 'katsudou']),
+        ('Wisata dan reaksi', ['toho', 'odorokimashita', 'jiken', 'keisatsu', 'ou']),
     ],
     trace=['butai', 'toho'],
     spell=['housou', 'narasu'],
@@ -26,14 +26,14 @@ BOOK = Book(
             'Nむき: cocok / pas untuk N',
             'N (kelompok pengguna) + むきです',
             examples=['このコースは徒歩の観光客むきです'],
-            body='Gunakan *Nむき* untuk menilai bahwa sifat suatu tempat, rute, atau restoran secara alami *cocok* bagi kelompok N ("rute ini cocok untuk turis pejalan kaki", "restoran di Menara TV cocok untuk turis").',
+            body='Gunakan *Nむき* untuk menilai bahwa sifat suatu tempat, rute, atau benda secara alami *cocok* bagi kelompok N ("rute ini cocok untuk turis pejalan kaki").',
             tips=[
-                'Bedakan N向け (dibuat khusus dengan niat untuk N) dengan Nむき (sifatnya kebetulan cocok/sesuai untuk N).',
+                'Bedakan N向け (むけ, sengaja dibuat atau dirancang khusus untuk target N, misalnya acara TV atau buku) dengan Nむき (sifatnya secara alami cocok atau sesuai untuk N).',
             ],
             exercise=[
                 fill('このコースは徒歩の観光客むきです', 'むき', hint='cocok untuk'),
                 order('このコースは徒歩の観光客むきです', ['このコースは', '徒歩の', '観光客むき', 'です']),
-                write('Tulis: "Restoran di Menara TV cocok untuk turis."', 'テレビとうのレストランは観光客むきです'),
+                write('Tulis: "Rute ini cocok untuk turis yang jalan kaki."', 'このコースは徒歩の観光客むきです'),
             ],
         ),
         Pattern(
@@ -65,7 +65,7 @@ BOOK = Book(
         'lines': [
             ('Rina', '君が番組に出演するとは、おどろきました'),
             ('Kenji', '放送とは、テレビやラジオで伝えることです'),
-            ('Rina', 'テレビとうに登るにしろ、チケットが必要です'),
+            ('Rina', '大人にしろ子供にしろ、チケットが必要です'),
             ('Kenji', 'このコースは徒歩の観光客むきです'),
         ],
         'questions': [

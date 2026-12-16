@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 4 kanji perjalanan: 着 発 次 別',
     ],
     warmup=[
-        fill('でんわばんごうをおしえていただけませんか', 'いただけませんか', lead='Lengkapi:', hint='sudikah Anda?'),
+        fill('でんわばんごうをおしえていただけませんか', 'いただけませんか', lead='Lengkapi:', hint='bisakah Anda?'),
         fill('今、しんかんせんに乗るところです', 'ところ', lead='Lengkapi:', hint='baru akan naik'),
         fill('さっきにづくりが終わったところです', '終わった', lead='Lengkapi:', hint='baru selesai'),
     ],
@@ -32,7 +32,7 @@ BOOK = Book(
             ],
             body='Pola *Vたばかりです* berarti "baru saja terjadi" menurut *perasaan pembicara*. Berbeda dari '
                  'Vたところです yang hanya untuk beberapa menit lalu, *ばかり* bisa dipakai walaupun kejadiannya sudah '
-                 'berlalu beberapa minggu atau bulan — asalkan masih terasa baru (*岡山へ先月来たばかりです*).',
+                 'berlalu beberapa minggu atau bulan, asalkan masih terasa baru (*岡山へ先月来たばかりです*).',
             tips=[
                 'Beda ところ vs ばかり: さっきにづくりが終わったところです (betulan baru barusan selesai) vs 先月来たばかりです (sebulan lalu, tapi masih terasa baru).',
                 'Di depan ばかり selalu bentuk た (来たばかり, 始まったばかり), bukan bentuk ます.',
@@ -75,15 +75,15 @@ BOOK = Book(
         'intro': 'Tanaka mengantar keberangkatan Rina di peron Stasiun Okayama sebelum berangkat menuju Kobe.',
         'lines': [
             ('Rina', '岡山へ先月来たばかりです'),
-            ('Tanaka', 'お客様との会話は始まったばかりです'),
+            ('Tanaka', 'そうなんですか'),
             ('Rina', 'ホームで待っている間に、きびだんごを買っておきました'),
-            ('Tanaka', 'お礼にきびだんごをいただきます、まことにありがとうございます'),
             ('Rina', '今、しんかんせんに乗るところです'),
+            ('Tanaka', 'お別れはさびしいですが、また会いましょう'),
         ],
         'questions': [
             ask('Sudah berapa lama Rina datang ke Okayama, dan bagaimana perasaannya?', 'Baru bulan lalu (先月来たばかりです), rasanya masih sangat baru.'),
             ask('Apa yang sempat dibeli Rina sambil menunggu di peron?', 'Membeli kibidango dulu (きびだんごを買っておきました).'),
-            ask('Mengapa Rina memakai 乗るところです di kalimat terakhir?', 'Karena kereta Shinkansen sudah siap dan ia tepat baru akan naik.'),
+            ask('Ucapan perpisahan hangat apa yang disampaikan Tanaka kepada Rina?', 'お別れはさびしいですが、また会いましょう ("Perpisahan memang sedih, tetapi mari bertemu lagi").'),
         ],
     },
     culture=[

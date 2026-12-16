@@ -25,6 +25,41 @@
       "spellings": ["心"]
     },
     {
+      "key": "kesshite",
+      "jp": "けっして",
+      "meaning": {
+        "id": "sama sekali tidak",
+        "en": "never, by no means"
+      },
+      "spellings": ["決して"]
+    },
+    {
+      "key": "yuuki",
+      "jp": "ゆうき",
+      "meaning": {
+        "id": "keberanian",
+        "en": "courage"
+      },
+      "spellings": ["勇気"]
+    },
+    {
+      "key": "tsuini",
+      "jp": "ついに",
+      "meaning": {
+        "id": "akhirnya (setelah lama)",
+        "en": "at last, finally"
+      }
+    },
+    {
+      "key": "akogare",
+      "jp": "あこがれ",
+      "meaning": {
+        "id": "kekaguman, dambaan",
+        "en": "admiration, longing"
+      },
+      "spellings": ["憧れ"]
+    },
+    {
       "key": "nikki",
       "jp": "にっき",
       "meaning": {
@@ -59,6 +94,23 @@
         "en": "fact"
       },
       "spellings": ["事実"]
+    },
+    {
+      "key": "youyaku",
+      "jp": "ようやく",
+      "meaning": {
+        "id": "akhirnya setelah lama",
+        "en": "finally, gradually"
+      }
+    },
+    {
+      "key": "kagakuteki",
+      "jp": "かがくてき",
+      "meaning": {
+        "id": "ilmiah",
+        "en": "scientific"
+      },
+      "spellings": ["科学的"]
     }
   ],
   "carriers": [
@@ -119,6 +171,12 @@
       "cards": [
         {
           "words": ["iku-toshitemo", "kokoro"]
+        },
+        {
+          "words": ["kesshite", "yuuki", "tsuini"]
+        },
+        {
+          "words": ["akogare"]
         },
         {
           "pattern": "to-shitemo",
@@ -185,29 +243,17 @@
           "kind": "write",
           "target": "to-shitemo",
           "prompt": {
-            "id": "Katakan: meski berpisah, hati kita tetap bersama.",
-            "en": "Say: even apart, our hearts are together."
+            "id": "Katakan: kalaupun berpisah jauh, hati kita tetap bersama.",
+            "en": "Say: even if we live far apart, our hearts are together."
           },
-          "accept": ["^(?:はなれても|離れても)(?:こころ|心)は(?:いっしょ|一緒)です$"],
-          "example": "はなれても心は一緒です",
-          "words": ["hanaretemo", "kokoro", "together"]
+          "accept": ["^(?:とおく|遠く)にはなれるとしても(?:こころ|心)は(?:いっしょ|一緒)です$"],
+          "example": "遠くにはなれるとしても、心は一緒です",
+          "words": ["tooku", "kokoro", "together"]
         },
         {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tokyo", "iku-toshitemo", "kyoto", "wasuremasen"],
-          "trains": "to-shitemo",
-          "meaning": {
-            "id": "Kalaupun pergi ke Tokyo, saya tidak akan lupa Kyoto.",
-            "en": "Even if I go to Tokyo, I won't forget Kyoto."
-          },
-          "choices": [
-            "東京へいくとしても京都を忘れません",
-            "東京へいくとしても京都を忘れます",
-            "東京へいくとしても京都を忘れませんでした"
-          ],
-          "answer": 0,
-          "key": "one-01-l04"
+          "key": "s2-match-1",
+          "kind": "match",
+          "words": ["iku-toshitemo", "kokoro", "kesshite", "yuuki", "tsuini", "akogare"]
         },
         {
           "kind": "drill",
@@ -220,43 +266,56 @@
               "en": "heart"
             },
             {
-              "id": "di tengah jalan",
-              "en": "on the way"
+              "id": "pemanfaatan optimal",
+              "en": "practical use"
             },
             {
-              "id": "cita-cita",
-              "en": "dream for the future"
+              "id": "penyesalan",
+              "en": "regret"
             }
           ],
           "answer": 0,
-          "key": "one-03-l03"
+          "key": "one-02-l03"
         },
         {
           "key": "one-05-l05",
           "kind": "match",
-          "words": ["tasuke-au", "hanashiau", "mukaiau", "shourai-yume"]
+          "words": ["shoukyokuteki", "chanto", "shinken", "shourai-yume"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shourai-yume"],
-          "jp": "将来の夢",
+          "words": ["kikkake"],
+          "jp": "きっかけ",
           "choices": [
             {
-              "id": "cita-cita",
-              "en": "dream for the future"
+              "id": "pemicu, awal mula",
+              "en": "trigger, start"
             },
             {
               "id": "hati",
               "en": "heart"
             },
             {
-              "id": "iklan",
-              "en": "advertisement"
+              "id": "tekun, antusias",
+              "en": "enthusiastic"
             }
           ],
           "answer": 0,
-          "key": "one-09-l02"
+          "key": "one-14-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["study-abroad", "japan", "like-na"],
+          "trains": "wo-kikkake-ni",
+          "meaning": {
+            "id": "Berawal dari kuliah di luar negeri, saya jadi suka Jepang.",
+            "en": "Studying abroad got me into Japan."
+          },
+          "tokens": ["留学", "をきっかけに", "にほん", "が", "好き", "になりました"],
+          "distractors": ["疲れ気味"],
+          "key": "one-06-l06"
         },
         {
           "kind": "drill",
@@ -281,9 +340,22 @@
             "id": "hati",
             "en": "heart"
           },
-          "choices": ["心", "途中", "将来の夢"],
+          "choices": ["心", "活用", "こうかい"],
           "answer": 0,
-          "key": "one-04-l04"
+          "key": "one-03-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tokyo", "iku-toshitemo", "kyoto", "wasuremasen"],
+          "trains": "to-shitemo",
+          "meaning": {
+            "id": "Kalaupun pergi ke Tokyo, saya tidak akan lupa Kyoto.",
+            "en": "Even if I go to Tokyo, I won't forget Kyoto."
+          },
+          "tokens": ["東京", "へ", "いくとしても", "京都", "を", "忘れません"],
+          "distractors": ["がまん"],
+          "key": "one-01-l06"
         },
         {
           "kind": "drill",
@@ -300,8 +372,8 @@
               "en": "heart"
             },
             {
-              "id": "iklan",
-              "en": "advertisement"
+              "id": "tekun, antusias",
+              "en": "enthusiastic"
             }
           ],
           "answer": 0,
@@ -324,6 +396,106 @@
         },
         {
           "kind": "drill",
+          "type": "L02",
+          "words": ["tochuu"],
+          "jp": "途中",
+          "choices": [
+            {
+              "id": "di tengah jalan",
+              "en": "on the way"
+            },
+            {
+              "id": "hati",
+              "en": "heart"
+            },
+            {
+              "id": "akhirnya (lega)",
+              "en": "at last, finally"
+            }
+          ],
+          "answer": 0,
+          "key": "one-19-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kesshite"],
+          "jp": "決して",
+          "choices": [
+            {
+              "id": "sama sekali tidak",
+              "en": "never, by no means"
+            },
+            {
+              "id": "akhirnya (setelah lama)",
+              "en": "at last, finally"
+            },
+            {
+              "id": "hati",
+              "en": "heart"
+            }
+          ],
+          "answer": 0,
+          "key": "one-34-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yuuki"],
+          "jp": "ゆうき",
+          "choices": [
+            {
+              "id": "keberanian",
+              "en": "courage"
+            },
+            {
+              "id": "akhirnya (setelah lama)",
+              "en": "at last, finally"
+            },
+            {
+              "id": "sama sekali tidak",
+              "en": "never, by no means"
+            }
+          ],
+          "answer": 0,
+          "key": "one-36-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tsuini"],
+          "jp": "ついに",
+          "choices": [
+            {
+              "id": "akhirnya (setelah lama)",
+              "en": "at last, finally"
+            },
+            {
+              "id": "keberanian",
+              "en": "courage"
+            },
+            {
+              "id": "tekad bulat",
+              "en": "determination"
+            }
+          ],
+          "answer": 0,
+          "key": "one-38-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kikkake"],
+          "meaning": {
+            "id": "pemicu, awal mula",
+            "en": "trigger, start"
+          },
+          "choices": ["きっかけ", "ついに", "こうかい"],
+          "answer": 0,
+          "key": "one-53-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["part-time", "shourai-yume", "dekimashita"],
           "trains": "wo-kikkake-ni",
@@ -331,21 +503,21 @@
             "id": "Berawal dari kerja sambilan, saya punya cita-cita.",
             "en": "My part-time job gave me a dream for the future."
           },
-          "tokens": ["アルバイト", "をきっかけに", "将来の夢", "が", "出来ました"],
-          "distractors": ["疲れ気味"],
-          "key": "one-31-l06"
+          "tokens": ["アルバイト", "をきっかけに", "将来の夢", "が", "できました"],
+          "distractors": ["心"],
+          "key": "one-40-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shourai-yume"],
+          "words": ["kesshite"],
           "meaning": {
-            "id": "cita-cita",
-            "en": "dream for the future"
+            "id": "sama sekali tidak",
+            "en": "never, by no means"
           },
-          "choices": ["将来の夢", "心", "広告"],
+          "choices": ["決して", "ついに", "心"],
           "answer": 0,
-          "key": "one-44-l04"
+          "key": "one-35-l04"
         },
         {
           "kind": "drill",
@@ -359,33 +531,23 @@
           },
           "decoys": [
             {
-              "id": "leher",
-              "en": "neck"
+              "id": "agak terlambat",
+              "en": "running a bit behind"
             }
           ],
-          "key": "one-32-l06j"
+          "key": "one-41-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kikkake"],
-          "jp": "きっかけ",
-          "choices": [
-            {
-              "id": "pemicu, awal mula",
-              "en": "trigger, start"
-            },
-            {
-              "id": "hati",
-              "en": "heart"
-            },
-            {
-              "id": "iklan",
-              "en": "advertisement"
-            }
-          ],
+          "type": "L04",
+          "words": ["yuuki"],
+          "meaning": {
+            "id": "keberanian",
+            "en": "courage"
+          },
+          "choices": ["ゆうき", "ついに", "決して"],
           "answer": 0,
-          "key": "one-66-l03"
+          "key": "one-37-l04"
         },
         {
           "kind": "drill",
@@ -397,17 +559,20 @@
             "en": "Although I decided to go home, I'm sad."
           },
           "tokens": ["帰る", "と", "きめたものの", "さびしい", "です"],
-          "distractors": ["首"],
-          "key": "one-33-l06"
+          "distractors": ["疲れ気味"],
+          "key": "one-42-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["shourai-yume"],
-          "jp": "将来の夢",
-          "choices": ["将来の夢", "心", "広告"],
+          "type": "L04",
+          "words": ["tsuini"],
+          "meaning": {
+            "id": "akhirnya (setelah lama)",
+            "en": "at last, finally"
+          },
+          "choices": ["ついに", "ゆうき", "決心"],
           "answer": 0,
-          "key": "one-69-l02j"
+          "key": "one-39-l04"
         },
         {
           "kind": "drill",
@@ -421,57 +586,79 @@
           },
           "decoys": [
             {
-              "id": "leher",
-              "en": "neck"
+              "id": "agak terlambat",
+              "en": "running a bit behind"
             }
           ],
-          "key": "one-34-l06j"
+          "key": "one-43-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kikkake"],
+          "words": ["tochuu"],
           "meaning": {
-            "id": "pemicu, awal mula",
-            "en": "trigger, start"
+            "id": "di tengah jalan",
+            "en": "on the way"
           },
-          "choices": ["きっかけ", "心", "広告"],
+          "choices": ["途中", "ついに", "決して"],
           "answer": 0,
-          "key": "one-46-l04"
+          "key": "one-55-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tochuu"],
-          "jp": "途中",
+          "words": ["akogare"],
+          "jp": "あこがれ",
           "choices": [
             {
-              "id": "di tengah jalan",
-              "en": "on the way"
+              "id": "kekaguman, dambaan",
+              "en": "admiration, longing"
+            },
+            {
+              "id": "akhirnya (setelah lama)",
+              "en": "at last, finally"
             },
             {
               "id": "hati",
               "en": "heart"
-            },
-            {
-              "id": "cita-cita",
-              "en": "dream for the future"
             }
           ],
           "answer": 0,
-          "key": "one-71-l03"
+          "key": "one-66-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shourai-yume"],
+          "jp": "将来の夢",
+          "choices": [
+            {
+              "id": "cita-cita",
+              "en": "dream for the future"
+            },
+            {
+              "id": "kekaguman, dambaan",
+              "en": "admiration, longing"
+            },
+            {
+              "id": "pemanfaatan optimal",
+              "en": "practical use"
+            }
+          ],
+          "answer": 0,
+          "key": "one-83-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["koukoku"],
+          "words": ["majime"],
           "meaning": {
-            "id": "iklan",
-            "en": "advertisement"
+            "id": "rajin, serius",
+            "en": "diligent, earnest"
           },
-          "choices": ["広告", "心", "将来の夢"],
+          "choices": ["真面目", "あこがれ", "決して"],
           "answer": 0,
-          "key": "one-50-l04"
+          "key": "one-87-l04"
         },
         {
           "kind": "drill",
@@ -483,20 +670,8 @@
             "en": "Although I learned the Kyoto dialect, there's a lot I don't get."
           },
           "tokens": ["京ことば", "を", "ならったものの", "分からない", "ことが", "多い", "です"],
-          "distractors": ["首"],
-          "key": "one-35-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kekkou"],
-          "meaning": {
-            "id": "lumayan, cukup",
-            "en": "quite"
-          },
-          "choices": ["けっこう", "心", "途中"],
-          "answer": 0,
-          "key": "one-52-l04"
+          "distractors": ["あこがれ"],
+          "key": "one-67-l06"
         },
         {
           "kind": "drill",
@@ -508,152 +683,43 @@
             "en": "Visiting my grandfather is what brought me to Kyoto."
           },
           "tokens": ["祖父", "を", "訪ねる", "ことをきっかけに", "京都", "に", "来ました"],
-          "distractors": ["首"],
+          "distractors": ["あこがれ"],
           "alternatives": [["訪ねる", "ことをきっかけに", "京都", "に", "祖父", "を", "来ました"]],
-          "key": "one-75-l06"
+          "key": "one-68-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tochuu"],
+          "words": ["akogare"],
           "meaning": {
-            "id": "di tengah jalan",
-            "en": "on the way"
+            "id": "kekaguman, dambaan",
+            "en": "admiration, longing"
           },
-          "choices": ["途中", "心", "将来の夢"],
+          "choices": ["あこがれ", "ついに", "心"],
           "answer": 0,
-          "key": "one-89-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["return-v", "tochuu", "met-ta", "friend"],
-          "trains": "wo-kikkake-ni",
-          "jp": "帰る途中で会ったことをきっかけに友達になりました",
-          "meaning": {
-            "id": "Berawal dari bertemu di tengah jalan pulang, kami jadi teman.",
-            "en": "We became friends after meeting on the way home."
-          },
-          "decoys": [
-            {
-              "id": "leher",
-              "en": "neck"
-            }
-          ],
-          "key": "one-76-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["koukoku"],
-          "jp": "広告",
-          "choices": [
-            {
-              "id": "iklan",
-              "en": "advertisement"
-            },
-            {
-              "id": "hati",
-              "en": "heart"
-            },
-            {
-              "id": "cita-cita",
-              "en": "dream for the future"
-            }
-          ],
-          "answer": 0,
-          "key": "one-88-l03"
+          "key": "one-82-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kikkake"],
-          "jp": "きっかけ",
+          "words": ["kesshite"],
+          "jp": "決して",
           "choices": [
             {
-              "id": "pemicu, awal mula",
-              "en": "trigger, start"
+              "id": "sama sekali tidak",
+              "en": "never, by no means"
             },
             {
-              "id": "hati",
-              "en": "heart"
+              "id": "kekaguman, dambaan",
+              "en": "admiration, longing"
             },
             {
-              "id": "iklan",
-              "en": "advertisement"
+              "id": "keberanian",
+              "en": "courage"
             }
           ],
           "answer": 0,
-          "key": "one-90-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["work-n", "owari-shidai", "return-masu"],
-          "trains": "shidai",
-          "meaning": {
-            "id": "Begitu kerja selesai, saya langsung pulang.",
-            "en": "I'll head home as soon as work is done."
-          },
-          "tokens": ["仕事", "が", "おわりしだい", "帰ります"],
-          "distractors": ["首"],
-          "key": "one-78-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kamisama"],
-          "meaning": {
-            "id": "dewa",
-            "en": "god"
-          },
-          "choices": ["神様", "心", "途中"],
-          "answer": 0,
-          "key": "one-93-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kekkou"],
-          "jp": "けっこう",
-          "choices": [
-            {
-              "id": "lumayan, cukup",
-              "en": "quite"
-            },
-            {
-              "id": "hati",
-              "en": "heart"
-            },
-            {
-              "id": "di tengah jalan",
-              "en": "on the way"
-            }
-          ],
-          "answer": 0,
-          "key": "one-92-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tochuu"],
-          "jp": "途中",
-          "choices": [
-            {
-              "id": "di tengah jalan",
-              "en": "on the way"
-            },
-            {
-              "id": "hati",
-              "en": "heart"
-            },
-            {
-              "id": "cita-cita",
-              "en": "dream for the future"
-            }
-          ],
-          "answer": 0,
-          "key": "one-94-l02"
+          "key": "one-88-l02"
         }
       ],
       "sessions": [
@@ -696,48 +762,57 @@
             }
           ],
           "exercises": [
-            "one-01-l04",
-            "one-03-l03",
+            "one-02-l03",
             "one-05-l05",
-            "one-09-l02",
+            "one-14-l02",
             "s2-write-1",
+            "one-06-l06",
             "one-07-l09",
-            "s2-write-3",
-            "one-04-l04",
+            "one-03-l04",
+            "one-01-l06",
             "one-08-l03",
-            "one-12-l09"
+            "one-12-l09",
+            "one-19-l02"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["kesshite", "yuuki", "tsuini"]
+            }
+          ],
           "exercises": [
-            "one-31-l06",
-            "one-44-l04",
-            "one-32-l06j",
+            "one-34-l03",
+            "one-36-l02",
+            "one-38-l03",
+            "one-53-l04",
+            "one-40-l06",
+            "one-35-l04",
+            "one-41-l06j",
+            "one-37-l04",
+            "one-42-l06",
+            "one-39-l04",
+            "one-43-l06j",
+            "one-55-l04"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["akogare"]
+            }
+          ],
+          "exercises": [
             "one-66-l03",
-            "one-33-l06",
-            "one-69-l02j",
-            "one-34-l06j",
-            "one-46-l04",
-            "one-71-l03",
-            "one-50-l04",
-            "one-35-l06",
-            "one-52-l04"
-          ]
-        },
-        {
-          "cards": [],
-          "exercises": [
-            "one-75-l06",
-            "one-89-l04",
-            "one-76-l06j",
-            "one-88-l03",
-            "one-90-l02",
+            "s2-match-1",
+            "one-83-l02",
+            "one-87-l04",
             "s2-write-2",
-            "one-78-l06",
-            "one-93-l04",
-            "one-92-l03",
-            "one-94-l02"
+            "one-67-l06",
+            "s2-write-3",
+            "one-68-l06",
+            "one-82-l04",
+            "one-88-l02"
           ]
         }
       ]
@@ -753,7 +828,10 @@
           "words": ["nikki", "shousetsu", "jijitsu"]
         },
         {
-          "words": ["shujinkou"]
+          "words": ["shujinkou", "youyaku"]
+        },
+        {
+          "words": ["kagakuteki"]
         },
         {
           "pattern": "wo-moto-ni",
@@ -821,16 +899,14 @@
             "id": "Katakan: saya menggambar berdasarkan kenangan Kyoto.",
             "en": "Say: I'm drawing based on my Kyoto memories."
           },
-          "accept": [
-            "^(?:きょうと|京都)の(?:おもいで|思い出)をもとに(?:え|絵)を(?:かきます|書きます)$"
-          ],
-          "example": "京都の思い出をもとに絵を書きます",
-          "words": ["kyoto", "memory-n", "picture-n", "write-masu"]
+          "accept": ["^(?:きょうと|京都)の(?:おもいで|思い出)をもとに(?:え|絵)をかきます$"],
+          "example": "京都の思い出をもとに絵をかきます",
+          "words": ["kyoto", "memory-n", "picture-n"]
         },
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["nikki", "shousetsu", "shujinkou", "jijitsu"]
+          "words": ["nikki", "shousetsu", "shujinkou", "jijitsu", "youyaku", "kagakuteki"]
         },
         {
           "kind": "drill",
@@ -847,12 +923,12 @@
               "en": "fact"
             },
             {
-              "id": "di tengah jalan",
-              "en": "on the way"
+              "id": "akhirnya (setelah lama)",
+              "en": "at last, finally"
             }
           ],
           "answer": 0,
-          "key": "two-122-l03"
+          "key": "two-105-l03"
         },
         {
           "kind": "drill",
@@ -869,12 +945,12 @@
               "en": "fact"
             },
             {
-              "id": "pemicu, awal mula",
-              "en": "trigger, start"
+              "id": "keberanian",
+              "en": "courage"
             }
           ],
           "answer": 0,
-          "key": "two-124-l02"
+          "key": "two-107-l02"
         },
         {
           "kind": "drill",
@@ -896,10 +972,10 @@
             }
           ],
           "answer": 0,
-          "key": "two-126-l03"
+          "key": "two-109-l03"
         },
         {
-          "key": "two-128-l05",
+          "key": "two-111-l05",
           "kind": "match",
           "words": ["nikki", "shousetsu", "jijitsu"]
         },
@@ -911,31 +987,44 @@
             "id": "buku harian",
             "en": "diary"
           },
-          "choices": ["日記", "じじつ", "途中"],
+          "choices": ["日記", "じじつ", "ついに"],
           "answer": 0,
-          "key": "two-123-l04"
+          "key": "two-106-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["work-n", "owari-shidai", "return-masu"],
+          "trains": "shidai",
+          "meaning": {
+            "id": "Begitu kerja selesai, saya langsung pulang.",
+            "en": "I'll head home as soon as work is done."
+          },
+          "tokens": ["仕事", "が", "おわりしだい", "帰ります"],
+          "distractors": ["決して"],
+          "key": "two-112-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["koukoku"],
-          "jp": "広告",
+          "words": ["tsuini"],
+          "jp": "ついに",
           "choices": [
             {
-              "id": "iklan",
-              "en": "advertisement"
+              "id": "akhirnya (setelah lama)",
+              "en": "at last, finally"
             },
             {
               "id": "fakta",
               "en": "fact"
             },
             {
-              "id": "hati",
-              "en": "heart"
+              "id": "sama sekali tidak",
+              "en": "never, by no means"
             }
           ],
           "answer": 0,
-          "key": "two-139-l02"
+          "key": "two-122-l02"
         },
         {
           "kind": "drill",
@@ -945,9 +1034,22 @@
             "id": "novel",
             "en": "novel"
           },
-          "choices": ["小説", "じじつ", "きっかけ"],
+          "choices": ["小説", "じじつ", "ゆうき"],
           "answer": 0,
-          "key": "two-125-l04"
+          "key": "two-108-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["minna", "tasuke-au", "taisetsu"],
+          "trains": "v-au",
+          "meaning": {
+            "id": "Saling membantu bersama itu penting.",
+            "en": "It's important that we all help each other."
+          },
+          "tokens": ["皆", "で", "助け合う", "ことが", "大切", "です"],
+          "distractors": ["日記"],
+          "key": "two-116-l06"
         },
         {
           "kind": "drill",
@@ -959,17 +1061,17 @@
           },
           "choices": ["じじつ", "小説", "日記"],
           "answer": 0,
-          "key": "two-127-l04"
+          "key": "two-110-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kamisama"],
-          "jp": "神様",
+          "words": ["yuuki"],
+          "jp": "ゆうき",
           "choices": [
             {
-              "id": "dewa",
-              "en": "god"
+              "id": "keberanian",
+              "en": "courage"
             },
             {
               "id": "fakta",
@@ -981,7 +1083,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-134-l03"
+          "key": "two-117-l03"
         },
         {
           "kind": "drill",
@@ -994,7 +1096,7 @@
           },
           "tokens": ["店長", "と", "話し合う", "ことにしました"],
           "distractors": ["いくとしても"],
-          "key": "two-137-l06"
+          "key": "two-120-l06"
         },
         {
           "kind": "drill",
@@ -1007,53 +1109,72 @@
               "en": "main character"
             },
             {
-              "id": "fakta",
-              "en": "fact"
+              "id": "akhirnya setelah lama",
+              "en": "finally, gradually"
             },
             {
-              "id": "buku harian",
-              "en": "diary"
+              "id": "novel",
+              "en": "novel"
             }
           ],
           "answer": 0,
-          "key": "two-154-l03"
+          "key": "two-137-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["youyaku"],
+          "jp": "ようやく",
+          "choices": [
+            {
+              "id": "akhirnya setelah lama",
+              "en": "finally, gradually"
+            },
+            {
+              "id": "tokoh utama",
+              "en": "main character"
+            },
+            {
+              "id": "akhirnya (setelah lama)",
+              "en": "at last, finally"
+            }
+          ],
+          "answer": 0,
+          "key": "two-139-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["musume"],
+          "words": ["nesshin"],
           "meaning": {
-            "id": "anak perempuan",
-            "en": "daughter"
+            "id": "tekun, antusias",
+            "en": "enthusiastic"
           },
-          "choices": ["娘", "主人公", "じじつ"],
+          "choices": ["熱心", "ようやく", "あこがれ"],
           "answer": 0,
-          "key": "two-170-l04"
+          "key": "two-155-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["station", "tsuki-shidai", "phone-n"],
-          "trains": "shidai",
-          "meaning": {
-            "id": "Begitu tiba di stasiun, saya telepon.",
-            "en": "I'll call as soon as I get to the station."
-          },
-          "tokens": ["駅", "に", "つきしだい", "電話", "をします"],
-          "distractors": ["じじつ"],
-          "key": "two-159-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shujinkou"],
-          "meaning": {
-            "id": "tokoh utama",
-            "en": "main character"
-          },
-          "choices": ["主人公", "じじつ", "日記"],
+          "type": "L02",
+          "words": ["akogare"],
+          "jp": "あこがれ",
+          "choices": [
+            {
+              "id": "kekaguman, dambaan",
+              "en": "admiration, longing"
+            },
+            {
+              "id": "akhirnya setelah lama",
+              "en": "finally, gradually"
+            },
+            {
+              "id": "novel",
+              "en": "novel"
+            }
+          ],
           "answer": 0,
-          "key": "two-168-l04"
+          "key": "two-141-l02"
         },
         {
           "kind": "drill",
@@ -1066,19 +1187,19 @@
           },
           "tokens": ["値段", "はともかく", "デザイン", "が", "良い", "です"],
           "distractors": ["主人公"],
-          "key": "two-160-l06"
+          "key": "two-146-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sofu"],
+          "words": ["shujinkou"],
           "meaning": {
-            "id": "kakek (sendiri)",
-            "en": "grandfather"
+            "id": "tokoh utama",
+            "en": "main character"
           },
-          "choices": ["祖父", "主人公", "小説"],
+          "choices": ["主人公", "ようやく", "小説"],
           "answer": 0,
-          "key": "two-172-l04"
+          "key": "two-138-l04"
         },
         {
           "kind": "drill",
@@ -1091,7 +1212,75 @@
           },
           "tokens": ["ねこ", "が", "神様", "なんて", "面白い", "です"],
           "distractors": ["日記"],
-          "key": "two-161-l06"
+          "key": "two-147-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["youyaku"],
+          "meaning": {
+            "id": "akhirnya setelah lama",
+            "en": "finally, gradually"
+          },
+          "choices": ["ようやく", "主人公", "ついに"],
+          "answer": 0,
+          "key": "two-140-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kagakuteki"],
+          "jp": "かがくてき",
+          "choices": [
+            {
+              "id": "ilmiah",
+              "en": "scientific"
+            },
+            {
+              "id": "akhirnya setelah lama",
+              "en": "finally, gradually"
+            },
+            {
+              "id": "kekaguman, dambaan",
+              "en": "admiration, longing"
+            }
+          ],
+          "answer": 0,
+          "key": "two-164-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["majime"],
+          "jp": "真面目",
+          "choices": [
+            {
+              "id": "rajin, serius",
+              "en": "diligent, earnest"
+            },
+            {
+              "id": "ilmiah",
+              "en": "scientific"
+            },
+            {
+              "id": "fakta",
+              "en": "fact"
+            }
+          ],
+          "answer": 0,
+          "key": "two-181-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kesshin"],
+          "meaning": {
+            "id": "tekad bulat",
+            "en": "determination"
+          },
+          "choices": ["決心", "かがくてき", "主人公"],
+          "answer": 0,
+          "key": "two-185-l04"
         },
         {
           "kind": "drill",
@@ -1103,13 +1292,30 @@
             "en": "I'm writing a novel based on my diary."
           },
           "tokens": ["日記", "をもとに", "小説", "を", "書きます"],
-          "distractors": ["心"],
-          "key": "two-181-l06"
+          "distractors": ["かがくてき"],
+          "key": "two-165-l06"
         },
         {
-          "key": "two-193-l05",
-          "kind": "match",
-          "words": ["shousetsu", "jijitsu", "shujinkou"]
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kikkake"],
+          "jp": "きっかけ",
+          "choices": [
+            {
+              "id": "pemicu, awal mula",
+              "en": "trigger, start"
+            },
+            {
+              "id": "ilmiah",
+              "en": "scientific"
+            },
+            {
+              "id": "buku harian",
+              "en": "diary"
+            }
+          ],
+          "answer": 0,
+          "key": "two-179-l03"
         },
         {
           "kind": "drill",
@@ -1122,29 +1328,19 @@
           },
           "tokens": ["じじつ", "をもとに", "映画", "を", "作りました"],
           "distractors": ["日記"],
-          "key": "two-183-l06"
+          "key": "two-167-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["musume"],
-          "jp": "娘",
-          "choices": [
-            {
-              "id": "anak perempuan",
-              "en": "daughter"
-            },
-            {
-              "id": "tokoh utama",
-              "en": "main character"
-            },
-            {
-              "id": "fakta",
-              "en": "fact"
-            }
-          ],
+          "type": "L04",
+          "words": ["kagakuteki"],
+          "meaning": {
+            "id": "ilmiah",
+            "en": "scientific"
+          },
+          "choices": ["かがくてき", "ようやく", "あこがれ"],
           "answer": 0,
-          "key": "two-195-l03"
+          "key": "two-180-l04"
         },
         {
           "kind": "drill",
@@ -1158,79 +1354,11 @@
           },
           "decoys": [
             {
-              "id": "hati",
-              "en": "heart"
+              "id": "ilmiah",
+              "en": "scientific"
             }
           ],
-          "key": "two-182-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kekkonshiki"],
-          "meaning": {
-            "id": "pesta pernikahan",
-            "en": "wedding"
-          },
-          "choices": ["けっこんしき", "主人公", "日記"],
-          "answer": 0,
-          "key": "two-196-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kekkou"],
-          "jp": "けっこう",
-          "choices": [
-            {
-              "id": "lumayan, cukup",
-              "en": "quite"
-            },
-            {
-              "id": "tokoh utama",
-              "en": "main character"
-            },
-            {
-              "id": "fakta",
-              "en": "fact"
-            }
-          ],
-          "answer": 0,
-          "key": "two-197-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shousetsu"],
-          "jp": "小説",
-          "choices": [
-            {
-              "id": "novel",
-              "en": "novel"
-            },
-            {
-              "id": "tokoh utama",
-              "en": "main character"
-            },
-            {
-              "id": "di tengah jalan",
-              "en": "on the way"
-            }
-          ],
-          "answer": 0,
-          "key": "two-200-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nishikiichiba"],
-          "meaning": {
-            "id": "Pasar Nishiki",
-            "en": "Nishiki Market"
-          },
-          "choices": ["にしきいちば", "主人公", "小説"],
-          "answer": 0,
-          "key": "two-201-l04"
+          "key": "two-166-l06j"
         },
         {
           "kind": "drill",
@@ -1243,38 +1371,38 @@
               "en": "diary"
             },
             {
-              "id": "tokoh utama",
-              "en": "main character"
+              "id": "ilmiah",
+              "en": "scientific"
             },
             {
-              "id": "hati",
-              "en": "heart"
+              "id": "fakta",
+              "en": "fact"
             }
           ],
           "answer": 0,
-          "key": "two-202-l02"
+          "key": "two-186-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sofu"],
-          "jp": "祖父",
+          "words": ["shousetsu"],
+          "jp": "小説",
           "choices": [
-            {
-              "id": "kakek (sendiri)",
-              "en": "grandfather"
-            },
-            {
-              "id": "tokoh utama",
-              "en": "main character"
-            },
             {
               "id": "novel",
               "en": "novel"
+            },
+            {
+              "id": "ilmiah",
+              "en": "scientific"
+            },
+            {
+              "id": "buku harian",
+              "en": "diary"
             }
           ],
           "answer": 0,
-          "key": "two-205-l03"
+          "key": "two-184-l03"
         }
       ],
       "sessions": [
@@ -1285,22 +1413,24 @@
             }
           ],
           "exercises": [
-            "two-122-l03",
-            "two-124-l02",
-            "two-126-l03",
-            "two-128-l05",
-            "two-123-l04",
-            "two-139-l02",
-            "two-125-l04",
-            "two-134-l03",
-            "two-127-l04",
-            "two-137-l06"
+            "two-105-l03",
+            "two-107-l02",
+            "two-109-l03",
+            "two-111-l05",
+            "two-106-l04",
+            "two-112-l06",
+            "two-122-l02",
+            "two-108-l04",
+            "two-116-l06",
+            "two-110-l04",
+            "two-117-l03",
+            "two-120-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["shujinkou"]
+              "words": ["shujinkou", "youyaku"]
             },
             {
               "pattern": "wo-moto-ni",
@@ -1336,33 +1466,37 @@
             }
           ],
           "exercises": [
-            "two-154-l03",
-            "s3-match-1",
-            "two-170-l04",
-            "s3-write-2",
-            "two-159-l06",
-            "two-168-l04",
+            "two-137-l03",
+            "two-139-l02",
+            "two-155-l04",
+            "two-141-l02",
             "s3-write-1",
-            "two-160-l06",
-            "two-172-l04",
-            "two-161-l06"
+            "two-146-l06",
+            "s3-write-2",
+            "two-138-l04",
+            "two-147-l06",
+            "two-140-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["kagakuteki"]
+            }
+          ],
           "exercises": [
+            "two-164-l03",
+            "s3-match-1",
+            "two-181-l02",
+            "two-185-l04",
             "s3-write-3",
-            "two-181-l06",
-            "two-193-l05",
-            "two-183-l06",
-            "two-195-l03",
-            "two-182-l06j",
-            "two-196-l04",
-            "two-197-l02",
-            "two-200-l03",
-            "two-201-l04",
-            "two-202-l02",
-            "two-205-l03"
+            "two-165-l06",
+            "two-179-l03",
+            "two-167-l06",
+            "two-180-l04",
+            "two-166-l06j",
+            "two-186-l02",
+            "two-184-l03"
           ]
         }
       ]
@@ -1431,12 +1565,12 @@
           "kind": "write",
           "target": "to-shitemo",
           "prompt": {
-            "id": "Katakan: meski berpisah, hati kita tetap bersama.",
-            "en": "Say: even apart, our hearts are together."
+            "id": "Katakan: kalaupun berpisah jauh, hati kita tetap bersama.",
+            "en": "Say: even if we live far apart, our hearts are together."
           },
-          "accept": ["^(?:はなれても|離れても)(?:こころ|心)は(?:いっしょ|一緒)です$"],
-          "example": "はなれても心は一緒です",
-          "words": ["hanaretemo", "kokoro", "together"]
+          "accept": ["^(?:とおく|遠く)にはなれるとしても(?:こころ|心)は(?:いっしょ|一緒)です$"],
+          "example": "遠くにはなれるとしても、心は一緒です",
+          "words": ["tooku", "kokoro", "together"]
         },
         {
           "key": "s3-write-b",
@@ -1446,16 +1580,14 @@
             "id": "Katakan: saya menggambar berdasarkan kenangan Kyoto.",
             "en": "Say: I'm drawing based on my Kyoto memories."
           },
-          "accept": [
-            "^(?:きょうと|京都)の(?:おもいで|思い出)をもとに(?:え|絵)を(?:かきます|書きます)$"
-          ],
-          "example": "京都の思い出をもとに絵を書きます",
-          "words": ["kyoto", "memory-n", "picture-n", "write-masu"]
+          "accept": ["^(?:きょうと|京都)の(?:おもいで|思い出)をもとに(?:え|絵)をかきます$"],
+          "example": "京都の思い出をもとに絵をかきます",
+          "words": ["kyoto", "memory-n", "picture-n"]
         },
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["iku-toshitemo", "kokoro", "nikki", "shousetsu", "shujinkou", "jijitsu"]
+          "words": ["iku-toshitemo", "kokoro", "kesshite", "yuuki"]
         },
         {
           "kind": "drill",
@@ -1468,41 +1600,41 @@
               "en": "fact"
             },
             {
-              "id": "tokoh utama",
-              "en": "main character"
+              "id": "ilmiah",
+              "en": "scientific"
             },
             {
-              "id": "novel",
-              "en": "novel"
+              "id": "akhirnya setelah lama",
+              "en": "finally, gradually"
             }
           ],
           "answer": 0,
-          "key": "three-236-l02"
+          "key": "three-214-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["gaikokujinmuke"],
+          "words": ["koukai-regret"],
           "meaning": {
-            "id": "untuk orang asing",
-            "en": "aimed at foreigners"
+            "id": "penyesalan",
+            "en": "regret"
           },
-          "choices": ["外国人向け", "主人公", "途中"],
+          "choices": ["こうかい", "かがくてき", "小説"],
           "answer": 0,
-          "key": "three-260-l04"
+          "key": "three-238-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["design-n", "price-n", "expensive"],
+          "words": ["koukoku", "shouhin", "kekkou", "good"],
           "trains": "wa-tomokaku",
           "meaning": {
-            "id": "Soal desain nanti dulu, harganya mahal.",
-            "en": "Design aside, the price is high."
+            "id": "Soal iklan nanti dulu, barangnya lumayan bagus.",
+            "en": "The ads aside, the goods are pretty good."
           },
-          "tokens": ["デザイン", "はともかく", "値段", "が", "高い", "です"],
+          "tokens": ["広告", "はともかく", "商品", "は", "けっこう", "良い", "です"],
           "distractors": ["いくとしても"],
-          "key": "three-237-l06"
+          "key": "three-212-l06"
         },
         {
           "kind": "drill",
@@ -1515,38 +1647,16 @@
               "en": "main character"
             },
             {
+              "id": "ilmiah",
+              "en": "scientific"
+            },
+            {
               "id": "fakta",
               "en": "fact"
-            },
-            {
-              "id": "buku harian",
-              "en": "diary"
             }
           ],
           "answer": 0,
-          "key": "three-239-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kekkonshiki"],
-          "jp": "けっこんしき",
-          "choices": [
-            {
-              "id": "pesta pernikahan",
-              "en": "wedding"
-            },
-            {
-              "id": "tokoh utama",
-              "en": "main character"
-            },
-            {
-              "id": "buku harian",
-              "en": "diary"
-            }
-          ],
-          "answer": 0,
-          "key": "three-235-l03"
+          "key": "three-217-l02"
         },
         {
           "kind": "drill",
@@ -1558,42 +1668,42 @@
             "en": "My daughter's room has books and pictures too."
           },
           "tokens": ["娘", "の", "部屋", "は", "本", "も", "あれば", "絵", "もあります"],
-          "distractors": ["日記"],
-          "key": "three-240-l06"
+          "distractors": ["決して"],
+          "key": "three-215-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kodomomuke"],
+          "words": ["yatto"],
           "meaning": {
-            "id": "untuk anak-anak",
-            "en": "for children"
+            "id": "akhirnya (lega)",
+            "en": "at last, finally"
           },
-          "choices": ["子ども向け", "主人公", "日記"],
+          "choices": ["やっと", "かがくてき", "日記"],
           "answer": 0,
-          "key": "three-276-l04"
+          "key": "three-243-l04"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["kamisama"],
-          "jp": "神様",
+          "type": "L03",
+          "words": ["youyaku"],
+          "jp": "ようやく",
           "choices": [
             {
-              "id": "dewa",
-              "en": "god"
+              "id": "akhirnya setelah lama",
+              "en": "finally, gradually"
             },
             {
-              "id": "tokoh utama",
-              "en": "main character"
+              "id": "ilmiah",
+              "en": "scientific"
             },
             {
-              "id": "fakta",
-              "en": "fact"
+              "id": "kekaguman, dambaan",
+              "en": "admiration, longing"
             }
           ],
           "answer": 0,
-          "key": "three-291-l02"
+          "key": "three-213-l03"
         },
         {
           "kind": "drill",
@@ -1605,20 +1715,67 @@
             "en": "My grandfather's house has a garden and a car too."
           },
           "tokens": ["祖父", "の", "家", "は", "庭", "も", "あれば", "車", "もあります"],
-          "distractors": ["主人公"],
-          "key": "three-263-l06"
+          "distractors": ["あこがれ"],
+          "key": "three-218-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ichiba"],
+          "words": ["katsuyou"],
           "meaning": {
-            "id": "pasar",
-            "en": "market"
+            "id": "pemanfaatan optimal",
+            "en": "practical use"
           },
-          "choices": ["市場", "主人公", "小説"],
+          "choices": ["活用", "かがくてき", "小説"],
           "answer": 0,
-          "key": "three-278-l04"
+          "key": "three-256-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kagakuteki"],
+          "jp": "かがくてき",
+          "choices": [
+            {
+              "id": "ilmiah",
+              "en": "scientific"
+            },
+            {
+              "id": "akhirnya setelah lama",
+              "en": "finally, gradually"
+            },
+            {
+              "id": "kekaguman, dambaan",
+              "en": "admiration, longing"
+            }
+          ],
+          "answer": 0,
+          "key": "three-268-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nishikiichiba", "gaikokujinmuke", "shop", "many-a"],
+          "trains": "muke",
+          "meaning": {
+            "id": "Di Pasar Nishiki banyak toko khusus orang asing.",
+            "en": "Nishiki Market has lots of shops aimed at foreigners."
+          },
+          "tokens": ["にしきいちば", "には", "外国人向け", "の", "店", "が", "多い", "です"],
+          "distractors": ["決して"],
+          "key": "three-244-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["seiton"],
+          "meaning": {
+            "id": "kerapian",
+            "en": "tidiness"
+          },
+          "choices": ["せいとん", "かがくてき", "じじつ"],
+          "answer": 0,
+          "key": "three-257-l04"
         },
         {
           "kind": "drill",
@@ -1636,41 +1793,16 @@
               "en": "even if I go"
             }
           ],
-          "key": "three-264-l06j"
+          "key": "three-245-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["nikki"],
-          "jp": "日記",
-          "choices": ["日記", "主人公", "心"],
+          "words": ["kesshite"],
+          "jp": "決して",
+          "choices": ["決して", "かがくてき", "主人公"],
           "answer": 0,
-          "key": "three-292-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nishikiichiba", "gaikokujinmuke", "shop", "many-a"],
-          "trains": "muke",
-          "meaning": {
-            "id": "Di Pasar Nishiki banyak toko khusus orang asing.",
-            "en": "Nishiki Market has lots of shops aimed at foreigners."
-          },
-          "tokens": ["にしきいちば", "には", "外国人向け", "の", "店", "が", "多い", "です"],
-          "distractors": ["日記"],
-          "key": "three-265-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shouhin"],
-          "meaning": {
-            "id": "barang dagangan",
-            "en": "goods"
-          },
-          "choices": ["商品", "主人公", "心"],
-          "answer": 0,
-          "key": "three-280-l04"
+          "key": "three-269-l02j"
         },
         {
           "kind": "drill",
@@ -1682,30 +1814,20 @@
             "en": "This is a book for children."
           },
           "tokens": ["これ", "は", "子ども向け", "の", "本", "です"],
-          "distractors": ["小説"],
-          "key": "three-266-l06"
+          "distractors": ["ゆうき"],
+          "key": "three-246-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["nishikiichiba"],
-          "jp": "にしきいちば",
-          "choices": [
-            {
-              "id": "Pasar Nishiki",
-              "en": "Nishiki Market"
-            },
-            {
-              "id": "tokoh utama",
-              "en": "main character"
-            },
-            {
-              "id": "novel",
-              "en": "novel"
-            }
-          ],
+          "type": "L04",
+          "words": ["shikkari"],
+          "meaning": {
+            "id": "dengan kuat, mantap",
+            "en": "firmly, properly"
+          },
+          "choices": ["しっかり", "かがくてき", "主人公"],
           "answer": 0,
-          "key": "three-289-l03"
+          "key": "three-258-l04"
         },
         {
           "kind": "drill",
@@ -1718,42 +1840,29 @@
           },
           "tokens": ["市場", "には", "観光客", "むけの", "商品", "が", "多い", "です"],
           "distractors": ["いくとしても"],
-          "key": "three-301-l06"
+          "key": "three-247-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "town", "mountain", "areba", "river"],
-          "trains": "mo-ba-mo",
-          "meaning": {
-            "id": "Kota ini ada gunung, ada sungai juga.",
-            "en": "This town has mountains and rivers too."
-          },
-          "tokens": ["この", "町", "は", "山", "も", "あれば", "川", "もあります"],
-          "distractors": ["小説"],
-          "key": "three-302-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sofu"],
-          "jp": "祖父",
+          "type": "L03",
+          "words": ["tochuu"],
+          "jp": "途中",
           "choices": [
             {
-              "id": "kakek (sendiri)",
-              "en": "grandfather"
+              "id": "di tengah jalan",
+              "en": "on the way"
+            },
+            {
+              "id": "ilmiah",
+              "en": "scientific"
             },
             {
               "id": "tokoh utama",
               "en": "main character"
-            },
-            {
-              "id": "novel",
-              "en": "novel"
             }
           ],
           "answer": 0,
-          "key": "three-315-l02"
+          "key": "three-266-l03"
         },
         {
           "kind": "drill",
@@ -1775,19 +1884,7 @@
             "です"
           ],
           "distractors": ["いくとしても"],
-          "key": "three-303-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["gionmatsuri"],
-          "meaning": {
-            "id": "Gion Matsuri",
-            "en": "Gion Festival"
-          },
-          "choices": ["ぎおんまつり", "主人公", "小説"],
-          "answer": 0,
-          "key": "three-314-l04"
+          "key": "three-282-l06"
         },
         {
           "kind": "drill",
@@ -1799,56 +1896,47 @@
             "en": "The floats are not only big but beautiful."
           },
           "tokens": ["やまぼこ", "は", "大きい", "ばかりでなく", "きれい", "です"],
-          "distractors": ["じじつ"],
-          "key": "three-304-l06"
+          "distractors": ["ついに"],
+          "key": "three-283-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yamaboko"],
+          "words": ["shuuchuu"],
           "meaning": {
-            "id": "kereta hias festival",
-            "en": "festival float"
+            "id": "konsentrasi, fokus",
+            "en": "concentration"
           },
-          "choices": ["やまぼこ", "主人公", "日記"],
+          "choices": ["集中", "かがくてき", "小説"],
           "answer": 0,
-          "key": "three-317-l04"
+          "key": "three-291-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["gaikokujinmuke"],
-          "jp": "外国人向け",
-          "choices": [
-            {
-              "id": "untuk orang asing",
-              "en": "aimed at foreigners"
-            },
-            {
-              "id": "tokoh utama",
-              "en": "main character"
-            },
-            {
-              "id": "di tengah jalan",
-              "en": "on the way"
-            }
-          ],
-          "answer": 0,
-          "key": "three-313-l03"
+          "type": "L06",
+          "words": ["adult", "child", "like-na"],
+          "trains": "wa-mochiron",
+          "meaning": {
+            "id": "Orang dewasa sudah pasti, anak-anak pun suka.",
+            "en": "Adults love it, of course, and kids too."
+          },
+          "tokens": ["大人", "はもちろん", "子ども", "も", "好き", "です"],
+          "distractors": ["いくとしても"],
+          "key": "three-284-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kekkonshiki"],
-          "jp": "けっこんしき",
+          "words": ["nesshin"],
+          "jp": "熱心",
           "choices": [
             {
-              "id": "pesta pernikahan",
-              "en": "wedding"
+              "id": "tekun, antusias",
+              "en": "enthusiastic"
             },
             {
-              "id": "tokoh utama",
-              "en": "main character"
+              "id": "ilmiah",
+              "en": "scientific"
             },
             {
               "id": "buku harian",
@@ -1856,7 +1944,63 @@
             }
           ],
           "answer": 0,
-          "key": "three-318-l02"
+          "key": "three-292-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kanzen"],
+          "meaning": {
+            "id": "sempurna, sepenuhnya",
+            "en": "complete, perfect"
+          },
+          "choices": ["かんぜん", "かがくてき", "小説"],
+          "answer": 0,
+          "key": "three-294-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["majime"],
+          "jp": "真面目",
+          "choices": [
+            {
+              "id": "rajin, serius",
+              "en": "diligent, earnest"
+            },
+            {
+              "id": "ilmiah",
+              "en": "scientific"
+            },
+            {
+              "id": "fakta",
+              "en": "fact"
+            }
+          ],
+          "answer": 0,
+          "key": "three-290-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kesshin"],
+          "jp": "決心",
+          "choices": [
+            {
+              "id": "tekad bulat",
+              "en": "determination"
+            },
+            {
+              "id": "ilmiah",
+              "en": "scientific"
+            },
+            {
+              "id": "tokoh utama",
+              "en": "main character"
+            }
+          ],
+          "answer": 0,
+          "key": "three-295-l02"
         }
       ],
       "sessions": [
@@ -1875,15 +2019,16 @@
           "exercises": [
             "s3-carrier-主",
             "s3-match-1-2",
-            "three-236-l02",
-            "three-260-l04",
-            "s3-write-a",
-            "s3-carrier-代",
+            "three-214-l02",
+            "three-238-l04",
             "s3-write-b",
-            "three-237-l06",
-            "three-239-l02",
-            "three-235-l03",
-            "three-240-l06"
+            "three-212-l06",
+            "s3-carrier-代",
+            "three-217-l02",
+            "three-215-l06",
+            "three-243-l04",
+            "three-213-l03",
+            "three-218-l06"
           ]
         },
         {
@@ -1897,32 +2042,32 @@
           ],
           "exercises": [
             "s3-carrier-備",
-            "three-276-l04",
-            "three-291-l02",
+            "three-256-l04",
+            "three-268-l02",
             "s3-carrier-財",
-            "three-263-l06",
-            "three-278-l04",
-            "three-264-l06j",
-            "three-292-l02j",
-            "three-265-l06",
-            "three-280-l04",
-            "three-266-l06",
-            "three-289-l03"
+            "three-244-l06",
+            "three-257-l04",
+            "three-245-l06j",
+            "three-269-l02j",
+            "three-246-l06",
+            "three-258-l04",
+            "three-247-l06",
+            "three-266-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-301-l06",
+            "s3-write-a",
+            "three-282-l06",
             "s3-carrier-期",
-            "three-302-l06",
-            "three-315-l02",
-            "three-303-l06",
-            "three-314-l04",
-            "three-304-l06",
-            "three-317-l04",
-            "three-313-l03",
-            "three-318-l02"
+            "three-283-l06",
+            "three-291-l04",
+            "three-284-l06",
+            "three-292-l02",
+            "three-294-l04",
+            "three-290-l03",
+            "three-295-l02"
           ]
         }
       ]
@@ -1935,92 +2080,6 @@
       },
       "cards": [],
       "exercises": [
-        {
-          "key": "s4-listen-mix",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "to-shitemo",
-              "words": ["tokyo", "iku-toshitemo", "kyoto", "wasuremasen"],
-              "jp": "東京へいくとしても京都を忘れません",
-              "meaning": {
-                "id": "Kalaupun pergi ke Tokyo, saya tidak akan lupa Kyoto.",
-                "en": "Even if I go to Tokyo, I won't forget Kyoto."
-              }
-            },
-            {
-              "pattern": "wo-moto-ni",
-              "words": ["nikki", "shousetsu", "write-masu"],
-              "jp": "日記をもとに小説を書きます",
-              "meaning": {
-                "id": "Saya menulis novel berdasarkan buku harian.",
-                "en": "I'm writing a novel based on my diary."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "to-shitemo",
-                "words": ["tokyo", "iku-toshitemo", "kyoto", "wasuremasen"],
-                "jp": "東京へいくとしても京都を忘れません",
-                "meaning": {
-                  "id": "Kalaupun pergi ke Tokyo, saya tidak akan lupa Kyoto.",
-                  "en": "Even if I go to Tokyo, I won't forget Kyoto."
-                }
-              },
-              {
-                "pattern": "wo-moto-ni",
-                "words": ["nikki", "shousetsu", "write-masu"],
-                "jp": "日記をもとに小説を書きます",
-                "meaning": {
-                  "id": "Saya menulis novel berdasarkan buku harian.",
-                  "en": "I'm writing a novel based on my diary."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to-shitemo",
-                "words": ["rain", "matsuri", "go-masu"],
-                "jp": "雨だとしても祭りに行きます",
-                "meaning": {
-                  "id": "Kalaupun hujan, saya tetap ke festival.",
-                  "en": "Even if it rains, I'm going to the festival."
-                }
-              },
-              {
-                "pattern": "wo-moto-ni",
-                "words": ["nikki", "shousetsu", "write-masu"],
-                "jp": "日記をもとに小説を書きます",
-                "meaning": {
-                  "id": "Saya menulis novel berdasarkan buku harian.",
-                  "en": "I'm writing a novel based on my diary."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to-shitemo",
-                "words": ["hanaretemo", "kokoro", "together"],
-                "jp": "はなれても心は一緒です",
-                "meaning": {
-                  "id": "Meski berpisah, hati kita tetap bersama.",
-                  "en": "Even apart, our hearts are together."
-                }
-              },
-              {
-                "pattern": "to-shitemo",
-                "words": ["tokyo", "iku-toshitemo", "kyoto", "wasuremasen"],
-                "jp": "東京へいくとしても京都を忘れません",
-                "meaning": {
-                  "id": "Kalaupun pergi ke Tokyo, saya tidak akan lupa Kyoto.",
-                  "en": "Even if I go to Tokyo, I won't forget Kyoto."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "s4-write-a",
           "kind": "write",
@@ -2046,92 +2105,6 @@
           "accept": ["^(?:にっき|日記)をもとに(?:しょうせつ|小説)を(?:かきます|書きます)$"],
           "example": "日記をもとに小説を書きます",
           "words": ["nikki", "shousetsu", "write-masu"]
-        },
-        {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "wo-moto-ni",
-              "words": ["jijitsu", "movie", "make-mashita"],
-              "jp": "じじつをもとに映画を作りました",
-              "meaning": {
-                "id": "Film dibuat berdasarkan fakta.",
-                "en": "They made a film based on real events."
-              }
-            },
-            {
-              "pattern": "to-shitemo",
-              "words": ["rain", "matsuri", "go-masu"],
-              "jp": "雨だとしても祭りに行きます",
-              "meaning": {
-                "id": "Kalaupun hujan, saya tetap ke festival.",
-                "en": "Even if it rains, I'm going to the festival."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "wo-moto-ni",
-                "words": ["jijitsu", "movie", "make-mashita"],
-                "jp": "じじつをもとに映画を作りました",
-                "meaning": {
-                  "id": "Film dibuat berdasarkan fakta.",
-                  "en": "They made a film based on real events."
-                }
-              },
-              {
-                "pattern": "to-shitemo",
-                "words": ["rain", "matsuri", "go-masu"],
-                "jp": "雨だとしても祭りに行きます",
-                "meaning": {
-                  "id": "Kalaupun hujan, saya tetap ke festival.",
-                  "en": "Even if it rains, I'm going to the festival."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wo-moto-ni",
-                "words": ["nikki", "shousetsu", "write-masu"],
-                "jp": "日記をもとに小説を書きます",
-                "meaning": {
-                  "id": "Saya menulis novel berdasarkan buku harian.",
-                  "en": "I'm writing a novel based on my diary."
-                }
-              },
-              {
-                "pattern": "to-shitemo",
-                "words": ["rain", "matsuri", "go-masu"],
-                "jp": "雨だとしても祭りに行きます",
-                "meaning": {
-                  "id": "Kalaupun hujan, saya tetap ke festival.",
-                  "en": "Even if it rains, I'm going to the festival."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wo-moto-ni",
-                "words": ["kyoto", "memory-n", "picture-n", "write-masu"],
-                "jp": "京都の思い出をもとに絵を書きます",
-                "meaning": {
-                  "id": "Saya menggambar berdasarkan kenangan Kyoto.",
-                  "en": "I'm drawing based on my Kyoto memories."
-                }
-              },
-              {
-                "pattern": "wo-moto-ni",
-                "words": ["jijitsu", "movie", "make-mashita"],
-                "jp": "じじつをもとに映画を作りました",
-                "meaning": {
-                  "id": "Film dibuat berdasarkan fakta.",
-                  "en": "They made a film based on real events."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "s4-write-a2",
@@ -2160,76 +2133,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["iku-toshitemo", "kokoro", "nikki"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["adult", "child", "like-na"],
-          "trains": "wa-mochiron",
-          "meaning": {
-            "id": "Orang dewasa sudah pasti, anak-anak pun suka.",
-            "en": "Adults love it, of course, and kids too."
-          },
-          "tokens": ["大人", "はもちろん", "子ども", "も", "好き", "です"],
-          "distractors": ["いくとしても"],
-          "key": "four-340-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kodomomuke"],
-          "jp": "子ども向け",
-          "choices": [
-            {
-              "id": "untuk anak-anak",
-              "en": "for children"
-            },
-            {
-              "id": "tokoh utama",
-              "en": "main character"
-            },
-            {
-              "id": "buku harian",
-              "en": "diary"
-            }
-          ],
-          "answer": 0,
-          "key": "four-341-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["nishikiichiba"],
-          "jp": "にしきいちば",
-          "choices": [
-            {
-              "id": "Pasar Nishiki",
-              "en": "Nishiki Market"
-            },
-            {
-              "id": "tokoh utama",
-              "en": "main character"
-            },
-            {
-              "id": "novel",
-              "en": "novel"
-            }
-          ],
-          "answer": 0,
-          "key": "four-342-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["chounin"],
-          "meaning": {
-            "id": "warga kota",
-            "en": "townspeople"
-          },
-          "choices": ["町人", "主人公", "小説"],
-          "answer": 0,
-          "key": "four-365-l04"
+          "words": ["shujinkou", "jijitsu", "youyaku", "kagakuteki"]
         },
         {
           "kind": "drill",
@@ -2252,25 +2156,47 @@
             "暑い",
             "です"
           ],
-          "distractors": ["じじつ"],
+          "distractors": ["ついに"],
           "alternatives": [
             ["引いている", "人", "はもちろん", "見る", "人", "も", "やまぼこ", "を", "暑い", "です"]
           ],
-          "key": "four-343-l06"
+          "key": "four-314-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ichiba"],
-          "jp": "市場",
+          "words": ["nesshin"],
+          "jp": "熱心",
           "choices": [
             {
-              "id": "pasar",
-              "en": "market"
+              "id": "tekun, antusias",
+              "en": "enthusiastic"
             },
             {
-              "id": "tokoh utama",
-              "en": "main character"
+              "id": "ilmiah",
+              "en": "scientific"
+            },
+            {
+              "id": "buku harian",
+              "en": "diary"
+            }
+          ],
+          "answer": 0,
+          "key": "four-315-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["koukai-regret"],
+          "jp": "こうかい",
+          "choices": [
+            {
+              "id": "penyesalan",
+              "en": "regret"
+            },
+            {
+              "id": "ilmiah",
+              "en": "scientific"
             },
             {
               "id": "novel",
@@ -2278,66 +2204,19 @@
             }
           ],
           "answer": 0,
-          "key": "four-344-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["gaikokujinmuke"],
-          "jp": "外国人向け",
-          "choices": [
-            {
-              "id": "untuk orang asing",
-              "en": "aimed at foreigners"
-            },
-            {
-              "id": "tokoh utama",
-              "en": "main character"
-            },
-            {
-              "id": "di tengah jalan",
-              "en": "on the way"
-            }
-          ],
-          "answer": 0,
-          "key": "four-345-l02"
+          "key": "four-316-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["dentou"],
+          "words": ["sekkyokuteki"],
           "meaning": {
-            "id": "tradisi",
-            "en": "tradition"
+            "id": "aktif, proaktif",
+            "en": "proactive, positive"
           },
-          "choices": ["伝統", "主人公", "小説"],
+          "choices": ["せっきょくてき", "かがくてき", "主人公"],
           "answer": 0,
-          "key": "four-369-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["dentou", "new", "bunka", "taisetsu"],
-          "trains": "bakari-de-naku",
-          "meaning": {
-            "id": "Bukan hanya tradisi, budaya baru juga penting.",
-            "en": "Not only tradition but new culture matters too."
-          },
-          "tokens": ["伝統", "ばかりでなく", "新しい", "文化", "も", "大切", "です"],
-          "distractors": ["小説"],
-          "key": "four-372-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kanko"],
-          "meaning": {
-            "id": "wisata",
-            "en": "sightseeing"
-          },
-          "choices": ["観光", "主人公", "日記"],
-          "answer": 0,
-          "key": "four-373-l04"
+          "key": "four-336-l04"
         },
         {
           "kind": "drill",
@@ -2350,33 +2229,43 @@
           },
           "tokens": ["仕事", "が", "多くて", "疲れ気味", "です"],
           "distractors": ["心"],
-          "key": "four-374-l06"
+          "key": "four-317-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["hikiteiru"],
-          "meaning": {
-            "id": "sedang menarik",
-            "en": "is pulling"
-          },
-          "choices": ["引いている", "主人公", "小説"],
-          "answer": 0,
-          "key": "four-375-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kodomomuke"],
-          "jp": "子ども向け",
+          "type": "L03",
+          "words": ["kesshin"],
+          "jp": "決心",
           "choices": [
             {
-              "id": "untuk anak-anak",
-              "en": "for children"
+              "id": "tekad bulat",
+              "en": "determination"
+            },
+            {
+              "id": "ilmiah",
+              "en": "scientific"
             },
             {
               "id": "tokoh utama",
               "en": "main character"
+            }
+          ],
+          "answer": 0,
+          "key": "four-318-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yatto"],
+          "jp": "やっと",
+          "choices": [
+            {
+              "id": "akhirnya (lega)",
+              "en": "at last, finally"
+            },
+            {
+              "id": "ilmiah",
+              "en": "scientific"
             },
             {
               "id": "buku harian",
@@ -2384,7 +2273,19 @@
             }
           ],
           "answer": 0,
-          "key": "four-387-l02"
+          "key": "four-319-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shoukyokuteki"],
+          "meaning": {
+            "id": "pasif",
+            "en": "passive"
+          },
+          "choices": ["しょうきょくてき", "かがくてき", "主人公"],
+          "answer": 0,
+          "key": "four-340-l04"
         },
         {
           "kind": "drill",
@@ -2397,19 +2298,122 @@
           },
           "tokens": ["寝不足", "のせいか", "頭", "が", "痛い", "です"],
           "distractors": ["心"],
-          "key": "four-376-l06"
+          "key": "four-346-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tsukaregimi"],
+          "words": ["chanto"],
           "meaning": {
-            "id": "agak capek",
-            "en": "a bit tired"
+            "id": "dengan benar, rapi",
+            "en": "properly"
           },
-          "choices": ["疲れ気味", "主人公", "じじつ"],
+          "choices": ["ちゃんと", "かがくてき", "主人公"],
           "answer": 0,
-          "key": "four-377-l04"
+          "key": "four-347-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["katsuyou"],
+          "jp": "活用",
+          "choices": [
+            {
+              "id": "pemanfaatan optimal",
+              "en": "practical use"
+            },
+            {
+              "id": "ilmiah",
+              "en": "scientific"
+            },
+            {
+              "id": "novel",
+              "en": "novel"
+            }
+          ],
+          "answer": 0,
+          "key": "four-360-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["work-n", "okuregimi"],
+          "trains": "gimi",
+          "meaning": {
+            "id": "Pekerjaannya agak terlambat.",
+            "en": "Work is running a bit behind."
+          },
+          "tokens": ["仕事", "が", "遅れ気味", "です"],
+          "distractors": ["心"],
+          "key": "four-348-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shinken"],
+          "meaning": {
+            "id": "sungguh-sungguh",
+            "en": "earnest, serious"
+          },
+          "choices": ["しんけん", "かがくてき", "日記"],
+          "answer": 0,
+          "key": "four-349-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yuuki"],
+          "jp": "ゆうき",
+          "choices": ["ゆうき", "かがくてき", "ようやく"],
+          "answer": 0,
+          "key": "four-361-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sweet", "thing-n", "ha", "painful"],
+          "trains": "sei-ka",
+          "meaning": {
+            "id": "Mungkin karena makanan manis, gigi saya sakit.",
+            "en": "Maybe because of sweet food, my tooth hurts."
+          },
+          "tokens": ["甘い", "物", "のせいか", "歯", "が", "痛い", "です"],
+          "distractors": ["ゆうき"],
+          "key": "four-350-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["koukoku"],
+          "meaning": {
+            "id": "iklan",
+            "en": "advertisement"
+          },
+          "choices": ["広告", "かがくてき", "じじつ"],
+          "answer": 0,
+          "key": "four-351-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["koukai-regret"],
+          "jp": "こうかい",
+          "choices": [
+            {
+              "id": "penyesalan",
+              "en": "regret"
+            },
+            {
+              "id": "ilmiah",
+              "en": "scientific"
+            },
+            {
+              "id": "novel",
+              "en": "novel"
+            }
+          ],
+          "answer": 0,
+          "key": "four-358-l03"
         }
       ],
       "sessions": [
@@ -2418,31 +2422,31 @@
           "exercises": [
             "s4-write-a",
             "s4-match-1",
-            "four-340-l06",
-            "four-341-l03",
-            "four-342-l02",
-            "four-365-l04",
+            "four-314-l06",
+            "four-315-l03",
+            "four-316-l02",
+            "four-336-l04",
             "s4-write-b",
-            "four-343-l06",
-            "four-344-l03",
+            "four-317-l06",
+            "four-318-l03",
             "s4-write-b2",
-            "four-345-l02",
-            "four-369-l04"
+            "four-319-l02",
+            "four-340-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
             "s4-write-a2",
-            "four-372-l06",
-            "four-373-l04",
-            "four-374-l06",
-            "four-375-l04",
-            "four-387-l02",
-            "s4-read-mix",
-            "four-376-l06",
-            "four-377-l04"
+            "four-346-l06",
+            "four-347-l04",
+            "four-360-l02",
+            "four-348-l06",
+            "four-349-l04",
+            "four-361-l02j",
+            "four-350-l06",
+            "four-351-l04",
+            "four-358-l03"
           ]
         }
       ]
@@ -2487,193 +2491,79 @@
             "id": "Katakan: saya menggambar berdasarkan kenangan Kyoto.",
             "en": "Say: I'm drawing based on my Kyoto memories."
           },
-          "accept": [
-            "^(?:きょうと|京都)の(?:おもいで|思い出)をもとに(?:え|絵)を(?:かきます|書きます)$"
-          ],
-          "example": "京都の思い出をもとに絵を書きます",
-          "words": ["kyoto", "memory-n", "picture-n", "write-masu"]
-        },
-        {
-          "key": "palm-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "to-shitemo",
-              "words": ["tokyo", "iku-toshitemo", "kyoto", "wasuremasen"],
-              "jp": "東京へいくとしても京都を忘れません",
-              "meaning": {
-                "id": "Kalaupun pergi ke Tokyo, saya tidak akan lupa Kyoto.",
-                "en": "Even if I go to Tokyo, I won't forget Kyoto."
-              }
-            },
-            {
-              "pattern": "wo-moto-ni",
-              "words": ["jijitsu", "movie", "make-mashita"],
-              "jp": "じじつをもとに映画を作りました",
-              "meaning": {
-                "id": "Film dibuat berdasarkan fakta.",
-                "en": "They made a film based on real events."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "to-shitemo",
-                "words": ["tokyo", "iku-toshitemo", "kyoto", "wasuremasen"],
-                "jp": "東京へいくとしても京都を忘れません",
-                "meaning": {
-                  "id": "Kalaupun pergi ke Tokyo, saya tidak akan lupa Kyoto.",
-                  "en": "Even if I go to Tokyo, I won't forget Kyoto."
-                }
-              },
-              {
-                "pattern": "wo-moto-ni",
-                "words": ["jijitsu", "movie", "make-mashita"],
-                "jp": "じじつをもとに映画を作りました",
-                "meaning": {
-                  "id": "Film dibuat berdasarkan fakta.",
-                  "en": "They made a film based on real events."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wo-moto-ni",
-                "words": ["nikki", "shousetsu", "write-masu"],
-                "jp": "日記をもとに小説を書きます",
-                "meaning": {
-                  "id": "Saya menulis novel berdasarkan buku harian.",
-                  "en": "I'm writing a novel based on my diary."
-                }
-              },
-              {
-                "pattern": "wo-moto-ni",
-                "words": ["jijitsu", "movie", "make-mashita"],
-                "jp": "じじつをもとに映画を作りました",
-                "meaning": {
-                  "id": "Film dibuat berdasarkan fakta.",
-                  "en": "They made a film based on real events."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to-shitemo",
-                "words": ["rain", "matsuri", "go-masu"],
-                "jp": "雨だとしても祭りに行きます",
-                "meaning": {
-                  "id": "Kalaupun hujan, saya tetap ke festival.",
-                  "en": "Even if it rains, I'm going to the festival."
-                }
-              },
-              {
-                "pattern": "to-shitemo",
-                "words": ["tokyo", "iku-toshitemo", "kyoto", "wasuremasen"],
-                "jp": "東京へいくとしても京都を忘れません",
-                "meaning": {
-                  "id": "Kalaupun pergi ke Tokyo, saya tidak akan lupa Kyoto.",
-                  "en": "Even if I go to Tokyo, I won't forget Kyoto."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["work-n", "okuregimi"],
-          "trains": "gimi",
-          "meaning": {
-            "id": "Pekerjaannya agak terlambat.",
-            "en": "Work is running a bit behind."
-          },
-          "tokens": ["仕事", "が", "遅れ気味", "です"],
-          "distractors": ["心"],
-          "key": "palm-398-l06"
+          "accept": ["^(?:きょうと|京都)の(?:おもいで|思い出)をもとに(?:え|絵)をかきます$"],
+          "example": "京都の思い出をもとに絵をかきます",
+          "words": ["kyoto", "memory-n", "picture-n"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shouhin"],
-          "jp": "商品",
+          "words": ["yatto"],
+          "jp": "やっと",
           "choices": [
             {
-              "id": "barang dagangan",
-              "en": "goods"
+              "id": "akhirnya (lega)",
+              "en": "at last, finally"
             },
             {
-              "id": "tokoh utama",
-              "en": "main character"
+              "id": "ilmiah",
+              "en": "scientific"
             },
             {
-              "id": "hati",
-              "en": "heart"
+              "id": "buku harian",
+              "en": "diary"
             }
           ],
           "answer": 0,
-          "key": "palm-401-l03"
+          "key": "palm-381-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["okuregimi"],
+          "words": ["kekkou"],
           "meaning": {
-            "id": "agak terlambat",
-            "en": "running a bit behind"
+            "id": "lumayan, cukup",
+            "en": "quite"
           },
-          "choices": ["遅れ気味", "主人公", "心"],
+          "choices": ["けっこう", "かがくてき", "ようやく"],
           "answer": 0,
-          "key": "palm-402-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sweet", "thing-n", "ha", "painful"],
-          "trains": "sei-ka",
-          "meaning": {
-            "id": "Mungkin karena makanan manis, gigi saya sakit.",
-            "en": "Maybe because of sweet food, my tooth hurts."
-          },
-          "tokens": ["甘い", "物", "のせいか", "歯", "が", "痛い", "です"],
-          "distractors": ["小説"],
-          "key": "palm-399-l06"
+          "key": "palm-382-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["ichiba"],
-          "jp": "市場",
+          "words": ["seiton"],
+          "jp": "せいとん",
           "choices": [
             {
-              "id": "pasar",
-              "en": "market"
+              "id": "kerapian",
+              "en": "tidiness"
             },
             {
-              "id": "tokoh utama",
-              "en": "main character"
+              "id": "ilmiah",
+              "en": "scientific"
             },
             {
-              "id": "novel",
-              "en": "novel"
+              "id": "fakta",
+              "en": "fact"
             }
           ],
           "answer": 0,
-          "key": "palm-403-l02"
+          "key": "palm-383-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["gionmatsuri"],
-          "jp": "ぎおんまつり",
+          "words": ["katsuyou"],
+          "jp": "活用",
           "choices": [
             {
-              "id": "Gion Matsuri",
-              "en": "Gion Festival"
+              "id": "pemanfaatan optimal",
+              "en": "practical use"
             },
             {
-              "id": "tokoh utama",
-              "en": "main character"
+              "id": "ilmiah",
+              "en": "scientific"
             },
             {
               "id": "novel",
@@ -2681,33 +2571,84 @@
             }
           ],
           "answer": 0,
-          "key": "palm-405-l03"
+          "key": "palm-385-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tsuini"],
+          "jp": "ついに",
+          "choices": ["ついに", "かがくてき", "日記"],
+          "answer": 0,
+          "key": "palm-384-l02j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["futorigimi"],
+          "words": ["setsuyaku"],
           "meaning": {
-            "id": "agak gemuk",
-            "en": "putting on weight"
+            "id": "penghematan",
+            "en": "saving, thrift"
           },
-          "choices": ["太り気味", "主人公", "途中"],
+          "choices": ["節約", "かがくてき", "日記"],
           "answer": 0,
-          "key": "palm-406-l04"
+          "key": "palm-386-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["wagashi", "like-na", "futorigimi"],
-          "trains": "gimi",
+          "type": "L02",
+          "words": ["shikkari"],
+          "jp": "しっかり",
+          "choices": [
+            {
+              "id": "dengan kuat, mantap",
+              "en": "firmly, properly"
+            },
+            {
+              "id": "ilmiah",
+              "en": "scientific"
+            },
+            {
+              "id": "tokoh utama",
+              "en": "main character"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-387-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["seiton"],
+          "jp": "せいとん",
+          "choices": [
+            {
+              "id": "kerapian",
+              "en": "tidiness"
+            },
+            {
+              "id": "ilmiah",
+              "en": "scientific"
+            },
+            {
+              "id": "fakta",
+              "en": "fact"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-389-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["muda"],
           "meaning": {
-            "id": "Saya suka kue Jepang, jadi agak gemuk.",
-            "en": "I love Japanese sweets, so I'm putting on a bit of weight."
+            "id": "sia-sia, boros",
+            "en": "waste, futile"
           },
-          "tokens": ["和菓子", "が", "好き", "で", "太り気味", "です"],
-          "distractors": ["いくとしても"],
-          "alternatives": [["好き", "で", "和菓子", "が", "太り気味", "です"]],
-          "key": "palm-400-l06"
+          "choices": ["むだ", "かがくてき", "ようやく"],
+          "answer": 0,
+          "key": "palm-390-l04"
         }
       ],
       "sessions": [
@@ -2715,17 +2656,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-398-l06",
-            "palm-401-l03",
-            "palm-402-l04",
+            "palm-381-l03",
+            "palm-382-l04",
+            "palm-383-l02",
             "palm-write-b",
-            "palm-399-l06",
-            "palm-403-l02",
-            "palm-405-l03",
+            "palm-385-l03",
+            "palm-384-l02j",
+            "palm-386-l04",
             "palm-write-b2",
-            "palm-406-l04",
-            "palm-400-l06"
+            "palm-387-l02",
+            "palm-389-l03",
+            "palm-390-l04"
           ]
         }
       ]
@@ -2743,12 +2684,12 @@
           "kind": "write",
           "target": "to-shitemo",
           "prompt": {
-            "id": "Katakan: meski berpisah, hati kita tetap bersama.",
-            "en": "Say: even apart, our hearts are together."
+            "id": "Katakan: kalaupun berpisah jauh, hati kita tetap bersama.",
+            "en": "Say: even if we live far apart, our hearts are together."
           },
-          "accept": ["^(?:はなれても|離れても)(?:こころ|心)は(?:いっしょ|一緒)です$"],
-          "example": "はなれても心は一緒です",
-          "words": ["hanaretemo", "kokoro", "together"]
+          "accept": ["^(?:とおく|遠く)にはなれるとしても(?:こころ|心)は(?:いっしょ|一緒)です$"],
+          "example": "遠くにはなれるとしても、心は一緒です",
+          "words": ["tooku", "kokoro", "together"]
         },
         {
           "key": "rev-write-b",
@@ -2758,11 +2699,9 @@
             "id": "Katakan: saya menggambar berdasarkan kenangan Kyoto.",
             "en": "Say: I'm drawing based on my Kyoto memories."
           },
-          "accept": [
-            "^(?:きょうと|京都)の(?:おもいで|思い出)をもとに(?:え|絵)を(?:かきます|書きます)$"
-          ],
-          "example": "京都の思い出をもとに絵を書きます",
-          "words": ["kyoto", "memory-n", "picture-n", "write-masu"]
+          "accept": ["^(?:きょうと|京都)の(?:おもいで|思い出)をもとに(?:え|絵)をかきます$"],
+          "example": "京都の思い出をもとに絵をかきます",
+          "words": ["kyoto", "memory-n", "picture-n"]
         },
         {
           "key": "rev-write-a2",
@@ -2791,190 +2730,33 @@
           "words": ["nikki", "shousetsu", "write-masu"]
         },
         {
-          "key": "rev-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "wo-moto-ni",
-              "words": ["nikki", "shousetsu", "write-masu"],
-              "jp": "日記をもとに小説を書きます",
-              "meaning": {
-                "id": "Saya menulis novel berdasarkan buku harian.",
-                "en": "I'm writing a novel based on my diary."
-              }
-            },
-            {
-              "pattern": "to-shitemo",
-              "words": ["expensive", "kinen", "buy-masu"],
-              "jp": "高いとしても記念に買います",
-              "meaning": {
-                "id": "Kalaupun mahal, saya beli untuk kenangan.",
-                "en": "Even if it's pricey, I'll buy it as a keepsake."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "wo-moto-ni",
-                "words": ["nikki", "shousetsu", "write-masu"],
-                "jp": "日記をもとに小説を書きます",
-                "meaning": {
-                  "id": "Saya menulis novel berdasarkan buku harian.",
-                  "en": "I'm writing a novel based on my diary."
-                }
-              },
-              {
-                "pattern": "to-shitemo",
-                "words": ["expensive", "kinen", "buy-masu"],
-                "jp": "高いとしても記念に買います",
-                "meaning": {
-                  "id": "Kalaupun mahal, saya beli untuk kenangan.",
-                  "en": "Even if it's pricey, I'll buy it as a keepsake."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to-shitemo",
-                "words": ["tokyo", "iku-toshitemo", "kyoto", "wasuremasen"],
-                "jp": "東京へいくとしても京都を忘れません",
-                "meaning": {
-                  "id": "Kalaupun pergi ke Tokyo, saya tidak akan lupa Kyoto.",
-                  "en": "Even if I go to Tokyo, I won't forget Kyoto."
-                }
-              },
-              {
-                "pattern": "to-shitemo",
-                "words": ["expensive", "kinen", "buy-masu"],
-                "jp": "高いとしても記念に買います",
-                "meaning": {
-                  "id": "Kalaupun mahal, saya beli untuk kenangan.",
-                  "en": "Even if it's pricey, I'll buy it as a keepsake."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wo-moto-ni",
-                "words": ["jijitsu", "movie", "make-mashita"],
-                "jp": "じじつをもとに映画を作りました",
-                "meaning": {
-                  "id": "Film dibuat berdasarkan fakta.",
-                  "en": "They made a film based on real events."
-                }
-              },
-              {
-                "pattern": "wo-moto-ni",
-                "words": ["nikki", "shousetsu", "write-masu"],
-                "jp": "日記をもとに小説を書きます",
-                "meaning": {
-                  "id": "Saya menulis novel berdasarkan buku harian.",
-                  "en": "I'm writing a novel based on my diary."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["iku-toshitemo", "kokoro", "nikki", "shousetsu", "shujinkou", "jijitsu"]
+          "words": ["iku-toshitemo", "kokoro", "kesshite", "yuuki"]
         },
         {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kubi"],
-          "meaning": {
-            "id": "leher",
-            "en": "neck"
-          },
-          "choices": ["首", "主人公", "じじつ"],
-          "answer": 0,
-          "key": "review-431-l04"
+          "key": "rev-match-2",
+          "kind": "match",
+          "words": ["tsuini", "akogare", "nikki", "shousetsu"]
         },
         {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["expensive", "kinen", "buy-masu"],
-          "trains": "to-shitemo",
-          "meaning": {
-            "id": "Kalaupun mahal, saya beli untuk kenangan.",
-            "en": "Even if it's pricey, I'll buy it as a keepsake."
-          },
-          "tokens": ["高い", "としても", "記念", "に", "買います"],
-          "distractors": ["小説"],
-          "key": "review-438-l06"
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["shujinkou", "jijitsu", "youyaku", "kagakuteki"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shouhin"],
-          "jp": "商品",
+          "words": ["shuuchuu"],
+          "jp": "集中",
           "choices": [
             {
-              "id": "barang dagangan",
-              "en": "goods"
+              "id": "konsentrasi, fokus",
+              "en": "concentration"
             },
             {
-              "id": "tokoh utama",
-              "en": "main character"
-            },
-            {
-              "id": "hati",
-              "en": "heart"
-            }
-          ],
-          "answer": 0,
-          "key": "review-433-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nebusoku"],
-          "meaning": {
-            "id": "kurang tidur",
-            "en": "lack of sleep"
-          },
-          "choices": ["寝不足", "主人公", "小説"],
-          "answer": 0,
-          "key": "review-435-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["yamaboko"],
-          "jp": "やまぼこ",
-          "choices": [
-            {
-              "id": "kereta hias festival",
-              "en": "festival float"
-            },
-            {
-              "id": "tokoh utama",
-              "en": "main character"
-            },
-            {
-              "id": "buku harian",
-              "en": "diary"
-            }
-          ],
-          "answer": 0,
-          "key": "review-432-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["gionmatsuri"],
-          "jp": "ぎおんまつり",
-          "choices": [
-            {
-              "id": "Gion Matsuri",
-              "en": "Gion Festival"
-            },
-            {
-              "id": "tokoh utama",
-              "en": "main character"
+              "id": "ilmiah",
+              "en": "scientific"
             },
             {
               "id": "novel",
@@ -2982,33 +2764,21 @@
             }
           ],
           "answer": 0,
-          "key": "review-437-l02"
+          "key": "review-419-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["ha"],
-          "meaning": {
-            "id": "gigi",
-            "en": "tooth"
-          },
-          "choices": ["歯", "主人公", "途中"],
-          "answer": 0,
-          "key": "review-439-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["chounin"],
-          "jp": "町人",
+          "type": "L02",
+          "words": ["kanzen"],
+          "jp": "かんぜん",
           "choices": [
             {
-              "id": "warga kota",
-              "en": "townspeople"
+              "id": "sempurna, sepenuhnya",
+              "en": "complete, perfect"
             },
             {
-              "id": "tokoh utama",
-              "en": "main character"
+              "id": "ilmiah",
+              "en": "scientific"
             },
             {
               "id": "novel",
@@ -3016,7 +2786,63 @@
             }
           ],
           "answer": 0,
-          "key": "review-436-l03"
+          "key": "review-422-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shikkari"],
+          "jp": "しっかり",
+          "choices": [
+            {
+              "id": "dengan kuat, mantap",
+              "en": "firmly, properly"
+            },
+            {
+              "id": "ilmiah",
+              "en": "scientific"
+            },
+            {
+              "id": "tokoh utama",
+              "en": "main character"
+            }
+          ],
+          "answer": 0,
+          "key": "review-418-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["mottainai"],
+          "meaning": {
+            "id": "sayang sekali, mubazir",
+            "en": "wasteful, a shame"
+          },
+          "choices": ["もったいない", "かがくてき", "日記"],
+          "answer": 0,
+          "key": "review-423-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sekkyokuteki"],
+          "jp": "せっきょくてき",
+          "choices": [
+            {
+              "id": "aktif, proaktif",
+              "en": "proactive, positive"
+            },
+            {
+              "id": "ilmiah",
+              "en": "scientific"
+            },
+            {
+              "id": "tokoh utama",
+              "en": "main character"
+            }
+          ],
+          "answer": 0,
+          "key": "review-425-l02"
         }
       ],
       "sessions": [
@@ -3024,19 +2850,17 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-listen",
             "rev-match-1",
-            "review-431-l04",
-            "review-438-l06",
+            "review-419-l02",
             "rev-write-b",
-            "review-433-l02",
-            "review-435-l04",
+            "rev-match-2",
+            "review-422-l02",
             "rev-write-a2",
-            "review-432-l03",
-            "review-437-l02",
+            "rev-match-3",
+            "review-418-l03",
             "rev-write-b2",
-            "review-439-l04",
-            "review-436-l03"
+            "review-423-l04",
+            "review-425-l02"
           ]
         }
       ]

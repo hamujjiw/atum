@@ -53,7 +53,7 @@ BOOK = Book(
             examples=[
                 '道で雨に降られました',
                 'まんいんでんしゃで人にあしをふまれました',
-                'まんいんでんしゃでおされました、ひどいです',
+                'まんいんでんしゃでおされました。ひどいです',
             ],
             body='Keunikan bahasa Jepang adalah *pasif merugikan* (めいわく) untuk menceritakan kejadian sial yang '
                  'mengganggumu — bahkan dengan kata kerja intransitif seperti hujan (*雨に降られました* = "kehujanan"). '

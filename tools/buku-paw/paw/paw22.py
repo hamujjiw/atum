@@ -48,19 +48,19 @@ BOOK = Book(
     kanji_words={},
     dialog={
         'title': 'Cerita perjalanan kemarin',
-        'intro': 'Rina menceritakan kegiatannya kemarin saat berwisata kepada Tanaka.',
+        'intro': 'Rina dan Tanaka saling bercerita tentang kegiatan perjalanan dan makan kemarin.',
         'lines': [
             ('Rina', 'きのう空港に行きました'),
-            ('Tanaka', 'ひこうきでにほんに行きます'),
             ('Rina', 'ホテルにとまりました'),
-            ('Rina', 'きのうラーメンを食べました'),
+            ('Tanaka', 'きのうラーメンを食べました'),
             ('Rina', 'おみやげを買いました'),
             ('Tanaka', 'カレーを作りました'),
+            ('Rina', 'いっしょに食べましょう'),
         ],
         'questions': [
             ask('Ke mana Rina pergi kemarin dan di mana ia menginap?', 'Rina pergi ke bandara (空港) dan menginap di hotel (ホテル).'),
-            ask('Apa yang dimakan dan dibeli Rina?', 'Rina makan ramen (ラーメン) dan membeli oleh-oleh (おみやげ).'),
-            ask('Apa yang sudah dibuat Tanaka?', 'Tanaka sudah membuat kari (カレーを作りました).'),
+            ask('Apa yang dibeli Rina?', 'Rina membeli oleh-oleh (おみやげ).'),
+            ask('Apa yang dimakan dan dibuat Tanaka?', 'Tanaka makan ramen (ラーメン) dan membuat kari (カレーを作りました).'),
         ],
     },
     culture=[

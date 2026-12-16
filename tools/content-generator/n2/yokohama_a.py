@@ -23,7 +23,7 @@ def s1(kanji):
         W('wangan', 'わんがん', 'tepi teluk', 'bayfront', '湾岸'),
         W('boueki', 'ぼうえき', 'perdagangan', 'trade', '貿易'),
         W('keiyaku', 'けいやく', 'kontrak', 'contract', '契約'),
-        W('koukai', 'こうかい', 'pelayaran', 'voyage', '航海'),
+        W('koukai', 'こうかい', 'pelayaran', 'voyage', '航海', new_sense=True),
         W('shukuhaku', 'しゅくはく', 'penginapan', 'lodging', '宿泊'),
         W('nagameru', 'ながめる', 'memandang', 'to gaze at', '眺める'),
         W('toudai', 'とうだい', 'mercusuar', 'lighthouse', '灯台'),
@@ -83,7 +83,6 @@ def s2(kanji):
         W('shokuzai', 'しょくざい', 'bahan masakan', 'ingredients', '食材'),
         W('chouri', 'ちょうり', 'pengolahan masakan', 'cooking, preparation', '調理'),
         W('ryouriya', 'りょうりや', 'kedai masakan', 'eatery', '料理屋'),
-        W('chuumoku', 'ちゅうもく', 'perhatian publik', 'attention, spotlight', '注目'),
     ], kanji)
     s.pat('wo-towazu', 'Nをとわず',
           ('Pakai Nをとわず untuk bilang sesuatu berlaku tanpa memandang perbedaan N.',
@@ -91,7 +90,7 @@ def s2(kanji):
           ('Pakai をとわず sesudah kata benda untuk arti "tanpa memandang …"',
            'Use をとわず after a noun to mean "regardless of …"'),
           ('Tanpa memandang', 'Regardless of'),
-          ['chuukagai', 'nikuman', 'chuumoku'], [
+          ['chuukagai', 'nikuman'], [
               ('{chuukagai}は{tenki}をとわず{kankoukyaku}が{many-a}です', 'Pecinan ramai turis tanpa memandang cuaca.', 'Chinatown has many tourists regardless of weather.'),
               ('{nikuman}は{country}をとわず{like-na}な{person}が{many-a}です', 'Bakpao daging disukai orang tanpa memandang negara.', 'People love steamed buns regardless of country.'),
               ('{yokohama}の{chuukagai}は{hi-day}をとわず{lively}です', 'Pecinan Yokohama ramai tanpa memandang harinya.', 'Yokohama Chinatown is lively regardless of the day.'),
@@ -193,7 +192,6 @@ def s4(kanji):
         W('keiei', 'けいえい', 'manajemen usaha', 'business management', '経営'),
         W('torihiki', 'とりひき', 'transaksi bisnis', 'business transaction', '取引'),
         W('senryoku', 'せんりょく', 'tenaga andalan', 'key strength', '戦力'),
-        W('kaiketsu', 'かいけつ', 'penyelesaian', 'solution, resolution', '解決'),
     ], kanji)
     s.pat('ni-tsukete', '〜につけて',
           ('Pakai 〜につけて untuk bilang setiap kali melakukan/melihat sesuatu, perasaan tertentu selalu muncul.',
@@ -227,7 +225,7 @@ def s4(kanji):
           ('Pakai をふまえて sesudah kata benda untuk arti "dengan mempertimbangkan …"',
            'Use をふまえて after a noun to mean "based on / taking … into account"'),
           ('Mempertimbangkan', 'Taking into account'),
-          ['rieki', 'torihiki', 'senryoku', 'kaiketsu'], [
+          ['rieki', 'torihiki', 'senryoku'], [
               ('{shippai}の{experience}をふまえて、{new}{keikaku}を{make-mashita}', 'Mempertimbangkan kegagalan, kami buat rencana baru.', 'Taking failure into account, we made a new plan.'),
               ('{torihiki}の{kekka}をふまえて、{hanbai}の{riyuu}を{kangaemasu}', 'Berdasarkan hasil transaksi, saya pikirkan penjualan.', 'Based on transaction results, I review sales.'),
               ('{sonshitsu}をふまえて、{kaiketsu}の{keikaku}をきめました', 'Mempertimbangkan rugi, kami buat rencana solusi.', 'Taking the loss into account, we set a solution.'),
@@ -247,7 +245,6 @@ def s5(kanji):
         W('togeru', 'とげる', 'menuntaskan', 'to accomplish', '遂げる'),
         W('seiseki', 'せいせき', 'prestasi, nilai', 'results, grades', '成績'),
         W('tassei', 'たっせい', 'pencapaian', 'achievement', '達成'),
-        W('seichou', 'せいちょう', 'pertumbuhan', 'growth', '成長'),
         W('jisseki', 'じっせき', 'rekam jejak', 'track record', '実績'),
     ], kanji)
     s.pat('ni-motozuite', 'Nにもとづいて',
@@ -282,7 +279,7 @@ def s5(kanji):
           ('Pakai にして sesudah kata benda untuk arti "pada tahap / sekaligus sebagai …"',
            'Use にして after a noun to mean "at the age of / both … and …"'),
           ('Pada tahap / sekaligus', 'At / both'),
-          ['togeru', 'tassei', 'seichou'], [
+          ['togeru', 'tassei'], [
               ('{kare}は{student}にして、{ookina}{seichou}を{togeru}ことができました', 'Masih mahasiswa, dia mencapai pertumbuhan besar.', 'Still a student, he achieved great growth.'),
               ('{yokohama}は{boueki}の{town}にして、{geijutsu}の{town}でもあります', 'Yokohama kota perdagangan sekaligus kota seni.', 'Yokohama is both a trade city and an art city.'),
               ('{kare}は{teacher}にして、{famous}な{sakkyoku}の{person}です', 'Dia seorang guru sekaligus penggubah lagu terkenal.', 'He is both a teacher and a famous composer.'),
@@ -303,7 +300,6 @@ def s6(kanji):
         W('kakuritsu', 'かくりつ', 'probabilitas, peluang', 'probability', '確率'),
         W('kawase', 'かわせ', 'kurs valuta asing', 'exchange rate'),
         W('shikin', 'しきん', 'dana, modal', 'funds, capital', '資金'),
-        W('setsuyaku', 'せつやく', 'penghematan', 'saving, thrift'),
     ], kanji)
     s.pat('to-iu-mono-da', '〜というものだ',
           ('Pakai 〜というものだ untuk menyimpulkan sifat umum atau "memang begitulah yang disebut …".',
@@ -337,7 +333,7 @@ def s6(kanji):
           ('Pakai ものがある sesudah kata sifat/kerja untuk arti "ada sesuatu yang terasa …"',
            'Use ものがある after an adjective or verb to mean "there is something deeply …"'),
           ('Terasa mendalam', 'Something deeply felt'),
-          ['koukan', 'kakuritsu', 'setsuyaku'], [
+          ['koukan', 'kakuritsu'], [
               ('{kare}の{doryoku}には{kandou}させるものがあります', 'Dalam usahanya ada sesuatu yang sungguh haru.', 'There is something truly moving in his effort.'),
               ('{boueki}の{rekishi}には{chuumoku}すべきものがあります', 'Dalam sejarah dagang ada hal yang patut disorot.', 'There is something noteworthy in trade history.'),
               ('{koukan}の{kakuritsu}には{kangaeru-v}べきものがあります', 'Dalam peluang tukar ada hal perlu dipikirkan.', 'There is something worth weighing in those odds.'),

@@ -12,11 +12,11 @@ BOOK = Book(
     warmup=[
         fill('お土産を買いわすれました', 'わすれました', lead='Lengkapi:', hint='lupa membeli'),
         fill('かぎを掛けたつもりでした', 'つもり', lead='Lengkapi:', hint='mengira sudah'),
-        fill('村の道を覚えたつもりでした', '覚えた', lead='Lengkapi:', hint='hafal'),
+        fill('必死に走ったつもりでしたが、間に合いませんでした', '走った', lead='Lengkapi:', hint='berlari'),
     ],
     vocab=[
-        ('Sifat orang', ['ganko']),
-        ('Hukum dan keamanan', ['keisatsukan', 'hanzai']),
+        ('Sifat orang', ['ganko', 'atatameru', 'hiyasu', 'niru', 'kizamu', 'mazeru']),
+        ('Hukum dan keamanan', ['keisatsukan', 'hanzai', 'wazato', 'kakusu', 'kakureru', 'tataku']),
     ],
     trace=['ganko'],
     spell=['keisatsukan', 'hanzai'],
@@ -60,17 +60,17 @@ BOOK = Book(
         '官': [('警察官', 'けいさつかん', 'polisi')],
     },
     dialog={
-        'title': 'Membahas sifat kakak dan kakek',
+        'title': 'Membahas sifat kakak dan keluarga',
         'intro': 'Sambil membaca pesan keluarga di Nagoya, Rina dan Tanaka bertukar cerita tentang sifat anggota keluarga masing-masing.',
         'lines': [
             ('Tanaka', '兄のことだから、多分遅刻するでしょう'),
             ('Rina', '姉のことだから、だいじょうぶです'),
-            ('Tanaka', 'がんこなお祖父さんのことだから、きっと早く起きるでしょう'),
+            ('Tanaka', '君のことだから、きっと合格するでしょう'),
             ('Rina', '警察官の兄がうそを言うものか'),
             ('Tanaka', '彼に負けるものか'),
         ],
         'questions': [
-            ask('Apa yang ditebak Tanaka tentang kakak laki-laki dan kakeknya?', 'Kakaknya mungkin terlambat lagi, dan kakeknya yang keras kepala pasti tetap bangun pagi.'),
+            ask('Apa yang ditebak Tanaka tentang kakak laki-laki dan lawan bicaranya?', 'Kakaknya mungkin terlambat, dan lawan bicaranya pasti lulus (きっと合格するでしょう).'),
             ask('Mengapa Rina yakin kakaknya tidak mungkin berbohong?', 'Karena kakaknya adalah polisi (警察官の兄がうそを言うものか).'),
         ],
     },
@@ -86,7 +86,7 @@ BOOK = Book(
     ],
     final=[
         read('兄のことだから、多分遅刻するでしょう'),
-        read('がんこなお祖父さんのことだから、きっと早く起きるでしょう'),
+        read('君のことだから、きっと合格するでしょう'),
         write('Tulis: "Mana mungkin aku kalah dari dia!"', '彼に負けるものか'),
         kanji_write(('あに', '兄'), ('あね', '姉'), ('けいさつかん', '警察官'), ('けいさつかん', '警察官'), ('けいさつかん', '警察官')),
     ],

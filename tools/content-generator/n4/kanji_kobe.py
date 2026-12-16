@@ -60,7 +60,7 @@ _DATA = """
 69|公|コウ|おおやけ|umum|public|公園|こうえん|taman kota|park
 70|事|ジ|こと|hal; urusan|thing, matter|事故|じこ|kecelakaan|accident
 70|故|コ|ゆえ|sebab; mendiang|reason; late|事故|じこ|kecelakaan|accident
-70|合|ゴウ|あ.う|cocok; bertemu|to fit; to meet|間に合う|まにあう|sempat, tepat waktu|to make it in time
+70|合|ゴウ|あ.う|cocok, pas, sesuai|to fit, to match|間に合う|まにあう|sempat, tepat waktu|to make it in time
 70|転|テン|ころ.ぶ|berguling|to roll|自転車|じてんしゃ|sepeda|bicycle
 70|自|ジ|みずか.ら|diri sendiri|oneself|自転車|じてんしゃ|sepeda|bicycle
 70|走|ソウ|はし.る|berlari|to run|走る|はしる|berlari|to run

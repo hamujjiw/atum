@@ -105,27 +105,27 @@ def _build():
                       'Menurut rumor, katanya kedai ramen itu tutup.',
                       'Rumor has it that ramen shop is closing.', 'rashii')
     GYOURETSU_RASHII = L('{netto}によると、{delicious}{raamenya}は{gyouretsu}が{can-v}{rashiiyo}',
-                         'Kata internet, kedai ramen enak itu selalu antre panjang lho.',
-                         'According to the internet, that delicious ramen shop gets a long line.', 'rashii')
+                         'Menurut internet, kedai ramen enak sering antre panjang, lho.',
+                         'According to the internet, tasty ramen shops get long lines.', 'rashii')
     KAZE_MITAI = L('{kumo}が{many-a}し、{wind}が{strong-a}みたいです',
                    'Awannya banyak, dan sepertinya anginnya kencang.',
                    'There are lots of clouds, and it looks like the wind is strong.', 'you-mitai')
     YUKI_YOU = L('{douyara}{night}に{snow}が{futta}ようです',
                  'Tampaknya tadi malam turun salju.',
                  'Apparently it snowed during the night.', 'you-mitai')
-    KAMINARI_MITAI = L('{moshikashitara}{kaminari}が{come-v}みたいです',
-                       'Jangan-jangan sepertinya mau ada petir.',
-                       'It seems thunder might be coming.', 'you-mitai')
+    KAMINARI_MITAI = L('{outside}で{kaminari}がなっているみたいです',
+                       'Di luar sepertinya sedang ada guntur.',
+                       'It sounds like thunder is rumbling outside.', 'you-mitai')
     KOMU_MITAI = L('{station}の{atari}は{kondeiru}みたいです',
                    'Di sekitar stasiun sepertinya sedang ramai padat.',
                    'Around the station it looks crowded.', 'you-mitai')
     SUKU_YOU = L('{today}の{kafe}は{suiteiru}ようです',
-                 'Hari ini kafenya sepertinya sedang sepi lengang.',
+                 'Hari ini kafenya sepertinya sedang sepi.',
                  'Today the café seems uncrowded.', 'you-mitai')
 
     # --- Langkah 3: kontras そうです (kabar) vs そうです (tampak) vs みたい/らしい ---
     OISHII_SOU_DENBUN = L('{that-n}{raamenya}は{hontouni}{delicious}そうです',
-                          'Katanya kedai ramen itu sungguh enak (mendengar dari orang lain).',
+                          'Katanya kedai ramen itu sungguh enak.',
                           'I heard that ramen shop is truly delicious.', 'sou-denbun')
     OISHII_MITAI = L('{gyouretsu}が{be-thing}から、{hontouni}{delicious}みたいです',
                      'Karena ada antrean panjang, sepertinya sungguh enak.',
@@ -152,8 +152,8 @@ def _build():
                 {'words': [*groups['festival'], *groups['media'], 'taifuu', 'kion', 'sagaru-v', 'agaru-v']},
                 p.pattern(
                     'sou-denbun',
-                    'Pakai bentuk biasa + そうです untuk menyampaikan kabar dari berita atau orang lain: おいしいそうです (katanya enak — い tetap utuh!).',
-                    'Use plain form + そうです to report hearsay from news or others: おいしいそうです (I heard it is tasty — keep the い!).',
+                    'Pakai bentuk biasa + そうです untuk menyampaikan kabar dari berita atau orang lain: おいしいそうです (katanya enak, い tetap utuh!).',
+                    'Use plain form + そうです to report hearsay from news or others: おいしいそうです (I heard it is tasty, keep the い!).',
                     MATSURI_SOU,
                     TAIFUU_SOU,
                 ),
@@ -310,7 +310,7 @@ def _build():
                     'palm-mitai',
                     'you-mitai',
                     '{today}の{kafe}は{suiteiru}ようです',
-                    'Bilang hari ini kafenya sepertinya sedang sepi lengang.',
+                    'Bilang hari ini kafenya sepertinya sedang sepi.',
                     'Say today the café seems uncrowded.',
                 ),
                 understand('palm-listen', 'listen', [TAIFUU_SOU, KAZE_MITAI], [MATSURI_SOU, KOMU_MITAI], [RAAMEN_RASHII, SUKU_YOU]),

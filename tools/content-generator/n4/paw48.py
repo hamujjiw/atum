@@ -109,9 +109,9 @@ def _build():
                          'The manager entrusts shift cooperation to the staff.', 'shieki')
 
     # --- Langkah 2: shieki-kyoka & sasete-kudasai ---
-    TENCHOU_YASUMU = L('{manager}は{sutaffu}を{break-n}で{yasumasemashita}',
-                       'Manajer toko mengizinkan staf beristirahat saat jam istirahat.',
-                       'The shop manager let the staff rest during the break.', 'shieki-kyoka')
+    TENCHOU_YASUMU = L('{manager}は{sutaffu}を{little}{yasumasemashita}',
+                       'Manajer toko mengizinkan staf beristirahat sebentar.',
+                       'The shop manager let the staff rest for a bit.', 'shieki-kyoka')
     JIYUU_ERABU = L('{manager}は{sutaffu}に{jiyuuni}{shifuto}を{erabasemasu}',
                     'Manajer membiarkan staf memilih jadwal shift dengan bebas.',
                     'The manager lets the staff choose their shifts freely.', 'shieki-kyoka')
@@ -124,12 +124,12 @@ def _build():
     ASHITA_YASUMU = L('{tomorrow}の{part-time}を{yasumasete-kudasai}',
                       'Izinkan saya libur dari kerja paruh waktu besok.',
                       'Please let me take tomorrow off from my part-time job.', 'sasete-kudasai')
-    TETSUDAU_IZIN = L('{zaiko}の{souji}を{tetsudawasete-kudasai}',
-                      'Izinkan saya membantu membersihkan stok barang.',
-                      'Please let me help clean the stock area.', 'sasete-kudasai')
-    SHOUCHI_LINE = L('{shouchishimashita}、{contact-n}してくれて{tasukarimasu}',
-                     'Baik dimengerti, terima kasih sudah menghubungi, sangat terbantu.',
-                     'Understood; thank you for letting me know—that really helps.', None)
+    TETSUDAU_IZIN = L('{shop}の{souji}を{tetsudawasete-kudasai}',
+                      'Izinkan saya membantu membersihkan toko.',
+                      'Please let me help clean the shop.', 'sasete-kudasai')
+    SHOUCHI_LINE = L('{shouchishimashita}。ご{contact-n}{thanks}ございます',
+                     'Baik, dimengerti. Terima kasih sudah menghubungi.',
+                     'Understood. Thank you for letting me know.', None)
 
     # --- Langkah 3: kontras pasif vs kausatif + kausatif-pasif reseptif ---
     MATASARETA = L('{reji}で{little}{matasaremashita}',
@@ -141,9 +141,9 @@ def _build():
     OTSUKARE_LINE = L('{otsukaresama}、{shitsureishimasu}',
                       'Terima kasih atas kerja kerasnya, saya permisi pulang duluan.',
                       'Good work today; excuse me for leaving.', None)
-    TASUKARU_LINE = L('{tetsudawasete-kudasai}、{kyouryoku}すれば{tasukarimasu}',
-                      'Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.',
-                      'Please let me help; cooperating will really help.', 'sasete-kudasai')
+    TASUKARU_LINE = L('{tetsudawasete-kudasai}。{kyouryoku}すれば{tasukarimasu}',
+                      'Izinkan saya membantu. Kerja sama pasti sangat membantu.',
+                      'Please let me help. Working together will really help.', 'sasete-kudasai')
 
     groups = {
         'workplace': ['sutaffu', 'shifuto', 'zangyou'],
@@ -287,16 +287,16 @@ def _build():
                 p.write(
                     's4-write-tetsudau',
                     'sasete-kudasai',
-                    '{zaiko}の{souji}を{tetsudawasete-kudasai}',
-                    'Tawarkan sopan: izinkan saya bantu bersihkan stok.',
-                    'Offer help politely: please let me help clean the stock area.',
+                    '{shop}の{souji}を{tetsudawasete-kudasai}',
+                    'Tawarkan sopan: izinkan saya bantu bersihkan toko.',
+                    'Offer help politely: please let me help clean the shop.',
                 ),
                 p.write(
                     's4-write-yasumasu',
                     'shieki-kyoka',
-                    '{manager}は{sutaffu}を{break-n}で{yasumasemashita}',
-                    'Ceritakan: manajer toko mengizinkan staf beristirahat saat jam istirahat.',
-                    'Say: the shop manager let the staff rest during the break.',
+                    '{manager}は{sutaffu}を{little}{yasumasemashita}',
+                    'Ceritakan: manajer toko mengizinkan staf beristirahat sebentar.',
+                    'Say: the shop manager let the staff rest for a bit.',
                 ),
             ],
         ),
@@ -316,9 +316,9 @@ def _build():
                 p.write(
                     'palm-kyoka',
                     'shieki-kyoka',
-                    '{manager}は{sutaffu}を{break-n}で{yasumasemashita}',
-                    'Ceritakan: manajer toko mengizinkan staf beristirahat saat jam istirahat.',
-                    'Say: the shop manager let the staff rest during the break.',
+                    '{manager}は{sutaffu}を{little}{yasumasemashita}',
+                    'Ceritakan: manajer toko mengizinkan staf beristirahat sebentar.',
+                    'Say: the shop manager let the staff rest for a bit.',
                 ),
                 p.write(
                     'palm-izin',

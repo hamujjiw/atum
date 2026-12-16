@@ -15,8 +15,8 @@ BOOK = Book(
         fill('かんじょうせんの電車は5分おきに来ます', '5分', lead='Lengkapi:', hint='lima menit'),
     ],
     vocab=[
-        ('Kebiasaan waktu luang', ['nete', 'asonde', 'geemu', 'sumaho', 'undou']),
-        ('Dibiarkan begitu saja', ['tsukeppanashi', 'akeppanashi', 'dashippanashi', 'tachippanashi', 'suidou']),
+        ('Kebiasaan waktu luang', ['nete', 'asonde', 'geemu', 'sumaho', 'undou', 'sutoresu', 'kaifuku']),
+        ('Dibiarkan begitu saja', ['tsukeppanashi', 'akeppanashi', 'dashippanashi', 'tachippanashi', 'suidou', 'yobou', 'chiryou', 'shindan']),
     ],
     trace=['sumaho', 'undou'],
     spell=['geemu', 'suidou'],
@@ -25,14 +25,14 @@ BOOK = Book(
             'te-bakari',
             'V(て)ばかりいる: melulu melakukan satu hal',
             'V(て) + ばかりいます',
-            examples=['休みは寝てばかりいます', '運動をしないで、食べてばかりいます'],
+            examples=['休みは寝てばかりいます', 'おとうとはゲームで遊んでばかりいます'],
             body='Beda dari *V(た)ばかり* ("baru saja"), pola *V(て)ばかりいます* bermakna "kerjanya cuma itu terus" tanpa melakukan hal lain. Biasanya bernada mengeluh atau menyindir kebiasaan kurang baik.',
             tips=[
-                'Ingat bedanya: V(た)ばかり (baru saja melakukan, seperti 着いたばかりです) vs V(て)ばかりいます (melakukan itu melulu, seperti 食べてばかりいます).',
+                'Ingat bedanya: V(た)ばかり (baru saja melakukan, seperti 着いたばかりです) vs V(て)ばかりいます (melakukan itu melulu, seperti 寝てばかりいます).',
             ],
             exercise=[
                 fill('休みは寝てばかりいます', 'ばかりいます', hint='melulu'),
-                order('運動をしないで、食べてばかりいます', ['運動を', 'しないで、', '食べて', 'ばかりいます']),
+                order('おとうとはゲームで遊んでばかりいます', ['おとうとは', 'ゲームで', '遊んで', 'ばかりいます']),
                 write('Tulis: "Saya lihat ponsel melulu."', 'スマホを見てばかりいます'),
             ],
         ),
@@ -64,12 +64,12 @@ BOOK = Book(
         'intro': 'Yuki mampir ke apartemen Kenji pada hari libur dan kaget melihat kamar yang berantakan.',
         'lines': [
             ('Kenji', '休みは寝てばかりいます'),
-            ('Kenji', '運動をしないで、食べてばかりいます'),
+            ('Kenji', 'スマホを見てばかりいます'),
             ('Yuki', '電気がつけっぱなしです'),
             ('Yuki', '窓が開けっぱなしでした'),
         ],
         'questions': [
-            ask('Apa saja kebiasaan Kenji saat hari libur?', 'Ia tidur melulu, tidak berolahraga, dan makan melulu.'),
+            ask('Apa saja kebiasaan Kenji saat hari libur?', 'Ia tidur melulu dan melihat ponsel melulu.'),
             ask('Dua hal apa yang dibiarkan lupa dimatikan atau ditutup di kamar Kenji?', 'Lampu dibiarkan menyala dan jendela dibiarkan terbuka.'),
         ],
     },

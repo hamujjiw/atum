@@ -37,6 +37,42 @@
       "form": true
     },
     {
+      "key": "kyuugeki",
+      "jp": "きゅうげき",
+      "meaning": {
+        "id": "mendadak, drastis",
+        "en": "sudden, rapid"
+      },
+      "spellings": ["急激"]
+    },
+    {
+      "key": "kyoufuu",
+      "jp": "きょうふう",
+      "meaning": {
+        "id": "angin kencang",
+        "en": "strong wind"
+      },
+      "spellings": ["強風"]
+    },
+    {
+      "key": "niji",
+      "jp": "にじ",
+      "meaning": {
+        "id": "pelangi",
+        "en": "rainbow"
+      },
+      "spellings": ["虹"]
+    },
+    {
+      "key": "shidaini",
+      "jp": "しだいに",
+      "meaning": {
+        "id": "lama-kelamaan, berangsur",
+        "en": "gradually"
+      },
+      "spellings": ["次第に"]
+    },
+    {
       "key": "saichuu",
       "jp": "さいちゅう",
       "meaning": {
@@ -71,6 +107,41 @@
         "en": "came in (a call)"
       },
       "form": true
+    },
+    {
+      "key": "chuudan",
+      "jp": "ちゅうだん",
+      "meaning": {
+        "id": "penghentian sementara",
+        "en": "interruption, pause"
+      },
+      "spellings": ["中断"]
+    },
+    {
+      "key": "toraburu",
+      "jp": "トラブル",
+      "meaning": {
+        "id": "masalah, kendala",
+        "en": "trouble, glitch"
+      }
+    },
+    {
+      "key": "songai",
+      "jp": "そんがい",
+      "meaning": {
+        "id": "kerugian",
+        "en": "damage, loss"
+      },
+      "spellings": ["損害"]
+    },
+    {
+      "key": "eikyou",
+      "jp": "えいきょう",
+      "meaning": {
+        "id": "pengaruh, dampak",
+        "en": "influence, effect"
+      },
+      "spellings": ["影響"]
     }
   ],
   "carriers": [
@@ -133,7 +204,10 @@
           "words": ["deta", "suwatta"]
         },
         {
-          "words": ["haittekimashita"]
+          "words": ["haittekimashita", "kyuugeki", "kyoufuu"]
+        },
+        {
+          "words": ["niji", "shidaini"]
         },
         {
           "pattern": "totan",
@@ -210,7 +284,7 @@
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["deta", "suwatta", "haittekimashita"]
+          "words": ["deta", "suwatta", "haittekimashita", "kyuugeki"]
         },
         {
           "kind": "drill",
@@ -257,31 +331,49 @@
           "key": "one-03-l02"
         },
         {
-          "key": "one-05-l05",
+          "kind": "drill",
+          "type": "L04",
+          "words": ["naoshiyou"],
+          "meaning": {
+            "id": "cara memperbaiki",
+            "en": "way to fix"
+          },
+          "choices": ["なおしよう", "れんらくしよう", "言いよう"],
+          "answer": 0,
+          "key": "one-05-l04"
+        },
+        {
+          "key": "one-06-l05",
           "kind": "match",
-          "words": ["monku", "nanimo", "shinai", "naoshiyou"]
+          "words": ["shinai", "fuman", "shitsubou", "naoshiyou"]
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["naoshiyou"],
-          "jp": "なおしよう",
-          "choices": [
-            {
-              "id": "cara memperbaiki",
-              "en": "way to fix"
-            },
-            {
-              "id": "cara menghubungi",
-              "en": "way to contact"
-            },
-            {
-              "id": "cara bilang",
-              "en": "way of saying"
-            }
-          ],
+          "type": "L06",
+          "words": ["juusho", "wakaranai", "renrakushiyou"],
+          "trains": "you-ga-nai",
+          "meaning": {
+            "id": "Tanpa alamat, tak ada cara menghubungi.",
+            "en": "No address, no way to contact them."
+          },
+          "tokens": ["住所", "が", "分からない", "と、", "れんらくしよう", "がありません"],
+          "distractors": ["出た"],
+          "key": "one-07-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["shiranai"],
+          "trains": "furi",
+          "meaning": {
+            "id": "Saya pura-pura tidak tahu.",
+            "en": "I pretended not to know."
+          },
+          "before": "知らない",
+          "after": "をしました",
+          "choices": ["ふり", "つもり", "ところ"],
           "answer": 0,
-          "key": "one-13-l03"
+          "key": "one-13-l09"
         },
         {
           "kind": "drill",
@@ -297,18 +389,16 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["shiranai"],
-          "trains": "furi",
+          "type": "L06",
+          "words": ["outside", "deta", "rain", "furidashimashita"],
+          "trains": "totan",
           "meaning": {
-            "id": "Saya pura-pura tidak tahu.",
-            "en": "I pretended not to know."
+            "id": "Begitu keluar, hujan turun.",
+            "en": "The moment I stepped out, it started to rain."
           },
-          "before": "知らない",
-          "after": "をしました",
-          "choices": ["ふり", "つもり", "ところ"],
-          "answer": 0,
-          "key": "one-12-l09"
+          "tokens": ["外", "に", "出た", "とたん、", "雨", "が", "ふりだしました"],
+          "distractors": ["にぎわい"],
+          "key": "one-02-l06"
         },
         {
           "kind": "drill",
@@ -330,39 +420,11 @@
             }
           ],
           "answer": 0,
-          "key": "one-09-l02"
+          "key": "one-10-l02"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["outside", "deta", "rain", "furidashimashita"],
-          "trains": "totan",
-          "meaning": {
-            "id": "Begitu keluar, hujan turun.",
-            "en": "The moment I stepped out, it started to rain."
-          },
-          "tokens": ["外", "に", "出た", "とたん、", "雨", "が", "ふりだしました"],
-          "distractors": ["どろ"],
-          "key": "one-02-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["nanimo", "shinai", "monku", "say-v"],
-          "trains": "kuseni",
-          "meaning": {
-            "id": "Padahal nggak ngapa-ngapain, kok protes.",
-            "en": "You do nothing, yet you complain."
-          },
-          "before": "何もしない",
-          "after": "もんくを言う",
-          "choices": ["くせに", "ながら", "ばかり"],
-          "answer": 0,
-          "key": "one-17-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
+          "type": "L03",
           "words": ["naoshiyou"],
           "jp": "なおしよう",
           "choices": [
@@ -380,7 +442,66 @@
             }
           ],
           "answer": 0,
-          "key": "one-14-l02"
+          "key": "one-14-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["nanimo", "shinai", "monku", "say-v"],
+          "trains": "kuseni",
+          "meaning": {
+            "id": "Padahal nggak ngapa-ngapain, kok protes.",
+            "en": "You do nothing, yet you complain."
+          },
+          "before": "何もしない",
+          "after": "もんくを言う",
+          "choices": ["くせに", "ながら", "ばかり"],
+          "answer": 0,
+          "key": "one-18-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kyuugeki"],
+          "jp": "きゅうげき",
+          "choices": [
+            {
+              "id": "mendadak, drastis",
+              "en": "sudden, rapid"
+            },
+            {
+              "id": "angin kencang",
+              "en": "strong wind"
+            },
+            {
+              "id": "harga barang",
+              "en": "prices"
+            }
+          ],
+          "answer": 0,
+          "key": "one-32-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kyoufuu"],
+          "jp": "強風",
+          "choices": [
+            {
+              "id": "angin kencang",
+              "en": "strong wind"
+            },
+            {
+              "id": "mendadak, drastis",
+              "en": "sudden, rapid"
+            },
+            {
+              "id": "harga barang",
+              "en": "prices"
+            }
+          ],
+          "answer": 0,
+          "key": "one-33-l03"
         },
         {
           "kind": "drill",
@@ -392,51 +513,7 @@
           },
           "choices": ["出た", "座った", "怒った"],
           "answer": 0,
-          "key": "one-47-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["suwatta"],
-          "jp": "座った",
-          "choices": [
-            {
-              "id": "duduk (lampau)",
-              "en": "sat down"
-            },
-            {
-              "id": "keluar (lampau)",
-              "en": "went out"
-            },
-            {
-              "id": "marah (lampau)",
-              "en": "got angry"
-            }
-          ],
-          "answer": 0,
-          "key": "one-68-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["renrakushiyou"],
-          "jp": "れんらくしよう",
-          "choices": [
-            {
-              "id": "cara menghubungi",
-              "en": "way to contact"
-            },
-            {
-              "id": "cara bilang",
-              "en": "way of saying"
-            },
-            {
-              "id": "cara memperbaiki",
-              "en": "way to fix"
-            }
-          ],
-          "answer": 0,
-          "key": "one-70-l02"
+          "key": "one-48-l04"
         },
         {
           "kind": "drill",
@@ -449,19 +526,19 @@
           },
           "tokens": ["この", "時計", "は", "なおしよう", "がありません"],
           "distractors": ["座った"],
-          "key": "one-34-l06"
+          "key": "one-35-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["naoshiyou"],
+          "words": ["kyoufuu"],
           "meaning": {
-            "id": "cara memperbaiki",
-            "en": "way to fix"
+            "id": "angin kencang",
+            "en": "strong wind"
           },
-          "choices": ["なおしよう", "れんらくしよう", "言いよう"],
+          "choices": ["強風", "きゅうげき", "ぶっか"],
           "answer": 0,
-          "key": "one-49-l04"
+          "key": "one-34-l04"
         },
         {
           "kind": "drill",
@@ -475,20 +552,23 @@
           },
           "decoys": [
             {
-              "id": "keringat",
-              "en": "sweat"
+              "id": "tidak keluar",
+              "en": "does not come out"
             }
           ],
-          "key": "one-35-l06j"
+          "key": "one-36-l06j"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["deta"],
-          "jp": "出た",
-          "choices": ["出た", "座った", "怒った"],
+          "type": "L04",
+          "words": ["kyuugeki"],
+          "meaning": {
+            "id": "mendadak, drastis",
+            "en": "sudden, rapid"
+          },
+          "choices": ["きゅうげき", "強風", "ぶっか"],
           "answer": 0,
-          "key": "one-71-l02j"
+          "key": "one-50-l04"
         },
         {
           "kind": "drill",
@@ -500,8 +580,8 @@
             "en": "You know, yet you will not say."
           },
           "tokens": ["知っている", "くせに", "言わない"],
-          "distractors": ["なきたい"],
-          "key": "one-36-l06"
+          "distractors": ["きゅうげき"],
+          "key": "one-37-l06"
         },
         {
           "kind": "drill",
@@ -513,7 +593,7 @@
           },
           "choices": ["れんらくしよう", "言いよう", "なおしよう"],
           "answer": 0,
-          "key": "one-51-l04"
+          "key": "one-52-l04"
         },
         {
           "kind": "drill",
@@ -524,22 +604,58 @@
             "id": "Padahal nggak bisa, kok protes melulu.",
             "en": "You cannot do it, yet you complain."
           },
-          "tokens": ["出来ない", "くせに", "もんく", "を", "言う"],
-          "distractors": ["人込み"],
-          "key": "one-37-l06"
+          "tokens": ["できない", "くせに", "もんく", "を", "言う"],
+          "distractors": ["きゅうげき"],
+          "key": "one-38-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["geinin", "okotta"],
-          "trains": "furi",
-          "meaning": {
-            "id": "Pelawak itu pura-pura marah.",
-            "en": "The comedian pretended to be angry."
-          },
-          "tokens": ["げいにん", "は", "怒った", "ふりをしました"],
-          "distractors": ["かんどう"],
-          "key": "one-72-l06"
+          "type": "L03",
+          "words": ["niji"],
+          "jp": "にじ",
+          "choices": [
+            {
+              "id": "pelangi",
+              "en": "rainbow"
+            },
+            {
+              "id": "lama-kelamaan, berangsur",
+              "en": "gradually"
+            },
+            {
+              "id": "mendadak, drastis",
+              "en": "sudden, rapid"
+            }
+          ],
+          "answer": 0,
+          "key": "one-64-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shidaini"],
+          "jp": "しだいに",
+          "choices": [
+            {
+              "id": "lama-kelamaan, berangsur",
+              "en": "gradually"
+            },
+            {
+              "id": "pelangi",
+              "en": "rainbow"
+            },
+            {
+              "id": "angin kencang",
+              "en": "strong wind"
+            }
+          ],
+          "answer": 0,
+          "key": "one-66-l02"
+        },
+        {
+          "key": "one-80-l05",
+          "kind": "match",
+          "words": ["haittekimashita", "kyuugeki", "kyoufuu", "niji"]
         },
         {
           "kind": "drill",
@@ -551,7 +667,20 @@
           },
           "choices": ["言いよう", "れんらくしよう", "なおしよう"],
           "answer": 0,
-          "key": "one-87-l04"
+          "key": "one-83-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["geinin", "okotta"],
+          "trains": "furi",
+          "meaning": {
+            "id": "Pelawak itu pura-pura marah.",
+            "en": "The comedian pretended to be angry."
+          },
+          "tokens": ["げいにん", "は", "怒った", "ふりをしました"],
+          "distractors": ["にじ"],
+          "key": "one-68-l06"
         },
         {
           "kind": "drill",
@@ -563,104 +692,45 @@
             "en": "You do nothing, yet you complain."
           },
           "tokens": ["何も", "しない", "くせに", "もんく", "を", "言う"],
-          "distractors": ["なきたい"],
-          "key": "one-73-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["renrakushiyou"],
-          "jp": "れんらくしよう",
-          "choices": [
-            {
-              "id": "cara menghubungi",
-              "en": "way to contact"
-            },
-            {
-              "id": "cara bilang",
-              "en": "way of saying"
-            },
-            {
-              "id": "cara memperbaiki",
-              "en": "way to fix"
-            }
-          ],
-          "answer": 0,
-          "key": "one-86-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["manzai", "wakaranai"],
-          "trains": "furi",
-          "meaning": {
-            "id": "Di manzai, ada yang pura-pura tidak mengerti.",
-            "en": "In manzai, one of them pretends not to understand."
-          },
-          "tokens": ["まんざい", "では", "分からない", "ふりをします"],
-          "distractors": ["出た"],
-          "key": "one-74-l06"
-        },
-        {
-          "key": "one-84-l05",
-          "kind": "match",
-          "words": ["suwatta", "haittekimashita", "naoshiyou", "renrakushiyou"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shirabeyou"],
-          "jp": "調べよう",
-          "choices": [
-            {
-              "id": "cara mencari tahu",
-              "en": "way to look up"
-            },
-            {
-              "id": "cara memperbaiki",
-              "en": "way to fix"
-            },
-            {
-              "id": "cara menghubungi",
-              "en": "way to contact"
-            }
-          ],
-          "answer": 0,
-          "key": "one-93-l02"
+          "distractors": ["きゅうげき"],
+          "key": "one-69-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ippou"],
+          "words": ["niji"],
           "meaning": {
-            "id": "terus-menerus (makin)",
-            "en": "keeps on (more and more)"
+            "id": "pelangi",
+            "en": "rainbow"
           },
-          "choices": ["一方", "まんざい", "かんこうきゃく"],
+          "choices": ["にじ", "しだいに", "きゅうげき"],
           "answer": 0,
-          "key": "one-96-l04"
+          "key": "one-65-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["iiyou"],
-          "jp": "言いよう",
-          "choices": [
-            {
-              "id": "cara bilang",
-              "en": "way of saying"
-            },
-            {
-              "id": "cara menghubungi",
-              "en": "way to contact"
-            },
-            {
-              "id": "cara memperbaiki",
-              "en": "way to fix"
-            }
-          ],
+          "type": "L06",
+          "words": ["customer", "teinei", "speak-masu"],
+          "trains": "nitaishite",
+          "meaning": {
+            "id": "Saya bicara dengan sopan terhadap pelanggan.",
+            "en": "I speak politely to customers."
+          },
+          "tokens": ["お客さん", "にたいして", "ていねい", "に", "話します"],
+          "distractors": ["出た"],
+          "key": "one-70-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shidaini"],
+          "meaning": {
+            "id": "lama-kelamaan, berangsur",
+            "en": "gradually"
+          },
+          "choices": ["しだいに", "にじ", "強風"],
           "answer": 0,
-          "key": "one-91-l03"
+          "key": "one-67-l04"
         }
       ],
       "sessions": [
@@ -705,51 +775,56 @@
           "exercises": [
             "one-01-l03",
             "one-03-l02",
-            "one-05-l05",
-            "one-13-l03",
+            "one-05-l04",
+            "one-06-l05",
             "s2-write-1",
+            "one-07-l06",
+            "one-13-l09",
             "one-04-l04",
-            "one-12-l09",
-            "one-09-l02",
             "one-02-l06",
-            "one-17-l09",
-            "one-14-l02"
+            "one-10-l02",
+            "one-14-l03",
+            "one-18-l09"
           ]
         },
         {
           "cards": [
             {
-              "words": ["haittekimashita"]
+              "words": ["haittekimashita", "kyuugeki", "kyoufuu"]
             }
           ],
           "exercises": [
+            "one-32-l02",
+            "one-33-l03",
             "s2-match-1",
-            "one-47-l04",
-            "one-68-l03",
-            "one-70-l02",
+            "one-48-l04",
             "s2-write-3",
-            "one-34-l06",
-            "one-49-l04",
-            "one-35-l06j",
-            "one-71-l02j",
-            "one-36-l06",
-            "one-51-l04",
-            "one-37-l06"
+            "one-35-l06",
+            "one-34-l04",
+            "one-36-l06j",
+            "one-50-l04",
+            "one-37-l06",
+            "one-52-l04",
+            "one-38-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["niji", "shidaini"]
+            }
+          ],
           "exercises": [
-            "one-72-l06",
-            "one-87-l04",
-            "one-73-l06",
-            "one-86-l03",
+            "one-64-l03",
+            "one-66-l02",
+            "one-80-l05",
+            "one-83-l04",
+            "one-68-l06",
             "s2-write-2",
-            "one-74-l06",
-            "one-84-l05",
-            "one-93-l02",
-            "one-96-l04",
-            "one-91-l03"
+            "one-69-l06",
+            "one-65-l04",
+            "one-70-l06",
+            "one-67-l04"
           ]
         }
       ]
@@ -765,7 +840,10 @@
           "words": ["saichuu", "teiden", "kakattekimashita"]
         },
         {
-          "words": ["shiai"]
+          "words": ["shiai", "chuudan"]
+        },
+        {
+          "words": ["toraburu", "songai", "eikyou"]
         },
         {
           "pattern": "saichuu",
@@ -859,12 +937,12 @@
               "en": "power outage"
             },
             {
-              "id": "apa pun (+negatif)",
-              "en": "nothing (+negative)"
+              "id": "mendadak, drastis",
+              "en": "sudden, rapid"
             }
           ],
           "answer": 0,
-          "key": "two-119-l03"
+          "key": "two-103-l03"
         },
         {
           "kind": "drill",
@@ -881,39 +959,39 @@
               "en": "in the middle of"
             },
             {
-              "id": "terus-menerus (makin)",
-              "en": "keeps on (more and more)"
+              "id": "angin kencang",
+              "en": "strong wind"
             }
           ],
           "answer": 0,
-          "key": "two-121-l02"
+          "key": "two-105-l02"
         },
         {
-          "key": "two-123-l05",
+          "key": "two-107-l05",
           "kind": "match",
           "words": ["kakattekimashita", "deta", "suwatta", "haittekimashita"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shirabeyou"],
-          "jp": "調べよう",
+          "words": ["suwatta"],
+          "jp": "座った",
           "choices": [
             {
-              "id": "cara mencari tahu",
-              "en": "way to look up"
+              "id": "duduk (lampau)",
+              "en": "sat down"
             },
             {
-              "id": "cara memperbaiki",
-              "en": "way to fix"
+              "id": "keluar (lampau)",
+              "en": "went out"
             },
             {
-              "id": "cara menghubungi",
-              "en": "way to contact"
+              "id": "marah (lampau)",
+              "en": "got angry"
             }
           ],
           "answer": 0,
-          "key": "two-130-l03"
+          "key": "two-114-l03"
         },
         {
           "kind": "drill",
@@ -923,56 +1001,9 @@
             "id": "sedang di tengah-tengah",
             "en": "in the middle of"
           },
-          "choices": ["最中", "ていでん", "何も"],
+          "choices": ["最中", "ていでん", "きゅうげき"],
           "answer": 0,
-          "key": "two-120-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["customer", "teinei", "speak-masu"],
-          "trains": "nitaishite",
-          "meaning": {
-            "id": "Saya bicara dengan sopan terhadap pelanggan.",
-            "en": "I speak politely to customers."
-          },
-          "tokens": ["お客さん", "にたいして", "ていねい", "に", "話します"],
-          "distractors": ["最中"],
-          "key": "two-125-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["iiyou"],
-          "jp": "言いよう",
-          "choices": [
-            {
-              "id": "cara bilang",
-              "en": "way of saying"
-            },
-            {
-              "id": "cara menghubungi",
-              "en": "way to contact"
-            },
-            {
-              "id": "cara memperbaiki",
-              "en": "way to fix"
-            }
-          ],
-          "answer": 0,
-          "key": "two-131-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["teiden"],
-          "meaning": {
-            "id": "mati listrik",
-            "en": "power outage"
-          },
-          "choices": ["ていでん", "最中", "一方"],
-          "answer": 0,
-          "key": "two-122-l04"
+          "key": "two-104-l04"
         },
         {
           "kind": "drill",
@@ -985,51 +1016,41 @@
           },
           "tokens": ["目上", "の", "人", "にたいして", "ていねい", "な", "言葉", "を", "使います"],
           "distractors": ["入ってきました"],
-          "key": "two-129-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ippou"],
-          "jp": "一方",
-          "choices": [
-            {
-              "id": "terus-menerus (makin)",
-              "en": "keeps on (more and more)"
-            },
-            {
-              "id": "mati listrik",
-              "en": "power outage"
-            },
-            {
-              "id": "protes, keluhan",
-              "en": "grumbling"
-            }
-          ],
-          "answer": 0,
-          "key": "two-134-l03"
+          "key": "two-109-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kankoukyaku"],
-          "jp": "かんこうきゃく",
+          "words": ["kyoufuu"],
+          "jp": "強風",
           "choices": [
             {
-              "id": "turis",
-              "en": "tourist"
+              "id": "angin kencang",
+              "en": "strong wind"
             },
             {
               "id": "mati listrik",
               "en": "power outage"
             },
             {
-              "id": "apa pun (+negatif)",
-              "en": "nothing (+negative)"
+              "id": "penurunan",
+              "en": "decrease"
             }
           ],
           "answer": 0,
-          "key": "two-139-l02"
+          "key": "two-115-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["teiden"],
+          "meaning": {
+            "id": "mati listrik",
+            "en": "power outage"
+          },
+          "choices": ["ていでん", "最中", "強風"],
+          "answer": 0,
+          "key": "two-106-l04"
         },
         {
           "kind": "drill",
@@ -1042,7 +1063,64 @@
           },
           "tokens": ["この", "あんけん", "にかんして", "しりょう", "を", "送りました"],
           "distractors": ["出た"],
-          "key": "two-133-l06"
+          "key": "two-113-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kyuugeki"],
+          "jp": "きゅうげき",
+          "choices": [
+            {
+              "id": "mendadak, drastis",
+              "en": "sudden, rapid"
+            },
+            {
+              "id": "mati listrik",
+              "en": "power outage"
+            },
+            {
+              "id": "penurunan",
+              "en": "decrease"
+            }
+          ],
+          "answer": 0,
+          "key": "two-118-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["niji"],
+          "jp": "にじ",
+          "choices": [
+            {
+              "id": "pelangi",
+              "en": "rainbow"
+            },
+            {
+              "id": "mati listrik",
+              "en": "power outage"
+            },
+            {
+              "id": "lama-kelamaan, berangsur",
+              "en": "gradually"
+            }
+          ],
+          "answer": 0,
+          "key": "two-119-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["chousa", "question-n"],
+          "trains": "nikanshite",
+          "meaning": {
+            "id": "Saya punya pertanyaan mengenai survei.",
+            "en": "I have a question regarding the survey."
+          },
+          "tokens": ["ちょうさ", "にかんして", "質問", "があります"],
+          "distractors": ["出た"],
+          "key": "two-117-l06"
         },
         {
           "kind": "drill",
@@ -1055,78 +1133,60 @@
               "en": "match, game"
             },
             {
-              "id": "mati listrik",
-              "en": "power outage"
+              "id": "penghentian sementara",
+              "en": "interruption, pause"
             },
             {
-              "id": "sedang di tengah-tengah",
-              "en": "in the middle of"
+              "id": "mati listrik",
+              "en": "power outage"
             }
           ],
           "answer": 0,
-          "key": "two-153-l03"
+          "key": "two-137-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["shirabeyou"],
-          "meaning": {
-            "id": "cara mencari tahu",
-            "en": "way to look up"
-          },
-          "choices": ["調べよう", "なおしよう", "れんらくしよう"],
+          "type": "L02",
+          "words": ["chuudan"],
+          "jp": "ちゅうだん",
+          "choices": [
+            {
+              "id": "penghentian sementara",
+              "en": "interruption, pause"
+            },
+            {
+              "id": "pertandingan",
+              "en": "match, game"
+            },
+            {
+              "id": "pelangi",
+              "en": "rainbow"
+            }
+          ],
           "answer": 0,
-          "key": "two-170-l04"
+          "key": "two-138-l02"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["chousa", "question-n"],
-          "trains": "nikanshite",
-          "meaning": {
-            "id": "Saya punya pertanyaan mengenai survei.",
-            "en": "I have a question regarding the survey."
-          },
-          "tokens": ["ちょうさ", "にかんして", "質問", "があります"],
-          "distractors": ["試合"],
-          "key": "two-158-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shiai"],
-          "meaning": {
-            "id": "pertandingan",
-            "en": "match, game"
-          },
-          "choices": ["試合", "ていでん", "最中"],
+          "type": "L03",
+          "words": ["shidaini"],
+          "jp": "しだいに",
+          "choices": [
+            {
+              "id": "lama-kelamaan, berangsur",
+              "en": "gradually"
+            },
+            {
+              "id": "penghentian sementara",
+              "en": "interruption, pause"
+            },
+            {
+              "id": "pertandingan",
+              "en": "match, game"
+            }
+          ],
           "answer": 0,
-          "key": "two-168-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["customer", "kujou", "boss", "setsumeishimasu"],
-          "trains": "nitaishite",
-          "meaning": {
-            "id": "Direktur memberi penjelasan terhadap keluhan pelanggan.",
-            "en": "The president explains in response to the customer's complaint."
-          },
-          "tokens": ["お客さん", "の", "くじょう", "にたいして", "社長", "が", "説明します"],
-          "distractors": ["出た"],
-          "key": "two-159-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kankoukyaku"],
-          "meaning": {
-            "id": "turis",
-            "en": "tourist"
-          },
-          "choices": ["かんこうきゃく", "試合", "一方"],
-          "answer": 0,
-          "key": "two-172-l04"
+          "key": "two-140-l03"
         },
         {
           "kind": "drill",
@@ -1138,8 +1198,116 @@
             "en": "There is no need to worry."
           },
           "tokens": ["心配", "する", "ことはありません"],
-          "distractors": ["出た"],
-          "key": "two-160-l06"
+          "distractors": ["ちゅうだん"],
+          "key": "two-145-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["chuudan"],
+          "meaning": {
+            "id": "penghentian sementara",
+            "en": "interruption, pause"
+          },
+          "choices": ["ちゅうだん", "試合", "にじ"],
+          "answer": 0,
+          "key": "two-139-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["chiiki", "hougen", "chigaimasu"],
+          "trains": "niyotte",
+          "meaning": {
+            "id": "Dialek berbeda-beda tergantung daerah.",
+            "en": "Dialects differ by region."
+          },
+          "tokens": ["ちいき", "によって", "方言", "が", "違います"],
+          "distractors": ["試合"],
+          "key": "two-146-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shirabeyou"],
+          "meaning": {
+            "id": "cara mencari tahu",
+            "en": "way to look up"
+          },
+          "choices": ["調べよう", "なおしよう", "れんらくしよう"],
+          "answer": 0,
+          "key": "two-157-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["toraburu"],
+          "jp": "トラブル",
+          "choices": [
+            {
+              "id": "masalah, kendala",
+              "en": "trouble, glitch"
+            },
+            {
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
+            },
+            {
+              "id": "sedang di tengah-tengah",
+              "en": "in the middle of"
+            }
+          ],
+          "answer": 0,
+          "key": "two-164-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["songai"],
+          "jp": "そんがい",
+          "choices": [
+            {
+              "id": "kerugian",
+              "en": "damage, loss"
+            },
+            {
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
+            },
+            {
+              "id": "penghentian sementara",
+              "en": "interruption, pause"
+            }
+          ],
+          "answer": 0,
+          "key": "two-166-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["eikyou"],
+          "jp": "えいきょう",
+          "choices": [
+            {
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
+            },
+            {
+              "id": "kerugian",
+              "en": "damage, loss"
+            },
+            {
+              "id": "pertandingan",
+              "en": "match, game"
+            }
+          ],
+          "answer": 0,
+          "key": "two-168-l03"
+        },
+        {
+          "key": "two-182-l05",
+          "kind": "match",
+          "words": ["kakattekimashita", "shiai", "chuudan", "toraburu"]
         },
         {
           "kind": "drill",
@@ -1151,14 +1319,21 @@
             "en": "A call came in in the middle of the meeting."
           },
           "tokens": ["会議", "の", "最中", "に", "電話", "が", "かかってきました"],
-          "distractors": ["入ってきました"],
+          "distractors": ["そんがい"],
           "alternatives": [["電話", "が", "会議", "の", "最中", "に", "かかってきました"]],
-          "key": "two-181-l06"
+          "key": "two-170-l06"
         },
         {
-          "key": "two-193-l05",
-          "kind": "match",
-          "words": ["teiden", "kakattekimashita", "shiai", "naoshiyou"]
+          "kind": "drill",
+          "type": "L04",
+          "words": ["toraburu"],
+          "meaning": {
+            "id": "masalah, kendala",
+            "en": "trouble, glitch"
+          },
+          "choices": ["トラブル", "えいきょう", "最中"],
+          "answer": 0,
+          "key": "two-165-l04"
         },
         {
           "kind": "drill",
@@ -1170,30 +1345,20 @@
             "en": "The power went out in the middle of the meal."
           },
           "tokens": ["食事", "の", "最中", "に", "ていでん", "になりました"],
-          "distractors": ["なきたい"],
-          "key": "two-183-l06"
+          "distractors": ["えいきょう"],
+          "key": "two-172-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kankoukyaku"],
-          "jp": "かんこうきゃく",
-          "choices": [
-            {
-              "id": "turis",
-              "en": "tourist"
-            },
-            {
-              "id": "pertandingan",
-              "en": "match, game"
-            },
-            {
-              "id": "terus-menerus (makin)",
-              "en": "keeps on (more and more)"
-            }
-          ],
+          "type": "L04",
+          "words": ["songai"],
+          "meaning": {
+            "id": "kerugian",
+            "en": "damage, loss"
+          },
+          "choices": ["そんがい", "えいきょう", "ちゅうだん"],
           "answer": 0,
-          "key": "two-195-l03"
+          "key": "two-167-l04"
         },
         {
           "kind": "drill",
@@ -1207,123 +1372,45 @@
           },
           "decoys": [
             {
-              "id": "terharu",
-              "en": "being moved"
+              "id": "kerugian",
+              "en": "damage, loss"
             }
           ],
-          "key": "two-182-l06j"
+          "key": "two-171-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["bukka"],
+          "words": ["eikyou"],
           "meaning": {
-            "id": "harga barang",
-            "en": "prices"
+            "id": "pengaruh, dampak",
+            "en": "influence, effect"
           },
-          "choices": ["ぶっか", "試合", "最中"],
+          "choices": ["えいきょう", "そんがい", "試合"],
           "answer": 0,
-          "key": "two-196-l04"
+          "key": "two-169-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["ippou"],
-          "jp": "一方",
+          "words": ["naoshiyou"],
+          "jp": "なおしよう",
           "choices": [
             {
-              "id": "terus-menerus (makin)",
-              "en": "keeps on (more and more)"
+              "id": "cara memperbaiki",
+              "en": "way to fix"
             },
             {
-              "id": "pertandingan",
-              "en": "match, game"
+              "id": "cara menghubungi",
+              "en": "way to contact"
             },
             {
-              "id": "apa pun (+negatif)",
-              "en": "nothing (+negative)"
+              "id": "cara bilang",
+              "en": "way of saying"
             }
           ],
           "answer": 0,
-          "key": "two-197-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["teiden"],
-          "jp": "ていでん",
-          "choices": [
-            {
-              "id": "mati listrik",
-              "en": "power outage"
-            },
-            {
-              "id": "pertandingan",
-              "en": "match, game"
-            },
-            {
-              "id": "turis",
-              "en": "tourist"
-            }
-          ],
-          "answer": 0,
-          "key": "two-200-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["manzai"],
-          "meaning": {
-            "id": "manzai (lawak duet)",
-            "en": "manzai (comic duo)"
-          },
-          "choices": ["まんざい", "試合", "一方"],
-          "answer": 0,
-          "key": "two-201-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["bukka"],
-          "jp": "ぶっか",
-          "choices": [
-            {
-              "id": "harga barang",
-              "en": "prices"
-            },
-            {
-              "id": "pertandingan",
-              "en": "match, game"
-            },
-            {
-              "id": "sedang di tengah-tengah",
-              "en": "in the middle of"
-            }
-          ],
-          "answer": 0,
-          "key": "two-207-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["geinin"],
-          "jp": "げいにん",
-          "choices": [
-            {
-              "id": "pelawak",
-              "en": "comedian"
-            },
-            {
-              "id": "pertandingan",
-              "en": "match, game"
-            },
-            {
-              "id": "sedang di tengah-tengah",
-              "en": "in the middle of"
-            }
-          ],
-          "answer": 0,
-          "key": "two-213-l03"
+          "key": "two-186-l02"
         }
       ],
       "sessions": [
@@ -1334,24 +1421,24 @@
             }
           ],
           "exercises": [
-            "two-119-l03",
-            "two-121-l02",
-            "two-123-l05",
-            "two-130-l03",
-            "two-120-l04",
-            "two-125-l06",
-            "two-131-l02",
-            "two-122-l04",
-            "two-129-l06",
-            "two-134-l03",
-            "two-139-l02",
-            "two-133-l06"
+            "two-103-l03",
+            "two-105-l02",
+            "two-107-l05",
+            "two-114-l03",
+            "two-104-l04",
+            "two-109-l06",
+            "two-115-l02",
+            "two-106-l04",
+            "two-113-l06",
+            "two-118-l03",
+            "two-119-l02",
+            "two-117-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["shiai"]
+              "words": ["shiai", "chuudan"]
             },
             {
               "pattern": "saichuu",
@@ -1387,33 +1474,37 @@
             }
           ],
           "exercises": [
-            "two-153-l03",
+            "two-137-l03",
+            "two-138-l02",
+            "two-140-l03",
             "s3-match-1",
-            "two-170-l04",
-            "s3-write-2",
-            "two-158-l06",
-            "two-168-l04",
             "s3-write-1",
-            "two-159-l06",
-            "two-172-l04",
-            "two-160-l06"
+            "two-145-l06",
+            "s3-write-2",
+            "two-139-l04",
+            "two-146-l06",
+            "two-157-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["toraburu", "songai", "eikyou"]
+            }
+          ],
           "exercises": [
+            "two-164-l03",
+            "two-166-l02",
+            "two-168-l03",
+            "two-182-l05",
             "s3-write-3",
-            "two-181-l06",
-            "two-193-l05",
-            "two-183-l06",
-            "two-195-l03",
-            "two-182-l06j",
-            "two-196-l04",
-            "two-197-l02",
-            "two-200-l03",
-            "two-201-l04",
-            "two-207-l02",
-            "two-213-l03"
+            "two-170-l06",
+            "two-165-l04",
+            "two-172-l06",
+            "two-167-l04",
+            "two-171-l06j",
+            "two-169-l04",
+            "two-186-l02"
           ]
         }
       ]
@@ -1507,7 +1598,7 @@
               {
                 "pattern": null,
                 "words": ["dekinai", "monku", "say-v"],
-                "jp": "出来ないくせにもんくを言う",
+                "jp": "できないくせにもんくを言う",
                 "meaning": {
                   "id": "Padahal nggak bisa, kok protes melulu.",
                   "en": "You cannot do it, yet you complain."
@@ -1534,7 +1625,7 @@
             {
               "pattern": null,
               "words": ["dekinai", "monku", "say-v"],
-              "jp": "出来ないくせにもんくを言う",
+              "jp": "できないくせにもんくを言う",
               "meaning": {
                 "id": "Padahal nggak bisa, kok protes melulu.",
                 "en": "You cannot do it, yet you complain."
@@ -1546,7 +1637,7 @@
               {
                 "pattern": null,
                 "words": ["dekinai", "monku", "say-v"],
-                "jp": "出来ないくせにもんくを言う",
+                "jp": "できないくせにもんくを言う",
                 "meaning": {
                   "id": "Padahal nggak bisa, kok protes melulu.",
                   "en": "You cannot do it, yet you complain."
@@ -1606,7 +1697,7 @@
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["deta", "suwatta", "haittekimashita", "saichuu"]
+          "words": ["deta", "suwatta", "haittekimashita", "kyuugeki"]
         },
         {
           "kind": "drill",
@@ -1619,41 +1710,28 @@
               "en": "in the middle of"
             },
             {
-              "id": "pertandingan",
-              "en": "match, game"
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
             },
             {
-              "id": "terus-menerus (makin)",
-              "en": "keeps on (more and more)"
+              "id": "pertandingan",
+              "en": "match, game"
             }
           ],
           "answer": 0,
-          "key": "three-236-l02"
+          "key": "three-208-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["geinin"],
+          "words": ["shiai"],
           "meaning": {
-            "id": "pelawak",
-            "en": "comedian"
+            "id": "pertandingan",
+            "en": "match, game"
           },
-          "choices": ["げいにん", "試合", "最中"],
+          "choices": ["試合", "えいきょう", "そんがい"],
           "answer": 0,
-          "key": "three-254-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["chiiki", "hougen", "chigaimasu"],
-          "trains": "niyotte",
-          "meaning": {
-            "id": "Dialek berbeda-beda tergantung daerah.",
-            "en": "Dialects differ by region."
-          },
-          "tokens": ["ちいき", "によって", "方言", "が", "違います"],
-          "distractors": ["最中"],
-          "key": "three-234-l06"
+          "key": "three-226-l04"
         },
         {
           "kind": "drill",
@@ -1666,63 +1744,7 @@
           },
           "tokens": ["人", "によって", "考え方", "が", "違います"],
           "distractors": ["出た"],
-          "key": "three-237-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shiai"],
-          "jp": "試合",
-          "choices": [
-            {
-              "id": "pertandingan",
-              "en": "match, game"
-            },
-            {
-              "id": "mati listrik",
-              "en": "power outage"
-            },
-            {
-              "id": "sedang di tengah-tengah",
-              "en": "in the middle of"
-            }
-          ],
-          "answer": 0,
-          "key": "three-239-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["okotta"],
-          "meaning": {
-            "id": "marah (lampau)",
-            "en": "got angry"
-          },
-          "choices": ["怒った", "座った", "出た"],
-          "answer": 0,
-          "key": "three-270-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["manzai"],
-          "jp": "まんざい",
-          "choices": [
-            {
-              "id": "manzai (lawak duet)",
-              "en": "manzai (comic duo)"
-            },
-            {
-              "id": "pertandingan",
-              "en": "match, game"
-            },
-            {
-              "id": "terus-menerus (makin)",
-              "en": "keeps on (more and more)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-284-l02"
+          "key": "three-206-l06"
         },
         {
           "kind": "drill",
@@ -1735,19 +1757,88 @@
           },
           "tokens": ["えんりょ", "する", "ことはありません"],
           "distractors": ["入ってきました"],
-          "key": "three-257-l06"
+          "key": "three-209-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shiai"],
+          "jp": "試合",
+          "choices": [
+            {
+              "id": "pertandingan",
+              "en": "match, game"
+            },
+            {
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
+            },
+            {
+              "id": "kerugian",
+              "en": "damage, loss"
+            }
+          ],
+          "answer": 0,
+          "key": "three-211-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["wakaranai"],
+          "words": ["mattaku"],
           "meaning": {
-            "id": "tidak mengerti",
-            "en": "not understand"
+            "id": "sama sekali",
+            "en": "completely, entirely"
           },
-          "choices": ["分からない", "言わない", "出ない"],
+          "choices": ["全く", "えいきょう", "トラブル"],
           "answer": 0,
-          "key": "three-272-l04"
+          "key": "three-239-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["toraburu"],
+          "jp": "トラブル",
+          "choices": [
+            {
+              "id": "masalah, kendala",
+              "en": "trouble, glitch"
+            },
+            {
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
+            },
+            {
+              "id": "sedang di tengah-tengah",
+              "en": "in the middle of"
+            }
+          ],
+          "answer": 0,
+          "key": "three-251-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["country", "shuukan", "chigaimasu"],
+          "trains": "niyotte",
+          "meaning": {
+            "id": "Kebiasaan berbeda tiap negara.",
+            "en": "Customs differ by country."
+          },
+          "tokens": ["国", "によって", "習慣", "が", "違います"],
+          "distractors": ["入ってきました"],
+          "key": "three-228-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nattoku"],
+          "meaning": {
+            "id": "paham dan menerima",
+            "en": "consent, understanding"
+          },
+          "choices": ["なっとく", "えいきょう", "そんがい"],
+          "answer": 0,
+          "key": "three-240-l04"
         },
         {
           "kind": "drill",
@@ -1761,80 +1852,20 @@
           },
           "decoys": [
             {
-              "id": "lumpur",
-              "en": "mud"
+              "id": "penghentian sementara",
+              "en": "interruption, pause"
             }
           ],
-          "key": "three-258-l06j"
+          "key": "three-229-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["suwatta"],
-          "jp": "座った",
-          "choices": ["座った", "出た", "怒った"],
+          "words": ["deta"],
+          "jp": "出た",
+          "choices": ["出た", "座った", "怒った"],
           "answer": 0,
-          "key": "three-285-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["country", "shuukan", "chigaimasu"],
-          "trains": "niyotte",
-          "meaning": {
-            "id": "Kebiasaan berbeda tiap negara.",
-            "en": "Customs differ by country."
-          },
-          "tokens": ["国", "によって", "習慣", "が", "違います"],
-          "distractors": ["入ってきました"],
-          "key": "three-259-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["iwanai"],
-          "meaning": {
-            "id": "tidak bilang",
-            "en": "not say"
-          },
-          "choices": ["言わない", "分からない", "出ない"],
-          "answer": 0,
-          "key": "three-274-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["wazawaza", "come-v"],
-          "trains": "koto-wa-nai",
-          "meaning": {
-            "id": "Tidak perlu repot-repot datang.",
-            "en": "There is no need to come all the way."
-          },
-          "tokens": ["わざわざ", "来る", "ことはありません"],
-          "distractors": ["入ってきました"],
-          "key": "three-260-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["bukka"],
-          "jp": "ぶっか",
-          "choices": [
-            {
-              "id": "harga barang",
-              "en": "prices"
-            },
-            {
-              "id": "pertandingan",
-              "en": "match, game"
-            },
-            {
-              "id": "sedang di tengah-tengah",
-              "en": "in the middle of"
-            }
-          ],
-          "answer": 0,
-          "key": "three-282-l03"
+          "key": "three-252-l02j"
         },
         {
           "kind": "drill",
@@ -1848,7 +1879,19 @@
           "tokens": ["土曜日", "に", "かいゆうかん", "へ", "行く", "つもりでした"],
           "distractors": ["入ってきました"],
           "alternatives": [["かいゆうかん", "へ", "土曜日", "に", "行く", "つもりでした"]],
-          "key": "three-295-l06"
+          "key": "three-230-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ippou"],
+          "meaning": {
+            "id": "terus-menerus (makin)",
+            "en": "keeps on (more and more)"
+          },
+          "choices": ["一方", "えいきょう", "ていでん"],
+          "answer": 0,
+          "key": "three-241-l04"
         },
         {
           "kind": "drill",
@@ -1861,19 +1904,29 @@
           },
           "tokens": ["ユーエスジェー", "の", "チケット", "を", "買う", "つもりでした"],
           "distractors": ["座った"],
-          "key": "three-296-l06"
+          "key": "three-231-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["dekinai"],
-          "meaning": {
-            "id": "tidak bisa",
-            "en": "cannot"
-          },
-          "choices": ["出来ない", "分からない", "出ない"],
+          "type": "L03",
+          "words": ["teiden"],
+          "jp": "ていでん",
+          "choices": [
+            {
+              "id": "mati listrik",
+              "en": "power outage"
+            },
+            {
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
+            },
+            {
+              "id": "penghentian sementara",
+              "en": "interruption, pause"
+            }
+          ],
           "answer": 0,
-          "key": "three-307-l04"
+          "key": "three-249-l03"
         },
         {
           "kind": "drill",
@@ -1885,30 +1938,8 @@
             "en": "It is fine even if you are five minutes late."
           },
           "tokens": ["5分", "遅れても", "かまいません"],
-          "distractors": ["最中"],
-          "key": "three-297-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["geinin"],
-          "jp": "げいにん",
-          "choices": [
-            {
-              "id": "pelawak",
-              "en": "comedian"
-            },
-            {
-              "id": "pertandingan",
-              "en": "match, game"
-            },
-            {
-              "id": "sedang di tengah-tengah",
-              "en": "in the middle of"
-            }
-          ],
-          "answer": 0,
-          "key": "three-308-l02"
+          "distractors": ["きゅうげき"],
+          "key": "three-266-l06"
         },
         {
           "kind": "drill",
@@ -1920,98 +1951,159 @@
             "en": "You may use a card."
           },
           "tokens": ["カード", "を", "使っても", "かまいません"],
-          "distractors": ["かかってきました"],
-          "key": "three-298-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["manzai"],
-          "jp": "まんざい",
-          "choices": [
-            {
-              "id": "manzai (lawak duet)",
-              "en": "manzai (comic duo)"
-            },
-            {
-              "id": "pertandingan",
-              "en": "match, game"
-            },
-            {
-              "id": "terus-menerus (makin)",
-              "en": "keeps on (more and more)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-306-l03"
+          "distractors": ["にじ"],
+          "key": "three-267-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["monku"],
+          "words": ["kankoukyaku"],
           "meaning": {
-            "id": "protes, keluhan",
-            "en": "grumbling"
+            "id": "turis",
+            "en": "tourist"
           },
-          "choices": ["もんく", "試合", "ていでん"],
+          "choices": ["かんこうきゃく", "えいきょう", "試合"],
           "answer": 0,
-          "key": "three-310-l04"
+          "key": "three-274-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["fireworks", "nakitai", "pretty"],
+          "trains": "kurai",
+          "meaning": {
+            "id": "Kembang apinya indah sampai mau nangis.",
+            "en": "The fireworks were so beautiful I could have cried."
+          },
+          "tokens": ["花火", "は", "なきたい", "くらい", "きれい", "でした"],
+          "distractors": ["座った"],
+          "key": "three-268-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["okotta"],
-          "jp": "怒った",
+          "words": ["renrakushiyou"],
+          "jp": "れんらくしよう",
           "choices": [
             {
-              "id": "marah (lampau)",
-              "en": "got angry"
+              "id": "cara menghubungi",
+              "en": "way to contact"
             },
             {
-              "id": "duduk (lampau)",
-              "en": "sat down"
+              "id": "cara bilang",
+              "en": "way of saying"
             },
             {
-              "id": "keluar (lampau)",
-              "en": "went out"
+              "id": "cara memperbaiki",
+              "en": "way to fix"
             }
           ],
           "answer": 0,
-          "key": "three-311-l02"
+          "key": "three-275-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hitogomi", "front", "mienai"],
+          "trains": "kurai",
+          "meaning": {
+            "id": "Kerumunannya sampai depan tidak kelihatan.",
+            "en": "The crowd was so thick I could not see ahead."
+          },
+          "tokens": ["人込み", "で", "前", "が", "みえない", "くらいでした"],
+          "distractors": ["座った"],
+          "alternatives": [["前", "が", "人込み", "で", "みえない", "くらいでした"]],
+          "key": "three-269-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["wakaranai"],
-          "jp": "分からない",
+          "words": ["chuudan"],
+          "jp": "ちゅうだん",
           "choices": [
             {
-              "id": "tidak mengerti",
-              "en": "not understand"
+              "id": "penghentian sementara",
+              "en": "interruption, pause"
             },
             {
-              "id": "tidak bilang",
-              "en": "not say"
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
             },
             {
-              "id": "tidak keluar",
-              "en": "does not come out"
+              "id": "mati listrik",
+              "en": "power outage"
             }
           ],
           "answer": 0,
-          "key": "three-312-l03"
+          "key": "three-276-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nanimo"],
+          "words": ["bukka"],
           "meaning": {
-            "id": "apa pun (+negatif)",
-            "en": "nothing (+negative)"
+            "id": "harga barang",
+            "en": "prices"
           },
-          "choices": ["何も", "試合", "ぶっか"],
+          "choices": ["ぶっか", "えいきょう", "トラブル"],
           "answer": 0,
-          "key": "three-313-l04"
+          "key": "three-277-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["eikyou"],
+          "jp": "えいきょう",
+          "choices": [
+            {
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
+            },
+            {
+              "id": "kerugian",
+              "en": "damage, loss"
+            },
+            {
+              "id": "pertandingan",
+              "en": "match, game"
+            }
+          ],
+          "answer": 0,
+          "key": "three-278-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["renrakushiyou"],
+          "jp": "れんらくしよう",
+          "choices": [
+            {
+              "id": "cara menghubungi",
+              "en": "way to contact"
+            },
+            {
+              "id": "cara bilang",
+              "en": "way of saying"
+            },
+            {
+              "id": "cara memperbaiki",
+              "en": "way to fix"
+            }
+          ],
+          "answer": 0,
+          "key": "three-273-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["henka"],
+          "meaning": {
+            "id": "perubahan",
+            "en": "change, shift"
+          },
+          "choices": ["へんか", "えいきょう", "トラブル"],
+          "answer": 0,
+          "key": "three-280-l04"
         }
       ],
       "sessions": [
@@ -2030,16 +2122,16 @@
           "exercises": [
             "s3-carrier-速",
             "s3-match-1-2",
-            "three-236-l02",
-            "three-254-l04",
+            "three-208-l02",
+            "three-226-l04",
             "s3-write-a",
-            "three-234-l06",
+            "three-206-l06",
             "s3-carrier-号",
             "s3-listen-ulang",
             "s3-write-b",
             "s3-read-ulang",
-            "three-237-l06",
-            "three-239-l02"
+            "three-209-l06",
+            "three-211-l02"
           ]
         },
         {
@@ -2053,34 +2145,34 @@
           ],
           "exercises": [
             "s3-carrier-具",
-            "three-270-l04",
-            "three-284-l02",
+            "three-239-l04",
+            "three-251-l02",
             "s3-carrier-辞",
-            "three-257-l06",
-            "three-272-l04",
-            "three-258-l06j",
-            "three-285-l02j",
-            "three-259-l06",
-            "three-274-l04",
-            "three-260-l06",
-            "three-282-l03"
+            "three-228-l06",
+            "three-240-l04",
+            "three-229-l06j",
+            "three-252-l02j",
+            "three-230-l06",
+            "three-241-l04",
+            "three-231-l06",
+            "three-249-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-295-l06",
+            "three-266-l06",
             "s3-carrier-苦",
-            "three-296-l06",
-            "three-307-l04",
-            "three-297-l06",
-            "three-308-l02",
-            "three-298-l06",
-            "three-306-l03",
-            "three-310-l04",
-            "three-311-l02",
-            "three-312-l03",
-            "three-313-l04"
+            "three-267-l06",
+            "three-274-l04",
+            "three-268-l06",
+            "three-275-l02",
+            "three-269-l06",
+            "three-276-l03",
+            "three-277-l04",
+            "three-278-l02",
+            "three-273-l03",
+            "three-280-l04"
           ]
         }
       ]
@@ -2093,92 +2185,6 @@
       },
       "cards": [],
       "exercises": [
-        {
-          "key": "s4-listen-mix",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "totan",
-              "words": ["outside", "deta", "rain", "furidashimashita"],
-              "jp": "外に出たとたん、雨がふりだしました",
-              "meaning": {
-                "id": "Begitu keluar, hujan turun.",
-                "en": "The moment I stepped out, it started to rain."
-              }
-            },
-            {
-              "pattern": "saichuu",
-              "words": ["meeting-n", "saichuu", "phone-n", "kakattekimashita"],
-              "jp": "会議の最中に電話がかかってきました",
-              "meaning": {
-                "id": "Di tengah rapat, ada telepon masuk.",
-                "en": "A call came in in the middle of the meeting."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "totan",
-                "words": ["outside", "deta", "rain", "furidashimashita"],
-                "jp": "外に出たとたん、雨がふりだしました",
-                "meaning": {
-                  "id": "Begitu keluar, hujan turun.",
-                  "en": "The moment I stepped out, it started to rain."
-                }
-              },
-              {
-                "pattern": "saichuu",
-                "words": ["meeting-n", "saichuu", "phone-n", "kakattekimashita"],
-                "jp": "会議の最中に電話がかかってきました",
-                "meaning": {
-                  "id": "Di tengah rapat, ada telepon masuk.",
-                  "en": "A call came in in the middle of the meeting."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "totan",
-                "words": ["seki-seat", "suwatta", "sleep-mashita"],
-                "jp": "席に座ったとたん、ねました",
-                "meaning": {
-                  "id": "Begitu duduk, saya langsung tidur.",
-                  "en": "The moment I sat down, I fell asleep."
-                }
-              },
-              {
-                "pattern": "saichuu",
-                "words": ["meeting-n", "saichuu", "phone-n", "kakattekimashita"],
-                "jp": "会議の最中に電話がかかってきました",
-                "meaning": {
-                  "id": "Di tengah rapat, ada telepon masuk.",
-                  "en": "A call came in in the middle of the meeting."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "totan",
-                "words": ["window", "aketa", "wind", "haittekimashita"],
-                "jp": "窓をあけたとたん、風が入ってきました",
-                "meaning": {
-                  "id": "Begitu jendela dibuka, angin masuk.",
-                  "en": "The moment I opened the window, the wind came in."
-                }
-              },
-              {
-                "pattern": "totan",
-                "words": ["outside", "deta", "rain", "furidashimashita"],
-                "jp": "外に出たとたん、雨がふりだしました",
-                "meaning": {
-                  "id": "Begitu keluar, hujan turun.",
-                  "en": "The moment I stepped out, it started to rain."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "s4-write-a",
           "kind": "write",
@@ -2204,92 +2210,6 @@
           ],
           "example": "会議の最中に電話がかかってきました",
           "words": ["meeting-n", "saichuu", "phone-n", "kakattekimashita"]
-        },
-        {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "saichuu",
-              "words": ["meal-n", "saichuu", "teiden"],
-              "jp": "食事の最中にていでんになりました",
-              "meaning": {
-                "id": "Di tengah makan, listrik padam.",
-                "en": "The power went out in the middle of the meal."
-              }
-            },
-            {
-              "pattern": "totan",
-              "words": ["seki-seat", "suwatta", "sleep-mashita"],
-              "jp": "席に座ったとたん、ねました",
-              "meaning": {
-                "id": "Begitu duduk, saya langsung tidur.",
-                "en": "The moment I sat down, I fell asleep."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "saichuu",
-                "words": ["meal-n", "saichuu", "teiden"],
-                "jp": "食事の最中にていでんになりました",
-                "meaning": {
-                  "id": "Di tengah makan, listrik padam.",
-                  "en": "The power went out in the middle of the meal."
-                }
-              },
-              {
-                "pattern": "totan",
-                "words": ["seki-seat", "suwatta", "sleep-mashita"],
-                "jp": "席に座ったとたん、ねました",
-                "meaning": {
-                  "id": "Begitu duduk, saya langsung tidur.",
-                  "en": "The moment I sat down, I fell asleep."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "saichuu",
-                "words": ["meeting-n", "saichuu", "phone-n", "kakattekimashita"],
-                "jp": "会議の最中に電話がかかってきました",
-                "meaning": {
-                  "id": "Di tengah rapat, ada telepon masuk.",
-                  "en": "A call came in in the middle of the meeting."
-                }
-              },
-              {
-                "pattern": "totan",
-                "words": ["seki-seat", "suwatta", "sleep-mashita"],
-                "jp": "席に座ったとたん、ねました",
-                "meaning": {
-                  "id": "Begitu duduk, saya langsung tidur.",
-                  "en": "The moment I sat down, I fell asleep."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "saichuu",
-                "words": ["meal-n", "saichuu", "teiden"],
-                "jp": "食事の最中にていでんになりました",
-                "meaning": {
-                  "id": "Di tengah makan, listrik padam.",
-                  "en": "The power went out in the middle of the meal."
-                }
-              },
-              {
-                "pattern": "totan",
-                "words": ["outside", "deta", "rain", "furidashimashita"],
-                "jp": "外に出たとたん、雨がふりだしました",
-                "meaning": {
-                  "id": "Begitu keluar, hujan turun.",
-                  "en": "The moment I stepped out, it started to rain."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "s4-write-a2",
@@ -2318,171 +2238,12 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["teiden", "shiai", "kakattekimashita"]
+          "words": ["kyoufuu", "niji", "shidaini", "chuudan"]
         },
         {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tonight", "jisui-suru"],
-          "trains": "tsumori-datta",
-          "meaning": {
-            "id": "Rencananya malam ini saya mau masak sendiri.",
-            "en": "I was going to cook for myself tonight."
-          },
-          "tokens": ["こんばん", "は", "じすいする", "つもりでした"],
-          "distractors": ["ていでん"],
-          "key": "four-339-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["okotta"],
-          "jp": "怒った",
-          "choices": [
-            {
-              "id": "marah (lampau)",
-              "en": "got angry"
-            },
-            {
-              "id": "duduk (lampau)",
-              "en": "sat down"
-            },
-            {
-              "id": "keluar (lampau)",
-              "en": "went out"
-            }
-          ],
-          "answer": 0,
-          "key": "four-340-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["wakaranai"],
-          "jp": "分からない",
-          "choices": [
-            {
-              "id": "tidak mengerti",
-              "en": "not understand"
-            },
-            {
-              "id": "tidak bilang",
-              "en": "not say"
-            },
-            {
-              "id": "tidak keluar",
-              "en": "does not come out"
-            }
-          ],
-          "answer": 0,
-          "key": "four-341-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shinai"],
-          "meaning": {
-            "id": "tidak melakukan",
-            "en": "not do"
-          },
-          "choices": ["しない", "分からない", "出ない"],
-          "answer": 0,
-          "key": "four-363-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["fireworks", "nakitai", "pretty"],
-          "trains": "kurai",
-          "meaning": {
-            "id": "Kembang apinya indah sampai mau nangis.",
-            "en": "The fireworks were so beautiful I could have cried."
-          },
-          "tokens": ["花火", "は", "なきたい", "くらい", "きれい", "でした"],
-          "distractors": ["座った"],
-          "key": "four-342-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["iwanai"],
-          "jp": "言わない",
-          "choices": [
-            {
-              "id": "tidak bilang",
-              "en": "not say"
-            },
-            {
-              "id": "tidak keluar",
-              "en": "does not come out"
-            },
-            {
-              "id": "tidak bisa",
-              "en": "cannot"
-            }
-          ],
-          "answer": 0,
-          "key": "four-343-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["dekinai"],
-          "jp": "出来ない",
-          "choices": [
-            {
-              "id": "tidak bisa",
-              "en": "cannot"
-            },
-            {
-              "id": "tidak mengerti",
-              "en": "not understand"
-            },
-            {
-              "id": "tidak keluar",
-              "en": "does not come out"
-            }
-          ],
-          "answer": 0,
-          "key": "four-347-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["teinei"],
-          "meaning": {
-            "id": "sopan, teliti",
-            "en": "polite, careful"
-          },
-          "choices": ["ていねい", "試合", "一方"],
-          "answer": 0,
-          "key": "four-367-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hitogomi", "front", "mienai"],
-          "trains": "kurai",
-          "meaning": {
-            "id": "Kerumunannya sampai depan tidak kelihatan.",
-            "en": "The crowd was so thick I could not see ahead."
-          },
-          "tokens": ["人込み", "で", "前", "が", "みえない", "くらいでした"],
-          "distractors": ["座った"],
-          "alternatives": [["前", "が", "人込み", "で", "みえない", "くらいでした"]],
-          "key": "four-371-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["meue"],
-          "meaning": {
-            "id": "orang yang lebih senior",
-            "en": "superior, senior"
-          },
-          "choices": ["目上", "試合", "ていでん"],
-          "answer": 0,
-          "key": "four-372-l04"
+          "key": "s4-match-2",
+          "kind": "match",
+          "words": ["toraburu", "songai", "eikyou"]
         },
         {
           "kind": "drill",
@@ -2495,41 +2256,63 @@
           },
           "tokens": ["公園", "は", "ごみ", "だらけです"],
           "distractors": ["出た"],
-          "key": "four-373-l06"
+          "key": "four-307-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kujou"],
-          "meaning": {
-            "id": "keluhan",
-            "en": "complaint"
-          },
-          "choices": ["くじょう", "試合", "一方"],
+          "type": "L03",
+          "words": ["songai"],
+          "jp": "そんがい",
+          "choices": [
+            {
+              "id": "kerugian",
+              "en": "damage, loss"
+            },
+            {
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
+            },
+            {
+              "id": "penghentian sementara",
+              "en": "interruption, pause"
+            }
+          ],
           "answer": 0,
-          "key": "four-374-l04"
+          "key": "four-308-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["iwanai"],
-          "jp": "言わない",
+          "words": ["iiyou"],
+          "jp": "言いよう",
           "choices": [
             {
-              "id": "tidak bilang",
-              "en": "not say"
+              "id": "cara bilang",
+              "en": "way of saying"
             },
             {
-              "id": "tidak mengerti",
-              "en": "not understand"
+              "id": "cara menghubungi",
+              "en": "way to contact"
             },
             {
-              "id": "tidak keluar",
-              "en": "does not come out"
+              "id": "cara memperbaiki",
+              "en": "way to fix"
             }
           ],
           "answer": 0,
-          "key": "four-386-l02"
+          "key": "four-309-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["masumasu"],
+          "meaning": {
+            "id": "semakin, kian",
+            "en": "increasingly"
+          },
+          "choices": ["ますます", "えいきょう", "ちゅうだん"],
+          "answer": 0,
+          "key": "four-327-l04"
         },
         {
           "kind": "drill",
@@ -2541,20 +2324,188 @@
             "en": "My shoes got covered in mud."
           },
           "tokens": ["くつ", "が", "どろ", "だらけになりました"],
-          "distractors": ["ていでん"],
-          "key": "four-375-l06"
+          "distractors": ["強風"],
+          "key": "four-310-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["iiyou"],
+          "jp": "言いよう",
+          "choices": [
+            {
+              "id": "cara bilang",
+              "en": "way of saying"
+            },
+            {
+              "id": "cara menghubungi",
+              "en": "way to contact"
+            },
+            {
+              "id": "cara memperbaiki",
+              "en": "way to fix"
+            }
+          ],
+          "answer": 0,
+          "key": "four-311-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shirabeyou"],
+          "jp": "調べよう",
+          "choices": [
+            {
+              "id": "cara mencari tahu",
+              "en": "way to look up"
+            },
+            {
+              "id": "cara memperbaiki",
+              "en": "way to fix"
+            },
+            {
+              "id": "cara menghubungi",
+              "en": "way to contact"
+            }
+          ],
+          "answer": 0,
+          "key": "four-312-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["henji"],
+          "words": ["zouka"],
           "meaning": {
-            "id": "balasan",
-            "en": "reply"
+            "id": "peningkatan",
+            "en": "increase"
           },
-          "choices": ["返事", "試合", "一方"],
+          "choices": ["増加", "えいきょう", "試合"],
           "answer": 0,
-          "key": "four-376-l04"
+          "key": "four-331-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["mikoshi", "katsuide", "ase"],
+          "trains": "darake",
+          "meaning": {
+            "id": "Habis menggotong tandu, saya penuh keringat.",
+            "en": "After carrying the shrine, I am covered in sweat."
+          },
+          "tokens": ["みこし", "を", "かついで、", "あせ", "だらけです"],
+          "distractors": ["座った"],
+          "key": "four-339-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["genshou"],
+          "meaning": {
+            "id": "penurunan",
+            "en": "decrease"
+          },
+          "choices": ["げんしょう", "えいきょう", "トラブル"],
+          "answer": 0,
+          "key": "four-340-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["mattaku"],
+          "jp": "全く",
+          "choices": [
+            {
+              "id": "sama sekali",
+              "en": "completely, entirely"
+            },
+            {
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
+            },
+            {
+              "id": "masalah, kendala",
+              "en": "trouble, glitch"
+            }
+          ],
+          "answer": 0,
+          "key": "four-350-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["manzai"],
+          "meaning": {
+            "id": "manzai (lawak duet)",
+            "en": "manzai (comic duo)"
+          },
+          "choices": ["まんざい", "えいきょう", "ていでん"],
+          "answer": 0,
+          "key": "four-341-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["suwatta"],
+          "jp": "座った",
+          "choices": ["座った", "出た", "怒った"],
+          "answer": 0,
+          "key": "four-351-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shirabeyou"],
+          "jp": "調べよう",
+          "choices": [
+            {
+              "id": "cara mencari tahu",
+              "en": "way to look up"
+            },
+            {
+              "id": "cara memperbaiki",
+              "en": "way to fix"
+            },
+            {
+              "id": "cara menghubungi",
+              "en": "way to contact"
+            }
+          ],
+          "answer": 0,
+          "key": "four-348-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["geinin"],
+          "meaning": {
+            "id": "pelawak",
+            "en": "comedian"
+          },
+          "choices": ["げいにん", "えいきょう", "トラブル"],
+          "answer": 0,
+          "key": "four-342-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["nattoku"],
+          "jp": "なっとく",
+          "choices": [
+            {
+              "id": "paham dan menerima",
+              "en": "consent, understanding"
+            },
+            {
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
+            },
+            {
+              "id": "kerugian",
+              "en": "damage, loss"
+            }
+          ],
+          "answer": 0,
+          "key": "four-354-l02"
         }
       ],
       "sessions": [
@@ -2563,31 +2514,31 @@
           "exercises": [
             "s4-write-a",
             "s4-match-1",
-            "four-339-l06",
-            "four-340-l03",
-            "four-341-l02",
-            "four-363-l04",
+            "four-307-l06",
+            "four-308-l03",
+            "four-309-l02",
+            "four-327-l04",
             "s4-write-b",
-            "four-342-l06",
-            "four-343-l03",
+            "four-310-l06",
+            "four-311-l03",
             "s4-write-b2",
-            "four-347-l02",
-            "four-367-l04"
+            "four-312-l02",
+            "four-331-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
             "s4-write-a2",
-            "four-371-l06",
-            "four-372-l04",
-            "four-373-l06",
-            "four-374-l04",
-            "four-386-l02",
-            "s4-read-mix",
-            "four-375-l06",
-            "four-376-l04"
+            "s4-match-2",
+            "four-339-l06",
+            "four-340-l04",
+            "four-350-l02",
+            "four-341-l04",
+            "four-351-l02j",
+            "four-348-l03",
+            "four-342-l04",
+            "four-354-l02"
           ]
         }
       ]
@@ -2637,164 +2588,52 @@
           "words": ["shiai", "saichuu", "rain", "furidashimashita"]
         },
         {
-          "key": "palm-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "totan",
-              "words": ["outside", "deta", "rain", "furidashimashita"],
-              "jp": "外に出たとたん、雨がふりだしました",
-              "meaning": {
-                "id": "Begitu keluar, hujan turun.",
-                "en": "The moment I stepped out, it started to rain."
-              }
-            },
-            {
-              "pattern": "saichuu",
-              "words": ["meal-n", "saichuu", "teiden"],
-              "jp": "食事の最中にていでんになりました",
-              "meaning": {
-                "id": "Di tengah makan, listrik padam.",
-                "en": "The power went out in the middle of the meal."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "totan",
-                "words": ["outside", "deta", "rain", "furidashimashita"],
-                "jp": "外に出たとたん、雨がふりだしました",
-                "meaning": {
-                  "id": "Begitu keluar, hujan turun.",
-                  "en": "The moment I stepped out, it started to rain."
-                }
-              },
-              {
-                "pattern": "saichuu",
-                "words": ["meal-n", "saichuu", "teiden"],
-                "jp": "食事の最中にていでんになりました",
-                "meaning": {
-                  "id": "Di tengah makan, listrik padam.",
-                  "en": "The power went out in the middle of the meal."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "saichuu",
-                "words": ["meeting-n", "saichuu", "phone-n", "kakattekimashita"],
-                "jp": "会議の最中に電話がかかってきました",
-                "meaning": {
-                  "id": "Di tengah rapat, ada telepon masuk.",
-                  "en": "A call came in in the middle of the meeting."
-                }
-              },
-              {
-                "pattern": "saichuu",
-                "words": ["meal-n", "saichuu", "teiden"],
-                "jp": "食事の最中にていでんになりました",
-                "meaning": {
-                  "id": "Di tengah makan, listrik padam.",
-                  "en": "The power went out in the middle of the meal."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "totan",
-                "words": ["seki-seat", "suwatta", "sleep-mashita"],
-                "jp": "席に座ったとたん、ねました",
-                "meaning": {
-                  "id": "Begitu duduk, saya langsung tidur.",
-                  "en": "The moment I sat down, I fell asleep."
-                }
-              },
-              {
-                "pattern": "totan",
-                "words": ["outside", "deta", "rain", "furidashimashita"],
-                "jp": "外に出たとたん、雨がふりだしました",
-                "meaning": {
-                  "id": "Begitu keluar, hujan turun.",
-                  "en": "The moment I stepped out, it started to rain."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["mikoshi", "katsuide", "ase"],
-          "trains": "darake",
-          "meaning": {
-            "id": "Habis menggotong tandu, saya penuh keringat.",
-            "en": "After carrying the shrine, I am covered in sweat."
-          },
-          "tokens": ["みこし", "を", "かついで、", "あせ", "だらけです"],
-          "distractors": ["座った"],
-          "key": "palm-400-l06"
-        },
-        {
           "kind": "drill",
           "type": "L03",
-          "words": ["dekinai"],
-          "jp": "出来ない",
+          "words": ["mattaku"],
+          "jp": "全く",
           "choices": [
             {
-              "id": "tidak bisa",
-              "en": "cannot"
+              "id": "sama sekali",
+              "en": "completely, entirely"
             },
             {
-              "id": "tidak mengerti",
-              "en": "not understand"
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
             },
             {
-              "id": "tidak keluar",
-              "en": "does not come out"
+              "id": "masalah, kendala",
+              "en": "trouble, glitch"
             }
           ],
           "answer": 0,
-          "key": "palm-402-l03"
+          "key": "palm-371-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["anken"],
+          "words": ["okotta"],
           "meaning": {
-            "id": "urusan, proyek",
-            "en": "matter, case"
+            "id": "marah (lampau)",
+            "en": "got angry"
           },
-          "choices": ["あんけん", "試合", "かんこうきゃく"],
+          "choices": ["怒った", "座った", "出た"],
           "answer": 0,
-          "key": "palm-403-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["osaka", "summer", "nemurenai", "hot-weather"],
-          "trains": "kurai",
-          "meaning": {
-            "id": "Musim panas Osaka panasnya sampai tidak bisa tidur.",
-            "en": "Osaka summers are so hot you cannot sleep."
-          },
-          "tokens": ["おおさか", "の", "夏", "は", "ねむれない", "くらい", "暑い", "です"],
-          "distractors": ["ていでん"],
-          "key": "palm-401-l06"
+          "key": "palm-372-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["monku"],
-          "jp": "もんく",
+          "words": ["ippou"],
+          "jp": "一方",
           "choices": [
             {
-              "id": "protes, keluhan",
-              "en": "grumbling"
+              "id": "terus-menerus (makin)",
+              "en": "keeps on (more and more)"
             },
             {
-              "id": "pertandingan",
-              "en": "match, game"
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
             },
             {
               "id": "mati listrik",
@@ -2802,50 +2641,106 @@
             }
           ],
           "answer": 0,
-          "key": "palm-404-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shiryou"],
-          "meaning": {
-            "id": "bahan, dokumen",
-            "en": "materials"
-          },
-          "choices": ["しりょう", "試合", "ぶっか"],
-          "answer": 0,
-          "key": "palm-407-l04"
+          "key": "palm-373-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nanimo"],
-          "jp": "何も",
+          "words": ["nattoku"],
+          "jp": "なっとく",
           "choices": [
             {
-              "id": "apa pun (+negatif)",
-              "en": "nothing (+negative)"
+              "id": "paham dan menerima",
+              "en": "consent, understanding"
             },
             {
-              "id": "pertandingan",
-              "en": "match, game"
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
             },
             {
-              "id": "harga barang",
-              "en": "prices"
+              "id": "kerugian",
+              "en": "damage, loss"
             }
           ],
           "answer": 0,
-          "key": "palm-410-l03"
+          "key": "palm-375-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["saichuu"],
-          "jp": "最中",
-          "choices": ["最中", "試合", "一方"],
+          "words": ["kyuugeki"],
+          "jp": "きゅうげき",
+          "choices": ["きゅうげき", "えいきょう", "ていでん"],
           "answer": 0,
-          "key": "palm-405-l02j"
+          "key": "palm-374-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["wakaranai"],
+          "meaning": {
+            "id": "tidak mengerti",
+            "en": "not understand"
+          },
+          "choices": ["分からない", "言わない", "出ない"],
+          "answer": 0,
+          "key": "palm-376-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kankoukyaku"],
+          "jp": "かんこうきゃく",
+          "choices": [
+            {
+              "id": "turis",
+              "en": "tourist"
+            },
+            {
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
+            },
+            {
+              "id": "pertandingan",
+              "en": "match, game"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-377-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ippou"],
+          "jp": "一方",
+          "choices": [
+            {
+              "id": "terus-menerus (makin)",
+              "en": "keeps on (more and more)"
+            },
+            {
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
+            },
+            {
+              "id": "mati listrik",
+              "en": "power outage"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-379-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["joudan"],
+          "meaning": {
+            "id": "candaan, gurauan",
+            "en": "joke"
+          },
+          "choices": ["じょうだん", "えいきょう", "トラブル"],
+          "answer": 0,
+          "key": "palm-380-l04"
         }
       ],
       "sessions": [
@@ -2853,17 +2748,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-400-l06",
-            "palm-402-l03",
-            "palm-403-l04",
+            "palm-371-l03",
+            "palm-372-l04",
+            "palm-373-l02",
             "palm-write-b",
-            "palm-401-l06",
-            "palm-404-l02",
-            "palm-407-l04",
+            "palm-375-l03",
+            "palm-374-l02j",
+            "palm-376-l04",
             "palm-write-b2",
-            "palm-410-l03",
-            "palm-405-l02j"
+            "palm-377-l02",
+            "palm-379-l03",
+            "palm-380-l04"
           ]
         }
       ]
@@ -2929,224 +2824,102 @@
           "words": ["meeting-n", "saichuu", "phone-n", "kakattekimashita"]
         },
         {
-          "key": "rev-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "saichuu",
-              "words": ["meeting-n", "saichuu", "phone-n", "kakattekimashita"],
-              "jp": "会議の最中に電話がかかってきました",
-              "meaning": {
-                "id": "Di tengah rapat, ada telepon masuk.",
-                "en": "A call came in in the middle of the meeting."
-              }
-            },
-            {
-              "pattern": "totan",
-              "words": ["fireworks", "hajimatta", "child", "nakidashimashita"],
-              "jp": "花火が始まったとたん、子どもがなきだしました",
-              "meaning": {
-                "id": "Begitu kembang api mulai, anak itu menangis.",
-                "en": "As soon as the fireworks started, the child burst into tears."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "saichuu",
-                "words": ["meeting-n", "saichuu", "phone-n", "kakattekimashita"],
-                "jp": "会議の最中に電話がかかってきました",
-                "meaning": {
-                  "id": "Di tengah rapat, ada telepon masuk.",
-                  "en": "A call came in in the middle of the meeting."
-                }
-              },
-              {
-                "pattern": "totan",
-                "words": ["fireworks", "hajimatta", "child", "nakidashimashita"],
-                "jp": "花火が始まったとたん、子どもがなきだしました",
-                "meaning": {
-                  "id": "Begitu kembang api mulai, anak itu menangis.",
-                  "en": "As soon as the fireworks started, the child burst into tears."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "totan",
-                "words": ["outside", "deta", "rain", "furidashimashita"],
-                "jp": "外に出たとたん、雨がふりだしました",
-                "meaning": {
-                  "id": "Begitu keluar, hujan turun.",
-                  "en": "The moment I stepped out, it started to rain."
-                }
-              },
-              {
-                "pattern": "totan",
-                "words": ["fireworks", "hajimatta", "child", "nakidashimashita"],
-                "jp": "花火が始まったとたん、子どもがなきだしました",
-                "meaning": {
-                  "id": "Begitu kembang api mulai, anak itu menangis.",
-                  "en": "As soon as the fireworks started, the child burst into tears."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "saichuu",
-                "words": ["meal-n", "saichuu", "teiden"],
-                "jp": "食事の最中にていでんになりました",
-                "meaning": {
-                  "id": "Di tengah makan, listrik padam.",
-                  "en": "The power went out in the middle of the meal."
-                }
-              },
-              {
-                "pattern": "saichuu",
-                "words": ["meeting-n", "saichuu", "phone-n", "kakattekimashita"],
-                "jp": "会議の最中に電話がかかってきました",
-                "meaning": {
-                  "id": "Di tengah rapat, ada telepon masuk.",
-                  "en": "A call came in in the middle of the meeting."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["deta", "suwatta", "haittekimashita", "saichuu"]
+          "words": ["deta", "suwatta", "haittekimashita", "kyuugeki"]
         },
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["teiden", "shiai", "kakattekimashita"]
+          "words": ["kyoufuu", "niji", "shidaini", "saichuu"]
         },
         {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["happyou"],
-          "meaning": {
-            "id": "presentasi",
-            "en": "presentation"
-          },
-          "choices": ["はっぴょう", "試合", "最中"],
-          "answer": 0,
-          "key": "review-433-l04"
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["teiden", "shiai", "kakattekimashita", "chuudan"]
+        },
+        {
+          "key": "rev-match-4",
+          "kind": "match",
+          "words": ["toraburu", "songai", "eikyou"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["nanimo"],
-          "jp": "何も",
+          "words": ["bukka"],
+          "jp": "ぶっか",
           "choices": [
-            {
-              "id": "apa pun (+negatif)",
-              "en": "nothing (+negative)"
-            },
-            {
-              "id": "pertandingan",
-              "en": "match, game"
-            },
             {
               "id": "harga barang",
               "en": "prices"
+            },
+            {
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
+            },
+            {
+              "id": "masalah, kendala",
+              "en": "trouble, glitch"
             }
           ],
           "answer": 0,
-          "key": "review-435-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["chousa"],
-          "meaning": {
-            "id": "survei",
-            "en": "survey"
-          },
-          "choices": ["ちょうさ", "試合", "一方"],
-          "answer": 0,
-          "key": "review-437-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["monku"],
-          "jp": "もんく",
-          "choices": [
-            {
-              "id": "protes, keluhan",
-              "en": "grumbling"
-            },
-            {
-              "id": "pertandingan",
-              "en": "match, game"
-            },
-            {
-              "id": "mati listrik",
-              "en": "power outage"
-            }
-          ],
-          "answer": 0,
-          "key": "review-434-l03"
+          "key": "review-409-l02"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shinai"],
-          "jp": "しない",
+          "words": ["henka"],
+          "jp": "へんか",
           "choices": [
             {
-              "id": "tidak melakukan",
-              "en": "not do"
+              "id": "perubahan",
+              "en": "change, shift"
             },
             {
-              "id": "tidak mengerti",
-              "en": "not understand"
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
             },
             {
-              "id": "tidak keluar",
-              "en": "does not come out"
+              "id": "masalah, kendala",
+              "en": "trouble, glitch"
             }
           ],
           "answer": 0,
-          "key": "review-439-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["enryo"],
-          "meaning": {
-            "id": "sungkan",
-            "en": "holding back"
-          },
-          "choices": ["えんりょ", "試合", "一方"],
-          "answer": 0,
-          "key": "review-440-l04"
+          "key": "review-413-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["teinei"],
-          "jp": "ていねい",
+          "words": ["kankoukyaku"],
+          "jp": "かんこうきゃく",
           "choices": [
             {
-              "id": "sopan, teliti",
-              "en": "polite, careful"
+              "id": "turis",
+              "en": "tourist"
+            },
+            {
+              "id": "pengaruh, dampak",
+              "en": "influence, effect"
             },
             {
               "id": "pertandingan",
               "en": "match, game"
-            },
-            {
-              "id": "terus-menerus (makin)",
-              "en": "keeps on (more and more)"
             }
           ],
           "answer": 0,
-          "key": "review-441-l03"
+          "key": "review-408-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["iwanai"],
+          "meaning": {
+            "id": "tidak bilang",
+            "en": "not say"
+          },
+          "choices": ["言わない", "分からない", "出ない"],
+          "answer": 0,
+          "key": "review-414-l04"
         }
       ],
       "sessions": [
@@ -3154,19 +2927,17 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-listen",
             "rev-match-1",
-            "review-433-l04",
+            "review-409-l02",
             "rev-write-b",
             "rev-match-2",
-            "review-435-l02",
-            "review-437-l04",
+            "review-413-l02",
             "rev-write-a2",
-            "review-434-l03",
-            "review-439-l02",
+            "rev-match-3",
+            "review-408-l03",
             "rev-write-b2",
-            "review-440-l04",
-            "review-441-l03"
+            "rev-match-4",
+            "review-414-l04"
           ]
         }
       ]

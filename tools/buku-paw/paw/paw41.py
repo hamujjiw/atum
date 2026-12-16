@@ -10,8 +10,8 @@ BOOK = Book(
         'membaca dan menulis kanji 空',
     ],
     warmup=[
-        fill('この店でカードを使う事が出来ます', '事が出来ます', lead='Lengkapi:', hint='bisa memakai'),
-        fill('しゅみはサッカーを見る事です', '事です', lead='Lengkapi:', hint='hobi menonton'),
+        fill('この店でカードを使うことができます', 'ことができます', lead='Lengkapi:', hint='bisa memakai'),
+        fill('しゅみはサッカーを見ることです', 'ことです', lead='Lengkapi:', hint='hobi menonton'),
         fill('寝る前に本を読みます', '前に', lead='Isi kata urutan:', hint='sebelum tidur'),
     ],
     vocab=[
@@ -27,11 +27,11 @@ BOOK = Book(
             'Vたことがあります: menceritakan pengalaman ("pernah ...")',
             'V bentuk た + ことがあります',
             examples=[
-                'みやじまへ行った事があります',
-                '着物を着た事があります',
-                'ふじさんに登った事がありますか',
-                'おんせんに入った事があります',
-                'なんかいもおこのみやきを食べた事があります',
+                'みやじまへ行ったことがあります',
+                '着物を着たことがあります',
+                'ふじさんに登ったことがありますか',
+                'おんせんに入ったことがあります',
+                'なんかいもおこのみやきを食べたことがあります',
             ],
             body='Cara membuat *bentuk た* sama persis dengan bentuk て, cukup ganti akhiran *て* menjadi *た* (dan *で* '
                  'menjadi *だ*): 行って → *いった*, 食べて → *たべた*, 読んで → *よんだ*. Gabungkan bentuk た dengan '
@@ -39,13 +39,14 @@ BOOK = Book(
                  '*はい、いちどあります*.',
             tips=[
                 'Pakai Vたことがあります untuk pengalaman hidup secara umum, bukan kejadian rutin seperti "kemarin makan nasi".',
-                'Jangan memakai ました di depan ことがあります: bukan ✗{行きました事があります}, melainkan 行った事があります.',
+                'Jangan memakai ました di depan ことがあります: bukan ✗{行きましたことがあります}, melainkan 行ったことがあります.',
+                'Dalam tulisan Jepang modern, こと pada pola ことがあります lazim ditulis dalam hiragana.',
             ],
             exercise=[
-                fill('みやじまへ行った事があります', '行った', hint='pergi (bentuk た)'),
-                fill('おんせんに入った事があります', '事があります', hint='pernah'),
-                order('ふじさんに登った事がありますか', ['ふじさんに', '登った', '事が', 'ありますか']),
-                write('Tulis: "Saya pernah membuat okonomiyaki."', 'おこのみやきを作った事があります'),
+                fill('みやじまへ行ったことがあります', '行った', hint='pergi (bentuk た)'),
+                fill('おんせんに入ったことがあります', 'ことがあります', hint='pernah'),
+                order('ふじさんに登ったことがありますか', ['ふじさんに', '登った', 'ことが', 'ありますか']),
+                write('Tulis: "Saya pernah membuat okonomiyaki."', 'おこのみやきを作ったことがあります'),
             ],
         ),
     ],
@@ -56,17 +57,17 @@ BOOK = Book(
         'title': 'Berbagi pengalaman di Jepang',
         'intro': 'Tanaka dan Rina saling bercerita tentang tempat dan budaya Jepang yang pernah mereka coba.',
         'lines': [
-            ('Tanaka', 'ふじさんに登った事がありますか'),
+            ('Tanaka', 'ふじさんに登ったことがありますか'),
             ('Rina', 'はい、いちどあります'),
-            ('Rina', 'みやじまへ行った事があります'),
-            ('Rina', 'なんかいもおこのみやきを食べた事があります'),
-            ('Tanaka', 'おんせんに入った事があります'),
-            ('Rina', '着物を着た事があります'),
+            ('Rina', 'みやじまへ行ったことがあります'),
+            ('Tanaka', 'おんせんに入ったことがあります'),
+            ('Rina', 'なんかいもおこのみやきを食べたことがあります'),
+            ('Tanaka', '着物を着たことがあります'),
         ],
         'questions': [
             ask('Apakah Rina pernah mendaki Gunung Fuji? Berapa kali?', 'Ya, pernah sekali (はい、いちどあります).'),
             ask('Seberapa sering Rina pernah makan okonomiyaki?', 'Sudah berkali-kali (なんかいも).'),
-            ask('Pengalaman apa yang diceritakan Tanaka?', 'Pernah berendam di onsen (おんせんに入った事があります).'),
+            ask('Dua pengalaman apa yang diceritakan Tanaka?', 'Pernah berendam di onsen (おんせんに入ったことがあります) dan memakai kimono (着物を着たことがあります).'),
         ],
     },
     culture=[
@@ -82,9 +83,9 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('このまんがを読んだ事があります'),
-        read('着物を着た事があります'),
-        write('Tulis: "Saya pernah membuat okonomiyaki."', 'おこのみやきを作った事があります'),
+        read('このまんがを読んだことがあります'),
+        read('着物を着たことがあります'),
+        write('Tulis: "Saya pernah membuat okonomiyaki."', 'おこのみやきを作ったことがあります'),
         kanji_write(('そら', '空')),
     ],
     can=[

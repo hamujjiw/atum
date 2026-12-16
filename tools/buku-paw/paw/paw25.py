@@ -30,7 +30,7 @@ BOOK = Book(
             examples=[
                 '私はおこのみやきがすきです',
                 '私はからい食べ物がきらいです',
-                'なにがいちばんすきですか',
+                'おこのみやきがいちばんすきです',
             ],
             body='Kata *すき* (suka) dan *きらい* (tidak suka) adalah kata sifat な, sehingga hal yang disukai ditandai '
                  'partikel *が*, bukan を. Tambahkan *とても* ("sangat") atau *いちばん* ("paling").',
@@ -87,8 +87,8 @@ BOOK = Book(
         'title': 'Makanan favorit di Hiroshima',
         'intro': 'Rina baru tiba di Hiroshima dan mengobrol dengan Tanaka soal makanan yang disukai.',
         'lines': [
-            ('Tanaka', 'なにがいちばんすきですか'),
-            ('Rina', '私はおこのみやきがすきです'),
+            ('Tanaka', '私はもみじまんじゅうがとてもすきです'),
+            ('Rina', 'おこのみやきがいちばんすきです'),
             ('Tanaka', 'どうしておこのみやきがすきですか'),
             ('Rina', 'とてもおいしいですから'),
             ('Rina', '私はからい食べ物がきらいです'),

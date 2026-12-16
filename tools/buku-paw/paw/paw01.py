@@ -71,11 +71,11 @@ BOOK = Book(
             ('Rina', 'わたしはがくせいです'),
             ('Tanaka', 'わたしはせんせいじゃないです'),
             ('Tanaka', 'わたしはせいとです'),
-            ('Rina', 'あなたはがくせいです'),
+            ('Rina', 'あなたはせいとです'),
         ],
         'questions': [
             ask('Apa peran Rina di percakapan ini?', 'Mahasiswa.'),
-            ask('Apakah Tanaka seorang guru? Dari kalimat mana kamu tahu?', 'Bukan. Tanaka bilang わたしはせんせいじゃないです.'),
+            ask('Apakah Tanaka guru? Dari kalimat mana kamu tahu?', 'Bukan. Tanaka bilang わたしはせんせいじゃないです.'),
             ask('Partikel は di kalimat わたしはがくせいです dibaca apa?', 'Dibaca "wa".'),
         ],
     },

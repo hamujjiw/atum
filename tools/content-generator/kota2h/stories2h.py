@@ -281,7 +281,7 @@ story('h-u18', 'Sampai jumpa, Hiroshima', 'See you, Hiroshima', [
     panel('rumah', 'Besok kucingmu pindah ke Okayama. Malam ini teman-teman datang dari Fukuoka.',
           'Tomorrow your cat moves to Okayama. Tonight the friends come over from Fukuoka.',
           {'atum': 'idle', 'miko': 'idle', 'me': 'idle'},
-          [line('miko', 'ニュースを見ましたか。'), line('atum', 'ニュースはあしたは雨だと言いました。')]),
+          [line('miko', 'ニュースを見ましたか。'), line('atum', 'ニュースであしたは雨だと言っていました。', 'Berita bilang besok hujan.', 'The news said it will rain tomorrow.')]),
     panel('rumah', 'Miko khawatir soal perjalanan besok.',
           "Miko is worried about tomorrow's trip.",
           {'miko': 'sad', 'me': 'happy'},

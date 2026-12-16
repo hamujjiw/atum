@@ -62,6 +62,24 @@
       "spellings": ["公害"]
     },
     {
+      "key": "fuyasu",
+      "jp": "ふやす",
+      "meaning": {
+        "id": "menambah, memperbanyak",
+        "en": "to increase (something)"
+      },
+      "spellings": ["増やす"]
+    },
+    {
+      "key": "herasu",
+      "jp": "へらす",
+      "meaning": {
+        "id": "mengurangi",
+        "en": "to reduce, decrease"
+      },
+      "spellings": ["減らす"]
+    },
+    {
       "key": "mensetsu",
       "jp": "めんせつ",
       "meaning": {
@@ -97,6 +115,41 @@
         "en": "office"
       },
       "spellings": ["事務所"]
+    },
+    {
+      "key": "kensaku",
+      "jp": "けんさく",
+      "meaning": {
+        "id": "pencarian digital",
+        "en": "search (online)"
+      },
+      "spellings": ["検索"]
+    },
+    {
+      "key": "tateru",
+      "jp": "たてる",
+      "meaning": {
+        "id": "membangun, mendirikan",
+        "en": "to build, set up"
+      },
+      "spellings": ["建てる"]
+    },
+    {
+      "key": "matomeru",
+      "jp": "まとめる",
+      "meaning": {
+        "id": "merangkum, mengumpulkan",
+        "en": "to summarize, gather"
+      }
+    },
+    {
+      "key": "hirogeru",
+      "jp": "ひろげる",
+      "meaning": {
+        "id": "memperluas, membentangkan",
+        "en": "to spread, expand"
+      },
+      "spellings": ["広げる"]
     }
   ],
   "carriers": [
@@ -162,7 +215,7 @@
           "words": ["koujou", "kagaku", "susunde-iru"]
         },
         {
-          "words": ["kougai"]
+          "words": ["kougai", "fuyasu", "herasu"]
         },
         {
           "pattern": "ni-oite",
@@ -203,8 +256,8 @@
           "kind": "write",
           "target": "ni-oite",
           "prompt": {
-            "id": "Katakan: aichi nomor satu dalam ekspor mobil.",
-            "en": "Say: aichi is number one in car exports."
+            "id": "Katakan: Aichi nomor satu dalam ekspor mobil.",
+            "en": "Say: Aichi is number one in car exports."
           },
           "accept": [
             "^(?:あいちけん|愛知県)は(?:くるま|車)の(?:ゆしゅつ|輸出)において(?:いちばん|一番)です$"
@@ -243,7 +296,7 @@
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["koujou", "yushutsu", "keizai", "kagaku", "susunde-iru", "kougai"]
+          "words": ["koujou", "yushutsu", "keizai", "kagaku"]
         },
         {
           "kind": "drill",
@@ -260,8 +313,8 @@
               "en": "economy"
             },
             {
-              "id": "panggung",
-              "en": "stage"
+              "id": "peristiwa, kasus",
+              "en": "incident, case"
             }
           ],
           "answer": 0,
@@ -282,54 +335,79 @@
               "en": "export"
             },
             {
-              "id": "lonceng",
-              "en": "bell"
+              "id": "polisi",
+              "en": "police"
             }
           ],
           "answer": 0,
           "key": "one-03-l02"
         },
         {
-          "key": "one-05-l05",
+          "kind": "drill",
+          "type": "L04",
+          "words": ["toho"],
+          "meaning": {
+            "id": "jalan kaki",
+            "en": "on foot"
+          },
+          "choices": ["徒歩", "経済", "かね"],
+          "answer": 0,
+          "key": "one-05-l04"
+        },
+        {
+          "key": "one-06-l05",
           "kind": "match",
-          "words": ["shutsuen", "kyoushi", "terebitou", "toho"]
+          "words": ["kyouiku", "shakai", "yameru", "toho"]
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["this-n", "room", "hitorigurashi"],
+          "trains": "muki",
+          "meaning": {
+            "id": "Kamar ini cocok untuk tinggal sendiri.",
+            "en": "This room is suited for living alone."
+          },
+          "before": "この部屋は一人暮らし",
+          "after": "です",
+          "choices": ["むき", "ごと", "づらい"],
+          "answer": 0,
+          "key": "one-13-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["toho"],
-          "jp": "徒歩",
+          "words": ["keizai"],
+          "jp": "経済",
           "choices": [
-            {
-              "id": "jalan kaki",
-              "en": "on foot"
-            },
             {
               "id": "ekonomi",
               "en": "economy"
             },
             {
-              "id": "siaran",
-              "en": "broadcast"
+              "id": "ekspor",
+              "en": "export"
+            },
+            {
+              "id": "polisi",
+              "en": "police"
             }
           ],
           "answer": 0,
-          "key": "one-13-l03"
+          "key": "one-09-l03"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["this-n", "bangumi", "child"],
-          "trains": "muki",
+          "type": "L06",
+          "words": ["aichiken", "car", "yushutsu", "most"],
+          "trains": "ni-oite",
           "meaning": {
-            "id": "Acara ini cocok untuk anak-anak.",
-            "en": "This show is suited for kids."
+            "id": "Aichi nomor satu dalam ekspor mobil.",
+            "en": "Aichi is number one in car exports."
           },
-          "before": "この番組は子供",
-          "after": "です",
-          "choices": ["むき", "ごと", "づらい"],
-          "answer": 0,
-          "key": "one-12-l09"
+          "tokens": ["愛知県", "は", "車", "の", "輸出", "において", "一番", "です"],
+          "distractors": ["種類"],
+          "key": "one-02-l06"
         },
         {
           "kind": "drill",
@@ -346,12 +424,12 @@
               "en": "economy"
             },
             {
-              "id": "panggung",
-              "en": "stage"
+              "id": "peristiwa, kasus",
+              "en": "incident, case"
             }
           ],
           "answer": 0,
-          "key": "one-09-l02"
+          "key": "one-10-l02"
         },
         {
           "kind": "drill",
@@ -366,20 +444,7 @@
           "after": "、しんかんせんより高いです",
           "choices": ["どころか", "わりに", "ついでに"],
           "answer": 0,
-          "key": "one-17-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "bangumi", "child"],
-          "trains": "muki",
-          "meaning": {
-            "id": "Acara ini cocok untuk anak-anak.",
-            "en": "This show is suited for kids."
-          },
-          "tokens": ["この", "番組", "は", "子供", "むきです"],
-          "distractors": ["煙"],
-          "key": "one-06-l06"
+          "key": "one-18-l09"
         },
         {
           "kind": "drill",
@@ -401,7 +466,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-31-l03"
+          "key": "one-29-l03"
         },
         {
           "kind": "drill",
@@ -418,15 +483,15 @@
               "en": "factory"
             },
             {
-              "id": "siaran",
-              "en": "broadcast"
+              "id": "lonceng",
+              "en": "bell"
             }
           ],
           "answer": 0,
-          "key": "one-33-l02"
+          "key": "one-30-l02"
         },
         {
-          "key": "one-35-l05",
+          "key": "one-31-l05",
           "kind": "match",
           "words": ["susunde-iru", "yushutsu", "keizai", "koujou"]
         },
@@ -440,20 +505,20 @@
           },
           "choices": ["輸出", "科学", "経済"],
           "answer": 0,
-          "key": "one-50-l04"
+          "key": "one-46-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "koosu", "toho", "kankoukyaku"],
+          "words": ["this-n", "room", "hitorigurashi"],
           "trains": "muki",
           "meaning": {
-            "id": "Rute ini cocok untuk turis yang jalan kaki.",
-            "en": "This route suits tourists on foot."
+            "id": "Kamar ini cocok untuk tinggal sendiri.",
+            "en": "This room is suited for living alone."
           },
-          "tokens": ["この", "コース", "は", "徒歩", "の", "観光客", "むきです"],
-          "distractors": ["工場"],
-          "key": "one-36-l06"
+          "tokens": ["この", "部屋", "は", "一人暮らし", "むきです"],
+          "distractors": ["進んでいる"],
+          "key": "one-32-l06"
         },
         {
           "kind": "drill",
@@ -468,7 +533,7 @@
           "after": "、食べすぎました",
           "choices": ["ものだから", "わりに", "ついでに"],
           "answer": 0,
-          "key": "one-49-l09"
+          "key": "one-45-l09"
         },
         {
           "kind": "drill",
@@ -486,7 +551,32 @@
               "en": "cafe breakfast set"
             }
           ],
-          "key": "one-37-l06j"
+          "key": "one-33-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["keizai"],
+          "meaning": {
+            "id": "ekonomi",
+            "en": "economy"
+          },
+          "choices": ["経済", "科学", "工場"],
+          "answer": 0,
+          "key": "one-48-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "koosu", "toho", "kankoukyaku"],
+          "trains": "muki",
+          "meaning": {
+            "id": "Rute ini cocok untuk turis yang jalan kaki.",
+            "en": "This route is suited for tourists on foot."
+          },
+          "tokens": ["この", "コース", "は", "徒歩", "の", "観光客", "むきです"],
+          "distractors": ["工場"],
+          "key": "one-34-l06"
         },
         {
           "kind": "drill",
@@ -498,35 +588,7 @@
           },
           "choices": ["工場", "科学", "輸出"],
           "answer": 0,
-          "key": "one-32-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["housou", "tv", "rajio", "tsutaeru-v"],
-          "trains": "to-wa",
-          "meaning": {
-            "id": "Siaran adalah menyampaikan lewat TV atau radio.",
-            "en": "Broadcasting means sending things out over TV or radio."
-          },
-          "tokens": ["放送", "とは、", "テレビ", "や", "ラジオ", "で", "伝える", "ことです"],
-          "distractors": ["経済"],
-          "alternatives": [
-            ["放送", "とは、", "ラジオ", "で", "テレビ", "や", "伝える", "ことです"]
-          ],
-          "key": "one-38-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kagaku"],
-          "meaning": {
-            "id": "sains",
-            "en": "science"
-          },
-          "choices": ["科学", "工場", "放送"],
-          "answer": 0,
-          "key": "one-34-l04"
+          "key": "one-50-l04"
         },
         {
           "kind": "drill",
@@ -543,37 +605,45 @@
               "en": "science"
             },
             {
-              "id": "panggung",
-              "en": "stage"
+              "id": "peristiwa, kasus",
+              "en": "incident, case"
             }
           ],
           "answer": 0,
           "key": "one-61-l03"
         },
         {
+          "key": "one-63-l05",
+          "kind": "match",
+          "words": ["fuyasu", "herasu", "yushutsu", "keizai"]
+        },
+        {
           "kind": "drill",
           "type": "L04",
-          "words": ["keizai"],
+          "words": ["kagaku"],
           "meaning": {
-            "id": "ekonomi",
-            "en": "economy"
+            "id": "sains",
+            "en": "science"
           },
-          "choices": ["経済", "公害", "科学"],
+          "choices": ["科学", "公害", "事件"],
           "answer": 0,
-          "key": "one-77-l04"
+          "key": "one-79-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kimi", "bangumi", "shutsuen", "odorokimashita"],
+          "words": ["housou", "tv", "rajio", "tsutaeru-v"],
           "trains": "to-wa",
           "meaning": {
-            "id": "Tak disangka kamu tampil di acara TV, aku kaget.",
-            "en": "To think you'd be on TV, I was surprised."
+            "id": "Siaran adalah menyampaikan lewat TV atau radio.",
+            "en": "Broadcasting means sending things out over TV or radio."
           },
-          "tokens": ["君", "が", "番組", "に", "出演", "するとは、", "おどろきました"],
-          "distractors": ["公害"],
-          "key": "one-62-l06"
+          "tokens": ["放送", "とは、", "テレビ", "や", "ラジオ", "で", "伝える", "ことです"],
+          "distractors": ["経済"],
+          "alternatives": [
+            ["放送", "とは、", "ラジオ", "で", "テレビ", "や", "伝える", "ことです"]
+          ],
+          "key": "one-64-l06"
         },
         {
           "kind": "drill",
@@ -595,45 +665,50 @@
             }
           ],
           "answer": 0,
-          "key": "one-78-l02"
+          "key": "one-80-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["terebitou", "restaurant", "kankoukyaku"],
-          "trains": "muki",
+          "words": ["kimi", "bangumi", "shutsuen", "odorokimashita"],
+          "trains": "to-wa",
           "meaning": {
-            "id": "Restoran di Menara TV cocok untuk turis.",
-            "en": "The restaurant in the TV tower is aimed at tourists."
+            "id": "Tak disangka kamu tampil di acara TV, aku kaget.",
+            "en": "To think you'd be on TV, I was surprised."
           },
-          "tokens": ["テレビとう", "の", "レストラン", "は", "観光客", "むきです"],
-          "distractors": ["工場"],
-          "key": "one-64-l06"
+          "tokens": ["君", "が", "番組", "に", "出演", "するとは、", "おどろきました"],
+          "distractors": ["公害"],
+          "key": "one-66-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["toho"],
+          "words": ["kougai"],
           "meaning": {
-            "id": "jalan kaki",
-            "en": "on foot"
+            "id": "polusi",
+            "en": "pollution"
           },
-          "choices": ["徒歩", "公害", "輸出"],
+          "choices": ["公害", "科学", "事件"],
           "answer": 0,
-          "key": "one-82-l04"
+          "key": "one-62-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["butai", "shutsuen", "person", "stand-v", "place-n"],
           "trains": "to-wa",
+          "jp": "舞台とは、出演する人が立つ所のことです",
           "meaning": {
             "id": "Panggung adalah tempat orang yang tampil berdiri.",
             "en": "A stage is where performers stand."
           },
-          "tokens": ["舞台", "とは、", "出演", "する", "人", "が", "立つ", "所", "のことです"],
-          "distractors": ["輸出"],
-          "key": "one-66-l06"
+          "decoys": [
+            {
+              "id": "ekspor",
+              "en": "export"
+            }
+          ],
+          "key": "one-67-l06j"
         },
         {
           "kind": "drill",
@@ -655,7 +730,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-83-l02"
+          "key": "one-85-l02"
         },
         {
           "kind": "drill",
@@ -673,7 +748,149 @@
               "en": "export"
             }
           ],
-          "key": "one-63-l06j"
+          "key": "one-65-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["toho"],
+          "jp": "徒歩",
+          "choices": [
+            {
+              "id": "jalan kaki",
+              "en": "on foot"
+            },
+            {
+              "id": "polusi",
+              "en": "pollution"
+            },
+            {
+              "id": "ekspor",
+              "en": "export"
+            }
+          ],
+          "answer": 0,
+          "key": "one-78-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "shoes", "long", "sanpo-n"],
+          "trains": "muki",
+          "meaning": {
+            "id": "Sepatu ini cocok untuk jalan-jalan jauh.",
+            "en": "These shoes are suited for long walks."
+          },
+          "tokens": ["この", "靴", "は", "長い", "散歩", "むきです"],
+          "distractors": ["輸出"],
+          "key": "one-108-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["butai", "shutsuen", "person", "stand-v", "place-n"],
+          "trains": "to-wa",
+          "meaning": {
+            "id": "Panggung adalah tempat orang yang tampil berdiri.",
+            "en": "A stage is where performers stand."
+          },
+          "tokens": ["舞台", "とは、", "出演", "する", "人", "が", "立つ", "所", "のことです"],
+          "distractors": ["輸出"],
+          "key": "one-109-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kagaku"],
+          "jp": "科学",
+          "choices": [
+            {
+              "id": "sains",
+              "en": "science"
+            },
+            {
+              "id": "polusi",
+              "en": "pollution"
+            },
+            {
+              "id": "peristiwa, kasus",
+              "en": "incident, case"
+            }
+          ],
+          "answer": 0,
+          "key": "one-121-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ousama", "rule-n", "keep-rule"],
+          "trains": "ni-shitemo",
+          "meaning": {
+            "id": "Biarpun raja, aturan harus ditaati.",
+            "en": "Even a king has to follow the rules."
+          },
+          "tokens": ["王様", "にしても、", "ルール", "は", "守る", "べきです"],
+          "distractors": ["工場"],
+          "key": "one-110-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["housou"],
+          "meaning": {
+            "id": "siaran",
+            "en": "broadcast"
+          },
+          "choices": ["放送", "公害", "輸出"],
+          "answer": 0,
+          "key": "one-122-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["busy", "contact-n", "want-thing"],
+          "trains": "ni-shitemo",
+          "meaning": {
+            "id": "Biarpun sibuk, saya tetap ingin dikabari.",
+            "en": "Even if you're busy, I'd like a message."
+          },
+          "tokens": ["忙しい", "にしても、", "れんらく", "は", "欲しい", "です"],
+          "distractors": ["工場"],
+          "key": "one-111-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kougai"],
+          "jp": "公害",
+          "choices": [
+            {
+              "id": "polusi",
+              "en": "pollution"
+            },
+            {
+              "id": "sains",
+              "en": "science"
+            },
+            {
+              "id": "peristiwa, kasus",
+              "en": "incident, case"
+            }
+          ],
+          "answer": 0,
+          "key": "one-123-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["senkyo"],
+          "meaning": {
+            "id": "pemilihan umum",
+            "en": "election"
+          },
+          "choices": ["せんきょ", "公害", "経済"],
+          "answer": 0,
+          "key": "one-126-l04"
         },
         {
           "kind": "drill",
@@ -695,7 +912,41 @@
             }
           ],
           "answer": 0,
-          "key": "one-76-l03"
+          "key": "one-125-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["touhyou"],
+          "jp": "とうひょう",
+          "choices": [
+            {
+              "id": "pemungutan suara",
+              "en": "voting"
+            },
+            {
+              "id": "polusi",
+              "en": "pollution"
+            },
+            {
+              "id": "ekspor",
+              "en": "export"
+            }
+          ],
+          "answer": 0,
+          "key": "one-135-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["borantia"],
+          "meaning": {
+            "id": "relawan",
+            "en": "volunteer"
+          },
+          "choices": ["ボランティア", "公害", "経済"],
+          "answer": 0,
+          "key": "one-134-l04"
         }
       ],
       "sessions": [
@@ -740,14 +991,15 @@
           "exercises": [
             "one-01-l03",
             "one-03-l02",
-            "one-05-l05",
-            "one-13-l03",
+            "one-05-l04",
+            "one-06-l05",
             "s1-write-1",
-            "one-12-l09",
-            "one-09-l02",
+            "one-13-l09",
+            "one-09-l03",
+            "one-02-l06",
             "s1-write-2",
-            "one-17-l09",
-            "one-06-l06"
+            "one-10-l02",
+            "one-18-l09"
           ]
         },
         {
@@ -757,37 +1009,54 @@
             }
           ],
           "exercises": [
-            "one-31-l03",
-            "one-33-l02",
-            "one-35-l05",
-            "one-50-l04",
+            "one-29-l03",
+            "one-30-l02",
+            "one-31-l05",
+            "one-46-l04",
             "s1-write-3",
-            "one-36-l06",
-            "one-49-l09",
-            "one-37-l06j",
-            "one-32-l04",
-            "one-38-l06",
-            "one-34-l04"
+            "one-32-l06",
+            "one-45-l09",
+            "one-33-l06j",
+            "one-48-l04",
+            "one-34-l06",
+            "one-50-l04"
           ]
         },
         {
           "cards": [
             {
-              "words": ["kougai"]
+              "words": ["kougai", "fuyasu", "herasu"]
             }
           ],
           "exercises": [
             "one-61-l03",
-            "s1-match-1",
-            "one-77-l04",
-            "one-62-l06",
-            "one-78-l02",
+            "one-63-l05",
+            "one-79-l04",
             "one-64-l06",
-            "one-82-l04",
+            "one-80-l02",
             "one-66-l06",
-            "one-83-l02",
-            "one-63-l06j",
-            "one-76-l03"
+            "one-62-l04",
+            "one-67-l06j",
+            "one-85-l02",
+            "one-65-l06j",
+            "one-78-l03"
+          ]
+        },
+        {
+          "cards": [],
+          "exercises": [
+            "one-108-l06",
+            "s1-match-1",
+            "one-109-l06",
+            "one-121-l03",
+            "one-110-l06",
+            "one-122-l04",
+            "one-111-l06",
+            "one-123-l02",
+            "one-126-l04",
+            "one-125-l03",
+            "one-135-l02",
+            "one-134-l04"
           ]
         }
       ]
@@ -803,7 +1072,10 @@
           "words": ["mensetsu", "onsha", "shirabemashita"]
         },
         {
-          "words": ["jimusho"]
+          "words": ["jimusho", "kensaku"]
+        },
+        {
+          "words": ["tateru", "matomeru", "hirogeru"]
         },
         {
           "pattern": "ni-atatte",
@@ -824,8 +1096,8 @@
             },
             {
               "pattern": "ni-atatte",
-              "words": ["new", "jimusho", "open-v", "minna", "aisatsu"],
-              "jp": "新しい事務所を開くにあたって、皆にあいさつしました",
+              "words": ["new", "jimusho", "minna", "aisatsu"],
+              "jp": "新しい事務所をひらくにあたって、皆にあいさつしました",
               "meaning": {
                 "id": "Dalam rangka membuka kantor baru, saya menyapa semua orang.",
                 "en": "When opening the new office, I greeted everyone."
@@ -862,10 +1134,10 @@
             "en": "Say: when opening the new office, I greeted everyone."
           },
           "accept": [
-            "^(?:あたらしい|新しい)(?:じむしょ|事務所)を(?:あく|開く)にあたって(?:みんな|皆)に(?:あいさつ|挨拶)しました$"
+            "^(?:あたらしい|新しい)(?:じむしょ|事務所)をひらくにあたって(?:みんな|皆)に(?:あいさつ|挨拶)しました$"
           ],
-          "example": "新しい事務所を開くにあたって、皆にあいさつしました",
-          "words": ["new", "jimusho", "open-v", "minna", "aisatsu"]
+          "example": "新しい事務所をひらくにあたって、皆にあいさつしました",
+          "words": ["new", "jimusho", "minna", "aisatsu"]
         },
         {
           "key": "s2-write-3",
@@ -906,7 +1178,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-109-l03"
+          "key": "two-161-l03"
         },
         {
           "kind": "drill",
@@ -928,7 +1200,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-111-l02"
+          "key": "two-163-l02"
         },
         {
           "kind": "drill",
@@ -950,10 +1222,10 @@
             }
           ],
           "answer": 0,
-          "key": "two-113-l03"
+          "key": "two-165-l03"
         },
         {
-          "key": "two-115-l05",
+          "key": "two-167-l05",
           "kind": "match",
           "words": ["mensetsu", "onsha", "shirabemashita"]
         },
@@ -967,122 +1239,7 @@
           },
           "choices": ["めんせつ", "御社", "輸出"],
           "answer": 0,
-          "key": "two-110-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kougai"],
-          "jp": "公害",
-          "choices": [
-            {
-              "id": "polusi",
-              "en": "pollution"
-            },
-            {
-              "id": "perusahaan Anda",
-              "en": "your company"
-            },
-            {
-              "id": "ekspor",
-              "en": "export"
-            }
-          ],
-          "answer": 0,
-          "key": "two-126-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["onsha"],
-          "meaning": {
-            "id": "perusahaan Anda",
-            "en": "your company"
-          },
-          "choices": ["御社", "めんせつ", "科学"],
-          "answer": 0,
-          "key": "two-112-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shirabemashita"],
-          "meaning": {
-            "id": "mencari tahu",
-            "en": "looked up"
-          },
-          "choices": ["調べました", "おどろきました", "言われました"],
-          "answer": 0,
-          "key": "two-114-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["keizai"],
-          "jp": "経済",
-          "choices": [
-            {
-              "id": "ekonomi",
-              "en": "economy"
-            },
-            {
-              "id": "perusahaan Anda",
-              "en": "your company"
-            },
-            {
-              "id": "wawancara kerja",
-              "en": "job interview"
-            }
-          ],
-          "answer": 0,
-          "key": "two-121-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["fuzai", "contact-n", "want-thing"],
-          "trains": "ni-shitemo",
-          "meaning": {
-            "id": "Biarpun tidak di tempat, tetap kabari ya.",
-            "en": "Even if you're out, I'd like a message."
-          },
-          "tokens": ["不在", "にしても、", "れんらく", "は", "欲しい", "です"],
-          "distractors": ["工場"],
-          "key": "two-124-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["jimusho"],
-          "jp": "事務所",
-          "choices": [
-            {
-              "id": "kantor",
-              "en": "office"
-            },
-            {
-              "id": "perusahaan Anda",
-              "en": "your company"
-            },
-            {
-              "id": "wawancara kerja",
-              "en": "job interview"
-            }
-          ],
-          "answer": 0,
-          "key": "two-141-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kougai"],
-          "meaning": {
-            "id": "polusi",
-            "en": "pollution"
-          },
-          "choices": ["公害", "事務所", "経済"],
-          "answer": 0,
-          "key": "two-157-l04"
+          "key": "two-162-l04"
         },
         {
           "kind": "drill",
@@ -1095,49 +1252,41 @@
           },
           "tokens": ["教師", "にしろ", "せいと", "にしろ、", "ルール", "は", "同じ", "です"],
           "distractors": ["御社"],
-          "key": "two-146-l06"
+          "key": "two-168-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
+          "type": "L02",
           "words": ["housou"],
-          "meaning": {
-            "id": "siaran",
-            "en": "broadcast"
-          },
-          "choices": ["放送", "事務所", "科学"],
-          "answer": 0,
-          "key": "two-159-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["terebitou", "restaurant", "kankoukyaku"],
-          "trains": "muki",
-          "jp": "テレビとうのレストランは観光客むきです",
-          "meaning": {
-            "id": "Restoran di Menara TV cocok untuk turis.",
-            "en": "The restaurant in the TV tower is aimed at tourists."
-          },
-          "decoys": [
+          "jp": "放送",
+          "choices": [
             {
-              "id": "mencari tahu",
-              "en": "looked up"
+              "id": "siaran",
+              "en": "broadcast"
+            },
+            {
+              "id": "perusahaan Anda",
+              "en": "your company"
+            },
+            {
+              "id": "pabrik",
+              "en": "factory"
             }
           ],
-          "key": "two-147-l06j"
+          "answer": 0,
+          "key": "two-178-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["odorokimashita"],
+          "words": ["onsha"],
           "meaning": {
-            "id": "kaget",
-            "en": "was surprised"
+            "id": "perusahaan Anda",
+            "en": "your company"
           },
-          "choices": ["おどろきました", "調べました", "言われました"],
+          "choices": ["御社", "めんせつ", "科学"],
           "answer": 0,
-          "key": "two-161-l04"
+          "key": "two-164-l04"
         },
         {
           "kind": "drill",
@@ -1159,7 +1308,255 @@
             "をください"
           ],
           "distractors": ["調べました"],
-          "key": "two-148-l06"
+          "key": "two-172-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shirabemashita"],
+          "meaning": {
+            "id": "mencari tahu",
+            "en": "looked up"
+          },
+          "choices": ["調べました", "おどろきました", "言われました"],
+          "answer": 0,
+          "key": "two-166-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["senkyo"],
+          "jp": "せんきょ",
+          "choices": [
+            {
+              "id": "pemilihan umum",
+              "en": "election"
+            },
+            {
+              "id": "perusahaan Anda",
+              "en": "your company"
+            },
+            {
+              "id": "sains",
+              "en": "science"
+            }
+          ],
+          "answer": 0,
+          "key": "two-173-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["child", "daku", "luggage", "many-a", "tough-na"],
+          "trains": "ni-shitemo",
+          "meaning": {
+            "id": "Biarpun cuma gendong anak, kalau barangnya banyak repot.",
+            "en": "Even just holding a child, it's tough with lots of bags."
+          },
+          "tokens": [
+            "子供",
+            "を",
+            "抱く",
+            "にしても、",
+            "荷物",
+            "が",
+            "多い",
+            "と",
+            "大変",
+            "です"
+          ],
+          "distractors": ["調べました"],
+          "alternatives": [
+            ["子供", "を", "抱く", "にしても、", "多い", "と", "荷物", "が", "大変", "です"]
+          ],
+          "key": "two-176-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["jimusho"],
+          "jp": "事務所",
+          "choices": [
+            {
+              "id": "kantor",
+              "en": "office"
+            },
+            {
+              "id": "pencarian digital",
+              "en": "search (online)"
+            },
+            {
+              "id": "perusahaan Anda",
+              "en": "your company"
+            }
+          ],
+          "answer": 0,
+          "key": "two-193-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kensaku"],
+          "jp": "けんさく",
+          "choices": [
+            {
+              "id": "pencarian digital",
+              "en": "search (online)"
+            },
+            {
+              "id": "kantor",
+              "en": "office"
+            },
+            {
+              "id": "pabrik",
+              "en": "factory"
+            }
+          ],
+          "answer": 0,
+          "key": "two-194-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["mensetsu"],
+          "jp": "めんせつ",
+          "choices": [
+            {
+              "id": "wawancara kerja",
+              "en": "job interview"
+            },
+            {
+              "id": "pencarian digital",
+              "en": "search (online)"
+            },
+            {
+              "id": "pabrik",
+              "en": "factory"
+            }
+          ],
+          "answer": 0,
+          "key": "two-196-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["adult", "child", "chiketto", "hitsuyou"],
+          "trains": "ni-shiro",
+          "meaning": {
+            "id": "Baik dewasa maupun anak, perlu tiket.",
+            "en": "Whether adult or child, you need a ticket."
+          },
+          "tokens": ["大人", "にしろ", "子供", "にしろ、", "チケット", "が", "必要", "です"],
+          "distractors": ["調べました"],
+          "key": "two-200-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kensaku"],
+          "meaning": {
+            "id": "pencarian digital",
+            "en": "search (online)"
+          },
+          "choices": ["けんさく", "事務所", "工場"],
+          "answer": 0,
+          "key": "two-195-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["koutsuuhi", "cheap", "shinkansen", "expensive"],
+          "trains": "dokoro-ka",
+          "meaning": {
+            "id": "Ongkos transportnya bukannya murah, malah lebih mahal dari shinkansen.",
+            "en": "Far from cheap, the fare costs more than the shinkansen."
+          },
+          "tokens": ["交通費", "は", "安い", "どころか、", "しんかんせん", "より", "高い", "です"],
+          "distractors": ["調べました"],
+          "key": "two-201-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["touhyou"],
+          "meaning": {
+            "id": "pemungutan suara",
+            "en": "voting"
+          },
+          "choices": ["とうひょう", "けんさく", "公害"],
+          "answer": 0,
+          "key": "two-212-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tateru"],
+          "jp": "建てる",
+          "choices": [
+            {
+              "id": "membangun, mendirikan",
+              "en": "to build, set up"
+            },
+            {
+              "id": "memperluas, membentangkan",
+              "en": "to spread, expand"
+            },
+            {
+              "id": "merangkum, mengumpulkan",
+              "en": "to summarize, gather"
+            }
+          ],
+          "answer": 0,
+          "key": "two-219-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["matomeru"],
+          "jp": "まとめる",
+          "choices": [
+            {
+              "id": "merangkum, mengumpulkan",
+              "en": "to summarize, gather"
+            },
+            {
+              "id": "memperluas, membentangkan",
+              "en": "to spread, expand"
+            },
+            {
+              "id": "membangun, mendirikan",
+              "en": "to build, set up"
+            }
+          ],
+          "answer": 0,
+          "key": "two-221-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hirogeru"],
+          "jp": "広げる",
+          "choices": [
+            {
+              "id": "memperluas, membentangkan",
+              "en": "to spread, expand"
+            },
+            {
+              "id": "merangkum, mengumpulkan",
+              "en": "to summarize, gather"
+            },
+            {
+              "id": "menerima, mengikuti",
+              "en": "to receive, take"
+            }
+          ],
+          "answer": 0,
+          "key": "two-223-l03"
+        },
+        {
+          "key": "two-237-l05",
+          "kind": "match",
+          "words": ["onsha", "shirabemashita", "jimusho", "kensaku"]
         },
         {
           "kind": "drill",
@@ -1171,18 +1568,25 @@
             "en": "Before the interview, I researched your company."
           },
           "tokens": ["めんせつ", "にあたって、", "御社", "について", "調べました"],
-          "distractors": ["工場"],
-          "key": "two-168-l06"
+          "distractors": ["まとめる"],
+          "key": "two-225-l06"
         },
         {
-          "key": "two-180-l05",
-          "kind": "match",
-          "words": ["onsha", "shirabemashita", "jimusho"]
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tateru"],
+          "meaning": {
+            "id": "membangun, mendirikan",
+            "en": "to build, set up"
+          },
+          "choices": ["建てる", "広げる", "まとめる"],
+          "answer": 0,
+          "key": "two-220-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["new", "jimusho", "open-v", "minna", "aisatsu"],
+          "words": ["new", "jimusho", "minna", "aisatsu"],
           "trains": "ni-atatte",
           "meaning": {
             "id": "Dalam rangka membuka kantor baru, saya menyapa semua orang.",
@@ -1191,38 +1595,26 @@
           "tokens": [
             "新しい",
             "事務所",
-            "を",
-            "開く",
-            "にあたって、",
+            "をひらくにあたって、",
             "皆",
             "に",
             "あいさつ",
             "しました"
           ],
-          "distractors": ["経済"],
-          "key": "two-170-l06"
+          "distractors": ["めんせつ"],
+          "key": "two-227-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["odorokimashita"],
-          "jp": "おどろきました",
-          "choices": [
-            {
-              "id": "kaget",
-              "en": "was surprised"
-            },
-            {
-              "id": "mencari tahu",
-              "en": "looked up"
-            },
-            {
-              "id": "dibilang",
-              "en": "was told"
-            }
-          ],
+          "type": "L04",
+          "words": ["matomeru"],
+          "meaning": {
+            "id": "merangkum, mengumpulkan",
+            "en": "to summarize, gather"
+          },
+          "choices": ["まとめる", "広げる", "建てる"],
           "answer": 0,
-          "key": "two-182-l03"
+          "key": "two-222-l04"
         },
         {
           "kind": "drill",
@@ -1236,123 +1628,45 @@
           },
           "decoys": [
             {
-              "id": "pabrik",
-              "en": "factory"
+              "id": "merangkum, mengumpulkan",
+              "en": "to summarize, gather"
             }
           ],
-          "key": "two-169-l06j"
+          "key": "two-226-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["jimusho"],
+          "words": ["hirogeru"],
           "meaning": {
-            "id": "kantor",
-            "en": "office"
+            "id": "memperluas, membentangkan",
+            "en": "to spread, expand"
           },
-          "choices": ["事務所", "御社", "めんせつ"],
+          "choices": ["広げる", "まとめる", "受ける"],
           "answer": 0,
-          "key": "two-183-l04"
+          "key": "two-224-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["housou"],
-          "jp": "放送",
+          "words": ["senkyo"],
+          "jp": "せんきょ",
           "choices": [
             {
-              "id": "siaran",
-              "en": "broadcast"
+              "id": "pemilihan umum",
+              "en": "election"
             },
             {
-              "id": "kantor",
-              "en": "office"
+              "id": "pencarian digital",
+              "en": "search (online)"
             },
-            {
-              "id": "sains",
-              "en": "science"
-            }
-          ],
-          "answer": 0,
-          "key": "two-184-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["onsha"],
-          "jp": "御社",
-          "choices": [
-            {
-              "id": "perusahaan Anda",
-              "en": "your company"
-            },
-            {
-              "id": "kantor",
-              "en": "office"
-            },
-            {
-              "id": "polusi",
-              "en": "pollution"
-            }
-          ],
-          "answer": 0,
-          "key": "two-187-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["butai"],
-          "meaning": {
-            "id": "panggung",
-            "en": "stage"
-          },
-          "choices": ["舞台", "事務所", "御社"],
-          "answer": 0,
-          "key": "two-188-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["mensetsu"],
-          "jp": "めんせつ",
-          "choices": [
             {
               "id": "wawancara kerja",
               "en": "job interview"
-            },
-            {
-              "id": "kantor",
-              "en": "office"
-            },
-            {
-              "id": "ekonomi",
-              "en": "economy"
             }
           ],
           "answer": 0,
-          "key": "two-189-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kagaku"],
-          "jp": "科学",
-          "choices": [
-            {
-              "id": "sains",
-              "en": "science"
-            },
-            {
-              "id": "kantor",
-              "en": "office"
-            },
-            {
-              "id": "ekonomi",
-              "en": "economy"
-            }
-          ],
-          "answer": 0,
-          "key": "two-197-l03"
+          "key": "two-241-l02"
         }
       ],
       "sessions": [
@@ -1363,22 +1677,24 @@
             }
           ],
           "exercises": [
-            "two-109-l03",
-            "two-111-l02",
-            "two-113-l03",
-            "two-115-l05",
-            "two-110-l04",
-            "two-126-l02",
-            "two-112-l04",
-            "two-121-l03",
-            "two-114-l04",
-            "two-124-l06"
+            "two-161-l03",
+            "two-163-l02",
+            "two-165-l03",
+            "two-167-l05",
+            "two-162-l04",
+            "two-168-l06",
+            "two-178-l02",
+            "two-164-l04",
+            "two-172-l06",
+            "two-166-l04",
+            "two-173-l03",
+            "two-176-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["jimusho"]
+              "words": ["jimusho", "kensaku"]
             },
             {
               "pattern": "ni-atatte",
@@ -1399,8 +1715,8 @@
                 },
                 {
                   "pattern": "ni-atatte",
-                  "words": ["new", "jimusho", "open-v", "minna", "aisatsu"],
-                  "jp": "新しい事務所を開くにあたって、皆にあいさつしました",
+                  "words": ["new", "jimusho", "minna", "aisatsu"],
+                  "jp": "新しい事務所をひらくにあたって、皆にあいさつしました",
                   "meaning": {
                     "id": "Dalam rangka membuka kantor baru, saya menyapa semua orang.",
                     "en": "When opening the new office, I greeted everyone."
@@ -1414,33 +1730,37 @@
             }
           ],
           "exercises": [
-            "two-141-l03",
+            "two-193-l03",
+            "two-194-l02",
             "s2-match-1",
-            "two-157-l04",
-            "s2-write-2",
-            "two-146-l06",
-            "two-159-l04",
+            "two-196-l02",
             "s2-write-1",
-            "two-147-l06j",
-            "two-161-l04",
-            "two-148-l06"
+            "two-200-l06",
+            "s2-write-2",
+            "two-195-l04",
+            "two-201-l06",
+            "two-212-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["tateru", "matomeru", "hirogeru"]
+            }
+          ],
           "exercises": [
+            "two-219-l03",
+            "two-221-l02",
+            "two-223-l03",
+            "two-237-l05",
             "s2-write-3",
-            "two-168-l06",
-            "two-180-l05",
-            "two-170-l06",
-            "two-182-l03",
-            "two-169-l06j",
-            "two-183-l04",
-            "two-184-l02",
-            "two-187-l03",
-            "two-188-l04",
-            "two-189-l02",
-            "two-197-l03"
+            "two-225-l06",
+            "two-220-l04",
+            "two-227-l06",
+            "two-222-l04",
+            "two-226-l06j",
+            "two-224-l04",
+            "two-241-l02"
           ]
         }
       ]
@@ -1557,210 +1877,19 @@
             }
           ],
           "answer": 0,
-          "key": "three-223-l02"
+          "key": "three-263-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kane-bell"],
-          "meaning": {
-            "id": "lonceng",
-            "en": "bell"
-          },
-          "choices": ["かね", "事務所", "御社"],
-          "answer": 0,
-          "key": "three-238-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["child", "daku", "luggage", "many-a", "tough-na"],
-          "trains": "ni-shitemo",
-          "meaning": {
-            "id": "Biarpun cuma gendong anak, kalau barangnya banyak repot.",
-            "en": "Even just holding a child, it's tough with lots of bags."
-          },
-          "tokens": [
-            "子供",
-            "を",
-            "抱く",
-            "にしても、",
-            "荷物",
-            "が",
-            "多い",
-            "と",
-            "大変",
-            "です"
-          ],
-          "distractors": ["工場"],
-          "alternatives": [
-            ["子供", "を", "抱く", "にしても、", "多い", "と", "荷物", "が", "大変", "です"]
-          ],
-          "key": "three-221-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["terebitou", "climb-v", "chiketto", "hitsuyou"],
-          "trains": "ni-shiro",
-          "meaning": {
-            "id": "Biarpun cuma naik Menara TV, perlu tiket.",
-            "en": "Even to go up the TV tower, you need a ticket."
-          },
-          "tokens": ["テレビとう", "に", "登る", "にしろ、", "チケット", "が", "必要", "です"],
-          "distractors": ["公害"],
-          "key": "three-224-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ousama"],
-          "meaning": {
-            "id": "raja",
-            "en": "king"
-          },
-          "choices": ["王様", "事務所", "公害"],
-          "answer": 0,
-          "key": "three-254-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["jimusho"],
-          "jp": "事務所",
-          "choices": [
-            {
-              "id": "kantor",
-              "en": "office"
-            },
-            {
-              "id": "perusahaan Anda",
-              "en": "your company"
-            },
-            {
-              "id": "wawancara kerja",
-              "en": "job interview"
-            }
-          ],
+          "meaning": {
+            "id": "kantor",
+            "en": "office"
+          },
+          "choices": ["事務所", "けんさく", "御社"],
           "answer": 0,
-          "key": "three-276-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["buy-v", "price-n", "kakunin-suru"],
-          "trains": "ni-shitemo",
-          "meaning": {
-            "id": "Biarpun mau beli, cek harganya dulu.",
-            "en": "Even if you buy it, check the price first."
-          },
-          "tokens": ["買う", "にしても、", "値段", "を", "確認する", "ほうがいいです"],
-          "distractors": ["公害"],
-          "key": "three-241-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["fuzai"],
-          "meaning": {
-            "id": "tidak ada di tempat",
-            "en": "being out"
-          },
-          "choices": ["不在", "事務所", "御社"],
-          "answer": 0,
-          "key": "three-256-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["new", "jimusho", "open-v", "minna", "aisatsu"],
-          "trains": "ni-atatte",
-          "jp": "新しい事務所を開くにあたって、皆にあいさつしました",
-          "meaning": {
-            "id": "Dalam rangka membuka kantor baru, saya menyapa semua orang.",
-            "en": "When opening the new office, I greeted everyone."
-          },
-          "decoys": [
-            {
-              "id": "maju",
-              "en": "advanced"
-            }
-          ],
-          "key": "three-242-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yushutsu"],
-          "jp": "輸出",
-          "choices": ["輸出", "事務所", "めんせつ"],
-          "answer": 0,
-          "key": "three-277-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["koutsuuhi", "cheap", "shinkansen", "expensive"],
-          "trains": "dokoro-ka",
-          "meaning": {
-            "id": "Ongkos transportnya bukannya murah, malah lebih mahal dari shinkansen.",
-            "en": "Far from cheap, the fare costs more than the shinkansen."
-          },
-          "tokens": ["交通費", "は", "安い", "どころか、", "しんかんせん", "より", "高い", "です"],
-          "distractors": ["工場"],
-          "key": "three-243-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bangumi"],
-          "meaning": {
-            "id": "acara TV",
-            "en": "TV program"
-          },
-          "choices": ["番組", "事務所", "科学"],
-          "answer": 0,
-          "key": "three-258-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["butai", "shutsuen", "person", "stand-v", "place-n"],
-          "trains": "to-wa",
-          "jp": "舞台とは、出演する人が立つ所のことです",
-          "meaning": {
-            "id": "Panggung adalah tempat orang yang tampil berdiri.",
-            "en": "A stage is where performers stand."
-          },
-          "decoys": [
-            {
-              "id": "ekspor",
-              "en": "export"
-            }
-          ],
-          "key": "three-244-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["butai"],
-          "jp": "舞台",
-          "choices": [
-            {
-              "id": "panggung",
-              "en": "stage"
-            },
-            {
-              "id": "kantor",
-              "en": "office"
-            },
-            {
-              "id": "perusahaan Anda",
-              "en": "your company"
-            }
-          ],
-          "answer": 0,
-          "key": "three-274-l03"
+          "key": "three-279-l04"
         },
         {
           "kind": "drill",
@@ -1773,59 +1902,7 @@
           },
           "tokens": ["太陽", "が", "出る", "どころか、", "雨", "が", "ふりだしました"],
           "distractors": ["公害"],
-          "key": "three-279-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kane-bell"],
-          "jp": "かね",
-          "choices": [
-            {
-              "id": "lonceng",
-              "en": "bell"
-            },
-            {
-              "id": "kantor",
-              "en": "office"
-            },
-            {
-              "id": "perusahaan Anda",
-              "en": "your company"
-            }
-          ],
-          "answer": 0,
-          "key": "three-292-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "housou", "adult", "child", "difficult-a"],
-          "trains": "muki",
-          "jp": "この放送は大人むきで、子供には難しいです",
-          "meaning": {
-            "id": "Siaran ini untuk orang dewasa, susah buat anak-anak.",
-            "en": "This broadcast is for adults, too hard for kids."
-          },
-          "decoys": [
-            {
-              "id": "pabrik",
-              "en": "factory"
-            }
-          ],
-          "key": "three-280-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shutsuen"],
-          "meaning": {
-            "id": "tampil (di acara)",
-            "en": "appearance (on a show)"
-          },
-          "choices": ["出演", "事務所", "工場"],
-          "answer": 0,
-          "key": "three-293-l04"
+          "key": "three-261-l06"
         },
         {
           "kind": "drill",
@@ -1838,29 +1915,41 @@
           },
           "tokens": ["おおす", "は", "安い", "ばかりか、", "種類", "も", "多い", "です"],
           "distractors": ["工場"],
-          "key": "three-281-l06"
+          "key": "three-265-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["katsudou"],
+          "meaning": {
+            "id": "aktivitas, kegiatan",
+            "en": "activity"
+          },
+          "choices": ["活動", "けんさく", "めんせつ"],
+          "answer": 0,
+          "key": "three-293-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["odorokimashita"],
-          "jp": "おどろきました",
+          "words": ["jimusho"],
+          "jp": "事務所",
           "choices": [
             {
-              "id": "kaget",
-              "en": "was surprised"
+              "id": "kantor",
+              "en": "office"
             },
             {
-              "id": "mencari tahu",
-              "en": "looked up"
+              "id": "pencarian digital",
+              "en": "search (online)"
             },
             {
-              "id": "dibilang",
-              "en": "was told"
+              "id": "perusahaan Anda",
+              "en": "your company"
             }
           ],
           "answer": 0,
-          "key": "three-294-l02"
+          "key": "three-313-l02"
         },
         {
           "kind": "drill",
@@ -1884,408 +1973,19 @@
             "くれました"
           ],
           "distractors": ["経済"],
-          "key": "three-282-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ousama"],
-          "jp": "王様",
-          "choices": [
-            {
-              "id": "raja",
-              "en": "king"
-            },
-            {
-              "id": "kantor",
-              "en": "office"
-            },
-            {
-              "id": "polusi",
-              "en": "pollution"
-            }
-          ],
-          "answer": 0,
-          "key": "three-296-l03"
+          "key": "three-280-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kyoushi"],
+          "words": ["odorokimashita"],
           "meaning": {
-            "id": "guru",
-            "en": "teacher"
+            "id": "kaget",
+            "en": "was surprised"
           },
-          "choices": ["教師", "事務所", "めんせつ"],
+          "choices": ["おどろきました", "調べました", "言われました"],
           "answer": 0,
-          "key": "three-297-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["butai"],
-          "jp": "舞台",
-          "choices": [
-            {
-              "id": "panggung",
-              "en": "stage"
-            },
-            {
-              "id": "kantor",
-              "en": "office"
-            },
-            {
-              "id": "perusahaan Anda",
-              "en": "your company"
-            }
-          ],
-          "answer": 0,
-          "key": "three-298-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["fuzai"],
-          "jp": "不在",
-          "choices": [
-            {
-              "id": "tidak ada di tempat",
-              "en": "being out"
-            },
-            {
-              "id": "kantor",
-              "en": "office"
-            },
-            {
-              "id": "perusahaan Anda",
-              "en": "your company"
-            }
-          ],
-          "answer": 0,
-          "key": "three-300-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["terebitou"],
-          "meaning": {
-            "id": "menara TV",
-            "en": "TV tower"
-          },
-          "choices": ["テレビとう", "事務所", "工場"],
-          "answer": 0,
-          "key": "three-301-l04"
-        }
-      ],
-      "sessions": [
-        {
-          "cards": [
-            {
-              "carrier": "輸"
-            },
-            {
-              "carrier": "済"
-            },
-            {
-              "carrier": "科"
-            }
-          ],
-          "exercises": [
-            "s3-carrier-輸",
-            "s3-match-1",
-            "three-223-l02",
-            "three-238-l04",
-            "s3-write-a",
-            "s3-carrier-済",
-            "three-221-l06",
-            "s3-carrier-科",
-            "s3-write-b",
-            "three-224-l06"
-          ]
-        },
-        {
-          "cards": [
-            {
-              "carrier": "務"
-            },
-            {
-              "carrier": "害"
-            }
-          ],
-          "exercises": [
-            "s3-carrier-害",
-            "three-254-l04",
-            "three-276-l02",
-            "s3-carrier-務",
-            "three-241-l06",
-            "three-256-l04",
-            "three-242-l06j",
-            "three-277-l02j",
-            "three-243-l06",
-            "three-258-l04",
-            "three-244-l06j",
-            "three-274-l03"
-          ]
-        },
-        {
-          "cards": [],
-          "exercises": [
-            "three-279-l06",
-            "three-292-l03",
-            "three-280-l06j",
-            "three-293-l04",
-            "three-281-l06",
-            "three-294-l02",
-            "three-282-l06",
-            "three-296-l03",
-            "three-297-l04",
-            "three-298-l02",
-            "three-300-l03",
-            "three-301-l04"
-          ]
-        }
-      ]
-    },
-    {
-      "key": "four",
-      "title": {
-        "id": "Latihan gabungan",
-        "en": "Mixed practice"
-      },
-      "cards": [],
-      "exercises": [
-        {
-          "key": "s4-listen-mix",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ni-oite",
-              "words": ["aichiken", "car", "yushutsu", "most"],
-              "jp": "愛知県は車の輸出において一番です",
-              "meaning": {
-                "id": "Aichi nomor satu dalam ekspor mobil.",
-                "en": "Aichi is number one in car exports."
-              }
-            },
-            {
-              "pattern": "ni-atatte",
-              "words": ["mensetsu", "onsha", "shirabemashita"],
-              "jp": "めんせつにあたって、御社について調べました",
-              "meaning": {
-                "id": "Menjelang wawancara, saya mencari tahu tentang perusahaan Anda.",
-                "en": "Before the interview, I researched your company."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ni-oite",
-                "words": ["aichiken", "car", "yushutsu", "most"],
-                "jp": "愛知県は車の輸出において一番です",
-                "meaning": {
-                  "id": "Aichi nomor satu dalam ekspor mobil.",
-                  "en": "Aichi is number one in car exports."
-                }
-              },
-              {
-                "pattern": "ni-atatte",
-                "words": ["mensetsu", "onsha", "shirabemashita"],
-                "jp": "めんせつにあたって、御社について調べました",
-                "meaning": {
-                  "id": "Menjelang wawancara, saya mencari tahu tentang perusahaan Anda.",
-                  "en": "Before the interview, I researched your company."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-oite",
-                "words": ["nagoya", "keizai", "taisetsu", "town"],
-                "jp": "名古屋は経済において大切な町です",
-                "meaning": {
-                  "id": "Dalam ekonomi, Nagoya kota yang penting.",
-                  "en": "In economic terms, Nagoya is an important city."
-                }
-              },
-              {
-                "pattern": "ni-atatte",
-                "words": ["mensetsu", "onsha", "shirabemashita"],
-                "jp": "めんせつにあたって、御社について調べました",
-                "meaning": {
-                  "id": "Menjelang wawancara, saya mencari tahu tentang perusahaan Anda.",
-                  "en": "Before the interview, I researched your company."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-oite",
-                "words": ["aichiken", "car", "yushutsu", "most"],
-                "jp": "愛知県は車の輸出において一番です",
-                "meaning": {
-                  "id": "Aichi nomor satu dalam ekspor mobil.",
-                  "en": "Aichi is number one in car exports."
-                }
-              },
-              {
-                "pattern": "ni-atatte",
-                "words": ["koujou", "work-v", "rule-n", "shirabemashita"],
-                "jp": "工場で働くにあたって、ルールを調べました",
-                "meaning": {
-                  "id": "Menjelang kerja di pabrik, saya mencari tahu aturannya.",
-                  "en": "Before working at the factory, I looked up the rules."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s4-write-a",
-          "kind": "write",
-          "target": "ni-oite",
-          "prompt": {
-            "id": "Katakan: aichi nomor satu dalam ekspor mobil.",
-            "en": "Say: aichi is number one in car exports."
-          },
-          "accept": [
-            "^(?:あいちけん|愛知県)は(?:くるま|車)の(?:ゆしゅつ|輸出)において(?:いちばん|一番)です$"
-          ],
-          "example": "愛知県は車の輸出において一番です",
-          "words": ["aichiken", "car", "yushutsu", "most"]
-        },
-        {
-          "key": "s4-write-b",
-          "kind": "write",
-          "target": "ni-atatte",
-          "prompt": {
-            "id": "Katakan: menjelang wawancara, saya mencari tahu tentang perusahaan Anda.",
-            "en": "Say: before the interview, I researched your company."
-          },
-          "accept": [
-            "^(?:めんせつ|面接)にあたって(?:おんしゃ|御社)について(?:しらべました|調べました)$"
-          ],
-          "example": "めんせつにあたって、御社について調べました",
-          "words": ["mensetsu", "onsha", "shirabemashita"]
-        },
-        {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ni-atatte",
-              "words": ["new", "jimusho", "open-v", "minna", "aisatsu"],
-              "jp": "新しい事務所を開くにあたって、皆にあいさつしました",
-              "meaning": {
-                "id": "Dalam rangka membuka kantor baru, saya menyapa semua orang.",
-                "en": "When opening the new office, I greeted everyone."
-              }
-            },
-            {
-              "pattern": "ni-oite",
-              "words": ["nagoya", "keizai", "taisetsu", "town"],
-              "jp": "名古屋は経済において大切な町です",
-              "meaning": {
-                "id": "Dalam ekonomi, Nagoya kota yang penting.",
-                "en": "In economic terms, Nagoya is an important city."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ni-atatte",
-                "words": ["new", "jimusho", "open-v", "minna", "aisatsu"],
-                "jp": "新しい事務所を開くにあたって、皆にあいさつしました",
-                "meaning": {
-                  "id": "Dalam rangka membuka kantor baru, saya menyapa semua orang.",
-                  "en": "When opening the new office, I greeted everyone."
-                }
-              },
-              {
-                "pattern": "ni-oite",
-                "words": ["nagoya", "keizai", "taisetsu", "town"],
-                "jp": "名古屋は経済において大切な町です",
-                "meaning": {
-                  "id": "Dalam ekonomi, Nagoya kota yang penting.",
-                  "en": "In economic terms, Nagoya is an important city."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-atatte",
-                "words": ["mensetsu", "onsha", "shirabemashita"],
-                "jp": "めんせつにあたって、御社について調べました",
-                "meaning": {
-                  "id": "Menjelang wawancara, saya mencari tahu tentang perusahaan Anda.",
-                  "en": "Before the interview, I researched your company."
-                }
-              },
-              {
-                "pattern": "ni-oite",
-                "words": ["nagoya", "keizai", "taisetsu", "town"],
-                "jp": "名古屋は経済において大切な町です",
-                "meaning": {
-                  "id": "Dalam ekonomi, Nagoya kota yang penting.",
-                  "en": "In economic terms, Nagoya is an important city."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-atatte",
-                "words": ["koujou", "work-v", "rule-n", "shirabemashita"],
-                "jp": "工場で働くにあたって、ルールを調べました",
-                "meaning": {
-                  "id": "Menjelang kerja di pabrik, saya mencari tahu aturannya.",
-                  "en": "Before working at the factory, I looked up the rules."
-                }
-              },
-              {
-                "pattern": "ni-atatte",
-                "words": ["new", "jimusho", "open-v", "minna", "aisatsu"],
-                "jp": "新しい事務所を開くにあたって、皆にあいさつしました",
-                "meaning": {
-                  "id": "Dalam rangka membuka kantor baru, saya menyapa semua orang.",
-                  "en": "When opening the new office, I greeted everyone."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s4-write-a2",
-          "kind": "write",
-          "target": "ni-oite",
-          "prompt": {
-            "id": "Katakan: dalam ekonomi, Nagoya kota yang penting.",
-            "en": "Say: in economic terms, Nagoya is an important city."
-          },
-          "accept": [
-            "^(?:なごや|名古屋)は(?:けいざい|経済)において(?:たいせつ|大切)な(?:まち|町)です$"
-          ],
-          "example": "名古屋は経済において大切な町です",
-          "words": ["nagoya", "keizai", "taisetsu", "town"]
-        },
-        {
-          "key": "s4-write-b2",
-          "kind": "write",
-          "target": "ni-atatte",
-          "prompt": {
-            "id": "Katakan: dalam rangka membuka kantor baru, saya menyapa semua orang.",
-            "en": "Say: when opening the new office, I greeted everyone."
-          },
-          "accept": [
-            "^(?:あたらしい|新しい)(?:じむしょ|事務所)を(?:あく|開く)にあたって(?:みんな|皆)に(?:あいさつ|挨拶)しました$"
-          ],
-          "example": "新しい事務所を開くにあたって、皆にあいさつしました",
-          "words": ["new", "jimusho", "open-v", "minna", "aisatsu"]
-        },
-        {
-          "key": "s4-match-1",
-          "kind": "match",
-          "words": ["susunde-iru", "kougai", "mensetsu", "onsha", "shirabemashita", "jimusho"]
+          "key": "three-295-l04"
         },
         {
           "kind": "drill",
@@ -2298,29 +1998,16 @@
           },
           "tokens": ["彼", "は", "貧しい", "どころか、", "金持ち", "です"],
           "distractors": ["公害"],
-          "key": "four-335-l06"
+          "key": "three-281-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kane-bell"],
-          "jp": "かね",
-          "choices": [
-            {
-              "id": "lonceng",
-              "en": "bell"
-            },
-            {
-              "id": "kantor",
-              "en": "office"
-            },
-            {
-              "id": "perusahaan Anda",
-              "en": "your company"
-            }
-          ],
+          "words": ["yushutsu"],
+          "jp": "輸出",
+          "choices": ["輸出", "けんさく", "御社"],
           "answer": 0,
-          "key": "four-337-l02"
+          "key": "three-314-l02j"
         },
         {
           "kind": "drill",
@@ -2342,132 +2029,54 @@
             "そうです"
           ],
           "distractors": ["進んでいる"],
-          "key": "four-338-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["obakeyashiki", "kyoufu", "was-interesting"],
-          "trains": "dokoro-ka",
-          "meaning": {
-            "id": "Rumah hantunya bukannya bikin takut, malah lucu.",
-            "en": "Far from scary, the haunted house was fun."
-          },
-          "tokens": ["おばけやしき", "は", "恐怖", "どころか、", "おもしろかった", "です"],
-          "distractors": ["進んでいる"],
-          "key": "four-352-l06"
+          "key": "three-282-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["taiyou"],
+          "words": ["butai"],
           "meaning": {
-            "id": "matahari",
-            "en": "the sun"
+            "id": "panggung",
+            "en": "stage"
           },
-          "choices": ["太陽", "事務所", "めんせつ"],
+          "choices": ["舞台", "けんさく", "事務所"],
           "answer": 0,
-          "key": "four-353-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["bangumi"],
-          "jp": "番組",
-          "choices": [
-            {
-              "id": "acara TV",
-              "en": "TV program"
-            },
-            {
-              "id": "kantor",
-              "en": "office"
-            },
-            {
-              "id": "sains",
-              "en": "science"
-            }
-          ],
-          "answer": 0,
-          "key": "four-375-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ousama"],
-          "jp": "王様",
-          "choices": [
-            {
-              "id": "raja",
-              "en": "king"
-            },
-            {
-              "id": "kantor",
-              "en": "office"
-            },
-            {
-              "id": "polusi",
-              "en": "pollution"
-            }
-          ],
-          "answer": 0,
-          "key": "four-377-l02"
+          "key": "three-297-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["nukemichi", "go-ta", "hayaku", "oosu", "tsukimashita"],
+          "words": ["nukemichi", "hayaku", "oosu", "tsukimashita"],
           "trains": "ta-tokoro",
           "meaning": {
             "id": "Waktu lewat jalan pintas, ternyata cepat sampai di Osu.",
             "en": "When I took the shortcut, I reached Osu right away."
           },
-          "tokens": ["抜け道", "を", "行った", "ところ、", "早く", "おおす", "に", "着きました"],
-          "distractors": ["工場"],
-          "key": "four-354-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["mazushii"],
-          "meaning": {
-            "id": "miskin",
-            "en": "poor"
-          },
-          "choices": ["貧しい", "事務所", "科学"],
-          "answer": 0,
-          "key": "four-355-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["keizai"],
-          "jp": "経済",
-          "choices": ["経済", "事務所", "御社"],
-          "answer": 0,
-          "key": "four-378-l02j"
+          "tokens": ["抜け道", "をとおったところ、", "早く", "おおす", "に", "着きました"],
+          "distractors": ["進んでいる"],
+          "key": "three-283-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shutsuen"],
-          "jp": "出演",
+          "words": ["onsha"],
+          "jp": "御社",
           "choices": [
             {
-              "id": "tampil (di acara)",
-              "en": "appearance (on a show)"
+              "id": "perusahaan Anda",
+              "en": "your company"
             },
             {
-              "id": "kantor",
-              "en": "office"
+              "id": "pencarian digital",
+              "en": "search (online)"
             },
             {
-              "id": "pabrik",
-              "en": "factory"
+              "id": "wawancara kerja",
+              "en": "job interview"
             }
           ],
           "answer": 0,
-          "key": "four-380-l03"
+          "key": "three-311-l03"
         },
         {
           "kind": "drill",
@@ -2493,55 +2102,383 @@
           "alternatives": [
             ["髪", "を", "切った", "ところ、", "似ている", "と", "あに", "に", "言われました"]
           ],
-          "key": "four-356-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kanemochi"],
-          "meaning": {
-            "id": "orang kaya",
-            "en": "rich person"
-          },
-          "choices": ["金持ち", "事務所", "科学"],
-          "answer": 0,
-          "key": "four-357-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["fuzai"],
-          "jp": "不在",
-          "choices": [
-            {
-              "id": "tidak ada di tempat",
-              "en": "being out"
-            },
-            {
-              "id": "kantor",
-              "en": "office"
-            },
-            {
-              "id": "perusahaan Anda",
-              "en": "your company"
-            }
-          ],
-          "answer": 0,
-          "key": "four-382-l02"
+          "key": "three-318-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kyoushi"],
-          "jp": "教師",
+          "words": ["kensaku"],
+          "jp": "けんさく",
           "choices": [
             {
-              "id": "guru",
-              "en": "teacher"
+              "id": "pencarian digital",
+              "en": "search (online)"
             },
             {
               "id": "kantor",
               "en": "office"
+            },
+            {
+              "id": "pabrik",
+              "en": "factory"
+            }
+          ],
+          "answer": 0,
+          "key": "three-331-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["cold-weather", "coat-n", "wear-v"],
+          "trains": "hodo-wa-nai",
+          "meaning": {
+            "id": "Dingin, tapi tidak sampai harus pakai mantel.",
+            "en": "It's cold, but not enough for a coat."
+          },
+          "tokens": ["寒い", "けど、", "コート", "を", "着る", "ほどではありません"],
+          "distractors": ["経済"],
+          "key": "three-319-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kane-bell"],
+          "meaning": {
+            "id": "lonceng",
+            "en": "bell"
+          },
+          "choices": ["かね", "けんさく", "事務所"],
+          "answer": 0,
+          "key": "three-332-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kare", "japanese-lang", "skilled", "tensai"],
+          "trains": "hodo-wa-nai",
+          "meaning": {
+            "id": "Bahasa Jepangnya bagus, tapi tidak sampai jenius.",
+            "en": "His Japanese is good, but he's no genius."
+          },
+          "tokens": ["彼", "は", "日本語", "が", "上手", "だけど、", "天才", "ほどではありません"],
+          "distractors": ["工場"],
+          "key": "three-320-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tateru"],
+          "jp": "建てる",
+          "choices": [
+            {
+              "id": "membangun, mendirikan",
+              "en": "to build, set up"
+            },
+            {
+              "id": "memperluas, membentangkan",
+              "en": "to spread, expand"
+            },
+            {
+              "id": "merangkum, mengumpulkan",
+              "en": "to summarize, gather"
+            }
+          ],
+          "answer": 0,
+          "key": "three-333-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shop", "person", "kiita", "ikutsuka", "teach-te"],
+          "trains": "ta-tokoro",
+          "meaning": {
+            "id": "Waktu tanya ke penjaga toko, ternyata dia kasih tahu beberapa.",
+            "en": "When I asked the shop staff, they told me several."
+          },
+          "tokens": [
+            "店",
+            "の",
+            "人",
+            "に",
+            "聞いた",
+            "ところ、",
+            "幾つか",
+            "教えて",
+            "くれました"
+          ],
+          "distractors": ["公害"],
+          "key": "three-321-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["matomeru"],
+          "jp": "まとめる",
+          "choices": [
+            {
+              "id": "merangkum, mengumpulkan",
+              "en": "to summarize, gather"
+            },
+            {
+              "id": "memperluas, membentangkan",
+              "en": "to spread, expand"
+            },
+            {
+              "id": "membangun, mendirikan",
+              "en": "to build, set up"
+            }
+          ],
+          "answer": 0,
+          "key": "three-335-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["jiken"],
+          "meaning": {
+            "id": "peristiwa, kasus",
+            "en": "incident, case"
+          },
+          "choices": ["事件", "けんさく", "事務所"],
+          "answer": 0,
+          "key": "three-336-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hirogeru"],
+          "jp": "広げる",
+          "choices": [
+            {
+              "id": "memperluas, membentangkan",
+              "en": "to spread, expand"
+            },
+            {
+              "id": "merangkum, mengumpulkan",
+              "en": "to summarize, gather"
+            },
+            {
+              "id": "menerima, mengikuti",
+              "en": "to receive, take"
+            }
+          ],
+          "answer": 0,
+          "key": "three-337-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["touhyou"],
+          "jp": "とうひょう",
+          "choices": [
+            {
+              "id": "pemungutan suara",
+              "en": "voting"
+            },
+            {
+              "id": "pencarian digital",
+              "en": "search (online)"
+            },
+            {
+              "id": "polusi",
+              "en": "pollution"
+            }
+          ],
+          "answer": 0,
+          "key": "three-339-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["keisatsu"],
+          "meaning": {
+            "id": "polisi",
+            "en": "police"
+          },
+          "choices": ["警察", "けんさく", "御社"],
+          "answer": 0,
+          "key": "three-340-l04"
+        }
+      ],
+      "sessions": [
+        {
+          "cards": [
+            {
+              "carrier": "輸"
+            },
+            {
+              "carrier": "済"
+            },
+            {
+              "carrier": "科"
+            }
+          ],
+          "exercises": [
+            "s3-carrier-輸",
+            "s3-match-1",
+            "three-263-l02",
+            "three-279-l04",
+            "s3-write-a",
+            "s3-carrier-済",
+            "three-261-l06",
+            "s3-carrier-科",
+            "s3-write-b",
+            "three-265-l06"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "carrier": "務"
+            },
+            {
+              "carrier": "害"
+            }
+          ],
+          "exercises": [
+            "s3-carrier-害",
+            "three-293-l04",
+            "three-313-l02",
+            "s3-carrier-務",
+            "three-280-l06",
+            "three-295-l04",
+            "three-281-l06",
+            "three-314-l02j",
+            "three-282-l06",
+            "three-297-l04",
+            "three-283-l06",
+            "three-311-l03"
+          ]
+        },
+        {
+          "cards": [],
+          "exercises": [
+            "three-318-l06",
+            "three-331-l03",
+            "three-319-l06",
+            "three-332-l04",
+            "three-320-l06",
+            "three-333-l02",
+            "three-321-l06",
+            "three-335-l03",
+            "three-336-l04",
+            "three-337-l02",
+            "three-339-l03",
+            "three-340-l04"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "four",
+      "title": {
+        "id": "Latihan gabungan",
+        "en": "Mixed practice"
+      },
+      "cards": [],
+      "exercises": [
+        {
+          "key": "s4-write-a",
+          "kind": "write",
+          "target": "ni-oite",
+          "prompt": {
+            "id": "Katakan: Aichi nomor satu dalam ekspor mobil.",
+            "en": "Say: Aichi is number one in car exports."
+          },
+          "accept": [
+            "^(?:あいちけん|愛知県)は(?:くるま|車)の(?:ゆしゅつ|輸出)において(?:いちばん|一番)です$"
+          ],
+          "example": "愛知県は車の輸出において一番です",
+          "words": ["aichiken", "car", "yushutsu", "most"]
+        },
+        {
+          "key": "s4-write-b",
+          "kind": "write",
+          "target": "ni-atatte",
+          "prompt": {
+            "id": "Katakan: menjelang wawancara, saya mencari tahu tentang perusahaan Anda.",
+            "en": "Say: before the interview, I researched your company."
+          },
+          "accept": [
+            "^(?:めんせつ|面接)にあたって(?:おんしゃ|御社)について(?:しらべました|調べました)$"
+          ],
+          "example": "めんせつにあたって、御社について調べました",
+          "words": ["mensetsu", "onsha", "shirabemashita"]
+        },
+        {
+          "key": "s4-write-a2",
+          "kind": "write",
+          "target": "ni-oite",
+          "prompt": {
+            "id": "Katakan: dalam ekonomi, Nagoya kota yang penting.",
+            "en": "Say: in economic terms, Nagoya is an important city."
+          },
+          "accept": [
+            "^(?:なごや|名古屋)は(?:けいざい|経済)において(?:たいせつ|大切)な(?:まち|町)です$"
+          ],
+          "example": "名古屋は経済において大切な町です",
+          "words": ["nagoya", "keizai", "taisetsu", "town"]
+        },
+        {
+          "key": "s4-write-b2",
+          "kind": "write",
+          "target": "ni-atatte",
+          "prompt": {
+            "id": "Katakan: dalam rangka membuka kantor baru, saya menyapa semua orang.",
+            "en": "Say: when opening the new office, I greeted everyone."
+          },
+          "accept": [
+            "^(?:あたらしい|新しい)(?:じむしょ|事務所)をひらくにあたって(?:みんな|皆)に(?:あいさつ|挨拶)しました$"
+          ],
+          "example": "新しい事務所をひらくにあたって、皆にあいさつしました",
+          "words": ["new", "jimusho", "minna", "aisatsu"]
+        },
+        {
+          "key": "s4-match-1",
+          "kind": "match",
+          "words": ["susunde-iru", "kougai", "fuyasu", "herasu"]
+        },
+        {
+          "key": "s4-match-2",
+          "kind": "match",
+          "words": ["kensaku", "tateru", "matomeru", "hirogeru"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["oosu", "kaimono-suru", "convenient", "every-day", "go-v"],
+          "trains": "hodo-wa-nai",
+          "meaning": {
+            "id": "Osu enak buat belanja, tapi tidak sampai tiap hari ke sana.",
+            "en": "Osu is great for shopping, but not enough to go every day."
+          },
+          "tokens": [
+            "おおす",
+            "は",
+            "買い物する",
+            "のに",
+            "便利",
+            "だけど、",
+            "毎日",
+            "行く",
+            "ほどではありません"
+          ],
+          "distractors": ["輸出"],
+          "key": "four-368-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["borantia"],
+          "jp": "ボランティア",
+          "choices": [
+            {
+              "id": "relawan",
+              "en": "volunteer"
+            },
+            {
+              "id": "pencarian digital",
+              "en": "search (online)"
             },
             {
               "id": "wawancara kerja",
@@ -2549,40 +2486,313 @@
             }
           ],
           "answer": 0,
-          "key": "four-385-l03"
+          "key": "four-370-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ousama"],
+          "meaning": {
+            "id": "raja",
+            "en": "king"
+          },
+          "choices": ["王様", "けんさく", "めんせつ"],
+          "answer": 0,
+          "key": "four-388-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kare", "tabako", "suwanai", "osake", "often", "drink-masu"],
+          "trains": "ippou-de",
+          "meaning": {
+            "id": "Dia tidak merokok, sementara itu sering minum alkohol.",
+            "en": "He doesn't smoke, while he drinks a lot."
+          },
+          "tokens": [
+            "彼",
+            "は",
+            "たばこ",
+            "を",
+            "吸わない",
+            "いっぽうで、",
+            "お酒",
+            "は",
+            "よく",
+            "飲みます"
+          ],
+          "distractors": ["進んでいる"],
+          "key": "four-371-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["katsudou"],
+          "jp": "活動",
+          "choices": [
+            {
+              "id": "aktivitas, kegiatan",
+              "en": "activity"
+            },
+            {
+              "id": "pencarian digital",
+              "en": "search (online)"
+            },
+            {
+              "id": "wawancara kerja",
+              "en": "job interview"
+            }
+          ],
+          "answer": 0,
+          "key": "four-373-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["borantia"],
+          "jp": "ボランティア",
+          "choices": [
+            {
+              "id": "relawan",
+              "en": "volunteer"
+            },
+            {
+              "id": "pencarian digital",
+              "en": "search (online)"
+            },
+            {
+              "id": "wawancara kerja",
+              "en": "job interview"
+            }
+          ],
+          "answer": 0,
+          "key": "four-369-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["new", "menyuu", "kansei", "old", "owarimashita"],
+          "trains": "ippou-de",
+          "meaning": {
+            "id": "Menu baru selesai dibuat, sementara menu lama berakhir.",
+            "en": "While the new menu was finished, the old one ended."
+          },
+          "tokens": [
+            "新しい",
+            "メニュー",
+            "が",
+            "完成",
+            "したいっぽうで、",
+            "古い",
+            "メニュー",
+            "は",
+            "終わりました"
+          ],
+          "distractors": ["公害"],
+          "key": "four-391-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["fuzai"],
+          "meaning": {
+            "id": "tidak ada di tempat",
+            "en": "being out"
+          },
+          "choices": ["不在", "けんさく", "事務所"],
+          "answer": 0,
+          "key": "four-392-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["katsudou"],
+          "jp": "活動",
+          "choices": [
+            {
+              "id": "aktivitas, kegiatan",
+              "en": "activity"
+            },
+            {
+              "id": "pencarian digital",
+              "en": "search (online)"
+            },
+            {
+              "id": "wawancara kerja",
+              "en": "job interview"
+            }
+          ],
+          "answer": 0,
+          "key": "four-413-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["odorokimashita"],
+          "jp": "おどろきました",
+          "choices": [
+            {
+              "id": "kaget",
+              "en": "was surprised"
+            },
+            {
+              "id": "mencari tahu",
+              "en": "looked up"
+            },
+            {
+              "id": "dibilang",
+              "en": "was told"
+            }
+          ],
+          "answer": 0,
+          "key": "four-415-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["train", "wait-v", "aruite", "go-masu"],
+          "trains": "kurai-nara",
+          "meaning": {
+            "id": "Daripada nunggu kereta, mending jalan kaki.",
+            "en": "Rather than wait for the train, I'll walk."
+          },
+          "tokens": ["電車", "を", "待つ", "くらいなら、", "歩いて", "行きます"],
+          "distractors": ["公害"],
+          "key": "four-393-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["houritsu"],
+          "meaning": {
+            "id": "hukum, undang-undang",
+            "en": "law"
+          },
+          "choices": ["ほうりつ", "けんさく", "公害"],
+          "answer": 0,
+          "key": "four-394-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["keizai"],
+          "jp": "経済",
+          "choices": ["経済", "けんさく", "事務所"],
+          "answer": 0,
+          "key": "four-416-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["odorokimashita"],
+          "jp": "おどろきました",
+          "choices": [
+            {
+              "id": "kaget",
+              "en": "was surprised"
+            },
+            {
+              "id": "mencari tahu",
+              "en": "looked up"
+            },
+            {
+              "id": "dibilang",
+              "en": "was told"
+            }
+          ],
+          "answer": 0,
+          "key": "four-417-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["expensive", "shop", "buy-v", "oosu"],
+          "trains": "kurai-nara",
+          "meaning": {
+            "id": "Daripada beli di toko mahal, mending beli di Osu.",
+            "en": "Rather than buy at a pricey shop, it's better to buy in Osu."
+          },
+          "tokens": [
+            "高い",
+            "店",
+            "で",
+            "買う",
+            "くらいなら、",
+            "おおす",
+            "で",
+            "買う",
+            "ほうがいいです"
+          ],
+          "distractors": ["経済"],
+          "key": "four-395-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["gimu"],
+          "meaning": {
+            "id": "kewajiban",
+            "en": "duty, obligation"
+          },
+          "choices": ["ぎむ", "けんさく", "めんせつ"],
+          "answer": 0,
+          "key": "four-396-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["butai"],
+          "jp": "舞台",
+          "choices": [
+            {
+              "id": "panggung",
+              "en": "stage"
+            },
+            {
+              "id": "pencarian digital",
+              "en": "search (online)"
+            },
+            {
+              "id": "kantor",
+              "en": "office"
+            }
+          ],
+          "answer": 0,
+          "key": "four-419-l02"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
             "s4-write-b",
             "s4-match-1",
-            "four-335-l06",
+            "four-368-l06",
+            "four-370-l02",
             "s4-write-a",
-            "four-337-l02",
+            "four-388-l04",
             "s4-write-a2",
-            "s4-read-mix",
-            "s4-write-b2",
-            "four-338-l06"
+            "four-371-l06",
+            "four-373-l02",
+            "four-369-l03",
+            "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-352-l06",
-            "four-353-l04",
-            "four-375-l03",
-            "four-377-l02",
-            "four-354-l06",
-            "four-355-l04",
-            "four-378-l02j",
-            "four-380-l03",
-            "four-356-l06",
-            "four-357-l04",
-            "four-382-l02",
-            "four-385-l03"
+            "s4-match-2",
+            "four-391-l06",
+            "four-392-l04",
+            "four-413-l03",
+            "four-415-l02",
+            "four-393-l06",
+            "four-394-l04",
+            "four-416-l02j",
+            "four-417-l03",
+            "four-395-l06",
+            "four-396-l04",
+            "four-419-l02"
           ]
         }
       ]
@@ -2618,10 +2828,10 @@
             "en": "Say: when opening the new office, I greeted everyone."
           },
           "accept": [
-            "^(?:あたらしい|新しい)(?:じむしょ|事務所)を(?:あく|開く)にあたって(?:みんな|皆)に(?:あいさつ|挨拶)しました$"
+            "^(?:あたらしい|新しい)(?:じむしょ|事務所)をひらくにあたって(?:みんな|皆)に(?:あいさつ|挨拶)しました$"
           ],
-          "example": "新しい事務所を開くにあたって、皆にあいさつしました",
-          "words": ["new", "jimusho", "open-v", "minna", "aisatsu"]
+          "example": "新しい事務所をひらくにあたって、皆にあいさつしました",
+          "words": ["new", "jimusho", "minna", "aisatsu"]
         },
         {
           "key": "palm-write-b2",
@@ -2638,229 +2848,151 @@
           "words": ["koujou", "work-v", "rule-n", "shirabemashita"]
         },
         {
-          "key": "palm-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ni-oite",
-              "words": ["aichiken", "car", "yushutsu", "most"],
-              "jp": "愛知県は車の輸出において一番です",
-              "meaning": {
-                "id": "Aichi nomor satu dalam ekspor mobil.",
-                "en": "Aichi is number one in car exports."
-              }
-            },
-            {
-              "pattern": "ni-atatte",
-              "words": ["new", "jimusho", "open-v", "minna", "aisatsu"],
-              "jp": "新しい事務所を開くにあたって、皆にあいさつしました",
-              "meaning": {
-                "id": "Dalam rangka membuka kantor baru, saya menyapa semua orang.",
-                "en": "When opening the new office, I greeted everyone."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ni-oite",
-                "words": ["aichiken", "car", "yushutsu", "most"],
-                "jp": "愛知県は車の輸出において一番です",
-                "meaning": {
-                  "id": "Aichi nomor satu dalam ekspor mobil.",
-                  "en": "Aichi is number one in car exports."
-                }
-              },
-              {
-                "pattern": "ni-atatte",
-                "words": ["new", "jimusho", "open-v", "minna", "aisatsu"],
-                "jp": "新しい事務所を開くにあたって、皆にあいさつしました",
-                "meaning": {
-                  "id": "Dalam rangka membuka kantor baru, saya menyapa semua orang.",
-                  "en": "When opening the new office, I greeted everyone."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-atatte",
-                "words": ["mensetsu", "onsha", "shirabemashita"],
-                "jp": "めんせつにあたって、御社について調べました",
-                "meaning": {
-                  "id": "Menjelang wawancara, saya mencari tahu tentang perusahaan Anda.",
-                  "en": "Before the interview, I researched your company."
-                }
-              },
-              {
-                "pattern": "ni-atatte",
-                "words": ["new", "jimusho", "open-v", "minna", "aisatsu"],
-                "jp": "新しい事務所を開くにあたって、皆にあいさつしました",
-                "meaning": {
-                  "id": "Dalam rangka membuka kantor baru, saya menyapa semua orang.",
-                  "en": "When opening the new office, I greeted everyone."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-oite",
-                "words": ["aichiken", "car", "yushutsu", "most"],
-                "jp": "愛知県は車の輸出において一番です",
-                "meaning": {
-                  "id": "Aichi nomor satu dalam ekspor mobil.",
-                  "en": "Aichi is number one in car exports."
-                }
-              },
-              {
-                "pattern": "ni-atatte",
-                "words": ["mensetsu", "onsha", "shirabemashita"],
-                "jp": "めんせつにあたって、御社について調べました",
-                "meaning": {
-                  "id": "Menjelang wawancara, saya mencari tahu tentang perusahaan Anda.",
-                  "en": "Before the interview, I researched your company."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "kind": "drill",
           "type": "L06",
-          "words": ["cold-weather", "coat-n", "wear-v"],
-          "trains": "hodo-wa-nai",
+          "words": ["kissaten", "fueru-v", "shokudou", "herimashita"],
+          "trains": "ippou-de",
           "meaning": {
-            "id": "Dingin, tapi tidak sampai harus pakai mantel.",
-            "en": "It's cold, but not enough for a coat."
+            "id": "Kafe bertambah, sementara kantin berkurang.",
+            "en": "While cafes are increasing, cafeterias have decreased."
           },
-          "tokens": ["寒い", "けど、", "コート", "を", "着る", "ほどではありません"],
-          "distractors": ["経済"],
-          "key": "palm-396-l06"
+          "tokens": ["きっさてん", "が", "増える", "いっぽうで、", "食堂", "は", "へりました"],
+          "distractors": ["進んでいる"],
+          "key": "palm-432-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["terebitou"],
-          "jp": "テレビとう",
+          "words": ["butai"],
+          "jp": "舞台",
           "choices": [
             {
-              "id": "menara TV",
-              "en": "TV tower"
+              "id": "panggung",
+              "en": "stage"
+            },
+            {
+              "id": "pencarian digital",
+              "en": "search (online)"
             },
             {
               "id": "kantor",
               "en": "office"
-            },
-            {
-              "id": "pabrik",
-              "en": "factory"
             }
           ],
           "answer": 0,
-          "key": "palm-405-l03"
+          "key": "palm-440-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["obakeyashiki"],
+          "words": ["kyoka"],
           "meaning": {
-            "id": "rumah hantu",
-            "en": "haunted house"
+            "id": "izin",
+            "en": "permission"
           },
-          "choices": ["おばけやしき", "事務所", "めんせつ"],
+          "choices": ["きょか", "けんさく", "御社"],
           "answer": 0,
-          "key": "palm-406-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kare", "japanese-lang", "skilled", "tensai"],
-          "trains": "hodo-wa-nai",
-          "meaning": {
-            "id": "Bahasa Jepangnya bagus, tapi tidak sampai jenius.",
-            "en": "His Japanese is good, but he's no genius."
-          },
-          "tokens": ["彼", "は", "日本語", "が", "上手", "だけど、", "天才", "ほどではありません"],
-          "distractors": ["工場"],
-          "key": "palm-397-l06"
+          "key": "palm-441-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["bangumi"],
-          "jp": "番組",
+          "words": ["kane-bell"],
+          "jp": "かね",
           "choices": [
             {
-              "id": "acara TV",
-              "en": "TV program"
+              "id": "lonceng",
+              "en": "bell"
+            },
+            {
+              "id": "pencarian digital",
+              "en": "search (online)"
             },
             {
               "id": "kantor",
               "en": "office"
-            },
-            {
-              "id": "sains",
-              "en": "science"
             }
           ],
           "answer": 0,
-          "key": "palm-407-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["taiyou"],
-          "jp": "太陽",
-          "choices": [
-            {
-              "id": "matahari",
-              "en": "the sun"
-            },
-            {
-              "id": "kantor",
-              "en": "office"
-            },
-            {
-              "id": "wawancara kerja",
-              "en": "job interview"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-410-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kyoufu"],
-          "meaning": {
-            "id": "ketakutan",
-            "en": "fear"
-          },
-          "choices": ["恐怖", "事務所", "めんせつ"],
-          "answer": 0,
-          "key": "palm-411-l04"
+          "key": "palm-442-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shop", "person", "kiita", "ikutsuka", "teach-te"],
-          "trains": "ta-tokoro",
+          "words": ["road", "komu-v", "nukemichi", "use-v"],
+          "trains": "kurai-nara",
           "meaning": {
-            "id": "Waktu tanya ke penjaga toko, ternyata dia kasih tahu beberapa.",
-            "en": "When I asked the shop staff, they told me several."
+            "id": "Daripada jalannya macet, mending lewat jalan pintas.",
+            "en": "Rather than sit in traffic, better take the shortcut."
+          },
+          "tokens": ["道", "が", "こむ", "くらいなら、", "抜け道", "を", "使う", "ほうがいいです"],
+          "distractors": ["進んでいる"],
+          "key": "palm-433-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["koujou"],
+          "jp": "工場",
+          "choices": ["工場", "けんさく", "御社"],
+          "answer": 0,
+          "key": "palm-443-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kane-bell"],
+          "jp": "かね",
+          "choices": [
+            {
+              "id": "lonceng",
+              "en": "bell"
+            },
+            {
+              "id": "pencarian digital",
+              "en": "search (online)"
+            },
+            {
+              "id": "kantor",
+              "en": "office"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-444-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shounin-approval"],
+          "meaning": {
+            "id": "persetujuan resmi",
+            "en": "approval"
+          },
+          "choices": ["しょうにん", "けんさく", "御社"],
+          "answer": 0,
+          "key": "palm-445-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["moorningu", "cheap", "every-day", "kissaten", "go-masu"],
+          "trains": "mono-dakara",
+          "meaning": {
+            "id": "Soalnya paket sarapannya murah, aku ke kafe tiap hari.",
+            "en": "The breakfast set is so cheap, I go to the cafe every day."
           },
           "tokens": [
-            "店",
-            "の",
-            "人",
+            "モーニング",
+            "が",
+            "安い",
+            "ものだから、",
+            "毎日",
+            "きっさてん",
             "に",
-            "聞いた",
-            "ところ、",
-            "幾つか",
-            "教えて",
-            "くれました"
+            "行きます"
           ],
-          "distractors": ["公害"],
-          "key": "palm-398-l06"
+          "distractors": ["工場"],
+          "key": "palm-434-l06"
         }
       ],
       "sessions": [
@@ -2868,17 +3000,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-396-l06",
-            "palm-405-l03",
-            "palm-406-l04",
+            "palm-432-l06",
+            "palm-440-l03",
+            "palm-441-l04",
+            "palm-442-l02",
             "palm-write-b",
-            "palm-397-l06",
-            "palm-407-l02",
-            "palm-410-l03",
+            "palm-433-l06",
+            "palm-443-l02j",
+            "palm-444-l03",
             "palm-write-b2",
-            "palm-411-l04",
-            "palm-398-l06"
+            "palm-445-l04",
+            "palm-434-l06"
           ]
         }
       ]
@@ -2924,8 +3056,8 @@
           "kind": "write",
           "target": "ni-oite",
           "prompt": {
-            "id": "Katakan: aichi nomor satu dalam ekspor mobil.",
-            "en": "Say: aichi is number one in car exports."
+            "id": "Katakan: Aichi nomor satu dalam ekspor mobil.",
+            "en": "Say: Aichi is number one in car exports."
           },
           "accept": [
             "^(?:あいちけん|愛知県)は(?:くるま|車)の(?:ゆしゅつ|輸出)において(?:いちばん|一番)です$"
@@ -2948,92 +3080,6 @@
           "words": ["mensetsu", "onsha", "shirabemashita"]
         },
         {
-          "key": "rev-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ni-atatte",
-              "words": ["mensetsu", "onsha", "shirabemashita"],
-              "jp": "めんせつにあたって、御社について調べました",
-              "meaning": {
-                "id": "Menjelang wawancara, saya mencari tahu tentang perusahaan Anda.",
-                "en": "Before the interview, I researched your company."
-              }
-            },
-            {
-              "pattern": "ni-oite",
-              "words": ["koujou", "kougai", "ookina", "mondai"],
-              "jp": "工場において、公害は大きな問題です",
-              "meaning": {
-                "id": "Di pabrik, polusi itu masalah besar.",
-                "en": "At factories, pollution is a big problem."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ni-atatte",
-                "words": ["mensetsu", "onsha", "shirabemashita"],
-                "jp": "めんせつにあたって、御社について調べました",
-                "meaning": {
-                  "id": "Menjelang wawancara, saya mencari tahu tentang perusahaan Anda.",
-                  "en": "Before the interview, I researched your company."
-                }
-              },
-              {
-                "pattern": "ni-oite",
-                "words": ["koujou", "kougai", "ookina", "mondai"],
-                "jp": "工場において、公害は大きな問題です",
-                "meaning": {
-                  "id": "Di pabrik, polusi itu masalah besar.",
-                  "en": "At factories, pollution is a big problem."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-oite",
-                "words": ["aichiken", "car", "yushutsu", "most"],
-                "jp": "愛知県は車の輸出において一番です",
-                "meaning": {
-                  "id": "Aichi nomor satu dalam ekspor mobil.",
-                  "en": "Aichi is number one in car exports."
-                }
-              },
-              {
-                "pattern": "ni-oite",
-                "words": ["koujou", "kougai", "ookina", "mondai"],
-                "jp": "工場において、公害は大きな問題です",
-                "meaning": {
-                  "id": "Di pabrik, polusi itu masalah besar.",
-                  "en": "At factories, pollution is a big problem."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-atatte",
-                "words": ["mensetsu", "onsha", "shirabemashita"],
-                "jp": "めんせつにあたって、御社について調べました",
-                "meaning": {
-                  "id": "Menjelang wawancara, saya mencari tahu tentang perusahaan Anda.",
-                  "en": "Before the interview, I researched your company."
-                }
-              },
-              {
-                "pattern": "ni-oite",
-                "words": ["nagoya", "keizai", "taisetsu", "town"],
-                "jp": "名古屋は経済において大切な町です",
-                "meaning": {
-                  "id": "Dalam ekonomi, Nagoya kota yang penting.",
-                  "en": "In economic terms, Nagoya is an important city."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-match-1",
           "kind": "match",
           "words": ["koujou", "yushutsu", "keizai", "kagaku"]
@@ -3041,133 +3087,111 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["susunde-iru", "kougai", "mensetsu", "onsha", "shirabemashita", "jimusho"]
+          "words": ["susunde-iru", "kougai", "fuyasu", "herasu"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["mensetsu", "onsha", "shirabemashita", "jimusho"]
+        },
+        {
+          "key": "rev-match-4",
+          "kind": "match",
+          "words": ["kensaku", "tateru", "matomeru", "hirogeru"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shoutai"],
+          "words": ["bangumi"],
           "meaning": {
-            "id": "undangan",
-            "en": "invitation"
+            "id": "acara TV",
+            "en": "TV program"
           },
-          "choices": ["招待", "事務所", "御社"],
+          "choices": ["番組", "けんさく", "公害"],
           "answer": 0,
-          "key": "review-429-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["koujou", "kougai", "ookina", "mondai"],
-          "trains": "ni-oite",
-          "meaning": {
-            "id": "Di pabrik, polusi itu masalah besar.",
-            "en": "At factories, pollution is a big problem."
-          },
-          "tokens": ["工場", "において、", "公害", "は", "大きな", "問題", "です"],
-          "distractors": ["科学"],
-          "key": "review-436-l06"
+          "key": "review-468-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["jiken"],
+          "jp": "事件",
+          "choices": [
+            {
+              "id": "peristiwa, kasus",
+              "en": "incident, case"
+            },
+            {
+              "id": "pencarian digital",
+              "en": "search (online)"
+            },
+            {
+              "id": "kantor",
+              "en": "office"
+            }
+          ],
+          "answer": 0,
+          "key": "review-470-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tebasaki", "delicious", "tabesugimashita"],
+          "trains": "mono-dakara",
+          "meaning": {
+            "id": "Soalnya sayap ayamnya enak, aku makan kebanyakan.",
+            "en": "The wings were so good, I ate too much."
+          },
+          "tokens": ["てばさき", "が", "おいしい", "ものだから、", "食べすぎました"],
+          "distractors": ["経済"],
+          "key": "review-475-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
           "words": ["shutsuen"],
-          "jp": "出演",
-          "choices": [
-            {
-              "id": "tampil (di acara)",
-              "en": "appearance (on a show)"
-            },
-            {
-              "id": "kantor",
-              "en": "office"
-            },
-            {
-              "id": "pabrik",
-              "en": "factory"
-            }
-          ],
-          "answer": 0,
-          "key": "review-431-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["manekineko"],
           "meaning": {
-            "id": "kucing pemanggil rezeki",
-            "en": "beckoning cat"
+            "id": "tampil (di acara)",
+            "en": "appearance (on a show)"
           },
-          "choices": ["まねきねこ", "事務所", "工場"],
+          "choices": ["出演", "けんさく", "科学"],
           "answer": 0,
-          "key": "review-433-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["oosu", "kaimono-suru", "convenient", "every-day", "go-v"],
-          "trains": "hodo-wa-nai",
-          "meaning": {
-            "id": "Osu enak buat belanja, tapi tidak sampai tiap hari ke sana.",
-            "en": "Osu is great for shopping, but not enough to go every day."
-          },
-          "tokens": [
-            "おおす",
-            "は",
-            "買い物する",
-            "のに",
-            "便利",
-            "だけど、",
-            "毎日",
-            "行く",
-            "ほどではありません"
-          ],
-          "distractors": ["輸出"],
-          "key": "review-440-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["mazushii"],
-          "jp": "貧しい",
-          "choices": [
-            {
-              "id": "miskin",
-              "en": "poor"
-            },
-            {
-              "id": "kantor",
-              "en": "office"
-            },
-            {
-              "id": "sains",
-              "en": "science"
-            }
-          ],
-          "answer": 0,
-          "key": "review-430-l03"
+          "key": "review-472-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kyoushi"],
-          "jp": "教師",
+          "words": ["keisatsu"],
+          "jp": "警察",
           "choices": [
             {
-              "id": "guru",
-              "en": "teacher"
+              "id": "polisi",
+              "en": "police"
             },
             {
-              "id": "kantor",
-              "en": "office"
+              "id": "pencarian digital",
+              "en": "search (online)"
             },
             {
-              "id": "wawancara kerja",
-              "en": "job interview"
+              "id": "perusahaan Anda",
+              "en": "your company"
             }
           ],
           "answer": 0,
-          "key": "review-435-l02"
+          "key": "review-474-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shokudou", "cheap", "shurui", "few-a"],
+          "trains": "hanmen",
+          "meaning": {
+            "id": "Kantinnya murah, tapi di sisi lain jenis menunya sedikit.",
+            "en": "The cafeteria is cheap, but on the other hand there are few choices."
+          },
+          "tokens": ["食堂", "は", "安い", "はんめん、", "種類", "が", "少ない", "です"],
+          "distractors": ["公害"],
+          "key": "review-479-l06"
         }
       ],
       "sessions": [
@@ -3175,19 +3199,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-listen",
             "rev-match-1",
-            "review-429-l04",
-            "review-436-l06",
+            "review-468-l04",
+            "review-470-l02",
+            "review-475-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-431-l02",
-            "review-433-l04",
+            "review-472-l04",
+            "review-474-l02",
             "rev-write-a2",
-            "review-440-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-430-l03",
-            "review-435-l02"
+            "rev-match-4",
+            "review-479-l06"
           ]
         }
       ]

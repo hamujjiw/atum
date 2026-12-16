@@ -58,6 +58,11 @@ test('rumah: centang Paw, tes bermode ujian, Paw yang belum lolos menunggu besok
 }) => {
   await page.setViewportSize({ width: 375, height: 660 })
   await applyPreset(page, /Tiba di Fukuoka/)
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1')!)
+    state.auth = { status: 'linked', provider: 'email' }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
   // Belajar di rumah dimulai dari Buku Paw (tombol di peta, di samping Kafe & cerita), bukan dari segmen Ujian.
   await page.goto('/buku-paw')
   await page.getByRole('button', { name: 'Cek hasil belajar' }).click()

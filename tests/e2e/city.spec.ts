@@ -73,7 +73,7 @@ test('kota: the station sign shows only the conditional kana reading', async ({ 
   await page.evaluate(() => {
     const state = JSON.parse(localStorage.getItem('atum:v1')!)
     for (const char of ['福', '岡'])
-      state.srs.items[`kanji:${char}`] = { lvl: 1, due: 1, last: 1, ok: 1, ng: 0 }
+      state.srs.items[`kanji:${char}`] = { lvl: 4, due: 1, last: 1, ok: 4, ng: 0 }
     localStorage.setItem('atum:v1', JSON.stringify(state))
   })
   await page.reload()
@@ -129,8 +129,8 @@ test('kota: tamat Fukuoka, peta Hiroshima langsung terbuka', async ({ page }) =>
   await applyPreset(page, /^Mulai Hiroshima/)
   await expect(page).toHaveURL(/\/belajar/)
   await expect(page.getByRole('img', { name: /Papan stasiun Hiroshima/ })).toBeVisible()
-  // Peta Hiroshima kini peta Paw: unit pertamanya Paw 19.
-  await expect(page.getByRole('button', { name: 'Panduan unit 19', exact: true })).toBeVisible()
+  // Peta Hiroshima kini peta Paw 24 unit: unit pertamanya Paw 25.
+  await expect(page.getByRole('button', { name: 'Panduan unit 25', exact: true })).toBeVisible()
 })
 
 test('kota: tamat Okayama, peta Kobe sampai Tahap 8 terbuka', async ({ page }) => {

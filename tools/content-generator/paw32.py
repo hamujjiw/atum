@@ -69,8 +69,8 @@ MOD_KIMONO = L('{kimono}を{wearing-clothes}{person}は{younger-sister}です',
                'Orang yang memakai kimono adalah adik perempuan saya.',
                'The person wearing a kimono is my younger sister.', 'mod-state')
 MOD_GLASSES = L('{glasses}を{wearing-glasses}{person}は{boss}です',
-                'Orang yang memakai kacamata adalah atasan saya.',
-                'The person wearing glasses is my boss.', 'mod-state')
+                'Orang yang memakai kacamata adalah direktur perusahaan.',
+                'The person wearing glasses is the company president.', 'mod-state')
 MOD_HAT = L('{hat}を{wearing-hat}{person}は{who}ですか', 'Siapa orang yang memakai topi?',
             'Who is the person wearing a hat?', 'mod-state')
 MOD_SHOES = L('{white-a}{shoes}を{wearing-shoes}{person}は{colleague}です',
@@ -88,7 +88,7 @@ MOD_TIE = L('{long}{tie-n}と{coat-n}を{wear-hat}、{wear-shoes}',
 MOD_NO_TIME = L('{breakfast}を{eat}{hours-time}がありません', 'Saya tidak punya waktu untuk sarapan.',
                 'I have no time to eat breakfast.', 'mod-plain')
 MOD_PROMISE = L('{today}は{friend}と{meet-v}{promise-n}があります', 'Hari ini saya ada janji bertemu teman.',
-                'Today I have a promise to meet a friend.', 'mod-plain')
+                'Today I have plans to meet a friend.', 'mod-plain')
 MOD_ERRAND = L('{company}で{meeting-n}をする{errand-n}があります', 'Saya ada urusan rapat di perusahaan.',
                'I have an errand to hold a meeting at the company.', 'mod-plain')
 MOD_PLACE = L('{hiroshima}は{someday}{live-v}{place-n}です', 'Hiroshima adalah tempat yang suatu hari ingin saya tinggali.',
@@ -158,7 +158,7 @@ PAW32 = P.build([
         P.write('mn-time-guided', 'mod-plain', '{breakfast}を{eat}{hours-time}がありません',
                 'Bilang kamu tidak punya waktu untuk sarapan.', 'Say you have no time to eat breakfast.'),
         P.write('mn-promise-guided', 'mod-plain', '{today}は{friend}と{meet-v}{promise-n}があります',
-                'Bilang hari ini kamu ada janji bertemu teman.', 'Say today you have a promise to meet a friend.'),
+                'Bilang hari ini kamu ada janji bertemu teman.', 'Say today you have plans to meet a friend.'),
         match('plan-n-words', GROUPS['plan-n']),
     ]),
     step('four', 'Melihat foto dan mengenalkan rekan di Hiroshima', 'Looking at photos and introducing colleagues in Hiroshima', [], [
@@ -167,7 +167,7 @@ PAW32 = P.build([
         P.write('mp-transfer', 'mod-past', '{that}は{hiroshima}で{buy-ta}{souvenir}です',
                 'Bilang itu adalah oleh-oleh yang kamu beli di Hiroshima.', 'Say that is the souvenir you bought in Hiroshima.'),
         P.write('ms-transfer', 'mod-state', '{glasses}を{wearing-glasses}{person}は{boss}です',
-                'Bilang orang yang memakai kacamata adalah atasanmu.', 'Say the person wearing glasses is your boss.'),
+                'Bilang orang yang memakai kacamata adalah direktur perusahaan.', 'Say the person wearing glasses is the company president.'),
         P.write('mn-transfer', 'mod-plain', '{company}で{meeting-n}をする{errand-n}があります',
                 'Bilang kamu ada urusan rapat di perusahaan.', 'Say you have an errand to hold a meeting at the company.'),
     ]),

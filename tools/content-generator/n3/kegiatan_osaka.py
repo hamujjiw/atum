@@ -10,6 +10,7 @@ Ritme per tahap peta Paw (sama dengan Kobe, delapan dari dua belas tahap): obrol
 cerita setelah Paw kedua, dan surat setelah tahapnya selesai.
 """
 from contextlib import contextmanager
+import re
 
 import core
 from ejaan import level_kanji
@@ -29,6 +30,35 @@ GRAMMAR = {
     'たいして': 'tidak begitu', 'わけにはいきません': 'tidak boleh begitu saja', 'こそ': 'justru', 'わりに': 'dibanding',
     'だらけ': 'penuh dengan', 'とたん': 'begitu (langsung)', 'いわれました': 'dikatakan', 'なろう': 'mari menjadi', 'くせに': 'padahal',
 }
+
+
+# Koreksi bacaan kanji kontekstual khusus audioText (karena kamus Paw mendaftarkan bacaan pertama: 時=じ, 日=にち, 何=なに).
+AUDIO_READINGS = (
+    ('つかれた時', 'つかれたとき'),
+    ('ねびきの日', 'ねびきのひ'),
+    ('何でも', 'なんでも'),
+    ('寒い日', 'さむいひ'),
+)
+_TRAIL_PUNCT_RE = re.compile(r'[、。？！]+$')
+
+
+def audio_kana(text, name_tag='{nama}'):
+    """Kana untuk audioText; `{nama}` dipertahankan berikut tanda baca pemisah tepat sebelumnya."""
+    for src, dst in AUDIO_READINGS:
+        text = text.replace(src, dst)
+    parts = text.split(name_tag)
+    out = []
+    for i, p in enumerate(parts):
+        if not p:
+            out.append('')
+            continue
+        k = core.kana_of(p)
+        if i < len(parts) - 1:
+            m = _TRAIL_PUNCT_RE.search(p.rstrip())
+            if m:
+                k += m.group(0)[-1]
+        out.append(k)
+    return name_tag.join(out).strip('、。？！ ')
 
 
 def paw_num(paw_id):
@@ -143,8 +173,7 @@ class Kamus:
         return list(dict.fromkeys([f'pattern:{k}' for k in pats] + items)), tokens
 
     def audio(self, jp):
-        parts = jp.split('{nama}')
-        return '{nama}'.join(core.kana_of(p) if p else '' for p in parts)
+        return audio_kana(jp)
 
 
 # ---------- obrolan ----------

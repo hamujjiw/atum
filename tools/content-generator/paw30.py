@@ -96,8 +96,8 @@ BECOME_WARM = L('{spring}は{warm-ku}{naru-masu}', 'Pada musim semi cuaca menjad
                 'In spring it becomes warm.', 'ni-naru')
 BECOME_COLD = L('{sky}が{dark-a}です。{cold-ku}{naru-mashita}', 'Langitnya gelap. Cuaca sudah menjadi dingin.',
                 'The sky is dark. It became cold.', 'ni-naru')
-BECOME_SKILLED = L('{japanese-lang}が{skilled-ni}{naru-mashita}', 'Bahasa Jepangnya sudah menjadi mahir.',
-                   'Your Japanese has become skilled.', 'ni-naru')
+BECOME_SKILLED = L('{japanese-lang}が{skilled-ni}{naru-mashita}', 'Bahasa Jepangmu jadi makin mahir.',
+                   'Your Japanese has gotten really good.', 'ni-naru')
 BECOME_TEACHER = L('{friend}は{teacher}に{naru-mashita}', 'Teman saya telah menjadi guru.',
                    'My friend became a teacher.', 'ni-naru')
 BECOME_NIGHT = L('{already}{night}に{naru-mashita}', 'Sudah menjadi malam.',
@@ -159,7 +159,7 @@ PAW30 = P.build([
         P.write('naru-warm-guided', 'ni-naru', '{spring}は{warm-ku}{naru-masu}',
                 'Bilang pada musim semi cuaca menjadi hangat.', 'Say in spring it becomes warm.'),
         P.write('naru-skilled-guided', 'ni-naru', '{japanese-lang}が{skilled-ni}{naru-mashita}',
-                'Bilang bahasa Jepangnya sudah menjadi mahir.', 'Say their Japanese has become skilled.'),
+                'Bilang bahasa Jepangnya jadi makin mahir.', 'Say their Japanese has gotten really good.'),
         match('change1-words', ['naru-v', 'naru-masu', 'naru-mashita']),
         match('change2-words', ['warm-ku', 'cold-ku', 'skilled-ni']),
     ]),
@@ -189,7 +189,7 @@ PAW30 = P.build([
         P.write('review-tekara', 'te-kara', '{dinner}を{eat-te-kara}{medicine}を{drink-masu}',
                 'Bilang setelah makan malam, kamu minum obat.', 'Say after eating dinner, you take medicine.'),
         P.write('review-naru', 'ni-naru', '{japanese-lang}が{skilled-ni}{naru-mashita}',
-                'Bilang bahasa Jepangnya sudah menjadi mahir.', 'Say their Japanese has become skilled.'),
+                'Bilang bahasa Jepangnya jadi makin mahir.', 'Say their Japanese has gotten really good.'),
         understand('review-listen', 'listen', [EXP_MT_FUJI, NO_NEVER], [EXP_MT_FUJI, YES_ONCE], [AFTER_RETURN]),
         *(match(f'review-words-{name}', words) for name, words in {
             'culture': GROUPS['culture'],

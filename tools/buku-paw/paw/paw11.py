@@ -5,7 +5,7 @@ BOOK = Book(
     series='Fukuoka · Tahap 6 · Jam dan tanggal',
     goals=[
         'menyebut jam dan menit dengan pola 〜時・〜分 serta setengah dengan 〜時半',
-        'menanyakan jam dengan 何時ですか dan waktu kegiatan dengan 何時にVますか',
+        'menanyakan jam dengan 何時ですか dan menyebut waktu kegiatan dengan 〜時に',
         'membedakan waktu jam yang memakai に dan kata waktu seperti 今日・明日 tanpa に',
         'membaca dan menulis 3 kanji waktu: 時 分 半',
     ],
@@ -45,7 +45,7 @@ BOOK = Book(
             'when',
             '〜時にVます: menyebut waktu kegiatan',
             'jam + に + kegiatan · 今日 / 明日 (tanpa に) + kegiatan',
-            examples=['六時に食べます', '何時に食べますか', '八時にばんごはんを食べます', '今日コーヒーを飲みます', '明日カレーを食べます'],
+            examples=['六時に食べます', '八時にばんごはんを食べます', '今日コーヒーを飲みます', '明日カレーを食べます'],
             body='Saat menyebut jam pasti sebuah kegiatan, tempelkan partikel *に* tepat setelah jamnya (*六時に食べます*). '
                  'Namun kata waktu relatif seperti *今日* (hari ini) dan *明日* (besok) *tidak memakai に* sebelum kata kerja.',
             tips=[
@@ -54,7 +54,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('六時に食べます', 'に', hint='pada jam'),
-                fill('何時に食べますか', '何時', hint='jam berapa'),
+                fill('今日コーヒーを飲みます', '今日', hint='hari ini'),
                 order('八時にばんごはんを食べます', ['八時', 'に', 'ばんごはん', 'を', '食べます']),
                 write('Tulis: "Besok saya makan kari."', '明日カレーを食べます'),
             ],
@@ -67,12 +67,11 @@ BOOK = Book(
     },
     kanji_extra=1,
     dialog={
-        'title': 'Menanyakan jam makan',
-        'intro': 'Tanaka dan Rina sedang mengecek jam dan rencana makan mereka hari ini dan besok.',
+        'title': 'Mengecek jam dan rencana makan',
+        'intro': 'Tanaka dan Rina sedang mengecek jam serta rencana makan mereka hari ini dan besok.',
         'lines': [
             ('Rina', '何時ですか'),
             ('Tanaka', '十時五分です'),
-            ('Tanaka', '何時に食べますか'),
             ('Rina', '六時に食べます'),
             ('Tanaka', '八時にばんごはんを食べます'),
             ('Rina', '明日カレーを食べます'),
@@ -104,7 +103,7 @@ BOOK = Book(
     ],
     can=[
         'menyebut jam, menit, dan setengah jam dengan 〜時・〜分・〜時半',
-        'menanyakan jam dengan 何時ですか dan waktu kegiatan dengan 何時にVますか',
+        'menanyakan jam dengan 何時ですか dan menyebut waktu kegiatan dengan 〜時に',
         'membedakan waktu jam (pakai に) dan kata waktu relatif seperti 今日・明日 (tanpa に)',
         'membaca dan menulis kanji 時 分 半',
     ],

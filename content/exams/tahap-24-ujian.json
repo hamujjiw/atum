@@ -118,7 +118,7 @@
       "choices": [
         "ゆうべはエアコンを付けっぱなしで寝ました。",
         "土曜日にえいがを見ました。日曜日はうちで寝ました。",
-        "ここでしゃしんをとってはいけません。"
+        "ゆうべはぐっすり寝ました。"
       ],
       "answer": "ゆうべはエアコンを付けっぱなしで寝ました。",
       "items": ["pattern:ppanashi", "vocab:yuube", "vocab:eakon", "vocab:tsukemasu", "vocab:nemasu"]
@@ -126,142 +126,174 @@
     {
       "id": "e9",
       "type": "L02",
-      "audioText": "ねこがゆかのうえでねています",
+      "audioText": "あさごはんをたべないことがあります",
       "choices": [
-        "ねこがゆかの上で寝ています。",
-        "いすの下にねこがいます。",
-        "駅の前にタクシーがいます。"
+        "朝ごはんを食べないことがあります。",
+        "たまに薬を飲むのを忘れることがあります。",
+        "きものを着たことがあります。"
       ],
-      "answer": "ねこがゆかの上で寝ています。",
-      "items": ["vocab:neko", "vocab:yuka", "vocab:ue", "vocab:nemasu", "vocab:imasu"]
+      "answer": "朝ごはんを食べないことがあります。",
+      "items": [
+        "pattern:koto-ga-arimasu",
+        "vocab:asa",
+        "vocab:gohan",
+        "vocab:tabemasu",
+        "vocab:arimasu"
+      ]
     },
     {
       "id": "e10",
       "type": "L06",
       "prompt": {
-        "jp": "熱はまだなおっていません。",
-        "audioText": "ねつはまだなおっていません"
+        "jp": "この薬は、ごはんのまえに飲まないでください。",
+        "audioText": "このくすりは、ごはんのまえにのまないでください"
       },
-      "tokens": ["Demam", "saya", "belum", "sembuh"],
-      "distractors": ["mual", "batuk", "kadang-kadang"],
-      "items": ["vocab:netsu", "vocab:mada", "vocab:naorimasu", "vocab:imasu"]
+      "tokens": ["Obat", "ini", "jangan", "diminum", "sebelum", "makan"],
+      "distractors": ["kadang-kadang", "batuk", "mual"],
+      "items": [
+        "pattern:naide-kudasai",
+        "vocab:kono",
+        "vocab:kusuri",
+        "vocab:gohan",
+        "vocab:nomimasu"
+      ]
     },
     {
       "id": "e11",
       "type": "L03",
       "prompt": {
-        "jp": "熱があって、体が痛いです。",
-        "audioText": "ねつがあって、からだがいたいです"
+        "jp": "しんさつは何時からですか。",
+        "audioText": "しんさつはなんじからですか"
       },
       "choices": [
-        "Saya demam dan badan saya sakit.",
-        "Tenggorokan saya sakit.",
-        "Tangan saya sakit."
+        "Pemeriksaannya mulai jam berapa?",
+        "Kerjanya mulai jam berapa?",
+        "Perpustakaan buka mulai jam berapa?"
       ],
-      "answer": "Saya demam dan badan saya sakit.",
-      "items": ["vocab:netsu", "vocab:arimasu", "vocab:karada", "vocab:itai"]
+      "answer": "Pemeriksaannya mulai jam berapa?",
+      "items": ["pattern:desu-ka", "vocab:shinsatsu", "vocab:nanji"]
     },
     {
       "id": "e12",
       "type": "L06",
       "prompt": {
-        "id": "Tolong jangan biarkan lampu menyala terus."
+        "id": "Kemarin saya hampir seharian tidur terus."
       },
-      "tokens": ["電気", "を", "付けっぱなし", "に", "しないで", "ください"],
-      "distractors": ["せき", "で"],
-      "items": [
-        "pattern:ppanashi",
-        "pattern:naide-kudasai",
-        "vocab:denki",
-        "vocab:tsukemasu",
-        "vocab:shimasu"
-      ]
+      "tokens": ["きのう", "は", "ほとんど", "寝て", "ばかりいました"],
+      "distractors": ["ちゅうしゃ", "ように"],
+      "items": ["pattern:te-bakari-imasu", "vocab:kinou", "vocab:hotondo", "vocab:nemasu"]
     },
     {
       "id": "e13",
       "type": "L09",
       "prompt": {
-        "id": "Saya datang tanpa sarapan.",
-        "before": "",
-        "after": "ごはんを食べずに来ました。"
+        "id": "Kalau batuk, tolong pakai masker.",
+        "before": "せきが出るときは、",
+        "after": "をしてください。"
       },
-      "choices": ["朝", "ちゅうしゃ", "はきけ"],
-      "answer": "朝",
-      "items": ["pattern:zuni", "vocab:asa", "vocab:gohan", "vocab:tabemasu", "vocab:kimasu"]
+      "choices": ["マスク", "はなみず", "めまい"],
+      "answer": "マスク",
+      "items": [
+        "pattern:toki",
+        "pattern:te-kudasai",
+        "vocab:seki",
+        "vocab:demasu",
+        "vocab:toki",
+        "vocab:masuku",
+        "vocab:shimasu"
+      ]
     },
     {
       "id": "e14",
       "type": "L02",
-      "audioText": "あたたかいうちにたべてください",
+      "audioText": "ねるまえに、おふろにはいります",
       "choices": [
-        "温かいうちに食べてください。",
-        "冷めないうちに飲んでください。",
-        "どうぞ、食べてください。"
+        "寝るまえに、おふろに入ります。",
+        "毎晩おふろに入ります。",
+        "医者に、寝るまえに薬を飲むように言われました。"
       ],
-      "answer": "温かいうちに食べてください。",
-      "items": ["pattern:uchi-ni", "pattern:te-kudasai", "vocab:atatakai", "vocab:tabemasu"]
+      "answer": "寝るまえに、おふろに入ります。",
+      "items": ["pattern:mae-ni", "vocab:nemasu", "vocab:ofuro", "vocab:hairimasu"]
     },
     {
       "id": "e15",
       "type": "L04",
       "prompt": {
-        "id": "Panas, ayo nyalakan AC."
+        "id": "Sebelum tidur, tolong matikan pemanasnya."
       },
       "choices": [
-        "あついから、エアコンを付けましょう。",
-        "エアコンを消してから寝ました。",
-        "薬を出しますから、毎日飲んでください。"
+        "寝るまえに、ストーブを消してください。",
+        "しんさつのまえに、ほけんしょうを出してください。",
+        "わたるまえに、右と左を見てください。"
       ],
-      "answer": "あついから、エアコンを付けましょう。",
-      "items": ["vocab:atsui", "vocab:eakon", "vocab:tsukemasu"]
+      "answer": "寝るまえに、ストーブを消してください。",
+      "items": [
+        "pattern:mae-ni",
+        "pattern:te-kudasai",
+        "vocab:nemasu",
+        "vocab:sutoobu",
+        "vocab:keshimasu"
+      ]
     },
     {
       "id": "e16",
       "type": "L03",
       "prompt": {
-        "jp": "ゆうべは寝ずにべんきょうしました。",
-        "audioText": "ゆうべはねずにべんきょうしました"
+        "jp": "ストーブを付けたまま家を出ないでください。",
+        "audioText": "ストーブをつけたままいえをでないでください"
       },
       "choices": [
-        "Semalam saya belajar tanpa tidur.",
-        "Semalam saya tidur nyenyak.",
-        "Kemarin saya belajar sampai jam tujuh."
+        "Jangan pergi dengan pemanas masih menyala.",
+        "Sebelum tidur, tolong matikan pemanasnya.",
+        "Saya keburu pergi dengan jendela masih terbuka."
       ],
-      "answer": "Semalam saya belajar tanpa tidur.",
-      "items": ["pattern:zuni", "vocab:yuube", "vocab:nemasu", "vocab:benkyoushimasu"]
+      "answer": "Jangan pergi dengan pemanas masih menyala.",
+      "items": [
+        "pattern:mama",
+        "pattern:naide-kudasai",
+        "vocab:sutoobu",
+        "vocab:tsukemasu",
+        "vocab:ie",
+        "vocab:demasu"
+      ]
     },
     {
       "id": "e17",
       "type": "L09",
       "prompt": {
-        "id": "Malam di Kobe dingin, ya.",
-        "before": "こうべの夜は",
-        "after": "ね。"
+        "id": "Obat ini jangan diminum sebelum makan.",
+        "before": "この",
+        "after": "は、ごはんのまえに飲まないでください。"
       },
-      "choices": ["冷えます", "なおります", "届きます"],
-      "answer": "冷えます",
-      "items": ["vocab:yoru", "vocab:hiemasu"],
+      "choices": ["薬", "ぐあい", "ちゅうしゃ"],
+      "answer": "薬",
+      "items": [
+        "pattern:naide-kudasai",
+        "vocab:kono",
+        "vocab:kusuri",
+        "vocab:gohan",
+        "vocab:nomimasu"
+      ],
       "bare": true
     },
     {
       "id": "e18",
       "type": "L04",
       "prompt": {
-        "id": "Saya sembuh hanya dengan obat, tanpa disuntik."
+        "id": "Saya beri obat, tolong diminum setiap hari."
       },
       "choices": [
-        "ちゅうしゃをしないで、薬だけでなおりました。",
-        "薬を飲んだら、すぐなおりました。",
-        "薬を飲まないで寝てしまいました。"
+        "薬を出しますから、毎日飲んでください。",
+        "一日に三回、ごはんを食べてから飲んでください。",
+        "この薬を飲んでください。"
       ],
-      "answer": "ちゅうしゃをしないで、薬だけでなおりました。",
+      "answer": "薬を出しますから、毎日飲んでください。",
       "items": [
-        "pattern:naide-tanpa",
-        "pattern:dake",
-        "vocab:chuusha",
-        "vocab:shimasu",
+        "pattern:te-kudasai",
         "vocab:kusuri",
-        "vocab:naorimasu"
+        "vocab:dashimasu",
+        "vocab:mainichi",
+        "vocab:nomimasu"
       ],
       "bare": true
     },
@@ -269,24 +301,28 @@
       "id": "e19",
       "type": "L06",
       "prompt": {
-        "jp": "ちゅうしゃはきらいです。",
-        "audioText": "ちゅうしゃはきらいです"
+        "jp": "たいおんけいを見ると、熱がありました。",
+        "audioText": "たいおんけいをみると、ねつがありました"
       },
-      "tokens": ["Saya", "tidak", "suka", "disuntik"],
+      "tokens": ["Waktu", "saya", "lihat", "termometernya", "ternyata", "saya", "demam"],
       "distractors": ["batuk", "kadang-kadang", "mual"],
-      "items": ["vocab:chuusha", "vocab:kirai"],
+      "items": ["vocab:taionkei", "vocab:mimasu", "vocab:netsu", "vocab:arimasu"],
       "bare": true
     },
     {
       "id": "e20",
       "type": "L03",
       "prompt": {
-        "jp": "おちゃが冷めてしまいました。",
-        "audioText": "おちゃがさめてしまいました"
+        "jp": "駅の前の店でマスクを買いました。",
+        "audioText": "えきのまえのみせでマスクをかいました"
       },
-      "choices": ["Tehnya keburu dingin.", "Saya ingin minum teh hangat.", "Saya paling suka teh."],
-      "answer": "Tehnya keburu dingin.",
-      "items": ["pattern:te-shimaimashita", "vocab:ocha", "vocab:samemasu"],
+      "choices": [
+        "Saya membeli masker di toko depan stasiun.",
+        "Saya membeli tiket di stasiun.",
+        "Kemarin saya membeli tas di department store."
+      ],
+      "answer": "Saya membeli masker di toko depan stasiun.",
+      "items": ["vocab:eki", "vocab:mae", "vocab:mise", "vocab:masuku", "vocab:kaimasu"],
       "bare": true
     }
   ]

@@ -42,6 +42,33 @@
       "spellings": ["種類"]
     },
     {
+      "key": "nougyou",
+      "jp": "のうぎょう",
+      "meaning": {
+        "id": "pertanian",
+        "en": "agriculture"
+      },
+      "spellings": ["農業"]
+    },
+    {
+      "key": "seisan",
+      "jp": "せいさん",
+      "meaning": {
+        "id": "produksi",
+        "en": "production"
+      },
+      "spellings": ["生産"]
+    },
+    {
+      "key": "inaka",
+      "jp": "いなか",
+      "meaning": {
+        "id": "pedesaan, kampung",
+        "en": "countryside"
+      },
+      "spellings": ["田舎"]
+    },
+    {
       "key": "shokudou",
       "jp": "しょくどう",
       "meaning": {
@@ -83,6 +110,24 @@
         "id": "kalori",
         "en": "calories"
       }
+    },
+    {
+      "key": "sangyou",
+      "jp": "さんぎょう",
+      "meaning": {
+        "id": "industri",
+        "en": "industry"
+      },
+      "spellings": ["産業"]
+    },
+    {
+      "key": "kougyou",
+      "jp": "こうぎょう",
+      "meaning": {
+        "id": "manufaktur, perindustrian",
+        "en": "manufacturing industry"
+      },
+      "spellings": ["工業"]
     }
   ],
   "carriers": [
@@ -102,7 +147,7 @@
       "char": "堂",
       "word": "shokudou",
       "jp": "食堂",
-      "reading": "しょく"
+      "reading": "どう"
     },
     {
       "char": "種",
@@ -145,7 +190,10 @@
           "words": ["moorningu", "tebasaki"]
         },
         {
-          "words": ["kemuri", "shurui"]
+          "words": ["kemuri", "shurui", "nougyou"]
+        },
+        {
+          "words": ["seisan", "inaka"]
         },
         {
           "pattern": "mono-dakara",
@@ -218,10 +266,10 @@
             "en": "Say: there was so much smoke, I decided to open the window."
           },
           "accept": [
-            "^(?:けむり|煙)が(?:おおい|多い)ものだから(?:まど|窓)を(?:あく|開く)ことにしました$"
+            "^(?:けむり|煙)が(?:おおい|多い)ものだから(?:まど|窓)を(?:あける|開ける)ことにしました$"
           ],
-          "example": "煙が多いものだから、窓を開くことにしました",
-          "words": ["kemuri", "many-a", "window", "open-v"]
+          "example": "煙が多いものだから、窓を開けることにしました",
+          "words": ["kemuri", "many-a", "window", "open-tr"]
         },
         {
           "key": "s1-match-1",
@@ -273,48 +321,21 @@
           "key": "one-03-l02"
         },
         {
-          "key": "one-06-l05",
-          "kind": "match",
-          "words": ["senaka", "fubuki", "hashirimasu", "tsumorimashita"]
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sansei"],
-          "jp": "賛成",
-          "choices": [
-            {
-              "id": "setuju",
-              "en": "agreement"
-            },
-            {
-              "id": "sayap ayam goreng",
-              "en": "fried chicken wings"
-            },
-            {
-              "id": "perkiraan",
-              "en": "expectation"
-            }
-          ],
-          "answer": 0,
-          "key": "one-14-l03"
-        },
-        {
           "kind": "drill",
           "type": "L04",
-          "words": ["can-v", "effort-masu"],
-          "trains": "kagiri",
+          "words": ["sansei"],
           "meaning": {
-            "id": "Saya akan berusaha semampu saya.",
-            "en": "I'll try as hard as I can."
+            "id": "setuju",
+            "en": "agreement"
           },
-          "choices": [
-            "出来るかぎりがんばります",
-            "出来るかぎりがんばりません",
-            "出来るかぎりがんばりました"
-          ],
+          "choices": ["賛成", "てばさき", "予想"],
           "answer": 0,
           "key": "one-05-l04"
+        },
+        {
+          "key": "one-07-l05",
+          "kind": "match",
+          "words": ["osen", "iryou", "fukushi", "tsumorimashita"]
         },
         {
           "kind": "drill",
@@ -329,7 +350,46 @@
           "after": "、雪が積もりました",
           "choices": ["にはんして", "にとって", "にわたって"],
           "answer": 0,
-          "key": "one-13-l09"
+          "key": "one-14-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["can-v", "effort-masu"],
+          "trains": "kagiri",
+          "meaning": {
+            "id": "Saya akan berusaha semampu saya.",
+            "en": "I'll try as hard as I can."
+          },
+          "choices": [
+            "できるかぎりがんばります",
+            "できるかぎりがんばりません",
+            "できるかぎりがんばりました"
+          ],
+          "answer": 0,
+          "key": "one-06-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tebasaki"],
+          "jp": "てばさき",
+          "choices": [
+            {
+              "id": "sayap ayam goreng",
+              "en": "fried chicken wings"
+            },
+            {
+              "id": "paket sarapan kafe",
+              "en": "cafe breakfast set"
+            },
+            {
+              "id": "setuju",
+              "en": "agreement"
+            }
+          ],
+          "answer": 0,
+          "key": "one-10-l03"
         },
         {
           "kind": "drill",
@@ -351,22 +411,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-10-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["father", "self", "aisatsu"],
-          "trains": "ni-kawatte",
-          "meaning": {
-            "id": "Saya memberi sambutan menggantikan ayah.",
-            "en": "I give the greeting in place of my father."
-          },
-          "before": "父",
-          "after": "私があいさつします",
-          "choices": ["にかわって", "にかぎって", "にくらべて"],
-          "answer": 0,
-          "key": "one-18-l09"
+          "key": "one-11-l02"
         },
         {
           "kind": "drill",
@@ -379,16 +424,16 @@
               "en": "smoke"
             },
             {
-              "id": "jenis",
-              "en": "kind, type"
+              "id": "pertanian",
+              "en": "agriculture"
             },
             {
-              "id": "paket sarapan kafe",
-              "en": "cafe breakfast set"
+              "id": "sayap ayam goreng",
+              "en": "fried chicken wings"
             }
           ],
           "answer": 0,
-          "key": "one-31-l03"
+          "key": "one-29-l03"
         },
         {
           "kind": "drill",
@@ -401,28 +446,38 @@
               "en": "kind, type"
             },
             {
-              "id": "asap",
-              "en": "smoke"
+              "id": "pertanian",
+              "en": "agriculture"
             },
             {
-              "id": "perkiraan",
-              "en": "expectation"
+              "id": "salah paham",
+              "en": "misunderstanding"
             }
           ],
           "answer": 0,
-          "key": "one-32-l02"
+          "key": "one-30-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["moorningu"],
-          "meaning": {
-            "id": "paket sarapan kafe",
-            "en": "cafe breakfast set"
-          },
-          "choices": ["モーニング", "種類", "煙"],
+          "type": "L03",
+          "words": ["nougyou"],
+          "jp": "のうぎょう",
+          "choices": [
+            {
+              "id": "pertanian",
+              "en": "agriculture"
+            },
+            {
+              "id": "jenis",
+              "en": "kind, type"
+            },
+            {
+              "id": "menyangkal",
+              "en": "denial"
+            }
+          ],
           "answer": 0,
-          "key": "one-47-l04"
+          "key": "one-31-l03"
         },
         {
           "kind": "drill",
@@ -434,23 +489,20 @@
             "en": "Contrary to the forecast, snow piled up."
           },
           "tokens": ["予報", "にはんして、", "雪", "が", "積もりました"],
-          "distractors": ["到着"],
+          "distractors": ["名古屋"],
           "key": "one-33-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["nagoya", "station", "kaihatsu", "ookiku", "naru-mashita"],
-          "trains": "ni-tomonatte",
+          "type": "L04",
+          "words": ["nougyou"],
           "meaning": {
-            "id": "Seiring pembangunan, Stasiun Nagoya jadi besar.",
-            "en": "Nagoya Station grew bigger along with the development."
+            "id": "pertanian",
+            "en": "agriculture"
           },
-          "before": "名古屋の駅は開発",
-          "after": "大きくなりました",
-          "choices": ["にともなって", "にとって", "にかぎって"],
+          "choices": ["のうぎょう", "種類", "否定"],
           "answer": 0,
-          "key": "one-46-l09"
+          "key": "one-32-l04"
         },
         {
           "kind": "drill",
@@ -473,17 +525,17 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["nenrei", "ryoukin", "kawarimasu"],
-          "trains": "ni-oujite",
+          "words": ["kokoro", "song", "sing-masu"],
+          "trains": "wo-komete",
           "meaning": {
-            "id": "Tarifnya berubah sesuai umur.",
-            "en": "The fare changes depending on age."
+            "id": "Saya bernyanyi sepenuh hati.",
+            "en": "I sing with all my heart."
           },
-          "before": "ねんれい",
-          "after": "料金が変わります",
-          "choices": ["におうじて", "にかぎって", "にとって"],
+          "before": "心",
+          "after": "歌を歌います",
+          "choices": ["をこめて", "にくらべて", "にとって"],
           "answer": 0,
-          "key": "one-49-l09"
+          "key": "one-46-l09"
         },
         {
           "kind": "drill",
@@ -505,8 +557,69 @@
             "働く",
             "ことにしました"
           ],
-          "distractors": ["変更"],
+          "distractors": ["到着"],
           "key": "one-35-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["seisan"],
+          "jp": "生産",
+          "choices": [
+            {
+              "id": "produksi",
+              "en": "production"
+            },
+            {
+              "id": "pedesaan, kampung",
+              "en": "countryside"
+            },
+            {
+              "id": "sayap ayam goreng",
+              "en": "fried chicken wings"
+            }
+          ],
+          "answer": 0,
+          "key": "one-59-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["inaka"],
+          "jp": "いなか",
+          "choices": [
+            {
+              "id": "pedesaan, kampung",
+              "en": "countryside"
+            },
+            {
+              "id": "produksi",
+              "en": "production"
+            },
+            {
+              "id": "sayap ayam goreng",
+              "en": "fried chicken wings"
+            }
+          ],
+          "answer": 0,
+          "key": "one-61-l02"
+        },
+        {
+          "key": "one-75-l05",
+          "kind": "match",
+          "words": ["tebasaki", "kemuri", "shurui", "nougyou"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["moorningu"],
+          "meaning": {
+            "id": "paket sarapan kafe",
+            "en": "cafe breakfast set"
+          },
+          "choices": ["モーニング", "いなか", "生産"],
+          "answer": 0,
+          "key": "one-78-l04"
         },
         {
           "kind": "drill",
@@ -519,12 +632,29 @@
           },
           "tokens": ["吹雪", "が", "続く", "かぎり、", "バス", "は", "走りません"],
           "distractors": ["煙"],
-          "key": "one-61-l06"
+          "key": "one-63-l06"
         },
         {
-          "key": "one-73-l05",
-          "kind": "match",
-          "words": ["tebasaki", "kemuri", "shurui"]
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sansei"],
+          "jp": "賛成",
+          "choices": [
+            {
+              "id": "setuju",
+              "en": "agreement"
+            },
+            {
+              "id": "pedesaan, kampung",
+              "en": "countryside"
+            },
+            {
+              "id": "asap",
+              "en": "smoke"
+            }
+          ],
+          "answer": 0,
+          "key": "one-77-l03"
         },
         {
           "kind": "drill",
@@ -542,29 +672,19 @@
               "en": "smoke"
             }
           ],
-          "key": "one-62-l06j"
+          "key": "one-64-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["yosou"],
-          "jp": "予想",
-          "choices": [
-            {
-              "id": "perkiraan",
-              "en": "expectation"
-            },
-            {
-              "id": "jenis",
-              "en": "kind, type"
-            },
-            {
-              "id": "menyangkal",
-              "en": "denial"
-            }
-          ],
+          "type": "L04",
+          "words": ["seisan"],
+          "meaning": {
+            "id": "produksi",
+            "en": "production"
+          },
+          "choices": ["生産", "いなか", "てばさき"],
           "answer": 0,
-          "key": "one-75-l03"
+          "key": "one-60-l04"
         },
         {
           "kind": "drill",
@@ -577,19 +697,19 @@
           },
           "tokens": ["私", "が", "いる", "かぎり、", "君", "は", "だいじょうぶ", "です"],
           "distractors": ["種類"],
-          "key": "one-63-l06"
+          "key": "one-65-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tebasaki"],
+          "words": ["inaka"],
           "meaning": {
-            "id": "sayap ayam goreng",
-            "en": "fried chicken wings"
+            "id": "pedesaan, kampung",
+            "en": "countryside"
           },
-          "choices": ["てばさき", "種類", "誤解"],
+          "choices": ["いなか", "生産", "てばさき"],
           "answer": 0,
-          "key": "one-76-l04"
+          "key": "one-62-l04"
         },
         {
           "kind": "drill",
@@ -607,7 +727,7 @@
               "en": "smoke"
             }
           ],
-          "key": "one-64-l06j"
+          "key": "one-66-l06j"
         },
         {
           "kind": "drill",
@@ -620,94 +740,16 @@
               "en": "agreement"
             },
             {
-              "id": "jenis",
-              "en": "kind, type"
+              "id": "pedesaan, kampung",
+              "en": "countryside"
             },
             {
-              "id": "menyangkal",
-              "en": "denial"
+              "id": "asap",
+              "en": "smoke"
             }
           ],
           "answer": 0,
-          "key": "one-77-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["gokai"],
-          "jp": "誤解",
-          "choices": [
-            {
-              "id": "salah paham",
-              "en": "misunderstanding"
-            },
-            {
-              "id": "jenis",
-              "en": "kind, type"
-            },
-            {
-              "id": "sayap ayam goreng",
-              "en": "fried chicken wings"
-            }
-          ],
-          "answer": 0,
-          "key": "one-85-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kemuri"],
-          "meaning": {
-            "id": "asap",
-            "en": "smoke"
-          },
-          "choices": ["煙", "種類", "モーニング"],
-          "answer": 0,
-          "key": "one-86-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yosou"],
-          "jp": "予想",
-          "choices": [
-            {
-              "id": "perkiraan",
-              "en": "expectation"
-            },
-            {
-              "id": "jenis",
-              "en": "kind, type"
-            },
-            {
-              "id": "menyangkal",
-              "en": "denial"
-            }
-          ],
-          "answer": 0,
-          "key": "one-82-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tebasaki"],
-          "jp": "てばさき",
-          "choices": [
-            {
-              "id": "sayap ayam goreng",
-              "en": "fried chicken wings"
-            },
-            {
-              "id": "jenis",
-              "en": "kind, type"
-            },
-            {
-              "id": "salah paham",
-              "en": "misunderstanding"
-            }
-          ],
-          "answer": 0,
-          "key": "one-80-l03"
+          "key": "one-79-l02"
         }
       ],
       "sessions": [
@@ -752,50 +794,54 @@
           "exercises": [
             "one-01-l03",
             "one-03-l02",
-            "one-06-l05",
-            "one-14-l03",
-            "s1-write-1",
             "one-05-l04",
-            "one-13-l09",
+            "one-07-l05",
+            "s1-write-1",
+            "one-14-l09",
+            "one-06-l04",
             "s1-write-2",
-            "one-10-l02",
-            "one-18-l09"
+            "one-10-l03",
+            "one-11-l02"
           ]
         },
         {
           "cards": [
             {
-              "words": ["kemuri", "shurui"]
+              "words": ["kemuri", "shurui", "nougyou"]
             }
           ],
           "exercises": [
+            "one-29-l03",
+            "one-30-l02",
             "one-31-l03",
-            "one-32-l02",
             "s1-match-1",
-            "one-47-l04",
             "s1-write-3",
             "one-33-l06",
-            "one-46-l09",
+            "one-32-l04",
             "one-34-l06j",
-            "one-49-l09",
+            "one-46-l09",
             "one-35-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["seisan", "inaka"]
+            }
+          ],
           "exercises": [
-            "one-61-l06",
-            "one-73-l05",
-            "one-62-l06j",
-            "one-75-l03",
+            "one-59-l03",
+            "one-61-l02",
+            "one-75-l05",
+            "one-78-l04",
             "one-63-l06",
-            "one-76-l04",
+            "one-77-l03",
             "one-64-l06j",
-            "one-77-l02",
-            "one-85-l03",
-            "one-86-l04",
-            "one-82-l02",
-            "one-80-l03"
+            "one-60-l04",
+            "one-65-l06",
+            "one-62-l04",
+            "one-66-l06j",
+            "one-79-l02"
           ]
         }
       ]
@@ -812,6 +858,9 @@
         },
         {
           "words": ["misokatsu", "tekitou", "karorii"]
+        },
+        {
+          "words": ["sangyou", "kougyou"]
         },
         {
           "pattern": "hanmen",
@@ -867,7 +916,7 @@
           "target": "hanmen",
           "prompt": {
             "id": "Katakan: iklim Nagoya panas di musim panas, tapi dingin di musim dingin.",
-            "en": "Say: nagoya's climate is hot in summer, but cold in winter."
+            "en": "Say: Nagoya's climate is hot in summer, but cold in winter."
           },
           "accept": [
             "^(?:なごや|名古屋)の(?:きこう|気候)は(?:なつ|夏)が(?:あつい|暑い)はんめん(?:ふゆ|冬)は(?:さむい|寒い)です$"
@@ -884,15 +933,15 @@
             "en": "Say: miso cutlet is tasty, but on the other hand high in calories."
           },
           "accept": [
-            "^(?:みそかつ)は(?:おいしい|美味しい)はんめん(?:かろりー)が(?:おおい|多い)です$"
+            "^(?:みそかつ)は(?:おいしい|美味しい)はんめん(?:かろりー)が(?:たかい|高い)です$"
           ],
-          "example": "みそカツはおいしいはんめん、カロリーが多いです",
-          "words": ["misokatsu", "delicious", "karorii", "many-a"]
+          "example": "みそカツはおいしいはんめん、カロリーが高いです",
+          "words": ["misokatsu", "delicious", "karorii", "expensive"]
         },
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["shokudou", "kikou", "misokatsu", "tekitou", "karorii"]
+          "words": ["shokudou", "kikou", "misokatsu", "tekitou"]
         },
         {
           "kind": "drill",
@@ -909,12 +958,12 @@
               "en": "climate"
             },
             {
-              "id": "asap",
-              "en": "smoke"
+              "id": "produksi",
+              "en": "production"
             }
           ],
           "answer": 0,
-          "key": "two-117-l03"
+          "key": "two-107-l03"
         },
         {
           "kind": "drill",
@@ -931,17 +980,73 @@
               "en": "cafeteria"
             },
             {
-              "id": "menyangkal",
-              "en": "denial"
+              "id": "asap",
+              "en": "smoke"
             }
           ],
           "answer": 0,
-          "key": "two-119-l02"
+          "key": "two-109-l02"
         },
         {
-          "key": "two-121-l05",
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tebasaki"],
+          "meaning": {
+            "id": "sayap ayam goreng",
+            "en": "fried chicken wings"
+          },
+          "choices": ["てばさき", "気候", "のうぎょう"],
+          "answer": 0,
+          "key": "two-111-l04"
+        },
+        {
+          "key": "two-112-l05",
           "kind": "match",
-          "words": ["tebasaki", "kemuri", "shurui", "shokudou"]
+          "words": ["seisan", "inaka", "shokudou", "kikou"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kikou"],
+          "jp": "気候",
+          "choices": [
+            {
+              "id": "iklim",
+              "en": "climate"
+            },
+            {
+              "id": "kantin",
+              "en": "cafeteria"
+            },
+            {
+              "id": "asap",
+              "en": "smoke"
+            }
+          ],
+          "answer": 0,
+          "key": "two-114-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shokudou"],
+          "jp": "食堂",
+          "choices": [
+            {
+              "id": "kantin",
+              "en": "cafeteria"
+            },
+            {
+              "id": "iklim",
+              "en": "climate"
+            },
+            {
+              "id": "produksi",
+              "en": "production"
+            }
+          ],
+          "answer": 0,
+          "key": "two-115-l02"
         },
         {
           "kind": "drill",
@@ -958,78 +1063,12 @@
               "en": "climate"
             },
             {
-              "id": "menyangkal",
-              "en": "denial"
-            }
-          ],
-          "answer": 0,
-          "key": "two-127-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shokudou"],
-          "jp": "食堂",
-          "choices": [
-            {
-              "id": "kantin",
-              "en": "cafeteria"
-            },
-            {
-              "id": "iklim",
-              "en": "climate"
-            },
-            {
               "id": "asap",
               "en": "smoke"
             }
           ],
           "answer": 0,
-          "key": "two-124-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kikou"],
-          "jp": "気候",
-          "choices": [
-            {
-              "id": "iklim",
-              "en": "climate"
-            },
-            {
-              "id": "kantin",
-              "en": "cafeteria"
-            },
-            {
-              "id": "menyangkal",
-              "en": "denial"
-            }
-          ],
-          "answer": 0,
-          "key": "two-123-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["gokai"],
-          "jp": "誤解",
-          "choices": [
-            {
-              "id": "salah paham",
-              "en": "misunderstanding"
-            },
-            {
-              "id": "iklim",
-              "en": "climate"
-            },
-            {
-              "id": "jenis",
-              "en": "kind, type"
-            }
-          ],
-          "answer": 0,
-          "key": "two-128-l02"
+          "key": "two-118-l03"
         },
         {
           "kind": "drill",
@@ -1042,7 +1081,7 @@
           },
           "tokens": ["予想", "にはんして、", "食べ物", "が", "余りました"],
           "distractors": ["モーニング"],
-          "key": "two-122-l06"
+          "key": "two-113-l06"
         },
         {
           "kind": "drill",
@@ -1059,12 +1098,12 @@
               "en": "calories"
             },
             {
-              "id": "asap",
-              "en": "smoke"
+              "id": "produksi",
+              "en": "production"
             }
           ],
           "answer": 0,
-          "key": "two-147-l03"
+          "key": "two-135-l03"
         },
         {
           "kind": "drill",
@@ -1086,7 +1125,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-148-l02"
+          "key": "two-136-l02"
         },
         {
           "kind": "drill",
@@ -1108,7 +1147,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-149-l03"
+          "key": "two-137-l03"
         },
         {
           "kind": "drill",
@@ -1119,21 +1158,21 @@
             "id": "Saya akan berusaha semampu saya.",
             "en": "I'll try as hard as I can."
           },
-          "tokens": ["出来る", "かぎり", "がんばります"],
-          "distractors": ["適当"],
-          "key": "two-150-l06"
+          "tokens": ["できる", "かぎり", "がんばります"],
+          "distractors": ["みそカツ"],
+          "key": "two-139-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shokudou"],
+          "words": ["karorii"],
           "meaning": {
-            "id": "kantin",
-            "en": "cafeteria"
+            "id": "kalori",
+            "en": "calories"
           },
-          "choices": ["食堂", "カロリー", "みそカツ"],
+          "choices": ["カロリー", "適当", "気候"],
           "answer": 0,
-          "key": "two-163-l04"
+          "key": "two-138-l04"
         },
         {
           "kind": "drill",
@@ -1151,32 +1190,19 @@
               "en": "fried chicken wings"
             }
           ],
-          "key": "two-151-l06j"
+          "key": "two-140-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kikou"],
+          "words": ["shokudou"],
           "meaning": {
-            "id": "iklim",
-            "en": "climate"
+            "id": "kantin",
+            "en": "cafeteria"
           },
-          "choices": ["気候", "カロリー", "煙"],
+          "choices": ["食堂", "カロリー", "みそカツ"],
           "answer": 0,
-          "key": "two-165-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["minna", "sansei", "boss", "hantai"],
-          "trains": "ni-hanshite",
-          "meaning": {
-            "id": "Berlawanan dengan persetujuan semua, bos menolak.",
-            "en": "Against everyone agreeing, the boss said no."
-          },
-          "tokens": ["皆", "の", "賛成", "にはんして、", "社長", "は", "反対", "しました"],
-          "distractors": ["カロリー"],
-          "key": "two-152-l06"
+          "key": "two-152-l04"
         },
         {
           "kind": "drill",
@@ -1189,12 +1215,104 @@
           },
           "tokens": ["あつたじんぐう", "で", "心", "をこめて", "いのりました"],
           "distractors": ["みそカツ"],
-          "key": "two-174-l06"
+          "key": "two-141-l06"
         },
         {
-          "key": "two-186-l05",
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sangyou"],
+          "jp": "産業",
+          "choices": [
+            {
+              "id": "industri",
+              "en": "industry"
+            },
+            {
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
+            },
+            {
+              "id": "kalori",
+              "en": "calories"
+            }
+          ],
+          "answer": 0,
+          "key": "two-161-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kougyou"],
+          "jp": "工業",
+          "choices": [
+            {
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
+            },
+            {
+              "id": "industri",
+              "en": "industry"
+            },
+            {
+              "id": "asal-asalan",
+              "en": "careless, random"
+            }
+          ],
+          "answer": 0,
+          "key": "two-163-l02"
+        },
+        {
+          "key": "two-177-l05",
           "kind": "match",
-          "words": ["shokudou", "kikou", "misokatsu", "tekitou"]
+          "words": ["kikou", "misokatsu", "tekitou", "karorii"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kikou"],
+          "meaning": {
+            "id": "iklim",
+            "en": "climate"
+          },
+          "choices": ["気候", "工業", "食堂"],
+          "answer": 0,
+          "key": "two-180-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kokoro", "family", "letter", "write-masu"],
+          "trains": "wo-komete",
+          "meaning": {
+            "id": "Saya menulis surat sepenuh hati untuk keluarga.",
+            "en": "I write a letter to my family with all my heart."
+          },
+          "tokens": ["心", "をこめて", "かぞく", "に", "手紙", "を", "書きます"],
+          "distractors": ["みそカツ"],
+          "alternatives": [["手紙", "を", "心", "をこめて", "かぞく", "に", "書きます"]],
+          "key": "two-165-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yosou"],
+          "jp": "予想",
+          "choices": [
+            {
+              "id": "perkiraan",
+              "en": "expectation"
+            },
+            {
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
+            },
+            {
+              "id": "katsu saus miso",
+              "en": "miso cutlet"
+            }
+          ],
+          "answer": 0,
+          "key": "two-179-l03"
         },
         {
           "kind": "drill",
@@ -1212,122 +1330,76 @@
               "en": "cafeteria"
             }
           ],
-          "key": "two-175-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hitei"],
-          "jp": "否定",
-          "choices": [
-            {
-              "id": "menyangkal",
-              "en": "denial"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "kantin",
-              "en": "cafeteria"
-            }
-          ],
-          "answer": 0,
-          "key": "two-188-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["family", "koufuku", "nozomu", "kokoro", "omamori", "buy-mashita"],
-          "trains": "wo-komete",
-          "meaning": {
-            "id": "Aku beli jimat sambil berharap keluarga bahagia.",
-            "en": "I bought a charm, wishing my family happiness."
-          },
-          "tokens": [
-            "かぞく",
-            "の",
-            "幸福",
-            "を",
-            "望む",
-            "心",
-            "をこめて",
-            "お守り",
-            "を",
-            "買いました"
-          ],
-          "distractors": ["カロリー"],
-          "alternatives": [
-            ["望む", "心", "をこめて", "お守り", "を", "かぞく", "の", "幸福", "を", "買いました"]
-          ],
-          "key": "two-176-l06"
+          "key": "two-166-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["misokatsu"],
+          "words": ["sangyou"],
           "meaning": {
-            "id": "katsu saus miso",
-            "en": "miso cutlet"
+            "id": "industri",
+            "en": "industry"
           },
-          "choices": ["みそカツ", "カロリー", "煙"],
+          "choices": ["産業", "工業", "カロリー"],
           "answer": 0,
-          "key": "two-189-l04"
+          "key": "two-162-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["father", "self", "aisatsu"],
+          "trains": "ni-kawatte",
+          "meaning": {
+            "id": "Saya memberi sambutan menggantikan ayah.",
+            "en": "I give the greeting in place of my father."
+          },
+          "tokens": ["父にかわって", "私", "が", "あいさつ", "します"],
+          "distractors": ["カロリー"],
+          "key": "two-167-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kougyou"],
+          "meaning": {
+            "id": "manufaktur, perindustrian",
+            "en": "manufacturing industry"
+          },
+          "choices": ["工業", "産業", "適当"],
+          "answer": 0,
+          "key": "two-164-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["can-v", "effort-masu"],
           "trains": "kagiri",
-          "jp": "出来るかぎりがんばります",
+          "jp": "できるかぎりがんばります",
           "meaning": {
             "id": "Saya akan berusaha semampu saya.",
             "en": "I'll try as hard as I can."
           },
           "decoys": [
             {
-              "id": "asal-asalan",
-              "en": "careless, random"
+              "id": "katsu saus miso",
+              "en": "miso cutlet"
             }
           ],
-          "key": "two-177-l06j"
+          "key": "two-168-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hitei"],
-          "jp": "否定",
+          "words": ["yosou"],
+          "jp": "予想",
           "choices": [
             {
-              "id": "menyangkal",
-              "en": "denial"
+              "id": "perkiraan",
+              "en": "expectation"
             },
             {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "kantin",
-              "en": "cafeteria"
-            }
-          ],
-          "answer": 0,
-          "key": "two-190-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tekitou"],
-          "jp": "適当",
-          "choices": [
-            {
-              "id": "asal-asalan",
-              "en": "careless, random"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
             },
             {
               "id": "katsu saus miso",
@@ -1335,63 +1407,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-193-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sansei"],
-          "meaning": {
-            "id": "setuju",
-            "en": "agreement"
-          },
-          "choices": ["賛成", "カロリー", "食堂"],
-          "answer": 0,
-          "key": "two-194-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["misokatsu"],
-          "jp": "みそカツ",
-          "choices": [
-            {
-              "id": "katsu saus miso",
-              "en": "miso cutlet"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "asap",
-              "en": "smoke"
-            }
-          ],
-          "answer": 0,
-          "key": "two-195-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["omamori"],
-          "jp": "お守り",
-          "choices": [
-            {
-              "id": "jimat",
-              "en": "good-luck charm"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "asal-asalan",
-              "en": "careless, random"
-            }
-          ],
-          "answer": 0,
-          "key": "two-198-l03"
+          "key": "two-181-l02"
         }
       ],
       "sessions": [
@@ -1434,16 +1450,16 @@
             }
           ],
           "exercises": [
-            "two-117-l03",
-            "two-119-l02",
-            "two-121-l05",
-            "two-127-l03",
+            "two-107-l03",
+            "two-109-l02",
+            "two-111-l04",
+            "two-112-l05",
             "s2-write-1",
-            "two-124-l02",
-            "two-123-l03",
+            "two-114-l03",
+            "two-115-l02",
             "s2-write-2",
-            "two-128-l02",
-            "two-122-l06"
+            "two-118-l03",
+            "two-113-l06"
           ]
         },
         {
@@ -1453,33 +1469,37 @@
             }
           ],
           "exercises": [
-            "two-147-l03",
-            "two-148-l02",
-            "two-149-l03",
+            "two-135-l03",
+            "two-136-l02",
+            "two-137-l03",
             "s2-match-1",
             "s2-write-3",
-            "two-150-l06",
-            "two-163-l04",
-            "two-151-l06j",
-            "two-165-l04",
-            "two-152-l06"
+            "two-139-l06",
+            "two-138-l04",
+            "two-140-l06j",
+            "two-152-l04",
+            "two-141-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["sangyou", "kougyou"]
+            }
+          ],
           "exercises": [
-            "two-174-l06",
-            "two-186-l05",
-            "two-175-l06j",
-            "two-188-l03",
-            "two-176-l06",
-            "two-189-l04",
-            "two-177-l06j",
-            "two-190-l02",
-            "two-193-l03",
-            "two-194-l04",
-            "two-195-l02",
-            "two-198-l03"
+            "two-161-l03",
+            "two-163-l02",
+            "two-177-l05",
+            "two-180-l04",
+            "two-165-l06",
+            "two-179-l03",
+            "two-166-l06j",
+            "two-162-l04",
+            "two-167-l06",
+            "two-164-l04",
+            "two-168-l06j",
+            "two-181-l02"
           ]
         }
       ]
@@ -1545,10 +1565,10 @@
             "en": "Say: there was so much smoke, I decided to open the window."
           },
           "accept": [
-            "^(?:けむり|煙)が(?:おおい|多い)ものだから(?:まど|窓)を(?:あく|開く)ことにしました$"
+            "^(?:けむり|煙)が(?:おおい|多い)ものだから(?:まど|窓)を(?:あける|開ける)ことにしました$"
           ],
-          "example": "煙が多いものだから、窓を開くことにしました",
-          "words": ["kemuri", "many-a", "window", "open-v"]
+          "example": "煙が多いものだから、窓を開けることにしました",
+          "words": ["kemuri", "many-a", "window", "open-tr"]
         },
         {
           "key": "s3-write-b",
@@ -1559,10 +1579,10 @@
             "en": "Say: miso cutlet is tasty, but on the other hand high in calories."
           },
           "accept": [
-            "^(?:みそかつ)は(?:おいしい|美味しい)はんめん(?:かろりー)が(?:おおい|多い)です$"
+            "^(?:みそかつ)は(?:おいしい|美味しい)はんめん(?:かろりー)が(?:たかい|高い)です$"
           ],
-          "example": "みそカツはおいしいはんめん、カロリーが多いです",
-          "words": ["misokatsu", "delicious", "karorii", "many-a"]
+          "example": "みそカツはおいしいはんめん、カロリーが高いです",
+          "words": ["misokatsu", "delicious", "karorii", "expensive"]
         },
         {
           "key": "s3-match-1",
@@ -1572,49 +1592,49 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["karorii"],
-          "jp": "カロリー",
+          "words": ["nougyou"],
+          "jp": "のうぎょう",
           "choices": [
             {
-              "id": "kalori",
-              "en": "calories"
+              "id": "pertanian",
+              "en": "agriculture"
             },
             {
-              "id": "asal-asalan",
-              "en": "careless, random"
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
             },
             {
-              "id": "iklim",
-              "en": "climate"
+              "id": "katsu saus miso",
+              "en": "miso cutlet"
             }
           ],
           "answer": 0,
-          "key": "three-232-l02"
+          "key": "three-212-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shurui"],
+          "words": ["kemuri"],
           "meaning": {
-            "id": "jenis",
-            "en": "kind, type"
+            "id": "asap",
+            "en": "smoke"
           },
-          "choices": ["種類", "カロリー", "煙"],
+          "choices": ["煙", "工業", "カロリー"],
           "answer": 0,
-          "key": "three-247-l04"
+          "key": "three-227-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["father", "self", "aisatsu"],
+          "words": ["boss", "self", "happyou"],
           "trains": "ni-kawatte",
           "meaning": {
-            "id": "Saya memberi sambutan menggantikan ayah.",
-            "en": "I give the greeting in place of my father."
+            "id": "Saya presentasi menggantikan bos.",
+            "en": "I present in place of the boss."
           },
-          "tokens": ["父にかわって", "私", "が", "あいさつ", "します"],
-          "distractors": ["食堂"],
-          "key": "three-230-l06"
+          "tokens": ["社長", "にかわって", "私", "が", "発表", "します"],
+          "distractors": ["のうぎょう"],
+          "key": "three-210-l06"
         },
         {
           "kind": "drill",
@@ -1627,55 +1647,33 @@
           },
           "tokens": ["心", "をこめて", "歌", "を", "歌います"],
           "distractors": ["モーニング"],
-          "key": "three-236-l06"
+          "key": "three-213-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tekitou"],
+          "words": ["shurui"],
           "meaning": {
-            "id": "asal-asalan",
-            "en": "careless, random"
+            "id": "jenis",
+            "en": "kind, type"
           },
-          "choices": ["適当", "カロリー", "みそカツ"],
+          "choices": ["種類", "工業", "気候"],
           "answer": 0,
-          "key": "three-263-l04"
+          "key": "three-242-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["omamori"],
-          "jp": "お守り",
+          "words": ["seisan"],
+          "jp": "生産",
           "choices": [
             {
-              "id": "jimat",
-              "en": "good-luck charm"
+              "id": "produksi",
+              "en": "production"
             },
             {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "asal-asalan",
-              "en": "careless, random"
-            }
-          ],
-          "answer": 0,
-          "key": "three-287-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["koufuku"],
-          "jp": "幸福",
-          "choices": [
-            {
-              "id": "kebahagiaan",
-              "en": "happiness"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
             },
             {
               "id": "katsu saus miso",
@@ -1683,59 +1681,29 @@
             }
           ],
           "answer": 0,
-          "key": "three-285-l03"
+          "key": "three-266-l02"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["boss", "self", "happyou"],
-          "trains": "ni-kawatte",
-          "meaning": {
-            "id": "Saya presentasi menggantikan bos.",
-            "en": "I present in place of the boss."
-          },
-          "tokens": ["社長", "にかわって", "私", "が", "発表", "します"],
-          "distractors": ["食堂"],
-          "key": "three-250-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["karorii"],
-          "meaning": {
-            "id": "kalori",
-            "en": "calories"
-          },
-          "choices": ["カロリー", "適当", "気候"],
-          "answer": 0,
-          "key": "three-265-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["minna", "sansei", "boss", "hantai"],
-          "trains": "ni-hanshite",
-          "jp": "皆の賛成にはんして、社長は反対しました",
-          "meaning": {
-            "id": "Berlawanan dengan persetujuan semua, bos menolak.",
-            "en": "Against everyone agreeing, the boss said no."
-          },
-          "decoys": [
+          "type": "L03",
+          "words": ["inaka"],
+          "jp": "いなか",
+          "choices": [
             {
-              "id": "kantin",
-              "en": "cafeteria"
+              "id": "pedesaan, kampung",
+              "en": "countryside"
+            },
+            {
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
+            },
+            {
+              "id": "katsu saus miso",
+              "en": "miso cutlet"
             }
           ],
-          "key": "three-251-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["moorningu"],
-          "jp": "モーニング",
-          "choices": ["モーニング", "カロリー", "適当"],
           "answer": 0,
-          "key": "three-288-l02j"
+          "key": "three-264-l03"
         },
         {
           "kind": "drill",
@@ -1747,55 +1715,20 @@
             "en": "Because of the snowstorm, buses run in place of trains."
           },
           "tokens": ["吹雪", "のため、", "電車", "にかわって", "バス", "が", "走ります"],
-          "distractors": ["気候"],
-          "key": "three-252-l06"
+          "distractors": ["生産"],
+          "key": "three-229-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yosou"],
+          "words": ["misokatsu"],
           "meaning": {
-            "id": "perkiraan",
-            "en": "expectation"
+            "id": "katsu saus miso",
+            "en": "miso cutlet"
           },
-          "choices": ["予想", "カロリー", "食堂"],
+          "choices": ["みそカツ", "工業", "食堂"],
           "answer": 0,
-          "key": "three-267-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kokoro", "seiippai", "effort-masu"],
-          "trains": "wo-komete",
-          "meaning": {
-            "id": "Saya berusaha sekuat tenaga sepenuh hati.",
-            "en": "I'll do my very best with all my heart."
-          },
-          "tokens": ["心", "をこめて", "精一杯", "がんばります"],
-          "distractors": ["食堂"],
-          "key": "three-253-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["seiippai"],
-          "jp": "精一杯",
-          "choices": [
-            {
-              "id": "sekuat tenaga",
-              "en": "with all one's might"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "asal-asalan",
-              "en": "careless, random"
-            }
-          ],
-          "answer": 0,
-          "key": "three-290-l03"
+          "key": "three-244-l04"
         },
         {
           "kind": "drill",
@@ -1808,29 +1741,16 @@
           },
           "tokens": ["息子", "が", "合格", "したときは、どんなに", "うれしかった", "ことか"],
           "distractors": ["種類"],
-          "key": "three-291-l06"
+          "key": "three-230-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["senaka"],
-          "jp": "背中",
-          "choices": [
-            {
-              "id": "punggung",
-              "en": "back"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "katsu saus miso",
-              "en": "miso cutlet"
-            }
-          ],
+          "type": "L02",
+          "words": ["moorningu"],
+          "jp": "モーニング",
+          "choices": ["モーニング", "工業", "産業"],
           "answer": 0,
-          "key": "three-304-l03"
+          "key": "three-267-l02j"
         },
         {
           "kind": "drill",
@@ -1843,19 +1763,19 @@
           },
           "tokens": ["君", "に", "会った", "ときは、どんなに", "うれしかった", "ことか"],
           "distractors": ["モーニング"],
-          "key": "three-292-l06"
+          "key": "three-231-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["gokai"],
+          "words": ["tekitou"],
           "meaning": {
-            "id": "salah paham",
-            "en": "misunderstanding"
+            "id": "asal-asalan",
+            "en": "careless, random"
           },
-          "choices": ["誤解", "カロリー", "みそカツ"],
+          "choices": ["適当", "工業", "産業"],
           "answer": 0,
-          "key": "three-305-l04"
+          "key": "three-246-l04"
         },
         {
           "kind": "drill",
@@ -1868,29 +1788,19 @@
           },
           "tokens": ["それ", "は", "うわさ", "にすぎません"],
           "distractors": ["煙"],
-          "key": "three-293-l06"
+          "key": "three-232-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["koufuku"],
-          "jp": "幸福",
-          "choices": [
-            {
-              "id": "kebahagiaan",
-              "en": "happiness"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "katsu saus miso",
-              "en": "miso cutlet"
-            }
-          ],
+          "type": "L04",
+          "words": ["yosou"],
+          "meaning": {
+            "id": "perkiraan",
+            "en": "expectation"
+          },
+          "choices": ["予想", "工業", "みそカツ"],
           "answer": 0,
-          "key": "three-306-l02"
+          "key": "three-248-l04"
         },
         {
           "kind": "drill",
@@ -1903,55 +1813,125 @@
           },
           "tokens": ["私", "は", "学生", "にすぎません"],
           "distractors": ["種類"],
-          "key": "three-294-l06"
+          "key": "three-270-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["fubuki"],
-          "jp": "吹雪",
+          "words": ["tekitou"],
+          "jp": "適当",
           "choices": [
             {
-              "id": "badai salju",
-              "en": "snowstorm"
+              "id": "asal-asalan",
+              "en": "careless, random"
             },
             {
-              "id": "kalori",
-              "en": "calories"
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
             },
             {
-              "id": "katsu saus miso",
-              "en": "miso cutlet"
+              "id": "industri",
+              "en": "industry"
             }
           ],
           "answer": 0,
-          "key": "three-308-l03"
+          "key": "three-283-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["inochi", "taisetsu"],
+          "trains": "koto-ka",
+          "meaning": {
+            "id": "Betapa berharganya nyawa.",
+            "en": "How precious life is."
+          },
+          "tokens": ["命", "は、なんと", "大切", "なことか"],
+          "distractors": ["モーニング"],
+          "key": "three-271-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hitei"],
+          "words": ["mitomeru"],
           "meaning": {
-            "id": "menyangkal",
-            "en": "denial"
+            "id": "mengakui, menyetujui",
+            "en": "to admit, recognize"
           },
-          "choices": ["否定", "カロリー", "食堂"],
+          "choices": ["認める", "さける", "求める"],
           "answer": 0,
-          "key": "three-309-l04"
+          "key": "three-284-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["that", "guuzen"],
+          "trains": "ni-suginai",
+          "meaning": {
+            "id": "Itu cuma kebetulan.",
+            "en": "That's just a coincidence."
+          },
+          "tokens": ["それ", "は", "偶然", "にすぎません"],
+          "distractors": ["モーニング"],
+          "key": "three-272-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["seiippai"],
-          "jp": "精一杯",
+          "words": ["misokatsu"],
+          "jp": "みそカツ",
           "choices": [
             {
-              "id": "sekuat tenaga",
-              "en": "with all one's might"
+              "id": "katsu saus miso",
+              "en": "miso cutlet"
             },
             {
-              "id": "kalori",
-              "en": "calories"
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
+            },
+            {
+              "id": "kantin",
+              "en": "cafeteria"
+            }
+          ],
+          "answer": 0,
+          "key": "three-285-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shachihoko", "castle", "top", "fish"],
+          "trains": "to-iu-no-wa",
+          "meaning": {
+            "id": "Shachihoko itu hiasan mirip ikan di atas kastil.",
+            "en": "A shachihoko is a fish-like ornament on a castle."
+          },
+          "tokens": [
+            "しゃちほこ",
+            "というのは",
+            "お城",
+            "の",
+            "上",
+            "にある",
+            "魚",
+            "のようなかざりです"
+          ],
+          "distractors": ["てばさき"],
+          "key": "three-273-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kougyou"],
+          "jp": "工業",
+          "choices": [
+            {
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
+            },
+            {
+              "id": "industri",
+              "en": "industry"
             },
             {
               "id": "asal-asalan",
@@ -1959,41 +1939,75 @@
             }
           ],
           "answer": 0,
-          "key": "three-310-l02"
+          "key": "three-287-l03"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["musuko"],
-          "jp": "息子",
+          "type": "L04",
+          "words": ["hakaru"],
+          "meaning": {
+            "id": "mengukur",
+            "en": "to measure"
+          },
+          "choices": ["はかる", "さける", "求める"],
+          "answer": 0,
+          "key": "three-288-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["karorii"],
+          "jp": "カロリー",
           "choices": [
-            {
-              "id": "anak laki-laki",
-              "en": "son"
-            },
             {
               "id": "kalori",
               "en": "calories"
             },
             {
-              "id": "jenis",
-              "en": "kind, type"
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
+            },
+            {
+              "id": "asal-asalan",
+              "en": "careless, random"
             }
           ],
           "answer": 0,
-          "key": "three-312-l03"
+          "key": "three-289-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["mitomeru"],
+          "jp": "認める",
+          "choices": [
+            {
+              "id": "mengakui, menyetujui",
+              "en": "to admit, recognize"
+            },
+            {
+              "id": "menghindari",
+              "en": "to avoid"
+            },
+            {
+              "id": "meminta, mencari",
+              "en": "to seek, demand"
+            }
+          ],
+          "answer": 0,
+          "key": "three-291-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["omamori"],
+          "words": ["gokai"],
           "meaning": {
-            "id": "jimat",
-            "en": "good-luck charm"
+            "id": "salah paham",
+            "en": "misunderstanding"
           },
-          "choices": ["お守り", "カロリー", "適当"],
+          "choices": ["誤解", "工業", "カロリー"],
           "answer": 0,
-          "key": "three-313-l04"
+          "key": "three-292-l04"
         }
       ],
       "sessions": [
@@ -2012,14 +2026,14 @@
           "exercises": [
             "s3-carrier-賛",
             "s3-match-1",
-            "three-232-l02",
-            "three-247-l04",
+            "three-212-l02",
+            "three-227-l04",
             "s3-write-a",
             "s3-carrier-余",
-            "three-230-l06",
+            "three-210-l06",
             "s3-carrier-堂",
             "s3-write-b",
-            "three-236-l06"
+            "three-213-l06"
           ]
         },
         {
@@ -2033,34 +2047,34 @@
           ],
           "exercises": [
             "s3-carrier-種",
-            "three-263-l04",
-            "three-287-l02",
-            "three-285-l03",
-            "three-250-l06",
-            "three-265-l04",
-            "three-251-l06j",
-            "three-288-l02j",
-            "three-252-l06",
-            "three-267-l04",
-            "three-253-l06",
-            "three-290-l03"
+            "three-242-l04",
+            "three-266-l02",
+            "three-264-l03",
+            "three-229-l06",
+            "three-244-l04",
+            "three-230-l06",
+            "three-267-l02j",
+            "three-231-l06",
+            "three-246-l04",
+            "three-232-l06",
+            "three-248-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-291-l06",
-            "three-304-l03",
-            "three-292-l06",
-            "three-305-l04",
-            "three-293-l06",
-            "three-306-l02",
-            "three-294-l06",
-            "three-308-l03",
-            "three-309-l04",
-            "three-310-l02",
-            "three-312-l03",
-            "three-313-l04"
+            "three-270-l06",
+            "three-283-l03",
+            "three-271-l06",
+            "three-284-l04",
+            "three-272-l06",
+            "three-285-l02",
+            "three-273-l06",
+            "three-287-l03",
+            "three-288-l04",
+            "three-289-l02",
+            "three-291-l03",
+            "three-292-l04"
           ]
         }
       ]
@@ -2073,92 +2087,6 @@
       },
       "cards": [],
       "exercises": [
-        {
-          "key": "s4-listen-mix",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "mono-dakara",
-              "words": ["moorningu", "cheap", "every-day", "kissaten", "go-masu"],
-              "jp": "モーニングが安いものだから、毎日きっさてんに行きます",
-              "meaning": {
-                "id": "Soalnya paket sarapannya murah, aku ke kafe tiap hari.",
-                "en": "The breakfast set is so cheap, I go to the cafe every day."
-              }
-            },
-            {
-              "pattern": "hanmen",
-              "words": ["shokudou", "cheap", "shurui", "few-a"],
-              "jp": "食堂は安いはんめん、種類が少ないです",
-              "meaning": {
-                "id": "Kantinnya murah, tapi di sisi lain jenis menunya sedikit.",
-                "en": "The cafeteria is cheap, but on the other hand there are few choices."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "mono-dakara",
-                "words": ["moorningu", "cheap", "every-day", "kissaten", "go-masu"],
-                "jp": "モーニングが安いものだから、毎日きっさてんに行きます",
-                "meaning": {
-                  "id": "Soalnya paket sarapannya murah, aku ke kafe tiap hari.",
-                  "en": "The breakfast set is so cheap, I go to the cafe every day."
-                }
-              },
-              {
-                "pattern": "hanmen",
-                "words": ["shokudou", "cheap", "shurui", "few-a"],
-                "jp": "食堂は安いはんめん、種類が少ないです",
-                "meaning": {
-                  "id": "Kantinnya murah, tapi di sisi lain jenis menunya sedikit.",
-                  "en": "The cafeteria is cheap, but on the other hand there are few choices."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mono-dakara",
-                "words": ["tebasaki", "delicious", "tabesugimashita"],
-                "jp": "てばさきがおいしいものだから、食べすぎました",
-                "meaning": {
-                  "id": "Soalnya sayap ayamnya enak, aku makan kebanyakan.",
-                  "en": "The wings were so good, I ate too much."
-                }
-              },
-              {
-                "pattern": "hanmen",
-                "words": ["shokudou", "cheap", "shurui", "few-a"],
-                "jp": "食堂は安いはんめん、種類が少ないです",
-                "meaning": {
-                  "id": "Kantinnya murah, tapi di sisi lain jenis menunya sedikit.",
-                  "en": "The cafeteria is cheap, but on the other hand there are few choices."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mono-dakara",
-                "words": ["kemuri", "many-a", "window", "open-v"],
-                "jp": "煙が多いものだから、窓を開くことにしました",
-                "meaning": {
-                  "id": "Soalnya asapnya banyak, aku putuskan buka jendela.",
-                  "en": "There was so much smoke, I decided to open the window."
-                }
-              },
-              {
-                "pattern": "mono-dakara",
-                "words": ["moorningu", "cheap", "every-day", "kissaten", "go-masu"],
-                "jp": "モーニングが安いものだから、毎日きっさてんに行きます",
-                "meaning": {
-                  "id": "Soalnya paket sarapannya murah, aku ke kafe tiap hari.",
-                  "en": "The breakfast set is so cheap, I go to the cafe every day."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "s4-write-a",
           "kind": "write",
@@ -2188,92 +2116,6 @@
           "words": ["shokudou", "cheap", "shurui", "few-a"]
         },
         {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "hanmen",
-              "words": ["nagoya", "kikou", "summer", "hot-weather", "winter", "cold-weather"],
-              "jp": "名古屋の気候は、夏が暑いはんめん、冬は寒いです",
-              "meaning": {
-                "id": "Iklim Nagoya panas di musim panas, tapi dingin di musim dingin.",
-                "en": "Nagoya's climate is hot in summer, but cold in winter."
-              }
-            },
-            {
-              "pattern": "mono-dakara",
-              "words": ["tebasaki", "delicious", "tabesugimashita"],
-              "jp": "てばさきがおいしいものだから、食べすぎました",
-              "meaning": {
-                "id": "Soalnya sayap ayamnya enak, aku makan kebanyakan.",
-                "en": "The wings were so good, I ate too much."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "hanmen",
-                "words": ["nagoya", "kikou", "summer", "hot-weather", "winter", "cold-weather"],
-                "jp": "名古屋の気候は、夏が暑いはんめん、冬は寒いです",
-                "meaning": {
-                  "id": "Iklim Nagoya panas di musim panas, tapi dingin di musim dingin.",
-                  "en": "Nagoya's climate is hot in summer, but cold in winter."
-                }
-              },
-              {
-                "pattern": "mono-dakara",
-                "words": ["tebasaki", "delicious", "tabesugimashita"],
-                "jp": "てばさきがおいしいものだから、食べすぎました",
-                "meaning": {
-                  "id": "Soalnya sayap ayamnya enak, aku makan kebanyakan.",
-                  "en": "The wings were so good, I ate too much."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hanmen",
-                "words": ["shokudou", "cheap", "shurui", "few-a"],
-                "jp": "食堂は安いはんめん、種類が少ないです",
-                "meaning": {
-                  "id": "Kantinnya murah, tapi di sisi lain jenis menunya sedikit.",
-                  "en": "The cafeteria is cheap, but on the other hand there are few choices."
-                }
-              },
-              {
-                "pattern": "mono-dakara",
-                "words": ["tebasaki", "delicious", "tabesugimashita"],
-                "jp": "てばさきがおいしいものだから、食べすぎました",
-                "meaning": {
-                  "id": "Soalnya sayap ayamnya enak, aku makan kebanyakan.",
-                  "en": "The wings were so good, I ate too much."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hanmen",
-                "words": ["misokatsu", "delicious", "karorii", "many-a"],
-                "jp": "みそカツはおいしいはんめん、カロリーが多いです",
-                "meaning": {
-                  "id": "Katsu miso enak, tapi di sisi lain kalorinya tinggi.",
-                  "en": "Miso cutlet is tasty, but on the other hand high in calories."
-                }
-              },
-              {
-                "pattern": "hanmen",
-                "words": ["nagoya", "kikou", "summer", "hot-weather", "winter", "cold-weather"],
-                "jp": "名古屋の気候は、夏が暑いはんめん、冬は寒いです",
-                "meaning": {
-                  "id": "Iklim Nagoya panas di musim panas, tapi dingin di musim dingin.",
-                  "en": "Nagoya's climate is hot in summer, but cold in winter."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s4-write-a2",
           "kind": "write",
           "target": "mono-dakara",
@@ -2293,7 +2135,7 @@
           "target": "hanmen",
           "prompt": {
             "id": "Katakan: iklim Nagoya panas di musim panas, tapi dingin di musim dingin.",
-            "en": "Say: nagoya's climate is hot in summer, but cold in winter."
+            "en": "Say: Nagoya's climate is hot in summer, but cold in winter."
           },
           "accept": [
             "^(?:なごや|名古屋)の(?:きこう|気候)は(?:なつ|夏)が(?:あつい|暑い)はんめん(?:ふゆ|冬)は(?:さむい|寒い)です$"
@@ -2304,180 +2146,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["shokudou", "kikou", "misokatsu", "tekitou", "karorii"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["atsutajinguu", "morning-t", "quiet"],
-          "trains": "koto-ka",
-          "meaning": {
-            "id": "Betapa tenangnya pagi di Kuil Atsuta.",
-            "en": "How quiet mornings at Atsuta Shrine are."
-          },
-          "tokens": ["あつたじんぐう", "の", "朝", "は、なんと", "静か", "なことか"],
-          "distractors": ["モーニング"],
-          "key": "four-347-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["senaka"],
-          "jp": "背中",
-          "choices": [
-            {
-              "id": "punggung",
-              "en": "back"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "katsu saus miso",
-              "en": "miso cutlet"
-            }
-          ],
-          "answer": 0,
-          "key": "four-349-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that", "guuzen"],
-          "trains": "ni-suginai",
-          "meaning": {
-            "id": "Itu cuma kebetulan.",
-            "en": "That's just a coincidence."
-          },
-          "tokens": ["それ", "は", "偶然", "にすぎません"],
-          "distractors": ["モーニング"],
-          "key": "four-350-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["inochi", "taisetsu"],
-          "trains": "koto-ka",
-          "meaning": {
-            "id": "Betapa berharganya nyawa.",
-            "en": "How precious life is."
-          },
-          "tokens": ["命", "は、なんと", "大切", "なことか"],
-          "distractors": ["モーニング"],
-          "key": "four-364-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["koufuku"],
-          "meaning": {
-            "id": "kebahagiaan",
-            "en": "happiness"
-          },
-          "choices": ["幸福", "カロリー", "みそカツ"],
-          "answer": 0,
-          "key": "four-365-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kimi"],
-          "jp": "君",
-          "choices": [
-            {
-              "id": "kamu",
-              "en": "you"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "asal-asalan",
-              "en": "careless, random"
-            }
-          ],
-          "answer": 0,
-          "key": "four-387-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["fubuki"],
-          "jp": "吹雪",
-          "choices": [
-            {
-              "id": "badai salju",
-              "en": "snowstorm"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "katsu saus miso",
-              "en": "miso cutlet"
-            }
-          ],
-          "answer": 0,
-          "key": "four-389-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shachihoko", "castle", "top", "fish"],
-          "trains": "to-iu-no-wa",
-          "meaning": {
-            "id": "Shachihoko itu ikan yang ada di atas kastil.",
-            "en": "A shachihoko is the fish on top of a castle."
-          },
-          "tokens": ["しゃちほこ", "というのは", "お城", "の", "上", "にある", "魚", "です"],
-          "distractors": ["モーニング"],
-          "key": "four-366-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["seiippai"],
-          "meaning": {
-            "id": "sekuat tenaga",
-            "en": "with all one's might"
-          },
-          "choices": ["精一杯", "カロリー", "適当"],
-          "answer": 0,
-          "key": "four-367-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tebasaki"],
-          "jp": "てばさき",
-          "choices": ["てばさき", "カロリー", "食堂"],
-          "answer": 0,
-          "key": "four-390-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["atsutajinguu"],
-          "jp": "あつたじんぐう",
-          "choices": [
-            {
-              "id": "Kuil Atsuta",
-              "en": "Atsuta Shrine"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "iklim",
-              "en": "climate"
-            }
-          ],
-          "answer": 0,
-          "key": "four-392-l03"
+          "words": ["nougyou", "seisan", "inaka", "karorii", "sangyou", "kougyou"]
         },
         {
           "kind": "drill",
@@ -2490,96 +2159,329 @@
           },
           "tokens": ["木造", "というのは", "木", "で", "作った", "建物", "のことです"],
           "distractors": ["モーニング"],
-          "key": "four-368-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["senaka"],
-          "meaning": {
-            "id": "punggung",
-            "en": "back"
-          },
-          "choices": ["背中", "カロリー", "みそカツ"],
-          "answer": 0,
-          "key": "four-369-l04"
+          "key": "four-324-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["musuko"],
-          "jp": "息子",
+          "words": ["sangyou"],
+          "jp": "産業",
           "choices": [
             {
-              "id": "anak laki-laki",
-              "en": "son"
+              "id": "industri",
+              "en": "industry"
+            },
+            {
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
             },
             {
               "id": "kalori",
               "en": "calories"
-            },
-            {
-              "id": "jenis",
-              "en": "kind, type"
             }
           ],
           "answer": 0,
-          "key": "four-394-l02"
+          "key": "four-326-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hitei"],
+          "meaning": {
+            "id": "menyangkal",
+            "en": "denial"
+          },
+          "choices": ["否定", "工業", "みそカツ"],
+          "answer": 0,
+          "key": "four-344-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nagoya", "shachihoko"],
+          "trains": "to-ieba",
+          "meaning": {
+            "id": "Kalau ngomong Nagoya, ya shachihoko.",
+            "en": "Speaking of Nagoya, it has to be shachihoko."
+          },
+          "tokens": ["名古屋", "といえば", "しゃちほこ", "です"],
+          "distractors": ["種類"],
+          "key": "four-327-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["mitomeru"],
+          "jp": "認める",
+          "choices": [
+            {
+              "id": "mengakui, menyetujui",
+              "en": "to admit, recognize"
+            },
+            {
+              "id": "menghindari",
+              "en": "to avoid"
+            },
+            {
+              "id": "meminta, mencari",
+              "en": "to seek, demand"
+            }
+          ],
+          "answer": 0,
+          "key": "four-329-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["inochi"],
-          "jp": "命",
+          "words": ["hakaru"],
+          "jp": "はかる",
           "choices": [
             {
-              "id": "nyawa",
-              "en": "life"
+              "id": "mengukur",
+              "en": "to measure"
+            },
+            {
+              "id": "menghindari",
+              "en": "to avoid"
+            },
+            {
+              "id": "meminta, mencari",
+              "en": "to seek, demand"
+            }
+          ],
+          "answer": 0,
+          "key": "four-325-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nagoyajou", "ookina", "ishi", "mon-gate", "famous"],
+          "trains": "to-ieba",
+          "meaning": {
+            "id": "Kalau soal Kastil Nagoya, batu besar dan gerbangnya terkenal.",
+            "en": "Speaking of Nagoya Castle, its huge stones and gate are famous."
+          },
+          "tokens": ["名古屋城", "といえば、", "大きな", "石", "と", "門", "が", "有名", "です"],
+          "distractors": ["煙"],
+          "alternatives": [
+            ["名古屋城", "といえば、", "門", "が", "大きな", "石", "と", "有名", "です"]
+          ],
+          "key": "four-347-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sakeru"],
+          "meaning": {
+            "id": "menghindari",
+            "en": "to avoid"
+          },
+          "choices": ["さける", "信じる", "認める"],
+          "answer": 0,
+          "key": "four-348-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["gokai"],
+          "jp": "誤解",
+          "choices": [
+            {
+              "id": "salah paham",
+              "en": "misunderstanding"
+            },
+            {
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
             },
             {
               "id": "kalori",
               "en": "calories"
-            },
-            {
-              "id": "jenis",
-              "en": "kind, type"
             }
           ],
           "answer": 0,
-          "key": "four-397-l03"
+          "key": "four-370-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hakaru"],
+          "jp": "はかる",
+          "choices": [
+            {
+              "id": "mengukur",
+              "en": "to measure"
+            },
+            {
+              "id": "menghindari",
+              "en": "to avoid"
+            },
+            {
+              "id": "meminta, mencari",
+              "en": "to seek, demand"
+            }
+          ],
+          "answer": 0,
+          "key": "four-372-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bushou", "mukashi", "person"],
+          "trains": "to-iu-no-wa",
+          "meaning": {
+            "id": "Bushou itu orang yang bertarung di zaman dulu.",
+            "en": "A bushou is someone who fought long ago."
+          },
+          "tokens": ["ぶしょう", "というのは", "昔", "たたかった", "人", "のことです"],
+          "distractors": ["生産"],
+          "key": "four-349-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["omamori"],
+          "meaning": {
+            "id": "jimat",
+            "en": "good-luck charm"
+          },
+          "choices": ["お守り", "工業", "産業"],
+          "answer": 0,
+          "key": "four-350-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tebasaki"],
+          "jp": "てばさき",
+          "choices": ["てばさき", "工業", "みそカツ"],
+          "answer": 0,
+          "key": "four-373-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hitei"],
+          "jp": "否定",
+          "choices": [
+            {
+              "id": "menyangkal",
+              "en": "denial"
+            },
+            {
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
+            },
+            {
+              "id": "katsu saus miso",
+              "en": "miso cutlet"
+            }
+          ],
+          "answer": 0,
+          "key": "four-375-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["aichiken", "tatoeba", "car", "company", "famous"],
+          "trains": "to-ieba",
+          "meaning": {
+            "id": "Kalau soal Aichi, misalnya perusahaan mobilnya terkenal.",
+            "en": "Speaking of Aichi, its car companies are famous, for example."
+          },
+          "tokens": ["愛知県", "といえば、", "例えば", "車", "の", "会社", "が", "有名", "です"],
+          "distractors": ["のうぎょう"],
+          "key": "four-351-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["koufuku"],
+          "meaning": {
+            "id": "kebahagiaan",
+            "en": "happiness"
+          },
+          "choices": ["幸福", "工業", "カロリー"],
+          "answer": 0,
+          "key": "four-352-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["gokai"],
+          "jp": "誤解",
+          "choices": [
+            {
+              "id": "salah paham",
+              "en": "misunderstanding"
+            },
+            {
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
+            },
+            {
+              "id": "kalori",
+              "en": "calories"
+            }
+          ],
+          "answer": 0,
+          "key": "four-377-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sakeru"],
+          "jp": "さける",
+          "choices": [
+            {
+              "id": "menghindari",
+              "en": "to avoid"
+            },
+            {
+              "id": "mempercayai",
+              "en": "to believe"
+            },
+            {
+              "id": "mengakui, menyetujui",
+              "en": "to admit, recognize"
+            }
+          ],
+          "answer": 0,
+          "key": "four-380-l03"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
             "s4-write-b",
             "s4-match-1",
-            "four-347-l06",
+            "four-324-l06",
+            "four-326-l02",
             "s4-write-a",
-            "four-349-l02",
+            "four-344-l04",
             "s4-write-a2",
-            "s4-read-mix",
-            "s4-write-b2",
-            "four-350-l06"
+            "four-327-l06",
+            "four-329-l02",
+            "four-325-l03",
+            "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-364-l06",
-            "four-365-l04",
-            "four-387-l03",
-            "four-389-l02",
-            "four-366-l06",
-            "four-367-l04",
-            "four-390-l02j",
-            "four-392-l03",
-            "four-368-l06",
-            "four-369-l04",
-            "four-394-l02",
-            "four-397-l03"
+            "four-347-l06",
+            "four-348-l04",
+            "four-370-l03",
+            "four-372-l02",
+            "four-349-l06",
+            "four-350-l04",
+            "four-373-l02j",
+            "four-375-l03",
+            "four-351-l06",
+            "four-352-l04",
+            "four-377-l02",
+            "four-380-l03"
           ]
         }
       ]
@@ -2612,7 +2514,7 @@
           "target": "hanmen",
           "prompt": {
             "id": "Katakan: iklim Nagoya panas di musim panas, tapi dingin di musim dingin.",
-            "en": "Say: nagoya's climate is hot in summer, but cold in winter."
+            "en": "Say: Nagoya's climate is hot in summer, but cold in winter."
           },
           "accept": [
             "^(?:なごや|名古屋)の(?:きこう|気候)は(?:なつ|夏)が(?:あつい|暑い)はんめん(?:ふゆ|冬)は(?:さむい|寒い)です$"
@@ -2629,123 +2531,71 @@
             "en": "Say: miso cutlet is tasty, but on the other hand high in calories."
           },
           "accept": [
-            "^(?:みそかつ)は(?:おいしい|美味しい)はんめん(?:かろりー)が(?:おおい|多い)です$"
+            "^(?:みそかつ)は(?:おいしい|美味しい)はんめん(?:かろりー)が(?:たかい|高い)です$"
           ],
-          "example": "みそカツはおいしいはんめん、カロリーが多いです",
-          "words": ["misokatsu", "delicious", "karorii", "many-a"]
-        },
-        {
-          "key": "palm-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "mono-dakara",
-              "words": ["moorningu", "cheap", "every-day", "kissaten", "go-masu"],
-              "jp": "モーニングが安いものだから、毎日きっさてんに行きます",
-              "meaning": {
-                "id": "Soalnya paket sarapannya murah, aku ke kafe tiap hari.",
-                "en": "The breakfast set is so cheap, I go to the cafe every day."
-              }
-            },
-            {
-              "pattern": "hanmen",
-              "words": ["nagoya", "kikou", "summer", "hot-weather", "winter", "cold-weather"],
-              "jp": "名古屋の気候は、夏が暑いはんめん、冬は寒いです",
-              "meaning": {
-                "id": "Iklim Nagoya panas di musim panas, tapi dingin di musim dingin.",
-                "en": "Nagoya's climate is hot in summer, but cold in winter."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "mono-dakara",
-                "words": ["moorningu", "cheap", "every-day", "kissaten", "go-masu"],
-                "jp": "モーニングが安いものだから、毎日きっさてんに行きます",
-                "meaning": {
-                  "id": "Soalnya paket sarapannya murah, aku ke kafe tiap hari.",
-                  "en": "The breakfast set is so cheap, I go to the cafe every day."
-                }
-              },
-              {
-                "pattern": "hanmen",
-                "words": ["nagoya", "kikou", "summer", "hot-weather", "winter", "cold-weather"],
-                "jp": "名古屋の気候は、夏が暑いはんめん、冬は寒いです",
-                "meaning": {
-                  "id": "Iklim Nagoya panas di musim panas, tapi dingin di musim dingin.",
-                  "en": "Nagoya's climate is hot in summer, but cold in winter."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hanmen",
-                "words": ["shokudou", "cheap", "shurui", "few-a"],
-                "jp": "食堂は安いはんめん、種類が少ないです",
-                "meaning": {
-                  "id": "Kantinnya murah, tapi di sisi lain jenis menunya sedikit.",
-                  "en": "The cafeteria is cheap, but on the other hand there are few choices."
-                }
-              },
-              {
-                "pattern": "hanmen",
-                "words": ["nagoya", "kikou", "summer", "hot-weather", "winter", "cold-weather"],
-                "jp": "名古屋の気候は、夏が暑いはんめん、冬は寒いです",
-                "meaning": {
-                  "id": "Iklim Nagoya panas di musim panas, tapi dingin di musim dingin.",
-                  "en": "Nagoya's climate is hot in summer, but cold in winter."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mono-dakara",
-                "words": ["tebasaki", "delicious", "tabesugimashita"],
-                "jp": "てばさきがおいしいものだから、食べすぎました",
-                "meaning": {
-                  "id": "Soalnya sayap ayamnya enak, aku makan kebanyakan.",
-                  "en": "The wings were so good, I ate too much."
-                }
-              },
-              {
-                "pattern": "mono-dakara",
-                "words": ["moorningu", "cheap", "every-day", "kissaten", "go-masu"],
-                "jp": "モーニングが安いものだから、毎日きっさてんに行きます",
-                "meaning": {
-                  "id": "Soalnya paket sarapannya murah, aku ke kafe tiap hari.",
-                  "en": "The breakfast set is so cheap, I go to the cafe every day."
-                }
-              }
-            ]
-          ]
+          "example": "みそカツはおいしいはんめん、カロリーが高いです",
+          "words": ["misokatsu", "delicious", "karorii", "expensive"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["nagoya", "shachihoko"],
-          "trains": "to-ieba",
+          "words": ["isoideiru", "hi-day", "train", "okuremashita"],
+          "trains": "ni-kagitte",
           "meaning": {
-            "id": "Kalau ngomong Nagoya, ya shachihoko.",
-            "en": "Speaking of Nagoya, it has to be shachihoko."
+            "id": "Justru di hari saya buru-buru, keretanya terlambat.",
+            "en": "Of all days, the train is late when I'm in a hurry."
           },
-          "tokens": ["名古屋", "といえば", "しゃちほこ", "です"],
-          "distractors": ["種類"],
-          "key": "palm-408-l06"
+          "tokens": ["急いでいる", "ひ", "にかぎって", "電車", "が", "遅れました"],
+          "distractors": ["モーニング"],
+          "key": "palm-391-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["guuzen"],
-          "jp": "偶然",
+          "words": ["omamori"],
+          "jp": "お守り",
           "choices": [
             {
-              "id": "kebetulan",
-              "en": "by chance"
+              "id": "jimat",
+              "en": "good-luck charm"
             },
             {
-              "id": "kalori",
-              "en": "calories"
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
+            },
+            {
+              "id": "industri",
+              "en": "industry"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-401-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["seiippai"],
+          "meaning": {
+            "id": "sekuat tenaga",
+            "en": "with all one's might"
+          },
+          "choices": ["精一杯", "工業", "産業"],
+          "answer": 0,
+          "key": "palm-402-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hitei"],
+          "jp": "否定",
+          "choices": [
+            {
+              "id": "menyangkal",
+              "en": "denial"
+            },
+            {
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
             },
             {
               "id": "katsu saus miso",
@@ -2753,104 +2603,86 @@
             }
           ],
           "answer": 0,
-          "key": "palm-417-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["fubuki"],
-          "meaning": {
-            "id": "badai salju",
-            "en": "snowstorm"
-          },
-          "choices": ["吹雪", "カロリー", "みそカツ"],
-          "answer": 0,
-          "key": "palm-418-l04"
+          "key": "palm-403-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["nagoyajou", "ookina", "ishi", "mon-gate", "famous"],
-          "trains": "to-ieba",
+          "words": ["umbrella", "wasureta", "hi-day", "rain", "fall-v"],
+          "trains": "ni-kagitte",
           "meaning": {
-            "id": "Kalau soal Kastil Nagoya, batu besar dan gerbangnya terkenal.",
-            "en": "Speaking of Nagoya Castle, its huge stones and gate are famous."
+            "id": "Justru di hari saya lupa payung, hujan turun.",
+            "en": "Of all days, it rains when I forget my umbrella."
           },
-          "tokens": ["名古屋城", "といえば、", "大きな", "石", "と", "門", "が", "有名", "です"],
-          "distractors": ["煙"],
-          "alternatives": [
-            ["名古屋城", "といえば、", "門", "が", "大きな", "石", "と", "有名", "です"]
-          ],
-          "key": "palm-409-l06"
+          "tokens": ["かさ", "を", "忘れた", "ひ", "にかぎって", "雨", "が", "降る"],
+          "distractors": ["のうぎょう"],
+          "alternatives": [["忘れた", "ひ", "にかぎって", "雨", "が", "かさ", "を", "降る"]],
+          "key": "palm-392-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["atsutajinguu"],
-          "jp": "あつたじんぐう",
-          "choices": [
-            {
-              "id": "Kuil Atsuta",
-              "en": "Atsuta Shrine"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "iklim",
-              "en": "climate"
-            }
-          ],
+          "words": ["shurui"],
+          "jp": "種類",
+          "choices": ["種類", "工業", "気候"],
           "answer": 0,
-          "key": "palm-419-l02"
+          "key": "palm-404-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["mokuzou"],
-          "jp": "木造",
+          "words": ["koufuku"],
+          "jp": "幸福",
           "choices": [
             {
-              "id": "bangunan kayu",
-              "en": "wooden (building)"
+              "id": "kebahagiaan",
+              "en": "happiness"
+            },
+            {
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
             },
             {
               "id": "kalori",
               "en": "calories"
-            },
-            {
-              "id": "asal-asalan",
-              "en": "careless, random"
             }
           ],
           "answer": 0,
-          "key": "palm-422-l03"
+          "key": "palm-406-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["musuko"],
+          "words": ["senaka"],
           "meaning": {
-            "id": "anak laki-laki",
-            "en": "son"
+            "id": "punggung",
+            "en": "back"
           },
-          "choices": ["息子", "カロリー", "種類"],
+          "choices": ["背中", "工業", "カロリー"],
           "answer": 0,
-          "key": "palm-423-l04"
+          "key": "palm-407-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["bushou", "mukashi", "tatakau", "person"],
-          "trains": "to-iu-no-wa",
+          "words": ["nagoyajou", "japanese", "foreigner", "ninki"],
+          "trains": "ni-kagirazu",
           "meaning": {
-            "id": "Bushou itu orang yang dulu bertarung memimpin pasukan.",
-            "en": "A bushou is someone who fought long ago."
+            "id": "Kastil Nagoya populer bukan hanya bagi orang Jepang, tapi juga orang asing.",
+            "en": "Nagoya Castle is popular not only with Japanese people but with foreigners too."
           },
-          "tokens": ["ぶしょう", "というのは", "昔", "戦う", "人", "のことです"],
-          "distractors": ["食堂"],
-          "key": "palm-410-l06"
+          "tokens": [
+            "名古屋城",
+            "は",
+            "にほんじん",
+            "にかぎらず",
+            "外国人",
+            "にも",
+            "人気",
+            "があります"
+          ],
+          "distractors": ["のうぎょう"],
+          "key": "palm-393-l06"
         }
       ],
       "sessions": [
@@ -2858,17 +2690,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-408-l06",
-            "palm-417-l03",
-            "palm-418-l04",
+            "palm-391-l06",
+            "palm-401-l03",
+            "palm-402-l04",
+            "palm-403-l02",
             "palm-write-b",
-            "palm-409-l06",
-            "palm-419-l02",
-            "palm-422-l03",
+            "palm-392-l06",
+            "palm-404-l02j",
+            "palm-406-l03",
             "palm-write-b2",
-            "palm-423-l04",
-            "palm-410-l06"
+            "palm-407-l04",
+            "palm-393-l06"
           ]
         }
       ]
@@ -2890,10 +2722,10 @@
             "en": "Say: there was so much smoke, I decided to open the window."
           },
           "accept": [
-            "^(?:けむり|煙)が(?:おおい|多い)ものだから(?:まど|窓)を(?:あく|開く)ことにしました$"
+            "^(?:けむり|煙)が(?:おおい|多い)ものだから(?:まど|窓)を(?:あける|開ける)ことにしました$"
           ],
-          "example": "煙が多いものだから、窓を開くことにしました",
-          "words": ["kemuri", "many-a", "window", "open-v"]
+          "example": "煙が多いものだから、窓を開けることにしました",
+          "words": ["kemuri", "many-a", "window", "open-tr"]
         },
         {
           "key": "rev-write-b",
@@ -2904,10 +2736,10 @@
             "en": "Say: miso cutlet is tasty, but on the other hand high in calories."
           },
           "accept": [
-            "^(?:みそかつ)は(?:おいしい|美味しい)はんめん(?:かろりー)が(?:おおい|多い)です$"
+            "^(?:みそかつ)は(?:おいしい|美味しい)はんめん(?:かろりー)が(?:たかい|高い)です$"
           ],
-          "example": "みそカツはおいしいはんめん、カロリーが多いです",
-          "words": ["misokatsu", "delicious", "karorii", "many-a"]
+          "example": "みそカツはおいしいはんめん、カロリーが高いです",
+          "words": ["misokatsu", "delicious", "karorii", "expensive"]
         },
         {
           "key": "rev-write-a2",
@@ -2938,92 +2770,6 @@
           "words": ["shokudou", "cheap", "shurui", "few-a"]
         },
         {
-          "key": "rev-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "hanmen",
-              "words": ["shokudou", "cheap", "shurui", "few-a"],
-              "jp": "食堂は安いはんめん、種類が少ないです",
-              "meaning": {
-                "id": "Kantinnya murah, tapi di sisi lain jenis menunya sedikit.",
-                "en": "The cafeteria is cheap, but on the other hand there are few choices."
-              }
-            },
-            {
-              "pattern": "mono-dakara",
-              "words": ["shurui", "many-a", "erabu-v", "hours-time"],
-              "jp": "種類が多いものだから、選ぶのに時間がかかりました",
-              "meaning": {
-                "id": "Soalnya jenisnya banyak, milihnya lama.",
-                "en": "There were so many kinds, choosing took a while."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "hanmen",
-                "words": ["shokudou", "cheap", "shurui", "few-a"],
-                "jp": "食堂は安いはんめん、種類が少ないです",
-                "meaning": {
-                  "id": "Kantinnya murah, tapi di sisi lain jenis menunya sedikit.",
-                  "en": "The cafeteria is cheap, but on the other hand there are few choices."
-                }
-              },
-              {
-                "pattern": "mono-dakara",
-                "words": ["shurui", "many-a", "erabu-v", "hours-time"],
-                "jp": "種類が多いものだから、選ぶのに時間がかかりました",
-                "meaning": {
-                  "id": "Soalnya jenisnya banyak, milihnya lama.",
-                  "en": "There were so many kinds, choosing took a while."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mono-dakara",
-                "words": ["moorningu", "cheap", "every-day", "kissaten", "go-masu"],
-                "jp": "モーニングが安いものだから、毎日きっさてんに行きます",
-                "meaning": {
-                  "id": "Soalnya paket sarapannya murah, aku ke kafe tiap hari.",
-                  "en": "The breakfast set is so cheap, I go to the cafe every day."
-                }
-              },
-              {
-                "pattern": "mono-dakara",
-                "words": ["shurui", "many-a", "erabu-v", "hours-time"],
-                "jp": "種類が多いものだから、選ぶのに時間がかかりました",
-                "meaning": {
-                  "id": "Soalnya jenisnya banyak, milihnya lama.",
-                  "en": "There were so many kinds, choosing took a while."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hanmen",
-                "words": ["nagoya", "kikou", "summer", "hot-weather", "winter", "cold-weather"],
-                "jp": "名古屋の気候は、夏が暑いはんめん、冬は寒いです",
-                "meaning": {
-                  "id": "Iklim Nagoya panas di musim panas, tapi dingin di musim dingin.",
-                  "en": "Nagoya's climate is hot in summer, but cold in winter."
-                }
-              },
-              {
-                "pattern": "hanmen",
-                "words": ["shokudou", "cheap", "shurui", "few-a"],
-                "jp": "食堂は安いはんめん、種類が少ないです",
-                "meaning": {
-                  "id": "Kantinnya murah, tapi di sisi lain jenis menunya sedikit.",
-                  "en": "The cafeteria is cheap, but on the other hand there are few choices."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-match-1",
           "kind": "match",
           "words": ["moorningu", "tebasaki", "kemuri", "shurui"]
@@ -3031,132 +2777,137 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["shokudou", "kikou", "misokatsu", "tekitou", "karorii"]
+          "words": ["nougyou", "seisan", "inaka", "shokudou"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["kikou", "misokatsu", "tekitou", "karorii", "sangyou", "kougyou"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kimi"],
+          "words": ["enjo"],
           "meaning": {
-            "id": "kamu",
-            "en": "you"
+            "id": "bantuan, pertolongan",
+            "en": "aid, assistance"
           },
-          "choices": ["君", "カロリー", "適当"],
+          "choices": ["えんじょ", "工業", "気候"],
           "answer": 0,
-          "key": "review-442-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shurui", "many-a", "erabu-v", "hours-time"],
-          "trains": "mono-dakara",
-          "meaning": {
-            "id": "Soalnya jenisnya banyak, milihnya lama.",
-            "en": "There were so many kinds, choosing took a while."
-          },
-          "tokens": [
-            "種類",
-            "が",
-            "多い",
-            "ものだから、",
-            "選ぶ",
-            "のに",
-            "時間",
-            "がかかりました"
-          ],
-          "distractors": ["みそカツ"],
-          "key": "review-449-l06"
+          "key": "review-427-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["guuzen"],
-          "jp": "偶然",
+          "words": ["sakeru"],
+          "jp": "さける",
           "choices": [
             {
-              "id": "kebetulan",
-              "en": "by chance"
+              "id": "menghindari",
+              "en": "to avoid"
             },
             {
-              "id": "kalori",
-              "en": "calories"
+              "id": "mempercayai",
+              "en": "to believe"
             },
             {
-              "id": "katsu saus miso",
-              "en": "miso cutlet"
+              "id": "mengakui, menyetujui",
+              "en": "to admit, recognize"
             }
           ],
           "answer": 0,
-          "key": "review-444-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["atsutajinguu"],
-          "meaning": {
-            "id": "Kuil Atsuta",
-            "en": "Atsuta Shrine"
-          },
-          "choices": ["あつたじんぐう", "カロリー", "気候"],
-          "answer": 0,
-          "key": "review-446-l04"
+          "key": "review-429-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["aichiken", "tatoeba", "car", "company", "famous"],
-          "trains": "to-ieba",
+          "words": ["shachihoko", "nagoyajou", "other", "castle"],
+          "trains": "ni-kagirazu",
           "meaning": {
-            "id": "Kalau soal Aichi, misalnya perusahaan mobilnya terkenal.",
-            "en": "Speaking of Aichi, its car companies are famous, for example."
+            "id": "Shachihoko bukan hanya ada di Kastil Nagoya, tapi juga di kastil lain.",
+            "en": "Shachihoko are not only on Nagoya Castle but on other castles too."
           },
-          "tokens": ["愛知県", "といえば、", "例えば", "車", "の", "会社", "が", "有名", "です"],
-          "distractors": ["食堂"],
-          "key": "review-453-l06"
+          "tokens": [
+            "しゃちほこ",
+            "は",
+            "名古屋城",
+            "にかぎらず",
+            "他",
+            "の",
+            "お城",
+            "にもあります"
+          ],
+          "distractors": ["てばさき"],
+          "key": "review-434-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["fubuki"],
+          "meaning": {
+            "id": "badai salju",
+            "en": "snowstorm"
+          },
+          "choices": ["吹雪", "工業", "カロリー"],
+          "answer": 0,
+          "key": "review-431-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["omamori"],
+          "jp": "お守り",
+          "choices": [
+            {
+              "id": "jimat",
+              "en": "good-luck charm"
+            },
+            {
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
+            },
+            {
+              "id": "industri",
+              "en": "industry"
+            }
+          ],
+          "answer": 0,
+          "key": "review-433-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["test-n", "hi-day", "neboushite"],
+          "trains": "ni-kagitte",
+          "meaning": {
+            "id": "Justru di hari ujian, saya kesiangan.",
+            "en": "Of all days, I oversleep on test day."
+          },
+          "tokens": ["テスト", "の", "ひ", "にかぎって", "ねぼうして", "しまいます"],
+          "distractors": ["モーニング"],
+          "key": "review-438-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["bushou"],
-          "jp": "ぶしょう",
+          "words": ["seiippai"],
+          "jp": "精一杯",
           "choices": [
             {
-              "id": "panglima samurai",
-              "en": "samurai general"
+              "id": "sekuat tenaga",
+              "en": "with all one's might"
             },
             {
-              "id": "kalori",
-              "en": "calories"
+              "id": "manufaktur, perindustrian",
+              "en": "manufacturing industry"
             },
             {
-              "id": "iklim",
-              "en": "climate"
+              "id": "industri",
+              "en": "industry"
             }
           ],
           "answer": 0,
-          "key": "review-443-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["mokuzou"],
-          "jp": "木造",
-          "choices": [
-            {
-              "id": "bangunan kayu",
-              "en": "wooden (building)"
-            },
-            {
-              "id": "kalori",
-              "en": "calories"
-            },
-            {
-              "id": "asal-asalan",
-              "en": "careless, random"
-            }
-          ],
-          "answer": 0,
-          "key": "review-448-l02"
+          "key": "review-428-l03"
         }
       ],
       "sessions": [
@@ -3164,19 +2915,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-listen",
             "rev-match-1",
-            "review-442-l04",
-            "review-449-l06",
+            "review-427-l04",
+            "review-429-l02",
+            "review-434-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-444-l02",
-            "review-446-l04",
+            "review-431-l04",
+            "review-433-l02",
             "rev-write-a2",
-            "review-453-l06",
+            "review-438-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-443-l03",
-            "review-448-l02"
+            "review-428-l03"
           ]
         }
       ]

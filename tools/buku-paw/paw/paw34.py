@@ -56,8 +56,8 @@ BOOK = Book(
         'intro': 'Rina dan Tanaka saling bertukar kabar tentang apa yang sedang dilakukan di rumah masing-masing.',
         'lines': [
             ('Rina', '今雨が降っています'),
-            ('Rina', '今てがみを書いています'),
             ('Tanaka', '今昼ご飯を食べています'),
+            ('Rina', '今てがみを書いています'),
             ('Tanaka', 'はははお茶を飲んでいます'),
             ('Tanaka', 'おとうとは部屋でまんがを読んでいます'),
         ],

@@ -27,8 +27,8 @@
       "key": "chounin",
       "jp": "ちょうにん",
       "meaning": {
-        "id": "warga kota",
-        "en": "townspeople"
+        "id": "warga kota (zaman Edo)",
+        "en": "townspeople (Edo era)"
       },
       "spellings": ["町人"]
     },
@@ -40,6 +40,24 @@
         "en": "tradition"
       },
       "spellings": ["伝統"]
+    },
+    {
+      "key": "rekishiteki",
+      "jp": "れきしてき",
+      "meaning": {
+        "id": "bersejarah",
+        "en": "historical"
+      },
+      "spellings": ["歴史的"]
+    },
+    {
+      "key": "kokusaiteki",
+      "jp": "こくさいてき",
+      "meaning": {
+        "id": "bersifat internasional",
+        "en": "international"
+      },
+      "spellings": ["国際的"]
     },
     {
       "key": "kanko",
@@ -58,6 +76,50 @@
         "en": "is pulling"
       },
       "spellings": ["引いている"]
+    },
+    {
+      "key": "chuumoku",
+      "jp": "ちゅうもく",
+      "meaning": {
+        "id": "perhatian publik, sorotan",
+        "en": "attention, notice"
+      },
+      "spellings": ["注目"]
+    },
+    {
+      "key": "koufun",
+      "jp": "こうふん",
+      "meaning": {
+        "id": "bersemangat, heboh",
+        "en": "excitement"
+      },
+      "spellings": ["興奮"]
+    },
+    {
+      "key": "yutaka",
+      "jp": "ゆたか",
+      "meaning": {
+        "id": "kaya, melimpah",
+        "en": "abundant, rich"
+      },
+      "spellings": ["豊か"]
+    },
+    {
+      "key": "muchuu",
+      "jp": "むちゅう",
+      "meaning": {
+        "id": "asyik, larut",
+        "en": "absorbed in"
+      },
+      "spellings": ["夢中"]
+    },
+    {
+      "key": "zuibun",
+      "jp": "ずいぶん",
+      "meaning": {
+        "id": "sangat, lumayan banyak",
+        "en": "considerably"
+      }
     }
   ],
   "carriers": [
@@ -120,7 +182,10 @@
           "words": ["gionmatsuri", "yamaboko"]
         },
         {
-          "words": ["chounin", "dentou"]
+          "words": ["chounin", "dentou", "rekishiteki"]
+        },
+        {
+          "words": ["kokusaiteki"]
         },
         {
           "pattern": "bakari-de-naku",
@@ -187,19 +252,19 @@
           "kind": "write",
           "target": "bakari-de-naku",
           "prompt": {
-            "id": "Katakan: bukan hanya warga kota, wisatawan juga bisa ikut.",
-            "en": "Say: not only townspeople but tourists can take part too."
+            "id": "Katakan: bukan hanya warga setempat, wisatawan juga bisa ikut.",
+            "en": "Say: not only local residents but tourists can take part too."
           },
           "accept": [
-            "^(?:ちょうにん|町人)ばかりでなく(?:かんこうきゃく|観光客)も(?:さんかできます|参加できます)$"
+            "^(?:じゅうみん|住民)ばかりでなく(?:かんこうきゃく|観光客)も(?:さんかできます|参加できます)$"
           ],
-          "example": "町人ばかりでなく観光客も参加できます",
-          "words": ["chounin", "kankoukyaku", "sanka-dekimasu"]
+          "example": "住民ばかりでなく観光客も参加できます",
+          "words": ["juumin", "kankoukyaku", "sanka-dekimasu"]
         },
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["gionmatsuri", "yamaboko", "chounin", "dentou"]
+          "words": ["gionmatsuri", "yamaboko", "chounin", "dentou", "rekishiteki", "kokusaiteki"]
         },
         {
           "kind": "drill",
@@ -216,8 +281,8 @@
               "en": "festival float"
             },
             {
-              "id": "kurang tidur",
-              "en": "lack of sleep"
+              "id": "segar, plong",
+              "en": "refreshed"
             }
           ],
           "answer": 0,
@@ -238,39 +303,29 @@
               "en": "Gion Festival"
             },
             {
-              "id": "leher",
-              "en": "neck"
+              "id": "menderita, sesak",
+              "en": "painful, hard"
             }
           ],
           "answer": 0,
           "key": "one-03-l02"
         },
         {
-          "key": "one-05-l05",
-          "kind": "match",
-          "words": ["kanshin", "hazukashii", "kouzui", "tsukaregimi"]
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tsukaregimi"],
+          "meaning": {
+            "id": "agak capek",
+            "en": "a bit tired"
+          },
+          "choices": ["疲れ気味", "やまぼこ", "ぎおんまつり"],
+          "answer": 0,
+          "key": "one-05-l04"
         },
         {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tsukaregimi"],
-          "jp": "疲れ気味",
-          "choices": [
-            {
-              "id": "agak capek",
-              "en": "a bit tired"
-            },
-            {
-              "id": "kereta hias festival",
-              "en": "festival float"
-            },
-            {
-              "id": "Gion Matsuri",
-              "en": "Gion Festival"
-            }
-          ],
-          "answer": 0,
-          "key": "one-13-l03"
+          "key": "one-06-l05",
+          "kind": "match",
+          "words": ["yudan", "shinchou", "hoken", "tsukaregimi"]
         },
         {
           "kind": "drill",
@@ -285,7 +340,51 @@
           "after": "頭が痛いです",
           "choices": ["のせいか", "のついでに", "のとおりに"],
           "answer": 0,
-          "key": "one-12-l09"
+          "key": "one-13-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yamaboko"],
+          "jp": "やまぼこ",
+          "choices": [
+            {
+              "id": "kereta hias festival",
+              "en": "festival float"
+            },
+            {
+              "id": "Gion Matsuri",
+              "en": "Gion Festival"
+            },
+            {
+              "id": "menderita, sesak",
+              "en": "painful, hard"
+            }
+          ],
+          "answer": 0,
+          "key": "one-09-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["gionmatsuri", "kyoto", "japan", "famous"],
+          "trains": "bakari-de-naku",
+          "meaning": {
+            "id": "Gion Matsuri terkenal bukan hanya di Kyoto, tapi juga di Jepang.",
+            "en": "The Gion Festival is famous not only in Kyoto but across Japan."
+          },
+          "tokens": [
+            "ぎおんまつり",
+            "は",
+            "京都",
+            "ばかりでなく",
+            "にほん",
+            "でも",
+            "有名",
+            "です"
+          ],
+          "distractors": ["やまぼこ"],
+          "key": "one-02-l06"
         },
         {
           "kind": "drill",
@@ -302,40 +401,27 @@
               "en": "festival float"
             },
             {
-              "id": "kurang tidur",
-              "en": "lack of sleep"
+              "id": "segar, plong",
+              "en": "refreshed"
             }
           ],
           "answer": 0,
-          "key": "one-09-l02"
+          "key": "one-10-l02"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["odoroita", "ozashiki", "maiko", "iru-masu"],
+          "words": ["odoroita", "ozashiki", "maiko"],
           "trains": "koto-ni",
           "meaning": {
             "id": "Yang bikin kaget, ada maiko di ruang tatami tamu.",
-            "en": "To my surprise, there is a maiko in the tatami room."
+            "en": "To my surprise, there was a maiko in the tatami room."
           },
           "before": "おどろいた",
-          "after": "おざしきにまいこがいます",
+          "after": "おざしきにまいこがいました",
           "choices": ["ことに", "たびに", "ものに"],
           "answer": 0,
-          "key": "one-17-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["work-n", "ookute", "tsukaregimi"],
-          "trains": "gimi",
-          "meaning": {
-            "id": "Kerjaannya banyak, jadi agak capek.",
-            "en": "I've got a lot of work, so I'm a bit tired."
-          },
-          "tokens": ["仕事", "が", "多くて", "疲れ気味", "です"],
-          "distractors": ["やまぼこ"],
-          "key": "one-06-l06"
+          "key": "one-18-l09"
         },
         {
           "kind": "drill",
@@ -344,20 +430,20 @@
           "jp": "町人",
           "choices": [
             {
-              "id": "warga kota",
-              "en": "townspeople"
+              "id": "warga kota (zaman Edo)",
+              "en": "townspeople (Edo era)"
             },
             {
-              "id": "tradisi",
-              "en": "tradition"
+              "id": "bersejarah",
+              "en": "historical"
             },
             {
-              "id": "Gion Matsuri",
-              "en": "Gion Festival"
+              "id": "kereta hias festival",
+              "en": "festival float"
             }
           ],
           "answer": 0,
-          "key": "one-31-l03"
+          "key": "one-29-l03"
         },
         {
           "kind": "drill",
@@ -370,16 +456,38 @@
               "en": "tradition"
             },
             {
-              "id": "warga kota",
-              "en": "townspeople"
+              "id": "bersejarah",
+              "en": "historical"
             },
             {
-              "id": "Gion Matsuri",
-              "en": "Gion Festival"
+              "id": "kereta hias festival",
+              "en": "festival float"
             }
           ],
           "answer": 0,
-          "key": "one-32-l02"
+          "key": "one-31-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["rekishiteki"],
+          "jp": "れきしてき",
+          "choices": [
+            {
+              "id": "bersejarah",
+              "en": "historical"
+            },
+            {
+              "id": "tradisi",
+              "en": "tradition"
+            },
+            {
+              "id": "cukup, memadai",
+              "en": "sufficient, enough"
+            }
+          ],
+          "answer": 0,
+          "key": "one-33-l03"
         },
         {
           "kind": "drill",
@@ -389,37 +497,34 @@
             "id": "Gion Matsuri",
             "en": "Gion Festival"
           },
-          "choices": ["ぎおんまつり", "伝統", "やまぼこ"],
+          "choices": ["ぎおんまつり", "れきしてき", "町人"],
           "answer": 0,
-          "key": "one-47-l04"
+          "key": "one-48-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["nebusoku", "head", "painful"],
-          "trains": "sei-ka",
+          "words": ["work-n", "ookute", "tsukaregimi"],
+          "trains": "gimi",
           "meaning": {
-            "id": "Mungkin karena kurang tidur, kepala saya sakit.",
-            "en": "Maybe from lack of sleep, I have a headache."
+            "id": "Kerjaannya banyak, jadi agak capek.",
+            "en": "I've got a lot of work, so I'm a bit tired."
           },
-          "tokens": ["寝不足", "のせいか", "頭", "が", "痛い", "です"],
+          "tokens": ["仕事", "が", "多くて", "疲れ気味", "です"],
           "distractors": ["やまぼこ"],
-          "key": "one-33-l06"
+          "key": "one-35-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["expensive", "delicious"],
-          "trains": "kara-to-itte",
+          "type": "L04",
+          "words": ["chounin"],
           "meaning": {
-            "id": "Hanya karena mahal, bukan berarti enak.",
-            "en": "Just because it's expensive doesn't mean it's good."
+            "id": "warga kota (zaman Edo)",
+            "en": "townspeople (Edo era)"
           },
-          "before": "高い",
-          "after": "おいしいわけではありません",
-          "choices": ["からといって", "ついでに", "ように"],
+          "choices": ["町人", "れきしてき", "やまぼこ"],
           "answer": 0,
-          "key": "one-46-l09"
+          "key": "one-30-l04"
         },
         {
           "kind": "drill",
@@ -437,47 +542,44 @@
               "en": "festival float"
             }
           ],
-          "key": "one-34-l06j"
+          "key": "one-36-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yamaboko"],
+          "words": ["dentou"],
           "meaning": {
-            "id": "kereta hias festival",
-            "en": "festival float"
+            "id": "tradisi",
+            "en": "tradition"
           },
-          "choices": ["やまぼこ", "伝統", "歯"],
+          "choices": ["伝統", "れきしてき", "やまぼこ"],
           "answer": 0,
-          "key": "one-50-l04"
+          "key": "one-32-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["work-n", "okuregimi"],
-          "trains": "gimi",
+          "words": ["nebusoku", "head", "painful"],
+          "trains": "sei-ka",
           "meaning": {
-            "id": "Pekerjaannya agak terlambat.",
-            "en": "Work is running a bit behind."
+            "id": "Mungkin karena kurang tidur, kepala saya sakit.",
+            "en": "Maybe from lack of sleep, I have a headache."
           },
-          "tokens": ["仕事", "が", "遅れ気味", "です"],
+          "tokens": ["寝不足", "のせいか", "頭", "が", "痛い", "です"],
           "distractors": ["やまぼこ"],
-          "key": "one-35-l06"
+          "key": "one-37-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["famous", "shop", "delicious"],
-          "trains": "towa-kagiranai",
+          "type": "L04",
+          "words": ["rekishiteki"],
           "meaning": {
-            "id": "Toko terkenal belum tentu enak.",
-            "en": "A famous shop isn't necessarily good."
+            "id": "bersejarah",
+            "en": "historical"
           },
-          "before": "有名な店がおいしい",
-          "after": "かぎりません",
-          "choices": ["とは", "わけは", "ものは"],
+          "choices": ["れきしてき", "伝統", "じゅうぶん"],
           "answer": 0,
-          "key": "one-49-l09"
+          "key": "one-34-l04"
         },
         {
           "kind": "drill",
@@ -495,29 +597,100 @@
               "en": "everyone"
             }
           ],
-          "key": "one-36-l06j"
+          "key": "one-38-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yamaboko"],
+          "meaning": {
+            "id": "kereta hias festival",
+            "en": "festival float"
+          },
+          "choices": ["やまぼこ", "れきしてき", "ぎおんまつり"],
+          "answer": 0,
+          "key": "one-50-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yamaboko"],
-          "jp": "やまぼこ",
+          "words": ["kokusaiteki"],
+          "jp": "こくさいてき",
           "choices": [
+            {
+              "id": "bersifat internasional",
+              "en": "international"
+            },
+            {
+              "id": "bersejarah",
+              "en": "historical"
+            },
             {
               "id": "kereta hias festival",
               "en": "festival float"
-            },
-            {
-              "id": "tradisi",
-              "en": "tradition"
-            },
-            {
-              "id": "gigi",
-              "en": "tooth"
             }
           ],
           "answer": 0,
-          "key": "one-67-l03"
+          "key": "one-61-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["okuregimi"],
+          "meaning": {
+            "id": "agak terlambat",
+            "en": "running a bit behind"
+          },
+          "choices": ["遅れ気味", "こくさいてき", "やまぼこ"],
+          "answer": 0,
+          "key": "one-82-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tsukaregimi"],
+          "jp": "疲れ気味",
+          "choices": [
+            {
+              "id": "agak capek",
+              "en": "a bit tired"
+            },
+            {
+              "id": "bersifat internasional",
+              "en": "international"
+            },
+            {
+              "id": "bersejarah",
+              "en": "historical"
+            }
+          ],
+          "answer": 0,
+          "key": "one-78-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kokusaiteki"],
+          "meaning": {
+            "id": "bersifat internasional",
+            "en": "international"
+          },
+          "choices": ["こくさいてき", "れきしてき", "やまぼこ"],
+          "answer": 0,
+          "key": "one-77-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["work-n", "okuregimi"],
+          "trains": "gimi",
+          "meaning": {
+            "id": "Pekerjaannya agak terlambat.",
+            "en": "Work is running a bit behind."
+          },
+          "tokens": ["仕事", "が", "遅れ気味", "です"],
+          "distractors": ["やまぼこ"],
+          "key": "one-62-l06"
         },
         {
           "kind": "drill",
@@ -530,19 +703,29 @@
           },
           "tokens": ["甘い", "物", "のせいか", "歯", "が", "痛い", "です"],
           "distractors": ["伝統"],
-          "key": "one-68-l06"
+          "key": "one-64-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
+          "type": "L03",
           "words": ["tsukaregimi"],
-          "meaning": {
-            "id": "agak capek",
-            "en": "a bit tired"
-          },
-          "choices": ["疲れ気味", "伝統", "町人"],
+          "jp": "疲れ気味",
+          "choices": [
+            {
+              "id": "agak capek",
+              "en": "a bit tired"
+            },
+            {
+              "id": "bersifat internasional",
+              "en": "international"
+            },
+            {
+              "id": "bersejarah",
+              "en": "historical"
+            }
+          ],
           "answer": 0,
-          "key": "one-88-l04"
+          "key": "one-76-l03"
         },
         {
           "kind": "drill",
@@ -560,104 +743,7 @@
               "en": "festival float"
             }
           ],
-          "key": "one-69-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["okuregimi"],
-          "jp": "遅れ気味",
-          "choices": [
-            {
-              "id": "agak terlambat",
-              "en": "running a bit behind"
-            },
-            {
-              "id": "tradisi",
-              "en": "tradition"
-            },
-            {
-              "id": "gigi",
-              "en": "tooth"
-            }
-          ],
-          "answer": 0,
-          "key": "one-82-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["wagashi", "like-na", "futorigimi"],
-          "trains": "gimi",
-          "meaning": {
-            "id": "Saya suka kue Jepang, jadi agak gemuk.",
-            "en": "I love Japanese sweets, so I'm putting on a bit of weight."
-          },
-          "tokens": ["和菓子", "が", "好き", "で", "太り気味", "です"],
-          "distractors": ["ぎおんまつり"],
-          "alternatives": [["好き", "で", "和菓子", "が", "太り気味", "です"]],
-          "key": "one-70-l06"
-        },
-        {
-          "key": "one-80-l05",
-          "kind": "match",
-          "words": ["yamaboko", "chounin", "dentou", "tsukaregimi"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["futorigimi"],
-          "jp": "太り気味",
-          "choices": [
-            {
-              "id": "agak gemuk",
-              "en": "putting on weight"
-            },
-            {
-              "id": "tradisi",
-              "en": "tradition"
-            },
-            {
-              "id": "kurang tidur",
-              "en": "lack of sleep"
-            }
-          ],
-          "answer": 0,
-          "key": "one-98-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["dentou"],
-          "meaning": {
-            "id": "tradisi",
-            "en": "tradition"
-          },
-          "choices": ["伝統", "町人", "ぎおんまつり"],
-          "answer": 0,
-          "key": "one-93-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kubi"],
-          "jp": "首",
-          "choices": [
-            {
-              "id": "leher",
-              "en": "neck"
-            },
-            {
-              "id": "tradisi",
-              "en": "tradition"
-            },
-            {
-              "id": "warga kota",
-              "en": "townspeople"
-            }
-          ],
-          "answer": 0,
-          "key": "one-96-l03"
+          "key": "one-63-l06j"
         }
       ],
       "sessions": [
@@ -702,50 +788,55 @@
           "exercises": [
             "one-01-l03",
             "one-03-l02",
-            "one-05-l05",
-            "one-13-l03",
+            "one-05-l04",
+            "one-06-l05",
             "s1-write-1",
-            "one-12-l09",
-            "one-09-l02",
+            "one-13-l09",
+            "one-09-l03",
+            "one-02-l06",
             "s1-write-2",
-            "one-17-l09",
-            "one-06-l06"
+            "one-10-l02",
+            "one-18-l09"
           ]
         },
         {
           "cards": [
             {
-              "words": ["chounin", "dentou"]
+              "words": ["chounin", "dentou", "rekishiteki"]
             }
           ],
           "exercises": [
-            "one-31-l03",
-            "one-32-l02",
-            "s1-match-1",
-            "one-47-l04",
-            "one-33-l06",
-            "one-46-l09",
-            "one-34-l06j",
-            "one-50-l04",
+            "one-29-l03",
+            "one-31-l02",
+            "one-33-l03",
+            "one-48-l04",
             "one-35-l06",
-            "one-49-l09",
+            "one-30-l04",
             "one-36-l06j",
-            "one-67-l03"
+            "one-32-l04",
+            "one-37-l06",
+            "one-34-l04",
+            "one-38-l06j",
+            "one-50-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["kokusaiteki"]
+            }
+          ],
           "exercises": [
-            "one-68-l06",
-            "one-88-l04",
-            "one-69-l06j",
-            "one-82-l03",
+            "one-61-l03",
+            "one-82-l04",
+            "s1-match-1",
+            "one-78-l02",
+            "one-77-l04",
+            "one-62-l06",
             "s1-write-3",
-            "one-70-l06",
-            "one-80-l05",
-            "one-98-l02",
-            "one-93-l04",
-            "one-96-l03"
+            "one-64-l06",
+            "one-76-l03",
+            "one-63-l06j"
           ]
         }
       ]
@@ -759,6 +850,12 @@
       "cards": [
         {
           "words": ["kanko", "hikiteiru"]
+        },
+        {
+          "words": ["chuumoku", "koufun", "yutaka"]
+        },
+        {
+          "words": ["muchuu", "zuibun"]
         },
         {
           "pattern": "wa-mochiron",
@@ -833,6 +930,11 @@
           "words": ["yamaboko", "hikiteiru", "person", "watch-v", "hot-weather"]
         },
         {
+          "key": "s2-match-1",
+          "kind": "match",
+          "words": ["kanko", "hikiteiru", "chuumoku", "koufun"]
+        },
+        {
           "kind": "drill",
           "type": "L03",
           "words": ["kanko"],
@@ -847,12 +949,12 @@
               "en": "is pulling"
             },
             {
-              "id": "kereta hias festival",
-              "en": "festival float"
+              "id": "tradisi",
+              "en": "tradition"
             }
           ],
           "answer": 0,
-          "key": "two-115-l03"
+          "key": "two-103-l03"
         },
         {
           "kind": "drill",
@@ -869,17 +971,89 @@
               "en": "sightseeing"
             },
             {
-              "id": "warga kota",
-              "en": "townspeople"
+              "id": "bersejarah",
+              "en": "historical"
             }
           ],
           "answer": 0,
-          "key": "two-117-l02"
+          "key": "two-105-l02"
         },
         {
-          "key": "two-119-l05",
+          "key": "two-108-l05",
           "kind": "match",
-          "words": ["yamaboko", "chounin", "dentou", "kanko"]
+          "words": ["dentou", "rekishiteki", "kokusaiteki", "kanko"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["chounin"],
+          "jp": "町人",
+          "choices": [
+            {
+              "id": "warga kota (zaman Edo)",
+              "en": "townspeople (Edo era)"
+            },
+            {
+              "id": "sedang menarik",
+              "en": "is pulling"
+            },
+            {
+              "id": "bersifat internasional",
+              "en": "international"
+            }
+          ],
+          "answer": 0,
+          "key": "two-107-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kanko"],
+          "meaning": {
+            "id": "wisata",
+            "en": "sightseeing"
+          },
+          "choices": ["観光", "引いている", "伝統"],
+          "answer": 0,
+          "key": "two-104-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["odoroita", "ozashiki", "maiko"],
+          "trains": "koto-ni",
+          "meaning": {
+            "id": "Yang bikin kaget, ada maiko di ruang tatami tamu.",
+            "en": "To my surprise, there was a maiko in the tatami room."
+          },
+          "tokens": ["おどろいた", "ことに", "おざしき", "に", "まいこ", "がいました"],
+          "distractors": ["伝統"],
+          "key": "two-114-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hikiteiru"],
+          "meaning": {
+            "id": "sedang menarik",
+            "en": "is pulling"
+          },
+          "choices": ["引いている", "観光", "れきしてき"],
+          "answer": 0,
+          "key": "two-106-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["river", "kouzui"],
+          "trains": "osore-ga-aru",
+          "meaning": {
+            "id": "Dikhawatirkan sungainya banjir.",
+            "en": "There is a risk of the river flooding."
+          },
+          "tokens": ["川", "の", "こうずい", "のおそれがあります"],
+          "distractors": ["観光"],
+          "key": "two-118-l06"
         },
         {
           "kind": "drill",
@@ -896,71 +1070,78 @@
               "en": "is pulling"
             },
             {
-              "id": "warga kota",
-              "en": "townspeople"
+              "id": "bersifat internasional",
+              "en": "international"
             }
           ],
           "answer": 0,
-          "key": "two-126-l03"
+          "key": "two-115-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kanko"],
-          "meaning": {
-            "id": "wisata",
-            "en": "sightseeing"
-          },
-          "choices": ["観光", "引いている", "やまぼこ"],
+          "type": "L03",
+          "words": ["chuumoku"],
+          "jp": "注目",
+          "choices": [
+            {
+              "id": "perhatian publik, sorotan",
+              "en": "attention, notice"
+            },
+            {
+              "id": "kaya, melimpah",
+              "en": "abundant, rich"
+            },
+            {
+              "id": "bersejarah",
+              "en": "historical"
+            }
+          ],
           "answer": 0,
-          "key": "two-116-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hikiteiru"],
-          "meaning": {
-            "id": "sedang menarik",
-            "en": "is pulling"
-          },
-          "choices": ["引いている", "観光", "町人"],
-          "answer": 0,
-          "key": "two-118-l04"
+          "key": "two-128-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["chounin"],
-          "jp": "町人",
+          "words": ["koufun"],
+          "jp": "こうふん",
           "choices": [
             {
-              "id": "warga kota",
-              "en": "townspeople"
+              "id": "bersemangat, heboh",
+              "en": "excitement"
             },
             {
-              "id": "sedang menarik",
-              "en": "is pulling"
+              "id": "kaya, melimpah",
+              "en": "abundant, rich"
             },
             {
-              "id": "tradisi",
-              "en": "tradition"
+              "id": "bersejarah",
+              "en": "historical"
             }
           ],
           "answer": 0,
-          "key": "two-127-l02"
+          "key": "two-129-l02"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["river", "kouzui"],
-          "trains": "osore-ga-aru",
-          "meaning": {
-            "id": "Dikhawatirkan sungainya banjir.",
-            "en": "There is a risk of the river flooding."
-          },
-          "tokens": ["川", "の", "こうずい", "のおそれがあります"],
-          "distractors": ["観光"],
-          "key": "two-129-l06"
+          "type": "L03",
+          "words": ["yutaka"],
+          "jp": "ゆたか",
+          "choices": [
+            {
+              "id": "kaya, melimpah",
+              "en": "abundant, rich"
+            },
+            {
+              "id": "bersemangat, heboh",
+              "en": "excitement"
+            },
+            {
+              "id": "bersifat internasional",
+              "en": "international"
+            }
+          ],
+          "answer": 0,
+          "key": "two-130-l03"
         },
         {
           "kind": "drill",
@@ -973,19 +1154,19 @@
           },
           "tokens": ["大人", "はもちろん", "子ども", "も", "好き", "です"],
           "distractors": ["観光"],
-          "key": "two-142-l06"
+          "key": "two-132-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["chounin"],
+          "words": ["chuumoku"],
           "meaning": {
-            "id": "warga kota",
-            "en": "townspeople"
+            "id": "perhatian publik, sorotan",
+            "en": "attention, notice"
           },
-          "choices": ["町人", "引いている", "伝統"],
+          "choices": ["注目", "ゆたか", "れきしてき"],
           "answer": 0,
-          "key": "two-155-l04"
+          "key": "two-145-l04"
         },
         {
           "kind": "drill",
@@ -997,30 +1178,20 @@
             "en": "Embarrassingly, I took the wrong road."
           },
           "tokens": ["恥ずかしい", "ことに", "道", "を", "間違えた", "んです"],
-          "distractors": ["町人"],
-          "key": "two-144-l06"
+          "distractors": ["ゆたか"],
+          "key": "two-134-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["hikiteiru"],
-          "jp": "引いている",
-          "choices": [
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            },
-            {
-              "id": "wisata",
-              "en": "sightseeing"
-            },
-            {
-              "id": "warga kota",
-              "en": "townspeople"
-            }
-          ],
+          "type": "L04",
+          "words": ["yutaka"],
+          "meaning": {
+            "id": "kaya, melimpah",
+            "en": "abundant, rich"
+          },
+          "choices": ["ゆたか", "こうふん", "こくさいてき"],
           "answer": 0,
-          "key": "two-177-l03"
+          "key": "two-131-l04"
         },
         {
           "kind": "drill",
@@ -1038,29 +1209,19 @@
               "en": "sightseeing"
             }
           ],
-          "key": "two-143-l06j"
+          "key": "two-133-l06j"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["kanko"],
-          "jp": "観光",
-          "choices": [
-            {
-              "id": "wisata",
-              "en": "sightseeing"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            },
-            {
-              "id": "kereta hias festival",
-              "en": "festival float"
-            }
-          ],
+          "type": "L04",
+          "words": ["koufun"],
+          "meaning": {
+            "id": "bersemangat, heboh",
+            "en": "excitement"
+          },
+          "choices": ["こうふん", "ゆたか", "れきしてき"],
           "answer": 0,
-          "key": "two-179-l02"
+          "key": "two-147-l04"
         },
         {
           "kind": "drill",
@@ -1074,88 +1235,84 @@
           },
           "decoys": [
             {
-              "id": "kereta hias festival",
-              "en": "festival float"
+              "id": "bersemangat, heboh",
+              "en": "excitement"
             }
           ],
-          "key": "two-145-l06j"
+          "key": "two-135-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["okuregimi"],
+          "words": ["futorigimi"],
           "meaning": {
-            "id": "agak terlambat",
-            "en": "running a bit behind"
+            "id": "agak gemuk",
+            "en": "putting on weight"
           },
-          "choices": ["遅れ気味", "引いている", "やまぼこ"],
+          "choices": ["太り気味", "ゆたか", "こくさいてき"],
           "answer": 0,
-          "key": "two-157-l04"
+          "key": "two-149-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["futorigimi"],
-          "jp": "太り気味",
+          "words": ["muchuu"],
+          "jp": "夢中",
           "choices": [
             {
-              "id": "agak gemuk",
-              "en": "putting on weight"
+              "id": "asyik, larut",
+              "en": "absorbed in"
             },
             {
-              "id": "sedang menarik",
-              "en": "is pulling"
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
             },
             {
-              "id": "Gion Matsuri",
-              "en": "Gion Festival"
+              "id": "kaya, melimpah",
+              "en": "abundant, rich"
             }
           ],
           "answer": 0,
-          "key": "two-182-l03"
+          "key": "two-161-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kanko"],
-          "jp": "観光",
-          "choices": ["観光", "引いている", "やまぼこ"],
+          "words": ["zuibun"],
+          "jp": "ずいぶん",
+          "choices": [
+            {
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
+            },
+            {
+              "id": "asyik, larut",
+              "en": "absorbed in"
+            },
+            {
+              "id": "kaya, melimpah",
+              "en": "abundant, rich"
+            }
+          ],
           "answer": 0,
-          "key": "two-180-l02j"
+          "key": "two-163-l02"
+        },
+        {
+          "key": "two-177-l05",
+          "kind": "match",
+          "words": ["chuumoku", "koufun", "yutaka", "muchuu"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kubi"],
+          "words": ["gaman"],
           "meaning": {
-            "id": "leher",
-            "en": "neck"
+            "id": "sabar, menahan diri",
+            "en": "patience, endurance"
           },
-          "choices": ["首", "引いている", "観光"],
+          "choices": ["がまん", "ずいぶん", "注目"],
           "answer": 0,
-          "key": "two-161-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tsukaregimi"],
-          "jp": "疲れ気味",
-          "choices": [
-            {
-              "id": "agak capek",
-              "en": "a bit tired"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            },
-            {
-              "id": "wisata",
-              "en": "sightseeing"
-            }
-          ],
-          "answer": 0,
-          "key": "two-184-l02"
+          "key": "two-180-l04"
         },
         {
           "kind": "drill",
@@ -1167,61 +1324,21 @@
             "en": "Trains may stop because of the snow."
           },
           "tokens": ["雪", "で", "電車", "が", "止まる", "おそれがあります"],
-          "distractors": ["やまぼこ"],
+          "distractors": ["こうふん"],
           "alternatives": [["電車", "が", "雪", "で", "止まる", "おそれがあります"]],
-          "key": "two-186-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["nebusoku"],
-          "jp": "寝不足",
-          "choices": [
-            {
-              "id": "kurang tidur",
-              "en": "lack of sleep"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            },
-            {
-              "id": "tradisi",
-              "en": "tradition"
-            }
-          ],
-          "answer": 0,
-          "key": "two-199-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["wagashi", "like-na", "futorigimi"],
-          "trains": "gimi",
-          "jp": "和菓子が好きで太り気味です",
-          "meaning": {
-            "id": "Saya suka kue Jepang, jadi agak gemuk.",
-            "en": "I love Japanese sweets, so I'm putting on a bit of weight."
-          },
-          "decoys": [
-            {
-              "id": "wisata",
-              "en": "sightseeing"
-            }
-          ],
-          "key": "two-187-l06j"
+          "key": "two-165-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["futorigimi"],
+          "words": ["muchuu"],
           "meaning": {
-            "id": "agak gemuk",
-            "en": "putting on weight"
+            "id": "asyik, larut",
+            "en": "absorbed in"
           },
-          "choices": ["太り気味", "引いている", "ぎおんまつり"],
+          "choices": ["夢中", "ずいぶん", "ゆたか"],
           "answer": 0,
-          "key": "two-200-l04"
+          "key": "two-162-l04"
         },
         {
           "kind": "drill",
@@ -1233,12 +1350,37 @@
             "en": "Before exams I get so nervous I can't help it."
           },
           "tokens": ["試験", "の", "前", "は", "きんちょう", "してしょうがありません"],
-          "distractors": ["ぎおんまつり"],
-          "key": "two-188-l06"
+          "distractors": ["注目"],
+          "key": "two-166-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L04",
+          "words": ["zuibun"],
+          "meaning": {
+            "id": "sangat, lumayan banyak",
+            "en": "considerably"
+          },
+          "choices": ["ずいぶん", "夢中", "ゆたか"],
+          "answer": 0,
+          "key": "two-164-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["interesting", "warawazuni"],
+          "trains": "zuni-wa-irarenai",
+          "meaning": {
+            "id": "Lucu, jadi saya tidak bisa tidak tertawa.",
+            "en": "It's funny, so I can't help laughing."
+          },
+          "tokens": ["面白い", "から", "笑わずに", "はいられません"],
+          "distractors": ["注目"],
+          "key": "two-167-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["okuregimi"],
           "jp": "遅れ気味",
           "choices": [
@@ -1247,94 +1389,16 @@
               "en": "running a bit behind"
             },
             {
-              "id": "sedang menarik",
-              "en": "is pulling"
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
             },
             {
-              "id": "kereta hias festival",
-              "en": "festival float"
+              "id": "perhatian publik, sorotan",
+              "en": "attention, notice"
             }
           ],
           "answer": 0,
-          "key": "two-201-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ha"],
-          "jp": "歯",
-          "choices": [
-            {
-              "id": "gigi",
-              "en": "tooth"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            },
-            {
-              "id": "Gion Matsuri",
-              "en": "Gion Festival"
-            }
-          ],
-          "answer": 0,
-          "key": "two-203-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nebusoku"],
-          "meaning": {
-            "id": "kurang tidur",
-            "en": "lack of sleep"
-          },
-          "choices": ["寝不足", "引いている", "伝統"],
-          "answer": 0,
-          "key": "two-204-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ozashiki"],
-          "jp": "おざしき",
-          "choices": [
-            {
-              "id": "ruang tatami tamu",
-              "en": "tatami guest room"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            },
-            {
-              "id": "tradisi",
-              "en": "tradition"
-            }
-          ],
-          "answer": 0,
-          "key": "two-209-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kanshin"],
-          "jp": "感心",
-          "choices": [
-            {
-              "id": "kagum",
-              "en": "impressed"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            },
-            {
-              "id": "kereta hias festival",
-              "en": "festival float"
-            }
-          ],
-          "answer": 0,
-          "key": "two-211-l03"
+          "key": "two-179-l03"
         }
       ],
       "sessions": [
@@ -1377,49 +1441,58 @@
             }
           ],
           "exercises": [
-            "two-115-l03",
-            "two-117-l02",
-            "two-119-l05",
-            "two-126-l03",
+            "two-103-l03",
+            "two-105-l02",
+            "two-108-l05",
+            "two-107-l02",
             "s2-write-2",
-            "two-116-l04",
+            "two-104-l04",
+            "two-114-l06",
             "s2-write-3",
-            "two-118-l04",
-            "two-127-l02",
-            "two-129-l06"
+            "two-106-l04",
+            "two-118-l06",
+            "two-115-l03"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["chuumoku", "koufun", "yutaka"]
+            }
+          ],
           "exercises": [
-            "two-142-l06",
-            "two-155-l04",
-            "two-144-l06",
-            "two-177-l03",
-            "two-143-l06j",
-            "two-179-l02",
-            "two-145-l06j",
-            "two-157-l04",
-            "two-182-l03",
-            "two-180-l02j",
-            "two-161-l04",
-            "two-184-l02"
+            "two-128-l03",
+            "two-129-l02",
+            "two-130-l03",
+            "s2-match-1",
+            "two-132-l06",
+            "two-145-l04",
+            "two-134-l06",
+            "two-131-l04",
+            "two-133-l06j",
+            "two-147-l04",
+            "two-135-l06j",
+            "two-149-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["muchuu", "zuibun"]
+            }
+          ],
           "exercises": [
+            "two-161-l03",
+            "two-163-l02",
+            "two-177-l05",
+            "two-180-l04",
             "s2-write-1",
-            "two-186-l06",
-            "two-199-l03",
-            "two-187-l06j",
-            "two-200-l04",
-            "two-188-l06",
-            "two-201-l02",
-            "two-203-l03",
-            "two-204-l04",
-            "two-209-l02",
-            "two-211-l03"
+            "two-165-l06",
+            "two-162-l04",
+            "two-166-l06",
+            "two-164-l04",
+            "two-167-l06",
+            "two-179-l03"
           ]
         }
       ]
@@ -1481,14 +1554,14 @@
           "kind": "write",
           "target": "bakari-de-naku",
           "prompt": {
-            "id": "Katakan: bukan hanya warga kota, wisatawan juga bisa ikut.",
-            "en": "Say: not only townspeople but tourists can take part too."
+            "id": "Katakan: bukan hanya warga setempat, wisatawan juga bisa ikut.",
+            "en": "Say: not only local residents but tourists can take part too."
           },
           "accept": [
-            "^(?:ちょうにん|町人)ばかりでなく(?:かんこうきゃく|観光客)も(?:さんかできます|参加できます)$"
+            "^(?:じゅうみん|住民)ばかりでなく(?:かんこうきゃく|観光客)も(?:さんかできます|参加できます)$"
           ],
-          "example": "町人ばかりでなく観光客も参加できます",
-          "words": ["chounin", "kankoukyaku", "sanka-dekimasu"]
+          "example": "住民ばかりでなく観光客も参加できます",
+          "words": ["juumin", "kankoukyaku", "sanka-dekimasu"]
         },
         {
           "key": "s3-write-b",
@@ -1507,120 +1580,63 @@
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["gionmatsuri", "yamaboko", "chounin", "dentou", "kanko", "hikiteiru"]
+          "words": ["gionmatsuri", "yamaboko", "chounin", "dentou"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["nebusoku"],
-          "jp": "寝不足",
+          "words": ["rekishiteki"],
+          "jp": "れきしてき",
           "choices": [
             {
-              "id": "kurang tidur",
-              "en": "lack of sleep"
+              "id": "bersejarah",
+              "en": "historical"
             },
             {
-              "id": "sedang menarik",
-              "en": "is pulling"
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
             },
             {
-              "id": "tradisi",
-              "en": "tradition"
+              "id": "perhatian publik, sorotan",
+              "en": "attention, notice"
             }
           ],
           "answer": 0,
-          "key": "three-239-l02"
+          "key": "three-205-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ha"],
+          "words": ["tekido"],
           "meaning": {
-            "id": "gigi",
-            "en": "tooth"
+            "id": "secukupnya, sedang",
+            "en": "moderate"
           },
-          "choices": ["歯", "引いている", "ぎおんまつり"],
+          "choices": ["てきど", "ずいぶん", "注目"],
           "answer": 0,
-          "key": "three-263-l04"
+          "key": "three-229-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kanshin"],
-          "jp": "感心",
+          "words": ["kokusaiteki"],
+          "jp": "こくさいてき",
           "choices": [
             {
-              "id": "kagum",
-              "en": "impressed"
+              "id": "bersifat internasional",
+              "en": "international"
             },
             {
-              "id": "sedang menarik",
-              "en": "is pulling"
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
             },
             {
-              "id": "kereta hias festival",
-              "en": "festival float"
+              "id": "bersemangat, heboh",
+              "en": "excitement"
             }
           ],
           "answer": 0,
-          "key": "three-242-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["friend", "iwazuni"],
-          "trains": "zuni-wa-irarenai",
-          "meaning": {
-            "id": "Saya tidak bisa tidak cerita ke teman.",
-            "en": "I can't help telling my friend."
-          },
-          "tokens": ["友達", "に", "言わずに", "はいられません"],
-          "distractors": ["町人"],
-          "key": "three-240-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ozashiki"],
-          "jp": "おざしき",
-          "choices": [
-            {
-              "id": "ruang tatami tamu",
-              "en": "tatami guest room"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            },
-            {
-              "id": "tradisi",
-              "en": "tradition"
-            }
-          ],
-          "answer": 0,
-          "key": "three-238-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hazukashii"],
-          "jp": "恥ずかしい",
-          "choices": [
-            {
-              "id": "malu",
-              "en": "embarrassed"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            },
-            {
-              "id": "tradisi",
-              "en": "tradition"
-            }
-          ],
-          "answer": 0,
-          "key": "three-245-l02"
+          "key": "three-208-l02"
         },
         {
           "kind": "drill",
@@ -1633,66 +1649,41 @@
           },
           "tokens": ["悲しい", "映画", "で", "なかずに", "はいられません"],
           "distractors": ["伝統"],
-          "key": "three-243-l06"
+          "key": "three-206-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ozashiki"],
+          "words": ["ishiki"],
           "meaning": {
-            "id": "ruang tatami tamu",
-            "en": "tatami guest room"
+            "id": "kesadaran",
+            "en": "consciousness, awareness"
           },
-          "choices": ["おざしき", "引いている", "伝統"],
+          "choices": ["いしき", "ずいぶん", "ゆたか"],
           "answer": 0,
-          "key": "three-281-l04"
+          "key": "three-234-l04"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["kouzui"],
-          "jp": "こうずい",
+          "type": "L03",
+          "words": ["hikiteiru"],
+          "jp": "引いている",
           "choices": [
-            {
-              "id": "banjir",
-              "en": "flood"
-            },
             {
               "id": "sedang menarik",
               "en": "is pulling"
             },
             {
-              "id": "kereta hias festival",
-              "en": "festival float"
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
+            },
+            {
+              "id": "kaya, melimpah",
+              "en": "abundant, rich"
             }
           ],
           "answer": 0,
-          "key": "three-299-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["test-n", "kekka", "kininatte"],
-          "trains": "te-shouganai",
-          "meaning": {
-            "id": "Hasil tesnya kepikiran terus.",
-            "en": "I can't stop thinking about the test results."
-          },
-          "tokens": ["テスト", "の", "けっか", "が", "気になって", "しょうがありません"],
-          "distractors": ["伝統"],
-          "key": "three-268-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kanshin"],
-          "meaning": {
-            "id": "kagum",
-            "en": "impressed"
-          },
-          "choices": ["感心", "引いている", "やまぼこ"],
-          "answer": 0,
-          "key": "three-283-l04"
+          "key": "three-204-l03"
         },
         {
           "kind": "drill",
@@ -1704,17 +1695,42 @@
             "en": "That story is obviously a lie."
           },
           "tokens": ["その", "話", "は", "うそ", "にきまっています"],
-          "distractors": ["観光"],
-          "key": "three-269-l06"
+          "distractors": ["れきしてき"],
+          "key": "three-209-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kubi"],
+          "meaning": {
+            "id": "leher",
+            "en": "neck"
+          },
+          "choices": ["首", "ずいぶん", "夢中"],
+          "answer": 0,
+          "key": "three-248-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["gionmatsuri"],
-          "jp": "ぎおんまつり",
-          "choices": ["ぎおんまつり", "引いている", "伝統"],
+          "words": ["kanko"],
+          "jp": "観光",
+          "choices": [
+            {
+              "id": "wisata",
+              "en": "sightseeing"
+            },
+            {
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
+            },
+            {
+              "id": "bersemangat, heboh",
+              "en": "excitement"
+            }
+          ],
           "answer": 0,
-          "key": "three-300-l02j"
+          "key": "three-261-l02"
         },
         {
           "kind": "drill",
@@ -1727,19 +1743,19 @@
           },
           "tokens": ["夜", "の", "山", "は", "怖い", "にきまっています"],
           "distractors": ["町人"],
-          "key": "three-270-l06"
+          "key": "three-235-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hazukashii"],
+          "words": ["nebusoku"],
           "meaning": {
-            "id": "malu",
-            "en": "embarrassed"
+            "id": "kurang tidur",
+            "en": "lack of sleep"
           },
-          "choices": ["恥ずかしい", "引いている", "伝統"],
+          "choices": ["寝不足", "ずいぶん", "ゆたか"],
           "answer": 0,
-          "key": "three-285-l04"
+          "key": "three-250-l04"
         },
         {
           "kind": "drill",
@@ -1752,29 +1768,16 @@
           },
           "tokens": ["この", "道", "は", "前", "にも", "歩いた", "きがします"],
           "distractors": ["町人"],
-          "key": "three-271-l06"
+          "key": "three-236-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kouzui"],
-          "jp": "こうずい",
-          "choices": [
-            {
-              "id": "banjir",
-              "en": "flood"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            },
-            {
-              "id": "kereta hias festival",
-              "en": "festival float"
-            }
-          ],
+          "type": "L02",
+          "words": ["gionmatsuri"],
+          "jp": "ぎおんまつり",
+          "choices": ["ぎおんまつり", "ずいぶん", "ゆたか"],
           "answer": 0,
-          "key": "three-301-l03"
+          "key": "three-262-l02j"
         },
         {
           "kind": "drill",
@@ -1787,19 +1790,19 @@
           },
           "tokens": ["だれ", "かが", "私", "を", "探している", "きがします"],
           "distractors": ["伝統"],
-          "key": "three-306-l06"
+          "key": "three-237-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kouzui"],
+          "words": ["ha"],
           "meaning": {
-            "id": "banjir",
-            "en": "flood"
+            "id": "gigi",
+            "en": "tooth"
           },
-          "choices": ["こうずい", "引いている", "やまぼこ"],
+          "choices": ["歯", "ずいぶん", "引いている"],
           "answer": 0,
-          "key": "three-320-l04"
+          "key": "three-251-l04"
         },
         {
           "kind": "drill",
@@ -1812,120 +1815,180 @@
           },
           "tokens": ["悲しい", "夢", "を", "見た", "きがします"],
           "distractors": ["ぎおんまつり"],
-          "key": "three-307-l06"
+          "key": "three-238-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hazukashii"],
-          "jp": "恥ずかしい",
+          "words": ["koufun"],
+          "jp": "こうふん",
           "choices": [
             {
-              "id": "malu",
-              "en": "embarrassed"
+              "id": "bersemangat, heboh",
+              "en": "excitement"
             },
             {
-              "id": "sedang menarik",
-              "en": "is pulling"
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
             },
             {
-              "id": "tradisi",
-              "en": "tradition"
+              "id": "wisata",
+              "en": "sightseeing"
             }
           ],
           "answer": 0,
-          "key": "three-319-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kinchou"],
-          "jp": "きんちょう",
-          "choices": [
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            },
-            {
-              "id": "tradisi",
-              "en": "tradition"
-            }
-          ],
-          "answer": 0,
-          "key": "three-321-l02"
+          "key": "three-259-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["matcha", "wagashi", "delicious"],
-          "trains": "ni-kimatteiru",
+          "words": ["expensive", "delicious"],
+          "trains": "kara-to-itte",
           "meaning": {
-            "id": "Kue Jepang rasa matcha sudah pasti enak.",
-            "en": "Matcha sweets are delicious, of course."
+            "id": "Hanya karena mahal, bukan berarti enak.",
+            "en": "Just because it's expensive doesn't mean it's good."
           },
-          "tokens": ["まっちゃ", "の", "和菓子", "は", "おいしい", "にきまっています"],
-          "distractors": ["ぎおんまつり"],
-          "key": "three-308-l06"
+          "tokens": ["高い", "からといって", "おいしい", "わけではありません"],
+          "distractors": ["れきしてき"],
+          "key": "three-273-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["uso"],
+          "words": ["kurushii"],
           "meaning": {
-            "id": "bohong",
-            "en": "lie"
+            "id": "menderita, sesak",
+            "en": "painful, hard"
           },
-          "choices": ["うそ", "引いている", "ぎおんまつり"],
+          "choices": ["苦しい", "ずいぶん", "夢中"],
           "answer": 0,
-          "key": "three-328-l04"
+          "key": "three-284-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["torii", "many", "fushimiinari"],
+          "trains": "ni-chigainai",
+          "meaning": {
+            "id": "Banyak gerbang torii, jadi pasti ini Fushimi Inari.",
+            "en": "There are so many torii gates, so this must be Fushimi Inari."
+          },
+          "tokens": ["鳥居", "が", "たくさん", "あるから", "ふしみいなり", "にちがいありません"],
+          "distractors": ["れきしてき"],
+          "key": "three-274-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kowai"],
-          "jp": "怖い",
+          "words": ["futorigimi"],
+          "jp": "太り気味",
           "choices": [
             {
-              "id": "seram, takut",
-              "en": "scary"
+              "id": "agak gemuk",
+              "en": "putting on weight"
+            },
+            {
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
             },
             {
               "id": "sedang menarik",
               "en": "is pulling"
-            },
-            {
-              "id": "kereta hias festival",
-              "en": "festival float"
             }
           ],
           "answer": 0,
-          "key": "three-330-l03"
+          "key": "three-283-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kanashii"],
-          "jp": "悲しい",
+          "words": ["okuregimi"],
+          "jp": "遅れ気味",
           "choices": [
             {
-              "id": "sedih",
-              "en": "sad"
+              "id": "agak terlambat",
+              "en": "running a bit behind"
             },
             {
-              "id": "sedang menarik",
-              "en": "is pulling"
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
             },
             {
-              "id": "kereta hias festival",
-              "en": "festival float"
+              "id": "perhatian publik, sorotan",
+              "en": "attention, notice"
             }
           ],
           "answer": 0,
-          "key": "three-332-l02"
+          "key": "three-285-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kitsune", "picture-n", "shrine"],
+          "trains": "ni-chigainai",
+          "meaning": {
+            "id": "Ada gambar rubah, jadi pasti ini kuil Shinto.",
+            "en": "There's a fox picture, so it must be a shrine."
+          },
+          "tokens": ["きつね", "の", "絵", "があるから", "神社", "にちがいありません"],
+          "distractors": ["ぎおんまつり"],
+          "key": "three-275-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sukkiri"],
+          "meaning": {
+            "id": "segar, plong",
+            "en": "refreshed"
+          },
+          "choices": ["すっきり", "ずいぶん", "夢中"],
+          "answer": 0,
+          "key": "three-287-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["zuibun"],
+          "jp": "ずいぶん",
+          "choices": [
+            {
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
+            },
+            {
+              "id": "asyik, larut",
+              "en": "absorbed in"
+            },
+            {
+              "id": "kaya, melimpah",
+              "en": "abundant, rich"
+            }
+          ],
+          "answer": 0,
+          "key": "three-286-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["chuumoku"],
+          "jp": "注目",
+          "choices": [
+            {
+              "id": "perhatian publik, sorotan",
+              "en": "attention, notice"
+            },
+            {
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
+            },
+            {
+              "id": "wisata",
+              "en": "sightseeing"
+            }
+          ],
+          "answer": 0,
+          "key": "three-288-l02"
         }
       ],
       "sessions": [
@@ -1944,15 +2007,15 @@
           "exercises": [
             "s3-carrier-統",
             "s3-match-1",
-            "three-239-l02",
-            "three-263-l04",
+            "three-205-l02",
+            "three-229-l04",
             "s3-write-b",
             "s3-carrier-観",
-            "three-242-l02",
-            "three-240-l06",
-            "three-238-l03",
-            "three-245-l02",
-            "three-243-l06"
+            "three-208-l02",
+            "three-206-l06",
+            "three-234-l04",
+            "three-204-l03",
+            "three-209-l06"
           ]
         },
         {
@@ -1966,32 +2029,32 @@
           ],
           "exercises": [
             "s3-carrier-段",
-            "three-281-l04",
-            "three-299-l02",
+            "three-248-l04",
+            "three-261-l02",
             "s3-carrier-値",
-            "three-268-l06",
-            "three-283-l04",
-            "three-269-l06",
-            "three-300-l02j",
-            "three-270-l06",
-            "three-285-l04",
-            "three-271-l06",
-            "three-301-l03"
+            "three-235-l06",
+            "three-250-l04",
+            "three-236-l06",
+            "three-262-l02j",
+            "three-237-l06",
+            "three-251-l04",
+            "three-238-l06",
+            "three-259-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-306-l06",
-            "three-320-l04",
-            "three-307-l06",
-            "three-319-l03",
-            "three-321-l02",
+            "three-273-l06",
+            "three-284-l04",
+            "three-274-l06",
+            "three-283-l03",
+            "three-285-l02",
             "s3-write-a",
-            "three-308-l06",
-            "three-328-l04",
-            "three-330-l03",
-            "three-332-l02"
+            "three-275-l06",
+            "three-287-l04",
+            "three-286-l03",
+            "three-288-l02"
           ]
         }
       ]
@@ -2004,92 +2067,6 @@
       },
       "cards": [],
       "exercises": [
-        {
-          "key": "s4-listen-mix",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "bakari-de-naku",
-              "words": ["gionmatsuri", "kyoto", "japan", "famous"],
-              "jp": "ぎおんまつりは京都ばかりでなくにほんでも有名です",
-              "meaning": {
-                "id": "Gion Matsuri terkenal bukan hanya di Kyoto, tapi juga di Jepang.",
-                "en": "The Gion Festival is famous not only in Kyoto but across Japan."
-              }
-            },
-            {
-              "pattern": "wa-mochiron",
-              "words": ["kanko", "benkyou"],
-              "jp": "観光はもちろん勉強にもいいです",
-              "meaning": {
-                "id": "Wisata sudah pasti, belajar pun bagus.",
-                "en": "It's great for sightseeing, of course, and for studying too."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "bakari-de-naku",
-                "words": ["gionmatsuri", "kyoto", "japan", "famous"],
-                "jp": "ぎおんまつりは京都ばかりでなくにほんでも有名です",
-                "meaning": {
-                  "id": "Gion Matsuri terkenal bukan hanya di Kyoto, tapi juga di Jepang.",
-                  "en": "The Gion Festival is famous not only in Kyoto but across Japan."
-                }
-              },
-              {
-                "pattern": "wa-mochiron",
-                "words": ["kanko", "benkyou"],
-                "jp": "観光はもちろん勉強にもいいです",
-                "meaning": {
-                  "id": "Wisata sudah pasti, belajar pun bagus.",
-                  "en": "It's great for sightseeing, of course, and for studying too."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "bakari-de-naku",
-                "words": ["yamaboko", "big", "pretty"],
-                "jp": "やまぼこは大きいばかりでなくきれいです",
-                "meaning": {
-                  "id": "Kereta hiasnya bukan hanya besar, tapi juga indah.",
-                  "en": "The floats are not only big but beautiful."
-                }
-              },
-              {
-                "pattern": "wa-mochiron",
-                "words": ["kanko", "benkyou"],
-                "jp": "観光はもちろん勉強にもいいです",
-                "meaning": {
-                  "id": "Wisata sudah pasti, belajar pun bagus.",
-                  "en": "It's great for sightseeing, of course, and for studying too."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "bakari-de-naku",
-                "words": ["chounin", "kankoukyaku", "sanka-dekimasu"],
-                "jp": "町人ばかりでなく観光客も参加できます",
-                "meaning": {
-                  "id": "Bukan hanya warga kota, wisatawan juga bisa ikut.",
-                  "en": "Not only townspeople but tourists can take part too."
-                }
-              },
-              {
-                "pattern": "bakari-de-naku",
-                "words": ["gionmatsuri", "kyoto", "japan", "famous"],
-                "jp": "ぎおんまつりは京都ばかりでなくにほんでも有名です",
-                "meaning": {
-                  "id": "Gion Matsuri terkenal bukan hanya di Kyoto, tapi juga di Jepang.",
-                  "en": "The Gion Festival is famous not only in Kyoto but across Japan."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "s4-write-a",
           "kind": "write",
@@ -2115,92 +2092,6 @@
           "accept": ["^(?:かんこう|観光)はもちろん(?:べんきょう|勉強)にもいいです$"],
           "example": "観光はもちろん勉強にもいいです",
           "words": ["kanko", "benkyou"]
-        },
-        {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "wa-mochiron",
-              "words": ["adult", "child", "like-na"],
-              "jp": "大人はもちろん子どもも好きです",
-              "meaning": {
-                "id": "Orang dewasa sudah pasti, anak-anak pun suka.",
-                "en": "Adults love it, of course, and kids too."
-              }
-            },
-            {
-              "pattern": "bakari-de-naku",
-              "words": ["yamaboko", "big", "pretty"],
-              "jp": "やまぼこは大きいばかりでなくきれいです",
-              "meaning": {
-                "id": "Kereta hiasnya bukan hanya besar, tapi juga indah.",
-                "en": "The floats are not only big but beautiful."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "wa-mochiron",
-                "words": ["adult", "child", "like-na"],
-                "jp": "大人はもちろん子どもも好きです",
-                "meaning": {
-                  "id": "Orang dewasa sudah pasti, anak-anak pun suka.",
-                  "en": "Adults love it, of course, and kids too."
-                }
-              },
-              {
-                "pattern": "bakari-de-naku",
-                "words": ["yamaboko", "big", "pretty"],
-                "jp": "やまぼこは大きいばかりでなくきれいです",
-                "meaning": {
-                  "id": "Kereta hiasnya bukan hanya besar, tapi juga indah.",
-                  "en": "The floats are not only big but beautiful."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wa-mochiron",
-                "words": ["kanko", "benkyou"],
-                "jp": "観光はもちろん勉強にもいいです",
-                "meaning": {
-                  "id": "Wisata sudah pasti, belajar pun bagus.",
-                  "en": "It's great for sightseeing, of course, and for studying too."
-                }
-              },
-              {
-                "pattern": "bakari-de-naku",
-                "words": ["yamaboko", "big", "pretty"],
-                "jp": "やまぼこは大きいばかりでなくきれいです",
-                "meaning": {
-                  "id": "Kereta hiasnya bukan hanya besar, tapi juga indah.",
-                  "en": "The floats are not only big but beautiful."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wa-mochiron",
-                "words": ["adult", "child", "like-na"],
-                "jp": "大人はもちろん子どもも好きです",
-                "meaning": {
-                  "id": "Orang dewasa sudah pasti, anak-anak pun suka.",
-                  "en": "Adults love it, of course, and kids too."
-                }
-              },
-              {
-                "pattern": "bakari-de-naku",
-                "words": ["chounin", "kankoukyaku", "sanka-dekimasu"],
-                "jp": "町人ばかりでなく観光客も参加できます",
-                "meaning": {
-                  "id": "Bukan hanya warga kota, wisatawan juga bisa ikut.",
-                  "en": "Not only townspeople but tourists can take part too."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "s4-write-a2",
@@ -2229,170 +2120,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["kanko", "hikiteiru", "gionmatsuri"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["expensive", "delicious"],
-          "trains": "kara-to-itte",
-          "meaning": {
-            "id": "Hanya karena mahal, bukan berarti enak.",
-            "en": "Just because it's expensive doesn't mean it's good."
-          },
-          "tokens": ["高い", "からといって", "おいしい", "わけではありません"],
-          "distractors": ["観光"],
-          "key": "four-348-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kinchou"],
-          "jp": "きんちょう",
-          "choices": [
-            {
-              "id": "gugup",
-              "en": "nervousness"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            },
-            {
-              "id": "tradisi",
-              "en": "tradition"
-            }
-          ],
-          "answer": 0,
-          "key": "four-349-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["uso"],
-          "jp": "うそ",
-          "choices": [
-            {
-              "id": "bohong",
-              "en": "lie"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            },
-            {
-              "id": "Gion Matsuri",
-              "en": "Gion Festival"
-            }
-          ],
-          "answer": 0,
-          "key": "four-350-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kowai"],
-          "meaning": {
-            "id": "seram, takut",
-            "en": "scary"
-          },
-          "choices": ["怖い", "引いている", "やまぼこ"],
-          "answer": 0,
-          "key": "four-379-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["torii", "many", "fushimiinari"],
-          "trains": "ni-chigainai",
-          "meaning": {
-            "id": "Banyak gerbang torii, jadi pasti ini Fushimi Inari.",
-            "en": "There are so many torii gates, so this must be Fushimi Inari."
-          },
-          "tokens": ["鳥居", "が", "たくさん", "あるから", "ふしみいなり", "にちがいありません"],
-          "distractors": ["観光"],
-          "key": "four-351-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["uso"],
-          "jp": "うそ",
-          "choices": [
-            {
-              "id": "bohong",
-              "en": "lie"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            },
-            {
-              "id": "Gion Matsuri",
-              "en": "Gion Festival"
-            }
-          ],
-          "answer": 0,
-          "key": "four-352-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kowai"],
-          "jp": "怖い",
-          "choices": [
-            {
-              "id": "seram, takut",
-              "en": "scary"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            },
-            {
-              "id": "kereta hias festival",
-              "en": "festival float"
-            }
-          ],
-          "answer": 0,
-          "key": "four-353-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kinchou"],
-          "meaning": {
-            "id": "gugup",
-            "en": "nervousness"
-          },
-          "choices": ["きんちょう", "引いている", "伝統"],
-          "answer": 0,
-          "key": "four-374-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kitsune", "picture-n", "shrine"],
-          "trains": "ni-chigainai",
-          "meaning": {
-            "id": "Ada gambar rubah, jadi pasti ini kuil Shinto.",
-            "en": "There's a fox picture, so it must be a shrine."
-          },
-          "tokens": ["きつね", "の", "絵", "があるから", "神社", "にちがいありません"],
-          "distractors": ["ぎおんまつり"],
-          "key": "four-380-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kanashii"],
-          "meaning": {
-            "id": "sedih",
-            "en": "sad"
-          },
-          "choices": ["悲しい", "引いている", "やまぼこ"],
-          "answer": 0,
-          "key": "four-381-l04"
+          "words": ["yutaka", "muchuu", "zuibun"]
         },
         {
           "kind": "drill",
@@ -2404,29 +2132,64 @@
             "en": "Just because you're honest doesn't mean you say everything."
           },
           "tokens": ["正直", "だからといって", "何", "でも", "言う", "わけではありません"],
-          "distractors": ["観光"],
-          "key": "four-382-l06"
+          "distractors": ["れきしてき"],
+          "key": "four-310-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["rikai"],
-          "meaning": {
-            "id": "pemahaman",
-            "en": "understanding"
-          },
-          "choices": ["理解", "引いている", "観光"],
+          "type": "L03",
+          "words": ["gaman"],
+          "jp": "がまん",
+          "choices": [
+            {
+              "id": "sabar, menahan diri",
+              "en": "patience, endurance"
+            },
+            {
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
+            },
+            {
+              "id": "perhatian publik, sorotan",
+              "en": "attention, notice"
+            }
+          ],
           "answer": 0,
-          "key": "four-383-l04"
+          "key": "four-311-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yamaboko"],
-          "jp": "やまぼこ",
-          "choices": ["やまぼこ", "引いている", "町人"],
+          "words": ["yutaka"],
+          "jp": "ゆたか",
+          "choices": [
+            {
+              "id": "kaya, melimpah",
+              "en": "abundant, rich"
+            },
+            {
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
+            },
+            {
+              "id": "sedang menarik",
+              "en": "is pulling"
+            }
+          ],
           "answer": 0,
-          "key": "four-400-l02j"
+          "key": "four-312-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["juubun"],
+          "meaning": {
+            "id": "cukup, memadai",
+            "en": "sufficient, enough"
+          },
+          "choices": ["じゅうぶん", "ずいぶん", "ゆたか"],
+          "answer": 0,
+          "key": "four-334-l04"
         },
         {
           "kind": "drill",
@@ -2438,20 +2201,195 @@
             "en": "I must have taken the wrong road."
           },
           "tokens": ["道", "を", "間違えた", "にちがいありません"],
-          "distractors": ["観光"],
-          "key": "four-384-l06"
+          "distractors": ["れきしてき"],
+          "key": "four-313-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tekido"],
+          "jp": "てきど",
+          "choices": [
+            {
+              "id": "secukupnya, sedang",
+              "en": "moderate"
+            },
+            {
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
+            },
+            {
+              "id": "perhatian publik, sorotan",
+              "en": "attention, notice"
+            }
+          ],
+          "answer": 0,
+          "key": "four-314-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["muchuu"],
+          "jp": "夢中",
+          "choices": [
+            {
+              "id": "asyik, larut",
+              "en": "absorbed in"
+            },
+            {
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
+            },
+            {
+              "id": "kaya, melimpah",
+              "en": "abundant, rich"
+            }
+          ],
+          "answer": 0,
+          "key": "four-315-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shoujiki"],
+          "words": ["ozashiki"],
           "meaning": {
-            "id": "jujur",
-            "en": "honest"
+            "id": "ruang tatami tamu",
+            "en": "tatami guest room"
           },
-          "choices": ["正直", "引いている", "町人"],
+          "choices": ["おざしき", "ずいぶん", "ゆたか"],
           "answer": 0,
-          "key": "four-385-l04"
+          "key": "four-338-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kyoto", "person", "minna", "kyoukotoba", "speak-v"],
+          "trains": "towa-kagiranai",
+          "meaning": {
+            "id": "Belum tentu semua orang Kyoto bicara dialek Kyoto.",
+            "en": "Not everyone in Kyoto speaks the Kyoto dialect."
+          },
+          "tokens": ["京都", "の", "人", "が", "皆", "京ことば", "を", "話す", "とはかぎりません"],
+          "distractors": ["町人"],
+          "alternatives": [
+            ["皆", "京ことば", "を", "京都", "の", "人", "が", "話す", "とはかぎりません"]
+          ],
+          "key": "four-342-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kanshin"],
+          "meaning": {
+            "id": "kagum",
+            "en": "impressed"
+          },
+          "choices": ["感心", "ずいぶん", "注目"],
+          "answer": 0,
+          "key": "four-343-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["futorigimi"],
+          "jp": "太り気味",
+          "choices": [
+            {
+              "id": "agak gemuk",
+              "en": "putting on weight"
+            },
+            {
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
+            },
+            {
+              "id": "sedang menarik",
+              "en": "is pulling"
+            }
+          ],
+          "answer": 0,
+          "key": "four-358-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["famous", "shop", "delicious"],
+          "trains": "towa-kagiranai",
+          "meaning": {
+            "id": "Toko terkenal belum tentu enak.",
+            "en": "A famous shop isn't necessarily good."
+          },
+          "tokens": ["有名", "な", "店", "が", "おいしい", "とはかぎりません"],
+          "distractors": ["ぎおんまつり"],
+          "key": "four-344-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hazukashii"],
+          "meaning": {
+            "id": "malu",
+            "en": "embarrassed"
+          },
+          "choices": ["恥ずかしい", "ずいぶん", "ゆたか"],
+          "answer": 0,
+          "key": "four-345-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yamaboko"],
+          "jp": "やまぼこ",
+          "choices": ["やまぼこ", "ずいぶん", "こうふん"],
+          "answer": 0,
+          "key": "four-359-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kyoukotoba", "hougen", "bunka"],
+          "trains": "to-iu-yori",
+          "meaning": {
+            "id": "Dialek Kyoto itu lebih tepatnya budaya, bukan sekadar dialek.",
+            "en": "The Kyoto dialect is more a culture than a dialect."
+          },
+          "tokens": ["京ことば", "は", "方言", "というより", "文化", "です"],
+          "distractors": ["ぎおんまつり"],
+          "key": "four-346-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yorokobi"],
+          "meaning": {
+            "id": "kegembiraan",
+            "en": "joy"
+          },
+          "choices": ["喜び", "ずいぶん", "こうふん"],
+          "answer": 0,
+          "key": "four-347-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ishiki"],
+          "jp": "いしき",
+          "choices": [
+            {
+              "id": "kesadaran",
+              "en": "consciousness, awareness"
+            },
+            {
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
+            },
+            {
+              "id": "kaya, melimpah",
+              "en": "abundant, rich"
+            }
+          ],
+          "answer": 0,
+          "key": "four-356-l03"
         }
       ],
       "sessions": [
@@ -2460,31 +2398,31 @@
           "exercises": [
             "s4-write-a",
             "s4-match-1",
-            "four-348-l06",
-            "four-349-l03",
-            "four-350-l02",
-            "four-379-l04",
+            "four-310-l06",
+            "four-311-l03",
+            "four-312-l02",
+            "four-334-l04",
             "s4-write-a2",
-            "four-351-l06",
-            "four-352-l03",
+            "four-313-l06",
+            "four-314-l03",
             "s4-write-b2",
-            "four-353-l02",
-            "four-374-l04"
+            "four-315-l02",
+            "four-338-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
             "s4-write-b",
-            "four-380-l06",
-            "four-381-l04",
-            "four-382-l06",
-            "four-383-l04",
-            "four-400-l02j",
-            "s4-read-mix",
-            "four-384-l06",
-            "four-385-l04"
+            "four-342-l06",
+            "four-343-l04",
+            "four-358-l02",
+            "four-344-l06",
+            "four-345-l04",
+            "four-359-l02j",
+            "four-346-l06",
+            "four-347-l04",
+            "four-356-l03"
           ]
         }
       ]
@@ -2536,222 +2474,151 @@
           "words": ["yamaboko", "hikiteiru", "person", "watch-v", "hot-weather"]
         },
         {
-          "key": "palm-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "bakari-de-naku",
-              "words": ["gionmatsuri", "kyoto", "japan", "famous"],
-              "jp": "ぎおんまつりは京都ばかりでなくにほんでも有名です",
-              "meaning": {
-                "id": "Gion Matsuri terkenal bukan hanya di Kyoto, tapi juga di Jepang.",
-                "en": "The Gion Festival is famous not only in Kyoto but across Japan."
-              }
-            },
-            {
-              "pattern": "wa-mochiron",
-              "words": ["adult", "child", "like-na"],
-              "jp": "大人はもちろん子どもも好きです",
-              "meaning": {
-                "id": "Orang dewasa sudah pasti, anak-anak pun suka.",
-                "en": "Adults love it, of course, and kids too."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "bakari-de-naku",
-                "words": ["gionmatsuri", "kyoto", "japan", "famous"],
-                "jp": "ぎおんまつりは京都ばかりでなくにほんでも有名です",
-                "meaning": {
-                  "id": "Gion Matsuri terkenal bukan hanya di Kyoto, tapi juga di Jepang.",
-                  "en": "The Gion Festival is famous not only in Kyoto but across Japan."
-                }
-              },
-              {
-                "pattern": "wa-mochiron",
-                "words": ["adult", "child", "like-na"],
-                "jp": "大人はもちろん子どもも好きです",
-                "meaning": {
-                  "id": "Orang dewasa sudah pasti, anak-anak pun suka.",
-                  "en": "Adults love it, of course, and kids too."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wa-mochiron",
-                "words": ["kanko", "benkyou"],
-                "jp": "観光はもちろん勉強にもいいです",
-                "meaning": {
-                  "id": "Wisata sudah pasti, belajar pun bagus.",
-                  "en": "It's great for sightseeing, of course, and for studying too."
-                }
-              },
-              {
-                "pattern": "wa-mochiron",
-                "words": ["adult", "child", "like-na"],
-                "jp": "大人はもちろん子どもも好きです",
-                "meaning": {
-                  "id": "Orang dewasa sudah pasti, anak-anak pun suka.",
-                  "en": "Adults love it, of course, and kids too."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "bakari-de-naku",
-                "words": ["yamaboko", "big", "pretty"],
-                "jp": "やまぼこは大きいばかりでなくきれいです",
-                "meaning": {
-                  "id": "Kereta hiasnya bukan hanya besar, tapi juga indah.",
-                  "en": "The floats are not only big but beautiful."
-                }
-              },
-              {
-                "pattern": "bakari-de-naku",
-                "words": ["gionmatsuri", "kyoto", "japan", "famous"],
-                "jp": "ぎおんまつりは京都ばかりでなくにほんでも有名です",
-                "meaning": {
-                  "id": "Gion Matsuri terkenal bukan hanya di Kyoto, tapi juga di Jepang.",
-                  "en": "The Gion Festival is famous not only in Kyoto but across Japan."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "kind": "drill",
           "type": "L06",
-          "words": ["hantai", "dislike-na"],
-          "trains": "kara-to-itte",
+          "words": ["erai", "person", "kind-na"],
+          "trains": "towa-kagiranai",
           "meaning": {
-            "id": "Hanya karena menentang, bukan berarti benci.",
-            "en": "Just because I disagree doesn't mean I dislike it."
+            "id": "Orang berkedudukan tinggi belum tentu baik hati.",
+            "en": "Important people aren't always kind."
           },
-          "tokens": ["反対", "だからといって", "きらい", "なわけではありません"],
-          "distractors": ["町人"],
-          "key": "palm-409-l06"
+          "tokens": ["偉い", "人", "が", "親切", "とはかぎりません"],
+          "distractors": ["ぎおんまつり"],
+          "key": "palm-377-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kanashii"],
-          "jp": "悲しい",
+          "words": ["kubi"],
+          "jp": "首",
           "choices": [
             {
-              "id": "sedih",
-              "en": "sad"
+              "id": "leher",
+              "en": "neck"
             },
             {
-              "id": "sedang menarik",
-              "en": "is pulling"
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
             },
             {
-              "id": "kereta hias festival",
-              "en": "festival float"
+              "id": "asyik, larut",
+              "en": "absorbed in"
             }
           ],
           "answer": 0,
-          "key": "palm-416-l03"
+          "key": "palm-379-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hantai"],
+          "words": ["shinjou"],
           "meaning": {
-            "id": "menentang, berlawanan",
-            "en": "opposed"
+            "id": "isi hati",
+            "en": "inner feeling"
           },
-          "choices": ["反対", "引いている", "やまぼこ"],
+          "choices": ["心情", "ずいぶん", "こうふん"],
           "answer": 0,
-          "key": "palm-417-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kyoto", "person", "minna", "kyoukotoba", "speak-v"],
-          "trains": "towa-kagiranai",
-          "meaning": {
-            "id": "Belum tentu semua orang Kyoto bicara dialek Kyoto.",
-            "en": "Not everyone in Kyoto speaks the Kyoto dialect."
-          },
-          "tokens": ["京都", "の", "人", "が", "皆", "京ことば", "を", "話す", "とはかぎりません"],
-          "distractors": ["町人"],
-          "alternatives": [
-            ["皆", "京ことば", "を", "京都", "の", "人", "が", "話す", "とはかぎりません"]
-          ],
-          "key": "palm-410-l06"
+          "key": "palm-380-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["rikai"],
-          "jp": "理解",
+          "words": ["gaman"],
+          "jp": "がまん",
           "choices": [
             {
-              "id": "pemahaman",
-              "en": "understanding"
+              "id": "sabar, menahan diri",
+              "en": "patience, endurance"
             },
             {
-              "id": "sedang menarik",
-              "en": "is pulling"
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
             },
             {
-              "id": "wisata",
-              "en": "sightseeing"
+              "id": "perhatian publik, sorotan",
+              "en": "attention, notice"
             }
           ],
           "answer": 0,
-          "key": "palm-418-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["fushimiinari"],
-          "meaning": {
-            "id": "Fushimi Inari",
-            "en": "Fushimi Inari"
-          },
-          "choices": ["ふしみいなり", "引いている", "伝統"],
-          "answer": 0,
-          "key": "palm-421-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shoujiki"],
-          "jp": "正直",
-          "choices": [
-            {
-              "id": "jujur",
-              "en": "honest"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            },
-            {
-              "id": "warga kota",
-              "en": "townspeople"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-424-l03"
+          "key": "palm-381-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["famous", "shop", "delicious"],
-          "trains": "towa-kagiranai",
+          "words": ["kare", "friend", "family"],
+          "trains": "to-iu-yori",
           "meaning": {
-            "id": "Toko terkenal belum tentu enak.",
-            "en": "A famous shop isn't necessarily good."
+            "id": "Dia lebih tepatnya keluarga, bukan teman.",
+            "en": "He's more family than a friend."
           },
-          "tokens": ["有名", "な", "店", "が", "おいしい", "とはかぎりません"],
+          "tokens": ["彼", "は", "友達", "というより", "かぞく", "です"],
           "distractors": ["ぎおんまつり"],
-          "key": "palm-411-l06"
+          "key": "palm-378-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["chounin"],
+          "jp": "町人",
+          "choices": ["町人", "ずいぶん", "ゆたか"],
+          "answer": 0,
+          "key": "palm-382-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["nebusoku"],
+          "jp": "寝不足",
+          "choices": [
+            {
+              "id": "kurang tidur",
+              "en": "lack of sleep"
+            },
+            {
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
+            },
+            {
+              "id": "kaya, melimpah",
+              "en": "abundant, rich"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-383-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kouzui"],
+          "meaning": {
+            "id": "banjir",
+            "en": "flood"
+          },
+          "choices": ["こうずい", "ずいぶん", "注目"],
+          "answer": 0,
+          "key": "palm-384-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tekido"],
+          "jp": "てきど",
+          "choices": [
+            {
+              "id": "secukupnya, sedang",
+              "en": "moderate"
+            },
+            {
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
+            },
+            {
+              "id": "perhatian publik, sorotan",
+              "en": "attention, notice"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-385-l02"
         }
       ],
       "sessions": [
@@ -2759,17 +2626,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-409-l06",
-            "palm-416-l03",
-            "palm-417-l04",
+            "palm-377-l06",
+            "palm-379-l03",
+            "palm-380-l04",
+            "palm-381-l02",
             "palm-write-b",
-            "palm-410-l06",
-            "palm-418-l02",
-            "palm-421-l04",
+            "palm-378-l06",
+            "palm-382-l02j",
+            "palm-383-l03",
             "palm-write-b2",
-            "palm-424-l03",
-            "palm-411-l06"
+            "palm-384-l04",
+            "palm-385-l02"
           ]
         }
       ]
@@ -2787,14 +2654,14 @@
           "kind": "write",
           "target": "bakari-de-naku",
           "prompt": {
-            "id": "Katakan: bukan hanya warga kota, wisatawan juga bisa ikut.",
-            "en": "Say: not only townspeople but tourists can take part too."
+            "id": "Katakan: bukan hanya warga setempat, wisatawan juga bisa ikut.",
+            "en": "Say: not only local residents but tourists can take part too."
           },
           "accept": [
-            "^(?:ちょうにん|町人)ばかりでなく(?:かんこうきゃく|観光客)も(?:さんかできます|参加できます)$"
+            "^(?:じゅうみん|住民)ばかりでなく(?:かんこうきゃく|観光客)も(?:さんかできます|参加できます)$"
           ],
-          "example": "町人ばかりでなく観光客も参加できます",
-          "words": ["chounin", "kankoukyaku", "sanka-dekimasu"]
+          "example": "住民ばかりでなく観光客も参加できます",
+          "words": ["juumin", "kankoukyaku", "sanka-dekimasu"]
         },
         {
           "key": "rev-write-b",
@@ -2837,223 +2704,119 @@
           "words": ["kanko", "benkyou"]
         },
         {
-          "key": "rev-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "wa-mochiron",
-              "words": ["kanko", "benkyou"],
-              "jp": "観光はもちろん勉強にもいいです",
-              "meaning": {
-                "id": "Wisata sudah pasti, belajar pun bagus.",
-                "en": "It's great for sightseeing, of course, and for studying too."
-              }
-            },
-            {
-              "pattern": "bakari-de-naku",
-              "words": ["dentou", "new", "bunka", "taisetsu"],
-              "jp": "伝統ばかりでなく新しい文化も大切です",
-              "meaning": {
-                "id": "Bukan hanya tradisi, budaya baru juga penting.",
-                "en": "Not only tradition but new culture matters too."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "wa-mochiron",
-                "words": ["kanko", "benkyou"],
-                "jp": "観光はもちろん勉強にもいいです",
-                "meaning": {
-                  "id": "Wisata sudah pasti, belajar pun bagus.",
-                  "en": "It's great for sightseeing, of course, and for studying too."
-                }
-              },
-              {
-                "pattern": "bakari-de-naku",
-                "words": ["dentou", "new", "bunka", "taisetsu"],
-                "jp": "伝統ばかりでなく新しい文化も大切です",
-                "meaning": {
-                  "id": "Bukan hanya tradisi, budaya baru juga penting.",
-                  "en": "Not only tradition but new culture matters too."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "bakari-de-naku",
-                "words": ["gionmatsuri", "kyoto", "japan", "famous"],
-                "jp": "ぎおんまつりは京都ばかりでなくにほんでも有名です",
-                "meaning": {
-                  "id": "Gion Matsuri terkenal bukan hanya di Kyoto, tapi juga di Jepang.",
-                  "en": "The Gion Festival is famous not only in Kyoto but across Japan."
-                }
-              },
-              {
-                "pattern": "bakari-de-naku",
-                "words": ["dentou", "new", "bunka", "taisetsu"],
-                "jp": "伝統ばかりでなく新しい文化も大切です",
-                "meaning": {
-                  "id": "Bukan hanya tradisi, budaya baru juga penting.",
-                  "en": "Not only tradition but new culture matters too."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wa-mochiron",
-                "words": ["adult", "child", "like-na"],
-                "jp": "大人はもちろん子どもも好きです",
-                "meaning": {
-                  "id": "Orang dewasa sudah pasti, anak-anak pun suka.",
-                  "en": "Adults love it, of course, and kids too."
-                }
-              },
-              {
-                "pattern": "wa-mochiron",
-                "words": ["kanko", "benkyou"],
-                "jp": "観光はもちろん勉強にもいいです",
-                "meaning": {
-                  "id": "Wisata sudah pasti, belajar pun bagus.",
-                  "en": "It's great for sightseeing, of course, and for studying too."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["gionmatsuri", "yamaboko", "chounin", "dentou", "kanko", "hikiteiru"]
+          "words": ["gionmatsuri", "yamaboko", "chounin", "dentou"]
         },
         {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["torii"],
-          "meaning": {
-            "id": "gerbang torii",
-            "en": "torii gate"
-          },
-          "choices": ["鳥居", "引いている", "ぎおんまつり"],
-          "answer": 0,
-          "key": "review-442-l04"
+          "key": "rev-match-2",
+          "kind": "match",
+          "words": ["rekishiteki", "kokusaiteki", "kanko", "hikiteiru"]
         },
         {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["dentou", "new", "bunka", "taisetsu"],
-          "trains": "bakari-de-naku",
-          "meaning": {
-            "id": "Bukan hanya tradisi, budaya baru juga penting.",
-            "en": "Not only tradition but new culture matters too."
-          },
-          "tokens": ["伝統", "ばかりでなく", "新しい", "文化", "も", "大切", "です"],
-          "distractors": ["観光"],
-          "key": "review-445-l06"
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["chuumoku", "koufun", "yutaka", "muchuu", "zuibun"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shoujiki"],
-          "jp": "正直",
+          "words": ["ishiki"],
+          "jp": "いしき",
           "choices": [
             {
-              "id": "jujur",
-              "en": "honest"
+              "id": "kesadaran",
+              "en": "consciousness, awareness"
             },
             {
-              "id": "sedang menarik",
-              "en": "is pulling"
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
             },
             {
-              "id": "warga kota",
-              "en": "townspeople"
+              "id": "kaya, melimpah",
+              "en": "abundant, rich"
             }
           ],
           "answer": 0,
-          "key": "review-444-l02"
+          "key": "review-415-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kitsune"],
-          "meaning": {
-            "id": "rubah",
-            "en": "fox"
-          },
-          "choices": ["きつね", "引いている", "観光"],
+          "type": "L02",
+          "words": ["nebusoku"],
+          "jp": "寝不足",
+          "choices": [
+            {
+              "id": "kurang tidur",
+              "en": "lack of sleep"
+            },
+            {
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
+            },
+            {
+              "id": "kaya, melimpah",
+              "en": "abundant, rich"
+            }
+          ],
           "answer": 0,
-          "key": "review-446-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kyoukotoba", "hougen", "bunka"],
-          "trains": "to-iu-yori",
-          "meaning": {
-            "id": "Dialek Kyoto itu lebih tepatnya budaya, bukan sekadar dialek.",
-            "en": "The Kyoto dialect is more a culture than a dialect."
-          },
-          "tokens": ["京ことば", "は", "方言", "というより", "文化", "です"],
-          "distractors": ["ぎおんまつり"],
-          "key": "review-449-l06"
+          "key": "review-418-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["rikai"],
-          "jp": "理解",
+          "words": ["ha"],
+          "jp": "歯",
           "choices": [
             {
-              "id": "pemahaman",
-              "en": "understanding"
+              "id": "gigi",
+              "en": "tooth"
+            },
+            {
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
             },
             {
               "id": "sedang menarik",
               "en": "is pulling"
-            },
-            {
-              "id": "wisata",
-              "en": "sightseeing"
             }
           ],
           "answer": 0,
-          "key": "review-443-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hantai"],
-          "jp": "反対",
-          "choices": [
-            {
-              "id": "menentang, berlawanan",
-              "en": "opposed"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            },
-            {
-              "id": "kereta hias festival",
-              "en": "festival float"
-            }
-          ],
-          "answer": 0,
-          "key": "review-448-l02"
+          "key": "review-414-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kyoukotoba"],
+          "words": ["yudan"],
           "meaning": {
-            "id": "dialek Kyoto",
-            "en": "Kyoto dialect"
+            "id": "lengah",
+            "en": "carelessness"
           },
-          "choices": ["京ことば", "引いている", "ぎおんまつり"],
+          "choices": ["ゆだん", "ずいぶん", "ゆたか"],
           "answer": 0,
-          "key": "review-450-l04"
+          "key": "review-419-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kurushii"],
+          "jp": "苦しい",
+          "choices": [
+            {
+              "id": "menderita, sesak",
+              "en": "painful, hard"
+            },
+            {
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
+            },
+            {
+              "id": "asyik, larut",
+              "en": "absorbed in"
+            }
+          ],
+          "answer": 0,
+          "key": "review-421-l02"
         }
       ],
       "sessions": [
@@ -3061,19 +2824,17 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-listen",
             "rev-match-1",
-            "review-442-l04",
-            "review-445-l06",
+            "review-415-l02",
             "rev-write-b",
-            "review-444-l02",
-            "review-446-l04",
-            "review-449-l06",
+            "rev-match-2",
+            "review-418-l02",
             "rev-write-a2",
-            "review-443-l03",
+            "rev-match-3",
+            "review-414-l03",
             "rev-write-b2",
-            "review-448-l02",
-            "review-450-l04"
+            "review-419-l04",
+            "review-421-l02"
           ]
         }
       ]

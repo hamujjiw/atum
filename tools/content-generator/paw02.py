@@ -94,7 +94,7 @@ YES_STUDENT = line(None, 'student', 'Ya, saya adalah mahasiswa.', 'Yes, I am a c
 YES_TEACHER = line(None, 'teacher', 'Ya, saya adalah guru.', 'Yes, I am a teacher.', pattern='ask', answer='yes')
 MY_FRIEND = line('self', 'friend', 'Rina adalah teman saya.', 'Rina is my friend.', pattern='relation', topic='rina')
 RINAS_FRIEND = line('rina', 'friend', 'Dia adalah teman Rina.', 'They are Rina’s friend.', pattern='relation')
-MY_SIBLING = line('self', 'older-sister', 'Dia adalah kakak perempuan saya.', 'They are my older sister.', pattern='relation')
+MY_SIBLING = line('self', 'older-sister', 'Dia adalah kakak perempuan saya.', 'She is my older sister.', pattern='relation')
 MY_NAME = line('self', 'name', 'Ini nama saya.', 'This is my name.', pattern='relation')
 # Pengecoh soal dengar dengan pokok dan kata isi yang sama dengan jawabannya (G44 poin 3).
 MY_FRIEND_PLAIN = line('self', 'friend', 'Dia adalah teman saya.', 'They are my friend.', pattern='relation')

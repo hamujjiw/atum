@@ -254,7 +254,7 @@
               "words": ["birthday", "three", "month-o"],
               "jp": "たんじょうびは三月です",
               "meaning": {
-                "id": "Ulang tahunku bulan Maret.",
+                "id": "Ulang tahun saya bulan Maret.",
                 "en": "My birthday is in March."
               }
             },
@@ -325,7 +325,7 @@
                 "words": ["birthday", "three", "month-o"],
                 "jp": "たんじょうびは三月です",
                 "meaning": {
-                  "id": "Ulang tahunku bulan Maret.",
+                  "id": "Ulang tahun saya bulan Maret.",
                   "en": "My birthday is in March."
                 }
               },
@@ -528,22 +528,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["nanji"],
-          "trains": "ji",
-          "choiceTrains": ["when", "ji"],
-          "jp": "何時ですか",
+          "words": ["yes", "eat-masu"],
+          "trains": "masu",
+          "choiceTrains": ["masu", "when"],
+          "jp": "はい、食べます",
           "choices": [
             {
-              "id": "Jam berapa?",
-              "en": "What time is it?"
+              "id": "Ya, saya makan.",
+              "en": "Yes, I do."
             },
             {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
+              "id": "Ya, saya minum.",
+              "en": "Yes, I drink it."
             },
             {
-              "id": "Jam satu.",
-              "en": "It's one o'clock."
+              "id": "Saya makan jam enam.",
+              "en": "I eat at six."
             }
           ],
           "answer": 0,
@@ -586,17 +586,25 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["nanji"],
-          "trains": "ji",
-          "choiceTrains": ["ji", "when"],
-          "meaning": {
-            "id": "Jam berapa?",
-            "en": "What time is it?"
-          },
-          "choices": ["何時ですか", "六時半です", "何時に食べますか"],
+          "type": "L02",
+          "words": ["day-o"],
+          "jp": "日",
+          "choices": [
+            {
+              "id": "tanggal",
+              "en": "day (date)"
+            },
+            {
+              "id": "tahun",
+              "en": "year"
+            },
+            {
+              "id": "bulan ke-",
+              "en": "month (name)"
+            }
+          ],
           "answer": 0,
-          "key": "one-35-l04"
+          "key": "one-35-l02"
         },
         {
           "kind": "drill",
@@ -625,19 +633,6 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["six", "month-o"],
-          "trains": "date",
-          "meaning": {
-            "id": "Bulan Juni.",
-            "en": "It's in June."
-          },
-          "tokens": ["六", "月", "です"],
-          "distractors": ["年"],
-          "key": "one-38-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L09",
           "words": ["desk", "top", "book", "aru-masu"],
           "trains": "ni-ga",
@@ -654,6 +649,19 @@
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["six", "month-o"],
+          "trains": "date",
+          "meaning": {
+            "id": "Bulan Juni.",
+            "en": "It's in June."
+          },
+          "tokens": ["六", "月", "です"],
+          "distractors": ["年"],
+          "key": "one-38-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["six", "hour-o", "eat-masu"],
           "trains": "when",
           "meaning": {
@@ -666,18 +674,17 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["toilet", "left", "aru-masu"],
-          "trains": "wa-ni",
+          "type": "L04",
+          "words": ["yes", "eat-masu"],
+          "trains": "masu",
+          "choiceTrains": ["masu", "ask"],
           "meaning": {
-            "id": "Toiletnya ada di kiri.",
-            "en": "The toilet is on the left."
+            "id": "Ya, saya makan.",
+            "en": "Yes, I do."
           },
-          "before": "トイレは左",
-          "after": "あります",
-          "choices": ["に", "を", "へ"],
+          "choices": ["はい、食べます", "はい、飲みます", "おべんとうを食べますか"],
           "answer": 0,
-          "key": "one-61-l09"
+          "key": "one-48-l04"
         },
         {
           "kind": "drill",
@@ -756,7 +763,7 @@
           "words": ["birthday", "three", "month-o"],
           "trains": "date",
           "meaning": {
-            "id": "Ulang tahunku bulan Maret.",
+            "id": "Ulang tahun saya bulan Maret.",
             "en": "My birthday is in March."
           },
           "tokens": ["たんじょうび", "は", "三", "月", "です"],
@@ -781,7 +788,7 @@
           "words": ["birthday", "ten", "month-o"],
           "trains": "date",
           "meaning": {
-            "id": "Ulang tahunku bulan Oktober.",
+            "id": "Ulang tahun saya bulan Oktober.",
             "en": "My birthday is in October."
           },
           "tokens": ["たんじょうび", "は", "十", "月", "です"],
@@ -807,7 +814,7 @@
           "trains": "date",
           "jp": "たんじょうびは三月です",
           "meaning": {
-            "id": "Ulang tahunku bulan Maret.",
+            "id": "Ulang tahun saya bulan Maret.",
             "en": "My birthday is in March."
           },
           "decoys": [
@@ -845,15 +852,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["toilet", "where"],
-          "trains": "doko",
+          "words": ["that-n", "shop", "what-kind"],
+          "trains": "donna",
           "meaning": {
-            "id": "Toiletnya di mana?",
-            "en": "Where is the toilet?"
+            "id": "Toko itu toko seperti apa?",
+            "en": "What kind of shop is that?"
           },
-          "before": "トイレは",
-          "after": "ですか",
-          "choices": ["どこ", "だれ", "いつ"],
+          "before": "その店は",
+          "after": "店ですか",
+          "choices": ["どんな", "どう", "どれ"],
           "answer": 0,
           "key": "one-93-l09"
         },
@@ -1015,7 +1022,7 @@
           "trains": "date",
           "jp": "たんじょうびは十月です",
           "meaning": {
-            "id": "Ulang tahunku bulan Oktober.",
+            "id": "Ulang tahun saya bulan Oktober.",
             "en": "My birthday is in October."
           },
           "decoys": [
@@ -1029,15 +1036,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["fish", "eat-masu"],
-          "trains": "object",
+          "words": ["curry", "eat-masu"],
+          "trains": "ask",
           "meaning": {
-            "id": "Saya makan ikan.",
-            "en": "I eat fish."
+            "id": "Apakah kamu makan kari?",
+            "en": "Do you eat curry?"
           },
-          "before": "魚",
-          "after": "食べます",
-          "choices": ["を", "に", "へ"],
+          "before": "カレーを食べ",
+          "after": "",
+          "choices": ["ますか", "ですか", "ません"],
           "answer": 0,
           "key": "one-137-l09"
         }
@@ -1082,7 +1089,7 @@
                   "words": ["birthday", "three", "month-o"],
                   "jp": "たんじょうびは三月です",
                   "meaning": {
-                    "id": "Ulang tahunku bulan Maret.",
+                    "id": "Ulang tahun saya bulan Maret.",
                     "en": "My birthday is in March."
                   }
                 },
@@ -1104,16 +1111,16 @@
           ],
           "exercises": [
             "one-33-l03",
-            "one-35-l04",
+            "one-35-l02",
             "date-words",
             "one-57-l04",
             "date-guided",
             "one-34-l06",
-            "date-listen",
-            "one-38-l06",
             "one-56-l09",
+            "one-38-l06",
+            "date-listen",
             "one-42-l06",
-            "one-61-l09"
+            "one-48-l04"
           ]
         },
         {
@@ -1201,7 +1208,7 @@
               "words": ["self", "twenty-age"],
               "jp": "私ははたちです",
               "meaning": {
-                "id": "Umurku dua puluh tahun.",
+                "id": "Umur saya dua puluh tahun.",
                 "en": "I'm twenty."
               }
             }
@@ -1391,31 +1398,31 @@
           "key": "two-161-l02"
         },
         {
-          "key": "two-167-l05",
-          "kind": "match",
-          "words": ["last-week", "this-month", "ichigatsu"]
-        },
-        {
           "kind": "drill",
-          "type": "L02",
-          "words": ["day-o"],
-          "jp": "日",
+          "type": "L03",
+          "words": ["month-o"],
+          "jp": "月",
           "choices": [
             {
-              "id": "tanggal",
-              "en": "day (date)"
+              "id": "bulan ke-",
+              "en": "month (name)"
             },
             {
               "id": "bulan ini",
               "en": "this month"
             },
             {
-              "id": "minggu lalu",
-              "en": "last week"
+              "id": "minggu ini",
+              "en": "this week"
             }
           ],
           "answer": 0,
-          "key": "two-163-l02"
+          "key": "two-163-l03"
+        },
+        {
+          "key": "two-167-l05",
+          "kind": "match",
+          "words": ["last-week", "this-month", "ichigatsu"]
         },
         {
           "kind": "drill",
@@ -1423,76 +1430,12 @@
           "words": ["self", "twenty-age"],
           "trains": "age",
           "meaning": {
-            "id": "Umurku dua puluh tahun.",
+            "id": "Umur saya dua puluh tahun.",
             "en": "I'm twenty."
           },
           "tokens": ["私", "は", "はたち", "です"],
           "distractors": ["何月"],
           "key": "two-160-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["twenty-age"],
-          "meaning": {
-            "id": "umur 20",
-            "en": "twenty years old"
-          },
-          "choices": ["はたち", "たんじょうび", "時計"],
-          "answer": 0,
-          "key": "two-166-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["wallet", "how-much"],
-          "trains": "price",
-          "meaning": {
-            "id": "Dompetnya berapa?",
-            "en": "How much is the wallet?"
-          },
-          "before": "さいふは",
-          "after": "ですか",
-          "choices": ["いくら", "どの", "だれ"],
-          "answer": 0,
-          "key": "two-170-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["nansai"],
-          "trains": "age",
-          "choiceTrains": ["when", "ji"],
-          "jp": "なんさいですか",
-          "choices": [
-            {
-              "id": "Umurnya berapa?",
-              "en": "How old are you?"
-            },
-            {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
-            },
-            {
-              "id": "Jam berapa?",
-              "en": "What time is it?"
-            }
-          ],
-          "answer": 0,
-          "key": "two-162-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nanji", "eat-masu"],
-          "trains": "when",
-          "meaning": {
-            "id": "Jam berapa kamu makan?",
-            "en": "What time do you eat?"
-          },
-          "tokens": ["何時", "に", "食べます", "か"],
-          "distractors": ["年"],
-          "key": "two-171-l06"
         },
         {
           "kind": "drill",
@@ -1504,7 +1447,7 @@
           },
           "choices": ["なんさい", "何月", "何時"],
           "answer": 0,
-          "key": "two-174-l04"
+          "key": "two-162-l04"
         },
         {
           "kind": "drill",
@@ -1519,31 +1462,103 @@
           "after": "",
           "choices": ["ください", "あります", "います"],
           "answer": 0,
-          "key": "two-178-l09"
+          "key": "two-170-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["twenty-age"],
+          "jp": "はたち",
+          "choices": [
+            {
+              "id": "umur 20",
+              "en": "twenty years old"
+            },
+            {
+              "id": "ulang tahun",
+              "en": "birthday"
+            },
+            {
+              "id": "jam dinding",
+              "en": "clock"
+            }
+          ],
+          "answer": 0,
+          "key": "two-165-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["desk", "top", "book", "aru-masu"],
+          "trains": "ni-ga",
+          "meaning": {
+            "id": "Ada buku di atas meja.",
+            "en": "There's a book on the desk."
+          },
+          "tokens": ["つくえ", "の", "上", "に", "本", "が", "あります"],
+          "distractors": ["なんさい"],
+          "alternatives": [["本", "が", "つくえ", "の", "上", "に", "あります"]],
+          "key": "two-171-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["birthday"],
+          "meaning": {
+            "id": "ulang tahun",
+            "en": "birthday"
+          },
+          "choices": ["たんじょうび", "はたち", "建物"],
+          "answer": 0,
+          "key": "two-174-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nanji"],
-          "trains": "ji",
-          "choiceTrains": ["when", "ji"],
-          "jp": "何時ですか",
+          "words": ["yes", "eat-masu"],
+          "trains": "masu",
+          "choiceTrains": ["masu", "when"],
+          "jp": "はい、食べます",
           "choices": [
             {
-              "id": "Jam berapa?",
-              "en": "What time is it?"
+              "id": "Ya, saya makan.",
+              "en": "Yes, I do."
             },
             {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
+              "id": "Ya, saya minum.",
+              "en": "Yes, I drink it."
             },
             {
-              "id": "Jam satu.",
-              "en": "It's one o'clock."
+              "id": "Saya makan jam enam.",
+              "en": "I eat at six."
             }
           ],
           "answer": 0,
           "key": "two-168-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["curry", "eat-masu"],
+          "trains": "ask",
+          "choiceTrains": ["ask", null],
+          "jp": "カレーを食べますか",
+          "choices": [
+            {
+              "id": "Apakah kamu makan kari?",
+              "en": "Do you eat curry?"
+            },
+            {
+              "id": "Apakah kamu makan bekal?",
+              "en": "Do you eat a boxed lunch?"
+            },
+            {
+              "id": "Besok saya makan kari.",
+              "en": "I'll eat curry tomorrow."
+            }
+          ],
+          "answer": 0,
+          "key": "two-169-l02"
         },
         {
           "kind": "drill",
@@ -1612,31 +1627,22 @@
           "key": "two-197-l03"
         },
         {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nansai"],
-          "trains": "age",
-          "choiceTrains": ["when", "ji"],
-          "meaning": {
-            "id": "Umurnya berapa?",
-            "en": "How old are you?"
-          },
-          "choices": ["なんさいですか", "何時に食べますか", "何時ですか"],
-          "answer": 0,
-          "key": "two-211-l04"
+          "key": "two-212-l05",
+          "kind": "match",
+          "words": ["twenty-age", "nansai", "last-year", "next-year"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["desk", "top", "book", "aru-masu"],
+          "words": ["chair", "under", "cat", "iru-masu"],
           "trains": "ni-ga",
           "meaning": {
-            "id": "Ada buku di atas meja.",
-            "en": "There's a book on the desk."
+            "id": "Ada kucing di bawah kursi.",
+            "en": "There's a cat under the chair."
           },
-          "tokens": ["つくえ", "の", "上", "に", "本", "が", "あります"],
-          "distractors": ["なんさい"],
-          "alternatives": [["本", "が", "つくえ", "の", "上", "に", "あります"]],
+          "tokens": ["いす", "の", "下", "に", "ねこ", "が", "います"],
+          "distractors": ["はたち"],
+          "alternatives": [["ねこ", "が", "いす", "の", "下", "に", "います"]],
           "key": "two-199-l06"
         },
         {
@@ -1658,7 +1664,7 @@
           "trains": "age",
           "jp": "私ははたちです",
           "meaning": {
-            "id": "Umurku dua puluh tahun.",
+            "id": "Umur saya dua puluh tahun.",
             "en": "I'm twenty."
           },
           "decoys": [
@@ -1684,15 +1690,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["chair", "under", "cat", "iru-masu"],
+          "words": ["garden", "dog", "iru-masu"],
           "trains": "ni-ga",
           "meaning": {
-            "id": "Ada kucing di bawah kursi.",
-            "en": "There's a cat under the chair."
+            "id": "Ada anjing di taman.",
+            "en": "There's a dog in the garden."
           },
-          "tokens": ["いす", "の", "下", "に", "ねこ", "が", "います"],
-          "distractors": ["はたち"],
-          "alternatives": [["ねこ", "が", "いす", "の", "下", "に", "います"]],
+          "tokens": ["にわ", "に", "いぬ", "が", "います"],
+          "distractors": ["今年"],
+          "alternatives": [["いぬ", "が", "にわ", "に", "います"]],
           "key": "two-201-l06"
         },
         {
@@ -1710,12 +1716,12 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["nanji", "eat-masu"],
-          "trains": "when",
-          "jp": "何時に食べますか",
+          "words": ["yes", "drink-masu"],
+          "trains": "masu",
+          "jp": "はい、飲みます",
           "meaning": {
-            "id": "Jam berapa kamu makan?",
-            "en": "What time do you eat?"
+            "id": "Ya, saya minum.",
+            "en": "Yes, I drink it."
           },
           "decoys": [
             {
@@ -1726,9 +1732,18 @@
           "key": "two-202-l06j"
         },
         {
-          "key": "two-212-l05",
-          "kind": "match",
-          "words": ["twenty-age", "nansai", "last-year", "next-year"]
+          "kind": "drill",
+          "type": "L04",
+          "words": ["curry", "eat-masu"],
+          "trains": "ask",
+          "choiceTrains": ["ask", null],
+          "meaning": {
+            "id": "Apakah kamu makan kari?",
+            "en": "Do you eat curry?"
+          },
+          "choices": ["カレーを食べますか", "おべんとうを食べますか", "明日カレーを食べます"],
+          "answer": 0,
+          "key": "two-211-l04"
         },
         {
           "kind": "drill",
@@ -1750,7 +1765,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-237-l03"
+          "key": "two-235-l03"
         },
         {
           "kind": "drill",
@@ -1772,7 +1787,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-239-l02"
+          "key": "two-237-l02"
         },
         {
           "kind": "drill",
@@ -1794,7 +1809,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-241-l03"
+          "key": "two-239-l03"
         },
         {
           "kind": "drill",
@@ -1807,7 +1822,7 @@
           },
           "tokens": ["六", "さい", "です"],
           "distractors": ["今年"],
-          "key": "two-242-l06"
+          "key": "two-240-l06"
         },
         {
           "kind": "drill",
@@ -1819,103 +1834,7 @@
           },
           "choices": ["先月", "来月", "きょねん"],
           "answer": 0,
-          "key": "two-238-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["cat", "iru-masu"],
-          "trains": "iru",
-          "jp": "ねこがいますか",
-          "meaning": {
-            "id": "Apakah ada kucing?",
-            "en": "Is there a cat?"
-          },
-          "decoys": [
-            {
-              "id": "tahun lalu",
-              "en": "last year"
-            }
-          ],
-          "key": "two-245-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["garden", "dog", "iru-masu"],
-          "trains": "ni-ga",
-          "meaning": {
-            "id": "Ada anjing di taman.",
-            "en": "There's a dog in the garden."
-          },
-          "tokens": ["にわ", "に", "いぬ", "が", "います"],
-          "distractors": ["今年"],
-          "alternatives": [["いぬ", "が", "にわ", "に", "います"]],
-          "key": "two-246-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["next-month"],
-          "meaning": {
-            "id": "bulan depan",
-            "en": "next month"
-          },
-          "choices": ["来月", "先月", "せんしゅう"],
-          "answer": 0,
-          "key": "two-240-l04"
-        },
-        {
-          "key": "two-283-l05",
-          "kind": "match",
-          "words": ["last-month", "next-month", "age-o"]
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["clock"],
-          "meaning": {
-            "id": "jam dinding",
-            "en": "clock"
-          },
-          "choices": ["時計", "さい", "半分"],
-          "answer": 0,
-          "key": "two-289-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["twenty-age"],
-          "jp": "はたち",
-          "choices": [
-            {
-              "id": "umur 20",
-              "en": "twenty years old"
-            },
-            {
-              "id": "tahun (umur)",
-              "en": "years old"
-            },
-            {
-              "id": "malam ini",
-              "en": "tonight"
-            }
-          ],
-          "answer": 0,
-          "key": "two-290-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["child", "five", "age-o"],
-          "trains": "age",
-          "meaning": {
-            "id": "Anak itu umur lima tahun.",
-            "en": "The child is five."
-          },
-          "tokens": ["子ども", "は", "五", "さい", "です"],
-          "distractors": ["先月"],
-          "key": "two-271-l06"
+          "key": "two-236-l04"
         },
         {
           "kind": "drill",
@@ -1929,31 +1848,113 @@
           "tokens": ["家", "の", "後ろ", "に", "にわ", "が", "あります"],
           "distractors": ["来年"],
           "alternatives": [["にわ", "が", "家", "の", "後ろ", "に", "あります"]],
-          "key": "two-273-l06"
+          "key": "two-243-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["cat", "room", "iru-masu"],
+          "trains": "wa-ni",
+          "meaning": {
+            "id": "Kucingnya ada di kamar.",
+            "en": "The cat is in the room."
+          },
+          "tokens": ["ねこ", "は", "部屋", "に", "います"],
+          "distractors": ["はたち"],
+          "key": "two-244-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["next-month"],
+          "meaning": {
+            "id": "bulan depan",
+            "en": "next month"
+          },
+          "choices": ["来月", "先月", "せんしゅう"],
+          "answer": 0,
+          "key": "two-238-l04"
+        },
+        {
+          "key": "two-281-l05",
+          "kind": "match",
+          "words": ["last-month", "next-month", "age-o"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["nanji", "eat-masu"],
-          "trains": "when",
-          "choiceTrains": ["when", "ji"],
-          "jp": "何時に食べますか",
+          "words": ["spicy"],
+          "trains": "i-adj",
+          "choiceTrains": ["age", "na-adj"],
+          "jp": "からいです",
           "choices": [
             {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
+              "id": "Pedas.",
+              "en": "It's spicy."
             },
             {
-              "id": "Saya makan malam jam delapan.",
-              "en": "I have dinner at eight."
+              "id": "Enam tahun.",
+              "en": "I'm six."
             },
             {
-              "id": "Jam berapa?",
-              "en": "What time is it?"
+              "id": "Tenang.",
+              "en": "It's quiet."
             }
           ],
           "answer": 0,
-          "key": "two-285-l02"
+          "key": "two-283-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nansai"],
+          "trains": "age",
+          "choiceTrains": ["ji", "age"],
+          "meaning": {
+            "id": "Umurnya berapa?",
+            "en": "How old are you?"
+          },
+          "choices": ["なんさいですか", "何時ですか", "六さいです"],
+          "answer": 0,
+          "key": "two-284-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["child", "five", "age-o"],
+          "trains": "age",
+          "meaning": {
+            "id": "Anak itu umur lima tahun.",
+            "en": "The child is five."
+          },
+          "tokens": ["子ども", "は", "五", "さい", "です"],
+          "distractors": ["先月"],
+          "key": "two-269-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["toilet", "left", "aru-masu"],
+          "trains": "wa-ni",
+          "meaning": {
+            "id": "Toiletnya ada di kiri.",
+            "en": "The toilet is on the left."
+          },
+          "tokens": ["トイレ", "は", "左", "に", "あります"],
+          "distractors": ["来年"],
+          "key": "two-271-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["clock"],
+          "meaning": {
+            "id": "jam dinding",
+            "en": "clock"
+          },
+          "choices": ["時計", "さい", "半分"],
+          "answer": 0,
+          "key": "two-287-l04"
         },
         {
           "kind": "drill",
@@ -1971,39 +1972,42 @@
               "en": "last month"
             }
           ],
-          "key": "two-272-l06j"
+          "key": "two-270-l06j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yes", "drink-masu"],
-          "trains": "masu",
-          "jp": "はい、飲みます",
+          "words": ["kitchen", "right", "aru-masu"],
+          "trains": "wa-ni",
           "meaning": {
-            "id": "Ya, saya minum.",
-            "en": "Yes, I drink it."
+            "id": "Dapurnya ada di kanan.",
+            "en": "The kitchen is on the right."
           },
-          "decoys": [
-            {
-              "id": "tahun ini",
-              "en": "this year"
-            }
-          ],
-          "key": "two-274-l06j"
+          "tokens": ["だいどころ", "は", "右", "に", "あります"],
+          "distractors": ["なんさい"],
+          "key": "two-272-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["nanji", "eat-masu"],
-          "trains": "when",
-          "choiceTrains": ["when", "ji"],
-          "meaning": {
-            "id": "Jam berapa kamu makan?",
-            "en": "What time do you eat?"
-          },
-          "choices": ["何時に食べますか", "八時にばんごはんを食べます", "何時ですか"],
+          "type": "L02",
+          "words": ["last-year"],
+          "jp": "きょねん",
+          "choices": [
+            {
+              "id": "tahun lalu",
+              "en": "last year"
+            },
+            {
+              "id": "bulan depan",
+              "en": "next month"
+            },
+            {
+              "id": "bulan lalu",
+              "en": "last month"
+            }
+          ],
           "answer": 0,
-          "key": "two-286-l04"
+          "key": "two-288-l02"
         }
       ],
       "sessions": [
@@ -2034,7 +2038,7 @@
                   "words": ["self", "twenty-age"],
                   "jp": "私ははたちです",
                   "meaning": {
-                    "id": "Umurku dua puluh tahun.",
+                    "id": "Umur saya dua puluh tahun.",
                     "en": "I'm twenty."
                   }
                 }
@@ -2048,16 +2052,16 @@
           "exercises": [
             "two-159-l03",
             "two-161-l02",
+            "two-163-l03",
             "two-167-l05",
-            "two-163-l02",
             "two-160-l06",
-            "two-166-l04",
+            "two-162-l04",
             "two-170-l09",
-            "two-162-l03",
+            "two-165-l02",
             "two-171-l06",
             "two-174-l04",
-            "two-178-l09",
-            "two-168-l03"
+            "two-168-l03",
+            "two-169-l02"
           ]
         },
         {
@@ -2070,7 +2074,7 @@
             "two-193-l03",
             "two-195-l02",
             "two-197-l03",
-            "two-211-l04",
+            "two-212-l05",
             "two-199-l06",
             "two-194-l04",
             "two-200-l06j",
@@ -2078,7 +2082,7 @@
             "two-201-l06",
             "two-198-l04",
             "two-202-l06j",
-            "two-212-l05"
+            "two-211-l04"
           ]
         },
         {
@@ -2088,17 +2092,17 @@
             }
           ],
           "exercises": [
-            "two-237-l03",
-            "two-239-l02",
-            "two-241-l03",
+            "two-235-l03",
+            "two-237-l02",
+            "two-239-l03",
             "age-words",
             "age-guided",
-            "two-242-l06",
-            "two-238-l04",
-            "two-245-l06j",
+            "two-240-l06",
+            "two-236-l04",
+            "two-243-l06",
             "age-listen",
-            "two-246-l06",
-            "two-240-l04"
+            "two-244-l06",
+            "two-238-l04"
           ]
         },
         {
@@ -2115,17 +2119,17 @@
           ],
           "exercises": [
             "carrier-year",
-            "two-283-l05",
-            "two-289-l04",
-            "two-290-l02",
-            "two-271-l06",
+            "two-281-l05",
+            "two-283-l02",
+            "two-284-l04",
+            "two-269-l06",
             "carrier-month",
-            "two-273-l06",
-            "two-285-l02",
-            "two-272-l06j",
+            "two-271-l06",
+            "two-287-l04",
+            "two-270-l06j",
             "carrier-day",
-            "two-274-l06j",
-            "two-286-l04"
+            "two-272-l06",
+            "two-288-l02"
           ]
         }
       ]
@@ -2170,54 +2174,126 @@
             }
           ],
           "answer": 0,
-          "key": "three-319-l02"
+          "key": "three-317-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["birthday"],
+          "words": ["nangatsu"],
           "meaning": {
-            "id": "ulang tahun",
-            "en": "birthday"
+            "id": "bulan apa",
+            "en": "which month"
           },
-          "choices": ["たんじょうび", "さい", "時計"],
+          "choices": ["何月", "なんさい", "何時"],
           "answer": 0,
-          "key": "three-320-l04"
+          "key": "three-318-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["cat", "room", "iru-masu"],
-          "trains": "wa-ni",
+          "words": ["tv", "beside", "table", "aru-masu"],
+          "trains": "ni-ga",
           "meaning": {
-            "id": "Kucingnya ada di kamar.",
-            "en": "The cat is in the room."
+            "id": "Ada meja di samping TV.",
+            "en": "There's a table beside the TV."
           },
-          "tokens": ["ねこ", "は", "部屋", "に", "います"],
-          "distractors": ["日"],
-          "key": "three-323-l06"
+          "tokens": ["テレビ", "の", "よこ", "に", "テーブル", "が", "あります"],
+          "distractors": ["たんじょうび"],
+          "alternatives": [["テーブル", "が", "テレビ", "の", "よこ", "に", "あります"]],
+          "key": "three-321-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["month-o"],
-          "jp": "月",
+          "words": ["nansai"],
+          "trains": "age",
+          "choiceTrains": ["ji", "age"],
+          "jp": "なんさいですか",
           "choices": [
             {
-              "id": "bulan ke-",
-              "en": "month (name)"
+              "id": "Umurnya berapa?",
+              "en": "How old are you?"
             },
             {
-              "id": "bulan depan",
-              "en": "next month"
+              "id": "Jam berapa?",
+              "en": "What time is it?"
             },
             {
-              "id": "tahun depan",
-              "en": "next year"
+              "id": "Enam tahun.",
+              "en": "I'm six."
             }
           ],
           "answer": 0,
-          "key": "three-318-l03"
+          "key": "three-319-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["birthday"],
+          "jp": "たんじょうび",
+          "choices": [
+            {
+              "id": "ulang tahun",
+              "en": "birthday"
+            },
+            {
+              "id": "tahun (umur)",
+              "en": "years old"
+            },
+            {
+              "id": "jam dinding",
+              "en": "clock"
+            }
+          ],
+          "answer": 0,
+          "key": "three-323-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["twenty-age"],
+          "meaning": {
+            "id": "umur 20",
+            "en": "twenty years old"
+          },
+          "choices": ["はたち", "さい", "こんばん"],
+          "answer": 0,
+          "key": "three-324-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["toilet", "where"],
+          "trains": "doko",
+          "meaning": {
+            "id": "Toiletnya di mana?",
+            "en": "Where is the toilet?"
+          },
+          "tokens": ["トイレ", "は", "どこ", "ですか"],
+          "distractors": ["年"],
+          "key": "three-327-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["nangatsu"],
+          "jp": "何月",
+          "choices": [
+            {
+              "id": "bulan apa",
+              "en": "which month"
+            },
+            {
+              "id": "umur berapa",
+              "en": "how old"
+            },
+            {
+              "id": "jam berapa",
+              "en": "what time"
+            }
+          ],
+          "answer": 0,
+          "key": "three-316-l03"
         },
         {
           "kind": "drill",
@@ -2241,78 +2317,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-322-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nangatsu"],
-          "meaning": {
-            "id": "bulan apa",
-            "en": "which month"
-          },
-          "choices": ["何月", "なんさい", "何時"],
-          "answer": 0,
-          "key": "three-326-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["toilet", "left", "aru-masu"],
-          "trains": "wa-ni",
-          "meaning": {
-            "id": "Toiletnya ada di kiri.",
-            "en": "The toilet is on the left."
-          },
-          "tokens": ["トイレ", "は", "左", "に", "あります"],
-          "distractors": ["たんじょうび"],
-          "key": "three-329-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["nanji", "eat-masu"],
-          "trains": "when",
-          "choiceTrains": ["when", "ji"],
-          "jp": "何時に食べますか",
-          "choices": [
-            {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
-            },
-            {
-              "id": "Saya makan jam enam.",
-              "en": "I eat at six."
-            },
-            {
-              "id": "Jam berapa?",
-              "en": "What time is it?"
-            }
-          ],
-          "answer": 0,
-          "key": "three-321-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["birthday"],
-          "jp": "たんじょうび",
-          "choices": [
-            {
-              "id": "ulang tahun",
-              "en": "birthday"
-            },
-            {
-              "id": "tahun (umur)",
-              "en": "years old"
-            },
-            {
-              "id": "jam dinding",
-              "en": "clock"
-            }
-          ],
-          "answer": 0,
-          "key": "three-325-l02"
+          "key": "three-320-l02"
         },
         {
           "kind": "drill",
@@ -2324,20 +2329,20 @@
           },
           "choices": ["さい", "はたち", "建物"],
           "answer": 0,
-          "key": "three-332-l04"
+          "key": "three-330-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kitchen", "right", "aru-masu"],
-          "trains": "wa-ni",
+          "words": ["way-out", "where"],
+          "trains": "doko",
           "meaning": {
-            "id": "Dapurnya ada di kanan.",
-            "en": "The kitchen is on the right."
+            "id": "Pintu keluarnya di mana?",
+            "en": "Where is the exit?"
           },
-          "tokens": ["だいどころ", "は", "右", "に", "あります"],
+          "tokens": ["出口", "は", "どこ", "ですか"],
           "distractors": ["月"],
-          "key": "three-356-l06"
+          "key": "three-354-l06"
         },
         {
           "kind": "drill",
@@ -2351,45 +2356,58 @@
           },
           "choices": ["からいです", "六さいです", "静かです"],
           "answer": 0,
-          "key": "three-368-l04"
+          "key": "three-366-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tv", "beside", "table", "aru-masu"],
-          "trains": "ni-ga",
+          "words": ["elevator", "way-in", "near", "aru-masu"],
+          "trains": "wa-ni",
           "meaning": {
-            "id": "Ada meja di samping TV.",
-            "en": "There's a table beside the TV."
+            "id": "Liftnya ada di dekat pintu masuk.",
+            "en": "The elevator is near the entrance."
           },
-          "tokens": ["テレビ", "の", "よこ", "に", "テーブル", "が", "あります"],
-          "distractors": ["たんじょうび"],
-          "alternatives": [["テーブル", "が", "テレビ", "の", "よこ", "に", "あります"]],
-          "key": "three-357-l06"
+          "tokens": ["エレベーター", "は", "入口", "の", "近く", "に", "あります"],
+          "distractors": ["月"],
+          "key": "three-355-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["nansai"],
-          "trains": "age",
-          "choiceTrains": ["ji", "age"],
-          "jp": "なんさいですか",
-          "choices": ["なんさいですか", "何時ですか", "六さいです"],
+          "words": ["coffee", "drink-masu"],
+          "trains": "ask",
+          "choiceTrains": [null, "masu"],
+          "jp": "コーヒーを飲みますか",
+          "choices": [
+            {
+              "id": "Apakah kamu minum kopi?",
+              "en": "Do you drink coffee?"
+            },
+            {
+              "id": "Hari ini saya minum kopi.",
+              "en": "I'll drink coffee today."
+            },
+            {
+              "id": "Ya, saya minum.",
+              "en": "Yes, I drink it."
+            }
+          ],
           "answer": 0,
-          "key": "three-398-l02j"
+          "key": "three-392-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["toilet", "where"],
-          "trains": "doko",
+          "words": ["elevator", "far-side", "toilet", "aru-masu"],
+          "trains": "ni-ga",
           "meaning": {
-            "id": "Toiletnya di mana?",
-            "en": "Where is the toilet?"
+            "id": "Ada toilet di seberang lift.",
+            "en": "There's a toilet across from the elevator."
           },
-          "tokens": ["トイレ", "は", "どこ", "ですか"],
-          "distractors": ["年"],
-          "key": "three-358-l06"
+          "tokens": ["エレベーター", "の", "むこう", "に", "トイレ", "が", "あります"],
+          "distractors": ["一年"],
+          "alternatives": [["トイレ", "が", "エレベーター", "の", "むこう", "に", "あります"]],
+          "key": "three-356-l06"
         },
         {
           "kind": "drill",
@@ -2413,20 +2431,20 @@
             }
           ],
           "answer": 0,
-          "key": "three-395-l03"
+          "key": "three-391-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["way-out", "where"],
+          "words": ["elevator", "where"],
           "trains": "doko",
           "meaning": {
-            "id": "Pintu keluarnya di mana?",
-            "en": "Where is the exit?"
+            "id": "Liftnya di mana?",
+            "en": "Where is the elevator?"
           },
-          "tokens": ["出口", "は", "どこ", "ですか"],
-          "distractors": ["月"],
-          "key": "three-359-l06"
+          "tokens": ["エレベーター", "は", "どこ", "ですか"],
+          "distractors": ["何月"],
+          "key": "three-357-l06"
         },
         {
           "kind": "drill",
@@ -2438,11 +2456,58 @@
           },
           "choices": ["一時", "一月", "一時半"],
           "answer": 0,
-          "key": "three-370-l04"
+          "key": "three-368-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["nansai"],
+          "trains": "age",
+          "choiceTrains": ["ji", "age"],
+          "jp": "なんさいですか",
+          "choices": ["なんさいですか", "何時ですか", "六さいです"],
+          "answer": 0,
+          "key": "three-394-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["this-week"],
+          "jp": "こんしゅう",
+          "choices": [
+            {
+              "id": "minggu ini",
+              "en": "this week"
+            },
+            {
+              "id": "bulan depan",
+              "en": "next month"
+            },
+            {
+              "id": "bulan lalu",
+              "en": "last month"
+            }
+          ],
+          "answer": 0,
+          "key": "three-395-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["coffee", "drink-masu"],
+          "trains": "ask",
+          "choiceTrains": [null, "masu"],
+          "meaning": {
+            "id": "Apakah kamu minum kopi?",
+            "en": "Do you drink coffee?"
+          },
+          "choices": ["コーヒーを飲みますか", "今日コーヒーを飲みます", "はい、飲みます"],
+          "answer": 0,
+          "key": "three-369-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["nangatsu"],
           "jp": "何月",
           "choices": [
@@ -2460,111 +2525,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-399-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yes", "eat-masu"],
-          "trains": "masu",
-          "choiceTrains": ["masu", "iru"],
-          "meaning": {
-            "id": "Ya, saya makan.",
-            "en": "Yes, I do."
-          },
-          "choices": ["はい、食べます", "はい、飲みます", "はい、います"],
-          "answer": 0,
-          "key": "three-371-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["elevator", "way-in", "near", "aru-masu"],
-          "trains": "wa-ni",
-          "meaning": {
-            "id": "Liftnya ada di dekat pintu masuk gedung.",
-            "en": "The elevator is near the entrance."
-          },
-          "tokens": ["エレベーター", "は", "入口", "の", "近く", "に", "あります"],
-          "distractors": ["月"],
-          "key": "three-360-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ichijihan"],
-          "meaning": {
-            "id": "jam setengah dua",
-            "en": "half past one"
-          },
-          "choices": ["一時半", "一月", "一時"],
-          "answer": 0,
-          "key": "three-373-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["elevator", "far-side", "toilet", "aru-masu"],
-          "trains": "ni-ga",
-          "meaning": {
-            "id": "Ada toilet di seberang lift.",
-            "en": "There's a toilet across from the elevator."
-          },
-          "tokens": ["エレベーター", "の", "むこう", "に", "トイレ", "が", "あります"],
-          "distractors": ["一年"],
-          "alternatives": [["トイレ", "が", "エレベーター", "の", "むこう", "に", "あります"]],
-          "key": "three-400-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["spicy"],
-          "trains": "i-adj",
-          "choiceTrains": ["age", "na-adj"],
-          "jp": "からいです",
-          "choices": [
-            {
-              "id": "Pedas.",
-              "en": "It's spicy."
-            },
-            {
-              "id": "Enam tahun.",
-              "en": "I'm six."
-            },
-            {
-              "id": "Tenang.",
-              "en": "It's quiet."
-            }
-          ],
-          "answer": 0,
-          "key": "three-413-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["elevator", "where"],
-          "trains": "doko",
-          "meaning": {
-            "id": "Liftnya di mana?",
-            "en": "Where is the elevator?"
-          },
-          "tokens": ["エレベーター", "は", "どこ", "ですか"],
-          "distractors": ["何月"],
-          "key": "three-401-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["curry", "eat-masu"],
-          "trains": "ask",
-          "choiceTrains": ["ask", null],
-          "meaning": {
-            "id": "Apakah kamu makan kari?",
-            "en": "Do you eat curry?"
-          },
-          "choices": ["カレーを食べますか", "おべんとうを食べますか", "明日カレーを食べます"],
-          "answer": 0,
-          "key": "three-414-l04"
+          "key": "three-397-l02"
         },
         {
           "kind": "drill",
@@ -2577,31 +2538,21 @@
           },
           "tokens": ["テレビ", "が", "あります"],
           "distractors": ["日"],
-          "key": "three-402-l06"
+          "key": "three-398-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["yes", "eat-masu"],
+          "type": "L04",
+          "words": ["yes", "drink-masu"],
           "trains": "masu",
-          "choiceTrains": ["masu", "iru"],
-          "jp": "はい、食べます",
-          "choices": [
-            {
-              "id": "Ya, saya makan.",
-              "en": "Yes, I do."
-            },
-            {
-              "id": "Ya, saya minum.",
-              "en": "Yes, I drink it."
-            },
-            {
-              "id": "Ya, ada.",
-              "en": "Yes, there is."
-            }
-          ],
+          "choiceTrains": [null, "iru"],
+          "meaning": {
+            "id": "Ya, saya minum.",
+            "en": "Yes, I drink it."
+          },
+          "choices": ["はい、飲みます", "今日コーヒーを飲みます", "はい、います"],
           "answer": 0,
-          "key": "three-415-l03"
+          "key": "three-411-l04"
         },
         {
           "kind": "drill",
@@ -2614,77 +2565,7 @@
           },
           "tokens": ["ベッド", "が", "あります"],
           "distractors": ["何月"],
-          "key": "three-403-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nanji"],
-          "meaning": {
-            "id": "jam berapa",
-            "en": "what time"
-          },
-          "choices": ["何時", "なんさい", "何月"],
-          "answer": 0,
-          "key": "three-417-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hour-o"],
-          "jp": "じ",
-          "choices": [
-            {
-              "id": "jam (pukul)",
-              "en": "o'clock"
-            },
-            {
-              "id": "bulan depan",
-              "en": "next month"
-            },
-            {
-              "id": "tahun ini",
-              "en": "this year"
-            }
-          ],
-          "answer": 0,
-          "key": "three-416-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["minute"],
-          "jp": "分",
-          "choices": [
-            {
-              "id": "menit",
-              "en": "minute"
-            },
-            {
-              "id": "bulan depan",
-              "en": "next month"
-            },
-            {
-              "id": "bulan lalu",
-              "en": "last month"
-            }
-          ],
-          "answer": 0,
-          "key": "three-418-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["coffee", "drink-masu"],
-          "trains": "ask",
-          "choiceTrains": [null, "masu"],
-          "meaning": {
-            "id": "Apakah kamu minum kopi?",
-            "en": "Do you drink coffee?"
-          },
-          "choices": ["コーヒーを飲みますか", "今日コーヒーを飲みます", "はい、飲みます"],
-          "answer": 0,
-          "key": "three-421-l04"
+          "key": "three-399-l06"
         },
         {
           "kind": "drill",
@@ -2708,7 +2589,147 @@
             }
           ],
           "answer": 0,
-          "key": "three-422-l03"
+          "key": "three-412-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["fridge", "aru-masu"],
+          "trains": "aru",
+          "meaning": {
+            "id": "Ada kulkas.",
+            "en": "There's a fridge."
+          },
+          "tokens": ["れいぞうこ", "が", "あります"],
+          "distractors": ["年"],
+          "key": "three-400-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ichinen"],
+          "jp": "一年",
+          "choices": [
+            {
+              "id": "satu tahun",
+              "en": "one year"
+            },
+            {
+              "id": "Januari",
+              "en": "January"
+            },
+            {
+              "id": "jam satu",
+              "en": "one o'clock"
+            }
+          ],
+          "answer": 0,
+          "key": "three-415-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["table", "aru-masu"],
+          "trains": "aru",
+          "meaning": {
+            "id": "Ada meja makan.",
+            "en": "There's a table."
+          },
+          "tokens": ["テーブル", "が", "あります"],
+          "distractors": ["年"],
+          "key": "three-401-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["this-month"],
+          "jp": "今月",
+          "choices": [
+            {
+              "id": "bulan ini",
+              "en": "this month"
+            },
+            {
+              "id": "bulan depan",
+              "en": "next month"
+            },
+            {
+              "id": "minggu lalu",
+              "en": "last week"
+            }
+          ],
+          "answer": 0,
+          "key": "three-413-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ichijihan"],
+          "meaning": {
+            "id": "jam setengah dua",
+            "en": "half past one"
+          },
+          "choices": ["一時半", "一月", "一時"],
+          "answer": 0,
+          "key": "three-414-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["minute"],
+          "jp": "分",
+          "choices": [
+            {
+              "id": "menit",
+              "en": "minute"
+            },
+            {
+              "id": "bulan depan",
+              "en": "next month"
+            },
+            {
+              "id": "bulan lalu",
+              "en": "last month"
+            }
+          ],
+          "answer": 0,
+          "key": "three-420-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["coffee", "drink-masu"],
+          "trains": "ask",
+          "choiceTrains": [null, "masu"],
+          "jp": "コーヒーを飲みますか",
+          "choices": [
+            {
+              "id": "Apakah kamu minum kopi?",
+              "en": "Do you drink coffee?"
+            },
+            {
+              "id": "Hari ini saya minum kopi.",
+              "en": "I'll drink coffee today."
+            },
+            {
+              "id": "Ya, saya minum.",
+              "en": "Yes, I drink it."
+            }
+          ],
+          "answer": 0,
+          "key": "three-417-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nanji"],
+          "meaning": {
+            "id": "jam berapa",
+            "en": "what time"
+          },
+          "choices": ["何時", "なんさい", "何月"],
+          "answer": 0,
+          "key": "three-419-l04"
         }
       ],
       "sessions": [
@@ -2716,50 +2737,50 @@
           "cards": [],
           "exercises": [
             "s3-write-age",
-            "three-319-l02",
-            "three-320-l04",
-            "three-323-l06",
-            "three-318-l03",
-            "three-322-l02",
-            "three-326-l04",
-            "three-329-l06",
-            "three-321-l03",
-            "three-325-l02",
-            "three-332-l04"
+            "three-317-l02",
+            "three-318-l04",
+            "three-321-l06",
+            "three-319-l03",
+            "three-323-l02",
+            "three-324-l04",
+            "three-327-l06",
+            "three-316-l03",
+            "three-320-l02",
+            "three-330-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
+            "three-354-l06",
+            "three-366-l04",
+            "three-355-l06",
+            "three-392-l02",
             "three-356-l06",
-            "three-368-l04",
+            "three-391-l03",
             "three-357-l06",
-            "three-398-l02j",
-            "three-358-l06",
+            "three-368-l04",
+            "three-394-l02j",
             "three-395-l03",
-            "three-359-l06",
-            "three-370-l04",
-            "three-399-l03",
-            "three-371-l04",
-            "three-360-l06",
-            "three-373-l04"
+            "three-369-l04",
+            "three-397-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
+            "three-398-l06",
+            "three-411-l04",
+            "three-399-l06",
+            "three-412-l03",
             "three-400-l06",
-            "three-413-l02",
+            "three-415-l02",
             "three-401-l06",
+            "three-413-l03",
             "three-414-l04",
-            "three-402-l06",
-            "three-415-l03",
-            "three-403-l06",
-            "three-417-l04",
-            "three-416-l03",
-            "three-418-l02",
-            "three-421-l04",
-            "three-422-l03"
+            "three-420-l02",
+            "three-417-l03",
+            "three-419-l04"
           ]
         }
       ]
@@ -2993,81 +3014,7 @@
           },
           "choices": ["今日", "来月", "今年"],
           "answer": 0,
-          "key": "four-458-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["fridge", "aru-masu"],
-          "trains": "aru",
-          "meaning": {
-            "id": "Ada kulkas.",
-            "en": "There's a fridge."
-          },
-          "tokens": ["れいぞうこ", "が", "あります"],
-          "distractors": ["年"],
-          "key": "four-461-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tomorrow"],
-          "meaning": {
-            "id": "besok",
-            "en": "tomorrow"
-          },
-          "choices": ["明日", "来月", "来年"],
-          "answer": 0,
-          "key": "four-464-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["table", "aru-masu"],
-          "trains": "aru",
-          "meaning": {
-            "id": "Ada meja makan.",
-            "en": "There's a table."
-          },
-          "tokens": ["テーブル", "が", "あります"],
-          "distractors": ["年"],
-          "key": "four-466-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["this-week"],
-          "jp": "こんしゅう",
-          "choices": [
-            {
-              "id": "minggu ini",
-              "en": "this week"
-            },
-            {
-              "id": "bulan depan",
-              "en": "next month"
-            },
-            {
-              "id": "bulan lalu",
-              "en": "last month"
-            }
-          ],
-          "answer": 0,
-          "key": "four-456-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yes", "drink-masu"],
-          "trains": "masu",
-          "choiceTrains": [null, "iru"],
-          "meaning": {
-            "id": "Ya, saya minum.",
-            "en": "Yes, I drink it."
-          },
-          "choices": ["はい、飲みます", "今日コーヒーを飲みます", "はい、います"],
-          "answer": 0,
-          "key": "four-479-l04"
+          "key": "four-456-l04"
         },
         {
           "kind": "drill",
@@ -3080,67 +3027,19 @@
           },
           "tokens": ["だいどころ", "が", "あります"],
           "distractors": ["何月"],
-          "key": "four-480-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["coffee", "drink-masu"],
-          "trains": "ask",
-          "choiceTrains": [null, "masu"],
-          "jp": "コーヒーを飲みますか",
-          "choices": [
-            {
-              "id": "Apakah kamu minum kopi?",
-              "en": "Do you drink coffee?"
-            },
-            {
-              "id": "Hari ini saya minum kopi.",
-              "en": "I'll drink coffee today."
-            },
-            {
-              "id": "Ya, saya minum.",
-              "en": "Yes, I drink it."
-            }
-          ],
-          "answer": 0,
-          "key": "four-502-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yes", "eat-masu"],
-          "trains": "masu",
-          "choiceTrains": ["masu", "iru"],
-          "jp": "はい、食べます",
-          "choices": [
-            {
-              "id": "Ya, saya makan.",
-              "en": "Yes, I do."
-            },
-            {
-              "id": "Ya, saya minum.",
-              "en": "Yes, I drink it."
-            },
-            {
-              "id": "Ya, ada.",
-              "en": "Yes, there is."
-            }
-          ],
-          "answer": 0,
-          "key": "four-503-l02"
+          "key": "four-457-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yesterday"],
+          "words": ["tomorrow"],
           "meaning": {
-            "id": "kemarin",
-            "en": "yesterday"
+            "id": "besok",
+            "en": "tomorrow"
           },
-          "choices": ["きのう", "来月", "今年"],
+          "choices": ["明日", "来月", "来年"],
           "answer": 0,
-          "key": "four-481-l04"
+          "key": "four-460-l04"
         },
         {
           "kind": "drill",
@@ -3153,193 +3052,7 @@
           },
           "tokens": ["おふろ", "が", "あります", "か"],
           "distractors": ["年"],
-          "key": "four-482-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["nanji"],
-          "trains": "ji",
-          "choiceTrains": ["ji", "when"],
-          "jp": "何時ですか",
-          "choices": ["何時ですか", "六時半です", "何時に食べますか"],
-          "answer": 0,
-          "key": "four-505-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["this-month"],
-          "jp": "今月",
-          "choices": [
-            {
-              "id": "bulan ini",
-              "en": "this month"
-            },
-            {
-              "id": "bulan depan",
-              "en": "next month"
-            },
-            {
-              "id": "minggu lalu",
-              "en": "last week"
-            }
-          ],
-          "answer": 0,
-          "key": "four-506-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tonight"],
-          "meaning": {
-            "id": "malam ini",
-            "en": "tonight"
-          },
-          "choices": ["こんばん", "さい", "たんじょうび"],
-          "answer": 0,
-          "key": "four-483-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["cat", "iru-masu"],
-          "trains": "iru",
-          "meaning": {
-            "id": "Ada kucing.",
-            "en": "There's a cat."
-          },
-          "tokens": ["ねこ", "が", "います"],
-          "distractors": ["一年"],
-          "key": "four-484-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["nangatsu"],
-          "jp": "何月",
-          "choices": [
-            {
-              "id": "bulan apa",
-              "en": "which month"
-            },
-            {
-              "id": "umur berapa",
-              "en": "how old"
-            },
-            {
-              "id": "jam berapa",
-              "en": "what time"
-            }
-          ],
-          "answer": 0,
-          "key": "four-508-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["boy", "iru-masu"],
-          "trains": "iru",
-          "meaning": {
-            "id": "Ada anak laki-laki.",
-            "en": "There's a boy."
-          },
-          "tokens": ["男の子", "が", "います"],
-          "distractors": ["年"],
-          "key": "four-520-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["curry", "eat-masu"],
-          "trains": "ask",
-          "choiceTrains": ["ask", null],
-          "jp": "カレーを食べますか",
-          "choices": [
-            {
-              "id": "Apakah kamu makan kari?",
-              "en": "Do you eat curry?"
-            },
-            {
-              "id": "Apakah kamu makan bekal?",
-              "en": "Do you eat a boxed lunch?"
-            },
-            {
-              "id": "Besok saya makan kari.",
-              "en": "I'll eat curry tomorrow."
-            }
-          ],
-          "answer": 0,
-          "key": "four-521-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["minute"],
-          "jp": "分",
-          "choices": [
-            {
-              "id": "menit",
-              "en": "minute"
-            },
-            {
-              "id": "bulan depan",
-              "en": "next month"
-            },
-            {
-              "id": "bulan lalu",
-              "en": "last month"
-            }
-          ],
-          "answer": 0,
-          "key": "four-522-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["one-day"],
-          "meaning": {
-            "id": "satu hari",
-            "en": "one day"
-          },
-          "choices": ["一日", "来月", "今年"],
-          "answer": 0,
-          "key": "four-523-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["clock"],
-          "jp": "時計",
-          "choices": [
-            {
-              "id": "jam dinding",
-              "en": "clock"
-            },
-            {
-              "id": "tahun (umur)",
-              "en": "years old"
-            },
-            {
-              "id": "separuh",
-              "en": "half (a part)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-524-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["girl", "iru-masu"],
-          "trains": "iru",
-          "meaning": {
-            "id": "Ada anak perempuan.",
-            "en": "There's a girl."
-          },
-          "tokens": ["女の子", "が", "います"],
-          "distractors": ["何月"],
-          "key": "four-525-l06"
+          "key": "four-461-l06"
         },
         {
           "kind": "drill",
@@ -3361,56 +3074,43 @@
             }
           ],
           "answer": 0,
-          "key": "four-527-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["half-part"],
-          "meaning": {
-            "id": "separuh",
-            "en": "half (a part)"
-          },
-          "choices": ["半分", "さい", "はたち"],
-          "answer": 0,
-          "key": "four-528-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["coffee", "drink-masu"],
-          "trains": "ask",
-          "choiceTrains": [null, "masu"],
-          "jp": "コーヒーを飲みますか",
-          "choices": [
-            {
-              "id": "Apakah kamu minum kopi?",
-              "en": "Do you drink coffee?"
-            },
-            {
-              "id": "Hari ini saya minum kopi.",
-              "en": "I'll drink coffee today."
-            },
-            {
-              "id": "Ya, saya minum.",
-              "en": "Yes, I drink it."
-            }
-          ],
-          "answer": 0,
-          "key": "four-526-l02"
+          "key": "four-454-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["dog", "iru-masu"],
+          "words": ["cat", "iru-masu"],
           "trains": "iru",
           "meaning": {
-            "id": "Ada anjing.",
-            "en": "There's a dog."
+            "id": "Ada kucing.",
+            "en": "There's a cat."
           },
-          "tokens": ["いぬ", "が", "います"],
-          "distractors": ["月"],
-          "key": "four-530-l06"
+          "tokens": ["ねこ", "が", "います"],
+          "distractors": ["一年"],
+          "key": "four-477-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yesterday"],
+          "meaning": {
+            "id": "kemarin",
+            "en": "yesterday"
+          },
+          "choices": ["きのう", "来月", "今年"],
+          "answer": 0,
+          "key": "four-478-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["spicy"],
+          "trains": "i-adj",
+          "choiceTrains": ["age", "na-adj"],
+          "jp": "からいです",
+          "choices": ["からいです", "六さいです", "静かです"],
+          "answer": 0,
+          "key": "four-500-l02j"
         },
         {
           "kind": "drill",
@@ -3432,7 +3132,295 @@
             }
           ],
           "answer": 0,
-          "key": "four-531-l03"
+          "key": "four-501-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["boy", "iru-masu"],
+          "trains": "iru",
+          "meaning": {
+            "id": "Ada anak laki-laki.",
+            "en": "There's a boy."
+          },
+          "tokens": ["男の子", "が", "います"],
+          "distractors": ["年"],
+          "key": "four-479-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tonight"],
+          "meaning": {
+            "id": "malam ini",
+            "en": "tonight"
+          },
+          "choices": ["こんばん", "さい", "たんじょうび"],
+          "answer": 0,
+          "key": "four-480-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["next-week"],
+          "jp": "らいしゅう",
+          "choices": [
+            {
+              "id": "minggu depan",
+              "en": "next week"
+            },
+            {
+              "id": "bulan depan",
+              "en": "next month"
+            },
+            {
+              "id": "bulan lalu",
+              "en": "last month"
+            }
+          ],
+          "answer": 0,
+          "key": "four-503-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["next-month"],
+          "jp": "来月",
+          "choices": [
+            {
+              "id": "bulan depan",
+              "en": "next month"
+            },
+            {
+              "id": "bulan lalu",
+              "en": "last month"
+            },
+            {
+              "id": "minggu lalu",
+              "en": "last week"
+            }
+          ],
+          "answer": 0,
+          "key": "four-507-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["girl", "iru-masu"],
+          "trains": "iru",
+          "meaning": {
+            "id": "Ada anak perempuan.",
+            "en": "There's a girl."
+          },
+          "tokens": ["女の子", "が", "います"],
+          "distractors": ["何月"],
+          "key": "four-481-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["one-day"],
+          "meaning": {
+            "id": "satu hari",
+            "en": "one day"
+          },
+          "choices": ["一日", "来月", "今年"],
+          "answer": 0,
+          "key": "four-482-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["day-o"],
+          "jp": "日",
+          "choices": ["日", "来月", "先月"],
+          "answer": 0,
+          "key": "four-504-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["dog", "iru-masu"],
+          "trains": "iru",
+          "meaning": {
+            "id": "Ada anjing.",
+            "en": "There's a dog."
+          },
+          "tokens": ["いぬ", "が", "います"],
+          "distractors": ["月"],
+          "key": "four-518-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hour-o"],
+          "jp": "じ",
+          "choices": [
+            {
+              "id": "jam (pukul)",
+              "en": "o'clock"
+            },
+            {
+              "id": "bulan depan",
+              "en": "next month"
+            },
+            {
+              "id": "tahun ini",
+              "en": "this year"
+            }
+          ],
+          "answer": 0,
+          "key": "four-519-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["half-part"],
+          "meaning": {
+            "id": "separuh",
+            "en": "half (a part)"
+          },
+          "choices": ["半分", "さい", "はたち"],
+          "answer": 0,
+          "key": "four-520-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["last-week"],
+          "jp": "せんしゅう",
+          "choices": [
+            {
+              "id": "minggu lalu",
+              "en": "last week"
+            },
+            {
+              "id": "bulan depan",
+              "en": "next month"
+            },
+            {
+              "id": "tahun lalu",
+              "en": "last year"
+            }
+          ],
+          "answer": 0,
+          "key": "four-521-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["dog", "iru-masu"],
+          "trains": "iru",
+          "meaning": {
+            "id": "Apakah ada anjing?",
+            "en": "Is there a dog?"
+          },
+          "tokens": ["いぬ", "が", "います", "か"],
+          "distractors": ["何月"],
+          "key": "four-522-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["minute"],
+          "jp": "分",
+          "choices": [
+            {
+              "id": "menit",
+              "en": "minute"
+            },
+            {
+              "id": "bulan depan",
+              "en": "next month"
+            },
+            {
+              "id": "bulan lalu",
+              "en": "last month"
+            }
+          ],
+          "answer": 0,
+          "key": "four-523-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["top"],
+          "meaning": {
+            "id": "atas",
+            "en": "on top"
+          },
+          "choices": ["上", "さい", "こんばん"],
+          "answer": 0,
+          "key": "four-524-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ichigatsu"],
+          "jp": "一月",
+          "choices": [
+            {
+              "id": "Januari",
+              "en": "January"
+            },
+            {
+              "id": "satu tahun",
+              "en": "one year"
+            },
+            {
+              "id": "jam satu",
+              "en": "one o'clock"
+            }
+          ],
+          "answer": 0,
+          "key": "four-525-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "room", "window", "aru-masu"],
+          "trains": "aru",
+          "meaning": {
+            "id": "Kamar ini ada jendelanya.",
+            "en": "This room has a window."
+          },
+          "tokens": ["この", "部屋", "は", "窓", "が", "あります"],
+          "distractors": ["たんじょうび"],
+          "key": "four-526-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["clock"],
+          "jp": "時計",
+          "choices": [
+            {
+              "id": "jam dinding",
+              "en": "clock"
+            },
+            {
+              "id": "tahun (umur)",
+              "en": "years old"
+            },
+            {
+              "id": "separuh",
+              "en": "half (a part)"
+            }
+          ],
+          "answer": 0,
+          "key": "four-527-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["under"],
+          "meaning": {
+            "id": "bawah",
+            "en": "under"
+          },
+          "choices": ["下", "さい", "こんばん"],
+          "answer": 0,
+          "key": "four-528-l04"
         }
       ],
       "sessions": [
@@ -3442,47 +3430,47 @@
             "age-listen-2",
             "age-guided-2",
             "four-match-extra-1",
-            "four-458-l04",
-            "four-461-l06",
+            "four-456-l04",
+            "four-457-l06",
             "age-listen-3",
             "age-guided-3",
-            "four-464-l04",
-            "four-466-l06",
-            "four-456-l03"
+            "four-460-l04",
+            "four-461-l06",
+            "four-454-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "four-match-extra-2",
-            "four-479-l04",
-            "four-480-l06",
-            "four-502-l03",
+            "four-477-l06",
+            "four-478-l04",
+            "four-500-l02j",
+            "four-501-l03",
+            "four-479-l06",
+            "four-480-l04",
             "four-503-l02",
-            "four-481-l04",
-            "four-482-l06",
-            "four-505-l02j",
-            "four-506-l03",
-            "four-483-l04",
-            "four-484-l06",
-            "four-508-l02"
+            "four-507-l03",
+            "four-481-l06",
+            "four-482-l04",
+            "four-504-l02j"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "four-match-extra-3",
-            "four-520-l06",
+            "four-518-l06",
+            "four-519-l03",
+            "four-520-l04",
             "four-521-l02",
-            "four-522-l03",
-            "four-523-l04",
-            "four-524-l02",
-            "four-525-l06",
+            "four-522-l06",
+            "four-523-l03",
+            "four-524-l04",
+            "four-525-l02",
+            "four-526-l06",
             "four-527-l03",
-            "four-528-l04",
-            "four-526-l02",
-            "four-530-l06",
-            "four-531-l03"
+            "four-528-l04"
           ]
         }
       ]
@@ -3608,111 +3596,6 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["dog", "iru-masu"],
-          "trains": "iru",
-          "meaning": {
-            "id": "Apakah ada anjing?",
-            "en": "Is there a dog?"
-          },
-          "tokens": ["いぬ", "が", "います", "か"],
-          "distractors": ["何月"],
-          "key": "palm-561-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["next-month"],
-          "jp": "来月",
-          "choices": [
-            {
-              "id": "bulan depan",
-              "en": "next month"
-            },
-            {
-              "id": "bulan lalu",
-              "en": "last month"
-            },
-            {
-              "id": "minggu lalu",
-              "en": "last week"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-572-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["top"],
-          "meaning": {
-            "id": "atas",
-            "en": "on top"
-          },
-          "choices": ["上", "さい", "こんばん"],
-          "answer": 0,
-          "key": "palm-573-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "room", "window", "aru-masu"],
-          "trains": "aru",
-          "meaning": {
-            "id": "Kamar ini ada jendelanya.",
-            "en": "This room has a window."
-          },
-          "tokens": ["この", "部屋", "は", "窓", "が", "あります"],
-          "distractors": ["たんじょうび"],
-          "key": "palm-562-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["nanji", "eat-masu"],
-          "trains": "when",
-          "choiceTrains": ["when", "ji"],
-          "jp": "何時に食べますか",
-          "choices": ["何時に食べますか", "八時にばんごはんを食べます", "何時ですか"],
-          "answer": 0,
-          "key": "palm-571-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["clock"],
-          "jp": "時計",
-          "choices": [
-            {
-              "id": "jam dinding",
-              "en": "clock"
-            },
-            {
-              "id": "tahun (umur)",
-              "en": "years old"
-            },
-            {
-              "id": "separuh",
-              "en": "half (a part)"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-578-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["under"],
-          "meaning": {
-            "id": "bawah",
-            "en": "under"
-          },
-          "choices": ["下", "さい", "こんばん"],
-          "answer": 0,
-          "key": "palm-579-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["toilet", "aru-masu"],
           "trains": "aru",
           "meaning": {
@@ -3721,17 +3604,75 @@
           },
           "tokens": ["トイレ", "が", "あります", "か"],
           "distractors": ["日"],
-          "key": "palm-563-l06"
+          "key": "palm-559-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ichiji"],
+          "jp": "一時",
+          "choices": [
+            {
+              "id": "jam satu",
+              "en": "one o'clock"
+            },
+            {
+              "id": "Januari",
+              "en": "January"
+            },
+            {
+              "id": "jam setengah dua",
+              "en": "half past one"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-570-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["outside"],
+          "meaning": {
+            "id": "luar",
+            "en": "outside"
+          },
+          "choices": ["外", "さい", "こんばん"],
+          "answer": 0,
+          "key": "palm-571-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ramen", "delicious"],
+          "trains": "i-adj",
+          "meaning": {
+            "id": "Ramennya enak.",
+            "en": "The ramen is tasty."
+          },
+          "tokens": ["ラーメン", "は", "おいしい", "です"],
+          "distractors": ["一年"],
+          "key": "palm-560-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["ichinen"],
-          "jp": "一年",
+          "words": ["yes", "eat-masu"],
+          "trains": "masu",
+          "choiceTrains": ["ask", "iru"],
+          "jp": "はい、食べます",
+          "choices": ["はい、食べます", "おべんとうを食べますか", "はい、います"],
+          "answer": 0,
+          "key": "palm-569-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ichijihan"],
+          "jp": "一時半",
           "choices": [
             {
-              "id": "satu tahun",
-              "en": "one year"
+              "id": "jam setengah dua",
+              "en": "half past one"
             },
             {
               "id": "Januari",
@@ -3743,7 +3684,54 @@
             }
           ],
           "answer": 0,
-          "key": "palm-574-l02"
+          "key": "palm-576-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["front"],
+          "meaning": {
+            "id": "depan",
+            "en": "in front"
+          },
+          "choices": ["前", "さい", "時計"],
+          "answer": 0,
+          "key": "palm-577-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["curry", "spicy"],
+          "trains": "i-adj",
+          "meaning": {
+            "id": "Karinya pedas.",
+            "en": "The curry is spicy."
+          },
+          "tokens": ["カレー", "は", "からい", "です"],
+          "distractors": ["日"],
+          "key": "palm-561-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["this-year"],
+          "jp": "今年",
+          "choices": [
+            {
+              "id": "tahun ini",
+              "en": "this year"
+            },
+            {
+              "id": "bulan depan",
+              "en": "next month"
+            },
+            {
+              "id": "bulan ini",
+              "en": "this month"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-572-l02"
         }
       ],
       "sessions": [
@@ -3752,16 +3740,16 @@
           "exercises": [
             "palm-write-date",
             "palm-listen",
-            "palm-561-l06",
-            "palm-572-l03",
-            "palm-573-l04",
+            "palm-559-l06",
+            "palm-570-l03",
+            "palm-571-l04",
             "palm-write-age",
-            "palm-562-l06",
-            "palm-571-l02j",
-            "palm-578-l03",
-            "palm-579-l04",
-            "palm-563-l06",
-            "palm-574-l02"
+            "palm-560-l06",
+            "palm-569-l02j",
+            "palm-576-l03",
+            "palm-577-l04",
+            "palm-561-l06",
+            "palm-572-l02"
           ]
         }
       ]
@@ -3804,34 +3792,25 @@
           "lines": [
             {
               "pattern": null,
-              "words": ["two", "hour-o"],
-              "jp": "二時です",
-              "meaning": {
-                "id": "Jam dua.",
-                "en": "It's two o'clock."
-              }
-            },
-            {
-              "pattern": null,
               "words": ["eight", "hour-o", "dinner", "eat-masu"],
               "jp": "八時にばんごはんを食べます",
               "meaning": {
                 "id": "Saya makan malam jam delapan.",
                 "en": "I have dinner at eight."
               }
+            },
+            {
+              "pattern": "age",
+              "words": ["child", "five", "age-o"],
+              "jp": "子どもは五さいです",
+              "meaning": {
+                "id": "Anak itu umur lima tahun.",
+                "en": "The child is five."
+              }
             }
           ],
           "choices": [
             [
-              {
-                "pattern": null,
-                "words": ["two", "hour-o"],
-                "jp": "二時です",
-                "meaning": {
-                  "id": "Jam dua.",
-                  "en": "It's two o'clock."
-                }
-              },
               {
                 "pattern": null,
                 "words": ["eight", "hour-o", "dinner", "eat-masu"],
@@ -3840,18 +3819,38 @@
                   "id": "Saya makan malam jam delapan.",
                   "en": "I have dinner at eight."
                 }
+              },
+              {
+                "pattern": "age",
+                "words": ["child", "five", "age-o"],
+                "jp": "子どもは五さいです",
+                "meaning": {
+                  "id": "Anak itu umur lima tahun.",
+                  "en": "The child is five."
+                }
               }
             ],
             [
               {
                 "pattern": null,
-                "words": ["two", "hour-o"],
-                "jp": "二時です",
+                "words": ["eight", "hour-o", "dinner", "eat-masu"],
+                "jp": "八時にばんごはんを食べます",
                 "meaning": {
-                  "id": "Jam dua.",
-                  "en": "It's two o'clock."
+                  "id": "Saya makan malam jam delapan.",
+                  "en": "I have dinner at eight."
                 }
               },
+              {
+                "pattern": "age",
+                "words": ["six", "age-o"],
+                "jp": "六さいです",
+                "meaning": {
+                  "id": "Enam tahun.",
+                  "en": "I'm six."
+                }
+              }
+            ],
+            [
               {
                 "pattern": null,
                 "words": ["six", "hour-o", "eat-masu"],
@@ -3860,25 +3859,14 @@
                   "id": "Saya makan jam enam.",
                   "en": "I eat at six."
                 }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["nanji"],
-                "jp": "何時ですか",
-                "meaning": {
-                  "id": "Jam berapa?",
-                  "en": "What time is it?"
-                }
               },
               {
-                "pattern": null,
-                "words": ["eight", "hour-o", "dinner", "eat-masu"],
-                "jp": "八時にばんごはんを食べます",
+                "pattern": "age",
+                "words": ["child", "five", "age-o"],
+                "jp": "子どもは五さいです",
                 "meaning": {
-                  "id": "Saya makan malam jam delapan.",
-                  "en": "I have dinner at eight."
+                  "id": "Anak itu umur lima tahun.",
+                  "en": "The child is five."
                 }
               }
             ]
@@ -3911,144 +3899,141 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["nihyaku", "yen"],
-          "trains": "price",
-          "choiceTrains": ["price", null],
-          "jp": "二百円です",
-          "choices": [
-            {
-              "id": "Dua ratus yen.",
-              "en": "Two hundred yen."
-            },
-            {
-              "id": "Seribu yen.",
-              "en": "A thousand yen."
-            },
-            {
-              "id": "Jam dua.",
-              "en": "It's two o'clock."
-            }
-          ],
-          "answer": 0,
-          "key": "review-597-l03"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
-          "words": ["two", "hour-o"],
+          "words": ["this-n", "bread", "bad-taste"],
+          "trains": "i-adj",
           "meaning": {
-            "id": "Jam dua.",
-            "en": "It's two o'clock."
+            "id": "Roti ini tidak enak.",
+            "en": "This bread tastes bad."
           },
-          "tokens": ["二", "時", "です"],
+          "tokens": ["この", "パン", "は", "まずい", "です"],
           "distractors": ["年"],
-          "key": "review-598-l06"
+          "key": "review-594-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["outside"],
+          "words": ["inside"],
           "meaning": {
-            "id": "luar",
-            "en": "outside"
+            "id": "dalam",
+            "en": "inside"
           },
-          "choices": ["外", "さい", "こんばん"],
+          "choices": ["中", "さい", "半分"],
           "answer": 0,
-          "key": "review-600-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["nihyaku", "yen"],
-          "trains": "price",
-          "choiceTrains": ["price", null],
-          "jp": "二百円です",
-          "choices": [
-            {
-              "id": "Dua ratus yen.",
-              "en": "Two hundred yen."
-            },
-            {
-              "id": "Seribu yen.",
-              "en": "A thousand yen."
-            },
-            {
-              "id": "Jam dua.",
-              "en": "It's two o'clock."
-            }
-          ],
-          "answer": 0,
-          "key": "review-596-l02"
+          "key": "review-595-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ichiji"],
-          "jp": "一時",
+          "words": ["nanji"],
+          "jp": "何時",
           "choices": [
             {
-              "id": "jam satu",
-              "en": "one o'clock"
+              "id": "jam berapa",
+              "en": "what time"
             },
             {
-              "id": "Januari",
-              "en": "January"
+              "id": "umur berapa",
+              "en": "how old"
             },
             {
-              "id": "jam setengah dua",
-              "en": "half past one"
+              "id": "bulan apa",
+              "en": "which month"
             }
           ],
           "answer": 0,
-          "key": "review-601-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["cat", "iru-masu"],
-          "trains": "iru",
-          "meaning": {
-            "id": "Apakah ada kucing?",
-            "en": "Is there a cat?"
-          },
-          "tokens": ["ねこ", "が", "います", "か"],
-          "distractors": ["年"],
-          "key": "review-603-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["front"],
-          "meaning": {
-            "id": "depan",
-            "en": "in front"
-          },
-          "choices": ["前", "さい", "時計"],
-          "answer": 0,
-          "key": "review-604-l04"
+          "key": "review-596-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["next-week"],
-          "jp": "らいしゅう",
+          "words": ["last-month"],
+          "jp": "先月",
           "choices": [
             {
-              "id": "minggu depan",
-              "en": "next week"
+              "id": "bulan lalu",
+              "en": "last month"
             },
             {
               "id": "bulan depan",
               "en": "next month"
             },
             {
-              "id": "bulan lalu",
-              "en": "last month"
+              "id": "tahun lalu",
+              "en": "last year"
             }
           ],
           "answer": 0,
-          "key": "review-602-l02"
+          "key": "review-597-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["coffee", "hot"],
+          "trains": "i-adj",
+          "meaning": {
+            "id": "Kopinya panas.",
+            "en": "The coffee is hot."
+          },
+          "tokens": ["コーヒー", "は", "熱い", "です"],
+          "distractors": ["たんじょうび"],
+          "key": "review-598-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["behind"],
+          "meaning": {
+            "id": "belakang",
+            "en": "behind"
+          },
+          "choices": ["後ろ", "さい", "半分"],
+          "answer": 0,
+          "key": "review-599-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["today"],
+          "jp": "今日",
+          "choices": [
+            {
+              "id": "hari ini",
+              "en": "today"
+            },
+            {
+              "id": "bulan depan",
+              "en": "next month"
+            },
+            {
+              "id": "tahun ini",
+              "en": "this year"
+            }
+          ],
+          "answer": 0,
+          "key": "review-600-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["age-o"],
+          "jp": "さい",
+          "choices": [
+            {
+              "id": "tahun (umur)",
+              "en": "years old"
+            },
+            {
+              "id": "umur 20",
+              "en": "twenty years old"
+            },
+            {
+              "id": "gedung",
+              "en": "building"
+            }
+          ],
+          "answer": 0,
+          "key": "review-601-l02"
         }
       ],
       "sessions": [
@@ -4058,19 +4043,19 @@
             "review-write-date",
             "review-listen",
             "review-match-1",
-            "review-597-l03",
-            "review-598-l06",
-            "review-600-l04",
+            "review-594-l06",
+            "review-595-l04",
+            "review-596-l03",
             "review-write-age",
             "review-match-2",
-            "review-596-l02",
+            "review-597-l02",
             "review-match-3",
-            "review-601-l03",
+            "review-598-l06",
             "review-match-4",
-            "review-603-l06",
+            "review-599-l04",
             "review-match-5",
-            "review-604-l04",
-            "review-602-l02"
+            "review-600-l03",
+            "review-601-l02"
           ]
         }
       ]

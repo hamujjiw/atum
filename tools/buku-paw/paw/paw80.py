@@ -30,7 +30,7 @@ BOOK = Book(
                 'ねている間ずっとかしつきをつけています',
             ],
             body='Berbeda dari 〜間に (Paw 72, untuk satu kejadian singkat di tengah rentang), pola *〜間* *tanpa に* '
-                 'dipakai ketika kegiatan kedua berlangsung *terus-menerus sepanjang rentang waktu itu* — sering '
+                 'dipakai ketika kegiatan kedua berlangsung *terus-menerus sepanjang rentang waktu itu*, sering '
                  'dipertegas dengan kata *ずっと* (*夜の間ずっとだんぼうをつけています*).',
             tips=[
                 'Ingat perbedaannya: 〜間に = satu aksi singkat di tengah jalan; 〜間 (tanpa に) = terus-menerus dari awal sampai akhir (sering bersama ずっと).',
@@ -75,15 +75,16 @@ BOOK = Book(
         'title': 'Menjelaskan keluhan di klinik Kobe',
         'intro': 'Karena agak masuk angin (かぜぎみ), Rina memeriksakan diri ke klinik dekat apartemennya.',
         'lines': [
-            ('Rina', '夜の間ずっとだんぼうをつけています'),
-            ('Rina', 'ねている間ずっとかしつきをつけています'),
+            ('Dokter', 'どうしましたか'),
             ('Rina', '夜に熱が出ることがあります'),
             ('Rina', '夜にせきが出ることがあります'),
-            ('Rina', '夜にねむれないことがあります'),
+            ('Dokter', 'そうなんですか'),
+            ('Rina', 'ねている間ずっとかしつきをつけています'),
+            ('Dokter', '熱がありますから、むりしないほうがいいです'),
         ],
         'questions': [
-            ask('Dua alat apa yang terus dinyalakan Rina sepanjang malam saat tidur?', 'Pemanas ruangan (だんぼう) dan pelembap udara (かしつき).'),
-            ask('Tiga keluhan apa yang kadang dialami Rina pada malam hari?', 'Kadang demam (熱が出る), kadang batuk (せきが出る), dan kadang tidak bisa tidur (ねむれない).'),
+            ask('Dua keluhan apa yang kadang dialami Rina pada malam hari?', 'Kadang demam (熱が出る) dan kadang batuk (せきが出る).'),
+            ask('Alat apa yang terus dinyalakan Rina selama tidur, dan apa saran dokter?', 'Pelembap udara (かしつき); dokter menyarankan agar tidak memaksakan diri karena demam (むりしないほうがいいです).'),
         ],
     },
     culture=[

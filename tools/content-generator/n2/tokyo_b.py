@@ -9,7 +9,6 @@ def s9(kanji):
         W('kasetsu', 'かせつ', 'hipotesis', 'hypothesis', '仮説'),
         W('kenshou', 'けんしょう', 'verifikasi', 'verification', '検証'),
         W('bunseki', 'ぶんせき', 'analisis', 'analysis', '分析'),
-        W('souzou', 'そうぞう', 'imajinasi', 'imagination', '想像'),
         W('kousatsu', 'こうさつ', 'kajian mendalam', 'consideration, study', '考察'),
         W('ronbun', 'ろんぶん', 'skripsi, makalah', 'thesis, paper', '論文'),
         W('jikken', 'じっけん', 'eksperimen', 'experiment', '実験'),
@@ -49,7 +48,7 @@ def s9(kanji):
           ('Pakai わけもなく sebelum kata kerja atau sifat untuk arti "tanpa alasan jelas …"',
            'Use わけもなく before a verb or adjective to mean "for no clear reason …"'),
           ('Tanpa alasan jelas', 'For no clear reason'),
-          ['souzou', 'kousatsu', 'ronbun', 'kenkyuushitsu'], [
+          ['kousatsu', 'ronbun', 'kenkyuushitsu'], [
               ('{old}{kioku}を{souzou}して、わけもなく{worry-n}に{naru-mashita}', 'Membayangkan ingatan lama, tanpa alasan jelas aku cemas.', 'Imagining old memories, I grew anxious for no reason.'),
               ('{gakkai}の{front}で、わけもなく{kokoro}が{worry-n}に{naru-masu}', 'Menjelang konferensi, hatiku cemas tanpa alasan jelas.', 'Before the conference, my heart worries for no reason.'),
               ('{kenkyuushitsu}で{ronbun}を{write-v}のが、わけもなく{fun-a}です', 'Menulis makalah di ruang riset terasa seru tanpa alasan.', 'Writing papers in the lab feels fun for no clear reason.'),
@@ -71,7 +70,6 @@ def s10(kanji):
         W('sakka', 'さっか', 'penulis, pengarang', 'author, writer', '作家'),
         W('shishuu', 'ししゅう', 'antologi puisi', 'poetry collection', '詩集'),
         W('monogatari', 'ものがたり', 'kisah cerita', 'tale, story', '物語'),
-        W('hyougen', 'ひょうげん', 'ungkapan, ekspresi', 'expression', '表現'),
     ], kanji)
     s.pat('gatai', 'V(ます)がたい',
           ('Pakai V(ます)がたい untuk hal yang sangat sulit dilakukan secara batin, logika, atau perasaan.',
@@ -105,7 +103,7 @@ def s10(kanji):
           ('Pakai げ sesudah kata sifat/benda untuk arti "tampak …"',
            'Use げ after an adjective stem to mean "seeming / looking …"'),
           ('Tampak berkesan', 'Looking / seeming'),
-          ['honyaku', 'shuppan', 'monogatari', 'hyougen'], [
+          ['honyaku', 'shuppan', 'monogatari'], [
               ('{monogatari}を{roudoku}する{child}は、とてもたのしげです', 'Anak yang membacakan kisah itu tampak sangat gembira.', 'The child reading the story aloud looks very happy.'),
               ('{shuppan}が{okuremashita}ので、{kare}は{zannen}げな{koe}でした', 'Karena penerbitan tertunda, suaranya tampak penuh sesal.', 'Since publishing was late, his voice sounded regretful.'),
               ('{sakka}は{worry-n}げな{face}で、{honyaku}の{hyougen}を{watch-masu}', 'Penulis melihat ungkapan terjemahan dengan wajah tampak cemas.', 'The author checks the translation looking worried.'),
@@ -405,7 +403,6 @@ def s16(kanji):
         W('shikaku', 'しかく', 'kualifikasi, sertifikasi', 'qualification', '資格'),
         W('tenmondai', 'てんもんだい', 'observatorium', 'observatory', '天文台'),
         W('kibou', 'きぼう', 'harapan cita-cita', 'hope, wish', '希望'),
-        W('shakai', 'しゃかい', 'masyarakat', 'society', '社会'),
         W('seikatsu', 'せいかつ', 'kehidupan', 'life, living', '生活'),
         W('katsuyaku', 'かつやく', 'kiprah, berperan aktif', 'active role', '活躍'),
     ], kanji)
@@ -428,7 +425,7 @@ def s16(kanji):
           ('Pakai にいたる sesudah kata benda/kerja untuk arti "berujung / sampai pada …"',
            'Use にいたる after a noun or verb to mean "to lead to / reach the point of …"'),
           ('Sampai pada tahap', 'Lead to / reach'),
-          ['menkyo', 'shakai', 'seikatsu'], [
+          ['menkyo', 'seikatsu'], [
               ('{long}{kenkyuu}の{kekka}、{riron}が{kansei}するにいたりました', 'Hasil riset panjang berujung pada tuntasnya teori.', 'Long research finally led to completing the theory.'),
               ('{nintai}の{kunren}の{kekka}、{menkyo}の{seika}にいたりました', 'Hasil pelatihan penuh sabar berujung pada raihan lisensi.', 'Patient training finally led to earning the license.'),
               ('{every-day}の{benkyou}により、{sotsugyou}と{shuuryou}にいたりました', 'Berkat belajar tiap hari, sampailah pada kelulusan.', 'Through daily study, we reached graduation and completion.'),

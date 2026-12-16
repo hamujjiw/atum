@@ -17,8 +17,8 @@ export const t: Strings = {
     freeBadge: '100% free · no ads',
     purposes: [
       'Servers & native Japanese audio',
-      'Free printable Buku Paw PDFs',
-      'JLPT N1 development',
+      'Free printable Paw Book PDFs',
+      'JLPT N2 & N1 development',
     ],
     action: 'Feed via Saweria',
     optional: 'Optional. Learning stays free.',
@@ -85,8 +85,8 @@ export const t: Strings = {
     },
   },
   maintenance: {
-    title: "Atum's getting fixed...",
-    body: "We're doing some fixes and updates, hang tight, atum will be back soon :>",
+    title: "atum's getting fixed...",
+    body: "We're doing some fixes and updates. Hang tight, atum will be back soon.",
   },
   app: {
     name: 'atum',
@@ -249,7 +249,7 @@ export const t: Strings = {
   },
 
   focus: {
-    reasons: { budaya: 'Culture', kerja: 'Work', studi: 'Study', penasaran: 'Travel' },
+    reasons: { budaya: 'Culture', kerja: 'Work', studi: 'Study', penasaran: 'Curious' },
     settingTitle: 'Learning goal',
   },
 
@@ -829,10 +829,10 @@ export const t: Strings = {
     bonus: (koban: number) => `${formatNumber(koban)} bonus`,
     today: (n: number, cap: number) => `${n}/${cap} koban today`,
     dailyRow: (n: number, cap: number) => `Today: ${n} of ${cap} daily koban`,
-    capped: 'Daily koban are full. More tomorrow, and unit tests and exams still give koban.',
+    capped: 'Daily koban are full. More tomorrow, and Paw reviews and exams still give koban.',
     fullHead: "Today's koban are all collected",
-    full: 'More tomorrow. Unit tests and exams still give koban.',
-    migrateNotice: 'Koban come from lessons, unit tests, exams, and your daily goal.',
+    full: 'More tomorrow. Paw reviews and exams still give koban.',
+    migrateNotice: 'Koban come from lessons, Paw reviews, exams, and your daily goal.',
   },
 
   romajiNotice: {
@@ -1071,7 +1071,7 @@ export const t: Strings = {
     testLocked: 'Finish all four lessons first',
     examLocked: 'Finish every unit in this stage first',
     kanaTitle: 'Learn hiragana in the Characters tab',
-    catOnMap: 'Your cat is waiting next to the unit test',
+    catOnMap: 'Your cat is waiting next to the Paw review',
     loadFailed: 'Something went wrong. Try again.',
     loadingLabel: 'Loading home',
     loadingWalk: 'Your cat is walking over to your map',
@@ -1610,9 +1610,9 @@ export const t: Strings = {
       earned: 'You finished your first lesson!',
     },
     'unit-pertama': {
-      name: 'First Unit',
-      requirement: 'Pass your first unit test',
-      earned: 'You passed your first unit test!',
+      name: 'First Paw',
+      requirement: 'Pass your first Paw review',
+      earned: 'You passed your first Paw review!',
     },
     'streak-7': {
       name: 'Full Week',
@@ -1711,8 +1711,8 @@ export const t: Strings = {
     },
     'warga-hiroshima': {
       name: 'Hiroshima Local',
-      requirement: 'Pass the Hiroshima Stage 1 exam',
-      earned: 'You passed the Hiroshima Stage 1 exam!',
+      requirement: 'Legacy badge: arrived in Hiroshima',
+      earned: 'You arrived in Hiroshima!',
     },
     'warga-okayama': {
       name: 'Okayama Local',
@@ -2049,7 +2049,7 @@ export const t: Strings = {
       },
       mulaiHiroshima: {
         name: 'Start Hiroshima',
-        detail: '18 Fukuoka Paws and Hiroshima ticket done, ready for Paw 19 in Hiroshima',
+        detail: '24 Fukuoka Paws and Hiroshima ticket done, ready for Paw 25 in Hiroshima',
       },
       tamatHiroshima: {
         name: 'Hiroshima complete',
@@ -2062,7 +2062,7 @@ export const t: Strings = {
       tamatOkayama: {
         name: 'Okayama complete',
         detail:
-          '60 Paws done, 196 kanji (Fukuoka–Okayama), Okayama letters unlocked, ready for Kobe',
+          '72 Paws done, 196 kanji (Fukuoka to Okayama), Okayama letters unlocked, ready for Kobe',
       },
       siapPaw: {
         name: 'Newest Paw ready',
@@ -2141,7 +2141,7 @@ export const t: Strings = {
     freeBody: 'All material is free to study, with no subscription or koban purchases.',
     releaseTitle: 'What’s in this version',
     release: [
-      '60 Paws across Fukuoka, Hiroshima, and Okayama, with reviews and exams.',
+      '168 Paws across 7 cities (JLPT N5 to N3), with reviews and exams.',
       'Hiragana, katakana, kanji, and a word collection that follows your study progress.',
       'Cat chats, stories, Tegami letters, and recorded Japanese audio.',
       'Accounts to continue on another device, light and dark themes, and two interface languages.',
@@ -2256,7 +2256,7 @@ export const t: Strings = {
       },
       {
         title: 'Where it’s stored',
-        body: 'Without an account, study progress stays in your browser and is not synced to a server. With an account, progress is also stored in Supabase’s Seoul region, South Korea. Access to study data is restricted to its owner’s account. Offline changes sync when you reconnect. Feedback sent from Settings or from the one-time invitation in the app is stored in Supabase with the app version and language, plus the account ID when the sender is signed in, and summarized once a day to atum’s inbox through Resend. For admin statistics, Supabase also records account sign-in times, Buku Paw downloads per account, and app errors without identity from signed-in accounts (type, short message, page, and version).',
+        body: 'Without an account, study progress stays in your browser and is not synced to a server. With an account, progress is also stored in Supabase’s Seoul region, South Korea. Access to study data is restricted to its owner’s account. Offline changes sync when you reconnect. Feedback sent from Settings or from the one-time invitation in the app is stored in Supabase with the app version and language, plus the account ID when the sender is signed in, and summarized once a day to atum’s inbox through Resend. For admin statistics, Supabase also records account sign-in times, Paw Book downloads per account, and app errors without identity from signed-in accounts (type, short message, page, and version).',
       },
       {
         title: 'Device storage',
@@ -2384,7 +2384,7 @@ export const t: Strings = {
     due: (count: number) => `${count} words are waiting for review. Let’s go!`,
     reviewGreeting: 'A quick review? I’m here with you.',
     nothingDue: 'Nothing to review yet. Try a practice mode?',
-    words: (count: number) => `You’ve collected ${count} words.`,
+    words: (count: number) => `You’ve collected ${formatNumber(count)} words.`,
   },
   invite: {
     mistakes: (count: number) =>
@@ -2436,7 +2436,7 @@ export const t: Strings = {
       wrong: 'Wrong',
       combo: 'Combo',
     },
-    comboTitle: 'Duolingo-Style Combo Animations',
+    comboTitle: 'Streak Combo Animations',
     comboBody:
       'Test the glossy progress bar with tip sparks (green 1–4, orange-gold 5–9, shining gold 10+) and full Atum cat milestone celebrations.',
     comboStepBtn: '+1 Correct',
@@ -2733,7 +2733,7 @@ export const t: Strings = {
       },
       {
         title: 'City Map & Paws',
-        body: 'Once Kana is complete, your Japan city journey and Paw trail unlock in the Learn tab.',
+        body: 'Once Kana is complete, your Japan city route and Paw trail unlock in the Learn tab.',
       },
       {
         title: 'Review, Patterns & JLPT',

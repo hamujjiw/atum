@@ -80,7 +80,7 @@ def _build():
     RYOURI_TSUKUREMASU = L('{japan}の{cooking}が{tsukuremasu}', 'Saya bisa membuat masakan Jepang.', 'I can cook Japanese food.', 'kanou')
     PIANO_HIKEMASU = L('{piano}が{hikemasu}', 'Saya bisa bermain piano.', 'I can play the piano.', 'kanou')
     OYOGEMASU = L('{self}は{oyogemasu}', 'Saya bisa berenang.', 'I can swim.', 'kanou')
-    UTAEMASU = L('{japanese}で{utaemasu}', 'Saya bisa menyanyi dalam bahasa Jepang.', 'I can sing in Japanese.', 'kanou')
+    UTAEMASU = L('{japanese-lang}で{utaemasu}', 'Saya bisa menyanyi dalam bahasa Jepang.', 'I can sing in Japanese.', 'kanou')
     UNTEN_DEKIMASU = L('{car}が{untendekimasu}', 'Saya bisa menyetir mobil.', 'I can drive a car.', 'kanou')
     ASHITA_KORAREMASU = L('{tomorrow}{okayama}へ{koraremasu}か', 'Apakah kamu bisa datang ke Okayama besok?', 'Can you come to Okayama tomorrow?', 'kanou')
 
@@ -95,8 +95,8 @@ def _build():
     AJI_GOOD = L('{momo}の{aji}は{delicious}です', 'Rasa buah persiknya enak.', 'The peach flavor is delicious.', None)
 
     # --- Langkah 3: mou-kanou-neg & tempat ---
-    MOU_TABE_NG = L('{onaka-ippai}です、{already}{taberaremasen}', 'Saya sudah sangat kenyang, tak bisa makan lagi.', "I'm completely full, I can't eat anymore.", 'mou-kanou-neg')
-    YOKATTARA_KIBI = L('{yokattara}{kibidango}が{taberaremasu}よ', 'Kalau mau, kamu bisa makan kibidango lho.', 'If you like, you can have some kibidango.', 'mou-kanou-neg')
+    MOU_TABE_NG = L('{onaka-ippai}です。{already}{taberaremasen}', 'Saya sudah sangat kenyang. Tidak bisa makan lagi.', "I'm completely full. I can't eat anymore.", 'mou-kanou-neg')
+    YOKATTARA_KIBI = L('{yokattara}、{kibidango}を{eat-masen}か', 'Kalau mau, mau makan kibidango?', 'If you like, would you like some kibidango?', 'mou-kanou-neg')
     EKI_KAEMASU = L('{station}で{kibidango}と{momo}が{kaemasu}', 'Di stasiun bisa beli kibidango dan buah persik.', 'You can buy kibidango and peaches at the station.', 'kanou')
     MOU_NOMI_NG = L('{already}{taberaremasen}', 'Saya sudah tidak sanggup makan lagi.', "I can't eat anymore.", 'mou-kanou-neg')
     RYOKOU_MOMO = L('{travel}で{okayama}の{momo}が{taberaremasu}', 'Dalam perjalanan ini kita bisa makan persik Okayama.', 'On this trip we can eat Okayama peaches.', 'kanou')
@@ -214,7 +214,7 @@ def _build():
                 p.write(
                     's3-write-full',
                     'mou-kanou-neg',
-                    '{onaka-ippai}です、{already}{taberaremasen}',
+                    '{onaka-ippai}です。{already}{taberaremasen}',
                     'Bilang kamu sudah kenyang sekali dan tidak bisa makan lagi.',
                     "Say you're completely full and can't eat anymore.",
                 ),
@@ -274,9 +274,9 @@ def _build():
                 p.write(
                     'palm-mou-neg',
                     'mou-kanou-neg',
-                    '{yokattara}{kibidango}が{taberaremasu}よ',
-                    'Tawarkan kibidango dengan ramah ("kalau mau...").',
-                    'Warmly offer kibidango ("if you like...").',
+                    '{yokattara}、{kibidango}を{eat-masen}か',
+                    'Tawarkan kibidango dengan ramah: kalau mau, mau makan kibidango?',
+                    'Warmly offer kibidango: if you like, would you like some kibidango?',
                 ),
                 understand('palm-listen', 'listen', [ASK_PORK, NO_PORK_OK], [YOKATTARA_KIBI, MOU_TABE_NG], [ASHITA_KORAREMASU, UNTEN_NG]),
             ],
@@ -304,7 +304,7 @@ def _build():
                 p.write(
                     'rev-mou-neg',
                     'mou-kanou-neg',
-                    '{onaka-ippai}です、{already}{taberaremasen}',
+                    '{onaka-ippai}です。{already}{taberaremasen}',
                     'Bilang kamu sudah kenyang sekali, tidak bisa makan lagi.',
                     "Say you're completely full and can't eat anymore.",
                 ),

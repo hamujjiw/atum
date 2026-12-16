@@ -43,6 +43,41 @@
       "spellings": ["返事"]
     },
     {
+      "key": "kadai",
+      "jp": "かだい",
+      "meaning": {
+        "id": "tugas, isu utama",
+        "en": "task, issue"
+      },
+      "spellings": ["課題"]
+    },
+    {
+      "key": "taisaku",
+      "jp": "たいさく",
+      "meaning": {
+        "id": "langkah penanggulangan",
+        "en": "countermeasure"
+      },
+      "spellings": ["対策"]
+    },
+    {
+      "key": "risuku",
+      "jp": "リスク",
+      "meaning": {
+        "id": "risiko",
+        "en": "risk"
+      }
+    },
+    {
+      "key": "kouka",
+      "jp": "こうか",
+      "meaning": {
+        "id": "efek, khasiat",
+        "en": "effect, effectiveness"
+      },
+      "spellings": ["効果"]
+    },
+    {
       "key": "anken",
       "jp": "あんけん",
       "meaning": {
@@ -87,6 +122,33 @@
       },
       "spellings": ["話し合います"],
       "form": true
+    },
+    {
+      "key": "hanashiai",
+      "jp": "はなしあい",
+      "meaning": {
+        "id": "perundingan, diskusi",
+        "en": "talk, discussion"
+      },
+      "spellings": ["話し合い"]
+    },
+    {
+      "key": "ketsuron",
+      "jp": "けつろん",
+      "meaning": {
+        "id": "kesimpulan",
+        "en": "conclusion"
+      },
+      "spellings": ["結論"]
+    },
+    {
+      "key": "kettei",
+      "jp": "けってい",
+      "meaning": {
+        "id": "keputusan",
+        "en": "decision"
+      },
+      "spellings": ["決定"]
     }
   ],
   "carriers": [
@@ -149,7 +211,10 @@
           "words": ["teinei", "meue"]
         },
         {
-          "words": ["kujou", "henji"]
+          "words": ["kujou", "henji", "kadai"]
+        },
+        {
+          "words": ["taisaku", "risuku", "kouka"]
         },
         {
           "pattern": "nitaishite",
@@ -247,8 +312,8 @@
               "en": "superior, senior"
             },
             {
-              "id": "repot-repot",
-              "en": "all the way, specially"
+              "id": "cara berpikir",
+              "en": "way of thinking"
             }
           ],
           "answer": 0,
@@ -269,8 +334,8 @@
               "en": "polite, careful"
             },
             {
-              "id": "kebiasaan",
-              "en": "custom"
+              "id": "ciri khas, karakteristik",
+              "en": "characteristic, feature"
             }
           ],
           "answer": 0,
@@ -288,8 +353,8 @@
           },
           "choices": [
             "あせることはありません",
-            "わざわざ来ることはありません",
-            "えんりょすることはありません"
+            "えんりょすることはありません",
+            "心配することはありません"
           ],
           "answer": 0,
           "key": "one-05-l04"
@@ -297,7 +362,7 @@
         {
           "key": "one-07-l05",
           "kind": "match",
-          "words": ["okuretemo", "tsukattemo", "kaettemo", "aseru-v"]
+          "words": ["kanou", "yuukou", "youi-n3", "aseru-v"]
         },
         {
           "kind": "drill",
@@ -327,12 +392,12 @@
               "en": "There is no need to rush."
             },
             {
-              "id": "Tidak perlu repot-repot datang.",
-              "en": "There is no need to come all the way."
-            },
-            {
               "id": "Tidak perlu sungkan.",
               "en": "There is no need to hold back."
+            },
+            {
+              "id": "Tidak perlu khawatir.",
+              "en": "There is no need to worry."
             }
           ],
           "answer": 0,
@@ -366,8 +431,8 @@
               "en": "superior, senior"
             },
             {
-              "id": "daerah",
-              "en": "region"
+              "id": "kebiasaan",
+              "en": "custom"
             }
           ],
           "answer": 0,
@@ -399,16 +464,16 @@
               "en": "complaint"
             },
             {
-              "id": "balasan",
-              "en": "reply"
+              "id": "tugas, isu utama",
+              "en": "task, issue"
             },
             {
-              "id": "dialek",
-              "en": "dialect"
+              "id": "perbedaan",
+              "en": "difference"
             }
           ],
           "answer": 0,
-          "key": "one-31-l03"
+          "key": "one-29-l03"
         },
         {
           "kind": "drill",
@@ -421,28 +486,38 @@
               "en": "reply"
             },
             {
-              "id": "keluhan",
-              "en": "complaint"
+              "id": "tugas, isu utama",
+              "en": "task, issue"
             },
             {
-              "id": "dialek",
-              "en": "dialect"
+              "id": "perbedaan",
+              "en": "difference"
             }
           ],
           "answer": 0,
-          "key": "one-32-l02"
+          "key": "one-30-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["teinei"],
-          "meaning": {
-            "id": "sopan, teliti",
-            "en": "polite, careful"
-          },
-          "choices": ["ていねい", "返事", "方言"],
+          "type": "L03",
+          "words": ["kadai"],
+          "jp": "かだい",
+          "choices": [
+            {
+              "id": "tugas, isu utama",
+              "en": "task, issue"
+            },
+            {
+              "id": "balasan",
+              "en": "reply"
+            },
+            {
+              "id": "ciri khas, karakteristik",
+              "en": "characteristic, feature"
+            }
+          ],
           "answer": 0,
-          "key": "one-46-l04"
+          "key": "one-31-l03"
         },
         {
           "kind": "drill",
@@ -454,32 +529,23 @@
             "en": "There is no need to worry."
           },
           "tokens": ["心配", "する", "ことはありません"],
-          "distractors": ["コンビニ"],
+          "distractors": ["かだい"],
           "key": "one-33-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["aseru-v"],
-          "trains": "koto-wa-nai",
-          "choiceTrains": ["koto-wa-nai", "koto-wa-nai"],
-          "jp": "あせることはありません",
-          "choices": [
-            {
-              "id": "Tidak perlu panik.",
-              "en": "There is no need to rush."
-            },
-            {
-              "id": "Tidak perlu sungkan.",
-              "en": "There is no need to hold back."
-            },
-            {
-              "id": "Tidak perlu khawatir.",
-              "en": "There is no need to worry."
-            }
-          ],
+          "type": "L09",
+          "words": ["fireworks", "nakitai", "pretty"],
+          "trains": "kurai",
+          "meaning": {
+            "id": "Kembang apinya indah sampai mau nangis.",
+            "en": "The fireworks were so beautiful I could have cried."
+          },
+          "before": "花火はなきたい",
+          "after": "きれいでした",
+          "choices": ["くらい", "ばかり", "ように"],
           "answer": 0,
-          "key": "one-64-l02"
+          "key": "one-46-l09"
         },
         {
           "kind": "drill",
@@ -502,14 +568,14 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["meue"],
+          "words": ["kadai"],
           "meaning": {
-            "id": "orang yang lebih senior",
-            "en": "superior, senior"
+            "id": "tugas, isu utama",
+            "en": "task, issue"
           },
-          "choices": ["目上", "返事", "くじょう"],
+          "choices": ["かだい", "返事", "とくちょう"],
           "answer": 0,
-          "key": "one-48-l04"
+          "key": "one-32-l04"
         },
         {
           "kind": "drill",
@@ -526,18 +592,18 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["aseru-v"],
-          "trains": "koto-wa-nai",
-          "choiceTrains": ["koto-wa-nai", "koto-wa-nai"],
-          "jp": "あせることはありません",
-          "choices": [
-            "あせることはありません",
-            "わざわざ来ることはありません",
-            "えんりょすることはありません"
-          ],
+          "type": "L09",
+          "words": ["shopping", "bank", "go-masu"],
+          "trains": "tsuideni",
+          "meaning": {
+            "id": "Sekalian belanja, saya ke bank.",
+            "en": "While I am out shopping, I will go to the bank."
+          },
+          "before": "買い物",
+          "after": "銀行へ行きます",
+          "choices": ["のついでに", "のわりに", "のくせに"],
           "answer": 0,
-          "key": "one-66-l02j"
+          "key": "one-49-l09"
         },
         {
           "kind": "drill",
@@ -551,25 +617,59 @@
           },
           "decoys": [
             {
-              "id": "menyerahkan",
-              "en": "dropped off"
+              "id": "binatu",
+              "en": "dry cleaner"
             }
           ],
           "key": "one-36-l06j"
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["teinei"],
+          "meaning": {
+            "id": "sopan, teliti",
+            "en": "polite, careful"
+          },
+          "choices": ["ていねい", "かだい", "違い"],
+          "answer": 0,
+          "key": "one-47-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L03",
-          "words": ["meue"],
-          "jp": "目上",
+          "words": ["taisaku"],
+          "jp": "たいさく",
           "choices": [
+            {
+              "id": "langkah penanggulangan",
+              "en": "countermeasure"
+            },
+            {
+              "id": "efek, khasiat",
+              "en": "effect, effectiveness"
+            },
             {
               "id": "orang yang lebih senior",
               "en": "superior, senior"
+            }
+          ],
+          "answer": 0,
+          "key": "one-63-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["risuku"],
+          "jp": "リスク",
+          "choices": [
+            {
+              "id": "risiko",
+              "en": "risk"
             },
             {
-              "id": "balasan",
-              "en": "reply"
+              "id": "efek, khasiat",
+              "en": "effect, effectiveness"
             },
             {
               "id": "keluhan",
@@ -577,7 +677,34 @@
             }
           ],
           "answer": 0,
+          "key": "one-65-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kouka"],
+          "jp": "こうか",
+          "choices": [
+            {
+              "id": "efek, khasiat",
+              "en": "effect, effectiveness"
+            },
+            {
+              "id": "risiko",
+              "en": "risk"
+            },
+            {
+              "id": "balasan",
+              "en": "reply"
+            }
+          ],
+          "answer": 0,
           "key": "one-67-l03"
+        },
+        {
+          "key": "one-81-l05",
+          "kind": "match",
+          "words": ["meue", "kujou", "henji", "kadai"]
         },
         {
           "kind": "drill",
@@ -590,19 +717,19 @@
           },
           "tokens": ["人", "によって", "考え方", "が", "違います"],
           "distractors": ["ていねい"],
-          "key": "one-68-l06"
+          "key": "one-69-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["enryo"],
+          "words": ["taisaku"],
           "meaning": {
-            "id": "sungkan",
-            "en": "holding back"
+            "id": "langkah penanggulangan",
+            "en": "countermeasure"
           },
-          "choices": ["えんりょ", "返事", "考え方"],
+          "choices": ["たいさく", "こうか", "目上"],
           "answer": 0,
-          "key": "one-88-l04"
+          "key": "one-64-l04"
         },
         {
           "kind": "drill",
@@ -620,29 +747,19 @@
               "en": "complaint"
             }
           ],
-          "key": "one-69-l06j"
+          "key": "one-70-l06j"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["wazawaza"],
-          "jp": "わざわざ",
-          "choices": [
-            {
-              "id": "repot-repot",
-              "en": "all the way, specially"
-            },
-            {
-              "id": "balasan",
-              "en": "reply"
-            },
-            {
-              "id": "keluhan",
-              "en": "complaint"
-            }
-          ],
+          "type": "L04",
+          "words": ["risuku"],
+          "meaning": {
+            "id": "risiko",
+            "en": "risk"
+          },
+          "choices": ["リスク", "こうか", "くじょう"],
           "answer": 0,
-          "key": "one-84-l02"
+          "key": "one-66-l04"
         },
         {
           "kind": "drill",
@@ -660,68 +777,19 @@
               "en": "complaint"
             }
           ],
-          "key": "one-71-l06j"
-        },
-        {
-          "key": "one-80-l05",
-          "kind": "match",
-          "words": ["meue", "kujou", "henji", "aseru-v"]
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["chiiki"],
-          "jp": "ちいき",
-          "choices": [
-            {
-              "id": "daerah",
-              "en": "region"
-            },
-            {
-              "id": "balasan",
-              "en": "reply"
-            },
-            {
-              "id": "orang yang lebih senior",
-              "en": "superior, senior"
-            }
-          ],
-          "answer": 0,
-          "key": "one-96-l03"
+          "key": "one-72-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hougen"],
+          "words": ["kouka"],
           "meaning": {
-            "id": "dialek",
-            "en": "dialect"
+            "id": "efek, khasiat",
+            "en": "effect, effectiveness"
           },
-          "choices": ["方言", "返事", "考え方"],
+          "choices": ["こうか", "リスク", "返事"],
           "answer": 0,
-          "key": "one-105-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["teinei"],
-          "jp": "ていねい",
-          "choices": [
-            {
-              "id": "sopan, teliti",
-              "en": "polite, careful"
-            },
-            {
-              "id": "balasan",
-              "en": "reply"
-            },
-            {
-              "id": "dialek",
-              "en": "dialect"
-            }
-          ],
-          "answer": 0,
-          "key": "one-89-l02"
+          "key": "one-68-l04"
         }
       ],
       "sessions": [
@@ -780,37 +848,42 @@
         {
           "cards": [
             {
-              "words": ["kujou", "henji"]
+              "words": ["kujou", "henji", "kadai"]
             }
           ],
           "exercises": [
+            "one-29-l03",
+            "one-30-l02",
             "one-31-l03",
-            "one-32-l02",
             "s2-match-1",
-            "one-46-l04",
             "one-33-l06",
-            "one-64-l02",
+            "one-46-l09",
             "one-34-l06j",
-            "one-48-l04",
+            "one-32-l04",
             "one-35-l06",
-            "one-66-l02j",
+            "one-49-l09",
             "one-36-l06j",
-            "one-67-l03"
+            "one-47-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["taisaku", "risuku", "kouka"]
+            }
+          ],
           "exercises": [
-            "one-68-l06",
-            "one-88-l04",
-            "one-69-l06j",
-            "one-84-l02",
+            "one-63-l03",
+            "one-65-l02",
+            "one-67-l03",
+            "one-81-l05",
             "s2-write-3",
-            "one-71-l06j",
-            "one-80-l05",
-            "one-96-l03",
-            "one-105-l04",
-            "one-89-l02"
+            "one-69-l06",
+            "one-64-l04",
+            "one-70-l06j",
+            "one-66-l04",
+            "one-72-l06j",
+            "one-68-l04"
           ]
         }
       ]
@@ -827,6 +900,9 @@
         },
         {
           "words": ["chousa", "hanashiaimasu"]
+        },
+        {
+          "words": ["hanashiai", "ketsuron", "kettei"]
         },
         {
           "pattern": "nikanshite",
@@ -903,7 +979,7 @@
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["anken", "shiryou", "happyou", "chousa", "hanashiaimasu"]
+          "words": ["anken", "shiryou", "happyou", "chousa"]
         },
         {
           "kind": "drill",
@@ -920,12 +996,12 @@
               "en": "presentation"
             },
             {
-              "id": "orang yang lebih senior",
-              "en": "superior, senior"
+              "id": "langkah penanggulangan",
+              "en": "countermeasure"
             }
           ],
           "answer": 0,
-          "key": "two-115-l03"
+          "key": "two-98-l03"
         },
         {
           "kind": "drill",
@@ -942,12 +1018,12 @@
               "en": "presentation"
             },
             {
-              "id": "keluhan",
-              "en": "complaint"
+              "id": "risiko",
+              "en": "risk"
             }
           ],
           "answer": 0,
-          "key": "two-117-l02"
+          "key": "two-100-l02"
         },
         {
           "kind": "drill",
@@ -964,15 +1040,15 @@
               "en": "materials"
             },
             {
-              "id": "balasan",
-              "en": "reply"
+              "id": "efek, khasiat",
+              "en": "effect, effectiveness"
             }
           ],
           "answer": 0,
-          "key": "two-119-l03"
+          "key": "two-102-l03"
         },
         {
-          "key": "two-121-l05",
+          "key": "two-104-l05",
           "kind": "match",
           "words": ["anken", "shiryou", "happyou"]
         },
@@ -984,31 +1060,46 @@
             "id": "urusan, proyek",
             "en": "matter, case"
           },
-          "choices": ["あんけん", "はっぴょう", "目上"],
+          "choices": ["あんけん", "はっぴょう", "たいさく"],
           "answer": 0,
-          "key": "two-116-l04"
+          "key": "two-99-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["enryo", "do-v"],
+          "trains": "koto-wa-nai",
+          "meaning": {
+            "id": "Tidak perlu sungkan.",
+            "en": "There is no need to hold back."
+          },
+          "tokens": ["えんりょ", "する", "ことはありません"],
+          "distractors": ["はっぴょう"],
+          "key": "two-106-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kujou"],
-          "jp": "くじょう",
+          "words": ["aseru-v"],
+          "trains": "koto-wa-nai",
+          "choiceTrains": ["koto-wa-nai", "koto-wa-nai"],
+          "jp": "あせることはありません",
           "choices": [
             {
-              "id": "keluhan",
-              "en": "complaint"
+              "id": "Tidak perlu panik.",
+              "en": "There is no need to rush."
             },
             {
-              "id": "presentasi",
-              "en": "presentation"
+              "id": "Tidak perlu sungkan.",
+              "en": "There is no need to hold back."
             },
             {
-              "id": "sopan, teliti",
-              "en": "polite, careful"
+              "id": "Tidak perlu khawatir.",
+              "en": "There is no need to worry."
             }
           ],
           "answer": 0,
-          "key": "two-132-l02"
+          "key": "two-105-l02"
         },
         {
           "kind": "drill",
@@ -1018,9 +1109,9 @@
             "id": "bahan, dokumen",
             "en": "materials"
           },
-          "choices": ["しりょう", "はっぴょう", "くじょう"],
+          "choices": ["しりょう", "はっぴょう", "リスク"],
           "answer": 0,
-          "key": "two-118-l04"
+          "key": "two-101-l04"
         },
         {
           "kind": "drill",
@@ -1033,7 +1124,7 @@
           },
           "tokens": ["国", "によって", "習慣", "が", "違います"],
           "distractors": ["はっぴょう"],
-          "key": "two-126-l06"
+          "key": "two-110-l06"
         },
         {
           "kind": "drill",
@@ -1043,44 +1134,45 @@
             "id": "presentasi",
             "en": "presentation"
           },
-          "choices": ["はっぴょう", "しりょう", "返事"],
+          "choices": ["はっぴょう", "しりょう", "こうか"],
           "answer": 0,
-          "key": "two-120-l04"
+          "key": "two-103-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["henji"],
-          "jp": "返事",
+          "words": ["meue"],
+          "jp": "目上",
           "choices": [
             {
-              "id": "balasan",
-              "en": "reply"
+              "id": "orang yang lebih senior",
+              "en": "superior, senior"
             },
             {
               "id": "presentasi",
               "en": "presentation"
             },
             {
-              "id": "sopan, teliti",
-              "en": "polite, careful"
+              "id": "bahan, dokumen",
+              "en": "materials"
             }
           ],
           "answer": 0,
-          "key": "two-127-l03"
+          "key": "two-111-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["wazawaza", "come-v"],
-          "trains": "koto-wa-nai",
+          "words": ["sat", "kaiyuukan", "go-v"],
+          "trains": "tsumori-datta",
           "meaning": {
-            "id": "Tidak perlu repot-repot datang.",
-            "en": "There is no need to come all the way."
+            "id": "Rencananya hari Sabtu saya mau ke Kaiyukan.",
+            "en": "I was planning to go to Kaiyukan on Saturday."
           },
-          "tokens": ["わざわざ", "来る", "ことはありません"],
+          "tokens": ["土曜日", "に", "かいゆうかん", "へ", "行く", "つもりでした"],
           "distractors": ["はっぴょう"],
-          "key": "two-130-l06"
+          "alternatives": [["かいゆうかん", "へ", "土曜日", "に", "行く", "つもりでした"]],
+          "key": "two-114-l06"
         },
         {
           "kind": "drill",
@@ -1097,12 +1189,12 @@
               "en": "presentation"
             },
             {
-              "id": "orang yang lebih senior",
-              "en": "superior, senior"
+              "id": "langkah penanggulangan",
+              "en": "countermeasure"
             }
           ],
           "answer": 0,
-          "key": "two-147-l03"
+          "key": "two-130-l03"
         },
         {
           "kind": "drill",
@@ -1124,51 +1216,67 @@
             }
           ],
           "answer": 0,
-          "key": "two-148-l02"
+          "key": "two-131-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["teinei"],
+          "jp": "ていねい",
+          "choices": [
+            {
+              "id": "sopan, teliti",
+              "en": "polite, careful"
+            },
+            {
+              "id": "survei",
+              "en": "survey"
+            },
+            {
+              "id": "risiko",
+              "en": "risk"
+            }
+          ],
+          "answer": 0,
+          "key": "two-133-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["usj", "chiketto", "buy-v"],
+          "trains": "tsumori-datta",
+          "meaning": {
+            "id": "Rencananya saya mau beli tiket USJ.",
+            "en": "I was going to buy USJ tickets."
+          },
+          "tokens": ["ユーエスジェー", "の", "チケット", "を", "買う", "つもりでした"],
+          "distractors": ["しりょう"],
+          "key": "two-136-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["gofun", "okuretemo", "kamaimasen"],
+          "trains": "temo-kamawanai",
+          "meaning": {
+            "id": "Telat lima menit juga tidak apa-apa.",
+            "en": "It is fine even if you are five minutes late."
+          },
+          "tokens": ["5分", "遅れても", "かまいません"],
+          "distractors": ["ちょうさ"],
+          "key": "two-137-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kujou"],
+          "words": ["hanashiaimasu"],
           "meaning": {
-            "id": "keluhan",
-            "en": "complaint"
+            "id": "berdiskusi",
+            "en": "discuss"
           },
-          "choices": ["くじょう", "ちょうさ", "目上"],
+          "choices": ["話し合います", "違います", "下ろします"],
           "answer": 0,
-          "key": "two-168-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sat", "kaiyuukan", "go-v"],
-          "trains": "tsumori-datta",
-          "meaning": {
-            "id": "Rencananya hari Sabtu saya mau ke Kaiyukan.",
-            "en": "I was planning to go to Kaiyukan on Saturday."
-          },
-          "tokens": ["土曜日", "に", "かいゆうかん", "へ", "行く", "つもりでした"],
-          "distractors": ["はっぴょう"],
-          "alternatives": [["かいゆうかん", "へ", "土曜日", "に", "行く", "つもりでした"]],
-          "key": "two-151-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["wazawaza", "come-v"],
-          "trains": "koto-wa-nai",
-          "jp": "わざわざ来ることはありません",
-          "meaning": {
-            "id": "Tidak perlu repot-repot datang.",
-            "en": "There is no need to come all the way."
-          },
-          "decoys": [
-            {
-              "id": "presentasi",
-              "en": "presentation"
-            }
-          ],
-          "key": "two-152-l06j"
+          "key": "two-132-l04"
         },
         {
           "kind": "drill",
@@ -1183,7 +1291,7 @@
           "after": "しりょうを送りました",
           "choices": ["にかんして", "にとって", "にくらべて"],
           "answer": 0,
-          "key": "two-163-l09"
+          "key": "two-147-l09"
         },
         {
           "kind": "drill",
@@ -1193,77 +1301,9 @@
             "id": "survei",
             "en": "survey"
           },
-          "choices": ["ちょうさ", "はっぴょう", "目上"],
+          "choices": ["ちょうさ", "はっぴょう", "たいさく"],
           "answer": 0,
-          "key": "two-164-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["usj", "chiketto", "buy-v"],
-          "trains": "tsumori-datta",
-          "meaning": {
-            "id": "Rencananya saya mau beli tiket USJ.",
-            "en": "I was going to buy USJ tickets."
-          },
-          "tokens": ["ユーエスジェー", "の", "チケット", "を", "買う", "つもりでした"],
-          "distractors": ["しりょう"],
-          "key": "two-153-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hanashiaimasu"],
-          "meaning": {
-            "id": "berdiskusi",
-            "en": "discuss"
-          },
-          "choices": ["話し合います", "違います", "下ろします"],
-          "answer": 0,
-          "key": "two-166-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "anken", "shiryou", "send-mashita"],
-          "trains": "nikanshite",
-          "meaning": {
-            "id": "Saya sudah mengirim bahan mengenai urusan ini.",
-            "en": "I sent materials regarding this matter."
-          },
-          "tokens": ["この", "あんけん", "にかんして", "しりょう", "を", "送りました"],
-          "distractors": ["ていねい"],
-          "key": "two-179-l06"
-        },
-        {
-          "key": "two-192-l05",
-          "kind": "match",
-          "words": ["anken", "shiryou", "happyou", "chousa"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["gofun", "okuretemo", "kamaimasen"],
-          "trains": "temo-kamawanai",
-          "meaning": {
-            "id": "Telat lima menit juga tidak apa-apa.",
-            "en": "It is fine even if you are five minutes late."
-          },
-          "tokens": ["5分", "遅れても", "かまいません"],
-          "distractors": ["ちょうさ"],
-          "key": "two-181-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["wazawaza"],
-          "meaning": {
-            "id": "repot-repot",
-            "en": "all the way, specially"
-          },
-          "choices": ["わざわざ", "ちょうさ", "はっぴょう"],
-          "answer": 0,
-          "key": "two-195-l04"
+          "key": "two-148-l04"
         },
         {
           "kind": "drill",
@@ -1276,85 +1316,154 @@
           },
           "tokens": ["カード", "を", "使っても", "かまいません"],
           "distractors": ["ていねい"],
-          "key": "two-182-l06"
+          "key": "two-138-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shiryou"],
-          "jp": "しりょう",
+          "words": ["hanashiai"],
+          "jp": "話し合い",
           "choices": [
+            {
+              "id": "perundingan, diskusi",
+              "en": "talk, discussion"
+            },
+            {
+              "id": "keputusan",
+              "en": "decision"
+            },
             {
               "id": "bahan, dokumen",
               "en": "materials"
-            },
-            {
-              "id": "survei",
-              "en": "survey"
-            },
-            {
-              "id": "balasan",
-              "en": "reply"
             }
           ],
           "answer": 0,
-          "key": "two-194-l03"
+          "key": "two-159-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["anken"],
-          "jp": "あんけん",
+          "words": ["ketsuron"],
+          "jp": "けつろん",
           "choices": [
             {
-              "id": "urusan, proyek",
-              "en": "matter, case"
+              "id": "kesimpulan",
+              "en": "conclusion"
+            },
+            {
+              "id": "keputusan",
+              "en": "decision"
             },
             {
               "id": "survei",
               "en": "survey"
-            },
-            {
-              "id": "keluhan",
-              "en": "complaint"
             }
           ],
           "answer": 0,
-          "key": "two-196-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["henji"],
-          "meaning": {
-            "id": "balasan",
-            "en": "reply"
-          },
-          "choices": ["返事", "ちょうさ", "目上"],
-          "answer": 0,
-          "key": "two-200-l04"
+          "key": "two-161-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["enryo"],
-          "jp": "えんりょ",
+          "words": ["kettei"],
+          "jp": "決定",
           "choices": [
             {
-              "id": "sungkan",
-              "en": "holding back"
+              "id": "keputusan",
+              "en": "decision"
             },
             {
-              "id": "survei",
-              "en": "survey"
+              "id": "kesimpulan",
+              "en": "conclusion"
             },
             {
-              "id": "keluhan",
-              "en": "complaint"
+              "id": "presentasi",
+              "en": "presentation"
             }
           ],
           "answer": 0,
-          "key": "two-199-l03"
+          "key": "two-163-l03"
+        },
+        {
+          "key": "two-177-l05",
+          "kind": "match",
+          "words": ["shiryou", "happyou", "chousa", "hanashiaimasu"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "anken", "shiryou", "send-mashita"],
+          "trains": "nikanshite",
+          "meaning": {
+            "id": "Saya sudah mengirim bahan mengenai urusan ini.",
+            "en": "I sent materials regarding this matter."
+          },
+          "tokens": ["この", "あんけん", "にかんして", "しりょう", "を", "送りました"],
+          "distractors": ["話し合い"],
+          "key": "two-165-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hanashiai"],
+          "meaning": {
+            "id": "perundingan, diskusi",
+            "en": "talk, discussion"
+          },
+          "choices": ["話し合い", "決定", "しりょう"],
+          "answer": 0,
+          "key": "two-160-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["fireworks", "nakitai", "pretty"],
+          "trains": "kurai",
+          "meaning": {
+            "id": "Kembang apinya indah sampai mau nangis.",
+            "en": "The fireworks were so beautiful I could have cried."
+          },
+          "tokens": ["花火", "は", "なきたい", "くらい", "きれい", "でした"],
+          "distractors": ["しりょう"],
+          "key": "two-167-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ketsuron"],
+          "meaning": {
+            "id": "kesimpulan",
+            "en": "conclusion"
+          },
+          "choices": ["けつろん", "決定", "ちょうさ"],
+          "answer": 0,
+          "key": "two-162-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hitogomi", "front", "mienai"],
+          "trains": "kurai",
+          "meaning": {
+            "id": "Kerumunannya sampai depan tidak kelihatan.",
+            "en": "The crowd was so thick I could not see ahead."
+          },
+          "tokens": ["人込み", "で", "前", "が", "みえない", "くらいでした"],
+          "distractors": ["しりょう"],
+          "alternatives": [["前", "が", "人込み", "で", "みえない", "くらいでした"]],
+          "key": "two-168-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kettei"],
+          "meaning": {
+            "id": "keputusan",
+            "en": "decision"
+          },
+          "choices": ["決定", "けつろん", "はっぴょう"],
+          "answer": 0,
+          "key": "two-164-l04"
         }
       ],
       "sessions": [
@@ -1365,17 +1474,18 @@
             }
           ],
           "exercises": [
-            "two-115-l03",
-            "two-117-l02",
-            "two-119-l03",
-            "two-121-l05",
-            "two-116-l04",
-            "two-132-l02",
-            "two-118-l04",
-            "two-126-l06",
-            "two-120-l04",
-            "two-127-l03",
-            "two-130-l06"
+            "two-98-l03",
+            "two-100-l02",
+            "two-102-l03",
+            "two-104-l05",
+            "two-99-l04",
+            "two-106-l06",
+            "two-105-l02",
+            "two-101-l04",
+            "two-110-l06",
+            "two-103-l04",
+            "two-111-l03",
+            "two-114-l06"
           ]
         },
         {
@@ -1417,33 +1527,38 @@
             }
           ],
           "exercises": [
-            "two-147-l03",
-            "two-148-l02",
+            "two-130-l03",
+            "two-131-l02",
             "s3-match-1",
-            "two-168-l04",
+            "two-133-l02",
             "s3-write-1",
-            "two-151-l06",
+            "two-136-l06",
             "s3-write-3",
-            "two-152-l06j",
-            "two-163-l09",
-            "two-164-l04",
-            "two-153-l06",
-            "two-166-l04"
+            "two-137-l06",
+            "two-132-l04",
+            "two-147-l09",
+            "two-148-l04",
+            "two-138-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["hanashiai", "ketsuron", "kettei"]
+            }
+          ],
           "exercises": [
+            "two-159-l03",
+            "two-161-l02",
+            "two-163-l03",
+            "two-177-l05",
             "s3-write-2",
-            "two-179-l06",
-            "two-192-l05",
-            "two-181-l06",
-            "two-195-l04",
-            "two-182-l06",
-            "two-194-l03",
-            "two-196-l02",
-            "two-200-l04",
-            "two-199-l03"
+            "two-165-l06",
+            "two-160-l04",
+            "two-167-l06",
+            "two-162-l04",
+            "two-168-l06",
+            "two-164-l04"
           ]
         }
       ]
@@ -1541,141 +1656,16 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["happyou"],
-          "jp": "はっぴょう",
+          "words": ["kujou"],
+          "jp": "くじょう",
           "choices": [
             {
-              "id": "presentasi",
-              "en": "presentation"
+              "id": "keluhan",
+              "en": "complaint"
             },
             {
-              "id": "survei",
-              "en": "survey"
-            },
-            {
-              "id": "urusan, proyek",
-              "en": "matter, case"
-            }
-          ],
-          "answer": 0,
-          "key": "three-229-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["chiiki"],
-          "meaning": {
-            "id": "daerah",
-            "en": "region"
-          },
-          "choices": ["ちいき", "ちょうさ", "しりょう"],
-          "answer": 0,
-          "key": "three-253-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tonight", "jisui-suru"],
-          "trains": "tsumori-datta",
-          "meaning": {
-            "id": "Rencananya malam ini saya mau masak sendiri.",
-            "en": "I was going to cook for myself tonight."
-          },
-          "tokens": ["こんばん", "は", "じすいする", "つもりでした"],
-          "distractors": ["あんけん"],
-          "key": "three-227-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["this-n", "anken", "shiryou", "send-mashita"],
-          "trains": "nikanshite",
-          "meaning": {
-            "id": "Saya sudah mengirim bahan mengenai urusan ini.",
-            "en": "I sent materials regarding this matter."
-          },
-          "choices": [
-            "このあんけんにかんしてしりょうを送りました",
-            "このあんけんにかんしてしりょうを送りませんでした",
-            "このあんけんにかんしてしりょうを送ります"
-          ],
-          "answer": 0,
-          "key": "three-226-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["fireworks", "nakitai", "pretty"],
-          "trains": "kurai",
-          "meaning": {
-            "id": "Kembang apinya indah sampai mau nangis.",
-            "en": "The fireworks were so beautiful I could have cried."
-          },
-          "tokens": ["花火", "は", "なきたい", "くらい", "きれい", "でした"],
-          "distractors": ["目上"],
-          "key": "three-230-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["chousa"],
-          "jp": "ちょうさ",
-          "choices": [
-            {
-              "id": "survei",
-              "en": "survey"
-            },
-            {
-              "id": "presentasi",
-              "en": "presentation"
-            },
-            {
-              "id": "orang yang lebih senior",
-              "en": "superior, senior"
-            }
-          ],
-          "answer": 0,
-          "key": "three-232-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hitogomi", "front", "mienai"],
-          "trains": "kurai",
-          "meaning": {
-            "id": "Kerumunannya sampai depan tidak kelihatan.",
-            "en": "The crowd was so thick I could not see ahead."
-          },
-          "tokens": ["人込み", "で", "前", "が", "みえない", "くらいでした"],
-          "distractors": ["目上"],
-          "alternatives": [["前", "が", "人込み", "で", "みえない", "くらいでした"]],
-          "key": "three-233-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kangaekata"],
-          "meaning": {
-            "id": "cara berpikir",
-            "en": "way of thinking"
-          },
-          "choices": ["考え方", "ちょうさ", "返事"],
-          "answer": 0,
-          "key": "three-268-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["chiiki"],
-          "jp": "ちいき",
-          "choices": [
-            {
-              "id": "daerah",
-              "en": "region"
-            },
-            {
-              "id": "survei",
-              "en": "survey"
+              "id": "keputusan",
+              "en": "decision"
             },
             {
               "id": "bahan, dokumen",
@@ -1683,7 +1673,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-289-l02"
+          "key": "three-197-l02"
         },
         {
           "kind": "drill",
@@ -1696,19 +1686,151 @@
           },
           "tokens": ["公園", "は", "ごみ", "だらけです"],
           "distractors": ["ていねい"],
-          "key": "three-255-l06"
+          "key": "three-195-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kadai"],
+          "jp": "かだい",
+          "choices": [
+            {
+              "id": "tugas, isu utama",
+              "en": "task, issue"
+            },
+            {
+              "id": "keputusan",
+              "en": "decision"
+            },
+            {
+              "id": "presentasi",
+              "en": "presentation"
+            }
+          ],
+          "answer": 0,
+          "key": "three-201-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shoes", "doro"],
+          "trains": "darake",
+          "meaning": {
+            "id": "Sepatu saya jadi penuh lumpur.",
+            "en": "My shoes got covered in mud."
+          },
+          "tokens": ["くつ", "が", "どろ", "だらけになりました"],
+          "distractors": ["かだい"],
+          "key": "three-199-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["taisaku"],
+          "jp": "たいさく",
+          "choices": [
+            {
+              "id": "langkah penanggulangan",
+              "en": "countermeasure"
+            },
+            {
+              "id": "keputusan",
+              "en": "decision"
+            },
+            {
+              "id": "bahan, dokumen",
+              "en": "materials"
+            }
+          ],
+          "answer": 0,
+          "key": "three-205-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["henji"],
+          "jp": "返事",
+          "choices": [
+            {
+              "id": "balasan",
+              "en": "reply"
+            },
+            {
+              "id": "keputusan",
+              "en": "decision"
+            },
+            {
+              "id": "bahan, dokumen",
+              "en": "materials"
+            }
+          ],
+          "answer": 0,
+          "key": "three-196-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["mikoshi", "katsuide", "ase"],
+          "trains": "darake",
+          "meaning": {
+            "id": "Habis menggotong tandu, saya penuh keringat.",
+            "en": "After carrying the shrine, I am covered in sweat."
+          },
+          "tokens": ["みこし", "を", "かついで、", "あせ", "だらけです"],
+          "distractors": ["目上"],
+          "key": "three-203-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["chigaimasu"],
+          "words": ["meue"],
           "meaning": {
-            "id": "berbeda",
-            "en": "differs"
+            "id": "orang yang lebih senior",
+            "en": "superior, senior"
           },
-          "choices": ["違います", "話し合います", "下ろします"],
+          "choices": ["目上", "決定", "けつろん"],
           "answer": 0,
-          "key": "three-270-l04"
+          "key": "three-236-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["aseru-v"],
+          "trains": "koto-wa-nai",
+          "choiceTrains": ["koto-wa-nai", "koto-wa-nai"],
+          "jp": "あせることはありません",
+          "choices": [
+            "あせることはありません",
+            "えんりょすることはありません",
+            "心配することはありません"
+          ],
+          "answer": 0,
+          "key": "three-249-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["winter", "undou", "fusoku"],
+          "trains": "gachi",
+          "meaning": {
+            "id": "Saat musim dingin, kita cenderung kurang olahraga.",
+            "en": "In winter we tend not to get enough exercise."
+          },
+          "tokens": ["冬", "は", "運動", "不足", "になりがちです"],
+          "distractors": ["目上"],
+          "key": "three-223-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kujou"],
+          "meaning": {
+            "id": "keluhan",
+            "en": "complaint"
+          },
+          "choices": ["くじょう", "決定", "しりょう"],
+          "answer": 0,
+          "key": "three-238-l04"
         },
         {
           "kind": "drill",
@@ -1726,158 +1848,29 @@
               "en": "reply"
             }
           ],
-          "key": "three-256-l06j"
+          "key": "three-224-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["teinei"],
-          "jp": "ていねい",
-          "choices": ["ていねい", "ちょうさ", "くじょう"],
-          "answer": 0,
-          "key": "three-290-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shoes", "doro"],
-          "trains": "darake",
-          "meaning": {
-            "id": "Sepatu saya jadi penuh lumpur.",
-            "en": "My shoes got covered in mud."
-          },
-          "tokens": ["くつ", "が", "どろ", "だらけになりました"],
-          "distractors": ["あんけん"],
-          "key": "three-257-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shuukan"],
-          "meaning": {
-            "id": "kebiasaan",
-            "en": "custom"
-          },
-          "choices": ["習慣", "ちょうさ", "あんけん"],
-          "answer": 0,
-          "key": "three-272-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["mikoshi", "katsuide", "ase"],
-          "trains": "darake",
-          "meaning": {
-            "id": "Habis menggotong tandu, saya penuh keringat.",
-            "en": "After carrying the shrine, I am covered in sweat."
-          },
-          "tokens": ["みこし", "を", "かついで、", "あせ", "だらけです"],
-          "distractors": ["目上"],
-          "key": "three-258-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hanashiaimasu"],
-          "jp": "話し合います",
+          "words": ["kouka"],
+          "jp": "こうか",
           "choices": [
             {
-              "id": "berdiskusi",
-              "en": "discuss"
+              "id": "efek, khasiat",
+              "en": "effect, effectiveness"
             },
             {
-              "id": "berbeda",
-              "en": "differs"
-            },
-            {
-              "id": "menarik (uang)",
-              "en": "withdraw"
-            }
-          ],
-          "answer": 0,
-          "key": "three-287-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["osaka", "summer", "nemurenai", "hot-weather"],
-          "trains": "kurai",
-          "meaning": {
-            "id": "Musim panas Osaka panasnya sampai tidak bisa tidur.",
-            "en": "Osaka summers are so hot you cannot sleep."
-          },
-          "tokens": ["おおさか", "の", "夏", "は", "ねむれない", "くらい", "暑い", "です"],
-          "distractors": ["あんけん"],
-          "key": "three-293-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kaiyuukan"],
-          "meaning": {
-            "id": "Kaiyukan (akuarium)",
-            "en": "Kaiyukan (aquarium)"
-          },
-          "choices": ["かいゆうかん", "ちょうさ", "あんけん"],
-          "answer": 0,
-          "key": "three-307-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["winter", "undou", "fusoku"],
-          "trains": "gachi",
-          "meaning": {
-            "id": "Saat musim dingin, kita cenderung kurang olahraga.",
-            "en": "In winter we tend not to get enough exercise."
-          },
-          "tokens": ["冬", "は", "運動", "不足", "になりがちです"],
-          "distractors": ["目上"],
-          "key": "three-294-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["wazawaza"],
-          "jp": "わざわざ",
-          "choices": [
-            {
-              "id": "repot-repot",
-              "en": "all the way, specially"
+              "id": "keputusan",
+              "en": "decision"
             },
             {
               "id": "survei",
               "en": "survey"
-            },
-            {
-              "id": "presentasi",
-              "en": "presentation"
             }
           ],
           "answer": 0,
-          "key": "three-306-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hougen"],
-          "jp": "方言",
-          "choices": [
-            {
-              "id": "dialek",
-              "en": "dialect"
-            },
-            {
-              "id": "survei",
-              "en": "survey"
-            },
-            {
-              "id": "keluhan",
-              "en": "complaint"
-            }
-          ],
-          "answer": 0,
-          "key": "three-308-l02"
+          "key": "three-252-l02"
         },
         {
           "kind": "drill",
@@ -1889,64 +1882,206 @@
             "en": "When busy, we tend not to get enough sleep."
           },
           "tokens": ["忙しい", "と", "すいみん", "不足", "になりがちです"],
-          "distractors": ["しりょう"],
-          "key": "three-295-l06"
+          "distractors": ["たいさく"],
+          "key": "three-225-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["usj"],
+          "words": ["henji"],
           "meaning": {
-            "id": "USJ (taman hiburan)",
-            "en": "USJ (theme park)"
+            "id": "balasan",
+            "en": "reply"
           },
-          "choices": ["ユーエスジェー", "ちょうさ", "くじょう"],
+          "choices": ["返事", "決定", "しりょう"],
           "answer": 0,
-          "key": "three-311-l04"
+          "key": "three-240-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tenjinmatsuri", "child", "know-te-imasu"],
+          "trains": "sae",
+          "meaning": {
+            "id": "Festival Tenjin bahkan anak kecil pun tahu.",
+            "en": "Even children know the Tenjin Festival."
+          },
+          "tokens": ["天神祭", "は", "子ども", "さえ", "知っています"],
+          "distractors": ["くじょう"],
+          "key": "three-226-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kangaekata"],
-          "jp": "考え方",
+          "words": ["risuku"],
+          "jp": "リスク",
           "choices": [
             {
-              "id": "cara berpikir",
-              "en": "way of thinking"
+              "id": "risiko",
+              "en": "risk"
             },
             {
-              "id": "survei",
-              "en": "survey"
+              "id": "keputusan",
+              "en": "decision"
             },
             {
-              "id": "balasan",
-              "en": "reply"
+              "id": "presentasi",
+              "en": "presentation"
             }
           ],
           "answer": 0,
-          "key": "three-314-l03"
+          "key": "three-250-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kenbutsu", "person", "ookute", "walk-v", "cannot-masen"],
+          "trains": "sae",
+          "meaning": {
+            "id": "Penontonnya banyak sekali, jalan pun tidak bisa.",
+            "en": "There were so many spectators that I could not even walk."
+          },
+          "tokens": ["見物", "の", "人", "が", "多くて、", "歩く", "ことさえ", "できません"],
+          "distractors": ["ていねい"],
+          "key": "three-261-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["enryo"],
+          "meaning": {
+            "id": "sungkan",
+            "en": "holding back"
+          },
+          "choices": ["えんりょ", "決定", "しりょう"],
+          "answer": 0,
+          "key": "three-274-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bashotori", "hours-time", "arimasen"],
+          "trains": "sae",
+          "meaning": {
+            "id": "Waktu untuk ambil tempat pun tidak ada.",
+            "en": "There is not even time to save a spot."
+          },
+          "tokens": ["場所取り", "の", "時間", "さえ", "ありません"],
+          "distractors": ["くじょう"],
+          "key": "three-262-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["chigaimasu"],
-          "jp": "違います",
+          "words": ["wazawaza"],
+          "jp": "わざわざ",
           "choices": [
             {
-              "id": "berbeda",
-              "en": "differs"
+              "id": "repot-repot",
+              "en": "all the way, specially"
             },
             {
-              "id": "berdiskusi",
-              "en": "discuss"
+              "id": "keputusan",
+              "en": "decision"
             },
             {
-              "id": "menarik (uang)",
-              "en": "withdraw"
+              "id": "kesimpulan",
+              "en": "conclusion"
             }
           ],
           "answer": 0,
-          "key": "three-316-l02"
+          "key": "three-275-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shiryou"],
+          "jp": "しりょう",
+          "choices": [
+            {
+              "id": "bahan, dokumen",
+              "en": "materials"
+            },
+            {
+              "id": "keputusan",
+              "en": "decision"
+            },
+            {
+              "id": "survei",
+              "en": "survey"
+            }
+          ],
+          "answer": 0,
+          "key": "three-276-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["day-off", "nete"],
+          "trains": "te-bakari",
+          "meaning": {
+            "id": "Kalau libur, saya tidur melulu.",
+            "en": "On days off, I do nothing but sleep."
+          },
+          "tokens": ["休み", "は", "寝て", "ばかりいます"],
+          "distractors": ["ていねい"],
+          "key": "three-263-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["fuyou"],
+          "meaning": {
+            "id": "tidak diperlukan",
+            "en": "unnecessary"
+          },
+          "choices": ["不要", "決定", "ちょうさ"],
+          "answer": 0,
+          "key": "three-280-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["anken"],
+          "jp": "あんけん",
+          "choices": [
+            {
+              "id": "urusan, proyek",
+              "en": "matter, case"
+            },
+            {
+              "id": "keputusan",
+              "en": "decision"
+            },
+            {
+              "id": "presentasi",
+              "en": "presentation"
+            }
+          ],
+          "answer": 0,
+          "key": "three-278-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["enryo"],
+          "jp": "えんりょ",
+          "choices": [
+            {
+              "id": "sungkan",
+              "en": "holding back"
+            },
+            {
+              "id": "keputusan",
+              "en": "decision"
+            },
+            {
+              "id": "bahan, dokumen",
+              "en": "materials"
+            }
+          ],
+          "answer": 0,
+          "key": "three-273-l03"
         }
       ],
       "sessions": [
@@ -1965,16 +2100,16 @@
           "exercises": [
             "s3-carrier-然",
             "s3-match-1-2",
-            "three-229-l02",
-            "three-253-l04",
-            "s3-write-b",
-            "three-227-l06",
+            "three-197-l02",
             "s3-carrier-葉",
-            "three-226-l04",
-            "three-230-l06",
+            "s3-write-b",
+            "three-195-l06",
+            "three-201-l02",
             "s3-carrier-形",
-            "three-232-l02",
-            "three-233-l06"
+            "three-199-l06",
+            "three-205-l02",
+            "three-196-l03",
+            "three-203-l06"
           ]
         },
         {
@@ -1988,32 +2123,32 @@
           ],
           "exercises": [
             "s3-carrier-好",
-            "three-268-l04",
-            "three-289-l02",
+            "three-236-l04",
+            "three-249-l02j",
             "s3-carrier-頭",
-            "three-255-l06",
-            "three-270-l04",
-            "three-256-l06j",
-            "three-290-l02j",
-            "three-257-l06",
-            "three-272-l04",
-            "three-258-l06",
-            "three-287-l03"
+            "three-223-l06",
+            "three-238-l04",
+            "three-224-l06j",
+            "three-252-l02",
+            "three-225-l06",
+            "three-240-l04",
+            "three-226-l06",
+            "three-250-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-293-l06",
-            "three-307-l04",
-            "three-294-l06",
-            "three-306-l03",
-            "three-308-l02",
+            "three-261-l06",
+            "three-274-l04",
+            "three-262-l06",
+            "three-275-l02",
+            "three-276-l03",
             "s3-write-a",
-            "three-295-l06",
-            "three-311-l04",
-            "three-314-l03",
-            "three-316-l02"
+            "three-263-l06",
+            "three-280-l04",
+            "three-278-l02",
+            "three-273-l03"
           ]
         }
       ]
@@ -2026,92 +2161,6 @@
       },
       "cards": [],
       "exercises": [
-        {
-          "key": "s4-listen-mix",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "nitaishite",
-              "words": ["customer", "teinei", "speak-masu"],
-              "jp": "お客さんにたいしてていねいに話します",
-              "meaning": {
-                "id": "Saya bicara dengan sopan terhadap pelanggan.",
-                "en": "I speak politely to customers."
-              }
-            },
-            {
-              "pattern": "nikanshite",
-              "words": ["this-n", "anken", "shiryou", "send-mashita"],
-              "jp": "このあんけんにかんしてしりょうを送りました",
-              "meaning": {
-                "id": "Saya sudah mengirim bahan mengenai urusan ini.",
-                "en": "I sent materials regarding this matter."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "nitaishite",
-                "words": ["customer", "teinei", "speak-masu"],
-                "jp": "お客さんにたいしてていねいに話します",
-                "meaning": {
-                  "id": "Saya bicara dengan sopan terhadap pelanggan.",
-                  "en": "I speak politely to customers."
-                }
-              },
-              {
-                "pattern": "nikanshite",
-                "words": ["this-n", "anken", "shiryou", "send-mashita"],
-                "jp": "このあんけんにかんしてしりょうを送りました",
-                "meaning": {
-                  "id": "Saya sudah mengirim bahan mengenai urusan ini.",
-                  "en": "I sent materials regarding this matter."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "nitaishite",
-                "words": ["meue", "person", "teinei", "word-n", "use-masu"],
-                "jp": "目上の人にたいしてていねいな言葉を使います",
-                "meaning": {
-                  "id": "Terhadap orang yang lebih senior, saya memakai kata-kata sopan.",
-                  "en": "I use polite words toward my seniors."
-                }
-              },
-              {
-                "pattern": "nikanshite",
-                "words": ["osaka", "rekishi", "happyou"],
-                "jp": "おおさかのれきしにかんしてはっぴょうをします",
-                "meaning": {
-                  "id": "Saya presentasi mengenai sejarah Osaka.",
-                  "en": "I will give a presentation on the history of Osaka."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "nitaishite",
-                "words": ["customer", "kujou", "boss", "setsumeishimasu"],
-                "jp": "お客さんのくじょうにたいして社長が説明します",
-                "meaning": {
-                  "id": "Direktur memberi penjelasan terhadap keluhan pelanggan.",
-                  "en": "The president explains in response to the customer's complaint."
-                }
-              },
-              {
-                "pattern": "nikanshite",
-                "words": ["this-n", "anken", "shiryou", "send-mashita"],
-                "jp": "このあんけんにかんしてしりょうを送りました",
-                "meaning": {
-                  "id": "Saya sudah mengirim bahan mengenai urusan ini.",
-                  "en": "I sent materials regarding this matter."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "s4-write-a",
           "kind": "write",
@@ -2139,92 +2188,6 @@
           ],
           "example": "このあんけんにかんしてしりょうを送りました",
           "words": ["this-n", "anken", "shiryou", "send-mashita"]
-        },
-        {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "nikanshite",
-              "words": ["osaka", "rekishi", "happyou"],
-              "jp": "おおさかのれきしにかんしてはっぴょうをします",
-              "meaning": {
-                "id": "Saya presentasi mengenai sejarah Osaka.",
-                "en": "I will give a presentation on the history of Osaka."
-              }
-            },
-            {
-              "pattern": "nitaishite",
-              "words": ["meue", "person", "teinei", "word-n", "use-masu"],
-              "jp": "目上の人にたいしてていねいな言葉を使います",
-              "meaning": {
-                "id": "Terhadap orang yang lebih senior, saya memakai kata-kata sopan.",
-                "en": "I use polite words toward my seniors."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "nikanshite",
-                "words": ["osaka", "rekishi", "happyou"],
-                "jp": "おおさかのれきしにかんしてはっぴょうをします",
-                "meaning": {
-                  "id": "Saya presentasi mengenai sejarah Osaka.",
-                  "en": "I will give a presentation on the history of Osaka."
-                }
-              },
-              {
-                "pattern": "nitaishite",
-                "words": ["meue", "person", "teinei", "word-n", "use-masu"],
-                "jp": "目上の人にたいしてていねいな言葉を使います",
-                "meaning": {
-                  "id": "Terhadap orang yang lebih senior, saya memakai kata-kata sopan.",
-                  "en": "I use polite words toward my seniors."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "nikanshite",
-                "words": ["this-n", "anken", "shiryou", "send-mashita"],
-                "jp": "このあんけんにかんしてしりょうを送りました",
-                "meaning": {
-                  "id": "Saya sudah mengirim bahan mengenai urusan ini.",
-                  "en": "I sent materials regarding this matter."
-                }
-              },
-              {
-                "pattern": "nitaishite",
-                "words": ["meue", "person", "teinei", "word-n", "use-masu"],
-                "jp": "目上の人にたいしてていねいな言葉を使います",
-                "meaning": {
-                  "id": "Terhadap orang yang lebih senior, saya memakai kata-kata sopan.",
-                  "en": "I use polite words toward my seniors."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "nikanshite",
-                "words": ["chousa", "question-n"],
-                "jp": "ちょうさにかんして質問があります",
-                "meaning": {
-                  "id": "Saya punya pertanyaan mengenai survei.",
-                  "en": "I have a question regarding the survey."
-                }
-              },
-              {
-                "pattern": "nikanshite",
-                "words": ["osaka", "rekishi", "happyou"],
-                "jp": "おおさかのれきしにかんしてはっぴょうをします",
-                "meaning": {
-                  "id": "Saya presentasi mengenai sejarah Osaka.",
-                  "en": "I will give a presentation on the history of Osaka."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "s4-write-a2",
@@ -2255,125 +2218,73 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["anken", "shiryou", "happyou", "chousa", "hanashiaimasu"]
+          "words": ["kadai", "taisaku", "risuku", "kouka"]
+        },
+        {
+          "key": "s4-match-2",
+          "kind": "match",
+          "words": ["hanashiaimasu", "hanashiai", "ketsuron", "kettei"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tenjinmatsuri", "child", "know-te-imasu"],
-          "trains": "sae",
+          "words": ["younger-brother", "geemu", "asonde"],
+          "trains": "te-bakari",
           "meaning": {
-            "id": "Festival Tenjin bahkan anak kecil pun tahu.",
-            "en": "Even children know the Tenjin Festival."
+            "id": "Adik saya main gim melulu.",
+            "en": "My little brother does nothing but play video games."
           },
-          "tokens": ["天神祭", "は", "子ども", "さえ", "知っています"],
-          "distractors": ["くじょう"],
-          "key": "four-338-l06"
+          "tokens": ["おとうと", "は", "ゲーム", "で", "遊んで", "ばかりいます"],
+          "distractors": ["かだい"],
+          "key": "four-300-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kangaekata"],
-          "jp": "考え方",
+          "words": ["happyou"],
+          "jp": "はっぴょう",
           "choices": [
             {
-              "id": "cara berpikir",
-              "en": "way of thinking"
+              "id": "presentasi",
+              "en": "presentation"
             },
             {
-              "id": "survei",
-              "en": "survey"
+              "id": "keputusan",
+              "en": "decision"
             },
             {
-              "id": "balasan",
-              "en": "reply"
+              "id": "perundingan, diskusi",
+              "en": "talk, discussion"
             }
           ],
           "answer": 0,
-          "key": "four-340-l02"
+          "key": "four-302-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["chiketto"],
+          "words": ["wazawaza"],
           "meaning": {
-            "id": "tiket (acara)",
-            "en": "ticket (event)"
+            "id": "repot-repot",
+            "en": "all the way, specially"
           },
-          "choices": ["チケット", "ちょうさ", "あんけん"],
+          "choices": ["わざわざ", "決定", "けつろん"],
           "answer": 0,
-          "key": "four-364-l04"
+          "key": "four-326-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hougen"],
-          "jp": "方言",
+          "words": ["hanashiaimasu"],
+          "jp": "話し合います",
           "choices": [
-            {
-              "id": "dialek",
-              "en": "dialect"
-            },
-            {
-              "id": "survei",
-              "en": "survey"
-            },
-            {
-              "id": "keluhan",
-              "en": "complaint"
-            }
-          ],
-          "answer": 0,
-          "key": "four-339-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kenbutsu", "person", "ookute", "walk-v", "cannot-masen"],
-          "trains": "sae",
-          "meaning": {
-            "id": "Penontonnya banyak sekali, jalan pun tidak bisa.",
-            "en": "There were so many spectators that I could not even walk."
-          },
-          "tokens": ["見物", "の", "人", "が", "多くて、", "歩く", "ことさえ", "出来ません"],
-          "distractors": ["目上"],
-          "key": "four-341-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shuukan"],
-          "jp": "習慣",
-          "choices": [
-            {
-              "id": "kebiasaan",
-              "en": "custom"
-            },
-            {
-              "id": "survei",
-              "en": "survey"
-            },
-            {
-              "id": "urusan, proyek",
-              "en": "matter, case"
-            }
-          ],
-          "answer": 0,
-          "key": "four-343-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["chigaimasu"],
-          "jp": "違います",
-          "choices": [
-            {
-              "id": "berbeda",
-              "en": "differs"
-            },
             {
               "id": "berdiskusi",
               "en": "discuss"
+            },
+            {
+              "id": "berbeda",
+              "en": "differs"
             },
             {
               "id": "menarik (uang)",
@@ -2381,71 +2292,34 @@
             }
           ],
           "answer": 0,
-          "key": "four-342-l03"
+          "key": "four-301-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["bashotori", "hours-time", "arimasen"],
-          "trains": "sae",
+          "words": ["window", "akeppanashi"],
+          "trains": "ppanashi",
           "meaning": {
-            "id": "Waktu untuk ambil tempat pun tidak ada.",
-            "en": "There is not even time to save a spot."
+            "id": "Jendelanya dibiarkan terbuka.",
+            "en": "The window was left open."
           },
-          "tokens": ["場所取り", "の", "時間", "さえ", "ありません"],
-          "distractors": ["くじょう"],
-          "key": "four-367-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hitogomi"],
-          "meaning": {
-            "id": "kerumunan orang",
-            "en": "crowd"
-          },
-          "choices": ["人込み", "ちょうさ", "しりょう"],
-          "answer": 0,
-          "key": "four-368-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-week", "kumorigachi"],
-          "trains": "gachi",
-          "meaning": {
-            "id": "Minggu ini sering mendung.",
-            "en": "It has often been cloudy this week."
-          },
-          "tokens": ["今週", "は", "くもりがち", "です"],
-          "distractors": ["ていねい"],
-          "key": "four-369-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kandou"],
-          "meaning": {
-            "id": "terharu",
-            "en": "being moved"
-          },
-          "choices": ["かんどう", "ちょうさ", "くじょう"],
-          "answer": 0,
-          "key": "four-370-l04"
+          "tokens": ["窓", "が", "開けっぱなし", "でした"],
+          "distractors": ["返事"],
+          "key": "four-303-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kaiyuukan"],
-          "jp": "かいゆうかん",
+          "words": ["chousa"],
+          "jp": "ちょうさ",
           "choices": [
-            {
-              "id": "Kaiyukan (akuarium)",
-              "en": "Kaiyukan (aquarium)"
-            },
             {
               "id": "survei",
               "en": "survey"
+            },
+            {
+              "id": "keputusan",
+              "en": "decision"
             },
             {
               "id": "urusan, proyek",
@@ -2453,54 +2327,157 @@
             }
           ],
           "answer": 0,
-          "key": "four-386-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["day-off", "nete"],
-          "trains": "te-bakari",
-          "meaning": {
-            "id": "Kalau libur, saya tidur melulu.",
-            "en": "On days off, I do nothing but sleep."
-          },
-          "tokens": ["休み", "は", "寝て", "ばかりいます"],
-          "distractors": ["ていねい"],
-          "key": "four-371-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["doro"],
-          "meaning": {
-            "id": "lumpur",
-            "en": "mud"
-          },
-          "choices": ["どろ", "ちょうさ", "あんけん"],
-          "answer": 0,
-          "key": "four-372-l04"
+          "key": "four-305-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shuukan"],
-          "jp": "習慣",
+          "words": ["ketsuron"],
+          "jp": "けつろん",
           "choices": [
             {
-              "id": "kebiasaan",
-              "en": "custom"
+              "id": "kesimpulan",
+              "en": "conclusion"
+            },
+            {
+              "id": "keputusan",
+              "en": "decision"
             },
             {
               "id": "survei",
               "en": "survey"
-            },
-            {
-              "id": "urusan, proyek",
-              "en": "matter, case"
             }
           ],
           "answer": 0,
-          "key": "four-384-l03"
+          "key": "four-304-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sumaho", "watch-te"],
+          "trains": "te-bakari",
+          "meaning": {
+            "id": "Saya lihat ponsel melulu.",
+            "en": "I am always looking at my phone."
+          },
+          "tokens": ["スマホ", "を", "見て", "ばかりいます"],
+          "distractors": ["返事"],
+          "key": "four-329-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hissu"],
+          "meaning": {
+            "id": "wajib, harus ada",
+            "en": "essential, required"
+          },
+          "choices": ["ひっす", "決定", "話し合い"],
+          "answer": 0,
+          "key": "four-330-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hanashiai"],
+          "jp": "話し合い",
+          "choices": [
+            {
+              "id": "perundingan, diskusi",
+              "en": "talk, discussion"
+            },
+            {
+              "id": "keputusan",
+              "en": "decision"
+            },
+            {
+              "id": "bahan, dokumen",
+              "en": "materials"
+            }
+          ],
+          "answer": 0,
+          "key": "four-347-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["suidou", "water", "dashippanashi"],
+          "trains": "ppanashi",
+          "meaning": {
+            "id": "Air kerannya dibiarkan mengalir.",
+            "en": "The tap has been left running."
+          },
+          "tokens": ["水道", "の", "水", "が", "出しっぱなし", "です"],
+          "distractors": ["たいさく"],
+          "key": "four-331-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["fuan"],
+          "meaning": {
+            "id": "rasa cemas, khawatir",
+            "en": "anxiety, uneasiness"
+          },
+          "choices": ["不安", "決定", "しりょう"],
+          "answer": 0,
+          "key": "four-332-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["wazawaza"],
+          "jp": "わざわざ",
+          "choices": [
+            {
+              "id": "repot-repot",
+              "en": "all the way, specially"
+            },
+            {
+              "id": "keputusan",
+              "en": "decision"
+            },
+            {
+              "id": "kesimpulan",
+              "en": "conclusion"
+            }
+          ],
+          "answer": 0,
+          "key": "four-345-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["teinei"],
+          "jp": "ていねい",
+          "choices": ["ていねい", "決定", "しりょう"],
+          "answer": 0,
+          "key": "four-348-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shopping", "bank", "go-masu"],
+          "trains": "tsuideni",
+          "meaning": {
+            "id": "Sekalian belanja, saya ke bank.",
+            "en": "While I am out shopping, I will go to the bank."
+          },
+          "tokens": ["買い物", "のついでに", "銀行", "へ", "行きます"],
+          "distractors": ["ていねい"],
+          "key": "four-333-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["anshin"],
+          "meaning": {
+            "id": "lega, tenang",
+            "en": "relief"
+          },
+          "choices": ["安心", "決定", "しりょう"],
+          "answer": 0,
+          "key": "four-334-l04"
         }
       ],
       "sessions": [
@@ -2509,31 +2486,31 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-338-l06",
-            "four-340-l02",
-            "four-364-l04",
+            "four-300-l06",
+            "four-302-l02",
+            "four-326-l04",
             "s4-write-a",
-            "four-339-l03",
-            "four-341-l06",
+            "four-301-l03",
+            "four-303-l06",
             "s4-write-a2",
-            "four-343-l02",
-            "four-342-l03"
+            "four-305-l02",
+            "four-304-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
-            "four-367-l06",
-            "four-368-l04",
-            "s4-read-mix",
+            "s4-match-2",
+            "four-329-l06",
+            "four-330-l04",
             "s4-write-b2",
-            "four-369-l06",
-            "four-370-l04",
-            "four-386-l02",
-            "four-371-l06",
-            "four-372-l04",
-            "four-384-l03"
+            "four-347-l02",
+            "four-331-l06",
+            "four-332-l04",
+            "four-345-l03",
+            "four-348-l02j",
+            "four-333-l06",
+            "four-334-l04"
           ]
         }
       ]
@@ -2585,219 +2562,145 @@
           "words": ["chousa", "question-n"]
         },
         {
-          "key": "palm-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "nitaishite",
-              "words": ["customer", "teinei", "speak-masu"],
-              "jp": "お客さんにたいしてていねいに話します",
-              "meaning": {
-                "id": "Saya bicara dengan sopan terhadap pelanggan.",
-                "en": "I speak politely to customers."
-              }
-            },
-            {
-              "pattern": "nikanshite",
-              "words": ["osaka", "rekishi", "happyou"],
-              "jp": "おおさかのれきしにかんしてはっぴょうをします",
-              "meaning": {
-                "id": "Saya presentasi mengenai sejarah Osaka.",
-                "en": "I will give a presentation on the history of Osaka."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "nitaishite",
-                "words": ["customer", "teinei", "speak-masu"],
-                "jp": "お客さんにたいしてていねいに話します",
-                "meaning": {
-                  "id": "Saya bicara dengan sopan terhadap pelanggan.",
-                  "en": "I speak politely to customers."
-                }
-              },
-              {
-                "pattern": "nikanshite",
-                "words": ["osaka", "rekishi", "happyou"],
-                "jp": "おおさかのれきしにかんしてはっぴょうをします",
-                "meaning": {
-                  "id": "Saya presentasi mengenai sejarah Osaka.",
-                  "en": "I will give a presentation on the history of Osaka."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "nikanshite",
-                "words": ["this-n", "anken", "shiryou", "send-mashita"],
-                "jp": "このあんけんにかんしてしりょうを送りました",
-                "meaning": {
-                  "id": "Saya sudah mengirim bahan mengenai urusan ini.",
-                  "en": "I sent materials regarding this matter."
-                }
-              },
-              {
-                "pattern": "nikanshite",
-                "words": ["osaka", "rekishi", "happyou"],
-                "jp": "おおさかのれきしにかんしてはっぴょうをします",
-                "meaning": {
-                  "id": "Saya presentasi mengenai sejarah Osaka.",
-                  "en": "I will give a presentation on the history of Osaka."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "nitaishite",
-                "words": ["meue", "person", "teinei", "word-n", "use-masu"],
-                "jp": "目上の人にたいしてていねいな言葉を使います",
-                "meaning": {
-                  "id": "Terhadap orang yang lebih senior, saya memakai kata-kata sopan.",
-                  "en": "I use polite words toward my seniors."
-                }
-              },
-              {
-                "pattern": "nitaishite",
-                "words": ["customer", "teinei", "speak-masu"],
-                "jp": "お客さんにたいしてていねいに話します",
-                "meaning": {
-                  "id": "Saya bicara dengan sopan terhadap pelanggan.",
-                  "en": "I speak politely to customers."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "kind": "drill",
           "type": "L06",
-          "words": ["younger-brother", "geemu", "asonde"],
-          "trains": "te-bakari",
+          "words": ["kanjousen", "train", "gofun", "come-masu"],
+          "trains": "okini",
           "meaning": {
-            "id": "Adik saya main gim melulu.",
-            "en": "My little brother does nothing but play video games."
+            "id": "Kereta jalur lingkar datang setiap lima menit.",
+            "en": "Loop Line trains come every five minutes."
           },
-          "tokens": ["おとうと", "は", "ゲーム", "で", "遊んで", "ばかりいます"],
-          "distractors": ["あんけん"],
-          "key": "palm-399-l06"
+          "tokens": ["かんじょうせん", "の", "電車", "は", "5分", "おきに", "来ます"],
+          "distractors": ["くじょう"],
+          "key": "palm-364-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kaiyuukan"],
-          "jp": "かいゆうかん",
+          "words": ["fuyou"],
+          "jp": "不要",
           "choices": [
             {
-              "id": "Kaiyukan (akuarium)",
-              "en": "Kaiyukan (aquarium)"
+              "id": "tidak diperlukan",
+              "en": "unnecessary"
+            },
+            {
+              "id": "keputusan",
+              "en": "decision"
             },
             {
               "id": "survei",
               "en": "survey"
-            },
-            {
-              "id": "urusan, proyek",
-              "en": "matter, case"
             }
           ],
           "answer": 0,
-          "key": "palm-408-l03"
+          "key": "palm-368-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ase"],
+          "words": ["chiiki"],
           "meaning": {
-            "id": "keringat",
-            "en": "sweat"
+            "id": "daerah",
+            "en": "region"
           },
-          "choices": ["あせ", "ちょうさ", "返事"],
+          "choices": ["ちいき", "決定", "話し合い"],
           "answer": 0,
-          "key": "palm-409-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["window", "akeppanashi"],
-          "trains": "ppanashi",
-          "meaning": {
-            "id": "Jendelanya dibiarkan terbuka.",
-            "en": "The window was left open."
-          },
-          "tokens": ["窓", "が", "開けっぱなし", "でした"],
-          "distractors": ["返事"],
-          "key": "palm-400-l06"
+          "key": "palm-369-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["usj"],
-          "jp": "ユーエスジェー",
+          "words": ["kettei"],
+          "jp": "決定",
           "choices": [
             {
-              "id": "USJ (taman hiburan)",
-              "en": "USJ (theme park)"
+              "id": "keputusan",
+              "en": "decision"
             },
             {
-              "id": "survei",
-              "en": "survey"
+              "id": "kesimpulan",
+              "en": "conclusion"
             },
             {
-              "id": "keluhan",
-              "en": "complaint"
+              "id": "presentasi",
+              "en": "presentation"
             }
           ],
           "answer": 0,
-          "key": "palm-410-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kizu"],
-          "meaning": {
-            "id": "goresan, luka",
-            "en": "scratch"
-          },
-          "choices": ["きず", "ちょうさ", "返事"],
-          "answer": 0,
-          "key": "palm-414-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["chiketto"],
-          "jp": "チケット",
-          "choices": [
-            {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
-            },
-            {
-              "id": "survei",
-              "en": "survey"
-            },
-            {
-              "id": "urusan, proyek",
-              "en": "matter, case"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-417-l03"
+          "key": "palm-370-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sumaho", "watch-te"],
-          "trains": "te-bakari",
+          "words": ["one-day", "jogingu"],
+          "trains": "okini",
           "meaning": {
-            "id": "Saya lihat ponsel melulu.",
-            "en": "I am always looking at my phone."
+            "id": "Saya jogging dua hari sekali.",
+            "en": "I go jogging every other day."
           },
-          "tokens": ["スマホ", "を", "見て", "ばかりいます"],
-          "distractors": ["返事"],
-          "key": "palm-401-l06"
+          "tokens": ["一日", "おきに", "ジョギング", "をします"],
+          "distractors": ["目上"],
+          "key": "palm-365-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["meue"],
+          "jp": "目上",
+          "choices": ["目上", "決定", "けつろん"],
+          "answer": 0,
+          "key": "palm-371-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hissu"],
+          "jp": "ひっす",
+          "choices": [
+            {
+              "id": "wajib, harus ada",
+              "en": "essential, required"
+            },
+            {
+              "id": "keputusan",
+              "en": "decision"
+            },
+            {
+              "id": "perundingan, diskusi",
+              "en": "talk, discussion"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-372-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hougen"],
+          "meaning": {
+            "id": "dialek",
+            "en": "dialect"
+          },
+          "choices": ["方言", "決定", "しりょう"],
+          "answer": 0,
+          "key": "palm-373-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["post-office", "go-ta", "kakitome", "send-mashita"],
+          "trains": "tsuideni",
+          "meaning": {
+            "id": "Sekalian ke kantor pos, saya kirim surat tercatat.",
+            "en": "While at the post office, I sent a registered letter."
+          },
+          "tokens": ["ゆうびんきょく", "に", "行った", "ついでに", "書留", "を", "送りました"],
+          "distractors": ["かだい"],
+          "alternatives": [
+            ["行った", "ついでに", "書留", "を", "ゆうびんきょく", "に", "送りました"]
+          ],
+          "key": "palm-366-l06"
         }
       ],
       "sessions": [
@@ -2805,17 +2708,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-399-l06",
-            "palm-408-l03",
-            "palm-409-l04",
+            "palm-364-l06",
+            "palm-368-l03",
+            "palm-369-l04",
+            "palm-370-l02",
             "palm-write-b",
-            "palm-400-l06",
-            "palm-410-l02",
-            "palm-414-l04",
+            "palm-365-l06",
+            "palm-371-l02j",
+            "palm-372-l03",
             "palm-write-b2",
-            "palm-417-l03",
-            "palm-401-l06"
+            "palm-373-l04",
+            "palm-366-l06"
           ]
         }
       ]
@@ -2883,92 +2786,6 @@
           "words": ["this-n", "anken", "shiryou", "send-mashita"]
         },
         {
-          "key": "rev-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "nikanshite",
-              "words": ["this-n", "anken", "shiryou", "send-mashita"],
-              "jp": "このあんけんにかんしてしりょうを送りました",
-              "meaning": {
-                "id": "Saya sudah mengirim bahan mengenai urusan ini.",
-                "en": "I sent materials regarding this matter."
-              }
-            },
-            {
-              "pattern": "nitaishite",
-              "words": ["customer", "kujou", "boss", "setsumeishimasu"],
-              "jp": "お客さんのくじょうにたいして社長が説明します",
-              "meaning": {
-                "id": "Direktur memberi penjelasan terhadap keluhan pelanggan.",
-                "en": "The president explains in response to the customer's complaint."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "nikanshite",
-                "words": ["this-n", "anken", "shiryou", "send-mashita"],
-                "jp": "このあんけんにかんしてしりょうを送りました",
-                "meaning": {
-                  "id": "Saya sudah mengirim bahan mengenai urusan ini.",
-                  "en": "I sent materials regarding this matter."
-                }
-              },
-              {
-                "pattern": "nitaishite",
-                "words": ["customer", "kujou", "boss", "setsumeishimasu"],
-                "jp": "お客さんのくじょうにたいして社長が説明します",
-                "meaning": {
-                  "id": "Direktur memberi penjelasan terhadap keluhan pelanggan.",
-                  "en": "The president explains in response to the customer's complaint."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "nitaishite",
-                "words": ["customer", "teinei", "speak-masu"],
-                "jp": "お客さんにたいしてていねいに話します",
-                "meaning": {
-                  "id": "Saya bicara dengan sopan terhadap pelanggan.",
-                  "en": "I speak politely to customers."
-                }
-              },
-              {
-                "pattern": "nitaishite",
-                "words": ["customer", "kujou", "boss", "setsumeishimasu"],
-                "jp": "お客さんのくじょうにたいして社長が説明します",
-                "meaning": {
-                  "id": "Direktur memberi penjelasan terhadap keluhan pelanggan.",
-                  "en": "The president explains in response to the customer's complaint."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "nikanshite",
-                "words": ["osaka", "rekishi", "happyou"],
-                "jp": "おおさかのれきしにかんしてはっぴょうをします",
-                "meaning": {
-                  "id": "Saya presentasi mengenai sejarah Osaka.",
-                  "en": "I will give a presentation on the history of Osaka."
-                }
-              },
-              {
-                "pattern": "nikanshite",
-                "words": ["this-n", "anken", "shiryou", "send-mashita"],
-                "jp": "このあんけんにかんしてしりょうを送りました",
-                "meaning": {
-                  "id": "Saya sudah mengirim bahan mengenai urusan ini.",
-                  "en": "I sent materials regarding this matter."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-match-1",
           "kind": "match",
           "words": ["kujou", "teinei", "meue", "henji"]
@@ -2976,115 +2793,112 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["anken", "shiryou", "happyou", "chousa", "hanashiaimasu"]
+          "words": ["kadai", "taisaku", "risuku", "kouka"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["anken", "shiryou", "happyou", "chousa"]
+        },
+        {
+          "key": "rev-match-4",
+          "kind": "match",
+          "words": ["hanashiaimasu", "hanashiai", "ketsuron", "kettei"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["fusoku"],
+          "words": ["kangaekata"],
           "meaning": {
-            "id": "kurang",
-            "en": "shortage"
+            "id": "cara berpikir",
+            "en": "way of thinking"
           },
-          "choices": ["不足", "ちょうさ", "返事"],
+          "choices": ["考え方", "決定", "はっぴょう"],
           "answer": 0,
-          "key": "review-432-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["customer", "kujou", "boss", "setsumeishimasu"],
-          "trains": "nitaishite",
-          "meaning": {
-            "id": "Direktur memberi penjelasan terhadap keluhan pelanggan.",
-            "en": "The president explains in response to the customer's complaint."
-          },
-          "tokens": ["お客さん", "の", "くじょう", "にたいして", "社長", "が", "説明します"],
-          "distractors": ["しりょう"],
-          "key": "review-435-l06"
+          "key": "review-400-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["chiketto"],
-          "jp": "チケット",
+          "words": ["fuyou"],
+          "jp": "不要",
           "choices": [
             {
-              "id": "tiket (acara)",
-              "en": "ticket (event)"
+              "id": "tidak diperlukan",
+              "en": "unnecessary"
+            },
+            {
+              "id": "keputusan",
+              "en": "decision"
             },
             {
               "id": "survei",
               "en": "survey"
-            },
-            {
-              "id": "urusan, proyek",
-              "en": "matter, case"
             }
           ],
           "answer": 0,
-          "key": "review-434-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["suimin"],
-          "meaning": {
-            "id": "tidur (istirahat)",
-            "en": "sleep"
-          },
-          "choices": ["すいみん", "ちょうさ", "返事"],
-          "answer": 0,
-          "key": "review-436-l04"
+          "key": "review-402-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["suidou", "water", "dashippanashi"],
-          "trains": "ppanashi",
+          "words": ["garden", "mizuyari", "one-day"],
+          "trains": "okini",
           "meaning": {
-            "id": "Air kerannya dibiarkan mengalir.",
-            "en": "The tap has been left running."
+            "id": "Saya menyiram taman dua hari sekali.",
+            "en": "I water the garden every other day."
           },
-          "tokens": ["水道", "の", "水", "が", "出しっぱなし", "です"],
-          "distractors": ["しりょう"],
-          "key": "review-439-l06"
+          "tokens": ["庭", "の", "水やり", "は", "一日", "おきです"],
+          "distractors": ["かだい"],
+          "key": "review-403-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["chigaimasu"],
+          "meaning": {
+            "id": "berbeda",
+            "en": "differs"
+          },
+          "choices": ["違います", "話し合います", "下ろします"],
+          "answer": 0,
+          "key": "review-404-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hissu"],
+          "jp": "ひっす",
+          "choices": [
+            {
+              "id": "wajib, harus ada",
+              "en": "essential, required"
+            },
+            {
+              "id": "keputusan",
+              "en": "decision"
+            },
+            {
+              "id": "perundingan, diskusi",
+              "en": "talk, discussion"
+            }
+          ],
+          "answer": 0,
+          "key": "review-406-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["usj"],
-          "jp": "ユーエスジェー",
+          "words": ["fuan"],
+          "jp": "不安",
           "choices": [
             {
-              "id": "USJ (taman hiburan)",
-              "en": "USJ (theme park)"
+              "id": "rasa cemas, khawatir",
+              "en": "anxiety, uneasiness"
             },
             {
-              "id": "survei",
-              "en": "survey"
-            },
-            {
-              "id": "keluhan",
-              "en": "complaint"
-            }
-          ],
-          "answer": 0,
-          "key": "review-433-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hitogomi"],
-          "jp": "人込み",
-          "choices": [
-            {
-              "id": "kerumunan orang",
-              "en": "crowd"
-            },
-            {
-              "id": "survei",
-              "en": "survey"
+              "id": "keputusan",
+              "en": "decision"
             },
             {
               "id": "bahan, dokumen",
@@ -3092,7 +2906,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-438-l02"
+          "key": "review-401-l03"
         }
       ],
       "sessions": [
@@ -3100,19 +2914,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-listen",
             "rev-match-1",
-            "review-432-l04",
-            "review-435-l06",
+            "review-400-l04",
+            "review-402-l02",
+            "review-403-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-434-l02",
-            "review-436-l04",
+            "review-404-l04",
+            "review-406-l02",
             "rev-write-a2",
-            "review-439-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-433-l03",
-            "review-438-l02"
+            "rev-match-4",
+            "review-401-l03"
           ]
         }
       ]

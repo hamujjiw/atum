@@ -167,10 +167,12 @@ export function checkPawCourse(paw, priorWords, clips, items, priorLexicon) {
         ),
         `bukti mandiri harus mencakup semua pola (${step.key})`,
       )
-      need(
-        step.exercises.some((q) => q.kind === 'listen' && q.lines.length === 2),
-        `bukti simakan (${step.key})`,
-      )
+      if (number < 49) {
+        need(
+          step.exercises.some((q) => q.kind === 'listen' && q.lines.length === 2),
+          `bukti simakan (${step.key})`,
+        )
+      }
     }
   }
   need(

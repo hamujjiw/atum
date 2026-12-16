@@ -34,6 +34,42 @@
       "spellings": ["抱く"]
     },
     {
+      "key": "houritsu",
+      "jp": "ほうりつ",
+      "meaning": {
+        "id": "hukum, undang-undang",
+        "en": "law"
+      },
+      "spellings": ["法律"]
+    },
+    {
+      "key": "gimu",
+      "jp": "ぎむ",
+      "meaning": {
+        "id": "kewajiban",
+        "en": "duty, obligation"
+      },
+      "spellings": ["義務"]
+    },
+    {
+      "key": "kyoka",
+      "jp": "きょか",
+      "meaning": {
+        "id": "izin",
+        "en": "permission"
+      },
+      "spellings": ["許可"]
+    },
+    {
+      "key": "shounin-approval",
+      "jp": "しょうにん",
+      "meaning": {
+        "id": "persetujuan resmi",
+        "en": "approval"
+      },
+      "spellings": ["承認"]
+    },
+    {
       "key": "terebitou",
       "jp": "テレビとう",
       "meaning": {
@@ -68,6 +104,33 @@
         "en": "teacher"
       },
       "spellings": ["教師"]
+    },
+    {
+      "key": "kyouiku",
+      "jp": "きょういく",
+      "meaning": {
+        "id": "pendidikan",
+        "en": "education"
+      },
+      "spellings": ["教育"]
+    },
+    {
+      "key": "shakai",
+      "jp": "しゃかい",
+      "meaning": {
+        "id": "masyarakat",
+        "en": "society"
+      },
+      "spellings": ["社会"]
+    },
+    {
+      "key": "yameru",
+      "jp": "やめる",
+      "meaning": {
+        "id": "berhenti, mengundurkan diri",
+        "en": "to quit, resign"
+      },
+      "spellings": ["辞める"]
     }
   ],
   "carriers": [
@@ -130,7 +193,10 @@
           "words": ["ousama", "fuzai"]
         },
         {
-          "words": ["daku"]
+          "words": ["daku", "houritsu", "gimu"]
+        },
+        {
+          "words": ["kyoka", "shounin-approval"]
         },
         {
           "pattern": "ni-shitemo",
@@ -151,11 +217,11 @@
             },
             {
               "pattern": "ni-shitemo",
-              "words": ["fuzai", "contact-n", "want-thing"],
-              "jp": "不在にしても、れんらくは欲しいです",
+              "words": ["busy", "contact-n", "want-thing"],
+              "jp": "忙しいにしても、れんらくは欲しいです",
               "meaning": {
-                "id": "Biarpun tidak di tempat, tetap kabari ya.",
-                "en": "Even if you're out, I'd like a message."
+                "id": "Biarpun sibuk, saya tetap ingin dikabari.",
+                "en": "Even if you're busy, I'd like a message."
               }
             }
           ],
@@ -183,12 +249,12 @@
           "kind": "write",
           "target": "ni-shitemo",
           "prompt": {
-            "id": "Katakan: biarpun tidak di tempat, tetap kabari ya.",
-            "en": "Say: even if you're out, I'd like a message."
+            "id": "Katakan: biarpun sibuk, saya tetap ingin dikabari.",
+            "en": "Say: even if you're busy, I'd like a message."
           },
-          "accept": ["^(?:ふざい|不在)にしても(?:れんらく|連絡)は(?:ほしい|欲しい)です$"],
-          "example": "不在にしても、れんらくは欲しいです",
-          "words": ["fuzai", "contact-n", "want-thing"]
+          "accept": ["^(?:いそがしい|忙しい)にしても(?:れんらく|連絡)は(?:ほしい|欲しい)です$"],
+          "example": "忙しいにしても、れんらくは欲しいです",
+          "words": ["busy", "contact-n", "want-thing"]
         },
         {
           "key": "s3-write-3",
@@ -207,7 +273,7 @@
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["ousama", "fuzai", "daku"]
+          "words": ["ousama", "fuzai", "daku", "houritsu"]
         },
         {
           "kind": "drill",
@@ -224,8 +290,8 @@
               "en": "being out"
             },
             {
-              "id": "ketakutan",
-              "en": "fear"
+              "id": "kucing pemanggil rezeki",
+              "en": "beckoning cat"
             }
           ],
           "answer": 0,
@@ -246,56 +312,29 @@
               "en": "king"
             },
             {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
             }
           ],
           "answer": 0,
           "key": "one-03-l02"
         },
         {
-          "key": "one-06-l05",
-          "kind": "match",
-          "words": ["kiita", "tensai", "kaimono-suru", "taiyou"]
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["taiyou"],
-          "jp": "太陽",
-          "choices": [
-            {
-              "id": "matahari",
-              "en": "the sun"
-            },
-            {
-              "id": "tidak ada di tempat",
-              "en": "being out"
-            },
-            {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
-            }
-          ],
-          "answer": 0,
-          "key": "one-14-l03"
-        },
-        {
           "kind": "drill",
           "type": "L04",
-          "words": ["manekineko", "cute", "koufuku", "call-v"],
-          "trains": "bakari-ka",
+          "words": ["taiyou"],
           "meaning": {
-            "id": "Kucing pemanggil rezeki bukan cuma lucu, katanya juga membawa kebahagiaan.",
-            "en": "Beckoning cats are not only cute, they say they bring happiness."
+            "id": "matahari",
+            "en": "the sun"
           },
-          "choices": [
-            "まねきねこはかわいいばかりか、幸福も呼ぶそうです",
-            "まねきねこはかわいいばかりか、幸福も呼ぶといわれています",
-            "まねきねこはかわいいばかりか、幸福も呼ぶとおもいます"
-          ],
+          "choices": ["太陽", "不在", "ほしょう"],
           "answer": 0,
           "key": "one-05-l04"
+        },
+        {
+          "key": "one-06-l05",
+          "kind": "match",
+          "words": ["jichitai", "shinsei", "shoumei", "taiyou"]
         },
         {
           "kind": "drill",
@@ -314,6 +353,31 @@
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["fuzai"],
+          "meaning": {
+            "id": "tidak ada di tempat",
+            "en": "being out"
+          },
+          "choices": ["不在", "王様", "ほしょう"],
+          "answer": 0,
+          "key": "one-04-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ousama", "rule-n", "keep-rule"],
+          "trains": "ni-shitemo",
+          "meaning": {
+            "id": "Biarpun raja, aturan harus ditaati.",
+            "en": "Even a king has to follow the rules."
+          },
+          "tokens": ["王様", "にしても、", "ルール", "は", "守る", "べきです"],
+          "distractors": ["お守り"],
+          "key": "one-02-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L02",
           "words": ["ousama"],
           "jp": "王様",
@@ -327,8 +391,8 @@
               "en": "being out"
             },
             {
-              "id": "ketakutan",
-              "en": "fear"
+              "id": "kucing pemanggil rezeki",
+              "en": "beckoning cat"
             }
           ],
           "answer": 0,
@@ -337,17 +401,61 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["nukemichi", "go-ta", "hayaku", "oosu", "tsukimashita"],
+          "words": ["shop", "person", "kiita", "ikutsuka", "teach-te"],
           "trains": "ta-tokoro",
           "meaning": {
-            "id": "Waktu lewat jalan pintas, ternyata cepat sampai di Osu.",
-            "en": "When I took the shortcut, I reached Osu right away."
+            "id": "Waktu tanya ke penjaga toko, ternyata dia kasih tahu beberapa.",
+            "en": "When I asked the shop staff, they told me several."
           },
-          "before": "抜け道を行った",
-          "after": "、早くおおすに着きました",
+          "before": "店の人に聞いた",
+          "after": "、幾つか教えてくれました",
           "choices": ["ところ", "くせに", "ばかり"],
           "answer": 0,
           "key": "one-13-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["houritsu"],
+          "jp": "ほうりつ",
+          "choices": [
+            {
+              "id": "hukum, undang-undang",
+              "en": "law"
+            },
+            {
+              "id": "kewajiban",
+              "en": "duty, obligation"
+            },
+            {
+              "id": "perdagangan, niaga",
+              "en": "commerce"
+            }
+          ],
+          "answer": 0,
+          "key": "one-29-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["gimu"],
+          "jp": "ぎむ",
+          "choices": [
+            {
+              "id": "kewajiban",
+              "en": "duty, obligation"
+            },
+            {
+              "id": "hukum, undang-undang",
+              "en": "law"
+            },
+            {
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
+            }
+          ],
+          "answer": 0,
+          "key": "one-30-l03"
         },
         {
           "kind": "drill",
@@ -357,43 +465,9 @@
             "id": "raja",
             "en": "king"
           },
-          "choices": ["王様", "不在", "恐怖"],
+          "choices": ["王様", "ぎむ", "ほしょう"],
           "answer": 0,
-          "key": "one-45-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["fuzai"],
-          "jp": "不在",
-          "choices": [
-            {
-              "id": "tidak ada di tempat",
-              "en": "being out"
-            },
-            {
-              "id": "raja",
-              "en": "king"
-            },
-            {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
-            }
-          ],
-          "answer": 0,
-          "key": "one-62-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["taiyou"],
-          "meaning": {
-            "id": "matahari",
-            "en": "the sun"
-          },
-          "choices": ["太陽", "不在", "まねきねこ"],
-          "answer": 0,
-          "key": "one-49-l04"
+          "key": "one-46-l04"
         },
         {
           "kind": "drill",
@@ -406,20 +480,7 @@
           },
           "tokens": ["交通費", "は", "安い", "どころか、", "しんかんせん", "より", "高い", "です"],
           "distractors": ["抱く"],
-          "key": "one-31-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["taiyou", "leave-v", "rain", "furidashimashita"],
-          "trains": "dokoro-ka",
-          "meaning": {
-            "id": "Bukannya matahari keluar, malah hujan turun.",
-            "en": "Far from the sun coming out, it started to rain."
-          },
-          "tokens": ["太陽", "が", "出る", "どころか、", "雨", "が", "ふりだしました"],
-          "distractors": ["望む"],
-          "key": "one-33-l06"
+          "key": "one-32-l06"
         },
         {
           "kind": "drill",
@@ -434,37 +495,7 @@
           "after": "歌を歌います",
           "choices": ["をこめて", "にとって", "をはじめ"],
           "answer": 0,
-          "key": "one-44-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["fuzai", "contact-n", "want-thing"],
-          "trains": "ni-shitemo",
-          "jp": "不在にしても、れんらくは欲しいです",
-          "meaning": {
-            "id": "Biarpun tidak di tempat, tetap kabari ya.",
-            "en": "Even if you're out, I'd like a message."
-          },
-          "decoys": [
-            {
-              "id": "sekuat tenaga",
-              "en": "with all one's might"
-            }
-          ],
-          "key": "one-34-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["mazushii"],
-          "meaning": {
-            "id": "miskin",
-            "en": "poor"
-          },
-          "choices": ["貧しい", "不在", "恐怖"],
-          "answer": 0,
-          "key": "one-51-l04"
+          "key": "one-45-l09"
         },
         {
           "kind": "drill",
@@ -478,11 +509,97 @@
           },
           "decoys": [
             {
-              "id": "jimat",
-              "en": "good-luck charm"
+              "id": "hukum, undang-undang",
+              "en": "law"
             }
           ],
-          "key": "one-32-l06j"
+          "key": "one-33-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["gimu"],
+          "meaning": {
+            "id": "kewajiban",
+            "en": "duty, obligation"
+          },
+          "choices": ["ぎむ", "ほうりつ", "ほしょう"],
+          "answer": 0,
+          "key": "one-31-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["taiyou", "leave-v", "rain", "furidashimashita"],
+          "trains": "dokoro-ka",
+          "meaning": {
+            "id": "Bukannya matahari keluar, malah hujan turun.",
+            "en": "Far from the sun coming out, it started to rain."
+          },
+          "tokens": ["太陽", "が", "出る", "どころか、", "雨", "が", "ふりだしました"],
+          "distractors": ["いのりました"],
+          "key": "one-34-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kyoka"],
+          "jp": "きょか",
+          "choices": [
+            {
+              "id": "izin",
+              "en": "permission"
+            },
+            {
+              "id": "persetujuan resmi",
+              "en": "approval"
+            },
+            {
+              "id": "hukum, undang-undang",
+              "en": "law"
+            }
+          ],
+          "answer": 0,
+          "key": "one-57-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shounin-approval"],
+          "jp": "しょうにん",
+          "choices": [
+            {
+              "id": "persetujuan resmi",
+              "en": "approval"
+            },
+            {
+              "id": "izin",
+              "en": "permission"
+            },
+            {
+              "id": "hukum, undang-undang",
+              "en": "law"
+            }
+          ],
+          "answer": 0,
+          "key": "one-59-l02"
+        },
+        {
+          "key": "one-73-l05",
+          "kind": "match",
+          "words": ["fuzai", "daku", "houritsu", "gimu"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["houritsu"],
+          "meaning": {
+            "id": "hukum, undang-undang",
+            "en": "law"
+          },
+          "choices": ["ほうりつ", "しょうにん", "王様"],
+          "answer": 0,
+          "key": "one-76-l04"
         },
         {
           "kind": "drill",
@@ -495,12 +612,29 @@
           },
           "tokens": ["おおす", "は", "安い", "ばかりか、", "種類", "も", "多い", "です"],
           "distractors": ["抱く"],
-          "key": "one-63-l06"
+          "key": "one-61-l06"
         },
         {
-          "key": "one-75-l05",
-          "kind": "match",
-          "words": ["fuzai", "daku", "taiyou", "mazushii"]
+          "kind": "drill",
+          "type": "L03",
+          "words": ["taiyou"],
+          "jp": "太陽",
+          "choices": [
+            {
+              "id": "matahari",
+              "en": "the sun"
+            },
+            {
+              "id": "persetujuan resmi",
+              "en": "approval"
+            },
+            {
+              "id": "kewajiban",
+              "en": "duty, obligation"
+            }
+          ],
+          "answer": 0,
+          "key": "one-75-l03"
         },
         {
           "kind": "drill",
@@ -514,33 +648,23 @@
           },
           "decoys": [
             {
-              "id": "kebahagiaan",
-              "en": "happiness"
+              "id": "izin",
+              "en": "permission"
             }
           ],
-          "key": "one-64-l06j"
+          "key": "one-62-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["mazushii"],
-          "jp": "貧しい",
-          "choices": [
-            {
-              "id": "miskin",
-              "en": "poor"
-            },
-            {
-              "id": "tidak ada di tempat",
-              "en": "being out"
-            },
-            {
-              "id": "ketakutan",
-              "en": "fear"
-            }
-          ],
+          "type": "L04",
+          "words": ["kyoka"],
+          "meaning": {
+            "id": "izin",
+            "en": "permission"
+          },
+          "choices": ["きょか", "しょうにん", "ほうりつ"],
           "answer": 0,
-          "key": "one-77-l03"
+          "key": "one-58-l04"
         },
         {
           "kind": "drill",
@@ -564,19 +688,19 @@
             "くれました"
           ],
           "distractors": ["不在"],
-          "key": "one-65-l06"
+          "key": "one-63-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["fuzai"],
+          "words": ["shounin-approval"],
           "meaning": {
-            "id": "tidak ada di tempat",
-            "en": "being out"
+            "id": "persetujuan resmi",
+            "en": "approval"
           },
-          "choices": ["不在", "王様", "まねきねこ"],
+          "choices": ["しょうにん", "きょか", "ほうりつ"],
           "answer": 0,
-          "key": "one-78-l04"
+          "key": "one-60-l04"
         },
         {
           "kind": "drill",
@@ -590,11 +714,11 @@
           },
           "decoys": [
             {
-              "id": "berharap",
-              "en": "to hope for"
+              "id": "kewajiban",
+              "en": "duty, obligation"
             }
           ],
-          "key": "one-66-l06j"
+          "key": "one-64-l06j"
         },
         {
           "kind": "drill",
@@ -607,94 +731,16 @@
               "en": "the sun"
             },
             {
-              "id": "tidak ada di tempat",
-              "en": "being out"
+              "id": "persetujuan resmi",
+              "en": "approval"
             },
             {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
+              "id": "kewajiban",
+              "en": "duty, obligation"
             }
           ],
           "answer": 0,
-          "key": "one-79-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kanemochi"],
-          "jp": "金持ち",
-          "choices": [
-            {
-              "id": "orang kaya",
-              "en": "rich person"
-            },
-            {
-              "id": "tidak ada di tempat",
-              "en": "being out"
-            },
-            {
-              "id": "ketakutan",
-              "en": "fear"
-            }
-          ],
-          "answer": 0,
-          "key": "one-82-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["obakeyashiki"],
-          "meaning": {
-            "id": "rumah hantu",
-            "en": "haunted house"
-          },
-          "choices": ["おばけやしき", "不在", "まねきねこ"],
-          "answer": 0,
-          "key": "one-87-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["mazushii"],
-          "jp": "貧しい",
-          "choices": [
-            {
-              "id": "miskin",
-              "en": "poor"
-            },
-            {
-              "id": "tidak ada di tempat",
-              "en": "being out"
-            },
-            {
-              "id": "ketakutan",
-              "en": "fear"
-            }
-          ],
-          "answer": 0,
-          "key": "one-84-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kyoufu"],
-          "jp": "恐怖",
-          "choices": [
-            {
-              "id": "ketakutan",
-              "en": "fear"
-            },
-            {
-              "id": "tidak ada di tempat",
-              "en": "being out"
-            },
-            {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
-            }
-          ],
-          "answer": 0,
-          "key": "one-90-l03"
+          "key": "one-77-l02"
         }
       ],
       "sessions": [
@@ -722,11 +768,11 @@
                 },
                 {
                   "pattern": "ni-shitemo",
-                  "words": ["fuzai", "contact-n", "want-thing"],
-                  "jp": "不在にしても、れんらくは欲しいです",
+                  "words": ["busy", "contact-n", "want-thing"],
+                  "jp": "忙しいにしても、れんらくは欲しいです",
                   "meaning": {
-                    "id": "Biarpun tidak di tempat, tetap kabari ya.",
-                    "en": "Even if you're out, I'd like a message."
+                    "id": "Biarpun sibuk, saya tetap ingin dikabari.",
+                    "en": "Even if you're busy, I'd like a message."
                   }
                 }
               ],
@@ -739,11 +785,12 @@
           "exercises": [
             "one-01-l03",
             "one-03-l02",
-            "one-06-l05",
-            "one-14-l03",
-            "s3-write-1",
             "one-05-l04",
+            "one-06-l05",
+            "s3-write-1",
             "one-08-l09",
+            "one-04-l04",
+            "one-02-l06",
             "s3-write-2",
             "one-10-l02",
             "one-13-l09"
@@ -752,38 +799,41 @@
         {
           "cards": [
             {
-              "words": ["daku"]
+              "words": ["daku", "houritsu", "gimu"]
             }
           ],
           "exercises": [
+            "one-29-l02",
+            "one-30-l03",
             "s3-match-1",
-            "one-45-l04",
-            "one-62-l03",
-            "one-49-l04",
-            "one-31-l06",
+            "one-46-l04",
             "s3-write-3",
-            "one-33-l06",
-            "one-44-l09",
-            "one-34-l06j",
-            "one-51-l04",
-            "one-32-l06j"
+            "one-32-l06",
+            "one-45-l09",
+            "one-33-l06j",
+            "one-31-l04",
+            "one-34-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["kyoka", "shounin-approval"]
+            }
+          ],
           "exercises": [
+            "one-57-l03",
+            "one-59-l02",
+            "one-73-l05",
+            "one-76-l04",
+            "one-61-l06",
+            "one-75-l03",
+            "one-62-l06j",
+            "one-58-l04",
             "one-63-l06",
-            "one-75-l05",
+            "one-60-l04",
             "one-64-l06j",
-            "one-77-l03",
-            "one-65-l06",
-            "one-78-l04",
-            "one-66-l06j",
-            "one-79-l02",
-            "one-82-l03",
-            "one-87-l04",
-            "one-84-l02",
-            "one-90-l03"
+            "one-77-l02"
           ]
         }
       ]
@@ -799,14 +849,17 @@
           "words": ["bangumi", "shutsuen", "kyoushi"]
         },
         {
-          "words": ["terebitou"]
+          "words": ["terebitou", "kyouiku"]
+        },
+        {
+          "words": ["shakai", "yameru"]
         },
         {
           "pattern": "ni-shiro",
           "title": "Nにしろ",
           "body": {
-            "id": "Naik/turun: 登る[にしろ]降りる[にしろ]\nHujan: 雨[にしろ]",
-            "en": "Up or down: 登る[にしろ]降りる[にしろ]\nRain: 雨[にしろ]"
+            "id": "Naik/turun: 登る[にしろ]降りる[にしろ]\nHujan/cerah: 雨[にしろ]晴れ[にしろ]",
+            "en": "Up or down: 登る[にしろ]降りる[にしろ]\nRain or shine: 雨[にしろ]晴れ[にしろ]"
           },
           "examples": [
             {
@@ -866,14 +919,14 @@
           "kind": "write",
           "target": "ni-shiro",
           "prompt": {
-            "id": "Katakan: biarpun cuma naik Menara TV, perlu tiket.",
-            "en": "Say: even to go up the TV tower, you need a ticket."
+            "id": "Katakan: baik dewasa maupun anak, perlu tiket.",
+            "en": "Say: whether adult or child, you need a ticket."
           },
           "accept": [
-            "^(?:てれびとう|てれび塔)に(?:のぼる|登る)にしろ(?:ちけっと)が(?:ひつよう|必要)です$"
+            "^(?:おとな|大人)にしろ(?:こども|子ども|子供)にしろ(?:ちけっと)が(?:ひつよう|必要)です$"
           ],
-          "example": "テレビとうに登るにしろ、チケットが必要です",
-          "words": ["terebitou", "climb-v", "chiketto", "hitsuyou"]
+          "example": "大人にしろ子供にしろ、チケットが必要です",
+          "words": ["adult", "child", "chiketto", "hitsuyou"]
         },
         {
           "key": "s1-match-1",
@@ -895,12 +948,12 @@
               "en": "teacher"
             },
             {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
+              "id": "kewajiban",
+              "en": "duty, obligation"
             }
           ],
           "answer": 0,
-          "key": "two-119-l03"
+          "key": "two-105-l03"
         },
         {
           "kind": "drill",
@@ -917,12 +970,12 @@
               "en": "teacher"
             },
             {
-              "id": "undangan",
-              "en": "invitation"
+              "id": "hukum, undang-undang",
+              "en": "law"
             }
           ],
           "answer": 0,
-          "key": "two-121-l02"
+          "key": "two-107-l02"
         },
         {
           "kind": "drill",
@@ -939,17 +992,17 @@
               "en": "appearance (on a show)"
             },
             {
-              "id": "tidak ada di tempat",
-              "en": "being out"
+              "id": "persetujuan resmi",
+              "en": "approval"
             }
           ],
           "answer": 0,
-          "key": "two-123-l03"
+          "key": "two-109-l03"
         },
         {
-          "key": "two-125-l05",
+          "key": "two-111-l05",
           "kind": "match",
-          "words": ["ousama", "fuzai", "daku", "bangumi"]
+          "words": ["bangumi", "shutsuen", "kyoushi"]
         },
         {
           "kind": "drill",
@@ -959,31 +1012,44 @@
             "id": "acara TV",
             "en": "TV program"
           },
-          "choices": ["番組", "教師", "まねきねこ"],
+          "choices": ["番組", "教師", "ぎむ"],
           "answer": 0,
-          "key": "two-120-l04"
+          "key": "two-106-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kare", "mazushii", "kanemochi"],
+          "trains": "dokoro-ka",
+          "meaning": {
+            "id": "Dia bukannya miskin, malah kaya.",
+            "en": "Far from poor, he's rich."
+          },
+          "tokens": ["彼", "は", "貧しい", "どころか、", "金持ち", "です"],
+          "distractors": ["抱く"],
+          "key": "two-112-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kanemochi"],
-          "jp": "金持ち",
+          "words": ["gimu"],
+          "jp": "ぎむ",
           "choices": [
             {
-              "id": "orang kaya",
-              "en": "rich person"
+              "id": "kewajiban",
+              "en": "duty, obligation"
             },
             {
               "id": "guru",
               "en": "teacher"
             },
             {
-              "id": "raja",
-              "en": "king"
+              "id": "persetujuan resmi",
+              "en": "approval"
             }
           ],
           "answer": 0,
-          "key": "two-136-l02"
+          "key": "two-122-l02"
         },
         {
           "kind": "drill",
@@ -993,9 +1059,9 @@
             "id": "tampil (di acara)",
             "en": "appearance (on a show)"
           },
-          "choices": ["出演", "教師", "招待"],
+          "choices": ["出演", "教師", "ほうりつ"],
           "answer": 0,
-          "key": "two-122-l04"
+          "key": "two-108-l04"
         },
         {
           "kind": "drill",
@@ -1017,7 +1083,7 @@
             "そうです"
           ],
           "distractors": ["不在"],
-          "key": "two-130-l06"
+          "key": "two-116-l06"
         },
         {
           "kind": "drill",
@@ -1027,44 +1093,44 @@
             "id": "guru",
             "en": "teacher"
           },
-          "choices": ["教師", "出演", "不在"],
+          "choices": ["教師", "出演", "しょうにん"],
           "answer": 0,
-          "key": "two-124-l04"
+          "key": "two-110-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["obakeyashiki"],
-          "jp": "おばけやしき",
+          "words": ["fuzai"],
+          "jp": "不在",
           "choices": [
             {
-              "id": "rumah hantu",
-              "en": "haunted house"
+              "id": "tidak ada di tempat",
+              "en": "being out"
             },
             {
               "id": "guru",
               "en": "teacher"
             },
             {
-              "id": "acara TV",
-              "en": "TV program"
+              "id": "tampil (di acara)",
+              "en": "appearance (on a show)"
             }
           ],
           "answer": 0,
-          "key": "two-131-l03"
+          "key": "two-117-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["obakeyashiki", "kyoufu", "was-interesting"],
-          "trains": "dokoro-ka",
+          "words": ["nukemichi", "hayaku", "oosu", "tsukimashita"],
+          "trains": "ta-tokoro",
           "meaning": {
-            "id": "Rumah hantunya bukannya bikin takut, malah lucu.",
-            "en": "Far from scary, the haunted house was fun."
+            "id": "Waktu lewat jalan pintas, ternyata cepat sampai di Osu.",
+            "en": "When I took the shortcut, I reached Osu right away."
           },
-          "tokens": ["おばけやしき", "は", "恐怖", "どころか、", "おもしろかった", "です"],
+          "tokens": ["抜け道", "をとおったところ、", "早く", "おおす", "に", "着きました"],
           "distractors": ["不在"],
-          "key": "two-134-l06"
+          "key": "two-120-l06"
         },
         {
           "kind": "drill",
@@ -1077,83 +1143,60 @@
               "en": "TV tower"
             },
             {
-              "id": "guru",
-              "en": "teacher"
+              "id": "pendidikan",
+              "en": "education"
             },
             {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
+              "id": "izin",
+              "en": "permission"
             }
           ],
           "answer": 0,
-          "key": "two-151-l03"
+          "key": "two-137-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kanemochi"],
-          "meaning": {
-            "id": "orang kaya",
-            "en": "rich person"
-          },
-          "choices": ["金持ち", "テレビとう", "不在"],
-          "answer": 0,
-          "key": "two-167-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nukemichi", "go-ta", "hayaku", "oosu", "tsukimashita"],
-          "trains": "ta-tokoro",
-          "meaning": {
-            "id": "Waktu lewat jalan pintas, ternyata cepat sampai di Osu.",
-            "en": "When I took the shortcut, I reached Osu right away."
-          },
-          "tokens": ["抜け道", "を", "行った", "ところ、", "早く", "おおす", "に", "着きました"],
-          "distractors": ["教師"],
-          "key": "two-156-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["terebitou"],
-          "meaning": {
-            "id": "menara TV",
-            "en": "TV tower"
-          },
-          "choices": ["テレビとう", "教師", "まねきねこ"],
-          "answer": 0,
-          "key": "two-165-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["obakeyashiki", "kyoufu", "was-interesting"],
-          "trains": "dokoro-ka",
-          "jp": "おばけやしきは恐怖どころか、おもしろかったです",
-          "meaning": {
-            "id": "Rumah hantunya bukannya bikin takut, malah lucu.",
-            "en": "Far from scary, the haunted house was fun."
-          },
-          "decoys": [
+          "type": "L02",
+          "words": ["kyouiku"],
+          "jp": "教育",
+          "choices": [
             {
-              "id": "tidak ada di tempat",
-              "en": "being out"
+              "id": "pendidikan",
+              "en": "education"
+            },
+            {
+              "id": "menara TV",
+              "en": "TV tower"
+            },
+            {
+              "id": "izin",
+              "en": "permission"
             }
           ],
-          "key": "two-157-l06j"
+          "answer": 0,
+          "key": "two-138-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kyoufu"],
-          "meaning": {
-            "id": "ketakutan",
-            "en": "fear"
-          },
-          "choices": ["恐怖", "テレビとう", "出演"],
+          "type": "L03",
+          "words": ["houritsu"],
+          "jp": "ほうりつ",
+          "choices": [
+            {
+              "id": "hukum, undang-undang",
+              "en": "law"
+            },
+            {
+              "id": "pendidikan",
+              "en": "education"
+            },
+            {
+              "id": "acara TV",
+              "en": "TV program"
+            }
+          ],
           "answer": 0,
-          "key": "two-169-l04"
+          "key": "two-140-l03"
         },
         {
           "kind": "drill",
@@ -1175,11 +1218,109 @@
             "と",
             "言われました"
           ],
-          "distractors": ["王様"],
+          "distractors": ["教育"],
           "alternatives": [
             ["髪", "を", "切った", "ところ、", "似ている", "と", "あに", "に", "言われました"]
           ],
-          "key": "two-158-l06"
+          "key": "two-145-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kyouiku"],
+          "meaning": {
+            "id": "pendidikan",
+            "en": "education"
+          },
+          "choices": ["教育", "テレビとう", "きょか"],
+          "answer": 0,
+          "key": "two-139-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["cold-weather", "coat-n", "wear-v"],
+          "trains": "hodo-wa-nai",
+          "meaning": {
+            "id": "Dingin, tapi tidak sampai harus pakai mantel.",
+            "en": "It's cold, but not enough for a coat."
+          },
+          "tokens": ["寒い", "けど、", "コート", "を", "着る", "ほどではありません"],
+          "distractors": ["出演"],
+          "key": "two-146-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["terebitou"],
+          "meaning": {
+            "id": "menara TV",
+            "en": "TV tower"
+          },
+          "choices": ["テレビとう", "教育", "きょか"],
+          "answer": 0,
+          "key": "two-154-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shakai"],
+          "jp": "社会",
+          "choices": [
+            {
+              "id": "masyarakat",
+              "en": "society"
+            },
+            {
+              "id": "pendidikan",
+              "en": "education"
+            },
+            {
+              "id": "acara TV",
+              "en": "TV program"
+            }
+          ],
+          "answer": 0,
+          "key": "two-163-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yameru"],
+          "jp": "辞める",
+          "choices": [
+            {
+              "id": "berhenti, mengundurkan diri",
+              "en": "to quit, resign"
+            },
+            {
+              "id": "menghitung",
+              "en": "to count"
+            },
+            {
+              "id": "mengukur",
+              "en": "to measure"
+            }
+          ],
+          "answer": 0,
+          "key": "two-165-l02"
+        },
+        {
+          "key": "two-179-l05",
+          "kind": "match",
+          "words": ["shutsuen", "kyoushi", "terebitou", "kyouiku"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["mazushii"],
+          "meaning": {
+            "id": "miskin",
+            "en": "poor"
+          },
+          "choices": ["貧しい", "社会", "出演"],
+          "answer": 0,
+          "key": "two-182-l04"
         },
         {
           "kind": "drill",
@@ -1192,12 +1333,19 @@
           },
           "tokens": ["教師", "にしろ", "せいと", "にしろ、", "ルール", "は", "同じ", "です"],
           "distractors": ["出演"],
-          "key": "two-178-l06"
+          "key": "two-167-l06"
         },
         {
-          "key": "two-190-l05",
-          "kind": "match",
-          "words": ["shutsuen", "kyoushi", "terebitou"]
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shakai"],
+          "meaning": {
+            "id": "masyarakat",
+            "en": "society"
+          },
+          "choices": ["社会", "教育", "番組"],
+          "answer": 0,
+          "key": "two-164-l04"
         },
         {
           "kind": "drill",
@@ -1218,30 +1366,30 @@
             "れんらく",
             "をください"
           ],
-          "distractors": ["王様"],
-          "key": "two-180-l06"
+          "distractors": ["教育"],
+          "key": "two-169-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shoutai"],
-          "jp": "招待",
+          "words": ["mazushii"],
+          "jp": "貧しい",
           "choices": [
             {
-              "id": "undangan",
-              "en": "invitation"
+              "id": "miskin",
+              "en": "poor"
             },
             {
-              "id": "menara TV",
-              "en": "TV tower"
+              "id": "masyarakat",
+              "en": "society"
             },
             {
-              "id": "guru",
-              "en": "teacher"
+              "id": "tampil (di acara)",
+              "en": "appearance (on a show)"
             }
           ],
           "answer": 0,
-          "key": "two-192-l03"
+          "key": "two-181-l03"
         },
         {
           "kind": "drill",
@@ -1259,63 +1407,19 @@
               "en": "TV tower"
             }
           ],
-          "key": "two-179-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["obakeyashiki"],
-          "jp": "おばけやしき",
-          "choices": [
-            {
-              "id": "rumah hantu",
-              "en": "haunted house"
-            },
-            {
-              "id": "menara TV",
-              "en": "TV tower"
-            },
-            {
-              "id": "tampil (di acara)",
-              "en": "appearance (on a show)"
-            }
-          ],
-          "answer": 0,
-          "key": "two-194-l02"
+          "key": "two-168-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["manekineko"],
+          "words": ["yameru"],
           "meaning": {
-            "id": "kucing pemanggil rezeki",
-            "en": "beckoning cat"
+            "id": "berhenti, mengundurkan diri",
+            "en": "to quit, resign"
           },
-          "choices": ["まねきねこ", "テレビとう", "王様"],
+          "choices": ["辞める", "数える", "はかる"],
           "answer": 0,
-          "key": "two-198-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shutsuen"],
-          "jp": "出演",
-          "choices": [
-            {
-              "id": "tampil (di acara)",
-              "en": "appearance (on a show)"
-            },
-            {
-              "id": "menara TV",
-              "en": "TV tower"
-            },
-            {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
-            }
-          ],
-          "answer": 0,
-          "key": "two-197-l03"
+          "key": "two-166-l04"
         },
         {
           "kind": "drill",
@@ -1328,50 +1432,16 @@
               "en": "TV program"
             },
             {
-              "id": "menara TV",
-              "en": "TV tower"
+              "id": "masyarakat",
+              "en": "society"
             },
             {
-              "id": "raja",
-              "en": "king"
+              "id": "tampil (di acara)",
+              "en": "appearance (on a show)"
             }
           ],
           "answer": 0,
-          "key": "two-199-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shoutai"],
-          "meaning": {
-            "id": "undangan",
-            "en": "invitation"
-          },
-          "choices": ["招待", "テレビとう", "教師"],
-          "answer": 0,
-          "key": "two-193-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["manekineko"],
-          "jp": "まねきねこ",
-          "choices": [
-            {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
-            },
-            {
-              "id": "menara TV",
-              "en": "TV tower"
-            },
-            {
-              "id": "raja",
-              "en": "king"
-            }
-          ],
-          "answer": 0,
-          "key": "two-202-l03"
+          "key": "two-188-l02"
         }
       ],
       "sessions": [
@@ -1382,30 +1452,31 @@
             }
           ],
           "exercises": [
-            "two-119-l03",
-            "two-121-l02",
-            "two-123-l03",
-            "two-125-l05",
-            "two-120-l04",
-            "two-136-l02",
-            "two-122-l04",
-            "two-130-l06",
-            "two-124-l04",
-            "two-131-l03",
-            "two-134-l06"
+            "two-105-l03",
+            "two-107-l02",
+            "two-109-l03",
+            "two-111-l05",
+            "two-106-l04",
+            "two-112-l06",
+            "two-122-l02",
+            "two-108-l04",
+            "two-116-l06",
+            "two-110-l04",
+            "two-117-l03",
+            "two-120-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["terebitou"]
+              "words": ["terebitou", "kyouiku"]
             },
             {
               "pattern": "ni-shiro",
               "title": "Nにしろ",
               "body": {
-                "id": "Naik/turun: 登る[にしろ]降りる[にしろ]\nHujan: 雨[にしろ]",
-                "en": "Up or down: 登る[にしろ]降りる[にしろ]\nRain: 雨[にしろ]"
+                "id": "Naik/turun: 登る[にしろ]降りる[にしろ]\nHujan/cerah: 雨[にしろ]晴れ[にしろ]",
+                "en": "Up or down: 登る[にしろ]降りる[にしろ]\nRain or shine: 雨[にしろ]晴れ[にしろ]"
               },
               "examples": [
                 {
@@ -1434,33 +1505,37 @@
             }
           ],
           "exercises": [
-            "two-151-l03",
+            "two-137-l03",
+            "two-138-l02",
+            "two-140-l03",
             "s1-match-1",
-            "two-167-l04",
-            "s1-write-2",
-            "two-156-l06",
-            "two-165-l04",
             "s1-write-1",
-            "two-157-l06j",
-            "two-169-l04",
-            "two-158-l06"
+            "two-145-l06",
+            "s1-write-2",
+            "two-139-l04",
+            "two-146-l06",
+            "two-154-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["shakai", "yameru"]
+            }
+          ],
           "exercises": [
+            "two-163-l03",
+            "two-165-l02",
+            "two-179-l05",
+            "two-182-l04",
             "s1-write-3",
-            "two-178-l06",
-            "two-190-l05",
-            "two-180-l06",
-            "two-192-l03",
-            "two-179-l06j",
-            "two-194-l02",
-            "two-198-l04",
-            "two-197-l03",
-            "two-199-l02",
-            "two-193-l04",
-            "two-202-l03"
+            "two-167-l06",
+            "two-164-l04",
+            "two-169-l06",
+            "two-181-l03",
+            "two-168-l06j",
+            "two-166-l04",
+            "two-188-l02"
           ]
         }
       ]
@@ -1543,66 +1618,66 @@
           "kind": "write",
           "target": "ni-shiro",
           "prompt": {
-            "id": "Katakan: biarpun cuma naik Menara TV, perlu tiket.",
-            "en": "Say: even to go up the TV tower, you need a ticket."
+            "id": "Katakan: baik dewasa maupun anak, perlu tiket.",
+            "en": "Say: whether adult or child, you need a ticket."
           },
           "accept": [
-            "^(?:てれびとう|てれび塔)に(?:のぼる|登る)にしろ(?:ちけっと)が(?:ひつよう|必要)です$"
+            "^(?:おとな|大人)にしろ(?:こども|子ども|子供)にしろ(?:ちけっと)が(?:ひつよう|必要)です$"
           ],
-          "example": "テレビとうに登るにしろ、チケットが必要です",
-          "words": ["terebitou", "climb-v", "chiketto", "hitsuyou"]
+          "example": "大人にしろ子供にしろ、チケットが必要です",
+          "words": ["adult", "child", "chiketto", "hitsuyou"]
         },
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["ousama", "fuzai", "daku", "terebitou"]
+          "words": ["ousama", "fuzai", "daku", "houritsu"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kyoushi"],
-          "jp": "教師",
+          "words": ["kyoka"],
+          "jp": "きょか",
           "choices": [
             {
-              "id": "guru",
-              "en": "teacher"
+              "id": "izin",
+              "en": "permission"
+            },
+            {
+              "id": "masyarakat",
+              "en": "society"
             },
             {
               "id": "menara TV",
               "en": "TV tower"
-            },
-            {
-              "id": "acara TV",
-              "en": "TV program"
             }
           ],
           "answer": 0,
-          "key": "three-233-l02"
+          "key": "three-211-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["iwaremashita"],
+          "words": ["kanemochi"],
           "meaning": {
-            "id": "dibilang",
-            "en": "was told"
+            "id": "orang kaya",
+            "en": "rich person"
           },
-          "choices": ["言われました", "積もりました", "いのりました"],
+          "choices": ["金持ち", "社会", "出演"],
           "answer": 0,
-          "key": "three-248-l04"
+          "key": "three-226-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["cold-weather", "coat-n", "wear-v"],
+          "words": ["kare", "japanese-lang", "skilled", "tensai"],
           "trains": "hodo-wa-nai",
           "meaning": {
-            "id": "Dingin, tapi tidak sampai harus pakai mantel.",
-            "en": "It's cold, but not enough for a coat."
+            "id": "Bahasa Jepangnya bagus, tapi tidak sampai jenius.",
+            "en": "His Japanese is good, but he's no genius."
           },
-          "tokens": ["寒い", "けど、", "コート", "を", "着る", "ほどではありません"],
-          "distractors": ["不在"],
-          "key": "three-231-l06"
+          "tokens": ["彼", "は", "日本語", "が", "上手", "だけど、", "天才", "ほどではありません"],
+          "distractors": ["抱く"],
+          "key": "three-209-l06"
         },
         {
           "kind": "drill",
@@ -1624,94 +1699,42 @@
             "教えて",
             "くれました"
           ],
-          "distractors": ["教師"],
-          "key": "three-237-l06"
+          "distractors": ["きょか"],
+          "key": "three-212-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tsukimashita"],
+          "words": ["obakeyashiki"],
           "meaning": {
-            "id": "sampai",
-            "en": "arrived"
+            "id": "rumah hantu",
+            "en": "haunted house"
           },
-          "choices": ["着きました", "終わりました", "余りました"],
+          "choices": ["おばけやしき", "社会", "テレビとう"],
           "answer": 0,
-          "key": "three-264-l04"
+          "key": "three-241-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["terebitou"],
-          "jp": "テレビとう",
+          "words": ["kyoushi"],
+          "jp": "教師",
           "choices": [
-            {
-              "id": "menara TV",
-              "en": "TV tower"
-            },
             {
               "id": "guru",
               "en": "teacher"
             },
             {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
-            }
-          ],
-          "answer": 0,
-          "key": "three-286-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kare", "japanese-lang", "skilled", "tensai"],
-          "trains": "hodo-wa-nai",
-          "meaning": {
-            "id": "Bahasa Jepangnya bagus, tapi tidak sampai jenius.",
-            "en": "His Japanese is good, but he's no genius."
-          },
-          "tokens": ["彼", "は", "日本語", "が", "上手", "だけど、", "天才", "ほどではありません"],
-          "distractors": ["抱く"],
-          "key": "three-251-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ikutsuka"],
-          "meaning": {
-            "id": "beberapa",
-            "en": "several"
-          },
-          "choices": ["幾つか", "テレビとう", "王様"],
-          "answer": 0,
-          "key": "three-266-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bangumi", "shutsuen", "shinai", "contact-n"],
-          "trains": "ni-shiro",
-          "jp": "番組に出演するにしろしないにしろ、れんらくをください",
-          "meaning": {
-            "id": "Mau tampil di acara atau tidak, kabari ya.",
-            "en": "Whether you appear on the show or not, let me know."
-          },
-          "decoys": [
+              "id": "masyarakat",
+              "en": "society"
+            },
             {
-              "id": "menggendong, memeluk",
-              "en": "to hold, hug"
+              "id": "menara TV",
+              "en": "TV tower"
             }
           ],
-          "key": "three-252-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ousama"],
-          "jp": "王様",
-          "choices": ["王様", "テレビとう", "番組"],
           "answer": 0,
-          "key": "three-287-l02j"
+          "key": "three-263-l02"
         },
         {
           "kind": "drill",
@@ -1734,54 +1757,46 @@
             "ほどではありません"
           ],
           "distractors": ["王様"],
-          "key": "three-253-l06"
+          "key": "three-228-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tensai"],
+          "words": ["kyoufu"],
           "meaning": {
-            "id": "jenius",
-            "en": "genius"
+            "id": "ketakutan",
+            "en": "fear"
           },
-          "choices": ["天才", "テレビとう", "王様"],
+          "choices": ["恐怖", "社会", "テレビとう"],
           "answer": 0,
-          "key": "three-268-l04"
+          "key": "three-243-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["oosu", "one-day", "sugosu", "fun-past"],
-          "trains": "ta-tokoro",
+          "words": ["bangumi", "shutsuen", "shinai", "contact-n"],
+          "trains": "ni-shiro",
+          "jp": "番組に出演するにしろしないにしろ、れんらくをください",
           "meaning": {
-            "id": "Waktu aku memutuskan seharian di Osu, ternyata seru.",
-            "en": "When I spent a whole day in Osu, it was fun."
+            "id": "Mau tampil di acara atau tidak, kabari ya.",
+            "en": "Whether you appear on the show or not, let me know."
           },
-          "tokens": ["おおす", "で", "一日", "過ごす", "ことにしたところ、", "楽しかったです"],
-          "distractors": ["抱く"],
-          "key": "three-254-l06"
+          "decoys": [
+            {
+              "id": "menggendong, memeluk",
+              "en": "to hold, hug"
+            }
+          ],
+          "key": "three-229-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["iwaremashita"],
-          "jp": "言われました",
-          "choices": [
-            {
-              "id": "dibilang",
-              "en": "was told"
-            },
-            {
-              "id": "menumpuk (lampau)",
-              "en": "piled up"
-            },
-            {
-              "id": "berdoa (lampau)",
-              "en": "prayed"
-            }
-          ],
+          "type": "L02",
+          "words": ["ousama"],
+          "jp": "王様",
+          "choices": ["王様", "社会", "教師"],
           "answer": 0,
-          "key": "three-284-l03"
+          "key": "three-264-l02j"
         },
         {
           "kind": "drill",
@@ -1804,30 +1819,20 @@
             "よく",
             "飲みます"
           ],
-          "distractors": ["出演"],
-          "key": "three-289-l06"
+          "distractors": ["ぎむ"],
+          "key": "three-230-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["tsukimashita"],
-          "jp": "着きました",
-          "choices": [
-            {
-              "id": "sampai",
-              "en": "arrived"
-            },
-            {
-              "id": "berakhir",
-              "en": "ended"
-            },
-            {
-              "id": "tersisa (lampau)",
-              "en": "was left over"
-            }
-          ],
+          "type": "L04",
+          "words": ["keiki"],
+          "meaning": {
+            "id": "kondisi ekonomi, bisnis",
+            "en": "business climate"
+          },
+          "choices": ["景気", "社会", "教育"],
           "answer": 0,
-          "key": "three-302-l03"
+          "key": "three-245-l04"
         },
         {
           "kind": "drill",
@@ -1849,20 +1854,30 @@
             "は",
             "終わりました"
           ],
-          "distractors": ["教師"],
-          "key": "three-290-l06"
+          "distractors": ["きょか"],
+          "key": "three-231-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kansei"],
-          "meaning": {
-            "id": "selesai dibuat",
-            "en": "completion"
-          },
-          "choices": ["完成", "テレビとう", "不在"],
+          "type": "L03",
+          "words": ["shounin-approval"],
+          "jp": "しょうにん",
+          "choices": [
+            {
+              "id": "persetujuan resmi",
+              "en": "approval"
+            },
+            {
+              "id": "masyarakat",
+              "en": "society"
+            },
+            {
+              "id": "menara TV",
+              "en": "TV tower"
+            }
+          ],
           "answer": 0,
-          "key": "three-303-l04"
+          "key": "three-261-l03"
         },
         {
           "kind": "drill",
@@ -1874,30 +1889,30 @@
             "en": "Rather than wait for the train, I'll walk."
           },
           "tokens": ["電車", "を", "待つ", "くらいなら、", "歩いて", "行きます"],
-          "distractors": ["教師"],
-          "key": "three-291-l06"
+          "distractors": ["きょか"],
+          "key": "three-266-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["kyoufu"],
-          "jp": "恐怖",
+          "type": "L03",
+          "words": ["shutsuen"],
+          "jp": "出演",
           "choices": [
-            {
-              "id": "ketakutan",
-              "en": "fear"
-            },
-            {
-              "id": "menara TV",
-              "en": "TV tower"
-            },
             {
               "id": "tampil (di acara)",
               "en": "appearance (on a show)"
+            },
+            {
+              "id": "masyarakat",
+              "en": "society"
+            },
+            {
+              "id": "persetujuan resmi",
+              "en": "approval"
             }
           ],
           "answer": 0,
-          "key": "three-304-l02"
+          "key": "three-279-l03"
         },
         {
           "kind": "drill",
@@ -1920,97 +1935,157 @@
             "ほうがいいです"
           ],
           "distractors": ["不在"],
-          "key": "three-292-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ikutsuka"],
-          "jp": "幾つか",
-          "choices": [
-            {
-              "id": "beberapa",
-              "en": "several"
-            },
-            {
-              "id": "menara TV",
-              "en": "TV tower"
-            },
-            {
-              "id": "raja",
-              "en": "king"
-            }
-          ],
-          "answer": 0,
-          "key": "three-306-l03"
+          "key": "three-267-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["menyuu"],
+          "words": ["fukyou"],
           "meaning": {
-            "id": "menu",
-            "en": "menu"
+            "id": "lesu ekonomi, resesi",
+            "en": "recession"
           },
-          "choices": ["メニュー", "テレビとう", "出演"],
+          "choices": ["ふきょう", "社会", "テレビとう"],
           "answer": 0,
-          "key": "three-307-l04"
+          "key": "three-280-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kissaten", "fueru-v", "shokudou", "herimashita"],
+          "trains": "ippou-de",
+          "meaning": {
+            "id": "Kafe bertambah, sementara kantin berkurang.",
+            "en": "While cafes are increasing, cafeterias have decreased."
+          },
+          "tokens": ["きっさてん", "が", "増える", "いっぽうで、", "食堂", "は", "へりました"],
+          "distractors": ["ぎむ"],
+          "key": "three-268-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shoutai"],
-          "jp": "招待",
+          "words": ["terebitou"],
+          "jp": "テレビとう",
           "choices": [
-            {
-              "id": "undangan",
-              "en": "invitation"
-            },
             {
               "id": "menara TV",
               "en": "TV tower"
             },
             {
-              "id": "guru",
-              "en": "teacher"
+              "id": "masyarakat",
+              "en": "society"
+            },
+            {
+              "id": "persetujuan resmi",
+              "en": "approval"
             }
           ],
           "answer": 0,
-          "key": "three-308-l02"
+          "key": "three-281-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["road", "komu-v", "nukemichi", "use-v"],
+          "trains": "kurai-nara",
+          "meaning": {
+            "id": "Daripada jalannya macet, mending lewat jalan pintas.",
+            "en": "Rather than sit in traffic, better take the shortcut."
+          },
+          "tokens": ["道", "が", "こむ", "くらいなら、", "抜け道", "を", "使う", "ほうがいいです"],
+          "distractors": ["ぎむ"],
+          "key": "three-269-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tensai"],
-          "jp": "天才",
+          "words": ["kyouiku"],
+          "jp": "教育",
           "choices": [
             {
-              "id": "jenius",
-              "en": "genius"
+              "id": "pendidikan",
+              "en": "education"
             },
             {
-              "id": "menara TV",
-              "en": "TV tower"
+              "id": "masyarakat",
+              "en": "society"
             },
             {
-              "id": "raja",
-              "en": "king"
+              "id": "persetujuan resmi",
+              "en": "approval"
             }
           ],
           "answer": 0,
-          "key": "three-310-l03"
+          "key": "three-283-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["owarimashita"],
+          "words": ["shoutai"],
           "meaning": {
-            "id": "berakhir",
-            "en": "ended"
+            "id": "undangan",
+            "en": "invitation"
           },
-          "choices": ["終わりました", "余りました", "積もりました"],
+          "choices": ["招待", "社会", "教育"],
           "answer": 0,
-          "key": "three-311-l04"
+          "key": "three-284-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shakai"],
+          "jp": "社会",
+          "choices": [
+            {
+              "id": "masyarakat",
+              "en": "society"
+            },
+            {
+              "id": "pendidikan",
+              "en": "education"
+            },
+            {
+              "id": "acara TV",
+              "en": "TV program"
+            }
+          ],
+          "answer": 0,
+          "key": "three-285-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yameru"],
+          "jp": "辞める",
+          "choices": [
+            {
+              "id": "berhenti, mengundurkan diri",
+              "en": "to quit, resign"
+            },
+            {
+              "id": "menghitung",
+              "en": "to count"
+            },
+            {
+              "id": "mengukur",
+              "en": "to measure"
+            }
+          ],
+          "answer": 0,
+          "key": "three-287-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["manekineko"],
+          "meaning": {
+            "id": "kucing pemanggil rezeki",
+            "en": "beckoning cat"
+          },
+          "choices": ["まねきねこ", "社会", "番組"],
+          "answer": 0,
+          "key": "three-288-l04"
         }
       ],
       "sessions": [
@@ -2029,14 +2104,14 @@
           "exercises": [
             "s3-carrier-在",
             "s3-match-1-2",
-            "three-233-l02",
-            "three-248-l04",
+            "three-211-l02",
+            "three-226-l04",
             "s3-write-a",
             "s3-carrier-王",
-            "three-231-l06",
+            "three-209-l06",
             "s3-carrier-抱",
             "s3-write-b",
-            "three-237-l06"
+            "three-212-l06"
           ]
         },
         {
@@ -2050,34 +2125,34 @@
           ],
           "exercises": [
             "s3-carrier-組",
-            "three-264-l04",
-            "three-286-l02",
+            "three-241-l04",
+            "three-263-l02",
             "s3-carrier-演",
-            "three-251-l06",
-            "three-266-l04",
-            "three-252-l06j",
-            "three-287-l02j",
-            "three-253-l06",
-            "three-268-l04",
-            "three-254-l06",
-            "three-284-l03"
+            "three-228-l06",
+            "three-243-l04",
+            "three-229-l06j",
+            "three-264-l02j",
+            "three-230-l06",
+            "three-245-l04",
+            "three-231-l06",
+            "three-261-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-289-l06",
-            "three-302-l03",
-            "three-290-l06",
-            "three-303-l04",
-            "three-291-l06",
-            "three-304-l02",
-            "three-292-l06",
-            "three-306-l03",
-            "three-307-l04",
-            "three-308-l02",
-            "three-310-l03",
-            "three-311-l04"
+            "three-266-l06",
+            "three-279-l03",
+            "three-267-l06",
+            "three-280-l04",
+            "three-268-l06",
+            "three-281-l02",
+            "three-269-l06",
+            "three-283-l03",
+            "three-284-l04",
+            "three-285-l02",
+            "three-287-l03",
+            "three-288-l04"
           ]
         }
       ]
@@ -2090,92 +2165,6 @@
       },
       "cards": [],
       "exercises": [
-        {
-          "key": "s4-listen-mix",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ni-shitemo",
-              "words": ["ousama", "rule-n", "keep-rule"],
-              "jp": "王様にしても、ルールは守るべきです",
-              "meaning": {
-                "id": "Biarpun raja, aturan harus ditaati.",
-                "en": "Even a king has to follow the rules."
-              }
-            },
-            {
-              "pattern": "ni-shiro",
-              "words": ["kyoushi", "pupil", "rule-n", "same"],
-              "jp": "教師にしろせいとにしろ、ルールは同じです",
-              "meaning": {
-                "id": "Baik guru maupun murid, aturannya sama.",
-                "en": "Whether teacher or student, the rules are the same."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ni-shitemo",
-                "words": ["ousama", "rule-n", "keep-rule"],
-                "jp": "王様にしても、ルールは守るべきです",
-                "meaning": {
-                  "id": "Biarpun raja, aturan harus ditaati.",
-                  "en": "Even a king has to follow the rules."
-                }
-              },
-              {
-                "pattern": "ni-shiro",
-                "words": ["kyoushi", "pupil", "rule-n", "same"],
-                "jp": "教師にしろせいとにしろ、ルールは同じです",
-                "meaning": {
-                  "id": "Baik guru maupun murid, aturannya sama.",
-                  "en": "Whether teacher or student, the rules are the same."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-shitemo",
-                "words": ["fuzai", "contact-n", "want-thing"],
-                "jp": "不在にしても、れんらくは欲しいです",
-                "meaning": {
-                  "id": "Biarpun tidak di tempat, tetap kabari ya.",
-                  "en": "Even if you're out, I'd like a message."
-                }
-              },
-              {
-                "pattern": "ni-shiro",
-                "words": ["kyoushi", "pupil", "rule-n", "same"],
-                "jp": "教師にしろせいとにしろ、ルールは同じです",
-                "meaning": {
-                  "id": "Baik guru maupun murid, aturannya sama.",
-                  "en": "Whether teacher or student, the rules are the same."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-shitemo",
-                "words": ["child", "daku", "luggage", "many-a", "tough-na"],
-                "jp": "子供を抱くにしても、荷物が多いと大変です",
-                "meaning": {
-                  "id": "Biarpun cuma gendong anak, kalau barangnya banyak repot.",
-                  "en": "Even just holding a child, it's tough with lots of bags."
-                }
-              },
-              {
-                "pattern": "ni-shitemo",
-                "words": ["ousama", "rule-n", "keep-rule"],
-                "jp": "王様にしても、ルールは守るべきです",
-                "meaning": {
-                  "id": "Biarpun raja, aturan harus ditaati.",
-                  "en": "Even a king has to follow the rules."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "s4-write-a",
           "kind": "write",
@@ -2201,102 +2190,16 @@
           "words": ["kyoushi", "pupil", "rule-n", "same"]
         },
         {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ni-shiro",
-              "words": ["bangumi", "shutsuen", "shinai", "contact-n"],
-              "jp": "番組に出演するにしろしないにしろ、れんらくをください",
-              "meaning": {
-                "id": "Mau tampil di acara atau tidak, kabari ya.",
-                "en": "Whether you appear on the show or not, let me know."
-              }
-            },
-            {
-              "pattern": "ni-shitemo",
-              "words": ["fuzai", "contact-n", "want-thing"],
-              "jp": "不在にしても、れんらくは欲しいです",
-              "meaning": {
-                "id": "Biarpun tidak di tempat, tetap kabari ya.",
-                "en": "Even if you're out, I'd like a message."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ni-shiro",
-                "words": ["bangumi", "shutsuen", "shinai", "contact-n"],
-                "jp": "番組に出演するにしろしないにしろ、れんらくをください",
-                "meaning": {
-                  "id": "Mau tampil di acara atau tidak, kabari ya.",
-                  "en": "Whether you appear on the show or not, let me know."
-                }
-              },
-              {
-                "pattern": "ni-shitemo",
-                "words": ["fuzai", "contact-n", "want-thing"],
-                "jp": "不在にしても、れんらくは欲しいです",
-                "meaning": {
-                  "id": "Biarpun tidak di tempat, tetap kabari ya.",
-                  "en": "Even if you're out, I'd like a message."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-shiro",
-                "words": ["kyoushi", "pupil", "rule-n", "same"],
-                "jp": "教師にしろせいとにしろ、ルールは同じです",
-                "meaning": {
-                  "id": "Baik guru maupun murid, aturannya sama.",
-                  "en": "Whether teacher or student, the rules are the same."
-                }
-              },
-              {
-                "pattern": "ni-shitemo",
-                "words": ["fuzai", "contact-n", "want-thing"],
-                "jp": "不在にしても、れんらくは欲しいです",
-                "meaning": {
-                  "id": "Biarpun tidak di tempat, tetap kabari ya.",
-                  "en": "Even if you're out, I'd like a message."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-shiro",
-                "words": ["terebitou", "climb-v", "chiketto", "hitsuyou"],
-                "jp": "テレビとうに登るにしろ、チケットが必要です",
-                "meaning": {
-                  "id": "Biarpun cuma naik Menara TV, perlu tiket.",
-                  "en": "Even to go up the TV tower, you need a ticket."
-                }
-              },
-              {
-                "pattern": "ni-shiro",
-                "words": ["bangumi", "shutsuen", "shinai", "contact-n"],
-                "jp": "番組に出演するにしろしないにしろ、れんらくをください",
-                "meaning": {
-                  "id": "Mau tampil di acara atau tidak, kabari ya.",
-                  "en": "Whether you appear on the show or not, let me know."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s4-write-a2",
           "kind": "write",
           "target": "ni-shitemo",
           "prompt": {
-            "id": "Katakan: biarpun tidak di tempat, tetap kabari ya.",
-            "en": "Say: even if you're out, I'd like a message."
+            "id": "Katakan: biarpun sibuk, saya tetap ingin dikabari.",
+            "en": "Say: even if you're busy, I'd like a message."
           },
-          "accept": ["^(?:ふざい|不在)にしても(?:れんらく|連絡)は(?:ほしい|欲しい)です$"],
-          "example": "不在にしても、れんらくは欲しいです",
-          "words": ["fuzai", "contact-n", "want-thing"]
+          "accept": ["^(?:いそがしい|忙しい)にしても(?:れんらく|連絡)は(?:ほしい|欲しい)です$"],
+          "example": "忙しいにしても、れんらくは欲しいです",
+          "words": ["busy", "contact-n", "want-thing"]
         },
         {
           "key": "s4-write-b2",
@@ -2315,133 +2218,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["bangumi", "shutsuen", "kyoushi"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kissaten", "fueru-v", "shokudou", "herimashita"],
-          "trains": "ippou-de",
-          "meaning": {
-            "id": "Kafe bertambah, sementara kantin berkurang.",
-            "en": "While cafes are increasing, cafeterias have decreased."
-          },
-          "tokens": ["きっさてん", "が", "増える", "いっぽうで、", "食堂", "は", "へりました"],
-          "distractors": ["出演"],
-          "key": "four-345-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["manekineko"],
-          "jp": "まねきねこ",
-          "choices": [
-            {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
-            },
-            {
-              "id": "menara TV",
-              "en": "TV tower"
-            },
-            {
-              "id": "raja",
-              "en": "king"
-            }
-          ],
-          "answer": 0,
-          "key": "four-347-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["road", "komu-v", "nukemichi", "use-v"],
-          "trains": "kurai-nara",
-          "meaning": {
-            "id": "Daripada jalannya macet, mending lewat jalan pintas.",
-            "en": "Rather than sit in traffic, better take the shortcut."
-          },
-          "tokens": ["道", "が", "こむ", "くらいなら、", "抜け道", "を", "使う", "ほうがいいです"],
-          "distractors": ["出演"],
-          "key": "four-348-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["misokatsu", "ninki", "dislike-na", "person"],
-          "trains": "ippou-de",
-          "meaning": {
-            "id": "Katsu miso populer, tapi ada juga yang tidak suka.",
-            "en": "Miso cutlet is popular, while some people dislike it."
-          },
-          "tokens": [
-            "みそカツ",
-            "は",
-            "人気",
-            "があるいっぽうで、",
-            "きらい",
-            "な",
-            "人",
-            "もいます"
-          ],
-          "distractors": ["不在"],
-          "key": "four-362-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["herimashita"],
-          "meaning": {
-            "id": "berkurang",
-            "en": "decreased"
-          },
-          "choices": ["へりました", "余りました", "積もりました"],
-          "answer": 0,
-          "key": "four-363-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kansei"],
-          "jp": "完成",
-          "choices": [
-            {
-              "id": "selesai dibuat",
-              "en": "completion"
-            },
-            {
-              "id": "menara TV",
-              "en": "TV tower"
-            },
-            {
-              "id": "tidak ada di tempat",
-              "en": "being out"
-            }
-          ],
-          "answer": 0,
-          "key": "four-385-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["iwaremashita"],
-          "jp": "言われました",
-          "choices": [
-            {
-              "id": "dibilang",
-              "en": "was told"
-            },
-            {
-              "id": "menumpuk (lampau)",
-              "en": "piled up"
-            },
-            {
-              "id": "berdoa (lampau)",
-              "en": "prayed"
-            }
-          ],
-          "answer": 0,
-          "key": "four-387-l02"
+          "words": ["gimu", "kyoka", "shounin-approval", "kyouiku", "shakai", "yameru"]
         },
         {
           "kind": "drill",
@@ -2463,42 +2240,21 @@
             "行きます"
           ],
           "distractors": ["抱く"],
-          "key": "four-364-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["oosu"],
-          "meaning": {
-            "id": "Osu (kawasan belanja)",
-            "en": "Osu (shopping district)"
-          },
-          "choices": ["おおす", "テレビとう", "出演"],
-          "answer": 0,
-          "key": "four-365-l04"
+          "key": "four-321-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["fuzai"],
-          "jp": "不在",
-          "choices": ["不在", "テレビとう", "教師"],
-          "answer": 0,
-          "key": "four-388-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["menyuu"],
-          "jp": "メニュー",
+          "words": ["mazushii"],
+          "jp": "貧しい",
           "choices": [
             {
-              "id": "menu",
-              "en": "menu"
+              "id": "miskin",
+              "en": "poor"
             },
             {
-              "id": "menara TV",
-              "en": "TV tower"
+              "id": "masyarakat",
+              "en": "society"
             },
             {
               "id": "tampil (di acara)",
@@ -2506,7 +2262,19 @@
             }
           ],
           "answer": 0,
-          "key": "four-390-l03"
+          "key": "four-323-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shougyou"],
+          "meaning": {
+            "id": "perdagangan, niaga",
+            "en": "commerce"
+          },
+          "choices": ["商業", "社会", "出演"],
+          "answer": 0,
+          "key": "four-341-l04"
         },
         {
           "kind": "drill",
@@ -2519,233 +2287,51 @@
           },
           "tokens": ["てばさき", "が", "おいしい", "ものだから、", "食べすぎました"],
           "distractors": ["不在"],
-          "key": "four-366-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nukemichi"],
-          "meaning": {
-            "id": "jalan pintas",
-            "en": "shortcut"
-          },
-          "choices": ["抜け道", "テレビとう", "教師"],
-          "answer": 0,
-          "key": "four-367-l04"
+          "key": "four-324-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tsukimashita"],
-          "jp": "着きました",
+          "words": ["kanemochi"],
+          "jp": "金持ち",
           "choices": [
             {
-              "id": "sampai",
-              "en": "arrived"
+              "id": "orang kaya",
+              "en": "rich person"
             },
             {
-              "id": "berakhir",
-              "en": "ended"
+              "id": "masyarakat",
+              "en": "society"
             },
             {
-              "id": "tersisa (lampau)",
-              "en": "was left over"
+              "id": "tampil (di acara)",
+              "en": "appearance (on a show)"
             }
           ],
           "answer": 0,
-          "key": "four-392-l02"
+          "key": "four-326-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["owarimashita"],
-          "jp": "終わりました",
+          "words": ["obakeyashiki"],
+          "jp": "おばけやしき",
           "choices": [
             {
-              "id": "berakhir",
-              "en": "ended"
+              "id": "rumah hantu",
+              "en": "haunted house"
             },
             {
-              "id": "tersisa (lampau)",
-              "en": "was left over"
+              "id": "masyarakat",
+              "en": "society"
             },
             {
-              "id": "menumpuk (lampau)",
-              "en": "piled up"
+              "id": "menara TV",
+              "en": "TV tower"
             }
           ],
           "answer": 0,
-          "key": "four-395-l03"
-        }
-      ],
-      "sessions": [
-        {
-          "cards": [],
-          "exercises": [
-            "s4-listen-mix",
-            "s4-write-b",
-            "s4-match-1",
-            "four-345-l06",
-            "s4-write-a",
-            "four-347-l02",
-            "s4-write-a2",
-            "s4-read-mix",
-            "s4-write-b2",
-            "four-348-l06"
-          ]
-        },
-        {
-          "cards": [],
-          "exercises": [
-            "four-362-l06",
-            "four-363-l04",
-            "four-385-l03",
-            "four-387-l02",
-            "four-364-l06",
-            "four-365-l04",
-            "four-388-l02j",
-            "four-390-l03",
-            "four-366-l06",
-            "four-367-l04",
-            "four-392-l02",
-            "four-395-l03"
-          ]
-        }
-      ]
-    },
-    {
-      "key": "palm",
-      "title": {
-        "id": "Tantangan",
-        "en": "Challenge"
-      },
-      "cards": [],
-      "exercises": [
-        {
-          "key": "palm-write-a",
-          "kind": "write",
-          "target": "ni-shitemo",
-          "prompt": {
-            "id": "Katakan: biarpun tidak di tempat, tetap kabari ya.",
-            "en": "Say: even if you're out, I'd like a message."
-          },
-          "accept": ["^(?:ふざい|不在)にしても(?:れんらく|連絡)は(?:ほしい|欲しい)です$"],
-          "example": "不在にしても、れんらくは欲しいです",
-          "words": ["fuzai", "contact-n", "want-thing"]
-        },
-        {
-          "key": "palm-write-b",
-          "kind": "write",
-          "target": "ni-shiro",
-          "prompt": {
-            "id": "Katakan: mau tampil di acara atau tidak, kabari ya.",
-            "en": "Say: whether you appear on the show or not, let me know."
-          },
-          "accept": [
-            "^(?:ばんぐみ|番組)に(?:しゅつえん|出演)するにしろ(?:しない)にしろ(?:れんらく|連絡)をください$"
-          ],
-          "example": "番組に出演するにしろしないにしろ、れんらくをください",
-          "words": ["bangumi", "shutsuen", "shinai", "contact-n"]
-        },
-        {
-          "key": "palm-write-b2",
-          "kind": "write",
-          "target": "ni-shiro",
-          "prompt": {
-            "id": "Katakan: biarpun cuma naik Menara TV, perlu tiket.",
-            "en": "Say: even to go up the TV tower, you need a ticket."
-          },
-          "accept": [
-            "^(?:てれびとう|てれび塔)に(?:のぼる|登る)にしろ(?:ちけっと)が(?:ひつよう|必要)です$"
-          ],
-          "example": "テレビとうに登るにしろ、チケットが必要です",
-          "words": ["terebitou", "climb-v", "chiketto", "hitsuyou"]
-        },
-        {
-          "key": "palm-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ni-shitemo",
-              "words": ["ousama", "rule-n", "keep-rule"],
-              "jp": "王様にしても、ルールは守るべきです",
-              "meaning": {
-                "id": "Biarpun raja, aturan harus ditaati.",
-                "en": "Even a king has to follow the rules."
-              }
-            },
-            {
-              "pattern": "ni-shiro",
-              "words": ["bangumi", "shutsuen", "shinai", "contact-n"],
-              "jp": "番組に出演するにしろしないにしろ、れんらくをください",
-              "meaning": {
-                "id": "Mau tampil di acara atau tidak, kabari ya.",
-                "en": "Whether you appear on the show or not, let me know."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ni-shitemo",
-                "words": ["ousama", "rule-n", "keep-rule"],
-                "jp": "王様にしても、ルールは守るべきです",
-                "meaning": {
-                  "id": "Biarpun raja, aturan harus ditaati.",
-                  "en": "Even a king has to follow the rules."
-                }
-              },
-              {
-                "pattern": "ni-shiro",
-                "words": ["bangumi", "shutsuen", "shinai", "contact-n"],
-                "jp": "番組に出演するにしろしないにしろ、れんらくをください",
-                "meaning": {
-                  "id": "Mau tampil di acara atau tidak, kabari ya.",
-                  "en": "Whether you appear on the show or not, let me know."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-shiro",
-                "words": ["kyoushi", "pupil", "rule-n", "same"],
-                "jp": "教師にしろせいとにしろ、ルールは同じです",
-                "meaning": {
-                  "id": "Baik guru maupun murid, aturannya sama.",
-                  "en": "Whether teacher or student, the rules are the same."
-                }
-              },
-              {
-                "pattern": "ni-shiro",
-                "words": ["bangumi", "shutsuen", "shinai", "contact-n"],
-                "jp": "番組に出演するにしろしないにしろ、れんらくをください",
-                "meaning": {
-                  "id": "Mau tampil di acara atau tidak, kabari ya.",
-                  "en": "Whether you appear on the show or not, let me know."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-shitemo",
-                "words": ["fuzai", "contact-n", "want-thing"],
-                "jp": "不在にしても、れんらくは欲しいです",
-                "meaning": {
-                  "id": "Biarpun tidak di tempat, tetap kabari ya.",
-                  "en": "Even if you're out, I'd like a message."
-                }
-              },
-              {
-                "pattern": "ni-shitemo",
-                "words": ["ousama", "rule-n", "keep-rule"],
-                "jp": "王様にしても、ルールは守るべきです",
-                "meaning": {
-                  "id": "Biarpun raja, aturan harus ditaati.",
-                  "en": "Even a king has to follow the rules."
-                }
-              }
-            ]
-          ]
+          "key": "four-325-l03"
         },
         {
           "kind": "drill",
@@ -2757,42 +2343,64 @@
             "en": "The cafeteria is cheap, but on the other hand there are few choices."
           },
           "tokens": ["食堂", "は", "安い", "はんめん、", "種類", "が", "少ない", "です"],
-          "distractors": ["教師"],
-          "key": "palm-406-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["herimashita"],
-          "jp": "へりました",
-          "choices": [
-            {
-              "id": "berkurang",
-              "en": "decreased"
-            },
-            {
-              "id": "tersisa (lampau)",
-              "en": "was left over"
-            },
-            {
-              "id": "menumpuk (lampau)",
-              "en": "piled up"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-415-l03"
+          "distractors": ["きょか"],
+          "key": "four-344-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["moorningu"],
+          "words": ["hoshou"],
           "meaning": {
-            "id": "paket sarapan kafe",
-            "en": "cafe breakfast set"
+            "id": "jaminan, garansi",
+            "en": "guarantee, warranty"
           },
-          "choices": ["モーニング", "テレビとう", "教師"],
+          "choices": ["ほしょう", "社会", "教師"],
           "answer": 0,
-          "key": "palm-416-l04"
+          "key": "four-345-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kanemochi"],
+          "jp": "金持ち",
+          "choices": [
+            {
+              "id": "orang kaya",
+              "en": "rich person"
+            },
+            {
+              "id": "masyarakat",
+              "en": "society"
+            },
+            {
+              "id": "tampil (di acara)",
+              "en": "appearance (on a show)"
+            }
+          ],
+          "answer": 0,
+          "key": "four-367-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["obakeyashiki"],
+          "jp": "おばけやしき",
+          "choices": [
+            {
+              "id": "rumah hantu",
+              "en": "haunted house"
+            },
+            {
+              "id": "masyarakat",
+              "en": "society"
+            },
+            {
+              "id": "menara TV",
+              "en": "TV tower"
+            }
+          ],
+          "answer": 0,
+          "key": "four-369-l02"
         },
         {
           "kind": "drill",
@@ -2818,76 +2426,339 @@
             "です"
           ],
           "distractors": ["王様"],
-          "key": "palm-407-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ikutsuka"],
-          "jp": "幾つか",
-          "choices": [
-            {
-              "id": "beberapa",
-              "en": "several"
-            },
-            {
-              "id": "menara TV",
-              "en": "TV tower"
-            },
-            {
-              "id": "raja",
-              "en": "king"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-417-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["oosu"],
-          "jp": "おおす",
-          "choices": [
-            {
-              "id": "Osu (kawasan belanja)",
-              "en": "Osu (shopping district)"
-            },
-            {
-              "id": "menara TV",
-              "en": "TV tower"
-            },
-            {
-              "id": "tampil (di acara)",
-              "en": "appearance (on a show)"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-420-l03"
+          "key": "four-346-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tebasaki"],
+          "words": ["ukeru"],
           "meaning": {
-            "id": "sayap ayam goreng",
-            "en": "fried chicken wings"
+            "id": "menerima, mengikuti",
+            "en": "to receive, take"
           },
-          "choices": ["てばさき", "テレビとう", "不在"],
+          "choices": ["受ける", "辞める", "はかる"],
           "answer": 0,
-          "key": "palm-421-l04"
+          "key": "four-347-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["fuzai"],
+          "jp": "不在",
+          "choices": ["不在", "社会", "教育"],
+          "answer": 0,
+          "key": "four-370-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kyoufu"],
+          "jp": "恐怖",
+          "choices": [
+            {
+              "id": "ketakutan",
+              "en": "fear"
+            },
+            {
+              "id": "masyarakat",
+              "en": "society"
+            },
+            {
+              "id": "menara TV",
+              "en": "TV tower"
+            }
+          ],
+          "answer": 0,
+          "key": "four-372-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kemuri", "many-a", "window", "open-v"],
+          "words": ["kemuri", "many-a", "window", "open-tr"],
           "trains": "mono-dakara",
           "meaning": {
             "id": "Soalnya asapnya banyak, aku putuskan buka jendela.",
             "en": "There was so much smoke, I decided to open the window."
           },
-          "tokens": ["煙", "が", "多い", "ものだから、", "窓", "を", "開く", "ことにしました"],
-          "distractors": ["王様"],
-          "key": "palm-408-l06"
+          "tokens": ["煙", "が", "多い", "ものだから、", "窓", "を", "開ける", "ことにしました"],
+          "distractors": ["ほうりつ"],
+          "key": "four-348-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kazoeru"],
+          "meaning": {
+            "id": "menghitung",
+            "en": "to count"
+          },
+          "choices": ["数える", "辞める", "見つける"],
+          "answer": 0,
+          "key": "four-349-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["houritsu"],
+          "jp": "ほうりつ",
+          "choices": ["ほうりつ", "社会", "出演"],
+          "answer": 0,
+          "key": "four-375-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["keiki"],
+          "jp": "景気",
+          "choices": [
+            {
+              "id": "kondisi ekonomi, bisnis",
+              "en": "business climate"
+            },
+            {
+              "id": "masyarakat",
+              "en": "society"
+            },
+            {
+              "id": "pendidikan",
+              "en": "education"
+            }
+          ],
+          "answer": 0,
+          "key": "four-377-l03"
+        }
+      ],
+      "sessions": [
+        {
+          "cards": [],
+          "exercises": [
+            "s4-write-b",
+            "s4-match-1",
+            "four-321-l06",
+            "four-323-l02",
+            "s4-write-a",
+            "four-341-l04",
+            "s4-write-a2",
+            "four-324-l06",
+            "four-326-l02",
+            "four-325-l03",
+            "s4-write-b2"
+          ]
+        },
+        {
+          "cards": [],
+          "exercises": [
+            "four-344-l06",
+            "four-345-l04",
+            "four-367-l03",
+            "four-369-l02",
+            "four-346-l06",
+            "four-347-l04",
+            "four-370-l02j",
+            "four-372-l03",
+            "four-348-l06",
+            "four-349-l04",
+            "four-375-l02j",
+            "four-377-l03"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "palm",
+      "title": {
+        "id": "Tantangan",
+        "en": "Challenge"
+      },
+      "cards": [],
+      "exercises": [
+        {
+          "key": "palm-write-a",
+          "kind": "write",
+          "target": "ni-shitemo",
+          "prompt": {
+            "id": "Katakan: biarpun sibuk, saya tetap ingin dikabari.",
+            "en": "Say: even if you're busy, I'd like a message."
+          },
+          "accept": ["^(?:いそがしい|忙しい)にしても(?:れんらく|連絡)は(?:ほしい|欲しい)です$"],
+          "example": "忙しいにしても、れんらくは欲しいです",
+          "words": ["busy", "contact-n", "want-thing"]
+        },
+        {
+          "key": "palm-write-b",
+          "kind": "write",
+          "target": "ni-shiro",
+          "prompt": {
+            "id": "Katakan: mau tampil di acara atau tidak, kabari ya.",
+            "en": "Say: whether you appear on the show or not, let me know."
+          },
+          "accept": [
+            "^(?:ばんぐみ|番組)に(?:しゅつえん|出演)するにしろ(?:しない)にしろ(?:れんらく|連絡)をください$"
+          ],
+          "example": "番組に出演するにしろしないにしろ、れんらくをください",
+          "words": ["bangumi", "shutsuen", "shinai", "contact-n"]
+        },
+        {
+          "key": "palm-write-b2",
+          "kind": "write",
+          "target": "ni-shiro",
+          "prompt": {
+            "id": "Katakan: baik dewasa maupun anak, perlu tiket.",
+            "en": "Say: whether adult or child, you need a ticket."
+          },
+          "accept": [
+            "^(?:おとな|大人)にしろ(?:こども|子ども|子供)にしろ(?:ちけっと)が(?:ひつよう|必要)です$"
+          ],
+          "example": "大人にしろ子供にしろ、チケットが必要です",
+          "words": ["adult", "child", "chiketto", "hitsuyou"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["misokatsu", "delicious", "karorii", "expensive"],
+          "trains": "hanmen",
+          "meaning": {
+            "id": "Katsu miso enak, tapi di sisi lain kalorinya tinggi.",
+            "en": "Miso cutlet is tasty, but on the other hand high in calories."
+          },
+          "tokens": ["みそカツ", "は", "おいしい", "はんめん、", "カロリー", "が", "高い", "です"],
+          "distractors": ["ぎむ"],
+          "key": "palm-388-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["fukyou"],
+          "jp": "ふきょう",
+          "choices": [
+            {
+              "id": "lesu ekonomi, resesi",
+              "en": "recession"
+            },
+            {
+              "id": "masyarakat",
+              "en": "society"
+            },
+            {
+              "id": "menara TV",
+              "en": "TV tower"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-398-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["iwaremashita"],
+          "meaning": {
+            "id": "dibilang",
+            "en": "was told"
+          },
+          "choices": ["言われました", "積もりました", "いのりました"],
+          "answer": 0,
+          "key": "palm-399-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kyoufu"],
+          "jp": "恐怖",
+          "choices": [
+            {
+              "id": "ketakutan",
+              "en": "fear"
+            },
+            {
+              "id": "masyarakat",
+              "en": "society"
+            },
+            {
+              "id": "menara TV",
+              "en": "TV tower"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-400-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yohou", "snow", "tsumorimashita"],
+          "trains": "ni-hanshite",
+          "meaning": {
+            "id": "Berlawanan dengan ramalan, saljunya menumpuk.",
+            "en": "Contrary to the forecast, snow piled up."
+          },
+          "tokens": ["予報", "にはんして、", "雪", "が", "積もりました"],
+          "distractors": ["きょか"],
+          "key": "palm-389-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["gimu"],
+          "jp": "ぎむ",
+          "choices": ["ぎむ", "社会", "教師"],
+          "answer": 0,
+          "key": "palm-401-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shoutai"],
+          "jp": "招待",
+          "choices": [
+            {
+              "id": "undangan",
+              "en": "invitation"
+            },
+            {
+              "id": "masyarakat",
+              "en": "society"
+            },
+            {
+              "id": "pendidikan",
+              "en": "education"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-403-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tsukimashita"],
+          "meaning": {
+            "id": "sampai",
+            "en": "arrived"
+          },
+          "choices": ["着きました", "終わりました", "余りました"],
+          "answer": 0,
+          "key": "palm-404-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["father", "opinion-n", "self", "nagoya", "work-v"],
+          "trains": "ni-hanshite",
+          "meaning": {
+            "id": "Berlawanan dengan pendapat ayah, aku memutuskan kerja di Nagoya.",
+            "en": "Against my father's wishes, I decided to work in Nagoya."
+          },
+          "tokens": [
+            "父の",
+            "意見",
+            "にはんして、",
+            "私",
+            "は",
+            "名古屋",
+            "で",
+            "働く",
+            "ことにしました"
+          ],
+          "distractors": ["きょか"],
+          "key": "palm-390-l06"
         }
       ],
       "sessions": [
@@ -2895,17 +2766,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-406-l06",
-            "palm-415-l03",
-            "palm-416-l04",
+            "palm-388-l06",
+            "palm-398-l03",
+            "palm-399-l04",
+            "palm-400-l02",
             "palm-write-b",
-            "palm-407-l06",
-            "palm-417-l02",
-            "palm-420-l03",
+            "palm-389-l06",
+            "palm-401-l02j",
+            "palm-403-l03",
             "palm-write-b2",
-            "palm-421-l04",
-            "palm-408-l06"
+            "palm-404-l04",
+            "palm-390-l06"
           ]
         }
       ]
@@ -2937,14 +2808,14 @@
           "kind": "write",
           "target": "ni-shiro",
           "prompt": {
-            "id": "Katakan: biarpun cuma naik Menara TV, perlu tiket.",
-            "en": "Say: even to go up the TV tower, you need a ticket."
+            "id": "Katakan: baik dewasa maupun anak, perlu tiket.",
+            "en": "Say: whether adult or child, you need a ticket."
           },
           "accept": [
-            "^(?:てれびとう|てれび塔)に(?:のぼる|登る)にしろ(?:ちけっと)が(?:ひつよう|必要)です$"
+            "^(?:おとな|大人)にしろ(?:こども|子ども|子供)にしろ(?:ちけっと)が(?:ひつよう|必要)です$"
           ],
-          "example": "テレビとうに登るにしろ、チケットが必要です",
-          "words": ["terebitou", "climb-v", "chiketto", "hitsuyou"]
+          "example": "大人にしろ子供にしろ、チケットが必要です",
+          "words": ["adult", "child", "chiketto", "hitsuyou"]
         },
         {
           "key": "rev-write-a2",
@@ -2971,216 +2842,135 @@
           "words": ["kyoushi", "pupil", "rule-n", "same"]
         },
         {
-          "key": "rev-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ni-shiro",
-              "words": ["kyoushi", "pupil", "rule-n", "same"],
-              "jp": "教師にしろせいとにしろ、ルールは同じです",
-              "meaning": {
-                "id": "Baik guru maupun murid, aturannya sama.",
-                "en": "Whether teacher or student, the rules are the same."
-              }
-            },
-            {
-              "pattern": "ni-shitemo",
-              "words": ["buy-v", "price-n", "kakunin-suru"],
-              "jp": "買うにしても、値段を確認するほうがいいです",
-              "meaning": {
-                "id": "Biarpun mau beli, cek harganya dulu.",
-                "en": "Even if you buy it, check the price first."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ni-shiro",
-                "words": ["kyoushi", "pupil", "rule-n", "same"],
-                "jp": "教師にしろせいとにしろ、ルールは同じです",
-                "meaning": {
-                  "id": "Baik guru maupun murid, aturannya sama.",
-                  "en": "Whether teacher or student, the rules are the same."
-                }
-              },
-              {
-                "pattern": "ni-shitemo",
-                "words": ["buy-v", "price-n", "kakunin-suru"],
-                "jp": "買うにしても、値段を確認するほうがいいです",
-                "meaning": {
-                  "id": "Biarpun mau beli, cek harganya dulu.",
-                  "en": "Even if you buy it, check the price first."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-shitemo",
-                "words": ["ousama", "rule-n", "keep-rule"],
-                "jp": "王様にしても、ルールは守るべきです",
-                "meaning": {
-                  "id": "Biarpun raja, aturan harus ditaati.",
-                  "en": "Even a king has to follow the rules."
-                }
-              },
-              {
-                "pattern": "ni-shitemo",
-                "words": ["buy-v", "price-n", "kakunin-suru"],
-                "jp": "買うにしても、値段を確認するほうがいいです",
-                "meaning": {
-                  "id": "Biarpun mau beli, cek harganya dulu.",
-                  "en": "Even if you buy it, check the price first."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-shiro",
-                "words": ["bangumi", "shutsuen", "shinai", "contact-n"],
-                "jp": "番組に出演するにしろしないにしろ、れんらくをください",
-                "meaning": {
-                  "id": "Mau tampil di acara atau tidak, kabari ya.",
-                  "en": "Whether you appear on the show or not, let me know."
-                }
-              },
-              {
-                "pattern": "ni-shiro",
-                "words": ["kyoushi", "pupil", "rule-n", "same"],
-                "jp": "教師にしろせいとにしろ、ルールは同じです",
-                "meaning": {
-                  "id": "Baik guru maupun murid, aturannya sama.",
-                  "en": "Whether teacher or student, the rules are the same."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["ousama", "fuzai", "daku", "terebitou"]
+          "words": ["ousama", "fuzai", "daku", "houritsu"]
         },
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["bangumi", "shutsuen", "kyoushi"]
+          "words": ["gimu", "kyoka", "shounin-approval", "terebitou"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["bangumi", "shutsuen", "kyoushi", "kyouiku", "shakai", "yameru"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kemuri"],
+          "words": ["ikutsuka"],
           "meaning": {
-            "id": "asap",
-            "en": "smoke"
+            "id": "beberapa",
+            "en": "several"
           },
-          "choices": ["煙", "テレビとう", "出演"],
+          "choices": ["幾つか", "社会", "番組"],
           "answer": 0,
-          "key": "review-439-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["buy-v", "price-n", "kakunin-suru"],
-          "trains": "ni-shitemo",
-          "meaning": {
-            "id": "Biarpun mau beli, cek harganya dulu.",
-            "en": "Even if you buy it, check the price first."
-          },
-          "tokens": ["買う", "にしても、", "値段", "を", "確認する", "ほうがいいです"],
-          "distractors": ["教師"],
-          "key": "review-446-l06"
+          "key": "review-424-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tensai"],
-          "jp": "天才",
+          "words": ["keiki"],
+          "jp": "景気",
           "choices": [
             {
-              "id": "jenius",
-              "en": "genius"
+              "id": "kondisi ekonomi, bisnis",
+              "en": "business climate"
             },
             {
-              "id": "menara TV",
-              "en": "TV tower"
+              "id": "masyarakat",
+              "en": "society"
             },
             {
-              "id": "raja",
-              "en": "king"
+              "id": "pendidikan",
+              "en": "education"
             }
           ],
           "answer": 0,
-          "key": "review-441-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shurui"],
-          "meaning": {
-            "id": "jenis",
-            "en": "kind, type"
-          },
-          "choices": ["種類", "テレビとう", "王様"],
-          "answer": 0,
-          "key": "review-443-l04"
+          "key": "review-426-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["misokatsu", "delicious", "karorii", "many-a"],
-          "trains": "hanmen",
+          "words": ["fubuki", "tsuzuku", "bus", "hashirimasen"],
+          "trains": "kagiri",
           "meaning": {
-            "id": "Katsu miso enak, tapi di sisi lain kalorinya tinggi.",
-            "en": "Miso cutlet is tasty, but on the other hand high in calories."
+            "id": "Selama badai salju berlanjut, bus tidak jalan.",
+            "en": "As long as the snowstorm lasts, the buses won't run."
           },
-          "tokens": ["みそカツ", "は", "おいしい", "はんめん、", "カロリー", "が", "多い", "です"],
-          "distractors": ["出演"],
-          "key": "review-450-l06"
+          "tokens": ["吹雪", "が", "続く", "かぎり、", "バス", "は", "走りません"],
+          "distractors": ["抱く"],
+          "key": "review-431-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["mitsukeru"],
+          "meaning": {
+            "id": "menemukan",
+            "en": "to find"
+          },
+          "choices": ["見つける", "辞める", "はかる"],
+          "answer": 0,
+          "key": "review-428-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["fukyou"],
+          "jp": "ふきょう",
+          "choices": [
+            {
+              "id": "lesu ekonomi, resesi",
+              "en": "recession"
+            },
+            {
+              "id": "masyarakat",
+              "en": "society"
+            },
+            {
+              "id": "menara TV",
+              "en": "TV tower"
+            }
+          ],
+          "answer": 0,
+          "key": "review-430-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "be-alive", "kimi", "all-right"],
+          "trains": "kagiri",
+          "meaning": {
+            "id": "Selama aku ada, kamu aman.",
+            "en": "As long as I'm here, you'll be fine."
+          },
+          "tokens": ["私", "が", "いる", "かぎり、", "君", "は", "だいじょうぶ", "です"],
+          "distractors": ["ほうりつ"],
+          "key": "review-435-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nukemichi"],
-          "jp": "抜け道",
+          "words": ["manekineko"],
+          "jp": "まねきねこ",
           "choices": [
             {
-              "id": "jalan pintas",
-              "en": "shortcut"
+              "id": "kucing pemanggil rezeki",
+              "en": "beckoning cat"
             },
             {
-              "id": "menara TV",
-              "en": "TV tower"
+              "id": "masyarakat",
+              "en": "society"
             },
             {
-              "id": "guru",
-              "en": "teacher"
+              "id": "acara TV",
+              "en": "TV program"
             }
           ],
           "answer": 0,
-          "key": "review-440-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kansei"],
-          "jp": "完成",
-          "choices": [
-            {
-              "id": "selesai dibuat",
-              "en": "completion"
-            },
-            {
-              "id": "menara TV",
-              "en": "TV tower"
-            },
-            {
-              "id": "tidak ada di tempat",
-              "en": "being out"
-            }
-          ],
-          "answer": 0,
-          "key": "review-445-l02"
+          "key": "review-425-l03"
         }
       ],
       "sessions": [
@@ -3188,19 +2978,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-listen",
             "rev-match-1",
-            "review-439-l04",
-            "review-446-l06",
+            "review-424-l04",
+            "review-426-l02",
+            "review-431-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-441-l02",
-            "review-443-l04",
+            "review-428-l04",
+            "review-430-l02",
             "rev-write-a2",
-            "review-450-l06",
+            "review-435-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-440-l03",
-            "review-445-l02"
+            "review-425-l03"
           ]
         }
       ]

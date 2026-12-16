@@ -62,6 +62,7 @@ export function installClientErrorReporting() {
 
   window.addEventListener('error', (event) => {
     const msg = event.message || (event.error instanceof Error ? event.error.message : '')
+    if (/^ResizeObserver loop\b/i.test(msg)) return
     sendClientError('error', msg)
   })
 

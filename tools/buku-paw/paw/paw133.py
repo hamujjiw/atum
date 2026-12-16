@@ -15,8 +15,8 @@ BOOK = Book(
         fill('雨にくわえて風も強いです', '強い', lead='Lengkapi:', hint='kencang'),
     ],
     vocab=[
-        ('Dialek dan budaya Kyoto', ['kyoukotoba', 'bubuzuke']),
-        ('Orang dan sifat', ['minna', 'erai']),
+        ('Dialek dan budaya Kyoto', ['kyoukotoba', 'bubuzuke', 'gouriteki', 'reigi', 'nichijouteki']),
+        ('Orang dan sifat', ['minna', 'erai', 'sahou', 'kigaru', 'taido', 'tekisetsu', 'komakai']),
     ],
     trace=['minna', 'erai'],
     spell=['bubuzuke', 'kyoukotoba'],
@@ -32,7 +32,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('有名な店がおいしいとはかぎりません', 'とはかぎりません', hint='belum tentu'),
-                order('高い物が良いとはかぎりません', ['高い物が', '良い', 'とはかぎりません']),
+                order('京都の人が皆京ことばを話すとはかぎりません', ['京都の人が', '皆', '京ことばを', '話す', 'とはかぎりません']),
                 write('Tulis: "Orang berkedudukan tinggi belum tentu baik hati."', '偉い人が親切とはかぎりません'),
             ],
         ),
@@ -64,10 +64,10 @@ BOOK = Book(
         'intro': 'Di kantin kampus Kyoto, Tanaka menjelaskan seluk-beluk dialek Kyoto dan kisah terkenal soal bubuzuke kepada Rina.',
         'lines': [
             ('Tanaka', '京都の人が皆京ことばを話すとはかぎりません'),
+            ('Rina', 'そうなんですか'),
             ('Tanaka', '京ことばは方言というより文化です'),
+            ('Rina', 'ほんとうにすごいと思います'),
             ('Tanaka', 'ぶぶづけは料理というよりあいさつです'),
-            ('Rina', '有名な店がおいしいとはかぎりません'),
-            ('Rina', '高い物が良いとはかぎりません'),
         ],
         'questions': [
             ask('Apakah semua warga Kyoto berbicara memakai dialek Kyoto?', 'Belum tentu semua orang Kyoto berbicara dialek Kyoto.'),

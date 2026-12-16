@@ -230,7 +230,6 @@ def s13(kanji):
         W('taiou', 'たいおう', 'penanganan, respons', 'response, handling', '対応'),
         W('shouchi', 'しょうち', 'maklum, siap dilaksanakan', 'acknowledgment', '承知'),
         W('keigo', 'けいご', 'bahasa hormat', 'honorific language', '敬語'),
-        W('kansha', 'かんしゃ', 'rasa terima kasih', 'gratitude', '感謝'),
         W('ryoushuusho', 'りょうしゅうしょ', 'kuitansi', 'receipt', '領収書'),
         W('madoguchi', 'まどぐち', 'loket layanan', 'service counter', '窓口'),
         W('toiawase', 'といあわせ', 'pertanyaan layanan', 'inquiry', '問い合わせ'),
@@ -268,7 +267,7 @@ def s13(kanji):
           ('Pakai にせよ sesudah kata benda untuk arti "baik … maupun … (resmi)"',
            'Use にせよ after a noun to mean "whether … or … (formal)"'),
           ('Baik … maupun (resmi)', 'Whether … or'),
-          ['kansha', 'ryoushuusho', 'madoguchi', 'seijitsu'], [
+          ['ryoushuusho', 'madoguchi', 'seijitsu'], [
               ('{madoguchi}にせよ{toiawase}にせよ、{seijitsu}な{taiou}が{taisetsu}です', 'Baik di loket maupun pesan, layanan tulus penting.', 'At the counter or by inquiry, sincere care matters.'),
               ('{shain}にせよ{okyakusama}にせよ、{kansha}の{kokoro}が{taisetsu}です', 'Baik staf maupun tamu, rasa terima kasih penting.', 'Whether staff or guest, gratitude is important.'),
               ('{keigo}にせよふつうの{word-n}にせよ、{teinei}に{speak-v}べきです', 'Baik bahasa hormat maupun biasa, bicaralah sopan.', 'Honorifics or plain speech, one should speak politely.'),
@@ -399,7 +398,6 @@ def s16(kanji):
         W('nobiru', 'のびる', 'tumbuh, berkembang', 'to grow, extend', '伸びる'),
         W('tabidachi', 'たびだち', 'keberangkatan baru', 'setting off on a journey', '旅立ち'),
         W('shuppatsu-n2', 'しんろ', 'arah langkah masa depan', 'future path', '進路'),
-        W('kioku', 'きおく', 'ingatan, kenangan', 'memory, recollection', '記憶'),
     ], kanji)
     s.pat('te-koso', 'Vてこそ',
           ('Pakai Vてこそ untuk menekankan bahwa justru setelah melakukan V, barulah nilai sejatinya terasa.',
@@ -433,7 +431,7 @@ def s16(kanji):
           ('Pakai しだいだ sesudah kalimat untuk arti "begitulah duduk perkaranya"',
            'Use しだいだ after a clause to mean "such is how it happened"'),
           ('Begitulah kronologinya', 'Such is how it happened'),
-          ['oshii', 'shuppatsu-n2', 'kioku'], [
+          ['oshii', 'shuppatsu-n2'], [
               ('{yokohama}をはなれるのは{oshii}ですが、{tokyo}へいくことになったしだいです', 'Sayang tinggalkan Yokohama, begitulah ke Tokyo.', "Sad to leave Yokohama, that's how I go to Tokyo."),
               ('{shuppatsu-n2}をかんがえたすえに、{tabidachi}をきめたしだいです', 'Usai pikirkan masa depan, saya putuskan berangkat.', 'After weighing my path, I decided to set off.'),
               ('{kansha}をつたえたくて、{okurimono}をおくったしだいです', 'Ingin berterima kasih, begitulah saya kirim kado.', "Wanting to give thanks, that's why I sent a gift."),

@@ -15,8 +15,8 @@ BOOK = Book(
         fill('とれたての野菜を買いました', '野菜', lead='Lengkapi:', hint='sayur'),
     ],
     vocab=[
-        ('Perubahan kota dan lingkungan', ['kankyou', 'jidai', 'kaihatsu']),
-        ('Kerja dan relasi', ['kyuuryou', 'koutsuuhi', 'kare']),
+        ('Perubahan kota dan lingkungan', ['kankyou', 'jidai', 'kaihatsu', 'gakubu', 'gakka', 'tougi', 'hatsumei', 'kaishaku']),
+        ('Kerja dan relasi', ['kyuuryou', 'koutsuuhi', 'kare', 'shougakukin', 'repooto', 'suugaku', 'juken']),
     ],
     trace=['jidai', 'kare'],
     spell=['kankyou', 'kyuuryou'],
@@ -25,14 +25,14 @@ BOOK = Book(
             'to-tomo-ni',
             'Nとともに: bersama N / seiring perubahan N',
             'N (orang / peristiwa) + とともに',
-            examples=['かぞくとともに京都に住んでいます', '友達とともに研究をします'],
-            body='Pola *Nとともに* memiliki dua fungsi utama dalam gaya agak formal: berarti "bersama N" (*かぞくとともに*, *友達とともに*) atau "seiring dengan N" (*開発とともに* = seiring pembangunan).',
+            examples=['かぞくとともに京都に住んでいます', '時代とともに町が変わります'],
+            body='Pola *Nとともに* memiliki dua fungsi utama dalam gaya agak formal: berarti "bersama N" (*かぞくとともに*) atau "seiring dengan N" (*時代とともに*, *開発とともに*).',
             tips=[
                 'Untuk obrolan kasual sehari-hari, いっしょに lebih wajar; とともに memberi kesan lebih rapi, formal, atau puitis.',
             ],
             exercise=[
                 fill('かぞくとともに京都に住んでいます', 'とともに', hint='bersama'),
-                order('友達とともに研究をします', ['友達と', 'ともに', '研究を', 'します']),
+                order('時代とともに町が変わります', ['時代と', 'ともに', '町が', '変わります']),
                 write('Tulis: "Lingkungannya berubah seiring pembangunan."', '開発とともにかんきょうが変わります'),
             ],
         ),
@@ -64,7 +64,7 @@ BOOK = Book(
         'intro': 'Sato dan Rina berbagi cerita tentang kesibukan riset, tempat tinggal, serta tunjangan kerja sambilan mereka di Kyoto.',
         'lines': [
             ('Sato', 'かぞくとともに京都に住んでいます'),
-            ('Rina', '友達とともに研究をします'),
+            ('Rina', '時代とともに町が変わります'),
             ('Rina', '勉強にくわえてアルバイトもします'),
             ('Sato', '給料にくわえてこうつうひももらいます'),
             ('Rina', '説明書の方法にしたがって作りました'),

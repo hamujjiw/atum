@@ -15,8 +15,8 @@ BOOK = Book(
         fill('広告はともかく商品はけっこう良いです', 'けっこう', lead='Lengkapi:', hint='lumayan'),
     ],
     vocab=[
-        ('Segera setelah (〜しだい)', ['tsuki-shidai', 'owari-shidai']),
-        ('Kerja sama timbal balik (〜あう)', ['tasuke-au', 'hanashiau', 'mukaiau']),
+        ('Segera setelah (〜しだい)', ['tsuki-shidai', 'owari-shidai', 'seiton', 'shikkari', 'shuuchuu', 'kanzen']),
+        ('Kerja sama timbal balik (〜あう)', ['tasuke-au', 'hanashiau', 'mukaiau', 'sekkyokuteki', 'shoukyokuteki', 'chanto', 'shinken']),
     ],
     trace=['hanashiau', 'mukaiau'],
     spell=['tsuki-shidai', 'tasuke-au'],

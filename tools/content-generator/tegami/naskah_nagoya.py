@@ -18,7 +18,7 @@ dict(id='surat-ng1', limit='paw-148', stage=50, after='Nagoya tahap peta 2', sen
         '名古屋城は、とてもいいです。', ['名古屋城は、大きいです。', 'とてもいいです。'])),
 
 dict(id='surat-ng2', limit='paw-150', stage=51, after='Nagoya tahap peta 3', sender='miko', place='Fukuoka',
- title=('Salju di Nagoya', 'Snow in Nagoya'),
+ title=('Salju di Fukuoka', 'Snow in Fukuoka'),
  paras=[
   ('こんにちは。ミコです。', 'Halo. Saya Miko.', 'Hello. It is Miko.'),
   ('ふくおかは、予報にはんして、雪が積もりました。吹雪が続くかぎり、バスは走りません。', 'Di Fukuoka, berlawanan dengan ramalan, salju menumpuk. Selama badai salju berlanjut, bus tidak jalan.', 'In Fukuoka, contrary to the forecast, snow piled up. As long as the blizzard lasts, the buses will not run.'),
@@ -47,11 +47,11 @@ dict(id='surat-ng4', limit='paw-156', stage=53, after='Nagoya tahap peta 6', sen
  title=('Acara TV', 'A TV show'),
  paras=[
   ('こんにちは。モチです。', 'Halo. Saya Mochi.', 'Hello. It is Mochi.'),
-  ('クロさんがテレビの番組に出演するとは、おどろきました。', 'Tidak menyangka Kuro tampil di acara TV.', 'I could not believe you were on a TV show, Kuro.'),
-  ('この番組は大人むきですね。番組に出演するにしろしないにしろ、れんらくをください。', 'Acara ini untuk orang dewasa, ya. Tampil atau tidak, kabari saya.', 'This show is for adults. Whether you are on it or not, let me know.'),
+  ('クロさんがテレビの番組によばれたとは、おどろきました。', 'Tidak menyangka Kuro diundang ke acara TV.', 'I could not believe you were invited to a TV show, Kuro.'),
+  ('この番組は大人むけですね。番組に出演するにしろしないにしろ、れんらくをください。', 'Acara ini untuk orang dewasa, ya. Tampil atau tidak, kabari saya.', 'This show is for adults. Whether you are on it or not, let me know.'),
  ],
  sign='モチより', new=[],
- ask=[('Apa yang mengejutkan Mochi?', 'What surprised Mochi?', ['Kuro tampil di TV', 'Kuro pindah', 'Kuro sakit'], ['Kuro was on TV', 'Kuro moved', 'Kuro was sick']),
+ ask=[('Apa yang mengejutkan Mochi?', 'What surprised Mochi?', ['Kuro diundang ke acara TV', 'Kuro pindah', 'Kuro sakit'], ['Kuro was invited to a TV show', 'Kuro moved', 'Kuro was sick']),
       ('Acara itu untuk siapa?', 'Who is the show for?', ['Orang dewasa', 'Anak-anak', 'Turis'], ['Adults', 'Kids', 'Tourists'])],
  reply=('モチさんへ', 'Jawab: kamu tampil di acara itu?', 'Answer: are you on the show?',
         'はい、出演します。', ['いいえ、出演しません。', 'はい、します。'])),
@@ -100,12 +100,12 @@ dict(id='surat-ng8', limit='paw-168', stage=57, after='Nagoya tahap peta 12', se
  paras=[
   ('こんにちは。アトムとミコです。', 'Halo. Kami Atum dan Miko.', 'Hello. It is Atum and Miko.'),
   ('クロさん、名古屋は、どうでしたか。', 'Kuro, Nagoya bagaimana?', 'Kuro, how was Nagoya?'),
-  ('残念ながらも、名古屋を出ることにしたそうですね。名古屋の事は忘れるまい。', 'Katanya, sayang sekali, kamu memutuskan meninggalkan Nagoya. Nagoya tidak akan terlupakan.', 'We hear you decided to leave Nagoya, sad as it is. We will never forget Nagoya.'),
+  ('残念ながら、名古屋を出ることにしたそうですね。名古屋での思い出は、ずっと忘れないでくださいね。', 'Sayang sekali, katanya kamu memutuskan meninggalkan Nagoya. Jangan pernah lupakan kenangan di Nagoya, ya.', 'Sadly, we hear you decided to leave Nagoya. Please never forget your memories in Nagoya.'),
   ('また会いましょう。', 'Ayo ketemu lagi.', 'Let us meet again.'),
  ],
  sign='アトムとミコより', new=[],
  ask=[('Kuro memutuskan apa?', 'What did Kuro decide?', ['Meninggalkan Nagoya', 'Tinggal di Nagoya', 'Pulang ke Osaka'], ['To leave Nagoya', 'To stay in Nagoya', 'To go back to Osaka']),
-      ('Apa yang tidak akan dilupakan?', 'What will you never forget?', ['Nagoya', 'Kyoto', 'Fukuoka'], ['Nagoya', 'Kyoto', 'Fukuoka'])],
+      ('Apa yang mereka minta agar tidak dilupakan?', 'What do they ask you not to forget?', ['Kenangan di Nagoya', 'Kenangan di Kyoto', 'Kenangan di Fukuoka'], ['Memories in Nagoya', 'Memories in Kyoto', 'Memories in Fukuoka'])],
  reply=('アトムさん、ミコさんへ', 'Jawab: Nagoya bagaimana?', 'Answer: how was Nagoya?',
         '名古屋は、たのしかったです。', ['名古屋は、とてもよかったです。', 'たのしかったです。'])),
 ]

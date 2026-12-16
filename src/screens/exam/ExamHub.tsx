@@ -54,10 +54,10 @@ export function ExamHub() {
     const sim = simulationState(progress.units[SIMULATIONS[level].unit], now)
     return { level, done: paws.done, total: paws.total, passed: sim.passed }
   })
-  const practice = practiceList(progress, admin)
-  const practiceOpen = practice.filter(
-    (entry) => entry.open && !isUpcomingLevel(levelOfCity(entry.target.city)),
+  const practice = practiceList(progress, admin).filter(
+    (entry) => !isUpcomingLevel(levelOfCity(entry.target.city)),
   )
+  const practiceOpen = practice.filter((entry) => entry.open)
   const practiceCities = useMemo(
     () => [
       ...practiceOpen
@@ -90,7 +90,7 @@ export function ExamHub() {
     <div className={styles.hub}>
       {availableLevels.length > 0 && (
         <section className={cx(styles.card, styles.latsolCard)} aria-labelledby="hub-latsol-title">
-          <div className={styles.row}>
+          <div className={cx(styles.row, styles.latsolHead)}>
             <span className={styles.latsolIcon}>
               <Icon name="cards" size={22} />
             </span>

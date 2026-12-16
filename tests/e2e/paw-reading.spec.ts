@@ -149,7 +149,7 @@ for (const romaji of ['always', 'auto'] as const) {
 
     await page.evaluate(() => {
       const state = JSON.parse(localStorage.getItem('atum:v1')!)
-      state.srs.items['kanji:私'] = { lvl: 1, due: 1, last: 1, ok: 1, ng: 0 }
+      state.srs.items['kanji:私'] = { lvl: 4, due: 1, last: 1, ok: 4, ng: 0 }
       localStorage.setItem('atum:v1', JSON.stringify(state))
     })
     await page.reload()

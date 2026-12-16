@@ -27,7 +27,7 @@ BOOK = Book(
             'V(kamus/た) + とき · いA + とき · なAな + とき · Nの + とき',
             examples=[
                 'さびしい時、かぞくに電話をします',
-                '雨の時、外へ行かないです',
+                '子どもの時、外でよくあそびました',
             ],
             body='Kata *とき* ("saat") menempel di belakang bentuk biasa V / sifat *い*, sifat *な* + *な* (*ひまな* + とき), '
                  'dan kata benda + *の* (*雨の時*).',
@@ -36,7 +36,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('さびしい時、かぞくに電話をします', '時', hint='saat'),
-                order('雨の時、外へ行かないです', ['雨の', '時、', '外へ', '行かないです']),
+                order('雨の時外へいきません', ['雨の', '時', '外へ', 'いきません']),
             ],
         ),
         Pattern(

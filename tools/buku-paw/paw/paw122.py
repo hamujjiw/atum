@@ -15,8 +15,8 @@ BOOK = Book(
         fill('まいこを見ていらい着物に興味があります', '興味', lead='Lengkapi:', hint='minat'),
     ],
     vocab=[
-        ('Kejadian di jalan dan Kyoto', ['nai-v', 'shuuden', 'kinkakuji', 'kazu', 'odoroite']),
-        ('Arahan dan petunjuk', ['itta', 'kaite-aru', 'setsumeisho']),
+        ('Kejadian di jalan dan Kyoto', ['nai-v', 'shuuden', 'kinkakuji', 'kazu', 'odoroite', 'genjitsu', 'gimon']),
+        ('Arahan dan petunjuk', ['itta', 'kaite-aru', 'setsumeisho', 'gutaiteki', 'kuwashii', 'aimai']),
     ],
     trace=['kazu', 'shuuden'],
     spell=['kinkakuji', 'setsumeisho'],
@@ -32,7 +32,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('バスが来ないから歩くしかありません', 'しかありません', hint='terpaksa / tak ada pilihan lain'),
-                order('かぎをなくしたから待つしかありません', ['かぎを', 'なくしたから', '待つ', 'しかありません']),
+                order('地図がないから人に聞くしかありません', ['地図が', 'ないから', '人に聞く', 'しかありません']),
                 write('Tulis: "Kereta terakhir sudah tidak ada, jadi terpaksa naik taksi."', '終電がないからタクシーに乗るしかありません'),
             ],
         ),
@@ -67,11 +67,11 @@ BOOK = Book(
             ('Tanaka', '説明書のとおりに作りました'),
             ('Rina', 'バスが来ないから歩くしかありません'),
             ('Tanaka', '地図がないから人に聞くしかありません'),
-            ('Rina', 'かぎをなくしたから待つしかありません'),
+            ('Rina', '終電がないからタクシーに乗るしかありません'),
         ],
         'questions': [
             ask('Rina membuang sampah mengikuti arahan siapa?', 'Mengikuti yang dikatakan pemilik rumah (大家さん).'),
-            ask('Kenapa Rina terpaksa jalan kaki dan terpaksa menunggu?', 'Karena busnya tidak datang, dan karena ia kehilangan kunci.'),
+            ask('Kenapa Rina terpaksa jalan kaki dan terpaksa naik taksi?', 'Karena busnya tidak datang, dan karena kereta terakhir sudah tidak ada (終電がないから).'),
         ],
     },
     culture=[

@@ -90,7 +90,7 @@ PAW18 = P.build([
     ], [
         understand('weather-listen', 'listen', [YEST_SNOW], [YEST_SUNNY], [MORNING_CLOUDY]),
         understand('weather-read', 'read', [TENKI_RAIN], [YEST_SUNNY], [FATHER_TEACHER]),
-        understand('ask-listen', 'listen', [ASK_RAIN, YES_RAIN], [HOW_TENKI, YES_RAIN], [DAYOFF]),
+        understand('ask-listen', 'listen', [ASK_RAIN, YES_RAIN], [HOW_TENKI, YEST_RAIN], [DAYOFF]),
         P.carrier('carrier-tenki', 'tenki', ['tenki', 'sky', 'rain']),
         P.carrier('carrier-ame', 'rain', ['rain', 'snow', 'wind']),
         P.write('deshita-guided', 'deshita', '{yesterday}は{rain}でした', 'Bilang kemarin hujan.',
@@ -120,7 +120,7 @@ PAW18 = P.build([
         {'words': GROUPS['feel']},
     ], [
         understand('feel-read', 'read', [FUN_TRIP], [GOOD_MOVIE], [NOT_BORING]),
-        understand('feel-listen', 'listen', [HOW_TENKI, YEST_SUNNY], [HOW_TENKI, NO_RAIN], [FUN_TRIP]),
+        understand('feel-listen', 'listen', [HOW_TENKI, YEST_SUNNY], [HOW_TENKI, YEST_RAIN], [FUN_TRIP]),
         P.write('fun-guided', 'deshita', '{fun-a}{travel}でした', 'Bilang perjalanannya menyenangkan.',
                 'Say it was a fun trip.'),
         P.write('boring-guided', 'janakatta', neg('{boring}{movie}'), 'Bilang filmnya tidak membosankan.',
@@ -128,7 +128,7 @@ PAW18 = P.build([
         match('feel-words', GROUPS['feel']),
     ]),
     step('four', 'Cerita cuaca', 'Talk about the weather', [], [
-        understand('mix-listen', 'listen', [ASK_RAIN, NO_RAIN], [HOW_TENKI, YES_RAIN], [NOT_STUDENT]),
+        understand('mix-listen', 'listen', [ASK_RAIN, NO_RAIN], [HOW_TENKI, YEST_RAIN], [NOT_STUDENT]),
         understand('mix-read', 'read', [HOT_SUMMER], [NOT_SUNNY], [GOOD_MOVIE]),
         P.write('deshita-transfer', 'deshita', '{morning-t}は{cloudy}でした', 'Bilang tadi pagi mendung.',
                 'Say it was cloudy this morning.'),
@@ -149,7 +149,7 @@ PAW18 = P.build([
                 'Say it was an interesting movie.'),
         P.write('review-neg', 'janakatta', neg('{yesterday}は{snow}'), 'Bilang kemarin tidak turun salju.',
                 "Say it didn't snow yesterday."),
-        understand('review-listen', 'listen', [HOW_TENKI, YES_RAIN], [ASK_RAIN, NO_RAIN], [HOW_TENKI, YEST_SUNNY]),
+        understand('review-listen', 'listen', [HOW_TENKI, YEST_RAIN], [HOW_TENKI, YEST_SUNNY], [ASK_RAIN, YEST_RAIN]),
         *(match(f'review-words-{name}', words) for name, words in GROUPS.items()),
     ]),
 ])

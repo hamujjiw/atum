@@ -12,6 +12,7 @@ export const test = base.extend<{ defaultLang: 'id' | 'en' | null }>({
   context: async ({ context, defaultLang }, provide) => {
     if (defaultLang) {
       await context.addInitScript((lang) => {
+        ;(window as unknown as { __atumDefaultLang?: string }).__atumDefaultLang = lang
         try {
           if (localStorage.getItem('atum:lang') === null) localStorage.setItem('atum:lang', lang)
         } catch {

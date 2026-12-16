@@ -43,6 +43,33 @@
       "spellings": ["平等"]
     },
     {
+      "key": "mottomo",
+      "jp": "もっとも",
+      "meaning": {
+        "id": "paling, paling utama",
+        "en": "most, extremely"
+      },
+      "spellings": ["最も"]
+    },
+    {
+      "key": "susumu",
+      "jp": "すすむ",
+      "meaning": {
+        "id": "maju, berjalan lancar",
+        "en": "to advance"
+      },
+      "spellings": ["進む"]
+    },
+    {
+      "key": "kuwaeru",
+      "jp": "くわえる",
+      "meaning": {
+        "id": "menambahkan",
+        "en": "to add"
+      },
+      "spellings": ["加える"]
+    },
+    {
       "key": "suizokukan",
       "jp": "すいぞくかん",
       "meaning": {
@@ -102,6 +129,15 @@
         "en": "to catch"
       },
       "spellings": ["捕まえる"]
+    },
+    {
+      "key": "kooru",
+      "jp": "こおる",
+      "meaning": {
+        "id": "membeku",
+        "en": "to freeze"
+      },
+      "spellings": ["凍る"]
     }
   ],
   "carriers": [
@@ -164,7 +200,10 @@
           "words": ["naiyou", "kodomoryoukin"]
         },
         {
-          "words": ["kyoutsuu", "byoudou"]
+          "words": ["kyoutsuu", "byoudou", "mottomo"]
+        },
+        {
+          "words": ["susumu", "kuwaeru"]
         },
         {
           "pattern": "kara-suru-to",
@@ -177,7 +216,7 @@
             {
               "pattern": "kara-suru-to",
               "words": ["naiyou", "this-n", "bangumi", "adult"],
-              "jp": "内容からすると、この番組は大人むきです",
+              "jp": "内容からすると、この番組は大人むけです",
               "meaning": {
                 "id": "Dilihat dari isinya, acara ini untuk orang dewasa.",
                 "en": "Judging from the content, this show is for adults."
@@ -209,9 +248,9 @@
             "en": "Say: judging from the content, this show is for adults."
           },
           "accept": [
-            "^(?:ないよう|内容)からすると(?:この)(?:ばんぐみ|番組)は(?:おとな|大人)むきです$"
+            "^(?:ないよう|内容)からすると(?:この)(?:ばんぐみ|番組)は(?:おとな|大人)むけです$"
           ],
-          "example": "内容からすると、この番組は大人むきです",
+          "example": "内容からすると、この番組は大人むけです",
           "words": ["naiyou", "this-n", "bangumi", "adult"]
         },
         {
@@ -231,13 +270,13 @@
           "kind": "write",
           "target": "kara-suru-to",
           "prompt": {
-            "id": "Katakan: dilihat dari tarif anaknya, museum kereta cocok untuk anak.",
-            "en": "Say: judging from the child fare, the railway museum suits kids."
+            "id": "Katakan: dilihat dari tarif anaknya, museum kereta untuk anak.",
+            "en": "Say: judging from the child fare, the railway museum is for kids."
           },
           "accept": [
-            "^(?:こどもりょうきん|子供料金)からすると(?:てつどうかん|鉄道館)は(?:こども|子ども|子供)むきです$"
+            "^(?:こどもりょうきん|子供料金)からすると(?:てつどうかん|鉄道館)は(?:こども|子ども|子供)むけです$"
           ],
-          "example": "子供料金からすると、鉄道館は子供むきです",
+          "example": "子供料金からすると、鉄道館は子供むけです",
           "words": ["kodomoryoukin", "tetsudoukan", "child"]
         },
         {
@@ -260,8 +299,8 @@
               "en": "child fare"
             },
             {
-              "id": "diskusi",
-              "en": "discussion"
+              "id": "hubungan",
+              "en": "relation"
             }
           ],
           "answer": 0,
@@ -282,39 +321,44 @@
               "en": "content"
             },
             {
-              "id": "kereta maglev",
-              "en": "maglev train"
+              "id": "diskusi",
+              "en": "discussion"
             }
           ],
           "answer": 0,
           "key": "one-03-l02"
         },
         {
-          "key": "one-05-l05",
+          "kind": "drill",
+          "type": "L04",
+          "words": ["rinia"],
+          "meaning": {
+            "id": "kereta maglev",
+            "en": "maglev train"
+          },
+          "choices": ["リニア", "子供料金", "関係"],
+          "answer": 0,
+          "key": "one-05-l04"
+        },
+        {
+          "key": "one-06-l05",
           "kind": "match",
-          "words": ["okoshi", "nari", "gen-in", "rinia"]
+          "words": ["sousa", "kowareru", "moeru", "rinia"]
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["rinia"],
-          "jp": "リニア",
-          "choices": [
-            {
-              "id": "kereta maglev",
-              "en": "maglev train"
-            },
-            {
-              "id": "tarif anak",
-              "en": "child fare"
-            },
-            {
-              "id": "diskusi",
-              "en": "discussion"
-            }
-          ],
+          "type": "L09",
+          "words": ["tetsudoukan", "kouji", "day-off"],
+          "trains": "ni-tsuki",
+          "meaning": {
+            "id": "Museum kereta tutup karena ada perbaikan.",
+            "en": "The railway museum is closed due to repairs."
+          },
+          "before": "鉄道館は工事",
+          "after": "、休みです",
+          "choices": ["につき", "をもとに", "にそって"],
           "answer": 0,
-          "key": "one-11-l03"
+          "key": "one-13-l09"
         },
         {
           "kind": "drill",
@@ -324,57 +368,13 @@
             "id": "tarif anak",
             "en": "child fare"
           },
-          "choices": ["子供料金", "内容", "リニア"],
+          "choices": ["子供料金", "内容", "議論"],
           "answer": 0,
           "key": "one-04-l04"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["naiyou"],
-          "jp": "内容",
-          "choices": [
-            {
-              "id": "isi",
-              "en": "content"
-            },
-            {
-              "id": "tarif anak",
-              "en": "child fare"
-            },
-            {
-              "id": "diskusi",
-              "en": "discussion"
-            }
-          ],
-          "answer": 0,
-          "key": "one-08-l02"
-        },
-        {
-          "kind": "drill",
           "type": "L03",
-          "words": ["mirai"],
-          "jp": "未来",
-          "choices": [
-            {
-              "id": "masa depan",
-              "en": "future"
-            },
-            {
-              "id": "tarif anak",
-              "en": "child fare"
-            },
-            {
-              "id": "museum kereta",
-              "en": "railway museum"
-            }
-          ],
-          "answer": 0,
-          "key": "one-15-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["rinia"],
           "jp": "リニア",
           "choices": [
@@ -387,12 +387,25 @@
               "en": "child fare"
             },
             {
-              "id": "diskusi",
-              "en": "discussion"
+              "id": "hubungan",
+              "en": "relation"
             }
           ],
           "answer": 0,
-          "key": "one-12-l02"
+          "key": "one-14-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["naiyou", "this-n", "bangumi", "adult"],
+          "trains": "kara-suru-to",
+          "meaning": {
+            "id": "Dilihat dari isinya, acara ini untuk orang dewasa.",
+            "en": "Judging from the content, this show is for adults."
+          },
+          "tokens": ["内容", "からすると、", "この", "番組", "は", "大人", "むけです"],
+          "distractors": ["王様"],
+          "key": "one-02-l06"
         },
         {
           "kind": "drill",
@@ -405,16 +418,16 @@
               "en": "in common"
             },
             {
-              "id": "setara",
-              "en": "equal"
+              "id": "paling, paling utama",
+              "en": "most, extremely"
             },
             {
-              "id": "museum kereta",
-              "en": "railway museum"
+              "id": "isi",
+              "en": "content"
             }
           ],
           "answer": 0,
-          "key": "one-28-l03"
+          "key": "one-26-l03"
         },
         {
           "kind": "drill",
@@ -427,71 +440,38 @@
               "en": "equal"
             },
             {
-              "id": "kesamaan",
-              "en": "in common"
+              "id": "paling, paling utama",
+              "en": "most, extremely"
             },
             {
-              "id": "tarif anak",
-              "en": "child fare"
+              "id": "kesamaan",
+              "en": "in common"
             }
           ],
           "answer": 0,
-          "key": "one-29-l02"
+          "key": "one-27-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["naiyou"],
-          "meaning": {
-            "id": "isi",
-            "en": "content"
-          },
-          "choices": ["内容", "平等", "鉄道館"],
-          "answer": 0,
-          "key": "one-43-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["rinia", "kouji", "susumi"],
-          "trains": "tsutsu-aru",
-          "meaning": {
-            "id": "Pembangunan kereta maglev sedang terus berjalan.",
-            "en": "Construction of the maglev is moving forward."
-          },
-          "tokens": ["リニア", "の", "工事", "は", "進み", "つつあります"],
-          "distractors": ["王様"],
-          "key": "one-30-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["naiyou", "this-n", "bangumi", "adult"],
-          "trains": "kara-suru-to",
-          "jp": "内容からすると、この番組は大人むきです",
-          "meaning": {
-            "id": "Dilihat dari isinya, acara ini untuk orang dewasa.",
-            "en": "Judging from the content, this show is for adults."
-          },
-          "decoys": [
+          "type": "L03",
+          "words": ["mottomo"],
+          "jp": "最も",
+          "choices": [
             {
-              "id": "raja",
-              "en": "king"
+              "id": "paling, paling utama",
+              "en": "most, extremely"
+            },
+            {
+              "id": "setara",
+              "en": "equal"
+            },
+            {
+              "id": "kesamaan",
+              "en": "in common"
             }
           ],
-          "key": "one-31-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kyoutsuu"],
-          "meaning": {
-            "id": "kesamaan",
-            "en": "in common"
-          },
-          "choices": ["共通", "平等", "鉄道館"],
           "answer": 0,
-          "key": "one-45-l04"
+          "key": "one-28-l03"
         },
         {
           "kind": "drill",
@@ -504,19 +484,19 @@
           },
           "tokens": ["未来", "の", "電車", "が", "完成", "しつつあります"],
           "distractors": ["内容"],
-          "key": "one-32-l06"
+          "key": "one-30-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["byoudou"],
+          "words": ["mottomo"],
           "meaning": {
-            "id": "setara",
-            "en": "equal"
+            "id": "paling, paling utama",
+            "en": "most, extremely"
           },
-          "choices": ["平等", "共通", "子供料金"],
+          "choices": ["最も", "平等", "共通"],
           "answer": 0,
-          "key": "one-47-l04"
+          "key": "one-29-l04"
         },
         {
           "kind": "drill",
@@ -530,29 +510,147 @@
           },
           "decoys": [
             {
-              "id": "raja",
-              "en": "king"
+              "id": "paling, paling utama",
+              "en": "most, extremely"
             }
           ],
-          "key": "one-33-l06j"
+          "key": "one-31-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["train", "tobikomimashita"],
+          "trains": "komu",
+          "meaning": {
+            "id": "Saya melompat masuk ke kereta.",
+            "en": "I jumped onto the train."
+          },
+          "before": "電車に飛び",
+          "after": "",
+          "choices": ["こみました", "ようでした", "べきでした"],
+          "answer": 0,
+          "key": "one-43-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kouji", "this-n", "road", "toorenai"],
+          "words": ["kouji", "this-n", "road"],
           "trains": "ni-tsuki",
           "meaning": {
             "id": "Karena ada konstruksi, jalan ini tidak bisa dilewati.",
             "en": "Due to construction, this road is closed."
           },
-          "tokens": ["工事", "につき、", "この", "道", "は", "通れない", "です"],
+          "tokens": ["工事", "につき、", "この", "道", "はとおれません"],
           "distractors": ["内容"],
-          "key": "one-59-l06"
+          "key": "one-32-l06"
         },
         {
-          "key": "one-71-l05",
+          "kind": "drill",
+          "type": "L04",
+          "words": ["naiyou"],
+          "meaning": {
+            "id": "isi",
+            "en": "content"
+          },
+          "choices": ["内容", "最も", "子供料金"],
+          "answer": 0,
+          "key": "one-44-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kuwaeru"],
+          "jp": "加える",
+          "choices": [
+            {
+              "id": "menambahkan",
+              "en": "to add"
+            },
+            {
+              "id": "membagi, memisahkan",
+              "en": "to divide, share"
+            },
+            {
+              "id": "memasukkan, menyertakan",
+              "en": "to include"
+            }
+          ],
+          "answer": 0,
+          "key": "one-55-l02"
+        },
+        {
+          "key": "one-57-l05",
           "kind": "match",
-          "words": ["kodomoryoukin", "kyoutsuu", "byoudou", "rinia"]
+          "words": ["susumu", "naiyou", "kodomoryoukin", "kyoutsuu"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["mirai"],
+          "jp": "未来",
+          "choices": [
+            {
+              "id": "masa depan",
+              "en": "future"
+            },
+            {
+              "id": "paling, paling utama",
+              "en": "most, extremely"
+            },
+            {
+              "id": "kesamaan",
+              "en": "in common"
+            }
+          ],
+          "answer": 0,
+          "key": "one-72-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kyoutsuu"],
+          "meaning": {
+            "id": "kesamaan",
+            "en": "in common"
+          },
+          "choices": ["共通", "最も", "内容"],
+          "answer": 0,
+          "key": "one-73-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kouji", "kankei", "person", "hairemasen"],
+          "trains": "ni-tsuki",
+          "meaning": {
+            "id": "Karena ada konstruksi, yang tidak berkepentingan dilarang masuk.",
+            "en": "Due to construction, no unauthorized entry."
+          },
+          "tokens": ["工事", "につき、", "関係", "のない", "人", "は", "入れません"],
+          "distractors": ["進む"],
+          "key": "one-58-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["rinia"],
+          "jp": "リニア",
+          "choices": [
+            {
+              "id": "kereta maglev",
+              "en": "maglev train"
+            },
+            {
+              "id": "paling, paling utama",
+              "en": "most, extremely"
+            },
+            {
+              "id": "isi",
+              "en": "content"
+            }
+          ],
+          "answer": 0,
+          "key": "one-74-l02"
         },
         {
           "kind": "drill",
@@ -566,58 +664,23 @@
           },
           "decoys": [
             {
-              "id": "raja",
-              "en": "king"
+              "id": "paling, paling utama",
+              "en": "most, extremely"
             }
           ],
-          "key": "one-60-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["giron"],
-          "jp": "議論",
-          "choices": [
-            {
-              "id": "diskusi",
-              "en": "discussion"
-            },
-            {
-              "id": "setara",
-              "en": "equal"
-            },
-            {
-              "id": "kesamaan",
-              "en": "in common"
-            }
-          ],
-          "answer": 0,
-          "key": "one-73-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kouji", "kankei", "person", "hairemasen"],
-          "trains": "ni-tsuki",
-          "meaning": {
-            "id": "Karena ada konstruksi, yang tidak berkepentingan dilarang masuk.",
-            "en": "Due to construction, no unauthorized entry."
-          },
-          "tokens": ["工事", "につき、", "関係", "のない", "人", "は", "入れません"],
-          "distractors": ["不在"],
-          "key": "one-61-l06"
+          "key": "one-59-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["rinia"],
+          "words": ["kuwaeru"],
           "meaning": {
-            "id": "kereta maglev",
-            "en": "maglev train"
+            "id": "menambahkan",
+            "en": "to add"
           },
-          "choices": ["リニア", "平等", "鉄道館"],
+          "choices": ["加える", "分ける", "ふくめる"],
           "answer": 0,
-          "key": "one-74-l04"
+          "key": "one-56-l04"
         },
         {
           "kind": "drill",
@@ -635,29 +698,7 @@
               "en": "child fare"
             }
           ],
-          "key": "one-62-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["mirai"],
-          "jp": "未来",
-          "choices": [
-            {
-              "id": "masa depan",
-              "en": "future"
-            },
-            {
-              "id": "setara",
-              "en": "equal"
-            },
-            {
-              "id": "tarif anak",
-              "en": "child fare"
-            }
-          ],
-          "answer": 0,
-          "key": "one-75-l02"
+          "key": "one-61-l06j"
         },
         {
           "kind": "drill",
@@ -670,72 +711,41 @@
               "en": "child fare"
             },
             {
-              "id": "setara",
-              "en": "equal"
+              "id": "paling, paling utama",
+              "en": "most, extremely"
             },
             {
-              "id": "diskusi",
-              "en": "discussion"
+              "id": "museum kereta",
+              "en": "railway museum"
             }
           ],
           "answer": 0,
-          "key": "one-78-l03"
+          "key": "one-77-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nagoya", "town", "kawari"],
+          "trains": "tsutsu-aru",
+          "meaning": {
+            "id": "Kota Nagoya sedang terus berubah.",
+            "en": "Nagoya is in the middle of changing."
+          },
+          "tokens": ["名古屋", "の", "町", "は", "変わり", "つつあります"],
+          "distractors": ["最も"],
+          "key": "one-60-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["giron"],
+          "words": ["mirai"],
           "meaning": {
-            "id": "diskusi",
-            "en": "discussion"
+            "id": "masa depan",
+            "en": "future"
           },
-          "choices": ["議論", "平等", "共通"],
+          "choices": ["未来", "最も", "共通"],
           "answer": 0,
-          "key": "one-84-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kyoutsuu"],
-          "jp": "共通",
-          "choices": [
-            {
-              "id": "kesamaan",
-              "en": "in common"
-            },
-            {
-              "id": "setara",
-              "en": "equal"
-            },
-            {
-              "id": "museum kereta",
-              "en": "railway museum"
-            }
-          ],
-          "answer": 0,
-          "key": "one-80-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kankei"],
-          "jp": "関係",
-          "choices": [
-            {
-              "id": "hubungan",
-              "en": "relation"
-            },
-            {
-              "id": "setara",
-              "en": "equal"
-            },
-            {
-              "id": "museum kereta",
-              "en": "railway museum"
-            }
-          ],
-          "answer": 0,
-          "key": "one-83-l03"
+          "key": "one-78-l04"
         }
       ],
       "sessions": [
@@ -755,7 +765,7 @@
                 {
                   "pattern": "kara-suru-to",
                   "words": ["naiyou", "this-n", "bangumi", "adult"],
-                  "jp": "内容からすると、この番組は大人むきです",
+                  "jp": "内容からすると、この番組は大人むけです",
                   "meaning": {
                     "id": "Dilihat dari isinya, acara ini untuk orang dewasa.",
                     "en": "Judging from the content, this show is for adults."
@@ -780,51 +790,55 @@
           "exercises": [
             "one-01-l03",
             "one-03-l02",
-            "one-05-l05",
-            "one-11-l03",
+            "one-05-l04",
+            "one-06-l05",
             "s3-write-1",
+            "one-13-l09",
             "one-04-l04",
-            "one-08-l02",
-            "one-15-l03",
             "s3-write-2",
-            "one-12-l02"
+            "one-14-l03",
+            "one-02-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["kyoutsuu", "byoudou"]
+              "words": ["kyoutsuu", "byoudou", "mottomo"]
             }
           ],
           "exercises": [
+            "one-26-l03",
+            "one-27-l02",
             "one-28-l03",
-            "one-29-l02",
             "s3-match-1",
-            "one-43-l04",
-            "one-30-l06",
             "s3-write-3",
+            "one-30-l06",
+            "one-29-l04",
             "one-31-l06j",
-            "one-45-l04",
+            "one-43-l09",
             "one-32-l06",
-            "one-47-l04",
-            "one-33-l06j"
+            "one-44-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["susumu", "kuwaeru"]
+            }
+          ],
           "exercises": [
-            "one-59-l06",
-            "one-71-l05",
-            "one-60-l06j",
-            "one-73-l03",
-            "one-61-l06",
-            "one-74-l04",
-            "one-62-l06j",
-            "one-75-l02",
-            "one-78-l03",
-            "one-84-l04",
-            "one-80-l02",
-            "one-83-l03"
+            "one-55-l02",
+            "one-57-l05",
+            "one-72-l03",
+            "one-73-l04",
+            "one-58-l06",
+            "one-74-l02",
+            "one-59-l06j",
+            "one-56-l04",
+            "one-61-l06j",
+            "one-77-l03",
+            "one-60-l06",
+            "one-78-l04"
           ]
         }
       ]
@@ -837,13 +851,13 @@
       },
       "cards": [
         {
-          "words": ["iruka", "sodateru", "esa"]
+          "words": ["iruka", "sodateru", "tsuma"]
         },
         {
-          "words": ["ataeru", "suizokukan"]
+          "words": ["suizokukan", "esa"]
         },
         {
-          "words": ["tsuma", "tsukamaeru"]
+          "words": ["ataeru", "tsukamaeru", "kooru"]
         },
         {
           "pattern": "ijou-wa",
@@ -855,20 +869,20 @@
           "examples": [
             {
               "pattern": "ijou-wa",
+              "words": ["tsuma", "promise-n", "keep-rule"],
+              "jp": "妻と約束したいじょうは、守るべきです",
+              "meaning": {
+                "id": "Karena sudah janji dengan istri, harus ditepati.",
+                "en": "Now that I promised my wife, I must keep it."
+              }
+            },
+            {
+              "pattern": "ijou-wa",
               "words": ["iruka", "sodateru", "sekinin", "hold-v"],
               "jp": "イルカを育てるいじょうは、責任を持つべきです",
               "meaning": {
                 "id": "Karena memelihara lumba-lumba, harus bertanggung jawab.",
                 "en": "Now that you raise dolphins, you must take responsibility."
-              }
-            },
-            {
-              "pattern": "ijou-wa",
-              "words": ["esa", "ataeru", "rule-n", "keep-rule"],
-              "jp": "えさを与えるいじょうは、ルールを守るべきです",
-              "meaning": {
-                "id": "Kalau sudah memberi pakan, aturannya harus ditaati.",
-                "en": "If you feed them, you have to follow the rules."
               }
             }
           ],
@@ -884,6 +898,18 @@
           "kind": "write",
           "target": "ijou-wa",
           "prompt": {
+            "id": "Katakan: karena sudah janji dengan istri, harus ditepati.",
+            "en": "Say: now that I promised my wife, I must keep it."
+          },
+          "accept": ["^(?:つま|妻)と(?:やくそく|約束)したいじょうは(?:まもる|守る)べきです$"],
+          "example": "妻と約束したいじょうは、守るべきです",
+          "words": ["tsuma", "promise-n", "keep-rule"]
+        },
+        {
+          "key": "s1-write-2",
+          "kind": "write",
+          "target": "ijou-wa",
+          "prompt": {
             "id": "Katakan: karena memelihara lumba-lumba, harus bertanggung jawab.",
             "en": "Say: now that you raise dolphins, you must take responsibility."
           },
@@ -894,7 +920,7 @@
           "words": ["iruka", "sodateru", "sekinin", "hold-v"]
         },
         {
-          "key": "s1-write-2",
+          "key": "s1-write-3",
           "kind": "write",
           "target": "ijou-wa",
           "prompt": {
@@ -908,26 +934,9 @@
           "words": ["esa", "ataeru", "rule-n", "keep-rule"]
         },
         {
-          "key": "s1-write-3",
-          "kind": "write",
-          "target": "ijou-wa",
-          "prompt": {
-            "id": "Katakan: karena sudah janji dengan istri, harus ditepati.",
-            "en": "Say: now that I promised my wife, I must keep it."
-          },
-          "accept": ["^(?:つま|妻)と(?:やくそく|約束)したいじょうは(?:まもる|守る)べきです$"],
-          "example": "妻と約束したいじょうは、守るべきです",
-          "words": ["tsuma", "promise-n", "keep-rule"]
-        },
-        {
           "key": "s1-match-1",
           "kind": "match",
           "words": ["suizokukan", "iruka", "sodateru", "esa"]
-        },
-        {
-          "key": "s1-match-2",
-          "kind": "match",
-          "words": ["ataeru", "tsuma", "tsukamaeru"]
         },
         {
           "kind": "drill",
@@ -940,35 +949,8 @@
               "en": "dolphin"
             },
             {
-              "id": "pakan",
-              "en": "animal feed"
-            },
-            {
-              "id": "museum kereta",
-              "en": "railway museum"
-            }
-          ],
-          "answer": 0,
-          "key": "two-115-l03"
-        },
-        {
-          "key": "two-119-l05",
-          "kind": "match",
-          "words": ["sodateru", "naiyou", "kodomoryoukin", "kyoutsuu"]
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["esa"],
-          "jp": "えさ",
-          "choices": [
-            {
-              "id": "pakan",
-              "en": "animal feed"
-            },
-            {
-              "id": "lumba-lumba",
-              "en": "dolphin"
+              "id": "istri",
+              "en": "wife"
             },
             {
               "id": "isi",
@@ -976,266 +958,29 @@
             }
           ],
           "answer": 0,
-          "key": "two-117-l03"
+          "key": "two-105-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["giron"],
-          "jp": "議論",
+          "words": ["sodateru"],
+          "jp": "育てる",
           "choices": [
             {
-              "id": "diskusi",
-              "en": "discussion"
+              "id": "membesarkan, memelihara",
+              "en": "to raise"
             },
             {
-              "id": "pakan",
-              "en": "animal feed"
+              "id": "menambahkan",
+              "en": "to add"
             },
             {
-              "id": "lumba-lumba",
-              "en": "dolphin"
+              "id": "memperpendek, mengecilkan",
+              "en": "to shorten, shrink"
             }
           ],
           "answer": 0,
-          "key": "two-131-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["iruka"],
-          "meaning": {
-            "id": "lumba-lumba",
-            "en": "dolphin"
-          },
-          "choices": ["イルカ", "えさ", "鉄道館"],
-          "answer": 0,
-          "key": "two-116-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kankei"],
-          "jp": "関係",
-          "choices": [
-            {
-              "id": "hubungan",
-              "en": "relation"
-            },
-            {
-              "id": "pakan",
-              "en": "animal feed"
-            },
-            {
-              "id": "tarif anak",
-              "en": "child fare"
-            }
-          ],
-          "answer": 0,
-          "key": "two-135-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["esa"],
-          "meaning": {
-            "id": "pakan",
-            "en": "animal feed"
-          },
-          "choices": ["えさ", "イルカ", "内容"],
-          "answer": 0,
-          "key": "two-118-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tetsudoukan", "kouji", "day-off"],
-          "trains": "ni-tsuki",
-          "meaning": {
-            "id": "Museum kereta tutup karena ada perbaikan.",
-            "en": "The railway museum is closed due to repairs."
-          },
-          "tokens": ["鉄道館", "は", "工事", "につき、", "休み", "です"],
-          "distractors": ["育てる"],
-          "key": "two-125-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["byoudou"],
-          "jp": "平等",
-          "choices": [
-            {
-              "id": "setara",
-              "en": "equal"
-            },
-            {
-              "id": "pakan",
-              "en": "animal feed"
-            },
-            {
-              "id": "lumba-lumba",
-              "en": "dolphin"
-            }
-          ],
-          "answer": 0,
-          "key": "two-122-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tetsudoukan"],
-          "jp": "鉄道館",
-          "choices": [
-            {
-              "id": "museum kereta",
-              "en": "railway museum"
-            },
-            {
-              "id": "pakan",
-              "en": "animal feed"
-            },
-            {
-              "id": "kesamaan",
-              "en": "in common"
-            }
-          ],
-          "answer": 0,
-          "key": "two-139-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["rinia", "giron", "susumi"],
-          "trains": "tsutsu-aru",
-          "meaning": {
-            "id": "Diskusi soal maglev sedang terus berjalan.",
-            "en": "Talks about the maglev are moving along."
-          },
-          "tokens": ["リニア", "の", "議論", "は", "進み", "つつあります"],
-          "distractors": ["えさ"],
-          "key": "two-129-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["suizokukan"],
-          "jp": "すいぞくかん",
-          "choices": [
-            {
-              "id": "akuarium",
-              "en": "aquarium"
-            },
-            {
-              "id": "pakan",
-              "en": "animal feed"
-            },
-            {
-              "id": "lumba-lumba",
-              "en": "dolphin"
-            }
-          ],
-          "answer": 0,
-          "key": "two-150-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["mirai"],
-          "meaning": {
-            "id": "masa depan",
-            "en": "future"
-          },
-          "choices": ["未来", "すいぞくかん", "イルカ"],
-          "answer": 0,
-          "key": "two-166-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["esa", "ataeru", "rule-n", "keep-rule"],
-          "trains": "ijou-wa",
-          "meaning": {
-            "id": "Kalau sudah memberi pakan, aturannya harus ditaati.",
-            "en": "If you feed them, you have to follow the rules."
-          },
-          "tokens": ["えさ", "を", "与える", "いじょうは、", "ルール", "を", "守る", "べきです"],
-          "distractors": ["イルカ"],
-          "key": "two-149-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["suizokukan"],
-          "meaning": {
-            "id": "akuarium",
-            "en": "aquarium"
-          },
-          "choices": ["すいぞくかん", "えさ", "イルカ"],
-          "answer": 0,
-          "key": "two-164-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["isogashikute", "travel"],
-          "trains": "dokoro-dewa-nai",
-          "meaning": {
-            "id": "Saking sibuknya, bukan saatnya liburan.",
-            "en": "I'm so busy, travel is out of the question."
-          },
-          "tokens": ["忙しくて、", "旅行", "どころではありません"],
-          "distractors": ["イルカ"],
-          "key": "two-153-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kankei"],
-          "meaning": {
-            "id": "hubungan",
-            "en": "relation"
-          },
-          "choices": ["関係", "すいぞくかん", "共通"],
-          "answer": 0,
-          "key": "two-168-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tetsudoukan"],
-          "meaning": {
-            "id": "museum kereta",
-            "en": "railway museum"
-          },
-          "choices": ["鉄道館", "すいぞくかん", "平等"],
-          "answer": 0,
-          "key": "two-170-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["iruka", "sodateru", "sekinin", "hold-v"],
-          "trains": "ijou-wa",
-          "meaning": {
-            "id": "Karena memelihara lumba-lumba, harus bertanggung jawab.",
-            "en": "Now that you raise dolphins, you must take responsibility."
-          },
-          "tokens": ["イルカ", "を", "育てる", "いじょうは、", "責任", "を", "持つ", "べきです"],
-          "distractors": ["すいぞくかん"],
-          "key": "two-151-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["doryoku"],
-          "meaning": {
-            "id": "usaha keras",
-            "en": "effort"
-          },
-          "choices": ["努力", "すいぞくかん", "子供料金"],
-          "answer": 0,
-          "key": "two-172-l04"
+          "key": "two-107-l02"
         },
         {
           "kind": "drill",
@@ -1248,8 +993,47 @@
               "en": "wife"
             },
             {
-              "id": "akuarium",
-              "en": "aquarium"
+              "id": "lumba-lumba",
+              "en": "dolphin"
+            },
+            {
+              "id": "kesamaan",
+              "en": "in common"
+            }
+          ],
+          "answer": 0,
+          "key": "two-109-l03"
+        },
+        {
+          "key": "two-111-l05",
+          "kind": "match",
+          "words": ["iruka", "sodateru", "tsuma"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["iruka"],
+          "meaning": {
+            "id": "lumba-lumba",
+            "en": "dolphin"
+          },
+          "choices": ["イルカ", "妻", "内容"],
+          "answer": 0,
+          "key": "two-106-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["naiyou"],
+          "jp": "内容",
+          "choices": [
+            {
+              "id": "isi",
+              "en": "content"
+            },
+            {
+              "id": "istri",
+              "en": "wife"
             },
             {
               "id": "setara",
@@ -1257,7 +1041,66 @@
             }
           ],
           "answer": 0,
-          "key": "two-180-l03"
+          "key": "two-118-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sodateru"],
+          "meaning": {
+            "id": "membesarkan, memelihara",
+            "en": "to raise"
+          },
+          "choices": ["育てる", "加える", "ちぢめる"],
+          "answer": 0,
+          "key": "two-108-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["isogashikute", "travel"],
+          "trains": "dokoro-dewa-nai",
+          "meaning": {
+            "id": "Saking sibuknya, bukan saatnya liburan.",
+            "en": "I'm so busy, travel is out of the question."
+          },
+          "tokens": ["忙しくて、", "旅行", "どころではありません"],
+          "distractors": ["イルカ"],
+          "key": "two-116-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tsuma"],
+          "meaning": {
+            "id": "istri",
+            "en": "wife"
+          },
+          "choices": ["妻", "イルカ", "共通"],
+          "answer": 0,
+          "key": "two-110-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["byoudou"],
+          "jp": "平等",
+          "choices": [
+            {
+              "id": "setara",
+              "en": "equal"
+            },
+            {
+              "id": "istri",
+              "en": "wife"
+            },
+            {
+              "id": "lumba-lumba",
+              "en": "dolphin"
+            }
+          ],
+          "answer": 0,
+          "key": "two-117-l03"
         },
         {
           "kind": "drill",
@@ -1269,20 +1112,99 @@
             "en": "The test is coming, no time for fun."
           },
           "tokens": ["テスト", "の", "前", "で、", "遊ぶ", "どころではありません"],
-          "distractors": ["与える"],
-          "key": "two-182-l06"
+          "distractors": ["内容"],
+          "key": "two-120-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["suizokukan"],
+          "jp": "すいぞくかん",
+          "choices": [
+            {
+              "id": "akuarium",
+              "en": "aquarium"
+            },
+            {
+              "id": "pakan",
+              "en": "animal feed"
+            },
+            {
+              "id": "istri",
+              "en": "wife"
+            }
+          ],
+          "answer": 0,
+          "key": "two-137-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["esa"],
+          "jp": "えさ",
+          "choices": [
+            {
+              "id": "pakan",
+              "en": "animal feed"
+            },
+            {
+              "id": "akuarium",
+              "en": "aquarium"
+            },
+            {
+              "id": "setara",
+              "en": "equal"
+            }
+          ],
+          "answer": 0,
+          "key": "two-138-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kyoutsuu"],
+          "jp": "共通",
+          "choices": [
+            {
+              "id": "kesamaan",
+              "en": "in common"
+            },
+            {
+              "id": "pakan",
+              "en": "animal feed"
+            },
+            {
+              "id": "lumba-lumba",
+              "en": "dolphin"
+            }
+          ],
+          "answer": 0,
+          "key": "two-139-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["iruka", "sodateru", "sekinin", "hold-v"],
+          "trains": "ijou-wa",
+          "meaning": {
+            "id": "Karena memelihara lumba-lumba, harus bertanggung jawab.",
+            "en": "Now that you raise dolphins, you must take responsibility."
+          },
+          "tokens": ["イルカ", "を", "育てる", "いじょうは、", "責任", "を", "持つ", "べきです"],
+          "distractors": ["えさ"],
+          "key": "two-142-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sodateru"],
+          "words": ["suizokukan"],
           "meaning": {
-            "id": "membesarkan, memelihara",
-            "en": "to raise"
+            "id": "akuarium",
+            "en": "aquarium"
           },
-          "choices": ["育てる", "捕まえる", "与える"],
+          "choices": ["すいぞくかん", "えさ", "妻"],
           "answer": 0,
-          "key": "two-197-l04"
+          "key": "two-154-l04"
         },
         {
           "kind": "drill",
@@ -1294,8 +1216,70 @@
             "en": "Careless judgment could well cause an accident."
           },
           "tokens": ["適当", "な", "判断", "は", "事故", "を", "起こし", "かねません"],
-          "distractors": ["与える"],
-          "key": "two-184-l06"
+          "distractors": ["すいぞくかん"],
+          "key": "two-144-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["tsuma", "promise-n", "keep-rule"],
+          "trains": "ijou-wa",
+          "meaning": {
+            "id": "Karena sudah janji dengan istri, harus ditepati.",
+            "en": "Now that I promised my wife, I must keep it."
+          },
+          "before": "妻と約束した",
+          "after": "、守るべきです",
+          "choices": ["いじょうは", "くせに", "ついでに"],
+          "answer": 0,
+          "key": "two-153-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["esa"],
+          "meaning": {
+            "id": "pakan",
+            "en": "animal feed"
+          },
+          "choices": ["えさ", "すいぞくかん", "平等"],
+          "answer": 0,
+          "key": "two-156-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["taisho", "slow-a", "ookina", "mondai", "nari"],
+          "trains": "kanenai",
+          "meaning": {
+            "id": "Kalau penanganannya lambat, bisa-bisa jadi masalah besar.",
+            "en": "If you deal with it late, it could become a big problem."
+          },
+          "tokens": ["対処", "が", "遅い", "と、", "大きな", "問題", "に", "なり", "かねません"],
+          "distractors": ["妻"],
+          "key": "two-145-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ataeru"],
+          "jp": "与える",
+          "choices": [
+            {
+              "id": "memberi",
+              "en": "to give"
+            },
+            {
+              "id": "membeku",
+              "en": "to freeze"
+            },
+            {
+              "id": "memasukkan, menyertakan",
+              "en": "to include"
+            }
+          ],
+          "answer": 0,
+          "key": "two-167-l03"
         },
         {
           "kind": "drill",
@@ -1308,90 +1292,150 @@
               "en": "to catch"
             },
             {
-              "id": "memberi",
-              "en": "to give"
+              "id": "membeku",
+              "en": "to freeze"
             },
             {
-              "id": "membesarkan, memelihara",
-              "en": "to raise"
+              "id": "menambahkan",
+              "en": "to add"
             }
           ],
           "answer": 0,
-          "key": "two-181-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["taisho", "slow-a", "ookina", "mondai", "nari"],
-          "trains": "kanenai",
-          "meaning": {
-            "id": "Kalau penanganannya lambat, bisa-bisa jadi masalah besar.",
-            "en": "If you deal with it late, it could become a big problem."
-          },
-          "tokens": ["対処", "が", "遅い", "と、", "大きな", "問題", "に", "成り", "かねません"],
-          "distractors": ["すいぞくかん"],
-          "key": "two-186-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kesseki"],
-          "meaning": {
-            "id": "absen",
-            "en": "absence"
-          },
-          "choices": ["欠席", "妻", "すいぞくかん"],
-          "answer": 0,
-          "key": "two-202-l04"
+          "key": "two-169-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tetsudoukan"],
-          "jp": "鉄道館",
+          "words": ["kooru"],
+          "jp": "こおる",
           "choices": [
             {
-              "id": "museum kereta",
-              "en": "railway museum"
+              "id": "membeku",
+              "en": "to freeze"
             },
             {
-              "id": "istri",
-              "en": "wife"
+              "id": "menangkap",
+              "en": "to catch"
             },
             {
-              "id": "lumba-lumba",
-              "en": "dolphin"
+              "id": "memberi",
+              "en": "to give"
             }
           ],
           "answer": 0,
-          "key": "two-196-l03"
+          "key": "two-171-l03"
+        },
+        {
+          "key": "two-185-l05",
+          "kind": "match",
+          "words": ["iruka", "sodateru", "tsuma", "suizokukan"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tsuma", "promise-n", "keep-rule"],
+          "trains": "ijou-wa",
+          "meaning": {
+            "id": "Karena sudah janji dengan istri, harus ditepati.",
+            "en": "Now that I promised my wife, I must keep it."
+          },
+          "tokens": ["妻", "と", "約束", "したいじょうは、", "守る", "べきです"],
+          "distractors": ["イルカ"],
+          "key": "two-173-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ataeru"],
+          "meaning": {
+            "id": "memberi",
+            "en": "to give"
+          },
+          "choices": ["与える", "こおる", "ふくめる"],
+          "answer": 0,
+          "key": "two-168-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["money", "nai-v", "shopping"],
+          "trains": "dokoro-dewa-nai",
+          "meaning": {
+            "id": "Tidak punya uang, bukan saatnya belanja.",
+            "en": "I have no money, shopping is out of the question."
+          },
+          "tokens": ["お金", "が", "ない", "ので、", "買い物", "どころではありません"],
+          "distractors": ["イルカ"],
+          "key": "two-175-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tsukamaeru"],
+          "meaning": {
+            "id": "menangkap",
+            "en": "to catch"
+          },
+          "choices": ["捕まえる", "こおる", "加える"],
+          "answer": 0,
+          "key": "two-170-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["iruka", "sodateru", "sekinin", "hold-v"],
+          "trains": "ijou-wa",
+          "jp": "イルカを育てるいじょうは、責任を持つべきです",
+          "meaning": {
+            "id": "Karena memelihara lumba-lumba, harus bertanggung jawab.",
+            "en": "Now that you raise dolphins, you must take responsibility."
+          },
+          "decoys": [
+            {
+              "id": "pakan",
+              "en": "animal feed"
+            }
+          ],
+          "key": "two-176-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kooru"],
+          "meaning": {
+            "id": "membeku",
+            "en": "to freeze"
+          },
+          "choices": ["こおる", "捕まえる", "与える"],
+          "answer": 0,
+          "key": "two-172-l04"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["iruka", "sodateru", "esa"]
+              "words": ["iruka", "sodateru", "tsuma"]
             }
           ],
           "exercises": [
-            "two-115-l03",
-            "two-119-l05",
+            "two-105-l03",
+            "two-107-l02",
+            "two-109-l03",
+            "two-111-l05",
+            "two-106-l04",
+            "two-118-l02",
+            "two-108-l04",
+            "two-116-l06",
+            "two-110-l04",
             "two-117-l03",
-            "two-131-l02",
-            "two-116-l04",
-            "two-135-l02",
-            "two-118-l04",
-            "two-125-l06",
-            "two-122-l03",
-            "two-139-l02",
-            "two-129-l06"
+            "two-120-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["ataeru", "suizokukan"]
+              "words": ["suizokukan", "esa"]
             },
             {
               "pattern": "ijou-wa",
@@ -1403,20 +1447,20 @@
               "examples": [
                 {
                   "pattern": "ijou-wa",
+                  "words": ["tsuma", "promise-n", "keep-rule"],
+                  "jp": "妻と約束したいじょうは、守るべきです",
+                  "meaning": {
+                    "id": "Karena sudah janji dengan istri, harus ditepati.",
+                    "en": "Now that I promised my wife, I must keep it."
+                  }
+                },
+                {
+                  "pattern": "ijou-wa",
                   "words": ["iruka", "sodateru", "sekinin", "hold-v"],
                   "jp": "イルカを育てるいじょうは、責任を持つべきです",
                   "meaning": {
                     "id": "Karena memelihara lumba-lumba, harus bertanggung jawab.",
                     "en": "Now that you raise dolphins, you must take responsibility."
-                  }
-                },
-                {
-                  "pattern": "ijou-wa",
-                  "words": ["esa", "ataeru", "rule-n", "keep-rule"],
-                  "jp": "えさを与えるいじょうは、ルールを守るべきです",
-                  "meaning": {
-                    "id": "Kalau sudah memberi pakan, aturannya harus ditaati.",
-                    "en": "If you feed them, you have to follow the rules."
                   }
                 }
               ],
@@ -1427,37 +1471,38 @@
             }
           ],
           "exercises": [
-            "two-150-l02",
+            "two-137-l03",
+            "two-138-l02",
             "s1-match-1",
-            "two-166-l04",
+            "two-139-l02",
             "s1-write-1",
-            "two-149-l06",
-            "two-164-l04",
-            "two-153-l06",
-            "two-168-l04",
+            "two-142-l06",
+            "two-154-l04",
+            "two-144-l06",
+            "two-153-l09",
             "s1-write-2",
-            "two-170-l04",
-            "two-151-l06",
-            "two-172-l04"
+            "two-156-l04",
+            "two-145-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["tsuma", "tsukamaeru"]
+              "words": ["ataeru", "tsukamaeru", "kooru"]
             }
           ],
           "exercises": [
-            "two-180-l03",
-            "two-182-l06",
-            "two-197-l04",
-            "two-184-l06",
-            "two-181-l02",
-            "s1-match-2",
+            "two-167-l03",
+            "two-169-l02",
+            "two-171-l03",
+            "two-185-l05",
             "s1-write-3",
-            "two-186-l06",
-            "two-202-l04",
-            "two-196-l03"
+            "two-173-l06",
+            "two-168-l04",
+            "two-175-l06",
+            "two-170-l04",
+            "two-176-l06j",
+            "two-172-l04"
           ]
         }
       ]
@@ -1526,13 +1571,13 @@
           "kind": "write",
           "target": "kara-suru-to",
           "prompt": {
-            "id": "Katakan: dilihat dari tarif anaknya, museum kereta cocok untuk anak.",
-            "en": "Say: judging from the child fare, the railway museum suits kids."
+            "id": "Katakan: dilihat dari tarif anaknya, museum kereta untuk anak.",
+            "en": "Say: judging from the child fare, the railway museum is for kids."
           },
           "accept": [
-            "^(?:こどもりょうきん|子供料金)からすると(?:てつどうかん|鉄道館)は(?:こども|子ども|子供)むきです$"
+            "^(?:こどもりょうきん|子供料金)からすると(?:てつどうかん|鉄道館)は(?:こども|子ども|子供)むけです$"
           ],
-          "example": "子供料金からすると、鉄道館は子供むきです",
+          "example": "子供料金からすると、鉄道館は子供むけです",
           "words": ["kodomoryoukin", "tetsudoukan", "child"]
         },
         {
@@ -1540,12 +1585,14 @@
           "kind": "write",
           "target": "ijou-wa",
           "prompt": {
-            "id": "Katakan: karena sudah janji dengan istri, harus ditepati.",
-            "en": "Say: now that I promised my wife, I must keep it."
+            "id": "Katakan: kalau sudah memberi pakan, aturannya harus ditaati.",
+            "en": "Say: if you feed them, you have to follow the rules."
           },
-          "accept": ["^(?:つま|妻)と(?:やくそく|約束)したいじょうは(?:まもる|守る)べきです$"],
-          "example": "妻と約束したいじょうは、守るべきです",
-          "words": ["tsuma", "promise-n", "keep-rule"]
+          "accept": [
+            "^(?:えさ)を(?:あたえる|与える)いじょうは(?:るーる)を(?:まもる|守る)べきです$"
+          ],
+          "example": "えさを与えるいじょうは、ルールを守るべきです",
+          "words": ["esa", "ataeru", "rule-n", "keep-rule"]
         },
         {
           "key": "s3-match-1-2",
@@ -1555,49 +1602,24 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["iruka"],
-          "jp": "イルカ",
+          "words": ["mottomo"],
+          "jp": "最も",
           "choices": [
             {
-              "id": "lumba-lumba",
-              "en": "dolphin"
+              "id": "paling, paling utama",
+              "en": "most, extremely"
             },
             {
-              "id": "istri",
-              "en": "wife"
+              "id": "pakan",
+              "en": "animal feed"
             },
             {
-              "id": "tarif anak",
-              "en": "child fare"
+              "id": "akuarium",
+              "en": "aquarium"
             }
           ],
           "answer": 0,
-          "key": "three-223-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ataeru"],
-          "meaning": {
-            "id": "memberi",
-            "en": "to give"
-          },
-          "choices": ["与える", "捕まえる", "育てる"],
-          "answer": 0,
-          "key": "three-238-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kesseki", "many-a", "student", "doryoku"],
-          "trains": "dokoro-dewa-nai",
-          "meaning": {
-            "id": "Murid yang sering absen, boro-boro usaha keras.",
-            "en": "Students who miss a lot aren't even trying."
-          },
-          "tokens": ["欠席", "が", "多い", "学生", "は、", "努力", "どころではありません"],
-          "distractors": ["イルカ"],
-          "key": "three-221-l06"
+          "key": "three-205-l02"
         },
         {
           "kind": "drill",
@@ -1620,93 +1642,7 @@
             "かねません"
           ],
           "distractors": ["子供料金"],
-          "key": "three-224-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tsuma"],
-          "meaning": {
-            "id": "istri",
-            "en": "wife"
-          },
-          "choices": ["妻", "すいぞくかん", "平等"],
-          "answer": 0,
-          "key": "three-253-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sodateru"],
-          "jp": "育てる",
-          "choices": [
-            {
-              "id": "membesarkan, memelihara",
-              "en": "to raise"
-            },
-            {
-              "id": "menangkap",
-              "en": "to catch"
-            },
-            {
-              "id": "memberi",
-              "en": "to give"
-            }
-          ],
-          "answer": 0,
-          "key": "three-275-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["stomach", "itakute", "meal"],
-          "trains": "dokoro-dewa-nai",
-          "meaning": {
-            "id": "Perutku sakit, bukan saatnya makan.",
-            "en": "My stomach hurts, I can't even think of eating."
-          },
-          "tokens": ["お腹", "が", "痛くて、", "ご飯", "どころではありません"],
-          "distractors": ["共通"],
-          "key": "three-240-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tsukamaeru"],
-          "meaning": {
-            "id": "menangkap",
-            "en": "to catch"
-          },
-          "choices": ["捕まえる", "与える", "育てる"],
-          "answer": 0,
-          "key": "three-255-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["iruka", "sodateru", "sekinin", "hold-v"],
-          "trains": "ijou-wa",
-          "jp": "イルカを育てるいじょうは、責任を持つべきです",
-          "meaning": {
-            "id": "Karena memelihara lumba-lumba, harus bertanggung jawab.",
-            "en": "Now that you raise dolphins, you must take responsibility."
-          },
-          "decoys": [
-            {
-              "id": "kesamaan",
-              "en": "in common"
-            }
-          ],
-          "key": "three-241-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["naiyou"],
-          "jp": "内容",
-          "choices": ["内容", "妻", "イルカ"],
-          "answer": 0,
-          "key": "three-276-l02j"
+          "key": "three-203-l06"
         },
         {
           "kind": "drill",
@@ -1719,59 +1655,63 @@
           },
           "tokens": ["お客さん", "の", "要望", "にこたえて、", "新しい", "車", "を", "作りました"],
           "distractors": ["子供料金"],
-          "key": "three-242-l06"
+          "key": "three-207-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["iruka"],
+          "jp": "イルカ",
+          "choices": [
+            {
+              "id": "lumba-lumba",
+              "en": "dolphin"
+            },
+            {
+              "id": "pakan",
+              "en": "animal feed"
+            },
+            {
+              "id": "kesamaan",
+              "en": "in common"
+            }
+          ],
+          "answer": 0,
+          "key": "three-209-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["handan"],
+          "words": ["byoudou"],
           "meaning": {
-            "id": "penilaian",
-            "en": "judgment"
+            "id": "setara",
+            "en": "equal"
           },
-          "choices": ["判断", "妻", "平等"],
+          "choices": ["平等", "えさ", "すいぞくかん"],
           "answer": 0,
-          "key": "three-257-l04"
+          "key": "three-235-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["esa", "ataeru", "rule-n", "keep-rule"],
-          "trains": "ijou-wa",
-          "jp": "えさを与えるいじょうは、ルールを守るべきです",
-          "meaning": {
-            "id": "Kalau sudah memberi pakan, aturannya harus ditaati.",
-            "en": "If you feed them, you have to follow the rules."
-          },
-          "decoys": [
-            {
-              "id": "isi",
-              "en": "content"
-            }
-          ],
-          "key": "three-243-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sodateru"],
-          "jp": "育てる",
+          "type": "L02",
+          "words": ["suizokukan"],
+          "jp": "すいぞくかん",
           "choices": [
             {
-              "id": "membesarkan, memelihara",
-              "en": "to raise"
+              "id": "akuarium",
+              "en": "aquarium"
             },
             {
-              "id": "menangkap",
-              "en": "to catch"
+              "id": "pakan",
+              "en": "animal feed"
             },
             {
-              "id": "memberi",
-              "en": "to give"
+              "id": "istri",
+              "en": "wife"
             }
           ],
           "answer": 0,
-          "key": "three-273-l03"
+          "key": "three-257-l02"
         },
         {
           "kind": "drill",
@@ -1793,60 +1733,47 @@
             "が",
             "変わりました"
           ],
-          "distractors": ["イルカ"],
-          "key": "three-278-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ataeru"],
-          "jp": "与える",
-          "choices": [
-            {
-              "id": "memberi",
-              "en": "to give"
-            },
-            {
-              "id": "menangkap",
-              "en": "to catch"
-            },
-            {
-              "id": "membesarkan, memelihara",
-              "en": "to raise"
-            }
-          ],
-          "answer": 0,
-          "key": "three-291-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["rinia", "giron", "susumi"],
-          "trains": "tsutsu-aru",
-          "jp": "リニアの議論は進みつつあります",
-          "meaning": {
-            "id": "Diskusi soal maglev sedang terus berjalan.",
-            "en": "Talks about the maglev are moving along."
-          },
-          "decoys": [
-            {
-              "id": "kesamaan",
-              "en": "in common"
-            }
-          ],
-          "key": "three-279-l06j"
+          "distractors": ["最も"],
+          "key": "three-222-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["taisho"],
+          "words": ["giron"],
           "meaning": {
-            "id": "penanganan",
-            "en": "dealing with"
+            "id": "diskusi",
+            "en": "discussion"
           },
-          "choices": ["対処", "妻", "イルカ"],
+          "choices": ["議論", "えさ", "すいぞくかん"],
           "answer": 0,
-          "key": "three-292-l04"
+          "key": "three-237-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tsuma", "promise-n", "keep-rule"],
+          "trains": "ijou-wa",
+          "jp": "妻と約束したいじょうは、守るべきです",
+          "meaning": {
+            "id": "Karena sudah janji dengan istri, harus ditepati.",
+            "en": "Now that I promised my wife, I must keep it."
+          },
+          "decoys": [
+            {
+              "id": "isi",
+              "en": "content"
+            }
+          ],
+          "key": "three-223-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["naiyou"],
+          "jp": "内容",
+          "choices": ["内容", "えさ", "イルカ"],
+          "answer": 0,
+          "key": "three-258-l02j"
         },
         {
           "kind": "drill",
@@ -1859,29 +1786,19 @@
           },
           "tokens": ["彼", "は", "責任", "が", "私", "にあると", "思い込んでいました"],
           "distractors": ["共通"],
-          "key": "three-280-l06"
+          "key": "three-224-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["esa"],
-          "jp": "えさ",
-          "choices": [
-            {
-              "id": "pakan",
-              "en": "animal feed"
-            },
-            {
-              "id": "istri",
-              "en": "wife"
-            },
-            {
-              "id": "kesamaan",
-              "en": "in common"
-            }
-          ],
+          "type": "L04",
+          "words": ["chijimeru"],
+          "meaning": {
+            "id": "memperpendek, mengecilkan",
+            "en": "to shorten, shrink"
+          },
+          "choices": ["ちぢめる", "こおる", "捕まえる"],
           "answer": 0,
-          "key": "three-293-l02"
+          "key": "three-239-l04"
         },
         {
           "kind": "drill",
@@ -1895,41 +1812,102 @@
           "tokens": ["名前", "と", "住所", "を", "書き込みます"],
           "distractors": ["内容"],
           "alternatives": [["住所", "を", "名前", "と", "書き込みます"]],
-          "key": "three-281-l06"
+          "key": "three-225-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["suizokukan"],
-          "jp": "すいぞくかん",
+          "words": ["kuwaeru"],
+          "jp": "加える",
           "choices": [
             {
-              "id": "akuarium",
-              "en": "aquarium"
+              "id": "menambahkan",
+              "en": "to add"
             },
             {
-              "id": "istri",
-              "en": "wife"
+              "id": "membeku",
+              "en": "to freeze"
             },
             {
-              "id": "pakan",
-              "en": "animal feed"
+              "id": "menangkap",
+              "en": "to catch"
             }
           ],
           "answer": 0,
-          "key": "three-295-l03"
+          "key": "three-255-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["fan", "koe", "kare", "seiippai", "effort-masu"],
+          "trains": "ni-kotaete",
+          "meaning": {
+            "id": "Memenuhi harapan penggemar, dia berusaha sekuat tenaga.",
+            "en": "In response to the fans, he gives it his all."
+          },
+          "tokens": ["ファン", "の", "声", "にこたえて、", "彼", "は", "精一杯", "がんばります"],
+          "distractors": ["子供料金"],
+          "key": "three-260-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sodateru"],
+          "jp": "育てる",
+          "choices": [
+            {
+              "id": "membesarkan, memelihara",
+              "en": "to raise"
+            },
+            {
+              "id": "membeku",
+              "en": "to freeze"
+            },
+            {
+              "id": "menambahkan",
+              "en": "to add"
+            }
+          ],
+          "answer": 0,
+          "key": "three-273-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["train", "tobikomimashita"],
+          "trains": "komu",
+          "meaning": {
+            "id": "Saya melompat masuk ke kereta.",
+            "en": "I jumped onto the train."
+          },
+          "tokens": ["電車", "に", "飛び込みました"],
+          "distractors": ["子供料金"],
+          "key": "three-261-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["gen-in"],
+          "words": ["tsuushin"],
           "meaning": {
-            "id": "penyebab",
-            "en": "cause"
+            "id": "komunikasi, telekomunikasi",
+            "en": "communication"
           },
-          "choices": ["原因", "妻", "えさ"],
+          "choices": ["通信", "えさ", "妻"],
           "answer": 0,
-          "key": "three-296-l04"
+          "key": "three-274-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["aichiken", "car", "yushutsu", "most"],
+          "trains": "ni-oite",
+          "meaning": {
+            "id": "Aichi nomor satu dalam ekspor mobil.",
+            "en": "Aichi is number one in car exports."
+          },
+          "tokens": ["愛知県", "は", "車", "の", "輸出", "において", "一番", "です"],
+          "distractors": ["最も"],
+          "key": "three-262-l06"
         },
         {
           "kind": "drill",
@@ -1942,16 +1920,85 @@
               "en": "to give"
             },
             {
+              "id": "membeku",
+              "en": "to freeze"
+            },
+            {
+              "id": "memasukkan, menyertakan",
+              "en": "to include"
+            }
+          ],
+          "answer": 0,
+          "key": "three-275-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nagoya", "keizai", "taisetsu", "town"],
+          "trains": "ni-oite",
+          "meaning": {
+            "id": "Dalam ekonomi, Nagoya kota yang penting.",
+            "en": "In economic terms, Nagoya is an important city."
+          },
+          "tokens": ["名古屋", "は", "経済", "において", "大切", "な", "町", "です"],
+          "distractors": ["内容"],
+          "key": "three-263-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["esa"],
+          "jp": "えさ",
+          "choices": [
+            {
+              "id": "pakan",
+              "en": "animal feed"
+            },
+            {
+              "id": "akuarium",
+              "en": "aquarium"
+            },
+            {
+              "id": "setara",
+              "en": "equal"
+            }
+          ],
+          "answer": 0,
+          "key": "three-277-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kankei"],
+          "meaning": {
+            "id": "hubungan",
+            "en": "relation"
+          },
+          "choices": ["関係", "えさ", "最も"],
+          "answer": 0,
+          "key": "three-278-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kooru"],
+          "jp": "こおる",
+          "choices": [
+            {
+              "id": "membeku",
+              "en": "to freeze"
+            },
+            {
               "id": "menangkap",
               "en": "to catch"
             },
             {
-              "id": "membesarkan, memelihara",
-              "en": "to raise"
+              "id": "memberi",
+              "en": "to give"
             }
           ],
           "answer": 0,
-          "key": "three-297-l02"
+          "key": "three-279-l02"
         },
         {
           "kind": "drill",
@@ -1964,28 +2011,28 @@
               "en": "to catch"
             },
             {
-              "id": "memberi",
-              "en": "to give"
+              "id": "membeku",
+              "en": "to freeze"
             },
             {
-              "id": "membesarkan, memelihara",
-              "en": "to raise"
+              "id": "menambahkan",
+              "en": "to add"
             }
           ],
           "answer": 0,
-          "key": "three-299-l03"
+          "key": "three-281-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["youbou"],
+          "words": ["tetsudoukan"],
           "meaning": {
-            "id": "permintaan",
-            "en": "request"
+            "id": "museum kereta",
+            "en": "railway museum"
           },
-          "choices": ["要望", "妻", "イルカ"],
+          "choices": ["鉄道館", "えさ", "イルカ"],
           "answer": 0,
-          "key": "three-300-l04"
+          "key": "three-282-l04"
         }
       ],
       "sessions": [
@@ -2004,14 +2051,14 @@
           "exercises": [
             "s3-carrier-供",
             "s3-match-1-2",
-            "three-223-l02",
-            "three-238-l04",
-            "s3-write-a",
+            "three-205-l02",
             "s3-carrier-容",
-            "three-221-l06",
+            "s3-write-a",
+            "three-203-l06",
             "s3-carrier-共",
             "s3-write-b",
-            "three-224-l06"
+            "three-207-l06",
+            "three-209-l02"
           ]
         },
         {
@@ -2025,34 +2072,34 @@
           ],
           "exercises": [
             "s3-carrier-等",
-            "three-253-l04",
-            "three-275-l02",
+            "three-235-l04",
+            "three-257-l02",
             "s3-carrier-捕",
-            "three-240-l06",
-            "three-255-l04",
-            "three-241-l06j",
-            "three-276-l02j",
-            "three-242-l06",
-            "three-257-l04",
-            "three-243-l06j",
-            "three-273-l03"
+            "three-222-l06",
+            "three-237-l04",
+            "three-223-l06j",
+            "three-258-l02j",
+            "three-224-l06",
+            "three-239-l04",
+            "three-225-l06",
+            "three-255-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-278-l06",
-            "three-291-l03",
-            "three-279-l06j",
-            "three-292-l04",
-            "three-280-l06",
-            "three-293-l02",
-            "three-281-l06",
-            "three-295-l03",
-            "three-296-l04",
-            "three-297-l02",
-            "three-299-l03",
-            "three-300-l04"
+            "three-260-l06",
+            "three-273-l03",
+            "three-261-l06",
+            "three-274-l04",
+            "three-262-l06",
+            "three-275-l02",
+            "three-263-l06",
+            "three-277-l03",
+            "three-278-l04",
+            "three-279-l02",
+            "three-281-l03",
+            "three-282-l04"
           ]
         }
       ]
@@ -2066,92 +2113,6 @@
       "cards": [],
       "exercises": [
         {
-          "key": "s4-listen-mix",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "kara-suru-to",
-              "words": ["naiyou", "this-n", "bangumi", "adult"],
-              "jp": "内容からすると、この番組は大人むきです",
-              "meaning": {
-                "id": "Dilihat dari isinya, acara ini untuk orang dewasa.",
-                "en": "Judging from the content, this show is for adults."
-              }
-            },
-            {
-              "pattern": "ijou-wa",
-              "words": ["iruka", "sodateru", "sekinin", "hold-v"],
-              "jp": "イルカを育てるいじょうは、責任を持つべきです",
-              "meaning": {
-                "id": "Karena memelihara lumba-lumba, harus bertanggung jawab.",
-                "en": "Now that you raise dolphins, you must take responsibility."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "kara-suru-to",
-                "words": ["naiyou", "this-n", "bangumi", "adult"],
-                "jp": "内容からすると、この番組は大人むきです",
-                "meaning": {
-                  "id": "Dilihat dari isinya, acara ini untuk orang dewasa.",
-                  "en": "Judging from the content, this show is for adults."
-                }
-              },
-              {
-                "pattern": "ijou-wa",
-                "words": ["iruka", "sodateru", "sekinin", "hold-v"],
-                "jp": "イルカを育てるいじょうは、責任を持つべきです",
-                "meaning": {
-                  "id": "Karena memelihara lumba-lumba, harus bertanggung jawab.",
-                  "en": "Now that you raise dolphins, you must take responsibility."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "kara-suru-to",
-                "words": ["kare", "face", "ureshii"],
-                "jp": "彼の顔からすると、うれしいようです",
-                "meaning": {
-                  "id": "Dilihat dari wajahnya, dia sepertinya senang.",
-                  "en": "Judging from his face, he seems happy."
-                }
-              },
-              {
-                "pattern": "ijou-wa",
-                "words": ["iruka", "sodateru", "sekinin", "hold-v"],
-                "jp": "イルカを育てるいじょうは、責任を持つべきです",
-                "meaning": {
-                  "id": "Karena memelihara lumba-lumba, harus bertanggung jawab.",
-                  "en": "Now that you raise dolphins, you must take responsibility."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "kara-suru-to",
-                "words": ["kodomoryoukin", "tetsudoukan", "child"],
-                "jp": "子供料金からすると、鉄道館は子供むきです",
-                "meaning": {
-                  "id": "Dilihat dari tarif anaknya, museum kereta cocok untuk anak.",
-                  "en": "Judging from the child fare, the railway museum suits kids."
-                }
-              },
-              {
-                "pattern": "kara-suru-to",
-                "words": ["naiyou", "this-n", "bangumi", "adult"],
-                "jp": "内容からすると、この番組は大人むきです",
-                "meaning": {
-                  "id": "Dilihat dari isinya, acara ini untuk orang dewasa.",
-                  "en": "Judging from the content, this show is for adults."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s4-write-a",
           "kind": "write",
           "target": "kara-suru-to",
@@ -2160,9 +2121,9 @@
             "en": "Say: judging from the content, this show is for adults."
           },
           "accept": [
-            "^(?:ないよう|内容)からすると(?:この)(?:ばんぐみ|番組)は(?:おとな|大人)むきです$"
+            "^(?:ないよう|内容)からすると(?:この)(?:ばんぐみ|番組)は(?:おとな|大人)むけです$"
           ],
-          "example": "内容からすると、この番組は大人むきです",
+          "example": "内容からすると、この番組は大人むけです",
           "words": ["naiyou", "this-n", "bangumi", "adult"]
         },
         {
@@ -2170,100 +2131,12 @@
           "kind": "write",
           "target": "ijou-wa",
           "prompt": {
-            "id": "Katakan: karena memelihara lumba-lumba, harus bertanggung jawab.",
-            "en": "Say: now that you raise dolphins, you must take responsibility."
+            "id": "Katakan: karena sudah janji dengan istri, harus ditepati.",
+            "en": "Say: now that I promised my wife, I must keep it."
           },
-          "accept": [
-            "^(?:いるか)を(?:そだてる|育てる)いじょうは(?:せきにん|責任)を(?:もつ|持つ)べきです$"
-          ],
-          "example": "イルカを育てるいじょうは、責任を持つべきです",
-          "words": ["iruka", "sodateru", "sekinin", "hold-v"]
-        },
-        {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ijou-wa",
-              "words": ["esa", "ataeru", "rule-n", "keep-rule"],
-              "jp": "えさを与えるいじょうは、ルールを守るべきです",
-              "meaning": {
-                "id": "Kalau sudah memberi pakan, aturannya harus ditaati.",
-                "en": "If you feed them, you have to follow the rules."
-              }
-            },
-            {
-              "pattern": "kara-suru-to",
-              "words": ["kare", "face", "ureshii"],
-              "jp": "彼の顔からすると、うれしいようです",
-              "meaning": {
-                "id": "Dilihat dari wajahnya, dia sepertinya senang.",
-                "en": "Judging from his face, he seems happy."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ijou-wa",
-                "words": ["esa", "ataeru", "rule-n", "keep-rule"],
-                "jp": "えさを与えるいじょうは、ルールを守るべきです",
-                "meaning": {
-                  "id": "Kalau sudah memberi pakan, aturannya harus ditaati.",
-                  "en": "If you feed them, you have to follow the rules."
-                }
-              },
-              {
-                "pattern": "kara-suru-to",
-                "words": ["kare", "face", "ureshii"],
-                "jp": "彼の顔からすると、うれしいようです",
-                "meaning": {
-                  "id": "Dilihat dari wajahnya, dia sepertinya senang.",
-                  "en": "Judging from his face, he seems happy."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ijou-wa",
-                "words": ["iruka", "sodateru", "sekinin", "hold-v"],
-                "jp": "イルカを育てるいじょうは、責任を持つべきです",
-                "meaning": {
-                  "id": "Karena memelihara lumba-lumba, harus bertanggung jawab.",
-                  "en": "Now that you raise dolphins, you must take responsibility."
-                }
-              },
-              {
-                "pattern": "kara-suru-to",
-                "words": ["kare", "face", "ureshii"],
-                "jp": "彼の顔からすると、うれしいようです",
-                "meaning": {
-                  "id": "Dilihat dari wajahnya, dia sepertinya senang.",
-                  "en": "Judging from his face, he seems happy."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ijou-wa",
-                "words": ["tsuma", "promise-n", "keep-rule"],
-                "jp": "妻と約束したいじょうは、守るべきです",
-                "meaning": {
-                  "id": "Karena sudah janji dengan istri, harus ditepati.",
-                  "en": "Now that I promised my wife, I must keep it."
-                }
-              },
-              {
-                "pattern": "ijou-wa",
-                "words": ["esa", "ataeru", "rule-n", "keep-rule"],
-                "jp": "えさを与えるいじょうは、ルールを守るべきです",
-                "meaning": {
-                  "id": "Kalau sudah memberi pakan, aturannya harus ditaati.",
-                  "en": "If you feed them, you have to follow the rules."
-                }
-              }
-            ]
-          ]
+          "accept": ["^(?:つま|妻)と(?:やくそく|約束)したいじょうは(?:まもる|守る)べきです$"],
+          "example": "妻と約束したいじょうは、守るべきです",
+          "words": ["tsuma", "promise-n", "keep-rule"]
         },
         {
           "key": "s4-write-a2",
@@ -2282,128 +2155,106 @@
           "kind": "write",
           "target": "ijou-wa",
           "prompt": {
-            "id": "Katakan: kalau sudah memberi pakan, aturannya harus ditaati.",
-            "en": "Say: if you feed them, you have to follow the rules."
+            "id": "Katakan: karena memelihara lumba-lumba, harus bertanggung jawab.",
+            "en": "Say: now that you raise dolphins, you must take responsibility."
           },
           "accept": [
-            "^(?:えさ)を(?:あたえる|与える)いじょうは(?:るーる)を(?:まもる|守る)べきです$"
+            "^(?:いるか)を(?:そだてる|育てる)いじょうは(?:せきにん|責任)を(?:もつ|持つ)べきです$"
           ],
-          "example": "えさを与えるいじょうは、ルールを守るべきです",
-          "words": ["esa", "ataeru", "rule-n", "keep-rule"]
+          "example": "イルカを育てるいじょうは、責任を持つべきです",
+          "words": ["iruka", "sodateru", "sekinin", "hold-v"]
         },
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["ataeru", "tsuma", "tsukamaeru"]
+          "words": ["mottomo", "susumu", "kuwaeru", "ataeru"]
+        },
+        {
+          "key": "s4-match-2",
+          "kind": "match",
+          "words": ["tsuma", "tsukamaeru", "kooru"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["fan", "koe", "kare", "seiippai", "effort-masu"],
-          "trains": "ni-kotaete",
+          "words": ["mensetsu", "onsha", "shirabemashita"],
+          "trains": "ni-atatte",
           "meaning": {
-            "id": "Memenuhi harapan penggemar, dia berusaha sekuat tenaga.",
-            "en": "In response to the fans, he gives it his all."
+            "id": "Menjelang wawancara, saya mencari tahu tentang perusahaan Anda.",
+            "en": "Before the interview, I researched your company."
           },
-          "tokens": ["ファン", "の", "声", "にこたえて、", "彼", "は", "精一杯", "がんばります"],
-          "distractors": ["子供料金"],
-          "key": "four-334-l06"
+          "tokens": ["めんせつ", "にあたって、", "御社", "について", "調べました"],
+          "distractors": ["平等"],
+          "key": "four-313-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["doryoku"],
-          "jp": "努力",
+          "words": ["mirai"],
+          "jp": "未来",
           "choices": [
             {
-              "id": "usaha keras",
-              "en": "effort"
+              "id": "masa depan",
+              "en": "future"
+            },
+            {
+              "id": "pakan",
+              "en": "animal feed"
             },
             {
               "id": "istri",
               "en": "wife"
-            },
-            {
-              "id": "kesamaan",
-              "en": "in common"
             }
           ],
           "answer": 0,
-          "key": "four-336-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["train", "tobikomimashita"],
-          "trains": "komu",
-          "meaning": {
-            "id": "Saya melompat masuk ke kereta.",
-            "en": "I jumped onto the train."
-          },
-          "tokens": ["電車", "に", "飛び込みました"],
-          "distractors": ["子供料金"],
-          "key": "four-337-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["company", "kitai", "self", "nouryoku", "use-masu"],
-          "trains": "ni-kotaete",
-          "meaning": {
-            "id": "Memenuhi harapan perusahaan, saya pakai kemampuan saya.",
-            "en": "To answer the company's hopes, I'll use my abilities."
-          },
-          "tokens": ["会社", "の", "期待", "にこたえて、", "私", "の", "能力", "を", "使います"],
-          "distractors": ["育てる"],
-          "key": "four-351-l06"
+          "key": "four-315-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kawarimashita"],
+          "words": ["tadashi"],
           "meaning": {
-            "id": "berubah (lampau)",
-            "en": "changed"
+            "id": "namun dengan catatan",
+            "en": "provided that, however"
           },
-          "choices": ["変わりました", "調べました", "おどろきました"],
+          "choices": ["ただし", "えさ", "イルカ"],
           "answer": 0,
-          "key": "four-352-l04"
+          "key": "four-333-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["doryoku"],
-          "jp": "努力",
-          "choices": [
-            {
-              "id": "usaha keras",
-              "en": "effort"
-            },
-            {
-              "id": "istri",
-              "en": "wife"
-            },
-            {
-              "id": "kesamaan",
-              "en": "in common"
-            }
+          "type": "L06",
+          "words": ["new", "jimusho", "minna", "aisatsu"],
+          "trains": "ni-atatte",
+          "meaning": {
+            "id": "Dalam rangka membuka kantor baru, saya menyapa semua orang.",
+            "en": "When opening the new office, I greeted everyone."
+          },
+          "tokens": [
+            "新しい",
+            "事務所",
+            "をひらくにあたって、",
+            "皆",
+            "に",
+            "あいさつ",
+            "しました"
           ],
-          "answer": 0,
-          "key": "four-374-l03"
+          "distractors": ["内容"],
+          "key": "four-316-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kesseki"],
-          "jp": "欠席",
+          "words": ["giron"],
+          "jp": "議論",
           "choices": [
             {
-              "id": "absen",
-              "en": "absence"
+              "id": "diskusi",
+              "en": "discussion"
             },
             {
-              "id": "istri",
-              "en": "wife"
+              "id": "pakan",
+              "en": "animal feed"
             },
             {
               "id": "akuarium",
@@ -2411,165 +2262,222 @@
             }
           ],
           "answer": 0,
-          "key": "four-376-l02"
+          "key": "four-318-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["chijimeru"],
+          "jp": "ちぢめる",
+          "choices": [
+            {
+              "id": "memperpendek, mengecilkan",
+              "en": "to shorten, shrink"
+            },
+            {
+              "id": "membeku",
+              "en": "to freeze"
+            },
+            {
+              "id": "menangkap",
+              "en": "to catch"
+            }
+          ],
+          "answer": 0,
+          "key": "four-317-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["aichiken", "car", "yushutsu", "most"],
+          "words": ["kagaku", "this-n", "company", "susunde-iru"],
           "trains": "ni-oite",
           "meaning": {
-            "id": "Aichi nomor satu dalam ekspor mobil.",
-            "en": "Aichi is number one in car exports."
+            "id": "Dalam sains, perusahaan ini maju.",
+            "en": "In science, this company is advanced."
           },
-          "tokens": ["愛知県", "は", "車", "の", "輸出", "において", "一番", "です"],
-          "distractors": ["イルカ"],
-          "key": "four-353-l06"
+          "tokens": ["科学", "において、", "この", "会社", "は", "進んでいる"],
+          "distractors": ["内容"],
+          "key": "four-336-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nouryoku"],
+          "words": ["fukumeru"],
           "meaning": {
-            "id": "kemampuan",
-            "en": "ability"
+            "id": "memasukkan, menyertakan",
+            "en": "to include"
           },
-          "choices": ["能力", "妻", "イルカ"],
+          "choices": ["ふくめる", "こおる", "与える"],
           "answer": 0,
-          "key": "four-354-l04"
+          "key": "four-337-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["giron"],
+          "jp": "議論",
+          "choices": [
+            {
+              "id": "diskusi",
+              "en": "discussion"
+            },
+            {
+              "id": "pakan",
+              "en": "animal feed"
+            },
+            {
+              "id": "akuarium",
+              "en": "aquarium"
+            }
+          ],
+          "answer": 0,
+          "key": "four-359-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["chijimeru"],
+          "jp": "ちぢめる",
+          "choices": [
+            {
+              "id": "memperpendek, mengecilkan",
+              "en": "to shorten, shrink"
+            },
+            {
+              "id": "membeku",
+              "en": "to freeze"
+            },
+            {
+              "id": "menangkap",
+              "en": "to catch"
+            }
+          ],
+          "answer": 0,
+          "key": "four-361-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["koujou", "work-v", "rule-n", "shirabemashita"],
+          "trains": "ni-atatte",
+          "meaning": {
+            "id": "Menjelang kerja di pabrik, saya mencari tahu aturannya.",
+            "en": "Before working at the factory, I looked up the rules."
+          },
+          "tokens": ["工場", "で", "働く", "にあたって、", "ルール", "を", "調べました"],
+          "distractors": ["最も"],
+          "key": "four-338-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["wakeru"],
+          "meaning": {
+            "id": "membagi, memisahkan",
+            "en": "to divide, share"
+          },
+          "choices": ["分ける", "こおる", "育てる"],
+          "answer": 0,
+          "key": "four-339-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["kodomoryoukin"],
           "jp": "子供料金",
-          "choices": ["子供料金", "妻", "共通"],
+          "choices": ["子供料金", "えさ", "平等"],
           "answer": 0,
-          "key": "four-377-l02j"
+          "key": "four-362-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kesseki"],
-          "jp": "欠席",
+          "words": ["tsuushin"],
+          "jp": "通信",
           "choices": [
             {
-              "id": "absen",
-              "en": "absence"
+              "id": "komunikasi, telekomunikasi",
+              "en": "communication"
+            },
+            {
+              "id": "pakan",
+              "en": "animal feed"
             },
             {
               "id": "istri",
               "en": "wife"
-            },
-            {
-              "id": "akuarium",
-              "en": "aquarium"
             }
           ],
           "answer": 0,
-          "key": "four-379-l03"
+          "key": "four-364-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["nagoya", "keizai", "taisetsu", "town"],
-          "trains": "ni-oite",
+          "words": ["this-n", "room", "hitorigurashi"],
+          "trains": "muki",
           "meaning": {
-            "id": "Dalam ekonomi, Nagoya kota yang penting.",
-            "en": "In economic terms, Nagoya is an important city."
+            "id": "Kamar ini cocok untuk tinggal sendiri.",
+            "en": "This room is suited for living alone."
           },
-          "tokens": ["名古屋", "は", "経済", "において", "大切", "な", "町", "です"],
-          "distractors": ["内容"],
-          "key": "four-355-l06"
+          "tokens": ["この", "部屋", "は", "一人暮らし", "むきです"],
+          "distractors": ["最も"],
+          "key": "four-340-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["fan"],
+          "words": ["doryoku"],
           "meaning": {
-            "id": "penggemar",
-            "en": "fan"
+            "id": "usaha keras",
+            "en": "effort"
           },
-          "choices": ["ファン", "妻", "えさ"],
+          "choices": ["努力", "えさ", "平等"],
           "answer": 0,
-          "key": "four-356-l04"
+          "key": "four-341-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["handan"],
-          "jp": "判断",
-          "choices": [
-            {
-              "id": "penilaian",
-              "en": "judgment"
-            },
-            {
-              "id": "istri",
-              "en": "wife"
-            },
-            {
-              "id": "setara",
-              "en": "equal"
-            }
-          ],
+          "words": ["kyoutsuu"],
+          "jp": "共通",
+          "choices": ["共通", "えさ", "イルカ"],
           "answer": 0,
-          "key": "four-381-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["taisho"],
-          "jp": "対処",
-          "choices": [
-            {
-              "id": "penanganan",
-              "en": "dealing with"
-            },
-            {
-              "id": "istri",
-              "en": "wife"
-            },
-            {
-              "id": "lumba-lumba",
-              "en": "dolphin"
-            }
-          ],
-          "answer": 0,
-          "key": "four-389-l03"
+          "key": "four-367-l02j"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
             "s4-write-b",
             "s4-match-1",
-            "four-334-l06",
+            "four-313-l06",
+            "four-315-l02",
             "s4-write-a",
-            "four-336-l02",
+            "four-333-l04",
             "s4-write-a2",
-            "s4-read-mix",
-            "s4-write-b2",
-            "four-337-l06"
+            "four-316-l06",
+            "four-318-l02",
+            "four-317-l03",
+            "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-351-l06",
-            "four-352-l04",
-            "four-374-l03",
-            "four-376-l02",
-            "four-353-l06",
-            "four-354-l04",
-            "four-377-l02j",
-            "four-379-l03",
-            "four-355-l06",
-            "four-356-l04",
-            "four-381-l02",
-            "four-389-l03"
+            "s4-match-2",
+            "four-336-l06",
+            "four-337-l04",
+            "four-359-l03",
+            "four-361-l02",
+            "four-338-l06",
+            "four-339-l04",
+            "four-362-l02j",
+            "four-364-l03",
+            "four-340-l06",
+            "four-341-l04",
+            "four-367-l02j"
           ]
         }
       ]
@@ -2599,6 +2507,20 @@
           "kind": "write",
           "target": "ijou-wa",
           "prompt": {
+            "id": "Katakan: karena memelihara lumba-lumba, harus bertanggung jawab.",
+            "en": "Say: now that you raise dolphins, you must take responsibility."
+          },
+          "accept": [
+            "^(?:いるか)を(?:そだてる|育てる)いじょうは(?:せきにん|責任)を(?:もつ|持つ)べきです$"
+          ],
+          "example": "イルカを育てるいじょうは、責任を持つべきです",
+          "words": ["iruka", "sodateru", "sekinin", "hold-v"]
+        },
+        {
+          "key": "palm-write-b2",
+          "kind": "write",
+          "target": "ijou-wa",
+          "prompt": {
             "id": "Katakan: kalau sudah memberi pakan, aturannya harus ditaati.",
             "en": "Say: if you feed them, you have to follow the rules."
           },
@@ -2609,186 +2531,112 @@
           "words": ["esa", "ataeru", "rule-n", "keep-rule"]
         },
         {
-          "key": "palm-write-b2",
-          "kind": "write",
-          "target": "ijou-wa",
-          "prompt": {
-            "id": "Katakan: karena sudah janji dengan istri, harus ditepati.",
-            "en": "Say: now that I promised my wife, I must keep it."
-          },
-          "accept": ["^(?:つま|妻)と(?:やくそく|約束)したいじょうは(?:まもる|守る)べきです$"],
-          "example": "妻と約束したいじょうは、守るべきです",
-          "words": ["tsuma", "promise-n", "keep-rule"]
-        },
-        {
-          "key": "palm-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "kara-suru-to",
-              "words": ["naiyou", "this-n", "bangumi", "adult"],
-              "jp": "内容からすると、この番組は大人むきです",
-              "meaning": {
-                "id": "Dilihat dari isinya, acara ini untuk orang dewasa.",
-                "en": "Judging from the content, this show is for adults."
-              }
-            },
-            {
-              "pattern": "ijou-wa",
-              "words": ["esa", "ataeru", "rule-n", "keep-rule"],
-              "jp": "えさを与えるいじょうは、ルールを守るべきです",
-              "meaning": {
-                "id": "Kalau sudah memberi pakan, aturannya harus ditaati.",
-                "en": "If you feed them, you have to follow the rules."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "kara-suru-to",
-                "words": ["naiyou", "this-n", "bangumi", "adult"],
-                "jp": "内容からすると、この番組は大人むきです",
-                "meaning": {
-                  "id": "Dilihat dari isinya, acara ini untuk orang dewasa.",
-                  "en": "Judging from the content, this show is for adults."
-                }
-              },
-              {
-                "pattern": "ijou-wa",
-                "words": ["esa", "ataeru", "rule-n", "keep-rule"],
-                "jp": "えさを与えるいじょうは、ルールを守るべきです",
-                "meaning": {
-                  "id": "Kalau sudah memberi pakan, aturannya harus ditaati.",
-                  "en": "If you feed them, you have to follow the rules."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ijou-wa",
-                "words": ["iruka", "sodateru", "sekinin", "hold-v"],
-                "jp": "イルカを育てるいじょうは、責任を持つべきです",
-                "meaning": {
-                  "id": "Karena memelihara lumba-lumba, harus bertanggung jawab.",
-                  "en": "Now that you raise dolphins, you must take responsibility."
-                }
-              },
-              {
-                "pattern": "ijou-wa",
-                "words": ["esa", "ataeru", "rule-n", "keep-rule"],
-                "jp": "えさを与えるいじょうは、ルールを守るべきです",
-                "meaning": {
-                  "id": "Kalau sudah memberi pakan, aturannya harus ditaati.",
-                  "en": "If you feed them, you have to follow the rules."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "kara-suru-to",
-                "words": ["kare", "face", "ureshii"],
-                "jp": "彼の顔からすると、うれしいようです",
-                "meaning": {
-                  "id": "Dilihat dari wajahnya, dia sepertinya senang.",
-                  "en": "Judging from his face, he seems happy."
-                }
-              },
-              {
-                "pattern": "kara-suru-to",
-                "words": ["naiyou", "this-n", "bangumi", "adult"],
-                "jp": "内容からすると、この番組は大人むきです",
-                "meaning": {
-                  "id": "Dilihat dari isinya, acara ini untuk orang dewasa.",
-                  "en": "Judging from the content, this show is for adults."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "kind": "drill",
           "type": "L06",
-          "words": ["mensetsu", "onsha", "shirabemashita"],
-          "trains": "ni-atatte",
+          "words": ["this-n", "koosu", "toho", "kankoukyaku"],
+          "trains": "muki",
           "meaning": {
-            "id": "Menjelang wawancara, saya mencari tahu tentang perusahaan Anda.",
-            "en": "Before the interview, I researched your company."
+            "id": "Rute ini cocok untuk turis yang jalan kaki.",
+            "en": "This route is suited for tourists on foot."
           },
-          "tokens": ["めんせつ", "にあたって、", "御社", "について", "調べました"],
-          "distractors": ["平等"],
-          "key": "palm-395-l06"
+          "tokens": ["この", "コース", "は", "徒歩", "の", "観光客", "むきです"],
+          "distractors": ["共通"],
+          "key": "palm-377-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["handan"],
-          "jp": "判断",
+          "words": ["kankei"],
+          "jp": "関係",
           "choices": [
             {
-              "id": "penilaian",
-              "en": "judgment"
+              "id": "hubungan",
+              "en": "relation"
             },
             {
-              "id": "istri",
-              "en": "wife"
+              "id": "pakan",
+              "en": "animal feed"
             },
             {
-              "id": "setara",
-              "en": "equal"
+              "id": "paling, paling utama",
+              "en": "most, extremely"
             }
           ],
           "answer": 0,
-          "key": "palm-404-l03"
+          "key": "palm-387-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kitai"],
+          "words": ["kesseki"],
           "meaning": {
-            "id": "harapan",
-            "en": "expectation"
+            "id": "absen",
+            "en": "absence"
           },
-          "choices": ["期待", "妻", "共通"],
+          "choices": ["欠席", "えさ", "すいぞくかん"],
           "answer": 0,
-          "key": "palm-405-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["new", "jimusho", "open-v", "minna", "aisatsu"],
-          "trains": "ni-atatte",
-          "meaning": {
-            "id": "Dalam rangka membuka kantor baru, saya menyapa semua orang.",
-            "en": "When opening the new office, I greeted everyone."
-          },
-          "tokens": [
-            "新しい",
-            "事務所",
-            "を",
-            "開く",
-            "にあたって、",
-            "皆",
-            "に",
-            "あいさつ",
-            "しました"
-          ],
-          "distractors": ["イルカ"],
-          "key": "palm-396-l06"
+          "key": "palm-388-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["taisho"],
-          "jp": "対処",
+          "words": ["tsuushin"],
+          "jp": "通信",
           "choices": [
             {
-              "id": "penanganan",
-              "en": "dealing with"
+              "id": "komunikasi, telekomunikasi",
+              "en": "communication"
+            },
+            {
+              "id": "pakan",
+              "en": "animal feed"
             },
             {
               "id": "istri",
               "en": "wife"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-389-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["housou", "tv", "rajio", "tsutaeru-v"],
+          "trains": "to-wa",
+          "meaning": {
+            "id": "Siaran adalah menyampaikan lewat TV atau radio.",
+            "en": "Broadcasting means sending things out over TV or radio."
+          },
+          "tokens": ["放送", "とは、", "テレビ", "や", "ラジオ", "で", "伝える", "ことです"],
+          "distractors": ["子供料金"],
+          "alternatives": [
+            ["放送", "とは、", "ラジオ", "で", "テレビ", "や", "伝える", "ことです"]
+          ],
+          "key": "palm-378-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["byoudou"],
+          "jp": "平等",
+          "choices": ["平等", "えさ", "すいぞくかん"],
+          "answer": 0,
+          "key": "palm-390-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tetsudoukan"],
+          "jp": "鉄道館",
+          "choices": [
+            {
+              "id": "museum kereta",
+              "en": "railway museum"
+            },
+            {
+              "id": "pakan",
+              "en": "animal feed"
             },
             {
               "id": "lumba-lumba",
@@ -2796,54 +2644,32 @@
             }
           ],
           "answer": 0,
-          "key": "palm-406-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["gen-in"],
-          "jp": "原因",
-          "choices": [
-            {
-              "id": "penyebab",
-              "en": "cause"
-            },
-            {
-              "id": "istri",
-              "en": "wife"
-            },
-            {
-              "id": "pakan",
-              "en": "animal feed"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-409-l03"
+          "key": "palm-392-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sekinin"],
+          "words": ["mochiageru"],
           "meaning": {
-            "id": "tanggung jawab",
-            "en": "responsibility"
+            "id": "mengangkat ke atas",
+            "en": "to lift up"
           },
-          "choices": ["責任", "妻", "共通"],
+          "choices": ["持ち上げる", "こおる", "分ける"],
           "answer": 0,
-          "key": "palm-410-l04"
+          "key": "palm-393-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kagaku", "this-n", "company", "susunde-iru"],
-          "trains": "ni-oite",
+          "words": ["kimi", "bangumi", "shutsuen", "odorokimashita"],
+          "trains": "to-wa",
           "meaning": {
-            "id": "Dalam sains, perusahaan ini maju.",
-            "en": "In science, this company is advanced."
+            "id": "Tak disangka kamu tampil di acara TV, aku kaget.",
+            "en": "To think you'd be on TV, I was surprised."
           },
-          "tokens": ["科学", "において、", "この", "会社", "は", "進んでいる"],
-          "distractors": ["内容"],
-          "key": "palm-397-l06"
+          "tokens": ["君", "が", "番組", "に", "出演", "するとは、", "おどろきました"],
+          "distractors": ["進む"],
+          "key": "palm-379-l06"
         }
       ],
       "sessions": [
@@ -2851,17 +2677,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-395-l06",
-            "palm-404-l03",
-            "palm-405-l04",
+            "palm-377-l06",
+            "palm-387-l03",
+            "palm-388-l04",
+            "palm-389-l02",
             "palm-write-b",
-            "palm-396-l06",
-            "palm-406-l02",
-            "palm-409-l03",
+            "palm-378-l06",
+            "palm-390-l02j",
+            "palm-392-l03",
             "palm-write-b2",
-            "palm-410-l04",
-            "palm-397-l06"
+            "palm-393-l04",
+            "palm-379-l06"
           ]
         }
       ]
@@ -2879,17 +2705,45 @@
           "kind": "write",
           "target": "kara-suru-to",
           "prompt": {
-            "id": "Katakan: dilihat dari tarif anaknya, museum kereta cocok untuk anak.",
-            "en": "Say: judging from the child fare, the railway museum suits kids."
+            "id": "Katakan: dilihat dari tarif anaknya, museum kereta untuk anak.",
+            "en": "Say: judging from the child fare, the railway museum is for kids."
           },
           "accept": [
-            "^(?:こどもりょうきん|子供料金)からすると(?:てつどうかん|鉄道館)は(?:こども|子ども|子供)むきです$"
+            "^(?:こどもりょうきん|子供料金)からすると(?:てつどうかん|鉄道館)は(?:こども|子ども|子供)むけです$"
           ],
-          "example": "子供料金からすると、鉄道館は子供むきです",
+          "example": "子供料金からすると、鉄道館は子供むけです",
           "words": ["kodomoryoukin", "tetsudoukan", "child"]
         },
         {
           "key": "rev-write-b",
+          "kind": "write",
+          "target": "ijou-wa",
+          "prompt": {
+            "id": "Katakan: kalau sudah memberi pakan, aturannya harus ditaati.",
+            "en": "Say: if you feed them, you have to follow the rules."
+          },
+          "accept": [
+            "^(?:えさ)を(?:あたえる|与える)いじょうは(?:るーる)を(?:まもる|守る)べきです$"
+          ],
+          "example": "えさを与えるいじょうは、ルールを守るべきです",
+          "words": ["esa", "ataeru", "rule-n", "keep-rule"]
+        },
+        {
+          "key": "rev-write-a2",
+          "kind": "write",
+          "target": "kara-suru-to",
+          "prompt": {
+            "id": "Katakan: dilihat dari isinya, acara ini untuk orang dewasa.",
+            "en": "Say: judging from the content, this show is for adults."
+          },
+          "accept": [
+            "^(?:ないよう|内容)からすると(?:この)(?:ばんぐみ|番組)は(?:おとな|大人)むけです$"
+          ],
+          "example": "内容からすると、この番組は大人むけです",
+          "words": ["naiyou", "this-n", "bangumi", "adult"]
+        },
+        {
+          "key": "rev-write-b2",
           "kind": "write",
           "target": "ijou-wa",
           "prompt": {
@@ -2901,120 +2755,6 @@
           "words": ["tsuma", "promise-n", "keep-rule"]
         },
         {
-          "key": "rev-write-a2",
-          "kind": "write",
-          "target": "kara-suru-to",
-          "prompt": {
-            "id": "Katakan: dilihat dari isinya, acara ini untuk orang dewasa.",
-            "en": "Say: judging from the content, this show is for adults."
-          },
-          "accept": [
-            "^(?:ないよう|内容)からすると(?:この)(?:ばんぐみ|番組)は(?:おとな|大人)むきです$"
-          ],
-          "example": "内容からすると、この番組は大人むきです",
-          "words": ["naiyou", "this-n", "bangumi", "adult"]
-        },
-        {
-          "key": "rev-write-b2",
-          "kind": "write",
-          "target": "ijou-wa",
-          "prompt": {
-            "id": "Katakan: karena memelihara lumba-lumba, harus bertanggung jawab.",
-            "en": "Say: now that you raise dolphins, you must take responsibility."
-          },
-          "accept": [
-            "^(?:いるか)を(?:そだてる|育てる)いじょうは(?:せきにん|責任)を(?:もつ|持つ)べきです$"
-          ],
-          "example": "イルカを育てるいじょうは、責任を持つべきです",
-          "words": ["iruka", "sodateru", "sekinin", "hold-v"]
-        },
-        {
-          "key": "rev-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ijou-wa",
-              "words": ["iruka", "sodateru", "sekinin", "hold-v"],
-              "jp": "イルカを育てるいじょうは、責任を持つべきです",
-              "meaning": {
-                "id": "Karena memelihara lumba-lumba, harus bertanggung jawab.",
-                "en": "Now that you raise dolphins, you must take responsibility."
-              }
-            },
-            {
-              "pattern": "kara-suru-to",
-              "words": ["futari", "story-n", "kyoutsuu", "hobby"],
-              "jp": "二人の話からすると、共通のしゅみがあるようです",
-              "meaning": {
-                "id": "Dari obrolan mereka berdua, sepertinya punya hobi yang sama.",
-                "en": "From how the two talk, they seem to share a hobby."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ijou-wa",
-                "words": ["iruka", "sodateru", "sekinin", "hold-v"],
-                "jp": "イルカを育てるいじょうは、責任を持つべきです",
-                "meaning": {
-                  "id": "Karena memelihara lumba-lumba, harus bertanggung jawab.",
-                  "en": "Now that you raise dolphins, you must take responsibility."
-                }
-              },
-              {
-                "pattern": "kara-suru-to",
-                "words": ["futari", "story-n", "kyoutsuu", "hobby"],
-                "jp": "二人の話からすると、共通のしゅみがあるようです",
-                "meaning": {
-                  "id": "Dari obrolan mereka berdua, sepertinya punya hobi yang sama.",
-                  "en": "From how the two talk, they seem to share a hobby."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "kara-suru-to",
-                "words": ["naiyou", "this-n", "bangumi", "adult"],
-                "jp": "内容からすると、この番組は大人むきです",
-                "meaning": {
-                  "id": "Dilihat dari isinya, acara ini untuk orang dewasa.",
-                  "en": "Judging from the content, this show is for adults."
-                }
-              },
-              {
-                "pattern": "kara-suru-to",
-                "words": ["futari", "story-n", "kyoutsuu", "hobby"],
-                "jp": "二人の話からすると、共通のしゅみがあるようです",
-                "meaning": {
-                  "id": "Dari obrolan mereka berdua, sepertinya punya hobi yang sama.",
-                  "en": "From how the two talk, they seem to share a hobby."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ijou-wa",
-                "words": ["esa", "ataeru", "rule-n", "keep-rule"],
-                "jp": "えさを与えるいじょうは、ルールを守るべきです",
-                "meaning": {
-                  "id": "Kalau sudah memberi pakan, aturannya harus ditaati.",
-                  "en": "If you feed them, you have to follow the rules."
-                }
-              },
-              {
-                "pattern": "ijou-wa",
-                "words": ["iruka", "sodateru", "sekinin", "hold-v"],
-                "jp": "イルカを育てるいじょうは、責任を持つべきです",
-                "meaning": {
-                  "id": "Karena memelihara lumba-lumba, harus bertanggung jawab.",
-                  "en": "Now that you raise dolphins, you must take responsibility."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-match-1",
           "kind": "match",
           "words": ["kodomoryoukin", "naiyou", "kyoutsuu", "byoudou"]
@@ -3022,98 +2762,90 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["suizokukan", "iruka", "sodateru", "esa"]
+          "words": ["mottomo", "susumu", "kuwaeru", "suizokukan"]
         },
         {
           "key": "rev-match-3",
           "kind": "match",
-          "words": ["ataeru", "tsuma", "tsukamaeru"]
+          "words": ["iruka", "sodateru", "esa", "ataeru"]
+        },
+        {
+          "key": "rev-match-4",
+          "kind": "match",
+          "words": ["tsuma", "tsukamaeru", "kooru"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["omoikonde-imashita"],
+          "words": ["handan"],
           "meaning": {
-            "id": "yakin keliru",
-            "en": "was convinced"
+            "id": "penilaian",
+            "en": "judgment"
           },
-          "choices": ["思い込んでいました", "変わりました", "調べました"],
+          "choices": ["判断", "えさ", "最も"],
           "answer": 0,
-          "key": "review-428-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["futari", "story-n", "kyoutsuu", "hobby"],
-          "trains": "kara-suru-to",
-          "meaning": {
-            "id": "Dari obrolan mereka berdua, sepertinya punya hobi yang sama.",
-            "en": "From how the two talk, they seem to share a hobby."
-          },
-          "tokens": ["二人", "の", "話", "からすると、", "共通", "の", "しゅみ", "があるようです"],
-          "distractors": ["えさ"],
-          "key": "review-435-l06"
+          "key": "review-413-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["gen-in"],
-          "jp": "原因",
+          "words": ["kankei"],
+          "jp": "関係",
           "choices": [
             {
-              "id": "penyebab",
-              "en": "cause"
-            },
-            {
-              "id": "istri",
-              "en": "wife"
+              "id": "hubungan",
+              "en": "relation"
             },
             {
               "id": "pakan",
               "en": "animal feed"
+            },
+            {
+              "id": "paling, paling utama",
+              "en": "most, extremely"
             }
           ],
           "answer": 0,
-          "key": "review-430-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tobikomimashita"],
-          "meaning": {
-            "id": "melompat masuk",
-            "en": "jumped in"
-          },
-          "choices": ["飛び込みました", "おどろきました", "変わりました"],
-          "answer": 0,
-          "key": "review-432-l04"
+          "key": "review-415-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["koujou", "work-v", "rule-n", "shirabemashita"],
-          "trains": "ni-atatte",
+          "words": ["this-n", "shoes", "long", "sanpo-n"],
+          "trains": "muki",
           "meaning": {
-            "id": "Menjelang kerja di pabrik, saya mencari tahu aturannya.",
-            "en": "Before working at the factory, I looked up the rules."
+            "id": "Sepatu ini cocok untuk jalan-jalan jauh.",
+            "en": "These shoes are suited for long walks."
           },
-          "tokens": ["工場", "で", "働く", "にあたって、", "ルール", "を", "調べました"],
-          "distractors": ["イルカ"],
-          "key": "review-439-l06"
+          "tokens": ["この", "靴", "は", "長い", "散歩", "むきです"],
+          "distractors": ["内容"],
+          "key": "review-420-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["youbou"],
-          "jp": "要望",
+          "type": "L04",
+          "words": ["taisho"],
+          "meaning": {
+            "id": "penanganan",
+            "en": "dealing with"
+          },
+          "choices": ["対処", "えさ", "イルカ"],
+          "answer": 0,
+          "key": "review-417-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tetsudoukan"],
+          "jp": "鉄道館",
           "choices": [
             {
-              "id": "permintaan",
-              "en": "request"
+              "id": "museum kereta",
+              "en": "railway museum"
             },
             {
-              "id": "istri",
-              "en": "wife"
+              "id": "pakan",
+              "en": "animal feed"
             },
             {
               "id": "lumba-lumba",
@@ -3121,7 +2853,20 @@
             }
           ],
           "answer": 0,
-          "key": "review-429-l03"
+          "key": "review-419-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["butai", "shutsuen", "person", "stand-v", "place-n"],
+          "trains": "to-wa",
+          "meaning": {
+            "id": "Panggung adalah tempat orang yang tampil berdiri.",
+            "en": "A stage is where performers stand."
+          },
+          "tokens": ["舞台", "とは、", "出演", "する", "人", "が", "立つ", "所", "のことです"],
+          "distractors": ["内容"],
+          "key": "review-424-l06"
         }
       ],
       "sessions": [
@@ -3129,19 +2874,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-listen",
             "rev-match-1",
-            "review-428-l04",
-            "review-435-l06",
+            "review-413-l04",
+            "review-415-l02",
+            "review-420-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-430-l02",
-            "review-432-l04",
+            "review-417-l04",
+            "review-419-l02",
             "rev-write-a2",
-            "review-439-l06",
             "rev-match-3",
             "rev-write-b2",
-            "review-429-l03"
+            "rev-match-4",
+            "review-424-l06"
           ]
         }
       ]

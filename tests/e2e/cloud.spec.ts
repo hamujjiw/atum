@@ -829,7 +829,7 @@ test('akun: masuk dengan Google mengunggah progres tamu ke akun baru', async ({ 
   await page.getByRole('radio', { name: /^Lincah/ }).click()
   await button(page, /^Adopsi /).click()
   await page.goto('/masuk?mode=masuk&dari=%2Fpengaturan')
-  await expect(page.getByText(/Progresmu disimpan di akun/)).toBeVisible()
+  await expect(page.getByText(/Progres tersimpan di akunmu/)).toBeVisible()
   await button(page, 'Lanjut dengan Google').click()
   // Tamu ini belum selesai onboarding, jadi penjaga rute mengarahkan ke sana dulu.
   await expect(page).toHaveURL(/\/onboarding/)

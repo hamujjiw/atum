@@ -123,7 +123,7 @@ test.describe('layar jari selesai: koban harian', () => {
     await expect(page.getByText('+2 koban')).toBeVisible()
     await expect(page.getByText('15/15 koban hari ini')).toBeVisible()
     await expect(page.getByText('Koban hari ini sudah penuh')).toBeVisible()
-    await expect(page.getByText(/Ulangan unit dan ujian tetap memberi koban/)).toBeVisible()
+    await expect(page.getByText(/Ulangan Paw dan ujian tetap memberi koban/)).toBeVisible()
     await fitsEverywhere(page, 'sisa jatah')
   })
 
@@ -277,10 +277,10 @@ test('Toko: baris koban harian dan kartu migrasi sekali untuk pengguna lama', as
   })
   await page.goto('/lemari?tab=toko')
   await expect(page.getByText('Hari ini: 9 dari 15 koban harian')).toBeVisible()
-  await expect(page.getByText(/Koban sekarang didapat dari pelajaran baru/)).toBeVisible()
+  await expect(page.getByText(/Koban didapat dari pelajaran, ulangan Paw/)).toBeVisible()
   await button(page, 'Oke').click()
   await page.reload()
-  await expect(page.getByText(/Koban sekarang didapat/)).toHaveCount(0)
+  await expect(page.getByText(/Koban didapat dari pelajaran/)).toHaveCount(0)
   // Hari lain dianggap 0.
   await page.evaluate(() => {
     const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')

@@ -32,7 +32,11 @@ export const t = {
     heading: 'Temani atum tumbuh',
     body: 'Dukunganmu bantu hadirkan materi baru.',
     freeBadge: '100% gratis · tanpa iklan',
-    purposes: ['Server & suara asli Jepang', 'Buku Paw PDF cetak gratis', 'Pengembangan JLPT N1'],
+    purposes: [
+      'Server & suara asli Jepang',
+      'Buku Paw PDF cetak gratis',
+      'Pengembangan JLPT N2 & N1',
+    ],
     action: 'Feed lewat Saweria',
     optional: 'Sukarela. Belajar tetap gratis.',
     promptTitle: 'Suka belajar bareng atum?',
@@ -261,7 +265,7 @@ export const t = {
   },
 
   focus: {
-    reasons: { budaya: 'Budaya', kerja: 'Kerja', studi: 'Studi', penasaran: 'Wisata' },
+    reasons: { budaya: 'Budaya', kerja: 'Kerja', studi: 'Studi', penasaran: 'Penasaran' },
     settingTitle: 'Tujuan belajar',
   },
 
@@ -853,11 +857,11 @@ export const t = {
     dailyRow: (n: number, cap: number) => `Hari ini: ${n} dari ${cap} koban harian`,
     /** Satu kalimat di ringkasan sesi saat jatah harian terpotong. */
     capped:
-      'Koban harian sudah penuh. Besok dapat lagi, ulangan unit dan ujian tetap memberi koban.',
+      'Koban harian sudah penuh. Besok dapat lagi, ulangan Paw dan ujian tetap memberi koban.',
     fullHead: 'Koban hari ini sudah penuh',
-    full: 'Besok dapat lagi. Ulangan unit dan ujian tetap memberi koban.',
+    full: 'Besok dapat lagi. Ulangan Paw dan ujian tetap memberi koban.',
     /** Kartu sekali di Toko untuk pengguna lama. */
-    migrateNotice: 'Koban didapat dari pelajaran, ulangan unit, ujian, dan target harian.',
+    migrateNotice: 'Koban didapat dari pelajaran, ulangan Paw, ujian, dan target harian.',
   },
 
   romajiNotice: {
@@ -1099,7 +1103,7 @@ export const t = {
     testLocked: 'Selesaikan keempat pelajaran dulu',
     examLocked: 'Selesaikan semua unit di tahap ini dulu',
     kanaTitle: 'Belajar hiragana di tab Huruf',
-    catOnMap: 'Kucingmu menunggu di samping ulangan unit',
+    catOnMap: 'Kucingmu menunggu di samping ulangan Paw',
     loadFailed: 'Ada yang tidak beres. Coba lagi ya.',
     loadingLabel: 'Memuat beranda',
     loadingWalk: 'Kucingmu lagi jalan ke petamu',
@@ -1632,9 +1636,9 @@ export const t = {
       earned: 'Pelajaran pertamamu selesai!',
     },
     'unit-pertama': {
-      name: 'Unit Pertama',
-      requirement: 'Lulus ulangan unit pertama',
-      earned: 'Kamu lulus ulangan unit pertama!',
+      name: 'Paw Pertama',
+      requirement: 'Lulus ulangan Paw pertama',
+      earned: 'Kamu lulus ulangan Paw pertama!',
     },
     'streak-7': {
       name: 'Seminggu Penuh',
@@ -1733,8 +1737,8 @@ export const t = {
     },
     'warga-hiroshima': {
       name: 'Warga Hiroshima',
-      requirement: 'Lulus Ujian Tahap 1 Hiroshima',
-      earned: 'Kamu lulus Ujian Tahap 1 Hiroshima!',
+      requirement: 'Lencana lama: tiba di Hiroshima',
+      earned: 'Kamu sudah tiba di Hiroshima!',
     },
     'warga-okayama': {
       name: 'Warga Okayama',
@@ -2070,7 +2074,7 @@ export const t = {
       },
       mulaiHiroshima: {
         name: 'Mulai Hiroshima',
-        detail: '18 Paw Fukuoka & tiket Hiroshima selesai, siap mulai Paw 19 di Hiroshima',
+        detail: '24 Paw Fukuoka & tiket Hiroshima selesai, siap mulai Paw 25 di Hiroshima',
       },
       tamatHiroshima: {
         name: 'Tamat Hiroshima',
@@ -2083,7 +2087,7 @@ export const t = {
       tamatOkayama: {
         name: 'Tamat Okayama',
         detail:
-          '60 Paw selesai, 196 Kanji (Fukuoka–Okayama), semua surat Okayama, & siap menuju Kobe',
+          '72 Paw selesai, 196 Kanji (Fukuoka sampai Okayama), semua surat Okayama, & siap menuju Kobe',
       },
       siapPaw: {
         name: 'Siap Paw terbaru',
@@ -2162,7 +2166,7 @@ export const t = {
     freeBody: 'Semua materi dapat dipelajari gratis, tanpa langganan atau pembelian koban.',
     releaseTitle: 'Isi versi ini',
     release: [
-      '60 Paw di Fukuoka, Hiroshima, dan Okayama, beserta ulangan dan ujian.',
+      '168 Paw di 7 kota (JLPT N5 sampai N3), beserta ulangan dan ujian.',
       'Hiragana, katakana, kanji, dan koleksi kata yang mengikuti progres belajar.',
       'Obrolan kucing, cerita, surat Tegami, serta rekaman suara bahasa Jepang.',
       'Akun untuk melanjutkan progres di perangkat lain, tema terang dan gelap, serta dua bahasa antarmuka.',
@@ -2411,7 +2415,7 @@ export const t = {
     due: (count: number) => `${count} kata nunggu diulang. Gas!`,
     reviewGreeting: 'Ulang sebentar, aku temani.',
     nothingDue: 'Belum ada yang perlu diulang. Coba latihan pilihan?',
-    words: (count: number) => `${count} kata sudah kamu kumpulkan.`,
+    words: (count: number) => `${formatNumber(count)} kata sudah kamu kumpulkan.`,
   },
   invite: {
     mistakes: (count: number) =>
@@ -2463,7 +2467,7 @@ export const t = {
       wrong: 'Salah',
       combo: 'Kombo',
     },
-    comboTitle: 'Animasi Kombo Gaya Duolingo',
+    comboTitle: 'Animasi Kombo Beruntun',
     comboBody:
       'Uji bilah kemajuan glossy + percikan ujung bar (hijau 1–4, oranye-emas 5–9, emas berkilau 10+) serta perayaan lompatan kucing atum.',
     comboStepBtn: '+1 Benar',

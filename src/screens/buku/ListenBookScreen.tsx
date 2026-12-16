@@ -2,7 +2,6 @@ import { useEffect, useMemo } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { Button, Icon, IconButton, Jp } from '@/components/ui'
 import { bukuPawManifestById, type BukuPawVocabItem } from '@/domain/bukuPaw'
-import { useHomeLearningOpen } from '@/hooks/useAdmin'
 import { audioService } from '@/services'
 import { localeService, type Locale } from '@/services/local/localeService'
 import { t as enStrings } from '@/strings/en'
@@ -19,8 +18,6 @@ export function ListenBookScreen() {
   const { pawId } = useParams()
   const { hash } = useLocation()
   const entry = bukuPawManifestById(pawId)
-  // Buku Paw sedang dikunci (RequireHomeLearning), jadi tombol Semua buku hanya untuk admin dan mode demo.
-  const booksOpen = useHomeLearningOpen()
   const locale: Locale = localeService.explicitLocale === 'en' ? 'en' : 'id'
   const copy = locale === 'en' ? enStrings.bukuPaw : idStrings.bukuPaw
 
@@ -64,11 +61,9 @@ export function ListenBookScreen() {
         <h1 className={styles.missingTitle}>{copy.listenMissingTitle}</h1>
         <p className={styles.missingBody}>{copy.listenMissingBody}</p>
         <div className={styles.missingActions}>
-          {booksOpen && (
-            <Link to="/buku-paw" className={styles.linkReset}>
-              <Button variant="secondary">{copy.allBooks}</Button>
-            </Link>
-          )}
+          <Link to="/buku-paw" className={styles.linkReset}>
+            <Button variant="secondary">{copy.allBooks}</Button>
+          </Link>
           <Link to="/" className={styles.linkReset}>
             <Button>{copy.openApp}</Button>
           </Link>
@@ -195,11 +190,9 @@ export function ListenBookScreen() {
         </section>
 
         <footer className={styles.footer}>
-          {booksOpen && (
-            <Link to="/buku-paw" className={styles.linkReset}>
-              <Button variant="secondary">{copy.allBooks}</Button>
-            </Link>
-          )}
+          <Link to="/buku-paw" className={styles.linkReset}>
+            <Button variant="secondary">{copy.allBooks}</Button>
+          </Link>
           <Link to="/" className={styles.linkReset}>
             <Button>{copy.openApp}</Button>
           </Link>

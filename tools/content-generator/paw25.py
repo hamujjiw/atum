@@ -12,7 +12,7 @@ WORDS = [
     word('magazine', 'ざっし', 'majalah', 'magazine', '雑誌'),
     word('manga', 'まんが', 'komik manga', 'manga', '漫画'),
     word('bookstore', 'ほんや', 'toko buku', 'bookstore', '本屋'),
-    word('email', 'メール', 'surel, email', 'email'),
+    word('email', 'メール', 'email', 'email'),
     word('fall-v', 'ふる', 'turun (hujan/salju)', 'to fall (rain/snow)', '降る'),
     word('know-v', 'しる', 'mengetahui, mengenal', 'to know', '知る'),
     word('glasses', 'めがね', 'kacamata', 'glasses', '眼鏡', 'メガネ'),
@@ -31,7 +31,7 @@ WORDS = [
     form('not-know', 'しりません', 'tidak tahu', 'do not know', '知りません'),
     form('hold-te-imasu', 'もっています', 'punya, sedang membawa', 'has, is holding', '持っています'),
     form('wear-te-imasu', 'きています', 'sedang memakai (baju)', 'is wearing (clothes)', '着ています'),
-    form('glasses-te-imasu', 'かけています', 'sedang memakai (kacamata)', 'is wearing (glasses)'),
+    form('glasses-te-imasu', 'かけています', 'memakai kacamata (keadaan)', 'is wearing (glasses)'),
     form('marry-te-imasu', 'けっこんしています', 'sudah menikah', 'is married', '結婚しています'),
 ]
 
@@ -84,9 +84,9 @@ HAVE_DICT = L('{japanese-lang}の{dictionary}を{hold-te-imasu}', 'Saya punya ka
               'I have a Japanese dictionary.', 'te-state')
 HAVE_UMBRELLA = L('{umbrella}を{hold-te-imasu}', 'Saya sedang membawa payung.',
                   'I have an umbrella with me.', 'te-state')
-WEAR_SHIRT = L('{friend}は{white-a}{shirt}を{wear-te-imasu}', 'Teman saya sedang memakai kemeja putih.',
+WEAR_SHIRT = L('{friend}は{white-a}{shirt}を{wear-te-imasu}', 'Teman saya memakai kemeja putih.',
                'My friend is wearing a white shirt.', 'te-state')
-WEAR_GLASSES = L('{teacher}は{glasses}を{glasses-te-imasu}', 'Guru sedang memakai kacamata.',
+WEAR_GLASSES = L('{teacher}は{glasses}を{glasses-te-imasu}', 'Guru memakai kacamata.',
                  'The teacher is wearing glasses.', 'te-state')
 BROTHER_MARRIED = L('{older-brother}は{marry-te-imasu}', 'Kakak laki-laki saya sudah menikah.',
                     'My older brother is married.', 'te-state')
@@ -142,7 +142,7 @@ PAW25 = P.build([
         P.write('state-live-guided', 'te-state', '[{self}は]{this-n}{town}に{live-te-imasu}',
                 'Bilang kamu tinggal di kota ini.', 'Say you live in this town.'),
         P.write('state-glasses-guided', 'te-state', '{teacher}は{glasses}を{glasses-te-imasu}',
-                'Bilang guru sedang memakai kacamata.', 'Say the teacher is wearing glasses.'),
+                'Bilang guru memakai kacamata.', 'Say the teacher is wearing glasses.'),
         match('state1-words', GROUPS['state1']),
         match('state2-words', GROUPS['state2']),
     ]),
@@ -175,7 +175,7 @@ PAW25 = P.build([
         P.write('palm-prog', 'te-imasu', '{station}の{front}で{wait-te-imasu}',
                 'Bilang kamu sedang menunggu di depan stasiun.', 'Say you are waiting in front of the station.'),
         P.write('palm-state', 'te-state', '{friend}は{white-a}{shirt}を{wear-te-imasu}',
-                'Bilang temanmu sedang memakai kemeja putih.', 'Say your friend is wearing a white shirt.'),
+                'Bilang temanmu memakai kemeja putih.', 'Say your friend is wearing a white shirt.'),
         P.write('palm-know', 'shitte', '{that-n}{bookstore}を{know-te-imasu}か',
                 'Tanya apakah dia tahu toko buku itu.', 'Ask if they know that bookstore.'),
         understand('palm-listen', 'listen', [ASK_KNOW_SHOP, NO_DONT_KNOW],

@@ -335,13 +335,13 @@ meeru = word('meeru', 'メール')
 tegami = word('tegami', 'てがみ')
 
 PASOKON_TSUKAU = S('毎日パソコンをつかいます。', 'Setiap hari saya memakai komputer.', 'I use a computer every day.')
-MEERU_KAKU = S('ともだちにメールを書きます。', 'Saya menulis surel ke teman.', "I'm writing an email to a friend.")
+MEERU_KAKU = S('ともだちにメールを書きます。', 'Saya menulis email ke teman.', "I'm writing an email to a friend.")
 TEGAMI_KAKU = S('ははにてがみを書きました。', 'Saya menulis surat untuk ibu.', 'I wrote a letter to my mom.')
 PASOKON_DEKIRU = S('パソコンができますか。', 'Apakah kamu bisa pakai komputer?', 'Can you use a computer?')
-MEERU_YOMU = S('あさ、メールを読みます。', 'Pagi hari saya membaca surel.', 'I read my email in the morning.')
+MEERU_YOMU = S('あさ、メールを読みます。', 'Pagi hari saya membaca email.', 'I read my email in the morning.')
 TEGAMI_SUKI = S('てがみを書くことが好きです。', 'Saya suka menulis surat.', 'I like writing letters.')
 PASOKON_ATARASHII = S('新しいパソコンがほしいです。', 'Saya ingin komputer baru.', 'I want a new computer.', [HOSHII])
-MEERU_ARIGATOU = S('メール、ありがとうございました。', 'Terima kasih atas surelnya.', 'Thank you for the email.')
+MEERU_ARIGATOU = S('メール、ありがとうございました。', 'Terima kasih atas emailnya.', 'Thank you for the email.')
 
 okuru = verb('okurimasu', 'おくる', 'おくる', 'u')
 
@@ -351,14 +351,14 @@ TABERU_MAE = S('食べるまえに、手をあらってください。', 'Sebelu
 NERU_MAE_Q = S('ねるまえに、何をしますか。', 'Sebelum tidur, kamu ngapain?', 'What do you do before bed?', [MAENI])
 KURU_MAE = S('日本へ来るまえに、にほんごをならいました。', 'Sebelum datang ke Jepang, saya belajar bahasa Jepang.',
              'I learned Japanese before coming to Japan.', [MAENI])
-MEERU_OKURU = S('あとでメールをおくります。', 'Nanti saya kirim surel.', "I'll send you an email later.")
+MEERU_OKURU = S('あとでメールをおくります。', 'Nanti saya kirim email.', "I'll send you an email later.")
 DERU_MAE = S('うちへ帰るまえに、電話してください。', 'Sebelum pulang, tolong telepon.', 'Please call before you go home.',
              [MAENI, TE_KUDASAI])
 TEGAMI_OKURU = S('インドネシアへてがみをおくりました。', 'Saya mengirim surat ke Indonesia.', 'I sent a letter to Indonesia.')
 
 T_BEFORE_BED = R('Teman barumu bertanya. Sebelum tidur kamu membaca buku:', 'Your new friend asks. You read before bed:',
                  NERU_MAE_Q, NERU_MAE, [MEERU_YOMU, TABERU_MAE])
-T_SEND_LATER = SC('Temanmu minta fotomu dari Miyajima. Kamu bilang nanti kamu kirim lewat surel ...',
+T_SEND_LATER = SC('Temanmu minta fotomu dari Miyajima. Kamu bilang nanti kamu kirim lewat email ...',
                   'Your friend wants your photos from Miyajima. You say you will email them later ...',
                   MEERU_OKURU, [TEGAMI_OKURU, MEERU_KAKU])
 T_LETTER = R('Ibumu bertanya lewat telepon apa yang kamu lakukan kemarin. Kamu menulis surat untuknya:',

@@ -15,8 +15,8 @@ BOOK = Book(
         fill('明日晴れるといいですね', '晴れる', lead='Lengkapi:', hint='cerah'),
     ],
     vocab=[
-        ('Kehidupan baru di Osaka', ['umeda', 'shinseikatsu', 'hikkoshita', 'naratta']),
-        ('Aturan di stasiun dan kantor', ['tabako', 'suwanai', 'shain', 'seifuku']),
+        ('Kehidupan baru di Osaka', ['umeda', 'shinseikatsu', 'hikkoshita', 'naratta', 'nyuusha', 'rirekisho']),
+        ('Aturan di stasiun dan kantor', ['tabako', 'suwanai', 'shain', 'seifuku', 'shukkin', 'kinmu']),
     ],
     trace=['umeda', 'seifuku'],
     spell=['shain', 'tabako'],
@@ -25,15 +25,15 @@ BOOK = Book(
             'ta-bakari',
             'V(た)ばかり: baru saja terjadi',
             'V(た) + ばかりです',
-            examples=['うめだの駅に着いたばかりです'],
+            examples=['おおさかに引っ越したばかりです', 'うめだ駅に着いたばかりです'],
             body='Pakai *V(た)ばかりです* saat pembicara merasa suatu peristiwa baru saja berlangsung, baik baru beberapa menit lalu maupun beberapa minggu lalu. Tempelkan langsung *ばかりです* di belakang kata kerja bentuk *た* seperti *着いた* atau *始まった*.',
             tips=[
                 'Jangan pakai bentuk kamus atau bentuk ます sebelum ばかり: pakai 着いたばかりです, bukan ✗{着くばかりです} atau ✗{着きましたばかりです}.',
             ],
             exercise=[
-                fill('うめだの駅に着いたばかりです', 'ばかり', hint='baru saja'),
-                order('うめだの駅に着いたばかりです', ['うめだの駅', 'に', '着いた', 'ばかりです']),
-                write('Tulis: "Kehidupan baru saya baru saja dimulai."', 'しんせいかつは始まったばかりです'),
+                fill('おおさかに引っ越したばかりです', 'ばかり', hint='baru saja'),
+                order('おおさかに引っ越したばかりです', ['おおさかに', '引っ越した', 'ばかりです']),
+                write('Tulis: "Kehidupan baru saya baru saja dimulai."', 'しんせいかつが始まったばかりです'),
             ],
         ),
         Pattern(
@@ -60,18 +60,18 @@ BOOK = Book(
         '意': [('意味', 'いみ', 'arti, makna')],
     },
     dialog={
-        'title': 'Hari pertama di Umeda',
-        'intro': 'Rina baru turun di Stasiun Umeda dan mendapat penjelasan singkat dari Tanaka tentang aturan tempat tinggal serta kantor barunya di Osaka.',
+        'title': 'Hari pertama di Osaka',
+        'intro': 'Rina baru saja pindah ke Osaka dan mendapat penjelasan singkat dari Tanaka tentang aturan kantor dan apartemen barunya.',
         'lines': [
-            ('Rina', 'うめだの駅に着いたばかりです'),
-            ('Tanaka', '駅でたばこをすわないことになっています'),
-            ('Tanaka', '部屋でたばこをすわないことになっています'),
+            ('Rina', 'おおさかに引っ越したばかりです'),
+            ('Tanaka', 'そうなんですか'),
             ('Tanaka', '社員はせいふくを着ることになっています'),
-            ('Rina', 'また会えるといいですね'),
+            ('Rina', 'しんせいかつが始まったばかりです'),
+            ('Tanaka', 'ごみは朝出すことになっています'),
         ],
         'questions': [
-            ask('Rina baru saja tiba di mana?', 'Di Stasiun Umeda (うめだの駅).'),
-            ask('Dua aturan apa yang disampaikan Tanaka kepada Rina?', 'Tidak boleh merokok di stasiun dan kamar, serta karyawan wajib memakai seragam.'),
+            ask('Dua hal apa yang baru saja terjadi pada Rina dengan pola 〜ばかりです?', 'Baru saja pindah ke Osaka (おおさかに引っ越したばかりです) dan kehidupan barunya baru saja dimulai (しんせいかつが始まったばかりです).'),
+            ask('Dua aturan apa yang disampaikan Tanaka kepada Rina?', 'Karyawan wajib memakai seragam, dan sampah harus dibuang pagi hari.'),
         ],
     },
     culture=[
@@ -85,8 +85,8 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('うめだの駅に着いたばかりです'),
-        read('部屋でたばこをすわないことになっています'),
+        read('おおさかに引っ越したばかりです'),
+        read('ごみは朝出すことになっています'),
         write('Tulis: "Karyawan wajib memakai seragam."', '社員はせいふくを着ることになっています'),
         kanji_write(('おなじ', '同じ'), ('かいしゃ', '会社'), ('てんいん', '店員'), ('もんだい', '問題'), ('いみ', '意味')),
     ],

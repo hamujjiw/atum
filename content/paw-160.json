@@ -53,6 +53,33 @@
       "spellings": ["議論"]
     },
     {
+      "key": "tsunagu",
+      "jp": "つなぐ",
+      "meaning": {
+        "id": "menghubungkan, menyambung",
+        "en": "to connect"
+      },
+      "spellings": ["繋ぐ"]
+    },
+    {
+      "key": "chijimeru",
+      "jp": "ちぢめる",
+      "meaning": {
+        "id": "memperpendek, mengecilkan",
+        "en": "to shorten, shrink"
+      },
+      "spellings": ["縮める"]
+    },
+    {
+      "key": "tsuushin",
+      "jp": "つうしん",
+      "meaning": {
+        "id": "komunikasi, telekomunikasi",
+        "en": "communication"
+      },
+      "spellings": ["通信"]
+    },
+    {
       "key": "tetsudoukan",
       "jp": "てつどうかん",
       "meaning": {
@@ -79,6 +106,41 @@
         "en": "relation"
       },
       "spellings": ["関係"]
+    },
+    {
+      "key": "tadashi",
+      "jp": "ただし",
+      "meaning": {
+        "id": "namun dengan catatan",
+        "en": "provided that, however"
+      }
+    },
+    {
+      "key": "nozoku",
+      "jp": "のぞく",
+      "meaning": {
+        "id": "mengecualikan",
+        "en": "to exclude, remove"
+      },
+      "spellings": ["除く"]
+    },
+    {
+      "key": "fukumeru",
+      "jp": "ふくめる",
+      "meaning": {
+        "id": "memasukkan, menyertakan",
+        "en": "to include"
+      },
+      "spellings": ["含める"]
+    },
+    {
+      "key": "wakeru",
+      "jp": "わける",
+      "meaning": {
+        "id": "membagi, memisahkan",
+        "en": "to divide, share"
+      },
+      "spellings": ["分ける"]
     }
   ],
   "carriers": [
@@ -144,6 +206,9 @@
           "words": ["kawari", "giron"]
         },
         {
+          "words": ["tsunagu", "chijimeru", "tsuushin"]
+        },
+        {
           "pattern": "tsutsu-aru",
           "title": "V(ます)つつある",
           "body": {
@@ -207,7 +272,7 @@
           "target": "tsutsu-aru",
           "prompt": {
             "id": "Katakan: kota Nagoya sedang terus berubah.",
-            "en": "Say: nagoya is in the middle of changing."
+            "en": "Say: Nagoya is in the middle of changing."
           },
           "accept": ["^(?:なごや|名古屋)の(?:まち|町)は(?:かわり|変わり)つつあります$"],
           "example": "名古屋の町は変わりつつあります",
@@ -216,7 +281,7 @@
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["rinia", "mirai", "susumi", "kawari", "giron"]
+          "words": ["rinia", "mirai", "susumi", "kawari"]
         },
         {
           "kind": "drill",
@@ -233,8 +298,8 @@
               "en": "future"
             },
             {
-              "id": "absen",
-              "en": "absence"
+              "id": "penilaian",
+              "en": "judgment"
             }
           ],
           "answer": 0,
@@ -255,8 +320,8 @@
               "en": "maglev train"
             },
             {
-              "id": "penanganan",
-              "en": "dealing with"
+              "id": "penyebab",
+              "en": "cause"
             }
           ],
           "answer": 0,
@@ -282,12 +347,12 @@
               "en": "future"
             },
             {
-              "id": "absen",
-              "en": "absence"
+              "id": "penilaian",
+              "en": "judgment"
             }
           ],
           "answer": 0,
-          "key": "one-13-l03"
+          "key": "one-14-l03"
         },
         {
           "kind": "drill",
@@ -297,24 +362,24 @@
             "id": "kereta maglev",
             "en": "maglev train"
           },
-          "choices": ["リニア", "未来", "欠席"],
+          "choices": ["リニア", "未来", "判断"],
           "answer": 0,
           "key": "one-02-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["aichiken", "car", "yushutsu", "most"],
-          "trains": "ni-oite",
+          "words": ["train", "tobikomimashita"],
+          "trains": "komu",
           "meaning": {
-            "id": "Aichi nomor satu dalam ekspor mobil.",
-            "en": "Aichi is number one in car exports."
+            "id": "Saya melompat masuk ke kereta.",
+            "en": "I jumped onto the train."
           },
-          "before": "愛知県は車の輸出",
-          "after": "一番です",
-          "choices": ["において", "にそって", "にくらべて"],
+          "before": "電車に飛び",
+          "after": "",
+          "choices": ["こみました", "はずでした", "ようでした"],
           "answer": 0,
-          "key": "one-08-l09"
+          "key": "one-13-l09"
         },
         {
           "kind": "drill",
@@ -324,9 +389,24 @@
             "id": "masa depan",
             "en": "future"
           },
-          "choices": ["未来", "リニア", "対処"],
+          "choices": ["未来", "リニア", "原因"],
           "answer": 0,
           "key": "one-04-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["isogashikute", "travel"],
+          "trains": "dokoro-dewa-nai",
+          "meaning": {
+            "id": "Saking sibuknya, bukan saatnya liburan.",
+            "en": "I'm so busy, travel is out of the question."
+          },
+          "before": "忙しくて、旅行",
+          "after": "ではありません",
+          "choices": ["どころ", "ばかり", "ついで"],
+          "answer": 0,
+          "key": "one-08-l09"
         },
         {
           "kind": "drill",
@@ -343,34 +423,25 @@
               "en": "future"
             },
             {
-              "id": "absen",
-              "en": "absence"
+              "id": "penilaian",
+              "en": "judgment"
             }
           ],
           "answer": 0,
-          "key": "one-14-l02"
+          "key": "one-15-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kesseki"],
-          "jp": "欠席",
-          "choices": [
-            {
-              "id": "absen",
-              "en": "absence"
-            },
-            {
-              "id": "masa depan",
-              "en": "future"
-            },
-            {
-              "id": "kereta maglev",
-              "en": "maglev train"
-            }
-          ],
-          "answer": 0,
-          "key": "one-17-l03"
+          "type": "L06",
+          "words": ["tekitou", "handan", "jiko", "okoshi"],
+          "trains": "kanenai",
+          "meaning": {
+            "id": "Penilaian asal-asalan bisa-bisa menimbulkan kecelakaan.",
+            "en": "Careless judgment could well cause an accident."
+          },
+          "tokens": ["適当", "な", "判断", "は", "事故", "を", "起こし", "かねません"],
+          "distractors": ["太陽"],
+          "key": "one-17-l06"
         },
         {
           "kind": "drill",
@@ -396,13 +467,35 @@
         },
         {
           "kind": "drill",
+          "type": "L02",
+          "words": ["rinia"],
+          "jp": "リニア",
+          "choices": [
+            {
+              "id": "kereta maglev",
+              "en": "maglev train"
+            },
+            {
+              "id": "diskusi",
+              "en": "discussion"
+            },
+            {
+              "id": "penanganan",
+              "en": "dealing with"
+            }
+          ],
+          "answer": 0,
+          "key": "one-37-l02"
+        },
+        {
+          "kind": "drill",
           "type": "L04",
           "words": ["doryoku"],
           "meaning": {
             "id": "usaha keras",
             "en": "effort"
           },
-          "choices": ["努力", "議論", "判断"],
+          "choices": ["努力", "議論", "対処"],
           "answer": 0,
           "key": "one-51-l04"
         },
@@ -415,9 +508,9 @@
             "id": "Kalau penanganannya lambat, bisa-bisa jadi masalah besar.",
             "en": "If you deal with it late, it could become a big problem."
           },
-          "tokens": ["対処", "が", "遅い", "と、", "大きな", "問題", "に", "成り", "かねません"],
-          "distractors": ["議論"],
-          "key": "one-40-l06"
+          "tokens": ["対処", "が", "遅い", "と、", "大きな", "問題", "に", "なり", "かねません"],
+          "distractors": ["進み"],
+          "key": "one-42-l06"
         },
         {
           "kind": "drill",
@@ -429,37 +522,7 @@
           },
           "choices": ["議論", "未来", "リニア"],
           "answer": 0,
-          "key": "one-49-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kesseki", "many-a", "student", "doryoku"],
-          "trains": "dokoro-dewa-nai",
-          "jp": "欠席が多い学生は、努力どころではありません",
-          "meaning": {
-            "id": "Murid yang sering absen, boro-boro usaha keras.",
-            "en": "Students who miss a lot aren't even trying."
-          },
-          "decoys": [
-            {
-              "id": "diskusi",
-              "en": "discussion"
-            }
-          ],
-          "key": "one-41-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kesseki"],
-          "meaning": {
-            "id": "absen",
-            "en": "absence"
-          },
-          "choices": ["欠席", "議論", "未来"],
-          "answer": 0,
-          "key": "one-53-l04"
+          "key": "one-36-l04"
         },
         {
           "kind": "drill",
@@ -481,6 +544,79 @@
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["kesseki"],
+          "meaning": {
+            "id": "absen",
+            "en": "absence"
+          },
+          "choices": ["欠席", "議論", "未来"],
+          "answer": 0,
+          "key": "one-53-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["chijimeru"],
+          "jp": "ちぢめる",
+          "choices": [
+            {
+              "id": "memperpendek, mengecilkan",
+              "en": "to shorten, shrink"
+            },
+            {
+              "id": "terbakar, menyala",
+              "en": "to burn"
+            },
+            {
+              "id": "rusak, pecah",
+              "en": "to break (itself)"
+            }
+          ],
+          "answer": 0,
+          "key": "one-60-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tsuushin"],
+          "jp": "通信",
+          "choices": [
+            {
+              "id": "komunikasi, telekomunikasi",
+              "en": "communication"
+            },
+            {
+              "id": "diskusi",
+              "en": "discussion"
+            },
+            {
+              "id": "kereta maglev",
+              "en": "maglev train"
+            }
+          ],
+          "answer": 0,
+          "key": "one-62-l03"
+        },
+        {
+          "key": "one-64-l05",
+          "kind": "match",
+          "words": ["tsunagu", "rinia", "mirai", "susumi"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["mochiageru"],
+          "meaning": {
+            "id": "mengangkat ke atas",
+            "en": "to lift up"
+          },
+          "choices": ["持ち上げる", "ちぢめる", "広げる"],
+          "answer": 0,
+          "key": "one-80-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["rinia", "kouji", "susumi"],
           "trains": "tsutsu-aru",
@@ -489,13 +625,20 @@
             "en": "Construction of the maglev is moving forward."
           },
           "tokens": ["リニア", "の", "工事", "は", "進み", "つつあります"],
-          "distractors": ["貧しい"],
-          "key": "one-62-l06"
+          "distractors": ["ちぢめる"],
+          "key": "one-65-l06"
         },
         {
-          "key": "one-74-l05",
-          "kind": "match",
-          "words": ["mirai", "susumi", "kawari", "giron"]
+          "kind": "drill",
+          "type": "L04",
+          "words": ["chijimeru"],
+          "meaning": {
+            "id": "memperpendek, mengecilkan",
+            "en": "to shorten, shrink"
+          },
+          "choices": ["ちぢめる", "もえる", "壊れる"],
+          "answer": 0,
+          "key": "one-61-l04"
         },
         {
           "kind": "drill",
@@ -508,29 +651,29 @@
           },
           "tokens": ["未来", "の", "電車", "が", "完成", "しつつあります"],
           "distractors": ["リニア"],
-          "key": "one-64-l06"
+          "key": "one-67-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["handan"],
-          "jp": "判断",
+          "words": ["kesseki"],
+          "jp": "欠席",
           "choices": [
             {
-              "id": "penilaian",
-              "en": "judgment"
+              "id": "absen",
+              "en": "absence"
+            },
+            {
+              "id": "komunikasi, telekomunikasi",
+              "en": "communication"
             },
             {
               "id": "diskusi",
               "en": "discussion"
-            },
-            {
-              "id": "penanganan",
-              "en": "dealing with"
             }
           ],
           "answer": 0,
-          "key": "one-76-l03"
+          "key": "one-79-l03"
         },
         {
           "kind": "drill",
@@ -544,123 +687,45 @@
           },
           "decoys": [
             {
-              "id": "miskin",
-              "en": "poor"
+              "id": "memperpendek, mengecilkan",
+              "en": "to shorten, shrink"
             }
           ],
-          "key": "one-63-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kesseki"],
-          "jp": "欠席",
-          "choices": [
-            {
-              "id": "absen",
-              "en": "absence"
-            },
-            {
-              "id": "diskusi",
-              "en": "discussion"
-            },
-            {
-              "id": "masa depan",
-              "en": "future"
-            }
-          ],
-          "answer": 0,
-          "key": "one-78-l02"
+          "key": "one-66-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["taisho"],
+          "words": ["tsuushin"],
           "meaning": {
-            "id": "penanganan",
-            "en": "dealing with"
+            "id": "komunikasi, telekomunikasi",
+            "en": "communication"
           },
-          "choices": ["対処", "議論", "原因"],
+          "choices": ["通信", "議論", "リニア"],
           "answer": 0,
-          "key": "one-82-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["mirai"],
-          "jp": "未来",
-          "choices": [
-            {
-              "id": "masa depan",
-              "en": "future"
-            },
-            {
-              "id": "diskusi",
-              "en": "discussion"
-            },
-            {
-              "id": "penyebab",
-              "en": "cause"
-            }
-          ],
-          "answer": 0,
-          "key": "one-81-l03"
+          "key": "one-63-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["rinia"],
-          "jp": "リニア",
+          "words": ["mochiageru"],
+          "jp": "持ち上げる",
           "choices": [
             {
-              "id": "kereta maglev",
-              "en": "maglev train"
+              "id": "mengangkat ke atas",
+              "en": "to lift up"
             },
             {
-              "id": "diskusi",
-              "en": "discussion"
+              "id": "memperpendek, mengecilkan",
+              "en": "to shorten, shrink"
             },
             {
-              "id": "penilaian",
-              "en": "judgment"
+              "id": "memperluas, membentangkan",
+              "en": "to spread, expand"
             }
           ],
           "answer": 0,
-          "key": "one-83-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["handan"],
-          "meaning": {
-            "id": "penilaian",
-            "en": "judgment"
-          },
-          "choices": ["判断", "議論", "対処"],
-          "answer": 0,
-          "key": "one-77-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["taisho"],
-          "jp": "対処",
-          "choices": [
-            {
-              "id": "penanganan",
-              "en": "dealing with"
-            },
-            {
-              "id": "diskusi",
-              "en": "discussion"
-            },
-            {
-              "id": "penyebab",
-              "en": "cause"
-            }
-          ],
-          "answer": 0,
-          "key": "one-86-l03"
+          "key": "one-91-l02"
         }
       ],
       "sessions": [
@@ -674,12 +739,13 @@
             "one-01-l03",
             "one-03-l02",
             "one-05-l05",
-            "one-13-l03",
+            "one-14-l03",
             "one-02-l04",
-            "one-08-l09",
+            "one-13-l09",
             "one-04-l04",
-            "one-14-l02",
-            "one-17-l03"
+            "one-08-l09",
+            "one-15-l02",
+            "one-17-l06"
           ]
         },
         {
@@ -723,31 +789,35 @@
           "exercises": [
             "one-35-l02",
             "s1-match-1",
+            "one-37-l02",
             "one-51-l04",
             "s1-write-1",
-            "one-40-l06",
-            "one-49-l04",
+            "one-42-l06",
             "s1-write-2",
-            "one-41-l06j",
-            "one-53-l04",
-            "one-43-l06j"
+            "one-36-l04",
+            "one-43-l06j",
+            "one-53-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["tsunagu", "chijimeru", "tsuushin"]
+            }
+          ],
           "exercises": [
+            "one-60-l02",
+            "one-62-l03",
+            "one-64-l05",
+            "one-80-l04",
             "s1-write-3",
-            "one-62-l06",
-            "one-74-l05",
-            "one-64-l06",
-            "one-76-l03",
-            "one-63-l06j",
-            "one-78-l02",
-            "one-82-l04",
-            "one-81-l03",
-            "one-83-l02",
-            "one-77-l04",
-            "one-86-l03"
+            "one-65-l06",
+            "one-61-l04",
+            "one-67-l06",
+            "one-79-l03",
+            "one-66-l06j",
+            "one-63-l04",
+            "one-91-l02"
           ]
         }
       ]
@@ -760,10 +830,13 @@
       },
       "cards": [
         {
-          "words": ["toorenai", "kankei"]
+          "words": ["kankei", "tetsudoukan"]
         },
         {
-          "words": ["tetsudoukan"]
+          "words": ["toorenai", "tadashi", "nozoku"]
+        },
+        {
+          "words": ["fukumeru", "wakeru"]
         },
         {
           "pattern": "ni-tsuki",
@@ -775,8 +848,8 @@
           "examples": [
             {
               "pattern": "ni-tsuki",
-              "words": ["kouji", "this-n", "road", "toorenai"],
-              "jp": "工事につき、この道は通れないです",
+              "words": ["kouji", "this-n", "road"],
+              "jp": "工事につき、この道はとおれません",
               "meaning": {
                 "id": "Karena ada konstruksi, jalan ini tidak bisa dilewati.",
                 "en": "Due to construction, this road is closed."
@@ -807,9 +880,9 @@
             "id": "Katakan: karena ada konstruksi, jalan ini tidak bisa dilewati.",
             "en": "Say: due to construction, this road is closed."
           },
-          "accept": ["^(?:こうじ|工事)につき(?:この)(?:みち|道)は(?:とおれない|通れない)です$"],
-          "example": "工事につき、この道は通れないです",
-          "words": ["kouji", "this-n", "road", "toorenai"]
+          "accept": ["^(?:こうじ|工事)につき(?:この)(?:みち|道)はとおれません$"],
+          "example": "工事につき、この道はとおれません",
+          "words": ["kouji", "this-n", "road"]
         },
         {
           "key": "s2-write-2",
@@ -840,78 +913,7 @@
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["tetsudoukan", "toorenai", "kankei"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kankei"],
-          "jp": "関係",
-          "choices": [
-            {
-              "id": "hubungan",
-              "en": "relation"
-            },
-            {
-              "id": "diskusi",
-              "en": "discussion"
-            },
-            {
-              "id": "penanganan",
-              "en": "dealing with"
-            }
-          ],
-          "answer": 0,
-          "key": "two-116-l02"
-        },
-        {
-          "key": "two-118-l05",
-          "kind": "match",
-          "words": ["susumi", "kawari", "giron", "toorenai"]
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["giron"],
-          "jp": "議論",
-          "choices": [
-            {
-              "id": "diskusi",
-              "en": "discussion"
-            },
-            {
-              "id": "hubungan",
-              "en": "relation"
-            },
-            {
-              "id": "masa depan",
-              "en": "future"
-            }
-          ],
-          "answer": 0,
-          "key": "two-124-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["handan"],
-          "jp": "判断",
-          "choices": [
-            {
-              "id": "penilaian",
-              "en": "judgment"
-            },
-            {
-              "id": "hubungan",
-              "en": "relation"
-            },
-            {
-              "id": "penyebab",
-              "en": "cause"
-            }
-          ],
-          "answer": 0,
-          "key": "two-121-l02"
+          "words": ["tetsudoukan", "toorenai", "kankei", "tadashi"]
         },
         {
           "kind": "drill",
@@ -924,30 +926,8 @@
               "en": "relation"
             },
             {
-              "id": "diskusi",
-              "en": "discussion"
-            },
-            {
-              "id": "penanganan",
-              "en": "dealing with"
-            }
-          ],
-          "answer": 0,
-          "key": "two-120-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["taisho"],
-          "jp": "対処",
-          "choices": [
-            {
-              "id": "penanganan",
-              "en": "dealing with"
-            },
-            {
-              "id": "hubungan",
-              "en": "relation"
+              "id": "museum kereta",
+              "en": "railway museum"
             },
             {
               "id": "kereta maglev",
@@ -955,46 +935,11 @@
             }
           ],
           "answer": 0,
-          "key": "two-125-l02"
+          "key": "two-103-l03"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["gen-in"],
-          "jp": "原因",
-          "choices": [
-            {
-              "id": "penyebab",
-              "en": "cause"
-            },
-            {
-              "id": "hubungan",
-              "en": "relation"
-            },
-            {
-              "id": "masa depan",
-              "en": "future"
-            }
-          ],
-          "answer": 0,
-          "key": "two-128-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kesseki", "many-a", "student", "doryoku"],
-          "trains": "dokoro-dewa-nai",
-          "meaning": {
-            "id": "Murid yang sering absen, boro-boro usaha keras.",
-            "en": "Students who miss a lot aren't even trying."
-          },
-          "tokens": ["欠席", "が", "多い", "学生", "は、", "努力", "どころではありません"],
-          "distractors": ["進み"],
-          "key": "two-119-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["tetsudoukan"],
           "jp": "鉄道館",
           "choices": [
@@ -1007,12 +952,165 @@
               "en": "relation"
             },
             {
+              "id": "masa depan",
+              "en": "future"
+            }
+          ],
+          "answer": 0,
+          "key": "two-105-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["mirai"],
+          "jp": "未来",
+          "choices": [
+            {
+              "id": "masa depan",
+              "en": "future"
+            },
+            {
+              "id": "museum kereta",
+              "en": "railway museum"
+            },
+            {
+              "id": "komunikasi, telekomunikasi",
+              "en": "communication"
+            }
+          ],
+          "answer": 0,
+          "key": "two-107-l03"
+        },
+        {
+          "key": "two-108-l05",
+          "kind": "match",
+          "words": ["tsunagu", "chijimeru", "tsuushin", "kankei"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kouji", "kankei", "person", "hairemasen"],
+          "trains": "ni-tsuki",
+          "meaning": {
+            "id": "Karena ada konstruksi, yang tidak berkepentingan dilarang masuk.",
+            "en": "Due to construction, no unauthorized entry."
+          },
+          "tokens": ["工事", "につき、", "関係", "のない", "人", "は", "入れません"],
+          "distractors": ["議論"],
+          "key": "two-104-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tetsudoukan"],
+          "meaning": {
+            "id": "museum kereta",
+            "en": "railway museum"
+          },
+          "choices": ["鉄道館", "関係", "未来"],
+          "answer": 0,
+          "key": "two-106-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kankei"],
+          "jp": "関係",
+          "choices": [
+            {
+              "id": "hubungan",
+              "en": "relation"
+            },
+            {
+              "id": "museum kereta",
+              "en": "railway museum"
+            },
+            {
               "id": "kereta maglev",
               "en": "maglev train"
             }
           ],
           "answer": 0,
-          "key": "two-147-l03"
+          "key": "two-111-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["money", "nai-v", "shopping"],
+          "trains": "dokoro-dewa-nai",
+          "meaning": {
+            "id": "Tidak punya uang, bukan saatnya belanja.",
+            "en": "I have no money, shopping is out of the question."
+          },
+          "tokens": ["お金", "が", "ない", "ので、", "買い物", "どころではありません"],
+          "distractors": ["関係"],
+          "key": "two-113-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["giron"],
+          "jp": "議論",
+          "choices": [
+            {
+              "id": "diskusi",
+              "en": "discussion"
+            },
+            {
+              "id": "museum kereta",
+              "en": "railway museum"
+            },
+            {
+              "id": "hubungan",
+              "en": "relation"
+            }
+          ],
+          "answer": 0,
+          "key": "two-114-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tadashi"],
+          "jp": "ただし",
+          "choices": [
+            {
+              "id": "namun dengan catatan",
+              "en": "provided that, however"
+            },
+            {
+              "id": "museum kereta",
+              "en": "railway museum"
+            },
+            {
+              "id": "diskusi",
+              "en": "discussion"
+            }
+          ],
+          "answer": 0,
+          "key": "two-125-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["nozoku"],
+          "jp": "のぞく",
+          "choices": [
+            {
+              "id": "mengecualikan",
+              "en": "to exclude, remove"
+            },
+            {
+              "id": "menggosok, mengasah",
+              "en": "to polish, brush"
+            },
+            {
+              "id": "menggendong, memeluk",
+              "en": "to hold, hug"
+            }
+          ],
+          "answer": 0,
+          "key": "two-126-l03"
         },
         {
           "kind": "drill",
@@ -1022,9 +1120,64 @@
             "id": "hubungan",
             "en": "relation"
           },
-          "choices": ["関係", "鉄道館", "原因"],
+          "choices": ["関係", "ただし", "未来"],
           "answer": 0,
-          "key": "two-161-l04"
+          "key": "two-141-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kouji", "this-n", "road"],
+          "trains": "ni-tsuki",
+          "meaning": {
+            "id": "Karena ada konstruksi, jalan ini tidak bisa dilewati.",
+            "en": "Due to construction, this road is closed."
+          },
+          "tokens": ["工事", "につき、", "この", "道", "はとおれません"],
+          "distractors": ["関係"],
+          "key": "two-128-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nozoku"],
+          "meaning": {
+            "id": "mengecualikan",
+            "en": "to exclude, remove"
+          },
+          "choices": ["のぞく", "みがく", "抱く"],
+          "answer": 0,
+          "key": "two-127-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kouji", "kankei", "person", "hairemasen"],
+          "trains": "ni-tsuki",
+          "jp": "工事につき、関係のない人は入れません",
+          "meaning": {
+            "id": "Karena ada konstruksi, yang tidak berkepentingan dilarang masuk.",
+            "en": "Due to construction, no unauthorized entry."
+          },
+          "decoys": [
+            {
+              "id": "masa depan",
+              "en": "future"
+            }
+          ],
+          "key": "two-129-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tadashi"],
+          "meaning": {
+            "id": "namun dengan catatan",
+            "en": "provided that, however"
+          },
+          "choices": ["ただし", "鉄道館", "議論"],
+          "answer": 0,
+          "key": "two-143-l04"
         },
         {
           "kind": "drill",
@@ -1046,18 +1199,30 @@
             "起こし",
             "かねません"
           ],
-          "distractors": ["関係"],
-          "key": "two-148-l06"
+          "distractors": ["鉄道館"],
+          "key": "two-130-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["handan"],
+          "meaning": {
+            "id": "penilaian",
+            "en": "judgment"
+          },
+          "choices": ["判断", "ただし", "議論"],
+          "answer": 0,
+          "key": "two-145-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kouji", "this-n", "road", "toorenai"],
-          "trains": "ni-tsuki",
-          "jp": "工事につき、この道は通れないです",
+          "words": ["mirai", "train", "kansei"],
+          "trains": "tsutsu-aru",
+          "jp": "未来の電車が完成しつつあります",
           "meaning": {
-            "id": "Karena ada konstruksi, jalan ini tidak bisa dilewati.",
-            "en": "Due to construction, this road is closed."
+            "id": "Kereta masa depan sedang menuju selesai.",
+            "en": "The train of the future is nearing completion."
           },
           "decoys": [
             {
@@ -1065,44 +1230,68 @@
               "en": "relation"
             }
           ],
-          "key": "two-149-l06j"
+          "key": "two-131-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["fukumeru"],
+          "jp": "ふくめる",
+          "choices": [
+            {
+              "id": "memasukkan, menyertakan",
+              "en": "to include"
+            },
+            {
+              "id": "membagi, memisahkan",
+              "en": "to divide, share"
+            },
+            {
+              "id": "terbakar, menyala",
+              "en": "to burn"
+            }
+          ],
+          "answer": 0,
+          "key": "two-157-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["wakeru"],
+          "jp": "分ける",
+          "choices": [
+            {
+              "id": "membagi, memisahkan",
+              "en": "to divide, share"
+            },
+            {
+              "id": "memasukkan, menyertakan",
+              "en": "to include"
+            },
+            {
+              "id": "rusak, pecah",
+              "en": "to break (itself)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-159-l02"
+        },
+        {
+          "key": "two-173-l05",
+          "kind": "match",
+          "words": ["toorenai", "tadashi", "nozoku", "fukumeru"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["gen-in"],
+          "words": ["taisho"],
           "meaning": {
-            "id": "penyebab",
-            "en": "cause"
+            "id": "penanganan",
+            "en": "dealing with"
           },
-          "choices": ["原因", "鉄道館", "議論"],
+          "choices": ["対処", "ただし", "通信"],
           "answer": 0,
-          "key": "two-165-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["stomach", "itakute", "meal"],
-          "trains": "dokoro-dewa-nai",
-          "meaning": {
-            "id": "Perutku sakit, bukan saatnya makan.",
-            "en": "My stomach hurts, I can't even think of eating."
-          },
-          "tokens": ["お腹", "が", "痛くて、", "ご飯", "どころではありません"],
-          "distractors": ["鉄道館"],
-          "key": "two-150-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["youbou"],
-          "meaning": {
-            "id": "permintaan",
-            "en": "request"
-          },
-          "choices": ["要望", "鉄道館", "未来"],
-          "answer": 0,
-          "key": "two-167-l04"
+          "key": "two-176-l04"
         },
         {
           "kind": "drill",
@@ -1114,8 +1303,30 @@
             "en": "In response to customer requests, we made a new car."
           },
           "tokens": ["お客さん", "の", "要望", "にこたえて、", "新しい", "車", "を", "作りました"],
-          "distractors": ["関係"],
-          "key": "two-152-l06"
+          "distractors": ["鉄道館"],
+          "key": "two-161-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["mochiageru"],
+          "jp": "持ち上げる",
+          "choices": [
+            {
+              "id": "mengangkat ke atas",
+              "en": "to lift up"
+            },
+            {
+              "id": "membagi, memisahkan",
+              "en": "to divide, share"
+            },
+            {
+              "id": "merakit, menyusun",
+              "en": "to assemble"
+            }
+          ],
+          "answer": 0,
+          "key": "two-175-l03"
         },
         {
           "kind": "drill",
@@ -1137,53 +1348,20 @@
             "が",
             "変わりました"
           ],
-          "distractors": ["未来"],
-          "key": "two-177-l06"
-        },
-        {
-          "key": "two-189-l05",
-          "kind": "match",
-          "words": ["kankei", "tetsudoukan", "isogashikute", "doryoku"]
+          "distractors": ["のぞく"],
+          "key": "two-162-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["kouji", "kankei", "person", "hairemasen"],
-          "trains": "ni-tsuki",
-          "jp": "工事につき、関係のない人は入れません",
+          "type": "L04",
+          "words": ["fukumeru"],
           "meaning": {
-            "id": "Karena ada konstruksi, yang tidak berkepentingan dilarang masuk.",
-            "en": "Due to construction, no unauthorized entry."
+            "id": "memasukkan, menyertakan",
+            "en": "to include"
           },
-          "decoys": [
-            {
-              "id": "berubah",
-              "en": "change (stem)"
-            }
-          ],
-          "key": "two-178-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["youbou"],
-          "jp": "要望",
-          "choices": [
-            {
-              "id": "permintaan",
-              "en": "request"
-            },
-            {
-              "id": "museum kereta",
-              "en": "railway museum"
-            },
-            {
-              "id": "masa depan",
-              "en": "future"
-            }
-          ],
+          "choices": ["ふくめる", "分ける", "もえる"],
           "answer": 0,
-          "key": "two-191-l03"
+          "key": "two-158-l04"
         },
         {
           "kind": "drill",
@@ -1195,145 +1373,63 @@
             "en": "He was convinced the responsibility was mine."
           },
           "tokens": ["彼", "は", "責任", "が", "私", "にあると", "思い込んでいました"],
-          "distractors": ["鉄道館"],
-          "key": "two-179-l06"
+          "distractors": ["通れない"],
+          "key": "two-163-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tetsudoukan"],
+          "words": ["wakeru"],
           "meaning": {
-            "id": "museum kereta",
-            "en": "railway museum"
+            "id": "membagi, memisahkan",
+            "en": "to divide, share"
           },
-          "choices": ["鉄道館", "関係", "リニア"],
+          "choices": ["分ける", "ふくめる", "壊れる"],
           "answer": 0,
-          "key": "two-192-l04"
+          "key": "two-160-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["mirai", "train", "kansei"],
-          "trains": "tsutsu-aru",
-          "jp": "未来の電車が完成しつつあります",
+          "words": ["name", "juusho", "kakikomimasu"],
+          "trains": "komu",
           "meaning": {
-            "id": "Kereta masa depan sedang menuju selesai.",
-            "en": "The train of the future is nearing completion."
+            "id": "Saya mengisi nama dan alamat.",
+            "en": "I fill in my name and address."
           },
-          "decoys": [
-            {
-              "id": "tidak bisa lewat",
-              "en": "can't pass"
-            }
-          ],
-          "key": "two-180-l06j"
+          "tokens": ["名前", "と", "住所", "を", "書き込みます"],
+          "distractors": ["関係"],
+          "alternatives": [["住所", "を", "名前", "と", "書き込みます"]],
+          "key": "two-164-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["gen-in"],
-          "jp": "原因",
+          "words": ["kesseki"],
+          "jp": "欠席",
           "choices": [
             {
-              "id": "penyebab",
-              "en": "cause"
+              "id": "absen",
+              "en": "absence"
+            },
+            {
+              "id": "namun dengan catatan",
+              "en": "provided that, however"
             },
             {
               "id": "museum kereta",
               "en": "railway museum"
-            },
-            {
-              "id": "diskusi",
-              "en": "discussion"
             }
           ],
           "answer": 0,
-          "key": "two-193-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kawarimashita"],
-          "jp": "変わりました",
-          "choices": [
-            {
-              "id": "berubah (lampau)",
-              "en": "changed"
-            },
-            {
-              "id": "melompat masuk",
-              "en": "jumped in"
-            },
-            {
-              "id": "mencari tahu",
-              "en": "looked up"
-            }
-          ],
-          "answer": 0,
-          "key": "two-196-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nouryoku"],
-          "meaning": {
-            "id": "kemampuan",
-            "en": "ability"
-          },
-          "choices": ["能力", "鉄道館", "未来"],
-          "answer": 0,
-          "key": "two-201-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tetsudoukan"],
-          "jp": "鉄道館",
-          "choices": [
-            {
-              "id": "museum kereta",
-              "en": "railway museum"
-            },
-            {
-              "id": "hubungan",
-              "en": "relation"
-            },
-            {
-              "id": "kereta maglev",
-              "en": "maglev train"
-            }
-          ],
-          "answer": 0,
-          "key": "two-198-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["fan"],
-          "jp": "ファン",
-          "choices": [
-            {
-              "id": "penggemar",
-              "en": "fan"
-            },
-            {
-              "id": "museum kereta",
-              "en": "railway museum"
-            },
-            {
-              "id": "diskusi",
-              "en": "discussion"
-            }
-          ],
-          "answer": 0,
-          "key": "two-204-l03"
+          "key": "two-177-l02"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["toorenai", "kankei"]
+              "words": ["kankei", "tetsudoukan"]
             },
             {
               "pattern": "ni-tsuki",
@@ -1345,8 +1441,8 @@
               "examples": [
                 {
                   "pattern": "ni-tsuki",
-                  "words": ["kouji", "this-n", "road", "toorenai"],
-                  "jp": "工事につき、この道は通れないです",
+                  "words": ["kouji", "this-n", "road"],
+                  "jp": "工事につき、この道はとおれません",
                   "meaning": {
                     "id": "Karena ada konstruksi, jalan ini tidak bisa dilewati.",
                     "en": "Due to construction, this road is closed."
@@ -1369,52 +1465,59 @@
             }
           ],
           "exercises": [
-            "two-116-l02",
-            "two-118-l05",
-            "two-124-l03",
-            "two-121-l02",
+            "two-103-l03",
+            "two-105-l02",
+            "two-107-l03",
+            "two-108-l05",
             "s2-write-1",
-            "two-120-l03",
-            "two-125-l02",
+            "two-104-l06",
+            "two-106-l04",
+            "two-111-l02",
+            "two-113-l06",
             "s2-write-2",
-            "two-128-l03",
-            "two-119-l06"
+            "two-114-l03"
           ]
         },
         {
           "cards": [
             {
-              "words": ["tetsudoukan"]
+              "words": ["toorenai", "tadashi", "nozoku"]
             }
           ],
           "exercises": [
-            "two-147-l03",
+            "two-125-l02",
+            "two-126-l03",
             "s2-match-1",
-            "two-161-l04",
-            "two-148-l06",
+            "two-141-l04",
             "s2-write-3",
-            "two-149-l06j",
-            "two-165-l04",
-            "two-150-l06",
-            "two-167-l04",
-            "two-152-l06"
+            "two-128-l06",
+            "two-127-l04",
+            "two-129-l06j",
+            "two-143-l04",
+            "two-130-l06",
+            "two-145-l04",
+            "two-131-l06j"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["fukumeru", "wakeru"]
+            }
+          ],
           "exercises": [
-            "two-177-l06",
-            "two-189-l05",
-            "two-178-l06j",
-            "two-191-l03",
-            "two-179-l06",
-            "two-192-l04",
-            "two-180-l06j",
-            "two-193-l02",
-            "two-196-l03",
-            "two-201-l04",
-            "two-198-l02",
-            "two-204-l03"
+            "two-157-l03",
+            "two-159-l02",
+            "two-173-l05",
+            "two-176-l04",
+            "two-161-l06",
+            "two-175-l03",
+            "two-162-l06",
+            "two-158-l04",
+            "two-163-l06",
+            "two-160-l04",
+            "two-164-l06",
+            "two-177-l02"
           ]
         }
       ]
@@ -1484,7 +1587,7 @@
           "target": "tsutsu-aru",
           "prompt": {
             "id": "Katakan: kota Nagoya sedang terus berubah.",
-            "en": "Say: nagoya is in the middle of changing."
+            "en": "Say: Nagoya is in the middle of changing."
           },
           "accept": ["^(?:なごや|名古屋)の(?:まち|町)は(?:かわり|変わり)つつあります$"],
           "example": "名古屋の町は変わりつつあります",
@@ -1510,50 +1613,36 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["youbou"],
-          "jp": "要望",
+          "words": ["tsuushin"],
+          "jp": "通信",
           "choices": [
             {
-              "id": "permintaan",
-              "en": "request"
+              "id": "komunikasi, telekomunikasi",
+              "en": "communication"
             },
             {
-              "id": "museum kereta",
-              "en": "railway museum"
+              "id": "namun dengan catatan",
+              "en": "provided that, however"
             },
             {
-              "id": "masa depan",
-              "en": "future"
+              "id": "hubungan",
+              "en": "relation"
             }
           ],
           "answer": 0,
-          "key": "three-235-l02"
+          "key": "three-208-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kawarimashita"],
+          "words": ["gen-in"],
           "meaning": {
-            "id": "berubah (lampau)",
-            "en": "changed"
+            "id": "penyebab",
+            "en": "cause"
           },
-          "choices": ["変わりました", "飛び込みました", "調べました"],
+          "choices": ["原因", "ただし", "関係"],
           "answer": 0,
-          "key": "three-250-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["name", "juusho", "kakikomimasu"],
-          "trains": "komu",
-          "meaning": {
-            "id": "Saya mengisi nama dan alamat.",
-            "en": "I fill in my name and address."
-          },
-          "tokens": ["名前", "と", "住所", "を", "書き込みます"],
-          "distractors": ["リニア"],
-          "alternatives": [["住所", "を", "名前", "と", "書き込みます"]],
-          "key": "three-233-l06"
+          "key": "three-223-l04"
         },
         {
           "kind": "drill",
@@ -1566,41 +1655,7 @@
           },
           "tokens": ["ファン", "の", "声", "にこたえて、", "彼", "は", "精一杯", "がんばります"],
           "distractors": ["未来"],
-          "key": "three-236-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["fan"],
-          "meaning": {
-            "id": "penggemar",
-            "en": "fan"
-          },
-          "choices": ["ファン", "鉄道館", "議論"],
-          "answer": 0,
-          "key": "three-266-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kawarimashita"],
-          "jp": "変わりました",
-          "choices": [
-            {
-              "id": "berubah (lampau)",
-              "en": "changed"
-            },
-            {
-              "id": "melompat masuk",
-              "en": "jumped in"
-            },
-            {
-              "id": "mencari tahu",
-              "en": "looked up"
-            }
-          ],
-          "answer": 0,
-          "key": "three-288-l02"
+          "key": "three-206-l06"
         },
         {
           "kind": "drill",
@@ -1613,71 +1668,41 @@
           },
           "tokens": ["電車", "に", "飛び込みました"],
           "distractors": ["未来"],
-          "key": "three-253-l06"
+          "key": "three-209-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kitai"],
+          "words": ["sousa"],
           "meaning": {
-            "id": "harapan",
-            "en": "expectation"
+            "id": "pengoperasian",
+            "en": "operation, control"
           },
-          "choices": ["期待", "鉄道館", "原因"],
+          "choices": ["そうさ", "ただし", "通信"],
           "answer": 0,
-          "key": "three-268-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["stomach", "itakute", "meal"],
-          "trains": "dokoro-dewa-nai",
-          "jp": "お腹が痛くて、ご飯どころではありません",
-          "meaning": {
-            "id": "Perutku sakit, bukan saatnya makan.",
-            "en": "My stomach hurts, I can't even think of eating."
-          },
-          "decoys": [
-            {
-              "id": "maju",
-              "en": "advance (stem)"
-            }
-          ],
-          "key": "three-254-l06j"
+          "key": "three-238-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["rinia"],
-          "jp": "リニア",
-          "choices": ["リニア", "鉄道館", "原因"],
+          "words": ["nozoku"],
+          "jp": "のぞく",
+          "choices": [
+            {
+              "id": "mengecualikan",
+              "en": "to exclude, remove"
+            },
+            {
+              "id": "menggosok, mengasah",
+              "en": "to polish, brush"
+            },
+            {
+              "id": "menggendong, memeluk",
+              "en": "to hold, hug"
+            }
+          ],
           "answer": 0,
-          "key": "three-289-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["company", "kitai", "self", "nouryoku", "use-masu"],
-          "trains": "ni-kotaete",
-          "meaning": {
-            "id": "Memenuhi harapan perusahaan, saya pakai kemampuan saya.",
-            "en": "To answer the company's hopes, I'll use my abilities."
-          },
-          "tokens": ["会社", "の", "期待", "にこたえて、", "私", "の", "能力", "を", "使います"],
-          "distractors": ["通れない"],
-          "key": "three-255-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sekinin"],
-          "meaning": {
-            "id": "tanggung jawab",
-            "en": "responsibility"
-          },
-          "choices": ["責任", "鉄道館", "原因"],
-          "answer": 0,
-          "key": "three-270-l04"
+          "key": "three-260-l02"
         },
         {
           "kind": "drill",
@@ -1690,29 +1715,19 @@
           },
           "tokens": ["愛知県", "は", "車", "の", "輸出", "において", "一番", "です"],
           "distractors": ["議論"],
-          "key": "three-256-l06"
+          "key": "three-225-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["nouryoku"],
-          "jp": "能力",
-          "choices": [
-            {
-              "id": "kemampuan",
-              "en": "ability"
-            },
-            {
-              "id": "museum kereta",
-              "en": "railway museum"
-            },
-            {
-              "id": "masa depan",
-              "en": "future"
-            }
-          ],
+          "type": "L04",
+          "words": ["kowareru"],
+          "meaning": {
+            "id": "rusak, pecah",
+            "en": "to break (itself)"
+          },
+          "choices": ["壊れる", "分ける", "もえる"],
           "answer": 0,
-          "key": "three-286-l03"
+          "key": "three-240-l04"
         },
         {
           "kind": "drill",
@@ -1725,29 +1740,16 @@
           },
           "tokens": ["名古屋", "は", "経済", "において", "大切", "な", "町", "です"],
           "distractors": ["リニア"],
-          "key": "three-291-l06"
+          "key": "three-226-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kitai"],
-          "jp": "期待",
-          "choices": [
-            {
-              "id": "harapan",
-              "en": "expectation"
-            },
-            {
-              "id": "museum kereta",
-              "en": "railway museum"
-            },
-            {
-              "id": "penyebab",
-              "en": "cause"
-            }
-          ],
+          "type": "L02",
+          "words": ["rinia"],
+          "jp": "リニア",
+          "choices": ["リニア", "ただし", "議論"],
           "answer": 0,
-          "key": "three-304-l03"
+          "key": "three-261-l02j"
         },
         {
           "kind": "drill",
@@ -1760,24 +1762,24 @@
           },
           "tokens": ["めんせつ", "にあたって、", "御社", "について", "調べました"],
           "distractors": ["変わり"],
-          "key": "three-292-l06"
+          "key": "three-227-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["omoikonde-imashita"],
+          "words": ["moeru"],
           "meaning": {
-            "id": "yakin keliru",
-            "en": "was convinced"
+            "id": "terbakar, menyala",
+            "en": "to burn"
           },
-          "choices": ["思い込んでいました", "飛び込みました", "変わりました"],
+          "choices": ["もえる", "分ける", "ふくめる"],
           "answer": 0,
-          "key": "three-305-l04"
+          "key": "three-242-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["new", "jimusho", "open-v", "minna", "aisatsu"],
+          "words": ["new", "jimusho", "minna", "aisatsu"],
           "trains": "ni-atatte",
           "meaning": {
             "id": "Dalam rangka membuka kantor baru, saya menyapa semua orang.",
@@ -1786,38 +1788,36 @@
           "tokens": [
             "新しい",
             "事務所",
-            "を",
-            "開く",
-            "にあたって、",
+            "をひらくにあたって、",
             "皆",
             "に",
             "あいさつ",
             "しました"
           ],
-          "distractors": ["議論"],
-          "key": "three-293-l06"
+          "distractors": ["リニア"],
+          "key": "three-228-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["nouryoku"],
-          "jp": "能力",
+          "type": "L03",
+          "words": ["chijimeru"],
+          "jp": "ちぢめる",
           "choices": [
             {
-              "id": "kemampuan",
-              "en": "ability"
+              "id": "memperpendek, mengecilkan",
+              "en": "to shorten, shrink"
             },
             {
-              "id": "museum kereta",
-              "en": "railway museum"
+              "id": "membagi, memisahkan",
+              "en": "to divide, share"
             },
             {
-              "id": "masa depan",
-              "en": "future"
+              "id": "memasukkan, menyertakan",
+              "en": "to include"
             }
           ],
           "answer": 0,
-          "key": "three-306-l02"
+          "key": "three-258-l03"
         },
         {
           "kind": "drill",
@@ -1830,51 +1830,112 @@
           },
           "tokens": ["科学", "において、", "この", "会社", "は", "進んでいる"],
           "distractors": ["リニア"],
-          "key": "three-294-l06"
+          "key": "three-263-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sekinin"],
-          "jp": "責任",
+          "words": ["tetsudoukan"],
+          "jp": "鉄道館",
           "choices": [
-            {
-              "id": "tanggung jawab",
-              "en": "responsibility"
-            },
             {
               "id": "museum kereta",
               "en": "railway museum"
             },
             {
-              "id": "penyebab",
-              "en": "cause"
+              "id": "namun dengan catatan",
+              "en": "provided that, however"
+            },
+            {
+              "id": "diskusi",
+              "en": "discussion"
             }
           ],
           "answer": 0,
-          "key": "three-308-l03"
+          "key": "three-276-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["koujou", "work-v", "rule-n", "shirabemashita"],
+          "trains": "ni-atatte",
+          "meaning": {
+            "id": "Menjelang kerja di pabrik, saya mencari tahu aturannya.",
+            "en": "Before working at the factory, I looked up the rules."
+          },
+          "tokens": ["工場", "で", "働く", "にあたって、", "ルール", "を", "調べました"],
+          "distractors": ["議論"],
+          "key": "three-264-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tobikomimashita"],
+          "words": ["youbou"],
           "meaning": {
-            "id": "melompat masuk",
-            "en": "jumped in"
+            "id": "permintaan",
+            "en": "request"
           },
-          "choices": ["飛び込みました", "思い込んでいました", "おどろきました"],
+          "choices": ["要望", "ただし", "通信"],
           "answer": 0,
-          "key": "three-309-l04"
+          "key": "three-277-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "room", "hitorigurashi"],
+          "trains": "muki",
+          "meaning": {
+            "id": "Kamar ini cocok untuk tinggal sendiri.",
+            "en": "This room is suited for living alone."
+          },
+          "tokens": ["この", "部屋", "は", "一人暮らし", "むきです"],
+          "distractors": ["議論"],
+          "key": "three-265-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["fan"],
-          "jp": "ファン",
+          "words": ["fukumeru"],
+          "jp": "ふくめる",
           "choices": [
             {
-              "id": "penggemar",
-              "en": "fan"
+              "id": "memasukkan, menyertakan",
+              "en": "to include"
+            },
+            {
+              "id": "membagi, memisahkan",
+              "en": "to divide, share"
+            },
+            {
+              "id": "terbakar, menyala",
+              "en": "to burn"
+            }
+          ],
+          "answer": 0,
+          "key": "three-278-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "koosu", "toho", "kankoukyaku"],
+          "trains": "muki",
+          "meaning": {
+            "id": "Rute ini cocok untuk turis yang jalan kaki.",
+            "en": "This route is suited for tourists on foot."
+          },
+          "tokens": ["この", "コース", "は", "徒歩", "の", "観光客", "むきです"],
+          "distractors": ["進み"],
+          "key": "three-266-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tadashi"],
+          "jp": "ただし",
+          "choices": [
+            {
+              "id": "namun dengan catatan",
+              "en": "provided that, however"
             },
             {
               "id": "museum kereta",
@@ -1886,41 +1947,75 @@
             }
           ],
           "answer": 0,
-          "key": "three-310-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["omoikonde-imashita"],
-          "jp": "思い込んでいました",
-          "choices": [
-            {
-              "id": "yakin keliru",
-              "en": "was convinced"
-            },
-            {
-              "id": "melompat masuk",
-              "en": "jumped in"
-            },
-            {
-              "id": "berubah (lampau)",
-              "en": "changed"
-            }
-          ],
-          "answer": 0,
-          "key": "three-312-l03"
+          "key": "three-280-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yushutsu"],
+          "words": ["kawarimashita"],
           "meaning": {
-            "id": "ekspor",
-            "en": "export"
+            "id": "berubah (lampau)",
+            "en": "changed"
           },
-          "choices": ["輸出", "鉄道館", "議論"],
+          "choices": ["変わりました", "飛び込みました", "調べました"],
           "answer": 0,
-          "key": "three-313-l04"
+          "key": "three-281-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["handan"],
+          "jp": "判断",
+          "choices": [
+            {
+              "id": "penilaian",
+              "en": "judgment"
+            },
+            {
+              "id": "namun dengan catatan",
+              "en": "provided that, however"
+            },
+            {
+              "id": "diskusi",
+              "en": "discussion"
+            }
+          ],
+          "answer": 0,
+          "key": "three-282-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["wakeru"],
+          "jp": "分ける",
+          "choices": [
+            {
+              "id": "membagi, memisahkan",
+              "en": "to divide, share"
+            },
+            {
+              "id": "memasukkan, menyertakan",
+              "en": "to include"
+            },
+            {
+              "id": "rusak, pecah",
+              "en": "to break (itself)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-284-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nouryoku"],
+          "meaning": {
+            "id": "kemampuan",
+            "en": "ability"
+          },
+          "choices": ["能力", "ただし", "通信"],
+          "answer": 0,
+          "key": "three-285-l04"
         }
       ],
       "sessions": [
@@ -1939,14 +2034,14 @@
           "exercises": [
             "s3-carrier-因",
             "s3-match-1",
-            "three-235-l02",
-            "three-250-l04",
+            "three-208-l02",
+            "three-223-l04",
             "s3-write-a",
             "s3-carrier-未",
-            "three-233-l06",
+            "three-206-l06",
             "s3-carrier-論",
             "s3-write-b",
-            "three-236-l06"
+            "three-209-l06"
           ]
         },
         {
@@ -1960,34 +2055,34 @@
           ],
           "exercises": [
             "s3-carrier-係",
-            "three-266-l04",
-            "three-288-l02",
+            "three-238-l04",
+            "three-260-l02",
             "s3-carrier-森",
-            "three-253-l06",
-            "three-268-l04",
-            "three-254-l06j",
-            "three-289-l02j",
-            "three-255-l06",
-            "three-270-l04",
-            "three-256-l06",
-            "three-286-l03"
+            "three-225-l06",
+            "three-240-l04",
+            "three-226-l06",
+            "three-261-l02j",
+            "three-227-l06",
+            "three-242-l04",
+            "three-228-l06",
+            "three-258-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-291-l06",
-            "three-304-l03",
-            "three-292-l06",
-            "three-305-l04",
-            "three-293-l06",
-            "three-306-l02",
-            "three-294-l06",
-            "three-308-l03",
-            "three-309-l04",
-            "three-310-l02",
-            "three-312-l03",
-            "three-313-l04"
+            "three-263-l06",
+            "three-276-l03",
+            "three-264-l06",
+            "three-277-l04",
+            "three-265-l06",
+            "three-278-l02",
+            "three-266-l06",
+            "three-280-l03",
+            "three-281-l04",
+            "three-282-l02",
+            "three-284-l03",
+            "three-285-l04"
           ]
         }
       ]
@@ -2000,92 +2095,6 @@
       },
       "cards": [],
       "exercises": [
-        {
-          "key": "s4-listen-mix",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "tsutsu-aru",
-              "words": ["rinia", "kouji", "susumi"],
-              "jp": "リニアの工事は進みつつあります",
-              "meaning": {
-                "id": "Pembangunan kereta maglev sedang terus berjalan.",
-                "en": "Construction of the maglev is moving forward."
-              }
-            },
-            {
-              "pattern": "ni-tsuki",
-              "words": ["kouji", "this-n", "road", "toorenai"],
-              "jp": "工事につき、この道は通れないです",
-              "meaning": {
-                "id": "Karena ada konstruksi, jalan ini tidak bisa dilewati.",
-                "en": "Due to construction, this road is closed."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "tsutsu-aru",
-                "words": ["rinia", "kouji", "susumi"],
-                "jp": "リニアの工事は進みつつあります",
-                "meaning": {
-                  "id": "Pembangunan kereta maglev sedang terus berjalan.",
-                  "en": "Construction of the maglev is moving forward."
-                }
-              },
-              {
-                "pattern": "ni-tsuki",
-                "words": ["kouji", "this-n", "road", "toorenai"],
-                "jp": "工事につき、この道は通れないです",
-                "meaning": {
-                  "id": "Karena ada konstruksi, jalan ini tidak bisa dilewati.",
-                  "en": "Due to construction, this road is closed."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "tsutsu-aru",
-                "words": ["mirai", "train", "kansei"],
-                "jp": "未来の電車が完成しつつあります",
-                "meaning": {
-                  "id": "Kereta masa depan sedang menuju selesai.",
-                  "en": "The train of the future is nearing completion."
-                }
-              },
-              {
-                "pattern": "ni-tsuki",
-                "words": ["kouji", "kankei", "person", "hairemasen"],
-                "jp": "工事につき、関係のない人は入れません",
-                "meaning": {
-                  "id": "Karena ada konstruksi, yang tidak berkepentingan dilarang masuk.",
-                  "en": "Due to construction, no unauthorized entry."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "tsutsu-aru",
-                "words": ["rinia", "giron", "susumi"],
-                "jp": "リニアの議論は進みつつあります",
-                "meaning": {
-                  "id": "Diskusi soal maglev sedang terus berjalan.",
-                  "en": "Talks about the maglev are moving along."
-                }
-              },
-              {
-                "pattern": "ni-tsuki",
-                "words": ["kouji", "this-n", "road", "toorenai"],
-                "jp": "工事につき、この道は通れないです",
-                "meaning": {
-                  "id": "Karena ada konstruksi, jalan ini tidak bisa dilewati.",
-                  "en": "Due to construction, this road is closed."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "s4-write-a",
           "kind": "write",
@@ -2106,95 +2115,9 @@
             "id": "Katakan: karena ada konstruksi, jalan ini tidak bisa dilewati.",
             "en": "Say: due to construction, this road is closed."
           },
-          "accept": ["^(?:こうじ|工事)につき(?:この)(?:みち|道)は(?:とおれない|通れない)です$"],
-          "example": "工事につき、この道は通れないです",
-          "words": ["kouji", "this-n", "road", "toorenai"]
-        },
-        {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ni-tsuki",
-              "words": ["kouji", "kankei", "person", "hairemasen"],
-              "jp": "工事につき、関係のない人は入れません",
-              "meaning": {
-                "id": "Karena ada konstruksi, yang tidak berkepentingan dilarang masuk.",
-                "en": "Due to construction, no unauthorized entry."
-              }
-            },
-            {
-              "pattern": "tsutsu-aru",
-              "words": ["mirai", "train", "kansei"],
-              "jp": "未来の電車が完成しつつあります",
-              "meaning": {
-                "id": "Kereta masa depan sedang menuju selesai.",
-                "en": "The train of the future is nearing completion."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ni-tsuki",
-                "words": ["kouji", "kankei", "person", "hairemasen"],
-                "jp": "工事につき、関係のない人は入れません",
-                "meaning": {
-                  "id": "Karena ada konstruksi, yang tidak berkepentingan dilarang masuk.",
-                  "en": "Due to construction, no unauthorized entry."
-                }
-              },
-              {
-                "pattern": "tsutsu-aru",
-                "words": ["mirai", "train", "kansei"],
-                "jp": "未来の電車が完成しつつあります",
-                "meaning": {
-                  "id": "Kereta masa depan sedang menuju selesai.",
-                  "en": "The train of the future is nearing completion."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-tsuki",
-                "words": ["kouji", "this-n", "road", "toorenai"],
-                "jp": "工事につき、この道は通れないです",
-                "meaning": {
-                  "id": "Karena ada konstruksi, jalan ini tidak bisa dilewati.",
-                  "en": "Due to construction, this road is closed."
-                }
-              },
-              {
-                "pattern": "tsutsu-aru",
-                "words": ["mirai", "train", "kansei"],
-                "jp": "未来の電車が完成しつつあります",
-                "meaning": {
-                  "id": "Kereta masa depan sedang menuju selesai.",
-                  "en": "The train of the future is nearing completion."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-tsuki",
-                "words": ["tetsudoukan", "kouji", "day-off"],
-                "jp": "鉄道館は工事につき、休みです",
-                "meaning": {
-                  "id": "Museum kereta tutup karena ada perbaikan.",
-                  "en": "The railway museum is closed due to repairs."
-                }
-              },
-              {
-                "pattern": "ni-tsuki",
-                "words": ["kouji", "kankei", "person", "hairemasen"],
-                "jp": "工事につき、関係のない人は入れません",
-                "meaning": {
-                  "id": "Karena ada konstruksi, yang tidak berkepentingan dilarang masuk.",
-                  "en": "Due to construction, no unauthorized entry."
-                }
-              }
-            ]
-          ]
+          "accept": ["^(?:こうじ|工事)につき(?:この)(?:みち|道)はとおれません$"],
+          "example": "工事につき、この道はとおれません",
+          "words": ["kouji", "this-n", "road"]
         },
         {
           "key": "s4-write-a2",
@@ -2225,180 +2148,12 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["giron", "tetsudoukan", "toorenai", "kankei"]
+          "words": ["giron", "tsunagu", "chijimeru", "tsuushin"]
         },
         {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["koujou", "work-v", "rule-n", "shirabemashita"],
-          "trains": "ni-atatte",
-          "meaning": {
-            "id": "Menjelang kerja di pabrik, saya mencari tahu aturannya.",
-            "en": "Before working at the factory, I looked up the rules."
-          },
-          "tokens": ["工場", "で", "働く", "にあたって、", "ルール", "を", "調べました"],
-          "distractors": ["議論"],
-          "key": "four-347-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kitai"],
-          "jp": "期待",
-          "choices": [
-            {
-              "id": "harapan",
-              "en": "expectation"
-            },
-            {
-              "id": "museum kereta",
-              "en": "railway museum"
-            },
-            {
-              "id": "penyebab",
-              "en": "cause"
-            }
-          ],
-          "answer": 0,
-          "key": "four-349-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["koujou", "kougai", "ookina", "mondai"],
-          "trains": "ni-oite",
-          "meaning": {
-            "id": "Di pabrik, polusi itu masalah besar.",
-            "en": "At factories, pollution is a big problem."
-          },
-          "tokens": ["工場", "において、", "公害", "は", "大きな", "問題", "です"],
-          "distractors": ["進み"],
-          "key": "four-350-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "bangumi", "child"],
-          "trains": "muki",
-          "meaning": {
-            "id": "Acara ini cocok untuk anak-anak.",
-            "en": "This show is suited for kids."
-          },
-          "tokens": ["この", "番組", "は", "子供", "むきです"],
-          "distractors": ["議論"],
-          "key": "four-364-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["keizai"],
-          "meaning": {
-            "id": "ekonomi",
-            "en": "economy"
-          },
-          "choices": ["経済", "鉄道館", "関係"],
-          "answer": 0,
-          "key": "four-365-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tobikomimashita"],
-          "jp": "飛び込みました",
-          "choices": [
-            {
-              "id": "melompat masuk",
-              "en": "jumped in"
-            },
-            {
-              "id": "yakin keliru",
-              "en": "was convinced"
-            },
-            {
-              "id": "kaget",
-              "en": "was surprised"
-            }
-          ],
-          "answer": 0,
-          "key": "four-387-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sekinin"],
-          "jp": "責任",
-          "choices": [
-            {
-              "id": "tanggung jawab",
-              "en": "responsibility"
-            },
-            {
-              "id": "museum kereta",
-              "en": "railway museum"
-            },
-            {
-              "id": "penyebab",
-              "en": "cause"
-            }
-          ],
-          "answer": 0,
-          "key": "four-389-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "koosu", "toho", "kankoukyaku"],
-          "trains": "muki",
-          "meaning": {
-            "id": "Rute ini cocok untuk turis yang jalan kaki.",
-            "en": "This route suits tourists on foot."
-          },
-          "tokens": ["この", "コース", "は", "徒歩", "の", "観光客", "むきです"],
-          "distractors": ["進み"],
-          "key": "four-366-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["koujou"],
-          "meaning": {
-            "id": "pabrik",
-            "en": "factory"
-          },
-          "choices": ["工場", "鉄道館", "議論"],
-          "answer": 0,
-          "key": "four-367-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["mirai"],
-          "jp": "未来",
-          "choices": ["未来", "鉄道館", "議論"],
-          "answer": 0,
-          "key": "four-390-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["yushutsu"],
-          "jp": "輸出",
-          "choices": [
-            {
-              "id": "ekspor",
-              "en": "export"
-            },
-            {
-              "id": "museum kereta",
-              "en": "railway museum"
-            },
-            {
-              "id": "diskusi",
-              "en": "discussion"
-            }
-          ],
-          "answer": 0,
-          "key": "four-392-l03"
+          "key": "s4-match-2",
+          "kind": "match",
+          "words": ["nozoku", "fukumeru", "wakeru"]
         },
         {
           "kind": "drill",
@@ -2414,55 +2169,68 @@
           "alternatives": [
             ["放送", "とは、", "ラジオ", "で", "テレビ", "や", "伝える", "ことです"]
           ],
-          "key": "four-368-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kagaku"],
-          "meaning": {
-            "id": "sains",
-            "en": "science"
-          },
-          "choices": ["科学", "鉄道館", "原因"],
-          "answer": 0,
-          "key": "four-369-l04"
+          "key": "four-316-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["omoikonde-imashita"],
-          "jp": "思い込んでいました",
+          "words": ["taisho"],
+          "jp": "対処",
           "choices": [
             {
-              "id": "yakin keliru",
-              "en": "was convinced"
+              "id": "penanganan",
+              "en": "dealing with"
             },
             {
-              "id": "melompat masuk",
-              "en": "jumped in"
+              "id": "namun dengan catatan",
+              "en": "provided that, however"
             },
             {
-              "id": "berubah (lampau)",
-              "en": "changed"
+              "id": "komunikasi, telekomunikasi",
+              "en": "communication"
             }
           ],
           "answer": 0,
-          "key": "four-394-l02"
+          "key": "four-318-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["keizai"],
-          "jp": "経済",
+          "type": "L04",
+          "words": ["fan"],
+          "meaning": {
+            "id": "penggemar",
+            "en": "fan"
+          },
+          "choices": ["ファン", "ただし", "関係"],
+          "answer": 0,
+          "key": "four-336-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kimi", "bangumi", "shutsuen", "odorokimashita"],
+          "trains": "to-wa",
+          "meaning": {
+            "id": "Tak disangka kamu tampil di acara TV, aku kaget.",
+            "en": "To think you'd be on TV, I was surprised."
+          },
+          "tokens": ["君", "が", "番組", "に", "出演", "するとは、", "おどろきました"],
+          "distractors": ["つなぐ"],
+          "key": "four-319-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["gen-in"],
+          "jp": "原因",
           "choices": [
             {
-              "id": "ekonomi",
-              "en": "economy"
+              "id": "penyebab",
+              "en": "cause"
             },
             {
-              "id": "museum kereta",
-              "en": "railway museum"
+              "id": "namun dengan catatan",
+              "en": "provided that, however"
             },
             {
               "id": "hubungan",
@@ -2470,40 +2238,235 @@
             }
           ],
           "answer": 0,
-          "key": "four-397-l03"
+          "key": "four-321-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["handan"],
+          "jp": "判断",
+          "choices": [
+            {
+              "id": "penilaian",
+              "en": "judgment"
+            },
+            {
+              "id": "namun dengan catatan",
+              "en": "provided that, however"
+            },
+            {
+              "id": "diskusi",
+              "en": "discussion"
+            }
+          ],
+          "answer": 0,
+          "key": "four-317-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "shoes", "long", "sanpo-n"],
+          "trains": "muki",
+          "meaning": {
+            "id": "Sepatu ini cocok untuk jalan-jalan jauh.",
+            "en": "These shoes are suited for long walks."
+          },
+          "tokens": ["この", "靴", "は", "長い", "散歩", "むきです"],
+          "distractors": ["リニア"],
+          "key": "four-339-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kitai"],
+          "meaning": {
+            "id": "harapan",
+            "en": "expectation"
+          },
+          "choices": ["期待", "ただし", "未来"],
+          "answer": 0,
+          "key": "four-340-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["taisho"],
+          "jp": "対処",
+          "choices": [
+            {
+              "id": "penanganan",
+              "en": "dealing with"
+            },
+            {
+              "id": "namun dengan catatan",
+              "en": "provided that, however"
+            },
+            {
+              "id": "komunikasi, telekomunikasi",
+              "en": "communication"
+            }
+          ],
+          "answer": 0,
+          "key": "four-362-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sousa"],
+          "jp": "そうさ",
+          "choices": [
+            {
+              "id": "pengoperasian",
+              "en": "operation, control"
+            },
+            {
+              "id": "namun dengan catatan",
+              "en": "provided that, however"
+            },
+            {
+              "id": "komunikasi, telekomunikasi",
+              "en": "communication"
+            }
+          ],
+          "answer": 0,
+          "key": "four-364-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["butai", "shutsuen", "person", "stand-v", "place-n"],
+          "trains": "to-wa",
+          "meaning": {
+            "id": "Panggung adalah tempat orang yang tampil berdiri.",
+            "en": "A stage is where performers stand."
+          },
+          "tokens": ["舞台", "とは、", "出演", "する", "人", "が", "立つ", "所", "のことです"],
+          "distractors": ["リニア"],
+          "key": "four-341-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["migaku"],
+          "meaning": {
+            "id": "menggosok, mengasah",
+            "en": "to polish, brush"
+          },
+          "choices": ["みがく", "のぞく", "抱く"],
+          "answer": 0,
+          "key": "four-342-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["mirai"],
+          "jp": "未来",
+          "choices": ["未来", "ただし", "関係"],
+          "answer": 0,
+          "key": "four-365-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["gen-in"],
+          "jp": "原因",
+          "choices": [
+            {
+              "id": "penyebab",
+              "en": "cause"
+            },
+            {
+              "id": "namun dengan catatan",
+              "en": "provided that, however"
+            },
+            {
+              "id": "hubungan",
+              "en": "relation"
+            }
+          ],
+          "answer": 0,
+          "key": "four-367-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ousama", "rule-n", "keep-rule"],
+          "trains": "ni-shitemo",
+          "meaning": {
+            "id": "Biarpun raja, aturan harus ditaati.",
+            "en": "Even a king has to follow the rules."
+          },
+          "tokens": ["王様", "にしても、", "ルール", "は", "守る", "べきです"],
+          "distractors": ["進み"],
+          "key": "four-343-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["susumeru"],
+          "meaning": {
+            "id": "memajukan, melanjutkan",
+            "en": "to advance, proceed with"
+          },
+          "choices": ["進める", "分ける", "壊れる"],
+          "answer": 0,
+          "key": "four-344-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kowareru"],
+          "jp": "壊れる",
+          "choices": [
+            {
+              "id": "rusak, pecah",
+              "en": "to break (itself)"
+            },
+            {
+              "id": "membagi, memisahkan",
+              "en": "to divide, share"
+            },
+            {
+              "id": "terbakar, menyala",
+              "en": "to burn"
+            }
+          ],
+          "answer": 0,
+          "key": "four-369-l02"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
             "s4-write-b",
             "s4-match-1",
-            "four-347-l06",
+            "four-316-l06",
+            "four-318-l02",
             "s4-write-a",
-            "four-349-l02",
+            "four-336-l04",
             "s4-write-a2",
-            "s4-read-mix",
-            "s4-write-b2",
-            "four-350-l06"
+            "four-319-l06",
+            "four-321-l02",
+            "four-317-l03",
+            "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-364-l06",
-            "four-365-l04",
-            "four-387-l03",
-            "four-389-l02",
-            "four-366-l06",
-            "four-367-l04",
-            "four-390-l02j",
-            "four-392-l03",
-            "four-368-l06",
-            "four-369-l04",
-            "four-394-l02",
-            "four-397-l03"
+            "s4-match-2",
+            "four-339-l06",
+            "four-340-l04",
+            "four-362-l03",
+            "four-364-l02",
+            "four-341-l06",
+            "four-342-l04",
+            "four-365-l02j",
+            "four-367-l03",
+            "four-343-l06",
+            "four-344-l04",
+            "four-369-l02"
           ]
         }
       ]
@@ -2555,219 +2518,151 @@
           "words": ["tetsudoukan", "kouji", "day-off"]
         },
         {
-          "key": "palm-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "tsutsu-aru",
-              "words": ["rinia", "kouji", "susumi"],
-              "jp": "リニアの工事は進みつつあります",
-              "meaning": {
-                "id": "Pembangunan kereta maglev sedang terus berjalan.",
-                "en": "Construction of the maglev is moving forward."
-              }
-            },
-            {
-              "pattern": "ni-tsuki",
-              "words": ["kouji", "kankei", "person", "hairemasen"],
-              "jp": "工事につき、関係のない人は入れません",
-              "meaning": {
-                "id": "Karena ada konstruksi, yang tidak berkepentingan dilarang masuk.",
-                "en": "Due to construction, no unauthorized entry."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "tsutsu-aru",
-                "words": ["rinia", "kouji", "susumi"],
-                "jp": "リニアの工事は進みつつあります",
-                "meaning": {
-                  "id": "Pembangunan kereta maglev sedang terus berjalan.",
-                  "en": "Construction of the maglev is moving forward."
-                }
-              },
-              {
-                "pattern": "ni-tsuki",
-                "words": ["kouji", "kankei", "person", "hairemasen"],
-                "jp": "工事につき、関係のない人は入れません",
-                "meaning": {
-                  "id": "Karena ada konstruksi, yang tidak berkepentingan dilarang masuk.",
-                  "en": "Due to construction, no unauthorized entry."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-tsuki",
-                "words": ["kouji", "this-n", "road", "toorenai"],
-                "jp": "工事につき、この道は通れないです",
-                "meaning": {
-                  "id": "Karena ada konstruksi, jalan ini tidak bisa dilewati.",
-                  "en": "Due to construction, this road is closed."
-                }
-              },
-              {
-                "pattern": "ni-tsuki",
-                "words": ["kouji", "kankei", "person", "hairemasen"],
-                "jp": "工事につき、関係のない人は入れません",
-                "meaning": {
-                  "id": "Karena ada konstruksi, yang tidak berkepentingan dilarang masuk.",
-                  "en": "Due to construction, no unauthorized entry."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "tsutsu-aru",
-                "words": ["mirai", "train", "kansei"],
-                "jp": "未来の電車が完成しつつあります",
-                "meaning": {
-                  "id": "Kereta masa depan sedang menuju selesai.",
-                  "en": "The train of the future is nearing completion."
-                }
-              },
-              {
-                "pattern": "tsutsu-aru",
-                "words": ["rinia", "kouji", "susumi"],
-                "jp": "リニアの工事は進みつつあります",
-                "meaning": {
-                  "id": "Pembangunan kereta maglev sedang terus berjalan.",
-                  "en": "Construction of the maglev is moving forward."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "kind": "drill",
           "type": "L06",
-          "words": ["kimi", "bangumi", "shutsuen", "odorokimashita"],
-          "trains": "to-wa",
+          "words": ["busy", "contact-n", "want-thing"],
+          "trains": "ni-shitemo",
           "meaning": {
-            "id": "Tak disangka kamu tampil di acara TV, aku kaget.",
-            "en": "To think you'd be on TV, I was surprised."
+            "id": "Biarpun sibuk, saya tetap ingin dikabari.",
+            "en": "Even if you're busy, I'd like a message."
           },
-          "tokens": ["君", "が", "番組", "に", "出演", "するとは、", "おどろきました"],
-          "distractors": ["通れない"],
-          "key": "palm-408-l06"
+          "tokens": ["忙しい", "にしても、", "れんらく", "は", "欲しい", "です"],
+          "distractors": ["進み"],
+          "key": "palm-380-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["koujou"],
-          "jp": "工場",
+          "words": ["sousa"],
+          "jp": "そうさ",
           "choices": [
             {
-              "id": "pabrik",
-              "en": "factory"
+              "id": "pengoperasian",
+              "en": "operation, control"
             },
             {
-              "id": "museum kereta",
-              "en": "railway museum"
+              "id": "namun dengan catatan",
+              "en": "provided that, however"
             },
             {
-              "id": "diskusi",
-              "en": "discussion"
+              "id": "komunikasi, telekomunikasi",
+              "en": "communication"
             }
           ],
           "answer": 0,
-          "key": "palm-417-l03"
+          "key": "palm-390-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kougai"],
+          "words": ["sekinin"],
           "meaning": {
-            "id": "polusi",
-            "en": "pollution"
+            "id": "tanggung jawab",
+            "en": "responsibility"
           },
-          "choices": ["公害", "鉄道館", "原因"],
+          "choices": ["責任", "ただし", "未来"],
           "answer": 0,
-          "key": "palm-418-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["terebitou", "restaurant", "kankoukyaku"],
-          "trains": "muki",
-          "meaning": {
-            "id": "Restoran di Menara TV cocok untuk turis.",
-            "en": "The restaurant in the TV tower is aimed at tourists."
-          },
-          "tokens": ["テレビとう", "の", "レストラン", "は", "観光客", "むきです"],
-          "distractors": ["進み"],
-          "key": "palm-409-l06"
+          "key": "palm-391-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tobikomimashita"],
-          "jp": "飛び込みました",
+          "words": ["moeru"],
+          "jp": "もえる",
           "choices": [
             {
-              "id": "melompat masuk",
-              "en": "jumped in"
+              "id": "terbakar, menyala",
+              "en": "to burn"
             },
             {
-              "id": "yakin keliru",
-              "en": "was convinced"
+              "id": "membagi, memisahkan",
+              "en": "to divide, share"
             },
             {
-              "id": "kaget",
-              "en": "was surprised"
+              "id": "memasukkan, menyertakan",
+              "en": "to include"
             }
           ],
           "answer": 0,
-          "key": "palm-419-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kagaku"],
-          "jp": "科学",
-          "choices": [
-            {
-              "id": "sains",
-              "en": "science"
-            },
-            {
-              "id": "museum kereta",
-              "en": "railway museum"
-            },
-            {
-              "id": "penyebab",
-              "en": "cause"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-422-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["mensetsu"],
-          "meaning": {
-            "id": "wawancara kerja",
-            "en": "job interview"
-          },
-          "choices": ["めんせつ", "鉄道館", "原因"],
-          "answer": 0,
-          "key": "palm-423-l04"
+          "key": "palm-392-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["butai", "shutsuen", "person", "stand-v", "place-n"],
-          "trains": "to-wa",
+          "words": ["kyoushi", "pupil", "rule-n", "same"],
+          "trains": "ni-shiro",
           "meaning": {
-            "id": "Panggung adalah tempat orang yang tampil berdiri.",
-            "en": "A stage is where performers stand."
+            "id": "Baik guru maupun murid, aturannya sama.",
+            "en": "Whether teacher or student, the rules are the same."
           },
-          "tokens": ["舞台", "とは、", "出演", "する", "人", "が", "立つ", "所", "のことです"],
-          "distractors": ["リニア"],
-          "key": "palm-410-l06"
+          "tokens": ["教師", "にしろ", "せいと", "にしろ、", "ルール", "は", "同じ", "です"],
+          "distractors": ["未来"],
+          "key": "palm-381-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["giron"],
+          "jp": "議論",
+          "choices": ["議論", "ただし", "鉄道館"],
+          "answer": 0,
+          "key": "palm-393-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kowareru"],
+          "jp": "壊れる",
+          "choices": [
+            {
+              "id": "rusak, pecah",
+              "en": "to break (itself)"
+            },
+            {
+              "id": "membagi, memisahkan",
+              "en": "to divide, share"
+            },
+            {
+              "id": "terbakar, menyala",
+              "en": "to burn"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-395-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["omoikonde-imashita"],
+          "meaning": {
+            "id": "yakin keliru",
+            "en": "was convinced"
+          },
+          "choices": ["思い込んでいました", "飛び込みました", "変わりました"],
+          "answer": 0,
+          "key": "palm-396-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bangumi", "shutsuen", "shinai", "contact-n"],
+          "trains": "ni-shiro",
+          "meaning": {
+            "id": "Mau tampil di acara atau tidak, kabari ya.",
+            "en": "Whether you appear on the show or not, let me know."
+          },
+          "tokens": [
+            "番組",
+            "に",
+            "出演",
+            "するにしろ",
+            "しない",
+            "にしろ、",
+            "れんらく",
+            "をください"
+          ],
+          "distractors": ["進み"],
+          "key": "palm-382-l06"
         }
       ],
       "sessions": [
@@ -2775,17 +2670,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-408-l06",
-            "palm-417-l03",
-            "palm-418-l04",
+            "palm-380-l06",
+            "palm-390-l03",
+            "palm-391-l04",
+            "palm-392-l02",
             "palm-write-b",
-            "palm-409-l06",
-            "palm-419-l02",
-            "palm-422-l03",
+            "palm-381-l06",
+            "palm-393-l02j",
+            "palm-395-l03",
             "palm-write-b2",
-            "palm-423-l04",
-            "palm-410-l06"
+            "palm-396-l04",
+            "palm-382-l06"
           ]
         }
       ]
@@ -2804,7 +2699,7 @@
           "target": "tsutsu-aru",
           "prompt": {
             "id": "Katakan: kota Nagoya sedang terus berubah.",
-            "en": "Say: nagoya is in the middle of changing."
+            "en": "Say: Nagoya is in the middle of changing."
           },
           "accept": ["^(?:なごや|名古屋)の(?:まち|町)は(?:かわり|変わり)つつあります$"],
           "example": "名古屋の町は変わりつつあります",
@@ -2842,95 +2737,9 @@
             "id": "Katakan: karena ada konstruksi, jalan ini tidak bisa dilewati.",
             "en": "Say: due to construction, this road is closed."
           },
-          "accept": ["^(?:こうじ|工事)につき(?:この)(?:みち|道)は(?:とおれない|通れない)です$"],
-          "example": "工事につき、この道は通れないです",
-          "words": ["kouji", "this-n", "road", "toorenai"]
-        },
-        {
-          "key": "rev-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ni-tsuki",
-              "words": ["kouji", "this-n", "road", "toorenai"],
-              "jp": "工事につき、この道は通れないです",
-              "meaning": {
-                "id": "Karena ada konstruksi, jalan ini tidak bisa dilewati.",
-                "en": "Due to construction, this road is closed."
-              }
-            },
-            {
-              "pattern": "tsutsu-aru",
-              "words": ["rinia", "giron", "susumi"],
-              "jp": "リニアの議論は進みつつあります",
-              "meaning": {
-                "id": "Diskusi soal maglev sedang terus berjalan.",
-                "en": "Talks about the maglev are moving along."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ni-tsuki",
-                "words": ["kouji", "this-n", "road", "toorenai"],
-                "jp": "工事につき、この道は通れないです",
-                "meaning": {
-                  "id": "Karena ada konstruksi, jalan ini tidak bisa dilewati.",
-                  "en": "Due to construction, this road is closed."
-                }
-              },
-              {
-                "pattern": "tsutsu-aru",
-                "words": ["rinia", "giron", "susumi"],
-                "jp": "リニアの議論は進みつつあります",
-                "meaning": {
-                  "id": "Diskusi soal maglev sedang terus berjalan.",
-                  "en": "Talks about the maglev are moving along."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "tsutsu-aru",
-                "words": ["rinia", "kouji", "susumi"],
-                "jp": "リニアの工事は進みつつあります",
-                "meaning": {
-                  "id": "Pembangunan kereta maglev sedang terus berjalan.",
-                  "en": "Construction of the maglev is moving forward."
-                }
-              },
-              {
-                "pattern": "tsutsu-aru",
-                "words": ["rinia", "giron", "susumi"],
-                "jp": "リニアの議論は進みつつあります",
-                "meaning": {
-                  "id": "Diskusi soal maglev sedang terus berjalan.",
-                  "en": "Talks about the maglev are moving along."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-tsuki",
-                "words": ["kouji", "kankei", "person", "hairemasen"],
-                "jp": "工事につき、関係のない人は入れません",
-                "meaning": {
-                  "id": "Karena ada konstruksi, yang tidak berkepentingan dilarang masuk.",
-                  "en": "Due to construction, no unauthorized entry."
-                }
-              },
-              {
-                "pattern": "ni-tsuki",
-                "words": ["kouji", "this-n", "road", "toorenai"],
-                "jp": "工事につき、この道は通れないです",
-                "meaning": {
-                  "id": "Karena ada konstruksi, jalan ini tidak bisa dilewati.",
-                  "en": "Due to construction, this road is closed."
-                }
-              }
-            ]
-          ]
+          "accept": ["^(?:こうじ|工事)につき(?:この)(?:みち|道)はとおれません$"],
+          "example": "工事につき、この道はとおれません",
+          "words": ["kouji", "this-n", "road"]
         },
         {
           "key": "rev-match-1",
@@ -2940,123 +2749,125 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["giron", "tetsudoukan", "toorenai", "kankei"]
+          "words": ["giron", "tsunagu", "chijimeru", "tsuushin"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["tetsudoukan", "toorenai", "kankei", "tadashi"]
+        },
+        {
+          "key": "rev-match-4",
+          "kind": "match",
+          "words": ["nozoku", "fukumeru", "wakeru"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["onsha"],
+          "words": ["tobikomimashita"],
           "meaning": {
-            "id": "perusahaan Anda",
-            "en": "your company"
+            "id": "melompat masuk",
+            "en": "jumped in"
           },
-          "choices": ["御社", "鉄道館", "議論"],
+          "choices": ["飛び込みました", "思い込んでいました", "おどろきました"],
           "answer": 0,
-          "key": "review-441-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["rinia", "giron", "susumi"],
-          "trains": "tsutsu-aru",
-          "meaning": {
-            "id": "Diskusi soal maglev sedang terus berjalan.",
-            "en": "Talks about the maglev are moving along."
-          },
-          "tokens": ["リニア", "の", "議論", "は", "進み", "つつあります"],
-          "distractors": ["通れない"],
-          "key": "review-448-l06"
+          "key": "review-417-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yushutsu"],
-          "jp": "輸出",
+          "words": ["youbou"],
+          "jp": "要望",
           "choices": [
             {
-              "id": "ekspor",
-              "en": "export"
+              "id": "permintaan",
+              "en": "request"
             },
             {
-              "id": "museum kereta",
-              "en": "railway museum"
+              "id": "namun dengan catatan",
+              "en": "provided that, however"
             },
             {
-              "id": "diskusi",
-              "en": "discussion"
+              "id": "komunikasi, telekomunikasi",
+              "en": "communication"
             }
           ],
           "answer": 0,
-          "key": "review-443-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shirabemashita"],
-          "meaning": {
-            "id": "mencari tahu",
-            "en": "looked up"
-          },
-          "choices": ["調べました", "飛び込みました", "おどろきました"],
-          "answer": 0,
-          "key": "review-445-l04"
+          "key": "review-419-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "housou", "adult", "child", "difficult-a"],
-          "trains": "muki",
+          "words": ["child", "daku", "luggage", "many-a", "tough-na"],
+          "trains": "ni-shitemo",
           "meaning": {
-            "id": "Siaran ini untuk orang dewasa, susah buat anak-anak.",
-            "en": "This broadcast is for adults, too hard for kids."
+            "id": "Biarpun cuma gendong anak, kalau barangnya banyak repot.",
+            "en": "Even just holding a child, it's tough with lots of bags."
           },
-          "tokens": ["この", "放送", "は", "大人", "むきで、", "子供", "には", "難しい", "です"],
+          "tokens": [
+            "子供",
+            "を",
+            "抱く",
+            "にしても、",
+            "荷物",
+            "が",
+            "多い",
+            "と",
+            "大変",
+            "です"
+          ],
           "distractors": ["進み"],
-          "key": "review-452-l06"
+          "alternatives": [
+            ["子供", "を", "抱く", "にしても、", "多い", "と", "荷物", "が", "大変", "です"]
+          ],
+          "key": "review-424-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kougai"],
-          "jp": "公害",
-          "choices": [
-            {
-              "id": "polusi",
-              "en": "pollution"
-            },
-            {
-              "id": "museum kereta",
-              "en": "railway museum"
-            },
-            {
-              "id": "penyebab",
-              "en": "cause"
-            }
-          ],
+          "type": "L04",
+          "words": ["nyuuryoku"],
+          "meaning": {
+            "id": "memasukkan data, input",
+            "en": "input, entry"
+          },
+          "choices": ["入力", "ただし", "鉄道館"],
           "answer": 0,
-          "key": "review-442-l03"
+          "key": "review-421-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["keizai"],
-          "jp": "経済",
+          "words": ["kawarimashita"],
+          "jp": "変わりました",
           "choices": [
             {
-              "id": "ekonomi",
-              "en": "economy"
+              "id": "berubah (lampau)",
+              "en": "changed"
             },
             {
-              "id": "museum kereta",
-              "en": "railway museum"
+              "id": "melompat masuk",
+              "en": "jumped in"
             },
             {
-              "id": "hubungan",
-              "en": "relation"
+              "id": "mencari tahu",
+              "en": "looked up"
             }
           ],
           "answer": 0,
-          "key": "review-447-l02"
+          "key": "review-423-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["adult", "child", "chiketto", "hitsuyou"],
+          "trains": "ni-shiro",
+          "meaning": {
+            "id": "Baik dewasa maupun anak, perlu tiket.",
+            "en": "Whether adult or child, you need a ticket."
+          },
+          "tokens": ["大人", "にしろ", "子供", "にしろ、", "チケット", "が", "必要", "です"],
+          "distractors": ["進み"],
+          "key": "review-428-l06"
         }
       ],
       "sessions": [
@@ -3064,19 +2875,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-listen",
             "rev-match-1",
-            "review-441-l04",
-            "review-448-l06",
+            "review-417-l04",
+            "review-419-l02",
+            "review-424-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-443-l02",
-            "review-445-l04",
+            "review-421-l04",
+            "review-423-l02",
             "rev-write-a2",
-            "review-452-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-442-l03",
-            "review-447-l02"
+            "rev-match-4",
+            "review-428-l06"
           ]
         }
       ]

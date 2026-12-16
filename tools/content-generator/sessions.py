@@ -926,6 +926,9 @@ class Builder:
                 left = reorder_safely(left, has_cards=bool(session['cards']), cards=session['cards'])
                 session['exercises'] = left
         self.spread_matches(sessions, known)
+        if key in FINGERS:
+            self.spread_writes(sessions, known, paw)
+            self.balance_build(sessions, known)
         for session in sessions:
             # Soal yang tidak bisa dibuat (G44 poin 3) bisa membuat dua jenis soal sama berdampingan.
             session['exercises'] = reorder_safely(session['exercises'], has_cards=bool(session['cards']),
@@ -1106,6 +1109,85 @@ class Builder:
                     build,
                     has_cards=bool(session['cards']),
                 )
+
+    def spread_writes(self, sessions, known, paw):
+        """G19: soal tulis karangan (L07) di jari 1 sampai 3 paling banyak dua per sesi."""
+        own = {card['pattern'] for st in paw['steps'] for card in st['cards'] if 'pattern' in card}
+        taught, pats, seen_pats = [], [], set()
+        for session in sessions:
+            known = known | {w for card in session['cards'] for w in card.get('words', [])}
+            seen_pats = seen_pats | {card['pattern'] for card in session['cards'] if 'pattern' in card}
+            taught.append(known)
+            pats.append(seen_pats)
+        for index, session in enumerate(sessions):
+            writes = [e for e in session['exercises'] if e['kind'] == 'write']
+            while len(writes) > MAX_WRITES:
+                extra = writes.pop()
+                need_words = item_ids(extra)
+                target_pat = extra.get('target')
+                dest = next(
+                    (
+                        t for t in reversed(range(len(sessions)))
+                        if t != index
+                        and sum(e['kind'] == 'write' for e in sessions[t]['exercises']) < MAX_WRITES
+                        and need_words <= taught[t]
+                        and (target_pat not in own or target_pat in pats[t])
+                    ),
+                    None,
+                )
+                if dest is None:
+                    break
+                session['exercises'].remove(extra)
+                sessions[dest]['exercises'].append(extra)
+                swap = next(
+                    (
+                        e for e in reversed(sessions[dest]['exercises'][:-1])
+                        if e['kind'] == 'drill' and e.get('_warmup') is None and e.get('_cover') is None
+                        and not e.get('_needed') and player_type(e) != 'L07' and player_type(e) != 'L05'
+                        and item_ids(e) <= taught[index]
+                    ),
+                    None,
+                )
+                if swap is not None:
+                    sessions[dest]['exercises'].remove(swap)
+                    session['exercises'].append(swap)
+
+    def balance_build(self, sessions, known):
+        """G19: pastikan sesi ke-2 dan seterusnya di jari 1 sampai 3 minimal sepertiga L06/L07."""
+        taught = []
+        seen = set(known)
+        for session in sessions:
+            seen = seen | {w for card in session['cards'] for w in card.get('words', [])}
+            taught.append(seen)
+        for index in range(1, len(sessions)):
+            exs = sessions[index]['exercises']
+            while len(exs) < 18 and 3 * sum(player_type(e) in BUILD for e in exs) < len(exs):
+                moved = None
+                for donor_idx in range(len(sessions)):
+                    if donor_idx == index:
+                        continue
+                    donor = sessions[donor_idx]['exercises']
+                    if len(donor) <= 4:
+                        continue
+                    d_build = sum(player_type(e) in BUILD for e in donor)
+                    if donor_idx > 0 and 3 * (d_build - 1) < len(donor) - 1:
+                        continue
+                    cand = next(
+                        (
+                            e for e in reversed(donor)
+                            if e['kind'] == 'drill' and player_type(e) == 'L06'
+                            and e.get('_warmup') is None and e.get('_cover') is None
+                            and not e.get('_needed') and item_ids(e) <= taught[index]
+                        ),
+                        None,
+                    )
+                    if cand is not None:
+                        donor.remove(cand)
+                        exs.append(cand)
+                        moved = cand
+                        break
+                if moved is None:
+                    break
 
     def make_word_drill(self, word_key, kinds, pool, paw, step):
         entry = pool.words.get(word_key)

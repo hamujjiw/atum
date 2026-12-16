@@ -42,14 +42,14 @@ CARRIERS += [
      'example': {'jp': '外', 'kana': 'そと', 'meaning': text('luar', 'outside')}},
 ]
 
-TOKI_CHILD = L('{child}の{toki}、{outside}でよく{play-v}', 'Waktu kecil, sering bermain di luar.',
+TOKI_CHILD = L('{child}の{toki}、{outside}でよくあそびました', 'Waktu kecil, saya sering bermain di luar.',
                'When I was a child, I often played outside.', 'toki-clause')
 TOKI_FREE = L('{free-na}{toki}、{music}を{listen-v}', 'Saat senggang, mendengarkan musik.',
               'When free, listen to music.', 'toki-clause')
 TOKI_LONELY = L('{lonely-a}{toki}、{family}に{phone-n}をします', 'Saat kesepian, saya menelepon keluarga.',
                 'When I am lonely, I call my family.', 'toki-clause')
-TOKI_RAIN = L('{rain}の{toki}、{outside}へ{go-nai}です', 'Saat hujan, tidak pergi ke luar.',
-              'When it rains, do not go outside.', 'toki-clause')
+TOKI_RAIN = L('{rain}の{toki}、{outside}へいきません', 'Saat hujan, saya tidak pergi ke luar.',
+              'When it rains, I do not go outside.', 'toki-clause')
 TOKI_GO_OUT = L('{house}を{leave-v}{toki}、{window}を{close-tr-masu}', 'Saat keluar rumah, saya menutup jendela.',
                 'When leaving home, I close the window.', 'toki-clause')
 TOKI_TROUBLE = L('{trouble-v}{toki}、{teacher}に{listen-v}', 'Saat kesulitan, bertanya kepada guru.',
@@ -83,12 +83,12 @@ TO_MOVE = L('{blue-a}{button-n}を{push-v}と、{machine-n}が{move-masu}',
 TO_BROKEN = L('{machine-n}が{broken-n}の{toki}、{trouble-masu}', 'Saat mesin rusak, kita kesulitan.',
               'When a machine is out of order, it is troublesome.', 'toki-clause')
 
-ASK_HOW_TICKET = L('{ticket}は{how-to-do}{buy-masu}か', 'Tiketnya dibeli dengan cara bagaimana?',
+ASK_HOW_TICKET = L('{ticket}は{how-to-do}{buy-masu}か', 'Bagaimana cara membeli tiketnya?',
                    'How do you buy a ticket?', 'douyatte')
 ANS_HOW_TICKET = L('{money}を{put-in-masu}。そして{button-n}を{push-masu}',
                    'Masukkan uang. Lalu tekan tombolnya.',
                    'Put in money. Then press the button.', None)
-ASK_HOW_STATION = L('{station}まで{how-to-do}{go-masu}か', 'Ke stasiun pergi dengan cara bagaimana?',
+ASK_HOW_STATION = L('{station}まで{how-to-do}{go-masu}か', 'Bagaimana cara pergi ke stasiun?',
                     'How do you get to the station?', 'douyatte')
 ANS_HOW_STATION = L('{bridge-n}を{cross-te}、{left}へ{turn-te}ください',
                     'Seberangi jembatan, lalu belok kiri.',
@@ -108,7 +108,7 @@ PAW33 = P.build([
         {'words': [*GROUPS['state-n'], 'crosswalk', 'bridge-n']},
         P.pattern('toki-clause', 'Pakai とき untuk "ketika/saat ...": Nのとき, いAとき, なAなとき, Vkamus/Vたとき.',
                   'Use とき for "when ...": Nのとき, い-adjとき, な-adjなとき, V-dict/Vたとき.',
-                  TOKI_LONELY, TOKI_RAIN),
+                  TOKI_LONELY, TOKI_CROSS),
         {'carrier': '外'},
     ], [
         understand('tk-listen', 'listen', [TOKI_LONELY], [TOKI_RAIN], [TOKI_GO_OUT]),
@@ -117,8 +117,8 @@ PAW33 = P.build([
         P.carrier('carrier-soto', 'outside', ['outside', 'inside', 'front']),
         P.write('tk-lonely-guided', 'toki-clause', '{lonely-a}{toki}{family}に{phone-n}をします',
                 'Bilang saat kesepian, kamu menelepon keluarga.', 'Say when you are lonely, you call your family.'),
-        P.write('tk-rain-guided', 'toki-clause', '{rain}の{toki}{outside}へ{go-nai}です',
-                'Bilang saat hujan, tidak pergi ke luar.', 'Say when it rains, you do not go outside.'),
+        P.write('tk-rain-guided', 'toki-clause', ['{rain}の{toki}{outside}へいきません', '{rain}の{toki}{outside}へ行きません'],
+                'Bilang saat hujan, kamu tidak pergi ke luar.', 'Say when it rains, you do not go outside.'),
         match('state-n-words', GROUPS['state-n']),
     ]),
     step('two', 'Akibat otomatis pada mesin dan rute (Vと)', 'Automatic results on machines and routes (Vと)', [

@@ -13,7 +13,7 @@ import { availableKanji } from '@/domain/kanjiAvailability'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useAdmin, useLearnedView } from '@/hooks/useAdmin'
 import { aidOn } from '@/hooks/useReadingAid'
-import { audioService, progressService } from '@/services'
+import { audioService, localeService, progressService } from '@/services'
 import { citySigns, course, itemsById, kanaTable } from '@/services/local/contentService'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
@@ -60,6 +60,7 @@ export function KanaSession({ mode }: { mode: Mode }) {
           itemsById,
           audioService.hasLetter,
           !kanaPassed(progress.kana) && !marksLessonDone(progress.kana),
+          localeService.locale,
         )
       : null
   })

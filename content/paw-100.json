@@ -53,6 +53,33 @@
       "form": true
     },
     {
+      "key": "fuumi",
+      "jp": "ふうみ",
+      "meaning": {
+        "id": "cita rasa, aroma",
+        "en": "flavor"
+      },
+      "spellings": ["風味"]
+    },
+    {
+      "key": "ajitsuke",
+      "jp": "あじつけ",
+      "meaning": {
+        "id": "bumbu, perasa",
+        "en": "seasoning"
+      },
+      "spellings": ["味付け"]
+    },
+    {
+      "key": "eiyou",
+      "jp": "えいよう",
+      "meaning": {
+        "id": "gizi, nutrisi",
+        "en": "nutrition"
+      },
+      "spellings": ["栄養"]
+    },
+    {
       "key": "dashi",
       "jp": "だし",
       "meaning": {
@@ -97,6 +124,33 @@
       },
       "spellings": ["暑くないです"],
       "form": true
+    },
+    {
+      "key": "hikaku",
+      "jp": "ひかく",
+      "meaning": {
+        "id": "perbandingan",
+        "en": "comparison"
+      },
+      "spellings": ["比較"]
+    },
+    {
+      "key": "reitou",
+      "jp": "れいとう",
+      "meaning": {
+        "id": "beku, pembekuan",
+        "en": "freezing, frozen"
+      },
+      "spellings": ["冷凍"]
+    },
+    {
+      "key": "shoumikigen",
+      "jp": "しょうみきげん",
+      "meaning": {
+        "id": "tanggal baik sebelum",
+        "en": "best-before date"
+      },
+      "spellings": ["賞味期限"]
     }
   ],
   "carriers": [
@@ -160,6 +214,9 @@
         },
         {
           "words": ["kushikatsu", "kangaereba"]
+        },
+        {
+          "words": ["fuumi", "ajitsuke", "eiyou"]
         },
         {
           "pattern": "ba-hodo",
@@ -240,7 +297,7 @@
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["takoyaki", "kushikatsu", "tabereba", "mireba", "kangaereba"]
+          "words": ["takoyaki", "kushikatsu", "tabereba", "mireba"]
         },
         {
           "kind": "drill",
@@ -253,12 +310,12 @@
               "en": "takoyaki"
             },
             {
-              "id": "merepotkan",
-              "en": "troublesome"
+              "id": "penyelesaian",
+              "en": "solution, resolution"
             },
             {
-              "id": "kebanggaan",
-              "en": "pride"
+              "id": "lebih awal",
+              "en": "a bit early"
             }
           ],
           "answer": 0,
@@ -315,31 +372,6 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["takoyaki"],
-          "meaning": {
-            "id": "takoyaki",
-            "en": "takoyaki"
-          },
-          "choices": ["たこやき", "めんどう", "じまん"],
-          "answer": 0,
-          "key": "one-02-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "osaka", "tokubetsu", "town"],
-          "trains": "nitotte",
-          "meaning": {
-            "id": "Bagi saya, Osaka adalah kota yang istimewa.",
-            "en": "For me, Osaka is a special city."
-          },
-          "tokens": ["私", "にとって", "おおさか", "は", "とくべつ", "な", "町", "です"],
-          "distractors": ["たこやき"],
-          "key": "one-08-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L09",
           "words": ["shinjin", "kisoku", "keep-rule"],
           "trains": "beki",
@@ -352,18 +384,6 @@
           "choices": ["べき", "づらい", "ぎみ"],
           "answer": 0,
           "key": "one-14-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tabereba"],
-          "meaning": {
-            "id": "kalau makan",
-            "en": "if you eat"
-          },
-          "choices": ["食べれば", "見れば", "食べずに"],
-          "answer": 0,
-          "key": "one-04-l04"
         },
         {
           "kind": "drill",
@@ -420,8 +440,8 @@
               "en": "takoyaki"
             },
             {
-              "id": "lebih awal",
-              "en": "a bit early"
+              "id": "tugas pekerjaan",
+              "en": "business duties"
             }
           ],
           "answer": 0,
@@ -442,8 +462,8 @@
               "en": "takoyaki"
             },
             {
-              "id": "pegawai baru",
-              "en": "newcomer"
+              "id": "konfirmasi, pengecekan",
+              "en": "confirmation, check"
             }
           ],
           "answer": 0,
@@ -473,15 +493,25 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["tokubetsu"],
-          "meaning": {
-            "id": "istimewa",
-            "en": "special"
-          },
-          "choices": ["とくべつ", "くしかつ", "めんどう"],
+          "type": "L02",
+          "words": ["takoyaki"],
+          "jp": "たこやき",
+          "choices": [
+            {
+              "id": "takoyaki",
+              "en": "takoyaki"
+            },
+            {
+              "id": "kushikatsu (tusuk goreng)",
+              "en": "kushikatsu (fried skewers)"
+            },
+            {
+              "id": "merepotkan",
+              "en": "troublesome"
+            }
+          ],
           "answer": 0,
-          "key": "one-57-l04"
+          "key": "one-36-l02"
         },
         {
           "kind": "drill",
@@ -494,7 +524,32 @@
           },
           "tokens": ["おおさか", "の", "町", "は", "見れば", "見る", "ほど", "面白い", "です"],
           "distractors": ["うちに"],
-          "key": "one-37-l06"
+          "key": "one-39-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kangaereba"],
+          "meaning": {
+            "id": "kalau dipikir",
+            "en": "if you think"
+          },
+          "choices": ["考えれば", "見れば", "来れば"],
+          "answer": 0,
+          "key": "one-35-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shinjin", "kisoku", "keep-rule"],
+          "trains": "beki",
+          "meaning": {
+            "id": "Pegawai baru seharusnya menaati peraturan.",
+            "en": "Newcomers should follow the rules."
+          },
+          "tokens": ["新人", "は", "きそく", "を", "守る", "べきです"],
+          "distractors": ["くしかつ"],
+          "key": "one-41-l06"
         },
         {
           "kind": "drill",
@@ -509,27 +564,14 @@
           "after": "です",
           "choices": ["ばかり", "からには", "べき"],
           "answer": 0,
-          "key": "one-53-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shinjin", "kisoku", "keep-rule"],
-          "trains": "beki",
-          "meaning": {
-            "id": "Pegawai baru seharusnya menaati peraturan.",
-            "en": "Newcomers should follow the rules."
-          },
-          "tokens": ["新人", "は", "きそく", "を", "守る", "べきです"],
-          "distractors": ["くしかつ"],
-          "key": "one-39-l06"
+          "key": "one-54-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
           "words": ["eat-ta", "later-adv", "plate", "araimasu"],
           "trains": "ta-ato-de",
-          "choiceTrains": ["ta-ato-de", "zuni"],
+          "choiceTrains": ["ta-ato-de", "ta-ato-de"],
           "meaning": {
             "id": "Sesudah makan, saya mencuci piring.",
             "en": "After eating, I wash the dishes."
@@ -537,25 +579,81 @@
           "choices": [
             "食べた後で、さらを洗います",
             "なべを食べた後で、さらを洗います",
-            "朝ご飯を食べずに会社へ行きました"
+            "野菜を切った後で、なべに入れます"
           ],
           "answer": 0,
-          "key": "one-47-l04"
+          "key": "one-49-l04"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["meat", "kawarini", "toufu", "put-in-masu"],
-          "trains": "kawari-ni",
-          "meaning": {
-            "id": "Sebagai ganti daging, saya masukkan tahu.",
-            "en": "I put in tofu instead of meat."
-          },
-          "before": "肉",
-          "after": "にとうふを入れます",
-          "choices": ["のかわり", "のうえ", "のまえ"],
+          "type": "L03",
+          "words": ["fuumi"],
+          "jp": "風味",
+          "choices": [
+            {
+              "id": "cita rasa, aroma",
+              "en": "flavor"
+            },
+            {
+              "id": "gizi, nutrisi",
+              "en": "nutrition"
+            },
+            {
+              "id": "penyelesaian",
+              "en": "solution, resolution"
+            }
+          ],
           "answer": 0,
-          "key": "one-56-l09"
+          "key": "one-64-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ajitsuke"],
+          "jp": "味付け",
+          "choices": [
+            {
+              "id": "bumbu, perasa",
+              "en": "seasoning"
+            },
+            {
+              "id": "gizi, nutrisi",
+              "en": "nutrition"
+            },
+            {
+              "id": "takoyaki",
+              "en": "takoyaki"
+            }
+          ],
+          "answer": 0,
+          "key": "one-66-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["eiyou"],
+          "jp": "えいよう",
+          "choices": [
+            {
+              "id": "gizi, nutrisi",
+              "en": "nutrition"
+            },
+            {
+              "id": "bumbu, perasa",
+              "en": "seasoning"
+            },
+            {
+              "id": "penyelesaian",
+              "en": "solution, resolution"
+            }
+          ],
+          "answer": 0,
+          "key": "one-68-l03"
+        },
+        {
+          "key": "one-82-l05",
+          "kind": "match",
+          "words": ["tabereba", "mireba", "kushikatsu", "kangaereba"]
         },
         {
           "kind": "drill",
@@ -568,7 +666,19 @@
           },
           "tokens": ["たこやき", "は", "食べれば", "食べる", "ほど", "おいしい", "です"],
           "distractors": ["見れば"],
-          "key": "one-66-l06"
+          "key": "one-70-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["fuumi"],
+          "meaning": {
+            "id": "cita rasa, aroma",
+            "en": "flavor"
+          },
+          "choices": ["風味", "えいよう", "かいけつ"],
+          "answer": 0,
+          "key": "one-65-l04"
         },
         {
           "kind": "drill",
@@ -581,25 +691,19 @@
           },
           "tokens": ["会議", "には", "早め", "に", "行く", "べきです"],
           "distractors": ["考えれば"],
-          "key": "one-68-l06"
+          "key": "one-72-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hot", "uchini", "eat-mashou"],
-          "trains": "uchi-ni",
-          "choiceTrains": ["uchi-ni", "zuni"],
+          "words": ["ajitsuke"],
           "meaning": {
-            "id": "Ayo makan selagi panas.",
-            "en": "Let's eat while it's hot."
+            "id": "bumbu, perasa",
+            "en": "seasoning"
           },
-          "choices": [
-            "熱いうちに食べましょう",
-            "明るいうちに帰りましょう",
-            "朝ご飯を食べずに会社へ行きました"
-          ],
+          "choices": ["味付け", "えいよう", "たこやき"],
           "answer": 0,
-          "key": "one-78-l04"
+          "key": "one-67-l04"
         },
         {
           "kind": "drill",
@@ -617,116 +721,19 @@
               "en": "if you look"
             }
           ],
-          "key": "one-67-l06j"
-        },
-        {
-          "key": "one-79-l05",
-          "kind": "match",
-          "words": ["tabereba", "mireba", "kushikatsu", "kangaereba"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["eat-ta", "later-adv", "plate", "araimasu"],
-          "trains": "ta-ato-de",
-          "choiceTrains": ["ta-ato-de", "zuni"],
-          "jp": "食べた後で、さらを洗います",
-          "choices": [
-            {
-              "id": "Sesudah makan, saya mencuci piring.",
-              "en": "After eating, I wash the dishes."
-            },
-            {
-              "id": "Sesudah makan nabe, saya mencuci piring.",
-              "en": "After eating the hot pot, I wash the dishes."
-            },
-            {
-              "id": "Saya pergi ke kantor tanpa sarapan.",
-              "en": "I went to the office without eating breakfast."
-            }
-          ],
-          "answer": 0,
-          "key": "one-81-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tabereba"],
-          "jp": "食べれば",
-          "choices": [
-            {
-              "id": "kalau makan",
-              "en": "if you eat"
-            },
-            {
-              "id": "kalau dipikir",
-              "en": "if you think"
-            },
-            {
-              "id": "kalau melihat",
-              "en": "if you look"
-            }
-          ],
-          "answer": 0,
-          "key": "one-83-l03"
+          "key": "one-71-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["taisetsu"],
+          "words": ["eiyou"],
           "meaning": {
-            "id": "berharga, penting",
-            "en": "precious, important"
+            "id": "gizi, nutrisi",
+            "en": "nutrition"
           },
-          "choices": ["大切", "くしかつ", "めんどう"],
+          "choices": ["えいよう", "味付け", "かいけつ"],
           "answer": 0,
-          "key": "one-84-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["takoyaki"],
-          "jp": "たこやき",
-          "choices": [
-            {
-              "id": "takoyaki",
-              "en": "takoyaki"
-            },
-            {
-              "id": "kushikatsu (tusuk goreng)",
-              "en": "kushikatsu (fried skewers)"
-            },
-            {
-              "id": "alasan hidup",
-              "en": "purpose in life"
-            }
-          ],
-          "answer": 0,
-          "key": "one-85-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["eat-ta", "later-adv", "plate", "araimasu"],
-          "trains": "ta-ato-de",
-          "choiceTrains": ["ta-ato-de", "zuni"],
-          "jp": "食べた後で、さらを洗います",
-          "choices": [
-            {
-              "id": "Sesudah makan, saya mencuci piring.",
-              "en": "After eating, I wash the dishes."
-            },
-            {
-              "id": "Sesudah makan nabe, saya mencuci piring.",
-              "en": "After eating the hot pot, I wash the dishes."
-            },
-            {
-              "id": "Saya pergi ke kantor tanpa sarapan.",
-              "en": "I went to the office without eating breakfast."
-            }
-          ],
-          "answer": 0,
-          "key": "one-80-l03"
+          "key": "one-69-l04"
         }
       ],
       "sessions": [
@@ -741,10 +748,7 @@
             "one-03-l02",
             "one-05-l03",
             "one-07-l05",
-            "one-02-l04",
-            "one-08-l06",
             "one-14-l09",
-            "one-04-l04",
             "one-13-l06",
             "one-06-l04",
             "one-09-l09",
@@ -793,30 +797,34 @@
             "one-33-l03",
             "one-34-l02",
             "s1-match-1",
-            "one-57-l04",
+            "one-36-l02",
             "s1-write-1",
-            "one-37-l06",
-            "one-53-l09",
             "one-39-l06",
+            "one-35-l04",
+            "one-41-l06",
+            "one-54-l09",
             "s1-write-2",
-            "one-47-l04",
-            "one-56-l09"
+            "one-49-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["fuumi", "ajitsuke", "eiyou"]
+            }
+          ],
           "exercises": [
-            "one-66-l06",
+            "one-64-l03",
+            "one-66-l02",
+            "one-68-l03",
+            "one-82-l05",
             "s1-write-3",
-            "one-68-l06",
-            "one-78-l04",
-            "one-67-l06j",
-            "one-79-l05",
-            "one-81-l02",
-            "one-83-l03",
-            "one-84-l04",
-            "one-85-l02",
-            "one-80-l03"
+            "one-70-l06",
+            "one-65-l04",
+            "one-72-l06",
+            "one-67-l04",
+            "one-71-l06j",
+            "one-69-l04"
           ]
         }
       ]
@@ -833,6 +841,9 @@
         },
         {
           "words": ["kokunai", "atsukunai"]
+        },
+        {
+          "words": ["hikaku", "reitou", "shoumikigen"]
         },
         {
           "pattern": "hodo-nai",
@@ -913,7 +924,7 @@
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["dashi", "kansai", "kantou", "kokunai", "atsukunai"]
+          "words": ["dashi", "kansai", "kantou", "kokunai"]
         },
         {
           "kind": "drill",
@@ -930,12 +941,12 @@
               "en": "Kanto"
             },
             {
-              "id": "lebih awal",
-              "en": "a bit early"
+              "id": "kushikatsu (tusuk goreng)",
+              "en": "kushikatsu (fried skewers)"
             }
           ],
           "answer": 0,
-          "key": "two-116-l03"
+          "key": "two-102-l03"
         },
         {
           "kind": "drill",
@@ -952,12 +963,12 @@
               "en": "Kanto"
             },
             {
-              "id": "takoyaki",
-              "en": "takoyaki"
+              "id": "bumbu, perasa",
+              "en": "seasoning"
             }
           ],
           "answer": 0,
-          "key": "two-118-l02"
+          "key": "two-104-l02"
         },
         {
           "kind": "drill",
@@ -974,29 +985,17 @@
               "en": "Kansai"
             },
             {
-              "id": "merepotkan",
-              "en": "troublesome"
+              "id": "cita rasa, aroma",
+              "en": "flavor"
             }
           ],
           "answer": 0,
-          "key": "two-120-l03"
+          "key": "two-106-l03"
         },
         {
-          "key": "two-123-l05",
+          "key": "two-109-l05",
           "kind": "match",
           "words": ["dashi", "kansai", "kantou"]
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["dashi"],
-          "meaning": {
-            "id": "kaldu",
-            "en": "soup stock"
-          },
-          "choices": ["だし", "かんとう", "早め"],
-          "answer": 0,
-          "key": "two-117-l04"
         },
         {
           "kind": "drill",
@@ -1009,92 +1008,31 @@
           },
           "tokens": ["社員", "にとって", "休み", "は", "大切", "です"],
           "distractors": ["だし"],
-          "key": "two-125-l06"
+          "key": "two-111-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hot", "uchini", "eat-mashou"],
-          "trains": "uchi-ni",
-          "choiceTrains": ["uchi-ni", "zuni"],
-          "jp": "熱いうちに食べましょう",
+          "words": ["eat-ta", "later-adv", "plate", "araimasu"],
+          "trains": "ta-ato-de",
+          "choiceTrains": ["ta-ato-de", "ta-ato-de"],
+          "jp": "食べた後で、さらを洗います",
           "choices": [
             {
-              "id": "Ayo makan selagi panas.",
-              "en": "Let's eat while it's hot."
+              "id": "Sesudah makan, saya mencuci piring.",
+              "en": "After eating, I wash the dishes."
             },
             {
-              "id": "Ayo pulang selagi masih terang.",
-              "en": "Let's go home while it's still light."
+              "id": "Sesudah makan nabe, saya mencuci piring.",
+              "en": "After eating the hot pot, I wash the dishes."
             },
             {
-              "id": "Saya pergi ke kantor tanpa sarapan.",
-              "en": "I went to the office without eating breakfast."
+              "id": "Sesudah memotong sayur, saya masukkan ke nabe.",
+              "en": "After cutting the vegetables, I put them in the pot."
             }
           ],
           "answer": 0,
-          "key": "two-124-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kansai"],
-          "meaning": {
-            "id": "Kansai",
-            "en": "Kansai"
-          },
-          "choices": ["かんさい", "かんとう", "たこやき"],
-          "answer": 0,
-          "key": "two-119-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["boss", "company", "jiman"],
-          "trains": "nitotte",
-          "meaning": {
-            "id": "Bagi direktur, perusahaannya adalah kebanggaan.",
-            "en": "For the president, the company is a source of pride."
-          },
-          "tokens": ["社長", "にとって", "会社", "は", "じまん", "です"],
-          "distractors": ["たこやき"],
-          "key": "two-129-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kantou"],
-          "meaning": {
-            "id": "Kanto",
-            "en": "Kanto"
-          },
-          "choices": ["かんとう", "かんさい", "めんどう"],
-          "answer": 0,
-          "key": "two-121-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hot", "uchini", "eat-mashou"],
-          "trains": "uchi-ni",
-          "choiceTrains": ["uchi-ni", "zuni"],
-          "jp": "熱いうちに食べましょう",
-          "choices": [
-            {
-              "id": "Ayo makan selagi panas.",
-              "en": "Let's eat while it's hot."
-            },
-            {
-              "id": "Ayo pulang selagi masih terang.",
-              "en": "Let's go home while it's still light."
-            },
-            {
-              "id": "Saya pergi ke kantor tanpa sarapan.",
-              "en": "I went to the office without eating breakfast."
-            }
-          ],
-          "answer": 0,
-          "key": "two-122-l03"
+          "key": "two-110-l02"
         },
         {
           "kind": "drill",
@@ -1108,7 +1046,57 @@
           "tokens": ["朝ご飯", "を", "食べずに", "会社", "へ", "行きました"],
           "distractors": ["だし"],
           "alternatives": [["食べずに", "会社", "へ", "朝ご飯", "を", "行きました"]],
-          "key": "two-133-l06"
+          "key": "two-115-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kantou"],
+          "meaning": {
+            "id": "Kanto",
+            "en": "Kanto"
+          },
+          "choices": ["かんとう", "かんさい", "風味"],
+          "answer": 0,
+          "key": "two-107-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["eat-ta", "later-adv", "plate", "araimasu"],
+          "trains": "ta-ato-de",
+          "choiceTrains": ["ta-ato-de", "ta-ato-de"],
+          "jp": "食べた後で、さらを洗います",
+          "choices": [
+            {
+              "id": "Sesudah makan, saya mencuci piring.",
+              "en": "After eating, I wash the dishes."
+            },
+            {
+              "id": "Sesudah makan nabe, saya mencuci piring.",
+              "en": "After eating the hot pot, I wash the dishes."
+            },
+            {
+              "id": "Sesudah memotong sayur, saya masukkan ke nabe.",
+              "en": "After cutting the vegetables, I put them in the pot."
+            }
+          ],
+          "answer": 0,
+          "key": "two-108-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["map", "tsukawazuni", "umeda", "go-mashita"],
+          "trains": "zuni",
+          "meaning": {
+            "id": "Saya pergi sampai Umeda tanpa memakai peta.",
+            "en": "I went to Umeda without using a map."
+          },
+          "tokens": ["地図", "を", "使わずに", "うめだ", "まで", "行きました"],
+          "distractors": ["たこやき"],
+          "alternatives": [["使わずに", "うめだ", "まで", "地図", "を", "行きました"]],
+          "key": "two-119-l06"
         },
         {
           "kind": "drill",
@@ -1125,7 +1113,12 @@
             "かんさいのだしはかんとうほどこかったです"
           ],
           "answer": 0,
-          "key": "two-148-l04"
+          "key": "two-134-l04"
+        },
+        {
+          "key": "two-135-l05",
+          "kind": "match",
+          "words": ["atsukunai", "takoyaki", "tabereba", "mireba"]
         },
         {
           "kind": "drill",
@@ -1135,35 +1128,34 @@
             "id": "kushikatsu (tusuk goreng)",
             "en": "kushikatsu (fried skewers)"
           },
-          "choices": ["くしかつ", "かんとう", "めんどう"],
+          "choices": ["くしかつ", "かんとう", "味付け"],
           "answer": 0,
-          "key": "two-164-l04"
+          "key": "two-151-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["map", "tsukawazuni", "umeda", "go-mashita"],
-          "trains": "zuni",
+          "words": ["tsuuyaku", "osaka", "company", "work-masu"],
+          "trains": "toshite",
           "meaning": {
-            "id": "Saya pergi sampai Umeda tanpa memakai peta.",
-            "en": "I went to Umeda without using a map."
+            "id": "Saya bekerja sebagai penerjemah di perusahaan di Osaka.",
+            "en": "I work as an interpreter at a company in Osaka."
           },
-          "tokens": ["地図", "を", "使わずに", "うめだ", "まで", "行きました"],
-          "distractors": ["こくないです"],
-          "alternatives": [["使わずに", "うめだ", "まで", "地図", "を", "行きました"]],
-          "key": "two-153-l06"
+          "tokens": ["つうやく", "として", "おおさか", "の", "会社", "で", "働きます"],
+          "distractors": ["かんとう"],
+          "key": "two-140-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kangaereba"],
+          "words": ["tokubetsu"],
           "meaning": {
-            "id": "kalau dipikir",
-            "en": "if you think"
+            "id": "istimewa",
+            "en": "special"
           },
-          "choices": ["考えれば", "見れば", "来れば"],
+          "choices": ["とくべつ", "かんとう", "だし"],
           "answer": 0,
-          "key": "two-166-l04"
+          "key": "two-153-l04"
         },
         {
           "kind": "drill",
@@ -1181,57 +1173,19 @@
               "en": "takoyaki"
             }
           ],
-          "key": "two-154-l06j"
+          "key": "two-141-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["jiman"],
+          "words": ["taisetsu"],
           "meaning": {
-            "id": "kebanggaan",
-            "en": "pride"
+            "id": "berharga, penting",
+            "en": "precious, important"
           },
-          "choices": ["じまん", "かんとう", "かんさい"],
+          "choices": ["大切", "かんとう", "だし"],
           "answer": 0,
-          "key": "two-168-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tsuuyaku", "osaka", "company", "work-masu"],
-          "trains": "toshite",
-          "meaning": {
-            "id": "Saya bekerja sebagai penerjemah di perusahaan di Osaka.",
-            "en": "I work as an interpreter at a company in Osaka."
-          },
-          "tokens": ["つうやく", "として", "おおさか", "の", "会社", "で", "働きます"],
-          "distractors": ["かんとう"],
-          "key": "two-155-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ikigai"],
-          "meaning": {
-            "id": "alasan hidup",
-            "en": "purpose in life"
-          },
-          "choices": ["生きがい", "かんとう", "だし"],
-          "answer": 0,
-          "key": "two-170-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tokyo", "udon", "osaka", "not-tasty"],
-          "trains": "hodo-nai",
-          "meaning": {
-            "id": "Udon Tokyo tidak seenak udon Osaka.",
-            "en": "Udon in Tokyo is not as tasty as in Osaka."
-          },
-          "tokens": ["とうきょう", "の", "うどん", "は", "おおさか", "ほど", "おいしくないです"],
-          "distractors": ["かんさい"],
-          "key": "two-179-l06"
+          "key": "two-155-l04"
         },
         {
           "kind": "drill",
@@ -1244,12 +1198,118 @@
           },
           "tokens": ["けんしゅうせい", "として", "にほん", "に", "来ました"],
           "distractors": ["かんさい"],
-          "key": "two-183-l06"
+          "key": "two-142-l06"
         },
         {
-          "key": "two-192-l05",
+          "kind": "drill",
+          "type": "L04",
+          "words": ["jiman"],
+          "meaning": {
+            "id": "kebanggaan",
+            "en": "pride"
+          },
+          "choices": ["じまん", "かんとう", "かんさい"],
+          "answer": 0,
+          "key": "two-157-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hikaku"],
+          "jp": "ひかく",
+          "choices": [
+            {
+              "id": "perbandingan",
+              "en": "comparison"
+            },
+            {
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
+            },
+            {
+              "id": "kaldu",
+              "en": "soup stock"
+            }
+          ],
+          "answer": 0,
+          "key": "two-166-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["reitou"],
+          "jp": "れいとう",
+          "choices": [
+            {
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
+            },
+            {
+              "id": "perbandingan",
+              "en": "comparison"
+            },
+            {
+              "id": "bumbu, perasa",
+              "en": "seasoning"
+            }
+          ],
+          "answer": 0,
+          "key": "two-168-l02"
+        },
+        {
+          "key": "two-170-l05",
           "kind": "match",
-          "words": ["dashi", "kansai", "kantou", "kokunai"]
+          "words": ["shoumikigen", "takoyaki", "tabereba", "mireba"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ikigai"],
+          "meaning": {
+            "id": "alasan hidup",
+            "en": "purpose in life"
+          },
+          "choices": ["生きがい", "れいとう", "かんとう"],
+          "answer": 0,
+          "key": "two-187-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tokyo", "udon", "osaka", "not-tasty"],
+          "trains": "hodo-nai",
+          "meaning": {
+            "id": "Udon Tokyo tidak seenak udon Osaka.",
+            "en": "Udon in Tokyo is not as tasty as in Osaka."
+          },
+          "tokens": ["とうきょう", "の", "うどん", "は", "おおさか", "ほど", "おいしくないです"],
+          "distractors": ["かんさい"],
+          "key": "two-171-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["daihyou", "meeting-n", "go-masu"],
+          "trains": "toshite",
+          "meaning": {
+            "id": "Saya pergi ke rapat sebagai perwakilan.",
+            "en": "I go to the meeting as a representative."
+          },
+          "tokens": ["だいひょう", "として", "会議", "に", "行きます"],
+          "distractors": ["こくないです"],
+          "key": "two-175-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hikaku"],
+          "meaning": {
+            "id": "perbandingan",
+            "en": "comparison"
+          },
+          "choices": ["ひかく", "れいとう", "だし"],
+          "answer": 0,
+          "key": "two-167-l04"
         },
         {
           "kind": "drill",
@@ -1267,19 +1327,19 @@
               "en": "Kansai"
             }
           ],
-          "key": "two-180-l06j"
+          "key": "two-172-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shinjin"],
+          "words": ["reitou"],
           "meaning": {
-            "id": "pegawai baru",
-            "en": "newcomer"
+            "id": "beku, pembekuan",
+            "en": "freezing, frozen"
           },
-          "choices": ["新人", "かんとう", "だし"],
+          "choices": ["れいとう", "ひかく", "味付け"],
           "answer": 0,
-          "key": "two-195-l04"
+          "key": "two-169-l04"
         },
         {
           "kind": "drill",
@@ -1292,16 +1352,77 @@
               "en": "soup stock"
             },
             {
-              "id": "Kanto",
-              "en": "Kanto"
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
             },
             {
-              "id": "lebih awal",
-              "en": "a bit early"
+              "id": "bumbu, perasa",
+              "en": "seasoning"
             }
           ],
           "answer": 0,
-          "key": "two-196-l02"
+          "key": "two-188-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kansai", "dashi", "kantou", "kokunai"],
+          "trains": "hodo-nai",
+          "meaning": {
+            "id": "Kaldu Kansai tidak sepekat kaldu Kanto.",
+            "en": "Soup stock in Kansai is not as strong as in Kanto."
+          },
+          "tokens": ["かんさい", "の", "だし", "は", "かんとう", "ほど", "こくないです"],
+          "distractors": ["食べれば"],
+          "key": "two-206-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["osaka", "hikkoshita"],
+          "trains": "ta-bakari",
+          "meaning": {
+            "id": "Saya baru saja pindah ke Osaka.",
+            "en": "I just moved to Osaka."
+          },
+          "tokens": ["おおさか", "に", "引っ越した", "ばかりです"],
+          "distractors": ["だし"],
+          "key": "two-208-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tokyo", "udon", "osaka", "not-tasty"],
+          "trains": "hodo-nai",
+          "meaning": {
+            "id": "Udon Tokyo tidak seenak udon Osaka.",
+            "en": "Udon in Tokyo is not as tasty as in Osaka."
+          },
+          "choices": [
+            "とうきょうのうどんはおおさかほどおいしくないです",
+            "とうきょうのうどんはおおさかほどおいしいです",
+            "とうきょうのうどんはおおさかほどおいしかったです"
+          ],
+          "answer": 0,
+          "key": "two-218-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kansai", "dashi", "kantou", "kokunai"],
+          "trains": "hodo-nai",
+          "jp": "かんさいのだしはかんとうほどこくないです",
+          "meaning": {
+            "id": "Kaldu Kansai tidak sepekat kaldu Kanto.",
+            "en": "Soup stock in Kansai is not as strong as in Kanto."
+          },
+          "decoys": [
+            {
+              "id": "kalau makan",
+              "en": "if you eat"
+            }
+          ],
+          "key": "two-207-l06j"
         },
         {
           "kind": "drill",
@@ -1314,42 +1435,8 @@
               "en": "Kansai"
             },
             {
-              "id": "Kanto",
-              "en": "Kanto"
-            },
-            {
-              "id": "takoyaki",
-              "en": "takoyaki"
-            }
-          ],
-          "answer": 0,
-          "key": "two-194-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kisoku"],
-          "meaning": {
-            "id": "peraturan",
-            "en": "regulation"
-          },
-          "choices": ["きそく", "かんとう", "たこやき"],
-          "answer": 0,
-          "key": "two-200-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["taisetsu"],
-          "jp": "大切",
-          "choices": [
-            {
-              "id": "berharga, penting",
-              "en": "precious, important"
-            },
-            {
-              "id": "Kanto",
-              "en": "Kanto"
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
             },
             {
               "id": "kaldu",
@@ -1357,7 +1444,59 @@
             }
           ],
           "answer": 0,
-          "key": "two-201-l02"
+          "key": "two-221-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shain", "day-off", "taisetsu"],
+          "trains": "nitotte",
+          "jp": "社員にとって休みは大切です",
+          "meaning": {
+            "id": "Bagi karyawan, hari libur itu penting.",
+            "en": "For employees, days off are important."
+          },
+          "decoys": [
+            {
+              "id": "kaldu",
+              "en": "soup stock"
+            }
+          ],
+          "key": "two-209-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kantou"],
+          "jp": "かんとう",
+          "choices": [
+            {
+              "id": "Kanto",
+              "en": "Kanto"
+            },
+            {
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
+            },
+            {
+              "id": "gizi, nutrisi",
+              "en": "nutrition"
+            }
+          ],
+          "answer": 0,
+          "key": "two-223-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shokuba"],
+          "meaning": {
+            "id": "tempat kerja",
+            "en": "workplace"
+          },
+          "choices": ["しょくば", "れいとう", "ひかく"],
+          "answer": 0,
+          "key": "two-222-l04"
         },
         {
           "kind": "drill",
@@ -1370,16 +1509,50 @@
               "en": "special"
             },
             {
-              "id": "Kanto",
-              "en": "Kanto"
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
             },
             {
-              "id": "kaldu",
-              "en": "soup stock"
+              "id": "Kanto",
+              "en": "Kanto"
             }
           ],
           "answer": 0,
-          "key": "two-199-l03"
+          "key": "two-226-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["taisetsu"],
+          "jp": "大切",
+          "choices": [
+            {
+              "id": "berharga, penting",
+              "en": "precious, important"
+            },
+            {
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
+            },
+            {
+              "id": "Kanto",
+              "en": "Kanto"
+            }
+          ],
+          "answer": 0,
+          "key": "two-228-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["buka"],
+          "meaning": {
+            "id": "bawahan",
+            "en": "subordinate"
+          },
+          "choices": ["部下", "れいとう", "えいよう"],
+          "answer": 0,
+          "key": "two-227-l04"
         }
       ],
       "sessions": [
@@ -1390,18 +1563,16 @@
             }
           ],
           "exercises": [
-            "two-116-l03",
-            "two-118-l02",
-            "two-120-l03",
-            "two-123-l05",
-            "two-117-l04",
-            "two-125-l06",
-            "two-124-l02",
-            "two-119-l04",
-            "two-129-l06",
-            "two-121-l04",
-            "two-122-l03",
-            "two-133-l06"
+            "two-102-l03",
+            "two-104-l02",
+            "two-106-l03",
+            "two-109-l05",
+            "two-111-l06",
+            "two-110-l02",
+            "two-115-l06",
+            "two-107-l04",
+            "two-119-l06",
+            "two-108-l03"
           ]
         },
         {
@@ -1443,33 +1614,54 @@
             }
           ],
           "exercises": [
-            "two-148-l04",
-            "s2-match-1",
-            "two-164-l04",
+            "two-134-l04",
+            "two-135-l05",
+            "two-151-l04",
             "s2-write-2",
-            "two-153-l06",
-            "two-166-l04",
+            "two-140-l06",
+            "two-153-l04",
             "s2-write-1",
-            "two-154-l06j",
-            "two-168-l04",
-            "two-155-l06",
-            "two-170-l04"
+            "two-141-l06j",
+            "two-155-l04",
+            "two-142-l06",
+            "two-157-l04"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["hikaku", "reitou", "shoumikigen"]
+            }
+          ],
+          "exercises": [
+            "two-166-l03",
+            "two-168-l02",
+            "two-170-l05",
+            "two-187-l04",
+            "two-171-l06",
+            "s2-write-3",
+            "two-175-l06",
+            "two-167-l04",
+            "two-172-l06j",
+            "two-169-l04",
+            "two-188-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "two-179-l06",
-            "s2-write-3",
-            "two-183-l06",
-            "two-192-l05",
-            "two-180-l06j",
-            "two-195-l04",
-            "two-196-l02",
-            "two-194-l03",
-            "two-200-l04",
-            "two-201-l02",
-            "two-199-l03"
+            "two-206-l06",
+            "s2-match-1",
+            "two-208-l06",
+            "two-218-l04",
+            "two-207-l06j",
+            "two-221-l03",
+            "two-209-l06j",
+            "two-223-l02",
+            "two-222-l04",
+            "two-226-l03",
+            "two-228-l02",
+            "two-227-l04"
           ]
         }
       ]
@@ -1586,61 +1778,58 @@
             }
           ],
           "answer": 0,
-          "key": "three-232-l02"
+          "key": "three-261-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hayame"],
+          "words": ["gijutsu"],
           "meaning": {
-            "id": "lebih awal",
-            "en": "a bit early"
+            "id": "teknologi, teknik",
+            "en": "technology, skill"
           },
-          "choices": ["早め", "かんとう", "だし"],
+          "choices": ["ぎじゅつ", "れいとう", "かんとう"],
           "answer": 0,
-          "key": "three-248-l04"
+          "key": "three-277-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kansai", "dashi", "kantou", "kokunai"],
-          "trains": "hodo-nai",
+          "words": ["station", "tabako", "suwanai"],
+          "trains": "koto-ni-natteiru",
           "meaning": {
-            "id": "Kaldu Kansai tidak sepekat kaldu Kanto.",
-            "en": "Soup stock in Kansai is not as strong as in Kanto."
+            "id": "Di stasiun tidak boleh merokok.",
+            "en": "You are not supposed to smoke at the station."
           },
-          "tokens": ["かんさい", "の", "だし", "は", "かんとう", "ほど", "こくないです"],
-          "distractors": ["暑くないです"],
-          "key": "three-230-l06"
+          "tokens": ["駅", "で", "たばこ", "を", "すわない", "ことになっています"],
+          "distractors": ["考えれば"],
+          "alternatives": [["たばこ", "を", "駅", "で", "すわない", "ことになっています"]],
+          "key": "three-259-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shain", "seifuku", "wear-v"],
+          "trains": "koto-ni-natteiru",
+          "meaning": {
+            "id": "Karyawan wajib memakai seragam.",
+            "en": "Employees are supposed to wear a uniform."
+          },
+          "tokens": ["社員", "は", "せいふく", "を", "着る", "ことになっています"],
+          "distractors": ["たこやき"],
+          "key": "three-262-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tokyo", "udon", "osaka", "not-tasty"],
-          "trains": "hodo-nai",
+          "words": ["mokuteki"],
           "meaning": {
-            "id": "Udon Tokyo tidak seenak udon Osaka.",
-            "en": "Udon in Tokyo is not as tasty as in Osaka."
+            "id": "tujuan",
+            "en": "purpose, goal"
           },
-          "choices": [
-            "とうきょうのうどんはおおさかほどおいしくないです",
-            "とうきょうのうどんはおおさかほどおいしいです",
-            "とうきょうのうどんはおおさかほどおいしかったです"
-          ],
+          "choices": ["もくてき", "れいとう", "ひかく"],
           "answer": 0,
-          "key": "three-229-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["mendou"],
-          "meaning": {
-            "id": "merepotkan",
-            "en": "troublesome"
-          },
-          "choices": ["めんどう", "かんとう", "たこやき"],
-          "answer": 0,
-          "key": "three-262-l04"
+          "key": "three-289-l04"
         },
         {
           "kind": "drill",
@@ -1653,118 +1842,237 @@
               "en": "kushikatsu (fried skewers)"
             },
             {
-              "id": "Kanto",
-              "en": "Kanto"
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
             },
             {
-              "id": "merepotkan",
-              "en": "troublesome"
+              "id": "kaldu",
+              "en": "soup stock"
             }
           ],
           "answer": 0,
-          "key": "three-285-l02"
+          "key": "three-302-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["daihyou", "meeting-n", "go-masu"],
-          "trains": "toshite",
+          "words": ["gomi", "morning-t", "put-out-v"],
+          "trains": "koto-ni-natteiru",
           "meaning": {
-            "id": "Saya pergi ke rapat sebagai perwakilan.",
-            "en": "I go to the meeting as a representative."
+            "id": "Sampah harus dibuang pagi hari.",
+            "en": "Trash is supposed to go out in the morning."
           },
-          "tokens": ["だいひょう", "として", "会議", "に", "行きます"],
-          "distractors": ["くしかつ"],
-          "key": "three-249-l06"
+          "tokens": ["ごみ", "は", "朝", "出す", "ことになっています"],
+          "distractors": ["たこやき"],
+          "key": "three-279-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tsuuyaku"],
+          "words": ["shinjin"],
           "meaning": {
-            "id": "penerjemah lisan",
-            "en": "interpreter"
+            "id": "pegawai baru",
+            "en": "newcomer"
           },
-          "choices": ["つうやく", "かんとう", "たこやき"],
+          "choices": ["新人", "れいとう", "かんとう"],
           "answer": 0,
-          "key": "three-264-l04"
+          "key": "three-290-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kansai", "dashi", "kantou", "kokunai"],
-          "trains": "hodo-nai",
-          "jp": "かんさいのだしはかんとうほどこくないです",
+          "words": ["again-adv", "aeru", "toiidesune"],
+          "trains": "to-ii",
           "meaning": {
-            "id": "Kaldu Kansai tidak sepekat kaldu Kanto.",
-            "en": "Soup stock in Kansai is not as strong as in Kanto."
+            "id": "Semoga kita bisa bertemu lagi.",
+            "en": "I hope we can meet again."
           },
-          "decoys": [
-            {
-              "id": "nabe, masakan panci",
-              "en": "hot pot"
-            }
-          ],
-          "key": "three-250-l06j"
+          "tokens": ["また", "会える", "といいですね"],
+          "distractors": ["食べれば"],
+          "key": "three-280-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["eat-ta", "later-adv", "plate", "araimasu"],
           "trains": "ta-ato-de",
-          "choiceTrains": ["ta-ato-de", "zuni"],
+          "choiceTrains": ["ta-ato-de", "ta-ato-de"],
           "jp": "食べた後で、さらを洗います",
           "choices": [
             "食べた後で、さらを洗います",
             "なべを食べた後で、さらを洗います",
-            "朝ご飯を食べずに会社へ行きました"
+            "野菜を切った後で、なべに入れます"
           ],
           "answer": 0,
-          "key": "three-282-l02j"
+          "key": "three-299-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["friend", "iwazuni", "osaka", "come-mashita"],
-          "trains": "zuni",
+          "words": ["yakusokushita", "noni", "friend", "kimasendeshita"],
+          "trains": "noni-padahal",
           "meaning": {
-            "id": "Saya datang ke Osaka tanpa bilang ke teman.",
-            "en": "I came to Osaka without telling my friend."
+            "id": "Padahal sudah janji, teman saya tidak datang.",
+            "en": "Even though we promised, my friend did not come."
           },
-          "tokens": ["友達", "に", "言わずに", "おおさか", "へ", "来ました"],
-          "distractors": ["だし"],
-          "alternatives": [["言わずに", "おおさか", "へ", "友達", "に", "来ました"]],
-          "key": "three-251-l06"
+          "tokens": ["やくそくした", "のに、", "友だち", "は", "来ませんでした"],
+          "distractors": ["たこやき"],
+          "key": "three-281-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kenshuusei"],
+          "words": ["kisoku"],
           "meaning": {
-            "id": "peserta pelatihan kerja",
-            "en": "trainee"
+            "id": "peraturan",
+            "en": "regulation"
           },
-          "choices": ["けんしゅうせい", "かんとう", "たこやき"],
+          "choices": ["きそく", "れいとう", "だし"],
           "answer": 0,
-          "key": "three-266-l04"
+          "key": "three-291-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shain", "day-off", "taisetsu"],
-          "trains": "nitotte",
-          "jp": "社員にとって休みは大切です",
+          "words": ["vegetable", "kitta", "later-adv", "nabe", "put-in-masu"],
+          "trains": "ta-ato-de",
           "meaning": {
-            "id": "Bagi karyawan, hari libur itu penting.",
-            "en": "For employees, days off are important."
+            "id": "Sesudah memotong sayur, saya masukkan ke nabe.",
+            "en": "After cutting the vegetables, I put them in the pot."
           },
-          "decoys": [
+          "tokens": ["野菜", "を", "切った", "後で、", "なべ", "に", "入れます"],
+          "distractors": ["食べれば"],
+          "key": "three-282-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tabereba"],
+          "jp": "食べれば",
+          "choices": [
             {
-              "id": "takoyaki",
-              "en": "takoyaki"
+              "id": "kalau makan",
+              "en": "if you eat"
+            },
+            {
+              "id": "kalau dipikir",
+              "en": "if you think"
+            },
+            {
+              "id": "kalau melihat",
+              "en": "if you look"
             }
           ],
-          "key": "three-252-l06j"
+          "answer": 0,
+          "key": "three-300-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["eat-ta", "later-adv", "plate", "araimasu"],
+          "trains": "ta-ato-de",
+          "meaning": {
+            "id": "Sesudah makan, saya mencuci piring.",
+            "en": "After eating, I wash the dishes."
+          },
+          "tokens": ["食べた", "後で、", "さら", "を", "洗います"],
+          "distractors": ["くしかつ"],
+          "key": "three-317-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["taisetsu"],
+          "jp": "大切",
+          "choices": [
+            {
+              "id": "berharga, penting",
+              "en": "precious, important"
+            },
+            {
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
+            },
+            {
+              "id": "Kanto",
+              "en": "Kanto"
+            }
+          ],
+          "answer": 0,
+          "key": "three-323-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["motto", "japanese-lang", "benkyousureba", "good-past"],
+          "trains": "ba-yokatta",
+          "meaning": {
+            "id": "Seharusnya saya belajar bahasa Jepang lebih banyak.",
+            "en": "I wish I had studied more Japanese."
+          },
+          "tokens": ["もっと", "日本語", "を", "勉強すれば", "よかったです"],
+          "distractors": ["考えれば"],
+          "key": "three-318-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hayame"],
+          "meaning": {
+            "id": "lebih awal",
+            "en": "a bit early"
+          },
+          "choices": ["早め", "れいとう", "かんとう"],
+          "answer": 0,
+          "key": "three-324-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nabe", "eat-ta", "later-adv", "plate", "araimasu"],
+          "trains": "ta-ato-de",
+          "meaning": {
+            "id": "Sesudah makan nabe, saya mencuci piring.",
+            "en": "After eating the hot pot, I wash the dishes."
+          },
+          "tokens": ["なべ", "を", "食べた", "後で、", "さら", "を", "洗います"],
+          "distractors": ["考えれば"],
+          "key": "three-319-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["jiman"],
+          "jp": "じまん",
+          "choices": [
+            {
+              "id": "kebanggaan",
+              "en": "pride"
+            },
+            {
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
+            },
+            {
+              "id": "perbandingan",
+              "en": "comparison"
+            }
+          ],
+          "answer": 0,
+          "key": "three-325-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hot", "uchini", "eat-mashou"],
+          "trains": "uchi-ni",
+          "meaning": {
+            "id": "Ayo makan selagi panas.",
+            "en": "Let's eat while it's hot."
+          },
+          "tokens": ["熱い", "うちに", "食べましょう"],
+          "distractors": ["食べれば"],
+          "key": "three-320-l06"
         },
         {
           "kind": "drill",
@@ -1786,34 +2094,33 @@
             }
           ],
           "answer": 0,
-          "key": "three-283-l03"
+          "key": "three-326-l03"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["osaka", "hikkoshita"],
-          "trains": "ta-bakari",
+          "type": "L04",
+          "words": ["mendou"],
           "meaning": {
-            "id": "Saya baru saja pindah ke Osaka.",
-            "en": "I just moved to Osaka."
+            "id": "merepotkan",
+            "en": "troublesome"
           },
-          "tokens": ["おおさか", "に", "引っ越した", "ばかりです"],
-          "distractors": ["たこやき"],
-          "key": "three-287-l06"
+          "choices": ["めんどう", "れいとう", "だし"],
+          "answer": 0,
+          "key": "three-327-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["taisetsu"],
-          "jp": "大切",
+          "type": "L02",
+          "words": ["fuumi"],
+          "jp": "風味",
           "choices": [
             {
-              "id": "berharga, penting",
-              "en": "precious, important"
+              "id": "cita rasa, aroma",
+              "en": "flavor"
             },
             {
-              "id": "Kanto",
-              "en": "Kanto"
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
             },
             {
               "id": "kaldu",
@@ -1821,91 +2128,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-300-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["boss", "company", "jiman"],
-          "trains": "nitotte",
-          "jp": "社長にとって会社はじまんです",
-          "meaning": {
-            "id": "Bagi direktur, perusahaannya adalah kebanggaan.",
-            "en": "For the president, the company is a source of pride."
-          },
-          "decoys": [
-            {
-              "id": "kalau dipikir",
-              "en": "if you think"
-            }
-          ],
-          "key": "three-288-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["daihyou"],
-          "meaning": {
-            "id": "perwakilan",
-            "en": "representative"
-          },
-          "choices": ["だいひょう", "かんとう", "たこやき"],
-          "answer": 0,
-          "key": "three-301-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["station", "tabako", "suwanai"],
-          "trains": "koto-ni-natteiru",
-          "meaning": {
-            "id": "Di stasiun tidak boleh merokok.",
-            "en": "You are not supposed to smoke at the station."
-          },
-          "tokens": ["駅", "で", "たばこ", "を", "すわない", "ことになっています"],
-          "distractors": ["考えれば"],
-          "alternatives": [["たばこ", "を", "駅", "で", "すわない", "ことになっています"]],
-          "key": "three-289-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kantou"],
-          "jp": "かんとう",
-          "choices": [
-            {
-              "id": "Kanto",
-              "en": "Kanto"
-            },
-            {
-              "id": "Kansai",
-              "en": "Kansai"
-            },
-            {
-              "id": "merepotkan",
-              "en": "troublesome"
-            }
-          ],
-          "answer": 0,
-          "key": "three-302-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hot", "uchini", "eat-mashou"],
-          "trains": "uchi-ni",
-          "jp": "熱いうちに食べましょう",
-          "meaning": {
-            "id": "Ayo makan selagi panas.",
-            "en": "Let's eat while it's hot."
-          },
-          "decoys": [
-            {
-              "id": "kalau makan",
-              "en": "if you eat"
-            }
-          ],
-          "key": "three-290-l06j"
+          "key": "three-328-l02"
         },
         {
           "kind": "drill",
@@ -1918,84 +2141,28 @@
               "en": "pride"
             },
             {
-              "id": "Kanto",
-              "en": "Kanto"
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
             },
             {
-              "id": "Kansai",
-              "en": "Kansai"
+              "id": "perbandingan",
+              "en": "comparison"
             }
           ],
           "answer": 0,
-          "key": "three-304-l03"
+          "key": "three-329-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["eigyou"],
+          "words": ["kakunin"],
           "meaning": {
-            "id": "staf penjualan",
-            "en": "sales"
+            "id": "konfirmasi, pengecekan",
+            "en": "confirmation, check"
           },
-          "choices": ["えいぎょう", "かんとう", "たこやき"],
+          "choices": ["かくにん", "れいとう", "ひかく"],
           "answer": 0,
-          "key": "three-305-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ikigai"],
-          "jp": "生きがい",
-          "choices": [
-            {
-              "id": "alasan hidup",
-              "en": "purpose in life"
-            },
-            {
-              "id": "Kanto",
-              "en": "Kanto"
-            },
-            {
-              "id": "kaldu",
-              "en": "soup stock"
-            }
-          ],
-          "answer": 0,
-          "key": "three-310-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shinjin"],
-          "jp": "新人",
-          "choices": [
-            {
-              "id": "pegawai baru",
-              "en": "newcomer"
-            },
-            {
-              "id": "Kanto",
-              "en": "Kanto"
-            },
-            {
-              "id": "kaldu",
-              "en": "soup stock"
-            }
-          ],
-          "answer": 0,
-          "key": "three-312-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["umeda"],
-          "meaning": {
-            "id": "Umeda (Osaka)",
-            "en": "Umeda (Osaka)"
-          },
-          "choices": ["うめだ", "かんとう", "めんどう"],
-          "answer": 0,
-          "key": "three-309-l04"
+          "key": "three-330-l04"
         }
       ],
       "sessions": [
@@ -2014,14 +2181,14 @@
           "exercises": [
             "s3-carrier-銀",
             "s3-match-1",
-            "three-232-l02",
-            "three-248-l04",
+            "three-261-l02",
+            "three-277-l04",
             "s3-write-a",
             "s3-carrier-験",
-            "three-230-l06",
+            "three-259-l06",
             "s3-carrier-英",
             "s3-write-b",
-            "three-229-l04"
+            "three-262-l06"
           ]
         },
         {
@@ -2035,34 +2202,34 @@
           ],
           "exercises": [
             "s3-carrier-去",
-            "three-262-l04",
-            "three-285-l02",
+            "three-289-l04",
+            "three-302-l02",
             "s3-carrier-答",
-            "three-249-l06",
-            "three-264-l04",
-            "three-250-l06j",
-            "three-282-l02j",
-            "three-251-l06",
-            "three-266-l04",
-            "three-252-l06j",
-            "three-283-l03"
+            "three-279-l06",
+            "three-290-l04",
+            "three-280-l06",
+            "three-299-l02j",
+            "three-281-l06",
+            "three-291-l04",
+            "three-282-l06",
+            "three-300-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-287-l06",
-            "three-300-l03",
-            "three-288-l06j",
-            "three-301-l04",
-            "three-289-l06",
-            "three-302-l02",
-            "three-290-l06j",
-            "three-304-l03",
-            "three-305-l04",
-            "three-310-l02",
-            "three-312-l03",
-            "three-309-l04"
+            "three-317-l06",
+            "three-323-l03",
+            "three-318-l06",
+            "three-324-l04",
+            "three-319-l06",
+            "three-325-l02",
+            "three-320-l06",
+            "three-326-l03",
+            "three-327-l04",
+            "three-328-l02",
+            "three-329-l03",
+            "three-330-l04"
           ]
         }
       ]
@@ -2075,92 +2242,6 @@
       },
       "cards": [],
       "exercises": [
-        {
-          "key": "s4-listen-mix",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ba-hodo",
-              "words": ["takoyaki", "tabereba", "eat", "delicious"],
-              "jp": "たこやきは食べれば食べるほどおいしいです",
-              "meaning": {
-                "id": "Takoyaki makin dimakan makin enak.",
-                "en": "The more you eat takoyaki, the tastier it gets."
-              }
-            },
-            {
-              "pattern": "hodo-nai",
-              "words": ["tokyo", "udon", "osaka", "not-tasty"],
-              "jp": "とうきょうのうどんはおおさかほどおいしくないです",
-              "meaning": {
-                "id": "Udon Tokyo tidak seenak udon Osaka.",
-                "en": "Udon in Tokyo is not as tasty as in Osaka."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ba-hodo",
-                "words": ["takoyaki", "tabereba", "eat", "delicious"],
-                "jp": "たこやきは食べれば食べるほどおいしいです",
-                "meaning": {
-                  "id": "Takoyaki makin dimakan makin enak.",
-                  "en": "The more you eat takoyaki, the tastier it gets."
-                }
-              },
-              {
-                "pattern": "hodo-nai",
-                "words": ["tokyo", "udon", "osaka", "not-tasty"],
-                "jp": "とうきょうのうどんはおおさかほどおいしくないです",
-                "meaning": {
-                  "id": "Udon Tokyo tidak seenak udon Osaka.",
-                  "en": "Udon in Tokyo is not as tasty as in Osaka."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ba-hodo",
-                "words": ["osaka", "town", "mireba", "watch-v", "interesting"],
-                "jp": "おおさかの町は見れば見るほど面白いです",
-                "meaning": {
-                  "id": "Kota Osaka makin dilihat makin menarik.",
-                  "en": "The more you see of Osaka, the more interesting it is."
-                }
-              },
-              {
-                "pattern": "hodo-nai",
-                "words": ["tokyo", "udon", "osaka", "not-tasty"],
-                "jp": "とうきょうのうどんはおおさかほどおいしくないです",
-                "meaning": {
-                  "id": "Udon Tokyo tidak seenak udon Osaka.",
-                  "en": "Udon in Tokyo is not as tasty as in Osaka."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ba-hodo",
-                "words": ["japanese-lang", "benkyousureba", "study-v", "fun-a"],
-                "jp": "日本語は勉強すれば勉強するほど楽しいです",
-                "meaning": {
-                  "id": "Bahasa Jepang makin dipelajari makin seru.",
-                  "en": "The more you study Japanese, the more fun it is."
-                }
-              },
-              {
-                "pattern": "ba-hodo",
-                "words": ["takoyaki", "tabereba", "eat", "delicious"],
-                "jp": "たこやきは食べれば食べるほどおいしいです",
-                "meaning": {
-                  "id": "Takoyaki makin dimakan makin enak.",
-                  "en": "The more you eat takoyaki, the tastier it gets."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "s4-write-a",
           "kind": "write",
@@ -2188,92 +2269,6 @@
           ],
           "example": "とうきょうのうどんはおおさかほどおいしくないです",
           "words": ["tokyo", "udon", "osaka", "not-tasty"]
-        },
-        {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "hodo-nai",
-              "words": ["kansai", "dashi", "kantou", "kokunai"],
-              "jp": "かんさいのだしはかんとうほどこくないです",
-              "meaning": {
-                "id": "Kaldu Kansai tidak sepekat kaldu Kanto.",
-                "en": "Soup stock in Kansai is not as strong as in Kanto."
-              }
-            },
-            {
-              "pattern": "ba-hodo",
-              "words": ["osaka", "town", "mireba", "watch-v", "interesting"],
-              "jp": "おおさかの町は見れば見るほど面白いです",
-              "meaning": {
-                "id": "Kota Osaka makin dilihat makin menarik.",
-                "en": "The more you see of Osaka, the more interesting it is."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "hodo-nai",
-                "words": ["kansai", "dashi", "kantou", "kokunai"],
-                "jp": "かんさいのだしはかんとうほどこくないです",
-                "meaning": {
-                  "id": "Kaldu Kansai tidak sepekat kaldu Kanto.",
-                  "en": "Soup stock in Kansai is not as strong as in Kanto."
-                }
-              },
-              {
-                "pattern": "ba-hodo",
-                "words": ["osaka", "town", "mireba", "watch-v", "interesting"],
-                "jp": "おおさかの町は見れば見るほど面白いです",
-                "meaning": {
-                  "id": "Kota Osaka makin dilihat makin menarik.",
-                  "en": "The more you see of Osaka, the more interesting it is."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hodo-nai",
-                "words": ["tokyo", "udon", "osaka", "not-tasty"],
-                "jp": "とうきょうのうどんはおおさかほどおいしくないです",
-                "meaning": {
-                  "id": "Udon Tokyo tidak seenak udon Osaka.",
-                  "en": "Udon in Tokyo is not as tasty as in Osaka."
-                }
-              },
-              {
-                "pattern": "ba-hodo",
-                "words": ["osaka", "town", "mireba", "watch-v", "interesting"],
-                "jp": "おおさかの町は見れば見るほど面白いです",
-                "meaning": {
-                  "id": "Kota Osaka makin dilihat makin menarik.",
-                  "en": "The more you see of Osaka, the more interesting it is."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hodo-nai",
-                "words": ["this-year", "summer", "last-year", "atsukunai"],
-                "jp": "今年の夏は去年ほど暑くないです",
-                "meaning": {
-                  "id": "Musim panas tahun ini tidak sepanas tahun lalu.",
-                  "en": "This summer is not as hot as last year."
-                }
-              },
-              {
-                "pattern": "hodo-nai",
-                "words": ["kansai", "dashi", "kantou", "kokunai"],
-                "jp": "かんさいのだしはかんとうほどこくないです",
-                "meaning": {
-                  "id": "Kaldu Kansai tidak sepekat kaldu Kanto.",
-                  "en": "Soup stock in Kansai is not as strong as in Kanto."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "s4-write-a2",
@@ -2306,34 +2301,120 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["kangaereba", "dashi", "kansai", "kantou", "kokunai", "atsukunai"]
+          "words": ["kangaereba", "fuumi", "ajitsuke", "eiyou"]
+        },
+        {
+          "key": "s4-match-2",
+          "kind": "match",
+          "words": ["atsukunai", "hikaku", "reitou", "shoumikigen"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shain", "seifuku", "wear-v"],
-          "trains": "koto-ni-natteiru",
+          "words": ["meat", "kawarini", "toufu", "put-in-masu"],
+          "trains": "kawari-ni",
           "meaning": {
-            "id": "Karyawan wajib memakai seragam.",
-            "en": "Employees are supposed to wear a uniform."
+            "id": "Sebagai ganti daging, saya masukkan tahu.",
+            "en": "I put in tofu instead of meat."
           },
-          "tokens": ["社員", "は", "せいふく", "を", "着る", "ことになっています"],
-          "distractors": ["たこやき"],
-          "key": "four-343-l06"
+          "tokens": ["肉", "の", "かわりに", "とうふ", "を", "入れます"],
+          "distractors": ["くしかつ"],
+          "key": "four-361-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["jiman"],
-          "jp": "じまん",
+          "words": ["eiyou"],
+          "jp": "えいよう",
           "choices": [
             {
-              "id": "kebanggaan",
-              "en": "pride"
+              "id": "gizi, nutrisi",
+              "en": "nutrition"
             },
             {
-              "id": "Kanto",
-              "en": "Kanto"
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
+            },
+            {
+              "id": "kaldu",
+              "en": "soup stock"
+            }
+          ],
+          "answer": 0,
+          "key": "four-363-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["friend", "kawarini", "self", "kirimasu"],
+          "trains": "kawari-ni",
+          "meaning": {
+            "id": "Saya yang memotong, menggantikan teman.",
+            "en": "I'll do the cutting instead of my friend."
+          },
+          "tokens": ["友だち", "の", "かわりに", "私", "が", "切ります"],
+          "distractors": ["たこやき"],
+          "key": "four-364-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hikaku"],
+          "jp": "ひかく",
+          "choices": [
+            {
+              "id": "perbandingan",
+              "en": "comparison"
+            },
+            {
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
+            },
+            {
+              "id": "kaldu",
+              "en": "soup stock"
+            }
+          ],
+          "answer": 0,
+          "key": "four-366-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["gyoumu"],
+          "meaning": {
+            "id": "tugas pekerjaan",
+            "en": "business duties"
+          },
+          "choices": ["ぎょうむ", "れいとう", "だし"],
+          "answer": 0,
+          "key": "four-380-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kaiketsu"],
+          "meaning": {
+            "id": "penyelesaian",
+            "en": "solution, resolution"
+          },
+          "choices": ["かいけつ", "れいとう", "かんとう"],
+          "answer": 0,
+          "key": "four-384-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ajitsuke"],
+          "jp": "味付け",
+          "choices": [
+            {
+              "id": "bumbu, perasa",
+              "en": "seasoning"
+            },
+            {
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
             },
             {
               "id": "Kansai",
@@ -2341,60 +2422,84 @@
             }
           ],
           "answer": 0,
-          "key": "four-345-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["gomi", "morning-t", "put-out-v"],
-          "trains": "koto-ni-natteiru",
-          "meaning": {
-            "id": "Sampah harus dibuang pagi hari.",
-            "en": "Trash is supposed to go out in the morning."
-          },
-          "tokens": ["ごみ", "は", "朝", "出す", "ことになっています"],
-          "distractors": ["たこやき"],
-          "key": "four-346-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["osaka", "word-n", "naratta"],
-          "trains": "ta-bakari",
-          "meaning": {
-            "id": "Saya baru saja belajar kata-kata khas Osaka.",
-            "en": "I just learned some Osaka words."
-          },
-          "tokens": ["おおさか", "の", "言葉", "は", "習った", "ばかりです"],
-          "distractors": ["くしかつ"],
-          "key": "four-360-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shinseikatsu"],
-          "meaning": {
-            "id": "kehidupan baru",
-            "en": "new life"
-          },
-          "choices": ["しんせいかつ", "かんとう", "だし"],
-          "answer": 0,
-          "key": "four-361-l04"
+          "key": "four-395-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hot", "uchini", "eat-mashou"],
-          "trains": "uchi-ni",
-          "choiceTrains": ["uchi-ni", "zuni"],
-          "jp": "熱いうちに食べましょう",
+          "words": ["ikigai"],
+          "jp": "生きがい",
           "choices": [
-            "熱いうちに食べましょう",
-            "明るいうちに帰りましょう",
-            "朝ご飯を食べずに会社へ行きました"
+            {
+              "id": "alasan hidup",
+              "en": "purpose in life"
+            },
+            {
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
+            },
+            {
+              "id": "Kanto",
+              "en": "Kanto"
+            }
           ],
           "answer": 0,
-          "key": "four-383-l02j"
+          "key": "four-397-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shussha"],
+          "meaning": {
+            "id": "berangkat kerja",
+            "en": "going to work"
+          },
+          "choices": ["出社", "れいとう", "かんさい"],
+          "answer": 0,
+          "key": "four-385-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["reitou"],
+          "jp": "れいとう",
+          "choices": [
+            {
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
+            },
+            {
+              "id": "perbandingan",
+              "en": "comparison"
+            },
+            {
+              "id": "bumbu, perasa",
+              "en": "seasoning"
+            }
+          ],
+          "answer": 0,
+          "key": "four-399-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["takoyaki"],
+          "jp": "たこやき",
+          "choices": ["たこやき", "れいとう", "えいよう"],
+          "answer": 0,
+          "key": "four-398-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kekkin"],
+          "meaning": {
+            "id": "absen kerja",
+            "en": "absence from work"
+          },
+          "choices": ["けっきん", "れいとう", "かんとう"],
+          "answer": 0,
+          "key": "four-386-l04"
         },
         {
           "kind": "drill",
@@ -2407,174 +2512,105 @@
               "en": "purpose in life"
             },
             {
-              "id": "Kanto",
-              "en": "Kanto"
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
             },
             {
-              "id": "kaldu",
-              "en": "soup stock"
+              "id": "Kanto",
+              "en": "Kanto"
             }
           ],
           "answer": 0,
-          "key": "four-384-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["again-adv", "aeru", "toiidesune"],
-          "trains": "to-ii",
-          "meaning": {
-            "id": "Semoga kita bisa bertemu lagi.",
-            "en": "I hope we can meet again."
-          },
-          "tokens": ["また", "会える", "といいですね"],
-          "distractors": ["食べれば"],
-          "key": "four-362-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tabako"],
-          "meaning": {
-            "id": "rokok",
-            "en": "cigarette"
-          },
-          "choices": ["たばこ", "かんとう", "めんどう"],
-          "answer": 0,
-          "key": "four-363-l04"
+          "key": "four-403-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shinjin"],
-          "jp": "新人",
+          "words": ["shokuba"],
+          "jp": "しょくば",
           "choices": [
             {
-              "id": "pegawai baru",
-              "en": "newcomer"
+              "id": "tempat kerja",
+              "en": "workplace"
             },
             {
-              "id": "Kanto",
-              "en": "Kanto"
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
             },
             {
-              "id": "kaldu",
-              "en": "soup stock"
+              "id": "perbandingan",
+              "en": "comparison"
             }
           ],
           "answer": 0,
-          "key": "four-386-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kisoku"],
-          "jp": "きそく",
-          "choices": [
-            {
-              "id": "peraturan",
-              "en": "regulation"
-            },
-            {
-              "id": "Kanto",
-              "en": "Kanto"
-            },
-            {
-              "id": "takoyaki",
-              "en": "takoyaki"
-            }
-          ],
-          "answer": 0,
-          "key": "four-389-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yakusokushita", "noni", "friend", "kimasendeshita"],
-          "trains": "noni-padahal",
-          "meaning": {
-            "id": "Padahal sudah janji, teman saya tidak datang.",
-            "en": "Even though we promised, my friend did not come."
-          },
-          "tokens": ["やくそくした", "のに、", "友だち", "は", "来ませんでした"],
-          "distractors": ["たこやき"],
-          "key": "four-364-l06"
+          "key": "four-401-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shain"],
+          "words": ["yoteihyou"],
           "meaning": {
-            "id": "karyawan perusahaan",
-            "en": "company employee"
+            "id": "daftar jadwal",
+            "en": "schedule"
           },
-          "choices": ["社員", "かんとう", "かんさい"],
+          "choices": ["よていひょう", "れいとう", "だし"],
           "answer": 0,
-          "key": "four-365-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["takoyaki"],
-          "jp": "たこやき",
-          "choices": ["たこやき", "かんとう", "早め"],
-          "answer": 0,
-          "key": "four-387-l02j"
+          "key": "four-387-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hayame"],
-          "jp": "早め",
+          "words": ["buka"],
+          "jp": "部下",
           "choices": [
             {
-              "id": "lebih awal",
-              "en": "a bit early"
+              "id": "bawahan",
+              "en": "subordinate"
             },
             {
-              "id": "Kanto",
-              "en": "Kanto"
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
             },
             {
-              "id": "kaldu",
-              "en": "soup stock"
+              "id": "gizi, nutrisi",
+              "en": "nutrition"
             }
           ],
           "answer": 0,
-          "key": "four-393-l03"
+          "key": "four-411-l03"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
             "s4-write-b",
             "s4-match-1",
-            "four-343-l06",
+            "four-361-l06",
+            "four-363-l02",
             "s4-write-a",
-            "four-345-l02",
+            "four-364-l06",
             "s4-write-a2",
-            "s4-read-mix",
-            "s4-write-b2",
-            "four-346-l06"
+            "four-366-l02",
+            "four-380-l04",
+            "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-360-l06",
-            "four-361-l04",
-            "four-383-l02j",
-            "four-384-l03",
-            "four-362-l06",
-            "four-363-l04",
-            "four-386-l02",
-            "four-389-l03",
-            "four-364-l06",
-            "four-365-l04",
-            "four-387-l02j",
-            "four-393-l03"
+            "s4-match-2",
+            "four-384-l04",
+            "four-395-l03",
+            "four-397-l02",
+            "four-385-l04",
+            "four-399-l03",
+            "four-398-l02j",
+            "four-386-l04",
+            "four-403-l03",
+            "four-401-l02",
+            "four-387-l04",
+            "four-411-l03"
           ]
         }
       ]
@@ -2630,219 +2666,147 @@
           "words": ["this-year", "summer", "last-year", "atsukunai"]
         },
         {
-          "key": "palm-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ba-hodo",
-              "words": ["takoyaki", "tabereba", "eat", "delicious"],
-              "jp": "たこやきは食べれば食べるほどおいしいです",
-              "meaning": {
-                "id": "Takoyaki makin dimakan makin enak.",
-                "en": "The more you eat takoyaki, the tastier it gets."
-              }
-            },
-            {
-              "pattern": "hodo-nai",
-              "words": ["kansai", "dashi", "kantou", "kokunai"],
-              "jp": "かんさいのだしはかんとうほどこくないです",
-              "meaning": {
-                "id": "Kaldu Kansai tidak sepekat kaldu Kanto.",
-                "en": "Soup stock in Kansai is not as strong as in Kanto."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ba-hodo",
-                "words": ["takoyaki", "tabereba", "eat", "delicious"],
-                "jp": "たこやきは食べれば食べるほどおいしいです",
-                "meaning": {
-                  "id": "Takoyaki makin dimakan makin enak.",
-                  "en": "The more you eat takoyaki, the tastier it gets."
-                }
-              },
-              {
-                "pattern": "hodo-nai",
-                "words": ["kansai", "dashi", "kantou", "kokunai"],
-                "jp": "かんさいのだしはかんとうほどこくないです",
-                "meaning": {
-                  "id": "Kaldu Kansai tidak sepekat kaldu Kanto.",
-                  "en": "Soup stock in Kansai is not as strong as in Kanto."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hodo-nai",
-                "words": ["tokyo", "udon", "osaka", "not-tasty"],
-                "jp": "とうきょうのうどんはおおさかほどおいしくないです",
-                "meaning": {
-                  "id": "Udon Tokyo tidak seenak udon Osaka.",
-                  "en": "Udon in Tokyo is not as tasty as in Osaka."
-                }
-              },
-              {
-                "pattern": "hodo-nai",
-                "words": ["kansai", "dashi", "kantou", "kokunai"],
-                "jp": "かんさいのだしはかんとうほどこくないです",
-                "meaning": {
-                  "id": "Kaldu Kansai tidak sepekat kaldu Kanto.",
-                  "en": "Soup stock in Kansai is not as strong as in Kanto."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ba-hodo",
-                "words": ["osaka", "town", "mireba", "watch-v", "interesting"],
-                "jp": "おおさかの町は見れば見るほど面白いです",
-                "meaning": {
-                  "id": "Kota Osaka makin dilihat makin menarik.",
-                  "en": "The more you see of Osaka, the more interesting it is."
-                }
-              },
-              {
-                "pattern": "ba-hodo",
-                "words": ["takoyaki", "tabereba", "eat", "delicious"],
-                "jp": "たこやきは食べれば食べるほどおいしいです",
-                "meaning": {
-                  "id": "Takoyaki makin dimakan makin enak.",
-                  "en": "The more you eat takoyaki, the tastier it gets."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["benkyoushita", "noni", "test-n", "dame-na"],
-          "trains": "noni-padahal",
-          "meaning": {
-            "id": "Padahal sudah belajar, tesnya gagal.",
-            "en": "Even though I studied, I failed the test."
-          },
-          "tokens": ["勉強した", "のに、", "テスト", "は", "だめ", "でした"],
-          "distractors": ["たこやき"],
-          "key": "palm-404-l06"
-        },
-        {
           "kind": "drill",
           "type": "L03",
-          "words": ["mendou"],
-          "jp": "めんどう",
+          "words": ["shokuba"],
+          "jp": "しょくば",
           "choices": [
             {
-              "id": "merepotkan",
-              "en": "troublesome"
+              "id": "tempat kerja",
+              "en": "workplace"
             },
             {
-              "id": "Kanto",
-              "en": "Kanto"
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
             },
             {
-              "id": "takoyaki",
-              "en": "takoyaki"
+              "id": "perbandingan",
+              "en": "comparison"
             }
           ],
           "answer": 0,
-          "key": "palm-413-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["seifuku"],
-          "meaning": {
-            "id": "seragam",
-            "en": "uniform"
-          },
-          "choices": ["せいふく", "かんとう", "くしかつ"],
-          "answer": 0,
-          "key": "palm-414-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["vegetable", "kitta", "later-adv", "nabe", "put-in-masu"],
-          "trains": "ta-ato-de",
-          "meaning": {
-            "id": "Sesudah memotong sayur, saya masukkan ke nabe.",
-            "en": "After cutting the vegetables, I put them in the pot."
-          },
-          "tokens": ["野菜", "を", "切った", "後で、", "なべ", "に", "入れます"],
-          "distractors": ["食べれば"],
-          "key": "palm-405-l06"
+          "key": "palm-425-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kisoku"],
-          "jp": "きそく",
+          "words": ["buka"],
+          "jp": "部下",
           "choices": [
             {
-              "id": "peraturan",
-              "en": "regulation"
+              "id": "bawahan",
+              "en": "subordinate"
             },
             {
-              "id": "Kanto",
-              "en": "Kanto"
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
             },
             {
-              "id": "takoyaki",
-              "en": "takoyaki"
+              "id": "gizi, nutrisi",
+              "en": "nutrition"
             }
           ],
           "answer": 0,
-          "key": "palm-415-l02"
+          "key": "palm-427-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tsuuyaku"],
-          "jp": "つうやく",
+          "words": ["gijutsu"],
+          "jp": "ぎじゅつ",
           "choices": [
             {
-              "id": "penerjemah lisan",
-              "en": "interpreter"
+              "id": "teknologi, teknik",
+              "en": "technology, skill"
+            },
+            {
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
             },
             {
               "id": "Kanto",
               "en": "Kanto"
-            },
-            {
-              "id": "takoyaki",
-              "en": "takoyaki"
             }
           ],
           "answer": 0,
-          "key": "palm-418-l03"
+          "key": "palm-429-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tabereba"],
+          "jp": "食べれば",
+          "choices": ["食べれば", "考えれば", "見れば"],
+          "answer": 0,
+          "key": "palm-428-l02j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["motto"],
+          "words": ["kenshuusei"],
           "meaning": {
-            "id": "lebih banyak lagi",
-            "en": "more"
+            "id": "peserta pelatihan kerja",
+            "en": "trainee"
           },
-          "choices": ["もっと", "かんとう", "くしかつ"],
+          "choices": ["けんしゅうせい", "れいとう", "だし"],
           "answer": 0,
-          "key": "palm-419-l04"
+          "key": "palm-430-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["eat-ta", "later-adv", "plate", "araimasu"],
-          "trains": "ta-ato-de",
+          "type": "L02",
+          "words": ["gijutsu"],
+          "jp": "ぎじゅつ",
+          "choices": [
+            {
+              "id": "teknologi, teknik",
+              "en": "technology, skill"
+            },
+            {
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
+            },
+            {
+              "id": "Kanto",
+              "en": "Kanto"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-431-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["mokuteki"],
+          "jp": "もくてき",
+          "choices": [
+            {
+              "id": "tujuan",
+              "en": "purpose, goal"
+            },
+            {
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
+            },
+            {
+              "id": "perbandingan",
+              "en": "comparison"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-433-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["daihyou"],
           "meaning": {
-            "id": "Sesudah makan, saya mencuci piring.",
-            "en": "After eating, I wash the dishes."
+            "id": "perwakilan",
+            "en": "representative"
           },
-          "tokens": ["食べた", "後で、", "さら", "を", "洗います"],
-          "distractors": ["くしかつ"],
-          "key": "palm-406-l06"
+          "choices": ["だいひょう", "れいとう", "だし"],
+          "answer": 0,
+          "key": "palm-434-l04"
         }
       ],
       "sessions": [
@@ -2850,17 +2814,16 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-404-l06",
-            "palm-413-l03",
-            "palm-414-l04",
+            "palm-425-l03",
+            "palm-427-l02",
             "palm-write-b",
-            "palm-405-l06",
-            "palm-415-l02",
-            "palm-418-l03",
+            "palm-429-l03",
+            "palm-428-l02j",
+            "palm-430-l04",
             "palm-write-b2",
-            "palm-419-l04",
-            "palm-406-l06"
+            "palm-431-l02",
+            "palm-433-l03",
+            "palm-434-l04"
           ]
         }
       ]
@@ -2930,92 +2893,6 @@
           "words": ["tokyo", "udon", "osaka", "not-tasty"]
         },
         {
-          "key": "rev-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "hodo-nai",
-              "words": ["tokyo", "udon", "osaka", "not-tasty"],
-              "jp": "とうきょうのうどんはおおさかほどおいしくないです",
-              "meaning": {
-                "id": "Udon Tokyo tidak seenak udon Osaka.",
-                "en": "Udon in Tokyo is not as tasty as in Osaka."
-              }
-            },
-            {
-              "pattern": "ba-hodo",
-              "words": ["kangaereba", "kangaeru-v", "understand-masen"],
-              "jp": "考えれば考えるほど分かりません",
-              "meaning": {
-                "id": "Makin dipikir makin tidak mengerti.",
-                "en": "The more I think, the less I understand."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "hodo-nai",
-                "words": ["tokyo", "udon", "osaka", "not-tasty"],
-                "jp": "とうきょうのうどんはおおさかほどおいしくないです",
-                "meaning": {
-                  "id": "Udon Tokyo tidak seenak udon Osaka.",
-                  "en": "Udon in Tokyo is not as tasty as in Osaka."
-                }
-              },
-              {
-                "pattern": "ba-hodo",
-                "words": ["kangaereba", "kangaeru-v", "understand-masen"],
-                "jp": "考えれば考えるほど分かりません",
-                "meaning": {
-                  "id": "Makin dipikir makin tidak mengerti.",
-                  "en": "The more I think, the less I understand."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hodo-nai",
-                "words": ["tokyo", "udon", "osaka", "not-tasty"],
-                "jp": "とうきょうのうどんはおおさかほどおいしくないです",
-                "meaning": {
-                  "id": "Udon Tokyo tidak seenak udon Osaka.",
-                  "en": "Udon in Tokyo is not as tasty as in Osaka."
-                }
-              },
-              {
-                "pattern": "hodo-nai",
-                "words": ["kobe", "osaka", "not-busy"],
-                "jp": "神戸はおおさかほど忙しくないです",
-                "meaning": {
-                  "id": "Kobe tidak sesibuk Osaka.",
-                  "en": "Kobe is not as busy as Osaka."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hodo-nai",
-                "words": ["kansai", "dashi", "kantou", "kokunai"],
-                "jp": "かんさいのだしはかんとうほどこくないです",
-                "meaning": {
-                  "id": "Kaldu Kansai tidak sepekat kaldu Kanto.",
-                  "en": "Soup stock in Kansai is not as strong as in Kanto."
-                }
-              },
-              {
-                "pattern": "ba-hodo",
-                "words": ["osaka", "town", "mireba", "watch-v", "interesting"],
-                "jp": "おおさかの町は見れば見るほど面白いです",
-                "meaning": {
-                  "id": "Kota Osaka makin dilihat makin menarik.",
-                  "en": "The more you see of Osaka, the more interesting it is."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-match-1",
           "kind": "match",
           "words": ["takoyaki", "kushikatsu", "tabereba", "mireba"]
@@ -3023,46 +2900,75 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["kangaereba", "dashi", "kansai", "kantou", "kokunai", "atsukunai"]
+          "words": ["kangaereba", "fuumi", "ajitsuke", "eiyou"]
         },
         {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["benkyousureba"],
-          "meaning": {
-            "id": "kalau belajar",
-            "en": "if (I) study"
-          },
-          "choices": ["勉強すれば", "考えれば", "見れば"],
-          "answer": 0,
-          "key": "review-438-l04"
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["dashi", "kansai", "kantou", "kokunai"]
         },
         {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["motto", "japanese-lang", "benkyousureba", "good-past"],
-          "trains": "ba-yokatta",
-          "meaning": {
-            "id": "Seharusnya saya belajar bahasa Jepang lebih banyak.",
-            "en": "I wish I had studied more Japanese."
-          },
-          "tokens": ["もっと", "日本語", "を", "勉強すれば", "よかったです"],
-          "distractors": ["考えれば"],
-          "key": "review-445-l06"
+          "key": "rev-match-4",
+          "kind": "match",
+          "words": ["atsukunai", "hikaku", "reitou", "shoumikigen"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hayame"],
-          "jp": "早め",
+          "words": ["mokuteki"],
+          "jp": "もくてき",
           "choices": [
             {
-              "id": "lebih awal",
-              "en": "a bit early"
+              "id": "tujuan",
+              "en": "purpose, goal"
+            },
+            {
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
+            },
+            {
+              "id": "perbandingan",
+              "en": "comparison"
+            }
+          ],
+          "answer": 0,
+          "key": "review-463-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shinjin"],
+          "jp": "新人",
+          "choices": [
+            {
+              "id": "pegawai baru",
+              "en": "newcomer"
+            },
+            {
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
             },
             {
               "id": "Kanto",
               "en": "Kanto"
+            }
+          ],
+          "answer": 0,
+          "key": "review-467-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kisoku"],
+          "jp": "きそく",
+          "choices": [
+            {
+              "id": "peraturan",
+              "en": "regulation"
+            },
+            {
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
             },
             {
               "id": "kaldu",
@@ -3070,76 +2976,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-440-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kureba"],
-          "meaning": {
-            "id": "kalau datang",
-            "en": "if (I) come"
-          },
-          "choices": ["来れば", "考えれば", "勉強すれば"],
-          "answer": 0,
-          "key": "review-442-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["photo", "motto", "toreba", "good-past"],
-          "trains": "ba-yokatta",
-          "meaning": {
-            "id": "Seharusnya saya memotret lebih banyak.",
-            "en": "I wish I had taken more photos."
-          },
-          "tokens": ["写真", "を", "もっと", "とれば", "よかったです"],
-          "distractors": ["考えれば"],
-          "key": "review-449-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kenshuusei"],
-          "jp": "けんしゅうせい",
-          "choices": [
-            {
-              "id": "peserta pelatihan kerja",
-              "en": "trainee"
-            },
-            {
-              "id": "Kanto",
-              "en": "Kanto"
-            },
-            {
-              "id": "takoyaki",
-              "en": "takoyaki"
-            }
-          ],
-          "answer": 0,
-          "key": "review-439-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["mendou"],
-          "jp": "めんどう",
-          "choices": [
-            {
-              "id": "merepotkan",
-              "en": "troublesome"
-            },
-            {
-              "id": "Kanto",
-              "en": "Kanto"
-            },
-            {
-              "id": "takoyaki",
-              "en": "takoyaki"
-            }
-          ],
-          "answer": 0,
-          "key": "review-444-l02"
+          "key": "review-466-l03"
         }
       ],
       "sessions": [
@@ -3147,19 +2984,16 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-listen",
             "rev-match-1",
-            "review-438-l04",
-            "review-445-l06",
+            "review-463-l02",
             "rev-write-b",
             "rev-match-2",
-            "review-440-l02",
-            "review-442-l04",
+            "review-467-l02",
             "rev-write-a2",
-            "review-449-l06",
+            "rev-match-3",
+            "review-466-l03",
             "rev-write-b2",
-            "review-439-l03",
-            "review-444-l02"
+            "rev-match-4"
           ]
         }
       ]

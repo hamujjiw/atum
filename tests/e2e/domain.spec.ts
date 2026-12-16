@@ -1213,7 +1213,8 @@ test('kanji tersedia: paw belum dikirim, selesai, berikutnya aktif, dan masih te
   expect([...availableKanji(characters, course, progress, [])]).toEqual(
     characters.map((item) => item.id),
   )
-  expect([...availableKanji([later], course, progress, [])]).toEqual([later.id])
+  // Kanji yatim tanpa Paw tidak terbuka sebelum dipetakan ke kurikulum.
+  expect([...availableKanji([later], course, progress, [])]).toEqual([])
   expect([...availableKanji([], course, progress, [])]).toEqual([])
   expect([
     ...availableKanji(characters, { contentVersion: 11, stages: [] }, emptyProgress(), []),
@@ -1229,14 +1230,15 @@ test('kanji tersedia: Kobe sudah rilis, kanjinya mengikuti aturan Paw biasa', ()
   ])
   const dictionary = Object.fromEntries((itemsJson as Item[]).map((item) => [item.id, item]))
   const ordered = kanjiOrder(dictionary)
-  const kobe = ordered.filter((item) => item.paw !== undefined && item.paw > 72)
+  const kobe = ordered.filter((item) => item.paw !== undefined && item.paw > 72 && item.paw <= 168)
   expect(kobe.map((item) => item.jp).slice(0, 2)).toEqual(['住', '家'])
   const course = { stages: [] } as unknown as Course
   const progress = emptyProgress()
   const user = availableKanji(ordered, course, progress, [null])
   expect(kobe.every((item) => user.has(item.id))).toBe(true)
   const admin = availableKanji(ordered, course, progress, [null], true)
-  expect([...user]).toEqual([...admin])
+  expect([...admin].filter((id) => (dictionary[id]?.paw ?? 0) <= 168)).toEqual([...user])
+  expect(admin.size).toBeGreaterThan(user.size)
   // Seperti pengguna yang sudah tamat Okayama: semua kanji ber-Paw sampai Paw 72 sudah dipelajari, jadi kanji
   // berikutnya datang dari Kobe Paw 73, sama untuk pengguna biasa dan admin.
   const learned = Object.fromEntries(
@@ -2277,7 +2279,9 @@ test('kanji mirip dan kilat kanji: kelompok pilot, ketersediaan kota, dan syarat
   expect(planKanjiConfusableSession({}, dictionary, singleAvailable).questions).toEqual([])
 
   // Kobe sudah rilis: kanji Kobe terbuka untuk pengguna biasa sama seperti untuk admin.
-  const kobeOnly = ordered.filter((item) => item.paw !== undefined && item.paw > 60)
+  const kobeOnly = ordered.filter(
+    (item) => item.paw !== undefined && item.paw > 60 && item.paw <= 168,
+  )
   const kobeCourse = { stages: [] } as unknown as Course
   const kobeAvailable = availableKanji(kobeOnly, kobeCourse, emptyProgress(), [null], false)
   expect([...kobeAvailable]).toEqual([

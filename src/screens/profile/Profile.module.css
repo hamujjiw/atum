@@ -16,8 +16,16 @@
 .backdrop {
   position: absolute;
   inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
   mask-image: linear-gradient(to bottom, black 82%, transparent);
   pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .band {
+    border-radius: var(--radius-card);
+  }
 }
 
 .settings,
@@ -65,9 +73,9 @@
 .bubbleSlot {
   position: absolute;
   z-index: 1;
-  right: calc(var(--tap-min) * 2 - 4px);
+  right: calc(var(--tap-min) * 2 + var(--space-4));
   bottom: calc(var(--cat-head) + 4px);
-  left: calc(var(--tap-min) * 2 - 4px);
+  left: calc(var(--tap-min) * 2 + var(--space-4));
   display: flex;
   justify-content: center;
   pointer-events: none;
@@ -620,6 +628,18 @@
   font-weight: var(--type-title-weight);
   line-height: var(--type-title-leading);
   font-variant-numeric: tabular-nums;
+}
+
+.learningStat dd svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 399px) {
+  .learningStat dd {
+    font-size: var(--type-heading);
+    font-weight: var(--type-heading-weight);
+    line-height: var(--type-heading-leading);
+  }
 }
 
 .learningStat:first-child dd {

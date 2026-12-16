@@ -259,58 +259,7 @@ def _extract_paw(n, words_so_far):
     all_words = {**words_so_far, **words}
     sentences = {}
 
-    # 1. Paw 01: kalimat dibangun dari topic + patterns[pattern].topic + predicate + ending.
-    if data.get('id') == 'paw-01':
-        pats = data.get('patterns', {})
-
-        def add_paw01_line(line):
-            pat_key = line.get('pattern')
-            t_key = line.get('topic')
-            p_key = line.get('predicate')
-            if pat_key not in pats or t_key not in all_words or p_key not in all_words:
-                return
-            pat = pats[pat_key]
-            tw, pw = all_words[t_key], all_words[p_key]
-            jp = tw['jp'] + pat['topic'] + pw['jp'] + pat['ending']
-            t_id = tw['meaning']['id']
-            p_id = pw['meaning']['id']
-            t_en = tw['meaning'].get('en', t_id)
-            p_en = pw['meaning'].get('en', p_id)
-            verb_en = 'are' if t_key == 'you' else 'am'
-            if pat_key == 'deny':
-                mid = f'{t_id[:1].upper()}{t_id[1:]} bukan {p_id}.'
-                men = f'{t_en[:1].upper()}{t_en[1:]} {verb_en} not {p_en}.'
-            else:
-                mid = f'{t_id[:1].upper()}{t_id[1:]} adalah {p_id}.'
-                men = f'{t_en[:1].upper()}{t_en[1:]} {verb_en} {p_en}.'
-            _put_sentence(sentences, jp, {'id': mid, 'en': men})
-
-        for step in data.get('steps', []):
-            for card in step.get('cards', []):
-                for ex in card.get('examples', []):
-                    if isinstance(ex, dict) and 'topic' in ex and 'predicate' in ex:
-                        add_paw01_line(ex)
-            for ex in step.get('exercises', []):
-                kind = ex.get('kind')
-                if kind in ('read', 'listen'):
-                    for ln in ex.get('lines', []):
-                        if isinstance(ln, dict) and 'topic' in ln:
-                            add_paw01_line(ln)
-                    for ch in ex.get('choices', []):
-                        for ln in ch:
-                            if isinstance(ln, dict) and 'topic' in ln:
-                                add_paw01_line(ln)
-                elif kind == 'write':
-                    if isinstance(ex.get('npc'), dict) and 'topic' in ex['npc']:
-                        add_paw01_line(ex['npc'])
-                    if ex.get('role') and ex.get('target') in ('topic', 'deny'):
-                        add_paw01_line({
-                            'pattern': 'deny' if ex['target'] == 'deny' else 'identity',
-                            'topic': 'self',
-                            'predicate': ex['role'],
-                        })
-
-    # 2. Contoh kalimat di kartu kanji carrier (N4/N3).
+    # 1. Contoh kalimat di kartu kanji carrier (N4/N3).
     for c in data.get('carriers', []):
         ex = c.get('example')
         if isinstance(ex, dict) and isinstance(ex.get('jp'), str) and isinstance(ex.get('meaning'), dict):
@@ -353,7 +302,17 @@ def _extract_paw(n, words_so_far):
                 _put_sentence(sentences, node['jp'], node['meaning'])
             if kind == 'write':
                 if isinstance(node.get('example'), str):
-                    _put_sentence(sentences, node['example'], None)
+                    prompt = node.get('prompt')
+                    meaning = None
+                    if (isinstance(prompt, dict) and isinstance(prompt.get('id'), str)
+                            and prompt['id'].startswith('Katakan: ')):
+                        mid = prompt['id'][len('Katakan: '):].strip()
+                        men = (prompt.get('en') or '').removeprefix('Say: ').strip()
+                        if mid:
+                            mid = mid[0].upper() + mid[1:]
+                            men = (men[0].upper() + men[1:]) if men else mid
+                            meaning = {'id': mid, 'en': men}
+                    _put_sentence(sentences, node['example'], meaning)
                 elif data.get('id') == 'paw-02' and node.get('target') in ('ask', 'relation', 'also'):
                     tgt = node['target']
                     subj = node.get('subject')
@@ -370,6 +329,60 @@ def _extract_paw(n, words_so_far):
                 walk(value)
 
     walk(data.get('steps', []))
+
+    # 3. Cadangan Paw 01: jalankan sesudah `walk` supaya terjemahan kurasi drill (dengan artikel a/an) diprioritaskan.
+    if data.get('id') == 'paw-01':
+        pats = data.get('patterns', {})
+
+        def add_paw01_line(line):
+            pat_key = line.get('pattern')
+            t_key = line.get('topic')
+            p_key = line.get('predicate')
+            if pat_key not in pats or t_key not in all_words or p_key not in all_words:
+                return
+            pat = pats[pat_key]
+            tw, pw = all_words[t_key], all_words[p_key]
+            jp = tw['jp'] + pat['topic'] + pw['jp'] + pat['ending']
+            t_id = tw['meaning']['id']
+            p_id = pw['meaning']['id']
+            t_en = tw['meaning'].get('en', t_id)
+            p_en = pw['meaning'].get('en', p_id)
+            if p_en and not p_en.lower().startswith(('a ', 'an ', 'the ')):
+                art = 'an' if p_en[0].lower() in 'aeiou' else 'a'
+                p_en = f'{art} {p_en}'
+            verb_en = 'are' if t_key == 'you' else 'am'
+            if pat_key == 'deny':
+                mid = f'{t_id[:1].upper()}{t_id[1:]} bukan {p_id}.'
+                men = f'{t_en[:1].upper()}{t_en[1:]} {verb_en} not {p_en}.'
+            else:
+                mid = f'{t_id[:1].upper()}{t_id[1:]} adalah {p_id}.'
+                men = f'{t_en[:1].upper()}{t_en[1:]} {verb_en} {p_en}.'
+            _put_sentence(sentences, jp, {'id': mid, 'en': men})
+
+        for step in data.get('steps', []):
+            for card in step.get('cards', []):
+                for ex in card.get('examples', []):
+                    if isinstance(ex, dict) and 'topic' in ex and 'predicate' in ex:
+                        add_paw01_line(ex)
+            for ex in step.get('exercises', []):
+                kind = ex.get('kind')
+                if kind in ('read', 'listen'):
+                    for ln in ex.get('lines', []):
+                        if isinstance(ln, dict) and 'topic' in ln:
+                            add_paw01_line(ln)
+                    for ch in ex.get('choices', []):
+                        for ln in ch:
+                            if isinstance(ln, dict) and 'topic' in ln:
+                                add_paw01_line(ln)
+                elif kind == 'write':
+                    if isinstance(ex.get('npc'), dict) and 'topic' in ex['npc']:
+                        add_paw01_line(ex['npc'])
+                    if ex.get('role') and ex.get('target') in ('topic', 'deny'):
+                        add_paw01_line({
+                            'pattern': 'deny' if ex['target'] == 'deny' else 'identity',
+                            'topic': 'self',
+                            'predicate': ex['role'],
+                        })
 
     extracted = (words, names, carriers, sentences, pattern_titles)
     _PAW_EXTRACT_CACHE[n] = extracted

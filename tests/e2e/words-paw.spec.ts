@@ -44,7 +44,10 @@ test('akun baru: tab Kata dari Paw, tanpa Pelajari kata, kata tercatat setelah j
 }) => {
   test.setTimeout(300_000)
   await page.setViewportSize({ width: 375, height: 667 })
-  await seedAccount(page, accountState('new'))
+  const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
+  state.user!.settings.feedPrompt = { handled: ['first-lesson'] }
+  await seedAccount(page, state)
   await page.goto('/kata')
   await expect(page.getByRole('heading', { name: 'Koleksi kata' })).toBeVisible()
   // Judul Paw tidak mengulang nama kota yang sudah ada di pemilih kota.

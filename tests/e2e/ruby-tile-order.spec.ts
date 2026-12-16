@@ -6,12 +6,28 @@ import { expect, test } from './base.ts'
  * urutan yang dulu gagal (6, 7, 33, 40) selalu ikut diperiksa.
  */
 const SEEDS = [1, 2, 3, 6, 7, 12, 20, 33, 38, 40]
-const QUESTION = '[data-q="units/k4-u5.json.lessons/0.sessions/0.questions/4 q5"]'
+const QUESTION_KEY = 'units/k4-u5.json.lessons/0.sessions/0.questions/4 q5'
+const QUESTION = `[data-q="${QUESTION_KEY}"]`
+const PARTS = 40
 
 test('ubin berbacaan lebar tetap rapi di semua urutan acak', async ({ page }) => {
   test.setTimeout(600_000)
   await page.setViewportSize({ width: 375, height: 660 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/_bacaan?q=__none__&romaji=0')
+  const part = await page.evaluate(
+    async ([key, parts]) => {
+      const path = '/src/screens/dev/sweepData.ts'
+      const { collect } = (await import(/* @vite-ignore */ path)) as {
+        collect: () => { key: string }[]
+      }
+      const all = collect()
+      const index = all.findIndex((entry) => entry.key === key)
+      return index < 0 ? -1 : Math.floor(index / Math.ceil(all.length / parts))
+    },
+    [QUESTION_KEY, PARTS] as const,
+  )
+  expect(part, `soal ${QUESTION_KEY} tidak ditemukan di _bacaan`).toBeGreaterThanOrEqual(0)
   const bad: string[] = []
   for (const seed of SEEDS) {
     await page.addInitScript((value) => {
@@ -21,7 +37,7 @@ test('ubin berbacaan lebar tetap rapi di semua urutan acak', async ({ page }) =>
         return state / 4294967296
       }
     }, seed)
-    await page.goto('/_bacaan?part=36&of=40&romaji=0')
+    await page.goto(`/_bacaan?part=${part}&of=${PARTS}&romaji=0`)
     await page.locator(QUESTION).waitFor()
     await page.evaluate(() => document.fonts.ready)
     const result = await page.locator(QUESTION).evaluate((node) => {

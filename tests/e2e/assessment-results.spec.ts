@@ -87,14 +87,14 @@ test('N5 compares raw records even when changed exam lengths round to the same p
   page,
 }) => {
   for (const [before, record] of [
-    [(32 / 34) * 100, 'Rekor baru · +0,3 poin'],
-    [(34 / 36) * 100, 'Rekor tetap'],
-    [94.49, 'Rekor tetap 94%'],
+    [(29 / 36) * 100, 'Rekor baru · +0,4 poin'],
+    [(34 / 42) * 100, 'Rekor tetap'],
+    [81.05, 'Rekor tetap 81%'],
   ] as const) {
-    await page.goto(`/_hasil-tes?mode=n5&score=${(34 / 36) * 100}&before=${before}`)
+    await page.goto(`/_hasil-tes?mode=n5&score=${(34 / 42) * 100}&before=${before}`)
     await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
     const skills = page.getByRole('region', { name: 'Kemampuanmu' })
-    await expect(skills.getByText('34/36 benar', { exact: true })).toBeVisible()
+    await expect(skills.getByText('34/42 benar', { exact: true })).toBeVisible()
     await expect(skills.getByText(record, { exact: true })).toBeVisible()
     await expect(skills.getByText(/\+0 poin/)).toHaveCount(0)
     await expect(skills.getByText(/Rekor sebelumnya/)).toHaveCount(0)

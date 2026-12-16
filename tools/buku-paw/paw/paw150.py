@@ -15,8 +15,8 @@ BOOK = Book(
         fill('心をこめて歌を歌います', '歌います', lead='Lengkapi:', hint='bernyanyi'),
     ],
     vocab=[
-        ('Cuaca dan keadaan', ['tsumorimashita', 'amarimashita', 'hashirimasen', 'tsuzuku']),
-        ('Pendapat dan perkiraan', ['sansei', 'yosou', 'utagau', 'gokai', 'hitei']),
+        ('Cuaca dan keadaan', ['tsumorimashita', 'amarimashita', 'hashirimasen', 'tsuzuku', 'mitomeru', 'hakaru', 'shimesu']),
+        ('Pendapat dan perkiraan', ['sansei', 'yosou', 'utagau', 'gokai', 'hitei', 'fusegu', 'sakeru']),
     ],
     trace=['yosou', 'gokai'],
     spell=['sansei', 'utagau'],
@@ -41,14 +41,14 @@ BOOK = Book(
             'V(kamus)かぎり: selama masih ... / sejauh ...',
             'V(biasa) / A + かぎり + keadaan yang terus berlaku',
             examples=['吹雪が続くかぎり、バスは走りません', '私がいるかぎり、君はだいじょうぶです'],
-            body='Pakai *かぎり* untuk menetapkan batas syarat: *selama* keadaan di depan masih berlangsung, keadaan di belakang terus berlaku ("selama badai salju berlanjut, bus tidak jalan"). Bisa juga berarti "semampu mungkin" (*出来るかぎり*).',
+            body='Pakai *かぎり* untuk menetapkan batas syarat: *selama* keadaan di depan masih berlangsung, keadaan di belakang terus berlaku ("selama badai salju berlanjut, bus tidak jalan"). Bisa juga berarti "semampu mungkin" (*できるかぎり*).',
             tips=[
-                'Perhatikan bedanya: 出来るかぎり berarti "semampu/sebisa mungkin", sedangkan V(kamus)かぎり berarti "selama V masih berlangsung".',
+                'Perhatikan bedanya: できるかぎり berarti "semampu/sebisa mungkin", sedangkan V(kamus)かぎり berarti "selama V masih berlangsung".',
             ],
             exercise=[
                 fill('吹雪が続くかぎり、バスは走りません', 'かぎり', hint='selama'),
                 order('私がいるかぎり、君はだいじょうぶです', ['私が', 'いるかぎり、', '君は', 'だいじょうぶです']),
-                write('Tulis: "Saya akan berusaha semampu saya."', '出来るかぎりがんばります'),
+                write('Tulis: "Saya akan berusaha semampu saya."', 'できるかぎりがんばります'),
             ],
         ),
     ],

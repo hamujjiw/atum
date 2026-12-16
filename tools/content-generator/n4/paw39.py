@@ -78,11 +78,11 @@ def _build():
     PAFE_TALK = L('{pafe}を{tabenagara}、{friend}と{speak-masu}', 'Saya mengobrol dengan teman sambil makan parfait.', 'I chat with my friend while eating a parfait.', 'nagara')
     RAJIO_STUDY = L('{rajio}を{kikinagara}、{study-masu}', 'Saya belajar sambil mendengarkan radio.', 'I study while listening to the radio.', 'nagara')
     KESHIKI_TEA = L('{scenery}を{minagara}、{tea}を{drink-masu}', 'Saya minum teh sambil melihat pemandangan.', 'I drink tea while enjoying the view.', 'nagara')
-    BAITO_STUDY = L('{part-time}を{shinagara}、{japanese}を{benkyoushiteimasu}', 'Saya belajar bahasa Jepang sambil kerja paruh waktu.', "I'm studying Japanese while working part-time.", 'nagara')
+    BAITO_STUDY = L('{part-time}を{shinagara}、{japanese-lang}を{benkyoushiteimasu}', 'Saya belajar bahasa Jepang sambil kerja paruh waktu.', "I'm studying Japanese while working part-time.", 'nagara')
     CLASS_MEMO = L('{classroom}で{memoshinagara}{listen-v}', 'Di ruang kelas saya mendengarkan sambil mencatat.', 'In the classroom I listen while taking notes.', 'nagara')
 
     # --- Langkah 2: shi-shi ---
-    KAFE_SHI = L('{this-n}{kafe}は{quiet}だし、{waifai}も{aru-masu}し', 'Kafe ini tenang, ada Wi-Fi juga.', 'This café is quiet, and it has Wi-Fi too.', 'shi-shi')
+    KAFE_SHI = L('{this-n}{kafe}は{quiet}だし、{waifai}も{be-thing}し、{convenient}です', 'Kafe ini tenang, ada Wi-Fi, dan praktis.', 'This café is quiet, has Wi-Fi, and is convenient.', 'shi-shi')
     HEYA_SHI = L('{room}は{wide-a}し、{bright-a}し、{ochitsuku-v}', 'Kamarnya luas, terang, dan menenangkan.', 'The room is spacious, bright, and relaxing.', 'shi-shi')
     HOTEL_SHI = L('{station}から{near-a}し、{convenient}だし', 'Dekat dari stasiun, praktis pula.', "It's close to the station, and convenient too.", 'shi-shi')
     SERVICE_SHI = L('{saabisu}も{good}し、{kind-na}だし', 'Pelayanannya bagus, ramah pula.', 'The service is good, and the staff are kind too.', 'shi-shi')
@@ -90,8 +90,8 @@ def _build():
     SEMAI_SHI = L('{this-n}{room}は{narrow-a}し、{dark-a}し、{fuben}です', 'Kamar ini sempit, gelap, dan tidak praktis.', 'This room is cramped, dark, and inconvenient.', 'shi-shi')
 
     # --- Langkah 3: soreni-kara ---
-    SORENI_QUIET = L('{station}から{near-a}です、{soreni}{quiet}です', 'Dekat dari stasiun, lagipula tenang.', "It's near the station, and besides it's quiet.", 'soreni-kara')
-    SORENI_PAFE = L('{this-n}{kafe}は{wide-a}です、{soreni}{pafe}が{delicious}です', 'Kafe ini luas, lagipula parfait-nya enak.', 'This café is spacious, and besides the parfait is delicious.', 'soreni-kara')
+    SORENI_QUIET = L('{station}から{near-a}です。{soreni}{quiet}です', 'Dekat dari stasiun. Selain itu, tenang.', "It's near the station. Besides, it's quiet.", 'soreni-kara')
+    SORENI_PAFE = L('{this-n}{kafe}は{wide-a}です。{soreni}{pafe}が{delicious}です', 'Kafe ini luas. Selain itu, parfait-nya enak.', 'This café is spacious. Besides, the parfait is delicious.', 'soreni-kara')
     KARA_CAFE = L('{quiet}だから、{this-n}{kafe}で{study-masu}', 'Karena tenang, saya belajar di kafe ini.', "Because it's quiet, I study at this café.", 'soreni-kara')
     KARA_NIGIYAKA = L('{lively}だから、{friend}と{go-masu}', 'Karena ramai, saya pergi bersama teman.', "Because it's lively, I go with my friend.", 'soreni-kara')
     SOUNANDA_REPLY = L('{sounanda}、{kafe}で{work-v}んですか', 'Oh gitu, kamu bekerja di kafe ya?', 'Oh I see, you work at a café?', 'soreni-kara')
@@ -205,9 +205,9 @@ def _build():
                 p.write(
                     's3-write-soreni',
                     'soreni-kara',
-                    '{station}から{near-a}です、{soreni}{quiet}です',
-                    'Bilang dekat dari stasiun, lagipula tenang.',
-                    "Say it's near the station, and besides it's quiet.",
+                    '{station}から{near-a}です。{soreni}{quiet}です',
+                    'Bilang dekat dari stasiun. Selain itu, tenang.',
+                    "Say it's near the station. Besides, it's quiet.",
                 ),
                 p.write(
                     's3-write-kara',
@@ -230,16 +230,16 @@ def _build():
                 p.write(
                     's4-write-baito',
                     'nagara',
-                    '{part-time}を{shinagara}、{japanese}を{benkyoushiteimasu}',
+                    '{part-time}を{shinagara}、{japanese-lang}を{benkyoushiteimasu}',
                     'Ceritakan bahwa kamu belajar bahasa Jepang sambil kerja paruh waktu.',
                     "Say you're studying Japanese while working part-time.",
                 ),
                 p.write(
                     's4-write-pafe',
                     'soreni-kara',
-                    '{this-n}{kafe}は{wide-a}です、{soreni}{pafe}が{delicious}です',
-                    'Rekomendasikan kafe ini: luas, lagipula parfait-nya enak.',
-                    'Recommend this café: spacious, and besides the parfait is delicious.',
+                    '{this-n}{kafe}は{wide-a}です。{soreni}{pafe}が{delicious}です',
+                    'Rekomendasikan kafe ini: luas. Selain itu, parfait-nya enak.',
+                    'Recommend this café: spacious. Besides, the parfait is delicious.',
                 ),
             ],
         ),
@@ -289,9 +289,9 @@ def _build():
                 p.write(
                     'rev-shi',
                     'shi-shi',
-                    '{this-n}{kafe}は{quiet}だし、{waifai}も{aru-masu}し',
-                    'Bilang kafe ini tenang dan ada Wi-Fi juga.',
-                    'Say this café is quiet and has Wi-Fi too.',
+                    '{this-n}{kafe}は{quiet}だし、{waifai}も{be-thing}し、{convenient}です',
+                    'Bilang kafe ini tenang, ada Wi-Fi, dan praktis.',
+                    'Say this café is quiet, has Wi-Fi, and is convenient.',
                 ),
                 p.write(
                     'rev-soreni',

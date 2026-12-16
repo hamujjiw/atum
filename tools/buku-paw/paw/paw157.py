@@ -15,8 +15,8 @@ BOOK = Book(
         fill('君が番組に出演するとは、おどろきました', 'おどろきました', lead='Lengkapi:', hint='kaget'),
     ],
     vocab=[
-        ('Industri dan ekonomi', ['koujou', 'yushutsu', 'keizai', 'kagaku', 'susunde-iru', 'kougai']),
-        ('Karier dan kantor', ['mensetsu', 'onsha', 'shirabemashita', 'jimusho']),
+        ('Industri dan ekonomi', ['koujou', 'yushutsu', 'keizai', 'kagaku', 'susunde-iru', 'kougai', 'fuyasu', 'herasu']),
+        ('Karier dan kantor', ['mensetsu', 'onsha', 'shirabemashita', 'jimusho', 'kensaku', 'tateru', 'matomeru', 'hirogeru']),
     ],
     trace=['koujou', 'keizai'],
     spell=['kagaku', 'jimusho'],
@@ -26,13 +26,13 @@ BOOK = Book(
             'Nにおいて: di (tempat / bidang / waktu resmi)',
             'N (tempat / bidang) + において',
             examples=['愛知県は車の輸出において一番です', '名古屋は経済において大切な町です'],
-            body='Pola *Nにおいて* adalah bentuk resmi dan tertulis dari partikel *で* untuk menyebut tempat (*工場において*) atau bidang bahasan (*経済において*, *科学において*). Sangat sering dipakai di berita, laporan, dan pidato.',
+            body='Pola *Nにおいて* adalah bentuk resmi dan tertulis dari partikel *で* untuk menyebut bidang bahasan (*経済において*, *科学において*, *輸出において*) atau tempat resmi. Sangat sering dipakai di berita, laporan, dan pidato.',
             tips=[
                 'Jangan pakai において untuk obrolan harian santai seperti ✗{家においてご飯を食べます}; simpan untuk konteks resmi atau bidang luas.',
             ],
             exercise=[
                 fill('名古屋は経済において大切な町です', 'において', hint='dalam bidang'),
-                order('工場において、公害は大きな問題です', ['工場において、', '公害は', '大きな', '問題です']),
+                order('科学において、この会社は進んでいる', ['科学において、', 'この会社は', '進んで', 'いる']),
                 write('Tulis: "Aichi nomor satu dalam ekspor mobil."', '愛知県は車の輸出において一番です'),
             ],
         ),
@@ -40,14 +40,14 @@ BOOK = Book(
             'ni-atatte',
             'Nにあたって: dalam rangka / menjelang memulai N',
             'N / V(kamus) + にあたって + persiapan / sambutan',
-            examples=['新しい事務所を開くにあたって、皆にあいさつしました'],
+            examples=['新しい事務所をひらくにあたって、皆にあいさつしました'],
             body='Gunakan *にあたって* saat menghadapi momen awal yang penting dan positif (membuka kantor baru, mulai bekerja di pabrik, menghadapi wawancara) untuk menjelaskan persiapan atau ucapan sambutannya.',
             tips=[
                 'にあたって dipakai untuk tonggak baru yang besar atau resmi, bukan aktivitas kecil sehari-hari seperti ✗{寝るにあたって}.',
             ],
             exercise=[
-                fill('新しい事務所を開くにあたって、皆にあいさつしました', 'にあたって', hint='dalam rangka'),
-                order('新しい事務所を開くにあたって、皆にあいさつしました', ['新しい事務所を', '開くにあたって、', '皆に', 'あいさつしました']),
+                fill('新しい事務所をひらくにあたって、皆にあいさつしました', 'にあたって', hint='dalam rangka'),
+                order('新しい事務所をひらくにあたって、皆にあいさつしました', ['新しい事務所を', 'ひらくにあたって、', '皆に', 'あいさつしました']),
                 write('Tulis: "Menjelang kerja di pabrik, saya mencari tahu aturannya."', '工場で働くにあたって、ルールを調べました'),
             ],
         ),
@@ -65,8 +65,8 @@ BOOK = Book(
         'lines': [
             ('Sato', '愛知県は車の輸出において一番です'),
             ('Rina', '名古屋は経済において大切な町です'),
-            ('Sato', '工場において、公害は大きな問題です'),
-            ('Rina', '新しい事務所を開くにあたって、皆にあいさつしました'),
+            ('Sato', '科学において、この会社は進んでいる'),
+            ('Rina', '新しい事務所をひらくにあたって、皆にあいさつしました'),
         ],
         'questions': [
             ask('Dalam bidang apa Prefektur Aichi menempati peringkat pertama?', 'Dalam ekspor mobil (車の輸出において一番です).'),
@@ -85,7 +85,7 @@ BOOK = Book(
     ],
     final=[
         read('愛知県は車の輸出において一番です'),
-        read('新しい事務所を開くにあたって、皆にあいさつしました'),
+        read('新しい事務所をひらくにあたって、皆にあいさつしました'),
         write('Tulis: "Dalam ekonomi, Nagoya kota yang penting."', '名古屋は経済において大切な町です'),
         kanji_write(('ゆしゅつ', '輸出'), ('けいざい', '経済'), ('かがく', '科学'), ('こうがい', '公害'), ('じむしょ', '事務所')),
     ],

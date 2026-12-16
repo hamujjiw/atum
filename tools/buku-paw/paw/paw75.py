@@ -51,7 +51,7 @@ BOOK = Book(
                 'ごみは月曜日の朝までに出すようにしてください',
                 'そだいごみはしゅうしゅうびの朝までに出すようにしてください',
             ],
-            body='Partikel *までに* berarti *"paling lambat pada ..."* — menandai batas akhir kapan suatu tindakan '
+            body='Partikel *までに* berarti *"paling lambat pada ..."*, menandai batas akhir kapan suatu tindakan '
                  'harus sudah selesai dilakukan (*月曜日の朝までに* = paling lambat Senin pagi).',
             tips=[
                 'Bedakan まで dan までに: まで = terus berlangsung sampai titik waktu itu ("tidur sampai pagi"), sedangkan までに = batas akhir penyelesaian ("keluarkan sampah paling lambat pagi").',
@@ -76,6 +76,7 @@ BOOK = Book(
             ('Pemilik', 'ごみは分別するようにしてください'),
             ('Rina', 'かんとびんは分別するようにしています'),
             ('Pemilik', 'もえるごみは月曜日に出すようにしてください'),
+            ('Rina', '明日の朝までにごみを分別するようにしています'),
             ('Pemilik', 'ごみは月曜日の朝までに出すようにしてください'),
             ('Pemilik', 'そだいごみはしゅうしゅうびの朝までに出すようにしてください'),
         ],

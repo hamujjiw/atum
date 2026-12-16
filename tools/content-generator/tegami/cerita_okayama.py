@@ -358,7 +358,10 @@ STORIES = [
                 'caption_en': 'Your cat works part-time at a shop near the station. Ace drops by just before closing.',
                 'cats': {'ace': 'idle', 'me': 'sad'},
                 'outfits': {'me': 'celemek', 'ace': 'koper'},
-                'lines': [('ace', 'どうしたんですか。げんきがないですね。'), ('me', 'てんちょうはわたしに九時まではたらかせました。'),
+                'lines': [('ace', 'どうしたんですか。げんきがないですね。'),
+                          ('me', 'てんちょうはわたしを九時まではたらかせました。',
+                           'Manajer menyuruh saya kerja sampai jam sembilan.',
+                           'The manager made me work until nine.'),
                           ('ace', 'それはたいへんでしたね。')],
             },
             {
@@ -375,7 +378,8 @@ STORIES = [
                 'caption_en': 'Ace had an unlucky day too, on the train from Fukuoka.',
                 'cats': {'ace': 'sad', 'me': 'idle'},
                 'outfits': {},
-                'lines': [('ace', 'でんしゃで足をふまれました。'), ('me', 'だいじょうぶですか。')],
+                'lines': [('ace', 'でんしゃで足をふまれました。'),
+                          ('me', 'だいじょうぶですか。', 'Kamu tidak apa-apa?', 'Are you okay?')],
             },
             {
                 'scene': 'rumah',
@@ -434,7 +438,8 @@ STORIES = [
                 'cats': {'me': 'happy', 'atum': 'happy'},
                 'outfits': {'me': 'celemek', 'atum': 'koper'},
                 'lines': [('me', 'どうぞ、おかけください。'), ('me', 'コーヒーをめしあがりますか。'),
-                          ('atum', 'ありがとうございます。いただきます。')],
+                          ('atum', 'ありがとうございます。いただきます。',
+                           'Terima kasih, saya nikmati.', 'Thank you, I will enjoy it.')],
             },
             {
                 'scene': 'toko',

@@ -11,11 +11,12 @@ test('titik mulai klip melewati hening awal dan menyisakan sedikit jeda', () => 
   const onset = Math.round(0.11 * RATE)
   for (let index = onset; index < samples.length; index += 1) samples[index] = 0.3
   const start = speechStart(samples, RATE)
-  expect(start).toBeGreaterThan(0.08)
+  // LEAD_PAD = 0.045 menyisakan jeda 45 ms sebelum bunyi (0.11 - 0.045 = 0.065).
+  expect(start).toBeGreaterThan(0.06)
   expect(start).toBeLessThan(0.11)
   expect(0.11 - start).toBeGreaterThanOrEqual(0.015)
-  // Desis di bawah -45 dB tetap dihitung hening; klip yang langsung bersuara mulai dari nol.
-  samples.fill(0.003, 0, onset)
+  // Desis di bawah -55 dB tetap dihitung hening; klip yang langsung bersuara mulai dari nol.
+  samples.fill(0.001, 0, onset)
   expect(speechStart(samples, RATE)).toBeCloseTo(start, 5)
   expect(speechStart(new Float32Array([0.5, 0.5]), RATE)).toBe(0)
   expect(speechStart(new Float32Array(10), RATE)).toBe(0)
@@ -43,6 +44,9 @@ test('soal dan kartu kata memakai rekaman, bukan suara perangkat', async ({ page
   await page.goto('/')
   const texts = playedTexts()
   const device = await page.evaluate(async (texts) => {
+    const voicePath = '/src/services/local/voicePack.ts'
+    const { voiceReady } = await import(/* @vite-ignore */ voicePath)
+    await voiceReady
     const path = '/src/services/local/audioService.ts'
     const { voiceSource } = await import(/* @vite-ignore */ path)
     return texts.filter((text) => voiceSource(text) === 'device')
@@ -68,6 +72,9 @@ test('klip yang sudah didekode dimulai < 30 ms setelah play, dengan offset melew
   await page.goto('/')
   await page.locator('body').click({ position: { x: 5, y: 5 } })
   const result = await page.evaluate(async () => {
+    const voicePath = '/src/services/local/voicePack.ts'
+    const { voiceReady } = await import(/* @vite-ignore */ voicePath)
+    await voiceReady
     const path = '/src/services/index.ts'
     const { audioService } = await import(/* @vite-ignore */ path)
     const starts = (window as unknown as { starts: { at: number; offset: number }[] }).starts

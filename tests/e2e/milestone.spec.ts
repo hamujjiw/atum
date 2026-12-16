@@ -196,6 +196,7 @@ test('replaying a completed palm after next-day review keeps evidence without fi
   page,
 }) => {
   const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
   state.progress.kana = passedKana()
   const completedAt = Date.now() - 2 * 24 * 60 * 60 * 1000
   for (const step of paw01.steps) {
@@ -230,6 +231,7 @@ test('finishing the actual Paw palm celebrates only after saving its final evide
   page,
 }) => {
   const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
   state.progress.kana = passedKana()
   for (const step of paw01.steps.filter(({ key }) => key !== 'palm' && key !== 'review')) {
     state.progress.lessons[`paw-01:${step.key}`] = {

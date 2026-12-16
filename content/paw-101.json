@@ -57,6 +57,33 @@
       "form": true
     },
     {
+      "key": "shokuyoku",
+      "jp": "しょくよく",
+      "meaning": {
+        "id": "nafsu makan",
+        "en": "appetite"
+      },
+      "spellings": ["食欲"]
+    },
+    {
+      "key": "chuumon",
+      "jp": "ちゅうもん",
+      "meaning": {
+        "id": "pesanan",
+        "en": "order"
+      },
+      "spellings": ["注文"]
+    },
+    {
+      "key": "kaikei",
+      "jp": "かいけい",
+      "meaning": {
+        "id": "pembayaran kasir, akuntansi",
+        "en": "bill, accounting"
+      },
+      "spellings": ["会計"]
+    },
+    {
       "key": "shoutengai",
       "jp": "しょうてんがい",
       "meaning": {
@@ -99,6 +126,33 @@
         "id": "Pasar Kuromon",
         "en": "Kuromon Market"
       }
+    },
+    {
+      "key": "kakaku",
+      "jp": "かかく",
+      "meaning": {
+        "id": "harga pasar",
+        "en": "price"
+      },
+      "spellings": ["価格"]
+    },
+    {
+      "key": "yosan",
+      "jp": "よさん",
+      "meaning": {
+        "id": "anggaran",
+        "en": "budget"
+      },
+      "spellings": ["予算"]
+    },
+    {
+      "key": "shuunyuu",
+      "jp": "しゅうにゅう",
+      "meaning": {
+        "id": "pendapatan",
+        "en": "income"
+      },
+      "spellings": ["収入"]
     }
   ],
   "carriers": [
@@ -162,6 +216,9 @@
         },
         {
           "words": ["aitakute", "ureshikute", "samukute"]
+        },
+        {
+          "words": ["shokuyoku", "chuumon", "kaikei"]
         },
         {
           "pattern": "te-tamaranai",
@@ -236,7 +293,7 @@
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["tabetakute", "nemukute", "aitakute", "ureshikute", "samukute"]
+          "words": ["tabetakute", "nemukute", "aitakute", "ureshikute"]
         },
         {
           "kind": "drill",
@@ -267,112 +324,15 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["takoyaki"],
-          "jp": "たこやき",
-          "choices": [
-            {
-              "id": "takoyaki",
-              "en": "takoyaki"
-            },
-            {
-              "id": "Kanto",
-              "en": "Kanto"
-            },
-            {
-              "id": "lebih awal",
-              "en": "a bit early"
-            }
-          ],
-          "answer": 0,
-          "key": "one-14-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tabereba"],
-          "jp": "食べれば",
-          "choices": [
-            {
-              "id": "kalau makan",
-              "en": "if you eat"
-            },
-            {
-              "id": "ingin makan, jadi",
-              "en": "wanting to eat"
-            },
-            {
-              "id": "kalau dipikir",
-              "en": "if you think"
-            }
-          ],
-          "answer": 0,
-          "key": "one-13-l03"
-        },
-        {
-          "kind": "drill",
           "type": "L04",
-          "words": ["this-year", "summer", "last-year", "atsukunai"],
-          "trains": "hodo-nai",
+          "words": ["takoyaki"],
           "meaning": {
-            "id": "Musim panas tahun ini tidak sepanas tahun lalu.",
-            "en": "This summer is not as hot as last year."
+            "id": "takoyaki",
+            "en": "takoyaki"
           },
-          "choices": [
-            "今年の夏は去年ほど暑くないです",
-            "今年の夏は去年ほど暑いです",
-            "今年の夏は去年ほど暑かったです"
-          ],
+          "choices": ["たこやき", "れいとう", "えいよう"],
           "answer": 0,
           "key": "one-04-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["takoyaki", "tabereba", "eat", "delicious"],
-          "trains": "ba-hodo",
-          "meaning": {
-            "id": "Takoyaki makin dimakan makin enak.",
-            "en": "The more you eat takoyaki, the tastier it gets."
-          },
-          "before": "たこやきは食べれば食べる",
-          "after": "おいしいです",
-          "choices": ["ほど", "ずつ", "ばかり"],
-          "answer": 0,
-          "key": "one-07-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["takoyaki", "tabetakute"],
-          "trains": "te-tamaranai",
-          "meaning": {
-            "id": "Saya pengin banget makan takoyaki.",
-            "en": "I am dying to eat takoyaki."
-          },
-          "choices": [
-            "たこやきが食べたくてたまりません",
-            "たこやきは食べれば食べるほどおいしいです",
-            "たこやきが食べたくてたまります"
-          ],
-          "answer": 0,
-          "choiceTrains": ["ba-hodo"],
-          "key": "one-02-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["tokyo", "udon", "osaka", "not-tasty"],
-          "trains": "hodo-nai",
-          "meaning": {
-            "id": "Udon Tokyo tidak seenak udon Osaka.",
-            "en": "Udon in Tokyo is not as tasty as in Osaka."
-          },
-          "before": "とうきょうのうどんはおおさか",
-          "after": "おいしくないです",
-          "choices": ["ほど", "おき", "ばかり"],
-          "answer": 0,
-          "key": "one-12-l09"
         },
         {
           "kind": "drill",
@@ -398,16 +358,103 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["kansai", "dashi", "kantou", "kokunai"],
+          "type": "L09",
+          "words": ["tokyo", "udon", "osaka", "not-tasty"],
           "trains": "hodo-nai",
           "meaning": {
-            "id": "Kaldu Kansai tidak sepekat kaldu Kanto.",
-            "en": "Soup stock in Kansai is not as strong as in Kanto."
+            "id": "Udon Tokyo tidak seenak udon Osaka.",
+            "en": "Udon in Tokyo is not as tasty as in Osaka."
           },
-          "tokens": ["かんさい", "の", "だし", "は", "かんとう", "ほど", "こくないです"],
+          "before": "とうきょうのうどんはおおさか",
+          "after": "おいしくないです",
+          "choices": ["ほど", "おき", "ばかり"],
+          "answer": 0,
+          "key": "one-12-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tabetakute"],
+          "jp": "食べたくて",
+          "choices": [
+            {
+              "id": "ingin makan, jadi",
+              "en": "wanting to eat"
+            },
+            {
+              "id": "mengantuk, jadi",
+              "en": "being sleepy"
+            },
+            {
+              "id": "kalau makan",
+              "en": "if you eat"
+            }
+          ],
+          "answer": 0,
+          "key": "one-09-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["takoyaki", "tabetakute"],
+          "trains": "te-tamaranai",
+          "meaning": {
+            "id": "Saya pengin banget makan takoyaki.",
+            "en": "I am dying to eat takoyaki."
+          },
+          "tokens": ["たこやき", "が", "食べたくて", "たまりません"],
+          "distractors": ["洗った"],
+          "key": "one-02-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tabereba"],
+          "jp": "食べれば",
+          "choices": [
+            {
+              "id": "kalau makan",
+              "en": "if you eat"
+            },
+            {
+              "id": "ingin makan, jadi",
+              "en": "wanting to eat"
+            },
+            {
+              "id": "kalau dipikir",
+              "en": "if you think"
+            }
+          ],
+          "answer": 0,
+          "key": "one-13-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["self", "osaka", "tokubetsu", "town"],
+          "trains": "nitotte",
+          "meaning": {
+            "id": "Bagi saya, Osaka adalah kota yang istimewa.",
+            "en": "For me, Osaka is a special city."
+          },
+          "before": "私",
+          "after": "おおさかはとくべつな町です",
+          "choices": ["にとって", "にくらべて", "にたいして"],
+          "answer": 0,
+          "key": "one-17-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["osaka", "town", "mireba", "watch-v", "interesting"],
+          "trains": "ba-hodo",
+          "meaning": {
+            "id": "Kota Osaka makin dilihat makin menarik.",
+            "en": "The more you see of Osaka, the more interesting it is."
+          },
+          "tokens": ["おおさか", "の", "町", "は", "見れば", "見る", "ほど", "面白い", "です"],
           "distractors": ["勉強すれば"],
-          "key": "one-26-l06"
+          "key": "one-11-l06"
         },
         {
           "kind": "drill",
@@ -429,7 +476,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-36-l03"
+          "key": "one-34-l03"
         },
         {
           "kind": "drill",
@@ -451,7 +498,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-37-l02"
+          "key": "one-35-l02"
         },
         {
           "kind": "drill",
@@ -473,60 +520,32 @@
             }
           ],
           "answer": 0,
-          "key": "one-38-l03"
+          "key": "one-36-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["takoyaki", "tabetakute"],
-          "trains": "te-tamaranai",
+          "words": ["tokyo", "udon", "osaka", "not-tasty"],
+          "trains": "hodo-nai",
           "meaning": {
-            "id": "Saya pengin banget makan takoyaki.",
-            "en": "I am dying to eat takoyaki."
+            "id": "Udon Tokyo tidak seenak udon Osaka.",
+            "en": "Udon in Tokyo is not as tasty as in Osaka."
           },
-          "tokens": ["たこやき", "が", "食べたくて", "たまりません"],
-          "distractors": ["うれしくて"],
-          "key": "one-39-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["yakusokushita", "noni", "friend", "kimasendeshita"],
-          "trains": "noni-padahal",
-          "meaning": {
-            "id": "Padahal sudah janji, teman saya tidak datang.",
-            "en": "Even though we promised, my friend did not come."
-          },
-          "before": "やくそくした",
-          "after": "、友だちは来ませんでした",
-          "choices": ["のに", "ために", "ので"],
-          "answer": 0,
-          "key": "one-52-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["takoyaki", "tabereba", "eat", "delicious"],
-          "trains": "ba-hodo",
-          "meaning": {
-            "id": "Takoyaki makin dimakan makin enak.",
-            "en": "The more you eat takoyaki, the tastier it gets."
-          },
-          "tokens": ["たこやき", "は", "食べれば", "食べる", "ほど", "おいしい", "です"],
-          "distractors": ["食べたくて"],
-          "key": "one-41-l06"
+          "tokens": ["とうきょう", "の", "うどん", "は", "おおさか", "ほど", "おいしくないです"],
+          "distractors": ["ねむくて"],
+          "key": "one-38-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tabetakute"],
+          "words": ["samukute"],
           "meaning": {
-            "id": "ingin makan, jadi",
-            "en": "wanting to eat"
+            "id": "dingin, jadi",
+            "en": "being cold"
           },
-          "choices": ["食べたくて", "寒くて", "ねむくて"],
+          "choices": ["寒くて", "うれしくて", "ねむくて"],
           "answer": 0,
-          "key": "one-53-l04"
+          "key": "one-37-l04"
         },
         {
           "kind": "drill",
@@ -544,7 +563,47 @@
               "en": "being happy"
             }
           ],
-          "key": "one-40-l06j"
+          "key": "one-39-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["tsuuyaku", "osaka", "company", "work-masu"],
+          "trains": "toshite",
+          "meaning": {
+            "id": "Saya bekerja sebagai penerjemah di perusahaan di Osaka.",
+            "en": "I work as an interpreter at a company in Osaka."
+          },
+          "before": "つうやく",
+          "after": "おおさかの会社で働きます",
+          "choices": ["として", "によって", "にとって"],
+          "answer": 0,
+          "key": "one-51-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kansai", "dashi", "kantou", "kokunai"],
+          "trains": "hodo-nai",
+          "meaning": {
+            "id": "Kaldu Kansai tidak sepekat kaldu Kanto.",
+            "en": "Soup stock in Kansai is not as strong as in Kanto."
+          },
+          "tokens": ["かんさい", "の", "だし", "は", "かんとう", "ほど", "こくないです"],
+          "distractors": ["切った"],
+          "key": "one-40-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tabetakute"],
+          "meaning": {
+            "id": "ingin makan, jadi",
+            "en": "wanting to eat"
+          },
+          "choices": ["食べたくて", "寒くて", "ねむくて"],
+          "answer": 0,
+          "key": "one-52-l04"
         },
         {
           "kind": "drill",
@@ -559,44 +618,128 @@
           "after": "、さらを洗います",
           "choices": ["たあとで", "ますあとで", "ないあとで"],
           "answer": 0,
-          "key": "one-55-l09"
+          "key": "one-54-l09"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["nemukute"],
-          "meaning": {
-            "id": "mengantuk, jadi",
-            "en": "being sleepy"
-          },
-          "choices": ["ねむくて", "寒くて", "会いたくて"],
+          "type": "L03",
+          "words": ["shokuyoku"],
+          "jp": "食欲",
+          "choices": [
+            {
+              "id": "nafsu makan",
+              "en": "appetite"
+            },
+            {
+              "id": "pembayaran kasir, akuntansi",
+              "en": "bill, accounting"
+            },
+            {
+              "id": "beku, pembekuan",
+              "en": "freezing, frozen"
+            }
+          ],
           "answer": 0,
-          "key": "one-56-l04"
+          "key": "one-67-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["chuumon"],
+          "jp": "ちゅうもん",
+          "choices": [
+            {
+              "id": "pesanan",
+              "en": "order"
+            },
+            {
+              "id": "pembayaran kasir, akuntansi",
+              "en": "bill, accounting"
+            },
+            {
+              "id": "perbandingan",
+              "en": "comparison"
+            }
+          ],
+          "answer": 0,
+          "key": "one-69-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kaikei"],
+          "jp": "会計",
+          "choices": [
+            {
+              "id": "pembayaran kasir, akuntansi",
+              "en": "bill, accounting"
+            },
+            {
+              "id": "pesanan",
+              "en": "order"
+            },
+            {
+              "id": "Kansai",
+              "en": "Kansai"
+            }
+          ],
+          "answer": 0,
+          "key": "one-71-l03"
+        },
+        {
+          "key": "one-85-l05",
+          "kind": "match",
+          "words": ["nemukute", "aitakute", "ureshikute", "samukute"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tokyo", "udon", "osaka", "not-tasty"],
-          "trains": "hodo-nai",
+          "words": ["japanese-lang", "benkyousureba", "study-v", "fun-a"],
+          "trains": "ba-hodo",
           "meaning": {
-            "id": "Udon Tokyo tidak seenak udon Osaka.",
-            "en": "Udon in Tokyo is not as tasty as in Osaka."
+            "id": "Bahasa Jepang makin dipelajari makin seru.",
+            "en": "The more you study Japanese, the more fun it is."
           },
-          "tokens": ["とうきょう", "の", "うどん", "は", "おおさか", "ほど", "おいしくないです"],
+          "tokens": ["日本語", "は", "勉強すれば", "勉強する", "ほど", "楽しい", "です"],
           "distractors": ["ねむくて"],
-          "key": "one-69-l06"
+          "key": "one-73-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["aitakute"],
+          "words": ["shokuyoku"],
           "meaning": {
-            "id": "ingin bertemu, jadi",
-            "en": "wanting to see"
+            "id": "nafsu makan",
+            "en": "appetite"
           },
-          "choices": ["会いたくて", "寒くて", "食べたくて"],
+          "choices": ["食欲", "会計", "れいとう"],
           "answer": 0,
-          "key": "one-84-l04"
+          "key": "one-68-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-year", "summer", "last-year", "atsukunai"],
+          "trains": "hodo-nai",
+          "meaning": {
+            "id": "Musim panas tahun ini tidak sepanas tahun lalu.",
+            "en": "This summer is not as hot as last year."
+          },
+          "tokens": ["今年", "の", "夏", "は", "去年", "ほど", "暑くないです"],
+          "distractors": ["ねむくて"],
+          "key": "one-75-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["chuumon"],
+          "meaning": {
+            "id": "pesanan",
+            "en": "order"
+          },
+          "choices": ["ちゅうもん", "会計", "ひかく"],
+          "answer": 0,
+          "key": "one-70-l04"
         },
         {
           "kind": "drill",
@@ -614,108 +757,19 @@
               "en": "being sleepy"
             }
           ],
-          "key": "one-70-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["takoyaki"],
-          "jp": "たこやき",
-          "choices": [
-            {
-              "id": "takoyaki",
-              "en": "takoyaki"
-            },
-            {
-              "id": "Kanto",
-              "en": "Kanto"
-            },
-            {
-              "id": "lebih awal",
-              "en": "a bit early"
-            }
-          ],
-          "answer": 0,
-          "key": "one-83-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-year", "summer", "last-year", "atsukunai"],
-          "trains": "hodo-nai",
-          "jp": "今年の夏は去年ほど暑くないです",
-          "meaning": {
-            "id": "Musim panas tahun ini tidak sepanas tahun lalu.",
-            "en": "This summer is not as hot as last year."
-          },
-          "decoys": [
-            {
-              "id": "mengantuk, jadi",
-              "en": "being sleepy"
-            }
-          ],
-          "key": "one-72-l06j"
-        },
-        {
-          "key": "one-81-l05",
-          "kind": "match",
-          "words": ["nemukute", "aitakute", "ureshikute", "samukute"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["mireba"],
-          "jp": "見れば",
-          "choices": [
-            {
-              "id": "kalau melihat",
-              "en": "if you look"
-            },
-            {
-              "id": "kalau belajar",
-              "en": "if (I) study"
-            },
-            {
-              "id": "kalau makan",
-              "en": "if you eat"
-            }
-          ],
-          "answer": 0,
-          "key": "one-85-l02"
+          "key": "one-74-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ureshikute"],
+          "words": ["kaikei"],
           "meaning": {
-            "id": "senang, jadi",
-            "en": "being happy"
+            "id": "pembayaran kasir, akuntansi",
+            "en": "bill, accounting"
           },
-          "choices": ["うれしくて", "寒くて", "ねむくて"],
+          "choices": ["会計", "ちゅうもん", "かんさい"],
           "answer": 0,
-          "key": "one-94-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kushikatsu"],
-          "jp": "くしかつ",
-          "choices": [
-            {
-              "id": "kushikatsu (tusuk goreng)",
-              "en": "kushikatsu (fried skewers)"
-            },
-            {
-              "id": "Kanto",
-              "en": "Kanto"
-            },
-            {
-              "id": "merepotkan",
-              "en": "troublesome"
-            }
-          ],
-          "answer": 0,
-          "key": "one-103-l03"
+          "key": "one-72-l04"
         }
       ],
       "sessions": [
@@ -760,15 +814,15 @@
           "exercises": [
             "one-01-l03",
             "one-03-l05",
-            "one-14-l02",
-            "one-13-l03",
-            "s3-write-1",
             "one-04-l04",
-            "one-07-l09",
-            "one-02-l04",
-            "one-12-l09",
             "one-19-l02",
-            "one-26-l06"
+            "s3-write-1",
+            "one-12-l09",
+            "one-09-l02",
+            "one-02-l06",
+            "one-13-l03",
+            "one-17-l09",
+            "one-11-l06"
           ]
         },
         {
@@ -778,33 +832,38 @@
             }
           ],
           "exercises": [
+            "one-34-l03",
+            "one-35-l02",
             "one-36-l03",
-            "one-37-l02",
-            "one-38-l03",
             "s3-match-1",
             "s3-write-3",
-            "one-39-l06",
-            "one-52-l09",
-            "one-41-l06",
-            "one-53-l04",
-            "one-40-l06j",
-            "one-55-l09",
-            "one-56-l04"
+            "one-38-l06",
+            "one-37-l04",
+            "one-39-l06j",
+            "one-51-l09",
+            "one-40-l06",
+            "one-52-l04",
+            "one-54-l09"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["shokuyoku", "chuumon", "kaikei"]
+            }
+          ],
           "exercises": [
-            "one-69-l06",
-            "one-84-l04",
-            "one-70-l06j",
-            "one-83-l03",
+            "one-67-l03",
+            "one-69-l02",
+            "one-71-l03",
+            "one-85-l05",
             "s3-write-2",
-            "one-72-l06j",
-            "one-81-l05",
-            "one-85-l02",
-            "one-94-l04",
-            "one-103-l03"
+            "one-73-l06",
+            "one-68-l04",
+            "one-75-l06",
+            "one-70-l04",
+            "one-74-l06j",
+            "one-72-l04"
           ]
         }
       ]
@@ -821,6 +880,9 @@
         },
         {
           "words": ["shoutengai", "urikire", "kuromon"]
+        },
+        {
+          "words": ["kakaku", "yosan", "shuunyuu"]
         },
         {
           "pattern": "wake-da",
@@ -897,7 +959,7 @@
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["shoutengai", "nebiki", "urikire", "ninki", "kuromon"]
+          "words": ["shoutengai", "nebiki", "urikire", "ninki"]
         },
         {
           "kind": "drill",
@@ -914,12 +976,12 @@
               "en": "popular"
             },
             {
-              "id": "Kanto",
-              "en": "Kanto"
+              "id": "pembayaran kasir, akuntansi",
+              "en": "bill, accounting"
             }
           ],
           "answer": 0,
-          "key": "two-116-l03"
+          "key": "two-102-l03"
         },
         {
           "kind": "drill",
@@ -936,17 +998,76 @@
               "en": "discount"
             },
             {
-              "id": "Kanto",
-              "en": "Kanto"
+              "id": "pembayaran kasir, akuntansi",
+              "en": "bill, accounting"
             }
           ],
           "answer": 0,
-          "key": "two-118-l02"
+          "key": "two-104-l02"
         },
         {
-          "key": "two-120-l05",
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nemukute"],
+          "meaning": {
+            "id": "mengantuk, jadi",
+            "en": "being sleepy"
+          },
+          "choices": ["ねむくて", "寒くて", "会いたくて"],
+          "answer": 0,
+          "key": "two-106-l04"
+        },
+        {
+          "key": "two-107-l05",
           "kind": "match",
-          "words": ["aitakute", "ureshikute", "samukute", "nebiki"]
+          "words": ["shokuyoku", "chuumon", "kaikei", "nebiki"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ninki"],
+          "meaning": {
+            "id": "populer",
+            "en": "popular"
+          },
+          "choices": ["人気", "ねびき", "会計"],
+          "answer": 0,
+          "key": "two-105-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["nebiki"],
+          "jp": "ねびき",
+          "choices": [
+            {
+              "id": "potongan harga",
+              "en": "discount"
+            },
+            {
+              "id": "populer",
+              "en": "popular"
+            },
+            {
+              "id": "pembayaran kasir, akuntansi",
+              "en": "bill, accounting"
+            }
+          ],
+          "answer": 0,
+          "key": "two-111-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["today", "nebiki", "cheap"],
+          "trains": "wake-da",
+          "meaning": {
+            "id": "Hari ini ada potongan harga, makanya murah.",
+            "en": "There is a discount today, so that is why it is cheap."
+          },
+          "tokens": ["今日", "は", "ねびき", "だから、", "安い", "わけです"],
+          "distractors": ["会いたくて"],
+          "key": "two-103-l06"
         },
         {
           "kind": "drill",
@@ -968,133 +1089,42 @@
             }
           ],
           "answer": 0,
-          "key": "two-127-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ninki"],
-          "meaning": {
-            "id": "populer",
-            "en": "popular"
-          },
-          "choices": ["人気", "ねびき", "かんとう"],
-          "answer": 0,
-          "key": "two-119-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["japanese-lang", "benkyousureba", "study-v", "fun-a"],
-          "trains": "ba-hodo",
-          "meaning": {
-            "id": "Bahasa Jepang makin dipelajari makin seru.",
-            "en": "The more you study Japanese, the more fun it is."
-          },
-          "tokens": ["日本語", "は", "勉強すれば", "勉強する", "ほど", "楽しい", "です"],
-          "distractors": ["人気"],
-          "key": "two-121-l06"
+          "key": "two-114-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["nebiki"],
-          "jp": "ねびき",
+          "words": ["aitakute"],
+          "jp": "会いたくて",
           "choices": [
             {
-              "id": "potongan harga",
-              "en": "discount"
-            },
-            {
-              "id": "populer",
-              "en": "popular"
-            },
-            {
-              "id": "Kanto",
-              "en": "Kanto"
-            }
-          ],
-          "answer": 0,
-          "key": "two-124-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ureshikute"],
-          "jp": "うれしくて",
-          "choices": [
-            {
-              "id": "senang, jadi",
-              "en": "being happy"
+              "id": "ingin bertemu, jadi",
+              "en": "wanting to see"
             },
             {
               "id": "dingin, jadi",
               "en": "being cold"
             },
-            {
-              "id": "mengantuk, jadi",
-              "en": "being sleepy"
-            }
-          ],
-          "answer": 0,
-          "key": "two-131-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["today", "nebiki", "cheap"],
-          "trains": "wake-da",
-          "meaning": {
-            "id": "Hari ini ada potongan harga, makanya murah.",
-            "en": "There is a discount today, so that is why it is cheap."
-          },
-          "tokens": ["今日", "は", "ねびき", "だから、", "安い", "わけです"],
-          "distractors": ["会いたくて"],
-          "key": "two-117-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tabetakute"],
-          "jp": "食べたくて",
-          "choices": [
             {
               "id": "ingin makan, jadi",
               "en": "wanting to eat"
-            },
-            {
-              "id": "dingin, jadi",
-              "en": "being cold"
-            },
-            {
-              "id": "mengantuk, jadi",
-              "en": "being sleepy"
             }
           ],
           "answer": 0,
-          "key": "two-128-l02"
+          "key": "two-119-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["mireba"],
-          "jp": "見れば",
-          "choices": [
-            {
-              "id": "kalau melihat",
-              "en": "if you look"
-            },
-            {
-              "id": "kalau dipikir",
-              "en": "if you think"
-            },
-            {
-              "id": "kalau belajar",
-              "en": "if (I) study"
-            }
-          ],
-          "answer": 0,
-          "key": "two-135-l03"
+          "type": "L06",
+          "words": ["family", "self", "taisetsu"],
+          "trains": "nitotte",
+          "meaning": {
+            "id": "Keluarga itu berharga bagi saya.",
+            "en": "My family is precious to me."
+          },
+          "tokens": ["かぞく", "は", "私", "にとって", "大切", "です"],
+          "distractors": ["ねびき"],
+          "key": "two-113-l06"
         },
         {
           "kind": "drill",
@@ -1116,7 +1146,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-149-l03"
+          "key": "two-133-l03"
         },
         {
           "kind": "drill",
@@ -1138,7 +1168,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-150-l02"
+          "key": "two-134-l02"
         },
         {
           "kind": "drill",
@@ -1160,32 +1190,32 @@
             }
           ],
           "answer": 0,
-          "key": "two-151-l03"
+          "key": "two-135-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-year", "summer", "last-year", "atsukunai"],
-          "trains": "hodo-nai",
+          "words": ["shinjin", "kisoku", "keep-rule"],
+          "trains": "beki",
           "meaning": {
-            "id": "Musim panas tahun ini tidak sepanas tahun lalu.",
-            "en": "This summer is not as hot as last year."
+            "id": "Pegawai baru seharusnya menaati peraturan.",
+            "en": "Newcomers should follow the rules."
           },
-          "tokens": ["今年", "の", "夏", "は", "去年", "ほど", "暑くないです"],
-          "distractors": ["人気"],
-          "key": "two-152-l06"
+          "tokens": ["新人", "は", "きそく", "を", "守る", "べきです"],
+          "distractors": ["売り切れ"],
+          "key": "two-137-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nebiki"],
+          "words": ["kuromon"],
           "meaning": {
-            "id": "potongan harga",
-            "en": "discount"
+            "id": "Pasar Kuromon",
+            "en": "Kuromon Market"
           },
-          "choices": ["ねびき", "くろもんいちば", "売り切れ"],
+          "choices": ["くろもんいちば", "売り切れ", "しょうてんがい"],
           "answer": 0,
-          "key": "two-165-l04"
+          "key": "two-136-l04"
         },
         {
           "kind": "drill",
@@ -1203,97 +1233,19 @@
               "en": "Kuromon Market"
             }
           ],
-          "key": "two-153-l06j"
+          "key": "two-138-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shoutengai"],
+          "words": ["nebiki"],
           "meaning": {
-            "id": "jalan pertokoan",
-            "en": "shopping street"
+            "id": "potongan harga",
+            "en": "discount"
           },
-          "choices": ["しょうてんがい", "くろもんいちば", "人気"],
+          "choices": ["ねびき", "くろもんいちば", "売り切れ"],
           "answer": 0,
-          "key": "two-167-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "osaka", "tokubetsu", "town"],
-          "trains": "nitotte",
-          "meaning": {
-            "id": "Bagi saya, Osaka adalah kota yang istimewa.",
-            "en": "For me, Osaka is a special city."
-          },
-          "tokens": ["私", "にとって", "おおさか", "は", "とくべつ", "な", "町", "です"],
-          "distractors": ["ねびき"],
-          "key": "two-154-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["urikire"],
-          "meaning": {
-            "id": "habis terjual",
-            "en": "sold out"
-          },
-          "choices": ["売り切れ", "くろもんいちば", "ねびき"],
-          "answer": 0,
-          "key": "two-169-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["family", "self", "taisetsu"],
-          "trains": "nitotte",
-          "meaning": {
-            "id": "Keluarga itu berharga bagi saya.",
-            "en": "My family is precious to me."
-          },
-          "tokens": ["かぞく", "は", "私", "にとって", "大切", "です"],
-          "distractors": ["ねびき"],
-          "key": "two-178-l06"
-        },
-        {
-          "key": "two-190-l05",
-          "kind": "match",
-          "words": ["nebiki", "ninki", "shoutengai", "urikire"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shinjin", "kisoku", "keep-rule"],
-          "trains": "beki",
-          "meaning": {
-            "id": "Pegawai baru seharusnya menaati peraturan.",
-            "en": "Newcomers should follow the rules."
-          },
-          "tokens": ["新人", "は", "きそく", "を", "守る", "べきです"],
-          "distractors": ["売り切れ"],
-          "key": "two-179-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kangaereba"],
-          "jp": "考えれば",
-          "choices": [
-            {
-              "id": "kalau dipikir",
-              "en": "if you think"
-            },
-            {
-              "id": "kalau datang",
-              "en": "if (I) come"
-            },
-            {
-              "id": "kalau belajar",
-              "en": "if (I) study"
-            }
-          ],
-          "answer": 0,
-          "key": "two-192-l03"
+          "key": "two-150-l04"
         },
         {
           "kind": "drill",
@@ -1306,55 +1258,55 @@
           },
           "tokens": ["会議", "には", "早め", "に", "行く", "べきです"],
           "distractors": ["くろもんいちば"],
-          "key": "two-180-l06"
+          "key": "two-139-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kuromon"],
+          "words": ["shoutengai"],
           "meaning": {
-            "id": "Pasar Kuromon",
-            "en": "Kuromon Market"
+            "id": "jalan pertokoan",
+            "en": "shopping street"
           },
-          "choices": ["くろもんいちば", "売り切れ", "しょうてんがい"],
+          "choices": ["しょうてんがい", "くろもんいちば", "人気"],
           "answer": 0,
-          "key": "two-193-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kushikatsu"],
-          "jp": "くしかつ",
-          "choices": [
-            {
-              "id": "kushikatsu (tusuk goreng)",
-              "en": "kushikatsu (fried skewers)"
-            },
-            {
-              "id": "Pasar Kuromon",
-              "en": "Kuromon Market"
-            },
-            {
-              "id": "potongan harga",
-              "en": "discount"
-            }
-          ],
-          "answer": 0,
-          "key": "two-194-l02"
+          "key": "two-152-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ninki"],
-          "jp": "人気",
+          "words": ["kakaku"],
+          "jp": "かかく",
           "choices": [
             {
-              "id": "populer",
-              "en": "popular"
+              "id": "harga pasar",
+              "en": "price"
             },
             {
-              "id": "Pasar Kuromon",
-              "en": "Kuromon Market"
+              "id": "pendapatan",
+              "en": "income"
+            },
+            {
+              "id": "jalan pertokoan",
+              "en": "shopping street"
+            }
+          ],
+          "answer": 0,
+          "key": "two-161-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yosan"],
+          "jp": "よさん",
+          "choices": [
+            {
+              "id": "anggaran",
+              "en": "budget"
+            },
+            {
+              "id": "pendapatan",
+              "en": "income"
             },
             {
               "id": "habis terjual",
@@ -1362,41 +1314,115 @@
             }
           ],
           "answer": 0,
-          "key": "two-197-l03"
+          "key": "two-163-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shuunyuu"],
+          "jp": "収入",
+          "choices": [
+            {
+              "id": "pendapatan",
+              "en": "income"
+            },
+            {
+              "id": "anggaran",
+              "en": "budget"
+            },
+            {
+              "id": "jalan pertokoan",
+              "en": "shopping street"
+            }
+          ],
+          "answer": 0,
+          "key": "two-165-l03"
+        },
+        {
+          "key": "two-179-l05",
+          "kind": "match",
+          "words": ["ninki", "shoutengai", "urikire", "kuromon"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shain", "day-off", "taisetsu"],
+          "trains": "nitotte",
+          "meaning": {
+            "id": "Bagi karyawan, hari libur itu penting.",
+            "en": "For employees, days off are important."
+          },
+          "tokens": ["社員", "にとって", "休み", "は", "大切", "です"],
+          "distractors": ["ねびき"],
+          "key": "two-167-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["takoyaki"],
+          "words": ["kakaku"],
           "meaning": {
-            "id": "takoyaki",
-            "en": "takoyaki"
+            "id": "harga pasar",
+            "en": "price"
           },
-          "choices": ["たこやき", "くろもんいちば", "かんとう"],
+          "choices": ["かかく", "収入", "しょうてんがい"],
           "answer": 0,
-          "key": "two-198-l04"
+          "key": "two-162-l04"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["shoutengai"],
-          "jp": "しょうてんがい",
-          "choices": [
-            {
-              "id": "jalan pertokoan",
-              "en": "shopping street"
-            },
-            {
-              "id": "Pasar Kuromon",
-              "en": "Kuromon Market"
-            },
+          "type": "L06",
+          "words": ["this-year", "summer", "last-year", "atsukunai"],
+          "trains": "hodo-nai",
+          "jp": "今年の夏は去年ほど暑くないです",
+          "meaning": {
+            "id": "Musim panas tahun ini tidak sepanas tahun lalu.",
+            "en": "This summer is not as hot as last year."
+          },
+          "decoys": [
             {
               "id": "populer",
               "en": "popular"
             }
           ],
+          "key": "two-168-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yosan"],
+          "meaning": {
+            "id": "anggaran",
+            "en": "budget"
+          },
+          "choices": ["よさん", "収入", "売り切れ"],
           "answer": 0,
-          "key": "two-199-l02"
+          "key": "two-164-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["breakfast", "tabezuni", "company", "go-mashita"],
+          "trains": "zuni",
+          "meaning": {
+            "id": "Saya pergi ke kantor tanpa sarapan.",
+            "en": "I went to the office without eating breakfast."
+          },
+          "tokens": ["朝ご飯", "を", "食べずに", "会社", "へ", "行きました"],
+          "distractors": ["ねびき"],
+          "alternatives": [["食べずに", "会社", "へ", "朝ご飯", "を", "行きました"]],
+          "key": "two-169-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shuunyuu"],
+          "meaning": {
+            "id": "pendapatan",
+            "en": "income"
+          },
+          "choices": ["収入", "よさん", "しょうてんがい"],
+          "answer": 0,
+          "key": "two-166-l04"
         }
       ],
       "sessions": [
@@ -1439,18 +1465,17 @@
             }
           ],
           "exercises": [
-            "two-116-l03",
-            "two-118-l02",
-            "two-120-l05",
-            "two-127-l03",
+            "two-102-l03",
+            "two-104-l02",
+            "two-106-l04",
+            "two-107-l05",
             "s1-write-2",
-            "two-119-l04",
-            "two-121-l06",
-            "two-124-l02",
-            "two-131-l03",
-            "two-117-l06",
-            "two-128-l02",
-            "two-135-l03"
+            "two-105-l04",
+            "two-111-l02",
+            "two-103-l06",
+            "two-114-l03",
+            "two-119-l02",
+            "two-113-l06"
           ]
         },
         {
@@ -1460,33 +1485,37 @@
             }
           ],
           "exercises": [
-            "two-149-l03",
-            "two-150-l02",
-            "two-151-l03",
+            "two-133-l03",
+            "two-134-l02",
+            "two-135-l03",
             "s1-match-1",
             "s1-write-3",
-            "two-152-l06",
-            "two-165-l04",
-            "two-153-l06j",
-            "two-167-l04",
-            "two-154-l06",
-            "two-169-l04"
+            "two-137-l06",
+            "two-136-l04",
+            "two-138-l06j",
+            "two-150-l04",
+            "two-139-l06",
+            "two-152-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["kakaku", "yosan", "shuunyuu"]
+            }
+          ],
           "exercises": [
+            "two-161-l03",
+            "two-163-l02",
+            "two-165-l03",
+            "two-179-l05",
             "s1-write-1",
-            "two-178-l06",
-            "two-190-l05",
-            "two-179-l06",
-            "two-192-l03",
-            "two-180-l06",
-            "two-193-l04",
-            "two-194-l02",
-            "two-197-l03",
-            "two-198-l04",
-            "two-199-l02"
+            "two-167-l06",
+            "two-162-l04",
+            "two-168-l06j",
+            "two-164-l04",
+            "two-169-l06",
+            "two-166-l04"
           ]
         }
       ]
@@ -1599,93 +1628,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-230-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["samukute"],
-          "meaning": {
-            "id": "dingin, jadi",
-            "en": "being cold"
-          },
-          "choices": ["寒くて", "うれしくて", "ねむくて"],
-          "answer": 0,
-          "key": "three-251-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shain", "day-off", "taisetsu"],
-          "trains": "nitotte",
-          "meaning": {
-            "id": "Bagi karyawan, hari libur itu penting.",
-            "en": "For employees, days off are important."
-          },
-          "tokens": ["社員", "にとって", "休み", "は", "大切", "です"],
-          "distractors": ["食べたくて"],
-          "key": "three-228-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["boss", "company", "jiman"],
-          "trains": "nitotte",
-          "meaning": {
-            "id": "Bagi direktur, perusahaannya adalah kebanggaan.",
-            "en": "For the president, the company is a source of pride."
-          },
-          "tokens": ["社長", "にとって", "会社", "は", "じまん", "です"],
-          "distractors": ["うれしくて"],
-          "key": "three-231-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["aitakute"],
-          "jp": "会いたくて",
-          "choices": [
-            {
-              "id": "ingin bertemu, jadi",
-              "en": "wanting to see"
-            },
-            {
-              "id": "dingin, jadi",
-              "en": "being cold"
-            },
-            {
-              "id": "ingin makan, jadi",
-              "en": "wanting to eat"
-            }
-          ],
-          "answer": 0,
-          "key": "three-233-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["map", "tsukawazuni", "umeda", "go-mashita"],
-          "trains": "zuni",
-          "meaning": {
-            "id": "Saya pergi sampai Umeda tanpa memakai peta.",
-            "en": "I went to Umeda without using a map."
-          },
-          "tokens": ["地図", "を", "使わずに", "うめだ", "まで", "行きました"],
-          "distractors": ["うれしくて"],
-          "alternatives": [["使わずに", "うめだ", "まで", "地図", "を", "行きました"]],
-          "key": "three-237-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tabereba"],
-          "meaning": {
-            "id": "kalau makan",
-            "en": "if you eat"
-          },
-          "choices": ["食べれば", "食べたくて", "考えれば"],
-          "answer": 0,
-          "key": "three-267-l04"
+          "key": "three-202-l02"
         },
         {
           "kind": "drill",
@@ -1707,33 +1650,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-285-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["breakfast", "tabezuni", "company", "go-mashita"],
-          "trains": "zuni",
-          "meaning": {
-            "id": "Saya pergi ke kantor tanpa sarapan.",
-            "en": "I went to the office without eating breakfast."
-          },
-          "tokens": ["朝ご飯", "を", "食べずに", "会社", "へ", "行きました"],
-          "distractors": ["食べたくて"],
-          "alternatives": [["食べずに", "会社", "へ", "朝ご飯", "を", "行きました"]],
-          "key": "three-254-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["mireba"],
-          "meaning": {
-            "id": "kalau melihat",
-            "en": "if you look"
-          },
-          "choices": ["見れば", "考えれば", "勉強すれば"],
-          "answer": 0,
-          "key": "three-269-l04"
+          "key": "three-206-l02"
         },
         {
           "kind": "drill",
@@ -1746,16 +1663,29 @@
           },
           "tokens": ["つうやく", "として", "おおさか", "の", "会社", "で", "働きます"],
           "distractors": ["会いたくて"],
-          "key": "three-255-l06"
+          "key": "three-204-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tabetakute"],
-          "jp": "食べたくて",
-          "choices": ["食べたくて", "寒くて", "ねむくて"],
+          "words": ["shokuyoku"],
+          "jp": "食欲",
+          "choices": [
+            {
+              "id": "nafsu makan",
+              "en": "appetite"
+            },
+            {
+              "id": "pendapatan",
+              "en": "income"
+            },
+            {
+              "id": "harga pasar",
+              "en": "price"
+            }
+          ],
           "answer": 0,
-          "key": "three-286-l02j"
+          "key": "three-210-l02"
         },
         {
           "kind": "drill",
@@ -1768,19 +1698,41 @@
           },
           "tokens": ["けんしゅうせい", "として", "にほん", "に", "来ました"],
           "distractors": ["ねむくて"],
-          "key": "three-256-l06"
+          "key": "three-208-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kushikatsu"],
+          "words": ["aitakute"],
           "meaning": {
-            "id": "kushikatsu (tusuk goreng)",
-            "en": "kushikatsu (fried skewers)"
+            "id": "ingin bertemu, jadi",
+            "en": "wanting to see"
           },
-          "choices": ["くしかつ", "くろもんいちば", "ねびき"],
+          "choices": ["会いたくて", "寒くて", "食べたくて"],
           "answer": 0,
-          "key": "three-271-l04"
+          "key": "three-236-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kaikei"],
+          "jp": "会計",
+          "choices": [
+            {
+              "id": "pembayaran kasir, akuntansi",
+              "en": "bill, accounting"
+            },
+            {
+              "id": "pendapatan",
+              "en": "income"
+            },
+            {
+              "id": "jalan pertokoan",
+              "en": "shopping street"
+            }
+          ],
+          "answer": 0,
+          "key": "three-248-l02"
         },
         {
           "kind": "drill",
@@ -1793,55 +1745,19 @@
           },
           "tokens": ["だいひょう", "として", "会議", "に", "行きます"],
           "distractors": ["うれしくて"],
-          "key": "three-257-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["urikire"],
-          "jp": "売り切れ",
-          "choices": [
-            {
-              "id": "habis terjual",
-              "en": "sold out"
-            },
-            {
-              "id": "Pasar Kuromon",
-              "en": "Kuromon Market"
-            },
-            {
-              "id": "potongan harga",
-              "en": "discount"
-            }
-          ],
-          "answer": 0,
-          "key": "three-283-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["friend", "iwazuni", "osaka", "come-mashita"],
-          "trains": "zuni",
-          "meaning": {
-            "id": "Saya datang ke Osaka tanpa bilang ke teman.",
-            "en": "I came to Osaka without telling my friend."
-          },
-          "tokens": ["友達", "に", "言わずに", "おおさか", "へ", "来ました"],
-          "distractors": ["ねびき"],
-          "alternatives": [["言わずに", "おおさか", "へ", "友達", "に", "来ました"]],
-          "key": "three-292-l06"
+          "key": "three-225-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kangaereba"],
+          "words": ["ureshikute"],
           "meaning": {
-            "id": "kalau dipikir",
-            "en": "if you think"
+            "id": "senang, jadi",
+            "en": "being happy"
           },
-          "choices": ["考えれば", "来れば", "勉強すれば"],
+          "choices": ["うれしくて", "寒くて", "ねむくて"],
           "answer": 0,
-          "key": "three-306-l04"
+          "key": "three-237-l04"
         },
         {
           "kind": "drill",
@@ -1854,29 +1770,16 @@
           },
           "tokens": ["おおさか", "に", "引っ越した", "ばかりです"],
           "distractors": ["食べたくて"],
-          "key": "three-293-l06"
+          "key": "three-226-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["dashi"],
-          "jp": "だし",
-          "choices": [
-            {
-              "id": "kaldu",
-              "en": "soup stock"
-            },
-            {
-              "id": "Pasar Kuromon",
-              "en": "Kuromon Market"
-            },
-            {
-              "id": "Kanto",
-              "en": "Kanto"
-            }
-          ],
+          "type": "L02",
+          "words": ["tabetakute"],
+          "jp": "食べたくて",
+          "choices": ["食べたくて", "寒くて", "ねむくて"],
           "answer": 0,
-          "key": "three-305-l03"
+          "key": "three-249-l02j"
         },
         {
           "kind": "drill",
@@ -1890,29 +1793,19 @@
           "tokens": ["駅", "で", "たばこ", "を", "すわない", "ことになっています"],
           "distractors": ["寒くて"],
           "alternatives": [["たばこ", "を", "駅", "で", "すわない", "ことになっています"]],
-          "key": "three-294-l06"
+          "key": "three-227-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["kuromon"],
-          "jp": "くろもんいちば",
-          "choices": [
-            {
-              "id": "Pasar Kuromon",
-              "en": "Kuromon Market"
-            },
-            {
-              "id": "habis terjual",
-              "en": "sold out"
-            },
-            {
-              "id": "jalan pertokoan",
-              "en": "shopping street"
-            }
-          ],
+          "type": "L04",
+          "words": ["urikire"],
+          "meaning": {
+            "id": "habis terjual",
+            "en": "sold out"
+          },
+          "choices": ["売り切れ", "収入", "くろもんいちば"],
           "answer": 0,
-          "key": "three-307-l02"
+          "key": "three-238-l04"
         },
         {
           "kind": "drill",
@@ -1925,63 +1818,183 @@
           },
           "tokens": ["社員", "は", "せいふく", "を", "着る", "ことになっています"],
           "distractors": ["食べたくて"],
-          "key": "three-295-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kansai"],
-          "meaning": {
-            "id": "Kansai",
-            "en": "Kansai"
-          },
-          "choices": ["かんさい", "くろもんいちば", "人気"],
-          "answer": 0,
-          "key": "three-314-l04"
+          "key": "three-228-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kantou"],
-          "jp": "かんとう",
+          "words": ["ureshikute"],
+          "jp": "うれしくて",
           "choices": [
             {
-              "id": "Kanto",
-              "en": "Kanto"
+              "id": "senang, jadi",
+              "en": "being happy"
             },
             {
-              "id": "Pasar Kuromon",
-              "en": "Kuromon Market"
+              "id": "dingin, jadi",
+              "en": "being cold"
             },
             {
-              "id": "potongan harga",
-              "en": "discount"
+              "id": "mengantuk, jadi",
+              "en": "being sleepy"
             }
           ],
           "answer": 0,
-          "key": "three-313-l03"
+          "key": "three-246-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["gomi", "morning-t", "put-out-v"],
+          "trains": "koto-ni-natteiru",
+          "meaning": {
+            "id": "Sampah harus dibuang pagi hari.",
+            "en": "Trash is supposed to go out in the morning."
+          },
+          "tokens": ["ごみ", "は", "朝", "出す", "ことになっています"],
+          "distractors": ["食べたくて"],
+          "key": "three-263-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tabereba"],
+          "meaning": {
+            "id": "kalau makan",
+            "en": "if you eat"
+          },
+          "choices": ["食べれば", "食べたくて", "考えれば"],
+          "answer": 0,
+          "key": "three-271-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["again-adv", "aeru", "toiidesune"],
+          "trains": "to-ii",
+          "meaning": {
+            "id": "Semoga kita bisa bertemu lagi.",
+            "en": "I hope we can meet again."
+          },
+          "tokens": ["また", "会える", "といいですね"],
+          "distractors": ["ねむくて"],
+          "key": "three-264-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["takoyaki"],
+          "jp": "たこやき",
+          "choices": [
+            {
+              "id": "takoyaki",
+              "en": "takoyaki"
+            },
+            {
+              "id": "pendapatan",
+              "en": "income"
+            },
+            {
+              "id": "jalan pertokoan",
+              "en": "shopping street"
+            }
+          ],
+          "answer": 0,
+          "key": "three-270-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yakusokushita", "noni", "friend", "kimasendeshita"],
+          "trains": "noni-padahal",
+          "meaning": {
+            "id": "Padahal sudah janji, teman saya tidak datang.",
+            "en": "Even though we promised, my friend did not come."
+          },
+          "tokens": ["やくそくした", "のに、", "友だち", "は", "来ませんでした"],
+          "distractors": ["食べたくて"],
+          "key": "three-265-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["mireba"],
+          "meaning": {
+            "id": "kalau melihat",
+            "en": "if you look"
+          },
+          "choices": ["見れば", "考えれば", "勉強すれば"],
+          "answer": 0,
+          "key": "three-274-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["vegetable", "kitta", "later-adv", "nabe", "put-in-masu"],
+          "trains": "ta-ato-de",
+          "meaning": {
+            "id": "Sesudah memotong sayur, saya masukkan ke nabe.",
+            "en": "After cutting the vegetables, I put them in the pot."
+          },
+          "tokens": ["野菜", "を", "切った", "後で、", "なべ", "に", "入れます"],
+          "distractors": ["ねむくて"],
+          "key": "three-266-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kangaereba"],
-          "jp": "考えれば",
+          "words": ["shoutengai"],
+          "jp": "しょうてんがい",
           "choices": [
             {
-              "id": "kalau dipikir",
-              "en": "if you think"
+              "id": "jalan pertokoan",
+              "en": "shopping street"
             },
             {
-              "id": "kalau datang",
-              "en": "if (I) come"
+              "id": "pendapatan",
+              "en": "income"
             },
             {
-              "id": "kalau belajar",
-              "en": "if (I) study"
+              "id": "harga pasar",
+              "en": "price"
             }
           ],
           "answer": 0,
-          "key": "three-311-l02"
+          "key": "three-275-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["chuumon"],
+          "jp": "ちゅうもん",
+          "choices": [
+            {
+              "id": "pesanan",
+              "en": "order"
+            },
+            {
+              "id": "pendapatan",
+              "en": "income"
+            },
+            {
+              "id": "Pasar Kuromon",
+              "en": "Kuromon Market"
+            }
+          ],
+          "answer": 0,
+          "key": "three-273-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kushikatsu"],
+          "meaning": {
+            "id": "kushikatsu (tusuk goreng)",
+            "en": "kushikatsu (fried skewers)"
+          },
+          "choices": ["くしかつ", "収入", "売り切れ"],
+          "answer": 0,
+          "key": "three-277-l04"
         }
       ],
       "sessions": [
@@ -2000,16 +2013,15 @@
           "exercises": [
             "s3-carrier-注",
             "s3-match-1-2",
-            "three-230-l02",
-            "three-251-l04",
-            "s3-write-a",
-            "three-228-l06",
+            "three-202-l02",
             "s3-carrier-古",
+            "s3-write-a",
+            "three-206-l02",
             "s3-write-b",
-            "three-231-l06",
+            "three-204-l06",
             "s3-carrier-図",
-            "three-233-l02",
-            "three-237-l06"
+            "three-210-l02",
+            "three-208-l06"
           ]
         },
         {
@@ -2023,32 +2035,32 @@
           ],
           "exercises": [
             "s3-carrier-週",
-            "three-267-l04",
-            "three-285-l02",
+            "three-236-l04",
+            "three-248-l02",
             "s3-carrier-紙",
-            "three-254-l06",
-            "three-269-l04",
-            "three-255-l06",
-            "three-286-l02j",
-            "three-256-l06",
-            "three-271-l04",
-            "three-257-l06",
-            "three-283-l03"
+            "three-225-l06",
+            "three-237-l04",
+            "three-226-l06",
+            "three-249-l02j",
+            "three-227-l06",
+            "three-238-l04",
+            "three-228-l06",
+            "three-246-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-292-l06",
-            "three-306-l04",
-            "three-293-l06",
-            "three-305-l03",
-            "three-294-l06",
-            "three-307-l02",
-            "three-295-l06",
-            "three-314-l04",
-            "three-313-l03",
-            "three-311-l02"
+            "three-263-l06",
+            "three-271-l04",
+            "three-264-l06",
+            "three-270-l03",
+            "three-265-l06",
+            "three-274-l04",
+            "three-266-l06",
+            "three-275-l02",
+            "three-273-l03",
+            "three-277-l04"
           ]
         }
       ]
@@ -2061,92 +2073,6 @@
       },
       "cards": [],
       "exercises": [
-        {
-          "key": "s4-listen-mix",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "te-tamaranai",
-              "words": ["takoyaki", "tabetakute"],
-              "jp": "たこやきが食べたくてたまりません",
-              "meaning": {
-                "id": "Saya pengin banget makan takoyaki.",
-                "en": "I am dying to eat takoyaki."
-              }
-            },
-            {
-              "pattern": "wake-da",
-              "words": ["ninki", "shop", "gyouretsu", "long"],
-              "jp": "人気の店だから、行列が長いわけですね",
-              "meaning": {
-                "id": "Tokonya populer, pantas antreannya panjang.",
-                "en": "It is a popular shop, so no wonder the line is long."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "te-tamaranai",
-                "words": ["takoyaki", "tabetakute"],
-                "jp": "たこやきが食べたくてたまりません",
-                "meaning": {
-                  "id": "Saya pengin banget makan takoyaki.",
-                  "en": "I am dying to eat takoyaki."
-                }
-              },
-              {
-                "pattern": "wake-da",
-                "words": ["ninki", "shop", "gyouretsu", "long"],
-                "jp": "人気の店だから、行列が長いわけですね",
-                "meaning": {
-                  "id": "Tokonya populer, pantas antreannya panjang.",
-                  "en": "It is a popular shop, so no wonder the line is long."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-tamaranai",
-                "words": ["meeting-n", "aida", "nemukute"],
-                "jp": "会議の間、ねむくてたまりませんでした",
-                "meaning": {
-                  "id": "Waktu rapat, saya ngantuk banget.",
-                  "en": "I was terribly sleepy during the meeting."
-                }
-              },
-              {
-                "pattern": "wake-da",
-                "words": ["ninki", "shop", "gyouretsu", "long"],
-                "jp": "人気の店だから、行列が長いわけですね",
-                "meaning": {
-                  "id": "Tokonya populer, pantas antreannya panjang.",
-                  "en": "It is a popular shop, so no wonder the line is long."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-tamaranai",
-                "words": ["takoyaki", "tabetakute"],
-                "jp": "たこやきが食べたくてたまりません",
-                "meaning": {
-                  "id": "Saya pengin banget makan takoyaki.",
-                  "en": "I am dying to eat takoyaki."
-                }
-              },
-              {
-                "pattern": "wake-da",
-                "words": ["ninki", "morning-t", "urikire", "naru-v"],
-                "jp": "人気だから、朝に売り切れになるわけです",
-                "meaning": {
-                  "id": "Karena populer, makanya pagi-pagi sudah habis.",
-                  "en": "It is popular, so that is why it sells out in the morning."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "s4-write-a",
           "kind": "write",
@@ -2172,92 +2098,6 @@
           ],
           "example": "人気の店だから、行列が長いわけですね",
           "words": ["ninki", "shop", "gyouretsu", "long"]
-        },
-        {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "wake-da",
-              "words": ["today", "nebiki", "cheap"],
-              "jp": "今日はねびきだから、安いわけです",
-              "meaning": {
-                "id": "Hari ini ada potongan harga, makanya murah.",
-                "en": "There is a discount today, so that is why it is cheap."
-              }
-            },
-            {
-              "pattern": "te-tamaranai",
-              "words": ["meeting-n", "aida", "nemukute"],
-              "jp": "会議の間、ねむくてたまりませんでした",
-              "meaning": {
-                "id": "Waktu rapat, saya ngantuk banget.",
-                "en": "I was terribly sleepy during the meeting."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "wake-da",
-                "words": ["today", "nebiki", "cheap"],
-                "jp": "今日はねびきだから、安いわけです",
-                "meaning": {
-                  "id": "Hari ini ada potongan harga, makanya murah.",
-                  "en": "There is a discount today, so that is why it is cheap."
-                }
-              },
-              {
-                "pattern": "te-tamaranai",
-                "words": ["meeting-n", "aida", "nemukute"],
-                "jp": "会議の間、ねむくてたまりませんでした",
-                "meaning": {
-                  "id": "Waktu rapat, saya ngantuk banget.",
-                  "en": "I was terribly sleepy during the meeting."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wake-da",
-                "words": ["ninki", "shop", "gyouretsu", "long"],
-                "jp": "人気の店だから、行列が長いわけですね",
-                "meaning": {
-                  "id": "Tokonya populer, pantas antreannya panjang.",
-                  "en": "It is a popular shop, so no wonder the line is long."
-                }
-              },
-              {
-                "pattern": "te-tamaranai",
-                "words": ["meeting-n", "aida", "nemukute"],
-                "jp": "会議の間、ねむくてたまりませんでした",
-                "meaning": {
-                  "id": "Waktu rapat, saya ngantuk banget.",
-                  "en": "I was terribly sleepy during the meeting."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wake-da",
-                "words": ["ninki", "morning-t", "urikire", "naru-v"],
-                "jp": "人気だから、朝に売り切れになるわけです",
-                "meaning": {
-                  "id": "Karena populer, makanya pagi-pagi sudah habis.",
-                  "en": "It is popular, so that is why it sells out in the morning."
-                }
-              },
-              {
-                "pattern": "wake-da",
-                "words": ["today", "nebiki", "cheap"],
-                "jp": "今日はねびきだから、安いわけです",
-                "meaning": {
-                  "id": "Hari ini ada potongan harga, makanya murah.",
-                  "en": "There is a discount today, so that is why it is cheap."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "s4-write-a2",
@@ -2286,103 +2126,130 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["samukute", "shoutengai", "nebiki", "urikire", "ninki", "kuromon"]
+          "words": ["samukute", "shokuyoku", "chuumon", "kaikei"]
+        },
+        {
+          "key": "s4-match-2",
+          "kind": "match",
+          "words": ["kuromon", "kakaku", "yosan", "shuunyuu"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["gomi", "morning-t", "put-out-v"],
-          "trains": "koto-ni-natteiru",
+          "words": ["eat-ta", "later-adv", "plate", "araimasu"],
+          "trains": "ta-ato-de",
           "meaning": {
-            "id": "Sampah harus dibuang pagi hari.",
-            "en": "Trash is supposed to go out in the morning."
+            "id": "Sesudah makan, saya mencuci piring.",
+            "en": "After eating, I wash the dishes."
           },
-          "tokens": ["ごみ", "は", "朝", "出す", "ことになっています"],
-          "distractors": ["食べたくて"],
-          "key": "four-337-l06"
+          "tokens": ["食べた", "後で、", "さら", "を", "洗います"],
+          "distractors": ["うれしくて"],
+          "key": "four-301-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kansai"],
-          "jp": "かんさい",
+          "words": ["ninki"],
+          "jp": "人気",
           "choices": [
-            {
-              "id": "Kansai",
-              "en": "Kansai"
-            },
-            {
-              "id": "Pasar Kuromon",
-              "en": "Kuromon Market"
-            },
             {
               "id": "populer",
               "en": "popular"
+            },
+            {
+              "id": "pendapatan",
+              "en": "income"
+            },
+            {
+              "id": "anggaran",
+              "en": "budget"
             }
           ],
           "answer": 0,
-          "key": "four-338-l03"
+          "key": "four-302-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["dashi"],
-          "jp": "だし",
+          "words": ["kuromon"],
+          "jp": "くろもんいちば",
           "choices": [
-            {
-              "id": "kaldu",
-              "en": "soup stock"
-            },
             {
               "id": "Pasar Kuromon",
               "en": "Kuromon Market"
             },
             {
-              "id": "Kanto",
-              "en": "Kanto"
+              "id": "pendapatan",
+              "en": "income"
+            },
+            {
+              "id": "anggaran",
+              "en": "budget"
             }
           ],
           "answer": 0,
-          "key": "four-339-l02"
+          "key": "four-303-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kantou"],
+          "words": ["kangaereba"],
           "meaning": {
-            "id": "Kanto",
-            "en": "Kanto"
+            "id": "kalau dipikir",
+            "en": "if you think"
           },
-          "choices": ["かんとう", "くろもんいちば", "ねびき"],
+          "choices": ["考えれば", "来れば", "勉強すれば"],
           "answer": 0,
-          "key": "four-371-l04"
+          "key": "four-323-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["osaka", "word-n", "naratta"],
-          "trains": "ta-bakari",
+          "words": ["motto", "japanese-lang", "benkyousureba", "good-past"],
+          "trains": "ba-yokatta",
           "meaning": {
-            "id": "Saya baru saja belajar kata-kata khas Osaka.",
-            "en": "I just learned some Osaka words."
+            "id": "Seharusnya saya belajar bahasa Jepang lebih banyak.",
+            "en": "I wish I had studied more Japanese."
           },
-          "tokens": ["おおさか", "の", "言葉", "は", "習った", "ばかりです"],
-          "distractors": ["うれしくて"],
-          "key": "four-340-l06"
+          "tokens": ["もっと", "日本語", "を", "勉強すれば", "よかったです"],
+          "distractors": ["寒くて"],
+          "key": "four-304-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tokubetsu"],
-          "jp": "とくべつ",
+          "words": ["urikire"],
+          "jp": "売り切れ",
           "choices": [
             {
-              "id": "istimewa",
-              "en": "special"
+              "id": "habis terjual",
+              "en": "sold out"
+            },
+            {
+              "id": "pendapatan",
+              "en": "income"
             },
             {
               "id": "Pasar Kuromon",
               "en": "Kuromon Market"
+            }
+          ],
+          "answer": 0,
+          "key": "four-305-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kakaku"],
+          "jp": "かかく",
+          "choices": [
+            {
+              "id": "harga pasar",
+              "en": "price"
+            },
+            {
+              "id": "pendapatan",
+              "en": "income"
             },
             {
               "id": "jalan pertokoan",
@@ -2390,29 +2257,109 @@
             }
           ],
           "answer": 0,
-          "key": "four-341-l03"
+          "key": "four-306-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["fuumi"],
+          "meaning": {
+            "id": "cita rasa, aroma",
+            "en": "flavor"
+          },
+          "choices": ["風味", "収入", "売り切れ"],
+          "answer": 0,
+          "key": "four-327-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nabe", "eat-ta", "later-adv", "plate", "araimasu"],
+          "trains": "ta-ato-de",
+          "meaning": {
+            "id": "Sesudah makan nabe, saya mencuci piring.",
+            "en": "After eating the hot pot, I wash the dishes."
+          },
+          "tokens": ["なべ", "を", "食べた", "後で、", "さら", "を", "洗います"],
+          "distractors": ["寒くて"],
+          "key": "four-307-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ajitsuke"],
+          "meaning": {
+            "id": "bumbu, perasa",
+            "en": "seasoning"
+          },
+          "choices": ["味付け", "収入", "くろもんいちば"],
+          "answer": 0,
+          "key": "four-336-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kansai"],
-          "jp": "かんさい",
+          "words": ["shuunyuu"],
+          "jp": "収入",
           "choices": [
             {
-              "id": "Kansai",
-              "en": "Kansai"
+              "id": "pendapatan",
+              "en": "income"
             },
             {
-              "id": "Pasar Kuromon",
-              "en": "Kuromon Market"
+              "id": "anggaran",
+              "en": "budget"
             },
             {
-              "id": "populer",
-              "en": "popular"
+              "id": "jalan pertokoan",
+              "en": "shopping street"
             }
           ],
           "answer": 0,
-          "key": "four-342-l02"
+          "key": "four-346-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["eiyou"],
+          "meaning": {
+            "id": "gizi, nutrisi",
+            "en": "nutrition"
+          },
+          "choices": ["えいよう", "収入", "売り切れ"],
+          "answer": 0,
+          "key": "four-337-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["nemukute"],
+          "jp": "ねむくて",
+          "choices": ["ねむくて", "寒くて", "会いたくて"],
+          "answer": 0,
+          "key": "four-347-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yosan"],
+          "jp": "よさん",
+          "choices": [
+            {
+              "id": "anggaran",
+              "en": "budget"
+            },
+            {
+              "id": "pendapatan",
+              "en": "income"
+            },
+            {
+              "id": "habis terjual",
+              "en": "sold out"
+            }
+          ],
+          "answer": 0,
+          "key": "four-344-l03"
         },
         {
           "kind": "drill",
@@ -2422,107 +2369,31 @@
             "id": "kaldu",
             "en": "soup stock"
           },
-          "choices": ["だし", "くろもんいちば", "かんとう"],
+          "choices": ["だし", "収入", "しょうてんがい"],
           "answer": 0,
-          "key": "four-366-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["again-adv", "aeru", "toiidesune"],
-          "trains": "to-ii",
-          "meaning": {
-            "id": "Semoga kita bisa bertemu lagi.",
-            "en": "I hope we can meet again."
-          },
-          "tokens": ["また", "会える", "といいですね"],
-          "distractors": ["ねむくて"],
-          "key": "four-343-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yakusokushita", "noni", "friend", "kimasendeshita"],
-          "trains": "noni-padahal",
-          "meaning": {
-            "id": "Padahal sudah janji, teman saya tidak datang.",
-            "en": "Even though we promised, my friend did not come."
-          },
-          "tokens": ["やくそくした", "のに、", "友だち", "は", "来ませんでした"],
-          "distractors": ["食べたくて"],
-          "key": "four-372-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tokubetsu"],
-          "meaning": {
-            "id": "istimewa",
-            "en": "special"
-          },
-          "choices": ["とくべつ", "くろもんいちば", "しょうてんがい"],
-          "answer": 0,
-          "key": "four-373-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["benkyoushita", "noni", "test-n", "dame-na"],
-          "trains": "noni-padahal",
-          "meaning": {
-            "id": "Padahal sudah belajar, tesnya gagal.",
-            "en": "Even though I studied, I failed the test."
-          },
-          "tokens": ["勉強した", "のに、", "テスト", "は", "だめ", "でした"],
-          "distractors": ["食べたくて"],
-          "key": "four-374-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["taisetsu"],
-          "meaning": {
-            "id": "berharga, penting",
-            "en": "precious, important"
-          },
-          "choices": ["大切", "くろもんいちば", "しょうてんがい"],
-          "answer": 0,
-          "key": "four-375-l04"
+          "key": "four-338-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kantou"],
-          "jp": "かんとう",
+          "words": ["takoyaki"],
+          "jp": "たこやき",
           "choices": [
             {
-              "id": "Kanto",
-              "en": "Kanto"
+              "id": "takoyaki",
+              "en": "takoyaki"
             },
             {
-              "id": "Pasar Kuromon",
-              "en": "Kuromon Market"
+              "id": "pendapatan",
+              "en": "income"
             },
             {
-              "id": "potongan harga",
-              "en": "discount"
+              "id": "jalan pertokoan",
+              "en": "shopping street"
             }
           ],
           "answer": 0,
-          "key": "four-389-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["vegetable", "kitta", "later-adv", "nabe", "put-in-masu"],
-          "trains": "ta-ato-de",
-          "meaning": {
-            "id": "Sesudah memotong sayur, saya masukkan ke nabe.",
-            "en": "After cutting the vegetables, I put them in the pot."
-          },
-          "tokens": ["野菜", "を", "切った", "後で、", "なべ", "に", "入れます"],
-          "distractors": ["ねむくて"],
-          "key": "four-376-l06"
+          "key": "four-350-l02"
         }
       ],
       "sessions": [
@@ -2531,31 +2402,31 @@
           "exercises": [
             "s4-write-a",
             "s4-match-1",
-            "four-337-l06",
-            "four-338-l03",
-            "four-339-l02",
-            "four-371-l04",
+            "four-301-l06",
+            "four-302-l03",
+            "four-303-l02",
+            "four-323-l04",
             "s4-write-b2",
-            "four-340-l06",
-            "four-341-l03",
-            "four-342-l02",
-            "four-366-l04",
-            "four-343-l06"
+            "four-304-l06",
+            "four-305-l03",
+            "four-306-l02",
+            "four-327-l04",
+            "four-307-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
             "s4-write-b",
-            "four-372-l06",
-            "four-373-l04",
+            "s4-match-2",
+            "four-336-l04",
+            "four-346-l02",
             "s4-write-a2",
-            "four-374-l06",
-            "four-375-l04",
-            "s4-read-mix",
-            "four-389-l02",
-            "four-376-l06"
+            "four-337-l04",
+            "four-347-l02j",
+            "four-344-l03",
+            "four-338-l04",
+            "four-350-l02"
           ]
         }
       ]
@@ -2605,186 +2476,61 @@
           "words": ["ninki", "morning-t", "urikire", "naru-v"]
         },
         {
-          "key": "palm-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "te-tamaranai",
-              "words": ["takoyaki", "tabetakute"],
-              "jp": "たこやきが食べたくてたまりません",
-              "meaning": {
-                "id": "Saya pengin banget makan takoyaki.",
-                "en": "I am dying to eat takoyaki."
-              }
-            },
-            {
-              "pattern": "wake-da",
-              "words": ["today", "nebiki", "cheap"],
-              "jp": "今日はねびきだから、安いわけです",
-              "meaning": {
-                "id": "Hari ini ada potongan harga, makanya murah.",
-                "en": "There is a discount today, so that is why it is cheap."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "te-tamaranai",
-                "words": ["takoyaki", "tabetakute"],
-                "jp": "たこやきが食べたくてたまりません",
-                "meaning": {
-                  "id": "Saya pengin banget makan takoyaki.",
-                  "en": "I am dying to eat takoyaki."
-                }
-              },
-              {
-                "pattern": "wake-da",
-                "words": ["today", "nebiki", "cheap"],
-                "jp": "今日はねびきだから、安いわけです",
-                "meaning": {
-                  "id": "Hari ini ada potongan harga, makanya murah.",
-                  "en": "There is a discount today, so that is why it is cheap."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wake-da",
-                "words": ["ninki", "shop", "gyouretsu", "long"],
-                "jp": "人気の店だから、行列が長いわけですね",
-                "meaning": {
-                  "id": "Tokonya populer, pantas antreannya panjang.",
-                  "en": "It is a popular shop, so no wonder the line is long."
-                }
-              },
-              {
-                "pattern": "wake-da",
-                "words": ["today", "nebiki", "cheap"],
-                "jp": "今日はねびきだから、安いわけです",
-                "meaning": {
-                  "id": "Hari ini ada potongan harga, makanya murah.",
-                  "en": "There is a discount today, so that is why it is cheap."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-tamaranai",
-                "words": ["meeting-n", "aida", "nemukute"],
-                "jp": "会議の間、ねむくてたまりませんでした",
-                "meaning": {
-                  "id": "Waktu rapat, saya ngantuk banget.",
-                  "en": "I was terribly sleepy during the meeting."
-                }
-              },
-              {
-                "pattern": "te-tamaranai",
-                "words": ["takoyaki", "tabetakute"],
-                "jp": "たこやきが食べたくてたまりません",
-                "meaning": {
-                  "id": "Saya pengin banget makan takoyaki.",
-                  "en": "I am dying to eat takoyaki."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["eat-ta", "later-adv", "plate", "araimasu"],
-          "trains": "ta-ato-de",
-          "meaning": {
-            "id": "Sesudah makan, saya mencuci piring.",
-            "en": "After eating, I wash the dishes."
-          },
-          "tokens": ["食べた", "後で、", "さら", "を", "洗います"],
-          "distractors": ["うれしくて"],
-          "key": "palm-398-l06"
-        },
-        {
           "kind": "drill",
           "type": "L03",
-          "words": ["taisetsu"],
-          "jp": "大切",
+          "words": ["mireba"],
+          "jp": "見れば",
           "choices": [
             {
-              "id": "berharga, penting",
-              "en": "precious, important"
+              "id": "kalau melihat",
+              "en": "if you look"
             },
             {
-              "id": "Pasar Kuromon",
-              "en": "Kuromon Market"
+              "id": "kalau dipikir",
+              "en": "if you think"
             },
             {
-              "id": "jalan pertokoan",
-              "en": "shopping street"
+              "id": "kalau belajar",
+              "en": "if (I) study"
             }
           ],
           "answer": 0,
-          "key": "palm-403-l03"
+          "key": "palm-365-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["jiman"],
+          "words": ["kansai"],
           "meaning": {
-            "id": "kebanggaan",
-            "en": "pride"
+            "id": "Kansai",
+            "en": "Kansai"
           },
-          "choices": ["じまん", "くろもんいちば", "売り切れ"],
+          "choices": ["かんさい", "収入", "くろもんいちば"],
           "answer": 0,
-          "key": "palm-404-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["motto", "japanese-lang", "benkyousureba", "good-past"],
-          "trains": "ba-yokatta",
-          "meaning": {
-            "id": "Seharusnya saya belajar bahasa Jepang lebih banyak.",
-            "en": "I wish I had studied more Japanese."
-          },
-          "tokens": ["もっと", "日本語", "を", "勉強すれば", "よかったです"],
-          "distractors": ["寒くて"],
-          "key": "palm-399-l06"
+          "key": "palm-366-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tokubetsu"],
-          "jp": "とくべつ",
-          "choices": [
-            {
-              "id": "istimewa",
-              "en": "special"
-            },
-            {
-              "id": "Pasar Kuromon",
-              "en": "Kuromon Market"
-            },
-            {
-              "id": "jalan pertokoan",
-              "en": "shopping street"
-            }
-          ],
+          "words": ["aitakute"],
+          "jp": "会いたくて",
+          "choices": ["会いたくて", "寒くて", "食べたくて"],
           "answer": 0,
-          "key": "palm-405-l02"
+          "key": "palm-368-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["jiman"],
-          "jp": "じまん",
+          "words": ["kushikatsu"],
+          "jp": "くしかつ",
           "choices": [
             {
-              "id": "kebanggaan",
-              "en": "pride"
+              "id": "kushikatsu (tusuk goreng)",
+              "en": "kushikatsu (fried skewers)"
             },
             {
-              "id": "Pasar Kuromon",
-              "en": "Kuromon Market"
+              "id": "pendapatan",
+              "en": "income"
             },
             {
               "id": "habis terjual",
@@ -2792,32 +2538,97 @@
             }
           ],
           "answer": 0,
-          "key": "palm-407-l03"
+          "key": "palm-369-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["mireba"],
+          "jp": "見れば",
+          "choices": [
+            {
+              "id": "kalau melihat",
+              "en": "if you look"
+            },
+            {
+              "id": "kalau belajar",
+              "en": "if (I) study"
+            },
+            {
+              "id": "kalau makan",
+              "en": "if you eat"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-367-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ikigai"],
+          "words": ["kantou"],
           "meaning": {
-            "id": "alasan hidup",
-            "en": "purpose in life"
+            "id": "Kanto",
+            "en": "Kanto"
           },
-          "choices": ["生きがい", "くろもんいちば", "しょうてんがい"],
+          "choices": ["かんとう", "収入", "売り切れ"],
           "answer": 0,
-          "key": "palm-408-l04"
+          "key": "palm-370-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["photo", "motto", "toreba", "good-past"],
-          "trains": "ba-yokatta",
+          "type": "L02",
+          "words": ["kushikatsu"],
+          "jp": "くしかつ",
+          "choices": [
+            {
+              "id": "kushikatsu (tusuk goreng)",
+              "en": "kushikatsu (fried skewers)"
+            },
+            {
+              "id": "pendapatan",
+              "en": "income"
+            },
+            {
+              "id": "habis terjual",
+              "en": "sold out"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-371-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kangaereba"],
+          "jp": "考えれば",
+          "choices": [
+            {
+              "id": "kalau dipikir",
+              "en": "if you think"
+            },
+            {
+              "id": "kalau datang",
+              "en": "if (I) come"
+            },
+            {
+              "id": "kalau belajar",
+              "en": "if (I) study"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-373-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hikaku"],
           "meaning": {
-            "id": "Seharusnya saya memotret lebih banyak.",
-            "en": "I wish I had taken more photos."
+            "id": "perbandingan",
+            "en": "comparison"
           },
-          "tokens": ["写真", "を", "もっと", "とれば", "よかったです"],
-          "distractors": ["寒くて"],
-          "key": "palm-400-l06"
+          "choices": ["ひかく", "収入", "くろもんいちば"],
+          "answer": 0,
+          "key": "palm-374-l04"
         }
       ],
       "sessions": [
@@ -2825,17 +2636,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-398-l06",
-            "palm-403-l03",
-            "palm-404-l04",
+            "palm-365-l03",
+            "palm-366-l04",
+            "palm-368-l02j",
             "palm-write-b",
-            "palm-399-l06",
-            "palm-405-l02",
-            "palm-407-l03",
+            "palm-369-l03",
+            "palm-367-l02",
+            "palm-370-l04",
             "palm-write-b2",
-            "palm-408-l04",
-            "palm-400-l06"
+            "palm-371-l02",
+            "palm-373-l03",
+            "palm-374-l04"
           ]
         }
       ]
@@ -2899,92 +2710,6 @@
           "words": ["ninki", "shop", "gyouretsu", "long"]
         },
         {
-          "key": "rev-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "wake-da",
-              "words": ["ninki", "shop", "gyouretsu", "long"],
-              "jp": "人気の店だから、行列が長いわけですね",
-              "meaning": {
-                "id": "Tokonya populer, pantas antreannya panjang.",
-                "en": "It is a popular shop, so no wonder the line is long."
-              }
-            },
-            {
-              "pattern": "te-tamaranai",
-              "words": ["goukaku", "do-te", "ureshikute"],
-              "jp": "合格して、うれしくてたまりません",
-              "meaning": {
-                "id": "Saya lulus dan senang banget.",
-                "en": "I passed, and I am so happy."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "wake-da",
-                "words": ["ninki", "shop", "gyouretsu", "long"],
-                "jp": "人気の店だから、行列が長いわけですね",
-                "meaning": {
-                  "id": "Tokonya populer, pantas antreannya panjang.",
-                  "en": "It is a popular shop, so no wonder the line is long."
-                }
-              },
-              {
-                "pattern": "te-tamaranai",
-                "words": ["goukaku", "do-te", "ureshikute"],
-                "jp": "合格して、うれしくてたまりません",
-                "meaning": {
-                  "id": "Saya lulus dan senang banget.",
-                  "en": "I passed, and I am so happy."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wake-da",
-                "words": ["today", "nebiki", "cheap"],
-                "jp": "今日はねびきだから、安いわけです",
-                "meaning": {
-                  "id": "Hari ini ada potongan harga, makanya murah.",
-                  "en": "There is a discount today, so that is why it is cheap."
-                }
-              },
-              {
-                "pattern": "te-tamaranai",
-                "words": ["goukaku", "do-te", "ureshikute"],
-                "jp": "合格して、うれしくてたまりません",
-                "meaning": {
-                  "id": "Saya lulus dan senang banget.",
-                  "en": "I passed, and I am so happy."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wake-da",
-                "words": ["ninki", "shop", "gyouretsu", "long"],
-                "jp": "人気の店だから、行列が長いわけですね",
-                "meaning": {
-                  "id": "Tokonya populer, pantas antreannya panjang.",
-                  "en": "It is a popular shop, so no wonder the line is long."
-                }
-              },
-              {
-                "pattern": "te-tamaranai",
-                "words": ["family", "aitakute"],
-                "jp": "かぞくに会いたくてたまりません",
-                "meaning": {
-                  "id": "Saya kangen banget sama keluarga.",
-                  "en": "I miss my family so much."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-match-1",
           "kind": "match",
           "words": ["tabetakute", "nemukute", "aitakute", "ureshikute"]
@@ -2992,115 +2717,77 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["samukute", "shoutengai", "nebiki", "urikire", "ninki", "kuromon"]
+          "words": ["samukute", "shokuyoku", "chuumon", "kaikei"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["shoutengai", "nebiki", "urikire", "ninki"]
+        },
+        {
+          "key": "rev-match-4",
+          "kind": "match",
+          "words": ["kuromon", "kakaku", "yosan", "shuunyuu"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shinjin"],
+          "words": ["reitou"],
           "meaning": {
-            "id": "pegawai baru",
-            "en": "newcomer"
+            "id": "beku, pembekuan",
+            "en": "freezing, frozen"
           },
-          "choices": ["新人", "くろもんいちば", "しょうてんがい"],
+          "choices": ["れいとう", "収入", "しょうてんがい"],
           "answer": 0,
-          "key": "review-431-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hand", "aratta", "later-adv", "vegetable", "kirimasu"],
-          "trains": "ta-ato-de",
-          "meaning": {
-            "id": "Sesudah mencuci tangan, saya memotong sayur.",
-            "en": "After washing my hands, I cut the vegetables."
-          },
-          "tokens": ["手", "を", "洗った", "後で、", "野菜", "を", "切ります"],
-          "distractors": ["食べたくて"],
-          "key": "review-438-l06"
+          "key": "review-401-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["taisetsu"],
-          "jp": "大切",
+          "words": ["kangaereba"],
+          "jp": "考えれば",
           "choices": [
             {
-              "id": "berharga, penting",
-              "en": "precious, important"
+              "id": "kalau dipikir",
+              "en": "if you think"
             },
             {
-              "id": "Pasar Kuromon",
-              "en": "Kuromon Market"
+              "id": "kalau datang",
+              "en": "if (I) come"
             },
             {
-              "id": "jalan pertokoan",
-              "en": "shopping street"
+              "id": "kalau belajar",
+              "en": "if (I) study"
             }
           ],
           "answer": 0,
-          "key": "review-433-l02"
+          "key": "review-403-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kisoku"],
+          "words": ["tokubetsu"],
           "meaning": {
-            "id": "peraturan",
-            "en": "regulation"
+            "id": "istimewa",
+            "en": "special"
           },
-          "choices": ["きそく", "くろもんいちば", "ねびき"],
+          "choices": ["とくべつ", "収入", "かかく"],
           "answer": 0,
-          "key": "review-435-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nabe", "eat-ta", "later-adv", "plate", "araimasu"],
-          "trains": "ta-ato-de",
-          "meaning": {
-            "id": "Sesudah makan nabe, saya mencuci piring.",
-            "en": "After eating the hot pot, I wash the dishes."
-          },
-          "tokens": ["なべ", "を", "食べた", "後で、", "さら", "を", "洗います"],
-          "distractors": ["寒くて"],
-          "key": "review-442-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ikigai"],
-          "jp": "生きがい",
-          "choices": [
-            {
-              "id": "alasan hidup",
-              "en": "purpose in life"
-            },
-            {
-              "id": "Pasar Kuromon",
-              "en": "Kuromon Market"
-            },
-            {
-              "id": "jalan pertokoan",
-              "en": "shopping street"
-            }
-          ],
-          "answer": 0,
-          "key": "review-432-l03"
+          "key": "review-405-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["jiman"],
-          "jp": "じまん",
+          "words": ["fuumi"],
+          "jp": "風味",
           "choices": [
             {
-              "id": "kebanggaan",
-              "en": "pride"
+              "id": "cita rasa, aroma",
+              "en": "flavor"
             },
             {
-              "id": "Pasar Kuromon",
-              "en": "Kuromon Market"
+              "id": "pendapatan",
+              "en": "income"
             },
             {
               "id": "habis terjual",
@@ -3108,7 +2795,41 @@
             }
           ],
           "answer": 0,
-          "key": "review-437-l02"
+          "key": "review-407-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ajitsuke"],
+          "jp": "味付け",
+          "choices": [
+            {
+              "id": "bumbu, perasa",
+              "en": "seasoning"
+            },
+            {
+              "id": "pendapatan",
+              "en": "income"
+            },
+            {
+              "id": "Pasar Kuromon",
+              "en": "Kuromon Market"
+            }
+          ],
+          "answer": 0,
+          "key": "review-406-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["taisetsu"],
+          "meaning": {
+            "id": "berharga, penting",
+            "en": "precious, important"
+          },
+          "choices": ["大切", "収入", "かかく"],
+          "answer": 0,
+          "key": "review-408-l04"
         }
       ],
       "sessions": [
@@ -3116,19 +2837,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-listen",
             "rev-match-1",
-            "review-431-l04",
-            "review-438-l06",
+            "review-401-l04",
+            "review-403-l02",
             "rev-write-b",
             "rev-match-2",
-            "review-433-l02",
-            "review-435-l04",
+            "review-405-l04",
+            "review-407-l02",
             "rev-write-a2",
-            "review-442-l06",
+            "rev-match-3",
+            "review-406-l03",
             "rev-write-b2",
-            "review-432-l03",
-            "review-437-l02"
+            "rev-match-4",
+            "review-408-l04"
           ]
         }
       ]

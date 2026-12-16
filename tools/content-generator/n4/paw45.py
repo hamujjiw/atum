@@ -103,7 +103,7 @@ def _build():
     ZERII_AMASUGI = L('{this-n}{zerii}は{chotto}{amasugimasu}', 'Jeli ini agak terlalu manis.', 'This jelly is a bit too sweet.', 'sugimasu')
     TABESUGI = L('{kibidango}を{tabesugimashita}', 'Saya terlalu banyak makan kibidango.', 'I ate too much kibidango.', 'sugimasu')
     HAKO_MOCHIYASUI = L('{this-n}{box}は{light-a}し、{mochiyasui}です', 'Kotak ini ringan dan mudah dibawa.', 'This box is light and easy to carry.', 'yasui-nikui')
-    BIZEN_WAREYASUI = L('{bizenyaki}は{wareyasui}から、{fukuro}に{oite}あります', 'Karena keramik Bizen mudah pecah, sudah ditaruh di kantong.', 'Because Bizen pottery is fragile, it has been put in a bag.', 'yasui-nikui')
+    BIZEN_WAREYASUI = L('{bizenyaki}は{wareyasui}から、{fukuro}に入れてあります', 'Karena keramik Bizen mudah pecah, sudah dimasukkan ke kantong.', 'Because Bizen pottery is fragile, it has been put in a bag.', 'yasui-nikui')
     JIINZU_HAKIYASUI = L('{this-n}{jiinzu}は{sturdy}で{hakiyasui}です', 'Celana jin ini kuat dan nyaman dipakai.', 'These jeans are sturdy and comfortable to wear.', 'yasui-nikui')
     OMOI_MOCHINIKUI = L('{heavy-a}{box}は{mochinikui}です', 'Kotak yang berat sulit dibawa.', 'A heavy box is hard to carry.', 'yasui-nikui')
     SHOP_ERABIYASUI = L('{this-n}{shop}は{souvenir}が{erabiyasui}です', 'Toko ini oleh-olehnya mudah dipilih.', 'Souvenirs are easy to choose at this shop.', 'yasui-nikui')

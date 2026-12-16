@@ -54,6 +54,24 @@
       "spellings": ["両親"]
     },
     {
+      "key": "kosei",
+      "jp": "こせい",
+      "meaning": {
+        "id": "individualitas, keunikan",
+        "en": "individuality"
+      },
+      "spellings": ["個性"]
+    },
+    {
+      "key": "sainou",
+      "jp": "さいのう",
+      "meaning": {
+        "id": "bakat, talenta",
+        "en": "talent"
+      },
+      "spellings": ["才能"]
+    },
+    {
       "key": "osahou",
       "jp": "おさほう",
       "meaning": {
@@ -98,6 +116,24 @@
         "en": "happy"
       },
       "spellings": ["幸せ"]
+    },
+    {
+      "key": "sonkei",
+      "jp": "そんけい",
+      "meaning": {
+        "id": "rasa hormat",
+        "en": "respect"
+      },
+      "spellings": ["尊敬"]
+    },
+    {
+      "key": "kansha",
+      "jp": "かんしゃ",
+      "meaning": {
+        "id": "rasa terima kasih",
+        "en": "gratitude"
+      },
+      "spellings": ["感謝"]
     }
   ],
   "carriers": [
@@ -105,7 +141,7 @@
       "char": "菓",
       "word": "wagashi",
       "jp": "和菓子",
-      "reading": "か"
+      "reading": "が"
     },
     {
       "char": "両",
@@ -161,6 +197,9 @@
         },
         {
           "words": ["naraeru", "kikanai", "ryoushin"]
+        },
+        {
+          "words": ["kosei", "sainou"]
         },
         {
           "pattern": "nai-koto-ni-wa",
@@ -239,7 +278,7 @@
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["matcha", "wagashi", "naraeru", "kikanai", "ryoushin"]
+          "words": ["matcha", "wagashi", "naraeru", "kikanai"]
         },
         {
           "kind": "drill",
@@ -256,8 +295,8 @@
               "en": "Japanese sweets"
             },
             {
-              "id": "upacara teh",
-              "en": "tea ceremony"
+              "id": "sifat, karakter",
+              "en": "nature, property"
             }
           ],
           "answer": 0,
@@ -278,39 +317,44 @@
               "en": "matcha"
             },
             {
-              "id": "upacara teh",
-              "en": "tea ceremony"
+              "id": "sifat, karakter",
+              "en": "nature, property"
             }
           ],
           "answer": 0,
           "key": "one-03-l02"
         },
         {
-          "key": "one-05-l05",
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tera"],
+          "meaning": {
+            "id": "kuil (dalam nama)",
+            "en": "temple (in names)"
+          },
+          "choices": ["寺", "和菓子", "まっちゃ"],
+          "answer": 0,
+          "key": "one-05-l04"
+        },
+        {
+          "key": "one-06-l05",
           "kind": "match",
-          "words": ["kinen", "osake", "shuumatsu", "tera"]
+          "words": ["engeki", "haiyuu", "kantoku", "tera"]
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["tera"],
-          "jp": "寺",
-          "choices": [
-            {
-              "id": "kuil (dalam nama)",
-              "en": "temple (in names)"
-            },
-            {
-              "id": "kue Jepang",
-              "en": "Japanese sweets"
-            },
-            {
-              "id": "teh hijau bubuk (matcha)",
-              "en": "matcha"
-            }
-          ],
+          "type": "L09",
+          "words": ["temple", "many-a", "tera", "town", "yobaremasu"],
+          "trains": "koto-kara",
+          "meaning": {
+            "id": "Karena kuilnya banyak, kota ini disebut kota kuil.",
+            "en": "Because there are so many temples, it is called a temple town."
+          },
+          "before": "お寺が多い",
+          "after": "寺の町と呼ばれます",
+          "choices": ["ことから", "くせに", "ついでに"],
           "answer": 0,
-          "key": "one-13-l03"
+          "key": "one-08-l09"
         },
         {
           "kind": "drill",
@@ -320,24 +364,9 @@
             "id": "teh hijau bubuk (matcha)",
             "en": "matcha"
           },
-          "choices": ["まっちゃ", "和菓子", "茶道"],
+          "choices": ["まっちゃ", "和菓子", "性質"],
           "answer": 0,
           "key": "one-02-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["mountain", "near-a", "summer", "cool"],
-          "trains": "koto-kara",
-          "meaning": {
-            "id": "Karena dekat gunung, musim panas pun sejuk.",
-            "en": "Because the mountains are close, even summer is cool."
-          },
-          "before": "山が近い",
-          "after": "夏もすずしいです",
-          "choices": ["ことから", "くせに", "ついでに"],
-          "answer": 0,
-          "key": "one-07-l09"
         },
         {
           "kind": "drill",
@@ -364,6 +393,28 @@
         },
         {
           "kind": "drill",
+          "type": "L03",
+          "words": ["wagashi"],
+          "jp": "和菓子",
+          "choices": [
+            {
+              "id": "kue Jepang",
+              "en": "Japanese sweets"
+            },
+            {
+              "id": "teh hijau bubuk (matcha)",
+              "en": "matcha"
+            },
+            {
+              "id": "sifat, karakter",
+              "en": "nature, property"
+            }
+          ],
+          "answer": 0,
+          "key": "one-09-l03"
+        },
+        {
+          "kind": "drill",
           "type": "L09",
           "words": ["price-n", "shirabeta", "buy-masu"],
           "trains": "ta-ue-de",
@@ -375,29 +426,7 @@
           "after": "買います",
           "choices": ["うえで", "ばかり", "しか"],
           "answer": 0,
-          "key": "one-12-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sadou"],
-          "jp": "茶道",
-          "choices": [
-            {
-              "id": "upacara teh",
-              "en": "tea ceremony"
-            },
-            {
-              "id": "kue Jepang",
-              "en": "Japanese sweets"
-            },
-            {
-              "id": "kenangan, peringatan",
-              "en": "commemoration"
-            }
-          ],
-          "answer": 0,
-          "key": "one-14-l02"
+          "key": "one-13-l09"
         },
         {
           "kind": "drill",
@@ -414,12 +443,12 @@
               "en": "Japanese sweets"
             },
             {
-              "id": "nama",
-              "en": "name"
+              "id": "psikologi, batin",
+              "en": "psychology, mindset"
             }
           ],
           "answer": 0,
-          "key": "one-31-l03"
+          "key": "one-29-l03"
         },
         {
           "kind": "drill",
@@ -431,7 +460,29 @@
           },
           "choices": ["和菓子", "両親", "まっちゃ"],
           "answer": 0,
-          "key": "one-46-l04"
+          "key": "one-45-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tera"],
+          "jp": "寺",
+          "choices": [
+            {
+              "id": "kuil (dalam nama)",
+              "en": "temple (in names)"
+            },
+            {
+              "id": "orang tua",
+              "en": "parents"
+            },
+            {
+              "id": "kue Jepang",
+              "en": "Japanese sweets"
+            }
+          ],
+          "answer": 0,
+          "key": "one-62-l03"
         },
         {
           "kind": "drill",
@@ -447,7 +498,7 @@
           "alternatives": [
             ["多い", "ことから", "寺", "の", "町", "と", "お寺", "が", "呼ばれます"]
           ],
-          "key": "one-32-l06"
+          "key": "one-31-l06"
         },
         {
           "kind": "drill",
@@ -462,32 +513,7 @@
           "after": "、食べ物が安いです",
           "choices": ["うえに", "たびに", "ついでに"],
           "answer": 0,
-          "key": "one-45-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sadou", "shirabeta", "classroom", "enter-masu"],
-          "trains": "ta-ue-de",
-          "meaning": {
-            "id": "Saya ikut kelas setelah cari tahu upacara teh.",
-            "en": "I'll join the class after looking into the tea ceremony."
-          },
-          "tokens": ["茶道", "について", "調べた", "うえで", "教室", "に", "入ります"],
-          "distractors": ["習える"],
-          "key": "one-34-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ryoushin"],
-          "meaning": {
-            "id": "orang tua",
-            "en": "parents"
-          },
-          "choices": ["両親", "和菓子", "名"],
-          "answer": 0,
-          "key": "one-48-l04"
+          "key": "one-44-l09"
         },
         {
           "kind": "drill",
@@ -505,37 +531,32 @@
               "en": "parents"
             }
           ],
-          "key": "one-33-l06j"
+          "key": "one-32-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tera"],
+          "words": ["ryoushin"],
           "meaning": {
-            "id": "kuil (dalam nama)",
-            "en": "temple (in names)"
+            "id": "orang tua",
+            "en": "parents"
           },
-          "choices": ["寺", "両親", "和菓子"],
+          "choices": ["両親", "和菓子", "心理"],
           "answer": 0,
-          "key": "one-50-l04"
+          "key": "one-30-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["mountain", "near-a", "summer", "cool"],
-          "trains": "koto-kara",
-          "jp": "山が近いことから夏もすずしいです",
+          "words": ["sadou", "shirabeta", "classroom", "enter-masu"],
+          "trains": "ta-ue-de",
           "meaning": {
-            "id": "Karena dekat gunung, musim panas pun sejuk.",
-            "en": "Because the mountains are close, even summer is cool."
+            "id": "Saya ikut kelas setelah cari tahu upacara teh.",
+            "en": "I'll join the class after looking into the tea ceremony."
           },
-          "decoys": [
-            {
-              "id": "kue Jepang",
-              "en": "Japanese sweets"
-            }
-          ],
-          "key": "one-35-l06j"
+          "tokens": ["茶道", "について", "調べた", "うえで", "教室", "に", "入ります"],
+          "distractors": ["習える"],
+          "key": "one-33-l06"
         },
         {
           "kind": "drill",
@@ -545,28 +566,9 @@
             "id": "nama",
             "en": "name"
           },
-          "choices": ["名", "両親", "お酒"],
+          "choices": ["名", "両親", "いっぱんてき"],
           "answer": 0,
-          "key": "one-52-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["mountain", "near-a", "summer", "cool"],
-          "trains": "koto-kara",
-          "meaning": {
-            "id": "Karena dekat gunung, musim panas pun sejuk.",
-            "en": "Because the mountains are close, even summer is cool."
-          },
-          "tokens": ["山", "が", "近い", "ことから", "夏", "も", "すずしい", "です"],
-          "distractors": ["まっちゃ"],
-          "alternatives": [["近い", "ことから", "夏", "も", "山", "が", "すずしい", "です"]],
-          "key": "one-67-l06"
-        },
-        {
-          "key": "one-79-l05",
-          "kind": "match",
-          "words": ["naraeru", "kikanai", "ryoushin"]
+          "key": "one-47-l04"
         },
         {
           "kind": "drill",
@@ -584,7 +586,131 @@
               "en": "human warmth"
             }
           ],
-          "key": "one-68-l06j"
+          "key": "one-34-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kosei"],
+          "jp": "こせい",
+          "choices": [
+            {
+              "id": "individualitas, keunikan",
+              "en": "individuality"
+            },
+            {
+              "id": "bakat, talenta",
+              "en": "talent"
+            },
+            {
+              "id": "kue Jepang",
+              "en": "Japanese sweets"
+            }
+          ],
+          "answer": 0,
+          "key": "one-63-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sainou"],
+          "jp": "さいのう",
+          "choices": [
+            {
+              "id": "bakat, talenta",
+              "en": "talent"
+            },
+            {
+              "id": "individualitas, keunikan",
+              "en": "individuality"
+            },
+            {
+              "id": "orang tua",
+              "en": "parents"
+            }
+          ],
+          "answer": 0,
+          "key": "one-65-l02"
+        },
+        {
+          "key": "one-79-l05",
+          "kind": "match",
+          "words": ["naraeru", "kikanai", "ryoushin", "kosei"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yurai"],
+          "meaning": {
+            "id": "asal-usul",
+            "en": "origin"
+          },
+          "choices": ["由来", "さいのう", "まっちゃ"],
+          "answer": 0,
+          "key": "one-82-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["price-n", "shirabeta", "buy-masu"],
+          "trains": "ta-ue-de",
+          "meaning": {
+            "id": "Saya beli setelah mencari tahu harganya.",
+            "en": "I'll buy it after checking the price."
+          },
+          "tokens": ["値段", "を", "調べた", "うえで", "買います"],
+          "distractors": ["こせい"],
+          "key": "one-67-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kosei"],
+          "meaning": {
+            "id": "individualitas, keunikan",
+            "en": "individuality"
+          },
+          "choices": ["こせい", "さいのう", "和菓子"],
+          "answer": 0,
+          "key": "one-64-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kiyomizudera", "walk-masu"],
+          "trains": "wo-chuushin-ni",
+          "meaning": {
+            "id": "Saya berjalan-jalan berpusat di sekitar Kiyomizudera.",
+            "en": "I walk around with Kiyomizudera at the center."
+          },
+          "tokens": ["きよみずでら", "をちゅうしんに", "歩きます"],
+          "distractors": ["習える"],
+          "key": "one-68-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sainou"],
+          "meaning": {
+            "id": "bakat, talenta",
+            "en": "talent"
+          },
+          "choices": ["さいのう", "こせい", "両親"],
+          "answer": 0,
+          "key": "one-66-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kinkakuji", "famous", "temple", "go-mashita"],
+          "trains": "wo-hajime",
+          "meaning": {
+            "id": "Saya pergi ke kuil terkenal, mulai dari Kinkakuji.",
+            "en": "I went to famous temples, starting with Kinkakuji."
+          },
+          "tokens": ["きんかくじ", "をはじめ", "有名", "な", "お寺", "に", "行きました"],
+          "distractors": ["両親"],
+          "key": "one-69-l06"
         },
         {
           "kind": "drill",
@@ -597,124 +723,16 @@
               "en": "name"
             },
             {
-              "id": "orang tua",
-              "en": "parents"
+              "id": "bakat, talenta",
+              "en": "talent"
             },
             {
-              "id": "sake, minuman keras",
-              "en": "sake, alcohol"
+              "id": "sifat, karakter",
+              "en": "nature, property"
             }
           ],
           "answer": 0,
           "key": "one-81-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["face", "nite-iru", "siblings", "understand-masu"],
-          "trains": "koto-kara",
-          "jp": "顔がにていることからきょうだいだと分かります",
-          "meaning": {
-            "id": "Karena wajahnya mirip, ketahuan mereka bersaudara.",
-            "en": "From how alike their faces are, I could tell they were siblings."
-          },
-          "decoys": [
-            {
-              "id": "orang tua",
-              "en": "parents"
-            }
-          ],
-          "key": "one-70-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sadou"],
-          "meaning": {
-            "id": "upacara teh",
-            "en": "tea ceremony"
-          },
-          "choices": ["茶道", "両親", "お酒"],
-          "answer": 0,
-          "key": "one-82-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shirabeta"],
-          "jp": "調べた",
-          "choices": [
-            {
-              "id": "mencari tahu (lampau)",
-              "en": "looked up"
-            },
-            {
-              "id": "bilang (lampau)",
-              "en": "said"
-            },
-            {
-              "id": "memutuskan (lampau)",
-              "en": "decided"
-            }
-          ],
-          "answer": 0,
-          "key": "one-83-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["wagashi"],
-          "jp": "和菓子",
-          "choices": [
-            {
-              "id": "kue Jepang",
-              "en": "Japanese sweets"
-            },
-            {
-              "id": "orang tua",
-              "en": "parents"
-            },
-            {
-              "id": "teh hijau bubuk (matcha)",
-              "en": "matcha"
-            }
-          ],
-          "answer": 0,
-          "key": "one-86-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["soudanshita"],
-          "meaning": {
-            "id": "berunding (lampau)",
-            "en": "consulted"
-          },
-          "choices": ["相談した", "言った", "決めた"],
-          "answer": 0,
-          "key": "one-92-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["matcha"],
-          "jp": "まっちゃ",
-          "choices": [
-            {
-              "id": "teh hijau bubuk (matcha)",
-              "en": "matcha"
-            },
-            {
-              "id": "orang tua",
-              "en": "parents"
-            },
-            {
-              "id": "kue Jepang",
-              "en": "Japanese sweets"
-            }
-          ],
-          "answer": 0,
-          "key": "one-88-l02"
         }
       ],
       "sessions": [
@@ -759,15 +777,15 @@
           "exercises": [
             "one-01-l03",
             "one-03-l02",
-            "one-05-l05",
-            "one-13-l03",
+            "one-05-l04",
+            "one-06-l05",
             "s2-write-2",
-            "one-02-l04",
-            "one-07-l09",
+            "one-08-l09",
             "s2-write-3",
+            "one-02-l04",
             "one-04-l06",
-            "one-12-l09",
-            "one-14-l02"
+            "one-09-l03",
+            "one-13-l09"
           ]
         },
         {
@@ -777,33 +795,37 @@
             }
           ],
           "exercises": [
-            "one-31-l03",
+            "one-29-l03",
             "s2-match-1",
-            "one-46-l04",
-            "one-32-l06",
-            "one-45-l09",
-            "one-34-l06",
-            "one-48-l04",
-            "one-33-l06j",
-            "one-50-l04",
-            "one-35-l06j",
-            "one-52-l04"
+            "one-45-l04",
+            "one-62-l03",
+            "one-31-l06",
+            "one-44-l09",
+            "one-32-l06j",
+            "one-30-l04",
+            "one-33-l06",
+            "one-47-l04",
+            "one-34-l06j"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["kosei", "sainou"]
+            }
+          ],
           "exercises": [
+            "one-63-l03",
+            "one-65-l02",
+            "one-79-l05",
+            "one-82-l04",
             "s2-write-1",
             "one-67-l06",
-            "one-79-l05",
-            "one-68-l06j",
-            "one-81-l03",
-            "one-70-l06j",
-            "one-82-l04",
-            "one-83-l02",
-            "one-86-l03",
-            "one-92-l04",
-            "one-88-l02"
+            "one-64-l04",
+            "one-68-l06",
+            "one-66-l04",
+            "one-69-l06",
+            "one-81-l03"
           ]
         }
       ]
@@ -822,6 +844,9 @@
           "words": ["chikara", "shiawase"]
         },
         {
+          "words": ["sonkei", "kansha"]
+        },
+        {
           "pattern": "sae-ba",
           "title": "Nさえ〜ば",
           "body": {
@@ -832,7 +857,7 @@
             {
               "pattern": "sae-ba",
               "words": ["osahou", "oboereba", "who", "can-masu"],
-              "jp": "お作法さえ覚えればだれでも出来ます",
+              "jp": "お作法さえ覚えればだれでもできます",
               "meaning": {
                 "id": "Asal hafal tata kramanya, siapa pun bisa.",
                 "en": "As long as you learn the etiquette, anyone can do it."
@@ -866,7 +891,7 @@
           "accept": [
             "^(?:おさほう|お作法)さえ(?:おぼえれば|覚えれば)(?:だれ)でも(?:できます|出来ます)$"
           ],
-          "example": "お作法さえ覚えればだれでも出来ます",
+          "example": "お作法さえ覚えればだれでもできます",
           "words": ["osahou", "oboereba", "who", "can-masu"]
         },
         {
@@ -896,7 +921,7 @@
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["osahou", "oboereba", "areba", "chikara", "shiawase"]
+          "words": ["osahou", "oboereba", "areba", "chikara"]
         },
         {
           "kind": "drill",
@@ -909,21 +934,90 @@
               "en": "etiquette"
             },
             {
-              "id": "orang tua",
-              "en": "parents"
+              "id": "bakat, talenta",
+              "en": "talent"
             },
             {
-              "id": "kuil (dalam nama)",
-              "en": "temple (in names)"
+              "id": "sifat, karakter",
+              "en": "nature, property"
             }
           ],
           "answer": 0,
-          "key": "two-117-l03"
+          "key": "two-105-l03"
         },
         {
-          "key": "two-119-l05",
+          "key": "two-107-l05",
           "kind": "match",
           "words": ["oboereba", "areba", "matcha", "wagashi"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["matcha"],
+          "jp": "まっちゃ",
+          "choices": [
+            {
+              "id": "teh hijau bubuk (matcha)",
+              "en": "matcha"
+            },
+            {
+              "id": "tata krama",
+              "en": "etiquette"
+            },
+            {
+              "id": "bakat, talenta",
+              "en": "talent"
+            }
+          ],
+          "answer": 0,
+          "key": "two-115-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sainou"],
+          "jp": "さいのう",
+          "choices": [
+            {
+              "id": "bakat, talenta",
+              "en": "talent"
+            },
+            {
+              "id": "tata krama",
+              "en": "etiquette"
+            },
+            {
+              "id": "individualitas, keunikan",
+              "en": "individuality"
+            }
+          ],
+          "answer": 0,
+          "key": "two-110-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["osahou"],
+          "meaning": {
+            "id": "tata krama",
+            "en": "etiquette"
+          },
+          "choices": ["お作法", "さいのう", "性質"],
+          "answer": 0,
+          "key": "two-106-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["arashiyama", "pretty", "place-n", "many-a"],
+          "trains": "wo-hajime",
+          "meaning": {
+            "id": "Banyak tempat indah, mulai dari Arashiyama.",
+            "en": "There are many pretty places, starting with Arashiyama."
+          },
+          "tokens": ["あらしやま", "をはじめ", "きれい", "な", "所", "が", "多い", "です"],
+          "distractors": ["覚えれば"],
+          "key": "two-109-l06"
         },
         {
           "kind": "drill",
@@ -940,173 +1034,104 @@
               "en": "etiquette"
             },
             {
-              "id": "upacara teh",
-              "en": "tea ceremony"
+              "id": "kue Jepang",
+              "en": "Japanese sweets"
             }
           ],
           "answer": 0,
-          "key": "two-127-l02"
+          "key": "two-119-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sadou"],
-          "jp": "茶道",
+          "words": ["yurai"],
+          "jp": "由来",
           "choices": [
             {
-              "id": "upacara teh",
-              "en": "tea ceremony"
+              "id": "asal-usul",
+              "en": "origin"
             },
             {
               "id": "tata krama",
               "en": "etiquette"
             },
             {
-              "id": "kuil (dalam nama)",
-              "en": "temple (in names)"
+              "id": "kue Jepang",
+              "en": "Japanese sweets"
             }
           ],
           "answer": 0,
-          "key": "two-122-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["osahou"],
-          "meaning": {
-            "id": "tata krama",
-            "en": "etiquette"
-          },
-          "choices": ["お作法", "両親", "寺"],
-          "answer": 0,
-          "key": "two-118-l04"
+          "key": "two-114-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["price-n", "shirabeta", "buy-masu"],
-          "trains": "ta-ue-de",
-          "meaning": {
-            "id": "Saya beli setelah mencari tahu harganya.",
-            "en": "I'll buy it after checking the price."
-          },
-          "tokens": ["値段", "を", "調べた", "うえで", "買います"],
-          "distractors": ["習える"],
-          "key": "two-121-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["soudanshita"],
-          "jp": "相談した",
-          "choices": [
-            {
-              "id": "berunding (lampau)",
-              "en": "consulted"
-            },
-            {
-              "id": "bilang (lampau)",
-              "en": "said"
-            },
-            {
-              "id": "memutuskan (lampau)",
-              "en": "decided"
-            }
-          ],
-          "answer": 0,
-          "key": "two-131-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shirabeta"],
-          "jp": "調べた",
-          "choices": [
-            {
-              "id": "mencari tahu (lampau)",
-              "en": "looked up"
-            },
-            {
-              "id": "bilang (lampau)",
-              "en": "said"
-            },
-            {
-              "id": "memutuskan (lampau)",
-              "en": "decided"
-            }
-          ],
-          "answer": 0,
-          "key": "two-126-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["face", "nite-iru", "siblings", "understand-masu"],
-          "trains": "koto-kara",
-          "meaning": {
-            "id": "Karena wajahnya mirip, ketahuan mereka bersaudara.",
-            "en": "From how alike their faces are, I could tell they were siblings."
-          },
-          "tokens": ["顔", "が", "にている", "ことから", "きょうだい", "だと", "分かります"],
-          "distractors": ["まっちゃ"],
-          "key": "two-125-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kiyomizudera"],
-          "jp": "きよみずでら",
-          "choices": [
-            {
-              "id": "Kiyomizudera",
-              "en": "Kiyomizudera"
-            },
-            {
-              "id": "tata krama",
-              "en": "etiquette"
-            },
-            {
-              "id": "upacara teh",
-              "en": "tea ceremony"
-            }
-          ],
-          "answer": 0,
-          "key": "two-135-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["soudanshita"],
-          "jp": "相談した",
-          "choices": [
-            {
-              "id": "berunding (lampau)",
-              "en": "consulted"
-            },
-            {
-              "id": "bilang (lampau)",
-              "en": "said"
-            },
-            {
-              "id": "memutuskan (lampau)",
-              "en": "decided"
-            }
-          ],
-          "answer": 0,
-          "key": "two-130-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kiyomizudera", "walk-masu"],
+          "words": ["japan", "bunka", "kenkyuu"],
           "trains": "wo-chuushin-ni",
           "meaning": {
-            "id": "Saya berjalan-jalan berpusat di sekitar Kiyomizudera.",
-            "en": "I walk around with Kiyomizudera at the center."
+            "id": "Saya meneliti dengan fokus pada budaya Jepang.",
+            "en": "I do research with a focus on Japanese culture."
           },
-          "tokens": ["きよみずでら", "をちゅうしんに", "歩きます"],
+          "tokens": ["にほん", "の", "文化", "をちゅうしんに", "研究", "をします"],
+          "distractors": ["覚えれば"],
+          "key": "two-113-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kosei"],
+          "jp": "こせい",
+          "choices": [
+            {
+              "id": "individualitas, keunikan",
+              "en": "individuality"
+            },
+            {
+              "id": "tata krama",
+              "en": "etiquette"
+            },
+            {
+              "id": "orang tua",
+              "en": "parents"
+            }
+          ],
+          "answer": 0,
+          "key": "two-123-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["densetsu"],
+          "jp": "伝説",
+          "choices": [
+            {
+              "id": "legenda",
+              "en": "legend"
+            },
+            {
+              "id": "tata krama",
+              "en": "etiquette"
+            },
+            {
+              "id": "kue Jepang",
+              "en": "Japanese sweets"
+            }
+          ],
+          "answer": 0,
+          "key": "two-118-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tea", "osake", "famous"],
+          "trains": "wo-hajime",
+          "meaning": {
+            "id": "Mulai dari teh, sake juga terkenal.",
+            "en": "Starting with tea, its sake is famous too."
+          },
+          "tokens": ["お茶", "をはじめ", "お酒", "も", "有名", "です"],
           "distractors": ["あれば"],
-          "key": "two-129-l06"
+          "key": "two-117-l06"
         },
         {
           "kind": "drill",
@@ -1123,12 +1148,12 @@
               "en": "happy"
             },
             {
-              "id": "teh hijau bubuk (matcha)",
-              "en": "matcha"
+              "id": "orang tua",
+              "en": "parents"
             }
           ],
           "answer": 0,
-          "key": "two-155-l03"
+          "key": "two-143-l03"
         },
         {
           "kind": "drill",
@@ -1145,213 +1170,12 @@
               "en": "strength"
             },
             {
-              "id": "upacara teh",
-              "en": "tea ceremony"
-            }
-          ],
-          "answer": 0,
-          "key": "two-156-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shirabeta"],
-          "meaning": {
-            "id": "mencari tahu (lampau)",
-            "en": "looked up"
-          },
-          "choices": ["調べた", "言った", "決めた"],
-          "answer": 0,
-          "key": "two-175-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kinkakuji", "famous", "temple", "go-mashita"],
-          "trains": "wo-hajime",
-          "meaning": {
-            "id": "Saya pergi ke kuil terkenal, mulai dari Kinkakuji.",
-            "en": "I went to famous temples, starting with Kinkakuji."
-          },
-          "tokens": ["きんかくじ", "をはじめ", "有名", "な", "お寺", "に", "行きました"],
-          "distractors": ["幸せ"],
-          "key": "two-161-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["chikara"],
-          "meaning": {
-            "id": "tenaga, kekuatan",
-            "en": "strength"
-          },
-          "choices": ["力", "幸せ", "まっちゃ"],
-          "answer": 0,
-          "key": "two-171-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["arashiyama", "pretty", "place-n", "many-a"],
-          "trains": "wo-hajime",
-          "meaning": {
-            "id": "Banyak tempat indah, mulai dari Arashiyama.",
-            "en": "There are many pretty places, starting with Arashiyama."
-          },
-          "tokens": ["あらしやま", "をはじめ", "きれい", "な", "所", "が", "多い", "です"],
-          "distractors": ["覚えれば"],
-          "key": "two-162-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kiyomizudera"],
-          "meaning": {
-            "id": "Kiyomizudera",
-            "en": "Kiyomizudera"
-          },
-          "choices": ["きよみずでら", "幸せ", "和菓子"],
-          "answer": 0,
-          "key": "two-177-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["osahou", "oboereba", "who", "can-masu"],
-          "trains": "sae-ba",
-          "meaning": {
-            "id": "Asal hafal tata kramanya, siapa pun bisa.",
-            "en": "As long as you learn the etiquette, anyone can do it."
-          },
-          "tokens": ["お作法", "さえ", "覚えれば", "だれ", "でも", "出来ます"],
-          "distractors": ["力"],
-          "key": "two-182-l06"
-        },
-        {
-          "key": "two-194-l05",
-          "kind": "match",
-          "words": ["osahou", "oboereba", "areba", "chikara"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hours-time", "areba", "every-day", "learn-masu"],
-          "trains": "sae-ba",
-          "meaning": {
-            "id": "Asal ada waktu, saya belajar tiap hari.",
-            "en": "As long as I have time, I learn every day."
-          },
-          "tokens": ["時間", "さえ", "あれば", "毎日", "習います"],
-          "distractors": ["お作法"],
-          "key": "two-184-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kiyomizudera"],
-          "jp": "きよみずでら",
-          "choices": [
-            {
-              "id": "Kiyomizudera",
-              "en": "Kiyomizudera"
-            },
-            {
-              "id": "bahagia",
-              "en": "happy"
-            },
-            {
               "id": "kue Jepang",
               "en": "Japanese sweets"
             }
           ],
           "answer": 0,
-          "key": "two-196-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["osahou", "oboereba", "who", "can-masu"],
-          "trains": "sae-ba",
-          "jp": "お作法さえ覚えればだれでも出来ます",
-          "meaning": {
-            "id": "Asal hafal tata kramanya, siapa pun bisa.",
-            "en": "As long as you learn the etiquette, anyone can do it."
-          },
-          "decoys": [
-            {
-              "id": "tenaga, kekuatan",
-              "en": "strength"
-            }
-          ],
-          "key": "two-183-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shiawase"],
-          "meaning": {
-            "id": "bahagia",
-            "en": "happy"
-          },
-          "choices": ["幸せ", "力", "茶道"],
-          "answer": 0,
-          "key": "two-197-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["bunka"],
-          "jp": "文化",
-          "choices": [
-            {
-              "id": "budaya",
-              "en": "culture"
-            },
-            {
-              "id": "bahagia",
-              "en": "happy"
-            },
-            {
-              "id": "teh hijau bubuk (matcha)",
-              "en": "matcha"
-            }
-          ],
-          "answer": 0,
-          "key": "two-198-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kenkyuu"],
-          "jp": "研究",
-          "choices": [
-            {
-              "id": "penelitian",
-              "en": "research"
-            },
-            {
-              "id": "bahagia",
-              "en": "happy"
-            },
-            {
-              "id": "kue Jepang",
-              "en": "Japanese sweets"
-            }
-          ],
-          "answer": 0,
-          "key": "two-211-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["arashiyama"],
-          "meaning": {
-            "id": "Arashiyama",
-            "en": "Arashiyama"
-          },
-          "choices": ["あらしやま", "幸せ", "和菓子"],
-          "answer": 0,
-          "key": "two-212-l04"
+          "key": "two-144-l02"
         },
         {
           "kind": "drill",
@@ -1368,34 +1192,235 @@
               "en": "happy"
             },
             {
-              "id": "upacara teh",
-              "en": "tea ceremony"
+              "id": "kue Jepang",
+              "en": "Japanese sweets"
             }
           ],
           "answer": 0,
-          "key": "two-203-l02"
+          "key": "two-146-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shoes", "nuide", "hairemasen"],
+          "trains": "te-kara-denai-to",
+          "meaning": {
+            "id": "Kalau belum melepas sepatu, tidak bisa masuk.",
+            "en": "You can't go in until you take off your shoes."
+          },
+          "tokens": ["靴", "を", "ぬいで", "からでないと、", "入れません"],
+          "distractors": ["幸せ"],
+          "key": "two-151-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shiawase"],
+          "meaning": {
+            "id": "bahagia",
+            "en": "happy"
+          },
+          "choices": ["幸せ", "力", "和菓子"],
+          "answer": 0,
+          "key": "two-145-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["friend", "come-te", "matazuni"],
+          "trains": "zuni-sumu",
+          "meaning": {
+            "id": "Teman datang, jadi saya tidak perlu menunggu.",
+            "en": "My friend came, so I did not have to wait."
+          },
+          "tokens": ["友達", "が", "来て", "くれたので", "待たずに", "すみました"],
+          "distractors": ["幸せ"],
+          "key": "two-152-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["chikara"],
+          "meaning": {
+            "id": "tenaga, kekuatan",
+            "en": "strength"
+          },
+          "choices": ["力", "幸せ", "両親"],
+          "answer": 0,
+          "key": "two-161-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shiawase"],
-          "jp": "幸せ",
+          "words": ["sonkei"],
+          "jp": "そんけい",
           "choices": [
             {
-              "id": "bahagia",
-              "en": "happy"
+              "id": "rasa hormat",
+              "en": "respect"
+            },
+            {
+              "id": "rasa terima kasih",
+              "en": "gratitude"
             },
             {
               "id": "tenaga, kekuatan",
               "en": "strength"
-            },
-            {
-              "id": "upacara teh",
-              "en": "tea ceremony"
             }
           ],
           "answer": 0,
-          "key": "two-201-l03"
+          "key": "two-170-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kansha"],
+          "jp": "かんしゃ",
+          "choices": [
+            {
+              "id": "rasa terima kasih",
+              "en": "gratitude"
+            },
+            {
+              "id": "rasa hormat",
+              "en": "respect"
+            },
+            {
+              "id": "tata krama",
+              "en": "etiquette"
+            }
+          ],
+          "answer": 0,
+          "key": "two-172-l02"
+        },
+        {
+          "key": "two-186-l05",
+          "kind": "match",
+          "words": ["oboereba", "areba", "chikara", "shiawase"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["densetsu"],
+          "meaning": {
+            "id": "legenda",
+            "en": "legend"
+          },
+          "choices": ["伝説", "かんしゃ", "お作法"],
+          "answer": 0,
+          "key": "two-189-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["osahou", "oboereba", "who", "can-masu"],
+          "trains": "sae-ba",
+          "meaning": {
+            "id": "Asal hafal tata kramanya, siapa pun bisa.",
+            "en": "As long as you learn the etiquette, anyone can do it."
+          },
+          "tokens": ["お作法", "さえ", "覚えれば", "だれ", "でも", "できます"],
+          "distractors": ["あれば"],
+          "key": "two-174-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sonkei"],
+          "meaning": {
+            "id": "rasa hormat",
+            "en": "respect"
+          },
+          "choices": ["そんけい", "かんしゃ", "力"],
+          "answer": 0,
+          "key": "two-171-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hours-time", "areba", "every-day", "learn-masu"],
+          "trains": "sae-ba",
+          "meaning": {
+            "id": "Asal ada waktu, saya belajar tiap hari.",
+            "en": "As long as I have time, I learn every day."
+          },
+          "tokens": ["時間", "さえ", "あれば", "毎日", "習います"],
+          "distractors": ["お作法"],
+          "key": "two-176-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hyougen"],
+          "jp": "表現",
+          "choices": [
+            {
+              "id": "ungkapan, ekspresi",
+              "en": "expression"
+            },
+            {
+              "id": "rasa terima kasih",
+              "en": "gratitude"
+            },
+            {
+              "id": "tata krama",
+              "en": "etiquette"
+            }
+          ],
+          "answer": 0,
+          "key": "two-188-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["osahou", "oboereba", "who", "can-masu"],
+          "trains": "sae-ba",
+          "jp": "お作法さえ覚えればだれでもできます",
+          "meaning": {
+            "id": "Asal hafal tata kramanya, siapa pun bisa.",
+            "en": "As long as you learn the etiquette, anyone can do it."
+          },
+          "decoys": [
+            {
+              "id": "kalau ada",
+              "en": "if there is"
+            }
+          ],
+          "key": "two-175-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kansha"],
+          "meaning": {
+            "id": "rasa terima kasih",
+            "en": "gratitude"
+          },
+          "choices": ["かんしゃ", "そんけい", "お作法"],
+          "answer": 0,
+          "key": "two-173-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yurai"],
+          "jp": "由来",
+          "choices": [
+            {
+              "id": "asal-usul",
+              "en": "origin"
+            },
+            {
+              "id": "rasa terima kasih",
+              "en": "gratitude"
+            },
+            {
+              "id": "tata krama",
+              "en": "etiquette"
+            }
+          ],
+          "answer": 0,
+          "key": "two-190-l02"
         }
       ],
       "sessions": [
@@ -1406,18 +1431,18 @@
             }
           ],
           "exercises": [
-            "two-117-l03",
-            "two-119-l05",
-            "two-127-l02",
-            "two-122-l03",
-            "two-118-l04",
-            "two-121-l06",
-            "two-131-l02",
-            "two-126-l03",
-            "two-125-l06",
-            "two-135-l02",
-            "two-130-l03",
-            "two-129-l06"
+            "two-105-l03",
+            "two-107-l05",
+            "two-115-l02",
+            "two-110-l03",
+            "two-106-l04",
+            "two-109-l06",
+            "two-119-l02",
+            "two-114-l03",
+            "two-113-l06",
+            "two-123-l02",
+            "two-118-l03",
+            "two-117-l06"
           ]
         },
         {
@@ -1436,7 +1461,7 @@
                 {
                   "pattern": "sae-ba",
                   "words": ["osahou", "oboereba", "who", "can-masu"],
-                  "jp": "お作法さえ覚えればだれでも出来ます",
+                  "jp": "お作法さえ覚えればだれでもできます",
                   "meaning": {
                     "id": "Asal hafal tata kramanya, siapa pun bisa.",
                     "en": "As long as you learn the etiquette, anyone can do it."
@@ -1459,33 +1484,37 @@
             }
           ],
           "exercises": [
-            "two-155-l03",
-            "two-156-l02",
+            "two-143-l03",
+            "two-144-l02",
             "s3-match-1",
-            "two-175-l04",
+            "two-146-l02",
             "s3-write-1",
-            "two-161-l06",
+            "two-151-l06",
             "s3-write-2",
-            "two-171-l04",
-            "two-162-l06",
-            "two-177-l04"
+            "two-145-l04",
+            "two-152-l06",
+            "two-161-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["sonkei", "kansha"]
+            }
+          ],
           "exercises": [
+            "two-170-l03",
+            "two-172-l02",
+            "two-186-l05",
+            "two-189-l04",
             "s3-write-3",
-            "two-182-l06",
-            "two-194-l05",
-            "two-184-l06",
-            "two-196-l03",
-            "two-183-l06j",
-            "two-197-l04",
-            "two-198-l02",
-            "two-211-l03",
-            "two-212-l04",
-            "two-203-l02",
-            "two-201-l03"
+            "two-174-l06",
+            "two-171-l04",
+            "two-176-l06",
+            "two-188-l03",
+            "two-175-l06j",
+            "two-173-l04",
+            "two-190-l02"
           ]
         }
       ]
@@ -1581,121 +1610,122 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kenkyuu"],
-          "jp": "研究",
+          "words": ["sonkei"],
+          "jp": "そんけい",
           "choices": [
             {
-              "id": "penelitian",
-              "en": "research"
+              "id": "rasa hormat",
+              "en": "respect"
             },
             {
-              "id": "bahagia",
-              "en": "happy"
+              "id": "rasa terima kasih",
+              "en": "gratitude"
             },
             {
-              "id": "kue Jepang",
-              "en": "Japanese sweets"
+              "id": "tenaga, kekuatan",
+              "en": "strength"
             }
           ],
           "answer": 0,
-          "key": "three-237-l02"
+          "key": "three-218-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["bunka"],
+          "words": ["hyougen"],
           "meaning": {
-            "id": "budaya",
-            "en": "culture"
+            "id": "ungkapan, ekspresi",
+            "en": "expression"
           },
-          "choices": ["文化", "幸せ", "まっちゃ"],
+          "choices": ["表現", "かんしゃ", "お作法"],
           "answer": 0,
-          "key": "three-252-l04"
+          "key": "three-233-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["japan", "bunka", "kenkyuu"],
-          "trains": "wo-chuushin-ni",
+          "words": ["umbrella", "kami-hair", "kawakasazuni"],
+          "trains": "zuni-sumu",
           "meaning": {
-            "id": "Saya meneliti dengan fokus pada budaya Jepang.",
-            "en": "I do research with a focus on Japanese culture."
+            "id": "Karena bawa payung, saya tidak perlu mengeringkan rambut.",
+            "en": "I had an umbrella, so I didn't have to dry my hair."
           },
-          "tokens": ["にほん", "の", "文化", "をちゅうしんに", "研究", "をします"],
-          "distractors": ["和菓子"],
-          "key": "three-235-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tea", "osake", "famous"],
-          "trains": "wo-hajime",
-          "meaning": {
-            "id": "Mulai dari teh, sake juga terkenal.",
-            "en": "Starting with tea, its sake is famous too."
-          },
-          "tokens": ["お茶", "をはじめ", "お酒", "も", "有名", "です"],
+          "tokens": ["かさ", "があったから、", "かみ", "を", "かわかさずに", "すみました"],
           "distractors": ["習える"],
-          "key": "three-238-l06"
+          "key": "three-216-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["chiketto", "buy-te", "hairemasen"],
+          "trains": "te-kara-denai-to",
+          "meaning": {
+            "id": "Kalau belum beli tiket, tidak bisa masuk.",
+            "en": "You can't go in until you buy a ticket."
+          },
+          "tokens": ["チケット", "を", "買って", "からでないと", "入れません"],
+          "distractors": ["こせい"],
+          "key": "three-219-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kenkyuu"],
+          "words": ["sadou"],
           "meaning": {
-            "id": "penelitian",
-            "en": "research"
+            "id": "upacara teh",
+            "en": "tea ceremony"
           },
-          "choices": ["研究", "幸せ", "和菓子"],
+          "choices": ["茶道", "かんしゃ", "さいのう"],
           "answer": 0,
-          "key": "three-268-l04"
+          "key": "three-247-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["arashiyama"],
-          "jp": "あらしやま",
+          "words": ["densetsu"],
+          "jp": "伝説",
           "choices": [
             {
-              "id": "Arashiyama",
-              "en": "Arashiyama"
+              "id": "legenda",
+              "en": "legend"
             },
             {
-              "id": "bahagia",
-              "en": "happy"
+              "id": "rasa terima kasih",
+              "en": "gratitude"
             },
             {
-              "id": "kue Jepang",
-              "en": "Japanese sweets"
+              "id": "tata krama",
+              "en": "etiquette"
             }
           ],
           "answer": 0,
-          "key": "three-286-l02"
+          "key": "three-259-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["station", "shop", "many"],
-          "trains": "wo-chuushin-ni",
+          "words": ["bus", "come-nai", "walk-v"],
+          "trains": "v-shika-nai",
           "meaning": {
-            "id": "Banyak toko berpusat di sekitar stasiun.",
-            "en": "There are lots of shops around the station."
+            "id": "Busnya tidak datang, jadi terpaksa jalan kaki.",
+            "en": "The bus isn't coming, so I have no choice but to walk."
           },
-          "tokens": ["駅", "をちゅうしんに", "店", "が", "たくさん", "あります"],
-          "distractors": ["まっちゃ"],
-          "key": "three-255-l06"
+          "tokens": ["バス", "が", "来ない", "から", "歩く", "しかありません"],
+          "distractors": ["両親"],
+          "alternatives": [["来ない", "から", "バス", "が", "歩く", "しかありません"]],
+          "key": "three-235-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kinen"],
+          "words": ["shirabeta"],
           "meaning": {
-            "id": "kenangan, peringatan",
-            "en": "commemoration"
+            "id": "mencari tahu (lampau)",
+            "en": "looked up"
           },
-          "choices": ["記念", "幸せ", "両親"],
+          "choices": ["調べた", "言った", "決めた"],
           "answer": 0,
-          "key": "three-270-l04"
+          "key": "three-248-l04"
         },
         {
           "kind": "drill",
@@ -1713,72 +1743,206 @@
               "en": "Japanese sweets"
             }
           ],
-          "key": "three-256-l06j"
+          "key": "three-236-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["matcha"],
           "jp": "まっちゃ",
-          "choices": ["まっちゃ", "幸せ", "力"],
+          "choices": ["まっちゃ", "かんしゃ", "そんけい"],
           "answer": 0,
-          "key": "three-287-l02j"
+          "key": "three-260-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shoes", "nuide", "hairemasen"],
-          "trains": "te-kara-denai-to",
+          "words": ["map", "nai-v", "person", "listen-v"],
+          "trains": "v-shika-nai",
           "meaning": {
-            "id": "Kalau belum melepas sepatu, tidak bisa masuk.",
-            "en": "You can't go in until you take off your shoes."
+            "id": "Tidak ada peta, jadi terpaksa bertanya ke orang.",
+            "en": "There's no map, so I have no choice but to ask someone."
           },
-          "tokens": ["靴", "を", "ぬいで", "からでないと、", "入れません"],
-          "distractors": ["両親"],
-          "key": "three-257-l06"
+          "tokens": ["地図", "が", "ない", "から", "人", "に", "聞く", "しかありません"],
+          "distractors": ["聞かない"],
+          "key": "three-237-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["osake"],
+          "words": ["soudanshita"],
           "meaning": {
-            "id": "sake, minuman keras",
-            "en": "sake, alcohol"
+            "id": "berunding (lampau)",
+            "en": "consulted"
           },
-          "choices": ["お酒", "幸せ", "まっちゃ"],
+          "choices": ["相談した", "言った", "決めた"],
           "answer": 0,
-          "key": "three-272-l04"
+          "key": "three-249-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["friend", "come-te", "matazuni"],
-          "trains": "zuni-sumu",
+          "words": ["setsumeisho", "make-mashita"],
+          "trains": "toori",
           "meaning": {
-            "id": "Teman datang, jadi saya tidak perlu menunggu.",
-            "en": "My friend came, so I did not have to wait."
+            "id": "Saya membuatnya sesuai buku petunjuk.",
+            "en": "I made it according to the manual."
           },
-          "tokens": ["友達", "が", "来て", "くれたので", "待たずに", "すみました"],
-          "distractors": ["両親"],
-          "key": "three-258-l06"
+          "tokens": ["説明書", "のとおりに", "作りました"],
+          "distractors": ["聞かない"],
+          "key": "three-238-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["bunka"],
-          "jp": "文化",
+          "words": ["shiawase"],
+          "jp": "幸せ",
           "choices": [
-            {
-              "id": "budaya",
-              "en": "culture"
-            },
             {
               "id": "bahagia",
               "en": "happy"
             },
             {
-              "id": "teh hijau bubuk (matcha)",
-              "en": "matcha"
+              "id": "rasa terima kasih",
+              "en": "gratitude"
+            },
+            {
+              "id": "individualitas, keunikan",
+              "en": "individuality"
+            }
+          ],
+          "answer": 0,
+          "key": "three-257-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shuuden", "nai-v", "taxi", "ride-v"],
+          "trains": "v-shika-nai",
+          "meaning": {
+            "id": "Kereta terakhir sudah tidak ada, jadi terpaksa naik taksi.",
+            "en": "There's no last train, so I have no choice but to take a taxi."
+          },
+          "tokens": ["終電", "が", "ない", "から", "タクシー", "に", "乗る", "しかありません"],
+          "distractors": ["こせい"],
+          "key": "three-273-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sadou"],
+          "jp": "茶道",
+          "choices": [
+            {
+              "id": "upacara teh",
+              "en": "tea ceremony"
+            },
+            {
+              "id": "rasa terima kasih",
+              "en": "gratitude"
+            },
+            {
+              "id": "bakat, talenta",
+              "en": "talent"
+            }
+          ],
+          "answer": 0,
+          "key": "three-281-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["map", "kaite-aru", "walk-masu"],
+          "trains": "toori",
+          "meaning": {
+            "id": "Saya berjalan sesuai yang tertulis di peta.",
+            "en": "I walk just as the map shows."
+          },
+          "tokens": ["地図", "に", "書いてある", "とおりに", "歩きます"],
+          "distractors": ["聞かない"],
+          "key": "three-274-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ippanteki"],
+          "meaning": {
+            "id": "umum, lazim",
+            "en": "general, common"
+          },
+          "choices": ["いっぱんてき", "かんしゃ", "さいのう"],
+          "answer": 0,
+          "key": "three-282-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kyoto", "come-te", "maiko", "mimashita"],
+          "trains": "te-hajimete",
+          "meaning": {
+            "id": "Baru setelah datang ke Kyoto, saya melihat maiko.",
+            "en": "Only after coming to Kyoto did I see a maiko."
+          },
+          "tokens": ["京都", "に", "来て", "はじめて", "まいこ", "を", "見ました"],
+          "distractors": ["和菓子"],
+          "alternatives": [["来て", "はじめて", "まいこ", "を", "京都", "に", "見ました"]],
+          "key": "three-275-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hyougen"],
+          "jp": "表現",
+          "choices": [
+            {
+              "id": "ungkapan, ekspresi",
+              "en": "expression"
+            },
+            {
+              "id": "rasa terima kasih",
+              "en": "gratitude"
+            },
+            {
+              "id": "tata krama",
+              "en": "etiquette"
+            }
+          ],
+          "answer": 0,
+          "key": "three-283-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kyoto", "hikkoshite", "every-day", "tea", "drink-te-imasu"],
+          "trains": "te-irai",
+          "meaning": {
+            "id": "Sejak pindah ke Kyoto, saya minum teh setiap hari.",
+            "en": "Ever since moving to Kyoto, I drink tea every day."
+          },
+          "tokens": ["京都", "に", "引っ越して", "いらい", "毎日", "お茶", "を", "飲んでいます"],
+          "distractors": ["両親"],
+          "alternatives": [
+            ["引っ越して", "いらい", "毎日", "お茶", "を", "京都", "に", "飲んでいます"]
+          ],
+          "key": "three-276-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kansha"],
+          "jp": "かんしゃ",
+          "choices": [
+            {
+              "id": "rasa terima kasih",
+              "en": "gratitude"
+            },
+            {
+              "id": "rasa hormat",
+              "en": "respect"
+            },
+            {
+              "id": "tata krama",
+              "en": "etiquette"
             }
           ],
           "answer": 0,
@@ -1786,195 +1950,51 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["warm", "kami-hair", "kawakasazuni"],
-          "trains": "zuni-sumu",
+          "type": "L04",
+          "words": ["shinri"],
           "meaning": {
-            "id": "Karena hangat, saya tidak perlu mengeringkan rambut.",
-            "en": "It was warm, so I didn't have to dry my hair."
+            "id": "psikologi, batin",
+            "en": "psychology, mindset"
           },
-          "tokens": ["あたたかい", "から", "かみ", "を", "かわかさずに", "すみました"],
-          "distractors": ["まっちゃ"],
-          "key": "three-293-l06"
+          "choices": ["心理", "かんしゃ", "幸せ"],
+          "answer": 0,
+          "key": "three-285-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sadou"],
+          "jp": "茶道",
+          "choices": [
+            {
+              "id": "upacara teh",
+              "en": "tea ceremony"
+            },
+            {
+              "id": "rasa terima kasih",
+              "en": "gratitude"
+            },
+            {
+              "id": "bakat, talenta",
+              "en": "talent"
+            }
+          ],
+          "answer": 0,
+          "key": "three-286-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["arashiyama"],
-          "jp": "あらしやま",
+          "words": ["shirabeta"],
+          "jp": "調べた",
           "choices": [
             {
-              "id": "Arashiyama",
-              "en": "Arashiyama"
+              "id": "mencari tahu (lampau)",
+              "en": "looked up"
             },
             {
-              "id": "bahagia",
-              "en": "happy"
-            },
-            {
-              "id": "kue Jepang",
-              "en": "Japanese sweets"
-            }
-          ],
-          "answer": 0,
-          "key": "three-306-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["entrance", "shoes", "nuide", "hairemasen"],
-          "trains": "te-kara-denai-to",
-          "meaning": {
-            "id": "Sebelum lepas sepatu di pintu, tak bisa masuk.",
-            "en": "You can't step up until you take off your shoes at the entryway."
-          },
-          "tokens": ["げんかん", "で", "靴", "を", "ぬいで", "からでないと", "入れません"],
-          "distractors": ["お作法"],
-          "alternatives": [["靴", "を", "げんかん", "で", "ぬいで", "からでないと", "入れません"]],
-          "key": "three-294-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kimeraremasen"],
-          "meaning": {
-            "id": "tidak bisa memutuskan",
-            "en": "cannot decide"
-          },
-          "choices": ["決められません", "入れません", "決めた"],
-          "answer": 0,
-          "key": "three-307-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["homework", "do-te", "part-time", "cannot-masen"],
-          "trains": "te-kara-denai-to",
-          "meaning": {
-            "id": "Kalau belum mengerjakan PR, tidak bisa main.",
-            "en": "You can't play until you do your homework."
-          },
-          "tokens": ["宿題", "を", "して", "からでないと", "アルバイト", "は", "出来ません"],
-          "distractors": ["まっちゃ"],
-          "key": "three-295-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kinen"],
-          "jp": "記念",
-          "choices": [
-            {
-              "id": "kenangan, peringatan",
-              "en": "commemoration"
-            },
-            {
-              "id": "bahagia",
-              "en": "happy"
-            },
-            {
-              "id": "orang tua",
-              "en": "parents"
-            }
-          ],
-          "answer": 0,
-          "key": "three-308-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bus", "come-nai", "walk-v"],
-          "trains": "v-shika-nai",
-          "meaning": {
-            "id": "Busnya tidak datang, jadi terpaksa jalan kaki.",
-            "en": "The bus isn't coming, so I have no choice but to walk."
-          },
-          "tokens": ["バス", "が", "来ない", "から", "歩く", "しかありません"],
-          "distractors": ["両親"],
-          "alternatives": [["来ない", "から", "バス", "が", "歩く", "しかありません"]],
-          "key": "three-296-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kami-hair"],
-          "meaning": {
-            "id": "rambut",
-            "en": "hair"
-          },
-          "choices": ["かみ", "幸せ", "和菓子"],
-          "answer": 0,
-          "key": "three-311-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["osake"],
-          "jp": "お酒",
-          "choices": [
-            {
-              "id": "sake, minuman keras",
-              "en": "sake, alcohol"
-            },
-            {
-              "id": "bahagia",
-              "en": "happy"
-            },
-            {
-              "id": "teh hijau bubuk (matcha)",
-              "en": "matcha"
-            }
-          ],
-          "answer": 0,
-          "key": "three-312-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kinen"],
-          "jp": "記念",
-          "choices": [
-            {
-              "id": "kenangan, peringatan",
-              "en": "commemoration"
-            },
-            {
-              "id": "bahagia",
-              "en": "happy"
-            },
-            {
-              "id": "orang tua",
-              "en": "parents"
-            }
-          ],
-          "answer": 0,
-          "key": "three-310-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shuuden"],
-          "meaning": {
-            "id": "kereta terakhir",
-            "en": "last train"
-          },
-          "choices": ["終電", "幸せ", "力"],
-          "answer": 0,
-          "key": "three-315-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kimeraremasen"],
-          "jp": "決められません",
-          "choices": [
-            {
-              "id": "tidak bisa memutuskan",
-              "en": "cannot decide"
-            },
-            {
-              "id": "tidak bisa masuk",
-              "en": "cannot enter"
+              "id": "bilang (lampau)",
+              "en": "said"
             },
             {
               "id": "memutuskan (lampau)",
@@ -1982,7 +2002,19 @@
             }
           ],
           "answer": 0,
-          "key": "three-316-l02"
+          "key": "three-287-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["seishitsu"],
+          "meaning": {
+            "id": "sifat, karakter",
+            "en": "nature, property"
+          },
+          "choices": ["性質", "かんしゃ", "お作法"],
+          "answer": 0,
+          "key": "three-288-l04"
         }
       ],
       "sessions": [
@@ -2001,14 +2033,14 @@
           "exercises": [
             "s3-carrier-菓",
             "s3-match-1-2",
-            "three-237-l02",
-            "three-252-l04",
+            "three-218-l02",
+            "three-233-l04",
             "s3-write-a",
             "s3-carrier-両",
-            "three-235-l06",
+            "three-216-l06",
             "s3-carrier-力",
             "s3-write-b",
-            "three-238-l06"
+            "three-219-l06"
           ]
         },
         {
@@ -2022,34 +2054,34 @@
           ],
           "exercises": [
             "s3-carrier-幸",
-            "three-268-l04",
-            "three-286-l02",
+            "three-247-l04",
+            "three-259-l02",
             "s3-carrier-特",
-            "three-255-l06",
-            "three-270-l04",
-            "three-256-l06j",
-            "three-287-l02j",
-            "three-257-l06",
-            "three-272-l04",
-            "three-258-l06",
-            "three-284-l03"
+            "three-235-l06",
+            "three-248-l04",
+            "three-236-l06j",
+            "three-260-l02j",
+            "three-237-l06",
+            "three-249-l04",
+            "three-238-l06",
+            "three-257-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-293-l06",
-            "three-306-l03",
-            "three-294-l06",
-            "three-307-l04",
-            "three-295-l06",
-            "three-308-l02",
-            "three-296-l06",
-            "three-311-l04",
-            "three-312-l02",
-            "three-310-l03",
-            "three-315-l04",
-            "three-316-l02"
+            "three-273-l06",
+            "three-281-l03",
+            "three-274-l06",
+            "three-282-l04",
+            "three-275-l06",
+            "three-283-l02",
+            "three-276-l06",
+            "three-284-l03",
+            "three-285-l04",
+            "three-286-l02",
+            "three-287-l03",
+            "three-288-l04"
           ]
         }
       ]
@@ -2062,92 +2094,6 @@
       },
       "cards": [],
       "exercises": [
-        {
-          "key": "s4-listen-mix",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "nai-koto-ni-wa",
-              "words": ["drink-nai", "matcha", "aji", "understand-masen"],
-              "jp": "飲まないことにはまっちゃの味は分かりません",
-              "meaning": {
-                "id": "Kalau tidak diminum, rasa matcha tidak akan ketahuan.",
-                "en": "Unless you drink it, you won't know what matcha tastes like."
-              }
-            },
-            {
-              "pattern": "sae-ba",
-              "words": ["osahou", "oboereba", "who", "can-masu"],
-              "jp": "お作法さえ覚えればだれでも出来ます",
-              "meaning": {
-                "id": "Asal hafal tata kramanya, siapa pun bisa.",
-                "en": "As long as you learn the etiquette, anyone can do it."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "nai-koto-ni-wa",
-                "words": ["drink-nai", "matcha", "aji", "understand-masen"],
-                "jp": "飲まないことにはまっちゃの味は分かりません",
-                "meaning": {
-                  "id": "Kalau tidak diminum, rasa matcha tidak akan ketahuan.",
-                  "en": "Unless you drink it, you won't know what matcha tastes like."
-                }
-              },
-              {
-                "pattern": "sae-ba",
-                "words": ["osahou", "oboereba", "who", "can-masu"],
-                "jp": "お作法さえ覚えればだれでも出来ます",
-                "meaning": {
-                  "id": "Asal hafal tata kramanya, siapa pun bisa.",
-                  "en": "As long as you learn the etiquette, anyone can do it."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "nai-koto-ni-wa",
-                "words": ["wagashi", "eat-nai", "like-na", "dislike-na", "understand-masen"],
-                "jp": "和菓子は食べないことには好きかきらいか分かりません",
-                "meaning": {
-                  "id": "Kue Jepang itu, kalau tidak dimakan, tidak ketahuan suka atau tidak.",
-                  "en": "Unless you eat Japanese sweets, you won't know if you like them."
-                }
-              },
-              {
-                "pattern": "sae-ba",
-                "words": ["osahou", "oboereba", "who", "can-masu"],
-                "jp": "お作法さえ覚えればだれでも出来ます",
-                "meaning": {
-                  "id": "Asal hafal tata kramanya, siapa pun bisa.",
-                  "en": "As long as you learn the etiquette, anyone can do it."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "nai-koto-ni-wa",
-                "words": ["practice-n", "skilled"],
-                "jp": "れんしゅうしないことには上手になりません",
-                "meaning": {
-                  "id": "Kalau tidak berlatih, tidak akan jadi jago.",
-                  "en": "Unless you practice, you won't get good."
-                }
-              },
-              {
-                "pattern": "nai-koto-ni-wa",
-                "words": ["drink-nai", "matcha", "aji", "understand-masen"],
-                "jp": "飲まないことにはまっちゃの味は分かりません",
-                "meaning": {
-                  "id": "Kalau tidak diminum, rasa matcha tidak akan ketahuan.",
-                  "en": "Unless you drink it, you won't know what matcha tastes like."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "s4-write-a",
           "kind": "write",
@@ -2173,94 +2119,8 @@
           "accept": [
             "^(?:おさほう|お作法)さえ(?:おぼえれば|覚えれば)(?:だれ)でも(?:できます|出来ます)$"
           ],
-          "example": "お作法さえ覚えればだれでも出来ます",
+          "example": "お作法さえ覚えればだれでもできます",
           "words": ["osahou", "oboereba", "who", "can-masu"]
-        },
-        {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "sae-ba",
-              "words": ["hours-time", "areba", "every-day", "learn-masu"],
-              "jp": "時間さえあれば毎日習います",
-              "meaning": {
-                "id": "Asal ada waktu, saya belajar tiap hari.",
-                "en": "As long as I have time, I learn every day."
-              }
-            },
-            {
-              "pattern": "nai-koto-ni-wa",
-              "words": ["wagashi", "eat-nai", "like-na", "dislike-na", "understand-masen"],
-              "jp": "和菓子は食べないことには好きかきらいか分かりません",
-              "meaning": {
-                "id": "Kue Jepang itu, kalau tidak dimakan, tidak ketahuan suka atau tidak.",
-                "en": "Unless you eat Japanese sweets, you won't know if you like them."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "sae-ba",
-                "words": ["hours-time", "areba", "every-day", "learn-masu"],
-                "jp": "時間さえあれば毎日習います",
-                "meaning": {
-                  "id": "Asal ada waktu, saya belajar tiap hari.",
-                  "en": "As long as I have time, I learn every day."
-                }
-              },
-              {
-                "pattern": "nai-koto-ni-wa",
-                "words": ["wagashi", "eat-nai", "like-na", "dislike-na", "understand-masen"],
-                "jp": "和菓子は食べないことには好きかきらいか分かりません",
-                "meaning": {
-                  "id": "Kue Jepang itu, kalau tidak dimakan, tidak ketahuan suka atau tidak.",
-                  "en": "Unless you eat Japanese sweets, you won't know if you like them."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sae-ba",
-                "words": ["osahou", "oboereba", "who", "can-masu"],
-                "jp": "お作法さえ覚えればだれでも出来ます",
-                "meaning": {
-                  "id": "Asal hafal tata kramanya, siapa pun bisa.",
-                  "en": "As long as you learn the etiquette, anyone can do it."
-                }
-              },
-              {
-                "pattern": "nai-koto-ni-wa",
-                "words": ["wagashi", "eat-nai", "like-na", "dislike-na", "understand-masen"],
-                "jp": "和菓子は食べないことには好きかきらいか分かりません",
-                "meaning": {
-                  "id": "Kue Jepang itu, kalau tidak dimakan, tidak ketahuan suka atau tidak.",
-                  "en": "Unless you eat Japanese sweets, you won't know if you like them."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sae-ba",
-                "words": ["hours-time", "areba", "every-day", "learn-masu"],
-                "jp": "時間さえあれば毎日習います",
-                "meaning": {
-                  "id": "Asal ada waktu, saya belajar tiap hari.",
-                  "en": "As long as I have time, I learn every day."
-                }
-              },
-              {
-                "pattern": "nai-koto-ni-wa",
-                "words": ["practice-n", "skilled"],
-                "jp": "れんしゅうしないことには上手になりません",
-                "meaning": {
-                  "id": "Kalau tidak berlatih, tidak akan jadi jago.",
-                  "en": "Unless you practice, you won't get good."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "s4-write-a2",
@@ -2291,150 +2151,48 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["ryoushin", "osahou", "oboereba", "areba", "chikara", "shiawase"]
+          "words": ["ryoushin", "kosei", "sainou", "shiawase", "sonkei", "kansha"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["map", "nai-v", "person", "listen-v"],
-          "trains": "v-shika-nai",
+          "words": ["machiya", "sunde", "neighborhood", "person", "often", "speak-masu"],
+          "trains": "te-irai",
           "meaning": {
-            "id": "Tidak ada peta, jadi terpaksa bertanya ke orang.",
-            "en": "There's no map, so I have no choice but to ask someone."
+            "id": "Sejak tinggal di rumah kayu, saya sering bicara dengan tetangga.",
+            "en": "Ever since living in a townhouse, I often talk with the neighbors."
           },
-          "tokens": ["地図", "が", "ない", "から", "人", "に", "聞く", "しかありません"],
-          "distractors": ["聞かない"],
-          "key": "four-341-l06"
+          "tokens": [
+            "町家",
+            "に",
+            "住んで",
+            "いらい",
+            "近所",
+            "の",
+            "人",
+            "と",
+            "よく",
+            "話します"
+          ],
+          "distractors": ["習える"],
+          "alternatives": [
+            ["住んで", "いらい", "近所", "の", "人", "と", "町家", "に", "よく", "話します"]
+          ],
+          "key": "four-317-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kami-hair"],
-          "jp": "かみ",
+          "words": ["shirabeta"],
+          "jp": "調べた",
           "choices": [
             {
-              "id": "rambut",
-              "en": "hair"
+              "id": "mencari tahu (lampau)",
+              "en": "looked up"
             },
             {
-              "id": "bahagia",
-              "en": "happy"
-            },
-            {
-              "id": "kue Jepang",
-              "en": "Japanese sweets"
-            }
-          ],
-          "answer": 0,
-          "key": "four-343-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kinkakuji"],
-          "meaning": {
-            "id": "Kinkakuji",
-            "en": "Kinkakuji"
-          },
-          "choices": ["きんかくじ", "幸せ", "お作法"],
-          "answer": 0,
-          "key": "four-364-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["setsumeisho", "make-mashita"],
-          "trains": "toori",
-          "meaning": {
-            "id": "Saya membuatnya sesuai buku petunjuk.",
-            "en": "I made it according to the manual."
-          },
-          "tokens": ["説明書", "のとおりに", "作りました"],
-          "distractors": ["聞かない"],
-          "key": "four-344-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shuuden"],
-          "jp": "終電",
-          "choices": [
-            {
-              "id": "kereta terakhir",
-              "en": "last train"
-            },
-            {
-              "id": "bahagia",
-              "en": "happy"
-            },
-            {
-              "id": "tenaga, kekuatan",
-              "en": "strength"
-            }
-          ],
-          "answer": 0,
-          "key": "four-346-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["osake"],
-          "jp": "お酒",
-          "choices": [
-            {
-              "id": "sake, minuman keras",
-              "en": "sake, alcohol"
-            },
-            {
-              "id": "bahagia",
-              "en": "happy"
-            },
-            {
-              "id": "teh hijau bubuk (matcha)",
-              "en": "matcha"
-            }
-          ],
-          "answer": 0,
-          "key": "four-342-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shuuden", "nai-v", "taxi", "ride-v"],
-          "trains": "v-shika-nai",
-          "meaning": {
-            "id": "Kereta terakhir sudah tidak ada, jadi terpaksa naik taksi.",
-            "en": "There's no last train, so I have no choice but to take a taxi."
-          },
-          "tokens": ["終電", "が", "ない", "から", "タクシー", "に", "乗る", "しかありません"],
-          "distractors": ["お作法"],
-          "key": "four-367-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kazu"],
-          "meaning": {
-            "id": "jumlah",
-            "en": "number, count"
-          },
-          "choices": ["数", "幸せ", "お作法"],
-          "answer": 0,
-          "key": "four-368-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kimeraremasen"],
-          "jp": "決められません",
-          "choices": [
-            {
-              "id": "tidak bisa memutuskan",
-              "en": "cannot decide"
-            },
-            {
-              "id": "tidak bisa masuk",
-              "en": "cannot enter"
+              "id": "bilang (lampau)",
+              "en": "said"
             },
             {
               "id": "memutuskan (lampau)",
@@ -2442,89 +2200,246 @@
             }
           ],
           "answer": 0,
-          "key": "four-385-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["map", "kaite-aru", "walk-masu"],
-          "trains": "toori",
-          "meaning": {
-            "id": "Saya berjalan sesuai yang tertulis di peta.",
-            "en": "I walked just as the map showed."
-          },
-          "tokens": ["地図", "に", "書いてある", "とおりに", "歩きます"],
-          "distractors": ["聞かない"],
-          "key": "four-369-l06"
+          "key": "four-319-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["itta"],
+          "words": ["kiyomizudera"],
           "meaning": {
-            "id": "bilang (lampau)",
-            "en": "said"
+            "id": "Kiyomizudera",
+            "en": "Kiyomizudera"
           },
-          "choices": ["言った", "調べた", "決めた"],
+          "choices": ["きよみずでら", "かんしゃ", "お作法"],
           "answer": 0,
-          "key": "four-370-l04"
+          "key": "four-338-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["soudanshita"],
+          "jp": "相談した",
+          "choices": [
+            {
+              "id": "berunding (lampau)",
+              "en": "consulted"
+            },
+            {
+              "id": "bilang (lampau)",
+              "en": "said"
+            },
+            {
+              "id": "memutuskan (lampau)",
+              "en": "decided"
+            }
+          ],
+          "answer": 0,
+          "key": "four-318-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["japan", "come-te", "snow", "mimashita"],
+          "trains": "te-hajimete",
+          "meaning": {
+            "id": "Baru setelah datang ke Jepang, saya melihat salju.",
+            "en": "Only after coming to Japan did I see snow."
+          },
+          "tokens": ["にほん", "に", "来て", "はじめて", "雪", "を", "見ました"],
+          "distractors": ["まっちゃ"],
+          "alternatives": [["来て", "はじめて", "雪", "を", "にほん", "に", "見ました"]],
+          "key": "four-320-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kinkakuji"],
-          "jp": "きんかくじ",
+          "words": ["ippanteki"],
+          "jp": "いっぱんてき",
           "choices": [
             {
-              "id": "Kinkakuji",
-              "en": "Kinkakuji"
+              "id": "umum, lazim",
+              "en": "general, common"
             },
             {
-              "id": "bahagia",
-              "en": "happy"
+              "id": "rasa terima kasih",
+              "en": "gratitude"
             },
             {
-              "id": "tata krama",
-              "en": "etiquette"
+              "id": "bakat, talenta",
+              "en": "talent"
             }
           ],
           "answer": 0,
-          "key": "four-387-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kyoto", "come-te", "maiko", "mimashita"],
-          "trains": "te-hajimete",
-          "meaning": {
-            "id": "Baru setelah datang ke Kyoto, saya melihat maiko.",
-            "en": "Only after coming to Kyoto did I see a maiko."
-          },
-          "tokens": ["京都", "に", "来て", "はじめて", "まいこ", "を", "見ました"],
-          "distractors": ["和菓子"],
-          "alternatives": [["来て", "はじめて", "まいこ", "を", "京都", "に", "見ました"]],
-          "key": "four-371-l06"
+          "key": "four-325-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["setsumeisho"],
+          "words": ["bunka"],
           "meaning": {
-            "id": "buku petunjuk",
-            "en": "instruction manual"
+            "id": "budaya",
+            "en": "culture"
           },
-          "choices": ["説明書", "幸せ", "和菓子"],
+          "choices": ["文化", "かんしゃ", "さいのう"],
           "answer": 0,
-          "key": "four-372-l04"
+          "key": "four-342-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["osaka", "koutsuu", "convenient", "food", "cheap"],
+          "trains": "ueni",
+          "meaning": {
+            "id": "Transportasi Osaka praktis, ditambah lagi makanannya murah.",
+            "en": "Osaka has convenient transport, and on top of that, cheap food."
+          },
+          "tokens": [
+            "おおさか",
+            "は",
+            "こうつう",
+            "が",
+            "便利",
+            "なうえに、",
+            "食べ物",
+            "が",
+            "安い",
+            "です"
+          ],
+          "distractors": ["習える"],
+          "key": "four-346-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kenkyuu"],
+          "meaning": {
+            "id": "penelitian",
+            "en": "research"
+          },
+          "choices": ["研究", "かんしゃ", "お作法"],
+          "answer": 0,
+          "key": "four-347-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["soudanshita"],
+          "jp": "相談した",
+          "choices": [
+            {
+              "id": "berunding (lampau)",
+              "en": "consulted"
+            },
+            {
+              "id": "bilang (lampau)",
+              "en": "said"
+            },
+            {
+              "id": "memutuskan (lampau)",
+              "en": "decided"
+            }
+          ],
+          "answer": 0,
+          "key": "four-360-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "town", "person", "kind-na", "interesting"],
+          "trains": "ueni",
+          "meaning": {
+            "id": "Orang di kota ini baik hati, ditambah lagi lucu.",
+            "en": "People in this town are kind, and funny on top of that."
+          },
+          "tokens": ["この", "町", "の", "人", "は", "親切", "なうえに、", "面白い", "です"],
+          "distractors": ["習える"],
+          "key": "four-348-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kako"],
+          "meaning": {
+            "id": "masa lalu",
+            "en": "the past"
+          },
+          "choices": ["かこ", "かんしゃ", "さいのう"],
+          "answer": 0,
+          "key": "four-349-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ippanteki"],
+          "jp": "いっぱんてき",
+          "choices": [
+            {
+              "id": "umum, lazim",
+              "en": "general, common"
+            },
+            {
+              "id": "rasa terima kasih",
+              "en": "gratitude"
+            },
+            {
+              "id": "bakat, talenta",
+              "en": "talent"
+            }
+          ],
+          "answer": 0,
+          "key": "four-358-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["wagashi"],
           "jp": "和菓子",
-          "choices": ["和菓子", "幸せ", "力"],
+          "choices": ["和菓子", "かんしゃ", "そんけい"],
           "answer": 0,
-          "key": "four-388-l02j"
+          "key": "four-361-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["genzai"],
+          "meaning": {
+            "id": "saat ini, masa kini",
+            "en": "the present"
+          },
+          "choices": ["げんざい", "かんしゃ", "そんけい"],
+          "answer": 0,
+          "key": "four-350-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shinri"],
+          "jp": "心理",
+          "choices": [
+            {
+              "id": "psikologi, batin",
+              "en": "psychology, mindset"
+            },
+            {
+              "id": "rasa terima kasih",
+              "en": "gratitude"
+            },
+            {
+              "id": "bahagia",
+              "en": "happy"
+            }
+          ],
+          "answer": 0,
+          "key": "four-362-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ryoushin"],
+          "jp": "両親",
+          "choices": ["両親", "かんしゃ", "力"],
+          "answer": 0,
+          "key": "four-365-l02j"
         }
       ],
       "sessions": [
@@ -2533,31 +2448,31 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-341-l06",
-            "four-343-l02",
-            "four-364-l04",
-            "s4-read-mix",
+            "four-317-l06",
+            "four-319-l02",
+            "four-338-l04",
             "s4-write-a2",
-            "four-344-l06",
+            "four-318-l03",
+            "four-320-l06",
             "s4-write-b2",
-            "four-346-l02",
-            "four-342-l03"
+            "four-325-l02",
+            "four-342-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
-            "four-367-l06",
-            "four-368-l04",
-            "four-385-l03",
+            "four-346-l06",
+            "four-347-l04",
+            "four-360-l02",
             "s4-write-a",
-            "four-369-l06",
-            "four-370-l04",
-            "four-387-l02",
-            "four-371-l06",
-            "four-372-l04",
-            "four-388-l02j"
+            "four-348-l06",
+            "four-349-l04",
+            "four-358-l03",
+            "four-361-l02j",
+            "four-350-l04",
+            "four-362-l03",
+            "four-365-l02j"
           ]
         }
       ]
@@ -2609,237 +2524,159 @@
           "words": ["tea", "areba", "shiawase"]
         },
         {
-          "key": "palm-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "nai-koto-ni-wa",
-              "words": ["drink-nai", "matcha", "aji", "understand-masen"],
-              "jp": "飲まないことにはまっちゃの味は分かりません",
-              "meaning": {
-                "id": "Kalau tidak diminum, rasa matcha tidak akan ketahuan.",
-                "en": "Unless you drink it, you won't know what matcha tastes like."
-              }
-            },
-            {
-              "pattern": "sae-ba",
-              "words": ["hours-time", "areba", "every-day", "learn-masu"],
-              "jp": "時間さえあれば毎日習います",
-              "meaning": {
-                "id": "Asal ada waktu, saya belajar tiap hari.",
-                "en": "As long as I have time, I learn every day."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "nai-koto-ni-wa",
-                "words": ["drink-nai", "matcha", "aji", "understand-masen"],
-                "jp": "飲まないことにはまっちゃの味は分かりません",
-                "meaning": {
-                  "id": "Kalau tidak diminum, rasa matcha tidak akan ketahuan.",
-                  "en": "Unless you drink it, you won't know what matcha tastes like."
-                }
-              },
-              {
-                "pattern": "sae-ba",
-                "words": ["hours-time", "areba", "every-day", "learn-masu"],
-                "jp": "時間さえあれば毎日習います",
-                "meaning": {
-                  "id": "Asal ada waktu, saya belajar tiap hari.",
-                  "en": "As long as I have time, I learn every day."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sae-ba",
-                "words": ["osahou", "oboereba", "who", "can-masu"],
-                "jp": "お作法さえ覚えればだれでも出来ます",
-                "meaning": {
-                  "id": "Asal hafal tata kramanya, siapa pun bisa.",
-                  "en": "As long as you learn the etiquette, anyone can do it."
-                }
-              },
-              {
-                "pattern": "sae-ba",
-                "words": ["hours-time", "areba", "every-day", "learn-masu"],
-                "jp": "時間さえあれば毎日習います",
-                "meaning": {
-                  "id": "Asal ada waktu, saya belajar tiap hari.",
-                  "en": "As long as I have time, I learn every day."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "nai-koto-ni-wa",
-                "words": ["drink-nai", "matcha", "aji", "understand-masen"],
-                "jp": "飲まないことにはまっちゃの味は分かりません",
-                "meaning": {
-                  "id": "Kalau tidak diminum, rasa matcha tidak akan ketahuan.",
-                  "en": "Unless you drink it, you won't know what matcha tastes like."
-                }
-              },
-              {
-                "pattern": "sae-ba",
-                "words": ["osahou", "oboereba", "who", "can-masu"],
-                "jp": "お作法さえ覚えればだれでも出来ます",
-                "meaning": {
-                  "id": "Asal hafal tata kramanya, siapa pun bisa.",
-                  "en": "As long as you learn the etiquette, anyone can do it."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kyoto", "hikkoshite", "every-day", "tea", "drink-te-imasu"],
-          "trains": "te-irai",
-          "meaning": {
-            "id": "Sejak pindah ke Kyoto, saya minum teh setiap hari.",
-            "en": "Ever since moving to Kyoto, I drink tea every day."
-          },
-          "tokens": ["京都", "に", "引っ越して", "いらい", "毎日", "お茶", "を", "飲んでいます"],
-          "distractors": ["両親"],
-          "alternatives": [
-            ["引っ越して", "いらい", "毎日", "お茶", "を", "京都", "に", "飲んでいます"]
-          ],
-          "key": "palm-402-l06"
-        },
-        {
           "kind": "drill",
           "type": "L03",
-          "words": ["kami-hair"],
-          "jp": "かみ",
+          "words": ["seishitsu"],
+          "jp": "性質",
           "choices": [
             {
-              "id": "rambut",
-              "en": "hair"
+              "id": "sifat, karakter",
+              "en": "nature, property"
             },
             {
-              "id": "bahagia",
-              "en": "happy"
+              "id": "rasa terima kasih",
+              "en": "gratitude"
             },
             {
-              "id": "kue Jepang",
-              "en": "Japanese sweets"
+              "id": "tata krama",
+              "en": "etiquette"
             }
           ],
           "answer": 0,
-          "key": "palm-408-l03"
+          "key": "palm-384-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["maiko"],
+          "words": ["kodai"],
           "meaning": {
-            "id": "penari muda Kyoto",
-            "en": "maiko (apprentice geiko)"
+            "id": "zaman kuno",
+            "en": "ancient times"
           },
-          "choices": ["まいこ", "幸せ", "お作法"],
+          "choices": ["古代", "かんしゃ", "幸せ"],
           "answer": 0,
-          "key": "palm-409-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["machiya", "sunde", "neighborhood", "person", "often", "speak-masu"],
-          "trains": "te-irai",
-          "meaning": {
-            "id": "Sejak tinggal di rumah kayu, saya sering bicara dengan tetangga.",
-            "en": "Ever since living in a townhouse, I often talk with the neighbors."
-          },
-          "tokens": [
-            "町家",
-            "に",
-            "住んで",
-            "いらい",
-            "近所",
-            "の",
-            "人",
-            "と",
-            "よく",
-            "話します"
-          ],
-          "distractors": ["習える"],
-          "alternatives": [
-            ["住んで", "いらい", "近所", "の", "人", "と", "町家", "に", "よく", "話します"]
-          ],
-          "key": "palm-403-l06"
+          "key": "palm-385-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["itta"],
-          "jp": "言った",
+          "words": ["shinri"],
+          "jp": "心理",
           "choices": [
             {
-              "id": "bilang (lampau)",
-              "en": "said"
+              "id": "psikologi, batin",
+              "en": "psychology, mindset"
             },
             {
-              "id": "mencari tahu (lampau)",
-              "en": "looked up"
-            },
-            {
-              "id": "memutuskan (lampau)",
-              "en": "decided"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-410-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shuuden"],
-          "jp": "終電",
-          "choices": [
-            {
-              "id": "kereta terakhir",
-              "en": "last train"
+              "id": "rasa terima kasih",
+              "en": "gratitude"
             },
             {
               "id": "bahagia",
               "en": "happy"
-            },
-            {
-              "id": "tenaga, kekuatan",
-              "en": "strength"
             }
           ],
           "answer": 0,
-          "key": "palm-412-l03"
+          "key": "palm-386-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kiyomizudera"],
+          "jp": "きよみずでら",
+          "choices": [
+            {
+              "id": "Kiyomizudera",
+              "en": "Kiyomizudera"
+            },
+            {
+              "id": "rasa terima kasih",
+              "en": "gratitude"
+            },
+            {
+              "id": "tata krama",
+              "en": "etiquette"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-388-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kosei"],
+          "jp": "こせい",
+          "choices": ["こせい", "かんしゃ", "幸せ"],
+          "answer": 0,
+          "key": "palm-387-l02j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["machiya"],
+          "words": ["hozon"],
           "meaning": {
-            "id": "rumah kayu tradisional",
-            "en": "traditional townhouse"
+            "id": "pelestarian, penyimpanan",
+            "en": "preservation, saving"
           },
-          "choices": ["町家", "幸せ", "まっちゃ"],
+          "choices": ["ほぞん", "かんしゃ", "お作法"],
           "answer": 0,
-          "key": "palm-413-l04"
+          "key": "palm-389-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["japan", "come-te", "snow", "mimashita"],
-          "trains": "te-hajimete",
+          "type": "L02",
+          "words": ["seishitsu"],
+          "jp": "性質",
+          "choices": [
+            {
+              "id": "sifat, karakter",
+              "en": "nature, property"
+            },
+            {
+              "id": "rasa terima kasih",
+              "en": "gratitude"
+            },
+            {
+              "id": "tata krama",
+              "en": "etiquette"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-390-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["bunka"],
+          "jp": "文化",
+          "choices": [
+            {
+              "id": "budaya",
+              "en": "culture"
+            },
+            {
+              "id": "rasa terima kasih",
+              "en": "gratitude"
+            },
+            {
+              "id": "bakat, talenta",
+              "en": "talent"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-392-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["arashiyama"],
           "meaning": {
-            "id": "Baru setelah datang ke Jepang, saya melihat salju.",
-            "en": "Only after coming to Japan did I see snow."
+            "id": "Arashiyama",
+            "en": "Arashiyama"
           },
-          "tokens": ["にほん", "に", "来て", "はじめて", "雪", "を", "見ました"],
-          "distractors": ["まっちゃ"],
-          "alternatives": [["来て", "はじめて", "雪", "を", "にほん", "に", "見ました"]],
-          "key": "palm-404-l06"
+          "choices": ["あらしやま", "かんしゃ", "お作法"],
+          "answer": 0,
+          "key": "palm-393-l04"
         }
       ],
       "sessions": [
@@ -2847,17 +2684,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-402-l06",
-            "palm-408-l03",
-            "palm-409-l04",
+            "palm-384-l03",
+            "palm-385-l04",
+            "palm-386-l02",
             "palm-write-b",
-            "palm-403-l06",
-            "palm-410-l02",
-            "palm-412-l03",
+            "palm-388-l03",
+            "palm-387-l02j",
+            "palm-389-l04",
             "palm-write-b2",
-            "palm-413-l04",
-            "palm-404-l06"
+            "palm-390-l02",
+            "palm-392-l03",
+            "palm-393-l04"
           ]
         }
       ]
@@ -2919,94 +2756,8 @@
           "accept": [
             "^(?:おさほう|お作法)さえ(?:おぼえれば|覚えれば)(?:だれ)でも(?:できます|出来ます)$"
           ],
-          "example": "お作法さえ覚えればだれでも出来ます",
+          "example": "お作法さえ覚えればだれでもできます",
           "words": ["osahou", "oboereba", "who", "can-masu"]
-        },
-        {
-          "key": "rev-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "sae-ba",
-              "words": ["osahou", "oboereba", "who", "can-masu"],
-              "jp": "お作法さえ覚えればだれでも出来ます",
-              "meaning": {
-                "id": "Asal hafal tata kramanya, siapa pun bisa.",
-                "en": "As long as you learn the etiquette, anyone can do it."
-              }
-            },
-            {
-              "pattern": "nai-koto-ni-wa",
-              "words": ["ryoushin", "kikanai", "kimeraremasen"],
-              "jp": "両親に聞かないことには決められません",
-              "meaning": {
-                "id": "Kalau tidak bertanya ke orang tua, tidak bisa memutuskan.",
-                "en": "I can't decide unless I ask my parents."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "sae-ba",
-                "words": ["osahou", "oboereba", "who", "can-masu"],
-                "jp": "お作法さえ覚えればだれでも出来ます",
-                "meaning": {
-                  "id": "Asal hafal tata kramanya, siapa pun bisa.",
-                  "en": "As long as you learn the etiquette, anyone can do it."
-                }
-              },
-              {
-                "pattern": "nai-koto-ni-wa",
-                "words": ["ryoushin", "kikanai", "kimeraremasen"],
-                "jp": "両親に聞かないことには決められません",
-                "meaning": {
-                  "id": "Kalau tidak bertanya ke orang tua, tidak bisa memutuskan.",
-                  "en": "I can't decide unless I ask my parents."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "nai-koto-ni-wa",
-                "words": ["drink-nai", "matcha", "aji", "understand-masen"],
-                "jp": "飲まないことにはまっちゃの味は分かりません",
-                "meaning": {
-                  "id": "Kalau tidak diminum, rasa matcha tidak akan ketahuan.",
-                  "en": "Unless you drink it, you won't know what matcha tastes like."
-                }
-              },
-              {
-                "pattern": "nai-koto-ni-wa",
-                "words": ["ryoushin", "kikanai", "kimeraremasen"],
-                "jp": "両親に聞かないことには決められません",
-                "meaning": {
-                  "id": "Kalau tidak bertanya ke orang tua, tidak bisa memutuskan.",
-                  "en": "I can't decide unless I ask my parents."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sae-ba",
-                "words": ["hours-time", "areba", "every-day", "learn-masu"],
-                "jp": "時間さえあれば毎日習います",
-                "meaning": {
-                  "id": "Asal ada waktu, saya belajar tiap hari.",
-                  "en": "As long as I have time, I learn every day."
-                }
-              },
-              {
-                "pattern": "sae-ba",
-                "words": ["osahou", "oboereba", "who", "can-masu"],
-                "jp": "お作法さえ覚えればだれでも出来ます",
-                "meaning": {
-                  "id": "Asal hafal tata kramanya, siapa pun bisa.",
-                  "en": "As long as you learn the etiquette, anyone can do it."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "rev-match-1",
@@ -3016,104 +2767,94 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["ryoushin", "osahou", "oboereba", "areba", "chikara", "shiawase"]
+          "words": ["ryoushin", "kosei", "sainou", "osahou"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["oboereba", "areba", "chikara", "shiawase", "sonkei", "kansha"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tokui"],
+          "words": ["kinen"],
           "meaning": {
-            "id": "jago, keahlian",
-            "en": "good at"
+            "id": "kenangan, peringatan",
+            "en": "commemoration"
           },
-          "choices": ["得意", "幸せ", "力"],
+          "choices": ["記念", "かんしゃ", "力"],
           "answer": 0,
-          "key": "review-436-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ryoushin", "kikanai", "kimeraremasen"],
-          "trains": "nai-koto-ni-wa",
-          "meaning": {
-            "id": "Kalau tidak bertanya ke orang tua, tidak bisa memutuskan.",
-            "en": "I can't decide unless I ask my parents."
-          },
-          "tokens": ["両親", "に", "聞かない", "ことには", "決められません"],
-          "distractors": ["覚えれば"],
-          "key": "review-443-l06"
+          "key": "review-420-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["setsumeisho"],
-          "jp": "説明書",
+          "words": ["kiyomizudera"],
+          "jp": "きよみずでら",
           "choices": [
             {
-              "id": "buku petunjuk",
-              "en": "instruction manual"
+              "id": "Kiyomizudera",
+              "en": "Kiyomizudera"
             },
             {
-              "id": "bahagia",
-              "en": "happy"
+              "id": "rasa terima kasih",
+              "en": "gratitude"
             },
             {
-              "id": "kue Jepang",
-              "en": "Japanese sweets"
+              "id": "tata krama",
+              "en": "etiquette"
             }
           ],
           "answer": 0,
-          "key": "review-438-l02"
+          "key": "review-422-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["koutsuu"],
+          "words": ["osake"],
           "meaning": {
-            "id": "transportasi",
-            "en": "transportation"
+            "id": "sake, minuman keras",
+            "en": "sake, alcohol"
           },
-          "choices": ["交通", "幸せ", "力"],
+          "choices": ["お酒", "かんしゃ", "さいのう"],
           "answer": 0,
-          "key": "review-440-l04"
+          "key": "review-424-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["osaka", "koutsuu", "convenient", "food", "cheap"],
-          "trains": "ueni",
-          "meaning": {
-            "id": "Transportasi Osaka praktis, ditambah lagi makanannya murah.",
-            "en": "Osaka has convenient transport, and on top of that, cheap food."
-          },
-          "tokens": [
-            "おおさか",
-            "は",
-            "こうつう",
-            "が",
-            "便利",
-            "なうえに、",
-            "食べ物",
-            "が",
-            "安い",
-            "です"
+          "type": "L02",
+          "words": ["bunka"],
+          "jp": "文化",
+          "choices": [
+            {
+              "id": "budaya",
+              "en": "culture"
+            },
+            {
+              "id": "rasa terima kasih",
+              "en": "gratitude"
+            },
+            {
+              "id": "bakat, talenta",
+              "en": "talent"
+            }
           ],
-          "distractors": ["習える"],
-          "key": "review-447-l06"
+          "answer": 0,
+          "key": "review-426-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kinkakuji"],
-          "jp": "きんかくじ",
+          "words": ["kenkyuu"],
+          "jp": "研究",
           "choices": [
             {
-              "id": "Kinkakuji",
-              "en": "Kinkakuji"
+              "id": "penelitian",
+              "en": "research"
             },
             {
-              "id": "bahagia",
-              "en": "happy"
+              "id": "rasa terima kasih",
+              "en": "gratitude"
             },
             {
               "id": "tata krama",
@@ -3121,29 +2862,41 @@
             }
           ],
           "answer": 0,
-          "key": "review-437-l03"
+          "key": "review-421-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["engeki"],
+          "meaning": {
+            "id": "drama, teater",
+            "en": "theater, drama"
+          },
+          "choices": ["えんげき", "かんしゃ", "そんけい"],
+          "answer": 0,
+          "key": "review-427-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["maiko"],
-          "jp": "まいこ",
+          "words": ["kako"],
+          "jp": "かこ",
           "choices": [
             {
-              "id": "penari muda Kyoto",
-              "en": "maiko (apprentice geiko)"
+              "id": "masa lalu",
+              "en": "the past"
             },
             {
-              "id": "bahagia",
-              "en": "happy"
+              "id": "rasa terima kasih",
+              "en": "gratitude"
             },
             {
-              "id": "tata krama",
-              "en": "etiquette"
+              "id": "bakat, talenta",
+              "en": "talent"
             }
           ],
           "answer": 0,
-          "key": "review-442-l02"
+          "key": "review-432-l02"
         }
       ],
       "sessions": [
@@ -3151,19 +2904,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-listen",
             "rev-match-1",
-            "review-436-l04",
-            "review-443-l06",
+            "review-420-l04",
+            "review-422-l02",
             "rev-write-b",
             "rev-match-2",
-            "review-438-l02",
-            "review-440-l04",
+            "review-424-l04",
+            "review-426-l02",
             "rev-write-a2",
-            "review-447-l06",
+            "rev-match-3",
+            "review-421-l03",
             "rev-write-b2",
-            "review-437-l03",
-            "review-442-l02"
+            "review-427-l04",
+            "review-432-l02"
           ]
         }
       ]

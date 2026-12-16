@@ -65,7 +65,7 @@ WANT_TIME = L('{now-t}{hours-time}が{want-thing}です', 'Sekarang saya ingin w
               'I want some time right now.', 'hoshii')
 ASK_WANT = L('{now-t}なにが{most}{want-thing}ですか', 'Sekarang apa yang paling kamu inginkan?',
              'What do you want most right now?', 'hoshii')
-WANT_COLD_DRINK = L('{cold}{something}を{drink-tai}です', 'Saya ingin minum sesuatu yang dingin.',
+WANT_COLD_DRINK = L('{something}{cold}ものを{drink-tai}です', 'Saya ingin minum sesuatu yang dingin.',
                     'I want to drink something cold.', 'tai')
 
 GO_MIYAJIMA = L('{next-week}{miyajima}へ{go-tai}です', 'Minggu depan saya ingin pergi ke Miyajima.',

@@ -15,8 +15,8 @@ BOOK = Book(
         fill('げいにんは怒ったふりをしました', '怒った', lead='Lengkapi:', hint='marah'),
     ],
     vocab=[
-        ('Cara yang buntu (〜よう)', ['iiyou', 'shirabeyou', 'naoshiyou', 'renrakushiyou']),
-        ('Tren dan perubahan', ['ippou', 'kankoukyaku', 'bukka', 'heru-v']),
+        ('Cara yang buntu (〜よう)', ['iiyou', 'shirabeyou', 'naoshiyou', 'renrakushiyou', 'mattaku', 'nattoku']),
+        ('Tren dan perubahan', ['ippou', 'kankoukyaku', 'bukka', 'heru-v', 'henka', 'masumasu', 'zouka', 'genshou']),
     ],
     trace=['bukka', 'ippou'],
     spell=['iiyou', 'heru-v'],
@@ -48,7 +48,7 @@ BOOK = Book(
             exercise=[
                 fill('ぶっかは上がる一方です', '一方です', hint='terus-menerus'),
                 order('おおさかのかんこうきゃくは増える一方です', ['おおさかの', 'かんこうきゃくは', '増える', '一方です']),
-                write('Tulis: "Suhu udara terus turun."', '気温は下がる一方です'),
+                write('Tulis: "Turis di Osaka terus bertambah."', 'おおさかのかんこうきゃくは増える一方です'),
             ],
         ),
     ],
@@ -65,9 +65,8 @@ BOOK = Book(
         'lines': [
             ('Sato', 'おおさかのかんこうきゃくは増える一方です'),
             ('Rina', 'ぶっかは上がる一方です'),
-            ('Sato', '気温は下がる一方です'),
-            ('Rina', 'この時計はなおしようがありません'),
             ('Sato', '住所が分からないと、れんらくしようがありません'),
+            ('Rina', 'この時計はなおしようがありません'),
         ],
         'questions': [
             ask('Dua hal apa yang terus meningkat menurut Sato dan Rina?', 'Jumlah wisatawan di Osaka (かんこうきゃく) dan harga barang (ぶっか).'),

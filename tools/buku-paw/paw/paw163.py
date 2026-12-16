@@ -15,8 +15,8 @@ BOOK = Book(
         fill('この靴は歩きづらいです', '歩き', lead='Lengkapi:', hint='berjalan'),
     ],
     vocab=[
-        ('Tim dan pertandingan bisbol', ['doragonzu', 'katsu', 'makeru', 'ouen', 'nageru', 'utsu']),
-        ('Skor dan persaingan', ['tanoshimu', 'tokuten', 'makemashita', 'ichii', 'arasou', 'yaburu']),
+        ('Tim dan pertandingan bisbol', ['doragonzu', 'katsu', 'makeru', 'ouen', 'nageru', 'utsu', 'hibiku']),
+        ('Skor dan persaingan', ['tanoshimu', 'tokuten', 'makemashita', 'ichii', 'arasou', 'yaburu', 'tasu', 'tsukamu']),
     ],
     trace=['ouen', 'tokuten'],
     spell=['katsu', 'makeru'],
@@ -67,7 +67,7 @@ BOOK = Book(
             ('Rina', '雨にもかかわらず、ファンがたくさん来ました'),
             ('Sato', '勝つか負けるかにかかわらず、ファンはドラゴンズをおうえんします'),
             ('Rina', 'ドラゴンズは得点が多いにもかかわらず、負けました'),
-            ('Sato', '投げる人も打つ人も、ねんれいにかかわらずがんばります'),
+            ('Sato', 'ねんれいにかかわらず、野球を楽しむことができます'),
         ],
         'questions': [
             ask('Apa yang tetap dilakukan penggemar Dragons menang atau kalah?', 'Mereka tetap mendukung Dragons (ファンはドラゴンズをおうえんします).'),

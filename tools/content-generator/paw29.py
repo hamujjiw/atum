@@ -84,7 +84,7 @@ HOBBY_WATCH_SOCCER = L('{hobby}は{soccer}を{watch-v}{koto}です', 'Hobi saya 
                        'My hobby is watching soccer.', 'shumi-koto')
 HOBBY_BASEBALL = L('{older-brother}の{hobby}は{baseball}を{do-v}{koto}です', 'Hobi kakak laki-laki saya bermain bisbol.',
                    'My older brother’s hobby is playing baseball.', 'shumi-koto')
-HOBBY_DRAW = L('{hobby}は{picture-n}を{write-v}{koto}です', 'Hobi saya menggambar.',
+HOBBY_DRAW = L('{hobby}は{picture-n}をかく{koto}です', 'Hobi saya menggambar.',
                'My hobby is drawing pictures.', 'shumi-koto')
 HOBBY_PHOTO = L('{hobby}は{photo}を{take-photo}{koto}です', 'Hobi saya memotret.',
                 'My hobby is taking photos.', 'shumi-koto')
@@ -181,7 +181,7 @@ PAW29 = P.build([
     step('palm', 'Ceritakan kemampuan, hobi, dan urutan', 'Talk about abilities, hobbies, and order of actions', [], [
         P.write('palm-can', 'koto-dekiru', '{friend}は{guitar}を{play-inst}{koto}が{can-masu}',
                 'Bilang temanmu bisa bermain gitar.', 'Say your friend can play the guitar.'),
-        P.write('palm-hobby', 'shumi-koto', '{hobby}は{picture-n}を{write-v}{koto}です',
+        P.write('palm-hobby', 'shumi-koto', '{hobby}は{picture-n}をかく{koto}です',
                 'Bilang hobimu adalah menggambar.', 'Say your hobby is drawing pictures.'),
         P.write('palm-mae', 'mae-ni', '{travel}の{before-n}{prep-n}をします',
                 'Bilang sebelum berwisata kamu melakukan persiapan.', 'Say before traveling you make preparations.'),

@@ -32,6 +32,10 @@ GRAMMAR = {
 }
 
 
+# Tujuan berikutnya (Nagoya) muncul di surat penutup Kyoto (paw-144), sebelum vocab:paw-145:nagoya dikenalkan.
+NAMES = [('名古屋', 'なごや', 'Nagoya'), ('なごや', 'なごや', 'Nagoya')]
+
+
 class KyotoKamus(Kamus):
     @contextmanager
     def active(self):
@@ -43,7 +47,17 @@ class KyotoKamus(Kamus):
                 added.append(jp)
         try:
             with super().active():
-                yield self
+                added_names = []
+                for jp, kana, romaji in NAMES:
+                    if jp not in core.DICT:
+                        core.DICT[jp] = {'kana': kana, 'romaji': romaji.lower(), 'meaning': romaji, 'en': romaji,
+                                         'item': None, 'pos': 'name', 'form': 'base', 'gloss': False}
+                        added_names.append(jp)
+                try:
+                    yield self
+                finally:
+                    for jp in added_names:
+                        del core.DICT[jp]
         finally:
             for jp in added:
                 del core.DICT[jp]

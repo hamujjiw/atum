@@ -10,13 +10,13 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N3: 商 告 構 飛 機',
     ],
     warmup=[
-        fill('この町は山もあれば川もあります', 'もあれば', lead='Lengkapi:', hint='ada ... juga'),
+        fill('祖父の家は庭もあれば車もあります', 'もあれば', lead='Lengkapi:', hint='ada ... juga'),
         fill('これは子ども向けの本です', '向け', lead='Lengkapi:', hint='khusus untuk'),
         fill('市場には観光客むけの商品が多いです', '商品', lead='Lengkapi:', hint='barang dagangan'),
     ],
     vocab=[
-        ('Belanja dan iklan', ['koukoku', 'kekkou']),
-        ('Kepercayaan', ['kamisama']),
+        ('Belanja dan iklan', ['koukoku', 'kekkou', 'setsuyaku', 'muda', 'shouhi', 'kekkyoku']),
+        ('Kepercayaan', ['kamisama', 'mottainai', 'tsui', 'kakei', 'kanpeki', 'sokkuri']),
     ],
     trace=['koukoku'],
     spell=['kekkou', 'kamisama'],
@@ -65,12 +65,12 @@ BOOK = Book(
         'lines': [
             ('Kenji', '市場には観光客むけの商品が多いです'),
             ('Rina', '値段はともかくデザインが良いです'),
-            ('Kenji', 'デザインはともかく値段が高いです'),
+            ('Kenji', '広告はともかく商品はけっこう良いです'),
             ('Rina', 'これが安いなんてびっくりしました'),
             ('Kenji', 'ねこが神様なんて面白いです'),
         ],
         'questions': [
-            ask('Apa perbedaan fokus Rina dan Kenji soal barang di toko itu?', 'Rina menyoroti desainnya yang bagus, sedangkan Kenji menyoroti harganya yang mahal.'),
+            ask('Apa perbedaan fokus Rina dan Kenji soal barang di toko itu?', 'Rina menyoroti desainnya yang bagus, sedangkan Kenji menyoroti barangnya yang lumayan bagus.'),
             ask('Hal unik apa yang membuat Kenji terkesan lucu?', 'Kucing dianggap sebagai dewa (ねこが神様なんて面白いです).'),
         ],
     },

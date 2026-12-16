@@ -27,7 +27,7 @@ BOOK = Book(
             'V(potensial / kamus) + ようになりました',
             examples=[
                 'かんじが読めるようになりました',
-                '先生と会話が話せるようになりました',
+                '発音になれるようになりました',
             ],
             body='Pola *ようになりました* menyatakan perubahan kemampuan atau kebiasaan yang *tadinya belum bisa, '
                  'sekarang sudah bisa* (*読めるようになりました*, *話せるようになりました*). Di depannya biasanya '
@@ -39,7 +39,7 @@ BOOK = Book(
             exercise=[
                 fill('かんじが読めるようになりました', 'ようになりました', hint='sekarang sudah bisa'),
                 order('かんじが読めるようになりました', ['かんじ', 'が', '読める', 'ように', 'なりました']),
-                write('Tulis: "Sekarang saya sudah bisa bercakap dengan guru."', '先生と会話が話せるようになりました'),
+                write('Tulis: "Sekarang saya mulai terbiasa dengan pelafalannya."', '発音になれるようになりました'),
             ],
         ),
         Pattern(
@@ -59,7 +59,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('このアプリはかんじを習うのに便利です', 'のに', hint='untuk (kegunaan alat)'),
-                order('しけんのごうかくのために、勉強をれんしゅうします', ['しけん', 'の', 'ごうかく', 'のために、', '勉強', 'を', 'れんしゅうします']),
+                order('くらしきの旅行のために、貯金しています', ['くらしき', 'の', '旅行', 'のために、', '貯金しています']),
                 write('Tulis: "Demi target masa depan, saya sedang menabung."', 'しょうらいのもくひょうのために、貯金しています'),
             ],
         ),
@@ -75,14 +75,14 @@ BOOK = Book(
         'intro': 'Rina berbagi kabar gembira tentang kemajuan bahasa Jepangnya dan rencananya menabung bersama Tanaka.',
         'lines': [
             ('Rina', 'かんじが読めるようになりました'),
-            ('Rina', '先生と会話が話せるようになりました'),
-            ('Tanaka', '会話が話せるように、きょうしつへ通っています'),
+            ('Tanaka', 'ほんとうにすごいと思います'),
+            ('Rina', '発音になれるようになりました'),
             ('Rina', 'このアプリはかんじを習うのに便利です'),
             ('Tanaka', 'くらしきの旅行のために、貯金しています'),
         ],
         'questions': [
-            ask('Dua kemampuan apa yang kini sudah dikuasai Rina?', 'Sudah bisa membaca kanji dan bercakap dengan guru.'),
-            ask('Apa usaha Tanaka supaya bisa bercakap-cakap?', 'Rutin pergi ke kelas (きょうしつへ通っています).'),
+            ask('Dua kemajuan apa yang kini dirasakan Rina?', 'Sudah bisa membaca kanji dan mulai terbiasa dengan pelafalannya.'),
+            ask('Menurut Rina, aplikasi yang ia pakai praktis untuk apa?', 'Untuk belajar kanji (かんじを習うのに便利です).'),
             ask('Untuk apa Tanaka sedang menabung?', 'Demi perjalanan ke Kurashiki (くらしきの旅行のために).'),
         ],
     },

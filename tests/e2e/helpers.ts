@@ -2,7 +2,11 @@ import { expect, type Page } from '@playwright/test'
 
 export async function freshStart(page: Page) {
   await page.goto('/')
-  await page.evaluate(() => localStorage.clear())
+  await page.evaluate(() => {
+    const lang = (window as unknown as { __atumDefaultLang?: string }).__atumDefaultLang
+    localStorage.clear()
+    if (lang) localStorage.setItem('atum:lang', lang)
+  })
   await page.goto('/')
 }
 

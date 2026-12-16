@@ -74,20 +74,20 @@ BOOK = Book(
             ('Petugas', 'はい、ぬがなくてもいいです'),
             ('Rina', 'お金をはらわなくてもいいですか'),
             ('Petugas', 'はい、はらわなくてもいいです'),
+            ('Rina', 'この本を借りてもいいですか'),
             ('Petugas', '明日までに本を返さなければなりません'),
-            ('Petugas', '全部返さなければなりません'),
         ],
         'questions': [
             ask('Apakah Rina perlu melepas sepatu dan membayar uang di sana?', 'Tidak perlu melepas sepatu dan tidak perlu membayar.'),
+            ask('Apa yang ingin dipinjam Rina di ruang baca?', 'Sebuah buku (この本を借りてもいいですか).'),
             ask('Kapan batas waktu mengembalikan buku?', 'Paling lambat besok (明日までに).'),
-            ask('Apa aturan pengembalian yang ditekankan petugas di akhir?', 'Semuanya harus dikembalikan (全部返さなければなりません).'),
         ],
     },
     culture=[
         (
             'Aturan melepas sepatu di Jepang',
             'Di rumah, penginapan tradisional, dan ruang tatami, sepatu selalu dilepas. Namun di perpustakaan, '
-            'museum, dan kafe modern, pengunjung biasanya boleh tetap memakai sepatu — jadi wajar sekali bertanya '
+            'museum, dan kafe modern, pengunjung biasanya boleh tetap memakai sepatu, jadi wajar sekali bertanya '
             'くつをぬがなくてもいいですか kalau ragu.',
         ),
         (

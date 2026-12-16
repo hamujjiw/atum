@@ -1047,6 +1047,7 @@ export const progressService: ProgressService = {
       ...state,
       progress: {
         ...state.progress,
+        guestLessonUsed: state.progress.guestLessonUsed || state.auth.status === 'guest',
         units: {
           ...state.progress.units,
           [unitId]: {

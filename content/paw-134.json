@@ -40,8 +40,34 @@
         "id": "bisa (lampau)",
         "en": "could"
       },
-      "spellings": ["出来た"],
       "form": true
+    },
+    {
+      "key": "shitsurei",
+      "jp": "しつれい",
+      "meaning": {
+        "id": "tidak sopan, permisi",
+        "en": "rudeness"
+      },
+      "spellings": ["失礼"]
+    },
+    {
+      "key": "sunao",
+      "jp": "すなお",
+      "meaning": {
+        "id": "polos, penurut",
+        "en": "obedient, candid"
+      },
+      "spellings": ["素直"]
+    },
+    {
+      "key": "kihonteki",
+      "jp": "きほんてき",
+      "meaning": {
+        "id": "mendasar, pokok",
+        "en": "basic, fundamental"
+      },
+      "spellings": ["基本的"]
     },
     {
       "key": "fushimiinari",
@@ -77,6 +103,32 @@
       },
       "spellings": ["間違えた"],
       "form": true
+    },
+    {
+      "key": "negai",
+      "jp": "ねがい",
+      "meaning": {
+        "id": "permohonan, doa",
+        "en": "wish, request"
+      },
+      "spellings": ["願い"]
+    },
+    {
+      "key": "daitai",
+      "jp": "だいたい",
+      "meaning": {
+        "id": "kira-kira, umumnya",
+        "en": "mostly, roughly"
+      },
+      "spellings": ["大体"]
+    },
+    {
+      "key": "yahari",
+      "jp": "やはり",
+      "meaning": {
+        "id": "memang, ternyata juga",
+        "en": "as expected, after all"
+      }
     }
   ],
   "carriers": [
@@ -139,7 +191,10 @@
           "words": ["rikai", "dekita"]
         },
         {
-          "words": ["shoujiki", "hantai"]
+          "words": ["shoujiki", "hantai", "shitsurei"]
+        },
+        {
+          "words": ["sunao", "kihonteki"]
         },
         {
           "pattern": "kara-to-itte",
@@ -152,7 +207,7 @@
             {
               "pattern": "kara-to-itte",
               "words": ["rikai", "dekita", "hanaseru"],
-              "jp": "理解出来たからといって話せるわけではありません",
+              "jp": "理解できたからといって話せるわけではありません",
               "meaning": {
                 "id": "Hanya karena sudah paham, bukan berarti bisa bicara.",
                 "en": "Just because you understand doesn't mean you can speak."
@@ -184,9 +239,9 @@
             "en": "Say: just because you understand doesn't mean you can speak."
           },
           "accept": [
-            "^(?:りかい|理解)(?:できた|出来た)からといって(?:はなせる|話せる)わけではありません$"
+            "^(?:りかい|理解)(?:できた)からといって(?:はなせる|話せる)わけではありません$"
           ],
-          "example": "理解出来たからといって話せるわけではありません",
+          "example": "理解できたからといって話せるわけではありません",
           "words": ["rikai", "dekita", "hanaseru"]
         },
         {
@@ -281,12 +336,12 @@
               "en": "understanding"
             },
             {
-              "id": "nasi siram teh ala Kyoto",
-              "en": "Kyoto rice in tea"
+              "id": "halus, rinci",
+              "en": "fine, detailed"
             },
             {
-              "id": "hebat, berkedudukan tinggi",
-              "en": "important, great"
+              "id": "tepat, sesuai",
+              "en": "appropriate"
             }
           ],
           "answer": 0,
@@ -299,74 +354,15 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["kyoukotoba"],
-          "jp": "京ことば",
-          "choices": [
-            {
-              "id": "dialek Kyoto",
-              "en": "Kyoto dialect"
-            },
-            {
-              "id": "pemahaman",
-              "en": "understanding"
-            },
-            {
-              "id": "ongkos transportasi",
-              "en": "travel costs"
-            }
-          ],
-          "answer": 0,
-          "key": "one-13-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["minna"],
-          "jp": "皆",
-          "choices": [
-            {
-              "id": "semua orang",
-              "en": "everyone"
-            },
-            {
-              "id": "pemahaman",
-              "en": "understanding"
-            },
-            {
-              "id": "ongkos transportasi",
-              "en": "travel costs"
-            }
-          ],
-          "answer": 0,
-          "key": "one-12-l03"
-        },
-        {
-          "kind": "drill",
           "type": "L04",
-          "words": ["rikai"],
+          "words": ["kyoukotoba"],
           "meaning": {
-            "id": "pemahaman",
-            "en": "understanding"
+            "id": "dialek Kyoto",
+            "en": "Kyoto dialect"
           },
-          "choices": ["理解", "ぶぶづけ", "偉い"],
+          "choices": ["京ことば", "理解", "作法"],
           "answer": 0,
-          "key": "one-02-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["famous", "shop", "delicious"],
-          "trains": "towa-kagiranai",
-          "meaning": {
-            "id": "Toko terkenal belum tentu enak.",
-            "en": "A famous shop isn't necessarily good."
-          },
-          "before": "有名な店がおいしい",
-          "after": "かぎりません",
-          "choices": ["とは", "ものは", "ことは"],
-          "answer": 0,
-          "key": "one-11-l09"
+          "key": "one-04-l04"
         },
         {
           "kind": "drill",
@@ -383,12 +379,39 @@
               "en": "understanding"
             },
             {
-              "id": "semua orang",
-              "en": "everyone"
+              "id": "tepat, sesuai",
+              "en": "appropriate"
             }
           ],
           "answer": 0,
-          "key": "one-18-l02"
+          "key": "one-19-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["famous", "shop", "delicious"],
+          "trains": "towa-kagiranai",
+          "meaning": {
+            "id": "Toko terkenal belum tentu enak.",
+            "en": "A famous shop isn't necessarily good."
+          },
+          "before": "有名な店がおいしい",
+          "after": "かぎりません",
+          "choices": ["とは", "ものは", "ことは"],
+          "answer": 0,
+          "key": "one-12-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["rikai"],
+          "meaning": {
+            "id": "pemahaman",
+            "en": "understanding"
+          },
+          "choices": ["理解", "こまかい", "てきせつ"],
+          "answer": 0,
+          "key": "one-02-l04"
         },
         {
           "kind": "drill",
@@ -401,44 +424,66 @@
           },
           "tokens": ["高い", "からといって", "おいしい", "わけではありません"],
           "distractors": ["一年中"],
-          "key": "one-05-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["kyoukotoba", "hougen", "bunka"],
-          "trains": "to-iu-yori",
-          "meaning": {
-            "id": "Dialek Kyoto itu lebih tepatnya budaya, bukan sekadar dialek.",
-            "en": "The Kyoto dialect is more a culture than a dialect."
-          },
-          "before": "京ことばは方言",
-          "after": "文化です",
-          "choices": ["というより", "をはじめ", "にとって"],
-          "answer": 0,
-          "key": "one-16-l09"
+          "key": "one-06-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["bubuzuke"],
-          "jp": "ぶぶづけ",
+          "words": ["kyoukotoba"],
+          "jp": "京ことば",
           "choices": [
             {
-              "id": "nasi siram teh ala Kyoto",
-              "en": "Kyoto rice in tea"
+              "id": "dialek Kyoto",
+              "en": "Kyoto dialect"
             },
             {
               "id": "pemahaman",
               "en": "understanding"
             },
             {
-              "id": "hebat, berkedudukan tinggi",
-              "en": "important, great"
+              "id": "etika, adab",
+              "en": "etiquette"
             }
           ],
           "answer": 0,
-          "key": "one-22-l03"
+          "key": "one-08-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["jidai", "town", "kawarimasu"],
+          "trains": "to-tomo-ni",
+          "meaning": {
+            "id": "Kota berubah seiring zaman.",
+            "en": "The town changes with the times."
+          },
+          "before": "時代",
+          "after": "町が変わります",
+          "choices": ["とともに", "にかぎって", "にとって"],
+          "answer": 0,
+          "key": "one-22-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["gouriteki"],
+          "jp": "ごうりてき",
+          "choices": [
+            {
+              "id": "rasional, masuk akal",
+              "en": "rational"
+            },
+            {
+              "id": "pemahaman",
+              "en": "understanding"
+            },
+            {
+              "id": "tepat, sesuai",
+              "en": "appropriate"
+            }
+          ],
+          "answer": 0,
+          "key": "one-24-l02"
         },
         {
           "kind": "drill",
@@ -451,16 +496,16 @@
               "en": "honest"
             },
             {
-              "id": "menentang, berlawanan",
-              "en": "opposed"
+              "id": "tidak sopan, permisi",
+              "en": "rudeness"
             },
             {
-              "id": "hebat, berkedudukan tinggi",
-              "en": "important, great"
+              "id": "halus, rinci",
+              "en": "fine, detailed"
             }
           ],
           "answer": 0,
-          "key": "one-36-l03"
+          "key": "one-34-l03"
         },
         {
           "kind": "drill",
@@ -473,28 +518,38 @@
               "en": "opposed"
             },
             {
-              "id": "jujur",
-              "en": "honest"
+              "id": "tidak sopan, permisi",
+              "en": "rudeness"
             },
             {
-              "id": "semua orang",
-              "en": "everyone"
+              "id": "tepat, sesuai",
+              "en": "appropriate"
             }
           ],
           "answer": 0,
-          "key": "one-37-l02"
+          "key": "one-35-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kyoukotoba"],
-          "meaning": {
-            "id": "dialek Kyoto",
-            "en": "Kyoto dialect"
-          },
-          "choices": ["京ことば", "反対", "皆"],
+          "type": "L03",
+          "words": ["shitsurei"],
+          "jp": "失礼",
+          "choices": [
+            {
+              "id": "tidak sopan, permisi",
+              "en": "rudeness"
+            },
+            {
+              "id": "menentang, berlawanan",
+              "en": "opposed"
+            },
+            {
+              "id": "halus, rinci",
+              "en": "fine, detailed"
+            }
+          ],
           "answer": 0,
-          "key": "one-55-l04"
+          "key": "one-36-l03"
         },
         {
           "kind": "drill",
@@ -508,6 +563,51 @@
           "tokens": ["有名", "な", "店", "が", "おいしい", "とはかぎりません"],
           "distractors": ["理解"],
           "key": "one-38-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shitsurei"],
+          "meaning": {
+            "id": "tidak sopan, permisi",
+            "en": "rudeness"
+          },
+          "choices": ["失礼", "反対", "こまかい"],
+          "answer": 0,
+          "key": "one-37-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["expensive", "delicious"],
+          "trains": "kara-to-itte",
+          "jp": "高いからといっておいしいわけではありません",
+          "meaning": {
+            "id": "Hanya karena mahal, bukan berarti enak.",
+            "en": "Just because it's expensive doesn't mean it's good."
+          },
+          "decoys": [
+            {
+              "id": "lama sekali",
+              "en": "for a long time"
+            }
+          ],
+          "key": "one-39-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["kyouju", "shiji", "kenkyuu"],
+          "trains": "ni-shitagatte",
+          "meaning": {
+            "id": "Saya meneliti mengikuti arahan profesor.",
+            "en": "I do my research following the professor's instructions."
+          },
+          "before": "教授の指示",
+          "after": "研究します",
+          "choices": ["にしたがって", "にわたって", "にとって"],
+          "answer": 0,
+          "key": "one-51-l09"
         },
         {
           "kind": "drill",
@@ -525,14 +625,125 @@
         {
           "kind": "drill",
           "type": "L04",
+          "words": ["shoujiki"],
+          "meaning": {
+            "id": "jujur",
+            "en": "honest"
+          },
+          "choices": ["正直", "失礼", "こまかい"],
+          "answer": 0,
+          "key": "one-52-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sunao"],
+          "jp": "すなお",
+          "choices": [
+            {
+              "id": "polos, penurut",
+              "en": "obedient, candid"
+            },
+            {
+              "id": "mendasar, pokok",
+              "en": "basic, fundamental"
+            },
+            {
+              "id": "pemahaman",
+              "en": "understanding"
+            }
+          ],
+          "answer": 0,
+          "key": "one-63-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kihonteki"],
+          "jp": "きほんてき",
+          "choices": [
+            {
+              "id": "mendasar, pokok",
+              "en": "basic, fundamental"
+            },
+            {
+              "id": "polos, penurut",
+              "en": "obedient, candid"
+            },
+            {
+              "id": "menentang, berlawanan",
+              "en": "opposed"
+            }
+          ],
+          "answer": 0,
+          "key": "one-65-l02"
+        },
+        {
+          "key": "one-79-l05",
+          "kind": "match",
+          "words": ["dekita", "shoujiki", "hantai", "shitsurei"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
           "words": ["hantai"],
           "meaning": {
             "id": "menentang, berlawanan",
             "en": "opposed"
           },
-          "choices": ["反対", "正直", "皆"],
+          "choices": ["反対", "きほんてき", "理解"],
           "answer": 0,
-          "key": "one-53-l04"
+          "key": "one-82-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["erai", "person", "kind-na"],
+          "trains": "towa-kagiranai",
+          "meaning": {
+            "id": "Orang berkedudukan tinggi belum tentu baik hati.",
+            "en": "Important people aren't always kind."
+          },
+          "tokens": ["偉い", "人", "が", "親切", "とはかぎりません"],
+          "distractors": ["理解"],
+          "key": "one-67-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sunao"],
+          "meaning": {
+            "id": "polos, penurut",
+            "en": "obedient, candid"
+          },
+          "choices": ["すなお", "きほんてき", "理解"],
+          "answer": 0,
+          "key": "one-64-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kare", "friend", "family"],
+          "trains": "to-iu-yori",
+          "meaning": {
+            "id": "Dia lebih tepatnya keluarga, bukan teman.",
+            "en": "He's more family than a friend."
+          },
+          "tokens": ["彼", "は", "友達", "というより", "かぞく", "です"],
+          "distractors": ["理解"],
+          "key": "one-69-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kihonteki"],
+          "meaning": {
+            "id": "mendasar, pokok",
+            "en": "basic, fundamental"
+          },
+          "choices": ["きほんてき", "すなお", "反対"],
+          "answer": 0,
+          "key": "one-66-l04"
         },
         {
           "kind": "drill",
@@ -550,203 +761,29 @@
               "en": "understanding"
             }
           ],
-          "key": "one-41-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["minna"],
-          "meaning": {
-            "id": "semua orang",
-            "en": "everyone"
-          },
-          "choices": ["皆", "反対", "京ことば"],
-          "answer": 0,
-          "key": "one-57-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["expensive", "delicious"],
-          "trains": "kara-to-itte",
-          "jp": "高いからといっておいしいわけではありません",
-          "meaning": {
-            "id": "Hanya karena mahal, bukan berarti enak.",
-            "en": "Just because it's expensive doesn't mean it's good."
-          },
-          "decoys": [
-            {
-              "id": "sepuluh tahun",
-              "en": "ten years"
-            }
-          ],
-          "key": "one-39-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["erai", "person", "kind-na"],
-          "trains": "towa-kagiranai",
-          "meaning": {
-            "id": "Orang berkedudukan tinggi belum tentu baik hati.",
-            "en": "Important people aren't always kind."
-          },
-          "tokens": ["偉い", "人", "が", "親切", "とはかぎりません"],
-          "distractors": ["理解"],
-          "key": "one-67-l06"
-        },
-        {
-          "key": "one-79-l05",
-          "kind": "match",
-          "words": ["dekita", "shoujiki", "hantai", "kyoukotoba"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kare", "friend", "family"],
-          "trains": "to-iu-yori",
-          "jp": "彼は友達というよりかぞくです",
-          "meaning": {
-            "id": "Dia lebih tepatnya keluarga, bukan teman.",
-            "en": "He's more family than a friend."
-          },
-          "decoys": [
-            {
-              "id": "pemahaman",
-              "en": "understanding"
-            }
-          ],
           "key": "one-68-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kyoukotoba"],
-          "jp": "京ことば",
+          "words": ["minna"],
+          "jp": "皆",
           "choices": [
-            {
-              "id": "dialek Kyoto",
-              "en": "Kyoto dialect"
-            },
-            {
-              "id": "menentang, berlawanan",
-              "en": "opposed"
-            },
             {
               "id": "semua orang",
               "en": "everyone"
+            },
+            {
+              "id": "mendasar, pokok",
+              "en": "basic, fundamental"
+            },
+            {
+              "id": "pemahaman",
+              "en": "understanding"
             }
           ],
           "answer": 0,
           "key": "one-81-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["expensive", "thing-n", "good"],
-          "trains": "towa-kagiranai",
-          "jp": "高い物が良いとはかぎりません",
-          "meaning": {
-            "id": "Barang mahal belum tentu bagus.",
-            "en": "Expensive things aren't always good."
-          },
-          "decoys": [
-            {
-              "id": "sepuluh tahun",
-              "en": "ten years"
-            }
-          ],
-          "key": "one-70-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shoujiki"],
-          "meaning": {
-            "id": "jujur",
-            "en": "honest"
-          },
-          "choices": ["正直", "反対", "偉い"],
-          "answer": 0,
-          "key": "one-82-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["bubuzuke"],
-          "jp": "ぶぶづけ",
-          "choices": [
-            {
-              "id": "nasi siram teh ala Kyoto",
-              "en": "Kyoto rice in tea"
-            },
-            {
-              "id": "menentang, berlawanan",
-              "en": "opposed"
-            },
-            {
-              "id": "jujur",
-              "en": "honest"
-            }
-          ],
-          "answer": 0,
-          "key": "one-83-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hantai"],
-          "jp": "反対",
-          "choices": [
-            {
-              "id": "menentang, berlawanan",
-              "en": "opposed"
-            },
-            {
-              "id": "jujur",
-              "en": "honest"
-            },
-            {
-              "id": "semua orang",
-              "en": "everyone"
-            }
-          ],
-          "answer": 0,
-          "key": "one-86-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["erai"],
-          "meaning": {
-            "id": "hebat, berkedudukan tinggi",
-            "en": "important, great"
-          },
-          "choices": ["偉い", "反対", "理解"],
-          "answer": 0,
-          "key": "one-87-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["rikai"],
-          "jp": "理解",
-          "choices": [
-            {
-              "id": "pemahaman",
-              "en": "understanding"
-            },
-            {
-              "id": "menentang, berlawanan",
-              "en": "opposed"
-            },
-            {
-              "id": "jujur",
-              "en": "honest"
-            }
-          ],
-          "answer": 0,
-          "key": "one-88-l02"
         }
       ],
       "sessions": [
@@ -766,7 +803,7 @@
                 {
                   "pattern": "kara-to-itte",
                   "words": ["rikai", "dekita", "hanaseru"],
-                  "jp": "理解出来たからといって話せるわけではありません",
+                  "jp": "理解できたからといって話せるわけではありません",
                   "meaning": {
                     "id": "Hanya karena sudah paham, bukan berarti bisa bicara.",
                     "en": "Just because you understand doesn't mean you can speak."
@@ -791,52 +828,56 @@
           "exercises": [
             "one-01-l03",
             "one-03-l05",
-            "one-13-l02",
-            "one-12-l03",
+            "one-04-l04",
+            "one-19-l02",
             "s3-write-2",
+            "one-12-l09",
             "one-02-l04",
-            "one-11-l09",
-            "one-18-l02",
-            "one-05-l06",
-            "one-16-l09",
-            "one-22-l03"
+            "one-06-l06",
+            "one-08-l03",
+            "one-22-l09",
+            "one-24-l02"
           ]
         },
         {
           "cards": [
             {
-              "words": ["shoujiki", "hantai"]
+              "words": ["shoujiki", "hantai", "shitsurei"]
             }
           ],
           "exercises": [
+            "one-34-l03",
+            "one-35-l02",
             "one-36-l03",
-            "one-37-l02",
             "s3-match-1",
-            "one-55-l04",
             "s3-write-3",
             "one-38-l06",
-            "s3-read",
+            "one-37-l04",
+            "one-39-l06j",
+            "one-51-l09",
             "one-40-l06",
-            "one-53-l04",
-            "one-41-l06j",
-            "one-57-l04",
-            "one-39-l06j"
+            "one-52-l04",
+            "s3-read"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["sunao", "kihonteki"]
+            }
+          ],
           "exercises": [
+            "one-63-l03",
+            "one-65-l02",
+            "one-79-l05",
+            "one-82-l04",
             "s3-write-1",
             "one-67-l06",
-            "one-79-l05",
+            "one-64-l04",
+            "one-69-l06",
+            "one-66-l04",
             "one-68-l06j",
-            "one-81-l03",
-            "one-70-l06j",
-            "one-82-l04",
-            "one-83-l02",
-            "one-86-l03",
-            "one-87-l04",
-            "one-88-l02"
+            "one-81-l03"
           ]
         }
       ]
@@ -852,7 +893,10 @@
           "words": ["fushimiinari", "torii", "kitsune"]
         },
         {
-          "words": ["machigaeta"]
+          "words": ["machigaeta", "negai"]
+        },
+        {
+          "words": ["daitai", "yahari"]
         },
         {
           "pattern": "ni-chigainai",
@@ -944,12 +988,12 @@
               "en": "fox"
             },
             {
-              "id": "menentang, berlawanan",
-              "en": "opposed"
+              "id": "mendasar, pokok",
+              "en": "basic, fundamental"
             }
           ],
           "answer": 0,
-          "key": "two-117-l03"
+          "key": "two-105-l03"
         },
         {
           "kind": "drill",
@@ -966,12 +1010,12 @@
               "en": "fox"
             },
             {
-              "id": "nasi siram teh ala Kyoto",
-              "en": "Kyoto rice in tea"
+              "id": "menentang, berlawanan",
+              "en": "opposed"
             }
           ],
           "answer": 0,
-          "key": "two-119-l02"
+          "key": "two-107-l02"
         },
         {
           "kind": "drill",
@@ -993,10 +1037,10 @@
             }
           ],
           "answer": 0,
-          "key": "two-121-l03"
+          "key": "two-109-l03"
         },
         {
-          "key": "two-123-l05",
+          "key": "two-111-l05",
           "kind": "match",
           "words": ["fushimiinari", "torii", "kitsune"]
         },
@@ -1008,31 +1052,31 @@
             "id": "Fushimi Inari",
             "en": "Fushimi Inari"
           },
-          "choices": ["ふしみいなり", "きつね", "反対"],
+          "choices": ["ふしみいなり", "きつね", "きほんてき"],
           "answer": 0,
-          "key": "two-118-l04"
+          "key": "two-106-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shoujiki"],
-          "jp": "正直",
+          "words": ["rikai"],
+          "jp": "理解",
           "choices": [
             {
-              "id": "jujur",
-              "en": "honest"
+              "id": "pemahaman",
+              "en": "understanding"
             },
             {
               "id": "rubah",
               "en": "fox"
             },
             {
-              "id": "menentang, berlawanan",
-              "en": "opposed"
+              "id": "gerbang torii",
+              "en": "torii gate"
             }
           ],
           "answer": 0,
-          "key": "two-134-l02"
+          "key": "two-122-l02"
         },
         {
           "kind": "drill",
@@ -1042,140 +1086,9 @@
             "id": "gerbang torii",
             "en": "torii gate"
           },
-          "choices": ["鳥居", "きつね", "ぶぶづけ"],
+          "choices": ["鳥居", "きつね", "反対"],
           "answer": 0,
-          "key": "two-120-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["expensive", "thing-n", "good"],
-          "trains": "towa-kagiranai",
-          "meaning": {
-            "id": "Barang mahal belum tentu bagus.",
-            "en": "Expensive things aren't always good."
-          },
-          "tokens": ["高い", "物", "が", "良い", "とはかぎりません"],
-          "distractors": ["出来た"],
-          "key": "two-128-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kitsune"],
-          "meaning": {
-            "id": "rubah",
-            "en": "fox"
-          },
-          "choices": ["きつね", "鳥居", "ふしみいなり"],
-          "answer": 0,
-          "key": "two-122-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["erai"],
-          "jp": "偉い",
-          "choices": [
-            {
-              "id": "hebat, berkedudukan tinggi",
-              "en": "important, great"
-            },
-            {
-              "id": "rubah",
-              "en": "fox"
-            },
-            {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
-            }
-          ],
-          "answer": 0,
-          "key": "two-129-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["family", "kyoto", "live-te-imasu"],
-          "trains": "to-tomo-ni",
-          "meaning": {
-            "id": "Saya tinggal di Kyoto bersama keluarga.",
-            "en": "I live in Kyoto with my family."
-          },
-          "tokens": ["かぞく", "とともに", "京都", "に", "住んでいます"],
-          "distractors": ["正直"],
-          "key": "two-132-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bubuzuke"],
-          "meaning": {
-            "id": "nasi siram teh ala Kyoto",
-            "en": "Kyoto rice in tea"
-          },
-          "choices": ["ぶぶづけ", "きつね", "鳥居"],
-          "answer": 0,
-          "key": "two-162-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["torii"],
-          "jp": "鳥居",
-          "choices": [
-            {
-              "id": "gerbang torii",
-              "en": "torii gate"
-            },
-            {
-              "id": "rubah",
-              "en": "fox"
-            },
-            {
-              "id": "nasi siram teh ala Kyoto",
-              "en": "Kyoto rice in tea"
-            }
-          ],
-          "answer": 0,
-          "key": "two-179-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["jidai"],
-          "meaning": {
-            "id": "zaman",
-            "en": "era"
-          },
-          "choices": ["時代", "きつね", "ふしみいなり"],
-          "answer": 0,
-          "key": "two-164-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kitsune", "picture-n", "shrine"],
-          "trains": "ni-chigainai",
-          "meaning": {
-            "id": "Ada gambar rubah, jadi pasti ini kuil Shinto.",
-            "en": "There's a fox picture, so it must be a shrine."
-          },
-          "tokens": ["きつね", "の", "絵", "があるから", "神社", "にちがいありません"],
-          "distractors": ["ふしみいなり"],
-          "key": "two-151-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kankyou"],
-          "meaning": {
-            "id": "lingkungan",
-            "en": "environment"
-          },
-          "choices": ["かんきょう", "きつね", "理解"],
-          "answer": 0,
-          "key": "two-166-l04"
+          "key": "two-108-l04"
         },
         {
           "kind": "drill",
@@ -1187,20 +1100,42 @@
             "en": "The town changes with the times."
           },
           "tokens": ["時代", "とともに", "町", "が", "変わります"],
-          "distractors": ["出来た"],
-          "key": "two-153-l06"
+          "distractors": ["正直"],
+          "key": "two-116-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kaihatsu"],
+          "words": ["kitsune"],
           "meaning": {
-            "id": "pengembangan",
-            "en": "development"
+            "id": "rubah",
+            "en": "fox"
           },
-          "choices": ["開発", "きつね", "ふしみいなり"],
+          "choices": ["きつね", "鳥居", "ふしみいなり"],
           "answer": 0,
-          "key": "two-168-l04"
+          "key": "two-110-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hantai"],
+          "jp": "反対",
+          "choices": [
+            {
+              "id": "menentang, berlawanan",
+              "en": "opposed"
+            },
+            {
+              "id": "rubah",
+              "en": "fox"
+            },
+            {
+              "id": "polos, penurut",
+              "en": "obedient, candid"
+            }
+          ],
+          "answer": 0,
+          "key": "two-117-l03"
         },
         {
           "kind": "drill",
@@ -1213,20 +1148,88 @@
           },
           "tokens": ["給料", "にくわえて", "こうつうひ", "も", "もらいます"],
           "distractors": ["鳥居"],
-          "key": "two-154-l06"
+          "key": "two-120-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["negai"],
+          "jp": "願い",
+          "choices": [
+            {
+              "id": "permohonan, doa",
+              "en": "wish, request"
+            },
+            {
+              "id": "rubah",
+              "en": "fox"
+            },
+            {
+              "id": "mendasar, pokok",
+              "en": "basic, fundamental"
+            }
+          ],
+          "answer": 0,
+          "key": "two-137-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shoujiki"],
+          "jp": "正直",
+          "choices": [
+            {
+              "id": "jujur",
+              "en": "honest"
+            },
+            {
+              "id": "permohonan, doa",
+              "en": "wish, request"
+            },
+            {
+              "id": "Fushimi Inari",
+              "en": "Fushimi Inari"
+            }
+          ],
+          "answer": 0,
+          "key": "two-139-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["minna"],
+          "meaning": {
+            "id": "semua orang",
+            "en": "everyone"
+          },
+          "choices": ["皆", "願い", "すなお"],
+          "answer": 0,
+          "key": "two-153-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["torii", "many", "fushimiinari"],
+          "words": ["kitsune", "picture-n", "shrine"],
           "trains": "ni-chigainai",
           "meaning": {
-            "id": "Banyak gerbang torii, jadi pasti ini Fushimi Inari.",
-            "en": "There are so many torii gates, so this must be Fushimi Inari."
+            "id": "Ada gambar rubah, jadi pasti ini kuil Shinto.",
+            "en": "There's a fox picture, so it must be a shrine."
           },
-          "tokens": ["鳥居", "が", "たくさん", "あるから", "ふしみいなり", "にちがいありません"],
-          "distractors": ["正直"],
-          "key": "two-181-l06"
+          "tokens": ["きつね", "の", "絵", "があるから", "神社", "にちがいありません"],
+          "distractors": ["ふしみいなり"],
+          "key": "two-142-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["negai"],
+          "meaning": {
+            "id": "permohonan, doa",
+            "en": "wish, request"
+          },
+          "choices": ["願い", "きつね", "きほんてき"],
+          "answer": 0,
+          "key": "two-138-l04"
         },
         {
           "kind": "drill",
@@ -1238,13 +1241,137 @@
             "en": "The environment changes along with development."
           },
           "tokens": ["開発", "とともに", "かんきょう", "が", "変わります"],
-          "distractors": ["出来た"],
-          "key": "two-183-l06"
+          "distractors": ["理解"],
+          "key": "two-144-l06"
         },
         {
-          "key": "two-193-l05",
+          "kind": "drill",
+          "type": "L04",
+          "words": ["erai"],
+          "meaning": {
+            "id": "hebat, berkedudukan tinggi",
+            "en": "important, great"
+          },
+          "choices": ["偉い", "願い", "鳥居"],
+          "answer": 0,
+          "key": "two-155-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kare", "friend", "family"],
+          "trains": "to-iu-yori",
+          "jp": "彼は友達というよりかぞくです",
+          "meaning": {
+            "id": "Dia lebih tepatnya keluarga, bukan teman.",
+            "en": "He's more family than a friend."
+          },
+          "decoys": [
+            {
+              "id": "Fushimi Inari",
+              "en": "Fushimi Inari"
+            }
+          ],
+          "key": "two-145-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["daitai"],
+          "jp": "大体",
+          "choices": [
+            {
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
+            },
+            {
+              "id": "permohonan, doa",
+              "en": "wish, request"
+            },
+            {
+              "id": "polos, penurut",
+              "en": "obedient, candid"
+            }
+          ],
+          "answer": 0,
+          "key": "two-164-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yahari"],
+          "jp": "やはり",
+          "choices": [
+            {
+              "id": "memang, ternyata juga",
+              "en": "as expected, after all"
+            },
+            {
+              "id": "tiga puluh menit",
+              "en": "thirty minutes"
+            },
+            {
+              "id": "sepanjang tahun",
+              "en": "all year round"
+            }
+          ],
+          "answer": 0,
+          "key": "two-166-l02"
+        },
+        {
+          "key": "two-180-l05",
           "kind": "match",
-          "words": ["torii", "kitsune", "machigaeta", "kyoukotoba"]
+          "words": ["torii", "kitsune", "machigaeta", "negai"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["gouriteki"],
+          "meaning": {
+            "id": "rasional, masuk akal",
+            "en": "rational"
+          },
+          "choices": ["ごうりてき", "大体", "きつね"],
+          "answer": 0,
+          "key": "two-183-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["torii", "many", "fushimiinari"],
+          "trains": "ni-chigainai",
+          "meaning": {
+            "id": "Banyak gerbang torii, jadi pasti ini Fushimi Inari.",
+            "en": "There are so many torii gates, so this must be Fushimi Inari."
+          },
+          "tokens": ["鳥居", "が", "たくさん", "あるから", "ふしみいなり", "にちがいありません"],
+          "distractors": ["やはり"],
+          "key": "two-168-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["rain", "wind", "strong-a"],
+          "trains": "ni-kuwaete",
+          "meaning": {
+            "id": "Selain hujan, anginnya juga kencang.",
+            "en": "On top of the rain, the wind is strong too."
+          },
+          "tokens": ["雨", "にくわえて", "風", "も", "強い", "です"],
+          "distractors": ["きつね"],
+          "key": "two-170-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["daitai"],
+          "meaning": {
+            "id": "kira-kira, umumnya",
+            "en": "mostly, roughly"
+          },
+          "choices": ["大体", "願い", "すなお"],
+          "answer": 0,
+          "key": "two-165-l04"
         },
         {
           "kind": "drill",
@@ -1258,123 +1385,45 @@
           },
           "decoys": [
             {
-              "id": "lama sekali",
-              "en": "for a long time"
-            }
-          ],
-          "key": "two-182-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kyuuryou"],
-          "meaning": {
-            "id": "gaji",
-            "en": "salary"
-          },
-          "choices": ["給料", "きつね", "ふしみいなり"],
-          "answer": 0,
-          "key": "two-196-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["jidai"],
-          "jp": "時代",
-          "choices": [
-            {
-              "id": "zaman",
-              "en": "era"
-            },
-            {
-              "id": "rubah",
-              "en": "fox"
-            },
-            {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
-            }
-          ],
-          "answer": 0,
-          "key": "two-197-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kankyou"],
-          "jp": "かんきょう",
-          "choices": [
-            {
-              "id": "lingkungan",
-              "en": "environment"
-            },
-            {
-              "id": "rubah",
-              "en": "fox"
-            },
-            {
               "id": "pemahaman",
               "en": "understanding"
             }
           ],
-          "answer": 0,
-          "key": "two-200-l03"
+          "key": "two-169-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["koutsuuhi"],
+          "words": ["yahari"],
           "meaning": {
-            "id": "ongkos transportasi",
-            "en": "travel costs"
+            "id": "memang, ternyata juga",
+            "en": "as expected, after all"
           },
-          "choices": ["こうつうひ", "きつね", "反対"],
+          "choices": ["やはり", "三十分", "一年中"],
           "answer": 0,
-          "key": "two-201-l04"
+          "key": "two-167-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["fushimiinari"],
-          "jp": "ふしみいなり",
+          "words": ["kyoukotoba"],
+          "jp": "京ことば",
           "choices": [
             {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
+              "id": "dialek Kyoto",
+              "en": "Kyoto dialect"
             },
             {
-              "id": "rubah",
-              "en": "fox"
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
             },
             {
-              "id": "menentang, berlawanan",
-              "en": "opposed"
+              "id": "mendasar, pokok",
+              "en": "basic, fundamental"
             }
           ],
           "answer": 0,
-          "key": "two-202-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["jidai"],
-          "jp": "時代",
-          "choices": [
-            {
-              "id": "zaman",
-              "en": "era"
-            },
-            {
-              "id": "rubah",
-              "en": "fox"
-            },
-            {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
-            }
-          ],
-          "answer": 0,
-          "key": "two-195-l03"
+          "key": "two-184-l02"
         }
       ],
       "sessions": [
@@ -1385,23 +1434,23 @@
             }
           ],
           "exercises": [
+            "two-105-l03",
+            "two-107-l02",
+            "two-109-l03",
+            "two-111-l05",
+            "two-106-l04",
+            "two-122-l02",
+            "two-108-l04",
+            "two-116-l06",
+            "two-110-l04",
             "two-117-l03",
-            "two-119-l02",
-            "two-121-l03",
-            "two-123-l05",
-            "two-118-l04",
-            "two-134-l02",
-            "two-120-l04",
-            "two-128-l06",
-            "two-122-l04",
-            "two-129-l03",
-            "two-132-l06"
+            "two-120-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["machigaeta"]
+              "words": ["machigaeta", "negai"]
             },
             {
               "pattern": "ni-chigainai",
@@ -1437,33 +1486,37 @@
             }
           ],
           "exercises": [
+            "two-137-l02",
             "s1-match-1",
-            "two-162-l04",
-            "two-179-l03",
-            "two-164-l04",
+            "two-139-l02",
+            "two-153-l04",
             "s1-write-1",
-            "two-151-l06",
-            "two-166-l04",
-            "two-153-l06",
+            "two-142-l06",
+            "two-138-l04",
+            "two-144-l06",
             "s1-write-2",
-            "two-168-l04",
-            "two-154-l06"
+            "two-155-l04",
+            "two-145-l06j"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["daitai", "yahari"]
+            }
+          ],
           "exercises": [
-            "two-181-l06",
+            "two-164-l03",
+            "two-166-l02",
+            "two-180-l05",
+            "two-183-l04",
+            "two-168-l06",
             "s1-write-3",
-            "two-183-l06",
-            "two-193-l05",
-            "two-182-l06j",
-            "two-196-l04",
-            "two-197-l02",
-            "two-200-l03",
-            "two-201-l04",
-            "two-202-l02",
-            "two-195-l03"
+            "two-170-l06",
+            "two-165-l04",
+            "two-169-l06j",
+            "two-167-l04",
+            "two-184-l02"
           ]
         }
       ]
@@ -1554,93 +1607,36 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kitsune"],
-          "jp": "きつね",
+          "words": ["shitsurei"],
+          "jp": "失礼",
           "choices": [
             {
-              "id": "rubah",
-              "en": "fox"
+              "id": "tidak sopan, permisi",
+              "en": "rudeness"
+            },
+            {
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
             },
             {
               "id": "gerbang torii",
               "en": "torii gate"
-            },
-            {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
             }
           ],
           "answer": 0,
-          "key": "three-233-l02"
+          "key": "three-209-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kare"],
+          "words": ["reigi"],
           "meaning": {
-            "id": "dia (laki-laki)",
-            "en": "he"
+            "id": "tata krama, sopan santun",
+            "en": "manners, etiquette"
           },
-          "choices": ["彼", "きつね", "ふしみいなり"],
+          "choices": ["れいぎ", "大体", "願い"],
           "answer": 0,
-          "key": "three-257-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["friend", "kenkyuu"],
-          "trains": "to-tomo-ni",
-          "meaning": {
-            "id": "Saya meneliti bersama teman.",
-            "en": "I do research together with friends."
-          },
-          "tokens": ["友達", "とともに", "研究", "をします"],
-          "distractors": ["正直"],
-          "key": "three-234-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kankyou"],
-          "jp": "かんきょう",
-          "choices": [
-            {
-              "id": "lingkungan",
-              "en": "environment"
-            },
-            {
-              "id": "rubah",
-              "en": "fox"
-            },
-            {
-              "id": "pemahaman",
-              "en": "understanding"
-            }
-          ],
-          "answer": 0,
-          "key": "three-236-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kaihatsu"],
-          "jp": "開発",
-          "choices": [
-            {
-              "id": "pengembangan",
-              "en": "development"
-            },
-            {
-              "id": "rubah",
-              "en": "fox"
-            },
-            {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
-            }
-          ],
-          "answer": 0,
-          "key": "three-232-l03"
+          "key": "three-233-l04"
         },
         {
           "kind": "drill",
@@ -1652,64 +1648,8 @@
             "en": "I ate a freshly made sweet."
           },
           "tokens": ["でき立て", "の", "和菓子", "を", "食べました"],
-          "distractors": ["ふしみいなり"],
-          "key": "three-237-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["dekitate"],
-          "meaning": {
-            "id": "baru jadi",
-            "en": "freshly made"
-          },
-          "choices": ["でき立て", "きつね", "理解"],
-          "answer": 0,
-          "key": "three-273-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kaihatsu"],
-          "jp": "開発",
-          "choices": [
-            {
-              "id": "pengembangan",
-              "en": "development"
-            },
-            {
-              "id": "rubah",
-              "en": "fox"
-            },
-            {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
-            }
-          ],
-          "answer": 0,
-          "key": "three-297-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kyuuryou"],
-          "jp": "給料",
-          "choices": [
-            {
-              "id": "gaji",
-              "en": "salary"
-            },
-            {
-              "id": "rubah",
-              "en": "fox"
-            },
-            {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
-            }
-          ],
-          "answer": 0,
-          "key": "three-295-l03"
+          "distractors": ["失礼"],
+          "key": "three-207-l06"
         },
         {
           "kind": "drill",
@@ -1722,19 +1662,145 @@
           },
           "tokens": ["やきたて", "の", "パン", "は", "おいしい", "です"],
           "distractors": ["正直"],
-          "key": "three-260-l06"
+          "key": "three-210-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sunao"],
+          "jp": "すなお",
+          "choices": [
+            {
+              "id": "polos, penurut",
+              "en": "obedient, candid"
+            },
+            {
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
+            },
+            {
+              "id": "Fushimi Inari",
+              "en": "Fushimi Inari"
+            }
+          ],
+          "answer": 0,
+          "key": "three-212-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kihonteki"],
+          "jp": "きほんてき",
+          "choices": [
+            {
+              "id": "mendasar, pokok",
+              "en": "basic, fundamental"
+            },
+            {
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
+            },
+            {
+              "id": "rubah",
+              "en": "fox"
+            }
+          ],
+          "answer": 0,
+          "key": "three-208-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kyouju", "shiji", "kenkyuu"],
+          "trains": "ni-shitagatte",
+          "meaning": {
+            "id": "Saya meneliti mengikuti arahan profesor.",
+            "en": "I do my research following the professor's instructions."
+          },
+          "tokens": ["教授", "の", "指示", "にしたがって", "研究", "します"],
+          "distractors": ["失礼"],
+          "key": "three-213-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kyouju"],
+          "words": ["nichijouteki"],
           "meaning": {
-            "id": "profesor",
-            "en": "professor"
+            "id": "sehari-hari",
+            "en": "everyday"
           },
-          "choices": ["教授", "きつね", "正直"],
+          "choices": ["にちじょうてき", "大体", "鳥居"],
           "answer": 0,
-          "key": "three-275-l04"
+          "key": "three-248-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["fushimiinari"],
+          "jp": "ふしみいなり",
+          "choices": [
+            {
+              "id": "Fushimi Inari",
+              "en": "Fushimi Inari"
+            },
+            {
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
+            },
+            {
+              "id": "rubah",
+              "en": "fox"
+            }
+          ],
+          "answer": 0,
+          "key": "three-265-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["torii"],
+          "jp": "鳥居",
+          "choices": [
+            {
+              "id": "gerbang torii",
+              "en": "torii gate"
+            },
+            {
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
+            },
+            {
+              "id": "polos, penurut",
+              "en": "obedient, candid"
+            }
+          ],
+          "answer": 0,
+          "key": "three-263-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["toretate", "vegetable", "buy-mashita"],
+          "trains": "tate",
+          "meaning": {
+            "id": "Saya membeli sayur yang baru dipetik.",
+            "en": "I bought freshly picked vegetables."
+          },
+          "tokens": ["とれたて", "の", "野菜", "を", "買いました"],
+          "distractors": ["失礼"],
+          "key": "three-235-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["bubuzuke"],
+          "meaning": {
+            "id": "nasi siram teh ala Kyoto",
+            "en": "Kyoto rice in tea"
+          },
+          "choices": ["ぶぶづけ", "大体", "願い"],
+          "answer": 0,
+          "key": "three-250-l04"
         },
         {
           "kind": "drill",
@@ -1752,76 +1818,16 @@
               "en": "understanding"
             }
           ],
-          "key": "three-261-l06j"
+          "key": "three-236-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["rikai"],
           "jp": "理解",
-          "choices": ["理解", "きつね", "鳥居"],
+          "choices": ["理解", "大体", "願い"],
           "answer": 0,
-          "key": "three-298-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kyouju", "shiji", "kenkyuu"],
-          "trains": "ni-shitagatte",
-          "meaning": {
-            "id": "Saya meneliti mengikuti arahan profesor.",
-            "en": "I do my research following the professor's instructions."
-          },
-          "tokens": ["教授", "の", "指示", "にしたがって", "研究", "します"],
-          "distractors": ["ふしみいなり"],
-          "key": "three-262-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shiji"],
-          "meaning": {
-            "id": "arahan, instruksi",
-            "en": "instructions"
-          },
-          "choices": ["指示", "きつね", "ふしみいなり"],
-          "answer": 0,
-          "key": "three-277-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["toretate", "vegetable", "buy-mashita"],
-          "trains": "tate",
-          "meaning": {
-            "id": "Saya membeli sayur yang baru dipetik.",
-            "en": "I bought freshly picked vegetables."
-          },
-          "tokens": ["とれたて", "の", "野菜", "を", "買いました"],
-          "distractors": ["ふしみいなり"],
-          "key": "three-263-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["koutsuuhi"],
-          "jp": "こうつうひ",
-          "choices": [
-            {
-              "id": "ongkos transportasi",
-              "en": "travel costs"
-            },
-            {
-              "id": "rubah",
-              "en": "fox"
-            },
-            {
-              "id": "menentang, berlawanan",
-              "en": "opposed"
-            }
-          ],
-          "answer": 0,
-          "key": "three-299-l03"
+          "key": "three-266-l02j"
         },
         {
           "kind": "drill",
@@ -1834,42 +1840,19 @@
           },
           "tokens": ["説明書", "の", "方法", "にしたがって", "作りました"],
           "distractors": ["理解"],
-          "key": "three-301-l06"
+          "key": "three-237-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["dekitate", "chair", "pretty"],
-          "trains": "tate",
+          "type": "L04",
+          "words": ["sahou"],
           "meaning": {
-            "id": "Kursi yang baru jadi itu bagus.",
-            "en": "The freshly made chair looks lovely."
+            "id": "etika, adab",
+            "en": "etiquette"
           },
-          "tokens": ["でき立て", "の", "いす", "は", "きれい", "です"],
-          "distractors": ["ふしみいなり"],
-          "key": "three-302-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kyuuryou"],
-          "jp": "給料",
-          "choices": [
-            {
-              "id": "gaji",
-              "en": "salary"
-            },
-            {
-              "id": "rubah",
-              "en": "fox"
-            },
-            {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
-            }
-          ],
+          "choices": ["作法", "大体", "鳥居"],
           "answer": 0,
-          "key": "three-316-l02"
+          "key": "three-252-l04"
         },
         {
           "kind": "drill",
@@ -1881,20 +1864,30 @@
             "en": "There's a half-made origami on the desk."
           },
           "tokens": ["作りかけ", "の", "折り紙", "が", "つくえ", "にあります"],
-          "distractors": ["ふしみいなり"],
-          "key": "three-303-l06"
+          "distractors": ["失礼"],
+          "key": "three-238-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["houhou"],
-          "meaning": {
-            "id": "cara, metode",
-            "en": "method"
-          },
-          "choices": ["方法", "きつね", "正直"],
+          "type": "L03",
+          "words": ["negai"],
+          "jp": "願い",
+          "choices": [
+            {
+              "id": "permohonan, doa",
+              "en": "wish, request"
+            },
+            {
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
+            },
+            {
+              "id": "Fushimi Inari",
+              "en": "Fushimi Inari"
+            }
+          ],
           "answer": 0,
-          "key": "three-315-l04"
+          "key": "three-267-l03"
         },
         {
           "kind": "drill",
@@ -1906,65 +1899,139 @@
             "en": "I read my half-finished book on the train."
           },
           "tokens": ["読みかけ", "の", "本", "を", "電車", "で", "読みます"],
-          "distractors": ["鳥居"],
+          "distractors": ["すなお"],
           "alternatives": [["電車", "で", "読みかけ", "の", "本", "を", "読みます"]],
-          "key": "three-304-l06"
+          "key": "three-276-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["origami"],
+          "type": "L06",
+          "words": ["shokunin", "paper", "tsukaikiru"],
+          "trains": "kiru",
           "meaning": {
-            "id": "origami",
-            "en": "origami"
+            "id": "Katanya perajin memakai kertasnya sampai habis.",
+            "en": "I hear craftspeople use up every bit of the paper."
           },
-          "choices": ["折り紙", "きつね", "反対"],
-          "answer": 0,
-          "key": "three-319-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kare"],
-          "jp": "彼",
-          "choices": [
-            {
-              "id": "dia (laki-laki)",
-              "en": "he"
-            },
-            {
-              "id": "rubah",
-              "en": "fox"
-            },
-            {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
-            }
-          ],
-          "answer": 0,
-          "key": "three-314-l03"
+          "tokens": ["職人", "は", "紙", "を", "使い切る", "そうです"],
+          "distractors": ["すなお"],
+          "key": "three-277-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["koutsuuhi"],
-          "jp": "こうつうひ",
+          "words": ["kitsune"],
+          "jp": "きつね",
           "choices": [
-            {
-              "id": "ongkos transportasi",
-              "en": "travel costs"
-            },
             {
               "id": "rubah",
               "en": "fox"
             },
             {
-              "id": "menentang, berlawanan",
-              "en": "opposed"
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
+            },
+            {
+              "id": "permohonan, doa",
+              "en": "wish, request"
             }
           ],
           "answer": 0,
-          "key": "three-320-l02"
+          "key": "three-291-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["saigo", "hashirikiru"],
+          "trains": "kiru",
+          "meaning": {
+            "id": "Saya berniat berlari sampai akhir.",
+            "en": "I plan to run all the way to the end."
+          },
+          "tokens": ["最後", "まで", "走り切る", "つもりです"],
+          "distractors": ["反対"],
+          "key": "three-278-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kigaru"],
+          "meaning": {
+            "id": "santai, tanpa sungkan",
+            "en": "carefree, casual"
+          },
+          "choices": ["気軽", "大体", "きつね"],
+          "answer": 0,
+          "key": "three-290-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tabekake", "wagashi", "cat", "eat-mashita"],
+          "trains": "kake",
+          "meaning": {
+            "id": "Kucing memakan kue Jepang yang setengah dimakan.",
+            "en": "The cat ate my half-eaten sweet."
+          },
+          "tokens": ["食べかけ", "の", "和菓子", "を", "ねこ", "が", "食べました"],
+          "distractors": ["すなお"],
+          "alternatives": [["ねこ", "が", "食べかけ", "の", "和菓子", "を", "食べました"]],
+          "key": "three-279-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["taido"],
+          "meaning": {
+            "id": "sikap",
+            "en": "attitude"
+          },
+          "choices": ["たいど", "大体", "鳥居"],
+          "answer": 0,
+          "key": "three-293-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yahari"],
+          "jp": "やはり",
+          "choices": [
+            {
+              "id": "memang, ternyata juga",
+              "en": "as expected, after all"
+            },
+            {
+              "id": "tiga puluh menit",
+              "en": "thirty minutes"
+            },
+            {
+              "id": "sepanjang tahun",
+              "en": "all year round"
+            }
+          ],
+          "answer": 0,
+          "key": "three-289-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["reigi"],
+          "jp": "れいぎ",
+          "choices": [
+            {
+              "id": "tata krama, sopan santun",
+              "en": "manners, etiquette"
+            },
+            {
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
+            },
+            {
+              "id": "permohonan, doa",
+              "en": "wish, request"
+            }
+          ],
+          "answer": 0,
+          "key": "three-294-l02"
         }
       ],
       "sessions": [
@@ -1983,15 +2050,16 @@
           "exercises": [
             "s3-carrier-解",
             "s3-match-1-2",
-            "three-233-l02",
-            "three-257-l04",
+            "three-209-l02",
+            "three-233-l04",
             "s3-write-a",
+            "three-207-l06",
             "s3-carrier-正",
             "s3-write-b",
-            "three-234-l06",
-            "three-236-l02",
-            "three-232-l03",
-            "three-237-l06"
+            "three-210-l06",
+            "three-212-l02",
+            "three-208-l03",
+            "three-213-l06"
           ]
         },
         {
@@ -2005,32 +2073,32 @@
           ],
           "exercises": [
             "s3-carrier-反",
-            "three-273-l04",
-            "three-297-l02",
-            "three-295-l03",
-            "three-260-l06",
-            "three-275-l04",
-            "three-261-l06j",
-            "three-298-l02j",
-            "three-262-l06",
-            "three-277-l04",
-            "three-263-l06",
-            "three-299-l03"
+            "three-248-l04",
+            "three-265-l02",
+            "three-263-l03",
+            "three-235-l06",
+            "three-250-l04",
+            "three-236-l06j",
+            "three-266-l02j",
+            "three-237-l06",
+            "three-252-l04",
+            "three-238-l06",
+            "three-267-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-301-l06",
+            "three-276-l06",
             "s3-carrier-史",
-            "three-302-l06",
-            "three-316-l02",
-            "three-303-l06",
-            "three-315-l04",
-            "three-304-l06",
-            "three-319-l04",
-            "three-314-l03",
-            "three-320-l02"
+            "three-277-l06",
+            "three-291-l02",
+            "three-278-l06",
+            "three-290-l04",
+            "three-279-l06",
+            "three-293-l04",
+            "three-289-l03",
+            "three-294-l02"
           ]
         }
       ]
@@ -2049,44 +2117,15 @@
           "lines": [
             {
               "pattern": "kara-to-itte",
-              "words": ["rikai", "dekita", "hanaseru"],
-              "jp": "理解出来たからといって話せるわけではありません",
+              "words": ["expensive", "delicious"],
+              "jp": "高いからといっておいしいわけではありません",
               "meaning": {
-                "id": "Hanya karena sudah paham, bukan berarti bisa bicara.",
-                "en": "Just because you understand doesn't mean you can speak."
-              }
-            },
-            {
-              "pattern": "ni-chigainai",
-              "words": ["torii", "many", "fushimiinari"],
-              "jp": "鳥居がたくさんあるからふしみいなりにちがいありません",
-              "meaning": {
-                "id": "Banyak gerbang torii, jadi pasti ini Fushimi Inari.",
-                "en": "There are so many torii gates, so this must be Fushimi Inari."
+                "id": "Hanya karena mahal, bukan berarti enak.",
+                "en": "Just because it's expensive doesn't mean it's good."
               }
             }
           ],
           "choices": [
-            [
-              {
-                "pattern": "kara-to-itte",
-                "words": ["rikai", "dekita", "hanaseru"],
-                "jp": "理解出来たからといって話せるわけではありません",
-                "meaning": {
-                  "id": "Hanya karena sudah paham, bukan berarti bisa bicara.",
-                  "en": "Just because you understand doesn't mean you can speak."
-                }
-              },
-              {
-                "pattern": "ni-chigainai",
-                "words": ["torii", "many", "fushimiinari"],
-                "jp": "鳥居がたくさんあるからふしみいなりにちがいありません",
-                "meaning": {
-                  "id": "Banyak gerbang torii, jadi pasti ini Fushimi Inari.",
-                  "en": "There are so many torii gates, so this must be Fushimi Inari."
-                }
-              }
-            ],
             [
               {
                 "pattern": "kara-to-itte",
@@ -2096,14 +2135,16 @@
                   "id": "Hanya karena mahal, bukan berarti enak.",
                   "en": "Just because it's expensive doesn't mean it's good."
                 }
-              },
+              }
+            ],
+            [
               {
-                "pattern": "ni-chigainai",
-                "words": ["torii", "many", "fushimiinari"],
-                "jp": "鳥居がたくさんあるからふしみいなりにちがいありません",
+                "pattern": "kara-to-itte",
+                "words": ["rikai", "dekita", "hanaseru"],
+                "jp": "理解できたからといって話せるわけではありません",
                 "meaning": {
-                  "id": "Banyak gerbang torii, jadi pasti ini Fushimi Inari.",
-                  "en": "There are so many torii gates, so this must be Fushimi Inari."
+                  "id": "Hanya karena sudah paham, bukan berarti bisa bicara.",
+                  "en": "Just because you understand doesn't mean you can speak."
                 }
               }
             ],
@@ -2115,15 +2156,6 @@
                 "meaning": {
                   "id": "Jujur bukan berarti semua hal harus diucapkan.",
                   "en": "Just because you're honest doesn't mean you say everything."
-                }
-              },
-              {
-                "pattern": "kara-to-itte",
-                "words": ["rikai", "dekita", "hanaseru"],
-                "jp": "理解出来たからといって話せるわけではありません",
-                "meaning": {
-                  "id": "Hanya karena sudah paham, bukan berarti bisa bicara.",
-                  "en": "Just because you understand doesn't mean you can speak."
                 }
               }
             ]
@@ -2138,9 +2170,9 @@
             "en": "Say: just because you understand doesn't mean you can speak."
           },
           "accept": [
-            "^(?:りかい|理解)(?:できた|出来た)からといって(?:はなせる|話せる)わけではありません$"
+            "^(?:りかい|理解)(?:できた)からといって(?:はなせる|話せる)わけではありません$"
           ],
-          "example": "理解出来たからといって話せるわけではありません",
+          "example": "理解できたからといって話せるわけではありません",
           "words": ["rikai", "dekita", "hanaseru"]
         },
         {
@@ -2160,15 +2192,6 @@
           "kind": "read",
           "lines": [
             {
-              "pattern": "ni-chigainai",
-              "words": ["kitsune", "picture-n", "shrine"],
-              "jp": "きつねの絵があるから神社にちがいありません",
-              "meaning": {
-                "id": "Ada gambar rubah, jadi pasti ini kuil Shinto.",
-                "en": "There's a fox picture, so it must be a shrine."
-              }
-            },
-            {
               "pattern": "kara-to-itte",
               "words": ["expensive", "delicious"],
               "jp": "高いからといっておいしいわけではありません",
@@ -2181,15 +2204,6 @@
           "choices": [
             [
               {
-                "pattern": "ni-chigainai",
-                "words": ["kitsune", "picture-n", "shrine"],
-                "jp": "きつねの絵があるから神社にちがいありません",
-                "meaning": {
-                  "id": "Ada gambar rubah, jadi pasti ini kuil Shinto.",
-                  "en": "There's a fox picture, so it must be a shrine."
-                }
-              },
-              {
                 "pattern": "kara-to-itte",
                 "words": ["expensive", "delicious"],
                 "jp": "高いからといっておいしいわけではありません",
@@ -2201,18 +2215,9 @@
             ],
             [
               {
-                "pattern": "ni-chigainai",
-                "words": ["torii", "many", "fushimiinari"],
-                "jp": "鳥居がたくさんあるからふしみいなりにちがいありません",
-                "meaning": {
-                  "id": "Banyak gerbang torii, jadi pasti ini Fushimi Inari.",
-                  "en": "There are so many torii gates, so this must be Fushimi Inari."
-                }
-              },
-              {
                 "pattern": "kara-to-itte",
                 "words": ["rikai", "dekita", "hanaseru"],
-                "jp": "理解出来たからといって話せるわけではありません",
+                "jp": "理解できたからといって話せるわけではありません",
                 "meaning": {
                   "id": "Hanya karena sudah paham, bukan berarti bisa bicara.",
                   "en": "Just because you understand doesn't mean you can speak."
@@ -2220,15 +2225,6 @@
               }
             ],
             [
-              {
-                "pattern": "ni-chigainai",
-                "words": ["kitsune", "picture-n", "shrine"],
-                "jp": "きつねの絵があるから神社にちがいありません",
-                "meaning": {
-                  "id": "Ada gambar rubah, jadi pasti ini kuil Shinto.",
-                  "en": "There's a fox picture, so it must be a shrine."
-                }
-              },
               {
                 "pattern": "kara-to-itte",
                 "words": ["shoujiki", "what", "say-v"],
@@ -2268,125 +2264,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["fushimiinari", "torii", "kitsune", "machigaeta"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shokunin", "kami-hair", "tsukaikiru"],
-          "trains": "kiru",
-          "meaning": {
-            "id": "Katanya perajin memakai kertasnya sampai habis.",
-            "en": "I hear craftspeople use up every bit of the paper."
-          },
-          "tokens": ["職人", "は", "かみ", "を", "使い切る", "そうです"],
-          "distractors": ["理解"],
-          "key": "four-348-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["dekitate"],
-          "jp": "でき立て",
-          "choices": [
-            {
-              "id": "baru jadi",
-              "en": "freshly made"
-            },
-            {
-              "id": "rubah",
-              "en": "fox"
-            },
-            {
-              "id": "pemahaman",
-              "en": "understanding"
-            }
-          ],
-          "answer": 0,
-          "key": "four-350-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shokunin"],
-          "meaning": {
-            "id": "perajin",
-            "en": "craftsperson"
-          },
-          "choices": ["職人", "きつね", "鳥居"],
-          "answer": 0,
-          "key": "four-374-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["saigo", "hashirikiru"],
-          "trains": "kiru",
-          "meaning": {
-            "id": "Saya berniat berlari sampai akhir.",
-            "en": "I plan to run all the way to the end."
-          },
-          "tokens": ["最後", "まで", "走り切る", "つもりです"],
-          "distractors": ["反対"],
-          "key": "four-351-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["dekitate"],
-          "jp": "でき立て",
-          "choices": [
-            {
-              "id": "baru jadi",
-              "en": "freshly made"
-            },
-            {
-              "id": "rubah",
-              "en": "fox"
-            },
-            {
-              "id": "pemahaman",
-              "en": "understanding"
-            }
-          ],
-          "answer": 0,
-          "key": "four-349-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kyouju"],
-          "jp": "教授",
-          "choices": [
-            {
-              "id": "profesor",
-              "en": "professor"
-            },
-            {
-              "id": "rubah",
-              "en": "fox"
-            },
-            {
-              "id": "jujur",
-              "en": "honest"
-            }
-          ],
-          "answer": 0,
-          "key": "four-353-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tabekake", "wagashi", "cat", "eat-mashita"],
-          "trains": "kake",
-          "meaning": {
-            "id": "Kucing memakan kue Jepang yang setengah dimakan.",
-            "en": "The cat ate my half-eaten sweet."
-          },
-          "tokens": ["食べかけ", "の", "和菓子", "を", "ねこ", "が", "食べました"],
-          "distractors": ["鳥居"],
-          "alternatives": [["ねこ", "が", "食べかけ", "の", "和菓子", "を", "食べました"]],
-          "key": "four-354-l06"
+          "words": ["shitsurei", "sunao", "kihonteki", "negai", "daitai", "yahari"]
         },
         {
           "kind": "drill",
@@ -2400,66 +2278,63 @@
           "tokens": ["一日", "で", "本", "を", "読み切る", "つもりです"],
           "distractors": ["正直"],
           "alternatives": [["本", "を", "一日", "で", "読み切る", "つもりです"]],
-          "key": "four-377-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yomikiru"],
-          "meaning": {
-            "id": "membaca sampai habis",
-            "en": "read to the end"
-          },
-          "choices": ["読み切る", "変わる", "使い切る"],
-          "answer": 0,
-          "key": "four-378-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tsukurikake", "chair", "narande-imasu"],
-          "trains": "kake",
-          "meaning": {
-            "id": "Kursi setengah jadi berjajar.",
-            "en": "Half-made chairs are lined up."
-          },
-          "tokens": ["作りかけ", "の", "いす", "が", "ならんでいます"],
-          "distractors": ["反対"],
-          "key": "four-379-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["intaanetto"],
-          "meaning": {
-            "id": "internet",
-            "en": "internet"
-          },
-          "choices": ["インターネット", "きつね", "ふしみいなり"],
-          "answer": 0,
-          "key": "four-380-l04"
+          "key": "four-316-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shiji"],
-          "jp": "指示",
+          "words": ["daitai"],
+          "jp": "大体",
           "choices": [
             {
-              "id": "arahan, instruksi",
-              "en": "instructions"
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
+            },
+            {
+              "id": "permohonan, doa",
+              "en": "wish, request"
+            },
+            {
+              "id": "polos, penurut",
+              "en": "obedient, candid"
+            }
+          ],
+          "answer": 0,
+          "key": "four-318-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tekisetsu"],
+          "meaning": {
+            "id": "tepat, sesuai",
+            "en": "appropriate"
+          },
+          "choices": ["てきせつ", "大体", "鳥居"],
+          "answer": 0,
+          "key": "four-342-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["erai"],
+          "jp": "偉い",
+          "choices": [
+            {
+              "id": "hebat, berkedudukan tinggi",
+              "en": "important, great"
+            },
+            {
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
             },
             {
               "id": "rubah",
               "en": "fox"
-            },
-            {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
             }
           ],
           "answer": 0,
-          "key": "four-396-l02"
+          "key": "four-317-l03"
         },
         {
           "kind": "drill",
@@ -2472,41 +2347,170 @@
           },
           "tokens": ["アルバイト", "をとおして", "いろいろ", "な", "経験", "をしました"],
           "distractors": ["正直"],
-          "key": "four-381-l06"
+          "key": "four-319-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kekka"],
-          "meaning": {
-            "id": "hasil",
-            "en": "result"
-          },
-          "choices": ["けっか", "きつね", "理解"],
+          "type": "L02",
+          "words": ["nichijouteki"],
+          "jp": "にちじょうてき",
+          "choices": [
+            {
+              "id": "sehari-hari",
+              "en": "everyday"
+            },
+            {
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
+            },
+            {
+              "id": "gerbang torii",
+              "en": "torii gate"
+            }
+          ],
           "answer": 0,
-          "key": "four-382-l04"
+          "key": "four-321-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kyouju"],
-          "jp": "教授",
+          "words": ["gouriteki"],
+          "jp": "ごうりてき",
           "choices": [
             {
-              "id": "profesor",
-              "en": "professor"
+              "id": "rasional, masuk akal",
+              "en": "rational"
+            },
+            {
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
             },
             {
               "id": "rubah",
               "en": "fox"
-            },
-            {
-              "id": "jujur",
-              "en": "honest"
             }
           ],
           "answer": 0,
-          "key": "four-394-l03"
+          "key": "four-320-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["season", "river", "color", "kawarimasu"],
+          "trains": "goto-ni",
+          "meaning": {
+            "id": "Setiap musim, warna sungai berganti.",
+            "en": "The color of the river changes every season."
+          },
+          "tokens": ["季節", "ごとに", "川", "の", "色", "が", "変わります"],
+          "distractors": ["正直"],
+          "key": "four-345-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["komakai"],
+          "meaning": {
+            "id": "halus, rinci",
+            "en": "fine, detailed"
+          },
+          "choices": ["こまかい", "大体", "きほんてき"],
+          "answer": 0,
+          "key": "four-346-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sanjuppun", "bus", "come-masu"],
+          "trains": "goto-ni",
+          "meaning": {
+            "id": "Bus datang setiap tiga puluh menit.",
+            "en": "A bus comes every thirty minutes."
+          },
+          "tokens": ["三十分", "ごとに", "バス", "が", "来ます"],
+          "distractors": ["理解"],
+          "key": "four-347-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["jidai"],
+          "meaning": {
+            "id": "zaman",
+            "en": "era"
+          },
+          "choices": ["時代", "大体", "きつね"],
+          "answer": 0,
+          "key": "four-348-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["bubuzuke"],
+          "jp": "ぶぶづけ",
+          "choices": [
+            {
+              "id": "nasi siram teh ala Kyoto",
+              "en": "Kyoto rice in tea"
+            },
+            {
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
+            },
+            {
+              "id": "permohonan, doa",
+              "en": "wish, request"
+            }
+          ],
+          "answer": 0,
+          "key": "four-362-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["intaanetto", "word-n", "study-masu"],
+          "trains": "wo-tooshite",
+          "meaning": {
+            "id": "Saya belajar bahasa melalui internet.",
+            "en": "I study the language through the internet."
+          },
+          "tokens": ["インターネット", "をとおして", "言葉", "を", "勉強します"],
+          "distractors": ["失礼"],
+          "key": "four-349-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kankyou"],
+          "meaning": {
+            "id": "lingkungan",
+            "en": "environment"
+          },
+          "choices": ["かんきょう", "大体", "きほんてき"],
+          "answer": 0,
+          "key": "four-350-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["reigi"],
+          "jp": "れいぎ",
+          "choices": [
+            {
+              "id": "tata krama, sopan santun",
+              "en": "manners, etiquette"
+            },
+            {
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
+            },
+            {
+              "id": "permohonan, doa",
+              "en": "wish, request"
+            }
+          ],
+          "answer": 0,
+          "key": "four-360-l03"
         }
       ],
       "sessions": [
@@ -2515,31 +2519,31 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-348-l06",
-            "four-350-l02",
-            "four-374-l04",
+            "four-316-l06",
+            "four-318-l02",
+            "four-342-l04",
             "s4-write-a2",
-            "four-351-l06",
-            "four-349-l03",
+            "four-317-l03",
+            "four-319-l06",
             "s4-write-b2",
-            "four-353-l02",
-            "four-354-l06"
+            "four-321-l02",
+            "four-320-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s4-listen-mix",
-            "four-377-l06",
-            "four-378-l04",
+            "four-345-l06",
+            "four-346-l04",
             "s4-read-mix",
             "s4-write-a",
-            "four-379-l06",
-            "four-380-l04",
-            "four-396-l02",
-            "four-381-l06",
-            "four-382-l04",
-            "four-394-l03"
+            "four-347-l06",
+            "four-348-l04",
+            "four-362-l02",
+            "four-349-l06",
+            "four-350-l04",
+            "four-360-l03"
           ]
         }
       ]
@@ -2594,64 +2598,15 @@
           "lines": [
             {
               "pattern": "kara-to-itte",
-              "words": ["rikai", "dekita", "hanaseru"],
-              "jp": "理解出来たからといって話せるわけではありません",
+              "words": ["expensive", "delicious"],
+              "jp": "高いからといっておいしいわけではありません",
               "meaning": {
-                "id": "Hanya karena sudah paham, bukan berarti bisa bicara.",
-                "en": "Just because you understand doesn't mean you can speak."
-              }
-            },
-            {
-              "pattern": "ni-chigainai",
-              "words": ["kitsune", "picture-n", "shrine"],
-              "jp": "きつねの絵があるから神社にちがいありません",
-              "meaning": {
-                "id": "Ada gambar rubah, jadi pasti ini kuil Shinto.",
-                "en": "There's a fox picture, so it must be a shrine."
+                "id": "Hanya karena mahal, bukan berarti enak.",
+                "en": "Just because it's expensive doesn't mean it's good."
               }
             }
           ],
           "choices": [
-            [
-              {
-                "pattern": "kara-to-itte",
-                "words": ["rikai", "dekita", "hanaseru"],
-                "jp": "理解出来たからといって話せるわけではありません",
-                "meaning": {
-                  "id": "Hanya karena sudah paham, bukan berarti bisa bicara.",
-                  "en": "Just because you understand doesn't mean you can speak."
-                }
-              },
-              {
-                "pattern": "ni-chigainai",
-                "words": ["kitsune", "picture-n", "shrine"],
-                "jp": "きつねの絵があるから神社にちがいありません",
-                "meaning": {
-                  "id": "Ada gambar rubah, jadi pasti ini kuil Shinto.",
-                  "en": "There's a fox picture, so it must be a shrine."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-chigainai",
-                "words": ["torii", "many", "fushimiinari"],
-                "jp": "鳥居がたくさんあるからふしみいなりにちがいありません",
-                "meaning": {
-                  "id": "Banyak gerbang torii, jadi pasti ini Fushimi Inari.",
-                  "en": "There are so many torii gates, so this must be Fushimi Inari."
-                }
-              },
-              {
-                "pattern": "ni-chigainai",
-                "words": ["kitsune", "picture-n", "shrine"],
-                "jp": "きつねの絵があるから神社にちがいありません",
-                "meaning": {
-                  "id": "Ada gambar rubah, jadi pasti ini kuil Shinto.",
-                  "en": "There's a fox picture, so it must be a shrine."
-                }
-              }
-            ],
             [
               {
                 "pattern": "kara-to-itte",
@@ -2661,14 +2616,27 @@
                   "id": "Hanya karena mahal, bukan berarti enak.",
                   "en": "Just because it's expensive doesn't mean it's good."
                 }
-              },
+              }
+            ],
+            [
               {
                 "pattern": "kara-to-itte",
                 "words": ["rikai", "dekita", "hanaseru"],
-                "jp": "理解出来たからといって話せるわけではありません",
+                "jp": "理解できたからといって話せるわけではありません",
                 "meaning": {
                   "id": "Hanya karena sudah paham, bukan berarti bisa bicara.",
                   "en": "Just because you understand doesn't mean you can speak."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "kara-to-itte",
+                "words": ["shoujiki", "what", "say-v"],
+                "jp": "正直だからといって何でも言うわけではありません",
+                "meaning": {
+                  "id": "Jujur bukan berarti semua hal harus diucapkan.",
+                  "en": "Just because you're honest doesn't mean you say everything."
                 }
               }
             ]
@@ -2677,131 +2645,131 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["season", "river", "color", "kawarimasu"],
+          "words": ["station", "train", "stop-masu"],
           "trains": "goto-ni",
           "meaning": {
-            "id": "Setiap musim, warna sungai berganti.",
-            "en": "The color of the river changes every season."
+            "id": "Keretanya berhenti di setiap stasiun.",
+            "en": "The train stops at every station."
           },
-          "tokens": ["季節", "ごとに", "川", "の", "色", "が", "変わります"],
+          "tokens": ["駅", "ごとに", "電車", "が", "止まります"],
           "distractors": ["正直"],
-          "key": "palm-409-l06"
+          "key": "palm-377-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shiji"],
-          "jp": "指示",
+          "words": ["nichijouteki"],
+          "jp": "にちじょうてき",
           "choices": [
             {
-              "id": "arahan, instruksi",
-              "en": "instructions"
+              "id": "sehari-hari",
+              "en": "everyday"
             },
             {
-              "id": "rubah",
-              "en": "fox"
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
             },
             {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
+              "id": "gerbang torii",
+              "en": "torii gate"
             }
           ],
           "answer": 0,
-          "key": "palm-418-l03"
+          "key": "palm-381-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nagai-aida"],
+          "words": ["kaihatsu"],
           "meaning": {
-            "id": "lama sekali",
-            "en": "for a long time"
+            "id": "pengembangan",
+            "en": "development"
           },
-          "choices": ["長い間", "きつね", "正直"],
+          "choices": ["開発", "大体", "きつね"],
           "answer": 0,
-          "key": "palm-419-l04"
+          "key": "palm-382-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sanjuppun", "bus", "come-masu"],
-          "trains": "goto-ni",
+          "words": ["kamogawa", "walk-masu"],
+          "trains": "ni-sotte",
           "meaning": {
-            "id": "Bus datang setiap tiga puluh menit.",
-            "en": "A bus comes every thirty minutes."
+            "id": "Saya berjalan menyusuri Sungai Kamo.",
+            "en": "I walk along the Kamo River."
           },
-          "tokens": ["三十分", "ごとに", "バス", "が", "来ます"],
+          "tokens": ["かもがわ", "にそって", "歩きます"],
           "distractors": ["理解"],
-          "key": "palm-410-l06"
+          "key": "palm-378-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["houhou"],
-          "jp": "方法",
+          "words": ["sahou"],
+          "jp": "作法",
           "choices": [
             {
-              "id": "cara, metode",
-              "en": "method"
+              "id": "etika, adab",
+              "en": "etiquette"
             },
             {
-              "id": "rubah",
-              "en": "fox"
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
             },
             {
-              "id": "jujur",
-              "en": "honest"
+              "id": "gerbang torii",
+              "en": "torii gate"
             }
           ],
           "answer": 0,
-          "key": "palm-420-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["juunen"],
-          "meaning": {
-            "id": "sepuluh tahun",
-            "en": "ten years"
-          },
-          "choices": ["十年", "きつね", "反対"],
-          "answer": 0,
-          "key": "palm-424-l04"
+          "key": "palm-383-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["origami"],
-          "jp": "折り紙",
+          "words": ["bubuzuke"],
+          "jp": "ぶぶづけ",
           "choices": [
             {
-              "id": "origami",
-              "en": "origami"
+              "id": "nasi siram teh ala Kyoto",
+              "en": "Kyoto rice in tea"
             },
             {
-              "id": "rubah",
-              "en": "fox"
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
             },
             {
-              "id": "menentang, berlawanan",
-              "en": "opposed"
+              "id": "permohonan, doa",
+              "en": "wish, request"
             }
           ],
           "answer": 0,
-          "key": "palm-427-l03"
+          "key": "palm-385-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["gakubu"],
+          "meaning": {
+            "id": "fakultas",
+            "en": "faculty"
+          },
+          "choices": ["学部", "大体", "鳥居"],
+          "answer": 0,
+          "key": "palm-386-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["intaanetto", "word-n", "study-masu"],
-          "trains": "wo-tooshite",
+          "words": ["road", "take", "narande-imasu"],
+          "trains": "ni-sotte",
           "meaning": {
-            "id": "Saya belajar bahasa melalui internet.",
-            "en": "I study the language through the internet."
+            "id": "Bambu berjajar menyusuri jalan.",
+            "en": "Bamboo lines the path."
           },
-          "tokens": ["インターネット", "をとおして", "言葉", "を", "勉強します"],
-          "distractors": ["ふしみいなり"],
-          "key": "palm-411-l06"
+          "tokens": ["道", "にそって", "竹", "が", "ならんでいます"],
+          "distractors": ["反対"],
+          "key": "palm-379-l06"
         }
       ],
       "sessions": [
@@ -2809,17 +2777,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
+            "palm-377-l06",
+            "palm-381-l03",
+            "palm-382-l04",
             "palm-listen",
-            "palm-409-l06",
-            "palm-418-l03",
-            "palm-419-l04",
             "palm-write-b",
-            "palm-410-l06",
-            "palm-420-l02",
-            "palm-424-l04",
+            "palm-378-l06",
+            "palm-383-l02",
+            "palm-385-l03",
             "palm-write-b2",
-            "palm-427-l03",
-            "palm-411-l06"
+            "palm-386-l04",
+            "palm-379-l06"
           ]
         }
       ]
@@ -2867,9 +2835,9 @@
             "en": "Say: just because you understand doesn't mean you can speak."
           },
           "accept": [
-            "^(?:りかい|理解)(?:できた|出来た)からといって(?:はなせる|話せる)わけではありません$"
+            "^(?:りかい|理解)(?:できた)からといって(?:はなせる|話せる)わけではありません$"
           ],
-          "example": "理解出来たからといって話せるわけではありません",
+          "example": "理解できたからといって話せるわけではありません",
           "words": ["rikai", "dekita", "hanaseru"]
         },
         {
@@ -2889,42 +2857,24 @@
           "kind": "listen",
           "lines": [
             {
-              "pattern": "ni-chigainai",
-              "words": ["torii", "many", "fushimiinari"],
-              "jp": "鳥居がたくさんあるからふしみいなりにちがいありません",
-              "meaning": {
-                "id": "Banyak gerbang torii, jadi pasti ini Fushimi Inari.",
-                "en": "There are so many torii gates, so this must be Fushimi Inari."
-              }
-            },
-            {
               "pattern": "kara-to-itte",
-              "words": ["hantai", "dislike-na"],
-              "jp": "反対だからといってきらいなわけではありません",
+              "words": ["expensive", "delicious"],
+              "jp": "高いからといっておいしいわけではありません",
               "meaning": {
-                "id": "Hanya karena menentang, bukan berarti benci.",
-                "en": "Just because I disagree doesn't mean I dislike it."
+                "id": "Hanya karena mahal, bukan berarti enak.",
+                "en": "Just because it's expensive doesn't mean it's good."
               }
             }
           ],
           "choices": [
             [
               {
-                "pattern": "ni-chigainai",
-                "words": ["torii", "many", "fushimiinari"],
-                "jp": "鳥居がたくさんあるからふしみいなりにちがいありません",
-                "meaning": {
-                  "id": "Banyak gerbang torii, jadi pasti ini Fushimi Inari.",
-                  "en": "There are so many torii gates, so this must be Fushimi Inari."
-                }
-              },
-              {
                 "pattern": "kara-to-itte",
-                "words": ["hantai", "dislike-na"],
-                "jp": "反対だからといってきらいなわけではありません",
+                "words": ["expensive", "delicious"],
+                "jp": "高いからといっておいしいわけではありません",
                 "meaning": {
-                  "id": "Hanya karena menentang, bukan berarti benci.",
-                  "en": "Just because I disagree doesn't mean I dislike it."
+                  "id": "Hanya karena mahal, bukan berarti enak.",
+                  "en": "Just because it's expensive doesn't mean it's good."
                 }
               }
             ],
@@ -2932,39 +2882,21 @@
               {
                 "pattern": "kara-to-itte",
                 "words": ["rikai", "dekita", "hanaseru"],
-                "jp": "理解出来たからといって話せるわけではありません",
+                "jp": "理解できたからといって話せるわけではありません",
                 "meaning": {
                   "id": "Hanya karena sudah paham, bukan berarti bisa bicara.",
                   "en": "Just because you understand doesn't mean you can speak."
-                }
-              },
-              {
-                "pattern": "kara-to-itte",
-                "words": ["hantai", "dislike-na"],
-                "jp": "反対だからといってきらいなわけではありません",
-                "meaning": {
-                  "id": "Hanya karena menentang, bukan berarti benci.",
-                  "en": "Just because I disagree doesn't mean I dislike it."
                 }
               }
             ],
             [
               {
-                "pattern": "ni-chigainai",
-                "words": ["kitsune", "picture-n", "shrine"],
-                "jp": "きつねの絵があるから神社にちがいありません",
+                "pattern": "kara-to-itte",
+                "words": ["shoujiki", "what", "say-v"],
+                "jp": "正直だからといって何でも言うわけではありません",
                 "meaning": {
-                  "id": "Ada gambar rubah, jadi pasti ini kuil Shinto.",
-                  "en": "There's a fox picture, so it must be a shrine."
-                }
-              },
-              {
-                "pattern": "ni-chigainai",
-                "words": ["torii", "many", "fushimiinari"],
-                "jp": "鳥居がたくさんあるからふしみいなりにちがいありません",
-                "meaning": {
-                  "id": "Banyak gerbang torii, jadi pasti ini Fushimi Inari.",
-                  "en": "There are so many torii gates, so this must be Fushimi Inari."
+                  "id": "Jujur bukan berarti semua hal harus diucapkan.",
+                  "en": "Just because you're honest doesn't mean you say everything."
                 }
               }
             ]
@@ -2978,131 +2910,115 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["fushimiinari", "torii", "kitsune", "machigaeta"]
+          "words": ["shitsurei", "sunao", "kihonteki", "fushimiinari"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["torii", "kitsune", "machigaeta", "negai", "daitai", "yahari"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["expensive", "delicious"],
-          "trains": "kara-to-itte",
-          "choiceTrains": ["kara-to-itte", "kara-to-itte"],
+          "words": ["gakka"],
           "meaning": {
-            "id": "Hanya karena mahal, bukan berarti enak.",
-            "en": "Just because it's expensive doesn't mean it's good."
+            "id": "jurusan, mata pelajaran",
+            "en": "academic department"
           },
-          "choices": [
-            "高いからといっておいしいわけではありません",
-            "反対だからといってきらいなわけではありません",
-            "正直だからといって何でも言うわけではありません"
-          ],
+          "choices": ["がっか", "大体", "きほんてき"],
           "answer": 0,
-          "key": "review-441-l04"
+          "key": "review-410-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hantai", "dislike-na"],
-          "trains": "kara-to-itte",
+          "words": ["road", "small", "shop", "narande-imasu"],
+          "trains": "ni-sotte",
           "meaning": {
-            "id": "Hanya karena menentang, bukan berarti benci.",
-            "en": "Just because I disagree doesn't mean I dislike it."
+            "id": "Toko kecil berjajar menyusuri jalan.",
+            "en": "Little shops line the street."
           },
-          "tokens": ["反対", "だからといって", "きらい", "なわけではありません"],
-          "distractors": ["正直"],
-          "key": "review-451-l06"
+          "tokens": ["道", "にそって", "小さい", "店", "が", "ならんでいます"],
+          "distractors": ["すなお"],
+          "key": "review-417-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["expensive", "delicious"],
-          "trains": "kara-to-itte",
-          "choiceTrains": ["kara-to-itte", "kara-to-itte"],
-          "jp": "高いからといっておいしいわけではありません",
+          "words": ["kigaru"],
+          "jp": "気軽",
           "choices": [
             {
-              "id": "Hanya karena mahal, bukan berarti enak.",
-              "en": "Just because it's expensive doesn't mean it's good."
+              "id": "santai, tanpa sungkan",
+              "en": "carefree, casual"
             },
             {
-              "id": "Hanya karena menentang, bukan berarti benci.",
-              "en": "Just because I disagree doesn't mean I dislike it."
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
             },
             {
-              "id": "Jujur bukan berarti semua hal harus diucapkan.",
-              "en": "Just because you're honest doesn't mean you say everything."
+              "id": "rubah",
+              "en": "fox"
             }
           ],
           "answer": 0,
-          "key": "review-442-l02"
+          "key": "review-412-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kamogawa"],
+          "words": ["tougi"],
           "meaning": {
-            "id": "Sungai Kamo",
-            "en": "Kamo River"
+            "id": "diskusi formal",
+            "en": "discussion, debate"
           },
-          "choices": ["かもがわ", "きつね", "ふしみいなり"],
+          "choices": ["とうぎ", "大体", "きつね"],
           "answer": 0,
-          "key": "review-444-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["station", "train", "stop-masu"],
-          "trains": "goto-ni",
-          "meaning": {
-            "id": "Keretanya berhenti di setiap stasiun.",
-            "en": "The train stops at every station."
-          },
-          "tokens": ["駅", "ごとに", "電車", "が", "止まります"],
-          "distractors": ["正直"],
-          "key": "review-455-l06"
+          "key": "review-414-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["houhou"],
-          "jp": "方法",
+          "words": ["sahou"],
+          "jp": "作法",
           "choices": [
             {
-              "id": "cara, metode",
-              "en": "method"
+              "id": "etika, adab",
+              "en": "etiquette"
             },
             {
-              "id": "rubah",
-              "en": "fox"
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
             },
             {
-              "id": "jujur",
-              "en": "honest"
+              "id": "gerbang torii",
+              "en": "torii gate"
             }
           ],
           "answer": 0,
-          "key": "review-445-l03"
+          "key": "review-411-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["origami"],
-          "jp": "折り紙",
+          "words": ["taido"],
+          "jp": "たいど",
           "choices": [
             {
-              "id": "origami",
-              "en": "origami"
+              "id": "sikap",
+              "en": "attitude"
             },
             {
-              "id": "rubah",
-              "en": "fox"
+              "id": "kira-kira, umumnya",
+              "en": "mostly, roughly"
             },
             {
-              "id": "menentang, berlawanan",
-              "en": "opposed"
+              "id": "gerbang torii",
+              "en": "torii gate"
             }
           ],
           "answer": 0,
-          "key": "review-446-l02"
+          "key": "review-416-l02"
         }
       ],
       "sessions": [
@@ -3112,17 +3028,17 @@
             "rev-write-a",
             "rev-listen",
             "rev-match-1",
-            "review-441-l04",
-            "review-451-l06",
+            "review-410-l04",
+            "review-417-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-442-l02",
-            "review-444-l04",
+            "review-412-l02",
+            "review-414-l04",
             "rev-write-a2",
-            "review-455-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-445-l03",
-            "review-446-l02"
+            "review-411-l03",
+            "review-416-l02"
           ]
         }
       ]

@@ -15,8 +15,8 @@ BOOK = Book(
         fill('道を間違えたにちがいありません', '間違えた', lead='Lengkapi:', hint='salah'),
     ],
     vocab=[
-        ('Kesan dan perasaan', ['uso', 'kowai', 'kanashii', 'hi-day']),
-        ('Mencari dan berjalan', ['sagasu', 'sagashite-iru', 'aruita']),
+        ('Kesan dan perasaan', ['uso', 'kowai', 'kanashii', 'hi-day', 'touzen', 'hotondo', 'sukunakutomo']),
+        ('Mencari dan berjalan', ['sagasu', 'sagashite-iru', 'aruita', 'osoraku', 'ayashii', 'okashii']),
     ],
     trace=['uso', 'kowai'],
     spell=['sagasu', 'kanashii'],

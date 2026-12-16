@@ -15,8 +15,8 @@ BOOK = Book(
         fill('テストのひにかぎってねぼうしてしまいます', 'ねぼう', lead='Lengkapi:', hint='kesiangan'),
     ],
     vocab=[
-        ('Kastil dan sejarah', ['mokuzou', 'bushou', 'tatakau', 'ishi', 'mon-gate']),
-        ('Bahasa dan kawasan', ['tango', 'meieki', 'tatoeba', 'chishiki']),
+        ('Kastil dan sejarah', ['mokuzou', 'bushou', 'tatakau', 'ishi', 'mon-gate', 'sensou', 'heiwa']),
+        ('Bahasa dan kawasan', ['tango', 'meieki', 'tatoeba', 'chishiki', 'seifu', 'kokkai', 'gaikou']),
     ],
     trace=['ishi', 'meieki'],
     spell=['mokuzou', 'tatoeba'],
@@ -25,15 +25,15 @@ BOOK = Book(
             'to-iu-no-wa',
             'Nというのは: yang dimaksud N itu adalah ...',
             'N + というのは + penjelasan + のことです / です',
-            examples=['しゃちほこというのはお城の上にある魚です', '木造というのは木で作った建物のことです'],
+            examples=['しゃちほこというのはお城の上にある魚のようなかざりです', '木造というのは木で作った建物のことです'],
             body='Gunakan *Nというのは* untuk mengangkat satu istilah asing atau kata khusus sebagai topik lalu menjelaskan definisinya secara jelas. Di akhir kalimat sering ditutup dengan *のことです*.',
             tips=[
                 'Jika menjelaskan kata benda secara umum, akhiri dengan 〜のことです (木で作った建物のことです) agar definisinya terasa utuh dan alami.',
             ],
             exercise=[
                 fill('木造というのは木で作った建物のことです', 'というのは', hint='yang dimaksud ... adalah'),
-                order('しゃちほこというのはお城の上にある魚です', ['しゃちほこというのは', 'お城の上に', 'ある', '魚です']),
-                write('Tulis: "Bushou itu orang yang dulu bertarung memimpin pasukan."', 'ぶしょうというのは昔戦う人のことです'),
+                order('しゃちほこというのはお城の上にある魚のようなかざりです', ['しゃちほこというのは', 'お城の上にある', '魚のような', 'かざりです']),
+                write('Tulis: "Bushou itu orang yang bertarung di zaman dulu."', 'ぶしょうというのは昔たたかった人のことです'),
             ],
         ),
         Pattern(
@@ -64,7 +64,7 @@ BOOK = Book(
         'intro': 'Sambil berkeliling halaman Kastil Nagoya, Sato menjelaskan istilah sejarah dan ciri khas Nagoya kepada Rina.',
         'lines': [
             ('Sato', '名古屋といえばしゃちほこです'),
-            ('Sato', 'しゃちほこというのはお城の上にある魚です'),
+            ('Sato', 'しゃちほこというのはお城の上にある魚のようなかざりです'),
             ('Rina', '名古屋城といえば、大きな石と門が有名です'),
             ('Sato', '木造というのは木で作った建物のことです'),
         ],

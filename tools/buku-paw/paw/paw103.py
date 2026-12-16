@@ -15,8 +15,8 @@ BOOK = Book(
         fill('人気の店が静かなわけがありません', '静かな', lead='Lengkapi:', hint='sepi'),
     ],
     vocab=[
-        ('Kawasan dan teman', ['tsuutenkaku', 'shinsekai', 'nakama', 'mukashi']),
-        ('Makanan santai', ['keeki', 'kaitenzushi', 'gyouza']),
+        ('Kawasan dan teman', ['tsuutenkaku', 'shinsekai', 'nakama', 'mukashi', 'senpai', 'kouhai', 'kigen']),
+        ('Makanan santai', ['keeki', 'kaitenzushi', 'gyouza', 'kyuuka', 'boonasu', 'teate', 'rirakkusu']),
     ],
     trace=['nakama', 'mukashi'],
     spell=['keeki', 'gyouza'],
@@ -65,12 +65,12 @@ BOOK = Book(
         'lines': [
             ('Kenji', '会議は明日だっけ'),
             ('Rina', 'つうてんかくは新世界にあるんだっけ'),
-            ('Kenji', 'なかまの名前は何だっけ'),
+            ('Kenji', 'しめきりはいつだっけ'),
             ('Rina', 'たこやきなんかどうですか'),
             ('Kenji', 'おみやげにおかしなんかどうですか'),
         ],
         'questions': [
-            ask('Hal apa saja yang coba diingat ulang Kenji dan Rina dengan 〜っけ?', 'Jadwal rapat besok, lokasi Tsutenkaku di Shinsekai, dan nama rekan mereka.'),
+            ask('Hal apa saja yang coba diingat ulang Kenji dan Rina dengan 〜っけ?', 'Jadwal rapat besok, lokasi Tsutenkaku di Shinsekai, dan waktu tenggat (しめきり).'),
             ask('Apa yang diusulkan Kenji untuk oleh-oleh?', 'Kue manis / camilan (おかし).'),
         ],
     },

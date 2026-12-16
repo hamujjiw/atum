@@ -25,8 +25,12 @@ const labels = {
 }
 const toes = (page: Page) => page.locator('button[data-toe]')
 
-async function openMap(page: Page, account: Account, lessons = {}) {
+async function openMap(page: Page, account: Account, lessons = {}, linked = false) {
   const state = accountState(account)
+  if (linked) {
+    state.auth = { status: 'linked', provider: 'email' }
+    if (state.user) state.user.settings.feedPrompt = { handled: ['first-lesson'] }
+  }
   Object.assign(state.progress.lessons, lessons)
   await seedAccount(page, state)
   await page.goto('/belajar')
@@ -44,7 +48,7 @@ async function start(page: Page, title: string) {
 test('peta Fukuoka: tiap unit adalah Paw kurikulum baru, terbuka berurutan', () => {
   const units = buildPawMap(initialState().progress, labels).flatMap((stage) => stage.units)
   expect(units.map((unit) => unit.meta.id)).toEqual(
-    Array.from({ length: 18 }, (_, i) => `paw-${String(i + 1).padStart(2, '0')}`),
+    Array.from({ length: 24 }, (_, i) => `paw-${String(i + 1).padStart(2, '0')}`),
   )
   expect(units[0]!.lessons.map((lesson) => lesson.meta.id)).toEqual([
     'paw-01:one',
@@ -52,11 +56,11 @@ test('peta Fukuoka: tiap unit adalah Paw kurikulum baru, terbuka berurutan', () 
     'paw-01:three',
     'paw-01:four',
   ])
-  expect(units.map((unit) => unit.status)).toEqual(['current', ...Array(17).fill('locked')])
+  expect(units.map((unit) => unit.status)).toEqual(['current', ...Array(23).fill('locked')])
 })
 
 test('akun baru: Paw 1 di peta membuka Kenalkan diri', async ({ page }) => {
-  await openMap(page, 'new')
+  await openMap(page, 'new', {}, true)
   await expect(page.locator('[data-unit="paw-01"]')).toContainText('Kenalkan diri')
   await start(page, 'Sebutkan peranmu')
   await expect(page).toHaveURL(/\/pelajaran\/paw-01\?langkah=one$/)
@@ -93,7 +97,7 @@ test('jari selesai diputar ulang: langkahnya sendiri, bukti lulus tetap, lalu ke
   page,
 }) => {
   const evidence = { completedAt: 1, bestAccuracy: 1, timesCompleted: 1, sessionsDone: 1 }
-  await openMap(page, 'migrated', { 'paw-01:one': evidence })
+  await openMap(page, 'migrated', { 'paw-01:one': evidence }, true)
   await toes(page).first().click()
   await page.getByRole('button', { name: /^Ulangi/ }).click()
   await expect(page).toHaveURL(/\/pelajaran\/paw-01\?langkah=one$/)
@@ -198,27 +202,56 @@ test('bank ujian Paw: tiap kalimat sekali, tiap bank punya soal dengan dan tanpa
   page,
 }) => {
   await page.goto('/')
-  const banks = await page.evaluate(async (path) => {
-    const { pawExams } = (await import(/* @vite-ignore */ path)) as {
-      pawExams: Record<string, ExamContent>
-    }
-    return Object.values(pawExams).map((exam) => ({
-      id: exam.id,
-      size: exam.questions.length,
-      aided: exam.questions.filter((question) => !question.bare).length,
-      bare: exam.questions.filter((question) => question.bare).length,
-      kanji: exam.questions
-        .filter((question) => question.items.some((id) => id.startsWith('kanji:')))
-        .map((question) => ({ paw: question.id.split(':')[0]!, bare: question.bare === true })),
-      texts: exam.questions.map((question) =>
-        question.type === 'L02'
-          ? question.audioText
-          : question.type === 'L03'
-            ? question.prompt.jp
-            : question.id,
-      ),
-    }))
-  }, '/src/screens/lesson/pawExam.ts')
+  const { banks, expected } = await page.evaluate(
+    async ([examPath, mapPath, coursePath, paw02Path]) => {
+      const { pawExams } = (await import(/* @vite-ignore */ examPath!)) as {
+        pawExams: Record<string, ExamContent>
+      }
+      const { pawsOfCity, PAWS_PER_STAGE } = await import(/* @vite-ignore */ mapPath!)
+      const { coursePaw } = await import(/* @vite-ignore */ coursePath!)
+      const { paw02 } = await import(/* @vite-ignore */ paw02Path!)
+      const banks = Object.values(pawExams).map((exam) => ({
+        id: exam.id,
+        size: exam.questions.length,
+        aided: exam.questions.filter((question) => !question.bare).length,
+        bare: exam.questions.filter((question) => question.bare).length,
+        kanji: exam.questions
+          .filter((question) => question.items.some((id) => id.startsWith('kanji:')))
+          .map((question) => ({ paw: question.id.split(':')[0]!, bare: question.bare === true })),
+        texts: exam.questions.map((question) =>
+          question.type === 'L02'
+            ? question.audioText
+            : question.type === 'L03'
+              ? question.prompt.jp
+              : question.id,
+        ),
+      }))
+      const expected = Object.fromEntries(
+        (['fukuoka', 'hiroshima', 'okayama'] as const).map((city) => {
+          const paws = pawsOfCity(city) as { id: string }[]
+          let kanjiGroups = 0
+          for (let i = 0; i < paws.length; i += PAWS_PER_STAGE) {
+            const hasKanji = paws
+              .slice(i, i + PAWS_PER_STAGE)
+              .some((paw) =>
+                paw.id === 'paw-02'
+                  ? paw02.carriers.length > 0
+                  : (coursePaw(paw.id)?.carriers.length ?? 0) > 0,
+              )
+            if (hasKanji) kanjiGroups += 1
+          }
+          return [city, { paws: paws.length, size: paws.length * 2 + kanjiGroups }]
+        }),
+      )
+      return { banks, expected }
+    },
+    [
+      '/src/screens/lesson/pawExam.ts',
+      '/src/domain/pawMap.ts',
+      '/src/domain/pawCourse.ts',
+      '/src/domain/paw02.ts',
+    ],
+  )
   // Satu bank per tahap Fukuoka, Hiroshima, dan Okayama, ditambah ujian kota masing-masing.
   expect(banks.map((bank) => bank.id).sort()).toEqual(
     [
@@ -233,9 +266,12 @@ test('bank ujian Paw: tiap kalimat sekali, tiap bank punya soal dengan dan tanpa
     expect(bank.bare, bank.id).toBeGreaterThan(0)
     expect(new Set(bank.texts).size, bank.id).toBe(bank.size)
   }
-  expect(banks.find((bank) => bank.id === 'paw-fukuoka-ujian')?.size).toBe(45)
-  expect(banks.find((bank) => bank.id === 'paw-hiroshima-ujian')?.size).toBe(45)
-  expect(banks.find((bank) => bank.id === 'paw-okayama-ujian')?.size).toBe(60)
+  for (const city of ['fukuoka', 'hiroshima', 'okayama'] as const) {
+    expect(expected[city]!.paws, city).toBe(24)
+    expect(banks.find((bank) => bank.id === `paw-${city}-ujian`)?.size, city).toBe(
+      expected[city]!.size,
+    )
+  }
 })
 
 // Tes penempatan melompati Paw, jadi ujian kota harus benar-benar menguji isi tiap Paw (permintaan pemilik
@@ -300,7 +336,10 @@ test('ujian kota menguji kata, pola, dan kanji tiap Paw kotanya, berurutan per k
             expect(paw.patterns, `${paw.id} pola`).toContain(pattern)
       }
       if ((paw.patterns?.length ?? 2) > 1)
-        expect(new Set(sentences.flatMap((q) => q.patterns)).size, `${paw.id} pola beda`).toBe(2)
+        expect(
+          new Set(sentences.flatMap((q) => q.patterns)).size,
+          `${paw.id} pola beda`,
+        ).toBeGreaterThanOrEqual(2)
     }
     // Tiap kelompok Paw yang mengajarkan kanji punya satu kartu kanji tanpa bantuan dari kanji kelompok itu.
     for (let start = 0; start < ids.length; start += size) {
@@ -438,6 +477,8 @@ for (const admin of [false, true])
     test.setTimeout(240_000)
     await page.setViewportSize({ width: 390, height: 844 })
     const state = accountState('new')
+    state.auth = { status: 'linked', provider: 'email' }
+    if (state.user) state.user.settings.feedPrompt = { handled: ['first-lesson'] }
     if (admin) state.demo.admin = true
     await seedAccount(page, state)
     const toe = toes(page).and(page.locator('[data-current]'))

@@ -15,8 +15,8 @@ BOOK = Book(
         fill('ちょうさにかんして質問があります', '質問', lead='Lengkapi:', hint='pertanyaan'),
     ],
     vocab=[
-        ('Panggung komedi Osaka', ['manzai', 'geinin', 'okotta', 'wakaranai', 'shitteiru']),
-        ('Protes dan keluhan', ['iwanai', 'dekinai', 'monku', 'nanimo', 'shinai']),
+        ('Panggung komedi Osaka', ['manzai', 'geinin', 'okotta', 'wakaranai', 'shitteiru', 'joudan', 'honki', 'himitsu']),
+        ('Protes dan keluhan', ['iwanai', 'dekinai', 'monku', 'nanimo', 'shinai', 'fuman', 'shitsubou']),
     ],
     trace=['manzai', 'geinin'],
     spell=['monku', 'nanimo'],
@@ -40,7 +40,7 @@ BOOK = Book(
             'kuseni',
             '〜くせに: padahal ..., kok ... (nada kesal)',
             'V(biasa) / A / N + の + くせに + sindiran',
-            examples=['知っているくせに言わない', '出来ないくせにもんくを言う', '何もしないくせにもんくを言う'],
+            examples=['知っているくせに言わない', 'できないくせにもんくを言う', '何もしないくせにもんくを言う'],
             body='Pola *〜くせに* mirip *のに* ("padahal"), tetapi jauh lebih tajam karena mengandung rasa kesal, kritik, atau sindiran terhadap seseorang yang ucapannya tidak cocok dengan tindakannya.',
             tips=[
                 'Jangan gunakan 〜くせに kepada atasan atau dalam situasi formal karena terdengar kasar dan menuduh.',
@@ -48,7 +48,7 @@ BOOK = Book(
             exercise=[
                 fill('知っているくせに言わない', 'くせに', hint='padahal (kesal)'),
                 order('何もしないくせにもんくを言う', ['何も', 'しないくせに', 'もんくを', '言う']),
-                write('Tulis: "Padahal nggak bisa, kok protes melulu."', '出来ないくせにもんくを言う'),
+                write('Tulis: "Padahal nggak bisa, kok protes melulu."', 'できないくせにもんくを言う'),
             ],
         ),
     ],

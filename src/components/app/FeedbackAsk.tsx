@@ -43,9 +43,7 @@ function FeedbackInvitation() {
       onClose={close}
       showClose={false}
       title={
-        <span tabIndex={-1} data-initial-focus className={styles.title}>
-          {sent ? t.feedbackAsk.thanks : t.feedbackAsk.title}
-        </span>
+        <span className={styles.title}>{sent ? t.feedbackAsk.thanks : t.feedbackAsk.title}</span>
       }
       illustration={
         <div className={styles.art} aria-hidden="true">

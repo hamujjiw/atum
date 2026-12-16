@@ -27,18 +27,18 @@ BOOK = Book(
             '〜んですが、〜: membuka pertanyaan atau permintaan dengan halus',
             'keadaan / keinginan (bentuk biasa) + んですが、 + pertanyaan / permintaan',
             examples=[
-                'バスに乗りたいんですが、えきいんはどこですか',
+                '後楽園へ行きたいんですが、乗り場はどこですか',
             ],
             body='Sebelum langsung bertanya atau meminta tolong kepada orang yang belum dikenal, berikan dulu latar '
                  'belakangnya dengan *〜んですが、* ("Begini, saya ingin..., jadi..."). Kalimat pembuka ini membuat '
                  'permintaan terdengar jauh lebih sopan di stasiun maupun di toko.',
             tips=[
                 'が di akhir 〜んですが bukan berarti "tetapi" yang keras, melainkan penyambung halus sebelum masuk ke inti permintaan.',
-                'Setelah 〜んですが、 kamu bisa menyambung pertanyaan (えきいんはどこですか) atau permintaan (ちずをおしえてください).',
+                'Setelah 〜んですが、 kamu bisa menyambung pertanyaan (乗り場はどこですか) atau permintaan (ちずをおしえてください).',
             ],
             exercise=[
-                fill('バスに乗りたいんですが、えきいんはどこですか', 'んですが', hint='pembuka halus'),
-                order('バスに乗りたいんですが、えきいんはどこですか', ['バス', 'に', '乗りたい', 'んですが、', 'えきいん', 'は', 'どこ', 'ですか']),
+                fill('後楽園へ行きたいんですが、乗り場はどこですか', 'んですが', hint='pembuka halus'),
+                order('後楽園へ行きたいんですが、乗り場はどこですか', ['後楽園', 'へ', '行きたい', 'んですが、', '乗り場', 'は', 'どこ', 'ですか']),
                 write('Tulis: "Saya tersesat di jalan, tolong tunjukkan di peta."', '道にまよったんですが、ちずをおしえてください'),
             ],
         ),
@@ -72,10 +72,10 @@ BOOK = Book(
         '料': [('料', 'りょう', 'bahan / biaya (dalam りょうり)')],
     },
     dialog={
-        'title': 'Bertanya bus di Stasiun Okayama',
-        'intro': 'Rina bertanya kepada Tanaka tentang petugas stasiun dan mengobrol soal kemampuan membaca huruf Jepang.',
+        'title': 'Bertanya arah ke Korakuen di Stasiun Okayama',
+        'intro': 'Rina bertanya kepada Tanaka tentang tempat naik bus ke Korakuen dan mengobrol soal kemampuan membaca huruf Jepang.',
         'lines': [
-            ('Rina', 'バスに乗りたいんですが、えきいんはどこですか'),
+            ('Rina', '後楽園へ行きたいんですが、乗り場はどこですか'),
             ('Tanaka', 'どうしたんですか'),
             ('Rina', 'かんじが少し読めます'),
             ('Rina', 'ひらがなとカタカナが読めます'),
@@ -83,7 +83,7 @@ BOOK = Book(
             ('Rina', 'そうなんです'),
         ],
         'questions': [
-            ask('Apa yang ingin dinaiki Rina?', 'Bus (バスに乗りたいんです).'),
+            ask('Ke mana Rina ingin pergi?', 'Ke Korakuen (後楽園へ行きたいんです).'),
             ask('Huruf Jepang apa saja yang sudah bisa dibaca Rina?', 'Hiragana, katakana, dan sedikit kanji.'),
             ask('Ungkapan apa yang dipakai Tanaka untuk merespons dengan hangat?', 'そうなんですか ("Oh, begitu ya?").'),
         ],
@@ -101,7 +101,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('バスに乗りたいんですが、えきいんはどこですか'),
+        read('後楽園へ行きたいんですが、乗り場はどこですか'),
         read('ひらがなとカタカナが読めます'),
         write('Tulis: "Kalau daging ayam dan sapi, saya bisa makan."', 'とりにくとぎゅうにくは食べられます'),
         kanji_write(('のる', '乗る'), ('おりる', '降りる'), ('つくる', '作る')),

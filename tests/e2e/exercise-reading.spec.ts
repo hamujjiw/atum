@@ -125,20 +125,43 @@ test('a kanji vocabulary prompt without a whole glossary entry keeps its part hi
   page,
 }) => {
   await applyPreset(page, /^Mulai kanji/)
+  const sample = await page.evaluate(async () => {
+    const contentPath = '/src/services/local/contentService.ts'
+    const hintsPath = '/src/domain/hints.ts'
+    const { displayGlossary, itemList } = await import(/* @vite-ignore */ contentPath)
+    const { furiganaParts, tokenize } = await import(/* @vite-ignore */ hintsPath)
+    const state = JSON.parse(localStorage.getItem('atum:v1')!)
+    const pick = (say: string, kana: string, kanji: string) => {
+      const gloss = displayGlossary.get(kanji)
+      if (!gloss?.meaning || displayGlossary.has(say)) return null
+      if (tokenize(say, displayGlossary)[0]?.text !== kanji) return null
+      const [firstPart] = furiganaParts(say, kana)
+      if (firstPart?.text !== kanji || !firstPart.reading || firstPart.reading === gloss.kana)
+        return null
+      delete state.srs.items[`kanji:${kanji}`]
+      localStorage.setItem('atum:v1', JSON.stringify(state))
+      return { say, kana, kanji, reading: firstPart.reading, meaning: gloss.meaning }
+    }
+    for (const item of itemList) {
+      if (item.type !== 'kanji') continue
+      for (const word of item.words ?? []) {
+        if (word.kana.includes('・')) continue
+        const found = pick(word.jp, word.kana, item.jp)
+        if (found) return found
+      }
+    }
+    return pick('飲み比べ', 'のみくらべ', '飲')
+  })
+  expect(sample).not.toBeNull()
+  const { say, kana, kanji, reading, meaning } = sample!
   await page.goto(
-    `/_soal?${new URLSearchParams({ say: '飲み物', kana: 'のみもの', item: 'kanjiword:飲:飲み物', romaji: '0' })}`,
+    `/_soal?${new URLSearchParams({ say, kana, item: `kanjiword:${kanji}:${say}`, romaji: '0' })}`,
   )
   await expect(page.getByRole('heading', { name: 'Apa arti kata ini?', exact: true })).toBeVisible()
-  expect(
-    await page.evaluate(async () => {
-      const path = '/src/services/local/contentService.ts'
-      return (await import(/* @vite-ignore */ path)).displayGlossary.has('飲み物')
-    }),
-  ).toBe(false)
-  const wordPart = page.locator('[data-word] button').filter({ hasText: '飲' })
-  await expect(wordPart.locator('rt')).toHaveText('の')
+  const wordPart = page.locator('[data-word] button').filter({ hasText: kanji }).first()
+  await expect(wordPart.locator('rt')).toHaveText(reading)
   await wordPart.click()
-  await expect(page.getByRole('tooltip')).toHaveText('minum')
+  await expect(page.getByRole('tooltip')).toHaveText(meaning)
 })
 
 test('a Learn Kanji sign question shows the sign without ruby', async ({ page }) => {
@@ -219,7 +242,7 @@ test('learned kanji have no ruby in Review and only untaught Kanji tiles have ru
     state.srs.items = Object.fromEntries(
       ['一', '二', '三', '四'].map((char) => [
         `kanji:${char}`,
-        { lvl: 1, due: char === '一' ? 1 : Date.now() + 604800000, last: 1, ok: 1, ng: 0 },
+        { lvl: 4, due: char === '一' ? 1 : Date.now() + 604800000, last: 1, ok: 4, ng: 0 },
       ]),
     )
     state.srs.words = {}

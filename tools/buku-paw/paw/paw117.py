@@ -15,8 +15,8 @@ BOOK = Book(
         fill('学生の時は毎日うどんを食べたものです', '毎日', lead='Lengkapi:', hint='tiap hari'),
     ],
     vocab=[
-        ('Kebiasaan dan usaha belajar', ['tsuzukeru-v', 'hayane', 'kurikaeshite', 'kiroku']),
-        ('Perjuangan dan hasil', ['kurou', 'ureshii', 'shippai', 'seikou', 'dekimashita']),
+        ('Kebiasaan dan usaha belajar', ['tsuzukeru-v', 'hayane', 'kurikaeshite', 'kiroku', 'keizoku', 'kaizen', 'baransu', 'juuyou']),
+        ('Perjuangan dan hasil', ['kurou', 'ureshii', 'shippai', 'seikou', 'dekimashita', 'seichou', 'konnan']),
     ],
     trace=['kiroku', 'kurou'],
     spell=['hayane', 'seikou'],
@@ -32,7 +32,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('つかれた時は早寝することです', 'ことです', hint='sebaiknya'),
-                order('かぜの時はゆっくり休むことです', ['かぜの時は', 'ゆっくり', '休む', 'ことです']),
+                order('つかれた時は早寝することです', ['つかれた時は', '早寝', 'する', 'ことです']),
                 write('Tulis: "Untuk kanji, kuncinya menulis berulang-ulang."', 'かんじはくりかえして書くことです'),
             ],
         ),
@@ -40,14 +40,14 @@ BOOK = Book(
             'karakoso',
             '〜からこそ: justru karena ...',
             'bentuk biasa (N / なA + だ) + からこそ + hasil',
-            examples=['くろうしたからこそ、合格がうれしいです', 'しっぱいしたからこそ、せいこう出来ました'],
+            examples=['くろうしたからこそ、合格がうれしいです', 'しっぱいしたからこそ、せいこうできました'],
             body='Tambahkan *こそ* di belakang *から* untuk menyorot satu alasan utama secara penuh perasaan ("justru karena pernah gagal, saya bisa berhasil"). Sering dipakai untuk hasil yang positif atau bermakna.',
             tips=[
                 'Untuk kata benda, pakai だ sebelum からこそ; untuk kata kerja atau kata sifat い, langsung からこそ (くろうしたからこそ, しっぱいしたからこそ).',
             ],
             exercise=[
                 fill('くろうしたからこそ、合格がうれしいです', 'からこそ', hint='justru karena'),
-                order('しっぱいしたからこそ、せいこう出来ました', ['しっぱいした', 'からこそ、', 'せいこう', '出来ました']),
+                order('しっぱいしたからこそ、せいこうできました', ['しっぱいした', 'からこそ、', 'せいこう', 'できました']),
                 write('Tulis: "Justru karena susah payah, lulusnya terasa senang."', 'くろうしたからこそ、合格がうれしいです'),
             ],
         ),
@@ -65,9 +65,9 @@ BOOK = Book(
         'lines': [
             ('Rina', '日本語が上手になりたいなら、毎日続けることです'),
             ('Rina', 'つかれた時は早寝することです'),
-            ('Kenji', 'かぜの時はゆっくり休むことです'),
+            ('Kenji', 'かんじはくりかえして書くことです'),
             ('Rina', 'くろうしたからこそ、合格がうれしいです'),
-            ('Kenji', 'しっぱいしたからこそ、せいこう出来ました'),
+            ('Kenji', 'しっぱいしたからこそ、せいこうできました'),
         ],
         'questions': [
             ask('Apa kunci agar jago bahasa Jepang menurut Rina?', 'Terus belajar setiap hari (毎日続けることです).'),
@@ -86,7 +86,7 @@ BOOK = Book(
     ],
     final=[
         read('日本語が上手になりたいなら、毎日続けることです'),
-        read('しっぱいしたからこそ、せいこう出来ました'),
+        read('しっぱいしたからこそ、せいこうできました'),
         write('Tulis: "Kalau capek, sebaiknya tidur cepat."', 'つかれた時は早寝することです'),
         kanji_write(('にわ', '庭'), ('てんきん', '転勤'), ('しんきょ', '新居'), ('こまる', '困る'), ('ちこく', '遅刻')),
     ],

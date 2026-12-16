@@ -48,8 +48,8 @@ def _build():
             'te-kurenai': {
                 'title': 'Vてくれない・Vてもらえない',
                 'reason': text(
-                    'Pakai Vてくれない? atau Vてもらえない? untuk minta tolong secara santai ke orang yang akrab.',
-                    'Use Vてくれない? or Vてもらえない? to casually ask someone close for a favor.',
+                    'Pakai Vてくれない？ atau Vてもらえない？ untuk minta tolong secara santai ke orang yang akrab.',
+                    'Use Vてくれない？ or Vてもらえない？ to casually ask someone close for a favor.',
                 ),
             },
             'youni-iwareta': {
@@ -82,13 +82,13 @@ def _build():
                      'Malam hari saya ingin kamu tidak menelepon.',
                      'At night I want you not to call.', 'te-hoshii')
 
-    TETSUDAI_KURENAI = L('{chotto}{help-te}{kurenai}',
+    TETSUDAI_KURENAI = L('{chotto}{help-te}{kurenai}？',
                          'Bisa bantu aku sebentar?',
                          'Can you help me for a bit?', 'te-kurenai')
-    JITENSHA_MORAENAI = L('{bicycle}を{lend-te}{moraenai}',
+    JITENSHA_MORAENAI = L('{bicycle}を{lend-te}{moraenai}？',
                           'Bisa pinjamin sepedanya?',
                           'Could you lend me the bicycle?', 'te-kurenai')
-    KAGI_KURENAI = L('{kagi}を{kaeshite}{kurenai}',
+    KAGI_KURENAI = L('{kagi}を{kaeshite}{kurenai}？',
                      'Bisa kembalikan kuncinya?',
                      'Can you give the key back?', 'te-kurenai')
 
@@ -108,7 +108,7 @@ def _build():
     DOUGU_HOSHII = L('{dougu}を{lend-te}{hoshii-te}です',
                      'Saya ingin dipinjami alatnya.',
                      'I would like you to lend me the tool.', 'te-hoshii')
-    HASHIGO_KURENAI = L('{hashigo}を{lend-te}{kurenai}',
+    HASHIGO_KURENAI = L('{hashigo}を{lend-te}{kurenai}？',
                         'Bisa pinjamin tangga lipatnya?',
                         'Can you lend me the ladder?', 'te-kurenai')
     KOZUTSUMI_IWARETA = L('{rusu}の{aida}に{kozutsumi}を{azukaru-v}{youni-iwaremashita}',
@@ -172,8 +172,8 @@ def _build():
                 {'words': ['kurenai', 'moraenai', *groups['tools']]},
                 p.pattern(
                     'te-kurenai',
-                    'Pakai てくれない? atau てもらえない? untuk minta tolong santai: ちょっとてつだってくれない?',
-                    'Use てくれない? or てもらえない? for a casual favor: ちょっとてつだってくれない?',
+                    'Pakai てくれない？ atau てもらえない？ untuk minta tolong santai: ちょっとてつだってくれない？',
+                    'Use てくれない？ or てもらえない？ for a casual favor: ちょっとてつだってくれない？',
                     TETSUDAI_KURENAI,
                     JITENSHA_MORAENAI,
                 ),
@@ -188,14 +188,14 @@ def _build():
                 p.write(
                     's2-write-jitensha',
                     'te-kurenai',
-                    '{bicycle}を{lend-te}{moraenai}',
+                    '{bicycle}を{lend-te}{moraenai}？',
                     'Minta tolong santai: bisa pinjamin sepedanya?',
                     'Ask casually: could you lend me the bicycle?',
                 ),
                 p.write(
                     's2-write-kagi',
                     'te-kurenai',
-                    '{kagi}を{kaeshite}{kurenai}',
+                    '{kagi}を{kaeshite}{kurenai}？',
                     'Minta tolong santai: bisa kembalikan kuncinya?',
                     'Ask casually: can you give the key back?',
                 ),
@@ -286,7 +286,7 @@ def _build():
                 p.write(
                     'palm-kurenai',
                     'te-kurenai',
-                    '{chotto}{help-te}{kurenai}',
+                    '{chotto}{help-te}{kurenai}？',
                     'Minta tolong santai: bisa bantu aku sebentar?',
                     'Ask casually: can you help me for a bit?',
                 ),
@@ -317,7 +317,7 @@ def _build():
                 p.write(
                     'rev-kurenai',
                     'te-kurenai',
-                    '{kagi}を{kaeshite}{kurenai}',
+                    '{kagi}を{kaeshite}{kurenai}？',
                     'Minta tolong santai: bisa kembalikan kuncinya?',
                     'Ask casually: can you give the key back?',
                 ),

@@ -318,6 +318,51 @@ def _collect_valid_lines(paw, allowed_words, allowed_patterns):
     return list(by_jp.values())
 
 
+_YN_PREFIX = ('はい、', 'いいえ、', 'ええ、', 'うん、', 'ううん、')
+_WH_WORDS = ('どう', 'なに', 'なん', '何', 'どこ', 'いつ', 'だれ', 'いくつ', 'いくら', 'どちら', 'どの', 'どんな')
+
+
+def _is_question(jp):
+    return jp.endswith(('か', '？', '?'))
+
+
+def _is_yes_no_reply(jp):
+    return jp.startswith(_YN_PREFIX)
+
+
+def _is_wh_question(jp):
+    return _is_question(jp) and any(w in jp for w in _WH_WORDS)
+
+
+def _topic_of(line):
+    from sessions import subject_of
+    subj = subject_of(line)
+    if subj:
+        return subj
+    jp = line['jp']
+    idx = jp.find('は', 1)
+    return jp[:idx] if idx > 0 else ''
+
+
+def _pair_coherent(a, b, allow_stmt_q=False, allow_unmatched_q=False):
+    ja, jb = a['jp'], b['jp']
+    if _is_yes_no_reply(ja):
+        return False
+    if _is_yes_no_reply(jb):
+        return _is_question(ja) and not _is_wh_question(ja)
+    if _is_question(ja):
+        if _is_question(jb):
+            return False
+        ta, tb = _topic_of(a), _topic_of(b)
+        if ta and tb and ta != tb:
+            return False
+        if not allow_unmatched_q and not (ta and ta == tb):
+            return False
+    elif _is_question(jb) and not allow_stmt_q:
+        return False
+    return True
+
+
 def _make_two_line_listen(key, lines):
     """Buat soal dengar 2 kalimat dari kalimat yang SUDAH punya rekaman Azure (0 klip baru) dengan 3 pilihan G44/G46."""
     import rapi
@@ -336,46 +381,60 @@ def _make_two_line_listen(key, lines):
             uniq.append(ln)
     assert len(uniq) >= 3, f'{key}: butuh minimal 3 kalimat berklip unik, dapat {len(uniq)}'
 
-    # Cari pasangan jawaban [a, b] dan pengecoh [a, c], [d, b] yang lolos fair_choices, similar_lines, tense_only, dan rapi.
-    for i, a in enumerate(uniq):
-        for j, b in enumerate(uniq):
-            if i == j:
-                continue
-            c_cands = [x for k, x in enumerate(uniq) if k not in (i, j)
-                       and similar_lines(b, x) and not tense_only(b, x)]
-            d_cands = [x for k, x in enumerate(uniq) if k not in (i, j)
-                       and similar_lines(a, x) and not tense_only(a, x)]
-            for c in c_cands[:4]:
-                for d in d_cands[:4]:
-                    if c['jp'] == b['jp'] or d['jp'] == a['jp']:
-                        continue
-                    choices = [
-                        [copy.deepcopy(a), copy.deepcopy(b)],
-                        [copy.deepcopy(a), copy.deepcopy(c)],
-                        [copy.deepcopy(d), copy.deepcopy(b)],
-                    ]
-                    cand = {'key': key, 'kind': 'listen', 'lines': copy.deepcopy(choices[0]), 'choices': choices}
-                    if fair_choices(choices) and rapi.exercise_ok(cand):
-                        return cand
-    # Cadangan 1: cari pasangan apa pun dari kalimat berklip yang lolos fair_choices + rapi.exercise_ok.
-    for i, a in enumerate(uniq[:10]):
-        for j, b in enumerate(uniq[:10]):
-            if i == j:
-                continue
-            others = [x for k, x in enumerate(uniq[:10]) if k not in (i, j)]
-            for c in others[:5]:
-                for d in others[:5]:
-                    if c['jp'] == b['jp'] or d['jp'] == a['jp']:
-                        continue
-                    choices = [
-                        [copy.deepcopy(a), copy.deepcopy(b)],
-                        [copy.deepcopy(a), copy.deepcopy(c)],
-                        [copy.deepcopy(d), copy.deepcopy(b)],
-                    ]
-                    cand = {'key': key, 'kind': 'listen', 'lines': copy.deepcopy(choices[0]), 'choices': choices}
-                    if fair_choices(choices) and rapi.exercise_ok(cand):
-                        return cand
-    # Cadangan 2: pola [a, b], [a, c], [c, b] atau [d, b] dari kalimat berklip.
+    def _search(require_similar, require_coherent, require_distractor_coherent=False,
+                allow_stmt_q=False, allow_unmatched_q=False):
+        pool = uniq if require_similar else uniq[:10]
+        for i, a in enumerate(pool):
+            for j, b in enumerate(pool):
+                if i == j:
+                    continue
+                if require_coherent and not _pair_coherent(
+                        a, b, allow_stmt_q=allow_stmt_q, allow_unmatched_q=allow_unmatched_q):
+                    continue
+                if require_similar:
+                    c_cands = [x for k, x in enumerate(pool) if k not in (i, j)
+                               and similar_lines(b, x) and not tense_only(b, x)][:4]
+                    d_cands = [x for k, x in enumerate(pool) if k not in (i, j)
+                               and similar_lines(a, x) and not tense_only(a, x)][:4]
+                else:
+                    others = [x for k, x in enumerate(pool) if k not in (i, j)][:5]
+                    c_cands = others
+                    d_cands = others
+                for c in c_cands:
+                    for d in d_cands:
+                        if c['jp'] == b['jp'] or d['jp'] == a['jp']:
+                            continue
+                        if require_distractor_coherent and not (
+                                _pair_coherent(a, c, allow_stmt_q=allow_stmt_q, allow_unmatched_q=allow_unmatched_q)
+                                and _pair_coherent(d, b, allow_stmt_q=allow_stmt_q, allow_unmatched_q=allow_unmatched_q)):
+                            continue
+                        choices = [
+                            [copy.deepcopy(a), copy.deepcopy(b)],
+                            [copy.deepcopy(a), copy.deepcopy(c)],
+                            [copy.deepcopy(d), copy.deepcopy(b)],
+                        ]
+                        cand = {'key': key, 'kind': 'listen', 'lines': copy.deepcopy(choices[0]), 'choices': choices}
+                        if fair_choices(choices) and rapi.exercise_ok(cand):
+                            return cand
+        return None
+
+    # Utamakan pasangan yang koheren (bukan tanya-jawab nyasar atau diawali ya/tidak) beserta pengecoh koheren.
+    for params in (
+        (True, True, True, False, False),
+        (True, True, False, False, False),
+        (False, True, True, False, False),
+        (False, True, False, False, False),
+        (True, True, False, False, True),
+        (False, True, False, False, True),
+        (True, True, False, True, True),
+        (False, True, False, True, True),
+        (True, False, False, True, True),
+        (False, False, False, True, True),
+    ):
+        hit = _search(*params)
+        if hit is not None:
+            return hit
+    # Cadangan terakhir: pola [a, b], [a, c], [c, b] atau [d, b] dari kalimat berklip.
     a, b, c = uniq[0], uniq[1], uniq[2]
     d = uniq[3] if len(uniq) >= 4 else c
     choices = [
@@ -814,9 +873,17 @@ def _split_one_paw(old_paw, spec, new_a_num, new_b_num, prior_words, global_word
                 'exercises': extra_ex,
             })
 
-        # Khusus paw-23 B: sisipkan kartu pola `te-form` di langkah pertama bagian B.
+        # Khusus paw-23 B: sisipkan kartu pola `te-form` di langkah pertama bagian B dengan contoh Grup 1.
         if old_paw['id'] == 'paw-23' and half_idx == 1 and te_form_card is not None:
-            # Ganti contoh kartu pola dengan kalimat te-form dari langkah sumber jika contoh lama pakai kata Paw A.
+            g1_examples = [
+                copy.deepcopy(ln)
+                for q in src_steps[0]['exercises']
+                if q.get('kind') in ('listen', 'read')
+                for ln in q.get('lines', [])
+                if ln.get('pattern') == 'te-form' and _has_recorded_clip(ln)
+            ]
+            if len(g1_examples) >= 2:
+                te_form_card['examples'] = g1_examples[:2]
             src_steps[0]['cards'].append(te_form_card)
 
         # Susun 3 jari (one, two, three) dari src_steps.

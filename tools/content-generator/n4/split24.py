@@ -152,6 +152,67 @@ def tidy_understand(key, kind, answer, *distractors, pools=(), words=None):
     return made
 
 
+def single_understand(key, kind, primary, secondary, words=None):
+    """Soal satu kalimat yang langsung lolos G44 (pokok sama, kata isi tertutup, mirip) dan G46 (rapi).
+
+    Mengembalikan daftar kosong bila tidak ada pasangan 3 kalimat yang lolos, supaya `sessions.py` mengisi slot
+    sesinya dengan drill yang sah alih-alih membuang soal sesudah kuota sesi terisi (dan menjaga Cetak Biru).
+    """
+    from n4.common import N4_KNOWN  # noqa: PLC0415
+    from pawkit import KNOWN, KNOWN_SPELLINGS, NAMES  # noqa: PLC0415
+    from sessions import is_content, similar_lines, tense_only  # noqa: PLC0415
+
+    def entry_of(k):
+        return KNOWN.get(k) or NAMES.get(k) or N4_KNOWN.get(k) or (words or {}).get(k)
+
+    def subject_of(line):
+        ends = []
+        for k in line.get('words', []):
+            entry = entry_of(k)
+            if entry:
+                ends.extend([entry['jp'], *entry.get('spellings', []), *KNOWN_SPELLINGS.get(k, [])])
+        jp = line['jp']
+        for idx in range(1, len(jp)):
+            if jp[idx] in 'はが' and any(f and jp[:idx].endswith(f) for f in ends):
+                return jp[:idx]
+        return ''
+
+    def content_of(line):
+        return [k for k in line.get('words', []) if (entry := entry_of(k)) and is_content(entry)]
+
+    pool = []
+    seen_jp = set()
+    for line in [*primary, *secondary]:
+        if line['jp'] not in seen_jp:
+            seen_jp.add(line['jp'])
+            pool.append(line)
+    if len(pool) < 3:
+        return []
+    for ans in pool:
+        subj = subject_of(ans)
+        need = content_of(ans)
+        cands = [
+            o for o in pool
+            if o['jp'] != ans['jp']
+            and o['meaning']['id'] != ans['meaning']['id']
+            and o['meaning']['en'] != ans['meaning']['en']
+            and subject_of(o) == subj
+            and similar_lines(ans, o)
+            and not tense_only(ans, o)
+        ]
+        for i, first in enumerate(cands):
+            for second in cands[i + 1:]:
+                if (first['meaning']['id'] == second['meaning']['id']
+                        or first['meaning']['en'] == second['meaning']['en']):
+                    continue
+                if not all(k in first.get('words', []) or k in second.get('words', []) for k in need):
+                    continue
+                cand = understand(key, kind, [ans], [first], [second])
+                if rapi.exercise_ok(cand):
+                    return [cand]
+    return []
+
+
 def _lines(exercises):
     for q in exercises:
         if q['kind'] in ('listen', 'read'):
@@ -235,7 +296,9 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
         three_cards = [{'carrier': c['char']} for c in kanji]
         three_ex = []
         for c in kanji:
-            others = [x['word'] for x in carriers if x['word'] != c['word'] and usable([x['word']])][:2]
+            others = list(dict.fromkeys(
+                x['word'] for x in carriers if x['word'] != c['word'] and usable([x['word']])
+            ))[:2]
             three_ex.append({'key': f's3-carrier-{c["char"]}', 'kind': 'carrier', 'target': c['word'],
                              'chars': [x['char'] for x in kanji if x['word'] == c['word']],
                              'choices': [c['word'], *others]})
@@ -368,13 +431,13 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
         ]
         three = step('three', 'Ulang dan kanji', 'Review and kanji', three_cards, three_ex)
         four = step('four', 'Latihan gabungan', 'Mixed practice', [], [
-            tidy_understand('s4-listen-mix', 'listen', [la[0], lb[0]], [la[1], lb[1]], [la[2 % len(la)], lb[2 % len(lb)]], pools=(la, lb), words=words_by_key),
+            *single_understand('s4-listen-mix', 'listen', la, lb, words=words_by_key),
             # Satu kalimat per soal baca (supaya bank ujian tahap punya cukup kalimat utuh), diselingi soal tulis.
             understand('s4-read-a', 'read', [la[0]], [la[1]], [lb[0]]),
             dict(copy.deepcopy(wa[0]), key='s4-write-a'),
             understand('s4-read-b', 'read', [lb[1]], [lb[0]], [la[1]]),
             dict(copy.deepcopy(wb[0]), key='s4-write-b'),
-            tidy_understand('s4-read-mix', 'read', [lb[1], la[1]], [lb[0], la[0]], [lb[2 % len(lb)], la[2 % len(la)]], pools=(la, lb), words=words_by_key),
+            *single_understand('s4-read-mix', 'read', lb, la, words=words_by_key),
             dict(copy.deepcopy(wa[1 % len(wa)]), key='s4-write-a2'),
             dict(copy.deepcopy(wb[1 % len(wb)]), key='s4-write-b2'),
             *(match(f's4-match-{n + 1}', g) for n, g in enumerate(practice or [list(groups_of(introduced, words_by_key)[-1])])),
@@ -384,7 +447,7 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
             dict(copy.deepcopy(wb[1 % len(wb)]), key='palm-write-b'),
             *([] if lean_writes else [dict(copy.deepcopy(wa[2 % len(wa)]), key='palm-write-a2')]),
             dict(copy.deepcopy(wb[2 % len(wb)]), key='palm-write-b2'),
-            tidy_understand('palm-listen', 'listen', [la[0], lb[1]], [lb[0], la[1]], [la[1], lb[0]], pools=(la, lb), words=words_by_key),
+            *single_understand('palm-listen', 'listen', la, lb, words=words_by_key),
         ])
         groups = groups_of(introduced, words_by_key)
         review = step('review', 'Ingat lagi', 'Recall it', [], [
@@ -394,7 +457,7 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
             *([understand('rev-read-b', 'read', [lb[2]], [lb[1]], [la[0]])] if len(lb) > 2 else []),
             dict(copy.deepcopy(wa[0]), key='rev-write-a2'),
             dict(copy.deepcopy(wb[0]), key='rev-write-b2'),
-            tidy_understand('rev-listen', 'listen', [lb[0], la[-1]], [la[0], lb[-1]], [lb[1], la[1]], pools=(la, lb), words=words_by_key),
+            *single_understand('rev-listen', 'listen', lb, la, words=words_by_key),
             *(match(f'rev-match-{n + 1}', g) for n, g in enumerate(groups)),
         ])
         # Kunci soal unik dalam satu Paw.

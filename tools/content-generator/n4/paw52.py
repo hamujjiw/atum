@@ -32,7 +32,7 @@ def _build():
         n4_word('aida', 'あいだ', 'selama, rentang waktu', 'while, during', '間'),
         n4_word('miokuru-v', 'みおくる', 'mengantar keberangkatan', 'to see someone off', '見送る'),
         # --- Bentuk kata kerja untuk templat kalimat tokoro / ta-bakari / aida-ni ---
-        form('tokoro', 'ところ', 'saat/titik waktu (baru akan/sedang/baru saja)', 'just about to / in the middle of / just finished', new_sense=True),
+        form('tokoro', 'ところ', 'saat, titik waktu', 'exact point in an action', new_sense=True),
         form('bakari', 'ばかり', 'baru saja (secara psikologis)', 'just recently'),
         form('noru-tokoro', 'のるところ', 'baru akan naik', 'just about to board', '乗るところ'),
         form('tsuita', 'ついた', 'telah tiba (bentuk -ta)', 'arrived (plain past)', '着いた'),
@@ -83,7 +83,7 @@ def _build():
         p.make_carrier('始', 'begin-v', 'はじ', 'hajimeru-v'),
         p.make_carrier('終', 'end-v', 'お', 'owatta'),
         p.make_carrier('着', 'arrive-v', 'つ', 'tsuita'),
-        p.make_carrier('発', 'shuppatsu', 'はつ', 'shuppatsushimasu'),
+        p.make_carrier('発', 'shuppatsu', 'ぱつ', 'shuppatsushimasu'),
         p.make_carrier('次', 'tsugi', 'つぎ'),
         p.make_carrier('別', 'wakareru-v', 'わか', 'wakaremashita'),
     ]
@@ -124,20 +124,20 @@ def _build():
     MATSU_AIDANI = L('{platform}で{matteiru}{aida}に、{kibidango}を{buy-te}おきました',
                      'Sambil menunggu di peron, saya membeli kibidango dulu.',
                      'While waiting on the platform, I bought kibidango in advance.', 'aida-ni')
-    NIZUKURI_AIDANI = L('{nizukurishiteiru}{aida}に、{memory-n}の{photo}が{miemasu}',
-                        'Selama berkemas, foto-foto kenangan terlihat lagi.',
-                        'While packing, photos full of memories come into view.', 'aida-ni')
+    NIZUKURI_AIDANI = L('{nizukurishiteiru}{aida}に、{memory-n}の{photo}が見つかりました',
+                        'Saat berkemas, saya menemukan foto kenangan.',
+                        'While packing, I found photos full of memories.', 'aida-ni')
     NORU_AIDANI = L('{shinkansen}に{notteiru}{aida}に、{madogawa}の{shiteiseki}で{slowly}します',
                     'Selama naik Shinkansen, saya bersantai di kursi reservasi dekat jendela.',
                     'While riding the Shinkansen, I relax in the reserved window seat.', 'aida-ni')
 
     # --- Langkah 3: kontras 〜たところ vs 〜たばかり & perpisahan di Stasiun Okayama ---
-    OSEWA_LINE = L('{okayama}では{osewaninarimashita}、{ogenkide}',
-                   'Terima kasih atas segala bantuan selama di Okayama; semoga sehat selalu.',
-                   'Thank you for everything in Okayama; please stay well.', None)
-    MATA_KOBE = L('{ticket-gate}で{friend}と{wakaremashita}、{mataaimashou}',
-                  'Saya berpisah dengan teman di gerbang tiket; sampai jumpa lagi.',
-                  'I parted ways with my friend at the ticket gate; let us meet again.', None)
+    OSEWA_LINE = L('{okayama}では{osewaninarimashita}。{ogenkide}',
+                   'Terima kasih atas bantuannya di Okayama. Semoga sehat.',
+                   'Thank you for everything in Okayama. Please stay well.', None)
+    MATA_KOBE = L('{ticket-gate}で{friend}と{wakaremashita}。{mataaimashou}',
+                  'Saya berpisah dengan teman di gerbang tiket. Sampai jumpa!',
+                  'I parted with my friend at the ticket gate. See you again!', None)
     JIYUUSEKI_LINE = L('{shiteiseki}ではなく{jiyuuseki}ですが、{choushi}は{good}です',
                        'Bukan kursi reservasi melainkan kursi bebas, tapi kondisinya nyaman.',
                        'It is a non-reserved seat rather than reserved, but it feels good.', None)
@@ -269,7 +269,7 @@ def _build():
                 p.write(
                     's3-write-osewa',
                     'aida-ni',
-                    '{okayama}では{osewaninarimashita}、{ogenkide}',
+                    '{okayama}では{osewaninarimashita}。{ogenkide}',
                     'Pamit hangat: terima kasih atas bantuannya di Okayama, sehat selalu.',
                     'Warm farewell: thank you for everything in Okayama, stay well.',
                 ),
@@ -295,9 +295,9 @@ def _build():
                 p.write(
                     's4-write-mata',
                     'tokoro',
-                    '{ticket-gate}で{friend}と{wakaremashita}、{mataaimashou}',
-                    'Ceritakan: saya berpisah dengan teman di gerbang tiket; sampai jumpa lagi.',
-                    'Say: I parted ways with my friend at the ticket gate; let us meet again.',
+                    '{ticket-gate}で{friend}と{wakaremashita}。{mataaimashou}',
+                    'Ceritakan: saya berpisah dengan teman di gerbang tiket. Sampai jumpa!',
+                    'Say: I parted with my friend at the ticket gate. See you again!',
                 ),
             ],
         ),
@@ -354,9 +354,9 @@ def _build():
                 p.write(
                     'rev-aidani',
                     'aida-ni',
-                    '{nizukurishiteiru}{aida}に、{memory-n}の{photo}が{miemasu}',
-                    'Ceritakan: selama berkemas, foto-foto kenangan terlihat lagi.',
-                    'Say: while packing, photos full of memories come into view.',
+                    ['{nizukurishiteiru}{aida}に、{memory-n}の{photo}が見つかりました', '{nizukurishiteiru}{aida}に、{memory-n}の{photo}がみつかりました'],
+                    'Ceritakan: saat berkemas, saya menemukan foto kenangan.',
+                    'Say: while packing, I found photos full of memories.',
                 ),
                 understand('rev-listen', 'listen', [OSEWA_LINE, SENGETSU_BAKARI], [IMA_NORU, MATSU_AIDANI], [MATA_KOBE, HAJIMARU_KOBE]),
                 *(match(f'rev-match-{name}', keys) for name, keys in groups.items()),

@@ -12,11 +12,11 @@ BOOK = Book(
     warmup=[
         fill('てばさきがおいしいものだから、食べすぎました', 'ものだから', lead='Lengkapi:', hint='soalnya'),
         fill('食堂は安いはんめん、種類が少ないです', 'はんめん', lead='Lengkapi:', hint='di sisi lain'),
-        fill('みそカツはおいしいはんめん、カロリーが多いです', 'カロリー', lead='Lengkapi:', hint='kalori'),
+        fill('名古屋の気候は、夏が暑いはんめん、冬は寒いです', '気候', lead='Lengkapi:', hint='iklim'),
     ],
     vocab=[
-        ('Perubahan menu dan tren', ['kansei', 'menyuu', 'owarimashita', 'herimashita']),
-        ('Berjalan ke Osu', ['oosu', 'nukemichi', 'aruite']),
+        ('Perubahan menu dan tren', ['kansei', 'menyuu', 'owarimashita', 'herimashita', 'yunyuu', 'tamotsu', 'enerugi']),
+        ('Berjalan ke Osu', ['oosu', 'nukemichi', 'aruite', 'shimin', 'shisetsu', 'hanni', 'tonikaku']),
     ],
     trace=['oosu', 'kansei'],
     spell=['menyuu', 'nukemichi'],
@@ -31,7 +31,7 @@ BOOK = Book(
                 'Bedakan 一方です di akhir kalimat (terus berubah ke satu arah) dengan いっぽうで di tengah kalimat (mengontraskan dua hal berbeda).',
             ],
             exercise=[
-                fill('みそカツは人気があるいっぽうで、きらいな人もいます', 'いっぽうで', hint='sementara di sisi lain'),
+                fill('新しいメニューが完成したいっぽうで、古いメニューは終わりました', 'いっぽうで', hint='sementara di sisi lain'),
                 order('彼はたばこを吸わないいっぽうで、お酒はよく飲みます', ['彼は', 'たばこを吸わない', 'いっぽうで、', 'お酒はよく飲みます']),
                 write('Tulis: "Kafe bertambah, sementara kantin berkurang."', 'きっさてんが増えるいっぽうで、食堂はへりました'),
             ],
@@ -61,17 +61,17 @@ BOOK = Book(
     },
     dialog={
         'title': 'Jalan kaki menuju kawasan Osu',
-        'intro': 'Sambil mencari jalan menuju kawasan belanja Osu, Yuki dan Rina mengobrol tentang rasa miso katsu dan rute tercepat.',
+        'intro': 'Sambil mencari jalan menuju kawasan belanja Osu, Yuki dan Rina mengobrol tentang kafe, kantin, dan rute tercepat.',
         'lines': [
-            ('Yuki', 'みそカツは人気があるいっぽうで、きらいな人もいます'),
-            ('Rina', 'みそカツはおいしいはんめん、カロリーが多いです'),
+            ('Yuki', 'きっさてんが増えるいっぽうで、食堂はへりました'),
+            ('Rina', '名古屋の気候は、夏が暑いはんめん、冬は寒いです'),
             ('Yuki', '新しいメニューが完成したいっぽうで、古いメニューは終わりました'),
             ('Rina', '電車を待つくらいなら、歩いて行きます'),
             ('Yuki', '高い店で買うくらいなら、おおすで買うほうがいいです'),
         ],
         'questions': [
             ask('Kenapa Rina memilih jalan kaki?', 'Karena daripada menunggu kereta, ia lebih memilih berjalan kaki (電車を待つくらいなら、歩いて行きます).'),
-            ask('Apa dua sisi pendapat orang terhadap miso katsu menurut Yuki?', 'Di satu sisi populer, tetapi di sisi lain ada juga orang yang tidak suka.'),
+            ask('Perubahan apa yang terjadi pada kafe dan kantin menurut Yuki?', 'Kafe bertambah (きっさてんが増える), sementara kantin berkurang (食堂はへりました).'),
         ],
     },
     culture=[

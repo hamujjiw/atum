@@ -89,20 +89,20 @@ def _build():
 
     # --- Langkah 1: sonkeigo-tokushu (menyambut tamu & guru di Okayama) ---
     SENSEI_OKAYAMA = L('{teacher}は{tomorrow}{okayama}へ{irasshaimasu}',
-                       'Guru akan datang ke Okayama besok (hormat).',
-                       'The teacher is coming to Okayama tomorrow (honorific).', 'sonkeigo-tokushu')
+                       'Guru akan datang ke Okayama besok.',
+                       'The teacher is coming to Okayama tomorrow.', 'sonkeigo-tokushu')
     OKYAKU_TEA = L('{okyakusama}、{tea}を{meshiagarimasuka}',
-                   'Tamu yang terhormat, apakah Anda berkenan minum teh?',
-                   'Dear guest, would you like some tea?', 'sonkeigo-tokushu')
+                   'Permisi, apakah Anda ingin minum teh?',
+                   'Excuse me, would you like some tea?', 'sonkeigo-tokushu')
     SHACHOU_IRASSHAI = L('{boss}は{ryokan}に{irasshaimashita}',
                          'Pak Direktur telah tiba di penginapan tradisional.',
                          'The company president has arrived at the ryokan.', 'sonkeigo-tokushu')
     SENSEI_OSSHARU = L('{teacher}は{kibidango}がおいしいと{osshaimashita}',
-                       'Guru berkata bahwa kibidango itu enak (hormat).',
-                       'The teacher said that kibidango is delicious (honorific).', 'sonkeigo-tokushu')
+                       'Guru berkata bahwa kibidango itu enak.',
+                       'The teacher said that kibidango is delicious.', 'sonkeigo-tokushu')
     OKYAKU_GORAN = L('{okyakusama}は{korakuen}を{goranninarimashita}',
-                     'Tamu telah melihat Taman Korakuen (hormat).',
-                     'The guest saw Korakuen Garden (honorific).', 'sonkeigo-tokushu')
+                     'Tamu telah melihat Taman Korakuen.',
+                     'The guest saw Korakuen Garden.', 'sonkeigo-tokushu')
     YOKOSO_OKAYAMA = L('{youkoso}、{okayama}の{ryokan}へ{irasshaimashita}',
                        'Selamat datang di penginapan tradisional Okayama.',
                        'Welcome to our Okayama ryokan.', 'sonkeigo-tokushu')
@@ -114,35 +114,35 @@ def _build():
     SHOUSHOU_MATSU = L('{furonto}で{shoushou}{omachikudasai}',
                        'Mohon tunggu sebentar di meja resepsionis.',
                        'Please wait a moment at the front desk.', 'o-kudasai')
-    DOUZO_AGARU = L('{please}{oagarikudasai}、{oshibori}と{tea}です',
-                    'Silakan masuk ke dalam; ini handuk hangat dan tehnya.',
-                    'Please come inside; here is a warm towel and tea.', 'o-kudasai')
-    ONSEN_HAIRU = L('{yukata}で{onsen}に{ohairikudasai}',
-                    'Silakan masuk ke pemandian air panas dengan mengenakan yukata.',
-                    'Please enter the hot spring wearing a yukata.', 'o-kudasai')
+    DOUZO_AGARU = L('{please}{oagarikudasai}。{oshibori}と{tea}です',
+                    'Silakan masuk ke dalam. Ini handuk hangat dan tehnya.',
+                    'Please come inside. Here is a warm towel and tea.', 'o-kudasai')
+    ONSEN_HAIRU = L('{please}、{slowly}{onsen}に{ohairikudasai}',
+                    'Silakan nikmati pemandian air panas dengan santai.',
+                    'Please relax and enjoy the hot spring.', 'o-kudasai')
     SHACHOU_KAERU = L('{boss}は{tomorrow}{okaerininarimasu}',
-                      'Pak Direktur akan pulang besok (hormat).',
-                      'The company president will return home tomorrow (honorific).', 'o-ni-narimasu')
+                      'Pak Direktur akan pulang besok.',
+                      'The company president will return home tomorrow.', 'o-ni-narimasu')
     SENSEI_YOMU = L('{teacher}は{ryokan}の{annai}を{oyomininarimasu}',
-                    'Guru membaca panduan penginapan (hormat).',
-                    'The teacher reads the ryokan guide (honorific).', 'o-ni-narimasu')
+                    'Guru membaca panduan penginapan.',
+                    'The teacher reads the ryokan guide.', 'o-ni-narimasu')
 
     # --- Langkah 3: pemetaan 3 tingkat (biasa → sopan → hormat) & layanan ryokan ---
-    ZABUTON_SUWARU = L('{zabuton}に{osuwarikudasai}、{kibidango}を{meshiagarimasuka}',
-                       'Silakan duduk di bantal tatami; apakah Anda berkenan mencicipi kibidango?',
-                       'Please sit on the floor cushion; would you like some kibidango?', 'o-kudasai')
+    ZABUTON_SUWARU = L('{zabuton}に{osuwarikudasai}。{kibidango}を{meshiagarimasuka}',
+                       'Silakan duduk di bantal tatami. Apakah Anda mau kibidango?',
+                       'Please sit on the floor cushion. Would you like kibidango?', 'o-kudasai')
     CHOKK_YASUMU = L('{yuushoku}のあと、{room}で{oyasumininarimasu}',
-                     'Setelah makan malam, beliau beristirahat di kamar (hormat).',
-                     'After dinner, they rest in the room (honorific).', 'o-ni-narimasu')
-    CHECKIN_KASHIKO = L('{kashikomarimashita}、{chekkuin}の{annai}を{gorankudasai}',
-                        'Baik, segera dilaksanakan; silakan lihat panduan check-in.',
-                        'Certainly; please take a look at the check-in guide.', 'o-kudasai')
+                     'Setelah makan malam, beliau beristirahat di kamar.',
+                     'After dinner, they rest in the room.', 'o-ni-narimasu')
+    CHECKIN_KASHIKO = L('{kashikomarimashita}。{chekkuin}の{annai}を{gorankudasai}',
+                        'Baik, dimengerti. Silakan lihat panduan check-in.',
+                        'Certainly. Please take a look at the check-in guide.', 'o-kudasai')
     CHECKOUT_KAERU = L('{choushoku}のあと、{okyakusama}は{chekkuauto}して{okaerininarimasu}',
-                       'Setelah sarapan, tamu melakukan check-out lalu pulang (hormat).',
-                       'After breakfast, the guest checks out and heads home (honorific).', 'o-ni-narimasu')
+                       'Setelah sarapan, tamu check-out lalu pulang.',
+                       'After breakfast, the guest checks out and heads home.', 'o-ni-narimasu')
     SENSEI_KAKU = L('{teacher}は{name}を{okakininarimashita}',
-                    'Guru telah menuliskan namanya (hormat).',
-                    'The teacher wrote their name (honorific).', 'o-ni-narimasu')
+                    'Guru telah menuliskan namanya.',
+                    'The teacher wrote their name.', 'o-ni-narimasu')
     TENIN_ANNAI = L('{clerk}は{kochira}へ{okyakusama}を{annai}します',
                     'Pegawai memandu tamu ke sebelah sini.',
                     'The staff guides the guest this way.', None)
@@ -193,8 +193,8 @@ def _build():
                     's1-write-tea',
                     'sonkeigo-tokushu',
                     '{okyakusama}、{tea}を{meshiagarimasuka}',
-                    'Tawarkan hormat: apakah Anda berkenan minum teh?',
-                    'Offer respectfully: dear guest, would you like some tea?',
+                    'Tawarkan hormat: apakah Anda ingin minum teh?',
+                    'Offer respectfully: excuse me, would you like some tea?',
                 ),
                 match('s1-match-guest', groups['guest']),
                 match('s1-match-honorifics', groups['honorifics']),
@@ -238,9 +238,9 @@ def _build():
                 p.write(
                     's3-write-agaru',
                     'o-kudasai',
-                    '{please}{oagarikudasai}、{oshibori}と{tea}です',
-                    'Sambut tamu: silakan masuk ke dalam; ini handuk hangat dan tehnya.',
-                    'Welcome the guest: please come inside; here is a warm towel and tea.',
+                    '{please}{oagarikudasai}。{oshibori}と{tea}です',
+                    'Sambut tamu: silakan masuk ke dalam. Ini handuk hangat dan tehnya.',
+                    'Welcome the guest: please come inside. Here is a warm towel and tea.',
                 ),
                 match('s2-match-ryokan-a', groups['ryokan-a']),
                 match('s2-match-forms-b', groups['forms-b']),
@@ -294,9 +294,9 @@ def _build():
                 p.write(
                     's4-write-kashiko',
                     'o-kudasai',
-                    '{kashikomarimashita}、{chekkuin}の{annai}を{gorankudasai}',
-                    'Jawab tamu: baik, segera dilaksanakan; silakan lihat panduan check-in.',
-                    'Reply to the guest: certainly; please take a look at the check-in guide.',
+                    '{kashikomarimashita}。{chekkuin}の{annai}を{gorankudasai}',
+                    'Jawab tamu: baik, dimengerti. Silakan lihat panduan check-in.',
+                    'Reply to the guest: certainly. Please take a look at the check-in guide.',
                 ),
                 p.write(
                     's4-write-goran',
@@ -347,8 +347,8 @@ def _build():
                     'rev-sonkeigo',
                     'sonkeigo-tokushu',
                     '{okyakusama}、{tea}を{meshiagarimasuka}',
-                    'Tawarkan hormat: apakah Anda berkenan minum teh?',
-                    'Offer respectfully: dear guest, would you like some tea?',
+                    'Tawarkan hormat: apakah Anda ingin minum teh?',
+                    'Offer respectfully: excuse me, would you like some tea?',
                 ),
                 p.write(
                     'rev-okudasai',

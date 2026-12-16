@@ -15,8 +15,8 @@ BOOK = Book(
         fill('愛知県の人口は開発にともなって増えました', '人口', lead='Lengkapi:', hint='penduduk'),
     ],
     vocab=[
-        ('Situasi dan tingkat', ['isoideiru', 'teido']),
-        ('Ikon Nagoya', ['shachihoko', 'nagoyajou']),
+        ('Situasi dan tingkat', ['isoideiru', 'teido', 'kokkyou', 'kokuseki', 'zairyuu', 'imin', 'touroku']),
+        ('Ikon Nagoya', ['shachihoko', 'nagoyajou', 'kokusai', 'kokumin', 'kibo', 'chuuou']),
     ],
     trace=['teido', 'nagoyajou'],
     spell=['shachihoko', 'isoideiru'],
@@ -26,13 +26,13 @@ BOOK = Book(
             'Nにかぎって: justru hanya saat N (biasanya kejadian sial)',
             'N (hari / saat) + にかぎって + kejadian sial tak terduga',
             examples=['急いでいるひにかぎって電車が遅れました', 'かさを忘れたひにかぎって雨が降る'],
-            body='Gunakan *Nにかぎって* untuk mengeluhkan kejadian kurang beruntung yang seakan-akan sengaja muncul tepat di hari atau saat yang tidak diinginkan ("justru pas buru-buru, kereta telat", "justru pas hari libur, cuaca jelek").',
+            body='Gunakan *Nにかぎって* untuk mengeluhkan kejadian kurang beruntung yang seakan-akan sengaja muncul tepat di hari atau saat yang tidak diinginkan ("justru pas buru-buru, kereta telat", "justru pas lupa payung, hujan turun").',
             tips=[
                 'Perhatikan bedanya: にかぎって ("justru di saat itu saja") vs にかぎらず ("tidak terbatas pada itu saja / bukan hanya").',
             ],
             exercise=[
                 fill('急いでいるひにかぎって電車が遅れました', 'にかぎって', hint='justru di hari'),
-                order('休みのひにかぎって天気が悪いです', ['休みのひ', 'にかぎって', '天気が', '悪いです']),
+                order('かさを忘れたひにかぎって雨が降る', ['かさを忘れたひ', 'にかぎって', '雨が', '降る']),
                 write('Tulis: "Justru di hari ujian, saya kesiangan."', 'テストのひにかぎってねぼうしてしまいます'),
             ],
         ),
@@ -61,17 +61,17 @@ BOOK = Book(
     },
     dialog={
         'title': 'Hari sial dan rencana ke Kastil Nagoya',
-        'intro': 'Kenji mengeluh soal cuaca dan kereta yang terlambat, lalu Yuki menyemangatinya dengan cerita tentang Kastil Nagoya.',
+        'intro': 'Kenji dan Yuki saling mengeluh soal hari sial, lalu Yuki menyemangatinya dengan cerita tentang Kastil Nagoya.',
         'lines': [
             ('Kenji', '急いでいるひにかぎって電車が遅れました'),
-            ('Kenji', 'かさを忘れたひにかぎって雨が降る'),
-            ('Kenji', '休みのひにかぎって天気が悪いです'),
+            ('Yuki', 'かさを忘れたひにかぎって雨が降る'),
+            ('Kenji', 'テストのひにかぎってねぼうしてしまいます'),
+            ('Yuki', '明日晴れるといいですね'),
             ('Yuki', '名古屋城はにほんじんにかぎらず外国人にも人気があります'),
-            ('Yuki', 'しゃちほこは名古屋城にかぎらず他のお城にもあります'),
         ],
         'questions': [
-            ask('Kejadian sial apa saja yang dikeluhkan Kenji dengan 〜にかぎって?', 'Kereta telat pas buru-buru, hujan pas lupa payung, dan cuaca buruk pas hari libur.'),
-            ask('Apakah shachihoko hanya ada di Kastil Nagoya?', 'Tidak, shachihoko juga ada di kastil-kastil lain (他のお城にもあります).'),
+            ask('Kejadian sial apa saja yang diceritakan Kenji dan Yuki dengan 〜にかぎって?', 'Kereta telat pas buru-buru, hujan pas lupa payung, dan kesiangan pas hari ujian.'),
+            ask('Bagi siapa saja Kastil Nagoya populer menurut Yuki?', 'Bukan hanya bagi orang Jepang, tetapi juga orang asing (にほんじんにかぎらず外国人にも人気があります).'),
         ],
     },
     culture=[

@@ -43,6 +43,24 @@
       "spellings": ["昨年"]
     },
     {
+      "key": "shakaiteki",
+      "jp": "しゃかいてき",
+      "meaning": {
+        "id": "sosial",
+        "en": "social"
+      },
+      "spellings": ["社会的"]
+    },
+    {
+      "key": "kifu",
+      "jp": "きふ",
+      "meaning": {
+        "id": "sumbangan, donasi",
+        "en": "donation"
+      },
+      "spellings": ["寄付"]
+    },
+    {
       "key": "nishikiichiba",
       "jp": "にしきいちば",
       "meaning": {
@@ -86,6 +104,24 @@
         "en": "goods"
       },
       "spellings": ["商品"]
+    },
+    {
+      "key": "keizaiteki",
+      "jp": "けいざいてき",
+      "meaning": {
+        "id": "ekonomis, ekonomi",
+        "en": "economic"
+      },
+      "spellings": ["経済的"]
+    },
+    {
+      "key": "riyou",
+      "jp": "りよう",
+      "meaning": {
+        "id": "pemanfaatan, penggunaan",
+        "en": "use, utilization"
+      },
+      "spellings": ["利用"]
     }
   ],
   "carriers": [
@@ -148,14 +184,17 @@
           "words": ["musume", "sofu"]
         },
         {
-          "words": ["kekkonshiki", "sakunen"]
+          "words": ["kekkonshiki", "sakunen", "shakaiteki"]
+        },
+        {
+          "words": ["kifu"]
         },
         {
           "pattern": "mo-ba-mo",
           "title": "N1も〜ばN2も",
           "body": {
-            "id": "Murah dan enak: 安くもあれ[ば]おいしくも\nAda dan tidak: ある人[も]いれ[ば]",
-            "en": "Cheap and tasty: 安くもあれ[ば]おいしくも\nSome do, some not: ある人[も]いれ[ば]"
+            "id": "Murah dan enak: 安くもあれ[ば]おいしくも[ある]\nAnjing dan kucing: 犬[も]いれ[ば]猫[も]いる",
+            "en": "Cheap and tasty: 安くもあれ[ば]おいしくも[ある]\nDogs and cats: 犬[も]いれ[ば]猫[も]いる"
           },
           "examples": [
             {
@@ -227,7 +266,7 @@
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["kekkonshiki", "musume", "sofu", "sakunen"]
+          "words": ["kekkonshiki", "musume", "sofu", "sakunen", "shakaiteki", "kifu"]
         },
         {
           "kind": "drill",
@@ -244,8 +283,8 @@
               "en": "grandfather"
             },
             {
-              "id": "sedang menarik",
-              "en": "is pulling"
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
             }
           ],
           "answer": 0,
@@ -266,39 +305,29 @@
               "en": "daughter"
             },
             {
-              "id": "wisata",
-              "en": "sightseeing"
+              "id": "asyik, larut",
+              "en": "absorbed in"
             }
           ],
           "answer": 0,
           "key": "one-03-l02"
         },
         {
-          "key": "one-05-l05",
-          "kind": "match",
-          "words": ["kubi", "nebusoku", "ha", "gionmatsuri"]
+          "kind": "drill",
+          "type": "L04",
+          "words": ["gionmatsuri"],
+          "meaning": {
+            "id": "Gion Matsuri",
+            "en": "Gion Festival"
+          },
+          "choices": ["ぎおんまつり", "祖父", "ずいぶん"],
+          "answer": 0,
+          "key": "one-05-l04"
         },
         {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["gionmatsuri"],
-          "jp": "ぎおんまつり",
-          "choices": [
-            {
-              "id": "Gion Matsuri",
-              "en": "Gion Festival"
-            },
-            {
-              "id": "kakek (sendiri)",
-              "en": "grandfather"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            }
-          ],
-          "answer": 0,
-          "key": "one-13-l03"
+          "key": "one-06-l05",
+          "kind": "match",
+          "words": ["kurushii", "sukkiri", "juubun", "gionmatsuri"]
         },
         {
           "kind": "drill",
@@ -313,7 +342,42 @@
           "after": "きれいです",
           "choices": ["ばかりでなく", "ように", "ついでに"],
           "answer": 0,
-          "key": "one-07-l09"
+          "key": "one-08-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sofu"],
+          "jp": "祖父",
+          "choices": [
+            {
+              "id": "kakek (sendiri)",
+              "en": "grandfather"
+            },
+            {
+              "id": "anak perempuan",
+              "en": "daughter"
+            },
+            {
+              "id": "asyik, larut",
+              "en": "absorbed in"
+            }
+          ],
+          "answer": 0,
+          "key": "one-09-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["musume", "room", "book", "areba", "picture-n"],
+          "trains": "mo-ba-mo",
+          "meaning": {
+            "id": "Kamar anak perempuan saya ada buku, ada juga lukisan.",
+            "en": "My daughter's room has books and pictures too."
+          },
+          "tokens": ["娘", "の", "部屋", "は", "本", "も", "あれば", "絵", "もあります"],
+          "distractors": ["できた"],
+          "key": "one-02-l06"
         },
         {
           "kind": "drill",
@@ -330,25 +394,12 @@
               "en": "grandfather"
             },
             {
-              "id": "sedang menarik",
-              "en": "is pulling"
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
             }
           ],
           "answer": 0,
-          "key": "one-09-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["musume", "room", "book", "areba", "picture-n"],
-          "trains": "mo-ba-mo",
-          "meaning": {
-            "id": "Kamar anak perempuan saya ada buku, ada juga lukisan.",
-            "en": "My daughter's room has books and pictures too."
-          },
-          "tokens": ["娘", "の", "部屋", "は", "本", "も", "あれば", "絵", "もあります"],
-          "distractors": ["出来た"],
-          "key": "one-02-l06"
+          "key": "one-10-l02"
         },
         {
           "kind": "drill",
@@ -363,7 +414,85 @@
           "after": "子どもも好きです",
           "choices": ["はもちろん", "にそって", "にかぎって"],
           "answer": 0,
-          "key": "one-12-l09"
+          "key": "one-13-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kekkonshiki"],
+          "jp": "けっこんしき",
+          "choices": [
+            {
+              "id": "pesta pernikahan",
+              "en": "wedding"
+            },
+            {
+              "id": "sosial",
+              "en": "social"
+            },
+            {
+              "id": "sangat, lumayan banyak",
+              "en": "considerably"
+            }
+          ],
+          "answer": 0,
+          "key": "one-29-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sakunen"],
+          "jp": "昨年",
+          "choices": [
+            {
+              "id": "tahun lalu (resmi)",
+              "en": "last year (formal)"
+            },
+            {
+              "id": "hari",
+              "en": "day"
+            },
+            {
+              "id": "memang, ternyata juga",
+              "en": "as expected, after all"
+            }
+          ],
+          "answer": 0,
+          "key": "one-31-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shakaiteki"],
+          "jp": "しゃかいてき",
+          "choices": [
+            {
+              "id": "sosial",
+              "en": "social"
+            },
+            {
+              "id": "pesta pernikahan",
+              "en": "wedding"
+            },
+            {
+              "id": "asyik, larut",
+              "en": "absorbed in"
+            }
+          ],
+          "answer": 0,
+          "key": "one-33-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["musume"],
+          "meaning": {
+            "id": "anak perempuan",
+            "en": "daughter"
+          },
+          "choices": ["娘", "しゃかいてき", "けっこんしき"],
+          "answer": 0,
+          "key": "one-49-l04"
         },
         {
           "kind": "drill",
@@ -385,63 +514,49 @@
             "です"
           ],
           "distractors": ["娘"],
-          "key": "one-06-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kekkonshiki"],
-          "jp": "けっこんしき",
-          "choices": [
-            {
-              "id": "pesta pernikahan",
-              "en": "wedding"
-            },
-            {
-              "id": "kakek (sendiri)",
-              "en": "grandfather"
-            },
-            {
-              "id": "wisata",
-              "en": "sightseeing"
-            }
-          ],
-          "answer": 0,
-          "key": "one-31-l03"
+          "key": "one-35-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["musume"],
+          "words": ["kekkonshiki"],
           "meaning": {
-            "id": "anak perempuan",
-            "en": "daughter"
+            "id": "pesta pernikahan",
+            "en": "wedding"
           },
-          "choices": ["娘", "けっこんしき", "祖父"],
+          "choices": ["けっこんしき", "しゃかいてき", "ずいぶん"],
           "answer": 0,
-          "key": "one-46-l04"
+          "key": "one-30-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["sofu"],
-          "jp": "祖父",
-          "choices": [
+          "type": "L06",
+          "words": ["musume", "room", "book", "areba", "picture-n"],
+          "trains": "mo-ba-mo",
+          "jp": "娘の部屋は本もあれば絵もあります",
+          "meaning": {
+            "id": "Kamar anak perempuan saya ada buku, ada juga lukisan.",
+            "en": "My daughter's room has books and pictures too."
+          },
+          "decoys": [
             {
-              "id": "kakek (sendiri)",
-              "en": "grandfather"
-            },
-            {
-              "id": "pesta pernikahan",
-              "en": "wedding"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
+              "id": "pemahaman",
+              "en": "understanding"
             }
           ],
+          "key": "one-36-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sakunen"],
+          "meaning": {
+            "id": "tahun lalu (resmi)",
+            "en": "last year (formal)"
+          },
+          "choices": ["昨年", "ひ", "やはり"],
           "answer": 0,
-          "key": "one-67-l03"
+          "key": "one-32-l04"
         },
         {
           "kind": "drill",
@@ -453,8 +568,38 @@
             "en": "The floats are not only big but beautiful."
           },
           "tokens": ["やまぼこ", "は", "大きい", "ばかりでなく", "きれい", "です"],
-          "distractors": ["理解"],
-          "key": "one-32-l06"
+          "distractors": ["しゃかいてき"],
+          "key": "one-37-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shakaiteki"],
+          "meaning": {
+            "id": "sosial",
+            "en": "social"
+          },
+          "choices": ["しゃかいてき", "けっこんしき", "夢中"],
+          "answer": 0,
+          "key": "one-34-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sofu", "house", "garden", "areba", "car"],
+          "trains": "mo-ba-mo",
+          "jp": "祖父の家は庭もあれば車もあります",
+          "meaning": {
+            "id": "Rumah kakek ada taman, ada mobil juga.",
+            "en": "My grandfather's house has a garden and a car too."
+          },
+          "decoys": [
+            {
+              "id": "menentang, berlawanan",
+              "en": "opposed"
+            }
+          ],
+          "key": "one-38-l06j"
         },
         {
           "kind": "drill",
@@ -469,47 +614,75 @@
           "after": "おいしいわけではありません",
           "choices": ["からといって", "ように", "たびに"],
           "answer": 0,
-          "key": "one-45-l09"
+          "key": "one-48-l09"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["musume", "room", "book", "areba", "picture-n"],
-          "trains": "mo-ba-mo",
-          "jp": "娘の部屋は本もあれば絵もあります",
-          "meaning": {
-            "id": "Kamar anak perempuan saya ada buku, ada juga lukisan.",
-            "en": "My daughter's room has books and pictures too."
-          },
-          "decoys": [
+          "type": "L03",
+          "words": ["kifu"],
+          "jp": "寄付",
+          "choices": [
             {
-              "id": "jujur",
-              "en": "honest"
+              "id": "sumbangan, donasi",
+              "en": "donation"
+            },
+            {
+              "id": "sosial",
+              "en": "social"
+            },
+            {
+              "id": "pesta pernikahan",
+              "en": "wedding"
             }
           ],
-          "key": "one-33-l06j"
+          "answer": 0,
+          "key": "one-62-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sofu"],
+          "meaning": {
+            "id": "kakek (sendiri)",
+            "en": "grandfather"
+          },
+          "choices": ["祖父", "寄付", "けっこんしき"],
+          "answer": 0,
+          "key": "one-78-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kekkonshiki"],
-          "jp": "けっこんしき",
+          "words": ["yamaboko"],
+          "jp": "やまぼこ",
           "choices": [
             {
-              "id": "pesta pernikahan",
-              "en": "wedding"
+              "id": "kereta hias festival",
+              "en": "festival float"
+            },
+            {
+              "id": "sumbangan, donasi",
+              "en": "donation"
             },
             {
               "id": "kakek (sendiri)",
               "en": "grandfather"
-            },
-            {
-              "id": "wisata",
-              "en": "sightseeing"
             }
           ],
           "answer": 0,
-          "key": "one-69-l02"
+          "key": "one-79-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yamaboko"],
+          "meaning": {
+            "id": "kereta hias festival",
+            "en": "festival float"
+          },
+          "choices": ["やまぼこ", "寄付", "祖父"],
+          "answer": 0,
+          "key": "one-83-l04"
         },
         {
           "kind": "drill",
@@ -522,123 +695,29 @@
           },
           "tokens": ["大人", "はもちろん", "子ども", "も", "好き", "です"],
           "distractors": ["娘"],
-          "key": "one-34-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sofu"],
-          "meaning": {
-            "id": "kakek (sendiri)",
-            "en": "grandfather"
-          },
-          "choices": ["祖父", "けっこんしき", "引いている"],
-          "answer": 0,
-          "key": "one-48-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sofu", "house", "garden", "areba", "car"],
-          "trains": "mo-ba-mo",
-          "jp": "祖父の家は庭もあれば車もあります",
-          "meaning": {
-            "id": "Rumah kakek ada taman, ada mobil juga.",
-            "en": "My grandfather's house has a garden and a car too."
-          },
-          "decoys": [
-            {
-              "id": "Fushimi Inari",
-              "en": "Fushimi Inari"
-            }
-          ],
-          "key": "one-35-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["gionmatsuri"],
-          "meaning": {
-            "id": "Gion Matsuri",
-            "en": "Gion Festival"
-          },
-          "choices": ["ぎおんまつり", "けっこんしき", "娘"],
-          "answer": 0,
-          "key": "one-52-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yamaboko", "hikiteiru", "person", "watch-v", "hot-weather"],
-          "trains": "wa-mochiron",
-          "meaning": {
-            "id": "Yang menarik kereta hias sudah pasti, yang menonton pun kepanasan.",
-            "en": "The people pulling the floats are hot, of course, and the people watching too."
-          },
-          "tokens": [
-            "やまぼこ",
-            "を",
-            "引いている",
-            "人",
-            "はもちろん",
-            "見る",
-            "人",
-            "も",
-            "暑い",
-            "です"
-          ],
-          "distractors": ["理解"],
-          "alternatives": [
-            ["引いている", "人", "はもちろん", "見る", "人", "も", "やまぼこ", "を", "暑い", "です"]
-          ],
-          "key": "one-70-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yamaboko"],
-          "meaning": {
-            "id": "kereta hias festival",
-            "en": "festival float"
-          },
-          "choices": ["やまぼこ", "けっこんしき", "引いている"],
-          "answer": 0,
-          "key": "one-90-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["dentou", "new", "bunka", "taisetsu"],
-          "trains": "bakari-de-naku",
-          "meaning": {
-            "id": "Bukan hanya tradisi, budaya baru juga penting.",
-            "en": "Not only tradition but new culture matters too."
-          },
-          "tokens": ["伝統", "ばかりでなく", "新しい", "文化", "も", "大切", "です"],
-          "distractors": ["昨年"],
-          "key": "one-72-l06"
+          "key": "one-63-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["chounin"],
-          "jp": "町人",
+          "words": ["gionmatsuri"],
+          "jp": "ぎおんまつり",
           "choices": [
             {
-              "id": "warga kota",
-              "en": "townspeople"
+              "id": "Gion Matsuri",
+              "en": "Gion Festival"
+            },
+            {
+              "id": "sumbangan, donasi",
+              "en": "donation"
             },
             {
               "id": "pesta pernikahan",
               "en": "wedding"
-            },
-            {
-              "id": "anak perempuan",
-              "en": "daughter"
             }
           ],
           "answer": 0,
-          "key": "one-89-l03"
+          "key": "one-77-l03"
         },
         {
           "kind": "drill",
@@ -652,72 +731,24 @@
           },
           "decoys": [
             {
-              "id": "menentang, berlawanan",
-              "en": "opposed"
+              "id": "pemahaman",
+              "en": "understanding"
             }
           ],
-          "key": "one-71-l06j"
-        },
-        {
-          "key": "one-82-l05",
-          "kind": "match",
-          "words": ["sofu", "kekkonshiki", "sakunen", "gionmatsuri"]
+          "key": "one-64-l06j"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["dentou"],
-          "jp": "伝統",
-          "choices": [
-            {
-              "id": "tradisi",
-              "en": "tradition"
-            },
-            {
-              "id": "pesta pernikahan",
-              "en": "wedding"
-            },
-            {
-              "id": "anak perempuan",
-              "en": "daughter"
-            }
-          ],
-          "answer": 0,
-          "key": "one-96-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kanko"],
+          "type": "L06",
+          "words": ["work-n", "ookute", "tsukaregimi"],
+          "trains": "gimi",
           "meaning": {
-            "id": "wisata",
-            "en": "sightseeing"
+            "id": "Kerjaannya banyak, jadi agak capek.",
+            "en": "I've got a lot of work, so I'm a bit tired."
           },
-          "choices": ["観光", "けっこんしき", "引いている"],
-          "answer": 0,
-          "key": "one-103-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["yamaboko"],
-          "jp": "やまぼこ",
-          "choices": [
-            {
-              "id": "kereta hias festival",
-              "en": "festival float"
-            },
-            {
-              "id": "pesta pernikahan",
-              "en": "wedding"
-            },
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            }
-          ],
-          "answer": 0,
-          "key": "one-84-l03"
+          "tokens": ["仕事", "が", "多くて", "疲れ気味", "です"],
+          "distractors": ["祖父"],
+          "key": "one-66-l06"
         }
       ],
       "sessions": [
@@ -730,8 +761,8 @@
               "pattern": "mo-ba-mo",
               "title": "N1も〜ばN2も",
               "body": {
-                "id": "Murah dan enak: 安くもあれ[ば]おいしくも\nAda dan tidak: ある人[も]いれ[ば]",
-                "en": "Cheap and tasty: 安くもあれ[ば]おいしくも\nSome do, some not: ある人[も]いれ[ば]"
+                "id": "Murah dan enak: 安くもあれ[ば]おいしくも[ある]\nAnjing dan kucing: 犬[も]いれ[ば]猫[も]いる",
+                "en": "Cheap and tasty: 安くもあれ[ば]おいしくも[ある]\nDogs and cats: 犬[も]いれ[ば]猫[も]いる"
               },
               "examples": [
                 {
@@ -762,51 +793,55 @@
           "exercises": [
             "one-01-l03",
             "one-03-l02",
-            "one-05-l05",
-            "one-13-l03",
+            "one-05-l04",
+            "one-06-l05",
             "s3-write-1",
-            "one-07-l09",
+            "one-08-l09",
+            "one-09-l03",
             "one-02-l06",
-            "one-09-l02",
             "s3-write-2",
-            "one-12-l09",
-            "one-06-l06"
+            "one-10-l02",
+            "one-13-l09"
           ]
         },
         {
           "cards": [
             {
-              "words": ["kekkonshiki", "sakunen"]
+              "words": ["kekkonshiki", "sakunen", "shakaiteki"]
             }
           ],
           "exercises": [
-            "one-31-l03",
-            "s3-match-1",
-            "one-46-l04",
-            "one-67-l03",
-            "one-32-l06",
-            "one-45-l09",
-            "one-33-l06j",
-            "one-69-l02",
-            "one-34-l06",
-            "one-48-l04",
-            "one-35-l06j",
-            "one-52-l04"
+            "one-29-l03",
+            "one-31-l02",
+            "one-33-l03",
+            "one-49-l04",
+            "one-35-l06",
+            "one-30-l04",
+            "one-36-l06j",
+            "one-32-l04",
+            "one-37-l06",
+            "one-34-l04",
+            "one-38-l06j",
+            "one-48-l09"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["kifu"]
+            }
+          ],
           "exercises": [
-            "one-70-l06",
-            "one-90-l04",
-            "one-72-l06",
-            "one-89-l03",
+            "one-62-l03",
+            "one-78-l04",
+            "s3-match-1",
+            "one-79-l02",
+            "one-83-l04",
+            "one-63-l06",
+            "one-77-l03",
+            "one-64-l06j",
             "s3-write-3",
-            "one-71-l06j",
-            "one-82-l05",
-            "one-96-l02",
-            "one-103-l04",
-            "one-84-l03"
+            "one-66-l06"
           ]
         }
       ]
@@ -823,6 +858,9 @@
         },
         {
           "words": ["ichiba", "shouhin"]
+        },
+        {
+          "words": ["keizaiteki", "riyou"]
         },
         {
           "pattern": "muke",
@@ -901,7 +939,7 @@
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["nishikiichiba", "ichiba", "gaikokujinmuke", "kodomomuke", "shouhin"]
+          "words": ["nishikiichiba", "ichiba", "gaikokujinmuke", "kodomomuke"]
         },
         {
           "kind": "drill",
@@ -918,12 +956,12 @@
               "en": "for children"
             },
             {
-              "id": "pesta pernikahan",
-              "en": "wedding"
+              "id": "sumbangan, donasi",
+              "en": "donation"
             }
           ],
           "answer": 0,
-          "key": "two-117-l03"
+          "key": "two-104-l03"
         },
         {
           "kind": "drill",
@@ -940,12 +978,12 @@
               "en": "for children"
             },
             {
-              "id": "sedang menarik",
-              "en": "is pulling"
+              "id": "kakek (sendiri)",
+              "en": "grandfather"
             }
           ],
           "answer": 0,
-          "key": "two-119-l02"
+          "key": "two-106-l02"
         },
         {
           "kind": "drill",
@@ -962,15 +1000,15 @@
               "en": "aimed at foreigners"
             },
             {
-              "id": "kakek (sendiri)",
-              "en": "grandfather"
+              "id": "sosial",
+              "en": "social"
             }
           ],
           "answer": 0,
-          "key": "two-121-l03"
+          "key": "two-108-l03"
         },
         {
-          "key": "two-123-l05",
+          "key": "two-110-l05",
           "kind": "match",
           "words": ["nishikiichiba", "gaikokujinmuke", "kodomomuke"]
         },
@@ -982,31 +1020,58 @@
             "id": "Pasar Nishiki",
             "en": "Nishiki Market"
           },
-          "choices": ["にしきいちば", "子ども向け", "けっこんしき"],
+          "choices": ["にしきいちば", "子ども向け", "寄付"],
           "answer": 0,
-          "key": "two-118-l04"
+          "key": "two-105-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yamaboko", "hikiteiru", "person", "watch-v", "hot-weather"],
+          "trains": "wa-mochiron",
+          "meaning": {
+            "id": "Yang menarik kereta hias sudah pasti, yang menonton pun kepanasan.",
+            "en": "The people pulling the floats are hot, of course, and the people watching too."
+          },
+          "tokens": [
+            "やまぼこ",
+            "を",
+            "引いている",
+            "人",
+            "はもちろん",
+            "見る",
+            "人",
+            "も",
+            "暑い",
+            "です"
+          ],
+          "distractors": ["祖父"],
+          "alternatives": [
+            ["引いている", "人", "はもちろん", "見る", "人", "も", "やまぼこ", "を", "暑い", "です"]
+          ],
+          "key": "two-111-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yamaboko"],
-          "jp": "やまぼこ",
+          "words": ["kekkonshiki"],
+          "jp": "けっこんしき",
           "choices": [
             {
-              "id": "kereta hias festival",
-              "en": "festival float"
+              "id": "pesta pernikahan",
+              "en": "wedding"
             },
             {
               "id": "untuk anak-anak",
               "en": "for children"
             },
             {
-              "id": "pesta pernikahan",
-              "en": "wedding"
+              "id": "sumbangan, donasi",
+              "en": "donation"
             }
           ],
           "answer": 0,
-          "key": "two-134-l02"
+          "key": "two-121-l02"
         },
         {
           "kind": "drill",
@@ -1016,9 +1081,9 @@
             "id": "untuk orang asing",
             "en": "aimed at foreigners"
           },
-          "choices": ["外国人向け", "子ども向け", "引いている"],
+          "choices": ["外国人向け", "子ども向け", "祖父"],
           "answer": 0,
-          "key": "two-120-l04"
+          "key": "two-107-l04"
         },
         {
           "kind": "drill",
@@ -1031,7 +1096,7 @@
           },
           "tokens": ["寝不足", "のせいか", "頭", "が", "痛い", "です"],
           "distractors": ["外国人向け"],
-          "key": "two-128-l06"
+          "key": "two-115-l06"
         },
         {
           "kind": "drill",
@@ -1041,31 +1106,31 @@
             "id": "untuk anak-anak",
             "en": "for children"
           },
-          "choices": ["子ども向け", "外国人向け", "祖父"],
+          "choices": ["子ども向け", "外国人向け", "しゃかいてき"],
           "answer": 0,
-          "key": "two-122-l04"
+          "key": "two-109-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["dentou"],
-          "jp": "伝統",
+          "words": ["sakunen"],
+          "jp": "昨年",
           "choices": [
             {
-              "id": "tradisi",
-              "en": "tradition"
+              "id": "tahun lalu (resmi)",
+              "en": "last year (formal)"
             },
             {
-              "id": "untuk anak-anak",
-              "en": "for children"
+              "id": "hari",
+              "en": "day"
             },
             {
-              "id": "Pasar Nishiki",
-              "en": "Nishiki Market"
+              "id": "memang, ternyata juga",
+              "en": "as expected, after all"
             }
           ],
           "answer": 0,
-          "key": "two-129-l03"
+          "key": "two-116-l03"
         },
         {
           "kind": "drill",
@@ -1078,7 +1143,7 @@
           },
           "tokens": ["仕事", "が", "遅れ気味", "です"],
           "distractors": ["外国人向け"],
-          "key": "two-132-l06"
+          "key": "two-119-l06"
         },
         {
           "kind": "drill",
@@ -1100,7 +1165,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-149-l03"
+          "key": "two-136-l03"
         },
         {
           "kind": "drill",
@@ -1117,24 +1182,34 @@
               "en": "market"
             },
             {
-              "id": "pesta pernikahan",
-              "en": "wedding"
+              "id": "sumbangan, donasi",
+              "en": "donation"
             }
           ],
           "answer": 0,
-          "key": "two-150-l02"
+          "key": "two-137-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kekkonshiki"],
-          "meaning": {
-            "id": "pesta pernikahan",
-            "en": "wedding"
-          },
-          "choices": ["けっこんしき", "商品", "外国人向け"],
+          "type": "L02",
+          "words": ["shakaiteki"],
+          "jp": "しゃかいてき",
+          "choices": [
+            {
+              "id": "sosial",
+              "en": "social"
+            },
+            {
+              "id": "barang dagangan",
+              "en": "goods"
+            },
+            {
+              "id": "Pasar Nishiki",
+              "en": "Nishiki Market"
+            }
+          ],
           "answer": 0,
-          "key": "two-169-l04"
+          "key": "two-139-l02"
         },
         {
           "kind": "drill",
@@ -1147,7 +1222,93 @@
           },
           "tokens": ["甘い", "物", "のせいか", "歯", "が", "痛い", "です"],
           "distractors": ["市場"],
-          "key": "two-155-l06"
+          "key": "two-144-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shouhin"],
+          "meaning": {
+            "id": "barang dagangan",
+            "en": "goods"
+          },
+          "choices": ["商品", "市場", "寄付"],
+          "answer": 0,
+          "key": "two-138-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["odoroita", "ozashiki", "maiko"],
+          "trains": "koto-ni",
+          "meaning": {
+            "id": "Yang bikin kaget, ada maiko di ruang tatami tamu.",
+            "en": "To my surprise, there was a maiko in the tatami room."
+          },
+          "tokens": ["おどろいた", "ことに", "おざしき", "に", "まいこ", "がいました"],
+          "distractors": ["娘"],
+          "key": "two-145-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kifu"],
+          "meaning": {
+            "id": "sumbangan, donasi",
+            "en": "donation"
+          },
+          "choices": ["寄付", "商品", "市場"],
+          "answer": 0,
+          "key": "two-156-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["keizaiteki"],
+          "jp": "けいざいてき",
+          "choices": [
+            {
+              "id": "ekonomis, ekonomi",
+              "en": "economic"
+            },
+            {
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
+            },
+            {
+              "id": "barang dagangan",
+              "en": "goods"
+            }
+          ],
+          "answer": 0,
+          "key": "two-163-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["riyou"],
+          "jp": "利用",
+          "choices": [
+            {
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
+            },
+            {
+              "id": "ekonomis, ekonomi",
+              "en": "economic"
+            },
+            {
+              "id": "untuk orang asing",
+              "en": "aimed at foreigners"
+            }
+          ],
+          "answer": 0,
+          "key": "two-165-l02"
+        },
+        {
+          "key": "two-179-l05",
+          "kind": "match",
+          "words": ["gaikokujinmuke", "kodomomuke", "ichiba", "shouhin"]
         },
         {
           "kind": "drill",
@@ -1157,39 +1318,9 @@
             "id": "pasar",
             "en": "market"
           },
-          "choices": ["市場", "商品", "外国人向け"],
+          "choices": ["市場", "利用", "商品"],
           "answer": 0,
-          "key": "two-165-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["dentou", "new", "bunka", "taisetsu"],
-          "trains": "bakari-de-naku",
-          "jp": "伝統ばかりでなく新しい文化も大切です",
-          "meaning": {
-            "id": "Bukan hanya tradisi, budaya baru juga penting.",
-            "en": "Not only tradition but new culture matters too."
-          },
-          "decoys": [
-            {
-              "id": "pasar",
-              "en": "market"
-            }
-          ],
-          "key": "two-156-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["chounin"],
-          "meaning": {
-            "id": "warga kota",
-            "en": "townspeople"
-          },
-          "choices": ["町人", "商品", "子ども向け"],
-          "answer": 0,
-          "key": "two-171-l04"
+          "key": "two-182-l04"
         },
         {
           "kind": "drill",
@@ -1202,12 +1333,19 @@
           },
           "tokens": ["にしきいちば", "には", "外国人向け", "の", "店", "が", "多い", "です"],
           "distractors": ["商品"],
-          "key": "two-176-l06"
+          "key": "two-167-l06"
         },
         {
-          "key": "two-188-l05",
-          "kind": "match",
-          "words": ["nishikiichiba", "gaikokujinmuke", "kodomomuke", "ichiba"]
+          "kind": "drill",
+          "type": "L04",
+          "words": ["keizaiteki"],
+          "meaning": {
+            "id": "ekonomis, ekonomi",
+            "en": "economic"
+          },
+          "choices": ["けいざいてき", "利用", "商品"],
+          "answer": 0,
+          "key": "two-164-l04"
         },
         {
           "kind": "drill",
@@ -1220,29 +1358,29 @@
           },
           "tokens": ["これ", "は", "子ども向け", "の", "本", "です"],
           "distractors": ["商品"],
-          "key": "two-178-l06"
+          "key": "two-169-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kanko"],
-          "jp": "観光",
+          "words": ["yamaboko"],
+          "jp": "やまぼこ",
           "choices": [
             {
-              "id": "wisata",
-              "en": "sightseeing"
+              "id": "kereta hias festival",
+              "en": "festival float"
             },
             {
-              "id": "barang dagangan",
-              "en": "goods"
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
             },
             {
-              "id": "untuk orang asing",
-              "en": "aimed at foreigners"
+              "id": "pasar",
+              "en": "market"
             }
           ],
           "answer": 0,
-          "key": "two-190-l03"
+          "key": "two-181-l03"
         },
         {
           "kind": "drill",
@@ -1256,23 +1394,23 @@
           },
           "decoys": [
             {
-              "id": "anak perempuan",
-              "en": "daughter"
+              "id": "ekonomis, ekonomi",
+              "en": "economic"
             }
           ],
-          "key": "two-177-l06j"
+          "key": "two-168-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shouhin"],
+          "words": ["riyou"],
           "meaning": {
-            "id": "barang dagangan",
-            "en": "goods"
+            "id": "pemanfaatan, penggunaan",
+            "en": "use, utilization"
           },
-          "choices": ["商品", "市場", "けっこんしき"],
+          "choices": ["利用", "けいざいてき", "外国人向け"],
           "answer": 0,
-          "key": "two-191-l04"
+          "key": "two-166-l04"
         },
         {
           "kind": "drill",
@@ -1281,98 +1419,20 @@
           "jp": "町人",
           "choices": [
             {
-              "id": "warga kota",
-              "en": "townspeople"
+              "id": "warga kota (zaman Edo)",
+              "en": "townspeople (Edo era)"
+            },
+            {
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
             },
             {
               "id": "barang dagangan",
               "en": "goods"
-            },
-            {
-              "id": "untuk anak-anak",
-              "en": "for children"
             }
           ],
           "answer": 0,
-          "key": "two-192-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["gaikokujinmuke"],
-          "jp": "外国人向け",
-          "choices": [
-            {
-              "id": "untuk orang asing",
-              "en": "aimed at foreigners"
-            },
-            {
-              "id": "barang dagangan",
-              "en": "goods"
-            },
-            {
-              "id": "kakek (sendiri)",
-              "en": "grandfather"
-            }
-          ],
-          "answer": 0,
-          "key": "two-195-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["dentou"],
-          "meaning": {
-            "id": "tradisi",
-            "en": "tradition"
-          },
-          "choices": ["伝統", "商品", "子ども向け"],
-          "answer": 0,
-          "key": "two-196-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["nishikiichiba"],
-          "jp": "にしきいちば",
-          "choices": [
-            {
-              "id": "Pasar Nishiki",
-              "en": "Nishiki Market"
-            },
-            {
-              "id": "barang dagangan",
-              "en": "goods"
-            },
-            {
-              "id": "untuk anak-anak",
-              "en": "for children"
-            }
-          ],
-          "answer": 0,
-          "key": "two-197-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hikiteiru"],
-          "jp": "引いている",
-          "choices": [
-            {
-              "id": "sedang menarik",
-              "en": "is pulling"
-            },
-            {
-              "id": "barang dagangan",
-              "en": "goods"
-            },
-            {
-              "id": "untuk anak-anak",
-              "en": "for children"
-            }
-          ],
-          "answer": 0,
-          "key": "two-200-l03"
+          "key": "two-183-l02"
         }
       ],
       "sessions": [
@@ -1383,17 +1443,18 @@
             }
           ],
           "exercises": [
-            "two-117-l03",
-            "two-119-l02",
-            "two-121-l03",
-            "two-123-l05",
-            "two-118-l04",
-            "two-134-l02",
-            "two-120-l04",
-            "two-128-l06",
-            "two-122-l04",
-            "two-129-l03",
-            "two-132-l06"
+            "two-104-l03",
+            "two-106-l02",
+            "two-108-l03",
+            "two-110-l05",
+            "two-105-l04",
+            "two-111-l06",
+            "two-121-l02",
+            "two-107-l04",
+            "two-115-l06",
+            "two-109-l04",
+            "two-116-l03",
+            "two-119-l06"
           ]
         },
         {
@@ -1435,33 +1496,37 @@
             }
           ],
           "exercises": [
-            "two-149-l03",
-            "two-150-l02",
+            "two-136-l03",
+            "two-137-l02",
             "s1-match-1",
-            "two-169-l04",
+            "two-139-l02",
             "s1-write-1",
-            "two-155-l06",
+            "two-144-l06",
             "s1-write-2",
-            "two-165-l04",
-            "two-156-l06j",
-            "two-171-l04"
+            "two-138-l04",
+            "two-145-l06",
+            "two-156-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["keizaiteki", "riyou"]
+            }
+          ],
           "exercises": [
+            "two-163-l03",
+            "two-165-l02",
+            "two-179-l05",
+            "two-182-l04",
             "s1-write-3",
-            "two-176-l06",
-            "two-188-l05",
-            "two-178-l06",
-            "two-190-l03",
-            "two-177-l06j",
-            "two-191-l04",
-            "two-192-l02",
-            "two-195-l03",
-            "two-196-l04",
-            "two-197-l02",
-            "two-200-l03"
+            "two-167-l06",
+            "two-164-l04",
+            "two-169-l06",
+            "two-181-l03",
+            "two-168-l06j",
+            "two-166-l04",
+            "two-183-l02"
           ]
         }
       ]
@@ -1561,107 +1626,36 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kodomomuke"],
-          "jp": "子ども向け",
+          "words": ["kifu"],
+          "jp": "寄付",
           "choices": [
             {
-              "id": "untuk anak-anak",
-              "en": "for children"
+              "id": "sumbangan, donasi",
+              "en": "donation"
             },
             {
-              "id": "barang dagangan",
-              "en": "goods"
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
             },
             {
-              "id": "Pasar Nishiki",
-              "en": "Nishiki Market"
+              "id": "ekonomis, ekonomi",
+              "en": "economic"
             }
           ],
           "answer": 0,
-          "key": "three-231-l02"
+          "key": "three-210-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hikiteiru"],
+          "words": ["chounin"],
           "meaning": {
-            "id": "sedang menarik",
-            "en": "is pulling"
+            "id": "warga kota (zaman Edo)",
+            "en": "townspeople (Edo era)"
           },
-          "choices": ["引いている", "商品", "子ども向け"],
+          "choices": ["町人", "利用", "商品"],
           "answer": 0,
-          "key": "three-255-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["wagashi", "like-na", "futorigimi"],
-          "trains": "gimi",
-          "meaning": {
-            "id": "Saya suka kue Jepang, jadi agak gemuk.",
-            "en": "I love Japanese sweets, so I'm putting on a bit of weight."
-          },
-          "tokens": ["和菓子", "が", "好き", "で", "太り気味", "です"],
-          "distractors": ["娘"],
-          "alternatives": [["好き", "で", "和菓子", "が", "太り気味", "です"]],
-          "key": "three-229-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ichiba"],
-          "jp": "市場",
-          "choices": [
-            {
-              "id": "pasar",
-              "en": "market"
-            },
-            {
-              "id": "barang dagangan",
-              "en": "goods"
-            },
-            {
-              "id": "untuk orang asing",
-              "en": "aimed at foreigners"
-            }
-          ],
-          "answer": 0,
-          "key": "three-234-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["odoroita", "ozashiki", "maiko", "iru-masu"],
-          "trains": "koto-ni",
-          "meaning": {
-            "id": "Yang bikin kaget, ada maiko di ruang tatami tamu.",
-            "en": "To my surprise, there is a maiko in the tatami room."
-          },
-          "tokens": ["おどろいた", "ことに", "おざしき", "に", "まいこ", "が", "います"],
-          "distractors": ["けっこんしき"],
-          "key": "three-232-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kanko"],
-          "jp": "観光",
-          "choices": [
-            {
-              "id": "wisata",
-              "en": "sightseeing"
-            },
-            {
-              "id": "barang dagangan",
-              "en": "goods"
-            },
-            {
-              "id": "untuk orang asing",
-              "en": "aimed at foreigners"
-            }
-          ],
-          "answer": 0,
-          "key": "three-237-l02"
+          "key": "three-234-l04"
         },
         {
           "kind": "drill",
@@ -1674,41 +1668,29 @@
           },
           "tokens": ["川", "の", "こうずい", "のおそれがあります"],
           "distractors": ["娘"],
-          "key": "three-235-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tsukaregimi"],
-          "meaning": {
-            "id": "agak capek",
-            "en": "a bit tired"
-          },
-          "choices": ["疲れ気味", "商品", "市場"],
-          "answer": 0,
-          "key": "three-271-l04"
+          "key": "three-208-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hikiteiru"],
-          "jp": "引いている",
+          "words": ["nishikiichiba"],
+          "jp": "にしきいちば",
           "choices": [
             {
-              "id": "sedang menarik",
-              "en": "is pulling"
+              "id": "Pasar Nishiki",
+              "en": "Nishiki Market"
+            },
+            {
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
             },
             {
               "id": "barang dagangan",
               "en": "goods"
-            },
-            {
-              "id": "untuk anak-anak",
-              "en": "for children"
             }
           ],
           "answer": 0,
-          "key": "three-290-l02"
+          "key": "three-213-l02"
         },
         {
           "kind": "drill",
@@ -1720,47 +1702,30 @@
             "en": "Embarrassingly, I took the wrong road."
           },
           "tokens": ["恥ずかしい", "ことに", "道", "を", "間違えた", "んです"],
-          "distractors": ["にしきいちば"],
-          "key": "three-258-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["okuregimi"],
-          "meaning": {
-            "id": "agak terlambat",
-            "en": "running a bit behind"
-          },
-          "choices": ["遅れ気味", "商品", "にしきいちば"],
-          "answer": 0,
-          "key": "three-273-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this", "kodomomuke", "book"],
-          "trains": "muke",
-          "jp": "これは子ども向けの本です",
-          "meaning": {
-            "id": "Ini buku khusus anak-anak.",
-            "en": "This is a book for children."
-          },
-          "decoys": [
-            {
-              "id": "untuk orang asing",
-              "en": "aimed at foreigners"
-            }
-          ],
-          "key": "three-259-l06j"
+          "distractors": ["しゃかいてき"],
+          "key": "three-211-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sofu"],
-          "jp": "祖父",
-          "choices": ["祖父", "商品", "子ども向け"],
+          "words": ["kodomomuke"],
+          "jp": "子ども向け",
+          "choices": [
+            {
+              "id": "untuk anak-anak",
+              "en": "for children"
+            },
+            {
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
+            },
+            {
+              "id": "pasar",
+              "en": "market"
+            }
+          ],
           "answer": 0,
-          "key": "three-291-l02j"
+          "key": "three-216-l02"
         },
         {
           "kind": "drill",
@@ -1774,19 +1739,41 @@
           "tokens": ["雪", "で", "電車", "が", "止まる", "おそれがあります"],
           "distractors": ["昨年"],
           "alternatives": [["電車", "が", "雪", "で", "止まる", "おそれがあります"]],
-          "key": "three-260-l06"
+          "key": "three-214-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["futorigimi"],
+          "words": ["dentou"],
           "meaning": {
-            "id": "agak gemuk",
-            "en": "putting on weight"
+            "id": "tradisi",
+            "en": "tradition"
           },
-          "choices": ["太り気味", "商品", "けっこんしき"],
+          "choices": ["伝統", "利用", "商品"],
           "answer": 0,
-          "key": "three-275-l04"
+          "key": "three-250-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ichiba"],
+          "jp": "市場",
+          "choices": [
+            {
+              "id": "pasar",
+              "en": "market"
+            },
+            {
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
+            },
+            {
+              "id": "barang dagangan",
+              "en": "goods"
+            }
+          ],
+          "answer": 0,
+          "key": "three-264-l02"
         },
         {
           "kind": "drill",
@@ -1799,29 +1786,46 @@
           },
           "tokens": ["試験", "の", "前", "は", "きんちょう", "してしょうがありません"],
           "distractors": ["けっこんしき"],
-          "key": "three-261-l06"
+          "key": "three-237-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["shouhin"],
-          "jp": "商品",
-          "choices": [
+          "type": "L04",
+          "words": ["rekishiteki"],
+          "meaning": {
+            "id": "bersejarah",
+            "en": "historical"
+          },
+          "choices": ["れきしてき", "利用", "子ども向け"],
+          "answer": 0,
+          "key": "three-252-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this", "kodomomuke", "book"],
+          "trains": "muke",
+          "jp": "これは子ども向けの本です",
+          "meaning": {
+            "id": "Ini buku khusus anak-anak.",
+            "en": "This is a book for children."
+          },
+          "decoys": [
             {
-              "id": "barang dagangan",
-              "en": "goods"
-            },
-            {
-              "id": "pasar",
-              "en": "market"
-            },
-            {
-              "id": "pesta pernikahan",
-              "en": "wedding"
+              "id": "sumbangan, donasi",
+              "en": "donation"
             }
           ],
+          "key": "three-238-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sofu"],
+          "jp": "祖父",
+          "choices": ["祖父", "利用", "商品"],
           "answer": 0,
-          "key": "three-288-l03"
+          "key": "three-265-l02j"
         },
         {
           "kind": "drill",
@@ -1834,19 +1838,19 @@
           },
           "tokens": ["面白い", "から", "笑わずに", "はいられません"],
           "distractors": ["けっこんしき"],
-          "key": "three-296-l06"
+          "key": "three-239-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kubi"],
+          "words": ["kokusaiteki"],
           "meaning": {
-            "id": "leher",
-            "en": "neck"
+            "id": "bersifat internasional",
+            "en": "international"
           },
-          "choices": ["首", "商品", "市場"],
+          "choices": ["こくさいてき", "利用", "市場"],
           "answer": 0,
-          "key": "three-310-l04"
+          "key": "three-254-l04"
         },
         {
           "kind": "drill",
@@ -1859,43 +1863,21 @@
           },
           "tokens": ["友達", "に", "言わずに", "はいられません"],
           "distractors": ["けっこんしき"],
-          "key": "three-297-l06"
+          "key": "three-240-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tsukaregimi"],
-          "jp": "疲れ気味",
+          "words": ["gaikokujinmuke"],
+          "jp": "外国人向け",
           "choices": [
             {
-              "id": "agak capek",
-              "en": "a bit tired"
+              "id": "untuk orang asing",
+              "en": "aimed at foreigners"
             },
             {
-              "id": "barang dagangan",
-              "en": "goods"
-            },
-            {
-              "id": "pasar",
-              "en": "market"
-            }
-          ],
-          "answer": 0,
-          "key": "three-309-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["okuregimi"],
-          "jp": "遅れ気味",
-          "choices": [
-            {
-              "id": "agak terlambat",
-              "en": "running a bit behind"
-            },
-            {
-              "id": "barang dagangan",
-              "en": "goods"
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
             },
             {
               "id": "Pasar Nishiki",
@@ -1903,7 +1885,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-315-l02"
+          "key": "three-262-l03"
         },
         {
           "kind": "drill",
@@ -1916,63 +1898,145 @@
           },
           "tokens": ["悲しい", "映画", "で", "なかずに", "はいられません"],
           "distractors": ["昨年"],
-          "key": "three-298-l06"
+          "key": "three-275-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nebusoku"],
+          "words": ["kanko"],
           "meaning": {
-            "id": "kurang tidur",
-            "en": "lack of sleep"
+            "id": "wisata",
+            "en": "sightseeing"
           },
-          "choices": ["寝不足", "商品", "子ども向け"],
+          "choices": ["観光", "利用", "市場"],
           "answer": 0,
-          "key": "three-314-l04"
+          "key": "three-287-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["that-n", "story-n", "uso"],
+          "trains": "ni-kimatteiru",
+          "meaning": {
+            "id": "Cerita itu sudah pasti bohong.",
+            "en": "That story is obviously a lie."
+          },
+          "tokens": ["その", "話", "は", "うそ", "にきまっています"],
+          "distractors": ["しゃかいてき"],
+          "key": "three-276-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["futorigimi"],
-          "jp": "太り気味",
+          "words": ["chounin"],
+          "jp": "町人",
           "choices": [
             {
-              "id": "agak gemuk",
-              "en": "putting on weight"
+              "id": "warga kota (zaman Edo)",
+              "en": "townspeople (Edo era)"
+            },
+            {
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
             },
             {
               "id": "barang dagangan",
               "en": "goods"
-            },
-            {
-              "id": "pesta pernikahan",
-              "en": "wedding"
             }
           ],
           "answer": 0,
-          "key": "three-317-l03"
+          "key": "three-286-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tsukaregimi"],
-          "jp": "疲れ気味",
+          "words": ["dentou"],
+          "jp": "伝統",
           "choices": [
             {
-              "id": "agak capek",
-              "en": "a bit tired"
+              "id": "tradisi",
+              "en": "tradition"
             },
+            {
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
+            },
+            {
+              "id": "barang dagangan",
+              "en": "goods"
+            }
+          ],
+          "answer": 0,
+          "key": "three-288-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["night", "mountain", "kowai"],
+          "trains": "ni-kimatteiru",
+          "meaning": {
+            "id": "Gunung di malam hari sudah pasti seram.",
+            "en": "Mountains at night are scary, of course."
+          },
+          "tokens": ["夜", "の", "山", "は", "怖い", "にきまっています"],
+          "distractors": ["けっこんしき"],
+          "key": "three-277-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hikiteiru"],
+          "meaning": {
+            "id": "sedang menarik",
+            "en": "is pulling"
+          },
+          "choices": ["引いている", "利用", "商品"],
+          "answer": 0,
+          "key": "three-290-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shouhin"],
+          "jp": "商品",
+          "choices": [
             {
               "id": "barang dagangan",
               "en": "goods"
             },
             {
-              "id": "pasar",
-              "en": "market"
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
+            },
+            {
+              "id": "untuk orang asing",
+              "en": "aimed at foreigners"
             }
           ],
           "answer": 0,
-          "key": "three-311-l02"
+          "key": "three-289-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["keizaiteki"],
+          "jp": "けいざいてき",
+          "choices": [
+            {
+              "id": "ekonomis, ekonomi",
+              "en": "economic"
+            },
+            {
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
+            },
+            {
+              "id": "barang dagangan",
+              "en": "goods"
+            }
+          ],
+          "answer": 0,
+          "key": "three-291-l02"
         }
       ],
       "sessions": [
@@ -1991,16 +2055,16 @@
           "exercises": [
             "s3-carrier-娘",
             "s3-match-1-2",
-            "three-231-l02",
-            "three-255-l04",
+            "three-210-l02",
+            "three-234-l04",
             "s3-write-b",
-            "three-229-l06",
+            "three-208-l06",
             "s3-carrier-祖",
-            "three-234-l02",
-            "three-232-l06",
+            "three-213-l02",
+            "three-211-l06",
             "s3-carrier-昨",
-            "three-237-l02",
-            "three-235-l06"
+            "three-216-l02",
+            "three-214-l06"
           ]
         },
         {
@@ -2014,32 +2078,32 @@
           ],
           "exercises": [
             "s3-carrier-式",
-            "three-271-l04",
-            "three-290-l02",
+            "three-250-l04",
+            "three-264-l02",
             "s3-carrier-市",
-            "three-258-l06",
-            "three-273-l04",
-            "three-259-l06j",
-            "three-291-l02j",
-            "three-260-l06",
-            "three-275-l04",
-            "three-261-l06",
-            "three-288-l03"
+            "three-237-l06",
+            "three-252-l04",
+            "three-238-l06j",
+            "three-265-l02j",
+            "three-239-l06",
+            "three-254-l04",
+            "three-240-l06",
+            "three-262-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-296-l06",
-            "three-310-l04",
-            "three-297-l06",
-            "three-309-l03",
-            "three-315-l02",
+            "three-275-l06",
+            "three-287-l04",
+            "three-276-l06",
+            "three-286-l03",
+            "three-288-l02",
             "s3-write-a",
-            "three-298-l06",
-            "three-314-l04",
-            "three-317-l03",
-            "three-311-l02"
+            "three-277-l06",
+            "three-290-l04",
+            "three-289-l03",
+            "three-291-l02"
           ]
         }
       ]
@@ -2052,92 +2116,6 @@
       },
       "cards": [],
       "exercises": [
-        {
-          "key": "s4-listen-mix",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "mo-ba-mo",
-              "words": ["musume", "room", "book", "areba", "picture-n"],
-              "jp": "娘の部屋は本もあれば絵もあります",
-              "meaning": {
-                "id": "Kamar anak perempuan saya ada buku, ada juga lukisan.",
-                "en": "My daughter's room has books and pictures too."
-              }
-            },
-            {
-              "pattern": "muke",
-              "words": ["nishikiichiba", "gaikokujinmuke", "shop", "many-a"],
-              "jp": "にしきいちばには外国人向けの店が多いです",
-              "meaning": {
-                "id": "Di Pasar Nishiki banyak toko khusus orang asing.",
-                "en": "Nishiki Market has lots of shops aimed at foreigners."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "mo-ba-mo",
-                "words": ["musume", "room", "book", "areba", "picture-n"],
-                "jp": "娘の部屋は本もあれば絵もあります",
-                "meaning": {
-                  "id": "Kamar anak perempuan saya ada buku, ada juga lukisan.",
-                  "en": "My daughter's room has books and pictures too."
-                }
-              },
-              {
-                "pattern": "muke",
-                "words": ["nishikiichiba", "gaikokujinmuke", "shop", "many-a"],
-                "jp": "にしきいちばには外国人向けの店が多いです",
-                "meaning": {
-                  "id": "Di Pasar Nishiki banyak toko khusus orang asing.",
-                  "en": "Nishiki Market has lots of shops aimed at foreigners."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mo-ba-mo",
-                "words": ["sofu", "house", "garden", "areba", "car"],
-                "jp": "祖父の家は庭もあれば車もあります",
-                "meaning": {
-                  "id": "Rumah kakek ada taman, ada mobil juga.",
-                  "en": "My grandfather's house has a garden and a car too."
-                }
-              },
-              {
-                "pattern": "muke",
-                "words": ["nishikiichiba", "gaikokujinmuke", "shop", "many-a"],
-                "jp": "にしきいちばには外国人向けの店が多いです",
-                "meaning": {
-                  "id": "Di Pasar Nishiki banyak toko khusus orang asing.",
-                  "en": "Nishiki Market has lots of shops aimed at foreigners."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mo-ba-mo",
-                "words": ["sakunen", "kekkonshiki", "areba", "matsuri"],
-                "jp": "昨年はけっこんしきもあれば祭りもありました",
-                "meaning": {
-                  "id": "Tahun lalu ada pesta pernikahan, ada festival juga.",
-                  "en": "Last year there was a wedding and a festival too."
-                }
-              },
-              {
-                "pattern": "mo-ba-mo",
-                "words": ["musume", "room", "book", "areba", "picture-n"],
-                "jp": "娘の部屋は本もあれば絵もあります",
-                "meaning": {
-                  "id": "Kamar anak perempuan saya ada buku, ada juga lukisan.",
-                  "en": "My daughter's room has books and pictures too."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "s4-write-a",
           "kind": "write",
@@ -2163,92 +2141,6 @@
           ],
           "example": "にしきいちばには外国人向けの店が多いです",
           "words": ["nishikiichiba", "gaikokujinmuke", "shop", "many-a"]
-        },
-        {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "muke",
-              "words": ["this", "kodomomuke", "book"],
-              "jp": "これは子ども向けの本です",
-              "meaning": {
-                "id": "Ini buku khusus anak-anak.",
-                "en": "This is a book for children."
-              }
-            },
-            {
-              "pattern": "mo-ba-mo",
-              "words": ["sofu", "house", "garden", "areba", "car"],
-              "jp": "祖父の家は庭もあれば車もあります",
-              "meaning": {
-                "id": "Rumah kakek ada taman, ada mobil juga.",
-                "en": "My grandfather's house has a garden and a car too."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "muke",
-                "words": ["this", "kodomomuke", "book"],
-                "jp": "これは子ども向けの本です",
-                "meaning": {
-                  "id": "Ini buku khusus anak-anak.",
-                  "en": "This is a book for children."
-                }
-              },
-              {
-                "pattern": "mo-ba-mo",
-                "words": ["sofu", "house", "garden", "areba", "car"],
-                "jp": "祖父の家は庭もあれば車もあります",
-                "meaning": {
-                  "id": "Rumah kakek ada taman, ada mobil juga.",
-                  "en": "My grandfather's house has a garden and a car too."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "muke",
-                "words": ["nishikiichiba", "gaikokujinmuke", "shop", "many-a"],
-                "jp": "にしきいちばには外国人向けの店が多いです",
-                "meaning": {
-                  "id": "Di Pasar Nishiki banyak toko khusus orang asing.",
-                  "en": "Nishiki Market has lots of shops aimed at foreigners."
-                }
-              },
-              {
-                "pattern": "mo-ba-mo",
-                "words": ["sofu", "house", "garden", "areba", "car"],
-                "jp": "祖父の家は庭もあれば車もあります",
-                "meaning": {
-                  "id": "Rumah kakek ada taman, ada mobil juga.",
-                  "en": "My grandfather's house has a garden and a car too."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "muke",
-                "words": ["ichiba", "kankoukyaku", "shouhin", "many-a"],
-                "jp": "市場には観光客むけの商品が多いです",
-                "meaning": {
-                  "id": "Di pasar banyak barang khusus wisatawan.",
-                  "en": "The market has lots of goods aimed at tourists."
-                }
-              },
-              {
-                "pattern": "muke",
-                "words": ["this", "kodomomuke", "book"],
-                "jp": "これは子ども向けの本です",
-                "meaning": {
-                  "id": "Ini buku khusus anak-anak.",
-                  "en": "This is a book for children."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "s4-write-a2",
@@ -2279,114 +2171,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["nishikiichiba", "ichiba", "gaikokujinmuke", "kodomomuke", "shouhin"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["test-n", "kekka", "kininatte"],
-          "trains": "te-shouganai",
-          "meaning": {
-            "id": "Hasil tesnya kepikiran terus.",
-            "en": "I can't stop thinking about the test results."
-          },
-          "tokens": ["テスト", "の", "けっか", "が", "気になって", "しょうがありません"],
-          "distractors": ["昨年"],
-          "key": "four-339-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["futorigimi"],
-          "jp": "太り気味",
-          "choices": [
-            {
-              "id": "agak gemuk",
-              "en": "putting on weight"
-            },
-            {
-              "id": "barang dagangan",
-              "en": "goods"
-            },
-            {
-              "id": "pesta pernikahan",
-              "en": "wedding"
-            }
-          ],
-          "answer": 0,
-          "key": "four-341-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ha"],
-          "meaning": {
-            "id": "gigi",
-            "en": "tooth"
-          },
-          "choices": ["歯", "商品", "けっこんしき"],
-          "answer": 0,
-          "key": "four-356-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that-n", "story-n", "uso"],
-          "trains": "ni-kimatteiru",
-          "meaning": {
-            "id": "Cerita itu sudah pasti bohong.",
-            "en": "That story is obviously a lie."
-          },
-          "tokens": ["その", "話", "は", "うそ", "にきまっています"],
-          "distractors": ["にしきいちば"],
-          "key": "four-342-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["night", "mountain", "kowai"],
-          "trains": "ni-kimatteiru",
-          "meaning": {
-            "id": "Gunung di malam hari sudah pasti seram.",
-            "en": "Mountains at night are scary, of course."
-          },
-          "tokens": ["夜", "の", "山", "は", "怖い", "にきまっています"],
-          "distractors": ["けっこんしき"],
-          "key": "four-359-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ozashiki"],
-          "meaning": {
-            "id": "ruang tatami tamu",
-            "en": "tatami guest room"
-          },
-          "choices": ["おざしき", "商品", "子ども向け"],
-          "answer": 0,
-          "key": "four-360-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["okuregimi"],
-          "jp": "遅れ気味",
-          "choices": [
-            {
-              "id": "agak terlambat",
-              "en": "running a bit behind"
-            },
-            {
-              "id": "barang dagangan",
-              "en": "goods"
-            },
-            {
-              "id": "Pasar Nishiki",
-              "en": "Nishiki Market"
-            }
-          ],
-          "answer": 0,
-          "key": "four-381-l03"
+          "words": ["shouhin", "keizaiteki", "riyou"]
         },
         {
           "kind": "drill",
@@ -2399,33 +2184,21 @@
           },
           "tokens": ["この", "道", "は", "前", "にも", "歩いた", "きがします"],
           "distractors": ["けっこんしき"],
-          "key": "four-361-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kanshin"],
-          "meaning": {
-            "id": "kagum",
-            "en": "impressed"
-          },
-          "choices": ["感心", "商品", "にしきいちば"],
-          "answer": 0,
-          "key": "four-362-l04"
+          "key": "four-313-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["nebusoku"],
-          "jp": "寝不足",
+          "words": ["rekishiteki"],
+          "jp": "れきしてき",
           "choices": [
             {
-              "id": "kurang tidur",
-              "en": "lack of sleep"
+              "id": "bersejarah",
+              "en": "historical"
             },
             {
-              "id": "barang dagangan",
-              "en": "goods"
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
             },
             {
               "id": "untuk anak-anak",
@@ -2433,29 +2206,19 @@
             }
           ],
           "answer": 0,
-          "key": "four-383-l02"
+          "key": "four-315-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kubi"],
-          "jp": "首",
-          "choices": [
-            {
-              "id": "leher",
-              "en": "neck"
-            },
-            {
-              "id": "barang dagangan",
-              "en": "goods"
-            },
-            {
-              "id": "pasar",
-              "en": "market"
-            }
-          ],
+          "type": "L04",
+          "words": ["chuumoku"],
+          "meaning": {
+            "id": "perhatian publik, sorotan",
+            "en": "attention, notice"
+          },
+          "choices": ["注目", "利用", "外国人向け"],
           "answer": 0,
-          "key": "four-385-l03"
+          "key": "four-333-l04"
         },
         {
           "kind": "drill",
@@ -2468,42 +2231,168 @@
           },
           "tokens": ["だれ", "かが", "私", "を", "探している", "きがします"],
           "distractors": ["昨年"],
-          "key": "four-363-l06"
+          "key": "four-316-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kokusaiteki"],
+          "jp": "こくさいてき",
+          "choices": [
+            {
+              "id": "bersifat internasional",
+              "en": "international"
+            },
+            {
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
+            },
+            {
+              "id": "pasar",
+              "en": "market"
+            }
+          ],
+          "answer": 0,
+          "key": "four-318-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["riyou"],
+          "jp": "利用",
+          "choices": [
+            {
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
+            },
+            {
+              "id": "ekonomis, ekonomi",
+              "en": "economic"
+            },
+            {
+              "id": "untuk orang asing",
+              "en": "aimed at foreigners"
+            }
+          ],
+          "answer": 0,
+          "key": "four-314-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kanashii", "dream-n", "see-ta"],
+          "trains": "ki-ga-suru",
+          "meaning": {
+            "id": "Rasanya saya mimpi sedih.",
+            "en": "I feel like I had a sad dream."
+          },
+          "tokens": ["悲しい", "夢", "を", "見た", "きがします"],
+          "distractors": ["娘"],
+          "key": "four-336-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hazukashii"],
+          "words": ["koufun"],
           "meaning": {
-            "id": "malu",
-            "en": "embarrassed"
+            "id": "bersemangat, heboh",
+            "en": "excitement"
           },
-          "choices": ["恥ずかしい", "商品", "子ども向け"],
+          "choices": ["こうふん", "利用", "外国人向け"],
           "answer": 0,
-          "key": "four-364-l04"
+          "key": "four-337-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["dentou"],
+          "jp": "伝統",
+          "choices": [
+            {
+              "id": "tradisi",
+              "en": "tradition"
+            },
+            {
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
+            },
+            {
+              "id": "barang dagangan",
+              "en": "goods"
+            }
+          ],
+          "answer": 0,
+          "key": "four-353-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kanko"],
+          "jp": "観光",
+          "choices": [
+            {
+              "id": "wisata",
+              "en": "sightseeing"
+            },
+            {
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
+            },
+            {
+              "id": "pasar",
+              "en": "market"
+            }
+          ],
+          "answer": 0,
+          "key": "four-355-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["expensive", "delicious"],
+          "trains": "kara-to-itte",
+          "meaning": {
+            "id": "Hanya karena mahal, bukan berarti enak.",
+            "en": "Just because it's expensive doesn't mean it's good."
+          },
+          "tokens": ["高い", "からといって", "おいしい", "わけではありません"],
+          "distractors": ["しゃかいてき"],
+          "key": "four-338-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yutaka"],
+          "meaning": {
+            "id": "kaya, melimpah",
+            "en": "abundant, rich"
+          },
+          "choices": ["ゆたか", "利用", "子ども向け"],
+          "answer": 0,
+          "key": "four-339-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["kekkonshiki"],
           "jp": "けっこんしき",
-          "choices": ["けっこんしき", "商品", "外国人向け"],
+          "choices": ["けっこんしき", "利用", "市場"],
           "answer": 0,
-          "key": "four-384-l02j"
+          "key": "four-356-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nebusoku"],
-          "jp": "寝不足",
+          "words": ["rekishiteki"],
+          "jp": "れきしてき",
           "choices": [
             {
-              "id": "kurang tidur",
-              "en": "lack of sleep"
+              "id": "bersejarah",
+              "en": "historical"
             },
             {
-              "id": "barang dagangan",
-              "en": "goods"
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
             },
             {
               "id": "untuk anak-anak",
@@ -2511,7 +2400,76 @@
             }
           ],
           "answer": 0,
-          "key": "four-389-l03"
+          "key": "four-357-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["torii", "many", "fushimiinari"],
+          "trains": "ni-chigainai",
+          "meaning": {
+            "id": "Banyak gerbang torii, jadi pasti ini Fushimi Inari.",
+            "en": "There are so many torii gates, so this must be Fushimi Inari."
+          },
+          "tokens": ["鳥居", "が", "たくさん", "あるから", "ふしみいなり", "にちがいありません"],
+          "distractors": ["しゃかいてき"],
+          "key": "four-340-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["muchuu"],
+          "meaning": {
+            "id": "asyik, larut",
+            "en": "absorbed in"
+          },
+          "choices": ["夢中", "利用", "けいざいてき"],
+          "answer": 0,
+          "key": "four-341-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hikiteiru"],
+          "jp": "引いている",
+          "choices": [
+            {
+              "id": "sedang menarik",
+              "en": "is pulling"
+            },
+            {
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
+            },
+            {
+              "id": "barang dagangan",
+              "en": "goods"
+            }
+          ],
+          "answer": 0,
+          "key": "four-359-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kokusaiteki"],
+          "jp": "こくさいてき",
+          "choices": [
+            {
+              "id": "bersifat internasional",
+              "en": "international"
+            },
+            {
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
+            },
+            {
+              "id": "pasar",
+              "en": "market"
+            }
+          ],
+          "answer": 0,
+          "key": "four-361-l03"
         }
       ],
       "sessions": [
@@ -2520,31 +2478,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-339-l06",
-            "four-341-l02",
+            "four-313-l06",
+            "four-315-l02",
             "s4-write-a",
-            "four-356-l04",
+            "four-333-l04",
             "s4-write-a2",
-            "s4-read-mix",
-            "four-342-l06",
+            "four-316-l06",
+            "four-318-l02",
+            "four-314-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
-            "four-359-l06",
-            "four-360-l04",
-            "four-381-l03",
-            "four-361-l06",
-            "four-362-l04",
-            "four-383-l02",
-            "four-385-l03",
-            "four-363-l06",
-            "four-364-l04",
-            "four-384-l02j",
-            "four-389-l03"
+            "four-336-l06",
+            "four-337-l04",
+            "four-353-l03",
+            "four-355-l02",
+            "four-338-l06",
+            "four-339-l04",
+            "four-356-l02j",
+            "four-357-l03",
+            "four-340-l06",
+            "four-341-l04",
+            "four-359-l02",
+            "four-361-l03"
           ]
         }
       ]
@@ -2598,219 +2557,142 @@
           "words": ["ichiba", "kankoukyaku", "shouhin", "many-a"]
         },
         {
-          "key": "palm-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "mo-ba-mo",
-              "words": ["musume", "room", "book", "areba", "picture-n"],
-              "jp": "娘の部屋は本もあれば絵もあります",
-              "meaning": {
-                "id": "Kamar anak perempuan saya ada buku, ada juga lukisan.",
-                "en": "My daughter's room has books and pictures too."
-              }
-            },
-            {
-              "pattern": "muke",
-              "words": ["this", "kodomomuke", "book"],
-              "jp": "これは子ども向けの本です",
-              "meaning": {
-                "id": "Ini buku khusus anak-anak.",
-                "en": "This is a book for children."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "mo-ba-mo",
-                "words": ["musume", "room", "book", "areba", "picture-n"],
-                "jp": "娘の部屋は本もあれば絵もあります",
-                "meaning": {
-                  "id": "Kamar anak perempuan saya ada buku, ada juga lukisan.",
-                  "en": "My daughter's room has books and pictures too."
-                }
-              },
-              {
-                "pattern": "muke",
-                "words": ["this", "kodomomuke", "book"],
-                "jp": "これは子ども向けの本です",
-                "meaning": {
-                  "id": "Ini buku khusus anak-anak.",
-                  "en": "This is a book for children."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "muke",
-                "words": ["nishikiichiba", "gaikokujinmuke", "shop", "many-a"],
-                "jp": "にしきいちばには外国人向けの店が多いです",
-                "meaning": {
-                  "id": "Di Pasar Nishiki banyak toko khusus orang asing.",
-                  "en": "Nishiki Market has lots of shops aimed at foreigners."
-                }
-              },
-              {
-                "pattern": "muke",
-                "words": ["this", "kodomomuke", "book"],
-                "jp": "これは子ども向けの本です",
-                "meaning": {
-                  "id": "Ini buku khusus anak-anak.",
-                  "en": "This is a book for children."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mo-ba-mo",
-                "words": ["sofu", "house", "garden", "areba", "car"],
-                "jp": "祖父の家は庭もあれば車もあります",
-                "meaning": {
-                  "id": "Rumah kakek ada taman, ada mobil juga.",
-                  "en": "My grandfather's house has a garden and a car too."
-                }
-              },
-              {
-                "pattern": "mo-ba-mo",
-                "words": ["musume", "room", "book", "areba", "picture-n"],
-                "jp": "娘の部屋は本もあれば絵もあります",
-                "meaning": {
-                  "id": "Kamar anak perempuan saya ada buku, ada juga lukisan.",
-                  "en": "My daughter's room has books and pictures too."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "kind": "drill",
           "type": "L06",
-          "words": ["kanashii", "dream-n", "see-ta"],
-          "trains": "ki-ga-suru",
+          "words": ["kitsune", "picture-n", "shrine"],
+          "trains": "ni-chigainai",
           "meaning": {
-            "id": "Rasanya saya mimpi sedih.",
-            "en": "I feel like I had a sad dream."
+            "id": "Ada gambar rubah, jadi pasti ini kuil Shinto.",
+            "en": "There's a fox picture, so it must be a shrine."
           },
-          "tokens": ["悲しい", "夢", "を", "見た", "きがします"],
+          "tokens": ["きつね", "の", "絵", "があるから", "神社", "にちがいありません"],
           "distractors": ["娘"],
-          "key": "palm-399-l06"
+          "key": "palm-380-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ha"],
-          "jp": "歯",
+          "words": ["kanko"],
+          "jp": "観光",
           "choices": [
             {
-              "id": "gigi",
-              "en": "tooth"
+              "id": "wisata",
+              "en": "sightseeing"
             },
             {
-              "id": "barang dagangan",
-              "en": "goods"
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
             },
             {
-              "id": "pesta pernikahan",
-              "en": "wedding"
+              "id": "pasar",
+              "en": "market"
             }
           ],
           "answer": 0,
-          "key": "palm-407-l03"
+          "key": "palm-383-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kouzui"],
+          "words": ["zuibun"],
           "meaning": {
-            "id": "banjir",
-            "en": "flood"
+            "id": "sangat, lumayan banyak",
+            "en": "considerably"
           },
-          "choices": ["こうずい", "商品", "にしきいちば"],
+          "choices": ["ずいぶん", "利用", "けいざいてき"],
           "answer": 0,
-          "key": "palm-408-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["matcha", "wagashi", "delicious"],
-          "trains": "ni-kimatteiru",
-          "meaning": {
-            "id": "Kue Jepang rasa matcha sudah pasti enak.",
-            "en": "Matcha sweets are delicious, of course."
-          },
-          "tokens": ["まっちゃ", "の", "和菓子", "は", "おいしい", "にきまっています"],
-          "distractors": ["娘"],
-          "key": "palm-400-l06"
+          "key": "palm-384-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["ozashiki"],
-          "jp": "おざしき",
+          "words": ["chuumoku"],
+          "jp": "注目",
           "choices": [
             {
-              "id": "ruang tatami tamu",
-              "en": "tatami guest room"
+              "id": "perhatian publik, sorotan",
+              "en": "attention, notice"
             },
             {
-              "id": "barang dagangan",
-              "en": "goods"
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
             },
             {
-              "id": "untuk anak-anak",
-              "en": "for children"
+              "id": "untuk orang asing",
+              "en": "aimed at foreigners"
             }
           ],
           "answer": 0,
-          "key": "palm-409-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kinchou"],
-          "meaning": {
-            "id": "gugup",
-            "en": "nervousness"
-          },
-          "choices": ["きんちょう", "商品", "子ども向け"],
-          "answer": 0,
-          "key": "palm-412-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kanshin"],
-          "jp": "感心",
-          "choices": [
-            {
-              "id": "kagum",
-              "en": "impressed"
-            },
-            {
-              "id": "barang dagangan",
-              "en": "goods"
-            },
-            {
-              "id": "Pasar Nishiki",
-              "en": "Nishiki Market"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-415-l03"
+          "key": "palm-385-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["expensive", "delicious"],
+          "words": ["shoujiki", "what", "say-v"],
           "trains": "kara-to-itte",
           "meaning": {
-            "id": "Hanya karena mahal, bukan berarti enak.",
-            "en": "Just because it's expensive doesn't mean it's good."
+            "id": "Jujur bukan berarti semua hal harus diucapkan.",
+            "en": "Just because you're honest doesn't mean you say everything."
           },
-          "tokens": ["高い", "からといって", "おいしい", "わけではありません"],
-          "distractors": ["にしきいちば"],
-          "key": "palm-401-l06"
+          "tokens": ["正直", "だからといって", "何", "でも", "言う", "わけではありません"],
+          "distractors": ["しゃかいてき"],
+          "key": "palm-381-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sakunen"],
+          "jp": "昨年",
+          "choices": ["昨年", "ひ", "やはり"],
+          "answer": 0,
+          "key": "palm-386-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hikiteiru"],
+          "jp": "引いている",
+          "choices": [
+            {
+              "id": "sedang menarik",
+              "en": "is pulling"
+            },
+            {
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
+            },
+            {
+              "id": "barang dagangan",
+              "en": "goods"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-387-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tsukaregimi"],
+          "meaning": {
+            "id": "agak capek",
+            "en": "a bit tired"
+          },
+          "choices": ["疲れ気味", "利用", "けいざいてき"],
+          "answer": 0,
+          "key": "palm-388-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["road", "machigaeta"],
+          "trains": "ni-chigainai",
+          "meaning": {
+            "id": "Pasti saya salah jalan.",
+            "en": "I must have taken the wrong road."
+          },
+          "tokens": ["道", "を", "間違えた", "にちがいありません"],
+          "distractors": ["しゃかいてき"],
+          "key": "palm-382-l06"
         }
       ],
       "sessions": [
@@ -2818,17 +2700,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-399-l06",
-            "palm-407-l03",
-            "palm-408-l04",
+            "palm-380-l06",
+            "palm-383-l03",
+            "palm-384-l04",
+            "palm-385-l02",
             "palm-write-b",
-            "palm-400-l06",
-            "palm-409-l02",
-            "palm-412-l04",
+            "palm-381-l06",
+            "palm-386-l02j",
+            "palm-387-l03",
             "palm-write-b2",
-            "palm-415-l03",
-            "palm-401-l06"
+            "palm-388-l04",
+            "palm-382-l06"
           ]
         }
       ]
@@ -2896,92 +2778,6 @@
           "words": ["nishikiichiba", "gaikokujinmuke", "shop", "many-a"]
         },
         {
-          "key": "rev-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "muke",
-              "words": ["nishikiichiba", "gaikokujinmuke", "shop", "many-a"],
-              "jp": "にしきいちばには外国人向けの店が多いです",
-              "meaning": {
-                "id": "Di Pasar Nishiki banyak toko khusus orang asing.",
-                "en": "Nishiki Market has lots of shops aimed at foreigners."
-              }
-            },
-            {
-              "pattern": "mo-ba-mo",
-              "words": ["this-n", "town", "mountain", "areba", "river"],
-              "jp": "この町は山もあれば川もあります",
-              "meaning": {
-                "id": "Kota ini ada gunung, ada sungai juga.",
-                "en": "This town has mountains and rivers too."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "muke",
-                "words": ["nishikiichiba", "gaikokujinmuke", "shop", "many-a"],
-                "jp": "にしきいちばには外国人向けの店が多いです",
-                "meaning": {
-                  "id": "Di Pasar Nishiki banyak toko khusus orang asing.",
-                  "en": "Nishiki Market has lots of shops aimed at foreigners."
-                }
-              },
-              {
-                "pattern": "mo-ba-mo",
-                "words": ["this-n", "town", "mountain", "areba", "river"],
-                "jp": "この町は山もあれば川もあります",
-                "meaning": {
-                  "id": "Kota ini ada gunung, ada sungai juga.",
-                  "en": "This town has mountains and rivers too."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mo-ba-mo",
-                "words": ["musume", "room", "book", "areba", "picture-n"],
-                "jp": "娘の部屋は本もあれば絵もあります",
-                "meaning": {
-                  "id": "Kamar anak perempuan saya ada buku, ada juga lukisan.",
-                  "en": "My daughter's room has books and pictures too."
-                }
-              },
-              {
-                "pattern": "mo-ba-mo",
-                "words": ["this-n", "town", "mountain", "areba", "river"],
-                "jp": "この町は山もあれば川もあります",
-                "meaning": {
-                  "id": "Kota ini ada gunung, ada sungai juga.",
-                  "en": "This town has mountains and rivers too."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "muke",
-                "words": ["this", "kodomomuke", "book"],
-                "jp": "これは子ども向けの本です",
-                "meaning": {
-                  "id": "Ini buku khusus anak-anak.",
-                  "en": "This is a book for children."
-                }
-              },
-              {
-                "pattern": "muke",
-                "words": ["nishikiichiba", "gaikokujinmuke", "shop", "many-a"],
-                "jp": "にしきいちばには外国人向けの店が多いです",
-                "meaning": {
-                  "id": "Di Pasar Nishiki banyak toko khusus orang asing.",
-                  "en": "Nishiki Market has lots of shops aimed at foreigners."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-match-1",
           "kind": "match",
           "words": ["kekkonshiki", "musume", "sofu", "sakunen"]
@@ -2989,123 +2785,136 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["nishikiichiba", "ichiba", "gaikokujinmuke", "kodomomuke", "shouhin"]
+          "words": ["shakaiteki", "kifu", "nishikiichiba", "ichiba"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["gaikokujinmuke", "kodomomuke", "shouhin", "keizaiteki", "riyou"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["uso"],
+          "words": ["okuregimi"],
           "meaning": {
-            "id": "bohong",
-            "en": "lie"
+            "id": "agak terlambat",
+            "en": "running a bit behind"
           },
-          "choices": ["うそ", "商品", "けっこんしき"],
+          "choices": ["遅れ気味", "利用", "子ども向け"],
           "answer": 0,
-          "key": "review-432-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "town", "mountain", "areba", "river"],
-          "trains": "mo-ba-mo",
-          "meaning": {
-            "id": "Kota ini ada gunung, ada sungai juga.",
-            "en": "This town has mountains and rivers too."
-          },
-          "tokens": ["この", "町", "は", "山", "も", "あれば", "川", "もあります"],
-          "distractors": ["昨年"],
-          "key": "review-435-l06"
+          "key": "review-416-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kanshin"],
-          "jp": "感心",
+          "words": ["koufun"],
+          "jp": "こうふん",
           "choices": [
             {
-              "id": "kagum",
-              "en": "impressed"
+              "id": "bersemangat, heboh",
+              "en": "excitement"
             },
             {
-              "id": "barang dagangan",
-              "en": "goods"
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
             },
             {
-              "id": "Pasar Nishiki",
-              "en": "Nishiki Market"
+              "id": "untuk orang asing",
+              "en": "aimed at foreigners"
             }
           ],
           "answer": 0,
-          "key": "review-434-l02"
+          "key": "review-418-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kowai"],
+          "words": ["futorigimi"],
           "meaning": {
-            "id": "seram, takut",
-            "en": "scary"
+            "id": "agak gemuk",
+            "en": "putting on weight"
           },
-          "choices": ["怖い", "商品", "にしきいちば"],
+          "choices": ["太り気味", "利用", "外国人向け"],
           "answer": 0,
-          "key": "review-436-l04"
+          "key": "review-419-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["torii", "many", "fushimiinari"],
-          "trains": "ni-chigainai",
-          "meaning": {
-            "id": "Banyak gerbang torii, jadi pasti ini Fushimi Inari.",
-            "en": "There are so many torii gates, so this must be Fushimi Inari."
-          },
-          "tokens": ["鳥居", "が", "たくさん", "あるから", "ふしみいなり", "にちがいありません"],
-          "distractors": ["にしきいちば"],
-          "key": "review-439-l06"
+          "type": "L02",
+          "words": ["yutaka"],
+          "jp": "ゆたか",
+          "choices": [
+            {
+              "id": "kaya, melimpah",
+              "en": "abundant, rich"
+            },
+            {
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
+            },
+            {
+              "id": "untuk anak-anak",
+              "en": "for children"
+            }
+          ],
+          "answer": 0,
+          "key": "review-421-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ozashiki"],
-          "jp": "おざしき",
+          "words": ["chuumoku"],
+          "jp": "注目",
           "choices": [
             {
-              "id": "ruang tatami tamu",
-              "en": "tatami guest room"
+              "id": "perhatian publik, sorotan",
+              "en": "attention, notice"
             },
             {
-              "id": "barang dagangan",
-              "en": "goods"
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
             },
             {
-              "id": "untuk anak-anak",
-              "en": "for children"
+              "id": "untuk orang asing",
+              "en": "aimed at foreigners"
             }
           ],
           "answer": 0,
-          "key": "review-433-l03"
+          "key": "review-417-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["gaman"],
+          "meaning": {
+            "id": "sabar, menahan diri",
+            "en": "patience, endurance"
+          },
+          "choices": ["がまん", "利用", "子ども向け"],
+          "answer": 0,
+          "key": "review-422-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hazukashii"],
-          "jp": "恥ずかしい",
+          "words": ["muchuu"],
+          "jp": "夢中",
           "choices": [
             {
-              "id": "malu",
-              "en": "embarrassed"
+              "id": "asyik, larut",
+              "en": "absorbed in"
             },
             {
-              "id": "barang dagangan",
-              "en": "goods"
+              "id": "pemanfaatan, penggunaan",
+              "en": "use, utilization"
             },
             {
-              "id": "untuk anak-anak",
-              "en": "for children"
+              "id": "ekonomis, ekonomi",
+              "en": "economic"
             }
           ],
           "answer": 0,
-          "key": "review-438-l02"
+          "key": "review-424-l02"
         }
       ],
       "sessions": [
@@ -3113,19 +2922,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-listen",
             "rev-match-1",
-            "review-432-l04",
-            "review-435-l06",
+            "review-416-l04",
+            "review-418-l02",
             "rev-write-b",
             "rev-match-2",
-            "review-434-l02",
-            "review-436-l04",
+            "review-419-l04",
+            "review-421-l02",
             "rev-write-a2",
-            "review-439-l06",
+            "rev-match-3",
+            "review-417-l03",
             "rev-write-b2",
-            "review-433-l03",
-            "review-438-l02"
+            "review-422-l04",
+            "review-424-l02"
           ]
         }
       ]

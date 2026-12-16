@@ -15,8 +15,8 @@ BOOK = Book(
         fill('お茶さえあれば幸せです', '幸せ', lead='Lengkapi:', hint='bahagia'),
     ],
     vocab=[
-        ('Musim gugur di Kyoto', ['momiji', 'akaku-narimasu', 'kouyou', 'juuichigatsu']),
-        ('Keadaan jalan', ['kouji']),
+        ('Musim gugur di Kyoto', ['momiji', 'akaku-narimasu', 'kouyou', 'juuichigatsu', 'shiki', 'eda', 'nekko', 'tane']),
+        ('Keadaan jalan', ['kouji', 'hikari', 'kage', 'taki', 'saka']),
     ],
     trace=['momiji', 'kouji'],
     spell=['kouyou', 'juuichigatsu'],
@@ -32,7 +32,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('寒くなるにつれてもみじが赤くなります', 'につれて', hint='seiring'),
-                order('れんしゅうが増えるにつれて上手になります', ['れんしゅうが', '増えるにつれて', '上手に', 'なります']),
+                order('すずしくなるにつれて山が赤くなります', ['すずしく', 'なるにつれて', '山が', '赤くなります']),
                 write('Tulis: "Seiring penduduk bertambah, kotanya makin besar."', '人口が増えるにつれて町が大きくなりました'),
             ],
         ),
@@ -40,13 +40,14 @@ BOOK = Book(
             'ni-kakete',
             'N1からN2にかけて: dari N1 sampai sekitar N2',
             'N1 + から + N2 + にかけて',
-            examples=['秋から十一月にかけて紅葉がきれいです', '午前から昼にかけて雨が降ったそうです'],
-            body='Pakai *N1からN2にかけて* untuk menyebut bentang waktu atau wilayah yang batasnya tidak persis kaku ("dari awal musim gugur sampai November", "dari stasiun sampai sekitar kuil").',
+            examples=['午前から昼にかけて雨が降ったそうです', '駅からお寺にかけて工事があります'],
+            body='Pakai *N1からN2にかけて* untuk menyebut bentang waktu atau wilayah yang batasnya tidak persis kaku ("dari pagi sampai siang", "dari stasiun sampai sekitar kuil").',
             tips=[
                 'Bedakan N1からN2まで (batas awal-akhir yang persis, seperti jam 9 sampai jam 5) dengan N1からN2にかけて (rentang yang mengalir/kira-kira).',
+                'Pastikan N1 dan N2 adalah dua titik yang sejajar, misalnya pagi ke siang (午前から昼にかけて).',
             ],
             exercise=[
-                fill('秋から十一月にかけて紅葉がきれいです', 'にかけて', hint='sampai sekitar'),
+                fill('駅からお寺にかけて工事があります', 'にかけて', hint='sampai sekitar'),
                 order('午前から昼にかけて雨が降ったそうです', ['午前から', '昼にかけて', '雨が', '降ったそうです']),
                 write('Tulis: "Ada pekerjaan konstruksi dari stasiun sampai kuil."', '駅からお寺にかけて工事があります'),
             ],
@@ -64,13 +65,13 @@ BOOK = Book(
         'intro': 'Memasuki musim gugur, Tanaka dan Rina membicarakan perubahan warna daun di pegunungan Kyoto dan latihan bahasa mereka.',
         'lines': [
             ('Tanaka', '寒くなるにつれてもみじが赤くなります'),
-            ('Rina', '秋から十一月にかけて紅葉がきれいです'),
+            ('Rina', 'すずしくなるにつれて山が赤くなります'),
             ('Tanaka', '午前から昼にかけて雨が降ったそうです'),
-            ('Rina', 'れんしゅうが増えるにつれて上手になります'),
+            ('Rina', '駅からお寺にかけて工事があります'),
         ],
         'questions': [
-            ask('Kapan pemandangan daun merah (紅葉) paling indah di Kyoto?', 'Dari musim gugur sampai bulan November (秋から十一月にかけて).'),
-            ask('Apa yang membuat daun momiji berubah merah?', 'Seiring udara semakin dingin (寒くなるにつれて).'),
+            ask('Kapan hujan turun menurut cerita Tanaka?', 'Dari pagi sampai siang (午前から昼にかけて).'),
+            ask('Di mana ada pekerjaan konstruksi menurut Rina?', 'Dari stasiun sampai kuil (駅からお寺にかけて).'),
         ],
     },
     culture=[
@@ -85,9 +86,9 @@ BOOK = Book(
     ],
     final=[
         read('寒くなるにつれてもみじが赤くなります'),
-        read('秋から十一月にかけて紅葉がきれいです'),
+        read('午前から昼にかけて雨が降ったそうです'),
         write('Tulis: "Seiring udara makin sejuk, gunungnya makin merah."', 'すずしくなるにつれて山が赤くなります'),
-        kanji_write(('こうよう', '紅葉'), ('こうじ', '工事'), ('きせつ', '季節'), ('きせつ', '季節'), ('にんじょう', '人情')),
+        kanji_write(('こうよう', '紅葉'), ('こうじ', '工事'), ('きせつ', '季節'), ('にんじょう', '人情')),
     ],
     can=[
         'menyatakan perubahan bertahap yang saling mengikuti dengan につれて',

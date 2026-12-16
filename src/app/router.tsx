@@ -270,22 +270,22 @@ const routes: RouteObject[] = [
                   Component: (await import('@/screens/dev/AssessmentShot')).AssessmentShot,
                 }),
               },
-              {
-                path: 'demo/animasi',
-                lazy: async () => {
-                  const { DemoAnimations } = await import('@/screens/dev/DemoAnimations')
-                  return {
-                    Component: () => (
-                      <RequireDemoTools>
-                        <DemoAnimations />
-                      </RequireDemoTools>
-                    ),
-                  }
-                },
-              },
             ]),
           ]
         : []),
+      {
+        path: 'demo/animasi',
+        lazy: async () => {
+          const { DemoAnimations } = await import('@/screens/dev/DemoAnimations')
+          return {
+            Component: () => (
+              <RequireDemoTools>
+                <DemoAnimations />
+              </RequireDemoTools>
+            ),
+          }
+        },
+      },
       {
         path: 'gerak-kucing',
         element: (

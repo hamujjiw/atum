@@ -11,8 +11,8 @@ BOOK = Book(
     ],
     warmup=[
         fill('夜は電話しないでほしいです', 'しないで', lead='Lengkapi:', hint='jangan menelepon'),
-        fill('はしごを貸してくれない', '貸して', lead='Lengkapi:', hint='pinjamkan'),
-        order('かぎを返してくれない', ['かぎ', 'を', '返して', 'くれない']),
+        fill('はしごを貸してくれない？', '貸して', lead='Lengkapi:', hint='pinjamkan'),
+        order('かぎを返してくれない？', ['かぎ', 'を', '返して', 'くれない？']),
     ],
     vocab=[
         ('Pesan dan pengelola', ['tsutaeru-v', 'dengon', 'youni-iwaremashita', 'rusu', 'kanrinin']),
@@ -75,7 +75,7 @@ BOOK = Book(
         'intro': 'Rina menceritakan pesan dari pemilik rumah dan tetangganya kepada Tanaka sambil menunggu kiriman paket.',
         'lines': [
             ('Rina', '大家さんに決まりを守るように言われました'),
-            ('Rina', '伝言を大家さんに伝えるように言われました'),
+            ('Tanaka', 'そうなんですか'),
             ('Rina', 'るすの間にこづつみをあずかるように言われました'),
             ('Tanaka', '今日荷物が届くはずです'),
             ('Tanaka', '荷物はドアの前にあるはずです'),

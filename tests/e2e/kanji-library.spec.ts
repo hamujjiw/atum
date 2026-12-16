@@ -65,14 +65,15 @@ test('kanji: pemilih memisahkan kanji dan progres tiap kota, termasuk pratinjau 
   await expect(progress.getByText('Kobe', { exact: true })).toBeVisible()
   await expect(progress.getByText('N4', { exact: true })).toBeVisible()
   await expect(tile('道')).toHaveCount(0)
-  await expect(tile('私')).toHaveAttribute('data-state', /open|next/)
+  await expect(tile('家')).toHaveAttribute('data-state', /open|next/)
   await expect(tile('住')).toHaveAttribute('data-state', 'stamped')
-  await tile('私').click()
+  await tile('家').click()
   await expect(page.getByRole('dialog')).toBeVisible()
 })
 
 test('kanji: kartu dari pelajaran tetap bisa dibuka sebelum kota terbuka', async ({ page }) => {
   const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
   for (const item of items.filter((item) => item.type === 'kanji' && item.jlpt === 'N5')) {
     state.srs.items[item.id] = { lvl: 4, due: 0, ok: 0, ng: 0, last: 0 }
   }

@@ -56,7 +56,7 @@ BOOK = Book(
                  '(dipakai bersama menjelaskan, bertanya, atau belajar: *分け方について説明します*, *くんれんについて質問があります*). '
                  'Sedangkan *Nによると* berarti *"menurut sumber N"* dan biasanya ditutup dengan *〜そうです* (*天気予報によると、午後は雨だそうです*).',
             tips=[
-                'Jangan tertukar: について menunjuk *topik bahasan*, sedangkan によると menunjuk *sumber informasi* dan berpasangan dengan そうです / と言うことです.',
+                'Jangan tertukar: について menunjuk *topik bahasan*, sedangkan によると menunjuk *sumber informasi* dan berpasangan dengan そうです / ということです.',
             ],
             exercise=[
                 fill('ごみの分け方について説明します', 'について', hint='tentang'),

@@ -160,10 +160,31 @@ export function TeachCard({
   const button = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    button.current?.focus({ preventScroll: true })
+    if (
+      document.activeElement instanceof HTMLElement &&
+      document.activeElement.matches(':focus-visible')
+    ) {
+      button.current?.focus({ preventScroll: true })
+    }
     if (autoAudio) play(item)
     return () => audioService.stop()
   }, [item, autoAudio])
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Enter' || event.defaultPrevented) return
+      const active = document.activeElement
+      if (
+        active &&
+        active !== document.body &&
+        active.closest('button, a, input, textarea, select')
+      )
+        return
+      onContinue()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [onContinue])
 
   const kind = {
     kana: t.teach.newKana,

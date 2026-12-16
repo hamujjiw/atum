@@ -13,12 +13,14 @@ PROPER = {'Osaka', 'Tokyo', 'Kobe', 'Umeda', 'Kuromon', 'Tsutenkaku', 'Shinsekai
           'Kansai', 'Kanto', 'Festival', 'Pasar', 'Stasiun', 'Tenjin', 'Kyoto', 'Kinkakuji', 'Kiyomizudera',
           'Arashiyama', 'Sungai', 'Gion', 'Fushimi', 'Uji', 'Nishiki', 'November', 'I', "I'm", "I'll", "I've", "I'd",
           'Yokohama', 'Minato', 'Chukagai', 'Pecinan', 'Yamashita', 'Shinjuku', 'Shibuya', 'Asakusa', 'Akihabara',
-          'Marunouchi', 'Ueno', 'Ginza', 'Edo', 'Taman', 'Gudang', 'Balai', 'Nagoya', 'Aichi'}
+          'Marunouchi', 'Ueno', 'Ginza', 'Edo', 'Taman', 'Gudang', 'Balai', 'Nagoya', 'Aichi',
+          'Osu', 'Dragons', 'Inuyama', 'Atsuta', 'Sakae', 'Meieki'}
 
 
 def _prompt(sentence):
-    first = sentence.split(' ', 1)[0].rstrip(',.')
-    if first in PROPER or first.isupper():
+    first = sentence.split(' ', 1)[0].rstrip(',.:;!?')
+    base = first[:-2] if first.endswith("'s") else first
+    if first in PROPER or base in PROPER or first.isupper():
         return sentence
     return sentence[0].lower() + sentence[1:]
 

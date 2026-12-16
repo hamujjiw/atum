@@ -36,11 +36,7 @@ function FeedInvitation() {
       open={auth.status !== 'signedOut' && open}
       onClose={() => setOpen(false)}
       showClose={false}
-      title={
-        <span tabIndex={-1} data-initial-focus className={styles.promptTitle}>
-          {t.feed.promptTitle}
-        </span>
-      }
+      title={<span className={styles.promptTitle}>{t.feed.promptTitle}</span>}
       banner={
         <div className={styles.popupArt}>
           <FeedCat />

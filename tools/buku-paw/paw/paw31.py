@@ -17,7 +17,8 @@ BOOK = Book(
     vocab=[
         ('Stasiun dan trem', ['ticket-gate', 'info-desk', 'platform', 'transfer-n', 'tram', 'ticket-office', 'parking-lot', 'onegaishimasu']),
         ('Kata kerja Grup 1', ['turn-off', 'turn-off-masu', 'sit-v', 'sit-masu', 'stand-v', 'stand-masu', 'hurry-v', 'hurry-masu', 'call-v', 'call-masu', 'help-v', 'help-masu']),
-        ('Bentuk て Grup 1', ['turn-off-te', 'sit-te', 'stand-te', 'wait-te', 'write-te', 'call-te', 'hurry-te', 'read-te', 'help-te', 'teach-te']),
+        ('Bentuk て Grup 1', ['turn-off-te', 'sit-te', 'stand-te', 'wait-te', 'write-te', 'call-te', 'hurry-te', 'read-te', 'help-te']),
+        ('Bentuk て Grup 2', ['teach-te']),
     ],
     trace=['wait-te', 'sit-te'],
     spell=['ticket-gate', 'platform', 'transfer-n'],
@@ -56,6 +57,7 @@ BOOK = Book(
         'lines': [
             ('Rina', 'ちょっと手伝ってください'),
             ('Petugas', 'きっぷうりばはホームの近くにあります'),
+            ('Rina', 'ちょっと待ってください'),
             ('Petugas', 'きっぷを見せてください'),
             ('Petugas', 'ここに名前を書いてください'),
         ],

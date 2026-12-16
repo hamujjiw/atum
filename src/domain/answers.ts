@@ -9,8 +9,8 @@ import { katakanaToHiragana, toKana } from './romaji'
 function normalizeTyped(text: string): string {
   return text
     .normalize('NFKC')
-    .replace(/[\s\u3000]+/g, '')
-    .replace(/[。、？！?!.,]+$/u, '')
+    .replace(/[\s\u3000、,]+/gu, '')
+    .replace(/[。？！?!.]+$/u, '')
 }
 
 export function isTypedCorrect(

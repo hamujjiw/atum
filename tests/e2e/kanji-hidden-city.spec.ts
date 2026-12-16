@@ -25,7 +25,7 @@ async function exhaustOpenKanji(page: Page) {
     }[]
     const open = availability.availableKanji(ordered, content.course, state.progress, [null])
     for (const item of ordered)
-      if (open.has(item.id) && item.paw !== undefined && item.paw <= 60)
+      if (open.has(item.id) && item.paw !== undefined && item.paw <= 72)
         state.srs.items[item.id] = { lvl: 1, due: 1, last: 1, ok: 1, ng: 0 }
     state.user.settings.autoAudio = false
     localStorage.setItem('atum:v1', JSON.stringify(state))
@@ -44,9 +44,9 @@ for (const [name, preset] of [
   test(`kanji Kobe mengikuti aturan Paw biasa sejak Kobe rilis: ${name}`, async ({ page }) => {
     await applyPreset(page, preset)
     const next = await exhaustOpenKanji(page)
-    // Kanji terbuka Paw 1–60 sudah habis, jadi kanji berikutnya datang dari Kobe Paw 61 (dulu dikunci untuk admin).
+    // Kanji terbuka Paw 1 sampai 72 sudah habis, jadi kanji berikutnya datang dari Kobe Paw 73.
     expect(next.map((item) => item.jp)).toEqual(['住', '家'])
-    expect(next.every((item) => item.paw === 61)).toBe(true)
+    expect(next.every((item) => item.paw === 73)).toBe(true)
     await page.goto('/kana')
     await page.getByRole('radio', { name: 'Kanji' }).click()
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}-tab.png` })

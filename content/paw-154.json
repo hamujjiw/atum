@@ -51,6 +51,24 @@
       "spellings": ["恐怖"]
     },
     {
+      "key": "keiki",
+      "jp": "けいき",
+      "meaning": {
+        "id": "kondisi ekonomi, bisnis",
+        "en": "business climate"
+      },
+      "spellings": ["景気"]
+    },
+    {
+      "key": "fukyou",
+      "jp": "ふきょう",
+      "meaning": {
+        "id": "lesu ekonomi, resesi",
+        "en": "recession"
+      },
+      "spellings": ["不況"]
+    },
+    {
       "key": "manekineko",
       "jp": "まねきねこ",
       "meaning": {
@@ -76,6 +94,42 @@
         "en": "treating (someone)"
       },
       "form": true
+    },
+    {
+      "key": "shougyou",
+      "jp": "しょうぎょう",
+      "meaning": {
+        "id": "perdagangan, niaga",
+        "en": "commerce"
+      },
+      "spellings": ["商業"]
+    },
+    {
+      "key": "hoshou",
+      "jp": "ほしょう",
+      "meaning": {
+        "id": "jaminan, garansi",
+        "en": "guarantee, warranty"
+      },
+      "spellings": ["保証"]
+    },
+    {
+      "key": "ukeru",
+      "jp": "うける",
+      "meaning": {
+        "id": "menerima, mengikuti",
+        "en": "to receive, take"
+      },
+      "spellings": ["受ける"]
+    },
+    {
+      "key": "kazoeru",
+      "jp": "かぞえる",
+      "meaning": {
+        "id": "menghitung",
+        "en": "to count"
+      },
+      "spellings": ["数える"]
     }
   ],
   "carriers": [
@@ -139,6 +193,9 @@
         },
         {
           "words": ["kanemochi", "obakeyashiki", "kyoufu"]
+        },
+        {
+          "words": ["keiki", "fukyou"]
         },
         {
           "pattern": "dokoro-ka",
@@ -215,7 +272,7 @@
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["taiyou", "mazushii", "kanemochi", "obakeyashiki", "kyoufu"]
+          "words": ["taiyou", "mazushii", "kanemochi", "obakeyashiki"]
         },
         {
           "kind": "drill",
@@ -232,8 +289,8 @@
               "en": "poor"
             },
             {
-              "id": "beberapa",
-              "en": "several"
+              "id": "pengajuan resmi",
+              "en": "formal application"
             }
           ],
           "answer": 0,
@@ -254,17 +311,78 @@
               "en": "the sun"
             },
             {
-              "id": "Osu (kawasan belanja)",
-              "en": "Osu (shopping district)"
+              "id": "kantor balai kota",
+              "en": "city hall"
             }
           ],
           "answer": 0,
           "key": "one-03-l02"
         },
         {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["iwaremashita"],
+          "meaning": {
+            "id": "dibilang",
+            "en": "was told"
+          },
+          "choices": ["言われました", "余りました", "積もりました"],
+          "answer": 0,
+          "key": "one-05-l04"
+        },
+        {
           "key": "one-06-l05",
           "kind": "match",
-          "words": ["oosu", "aruite", "nukemichi", "iwaremashita"]
+          "words": ["shisetsu", "hanni", "tonikaku", "iwaremashita"]
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["shop", "person", "kiita", "ikutsuka", "teach-te"],
+          "trains": "ta-tokoro",
+          "meaning": {
+            "id": "Waktu tanya ke penjaga toko, ternyata dia kasih tahu beberapa.",
+            "en": "When I asked the shop staff, they told me several."
+          },
+          "before": "店の人に聞いた",
+          "after": "、幾つか教えてくれました",
+          "choices": ["ところ", "しか", "くせに"],
+          "answer": 0,
+          "key": "one-13-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["mazushii"],
+          "meaning": {
+            "id": "miskin",
+            "en": "poor"
+          },
+          "choices": ["貧しい", "太陽", "市役所"],
+          "answer": 0,
+          "key": "one-04-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["taiyou"],
+          "jp": "太陽",
+          "choices": [
+            {
+              "id": "matahari",
+              "en": "the sun"
+            },
+            {
+              "id": "miskin",
+              "en": "poor"
+            },
+            {
+              "id": "pengajuan resmi",
+              "en": "formal application"
+            }
+          ],
+          "answer": 0,
+          "key": "one-10-l02"
         },
         {
           "kind": "drill",
@@ -290,72 +408,6 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["mazushii"],
-          "meaning": {
-            "id": "miskin",
-            "en": "poor"
-          },
-          "choices": ["貧しい", "太陽", "おおす"],
-          "answer": 0,
-          "key": "one-04-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["nukemichi", "go-ta", "hayaku", "oosu", "tsukimashita"],
-          "trains": "ta-tokoro",
-          "meaning": {
-            "id": "Waktu lewat jalan pintas, ternyata cepat sampai di Osu.",
-            "en": "When I took the shortcut, I reached Osu right away."
-          },
-          "before": "抜け道を行った",
-          "after": "、早くおおすに着きました",
-          "choices": ["ところ", "しか", "くせに"],
-          "answer": 0,
-          "key": "one-13-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shop", "person", "kiita", "ikutsuka", "teach-te"],
-          "trains": "ta-tokoro",
-          "meaning": {
-            "id": "Waktu tanya ke penjaga toko, ternyata dia kasih tahu beberapa.",
-            "en": "When I asked the shop staff, they told me several."
-          },
-          "choices": [
-            "店の人に聞いたところ、幾つか教えてくれました",
-            "店の人に聞いたところ、幾つか教えてもらいました",
-            "店の人に聞いたところ、幾つか教えてくれませんでした"
-          ],
-          "answer": 0,
-          "key": "one-05-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["taiyou"],
-          "jp": "太陽",
-          "choices": [
-            {
-              "id": "matahari",
-              "en": "the sun"
-            },
-            {
-              "id": "miskin",
-              "en": "poor"
-            },
-            {
-              "id": "beberapa",
-              "en": "several"
-            }
-          ],
-          "answer": 0,
-          "key": "one-10-l02"
-        },
-        {
-          "kind": "drill",
           "type": "L03",
           "words": ["kanemochi"],
           "jp": "金持ち",
@@ -369,12 +421,12 @@
               "en": "fear"
             },
             {
-              "id": "jenius",
-              "en": "genius"
+              "id": "pembuktian, bukti resmi",
+              "en": "proof, certification"
             }
           ],
           "answer": 0,
-          "key": "one-31-l03"
+          "key": "one-29-l03"
         },
         {
           "kind": "drill",
@@ -396,7 +448,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-32-l02"
+          "key": "one-30-l02"
         },
         {
           "kind": "drill",
@@ -418,35 +470,32 @@
             }
           ],
           "answer": 0,
-          "key": "one-33-l03"
+          "key": "one-31-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["nukemichi", "go-ta", "hayaku", "oosu", "tsukimashita"],
+          "words": ["nukemichi", "hayaku", "oosu", "tsukimashita"],
           "trains": "ta-tokoro",
           "meaning": {
             "id": "Waktu lewat jalan pintas, ternyata cepat sampai di Osu.",
             "en": "When I took the shortcut, I reached Osu right away."
           },
-          "tokens": ["抜け道", "を", "行った", "ところ、", "早く", "おおす", "に", "着きました"],
-          "distractors": ["金持ち"],
-          "key": "one-34-l06"
+          "tokens": ["抜け道", "をとおったところ、", "早く", "おおす", "に", "着きました"],
+          "distractors": ["恐怖"],
+          "key": "one-33-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["kokoro", "song", "sing-masu"],
-          "trains": "wo-komete",
+          "type": "L04",
+          "words": ["kyoufu"],
           "meaning": {
-            "id": "Saya bernyanyi sepenuh hati.",
-            "en": "I sing with all my heart."
+            "id": "ketakutan",
+            "en": "fear"
           },
-          "before": "心",
-          "after": "歌を歌います",
-          "choices": ["をこめて", "にくらべて", "にとって"],
+          "choices": ["恐怖", "おばけやしき", "貧しい"],
           "answer": 0,
-          "key": "one-47-l09"
+          "key": "one-32-l04"
         },
         {
           "kind": "drill",
@@ -464,19 +513,22 @@
               "en": "rich person"
             }
           ],
-          "key": "one-35-l06j"
+          "key": "one-34-l06j"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["taiyou"],
+          "type": "L09",
+          "words": ["father", "self", "aisatsu"],
+          "trains": "ni-kawatte",
           "meaning": {
-            "id": "matahari",
-            "en": "the sun"
+            "id": "Saya memberi sambutan menggantikan ayah.",
+            "en": "I give the greeting in place of my father."
           },
-          "choices": ["太陽", "恐怖", "金持ち"],
+          "before": "父",
+          "after": "私があいさつします",
+          "choices": ["にかわって", "にかぎって", "にくらべて"],
           "answer": 0,
-          "key": "one-48-l04"
+          "key": "one-46-l09"
         },
         {
           "kind": "drill",
@@ -502,7 +554,68 @@
           "alternatives": [
             ["髪", "を", "切った", "ところ、", "似ている", "と", "あに", "に", "言われました"]
           ],
-          "key": "one-36-l06"
+          "key": "one-35-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["keiki"],
+          "jp": "景気",
+          "choices": [
+            {
+              "id": "kondisi ekonomi, bisnis",
+              "en": "business climate"
+            },
+            {
+              "id": "lesu ekonomi, resesi",
+              "en": "recession"
+            },
+            {
+              "id": "ketakutan",
+              "en": "fear"
+            }
+          ],
+          "answer": 0,
+          "key": "one-57-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["fukyou"],
+          "jp": "ふきょう",
+          "choices": [
+            {
+              "id": "lesu ekonomi, resesi",
+              "en": "recession"
+            },
+            {
+              "id": "kondisi ekonomi, bisnis",
+              "en": "business climate"
+            },
+            {
+              "id": "rumah hantu",
+              "en": "haunted house"
+            }
+          ],
+          "answer": 0,
+          "key": "one-59-l02"
+        },
+        {
+          "key": "one-73-l05",
+          "kind": "match",
+          "words": ["mazushii", "kanemochi", "obakeyashiki", "kyoufu"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["taiyou"],
+          "meaning": {
+            "id": "matahari",
+            "en": "the sun"
+          },
+          "choices": ["太陽", "ふきょう", "恐怖"],
+          "answer": 0,
+          "key": "one-76-l04"
         },
         {
           "kind": "drill",
@@ -515,30 +628,7 @@
           },
           "tokens": ["寒い", "けど、", "コート", "を", "着る", "ほどではありません"],
           "distractors": ["貧しい"],
-          "key": "one-59-l06"
-        },
-        {
-          "key": "one-71-l05",
-          "kind": "match",
-          "words": ["mazushii", "kanemochi", "obakeyashiki", "kyoufu"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["taiyou", "leave-v", "rain", "furidashimashita"],
-          "trains": "dokoro-ka",
-          "jp": "太陽が出るどころか、雨がふりだしました",
-          "meaning": {
-            "id": "Bukannya matahari keluar, malah hujan turun.",
-            "en": "Far from the sun coming out, it started to rain."
-          },
-          "decoys": [
-            {
-              "id": "kamu",
-              "en": "you"
-            }
-          ],
-          "key": "one-60-l06j"
+          "key": "one-61-l06"
         },
         {
           "kind": "drill",
@@ -560,7 +650,37 @@
             }
           ],
           "answer": 0,
-          "key": "one-73-l03"
+          "key": "one-75-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["taiyou", "leave-v", "rain", "furidashimashita"],
+          "trains": "dokoro-ka",
+          "jp": "太陽が出るどころか、雨がふりだしました",
+          "meaning": {
+            "id": "Bukannya matahari keluar, malah hujan turun.",
+            "en": "Far from the sun coming out, it started to rain."
+          },
+          "decoys": [
+            {
+              "id": "lesu ekonomi, resesi",
+              "en": "recession"
+            }
+          ],
+          "key": "one-62-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["keiki"],
+          "meaning": {
+            "id": "kondisi ekonomi, bisnis",
+            "en": "business climate"
+          },
+          "choices": ["景気", "ふきょう", "恐怖"],
+          "answer": 0,
+          "key": "one-58-l04"
         },
         {
           "kind": "drill",
@@ -573,19 +693,19 @@
           },
           "tokens": ["彼", "は", "日本語", "が", "上手", "だけど、", "天才", "ほどではありません"],
           "distractors": ["金持ち"],
-          "key": "one-61-l06"
+          "key": "one-63-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kanemochi"],
+          "words": ["fukyou"],
           "meaning": {
-            "id": "orang kaya",
-            "en": "rich person"
+            "id": "lesu ekonomi, resesi",
+            "en": "recession"
           },
-          "choices": ["金持ち", "恐怖", "天才"],
+          "choices": ["ふきょう", "景気", "おばけやしき"],
           "answer": 0,
-          "key": "one-74-l04"
+          "key": "one-60-l04"
         },
         {
           "kind": "drill",
@@ -599,11 +719,11 @@
           },
           "decoys": [
             {
-              "id": "anak laki-laki",
-              "en": "son"
+              "id": "kondisi ekonomi, bisnis",
+              "en": "business climate"
             }
           ],
-          "key": "one-62-l06j"
+          "key": "one-64-l06j"
         },
         {
           "kind": "drill",
@@ -625,85 +745,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-75-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["mazushii"],
-          "jp": "貧しい",
-          "choices": [
-            {
-              "id": "miskin",
-              "en": "poor"
-            },
-            {
-              "id": "ketakutan",
-              "en": "fear"
-            },
-            {
-              "id": "jenius",
-              "en": "genius"
-            }
-          ],
-          "answer": 0,
-          "key": "one-78-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["obakeyashiki"],
-          "meaning": {
-            "id": "rumah hantu",
-            "en": "haunted house"
-          },
-          "choices": ["おばけやしき", "恐怖", "貧しい"],
-          "answer": 0,
-          "key": "one-84-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kanemochi"],
-          "jp": "金持ち",
-          "choices": [
-            {
-              "id": "orang kaya",
-              "en": "rich person"
-            },
-            {
-              "id": "ketakutan",
-              "en": "fear"
-            },
-            {
-              "id": "jenius",
-              "en": "genius"
-            }
-          ],
-          "answer": 0,
-          "key": "one-80-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ikutsuka"],
-          "jp": "幾つか",
-          "choices": [
-            {
-              "id": "beberapa",
-              "en": "several"
-            },
-            {
-              "id": "ketakutan",
-              "en": "fear"
-            },
-            {
-              "id": "jenius",
-              "en": "genius"
-            }
-          ],
-          "answer": 0,
-          "key": "one-83-l03"
+          "key": "one-77-l02"
         }
       ],
       "sessions": [
@@ -748,14 +790,14 @@
           "exercises": [
             "one-01-l03",
             "one-03-l02",
-            "one-06-l05",
-            "one-14-l03",
-            "s1-write-1",
-            "one-04-l04",
-            "one-13-l09",
-            "s1-write-2",
             "one-05-l04",
-            "one-10-l02"
+            "one-06-l05",
+            "s1-write-1",
+            "one-13-l09",
+            "one-04-l04",
+            "s1-write-2",
+            "one-10-l02",
+            "one-14-l03"
           ]
         },
         {
@@ -765,33 +807,37 @@
             }
           ],
           "exercises": [
+            "one-29-l03",
+            "one-30-l02",
             "one-31-l03",
-            "one-32-l02",
-            "one-33-l03",
             "s1-match-1",
             "s1-write-3",
-            "one-34-l06",
-            "one-47-l09",
-            "one-35-l06j",
-            "one-48-l04",
-            "one-36-l06"
+            "one-33-l06",
+            "one-32-l04",
+            "one-34-l06j",
+            "one-46-l09",
+            "one-35-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["keiki", "fukyou"]
+            }
+          ],
           "exercises": [
-            "one-59-l06",
-            "one-71-l05",
-            "one-60-l06j",
-            "one-73-l03",
+            "one-57-l03",
+            "one-59-l02",
+            "one-73-l05",
+            "one-76-l04",
             "one-61-l06",
-            "one-74-l04",
+            "one-75-l03",
             "one-62-l06j",
-            "one-75-l02",
-            "one-78-l03",
-            "one-84-l04",
-            "one-80-l02",
-            "one-83-l03"
+            "one-58-l04",
+            "one-63-l06",
+            "one-60-l04",
+            "one-64-l06j",
+            "one-77-l02"
           ]
         }
       ]
@@ -807,7 +853,10 @@
           "words": ["shoutai", "ogotte"]
         },
         {
-          "words": ["manekineko"]
+          "words": ["manekineko", "shougyou", "hoshou"]
+        },
+        {
+          "words": ["ukeru", "kazoeru"]
         },
         {
           "pattern": "bakari-ka",
@@ -848,8 +897,8 @@
           "kind": "write",
           "target": "bakari-ka",
           "prompt": {
-            "id": "Katakan: osu bukan cuma murah, jenis barangnya juga banyak.",
-            "en": "Say: osu is not only cheap, it has lots of variety too."
+            "id": "Katakan: Osu bukan cuma murah, jenis barangnya juga banyak.",
+            "en": "Say: Osu is not only cheap, it has lots of variety too."
           },
           "accept": [
             "^(?:おおす|大須)は(?:やすい|安い)ばかりか(?:しゅるい|種類)も(?:おおい|多い)です$"
@@ -888,7 +937,7 @@
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["manekineko", "shoutai", "ogotte"]
+          "words": ["manekineko", "shoutai", "ogotte", "shougyou"]
         },
         {
           "kind": "drill",
@@ -901,8 +950,35 @@
               "en": "invitation"
             },
             {
-              "id": "ketakutan",
-              "en": "fear"
+              "id": "lesu ekonomi, resesi",
+              "en": "recession"
+            },
+            {
+              "id": "kondisi ekonomi, bisnis",
+              "en": "business climate"
+            }
+          ],
+          "answer": 0,
+          "key": "two-105-l03"
+        },
+        {
+          "key": "two-108-l05",
+          "kind": "match",
+          "words": ["kyoufu", "keiki", "fukyou", "shoutai"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["mazushii"],
+          "jp": "貧しい",
+          "choices": [
+            {
+              "id": "miskin",
+              "en": "poor"
+            },
+            {
+              "id": "undangan",
+              "en": "invitation"
             },
             {
               "id": "rumah hantu",
@@ -910,34 +986,75 @@
             }
           ],
           "answer": 0,
-          "key": "two-115-l03"
-        },
-        {
-          "key": "two-118-l05",
-          "kind": "match",
-          "words": ["kanemochi", "obakeyashiki", "kyoufu", "shoutai"]
+          "key": "two-107-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kyoufu"],
-          "jp": "恐怖",
+          "words": ["kanemochi"],
+          "jp": "金持ち",
           "choices": [
             {
-              "id": "ketakutan",
-              "en": "fear"
+              "id": "orang kaya",
+              "en": "rich person"
             },
             {
               "id": "undangan",
               "en": "invitation"
             },
             {
-              "id": "orang kaya",
-              "en": "rich person"
+              "id": "rumah hantu",
+              "en": "haunted house"
             }
           ],
           "answer": 0,
-          "key": "two-125-l02"
+          "key": "two-115-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kare", "self", "shoutai", "meal", "ogotte"],
+          "trains": "bakari-ka",
+          "meaning": {
+            "id": "Dia bukan cuma mengundangku, makannya juga dia traktir.",
+            "en": "Not only did he invite me, he treated me to dinner."
+          },
+          "tokens": [
+            "彼",
+            "は",
+            "私",
+            "を",
+            "招待",
+            "してくれたばかりか、",
+            "ご飯",
+            "も",
+            "おごって",
+            "くれました"
+          ],
+          "distractors": ["貧しい"],
+          "key": "two-106-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shoutai"],
+          "jp": "招待",
+          "choices": [
+            {
+              "id": "undangan",
+              "en": "invitation"
+            },
+            {
+              "id": "lesu ekonomi, resesi",
+              "en": "recession"
+            },
+            {
+              "id": "kondisi ekonomi, bisnis",
+              "en": "business climate"
+            }
+          ],
+          "answer": 0,
+          "key": "two-111-l02"
         },
         {
           "kind": "drill",
@@ -954,95 +1071,34 @@
               "en": "invitation"
             },
             {
-              "id": "orang kaya",
-              "en": "rich person"
+              "id": "kondisi ekonomi, bisnis",
+              "en": "business climate"
             }
           ],
           "answer": 0,
-          "key": "two-120-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kare", "self", "shoutai", "meal", "ogotte"],
-          "trains": "bakari-ka",
-          "meaning": {
-            "id": "Dia bukan cuma mengundangku, makannya juga dia traktir.",
-            "en": "Not only did he invite me, he treated me to dinner."
-          },
-          "choices": [
-            "彼は私を招待してくれたばかりか、ご飯もおごってくれました",
-            "彼は私を招待してくれたばかりか、ご飯もおごってもらいました",
-            "彼は私を招待してくれたばかりか、ご飯もおごってくれませんでした"
-          ],
-          "answer": 0,
-          "key": "two-116-l04"
+          "key": "two-110-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shoutai"],
-          "jp": "招待",
+          "words": ["kyoufu"],
+          "jp": "恐怖",
           "choices": [
-            {
-              "id": "undangan",
-              "en": "invitation"
-            },
             {
               "id": "ketakutan",
               "en": "fear"
             },
             {
-              "id": "rumah hantu",
-              "en": "haunted house"
-            }
-          ],
-          "answer": 0,
-          "key": "two-121-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tensai"],
-          "jp": "天才",
-          "choices": [
-            {
-              "id": "jenius",
-              "en": "genius"
-            },
-            {
               "id": "undangan",
               "en": "invitation"
             },
             {
-              "id": "matahari",
-              "en": "the sun"
+              "id": "kondisi ekonomi, bisnis",
+              "en": "business climate"
             }
           ],
           "answer": 0,
-          "key": "two-124-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tsukimashita"],
-          "jp": "着きました",
-          "choices": [
-            {
-              "id": "sampai",
-              "en": "arrived"
-            },
-            {
-              "id": "berkurang",
-              "en": "decreased"
-            },
-            {
-              "id": "berakhir",
-              "en": "ended"
-            }
-          ],
-          "answer": 0,
-          "key": "two-129-l02"
+          "key": "two-119-l02"
         },
         {
           "kind": "drill",
@@ -1055,28 +1111,60 @@
               "en": "beckoning cat"
             },
             {
-              "id": "undangan",
-              "en": "invitation"
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
             },
             {
-              "id": "matahari",
-              "en": "the sun"
+              "id": "ketakutan",
+              "en": "fear"
             }
           ],
           "answer": 0,
-          "key": "two-147-l03"
+          "key": "two-137-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["shoutai"],
-          "meaning": {
-            "id": "undangan",
-            "en": "invitation"
-          },
-          "choices": ["招待", "まねきねこ", "恐怖"],
+          "type": "L02",
+          "words": ["shougyou"],
+          "jp": "商業",
+          "choices": [
+            {
+              "id": "perdagangan, niaga",
+              "en": "commerce"
+            },
+            {
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
+            },
+            {
+              "id": "kondisi ekonomi, bisnis",
+              "en": "business climate"
+            }
+          ],
           "answer": 0,
-          "key": "two-161-l04"
+          "key": "two-138-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hoshou"],
+          "jp": "ほしょう",
+          "choices": [
+            {
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
+            },
+            {
+              "id": "perdagangan, niaga",
+              "en": "commerce"
+            },
+            {
+              "id": "lesu ekonomi, resesi",
+              "en": "recession"
+            }
+          ],
+          "answer": 0,
+          "key": "two-139-l03"
         },
         {
           "kind": "drill",
@@ -1099,7 +1187,19 @@
             "ほどではありません"
           ],
           "distractors": ["招待"],
-          "key": "two-148-l06"
+          "key": "two-141-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hoshou"],
+          "meaning": {
+            "id": "jaminan, garansi",
+            "en": "guarantee, warranty"
+          },
+          "choices": ["ほしょう", "商業", "ふきょう"],
+          "answer": 0,
+          "key": "two-140-l04"
         },
         {
           "kind": "drill",
@@ -1117,19 +1217,19 @@
               "en": "beckoning cat"
             }
           ],
-          "key": "two-149-l06j"
+          "key": "two-142-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kyoufu"],
+          "words": ["shoutai"],
           "meaning": {
-            "id": "ketakutan",
-            "en": "fear"
+            "id": "undangan",
+            "en": "invitation"
           },
-          "choices": ["恐怖", "まねきねこ", "おばけやしき"],
+          "choices": ["招待", "ほしょう", "商業"],
           "answer": 0,
-          "key": "two-165-l04"
+          "key": "two-154-l04"
         },
         {
           "kind": "drill",
@@ -1152,20 +1252,69 @@
             "よく",
             "飲みます"
           ],
-          "distractors": ["貧しい"],
-          "key": "two-152-l06"
+          "distractors": ["ほしょう"],
+          "key": "two-143-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ukeru"],
+          "jp": "受ける",
+          "choices": [
+            {
+              "id": "menerima, mengikuti",
+              "en": "to receive, take"
+            },
+            {
+              "id": "menghitung",
+              "en": "to count"
+            },
+            {
+              "id": "mengakui, menyetujui",
+              "en": "to admit, recognize"
+            }
+          ],
+          "answer": 0,
+          "key": "two-163-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kazoeru"],
+          "jp": "数える",
+          "choices": [
+            {
+              "id": "menghitung",
+              "en": "to count"
+            },
+            {
+              "id": "menerima, mengikuti",
+              "en": "to receive, take"
+            },
+            {
+              "id": "menghindari",
+              "en": "to avoid"
+            }
+          ],
+          "answer": 0,
+          "key": "two-165-l02"
+        },
+        {
+          "key": "two-179-l05",
+          "kind": "match",
+          "words": ["ogotte", "manekineko", "shougyou", "hoshou"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["iwaremashita"],
+          "words": ["manekineko"],
           "meaning": {
-            "id": "dibilang",
-            "en": "was told"
+            "id": "kucing pemanggil rezeki",
+            "en": "beckoning cat"
           },
-          "choices": ["言われました", "余りました", "積もりました"],
+          "choices": ["まねきねこ", "ほしょう", "恐怖"],
           "answer": 0,
-          "key": "two-167-l04"
+          "key": "two-182-l04"
         },
         {
           "kind": "drill",
@@ -1187,26 +1336,30 @@
             "は",
             "終わりました"
           ],
-          "distractors": ["金持ち"],
-          "key": "two-154-l06"
+          "distractors": ["受ける"],
+          "key": "two-167-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["oosu", "one-day", "sugosu", "fun-past"],
-          "trains": "ta-tokoro",
-          "meaning": {
-            "id": "Waktu aku memutuskan seharian di Osu, ternyata seru.",
-            "en": "When I spent a whole day in Osu, it was fun."
-          },
-          "tokens": ["おおす", "で", "一日", "過ごす", "ことにしたところ、", "楽しかったです"],
-          "distractors": ["まねきねこ"],
-          "key": "two-177-l06"
-        },
-        {
-          "key": "two-189-l05",
-          "kind": "match",
-          "words": ["ogotte", "manekineko", "iwaremashita", "tsukimashita"]
+          "type": "L03",
+          "words": ["ikutsuka"],
+          "jp": "幾つか",
+          "choices": [
+            {
+              "id": "beberapa",
+              "en": "several"
+            },
+            {
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
+            },
+            {
+              "id": "kondisi ekonomi, bisnis",
+              "en": "business climate"
+            }
+          ],
+          "answer": 0,
+          "key": "two-181-l03"
         },
         {
           "kind": "drill",
@@ -1220,33 +1373,23 @@
           },
           "decoys": [
             {
-              "id": "matahari",
-              "en": "the sun"
+              "id": "perdagangan, niaga",
+              "en": "commerce"
             }
           ],
-          "key": "two-178-l06j"
+          "key": "two-168-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kansei"],
-          "jp": "完成",
-          "choices": [
-            {
-              "id": "selesai dibuat",
-              "en": "completion"
-            },
-            {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
-            },
-            {
-              "id": "orang kaya",
-              "en": "rich person"
-            }
-          ],
+          "type": "L04",
+          "words": ["ukeru"],
+          "meaning": {
+            "id": "menerima, mengikuti",
+            "en": "to receive, take"
+          },
+          "choices": ["受ける", "数える", "認める"],
           "answer": 0,
-          "key": "two-191-l03"
+          "key": "two-164-l04"
         },
         {
           "kind": "drill",
@@ -1258,20 +1401,20 @@
             "en": "Rather than wait for the train, I'll walk."
           },
           "tokens": ["電車", "を", "待つ", "くらいなら、", "歩いて", "行きます"],
-          "distractors": ["金持ち"],
-          "key": "two-179-l06"
+          "distractors": ["受ける"],
+          "key": "two-169-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["manekineko"],
+          "words": ["kazoeru"],
           "meaning": {
-            "id": "kucing pemanggil rezeki",
-            "en": "beckoning cat"
+            "id": "menghitung",
+            "en": "to count"
           },
-          "choices": ["まねきねこ", "招待", "太陽"],
+          "choices": ["数える", "受ける", "さける"],
           "answer": 0,
-          "key": "two-192-l04"
+          "key": "two-166-l04"
         },
         {
           "kind": "drill",
@@ -1289,107 +1432,29 @@
               "en": "invitation"
             }
           ],
-          "key": "two-180-l06j"
+          "key": "two-170-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["ikutsuka"],
-          "jp": "幾つか",
-          "choices": [
-            {
-              "id": "beberapa",
-              "en": "several"
-            },
-            {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
-            },
-            {
-              "id": "miskin",
-              "en": "poor"
-            }
-          ],
-          "answer": 0,
-          "key": "two-193-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["menyuu"],
-          "jp": "メニュー",
-          "choices": [
-            {
-              "id": "menu",
-              "en": "menu"
-            },
-            {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
-            },
-            {
-              "id": "ketakutan",
-              "en": "fear"
-            }
-          ],
-          "answer": 0,
-          "key": "two-196-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
           "words": ["tsukimashita"],
-          "meaning": {
-            "id": "sampai",
-            "en": "arrived"
-          },
-          "choices": ["着きました", "へりました", "終わりました"],
-          "answer": 0,
-          "key": "two-197-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["manekineko"],
-          "jp": "まねきねこ",
+          "jp": "着きました",
           "choices": [
             {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
-            },
-            {
-              "id": "undangan",
-              "en": "invitation"
-            },
-            {
-              "id": "matahari",
-              "en": "the sun"
-            }
-          ],
-          "answer": 0,
-          "key": "two-198-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["owarimashita"],
-          "jp": "終わりました",
-          "choices": [
-            {
-              "id": "berakhir",
-              "en": "ended"
+              "id": "sampai",
+              "en": "arrived"
             },
             {
               "id": "berkurang",
               "en": "decreased"
             },
             {
-              "id": "tersisa (lampau)",
-              "en": "was left over"
+              "id": "berakhir",
+              "en": "ended"
             }
           ],
           "answer": 0,
-          "key": "two-200-l03"
+          "key": "two-183-l02"
         }
       ],
       "sessions": [
@@ -1432,52 +1497,56 @@
             }
           ],
           "exercises": [
-            "two-115-l03",
-            "two-118-l05",
-            "two-125-l02",
-            "two-120-l03",
+            "two-105-l03",
+            "two-108-l05",
+            "two-107-l03",
+            "two-115-l02",
             "s2-write-1",
-            "two-116-l04",
-            "two-121-l02",
-            "two-124-l03",
+            "two-106-l06",
+            "two-111-l02",
+            "two-110-l03",
             "s2-write-2",
-            "two-129-l02"
+            "two-119-l02"
           ]
         },
         {
           "cards": [
             {
-              "words": ["manekineko"]
+              "words": ["manekineko", "shougyou", "hoshou"]
             }
           ],
           "exercises": [
-            "two-147-l03",
+            "two-137-l03",
+            "two-138-l02",
+            "two-139-l03",
             "s2-match-1",
-            "two-161-l04",
-            "two-148-l06",
             "s2-write-3",
-            "two-149-l06j",
-            "two-165-l04",
-            "two-152-l06",
-            "two-167-l04",
-            "two-154-l06"
+            "two-141-l06",
+            "two-140-l04",
+            "two-142-l06j",
+            "two-154-l04",
+            "two-143-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["ukeru", "kazoeru"]
+            }
+          ],
           "exercises": [
-            "two-177-l06",
-            "two-189-l05",
-            "two-178-l06j",
-            "two-191-l03",
-            "two-179-l06",
-            "two-192-l04",
-            "two-180-l06j",
-            "two-193-l02",
-            "two-196-l03",
-            "two-197-l04",
-            "two-198-l02",
-            "two-200-l03"
+            "two-163-l03",
+            "two-165-l02",
+            "two-179-l05",
+            "two-182-l04",
+            "two-167-l06",
+            "two-181-l03",
+            "two-168-l06j",
+            "two-164-l04",
+            "two-169-l06",
+            "two-166-l04",
+            "two-170-l06j",
+            "two-183-l02"
           ]
         }
       ]
@@ -1575,36 +1644,36 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tensai"],
-          "jp": "天才",
+          "words": ["keiki"],
+          "jp": "景気",
           "choices": [
             {
-              "id": "jenius",
-              "en": "genius"
+              "id": "kondisi ekonomi, bisnis",
+              "en": "business climate"
             },
             {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
             },
             {
-              "id": "miskin",
-              "en": "poor"
+              "id": "perdagangan, niaga",
+              "en": "commerce"
             }
           ],
           "answer": 0,
-          "key": "three-235-l02"
+          "key": "three-214-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ikutsuka"],
+          "words": ["kanemochi"],
           "meaning": {
-            "id": "beberapa",
-            "en": "several"
+            "id": "orang kaya",
+            "en": "rich person"
           },
-          "choices": ["幾つか", "まねきねこ", "貧しい"],
+          "choices": ["金持ち", "ほしょう", "ふきょう"],
           "answer": 0,
-          "key": "three-250-l04"
+          "key": "three-229-l04"
         },
         {
           "kind": "drill",
@@ -1627,7 +1696,7 @@
             "ほうがいいです"
           ],
           "distractors": ["貧しい"],
-          "key": "three-233-l06"
+          "key": "three-212-l06"
         },
         {
           "kind": "drill",
@@ -1640,41 +1709,41 @@
           },
           "tokens": ["きっさてん", "が", "増える", "いっぽうで、", "食堂", "は", "へりました"],
           "distractors": ["恐怖"],
-          "key": "three-236-l06"
+          "key": "three-215-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tensai"],
+          "words": ["obakeyashiki"],
           "meaning": {
-            "id": "jenius",
-            "en": "genius"
+            "id": "rumah hantu",
+            "en": "haunted house"
           },
-          "choices": ["天才", "まねきねこ", "貧しい"],
+          "choices": ["おばけやしき", "ほしょう", "まねきねこ"],
           "answer": 0,
-          "key": "three-266-l04"
+          "key": "three-244-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kansei"],
-          "jp": "完成",
+          "words": ["manekineko"],
+          "jp": "まねきねこ",
           "choices": [
-            {
-              "id": "selesai dibuat",
-              "en": "completion"
-            },
             {
               "id": "kucing pemanggil rezeki",
               "en": "beckoning cat"
             },
             {
-              "id": "orang kaya",
-              "en": "rich person"
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
+            },
+            {
+              "id": "ketakutan",
+              "en": "fear"
             }
           ],
           "answer": 0,
-          "key": "three-288-l02"
+          "key": "three-266-l02"
         },
         {
           "kind": "drill",
@@ -1687,80 +1756,19 @@
           },
           "tokens": ["道", "が", "こむ", "くらいなら、", "抜け道", "を", "使う", "ほうがいいです"],
           "distractors": ["恐怖"],
-          "key": "three-253-l06"
+          "key": "three-231-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["menyuu"],
+          "words": ["shougyou"],
           "meaning": {
-            "id": "menu",
-            "en": "menu"
+            "id": "perdagangan, niaga",
+            "en": "commerce"
           },
-          "choices": ["メニュー", "まねきねこ", "恐怖"],
+          "choices": ["商業", "ほしょう", "景気"],
           "answer": 0,
-          "key": "three-270-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["oosu", "one-day", "sugosu", "fun-past"],
-          "trains": "ta-tokoro",
-          "jp": "おおすで一日過ごすことにしたところ、楽しかったです",
-          "meaning": {
-            "id": "Waktu aku memutuskan seharian di Osu, ternyata seru.",
-            "en": "When I spent a whole day in Osu, it was fun."
-          },
-          "decoys": [
-            {
-              "id": "orang kaya",
-              "en": "rich person"
-            }
-          ],
-          "key": "three-254-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["taiyou"],
-          "jp": "太陽",
-          "choices": ["太陽", "まねきねこ", "恐怖"],
-          "answer": 0,
-          "key": "three-289-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["misokatsu", "ninki", "dislike-na", "person"],
-          "trains": "ippou-de",
-          "meaning": {
-            "id": "Katsu miso populer, tapi ada juga yang tidak suka.",
-            "en": "Miso cutlet is popular, while some people dislike it."
-          },
-          "tokens": [
-            "みそカツ",
-            "は",
-            "人気",
-            "があるいっぽうで、",
-            "きらい",
-            "な",
-            "人",
-            "もいます"
-          ],
-          "distractors": ["貧しい"],
-          "key": "three-255-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kansei"],
-          "meaning": {
-            "id": "selesai dibuat",
-            "en": "completion"
-          },
-          "choices": ["完成", "まねきねこ", "金持ち"],
-          "answer": 0,
-          "key": "three-268-l04"
+          "key": "three-246-l04"
         },
         {
           "kind": "drill",
@@ -1782,29 +1790,16 @@
             "行きます"
           ],
           "distractors": ["金持ち"],
-          "key": "three-256-l06"
+          "key": "three-232-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["herimashita"],
-          "jp": "へりました",
-          "choices": [
-            {
-              "id": "berkurang",
-              "en": "decreased"
-            },
-            {
-              "id": "berakhir",
-              "en": "ended"
-            },
-            {
-              "id": "tersisa (lampau)",
-              "en": "was left over"
-            }
-          ],
+          "type": "L02",
+          "words": ["taiyou"],
+          "jp": "太陽",
+          "choices": ["太陽", "ほしょう", "まねきねこ"],
           "answer": 0,
-          "key": "three-286-l03"
+          "key": "three-267-l02j"
         },
         {
           "kind": "drill",
@@ -1817,29 +1812,19 @@
           },
           "tokens": ["てばさき", "が", "おいしい", "ものだから、", "食べすぎました"],
           "distractors": ["貧しい"],
-          "key": "three-291-l06"
+          "key": "three-233-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["oosu"],
-          "jp": "おおす",
-          "choices": [
-            {
-              "id": "Osu (kawasan belanja)",
-              "en": "Osu (shopping district)"
-            },
-            {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
-            },
-            {
-              "id": "ketakutan",
-              "en": "fear"
-            }
-          ],
+          "type": "L04",
+          "words": ["tsukimashita"],
+          "meaning": {
+            "id": "sampai",
+            "en": "arrived"
+          },
+          "choices": ["着きました", "へりました", "終わりました"],
           "answer": 0,
-          "key": "three-304-l03"
+          "key": "three-248-l04"
         },
         {
           "kind": "drill",
@@ -1851,20 +1836,30 @@
             "en": "The cafeteria is cheap, but on the other hand there are few choices."
           },
           "tokens": ["食堂", "は", "安い", "はんめん、", "種類", "が", "少ない", "です"],
-          "distractors": ["招待"],
-          "key": "three-292-l06"
+          "distractors": ["景気"],
+          "key": "three-234-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["owarimashita"],
-          "meaning": {
-            "id": "berakhir",
-            "en": "ended"
-          },
-          "choices": ["終わりました", "へりました", "余りました"],
+          "type": "L03",
+          "words": ["fukyou"],
+          "jp": "ふきょう",
+          "choices": [
+            {
+              "id": "lesu ekonomi, resesi",
+              "en": "recession"
+            },
+            {
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
+            },
+            {
+              "id": "kucing pemanggil rezeki",
+              "en": "beckoning cat"
+            }
+          ],
           "answer": 0,
-          "key": "three-305-l04"
+          "key": "three-264-l03"
         },
         {
           "kind": "drill",
@@ -1890,132 +1885,192 @@
             "です"
           ],
           "distractors": ["太陽"],
-          "key": "three-293-l06"
+          "key": "three-269-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["menyuu"],
-          "jp": "メニュー",
+          "type": "L03",
+          "words": ["shougyou"],
+          "jp": "商業",
           "choices": [
             {
-              "id": "menu",
-              "en": "menu"
+              "id": "perdagangan, niaga",
+              "en": "commerce"
             },
             {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
             },
             {
-              "id": "ketakutan",
-              "en": "fear"
+              "id": "kondisi ekonomi, bisnis",
+              "en": "business climate"
             }
           ],
           "answer": 0,
-          "key": "three-306-l02"
+          "key": "three-282-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kemuri", "many-a", "window", "open-v"],
+          "words": ["kemuri", "many-a", "window", "open-tr"],
           "trains": "mono-dakara",
           "meaning": {
             "id": "Soalnya asapnya banyak, aku putuskan buka jendela.",
             "en": "There was so much smoke, I decided to open the window."
           },
-          "tokens": ["煙", "が", "多い", "ものだから、", "窓", "を", "開く", "ことにしました"],
-          "distractors": ["太陽"],
-          "key": "three-294-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["nukemichi"],
-          "jp": "抜け道",
-          "choices": [
-            {
-              "id": "jalan pintas",
-              "en": "shortcut"
-            },
-            {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
-            },
-            {
-              "id": "undangan",
-              "en": "invitation"
-            }
-          ],
-          "answer": 0,
-          "key": "three-308-l03"
+          "tokens": ["煙", "が", "多い", "ものだから、", "窓", "を", "開ける", "ことにしました"],
+          "distractors": ["おばけやしき"],
+          "key": "three-270-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["herimashita"],
+          "words": ["ikutsuka"],
           "meaning": {
-            "id": "berkurang",
-            "en": "decreased"
+            "id": "beberapa",
+            "en": "several"
           },
-          "choices": ["へりました", "終わりました", "余りました"],
+          "choices": ["幾つか", "ほしょう", "景気"],
           "answer": 0,
-          "key": "three-309-l04"
+          "key": "three-283-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["misokatsu", "delicious", "karorii", "expensive"],
+          "trains": "hanmen",
+          "meaning": {
+            "id": "Katsu miso enak, tapi di sisi lain kalorinya tinggi.",
+            "en": "Miso cutlet is tasty, but on the other hand high in calories."
+          },
+          "tokens": ["みそカツ", "は", "おいしい", "はんめん、", "カロリー", "が", "高い", "です"],
+          "distractors": ["恐怖"],
+          "key": "three-271-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["owarimashita"],
-          "jp": "終わりました",
+          "words": ["hoshou"],
+          "jp": "ほしょう",
           "choices": [
             {
-              "id": "berakhir",
-              "en": "ended"
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
             },
             {
-              "id": "tersisa (lampau)",
-              "en": "was left over"
+              "id": "perdagangan, niaga",
+              "en": "commerce"
             },
             {
-              "id": "menumpuk (lampau)",
-              "en": "piled up"
+              "id": "lesu ekonomi, resesi",
+              "en": "recession"
             }
           ],
           "answer": 0,
-          "key": "three-310-l02"
+          "key": "three-284-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yohou", "snow", "tsumorimashita"],
+          "trains": "ni-hanshite",
+          "meaning": {
+            "id": "Berlawanan dengan ramalan, saljunya menumpuk.",
+            "en": "Contrary to the forecast, snow piled up."
+          },
+          "tokens": ["予報", "にはんして、", "雪", "が", "積もりました"],
+          "distractors": ["景気"],
+          "key": "three-272-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["moorningu"],
-          "jp": "モーニング",
+          "words": ["kazoeru"],
+          "jp": "数える",
           "choices": [
             {
-              "id": "paket sarapan kafe",
-              "en": "cafe breakfast set"
+              "id": "menghitung",
+              "en": "to count"
             },
             {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
+              "id": "menerima, mengikuti",
+              "en": "to receive, take"
             },
             {
-              "id": "undangan",
-              "en": "invitation"
+              "id": "menghindari",
+              "en": "to avoid"
             }
           ],
           "answer": 0,
-          "key": "three-312-l03"
+          "key": "three-286-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["oosu"],
+          "words": ["mitsukeru"],
           "meaning": {
-            "id": "Osu (kawasan belanja)",
-            "en": "Osu (shopping district)"
+            "id": "menemukan",
+            "en": "to find"
           },
-          "choices": ["おおす", "まねきねこ", "恐怖"],
+          "choices": ["見つける", "数える", "認める"],
           "answer": 0,
-          "key": "three-313-l04"
+          "key": "three-287-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ukeru"],
+          "jp": "受ける",
+          "choices": [
+            {
+              "id": "menerima, mengikuti",
+              "en": "to receive, take"
+            },
+            {
+              "id": "menghitung",
+              "en": "to count"
+            },
+            {
+              "id": "mengakui, menyetujui",
+              "en": "to admit, recognize"
+            }
+          ],
+          "answer": 0,
+          "key": "three-288-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kotaeru"],
+          "jp": "答える",
+          "choices": [
+            {
+              "id": "menjawab",
+              "en": "to answer"
+            },
+            {
+              "id": "menghitung",
+              "en": "to count"
+            },
+            {
+              "id": "menemukan",
+              "en": "to find"
+            }
+          ],
+          "answer": 0,
+          "key": "three-294-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tensai"],
+          "meaning": {
+            "id": "jenius",
+            "en": "genius"
+          },
+          "choices": ["天才", "ほしょう", "景気"],
+          "answer": 0,
+          "key": "three-295-l04"
         }
       ],
       "sessions": [
@@ -2034,14 +2089,14 @@
           "exercises": [
             "s3-carrier-費",
             "s3-match-1",
-            "three-235-l02",
-            "three-250-l04",
+            "three-214-l02",
+            "three-229-l04",
             "s3-write-a",
             "s3-carrier-招",
-            "three-233-l06",
+            "three-212-l06",
             "s3-carrier-貧",
             "s3-write-b",
-            "three-236-l06"
+            "three-215-l06"
           ]
         },
         {
@@ -2055,34 +2110,34 @@
           ],
           "exercises": [
             "s3-carrier-恐",
-            "three-266-l04",
-            "three-288-l02",
+            "three-244-l04",
+            "three-266-l02",
             "s3-carrier-陽",
-            "three-253-l06",
-            "three-270-l04",
-            "three-254-l06j",
-            "three-289-l02j",
-            "three-255-l06",
-            "three-268-l04",
-            "three-256-l06",
-            "three-286-l03"
+            "three-231-l06",
+            "three-246-l04",
+            "three-232-l06",
+            "three-267-l02j",
+            "three-233-l06",
+            "three-248-l04",
+            "three-234-l06",
+            "three-264-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-291-l06",
-            "three-304-l03",
-            "three-292-l06",
-            "three-305-l04",
-            "three-293-l06",
-            "three-306-l02",
-            "three-294-l06",
-            "three-308-l03",
-            "three-309-l04",
-            "three-310-l02",
-            "three-312-l03",
-            "three-313-l04"
+            "three-269-l06",
+            "three-282-l03",
+            "three-270-l06",
+            "three-283-l04",
+            "three-271-l06",
+            "three-284-l02",
+            "three-272-l06",
+            "three-286-l03",
+            "three-287-l04",
+            "three-288-l02",
+            "three-294-l03",
+            "three-295-l04"
           ]
         }
       ]
@@ -2095,92 +2150,6 @@
       },
       "cards": [],
       "exercises": [
-        {
-          "key": "s4-listen-mix",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "dokoro-ka",
-              "words": ["taiyou", "leave-v", "rain", "furidashimashita"],
-              "jp": "太陽が出るどころか、雨がふりだしました",
-              "meaning": {
-                "id": "Bukannya matahari keluar, malah hujan turun.",
-                "en": "Far from the sun coming out, it started to rain."
-              }
-            },
-            {
-              "pattern": "bakari-ka",
-              "words": ["oosu", "cheap", "shurui", "many-a"],
-              "jp": "おおすは安いばかりか、種類も多いです",
-              "meaning": {
-                "id": "Osu bukan cuma murah, jenis barangnya juga banyak.",
-                "en": "Osu is not only cheap, it has lots of variety too."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "dokoro-ka",
-                "words": ["taiyou", "leave-v", "rain", "furidashimashita"],
-                "jp": "太陽が出るどころか、雨がふりだしました",
-                "meaning": {
-                  "id": "Bukannya matahari keluar, malah hujan turun.",
-                  "en": "Far from the sun coming out, it started to rain."
-                }
-              },
-              {
-                "pattern": "bakari-ka",
-                "words": ["oosu", "cheap", "shurui", "many-a"],
-                "jp": "おおすは安いばかりか、種類も多いです",
-                "meaning": {
-                  "id": "Osu bukan cuma murah, jenis barangnya juga banyak.",
-                  "en": "Osu is not only cheap, it has lots of variety too."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "dokoro-ka",
-                "words": ["taiyou", "leave-v", "rain", "furidashimashita"],
-                "jp": "太陽が出るどころか、雨がふりだしました",
-                "meaning": {
-                  "id": "Bukannya matahari keluar, malah hujan turun.",
-                  "en": "Far from the sun coming out, it started to rain."
-                }
-              },
-              {
-                "pattern": "bakari-ka",
-                "words": ["kare", "self", "shoutai", "meal", "ogotte"],
-                "jp": "彼は私を招待してくれたばかりか、ご飯もおごってくれました",
-                "meaning": {
-                  "id": "Dia bukan cuma mengundangku, makannya juga dia traktir.",
-                  "en": "Not only did he invite me, he treated me to dinner."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "dokoro-ka",
-                "words": ["kare", "mazushii", "kanemochi"],
-                "jp": "彼は貧しいどころか、金持ちです",
-                "meaning": {
-                  "id": "Dia bukannya miskin, malah kaya.",
-                  "en": "Far from poor, he's rich."
-                }
-              },
-              {
-                "pattern": "bakari-ka",
-                "words": ["oosu", "cheap", "shurui", "many-a"],
-                "jp": "おおすは安いばかりか、種類も多いです",
-                "meaning": {
-                  "id": "Osu bukan cuma murah, jenis barangnya juga banyak.",
-                  "en": "Osu is not only cheap, it has lots of variety too."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "s4-write-a",
           "kind": "write",
@@ -2200,100 +2169,14 @@
           "kind": "write",
           "target": "bakari-ka",
           "prompt": {
-            "id": "Katakan: osu bukan cuma murah, jenis barangnya juga banyak.",
-            "en": "Say: osu is not only cheap, it has lots of variety too."
+            "id": "Katakan: Osu bukan cuma murah, jenis barangnya juga banyak.",
+            "en": "Say: Osu is not only cheap, it has lots of variety too."
           },
           "accept": [
             "^(?:おおす|大須)は(?:やすい|安い)ばかりか(?:しゅるい|種類)も(?:おおい|多い)です$"
           ],
           "example": "おおすは安いばかりか、種類も多いです",
           "words": ["oosu", "cheap", "shurui", "many-a"]
-        },
-        {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "bakari-ka",
-              "words": ["kare", "self", "shoutai", "meal", "ogotte"],
-              "jp": "彼は私を招待してくれたばかりか、ご飯もおごってくれました",
-              "meaning": {
-                "id": "Dia bukan cuma mengundangku, makannya juga dia traktir.",
-                "en": "Not only did he invite me, he treated me to dinner."
-              }
-            },
-            {
-              "pattern": "dokoro-ka",
-              "words": ["taiyou", "leave-v", "rain", "furidashimashita"],
-              "jp": "太陽が出るどころか、雨がふりだしました",
-              "meaning": {
-                "id": "Bukannya matahari keluar, malah hujan turun.",
-                "en": "Far from the sun coming out, it started to rain."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "bakari-ka",
-                "words": ["kare", "self", "shoutai", "meal", "ogotte"],
-                "jp": "彼は私を招待してくれたばかりか、ご飯もおごってくれました",
-                "meaning": {
-                  "id": "Dia bukan cuma mengundangku, makannya juga dia traktir.",
-                  "en": "Not only did he invite me, he treated me to dinner."
-                }
-              },
-              {
-                "pattern": "dokoro-ka",
-                "words": ["taiyou", "leave-v", "rain", "furidashimashita"],
-                "jp": "太陽が出るどころか、雨がふりだしました",
-                "meaning": {
-                  "id": "Bukannya matahari keluar, malah hujan turun.",
-                  "en": "Far from the sun coming out, it started to rain."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "bakari-ka",
-                "words": ["oosu", "cheap", "shurui", "many-a"],
-                "jp": "おおすは安いばかりか、種類も多いです",
-                "meaning": {
-                  "id": "Osu bukan cuma murah, jenis barangnya juga banyak.",
-                  "en": "Osu is not only cheap, it has lots of variety too."
-                }
-              },
-              {
-                "pattern": "dokoro-ka",
-                "words": ["taiyou", "leave-v", "rain", "furidashimashita"],
-                "jp": "太陽が出るどころか、雨がふりだしました",
-                "meaning": {
-                  "id": "Bukannya matahari keluar, malah hujan turun.",
-                  "en": "Far from the sun coming out, it started to rain."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "bakari-ka",
-                "words": ["kare", "self", "shoutai", "meal", "ogotte"],
-                "jp": "彼は私を招待してくれたばかりか、ご飯もおごってくれました",
-                "meaning": {
-                  "id": "Dia bukan cuma mengundangku, makannya juga dia traktir.",
-                  "en": "Not only did he invite me, he treated me to dinner."
-                }
-              },
-              {
-                "pattern": "dokoro-ka",
-                "words": ["kare", "mazushii", "kanemochi"],
-                "jp": "彼は貧しいどころか、金持ちです",
-                "meaning": {
-                  "id": "Dia bukannya miskin, malah kaya.",
-                  "en": "Far from poor, he's rich."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "s4-write-a2",
@@ -2324,133 +2207,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["kyoufu", "manekineko", "shoutai", "ogotte"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["misokatsu", "delicious", "karorii", "many-a"],
-          "trains": "hanmen",
-          "meaning": {
-            "id": "Katsu miso enak, tapi di sisi lain kalorinya tinggi.",
-            "en": "Miso cutlet is tasty, but on the other hand high in calories."
-          },
-          "tokens": ["みそカツ", "は", "おいしい", "はんめん、", "カロリー", "が", "多い", "です"],
-          "distractors": ["恐怖"],
-          "key": "four-347-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["herimashita"],
-          "jp": "へりました",
-          "choices": [
-            {
-              "id": "berkurang",
-              "en": "decreased"
-            },
-            {
-              "id": "berakhir",
-              "en": "ended"
-            },
-            {
-              "id": "tersisa (lampau)",
-              "en": "was left over"
-            }
-          ],
-          "answer": 0,
-          "key": "four-349-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yohou", "snow", "tsumorimashita"],
-          "trains": "ni-hanshite",
-          "meaning": {
-            "id": "Berlawanan dengan ramalan, saljunya menumpuk.",
-            "en": "Contrary to the forecast, snow piled up."
-          },
-          "tokens": ["予報", "にはんして、", "雪", "が", "積もりました"],
-          "distractors": ["招待"],
-          "key": "four-353-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shurui", "many-a", "erabu-v", "hours-time"],
-          "trains": "mono-dakara",
-          "meaning": {
-            "id": "Soalnya jenisnya banyak, milihnya lama.",
-            "en": "There were so many kinds, choosing took a while."
-          },
-          "tokens": [
-            "種類",
-            "が",
-            "多い",
-            "ものだから、",
-            "選ぶ",
-            "のに",
-            "時間",
-            "がかかりました"
-          ],
-          "distractors": ["招待"],
-          "key": "four-364-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nukemichi"],
-          "meaning": {
-            "id": "jalan pintas",
-            "en": "shortcut"
-          },
-          "choices": ["抜け道", "まねきねこ", "招待"],
-          "answer": 0,
-          "key": "four-365-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tebasaki"],
-          "jp": "てばさき",
-          "choices": [
-            {
-              "id": "sayap ayam goreng",
-              "en": "fried chicken wings"
-            },
-            {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
-            },
-            {
-              "id": "orang kaya",
-              "en": "rich person"
-            }
-          ],
-          "answer": 0,
-          "key": "four-387-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["oosu"],
-          "jp": "おおす",
-          "choices": [
-            {
-              "id": "Osu (kawasan belanja)",
-              "en": "Osu (shopping district)"
-            },
-            {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
-            },
-            {
-              "id": "ketakutan",
-              "en": "fear"
-            }
-          ],
-          "answer": 0,
-          "key": "four-389-l02"
+          "words": ["kyoufu", "keiki", "fukyou", "hoshou", "ukeru", "kazoeru"]
         },
         {
           "kind": "drill",
@@ -2472,51 +2229,42 @@
             "働く",
             "ことにしました"
           ],
-          "distractors": ["招待"],
-          "key": "four-366-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["moorningu"],
-          "meaning": {
-            "id": "paket sarapan kafe",
-            "en": "cafe breakfast set"
-          },
-          "choices": ["モーニング", "まねきねこ", "招待"],
-          "answer": 0,
-          "key": "four-367-l04"
+          "distractors": ["景気"],
+          "key": "four-323-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["mazushii"],
-          "jp": "貧しい",
-          "choices": ["貧しい", "まねきねこ", "金持ち"],
-          "answer": 0,
-          "key": "four-390-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kemuri"],
-          "jp": "煙",
+          "words": ["ikutsuka"],
+          "jp": "幾つか",
           "choices": [
             {
-              "id": "asap",
-              "en": "smoke"
+              "id": "beberapa",
+              "en": "several"
             },
             {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
             },
             {
-              "id": "ketakutan",
-              "en": "fear"
+              "id": "kondisi ekonomi, bisnis",
+              "en": "business climate"
             }
           ],
           "answer": 0,
-          "key": "four-392-l03"
+          "key": "four-325-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kotaeru"],
+          "meaning": {
+            "id": "menjawab",
+            "en": "to answer"
+          },
+          "choices": ["答える", "数える", "見つける"],
+          "answer": 0,
+          "key": "four-343-l04"
         },
         {
           "kind": "drill",
@@ -2529,96 +2277,279 @@
           },
           "tokens": ["吹雪", "が", "続く", "かぎり、", "バス", "は", "走りません"],
           "distractors": ["金持ち"],
-          "key": "four-368-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tebasaki"],
-          "meaning": {
-            "id": "sayap ayam goreng",
-            "en": "fried chicken wings"
-          },
-          "choices": ["てばさき", "まねきねこ", "金持ち"],
-          "answer": 0,
-          "key": "four-369-l04"
+          "key": "four-326-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["nukemichi"],
-          "jp": "抜け道",
+          "words": ["mitsukeru"],
+          "jp": "見つける",
           "choices": [
             {
-              "id": "jalan pintas",
-              "en": "shortcut"
+              "id": "menemukan",
+              "en": "to find"
             },
             {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
+              "id": "menghitung",
+              "en": "to count"
             },
             {
-              "id": "undangan",
-              "en": "invitation"
+              "id": "mengakui, menyetujui",
+              "en": "to admit, recognize"
             }
           ],
           "answer": 0,
-          "key": "four-394-l02"
+          "key": "four-328-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shurui"],
-          "jp": "種類",
+          "words": ["tensai"],
+          "jp": "天才",
           "choices": [
             {
-              "id": "jenis",
-              "en": "kind, type"
+              "id": "jenius",
+              "en": "genius"
             },
             {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
             },
             {
-              "id": "miskin",
-              "en": "poor"
+              "id": "kondisi ekonomi, bisnis",
+              "en": "business climate"
             }
           ],
           "answer": 0,
-          "key": "four-397-l03"
+          "key": "four-327-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "be-alive", "kimi", "all-right"],
+          "trains": "kagiri",
+          "meaning": {
+            "id": "Selama aku ada, kamu aman.",
+            "en": "As long as I'm here, you'll be fine."
+          },
+          "tokens": ["私", "が", "いる", "かぎり、", "君", "は", "だいじょうぶ", "です"],
+          "distractors": ["おばけやしき"],
+          "key": "four-346-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shiyakusho"],
+          "meaning": {
+            "id": "kantor balai kota",
+            "en": "city hall"
+          },
+          "choices": ["市役所", "ほしょう", "商業"],
+          "answer": 0,
+          "key": "four-347-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["mitsukeru"],
+          "jp": "見つける",
+          "choices": [
+            {
+              "id": "menemukan",
+              "en": "to find"
+            },
+            {
+              "id": "menghitung",
+              "en": "to count"
+            },
+            {
+              "id": "mengakui, menyetujui",
+              "en": "to admit, recognize"
+            }
+          ],
+          "answer": 0,
+          "key": "four-369-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kotaeru"],
+          "jp": "答える",
+          "choices": [
+            {
+              "id": "menjawab",
+              "en": "to answer"
+            },
+            {
+              "id": "menghitung",
+              "en": "to count"
+            },
+            {
+              "id": "menemukan",
+              "en": "to find"
+            }
+          ],
+          "answer": 0,
+          "key": "four-371-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yosou", "food", "amarimashita"],
+          "trains": "ni-hanshite",
+          "meaning": {
+            "id": "Berlawanan dengan perkiraan, makanannya tersisa.",
+            "en": "Contrary to expectations, food was left over."
+          },
+          "tokens": ["予想", "にはんして、", "食べ物", "が", "余りました"],
+          "distractors": ["金持ち"],
+          "key": "four-348-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["jichitai"],
+          "meaning": {
+            "id": "pemerintah daerah",
+            "en": "local government"
+          },
+          "choices": ["自治体", "ほしょう", "商業"],
+          "answer": 0,
+          "key": "four-349-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["mazushii"],
+          "jp": "貧しい",
+          "choices": ["貧しい", "ほしょう", "ふきょう"],
+          "answer": 0,
+          "key": "four-372-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shiyakusho"],
+          "jp": "市役所",
+          "choices": [
+            {
+              "id": "kantor balai kota",
+              "en": "city hall"
+            },
+            {
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
+            },
+            {
+              "id": "perdagangan, niaga",
+              "en": "commerce"
+            }
+          ],
+          "answer": 0,
+          "key": "four-374-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["can-v", "effort-masu"],
+          "trains": "kagiri",
+          "meaning": {
+            "id": "Saya akan berusaha semampu saya.",
+            "en": "I'll try as hard as I can."
+          },
+          "tokens": ["できる", "かぎり", "がんばります"],
+          "distractors": ["金持ち"],
+          "key": "four-350-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shinsei"],
+          "meaning": {
+            "id": "pengajuan resmi",
+            "en": "formal application"
+          },
+          "choices": ["しんせい", "ほしょう", "商業"],
+          "answer": 0,
+          "key": "four-351-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tensai"],
+          "jp": "天才",
+          "choices": [
+            {
+              "id": "jenius",
+              "en": "genius"
+            },
+            {
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
+            },
+            {
+              "id": "kondisi ekonomi, bisnis",
+              "en": "business climate"
+            }
+          ],
+          "answer": 0,
+          "key": "four-376-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["jichitai"],
+          "jp": "自治体",
+          "choices": [
+            {
+              "id": "pemerintah daerah",
+              "en": "local government"
+            },
+            {
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
+            },
+            {
+              "id": "perdagangan, niaga",
+              "en": "commerce"
+            }
+          ],
+          "answer": 0,
+          "key": "four-379-l03"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
             "s4-write-b",
             "s4-match-1",
-            "four-347-l06",
+            "four-323-l06",
+            "four-325-l02",
             "s4-write-a",
-            "four-349-l02",
+            "four-343-l04",
             "s4-write-a2",
-            "s4-read-mix",
-            "s4-write-b2",
-            "four-353-l06"
+            "four-326-l06",
+            "four-328-l02",
+            "four-327-l03",
+            "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-364-l06",
-            "four-365-l04",
-            "four-387-l03",
-            "four-389-l02",
-            "four-366-l06",
-            "four-367-l04",
-            "four-390-l02j",
-            "four-392-l03",
-            "four-368-l06",
-            "four-369-l04",
-            "four-394-l02",
-            "four-397-l03"
+            "four-346-l06",
+            "four-347-l04",
+            "four-369-l03",
+            "four-371-l02",
+            "four-348-l06",
+            "four-349-l04",
+            "four-372-l02j",
+            "four-374-l03",
+            "four-350-l06",
+            "four-351-l04",
+            "four-376-l02",
+            "four-379-l03"
           ]
         }
       ]
@@ -2672,219 +2603,143 @@
           "words": ["manekineko", "cute", "koufuku", "call-v"]
         },
         {
-          "key": "palm-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "dokoro-ka",
-              "words": ["taiyou", "leave-v", "rain", "furidashimashita"],
-              "jp": "太陽が出るどころか、雨がふりだしました",
-              "meaning": {
-                "id": "Bukannya matahari keluar, malah hujan turun.",
-                "en": "Far from the sun coming out, it started to rain."
-              }
-            },
-            {
-              "pattern": "bakari-ka",
-              "words": ["kare", "self", "shoutai", "meal", "ogotte"],
-              "jp": "彼は私を招待してくれたばかりか、ご飯もおごってくれました",
-              "meaning": {
-                "id": "Dia bukan cuma mengundangku, makannya juga dia traktir.",
-                "en": "Not only did he invite me, he treated me to dinner."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "dokoro-ka",
-                "words": ["taiyou", "leave-v", "rain", "furidashimashita"],
-                "jp": "太陽が出るどころか、雨がふりだしました",
-                "meaning": {
-                  "id": "Bukannya matahari keluar, malah hujan turun.",
-                  "en": "Far from the sun coming out, it started to rain."
-                }
-              },
-              {
-                "pattern": "bakari-ka",
-                "words": ["kare", "self", "shoutai", "meal", "ogotte"],
-                "jp": "彼は私を招待してくれたばかりか、ご飯もおごってくれました",
-                "meaning": {
-                  "id": "Dia bukan cuma mengundangku, makannya juga dia traktir.",
-                  "en": "Not only did he invite me, he treated me to dinner."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "bakari-ka",
-                "words": ["oosu", "cheap", "shurui", "many-a"],
-                "jp": "おおすは安いばかりか、種類も多いです",
-                "meaning": {
-                  "id": "Osu bukan cuma murah, jenis barangnya juga banyak.",
-                  "en": "Osu is not only cheap, it has lots of variety too."
-                }
-              },
-              {
-                "pattern": "bakari-ka",
-                "words": ["kare", "self", "shoutai", "meal", "ogotte"],
-                "jp": "彼は私を招待してくれたばかりか、ご飯もおごってくれました",
-                "meaning": {
-                  "id": "Dia bukan cuma mengundangku, makannya juga dia traktir.",
-                  "en": "Not only did he invite me, he treated me to dinner."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "dokoro-ka",
-                "words": ["taiyou", "leave-v", "rain", "furidashimashita"],
-                "jp": "太陽が出るどころか、雨がふりだしました",
-                "meaning": {
-                  "id": "Bukannya matahari keluar, malah hujan turun.",
-                  "en": "Far from the sun coming out, it started to rain."
-                }
-              },
-              {
-                "pattern": "bakari-ka",
-                "words": ["oosu", "cheap", "shurui", "many-a"],
-                "jp": "おおすは安いばかりか、種類も多いです",
-                "meaning": {
-                  "id": "Osu bukan cuma murah, jenis barangnya juga banyak.",
-                  "en": "Osu is not only cheap, it has lots of variety too."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "be-alive", "kimi", "all-right"],
-          "trains": "kagiri",
+          "words": ["atsutajinguu", "kokoro", "inorimashita"],
+          "trains": "wo-komete",
           "meaning": {
-            "id": "Selama aku ada, kamu aman.",
-            "en": "As long as I'm here, you'll be fine."
+            "id": "Saya berdoa sepenuh hati di Kuil Atsuta.",
+            "en": "I prayed with all my heart at Atsuta Shrine."
           },
-          "tokens": ["私", "が", "いる", "かぎり、", "君", "は", "だいじょうぶ", "です"],
-          "distractors": ["おばけやしき"],
-          "key": "palm-408-l06"
+          "tokens": ["あつたじんぐう", "で", "心", "をこめて", "いのりました"],
+          "distractors": ["金持ち"],
+          "key": "palm-390-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shokudou"],
-          "jp": "食堂",
+          "words": ["shinsei"],
+          "jp": "しんせい",
           "choices": [
             {
-              "id": "kantin",
-              "en": "cafeteria"
+              "id": "pengajuan resmi",
+              "en": "formal application"
             },
             {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
             },
             {
-              "id": "ketakutan",
-              "en": "fear"
+              "id": "perdagangan, niaga",
+              "en": "commerce"
             }
           ],
           "answer": 0,
-          "key": "palm-417-l03"
+          "key": "palm-400-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kemuri"],
+          "words": ["shoumei"],
           "meaning": {
-            "id": "asap",
-            "en": "smoke"
+            "id": "pembuktian, bukti resmi",
+            "en": "proof, certification"
           },
-          "choices": ["煙", "まねきねこ", "恐怖"],
+          "choices": ["しょうめい", "ほしょう", "景気"],
           "answer": 0,
-          "key": "palm-418-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yosou", "food", "amarimashita"],
-          "trains": "ni-hanshite",
-          "meaning": {
-            "id": "Berlawanan dengan perkiraan, makanannya tersisa.",
-            "en": "Contrary to expectations, food was left over."
-          },
-          "tokens": ["予想", "にはんして、", "食べ物", "が", "余りました"],
-          "distractors": ["金持ち"],
-          "key": "palm-409-l06"
+          "key": "palm-401-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["moorningu"],
-          "jp": "モーニング",
+          "words": ["shiyakusho"],
+          "jp": "市役所",
           "choices": [
             {
-              "id": "paket sarapan kafe",
-              "en": "cafe breakfast set"
+              "id": "kantor balai kota",
+              "en": "city hall"
             },
             {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
             },
             {
-              "id": "undangan",
-              "en": "invitation"
+              "id": "perdagangan, niaga",
+              "en": "commerce"
             }
           ],
           "answer": 0,
-          "key": "palm-419-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kikou"],
-          "jp": "気候",
-          "choices": [
-            {
-              "id": "iklim",
-              "en": "climate"
-            },
-            {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
-            },
-            {
-              "id": "miskin",
-              "en": "poor"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-422-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shurui"],
-          "meaning": {
-            "id": "jenis",
-            "en": "kind, type"
-          },
-          "choices": ["種類", "まねきねこ", "貧しい"],
-          "answer": 0,
-          "key": "palm-423-l04"
+          "key": "palm-402-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["can-v", "effort-masu"],
-          "trains": "kagiri",
+          "words": ["kokoro", "family", "letter", "write-masu"],
+          "trains": "wo-komete",
           "meaning": {
-            "id": "Saya akan berusaha semampu saya.",
-            "en": "I'll try as hard as I can."
+            "id": "Saya menulis surat sepenuh hati untuk keluarga.",
+            "en": "I write a letter to my family with all my heart."
           },
-          "tokens": ["出来る", "かぎり", "がんばります"],
-          "distractors": ["おばけやしき"],
-          "key": "palm-410-l06"
+          "tokens": ["心", "をこめて", "かぞく", "に", "手紙", "を", "書きます"],
+          "distractors": ["金持ち"],
+          "alternatives": [["手紙", "を", "心", "をこめて", "かぞく", "に", "書きます"]],
+          "key": "palm-391-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kanemochi"],
+          "jp": "金持ち",
+          "choices": ["金持ち", "ほしょう", "ふきょう"],
+          "answer": 0,
+          "key": "palm-403-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shoumei"],
+          "jp": "しょうめい",
+          "choices": [
+            {
+              "id": "pembuktian, bukti resmi",
+              "en": "proof, certification"
+            },
+            {
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
+            },
+            {
+              "id": "kondisi ekonomi, bisnis",
+              "en": "business climate"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-405-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kansei"],
+          "meaning": {
+            "id": "selesai dibuat",
+            "en": "completion"
+          },
+          "choices": ["完成", "ほしょう", "ふきょう"],
+          "answer": 0,
+          "key": "palm-406-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["father", "self", "aisatsu"],
+          "trains": "ni-kawatte",
+          "meaning": {
+            "id": "Saya memberi sambutan menggantikan ayah.",
+            "en": "I give the greeting in place of my father."
+          },
+          "tokens": ["父にかわって", "私", "が", "あいさつ", "します"],
+          "distractors": ["恐怖"],
+          "key": "palm-392-l06"
         }
       ],
       "sessions": [
@@ -2892,17 +2747,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-408-l06",
-            "palm-417-l03",
-            "palm-418-l04",
+            "palm-390-l06",
+            "palm-400-l03",
+            "palm-401-l04",
+            "palm-402-l02",
             "palm-write-b",
-            "palm-409-l06",
-            "palm-419-l02",
-            "palm-422-l03",
+            "palm-391-l06",
+            "palm-403-l02j",
+            "palm-405-l03",
             "palm-write-b2",
-            "palm-423-l04",
-            "palm-410-l06"
+            "palm-406-l04",
+            "palm-392-l06"
           ]
         }
       ]
@@ -2960,100 +2815,14 @@
           "kind": "write",
           "target": "bakari-ka",
           "prompt": {
-            "id": "Katakan: osu bukan cuma murah, jenis barangnya juga banyak.",
-            "en": "Say: osu is not only cheap, it has lots of variety too."
+            "id": "Katakan: Osu bukan cuma murah, jenis barangnya juga banyak.",
+            "en": "Say: Osu is not only cheap, it has lots of variety too."
           },
           "accept": [
             "^(?:おおす|大須)は(?:やすい|安い)ばかりか(?:しゅるい|種類)も(?:おおい|多い)です$"
           ],
           "example": "おおすは安いばかりか、種類も多いです",
           "words": ["oosu", "cheap", "shurui", "many-a"]
-        },
-        {
-          "key": "rev-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "bakari-ka",
-              "words": ["oosu", "cheap", "shurui", "many-a"],
-              "jp": "おおすは安いばかりか、種類も多いです",
-              "meaning": {
-                "id": "Osu bukan cuma murah, jenis barangnya juga banyak.",
-                "en": "Osu is not only cheap, it has lots of variety too."
-              }
-            },
-            {
-              "pattern": "dokoro-ka",
-              "words": ["obakeyashiki", "kyoufu", "was-interesting"],
-              "jp": "おばけやしきは恐怖どころか、おもしろかったです",
-              "meaning": {
-                "id": "Rumah hantunya bukannya bikin takut, malah lucu.",
-                "en": "Far from scary, the haunted house was fun."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "bakari-ka",
-                "words": ["oosu", "cheap", "shurui", "many-a"],
-                "jp": "おおすは安いばかりか、種類も多いです",
-                "meaning": {
-                  "id": "Osu bukan cuma murah, jenis barangnya juga banyak.",
-                  "en": "Osu is not only cheap, it has lots of variety too."
-                }
-              },
-              {
-                "pattern": "dokoro-ka",
-                "words": ["obakeyashiki", "kyoufu", "was-interesting"],
-                "jp": "おばけやしきは恐怖どころか、おもしろかったです",
-                "meaning": {
-                  "id": "Rumah hantunya bukannya bikin takut, malah lucu.",
-                  "en": "Far from scary, the haunted house was fun."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "bakari-ka",
-                "words": ["oosu", "cheap", "shurui", "many-a"],
-                "jp": "おおすは安いばかりか、種類も多いです",
-                "meaning": {
-                  "id": "Osu bukan cuma murah, jenis barangnya juga banyak.",
-                  "en": "Osu is not only cheap, it has lots of variety too."
-                }
-              },
-              {
-                "pattern": "bakari-ka",
-                "words": ["oosu", "japanese", "foreigner", "ninki"],
-                "jp": "おおすはにほんじんばかりか、外国人にも人気があります",
-                "meaning": {
-                  "id": "Osu populer bukan cuma bagi orang Jepang, orang asing juga.",
-                  "en": "Osu is popular not only with Japanese people but foreigners too."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "bakari-ka",
-                "words": ["kare", "self", "shoutai", "meal", "ogotte"],
-                "jp": "彼は私を招待してくれたばかりか、ご飯もおごってくれました",
-                "meaning": {
-                  "id": "Dia bukan cuma mengundangku, makannya juga dia traktir.",
-                  "en": "Not only did he invite me, he treated me to dinner."
-                }
-              },
-              {
-                "pattern": "dokoro-ka",
-                "words": ["obakeyashiki", "kyoufu", "was-interesting"],
-                "jp": "おばけやしきは恐怖どころか、おもしろかったです",
-                "meaning": {
-                  "id": "Rumah hantunya bukannya bikin takut, malah lucu.",
-                  "en": "Far from scary, the haunted house was fun."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "rev-match-1",
@@ -3063,123 +2832,128 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["kyoufu", "manekineko", "shoutai", "ogotte"]
+          "words": ["kyoufu", "keiki", "fukyou", "manekineko"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["shoutai", "ogotte", "shougyou", "hoshou", "ukeru", "kazoeru"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shokudou"],
+          "words": ["menyuu"],
           "meaning": {
-            "id": "kantin",
-            "en": "cafeteria"
+            "id": "menu",
+            "en": "menu"
           },
-          "choices": ["食堂", "まねきねこ", "恐怖"],
+          "choices": ["メニュー", "ほしょう", "まねきねこ"],
           "answer": 0,
-          "key": "review-442-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["obakeyashiki", "kyoufu", "was-interesting"],
-          "trains": "dokoro-ka",
-          "meaning": {
-            "id": "Rumah hantunya bukannya bikin takut, malah lucu.",
-            "en": "Far from scary, the haunted house was fun."
-          },
-          "tokens": ["おばけやしき", "は", "恐怖", "どころか、", "おもしろかった", "です"],
-          "distractors": ["おごって"],
-          "key": "review-449-l06"
+          "key": "review-426-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tebasaki"],
-          "jp": "てばさき",
+          "words": ["jichitai"],
+          "jp": "自治体",
           "choices": [
             {
-              "id": "sayap ayam goreng",
-              "en": "fried chicken wings"
+              "id": "pemerintah daerah",
+              "en": "local government"
             },
             {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
             },
             {
-              "id": "orang kaya",
-              "en": "rich person"
+              "id": "perdagangan, niaga",
+              "en": "commerce"
             }
           ],
           "answer": 0,
-          "key": "review-444-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kikou"],
-          "meaning": {
-            "id": "iklim",
-            "en": "climate"
-          },
-          "choices": ["気候", "まねきねこ", "貧しい"],
-          "answer": 0,
-          "key": "review-446-l04"
+          "key": "review-428-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["minna", "sansei", "boss", "hantai"],
-          "trains": "ni-hanshite",
+          "words": ["boss", "self", "happyou"],
+          "trains": "ni-kawatte",
           "meaning": {
-            "id": "Berlawanan dengan persetujuan semua, bos menolak.",
-            "en": "Against everyone agreeing, the boss said no."
+            "id": "Saya presentasi menggantikan bos.",
+            "en": "I present in place of the boss."
           },
-          "tokens": ["皆", "の", "賛成", "にはんして、", "社長", "は", "反対", "しました"],
+          "tokens": ["社長", "にかわって", "私", "が", "発表", "します"],
           "distractors": ["恐怖"],
-          "key": "review-453-l06"
+          "key": "review-433-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["owarimashita"],
+          "meaning": {
+            "id": "berakhir",
+            "en": "ended"
+          },
+          "choices": ["終わりました", "へりました", "余りました"],
+          "answer": 0,
+          "key": "review-430-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shinsei"],
+          "jp": "しんせい",
+          "choices": [
+            {
+              "id": "pengajuan resmi",
+              "en": "formal application"
+            },
+            {
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
+            },
+            {
+              "id": "perdagangan, niaga",
+              "en": "commerce"
+            }
+          ],
+          "answer": 0,
+          "key": "review-432-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kokoro", "song", "sing-masu"],
+          "trains": "wo-komete",
+          "meaning": {
+            "id": "Saya bernyanyi sepenuh hati.",
+            "en": "I sing with all my heart."
+          },
+          "tokens": ["心", "をこめて", "歌", "を", "歌います"],
+          "distractors": ["太陽"],
+          "key": "review-437-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["misokatsu"],
-          "jp": "みそカツ",
+          "words": ["kansei"],
+          "jp": "完成",
           "choices": [
             {
-              "id": "katsu saus miso",
-              "en": "miso cutlet"
+              "id": "selesai dibuat",
+              "en": "completion"
             },
             {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
+              "id": "jaminan, garansi",
+              "en": "guarantee, warranty"
             },
             {
-              "id": "miskin",
-              "en": "poor"
+              "id": "lesu ekonomi, resesi",
+              "en": "recession"
             }
           ],
           "answer": 0,
-          "key": "review-443-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shurui"],
-          "jp": "種類",
-          "choices": [
-            {
-              "id": "jenis",
-              "en": "kind, type"
-            },
-            {
-              "id": "kucing pemanggil rezeki",
-              "en": "beckoning cat"
-            },
-            {
-              "id": "miskin",
-              "en": "poor"
-            }
-          ],
-          "answer": 0,
-          "key": "review-448-l02"
+          "key": "review-427-l03"
         }
       ],
       "sessions": [
@@ -3187,19 +2961,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-listen",
             "rev-match-1",
-            "review-442-l04",
-            "review-449-l06",
+            "review-426-l04",
+            "review-428-l02",
+            "review-433-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-444-l02",
-            "review-446-l04",
+            "review-430-l04",
+            "review-432-l02",
             "rev-write-a2",
-            "review-453-l06",
+            "review-437-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-443-l03",
-            "review-448-l02"
+            "review-427-l03"
           ]
         }
       ]

@@ -15,8 +15,8 @@ BOOK = Book(
         fill('君のことだから、きっと合格するでしょう', '合格', lead='Lengkapi:', hint='lulus'),
     ],
     vocab=[
-        ('Kehendak dan keluarga', ['hanasou', 'kaerou', 'nakunaru', 'shinji']),
-        ('Berita dan bahasa resmi', ['seiji', 'intai', 'kenri', 'zonjimasu']),
+        ('Kehendak dan keluarga', ['hanasou', 'kaerou', 'nakunaru', 'shinji', 'modoru', 'azukeru', 'sodatsu', 'niou']),
+        ('Berita dan bahasa resmi', ['seiji', 'intai', 'kenri', 'zonjimasu', 'media', 'sunawachi']),
     ],
     trace=['seiji', 'kenri'],
     spell=['intai', 'zonjimasu'],
@@ -33,7 +33,7 @@ BOOK = Book(
             exercise=[
                 fill('彼は警察官に話そうとしません', '話そうとしません', hint='tidak mau bicara'),
                 order('子供は野菜を食べようとしません', ['子供は', '野菜を', '食べようと', 'しません']),
-                write('Tulis: "Kakak tidak mau bicara soal kejahatan itu."', '兄はその犯罪について話そうとしません'),
+                write('Tulis: "Sebelum kakek meninggal, kakak tidak mau pulang dari rumah sakit."', 'おじいさんが亡くなる前、姉は病院から帰ろうとしませんでした'),
             ],
         ),
         Pattern(
@@ -64,12 +64,12 @@ BOOK = Book(
         'intro': 'Sambil menonton berita malam di televisi Nagoya, Sato dan Rina mengomentari kasus yang diberitakan serta sikap sopan dalam diskusi.',
         'lines': [
             ('Sato', '彼は警察官に話そうとしません'),
-            ('Rina', '兄はその犯罪について話そうとしません'),
+            ('Rina', 'おじいさんが亡くなる前、姉は病院から帰ろうとしませんでした'),
             ('Sato', '子供は野菜を食べようとしません'),
             ('Rina', '政治の話には賛成しかねます'),
         ],
         'questions': [
-            ask('Siapa saja yang digambarkan tidak mau melakukan sesuatu dengan 〜ようとしません?', 'Orang di berita (tidak mau bicara ke polisi), kakak (tidak mau bicara soal kejahatan itu), dan anak kecil (tidak mau makan sayur).'),
+            ask('Siapa saja yang digambarkan tidak mau melakukan sesuatu dengan 〜ようとしません?', 'Orang di berita (tidak mau bicara ke polisi), kakak perempuan (tidak mau pulang dari rumah sakit sebelum kakek meninggal), dan anak kecil (tidak mau makan sayur).'),
             ask('Bagaimana cara Rina menyatakan ketidaksetujuannya secara sopan?', 'Ia memakai pola V(ます)かねます: 政治の話には賛成しかねます.'),
         ],
     },
@@ -79,15 +79,15 @@ BOOK = Book(
             'Dalam layanan pelanggan dan bisnis Jepang, menolak mentah-mentah dengan "できません" terdengar keras. Karyawan dilatih memakai bentuk halus seperti 分かりかねます atau 賛成しかねます agar hubungan tetap profesional.',
         ),
         (
-            'Bahasa merendah 存じます dalam surat dan kantor',
-            'Kata 存じます adalah bentuk rendah hati (kenjougo) dari 知っています ("mengetahui"). Kamu akan sering menjumpainya pada surat resmi, resepsionis, dan percakapan bisnis N3 ke atas.',
+            'Bahasa merendah ぞんじます dalam surat dan kantor',
+            'Kata ぞんじます adalah bentuk rendah hati (kenjougo) dari 思います ("mengira / merasa"). Untuk arti "mengetahui" (知っています) dalam bahasa bisnis, bentuk rendah hati yang baku adalah *zonjite orimasu*.',
         ),
     ],
     final=[
         read('彼は警察官に話そうとしません'),
         read('政治の話には賛成しかねます'),
         write('Tulis: "Anak itu tidak mau makan sayur."', '子供は野菜を食べようとしません'),
-        kanji_write(('なくなる', '亡くなる'), ('はんざい', '犯罪'), ('はんざい', '犯罪'), ('せいじ', '政治'), ('けんり', '権利')),
+        kanji_write(('なくなる', '亡くなる'), ('はんざい', '犯罪'), ('せいじ', '政治'), ('けんり', '権利')),
     ],
     can=[
         'menggambarkan orang lain yang sama sekali tidak mau melakukan aksi memakai V(よう)としません',

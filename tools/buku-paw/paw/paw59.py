@@ -10,9 +10,9 @@ BOOK = Book(
         'membaca dan menulis 4 kanji: 渡 園 習 勉',
     ],
     warmup=[
-        fill('岡山城へどう行けばよいですか', 'どう', lead='Lengkapi:', hint='bagaimana'),
+        fill('岡山城へどう行けばいいですか', 'どう', lead='Lengkapi:', hint='bagaimana'),
         fill('つきあたりを右へまがれば、城が見えます', 'まがれば', lead='Lengkapi:', hint='kalau belok'),
-        order('どの橋を渡ればよいですか', ['どの', '橋', 'を', '渡れば', 'よい', 'ですか']),
+        order('どの橋を渡ればいいですか', ['どの', '橋', 'を', '渡れば', 'いい', 'ですか']),
     ],
     vocab=[
         ('Rekomendasi dan belajar', ['osusume', 'rekishi', 'benkyou', 'renshuushimasu']),
@@ -27,8 +27,8 @@ BOOK = Book(
             'topik (N / bentuk biasa) + なら、 + saran / informasi',
             examples=[
                 'おみやげなら、きびだんごがおすすめです',
-                'れきしなら、岡山城へ行けばよいです',
-                '岡山城へ行くなら、橋を渡れば近くです',
+                'れきしなら、岡山城へ行けばいいです',
+                'このあたりなら、レンタサイクルが便利です',
             ],
             body='Pakai *なら* untuk menangkap topik yang disebut atau dicari lawan bicara, lalu langsung memberikan '
                  'rekomendasi atau informasi yang cocok (*おみやげなら、きびだんごがおすすめです*). Berbeda dari たら '
@@ -39,7 +39,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('おみやげなら、きびだんごがおすすめです', 'なら', hint='kalau soal'),
-                order('れきしなら、岡山城へ行けばよいです', ['れきし', 'なら、', '岡山城', 'へ', '行けば', 'よい', 'です']),
+                order('れきしなら、岡山城へ行けばいいです', ['れきし', 'なら、', '岡山城', 'へ', '行けば', 'いい', 'です']),
                 write('Tulis: "Kalau di sekitar sini, sewa sepeda sangat praktis."', 'このあたりなら、レンタサイクルが便利です'),
             ],
         ),
@@ -77,14 +77,15 @@ BOOK = Book(
         'title': 'Rekomendasi wisata dan tips mencatat',
         'intro': 'Rina meminta rekomendasi tempat bersejarah dan oleh-oleh khas Okayama kepada Tanaka.',
         'lines': [
-            ('Rina', 'どの橋を渡ればよいですか'),
-            ('Tanaka', '岡山城へ行くなら、橋を渡れば近くです'),
-            ('Tanaka', 'れきしなら、岡山城へ行けばよいです'),
+            ('Rina', '後楽園は駅から遠いんですか'),
+            ('Tanaka', 'ていえんなら、後楽園が有名です'),
+            ('Tanaka', 'れきしなら、岡山城へ行けばいいです'),
+            ('Rina', 'そうなんですか'),
             ('Tanaka', 'おみやげなら、きびだんごがおすすめです'),
             ('Rina', '忘れないように、ノートに書きます'),
         ],
         'questions': [
-            ask('Bagaimana cara terdekat menuju Kastel Okayama menurut Tanaka?', 'Menyeberangi jembatan (橋を渡れば近くです).'),
+            ask('Taman tradisional apa yang terkenal menurut Tanaka?', 'Taman Korakuen (後楽園).'),
             ask('Apa rekomendasi Tanaka untuk sejarah dan untuk oleh-oleh?', 'Untuk sejarah: Kastel Okayama (岡山城); untuk oleh-oleh: きびだんご.'),
             ask('Apa yang dilakukan Rina supaya tidak lupa semua rekomendasi itu?', 'Mencatatnya di buku catatan (忘れないように、ノートに書きます).'),
         ],

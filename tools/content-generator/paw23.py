@@ -57,7 +57,7 @@ WORDS = [
 ]
 
 P = Paw(23, text('Minta tolong dengan sopan', 'Make polite requests'), WORDS, [], {
-    'te-form': {'title': 'Bentuk Vて',
+    'te-form': {'title': 'Bentuk Vて Grup 1',
                 'reason': text('Grup 2: ます→て; Grup 3: します→して, きます→きて; Grup 1: い/ち/り→って, み/び/に→んで, き→いて (行く→行って), ぎ→いで, し→して.',
                                'Group 2: ます→て; Group 3: します→して, きます→きて; Group 1: い/ち/り→って, み/び/に→んで, き→いて (行く→行って), ぎ→いで, し→して.')},
     'te-kudasai': {'title': 'Vてください',
@@ -96,8 +96,8 @@ TEACH_MAP = L('{transfer-n}を{teach-te}ください', 'Tolong beri tahu cara tr
 TEACH_GATE = L('{ticket-gate}はどこですか。{teach-te}ください', 'Di mana gerbang tiketnya? Tolong beri tahu.',
                'Where is the ticket gate? Please tell me.', 'te-kudasai')
 TRAM_RIDE = L('{tram}に{ride-masu}', 'Saya naik trem.', 'I ride the tram.', None)
-ASK_INFO = L('{info-desk}で{teach-te}ください', 'Tolong beri tahu di pusat informasi.',
-             'Please tell me at the information desk.', 'te-kudasai')
+ASK_INFO = L('{info-desk}できいてください', 'Tolong tanyakan di pusat informasi.',
+             'Please ask at the information desk.', 'te-kudasai')
 TICKET_OFFICE_IS = L('{ticket-office}は{platform}の{near}に{aru-masu}', 'Loket tiket ada di dekat peron.',
                      'The ticket office is near the platform.', None)
 PARKING_IS = L('{parking-lot}は{way-out}の{front}に{aru-masu}', 'Tempat parkir ada di depan pintu keluar.',
@@ -110,7 +110,7 @@ GROUPS = {
     'g2-verbs': ['open-tr', 'close-tr', 'turn-on', 'show-v'],
     'g2-te': ['open-te', 'close-te', 'turn-on-te', 'show-te', 'watch-te', 'come-te', 'do-te'],
     'g1-verbs': ['turn-off', 'sit-v', 'stand-v', 'help-v', 'call-v', 'hurry-v'],
-    'g1-te': ['turn-off-te', 'sit-te', 'stand-te', 'wait-te', 'write-te', 'call-te', 'hurry-te'],
+    'g1-te': ['turn-off-te', 'sit-te', 'call-te', 'wait-te', 'write-te', 'stand-te', 'hurry-te'],
     'polite': ['open-tr-masu', 'close-tr-masu', 'turn-on-masu', 'turn-off-masu', 'sit-masu', 'stand-masu',
                'help-masu', 'call-masu', 'hurry-masu', 'show-masu'],
     'assist': ['help-te', 'teach-te', 'read-te', 'onegaishimasu', 'chotto'],
@@ -122,8 +122,8 @@ PAW23 = P.build([
                    *GROUPS['g2-te'], 'break-n', 'chotto']},
         P.pattern('te-kudasai', 'Vて + ください untuk meminta tolong dengan sopan.',
                   'Vて + ください makes a polite request.', OPEN_WINDOW, CLOSE_DOOR),
-        P.pattern('te-form', 'Grup 2: ます→て (あけて). Grup 3: します→して, きます→きて.',
-                  'Group 2: ます→て (あけて). Group 3: します→して, きます→きて.', OPEN_WINDOW, TAKE_BREAK),
+        P.pattern('te-form', 'Tunggu: まちます → まって\nTulis: かきます → かいて\nBaca: よみます → よんで\nPergi: いきます → いって',
+                  'Wait: まちます → まって\nWrite: かきます → かいて\nRead: よみます → よんで\nGo: いきます → いって', OPEN_WINDOW, TAKE_BREAK),
         {'carrier': '今'},
         {'carrier': '休'},
     ], [

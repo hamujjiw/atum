@@ -11,7 +11,7 @@ from n4.common import N4Paw, form, match, n4_word, step, text, understand
 def _build():
     words = [
         n4_word('kitano', 'きたの', 'Kitano (kawasan di Kobe)', 'Kitano (a district in Kobe)', '北野'),
-        n4_word('ijinkan', 'いじんかん', 'rumah orang asing zaman dulu', 'old foreign residence', '異人館'),
+        n4_word('ijinkan', 'いじんかん', 'rumah bergaya Barat (Ijinkan)', 'Western-style house (Ijinkan)', '異人館'),
         n4_word('yooroppa', 'ヨーロッパ', 'Eropa', 'Europe'),
         form('mitaina', 'みたいな', 'seperti', 'like (a)'),
         form('rashii-khas', 'らしい', 'khas', 'typical of'),
@@ -67,7 +67,7 @@ def _build():
 
     EUROPE = L('{kitano}には{yooroppa}{mitaina}{building}が{many-a}です',
                'Di Kitano banyak gedung yang seperti di Eropa.',
-               'Kitano has many buildings that look like Europe.', 'mitaina-rashii')
+               'Kitano has many European-style buildings.', 'mitaina-rashii')
     KOBE = L('{kobe}{rashii-khas}{scenery}です',
              'Pemandangannya khas Kobe.',
              'It is a very Kobe kind of view.', 'mitaina-rashii')
@@ -85,8 +85,8 @@ def _build():
               'Adik perempuan saya kelihatan seperti orang dewasa.',
               'My younger sister looks like an adult.', 'ni-mieru')
     ATARASHII = L('この{ijinkan}は{atarashiku}{miemasu}',
-                  'Rumah lama ini kelihatan baru.',
-                  'This old residence looks new.', 'ni-mieru')
+                  'Rumah bergaya Barat ini kelihatan baru.',
+                  'This Western-style house looks new.', 'ni-mieru')
     TAKAI = L('この{clothes}は{takaku}{miemasu}',
               'Baju ini kelihatan mahal.',
               'These clothes look expensive.', 'ni-mieru')
@@ -105,8 +105,8 @@ def _build():
                    'My younger sister wants to take photos.', 'garu-tagaru')
 
     YASASHI = L('{ijinkan}の{person}は{yasashisou}です',
-                'Orang di rumah lama itu kelihatan baik hati.',
-                'The person at the old residence looks kind.', None)
+                'Orang di rumah bergaya Barat itu kelihatan baik hati.',
+                'The person at the Western-style house looks kind.', None)
 
     groups = {
         'kitano': ['kitano', 'ijinkan', 'yooroppa', 'mitaina'],
@@ -143,7 +143,7 @@ def _build():
                     'mitaina-rashii',
                     '{kitano}には{yooroppa}{mitaina}{building}が{many-a}です',
                     'Katakan: di Kitano banyak gedung yang seperti di Eropa.',
-                    'Say: Kitano has many buildings that look like Europe.',
+                    'Say: Kitano has many European-style buildings.',
                 ),
                 p.write(
                     's1-write-kobe',
@@ -272,8 +272,8 @@ def _build():
                     's4-write-atarashii',
                     'ni-mieru',
                     'この{ijinkan}は{atarashiku}{miemasu}',
-                    'Katakan: rumah lama ini kelihatan baru.',
-                    'Say: this old residence looks new.',
+                    'Katakan: rumah bergaya Barat ini kelihatan baru.',
+                    'Say: this Western-style house looks new.',
                 ),
                 p.write(
                     's4-write-toritagaru',
@@ -327,7 +327,7 @@ def _build():
                     'mitaina-rashii',
                     '{kitano}には{yooroppa}{mitaina}{building}が{many-a}です',
                     'Katakan: di Kitano banyak gedung yang seperti di Eropa.',
-                    'Say: Kitano has many buildings that look like Europe.',
+                    'Say: Kitano has many European-style buildings.',
                 ),
                 p.write(
                     'rev-mieru',

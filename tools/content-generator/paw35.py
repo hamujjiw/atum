@@ -68,8 +68,8 @@ OPINION_PLAIN = L('{opinion-n}を{think-v}、{say-v}。{not-tasty-plain}と{thin
                   'Memikirkan dan mengatakan pendapat; merasa tidak enak.',
                   'Think and state an opinion; think it is not tasty.', 'to-omou')
 
-IU_NEWS_RAIN = L('{news-n}は{tomorrow}は{rain}{copula-da}と{say-mashita}', 'Berita bilang besok hujan.',
-                 'The news said it will rain tomorrow.', 'to-iu')
+IU_NEWS_RAIN = L('{mother}は{tomorrow}は{rain}{copula-da}と{say-mashita}', 'Ibu bilang besok hujan.',
+                 'My mother said it will rain tomorrow.', 'to-iu')
 IU_FORECAST = L('{weather-forecast}は{warm}と{say-te-imasu}', 'Prakiraan cuaca mengatakan cuaca hangat.',
                 'The weather forecast says it is warm.', 'to-iu')
 IU_TEACHER_OFF = L('{teacher}は{tomorrow}は{day-off}{copula-da}と{say-mashita}', 'Guru bilang besok libur.',
@@ -127,12 +127,12 @@ PAW35 = P.build([
         {'words': ['study-abroad', 'weather-forecast', 'say-masu', 'say-mashita', 'say-te-imasu']},
         P.pattern('to-iu', 'Kalimat bentuk biasa + といいました untuk menyampaikan apa yang dikatakan seseorang atau berita.',
                   'Plain-form clause + といいました reports what someone or the news said.',
-                  IU_NEWS_RAIN, IU_TEACHER_OFF),
+                  IU_FRIEND_TRIP, IU_TEACHER_OFF),
     ], [
-        understand('iu-listen', 'listen', [IU_NEWS_RAIN], [IU_TEACHER_OFF], [IU_FRIEND_TRIP]),
+        understand('iu-listen', 'listen', [IU_FRIEND_TRIP], [IU_TEACHER_OFF], [IU_NEWS_RAIN]),
         understand('iu-read', 'read', [IU_FORECAST], [IU_ABROAD], [ASK_WHAT_CALLED]),
-        P.write('iu-news-guided', 'to-iu', '{news-n}は{tomorrow}は{rain}{copula-da}と{say-mashita}',
-                'Bilang berita mengatakan besok hujan.', 'Say the news said it will rain tomorrow.'),
+        P.write('iu-news-guided', 'to-iu', '{mother}は{tomorrow}は{rain}{copula-da}と{say-mashita}',
+                'Bilang ibumu mengatakan besok hujan.', 'Say your mother said it will rain tomorrow.'),
         P.write('iu-friend-guided', 'to-iu', '{friend}は{kyoto}へ{go-v}と{say-mashita}',
                 'Bilang temanmu mengatakan akan pergi ke Kyoto.', 'Say your friend said they are going to Kyoto.'),
         match('op-masu-words', GROUPS['op-masu']),
@@ -175,8 +175,8 @@ PAW35 = P.build([
     step('review', 'Ingat lagi', 'Recall it', [], [
         P.write('review-om', 'to-omou', '{tomorrow}は{rain}が{fall-v}と{think-masu}',
                 'Bilang menurutmu besok turun hujan.', 'Say you think it will rain tomorrow.'),
-        P.write('review-iu', 'to-iu', '{news-n}は{tomorrow}は{rain}{copula-da}と{say-mashita}',
-                'Bilang berita mengatakan besok hujan.', 'Say the news said it will rain tomorrow.'),
+        P.write('review-iu', 'to-iu', '{mother}は{tomorrow}は{rain}{copula-da}と{say-mashita}',
+                'Bilang ibumu mengatakan besok hujan.', 'Say your mother said it will rain tomorrow.'),
         P.write('review-ds', 'deshou-q', '{tomorrow}も{cold-weather}{deshou}？',
                 'Pastikan: besok juga dingin, kan?', 'Check: it will be cold tomorrow too, right?'),
         understand('review-listen', 'listen', [DESHOU_HOT, DESHOU_YES], [ASK_OPINION, ANS_OPINION], [OMOU_NO_RAIN]),

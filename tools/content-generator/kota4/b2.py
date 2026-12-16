@@ -320,7 +320,7 @@ RUSU_HAZUNAI = S('となりのおばあさんは毎日いるから、るすの�
 DOURIDE = S('どうりで、とどかないわけです。', 'Pantas saja tidak sampai.', "No wonder it didn't arrive.", [WAKE])
 MACHIGAE_WAKE = S('じゅうしょをまちがえたから、とどかなかったわけです。', 'Alamatnya salah, makanya tidak sampai.',
                   "The address was wrong, so that's why it didn't arrive.", [WAKE])
-HENJI_KONAI = S('メールのへんじがまだ来ません。', 'Balasan surelnya belum datang.', "The reply to my email hasn't come yet.")
+HENJI_KONAI = S('メールのへんじがまだ来ません。', 'Balasan emailnya belum datang.', "The reply to my email hasn't come yet.")
 HENJI_WAKE = S('るすだったから、へんじがなかったわけです。', 'Dia tidak di rumah, makanya tidak ada balasan.',
                "They were away, so that's why there was no reply.", [WAKE])
 HENJI_KUDASAI = S('へんじをください。', 'Tolong balas, ya.', 'Please reply.')

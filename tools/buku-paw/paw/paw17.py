@@ -27,7 +27,7 @@ BOOK = Book(
             'ni-iku',
             'Tempatに行きます / 帰ります: pergi dan pulang ke tujuan',
             '(waktu) + tempat tujuan + に + 行きます / 帰ります',
-            examples=['明日駅に行きます', '今日ぎんこうに行きます', 'としょかんに行きます', '六時に家に帰ります', 'どこに行きますか'],
+            examples=['明日駅に行きます', '今日ぎんこうに行きます', 'としょかんに行きます', '六時に家に帰ります'],
             body='Saat menyebut tempat tujuan bersama kata kerja gerak seperti *行きます* (pergi) dan *帰ります* (pulang), '
                  'tandai tempat tujuannya dengan partikel *に*. Kalau ada jamnya juga, jam tetap memakai に di depan '
                  'tujuan: *六時に家に帰ります* ("pulang ke rumah jam enam").',
@@ -68,9 +68,8 @@ BOOK = Book(
     kanji_extra=1,
     dialog={
         'title': 'Rencana pergi hari ini dan besok',
-        'intro': 'Tanaka menanyakan ke mana Rina akan pergi hari ini, jam pulang, dan rencananya besok.',
+        'intro': 'Tanaka dan Rina saling berbagi rencana pergi hari ini, jam pulang, dan tujuan besok.',
         'lines': [
-            ('Tanaka', 'どこに行きますか'),
             ('Rina', '今日ぎんこうに行きます'),
             ('Tanaka', 'としょかんに行きます'),
             ('Rina', '六時に家に帰ります'),

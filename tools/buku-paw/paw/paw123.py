@@ -15,8 +15,8 @@ BOOK = Book(
         fill('終電がないからタクシーに乗るしかありません', '乗る', lead='Lengkapi:', hint='naik'),
     ],
     vocab=[
-        ('Syarat dan larangan rumah', ['nuide', 'hairemasen', 'kimeraremasen', 'kami-hair']),
-        ('Bentuk tanpa perlu (〜ずに)', ['kawakasazuni', 'kakezuni', 'matazuni']),
+        ('Syarat dan larangan rumah', ['nuide', 'hairemasen', 'kimeraremasen', 'kami-hair', 'shuuri', 'zairyou-n3', 'yoshuu']),
+        ('Bentuk tanpa perlu (〜ずに)', ['kawakasazuni', 'kakezuni', 'matazuni', 'nisemono', 'fukushuu', 'youten']),
     ],
     trace=['nuide', 'kami-hair'],
     spell=['matazuni', 'kakezuni'],
@@ -25,8 +25,8 @@ BOOK = Book(
             'te-kara-denai-to',
             'V(て)からでないと: kalau belum ..., tidak bisa ...',
             'V(て) + からでないと + bentuk negatif',
-            examples=['説明書を読んでからでないと使えません', '宿題をしてからでないとアルバイトは出来ません'],
-            body='Gunakan *V(て)からでないと* untuk menekankan syarat mutlak: langkah di depan harus selesai dulu sebelum hal di belakang dapat dilakukan. Klausa belakangnya selalu berbentuk *negatif* (*使えません*, *出来ません*).',
+            examples=['説明書を読んでからでないと使えません', '靴をぬいでからでないと、入れません'],
+            body='Gunakan *V(て)からでないと* untuk menekankan syarat mutlak: langkah di depan harus selesai dulu sebelum hal di belakang dapat dilakukan. Klausa belakangnya selalu berbentuk *negatif* (*使えません*, *入れません*).',
             tips=[
                 'Jangan pasangkan からでないと dengan kalimat positif di belakang seperti ✗{読んでからでないと使えます}; selalu akhiri dengan negatif.',
             ],
@@ -40,14 +40,14 @@ BOOK = Book(
             'zuni-sumu',
             'V(ない)ずにすむ: tidak perlu sampai ... (lega)',
             'V(akar ない) + ずにすみます / ずにすみました',
-            examples=['友達が来てくれたので待たずにすみました', 'あたたかいからかみをかわかさずにすみました'],
+            examples=['友達が来てくれたので待たずにすみました', 'かさがあったから、かみをかわかさずにすみました'],
             body='Gabungkan *ずに* ("tanpa") dengan *すむ* ("cukup/beres") untuk mengungkapkan rasa lega karena akhirnya tidak perlu melakukan hal yang merepotkan atau memakan waktu (*待たずにすみました* = tidak perlu menunggu).',
             tips=[
                 'Pola ini khusus untuk hal yang untungnya bisa dihindari (menunggu, mengunci, mengeringkan), bukan untuk keberhasilan yang diinginkan.',
             ],
             exercise=[
                 fill('友達が来てくれたので待たずにすみました', 'ずにすみました', hint='tidak perlu sampai'),
-                order('あたたかいからかみをかわかさずにすみました', ['あたたかいから', 'かみを', 'かわかさずに', 'すみました']),
+                order('かさがあったから、かみをかわかさずにすみました', ['かさがあったから、', 'かみを', 'かわかさずに', 'すみました']),
                 write('Tulis: "Karena pemilik rumah ada, saya tidak perlu mengunci."', '大家さんがいますからかぎをかけずにすみます'),
             ],
         ),
@@ -61,16 +61,16 @@ BOOK = Book(
     },
     dialog={
         'title': 'Mengenal alat rumah di rumah sewa',
-        'intro': 'Yuki berkunjung ke rumah kayu Rina di Kyoto dan mereka membahas peralatan rumah tangga serta cuaca hangat hari itu.',
+        'intro': 'Yuki berkunjung ke rumah kayu Rina di Kyoto dan mereka membahas peralatan rumah tangga serta hal-hal yang untungnya tidak merepotkan hari itu.',
         'lines': [
             ('Rina', '説明書を読んでからでないと使えません'),
             ('Yuki', '地図に書いてあるとおりに歩きます'),
             ('Rina', '友達が来てくれたので待たずにすみました'),
-            ('Yuki', 'あたたかいからかみをかわかさずにすみました'),
+            ('Yuki', 'かさがあったから、かみをかわかさずにすみました'),
         ],
         'questions': [
             ask('Apa yang harus dilakukan Rina sebelum memakai alat baru di rumahnya?', 'Ia harus membaca buku petunjuknya dulu (説明書を読んでからでないと使えません).'),
-            ask('Kenapa Rina tidak perlu menunggu dan Yuki tidak perlu mengeringkan rambut?', 'Teman Rina sudah datang tepat waktu, dan cuacanya hangat.'),
+            ask('Kenapa Rina tidak perlu menunggu dan Yuki tidak perlu mengeringkan rambut?', 'Teman Rina sudah datang, dan Yuki membawa payung (かさがあったから).'),
         ],
     },
     culture=[
@@ -85,7 +85,7 @@ BOOK = Book(
     ],
     final=[
         read('説明書を読んでからでないと使えません'),
-        read('あたたかいからかみをかわかさずにすみました'),
+        read('かさがあったから、かみをかわかさずにすみました'),
         write('Tulis: "Teman datang, jadi saya tidak perlu menunggu."', '友達が来てくれたので待たずにすみました'),
         kanji_write(('ふどうさんや', '不動産屋'), ('こうつう', '交通'), ('しりょう', '資料'), ('かくにんする', '確認する'), ('しんごう', '信号')),
     ],

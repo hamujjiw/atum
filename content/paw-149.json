@@ -61,6 +61,24 @@
       "spellings": ["背中"]
     },
     {
+      "key": "arawasu",
+      "jp": "あらわす",
+      "meaning": {
+        "id": "mengungkapkan, menyatakan",
+        "en": "to express"
+      },
+      "spellings": ["表す"]
+    },
+    {
+      "key": "enjo",
+      "jp": "えんじょ",
+      "meaning": {
+        "id": "bantuan, pertolongan",
+        "en": "aid, assistance"
+      },
+      "spellings": ["援助"]
+    },
+    {
       "key": "fubuki",
       "jp": "ふぶき",
       "meaning": {
@@ -78,6 +96,42 @@
       },
       "spellings": ["走ります"],
       "form": true
+    },
+    {
+      "key": "chikyuu",
+      "jp": "ちきゅう",
+      "meaning": {
+        "id": "bumi",
+        "en": "the Earth"
+      },
+      "spellings": ["地球"]
+    },
+    {
+      "key": "osen",
+      "jp": "おせん",
+      "meaning": {
+        "id": "polusi, pencemaran",
+        "en": "pollution"
+      },
+      "spellings": ["汚染"]
+    },
+    {
+      "key": "iryou",
+      "jp": "いりょう",
+      "meaning": {
+        "id": "pelayanan medis",
+        "en": "medical care"
+      },
+      "spellings": ["医療"]
+    },
+    {
+      "key": "fukushi",
+      "jp": "ふくし",
+      "meaning": {
+        "id": "kesejahteraan sosial",
+        "en": "welfare"
+      },
+      "spellings": ["福祉"]
     }
   ],
   "carriers": [
@@ -137,13 +191,13 @@
       },
       "cards": [
         {
-          "words": ["omamori", "inorimashita", "nozomu"]
+          "words": ["inorimashita", "omamori"]
         },
         {
-          "words": ["koufuku", "seiippai"]
+          "words": ["nozomu", "koufuku", "seiippai"]
         },
         {
-          "words": ["senaka"]
+          "words": ["senaka", "arawasu", "enjo"]
         },
         {
           "pattern": "wo-komete",
@@ -164,11 +218,11 @@
             },
             {
               "pattern": "wo-komete",
-              "words": ["family", "koufuku", "nozomu", "kokoro", "omamori", "buy-mashita"],
-              "jp": "かぞくの幸福を望む心をこめてお守りを買いました",
+              "words": ["kokoro", "family", "letter", "write-masu"],
+              "jp": "心をこめてかぞくに手紙を書きます",
               "meaning": {
-                "id": "Aku beli jimat sambil berharap keluarga bahagia.",
-                "en": "I bought a charm, wishing my family happiness."
+                "id": "Saya menulis surat sepenuh hati untuk keluarga.",
+                "en": "I write a letter to my family with all my heart."
               }
             }
           ],
@@ -196,14 +250,12 @@
           "kind": "write",
           "target": "wo-komete",
           "prompt": {
-            "id": "Katakan: aku beli jimat sambil berharap keluarga bahagia.",
-            "en": "Say: I bought a charm, wishing my family happiness."
+            "id": "Katakan: saya menulis surat sepenuh hati untuk keluarga.",
+            "en": "Say: I write a letter to my family with all my heart."
           },
-          "accept": [
-            "^(?:かぞく)の(?:こうふく|幸福)を(?:のぞむ|望む)(?:こころ|心)をこめて(?:おまもり|お守り)を(?:かいました|買いました)$"
-          ],
-          "example": "かぞくの幸福を望む心をこめてお守りを買いました",
-          "words": ["family", "koufuku", "nozomu", "kokoro", "omamori", "buy-mashita"]
+          "accept": ["^(?:こころ|心)をこめて(?:かぞく)に(?:てがみ|手紙)を(?:かきます|書きます)$"],
+          "example": "心をこめてかぞくに手紙を書きます",
+          "words": ["kokoro", "family", "letter", "write-masu"]
         },
         {
           "key": "s3-write-3",
@@ -220,11 +272,11 @@
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["omamori", "inorimashita", "nozomu", "koufuku", "seiippai", "senaka"]
+          "words": ["omamori", "inorimashita", "nozomu", "koufuku"]
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["omamori"],
           "jp": "お守り",
           "choices": [
@@ -233,43 +285,33 @@
               "en": "good-luck charm"
             },
             {
-              "id": "kebetulan",
-              "en": "by chance"
+              "id": "kebebasan",
+              "en": "freedom"
             },
             {
-              "id": "nyawa",
-              "en": "life"
+              "id": "keseluruhan",
+              "en": "the whole"
             }
           ],
           "answer": 0,
-          "key": "one-01-l03"
-        },
-        {
-          "key": "one-03-l05",
-          "kind": "match",
-          "words": ["inorimashita", "nozomu", "omamori", "musuko"]
+          "key": "one-02-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L04",
           "words": ["musuko"],
-          "jp": "息子",
-          "choices": [
-            {
-              "id": "anak laki-laki",
-              "en": "son"
-            },
-            {
-              "id": "jimat",
-              "en": "good-luck charm"
-            },
-            {
-              "id": "pengetahuan",
-              "en": "knowledge"
-            }
-          ],
+          "meaning": {
+            "id": "anak laki-laki",
+            "en": "son"
+          },
+          "choices": ["息子", "お守り", "命"],
           "answer": 0,
-          "key": "one-13-l02"
+          "key": "one-04-l04"
+        },
+        {
+          "key": "one-05-l05",
+          "kind": "match",
+          "words": ["seifu", "kokkai", "gaikou", "musuko"]
         },
         {
           "kind": "drill",
@@ -286,24 +328,12 @@
               "en": "good-luck charm"
             },
             {
-              "id": "kebetulan",
-              "en": "by chance"
+              "id": "kebebasan",
+              "en": "freedom"
             }
           ],
           "answer": 0,
-          "key": "one-12-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["omamori"],
-          "meaning": {
-            "id": "jimat",
-            "en": "good-luck charm"
-          },
-          "choices": ["お守り", "偶然", "命"],
-          "answer": 0,
-          "key": "one-02-l04"
+          "key": "one-18-l03"
         },
         {
           "kind": "drill",
@@ -318,83 +348,51 @@
           "after": "",
           "choices": ["ことか", "ばかりか", "わけか"],
           "answer": 0,
-          "key": "one-06-l09"
+          "key": "one-07-l09"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["atsutajinguu"],
-          "jp": "あつたじんぐう",
-          "choices": [
-            {
-              "id": "Kuil Atsuta",
-              "en": "Atsuta Shrine"
-            },
-            {
-              "id": "jimat",
-              "en": "good-luck charm"
-            },
-            {
-              "id": "kamu",
-              "en": "you"
-            }
-          ],
+          "type": "L04",
+          "words": ["omamori"],
+          "meaning": {
+            "id": "jimat",
+            "en": "good-luck charm"
+          },
+          "choices": ["お守り", "自由", "全体"],
           "answer": 0,
-          "key": "one-18-l02"
+          "key": "one-03-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["shachihoko", "castle", "top", "fish"],
+          "words": ["mokuzou", "tree", "make-ta", "building"],
           "trains": "to-iu-no-wa",
           "meaning": {
-            "id": "Shachihoko itu ikan yang ada di atas kastil.",
-            "en": "A shachihoko is the fish on top of a castle."
+            "id": "Mokuzou itu bangunan yang dibuat dari kayu.",
+            "en": "Mokuzou means a building made of wood."
           },
-          "before": "しゃちほこ",
-          "after": "お城の上にある魚です",
+          "before": "木造",
+          "after": "木で作った建物のことです",
           "choices": ["というのは", "にかぎっては", "にとっては"],
           "answer": 0,
-          "key": "one-11-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["musuko"],
-          "jp": "息子",
-          "choices": [
-            {
-              "id": "anak laki-laki",
-              "en": "son"
-            },
-            {
-              "id": "jimat",
-              "en": "good-luck charm"
-            },
-            {
-              "id": "pengetahuan",
-              "en": "knowledge"
-            }
-          ],
-          "answer": 0,
-          "key": "one-07-l03"
+          "key": "one-12-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["that", "uwasa"],
-          "trains": "ni-suginai",
+          "words": ["atsutajinguu", "kokoro", "inorimashita"],
+          "trains": "wo-komete",
           "meaning": {
-            "id": "Itu cuma gosip.",
-            "en": "That's only a rumor."
+            "id": "Saya berdoa sepenuh hati di Kuil Atsuta.",
+            "en": "I prayed with all my heart at Atsuta Shrine."
           },
-          "tokens": ["それ", "は", "うわさ", "にすぎません"],
-          "distractors": ["望む"],
-          "key": "one-15-l06"
+          "tokens": ["あつたじんぐう", "で", "心", "をこめて", "いのりました"],
+          "distractors": ["きっかけ"],
+          "key": "one-01-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["koufuku"],
           "jp": "幸福",
           "choices": [
@@ -407,16 +405,16 @@
               "en": "with all one's might"
             },
             {
-              "id": "kebetulan",
-              "en": "by chance"
+              "id": "kebebasan",
+              "en": "freedom"
             }
           ],
           "answer": 0,
-          "key": "one-39-l03"
+          "key": "one-28-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L03",
           "words": ["seiippai"],
           "jp": "精一杯",
           "choices": [
@@ -434,57 +432,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-41-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["musuko"],
-          "meaning": {
-            "id": "anak laki-laki",
-            "en": "son"
-          },
-          "choices": ["息子", "精一杯", "あつたじんぐう"],
-          "answer": 0,
-          "key": "one-58-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "student"],
-          "trains": "ni-suginai",
-          "meaning": {
-            "id": "Saya cuma mahasiswa.",
-            "en": "I'm just a student."
-          },
-          "tokens": ["私", "は", "学生", "にすぎません"],
-          "distractors": ["幸福"],
-          "key": "one-45-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["seiippai"],
-          "meaning": {
-            "id": "sekuat tenaga",
-            "en": "with all one's might"
-          },
-          "choices": ["精一杯", "幸福", "お守り"],
-          "answer": 0,
-          "key": "one-42-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["atsutajinguu", "morning-t", "quiet"],
-          "trains": "koto-ka",
-          "meaning": {
-            "id": "Betapa tenangnya pagi di Kuil Atsuta.",
-            "en": "How quiet mornings at Atsuta Shrine are."
-          },
-          "tokens": ["あつたじんぐう", "の", "朝", "は、なんと", "静か", "なことか"],
-          "distractors": ["お守り"],
-          "key": "one-47-l06"
+          "key": "one-29-l03"
         },
         {
           "kind": "drill",
@@ -496,160 +444,20 @@
           },
           "choices": ["君", "精一杯", "幸福"],
           "answer": 0,
-          "key": "one-60-l04"
+          "key": "one-46-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["family", "koufuku", "nozomu", "kokoro", "omamori", "buy-mashita"],
-          "trains": "wo-komete",
+          "words": ["kimi", "met-ta", "ureshikatta"],
+          "trains": "koto-ka",
           "meaning": {
-            "id": "Aku beli jimat sambil berharap keluarga bahagia.",
-            "en": "I bought a charm, wishing my family happiness."
+            "id": "Betapa senangnya waktu ketemu kamu.",
+            "en": "How happy I was when I met you."
           },
-          "tokens": [
-            "かぞく",
-            "の",
-            "幸福",
-            "を",
-            "望む",
-            "心",
-            "をこめて",
-            "お守り",
-            "を",
-            "買いました"
-          ],
-          "distractors": ["訪ねる"],
-          "alternatives": [
-            ["望む", "心", "をこめて", "お守り", "を", "かぞく", "の", "幸福", "を", "買いました"]
-          ],
-          "key": "one-40-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["senaka"],
-          "jp": "背中",
-          "choices": [
-            {
-              "id": "punggung",
-              "en": "back"
-            },
-            {
-              "id": "sekuat tenaga",
-              "en": "with all one's might"
-            },
-            {
-              "id": "jimat",
-              "en": "good-luck charm"
-            }
-          ],
-          "answer": 0,
-          "key": "one-65-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["koufuku"],
-          "meaning": {
-            "id": "kebahagiaan",
-            "en": "happiness"
-          },
-          "choices": ["幸福", "背中", "お守り"],
-          "answer": 0,
-          "key": "one-81-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["guuzen"],
-          "jp": "偶然",
-          "choices": [
-            {
-              "id": "kebetulan",
-              "en": "by chance"
-            },
-            {
-              "id": "punggung",
-              "en": "back"
-            },
-            {
-              "id": "kebahagiaan",
-              "en": "happiness"
-            }
-          ],
-          "answer": 0,
-          "key": "one-82-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["atsutajinguu", "kokoro", "inorimashita"],
-          "trains": "wo-komete",
-          "meaning": {
-            "id": "Saya berdoa sepenuh hati di Kuil Atsuta.",
-            "en": "I prayed with all my heart at Atsuta Shrine."
-          },
-          "tokens": ["あつたじんぐう", "で", "心", "をこめて", "いのりました"],
-          "distractors": ["幸福"],
-          "key": "one-66-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["atsutajinguu"],
-          "jp": "あつたじんぐう",
-          "choices": [
-            {
-              "id": "Kuil Atsuta",
-              "en": "Atsuta Shrine"
-            },
-            {
-              "id": "punggung",
-              "en": "back"
-            },
-            {
-              "id": "jimat",
-              "en": "good-luck charm"
-            }
-          ],
-          "answer": 0,
-          "key": "one-80-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that", "guuzen"],
-          "trains": "ni-suginai",
-          "meaning": {
-            "id": "Itu cuma kebetulan.",
-            "en": "That's just a coincidence."
-          },
-          "tokens": ["それ", "は", "偶然", "にすぎません"],
-          "distractors": ["お守り"],
-          "key": "one-68-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["omamori"],
-          "jp": "お守り",
-          "choices": [
-            {
-              "id": "jimat",
-              "en": "good-luck charm"
-            },
-            {
-              "id": "punggung",
-              "en": "back"
-            },
-            {
-              "id": "sekuat tenaga",
-              "en": "with all one's might"
-            }
-          ],
-          "answer": 0,
-          "key": "one-87-l02"
+          "tokens": ["君", "に", "会った", "ときは、どんなに", "うれしかった", "ことか"],
+          "distractors": ["いのりました"],
+          "key": "one-31-l06"
         },
         {
           "kind": "drill",
@@ -667,7 +475,111 @@
               "en": "happiness"
             }
           ],
-          "key": "one-67-l06j"
+          "key": "one-32-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["seiippai"],
+          "meaning": {
+            "id": "sekuat tenaga",
+            "en": "with all one's might"
+          },
+          "choices": ["精一杯", "幸福", "お守り"],
+          "answer": 0,
+          "key": "one-30-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["that", "uwasa"],
+          "trains": "ni-suginai",
+          "meaning": {
+            "id": "Itu cuma gosip.",
+            "en": "That's only a rumor."
+          },
+          "tokens": ["それ", "は", "うわさ", "にすぎません"],
+          "distractors": ["望む"],
+          "key": "one-33-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["koufuku"],
+          "meaning": {
+            "id": "kebahagiaan",
+            "en": "happiness"
+          },
+          "choices": ["幸福", "精一杯", "自由"],
+          "answer": 0,
+          "key": "one-44-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["inochi", "taisetsu"],
+          "trains": "koto-ka",
+          "jp": "命は、なんと大切なことか",
+          "meaning": {
+            "id": "Betapa berharganya nyawa.",
+            "en": "How precious life is."
+          },
+          "decoys": [
+            {
+              "id": "jimat",
+              "en": "good-luck charm"
+            }
+          ],
+          "key": "one-34-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["senaka"],
+          "jp": "背中",
+          "choices": [
+            {
+              "id": "punggung",
+              "en": "back"
+            },
+            {
+              "id": "bantuan, pertolongan",
+              "en": "aid, assistance"
+            },
+            {
+              "id": "kebahagiaan",
+              "en": "happiness"
+            }
+          ],
+          "answer": 0,
+          "key": "one-57-l03"
+        },
+        {
+          "key": "one-61-l05",
+          "kind": "match",
+          "words": ["arawasu", "inorimashita", "omamori", "nozomu"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["enjo"],
+          "jp": "えんじょ",
+          "choices": [
+            {
+              "id": "bantuan, pertolongan",
+              "en": "aid, assistance"
+            },
+            {
+              "id": "punggung",
+              "en": "back"
+            },
+            {
+              "id": "keseluruhan",
+              "en": "the whole"
+            }
+          ],
+          "answer": 0,
+          "key": "one-59-l03"
         },
         {
           "kind": "drill",
@@ -677,13 +589,116 @@
             "id": "Kuil Atsuta",
             "en": "Atsuta Shrine"
           },
-          "choices": ["あつたじんぐう", "背中", "お守り"],
+          "choices": ["あつたじんぐう", "えんじょ", "幸福"],
           "answer": 0,
-          "key": "one-86-l04"
+          "key": "one-77-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L06",
+          "words": ["self", "student"],
+          "trains": "ni-suginai",
+          "meaning": {
+            "id": "Saya cuma mahasiswa.",
+            "en": "I'm just a student."
+          },
+          "tokens": ["私", "は", "学生", "にすぎません"],
+          "distractors": ["幸福"],
+          "key": "one-62-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["musuko"],
+          "jp": "息子",
+          "choices": [
+            {
+              "id": "anak laki-laki",
+              "en": "son"
+            },
+            {
+              "id": "bantuan, pertolongan",
+              "en": "aid, assistance"
+            },
+            {
+              "id": "kebebasan",
+              "en": "freedom"
+            }
+          ],
+          "answer": 0,
+          "key": "one-78-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["that", "guuzen"],
+          "trains": "ni-suginai",
+          "jp": "それは偶然にすぎません",
+          "meaning": {
+            "id": "Itu cuma kebetulan.",
+            "en": "That's just a coincidence."
+          },
+          "decoys": [
+            {
+              "id": "jimat",
+              "en": "good-luck charm"
+            }
+          ],
+          "key": "one-63-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["senaka"],
+          "meaning": {
+            "id": "punggung",
+            "en": "back"
+          },
+          "choices": ["背中", "えんじょ", "幸福"],
+          "answer": 0,
+          "key": "one-58-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["inochi", "taisetsu"],
+          "trains": "koto-ka",
+          "meaning": {
+            "id": "Betapa berharganya nyawa.",
+            "en": "How precious life is."
+          },
+          "tokens": ["命", "は、なんと", "大切", "なことか"],
+          "distractors": ["いのりました"],
+          "key": "one-64-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["enjo"],
+          "meaning": {
+            "id": "bantuan, pertolongan",
+            "en": "aid, assistance"
+          },
+          "choices": ["えんじょ", "背中", "全体"],
+          "answer": 0,
+          "key": "one-60-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["that", "guuzen"],
+          "trains": "ni-suginai",
+          "meaning": {
+            "id": "Itu cuma kebetulan.",
+            "en": "That's just a coincidence."
+          },
+          "tokens": ["それ", "は", "偶然", "にすぎません"],
+          "distractors": ["いのりました"],
+          "key": "one-65-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["seiippai"],
           "jp": "精一杯",
           "choices": [
@@ -692,42 +707,23 @@
               "en": "with all one's might"
             },
             {
-              "id": "punggung",
-              "en": "back"
+              "id": "bantuan, pertolongan",
+              "en": "aid, assistance"
             },
             {
-              "id": "kebahagiaan",
-              "en": "happiness"
+              "id": "punggung",
+              "en": "back"
             }
           ],
           "answer": 0,
-          "key": "one-85-l03"
+          "key": "one-83-l02"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["omamori", "inorimashita", "nozomu"]
-            }
-          ],
-          "exercises": [
-            "one-01-l03",
-            "one-03-l05",
-            "one-13-l02",
-            "one-12-l03",
-            "one-02-l04",
-            "one-06-l09",
-            "one-18-l02",
-            "one-11-l09",
-            "one-07-l03",
-            "one-15-l06"
-          ]
-        },
-        {
-          "cards": [
-            {
-              "words": ["koufuku", "seiippai"]
+              "words": ["inorimashita", "omamori"]
             },
             {
               "pattern": "wo-komete",
@@ -748,11 +744,11 @@
                 },
                 {
                   "pattern": "wo-komete",
-                  "words": ["family", "koufuku", "nozomu", "kokoro", "omamori", "buy-mashita"],
-                  "jp": "かぞくの幸福を望む心をこめてお守りを買いました",
+                  "words": ["kokoro", "family", "letter", "write-masu"],
+                  "jp": "心をこめてかぞくに手紙を書きます",
                   "meaning": {
-                    "id": "Aku beli jimat sambil berharap keluarga bahagia.",
-                    "en": "I bought a charm, wishing my family happiness."
+                    "id": "Saya menulis surat sepenuh hati untuk keluarga.",
+                    "en": "I write a letter to my family with all my heart."
                   }
                 }
               ],
@@ -763,37 +759,57 @@
             }
           ],
           "exercises": [
-            "one-39-l03",
-            "one-41-l02",
-            "one-58-l04",
+            "one-02-l02",
+            "one-04-l04",
+            "one-05-l05",
+            "one-18-l03",
             "s3-write-1",
-            "one-45-l06",
-            "one-42-l04",
+            "one-07-l09",
+            "one-03-l04",
             "s3-write-2",
-            "one-47-l06",
-            "one-60-l04",
-            "one-40-l06"
+            "one-12-l09",
+            "one-01-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["senaka"]
+              "words": ["nozomu", "koufuku", "seiippai"]
             }
           ],
           "exercises": [
-            "one-65-l03",
+            "one-28-l02",
+            "one-29-l03",
             "s3-match-1",
-            "one-81-l04",
-            "one-82-l02",
+            "one-46-l04",
+            "one-31-l06",
             "s3-write-3",
-            "one-66-l06",
-            "one-80-l03",
-            "one-68-l06",
-            "one-87-l02",
-            "one-67-l06j",
-            "one-86-l04",
-            "one-85-l03"
+            "one-32-l06j",
+            "one-30-l04",
+            "one-33-l06",
+            "one-44-l04",
+            "one-34-l06j"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["senaka", "arawasu", "enjo"]
+            }
+          ],
+          "exercises": [
+            "one-57-l03",
+            "one-61-l05",
+            "one-59-l03",
+            "one-77-l04",
+            "one-62-l06",
+            "one-78-l02",
+            "one-63-l06j",
+            "one-58-l04",
+            "one-64-l06",
+            "one-60-l04",
+            "one-65-l06",
+            "one-83-l02"
           ]
         }
       ]
@@ -807,6 +823,12 @@
       "cards": [
         {
           "words": ["fubuki", "hashirimasu"]
+        },
+        {
+          "words": ["chikyuu", "osen", "iryou"]
+        },
+        {
+          "words": ["fukushi"]
         },
         {
           "pattern": "ni-kawatte",
@@ -883,217 +905,13 @@
           "words": ["fubuki", "train", "bus", "hashirimasu"]
         },
         {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["fubuki"],
-          "jp": "吹雪",
-          "choices": [
-            {
-              "id": "badai salju",
-              "en": "snowstorm"
-            },
-            {
-              "id": "punggung",
-              "en": "back"
-            },
-            {
-              "id": "kebahagiaan",
-              "en": "happiness"
-            }
-          ],
-          "answer": 0,
-          "key": "two-113-l03"
-        },
-        {
-          "key": "two-115-l05",
+          "key": "s1-match-1",
           "kind": "match",
-          "words": ["hashirimasu", "omamori", "inorimashita", "nozomu"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["koufuku"],
-          "jp": "幸福",
-          "choices": [
-            {
-              "id": "kebahagiaan",
-              "en": "happiness"
-            },
-            {
-              "id": "badai salju",
-              "en": "snowstorm"
-            },
-            {
-              "id": "sekuat tenaga",
-              "en": "with all one's might"
-            }
-          ],
-          "answer": 0,
-          "key": "two-124-l02"
+          "words": ["fubuki", "hashirimasu", "chikyuu", "osen", "iryou", "fukushi"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["inochi"],
-          "jp": "命",
-          "choices": [
-            {
-              "id": "nyawa",
-              "en": "life"
-            },
-            {
-              "id": "badai salju",
-              "en": "snowstorm"
-            },
-            {
-              "id": "kebetulan",
-              "en": "by chance"
-            }
-          ],
-          "answer": 0,
-          "key": "two-119-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["fubuki"],
-          "meaning": {
-            "id": "badai salju",
-            "en": "snowstorm"
-          },
-          "choices": ["吹雪", "背中", "幸福"],
-          "answer": 0,
-          "key": "two-114-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["inochi", "taisetsu"],
-          "trains": "koto-ka",
-          "meaning": {
-            "id": "Betapa berharganya nyawa.",
-            "en": "How precious life is."
-          },
-          "tokens": ["命", "は、なんと", "大切", "なことか"],
-          "distractors": ["吹雪"],
-          "key": "two-126-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["guuzen"],
-          "jp": "偶然",
-          "choices": [
-            {
-              "id": "kebetulan",
-              "en": "by chance"
-            },
-            {
-              "id": "badai salju",
-              "en": "snowstorm"
-            },
-            {
-              "id": "sekuat tenaga",
-              "en": "with all one's might"
-            }
-          ],
-          "answer": 0,
-          "key": "two-123-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shachihoko", "castle", "top", "fish"],
-          "trains": "to-iu-no-wa",
-          "meaning": {
-            "id": "Shachihoko itu ikan yang ada di atas kastil.",
-            "en": "A shachihoko is the fish on top of a castle."
-          },
-          "tokens": ["しゃちほこ", "というのは", "お城", "の", "上", "にある", "魚", "です"],
-          "distractors": ["吹雪"],
-          "key": "two-130-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["father", "self", "aisatsu"],
-          "trains": "ni-kawatte",
-          "meaning": {
-            "id": "Saya memberi sambutan menggantikan ayah.",
-            "en": "I give the greeting in place of my father."
-          },
-          "tokens": ["父にかわって", "私", "が", "あいさつ", "します"],
-          "distractors": ["望む"],
-          "key": "two-139-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["senaka"],
-          "meaning": {
-            "id": "punggung",
-            "en": "back"
-          },
-          "choices": ["背中", "吹雪", "幸福"],
-          "answer": 0,
-          "key": "two-152-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["boss", "self", "happyou"],
-          "trains": "ni-kawatte",
-          "meaning": {
-            "id": "Saya presentasi menggantikan bos.",
-            "en": "I present in place of the boss."
-          },
-          "tokens": ["社長", "にかわって", "私", "が", "発表", "します"],
-          "distractors": ["望む"],
-          "key": "two-141-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["mokuzou"],
-          "jp": "木造",
-          "choices": [
-            {
-              "id": "bangunan kayu",
-              "en": "wooden (building)"
-            },
-            {
-              "id": "badai salju",
-              "en": "snowstorm"
-            },
-            {
-              "id": "punggung",
-              "en": "back"
-            }
-          ],
-          "answer": 0,
-          "key": "two-174-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["father", "self", "aisatsu"],
-          "trains": "ni-kawatte",
-          "jp": "父にかわって私があいさつします",
-          "meaning": {
-            "id": "Saya memberi sambutan menggantikan ayah.",
-            "en": "I give the greeting in place of my father."
-          },
-          "decoys": [
-            {
-              "id": "kebahagiaan",
-              "en": "happiness"
-            }
-          ],
-          "key": "two-140-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["fubuki"],
           "jp": "吹雪",
           "choices": [
@@ -1102,161 +920,43 @@
               "en": "snowstorm"
             },
             {
-              "id": "punggung",
-              "en": "back"
+              "id": "bantuan, pertolongan",
+              "en": "aid, assistance"
             },
             {
-              "id": "kebahagiaan",
-              "en": "happiness"
+              "id": "sekuat tenaga",
+              "en": "with all one's might"
             }
           ],
           "answer": 0,
-          "key": "two-176-l02"
+          "key": "two-103-l03"
         },
         {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["inochi"],
-          "meaning": {
-            "id": "nyawa",
-            "en": "life"
-          },
-          "choices": ["命", "吹雪", "偶然"],
-          "answer": 0,
-          "key": "two-154-l04"
+          "key": "two-105-l05",
+          "kind": "match",
+          "words": ["hashirimasu", "inorimashita", "omamori", "nozomu"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["bushou"],
-          "jp": "ぶしょう",
+          "words": ["omamori"],
+          "jp": "お守り",
           "choices": [
             {
-              "id": "panglima samurai",
-              "en": "samurai general"
+              "id": "jimat",
+              "en": "good-luck charm"
             },
             {
               "id": "badai salju",
               "en": "snowstorm"
             },
             {
-              "id": "kebahagiaan",
-              "en": "happiness"
+              "id": "bantuan, pertolongan",
+              "en": "aid, assistance"
             }
           ],
           "answer": 0,
-          "key": "two-179-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["guuzen"],
-          "meaning": {
-            "id": "kebetulan",
-            "en": "by chance"
-          },
-          "choices": ["偶然", "吹雪", "精一杯"],
-          "answer": 0,
-          "key": "two-156-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["fubuki"],
-          "jp": "吹雪",
-          "choices": ["吹雪", "背中", "幸福"],
-          "answer": 0,
-          "key": "two-177-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["mokuzou"],
-          "meaning": {
-            "id": "bangunan kayu",
-            "en": "wooden (building)"
-          },
-          "choices": ["木造", "吹雪", "背中"],
-          "answer": 0,
-          "key": "two-158-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["mokuzou", "tree", "make-ta", "building"],
-          "trains": "to-iu-no-wa",
-          "meaning": {
-            "id": "Mokuzou itu bangunan yang dibuat dari kayu.",
-            "en": "Mokuzou means a building made of wood."
-          },
-          "tokens": ["木造", "というのは", "木", "で", "作った", "建物", "のことです"],
-          "distractors": ["吹雪"],
-          "key": "two-180-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tango"],
-          "jp": "単語",
-          "choices": [
-            {
-              "id": "kosakata",
-              "en": "vocabulary word"
-            },
-            {
-              "id": "badai salju",
-              "en": "snowstorm"
-            },
-            {
-              "id": "punggung",
-              "en": "back"
-            }
-          ],
-          "answer": 0,
-          "key": "two-193-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["boss", "self", "happyou"],
-          "trains": "ni-kawatte",
-          "jp": "社長にかわって私が発表します",
-          "meaning": {
-            "id": "Saya presentasi menggantikan bos.",
-            "en": "I present in place of the boss."
-          },
-          "decoys": [
-            {
-              "id": "kebahagiaan",
-              "en": "happiness"
-            }
-          ],
-          "key": "two-181-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bushou"],
-          "meaning": {
-            "id": "panglima samurai",
-            "en": "samurai general"
-          },
-          "choices": ["ぶしょう", "吹雪", "幸福"],
-          "answer": 0,
-          "key": "two-194-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nagoya", "shachihoko"],
-          "trains": "to-ieba",
-          "meaning": {
-            "id": "Kalau ngomong Nagoya, ya shachihoko.",
-            "en": "Speaking of Nagoya, it has to be shachihoko."
-          },
-          "tokens": ["名古屋", "といえば", "しゃちほこ", "です"],
-          "distractors": ["いのりました"],
-          "key": "two-182-l06"
+          "key": "two-106-l03"
         },
         {
           "kind": "drill",
@@ -1273,74 +973,34 @@
               "en": "snowstorm"
             },
             {
-              "id": "kebahagiaan",
-              "en": "happiness"
+              "id": "sekuat tenaga",
+              "en": "with all one's might"
             }
           ],
           "answer": 0,
-          "key": "two-195-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["family", "koufuku", "nozomu", "kokoro", "omamori", "buy-mashita"],
-          "trains": "wo-komete",
-          "jp": "かぞくの幸福を望む心をこめてお守りを買いました",
-          "meaning": {
-            "id": "Aku beli jimat sambil berharap keluarga bahagia.",
-            "en": "I bought a charm, wishing my family happiness."
-          },
-          "decoys": [
-            {
-              "id": "cita-cita",
-              "en": "dream for the future"
-            }
-          ],
-          "key": "two-183-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["meieki"],
-          "jp": "名駅",
-          "choices": [
-            {
-              "id": "Meieki (Stasiun Nagoya)",
-              "en": "Meieki (Nagoya Station)"
-            },
-            {
-              "id": "badai salju",
-              "en": "snowstorm"
-            },
-            {
-              "id": "jimat",
-              "en": "good-luck charm"
-            }
-          ],
-          "answer": 0,
-          "key": "two-197-l03"
+          "key": "two-115-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tango"],
+          "words": ["fubuki"],
           "meaning": {
-            "id": "kosakata",
-            "en": "vocabulary word"
+            "id": "badai salju",
+            "en": "snowstorm"
           },
-          "choices": ["単語", "吹雪", "背中"],
+          "choices": ["吹雪", "えんじょ", "精一杯"],
           "answer": 0,
-          "key": "two-198-l04"
+          "key": "two-104-l04"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["mokuzou"],
-          "jp": "木造",
+          "type": "L03",
+          "words": ["koufuku"],
+          "jp": "幸福",
           "choices": [
             {
-              "id": "bangunan kayu",
-              "en": "wooden (building)"
+              "id": "kebahagiaan",
+              "en": "happiness"
             },
             {
               "id": "badai salju",
@@ -1352,21 +1012,21 @@
             }
           ],
           "answer": 0,
-          "key": "two-199-l02"
+          "key": "two-110-l03"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ishi"],
-          "jp": "石",
+          "words": ["chikyuu"],
+          "jp": "地球",
           "choices": [
             {
-              "id": "batu",
-              "en": "stone"
+              "id": "bumi",
+              "en": "the Earth"
             },
             {
-              "id": "badai salju",
-              "en": "snowstorm"
+              "id": "pelayanan medis",
+              "en": "medical care"
             },
             {
               "id": "sekuat tenaga",
@@ -1374,19 +1034,350 @@
             }
           ],
           "answer": 0,
-          "key": "two-201-l03"
+          "key": "two-127-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["osen"],
+          "jp": "おせん",
+          "choices": [
+            {
+              "id": "polusi, pencemaran",
+              "en": "pollution"
+            },
+            {
+              "id": "pelayanan medis",
+              "en": "medical care"
+            },
+            {
+              "id": "badai salju",
+              "en": "snowstorm"
+            }
+          ],
+          "answer": 0,
+          "key": "two-129-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["iryou"],
+          "jp": "いりょう",
+          "choices": [
+            {
+              "id": "pelayanan medis",
+              "en": "medical care"
+            },
+            {
+              "id": "polusi, pencemaran",
+              "en": "pollution"
+            },
+            {
+              "id": "punggung",
+              "en": "back"
+            }
+          ],
+          "answer": 0,
+          "key": "two-131-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["meieki"],
+          "words": ["inochi"],
           "meaning": {
-            "id": "Meieki (Stasiun Nagoya)",
-            "en": "Meieki (Nagoya Station)"
+            "id": "nyawa",
+            "en": "life"
           },
-          "choices": ["名駅", "吹雪", "お守り"],
+          "choices": ["命", "いりょう", "背中"],
           "answer": 0,
-          "key": "two-202-l04"
+          "key": "two-146-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["father", "self", "aisatsu"],
+          "trains": "ni-kawatte",
+          "meaning": {
+            "id": "Saya memberi sambutan menggantikan ayah.",
+            "en": "I give the greeting in place of my father."
+          },
+          "tokens": ["父にかわって", "私", "が", "あいさつ", "します"],
+          "distractors": ["いりょう"],
+          "key": "two-133-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["chikyuu"],
+          "meaning": {
+            "id": "bumi",
+            "en": "the Earth"
+          },
+          "choices": ["地球", "いりょう", "精一杯"],
+          "answer": 0,
+          "key": "two-128-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["boss", "self", "happyou"],
+          "trains": "ni-kawatte",
+          "meaning": {
+            "id": "Saya presentasi menggantikan bos.",
+            "en": "I present in place of the boss."
+          },
+          "tokens": ["社長", "にかわって", "私", "が", "発表", "します"],
+          "distractors": ["いりょう"],
+          "key": "two-135-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["osen"],
+          "meaning": {
+            "id": "polusi, pencemaran",
+            "en": "pollution"
+          },
+          "choices": ["おせん", "いりょう", "吹雪"],
+          "answer": 0,
+          "key": "two-130-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["father", "self", "aisatsu"],
+          "trains": "ni-kawatte",
+          "jp": "父にかわって私があいさつします",
+          "meaning": {
+            "id": "Saya memberi sambutan menggantikan ayah.",
+            "en": "I give the greeting in place of my father."
+          },
+          "decoys": [
+            {
+              "id": "pelayanan medis",
+              "en": "medical care"
+            }
+          ],
+          "key": "two-134-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["iryou"],
+          "meaning": {
+            "id": "pelayanan medis",
+            "en": "medical care"
+          },
+          "choices": ["いりょう", "おせん", "背中"],
+          "answer": 0,
+          "key": "two-132-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["boss", "self", "happyou"],
+          "trains": "ni-kawatte",
+          "jp": "社長にかわって私が発表します",
+          "meaning": {
+            "id": "Saya presentasi menggantikan bos.",
+            "en": "I present in place of the boss."
+          },
+          "decoys": [
+            {
+              "id": "pelayanan medis",
+              "en": "medical care"
+            }
+          ],
+          "key": "two-136-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["fukushi"],
+          "jp": "ふくし",
+          "choices": [
+            {
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
+            },
+            {
+              "id": "pelayanan medis",
+              "en": "medical care"
+            },
+            {
+              "id": "badai salju",
+              "en": "snowstorm"
+            }
+          ],
+          "answer": 0,
+          "key": "two-157-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["atsutajinguu"],
+          "jp": "あつたじんぐう",
+          "choices": [
+            {
+              "id": "Kuil Atsuta",
+              "en": "Atsuta Shrine"
+            },
+            {
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
+            },
+            {
+              "id": "bumi",
+              "en": "the Earth"
+            }
+          ],
+          "answer": 0,
+          "key": "two-174-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["guuzen"],
+          "meaning": {
+            "id": "kebetulan",
+            "en": "by chance"
+          },
+          "choices": ["偶然", "ふくし", "おせん"],
+          "answer": 0,
+          "key": "two-178-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nagoya", "shachihoko"],
+          "trains": "to-ieba",
+          "meaning": {
+            "id": "Kalau ngomong Nagoya, ya shachihoko.",
+            "en": "Speaking of Nagoya, it has to be shachihoko."
+          },
+          "tokens": ["名古屋", "といえば", "しゃちほこ", "です"],
+          "distractors": ["おせん"],
+          "key": "two-158-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["musuko"],
+          "jp": "息子",
+          "choices": [
+            {
+              "id": "anak laki-laki",
+              "en": "son"
+            },
+            {
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
+            },
+            {
+              "id": "bantuan, pertolongan",
+              "en": "aid, assistance"
+            }
+          ],
+          "answer": 0,
+          "key": "two-172-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nagoyajou", "ookina", "ishi", "mon-gate", "famous"],
+          "trains": "to-ieba",
+          "meaning": {
+            "id": "Kalau soal Kastil Nagoya, batu besar dan gerbangnya terkenal.",
+            "en": "Speaking of Nagoya Castle, its huge stones and gate are famous."
+          },
+          "tokens": ["名古屋城", "といえば、", "大きな", "石", "と", "門", "が", "有名", "です"],
+          "distractors": ["地球"],
+          "alternatives": [
+            ["名古屋城", "といえば、", "門", "が", "大きな", "石", "と", "有名", "です"]
+          ],
+          "key": "two-159-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["fukushi"],
+          "meaning": {
+            "id": "kesejahteraan sosial",
+            "en": "welfare"
+          },
+          "choices": ["ふくし", "いりょう", "吹雪"],
+          "answer": 0,
+          "key": "two-173-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bushou", "mukashi", "person"],
+          "trains": "to-iu-no-wa",
+          "meaning": {
+            "id": "Bushou itu orang yang bertarung di zaman dulu.",
+            "en": "A bushou is someone who fought long ago."
+          },
+          "tokens": ["ぶしょう", "というのは", "昔", "たたかった", "人", "のことです"],
+          "distractors": ["ふくし"],
+          "key": "two-160-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["fubuki"],
+          "jp": "吹雪",
+          "choices": [
+            {
+              "id": "badai salju",
+              "en": "snowstorm"
+            },
+            {
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
+            },
+            {
+              "id": "polusi, pencemaran",
+              "en": "pollution"
+            }
+          ],
+          "answer": 0,
+          "key": "two-179-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["aichiken", "tatoeba", "car", "company", "famous"],
+          "trains": "to-ieba",
+          "meaning": {
+            "id": "Kalau soal Aichi, misalnya perusahaan mobilnya terkenal.",
+            "en": "Speaking of Aichi, its car companies are famous, for example."
+          },
+          "tokens": ["愛知県", "といえば、", "例えば", "車", "の", "会社", "が", "有名", "です"],
+          "distractors": ["いりょう"],
+          "key": "two-161-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["osen"],
+          "jp": "おせん",
+          "choices": [
+            {
+              "id": "polusi, pencemaran",
+              "en": "pollution"
+            },
+            {
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
+            },
+            {
+              "id": "bumi",
+              "en": "the Earth"
+            }
+          ],
+          "answer": 0,
+          "key": "two-177-l03"
         }
       ],
       "sessions": [
@@ -1429,50 +1420,56 @@
             }
           ],
           "exercises": [
-            "two-113-l03",
-            "two-115-l05",
-            "two-124-l02",
-            "two-119-l03",
+            "two-103-l03",
+            "two-105-l05",
+            "two-106-l03",
+            "two-115-l02",
             "s1-write-1",
-            "two-114-l04",
-            "two-126-l06",
+            "two-104-l04",
             "s1-write-2",
-            "two-123-l03",
-            "two-130-l06"
+            "two-110-l03"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["chikyuu", "osen", "iryou"]
+            }
+          ],
           "exercises": [
+            "two-127-l03",
+            "two-129-l02",
+            "two-131-l03",
+            "two-146-l04",
             "s1-write-3",
-            "two-139-l06",
-            "two-152-l04",
-            "two-141-l06",
-            "two-174-l03",
-            "two-140-l06j",
-            "two-176-l02",
-            "two-154-l04",
-            "two-179-l03",
-            "two-156-l04",
-            "two-177-l02j",
-            "two-158-l04"
+            "two-133-l06",
+            "two-128-l04",
+            "two-135-l06",
+            "two-130-l04",
+            "two-134-l06j",
+            "two-132-l04",
+            "two-136-l06j"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["fukushi"]
+            }
+          ],
           "exercises": [
-            "two-180-l06",
-            "two-193-l03",
-            "two-181-l06j",
-            "two-194-l04",
-            "two-182-l06",
-            "two-195-l02",
-            "two-183-l06j",
-            "two-197-l03",
-            "two-198-l04",
-            "two-199-l02",
-            "two-201-l03",
-            "two-202-l04"
+            "two-157-l03",
+            "s1-match-1",
+            "two-174-l02",
+            "two-178-l04",
+            "two-158-l06",
+            "two-172-l03",
+            "two-159-l06",
+            "two-173-l04",
+            "two-160-l06",
+            "two-179-l02",
+            "two-161-l06",
+            "two-177-l03"
           ]
         }
       ]
@@ -1570,91 +1567,16 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["bushou"],
-          "jp": "ぶしょう",
+          "words": ["enjo"],
+          "jp": "えんじょ",
           "choices": [
             {
-              "id": "panglima samurai",
-              "en": "samurai general"
+              "id": "bantuan, pertolongan",
+              "en": "aid, assistance"
             },
             {
-              "id": "badai salju",
-              "en": "snowstorm"
-            },
-            {
-              "id": "kebahagiaan",
-              "en": "happiness"
-            }
-          ],
-          "answer": 0,
-          "key": "three-239-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ishi"],
-          "meaning": {
-            "id": "batu",
-            "en": "stone"
-          },
-          "choices": ["石", "吹雪", "精一杯"],
-          "answer": 0,
-          "key": "three-254-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nagoyajou", "ookina", "ishi", "mon-gate", "famous"],
-          "trains": "to-ieba",
-          "meaning": {
-            "id": "Kalau soal Kastil Nagoya, batu besar dan gerbangnya terkenal.",
-            "en": "Speaking of Nagoya Castle, its huge stones and gate are famous."
-          },
-          "tokens": ["名古屋城", "といえば、", "大きな", "石", "と", "門", "が", "有名", "です"],
-          "distractors": ["望む"],
-          "alternatives": [
-            ["名古屋城", "といえば、", "門", "が", "大きな", "石", "と", "有名", "です"]
-          ],
-          "key": "three-237-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bushou", "mukashi", "tatakau", "person"],
-          "trains": "to-iu-no-wa",
-          "meaning": {
-            "id": "Bushou itu orang yang dulu bertarung memimpin pasukan.",
-            "en": "A bushou is someone who fought long ago."
-          },
-          "tokens": ["ぶしょう", "というのは", "昔", "戦う", "人", "のことです"],
-          "distractors": ["精一杯"],
-          "key": "three-240-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["mon-gate"],
-          "meaning": {
-            "id": "gerbang",
-            "en": "gate"
-          },
-          "choices": ["門", "吹雪", "お守り"],
-          "answer": 0,
-          "key": "three-269-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tango"],
-          "jp": "単語",
-          "choices": [
-            {
-              "id": "kosakata",
-              "en": "vocabulary word"
-            },
-            {
-              "id": "badai salju",
-              "en": "snowstorm"
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
             },
             {
               "id": "punggung",
@@ -1662,151 +1584,45 @@
             }
           ],
           "answer": 0,
-          "key": "three-291-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["aichiken", "tatoeba", "car", "company", "famous"],
-          "trains": "to-ieba",
-          "meaning": {
-            "id": "Kalau soal Aichi, misalnya perusahaan mobilnya terkenal.",
-            "en": "Speaking of Aichi, its car companies are famous, for example."
-          },
-          "tokens": ["愛知県", "といえば、", "例えば", "車", "の", "会社", "が", "有名", "です"],
-          "distractors": ["精一杯"],
-          "key": "three-256-l06"
+          "key": "three-211-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tatoeba"],
+          "words": ["ichibu"],
           "meaning": {
-            "id": "misalnya",
-            "en": "for example"
+            "id": "sebagian",
+            "en": "a part"
           },
-          "choices": ["例えば", "吹雪", "背中"],
+          "choices": ["一部", "ふくし", "地球"],
           "answer": 0,
-          "key": "three-271-l04"
+          "key": "three-226-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["atsutajinguu", "morning-t", "quiet"],
-          "trains": "koto-ka",
-          "jp": "あつたじんぐうの朝は、なんと静かなことか",
+          "type": "L04",
+          "words": ["zentai"],
           "meaning": {
-            "id": "Betapa tenangnya pagi di Kuil Atsuta.",
-            "en": "How quiet mornings at Atsuta Shrine are."
+            "id": "keseluruhan",
+            "en": "the whole"
           },
-          "decoys": [
-            {
-              "id": "jimat",
-              "en": "good-luck charm"
-            }
-          ],
-          "key": "three-257-l06j"
+          "choices": ["全体", "ふくし", "えんじょ"],
+          "answer": 0,
+          "key": "three-241-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["omamori"],
-          "jp": "お守り",
-          "choices": ["お守り", "吹雪", "背中"],
-          "answer": 0,
-          "key": "three-292-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tango", "hitotsu", "word-n"],
-          "trains": "to-iu-no-wa",
-          "meaning": {
-            "id": "Tango itu maksudnya satu kata.",
-            "en": "A tango means a single word."
-          },
-          "tokens": ["単語", "というのは", "一つ", "の", "言葉", "のことです"],
-          "distractors": ["いのりました"],
-          "key": "three-258-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["chishiki"],
-          "meaning": {
-            "id": "pengetahuan",
-            "en": "knowledge"
-          },
-          "choices": ["知識", "吹雪", "背中"],
-          "answer": 0,
-          "key": "three-273-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that", "guuzen"],
-          "trains": "ni-suginai",
-          "jp": "それは偶然にすぎません",
-          "meaning": {
-            "id": "Itu cuma kebetulan.",
-            "en": "That's just a coincidence."
-          },
-          "decoys": [
-            {
-              "id": "jimat",
-              "en": "good-luck charm"
-            }
-          ],
-          "key": "three-259-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["mon-gate"],
-          "jp": "門",
+          "words": ["chikyuu"],
+          "jp": "地球",
           "choices": [
             {
-              "id": "gerbang",
-              "en": "gate"
+              "id": "bumi",
+              "en": "the Earth"
             },
             {
-              "id": "badai salju",
-              "en": "snowstorm"
-            },
-            {
-              "id": "jimat",
-              "en": "good-luck charm"
-            }
-          ],
-          "answer": 0,
-          "key": "three-289-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["isoideiru", "hi-day", "train", "okuremashita"],
-          "trains": "ni-kagitte",
-          "meaning": {
-            "id": "Justru di hari saya buru-buru, keretanya terlambat.",
-            "en": "Of all days, the train is late when I'm in a hurry."
-          },
-          "tokens": ["急いでいる", "ひ", "にかぎって", "電車", "が", "遅れました"],
-          "distractors": ["お守り"],
-          "key": "three-294-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tatoeba"],
-          "jp": "例えば",
-          "choices": [
-            {
-              "id": "misalnya",
-              "en": "for example"
-            },
-            {
-              "id": "badai salju",
-              "en": "snowstorm"
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
             },
             {
               "id": "punggung",
@@ -1814,73 +1630,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-307-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["inochi", "taisetsu"],
-          "trains": "koto-ka",
-          "jp": "命は、なんと大切なことか",
-          "meaning": {
-            "id": "Betapa berharganya nyawa.",
-            "en": "How precious life is."
-          },
-          "decoys": [
-            {
-              "id": "jimat",
-              "en": "good-luck charm"
-            }
-          ],
-          "key": "three-295-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["teido"],
-          "meaning": {
-            "id": "tingkat, kadar",
-            "en": "degree, extent"
-          },
-          "choices": ["程度", "吹雪", "偶然"],
-          "answer": 0,
-          "key": "three-308-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["umbrella", "wasureta", "hi-day", "rain", "fall-v"],
-          "trains": "ni-kagitte",
-          "meaning": {
-            "id": "Justru di hari saya lupa payung, hujan turun.",
-            "en": "Of all days, it rains when I forget my umbrella."
-          },
-          "tokens": ["かさ", "を", "忘れた", "ひ", "にかぎって", "雨", "が", "降る"],
-          "distractors": ["精一杯"],
-          "alternatives": [["忘れた", "ひ", "にかぎって", "雨", "が", "かさ", "を", "降る"]],
-          "key": "three-296-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["meieki"],
-          "jp": "名駅",
-          "choices": [
-            {
-              "id": "Meieki (Stasiun Nagoya)",
-              "en": "Meieki (Nagoya Station)"
-            },
-            {
-              "id": "badai salju",
-              "en": "snowstorm"
-            },
-            {
-              "id": "jimat",
-              "en": "good-luck charm"
-            }
-          ],
-          "answer": 0,
-          "key": "three-309-l02"
+          "key": "three-258-l02"
         },
         {
           "kind": "drill",
@@ -1902,97 +1652,308 @@
             "があります"
           ],
           "distractors": ["精一杯"],
-          "key": "three-297-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["chishiki"],
-          "jp": "知識",
-          "choices": [
-            {
-              "id": "pengetahuan",
-              "en": "knowledge"
-            },
-            {
-              "id": "badai salju",
-              "en": "snowstorm"
-            },
-            {
-              "id": "punggung",
-              "en": "back"
-            }
-          ],
-          "answer": 0,
-          "key": "three-311-l03"
+          "key": "three-228-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shachihoko"],
+          "words": ["jiyuu"],
           "meaning": {
-            "id": "shachihoko (hiasan ikan emas)",
-            "en": "shachihoko (golden fish ornament)"
+            "id": "kebebasan",
+            "en": "freedom"
           },
-          "choices": ["しゃちほこ", "吹雪", "精一杯"],
+          "choices": ["自由", "ふくし", "おせん"],
           "answer": 0,
-          "key": "three-312-l04"
+          "key": "three-243-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shachihoko", "nagoyajou", "other", "castle"],
+          "trains": "ni-kagirazu",
+          "meaning": {
+            "id": "Shachihoko bukan hanya ada di Kastil Nagoya, tapi juga di kastil lain.",
+            "en": "Shachihoko are not only on Nagoya Castle but on other castles too."
+          },
+          "tokens": [
+            "しゃちほこ",
+            "は",
+            "名古屋城",
+            "にかぎらず",
+            "他",
+            "の",
+            "お城",
+            "にもあります"
+          ],
+          "distractors": ["お守り"],
+          "key": "three-229-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tatoeba"],
-          "jp": "例えば",
-          "choices": [
-            {
-              "id": "misalnya",
-              "en": "for example"
-            },
-            {
-              "id": "badai salju",
-              "en": "snowstorm"
-            },
-            {
-              "id": "punggung",
-              "en": "back"
-            }
-          ],
+          "words": ["omamori"],
+          "jp": "お守り",
+          "choices": ["お守り", "ふくし", "いりょう"],
           "answer": 0,
-          "key": "three-313-l02"
+          "key": "three-259-l02j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["teido"],
-          "jp": "程度",
-          "choices": [
-            {
-              "id": "tingkat, kadar",
-              "en": "degree, extent"
-            },
-            {
-              "id": "badai salju",
-              "en": "snowstorm"
-            },
-            {
-              "id": "kebetulan",
-              "en": "by chance"
-            }
-          ],
-          "answer": 0,
-          "key": "three-315-l03"
+          "type": "L06",
+          "words": ["test-n", "hi-day", "neboushite"],
+          "trains": "ni-kagitte",
+          "meaning": {
+            "id": "Justru di hari ujian, saya kesiangan.",
+            "en": "Of all days, I oversleep on test day."
+          },
+          "tokens": ["テスト", "の", "ひ", "にかぎって", "ねぼうして", "しまいます"],
+          "distractors": ["いのりました"],
+          "key": "three-230-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nagoyajou"],
+          "words": ["mokuzou"],
           "meaning": {
-            "id": "Kastil Nagoya",
-            "en": "Nagoya Castle"
+            "id": "bangunan kayu",
+            "en": "wooden (building)"
           },
-          "choices": ["名古屋城", "吹雪", "お守り"],
+          "choices": ["木造", "ふくし", "いりょう"],
           "answer": 0,
-          "key": "three-316-l04"
+          "key": "three-245-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["child", "adult", "shachihoko", "like-na"],
+          "trains": "ni-kagirazu",
+          "meaning": {
+            "id": "Bukan hanya anak-anak, orang dewasa juga suka shachihoko.",
+            "en": "Not only kids but adults love shachihoko too."
+          },
+          "tokens": ["子供", "にかぎらず", "大人", "も", "しゃちほこ", "が", "好き", "です"],
+          "distractors": ["精一杯"],
+          "key": "three-231-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["atsutajinguu"],
+          "jp": "あつたじんぐう",
+          "choices": [
+            {
+              "id": "Kuil Atsuta",
+              "en": "Atsuta Shrine"
+            },
+            {
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
+            },
+            {
+              "id": "bumi",
+              "en": "the Earth"
+            }
+          ],
+          "answer": 0,
+          "key": "three-256-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["touchaku", "henkou", "yotei", "kawarimasu"],
+          "trains": "ni-tomonatte",
+          "meaning": {
+            "id": "Seiring perubahan jam tiba, rencananya berubah.",
+            "en": "With the change in arrival time, the plan changes."
+          },
+          "tokens": ["到着", "の", "変更", "にともなって、", "予定", "が", "変わります"],
+          "distractors": ["背中"],
+          "key": "three-266-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["inochi"],
+          "jp": "命",
+          "choices": [
+            {
+              "id": "nyawa",
+              "en": "life"
+            },
+            {
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
+            },
+            {
+              "id": "bantuan, pertolongan",
+              "en": "aid, assistance"
+            }
+          ],
+          "answer": 0,
+          "key": "three-279-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nagoya", "station", "kaihatsu", "ookiku", "naru-mashita"],
+          "trains": "ni-tomonatte",
+          "meaning": {
+            "id": "Seiring pembangunan, Stasiun Nagoya jadi besar.",
+            "en": "Nagoya Station grew bigger along with the development."
+          },
+          "tokens": ["名古屋", "の", "駅", "は", "開発", "にともなって", "大きく", "なりました"],
+          "distractors": ["望む"],
+          "key": "three-267-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["bushou"],
+          "meaning": {
+            "id": "panglima samurai",
+            "en": "samurai general"
+          },
+          "choices": ["ぶしょう", "ふくし", "地球"],
+          "answer": 0,
+          "key": "three-280-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nenrei", "ryoukin", "kawarimasu"],
+          "trains": "ni-oujite",
+          "meaning": {
+            "id": "Tarifnya berubah sesuai umur.",
+            "en": "The fare changes depending on age."
+          },
+          "tokens": ["ねんれい", "におうじて", "料金", "が", "変わります"],
+          "distractors": ["望む"],
+          "key": "three-268-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["iryou"],
+          "jp": "いりょう",
+          "choices": [
+            {
+              "id": "pelayanan medis",
+              "en": "medical care"
+            },
+            {
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
+            },
+            {
+              "id": "bantuan, pertolongan",
+              "en": "aid, assistance"
+            }
+          ],
+          "answer": 0,
+          "key": "three-281-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["reberu", "class-n", "erabu-v"],
+          "trains": "ni-oujite",
+          "meaning": {
+            "id": "Kamu bisa memilih kelas sesuai level.",
+            "en": "You can choose a class to match your level."
+          },
+          "tokens": ["レベル", "におうじて", "授業", "を", "選ぶ", "ことができます"],
+          "distractors": ["精一杯"],
+          "key": "three-269-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["guuzen"],
+          "jp": "偶然",
+          "choices": [
+            {
+              "id": "kebetulan",
+              "en": "by chance"
+            },
+            {
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
+            },
+            {
+              "id": "polusi, pencemaran",
+              "en": "pollution"
+            }
+          ],
+          "answer": 0,
+          "key": "three-283-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tango"],
+          "meaning": {
+            "id": "kosakata",
+            "en": "vocabulary word"
+          },
+          "choices": ["単語", "ふくし", "いりょう"],
+          "answer": 0,
+          "key": "three-284-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["fukushi"],
+          "jp": "ふくし",
+          "choices": [
+            {
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
+            },
+            {
+              "id": "pelayanan medis",
+              "en": "medical care"
+            },
+            {
+              "id": "badai salju",
+              "en": "snowstorm"
+            }
+          ],
+          "answer": 0,
+          "key": "three-285-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ichibu"],
+          "jp": "一部",
+          "choices": [
+            {
+              "id": "sebagian",
+              "en": "a part"
+            },
+            {
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
+            },
+            {
+              "id": "bumi",
+              "en": "the Earth"
+            }
+          ],
+          "answer": 0,
+          "key": "three-286-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["meieki"],
+          "meaning": {
+            "id": "Meieki (Stasiun Nagoya)",
+            "en": "Meieki (Nagoya Station)"
+          },
+          "choices": ["名駅", "ふくし", "吹雪"],
+          "answer": 0,
+          "key": "three-287-l04"
         }
       ],
       "sessions": [
@@ -2011,14 +1972,12 @@
           "exercises": [
             "s3-carrier-福",
             "s3-match-1-2",
-            "three-239-l02",
-            "three-254-l04",
+            "three-211-l02",
+            "three-226-l04",
             "s3-write-a",
             "s3-carrier-望",
-            "three-237-l06",
-            "s3-carrier-精",
             "s3-write-b",
-            "three-240-l06"
+            "s3-carrier-精"
           ]
         },
         {
@@ -2032,34 +1991,34 @@
           ],
           "exercises": [
             "s3-carrier-息",
-            "three-269-l04",
-            "three-291-l02",
+            "three-241-l04",
+            "three-258-l02",
             "s3-carrier-背",
-            "three-256-l06",
-            "three-271-l04",
-            "three-257-l06j",
-            "three-292-l02j",
-            "three-258-l06",
-            "three-273-l04",
-            "three-259-l06j",
-            "three-289-l03"
+            "three-228-l06",
+            "three-243-l04",
+            "three-229-l06",
+            "three-259-l02j",
+            "three-230-l06",
+            "three-245-l04",
+            "three-231-l06",
+            "three-256-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-294-l06",
-            "three-307-l03",
-            "three-295-l06j",
-            "three-308-l04",
-            "three-296-l06",
-            "three-309-l02",
-            "three-297-l06",
-            "three-311-l03",
-            "three-312-l04",
-            "three-313-l02",
-            "three-315-l03",
-            "three-316-l04"
+            "three-266-l06",
+            "three-279-l03",
+            "three-267-l06",
+            "three-280-l04",
+            "three-268-l06",
+            "three-281-l02",
+            "three-269-l06",
+            "three-283-l03",
+            "three-284-l04",
+            "three-285-l02",
+            "three-286-l03",
+            "three-287-l04"
           ]
         }
       ]
@@ -2072,92 +2031,6 @@
       },
       "cards": [],
       "exercises": [
-        {
-          "key": "s4-listen-mix",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "wo-komete",
-              "words": ["atsutajinguu", "kokoro", "inorimashita"],
-              "jp": "あつたじんぐうで心をこめていのりました",
-              "meaning": {
-                "id": "Saya berdoa sepenuh hati di Kuil Atsuta.",
-                "en": "I prayed with all my heart at Atsuta Shrine."
-              }
-            },
-            {
-              "pattern": "ni-kawatte",
-              "words": ["father", "self", "aisatsu"],
-              "jp": "父にかわって私があいさつします",
-              "meaning": {
-                "id": "Saya memberi sambutan menggantikan ayah.",
-                "en": "I give the greeting in place of my father."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "wo-komete",
-                "words": ["atsutajinguu", "kokoro", "inorimashita"],
-                "jp": "あつたじんぐうで心をこめていのりました",
-                "meaning": {
-                  "id": "Saya berdoa sepenuh hati di Kuil Atsuta.",
-                  "en": "I prayed with all my heart at Atsuta Shrine."
-                }
-              },
-              {
-                "pattern": "ni-kawatte",
-                "words": ["father", "self", "aisatsu"],
-                "jp": "父にかわって私があいさつします",
-                "meaning": {
-                  "id": "Saya memberi sambutan menggantikan ayah.",
-                  "en": "I give the greeting in place of my father."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wo-komete",
-                "words": ["family", "koufuku", "nozomu", "kokoro", "omamori", "buy-mashita"],
-                "jp": "かぞくの幸福を望む心をこめてお守りを買いました",
-                "meaning": {
-                  "id": "Aku beli jimat sambil berharap keluarga bahagia.",
-                  "en": "I bought a charm, wishing my family happiness."
-                }
-              },
-              {
-                "pattern": "ni-kawatte",
-                "words": ["father", "self", "aisatsu"],
-                "jp": "父にかわって私があいさつします",
-                "meaning": {
-                  "id": "Saya memberi sambutan menggantikan ayah.",
-                  "en": "I give the greeting in place of my father."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wo-komete",
-                "words": ["kokoro", "song", "sing-masu"],
-                "jp": "心をこめて歌を歌います",
-                "meaning": {
-                  "id": "Saya bernyanyi sepenuh hati.",
-                  "en": "I sing with all my heart."
-                }
-              },
-              {
-                "pattern": "wo-komete",
-                "words": ["atsutajinguu", "kokoro", "inorimashita"],
-                "jp": "あつたじんぐうで心をこめていのりました",
-                "meaning": {
-                  "id": "Saya berdoa sepenuh hati di Kuil Atsuta.",
-                  "en": "I prayed with all my heart at Atsuta Shrine."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "s4-write-a",
           "kind": "write",
@@ -2183,104 +2056,16 @@
           "words": ["father", "self", "aisatsu"]
         },
         {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ni-kawatte",
-              "words": ["boss", "self", "happyou"],
-              "jp": "社長にかわって私が発表します",
-              "meaning": {
-                "id": "Saya presentasi menggantikan bos.",
-                "en": "I present in place of the boss."
-              }
-            },
-            {
-              "pattern": "wo-komete",
-              "words": ["family", "koufuku", "nozomu", "kokoro", "omamori", "buy-mashita"],
-              "jp": "かぞくの幸福を望む心をこめてお守りを買いました",
-              "meaning": {
-                "id": "Aku beli jimat sambil berharap keluarga bahagia.",
-                "en": "I bought a charm, wishing my family happiness."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ni-kawatte",
-                "words": ["boss", "self", "happyou"],
-                "jp": "社長にかわって私が発表します",
-                "meaning": {
-                  "id": "Saya presentasi menggantikan bos.",
-                  "en": "I present in place of the boss."
-                }
-              },
-              {
-                "pattern": "wo-komete",
-                "words": ["family", "koufuku", "nozomu", "kokoro", "omamori", "buy-mashita"],
-                "jp": "かぞくの幸福を望む心をこめてお守りを買いました",
-                "meaning": {
-                  "id": "Aku beli jimat sambil berharap keluarga bahagia.",
-                  "en": "I bought a charm, wishing my family happiness."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-kawatte",
-                "words": ["father", "self", "aisatsu"],
-                "jp": "父にかわって私があいさつします",
-                "meaning": {
-                  "id": "Saya memberi sambutan menggantikan ayah.",
-                  "en": "I give the greeting in place of my father."
-                }
-              },
-              {
-                "pattern": "wo-komete",
-                "words": ["family", "koufuku", "nozomu", "kokoro", "omamori", "buy-mashita"],
-                "jp": "かぞくの幸福を望む心をこめてお守りを買いました",
-                "meaning": {
-                  "id": "Aku beli jimat sambil berharap keluarga bahagia.",
-                  "en": "I bought a charm, wishing my family happiness."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-kawatte",
-                "words": ["fubuki", "train", "bus", "hashirimasu"],
-                "jp": "吹雪のため、電車にかわってバスが走ります",
-                "meaning": {
-                  "id": "Karena badai salju, bus melaju menggantikan kereta.",
-                  "en": "Because of the snowstorm, buses run in place of trains."
-                }
-              },
-              {
-                "pattern": "ni-kawatte",
-                "words": ["boss", "self", "happyou"],
-                "jp": "社長にかわって私が発表します",
-                "meaning": {
-                  "id": "Saya presentasi menggantikan bos.",
-                  "en": "I present in place of the boss."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s4-write-a2",
           "kind": "write",
           "target": "wo-komete",
           "prompt": {
-            "id": "Katakan: aku beli jimat sambil berharap keluarga bahagia.",
-            "en": "Say: I bought a charm, wishing my family happiness."
+            "id": "Katakan: saya menulis surat sepenuh hati untuk keluarga.",
+            "en": "Say: I write a letter to my family with all my heart."
           },
-          "accept": [
-            "^(?:かぞく)の(?:こうふく|幸福)を(?:のぞむ|望む)(?:こころ|心)をこめて(?:おまもり|お守り)を(?:かいました|買いました)$"
-          ],
-          "example": "かぞくの幸福を望む心をこめてお守りを買いました",
-          "words": ["family", "koufuku", "nozomu", "kokoro", "omamori", "buy-mashita"]
+          "accept": ["^(?:こころ|心)をこめて(?:かぞく)に(?:てがみ|手紙)を(?:かきます|書きます)$"],
+          "example": "心をこめてかぞくに手紙を書きます",
+          "words": ["kokoro", "family", "letter", "write-masu"]
         },
         {
           "key": "s4-write-b2",
@@ -2299,291 +2084,339 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["fubuki", "hashirimasu", "omamori"]
+          "words": ["seiippai", "senaka", "arawasu", "enjo"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shachihoko", "nagoyajou", "other", "castle"],
-          "trains": "ni-kagirazu",
+          "words": ["aichiken", "jinkou", "kaihatsu", "fuemashita"],
+          "trains": "ni-tomonatte",
           "meaning": {
-            "id": "Shachihoko bukan hanya ada di Kastil Nagoya, tapi juga di kastil lain.",
-            "en": "Shachihoko are not only on Nagoya Castle but on other castles too."
+            "id": "Penduduk Prefektur Aichi bertambah seiring pembangunan.",
+            "en": "Aichi's population grew along with development."
           },
-          "tokens": [
-            "しゃちほこ",
-            "は",
-            "名古屋城",
-            "にかぎらず",
-            "他",
-            "の",
-            "お城",
-            "にもあります"
-          ],
-          "distractors": ["いのりました"],
-          "key": "four-350-l06"
+          "tokens": ["愛知県", "の", "人口", "は", "開発", "にともなって", "増えました"],
+          "distractors": ["精一杯"],
+          "key": "four-313-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["chishiki"],
-          "jp": "知識",
+          "words": ["guuzen"],
+          "jp": "偶然",
           "choices": [
             {
-              "id": "pengetahuan",
-              "en": "knowledge"
+              "id": "kebetulan",
+              "en": "by chance"
             },
             {
-              "id": "badai salju",
-              "en": "snowstorm"
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
             },
             {
-              "id": "punggung",
-              "en": "back"
+              "id": "polusi, pencemaran",
+              "en": "pollution"
             }
           ],
           "answer": 0,
-          "key": "four-352-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["test-n", "hi-day", "neboushite"],
-          "trains": "ni-kagitte",
-          "meaning": {
-            "id": "Justru di hari ujian, saya kesiangan.",
-            "en": "Of all days, I oversleep on test day."
-          },
-          "tokens": ["テスト", "の", "ひ", "にかぎって", "ねぼうして", "しまいます"],
-          "distractors": ["お守り"],
-          "key": "four-353-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["child", "adult", "shachihoko", "like-na"],
-          "trains": "ni-kagirazu",
-          "meaning": {
-            "id": "Bukan hanya anak-anak, orang dewasa juga suka shachihoko.",
-            "en": "Not only kids but adults love shachihoko too."
-          },
-          "tokens": ["子供", "にかぎらず", "大人", "も", "しゃちほこ", "が", "好き", "です"],
-          "distractors": ["精一杯"],
-          "key": "four-367-l06"
+          "key": "four-315-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nagoya"],
+          "words": ["sensou"],
           "meaning": {
-            "id": "Nagoya",
-            "en": "Nagoya"
+            "id": "perang",
+            "en": "war"
           },
-          "choices": ["名古屋", "吹雪", "精一杯"],
+          "choices": ["戦争", "ふくし", "吹雪"],
           "answer": 0,
-          "key": "four-368-l04"
+          "key": "four-333-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["japanese-lang", "reberu", "kyuuryou", "kawarimasu"],
+          "trains": "ni-oujite",
+          "meaning": {
+            "id": "Gajinya berubah sesuai level bahasa Jepang.",
+            "en": "The pay changes with your Japanese level."
+          },
+          "tokens": ["日本語", "の", "レベル", "におうじて", "給料", "が", "変わります"],
+          "distractors": ["精一杯"],
+          "key": "four-316-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ichibu"],
+          "jp": "一部",
+          "choices": [
+            {
+              "id": "sebagian",
+              "en": "a part"
+            },
+            {
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
+            },
+            {
+              "id": "bumi",
+              "en": "the Earth"
+            }
+          ],
+          "answer": 0,
+          "key": "four-318-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shachihoko"],
-          "jp": "しゃちほこ",
+          "words": ["zentai"],
+          "jp": "全体",
           "choices": [
             {
-              "id": "shachihoko (hiasan ikan emas)",
-              "en": "shachihoko (golden fish ornament)"
+              "id": "keseluruhan",
+              "en": "the whole"
             },
             {
-              "id": "badai salju",
-              "en": "snowstorm"
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
             },
             {
-              "id": "sekuat tenaga",
-              "en": "with all one's might"
+              "id": "bantuan, pertolongan",
+              "en": "aid, assistance"
             }
           ],
           "answer": 0,
-          "key": "four-390-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["teido"],
-          "jp": "程度",
-          "choices": [
-            {
-              "id": "tingkat, kadar",
-              "en": "degree, extent"
-            },
-            {
-              "id": "badai salju",
-              "en": "snowstorm"
-            },
-            {
-              "id": "kebetulan",
-              "en": "by chance"
-            }
-          ],
-          "answer": 0,
-          "key": "four-392-l02"
+          "key": "four-314-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["day-off", "hi-day", "tenki", "bad"],
-          "trains": "ni-kagitte",
+          "words": ["tokyo", "iku-toshitemo", "kyoto", "wasuremasen"],
+          "trains": "to-shitemo",
           "meaning": {
-            "id": "Justru di hari libur, cuacanya buruk.",
-            "en": "Of all days, the weather is bad on my day off."
+            "id": "Kalaupun pergi ke Tokyo, saya tidak akan lupa Kyoto.",
+            "en": "Even if I go to Tokyo, I won't forget Kyoto."
           },
-          "tokens": ["休み", "の", "ひ", "にかぎって", "天気", "が", "悪い", "です"],
-          "distractors": ["いのりました"],
-          "key": "four-369-l06"
+          "tokens": ["東京", "へ", "いくとしても", "京都", "を", "忘れません"],
+          "distractors": ["精一杯"],
+          "key": "four-336-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["touchaku"],
+          "words": ["heiwa"],
           "meaning": {
-            "id": "kedatangan, tiba",
-            "en": "arrival"
+            "id": "perdamaian",
+            "en": "peace"
           },
-          "choices": ["到着", "吹雪", "精一杯"],
+          "choices": ["平和", "ふくし", "いりょう"],
           "answer": 0,
-          "key": "four-370-l04"
+          "key": "four-337-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["jiyuu"],
+          "jp": "自由",
+          "choices": [
+            {
+              "id": "kebebasan",
+              "en": "freedom"
+            },
+            {
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
+            },
+            {
+              "id": "polusi, pencemaran",
+              "en": "pollution"
+            }
+          ],
+          "answer": 0,
+          "key": "four-355-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["zentai"],
+          "jp": "全体",
+          "choices": [
+            {
+              "id": "keseluruhan",
+              "en": "the whole"
+            },
+            {
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
+            },
+            {
+              "id": "bantuan, pertolongan",
+              "en": "aid, assistance"
+            }
+          ],
+          "answer": 0,
+          "key": "four-357-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["rain", "matsuri", "go-masu"],
+          "trains": "to-shitemo",
+          "meaning": {
+            "id": "Kalaupun hujan, saya tetap ke festival.",
+            "en": "Even if it rains, I'm going to the festival."
+          },
+          "tokens": ["雨", "だとしても", "祭り", "に", "行きます"],
+          "distractors": ["背中"],
+          "key": "four-338-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ishi"],
+          "meaning": {
+            "id": "batu",
+            "en": "stone"
+          },
+          "choices": ["石", "ふくし", "おせん"],
+          "answer": 0,
+          "key": "four-339-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["koufuku"],
           "jp": "幸福",
-          "choices": ["幸福", "吹雪", "精一杯"],
+          "choices": ["幸福", "ふくし", "おせん"],
           "answer": 0,
-          "key": "four-393-l02j"
+          "key": "four-358-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nagoyajou"],
-          "jp": "名古屋城",
+          "words": ["mokuzou"],
+          "jp": "木造",
           "choices": [
             {
-              "id": "Kastil Nagoya",
-              "en": "Nagoya Castle"
+              "id": "bangunan kayu",
+              "en": "wooden (building)"
             },
             {
-              "id": "badai salju",
-              "en": "snowstorm"
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
             },
             {
-              "id": "jimat",
-              "en": "good-luck charm"
+              "id": "pelayanan medis",
+              "en": "medical care"
             }
           ],
           "answer": 0,
-          "key": "four-395-l03"
+          "key": "four-359-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["touchaku", "henkou", "yotei", "kawarimasu"],
-          "trains": "ni-tomonatte",
+          "words": ["nikki", "shousetsu", "write-masu"],
+          "trains": "wo-moto-ni",
           "meaning": {
-            "id": "Seiring perubahan jam tiba, rencananya berubah.",
-            "en": "With the change in arrival time, the plan changes."
+            "id": "Saya menulis novel berdasarkan buku harian.",
+            "en": "I'm writing a novel based on my diary."
           },
-          "tokens": ["到着", "の", "変更", "にともなって、", "予定", "が", "変わります"],
-          "distractors": ["背中"],
-          "key": "four-371-l06"
+          "tokens": ["日記", "をもとに", "小説", "を", "書きます"],
+          "distractors": ["幸福"],
+          "key": "four-340-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["henkou"],
+          "words": ["mon-gate"],
           "meaning": {
-            "id": "perubahan",
-            "en": "change"
+            "id": "gerbang",
+            "en": "gate"
           },
-          "choices": ["変更", "吹雪", "幸福"],
+          "choices": ["門", "ふくし", "吹雪"],
           "answer": 0,
-          "key": "four-372-l04"
+          "key": "four-341-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shachihoko"],
-          "jp": "しゃちほこ",
+          "words": ["jiyuu"],
+          "jp": "自由",
           "choices": [
             {
-              "id": "shachihoko (hiasan ikan emas)",
-              "en": "shachihoko (golden fish ornament)"
+              "id": "kebebasan",
+              "en": "freedom"
             },
             {
-              "id": "badai salju",
-              "en": "snowstorm"
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
             },
             {
-              "id": "sekuat tenaga",
-              "en": "with all one's might"
+              "id": "polusi, pencemaran",
+              "en": "pollution"
             }
           ],
           "answer": 0,
-          "key": "four-397-l02"
+          "key": "four-361-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nagoya"],
-          "jp": "名古屋",
+          "words": ["bushou"],
+          "jp": "ぶしょう",
           "choices": [
             {
-              "id": "Nagoya",
-              "en": "Nagoya"
+              "id": "panglima samurai",
+              "en": "samurai general"
             },
             {
-              "id": "badai salju",
-              "en": "snowstorm"
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
             },
             {
-              "id": "sekuat tenaga",
-              "en": "with all one's might"
+              "id": "bumi",
+              "en": "the Earth"
             }
           ],
           "answer": 0,
-          "key": "four-400-l03"
+          "key": "four-363-l03"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
             "s4-write-b",
             "s4-match-1",
-            "four-350-l06",
+            "four-313-l06",
+            "four-315-l02",
             "s4-write-a",
-            "four-352-l02",
+            "four-333-l04",
             "s4-write-a2",
-            "s4-read-mix",
-            "s4-write-b2",
-            "four-353-l06"
+            "four-316-l06",
+            "four-318-l02",
+            "four-314-l03",
+            "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-367-l06",
-            "four-368-l04",
-            "four-390-l03",
-            "four-392-l02",
-            "four-369-l06",
-            "four-370-l04",
-            "four-393-l02j",
-            "four-395-l03",
-            "four-371-l06",
-            "four-372-l04",
-            "four-397-l02",
-            "four-400-l03"
+            "four-336-l06",
+            "four-337-l04",
+            "four-355-l03",
+            "four-357-l02",
+            "four-338-l06",
+            "four-339-l04",
+            "four-358-l02j",
+            "four-359-l03",
+            "four-340-l06",
+            "four-341-l04",
+            "four-361-l02",
+            "four-363-l03"
           ]
         }
       ]
@@ -2601,14 +2434,12 @@
           "kind": "write",
           "target": "wo-komete",
           "prompt": {
-            "id": "Katakan: aku beli jimat sambil berharap keluarga bahagia.",
-            "en": "Say: I bought a charm, wishing my family happiness."
+            "id": "Katakan: saya menulis surat sepenuh hati untuk keluarga.",
+            "en": "Say: I write a letter to my family with all my heart."
           },
-          "accept": [
-            "^(?:かぞく)の(?:こうふく|幸福)を(?:のぞむ|望む)(?:こころ|心)をこめて(?:おまもり|お守り)を(?:かいました|買いました)$"
-          ],
-          "example": "かぞくの幸福を望む心をこめてお守りを買いました",
-          "words": ["family", "koufuku", "nozomu", "kokoro", "omamori", "buy-mashita"]
+          "accept": ["^(?:こころ|心)をこめて(?:かぞく)に(?:てがみ|手紙)を(?:かきます|書きます)$"],
+          "example": "心をこめてかぞくに手紙を書きます",
+          "words": ["kokoro", "family", "letter", "write-masu"]
         },
         {
           "key": "palm-write-b",
@@ -2639,219 +2470,142 @@
           "words": ["fubuki", "train", "bus", "hashirimasu"]
         },
         {
-          "key": "palm-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "wo-komete",
-              "words": ["atsutajinguu", "kokoro", "inorimashita"],
-              "jp": "あつたじんぐうで心をこめていのりました",
-              "meaning": {
-                "id": "Saya berdoa sepenuh hati di Kuil Atsuta.",
-                "en": "I prayed with all my heart at Atsuta Shrine."
-              }
-            },
-            {
-              "pattern": "ni-kawatte",
-              "words": ["boss", "self", "happyou"],
-              "jp": "社長にかわって私が発表します",
-              "meaning": {
-                "id": "Saya presentasi menggantikan bos.",
-                "en": "I present in place of the boss."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "wo-komete",
-                "words": ["atsutajinguu", "kokoro", "inorimashita"],
-                "jp": "あつたじんぐうで心をこめていのりました",
-                "meaning": {
-                  "id": "Saya berdoa sepenuh hati di Kuil Atsuta.",
-                  "en": "I prayed with all my heart at Atsuta Shrine."
-                }
-              },
-              {
-                "pattern": "ni-kawatte",
-                "words": ["boss", "self", "happyou"],
-                "jp": "社長にかわって私が発表します",
-                "meaning": {
-                  "id": "Saya presentasi menggantikan bos.",
-                  "en": "I present in place of the boss."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-kawatte",
-                "words": ["father", "self", "aisatsu"],
-                "jp": "父にかわって私があいさつします",
-                "meaning": {
-                  "id": "Saya memberi sambutan menggantikan ayah.",
-                  "en": "I give the greeting in place of my father."
-                }
-              },
-              {
-                "pattern": "ni-kawatte",
-                "words": ["boss", "self", "happyou"],
-                "jp": "社長にかわって私が発表します",
-                "meaning": {
-                  "id": "Saya presentasi menggantikan bos.",
-                  "en": "I present in place of the boss."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wo-komete",
-                "words": ["family", "koufuku", "nozomu", "kokoro", "omamori", "buy-mashita"],
-                "jp": "かぞくの幸福を望む心をこめてお守りを買いました",
-                "meaning": {
-                  "id": "Aku beli jimat sambil berharap keluarga bahagia.",
-                  "en": "I bought a charm, wishing my family happiness."
-                }
-              },
-              {
-                "pattern": "wo-komete",
-                "words": ["atsutajinguu", "kokoro", "inorimashita"],
-                "jp": "あつたじんぐうで心をこめていのりました",
-                "meaning": {
-                  "id": "Saya berdoa sepenuh hati di Kuil Atsuta.",
-                  "en": "I prayed with all my heart at Atsuta Shrine."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "kind": "drill",
           "type": "L06",
-          "words": ["nagoya", "station", "kaihatsu", "ookiku", "naru-mashita"],
-          "trains": "ni-tomonatte",
+          "words": ["jijitsu", "movie", "make-mashita"],
+          "trains": "wo-moto-ni",
           "meaning": {
-            "id": "Seiring pembangunan, Stasiun Nagoya jadi besar.",
-            "en": "Nagoya Station grew bigger along with the development."
+            "id": "Film dibuat berdasarkan fakta.",
+            "en": "They made a film based on real events."
           },
-          "tokens": ["名古屋", "の", "駅", "は", "開発", "にともなって", "大きく", "なりました"],
-          "distractors": ["望む"],
-          "key": "palm-411-l06"
+          "tokens": ["じじつ", "をもとに", "映画", "を", "作りました"],
+          "distractors": ["いのりました"],
+          "key": "palm-380-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["touchaku"],
-          "jp": "到着",
+          "words": ["tango"],
+          "jp": "単語",
           "choices": [
             {
-              "id": "kedatangan, tiba",
-              "en": "arrival"
+              "id": "kosakata",
+              "en": "vocabulary word"
             },
             {
-              "id": "badai salju",
-              "en": "snowstorm"
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
             },
             {
-              "id": "sekuat tenaga",
-              "en": "with all one's might"
+              "id": "pelayanan medis",
+              "en": "medical care"
             }
           ],
           "answer": 0,
-          "key": "palm-420-l03"
+          "key": "palm-385-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["aichiken"],
+          "words": ["tatoeba"],
           "meaning": {
-            "id": "Prefektur Aichi",
-            "en": "Aichi Prefecture"
+            "id": "misalnya",
+            "en": "for example"
           },
-          "choices": ["愛知県", "吹雪", "偶然"],
+          "choices": ["例えば", "ふくし", "いりょう"],
           "answer": 0,
-          "key": "palm-421-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nenrei", "ryoukin", "kawarimasu"],
-          "trains": "ni-oujite",
-          "meaning": {
-            "id": "Tarifnya berubah sesuai umur.",
-            "en": "The fare changes depending on age."
-          },
-          "tokens": ["ねんれい", "におうじて", "料金", "が", "変わります"],
-          "distractors": ["望む"],
-          "key": "palm-412-l06"
+          "key": "palm-386-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["nagoyajou"],
-          "jp": "名古屋城",
+          "words": ["mokuzou"],
+          "jp": "木造",
           "choices": [
             {
-              "id": "Kastil Nagoya",
-              "en": "Nagoya Castle"
+              "id": "bangunan kayu",
+              "en": "wooden (building)"
             },
             {
-              "id": "badai salju",
-              "en": "snowstorm"
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
             },
             {
-              "id": "jimat",
-              "en": "good-luck charm"
+              "id": "pelayanan medis",
+              "en": "medical care"
             }
           ],
           "answer": 0,
-          "key": "palm-422-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["henkou"],
-          "jp": "変更",
-          "choices": [
-            {
-              "id": "perubahan",
-              "en": "change"
-            },
-            {
-              "id": "badai salju",
-              "en": "snowstorm"
-            },
-            {
-              "id": "kebahagiaan",
-              "en": "happiness"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-425-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kyuujin"],
-          "meaning": {
-            "id": "lowongan kerja",
-            "en": "job opening"
-          },
-          "choices": ["求人", "吹雪", "背中"],
-          "answer": 0,
-          "key": "palm-426-l04"
+          "key": "palm-387-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["reberu", "class-n", "erabu-v"],
-          "trains": "ni-oujite",
+          "words": ["study-abroad", "japan", "like-na"],
+          "trains": "wo-kikkake-ni",
           "meaning": {
-            "id": "Kamu bisa memilih kelas sesuai level.",
-            "en": "You can choose a class to match your level."
+            "id": "Berawal dari kuliah di luar negeri, saya jadi suka Jepang.",
+            "en": "Studying abroad got me into Japan."
           },
-          "tokens": ["レベル", "におうじて", "授業", "を", "選ぶ", "ことができます"],
-          "distractors": ["精一杯"],
-          "key": "palm-413-l06"
+          "tokens": ["留学", "をきっかけに", "にほん", "が", "好き", "になりました"],
+          "distractors": ["望む"],
+          "key": "palm-381-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["seiippai"],
+          "jp": "精一杯",
+          "choices": ["精一杯", "ふくし", "いりょう"],
+          "answer": 0,
+          "key": "palm-388-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["meieki"],
+          "jp": "名駅",
+          "choices": [
+            {
+              "id": "Meieki (Stasiun Nagoya)",
+              "en": "Meieki (Nagoya Station)"
+            },
+            {
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
+            },
+            {
+              "id": "badai salju",
+              "en": "snowstorm"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-389-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["chishiki"],
+          "meaning": {
+            "id": "pengetahuan",
+            "en": "knowledge"
+          },
+          "choices": ["知識", "ふくし", "いりょう"],
+          "answer": 0,
+          "key": "palm-390-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["part-time", "shourai-yume", "dekimashita"],
+          "trains": "wo-kikkake-ni",
+          "meaning": {
+            "id": "Berawal dari kerja sambilan, saya punya cita-cita.",
+            "en": "My part-time job gave me a dream for the future."
+          },
+          "tokens": ["アルバイト", "をきっかけに", "将来の夢", "が", "できました"],
+          "distractors": ["お守り"],
+          "key": "palm-382-l06"
         }
       ],
       "sessions": [
@@ -2859,17 +2613,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-listen",
-            "palm-411-l06",
-            "palm-420-l03",
-            "palm-421-l04",
+            "palm-380-l06",
+            "palm-385-l03",
+            "palm-386-l04",
+            "palm-387-l02",
             "palm-write-b",
-            "palm-412-l06",
-            "palm-422-l02",
-            "palm-425-l03",
+            "palm-381-l06",
+            "palm-388-l02j",
+            "palm-389-l03",
             "palm-write-b2",
-            "palm-426-l04",
-            "palm-413-l06"
+            "palm-390-l04",
+            "palm-382-l06"
           ]
         }
       ]
@@ -2933,92 +2687,6 @@
           "words": ["father", "self", "aisatsu"]
         },
         {
-          "key": "rev-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ni-kawatte",
-              "words": ["father", "self", "aisatsu"],
-              "jp": "父にかわって私があいさつします",
-              "meaning": {
-                "id": "Saya memberi sambutan menggantikan ayah.",
-                "en": "I give the greeting in place of my father."
-              }
-            },
-            {
-              "pattern": "wo-komete",
-              "words": ["kokoro", "seiippai", "effort-masu"],
-              "jp": "心をこめて精一杯がんばります",
-              "meaning": {
-                "id": "Saya berusaha sekuat tenaga sepenuh hati.",
-                "en": "I'll do my very best with all my heart."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ni-kawatte",
-                "words": ["father", "self", "aisatsu"],
-                "jp": "父にかわって私があいさつします",
-                "meaning": {
-                  "id": "Saya memberi sambutan menggantikan ayah.",
-                  "en": "I give the greeting in place of my father."
-                }
-              },
-              {
-                "pattern": "wo-komete",
-                "words": ["kokoro", "seiippai", "effort-masu"],
-                "jp": "心をこめて精一杯がんばります",
-                "meaning": {
-                  "id": "Saya berusaha sekuat tenaga sepenuh hati.",
-                  "en": "I'll do my very best with all my heart."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wo-komete",
-                "words": ["atsutajinguu", "kokoro", "inorimashita"],
-                "jp": "あつたじんぐうで心をこめていのりました",
-                "meaning": {
-                  "id": "Saya berdoa sepenuh hati di Kuil Atsuta.",
-                  "en": "I prayed with all my heart at Atsuta Shrine."
-                }
-              },
-              {
-                "pattern": "wo-komete",
-                "words": ["kokoro", "seiippai", "effort-masu"],
-                "jp": "心をこめて精一杯がんばります",
-                "meaning": {
-                  "id": "Saya berusaha sekuat tenaga sepenuh hati.",
-                  "en": "I'll do my very best with all my heart."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-kawatte",
-                "words": ["boss", "self", "happyou"],
-                "jp": "社長にかわって私が発表します",
-                "meaning": {
-                  "id": "Saya presentasi menggantikan bos.",
-                  "en": "I present in place of the boss."
-                }
-              },
-              {
-                "pattern": "ni-kawatte",
-                "words": ["father", "self", "aisatsu"],
-                "jp": "父にかわって私があいさつします",
-                "meaning": {
-                  "id": "Saya memberi sambutan menggantikan ayah.",
-                  "en": "I give the greeting in place of my father."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-match-1",
           "kind": "match",
           "words": ["omamori", "inorimashita", "nozomu", "koufuku"]
@@ -3026,123 +2694,128 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["seiippai", "senaka", "fubuki", "hashirimasu"]
+          "words": ["seiippai", "senaka", "arawasu", "enjo"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["fubuki", "hashirimasu", "chikyuu", "osen", "iryou", "fukushi"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ryoukin"],
+          "words": ["seifu"],
           "meaning": {
-            "id": "tarif",
-            "en": "fare, fee"
+            "id": "pemerintah",
+            "en": "government"
           },
-          "choices": ["料金", "吹雪", "幸福"],
+          "choices": ["せいふ", "ふくし", "いりょう"],
           "answer": 0,
-          "key": "review-445-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kokoro", "seiippai", "effort-masu"],
-          "trains": "wo-komete",
-          "meaning": {
-            "id": "Saya berusaha sekuat tenaga sepenuh hati.",
-            "en": "I'll do my very best with all my heart."
-          },
-          "tokens": ["心", "をこめて", "精一杯", "がんばります"],
-          "distractors": ["背中"],
-          "key": "review-452-l06"
+          "key": "review-417-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["nagoya"],
-          "jp": "名古屋",
+          "words": ["bushou"],
+          "jp": "ぶしょう",
           "choices": [
             {
-              "id": "Nagoya",
-              "en": "Nagoya"
+              "id": "panglima samurai",
+              "en": "samurai general"
             },
             {
-              "id": "badai salju",
-              "en": "snowstorm"
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
             },
             {
-              "id": "sekuat tenaga",
-              "en": "with all one's might"
+              "id": "bumi",
+              "en": "the Earth"
             }
           ],
           "answer": 0,
-          "key": "review-447-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["reberu"],
-          "meaning": {
-            "id": "level",
-            "en": "level"
-          },
-          "choices": ["レベル", "吹雪", "幸福"],
-          "answer": 0,
-          "key": "review-449-l04"
+          "key": "review-419-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["aichiken", "jinkou", "kaihatsu", "fuemashita"],
-          "trains": "ni-tomonatte",
+          "words": ["return-v", "kimeta-mono", "lonely-a"],
+          "trains": "monono",
           "meaning": {
-            "id": "Penduduk Prefektur Aichi bertambah seiring pembangunan.",
-            "en": "Aichi's population grew along with development."
+            "id": "Meski sudah memutuskan pulang, saya sedih.",
+            "en": "Although I decided to go home, I'm sad."
           },
-          "tokens": ["愛知県", "の", "人口", "は", "開発", "にともなって", "増えました"],
-          "distractors": ["精一杯"],
-          "key": "review-456-l06"
+          "tokens": ["帰る", "と", "きめたものの", "さびしい", "です"],
+          "distractors": ["背中"],
+          "key": "review-424-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kokkai"],
+          "meaning": {
+            "id": "parlemen, dewan nasional",
+            "en": "national parliament"
+          },
+          "choices": ["国会", "ふくし", "地球"],
+          "answer": 0,
+          "key": "review-421-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tango"],
+          "jp": "単語",
+          "choices": [
+            {
+              "id": "kosakata",
+              "en": "vocabulary word"
+            },
+            {
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
+            },
+            {
+              "id": "pelayanan medis",
+              "en": "medical care"
+            }
+          ],
+          "answer": 0,
+          "key": "review-423-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kyoukotoba", "naratta-mono", "wakaranai", "many-a"],
+          "trains": "monono",
+          "meaning": {
+            "id": "Meski sudah belajar dialek Kyoto, masih banyak yang tidak saya pahami.",
+            "en": "Although I learned the Kyoto dialect, there's a lot I don't get."
+          },
+          "tokens": ["京ことば", "を", "ならったものの", "分からない", "ことが", "多い", "です"],
+          "distractors": ["背中"],
+          "key": "review-428-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["aichiken"],
-          "jp": "愛知県",
+          "words": ["sensou"],
+          "jp": "戦争",
           "choices": [
             {
-              "id": "Prefektur Aichi",
-              "en": "Aichi Prefecture"
+              "id": "perang",
+              "en": "war"
+            },
+            {
+              "id": "kesejahteraan sosial",
+              "en": "welfare"
             },
             {
               "id": "badai salju",
               "en": "snowstorm"
-            },
-            {
-              "id": "kebetulan",
-              "en": "by chance"
             }
           ],
           "answer": 0,
-          "key": "review-446-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["touchaku"],
-          "jp": "到着",
-          "choices": [
-            {
-              "id": "kedatangan, tiba",
-              "en": "arrival"
-            },
-            {
-              "id": "badai salju",
-              "en": "snowstorm"
-            },
-            {
-              "id": "sekuat tenaga",
-              "en": "with all one's might"
-            }
-          ],
-          "answer": 0,
-          "key": "review-451-l02"
+          "key": "review-418-l03"
         }
       ],
       "sessions": [
@@ -3150,19 +2823,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-listen",
             "rev-match-1",
-            "review-445-l04",
-            "review-452-l06",
+            "review-417-l04",
+            "review-419-l02",
+            "review-424-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-447-l02",
-            "review-449-l04",
+            "review-421-l04",
+            "review-423-l02",
             "rev-write-a2",
-            "review-456-l06",
+            "review-428-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-446-l03",
-            "review-451-l02"
+            "review-418-l03"
           ]
         }
       ]

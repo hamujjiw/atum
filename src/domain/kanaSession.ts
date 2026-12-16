@@ -39,58 +39,55 @@ export const KANA_FLASH_MIN = 4
  * Kata pendek nyata untuk baris-baris awal supaya pengguna langsung membaca dan menyusun kata sejak sesi 1,
  * bukan hanya huruf lepas.
  */
-const STARTER_KANA_WORDS: readonly (readonly [jp: string, id: string])[] = [
-  ['あい', 'cinta'],
-  ['いえ', 'rumah'],
-  ['うえ', 'atas'],
-  ['あお', 'biru'],
-  ['あか', 'merah'],
-  ['いけ', 'kolam'],
-  ['えき', 'stasiun'],
-  ['かお', 'wajah'],
-  ['こえ', 'suara'],
-  ['きく', 'mendengar'],
-  ['あさ', 'pagi'],
-  ['うし', 'sapi'],
-  ['おかし', 'camilan'],
-  ['かさ', 'payung'],
-  ['すし', 'sushi'],
-  ['いす', 'kursi'],
-  ['うた', 'lagu'],
-  ['くち', 'mulut'],
-  ['て', 'tangan'],
-  ['いぬ', 'anjing'],
-  ['ねこ', 'kucing'],
-  ['なつ', 'musim panas'],
-  ['はな', 'bunga'],
-  ['ひ', 'api'],
-  ['ふね', 'kapal'],
-  ['ほし', 'bintang'],
-  ['やま', 'gunung'],
-  ['うみ', 'laut'],
-  ['みみ', 'telinga'],
-  ['め', 'mata'],
-  ['ゆき', 'salju'],
-  ['よる', 'malam'],
-  ['そら', 'langit'],
-  ['かわ', 'sungai'],
-  ['かぎ', 'kunci'],
-  ['まど', 'jendela'],
-  ['みず', 'air'],
-  ['アイス', 'es krim'],
-  ['イカ', 'cumi'],
-  ['メモ', 'memo'],
-  ['カメラ', 'kamera'],
-  ['ホテル', 'hotel'],
-  ['トイレ', 'toilet'],
-  ['アニメ', 'animasi'],
-  ['マスク', 'masker'],
-  ['バス', 'bus'],
-  ['ドア', 'pintu'],
-  ['パン', 'roti'],
-  ['ペン', 'pena'],
-  ['ピザ', 'piza'],
-  ['ラジオ', 'radio'],
+const STARTER_KANA_WORDS: readonly (readonly [jp: string, id: string, en: string])[] = [
+  ['あい', 'cinta', 'love'],
+  ['いえ', 'rumah', 'house'],
+  ['うえ', 'atas', 'up'],
+  ['あお', 'biru', 'blue'],
+  ['あか', 'merah', 'red'],
+  ['いけ', 'kolam', 'pond'],
+  ['えき', 'stasiun', 'station'],
+  ['かお', 'wajah', 'face'],
+  ['こえ', 'suara', 'voice'],
+  ['きく', 'mendengar', 'listen'],
+  ['あさ', 'pagi', 'morning'],
+  ['うし', 'sapi', 'cow'],
+  ['おかし', 'camilan', 'snack'],
+  ['かさ', 'payung', 'umbrella'],
+  ['すし', 'sushi', 'sushi'],
+  ['いす', 'kursi', 'chair'],
+  ['うた', 'lagu', 'song'],
+  ['くち', 'mulut', 'mouth'],
+  ['いぬ', 'anjing', 'dog'],
+  ['ねこ', 'kucing', 'cat'],
+  ['なつ', 'musim panas', 'summer'],
+  ['はな', 'bunga', 'flower'],
+  ['ふね', 'kapal', 'boat'],
+  ['ほし', 'bintang', 'star'],
+  ['やま', 'gunung', 'mountain'],
+  ['うみ', 'laut', 'sea'],
+  ['みみ', 'telinga', 'ear'],
+  ['ゆき', 'salju', 'snow'],
+  ['よる', 'malam', 'night'],
+  ['そら', 'langit', 'sky'],
+  ['かわ', 'sungai', 'river'],
+  ['かぎ', 'kunci', 'key'],
+  ['まど', 'jendela', 'window'],
+  ['みず', 'air', 'water'],
+  ['アイス', 'es krim', 'ice cream'],
+  ['イカ', 'cumi', 'squid'],
+  ['メモ', 'memo', 'memo'],
+  ['カメラ', 'kamera', 'camera'],
+  ['ホテル', 'hotel', 'hotel'],
+  ['トイレ', 'toilet', 'restroom'],
+  ['アニメ', 'animasi', 'anime'],
+  ['マスク', 'masker', 'mask'],
+  ['バス', 'bus', 'bus'],
+  ['ドア', 'pintu', 'door'],
+  ['パン', 'roti', 'bread'],
+  ['ペン', 'pena', 'pen'],
+  ['ピザ', 'piza', 'pizza'],
+  ['ラジオ', 'radio', 'radio'],
 ]
 
 /**
@@ -242,6 +239,7 @@ function collectReadableWords(
   readable: Map<string, string>,
   dictionary: Record<string, Item>,
   filter?: (chars: string[]) => boolean,
+  locale: 'id' | 'en' = 'id',
 ): ReadingWord[] {
   const seen = new Set<string>()
   const out: ReadingWord[] = []
@@ -259,10 +257,10 @@ function collectReadableWords(
       kanaIds: [...new Set(chars.map((char) => readable.get(char) ?? ''))],
     })
   }
-  for (const [jp, meaning] of STARTER_KANA_WORDS) add(jp, meaning)
+  for (const [jp, id, en] of STARTER_KANA_WORDS) add(jp, locale === 'en' ? en : id)
   for (const group of KANA_GROUPS) {
     for (const bank of group.banks) {
-      for (const [jp, meaning] of bank) add(jp, meaning)
+      for (const [jp, id, en] of bank) add(jp, locale === 'en' && en ? en : id)
     }
   }
   for (const item of Object.values(dictionary)) {
@@ -552,6 +550,7 @@ export function planKanaSession(
   dictionary: Record<string, Item>,
   voiced?: Voiced,
   holdMarks = false,
+  locale: 'id' | 'en' = 'id',
 ): KanaPlan {
   const cells = kanaOrder(table, script)
   const toItems = (list: KanaCell[]) => list.flatMap((cell) => dictionary[cell.id] ?? [])
@@ -563,6 +562,7 @@ export function planKanaSession(
     readable,
     dictionary,
     mode === 'learn' ? (chars) => chars.some((char) => freshChars.has(char)) : undefined,
+    locale,
   )
   const learned = toItems(learnedCells)
   if (mode === 'learn') {

@@ -223,11 +223,11 @@
             },
             {
               "pattern": "toki-clause",
-              "words": ["rain", "toki", "outside", "go-nai"],
-              "jp": "雨の時、外へ行かないです",
+              "words": ["crosswalk", "cross-v", "toki", "right", "left", "watch-masu"],
+              "jp": "おうだんほどうを渡る時、右と左を見ます",
               "meaning": {
-                "id": "Saat hujan, tidak pergi ke luar.",
-                "en": "When it rains, do not go outside."
+                "id": "Saat menyeberang di penyeberangan jalan, saya melihat kanan dan kiri.",
+                "en": "When crossing at a crosswalk, I look right and left."
               }
             }
           ],
@@ -265,12 +265,15 @@
           "kind": "write",
           "target": "toki-clause",
           "prompt": {
-            "id": "Bilang saat hujan, tidak pergi ke luar.",
+            "id": "Bilang saat hujan, kamu tidak pergi ke luar.",
             "en": "Say when it rains, you do not go outside."
           },
-          "accept": ["^(?:あめ|雨)の(?:とき|時)(?:そと|外)へ(?:いかない|行かない)です$"],
-          "example": "雨の時外へ行かないです",
-          "words": ["rain", "toki", "outside", "go-nai"]
+          "accept": [
+            "^(?:あめ|雨)の(?:とき|時)(?:そと|外)へいきません$",
+            "^(?:あめ|雨)の(?:とき|時)(?:そと|外)へ行きません$"
+          ],
+          "example": "雨の時外へいきません",
+          "words": ["rain", "toki", "outside"]
         },
         {
           "key": "state-n-words",
@@ -351,7 +354,7 @@
           "after": "映画は長かったです",
           "choices": ["みた", "みます", "みました"],
           "answer": 0,
-          "key": "one-12-l09"
+          "key": "one-10-l09"
         },
         {
           "kind": "drill",
@@ -364,7 +367,7 @@
           },
           "tokens": ["これ", "は", "みやじま", "で", "とった", "写真", "です"],
           "distractors": ["どうやって"],
-          "key": "one-13-l06"
+          "key": "one-11-l06"
         },
         {
           "kind": "drill",
@@ -374,37 +377,13 @@
             "id": "kesulitan, bingung",
             "en": "to be troubled"
           },
-          "choices": ["こまる", "かぶる", "出来る"],
+          "choices": ["こまる", "かぶる", "できる"],
           "answer": 0,
           "key": "one-02-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["cas-no", "come-nai"],
-          "trains": "futsuu-v",
-          "choiceTrains": ["futsuu-adj", "futsuu-v"],
-          "jp": "ううん、来ない",
-          "choices": [
-            {
-              "id": "Nggak, nggak datang.",
-              "en": "Nah, she is not coming."
-            },
-            {
-              "id": "Nggak, nggak senggang.",
-              "en": "Nah, I am not free."
-            },
-            {
-              "id": "Datang belakangan, lho.",
-              "en": "Came later, you know."
-            }
-          ],
-          "answer": 0,
-          "key": "one-10-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["meeting-n"],
           "jp": "かいぎ",
           "choices": [
@@ -422,7 +401,22 @@
             }
           ],
           "answer": 0,
-          "key": "one-15-l02"
+          "key": "one-12-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["glasses", "wearing-glasses", "person", "boss"],
+          "trains": "mod-state",
+          "meaning": {
+            "id": "Orang yang memakai kacamata adalah direktur perusahaan.",
+            "en": "The person wearing glasses is the company president."
+          },
+          "before": "めがねをかけ",
+          "after": "人はしゃちょうです",
+          "choices": ["ている", "ています", "ていました"],
+          "answer": 0,
+          "key": "one-16-l09"
         },
         {
           "kind": "drill",
@@ -438,21 +432,6 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["glasses", "wearing-glasses", "person", "boss"],
-          "trains": "mod-state",
-          "meaning": {
-            "id": "Orang yang memakai kacamata adalah atasan saya.",
-            "en": "The person wearing glasses is my boss."
-          },
-          "before": "めがねをかけ",
-          "after": "人はしゃちょうです",
-          "choices": ["ている", "ています", "ていました"],
-          "answer": 0,
-          "key": "one-20-l09"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
           "words": ["that", "hiroshima", "buy-ta", "souvenir"],
           "trains": "mod-past",
@@ -462,33 +441,33 @@
           },
           "tokens": ["それ", "は", "ひろしま", "で", "買った", "おみやげ", "です"],
           "distractors": ["ルール"],
-          "key": "one-21-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["free-na"],
-          "jp": "ひまな",
-          "choices": [
-            {
-              "id": "senggang (sebelum とき)",
-              "en": "free (before とき)"
-            },
-            {
-              "id": "nanti, sesudahnya",
-              "en": "later"
-            },
-            {
-              "id": "pemandian air panas, onsen",
-              "en": "hot spring"
-            }
-          ],
-          "answer": 0,
-          "key": "one-35-l03"
+          "key": "one-17-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["colleague"],
+          "jp": "どうりょう",
+          "choices": [
+            {
+              "id": "rekan kerja",
+              "en": "colleague, coworker"
+            },
+            {
+              "id": "rusak (mesin)",
+              "en": "breakdown, out of order"
+            },
+            {
+              "id": "benda, barang",
+              "en": "thing, object"
+            }
+          ],
+          "answer": 0,
+          "key": "one-19-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["lonely-a"],
           "jp": "さびしい",
           "choices": [
@@ -506,7 +485,34 @@
             }
           ],
           "answer": 0,
-          "key": "one-36-l02"
+          "key": "one-35-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["crosswalk"],
+          "jp": "おうだんほどう",
+          "choices": [
+            {
+              "id": "penyeberangan jalan",
+              "en": "crosswalk"
+            },
+            {
+              "id": "rusak (mesin)",
+              "en": "breakdown, out of order"
+            },
+            {
+              "id": "urusan, keperluan",
+              "en": "errand, business"
+            }
+          ],
+          "answer": 0,
+          "key": "one-37-l02"
+        },
+        {
+          "key": "one-52-l05",
+          "kind": "match",
+          "words": ["trouble-v", "broken-n", "how-to-do", "lonely-a"]
         },
         {
           "kind": "drill",
@@ -528,7 +534,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-37-l02"
+          "key": "one-39-l02"
         },
         {
           "kind": "drill",
@@ -541,49 +547,50 @@
           },
           "tokens": ["さびしい", "時、", "かぞく", "に", "電話", "をします"],
           "distractors": ["守る"],
-          "key": "one-38-l06"
+          "key": "one-36-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["rain", "toki", "outside", "go-nai"],
+          "words": ["crosswalk", "cross-v", "toki", "right", "left", "watch-masu"],
           "trains": "toki-clause",
           "meaning": {
-            "id": "Saat hujan, tidak pergi ke luar.",
-            "en": "When it rains, do not go outside."
+            "id": "Saat menyeberang di penyeberangan jalan, saya melihat kanan dan kiri.",
+            "en": "When crossing at a crosswalk, I look right and left."
           },
-          "tokens": ["雨", "の", "時、", "外", "へ", "行かない", "です"],
-          "distractors": ["こまる"],
-          "key": "one-40-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["cas-no", "come-nai"],
-          "trains": "futsuu-v",
-          "choiceTrains": ["futsuu-adj", "futsuu-v"],
-          "meaning": {
-            "id": "Nggak, nggak datang.",
-            "en": "Nah, she is not coming."
-          },
-          "choices": ["ううん、来ない", "ううん、ひまじゃない", "後で来たよ"],
-          "answer": 0,
-          "key": "one-50-l04"
+          "tokens": ["おうだんほどう", "を", "渡る", "時、", "右", "と", "左", "を", "見ます"],
+          "distractors": ["守る"],
+          "alternatives": [
+            ["おうだんほどう", "を", "渡る", "時、", "左", "を", "右", "と", "見ます"]
+          ],
+          "key": "one-38-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["yesterday", "rain", "copula-datta"],
-          "trains": "futsuu-adj",
+          "words": ["cas-no", "come-nai"],
+          "trains": "futsuu-v",
           "meaning": {
-            "id": "Kemarin hujan.",
-            "en": "It was rainy yesterday."
+            "id": "Nggak, nggak datang.",
+            "en": "Nah, she is not coming."
           },
-          "before": "きのうは雨",
+          "before": "ううん、",
           "after": "",
-          "choices": ["だった", "だでした", "だかった"],
+          "choices": ["こない", "くるない", "こるない"],
           "answer": 0,
           "key": "one-58-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["crosswalk"],
+          "meaning": {
+            "id": "penyeberangan jalan",
+            "en": "crosswalk"
+          },
+          "choices": ["おうだんほどう", "こしょう", "ようじ"],
+          "answer": 0,
+          "key": "one-59-l04"
         },
         {
           "kind": "drill",
@@ -605,90 +612,69 @@
             }
           ],
           "answer": 0,
-          "key": "one-70-l03"
+          "key": "one-69-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["crosswalk"],
-          "jp": "おうだんほどう",
+          "words": ["free-na"],
+          "jp": "ひまな",
           "choices": [
             {
-              "id": "penyeberangan jalan",
-              "en": "crosswalk"
+              "id": "senggang (sebelum とき)",
+              "en": "free (before とき)"
             },
             {
-              "id": "jembatan",
-              "en": "bridge"
+              "id": "nanti, sesudahnya",
+              "en": "later"
             },
             {
-              "id": "suatu hari nanti",
-              "en": "someday"
+              "id": "pemandian air panas, onsen",
+              "en": "hot spring"
             }
           ],
           "answer": 0,
-          "key": "one-72-l02"
-        },
-        {
-          "key": "one-86-l05",
-          "kind": "match",
-          "words": ["how-to-do", "free-na", "lonely-a", "bridge-n"]
+          "key": "one-71-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["free-na"],
+          "words": ["colleague"],
           "meaning": {
-            "id": "senggang (sebelum とき)",
-            "en": "free (before とき)"
+            "id": "rekan kerja",
+            "en": "colleague, coworker"
           },
-          "choices": ["ひまな", "後で", "おんせん"],
+          "choices": ["どうりょう", "橋", "ようじ"],
           "answer": 0,
-          "key": "one-93-l04"
+          "key": "one-88-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["crosswalk", "cross-v", "toki", "right", "left", "watch-masu"],
+          "words": ["child", "toki", "outside"],
           "trains": "toki-clause",
           "meaning": {
-            "id": "Saat menyeberang di penyeberangan jalan, saya melihat kanan dan kiri.",
-            "en": "When crossing at a crosswalk, I look right and left."
+            "id": "Waktu kecil, saya sering bermain di luar.",
+            "en": "When I was a child, I often played outside."
           },
-          "tokens": ["おうだんほどう", "を", "渡る", "時、", "右", "と", "左", "を", "見ます"],
-          "distractors": ["橋"],
-          "alternatives": [
-            ["おうだんほどう", "を", "渡る", "時、", "左", "を", "右", "と", "見ます"]
-          ],
-          "key": "one-73-l06"
+          "tokens": ["子ども", "の", "時、", "外", "でよくあそびました"],
+          "distractors": ["おうだんほどう"],
+          "key": "one-72-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["yesterday", "do-ta"],
-          "trains": "futsuu-q",
+          "words": ["house", "return-te-kara", "homework"],
+          "trains": "te-kara",
           "meaning": {
-            "id": "Kemarin ngapain?",
-            "en": "What did you do yesterday?"
+            "id": "Setelah pulang ke rumah, saya mengerjakan PR.",
+            "en": "After returning home, I do homework."
           },
-          "before": "きのう、なにを",
-          "after": "？",
-          "choices": ["した", "する", "しない"],
+          "before": "家へ帰っ",
+          "after": "、しゅくだいをします",
+          "choices": ["てから", "てまで", "てより"],
           "answer": 0,
-          "key": "one-90-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["child", "toki", "outside", "play-v"],
-          "trains": "toki-clause",
-          "meaning": {
-            "id": "Waktu kecil, sering bermain di luar.",
-            "en": "When I was a child, I often played outside."
-          },
-          "tokens": ["子ども", "の", "時、", "外", "でよく", "あそぶ"],
-          "distractors": ["橋"],
-          "key": "one-74-l06"
+          "key": "one-86-l09"
         },
         {
           "kind": "drill",
@@ -706,19 +692,7 @@
               "en": "to keep, to obey"
             }
           ],
-          "key": "one-75-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bridge-n"],
-          "meaning": {
-            "id": "jembatan",
-            "en": "bridge"
-          },
-          "choices": ["橋", "おうだんほどう", "物"],
-          "answer": 0,
-          "key": "one-71-l04"
+          "key": "one-73-l06j"
         },
         {
           "kind": "drill",
@@ -731,7 +705,37 @@
           },
           "tokens": ["きのう", "見た", "映画", "は", "長かった", "です"],
           "distractors": ["橋"],
-          "key": "one-76-l06"
+          "key": "one-74-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["bridge-n"],
+          "meaning": {
+            "id": "jembatan",
+            "en": "bridge"
+          },
+          "choices": ["橋", "おうだんほどう", "物"],
+          "answer": 0,
+          "key": "one-70-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["crosswalk", "cross-v", "toki", "right", "left", "watch-masu"],
+          "trains": "toki-clause",
+          "jp": "おうだんほどうを渡る時、右と左を見ます",
+          "meaning": {
+            "id": "Saat menyeberang di penyeberangan jalan, saya melihat kanan dan kiri.",
+            "en": "When crossing at a crosswalk, I look right and left."
+          },
+          "decoys": [
+            {
+              "id": "mematuhi, menjaga",
+              "en": "to keep, to obey"
+            }
+          ],
+          "key": "one-75-l06j"
         }
       ],
       "sessions": [
@@ -746,20 +750,20 @@
             "one-03-l02",
             "one-05-l05",
             "one-08-l04",
-            "one-12-l09",
-            "one-13-l06",
+            "one-10-l09",
+            "one-11-l06",
             "one-02-l04",
-            "one-10-l03",
-            "one-15-l02",
+            "one-12-l03",
+            "one-16-l09",
             "one-04-l04",
-            "one-20-l09",
-            "one-21-l06"
+            "one-17-l06",
+            "one-19-l02"
           ]
         },
         {
           "cards": [
             {
-              "words": ["free-na", "lonely-a"]
+              "words": ["lonely-a", "crosswalk"]
             },
             {
               "pattern": "toki-clause",
@@ -780,11 +784,11 @@
                 },
                 {
                   "pattern": "toki-clause",
-                  "words": ["rain", "toki", "outside", "go-nai"],
-                  "jp": "雨の時、外へ行かないです",
+                  "words": ["crosswalk", "cross-v", "toki", "right", "left", "watch-masu"],
+                  "jp": "おうだんほどうを渡る時、右と左を見ます",
                   "meaning": {
-                    "id": "Saat hujan, tidak pergi ke luar.",
-                    "en": "When it rains, do not go outside."
+                    "id": "Saat menyeberang di penyeberangan jalan, saya melihat kanan dan kiri.",
+                    "en": "When crossing at a crosswalk, I look right and left."
                   }
                 }
               ],
@@ -796,38 +800,38 @@
           ],
           "exercises": [
             "one-35-l03",
-            "one-36-l02",
-            "state-n-words",
             "one-37-l02",
+            "one-52-l05",
+            "one-39-l02",
             "tk-lonely-guided",
-            "one-38-l06",
+            "one-36-l06",
             "tk-rain-guided",
-            "one-40-l06",
-            "one-50-l04",
-            "one-58-l09"
+            "one-38-l06",
+            "one-58-l09",
+            "one-59-l04"
           ]
         },
         {
           "cards": [
             {
-              "words": ["bridge-n", "crosswalk"]
+              "words": ["bridge-n", "free-na"]
             },
             {
               "carrier": "外"
             }
           ],
           "exercises": [
-            "one-70-l03",
-            "one-72-l02",
-            "one-86-l05",
-            "one-93-l04",
-            "one-73-l06",
-            "one-90-l09",
-            "one-74-l06",
+            "one-69-l03",
+            "one-71-l02",
+            "state-n-words",
+            "one-88-l04",
+            "one-72-l06",
+            "one-86-l09",
+            "one-73-l06j",
             "carrier-soto",
-            "one-75-l06j",
-            "one-71-l04",
-            "one-76-l06"
+            "one-74-l06",
+            "one-70-l04",
+            "one-75-l06j"
           ]
         }
       ]
@@ -927,10 +931,10 @@
             }
           ],
           "answer": 0,
-          "key": "two-112-l03"
+          "key": "two-110-l03"
         },
         {
-          "key": "two-114-l05",
+          "key": "two-112-l05",
           "kind": "match",
           "words": ["turn-dial", "trouble-v", "broken-n", "how-to-do"]
         },
@@ -945,8 +949,8 @@
               "en": "breakdown, out of order"
             },
             {
-              "id": "penyeberangan jalan",
-              "en": "crosswalk"
+              "id": "jembatan",
+              "en": "bridge"
             },
             {
               "id": "urusan, keperluan",
@@ -954,7 +958,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-115-l03"
+          "key": "two-113-l03"
         },
         {
           "kind": "drill",
@@ -966,133 +970,7 @@
           },
           "choices": ["さびしい", "すごい", "かわいい"],
           "answer": 0,
-          "key": "two-118-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["hobby", "soccer", "watch-v", "koto"],
-          "trains": "shumi-koto",
-          "meaning": {
-            "id": "Hobi saya menonton sepak bola.",
-            "en": "My hobby is watching soccer."
-          },
-          "before": "しゅみはサッカーを見る",
-          "after": "です",
-          "choices": ["こと", "もの", "とき"],
-          "answer": 0,
-          "key": "two-129-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["traffic-light", "right", "turn-v", "bank", "aru-masu"],
-          "trains": "to-cond",
-          "meaning": {
-            "id": "Kalau belok kanan di lampu lalu lintas, ada bank.",
-            "en": "Turn right at the traffic light and you will find the bank."
-          },
-          "tokens": ["しんごう", "を", "右", "へ", "まがる", "と、", "ぎんこう", "が", "あります"],
-          "distractors": ["どうやって"],
-          "key": "two-130-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["put-in-v"],
-          "meaning": {
-            "id": "memasukkan",
-            "en": "to put in, to insert"
-          },
-          "choices": ["入れる", "こまる", "なる"],
-          "answer": 0,
-          "key": "two-113-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["cas-no", "come-nai"],
-          "trains": "futsuu-v",
-          "choiceTrains": ["futsuu-adj", "futsuu-v"],
-          "jp": "ううん、来ない",
-          "choices": [
-            {
-              "id": "Nggak, nggak datang.",
-              "en": "Nah, she is not coming."
-            },
-            {
-              "id": "Nggak, nggak senggang.",
-              "en": "Nah, I am not free."
-            },
-            {
-              "id": "Datang belakangan, lho.",
-              "en": "Came later, you know."
-            }
-          ],
-          "answer": 0,
-          "key": "two-121-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["this-n", "button-n", "push-v", "ticket", "leave-masu"],
-          "trains": "to-cond",
-          "meaning": {
-            "id": "Kalau menekan tombol ini, tiketnya keluar.",
-            "en": "When you press this button, the ticket comes out."
-          },
-          "before": "このボタンをおす",
-          "after": "、きっぷが出ます",
-          "choices": ["と", "を", "に"],
-          "answer": 0,
-          "key": "two-122-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sound-n"],
-          "jp": "音",
-          "choices": [
-            {
-              "id": "suara, bunyi",
-              "en": "sound"
-            },
-            {
-              "id": "penyeberangan jalan",
-              "en": "crosswalk"
-            },
-            {
-              "id": "janji",
-              "en": "promise, appointment"
-            }
-          ],
-          "answer": 0,
-          "key": "two-139-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["crosswalk"],
-          "meaning": {
-            "id": "penyeberangan jalan",
-            "en": "crosswalk"
-          },
-          "choices": ["おうだんほどう", "音", "こしょう"],
-          "answer": 0,
-          "key": "two-160-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "button-n", "push-v", "ticket", "leave-masu"],
-          "trains": "to-cond",
-          "meaning": {
-            "id": "Kalau menekan tombol ini, tiketnya keluar.",
-            "en": "When you press this button, the ticket comes out."
-          },
-          "tokens": ["この", "ボタン", "を", "おす", "と、", "きっぷ", "が", "出ます"],
-          "distractors": ["こまる"],
-          "key": "two-140-l06"
+          "key": "two-116-l04"
         },
         {
           "kind": "drill",
@@ -1107,7 +985,128 @@
           "after": "本を読みます",
           "choices": ["まえに", "まえで", "まえを"],
           "answer": 0,
-          "key": "two-155-l09"
+          "key": "two-124-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["traffic-light", "right", "turn-v", "bank", "aru-masu"],
+          "trains": "to-cond",
+          "meaning": {
+            "id": "Kalau belok kanan di lampu lalu lintas, ada bank.",
+            "en": "Turn right at the traffic light and you will find the bank."
+          },
+          "tokens": ["しんごう", "を", "右", "へ", "まがる", "と、", "ぎんこう", "が", "あります"],
+          "distractors": ["どうやって"],
+          "key": "two-125-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["put-in-v"],
+          "meaning": {
+            "id": "memasukkan",
+            "en": "to put in, to insert"
+          },
+          "choices": ["入れる", "こまる", "なる"],
+          "answer": 0,
+          "key": "two-111-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["this-n", "button-n", "push-v", "ticket", "leave-masu"],
+          "trains": "to-cond",
+          "meaning": {
+            "id": "Kalau menekan tombol ini, tiketnya keluar.",
+            "en": "When you press this button, the ticket comes out."
+          },
+          "before": "このボタンをおす",
+          "after": "、きっぷが出ます",
+          "choices": ["と", "を", "に"],
+          "answer": 0,
+          "key": "two-118-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["lonely-a"],
+          "jp": "さびしい",
+          "choices": [
+            {
+              "id": "kesepian, sedih",
+              "en": "lonely"
+            },
+            {
+              "id": "hebat, keren",
+              "en": "amazing, awesome"
+            },
+            {
+              "id": "imut, lucu",
+              "en": "cute"
+            }
+          ],
+          "answer": 0,
+          "key": "two-121-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sound-n"],
+          "jp": "音",
+          "choices": [
+            {
+              "id": "suara, bunyi",
+              "en": "sound"
+            },
+            {
+              "id": "jembatan",
+              "en": "bridge"
+            },
+            {
+              "id": "janji",
+              "en": "promise, appointment"
+            }
+          ],
+          "answer": 0,
+          "key": "two-137-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["free-na"],
+          "meaning": {
+            "id": "senggang (sebelum とき)",
+            "en": "free (before とき)"
+          },
+          "choices": ["ひまな", "後で", "おんせん"],
+          "answer": 0,
+          "key": "two-155-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "button-n", "push-v", "ticket", "leave-masu"],
+          "trains": "to-cond",
+          "meaning": {
+            "id": "Kalau menekan tombol ini, tiketnya keluar.",
+            "en": "When you press this button, the ticket comes out."
+          },
+          "tokens": ["この", "ボタン", "を", "おす", "と、", "きっぷ", "が", "出ます"],
+          "distractors": ["こまる"],
+          "key": "two-138-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sound-n"],
+          "meaning": {
+            "id": "suara, bunyi",
+            "en": "sound"
+          },
+          "choices": ["音", "橋", "やくそく"],
+          "answer": 0,
+          "key": "two-152-l04"
         },
         {
           "kind": "drill",
@@ -1120,21 +1119,19 @@
           },
           "tokens": ["まっすぐ", "行く", "と、", "橋", "が", "あります"],
           "distractors": ["音"],
-          "key": "two-142-l06"
+          "key": "two-140-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["cas-no", "not-free"],
-          "trains": "futsuu-adj",
-          "choiceTrains": ["futsuu-adj", "futsuu-v"],
+          "words": ["story-n"],
           "meaning": {
-            "id": "Nggak, nggak senggang.",
-            "en": "Nah, I am not free."
+            "id": "cerita, pembicaraan",
+            "en": "story, talk"
           },
-          "choices": ["ううん、ひまじゃない", "このやたい、おいしいね", "ううん、来ない"],
+          "choices": ["話", "音", "いつか"],
           "answer": 0,
-          "key": "two-152-l04"
+          "key": "two-158-l04"
         },
         {
           "kind": "drill",
@@ -1152,22 +1149,19 @@
               "en": "to be troubled"
             }
           ],
-          "key": "two-141-l06j"
+          "key": "two-139-l06j"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["every-day", "medicine", "drink-nakereba"],
-          "trains": "nakereba",
+          "type": "L04",
+          "words": ["place-n"],
           "meaning": {
-            "id": "Setiap hari harus minum obat.",
-            "en": "You must take medicine every day."
+            "id": "tempat",
+            "en": "place"
           },
-          "before": "毎日薬を飲ま",
-          "after": "なりません",
-          "choices": ["なければ", "ないでは", "なくでは"],
+          "choices": ["所", "音", "こしょう"],
           "answer": 0,
-          "key": "two-159-l09"
+          "key": "two-161-l04"
         },
         {
           "kind": "drill",
@@ -1185,19 +1179,19 @@
               "en": "how, in what way"
             }
           ],
-          "key": "two-143-l06j"
+          "key": "two-141-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sound-n"],
+          "words": ["took-photo-ta"],
           "meaning": {
-            "id": "suara, bunyi",
-            "en": "sound"
+            "id": "memotret (bentuk た)",
+            "en": "took (a photo, た-form)"
           },
-          "choices": ["音", "おうだんほどう", "やくそく"],
+          "choices": ["とった", "した", "おいしかった"],
           "answer": 0,
-          "key": "two-156-l04"
+          "key": "two-163-l04"
         },
         {
           "kind": "drill",
@@ -1219,24 +1213,24 @@
             }
           ],
           "answer": 0,
-          "key": "two-177-l03"
+          "key": "two-173-l03"
         },
         {
-          "key": "two-191-l05",
+          "key": "two-187-l05",
           "kind": "match",
           "words": ["put-in-v", "turn-dial", "sound-n", "move-v"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["colleague"],
+          "words": ["met-ta"],
           "meaning": {
-            "id": "rekan kerja",
-            "en": "colleague, coworker"
+            "id": "bertemu (bentuk た)",
+            "en": "met (た-form)"
           },
-          "choices": ["どうりょう", "音", "いつか"],
+          "choices": ["会った", "送った", "おもしろかった"],
           "answer": 0,
-          "key": "two-196-l04"
+          "key": "two-190-l04"
         },
         {
           "kind": "drill",
@@ -1249,7 +1243,73 @@
           },
           "tokens": ["ここ", "を", "右", "へ", "まわす", "と、", "音", "が", "出ます"],
           "distractors": ["こまる"],
-          "key": "two-179-l06"
+          "key": "two-175-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["meeting-n"],
+          "jp": "かいぎ",
+          "choices": [
+            {
+              "id": "rapat",
+              "en": "meeting"
+            },
+            {
+              "id": "suara, bunyi",
+              "en": "sound"
+            },
+            {
+              "id": "jembatan",
+              "en": "bridge"
+            }
+          ],
+          "answer": 0,
+          "key": "two-191-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["blue-a", "coat-n", "buy-ta", "shop", "near-a"],
+          "trains": "mod-past",
+          "meaning": {
+            "id": "Toko tempat saya membeli mantel biru itu dekat.",
+            "en": "The shop where I bought the blue coat is near."
+          },
+          "tokens": ["青い", "コート", "を", "買った", "店", "は", "近い", "です"],
+          "distractors": ["まわす"],
+          "alternatives": [["買った", "店", "は", "青い", "コート", "を", "近い", "です"]],
+          "key": "two-177-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["move-v"],
+          "meaning": {
+            "id": "bergerak, beroperasi",
+            "en": "to move, to operate"
+          },
+          "choices": ["動く", "はく", "ひく"],
+          "answer": 0,
+          "key": "two-174-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["here", "right", "turn-dial", "sound-n", "leave-masu"],
+          "trains": "to-cond",
+          "jp": "ここを右へまわすと、音が出ます",
+          "meaning": {
+            "id": "Kalau memutar ini ke kanan, suaranya keluar.",
+            "en": "When you turn this to the right, the sound comes out."
+          },
+          "decoys": [
+            {
+              "id": "kesulitan, bingung",
+              "en": "to be troubled"
+            }
+          ],
+          "key": "two-178-l06j"
         },
         {
           "kind": "drill",
@@ -1271,75 +1331,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-202-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["blue-a", "coat-n", "buy-ta", "shop", "near-a"],
-          "trains": "mod-past",
-          "meaning": {
-            "id": "Toko tempat saya membeli mantel biru itu dekat.",
-            "en": "The shop where I bought the blue coat is near."
-          },
-          "tokens": ["青い", "コート", "を", "買った", "店", "は", "近い", "です"],
-          "distractors": ["まわす"],
-          "alternatives": [["買った", "店", "は", "青い", "コート", "を", "近い", "です"]],
-          "key": "two-181-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["move-v"],
-          "meaning": {
-            "id": "bergerak, beroperasi",
-            "en": "to move, to operate"
-          },
-          "choices": ["動く", "はく", "ひく"],
-          "answer": 0,
-          "key": "two-178-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["here", "right", "turn-dial", "sound-n", "leave-masu"],
-          "trains": "to-cond",
-          "jp": "ここを右へまわすと、音が出ます",
-          "meaning": {
-            "id": "Kalau memutar ini ke kanan, suaranya keluar.",
-            "en": "When you turn this to the right, the sound comes out."
-          },
-          "decoys": [
-            {
-              "id": "kesulitan, bingung",
-              "en": "to be troubled"
-            }
-          ],
-          "key": "two-182-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["cas-no", "not-free"],
-          "trains": "futsuu-adj",
-          "choiceTrains": ["futsuu-v", "futsuu-v"],
-          "jp": "ううん、ひまじゃない",
-          "choices": [
-            {
-              "id": "Nggak, nggak senggang.",
-              "en": "Nah, I am not free."
-            },
-            {
-              "id": "Iya, pergi.",
-              "en": "Yeah, I am going."
-            },
-            {
-              "id": "Nggak, nggak datang.",
-              "en": "Nah, she is not coming."
-            }
-          ],
-          "answer": 0,
-          "key": "two-193-l02"
+          "key": "two-196-l02"
         },
         {
           "kind": "drill",
@@ -1357,29 +1349,29 @@
               "en": "sound"
             }
           ],
-          "key": "two-180-l06j"
+          "key": "two-176-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["meeting-n"],
-          "jp": "かいぎ",
+          "words": ["colleague"],
+          "jp": "どうりょう",
           "choices": [
             {
-              "id": "rapat",
-              "en": "meeting"
+              "id": "rekan kerja",
+              "en": "colleague, coworker"
             },
             {
               "id": "suara, bunyi",
               "en": "sound"
             },
             {
-              "id": "penyeberangan jalan",
-              "en": "crosswalk"
+              "id": "suatu hari nanti",
+              "en": "someday"
             }
           ],
           "answer": 0,
-          "key": "two-195-l03"
+          "key": "two-189-l03"
         }
       ],
       "sessions": [
@@ -1422,17 +1414,17 @@
             }
           ],
           "exercises": [
-            "two-112-l03",
-            "two-114-l05",
-            "two-115-l03",
-            "two-118-l04",
+            "two-110-l03",
+            "two-112-l05",
+            "two-113-l03",
+            "two-116-l04",
             "to-button-guided",
-            "two-129-l09",
-            "two-130-l06",
+            "two-124-l09",
+            "two-125-l06",
             "to-right-guided",
-            "two-113-l04",
-            "two-121-l02",
-            "two-122-l09"
+            "two-111-l04",
+            "two-118-l09",
+            "two-121-l02"
           ]
         },
         {
@@ -1442,17 +1434,17 @@
             }
           ],
           "exercises": [
-            "two-139-l03",
+            "two-137-l03",
             "machine-v-words",
-            "two-160-l04",
-            "two-140-l06",
-            "two-155-l09",
-            "two-142-l06",
+            "two-155-l04",
+            "two-138-l06",
             "two-152-l04",
+            "two-140-l06",
+            "two-158-l04",
+            "two-139-l06j",
+            "two-161-l04",
             "two-141-l06j",
-            "two-159-l09",
-            "two-143-l06j",
-            "two-156-l04"
+            "two-163-l04"
           ]
         },
         {
@@ -1462,17 +1454,17 @@
             }
           ],
           "exercises": [
-            "two-177-l03",
-            "two-191-l05",
-            "two-196-l04",
-            "two-179-l06",
-            "two-202-l02",
-            "two-181-l06",
-            "two-178-l04",
-            "two-182-l06j",
-            "two-193-l02",
-            "two-180-l06j",
-            "two-195-l03"
+            "two-173-l03",
+            "two-187-l05",
+            "two-190-l04",
+            "two-175-l06",
+            "two-191-l02",
+            "two-177-l06",
+            "two-174-l04",
+            "two-178-l06j",
+            "two-196-l02",
+            "two-176-l06j",
+            "two-189-l03"
           ]
         }
       ]
@@ -1500,7 +1492,7 @@
               "words": ["ticket", "how-to-do", "buy-masu"],
               "jp": "きっぷはどうやって買いますか",
               "meaning": {
-                "id": "Tiketnya dibeli dengan cara bagaimana?",
+                "id": "Bagaimana cara membeli tiketnya?",
                 "en": "How do you buy a ticket?"
               }
             },
@@ -1509,7 +1501,7 @@
               "words": ["station", "how-to-do", "go-masu"],
               "jp": "駅までどうやって行きますか",
               "meaning": {
-                "id": "Ke stasiun pergi dengan cara bagaimana?",
+                "id": "Bagaimana cara pergi ke stasiun?",
                 "en": "How do you get to the station?"
               }
             }
@@ -1530,7 +1522,7 @@
               "words": ["ticket", "how-to-do", "buy-masu"],
               "jp": "きっぷはどうやって買いますか",
               "meaning": {
-                "id": "Tiketnya dibeli dengan cara bagaimana?",
+                "id": "Bagaimana cara membeli tiketnya?",
                 "en": "How do you buy a ticket?"
               }
             },
@@ -1551,7 +1543,7 @@
                 "words": ["ticket", "how-to-do", "buy-masu"],
                 "jp": "きっぷはどうやって買いますか",
                 "meaning": {
-                  "id": "Tiketnya dibeli dengan cara bagaimana?",
+                  "id": "Bagaimana cara membeli tiketnya?",
                   "en": "How do you buy a ticket?"
                 }
               },
@@ -1571,7 +1563,7 @@
                 "words": ["station", "how-to-do", "go-masu"],
                 "jp": "駅までどうやって行きますか",
                 "meaning": {
-                  "id": "Ke stasiun pergi dengan cara bagaimana?",
+                  "id": "Bagaimana cara pergi ke stasiun?",
                   "en": "How do you get to the station?"
                 }
               },
@@ -1591,7 +1583,7 @@
                 "words": ["ticket", "how-to-do", "buy-masu"],
                 "jp": "きっぷはどうやって買いますか",
                 "meaning": {
-                  "id": "Tiketnya dibeli dengan cara bagaimana?",
+                  "id": "Bagaimana cara membeli tiketnya?",
                   "en": "How do you buy a ticket?"
                 }
               },
@@ -1656,7 +1648,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-226-l03"
+          "key": "three-222-l03"
         },
         {
           "kind": "drill",
@@ -1678,44 +1670,44 @@
             }
           ],
           "answer": 0,
-          "key": "three-228-l02"
+          "key": "three-224-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["crosswalk"],
+          "jp": "おうだんほどう",
+          "choices": [
+            {
+              "id": "penyeberangan jalan",
+              "en": "crosswalk"
+            },
+            {
+              "id": "suara, bunyi",
+              "en": "sound"
+            },
+            {
+              "id": "rusak (mesin)",
+              "en": "breakdown, out of order"
+            }
+          ],
+          "answer": 0,
+          "key": "three-226-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["story-n"],
+          "words": ["long-katta"],
           "meaning": {
-            "id": "cerita, pembicaraan",
-            "en": "story, talk"
+            "id": "panjang (lampau)",
+            "en": "was long"
           },
-          "choices": ["話", "音", "いつか"],
+          "choices": ["長かった", "とった", "した"],
           "answer": 0,
-          "key": "three-233-l04"
+          "key": "three-229-l04"
         },
         {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["free-na"],
-          "jp": "ひまな",
-          "choices": [
-            {
-              "id": "senggang (sebelum とき)",
-              "en": "free (before とき)"
-            },
-            {
-              "id": "nanti, sesudahnya",
-              "en": "later"
-            },
-            {
-              "id": "pemandian air panas, onsen",
-              "en": "hot spring"
-            }
-          ],
-          "answer": 0,
-          "key": "three-230-l02"
-        },
-        {
-          "key": "three-234-l05",
+          "key": "three-230-l05",
           "kind": "match",
           "words": ["turn-dial", "sound-n", "move-v", "move-masu"]
         },
@@ -1725,14 +1717,14 @@
           "words": ["station", "how-to-do", "go-masu"],
           "trains": "douyatte",
           "meaning": {
-            "id": "Ke stasiun pergi dengan cara bagaimana?",
+            "id": "Bagaimana cara pergi ke stasiun?",
             "en": "How do you get to the station?"
           },
           "before": "駅まで",
           "after": "行きますか",
           "choices": ["どうやって", "どんな", "どちら"],
           "answer": 0,
-          "key": "three-236-l09"
+          "key": "three-231-l09"
         },
         {
           "kind": "drill",
@@ -1744,7 +1736,7 @@
           },
           "choices": ["動きます", "こまります", "なります"],
           "answer": 0,
-          "key": "three-227-l04"
+          "key": "three-223-l04"
         },
         {
           "kind": "drill",
@@ -1752,12 +1744,12 @@
           "words": ["ticket", "how-to-do", "buy-masu"],
           "trains": "douyatte",
           "meaning": {
-            "id": "Tiketnya dibeli dengan cara bagaimana?",
+            "id": "Bagaimana cara membeli tiketnya?",
             "en": "How do you buy a ticket?"
           },
           "tokens": ["きっぷ", "は", "どうやって", "買います", "か"],
-          "distractors": ["さびしい"],
-          "key": "three-237-l06"
+          "distractors": ["おうだんほどう"],
+          "key": "three-232-l06"
         },
         {
           "kind": "drill",
@@ -1769,31 +1761,29 @@
           },
           "choices": ["こまります", "動きます", "なります"],
           "answer": 0,
-          "key": "three-229-l04"
+          "key": "three-225-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["cas-no", "not-free"],
-          "trains": "futsuu-adj",
-          "choiceTrains": ["futsuu-v", "futsuu-v"],
-          "jp": "ううん、ひまじゃない",
+          "type": "L02",
+          "words": ["bridge-n"],
+          "jp": "橋",
           "choices": [
             {
-              "id": "Nggak, nggak senggang.",
-              "en": "Nah, I am not free."
+              "id": "jembatan",
+              "en": "bridge"
             },
             {
-              "id": "Iya, pergi.",
-              "en": "Yeah, I am going."
+              "id": "suara, bunyi",
+              "en": "sound"
             },
             {
-              "id": "Nggak, nggak datang.",
-              "en": "Nah, she is not coming."
+              "id": "janji",
+              "en": "promise, appointment"
             }
           ],
           "answer": 0,
-          "key": "three-235-l03"
+          "key": "three-234-l02"
         },
         {
           "kind": "drill",
@@ -1815,24 +1805,24 @@
             }
           ],
           "answer": 0,
-          "key": "three-254-l03"
+          "key": "three-250-l03"
         },
         {
-          "key": "three-268-l05",
+          "key": "three-264-l05",
           "kind": "match",
           "words": ["move-masu", "trouble-masu", "turn-dial-masu"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["place-n"],
+          "words": ["coat-n"],
           "meaning": {
-            "id": "tempat",
-            "en": "place"
+            "id": "mantel, jaket panjang",
+            "en": "coat"
           },
-          "choices": ["所", "音", "こしょう"],
+          "choices": ["コート", "音", "橋"],
           "answer": 0,
-          "key": "three-270-l04"
+          "key": "three-266-l04"
         },
         {
           "kind": "drill",
@@ -1840,12 +1830,12 @@
           "words": ["station", "how-to-do", "go-masu"],
           "trains": "douyatte",
           "meaning": {
-            "id": "Ke stasiun pergi dengan cara bagaimana?",
+            "id": "Bagaimana cara pergi ke stasiun?",
             "en": "How do you get to the station?"
           },
           "tokens": ["駅", "まで", "どうやって", "行きます", "か"],
           "distractors": ["こまります"],
-          "key": "three-256-l06"
+          "key": "three-252-l06"
         },
         {
           "kind": "drill",
@@ -1857,7 +1847,7 @@
           },
           "choices": ["まわします", "こまります", "なります"],
           "answer": 0,
-          "key": "three-255-l04"
+          "key": "three-251-l04"
         },
         {
           "kind": "drill",
@@ -1866,7 +1856,7 @@
           "trains": "douyatte",
           "jp": "きっぷはどうやって買いますか",
           "meaning": {
-            "id": "Tiketnya dibeli dengan cara bagaimana?",
+            "id": "Bagaimana cara membeli tiketnya?",
             "en": "How do you buy a ticket?"
           },
           "decoys": [
@@ -1875,19 +1865,19 @@
               "en": "to turn, to twist"
             }
           ],
-          "key": "three-257-l06j"
+          "key": "three-253-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["took-photo-ta"],
+          "words": ["sent-ta"],
           "meaning": {
-            "id": "memotret (bentuk た)",
-            "en": "took (a photo, た-form)"
+            "id": "mengirim (bentuk た)",
+            "en": "sent (た-form)"
           },
-          "choices": ["とった", "した", "おいしかった"],
+          "choices": ["送った", "おもしろかった", "会った"],
           "answer": 0,
-          "key": "three-273-l04"
+          "key": "three-269-l04"
         },
         {
           "kind": "drill",
@@ -1899,19 +1889,19 @@
           },
           "tokens": ["橋", "を", "渡って、", "左", "へ", "まがって", "ください"],
           "distractors": ["こまります"],
-          "key": "three-258-l06"
+          "key": "three-254-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["met-ta"],
+          "words": ["wear-hat"],
           "meaning": {
-            "id": "bertemu (bentuk た)",
-            "en": "met (た-form)"
+            "id": "memakai (topi)",
+            "en": "to wear (a hat)"
           },
-          "choices": ["会った", "送った", "おもしろかった"],
+          "choices": ["かぶる", "入れる", "なる"],
           "answer": 0,
-          "key": "three-276-l04"
+          "key": "three-272-l04"
         },
         {
           "kind": "drill",
@@ -1920,7 +1910,7 @@
           "trains": "douyatte",
           "jp": "駅までどうやって行きますか",
           "meaning": {
-            "id": "Ke stasiun pergi dengan cara bagaimana?",
+            "id": "Bagaimana cara pergi ke stasiun?",
             "en": "How do you get to the station?"
           },
           "decoys": [
@@ -1929,19 +1919,19 @@
               "en": "lonely"
             }
           ],
-          "key": "three-259-l06j"
+          "key": "three-255-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["long-katta"],
+          "words": ["wear-shoes"],
           "meaning": {
-            "id": "panjang (lampau)",
-            "en": "was long"
+            "id": "memakai (celana, sepatu)",
+            "en": "to put on (trousers, shoes)"
           },
-          "choices": ["長かった", "とった", "した"],
+          "choices": ["はく", "動く", "ひく"],
           "answer": 0,
-          "key": "three-279-l04"
+          "key": "three-275-l04"
         },
         {
           "kind": "drill",
@@ -1955,7 +1945,7 @@
           "tokens": ["着物", "を", "着ている", "人", "は", "いもうと", "です"],
           "distractors": ["どうやって"],
           "alternatives": [["着ている", "人", "は", "着物", "を", "いもうと", "です"]],
-          "key": "three-260-l06"
+          "key": "three-256-l06"
         },
         {
           "kind": "drill",
@@ -1977,17 +1967,17 @@
             }
           ],
           "answer": 0,
-          "key": "three-294-l03"
+          "key": "three-290-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["colleague"],
-          "jp": "どうりょう",
+          "words": ["story-n"],
+          "jp": "話",
           "choices": [
             {
-              "id": "rekan kerja",
-              "en": "colleague, coworker"
+              "id": "cerita, pembicaraan",
+              "en": "story, talk"
             },
             {
               "id": "suara, bunyi",
@@ -1999,19 +1989,19 @@
             }
           ],
           "answer": 0,
-          "key": "three-311-l02"
+          "key": "three-307-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["coat-n"],
+          "words": ["tie-n"],
           "meaning": {
-            "id": "mantel, jaket panjang",
-            "en": "coat"
+            "id": "dasi",
+            "en": "necktie"
           },
-          "choices": ["コート", "音", "おうだんほどう"],
+          "choices": ["ネクタイ", "音", "こしょう"],
           "answer": 0,
-          "key": "three-315-l04"
+          "key": "three-311-l04"
         },
         {
           "kind": "drill",
@@ -2019,12 +2009,12 @@
           "words": ["glasses", "wearing-glasses", "person", "boss"],
           "trains": "mod-state",
           "meaning": {
-            "id": "Orang yang memakai kacamata adalah atasan saya.",
-            "en": "The person wearing glasses is my boss."
+            "id": "Orang yang memakai kacamata adalah direktur perusahaan.",
+            "en": "The person wearing glasses is the company president."
           },
           "tokens": ["めがね", "を", "かけている", "人", "は", "しゃちょう", "です"],
           "distractors": ["まわします"],
-          "key": "three-295-l06"
+          "key": "three-291-l06"
         },
         {
           "kind": "drill",
@@ -2041,17 +2031,17 @@
               "en": "how, in what way"
             }
           ],
-          "key": "three-296-l06j"
+          "key": "three-292-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["colleague"],
-          "jp": "どうりょう",
+          "words": ["story-n"],
+          "jp": "話",
           "choices": [
             {
-              "id": "rekan kerja",
-              "en": "colleague, coworker"
+              "id": "cerita, pembicaraan",
+              "en": "story, talk"
             },
             {
               "id": "suara, bunyi",
@@ -2063,7 +2053,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-309-l03"
+          "key": "three-305-l03"
         },
         {
           "kind": "drill",
@@ -2076,37 +2066,37 @@
           },
           "tokens": ["青い", "ぼうし", "を", "かぶっている", "人", "は", "だれ", "ですか"],
           "distractors": ["まわします"],
-          "key": "three-297-l06"
+          "key": "three-293-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sent-ta"],
+          "words": ["sweater-n"],
           "meaning": {
-            "id": "mengirim (bentuk た)",
-            "en": "sent (た-form)"
+            "id": "sweter",
+            "en": "sweater"
           },
-          "choices": ["送った", "おもしろかった", "会った"],
+          "choices": ["セーター", "音", "ようじ"],
           "answer": 0,
-          "key": "three-320-l04"
+          "key": "three-316-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["rain", "toki", "outside", "go-nai"],
-          "trains": "toki-clause",
-          "jp": "雨の時、外へ行かないです",
+          "words": ["glasses", "wearing-glasses", "person", "boss"],
+          "trains": "mod-state",
+          "jp": "めがねをかけている人はしゃちょうです",
           "meaning": {
-            "id": "Saat hujan, tidak pergi ke luar.",
-            "en": "When it rains, do not go outside."
+            "id": "Orang yang memakai kacamata adalah direktur perusahaan.",
+            "en": "The person wearing glasses is the company president."
           },
           "decoys": [
             {
-              "id": "kesulitan, bingung",
-              "en": "to be troubled"
+              "id": "kesepian, sedih",
+              "en": "lonely"
             }
           ],
-          "key": "three-298-l06j"
+          "key": "three-294-l06j"
         }
       ],
       "sessions": [
@@ -2128,7 +2118,7 @@
                   "words": ["ticket", "how-to-do", "buy-masu"],
                   "jp": "きっぷはどうやって買いますか",
                   "meaning": {
-                    "id": "Tiketnya dibeli dengan cara bagaimana?",
+                    "id": "Bagaimana cara membeli tiketnya?",
                     "en": "How do you buy a ticket?"
                   }
                 },
@@ -2137,7 +2127,7 @@
                   "words": ["station", "how-to-do", "go-masu"],
                   "jp": "駅までどうやって行きますか",
                   "meaning": {
-                    "id": "Ke stasiun pergi dengan cara bagaimana?",
+                    "id": "Bagaimana cara pergi ke stasiun?",
                     "en": "How do you get to the station?"
                   }
                 }
@@ -2149,18 +2139,18 @@
             }
           ],
           "exercises": [
+            "three-222-l03",
+            "three-224-l02",
             "three-226-l03",
-            "three-228-l02",
-            "three-233-l04",
-            "three-230-l02",
-            "dy-ticket-guided",
-            "three-234-l05",
-            "three-236-l09",
-            "three-227-l04",
-            "three-237-l06",
             "three-229-l04",
+            "dy-ticket-guided",
+            "three-230-l05",
+            "three-231-l09",
+            "three-223-l04",
+            "three-232-l06",
+            "three-225-l04",
             "dy-station-guided",
-            "three-235-l03"
+            "three-234-l02"
           ]
         },
         {
@@ -2170,18 +2160,18 @@
             }
           ],
           "exercises": [
-            "three-254-l03",
-            "three-268-l05",
-            "three-270-l04",
-            "three-256-l06",
-            "three-255-l04",
-            "three-257-l06j",
-            "three-273-l04",
-            "three-258-l06",
-            "three-276-l04",
-            "three-259-l06j",
-            "three-279-l04",
-            "three-260-l06"
+            "three-250-l03",
+            "three-264-l05",
+            "three-266-l04",
+            "three-252-l06",
+            "three-251-l04",
+            "three-253-l06j",
+            "three-269-l04",
+            "three-254-l06",
+            "three-272-l04",
+            "three-255-l06j",
+            "three-275-l04",
+            "three-256-l06"
           ]
         },
         {
@@ -2191,17 +2181,17 @@
             }
           ],
           "exercises": [
-            "three-294-l03",
+            "three-290-l03",
             "masu-c2-words",
-            "three-311-l02",
-            "three-315-l04",
-            "three-295-l06",
+            "three-307-l02",
+            "three-311-l04",
+            "three-291-l06",
             "dy-listen",
-            "three-296-l06j",
-            "three-309-l03",
-            "three-297-l06",
-            "three-320-l04",
-            "three-298-l06j"
+            "three-292-l06j",
+            "three-305-l03",
+            "three-293-l06",
+            "three-316-l04",
+            "three-294-l06j"
           ]
         }
       ]
@@ -2223,7 +2213,7 @@
               "words": ["ticket", "how-to-do", "buy-masu"],
               "jp": "きっぷはどうやって買いますか",
               "meaning": {
-                "id": "Tiketnya dibeli dengan cara bagaimana?",
+                "id": "Bagaimana cara membeli tiketnya?",
                 "en": "How do you buy a ticket?"
               }
             },
@@ -2244,7 +2234,7 @@
                 "words": ["ticket", "how-to-do", "buy-masu"],
                 "jp": "きっぷはどうやって買いますか",
                 "meaning": {
-                  "id": "Tiketnya dibeli dengan cara bagaimana?",
+                  "id": "Bagaimana cara membeli tiketnya?",
                   "en": "How do you buy a ticket?"
                 }
               },
@@ -2264,7 +2254,7 @@
                 "words": ["station", "how-to-do", "go-masu"],
                 "jp": "駅までどうやって行きますか",
                 "meaning": {
-                  "id": "Ke stasiun pergi dengan cara bagaimana?",
+                  "id": "Bagaimana cara pergi ke stasiun?",
                   "en": "How do you get to the station?"
                 }
               },
@@ -2284,7 +2274,7 @@
                 "words": ["ticket", "how-to-do", "buy-masu"],
                 "jp": "きっぷはどうやって買いますか",
                 "meaning": {
-                  "id": "Tiketnya dibeli dengan cara bagaimana?",
+                  "id": "Bagaimana cara membeli tiketnya?",
                   "en": "How do you buy a ticket?"
                 }
               },
@@ -2351,9 +2341,9 @@
             "id": "memasukkan (sopan)",
             "en": "puts in (polite)"
           },
-          "choices": ["入れます", "まわします", "出来ます"],
+          "choices": ["入れます", "まわします", "できます"],
           "answer": 0,
-          "key": "four-341-l04"
+          "key": "four-337-l04"
         },
         {
           "kind": "drill",
@@ -2365,44 +2355,44 @@
             "en": "Who is the person wearing a hat?"
           },
           "tokens": ["ぼうし", "を", "かぶっている", "人", "は", "だれ", "ですか"],
-          "distractors": ["さびしい"],
-          "key": "four-342-l06"
+          "distractors": ["おうだんほどう"],
+          "key": "four-338-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["lonely-a"],
-          "jp": "さびしい",
+          "words": ["free-na"],
+          "jp": "ひまな",
           "choices": [
             {
-              "id": "kesepian, sedih",
-              "en": "lonely"
+              "id": "senggang (sebelum とき)",
+              "en": "free (before とき)"
             },
             {
-              "id": "hebat, keren",
-              "en": "amazing, awesome"
+              "id": "nanti, sesudahnya",
+              "en": "later"
             },
             {
-              "id": "imut, lucu",
-              "en": "cute"
+              "id": "pemandian air panas, onsen",
+              "en": "hot spring"
             }
           ],
           "answer": 0,
-          "key": "four-339-l03"
+          "key": "four-335-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["bridge-n"],
-          "jp": "橋",
+          "words": ["sound-n"],
+          "jp": "音",
           "choices": [
-            {
-              "id": "jembatan",
-              "en": "bridge"
-            },
             {
               "id": "suara, bunyi",
               "en": "sound"
+            },
+            {
+              "id": "jembatan",
+              "en": "bridge"
             },
             {
               "id": "janji",
@@ -2410,19 +2400,19 @@
             }
           ],
           "answer": 0,
-          "key": "four-340-l02"
+          "key": "four-336-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["wear-hat"],
+          "words": ["wearing-hat"],
           "meaning": {
-            "id": "memakai (topi)",
-            "en": "to wear (a hat)"
+            "id": "sedang memakai topi (biasa)",
+            "en": "wearing a hat (plain)"
           },
-          "choices": ["かぶる", "入れる", "なる"],
+          "choices": ["かぶっている", "かけている", "はいている"],
           "answer": 0,
-          "key": "four-345-l04"
+          "key": "four-341-l04"
         },
         {
           "kind": "drill",
@@ -2436,7 +2426,7 @@
           "tokens": ["青い", "セーター", "を", "着ている", "人", "は", "友だち", "です"],
           "distractors": ["どうやって"],
           "alternatives": [["着ている", "人", "は", "青い", "セーター", "を", "友だち", "です"]],
-          "key": "four-346-l06"
+          "key": "four-342-l06"
         },
         {
           "kind": "drill",
@@ -2449,99 +2439,19 @@
           },
           "tokens": ["朝ご飯", "を", "食べる", "時間", "がありません"],
           "distractors": ["こまる"],
-          "key": "four-365-l06"
+          "key": "four-361-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["wear-shoes"],
+          "words": ["wearing-shoes"],
           "meaning": {
-            "id": "memakai (celana, sepatu)",
-            "en": "to put on (trousers, shoes)"
+            "id": "sedang memakai sepatu/celana (biasa)",
+            "en": "wearing shoes/pants (plain)"
           },
-          "choices": ["はく", "動く", "ひく"],
+          "choices": ["はいている", "かけている", "入った"],
           "answer": 0,
-          "key": "four-366-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["cas-no", "come-nai"],
-          "trains": "futsuu-v",
-          "choiceTrains": ["futsuu-adj", "futsuu-v"],
-          "jp": "ううん、来ない",
-          "choices": ["ううん、来ない", "ううん、ひまじゃない", "後で来たよ"],
-          "answer": 0,
-          "key": "four-388-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["crosswalk"],
-          "jp": "おうだんほどう",
-          "choices": [
-            {
-              "id": "penyeberangan jalan",
-              "en": "crosswalk"
-            },
-            {
-              "id": "suara, bunyi",
-              "en": "sound"
-            },
-            {
-              "id": "rusak (mesin)",
-              "en": "breakdown, out of order"
-            }
-          ],
-          "answer": 0,
-          "key": "four-389-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["today", "friend", "meet-v", "promise-n"],
-          "trains": "mod-plain",
-          "meaning": {
-            "id": "Hari ini saya ada janji bertemu teman.",
-            "en": "Today I have a promise to meet a friend."
-          },
-          "tokens": ["今日", "は", "友だち", "と", "会う", "やくそく", "があります"],
-          "distractors": ["どうやって"],
-          "key": "four-367-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tie-n"],
-          "meaning": {
-            "id": "dasi",
-            "en": "necktie"
-          },
-          "choices": ["ネクタイ", "音", "こしょう"],
-          "answer": 0,
-          "key": "four-368-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sound-n"],
-          "jp": "音",
-          "choices": [
-            {
-              "id": "suara, bunyi",
-              "en": "sound"
-            },
-            {
-              "id": "penyeberangan jalan",
-              "en": "crosswalk"
-            },
-            {
-              "id": "janji",
-              "en": "promise, appointment"
-            }
-          ],
-          "answer": 0,
-          "key": "four-391-l02"
+          "key": "four-362-l04"
         },
         {
           "kind": "drill",
@@ -2563,7 +2473,85 @@
             }
           ],
           "answer": 0,
-          "key": "four-395-l03"
+          "key": "four-384-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["move-v"],
+          "jp": "動く",
+          "choices": [
+            {
+              "id": "bergerak, beroperasi",
+              "en": "to move, to operate"
+            },
+            {
+              "id": "memakai (celana, sepatu)",
+              "en": "to put on (trousers, shoes)"
+            },
+            {
+              "id": "memainkan (alat musik petik/tuts)",
+              "en": "to play (piano/guitar)"
+            }
+          ],
+          "answer": 0,
+          "key": "four-386-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["today", "friend", "meet-v", "promise-n"],
+          "trains": "mod-plain",
+          "meaning": {
+            "id": "Hari ini saya ada janji bertemu teman.",
+            "en": "Today I have plans to meet a friend."
+          },
+          "tokens": ["今日", "は", "友だち", "と", "会う", "やくそく", "があります"],
+          "distractors": ["どうやって"],
+          "key": "four-363-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["wearing-clothes"],
+          "meaning": {
+            "id": "sedang memakai baju (biasa)",
+            "en": "wearing clothes (plain)"
+          },
+          "choices": ["着ている", "かけている", "はいている"],
+          "answer": 0,
+          "key": "four-364-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["trouble-v"],
+          "jp": "こまる",
+          "choices": ["こまる", "入れる", "集める"],
+          "answer": 0,
+          "key": "four-387-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["place-n"],
+          "jp": "所",
+          "choices": [
+            {
+              "id": "tempat",
+              "en": "place"
+            },
+            {
+              "id": "suara, bunyi",
+              "en": "sound"
+            },
+            {
+              "id": "rusak (mesin)",
+              "en": "breakdown, out of order"
+            }
+          ],
+          "answer": 0,
+          "key": "four-389-l03"
         },
         {
           "kind": "drill",
@@ -2576,50 +2564,63 @@
           },
           "tokens": ["ひろしま", "は", "いつか", "住む", "所", "です"],
           "distractors": ["こしょう"],
-          "key": "four-369-l06"
+          "key": "four-365-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sweater-n"],
+          "words": ["wearing-glasses"],
           "meaning": {
-            "id": "sweter",
-            "en": "sweater"
+            "id": "sedang memakai kacamata (biasa)",
+            "en": "wearing glasses (plain)"
           },
-          "choices": ["セーター", "音", "ようじ"],
+          "choices": ["かけている", "かぶっている", "はいている"],
           "answer": 0,
-          "key": "four-370-l04"
+          "key": "four-366-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["trouble-v"],
-          "jp": "こまる",
-          "choices": ["こまる", "入れる", "集める"],
+          "words": ["move-masu"],
+          "jp": "動きます",
+          "choices": [
+            {
+              "id": "bergerak (sopan)",
+              "en": "moves (polite)"
+            },
+            {
+              "id": "memasukkan (sopan)",
+              "en": "puts in (polite)"
+            },
+            {
+              "id": "menjadi (sopan)",
+              "en": "become (polite)"
+            }
+          ],
           "answer": 0,
-          "key": "four-392-l02j"
+          "key": "four-391-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["story-n"],
-          "jp": "話",
+          "words": ["took-photo-ta"],
+          "jp": "とった",
           "choices": [
             {
-              "id": "cerita, pembicaraan",
-              "en": "story, talk"
+              "id": "memotret (bentuk た)",
+              "en": "took (a photo, た-form)"
             },
             {
-              "id": "suara, bunyi",
-              "en": "sound"
+              "id": "melakukan (bentuk た)",
+              "en": "did (た-form)"
             },
             {
-              "id": "suatu hari nanti",
-              "en": "someday"
+              "id": "dulu enak (biasa)",
+              "en": "was delicious (plain)"
             }
           ],
           "answer": 0,
-          "key": "four-400-l03"
+          "key": "four-394-l03"
         }
       ],
       "sessions": [
@@ -2629,31 +2630,31 @@
             "mix-listen",
             "tk-transfer",
             "four-match-extra-1",
-            "four-341-l04",
-            "four-342-l06",
+            "four-337-l04",
+            "four-338-l06",
             "to-transfer",
-            "four-339-l03",
-            "four-340-l02",
+            "four-335-l03",
+            "four-336-l02",
             "dy-transfer",
-            "four-345-l04",
-            "four-346-l06"
+            "four-341-l04",
+            "four-342-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
+            "four-361-l06",
+            "four-362-l04",
+            "four-384-l03",
+            "four-386-l02",
+            "four-363-l06",
+            "four-364-l04",
+            "four-387-l02j",
+            "four-389-l03",
             "four-365-l06",
             "four-366-l04",
-            "four-388-l02j",
-            "four-389-l03",
-            "four-367-l06",
-            "four-368-l04",
             "four-391-l02",
-            "four-395-l03",
-            "four-369-l06",
-            "four-370-l04",
-            "four-392-l02j",
-            "four-400-l03"
+            "four-394-l03"
           ]
         }
       ]
@@ -2713,7 +2714,7 @@
               "words": ["station", "how-to-do", "go-masu"],
               "jp": "駅までどうやって行きますか",
               "meaning": {
-                "id": "Ke stasiun pergi dengan cara bagaimana?",
+                "id": "Bagaimana cara pergi ke stasiun?",
                 "en": "How do you get to the station?"
               }
             },
@@ -2734,7 +2735,7 @@
                 "words": ["station", "how-to-do", "go-masu"],
                 "jp": "駅までどうやって行きますか",
                 "meaning": {
-                  "id": "Ke stasiun pergi dengan cara bagaimana?",
+                  "id": "Bagaimana cara pergi ke stasiun?",
                   "en": "How do you get to the station?"
                 }
               },
@@ -2754,7 +2755,7 @@
                 "words": ["ticket", "how-to-do", "buy-masu"],
                 "jp": "きっぷはどうやって買いますか",
                 "meaning": {
-                  "id": "Tiketnya dibeli dengan cara bagaimana?",
+                  "id": "Bagaimana cara membeli tiketnya?",
                   "en": "How do you buy a ticket?"
                 }
               },
@@ -2774,7 +2775,7 @@
                 "words": ["station", "how-to-do", "go-masu"],
                 "jp": "駅までどうやって行きますか",
                 "meaning": {
-                  "id": "Ke stasiun pergi dengan cara bagaimana?",
+                  "id": "Bagaimana cara pergi ke stasiun?",
                   "en": "How do you get to the station?"
                 }
               },
@@ -2800,42 +2801,42 @@
             "en": "Bought a cute stuffed toy."
           },
           "tokens": ["かわいい", "ぬいぐるみ", "を", "買った"],
-          "distractors": ["ひまな"],
-          "key": "palm-409-l06"
+          "distractors": ["さびしい"],
+          "key": "palm-405-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["place-n"],
-          "jp": "所",
+          "words": ["met-ta"],
+          "jp": "会った",
           "choices": [
             {
-              "id": "tempat",
-              "en": "place"
+              "id": "bertemu (bentuk た)",
+              "en": "met (た-form)"
             },
             {
-              "id": "suara, bunyi",
-              "en": "sound"
+              "id": "mengirim (bentuk た)",
+              "en": "sent (た-form)"
             },
             {
-              "id": "rusak (mesin)",
-              "en": "breakdown, out of order"
+              "id": "dulu seru, menarik (biasa)",
+              "en": "was interesting (plain)"
             }
           ],
           "answer": 0,
-          "key": "palm-419-l03"
+          "key": "palm-414-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["wearing-hat"],
+          "words": ["thing-n"],
           "meaning": {
-            "id": "sedang memakai topi (biasa)",
-            "en": "wearing a hat (plain)"
+            "id": "benda, barang",
+            "en": "thing, object"
           },
-          "choices": ["かぶっている", "はいている", "着ている"],
+          "choices": ["物", "音", "おうだんほどう"],
           "answer": 0,
-          "key": "palm-420-l04"
+          "key": "palm-415-l04"
         },
         {
           "kind": "drill",
@@ -2848,25 +2849,40 @@
           },
           "tokens": ["お茶", "を", "飲んだ"],
           "distractors": ["こしょう"],
-          "key": "palm-410-l06"
+          "key": "palm-406-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["cas-no", "not-free"],
-          "trains": "futsuu-adj",
-          "choiceTrains": ["futsuu-adj", "futsuu-v"],
-          "jp": "ううん、ひまじゃない",
-          "choices": ["ううん、ひまじゃない", "このやたい、おいしいね", "ううん、来ない"],
+          "words": ["turn-dial-masu"],
+          "jp": "まわします",
+          "choices": [
+            {
+              "id": "memutar (sopan)",
+              "en": "turns (polite)"
+            },
+            {
+              "id": "memasukkan (sopan)",
+              "en": "puts in (polite)"
+            },
+            {
+              "id": "bisa (sopan)",
+              "en": "can (polite)"
+            }
+          ],
           "answer": 0,
-          "key": "palm-418-l02j"
+          "key": "palm-416-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["took-photo-ta"],
-          "jp": "とった",
+          "words": ["long-katta"],
+          "jp": "長かった",
           "choices": [
+            {
+              "id": "panjang (lampau)",
+              "en": "was long"
+            },
             {
               "id": "memotret (bentuk た)",
               "en": "took (a photo, た-form)"
@@ -2874,26 +2890,22 @@
             {
               "id": "melakukan (bentuk た)",
               "en": "did (た-form)"
-            },
-            {
-              "id": "dulu enak (biasa)",
-              "en": "was delicious (plain)"
             }
           ],
           "answer": 0,
-          "key": "palm-424-l03"
+          "key": "palm-419-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["wearing-shoes"],
+          "words": ["promise-n"],
           "meaning": {
-            "id": "sedang memakai sepatu/celana (biasa)",
-            "en": "wearing shoes/pants (plain)"
+            "id": "janji",
+            "en": "promise, appointment"
           },
-          "choices": ["はいている", "かけている", "入った"],
+          "choices": ["やくそく", "音", "橋"],
           "answer": 0,
-          "key": "palm-425-l04"
+          "key": "palm-420-l04"
         },
         {
           "kind": "drill",
@@ -2906,7 +2918,7 @@
           },
           "tokens": ["手", "を", "洗う"],
           "distractors": ["どうやって"],
-          "key": "palm-411-l06"
+          "key": "palm-407-l06"
         }
       ],
       "sessions": [
@@ -2915,16 +2927,16 @@
           "exercises": [
             "palm-tk",
             "palm-listen",
-            "palm-409-l06",
-            "palm-419-l03",
-            "palm-420-l04",
+            "palm-405-l06",
+            "palm-414-l03",
+            "palm-415-l04",
             "palm-to",
-            "palm-410-l06",
-            "palm-418-l02j",
-            "palm-424-l03",
+            "palm-406-l06",
+            "palm-416-l02",
+            "palm-419-l03",
             "palm-dy",
-            "palm-425-l04",
-            "palm-411-l06"
+            "palm-420-l04",
+            "palm-407-l06"
           ]
         }
       ]
@@ -2978,82 +2990,82 @@
           "kind": "listen",
           "lines": [
             {
-              "pattern": "douyatte",
-              "words": ["ticket", "how-to-do", "buy-masu"],
-              "jp": "きっぷはどうやって買いますか",
+              "pattern": "toki-clause",
+              "words": ["lonely-a", "toki", "family", "phone-n"],
+              "jp": "さびしい時、かぞくに電話をします",
               "meaning": {
-                "id": "Tiketnya dibeli dengan cara bagaimana?",
-                "en": "How do you buy a ticket?"
+                "id": "Saat kesepian, saya menelepon keluarga.",
+                "en": "When I am lonely, I call my family."
               }
             },
             {
-              "pattern": null,
-              "words": ["money", "put-in-masu", "button-n", "push-masu"],
-              "jp": "お金を入れます。そしてボタンをおします",
+              "pattern": "to-cond",
+              "words": ["this-n", "button-n", "push-v", "ticket", "leave-masu"],
+              "jp": "このボタンをおすと、きっぷが出ます",
               "meaning": {
-                "id": "Masukkan uang. Lalu tekan tombolnya.",
-                "en": "Put in money. Then press the button."
+                "id": "Kalau menekan tombol ini, tiketnya keluar.",
+                "en": "When you press this button, the ticket comes out."
               }
             }
           ],
           "choices": [
             [
               {
-                "pattern": "douyatte",
-                "words": ["ticket", "how-to-do", "buy-masu"],
-                "jp": "きっぷはどうやって買いますか",
+                "pattern": "toki-clause",
+                "words": ["lonely-a", "toki", "family", "phone-n"],
+                "jp": "さびしい時、かぞくに電話をします",
                 "meaning": {
-                  "id": "Tiketnya dibeli dengan cara bagaimana?",
-                  "en": "How do you buy a ticket?"
+                  "id": "Saat kesepian, saya menelepon keluarga.",
+                  "en": "When I am lonely, I call my family."
                 }
               },
               {
-                "pattern": null,
-                "words": ["money", "put-in-masu", "button-n", "push-masu"],
-                "jp": "お金を入れます。そしてボタンをおします",
+                "pattern": "to-cond",
+                "words": ["this-n", "button-n", "push-v", "ticket", "leave-masu"],
+                "jp": "このボタンをおすと、きっぷが出ます",
                 "meaning": {
-                  "id": "Masukkan uang. Lalu tekan tombolnya.",
-                  "en": "Put in money. Then press the button."
+                  "id": "Kalau menekan tombol ini, tiketnya keluar.",
+                  "en": "When you press this button, the ticket comes out."
                 }
               }
             ],
             [
               {
-                "pattern": "douyatte",
-                "words": ["station", "how-to-do", "go-masu"],
-                "jp": "駅までどうやって行きますか",
+                "pattern": "toki-clause",
+                "words": ["lonely-a", "toki", "family", "phone-n"],
+                "jp": "さびしい時、かぞくに電話をします",
                 "meaning": {
-                  "id": "Ke stasiun pergi dengan cara bagaimana?",
-                  "en": "How do you get to the station?"
+                  "id": "Saat kesepian, saya menelepon keluarga.",
+                  "en": "When I am lonely, I call my family."
                 }
               },
               {
-                "pattern": null,
-                "words": ["money", "put-in-masu", "button-n", "push-masu"],
-                "jp": "お金を入れます。そしてボタンをおします",
+                "pattern": "to-cond",
+                "words": ["traffic-light", "right", "turn-v", "bank", "aru-masu"],
+                "jp": "しんごうを右へまがると、ぎんこうがあります",
                 "meaning": {
-                  "id": "Masukkan uang. Lalu tekan tombolnya.",
-                  "en": "Put in money. Then press the button."
+                  "id": "Kalau belok kanan di lampu lalu lintas, ada bank.",
+                  "en": "Turn right at the traffic light and you will find the bank."
                 }
               }
             ],
             [
               {
-                "pattern": "douyatte",
-                "words": ["ticket", "how-to-do", "buy-masu"],
-                "jp": "きっぷはどうやって買いますか",
+                "pattern": "toki-clause",
+                "words": ["crosswalk", "cross-v", "toki", "right", "left", "watch-masu"],
+                "jp": "おうだんほどうを渡る時、右と左を見ます",
                 "meaning": {
-                  "id": "Tiketnya dibeli dengan cara bagaimana?",
-                  "en": "How do you buy a ticket?"
+                  "id": "Saat menyeberang di penyeberangan jalan, saya melihat kanan dan kiri.",
+                  "en": "When crossing at a crosswalk, I look right and left."
                 }
               },
               {
-                "pattern": null,
-                "words": ["ticket", "buy-v", "before-n", "this-n", "button-n", "push-masu"],
-                "jp": "きっぷを買う前にこのボタンをおします",
+                "pattern": "to-cond",
+                "words": ["this-n", "button-n", "push-v", "ticket", "leave-masu"],
+                "jp": "このボタンをおすと、きっぷが出ます",
                 "meaning": {
-                  "id": "Sebelum membeli tiket, tekan tombol ini.",
-                  "en": "Before buying a ticket, press this button."
+                  "id": "Kalau menekan tombol ini, tiketnya keluar.",
+                  "en": "When you press this button, the ticket comes out."
                 }
               }
             ]
@@ -3089,64 +3101,64 @@
             "en": "Yesterday’s ramen was delicious."
           },
           "tokens": ["きのう", "の", "ラーメン", "は", "おいしかった"],
-          "distractors": ["ひまな"],
-          "key": "review-441-l06"
+          "distractors": ["さびしい"],
+          "key": "review-437-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["wearing-clothes"],
+          "words": ["errand-n"],
           "meaning": {
-            "id": "sedang memakai baju (biasa)",
-            "en": "wearing clothes (plain)"
+            "id": "urusan, keperluan",
+            "en": "errand, business"
           },
-          "choices": ["着ている", "かけている", "はいている"],
+          "choices": ["ようじ", "音", "いつか"],
           "answer": 0,
-          "key": "review-442-l04"
+          "key": "review-438-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["met-ta"],
-          "jp": "会った",
+          "words": ["coat-n"],
+          "jp": "コート",
           "choices": [
             {
-              "id": "bertemu (bentuk た)",
-              "en": "met (た-form)"
+              "id": "mantel, jaket panjang",
+              "en": "coat"
             },
             {
-              "id": "mengirim (bentuk た)",
-              "en": "sent (た-form)"
+              "id": "suara, bunyi",
+              "en": "sound"
             },
             {
-              "id": "dulu seru, menarik (biasa)",
-              "en": "was interesting (plain)"
+              "id": "jembatan",
+              "en": "bridge"
             }
           ],
           "answer": 0,
-          "key": "review-443-l03"
+          "key": "review-439-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["move-v"],
-          "jp": "動く",
+          "words": ["put-in-masu"],
+          "jp": "入れます",
           "choices": [
             {
-              "id": "bergerak, beroperasi",
-              "en": "to move, to operate"
+              "id": "memasukkan (sopan)",
+              "en": "puts in (polite)"
             },
             {
-              "id": "memakai (celana, sepatu)",
-              "en": "to put on (trousers, shoes)"
+              "id": "memutar (sopan)",
+              "en": "turns (polite)"
             },
             {
-              "id": "memainkan (alat musik petik/tuts)",
-              "en": "to play (piano/guitar)"
+              "id": "bisa (sopan)",
+              "en": "can (polite)"
             }
           ],
           "answer": 0,
-          "key": "review-444-l02"
+          "key": "review-440-l02"
         },
         {
           "kind": "drill",
@@ -3159,63 +3171,63 @@
           },
           "tokens": ["きのう", "は", "雨", "だった"],
           "distractors": ["どうやって"],
-          "key": "review-445-l06"
+          "key": "review-441-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["wearing-glasses"],
+          "words": ["someday"],
           "meaning": {
-            "id": "sedang memakai kacamata (biasa)",
-            "en": "wearing glasses (plain)"
+            "id": "suatu hari nanti",
+            "en": "someday"
           },
-          "choices": ["かけている", "かぶっている", "はいている"],
+          "choices": ["いつか", "音", "こしょう"],
           "answer": 0,
-          "key": "review-446-l04"
+          "key": "review-442-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["long-katta"],
-          "jp": "長かった",
+          "words": ["sent-ta"],
+          "jp": "送った",
           "choices": [
             {
-              "id": "panjang (lampau)",
-              "en": "was long"
+              "id": "mengirim (bentuk た)",
+              "en": "sent (た-form)"
             },
             {
-              "id": "memotret (bentuk た)",
-              "en": "took (a photo, た-form)"
+              "id": "dulu seru, menarik (biasa)",
+              "en": "was interesting (plain)"
             },
             {
-              "id": "melakukan (bentuk た)",
-              "en": "did (た-form)"
+              "id": "bertemu (bentuk た)",
+              "en": "met (た-form)"
             }
           ],
           "answer": 0,
-          "key": "review-447-l03"
+          "key": "review-443-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["move-masu"],
-          "jp": "動きます",
+          "words": ["place-n"],
+          "jp": "所",
           "choices": [
             {
-              "id": "bergerak (sopan)",
-              "en": "moves (polite)"
+              "id": "tempat",
+              "en": "place"
             },
             {
-              "id": "memasukkan (sopan)",
-              "en": "puts in (polite)"
+              "id": "suara, bunyi",
+              "en": "sound"
             },
             {
-              "id": "menjadi (sopan)",
-              "en": "become (polite)"
+              "id": "rusak (mesin)",
+              "en": "breakdown, out of order"
             }
           ],
           "answer": 0,
-          "key": "review-448-l02"
+          "key": "review-444-l02"
         }
       ],
       "sessions": [
@@ -3225,19 +3237,19 @@
             "review-tk",
             "review-listen",
             "review-words-machine-v",
-            "review-441-l06",
-            "review-442-l04",
-            "review-443-l03",
+            "review-437-l06",
+            "review-438-l04",
+            "review-439-l03",
             "review-to",
             "review-words-street-n",
-            "review-444-l02",
-            "review-445-l06",
-            "review-446-l04",
+            "review-440-l02",
+            "review-441-l06",
+            "review-442-l04",
             "review-words-state-n",
-            "review-447-l03",
+            "review-443-l03",
             "review-dy",
             "review-words-masu-c2",
-            "review-448-l02"
+            "review-444-l02"
           ]
         }
       ]

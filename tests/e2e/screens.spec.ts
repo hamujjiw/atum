@@ -101,6 +101,9 @@ async function openLetter(page: Page, letterId: string) {
   await page.evaluate(() => {
     const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
     state.progress.units['tahap-4-ujian'] = { status: 'completed' }
+    state.user.settings.arrivals = [
+      ...new Set([...(state.user.settings.arrivals ?? []), 'hiroshima']),
+    ]
     localStorage.setItem('atum:v1', JSON.stringify(state))
   })
   await page.goto(`/surat/${letterId}`)
@@ -131,22 +134,24 @@ async function answerLetter(page: Page, fit: boolean, reread = false) {
   await expect(page.getByText('Tersimpan di Profil', { exact: true })).toBeVisible()
   await expect(page.getByText(/\d\/3 benar · \d kata disimpan/)).toBeVisible()
   if (fit) await expectFits(page, 'kemajuan surat', 450)
-  await button(page, 'Lanjut').click()
-  // Langkah kebiasaan: streak kalau streak naik hari ini, selain itu target harian.
-  await expect(
-    page.locator('[data-summary-step="streak"], [data-summary-step="goal"]'),
-  ).toBeVisible()
-  if (fit) await expectFits(page, 'streak surat', 450)
+  const summary = page.locator('[data-summary-step]')
+  if (!reread) {
+    await button(page, 'Lanjut').click()
+    // Langkah kebiasaan: streak kalau streak naik hari ini, selain itu target harian.
+    await expect(
+      page.locator('[data-summary-step="streak"], [data-summary-step="goal"]'),
+    ).toBeVisible()
+    if (fit) await expectFits(page, 'streak surat', 450)
+  }
   // Lencana baru tampil di layarnya sendiri sebelum hadiah (permintaan pemilik 30 November 2026, ed946140);
   // preset Mulai Hiroshima berstreak 6, jadi surat pertamanya memberi streak-7.
-  const summary = page.locator('[data-summary-step]')
   while ((await summary.getAttribute('data-summary-final')) !== 'true') {
     const before = await summary.getAttribute('data-summary-step')
     await button(page, 'Lanjut').click()
     await expect(summary).not.toHaveAttribute('data-summary-step', before!)
   }
-  // Surat pertama memberi hadiah; baca ulang tidak mengulang hadiah yang sama.
-  await expect(summary).toHaveAttribute('data-summary-step', reread ? /^(streak|goal)$/ : 'rewards')
+  // Surat pertama memberi hadiah; baca ulang (target harian sudah tercapai) selesai di progres tanpa hadiah ulang.
+  await expect(summary).toHaveAttribute('data-summary-step', reread ? 'progress' : 'rewards')
   await expect(page.locator('[data-koban-anim="play"]')).toHaveCount(reread ? 0 : 1)
   await expect(page.locator('[data-summary-final="true"]')).toBeVisible()
   if (fit) await expectFits(page, 'surat selesai', 450)

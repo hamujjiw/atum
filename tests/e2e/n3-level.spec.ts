@@ -200,17 +200,20 @@ test('pengguna biasa melihat Simulasi N3, contoh soal N3, dan kesiapan N3 di Pro
 
   // 2. Kesiapan N3 di Profil tampil untuk pengguna biasa di kota Osaka.
   await page.goto('/profil')
-  await expect(page.getByRole('heading', { name: /N3 · 0%/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'N3', exact: true })).toBeVisible()
   const readinessBtn = page.getByRole('button', { name: /Perkiraan kesiapan materi N3/ })
   await expect(readinessBtn).toBeVisible()
   await readinessBtn.click()
   await expect(page.getByRole('heading', { name: 'Kesiapan N3' })).toBeVisible()
 
-  // 3. Buku Paw: pengguna biasa hanya melihat kota yang PDF-nya siap (Fukuoka).
+  // 3. Buku Paw: seluruh PDF N3 (Osaka, Kyoto, Nagoya) kini siap diunduh pengguna biasa.
   await page.goto('/buku-paw')
-  await expect(page.getByRole('radio', { name: 'Osaka', exact: true })).toHaveCount(0)
-  await expect(page.getByRole('radio', { name: 'Kyoto', exact: true })).toHaveCount(0)
-  await expect(page.getByRole('radio', { name: 'Nagoya', exact: true })).toHaveCount(0)
+  await page.getByRole('radio', { name: 'N3', exact: true }).click()
+  await expect(page.getByRole('radio', { name: 'Osaka', exact: true })).toBeVisible()
+  await expect(page.getByRole('radio', { name: 'Kyoto', exact: true })).toBeVisible()
+  await expect(page.getByRole('radio', { name: 'Nagoya', exact: true })).toBeVisible()
+  await expect(page.getByText('Segera', { exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Unduh PDF', exact: true })).toHaveCount(24)
 })
 
 test('admin dapat membuka Simulasi N3, contoh soal N3, kesiapan N3 di Profil, dan Buku Paw N3', async ({
@@ -240,19 +243,23 @@ test('admin dapat membuka Simulasi N3, contoh soal N3, kesiapan N3 di Profil, da
 
   // 2. Pilih kota Osaka lalu buka Profil -> Kesiapan N3
   await page.goto('/kota')
-  await page.getByRole('button', { name: /Osaka/ }).first().click()
+  await page.getByRole('radio', { name: 'N3', exact: true }).click()
+  const osaka = page.getByRole('button', { name: /Papan stasiun Osaka/ })
+  await expect(osaka).toBeVisible()
+  if ((await osaka.getAttribute('aria-expanded')) !== 'true') await osaka.click()
   await page.getByRole('button', { name: 'Masuk ke Osaka', exact: true }).click()
   await page.waitForURL(/\/belajar/)
   await page.goto('/profil')
-  await expect(page.getByRole('heading', { name: /N3 · 0%/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'N3', exact: true })).toBeVisible()
   const readinessBtn = page.getByRole('button', { name: /Perkiraan kesiapan materi N3/ })
   await expect(readinessBtn).toBeVisible()
   await expectNoHorizontalScroll(page)
   await readinessBtn.click()
   await expect(page.getByRole('heading', { name: 'Kesiapan N3' })).toBeVisible()
 
-  // 3. Buku Paw -> Osaka, Kyoto, Nagoya dengan 12 tahap / 24 Paw (Segera)
+  // 3. Buku Paw -> Osaka, Kyoto, Nagoya dengan 12 tahap / 24 Paw siap unduh
   await page.goto('/buku-paw')
+  await page.getByRole('radio', { name: 'N3', exact: true }).click()
   await expectNoHorizontalScroll(page)
   for (const cityName of ['Osaka', 'Kyoto', 'Nagoya']) {
     const tab = page.getByRole('radio', { name: cityName, exact: true })
@@ -260,7 +267,8 @@ test('admin dapat membuka Simulasi N3, contoh soal N3, kesiapan N3 di Profil, da
     await tab.click()
     await expect(page.getByRole('heading', { name: 'Tahap 1', exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Tahap 12', exact: true })).toBeVisible()
-    await expect(page.getByText('Segera').first()).toBeVisible()
+    await expect(page.getByText('Segera', { exact: true })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Unduh PDF', exact: true })).toHaveCount(24)
     await expectNoHorizontalScroll(page)
   }
 })

@@ -11,7 +11,7 @@ BOOK = Book(
     ],
     warmup=[
         fill('明日は雨が降ると思います', 'と思います', lead='Lengkapi:', hint='menurut saya'),
-        fill('ニュースは明日は雨だと言いました', 'と言いました', lead='Lengkapi:', hint='bilang bahwa'),
+        fill('先生は明日は休みだと言いました', 'と言いました', lead='Lengkapi:', hint='bilang bahwa'),
         fill('明日も寒いでしょう？', 'でしょう？', lead='Lengkapi:', hint='..., kan?'),
     ],
     vocab=[
@@ -90,9 +90,9 @@ BOOK = Book(
         'lines': [
             ('Tanaka', 'もし雨が降ったら、どうしますか'),
             ('Rina', '雨が降っても、岡山へ行きます'),
-            ('Rina', '岡山に着いたら、れんらくしますね'),
-            ('Rina', 'ひろしまの思い出はいちばんよいけいけんでした'),
             ('Tanaka', 'お別れはさびしいですが、また会いましょう'),
+            ('Rina', 'ひろしまの思い出はいちばんよいけいけんでした'),
+            ('Rina', '岡山に着いたら、れんらくしますね'),
         ],
         'questions': [
             ask('Apa rencana Rina seandainya hujan, dan apa janjinya setelah tiba?', 'Tetap pergi ke Okayama; begitu tiba akan memberi kabar (れんらくしますね).'),

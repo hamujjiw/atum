@@ -91,7 +91,7 @@ def _build():
     # --- Langkah 2: te-okimasu ---
     KIPPU_OKU = L('{arakajime}{ticket}を{buy-te}おきます', 'Saya beli tiket terlebih dahulu.', "I'll buy the ticket in advance.", 'te-okimasu')
     YOYAKU_OKU = L('{ryokan}を{yoyakushite}おきます', 'Saya pesan ryokan dulu sebagai persiapan.', "I'll reserve the ryokan in advance.", 'te-okimasu')
-    HEYA_OKU = L('{prep-n}の{room}を{katazukete}おきます', 'Saya bereskan kamar untuk persiapan.', "I'll tidy up the room to get ready.", 'te-okimasu')
+    HEYA_OKU = L('{arakajime}{room}を{katazukete}おきます', 'Saya bereskan kamar terlebih dahulu.', "I'll tidy up the room in advance.", 'te-okimasu')
     DENKI_OKU = L('{denki}と{eakon}は{sonomama}にしておきます', 'Lampu dan AC-nya saya biarkan begitu saja.', "I'll leave the lights and AC as they are.", 'te-okimasu')
     SUITCASE_OKU = L('{suutsukeesu}に{luggage}を{shimatte}おきます', 'Saya simpan barang bawaan di koper dulu.', "I'll pack the luggage into the suitcase ahead of time.", 'te-okimasu')
     TAORU_OKU = L('{taoru}をここに{oite}おきます', 'Saya taruh handuknya di sini dulu.', "I'll put the towels here in advance.", 'te-okimasu')

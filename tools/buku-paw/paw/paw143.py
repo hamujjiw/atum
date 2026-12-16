@@ -15,8 +15,8 @@ BOOK = Book(
         fill('仕事がおわりしだい帰ります', 'おわり', lead='Lengkapi:', hint='selesai'),
     ],
     vocab=[
-        ('Pemicu dan cita-cita', ['kikkake', 'tazuneru', 'tochuu', 'shourai-yume']),
-        ('Kontras (〜ものの)', ['kimeta-mono', 'naratta-mono']),
+        ('Pemicu dan cita-cita', ['kikkake', 'tazuneru', 'tochuu', 'shourai-yume', 'majime', 'nesshin']),
+        ('Kontras (〜ものの)', ['kimeta-mono', 'naratta-mono', 'kesshin', 'koukai-regret', 'yatto', 'katsuyou']),
     ],
     trace=['kikkake', 'tochuu'],
     spell=['tazuneru', 'shourai-yume'],
@@ -25,14 +25,14 @@ BOOK = Book(
             'wo-kikkake-ni',
             'Nをきっかけに: berawal dari / dipicu oleh N',
             'N / V(biasa)こと + をきっかけに + perubahan besar',
-            examples=['留学をきっかけににほんが好きになりました', 'アルバイトをきっかけに将来の夢が出来ました'],
+            examples=['留学をきっかけににほんが好きになりました', 'アルバイトをきっかけに将来の夢ができました'],
             body='Gunakan *Nをきっかけに* untuk menunjuk satu peristiwa titik balik yang mengawali perubahan penting, minat baru, atau hubungan ("berawal dari kerja sambilan, saya punya cita-cita masa depan").',
             tips=[
-                'Jika pemicunya berupa kata kerja, ubah menjadi kata benda dengan こと dulu: 会ったことをきっかけに.',
+                'Jika pemicunya berupa kata kerja, ubah menjadi kata benda dengan こと dulu: 訪ねることをきっかけに.',
             ],
             exercise=[
                 fill('留学をきっかけににほんが好きになりました', 'をきっかけに', hint='berawal dari'),
-                order('アルバイトをきっかけに将来の夢が出来ました', ['アルバイトを', 'きっかけに', '将来の夢が', '出来ました']),
+                order('アルバイトをきっかけに将来の夢ができました', ['アルバイトを', 'きっかけに', '将来の夢が', 'できました']),
                 write('Tulis: "Berawal dari mengunjungi kakek, saya datang ke Kyoto."', '祖父を訪ねることをきっかけに京都に来ました'),
             ],
         ),
@@ -64,8 +64,8 @@ BOOK = Book(
         'intro': 'Sambil minum teh bersama menjelang akhir masa tinggal di Kyoto, Rina dan Yuki mengenang titik awal perjalanan mereka.',
         'lines': [
             ('Rina', '留学をきっかけににほんが好きになりました'),
-            ('Yuki', 'アルバイトをきっかけに将来の夢が出来ました'),
-            ('Rina', '帰る途中で会ったことをきっかけに友達になりました'),
+            ('Yuki', 'アルバイトをきっかけに将来の夢ができました'),
+            ('Rina', '祖父を訪ねることをきっかけに京都に来ました'),
             ('Rina', '帰るときめたもののさびしいです'),
             ('Yuki', '京ことばをならったものの分からないことが多いです'),
         ],
@@ -77,7 +77,7 @@ BOOK = Book(
     culture=[
         (
             'Pertemuan kecil (きっかけ) di perjalanan Jepang',
-            'Dalam kehidupan mahasiswa dan perantau di Kyoto, hal-hal sederhana seperti bekerja paruh waktu atau menyapa orang di perjalanan pulang (帰る途中) sering menjadi きっかけ persahabatan jangka panjang.',
+            'Dalam kehidupan mahasiswa dan perantau di Kyoto, hal-hal sederhana seperti bekerja paruh waktu atau menyapa orang di perjalanan pulang (途中) sering menjadi きっかけ persahabatan jangka panjang.',
         ),
         (
             'Musim perpisahan dan awal baru di bulan Maret–April',
@@ -85,7 +85,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('アルバイトをきっかけに将来の夢が出来ました'),
+        read('アルバイトをきっかけに将来の夢ができました'),
         read('帰るときめたもののさびしいです'),
         write('Tulis: "Berawal dari kuliah di luar negeri, saya jadi suka Jepang."', '留学をきっかけににほんが好きになりました'),
         kanji_write(('たずねる', '訪ねる'), ('とちゅう', '途中'), ('へいわこうえん', '平和公園'), ('へいわこうえん', '平和公園')),
