@@ -2,6 +2,7 @@ import type { Card, Question } from './content'
 
 const MICRO_BATCH_SIZE = 2
 const SENTENCE_PUNCT = /[。？！?!]/
+const SENTENCE_END = /[.?!。？！]$/
 
 function isWarmupWordQuestion(question: Question, introIds: ReadonlySet<string>): boolean {
   if (question.type === 'L05') return true
@@ -11,7 +12,9 @@ function isWarmupWordQuestion(question: Question, introIds: ReadonlySet<string>)
   if (!id || !introIds.has(id)) return false
   const text =
     question.type === 'L02' ? question.audioText : question.type === 'L03' ? question.prompt.jp : ''
-  return !SENTENCE_PUNCT.test(text)
+  if (SENTENCE_PUNCT.test(text)) return false
+  if (question.type !== 'L04' && SENTENCE_END.test(question.answer)) return false
+  return true
 }
 
 /**

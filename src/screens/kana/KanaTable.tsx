@@ -22,6 +22,7 @@ import {
 import { MASTERED_LEVEL, type SrsItem } from '@/domain/srs'
 import { useAdmin, useLearnedView } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
+import { useGuestGate } from '@/hooks/useGuestGate'
 import { aidOn } from '@/hooks/useReadingAid'
 import { useKanaLock } from '@/hooks/useKanaLock'
 import { useSplashDone } from '@/hooks/useSplashDone'
@@ -122,7 +123,7 @@ export function KanaTable() {
 }
 
 function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
-  const navigate = useNavigate()
+  const { go, prompt: guestPrompt } = useGuestGate()
   const { progress, srs, user } = useLearnedView()
   const showRomaji = aidOn(user?.settings.romaji)
   const [open, setOpen] = useState<KanaCell | null>(null)
@@ -186,40 +187,36 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
           )}
         </div>
         {upcoming.length > 0 && (
-          <Button block onClick={() => navigate(`/pelajari-kana/${script}`)}>
+          <Button block onClick={() => go(`/pelajari-kana/${script}`)}>
             {t.kana.learn}
             <Jp className={styles.learnGlyphs}>{upcoming.map((cell) => cell.kana).join(' ')}</Jp>
           </Button>
         )}
         {marksNext && (
-          <Button block onClick={() => navigate(`${KANA_STAGE_PATH}/bertitik`)}>
+          <Button block onClick={() => go(`${KANA_STAGE_PATH}/bertitik`)}>
             {t.kanaGate.marks.learn}
             <Jp className={styles.learnGlyphs}>が ぱ</Jp>
           </Button>
         )}
         {upcoming.length === 0 && !marksNext && learned > 0 && (
-          <Button block onClick={() => navigate(`/latihan-kana/${script}`)}>
+          <Button block onClick={() => go(`/latihan-kana/${script}`)}>
             {t.kana.practiceTitle}
           </Button>
         )}
         {((upcoming.length > 0 && learned > 0) || canConfusable || canFlash) && (
           <div className={styles.drillRow}>
             {upcoming.length > 0 && learned > 0 && (
-              <Button block variant="secondary" onClick={() => navigate(`/latihan-kana/${script}`)}>
+              <Button block variant="secondary" onClick={() => go(`/latihan-kana/${script}`)}>
                 {t.kana.practiceTitle}
               </Button>
             )}
             {canConfusable && (
-              <Button
-                block
-                variant="secondary"
-                onClick={() => navigate(`/latihan-kana/${script}/mirip`)}
-              >
+              <Button block variant="secondary" onClick={() => go(`/latihan-kana/${script}/mirip`)}>
                 {t.kana.confusableTitle}
               </Button>
             )}
             {canFlash && (
-              <Button block variant="secondary" onClick={() => navigate(`/kana/kilat/${script}`)}>
+              <Button block variant="secondary" onClick={() => go(`/kana/kilat/${script}`)}>
                 {t.kana.flashTitle}
               </Button>
             )}
@@ -229,7 +226,7 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
           <Button
             block
             variant="ghost"
-            onClick={() => navigate(`${KANA_STAGE_PATH}/tes`, { state: { script } })}
+            onClick={() => go(`${KANA_STAGE_PATH}/tes`, { state: { script } })}
           >
             {t.kanaGate.test}
           </Button>
@@ -320,6 +317,7 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
           </div>
         )}
       </BottomSheet>
+      {guestPrompt}
     </>
   )
 }

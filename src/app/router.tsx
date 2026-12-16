@@ -40,6 +40,7 @@ import { BootSplash } from './BootSplash'
 import {
   KanaLearningEntry,
   RequireAdmin,
+  RequireGuestQuota,
   RequireKana,
   RequireDemoTools,
   RequireGuestOrUser,
@@ -115,97 +116,105 @@ const routes: RouteObject[] = [
           },
           voiceGate([
             { path: 'persiapan-kana', element: <KanaStage /> },
-            { path: 'persiapan-kana/belajar', element: <KanaStage mode="learn" /> },
-            { path: 'persiapan-kana/belajar/:groupId', element: <KanaStage mode="learn" /> },
-            { path: 'persiapan-kana/tes', element: <KanaStage mode="test" /> },
-            { path: 'persiapan-kana/bertitik', element: <KanaMarksLesson /> },
             {
               element: <RequireKana />,
+              children: [{ path: 'tiba', element: <CityArrival /> }],
+            },
+            { path: 'ujian/jlpt', element: <JlptRoute /> },
+            {
+              element: <RequireGuestQuota />,
               children: [
-                { path: 'tiba', element: <CityArrival /> },
+                { path: 'persiapan-kana/belajar', element: <KanaStage mode="learn" /> },
+                { path: 'persiapan-kana/belajar/:groupId', element: <KanaStage mode="learn" /> },
+                { path: 'persiapan-kana/tes', element: <KanaStage mode="test" /> },
+                { path: 'persiapan-kana/bertitik', element: <KanaMarksLesson /> },
                 {
-                  path: 'tes',
+                  element: <RequireKana />,
+                  children: [
+                    {
+                      path: 'tes',
+                      lazy: async () => ({
+                        Component: (await import('@/screens/placement/Placement')).Placement,
+                      }),
+                    },
+                    { path: 'pelajaran/:lessonId', element: <LessonRoute /> },
+                    {
+                      path: 'ulangan-unit/:unitId',
+                      lazy: async () => ({
+                        Component: (await import('@/screens/lesson/UnitTestRoute')).UnitTestRoute,
+                      }),
+                    },
+                    {
+                      path: 'ujian-tahap/:stageId',
+                      lazy: async () => ({
+                        Component: (await import('@/screens/exam/PhaseExamRoute')).StageExamSwitch,
+                      }),
+                    },
+                    {
+                      path: 'ujian-jlpt/:level',
+                      lazy: async () => ({
+                        Component: (await import('@/screens/lesson/LevelExamRoute')).LevelExamRoute,
+                      }),
+                    },
+                    {
+                      path: 'lompat-tahap/:stageId',
+                      lazy: async () => ({
+                        Component: (await import('@/screens/lesson/StageSkipRoute')).StageSkipRoute,
+                      }),
+                    },
+                    {
+                      path: 'tiket/:city',
+                      lazy: async () => ({
+                        Component: (await import('@/screens/lesson/TicketRoute')).TicketRoute,
+                      }),
+                    },
+                  ],
+                },
+                { path: 'ngobrol', element: <ChatRoute /> },
+                { path: 'ngobrol/kafe', element: <CafeRoute /> },
+                { path: 'surat/:id', element: <LetterRoute /> },
+                { path: 'ulangan/sesi', element: <ReviewSession /> },
+                { path: 'ulangan/kilat', element: <FlashChallenge /> },
+                { path: 'ujian/simulasi-n5', element: <SimulationRoute level="N5" /> },
+                { path: 'ujian/simulasi-n4', element: <SimulationRoute level="N4" /> },
+                { path: 'ujian/simulasi-n3', element: <SimulationRoute level="N3" /> },
+                { path: 'ujian/contoh', element: <SampleRoute level="N5" /> },
+                { path: 'ujian/contoh-n4', element: <SampleRoute level="N4" /> },
+                { path: 'ujian/contoh-n3', element: <SampleRoute level="N3" /> },
+                {
+                  path: 'ujian/latsol/:level/:type',
                   lazy: async () => ({
-                    Component: (await import('@/screens/placement/Placement')).Placement,
+                    Component: (await import('@/screens/exam/LatsolRoute')).LatsolRoute,
                   }),
                 },
-                { path: 'pelajaran/:lessonId', element: <LessonRoute /> },
                 {
-                  path: 'ulangan-unit/:unitId',
+                  path: 'ujian/latihan/:stageId',
                   lazy: async () => ({
-                    Component: (await import('@/screens/lesson/UnitTestRoute')).UnitTestRoute,
+                    Component: (await import('@/screens/exam/PhaseExamRoute')).PracticeExamRoute,
                   }),
                 },
                 {
-                  path: 'ujian-tahap/:stageId',
-                  lazy: async () => ({
-                    Component: (await import('@/screens/exam/PhaseExamRoute')).StageExamSwitch,
-                  }),
+                  path: 'ujian/rumah',
+                  lazy: async () => {
+                    const { HomeCheckRoute } = await import('@/screens/exam/HomeCheckRoute')
+                    return {
+                      Component: () => (
+                        <RequireHomeLearning>
+                          <HomeCheckRoute />
+                        </RequireHomeLearning>
+                      ),
+                    }
+                  },
                 },
-                {
-                  path: 'ujian-jlpt/:level',
-                  lazy: async () => ({
-                    Component: (await import('@/screens/lesson/LevelExamRoute')).LevelExamRoute,
-                  }),
-                },
-                {
-                  path: 'lompat-tahap/:stageId',
-                  lazy: async () => ({
-                    Component: (await import('@/screens/lesson/StageSkipRoute')).StageSkipRoute,
-                  }),
-                },
-                {
-                  path: 'tiket/:city',
-                  lazy: async () => ({
-                    Component: (await import('@/screens/lesson/TicketRoute')).TicketRoute,
-                  }),
-                },
+                { path: 'cerita/:unitId', element: <StoryRoute /> },
+                { path: 'pelajari-kana/:script', element: <KanaSession mode="learn" /> },
+                { path: 'latihan-kana/:script', element: <KanaSession mode="practice" /> },
+                { path: 'latihan-kana/:script/mirip', element: <KanaSession mode="confusable" /> },
+                { path: 'kana/kilat/:script', element: <KanaFlashChallenge /> },
+                { path: 'latihan-kata', element: <WordSession /> },
+                { path: 'latihan-kata/mirip', element: <WordSession mode="confusable" /> },
               ],
             },
-            { path: 'ngobrol', element: <ChatRoute /> },
-            { path: 'ngobrol/kafe', element: <CafeRoute /> },
-            { path: 'surat/:id', element: <LetterRoute /> },
-            { path: 'ulangan/sesi', element: <ReviewSession /> },
-            { path: 'ulangan/kilat', element: <FlashChallenge /> },
-            { path: 'ujian/jlpt', element: <JlptRoute /> },
-            { path: 'ujian/simulasi-n5', element: <SimulationRoute level="N5" /> },
-            { path: 'ujian/simulasi-n4', element: <SimulationRoute level="N4" /> },
-            { path: 'ujian/simulasi-n3', element: <SimulationRoute level="N3" /> },
-            { path: 'ujian/contoh', element: <SampleRoute level="N5" /> },
-            { path: 'ujian/contoh-n4', element: <SampleRoute level="N4" /> },
-            { path: 'ujian/contoh-n3', element: <SampleRoute level="N3" /> },
-            {
-              path: 'ujian/latsol/:level/:type',
-              lazy: async () => ({
-                Component: (await import('@/screens/exam/LatsolRoute')).LatsolRoute,
-              }),
-            },
-            {
-              path: 'ujian/latihan/:stageId',
-              lazy: async () => ({
-                Component: (await import('@/screens/exam/PhaseExamRoute')).PracticeExamRoute,
-              }),
-            },
-            {
-              path: 'ujian/rumah',
-              lazy: async () => {
-                const { HomeCheckRoute } = await import('@/screens/exam/HomeCheckRoute')
-                return {
-                  Component: () => (
-                    <RequireHomeLearning>
-                      <HomeCheckRoute />
-                    </RequireHomeLearning>
-                  ),
-                }
-              },
-            },
-            { path: 'cerita/:unitId', element: <StoryRoute /> },
-            { path: 'pelajari-kana/:script', element: <KanaSession mode="learn" /> },
-            { path: 'latihan-kana/:script', element: <KanaSession mode="practice" /> },
-            { path: 'latihan-kana/:script/mirip', element: <KanaSession mode="confusable" /> },
-            { path: 'kana/kilat/:script', element: <KanaFlashChallenge /> },
-            { path: 'latihan-kata', element: <WordSession /> },
-            { path: 'latihan-kata/mirip', element: <WordSession mode="confusable" /> },
           ]),
           {
             path: 'admin/saran',

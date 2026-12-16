@@ -235,7 +235,8 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await expectRaisedAudio(page, 'Dengarkan')
   await capture('vocabulary')
   await teachWords(page, 'one', 0)
-  // Sesi 0 menyelingi 2 kata awal -> 2 soal pengenalan ringan -> kata ke-3 -> sisa sesi.
+  // Sesi 0 menyelingi 2 kata awal -> soal pengenalan -> kata ke-3 -> soal pengenalan -> kartu pola 〜は〜です
+  // tepat sebelum soal kalimat pertama (read-student & hear-teacher).
   await expect(page.getByRole('heading')).toHaveText('Apa artinya?')
   await expect(page.getByText('Kenalkan diri', { exact: true })).toBeVisible()
   await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0')
@@ -244,30 +245,8 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await capture('report')
   await button(page, 'Tutup').click()
   await expect(page.locator('ruby, [lang="ja-Latn"]')).toHaveCount(0)
-  await play01(page, 'one', 0)
-  // Sejak 31f3c597 (arahan pemilik 30 November, Keputusan bagian 5) ringkasan Paw dengan kombo memakai perayaan
-  // close-up kucing, bukan konfeti.
-  await expect(page.locator('[class*="celebration"]')).toBeAttached()
-  await expect(page.locator('[class*="confetti"]')).toHaveCount(0)
-  await capture('summary', true)
-  await finishSummary(page, () => capture('summary-goal'))
-  await expect
-    .poll(() => server.tables.profiles.get(profile.id))
-    .toMatchObject({
-      stats: {
-        lessonsCompleted: 1,
-        streakCurrent: 1,
-        lastGoalDate: localDate(today.getTime()),
-      },
-      history: { [localDate(today.getTime())]: { lessons: 1, reviews: 0 } },
-    })
-  await expect
-    .poll(() => server.tables.progress.get(profile.id)?.lessons)
-    .toMatchObject({ 'paw-01:one': { sessionsDone: 1, completedAt: null } })
-  // Sesi 1: 2 kata baru -> soal pengenalan -> kartu pola 〜は〜です tepat sebelum soal kalimat pertama (G7, jadwal
-  // buildInterleavedCards) -> latihan kalimat (read-student & hear-teacher).
-  const intro = session01('one', 1).cards.flatMap((card) => ('words' in card ? card.words : []))
-  const patternAt = session01('one', 1).exercises.findIndex((key) => {
+  const intro = session01('one', 0).cards.flatMap((card) => ('words' in card ? card.words : []))
+  const patternAt = session01('one', 0).exercises.findIndex((key) => {
     const q = step01('one').exercises.find((entry) => entry.key === key)!
     if (q.kind === 'match') return false
     return !(
@@ -279,8 +258,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
     )
   })
   expect(patternAt).toBeGreaterThan(0)
-  await teachWords(page, 'one', 1)
-  await play01(page, 'one', 1, 0, patternAt)
+  await play01(page, 'one', 0, 0, patternAt)
   await expect(heading(page, '〜は〜です')).toBeVisible()
   await expect(page.getByText('は dibaca わ', { exact: true })).toBeVisible()
   await expect(button(page, 'Dengarkan わたしはがくせいです')).toBeVisible()
@@ -288,8 +266,8 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await expectRaisedAudio(page, 'Dengarkan わたしはせんせいです')
   await capture('pattern')
   await forward(page)
-  const readIdx = session01('one', 1).exercises.indexOf('read-student')
-  const hearIdx = session01('one', 1).exercises.indexOf('hear-teacher')
+  const readIdx = session01('one', 0).exercises.indexOf('read-student')
+  const hearIdx = session01('one', 0).exercises.indexOf('hear-teacher')
   const read = async () => {
     await expect(page.getByRole('heading')).toHaveText('Apa artinya?')
     await expect(page.getByText('わたしはがくせいです')).toBeVisible()
@@ -314,14 +292,33 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
     await capture('listen')
     await choose(page, 'Saya adalah guru.')
   }
-  // Urutan soal baca dan dengar mengikuti susunan sesi dari generator.
   const [first, second] = readIdx < hearIdx ? [readIdx, hearIdx] : [hearIdx, readIdx]
-  await play01(page, 'one', 1, patternAt, first)
+  await play01(page, 'one', 0, patternAt, first)
   await (first === readIdx ? read() : hear())
-  await play01(page, 'one', 1, first + 1, second)
+  await play01(page, 'one', 0, first + 1, second)
   await (second === readIdx ? read() : hear())
-  await play01(page, 'one', 1, second + 1)
+  await play01(page, 'one', 0, second + 1)
   await readAgain()
+  await capture('summary', true)
+  await finishSummary(page, () => capture('summary-goal'))
+  await expect
+    .poll(() => server.tables.profiles.get(profile.id))
+    .toMatchObject({
+      stats: {
+        lessonsCompleted: 1,
+        streakCurrent: 1,
+        lastGoalDate: localDate(today.getTime()),
+      },
+      history: { [localDate(today.getTime())]: { lessons: 1, reviews: 0 } },
+    })
+  await expect
+    .poll(() => server.tables.progress.get(profile.id)?.lessons)
+    .toMatchObject({ 'paw-01:one': { sessionsDone: 1, completedAt: null } })
+  // Sesi 1 (sempurna dengan kombo): cek perayaan close-up kucing tanpa konfeti.
+  await teach01(page, 'one', 1)
+  await play01(page, 'one', 1)
+  await expect(page.locator('[class*="celebration"]')).toBeAttached()
+  await expect(page.locator('[class*="confetti"]')).toHaveCount(0)
   await leave01(page)
   await expectCue(page, 988)
   await session01Play(page, 'one', 2)

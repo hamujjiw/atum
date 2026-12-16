@@ -113,7 +113,7 @@ function HomeMap() {
   )
   const currentRef = useRef<HTMLButtonElement>(null)
 
-  const guestBlocked = state.auth.status === 'guest' && state.progress.guestLessonUsed
+  const guestBlocked = !admin && state.auth.status === 'guest' && state.progress.guestLessonUsed
   const isBrandNewProgress =
     Object.keys(state.progress.lessons).length === 0 &&
     Object.keys(state.progress.units).length === 0 &&

@@ -141,6 +141,7 @@ test('new learner studies a section, then completes the independent kana test', 
   page,
 }) => {
   const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
   delete state.progress.kana
   delete state.user!.settings.arrivals
   await seedAccount(page, state)
@@ -383,6 +384,7 @@ test('kana retry screen shows each correction on one line at 375 × 667', async 
 
 test('kana listening questions play their audio on their own', async ({ page }) => {
   const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
   delete state.progress.kana
   delete state.user!.settings.arrivals
   state.user!.settings.autoAudio = true
@@ -557,6 +559,15 @@ test('new learner choosing Hiragana dan katakana can leave the shortcut and pass
   await expect(page).toHaveURL(/\/kana$/)
   await expect(page.getByRole('dialog', { name: 'Gerbang Kana' })).toBeVisible()
   await tap(page, 'Lewati').click()
+  // Pengguna tamu dikunci setelah 1 pelajaran (Huruf bertitik); kaitkan akun untuk menguji alur penuh bertitik → tes → Paw 1.
+  await page.evaluate(() => {
+    const raw = localStorage.getItem('atum:v1')
+    if (!raw) return
+    const next = JSON.parse(raw)
+    next.auth = { status: 'linked', provider: 'email' }
+    localStorage.setItem('atum:v1', JSON.stringify(next))
+  })
+  await page.reload()
   await tap(page, 'Tes kana').click()
   await playMarksLesson(page)
   await tap(page, 'Lanjut').click()
@@ -702,6 +713,7 @@ for (const [width, height] of [
   }, info) => {
     await page.setViewportSize({ width, height })
     const state = accountState('new')
+    state.auth = { status: 'linked', provider: 'email' }
     state.progress.kana = { version: 1, passed: {} }
     await seedAccount(page, state)
     await page.goto('/persiapan-kana/bertitik')

@@ -513,6 +513,8 @@ export const t = {
     praise: ['Betul!', 'Mantap!', 'Keren!', 'Hebat!', 'Sip!', 'Pas!', 'Sugoi!'],
     /** Pasangkan tanpa salah sekali pun. */
     sweep: 'Sapu bersih!',
+    /** Pasangkan selesai, tapi sempat ada pasangan yang keliru. */
+    matchSlip: 'Masih ada yang keliru.',
     wrong: 'Belum tepat.',
     correctAnswer: 'Jawaban yang benar:',
     retryMarker: 'Yuk, ulangi yang tadi salah',

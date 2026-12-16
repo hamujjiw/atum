@@ -1,8 +1,8 @@
-import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Button, Icon, type IconName } from '@/components/ui'
 import { FLASH_KEY, FLASH_MIN_WORDS, flashAvailable } from '@/domain/flash'
 import { MIN_WORDS, practiceSize, type PracticeKind } from '@/domain/practice'
+import { useGuestGate } from '@/hooks/useGuestGate'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
@@ -26,7 +26,7 @@ export function PracticeModes({
   hasItems: boolean
   onOpenLatsol: () => void
 }) {
-  const navigate = useNavigate()
+  const { go, prompt: guestPrompt } = useGuestGate()
   const { progress } = useAppState()
   const srs = useActiveSrs(true)
   const flash = flashAvailable(srs.items, itemsById)
@@ -52,7 +52,7 @@ export function PracticeModes({
                   className={styles.mode}
                   variant="secondary"
                   disabled={size === 0}
-                  onClick={() => navigate(`/ulangan/sesi?jenis=${mode.kind}`)}
+                  onClick={() => go(`/ulangan/sesi?jenis=${mode.kind}`)}
                 >
                   <span className={styles.modeContent}>
                     <span className={cx(styles.modeIcon, styles[mode.tone])}>
@@ -73,7 +73,7 @@ export function PracticeModes({
               className={cx(styles.mode, styles.modeWide)}
               variant="secondary"
               disabled={!flash}
-              onClick={() => navigate('/ulangan/kilat')}
+              onClick={() => go('/ulangan/kilat')}
             >
               <span className={styles.modeContent}>
                 <span className={cx(styles.modeIcon, styles.toneDone)}>
@@ -110,6 +110,7 @@ export function PracticeModes({
           </span>
         </Button>
       </div>
+      {guestPrompt}
     </section>
   )
 }
