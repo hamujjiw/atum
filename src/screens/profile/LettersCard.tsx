@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
+import { CitySignPicker } from '@/components/app/CitySignPicker'
+import pickerStyles from '@/components/app/CollectionPicker.module.css'
 import page from '@/components/app/Page.module.css'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Icon } from '@/components/ui'
@@ -132,7 +134,7 @@ export function LettersCard() {
       >
         <div className={styles.sheet}>
           {letterCities.length > 1 && (
-            <div>
+            <div className={pickerStyles.wrap}>
               {levels.length > 1 && activeLevel && (
                 <Segmented
                   label={t.city.levelPickerTitle}
@@ -145,12 +147,15 @@ export function LettersCard() {
                 />
               )}
               {levelCities.length > 1 && (
-                <Segmented
+                <CitySignPicker
                   label={t.city.pickerTitle}
                   value={activeCity}
-                  options={levelCities.map(({ value, label }) => ({ value, label }))}
+                  options={levelCities.map(({ value, label }) => ({
+                    value,
+                    label,
+                    kanji: cityMeta(value)?.kanji ?? label,
+                  }))}
                   onChange={setSelectedCity}
-                  variant="chips"
                 />
               )}
             </div>
