@@ -2,8 +2,8 @@
   "id": "paw-179",
   "prev": "paw-178",
   "title": {
-    "id": "Pesan di balik angka",
-    "en": "Meaning behind numbers"
+    "id": "Pesisir & cuaca badai",
+    "en": "Coast & storm weather"
   },
   "words": [
     {
@@ -33,6 +33,42 @@
       }
     },
     {
+      "key": "kairyuu",
+      "jp": "かいりゅう",
+      "meaning": {
+        "id": "arus laut",
+        "en": "ocean current"
+      },
+      "spellings": ["海流"]
+    },
+    {
+      "key": "bouhatei",
+      "jp": "ぼうはてい",
+      "meaning": {
+        "id": "pemecah ombak",
+        "en": "breakwater"
+      },
+      "spellings": ["防波堤"]
+    },
+    {
+      "key": "kaisui",
+      "jp": "かいすい",
+      "meaning": {
+        "id": "air laut",
+        "en": "seawater"
+      },
+      "spellings": ["海水"]
+    },
+    {
+      "key": "tadayou",
+      "jp": "ただよう",
+      "meaning": {
+        "id": "terhanyut, mengambang",
+        "en": "to drift, float"
+      },
+      "spellings": ["漂う"]
+    },
+    {
       "key": "boufuu",
       "jp": "ぼうふう",
       "meaning": {
@@ -55,7 +91,7 @@
       "jp": "けいほう",
       "meaning": {
         "id": "peringatan dini",
-        "en": "weather warning"
+        "en": "warning, alarm"
       },
       "spellings": ["警報"]
     },
@@ -67,6 +103,24 @@
         "en": "damage"
       },
       "spellings": ["被害"]
+    },
+    {
+      "key": "gouu",
+      "jp": "ごうう",
+      "meaning": {
+        "id": "hujan sangat lebat",
+        "en": "torrential rain"
+      },
+      "spellings": ["豪雨"]
+    },
+    {
+      "key": "noumu",
+      "jp": "のうむ",
+      "meaning": {
+        "id": "kabut tebal",
+        "en": "dense fog"
+      },
+      "spellings": ["濃霧"]
     }
   ],
   "carriers": [
@@ -129,7 +183,10 @@
           "words": ["akagai", "hamabe"]
         },
         {
-          "words": ["kamome"]
+          "words": ["kamome", "kairyuu", "bouhatei"]
+        },
+        {
+          "words": ["kaisui", "tadayou"]
         },
         {
           "pattern": "koto-wa-koto-da-ga",
@@ -150,11 +207,11 @@
             },
             {
               "pattern": "koto-wa-koto-da-ga",
-              "words": ["hamabe", "sunahama", "pretty", "shiokaze", "strong-a"],
-              "jp": "はまべの砂浜はきれいなことはきれいだが、潮風が強いです",
+              "words": ["yokohama", "sunahama", "pretty", "shiokaze", "strong-a"],
+              "jp": "横浜の砂浜はきれいなことはきれいだが、潮風が強いです",
               "meaning": {
-                "id": "Pantai berpasir memang indah, tapi anginnya kuat.",
-                "en": "The sandy shore is pretty, but the breeze is strong."
+                "id": "Pantai berpasir Yokohama memang indah, tapi angin lautnya kuat.",
+                "en": "Yokohama's sandy beach is pretty, but the sea breeze is strong."
               }
             }
           ],
@@ -184,33 +241,33 @@
           "kind": "write",
           "target": "koto-wa-koto-da-ga",
           "prompt": {
-            "id": "Katakan: pantai berpasir memang indah, tapi anginnya kuat.",
-            "en": "Say: the sandy shore is pretty, but the breeze is strong."
+            "id": "Katakan: pantai berpasir Yokohama memang indah, tapi angin lautnya kuat.",
+            "en": "Say: Yokohama's sandy beach is pretty, but the sea breeze is strong."
           },
           "accept": [
-            "^(?:はまべ|浜辺)の(?:すなはま|砂浜)は(?:きれい|綺麗)なことは(?:きれい|綺麗)だが(?:しおかぜ|潮風)が(?:つよい|強い)です$"
+            "^(?:よこはま|横浜)の(?:すなはま|砂浜)は(?:きれい|綺麗)なことは(?:きれい|綺麗)だが(?:しおかぜ|潮風)が(?:つよい|強い)です$"
           ],
-          "example": "はまべの砂浜はきれいなことはきれいだが、潮風が強いです",
-          "words": ["hamabe", "sunahama", "pretty", "shiokaze", "strong-a"]
+          "example": "横浜の砂浜はきれいなことはきれいだが、潮風が強いです",
+          "words": ["yokohama", "sunahama", "pretty", "shiokaze", "strong-a"]
         },
         {
           "key": "s3-write-3",
           "kind": "write",
           "target": "koto-wa-koto-da-ga",
           "prompt": {
-            "id": "Katakan: makanan segar sih makan, tapi saya benci pedas.",
-            "en": "Say: I do eat fresh food, but I dislike spicy dishes."
+            "id": "Katakan: makanan pedas sih saya makan, tapi tidak bisa makan banyak.",
+            "en": "Say: I do eat spicy food, though I cannot eat a lot."
           },
           "accept": [
-            "^(?:しんせん|新鮮)な(?:たべもの|食べもの|食べ物)を(?:たべる|食べる)ことは(?:たべる|食べる)が(?:からい|辛い)のは(?:きらい|嫌い)です$"
+            "^(?:からい|辛い)(?:たべもの|食べもの|食べ物)を(?:たべる|食べる)ことは(?:たべる|食べる)がたくさんはたべられません$"
           ],
-          "example": "しんせんな食べ物を食べることは食べるが、辛いのはきらいです",
-          "words": ["shinsen", "food", "eat", "spicy", "dislike-na"]
+          "example": "辛い食べ物を食べることは食べるが、たくさんはたべられません",
+          "words": ["spicy", "food", "eat"]
         },
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["akagai", "hamabe", "kamome"]
+          "words": ["akagai", "hamabe", "kamome", "kairyuu"]
         },
         {
           "kind": "drill",
@@ -264,86 +321,54 @@
             "id": "Yamashita",
             "en": "Yamashita"
           },
-          "choices": ["山下", "はまべ", "網"],
+          "choices": ["山下", "はまべ", "漁船"],
           "answer": 0,
           "key": "one-05-l04"
         },
         {
           "key": "one-06-l05",
           "kind": "match",
-          "words": ["joushaken", "koukan", "kakuritsu", "moguru"]
+          "words": ["soukin", "hensai", "gaika", "yamashita"]
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["sea", "moguru", "fish"],
+          "words": ["sea", "fish"],
           "trains": "mono-nara",
           "meaning": {
             "id": "Kalau bisa menyelam di laut, saya mau lihat ikan.",
             "en": "If I could dive in the sea, I'd love to see fish."
           },
-          "before": "海に潜ることができる",
+          "before": "海にもぐれる",
           "after": "、魚をみたいです",
-          "choices": ["ものなら", "ついでに", "ばかりに"],
+          "choices": ["ものなら", "ばかりに", "くせに"],
           "answer": 0,
           "key": "one-08-l09"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L04",
           "words": ["hamabe"],
-          "jp": "はまべ",
-          "choices": [
-            {
-              "id": "tepi pantai",
-              "en": "beach shore"
-            },
-            {
-              "id": "kerang merah",
-              "en": "ark shell"
-            },
-            {
-              "id": "perikanan",
-              "en": "fishery"
-            }
-          ],
+          "meaning": {
+            "id": "tepi pantai",
+            "en": "beach shore"
+          },
+          "choices": ["はまべ", "赤貝", "漁業"],
           "answer": 0,
-          "key": "one-09-l03"
+          "key": "one-04-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yamashita", "park", "near"],
+          "words": ["sea", "fish"],
           "trains": "mono-nara",
           "meaning": {
-            "id": "Kalau bisa tinggal dekat Taman Yamashita, mau coba.",
-            "en": "If I could live near Yamashita Park, I'd love to."
+            "id": "Kalau bisa menyelam di laut, saya mau lihat ikan.",
+            "en": "If I could dive in the sea, I'd love to see fish."
           },
-          "tokens": ["山下", "の", "公園", "の", "近く", "にすめるものなら、すんでみたいです"],
-          "distractors": ["企業"],
-          "key": "one-07-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["yamashita"],
-          "jp": "山下",
-          "choices": [
-            {
-              "id": "Yamashita",
-              "en": "Yamashita"
-            },
-            {
-              "id": "tepi pantai",
-              "en": "beach shore"
-            },
-            {
-              "id": "jaring",
-              "en": "net"
-            }
-          ],
-          "answer": 0,
-          "key": "one-14-l03"
+          "tokens": ["海", "にもぐれるものなら、", "魚", "をみたいです"],
+          "distractors": ["演奏"],
+          "key": "one-17-l06"
         },
         {
           "kind": "drill",
@@ -366,7 +391,7 @@
             "高い",
             "です"
           ],
-          "distractors": ["企業"],
+          "distractors": ["がっしょう"],
           "key": "one-02-l06"
         },
         {
@@ -380,12 +405,12 @@
               "en": "seagull"
             },
             {
-              "id": "tepi pantai",
-              "en": "beach shore"
+              "id": "pemecah ombak",
+              "en": "breakwater"
             },
             {
-              "id": "perikanan",
-              "en": "fishery"
+              "id": "pesisir",
+              "en": "coast, shore"
             }
           ],
           "answer": 0,
@@ -393,43 +418,85 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["akagai"],
-          "meaning": {
-            "id": "kerang merah",
-            "en": "ark shell"
-          },
-          "choices": ["赤貝", "かもめ", "網"],
+          "type": "L02",
+          "words": ["kairyuu"],
+          "jp": "海流",
+          "choices": [
+            {
+              "id": "arus laut",
+              "en": "ocean current"
+            },
+            {
+              "id": "pemecah ombak",
+              "en": "breakwater"
+            },
+            {
+              "id": "kapal nelayan",
+              "en": "fishing boat"
+            }
+          ],
           "answer": 0,
-          "key": "one-38-l04"
+          "key": "one-24-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["bouhatei"],
+          "jp": "ぼうはてい",
+          "choices": [
+            {
+              "id": "pemecah ombak",
+              "en": "breakwater"
+            },
+            {
+              "id": "arus laut",
+              "en": "ocean current"
+            },
+            {
+              "id": "burung camar",
+              "en": "seagull"
+            }
+          ],
+          "answer": 0,
+          "key": "one-25-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sea", "moguru", "fish"],
-          "trains": "mono-nara",
+          "words": ["yokohama", "sunahama", "pretty", "shiokaze", "strong-a"],
+          "trains": "koto-wa-koto-da-ga",
           "meaning": {
-            "id": "Kalau bisa menyelam di laut, saya mau lihat ikan.",
-            "en": "If I could dive in the sea, I'd love to see fish."
+            "id": "Pantai berpasir Yokohama memang indah, tapi angin lautnya kuat.",
+            "en": "Yokohama's sandy beach is pretty, but the sea breeze is strong."
           },
-          "tokens": ["海", "に", "潜る", "ことができるものなら、", "魚", "をみたいです"],
-          "distractors": ["芸術"],
-          "key": "one-24-l06"
+          "tokens": [
+            "横浜",
+            "の",
+            "砂浜",
+            "は",
+            "きれい",
+            "なことは",
+            "きれい",
+            "だが、",
+            "潮風",
+            "が",
+            "強い",
+            "です"
+          ],
+          "distractors": ["はまべ"],
+          "key": "one-27-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["kare", "doryoku", "kandou"],
-          "trains": "mono-ga-aru",
+          "type": "L04",
+          "words": ["bouhatei"],
           "meaning": {
-            "id": "Dalam usahanya ada sesuatu yang sungguh haru.",
-            "en": "There is something truly moving in his effort."
+            "id": "pemecah ombak",
+            "en": "breakwater"
           },
-          "before": "彼の努力には感動させる",
-          "after": "",
-          "choices": ["ものがあります", "せいです", "つもりです"],
+          "choices": ["ぼうはてい", "海流", "かもめ"],
           "answer": 0,
-          "key": "one-37-l09"
+          "key": "one-26-l04"
         },
         {
           "kind": "drill",
@@ -443,23 +510,26 @@
           },
           "decoys": [
             {
-              "id": "penggubahan lagu",
-              "en": "music composition"
+              "id": "seni, kesenian",
+              "en": "art, the arts"
             }
           ],
-          "key": "one-25-l06j"
+          "key": "one-28-l06j"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["hamabe"],
+          "type": "L09",
+          "words": ["kare", "doryoku", "kandou"],
+          "trains": "mono-ga-aru",
           "meaning": {
-            "id": "tepi pantai",
-            "en": "beach shore"
+            "id": "Dalam usahanya ada sesuatu yang sungguh haru.",
+            "en": "There is something truly moving in his effort."
           },
-          "choices": ["はまべ", "かもめ", "網"],
+          "before": "彼の努力には感動させる",
+          "after": "",
+          "choices": ["ものがあります", "はずです", "つもりです"],
           "answer": 0,
-          "key": "one-41-l04"
+          "key": "one-40-l09"
         },
         {
           "kind": "drill",
@@ -472,22 +542,61 @@
           },
           "tokens": ["早く", "きけばよかったものを、", "失敗", "してしまいました"],
           "distractors": ["かもめ"],
-          "key": "one-26-l06"
+          "key": "one-29-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["akagai"],
+          "meaning": {
+            "id": "kerang merah",
+            "en": "ark shell"
+          },
+          "choices": ["赤貝", "ぼうはてい", "はまべ"],
+          "answer": 0,
+          "key": "one-41-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["kare", "teacher", "famous", "sakkyoku", "person"],
+          "words": ["kare", "teacher", "famous"],
           "trains": "ni-shite",
           "meaning": {
-            "id": "Dia seorang guru sekaligus penggubah lagu terkenal.",
+            "id": "Dia seorang guru sekaligus komponis terkenal.",
             "en": "He is both a teacher and a famous composer."
           },
           "before": "彼は先生",
-          "after": "、有名な作曲の人です",
-          "choices": ["にして", "ついでに", "ばかりに"],
+          "after": "、有名なさっきょくかでもあります",
+          "choices": ["にして", "にとって", "にかわって"],
           "answer": 0,
-          "key": "one-40-l09"
+          "key": "one-43-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kaisui"],
+          "jp": "海水",
+          "choices": [
+            {
+              "id": "air laut",
+              "en": "seawater"
+            },
+            {
+              "id": "pemecah ombak",
+              "en": "breakwater"
+            },
+            {
+              "id": "tepi pantai",
+              "en": "beach shore"
+            }
+          ],
+          "answer": 0,
+          "key": "one-58-l03"
+        },
+        {
+          "key": "one-60-l05",
+          "kind": "match",
+          "words": ["tadayou", "akagai", "hamabe", "kamome"]
         },
         {
           "kind": "drill",
@@ -497,95 +606,9 @@
             "id": "burung camar",
             "en": "seagull"
           },
-          "choices": ["かもめ", "はまべ", "漁業"],
+          "choices": ["かもめ", "海水", "赤貝"],
           "answer": 0,
-          "key": "one-44-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["chousen", "kokoro", "who"],
-          "trains": "ni-kakete-wa",
-          "meaning": {
-            "id": "Soal semangat menantang, dia tak kalah dari siapa pun.",
-            "en": "In spirit of challenge, he loses to no one."
-          },
-          "before": "挑戦の心",
-          "after": "、だれにもまけません",
-          "choices": ["にかけては", "とおりに", "ばかりに"],
-          "answer": 0,
-          "key": "one-43-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ami", "gyogyou", "boat"],
-          "trains": "mono-wo",
-          "meaning": {
-            "id": "Padahal kalau jaring dicek, kapal takkan pulang.",
-            "en": "If only we checked the net, yet the boat returned."
-          },
-          "tokens": ["網", "をしらべればよかったものを、", "漁業", "の", "船", "がかえりました"],
-          "distractors": ["はまべ"],
-          "key": "one-59-l06"
-        },
-        {
-          "key": "one-71-l05",
-          "kind": "match",
-          "words": ["hamabe", "kamome", "moguru", "yamashita"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hamabe", "sunahama", "pretty", "shiokaze", "strong-a"],
-          "trains": "koto-wa-koto-da-ga",
-          "jp": "はまべの砂浜はきれいなことはきれいだが、潮風が強いです",
-          "meaning": {
-            "id": "Pantai berpasir memang indah, tapi anginnya kuat.",
-            "en": "The sandy shore is pretty, but the breeze is strong."
-          },
-          "decoys": [
-            {
-              "id": "burung camar",
-              "en": "seagull"
-            }
-          ],
-          "key": "one-60-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shiokaze"],
-          "jp": "潮風",
-          "choices": [
-            {
-              "id": "angin laut",
-              "en": "sea breeze"
-            },
-            {
-              "id": "burung camar",
-              "en": "seagull"
-            },
-            {
-              "id": "tepi pantai",
-              "en": "beach shore"
-            }
-          ],
-          "answer": 0,
-          "key": "one-73-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shiokaze", "sunahama", "every-day"],
-          "trains": "mono-nara",
-          "meaning": {
-            "id": "Kalau bisa ke pantai berangin, saya mau tiap hari.",
-            "en": "If I could visit the breezy beach, I'd go daily."
-          },
-          "tokens": ["潮風", "のふく", "砂浜", "へいけるものなら、", "毎日", "いきたいです"],
-          "distractors": ["はまべ"],
-          "key": "one-61-l06"
+          "key": "one-76-l04"
         },
         {
           "kind": "drill",
@@ -598,63 +621,94 @@
               "en": "Yamashita"
             },
             {
-              "id": "burung camar",
-              "en": "seagull"
+              "id": "air laut",
+              "en": "seawater"
             },
             {
-              "id": "lepas pantai",
-              "en": "offshore"
+              "id": "burung camar",
+              "en": "seagull"
             }
           ],
           "answer": 0,
-          "key": "one-75-l02"
+          "key": "one-77-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["oki", "nami", "umbrella"],
+          "words": ["ami", "boat"],
           "trains": "mono-wo",
           "meaning": {
-            "id": "Padahal kalau lihat ombak tadi, saya bawa payung.",
-            "en": "If only I checked the waves, I brought no umbrella."
+            "id": "Padahal kalau jaring dicek, kapal malah pulang begitu saja.",
+            "en": "If only we had checked the net, yet the boat went straight back."
           },
-          "tokens": ["沖", "の", "波", "をみればよかったものを、", "かさ", "ももちませんでした"],
-          "distractors": ["作曲"],
-          "key": "one-63-l06"
+          "tokens": ["網", "をしらべればよかったものを、", "船", "はそのままかえってしまいました"],
+          "distractors": ["海流"],
+          "key": "one-61-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shiokaze"],
+          "words": ["kaisui"],
           "meaning": {
-            "id": "angin laut",
-            "en": "sea breeze"
+            "id": "air laut",
+            "en": "seawater"
           },
-          "choices": ["潮風", "かもめ", "はまべ"],
+          "choices": ["海水", "ぼうはてい", "はまべ"],
           "answer": 0,
-          "key": "one-74-l04"
+          "key": "one-59-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shiokaze", "sunahama", "every-day"],
+          "trains": "mono-nara",
+          "jp": "潮風のふく砂浜へいけるものなら、毎日いきたいです",
+          "meaning": {
+            "id": "Kalau bisa ke pantai berangin, saya mau tiap hari.",
+            "en": "If I could visit the breezy beach, I'd go daily."
+          },
+          "decoys": [
+            {
+              "id": "tepi pantai",
+              "en": "beach shore"
+            }
+          ],
+          "key": "one-62-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sunahama"],
-          "jp": "砂浜",
+          "words": ["yamashita"],
+          "jp": "山下",
           "choices": [
             {
-              "id": "pantai berpasir",
-              "en": "sandy beach"
+              "id": "Yamashita",
+              "en": "Yamashita"
+            },
+            {
+              "id": "air laut",
+              "en": "seawater"
             },
             {
               "id": "burung camar",
               "en": "seagull"
-            },
-            {
-              "id": "perikanan",
-              "en": "fishery"
             }
           ],
           "answer": 0,
-          "key": "one-78-l03"
+          "key": "one-75-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["umbrella"],
+          "trains": "mono-wo",
+          "meaning": {
+            "id": "Padahal kalau tadi lihat prakiraan cuaca, saya bahkan tidak membawa payung.",
+            "en": "If only I had checked the forecast, yet I brought no umbrella."
+          },
+          "tokens": ["てんきよほうをみればよかったものを、", "かさ", "ももちませんでした"],
+          "distractors": ["赤貝"],
+          "key": "one-64-l06"
         },
         {
           "kind": "drill",
@@ -667,50 +721,51 @@
               "en": "ark shell"
             },
             {
-              "id": "burung camar",
-              "en": "seagull"
+              "id": "air laut",
+              "en": "seawater"
             },
             {
-              "id": "jaring",
-              "en": "net"
+              "id": "burung camar",
+              "en": "seagull"
             }
           ],
           "answer": 0,
-          "key": "one-80-l02"
+          "key": "one-82-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["gyogyou"],
+          "type": "L06",
+          "words": ["shiokaze", "sunahama", "every-day"],
+          "trains": "mono-nara",
           "meaning": {
-            "id": "perikanan",
-            "en": "fishery"
+            "id": "Kalau bisa ke pantai berangin, saya mau tiap hari.",
+            "en": "If I could visit the breezy beach, I'd go daily."
           },
-          "choices": ["漁業", "かもめ", "赤貝"],
-          "answer": 0,
-          "key": "one-83-l04"
+          "tokens": ["潮風", "のふく", "砂浜", "へいけるものなら、", "毎日", "いきたいです"],
+          "distractors": ["はまべ"],
+          "key": "one-63-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ami"],
-          "jp": "網",
+          "words": ["hamabe"],
+          "jp": "はまべ",
           "choices": [
             {
-              "id": "jaring",
-              "en": "net"
+              "id": "tepi pantai",
+              "en": "beach shore"
+            },
+            {
+              "id": "air laut",
+              "en": "seawater"
             },
             {
               "id": "burung camar",
               "en": "seagull"
-            },
-            {
-              "id": "pantai berpasir",
-              "en": "sandy beach"
             }
           ],
           "answer": 0,
-          "key": "one-86-l03"
+          "key": "one-80-l03"
         }
       ],
       "sessions": [
@@ -738,11 +793,11 @@
                 },
                 {
                   "pattern": "koto-wa-koto-da-ga",
-                  "words": ["hamabe", "sunahama", "pretty", "shiokaze", "strong-a"],
-                  "jp": "はまべの砂浜はきれいなことはきれいだが、潮風が強いです",
+                  "words": ["yokohama", "sunahama", "pretty", "shiokaze", "strong-a"],
+                  "jp": "横浜の砂浜はきれいなことはきれいだが、潮風が強いです",
                   "meaning": {
-                    "id": "Pantai berpasir memang indah, tapi anginnya kuat.",
-                    "en": "The sandy shore is pretty, but the breeze is strong."
+                    "id": "Pantai berpasir Yokohama memang indah, tapi angin lautnya kuat.",
+                    "en": "Yokohama's sandy beach is pretty, but the sea breeze is strong."
                   }
                 }
               ],
@@ -759,49 +814,52 @@
             "one-06-l05",
             "s3-write-1",
             "one-08-l09",
-            "one-09-l03",
+            "one-04-l04",
+            "one-17-l06",
             "s3-write-2",
-            "one-07-l06",
-            "one-14-l03",
             "one-02-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["kamome"]
+              "words": ["kamome", "kairyuu", "bouhatei"]
             }
           ],
           "exercises": [
             "one-23-l03",
+            "one-24-l02",
+            "one-25-l03",
             "s3-match-1",
-            "one-38-l04",
             "s3-write-3",
-            "one-24-l06",
-            "one-37-l09",
-            "one-25-l06j",
-            "one-41-l04",
-            "one-26-l06",
+            "one-27-l06",
+            "one-26-l04",
+            "one-28-l06j",
             "one-40-l09",
-            "one-44-l04",
+            "one-29-l06",
+            "one-41-l04",
             "one-43-l09"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["kaisui", "tadayou"]
+            }
+          ],
           "exercises": [
-            "one-59-l06",
-            "one-71-l05",
-            "one-60-l06j",
-            "one-73-l03",
+            "one-58-l03",
+            "one-60-l05",
+            "one-76-l04",
+            "one-77-l02",
             "one-61-l06",
-            "one-75-l02",
+            "one-59-l04",
+            "one-62-l06j",
+            "one-75-l03",
+            "one-64-l06",
+            "one-82-l02",
             "one-63-l06",
-            "one-74-l04",
-            "one-78-l03",
-            "one-80-l02",
-            "one-83-l04",
-            "one-86-l03"
+            "one-80-l03"
           ]
         }
       ]
@@ -817,7 +875,10 @@
           "words": ["boufuu", "saigai", "keihou"]
         },
         {
-          "words": ["higai"]
+          "words": ["higai", "gouu"]
+        },
+        {
+          "words": ["noumu"]
         },
         {
           "pattern": "te-naranai",
@@ -884,19 +945,19 @@
           "kind": "write",
           "target": "te-naranai",
           "prompt": {
-            "id": "Katakan: petir dan kabut kuat, saya cemas soal kapal laut.",
-            "en": "Say: thunder and fog are heavy; I worry for the boats."
+            "id": "Katakan: kabutnya tebal sekali, saya sangat cemas soal kapal di lepas pantai.",
+            "en": "Say: the fog is so thick that I cannot stop worrying about the boats offshore."
           },
           "accept": [
-            "^(?:かみなり|雷)と(?:きり|霧)がつよくて(?:おき|沖)の(?:ふね|船)がしんぱいでなりません$"
+            "^(?:きり|霧)がこくて(?:おき|沖)の(?:ふね|船)が(?:しんぱい|心配)でなりません$"
           ],
-          "example": "雷と霧がつよくて、沖の船がしんぱいでなりません",
-          "words": ["kaminari", "kiri", "oki", "boat"]
+          "example": "霧がこくて、沖の船が心配でなりません",
+          "words": ["kiri", "oki", "boat", "worry-n"]
         },
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["boufuu", "saigai", "keihou", "higai"]
+          "words": ["boufuu", "saigai", "keihou", "higai", "gouu", "noumu"]
         },
         {
           "kind": "drill",
@@ -910,15 +971,15 @@
             },
             {
               "id": "peringatan dini",
-              "en": "weather warning"
+              "en": "warning, alarm"
             },
             {
-              "id": "kerang merah",
-              "en": "ark shell"
+              "id": "arus laut",
+              "en": "ocean current"
             }
           ],
           "answer": 0,
-          "key": "two-115-l03"
+          "key": "two-108-l03"
         },
         {
           "kind": "drill",
@@ -932,15 +993,15 @@
             },
             {
               "id": "peringatan dini",
-              "en": "weather warning"
+              "en": "warning, alarm"
             },
             {
-              "id": "lepas pantai",
-              "en": "offshore"
+              "id": "burung camar",
+              "en": "seagull"
             }
           ],
           "answer": 0,
-          "key": "two-117-l02"
+          "key": "two-110-l02"
         },
         {
           "kind": "drill",
@@ -950,22 +1011,22 @@
           "choices": [
             {
               "id": "peringatan dini",
-              "en": "weather warning"
+              "en": "warning, alarm"
             },
             {
               "id": "bencana alam",
               "en": "disaster"
             },
             {
-              "id": "lepas pantai",
-              "en": "offshore"
+              "id": "burung camar",
+              "en": "seagull"
             }
           ],
           "answer": 0,
-          "key": "two-119-l03"
+          "key": "two-112-l03"
         },
         {
-          "key": "two-121-l05",
+          "key": "two-114-l05",
           "kind": "match",
           "words": ["boufuu", "saigai", "keihou"]
         },
@@ -977,22 +1038,9 @@
             "id": "angin badai",
             "en": "windstorm"
           },
-          "choices": ["暴風", "警報", "赤貝"],
+          "choices": ["暴風", "警報", "海流"],
           "answer": 0,
-          "key": "two-116-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokin", "kingaku", "shiawase"],
-          "trains": "to-iu-mono-dewa-nai",
-          "meaning": {
-            "id": "Bukan berarti tabungan banyak pasti bahagia.",
-            "en": "Having large deposits does not guarantee happiness."
-          },
-          "tokens": ["預金", "の", "金額", "がおおければ", "幸せ", "というものではありません"],
-          "distractors": ["かもめ"],
-          "key": "two-122-l06"
+          "key": "two-109-l04"
         },
         {
           "kind": "drill",
@@ -1006,15 +1054,15 @@
             },
             {
               "id": "peringatan dini",
-              "en": "weather warning"
+              "en": "warning, alarm"
             },
             {
-              "id": "kerang merah",
-              "en": "ark shell"
+              "id": "pemecah ombak",
+              "en": "breakwater"
             }
           ],
           "answer": 0,
-          "key": "two-132-l02"
+          "key": "two-125-l02"
         },
         {
           "kind": "drill",
@@ -1024,22 +1072,9 @@
             "id": "bencana alam",
             "en": "disaster"
           },
-          "choices": ["災害", "警報", "沖"],
+          "choices": ["災害", "警報", "かもめ"],
           "answer": 0,
-          "key": "two-118-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kare", "doryoku", "kandou"],
-          "trains": "mono-ga-aru",
-          "meaning": {
-            "id": "Dalam usahanya ada sesuatu yang sungguh haru.",
-            "en": "There is something truly moving in his effort."
-          },
-          "tokens": ["彼", "の", "努力", "には", "感動", "させるものがあります"],
-          "distractors": ["災害"],
-          "key": "two-126-l06"
+          "key": "two-111-l04"
         },
         {
           "kind": "drill",
@@ -1047,33 +1082,33 @@
           "words": ["keihou"],
           "meaning": {
             "id": "peringatan dini",
-            "en": "weather warning"
+            "en": "warning, alarm"
           },
-          "choices": ["警報", "災害", "沖"],
+          "choices": ["警報", "災害", "かもめ"],
           "answer": 0,
-          "key": "two-120-l04"
+          "key": "two-113-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["gyogyou"],
-          "jp": "漁業",
+          "words": ["kairyuu"],
+          "jp": "海流",
           "choices": [
             {
-              "id": "perikanan",
-              "en": "fishery"
+              "id": "arus laut",
+              "en": "ocean current"
             },
             {
               "id": "peringatan dini",
-              "en": "weather warning"
+              "en": "warning, alarm"
             },
             {
-              "id": "angin badai",
-              "en": "windstorm"
+              "id": "burung camar",
+              "en": "seagull"
             }
           ],
           "answer": 0,
-          "key": "two-127-l03"
+          "key": "two-120-l03"
         },
         {
           "kind": "drill",
@@ -1086,7 +1121,7 @@
           },
           "tokens": ["貿易", "の", "歴史", "には", "注目", "すべきものがあります"],
           "distractors": ["はまべ"],
-          "key": "two-130-l06"
+          "key": "two-123-l06"
         },
         {
           "kind": "drill",
@@ -1099,50 +1134,50 @@
               "en": "damage"
             },
             {
-              "id": "peringatan dini",
-              "en": "weather warning"
+              "id": "hujan sangat lebat",
+              "en": "torrential rain"
             },
             {
-              "id": "burung camar",
-              "en": "seagull"
+              "id": "angin badai",
+              "en": "windstorm"
             }
           ],
           "answer": 0,
-          "key": "two-147-l03"
+          "key": "two-140-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["boufuu"],
-          "jp": "暴風",
+          "words": ["gouu"],
+          "jp": "ごうう",
           "choices": [
             {
-              "id": "angin badai",
-              "en": "windstorm"
+              "id": "hujan sangat lebat",
+              "en": "torrential rain"
             },
             {
               "id": "kerusakan, dampak",
               "en": "damage"
             },
             {
-              "id": "tepi pantai",
-              "en": "beach shore"
+              "id": "air laut",
+              "en": "seawater"
             }
           ],
           "answer": 0,
-          "key": "two-148-l02"
+          "key": "two-142-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sunahama"],
+          "words": ["kairyuu"],
           "meaning": {
-            "id": "pantai berpasir",
-            "en": "sandy beach"
+            "id": "arus laut",
+            "en": "ocean current"
           },
-          "choices": ["砂浜", "ひがい", "はまべ"],
+          "choices": ["海流", "ごうう", "海水"],
           "answer": 0,
-          "key": "two-165-l04"
+          "key": "two-144-l04"
         },
         {
           "kind": "drill",
@@ -1155,67 +1190,44 @@
           },
           "tokens": ["乗車券", "は", "早く", "かえばいいというものではありません"],
           "distractors": ["災害"],
-          "key": "two-153-l06"
+          "key": "two-147-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ami"],
+          "words": ["gouu"],
           "meaning": {
-            "id": "jaring",
-            "en": "net"
+            "id": "hujan sangat lebat",
+            "en": "torrential rain"
           },
-          "choices": ["網", "ひがい", "はまべ"],
+          "choices": ["ごうう", "ひがい", "海水"],
           "answer": 0,
-          "key": "two-167-l04"
+          "key": "two-143-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shiokaze", "sunahama", "every-day"],
-          "trains": "mono-nara",
-          "jp": "潮風のふく砂浜へいけるものなら、毎日いきたいです",
+          "words": ["seikou", "kakuritsu"],
+          "trains": "mono-ga-aru",
           "meaning": {
-            "id": "Kalau bisa ke pantai berangin, saya mau tiap hari.",
-            "en": "If I could visit the breezy beach, I'd go daily."
+            "id": "Dalam peluang keberhasilan ada hal yang membuat kita berpikir.",
+            "en": "There is something thought-provoking about the odds of success."
           },
-          "decoys": [
-            {
-              "id": "bencana alam",
-              "en": "disaster"
-            }
-          ],
-          "key": "two-154-l06j"
+          "tokens": ["せいこう", "の", "確率", "にはかんがえさせられるものがあります"],
+          "distractors": ["ごうう"],
+          "key": "two-149-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["oki"],
+          "words": ["shiokaze"],
           "meaning": {
-            "id": "lepas pantai",
-            "en": "offshore"
+            "id": "angin laut",
+            "en": "sea breeze"
           },
-          "choices": ["沖", "ひがい", "暴風"],
+          "choices": ["潮風", "ごうう", "ひがい"],
           "answer": 0,
-          "key": "two-169-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["boufuu", "keihou", "family"],
-          "trains": "te-naranai",
-          "meaning": {
-            "id": "Peringatan badai keluar, saya cemas soal keluarga.",
-            "en": "With a storm warning out, I worry deeply for family."
-          },
-          "tokens": ["暴風", "の", "警報", "がでて、", "かぞく", "がしんぱいでなりません"],
-          "distractors": ["芸術"],
-          "key": "two-174-l06"
-        },
-        {
-          "key": "two-186-l05",
-          "kind": "match",
-          "words": ["saigai", "keihou", "higai", "moguru"]
+          "key": "two-161-l04"
         },
         {
           "kind": "drill",
@@ -1227,30 +1239,134 @@
             "en": "Seeing disaster damage, I feel unbearably sad."
           },
           "tokens": ["災害", "の", "ひがい", "を", "見て、", "かなしくてなりません"],
-          "distractors": ["はまべ"],
-          "key": "two-176-l06"
+          "distractors": ["赤貝"],
+          "key": "two-141-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["oki"],
-          "jp": "沖",
+          "words": ["noumu"],
+          "jp": "のうむ",
           "choices": [
             {
-              "id": "lepas pantai",
-              "en": "offshore"
+              "id": "kabut tebal",
+              "en": "dense fog"
             },
             {
-              "id": "kerusakan, dampak",
-              "en": "damage"
+              "id": "hujan sangat lebat",
+              "en": "torrential rain"
             },
             {
-              "id": "angin badai",
-              "en": "windstorm"
+              "id": "bencana alam",
+              "en": "disaster"
+            }
+          ],
+          "answer": 0,
+          "key": "two-168-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["higai"],
+          "meaning": {
+            "id": "kerusakan, dampak",
+            "en": "damage"
+          },
+          "choices": ["ひがい", "のうむ", "災害"],
+          "answer": 0,
+          "key": "two-184-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shiokaze"],
+          "jp": "潮風",
+          "choices": [
+            {
+              "id": "angin laut",
+              "en": "sea breeze"
+            },
+            {
+              "id": "kabut tebal",
+              "en": "dense fog"
+            },
+            {
+              "id": "hujan sangat lebat",
+              "en": "torrential rain"
+            }
+          ],
+          "answer": 0,
+          "key": "two-185-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["boufuu", "keihou", "family"],
+          "trains": "te-naranai",
+          "meaning": {
+            "id": "Peringatan badai keluar, saya cemas soal keluarga.",
+            "en": "With a storm warning out, I worry deeply for family."
+          },
+          "tokens": ["暴風", "の", "警報", "がでて、", "かぞく", "がしんぱいでなりません"],
+          "distractors": ["はまべ"],
+          "key": "two-169-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["saigai"],
+          "jp": "災害",
+          "choices": [
+            {
+              "id": "bencana alam",
+              "en": "disaster"
+            },
+            {
+              "id": "kabut tebal",
+              "en": "dense fog"
+            },
+            {
+              "id": "air laut",
+              "en": "seawater"
             }
           ],
           "answer": 0,
           "key": "two-188-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kare", "student", "ookina", "seichou", "togeru"],
+          "trains": "ni-shite",
+          "meaning": {
+            "id": "Masih mahasiswa, dia mencapai pertumbuhan besar.",
+            "en": "Still a student, he achieved great growth."
+          },
+          "tokens": [
+            "彼",
+            "は",
+            "学生",
+            "にして、",
+            "大きな",
+            "成長",
+            "を",
+            "遂げる",
+            "ことができました"
+          ],
+          "distractors": ["ごうう"],
+          "key": "two-171-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sunahama"],
+          "meaning": {
+            "id": "pantai berpasir",
+            "en": "sandy beach"
+          },
+          "choices": ["砂浜", "のうむ", "暴風"],
+          "answer": 0,
+          "key": "two-189-l04"
         },
         {
           "kind": "drill",
@@ -1264,41 +1380,29 @@
           },
           "decoys": [
             {
-              "id": "seni rupa",
-              "en": "art"
+              "id": "tepi pantai",
+              "en": "beach shore"
             }
           ],
-          "key": "two-175-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["higai"],
-          "meaning": {
-            "id": "kerusakan, dampak",
-            "en": "damage"
-          },
-          "choices": ["ひがい", "警報", "かもめ"],
-          "answer": 0,
-          "key": "two-189-l04"
+          "key": "two-170-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shiokaze"],
-          "jp": "潮風",
+          "words": ["boufuu"],
+          "jp": "暴風",
           "choices": [
             {
-              "id": "angin laut",
-              "en": "sea breeze"
+              "id": "angin badai",
+              "en": "windstorm"
             },
             {
-              "id": "kerusakan, dampak",
-              "en": "damage"
+              "id": "kabut tebal",
+              "en": "dense fog"
             },
             {
-              "id": "peringatan dini",
-              "en": "weather warning"
+              "id": "bencana alam",
+              "en": "disaster"
             }
           ],
           "answer": 0,
@@ -1307,80 +1411,24 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["saigai"],
-          "jp": "災害",
+          "words": ["shiokaze"],
+          "jp": "潮風",
           "choices": [
             {
-              "id": "bencana alam",
-              "en": "disaster"
+              "id": "angin laut",
+              "en": "sea breeze"
             },
             {
-              "id": "kerusakan, dampak",
-              "en": "damage"
+              "id": "kabut tebal",
+              "en": "dense fog"
             },
             {
-              "id": "kerang merah",
-              "en": "ark shell"
+              "id": "hujan sangat lebat",
+              "en": "torrential rain"
             }
           ],
           "answer": 0,
-          "key": "two-193-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yokin"],
-          "meaning": {
-            "id": "tabungan bank",
-            "en": "bank deposit"
-          },
-          "choices": ["預金", "ひがい", "はまべ"],
-          "answer": 0,
-          "key": "two-194-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["keihou"],
-          "jp": "警報",
-          "choices": [
-            {
-              "id": "peringatan dini",
-              "en": "weather warning"
-            },
-            {
-              "id": "kerusakan, dampak",
-              "en": "damage"
-            },
-            {
-              "id": "kerang merah",
-              "en": "ark shell"
-            }
-          ],
-          "answer": 0,
-          "key": "two-195-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kingaku"],
-          "jp": "金額",
-          "choices": [
-            {
-              "id": "jumlah uang",
-              "en": "amount of money"
-            },
-            {
-              "id": "kerusakan, dampak",
-              "en": "damage"
-            },
-            {
-              "id": "bencana alam",
-              "en": "disaster"
-            }
-          ],
-          "answer": 0,
-          "key": "two-202-l03"
+          "key": "two-183-l03"
         }
       ],
       "sessions": [
@@ -1391,24 +1439,22 @@
             }
           ],
           "exercises": [
-            "two-115-l03",
-            "two-117-l02",
-            "two-119-l03",
-            "two-121-l05",
-            "two-116-l04",
-            "two-122-l06",
-            "two-132-l02",
-            "two-118-l04",
-            "two-126-l06",
-            "two-120-l04",
-            "two-127-l03",
-            "two-130-l06"
+            "two-108-l03",
+            "two-110-l02",
+            "two-112-l03",
+            "two-114-l05",
+            "two-109-l04",
+            "two-125-l02",
+            "two-111-l04",
+            "two-120-l03",
+            "two-113-l04",
+            "two-123-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["higai"]
+              "words": ["higai", "gouu"]
             },
             {
               "pattern": "te-naranai",
@@ -1444,33 +1490,37 @@
             }
           ],
           "exercises": [
-            "two-147-l03",
-            "two-148-l02",
-            "s1-match-1",
-            "two-165-l04",
+            "two-140-l03",
+            "two-142-l02",
+            "two-144-l04",
             "s1-write-1",
-            "two-153-l06",
+            "two-147-l06",
+            "two-143-l04",
             "s1-write-2",
-            "two-167-l04",
-            "two-154-l06j",
-            "two-169-l04"
+            "two-149-l06",
+            "two-161-l04",
+            "two-141-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["noumu"]
+            }
+          ],
           "exercises": [
+            "two-168-l03",
+            "s1-match-1",
+            "two-184-l04",
+            "two-185-l02",
             "s1-write-3",
-            "two-174-l06",
-            "two-186-l05",
-            "two-176-l06",
+            "two-169-l06",
             "two-188-l03",
-            "two-175-l06j",
+            "two-171-l06",
             "two-189-l04",
+            "two-170-l06j",
             "two-190-l02",
-            "two-193-l03",
-            "two-194-l04",
-            "two-195-l02",
-            "two-202-l03"
+            "two-183-l03"
           ]
         }
       ]
@@ -1539,137 +1589,67 @@
           "kind": "write",
           "target": "koto-wa-koto-da-ga",
           "prompt": {
-            "id": "Katakan: makanan segar sih makan, tapi saya benci pedas.",
-            "en": "Say: I do eat fresh food, but I dislike spicy dishes."
+            "id": "Katakan: makanan pedas sih saya makan, tapi tidak bisa makan banyak.",
+            "en": "Say: I do eat spicy food, though I cannot eat a lot."
           },
           "accept": [
-            "^(?:しんせん|新鮮)な(?:たべもの|食べもの|食べ物)を(?:たべる|食べる)ことは(?:たべる|食べる)が(?:からい|辛い)のは(?:きらい|嫌い)です$"
+            "^(?:からい|辛い)(?:たべもの|食べもの|食べ物)を(?:たべる|食べる)ことは(?:たべる|食べる)がたくさんはたべられません$"
           ],
-          "example": "しんせんな食べ物を食べることは食べるが、辛いのはきらいです",
-          "words": ["shinsen", "food", "eat", "spicy", "dislike-na"]
+          "example": "辛い食べ物を食べることは食べるが、たくさんはたべられません",
+          "words": ["spicy", "food", "eat"]
         },
         {
           "key": "s3-write-b",
           "kind": "write",
           "target": "te-naranai",
           "prompt": {
-            "id": "Katakan: petir dan kabut kuat, saya cemas soal kapal laut.",
-            "en": "Say: thunder and fog are heavy; I worry for the boats."
+            "id": "Katakan: kabutnya tebal sekali, saya sangat cemas soal kapal di lepas pantai.",
+            "en": "Say: the fog is so thick that I cannot stop worrying about the boats offshore."
           },
           "accept": [
-            "^(?:かみなり|雷)と(?:きり|霧)がつよくて(?:おき|沖)の(?:ふね|船)がしんぱいでなりません$"
+            "^(?:きり|霧)がこくて(?:おき|沖)の(?:ふね|船)が(?:しんぱい|心配)でなりません$"
           ],
-          "example": "雷と霧がつよくて、沖の船がしんぱいでなりません",
-          "words": ["kaminari", "kiri", "oki", "boat"]
+          "example": "霧がこくて、沖の船が心配でなりません",
+          "words": ["kiri", "oki", "boat", "worry-n"]
         },
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["akagai", "hamabe", "kamome", "boufuu"]
+          "words": ["akagai", "hamabe", "kamome", "kairyuu"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["higai"],
-          "jp": "ひがい",
+          "words": ["bouhatei"],
+          "jp": "ぼうはてい",
           "choices": [
             {
-              "id": "kerusakan, dampak",
-              "en": "damage"
+              "id": "pemecah ombak",
+              "en": "breakwater"
             },
             {
-              "id": "peringatan dini",
-              "en": "weather warning"
+              "id": "kabut tebal",
+              "en": "dense fog"
             },
             {
-              "id": "burung camar",
-              "en": "seagull"
+              "id": "hujan sangat lebat",
+              "en": "torrential rain"
             }
           ],
           "answer": 0,
-          "key": "three-229-l02"
+          "key": "three-218-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kingaku"],
+          "words": ["noumu"],
           "meaning": {
-            "id": "jumlah uang",
-            "en": "amount of money"
+            "id": "kabut tebal",
+            "en": "dense fog"
           },
-          "choices": ["金額", "ひがい", "災害"],
+          "choices": ["のうむ", "ごうう", "災害"],
           "answer": 0,
-          "key": "three-244-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["koukan", "kakuritsu", "kangaeru-v"],
-          "trains": "mono-ga-aru",
-          "meaning": {
-            "id": "Dalam peluang tukar ada hal perlu dipikirkan.",
-            "en": "There is something worth weighing in those odds."
-          },
-          "tokens": ["交換", "の", "確率", "には", "考える", "べきものがあります"],
-          "distractors": ["はまべ"],
-          "key": "three-227-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kare", "student", "ookina", "seichou", "togeru"],
-          "trains": "ni-shite",
-          "meaning": {
-            "id": "Masih mahasiswa, dia mencapai pertumbuhan besar.",
-            "en": "Still a student, he achieved great growth."
-          },
-          "tokens": [
-            "彼",
-            "は",
-            "学生",
-            "にして、",
-            "大きな",
-            "成長",
-            "を",
-            "遂げる",
-            "ことができました"
-          ],
-          "distractors": ["災害"],
-          "key": "three-230-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["joushaken"],
-          "meaning": {
-            "id": "tiket naik kendaraan",
-            "en": "boarding ticket"
-          },
-          "choices": ["乗車券", "ひがい", "警報"],
-          "answer": 0,
-          "key": "three-260-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sunahama"],
-          "jp": "砂浜",
-          "choices": [
-            {
-              "id": "pantai berpasir",
-              "en": "sandy beach"
-            },
-            {
-              "id": "kerusakan, dampak",
-              "en": "damage"
-            },
-            {
-              "id": "tepi pantai",
-              "en": "beach shore"
-            }
-          ],
-          "answer": 0,
-          "key": "three-282-l02"
+          "key": "three-233-l04"
         },
         {
           "kind": "drill",
@@ -1692,20 +1672,80 @@
             "町",
             "でもあります"
           ],
-          "distractors": ["暴風"],
-          "key": "three-247-l06"
+          "distractors": ["海流"],
+          "key": "three-216-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kawase", "bukka", "keizai"],
+          "trains": "to-iu-mono-da",
+          "meaning": {
+            "id": "Kurs berubah harga pun berubah, begitulah ekonomi.",
+            "en": "Rates shift and prices shift; that is economics."
+          },
+          "tokens": ["かわせ", "がかわれば", "ぶっか", "もかわるのが", "経済", "というものです"],
+          "distractors": ["かもめ"],
+          "key": "three-219-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["koukan"],
+          "words": ["michishio"],
           "meaning": {
-            "id": "pertukaran",
-            "en": "exchange"
+            "id": "air pasang",
+            "en": "high tide"
           },
-          "choices": ["交換", "ひがい", "暴風"],
+          "choices": ["満ち潮", "のうむ", "警報"],
           "answer": 0,
-          "key": "three-262-l04"
+          "key": "three-249-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kaisui"],
+          "jp": "海水",
+          "choices": [
+            {
+              "id": "air laut",
+              "en": "seawater"
+            },
+            {
+              "id": "kabut tebal",
+              "en": "dense fog"
+            },
+            {
+              "id": "peringatan dini",
+              "en": "warning, alarm"
+            }
+          ],
+          "answer": 0,
+          "key": "three-270-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["doryoku", "seikou", "seichou"],
+          "trains": "to-iu-mono-da",
+          "meaning": {
+            "id": "Berusaha keras lalu berhasil, begitulah bertumbuh.",
+            "en": "Working hard to succeed is what growth really is."
+          },
+          "tokens": ["努力", "して", "せいこう", "するのが", "成長", "というものです"],
+          "distractors": ["海流"],
+          "key": "three-236-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hikishio"],
+          "meaning": {
+            "id": "air surut",
+            "en": "low tide"
+          },
+          "choices": ["引き潮", "のうむ", "暴風"],
+          "answer": 0,
+          "key": "three-251-l04"
         },
         {
           "kind": "drill",
@@ -1719,209 +1759,80 @@
           },
           "decoys": [
             {
-              "id": "angin badai",
-              "en": "windstorm"
+              "id": "arus laut",
+              "en": "ocean current"
             }
           ],
-          "key": "three-248-l06j"
+          "key": "three-237-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["akagai"],
           "jp": "赤貝",
-          "choices": ["赤貝", "ひがい", "暴風"],
+          "choices": ["赤貝", "のうむ", "警報"],
           "answer": 0,
-          "key": "three-283-l02j"
+          "key": "three-271-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kawase", "bukka", "keizai"],
-          "trains": "to-iu-mono-da",
-          "meaning": {
-            "id": "Kurs berubah harga pun berubah, begitulah ekonomi.",
-            "en": "Rates shift and prices shift; that is economics."
-          },
-          "tokens": ["かわせ", "がかわれば", "ぶっか", "もかわるのが", "経済", "というものです"],
-          "distractors": ["かもめ"],
-          "key": "three-249-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kakuritsu"],
-          "meaning": {
-            "id": "probabilitas, peluang",
-            "en": "probability"
-          },
-          "choices": ["確率", "ひがい", "はまべ"],
-          "answer": 0,
-          "key": "three-264-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["oki", "nami", "umbrella"],
-          "trains": "mono-wo",
-          "jp": "沖の波をみればよかったものを、かさももちませんでした",
-          "meaning": {
-            "id": "Padahal kalau lihat ombak tadi, saya bawa payung.",
-            "en": "If only I checked the waves, I brought no umbrella."
-          },
-          "decoys": [
-            {
-              "id": "peringatan dini",
-              "en": "weather warning"
-            }
-          ],
-          "key": "three-250-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["yokin"],
-          "jp": "預金",
-          "choices": [
-            {
-              "id": "tabungan bank",
-              "en": "bank deposit"
-            },
-            {
-              "id": "kerusakan, dampak",
-              "en": "damage"
-            },
-            {
-              "id": "tepi pantai",
-              "en": "beach shore"
-            }
-          ],
-          "answer": 0,
-          "key": "three-280-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["doryoku", "seikou", "seichou"],
-          "trains": "to-iu-mono-da",
-          "meaning": {
-            "id": "Berusaha keras lalu berhasil, begitulah bertumbuh.",
-            "en": "Working hard to succeed is what growth really is."
-          },
-          "tokens": ["努力", "して", "せいこう", "するのが", "成長", "というものです"],
-          "distractors": ["暴風"],
-          "key": "three-285-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["joushaken"],
-          "jp": "乗車券",
-          "choices": [
-            {
-              "id": "tiket naik kendaraan",
-              "en": "boarding ticket"
-            },
-            {
-              "id": "kerusakan, dampak",
-              "en": "damage"
-            },
-            {
-              "id": "peringatan dini",
-              "en": "weather warning"
-            }
-          ],
-          "answer": 0,
-          "key": "three-298-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kare", "teacher", "famous", "sakkyoku", "person"],
+          "words": ["kare", "teacher", "famous"],
           "trains": "ni-shite",
           "meaning": {
-            "id": "Dia seorang guru sekaligus penggubah lagu terkenal.",
+            "id": "Dia seorang guru sekaligus komponis terkenal.",
             "en": "He is both a teacher and a famous composer."
           },
-          "tokens": ["彼", "は", "先生", "にして、", "有名", "な", "作曲", "の", "人", "です"],
-          "distractors": ["警報"],
-          "key": "three-286-l06"
+          "tokens": ["彼", "は", "先生", "にして、", "有名", "なさっきょくかでもあります"],
+          "distractors": ["海流"],
+          "key": "three-238-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tassei"],
+          "words": ["ami"],
           "meaning": {
-            "id": "pencapaian",
-            "en": "achievement"
+            "id": "jaring",
+            "en": "net"
           },
-          "choices": ["達成", "ひがい", "警報"],
+          "choices": ["網", "のうむ", "暴風"],
           "answer": 0,
-          "key": "three-299-l04"
+          "key": "three-253-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tsuuka", "shihei", "learn-v", "boueki", "taisetsu", "work-n"],
+          "words": ["tsuuka", "shihei", "boueki"],
           "trains": "to-iu-mono-da",
           "meaning": {
-            "id": "Belajar mata uang adalah kerja penting perdagangan.",
-            "en": "Learning currency is vital work in trade."
+            "id": "Mengenal mata uang dan uang kertas, itulah dasar perdagangan.",
+            "en": "Knowing currency and banknotes is the basics of trade."
           },
-          "tokens": [
-            "通貨",
-            "と",
-            "紙幣",
-            "を",
-            "習う",
-            "のは",
-            "貿易",
-            "の",
-            "大切",
-            "な",
-            "仕事",
-            "というものです"
-          ],
-          "distractors": ["はまべ"],
-          "alternatives": [
-            [
-              "紙幣",
-              "を",
-              "通貨",
-              "と",
-              "習う",
-              "のは",
-              "貿易",
-              "の",
-              "大切",
-              "な",
-              "仕事",
-              "というものです"
-            ]
-          ],
-          "key": "three-287-l06"
+          "tokens": ["通貨", "と", "紙幣", "をしるのは", "貿易", "のきほんというものです"],
+          "distractors": ["かもめ"],
+          "key": "three-239-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["gyogyou"],
-          "jp": "漁業",
+          "type": "L03",
+          "words": ["gouu"],
+          "jp": "ごうう",
           "choices": [
             {
-              "id": "perikanan",
-              "en": "fishery"
+              "id": "hujan sangat lebat",
+              "en": "torrential rain"
             },
             {
-              "id": "kerusakan, dampak",
-              "en": "damage"
+              "id": "kabut tebal",
+              "en": "dense fog"
             },
             {
-              "id": "bencana alam",
-              "en": "disaster"
+              "id": "angin badai",
+              "en": "windstorm"
             }
           ],
           "answer": 0,
-          "key": "three-300-l02"
+          "key": "three-268-l03"
         },
         {
           "kind": "drill",
@@ -1933,22 +1844,22 @@
             "en": "Based on our track record, we made a new plan."
           },
           "tokens": ["じっせき", "にもとづいて、", "新しい", "計画", "を", "作りました"],
-          "distractors": ["災害"],
-          "key": "three-288-l06"
+          "distractors": ["ぼうはてい"],
+          "key": "three-274-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["koukan"],
-          "jp": "交換",
+          "words": ["sunahama"],
+          "jp": "砂浜",
           "choices": [
             {
-              "id": "pertukaran",
-              "en": "exchange"
+              "id": "pantai berpasir",
+              "en": "sandy beach"
             },
             {
-              "id": "kerusakan, dampak",
-              "en": "damage"
+              "id": "kabut tebal",
+              "en": "dense fog"
             },
             {
               "id": "angin badai",
@@ -1956,75 +1867,170 @@
             }
           ],
           "answer": 0,
-          "key": "three-302-l03"
+          "key": "three-287-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kaisei", "shien", "naiyou", "kawarimasu"],
+          "trains": "ni-motozuite",
+          "meaning": {
+            "id": "Berdasarkan revisi aturan, isi dukungan berubah.",
+            "en": "Based on the revision, support details change."
+          },
+          "tokens": ["改正", "にもとづいて、", "支援", "の", "内容", "が", "変わります"],
+          "distractors": ["海水"],
+          "key": "three-275-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kawase"],
+          "words": ["oki"],
           "meaning": {
-            "id": "kurs valuta asing",
-            "en": "exchange rate"
+            "id": "lepas pantai",
+            "en": "offshore"
           },
-          "choices": ["かわせ", "ひがい", "かもめ"],
+          "choices": ["沖", "のうむ", "警報"],
           "answer": 0,
-          "key": "three-303-l04"
+          "key": "three-288-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["eigyou", "kare", "company", "strong-a"],
+          "trains": "ni-kakete-wa",
+          "meaning": {
+            "id": "Soal penjualan, dia paling tangguh di perusahaan.",
+            "en": "When it comes to sales, he is strongest at work."
+          },
+          "tokens": ["営業", "にかけては、", "彼", "は", "会社", "でいちばん", "強い", "です"],
+          "distractors": ["海水"],
+          "key": "three-276-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yokin"],
-          "jp": "預金",
+          "words": ["keihou"],
+          "jp": "警報",
           "choices": [
             {
-              "id": "tabungan bank",
-              "en": "bank deposit"
+              "id": "peringatan dini",
+              "en": "warning, alarm"
             },
             {
-              "id": "kerusakan, dampak",
-              "en": "damage"
+              "id": "kabut tebal",
+              "en": "dense fog"
             },
             {
-              "id": "tepi pantai",
-              "en": "beach shore"
+              "id": "air laut",
+              "en": "seawater"
             }
           ],
           "answer": 0,
-          "key": "three-304-l02"
+          "key": "three-289-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kare", "chousen", "who"],
+          "trains": "ni-kakete-wa",
+          "meaning": {
+            "id": "Soal semangat menantang, dia tak kalah dari siapa pun.",
+            "en": "In spirit of challenge, he loses to no one."
+          },
+          "tokens": ["彼", "は", "挑戦", "するきもちにかけては、", "だれ", "にもまけません"],
+          "distractors": ["はまべ"],
+          "key": "three-277-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kakuritsu"],
-          "jp": "確率",
+          "words": ["michishio"],
+          "jp": "満ち潮",
           "choices": [
             {
-              "id": "probabilitas, peluang",
-              "en": "probability"
+              "id": "air pasang",
+              "en": "high tide"
             },
+            {
+              "id": "kabut tebal",
+              "en": "dense fog"
+            },
+            {
+              "id": "peringatan dini",
+              "en": "warning, alarm"
+            }
+          ],
+          "answer": 0,
+          "key": "three-291-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["gyogyou"],
+          "meaning": {
+            "id": "perikanan",
+            "en": "fishery"
+          },
+          "choices": ["漁業", "のうむ", "ひがい"],
+          "answer": 0,
+          "key": "three-292-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["higai"],
+          "jp": "ひがい",
+          "choices": [
             {
               "id": "kerusakan, dampak",
               "en": "damage"
             },
             {
-              "id": "tepi pantai",
-              "en": "beach shore"
+              "id": "kabut tebal",
+              "en": "dense fog"
+            },
+            {
+              "id": "bencana alam",
+              "en": "disaster"
             }
           ],
           "answer": 0,
-          "key": "three-306-l03"
+          "key": "three-293-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hikishio"],
+          "jp": "引き潮",
+          "choices": [
+            {
+              "id": "air surut",
+              "en": "low tide"
+            },
+            {
+              "id": "kabut tebal",
+              "en": "dense fog"
+            },
+            {
+              "id": "angin badai",
+              "en": "windstorm"
+            }
+          ],
+          "answer": 0,
+          "key": "three-295-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tsuuka"],
+          "words": ["gyosen"],
           "meaning": {
-            "id": "mata uang",
-            "en": "currency"
+            "id": "kapal nelayan",
+            "en": "fishing boat"
           },
-          "choices": ["通貨", "ひがい", "はまべ"],
+          "choices": ["漁船", "のうむ", "災害"],
           "answer": 0,
-          "key": "three-307-l04"
+          "key": "three-296-l04"
         }
       ],
       "sessions": [
@@ -2043,14 +2049,14 @@
           "exercises": [
             "s3-carrier-網",
             "s3-match-1-2",
-            "three-229-l02",
-            "three-244-l04",
+            "three-218-l02",
+            "three-233-l04",
             "s3-write-a",
             "s3-carrier-貝",
-            "three-227-l06",
+            "three-216-l06",
             "s3-carrier-潜",
             "s3-write-b",
-            "three-230-l06"
+            "three-219-l06"
           ]
         },
         {
@@ -2064,34 +2070,34 @@
           ],
           "exercises": [
             "s3-carrier-暴",
-            "three-260-l04",
-            "three-282-l02",
+            "three-249-l04",
+            "three-270-l02",
             "s3-carrier-雷",
-            "three-247-l06",
-            "three-262-l04",
-            "three-248-l06j",
-            "three-283-l02j",
-            "three-249-l06",
-            "three-264-l04",
-            "three-250-l06j",
-            "three-280-l03"
+            "three-236-l06",
+            "three-251-l04",
+            "three-237-l06j",
+            "three-271-l02j",
+            "three-238-l06",
+            "three-253-l04",
+            "three-239-l06",
+            "three-268-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-285-l06",
-            "three-298-l03",
-            "three-286-l06",
-            "three-299-l04",
-            "three-287-l06",
-            "three-300-l02",
-            "three-288-l06",
-            "three-302-l03",
-            "three-303-l04",
-            "three-304-l02",
-            "three-306-l03",
-            "three-307-l04"
+            "three-274-l06",
+            "three-287-l03",
+            "three-275-l06",
+            "three-288-l04",
+            "three-276-l06",
+            "three-289-l02",
+            "three-277-l06",
+            "three-291-l03",
+            "three-292-l04",
+            "three-293-l02",
+            "three-295-l03",
+            "three-296-l04"
           ]
         }
       ]
@@ -2137,14 +2143,14 @@
           "kind": "write",
           "target": "koto-wa-koto-da-ga",
           "prompt": {
-            "id": "Katakan: pantai berpasir memang indah, tapi anginnya kuat.",
-            "en": "Say: the sandy shore is pretty, but the breeze is strong."
+            "id": "Katakan: pantai berpasir Yokohama memang indah, tapi angin lautnya kuat.",
+            "en": "Say: Yokohama's sandy beach is pretty, but the sea breeze is strong."
           },
           "accept": [
-            "^(?:はまべ|浜辺)の(?:すなはま|砂浜)は(?:きれい|綺麗)なことは(?:きれい|綺麗)だが(?:しおかぜ|潮風)が(?:つよい|強い)です$"
+            "^(?:よこはま|横浜)の(?:すなはま|砂浜)は(?:きれい|綺麗)なことは(?:きれい|綺麗)だが(?:しおかぜ|潮風)が(?:つよい|強い)です$"
           ],
-          "example": "はまべの砂浜はきれいなことはきれいだが、潮風が強いです",
-          "words": ["hamabe", "sunahama", "pretty", "shiokaze", "strong-a"]
+          "example": "横浜の砂浜はきれいなことはきれいだが、潮風が強いです",
+          "words": ["yokohama", "sunahama", "pretty", "shiokaze", "strong-a"]
         },
         {
           "key": "s4-write-b2",
@@ -2161,34 +2167,44 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["saigai", "keihou", "higai"]
+          "words": ["bouhatei", "kaisui", "tadayou"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kaisei", "shien", "naiyou", "kawarimasu"],
+          "words": ["kenkyuu", "kekka", "hanbai", "sokushin", "hajimemasu"],
           "trains": "ni-motozuite",
           "meaning": {
-            "id": "Berdasarkan revisi aturan, isi dukungan berubah.",
-            "en": "Based on the revision, support details change."
+            "id": "Berdasarkan hasil riset, kami mulai mendorong penjualan.",
+            "en": "Based on research results, we start sales promotion."
           },
-          "tokens": ["改正", "にもとづいて、", "支援", "の", "内容", "が", "変わります"],
-          "distractors": ["警報"],
-          "key": "four-339-l06"
+          "tokens": [
+            "研究",
+            "の",
+            "けっか",
+            "にもとづいて、",
+            "販売",
+            "の",
+            "促進",
+            "を",
+            "始めます"
+          ],
+          "distractors": ["海流"],
+          "key": "four-325-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kingaku"],
-          "jp": "金額",
+          "words": ["noumu"],
+          "jp": "のうむ",
           "choices": [
             {
-              "id": "jumlah uang",
-              "en": "amount of money"
+              "id": "kabut tebal",
+              "en": "dense fog"
             },
             {
-              "id": "kerusakan, dampak",
-              "en": "damage"
+              "id": "hujan sangat lebat",
+              "en": "torrential rain"
             },
             {
               "id": "bencana alam",
@@ -2196,201 +2212,19 @@
             }
           ],
           "answer": 0,
-          "key": "four-341-l02"
+          "key": "four-327-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shihei"],
+          "words": ["engan"],
           "meaning": {
-            "id": "uang kertas",
-            "en": "banknote"
+            "id": "pesisir",
+            "en": "coast, shore"
           },
-          "choices": ["紙幣", "ひがい", "はまべ"],
+          "choices": ["えんがん", "のうむ", "暴風"],
           "answer": 0,
-          "key": "four-359-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["eigyou", "kare", "company", "strong-a"],
-          "trains": "ni-kakete-wa",
-          "meaning": {
-            "id": "Soal penjualan, dia paling tangguh di perusahaan.",
-            "en": "When it comes to sales, he is strongest at work."
-          },
-          "tokens": ["営業", "にかけては、", "彼", "は", "会社", "でいちばん", "強い", "です"],
-          "distractors": ["警報"],
-          "key": "four-342-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["joushaken"],
-          "jp": "乗車券",
-          "choices": [
-            {
-              "id": "tiket naik kendaraan",
-              "en": "boarding ticket"
-            },
-            {
-              "id": "kerusakan, dampak",
-              "en": "damage"
-            },
-            {
-              "id": "peringatan dini",
-              "en": "weather warning"
-            }
-          ],
-          "answer": 0,
-          "key": "four-344-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tassei"],
-          "jp": "達成",
-          "choices": [
-            {
-              "id": "pencapaian",
-              "en": "achievement"
-            },
-            {
-              "id": "kerusakan, dampak",
-              "en": "damage"
-            },
-            {
-              "id": "peringatan dini",
-              "en": "weather warning"
-            }
-          ],
-          "answer": 0,
-          "key": "four-340-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["chousen", "kokoro", "who"],
-          "trains": "ni-kakete-wa",
-          "meaning": {
-            "id": "Soal semangat menantang, dia tak kalah dari siapa pun.",
-            "en": "In spirit of challenge, he loses to no one."
-          },
-          "tokens": ["挑戦", "の", "心", "にかけては、", "だれ", "にもまけません"],
-          "distractors": ["はまべ"],
-          "key": "four-362-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shikin"],
-          "meaning": {
-            "id": "dana, modal",
-            "en": "funds, capital"
-          },
-          "choices": ["資金", "ひがい", "警報"],
-          "answer": 0,
-          "key": "four-363-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kawase"],
-          "jp": "かわせ",
-          "choices": [
-            {
-              "id": "kurs valuta asing",
-              "en": "exchange rate"
-            },
-            {
-              "id": "kerusakan, dampak",
-              "en": "damage"
-            },
-            {
-              "id": "burung camar",
-              "en": "seagull"
-            }
-          ],
-          "answer": 0,
-          "key": "four-385-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["koukan"],
-          "jp": "交換",
-          "choices": [
-            {
-              "id": "pertukaran",
-              "en": "exchange"
-            },
-            {
-              "id": "kerusakan, dampak",
-              "en": "damage"
-            },
-            {
-              "id": "angin badai",
-              "en": "windstorm"
-            }
-          ],
-          "answer": 0,
-          "key": "four-387-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kenkyuu", "kekka", "sokushin", "hajimemasu"],
-          "trains": "ni-motozuite",
-          "meaning": {
-            "id": "Berdasarkan hasil riset, kami mulai percepatan.",
-            "en": "Based on research results, we start promotion."
-          },
-          "tokens": ["研究", "の", "けっか", "にもとづいて、", "促進", "を", "始めます"],
-          "distractors": ["災害"],
-          "key": "four-364-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shien"],
-          "meaning": {
-            "id": "dukungan",
-            "en": "support"
-          },
-          "choices": ["支援", "ひがい", "警報"],
-          "answer": 0,
-          "key": "four-365-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hamabe"],
-          "jp": "はまべ",
-          "choices": ["はまべ", "ひがい", "暴風"],
-          "answer": 0,
-          "key": "four-388-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tsuuka"],
-          "jp": "通貨",
-          "choices": [
-            {
-              "id": "mata uang",
-              "en": "currency"
-            },
-            {
-              "id": "kerusakan, dampak",
-              "en": "damage"
-            },
-            {
-              "id": "tepi pantai",
-              "en": "beach shore"
-            }
-          ],
-          "answer": 0,
-          "key": "four-390-l03"
+          "key": "four-345-l04"
         },
         {
           "kind": "drill",
@@ -2402,64 +2236,246 @@
             "en": "In cooking knowledge, the teacher is wonderful."
           },
           "tokens": ["料理", "の", "知識", "にかけては、", "先生", "が", "すばらしい", "です"],
-          "distractors": ["警報"],
-          "key": "four-366-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kaisei"],
-          "meaning": {
-            "id": "revisi aturan",
-            "en": "revision"
-          },
-          "choices": ["改正", "ひがい", "はまべ"],
-          "answer": 0,
-          "key": "four-367-l04"
+          "distractors": ["海水"],
+          "key": "four-328-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kakuritsu"],
-          "jp": "確率",
+          "words": ["sunahama"],
+          "jp": "砂浜",
           "choices": [
             {
-              "id": "probabilitas, peluang",
-              "en": "probability"
+              "id": "pantai berpasir",
+              "en": "sandy beach"
             },
             {
-              "id": "kerusakan, dampak",
-              "en": "damage"
+              "id": "kabut tebal",
+              "en": "dense fog"
             },
             {
-              "id": "tepi pantai",
-              "en": "beach shore"
+              "id": "angin badai",
+              "en": "windstorm"
             }
           ],
           "answer": 0,
-          "key": "four-392-l02"
+          "key": "four-330-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shihei"],
-          "jp": "紙幣",
+          "words": ["ami"],
+          "jp": "網",
           "choices": [
             {
-              "id": "uang kertas",
-              "en": "banknote"
+              "id": "jaring",
+              "en": "net"
+            },
+            {
+              "id": "kabut tebal",
+              "en": "dense fog"
+            },
+            {
+              "id": "angin badai",
+              "en": "windstorm"
+            }
+          ],
+          "answer": 0,
+          "key": "four-326-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["zeikin", "mondai", "giron"],
+          "trains": "wo-megutte",
+          "meaning": {
+            "id": "Perdebatan seputar masalah pajak terus berlanjut.",
+            "en": "Debate over the tax issue continues."
+          },
+          "tokens": ["税金", "の", "問題", "をめぐって、", "議論", "がつづいています"],
+          "distractors": ["海水"],
+          "key": "four-348-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yokin"],
+          "meaning": {
+            "id": "tabungan bank",
+            "en": "bank deposit"
+          },
+          "choices": ["預金", "のうむ", "暴風"],
+          "answer": 0,
+          "key": "four-349-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["oki"],
+          "jp": "沖",
+          "choices": [
+            {
+              "id": "lepas pantai",
+              "en": "offshore"
+            },
+            {
+              "id": "kabut tebal",
+              "en": "dense fog"
+            },
+            {
+              "id": "peringatan dini",
+              "en": "warning, alarm"
+            }
+          ],
+          "answer": 0,
+          "key": "four-371-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["michishio"],
+          "jp": "満ち潮",
+          "choices": [
+            {
+              "id": "air pasang",
+              "en": "high tide"
+            },
+            {
+              "id": "kabut tebal",
+              "en": "dense fog"
+            },
+            {
+              "id": "peringatan dini",
+              "en": "warning, alarm"
+            }
+          ],
+          "answer": 0,
+          "key": "four-373-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kabushiki", "mondai", "kigyou"],
+          "trains": "wo-megutte",
+          "meaning": {
+            "id": "Di perusahaan, pendapat terbelah seputar masalah saham.",
+            "en": "Opinions are divided at the enterprise over the stock issue."
+          },
+          "tokens": ["株式", "の", "問題", "をめぐって、", "企業", "でいけんがわかれています"],
+          "distractors": ["はまべ"],
+          "key": "four-350-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kingaku"],
+          "meaning": {
+            "id": "jumlah uang",
+            "en": "amount of money"
+          },
+          "choices": ["金額", "のうむ", "ひがい"],
+          "answer": 0,
+          "key": "four-351-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hamabe"],
+          "jp": "はまべ",
+          "choices": ["はまべ", "のうむ", "警報"],
+          "answer": 0,
+          "key": "four-374-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["gyogyou"],
+          "jp": "漁業",
+          "choices": [
+            {
+              "id": "perikanan",
+              "en": "fishery"
+            },
+            {
+              "id": "kabut tebal",
+              "en": "dense fog"
             },
             {
               "id": "kerusakan, dampak",
               "en": "damage"
-            },
-            {
-              "id": "tepi pantai",
-              "en": "beach shore"
             }
           ],
           "answer": 0,
-          "key": "four-395-l03"
+          "key": "four-375-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shippai", "experience", "new", "keikaku", "make-mashita"],
+          "trains": "wo-fumaete",
+          "meaning": {
+            "id": "Mempertimbangkan kegagalan, kami buat rencana baru.",
+            "en": "Taking failure into account, we made a new plan."
+          },
+          "tokens": ["失敗", "の", "経験", "をふまえて、", "新しい", "計画", "を", "作りました"],
+          "distractors": ["海水"],
+          "key": "four-352-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["joushaken"],
+          "meaning": {
+            "id": "tiket naik kendaraan",
+            "en": "boarding ticket"
+          },
+          "choices": ["乗車券", "のうむ", "ごうう"],
+          "answer": 0,
+          "key": "four-353-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hikishio"],
+          "jp": "引き潮",
+          "choices": [
+            {
+              "id": "air surut",
+              "en": "low tide"
+            },
+            {
+              "id": "kabut tebal",
+              "en": "dense fog"
+            },
+            {
+              "id": "angin badai",
+              "en": "windstorm"
+            }
+          ],
+          "answer": 0,
+          "key": "four-377-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["gyosen"],
+          "jp": "漁船",
+          "choices": [
+            {
+              "id": "kapal nelayan",
+              "en": "fishing boat"
+            },
+            {
+              "id": "kabut tebal",
+              "en": "dense fog"
+            },
+            {
+              "id": "bencana alam",
+              "en": "disaster"
+            }
+          ],
+          "answer": 0,
+          "key": "four-379-l03"
         }
       ],
       "sessions": [
@@ -2468,32 +2484,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-339-l06",
-            "four-341-l02",
+            "four-325-l06",
+            "four-327-l02",
             "s4-write-a",
-            "four-359-l04",
+            "four-345-l04",
             "s4-write-a2",
-            "four-342-l06",
-            "four-344-l02",
-            "four-340-l03",
+            "four-328-l06",
+            "four-330-l02",
+            "four-326-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-362-l06",
-            "four-363-l04",
-            "four-385-l03",
-            "four-387-l02",
-            "four-364-l06",
-            "four-365-l04",
-            "four-388-l02j",
-            "four-390-l03",
-            "four-366-l06",
-            "four-367-l04",
-            "four-392-l02",
-            "four-395-l03"
+            "four-348-l06",
+            "four-349-l04",
+            "four-371-l03",
+            "four-373-l02",
+            "four-350-l06",
+            "four-351-l04",
+            "four-374-l02j",
+            "four-375-l03",
+            "four-352-l06",
+            "four-353-l04",
+            "four-377-l02",
+            "four-379-l03"
           ]
         }
       ]
@@ -2511,14 +2527,14 @@
           "kind": "write",
           "target": "koto-wa-koto-da-ga",
           "prompt": {
-            "id": "Katakan: pantai berpasir memang indah, tapi anginnya kuat.",
-            "en": "Say: the sandy shore is pretty, but the breeze is strong."
+            "id": "Katakan: pantai berpasir Yokohama memang indah, tapi angin lautnya kuat.",
+            "en": "Say: Yokohama's sandy beach is pretty, but the sea breeze is strong."
           },
           "accept": [
-            "^(?:はまべ|浜辺)の(?:すなはま|砂浜)は(?:きれい|綺麗)なことは(?:きれい|綺麗)だが(?:しおかぜ|潮風)が(?:つよい|強い)です$"
+            "^(?:よこはま|横浜)の(?:すなはま|砂浜)は(?:きれい|綺麗)なことは(?:きれい|綺麗)だが(?:しおかぜ|潮風)が(?:つよい|強い)です$"
           ],
-          "example": "はまべの砂浜はきれいなことはきれいだが、潮風が強いです",
-          "words": ["hamabe", "sunahama", "pretty", "shiokaze", "strong-a"]
+          "example": "横浜の砂浜はきれいなことはきれいだが、潮風が強いです",
+          "words": ["yokohama", "sunahama", "pretty", "shiokaze", "strong-a"]
         },
         {
           "key": "palm-write-b",
@@ -2537,165 +2553,162 @@
           "kind": "write",
           "target": "te-naranai",
           "prompt": {
-            "id": "Katakan: petir dan kabut kuat, saya cemas soal kapal laut.",
-            "en": "Say: thunder and fog are heavy; I worry for the boats."
+            "id": "Katakan: kabutnya tebal sekali, saya sangat cemas soal kapal di lepas pantai.",
+            "en": "Say: the fog is so thick that I cannot stop worrying about the boats offshore."
           },
           "accept": [
-            "^(?:かみなり|雷)と(?:きり|霧)がつよくて(?:おき|沖)の(?:ふね|船)がしんぱいでなりません$"
+            "^(?:きり|霧)がこくて(?:おき|沖)の(?:ふね|船)が(?:しんぱい|心配)でなりません$"
           ],
-          "example": "雷と霧がつよくて、沖の船がしんぱいでなりません",
-          "words": ["kaminari", "kiri", "oki", "boat"]
+          "example": "霧がこくて、沖の船が心配でなりません",
+          "words": ["kiri", "oki", "boat", "worry-n"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["zeikin", "mondai", "giron"],
-          "trains": "wo-megutte",
+          "words": ["torihiki", "kekka", "hanbai", "keikaku", "kangaemasu"],
+          "trains": "wo-fumaete",
           "meaning": {
-            "id": "Perdebatan seputar masalah pajak terus berlanjut.",
-            "en": "Debate over the tax issue continues."
+            "id": "Berdasarkan hasil transaksi, saya memikirkan rencana penjualan.",
+            "en": "Based on transaction results, I think over the sales plan."
           },
-          "tokens": ["税金", "の", "問題", "をめぐって、", "議論", "がつづきます"],
-          "distractors": ["赤貝"],
-          "key": "palm-406-l06"
+          "tokens": [
+            "取引",
+            "の",
+            "けっか",
+            "をふまえて、",
+            "販売",
+            "の",
+            "計画",
+            "を",
+            "考えます"
+          ],
+          "distractors": ["ぼうはてい"],
+          "key": "palm-392-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shikin"],
-          "jp": "資金",
+          "words": ["engan"],
+          "jp": "えんがん",
           "choices": [
             {
-              "id": "dana, modal",
-              "en": "funds, capital"
+              "id": "pesisir",
+              "en": "coast, shore"
             },
             {
-              "id": "kerusakan, dampak",
-              "en": "damage"
+              "id": "kabut tebal",
+              "en": "dense fog"
             },
             {
-              "id": "peringatan dini",
-              "en": "weather warning"
+              "id": "angin badai",
+              "en": "windstorm"
             }
           ],
           "answer": 0,
-          "key": "palm-416-l03"
+          "key": "palm-401-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["jisseki"],
+          "words": ["ryougae"],
           "meaning": {
-            "id": "rekam jejak",
-            "en": "track record"
+            "id": "penukaran uang",
+            "en": "money exchange"
           },
-          "choices": ["じっせき", "ひがい", "暴風"],
+          "choices": ["りょうがえ", "のうむ", "ひがい"],
           "answer": 0,
-          "key": "palm-417-l04"
+          "key": "palm-402-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tassei"],
-          "jp": "達成",
+          "words": ["gyogyou"],
+          "jp": "漁業",
           "choices": [
             {
-              "id": "pencapaian",
-              "en": "achievement"
+              "id": "perikanan",
+              "en": "fishery"
+            },
+            {
+              "id": "kabut tebal",
+              "en": "dense fog"
             },
             {
               "id": "kerusakan, dampak",
               "en": "damage"
-            },
-            {
-              "id": "peringatan dini",
-              "en": "weather warning"
             }
           ],
           "answer": 0,
-          "key": "palm-418-l02"
+          "key": "palm-403-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kabushiki", "mondai", "kigyou", "giron", "begin-masu"],
+          "words": ["sonshitsu", "riyuu", "shain"],
           "trains": "wo-megutte",
           "meaning": {
-            "id": "Di perusahaan, diskusi dimulai seputar saham.",
-            "en": "Discussion starts at the enterprise over stocks."
+            "id": "Para karyawan saling berdiskusi seputar alasan kerugian.",
+            "en": "Employees are discussing the reason for the loss."
           },
-          "tokens": [
-            "株式",
-            "の",
-            "問題",
-            "をめぐって、",
-            "企業",
-            "で",
-            "議論",
-            "が",
-            "始まります"
-          ],
-          "distractors": ["赤貝"],
-          "alternatives": [
-            ["株式", "の", "問題", "をめぐって、", "議論", "が", "企業", "で", "始まります"]
-          ],
-          "key": "palm-407-l06"
+          "tokens": ["損失", "の", "理由", "をめぐって、", "社員", "がはなしあっています"],
+          "distractors": ["海流"],
+          "key": "palm-393-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["kamome"],
           "jp": "かもめ",
-          "choices": ["かもめ", "ひがい", "はまべ"],
+          "choices": ["かもめ", "のうむ", "災害"],
           "answer": 0,
-          "key": "palm-419-l02j"
+          "key": "palm-404-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shien"],
-          "jp": "支援",
+          "words": ["yokin"],
+          "jp": "預金",
           "choices": [
             {
-              "id": "dukungan",
-              "en": "support"
+              "id": "tabungan bank",
+              "en": "bank deposit"
             },
             {
-              "id": "kerusakan, dampak",
-              "en": "damage"
+              "id": "kabut tebal",
+              "en": "dense fog"
             },
             {
-              "id": "peringatan dini",
-              "en": "weather warning"
+              "id": "angin badai",
+              "en": "windstorm"
             }
           ],
           "answer": 0,
-          "key": "palm-421-l03"
+          "key": "palm-405-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sokushin"],
+          "words": ["furikomi"],
           "meaning": {
-            "id": "dorongan, percepatan",
-            "en": "promotion"
+            "id": "transfer bank",
+            "en": "bank transfer"
           },
-          "choices": ["促進", "ひがい", "かもめ"],
+          "choices": ["ふりこみ", "のうむ", "警報"],
           "answer": 0,
-          "key": "palm-422-l04"
+          "key": "palm-406-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shippai", "experience", "new", "keikaku", "make-mashita"],
+          "words": ["sonshitsu", "riyuu", "kaiketsu"],
           "trains": "wo-fumaete",
           "meaning": {
-            "id": "Mempertimbangkan kegagalan, kami buat rencana baru.",
-            "en": "Taking failure into account, we made a new plan."
+            "id": "Mempertimbangkan alasan kerugian, kami menentukan cara penyelesaiannya.",
+            "en": "Taking the reason for the loss into account, we decided how to solve it."
           },
-          "tokens": ["失敗", "の", "経験", "をふまえて、", "新しい", "計画", "を", "作りました"],
-          "distractors": ["警報"],
-          "key": "palm-408-l06"
+          "tokens": ["損失", "の", "理由", "をふまえて、", "解決", "のほうほうをきめました"],
+          "distractors": ["かもめ"],
+          "key": "palm-394-l06"
         }
       ],
       "sessions": [
@@ -2703,17 +2716,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-406-l06",
-            "palm-416-l03",
-            "palm-417-l04",
-            "palm-418-l02",
+            "palm-392-l06",
+            "palm-401-l03",
+            "palm-402-l04",
+            "palm-403-l02",
             "palm-write-b",
-            "palm-407-l06",
-            "palm-419-l02j",
-            "palm-421-l03",
+            "palm-393-l06",
+            "palm-404-l02j",
+            "palm-405-l03",
             "palm-write-b2",
-            "palm-422-l04",
-            "palm-408-l06"
+            "palm-406-l04",
+            "palm-394-l06"
           ]
         }
       ]
@@ -2731,28 +2744,28 @@
           "kind": "write",
           "target": "koto-wa-koto-da-ga",
           "prompt": {
-            "id": "Katakan: makanan segar sih makan, tapi saya benci pedas.",
-            "en": "Say: I do eat fresh food, but I dislike spicy dishes."
+            "id": "Katakan: makanan pedas sih saya makan, tapi tidak bisa makan banyak.",
+            "en": "Say: I do eat spicy food, though I cannot eat a lot."
           },
           "accept": [
-            "^(?:しんせん|新鮮)な(?:たべもの|食べもの|食べ物)を(?:たべる|食べる)ことは(?:たべる|食べる)が(?:からい|辛い)のは(?:きらい|嫌い)です$"
+            "^(?:からい|辛い)(?:たべもの|食べもの|食べ物)を(?:たべる|食べる)ことは(?:たべる|食べる)がたくさんはたべられません$"
           ],
-          "example": "しんせんな食べ物を食べることは食べるが、辛いのはきらいです",
-          "words": ["shinsen", "food", "eat", "spicy", "dislike-na"]
+          "example": "辛い食べ物を食べることは食べるが、たくさんはたべられません",
+          "words": ["spicy", "food", "eat"]
         },
         {
           "key": "rev-write-b",
           "kind": "write",
           "target": "te-naranai",
           "prompt": {
-            "id": "Katakan: petir dan kabut kuat, saya cemas soal kapal laut.",
-            "en": "Say: thunder and fog are heavy; I worry for the boats."
+            "id": "Katakan: kabutnya tebal sekali, saya sangat cemas soal kapal di lepas pantai.",
+            "en": "Say: the fog is so thick that I cannot stop worrying about the boats offshore."
           },
           "accept": [
-            "^(?:かみなり|雷)と(?:きり|霧)がつよくて(?:おき|沖)の(?:ふね|船)がしんぱいでなりません$"
+            "^(?:きり|霧)がこくて(?:おき|沖)の(?:ふね|船)が(?:しんぱい|心配)でなりません$"
           ],
-          "example": "雷と霧がつよくて、沖の船がしんぱいでなりません",
-          "words": ["kaminari", "kiri", "oki", "boat"]
+          "example": "霧がこくて、沖の船が心配でなりません",
+          "words": ["kiri", "oki", "boat", "worry-n"]
         },
         {
           "key": "rev-write-a2",
@@ -2785,150 +2798,144 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["akagai", "hamabe", "kamome", "boufuu"]
+          "words": ["akagai", "hamabe", "kamome", "kairyuu"]
         },
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["saigai", "keihou", "higai"]
+          "words": ["bouhatei", "kaisui", "tadayou", "boufuu"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["saigai", "keihou", "higai", "gouu", "noumu"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["chousen"],
+          "words": ["tesuuryou"],
           "meaning": {
-            "id": "tantangan",
-            "en": "challenge"
+            "id": "biaya admin",
+            "en": "handling fee"
           },
-          "choices": ["挑戦", "ひがい", "警報"],
+          "choices": ["手数料", "のうむ", "警報"],
           "answer": 0,
-          "key": "review-442-l04"
+          "key": "review-428-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kawase"],
-          "jp": "かわせ",
+          "words": ["gyosen"],
+          "jp": "漁船",
           "choices": [
             {
-              "id": "kurs valuta asing",
-              "en": "exchange rate"
+              "id": "kapal nelayan",
+              "en": "fishing boat"
             },
             {
-              "id": "kerusakan, dampak",
-              "en": "damage"
+              "id": "kabut tebal",
+              "en": "dense fog"
             },
             {
-              "id": "burung camar",
-              "en": "seagull"
+              "id": "bencana alam",
+              "en": "disaster"
             }
           ],
           "answer": 0,
-          "key": "review-444-l02"
+          "key": "review-430-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["torihiki", "kekka", "hanbai", "riyuu", "kangaemasu"],
-          "trains": "wo-fumaete",
+          "words": ["akarenga", "souko", "building", "geijutsu"],
+          "trains": "kara-shite",
           "meaning": {
-            "id": "Berdasarkan hasil transaksi, saya pikirkan penjualan.",
-            "en": "Based on transaction results, I review sales."
+            "id": "Gudang bata merah dari gedungnya saja seperti seni.",
+            "en": "Judging from the building, the warehouse is like art."
+          },
+          "tokens": ["あかれんが", "の", "倉庫", "は", "建物", "からして", "芸術", "のようです"],
+          "distractors": ["赤貝"],
+          "key": "review-435-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["rishi"],
+          "meaning": {
+            "id": "bunga bank",
+            "en": "interest"
+          },
+          "choices": ["利子", "のうむ", "ひがい"],
+          "answer": 0,
+          "key": "review-432-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["engan"],
+          "jp": "えんがん",
+          "choices": [
+            {
+              "id": "pesisir",
+              "en": "coast, shore"
+            },
+            {
+              "id": "kabut tebal",
+              "en": "dense fog"
+            },
+            {
+              "id": "angin badai",
+              "en": "windstorm"
+            }
+          ],
+          "answer": 0,
+          "key": "review-434-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kare", "sakkyoku", "ensou", "sound-n", "subarashii"],
+          "trains": "kara-shite",
+          "meaning": {
+            "id": "Lagu gubahannya dari bunyi permainannya saja sudah luar biasa.",
+            "en": "Even from the performance sound, the piece he composed is great."
           },
           "tokens": [
-            "取引",
+            "彼",
+            "が",
+            "作曲",
+            "したきょくは",
+            "演奏",
             "の",
-            "けっか",
-            "をふまえて、",
-            "販売",
-            "の",
-            "理由",
-            "を",
-            "考えます"
+            "音",
+            "からして",
+            "すばらしい",
+            "です"
           ],
-          "distractors": ["赤貝"],
-          "key": "review-449-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kakudai"],
-          "meaning": {
-            "id": "perluasan",
-            "en": "expansion"
-          },
-          "choices": ["拡大", "ひがい", "警報"],
-          "answer": 0,
-          "key": "review-446-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tsuuka"],
-          "jp": "通貨",
-          "choices": [
-            {
-              "id": "mata uang",
-              "en": "currency"
-            },
-            {
-              "id": "kerusakan, dampak",
-              "en": "damage"
-            },
-            {
-              "id": "tepi pantai",
-              "en": "beach shore"
-            }
-          ],
-          "answer": 0,
-          "key": "review-448-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sonshitsu", "riyuu", "shain", "speak-masu"],
-          "trains": "wo-megutte",
-          "meaning": {
-            "id": "Para karyawan berdiskusi seputar alasan kerugian.",
-            "en": "Employees talk over the reason for the loss."
-          },
-          "tokens": ["損失", "の", "理由", "をめぐって、", "社員", "が", "話します"],
-          "distractors": ["かもめ"],
-          "key": "review-453-l06"
+          "distractors": ["ぼうはてい"],
+          "key": "review-439-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kaisei"],
-          "jp": "改正",
+          "words": ["kingaku"],
+          "jp": "金額",
           "choices": [
             {
-              "id": "revisi aturan",
-              "en": "revision"
+              "id": "jumlah uang",
+              "en": "amount of money"
+            },
+            {
+              "id": "kabut tebal",
+              "en": "dense fog"
             },
             {
               "id": "kerusakan, dampak",
               "en": "damage"
-            },
-            {
-              "id": "tepi pantai",
-              "en": "beach shore"
             }
           ],
           "answer": 0,
-          "key": "review-443-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["seiseki"],
-          "meaning": {
-            "id": "prestasi, nilai",
-            "en": "results, grades"
-          },
-          "choices": ["成績", "ひがい", "はまべ"],
-          "answer": 0,
-          "key": "review-450-l04"
+          "key": "review-429-l03"
         }
       ],
       "sessions": [
@@ -2937,18 +2944,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-442-l04",
-            "review-444-l02",
-            "review-449-l06",
+            "review-428-l04",
+            "review-430-l02",
+            "review-435-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-446-l04",
-            "review-448-l02",
+            "review-432-l04",
+            "review-434-l02",
             "rev-write-a2",
-            "review-453-l06",
+            "review-439-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-443-l03",
-            "review-450-l04"
+            "review-429-l03"
           ]
         }
       ]

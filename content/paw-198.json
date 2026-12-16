@@ -34,6 +34,33 @@
       "spellings": ["部品"]
     },
     {
+      "key": "kairo",
+      "jp": "かいろ",
+      "meaning": {
+        "id": "sirkuit, rangkaian listrik",
+        "en": "circuit"
+      },
+      "spellings": ["回路"]
+    },
+    {
+      "key": "denshi",
+      "jp": "でんし",
+      "meaning": {
+        "id": "elektronik",
+        "en": "electronic"
+      },
+      "spellings": ["電子"]
+    },
+    {
+      "key": "kumitate",
+      "jp": "くみたて",
+      "meaning": {
+        "id": "perakitan",
+        "en": "assembly"
+      },
+      "spellings": ["組み立て"]
+    },
+    {
       "key": "sokutei",
       "jp": "そくてい",
       "meaning": {
@@ -46,7 +73,7 @@
       "key": "sochi",
       "jp": "そうち",
       "meaning": {
-        "id": "perangkat alat",
+        "id": "perangkat, alat",
         "en": "device, apparatus"
       },
       "spellings": ["装置"]
@@ -68,6 +95,33 @@
         "en": "prototype"
       },
       "spellings": ["試作"]
+    },
+    {
+      "key": "tenken",
+      "jp": "てんけん",
+      "meaning": {
+        "id": "pemeriksaan berkala",
+        "en": "inspection, checkup"
+      },
+      "spellings": ["点検"]
+    },
+    {
+      "key": "haisen",
+      "jp": "はいせん",
+      "meaning": {
+        "id": "pengkabelan",
+        "en": "wiring"
+      },
+      "spellings": ["配線"]
+    },
+    {
+      "key": "kakou",
+      "jp": "かこう",
+      "meaning": {
+        "id": "pengolahan, pemrosesan",
+        "en": "processing, machining"
+      },
+      "spellings": ["加工"]
     }
   ],
   "carriers": [
@@ -111,7 +165,7 @@
       }
     },
     "ni-wa-oyobanai": {
-      "title": "V(kamus)にはおよばない",
+      "title": "V(kamus)・Nにはおよばない",
       "reason": {
         "id": "Pakai Vにはおよばない untuk \"tidak perlu sampai V\", atau Nにはおよばない untuk \"tak sebanding dengan N\".",
         "en": "Use Vにはおよばない for \"no need to go so far as V\", or Nにはおよばない for \"no match for N\"."
@@ -130,7 +184,10 @@
           "words": ["kudou", "buhin"]
         },
         {
-          "words": ["kokuban"]
+          "words": ["kokuban", "kairo", "denshi"]
+        },
+        {
+          "words": ["kumitate"]
         },
         {
           "pattern": "you-ni-mo-nai",
@@ -197,19 +254,19 @@
           "kind": "write",
           "target": "you-ni-mo-nai",
           "prompt": {
-            "id": "Katakan: papan tulisnya kecil, mau menjelaskan komponen pun tak bisa.",
-            "en": "Say: the blackboard is small, so I cannot explain parts at all."
+            "id": "Katakan: papan tulisnya kecil, mau menggambar semua komponen pun tidak bisa.",
+            "en": "Say: the blackboard is small, so I cannot draw all the parts even if I try."
           },
           "accept": [
-            "^(?:こくばん|黒板)が(?:ちいさい|小さい)ので(?:ぶひん|部品)の(?:せつめい|説明)をしようにもできません$"
+            "^(?:こくばん|黒板)が(?:ちいさい|小さい)ので(?:ぜんぶ|全部)の(?:ぶひん|部品)をかこうにもかけません$"
           ],
-          "example": "黒板が小さいので、部品の説明をしようにもできません",
-          "words": ["kokuban", "small", "buhin", "setsumei"]
+          "example": "黒板が小さいので、全部の部品をかこうにもかけません",
+          "words": ["kokuban", "small", "all-n", "buhin"]
         },
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["kokuban", "kudou", "buhin"]
+          "words": ["kokuban", "kudou", "buhin", "kairo", "denshi", "kumitate"]
         },
         {
           "kind": "drill",
@@ -226,8 +283,8 @@
               "en": "parts, components"
             },
             {
-              "id": "presisi tinggi",
-              "en": "precision"
+              "id": "Akihabara",
+              "en": "Akihabara"
             }
           ],
           "answer": 0,
@@ -248,8 +305,8 @@
               "en": "drive, propulsion"
             },
             {
-              "id": "presisi tinggi",
-              "en": "precision"
+              "id": "Akihabara",
+              "en": "Akihabara"
             }
           ],
           "answer": 0,
@@ -263,14 +320,14 @@
             "id": "kaligrafi",
             "en": "calligraphy"
           },
-          "choices": ["書道", "部品", "精密"],
+          "choices": ["書道", "部品", "秋葉原"],
           "answer": 0,
           "key": "one-05-l04"
         },
         {
           "key": "one-06-l05",
           "kind": "match",
-          "words": ["meishou", "tanren", "kitaeru", "shodou"]
+          "words": ["deshi", "shishou", "sensai", "shodou"]
         },
         {
           "kind": "drill",
@@ -279,11 +336,11 @@
           "trains": "ni-taru",
           "meaning": {
             "id": "Cerita sang maestro berisi hal yang layak didengar.",
-            "en": "The master artisan story is well worth hearing."
+            "en": "The master artisan's story is well worth hearing."
           },
           "before": "名匠の話は聞く",
           "after": "内容です",
-          "choices": ["にたる", "ばかりに", "くせに"],
+          "choices": ["にたる", "はず", "ばかり"],
           "answer": 0,
           "key": "one-08-l09"
         },
@@ -295,9 +352,22 @@
             "id": "komponen, suku cadang",
             "en": "parts, components"
           },
-          "choices": ["部品", "駆動", "精密"],
+          "choices": ["部品", "駆動", "秋葉原"],
           "answer": 0,
           "key": "one-04-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["money", "akihabara"],
+          "trains": "you-ni-mo-nai",
+          "meaning": {
+            "id": "Karena tak ada uang, mau pergi ke Akihabara pun tak bisa.",
+            "en": "Without money, I cannot go to Akihabara even if I try."
+          },
+          "tokens": ["お金", "がなくて、", "秋葉原", "へいこうにもいけません"],
+          "distractors": ["かたみち"],
+          "key": "one-07-l06"
         },
         {
           "kind": "drill",
@@ -314,8 +384,8 @@
               "en": "parts, components"
             },
             {
-              "id": "presisi tinggi",
-              "en": "precision"
+              "id": "Akihabara",
+              "en": "Akihabara"
             }
           ],
           "answer": 0,
@@ -330,9 +400,9 @@
             "id": "Berbanding terbalik dengan bengkel tenang, Shibuya sangat ramai.",
             "en": "In contrast to the quiet workshop, Shibuya is very lively."
           },
-          "before": "静かなこうぼうに",
+          "before": "静かなこうぼう",
           "after": "、しぶやはとてもにぎやかです",
-          "choices": ["ひきかえ", "ばかりに", "くせに"],
+          "choices": ["にひきかえ", "にかわって", "にとって"],
           "answer": 0,
           "key": "one-13-l09"
         },
@@ -347,12 +417,12 @@
               "en": "blackboard"
             },
             {
-              "id": "komponen, suku cadang",
-              "en": "parts, components"
+              "id": "elektronik",
+              "en": "electronic"
             },
             {
-              "id": "rancangan, desain",
-              "en": "design"
+              "id": "penyebaran luas",
+              "en": "widespread use, diffusion"
             }
           ],
           "answer": 0,
@@ -360,15 +430,47 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kudou"],
-          "meaning": {
-            "id": "penggerak",
-            "en": "drive, propulsion"
-          },
-          "choices": ["駆動", "黒板", "設計"],
+          "type": "L02",
+          "words": ["kairo"],
+          "jp": "回路",
+          "choices": [
+            {
+              "id": "sirkuit, rangkaian listrik",
+              "en": "circuit"
+            },
+            {
+              "id": "elektronik",
+              "en": "electronic"
+            },
+            {
+              "id": "penyebaran luas",
+              "en": "widespread use, diffusion"
+            }
+          ],
           "answer": 0,
-          "key": "one-43-l04"
+          "key": "one-31-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["denshi"],
+          "jp": "電子",
+          "choices": [
+            {
+              "id": "elektronik",
+              "en": "electronic"
+            },
+            {
+              "id": "sirkuit, rangkaian listrik",
+              "en": "circuit"
+            },
+            {
+              "id": "komponen, suku cadang",
+              "en": "parts, components"
+            }
+          ],
+          "answer": 0,
+          "key": "one-33-l03"
         },
         {
           "kind": "drill",
@@ -381,7 +483,19 @@
           },
           "tokens": ["心配", "しつつも、", "書道", "の", "鍛錬", "を", "続ける", "つもりです"],
           "distractors": ["黒板"],
-          "key": "one-30-l06"
+          "key": "one-35-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kokuban"],
+          "meaning": {
+            "id": "papan tulis",
+            "en": "blackboard"
+          },
+          "choices": ["黒板", "電子", "ふきゅう"],
+          "answer": 0,
+          "key": "one-30-l04"
         },
         {
           "kind": "drill",
@@ -395,48 +509,104 @@
           },
           "decoys": [
             {
-              "id": "pengembalian",
-              "en": "return, restoration"
+              "id": "mengagumi, merindukan",
+              "en": "to adore, yearn for"
             }
           ],
-          "key": "one-31-l06j"
+          "key": "one-36-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yuuga"],
+          "words": ["kairo"],
           "meaning": {
-            "id": "anggun",
-            "en": "graceful, elegant"
+            "id": "sirkuit, rangkaian listrik",
+            "en": "circuit"
           },
-          "choices": ["優雅", "黒板", "設計"],
+          "choices": ["回路", "電子", "ふきゅう"],
           "answer": 0,
-          "key": "one-47-l04"
+          "key": "one-32-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["doryoku", "meishou", "gijutsu", "far-a"],
+          "words": ["doryoku", "meishou", "gijutsu"],
           "trains": "tsutsu-mo",
           "meaning": {
-            "id": "Meski terus berusaha, teknik saya masih jauh dari maestro.",
-            "en": "Even while working hard, I am still far from the master."
+            "id": "Meski terus berusaha, saya masih belum sebanding dengan teknik maestro.",
+            "en": "Even while working hard, I am still no match for the master's skill."
           },
-          "tokens": ["努力", "しつつも、", "名匠", "の", "技術", "にはまだ", "遠い", "です"],
-          "distractors": ["部品"],
-          "key": "one-32-l06"
+          "tokens": ["努力", "しつつも、", "名匠", "の", "技術", "にはまだおよびません"],
+          "distractors": ["電子"],
+          "key": "one-37-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sumi-ink"],
+          "words": ["denshi"],
           "meaning": {
-            "id": "tinta kaligrafi",
-            "en": "ink stick"
+            "id": "elektronik",
+            "en": "electronic"
           },
-          "choices": ["墨", "黒板", "秋葉原"],
+          "choices": ["電子", "回路", "部品"],
           "answer": 0,
-          "key": "one-49-l04"
+          "key": "one-34-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kumitate"],
+          "jp": "組み立て",
+          "choices": [
+            {
+              "id": "perakitan",
+              "en": "assembly"
+            },
+            {
+              "id": "elektronik",
+              "en": "electronic"
+            },
+            {
+              "id": "sirkuit, rangkaian listrik",
+              "en": "circuit"
+            }
+          ],
+          "answer": 0,
+          "key": "one-57-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kudou"],
+          "meaning": {
+            "id": "penggerak",
+            "en": "drive, propulsion"
+          },
+          "choices": ["駆動", "組み立て", "部品"],
+          "answer": 0,
+          "key": "one-73-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shodou"],
+          "jp": "書道",
+          "choices": [
+            {
+              "id": "kaligrafi",
+              "en": "calligraphy"
+            },
+            {
+              "id": "perakitan",
+              "en": "assembly"
+            },
+            {
+              "id": "penggerak",
+              "en": "drive, propulsion"
+            }
+          ],
+          "answer": 0,
+          "key": "one-74-l02"
         },
         {
           "kind": "drill",
@@ -445,29 +615,33 @@
           "trains": "ni-taru",
           "meaning": {
             "id": "Cerita sang maestro berisi hal yang layak didengar.",
-            "en": "The master artisan story is well worth hearing."
+            "en": "The master artisan's story is well worth hearing."
           },
           "tokens": ["名匠", "の", "話", "は", "聞く", "にたる", "内容", "です"],
           "distractors": ["部品"],
-          "key": "one-34-l06"
+          "key": "one-58-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["seimitsu", "sekkei", "kitai", "gijutsu"],
-          "trains": "ni-taru",
-          "meaning": {
-            "id": "Rancangan presisi ini adalah teknologi yang layak diharapkan.",
-            "en": "This precision design is technology worthy of hope."
-          },
-          "tokens": ["この", "精密", "な", "設計", "は", "期待", "にたる", "技術", "です"],
-          "distractors": ["慕う"],
-          "key": "one-59-l06"
-        },
-        {
-          "key": "one-71-l05",
-          "kind": "match",
-          "words": ["buhin", "kokuban", "shodou", "yuuga"]
+          "type": "L03",
+          "words": ["buhin"],
+          "jp": "部品",
+          "choices": [
+            {
+              "id": "komponen, suku cadang",
+              "en": "parts, components"
+            },
+            {
+              "id": "perakitan",
+              "en": "assembly"
+            },
+            {
+              "id": "penggerak",
+              "en": "drive, propulsion"
+            }
+          ],
+          "answer": 0,
+          "key": "one-77-l03"
         },
         {
           "kind": "drill",
@@ -485,133 +659,32 @@
               "en": "blackboard"
             }
           ],
-          "key": "one-60-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shodou"],
-          "jp": "書道",
-          "choices": [
-            {
-              "id": "kaligrafi",
-              "en": "calligraphy"
-            },
-            {
-              "id": "papan tulis",
-              "en": "blackboard"
-            },
-            {
-              "id": "rancangan, desain",
-              "en": "design"
-            }
-          ],
-          "answer": 0,
-          "key": "one-73-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sumi-ink", "washi", "write-v", "difficult-a", "effort-masu"],
-          "trains": "tsutsu-mo",
-          "meaning": {
-            "id": "Meski tahu menulis di washi pakai tinta sulit, saya berusaha.",
-            "en": "Knowing ink on washi is hard, I still try my best."
-          },
-          "tokens": [
-            "墨",
-            "で",
-            "和紙",
-            "に",
-            "書く",
-            "のは",
-            "難しい",
-            "としりつつも、",
-            "がんばります"
-          ],
-          "distractors": ["部品"],
-          "key": "one-61-l06"
+          "key": "one-59-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kokuban"],
+          "words": ["yuuga"],
           "meaning": {
-            "id": "papan tulis",
-            "en": "blackboard"
+            "id": "anggun",
+            "en": "graceful, elegant"
           },
-          "choices": ["黒板", "部品", "設計"],
+          "choices": ["優雅", "組み立て", "駆動"],
           "answer": 0,
-          "key": "one-74-l04"
+          "key": "one-78-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["akihabara", "machine-n", "odoroku", "sentan"],
+          "words": ["seimitsu", "sekkei", "shinrai", "gijutsu"],
           "trains": "ni-taru",
           "meaning": {
-            "id": "Mesin di Akihabara adalah inovasi terdepan yang mengejutkan.",
-            "en": "The Akihabara machine is cutting-edge and remarkable."
+            "id": "Rancangan presisi ini adalah teknologi yang layak dipercaya.",
+            "en": "This precision design is technology worthy of trust."
           },
-          "tokens": ["秋葉原", "の", "機械", "は", "驚く", "にたる", "尖端", "です"],
-          "distractors": ["黒板"],
-          "key": "one-63-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shodou"],
-          "jp": "書道",
-          "choices": [
-            {
-              "id": "kaligrafi",
-              "en": "calligraphy"
-            },
-            {
-              "id": "papan tulis",
-              "en": "blackboard"
-            },
-            {
-              "id": "rancangan, desain",
-              "en": "design"
-            }
-          ],
-          "answer": 0,
-          "key": "one-75-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["buhin"],
-          "jp": "部品",
-          "choices": [
-            {
-              "id": "komponen, suku cadang",
-              "en": "parts, components"
-            },
-            {
-              "id": "papan tulis",
-              "en": "blackboard"
-            },
-            {
-              "id": "rancangan, desain",
-              "en": "design"
-            }
-          ],
-          "answer": 0,
-          "key": "one-78-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["washi"],
-          "meaning": {
-            "id": "kertas Jepang",
-            "en": "Japanese paper"
-          },
-          "choices": ["和紙", "黒板", "駆動"],
-          "answer": 0,
-          "key": "one-79-l04"
+          "tokens": ["この", "精密", "な", "設計", "は", "信頼", "にたる", "技術", "です"],
+          "distractors": ["電子"],
+          "key": "one-60-l06"
         },
         {
           "kind": "drill",
@@ -624,38 +697,56 @@
               "en": "blackboard"
             },
             {
-              "id": "komponen, suku cadang",
-              "en": "parts, components"
+              "id": "perakitan",
+              "en": "assembly"
             },
             {
-              "id": "rancangan, desain",
-              "en": "design"
+              "id": "penggerak",
+              "en": "drive, propulsion"
             }
           ],
           "answer": 0,
-          "key": "one-80-l02"
+          "key": "one-79-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sumi-ink", "washi", "write-v", "difficult-a", "effort-masu"],
+          "trains": "tsutsu-mo",
+          "jp": "墨で和紙に書くのは難しいとしりつつも、がんばります",
+          "meaning": {
+            "id": "Meski tahu menulis di washi pakai tinta sulit, saya berusaha.",
+            "en": "Knowing ink on washi is hard, I still try my best."
+          },
+          "decoys": [
+            {
+              "id": "komponen, suku cadang",
+              "en": "parts, components"
+            }
+          ],
+          "key": "one-61-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yuuga"],
-          "jp": "優雅",
+          "words": ["shodou"],
+          "jp": "書道",
           "choices": [
             {
-              "id": "anggun",
-              "en": "graceful, elegant"
+              "id": "kaligrafi",
+              "en": "calligraphy"
             },
             {
-              "id": "papan tulis",
-              "en": "blackboard"
+              "id": "perakitan",
+              "en": "assembly"
             },
             {
-              "id": "rancangan, desain",
-              "en": "design"
+              "id": "penggerak",
+              "en": "drive, propulsion"
             }
           ],
           "answer": 0,
-          "key": "one-82-l03"
+          "key": "one-72-l03"
         }
       ],
       "sessions": [
@@ -705,6 +796,7 @@
             "s2-write-1",
             "one-08-l09",
             "one-04-l04",
+            "one-07-l06",
             "s2-write-2",
             "one-10-l02",
             "one-13-l09"
@@ -713,37 +805,41 @@
         {
           "cards": [
             {
-              "words": ["kokuban"]
+              "words": ["kokuban", "kairo", "denshi"]
             }
           ],
           "exercises": [
             "one-29-l03",
-            "s2-match-1",
-            "one-43-l04",
-            "one-30-l06",
+            "one-31-l02",
+            "one-33-l03",
             "s2-write-3",
-            "one-31-l06j",
-            "one-47-l04",
-            "one-32-l06",
-            "one-49-l04",
-            "one-34-l06"
+            "one-35-l06",
+            "one-30-l04",
+            "one-36-l06j",
+            "one-32-l04",
+            "one-37-l06",
+            "one-34-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["kumitate"]
+            }
+          ],
           "exercises": [
-            "one-59-l06",
-            "one-71-l05",
-            "one-60-l06j",
-            "one-73-l03",
-            "one-61-l06",
-            "one-74-l04",
-            "one-63-l06",
-            "one-75-l02",
-            "one-78-l03",
-            "one-79-l04",
-            "one-80-l02",
-            "one-82-l03"
+            "one-57-l03",
+            "s2-match-1",
+            "one-73-l04",
+            "one-74-l02",
+            "one-58-l06",
+            "one-77-l03",
+            "one-59-l06j",
+            "one-78-l04",
+            "one-60-l06",
+            "one-79-l02",
+            "one-61-l06j",
+            "one-72-l03"
           ]
         }
       ]
@@ -759,11 +855,14 @@
           "words": ["sokutei", "shisaku"]
         },
         {
-          "words": ["sochi", "kaizou"]
+          "words": ["sochi", "kaizou", "tenken"]
+        },
+        {
+          "words": ["haisen", "kakou"]
         },
         {
           "pattern": "ni-wa-oyobanai",
-          "title": "V(kamus)にはおよばない",
+          "title": "V(kamus)・Nにはおよばない",
           "body": {
             "id": "Cemas: 心配する[にはおよばない]\nMaestro: 名匠[にはおよばない]",
             "en": "Worry: 心配する[にはおよばない]\nMaster: 名匠[にはおよばない]"
@@ -775,7 +874,7 @@
               "jp": "私の設計は名匠の技術にはおよびません",
               "meaning": {
                 "id": "Rancangan saya masih tak sebanding dengan teknik maestro.",
-                "en": "My design is no match for the master craftsman skill."
+                "en": "My design is no match for the master craftsman's skill."
               }
             },
             {
@@ -801,7 +900,7 @@
           "target": "ni-wa-oyobanai",
           "prompt": {
             "id": "Katakan: rancangan saya masih tak sebanding dengan teknik maestro.",
-            "en": "Say: my design is no match for the master craftsman skill."
+            "en": "Say: my design is no match for the master craftsman's skill."
           },
           "accept": [
             "^(?:わたし|ぼく|僕|私)の(?:せっけい|設計)は(?:めいしょう|名匠)の(?:ぎじゅつ|技術)にはおよびません$"
@@ -826,13 +925,13 @@
           "kind": "write",
           "target": "ni-wa-oyobanai",
           "prompt": {
-            "id": "Katakan: untuk modifikasi alat, tidak perlu sampai ke Akihabara.",
-            "en": "Say: there is no need to go to Akihabara to modify the device."
+            "id": "Katakan: kalau untuk modifikasi alat, tidak perlu sampai pergi ke Akihabara.",
+            "en": "Say: for modifying the device, there is no need to go to Akihabara."
           },
           "accept": [
-            "^(?:そうち|装置)の(?:かいぞう|改造)は(?:あきはばら|秋葉原)へ(?:いく|行く)にはおよびません$"
+            "^(?:そうち|装置)の(?:かいぞう|改造)なら(?:あきはばら|秋葉原)へ(?:いく|行く)にはおよびません$"
           ],
-          "example": "装置の改造は秋葉原へ行くにはおよびません",
+          "example": "装置の改造なら、秋葉原へ行くにはおよびません",
           "words": ["sochi", "kaizou", "akihabara", "go-v"]
         },
         {
@@ -855,12 +954,12 @@
               "en": "prototype"
             },
             {
-              "id": "dasar, pokok",
-              "en": "foundation, basics"
+              "id": "komponen, suku cadang",
+              "en": "parts, components"
             }
           ],
           "answer": 0,
-          "key": "two-115-l03"
+          "key": "two-108-l03"
         },
         {
           "kind": "drill",
@@ -877,21 +976,115 @@
               "en": "measurement"
             },
             {
+              "id": "perakitan",
+              "en": "assembly"
+            }
+          ],
+          "answer": 0,
+          "key": "two-110-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kairo"],
+          "jp": "回路",
+          "choices": [
+            {
+              "id": "sirkuit, rangkaian listrik",
+              "en": "circuit"
+            },
+            {
+              "id": "purwarupa",
+              "en": "prototype"
+            },
+            {
               "id": "papan tulis",
               "en": "blackboard"
+            }
+          ],
+          "answer": 0,
+          "key": "two-112-l03"
+        },
+        {
+          "key": "two-113-l05",
+          "kind": "match",
+          "words": ["kairo", "denshi", "kumitate", "sokutei"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shisaku"],
+          "meaning": {
+            "id": "purwarupa",
+            "en": "prototype"
+          },
+          "choices": ["試作", "測定", "組み立て"],
+          "answer": 0,
+          "key": "two-111-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sokutei"],
+          "jp": "測定",
+          "choices": [
+            {
+              "id": "pengukuran",
+              "en": "measurement"
+            },
+            {
+              "id": "purwarupa",
+              "en": "prototype"
+            },
+            {
+              "id": "komponen, suku cadang",
+              "en": "parts, components"
             }
           ],
           "answer": 0,
           "key": "two-117-l02"
         },
         {
-          "key": "two-120-l05",
-          "kind": "match",
-          "words": ["buhin", "kokuban", "sokutei", "shisaku"]
+          "kind": "drill",
+          "type": "L09",
+          "words": ["self", "sekkei", "meishou", "gijutsu"],
+          "trains": "ni-wa-oyobanai",
+          "meaning": {
+            "id": "Rancangan saya masih tak sebanding dengan teknik maestro.",
+            "en": "My design is no match for the master craftsman's skill."
+          },
+          "before": "私の設計は名匠の技術",
+          "after": "",
+          "choices": ["にはおよびません", "にすぎません", "のおかげです"],
+          "answer": 0,
+          "key": "two-115-l09"
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L06",
+          "words": ["sumi-ink", "washi", "write-v", "difficult-a", "effort-masu"],
+          "trains": "tsutsu-mo",
+          "meaning": {
+            "id": "Meski tahu menulis di washi pakai tinta sulit, saya berusaha.",
+            "en": "Knowing ink on washi is hard, I still try my best."
+          },
+          "tokens": [
+            "墨",
+            "で",
+            "和紙",
+            "に",
+            "書く",
+            "のは",
+            "難しい",
+            "としりつつも、",
+            "がんばります"
+          ],
+          "distractors": ["試作"],
+          "key": "two-119-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["yuuga"],
           "jp": "優雅",
           "choices": [
@@ -904,83 +1097,12 @@
               "en": "prototype"
             },
             {
-              "id": "Akihabara",
-              "en": "Akihabara"
-            }
-          ],
-          "answer": 0,
-          "key": "two-119-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shisaku"],
-          "meaning": {
-            "id": "purwarupa",
-            "en": "prototype"
-          },
-          "choices": ["試作", "測定", "黒板"],
-          "answer": 0,
-          "key": "two-118-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sumi-ink"],
-          "jp": "墨",
-          "choices": [
-            {
-              "id": "tinta kaligrafi",
-              "en": "ink stick"
-            },
-            {
-              "id": "purwarupa",
-              "en": "prototype"
-            },
-            {
-              "id": "komponen, suku cadang",
-              "en": "parts, components"
-            }
-          ],
-          "answer": 0,
-          "key": "two-127-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["self", "sekkei", "meishou", "gijutsu"],
-          "trains": "ni-wa-oyobanai",
-          "meaning": {
-            "id": "Rancangan saya masih tak sebanding dengan teknik maestro.",
-            "en": "My design is no match for the master craftsman skill."
-          },
-          "before": "私の設計は名匠の技術",
-          "after": "",
-          "choices": ["にはおよびません", "ばかりに", "くせに"],
-          "answer": 0,
-          "key": "two-122-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["washi"],
-          "jp": "和紙",
-          "choices": [
-            {
-              "id": "kertas Jepang",
-              "en": "Japanese paper"
-            },
-            {
-              "id": "purwarupa",
-              "en": "prototype"
-            },
-            {
               "id": "papan tulis",
               "en": "blackboard"
             }
           ],
           "answer": 0,
-          "key": "two-128-l02"
+          "key": "two-120-l03"
         },
         {
           "kind": "drill",
@@ -989,20 +1111,20 @@
           "jp": "装置",
           "choices": [
             {
-              "id": "perangkat alat",
+              "id": "perangkat, alat",
               "en": "device, apparatus"
             },
             {
-              "id": "modifikasi",
-              "en": "modification"
+              "id": "pemeriksaan berkala",
+              "en": "inspection, checkup"
             },
             {
-              "id": "penggerak",
-              "en": "drive, propulsion"
+              "id": "elektronik",
+              "en": "electronic"
             }
           ],
           "answer": 0,
-          "key": "two-143-l03"
+          "key": "two-136-l03"
         },
         {
           "kind": "drill",
@@ -1015,16 +1137,76 @@
               "en": "modification"
             },
             {
-              "id": "perangkat alat",
-              "en": "device, apparatus"
+              "id": "pemeriksaan berkala",
+              "en": "inspection, checkup"
             },
             {
-              "id": "penggerak",
-              "en": "drive, propulsion"
+              "id": "elektronik",
+              "en": "electronic"
             }
           ],
           "answer": 0,
-          "key": "two-144-l02"
+          "key": "two-137-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tenken"],
+          "jp": "点検",
+          "choices": [
+            {
+              "id": "pemeriksaan berkala",
+              "en": "inspection, checkup"
+            },
+            {
+              "id": "modifikasi",
+              "en": "modification"
+            },
+            {
+              "id": "elektronik",
+              "en": "electronic"
+            }
+          ],
+          "answer": 0,
+          "key": "two-138-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "sekkei", "meishou", "gijutsu"],
+          "trains": "ni-wa-oyobanai",
+          "meaning": {
+            "id": "Rancangan saya masih tak sebanding dengan teknik maestro.",
+            "en": "My design is no match for the master craftsman's skill."
+          },
+          "tokens": ["私", "の", "設計", "は", "名匠", "の", "技術", "にはおよびません"],
+          "distractors": ["測定"],
+          "key": "two-140-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tenken"],
+          "meaning": {
+            "id": "pemeriksaan berkala",
+            "en": "inspection, checkup"
+          },
+          "choices": ["点検", "改造", "電子"],
+          "answer": 0,
+          "key": "two-139-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["akihabara", "saishin", "machine-n", "odoroku"],
+          "trains": "ni-taru",
+          "meaning": {
+            "id": "Mesin terbaru di Akihabara adalah sesuatu yang layak membuat terkejut.",
+            "en": "The latest machines in Akihabara are truly remarkable."
+          },
+          "tokens": ["秋葉原", "の", "最新", "の", "機械", "は", "驚く", "にたるものです"],
+          "distractors": ["駆動"],
+          "key": "two-142-l06"
         },
         {
           "kind": "drill",
@@ -1034,47 +1216,157 @@
             "id": "pengukuran",
             "en": "measurement"
           },
-          "choices": ["測定", "改造", "駆動"],
+          "choices": ["測定", "点検", "電子"],
           "answer": 0,
-          "key": "two-158-l04"
+          "key": "two-153-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["quiet", "koubou", "shibuya", "lively"],
+          "trains": "ni-hikikae",
+          "meaning": {
+            "id": "Berbanding terbalik dengan bengkel tenang, Shibuya sangat ramai.",
+            "en": "In contrast to the quiet workshop, Shibuya is very lively."
+          },
+          "tokens": [
+            "静か",
+            "な",
+            "こうぼう",
+            "にひきかえ、",
+            "しぶや",
+            "はとても",
+            "にぎやか",
+            "です"
+          ],
+          "distractors": ["駆動"],
+          "key": "two-144-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["haisen"],
+          "jp": "配線",
+          "choices": [
+            {
+              "id": "pengkabelan",
+              "en": "wiring"
+            },
+            {
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
+            },
+            {
+              "id": "pengukuran",
+              "en": "measurement"
+            }
+          ],
+          "answer": 0,
+          "key": "two-162-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kakou"],
+          "jp": "加工",
+          "choices": [
+            {
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
+            },
+            {
+              "id": "pengkabelan",
+              "en": "wiring"
+            },
+            {
+              "id": "perangkat, alat",
+              "en": "device, apparatus"
+            }
+          ],
+          "answer": 0,
+          "key": "two-164-l02"
+        },
+        {
+          "key": "two-178-l05",
+          "kind": "match",
+          "words": ["shisaku", "sochi", "kaizou", "tenken"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sochi"],
+          "meaning": {
+            "id": "perangkat, alat",
+            "en": "device, apparatus"
+          },
+          "choices": ["装置", "加工", "測定"],
+          "answer": 0,
+          "key": "two-181-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["old", "kougei", "saishin", "machine-n", "fast-a"],
+          "trains": "ni-hikikae",
+          "meaning": {
+            "id": "Berbanding terbalik dengan kerajinan lama, mesin terbaru cepat.",
+            "en": "In contrast to old crafts, the latest machines are fast."
+          },
+          "tokens": ["古い", "工芸", "にひきかえ、", "最新", "の", "機械", "は", "速い", "です"],
+          "distractors": ["装置"],
+          "key": "two-166-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sumi-ink"],
+          "jp": "墨",
+          "choices": [
+            {
+              "id": "tinta kaligrafi",
+              "en": "ink stick"
+            },
+            {
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
+            },
+            {
+              "id": "modifikasi",
+              "en": "modification"
+            }
+          ],
+          "answer": 0,
+          "key": "two-180-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["self", "sekkei", "meishou", "gijutsu"],
           "trains": "ni-wa-oyobanai",
+          "jp": "私の設計は名匠の技術にはおよびません",
           "meaning": {
             "id": "Rancangan saya masih tak sebanding dengan teknik maestro.",
-            "en": "My design is no match for the master craftsman skill."
+            "en": "My design is no match for the master craftsman's skill."
           },
-          "tokens": ["私", "の", "設計", "は", "名匠", "の", "技術", "にはおよびません"],
-          "distractors": ["測定"],
-          "key": "two-145-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["old", "kougei", "saishin", "sentan", "fast-a"],
-          "trains": "ni-hikikae",
-          "meaning": {
-            "id": "Berbanding terbalik dengan kerajinan lama, teknologi baru cepat.",
-            "en": "In contrast to old craft, cutting-edge tech is fast."
-          },
-          "tokens": ["古い", "工芸", "にひきかえ、", "最新", "の", "尖端", "は", "速い", "です"],
-          "distractors": ["装置"],
-          "key": "two-147-l06"
+          "decoys": [
+            {
+              "id": "pengukuran",
+              "en": "measurement"
+            }
+          ],
+          "key": "two-167-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["seimitsu"],
+          "words": ["haisen"],
           "meaning": {
-            "id": "presisi tinggi",
-            "en": "precision"
+            "id": "pengkabelan",
+            "en": "wiring"
           },
-          "choices": ["精密", "改造", "黒板"],
+          "choices": ["配線", "加工", "測定"],
           "answer": 0,
-          "key": "two-164-l04"
+          "key": "two-163-l04"
         },
         {
           "kind": "drill",
@@ -1086,114 +1378,20 @@
             "en": "Even though a master artisan, mistakes happen too."
           },
           "tokens": ["名匠", "とはいえ、", "ときどき", "失敗", "することもあります"],
-          "distractors": ["駆動"],
-          "key": "two-149-l06"
+          "distractors": ["点検"],
+          "key": "two-168-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sekkei"],
+          "words": ["kakou"],
           "meaning": {
-            "id": "rancangan, desain",
-            "en": "design"
+            "id": "pengolahan, pemrosesan",
+            "en": "processing, machining"
           },
-          "choices": ["設計", "改造", "試作"],
+          "choices": ["加工", "配線", "装置"],
           "answer": 0,
-          "key": "two-166-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["gijutsu", "good", "every-day", "tanren", "hitsuyou"],
-          "trains": "to-wa-ie",
-          "meaning": {
-            "id": "Meskipun tekniknya bagus, penempaan tiap hari tetap perlu.",
-            "en": "Even though the skill is good, daily training is needed."
-          },
-          "tokens": [
-            "技術",
-            "が",
-            "良い",
-            "とはいえ、",
-            "毎日",
-            "の",
-            "鍛錬",
-            "が",
-            "必要",
-            "です"
-          ],
-          "distractors": ["装置"],
-          "key": "two-171-l06"
-        },
-        {
-          "key": "two-183-l05",
-          "kind": "match",
-          "words": ["kokuban", "sokutei", "shisaku", "sochi"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "sekkei", "meishou", "gijutsu"],
-          "trains": "ni-wa-oyobanai",
-          "jp": "私の設計は名匠の技術にはおよびません",
-          "meaning": {
-            "id": "Rancangan saya masih tak sebanding dengan teknik maestro.",
-            "en": "My design is no match for the master craftsman skill."
-          },
-          "decoys": [
-            {
-              "id": "pengukuran",
-              "en": "measurement"
-            }
-          ],
-          "key": "two-172-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["washi"],
-          "jp": "和紙",
-          "choices": [
-            {
-              "id": "kertas Jepang",
-              "en": "Japanese paper"
-            },
-            {
-              "id": "modifikasi",
-              "en": "modification"
-            },
-            {
-              "id": "purwarupa",
-              "en": "prototype"
-            }
-          ],
-          "answer": 0,
-          "key": "two-185-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["meishou", "keishou", "self", "benkyou"],
-          "trains": "ni-hikikae",
-          "meaning": {
-            "id": "Berbanding terbalik dengan pewarisan maestro, saya masih belajar.",
-            "en": "In contrast to the master legacy, I am still learning."
-          },
-          "tokens": ["名匠", "の", "継承", "にひきかえ、", "私", "はまだ", "勉強", "しています"],
-          "distractors": ["改造"],
-          "key": "two-173-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sochi"],
-          "meaning": {
-            "id": "perangkat alat",
-            "en": "device, apparatus"
-          },
-          "choices": ["装置", "改造", "駆動"],
-          "answer": 0,
-          "key": "two-186-l04"
+          "key": "two-165-l04"
         },
         {
           "kind": "drill",
@@ -1207,111 +1405,33 @@
           },
           "decoys": [
             {
-              "id": "penggerak",
-              "en": "drive, propulsion"
+              "id": "pemeriksaan berkala",
+              "en": "inspection, checkup"
             }
           ],
-          "key": "two-174-l06j"
+          "key": "two-169-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["seimitsu"],
-          "jp": "精密",
+          "words": ["yuuga"],
+          "jp": "優雅",
           "choices": [
             {
-              "id": "presisi tinggi",
-              "en": "precision"
+              "id": "anggun",
+              "en": "graceful, elegant"
             },
             {
-              "id": "modifikasi",
-              "en": "modification"
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
             },
-            {
-              "id": "papan tulis",
-              "en": "blackboard"
-            }
-          ],
-          "answer": 0,
-          "key": "two-187-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shisaku"],
-          "jp": "試作",
-          "choices": [
             {
               "id": "purwarupa",
               "en": "prototype"
-            },
-            {
-              "id": "modifikasi",
-              "en": "modification"
-            },
-            {
-              "id": "perangkat alat",
-              "en": "device, apparatus"
             }
           ],
           "answer": 0,
-          "key": "two-190-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kihon"],
-          "meaning": {
-            "id": "dasar, pokok",
-            "en": "foundation, basics"
-          },
-          "choices": ["基本", "改造", "試作"],
-          "answer": 0,
-          "key": "two-191-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sokutei"],
-          "jp": "測定",
-          "choices": [
-            {
-              "id": "pengukuran",
-              "en": "measurement"
-            },
-            {
-              "id": "modifikasi",
-              "en": "modification"
-            },
-            {
-              "id": "penggerak",
-              "en": "drive, propulsion"
-            }
-          ],
-          "answer": 0,
-          "key": "two-192-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["seimitsu"],
-          "jp": "精密",
-          "choices": [
-            {
-              "id": "presisi tinggi",
-              "en": "precision"
-            },
-            {
-              "id": "modifikasi",
-              "en": "modification"
-            },
-            {
-              "id": "papan tulis",
-              "en": "blackboard"
-            }
-          ],
-          "answer": 0,
-          "key": "two-195-l03"
+          "key": "two-182-l02"
         }
       ],
       "sessions": [
@@ -1322,7 +1442,7 @@
             },
             {
               "pattern": "ni-wa-oyobanai",
-              "title": "V(kamus)にはおよばない",
+              "title": "V(kamus)・Nにはおよばない",
               "body": {
                 "id": "Cemas: 心配する[にはおよばない]\nMaestro: 名匠[にはおよばない]",
                 "en": "Worry: 心配する[にはおよばない]\nMaster: 名匠[にはおよばない]"
@@ -1334,7 +1454,7 @@
                   "jp": "私の設計は名匠の技術にはおよびません",
                   "meaning": {
                     "id": "Rancangan saya masih tak sebanding dengan teknik maestro.",
-                    "en": "My design is no match for the master craftsman skill."
+                    "en": "My design is no match for the master craftsman's skill."
                   }
                 },
                 {
@@ -1354,52 +1474,57 @@
             }
           ],
           "exercises": [
-            "two-115-l03",
-            "two-117-l02",
-            "two-120-l05",
-            "two-119-l02",
+            "two-108-l03",
+            "two-110-l02",
+            "two-112-l03",
+            "two-113-l05",
             "s3-write-1",
-            "two-118-l04",
-            "two-127-l03",
-            "two-122-l09",
+            "two-111-l04",
+            "two-117-l02",
+            "two-115-l09",
             "s3-write-2",
-            "two-128-l02"
+            "two-119-l06",
+            "two-120-l03"
           ]
         },
         {
           "cards": [
             {
-              "words": ["sochi", "kaizou"]
+              "words": ["sochi", "kaizou", "tenken"]
             }
           ],
           "exercises": [
-            "two-143-l03",
-            "two-144-l02",
+            "two-136-l03",
+            "two-137-l02",
+            "two-138-l03",
             "s3-match-1",
-            "two-158-l04",
-            "two-145-l06",
             "s3-write-3",
-            "two-147-l06",
-            "two-164-l04",
-            "two-149-l06",
-            "two-166-l04"
+            "two-140-l06",
+            "two-139-l04",
+            "two-142-l06",
+            "two-153-l04",
+            "two-144-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["haisen", "kakou"]
+            }
+          ],
           "exercises": [
-            "two-171-l06",
-            "two-183-l05",
-            "two-172-l06j",
-            "two-185-l03",
-            "two-173-l06",
-            "two-186-l04",
-            "two-174-l06j",
-            "two-187-l02",
-            "two-190-l03",
-            "two-191-l04",
-            "two-192-l02",
-            "two-195-l03"
+            "two-162-l03",
+            "two-164-l02",
+            "two-178-l05",
+            "two-181-l04",
+            "two-166-l06",
+            "two-180-l03",
+            "two-167-l06j",
+            "two-163-l04",
+            "two-168-l06",
+            "two-165-l04",
+            "two-169-l06j",
+            "two-182-l02"
           ]
         }
       ]
@@ -1468,55 +1593,104 @@
           "kind": "write",
           "target": "you-ni-mo-nai",
           "prompt": {
-            "id": "Katakan: papan tulisnya kecil, mau menjelaskan komponen pun tak bisa.",
-            "en": "Say: the blackboard is small, so I cannot explain parts at all."
+            "id": "Katakan: papan tulisnya kecil, mau menggambar semua komponen pun tidak bisa.",
+            "en": "Say: the blackboard is small, so I cannot draw all the parts even if I try."
           },
           "accept": [
-            "^(?:こくばん|黒板)が(?:ちいさい|小さい)ので(?:ぶひん|部品)の(?:せつめい|説明)をしようにもできません$"
+            "^(?:こくばん|黒板)が(?:ちいさい|小さい)ので(?:ぜんぶ|全部)の(?:ぶひん|部品)をかこうにもかけません$"
           ],
-          "example": "黒板が小さいので、部品の説明をしようにもできません",
-          "words": ["kokuban", "small", "buhin", "setsumei"]
+          "example": "黒板が小さいので、全部の部品をかこうにもかけません",
+          "words": ["kokuban", "small", "all-n", "buhin"]
         },
         {
           "key": "s3-write-b",
           "kind": "write",
           "target": "ni-wa-oyobanai",
           "prompt": {
-            "id": "Katakan: untuk modifikasi alat, tidak perlu sampai ke Akihabara.",
-            "en": "Say: there is no need to go to Akihabara to modify the device."
+            "id": "Katakan: kalau untuk modifikasi alat, tidak perlu sampai pergi ke Akihabara.",
+            "en": "Say: for modifying the device, there is no need to go to Akihabara."
           },
           "accept": [
-            "^(?:そうち|装置)の(?:かいぞう|改造)は(?:あきはばら|秋葉原)へ(?:いく|行く)にはおよびません$"
+            "^(?:そうち|装置)の(?:かいぞう|改造)なら(?:あきはばら|秋葉原)へ(?:いく|行く)にはおよびません$"
           ],
-          "example": "装置の改造は秋葉原へ行くにはおよびません",
+          "example": "装置の改造なら、秋葉原へ行くにはおよびません",
           "words": ["sochi", "kaizou", "akihabara", "go-v"]
         },
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["kokuban", "kudou", "buhin", "sokutei"]
+          "words": ["kokuban", "kudou", "buhin", "kairo"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sochi"],
-          "jp": "装置",
+          "words": ["denshi"],
+          "jp": "電子",
           "choices": [
             {
-              "id": "perangkat alat",
-              "en": "device, apparatus"
+              "id": "elektronik",
+              "en": "electronic"
             },
             {
-              "id": "modifikasi",
-              "en": "modification"
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
             },
             {
-              "id": "penggerak",
-              "en": "drive, propulsion"
+              "id": "pemeriksaan berkala",
+              "en": "inspection, checkup"
             }
           ],
           "answer": 0,
-          "key": "three-229-l02"
+          "key": "three-212-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kumitate"],
+          "meaning": {
+            "id": "perakitan",
+            "en": "assembly"
+          },
+          "choices": ["組み立て", "加工", "配線"],
+          "answer": 0,
+          "key": "three-227-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["gijutsu", "good", "every-day", "tanren", "hitsuyou"],
+          "trains": "to-wa-ie",
+          "meaning": {
+            "id": "Meskipun tekniknya bagus, penempaan tiap hari tetap perlu.",
+            "en": "Even though the skill is good, daily training is needed."
+          },
+          "tokens": [
+            "技術",
+            "が",
+            "良い",
+            "とはいえ、",
+            "毎日",
+            "の",
+            "鍛錬",
+            "が",
+            "必要",
+            "です"
+          ],
+          "distractors": ["黒板"],
+          "key": "three-210-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["meishou", "gijutsu", "self", "benkyou"],
+          "trains": "ni-hikikae",
+          "meaning": {
+            "id": "Berbanding terbalik dengan teknik maestro, saya masih belajar.",
+            "en": "In contrast to the master's skill, I am still learning."
+          },
+          "tokens": ["名匠", "の", "技術", "にひきかえ、", "私", "はまだ", "勉強", "しています"],
+          "distractors": ["黒板"],
+          "key": "three-213-l06"
         },
         {
           "kind": "drill",
@@ -1526,9 +1700,31 @@
             "id": "modifikasi",
             "en": "modification"
           },
-          "choices": ["改造", "装置", "駆動"],
+          "choices": ["改造", "加工", "測定"],
           "answer": 0,
-          "key": "three-244-l04"
+          "key": "three-243-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kumitate"],
+          "jp": "組み立て",
+          "choices": [
+            {
+              "id": "perakitan",
+              "en": "assembly"
+            },
+            {
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
+            },
+            {
+              "id": "pengkabelan",
+              "en": "wiring"
+            }
+          ],
+          "answer": 0,
+          "key": "three-264-l02"
         },
         {
           "kind": "drill",
@@ -1537,11 +1733,23 @@
           "trains": "to-wa-ie",
           "meaning": {
             "id": "Meskipun sekadar hobi, melatih badan tetap berat.",
-            "en": "Even though it is a hobby, training hard is tough."
+            "en": "Even though it is a hobby, training the body is tough."
           },
           "tokens": ["趣味", "とはいえ、", "体", "を", "鍛える", "のは", "大変", "です"],
           "distractors": ["黒板"],
-          "key": "three-227-l06"
+          "key": "three-230-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sumi-ink"],
+          "meaning": {
+            "id": "tinta kaligrafi",
+            "en": "ink stick"
+          },
+          "choices": ["墨", "加工", "改造"],
+          "answer": 0,
+          "key": "three-245-l04"
         },
         {
           "kind": "drill",
@@ -1564,42 +1772,17 @@
             "近い",
             "だけましです"
           ],
-          "distractors": ["装置"],
-          "key": "three-230-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["akihabara"],
-          "meaning": {
-            "id": "Akihabara",
-            "en": "Akihabara"
-          },
-          "choices": ["秋葉原", "改造", "黒板"],
-          "answer": 0,
-          "key": "three-260-l04"
+          "distractors": ["組み立て"],
+          "key": "three-231-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sekkei"],
-          "jp": "設計",
-          "choices": [
-            {
-              "id": "rancangan, desain",
-              "en": "design"
-            },
-            {
-              "id": "modifikasi",
-              "en": "modification"
-            },
-            {
-              "id": "purwarupa",
-              "en": "prototype"
-            }
-          ],
+          "words": ["kudou"],
+          "jp": "駆動",
+          "choices": ["駆動", "加工", "装置"],
           "answer": 0,
-          "key": "three-282-l02"
+          "key": "three-265-l02j"
         },
         {
           "kind": "drill",
@@ -1611,147 +1794,55 @@
             "en": "Shockingly busy, yet at least there is work to do."
           },
           "tokens": ["驚く", "ほど", "忙しい", "けど、", "仕事", "が", "ある", "だけましです"],
-          "distractors": ["装置"],
-          "key": "three-247-l06"
+          "distractors": ["組み立て"],
+          "key": "three-232-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["koubou"],
+          "words": ["washi"],
           "meaning": {
-            "id": "bengkel seni",
-            "en": "workshop, studio"
+            "id": "kertas Jepang",
+            "en": "Japanese paper"
           },
-          "choices": ["こうぼう", "改造", "部品"],
+          "choices": ["和紙", "加工", "点検"],
           "answer": 0,
-          "key": "three-262-l04"
+          "key": "three-247-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sumi-ink", "washi", "write-v", "difficult-a", "effort-masu"],
-          "trains": "tsutsu-mo",
-          "jp": "墨で和紙に書くのは難しいとしりつつも、がんばります",
-          "meaning": {
-            "id": "Meski tahu menulis di washi pakai tinta sulit, saya berusaha.",
-            "en": "Knowing ink on washi is hard, I still try my best."
-          },
-          "decoys": [
-            {
-              "id": "komponen, suku cadang",
-              "en": "parts, components"
-            }
-          ],
-          "key": "three-248-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kudou"],
-          "jp": "駆動",
-          "choices": ["駆動", "改造", "黒板"],
-          "answer": 0,
-          "key": "three-283-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["junsui", "opinion-n", "worry-n"],
+          "words": ["junsui", "question-n", "worry-n"],
           "trains": "hodo-no-koto-dewa-nai",
           "meaning": {
-            "id": "Karena pendapat murni, tidak perlu sampai khawatir.",
-            "en": "Being a pure opinion, it is nothing to worry over."
+            "id": "Karena pertanyaan murni, bukan hal besar sampai harus khawatir.",
+            "en": "Being a pure question, it is nothing to worry over."
           },
-          "tokens": ["純粋", "な", "意見", "なので、", "心配", "するほどのことではありません"],
-          "distractors": ["黒板"],
-          "key": "three-249-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kougei"],
-          "meaning": {
-            "id": "kerajinan tangan",
-            "en": "handicraft"
-          },
-          "choices": ["工芸", "改造", "装置"],
-          "answer": 0,
-          "key": "three-264-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["akihabara", "machine-n", "odoroku", "sentan"],
-          "trains": "ni-taru",
-          "jp": "秋葉原の機械は驚くにたる尖端です",
-          "meaning": {
-            "id": "Mesin di Akihabara adalah inovasi terdepan yang mengejutkan.",
-            "en": "The Akihabara machine is cutting-edge and remarkable."
-          },
-          "decoys": [
-            {
-              "id": "papan tulis",
-              "en": "blackboard"
-            }
-          ],
-          "key": "three-250-l06j"
+          "tokens": ["純粋", "な", "質問", "なので、", "心配", "するほどのことではありません"],
+          "distractors": ["組み立て"],
+          "key": "three-233-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kaizou"],
-          "jp": "改造",
+          "words": ["shisaku"],
+          "jp": "試作",
           "choices": [
-            {
-              "id": "modifikasi",
-              "en": "modification"
-            },
-            {
-              "id": "perangkat alat",
-              "en": "device, apparatus"
-            },
-            {
-              "id": "penggerak",
-              "en": "drive, propulsion"
-            }
-          ],
-          "answer": 0,
-          "key": "three-280-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kousou", "building", "climb-v"],
-          "trains": "hodo-no-koto-dewa-nai",
-          "meaning": {
-            "id": "Itu bukan hal besar sampai harus naik gedung tinggi.",
-            "en": "It is not worth going up the high-rise building for."
-          },
-          "tokens": ["こうそう", "建物", "へ", "登る", "ほどのことではありません"],
-          "distractors": ["試作"],
-          "key": "three-285-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sekkei"],
-          "jp": "設計",
-          "choices": [
-            {
-              "id": "rancangan, desain",
-              "en": "design"
-            },
-            {
-              "id": "modifikasi",
-              "en": "modification"
-            },
             {
               "id": "purwarupa",
               "en": "prototype"
+            },
+            {
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
+            },
+            {
+              "id": "pengkabelan",
+              "en": "wiring"
             }
           ],
           "answer": 0,
-          "key": "three-298-l03"
+          "key": "three-262-l03"
         },
         {
           "kind": "drill",
@@ -1773,20 +1864,30 @@
             "静か",
             "なだけましです"
           ],
-          "distractors": ["装置"],
-          "key": "three-286-l06"
+          "distractors": ["組み立て"],
+          "key": "three-268-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["keishou"],
-          "meaning": {
-            "id": "pewarisan",
-            "en": "inheritance, succession"
-          },
-          "choices": ["継承", "改造", "試作"],
+          "type": "L03",
+          "words": ["kaizou"],
+          "jp": "改造",
+          "choices": [
+            {
+              "id": "modifikasi",
+              "en": "modification"
+            },
+            {
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
+            },
+            {
+              "id": "pengukuran",
+              "en": "measurement"
+            }
+          ],
           "answer": 0,
-          "key": "three-299-l04"
+          "key": "three-281-l03"
         },
         {
           "kind": "drill",
@@ -1799,29 +1900,19 @@
           },
           "tokens": ["しにせ", "の", "値段", "は", "心配", "するほどのことではありません"],
           "distractors": ["黒板"],
-          "key": "three-287-l06"
+          "key": "three-269-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["kihon"],
-          "jp": "基本",
-          "choices": [
-            {
-              "id": "dasar, pokok",
-              "en": "foundation, basics"
-            },
-            {
-              "id": "modifikasi",
-              "en": "modification"
-            },
-            {
-              "id": "purwarupa",
-              "en": "prototype"
-            }
-          ],
+          "type": "L04",
+          "words": ["orimono"],
+          "meaning": {
+            "id": "kain tenun",
+            "en": "woven fabric, textile"
+          },
+          "choices": ["おりもの", "加工", "試作"],
           "answer": 0,
-          "key": "three-300-l02"
+          "key": "three-282-l04"
         },
         {
           "kind": "drill",
@@ -1829,102 +1920,137 @@
           "words": ["other", "yotei", "mazu", "asakusa", "go-masu"],
           "trains": "wa-sateoki",
           "meaning": {
-            "id": "Kesampingkan jadwal lain dulu, ayo ke Asakusa.",
+            "id": "Kesampingkan jadwal lain dulu, saya pergi ke Asakusa terlebih dahulu.",
             "en": "Other plans aside, I will head to Asakusa first."
           },
           "tokens": ["他", "の", "予定", "はさておき、", "まず", "あさくさ", "へ", "行きます"],
-          "distractors": ["測定"],
-          "key": "three-288-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["meishou"],
-          "meaning": {
-            "id": "maestro pengrajin",
-            "en": "master craftsman"
-          },
-          "choices": ["名匠", "改造", "部品"],
-          "answer": 0,
-          "key": "three-303-l04"
+          "distractors": ["回路"],
+          "key": "three-270-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["akihabara"],
-          "jp": "秋葉原",
+          "words": ["sochi"],
+          "jp": "装置",
           "choices": [
             {
-              "id": "Akihabara",
-              "en": "Akihabara"
+              "id": "perangkat, alat",
+              "en": "device, apparatus"
             },
             {
-              "id": "modifikasi",
-              "en": "modification"
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
             },
             {
-              "id": "papan tulis",
-              "en": "blackboard"
+              "id": "pengukuran",
+              "en": "measurement"
             }
           ],
           "answer": 0,
-          "key": "three-304-l02"
+          "key": "three-283-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["lunch", "ueno", "bijutsukan", "go-masu"],
+          "trains": "wa-sateoki",
+          "meaning": {
+            "id": "Kesampingkan makan siang dulu, saya pergi ke museum seni Ueno.",
+            "en": "Lunch aside, I am heading to the Ueno museum."
+          },
+          "tokens": ["昼ご飯", "はさておき、", "上野", "の", "美術館", "へ", "行きます"],
+          "distractors": ["電子"],
+          "key": "three-271-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kihon"],
-          "jp": "基本",
+          "words": ["kakou"],
+          "jp": "加工",
           "choices": [
             {
-              "id": "dasar, pokok",
-              "en": "foundation, basics"
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
             },
             {
-              "id": "modifikasi",
-              "en": "modification"
+              "id": "pengkabelan",
+              "en": "wiring"
             },
             {
-              "id": "purwarupa",
-              "en": "prototype"
+              "id": "perangkat, alat",
+              "en": "device, apparatus"
             }
           ],
           "answer": 0,
-          "key": "three-302-l03"
+          "key": "three-285-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tanren"],
+          "words": ["senshoku"],
           "meaning": {
-            "id": "penempaan diri",
-            "en": "rigorous training"
+            "id": "pewarnaan kain",
+            "en": "dyeing"
           },
-          "choices": ["鍛錬", "改造", "試作"],
+          "choices": ["せんしょく", "加工", "試作"],
           "answer": 0,
-          "key": "three-307-l04"
+          "key": "three-286-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["koubou"],
-          "jp": "こうぼう",
+          "words": ["tenken"],
+          "jp": "点検",
           "choices": [
             {
-              "id": "bengkel seni",
-              "en": "workshop, studio"
+              "id": "pemeriksaan berkala",
+              "en": "inspection, checkup"
             },
             {
-              "id": "modifikasi",
-              "en": "modification"
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
             },
             {
-              "id": "komponen, suku cadang",
-              "en": "parts, components"
+              "id": "pengukuran",
+              "en": "measurement"
             }
           ],
           "answer": 0,
-          "key": "three-308-l02"
+          "key": "three-287-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["washi"],
+          "jp": "和紙",
+          "choices": [
+            {
+              "id": "kertas Jepang",
+              "en": "Japanese paper"
+            },
+            {
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
+            },
+            {
+              "id": "pemeriksaan berkala",
+              "en": "inspection, checkup"
+            }
+          ],
+          "answer": 0,
+          "key": "three-289-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["seimitsu"],
+          "meaning": {
+            "id": "presisi tinggi",
+            "en": "precision"
+          },
+          "choices": ["精密", "加工", "装置"],
+          "answer": 0,
+          "key": "three-290-l04"
         }
       ],
       "sessions": [
@@ -1943,14 +2069,14 @@
           "exercises": [
             "s3-carrier-板",
             "s3-match-1-2",
-            "three-229-l02",
-            "three-244-l04",
+            "three-212-l02",
+            "three-227-l04",
             "s3-write-a",
             "s3-carrier-駆",
-            "three-227-l06",
+            "three-210-l06",
             "s3-carrier-密",
             "s3-write-b",
-            "three-230-l06"
+            "three-213-l06"
           ]
         },
         {
@@ -1964,34 +2090,34 @@
           ],
           "exercises": [
             "s3-carrier-測",
-            "three-260-l04",
-            "three-282-l02",
+            "three-243-l04",
+            "three-264-l02",
             "s3-carrier-設",
-            "three-247-l06",
-            "three-262-l04",
-            "three-248-l06j",
-            "three-283-l02j",
-            "three-249-l06",
-            "three-264-l04",
-            "three-250-l06j",
-            "three-280-l03"
+            "three-230-l06",
+            "three-245-l04",
+            "three-231-l06",
+            "three-265-l02j",
+            "three-232-l06",
+            "three-247-l04",
+            "three-233-l06",
+            "three-262-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-285-l06",
-            "three-298-l03",
-            "three-286-l06",
-            "three-299-l04",
-            "three-287-l06",
-            "three-300-l02",
-            "three-288-l06",
-            "three-303-l04",
-            "three-304-l02",
-            "three-302-l03",
-            "three-307-l04",
-            "three-308-l02"
+            "three-268-l06",
+            "three-281-l03",
+            "three-269-l06",
+            "three-282-l04",
+            "three-270-l06",
+            "three-283-l02",
+            "three-271-l06",
+            "three-285-l03",
+            "three-286-l04",
+            "three-287-l02",
+            "three-289-l03",
+            "three-290-l04"
           ]
         }
       ]
@@ -2022,7 +2148,7 @@
           "target": "ni-wa-oyobanai",
           "prompt": {
             "id": "Katakan: rancangan saya masih tak sebanding dengan teknik maestro.",
-            "en": "Say: my design is no match for the master craftsman skill."
+            "en": "Say: my design is no match for the master craftsman's skill."
           },
           "accept": [
             "^(?:わたし|ぼく|僕|私)の(?:せっけい|設計)は(?:めいしょう|名匠)の(?:ぎじゅつ|技術)にはおよびません$"
@@ -2059,81 +2185,103 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["sochi", "kaizou", "shisaku"]
+          "words": ["tenken", "haisen", "kakou"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["lunch", "ueno", "bijutsukan", "go-masu"],
-          "trains": "wa-sateoki",
+          "words": ["tokyo", "japan", "shuto"],
+          "trains": "dake-no-koto-wa-aru",
           "meaning": {
-            "id": "Kesampingkan makan siang dulu, aku ke museum Ueno.",
-            "en": "Lunch aside, I am heading to the Ueno museum."
+            "id": "Tokyo memang sepadan dengan namanya sebagai ibu kota Jepang.",
+            "en": "Tokyo truly lives up to being Japan's capital city."
           },
-          "tokens": ["昼ご飯", "はさておき、", "上野", "の", "美術館", "へ", "行きます"],
-          "distractors": ["試作"],
-          "key": "four-337-l06"
+          "tokens": ["東京", "は", "にほん", "の", "首都", "だけのことはあります"],
+          "distractors": ["黒板"],
+          "key": "four-319-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kougei"],
-          "jp": "工芸",
+          "words": ["haisen"],
+          "jp": "配線",
           "choices": [
             {
-              "id": "kerajinan tangan",
-              "en": "handicraft"
+              "id": "pengkabelan",
+              "en": "wiring"
             },
             {
-              "id": "modifikasi",
-              "en": "modification"
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
             },
             {
-              "id": "perangkat alat",
-              "en": "device, apparatus"
+              "id": "pengukuran",
+              "en": "measurement"
             }
           ],
           "answer": 0,
-          "key": "four-339-l02"
+          "key": "four-321-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ryuukou"],
+          "words": ["sekkei"],
           "meaning": {
-            "id": "tren mode",
-            "en": "trend, fashion"
+            "id": "rancangan, desain",
+            "en": "design"
           },
-          "choices": ["流行", "改造", "部品"],
+          "choices": ["設計", "加工", "点検"],
           "answer": 0,
-          "key": "four-357-l04"
+          "key": "four-339-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tokyo", "shuto", "town"],
+          "words": ["shibuya", "saisentan", "town"],
           "trains": "dake-no-koto-wa-aru",
           "meaning": {
-            "id": "Tokyo memang sepadan dengan namanya sebagai ibu kota.",
-            "en": "Tokyo truly lives up to being the capital city."
+            "id": "Shibuya memang sepadan sebagai kota paling mutakhir.",
+            "en": "Shibuya truly lives up to being a cutting-edge town."
           },
-          "tokens": ["東京", "は", "首都", "の", "町", "だけのことはあります"],
-          "distractors": ["部品"],
-          "key": "four-340-l06"
+          "tokens": ["しぶや", "は", "最先端", "の", "町", "だけのことはあります"],
+          "distractors": ["組み立て"],
+          "key": "four-322-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["keishou"],
-          "jp": "継承",
+          "words": ["washi"],
+          "jp": "和紙",
           "choices": [
             {
-              "id": "pewarisan",
-              "en": "inheritance, succession"
+              "id": "kertas Jepang",
+              "en": "Japanese paper"
             },
             {
-              "id": "modifikasi",
-              "en": "modification"
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
+            },
+            {
+              "id": "pemeriksaan berkala",
+              "en": "inspection, checkup"
+            }
+          ],
+          "answer": 0,
+          "key": "four-324-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["orimono"],
+          "jp": "おりもの",
+          "choices": [
+            {
+              "id": "kain tenun",
+              "en": "woven fabric, textile"
+            },
+            {
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
             },
             {
               "id": "purwarupa",
@@ -2141,154 +2289,76 @@
             }
           ],
           "answer": 0,
-          "key": "four-342-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["akihabara"],
-          "jp": "秋葉原",
-          "choices": [
-            {
-              "id": "Akihabara",
-              "en": "Akihabara"
-            },
-            {
-              "id": "modifikasi",
-              "en": "modification"
-            },
-            {
-              "id": "papan tulis",
-              "en": "blackboard"
-            }
-          ],
-          "answer": 0,
-          "key": "four-338-l03"
+          "key": "four-320-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shibuya", "sentan", "town"],
-          "trains": "dake-no-koto-wa-aru",
-          "meaning": {
-            "id": "Tokyo bagian Shibuya memang sepadan sebagai kota terdepan.",
-            "en": "The Shibuya area truly lives up to a cutting-edge town."
-          },
-          "tokens": ["しぶや", "は", "尖端", "の", "町", "だけのことはあります"],
-          "distractors": ["部品"],
-          "key": "four-360-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["junsui"],
-          "meaning": {
-            "id": "murni",
-            "en": "pure, genuine"
-          },
-          "choices": ["純粋", "改造", "装置"],
-          "answer": 0,
-          "key": "four-361-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["koubou"],
-          "jp": "こうぼう",
-          "choices": [
-            {
-              "id": "bengkel seni",
-              "en": "workshop, studio"
-            },
-            {
-              "id": "modifikasi",
-              "en": "modification"
-            },
-            {
-              "id": "komponen, suku cadang",
-              "en": "parts, components"
-            }
-          ],
-          "answer": 0,
-          "key": "four-383-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["meishou"],
-          "jp": "名匠",
-          "choices": [
-            {
-              "id": "maestro pengrajin",
-              "en": "master craftsman"
-            },
-            {
-              "id": "modifikasi",
-              "en": "modification"
-            },
-            {
-              "id": "komponen, suku cadang",
-              "en": "parts, components"
-            }
-          ],
-          "answer": 0,
-          "key": "four-385-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["price-n", "ueno", "yanagi", "watch-masu"],
+          "words": ["shopping", "ueno", "yanagi", "watch-masu"],
           "trains": "wa-sateoki",
           "meaning": {
-            "id": "Kesampingkan harga dulu, aku mau lihat pohon dedalu Ueno.",
-            "en": "Price aside, I will see the willows in Ueno."
+            "id": "Kesampingkan belanja dulu, saya melihat pohon dedalu Ueno.",
+            "en": "Shopping aside, I will look at the willows in Ueno."
           },
-          "tokens": ["値段", "はさておき、", "上野", "の", "柳", "を", "見ます"],
-          "distractors": ["試作"],
-          "key": "four-362-l06"
+          "tokens": ["買い物", "はさておき、", "上野", "の", "柳", "を", "見ます"],
+          "distractors": ["回路"],
+          "key": "four-342-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kousou"],
+          "words": ["kihon"],
           "meaning": {
-            "id": "pencakar langit",
-            "en": "high-rise"
+            "id": "dasar, pokok",
+            "en": "foundation, basics"
           },
-          "choices": ["こうそう", "改造", "黒板"],
+          "choices": ["基本", "加工", "点検"],
           "answer": 0,
-          "key": "four-363-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["buhin"],
-          "jp": "部品",
-          "choices": ["部品", "改造", "黒板"],
-          "answer": 0,
-          "key": "four-386-l02j"
+          "key": "four-343-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kougei"],
-          "jp": "工芸",
+          "words": ["senshoku"],
+          "jp": "せんしょく",
           "choices": [
             {
-              "id": "kerajinan tangan",
-              "en": "handicraft"
+              "id": "pewarnaan kain",
+              "en": "dyeing"
             },
             {
-              "id": "modifikasi",
-              "en": "modification"
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
             },
             {
-              "id": "perangkat alat",
-              "en": "device, apparatus"
+              "id": "purwarupa",
+              "en": "prototype"
             }
           ],
           "answer": 0,
-          "key": "four-388-l03"
+          "key": "four-365-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["orimono"],
+          "jp": "おりもの",
+          "choices": [
+            {
+              "id": "kain tenun",
+              "en": "woven fabric, textile"
+            },
+            {
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
+            },
+            {
+              "id": "purwarupa",
+              "en": "prototype"
+            }
+          ],
+          "answer": 0,
+          "key": "four-367-l02"
         },
         {
           "kind": "drill",
@@ -2300,56 +2370,90 @@
             "en": "The Ginza district truly lives up to its world fame."
           },
           "tokens": ["銀座", "は", "世界", "で", "有名", "なだけのことはあります"],
-          "distractors": ["測定"],
-          "key": "four-364-l06"
+          "distractors": ["回路"],
+          "key": "four-344-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["saishin"],
+          "words": ["akihabara"],
           "meaning": {
-            "id": "terbaru, mutakhir",
-            "en": "latest"
+            "id": "Akihabara",
+            "en": "Akihabara"
           },
-          "choices": ["最新", "改造", "部品"],
+          "choices": ["秋葉原", "加工", "装置"],
           "answer": 0,
-          "key": "four-365-l04"
+          "key": "four-345-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tanren"],
-          "jp": "鍛錬",
-          "choices": [
-            {
-              "id": "penempaan diri",
-              "en": "rigorous training"
-            },
-            {
-              "id": "modifikasi",
-              "en": "modification"
-            },
-            {
-              "id": "purwarupa",
-              "en": "prototype"
-            }
-          ],
+          "words": ["buhin"],
+          "jp": "部品",
+          "choices": ["部品", "加工", "装置"],
           "answer": 0,
-          "key": "four-390-l02"
+          "key": "four-368-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["keishou"],
-          "jp": "継承",
+          "words": ["seimitsu"],
+          "jp": "精密",
           "choices": [
             {
-              "id": "pewarisan",
-              "en": "inheritance, succession"
+              "id": "presisi tinggi",
+              "en": "precision"
             },
             {
-              "id": "modifikasi",
-              "en": "modification"
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
+            },
+            {
+              "id": "perangkat, alat",
+              "en": "device, apparatus"
+            }
+          ],
+          "answer": 0,
+          "key": "four-369-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sakamichi", "town", "road", "wide-a"],
+          "trains": "wo-nozoite",
+          "meaning": {
+            "id": "Kecuali jalan menanjaknya, jalan di kota ini lebar.",
+            "en": "Except for the sloped road, the roads in this town are wide."
+          },
+          "tokens": ["坂道", "をのぞいて、この", "町", "の", "道", "は", "広い", "です"],
+          "distractors": ["駆動"],
+          "key": "four-346-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["seigyo"],
+          "meaning": {
+            "id": "pengendalian, kontrol",
+            "en": "control"
+          },
+          "choices": ["制御", "加工", "試作"],
+          "answer": 0,
+          "key": "four-347-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["senshoku"],
+          "jp": "せんしょく",
+          "choices": [
+            {
+              "id": "pewarnaan kain",
+              "en": "dyeing"
+            },
+            {
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
             },
             {
               "id": "purwarupa",
@@ -2357,7 +2461,29 @@
             }
           ],
           "answer": 0,
-          "key": "four-392-l03"
+          "key": "four-371-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sekkei"],
+          "jp": "設計",
+          "choices": [
+            {
+              "id": "rancangan, desain",
+              "en": "design"
+            },
+            {
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
+            },
+            {
+              "id": "pemeriksaan berkala",
+              "en": "inspection, checkup"
+            }
+          ],
+          "answer": 0,
+          "key": "four-373-l03"
         }
       ],
       "sessions": [
@@ -2366,32 +2492,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-337-l06",
-            "four-339-l02",
+            "four-319-l06",
+            "four-321-l02",
             "s4-write-a",
-            "four-357-l04",
+            "four-339-l04",
             "s4-write-a2",
-            "four-340-l06",
-            "four-342-l02",
-            "four-338-l03",
+            "four-322-l06",
+            "four-324-l02",
+            "four-320-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-360-l06",
-            "four-361-l04",
-            "four-383-l03",
-            "four-385-l02",
-            "four-362-l06",
-            "four-363-l04",
-            "four-386-l02j",
-            "four-388-l03",
-            "four-364-l06",
-            "four-365-l04",
-            "four-390-l02",
-            "four-392-l03"
+            "four-342-l06",
+            "four-343-l04",
+            "four-365-l03",
+            "four-367-l02",
+            "four-344-l06",
+            "four-345-l04",
+            "four-368-l02j",
+            "four-369-l03",
+            "four-346-l06",
+            "four-347-l04",
+            "four-371-l02",
+            "four-373-l03"
           ]
         }
       ]
@@ -2435,83 +2561,14 @@
           "kind": "write",
           "target": "ni-wa-oyobanai",
           "prompt": {
-            "id": "Katakan: untuk modifikasi alat, tidak perlu sampai ke Akihabara.",
-            "en": "Say: there is no need to go to Akihabara to modify the device."
+            "id": "Katakan: kalau untuk modifikasi alat, tidak perlu sampai pergi ke Akihabara.",
+            "en": "Say: for modifying the device, there is no need to go to Akihabara."
           },
           "accept": [
-            "^(?:そうち|装置)の(?:かいぞう|改造)は(?:あきはばら|秋葉原)へ(?:いく|行く)にはおよびません$"
+            "^(?:そうち|装置)の(?:かいぞう|改造)なら(?:あきはばら|秋葉原)へ(?:いく|行く)にはおよびません$"
           ],
-          "example": "装置の改造は秋葉原へ行くにはおよびません",
+          "example": "装置の改造なら、秋葉原へ行くにはおよびません",
           "words": ["sochi", "kaizou", "akihabara", "go-v"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sakamichi", "road", "wide-a"],
-          "trains": "wo-nozoite",
-          "meaning": {
-            "id": "Kecuali jalan menanjak, jalan ini lebar.",
-            "en": "Except for the sloped road, this road is wide."
-          },
-          "tokens": ["坂道", "をのぞいて、この", "道", "は", "広い", "です"],
-          "distractors": ["駆動"],
-          "key": "palm-404-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["meishou"],
-          "jp": "名匠",
-          "choices": [
-            {
-              "id": "maestro pengrajin",
-              "en": "master craftsman"
-            },
-            {
-              "id": "modifikasi",
-              "en": "modification"
-            },
-            {
-              "id": "komponen, suku cadang",
-              "en": "parts, components"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-414-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shinise"],
-          "meaning": {
-            "id": "toko legendaris",
-            "en": "long-established shop"
-          },
-          "choices": ["しにせ", "改造", "部品"],
-          "answer": 0,
-          "key": "palm-415-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ryuukou"],
-          "jp": "流行",
-          "choices": [
-            {
-              "id": "tren mode",
-              "en": "trend, fashion"
-            },
-            {
-              "id": "modifikasi",
-              "en": "modification"
-            },
-            {
-              "id": "komponen, suku cadang",
-              "en": "parts, components"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-416-l02"
         },
         {
           "kind": "drill",
@@ -2523,51 +2580,64 @@
             "en": "Except for the small hill, this park is quiet."
           },
           "tokens": ["丘", "をのぞいて、この", "公園", "は", "静か", "です"],
-          "distractors": ["測定"],
-          "key": "palm-405-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kokuban"],
-          "jp": "黒板",
-          "choices": ["黒板", "改造", "部品"],
-          "answer": 0,
-          "key": "palm-417-l02j"
+          "distractors": ["回路"],
+          "key": "palm-386-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tanren"],
-          "jp": "鍛錬",
+          "words": ["kihon"],
+          "jp": "基本",
           "choices": [
             {
-              "id": "penempaan diri",
-              "en": "rigorous training"
+              "id": "dasar, pokok",
+              "en": "foundation, basics"
             },
             {
-              "id": "modifikasi",
-              "en": "modification"
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
             },
             {
-              "id": "purwarupa",
-              "en": "prototype"
+              "id": "pemeriksaan berkala",
+              "en": "inspection, checkup"
             }
           ],
           "answer": 0,
-          "key": "palm-418-l03"
+          "key": "palm-395-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ueno"],
+          "words": ["kouzou"],
           "meaning": {
-            "id": "Ueno",
-            "en": "Ueno"
+            "id": "struktur, susunan",
+            "en": "structure"
           },
-          "choices": ["上野", "改造", "試作"],
+          "choices": ["構造", "加工", "試作"],
           "answer": 0,
-          "key": "palm-419-l04"
+          "key": "palm-396-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["seimitsu"],
+          "jp": "精密",
+          "choices": [
+            {
+              "id": "presisi tinggi",
+              "en": "precision"
+            },
+            {
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
+            },
+            {
+              "id": "perangkat, alat",
+              "en": "device, apparatus"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-397-l02"
         },
         {
           "kind": "drill",
@@ -2575,12 +2645,68 @@
           "words": ["price-n", "sakurairo", "clothes", "like-na"],
           "trains": "wa-betsu-toshite",
           "meaning": {
-            "id": "Terlepas dari harga, aku suka baju warna sakura.",
+            "id": "Terlepas dari harganya, saya suka baju warna merah muda sakura.",
             "en": "Price aside, I like the cherry-pink clothes."
           },
           "tokens": ["値段", "はべつとして、", "桜色", "の", "服", "が", "好き", "です"],
           "distractors": ["黒板"],
-          "key": "palm-406-l06"
+          "key": "palm-387-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kokuban"],
+          "jp": "黒板",
+          "choices": ["黒板", "加工", "装置"],
+          "answer": 0,
+          "key": "palm-398-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["akihabara"],
+          "jp": "秋葉原",
+          "choices": [
+            {
+              "id": "Akihabara",
+              "en": "Akihabara"
+            },
+            {
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
+            },
+            {
+              "id": "perangkat, alat",
+              "en": "device, apparatus"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-399-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["fukyuu"],
+          "meaning": {
+            "id": "penyebaran luas",
+            "en": "widespread use, diffusion"
+          },
+          "choices": ["ふきゅう", "加工", "試作"],
+          "answer": 0,
+          "key": "palm-400-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["basho", "matsubayashi", "park", "quiet"],
+          "trains": "wa-betsu-toshite",
+          "meaning": {
+            "id": "Terlepas dari lokasinya, taman hutan pinus itu sangat tenang.",
+            "en": "Location aside, the pine grove park is very quiet."
+          },
+          "tokens": ["場所", "はべつとして、", "松林", "の", "公園", "はとても", "静か", "です"],
+          "distractors": ["駆動"],
+          "key": "palm-388-l06"
         }
       ],
       "sessions": [
@@ -2588,17 +2714,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-404-l06",
-            "palm-414-l03",
-            "palm-415-l04",
-            "palm-416-l02",
+            "palm-386-l06",
+            "palm-395-l03",
+            "palm-396-l04",
+            "palm-397-l02",
             "palm-write-b",
-            "palm-405-l06",
-            "palm-417-l02j",
-            "palm-418-l03",
+            "palm-387-l06",
+            "palm-398-l02j",
+            "palm-399-l03",
             "palm-write-b2",
-            "palm-419-l04",
-            "palm-406-l06"
+            "palm-400-l04",
+            "palm-388-l06"
           ]
         }
       ]
@@ -2616,27 +2742,27 @@
           "kind": "write",
           "target": "you-ni-mo-nai",
           "prompt": {
-            "id": "Katakan: papan tulisnya kecil, mau menjelaskan komponen pun tak bisa.",
-            "en": "Say: the blackboard is small, so I cannot explain parts at all."
+            "id": "Katakan: papan tulisnya kecil, mau menggambar semua komponen pun tidak bisa.",
+            "en": "Say: the blackboard is small, so I cannot draw all the parts even if I try."
           },
           "accept": [
-            "^(?:こくばん|黒板)が(?:ちいさい|小さい)ので(?:ぶひん|部品)の(?:せつめい|説明)をしようにもできません$"
+            "^(?:こくばん|黒板)が(?:ちいさい|小さい)ので(?:ぜんぶ|全部)の(?:ぶひん|部品)をかこうにもかけません$"
           ],
-          "example": "黒板が小さいので、部品の説明をしようにもできません",
-          "words": ["kokuban", "small", "buhin", "setsumei"]
+          "example": "黒板が小さいので、全部の部品をかこうにもかけません",
+          "words": ["kokuban", "small", "all-n", "buhin"]
         },
         {
           "key": "rev-write-b",
           "kind": "write",
           "target": "ni-wa-oyobanai",
           "prompt": {
-            "id": "Katakan: untuk modifikasi alat, tidak perlu sampai ke Akihabara.",
-            "en": "Say: there is no need to go to Akihabara to modify the device."
+            "id": "Katakan: kalau untuk modifikasi alat, tidak perlu sampai pergi ke Akihabara.",
+            "en": "Say: for modifying the device, there is no need to go to Akihabara."
           },
           "accept": [
-            "^(?:そうち|装置)の(?:かいぞう|改造)は(?:あきはばら|秋葉原)へ(?:いく|行く)にはおよびません$"
+            "^(?:そうち|装置)の(?:かいぞう|改造)なら(?:あきはばら|秋葉原)へ(?:いく|行く)にはおよびません$"
           ],
-          "example": "装置の改造は秋葉原へ行くにはおよびません",
+          "example": "装置の改造なら、秋葉原へ行くにはおよびません",
           "words": ["sochi", "kaizou", "akihabara", "go-v"]
         },
         {
@@ -2657,7 +2783,7 @@
           "target": "ni-wa-oyobanai",
           "prompt": {
             "id": "Katakan: rancangan saya masih tak sebanding dengan teknik maestro.",
-            "en": "Say: my design is no match for the master craftsman skill."
+            "en": "Say: my design is no match for the master craftsman's skill."
           },
           "accept": [
             "^(?:わたし|ぼく|僕|私)の(?:せっけい|設計)は(?:めいしょう|名匠)の(?:ぎじゅつ|技術)にはおよびません$"
@@ -2668,140 +2794,133 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["kokuban", "kudou", "buhin", "sokutei"]
+          "words": ["kokuban", "kudou", "buhin", "kairo"]
         },
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["sochi", "kaizou", "shisaku"]
+          "words": ["denshi", "kumitate", "sokutei", "sochi"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["kaizou", "shisaku", "tenken", "haisen", "kakou"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["asakusa"],
+          "words": ["koubou"],
           "meaning": {
-            "id": "Asakusa",
-            "en": "Asakusa"
+            "id": "bengkel seni",
+            "en": "workshop, studio"
           },
-          "choices": ["あさくさ", "改造", "測定"],
+          "choices": ["こうぼう", "加工", "試作"],
           "answer": 0,
-          "key": "review-440-l04"
+          "key": "review-422-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["junsui"],
-          "jp": "純粋",
+          "words": ["sekkei"],
+          "jp": "設計",
           "choices": [
             {
-              "id": "murni",
-              "en": "pure, genuine"
+              "id": "rancangan, desain",
+              "en": "design"
             },
             {
-              "id": "modifikasi",
-              "en": "modification"
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
             },
             {
-              "id": "perangkat alat",
-              "en": "device, apparatus"
+              "id": "pemeriksaan berkala",
+              "en": "inspection, checkup"
             }
           ],
           "answer": 0,
-          "key": "review-442-l02"
+          "key": "review-424-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hours-time", "matsubayashi", "park", "go-masu"],
-          "trains": "wa-betsu-toshite",
-          "meaning": {
-            "id": "Terlepas dari waktu, aku pergi ke taman hutan pinus.",
-            "en": "Time aside, I will go to the pine grove park."
-          },
-          "tokens": ["時間", "はべつとして、", "松林", "の", "公園", "へ", "行きます"],
-          "distractors": ["駆動"],
-          "key": "review-447-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yanagi"],
-          "meaning": {
-            "id": "pohon dedalu",
-            "en": "willow tree"
-          },
-          "choices": ["柳", "改造", "装置"],
-          "answer": 0,
-          "key": "review-444-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kousou"],
-          "jp": "こうそう",
-          "choices": [
-            {
-              "id": "pencakar langit",
-              "en": "high-rise"
-            },
-            {
-              "id": "modifikasi",
-              "en": "modification"
-            },
-            {
-              "id": "papan tulis",
-              "en": "blackboard"
-            }
-          ],
-          "answer": 0,
-          "key": "review-446-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tani", "tokyo", "road", "convenient"],
+          "words": ["oodoori", "town", "road", "narrow-a"],
           "trains": "wo-nozoite",
           "meaning": {
-            "id": "Kecuali lembahnya, jalan Tokyo itu praktis.",
-            "en": "Except for the valley, Tokyo roads are handy."
+            "id": "Kecuali jalan raya utamanya, jalan di kota ini sempit.",
+            "en": "Except for the main street, the roads in this town are narrow."
           },
-          "tokens": ["谷", "をのぞいて、", "東京", "の", "道", "は", "便利", "です"],
-          "distractors": ["部品"],
-          "key": "review-451-l06"
+          "tokens": ["大通り", "をのぞいて、この", "町", "の", "道", "は", "せまい", "です"],
+          "distractors": ["駆動"],
+          "key": "review-429-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kougei"],
+          "meaning": {
+            "id": "kerajinan tangan",
+            "en": "handicraft"
+          },
+          "choices": ["工芸", "加工", "配線"],
+          "answer": 0,
+          "key": "review-426-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kihon"],
+          "jp": "基本",
+          "choices": [
+            {
+              "id": "dasar, pokok",
+              "en": "foundation, basics"
+            },
+            {
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
+            },
+            {
+              "id": "pemeriksaan berkala",
+              "en": "inspection, checkup"
+            }
+          ],
+          "answer": 0,
+          "key": "review-428-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["aji", "ume", "color", "pretty"],
+          "trains": "wa-betsu-toshite",
+          "meaning": {
+            "id": "Terlepas dari rasanya, warna buah prem sangat cantik.",
+            "en": "Taste aside, the color of plums is very pretty."
+          },
+          "tokens": ["味", "はべつとして、", "梅", "の", "色", "はとても", "きれい", "です"],
+          "distractors": ["駆動"],
+          "key": "review-433-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ryuukou"],
-          "jp": "流行",
+          "words": ["seigyo"],
+          "jp": "制御",
           "choices": [
             {
-              "id": "tren mode",
-              "en": "trend, fashion"
+              "id": "pengendalian, kontrol",
+              "en": "control"
             },
             {
-              "id": "modifikasi",
-              "en": "modification"
+              "id": "pengolahan, pemrosesan",
+              "en": "processing, machining"
             },
             {
-              "id": "komponen, suku cadang",
-              "en": "parts, components"
+              "id": "purwarupa",
+              "en": "prototype"
             }
           ],
           "answer": 0,
-          "key": "review-441-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shuto"],
-          "meaning": {
-            "id": "ibu kota",
-            "en": "capital city"
-          },
-          "choices": ["首都", "改造", "黒板"],
-          "answer": 0,
-          "key": "review-448-l04"
+          "key": "review-423-l03"
         }
       ],
       "sessions": [
@@ -2810,18 +2929,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-440-l04",
-            "review-442-l02",
-            "review-447-l06",
+            "review-422-l04",
+            "review-424-l02",
+            "review-429-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-444-l04",
-            "review-446-l02",
+            "review-426-l04",
+            "review-428-l02",
             "rev-write-a2",
-            "review-451-l06",
+            "review-433-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-441-l03",
-            "review-448-l04"
+            "review-423-l03"
           ]
         }
       ]

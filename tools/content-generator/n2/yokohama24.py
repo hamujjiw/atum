@@ -32,20 +32,20 @@ TITLES = [
     ('Gudang Bata Merah', 'Red Brick Warehouse'),
     ('Pameran seni teluk', 'Bay art exhibition'),
     ('Kantor & bisnis', 'Office & business'),
-    ('Perdebatan pasar', 'Market debate'),
-    ('Proyek & kerja tim', 'Projects & teamwork'),
-    ('Tantangan & prestasi', 'Challenge & results'),
-    ('Uang & ekonomi', 'Money & economy'),
-    ('Pesan di balik angka', 'Meaning behind numbers'),
-    ('Taman Yamashita', 'Yamashita Park'),
-    ('Angin laut & pantai', 'Sea breeze & beach'),
-    ('Siaga cuaca teluk', 'Bay weather alert'),
-    ('Harapan yang tulus', 'Sincere hopes'),
-    ('Sejarah pelabuhan', 'Port history'),
-    ('Gaya hidup modern', 'Modern lifestyle'),
-    ('Rapat & negosiasi', 'Meetings & negotiation'),
-    ('Jalur kereta teluk', 'Bay rail lines'),
-    ('Layanan pelanggan', 'Customer service'),
+    ('Proyek & kerja tim', 'Projects & teamwork'),          # paw-175: ni-motozuite, ni-kakete-wa (s5)
+    ('Prestasi & mata uang', 'Results & currency'),         # paw-176: ni-shite, to-iu-mono-da (s5+s6)
+    ('Uang & ekonomi', 'Money & economy'),                  # paw-177: to-iu-mono-dewa-nai, mono-ga-aru (s6)
+    ('Taman Yamashita & pantai', 'Yamashita Park & beach'), # paw-178: mono-nara, mono-wo (s7)
+    ('Pesisir & cuaca badai', 'Coast & storm weather'),     # paw-179: koto-wa-koto-da-ga, te-naranai (s7+s8)
+    ('Siaga bencana & harapan', 'Disaster safety & hope'),  # paw-180: te-yamanai, ni-taenai (s8)
+    ('Sejarah pelabuhan', 'Port history'),                  # paw-181: sue-ni, ageku (s9)
+    ('Warisan & gaya hidup', 'Heritage & lifestyle'),       # paw-182: no-amari, kiri (s9+s10)
+    ('Gaya hidup modern', 'Modern lifestyle'),              # paw-183: koto-naku, zu-ni-wa-okanai (s10)
+    ('Rapat & negosiasi', 'Meetings & negotiation'),        # paw-184: zaru-wo-enai, uru-enai (s11)
+    ('Usulan & jalur kereta', 'Proposals & rail lines'),    # paw-185: nomi-narazu, wo-kawakiri-ni (s11+s12)
+    ('Jalur kereta teluk', 'Bay rail lines'),               # paw-186: ni-hoka-naranai, ni-kagitta-koto-dewa-nai (s12)
+    ('Layanan pelanggan', 'Customer service'),              # paw-187: to-areba, to-suru-to (s13)
+    ('Layanan & kabar baru', 'Service & latest news'),      # paw-188: ni-seyo, to-no-koto-da (s13+s14)
     ('Media & berita kota', 'Media & city news'),
     ('Festival pelabuhan', 'Harbor festival'),
     ('Kenangan Yokohama', 'Memories of Yokohama'),

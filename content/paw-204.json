@@ -34,10 +34,46 @@
       "spellings": ["温暖化"]
     },
     {
+      "key": "haikibutsu",
+      "jp": "はいきぶつ",
+      "meaning": {
+        "id": "limbah, sampah buangan",
+        "en": "waste material"
+      },
+      "spellings": ["廃棄物"]
+    },
+    {
+      "key": "toboshii",
+      "jp": "とぼしい",
+      "meaning": {
+        "id": "serba kurang, minim",
+        "en": "scarce, meager"
+      },
+      "spellings": ["乏しい"]
+    },
+    {
+      "key": "yasei",
+      "jp": "やせい",
+      "meaning": {
+        "id": "liar, alami",
+        "en": "wild"
+      },
+      "spellings": ["野生"]
+    },
+    {
+      "key": "sakugen",
+      "jp": "さくげん",
+      "meaning": {
+        "id": "pengurangan, pemangkasan",
+        "en": "reduction, cutback"
+      },
+      "spellings": ["削減"]
+    },
+    {
       "key": "sakujo",
       "jp": "さくじょ",
       "meaning": {
-        "id": "penghapusan data",
+        "id": "penghapusan",
         "en": "deletion, removal"
       },
       "spellings": ["削除"]
@@ -68,6 +104,24 @@
         "en": "plants"
       },
       "spellings": ["植物"]
+    },
+    {
+      "key": "kaishuu",
+      "jp": "かいしゅう",
+      "meaning": {
+        "id": "pengumpulan kembali",
+        "en": "collection, recovery"
+      },
+      "spellings": ["回収"]
+    },
+    {
+      "key": "shokubutsuen",
+      "jp": "しょくぶつえん",
+      "meaning": {
+        "id": "kebun raya",
+        "en": "botanical garden"
+      },
+      "spellings": ["植物園"]
     }
   ],
   "carriers": [
@@ -130,14 +184,17 @@
           "words": ["saisei", "ondanka"]
         },
         {
-          "words": ["haiki"]
+          "words": ["haiki", "haikibutsu", "toboshii"]
+        },
+        {
+          "words": ["yasei", "sakugen"]
         },
         {
           "pattern": "yue-ni",
           "title": "Nゆえに",
           "body": {
-            "id": "Pemanasan: 温暖化[ゆえに]\nLimbah: 廃棄[ゆえに]",
-            "en": "Warming: 温暖化[ゆえに]\nWaste: 廃棄[ゆえに]"
+            "id": "Pemanasan: 温暖化[ゆえに]\nMasalah limbah: 廃棄の問題[ゆえに]",
+            "en": "Warming: 温暖化[ゆえに]\nWaste issue: 廃棄の問題[ゆえに]"
           },
           "examples": [
             {
@@ -151,11 +208,11 @@
             },
             {
               "pattern": "yue-ni",
-              "words": ["shigen", "hozen", "saisei", "gijutsu", "taisetsu"],
-              "jp": "資源の保全ゆえに、再生の技術が大切です",
+              "words": ["shigen", "fusoku", "saisei", "gijutsu", "taisetsu"],
+              "jp": "資源の不足ゆえに、再生の技術が大切です",
               "meaning": {
-                "id": "Oleh karena pelestarian sumber daya, daur ulang penting.",
-                "en": "For resource preservation, recycling technology matters."
+                "id": "Oleh karena kekurangan sumber daya, teknologi daur ulang menjadi penting.",
+                "en": "Due to the shortage of resources, recycling technology is important."
               }
             }
           ],
@@ -185,14 +242,14 @@
           "kind": "write",
           "target": "yue-ni",
           "prompt": {
-            "id": "Katakan: oleh karena pelestarian sumber daya, daur ulang penting.",
-            "en": "Say: for resource preservation, recycling technology matters."
+            "id": "Katakan: oleh karena kekurangan sumber daya, teknologi daur ulang menjadi penting.",
+            "en": "Say: due to the shortage of resources, recycling technology is important."
           },
           "accept": [
-            "^(?:しげん|資源)の(?:ほぜん|保全)ゆえに(?:さいせい|再生)の(?:ぎじゅつ|技術)が(?:たいせつ|大切)です$"
+            "^(?:しげん|資源)の(?:ふそく|不足)ゆえに(?:さいせい|再生)の(?:ぎじゅつ|技術)が(?:たいせつ|大切)です$"
           ],
-          "example": "資源の保全ゆえに、再生の技術が大切です",
-          "words": ["shigen", "hozen", "saisei", "gijutsu", "taisetsu"]
+          "example": "資源の不足ゆえに、再生の技術が大切です",
+          "words": ["shigen", "fusoku", "saisei", "gijutsu", "taisetsu"]
         },
         {
           "key": "s2-write-3",
@@ -211,7 +268,7 @@
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["saisei", "haiki", "ondanka"]
+          "words": ["saisei", "haiki", "ondanka", "haikibutsu"]
         },
         {
           "kind": "drill",
@@ -228,8 +285,8 @@
               "en": "global warming"
             },
             {
-              "id": "sistem aturan",
-              "en": "system, institution"
+              "id": "pelestarian",
+              "en": "preservation"
             }
           ],
           "answer": 0,
@@ -250,8 +307,8 @@
               "en": "recycling, regeneration"
             },
             {
-              "id": "sistem aturan",
-              "en": "system, institution"
+              "id": "pelestarian",
+              "en": "preservation"
             }
           ],
           "answer": 0,
@@ -265,14 +322,14 @@
             "id": "pelaksanaan",
             "en": "implementation"
           },
-          "choices": ["じっし", "おんだんか", "保全"],
+          "choices": ["じっし", "おんだんか", "自然"],
           "answer": 0,
           "key": "one-05-l04"
         },
         {
           "key": "one-06-l05",
           "kind": "match",
-          "words": ["saiban", "soshou", "bengo", "jisshi"]
+          "words": ["hanketsu", "shouko", "shougen", "jisshi"]
         },
         {
           "kind": "drill",
@@ -285,7 +342,7 @@
           },
           "before": "憲法から小さなきそく",
           "after": "、よく調べます",
-          "choices": ["にいたるまで", "ばかりに", "くせに"],
+          "choices": ["にいたるまで", "にかわって", "にくらべて"],
           "answer": 0,
           "key": "one-13-l09"
         },
@@ -304,8 +361,8 @@
               "en": "recycling, regeneration"
             },
             {
-              "id": "sistem aturan",
-              "en": "system, institution"
+              "id": "pelestarian",
+              "en": "preservation"
             }
           ],
           "answer": 0,
@@ -339,8 +396,8 @@
               "en": "global warming"
             },
             {
-              "id": "sistem aturan",
-              "en": "system, institution"
+              "id": "pelestarian",
+              "en": "preservation"
             }
           ],
           "answer": 0,
@@ -353,11 +410,11 @@
           "trains": "shidai-de",
           "meaning": {
             "id": "Tergantung usaha semua orang, lingkungan bisa jadi bersih.",
-            "en": "Depending on everyone effort, the environment gets clean."
+            "en": "Depending on everyone's effort, the environment becomes clean."
           },
           "before": "皆の努力",
           "after": "、環境はきれいになります",
-          "choices": ["しだいで", "ばかりに", "くせに"],
+          "choices": ["しだいで", "にかわって", "にくらべて"],
           "answer": 0,
           "key": "one-18-l09"
         },
@@ -372,12 +429,12 @@
               "en": "disposal"
             },
             {
-              "id": "pemanasan global",
-              "en": "global warming"
+              "id": "serba kurang, minim",
+              "en": "scarce, meager"
             },
             {
-              "id": "daur ulang, pemulihan",
-              "en": "recycling, regeneration"
+              "id": "limbah, sampah buangan",
+              "en": "waste material"
             }
           ],
           "answer": 0,
@@ -385,15 +442,47 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["saisei"],
-          "meaning": {
-            "id": "daur ulang, pemulihan",
-            "en": "recycling, regeneration"
-          },
-          "choices": ["再生", "廃棄", "循環"],
+          "type": "L02",
+          "words": ["haikibutsu"],
+          "jp": "廃棄物",
+          "choices": [
+            {
+              "id": "limbah, sampah buangan",
+              "en": "waste material"
+            },
+            {
+              "id": "serba kurang, minim",
+              "en": "scarce, meager"
+            },
+            {
+              "id": "ekosistem",
+              "en": "ecosystem"
+            }
+          ],
           "answer": 0,
-          "key": "one-44-l04"
+          "key": "one-30-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["toboshii"],
+          "jp": "とぼしい",
+          "choices": [
+            {
+              "id": "serba kurang, minim",
+              "en": "scarce, meager"
+            },
+            {
+              "id": "limbah, sampah buangan",
+              "en": "waste material"
+            },
+            {
+              "id": "pembuangan limbah",
+              "en": "disposal"
+            }
+          ],
+          "answer": 0,
+          "key": "one-31-l03"
         },
         {
           "kind": "drill",
@@ -405,23 +494,20 @@
             "en": "From the constitution down to minor rules, I check all."
           },
           "tokens": ["憲法", "から", "小さな", "きそく", "にいたるまで、よく", "調べます"],
-          "distractors": ["駆動"],
-          "key": "one-30-l06"
+          "distractors": ["廃棄物"],
+          "key": "one-33-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["ichinen", "tokyo", "kankoukyaku", "many-a"],
-          "trains": "wo-tsuujite",
+          "type": "L04",
+          "words": ["toboshii"],
           "meaning": {
-            "id": "Sepanjang satu tahun, Tokyo selalu ramai wisatawan.",
-            "en": "Throughout the whole year, Tokyo has many tourists."
+            "id": "serba kurang, minim",
+            "en": "scarce, meager"
           },
-          "before": "1年",
-          "after": "、東京は観光客が多いです",
-          "choices": ["をつうじて", "ばかりに", "くせに"],
+          "choices": ["とぼしい", "廃棄物", "廃棄"],
           "answer": 0,
-          "key": "one-43-l09"
+          "key": "one-32-l04"
         },
         {
           "kind": "drill",
@@ -435,38 +521,39 @@
           },
           "decoys": [
             {
-              "id": "komponen, suku cadang",
-              "en": "parts, components"
+              "id": "serba kurang, minim",
+              "en": "scarce, meager"
             }
           ],
-          "key": "one-31-l06j"
+          "key": "one-34-l06j"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["ryoushin", "child", "sentaku-choice", "worry-n"],
-          "trains": "ni-shitara",
+          "words": ["ichinen", "tokyo", "kankoukyaku", "many-a"],
+          "trains": "wo-tsuujite",
           "meaning": {
-            "id": "Bagi orang tua, pilihan anak selalu jadi bahan khawatir.",
-            "en": "From parents view, a child choice is a real worry."
+            "id": "Sepanjang satu tahun, Tokyo selalu ramai wisatawan.",
+            "en": "Throughout the whole year, Tokyo has many tourists."
           },
-          "before": "両親",
-          "after": "、子供の選択が心配です",
-          "choices": ["にしたら", "ばかりに", "くせに"],
+          "before": "1年",
+          "after": "、東京は観光客が多いです",
+          "choices": ["をつうじて", "にかわって", "にくらべて"],
           "answer": 0,
           "key": "one-46-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["saiban", "prep-n", "jisshi", "teinei", "do-mashita"],
+          "words": ["new", "seido", "prep-n", "jisshi", "teinei", "do-mashita"],
           "trains": "ni-itaru-made",
           "meaning": {
-            "id": "Dari persiapan sidang hingga pelaksanaan, dilakukan teliti.",
-            "en": "From trial prep to implementation, it was done carefully."
+            "id": "Dari persiapan hingga pelaksanaan sistem aturan baru, dilakukan dengan teliti.",
+            "en": "From preparation to implementation of the new system, it was done carefully."
           },
           "tokens": [
-            "裁判",
+            "新しい",
+            "制度",
             "の",
             "じゅんび",
             "から",
@@ -477,19 +564,68 @@
             "しました"
           ],
           "distractors": ["廃棄"],
-          "key": "one-32-l06"
+          "key": "one-35-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yasei"],
+          "jp": "野生",
+          "choices": [
+            {
+              "id": "liar, alami",
+              "en": "wild"
+            },
+            {
+              "id": "pengurangan, pemangkasan",
+              "en": "reduction, cutback"
+            },
+            {
+              "id": "serba kurang, minim",
+              "en": "scarce, meager"
+            }
+          ],
+          "answer": 0,
+          "key": "one-59-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sakugen"],
+          "jp": "さくげん",
+          "choices": [
+            {
+              "id": "pengurangan, pemangkasan",
+              "en": "reduction, cutback"
+            },
+            {
+              "id": "liar, alami",
+              "en": "wild"
+            },
+            {
+              "id": "serba kurang, minim",
+              "en": "scarce, meager"
+            }
+          ],
+          "answer": 0,
+          "key": "one-61-l02"
+        },
+        {
+          "key": "one-75-l05",
+          "kind": "match",
+          "words": ["ondanka", "haiki", "haikibutsu", "toboshii"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ondanka"],
+          "words": ["saisei"],
           "meaning": {
-            "id": "pemanasan global",
-            "en": "global warming"
+            "id": "daur ulang, pemulihan",
+            "en": "recycling, regeneration"
           },
-          "choices": ["おんだんか", "廃棄", "循環"],
+          "choices": ["再生", "さくげん", "おんだんか"],
           "answer": 0,
-          "key": "one-47-l04"
+          "key": "one-78-l04"
         },
         {
           "kind": "drill",
@@ -498,34 +634,11 @@
           "trains": "shidai-de",
           "meaning": {
             "id": "Tergantung usaha semua orang, lingkungan bisa jadi bersih.",
-            "en": "Depending on everyone effort, the environment gets clean."
+            "en": "Depending on everyone's effort, the environment becomes clean."
           },
           "tokens": ["皆", "の", "努力", "しだいで、", "環境", "は", "きれい", "に", "なります"],
-          "distractors": ["駆動"],
-          "key": "one-62-l06"
-        },
-        {
-          "key": "one-74-l05",
-          "kind": "match",
-          "words": ["saisei", "ondanka", "haiki", "jisshi"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shigen", "hozen", "saisei", "gijutsu", "taisetsu"],
-          "trains": "yue-ni",
-          "jp": "資源の保全ゆえに、再生の技術が大切です",
-          "meaning": {
-            "id": "Oleh karena pelestarian sumber daya, daur ulang penting.",
-            "en": "For resource preservation, recycling technology matters."
-          },
-          "decoys": [
-            {
-              "id": "pengukuran",
-              "en": "measurement"
-            }
-          ],
-          "key": "one-63-l06j"
+          "distractors": ["廃棄物"],
+          "key": "one-63-l06"
         },
         {
           "kind": "drill",
@@ -538,25 +651,55 @@
               "en": "implementation"
             },
             {
-              "id": "pembuangan limbah",
-              "en": "disposal"
+              "id": "pengurangan, pemangkasan",
+              "en": "reduction, cutback"
             },
             {
-              "id": "sumber daya",
-              "en": "resources"
+              "id": "pembuangan limbah",
+              "en": "disposal"
             }
           ],
           "answer": 0,
-          "key": "one-76-l03"
+          "key": "one-77-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["junkan", "seido", "tokyo", "town", "pretty"],
+          "words": ["shigen", "hozen", "mirai", "shizen", "kawarimasu"],
+          "trains": "shidai-de",
+          "jp": "資源の保全しだいで、未来の自然が変わります",
+          "meaning": {
+            "id": "Tergantung pelestarian sumber daya, alam masa depan berubah.",
+            "en": "Depending on resource preservation, future nature changes."
+          },
+          "decoys": [
+            {
+              "id": "pemanasan global",
+              "en": "global warming"
+            }
+          ],
+          "key": "one-64-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yasei"],
+          "meaning": {
+            "id": "liar, alami",
+            "en": "wild"
+          },
+          "choices": ["野生", "さくげん", "とぼしい"],
+          "answer": 0,
+          "key": "one-60-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["junkan", "seido", "tokyo", "kankyou", "ookiku", "kawarimasu"],
           "trains": "shidai-de",
           "meaning": {
-            "id": "Tergantung sistem daur, kota Tokyo menjadi lebih bersih.",
-            "en": "Depending on the cycle system, Tokyo becomes cleaner."
+            "id": "Tergantung sistem daurnya, lingkungan Tokyo berubah besar.",
+            "en": "Depending on the recycling system, Tokyo's environment changes."
           },
           "tokens": [
             "循環",
@@ -565,43 +708,48 @@
             "しだいで、",
             "東京",
             "の",
-            "町",
-            "は",
-            "きれい",
-            "になります"
+            "環境",
+            "が",
+            "大きく",
+            "変わります"
           ],
-          "distractors": ["廃棄"],
-          "key": "one-64-l06"
+          "distractors": ["廃棄物"],
+          "key": "one-65-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["haiki"],
+          "words": ["sakugen"],
           "meaning": {
-            "id": "pembuangan limbah",
-            "en": "disposal"
+            "id": "pengurangan, pemangkasan",
+            "en": "reduction, cutback"
           },
-          "choices": ["廃棄", "おんだんか", "再生"],
+          "choices": ["さくげん", "野生", "とぼしい"],
           "answer": 0,
-          "key": "one-77-l04"
+          "key": "one-62-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["prohibited", "rule-n", "hogo", "seido", "understand-masu"],
+          "words": ["prohibited", "rule-n", "hogo", "seido", "know-te-imasu"],
           "trains": "ni-itaru-made",
-          "jp": "禁止のルールから保護の制度にいたるまで分かります",
           "meaning": {
-            "id": "Dari aturan larangan hingga sistem perlindungan, saya paham.",
-            "en": "From ban rules to protection systems, I understand all."
+            "id": "Dari aturan larangan hingga sistem perlindungan, saya tahu secara rinci.",
+            "en": "From ban rules to protection systems, I know them in detail."
           },
-          "decoys": [
-            {
-              "id": "penggerak",
-              "en": "drive, propulsion"
-            }
+          "tokens": [
+            "禁止",
+            "の",
+            "ルール",
+            "から",
+            "保護",
+            "の",
+            "制度",
+            "にいたるまで、くわしく",
+            "知っています"
           ],
-          "key": "one-65-l06j"
+          "distractors": ["廃棄物"],
+          "key": "one-66-l06"
         },
         {
           "kind": "drill",
@@ -614,94 +762,16 @@
               "en": "implementation"
             },
             {
-              "id": "pembuangan limbah",
-              "en": "disposal"
-            },
-            {
-              "id": "sumber daya",
-              "en": "resources"
-            }
-          ],
-          "answer": 0,
-          "key": "one-78-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hogo"],
-          "jp": "保護",
-          "choices": [
-            {
-              "id": "perlindungan",
-              "en": "protection"
+              "id": "pengurangan, pemangkasan",
+              "en": "reduction, cutback"
             },
             {
               "id": "pembuangan limbah",
               "en": "disposal"
-            },
-            {
-              "id": "sumber daya",
-              "en": "resources"
             }
           ],
           "answer": 0,
-          "key": "one-81-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["seido"],
-          "meaning": {
-            "id": "sistem aturan",
-            "en": "system, institution"
-          },
-          "choices": ["制度", "廃棄", "資源"],
-          "answer": 0,
-          "key": "one-87-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["haiki"],
-          "jp": "廃棄",
-          "choices": [
-            {
-              "id": "pembuangan limbah",
-              "en": "disposal"
-            },
-            {
-              "id": "pemanasan global",
-              "en": "global warming"
-            },
-            {
-              "id": "daur ulang, pemulihan",
-              "en": "recycling, regeneration"
-            }
-          ],
-          "answer": 0,
-          "key": "one-83-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["junkan"],
-          "jp": "循環",
-          "choices": [
-            {
-              "id": "sirkulasi, daur",
-              "en": "circulation, cycle"
-            },
-            {
-              "id": "pembuangan limbah",
-              "en": "disposal"
-            },
-            {
-              "id": "pemanasan global",
-              "en": "global warming"
-            }
-          ],
-          "answer": 0,
-          "key": "one-90-l03"
+          "key": "one-79-l02"
         }
       ],
       "sessions": [
@@ -714,8 +784,8 @@
               "pattern": "yue-ni",
               "title": "Nゆえに",
               "body": {
-                "id": "Pemanasan: 温暖化[ゆえに]\nLimbah: 廃棄[ゆえに]",
-                "en": "Warming: 温暖化[ゆえに]\nWaste: 廃棄[ゆえに]"
+                "id": "Pemanasan: 温暖化[ゆえに]\nMasalah limbah: 廃棄の問題[ゆえに]",
+                "en": "Warming: 温暖化[ゆえに]\nWaste issue: 廃棄の問題[ゆえに]"
               },
               "examples": [
                 {
@@ -729,11 +799,11 @@
                 },
                 {
                   "pattern": "yue-ni",
-                  "words": ["shigen", "hozen", "saisei", "gijutsu", "taisetsu"],
-                  "jp": "資源の保全ゆえに、再生の技術が大切です",
+                  "words": ["shigen", "fusoku", "saisei", "gijutsu", "taisetsu"],
+                  "jp": "資源の不足ゆえに、再生の技術が大切です",
                   "meaning": {
-                    "id": "Oleh karena pelestarian sumber daya, daur ulang penting.",
-                    "en": "For resource preservation, recycling technology matters."
+                    "id": "Oleh karena kekurangan sumber daya, teknologi daur ulang menjadi penting.",
+                    "en": "Due to the shortage of resources, recycling technology is important."
                   }
                 }
               ],
@@ -760,37 +830,41 @@
         {
           "cards": [
             {
-              "words": ["haiki"]
+              "words": ["haiki", "haikibutsu", "toboshii"]
             }
           ],
           "exercises": [
             "one-29-l03",
+            "one-30-l02",
+            "one-31-l03",
             "s2-match-1",
-            "one-44-l04",
             "s2-write-3",
-            "one-30-l06",
-            "one-43-l09",
-            "one-31-l06j",
+            "one-33-l06",
+            "one-32-l04",
+            "one-34-l06j",
             "one-46-l09",
-            "one-32-l06",
-            "one-47-l04"
+            "one-35-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["yasei", "sakugen"]
+            }
+          ],
           "exercises": [
-            "one-62-l06",
-            "one-74-l05",
-            "one-63-l06j",
-            "one-76-l03",
-            "one-64-l06",
-            "one-77-l04",
-            "one-65-l06j",
-            "one-78-l02",
-            "one-81-l03",
-            "one-87-l04",
-            "one-83-l02",
-            "one-90-l03"
+            "one-59-l03",
+            "one-61-l02",
+            "one-75-l05",
+            "one-78-l04",
+            "one-63-l06",
+            "one-77-l03",
+            "one-64-l06j",
+            "one-60-l04",
+            "one-65-l06",
+            "one-62-l04",
+            "one-66-l06",
+            "one-79-l02"
           ]
         }
       ]
@@ -803,10 +877,13 @@
       },
       "cards": [
         {
-          "words": ["haishutsu", "setsuden"]
+          "words": ["haishutsu", "sakujo"]
         },
         {
-          "words": ["sakujo", "shokubutsu"]
+          "words": ["setsuden", "shokubutsu", "kaishuu"]
+        },
+        {
+          "words": ["shokubutsuen"]
         },
         {
           "pattern": "ni-kagiru",
@@ -827,11 +904,11 @@
             },
             {
               "pattern": "ni-kagiru",
-              "words": ["haishutsu", "every-day", "setsuden"],
-              "jp": "排出をへらすには、毎日の節電にかぎります",
+              "words": ["gomi", "haishutsu", "saisei"],
+              "jp": "ごみの排出をへらすには、再生にかぎります",
               "meaning": {
-                "id": "Untuk menekan emisi, paling mantap hemat listrik tiap hari.",
-                "en": "To cut emissions, nothing beats saving power daily."
+                "id": "Untuk mengurangi pembuangan sampah, paling mantap memang daur ulang.",
+                "en": "To reduce waste discharge, nothing beats recycling."
               }
             }
           ],
@@ -859,33 +936,31 @@
           "kind": "write",
           "target": "ni-kagiru",
           "prompt": {
-            "id": "Katakan: untuk menekan emisi, paling mantap hemat listrik tiap hari.",
-            "en": "Say: to cut emissions, nothing beats saving power daily."
+            "id": "Katakan: untuk mengurangi pembuangan sampah, paling mantap memang daur ulang.",
+            "en": "Say: to reduce waste discharge, nothing beats recycling."
           },
-          "accept": [
-            "^(?:はいしゅつ|排出)をへらすには(?:まいにち|毎日)の(?:せつでん|節電)にかぎります$"
-          ],
-          "example": "排出をへらすには、毎日の節電にかぎります",
-          "words": ["haishutsu", "every-day", "setsuden"]
+          "accept": ["^(?:ごみ)の(?:はいしゅつ|排出)をへらすには(?:さいせい|再生)にかぎります$"],
+          "example": "ごみの排出をへらすには、再生にかぎります",
+          "words": ["gomi", "haishutsu", "saisei"]
         },
         {
           "key": "s3-write-3",
           "kind": "write",
           "target": "ni-kagiru",
           "prompt": {
-            "id": "Katakan: saat lelah, paling mantap jalan santai di taman tumbuhan.",
-            "en": "Say: when tired, nothing beats walking in a plant park."
+            "id": "Katakan: saat lelah, paling mantap berjalan-jalan di kebun raya.",
+            "en": "Say: when tired, nothing beats walking in a botanical garden."
           },
           "accept": [
-            "^(?:つかれた|疲れた)(?:とき|時)は(?:しょくぶつ|植物)の(?:こうえん|公園)を(?:あるく|歩く)にかぎります$"
+            "^(?:つかれた|疲れた)(?:とき|時)は(?:しょくぶつえん|植物園)を(?:あるく|歩く)にかぎります$"
           ],
-          "example": "疲れた時は、しょくぶつの公園を歩くにかぎります",
-          "words": ["tsukareta", "toki", "shokubutsu", "park", "walk-v"]
+          "example": "疲れた時は、しょくぶつえんを歩くにかぎります",
+          "words": ["tsukareta", "toki", "shokubutsuen", "walk-v"]
         },
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["sakujo", "haishutsu", "setsuden", "shokubutsu"]
+          "words": ["sakujo", "haishutsu", "setsuden", "shokubutsu", "kaishuu", "shokubutsuen"]
         },
         {
           "kind": "drill",
@@ -898,67 +973,67 @@
               "en": "emission"
             },
             {
-              "id": "hemat listrik",
-              "en": "power saving"
+              "id": "penghapusan",
+              "en": "deletion, removal"
             },
             {
-              "id": "sumber daya",
-              "en": "resources"
+              "id": "pembuangan limbah",
+              "en": "disposal"
             }
           ],
           "answer": 0,
-          "key": "two-118-l03"
+          "key": "two-107-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["setsuden"],
-          "jp": "節電",
+          "words": ["sakujo"],
+          "jp": "さくじょ",
           "choices": [
             {
-              "id": "hemat listrik",
-              "en": "power saving"
+              "id": "penghapusan",
+              "en": "deletion, removal"
             },
             {
               "id": "emisi, pembuangan",
               "en": "emission"
             },
             {
-              "id": "alam",
-              "en": "nature"
+              "id": "pembuangan limbah",
+              "en": "disposal"
             }
           ],
           "answer": 0,
-          "key": "two-120-l02"
+          "key": "two-109-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hogo"],
+          "words": ["ondanka"],
           "meaning": {
-            "id": "perlindungan",
-            "en": "protection"
+            "id": "pemanasan global",
+            "en": "global warming"
           },
-          "choices": ["保護", "節電", "再生"],
+          "choices": ["おんだんか", "さくじょ", "廃棄物"],
           "answer": 0,
-          "key": "two-122-l04"
+          "key": "two-111-l04"
         },
         {
-          "key": "two-123-l05",
+          "key": "two-112-l05",
           "kind": "match",
-          "words": ["saisei", "ondanka", "haiki", "haishutsu"]
+          "words": ["toboshii", "yasei", "sakugen", "haishutsu"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["setsuden"],
+          "words": ["sakujo"],
           "meaning": {
-            "id": "hemat listrik",
-            "en": "power saving"
+            "id": "penghapusan",
+            "en": "deletion, removal"
           },
-          "choices": ["節電", "排出", "自然"],
+          "choices": ["さくじょ", "排出", "廃棄"],
           "answer": 0,
-          "key": "two-121-l04"
+          "key": "two-110-l04"
         },
         {
           "kind": "drill",
@@ -971,16 +1046,16 @@
               "en": "emission"
             },
             {
-              "id": "hemat listrik",
-              "en": "power saving"
+              "id": "penghapusan",
+              "en": "deletion, removal"
             },
             {
-              "id": "sumber daya",
-              "en": "resources"
+              "id": "pembuangan limbah",
+              "en": "disposal"
             }
           ],
           "answer": 0,
-          "key": "two-127-l02"
+          "key": "two-116-l02"
         },
         {
           "kind": "drill",
@@ -993,76 +1068,66 @@
           },
           "before": "寒いひは、温泉に入る",
           "after": "",
-          "choices": ["にかぎります", "ばかりに", "くせに"],
+          "choices": ["にかぎります", "つもりです", "せいです"],
           "answer": 0,
-          "key": "two-125-l09"
+          "key": "two-114-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["prohibited", "rule-n", "hogo", "seido", "understand-masu"],
-          "trains": "ni-itaru-made",
+          "words": ["shigen", "hozen", "mirai", "shizen", "kawarimasu"],
+          "trains": "shidai-de",
           "meaning": {
-            "id": "Dari aturan larangan hingga sistem perlindungan, saya paham.",
-            "en": "From ban rules to protection systems, I understand all."
+            "id": "Tergantung pelestarian sumber daya, alam masa depan berubah.",
+            "en": "Depending on resource preservation, future nature changes."
           },
-          "tokens": [
-            "禁止",
-            "の",
-            "ルール",
-            "から",
-            "保護",
-            "の",
-            "制度",
-            "にいたるまで",
-            "分かります"
-          ],
-          "distractors": ["おんだんか"],
-          "key": "two-129-l06"
+          "tokens": ["資源", "の", "保全", "しだいで、", "未来", "の", "自然", "が", "変わります"],
+          "distractors": ["さくじょ"],
+          "key": "two-118-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["seido"],
-          "jp": "制度",
+          "words": ["haikibutsu"],
+          "jp": "廃棄物",
           "choices": [
             {
-              "id": "sistem aturan",
-              "en": "system, institution"
+              "id": "limbah, sampah buangan",
+              "en": "waste material"
             },
+            {
+              "id": "penghapusan",
+              "en": "deletion, removal"
+            },
+            {
+              "id": "pembuangan limbah",
+              "en": "disposal"
+            }
+          ],
+          "answer": 0,
+          "key": "two-119-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["setsuden"],
+          "jp": "節電",
+          "choices": [
             {
               "id": "hemat listrik",
               "en": "power saving"
             },
             {
-              "id": "daur ulang, pemulihan",
-              "en": "recycling, regeneration"
+              "id": "pengumpulan kembali",
+              "en": "collection, recovery"
+            },
+            {
+              "id": "pengurangan, pemangkasan",
+              "en": "reduction, cutback"
             }
           ],
           "answer": 0,
-          "key": "two-130-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sakujo"],
-          "jp": "さくじょ",
-          "choices": [
-            {
-              "id": "penghapusan data",
-              "en": "deletion, removal"
-            },
-            {
-              "id": "tumbuhan",
-              "en": "plants"
-            },
-            {
-              "id": "daur ulang, pemulihan",
-              "en": "recycling, regeneration"
-            }
-          ],
-          "answer": 0,
-          "key": "two-146-l03"
+          "key": "two-135-l03"
         },
         {
           "kind": "drill",
@@ -1075,16 +1140,38 @@
               "en": "plants"
             },
             {
-              "id": "penghapusan data",
-              "en": "deletion, removal"
+              "id": "pengumpulan kembali",
+              "en": "collection, recovery"
             },
             {
-              "id": "daur ulang, pemulihan",
-              "en": "recycling, regeneration"
+              "id": "liar, alami",
+              "en": "wild"
             }
           ],
           "answer": 0,
-          "key": "two-147-l02"
+          "key": "two-137-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kaishuu"],
+          "jp": "回収",
+          "choices": [
+            {
+              "id": "pengumpulan kembali",
+              "en": "collection, recovery"
+            },
+            {
+              "id": "tumbuhan",
+              "en": "plants"
+            },
+            {
+              "id": "pengurangan, pemangkasan",
+              "en": "reduction, cutback"
+            }
+          ],
+          "answer": 0,
+          "key": "two-139-l03"
         },
         {
           "kind": "drill",
@@ -1094,9 +1181,9 @@
             "id": "emisi, pembuangan",
             "en": "emission"
           },
-          "choices": ["排出", "しょくぶつ", "再生"],
+          "choices": ["排出", "回収", "野生"],
           "answer": 0,
-          "key": "two-161-l04"
+          "key": "two-154-l04"
         },
         {
           "kind": "drill",
@@ -1108,33 +1195,20 @@
             "en": "On a cold day, nothing beats soaking in a hot spring."
           },
           "tokens": ["寒い", "ひ", "は、", "温泉", "に", "入る", "にかぎります"],
-          "distractors": ["さくじょ"],
-          "key": "two-148-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shigen", "hozen", "mirai", "shizen", "kawarimasu"],
-          "trains": "shidai-de",
-          "meaning": {
-            "id": "Tergantung pelestarian sumber daya, alam masa depan berubah.",
-            "en": "Depending on resource preservation, future nature changes."
-          },
-          "tokens": ["資源", "の", "保全", "しだいで、", "未来", "の", "自然", "が", "変わります"],
           "distractors": ["節電"],
-          "key": "two-150-l06"
+          "key": "two-141-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sakujo"],
+          "words": ["setsuden"],
           "meaning": {
-            "id": "penghapusan data",
-            "en": "deletion, removal"
+            "id": "hemat listrik",
+            "en": "power saving"
           },
-          "choices": ["さくじょ", "しょくぶつ", "再生"],
+          "choices": ["節電", "回収", "さくげん"],
           "answer": 0,
-          "key": "two-163-l04"
+          "key": "two-136-l04"
         },
         {
           "kind": "drill",
@@ -1143,41 +1217,23 @@
           "trains": "kara-mireba",
           "meaning": {
             "id": "Dilihat dari orang asing, undang-undang Jepang itu menarik.",
-            "en": "From a foreigner view, Japanese law is interesting."
+            "en": "From a foreigner's view, Japanese law is interesting."
           },
           "tokens": ["外国人", "からみれば、", "にほん", "の", "法律", "は", "面白い", "です"],
-          "distractors": ["再生"],
-          "key": "two-152-l06"
+          "distractors": ["回収"],
+          "key": "two-143-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["junkan"],
+          "words": ["shokubutsu"],
           "meaning": {
-            "id": "sirkulasi, daur",
-            "en": "circulation, cycle"
+            "id": "tumbuhan",
+            "en": "plants"
           },
-          "choices": ["循環", "しょくぶつ", "さくじょ"],
+          "choices": ["しょくぶつ", "回収", "野生"],
           "answer": 0,
-          "key": "two-167-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kenpou", "kenri", "sekinin", "taisetsu"],
-          "trains": "kara-mireba",
-          "meaning": {
-            "id": "Dilihat dari konstitusi, hak dan tanggung jawab sama penting.",
-            "en": "From the constitution view, rights and duties both matter."
-          },
-          "tokens": ["憲法", "からみれば、", "権利", "と", "責任", "はどちらも", "大切", "です"],
-          "distractors": ["排出"],
-          "key": "two-174-l06"
-        },
-        {
-          "key": "two-186-l05",
-          "kind": "match",
-          "words": ["setsuden", "sakujo", "shokubutsu"]
+          "key": "two-138-l04"
         },
         {
           "kind": "drill",
@@ -1191,33 +1247,125 @@
           },
           "decoys": [
             {
-              "id": "penghapusan data",
-              "en": "deletion, removal"
-            }
-          ],
-          "key": "two-175-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hozen"],
-          "jp": "保全",
-          "choices": [
-            {
-              "id": "pelestarian",
-              "en": "preservation"
-            },
-            {
-              "id": "tumbuhan",
-              "en": "plants"
-            },
-            {
               "id": "hemat listrik",
               "en": "power saving"
             }
           ],
+          "key": "two-142-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kaishuu"],
+          "meaning": {
+            "id": "pengumpulan kembali",
+            "en": "collection, recovery"
+          },
+          "choices": ["回収", "しょくぶつ", "さくげん"],
           "answer": 0,
-          "key": "two-188-l03"
+          "key": "two-140-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kenpou", "kenri", "sekinin", "taisetsu"],
+          "trains": "kara-mireba",
+          "meaning": {
+            "id": "Dilihat dari sudut pandang konstitusi, hak dan tanggung jawab sama-sama penting.",
+            "en": "Seen from the constitution's perspective, rights and duties both matter."
+          },
+          "tokens": [
+            "憲法",
+            "のしてんからみれば、",
+            "権利",
+            "と",
+            "責任",
+            "はどちらも",
+            "大切",
+            "です"
+          ],
+          "distractors": ["節電"],
+          "key": "two-144-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["haiki"],
+          "meaning": {
+            "id": "pembuangan limbah",
+            "en": "disposal"
+          },
+          "choices": ["廃棄", "回収", "しょくぶつ"],
+          "answer": 0,
+          "key": "two-156-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shokubutsuen"],
+          "jp": "しょくぶつえん",
+          "choices": [
+            {
+              "id": "kebun raya",
+              "en": "botanical garden"
+            },
+            {
+              "id": "pengumpulan kembali",
+              "en": "collection, recovery"
+            },
+            {
+              "id": "pengurangan, pemangkasan",
+              "en": "reduction, cutback"
+            }
+          ],
+          "answer": 0,
+          "key": "two-167-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["haikibutsu"],
+          "meaning": {
+            "id": "limbah, sampah buangan",
+            "en": "waste material"
+          },
+          "choices": ["廃棄物", "しょくぶつえん", "排出"],
+          "answer": 0,
+          "key": "two-193-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["seido"],
+          "jp": "制度",
+          "choices": [
+            {
+              "id": "sistem aturan",
+              "en": "system, institution"
+            },
+            {
+              "id": "kebun raya",
+              "en": "botanical garden"
+            },
+            {
+              "id": "penghapusan",
+              "en": "deletion, removal"
+            }
+          ],
+          "answer": 0,
+          "key": "two-184-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["seido"],
+          "meaning": {
+            "id": "sistem aturan",
+            "en": "system, institution"
+          },
+          "choices": ["制度", "しょくぶつえん", "さくじょ"],
+          "answer": 0,
+          "key": "two-188-l04"
         },
         {
           "kind": "drill",
@@ -1230,144 +1378,72 @@
           },
           "tokens": ["1年", "をつうじて、", "東京", "は", "観光客", "が", "多い", "です"],
           "distractors": ["排出"],
-          "key": "two-176-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shokubutsu"],
-          "meaning": {
-            "id": "tumbuhan",
-            "en": "plants"
-          },
-          "choices": ["しょくぶつ", "さくじょ", "再生"],
-          "answer": 0,
-          "key": "two-189-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["haishutsu", "every-day", "setsuden"],
-          "trains": "ni-kagiru",
-          "jp": "排出をへらすには、毎日の節電にかぎります",
-          "meaning": {
-            "id": "Untuk menekan emisi, paling mantap hemat listrik tiap hari.",
-            "en": "To cut emissions, nothing beats saving power daily."
-          },
-          "decoys": [
-            {
-              "id": "penghapusan data",
-              "en": "deletion, removal"
-            }
-          ],
-          "key": "two-177-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hogo"],
-          "jp": "保護",
-          "choices": [
-            {
-              "id": "perlindungan",
-              "en": "protection"
-            },
-            {
-              "id": "tumbuhan",
-              "en": "plants"
-            },
-            {
-              "id": "pembuangan limbah",
-              "en": "disposal"
-            }
-          ],
-          "answer": 0,
-          "key": "two-190-l02"
+          "key": "two-168-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["setsuden"],
-          "jp": "節電",
-          "choices": [
-            {
-              "id": "hemat listrik",
-              "en": "power saving"
-            },
-            {
-              "id": "tumbuhan",
-              "en": "plants"
-            },
-            {
-              "id": "pemanasan global",
-              "en": "global warming"
-            }
-          ],
-          "answer": 0,
-          "key": "two-193-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hozen"],
-          "meaning": {
-            "id": "pelestarian",
-            "en": "preservation"
-          },
-          "choices": ["保全", "しょくぶつ", "節電"],
-          "answer": 0,
-          "key": "two-194-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["sakujo"],
           "jp": "さくじょ",
           "choices": [
             {
-              "id": "penghapusan data",
+              "id": "penghapusan",
               "en": "deletion, removal"
             },
             {
-              "id": "tumbuhan",
-              "en": "plants"
+              "id": "kebun raya",
+              "en": "botanical garden"
             },
             {
-              "id": "daur ulang, pemulihan",
-              "en": "recycling, regeneration"
+              "id": "pengurangan, pemangkasan",
+              "en": "reduction, cutback"
             }
           ],
           "answer": 0,
-          "key": "two-195-l02"
+          "key": "two-187-l03"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["shigen"],
-          "jp": "資源",
-          "choices": [
-            {
-              "id": "sumber daya",
-              "en": "resources"
-            },
-            {
-              "id": "tumbuhan",
-              "en": "plants"
-            },
-            {
-              "id": "penghapusan data",
-              "en": "deletion, removal"
-            }
+          "type": "L06",
+          "words": ["saiban", "kenpou", "taisetsu", "understand-masu"],
+          "trains": "wo-tsuujite",
+          "meaning": {
+            "id": "Melalui persidangan, pentingnya konstitusi jadi dipahami.",
+            "en": "Through the trial, the value of the constitution is clear."
+          },
+          "tokens": ["裁判", "をつうじて、", "憲法", "の", "大切", "さが", "分かります"],
+          "distractors": ["回収"],
+          "key": "two-169-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kokusai", "jouyaku", "mondai", "kyouryoku", "hitsuyou"],
+          "trains": "kara-mireba",
+          "meaning": {
+            "id": "Bila dilihat dari perjanjian internasional, masalah ini memerlukan kerja sama.",
+            "en": "Seen from international treaties, this issue requires cooperation."
+          },
+          "tokens": [
+            "国際",
+            "条約",
+            "からみれば、この",
+            "問題",
+            "は",
+            "協力",
+            "が",
+            "必要",
+            "です"
           ],
-          "answer": 0,
-          "key": "two-198-l03"
+          "distractors": ["しょくぶつえん"],
+          "key": "two-170-l06"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["haishutsu", "setsuden"]
+              "words": ["haishutsu", "sakujo"]
             },
             {
               "pattern": "ni-kagiru",
@@ -1388,11 +1464,11 @@
                 },
                 {
                   "pattern": "ni-kagiru",
-                  "words": ["haishutsu", "every-day", "setsuden"],
-                  "jp": "排出をへらすには、毎日の節電にかぎります",
+                  "words": ["gomi", "haishutsu", "saisei"],
+                  "jp": "ごみの排出をへらすには、再生にかぎります",
                   "meaning": {
-                    "id": "Untuk menekan emisi, paling mantap hemat listrik tiap hari.",
-                    "en": "To cut emissions, nothing beats saving power daily."
+                    "id": "Untuk mengurangi pembuangan sampah, paling mantap memang daur ulang.",
+                    "en": "To reduce waste discharge, nothing beats recycling."
                   }
                 }
               ],
@@ -1403,53 +1479,57 @@
             }
           ],
           "exercises": [
-            "two-118-l03",
-            "two-120-l02",
-            "two-122-l04",
-            "two-123-l05",
+            "two-107-l03",
+            "two-109-l02",
+            "two-111-l04",
+            "two-112-l05",
             "s3-write-1",
-            "two-121-l04",
-            "two-127-l02",
-            "two-125-l09",
+            "two-110-l04",
+            "two-116-l02",
+            "two-114-l09",
             "s3-write-2",
-            "two-129-l06",
-            "two-130-l03"
+            "two-118-l06",
+            "two-119-l03"
           ]
         },
         {
           "cards": [
             {
-              "words": ["sakujo", "shokubutsu"]
+              "words": ["setsuden", "shokubutsu", "kaishuu"]
             }
           ],
           "exercises": [
-            "two-146-l03",
-            "two-147-l02",
-            "s3-match-1",
-            "two-161-l04",
-            "two-148-l06",
-            "s3-write-3",
-            "two-150-l06",
-            "two-163-l04",
-            "two-152-l06",
-            "two-167-l04"
+            "two-135-l03",
+            "two-137-l02",
+            "two-139-l03",
+            "two-154-l04",
+            "two-141-l06",
+            "two-136-l04",
+            "two-143-l06",
+            "two-138-l04",
+            "two-142-l06j",
+            "two-140-l04",
+            "two-144-l06",
+            "two-156-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["shokubutsuen"]
+            }
+          ],
           "exercises": [
-            "two-174-l06",
-            "two-186-l05",
-            "two-175-l06j",
-            "two-188-l03",
-            "two-176-l06",
-            "two-189-l04",
-            "two-177-l06j",
-            "two-190-l02",
-            "two-193-l03",
-            "two-194-l04",
-            "two-195-l02",
-            "two-198-l03"
+            "two-167-l03",
+            "two-193-l04",
+            "s3-match-1",
+            "two-184-l02",
+            "two-188-l04",
+            "two-168-l06",
+            "two-187-l03",
+            "two-169-l06",
+            "s3-write-3",
+            "two-170-l06"
           ]
         }
       ]
@@ -1532,113 +1612,53 @@
           "kind": "write",
           "target": "ni-kagiru",
           "prompt": {
-            "id": "Katakan: saat lelah, paling mantap jalan santai di taman tumbuhan.",
-            "en": "Say: when tired, nothing beats walking in a plant park."
+            "id": "Katakan: saat lelah, paling mantap berjalan-jalan di kebun raya.",
+            "en": "Say: when tired, nothing beats walking in a botanical garden."
           },
           "accept": [
-            "^(?:つかれた|疲れた)(?:とき|時)は(?:しょくぶつ|植物)の(?:こうえん|公園)を(?:あるく|歩く)にかぎります$"
+            "^(?:つかれた|疲れた)(?:とき|時)は(?:しょくぶつえん|植物園)を(?:あるく|歩く)にかぎります$"
           ],
-          "example": "疲れた時は、しょくぶつの公園を歩くにかぎります",
-          "words": ["tsukareta", "toki", "shokubutsu", "park", "walk-v"]
+          "example": "疲れた時は、しょくぶつえんを歩くにかぎります",
+          "words": ["tsukareta", "toki", "shokubutsuen", "walk-v"]
         },
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["saisei", "haiki", "ondanka", "sakujo"]
+          "words": ["saisei", "haiki", "ondanka", "haikibutsu"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["seido"],
-          "jp": "制度",
+          "words": ["haiki"],
+          "jp": "廃棄",
           "choices": [
-            {
-              "id": "sistem aturan",
-              "en": "system, institution"
-            },
-            {
-              "id": "tumbuhan",
-              "en": "plants"
-            },
             {
               "id": "pembuangan limbah",
               "en": "disposal"
+            },
+            {
+              "id": "kebun raya",
+              "en": "botanical garden"
+            },
+            {
+              "id": "pengumpulan kembali",
+              "en": "collection, recovery"
             }
           ],
           "answer": 0,
-          "key": "three-232-l02"
+          "key": "three-212-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shigen"],
+          "words": ["shokubutsuen"],
           "meaning": {
-            "id": "sumber daya",
-            "en": "resources"
+            "id": "kebun raya",
+            "en": "botanical garden"
           },
-          "choices": ["資源", "しょくぶつ", "さくじょ"],
+          "choices": ["しょくぶつえん", "回収", "さくげん"],
           "answer": 0,
-          "key": "three-247-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["saiban", "kenpou", "taisetsu", "understand-masu"],
-          "trains": "wo-tsuujite",
-          "meaning": {
-            "id": "Melalui persidangan, pentingnya konstitusi jadi dipahami.",
-            "en": "Through the trial, the value of the constitution is clear."
-          },
-          "tokens": ["裁判", "をつうじて、", "憲法", "の", "大切", "さが", "分かります"],
-          "distractors": ["節電"],
-          "key": "three-230-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["world-n", "jouyaku", "kyouryoku", "hitsuyou"],
-          "trains": "kara-mireba",
-          "meaning": {
-            "id": "Dilihat dari perjanjian dunia, kerja sama sangat perlu.",
-            "en": "Seen from world treaties, cooperation is necessary."
-          },
-          "tokens": ["世界", "の", "条約", "からみれば、", "協力", "が", "必要", "です"],
-          "distractors": ["節電"],
-          "key": "three-233-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shizen"],
-          "meaning": {
-            "id": "alam",
-            "en": "nature"
-          },
-          "choices": ["自然", "しょくぶつ", "さくじょ"],
-          "answer": 0,
-          "key": "three-263-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["junkan"],
-          "jp": "循環",
-          "choices": [
-            {
-              "id": "sirkulasi, daur",
-              "en": "circulation, cycle"
-            },
-            {
-              "id": "tumbuhan",
-              "en": "plants"
-            },
-            {
-              "id": "penghapusan data",
-              "en": "deletion, removal"
-            }
-          ],
-          "answer": 0,
-          "key": "three-285-l02"
+          "key": "three-228-l04"
         },
         {
           "kind": "drill",
@@ -1651,46 +1671,7 @@
           },
           "tokens": ["訴訟", "をつうじて、", "弁護", "の", "仕事", "を", "調べました"],
           "distractors": ["再生"],
-          "key": "three-250-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kenpou"],
-          "meaning": {
-            "id": "konstitusi",
-            "en": "constitution"
-          },
-          "choices": ["憲法", "しょくぶつ", "さくじょ"],
-          "answer": 0,
-          "key": "three-265-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shigen", "hozen", "mirai", "shizen", "kawarimasu"],
-          "trains": "shidai-de",
-          "jp": "資源の保全しだいで、未来の自然が変わります",
-          "meaning": {
-            "id": "Tergantung pelestarian sumber daya, alam masa depan berubah.",
-            "en": "Depending on resource preservation, future nature changes."
-          },
-          "decoys": [
-            {
-              "id": "pemanasan global",
-              "en": "global warming"
-            }
-          ],
-          "key": "three-251-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["saisei"],
-          "jp": "再生",
-          "choices": ["再生", "しょくぶつ", "おんだんか"],
-          "answer": 0,
-          "key": "three-286-l02j"
+          "key": "three-210-l06"
         },
         {
           "kind": "drill",
@@ -1713,19 +1694,41 @@
             "です"
           ],
           "distractors": ["おんだんか"],
-          "key": "three-252-l06"
+          "key": "three-214-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["jouyaku"],
+          "words": ["hogo"],
           "meaning": {
-            "id": "perjanjian internasional",
-            "en": "treaty"
+            "id": "perlindungan",
+            "en": "protection"
           },
-          "choices": ["条約", "しょくぶつ", "おんだんか"],
+          "choices": ["保護", "しょくぶつえん", "さくじょ"],
           "answer": 0,
-          "key": "three-267-l04"
+          "key": "three-242-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["toboshii"],
+          "jp": "とぼしい",
+          "choices": [
+            {
+              "id": "serba kurang, minim",
+              "en": "scarce, meager"
+            },
+            {
+              "id": "kebun raya",
+              "en": "botanical garden"
+            },
+            {
+              "id": "pengumpulan kembali",
+              "en": "collection, recovery"
+            }
+          ],
+          "answer": 0,
+          "key": "three-264-l02"
         },
         {
           "kind": "drill",
@@ -1734,33 +1737,23 @@
           "trains": "ni-shitara",
           "meaning": {
             "id": "Bagi orang tua, pilihan anak selalu jadi bahan khawatir.",
-            "en": "From parents view, a child choice is a real worry."
+            "en": "From parents' view, a child's choice is a real worry."
           },
           "tokens": ["両親", "にしたら、", "子供", "の", "選択", "が", "心配", "です"],
-          "distractors": ["さくじょ"],
-          "key": "three-253-l06"
+          "distractors": ["野生"],
+          "key": "three-229-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["shokubutsu"],
-          "jp": "しょくぶつ",
-          "choices": [
-            {
-              "id": "tumbuhan",
-              "en": "plants"
-            },
-            {
-              "id": "penghapusan data",
-              "en": "deletion, removal"
-            },
-            {
-              "id": "daur ulang, pemulihan",
-              "en": "recycling, regeneration"
-            }
-          ],
+          "type": "L04",
+          "words": ["kiyaku"],
+          "meaning": {
+            "id": "ketentuan, tata tertib",
+            "en": "terms, agreement"
+          },
+          "choices": ["規約", "しょくぶつえん", "節電"],
           "answer": 0,
-          "key": "three-283-l03"
+          "key": "three-244-l04"
         },
         {
           "kind": "drill",
@@ -1772,30 +1765,17 @@
             "en": "By the criteria, this application document is good."
           },
           "tokens": ["きじゅん", "からいうと、この", "志願", "書類", "は", "良い", "です"],
-          "distractors": ["節電"],
-          "key": "three-288-l06"
+          "distractors": ["とぼしい"],
+          "key": "three-230-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["shizen"],
-          "jp": "自然",
-          "choices": [
-            {
-              "id": "alam",
-              "en": "nature"
-            },
-            {
-              "id": "tumbuhan",
-              "en": "plants"
-            },
-            {
-              "id": "penghapusan data",
-              "en": "deletion, removal"
-            }
-          ],
+          "type": "L02",
+          "words": ["saisei"],
+          "jp": "再生",
+          "choices": ["再生", "しょくぶつえん", "排出"],
           "answer": 0,
-          "key": "three-301-l03"
+          "key": "three-265-l02j"
         },
         {
           "kind": "drill",
@@ -1817,19 +1797,19 @@
             "があります"
           ],
           "distractors": ["おんだんか"],
-          "key": "three-289-l06"
+          "key": "three-231-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["houtei"],
+          "words": ["saibansho"],
           "meaning": {
-            "id": "ruang sidang",
-            "en": "courtroom"
+            "id": "gedung pengadilan",
+            "en": "courthouse, court"
           },
-          "choices": ["ほうてい", "しょくぶつ", "さくじょ"],
+          "choices": ["裁判所", "しょくぶつえん", "節電"],
           "answer": 0,
-          "key": "three-302-l04"
+          "key": "three-246-l04"
         },
         {
           "kind": "drill",
@@ -1838,136 +1818,273 @@
           "trains": "ni-shitara",
           "meaning": {
             "id": "Bagi mahasiswa, ujian perekrutan terasa sangat sulit.",
-            "en": "From a student view, the hiring exam feels difficult."
+            "en": "From a student's view, the hiring exam feels difficult."
           },
           "tokens": ["学生", "にしたら、", "採用", "の", "試験", "は", "難しい", "です"],
-          "distractors": ["さくじょ"],
-          "key": "three-290-l06"
+          "distractors": ["野生"],
+          "key": "three-232-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["hozen"],
-          "jp": "保全",
+          "type": "L03",
+          "words": ["sakugen"],
+          "jp": "さくげん",
           "choices": [
             {
-              "id": "pelestarian",
-              "en": "preservation"
+              "id": "pengurangan, pemangkasan",
+              "en": "reduction, cutback"
             },
             {
-              "id": "tumbuhan",
-              "en": "plants"
+              "id": "kebun raya",
+              "en": "botanical garden"
             },
             {
-              "id": "hemat listrik",
-              "en": "power saving"
+              "id": "pengumpulan kembali",
+              "en": "collection, recovery"
             }
           ],
           "answer": 0,
-          "key": "three-303-l02"
+          "key": "three-262-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["mejirushi", "tochou", "shinjuku", "near"],
+          "words": ["basho", "tochou", "shinjuku", "station", "near", "convenient"],
           "trains": "kara-iu-to",
           "meaning": {
-            "id": "Dilihat dari patokannya, Balai Kota dekat dari Shinjuku.",
-            "en": "By landmarks, City Hall is right near Shinjuku."
+            "id": "Dilihat dari lokasinya, Balai Kota Tokyo dekat dari Stasiun Shinjuku sehingga praktis.",
+            "en": "In terms of location, Tokyo Metro Gov is near Shinjuku Station and convenient."
           },
-          "tokens": ["目印", "からいうと、", "都庁", "は", "新宿", "の", "近く", "にあります"],
-          "distractors": ["排出"],
-          "key": "three-291-l06"
+          "tokens": [
+            "場所",
+            "からいうと、",
+            "都庁",
+            "は",
+            "新宿",
+            "駅",
+            "の",
+            "近く",
+            "にあって",
+            "便利",
+            "です"
+          ],
+          "distractors": ["再生"],
+          "key": "three-267-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kenpou"],
-          "jp": "憲法",
+          "words": ["shokubutsu"],
+          "jp": "しょくぶつ",
           "choices": [
-            {
-              "id": "konstitusi",
-              "en": "constitution"
-            },
             {
               "id": "tumbuhan",
               "en": "plants"
             },
             {
-              "id": "penghapusan data",
-              "en": "deletion, removal"
+              "id": "kebun raya",
+              "en": "botanical garden"
+            },
+            {
+              "id": "pengurangan, pemangkasan",
+              "en": "reduction, cutback"
             }
           ],
           "answer": 0,
-          "key": "three-305-l03"
+          "key": "three-280-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["houshin", "kimeta", "mondai", "owatta"],
+          "trains": "koto-ni-wa-naranai",
+          "meaning": {
+            "id": "Hanya menentukan arah, bukan berarti masalah sudah selesai.",
+            "en": "Just setting a policy does not mean the problem is over."
+          },
+          "tokens": [
+            "方針",
+            "を",
+            "決めた",
+            "だけでは、",
+            "問題",
+            "が",
+            "終わった",
+            "ことにはなりません"
+          ],
+          "distractors": ["野生"],
+          "key": "three-268-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["saiban"],
+          "words": ["hourei"],
           "meaning": {
-            "id": "persidangan",
-            "en": "trial"
+            "id": "peraturan perundangan",
+            "en": "laws and ordinances"
           },
-          "choices": ["裁判", "しょくぶつ", "おんだんか"],
+          "choices": ["ほうれい", "しょくぶつえん", "さくじょ"],
           "answer": 0,
-          "key": "three-306-l04"
+          "key": "three-281-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tochou", "go-ta", "gyousei", "rikai"],
+          "trains": "koto-ni-wa-naranai",
+          "meaning": {
+            "id": "Hanya pergi ke Balai Kota, bukan berarti paham administrasi.",
+            "en": "Just visiting City Hall does not mean grasping administration."
+          },
+          "tokens": [
+            "都庁",
+            "へ",
+            "行った",
+            "だけでは、",
+            "行政",
+            "を",
+            "理解",
+            "したことにはなりません"
+          ],
+          "distractors": ["廃棄物"],
+          "key": "three-269-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shigen"],
-          "jp": "資源",
+          "words": ["yasei"],
+          "jp": "野生",
           "choices": [
             {
-              "id": "sumber daya",
-              "en": "resources"
+              "id": "liar, alami",
+              "en": "wild"
             },
             {
-              "id": "tumbuhan",
-              "en": "plants"
+              "id": "kebun raya",
+              "en": "botanical garden"
             },
             {
-              "id": "penghapusan data",
-              "en": "deletion, removal"
+              "id": "pengumpulan kembali",
+              "en": "collection, recovery"
             }
           ],
           "answer": 0,
-          "key": "three-307-l02"
+          "key": "three-282-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["company", "senmon", "chishiki", "be-thing", "person", "want-thing"],
+          "trains": "to-shite-wa",
+          "meaning": {
+            "id": "Sebagai perusahaan, kami menginginkan orang berkeahlian khusus.",
+            "en": "As a company, we want people with specialist knowledge."
+          },
+          "tokens": [
+            "会社",
+            "としては、",
+            "専門",
+            "の",
+            "知識",
+            "が",
+            "ある",
+            "人",
+            "が",
+            "欲しい",
+            "です"
+          ],
+          "distractors": ["再生"],
+          "key": "three-270-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["jouyaku"],
-          "jp": "条約",
+          "words": ["seido"],
+          "jp": "制度",
           "choices": [
             {
-              "id": "perjanjian internasional",
-              "en": "treaty"
+              "id": "sistem aturan",
+              "en": "system, institution"
             },
             {
-              "id": "tumbuhan",
-              "en": "plants"
+              "id": "kebun raya",
+              "en": "botanical garden"
             },
             {
-              "id": "pemanasan global",
-              "en": "global warming"
+              "id": "penghapusan",
+              "en": "deletion, removal"
             }
           ],
           "answer": 0,
-          "key": "three-309-l03"
+          "key": "three-284-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["soshou"],
+          "words": ["jourei"],
           "meaning": {
-            "id": "gugatan hukum",
-            "en": "lawsuit"
+            "id": "peraturan daerah",
+            "en": "local ordinance"
           },
-          "choices": ["訴訟", "しょくぶつ", "排出"],
+          "choices": ["条例", "しょくぶつえん", "しょくぶつ"],
           "answer": 0,
-          "key": "three-310-l04"
+          "key": "three-285-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["setsuden"],
+          "jp": "節電",
+          "choices": [
+            {
+              "id": "hemat listrik",
+              "en": "power saving"
+            },
+            {
+              "id": "kebun raya",
+              "en": "botanical garden"
+            },
+            {
+              "id": "emisi, pembuangan",
+              "en": "emission"
+            }
+          ],
+          "answer": 0,
+          "key": "three-286-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hogo"],
+          "jp": "保護",
+          "choices": [
+            {
+              "id": "perlindungan",
+              "en": "protection"
+            },
+            {
+              "id": "kebun raya",
+              "en": "botanical garden"
+            },
+            {
+              "id": "penghapusan",
+              "en": "deletion, removal"
+            }
+          ],
+          "answer": 0,
+          "key": "three-288-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["junkan"],
+          "meaning": {
+            "id": "sirkulasi, daur",
+            "en": "circulation, cycle"
+          },
+          "choices": ["循環", "しょくぶつえん", "回収"],
+          "answer": 0,
+          "key": "three-289-l04"
         }
       ],
       "sessions": [
@@ -1986,14 +2103,14 @@
           "exercises": [
             "s3-carrier-循",
             "s3-match-1-2",
-            "three-232-l02",
-            "three-247-l04",
+            "three-212-l02",
+            "three-228-l04",
             "s3-write-a",
             "s3-carrier-再",
-            "three-230-l06",
+            "three-210-l06",
             "s3-carrier-棄",
             "s3-write-b",
-            "three-233-l06"
+            "three-214-l06"
           ]
         },
         {
@@ -2007,34 +2124,34 @@
           ],
           "exercises": [
             "s3-carrier-削",
-            "three-263-l04",
-            "three-285-l02",
+            "three-242-l04",
+            "three-264-l02",
             "s3-carrier-排",
-            "three-250-l06",
-            "three-265-l04",
-            "three-251-l06j",
-            "three-286-l02j",
-            "three-252-l06",
-            "three-267-l04",
-            "three-253-l06",
-            "three-283-l03"
+            "three-229-l06",
+            "three-244-l04",
+            "three-230-l06",
+            "three-265-l02j",
+            "three-231-l06",
+            "three-246-l04",
+            "three-232-l06",
+            "three-262-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-288-l06",
-            "three-301-l03",
-            "three-289-l06",
-            "three-302-l04",
-            "three-290-l06",
-            "three-303-l02",
-            "three-291-l06",
-            "three-305-l03",
-            "three-306-l04",
-            "three-307-l02",
-            "three-309-l03",
-            "three-310-l04"
+            "three-267-l06",
+            "three-280-l03",
+            "three-268-l06",
+            "three-281-l04",
+            "three-269-l06",
+            "three-282-l02",
+            "three-270-l06",
+            "three-284-l03",
+            "three-285-l04",
+            "three-286-l02",
+            "three-288-l03",
+            "three-289-l04"
           ]
         }
       ]
@@ -2078,284 +2195,58 @@
           "kind": "write",
           "target": "yue-ni",
           "prompt": {
-            "id": "Katakan: oleh karena pelestarian sumber daya, daur ulang penting.",
-            "en": "Say: for resource preservation, recycling technology matters."
+            "id": "Katakan: oleh karena kekurangan sumber daya, teknologi daur ulang menjadi penting.",
+            "en": "Say: due to the shortage of resources, recycling technology is important."
           },
           "accept": [
-            "^(?:しげん|資源)の(?:ほぜん|保全)ゆえに(?:さいせい|再生)の(?:ぎじゅつ|技術)が(?:たいせつ|大切)です$"
+            "^(?:しげん|資源)の(?:ふそく|不足)ゆえに(?:さいせい|再生)の(?:ぎじゅつ|技術)が(?:たいせつ|大切)です$"
           ],
-          "example": "資源の保全ゆえに、再生の技術が大切です",
-          "words": ["shigen", "hozen", "saisei", "gijutsu", "taisetsu"]
+          "example": "資源の不足ゆえに、再生の技術が大切です",
+          "words": ["shigen", "fusoku", "saisei", "gijutsu", "taisetsu"]
         },
         {
           "key": "s4-write-b2",
           "kind": "write",
           "target": "ni-kagiru",
           "prompt": {
-            "id": "Katakan: untuk menekan emisi, paling mantap hemat listrik tiap hari.",
-            "en": "Say: to cut emissions, nothing beats saving power daily."
+            "id": "Katakan: untuk mengurangi pembuangan sampah, paling mantap memang daur ulang.",
+            "en": "Say: to reduce waste discharge, nothing beats recycling."
           },
-          "accept": [
-            "^(?:はいしゅつ|排出)をへらすには(?:まいにち|毎日)の(?:せつでん|節電)にかぎります$"
-          ],
-          "example": "排出をへらすには、毎日の節電にかぎります",
-          "words": ["haishutsu", "every-day", "setsuden"]
+          "accept": ["^(?:ごみ)の(?:はいしゅつ|排出)をへらすには(?:さいせい|再生)にかぎります$"],
+          "example": "ごみの排出をへらすには、再生にかぎります",
+          "words": ["gomi", "haishutsu", "saisei"]
         },
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["haishutsu", "setsuden", "shokubutsu"]
+          "words": ["toboshii", "yasei", "sakugen"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["houshin", "kimeta", "mondai", "owatta"],
-          "trains": "koto-ni-wa-naranai",
-          "meaning": {
-            "id": "Hanya menentukan arah, bukan berarti masalah sudah selesai.",
-            "en": "Just setting a policy does not mean the problem is over."
-          },
-          "tokens": [
-            "方針",
-            "を",
-            "決めた",
-            "だけでは、",
-            "問題",
-            "が",
-            "終わった",
-            "ことにはなりません"
-          ],
-          "distractors": ["さくじょ"],
-          "key": "four-343-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shizen"],
-          "jp": "自然",
-          "choices": [
-            {
-              "id": "alam",
-              "en": "nature"
-            },
-            {
-              "id": "tumbuhan",
-              "en": "plants"
-            },
-            {
-              "id": "penghapusan data",
-              "en": "deletion, removal"
-            }
-          ],
-          "answer": 0,
-          "key": "four-345-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bengo"],
-          "meaning": {
-            "id": "pembelaan hukum",
-            "en": "legal defense"
-          },
-          "choices": ["弁護", "しょくぶつ", "節電"],
-          "answer": 0,
-          "key": "four-363-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tochou", "go-ta", "gyousei", "rikai"],
-          "trains": "koto-ni-wa-naranai",
-          "meaning": {
-            "id": "Hanya pergi ke Balai Kota, bukan berarti paham administrasi.",
-            "en": "Just visiting City Hall does not mean grasping administration."
-          },
-          "tokens": [
-            "都庁",
-            "へ",
-            "行った",
-            "だけでは、",
-            "行政",
-            "を",
-            "理解",
-            "したことにはなりません"
-          ],
-          "distractors": ["排出"],
-          "key": "four-346-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kenpou"],
-          "jp": "憲法",
-          "choices": [
-            {
-              "id": "konstitusi",
-              "en": "constitution"
-            },
-            {
-              "id": "tumbuhan",
-              "en": "plants"
-            },
-            {
-              "id": "penghapusan data",
-              "en": "deletion, removal"
-            }
-          ],
-          "answer": 0,
-          "key": "four-348-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["houtei"],
-          "jp": "ほうてい",
-          "choices": [
-            {
-              "id": "ruang sidang",
-              "en": "courtroom"
-            },
-            {
-              "id": "tumbuhan",
-              "en": "plants"
-            },
-            {
-              "id": "penghapusan data",
-              "en": "deletion, removal"
-            }
-          ],
-          "answer": 0,
-          "key": "four-344-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["company", "senmon", "chishiki", "be-thing", "person", "want-thing"],
+          "words": ["jinjibu", "saiyou", "rule-n", "keep-rule"],
           "trains": "to-shite-wa",
           "meaning": {
-            "id": "Sebagai perusahaan, kami menginginkan orang berkeahlian khusus.",
-            "en": "As a company, we want people with specialist knowledge."
+            "id": "Sebagai bagian SDM, kami seharusnya mematuhi aturan perekrutan.",
+            "en": "As the HR department, we should follow the hiring rules."
           },
-          "tokens": [
-            "会社",
-            "としては、",
-            "専門",
-            "の",
-            "知識",
-            "が",
-            "ある",
-            "人",
-            "が",
-            "欲しい",
-            "です"
-          ],
-          "distractors": ["再生"],
-          "key": "four-366-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hihan"],
-          "meaning": {
-            "id": "kritik",
-            "en": "criticism"
-          },
-          "choices": ["批判", "しょくぶつ", "節電"],
-          "answer": 0,
-          "key": "four-367-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["saiban"],
-          "jp": "裁判",
-          "choices": [
-            {
-              "id": "persidangan",
-              "en": "trial"
-            },
-            {
-              "id": "tumbuhan",
-              "en": "plants"
-            },
-            {
-              "id": "pemanasan global",
-              "en": "global warming"
-            }
-          ],
-          "answer": 0,
-          "key": "four-389-l03"
+          "tokens": ["人事部", "としては、", "採用", "の", "ルール", "を", "守る", "べきです"],
+          "distractors": ["廃棄"],
+          "key": "four-319-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["jouyaku"],
-          "jp": "条約",
+          "words": ["kaishuu"],
+          "jp": "回収",
           "choices": [
             {
-              "id": "perjanjian internasional",
-              "en": "treaty"
+              "id": "pengumpulan kembali",
+              "en": "collection, recovery"
             },
             {
-              "id": "tumbuhan",
-              "en": "plants"
-            },
-            {
-              "id": "pemanasan global",
-              "en": "global warming"
-            }
-          ],
-          "answer": 0,
-          "key": "four-391-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["jinjibu", "saiyou", "shimekiri", "keep-rule"],
-          "trains": "to-shite-wa",
-          "meaning": {
-            "id": "Sebagai bagian SDM, kami wajib menjaga tenggat perekrutan.",
-            "en": "As the HR department, we must keep the hiring deadline."
-          },
-          "tokens": ["人事部", "としては、", "採用", "の", "締め切り", "を", "守る", "べきです"],
-          "distractors": ["再生"],
-          "key": "four-368-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hyouka"],
-          "meaning": {
-            "id": "evaluasi, penilaian",
-            "en": "evaluation"
-          },
-          "choices": ["ひょうか", "しょくぶつ", "節電"],
-          "answer": 0,
-          "key": "four-369-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ondanka"],
-          "jp": "おんだんか",
-          "choices": ["おんだんか", "しょくぶつ", "再生"],
-          "answer": 0,
-          "key": "four-392-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["soshou"],
-          "jp": "訴訟",
-          "choices": [
-            {
-              "id": "gugatan hukum",
-              "en": "lawsuit"
-            },
-            {
-              "id": "tumbuhan",
-              "en": "plants"
+              "id": "kebun raya",
+              "en": "botanical garden"
             },
             {
               "id": "emisi, pembuangan",
@@ -2363,7 +2254,19 @@
             }
           ],
           "answer": 0,
-          "key": "four-394-l03"
+          "key": "four-321-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hozen"],
+          "meaning": {
+            "id": "pelestarian",
+            "en": "preservation"
+          },
+          "choices": ["保全", "しょくぶつえん", "しょくぶつ"],
+          "answer": 0,
+          "key": "four-339-l04"
         },
         {
           "kind": "drill",
@@ -2376,55 +2279,43 @@
           },
           "tokens": ["昇進", "しただけでは、", "せいこう", "したことにはなりません"],
           "distractors": ["廃棄"],
-          "key": "four-370-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hyouban"],
-          "meaning": {
-            "id": "reputasi, ulasan",
-            "en": "reputation, review"
-          },
-          "choices": ["評判", "しょくぶつ", "廃棄"],
-          "answer": 0,
-          "key": "four-371-l04"
+          "key": "four-322-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["houtei"],
-          "jp": "ほうてい",
+          "words": ["shokubutsuen"],
+          "jp": "しょくぶつえん",
           "choices": [
             {
-              "id": "ruang sidang",
-              "en": "courtroom"
+              "id": "kebun raya",
+              "en": "botanical garden"
             },
             {
-              "id": "tumbuhan",
-              "en": "plants"
+              "id": "pengumpulan kembali",
+              "en": "collection, recovery"
             },
             {
-              "id": "penghapusan data",
-              "en": "deletion, removal"
+              "id": "pengurangan, pemangkasan",
+              "en": "reduction, cutback"
             }
           ],
           "answer": 0,
-          "key": "four-396-l02"
+          "key": "four-324-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["bengo"],
-          "jp": "弁護",
+          "words": ["kiyaku"],
+          "jp": "規約",
           "choices": [
             {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
+              "id": "ketentuan, tata tertib",
+              "en": "terms, agreement"
             },
             {
-              "id": "tumbuhan",
-              "en": "plants"
+              "id": "kebun raya",
+              "en": "botanical garden"
             },
             {
               "id": "hemat listrik",
@@ -2432,94 +2323,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-399-l03"
-        }
-      ],
-      "sessions": [
-        {
-          "cards": [],
-          "exercises": [
-            "s4-write-b",
-            "s4-match-1",
-            "four-343-l06",
-            "four-345-l02",
-            "s4-write-a",
-            "four-363-l04",
-            "s4-write-a2",
-            "four-346-l06",
-            "four-348-l02",
-            "four-344-l03",
-            "s4-write-b2"
-          ]
-        },
-        {
-          "cards": [],
-          "exercises": [
-            "four-366-l06",
-            "four-367-l04",
-            "four-389-l03",
-            "four-391-l02",
-            "four-368-l06",
-            "four-369-l04",
-            "four-392-l02j",
-            "four-394-l03",
-            "four-370-l06",
-            "four-371-l04",
-            "four-396-l02",
-            "four-399-l03"
-          ]
-        }
-      ]
-    },
-    {
-      "key": "palm",
-      "title": {
-        "id": "Tantangan",
-        "en": "Challenge"
-      },
-      "cards": [],
-      "exercises": [
-        {
-          "key": "palm-write-a",
-          "kind": "write",
-          "target": "yue-ni",
-          "prompt": {
-            "id": "Katakan: oleh karena pelestarian sumber daya, daur ulang penting.",
-            "en": "Say: for resource preservation, recycling technology matters."
-          },
-          "accept": [
-            "^(?:しげん|資源)の(?:ほぜん|保全)ゆえに(?:さいせい|再生)の(?:ぎじゅつ|技術)が(?:たいせつ|大切)です$"
-          ],
-          "example": "資源の保全ゆえに、再生の技術が大切です",
-          "words": ["shigen", "hozen", "saisei", "gijutsu", "taisetsu"]
-        },
-        {
-          "key": "palm-write-b",
-          "kind": "write",
-          "target": "ni-kagiru",
-          "prompt": {
-            "id": "Katakan: untuk menekan emisi, paling mantap hemat listrik tiap hari.",
-            "en": "Say: to cut emissions, nothing beats saving power daily."
-          },
-          "accept": [
-            "^(?:はいしゅつ|排出)をへらすには(?:まいにち|毎日)の(?:せつでん|節電)にかぎります$"
-          ],
-          "example": "排出をへらすには、毎日の節電にかぎります",
-          "words": ["haishutsu", "every-day", "setsuden"]
-        },
-        {
-          "key": "palm-write-b2",
-          "kind": "write",
-          "target": "ni-kagiru",
-          "prompt": {
-            "id": "Katakan: saat lelah, paling mantap jalan santai di taman tumbuhan.",
-            "en": "Say: when tired, nothing beats walking in a plant park."
-          },
-          "accept": [
-            "^(?:つかれた|疲れた)(?:とき|時)は(?:しょくぶつ|植物)の(?:こうえん|公園)を(?:あるく|歩く)にかぎります$"
-          ],
-          "example": "疲れた時は、しょくぶつの公園を歩くにかぎります",
-          "words": ["tsukareta", "toki", "shokubutsu", "park", "walk-v"]
+          "key": "four-320-l03"
         },
         {
           "kind": "drill",
@@ -2532,21 +2336,33 @@
           },
           "tokens": ["私", "としては、この", "選択", "がいちばん", "良い", "と", "思います"],
           "distractors": ["廃棄"],
-          "key": "palm-410-l06"
+          "key": "four-342-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shigen"],
+          "meaning": {
+            "id": "sumber daya",
+            "en": "resources"
+          },
+          "choices": ["資源", "しょくぶつえん", "回収"],
+          "answer": 0,
+          "key": "four-343-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hihan"],
-          "jp": "批判",
+          "words": ["saibansho"],
+          "jp": "裁判所",
           "choices": [
             {
-              "id": "kritik",
-              "en": "criticism"
+              "id": "gedung pengadilan",
+              "en": "courthouse, court"
             },
             {
-              "id": "tumbuhan",
-              "en": "plants"
+              "id": "kebun raya",
+              "en": "botanical garden"
             },
             {
               "id": "hemat listrik",
@@ -2554,41 +2370,29 @@
             }
           ],
           "answer": 0,
-          "key": "palm-420-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shigan"],
-          "meaning": {
-            "id": "lamaran, pendaftaran",
-            "en": "application"
-          },
-          "choices": ["志願", "しょくぶつ", "おんだんか"],
-          "answer": 0,
-          "key": "palm-421-l04"
+          "key": "four-365-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["saiban"],
-          "jp": "裁判",
+          "words": ["hogo"],
+          "jp": "保護",
           "choices": [
             {
-              "id": "persidangan",
-              "en": "trial"
+              "id": "perlindungan",
+              "en": "protection"
             },
             {
-              "id": "tumbuhan",
-              "en": "plants"
+              "id": "kebun raya",
+              "en": "botanical garden"
             },
             {
-              "id": "pemanasan global",
-              "en": "global warming"
+              "id": "penghapusan",
+              "en": "deletion, removal"
             }
           ],
           "answer": 0,
-          "key": "palm-422-l02"
+          "key": "four-367-l02"
         },
         {
           "kind": "drill",
@@ -2609,31 +2413,90 @@
             "明日",
             "終わります"
           ],
-          "distractors": ["節電"],
-          "key": "palm-411-l06"
+          "distractors": ["とぼしい"],
+          "key": "four-344-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shizen"],
+          "meaning": {
+            "id": "alam",
+            "en": "nature"
+          },
+          "choices": ["自然", "しょくぶつえん", "回収"],
+          "answer": 0,
+          "key": "four-345-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["haiki"],
-          "jp": "廃棄",
-          "choices": ["廃棄", "しょくぶつ", "さくじょ"],
+          "words": ["ondanka"],
+          "jp": "おんだんか",
+          "choices": ["おんだんか", "しょくぶつえん", "排出"],
           "answer": 0,
-          "key": "palm-423-l02j"
+          "key": "four-368-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hyouka"],
-          "jp": "ひょうか",
+          "words": ["hourei"],
+          "jp": "ほうれい",
           "choices": [
             {
-              "id": "evaluasi, penilaian",
-              "en": "evaluation"
+              "id": "peraturan perundangan",
+              "en": "laws and ordinances"
             },
             {
-              "id": "tumbuhan",
-              "en": "plants"
+              "id": "kebun raya",
+              "en": "botanical garden"
+            },
+            {
+              "id": "penghapusan",
+              "en": "deletion, removal"
+            }
+          ],
+          "answer": 0,
+          "key": "four-370-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shiryou", "sekkei", "good"],
+          "trains": "ue-de-wa",
+          "meaning": {
+            "id": "Menurut dokumen, rancangan ini yang paling bagus.",
+            "en": "On paper, based on the documents, this design is the best."
+          },
+          "tokens": ["資料", "のうえでは、この", "設計", "がいちばん", "良い", "です"],
+          "distractors": ["再生"],
+          "key": "four-346-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["seitaikei"],
+          "meaning": {
+            "id": "ekosistem",
+            "en": "ecosystem"
+          },
+          "choices": ["せいたいけい", "しょくぶつえん", "排出"],
+          "answer": 0,
+          "key": "four-347-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kiyaku"],
+          "jp": "規約",
+          "choices": [
+            {
+              "id": "ketentuan, tata tertib",
+              "en": "terms, agreement"
+            },
+            {
+              "id": "kebun raya",
+              "en": "botanical garden"
             },
             {
               "id": "hemat listrik",
@@ -2641,32 +2504,252 @@
             }
           ],
           "answer": 0,
-          "key": "palm-425-l03"
+          "key": "four-372-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kijun"],
-          "meaning": {
-            "id": "standar acuan",
-            "en": "standard, criteria"
-          },
-          "choices": ["きじゅん", "しょくぶつ", "排出"],
+          "type": "L03",
+          "words": ["jourei"],
+          "jp": "条例",
+          "choices": [
+            {
+              "id": "peraturan daerah",
+              "en": "local ordinance"
+            },
+            {
+              "id": "kebun raya",
+              "en": "botanical garden"
+            },
+            {
+              "id": "tumbuhan",
+              "en": "plants"
+            }
+          ],
           "answer": 0,
-          "key": "palm-426-l04"
+          "key": "four-374-l03"
+        }
+      ],
+      "sessions": [
+        {
+          "cards": [],
+          "exercises": [
+            "s4-write-b",
+            "s4-match-1",
+            "four-319-l06",
+            "four-321-l02",
+            "s4-write-a",
+            "four-339-l04",
+            "s4-write-a2",
+            "four-322-l06",
+            "four-324-l02",
+            "four-320-l03",
+            "s4-write-b2"
+          ]
+        },
+        {
+          "cards": [],
+          "exercises": [
+            "four-342-l06",
+            "four-343-l04",
+            "four-365-l03",
+            "four-367-l02",
+            "four-344-l06",
+            "four-345-l04",
+            "four-368-l02j",
+            "four-370-l03",
+            "four-346-l06",
+            "four-347-l04",
+            "four-372-l02",
+            "four-374-l03"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "palm",
+      "title": {
+        "id": "Tantangan",
+        "en": "Challenge"
+      },
+      "cards": [],
+      "exercises": [
+        {
+          "key": "palm-write-a",
+          "kind": "write",
+          "target": "yue-ni",
+          "prompt": {
+            "id": "Katakan: oleh karena kekurangan sumber daya, teknologi daur ulang menjadi penting.",
+            "en": "Say: due to the shortage of resources, recycling technology is important."
+          },
+          "accept": [
+            "^(?:しげん|資源)の(?:ふそく|不足)ゆえに(?:さいせい|再生)の(?:ぎじゅつ|技術)が(?:たいせつ|大切)です$"
+          ],
+          "example": "資源の不足ゆえに、再生の技術が大切です",
+          "words": ["shigen", "fusoku", "saisei", "gijutsu", "taisetsu"]
+        },
+        {
+          "key": "palm-write-b",
+          "kind": "write",
+          "target": "ni-kagiru",
+          "prompt": {
+            "id": "Katakan: untuk mengurangi pembuangan sampah, paling mantap memang daur ulang.",
+            "en": "Say: to reduce waste discharge, nothing beats recycling."
+          },
+          "accept": ["^(?:ごみ)の(?:はいしゅつ|排出)をへらすには(?:さいせい|再生)にかぎります$"],
+          "example": "ごみの排出をへらすには、再生にかぎります",
+          "words": ["gomi", "haishutsu", "saisei"]
+        },
+        {
+          "key": "palm-write-b2",
+          "kind": "write",
+          "target": "ni-kagiru",
+          "prompt": {
+            "id": "Katakan: saat lelah, paling mantap berjalan-jalan di kebun raya.",
+            "en": "Say: when tired, nothing beats walking in a botanical garden."
+          },
+          "accept": [
+            "^(?:つかれた|疲れた)(?:とき|時)は(?:しょくぶつえん|植物園)を(?:あるく|歩く)にかぎります$"
+          ],
+          "example": "疲れた時は、しょくぶつえんを歩くにかぎります",
+          "words": ["tsukareta", "toki", "shokubutsuen", "walk-v"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["senmon", "chishiki", "sekkei", "good"],
+          "words": ["kennin", "kimeta", "seiippai", "work-masu"],
+          "trains": "ue-wa",
+          "meaning": {
+            "id": "Karena sudah memutuskan rangkap jabatan, saya bekerja sekuat tenaga.",
+            "en": "Now that I chose a dual post, I will work my hardest."
+          },
+          "tokens": ["兼任", "を", "決めた", "うえは、", "精一杯", "働きます"],
+          "distractors": ["廃棄物"],
+          "key": "palm-386-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["junkan"],
+          "jp": "循環",
+          "choices": [
+            {
+              "id": "sirkulasi, daur",
+              "en": "circulation, cycle"
+            },
+            {
+              "id": "kebun raya",
+              "en": "botanical garden"
+            },
+            {
+              "id": "pengumpulan kembali",
+              "en": "collection, recovery"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-396-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shinrin"],
+          "meaning": {
+            "id": "hutan rimba",
+            "en": "forest"
+          },
+          "choices": ["森林", "しょくぶつえん", "しょくぶつ"],
+          "answer": 0,
+          "key": "palm-397-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["saibansho"],
+          "jp": "裁判所",
+          "choices": [
+            {
+              "id": "gedung pengadilan",
+              "en": "courthouse, court"
+            },
+            {
+              "id": "kebun raya",
+              "en": "botanical garden"
+            },
+            {
+              "id": "hemat listrik",
+              "en": "power saving"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-398-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shoushin", "sekinin", "effort-masu"],
+          "trains": "ue-wa",
+          "meaning": {
+            "id": "Karena sudah naik jabatan, saya berusaha dengan penuh tanggung jawab.",
+            "en": "Now that I got promoted, I will work responsibly."
+          },
+          "tokens": ["昇進", "したうえは、", "責任", "をもって", "がんばります"],
+          "distractors": ["おんだんか"],
+          "key": "palm-387-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["haiki"],
+          "jp": "廃棄",
+          "choices": ["廃棄", "しょくぶつえん", "回収"],
+          "answer": 0,
+          "key": "palm-399-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hozen"],
+          "jp": "保全",
+          "choices": [
+            {
+              "id": "pelestarian",
+              "en": "preservation"
+            },
+            {
+              "id": "kebun raya",
+              "en": "botanical garden"
+            },
+            {
+              "id": "tumbuhan",
+              "en": "plants"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-400-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kenpou"],
+          "meaning": {
+            "id": "konstitusi",
+            "en": "constitution"
+          },
+          "choices": ["憲法", "しょくぶつえん", "回収"],
+          "answer": 0,
+          "key": "palm-401-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["rule-n", "kennin", "mondai"],
           "trains": "ue-de-wa",
           "meaning": {
-            "id": "Secara pengetahuan keahlian, rancangan ini bagus.",
-            "en": "In terms of specialist knowledge, this design is good."
+            "id": "Menurut aturan, rangkap jabatan tidak ada masalah.",
+            "en": "Under the rules, a concurrent post is no problem."
           },
-          "tokens": ["専門", "の", "知識", "のうえでは、この", "設計", "が", "良い", "です"],
-          "distractors": ["排出"],
-          "key": "palm-412-l06"
+          "tokens": ["ルール", "のうえでは、", "兼任", "は", "問題", "がありません"],
+          "distractors": ["廃棄"],
+          "key": "palm-388-l06"
         }
       ],
       "sessions": [
@@ -2674,17 +2757,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-410-l06",
-            "palm-420-l03",
-            "palm-421-l04",
-            "palm-422-l02",
+            "palm-386-l06",
+            "palm-396-l03",
+            "palm-397-l04",
+            "palm-398-l02",
             "palm-write-b",
-            "palm-411-l06",
-            "palm-423-l02j",
-            "palm-425-l03",
+            "palm-387-l06",
+            "palm-399-l02j",
+            "palm-400-l03",
             "palm-write-b2",
-            "palm-426-l04",
-            "palm-412-l06"
+            "palm-401-l04",
+            "palm-388-l06"
           ]
         }
       ]
@@ -2716,14 +2799,14 @@
           "kind": "write",
           "target": "ni-kagiru",
           "prompt": {
-            "id": "Katakan: saat lelah, paling mantap jalan santai di taman tumbuhan.",
-            "en": "Say: when tired, nothing beats walking in a plant park."
+            "id": "Katakan: saat lelah, paling mantap berjalan-jalan di kebun raya.",
+            "en": "Say: when tired, nothing beats walking in a botanical garden."
           },
           "accept": [
-            "^(?:つかれた|疲れた)(?:とき|時)は(?:しょくぶつ|植物)の(?:こうえん|公園)を(?:あるく|歩く)にかぎります$"
+            "^(?:つかれた|疲れた)(?:とき|時)は(?:しょくぶつえん|植物園)を(?:あるく|歩く)にかぎります$"
           ],
-          "example": "疲れた時は、しょくぶつの公園を歩くにかぎります",
-          "words": ["tsukareta", "toki", "shokubutsu", "park", "walk-v"]
+          "example": "疲れた時は、しょくぶつえんを歩くにかぎります",
+          "words": ["tsukareta", "toki", "shokubutsuen", "walk-v"]
         },
         {
           "key": "rev-write-a2",
@@ -2754,140 +2837,143 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["saisei", "haiki", "ondanka", "sakujo"]
+          "words": ["saisei", "haiki", "ondanka", "haikibutsu"]
         },
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["haishutsu", "setsuden", "shokubutsu"]
+          "words": ["toboshii", "yasei", "sakugen", "sakujo"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["haishutsu", "setsuden", "shokubutsu", "kaishuu", "shokubutsuen"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["mejirushi"],
+          "words": ["jouyaku"],
           "meaning": {
-            "id": "tanda patokan",
-            "en": "landmark, mark"
+            "id": "perjanjian internasional",
+            "en": "treaty"
           },
-          "choices": ["目印", "しょくぶつ", "さくじょ"],
+          "choices": ["条約", "しょくぶつえん", "排出"],
           "answer": 0,
-          "key": "review-446-l04"
+          "key": "review-422-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["soshou"],
-          "jp": "訴訟",
+          "words": ["hourei"],
+          "jp": "ほうれい",
           "choices": [
             {
-              "id": "gugatan hukum",
-              "en": "lawsuit"
+              "id": "peraturan perundangan",
+              "en": "laws and ordinances"
             },
             {
-              "id": "tumbuhan",
-              "en": "plants"
+              "id": "kebun raya",
+              "en": "botanical garden"
             },
             {
-              "id": "emisi, pembuangan",
-              "en": "emission"
+              "id": "penghapusan",
+              "en": "deletion, removal"
             }
           ],
           "answer": 0,
-          "key": "review-448-l02"
+          "key": "review-424-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kennin", "kimeta", "seiippai", "work-masu"],
+          "words": ["new", "houshin", "kimeta", "senryaku", "jikkou"],
           "trains": "ue-wa",
           "meaning": {
-            "id": "Karena sudah memutuskan rangkap jabatan, aku bekerja keras.",
-            "en": "Now that I chose a dual post, I will work my hardest."
+            "id": "Karena sudah menentukan arah kebijakan baru, kami berniat menjalankan strateginya.",
+            "en": "Now that we set a new policy, we intend to execute the strategy."
           },
-          "tokens": ["兼任", "を", "決めた", "うえは、", "精一杯", "働きます"],
-          "distractors": ["排出"],
-          "key": "review-453-l06"
+          "tokens": [
+            "新しい",
+            "方針",
+            "を",
+            "決めた",
+            "うえは、",
+            "戦略",
+            "を",
+            "じっこう",
+            "するつもりです"
+          ],
+          "distractors": ["廃棄"],
+          "key": "review-429-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shomei"],
+          "words": ["saiban"],
           "meaning": {
-            "id": "tanda tangan",
-            "en": "signature"
+            "id": "persidangan",
+            "en": "trial"
           },
-          "choices": ["署名", "しょくぶつ", "節電"],
+          "choices": ["裁判", "しょくぶつえん", "排出"],
           "answer": 0,
-          "key": "review-450-l04"
+          "key": "review-426-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["bengo"],
-          "jp": "弁護",
+          "words": ["jourei"],
+          "jp": "条例",
           "choices": [
             {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
+              "id": "peraturan daerah",
+              "en": "local ordinance"
+            },
+            {
+              "id": "kebun raya",
+              "en": "botanical garden"
             },
             {
               "id": "tumbuhan",
               "en": "plants"
-            },
-            {
-              "id": "hemat listrik",
-              "en": "power saving"
             }
           ],
           "answer": 0,
-          "key": "review-452-l02"
+          "key": "review-428-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shoushin", "sekinin", "effort-masu"],
-          "trains": "ue-wa",
+          "words": ["money", "akihabara"],
+          "trains": "you-ni-mo-nai",
           "meaning": {
-            "id": "Karena sudah naik jabatan, aku berusaha penuh tanggung jawab.",
-            "en": "Now that I got promoted, I will work responsibly."
+            "id": "Karena tak ada uang, mau pergi ke Akihabara pun tak bisa.",
+            "en": "Without money, I cannot go to Akihabara even if I try."
           },
-          "tokens": ["昇進", "したうえは、", "責任", "をもって", "がんばります"],
-          "distractors": ["おんだんか"],
-          "key": "review-457-l06"
+          "tokens": ["お金", "がなくて、", "秋葉原", "へいこうにもいけません"],
+          "distractors": ["野生"],
+          "key": "review-433-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hyouban"],
-          "jp": "評判",
+          "words": ["shigen"],
+          "jp": "資源",
           "choices": [
             {
-              "id": "reputasi, ulasan",
-              "en": "reputation, review"
+              "id": "sumber daya",
+              "en": "resources"
             },
             {
-              "id": "tumbuhan",
-              "en": "plants"
+              "id": "kebun raya",
+              "en": "botanical garden"
             },
             {
-              "id": "pembuangan limbah",
-              "en": "disposal"
+              "id": "pengumpulan kembali",
+              "en": "collection, recovery"
             }
           ],
           "answer": 0,
-          "key": "review-447-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tochou"],
-          "meaning": {
-            "id": "Balai Kota Tokyo",
-            "en": "Tokyo Metro Gov"
-          },
-          "choices": ["都庁", "しょくぶつ", "廃棄"],
-          "answer": 0,
-          "key": "review-454-l04"
+          "key": "review-423-l03"
         }
       ],
       "sessions": [
@@ -2896,18 +2982,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-446-l04",
-            "review-448-l02",
-            "review-453-l06",
+            "review-422-l04",
+            "review-424-l02",
+            "review-429-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-450-l04",
-            "review-452-l02",
+            "review-426-l04",
+            "review-428-l02",
             "rev-write-a2",
-            "review-457-l06",
+            "review-433-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-447-l03",
-            "review-454-l04"
+            "review-423-l03"
           ]
         }
       ]

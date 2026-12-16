@@ -16,17 +16,19 @@ STAGES_YOKOHAMA = [
      'On the occasion of, as a turning point, and ahead of.', 'warga-yokohama'),
     (59, 'Gudang Bata Merah', 'Red Brick Warehouse', 'Sesuai reputasi, hanya gara-gara, dan dilihat dari.',
      'True to reputation, just because, and judging even from.', 'seni-yokohama'),
-    (60, 'Proyek & Bisnis', 'Projects & Business', 'Berdasarkan, kalau soal keahlian, dan memang begitulah.',
-     'Based on, when it comes to skill, and that is what it is.', 'bisnis-yokohama'),
-    (61, 'Taman Yamashita', 'Yamashita Park', 'Kalau bisa, padahal seandainya, dan terasa tak tertahan.',
-     'If only I could, even though, and unbearably felt.', 'taman-yokohama'),
+    (60, 'Bisnis & Taman Yamashita', 'Business & Yamashita Park',
+     'Berdasarkan, kalau soal keahlian, kalau bisa, dan padahal seandainya.',
+     'Based on, when it comes to skill, if I possibly could, and even though.', 'bisnis-yokohama'),
+    (61, 'Siaga Cuaca Teluk', 'Bay Weather Safety',
+     'Memang … sih tapi, terasa tak tertahan, dan berharap tiada henti.',
+     'Indeed … but, cannot help feeling, and endlessly wishing.', 'taman-yokohama'),
     (62, 'Sejarah Pelabuhan', 'Port History', 'Setelah proses panjang, ujung-ujungnya, dan karena terlalu.',
-     'After a long process, in the end, and out of excessive.', 'sejarah-yokohama'),
+     'After a long process, in the end, and out of excessive emotion.', 'sejarah-yokohama'),
     (63, 'Rapat & Negosiasi', 'Meetings & Negotiation', 'Terpaksa harus, bukan hanya, dan tak lain adalah.',
      'Forced to, not only, and none other than.', 'rapat-yokohama'),
-    (64, 'Berita & Media', 'News & Media', 'Andaikan, menurut kabar, dan dianggap sebagai.',
-     'Supposing, word has it, and widely regarded as.', 'media-yokohama'),
-    (65, 'Menuju Tokyo', 'Bound for Tokyo', 'Sangat luar biasa, sejauh yang tahu, dan justru setelah.',
+    (64, 'Berita & Media', 'News & Media', 'Kalau demi / kalau memang, menurut kabar, dan dianggap sebagai.',
+     'If it is for the sake of, word has it, and widely regarded as.', 'media-yokohama'),
+    (65, 'Menuju Tokyo', 'Bound for Tokyo', 'Sangat luar biasa, sejauh yang diketahui, dan justru setelah.',
      'To the utmost, as far as I know, and precisely after.', 'tamat-yokohama'),
 ]
 for sid, title, english_title, summary, english_summary, badge in STAGES_YOKOHAMA:
@@ -38,5 +40,7 @@ sign('中華街', 'ちゅうかがい', 'Pecinan (Chukagai)', 'Chinatown', 'jala
 sign('避難所', 'ひなんじょ', 'tempat pengungsian', 'evacuation shelter', 'jalan')
 sign('展示室', 'てんじしつ', 'ruang pameran', 'exhibition room', 'jalan')
 
-# Kata komposit N2 supaya pemotong glosarium tidak memecah 撤回する menjadi 撤 + 回す.
+# Kata komposit dan bentuk ubahan N2 supaya pemotong glosarium tidak memecah atau salah membaca (mis. 撤回する != 撤 + 回す).
 gloss('撤回する', 'てっかいする', 'mencabut / menarik kembali', 'withdraw / revoke', always=True)
+gloss('通った', 'とおった', 'melewati (lampau)', 'passed through', always=True)
+gloss('日本一', 'にほんいち', 'nomor satu di Jepang', 'number one in Japan', always=True)

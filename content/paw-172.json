@@ -42,6 +42,24 @@
       "spellings": ["名作"]
     },
     {
+      "key": "gaka",
+      "jp": "がか",
+      "meaning": {
+        "id": "pelukis",
+        "en": "painter"
+      },
+      "spellings": ["画家"]
+    },
+    {
+      "key": "aburae",
+      "jp": "あぶらえ",
+      "meaning": {
+        "id": "lukisan cat minyak",
+        "en": "oil painting"
+      },
+      "spellings": ["油絵"]
+    },
+    {
       "key": "choukoku",
       "jp": "ちょうこく",
       "meaning": {
@@ -67,6 +85,42 @@
         "en": "theater"
       },
       "spellings": ["劇場"]
+    },
+    {
+      "key": "kigeki",
+      "jp": "きげき",
+      "meaning": {
+        "id": "komedi",
+        "en": "comedy"
+      },
+      "spellings": ["喜劇"]
+    },
+    {
+      "key": "higeki",
+      "jp": "ひげき",
+      "meaning": {
+        "id": "tragedi",
+        "en": "tragedy"
+      },
+      "spellings": ["悲劇"]
+    },
+    {
+      "key": "enshutsu",
+      "jp": "えんしゅつ",
+      "meaning": {
+        "id": "penyutradaraan",
+        "en": "direction, staging"
+      },
+      "spellings": ["演出"]
+    },
+    {
+      "key": "kyakuseki",
+      "jp": "きゃくせき",
+      "meaning": {
+        "id": "kursi penonton",
+        "en": "audience seating"
+      },
+      "spellings": ["客席"]
     }
   ],
   "carriers": [
@@ -129,7 +183,10 @@
           "words": ["souko", "akarenga", "tenrankai"]
         },
         {
-          "words": ["meisaku"]
+          "words": ["meisaku", "gaka"]
+        },
+        {
+          "words": ["aburae"]
         },
         {
           "pattern": "dake-ni",
@@ -151,10 +208,10 @@
             {
               "pattern": "dake-ni",
               "words": ["tenrankai", "doryoku", "big", "kandou"],
-              "jp": "てんらんかいの努力が大きいだけに、感動も大きいです",
+              "jp": "てんらんかいのための努力が大きいだけに、感動も大きいです",
               "meaning": {
-                "id": "Karena usaha pameran besar, rasa harunya pun besar.",
-                "en": "Because exhibition effort was huge, emotion is huge."
+                "id": "Karena usaha untuk pameran besar, rasa harunya pun besar.",
+                "en": "Because the effort for the exhibition was huge, the emotion is huge."
               }
             }
           ],
@@ -184,13 +241,13 @@
           "kind": "write",
           "target": "dake-ni",
           "prompt": {
-            "id": "Katakan: karena usaha pameran besar, rasa harunya pun besar.",
-            "en": "Say: because exhibition effort was huge, emotion is huge."
+            "id": "Katakan: karena usaha untuk pameran besar, rasa harunya pun besar.",
+            "en": "Say: because the effort for the exhibition was huge, the emotion is huge."
           },
           "accept": [
-            "^(?:てんらんかい|展覧会)の(?:どりょく|努力)が(?:おおきい|大きい)だけに(?:かんどう|感動)も(?:おおきい|大きい)です$"
+            "^(?:てんらんかい|展覧会)のための(?:どりょく|努力)が(?:おおきい|大きい)だけに(?:かんどう|感動)も(?:おおきい|大きい)です$"
           ],
-          "example": "てんらんかいの努力が大きいだけに、感動も大きいです",
+          "example": "てんらんかいのための努力が大きいだけに、感動も大きいです",
           "words": ["tenrankai", "doryoku", "big", "kandou"]
         },
         {
@@ -210,7 +267,7 @@
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["souko", "akarenga", "tenrankai", "meisaku"]
+          "words": ["souko", "akarenga", "tenrankai", "meisaku", "gaka", "aburae"]
         },
         {
           "kind": "drill",
@@ -249,8 +306,8 @@
               "en": "art exhibition"
             },
             {
-              "id": "bahan masakan",
-              "en": "ingredients"
+              "id": "pengolahan masakan",
+              "en": "cooking, preparation"
             }
           ],
           "answer": 0,
@@ -271,8 +328,8 @@
               "en": "red brick"
             },
             {
-              "id": "bahan masakan",
-              "en": "ingredients"
+              "id": "pengolahan masakan",
+              "en": "cooking, preparation"
             }
           ],
           "answer": 0,
@@ -306,7 +363,7 @@
           },
           "before": "しょくざい",
           "after": "、蒸すか焼くかも大切です",
-          "choices": ["はもとより", "くせに", "どころか"],
+          "choices": ["はもとより", "にくらべて", "にとって"],
           "answer": 0,
           "key": "one-09-l09"
         },
@@ -318,7 +375,7 @@
             "id": "bata merah",
             "en": "red brick"
           },
-          "choices": ["あかれんが", "てんらんかい", "しょくざい"],
+          "choices": ["あかれんが", "てんらんかい", "調理"],
           "answer": 0,
           "key": "one-04-l04"
         },
@@ -343,22 +400,22 @@
             "id": "pameran seni",
             "en": "art exhibition"
           },
-          "choices": ["てんらんかい", "あかれんが", "しょくざい"],
+          "choices": ["てんらんかい", "あかれんが", "調理"],
           "answer": 0,
           "key": "one-06-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["kaikoku", "wangan", "giron", "begin-masu"],
+          "words": ["kaikoku", "yokohama", "giron"],
           "trains": "ni-sakidatte",
           "meaning": {
-            "id": "Menjelang buka pelabuhan, diskusi dimulai di teluk.",
-            "en": "Prior to opening the port, debate begins at the bay."
+            "id": "Menjelang pembukaan negara, diskusi dimulai di Yokohama.",
+            "en": "Prior to opening the country, debate began in Yokohama."
           },
           "before": "開国",
-          "after": "、湾岸で議論が始まります",
-          "choices": ["にさきだって", "くせに", "どころか"],
+          "after": "、横浜で議論がはじまりました",
+          "choices": ["にさきだって", "にくらべて", "にとって"],
           "answer": 0,
           "key": "one-19-l09"
         },
@@ -395,16 +452,50 @@
               "en": "masterpiece"
             },
             {
-              "id": "pameran seni",
-              "en": "art exhibition"
+              "id": "pelukis",
+              "en": "painter"
             },
             {
-              "id": "kedai masakan",
-              "en": "eatery"
+              "id": "mendidih",
+              "en": "boiling"
             }
           ],
           "answer": 0,
           "key": "one-33-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["gaka"],
+          "jp": "画家",
+          "choices": [
+            {
+              "id": "pelukis",
+              "en": "painter"
+            },
+            {
+              "id": "mahakarya",
+              "en": "masterpiece"
+            },
+            {
+              "id": "gudang",
+              "en": "warehouse"
+            }
+          ],
+          "answer": 0,
+          "key": "one-35-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kaori"],
+          "meaning": {
+            "id": "aroma, wangi",
+            "en": "fragrance, scent"
+          },
+          "choices": ["香り", "画家", "てんらんかい"],
+          "answer": 0,
+          "key": "one-52-l04"
         },
         {
           "kind": "drill",
@@ -417,41 +508,16 @@
               "en": "warehouse"
             },
             {
-              "id": "mahakarya",
-              "en": "masterpiece"
+              "id": "pelukis",
+              "en": "painter"
             },
             {
-              "id": "pameran seni",
-              "en": "art exhibition"
+              "id": "mahakarya",
+              "en": "masterpiece"
             }
           ],
           "answer": 0,
-          "key": "one-34-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kaori"],
-          "meaning": {
-            "id": "aroma, wangi",
-            "en": "fragrance, scent"
-          },
-          "choices": ["香り", "名作", "あかれんが"],
-          "answer": 0,
-          "key": "one-52-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shokuzai", "musu", "yaku", "taisetsu"],
-          "trains": "wa-motoyori",
-          "meaning": {
-            "id": "Bukan hanya bahan, cara kukus atau panggang penting.",
-            "en": "Not only ingredients, steaming or grilling matters."
-          },
-          "tokens": ["しょくざい", "はもとより、", "蒸す", "か", "焼く", "かも", "大切", "です"],
-          "distractors": ["名作"],
-          "key": "one-39-l06"
+          "key": "one-37-l02"
         },
         {
           "kind": "drill",
@@ -465,26 +531,11 @@
           },
           "decoys": [
             {
-              "id": "menghangatkan",
-              "en": "to warm up"
+              "id": "keras kepala",
+              "en": "stubborn"
             }
           ],
-          "key": "one-40-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["keiyaku", "naiyou", "kangaemasu"],
-          "trains": "ni-saishite",
-          "meaning": {
-            "id": "Pada saat kontrak, saya pikirkan isinya baik-baik.",
-            "en": "On signing the contract, I think it over carefully."
-          },
-          "before": "契約",
-          "after": "、内容をよく考えます",
-          "choices": ["にさいして", "くせに", "ついでに"],
-          "answer": 0,
-          "key": "one-48-l09"
+          "key": "one-41-l06j"
         },
         {
           "kind": "drill",
@@ -494,9 +545,90 @@
             "id": "mahakarya",
             "en": "masterpiece"
           },
-          "choices": ["名作", "てんらんかい", "料理屋"],
+          "choices": ["名作", "画家", "ふっとう"],
           "answer": 0,
-          "key": "one-49-l04"
+          "key": "one-34-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shokuzai", "musu", "yaku", "taisetsu"],
+          "trains": "wa-motoyori",
+          "meaning": {
+            "id": "Bukan hanya bahan, cara kukus atau panggang penting.",
+            "en": "Not only ingredients, steaming or grilling matters."
+          },
+          "tokens": ["しょくざい", "はもとより、", "蒸す", "か", "焼く", "かも", "大切", "です"],
+          "distractors": ["名作"],
+          "key": "one-42-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["gaka"],
+          "meaning": {
+            "id": "pelukis",
+            "en": "painter"
+          },
+          "choices": ["画家", "名作", "倉庫"],
+          "answer": 0,
+          "key": "one-36-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["aburae"],
+          "jp": "あぶらえ",
+          "choices": [
+            {
+              "id": "lukisan cat minyak",
+              "en": "oil painting"
+            },
+            {
+              "id": "pelukis",
+              "en": "painter"
+            },
+            {
+              "id": "mahakarya",
+              "en": "masterpiece"
+            }
+          ],
+          "answer": 0,
+          "key": "one-65-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yaku"],
+          "meaning": {
+            "id": "memanggang, membakar",
+            "en": "to grill, bake"
+          },
+          "choices": ["焼く", "招く", "たたく"],
+          "answer": 0,
+          "key": "one-82-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tenrankai"],
+          "jp": "てんらんかい",
+          "choices": [
+            {
+              "id": "pameran seni",
+              "en": "art exhibition"
+            },
+            {
+              "id": "lukisan cat minyak",
+              "en": "oil painting"
+            },
+            {
+              "id": "mendidih",
+              "en": "boiling"
+            }
+          ],
+          "answer": 0,
+          "key": "one-83-l02"
         },
         {
           "kind": "drill",
@@ -520,12 +652,22 @@
             "です"
           ],
           "distractors": ["名作"],
-          "key": "one-64-l06"
+          "key": "one-66-l06"
         },
         {
-          "key": "one-76-l05",
-          "kind": "match",
-          "words": ["akarenga", "tenrankai", "meisaku"]
+          "kind": "drill",
+          "type": "L09",
+          "words": ["kare", "makeru"],
+          "trains": "mono-ka",
+          "meaning": {
+            "id": "Mana mungkin aku kalah dari dia!",
+            "en": "No way will I lose to him!"
+          },
+          "before": "彼に負ける",
+          "after": "",
+          "choices": ["ものか", "ついでに", "たびに"],
+          "answer": 0,
+          "key": "one-80-l09"
         },
         {
           "kind": "drill",
@@ -533,12 +675,12 @@
           "words": ["tenrankai", "doryoku", "big", "kandou"],
           "trains": "dake-ni",
           "meaning": {
-            "id": "Karena usaha pameran besar, rasa harunya pun besar.",
-            "en": "Because exhibition effort was huge, emotion is huge."
+            "id": "Karena usaha untuk pameran besar, rasa harunya pun besar.",
+            "en": "Because the effort for the exhibition was huge, the emotion is huge."
           },
           "tokens": [
             "てんらんかい",
-            "の",
+            "のための",
             "努力",
             "が",
             "大きい",
@@ -548,30 +690,30 @@
             "大きい",
             "です"
           ],
-          "distractors": ["名作"],
-          "key": "one-66-l06"
+          "distractors": ["倉庫"],
+          "key": "one-68-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kaori"],
-          "jp": "香り",
+          "words": ["akarenga"],
+          "jp": "あかれんが",
           "choices": [
-            {
-              "id": "aroma, wangi",
-              "en": "fragrance, scent"
-            },
-            {
-              "id": "mahakarya",
-              "en": "masterpiece"
-            },
             {
               "id": "bata merah",
               "en": "red brick"
+            },
+            {
+              "id": "lukisan cat minyak",
+              "en": "oil painting"
+            },
+            {
+              "id": "mendidih",
+              "en": "boiling"
             }
           ],
           "answer": 0,
-          "key": "one-78-l03"
+          "key": "one-81-l03"
         },
         {
           "kind": "drill",
@@ -589,75 +731,19 @@
               "en": "masterpiece"
             }
           ],
-          "key": "one-65-l06j"
+          "key": "one-67-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yaku"],
+          "words": ["aburae"],
           "meaning": {
-            "id": "memanggang, membakar",
-            "en": "to grill, bake"
+            "id": "lukisan cat minyak",
+            "en": "oil painting"
           },
-          "choices": ["焼く", "招く", "たたく"],
+          "choices": ["あぶらえ", "画家", "名作"],
           "answer": 0,
-          "key": "one-79-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tenrankai"],
-          "jp": "てんらんかい",
-          "choices": [
-            {
-              "id": "pameran seni",
-              "en": "art exhibition"
-            },
-            {
-              "id": "mahakarya",
-              "en": "masterpiece"
-            },
-            {
-              "id": "tempat asli, autentik",
-              "en": "authentic home"
-            }
-          ],
-          "answer": 0,
-          "key": "one-85-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["akarenga"],
-          "jp": "あかれんが",
-          "choices": [
-            {
-              "id": "bata merah",
-              "en": "red brick"
-            },
-            {
-              "id": "mahakarya",
-              "en": "masterpiece"
-            },
-            {
-              "id": "tempat asli, autentik",
-              "en": "authentic home"
-            }
-          ],
-          "answer": 0,
-          "key": "one-83-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shokuzai"],
-          "meaning": {
-            "id": "bahan masakan",
-            "en": "ingredients"
-          },
-          "choices": ["しょくざい", "名作", "てんらんかい"],
-          "answer": 0,
-          "key": "one-84-l04"
+          "key": "one-87-l04"
         },
         {
           "kind": "drill",
@@ -679,29 +765,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-80-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["honba"],
-          "jp": "本場",
-          "choices": [
-            {
-              "id": "tempat asli, autentik",
-              "en": "authentic home"
-            },
-            {
-              "id": "mahakarya",
-              "en": "masterpiece"
-            },
-            {
-              "id": "bata merah",
-              "en": "red brick"
-            }
-          ],
-          "answer": 0,
-          "key": "one-98-l03"
+          "key": "one-88-l02"
         }
       ],
       "sessions": [
@@ -728,7 +792,7 @@
         {
           "cards": [
             {
-              "words": ["meisaku"]
+              "words": ["meisaku", "gaka"]
             },
             {
               "pattern": "dake-ni",
@@ -750,10 +814,10 @@
                 {
                   "pattern": "dake-ni",
                   "words": ["tenrankai", "doryoku", "big", "kandou"],
-                  "jp": "てんらんかいの努力が大きいだけに、感動も大きいです",
+                  "jp": "てんらんかいのための努力が大きいだけに、感動も大きいです",
                   "meaning": {
-                    "id": "Karena usaha pameran besar, rasa harunya pun besar.",
-                    "en": "Because exhibition effort was huge, emotion is huge."
+                    "id": "Karena usaha untuk pameran besar, rasa harunya pun besar.",
+                    "en": "Because the effort for the exhibition was huge, the emotion is huge."
                   }
                 }
               ],
@@ -765,32 +829,36 @@
           ],
           "exercises": [
             "one-33-l03",
-            "one-34-l02",
-            "s1-match-1",
+            "one-35-l02",
             "one-52-l04",
+            "one-37-l02",
             "s1-write-1",
-            "one-39-l06",
+            "one-41-l06j",
             "s1-write-2",
-            "one-40-l06j",
-            "one-48-l09",
-            "one-49-l04"
+            "one-34-l04",
+            "one-42-l06",
+            "one-36-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["aburae"]
+            }
+          ],
           "exercises": [
+            "one-65-l03",
+            "s1-match-1",
+            "one-82-l04",
+            "one-83-l02",
             "s1-write-3",
-            "one-64-l06",
-            "one-76-l05",
             "one-66-l06",
-            "one-78-l03",
-            "one-65-l06j",
-            "one-79-l04",
-            "one-85-l02",
-            "one-83-l03",
-            "one-84-l04",
-            "one-80-l02",
-            "one-98-l03"
+            "one-80-l09",
+            "one-68-l06",
+            "one-81-l03",
+            "one-67-l06j",
+            "one-87-l04",
+            "one-88-l02"
           ]
         }
       ]
@@ -806,7 +874,10 @@
           "words": ["fude", "gekijou"]
         },
         {
-          "words": ["choukoku"]
+          "words": ["choukoku", "kigeki", "higeki"]
+        },
+        {
+          "words": ["enshutsu", "kyakuseki"]
         },
         {
           "pattern": "bakari-ni",
@@ -818,11 +889,11 @@
           "examples": [
             {
               "pattern": "bakari-ni",
-              "words": ["fude", "wasureta", "tenji"],
-              "jp": "筆を忘れたばかりに、展示にまにあいませんでした",
+              "words": ["fude", "wasureta", "class-n"],
+              "jp": "筆を忘れたばかりに、授業にまにあいませんでした",
               "meaning": {
-                "id": "Hanya gara-gara lupa kuas, saya telat ke pameran.",
-                "en": "Just because I forgot my brush, I missed the show."
+                "id": "Hanya gara-gara lupa kuas, saya telat masuk kelas.",
+                "en": "Just because I forgot my brush, I was late for class."
               }
             },
             {
@@ -847,14 +918,14 @@
           "kind": "write",
           "target": "bakari-ni",
           "prompt": {
-            "id": "Katakan: hanya gara-gara lupa kuas, saya telat ke pameran.",
-            "en": "Say: just because I forgot my brush, I missed the show."
+            "id": "Katakan: hanya gara-gara lupa kuas, saya telat masuk kelas.",
+            "en": "Say: just because I forgot my brush, I was late for class."
           },
           "accept": [
-            "^(?:ふで|筆)を(?:わすれた|忘れた)ばかりに(?:てんじ|展示)にまにあいませんでした$"
+            "^(?:ふで|筆)を(?:わすれた|忘れた)ばかりに(?:じゅぎょう|授業)にまにあいませんでした$"
           ],
-          "example": "筆を忘れたばかりに、展示にまにあいませんでした",
-          "words": ["fude", "wasureta", "tenji"]
+          "example": "筆を忘れたばかりに、授業にまにあいませんでした",
+          "words": ["fude", "wasureta", "class-n"]
         },
         {
           "key": "s2-write-2",
@@ -875,19 +946,19 @@
           "kind": "write",
           "target": "bakari-ni",
           "prompt": {
-            "id": "Katakan: gara-gara buru-buru lihat ukiran, saya lupa kuas.",
-            "en": "Say: rushing to view the sculpture, I forgot my brush."
+            "id": "Katakan: gara-gara buru-buru lihat ukiran, saya lupa kamera.",
+            "en": "Say: rushing to view the sculpture, I forgot my camera."
           },
           "accept": [
-            "^(?:ちょうこく|彫刻)を(?:みる|見る)のをいそいだばかりに(?:ふで|筆)をわすれました$"
+            "^(?:ちょうこく|彫刻)を(?:みる|見る)のをいそいだばかりに(?:かめら)をわすれました$"
           ],
-          "example": "彫刻を見るのをいそいだばかりに、筆をわすれました",
-          "words": ["choukoku", "watch-v", "fude"]
+          "example": "彫刻を見るのをいそいだばかりに、カメラをわすれました",
+          "words": ["choukoku", "watch-v", "camera"]
         },
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["choukoku", "fude", "gekijou"]
+          "words": ["choukoku", "fude", "gekijou", "kigeki"]
         },
         {
           "kind": "drill",
@@ -904,12 +975,12 @@
               "en": "theater"
             },
             {
-              "id": "pameran seni",
-              "en": "art exhibition"
+              "id": "pelukis",
+              "en": "painter"
             }
           ],
           "answer": 0,
-          "key": "two-117-l03"
+          "key": "two-113-l03"
         },
         {
           "kind": "drill",
@@ -926,17 +997,17 @@
               "en": "writing brush"
             },
             {
-              "id": "bata merah",
-              "en": "red brick"
+              "id": "mahakarya",
+              "en": "masterpiece"
             }
           ],
           "answer": 0,
-          "key": "two-119-l02"
+          "key": "two-115-l02"
         },
         {
-          "key": "two-122-l05",
+          "key": "two-118-l05",
           "kind": "match",
-          "words": ["akarenga", "tenrankai", "meisaku", "fude"]
+          "words": ["meisaku", "gaka", "aburae", "fude"]
         },
         {
           "kind": "drill",
@@ -953,12 +1024,12 @@
               "en": "theater"
             },
             {
-              "id": "gudang",
-              "en": "warehouse"
+              "id": "pameran seni",
+              "en": "art exhibition"
             }
           ],
           "answer": 0,
-          "key": "two-121-l02"
+          "key": "two-117-l02"
         },
         {
           "kind": "drill",
@@ -975,22 +1046,22 @@
               "en": "writing brush"
             },
             {
-              "id": "bata merah",
-              "en": "red brick"
+              "id": "mahakarya",
+              "en": "masterpiece"
             }
           ],
           "answer": 0,
-          "key": "two-125-l03"
+          "key": "two-121-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shokuzai"],
-          "jp": "しょくざい",
+          "words": ["aburae"],
+          "jp": "あぶらえ",
           "choices": [
             {
-              "id": "bahan masakan",
-              "en": "ingredients"
+              "id": "lukisan cat minyak",
+              "en": "oil painting"
             },
             {
               "id": "gedung teater",
@@ -1002,66 +1073,64 @@
             }
           ],
           "answer": 0,
-          "key": "two-126-l02"
+          "key": "two-122-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["fude", "wasureta", "tenji"],
+          "words": ["fude", "wasureta", "class-n"],
           "trains": "bakari-ni",
           "meaning": {
-            "id": "Hanya gara-gara lupa kuas, saya telat ke pameran.",
-            "en": "Just because I forgot my brush, I missed the show."
+            "id": "Hanya gara-gara lupa kuas, saya telat masuk kelas.",
+            "en": "Just because I forgot my brush, I was late for class."
           },
-          "tokens": ["筆", "を", "忘れた", "ばかりに、", "展示", "にまにあいませんでした"],
+          "tokens": ["筆", "を", "忘れた", "ばかりに、", "授業", "にまにあいませんでした"],
           "distractors": ["名作"],
-          "key": "two-118-l06"
+          "key": "two-114-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yaku"],
-          "jp": "焼く",
+          "words": ["gaka"],
+          "jp": "画家",
           "choices": [
             {
-              "id": "memanggang, membakar",
-              "en": "to grill, bake"
+              "id": "pelukis",
+              "en": "painter"
             },
             {
-              "id": "mengundang",
-              "en": "to invite"
+              "id": "gedung teater",
+              "en": "theater"
             },
             {
-              "id": "mengetuk, memukul ringan",
-              "en": "to tap, knock"
+              "id": "mahakarya",
+              "en": "masterpiece"
             }
           ],
           "answer": 0,
-          "key": "two-129-l03"
+          "key": "two-125-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["honba", "shokuzai", "use-v", "nikuman", "delicious"],
+          "words": ["honba", "shokuzai", "nikuman", "delicious"],
           "trains": "dake-atte",
           "meaning": {
-            "id": "Pakai bahan asli, pantas bakpaonya enak sekali.",
-            "en": "Using authentic ingredients, the bun is delicious."
+            "id": "Karena memakai bahan asli, pantas bakpaonya enak sekali.",
+            "en": "Since it uses authentic ingredients, no wonder the meat bun is delicious."
           },
           "tokens": [
             "本場",
             "の",
             "しょくざい",
-            "を",
-            "使う",
-            "だけあって、",
+            "をつかっているだけあって、",
             "肉まん",
             "が",
             "おいしい",
             "です"
           ],
-          "distractors": ["倉庫"],
-          "key": "two-123-l06"
+          "distractors": ["筆"],
+          "key": "two-119-l06"
         },
         {
           "kind": "drill",
@@ -1074,28 +1143,78 @@
               "en": "sculpture"
             },
             {
-              "id": "gedung teater",
-              "en": "theater"
+              "id": "tragedi",
+              "en": "tragedy"
             },
             {
-              "id": "gudang",
-              "en": "warehouse"
+              "id": "pelukis",
+              "en": "painter"
             }
           ],
           "answer": 0,
-          "key": "two-145-l03"
+          "key": "two-141-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["fude"],
-          "meaning": {
-            "id": "kuas tulis",
-            "en": "writing brush"
-          },
-          "choices": ["筆", "彫刻", "名作"],
+          "type": "L02",
+          "words": ["kigeki"],
+          "jp": "喜劇",
+          "choices": [
+            {
+              "id": "komedi",
+              "en": "comedy"
+            },
+            {
+              "id": "tragedi",
+              "en": "tragedy"
+            },
+            {
+              "id": "patung ukiran",
+              "en": "sculpture"
+            }
+          ],
           "answer": 0,
-          "key": "two-159-l04"
+          "key": "two-142-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["higeki"],
+          "jp": "悲劇",
+          "choices": [
+            {
+              "id": "tragedi",
+              "en": "tragedy"
+            },
+            {
+              "id": "komedi",
+              "en": "comedy"
+            },
+            {
+              "id": "kuas tulis",
+              "en": "writing brush"
+            }
+          ],
+          "answer": 0,
+          "key": "two-143-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ticket", "wasureta", "gekijou"],
+          "trains": "bakari-ni",
+          "jp": "きっぷを忘れたばかりに、劇場にはいれませんでした",
+          "meaning": {
+            "id": "Hanya gara-gara lupa tiket, saya tak bisa masuk.",
+            "en": "Just because I forgot my ticket, I couldn't enter."
+          },
+          "decoys": [
+            {
+              "id": "bata merah",
+              "en": "red brick"
+            }
+          ],
+          "key": "two-146-l06j"
         },
         {
           "kind": "drill",
@@ -1107,8 +1226,20 @@
             "en": "Not only spicy food, meat buns are tasty too."
           },
           "tokens": ["辛い", "食べ物", "はもとより、", "肉まん", "も", "おいしい", "です"],
-          "distractors": ["てんらんかい"],
-          "key": "two-146-l06"
+          "distractors": ["倉庫"],
+          "key": "two-145-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["higeki"],
+          "meaning": {
+            "id": "tragedi",
+            "en": "tragedy"
+          },
+          "choices": ["悲劇", "喜劇", "筆"],
+          "answer": 0,
+          "key": "two-144-l04"
         },
         {
           "kind": "drill",
@@ -1131,8 +1262,98 @@
             "ていねい",
             "です"
           ],
-          "distractors": ["てんらんかい"],
-          "key": "two-148-l06"
+          "distractors": ["倉庫"],
+          "key": "two-147-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["fude"],
+          "meaning": {
+            "id": "kuas tulis",
+            "en": "writing brush"
+          },
+          "choices": ["筆", "悲劇", "彫刻"],
+          "answer": 0,
+          "key": "two-158-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["koukai", "toudai", "sea", "safe-na", "shirabemasu"],
+          "trains": "ni-sakidatte",
+          "meaning": {
+            "id": "Menjelang pelayaran, saya memeriksa keselamatan mercusuar dan laut.",
+            "en": "Prior to the voyage, I check the safety of the lighthouse and sea."
+          },
+          "tokens": ["航海", "にさきだって、", "灯台", "や", "海", "の", "安全", "を", "調べます"],
+          "distractors": ["筆"],
+          "alternatives": [
+            ["航海", "にさきだって、", "海", "の", "安全", "を", "灯台", "や", "調べます"]
+          ],
+          "key": "two-149-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["enshutsu"],
+          "jp": "演出",
+          "choices": [
+            {
+              "id": "penyutradaraan",
+              "en": "direction, staging"
+            },
+            {
+              "id": "kursi penonton",
+              "en": "audience seating"
+            },
+            {
+              "id": "kuas tulis",
+              "en": "writing brush"
+            }
+          ],
+          "answer": 0,
+          "key": "two-169-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kyakuseki"],
+          "jp": "客席",
+          "choices": [
+            {
+              "id": "kursi penonton",
+              "en": "audience seating"
+            },
+            {
+              "id": "penyutradaraan",
+              "en": "direction, staging"
+            },
+            {
+              "id": "tragedi",
+              "en": "tragedy"
+            }
+          ],
+          "answer": 0,
+          "key": "two-171-l02"
+        },
+        {
+          "key": "two-185-l05",
+          "kind": "match",
+          "words": ["gekijou", "choukoku", "kigeki", "higeki"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kaikoku", "yokohama", "giron"],
+          "trains": "ni-sakidatte",
+          "meaning": {
+            "id": "Menjelang pembukaan negara, diskusi dimulai di Yokohama.",
+            "en": "Prior to opening the country, debate began in Yokohama."
+          },
+          "tokens": ["開国", "にさきだって、", "横浜", "で", "議論", "がはじまりました"],
+          "distractors": ["喜劇"],
+          "key": "two-173-l06"
         },
         {
           "kind": "drill",
@@ -1142,123 +1363,39 @@
             "id": "gedung teater",
             "en": "theater"
           },
-          "choices": ["劇場", "彫刻", "てんらんかい"],
+          "choices": ["劇場", "客席", "喜劇"],
           "answer": 0,
-          "key": "two-161-l04"
+          "key": "two-188-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["koukai", "toudai", "sea", "nagameru"],
-          "trains": "ni-sakidatte",
+          "words": ["chuukagai", "famous", "ryouriya", "chouri", "teinei"],
+          "trains": "dake-atte",
+          "jp": "中華街で有名な料理屋だけあって、調理がていねいです",
           "meaning": {
-            "id": "Menjelang pelayaran, saya memandang mercusuar.",
-            "en": "Prior to a voyage, I gaze at the lighthouse."
+            "id": "Sesuai kedai terkenal Pecinan, masakannya teliti.",
+            "en": "True to a famous Chinatown eatery, cooking is neat."
           },
-          "tokens": [
-            "航海",
-            "にさきだって、",
-            "灯台",
-            "と",
-            "海",
-            "を",
-            "眺める",
-            "ことにしています"
+          "decoys": [
+            {
+              "id": "penyutradaraan",
+              "en": "direction, staging"
+            }
           ],
-          "distractors": ["あかれんが"],
-          "alternatives": [
-            ["航海", "にさきだって、", "海", "を", "灯台", "と", "眺める", "ことにしています"]
-          ],
-          "key": "two-150-l06"
+          "key": "two-174-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["honba"],
+          "words": ["enshutsu"],
           "meaning": {
-            "id": "tempat asli, autentik",
-            "en": "authentic home"
+            "id": "penyutradaraan",
+            "en": "direction, staging"
           },
-          "choices": ["本場", "彫刻", "筆"],
+          "choices": ["演出", "客席", "筆"],
           "answer": 0,
-          "key": "two-165-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tenrankai", "doryoku", "big", "kandou"],
-          "trains": "dake-ni",
-          "jp": "てんらんかいの努力が大きいだけに、感動も大きいです",
-          "meaning": {
-            "id": "Karena usaha pameran besar, rasa harunya pun besar.",
-            "en": "Because exhibition effort was huge, emotion is huge."
-          },
-          "decoys": [
-            {
-              "id": "patung ukiran",
-              "en": "sculpture"
-            }
-          ],
-          "key": "two-151-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kaikoku", "wangan", "giron", "begin-masu"],
-          "trains": "ni-sakidatte",
-          "meaning": {
-            "id": "Menjelang buka pelabuhan, diskusi dimulai di teluk.",
-            "en": "Prior to opening the port, debate begins at the bay."
-          },
-          "tokens": ["開国", "にさきだって、", "湾岸", "で", "議論", "が", "始まります"],
-          "distractors": ["あかれんが"],
-          "alternatives": [["開国", "にさきだって、", "議論", "が", "湾岸", "で", "始まります"]],
-          "key": "two-175-l06"
-        },
-        {
-          "key": "two-187-l05",
-          "kind": "match",
-          "words": ["fude", "gekijou", "choukoku", "kaori"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["fude", "wasureta", "tenji"],
-          "trains": "bakari-ni",
-          "jp": "筆を忘れたばかりに、展示にまにあいませんでした",
-          "meaning": {
-            "id": "Hanya gara-gara lupa kuas, saya telat ke pameran.",
-            "en": "Just because I forgot my brush, I missed the show."
-          },
-          "decoys": [
-            {
-              "id": "pameran seni",
-              "en": "art exhibition"
-            }
-          ],
-          "key": "two-176-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shokuzai"],
-          "jp": "しょくざい",
-          "choices": [
-            {
-              "id": "bahan masakan",
-              "en": "ingredients"
-            },
-            {
-              "id": "patung ukiran",
-              "en": "sculpture"
-            },
-            {
-              "id": "gedung teater",
-              "en": "theater"
-            }
-          ],
-          "answer": 0,
-          "key": "two-189-l03"
+          "key": "two-170-l04"
         },
         {
           "kind": "drill",
@@ -1270,138 +1407,55 @@
             "en": "Chinatown has many tourists regardless of weather."
           },
           "tokens": ["中華街", "は", "天気", "をとわず", "観光客", "が", "多い", "です"],
-          "distractors": ["倉庫"],
-          "key": "two-177-l06"
+          "distractors": ["喜劇"],
+          "key": "two-175-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["choukoku"],
+          "words": ["kyakuseki"],
           "meaning": {
-            "id": "patung ukiran",
-            "en": "sculpture"
+            "id": "kursi penonton",
+            "en": "audience seating"
           },
-          "choices": ["彫刻", "劇場", "倉庫"],
+          "choices": ["客席", "演出", "悲劇"],
           "answer": 0,
-          "key": "two-190-l04"
+          "key": "two-172-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["ticket", "wasureta", "gekijou"],
-          "trains": "bakari-ni",
-          "jp": "きっぷを忘れたばかりに、劇場にはいれませんでした",
+          "words": ["nikuman", "country", "like-na", "person", "many-a"],
+          "trains": "wo-towazu",
           "meaning": {
-            "id": "Hanya gara-gara lupa tiket, saya tak bisa masuk.",
-            "en": "Just because I forgot my ticket, I couldn't enter."
+            "id": "Bakpao daging disukai orang tanpa memandang negara.",
+            "en": "People love steamed buns regardless of country."
           },
-          "decoys": [
-            {
-              "id": "mahakarya",
-              "en": "masterpiece"
-            }
-          ],
-          "key": "two-178-l06j"
+          "tokens": ["肉まん", "は", "国", "をとわず", "好き", "な", "人", "が", "多い", "です"],
+          "distractors": ["喜劇"],
+          "key": "two-176-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["honba"],
-          "jp": "本場",
+          "words": ["shokuzai"],
+          "jp": "しょくざい",
           "choices": [
             {
-              "id": "tempat asli, autentik",
-              "en": "authentic home"
+              "id": "bahan masakan",
+              "en": "ingredients"
             },
             {
-              "id": "patung ukiran",
-              "en": "sculpture"
+              "id": "kursi penonton",
+              "en": "audience seating"
             },
             {
-              "id": "kuas tulis",
-              "en": "writing brush"
+              "id": "penyutradaraan",
+              "en": "direction, staging"
             }
           ],
           "answer": 0,
-          "key": "two-191-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ryouriya"],
-          "jp": "料理屋",
-          "choices": [
-            {
-              "id": "kedai masakan",
-              "en": "eatery"
-            },
-            {
-              "id": "patung ukiran",
-              "en": "sculpture"
-            },
-            {
-              "id": "pameran seni",
-              "en": "art exhibition"
-            }
-          ],
-          "answer": 0,
-          "key": "two-194-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["chouri"],
-          "meaning": {
-            "id": "pengolahan masakan",
-            "en": "cooking, preparation"
-          },
-          "choices": ["調理", "彫刻", "名作"],
-          "answer": 0,
-          "key": "two-200-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["choukoku"],
-          "jp": "彫刻",
-          "choices": [
-            {
-              "id": "patung ukiran",
-              "en": "sculpture"
-            },
-            {
-              "id": "gedung teater",
-              "en": "theater"
-            },
-            {
-              "id": "gudang",
-              "en": "warehouse"
-            }
-          ],
-          "answer": 0,
-          "key": "two-196-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["nagameru"],
-          "jp": "眺める",
-          "choices": [
-            {
-              "id": "memandang",
-              "en": "to gaze at"
-            },
-            {
-              "id": "meninggal",
-              "en": "to pass away"
-            },
-            {
-              "id": "bersembunyi",
-              "en": "to hide (oneself)"
-            }
-          ],
-          "answer": 0,
-          "key": "two-203-l03"
+          "key": "two-189-l02"
         }
       ],
       "sessions": [
@@ -1420,11 +1474,11 @@
               "examples": [
                 {
                   "pattern": "bakari-ni",
-                  "words": ["fude", "wasureta", "tenji"],
-                  "jp": "筆を忘れたばかりに、展示にまにあいませんでした",
+                  "words": ["fude", "wasureta", "class-n"],
+                  "jp": "筆を忘れたばかりに、授業にまにあいませんでした",
                   "meaning": {
-                    "id": "Hanya gara-gara lupa kuas, saya telat ke pameran.",
-                    "en": "Just because I forgot my brush, I missed the show."
+                    "id": "Hanya gara-gara lupa kuas, saya telat masuk kelas.",
+                    "en": "Just because I forgot my brush, I was late for class."
                   }
                 },
                 {
@@ -1444,53 +1498,57 @@
             }
           ],
           "exercises": [
-            "two-117-l03",
-            "two-119-l02",
-            "two-122-l05",
-            "two-121-l02",
+            "two-113-l03",
+            "two-115-l02",
+            "two-118-l05",
+            "two-117-l02",
             "s2-write-1",
-            "two-125-l03",
-            "two-126-l02",
-            "two-118-l06",
+            "two-121-l03",
+            "two-122-l02",
+            "two-114-l06",
             "s2-write-2",
-            "two-129-l03",
-            "two-123-l06"
+            "two-125-l03",
+            "two-119-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["choukoku"]
+              "words": ["choukoku", "kigeki", "higeki"]
             }
           ],
           "exercises": [
-            "two-145-l03",
+            "two-141-l03",
+            "two-142-l02",
+            "two-143-l03",
             "s2-match-1",
-            "two-159-l04",
-            "two-146-l06",
+            "two-146-l06j",
             "s2-write-3",
-            "two-148-l06",
-            "two-161-l04",
-            "two-150-l06",
-            "two-165-l04",
-            "two-151-l06j"
+            "two-145-l06",
+            "two-144-l04",
+            "two-147-l06",
+            "two-158-l04",
+            "two-149-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["enshutsu", "kyakuseki"]
+            }
+          ],
           "exercises": [
+            "two-169-l03",
+            "two-171-l02",
+            "two-185-l05",
+            "two-173-l06",
+            "two-188-l04",
+            "two-174-l06j",
+            "two-170-l04",
             "two-175-l06",
-            "two-187-l05",
-            "two-176-l06j",
-            "two-189-l03",
-            "two-177-l06",
-            "two-190-l04",
-            "two-178-l06j",
-            "two-191-l02",
-            "two-194-l03",
-            "two-200-l04",
-            "two-196-l02",
-            "two-203-l03"
+            "two-172-l04",
+            "two-176-l06",
+            "two-189-l02"
           ]
         }
       ]
@@ -1566,14 +1624,14 @@
           "kind": "write",
           "target": "bakari-ni",
           "prompt": {
-            "id": "Katakan: gara-gara buru-buru lihat ukiran, saya lupa kuas.",
-            "en": "Say: rushing to view the sculpture, I forgot my brush."
+            "id": "Katakan: gara-gara buru-buru lihat ukiran, saya lupa kamera.",
+            "en": "Say: rushing to view the sculpture, I forgot my camera."
           },
           "accept": [
-            "^(?:ちょうこく|彫刻)を(?:みる|見る)のをいそいだばかりに(?:ふで|筆)をわすれました$"
+            "^(?:ちょうこく|彫刻)を(?:みる|見る)のをいそいだばかりに(?:かめら)をわすれました$"
           ],
-          "example": "彫刻を見るのをいそいだばかりに、筆をわすれました",
-          "words": ["choukoku", "watch-v", "fude"]
+          "example": "彫刻を見るのをいそいだばかりに、カメラをわすれました",
+          "words": ["choukoku", "watch-v", "camera"]
         },
         {
           "key": "s3-match-1",
@@ -1583,49 +1641,24 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["ryouriya"],
-          "jp": "料理屋",
+          "words": ["choukoku"],
+          "jp": "彫刻",
           "choices": [
-            {
-              "id": "kedai masakan",
-              "en": "eatery"
-            },
             {
               "id": "patung ukiran",
               "en": "sculpture"
             },
             {
-              "id": "pameran seni",
-              "en": "art exhibition"
+              "id": "kursi penonton",
+              "en": "audience seating"
+            },
+            {
+              "id": "kuas tulis",
+              "en": "writing brush"
             }
           ],
           "answer": 0,
-          "key": "three-233-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nikuman", "country", "like-na", "person", "many-a"],
-          "trains": "wo-towazu",
-          "meaning": {
-            "id": "Bakpao daging disukai orang tanpa memandang negara.",
-            "en": "People love steamed buns regardless of country."
-          },
-          "tokens": ["肉まん", "は", "国", "をとわず", "好き", "な", "人", "が", "多い", "です"],
-          "distractors": ["名作"],
-          "key": "three-231-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ryouriya"],
-          "meaning": {
-            "id": "kedai masakan",
-            "en": "eatery"
-          },
-          "choices": ["料理屋", "彫刻", "てんらんかい"],
-          "answer": 0,
-          "key": "three-251-l04"
+          "key": "three-217-l02"
         },
         {
           "kind": "drill",
@@ -1638,115 +1671,19 @@
           },
           "tokens": ["みなとみらい", "の", "計画", "にさきだって、", "内容", "を", "調べます"],
           "distractors": ["てんらんかい"],
-          "key": "three-234-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["chouri"],
-          "jp": "調理",
-          "choices": [
-            {
-              "id": "pengolahan masakan",
-              "en": "cooking, preparation"
-            },
-            {
-              "id": "patung ukiran",
-              "en": "sculpture"
-            },
-            {
-              "id": "mahakarya",
-              "en": "masterpiece"
-            }
-          ],
-          "answer": 0,
-          "key": "three-236-l02"
+          "key": "three-215-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nagameru"],
+          "words": ["choukoku"],
           "meaning": {
-            "id": "memandang",
-            "en": "to gaze at"
+            "id": "patung ukiran",
+            "en": "sculpture"
           },
-          "choices": ["眺める", "亡くなる", "かくれる"],
+          "choices": ["彫刻", "客席", "筆"],
           "answer": 0,
-          "key": "three-267-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["souko"],
-          "jp": "倉庫",
-          "choices": ["倉庫", "彫刻", "劇場"],
-          "answer": 0,
-          "key": "three-288-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokohama", "chuukagai", "hi-day", "lively"],
-          "trains": "wo-towazu",
-          "meaning": {
-            "id": "Pecinan Yokohama ramai tanpa memandang harinya.",
-            "en": "Yokohama Chinatown is lively regardless of the day."
-          },
-          "tokens": ["横浜", "の", "中華街", "は", "ひ", "をとわず", "にぎやか", "です"],
-          "distractors": ["あかれんが"],
-          "key": "three-254-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["toudai"],
-          "meaning": {
-            "id": "mercusuar",
-            "en": "lighthouse"
-          },
-          "choices": ["灯台", "彫刻", "劇場"],
-          "answer": 0,
-          "key": "three-269-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["chuukagai", "famous", "ryouriya", "chouri", "teinei"],
-          "trains": "dake-atte",
-          "jp": "中華街で有名な料理屋だけあって、調理がていねいです",
-          "meaning": {
-            "id": "Sesuai kedai terkenal Pecinan, masakannya teliti.",
-            "en": "True to a famous Chinatown eatery, cooking is neat."
-          },
-          "decoys": [
-            {
-              "id": "gedung teater",
-              "en": "theater"
-            }
-          ],
-          "key": "three-255-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["nagameru"],
-          "jp": "眺める",
-          "choices": [
-            {
-              "id": "memandang",
-              "en": "to gaze at"
-            },
-            {
-              "id": "meninggal",
-              "en": "to pass away"
-            },
-            {
-              "id": "bersembunyi",
-              "en": "to hide (oneself)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-287-l02"
+          "key": "three-235-l04"
         },
         {
           "kind": "drill",
@@ -1759,19 +1696,88 @@
           },
           "tokens": ["契約", "にさいして、", "内容", "をよく", "考えます"],
           "distractors": ["てんらんかい"],
-          "key": "three-256-l06"
+          "key": "three-221-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["higeki"],
+          "jp": "悲劇",
+          "choices": [
+            {
+              "id": "tragedi",
+              "en": "tragedy"
+            },
+            {
+              "id": "kursi penonton",
+              "en": "audience seating"
+            },
+            {
+              "id": "patung ukiran",
+              "en": "sculpture"
+            }
+          ],
+          "answer": 0,
+          "key": "three-220-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kaikoku"],
+          "words": ["kigeki"],
           "meaning": {
-            "id": "pembukaan pelabuhan",
-            "en": "opening of the port"
+            "id": "komedi",
+            "en": "comedy"
           },
-          "choices": ["開国", "彫刻", "名作"],
+          "choices": ["喜劇", "客席", "演出"],
           "answer": 0,
-          "key": "three-271-l04"
+          "key": "three-250-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["enshutsu"],
+          "jp": "演出",
+          "choices": [
+            {
+              "id": "penyutradaraan",
+              "en": "direction, staging"
+            },
+            {
+              "id": "kursi penonton",
+              "en": "audience seating"
+            },
+            {
+              "id": "kuas tulis",
+              "en": "writing brush"
+            }
+          ],
+          "answer": 0,
+          "key": "three-268-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokohama", "chuukagai", "lively"],
+          "trains": "wo-towazu",
+          "meaning": {
+            "id": "Pecinan Yokohama ramai tanpa memandang harinya.",
+            "en": "Yokohama Chinatown is lively regardless of the day of the week."
+          },
+          "tokens": ["横浜", "の", "中華街", "はようびをとわず", "にぎやか", "です"],
+          "distractors": ["画家"],
+          "key": "three-237-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shokuzai"],
+          "meaning": {
+            "id": "bahan masakan",
+            "en": "ingredients"
+          },
+          "choices": ["しょくざい", "客席", "演出"],
+          "answer": 0,
+          "key": "three-252-l04"
         },
         {
           "kind": "drill",
@@ -1784,64 +1790,16 @@
           },
           "tokens": ["横浜", "での", "宿泊", "にさいして、", "予定", "をきめました"],
           "distractors": ["てんらんかい"],
-          "key": "three-257-l06"
+          "key": "three-238-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["chouri"],
-          "jp": "調理",
-          "choices": [
-            {
-              "id": "pengolahan masakan",
-              "en": "cooking, preparation"
-            },
-            {
-              "id": "patung ukiran",
-              "en": "sculpture"
-            },
-            {
-              "id": "mahakarya",
-              "en": "masterpiece"
-            }
-          ],
+          "type": "L02",
+          "words": ["souko"],
+          "jp": "倉庫",
+          "choices": ["倉庫", "客席", "演出"],
           "answer": 0,
-          "key": "three-285-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["boueki", "yokohama", "ookiku", "kawarimasu"],
-          "trains": "wo-keiki-ni",
-          "meaning": {
-            "id": "Berawal dari perdagangan, Yokohama berubah besar.",
-            "en": "With trade as a catalyst, Yokohama changes greatly."
-          },
-          "tokens": ["貿易", "をけいきに、", "横浜", "は", "大きく", "変わります"],
-          "distractors": ["劇場"],
-          "key": "three-292-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["toudai"],
-          "jp": "灯台",
-          "choices": [
-            {
-              "id": "mercusuar",
-              "en": "lighthouse"
-            },
-            {
-              "id": "patung ukiran",
-              "en": "sculpture"
-            },
-            {
-              "id": "gedung teater",
-              "en": "theater"
-            }
-          ],
-          "answer": 0,
-          "key": "three-305-l03"
+          "key": "three-269-l02j"
         },
         {
           "kind": "drill",
@@ -1863,56 +1821,93 @@
             "ように",
             "なりました"
           ],
-          "distractors": ["劇場"],
-          "key": "three-293-l06"
+          "distractors": ["あぶらえ"],
+          "key": "three-240-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["minatomirai"],
+          "words": ["shiokarai"],
           "meaning": {
-            "id": "Minato Mirai",
-            "en": "Minato Mirai"
+            "id": "asin",
+            "en": "salty"
           },
-          "choices": ["みなとみらい", "彫刻", "名作"],
+          "choices": ["しおからい", "客席", "悲劇"],
           "answer": 0,
-          "key": "three-306-l04"
+          "key": "three-254-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["keiyaku", "shain", "teinei", "speak-masu"],
+          "words": ["keiyaku", "shain", "teinei", "setsumei"],
           "trains": "ni-saishite",
           "meaning": {
             "id": "Saat kontrak, karyawan menjelaskan dengan sopan.",
-            "en": "Upon signing the contract, staff explains politely."
+            "en": "Upon signing the contract, an employee explains politely."
           },
-          "tokens": ["契約", "にさいして、", "社員", "が", "ていねい", "に", "話します"],
-          "distractors": ["劇場"],
-          "alternatives": [["契約", "にさいして、", "ていねい", "に", "社員", "が", "話します"]],
-          "key": "three-294-l06"
+          "tokens": ["契約", "にさいして、", "社員", "が", "ていねい", "に", "説明", "します"],
+          "distractors": ["倉庫"],
+          "alternatives": [
+            ["契約", "にさいして、", "ていねい", "に", "社員", "が", "説明", "します"]
+          ],
+          "key": "three-241-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["toudai"],
-          "jp": "灯台",
+          "type": "L03",
+          "words": ["kigeki"],
+          "jp": "喜劇",
           "choices": [
             {
-              "id": "mercusuar",
-              "en": "lighthouse"
+              "id": "komedi",
+              "en": "comedy"
             },
             {
-              "id": "patung ukiran",
-              "en": "sculpture"
+              "id": "kursi penonton",
+              "en": "audience seating"
             },
             {
-              "id": "gedung teater",
-              "en": "theater"
+              "id": "penyutradaraan",
+              "en": "direction, staging"
             }
           ],
           "answer": 0,
-          "key": "three-307-l02"
+          "key": "three-266-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["boueki", "yokohama", "ookiku", "kawarimashita"],
+          "trains": "wo-keiki-ni",
+          "meaning": {
+            "id": "Berawal dari perdagangan, Yokohama berubah besar.",
+            "en": "With trade as a catalyst, Yokohama changed greatly."
+          },
+          "tokens": ["貿易", "をけいきに、", "横浜", "は", "大きく", "変わりました"],
+          "distractors": ["てんらんかい"],
+          "key": "three-275-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kyakuseki"],
+          "jp": "客席",
+          "choices": [
+            {
+              "id": "kursi penonton",
+              "en": "audience seating"
+            },
+            {
+              "id": "penyutradaraan",
+              "en": "direction, staging"
+            },
+            {
+              "id": "tragedi",
+              "en": "tragedy"
+            }
+          ],
+          "answer": 0,
+          "key": "three-288-l03"
         },
         {
           "kind": "drill",
@@ -1920,12 +1915,12 @@
           "words": ["wangan", "boueki", "town", "lively", "naru-mashita"],
           "trains": "wo-keiki-ni",
           "meaning": {
-            "id": "Berawal dari dagang teluk, kota jadi ramai.",
+            "id": "Berawal dari perdagangan di tepi teluk, kota jadi ramai.",
             "en": "With bayfront trade, the town became lively."
           },
           "tokens": [
             "湾岸",
-            "の",
+            "での",
             "貿易",
             "をけいきに、",
             "町",
@@ -1934,98 +1929,158 @@
             "に",
             "なりました"
           ],
-          "distractors": ["名作"],
-          "key": "three-295-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kaikoku"],
-          "jp": "開国",
-          "choices": [
-            {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
-            },
-            {
-              "id": "patung ukiran",
-              "en": "sculpture"
-            },
-            {
-              "id": "mahakarya",
-              "en": "masterpiece"
-            }
-          ],
-          "answer": 0,
-          "key": "three-309-l03"
+          "distractors": ["画家"],
+          "key": "three-276-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["chuukagai"],
+          "words": ["yuge"],
           "meaning": {
-            "id": "Pecinan (Chukagai)",
-            "en": "Chinatown"
+            "id": "uap panas",
+            "en": "steam"
           },
-          "choices": ["中華街", "彫刻", "名作"],
+          "choices": ["ゆげ", "客席", "喜劇"],
           "answer": 0,
-          "key": "three-310-l04"
+          "key": "three-289-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["mazushii", "fuufu", "shiawase"],
+          "trains": "nagara-mo",
+          "meaning": {
+            "id": "Meski miskin, pasangan itu bahagia.",
+            "en": "Although poor, the couple is happy."
+          },
+          "tokens": ["貧しい", "ながらも、", "夫婦", "は", "幸せ", "です"],
+          "distractors": ["あぶらえ"],
+          "key": "three-277-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["minatomirai"],
-          "jp": "みなとみらい",
+          "words": ["shiokarai"],
+          "jp": "しおからい",
           "choices": [
             {
-              "id": "Minato Mirai",
-              "en": "Minato Mirai"
+              "id": "asin",
+              "en": "salty"
             },
             {
-              "id": "patung ukiran",
-              "en": "sculpture"
+              "id": "kursi penonton",
+              "en": "audience seating"
             },
             {
-              "id": "mahakarya",
-              "en": "masterpiece"
+              "id": "tragedi",
+              "en": "tragedy"
             }
           ],
           "answer": 0,
-          "key": "three-315-l02"
+          "key": "three-290-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["busy", "kare", "doragonzu", "sasaete"],
+          "trains": "nagara-mo",
+          "meaning": {
+            "id": "Meski sibuk, dia tetap mendukung Dragons.",
+            "en": "Although busy, he still supports the Dragons."
+          },
+          "tokens": ["忙しい", "ながらも、", "彼", "は", "ドラゴンズ", "を", "支えて", "います"],
+          "distractors": ["てんらんかい"],
+          "key": "three-278-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nikuman"],
-          "jp": "肉まん",
+          "words": ["kaori"],
+          "jp": "香り",
           "choices": [
             {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
+              "id": "aroma, wangi",
+              "en": "fragrance, scent"
             },
             {
-              "id": "patung ukiran",
-              "en": "sculpture"
+              "id": "kursi penonton",
+              "en": "audience seating"
             },
             {
-              "id": "kuas tulis",
-              "en": "writing brush"
+              "id": "tragedi",
+              "en": "tragedy"
             }
           ],
           "answer": 0,
-          "key": "three-321-l03"
+          "key": "three-292-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yokohama"],
+          "words": ["honba"],
           "meaning": {
-            "id": "Yokohama",
-            "en": "Yokohama"
+            "id": "tempat asli, autentik",
+            "en": "authentic home"
           },
-          "choices": ["横浜", "彫刻", "てんらんかい"],
+          "choices": ["本場", "客席", "悲劇"],
           "answer": 0,
-          "key": "three-318-l04"
+          "key": "three-293-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yuge"],
+          "jp": "ゆげ",
+          "choices": [
+            {
+              "id": "uap panas",
+              "en": "steam"
+            },
+            {
+              "id": "kursi penonton",
+              "en": "audience seating"
+            },
+            {
+              "id": "komedi",
+              "en": "comedy"
+            }
+          ],
+          "answer": 0,
+          "key": "three-294-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yaku"],
+          "jp": "焼く",
+          "choices": [
+            {
+              "id": "memanggang, membakar",
+              "en": "to grill, bake"
+            },
+            {
+              "id": "mengundang",
+              "en": "to invite"
+            },
+            {
+              "id": "mengetuk, memukul ringan",
+              "en": "to tap, knock"
+            }
+          ],
+          "answer": 0,
+          "key": "three-296-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ryouriya"],
+          "meaning": {
+            "id": "kedai masakan",
+            "en": "eatery"
+          },
+          "choices": ["料理屋", "客席", "彫刻"],
+          "answer": 0,
+          "key": "three-297-l04"
         }
       ],
       "sessions": [
@@ -2044,14 +2099,14 @@
           "exercises": [
             "s3-carrier-倉",
             "s3-match-1",
-            "three-233-l02",
+            "three-217-l02",
             "s3-carrier-展",
             "s3-write-a",
-            "three-231-l06",
-            "three-251-l04",
+            "three-215-l06",
+            "three-235-l04",
             "s3-write-b",
-            "three-234-l06",
-            "three-236-l02"
+            "three-221-l06",
+            "three-220-l02"
           ]
         },
         {
@@ -2065,34 +2120,34 @@
           ],
           "exercises": [
             "s3-carrier-彫",
-            "three-267-l04",
-            "three-288-l02j",
+            "three-250-l04",
+            "three-268-l02",
             "s3-carrier-筆",
-            "three-254-l06",
-            "three-269-l04",
-            "three-255-l06j",
-            "three-287-l02",
-            "three-256-l06",
-            "three-271-l04",
-            "three-257-l06",
-            "three-285-l03"
+            "three-237-l06",
+            "three-252-l04",
+            "three-238-l06",
+            "three-269-l02j",
+            "three-240-l06",
+            "three-254-l04",
+            "three-241-l06",
+            "three-266-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-292-l06",
-            "three-305-l03",
-            "three-293-l06",
-            "three-306-l04",
-            "three-294-l06",
-            "three-307-l02",
-            "three-295-l06",
-            "three-309-l03",
-            "three-310-l04",
-            "three-315-l02",
-            "three-321-l03",
-            "three-318-l04"
+            "three-275-l06",
+            "three-288-l03",
+            "three-276-l06",
+            "three-289-l04",
+            "three-277-l06",
+            "three-290-l02",
+            "three-278-l06",
+            "three-292-l03",
+            "three-293-l04",
+            "three-294-l02",
+            "three-296-l03",
+            "three-297-l04"
           ]
         }
       ]
@@ -2124,27 +2179,27 @@
           "kind": "write",
           "target": "bakari-ni",
           "prompt": {
-            "id": "Katakan: hanya gara-gara lupa kuas, saya telat ke pameran.",
-            "en": "Say: just because I forgot my brush, I missed the show."
+            "id": "Katakan: hanya gara-gara lupa kuas, saya telat masuk kelas.",
+            "en": "Say: just because I forgot my brush, I was late for class."
           },
           "accept": [
-            "^(?:ふで|筆)を(?:わすれた|忘れた)ばかりに(?:てんじ|展示)にまにあいませんでした$"
+            "^(?:ふで|筆)を(?:わすれた|忘れた)ばかりに(?:じゅぎょう|授業)にまにあいませんでした$"
           ],
-          "example": "筆を忘れたばかりに、展示にまにあいませんでした",
-          "words": ["fude", "wasureta", "tenji"]
+          "example": "筆を忘れたばかりに、授業にまにあいませんでした",
+          "words": ["fude", "wasureta", "class-n"]
         },
         {
           "key": "s4-write-a2",
           "kind": "write",
           "target": "dake-ni",
           "prompt": {
-            "id": "Katakan: karena usaha pameran besar, rasa harunya pun besar.",
-            "en": "Say: because exhibition effort was huge, emotion is huge."
+            "id": "Katakan: karena usaha untuk pameran besar, rasa harunya pun besar.",
+            "en": "Say: because the effort for the exhibition was huge, the emotion is huge."
           },
           "accept": [
-            "^(?:てんらんかい|展覧会)の(?:どりょく|努力)が(?:おおきい|大きい)だけに(?:かんどう|感動)も(?:おおきい|大きい)です$"
+            "^(?:てんらんかい|展覧会)のための(?:どりょく|努力)が(?:おおきい|大きい)だけに(?:かんどう|感動)も(?:おおきい|大きい)です$"
           ],
-          "example": "てんらんかいの努力が大きいだけに、感動も大きいです",
+          "example": "てんらんかいのための努力が大きいだけに、感動も大きいです",
           "words": ["tenrankai", "doryoku", "big", "kandou"]
         },
         {
@@ -2164,111 +2219,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["choukoku", "fude", "gekijou"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["mazushii", "fuufu", "shiawase"],
-          "trains": "nagara-mo",
-          "meaning": {
-            "id": "Meski miskin, pasangan itu bahagia.",
-            "en": "Although poor, the couple is happy."
-          },
-          "tokens": ["貧しい", "ながらも、", "夫婦", "は", "幸せ", "です"],
-          "distractors": ["劇場"],
-          "key": "four-342-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kaikoku"],
-          "jp": "開国",
-          "choices": [
-            {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
-            },
-            {
-              "id": "patung ukiran",
-              "en": "sculpture"
-            },
-            {
-              "id": "mahakarya",
-              "en": "masterpiece"
-            }
-          ],
-          "answer": 0,
-          "key": "four-344-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nikuman"],
-          "meaning": {
-            "id": "bakpao daging",
-            "en": "steamed meat bun"
-          },
-          "choices": ["肉まん", "彫刻", "筆"],
-          "answer": 0,
-          "key": "four-362-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["busy", "kare", "doragonzu", "sasaete"],
-          "trains": "nagara-mo",
-          "meaning": {
-            "id": "Meski sibuk, dia tetap mendukung Dragons.",
-            "en": "Although busy, he still supports the Dragons."
-          },
-          "tokens": ["忙しい", "ながらも、", "彼", "は", "ドラゴンズ", "を", "支えて", "います"],
-          "distractors": ["てんらんかい"],
-          "key": "four-345-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["chuukagai"],
-          "jp": "中華街",
-          "choices": [
-            {
-              "id": "Pecinan (Chukagai)",
-              "en": "Chinatown"
-            },
-            {
-              "id": "patung ukiran",
-              "en": "sculpture"
-            },
-            {
-              "id": "mahakarya",
-              "en": "masterpiece"
-            }
-          ],
-          "answer": 0,
-          "key": "four-347-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["minatomirai"],
-          "jp": "みなとみらい",
-          "choices": [
-            {
-              "id": "Minato Mirai",
-              "en": "Minato Mirai"
-            },
-            {
-              "id": "patung ukiran",
-              "en": "sculpture"
-            },
-            {
-              "id": "mahakarya",
-              "en": "masterpiece"
-            }
-          ],
-          "answer": 0,
-          "key": "four-343-l03"
+          "words": ["higeki", "enshutsu", "kyakuseki"]
         },
         {
           "kind": "drill",
@@ -2280,64 +2231,42 @@
             "en": "I will never lie again."
           },
           "tokens": ["二度と", "うそ", "は", "言う", "まい"],
-          "distractors": ["筆"],
-          "key": "four-365-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["keiyaku"],
-          "meaning": {
-            "id": "kontrak",
-            "en": "contract"
-          },
-          "choices": ["契約", "彫刻", "名作"],
-          "answer": 0,
-          "key": "four-366-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["chuukagai"],
-          "jp": "中華街",
-          "choices": [
-            {
-              "id": "Pecinan (Chukagai)",
-              "en": "Chinatown"
-            },
-            {
-              "id": "patung ukiran",
-              "en": "sculpture"
-            },
-            {
-              "id": "mahakarya",
-              "en": "masterpiece"
-            }
-          ],
-          "answer": 0,
-          "key": "four-387-l03"
+          "distractors": ["画家"],
+          "key": "four-323-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["nikuman"],
-          "jp": "肉まん",
+          "words": ["honba"],
+          "jp": "本場",
           "choices": [
             {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
+              "id": "tempat asli, autentik",
+              "en": "authentic home"
             },
             {
-              "id": "patung ukiran",
-              "en": "sculpture"
+              "id": "kursi penonton",
+              "en": "audience seating"
             },
             {
-              "id": "kuas tulis",
-              "en": "writing brush"
+              "id": "tragedi",
+              "en": "tragedy"
             }
           ],
           "answer": 0,
-          "key": "four-389-l02"
+          "key": "four-325-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["chouri"],
+          "meaning": {
+            "id": "pengolahan masakan",
+            "en": "cooking, preparation"
+          },
+          "choices": ["調理", "客席", "喜劇"],
+          "answer": 0,
+          "key": "four-343-l04"
         },
         {
           "kind": "drill",
@@ -2349,51 +2278,52 @@
             "en": "I will never watch a horror movie again."
           },
           "tokens": ["ホラー", "映画", "は", "二度と", "見", "まい"],
-          "distractors": ["劇場"],
-          "key": "four-367-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shukuhaku"],
-          "meaning": {
-            "id": "penginapan",
-            "en": "lodging"
-          },
-          "choices": ["宿泊", "彫刻", "あかれんが"],
-          "answer": 0,
-          "key": "four-368-l04"
+          "distractors": ["あぶらえ"],
+          "key": "four-326-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["akarenga"],
-          "jp": "あかれんが",
-          "choices": ["あかれんが", "彫刻", "倉庫"],
-          "answer": 0,
-          "key": "four-390-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["yokohama"],
-          "jp": "横浜",
+          "words": ["ryouriya"],
+          "jp": "料理屋",
           "choices": [
             {
-              "id": "Yokohama",
-              "en": "Yokohama"
+              "id": "kedai masakan",
+              "en": "eatery"
+            },
+            {
+              "id": "kursi penonton",
+              "en": "audience seating"
             },
             {
               "id": "patung ukiran",
               "en": "sculpture"
-            },
-            {
-              "id": "pameran seni",
-              "en": "art exhibition"
             }
           ],
           "answer": 0,
-          "key": "four-391-l03"
+          "key": "four-328-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shokuzai"],
+          "jp": "しょくざい",
+          "choices": [
+            {
+              "id": "bahan masakan",
+              "en": "ingredients"
+            },
+            {
+              "id": "kursi penonton",
+              "en": "audience seating"
+            },
+            {
+              "id": "penyutradaraan",
+              "en": "direction, staging"
+            }
+          ],
+          "answer": 0,
+          "key": "four-324-l03"
         },
         {
           "kind": "drill",
@@ -2406,50 +2336,188 @@
           },
           "tokens": ["彼", "は", "警察官", "に", "話そう", "としません"],
           "distractors": ["てんらんかい"],
-          "key": "four-369-l06"
+          "key": "four-346-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["boueki"],
+          "words": ["gaishoku"],
           "meaning": {
-            "id": "perdagangan",
-            "en": "trade"
+            "id": "makan di luar",
+            "en": "eating out"
           },
-          "choices": ["貿易", "彫刻", "劇場"],
+          "choices": ["外食", "客席", "演出"],
           "answer": 0,
-          "key": "four-370-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tenrankai"],
-          "jp": "てんらんかい",
-          "choices": ["てんらんかい", "彫刻", "倉庫"],
-          "answer": 0,
-          "key": "four-394-l02j"
+          "key": "four-347-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["keiyaku"],
-          "jp": "契約",
+          "words": ["shiokarai"],
+          "jp": "しおからい",
           "choices": [
             {
-              "id": "kontrak",
-              "en": "contract"
+              "id": "asin",
+              "en": "salty"
             },
             {
-              "id": "patung ukiran",
-              "en": "sculpture"
+              "id": "kursi penonton",
+              "en": "audience seating"
             },
             {
-              "id": "mahakarya",
-              "en": "masterpiece"
+              "id": "tragedi",
+              "en": "tragedy"
             }
           ],
           "answer": 0,
-          "key": "four-395-l03"
+          "key": "four-366-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["chouri"],
+          "jp": "調理",
+          "choices": [
+            {
+              "id": "pengolahan masakan",
+              "en": "cooking, preparation"
+            },
+            {
+              "id": "kursi penonton",
+              "en": "audience seating"
+            },
+            {
+              "id": "komedi",
+              "en": "comedy"
+            }
+          ],
+          "answer": 0,
+          "key": "four-368-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["child", "vegetable", "tabeyou-v"],
+          "trains": "you-to-shinai",
+          "meaning": {
+            "id": "Anak itu tidak mau makan sayur.",
+            "en": "The child won't eat vegetables."
+          },
+          "tokens": ["子供", "は", "野菜", "を", "食べよう", "としません"],
+          "distractors": ["あぶらえ"],
+          "key": "four-348-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["bunryou"],
+          "meaning": {
+            "id": "takaran, porsi",
+            "en": "amount, portion"
+          },
+          "choices": ["ぶんりょう", "客席", "彫刻"],
+          "answer": 0,
+          "key": "four-349-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["akarenga"],
+          "jp": "あかれんが",
+          "choices": ["あかれんが", "客席", "劇場"],
+          "answer": 0,
+          "key": "four-369-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yuge"],
+          "jp": "ゆげ",
+          "choices": [
+            {
+              "id": "uap panas",
+              "en": "steam"
+            },
+            {
+              "id": "kursi penonton",
+              "en": "audience seating"
+            },
+            {
+              "id": "komedi",
+              "en": "comedy"
+            }
+          ],
+          "answer": 0,
+          "key": "four-370-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["onsha", "that", "wakari"],
+          "trains": "kaneru",
+          "meaning": {
+            "id": "Saya tahu perusahaan Anda, tapi hal itu tak bisa saya jawab.",
+            "en": "I know of your company, but I can't answer that."
+          },
+          "tokens": ["御社", "のことはぞんじておりますが、", "それ", "は", "分かり", "かねます"],
+          "distractors": ["倉庫"],
+          "key": "four-350-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["futtou"],
+          "meaning": {
+            "id": "mendidih",
+            "en": "boiling"
+          },
+          "choices": ["ふっとう", "客席", "喜劇"],
+          "answer": 0,
+          "key": "four-351-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["gaishoku"],
+          "jp": "外食",
+          "choices": [
+            {
+              "id": "makan di luar",
+              "en": "eating out"
+            },
+            {
+              "id": "kursi penonton",
+              "en": "audience seating"
+            },
+            {
+              "id": "penyutradaraan",
+              "en": "direction, staging"
+            }
+          ],
+          "answer": 0,
+          "key": "four-372-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["honba"],
+          "jp": "本場",
+          "choices": [
+            {
+              "id": "tempat asli, autentik",
+              "en": "authentic home"
+            },
+            {
+              "id": "kursi penonton",
+              "en": "audience seating"
+            },
+            {
+              "id": "tragedi",
+              "en": "tragedy"
+            }
+          ],
+          "answer": 0,
+          "key": "four-374-l03"
         }
       ],
       "sessions": [
@@ -2458,32 +2526,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-342-l06",
-            "four-344-l02",
+            "four-323-l06",
+            "four-325-l02",
             "s4-write-a",
-            "four-362-l04",
+            "four-343-l04",
             "s4-write-a2",
-            "four-345-l06",
-            "four-347-l02",
-            "four-343-l03",
+            "four-326-l06",
+            "four-328-l02",
+            "four-324-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-365-l06",
-            "four-366-l04",
-            "four-387-l03",
-            "four-389-l02",
-            "four-367-l06",
-            "four-368-l04",
-            "four-390-l02j",
-            "four-391-l03",
-            "four-369-l06",
-            "four-370-l04",
-            "four-394-l02j",
-            "four-395-l03"
+            "four-346-l06",
+            "four-347-l04",
+            "four-366-l03",
+            "four-368-l02",
+            "four-348-l06",
+            "four-349-l04",
+            "four-369-l02j",
+            "four-370-l03",
+            "four-350-l06",
+            "four-351-l04",
+            "four-372-l02",
+            "four-374-l03"
           ]
         }
       ]
@@ -2501,13 +2569,13 @@
           "kind": "write",
           "target": "dake-ni",
           "prompt": {
-            "id": "Katakan: karena usaha pameran besar, rasa harunya pun besar.",
-            "en": "Say: because exhibition effort was huge, emotion is huge."
+            "id": "Katakan: karena usaha untuk pameran besar, rasa harunya pun besar.",
+            "en": "Say: because the effort for the exhibition was huge, the emotion is huge."
           },
           "accept": [
-            "^(?:てんらんかい|展覧会)の(?:どりょく|努力)が(?:おおきい|大きい)だけに(?:かんどう|感動)も(?:おおきい|大きい)です$"
+            "^(?:てんらんかい|展覧会)のための(?:どりょく|努力)が(?:おおきい|大きい)だけに(?:かんどう|感動)も(?:おおきい|大きい)です$"
           ],
-          "example": "てんらんかいの努力が大きいだけに、感動も大きいです",
+          "example": "てんらんかいのための努力が大きいだけに、感動も大きいです",
           "words": ["tenrankai", "doryoku", "big", "kandou"]
         },
         {
@@ -2529,139 +2597,14 @@
           "kind": "write",
           "target": "bakari-ni",
           "prompt": {
-            "id": "Katakan: gara-gara buru-buru lihat ukiran, saya lupa kuas.",
-            "en": "Say: rushing to view the sculpture, I forgot my brush."
+            "id": "Katakan: gara-gara buru-buru lihat ukiran, saya lupa kamera.",
+            "en": "Say: rushing to view the sculpture, I forgot my camera."
           },
           "accept": [
-            "^(?:ちょうこく|彫刻)を(?:みる|見る)のをいそいだばかりに(?:ふで|筆)をわすれました$"
+            "^(?:ちょうこく|彫刻)を(?:みる|見る)のをいそいだばかりに(?:かめら)をわすれました$"
           ],
-          "example": "彫刻を見るのをいそいだばかりに、筆をわすれました",
-          "words": ["choukoku", "watch-v", "fude"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["child", "vegetable", "tabeyou-v"],
-          "trains": "you-to-shinai",
-          "meaning": {
-            "id": "Anak itu tidak mau makan sayur.",
-            "en": "The child won't eat vegetables."
-          },
-          "tokens": ["子供", "は", "野菜", "を", "食べよう", "としません"],
-          "distractors": ["劇場"],
-          "key": "palm-409-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shukuhaku"],
-          "jp": "宿泊",
-          "choices": [
-            {
-              "id": "penginapan",
-              "en": "lodging"
-            },
-            {
-              "id": "patung ukiran",
-              "en": "sculpture"
-            },
-            {
-              "id": "bata merah",
-              "en": "red brick"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-417-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["koukai"],
-          "meaning": {
-            "id": "pelayaran",
-            "en": "voyage"
-          },
-          "choices": ["航海", "彫刻", "てんらんかい"],
-          "answer": 0,
-          "key": "palm-418-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yokohama"],
-          "jp": "横浜",
-          "choices": [
-            {
-              "id": "Yokohama",
-              "en": "Yokohama"
-            },
-            {
-              "id": "patung ukiran",
-              "en": "sculpture"
-            },
-            {
-              "id": "pameran seni",
-              "en": "art exhibition"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-419-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["onsha", "that", "wakari"],
-          "trains": "kaneru",
-          "meaning": {
-            "id": "Saya tahu perusahaan Anda, tapi hal itu tak bisa saya jawab.",
-            "en": "I know of your company, but I can't answer that."
-          },
-          "tokens": ["御社", "のことはぞんじておりますが、", "それ", "は", "分かり", "かねます"],
-          "distractors": ["倉庫"],
-          "key": "palm-410-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["meisaku"],
-          "jp": "名作",
-          "choices": ["名作", "彫刻", "あかれんが"],
-          "answer": 0,
-          "key": "palm-420-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["boueki"],
-          "jp": "貿易",
-          "choices": [
-            {
-              "id": "perdagangan",
-              "en": "trade"
-            },
-            {
-              "id": "patung ukiran",
-              "en": "sculpture"
-            },
-            {
-              "id": "gedung teater",
-              "en": "theater"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-421-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["wangan"],
-          "meaning": {
-            "id": "tepi teluk",
-            "en": "bayfront"
-          },
-          "choices": ["湾岸", "彫刻", "劇場"],
-          "answer": 0,
-          "key": "palm-422-l04"
+          "example": "彫刻を見るのをいそいだばかりに、カメラをわすれました",
+          "words": ["choukoku", "watch-v", "camera"]
         },
         {
           "kind": "drill",
@@ -2674,7 +2617,132 @@
           },
           "tokens": ["政治", "の", "話", "には", "賛成", "しかねます"],
           "distractors": ["てんらんかい"],
-          "key": "palm-411-l06"
+          "key": "palm-390-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ryouriya"],
+          "jp": "料理屋",
+          "choices": [
+            {
+              "id": "kedai masakan",
+              "en": "eatery"
+            },
+            {
+              "id": "kursi penonton",
+              "en": "audience seating"
+            },
+            {
+              "id": "patung ukiran",
+              "en": "sculpture"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-396-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["toudai"],
+          "meaning": {
+            "id": "mercusuar",
+            "en": "lighthouse"
+          },
+          "choices": ["灯台", "客席", "演出"],
+          "answer": 0,
+          "key": "palm-397-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["bunryou"],
+          "jp": "ぶんりょう",
+          "choices": [
+            {
+              "id": "takaran, porsi",
+              "en": "amount, portion"
+            },
+            {
+              "id": "kursi penonton",
+              "en": "audience seating"
+            },
+            {
+              "id": "patung ukiran",
+              "en": "sculpture"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-398-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["older-brother", "probably", "chikoku"],
+          "trains": "koto-dakara",
+          "meaning": {
+            "id": "Kakakku sih, mungkin akan terlambat.",
+            "en": "Knowing my brother, he'll probably be late."
+          },
+          "tokens": ["兄のことだから、", "多分", "遅刻", "するでしょう"],
+          "distractors": ["名作"],
+          "key": "palm-391-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tenrankai"],
+          "jp": "てんらんかい",
+          "choices": ["てんらんかい", "客席", "劇場"],
+          "answer": 0,
+          "key": "palm-399-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["chouri"],
+          "jp": "調理",
+          "choices": [
+            {
+              "id": "pengolahan masakan",
+              "en": "cooking, preparation"
+            },
+            {
+              "id": "kursi penonton",
+              "en": "audience seating"
+            },
+            {
+              "id": "komedi",
+              "en": "comedy"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-400-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kaikoku"],
+          "meaning": {
+            "id": "pembukaan negara",
+            "en": "opening of the country"
+          },
+          "choices": ["開国", "客席", "喜劇"],
+          "answer": 0,
+          "key": "palm-401-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["older-sister", "all-right"],
+          "trains": "koto-dakara",
+          "meaning": {
+            "id": "Kakak perempuanku sih, pasti beres.",
+            "en": "Knowing my sister, she'll be fine."
+          },
+          "tokens": ["姉のことだから、", "だいじょうぶ", "です"],
+          "distractors": ["画家"],
+          "key": "palm-392-l06"
         }
       ],
       "sessions": [
@@ -2682,17 +2750,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-409-l06",
-            "palm-417-l03",
-            "palm-418-l04",
-            "palm-419-l02",
+            "palm-390-l06",
+            "palm-396-l03",
+            "palm-397-l04",
+            "palm-398-l02",
             "palm-write-b",
-            "palm-410-l06",
-            "palm-420-l02j",
-            "palm-421-l03",
+            "palm-391-l06",
+            "palm-399-l02j",
+            "palm-400-l03",
             "palm-write-b2",
-            "palm-422-l04",
-            "palm-411-l06"
+            "palm-401-l04",
+            "palm-392-l06"
           ]
         }
       ]
@@ -2724,14 +2792,14 @@
           "kind": "write",
           "target": "bakari-ni",
           "prompt": {
-            "id": "Katakan: gara-gara buru-buru lihat ukiran, saya lupa kuas.",
-            "en": "Say: rushing to view the sculpture, I forgot my brush."
+            "id": "Katakan: gara-gara buru-buru lihat ukiran, saya lupa kamera.",
+            "en": "Say: rushing to view the sculpture, I forgot my camera."
           },
           "accept": [
-            "^(?:ちょうこく|彫刻)を(?:みる|見る)のをいそいだばかりに(?:ふで|筆)をわすれました$"
+            "^(?:ちょうこく|彫刻)を(?:みる|見る)のをいそいだばかりに(?:かめら)をわすれました$"
           ],
-          "example": "彫刻を見るのをいそいだばかりに、筆をわすれました",
-          "words": ["choukoku", "watch-v", "fude"]
+          "example": "彫刻を見るのをいそいだばかりに、カメラをわすれました",
+          "words": ["choukoku", "watch-v", "camera"]
         },
         {
           "key": "rev-write-a2",
@@ -2752,14 +2820,14 @@
           "kind": "write",
           "target": "bakari-ni",
           "prompt": {
-            "id": "Katakan: hanya gara-gara lupa kuas, saya telat ke pameran.",
-            "en": "Say: just because I forgot my brush, I missed the show."
+            "id": "Katakan: hanya gara-gara lupa kuas, saya telat masuk kelas.",
+            "en": "Say: just because I forgot my brush, I was late for class."
           },
           "accept": [
-            "^(?:ふで|筆)を(?:わすれた|忘れた)ばかりに(?:てんじ|展示)にまにあいませんでした$"
+            "^(?:ふで|筆)を(?:わすれた|忘れた)ばかりに(?:じゅぎょう|授業)にまにあいませんでした$"
           ],
-          "example": "筆を忘れたばかりに、展示にまにあいませんでした",
-          "words": ["fude", "wasureta", "tenji"]
+          "example": "筆を忘れたばかりに、授業にまにあいませんでした",
+          "words": ["fude", "wasureta", "class-n"]
         },
         {
           "key": "rev-match-1",
@@ -2769,135 +2837,128 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["choukoku", "fude", "gekijou"]
+          "words": ["gaka", "aburae", "choukoku", "fude"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["gekijou", "kigeki", "higeki", "enshutsu", "kyakuseki"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["fuufu"],
+          "words": ["nagameru"],
           "meaning": {
-            "id": "suami istri",
-            "en": "married couple"
+            "id": "memandang",
+            "en": "to gaze at"
           },
-          "choices": ["夫婦", "彫刻", "てんらんかい"],
+          "choices": ["眺める", "亡くなる", "かくれる"],
           "answer": 0,
-          "key": "review-446-l04"
+          "key": "review-427-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["keiyaku"],
-          "jp": "契約",
+          "words": ["futtou"],
+          "jp": "ふっとう",
           "choices": [
             {
-              "id": "kontrak",
-              "en": "contract"
+              "id": "mendidih",
+              "en": "boiling"
             },
             {
-              "id": "patung ukiran",
-              "en": "sculpture"
+              "id": "kursi penonton",
+              "en": "audience seating"
             },
             {
-              "id": "mahakarya",
-              "en": "masterpiece"
+              "id": "komedi",
+              "en": "comedy"
             }
           ],
           "answer": 0,
-          "key": "review-448-l02"
+          "key": "review-429-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["older-brother", "probably", "chikoku"],
-          "trains": "koto-dakara",
+          "words": ["hanzai", "do-v"],
+          "trains": "mono-ka",
           "meaning": {
-            "id": "Kakakku sih, mungkin akan terlambat.",
-            "en": "Knowing my brother, he'll probably be late."
+            "id": "Mana mungkin aku berbuat jahat!",
+            "en": "As if I would ever commit a crime!"
           },
-          "tokens": ["兄のことだから、", "多分", "遅刻", "するでしょう"],
-          "distractors": ["名作"],
-          "key": "review-453-l06"
+          "tokens": ["犯罪", "なんか", "する", "ものか"],
+          "distractors": ["画家"],
+          "key": "review-434-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nidoto"],
+          "words": ["minatomirai"],
           "meaning": {
-            "id": "(tidak) lagi",
-            "en": "(never) again"
+            "id": "Minato Mirai",
+            "en": "Minato Mirai"
           },
-          "choices": ["二度と", "彫刻", "劇場"],
+          "choices": ["みなとみらい", "客席", "喜劇"],
           "answer": 0,
-          "key": "review-450-l04"
+          "key": "review-431-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shukuhaku"],
-          "jp": "宿泊",
+          "words": ["toudai"],
+          "jp": "灯台",
           "choices": [
             {
-              "id": "penginapan",
-              "en": "lodging"
+              "id": "mercusuar",
+              "en": "lighthouse"
             },
             {
-              "id": "patung ukiran",
-              "en": "sculpture"
+              "id": "kursi penonton",
+              "en": "audience seating"
             },
             {
-              "id": "bata merah",
-              "en": "red brick"
+              "id": "penyutradaraan",
+              "en": "direction, staging"
             }
           ],
           "answer": 0,
-          "key": "review-452-l02"
+          "key": "review-433-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["older-sister", "all-right"],
-          "trains": "koto-dakara",
+          "words": ["kare", "makeru"],
+          "trains": "mono-ka",
           "meaning": {
-            "id": "Kakak perempuanku sih, pasti beres.",
-            "en": "Knowing my sister, she'll be fine."
+            "id": "Mana mungkin aku kalah dari dia!",
+            "en": "No way will I lose to him!"
           },
-          "tokens": ["姉のことだから、", "だいじょうぶ", "です"],
-          "distractors": ["筆"],
-          "key": "review-457-l06"
+          "tokens": ["彼", "に", "負ける", "ものか"],
+          "distractors": ["倉庫"],
+          "key": "review-438-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["koukai"],
-          "jp": "航海",
+          "words": ["gaishoku"],
+          "jp": "外食",
           "choices": [
             {
-              "id": "pelayaran",
-              "en": "voyage"
+              "id": "makan di luar",
+              "en": "eating out"
             },
             {
-              "id": "patung ukiran",
-              "en": "sculpture"
+              "id": "kursi penonton",
+              "en": "audience seating"
             },
             {
-              "id": "pameran seni",
-              "en": "art exhibition"
+              "id": "penyutradaraan",
+              "en": "direction, staging"
             }
           ],
           "answer": 0,
-          "key": "review-447-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["satsujin"],
-          "meaning": {
-            "id": "pembunuhan",
-            "en": "murder"
-          },
-          "choices": ["殺人", "彫刻", "名作"],
-          "answer": 0,
-          "key": "review-454-l04"
+          "key": "review-428-l03"
         }
       ],
       "sessions": [
@@ -2906,18 +2967,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-446-l04",
-            "review-448-l02",
-            "review-453-l06",
+            "review-427-l04",
+            "review-429-l02",
+            "review-434-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-450-l04",
-            "review-452-l02",
+            "review-431-l04",
+            "review-433-l02",
             "rev-write-a2",
-            "review-457-l06",
+            "review-438-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-447-l03",
-            "review-454-l04"
+            "review-428-l03"
           ]
         }
       ]

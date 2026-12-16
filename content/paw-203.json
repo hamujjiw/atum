@@ -34,6 +34,42 @@
       "spellings": ["制度"]
     },
     {
+      "key": "kiyaku",
+      "jp": "きやく",
+      "meaning": {
+        "id": "ketentuan, tata tertib",
+        "en": "terms, agreement"
+      },
+      "spellings": ["規約"]
+    },
+    {
+      "key": "saibansho",
+      "jp": "さいばんしょ",
+      "meaning": {
+        "id": "gedung pengadilan",
+        "en": "courthouse, court"
+      },
+      "spellings": ["裁判所"]
+    },
+    {
+      "key": "hourei",
+      "jp": "ほうれい",
+      "meaning": {
+        "id": "peraturan perundangan",
+        "en": "laws and ordinances"
+      },
+      "spellings": ["法令"]
+    },
+    {
+      "key": "jourei",
+      "jp": "じょうれい",
+      "meaning": {
+        "id": "peraturan daerah",
+        "en": "local ordinance"
+      },
+      "spellings": ["条例"]
+    },
+    {
       "key": "hozen",
       "jp": "ほぜん",
       "meaning": {
@@ -68,6 +104,24 @@
         "en": "nature"
       },
       "spellings": ["自然"]
+    },
+    {
+      "key": "seitaikei",
+      "jp": "せいたいけい",
+      "meaning": {
+        "id": "ekosistem",
+        "en": "ecosystem"
+      },
+      "spellings": ["生態系"]
+    },
+    {
+      "key": "shinrin",
+      "jp": "しんりん",
+      "meaning": {
+        "id": "hutan rimba",
+        "en": "forest"
+      },
+      "spellings": ["森林"]
     }
   ],
   "carriers": [
@@ -127,10 +181,13 @@
       },
       "cards": [
         {
-          "words": ["jisshi", "hogo"]
+          "words": ["jisshi", "seido"]
         },
         {
-          "words": ["seido"]
+          "words": ["hogo", "kiyaku", "saibansho"]
+        },
+        {
+          "words": ["hourei", "jourei"]
         },
         {
           "pattern": "ni-itaru-made",
@@ -151,11 +208,11 @@
             },
             {
               "pattern": "ni-itaru-made",
-              "words": ["saiban", "prep-n", "jisshi", "teinei", "do-mashita"],
-              "jp": "裁判のじゅんびからじっしにいたるまで、ていねいにしました",
+              "words": ["new", "seido", "prep-n", "jisshi", "teinei", "do-mashita"],
+              "jp": "新しい制度のじゅんびからじっしにいたるまで、ていねいにしました",
               "meaning": {
-                "id": "Dari persiapan sidang hingga pelaksanaan, dilakukan teliti.",
-                "en": "From trial prep to implementation, it was done carefully."
+                "id": "Dari persiapan hingga pelaksanaan sistem aturan baru, dilakukan dengan teliti.",
+                "en": "From preparation to implementation of the new system, it was done carefully."
               }
             }
           ],
@@ -185,33 +242,33 @@
           "kind": "write",
           "target": "ni-itaru-made",
           "prompt": {
-            "id": "Katakan: dari persiapan sidang hingga pelaksanaan, dilakukan teliti.",
-            "en": "Say: from trial prep to implementation, it was done carefully."
+            "id": "Katakan: dari persiapan hingga pelaksanaan sistem aturan baru, dilakukan dengan teliti.",
+            "en": "Say: from preparation to implementation of the new system, it was done carefully."
           },
           "accept": [
-            "^(?:さいばん|裁判)の(?:じゅんび|準備)から(?:じっし|実施)にいたるまで(?:ていねい|丁寧)に(?:しました)$"
+            "^(?:あたらしい|新しい)(?:せいど|制度)の(?:じゅんび|準備)から(?:じっし|実施)にいたるまで(?:ていねい|丁寧)に(?:しました)$"
           ],
-          "example": "裁判のじゅんびからじっしにいたるまで、ていねいにしました",
-          "words": ["saiban", "prep-n", "jisshi", "teinei", "do-mashita"]
+          "example": "新しい制度のじゅんびからじっしにいたるまで、ていねいにしました",
+          "words": ["new", "seido", "prep-n", "jisshi", "teinei", "do-mashita"]
         },
         {
           "key": "s3-write-3",
           "kind": "write",
           "target": "ni-itaru-made",
           "prompt": {
-            "id": "Katakan: dari aturan larangan hingga sistem perlindungan, saya paham.",
-            "en": "Say: from ban rules to protection systems, I understand all."
+            "id": "Katakan: dari aturan larangan hingga sistem perlindungan, saya tahu secara rinci.",
+            "en": "Say: from ban rules to protection systems, I know them in detail."
           },
           "accept": [
-            "^(?:きんし|禁止)の(?:るーる)から(?:ほご|保護)の(?:せいど|制度)にいたるまで(?:わかります|分かります)$"
+            "^(?:きんし|禁止)の(?:るーる)から(?:ほご|保護)の(?:せいど|制度)にいたるまでくわしく(?:しっています|知っています)$"
           ],
-          "example": "禁止のルールから保護の制度にいたるまで分かります",
-          "words": ["prohibited", "rule-n", "hogo", "seido", "understand-masu"]
+          "example": "禁止のルールから保護の制度にいたるまで、くわしく知っています",
+          "words": ["prohibited", "rule-n", "hogo", "seido", "know-te-imasu"]
         },
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["hogo", "jisshi", "seido"]
+          "words": ["hogo", "jisshi", "seido", "kiyaku"]
         },
         {
           "kind": "drill",
@@ -224,8 +281,8 @@
               "en": "implementation"
             },
             {
-              "id": "perlindungan",
-              "en": "protection"
+              "id": "sistem aturan",
+              "en": "system, institution"
             },
             {
               "id": "ruang sidang",
@@ -238,12 +295,12 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hogo"],
-          "jp": "保護",
+          "words": ["seido"],
+          "jp": "制度",
           "choices": [
             {
-              "id": "perlindungan",
-              "en": "protection"
+              "id": "sistem aturan",
+              "en": "system, institution"
             },
             {
               "id": "pelaksanaan",
@@ -265,14 +322,14 @@
             "id": "konstitusi",
             "en": "constitution"
           },
-          "choices": ["憲法", "保護", "じっし"],
+          "choices": ["憲法", "制度", "じっし"],
           "answer": 0,
           "key": "one-05-l04"
         },
         {
           "key": "one-06-l05",
           "kind": "match",
-          "words": ["kijun", "mejirushi", "shomei", "kenpou"]
+          "words": ["shomei", "koyou", "koumuin", "kenpou"]
         },
         {
           "kind": "drill",
@@ -281,23 +338,23 @@
           "trains": "kara-mireba",
           "meaning": {
             "id": "Dilihat dari orang asing, undang-undang Jepang itu menarik.",
-            "en": "From a foreigner view, Japanese law is interesting."
+            "en": "From a foreigner's view, Japanese law is interesting."
           },
           "before": "外国人",
           "after": "、にほんの法律は面白いです",
-          "choices": ["からみれば", "ついでに", "ばかりに"],
+          "choices": ["からみれば", "にそって", "にかわって"],
           "answer": 0,
           "key": "one-13-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hogo"],
+          "words": ["seido"],
           "meaning": {
-            "id": "perlindungan",
-            "en": "protection"
+            "id": "sistem aturan",
+            "en": "system, institution"
           },
-          "choices": ["保護", "じっし", "ほうてい"],
+          "choices": ["制度", "じっし", "ほうてい"],
           "answer": 0,
           "key": "one-04-l04"
         },
@@ -325,8 +382,8 @@
               "en": "implementation"
             },
             {
-              "id": "perlindungan",
-              "en": "protection"
+              "id": "sistem aturan",
+              "en": "system, institution"
             },
             {
               "id": "ruang sidang",
@@ -347,27 +404,27 @@
           },
           "before": "1年",
           "after": "、東京は観光客が多いです",
-          "choices": ["をつうじて", "ついでに", "ばかりに"],
+          "choices": ["をつうじて", "にとって", "にかわって"],
           "answer": 0,
           "key": "one-18-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["seido"],
-          "jp": "制度",
+          "words": ["hogo"],
+          "jp": "保護",
           "choices": [
-            {
-              "id": "sistem aturan",
-              "en": "system, institution"
-            },
             {
               "id": "perlindungan",
               "en": "protection"
             },
             {
-              "id": "persidangan",
-              "en": "trial"
+              "id": "gedung pengadilan",
+              "en": "courthouse, court"
+            },
+            {
+              "id": "kesaksian",
+              "en": "testimony"
             }
           ],
           "answer": 0,
@@ -375,15 +432,47 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["jisshi"],
-          "meaning": {
-            "id": "pelaksanaan",
-            "en": "implementation"
-          },
-          "choices": ["じっし", "制度", "裁判"],
+          "type": "L02",
+          "words": ["kiyaku"],
+          "jp": "規約",
+          "choices": [
+            {
+              "id": "ketentuan, tata tertib",
+              "en": "terms, agreement"
+            },
+            {
+              "id": "gedung pengadilan",
+              "en": "courthouse, court"
+            },
+            {
+              "id": "pelaksanaan",
+              "en": "implementation"
+            }
+          ],
           "answer": 0,
-          "key": "one-44-l04"
+          "key": "one-30-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["saibansho"],
+          "jp": "裁判所",
+          "choices": [
+            {
+              "id": "gedung pengadilan",
+              "en": "courthouse, court"
+            },
+            {
+              "id": "ketentuan, tata tertib",
+              "en": "terms, agreement"
+            },
+            {
+              "id": "pelaksanaan",
+              "en": "implementation"
+            }
+          ],
+          "answer": 0,
+          "key": "one-31-l03"
         },
         {
           "kind": "drill",
@@ -392,26 +481,23 @@
           "trains": "kara-mireba",
           "meaning": {
             "id": "Dilihat dari orang asing, undang-undang Jepang itu menarik.",
-            "en": "From a foreigner view, Japanese law is interesting."
+            "en": "From a foreigner's view, Japanese law is interesting."
           },
           "tokens": ["外国人", "からみれば、", "にほん", "の", "法律", "は", "面白い", "です"],
-          "distractors": ["優雅"],
-          "key": "one-30-l06"
+          "distractors": ["裁判所"],
+          "key": "one-33-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["mejirushi", "tochou", "shinjuku", "near"],
-          "trains": "kara-iu-to",
+          "type": "L04",
+          "words": ["saibansho"],
           "meaning": {
-            "id": "Dilihat dari patokannya, Balai Kota dekat dari Shinjuku.",
-            "en": "By landmarks, City Hall is right near Shinjuku."
+            "id": "gedung pengadilan",
+            "en": "courthouse, court"
           },
-          "before": "目印",
-          "after": "、都庁は新宿の近くにあります",
-          "choices": ["からいうと", "ついでに", "ばかりに"],
+          "choices": ["裁判所", "規約", "じっし"],
           "answer": 0,
-          "key": "one-43-l09"
+          "key": "one-32-l04"
         },
         {
           "kind": "drill",
@@ -425,24 +511,24 @@
           },
           "decoys": [
             {
-              "id": "kaligrafi",
-              "en": "calligraphy"
+              "id": "ketentuan, tata tertib",
+              "en": "terms, agreement"
             }
           ],
-          "key": "one-31-l06j"
+          "key": "one-34-l06j"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["self", "sekkei", "meishou", "gijutsu"],
-          "trains": "ni-wa-oyobanai",
+          "words": ["kijun", "shigan", "shorui", "good"],
+          "trains": "kara-iu-to",
           "meaning": {
-            "id": "Rancangan saya masih tak sebanding dengan teknik maestro.",
-            "en": "My design is no match for the master craftsman skill."
+            "id": "Dilihat dari standar, berkas lamaran ini sudah bagus.",
+            "en": "By the criteria, this application document is good."
           },
-          "before": "私の設計は名匠の技術",
-          "after": "",
-          "choices": ["にはおよびません", "ついでに", "ばかりに"],
+          "before": "きじゅん",
+          "after": "、この志願書類は良いです",
+          "choices": ["からいうと", "にそって", "にかわって"],
           "answer": 0,
           "key": "one-46-l09"
         },
@@ -452,24 +538,82 @@
           "words": ["kenpou", "kenri", "sekinin", "taisetsu"],
           "trains": "kara-mireba",
           "meaning": {
-            "id": "Dilihat dari konstitusi, hak dan tanggung jawab sama penting.",
-            "en": "From the constitution view, rights and duties both matter."
+            "id": "Dilihat dari sudut pandang konstitusi, hak dan tanggung jawab sama-sama penting.",
+            "en": "Seen from the constitution's perspective, rights and duties both matter."
           },
-          "tokens": ["憲法", "からみれば、", "権利", "と", "責任", "はどちらも", "大切", "です"],
-          "distractors": ["じっし"],
-          "key": "one-32-l06"
+          "tokens": [
+            "憲法",
+            "のしてんからみれば、",
+            "権利",
+            "と",
+            "責任",
+            "はどちらも",
+            "大切",
+            "です"
+          ],
+          "distractors": ["保護"],
+          "key": "one-35-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hourei"],
+          "jp": "ほうれい",
+          "choices": [
+            {
+              "id": "peraturan perundangan",
+              "en": "laws and ordinances"
+            },
+            {
+              "id": "peraturan daerah",
+              "en": "local ordinance"
+            },
+            {
+              "id": "sistem aturan",
+              "en": "system, institution"
+            }
+          ],
+          "answer": 0,
+          "key": "one-57-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["jourei"],
+          "jp": "条例",
+          "choices": [
+            {
+              "id": "peraturan daerah",
+              "en": "local ordinance"
+            },
+            {
+              "id": "peraturan perundangan",
+              "en": "laws and ordinances"
+            },
+            {
+              "id": "ketentuan, tata tertib",
+              "en": "terms, agreement"
+            }
+          ],
+          "answer": 0,
+          "key": "one-59-l02"
+        },
+        {
+          "key": "one-73-l05",
+          "kind": "match",
+          "words": ["seido", "hogo", "kiyaku", "saibansho"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["jouyaku"],
+          "words": ["jisshi"],
           "meaning": {
-            "id": "perjanjian internasional",
-            "en": "treaty"
+            "id": "pelaksanaan",
+            "en": "implementation"
           },
-          "choices": ["条約", "制度", "裁判"],
+          "choices": ["じっし", "条例", "保護"],
           "answer": 0,
-          "key": "one-49-l04"
+          "key": "one-76-l04"
         },
         {
           "kind": "drill",
@@ -482,30 +626,7 @@
           },
           "tokens": ["1年", "をつうじて、", "東京", "は", "観光客", "が", "多い", "です"],
           "distractors": ["じっし"],
-          "key": "one-60-l06"
-        },
-        {
-          "key": "one-72-l05",
-          "kind": "match",
-          "words": ["jisshi", "hogo", "seido", "kenpou"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["saiban", "prep-n", "jisshi", "teinei", "do-mashita"],
-          "trains": "ni-itaru-made",
-          "jp": "裁判のじゅんびからじっしにいたるまで、ていねいにしました",
-          "meaning": {
-            "id": "Dari persiapan sidang hingga pelaksanaan, dilakukan teliti.",
-            "en": "From trial prep to implementation, it was done carefully."
-          },
-          "decoys": [
-            {
-              "id": "kaligrafi",
-              "en": "calligraphy"
-            }
-          ],
-          "key": "one-61-l06j"
+          "key": "one-61-l06"
         },
         {
           "kind": "drill",
@@ -518,16 +639,46 @@
               "en": "constitution"
             },
             {
-              "id": "sistem aturan",
-              "en": "system, institution"
+              "id": "peraturan daerah",
+              "en": "local ordinance"
             },
             {
-              "id": "perlindungan",
-              "en": "protection"
+              "id": "peraturan perundangan",
+              "en": "laws and ordinances"
             }
           ],
           "answer": 0,
-          "key": "one-74-l03"
+          "key": "one-75-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["soshou", "bengo", "work-n", "shirabemashita"],
+          "trains": "wo-tsuujite",
+          "jp": "訴訟をつうじて、弁護の仕事を調べました",
+          "meaning": {
+            "id": "Melalui gugatan hukum, saya meneliti tugas pembelaan.",
+            "en": "Through the lawsuit, I looked into legal defense work."
+          },
+          "decoys": [
+            {
+              "id": "pelaksanaan",
+              "en": "implementation"
+            }
+          ],
+          "key": "one-62-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hourei"],
+          "meaning": {
+            "id": "peraturan perundangan",
+            "en": "laws and ordinances"
+          },
+          "choices": ["ほうれい", "条例", "制度"],
+          "answer": 0,
+          "key": "one-58-l04"
         },
         {
           "kind": "drill",
@@ -539,38 +690,43 @@
             "en": "Through the trial, the value of the constitution is clear."
           },
           "tokens": ["裁判", "をつうじて、", "憲法", "の", "大切", "さが", "分かります"],
-          "distractors": ["優雅"],
-          "key": "one-62-l06"
+          "distractors": ["裁判所"],
+          "key": "one-63-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["seido"],
+          "words": ["jourei"],
           "meaning": {
-            "id": "sistem aturan",
-            "en": "system, institution"
+            "id": "peraturan daerah",
+            "en": "local ordinance"
           },
-          "choices": ["制度", "保護", "裁判"],
+          "choices": ["条例", "ほうれい", "規約"],
           "answer": 0,
-          "key": "one-75-l04"
+          "key": "one-60-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["world-n", "jouyaku", "kyouryoku", "hitsuyou"],
+          "words": ["kokusai", "jouyaku", "mondai", "kyouryoku", "hitsuyou"],
           "trains": "kara-mireba",
-          "jp": "世界の条約からみれば、協力が必要です",
           "meaning": {
-            "id": "Dilihat dari perjanjian dunia, kerja sama sangat perlu.",
-            "en": "Seen from world treaties, cooperation is necessary."
+            "id": "Bila dilihat dari perjanjian internasional, masalah ini memerlukan kerja sama.",
+            "en": "Seen from international treaties, this issue requires cooperation."
           },
-          "decoys": [
-            {
-              "id": "anggun",
-              "en": "graceful, elegant"
-            }
+          "tokens": [
+            "国際",
+            "条約",
+            "からみれば、この",
+            "問題",
+            "は",
+            "協力",
+            "が",
+            "必要",
+            "です"
           ],
-          "key": "one-63-l06j"
+          "distractors": ["ほうれい"],
+          "key": "one-64-l06"
         },
         {
           "kind": "drill",
@@ -583,101 +739,23 @@
               "en": "constitution"
             },
             {
-              "id": "sistem aturan",
-              "en": "system, institution"
+              "id": "peraturan daerah",
+              "en": "local ordinance"
             },
             {
-              "id": "perlindungan",
-              "en": "protection"
+              "id": "peraturan perundangan",
+              "en": "laws and ordinances"
             }
           ],
           "answer": 0,
-          "key": "one-76-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hogo"],
-          "jp": "保護",
-          "choices": [
-            {
-              "id": "perlindungan",
-              "en": "protection"
-            },
-            {
-              "id": "sistem aturan",
-              "en": "system, institution"
-            },
-            {
-              "id": "persidangan",
-              "en": "trial"
-            }
-          ],
-          "answer": 0,
-          "key": "one-79-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["houtei"],
-          "meaning": {
-            "id": "ruang sidang",
-            "en": "courtroom"
-          },
-          "choices": ["ほうてい", "制度", "保護"],
-          "answer": 0,
-          "key": "one-80-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["seido"],
-          "jp": "制度",
-          "choices": [
-            {
-              "id": "sistem aturan",
-              "en": "system, institution"
-            },
-            {
-              "id": "perlindungan",
-              "en": "protection"
-            },
-            {
-              "id": "persidangan",
-              "en": "trial"
-            }
-          ],
-          "answer": 0,
-          "key": "one-81-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["jouyaku"],
-          "jp": "条約",
-          "choices": [
-            {
-              "id": "perjanjian internasional",
-              "en": "treaty"
-            },
-            {
-              "id": "sistem aturan",
-              "en": "system, institution"
-            },
-            {
-              "id": "persidangan",
-              "en": "trial"
-            }
-          ],
-          "answer": 0,
-          "key": "one-84-l03"
+          "key": "one-77-l02"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["jisshi", "hogo"]
+              "words": ["jisshi", "seido"]
             },
             {
               "pattern": "ni-itaru-made",
@@ -698,11 +776,11 @@
                 },
                 {
                   "pattern": "ni-itaru-made",
-                  "words": ["saiban", "prep-n", "jisshi", "teinei", "do-mashita"],
-                  "jp": "裁判のじゅんびからじっしにいたるまで、ていねいにしました",
+                  "words": ["new", "seido", "prep-n", "jisshi", "teinei", "do-mashita"],
+                  "jp": "新しい制度のじゅんびからじっしにいたるまで、ていねいにしました",
                   "meaning": {
-                    "id": "Dari persiapan sidang hingga pelaksanaan, dilakukan teliti.",
-                    "en": "From trial prep to implementation, it was done carefully."
+                    "id": "Dari persiapan hingga pelaksanaan sistem aturan baru, dilakukan dengan teliti.",
+                    "en": "From preparation to implementation of the new system, it was done carefully."
                   }
                 }
               ],
@@ -729,37 +807,41 @@
         {
           "cards": [
             {
-              "words": ["seido"]
+              "words": ["hogo", "kiyaku", "saibansho"]
             }
           ],
           "exercises": [
             "one-29-l03",
+            "one-30-l02",
+            "one-31-l03",
             "s3-match-1",
-            "one-44-l04",
             "s3-write-3",
-            "one-30-l06",
-            "one-43-l09",
-            "one-31-l06j",
+            "one-33-l06",
+            "one-32-l04",
+            "one-34-l06j",
             "one-46-l09",
-            "one-32-l06",
-            "one-49-l04"
+            "one-35-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["hourei", "jourei"]
+            }
+          ],
           "exercises": [
-            "one-60-l06",
-            "one-72-l05",
-            "one-61-l06j",
-            "one-74-l03",
-            "one-62-l06",
-            "one-75-l04",
-            "one-63-l06j",
-            "one-76-l02",
-            "one-79-l03",
-            "one-80-l04",
-            "one-81-l02",
-            "one-84-l03"
+            "one-57-l03",
+            "one-59-l02",
+            "one-73-l05",
+            "one-76-l04",
+            "one-61-l06",
+            "one-75-l03",
+            "one-62-l06j",
+            "one-58-l04",
+            "one-63-l06",
+            "one-60-l04",
+            "one-64-l06",
+            "one-77-l02"
           ]
         }
       ]
@@ -775,7 +857,10 @@
           "words": ["junkan", "hozen"]
         },
         {
-          "words": ["shigen", "shizen"]
+          "words": ["shigen", "shizen", "seitaikei"]
+        },
+        {
+          "words": ["shinrin"]
         },
         {
           "pattern": "shidai-de",
@@ -791,16 +876,16 @@
               "jp": "皆の努力しだいで、環境はきれいになります",
               "meaning": {
                 "id": "Tergantung usaha semua orang, lingkungan bisa jadi bersih.",
-                "en": "Depending on everyone effort, the environment gets clean."
+                "en": "Depending on everyone's effort, the environment becomes clean."
               }
             },
             {
               "pattern": "shidai-de",
-              "words": ["junkan", "seido", "tokyo", "town", "pretty"],
-              "jp": "循環の制度しだいで、東京の町はきれいになります",
+              "words": ["junkan", "seido", "tokyo", "kankyou", "ookiku", "kawarimasu"],
+              "jp": "循環の制度しだいで、東京の環境が大きく変わります",
               "meaning": {
-                "id": "Tergantung sistem daur, kota Tokyo menjadi lebih bersih.",
-                "en": "Depending on the cycle system, Tokyo becomes cleaner."
+                "id": "Tergantung sistem daurnya, lingkungan Tokyo berubah besar.",
+                "en": "Depending on the recycling system, Tokyo's environment changes."
               }
             }
           ],
@@ -817,7 +902,7 @@
           "target": "shidai-de",
           "prompt": {
             "id": "Katakan: tergantung usaha semua orang, lingkungan bisa jadi bersih.",
-            "en": "Say: depending on everyone effort, the environment gets clean."
+            "en": "Say: depending on everyone's effort, the environment becomes clean."
           },
           "accept": [
             "^(?:みんな|皆)の(?:どりょく|努力)しだいで(?:かんきょう|環境)は(?:きれい|綺麗)に(?:なります)$"
@@ -830,14 +915,14 @@
           "kind": "write",
           "target": "shidai-de",
           "prompt": {
-            "id": "Katakan: tergantung sistem daur, kota Tokyo menjadi lebih bersih.",
-            "en": "Say: depending on the cycle system, Tokyo becomes cleaner."
+            "id": "Katakan: tergantung sistem daurnya, lingkungan Tokyo berubah besar.",
+            "en": "Say: depending on the recycling system, Tokyo's environment changes."
           },
           "accept": [
-            "^(?:じゅんかん|循環)の(?:せいど|制度)しだいで(?:とうきょう|東京)の(?:まち|町)は(?:きれい|綺麗)になります$"
+            "^(?:じゅんかん|循環)の(?:せいど|制度)しだいで(?:とうきょう|東京)の(?:かんきょう|環境)が(?:おおきく|大きく)(?:かわります|変わります)$"
           ],
-          "example": "循環の制度しだいで、東京の町はきれいになります",
-          "words": ["junkan", "seido", "tokyo", "town", "pretty"]
+          "example": "循環の制度しだいで、東京の環境が大きく変わります",
+          "words": ["junkan", "seido", "tokyo", "kankyou", "ookiku", "kawarimasu"]
         },
         {
           "key": "s1-write-3",
@@ -856,7 +941,7 @@
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["hozen", "shigen", "junkan", "shizen"]
+          "words": ["hozen", "shigen", "junkan", "shizen", "seitaikei", "shinrin"]
         },
         {
           "kind": "drill",
@@ -873,12 +958,12 @@
               "en": "preservation"
             },
             {
-              "id": "sistem aturan",
-              "en": "system, institution"
+              "id": "peraturan daerah",
+              "en": "local ordinance"
             }
           ],
           "answer": 0,
-          "key": "two-116-l03"
+          "key": "two-105-l03"
         },
         {
           "kind": "drill",
@@ -895,39 +980,39 @@
               "en": "circulation, cycle"
             },
             {
-              "id": "perlindungan",
-              "en": "protection"
+              "id": "peraturan perundangan",
+              "en": "laws and ordinances"
             }
           ],
           "answer": 0,
-          "key": "two-118-l02"
-        },
-        {
-          "key": "two-121-l05",
-          "kind": "match",
-          "words": ["jisshi", "hogo", "seido", "junkan"]
+          "key": "two-107-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["jouyaku"],
-          "jp": "条約",
+          "type": "L03",
+          "words": ["seido"],
+          "jp": "制度",
           "choices": [
             {
-              "id": "perjanjian internasional",
-              "en": "treaty"
+              "id": "sistem aturan",
+              "en": "system, institution"
             },
             {
               "id": "pelestarian",
               "en": "preservation"
             },
             {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
+              "id": "gedung pengadilan",
+              "en": "courthouse, court"
             }
           ],
           "answer": 0,
-          "key": "two-120-l02"
+          "key": "two-109-l03"
+        },
+        {
+          "key": "two-110-l05",
+          "kind": "match",
+          "words": ["saibansho", "hourei", "jourei", "junkan"]
         },
         {
           "kind": "drill",
@@ -937,31 +1022,31 @@
             "id": "pelestarian",
             "en": "preservation"
           },
-          "choices": ["保全", "循環", "保護"],
+          "choices": ["保全", "循環", "ほうれい"],
           "answer": 0,
-          "key": "two-119-l04"
+          "key": "two-108-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["houtei"],
-          "jp": "ほうてい",
+          "type": "L02",
+          "words": ["junkan"],
+          "jp": "循環",
           "choices": [
             {
-              "id": "ruang sidang",
-              "en": "courtroom"
+              "id": "sirkulasi, daur",
+              "en": "circulation, cycle"
             },
             {
               "id": "pelestarian",
               "en": "preservation"
             },
             {
-              "id": "sirkulasi, daur",
-              "en": "circulation, cycle"
+              "id": "peraturan daerah",
+              "en": "local ordinance"
             }
           ],
           "answer": 0,
-          "key": "two-128-l03"
+          "key": "two-114-l02"
         },
         {
           "kind": "drill",
@@ -970,117 +1055,13 @@
           "trains": "shidai-de",
           "meaning": {
             "id": "Tergantung usaha semua orang, lingkungan bisa jadi bersih.",
-            "en": "Depending on everyone effort, the environment gets clean."
+            "en": "Depending on everyone's effort, the environment becomes clean."
           },
           "before": "皆の努力",
           "after": "、環境はきれいになります",
-          "choices": ["しだいで", "ついでに", "ばかりに"],
+          "choices": ["しだいで", "にしては", "にかわって"],
           "answer": 0,
-          "key": "two-123-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["world-n", "jouyaku", "kyouryoku", "hitsuyou"],
-          "trains": "kara-mireba",
-          "meaning": {
-            "id": "Dilihat dari perjanjian dunia, kerja sama sangat perlu.",
-            "en": "Seen from world treaties, cooperation is necessary."
-          },
-          "tokens": ["世界", "の", "条約", "からみれば、", "協力", "が", "必要", "です"],
-          "distractors": ["制度"],
-          "key": "two-127-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["houtei"],
-          "jp": "ほうてい",
-          "choices": [
-            {
-              "id": "ruang sidang",
-              "en": "courtroom"
-            },
-            {
-              "id": "pelestarian",
-              "en": "preservation"
-            },
-            {
-              "id": "sirkulasi, daur",
-              "en": "circulation, cycle"
-            }
-          ],
-          "answer": 0,
-          "key": "two-129-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shigen"],
-          "jp": "資源",
-          "choices": [
-            {
-              "id": "sumber daya",
-              "en": "resources"
-            },
-            {
-              "id": "alam",
-              "en": "nature"
-            },
-            {
-              "id": "pelestarian",
-              "en": "preservation"
-            }
-          ],
-          "answer": 0,
-          "key": "two-144-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shizen"],
-          "jp": "自然",
-          "choices": [
-            {
-              "id": "alam",
-              "en": "nature"
-            },
-            {
-              "id": "sumber daya",
-              "en": "resources"
-            },
-            {
-              "id": "pelestarian",
-              "en": "preservation"
-            }
-          ],
-          "answer": 0,
-          "key": "two-145-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["junkan"],
-          "meaning": {
-            "id": "sirkulasi, daur",
-            "en": "circulation, cycle"
-          },
-          "choices": ["循環", "自然", "資源"],
-          "answer": 0,
-          "key": "two-159-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["minna", "doryoku", "kankyou", "pretty", "naru-masu"],
-          "trains": "shidai-de",
-          "meaning": {
-            "id": "Tergantung usaha semua orang, lingkungan bisa jadi bersih.",
-            "en": "Depending on everyone effort, the environment gets clean."
-          },
-          "tokens": ["皆", "の", "努力", "しだいで、", "環境", "は", "きれい", "に", "なります"],
-          "distractors": ["自然"],
-          "key": "two-146-l06"
+          "key": "two-112-l09"
         },
         {
           "kind": "drill",
@@ -1093,19 +1074,120 @@
           },
           "tokens": ["訴訟", "をつうじて、", "弁護", "の", "仕事", "を", "調べました"],
           "distractors": ["循環"],
-          "key": "two-148-l06"
+          "key": "two-116-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kiyaku"],
+          "jp": "規約",
+          "choices": [
+            {
+              "id": "ketentuan, tata tertib",
+              "en": "terms, agreement"
+            },
+            {
+              "id": "pelestarian",
+              "en": "preservation"
+            },
+            {
+              "id": "peraturan perundangan",
+              "en": "laws and ordinances"
+            }
+          ],
+          "answer": 0,
+          "key": "two-117-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shigen"],
+          "jp": "資源",
+          "choices": [
+            {
+              "id": "sumber daya",
+              "en": "resources"
+            },
+            {
+              "id": "ekosistem",
+              "en": "ecosystem"
+            },
+            {
+              "id": "alam",
+              "en": "nature"
+            }
+          ],
+          "answer": 0,
+          "key": "two-133-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shizen"],
+          "jp": "自然",
+          "choices": [
+            {
+              "id": "alam",
+              "en": "nature"
+            },
+            {
+              "id": "ekosistem",
+              "en": "ecosystem"
+            },
+            {
+              "id": "sumber daya",
+              "en": "resources"
+            }
+          ],
+          "answer": 0,
+          "key": "two-135-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["seitaikei"],
+          "jp": "せいたいけい",
+          "choices": [
+            {
+              "id": "ekosistem",
+              "en": "ecosystem"
+            },
+            {
+              "id": "alam",
+              "en": "nature"
+            },
+            {
+              "id": "peraturan perundangan",
+              "en": "laws and ordinances"
+            }
+          ],
+          "answer": 0,
+          "key": "two-137-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["minna", "doryoku", "kankyou", "pretty", "naru-masu"],
+          "trains": "shidai-de",
+          "meaning": {
+            "id": "Tergantung usaha semua orang, lingkungan bisa jadi bersih.",
+            "en": "Depending on everyone's effort, the environment becomes clean."
+          },
+          "tokens": ["皆", "の", "努力", "しだいで、", "環境", "は", "きれい", "に", "なります"],
+          "distractors": ["自然"],
+          "key": "two-139-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["saiban"],
+          "words": ["shigen"],
           "meaning": {
-            "id": "persidangan",
-            "en": "trial"
+            "id": "sumber daya",
+            "en": "resources"
           },
-          "choices": ["裁判", "自然", "保護"],
+          "choices": ["資源", "せいたいけい", "自然"],
           "answer": 0,
-          "key": "two-165-l04"
+          "key": "two-134-l04"
         },
         {
           "kind": "drill",
@@ -1128,19 +1210,19 @@
             "です"
           ],
           "distractors": ["保全"],
-          "key": "two-150-l06"
+          "key": "two-141-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["soshou"],
+          "words": ["shizen"],
           "meaning": {
-            "id": "gugatan hukum",
-            "en": "lawsuit"
+            "id": "alam",
+            "en": "nature"
           },
-          "choices": ["訴訟", "自然", "循環"],
+          "choices": ["自然", "せいたいけい", "資源"],
           "answer": 0,
-          "key": "two-167-l04"
+          "key": "two-136-l04"
         },
         {
           "kind": "drill",
@@ -1149,56 +1231,79 @@
           "trains": "ni-shitara",
           "meaning": {
             "id": "Bagi orang tua, pilihan anak selalu jadi bahan khawatir.",
-            "en": "From parents view, a child choice is a real worry."
+            "en": "From parents' view, a child's choice is a real worry."
           },
           "tokens": ["両親", "にしたら、", "子供", "の", "選択", "が", "心配", "です"],
-          "distractors": ["保護"],
-          "key": "two-172-l06"
-        },
-        {
-          "key": "two-184-l05",
-          "kind": "match",
-          "words": ["hozen", "shigen", "shizen"]
+          "distractors": ["じっし"],
+          "key": "two-142-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["minna", "doryoku", "kankyou", "pretty", "naru-masu"],
-          "trains": "shidai-de",
-          "jp": "皆の努力しだいで、環境はきれいになります",
+          "type": "L04",
+          "words": ["seitaikei"],
           "meaning": {
-            "id": "Tergantung usaha semua orang, lingkungan bisa jadi bersih.",
-            "en": "Depending on everyone effort, the environment gets clean."
+            "id": "ekosistem",
+            "en": "ecosystem"
           },
-          "decoys": [
-            {
-              "id": "alam",
-              "en": "nature"
-            }
-          ],
-          "key": "two-173-l06j"
+          "choices": ["せいたいけい", "自然", "ほうれい"],
+          "answer": 0,
+          "key": "two-138-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["saiban"],
-          "jp": "裁判",
+          "words": ["shinrin"],
+          "jp": "森林",
           "choices": [
             {
-              "id": "persidangan",
-              "en": "trial"
+              "id": "hutan rimba",
+              "en": "forest"
             },
             {
-              "id": "alam",
-              "en": "nature"
+              "id": "ekosistem",
+              "en": "ecosystem"
             },
             {
-              "id": "perlindungan",
-              "en": "protection"
+              "id": "sumber daya",
+              "en": "resources"
             }
           ],
           "answer": 0,
-          "key": "two-186-l03"
+          "key": "two-161-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["junkan"],
+          "meaning": {
+            "id": "sirkulasi, daur",
+            "en": "circulation, cycle"
+          },
+          "choices": ["循環", "森林", "せいたいけい"],
+          "answer": 0,
+          "key": "two-177-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["jouyaku"],
+          "jp": "条約",
+          "choices": [
+            {
+              "id": "perjanjian internasional",
+              "en": "treaty"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
+            },
+            {
+              "id": "sirkulasi, daur",
+              "en": "circulation, cycle"
+            }
+          ],
+          "answer": 0,
+          "key": "two-178-l02"
         },
         {
           "kind": "drill",
@@ -1210,60 +1315,8 @@
             "en": "By the criteria, this application document is good."
           },
           "tokens": ["きじゅん", "からいうと、この", "志願", "書類", "は", "良い", "です"],
-          "distractors": ["じっし"],
-          "key": "two-174-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shigen"],
-          "meaning": {
-            "id": "sumber daya",
-            "en": "resources"
-          },
-          "choices": ["資源", "自然", "保全"],
-          "answer": 0,
-          "key": "two-187-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["junkan", "seido", "tokyo", "town", "pretty"],
-          "trains": "shidai-de",
-          "jp": "循環の制度しだいで、東京の町はきれいになります",
-          "meaning": {
-            "id": "Tergantung sistem daur, kota Tokyo menjadi lebih bersih.",
-            "en": "Depending on the cycle system, Tokyo becomes cleaner."
-          },
-          "decoys": [
-            {
-              "id": "alam",
-              "en": "nature"
-            }
-          ],
-          "key": "two-175-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["saiban"],
-          "jp": "裁判",
-          "choices": [
-            {
-              "id": "persidangan",
-              "en": "trial"
-            },
-            {
-              "id": "alam",
-              "en": "nature"
-            },
-            {
-              "id": "perlindungan",
-              "en": "protection"
-            }
-          ],
-          "answer": 0,
-          "key": "two-188-l02"
+          "distractors": ["せいたいけい"],
+          "key": "two-162-l06"
         },
         {
           "kind": "drill",
@@ -1276,64 +1329,117 @@
               "en": "preservation"
             },
             {
-              "id": "alam",
-              "en": "nature"
+              "id": "hutan rimba",
+              "en": "forest"
             },
             {
-              "id": "sirkulasi, daur",
-              "en": "circulation, cycle"
+              "id": "alam",
+              "en": "nature"
             }
           ],
           "answer": 0,
-          "key": "two-191-l03"
+          "key": "two-181-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["minna", "doryoku", "kankyou", "pretty", "naru-masu"],
+          "trains": "shidai-de",
+          "jp": "皆の努力しだいで、環境はきれいになります",
+          "meaning": {
+            "id": "Tergantung usaha semua orang, lingkungan bisa jadi bersih.",
+            "en": "Depending on everyone's effort, the environment becomes clean."
+          },
+          "decoys": [
+            {
+              "id": "alam",
+              "en": "nature"
+            }
+          ],
+          "key": "two-163-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["bengo"],
+          "words": ["jouyaku"],
           "meaning": {
-            "id": "pembelaan hukum",
-            "en": "legal defense"
+            "id": "perjanjian internasional",
+            "en": "treaty"
           },
-          "choices": ["弁護", "自然", "保全"],
+          "choices": ["条約", "森林", "循環"],
           "answer": 0,
-          "key": "two-192-l04"
+          "key": "two-182-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hyouban", "marunouchi", "company", "ninki"],
+          "trains": "kara-iu-to",
+          "meaning": {
+            "id": "Dilihat dari reputasinya, perusahaan Marunouchi itu populer.",
+            "en": "Judging by reputation, the Marunouchi firm is popular."
+          },
+          "tokens": [
+            "評判",
+            "からいうと、",
+            "まるのうち",
+            "の",
+            "会社",
+            "は",
+            "人気",
+            "があります"
+          ],
+          "distractors": ["保全"],
+          "key": "two-164-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["junkan"],
-          "jp": "循環",
+          "words": ["shigen"],
+          "jp": "資源",
           "choices": [
-            {
-              "id": "sirkulasi, daur",
-              "en": "circulation, cycle"
-            },
-            {
-              "id": "alam",
-              "en": "nature"
-            },
             {
               "id": "sumber daya",
               "en": "resources"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
+            },
+            {
+              "id": "ekosistem",
+              "en": "ecosystem"
             }
           ],
           "answer": 0,
-          "key": "two-193-l02"
+          "key": "two-183-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["student", "saiyou", "exam-n", "difficult-a"],
+          "trains": "ni-shitara",
+          "meaning": {
+            "id": "Bagi mahasiswa, ujian perekrutan terasa sangat sulit.",
+            "en": "From a student's view, the hiring exam feels difficult."
+          },
+          "tokens": ["学生", "にしたら、", "採用", "の", "試験", "は", "難しい", "です"],
+          "distractors": ["森林"],
+          "key": "two-165-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["soshou"],
-          "jp": "訴訟",
+          "words": ["saiban"],
+          "jp": "裁判",
           "choices": [
             {
-              "id": "gugatan hukum",
-              "en": "lawsuit"
+              "id": "persidangan",
+              "en": "trial"
             },
             {
-              "id": "alam",
-              "en": "nature"
+              "id": "hutan rimba",
+              "en": "forest"
             },
             {
               "id": "sirkulasi, daur",
@@ -1341,7 +1447,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-196-l03"
+          "key": "two-186-l03"
         }
       ],
       "sessions": [
@@ -1364,16 +1470,16 @@
                   "jp": "皆の努力しだいで、環境はきれいになります",
                   "meaning": {
                     "id": "Tergantung usaha semua orang, lingkungan bisa jadi bersih.",
-                    "en": "Depending on everyone effort, the environment gets clean."
+                    "en": "Depending on everyone's effort, the environment becomes clean."
                   }
                 },
                 {
                   "pattern": "shidai-de",
-                  "words": ["junkan", "seido", "tokyo", "town", "pretty"],
-                  "jp": "循環の制度しだいで、東京の町はきれいになります",
+                  "words": ["junkan", "seido", "tokyo", "kankyou", "ookiku", "kawarimasu"],
+                  "jp": "循環の制度しだいで、東京の環境が大きく変わります",
                   "meaning": {
-                    "id": "Tergantung sistem daur, kota Tokyo menjadi lebih bersih.",
-                    "en": "Depending on the cycle system, Tokyo becomes cleaner."
+                    "id": "Tergantung sistem daurnya, lingkungan Tokyo berubah besar.",
+                    "en": "Depending on the recycling system, Tokyo's environment changes."
                   }
                 }
               ],
@@ -1384,53 +1490,57 @@
             }
           ],
           "exercises": [
-            "two-116-l03",
-            "two-118-l02",
-            "two-121-l05",
-            "two-120-l02",
+            "two-105-l03",
+            "two-107-l02",
+            "two-109-l03",
+            "two-110-l05",
             "s1-write-1",
-            "two-119-l04",
-            "two-128-l03",
-            "two-123-l09",
+            "two-108-l04",
+            "two-114-l02",
+            "two-112-l09",
             "s1-write-2",
-            "two-127-l06",
-            "two-129-l02"
+            "two-116-l06",
+            "two-117-l03"
           ]
         },
         {
           "cards": [
             {
-              "words": ["shigen", "shizen"]
+              "words": ["shigen", "shizen", "seitaikei"]
             }
           ],
           "exercises": [
-            "two-144-l03",
-            "two-145-l02",
-            "s1-match-1",
-            "two-159-l04",
-            "two-146-l06",
+            "two-133-l03",
+            "two-135-l02",
+            "two-137-l03",
             "s1-write-3",
-            "two-148-l06",
-            "two-165-l04",
-            "two-150-l06",
-            "two-167-l04"
+            "two-139-l06",
+            "two-134-l04",
+            "two-141-l06",
+            "two-136-l04",
+            "two-142-l06",
+            "two-138-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["shinrin"]
+            }
+          ],
           "exercises": [
-            "two-172-l06",
-            "two-184-l05",
-            "two-173-l06j",
-            "two-186-l03",
-            "two-174-l06",
-            "two-187-l04",
-            "two-175-l06j",
-            "two-188-l02",
-            "two-191-l03",
-            "two-192-l04",
-            "two-193-l02",
-            "two-196-l03"
+            "two-161-l03",
+            "s1-match-1",
+            "two-177-l04",
+            "two-178-l02",
+            "two-162-l06",
+            "two-181-l03",
+            "two-163-l06j",
+            "two-182-l04",
+            "two-164-l06",
+            "two-183-l02",
+            "two-165-l06",
+            "two-186-l03"
           ]
         }
       ]
@@ -1499,14 +1609,14 @@
           "kind": "write",
           "target": "ni-itaru-made",
           "prompt": {
-            "id": "Katakan: dari aturan larangan hingga sistem perlindungan, saya paham.",
-            "en": "Say: from ban rules to protection systems, I understand all."
+            "id": "Katakan: dari aturan larangan hingga sistem perlindungan, saya tahu secara rinci.",
+            "en": "Say: from ban rules to protection systems, I know them in detail."
           },
           "accept": [
-            "^(?:きんし|禁止)の(?:るーる)から(?:ほご|保護)の(?:せいど|制度)にいたるまで(?:わかります|分かります)$"
+            "^(?:きんし|禁止)の(?:るーる)から(?:ほご|保護)の(?:せいど|制度)にいたるまでくわしく(?:しっています|知っています)$"
           ],
-          "example": "禁止のルールから保護の制度にいたるまで分かります",
-          "words": ["prohibited", "rule-n", "hogo", "seido", "understand-masu"]
+          "example": "禁止のルールから保護の制度にいたるまで、くわしく知っています",
+          "words": ["prohibited", "rule-n", "hogo", "seido", "know-te-imasu"]
         },
         {
           "key": "s3-write-b",
@@ -1525,21 +1635,21 @@
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["hogo", "jisshi", "seido", "hozen"]
+          "words": ["hogo", "jisshi", "seido", "kiyaku"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shigen"],
-          "jp": "資源",
+          "words": ["hogo"],
+          "jp": "保護",
           "choices": [
             {
-              "id": "sumber daya",
-              "en": "resources"
+              "id": "perlindungan",
+              "en": "protection"
             },
             {
-              "id": "alam",
-              "en": "nature"
+              "id": "hutan rimba",
+              "en": "forest"
             },
             {
               "id": "pelestarian",
@@ -1547,140 +1657,32 @@
             }
           ],
           "answer": 0,
-          "key": "three-230-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shizen"],
-          "meaning": {
-            "id": "alam",
-            "en": "nature"
-          },
-          "choices": ["自然", "資源", "保全"],
-          "answer": 0,
-          "key": "three-245-l04"
+          "key": "three-214-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hyouban", "marunouchi", "company", "ninki"],
+          "words": ["basho", "tochou", "shinjuku", "station", "near", "convenient"],
           "trains": "kara-iu-to",
           "meaning": {
-            "id": "Dilihat dari reputasinya, perusahaan Marunouchi itu populer.",
-            "en": "Judging by reputation, the Marunouchi firm is popular."
+            "id": "Dilihat dari lokasinya, Balai Kota Tokyo dekat dari Stasiun Shinjuku sehingga praktis.",
+            "en": "In terms of location, Tokyo Metro Gov is near Shinjuku Station and convenient."
           },
           "tokens": [
-            "評判",
+            "場所",
             "からいうと、",
-            "まるのうち",
-            "の",
-            "会社",
+            "都庁",
             "は",
-            "人気",
-            "があります"
+            "新宿",
+            "駅",
+            "の",
+            "近く",
+            "にあって",
+            "便利",
+            "です"
           ],
-          "distractors": ["保護"],
-          "key": "three-228-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["student", "saiyou", "exam-n", "difficult-a"],
-          "trains": "ni-shitara",
-          "meaning": {
-            "id": "Bagi mahasiswa, ujian perekrutan terasa sangat sulit.",
-            "en": "From a student view, the hiring exam feels difficult."
-          },
-          "tokens": ["学生", "にしたら、", "採用", "の", "試験", "は", "難しい", "です"],
-          "distractors": ["資源"],
-          "key": "three-231-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hihan"],
-          "meaning": {
-            "id": "kritik",
-            "en": "criticism"
-          },
-          "choices": ["批判", "自然", "保全"],
-          "answer": 0,
-          "key": "three-261-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["soshou"],
-          "jp": "訴訟",
-          "choices": [
-            {
-              "id": "gugatan hukum",
-              "en": "lawsuit"
-            },
-            {
-              "id": "alam",
-              "en": "nature"
-            },
-            {
-              "id": "sirkulasi, daur",
-              "en": "circulation, cycle"
-            }
-          ],
-          "answer": 0,
-          "key": "three-283-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["mejirushi", "tochou", "shinjuku", "near"],
-          "trains": "kara-iu-to",
-          "meaning": {
-            "id": "Dilihat dari patokannya, Balai Kota dekat dari Shinjuku.",
-            "en": "By landmarks, City Hall is right near Shinjuku."
-          },
-          "tokens": ["目印", "からいうと、", "都庁", "は", "新宿", "の", "近く", "にあります"],
-          "distractors": ["循環"],
-          "key": "three-248-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hyouka"],
-          "meaning": {
-            "id": "evaluasi, penilaian",
-            "en": "evaluation"
-          },
-          "choices": ["ひょうか", "自然", "保全"],
-          "answer": 0,
-          "key": "three-263-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["soshou", "bengo", "work-n", "shirabemashita"],
-          "trains": "wo-tsuujite",
-          "jp": "訴訟をつうじて、弁護の仕事を調べました",
-          "meaning": {
-            "id": "Melalui gugatan hukum, saya meneliti tugas pembelaan.",
-            "en": "Through the lawsuit, I looked into legal defense work."
-          },
-          "decoys": [
-            {
-              "id": "pelaksanaan",
-              "en": "implementation"
-            }
-          ],
-          "key": "three-249-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["jisshi"],
-          "jp": "じっし",
-          "choices": ["じっし", "自然", "制度"],
-          "answer": 0,
-          "key": "three-284-l02j"
+          "distractors": ["じっし"],
+          "key": "three-212-l06"
         },
         {
           "kind": "drill",
@@ -1701,20 +1703,64 @@
             "終わった",
             "ことにはなりません"
           ],
-          "distractors": ["資源"],
-          "key": "three-250-l06"
+          "distractors": ["ほうれい"],
+          "key": "three-215-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["saibansho"],
+          "jp": "裁判所",
+          "choices": [
+            {
+              "id": "gedung pengadilan",
+              "en": "courthouse, court"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
+            },
+            {
+              "id": "sumber daya",
+              "en": "resources"
+            }
+          ],
+          "answer": 0,
+          "key": "three-217-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hyouban"],
+          "words": ["hogo"],
           "meaning": {
-            "id": "reputasi, ulasan",
-            "en": "reputation, review"
+            "id": "perlindungan",
+            "en": "protection"
           },
-          "choices": ["評判", "自然", "制度"],
+          "choices": ["保護", "森林", "保全"],
           "answer": 0,
-          "key": "three-265-l04"
+          "key": "three-245-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hourei"],
+          "jp": "ほうれい",
+          "choices": [
+            {
+              "id": "peraturan perundangan",
+              "en": "laws and ordinances"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
+            },
+            {
+              "id": "pelestarian",
+              "en": "preservation"
+            }
+          ],
+          "answer": 0,
+          "key": "three-267-l02"
         },
         {
           "kind": "drill",
@@ -1735,30 +1781,20 @@
             "理解",
             "したことにはなりません"
           ],
-          "distractors": ["循環"],
-          "key": "three-251-l06"
+          "distractors": ["規約"],
+          "key": "three-232-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["shizen"],
-          "jp": "自然",
-          "choices": [
-            {
-              "id": "alam",
-              "en": "nature"
-            },
-            {
-              "id": "sumber daya",
-              "en": "resources"
-            },
-            {
-              "id": "pelestarian",
-              "en": "preservation"
-            }
-          ],
+          "type": "L04",
+          "words": ["kiyaku"],
+          "meaning": {
+            "id": "ketentuan, tata tertib",
+            "en": "terms, agreement"
+          },
+          "choices": ["規約", "森林", "資源"],
           "answer": 0,
-          "key": "three-281-l03"
+          "key": "three-247-l04"
         },
         {
           "kind": "drill",
@@ -1783,54 +1819,41 @@
             "です"
           ],
           "distractors": ["じっし"],
-          "key": "three-286-l06"
+          "key": "three-233-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["bengo"],
-          "jp": "弁護",
-          "choices": [
-            {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
-            },
-            {
-              "id": "alam",
-              "en": "nature"
-            },
-            {
-              "id": "pelestarian",
-              "en": "preservation"
-            }
-          ],
+          "type": "L02",
+          "words": ["jisshi"],
+          "jp": "じっし",
+          "choices": ["じっし", "森林", "保全"],
           "answer": 0,
-          "key": "three-299-l03"
+          "key": "three-268-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["jinjibu", "saiyou", "shimekiri", "keep-rule"],
+          "words": ["jinjibu", "saiyou", "rule-n", "keep-rule"],
           "trains": "to-shite-wa",
           "meaning": {
-            "id": "Sebagai bagian SDM, kami wajib menjaga tenggat perekrutan.",
-            "en": "As the HR department, we must keep the hiring deadline."
+            "id": "Sebagai bagian SDM, kami seharusnya mematuhi aturan perekrutan.",
+            "en": "As the HR department, we should follow the hiring rules."
           },
-          "tokens": ["人事部", "としては、", "採用", "の", "締め切り", "を", "守る", "べきです"],
-          "distractors": ["じっし"],
-          "key": "three-287-l06"
+          "tokens": ["人事部", "としては、", "採用", "の", "ルール", "を", "守る", "べきです"],
+          "distractors": ["保護"],
+          "key": "three-234-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shigan"],
+          "words": ["shinrin"],
           "meaning": {
-            "id": "lamaran, pendaftaran",
-            "en": "application"
+            "id": "hutan rimba",
+            "en": "forest"
           },
-          "choices": ["志願", "自然", "保護"],
+          "choices": ["森林", "せいたいけい", "資源"],
           "answer": 0,
-          "key": "three-300-l04"
+          "key": "three-249-l04"
         },
         {
           "kind": "drill",
@@ -1842,30 +1865,30 @@
             "en": "Just getting promoted does not amount to full success."
           },
           "tokens": ["昇進", "しただけでは、", "せいこう", "したことにはなりません"],
-          "distractors": ["制度"],
-          "key": "three-288-l06"
+          "distractors": ["保護"],
+          "key": "three-235-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["bengo"],
-          "jp": "弁護",
+          "type": "L03",
+          "words": ["jourei"],
+          "jp": "条例",
           "choices": [
             {
-              "id": "pembelaan hukum",
-              "en": "legal defense"
+              "id": "peraturan daerah",
+              "en": "local ordinance"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
             },
             {
               "id": "alam",
               "en": "nature"
-            },
-            {
-              "id": "pelestarian",
-              "en": "preservation"
             }
           ],
           "answer": 0,
-          "key": "three-301-l02"
+          "key": "three-265-l03"
         },
         {
           "kind": "drill",
@@ -1877,98 +1900,202 @@
             "en": "For my part, I think this choice is the best one."
           },
           "tokens": ["私", "としては、この", "選択", "がいちばん", "良い", "と", "思います"],
-          "distractors": ["制度"],
-          "key": "three-289-l06"
+          "distractors": ["保護"],
+          "key": "three-270-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hihan"],
-          "jp": "批判",
+          "words": ["shizen"],
+          "jp": "自然",
           "choices": [
-            {
-              "id": "kritik",
-              "en": "criticism"
-            },
             {
               "id": "alam",
               "en": "nature"
             },
             {
-              "id": "pelestarian",
-              "en": "preservation"
+              "id": "hutan rimba",
+              "en": "forest"
+            },
+            {
+              "id": "ekosistem",
+              "en": "ecosystem"
             }
           ],
           "answer": 0,
-          "key": "three-303-l03"
+          "key": "three-283-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["keikaku", "marunouchi", "work-n", "tomorrow", "end-masu"],
+          "trains": "ue-de-wa",
+          "meaning": {
+            "id": "Di atas kertas, pekerjaan Marunouchi selesai besok.",
+            "en": "On paper, the Marunouchi work finishes tomorrow."
+          },
+          "tokens": [
+            "計画",
+            "のうえでは、",
+            "まるのうち",
+            "の",
+            "仕事",
+            "は",
+            "明日",
+            "終わります"
+          ],
+          "distractors": ["裁判所"],
+          "key": "three-271-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kijun"],
+          "words": ["saiban"],
           "meaning": {
-            "id": "standar acuan",
-            "en": "standard, criteria"
+            "id": "persidangan",
+            "en": "trial"
           },
-          "choices": ["きじゅん", "自然", "循環"],
+          "choices": ["裁判", "森林", "循環"],
           "answer": 0,
-          "key": "three-304-l04"
+          "key": "three-284-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shiryou", "sekkei", "good"],
+          "trains": "ue-de-wa",
+          "meaning": {
+            "id": "Menurut dokumen, rancangan ini yang paling bagus.",
+            "en": "On paper, based on the documents, this design is the best."
+          },
+          "tokens": ["資料", "のうえでは、この", "設計", "がいちばん", "良い", "です"],
+          "distractors": ["じっし"],
+          "key": "three-272-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hyouka"],
-          "jp": "ひょうか",
+          "words": ["seitaikei"],
+          "jp": "せいたいけい",
           "choices": [
             {
-              "id": "evaluasi, penilaian",
-              "en": "evaluation"
+              "id": "ekosistem",
+              "en": "ecosystem"
             },
             {
-              "id": "alam",
-              "en": "nature"
+              "id": "hutan rimba",
+              "en": "forest"
             },
             {
-              "id": "pelestarian",
-              "en": "preservation"
+              "id": "peraturan daerah",
+              "en": "local ordinance"
             }
           ],
           "answer": 0,
-          "key": "three-309-l02"
+          "key": "three-285-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kennin", "kimeta", "seiippai", "work-masu"],
+          "trains": "ue-wa",
+          "meaning": {
+            "id": "Karena sudah memutuskan rangkap jabatan, saya bekerja sekuat tenaga.",
+            "en": "Now that I chose a dual post, I will work my hardest."
+          },
+          "tokens": ["兼任", "を", "決めた", "うえは、", "精一杯", "働きます"],
+          "distractors": ["規約"],
+          "key": "three-273-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hyouban"],
-          "jp": "評判",
+          "words": ["jouyaku"],
+          "jp": "条約",
           "choices": [
             {
-              "id": "reputasi, ulasan",
-              "en": "reputation, review"
+              "id": "perjanjian internasional",
+              "en": "treaty"
             },
             {
-              "id": "alam",
-              "en": "nature"
+              "id": "hutan rimba",
+              "en": "forest"
             },
             {
-              "id": "sistem aturan",
-              "en": "system, institution"
+              "id": "sirkulasi, daur",
+              "en": "circulation, cycle"
             }
           ],
           "answer": 0,
-          "key": "three-311-l03"
+          "key": "three-287-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["mejirushi"],
+          "words": ["bengoshi"],
           "meaning": {
-            "id": "tanda patokan",
-            "en": "landmark, mark"
+            "id": "pengacara",
+            "en": "lawyer"
           },
-          "choices": ["目印", "自然", "資源"],
+          "choices": ["べんごし", "森林", "自然"],
           "answer": 0,
-          "key": "three-308-l04"
+          "key": "three-288-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shinrin"],
+          "jp": "森林",
+          "choices": [
+            {
+              "id": "hutan rimba",
+              "en": "forest"
+            },
+            {
+              "id": "ekosistem",
+              "en": "ecosystem"
+            },
+            {
+              "id": "sumber daya",
+              "en": "resources"
+            }
+          ],
+          "answer": 0,
+          "key": "three-289-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["saibankan"],
+          "jp": "裁判官",
+          "choices": [
+            {
+              "id": "hakim",
+              "en": "judge"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
+            },
+            {
+              "id": "sumber daya",
+              "en": "resources"
+            }
+          ],
+          "answer": 0,
+          "key": "three-295-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["jinken"],
+          "meaning": {
+            "id": "hak asasi manusia",
+            "en": "human rights"
+          },
+          "choices": ["人権", "森林", "せいたいけい"],
+          "answer": 0,
+          "key": "three-296-l04"
         }
       ],
       "sessions": [
@@ -1987,14 +2114,14 @@
           "exercises": [
             "s3-carrier-護",
             "s3-match-1-2",
-            "three-230-l02",
-            "three-245-l04",
-            "s3-write-a",
+            "three-214-l02",
             "s3-carrier-施",
-            "three-228-l06",
+            "s3-write-a",
+            "three-212-l06",
             "s3-carrier-禁",
             "s3-write-b",
-            "three-231-l06"
+            "three-215-l06",
+            "three-217-l02"
           ]
         },
         {
@@ -2008,34 +2135,34 @@
           ],
           "exercises": [
             "s3-carrier-保",
-            "three-261-l04",
-            "three-283-l02",
+            "three-245-l04",
+            "three-267-l02",
             "s3-carrier-源",
-            "three-248-l06",
-            "three-263-l04",
-            "three-249-l06j",
-            "three-284-l02j",
-            "three-250-l06",
-            "three-265-l04",
-            "three-251-l06",
-            "three-281-l03"
+            "three-232-l06",
+            "three-247-l04",
+            "three-233-l06",
+            "three-268-l02j",
+            "three-234-l06",
+            "three-249-l04",
+            "three-235-l06",
+            "three-265-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-286-l06",
-            "three-299-l03",
-            "three-287-l06",
-            "three-300-l04",
-            "three-288-l06",
-            "three-301-l02",
-            "three-289-l06",
-            "three-303-l03",
-            "three-304-l04",
-            "three-309-l02",
-            "three-311-l03",
-            "three-308-l04"
+            "three-270-l06",
+            "three-283-l03",
+            "three-271-l06",
+            "three-284-l04",
+            "three-272-l06",
+            "three-285-l02",
+            "three-273-l06",
+            "three-287-l03",
+            "three-288-l04",
+            "three-289-l02",
+            "three-295-l03",
+            "three-296-l04"
           ]
         }
       ]
@@ -2068,7 +2195,7 @@
           "target": "shidai-de",
           "prompt": {
             "id": "Katakan: tergantung usaha semua orang, lingkungan bisa jadi bersih.",
-            "en": "Say: depending on everyone effort, the environment gets clean."
+            "en": "Say: depending on everyone's effort, the environment becomes clean."
           },
           "accept": [
             "^(?:みんな|皆)の(?:どりょく|努力)しだいで(?:かんきょう|環境)は(?:きれい|綺麗)に(?:なります)$"
@@ -2081,202 +2208,33 @@
           "kind": "write",
           "target": "ni-itaru-made",
           "prompt": {
-            "id": "Katakan: dari persiapan sidang hingga pelaksanaan, dilakukan teliti.",
-            "en": "Say: from trial prep to implementation, it was done carefully."
+            "id": "Katakan: dari persiapan hingga pelaksanaan sistem aturan baru, dilakukan dengan teliti.",
+            "en": "Say: from preparation to implementation of the new system, it was done carefully."
           },
           "accept": [
-            "^(?:さいばん|裁判)の(?:じゅんび|準備)から(?:じっし|実施)にいたるまで(?:ていねい|丁寧)に(?:しました)$"
+            "^(?:あたらしい|新しい)(?:せいど|制度)の(?:じゅんび|準備)から(?:じっし|実施)にいたるまで(?:ていねい|丁寧)に(?:しました)$"
           ],
-          "example": "裁判のじゅんびからじっしにいたるまで、ていねいにしました",
-          "words": ["saiban", "prep-n", "jisshi", "teinei", "do-mashita"]
+          "example": "新しい制度のじゅんびからじっしにいたるまで、ていねいにしました",
+          "words": ["new", "seido", "prep-n", "jisshi", "teinei", "do-mashita"]
         },
         {
           "key": "s4-write-b2",
           "kind": "write",
           "target": "shidai-de",
           "prompt": {
-            "id": "Katakan: tergantung sistem daur, kota Tokyo menjadi lebih bersih.",
-            "en": "Say: depending on the cycle system, Tokyo becomes cleaner."
+            "id": "Katakan: tergantung sistem daurnya, lingkungan Tokyo berubah besar.",
+            "en": "Say: depending on the recycling system, Tokyo's environment changes."
           },
           "accept": [
-            "^(?:じゅんかん|循環)の(?:せいど|制度)しだいで(?:とうきょう|東京)の(?:まち|町)は(?:きれい|綺麗)になります$"
+            "^(?:じゅんかん|循環)の(?:せいど|制度)しだいで(?:とうきょう|東京)の(?:かんきょう|環境)が(?:おおきく|大きく)(?:かわります|変わります)$"
           ],
-          "example": "循環の制度しだいで、東京の町はきれいになります",
-          "words": ["junkan", "seido", "tokyo", "town", "pretty"]
+          "example": "循環の制度しだいで、東京の環境が大きく変わります",
+          "words": ["junkan", "seido", "tokyo", "kankyou", "ookiku", "kawarimasu"]
         },
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["shigen", "junkan", "shizen"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["keikaku", "marunouchi", "work-n", "tomorrow", "end-masu"],
-          "trains": "ue-de-wa",
-          "meaning": {
-            "id": "Di atas kertas, pekerjaan Marunouchi selesai besok.",
-            "en": "On paper, the Marunouchi work finishes tomorrow."
-          },
-          "tokens": [
-            "計画",
-            "のうえでは、",
-            "まるのうち",
-            "の",
-            "仕事",
-            "は",
-            "明日",
-            "終わります"
-          ],
-          "distractors": ["保全"],
-          "key": "four-341-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hihan"],
-          "jp": "批判",
-          "choices": [
-            {
-              "id": "kritik",
-              "en": "criticism"
-            },
-            {
-              "id": "alam",
-              "en": "nature"
-            },
-            {
-              "id": "pelestarian",
-              "en": "preservation"
-            }
-          ],
-          "answer": 0,
-          "key": "four-343-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shomei"],
-          "meaning": {
-            "id": "tanda tangan",
-            "en": "signature"
-          },
-          "choices": ["署名", "自然", "保全"],
-          "answer": 0,
-          "key": "four-361-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["senmon", "chishiki", "sekkei", "good"],
-          "trains": "ue-de-wa",
-          "meaning": {
-            "id": "Secara pengetahuan keahlian, rancangan ini bagus.",
-            "en": "In terms of specialist knowledge, this design is good."
-          },
-          "tokens": ["専門", "の", "知識", "のうえでは、この", "設計", "が", "良い", "です"],
-          "distractors": ["循環"],
-          "key": "four-344-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hyouban"],
-          "jp": "評判",
-          "choices": [
-            {
-              "id": "reputasi, ulasan",
-              "en": "reputation, review"
-            },
-            {
-              "id": "alam",
-              "en": "nature"
-            },
-            {
-              "id": "sistem aturan",
-              "en": "system, institution"
-            }
-          ],
-          "answer": 0,
-          "key": "four-346-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hyouka"],
-          "jp": "ひょうか",
-          "choices": [
-            {
-              "id": "evaluasi, penilaian",
-              "en": "evaluation"
-            },
-            {
-              "id": "alam",
-              "en": "nature"
-            },
-            {
-              "id": "pelestarian",
-              "en": "preservation"
-            }
-          ],
-          "answer": 0,
-          "key": "four-342-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kennin", "kimeta", "seiippai", "work-masu"],
-          "trains": "ue-wa",
-          "meaning": {
-            "id": "Karena sudah memutuskan rangkap jabatan, aku bekerja keras.",
-            "en": "Now that I chose a dual post, I will work my hardest."
-          },
-          "tokens": ["兼任", "を", "決めた", "うえは、", "精一杯", "働きます"],
-          "distractors": ["循環"],
-          "key": "four-364-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tochou"],
-          "meaning": {
-            "id": "Balai Kota Tokyo",
-            "en": "Tokyo Metro Gov"
-          },
-          "choices": ["都庁", "自然", "制度"],
-          "answer": 0,
-          "key": "four-365-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shigan"],
-          "jp": "志願",
-          "choices": [
-            {
-              "id": "lamaran, pendaftaran",
-              "en": "application"
-            },
-            {
-              "id": "alam",
-              "en": "nature"
-            },
-            {
-              "id": "perlindungan",
-              "en": "protection"
-            }
-          ],
-          "answer": 0,
-          "key": "four-387-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hogo"],
-          "jp": "保護",
-          "choices": ["保護", "自然", "制度"],
-          "answer": 0,
-          "key": "four-390-l02j"
+          "words": ["saibansho", "hourei", "jourei"]
         },
         {
           "kind": "drill",
@@ -2284,60 +2242,26 @@
           "words": ["shoushin", "sekinin", "effort-masu"],
           "trains": "ue-wa",
           "meaning": {
-            "id": "Karena sudah naik jabatan, aku berusaha penuh tanggung jawab.",
+            "id": "Karena sudah naik jabatan, saya berusaha dengan penuh tanggung jawab.",
             "en": "Now that I got promoted, I will work responsibly."
           },
           "tokens": ["昇進", "したうえは、", "責任", "をもって", "がんばります"],
-          "distractors": ["保護"],
-          "key": "four-366-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["gyousei"],
-          "meaning": {
-            "id": "administrasi pemerintahan",
-            "en": "public administration"
-          },
-          "choices": ["行政", "自然", "循環"],
-          "answer": 0,
-          "key": "four-367-l04"
+          "distractors": ["制度"],
+          "key": "four-322-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shigan"],
-          "jp": "志願",
+          "words": ["saiban"],
+          "jp": "裁判",
           "choices": [
             {
-              "id": "lamaran, pendaftaran",
-              "en": "application"
+              "id": "persidangan",
+              "en": "trial"
             },
             {
-              "id": "alam",
-              "en": "nature"
-            },
-            {
-              "id": "perlindungan",
-              "en": "protection"
-            }
-          ],
-          "answer": 0,
-          "key": "four-389-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kijun"],
-          "jp": "きじゅん",
-          "choices": [
-            {
-              "id": "standar acuan",
-              "en": "standard, criteria"
-            },
-            {
-              "id": "alam",
-              "en": "nature"
+              "id": "hutan rimba",
+              "en": "forest"
             },
             {
               "id": "sirkulasi, daur",
@@ -2345,7 +2269,19 @@
             }
           ],
           "answer": 0,
-          "key": "four-392-l03"
+          "key": "four-324-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["saibankan"],
+          "meaning": {
+            "id": "hakim",
+            "en": "judge"
+          },
+          "choices": ["裁判官", "森林", "資源"],
+          "answer": 0,
+          "key": "four-342-l04"
         },
         {
           "kind": "drill",
@@ -2357,43 +2293,123 @@
             "en": "Under the rules, a concurrent post is no problem."
           },
           "tokens": ["ルール", "のうえでは、", "兼任", "は", "問題", "がありません"],
-          "distractors": ["制度"],
-          "key": "four-368-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["saiketsu"],
-          "meaning": {
-            "id": "keputusan resmi",
-            "en": "ruling, decision"
-          },
-          "choices": ["裁決", "自然", "保全"],
-          "answer": 0,
-          "key": "four-369-l04"
+          "distractors": ["保護"],
+          "key": "four-325-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["seido"],
-          "jp": "制度",
-          "choices": ["制度", "自然", "保護"],
-          "answer": 0,
-          "key": "four-395-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["mejirushi"],
-          "jp": "目印",
+          "words": ["bengoshi"],
+          "jp": "べんごし",
           "choices": [
             {
-              "id": "tanda patokan",
-              "en": "landmark, mark"
+              "id": "pengacara",
+              "en": "lawyer"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
             },
             {
               "id": "alam",
               "en": "nature"
+            }
+          ],
+          "answer": 0,
+          "key": "four-327-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["jinken"],
+          "jp": "人権",
+          "choices": [
+            {
+              "id": "hak asasi manusia",
+              "en": "human rights"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
+            },
+            {
+              "id": "ekosistem",
+              "en": "ecosystem"
+            }
+          ],
+          "answer": 0,
+          "key": "four-326-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["new", "houshin", "kimeta", "senryaku", "jikkou"],
+          "trains": "ue-wa",
+          "meaning": {
+            "id": "Karena sudah menentukan arah kebijakan baru, kami berniat menjalankan strateginya.",
+            "en": "Now that we set a new policy, we intend to execute the strategy."
+          },
+          "tokens": [
+            "新しい",
+            "方針",
+            "を",
+            "決めた",
+            "うえは、",
+            "戦略",
+            "を",
+            "じっこう",
+            "するつもりです"
+          ],
+          "distractors": ["保護"],
+          "key": "four-345-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["soshou"],
+          "meaning": {
+            "id": "gugatan hukum",
+            "en": "lawsuit"
+          },
+          "choices": ["訴訟", "森林", "資源"],
+          "answer": 0,
+          "key": "four-346-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["bengoshi"],
+          "jp": "べんごし",
+          "choices": [
+            {
+              "id": "pengacara",
+              "en": "lawyer"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
+            },
+            {
+              "id": "alam",
+              "en": "nature"
+            }
+          ],
+          "answer": 0,
+          "key": "four-368-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["saibankan"],
+          "jp": "裁判官",
+          "choices": [
+            {
+              "id": "hakim",
+              "en": "judge"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
             },
             {
               "id": "sumber daya",
@@ -2401,7 +2417,132 @@
             }
           ],
           "answer": 0,
-          "key": "four-397-l03"
+          "key": "four-370-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["money", "akihabara"],
+          "trains": "you-ni-mo-nai",
+          "meaning": {
+            "id": "Karena tak ada uang, mau pergi ke Akihabara pun tak bisa.",
+            "en": "Without money, I cannot go to Akihabara even if I try."
+          },
+          "tokens": ["お金", "がなくて、", "秋葉原", "へいこうにもいけません"],
+          "distractors": ["ほうれい"],
+          "key": "four-347-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["bengo"],
+          "meaning": {
+            "id": "pembelaan hukum",
+            "en": "legal defense"
+          },
+          "choices": ["弁護", "森林", "自然"],
+          "answer": 0,
+          "key": "four-348-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["seido"],
+          "jp": "制度",
+          "choices": ["制度", "森林", "保全"],
+          "answer": 0,
+          "key": "four-371-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["soshou"],
+          "jp": "訴訟",
+          "choices": [
+            {
+              "id": "gugatan hukum",
+              "en": "lawsuit"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
+            },
+            {
+              "id": "sumber daya",
+              "en": "resources"
+            }
+          ],
+          "answer": 0,
+          "key": "four-373-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["buhin", "machine-n", "kudou"],
+          "trains": "you-ni-mo-nai",
+          "meaning": {
+            "id": "Karena tak ada komponen, mau menggerakkan mesin pun tak bisa.",
+            "en": "Without parts, I cannot drive the machine even if I try."
+          },
+          "tokens": ["部品", "がなくて、", "機械", "を", "駆動", "させようにもできません"],
+          "distractors": ["じっし"],
+          "key": "four-349-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["houtei"],
+          "meaning": {
+            "id": "ruang sidang",
+            "en": "courtroom"
+          },
+          "choices": ["ほうてい", "森林", "せいたいけい"],
+          "answer": 0,
+          "key": "four-350-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["jinken"],
+          "jp": "人権",
+          "choices": [
+            {
+              "id": "hak asasi manusia",
+              "en": "human rights"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
+            },
+            {
+              "id": "ekosistem",
+              "en": "ecosystem"
+            }
+          ],
+          "answer": 0,
+          "key": "four-375-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["bengo"],
+          "jp": "弁護",
+          "choices": [
+            {
+              "id": "pembelaan hukum",
+              "en": "legal defense"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
+            },
+            {
+              "id": "alam",
+              "en": "nature"
+            }
+          ],
+          "answer": 0,
+          "key": "four-377-l03"
         }
       ],
       "sessions": [
@@ -2410,32 +2551,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-341-l06",
-            "four-343-l02",
+            "four-322-l06",
+            "four-324-l02",
             "s4-write-a",
-            "four-361-l04",
+            "four-342-l04",
             "s4-write-a2",
-            "four-344-l06",
-            "four-346-l02",
-            "four-342-l03",
+            "four-325-l06",
+            "four-327-l02",
+            "four-326-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-364-l06",
-            "four-365-l04",
-            "four-387-l03",
-            "four-390-l02j",
-            "four-366-l06",
-            "four-367-l04",
-            "four-389-l02",
-            "four-392-l03",
-            "four-368-l06",
-            "four-369-l04",
-            "four-395-l02j",
-            "four-397-l03"
+            "four-345-l06",
+            "four-346-l04",
+            "four-368-l03",
+            "four-370-l02",
+            "four-347-l06",
+            "four-348-l04",
+            "four-371-l02j",
+            "four-373-l03",
+            "four-349-l06",
+            "four-350-l04",
+            "four-375-l02",
+            "four-377-l03"
           ]
         }
       ]
@@ -2453,28 +2594,28 @@
           "kind": "write",
           "target": "ni-itaru-made",
           "prompt": {
-            "id": "Katakan: dari persiapan sidang hingga pelaksanaan, dilakukan teliti.",
-            "en": "Say: from trial prep to implementation, it was done carefully."
+            "id": "Katakan: dari persiapan hingga pelaksanaan sistem aturan baru, dilakukan dengan teliti.",
+            "en": "Say: from preparation to implementation of the new system, it was done carefully."
           },
           "accept": [
-            "^(?:さいばん|裁判)の(?:じゅんび|準備)から(?:じっし|実施)にいたるまで(?:ていねい|丁寧)に(?:しました)$"
+            "^(?:あたらしい|新しい)(?:せいど|制度)の(?:じゅんび|準備)から(?:じっし|実施)にいたるまで(?:ていねい|丁寧)に(?:しました)$"
           ],
-          "example": "裁判のじゅんびからじっしにいたるまで、ていねいにしました",
-          "words": ["saiban", "prep-n", "jisshi", "teinei", "do-mashita"]
+          "example": "新しい制度のじゅんびからじっしにいたるまで、ていねいにしました",
+          "words": ["new", "seido", "prep-n", "jisshi", "teinei", "do-mashita"]
         },
         {
           "key": "palm-write-b",
           "kind": "write",
           "target": "shidai-de",
           "prompt": {
-            "id": "Katakan: tergantung sistem daur, kota Tokyo menjadi lebih bersih.",
-            "en": "Say: depending on the cycle system, Tokyo becomes cleaner."
+            "id": "Katakan: tergantung sistem daurnya, lingkungan Tokyo berubah besar.",
+            "en": "Say: depending on the recycling system, Tokyo's environment changes."
           },
           "accept": [
-            "^(?:じゅんかん|循環)の(?:せいど|制度)しだいで(?:とうきょう|東京)の(?:まち|町)は(?:きれい|綺麗)になります$"
+            "^(?:じゅんかん|循環)の(?:せいど|制度)しだいで(?:とうきょう|東京)の(?:かんきょう|環境)が(?:おおきく|大きく)(?:かわります|変わります)$"
           ],
-          "example": "循環の制度しだいで、東京の町はきれいになります",
-          "words": ["junkan", "seido", "tokyo", "town", "pretty"]
+          "example": "循環の制度しだいで、東京の環境が大きく変わります",
+          "words": ["junkan", "seido", "tokyo", "kankyou", "ookiku", "kawarimasu"]
         },
         {
           "key": "palm-write-b2",
@@ -2493,150 +2634,149 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["new", "houshin", "kimeta", "senryaku", "keep-rule"],
-          "trains": "ue-wa",
+          "words": ["self", "sekkei", "meishou", "gijutsu"],
+          "trains": "ni-wa-oyobanai",
           "meaning": {
-            "id": "Karena sudah menentukan arah baru, kita ikuti strateginya.",
-            "en": "Now that we set the policy, we intend to keep it."
+            "id": "Rancangan saya masih tak sebanding dengan teknik maestro.",
+            "en": "My design is no match for the master craftsman's skill."
+          },
+          "tokens": ["私", "の", "設計", "は", "名匠", "の", "技術", "にはおよびません"],
+          "distractors": ["じっし"],
+          "key": "palm-389-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["houtei"],
+          "jp": "ほうてい",
+          "choices": [
+            {
+              "id": "ruang sidang",
+              "en": "courtroom"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
+            },
+            {
+              "id": "ekosistem",
+              "en": "ecosystem"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-399-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hanketsu"],
+          "meaning": {
+            "id": "putusan pengadilan",
+            "en": "verdict, judgment"
+          },
+          "choices": ["判決", "森林", "自然"],
+          "answer": 0,
+          "key": "palm-400-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["soshou"],
+          "jp": "訴訟",
+          "choices": [
+            {
+              "id": "gugatan hukum",
+              "en": "lawsuit"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
+            },
+            {
+              "id": "sumber daya",
+              "en": "resources"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-401-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shisaku", "sokutei", "worry-n"],
+          "trains": "ni-wa-oyobanai",
+          "meaning": {
+            "id": "Pengukuran purwarupa itu tidak perlu sampai dikhawatirkan.",
+            "en": "There is no need to worry over prototype measurements."
+          },
+          "tokens": ["試作", "の", "測定", "は", "心配", "するにはおよびません"],
+          "distractors": ["保護"],
+          "key": "palm-390-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hogo"],
+          "jp": "保護",
+          "choices": ["保護", "森林", "保全"],
+          "answer": 0,
+          "key": "palm-402-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hanketsu"],
+          "jp": "判決",
+          "choices": [
+            {
+              "id": "putusan pengadilan",
+              "en": "verdict, judgment"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
+            },
+            {
+              "id": "alam",
+              "en": "nature"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-403-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shouko"],
+          "meaning": {
+            "id": "barang bukti",
+            "en": "evidence, proof"
+          },
+          "choices": ["証拠", "森林", "資源"],
+          "answer": 0,
+          "key": "palm-404-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kokuban", "small", "all-n", "buhin"],
+          "trains": "you-ni-mo-nai",
+          "meaning": {
+            "id": "Papan tulisnya kecil, mau menggambar semua komponen pun tidak bisa.",
+            "en": "The blackboard is small, so I cannot draw all the parts even if I try."
           },
           "tokens": [
-            "新しい",
-            "方針",
-            "を",
-            "決めた",
-            "うえは、",
-            "戦略",
-            "を",
-            "守る",
-            "つもりです"
+            "黒板",
+            "が",
+            "小さい",
+            "ので、",
+            "全部",
+            "の",
+            "部品",
+            "をかこうにもかけません"
           ],
-          "distractors": ["保護"],
-          "key": "palm-408-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shomei"],
-          "jp": "署名",
-          "choices": [
-            {
-              "id": "tanda tangan",
-              "en": "signature"
-            },
-            {
-              "id": "alam",
-              "en": "nature"
-            },
-            {
-              "id": "pelestarian",
-              "en": "preservation"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-418-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shinjuku"],
-          "meaning": {
-            "id": "Shinjuku",
-            "en": "Shinjuku"
-          },
-          "choices": ["新宿", "自然", "保護"],
-          "answer": 0,
-          "key": "palm-419-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kijun"],
-          "jp": "きじゅん",
-          "choices": [
-            {
-              "id": "standar acuan",
-              "en": "standard, criteria"
-            },
-            {
-              "id": "alam",
-              "en": "nature"
-            },
-            {
-              "id": "sirkulasi, daur",
-              "en": "circulation, cycle"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-420-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["money", "akihabara"],
-          "trains": "you-ni-mo-nai",
-          "meaning": {
-            "id": "Karena tak ada uang, mau pergi ke Akihabara pun tak bisa.",
-            "en": "Without money, I cannot go to Akihabara even if I try."
-          },
-          "tokens": ["お金", "がなくて、", "秋葉原", "へいこうにもいけません"],
-          "distractors": ["資源"],
-          "key": "palm-409-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["junkan"],
-          "jp": "循環",
-          "choices": ["循環", "自然", "資源"],
-          "answer": 0,
-          "key": "palm-421-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tochou"],
-          "jp": "都庁",
-          "choices": [
-            {
-              "id": "Balai Kota Tokyo",
-              "en": "Tokyo Metro Gov"
-            },
-            {
-              "id": "alam",
-              "en": "nature"
-            },
-            {
-              "id": "sistem aturan",
-              "en": "system, institution"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-423-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["saiyou"],
-          "meaning": {
-            "id": "perekrutan",
-            "en": "hiring, adoption"
-          },
-          "choices": ["採用", "自然", "保全"],
-          "answer": 0,
-          "key": "palm-424-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["buhin", "machine-n", "kudou"],
-          "trains": "you-ni-mo-nai",
-          "meaning": {
-            "id": "Karena tak ada komponen, mau menggerakkan mesin pun tak bisa.",
-            "en": "Without parts, I cannot drive the machine even if I try."
-          },
-          "tokens": ["部品", "がなくて、", "機械", "を", "駆動", "させようにもできません"],
-          "distractors": ["じっし"],
-          "key": "palm-410-l06"
+          "distractors": ["規約"],
+          "key": "palm-391-l06"
         }
       ],
       "sessions": [
@@ -2644,17 +2784,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-408-l06",
-            "palm-418-l03",
-            "palm-419-l04",
-            "palm-420-l02",
+            "palm-389-l06",
+            "palm-399-l03",
+            "palm-400-l04",
+            "palm-401-l02",
             "palm-write-b",
-            "palm-409-l06",
-            "palm-421-l02j",
-            "palm-423-l03",
+            "palm-390-l06",
+            "palm-402-l02j",
+            "palm-403-l03",
             "palm-write-b2",
-            "palm-424-l04",
-            "palm-410-l06"
+            "palm-404-l04",
+            "palm-391-l06"
           ]
         }
       ]
@@ -2672,14 +2812,14 @@
           "kind": "write",
           "target": "ni-itaru-made",
           "prompt": {
-            "id": "Katakan: dari aturan larangan hingga sistem perlindungan, saya paham.",
-            "en": "Say: from ban rules to protection systems, I understand all."
+            "id": "Katakan: dari aturan larangan hingga sistem perlindungan, saya tahu secara rinci.",
+            "en": "Say: from ban rules to protection systems, I know them in detail."
           },
           "accept": [
-            "^(?:きんし|禁止)の(?:るーる)から(?:ほご|保護)の(?:せいど|制度)にいたるまで(?:わかります|分かります)$"
+            "^(?:きんし|禁止)の(?:るーる)から(?:ほご|保護)の(?:せいど|制度)にいたるまでくわしく(?:しっています|知っています)$"
           ],
-          "example": "禁止のルールから保護の制度にいたるまで分かります",
-          "words": ["prohibited", "rule-n", "hogo", "seido", "understand-masu"]
+          "example": "禁止のルールから保護の制度にいたるまで、くわしく知っています",
+          "words": ["prohibited", "rule-n", "hogo", "seido", "know-te-imasu"]
         },
         {
           "key": "rev-write-b",
@@ -2715,7 +2855,7 @@
           "target": "shidai-de",
           "prompt": {
             "id": "Katakan: tergantung usaha semua orang, lingkungan bisa jadi bersih.",
-            "en": "Say: depending on everyone effort, the environment gets clean."
+            "en": "Say: depending on everyone's effort, the environment becomes clean."
           },
           "accept": [
             "^(?:みんな|皆)の(?:どりょく|努力)しだいで(?:かんきょう|環境)は(?:きれい|綺麗)に(?:なります)$"
@@ -2726,38 +2866,125 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["hogo", "jisshi", "seido", "hozen"]
+          "words": ["hogo", "jisshi", "seido", "kiyaku"]
         },
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["shigen", "junkan", "shizen"]
+          "words": ["saibansho", "hourei", "jourei", "hozen"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["shigen", "junkan", "shizen", "seitaikei", "shinrin"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["jinjibu"],
+          "words": ["shougen"],
           "meaning": {
-            "id": "bagian SDM",
-            "en": "HR department"
+            "id": "kesaksian",
+            "en": "testimony"
           },
-          "choices": ["人事部", "自然", "制度"],
+          "choices": ["証言", "森林", "自然"],
           "answer": 0,
-          "key": "review-444-l04"
+          "key": "review-425-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["mejirushi"],
-          "jp": "目印",
+          "words": ["bengo"],
+          "jp": "弁護",
           "choices": [
             {
-              "id": "tanda patokan",
-              "en": "landmark, mark"
+              "id": "pembelaan hukum",
+              "en": "legal defense"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
             },
             {
               "id": "alam",
               "en": "nature"
+            }
+          ],
+          "answer": 0,
+          "key": "review-427-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sochi", "kaizou", "akihabara", "go-v"],
+          "trains": "ni-wa-oyobanai",
+          "meaning": {
+            "id": "Kalau untuk modifikasi alat, tidak perlu sampai pergi ke Akihabara.",
+            "en": "For modifying the device, there is no need to go to Akihabara."
+          },
+          "tokens": ["装置", "の", "改造", "なら、", "秋葉原", "へ", "行く", "にはおよびません"],
+          "distractors": ["ほうれい"],
+          "key": "review-432-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hihan"],
+          "meaning": {
+            "id": "kritik",
+            "en": "criticism"
+          },
+          "choices": ["批判", "森林", "自然"],
+          "answer": 0,
+          "key": "review-429-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["houtei"],
+          "jp": "ほうてい",
+          "choices": [
+            {
+              "id": "ruang sidang",
+              "en": "courtroom"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
+            },
+            {
+              "id": "ekosistem",
+              "en": "ecosystem"
+            }
+          ],
+          "answer": 0,
+          "key": "review-431-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["worry-n", "shodou", "tanren", "tsuzukeru-v"],
+          "trains": "tsutsu-mo",
+          "meaning": {
+            "id": "Meskipun merasa cemas, saya berniat meneruskan latihan kaligrafi.",
+            "en": "Even while worrying, I intend to keep practicing calligraphy."
+          },
+          "tokens": ["心配", "しつつも、", "書道", "の", "鍛錬", "を", "続ける", "つもりです"],
+          "distractors": ["保護"],
+          "key": "review-436-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shouko"],
+          "jp": "証拠",
+          "choices": [
+            {
+              "id": "barang bukti",
+              "en": "evidence, proof"
+            },
+            {
+              "id": "hutan rimba",
+              "en": "forest"
             },
             {
               "id": "sumber daya",
@@ -2765,101 +2992,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-446-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "sekkei", "meishou", "gijutsu"],
-          "trains": "ni-wa-oyobanai",
-          "meaning": {
-            "id": "Rancangan saya masih tak sebanding dengan teknik maestro.",
-            "en": "My design is no match for the master craftsman skill."
-          },
-          "tokens": ["私", "の", "設計", "は", "名匠", "の", "技術", "にはおよびません"],
-          "distractors": ["じっし"],
-          "key": "review-451-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sentaku-choice"],
-          "meaning": {
-            "id": "pilihan",
-            "en": "choice, selection"
-          },
-          "choices": ["選択", "自然", "保護"],
-          "answer": 0,
-          "key": "review-448-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shomei"],
-          "jp": "署名",
-          "choices": [
-            {
-              "id": "tanda tangan",
-              "en": "signature"
-            },
-            {
-              "id": "alam",
-              "en": "nature"
-            },
-            {
-              "id": "pelestarian",
-              "en": "preservation"
-            }
-          ],
-          "answer": 0,
-          "key": "review-450-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shisaku", "sokutei", "worry-n"],
-          "trains": "ni-wa-oyobanai",
-          "meaning": {
-            "id": "Pengukuran purwarupa itu tidak perlu sampai dikhawatirkan.",
-            "en": "There is no need to worry over prototype measurements."
-          },
-          "tokens": ["試作", "の", "測定", "は", "心配", "するにはおよびません"],
-          "distractors": ["制度"],
-          "key": "review-455-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["gyousei"],
-          "jp": "行政",
-          "choices": [
-            {
-              "id": "administrasi pemerintahan",
-              "en": "public administration"
-            },
-            {
-              "id": "alam",
-              "en": "nature"
-            },
-            {
-              "id": "sirkulasi, daur",
-              "en": "circulation, cycle"
-            }
-          ],
-          "answer": 0,
-          "key": "review-445-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shorui"],
-          "meaning": {
-            "id": "dokumen berkas",
-            "en": "documents"
-          },
-          "choices": ["書類", "自然", "保全"],
-          "answer": 0,
-          "key": "review-452-l04"
+          "key": "review-426-l03"
         }
       ],
       "sessions": [
@@ -2868,18 +3001,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-444-l04",
-            "review-446-l02",
-            "review-451-l06",
+            "review-425-l04",
+            "review-427-l02",
+            "review-432-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-448-l04",
-            "review-450-l02",
+            "review-429-l04",
+            "review-431-l02",
             "rev-write-a2",
-            "review-455-l06",
+            "review-436-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-445-l03",
-            "review-452-l04"
+            "review-426-l03"
           ]
         }
       ]

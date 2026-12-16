@@ -43,6 +43,24 @@
       "spellings": ["深刻"]
     },
     {
+      "key": "jogen",
+      "jp": "じょげん",
+      "meaning": {
+        "id": "saran, nasihat",
+        "en": "advice, counsel"
+      },
+      "spellings": ["助言"]
+    },
+    {
+      "key": "namakeru",
+      "jp": "なまける",
+      "meaning": {
+        "id": "bermalas-malasan",
+        "en": "to be lazy, slack off"
+      },
+      "spellings": ["怠ける"]
+    },
+    {
       "key": "sotsugyou",
       "jp": "そつぎょう",
       "meaning": {
@@ -77,6 +95,33 @@
         "en": "active role"
       },
       "spellings": ["活躍"]
+    },
+    {
+      "key": "shutoku",
+      "jp": "しゅとく",
+      "meaning": {
+        "id": "perolehan",
+        "en": "acquisition, obtaining"
+      },
+      "spellings": ["取得"]
+    },
+    {
+      "key": "sotsugyoushiki",
+      "jp": "そつぎょうしき",
+      "meaning": {
+        "id": "upacara kelulusan",
+        "en": "graduation ceremony"
+      },
+      "spellings": ["卒業式"]
+    },
+    {
+      "key": "kentei",
+      "jp": "けんてい",
+      "meaning": {
+        "id": "ujian sertifikasi",
+        "en": "certification test"
+      },
+      "spellings": ["検定"]
     }
   ],
   "carriers": [
@@ -139,31 +184,34 @@
           "words": ["shidou", "shinnen"]
         },
         {
-          "words": ["jitsuryoku", "shinkoku"]
+          "words": ["jitsuryoku", "shinkoku", "jogen"]
+        },
+        {
+          "words": ["namakeru"]
         },
         {
           "pattern": "koso-sure",
           "title": "〜こそすれ",
           "body": {
-            "id": "Sabar: 忍耐し[こそすれ]\nBerusaha: 努力し[こそすれ]",
-            "en": "Endure: 忍耐し[こそすれ]\nStrive: 努力し[こそすれ]"
+            "id": "Sabar: 忍耐[こそすれ]\nBerusaha: 努力[こそすれ]",
+            "en": "Endure: 忍耐[こそすれ]\nStrive: 努力[こそすれ]"
           },
           "examples": [
             {
               "pattern": "koso-sure",
-              "words": ["shiren", "nintai"],
-              "jp": "しれんに忍耐しこそすれ、あきらめることはありません",
+              "words": ["shiren"],
+              "jp": "しれんにたえこそすれ、あきらめることはありません",
               "meaning": {
-                "id": "Memang bersabar menghadapi cobaan, tapi takkan menyerah.",
+                "id": "Memang bertahan menghadapi cobaan, tapi takkan menyerah.",
                 "en": "I will endure the ordeal, yet never give up."
               }
             },
             {
               "pattern": "koso-sure",
               "words": ["shidou", "kitai", "hihan"],
-              "jp": "指導を期待しこそすれ、批判することはありません",
+              "jp": "指導を期待こそすれ、批判することはありません",
               "meaning": {
-                "id": "Saya justru mengharapkan bimbingan, sama sekali tak mengkritik.",
+                "id": "Saya justru mengharapkan bimbingan, takkan mengkritik.",
                 "en": "I welcome guidance indeed, yet never criticize it."
               }
             }
@@ -180,25 +228,25 @@
           "kind": "write",
           "target": "koso-sure",
           "prompt": {
-            "id": "Katakan: memang bersabar menghadapi cobaan, tapi takkan menyerah.",
+            "id": "Katakan: memang bertahan menghadapi cobaan, tapi takkan menyerah.",
             "en": "Say: I will endure the ordeal, yet never give up."
           },
-          "accept": ["^(?:しれん|試練)に(?:にんたい|忍耐)しこそすれあきらめることはありません$"],
-          "example": "しれんに忍耐しこそすれ、あきらめることはありません",
-          "words": ["shiren", "nintai"]
+          "accept": ["^(?:しれん|試練)にたえこそすれあきらめることはありません$"],
+          "example": "しれんにたえこそすれ、あきらめることはありません",
+          "words": ["shiren"]
         },
         {
           "key": "s3-write-2",
           "kind": "write",
           "target": "koso-sure",
           "prompt": {
-            "id": "Katakan: saya justru mengharapkan bimbingan, sama sekali tak mengkritik.",
+            "id": "Katakan: saya justru mengharapkan bimbingan, takkan mengkritik.",
             "en": "Say: I welcome guidance indeed, yet never criticize it."
           },
           "accept": [
-            "^(?:しどう|指導)を(?:きたい|期待)しこそすれ(?:ひはん|批判)することはありません$"
+            "^(?:しどう|指導)を(?:きたい|期待)こそすれ(?:ひはん|批判)することはありません$"
           ],
-          "example": "指導を期待しこそすれ、批判することはありません",
+          "example": "指導を期待こそすれ、批判することはありません",
           "words": ["shidou", "kitai", "hihan"]
         },
         {
@@ -206,19 +254,19 @@
           "kind": "write",
           "target": "koso-sure",
           "prompt": {
-            "id": "Katakan: saya siap bertekad atas masalah serius, takkan lari.",
+            "id": "Katakan: saya siap menghadapi masalah serius, takkan lari.",
             "en": "Say: I brace for serious issues, yet will never run away."
           },
           "accept": [
-            "^(?:しんこく|深刻)な(?:もんだい|問題)に(?:かくご|覚悟)しこそすれ(?:にげる|逃げる)ことはありません$"
+            "^(?:しんこく|深刻)な(?:もんだい|問題)を(?:かくご|覚悟)こそすれ(?:にげる|逃げる)ことはありません$"
           ],
-          "example": "深刻な問題にかくごしこそすれ、逃げることはありません",
+          "example": "深刻な問題をかくごこそすれ、逃げることはありません",
           "words": ["shinkoku", "mondai", "kakugo", "nigeru-v"]
         },
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["shidou", "shinnen", "jitsuryoku", "shinkoku"]
+          "words": ["shidou", "shinnen", "jitsuryoku", "shinkoku", "jogen", "namakeru"]
         },
         {
           "kind": "drill",
@@ -235,8 +283,8 @@
               "en": "conviction, belief"
             },
             {
-              "id": "kehormatan",
-              "en": "honor, glory"
+              "id": "ketekunan",
+              "en": "perseverance"
             }
           ],
           "answer": 0,
@@ -257,8 +305,8 @@
               "en": "guidance, coaching"
             },
             {
-              "id": "mengatasi kesulitan",
-              "en": "overcoming"
+              "id": "gairah, semangat",
+              "en": "passion, enthusiasm"
             }
           ],
           "answer": 0,
@@ -272,14 +320,14 @@
             "id": "kesabaran",
             "en": "endurance, patience"
           },
-          "choices": ["忍耐", "信念", "かくご"],
+          "choices": ["忍耐", "信念", "成果"],
           "answer": 0,
           "key": "one-05-l04"
         },
         {
           "key": "one-06-l05",
           "kind": "match",
-          "words": ["kenchiku", "saiken", "toshin", "nintai"]
+          "words": ["saikaihatsu", "machinami", "kaichiku", "nintai"]
         },
         {
           "kind": "drill",
@@ -292,7 +340,7 @@
           },
           "before": "忍耐する",
           "after": "、大きなせいこうはできません",
-          "choices": ["ことなしに", "たびに", "くせに"],
+          "choices": ["ことなしに", "ついでに", "くせに"],
           "answer": 0,
           "key": "one-08-l09"
         },
@@ -304,7 +352,7 @@
             "id": "keyakinan teguh",
             "en": "conviction, belief"
           },
-          "choices": ["信念", "指導", "克服"],
+          "choices": ["信念", "指導", "情熱"],
           "answer": 0,
           "key": "one-04-l04"
         },
@@ -323,8 +371,8 @@
               "en": "conviction, belief"
             },
             {
-              "id": "kehormatan",
-              "en": "honor, glory"
+              "id": "ketekunan",
+              "en": "perseverance"
             }
           ],
           "answer": 0,
@@ -333,15 +381,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["shibou", "student", "kougi", "enter-masu"],
+          "words": ["student", "kougi"],
           "trains": "nomi",
           "meaning": {
-            "id": "Hanya mahasiswa peminat yang masuk kuliah ini.",
-            "en": "Only aspiring students may enter this lecture."
+            "id": "Hanya mahasiswa yang berminat bisa mengikuti kuliah ini.",
+            "en": "Only interested students may take this lecture."
           },
-          "before": "志望の学生",
-          "after": "、この講義に入ります",
-          "choices": ["のみ", "たびに", "くせに"],
+          "before": "きぼうする学生",
+          "after": "、この講義をうけられます",
+          "choices": ["のみ", "ずつ", "ほど"],
           "answer": 0,
           "key": "one-13-l09"
         },
@@ -356,12 +404,12 @@
               "en": "true ability"
             },
             {
-              "id": "serius, gawat",
-              "en": "serious, grave"
+              "id": "saran, nasihat",
+              "en": "advice, counsel"
             },
             {
-              "id": "keyakinan teguh",
-              "en": "conviction, belief"
+              "id": "serius, gawat",
+              "en": "serious, grave"
             }
           ],
           "answer": 0,
@@ -378,54 +426,51 @@
               "en": "serious, grave"
             },
             {
-              "id": "kemampuan nyata",
-              "en": "true ability"
+              "id": "saran, nasihat",
+              "en": "advice, counsel"
             },
             {
-              "id": "kehormatan",
-              "en": "honor, glory"
+              "id": "kemenangan",
+              "en": "victory, triumph"
             }
           ],
           "answer": 0,
-          "key": "one-30-l02"
+          "key": "one-31-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["shidou"],
-          "meaning": {
-            "id": "bimbingan",
-            "en": "guidance, coaching"
-          },
-          "choices": ["指導", "深刻", "信念"],
+          "type": "L03",
+          "words": ["jogen"],
+          "jp": "助言",
+          "choices": [
+            {
+              "id": "saran, nasihat",
+              "en": "advice, counsel"
+            },
+            {
+              "id": "serius, gawat",
+              "en": "serious, grave"
+            },
+            {
+              "id": "ketekunan",
+              "en": "perseverance"
+            }
+          ],
           "answer": 0,
-          "key": "one-44-l04"
+          "key": "one-33-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shiren", "nintai"],
-          "trains": "koso-sure",
-          "meaning": {
-            "id": "Memang bersabar menghadapi cobaan, tapi takkan menyerah.",
-            "en": "I will endure the ordeal, yet never give up."
-          },
-          "tokens": ["しれん", "に", "忍耐", "しこそすれ、あきらめることはありません"],
-          "distractors": ["深刻"],
-          "key": "one-31-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nintai", "ookina", "seikou", "cannot-masen"],
+          "words": ["shiren", "good", "kekka"],
           "trains": "koto-nashi-ni",
           "meaning": {
-            "id": "Tanpa bersabar, keberhasilan besar tidak dapat diraih.",
-            "en": "Without showing patience, great success is impossible."
+            "id": "Tanpa melewati cobaan, hasil yang baik takkan diperoleh.",
+            "en": "Without overcoming ordeals, good results cannot be won."
           },
-          "tokens": ["忍耐", "することなしに、", "大きな", "せいこう", "は", "できません"],
+          "tokens": ["しれん", "をこえることなしに、", "良い", "けっか", "はえられません"],
           "distractors": ["じつりょく"],
-          "key": "one-33-l06"
+          "key": "one-35-l06"
         },
         {
           "kind": "drill",
@@ -435,34 +480,120 @@
             "id": "kemampuan nyata",
             "en": "true ability"
           },
-          "choices": ["じつりょく", "深刻", "信念"],
+          "choices": ["じつりょく", "助言", "深刻"],
           "answer": 0,
-          "key": "one-46-l04"
+          "key": "one-30-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shibou", "student", "kougi", "enter-masu"],
-          "trains": "nomi",
+          "words": ["kakugo", "difficult-a", "shiren"],
+          "trains": "koto-nashi-ni",
+          "jp": "かくごすることなしに、難しいしれんはこえられません",
           "meaning": {
-            "id": "Hanya mahasiswa peminat yang masuk kuliah ini.",
-            "en": "Only aspiring students may enter this lecture."
+            "id": "Tanpa kesiapan tekad, cobaan sulit tak bisa dilewati.",
+            "en": "Without determination, hard ordeals cannot be crossed."
           },
-          "tokens": ["志望", "の", "学生", "のみ、この", "講義", "に", "入ります"],
-          "distractors": ["にちじょう"],
-          "key": "one-35-l06"
+          "decoys": [
+            {
+              "id": "keyakinan teguh",
+              "en": "conviction, belief"
+            }
+          ],
+          "key": "one-36-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shiren"],
+          "words": ["shinkoku"],
           "meaning": {
-            "id": "cobaan hidup",
-            "en": "ordeal, trial"
+            "id": "serius, gawat",
+            "en": "serious, grave"
           },
-          "choices": ["しれん", "深刻", "成果"],
+          "choices": ["深刻", "助言", "勝利"],
           "answer": 0,
-          "key": "one-50-l04"
+          "key": "one-32-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["student", "kougi"],
+          "trains": "nomi",
+          "meaning": {
+            "id": "Hanya mahasiswa yang berminat bisa mengikuti kuliah ini.",
+            "en": "Only interested students may take this lecture."
+          },
+          "tokens": ["きぼうする", "学生", "のみ、この", "講義", "をうけられます"],
+          "distractors": ["じつりょく"],
+          "key": "one-37-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["jogen"],
+          "meaning": {
+            "id": "saran, nasihat",
+            "en": "advice, counsel"
+          },
+          "choices": ["助言", "深刻", "根気"],
+          "answer": 0,
+          "key": "one-34-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["namakeru"],
+          "jp": "なまける",
+          "choices": [
+            {
+              "id": "bermalas-malasan",
+              "en": "to be lazy, slack off"
+            },
+            {
+              "id": "melampaui rintangan",
+              "en": "to overcome, surmount"
+            },
+            {
+              "id": "menumpuk, terkumpul",
+              "en": "to pile up, accumulate"
+            }
+          ],
+          "answer": 0,
+          "key": "one-57-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shidou"],
+          "meaning": {
+            "id": "bimbingan",
+            "en": "guidance, coaching"
+          },
+          "choices": ["指導", "助言", "じつりょく"],
+          "answer": 0,
+          "key": "one-73-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["nintai"],
+          "jp": "忍耐",
+          "choices": [
+            {
+              "id": "kesabaran",
+              "en": "endurance, patience"
+            },
+            {
+              "id": "saran, nasihat",
+              "en": "advice, counsel"
+            },
+            {
+              "id": "kemenangan",
+              "en": "victory, triumph"
+            }
+          ],
+          "answer": 0,
+          "key": "one-74-l02"
         },
         {
           "kind": "drill",
@@ -475,117 +606,7 @@
           },
           "tokens": ["大きな", "しれん", "は、", "忍耐", "のみでは", "克服", "できません"],
           "distractors": ["指導"],
-          "key": "one-57-l06"
-        },
-        {
-          "key": "one-69-l05",
-          "kind": "match",
-          "words": ["shinnen", "jitsuryoku", "shinkoku"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shiren", "nintai"],
-          "trains": "koso-sure",
-          "jp": "しれんに忍耐しこそすれ、あきらめることはありません",
-          "meaning": {
-            "id": "Memang bersabar menghadapi cobaan, tapi takkan menyerah.",
-            "en": "I will endure the ordeal, yet never give up."
-          },
-          "decoys": [
-            {
-              "id": "serius, gawat",
-              "en": "serious, grave"
-            }
-          ],
-          "key": "one-58-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["nintai"],
-          "jp": "忍耐",
-          "choices": [
-            {
-              "id": "kesabaran",
-              "en": "endurance, patience"
-            },
-            {
-              "id": "serius, gawat",
-              "en": "serious, grave"
-            },
-            {
-              "id": "kehormatan",
-              "en": "honor, glory"
-            }
-          ],
-          "answer": 0,
-          "key": "one-71-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kakugo", "difficult-a", "shiren"],
-          "trains": "koto-nashi-ni",
-          "meaning": {
-            "id": "Tanpa kesiapan tekad, cobaan sulit tak bisa dilewati.",
-            "en": "Without determination, hard ordeals cannot be crossed."
-          },
-          "tokens": ["かくご", "することなしに、", "難しい", "しれん", "はこえられません"],
-          "distractors": ["信念"],
-          "key": "one-59-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shinkoku"],
-          "meaning": {
-            "id": "serius, gawat",
-            "en": "serious, grave"
-          },
-          "choices": ["深刻", "じつりょく", "栄誉"],
-          "answer": 0,
-          "key": "one-72-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shidou", "kitai", "hihan"],
-          "trains": "koso-sure",
-          "jp": "指導を期待しこそすれ、批判することはありません",
-          "meaning": {
-            "id": "Saya justru mengharapkan bimbingan, sama sekali tak mengkritik.",
-            "en": "I welcome guidance indeed, yet never criticize it."
-          },
-          "decoys": [
-            {
-              "id": "kemampuan nyata",
-              "en": "true ability"
-            }
-          ],
-          "key": "one-60-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["nintai"],
-          "jp": "忍耐",
-          "choices": [
-            {
-              "id": "kesabaran",
-              "en": "endurance, patience"
-            },
-            {
-              "id": "serius, gawat",
-              "en": "serious, grave"
-            },
-            {
-              "id": "kehormatan",
-              "en": "honor, glory"
-            }
-          ],
-          "answer": 0,
-          "key": "one-73-l02"
+          "key": "one-58-l06"
         },
         {
           "kind": "drill",
@@ -598,28 +619,59 @@
               "en": "conviction, belief"
             },
             {
-              "id": "serius, gawat",
-              "en": "serious, grave"
+              "id": "saran, nasihat",
+              "en": "advice, counsel"
             },
             {
-              "id": "buah hasil",
-              "en": "fruit, outcome"
+              "id": "bimbingan",
+              "en": "guidance, coaching"
             }
           ],
           "answer": 0,
-          "key": "one-76-l03"
+          "key": "one-77-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["eiyo", "nozomu", "good"],
+          "trains": "nomi",
+          "jp": "栄誉のみを望むのは、良いことではありません",
+          "meaning": {
+            "id": "Menginginkan kehormatan semata bukanlah hal yang baik.",
+            "en": "Wishing for honor alone is not a good thing."
+          },
+          "decoys": [
+            {
+              "id": "keyakinan teguh",
+              "en": "conviction, belief"
+            }
+          ],
+          "key": "one-59-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shibou"],
+          "words": ["shiren"],
           "meaning": {
-            "id": "pilihan cita-cita",
-            "en": "wish, aspiration"
+            "id": "cobaan hidup",
+            "en": "ordeal, trial"
           },
-          "choices": ["志望", "深刻", "じつりょく"],
+          "choices": ["しれん", "助言", "指導"],
           "answer": 0,
-          "key": "one-77-l04"
+          "key": "one-78-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kakugo", "difficult-a", "shiren"],
+          "trains": "koto-nashi-ni",
+          "meaning": {
+            "id": "Tanpa kesiapan tekad, cobaan sulit tak bisa dilewati.",
+            "en": "Without determination, hard ordeals cannot be crossed."
+          },
+          "tokens": ["かくご", "することなしに、", "難しい", "しれん", "はこえられません"],
+          "distractors": ["信念"],
+          "key": "one-60-l06"
         },
         {
           "kind": "drill",
@@ -632,38 +684,51 @@
               "en": "true ability"
             },
             {
-              "id": "serius, gawat",
-              "en": "serious, grave"
+              "id": "saran, nasihat",
+              "en": "advice, counsel"
             },
             {
-              "id": "keyakinan teguh",
-              "en": "conviction, belief"
+              "id": "serius, gawat",
+              "en": "serious, grave"
             }
           ],
           "answer": 0,
-          "key": "one-78-l02"
+          "key": "one-79-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["eiyo", "nozomu", "good"],
+          "trains": "nomi",
+          "meaning": {
+            "id": "Menginginkan kehormatan semata bukanlah hal yang baik.",
+            "en": "Wishing for honor alone is not a good thing."
+          },
+          "tokens": ["栄誉", "のみを", "望む", "のは、", "良い", "ことではありません"],
+          "distractors": ["信念"],
+          "key": "one-61-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shiren"],
-          "jp": "しれん",
+          "words": ["nintai"],
+          "jp": "忍耐",
           "choices": [
             {
-              "id": "cobaan hidup",
-              "en": "ordeal, trial"
+              "id": "kesabaran",
+              "en": "endurance, patience"
             },
             {
-              "id": "serius, gawat",
-              "en": "serious, grave"
+              "id": "saran, nasihat",
+              "en": "advice, counsel"
             },
             {
-              "id": "buah hasil",
-              "en": "fruit, outcome"
+              "id": "kemenangan",
+              "en": "victory, triumph"
             }
           ],
           "answer": 0,
-          "key": "one-81-l03"
+          "key": "one-72-l03"
         }
       ],
       "sessions": [
@@ -676,25 +741,25 @@
               "pattern": "koso-sure",
               "title": "〜こそすれ",
               "body": {
-                "id": "Sabar: 忍耐し[こそすれ]\nBerusaha: 努力し[こそすれ]",
-                "en": "Endure: 忍耐し[こそすれ]\nStrive: 努力し[こそすれ]"
+                "id": "Sabar: 忍耐[こそすれ]\nBerusaha: 努力[こそすれ]",
+                "en": "Endure: 忍耐[こそすれ]\nStrive: 努力[こそすれ]"
               },
               "examples": [
                 {
                   "pattern": "koso-sure",
-                  "words": ["shiren", "nintai"],
-                  "jp": "しれんに忍耐しこそすれ、あきらめることはありません",
+                  "words": ["shiren"],
+                  "jp": "しれんにたえこそすれ、あきらめることはありません",
                   "meaning": {
-                    "id": "Memang bersabar menghadapi cobaan, tapi takkan menyerah.",
+                    "id": "Memang bertahan menghadapi cobaan, tapi takkan menyerah.",
                     "en": "I will endure the ordeal, yet never give up."
                   }
                 },
                 {
                   "pattern": "koso-sure",
                   "words": ["shidou", "kitai", "hihan"],
-                  "jp": "指導を期待しこそすれ、批判することはありません",
+                  "jp": "指導を期待こそすれ、批判することはありません",
                   "meaning": {
-                    "id": "Saya justru mengharapkan bimbingan, sama sekali tak mengkritik.",
+                    "id": "Saya justru mengharapkan bimbingan, takkan mengkritik.",
                     "en": "I welcome guidance indeed, yet never criticize it."
                   }
                 }
@@ -721,37 +786,41 @@
         {
           "cards": [
             {
-              "words": ["jitsuryoku", "shinkoku"]
+              "words": ["jitsuryoku", "shinkoku", "jogen"]
             }
           ],
           "exercises": [
             "one-29-l03",
-            "one-30-l02",
-            "s3-match-1",
-            "one-44-l04",
-            "one-31-l06",
+            "one-31-l02",
+            "one-33-l03",
             "s3-write-3",
-            "one-33-l06",
-            "one-46-l04",
             "one-35-l06",
-            "one-50-l04"
+            "one-30-l04",
+            "one-36-l06j",
+            "one-32-l04",
+            "one-37-l06",
+            "one-34-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["namakeru"]
+            }
+          ],
           "exercises": [
-            "one-57-l06",
-            "one-69-l05",
-            "one-58-l06j",
-            "one-71-l03",
-            "one-59-l06",
-            "one-72-l04",
-            "one-60-l06j",
-            "one-73-l02",
-            "one-76-l03",
-            "one-77-l04",
-            "one-78-l02",
-            "one-81-l03"
+            "one-57-l03",
+            "s3-match-1",
+            "one-73-l04",
+            "one-74-l02",
+            "one-58-l06",
+            "one-77-l03",
+            "one-59-l06j",
+            "one-78-l04",
+            "one-60-l06",
+            "one-79-l02",
+            "one-61-l06",
+            "one-72-l03"
           ]
         }
       ]
@@ -767,7 +836,10 @@
           "words": ["sotsugyou", "shuuryou"]
         },
         {
-          "words": ["shikaku", "katsuyaku"]
+          "words": ["shikaku", "katsuyaku", "shutoku"]
+        },
+        {
+          "words": ["sotsugyoushiki", "kentei"]
         },
         {
           "pattern": "wo-motte",
@@ -836,12 +908,14 @@
           "kind": "write",
           "target": "wo-motte",
           "prompt": {
-            "id": "Katakan: dengan tanda tangan ini, hasil sertifikasi resmi diakui.",
-            "en": "Say: with this signature, we certify your qualification."
+            "id": "Katakan: dengan tanda tangan ini, perolehan sertifikasi diakui.",
+            "en": "Say: with this signature, your qualification is certified."
           },
-          "accept": ["^この(?:しょめい|署名)をもって(?:しかく|資格)の(?:せいか|成果)をみとめます$"],
-          "example": "この署名をもって、資格の成果をみとめます",
-          "words": ["shomei", "shikaku", "seika"]
+          "accept": [
+            "^この(?:しょめい|署名)をもって(?:しかく|資格)の(?:しゅとく|取得)をみとめます$"
+          ],
+          "example": "この署名をもって、資格の取得をみとめます",
+          "words": ["shomei", "shikaku", "shutoku"]
         },
         {
           "key": "s1-match-1",
@@ -863,12 +937,12 @@
               "en": "course completion"
             },
             {
-              "id": "kemampuan nyata",
-              "en": "true ability"
+              "id": "serius, gawat",
+              "en": "serious, grave"
             }
           ],
           "answer": 0,
-          "key": "two-113-l03"
+          "key": "two-108-l03"
         },
         {
           "kind": "drill",
@@ -885,12 +959,12 @@
               "en": "graduation"
             },
             {
-              "id": "kemampuan nyata",
-              "en": "true ability"
+              "id": "serius, gawat",
+              "en": "serious, grave"
             }
           ],
           "answer": 0,
-          "key": "two-115-l02"
+          "key": "two-110-l02"
         },
         {
           "kind": "drill",
@@ -907,17 +981,17 @@
               "en": "course completion"
             },
             {
-              "id": "bimbingan",
-              "en": "guidance, coaching"
+              "id": "keyakinan teguh",
+              "en": "conviction, belief"
             }
           ],
           "answer": 0,
-          "key": "two-117-l03"
+          "key": "two-112-l03"
         },
         {
-          "key": "two-118-l05",
+          "key": "two-113-l05",
           "kind": "match",
-          "words": ["shinnen", "jitsuryoku", "shinkoku", "sotsugyou"]
+          "words": ["shinkoku", "jogen", "namakeru", "sotsugyou"]
         },
         {
           "kind": "drill",
@@ -934,12 +1008,12 @@
               "en": "course completion"
             },
             {
-              "id": "kemampuan nyata",
-              "en": "true ability"
+              "id": "serius, gawat",
+              "en": "serious, grave"
             }
           ],
           "answer": 0,
-          "key": "two-122-l02"
+          "key": "two-117-l02"
         },
         {
           "kind": "drill",
@@ -956,46 +1030,47 @@
               "en": "graduation"
             },
             {
-              "id": "kemampuan nyata",
-              "en": "true ability"
+              "id": "serius, gawat",
+              "en": "serious, grave"
             }
           ],
           "answer": 0,
-          "key": "two-121-l03"
+          "key": "two-116-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shiren"],
-          "jp": "しれん",
+          "words": ["jogen"],
+          "jp": "助言",
           "choices": [
             {
-              "id": "cobaan hidup",
-              "en": "ordeal, trial"
+              "id": "saran, nasihat",
+              "en": "advice, counsel"
             },
             {
               "id": "penuntasan kursus",
               "en": "course completion"
             },
             {
-              "id": "keyakinan teguh",
-              "en": "conviction, belief"
+              "id": "bimbingan",
+              "en": "guidance, coaching"
             }
           ],
           "answer": 0,
-          "key": "two-126-l02"
+          "key": "two-121-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["sotsugyou"],
+          "type": "L06",
+          "words": ["shinjuku", "leave-v", "rain", "furidashimashita"],
+          "trains": "tokoro-e",
           "meaning": {
-            "id": "kelulusan",
-            "en": "graduation"
+            "id": "Tepat saat mau berangkat ke Shinjuku, hujan tiba-tiba turun.",
+            "en": "Just as I was leaving for Shinjuku, it began to rain."
           },
-          "choices": ["卒業", "活躍", "修了"],
-          "answer": 0,
-          "key": "two-156-l04"
+          "tokens": ["新宿", "へ", "出る", "ところへ、", "雨", "が", "ふりだしました"],
+          "distractors": ["信念"],
+          "key": "two-114-l06"
         },
         {
           "kind": "drill",
@@ -1008,16 +1083,16 @@
               "en": "qualification"
             },
             {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
+              "id": "perolehan",
+              "en": "acquisition, obtaining"
             },
             {
-              "id": "penuntasan kursus",
-              "en": "course completion"
+              "id": "kiprah, berperan aktif",
+              "en": "active role"
             }
           ],
           "answer": 0,
-          "key": "two-141-l03"
+          "key": "two-136-l03"
         },
         {
           "kind": "drill",
@@ -1030,29 +1105,38 @@
               "en": "active role"
             },
             {
-              "id": "kualifikasi, sertifikasi",
-              "en": "qualification"
+              "id": "perolehan",
+              "en": "acquisition, obtaining"
             },
             {
-              "id": "kemampuan nyata",
-              "en": "true ability"
+              "id": "saran, nasihat",
+              "en": "advice, counsel"
             }
           ],
           "answer": 0,
-          "key": "two-142-l02"
+          "key": "two-137-l02"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["shinjuku", "leave-v", "rain", "furidashimashita"],
-          "trains": "tokoro-e",
-          "meaning": {
-            "id": "Tepat saat mau berangkat ke Shinjuku, hujan tiba-tiba turun.",
-            "en": "Just as I was leaving for Shinjuku, it began to rain."
-          },
-          "tokens": ["新宿", "へ", "出る", "ところへ、", "雨", "が", "ふりだしました"],
-          "distractors": ["活躍"],
-          "key": "two-143-l06"
+          "type": "L03",
+          "words": ["shutoku"],
+          "jp": "取得",
+          "choices": [
+            {
+              "id": "perolehan",
+              "en": "acquisition, obtaining"
+            },
+            {
+              "id": "kiprah, berperan aktif",
+              "en": "active role"
+            },
+            {
+              "id": "kualifikasi, sertifikasi",
+              "en": "qualification"
+            }
+          ],
+          "answer": 0,
+          "key": "two-138-l03"
         },
         {
           "kind": "drill",
@@ -1074,33 +1158,20 @@
             "が",
             "届きました"
           ],
-          "distractors": ["指導"],
-          "key": "two-145-l06"
+          "distractors": ["取得"],
+          "key": "two-140-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shuuryou"],
+          "words": ["shutoku"],
           "meaning": {
-            "id": "penuntasan kursus",
-            "en": "course completion"
+            "id": "perolehan",
+            "en": "acquisition, obtaining"
           },
-          "choices": ["修了", "活躍", "卒業"],
+          "choices": ["取得", "活躍", "資格"],
           "answer": 0,
-          "key": "two-158-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["now-t", "worry-n", "kekka"],
-          "trains": "tokoro-de",
-          "meaning": {
-            "id": "Kalaupun cemas dari sekarang, hasilnya tidak akan berubah.",
-            "en": "Even if you worry now, the result will not change."
-          },
-          "tokens": ["今", "から", "心配", "したところで、", "けっか", "はかわりません"],
-          "distractors": ["指導"],
-          "key": "two-147-l06"
+          "key": "two-139-l04"
         },
         {
           "kind": "drill",
@@ -1114,11 +1185,97 @@
           },
           "decoys": [
             {
-              "id": "keyakinan teguh",
-              "en": "conviction, belief"
+              "id": "bimbingan",
+              "en": "guidance, coaching"
             }
           ],
-          "key": "two-144-l06j"
+          "key": "two-141-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sotsugyou"],
+          "meaning": {
+            "id": "kelulusan",
+            "en": "graduation"
+          },
+          "choices": ["卒業", "取得", "資格"],
+          "answer": 0,
+          "key": "two-153-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["now-t", "worry-n", "kekka"],
+          "trains": "tokoro-de",
+          "meaning": {
+            "id": "Kalaupun cemas dari sekarang, hasilnya tidak akan berubah.",
+            "en": "Even if you worry now, the result will not change."
+          },
+          "tokens": ["今", "から", "心配", "したところで、", "けっか", "はかわりません"],
+          "distractors": ["取得"],
+          "key": "two-142-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sotsugyoushiki"],
+          "jp": "卒業式",
+          "choices": [
+            {
+              "id": "upacara kelulusan",
+              "en": "graduation ceremony"
+            },
+            {
+              "id": "ujian sertifikasi",
+              "en": "certification test"
+            },
+            {
+              "id": "kiprah, berperan aktif",
+              "en": "active role"
+            }
+          ],
+          "answer": 0,
+          "key": "two-162-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kentei"],
+          "jp": "検定",
+          "choices": [
+            {
+              "id": "ujian sertifikasi",
+              "en": "certification test"
+            },
+            {
+              "id": "upacara kelulusan",
+              "en": "graduation ceremony"
+            },
+            {
+              "id": "perolehan",
+              "en": "acquisition, obtaining"
+            }
+          ],
+          "answer": 0,
+          "key": "two-164-l02"
+        },
+        {
+          "key": "two-178-l05",
+          "kind": "match",
+          "words": ["shuuryou", "shikaku", "katsuyaku", "shutoku"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shuuryou"],
+          "meaning": {
+            "id": "penuntasan kursus",
+            "en": "course completion"
+          },
+          "choices": ["修了", "検定", "取得"],
+          "answer": 0,
+          "key": "two-181-l04"
         },
         {
           "kind": "drill",
@@ -1130,13 +1287,30 @@
             "en": "Even if you criticize stagnation, revival will not start."
           },
           "tokens": ["停滞", "を", "批判", "したところで、", "復興", "ははじまりません"],
-          "distractors": ["指導"],
-          "key": "two-169-l06"
+          "distractors": ["取得"],
+          "key": "two-166-l06"
         },
         {
-          "key": "two-181-l05",
-          "kind": "match",
-          "words": ["shuuryou", "shikaku", "katsuyaku"]
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shiren"],
+          "jp": "しれん",
+          "choices": [
+            {
+              "id": "cobaan hidup",
+              "en": "ordeal, trial"
+            },
+            {
+              "id": "ujian sertifikasi",
+              "en": "certification test"
+            },
+            {
+              "id": "kualifikasi, sertifikasi",
+              "en": "qualification"
+            }
+          ],
+          "answer": 0,
+          "key": "two-180-l03"
         },
         {
           "kind": "drill",
@@ -1154,29 +1328,19 @@
               "en": "course completion"
             }
           ],
-          "key": "two-170-l06j"
+          "key": "two-167-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["shibou"],
-          "jp": "志望",
-          "choices": [
-            {
-              "id": "pilihan cita-cita",
-              "en": "wish, aspiration"
-            },
-            {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
-            },
-            {
-              "id": "kualifikasi, sertifikasi",
-              "en": "qualification"
-            }
-          ],
+          "type": "L04",
+          "words": ["sotsugyoushiki"],
+          "meaning": {
+            "id": "upacara kelulusan",
+            "en": "graduation ceremony"
+          },
+          "choices": ["卒業式", "検定", "活躍"],
           "answer": 0,
-          "key": "two-183-l03"
+          "key": "two-163-l04"
         },
         {
           "kind": "drill",
@@ -1199,51 +1363,46 @@
             "来ました"
           ],
           "distractors": ["修了"],
-          "key": "two-171-l06"
+          "key": "two-168-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shikaku"],
+          "words": ["kentei"],
           "meaning": {
-            "id": "kualifikasi, sertifikasi",
-            "en": "qualification"
+            "id": "ujian sertifikasi",
+            "en": "certification test"
           },
-          "choices": ["資格", "活躍", "修了"],
+          "choices": ["検定", "卒業式", "取得"],
           "answer": 0,
-          "key": "two-184-l04"
+          "key": "two-165-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kakugo", "difficult-a", "shiren"],
-          "trains": "koto-nashi-ni",
-          "jp": "かくごすることなしに、難しいしれんはこえられません",
+          "words": ["new", "keikaku", "mondai", "kaiketsu"],
+          "trains": "tokoro-de",
           "meaning": {
-            "id": "Tanpa kesiapan tekad, cobaan sulit tak bisa dilewati.",
-            "en": "Without determination, hard ordeals cannot be crossed."
+            "id": "Kalaupun menunggu rencana baru, masalah tidak terselesaikan.",
+            "en": "Even if we wait for a new plan, the problem stays unsolved."
           },
-          "decoys": [
-            {
-              "id": "penuntasan kursus",
-              "en": "course completion"
-            }
-          ],
-          "key": "two-172-l06j"
+          "tokens": ["新しい", "計画", "をまったところで、", "問題", "は", "解決", "しません"],
+          "distractors": ["資格"],
+          "key": "two-169-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shibou"],
-          "jp": "志望",
+          "words": ["shiren"],
+          "jp": "しれん",
           "choices": [
             {
-              "id": "pilihan cita-cita",
-              "en": "wish, aspiration"
+              "id": "cobaan hidup",
+              "en": "ordeal, trial"
             },
             {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
+              "id": "ujian sertifikasi",
+              "en": "certification test"
             },
             {
               "id": "kualifikasi, sertifikasi",
@@ -1251,85 +1410,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-185-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["katsuyaku"],
-          "jp": "活躍",
-          "choices": [
-            {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
-            },
-            {
-              "id": "kualifikasi, sertifikasi",
-              "en": "qualification"
-            },
-            {
-              "id": "kemampuan nyata",
-              "en": "true ability"
-            }
-          ],
-          "answer": 0,
-          "key": "two-188-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kakugo"],
-          "meaning": {
-            "id": "kesiapan tekad",
-            "en": "determination, readiness"
-          },
-          "choices": ["かくご", "活躍", "卒業"],
-          "answer": 0,
-          "key": "two-189-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shikaku"],
-          "jp": "資格",
-          "choices": [
-            {
-              "id": "kualifikasi, sertifikasi",
-              "en": "qualification"
-            },
-            {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
-            },
-            {
-              "id": "penuntasan kursus",
-              "en": "course completion"
-            }
-          ],
-          "answer": 0,
-          "key": "two-190-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kokufuku"],
-          "jp": "克服",
-          "choices": [
-            {
-              "id": "mengatasi kesulitan",
-              "en": "overcoming"
-            },
-            {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
-            },
-            {
-              "id": "kualifikasi, sertifikasi",
-              "en": "qualification"
-            }
-          ],
-          "answer": 0,
-          "key": "two-198-l03"
+          "key": "two-182-l02"
         }
       ],
       "sessions": [
@@ -1372,51 +1453,56 @@
             }
           ],
           "exercises": [
-            "two-113-l03",
-            "two-115-l02",
-            "two-117-l03",
-            "two-118-l05",
+            "two-108-l03",
+            "two-110-l02",
+            "two-112-l03",
+            "two-113-l05",
             "s1-write-1",
-            "two-122-l02",
-            "two-121-l03",
+            "two-117-l02",
+            "two-116-l03",
             "s1-write-2",
-            "two-126-l02"
+            "two-121-l02",
+            "two-114-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["shikaku", "katsuyaku"]
+              "words": ["shikaku", "katsuyaku", "shutoku"]
             }
           ],
           "exercises": [
-            "two-156-l04",
-            "two-141-l03",
-            "two-142-l02",
-            "two-143-l06",
+            "two-136-l03",
+            "two-137-l02",
+            "two-138-l03",
             "s1-match-1",
-            "two-145-l06",
-            "two-158-l04",
-            "two-147-l06",
             "s1-write-3",
-            "two-144-l06j"
+            "two-140-l06",
+            "two-139-l04",
+            "two-141-l06j",
+            "two-153-l04",
+            "two-142-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["sotsugyoushiki", "kentei"]
+            }
+          ],
           "exercises": [
+            "two-162-l03",
+            "two-164-l02",
+            "two-178-l05",
+            "two-181-l04",
+            "two-166-l06",
+            "two-180-l03",
+            "two-167-l06j",
+            "two-163-l04",
+            "two-168-l06",
+            "two-165-l04",
             "two-169-l06",
-            "two-181-l05",
-            "two-170-l06j",
-            "two-183-l03",
-            "two-171-l06",
-            "two-184-l04",
-            "two-172-l06j",
-            "two-185-l02",
-            "two-188-l03",
-            "two-189-l04",
-            "two-190-l02",
-            "two-198-l03"
+            "two-182-l02"
           ]
         }
       ]
@@ -1485,13 +1571,13 @@
           "kind": "write",
           "target": "koso-sure",
           "prompt": {
-            "id": "Katakan: saya siap bertekad atas masalah serius, takkan lari.",
+            "id": "Katakan: saya siap menghadapi masalah serius, takkan lari.",
             "en": "Say: I brace for serious issues, yet will never run away."
           },
           "accept": [
-            "^(?:しんこく|深刻)な(?:もんだい|問題)に(?:かくご|覚悟)しこそすれ(?:にげる|逃げる)ことはありません$"
+            "^(?:しんこく|深刻)な(?:もんだい|問題)を(?:かくご|覚悟)こそすれ(?:にげる|逃げる)ことはありません$"
           ],
-          "example": "深刻な問題にかくごしこそすれ、逃げることはありません",
+          "example": "深刻な問題をかくごこそすれ、逃げることはありません",
           "words": ["shinkoku", "mondai", "kakugo", "nigeru-v"]
         },
         {
@@ -1499,12 +1585,14 @@
           "kind": "write",
           "target": "wo-motte",
           "prompt": {
-            "id": "Katakan: dengan tanda tangan ini, hasil sertifikasi resmi diakui.",
-            "en": "Say: with this signature, we certify your qualification."
+            "id": "Katakan: dengan tanda tangan ini, perolehan sertifikasi diakui.",
+            "en": "Say: with this signature, your qualification is certified."
           },
-          "accept": ["^この(?:しょめい|署名)をもって(?:しかく|資格)の(?:せいか|成果)をみとめます$"],
-          "example": "この署名をもって、資格の成果をみとめます",
-          "words": ["shomei", "shikaku", "seika"]
+          "accept": [
+            "^この(?:しょめい|署名)をもって(?:しかく|資格)の(?:しゅとく|取得)をみとめます$"
+          ],
+          "example": "この署名をもって、資格の取得をみとめます",
+          "words": ["shomei", "shikaku", "shutoku"]
         },
         {
           "key": "s3-match-1-2",
@@ -1514,49 +1602,24 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kakugo"],
-          "jp": "かくご",
+          "words": ["namakeru"],
+          "jp": "なまける",
           "choices": [
             {
-              "id": "kesiapan tekad",
-              "en": "determination, readiness"
+              "id": "bermalas-malasan",
+              "en": "to be lazy, slack off"
             },
             {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
+              "id": "melampaui rintangan",
+              "en": "to overcome, surmount"
             },
             {
-              "id": "kelulusan",
-              "en": "graduation"
+              "id": "menumpuk, terkumpul",
+              "en": "to pile up, accumulate"
             }
           ],
           "answer": 0,
-          "key": "three-227-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["katsuyaku"],
-          "meaning": {
-            "id": "kiprah, berperan aktif",
-            "en": "active role"
-          },
-          "choices": ["活躍", "資格", "じつりょく"],
-          "answer": 0,
-          "key": "three-242-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["toshin", "kenchiku", "hiyaku", "cannot-masen"],
-          "trains": "tokoro-de",
-          "meaning": {
-            "id": "Kalaupun menunggu arsitektur pusat kota, lompatan tak terjadi.",
-            "en": "Even if we wait for downtown buildings, no leap happens."
-          },
-          "tokens": ["都心", "の", "建築", "をまったところで、", "飛躍", "は", "できません"],
-          "distractors": ["指導"],
-          "key": "three-225-l06"
+          "key": "three-212-l02"
         },
         {
           "kind": "drill",
@@ -1576,28 +1639,19 @@
             "であるにこしたことはありません"
           ],
           "distractors": ["指導"],
-          "key": "three-228-l06"
+          "key": "three-210-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kokufuku"],
+          "words": ["namakeru"],
           "meaning": {
-            "id": "mengatasi kesulitan",
-            "en": "overcoming"
+            "id": "bermalas-malasan",
+            "en": "to be lazy, slack off"
           },
-          "choices": ["克服", "活躍", "資格"],
+          "choices": ["なまける", "乗り越える", "たまる"],
           "answer": 0,
-          "key": "three-258-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shidou"],
-          "jp": "指導",
-          "choices": ["指導", "活躍", "修了"],
-          "answer": 0,
-          "key": "three-281-l02j"
+          "key": "three-227-l04"
         },
         {
           "kind": "drill",
@@ -1609,60 +1663,29 @@
             "en": "Nothing is better than keeping a calm mind always."
           },
           "tokens": ["心", "は", "いつも", "穏やか", "であるにこしたことはありません"],
-          "distractors": ["卒業"],
-          "key": "three-245-l06"
+          "distractors": ["助言"],
+          "key": "three-213-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["eiyo"],
+          "words": ["shikaku"],
           "meaning": {
-            "id": "kehormatan",
-            "en": "honor, glory"
+            "id": "kualifikasi, sertifikasi",
+            "en": "qualification"
           },
-          "choices": ["栄誉", "活躍", "資格"],
+          "choices": ["資格", "検定", "卒業式"],
           "answer": 0,
-          "key": "three-260-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["eiyo", "nozomu", "good"],
-          "trains": "nomi",
-          "jp": "栄誉のみを望むのは、良いことではありません",
-          "meaning": {
-            "id": "Menginginkan kehormatan semata bukanlah hal yang baik.",
-            "en": "Wishing for honor alone is not a good thing."
-          },
-          "decoys": [
-            {
-              "id": "keyakinan teguh",
-              "en": "conviction, belief"
-            }
-          ],
-          "key": "three-246-l06j"
+          "key": "three-243-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kokufuku"],
-          "jp": "克服",
-          "choices": [
-            {
-              "id": "mengatasi kesulitan",
-              "en": "overcoming"
-            },
-            {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
-            },
-            {
-              "id": "kualifikasi, sertifikasi",
-              "en": "qualification"
-            }
-          ],
+          "words": ["shidou"],
+          "jp": "指導",
+          "choices": ["指導", "検定", "取得"],
           "answer": 0,
-          "key": "three-280-l02"
+          "key": "three-265-l02j"
         },
         {
           "kind": "drill",
@@ -1683,20 +1706,20 @@
             "くださり",
             "ありがとうございました"
           ],
-          "distractors": ["修了"],
-          "key": "three-247-l06"
+          "distractors": ["なまける"],
+          "key": "three-230-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["seika"],
+          "words": ["katsuyaku"],
           "meaning": {
-            "id": "buah hasil",
-            "en": "fruit, outcome"
+            "id": "kiprah, berperan aktif",
+            "en": "active role"
           },
-          "choices": ["成果", "活躍", "深刻"],
+          "choices": ["活躍", "検定", "修了"],
           "answer": 0,
-          "key": "three-262-l04"
+          "key": "three-245-l04"
         },
         {
           "kind": "drill",
@@ -1715,30 +1738,30 @@
             "先生",
             "にたすけてもらいました"
           ],
-          "distractors": ["修了"],
-          "key": "three-248-l06"
+          "distractors": ["なまける"],
+          "key": "three-231-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kakugo"],
-          "jp": "かくご",
+          "type": "L02",
+          "words": ["shikaku"],
+          "jp": "資格",
           "choices": [
             {
-              "id": "kesiapan tekad",
-              "en": "determination, readiness"
+              "id": "kualifikasi, sertifikasi",
+              "en": "qualification"
             },
             {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
+              "id": "ujian sertifikasi",
+              "en": "certification test"
             },
             {
-              "id": "kelulusan",
-              "en": "graduation"
+              "id": "upacara kelulusan",
+              "en": "graduation ceremony"
             }
           ],
           "answer": 0,
-          "key": "three-278-l03"
+          "key": "three-264-l02"
         },
         {
           "kind": "drill",
@@ -1751,29 +1774,19 @@
           },
           "tokens": ["上昇", "の", "じゅんび", "は", "早い", "にこしたことはありません"],
           "distractors": ["指導"],
-          "key": "three-283-l06"
+          "key": "three-232-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["eiyo"],
-          "jp": "栄誉",
-          "choices": [
-            {
-              "id": "kehormatan",
-              "en": "honor, glory"
-            },
-            {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
-            },
-            {
-              "id": "kualifikasi, sertifikasi",
-              "en": "qualification"
-            }
-          ],
+          "type": "L04",
+          "words": ["shibou"],
+          "meaning": {
+            "id": "pilihan cita-cita",
+            "en": "wish, aspiration"
+          },
+          "choices": ["志望", "検定", "卒業式"],
           "answer": 0,
-          "key": "three-296-l03"
+          "key": "three-247-l04"
         },
         {
           "kind": "drill",
@@ -1794,55 +1807,65 @@
             "社長",
             "にみられました"
           ],
-          "distractors": ["修了"],
-          "key": "three-284-l06"
+          "distractors": ["なまける"],
+          "key": "three-233-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["teitai"],
-          "meaning": {
-            "id": "stagnasi",
-            "en": "stagnation"
-          },
-          "choices": ["停滞", "活躍", "資格"],
-          "answer": 0,
-          "key": "three-297-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["konkyo", "shuchou", "always", "good"],
-          "trains": "to-mo-kagiranai",
-          "meaning": {
-            "id": "Argumen tanpa dasar belum tentu selalu benar.",
-            "en": "A claim without basis is not necessarily right."
-          },
-          "tokens": ["根拠", "のない", "しゅちょう", "が", "いつも", "良い", "ともかぎりません"],
-          "distractors": ["修了"],
-          "key": "three-285-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["eiyo"],
-          "jp": "栄誉",
+          "type": "L03",
+          "words": ["katsuyaku"],
+          "jp": "活躍",
           "choices": [
-            {
-              "id": "kehormatan",
-              "en": "honor, glory"
-            },
             {
               "id": "kiprah, berperan aktif",
               "en": "active role"
             },
             {
-              "id": "kualifikasi, sertifikasi",
-              "en": "qualification"
+              "id": "ujian sertifikasi",
+              "en": "certification test"
+            },
+            {
+              "id": "penuntasan kursus",
+              "en": "course completion"
             }
           ],
           "answer": 0,
-          "key": "three-298-l02"
+          "key": "three-262-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["konkyo", "shuchou", "always"],
+          "trains": "to-mo-kagiranai",
+          "meaning": {
+            "id": "Argumen berdasar pun belum tentu selalu benar.",
+            "en": "Even a grounded claim is not necessarily always right."
+          },
+          "tokens": ["根拠", "のある", "しゅちょう", "でも", "いつも", "ただしいともかぎりません"],
+          "distractors": ["じつりょく"],
+          "key": "three-268-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kentei"],
+          "jp": "検定",
+          "choices": [
+            {
+              "id": "ujian sertifikasi",
+              "en": "certification test"
+            },
+            {
+              "id": "upacara kelulusan",
+              "en": "graduation ceremony"
+            },
+            {
+              "id": "perolehan",
+              "en": "acquisition, obtaining"
+            }
+          ],
+          "answer": 0,
+          "key": "three-281-l03"
         },
         {
           "kind": "drill",
@@ -1855,97 +1878,157 @@
           },
           "tokens": ["高い", "ものが", "いつも", "本物", "だともかぎりません"],
           "distractors": ["指導"],
-          "key": "three-286-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["seika"],
-          "jp": "成果",
-          "choices": [
-            {
-              "id": "buah hasil",
-              "en": "fruit, outcome"
-            },
-            {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
-            },
-            {
-              "id": "serius, gawat",
-              "en": "serious, grave"
-            }
-          ],
-          "answer": 0,
-          "key": "three-300-l03"
+          "key": "three-269-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hatten"],
+          "words": ["kakugo"],
           "meaning": {
-            "id": "perkembangan",
-            "en": "development, growth"
+            "id": "kesiapan tekad",
+            "en": "determination, readiness"
           },
-          "choices": ["発展", "活躍", "修了"],
+          "choices": ["かくご", "検定", "活躍"],
           "answer": 0,
-          "key": "three-301-l04"
+          "key": "three-282-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kasetsu", "mujun"],
+          "trains": "nai-tomo-kagiranai",
+          "meaning": {
+            "id": "Bukan tidak mungkin muncul kontradiksi di hipotesis.",
+            "en": "A contradiction might well appear in the hypothesis."
+          },
+          "tokens": ["仮説", "に", "矛盾", "がでないともかぎりません"],
+          "distractors": ["指導"],
+          "key": "three-270-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["teitai"],
-          "jp": "停滞",
+          "words": ["shutoku"],
+          "jp": "取得",
           "choices": [
             {
-              "id": "stagnasi",
-              "en": "stagnation"
+              "id": "perolehan",
+              "en": "acquisition, obtaining"
             },
             {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
+              "id": "ujian sertifikasi",
+              "en": "certification test"
             },
             {
-              "id": "kualifikasi, sertifikasi",
-              "en": "qualification"
+              "id": "upacara kelulusan",
+              "en": "graduation ceremony"
             }
           ],
           "answer": 0,
-          "key": "three-306-l02"
+          "key": "three-283-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["henken", "ookina", "mondai"],
+          "trains": "nai-tomo-kagiranai",
+          "meaning": {
+            "id": "Bukan tidak mungkin prasangka memicu masalah besar.",
+            "en": "Prejudice might well cause a big problem."
+          },
+          "tokens": ["偏見", "が", "大きな", "問題", "をおこさないともかぎりません"],
+          "distractors": ["助言"],
+          "key": "three-271-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["suitai"],
-          "jp": "衰退",
+          "words": ["shibou"],
+          "jp": "志望",
           "choices": [
             {
-              "id": "kemunduran",
-              "en": "decline"
+              "id": "pilihan cita-cita",
+              "en": "wish, aspiration"
             },
             {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
+              "id": "ujian sertifikasi",
+              "en": "certification test"
             },
             {
-              "id": "kelulusan",
-              "en": "graduation"
+              "id": "upacara kelulusan",
+              "en": "graduation ceremony"
             }
           ],
           "answer": 0,
-          "key": "three-312-l03"
+          "key": "three-285-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["fukkou"],
+          "words": ["shiboukou"],
           "meaning": {
-            "id": "kebangkitan, pemulihan",
-            "en": "revival, reconstruction"
+            "id": "sekolah tujuan",
+            "en": "school of choice"
           },
-          "choices": ["復興", "活躍", "修了"],
+          "choices": ["志望校", "検定", "修了"],
           "answer": 0,
-          "key": "three-309-l04"
+          "key": "three-286-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sotsugyoushiki"],
+          "jp": "卒業式",
+          "choices": [
+            {
+              "id": "upacara kelulusan",
+              "en": "graduation ceremony"
+            },
+            {
+              "id": "ujian sertifikasi",
+              "en": "certification test"
+            },
+            {
+              "id": "kiprah, berperan aktif",
+              "en": "active role"
+            }
+          ],
+          "answer": 0,
+          "key": "three-287-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kakugo"],
+          "jp": "かくご",
+          "choices": [
+            {
+              "id": "kesiapan tekad",
+              "en": "determination, readiness"
+            },
+            {
+              "id": "ujian sertifikasi",
+              "en": "certification test"
+            },
+            {
+              "id": "kiprah, berperan aktif",
+              "en": "active role"
+            }
+          ],
+          "answer": 0,
+          "key": "three-289-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ketsui"],
+          "meaning": {
+            "id": "tekad kuat",
+            "en": "determination, resolve"
+          },
+          "choices": ["決意", "検定", "資格"],
+          "answer": 0,
+          "key": "three-290-l04"
         }
       ],
       "sessions": [
@@ -1964,14 +2047,14 @@
           "exercises": [
             "s3-carrier-克",
             "s3-match-1-2",
-            "three-227-l02",
-            "three-242-l04",
-            "s3-write-a",
+            "three-212-l02",
             "s3-carrier-導",
-            "three-225-l06",
+            "s3-write-a",
+            "three-210-l06",
+            "three-227-l04",
             "s3-carrier-訓",
             "s3-write-b",
-            "three-228-l06"
+            "three-213-l06"
           ]
         },
         {
@@ -1985,34 +2068,34 @@
           ],
           "exercises": [
             "s3-carrier-卒",
-            "three-258-l04",
-            "three-281-l02j",
+            "three-243-l04",
+            "three-265-l02j",
             "s3-carrier-修",
-            "three-245-l06",
-            "three-260-l04",
-            "three-246-l06j",
-            "three-280-l02",
-            "three-247-l06",
-            "three-262-l04",
-            "three-248-l06",
-            "three-278-l03"
+            "three-230-l06",
+            "three-245-l04",
+            "three-231-l06",
+            "three-264-l02",
+            "three-232-l06",
+            "three-247-l04",
+            "three-233-l06",
+            "three-262-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-283-l06",
-            "three-296-l03",
-            "three-284-l06",
-            "three-297-l04",
-            "three-285-l06",
-            "three-298-l02",
-            "three-286-l06",
-            "three-300-l03",
-            "three-301-l04",
-            "three-306-l02",
-            "three-312-l03",
-            "three-309-l04"
+            "three-268-l06",
+            "three-281-l03",
+            "three-269-l06",
+            "three-282-l04",
+            "three-270-l06",
+            "three-283-l02",
+            "three-271-l06",
+            "three-285-l03",
+            "three-286-l04",
+            "three-287-l02",
+            "three-289-l03",
+            "three-290-l04"
           ]
         }
       ]
@@ -2030,12 +2113,12 @@
           "kind": "write",
           "target": "koso-sure",
           "prompt": {
-            "id": "Katakan: memang bersabar menghadapi cobaan, tapi takkan menyerah.",
+            "id": "Katakan: memang bertahan menghadapi cobaan, tapi takkan menyerah.",
             "en": "Say: I will endure the ordeal, yet never give up."
           },
-          "accept": ["^(?:しれん|試練)に(?:にんたい|忍耐)しこそすれあきらめることはありません$"],
-          "example": "しれんに忍耐しこそすれ、あきらめることはありません",
-          "words": ["shiren", "nintai"]
+          "accept": ["^(?:しれん|試練)にたえこそすれあきらめることはありません$"],
+          "example": "しれんにたえこそすれ、あきらめることはありません",
+          "words": ["shiren"]
         },
         {
           "key": "s4-write-b",
@@ -2056,13 +2139,13 @@
           "kind": "write",
           "target": "koso-sure",
           "prompt": {
-            "id": "Katakan: saya justru mengharapkan bimbingan, sama sekali tak mengkritik.",
+            "id": "Katakan: saya justru mengharapkan bimbingan, takkan mengkritik.",
             "en": "Say: I welcome guidance indeed, yet never criticize it."
           },
           "accept": [
-            "^(?:しどう|指導)を(?:きたい|期待)しこそすれ(?:ひはん|批判)することはありません$"
+            "^(?:しどう|指導)を(?:きたい|期待)こそすれ(?:ひはん|批判)することはありません$"
           ],
-          "example": "指導を期待しこそすれ、批判することはありません",
+          "example": "指導を期待こそすれ、批判することはありません",
           "words": ["shidou", "kitai", "hihan"]
         },
         {
@@ -2082,180 +2165,54 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["sotsugyou", "shuuryou", "shikaku", "katsuyaku"]
+          "words": ["shutoku", "sotsugyoushiki", "kentei"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kasetsu", "mujun"],
-          "trains": "nai-tomo-kagiranai",
-          "meaning": {
-            "id": "Bukan tidak mungkin muncul kontradiksi di hipotesis.",
-            "en": "A contradiction might well appear in the hypothesis."
-          },
-          "tokens": ["仮説", "に", "矛盾", "がでないともかぎりません"],
-          "distractors": ["指導"],
-          "key": "four-336-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["seika"],
-          "jp": "成果",
-          "choices": [
-            {
-              "id": "buah hasil",
-              "en": "fruit, outcome"
-            },
-            {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
-            },
-            {
-              "id": "serius, gawat",
-              "en": "serious, grave"
-            }
-          ],
-          "answer": 0,
-          "key": "four-338-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["suitai"],
-          "meaning": {
-            "id": "kemunduran",
-            "en": "decline"
-          },
-          "choices": ["衰退", "活躍", "卒業"],
-          "answer": 0,
-          "key": "four-356-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["henken", "ookina", "mondai"],
-          "trains": "nai-tomo-kagiranai",
-          "meaning": {
-            "id": "Bukan tidak mungkin prasangka memicu masalah besar.",
-            "en": "Prejudice might well cause a big problem."
-          },
-          "tokens": ["偏見", "が", "大きな", "問題", "をおこさないともかぎりません"],
-          "distractors": ["卒業"],
-          "key": "four-339-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hatten"],
-          "jp": "発展",
-          "choices": [
-            {
-              "id": "perkembangan",
-              "en": "development, growth"
-            },
-            {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
-            },
-            {
-              "id": "penuntasan kursus",
-              "en": "course completion"
-            }
-          ],
-          "answer": 0,
-          "key": "four-341-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["teitai"],
-          "jp": "停滞",
-          "choices": [
-            {
-              "id": "stagnasi",
-              "en": "stagnation"
-            },
-            {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
-            },
-            {
-              "id": "kualifikasi, sertifikasi",
-              "en": "qualification"
-            }
-          ],
-          "answer": 0,
-          "key": "four-337-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ronri", "mujun"],
+          "words": ["jissai", "kekka", "ronri"],
           "trains": "to-mo-kagiranai",
           "meaning": {
-            "id": "Belum tentu logikanya bebas dari kontradiksi.",
-            "en": "It is not certain the logic has no contradiction."
+            "id": "Hasil nyata belum tentu selalu sesuai dengan logika.",
+            "en": "Actual results do not always match pure logic."
           },
-          "tokens": ["論理", "が", "矛盾", "していないともかぎりません"],
-          "distractors": ["深刻"],
-          "key": "four-359-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kenchiku"],
-          "meaning": {
-            "id": "arsitektur",
-            "en": "architecture"
-          },
-          "choices": ["建築", "活躍", "修了"],
-          "answer": 0,
-          "key": "four-360-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hatten"],
-          "jp": "発展",
-          "choices": [
-            {
-              "id": "perkembangan",
-              "en": "development, growth"
-            },
-            {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
-            },
-            {
-              "id": "penuntasan kursus",
-              "en": "course completion"
-            }
-          ],
-          "answer": 0,
-          "key": "four-382-l03"
+          "tokens": ["じっさい", "の", "けっか", "が", "論理", "どおりだともかぎりません"],
+          "distractors": ["信念"],
+          "key": "four-319-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["suitai"],
-          "jp": "衰退",
+          "words": ["shibou"],
+          "jp": "志望",
           "choices": [
             {
-              "id": "kemunduran",
-              "en": "decline"
+              "id": "pilihan cita-cita",
+              "en": "wish, aspiration"
             },
             {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
+              "id": "ujian sertifikasi",
+              "en": "certification test"
             },
             {
-              "id": "kelulusan",
-              "en": "graduation"
+              "id": "upacara kelulusan",
+              "en": "graduation ceremony"
             }
           ],
           "answer": 0,
-          "key": "four-384-l02"
+          "key": "four-321-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kokufuku"],
+          "meaning": {
+            "id": "mengatasi kesulitan",
+            "en": "overcoming"
+          },
+          "choices": ["克服", "検定", "卒業式"],
+          "answer": 0,
+          "key": "four-339-l04"
         },
         {
           "kind": "drill",
@@ -2268,42 +2225,43 @@
           },
           "tokens": ["値段", "が", "明日", "からあがらないともかぎりません"],
           "distractors": ["じつりょく"],
-          "key": "four-361-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["saiken"],
-          "meaning": {
-            "id": "pembangunan ulang",
-            "en": "rebuilding"
-          },
-          "choices": ["再建", "活躍", "深刻"],
-          "answer": 0,
-          "key": "four-362-l04"
+          "key": "four-322-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shinnen"],
-          "jp": "信念",
-          "choices": ["信念", "活躍", "卒業"],
-          "answer": 0,
-          "key": "four-385-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["fukkou"],
-          "jp": "復興",
+          "words": ["kakugo"],
+          "jp": "かくご",
           "choices": [
             {
-              "id": "kebangkitan, pemulihan",
-              "en": "revival, reconstruction"
+              "id": "kesiapan tekad",
+              "en": "determination, readiness"
+            },
+            {
+              "id": "ujian sertifikasi",
+              "en": "certification test"
             },
             {
               "id": "kiprah, berperan aktif",
               "en": "active role"
+            }
+          ],
+          "answer": 0,
+          "key": "four-324-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shiboukou"],
+          "jp": "志望校",
+          "choices": [
+            {
+              "id": "sekolah tujuan",
+              "en": "school of choice"
+            },
+            {
+              "id": "ujian sertifikasi",
+              "en": "certification test"
             },
             {
               "id": "penuntasan kursus",
@@ -2311,7 +2269,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-387-l03"
+          "key": "four-320-l03"
         },
         {
           "kind": "drill",
@@ -2323,43 +2281,56 @@
             "en": "Is there no way public manners could become better?"
           },
           "tokens": ["公共", "の", "マナー", "がもっとよくならないものでしょうか"],
-          "distractors": ["卒業"],
-          "key": "four-363-l06"
+          "distractors": ["助言"],
+          "key": "four-342-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["toshin"],
+          "words": ["eiyo"],
           "meaning": {
-            "id": "pusat kota",
-            "en": "city center"
+            "id": "kehormatan",
+            "en": "honor, glory"
           },
-          "choices": ["都心", "活躍", "卒業"],
+          "choices": ["栄誉", "検定", "卒業式"],
           "answer": 0,
-          "key": "four-364-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["jitsuryoku"],
-          "jp": "じつりょく",
-          "choices": ["じつりょく", "活躍", "資格"],
-          "answer": 0,
-          "key": "four-390-l02j"
+          "key": "four-343-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kenchiku"],
-          "jp": "建築",
+          "words": ["ketsui"],
+          "jp": "決意",
           "choices": [
             {
-              "id": "arsitektur",
-              "en": "architecture"
+              "id": "tekad kuat",
+              "en": "determination, resolve"
             },
             {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
+              "id": "ujian sertifikasi",
+              "en": "certification test"
+            },
+            {
+              "id": "kualifikasi, sertifikasi",
+              "en": "qualification"
+            }
+          ],
+          "answer": 0,
+          "key": "four-365-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shiboukou"],
+          "jp": "志望校",
+          "choices": [
+            {
+              "id": "sekolah tujuan",
+              "en": "school of choice"
+            },
+            {
+              "id": "ujian sertifikasi",
+              "en": "certification test"
             },
             {
               "id": "penuntasan kursus",
@@ -2367,7 +2338,135 @@
             }
           ],
           "answer": 0,
-          "key": "four-392-l03"
+          "key": "four-367-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shobatsu", "kiritsu"],
+          "trains": "nai-mono-ka",
+          "meaning": {
+            "id": "Tidak bisakah ya mematuhi disiplin tanpa sanksi hukuman?",
+            "en": "Could we not keep discipline without penalties?"
+          },
+          "tokens": ["処罰", "なしで", "規律", "をまもれないものでしょうか"],
+          "distractors": ["じつりょく"],
+          "key": "four-344-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["seika"],
+          "meaning": {
+            "id": "buah hasil",
+            "en": "fruit, outcome"
+          },
+          "choices": ["成果", "検定", "資格"],
+          "answer": 0,
+          "key": "four-345-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shinnen"],
+          "jp": "信念",
+          "choices": ["信念", "検定", "活躍"],
+          "answer": 0,
+          "key": "four-368-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kokufuku"],
+          "jp": "克服",
+          "choices": [
+            {
+              "id": "mengatasi kesulitan",
+              "en": "overcoming"
+            },
+            {
+              "id": "ujian sertifikasi",
+              "en": "certification test"
+            },
+            {
+              "id": "upacara kelulusan",
+              "en": "graduation ceremony"
+            }
+          ],
+          "answer": 0,
+          "key": "four-369-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["koukyou", "basho", "manaa", "ihan"],
+          "trains": "mono-dewa-nai",
+          "meaning": {
+            "id": "Di tempat umum tidak sepantasnya melanggar tata krama.",
+            "en": "One should not break manners in a public place."
+          },
+          "tokens": ["公共", "の", "場所", "で", "マナー", "に", "違反", "するものではありません"],
+          "distractors": ["信念"],
+          "alternatives": [
+            ["マナー", "に", "公共", "の", "場所", "で", "違反", "するものではありません"]
+          ],
+          "key": "four-346-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["jounetsu"],
+          "meaning": {
+            "id": "gairah, semangat",
+            "en": "passion, enthusiasm"
+          },
+          "choices": ["情熱", "検定", "活躍"],
+          "answer": 0,
+          "key": "four-347-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ketsui"],
+          "jp": "決意",
+          "choices": [
+            {
+              "id": "tekad kuat",
+              "en": "determination, resolve"
+            },
+            {
+              "id": "ujian sertifikasi",
+              "en": "certification test"
+            },
+            {
+              "id": "kualifikasi, sertifikasi",
+              "en": "qualification"
+            }
+          ],
+          "answer": 0,
+          "key": "four-371-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["eiyo"],
+          "jp": "栄誉",
+          "choices": [
+            {
+              "id": "kehormatan",
+              "en": "honor, glory"
+            },
+            {
+              "id": "ujian sertifikasi",
+              "en": "certification test"
+            },
+            {
+              "id": "upacara kelulusan",
+              "en": "graduation ceremony"
+            }
+          ],
+          "answer": 0,
+          "key": "four-373-l03"
         }
       ],
       "sessions": [
@@ -2376,32 +2475,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-336-l06",
-            "four-338-l02",
+            "four-319-l06",
+            "four-321-l02",
             "s4-write-a",
-            "four-356-l04",
+            "four-339-l04",
             "s4-write-a2",
-            "four-339-l06",
-            "four-341-l02",
-            "four-337-l03",
+            "four-322-l06",
+            "four-324-l02",
+            "four-320-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-359-l06",
-            "four-360-l04",
-            "four-382-l03",
-            "four-384-l02",
-            "four-361-l06",
-            "four-362-l04",
-            "four-385-l02j",
-            "four-387-l03",
-            "four-363-l06",
-            "four-364-l04",
-            "four-390-l02j",
-            "four-392-l03"
+            "four-342-l06",
+            "four-343-l04",
+            "four-365-l03",
+            "four-367-l02",
+            "four-344-l06",
+            "four-345-l04",
+            "four-368-l02j",
+            "four-369-l03",
+            "four-346-l06",
+            "four-347-l04",
+            "four-371-l02",
+            "four-373-l03"
           ]
         }
       ]
@@ -2419,13 +2518,13 @@
           "kind": "write",
           "target": "koso-sure",
           "prompt": {
-            "id": "Katakan: saya justru mengharapkan bimbingan, sama sekali tak mengkritik.",
+            "id": "Katakan: saya justru mengharapkan bimbingan, takkan mengkritik.",
             "en": "Say: I welcome guidance indeed, yet never criticize it."
           },
           "accept": [
-            "^(?:しどう|指導)を(?:きたい|期待)しこそすれ(?:ひはん|批判)することはありません$"
+            "^(?:しどう|指導)を(?:きたい|期待)こそすれ(?:ひはん|批判)することはありません$"
           ],
-          "example": "指導を期待しこそすれ、批判することはありません",
+          "example": "指導を期待こそすれ、批判することはありません",
           "words": ["shidou", "kitai", "hihan"]
         },
         {
@@ -2447,140 +2546,14 @@
           "kind": "write",
           "target": "wo-motte",
           "prompt": {
-            "id": "Katakan: dengan tanda tangan ini, hasil sertifikasi resmi diakui.",
-            "en": "Say: with this signature, we certify your qualification."
+            "id": "Katakan: dengan tanda tangan ini, perolehan sertifikasi diakui.",
+            "en": "Say: with this signature, your qualification is certified."
           },
-          "accept": ["^この(?:しょめい|署名)をもって(?:しかく|資格)の(?:せいか|成果)をみとめます$"],
-          "example": "この署名をもって、資格の成果をみとめます",
-          "words": ["shomei", "shikaku", "seika"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shobatsu", "kiritsu"],
-          "trains": "nai-mono-ka",
-          "meaning": {
-            "id": "Tidak bisakah ya mematuhi disiplin tanpa sanksi hukuman?",
-            "en": "Could we not keep discipline without penalties?"
-          },
-          "tokens": ["処罰", "なしで", "規律", "をまもれないものでしょうか"],
-          "distractors": ["じつりょく"],
-          "key": "palm-403-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["saiken"],
-          "jp": "再建",
-          "choices": [
-            {
-              "id": "pembangunan ulang",
-              "en": "rebuilding"
-            },
-            {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
-            },
-            {
-              "id": "serius, gawat",
-              "en": "serious, grave"
-            }
+          "accept": [
+            "^この(?:しょめい|署名)をもって(?:しかく|資格)の(?:しゅとく|取得)をみとめます$"
           ],
-          "answer": 0,
-          "key": "palm-413-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["odayaka"],
-          "meaning": {
-            "id": "tenang, damai",
-            "en": "calm, mild"
-          },
-          "choices": ["穏やか", "活躍", "じつりょく"],
-          "answer": 0,
-          "key": "palm-414-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["fukkou"],
-          "jp": "復興",
-          "choices": [
-            {
-              "id": "kebangkitan, pemulihan",
-              "en": "revival, reconstruction"
-            },
-            {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
-            },
-            {
-              "id": "penuntasan kursus",
-              "en": "course completion"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-415-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["koukyou", "basho", "manaa", "ihan"],
-          "trains": "mono-dewa-nai",
-          "meaning": {
-            "id": "Di tempat umum tidak sepantasnya melanggar tata krama.",
-            "en": "One should not break manners in a public place."
-          },
-          "tokens": ["公共", "の", "場所", "で", "マナー", "に", "違反", "するものではありません"],
-          "distractors": ["信念"],
-          "alternatives": [
-            ["マナー", "に", "公共", "の", "場所", "で", "違反", "するものではありません"]
-          ],
-          "key": "palm-404-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shinkoku"],
-          "jp": "深刻",
-          "choices": ["深刻", "活躍", "じつりょく"],
-          "answer": 0,
-          "key": "palm-416-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["toshin"],
-          "jp": "都心",
-          "choices": [
-            {
-              "id": "pusat kota",
-              "en": "city center"
-            },
-            {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
-            },
-            {
-              "id": "kelulusan",
-              "en": "graduation"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-418-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kakujitsu"],
-          "meaning": {
-            "id": "pasti, terjamin",
-            "en": "certain, reliable"
-          },
-          "choices": ["かくじつ", "活躍", "じつりょく"],
-          "answer": 0,
-          "key": "palm-419-l04"
+          "example": "この署名をもって、資格の取得をみとめます",
+          "words": ["shomei", "shikaku", "shutoku"]
         },
         {
           "kind": "drill",
@@ -2592,8 +2565,134 @@
             "en": "One ought not to act without common sense."
           },
           "tokens": ["じょうしき", "のない", "行動", "を", "する", "ものではありません"],
-          "distractors": ["卒業"],
-          "key": "palm-405-l06"
+          "distractors": ["助言"],
+          "key": "palm-386-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["seika"],
+          "jp": "成果",
+          "choices": [
+            {
+              "id": "buah hasil",
+              "en": "fruit, outcome"
+            },
+            {
+              "id": "ujian sertifikasi",
+              "en": "certification test"
+            },
+            {
+              "id": "kualifikasi, sertifikasi",
+              "en": "qualification"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-395-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["norikoeru"],
+          "meaning": {
+            "id": "melampaui rintangan",
+            "en": "to overcome, surmount"
+          },
+          "choices": ["乗り越える", "なまける", "たまる"],
+          "answer": 0,
+          "key": "palm-396-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kokufuku"],
+          "jp": "克服",
+          "choices": [
+            {
+              "id": "mengatasi kesulitan",
+              "en": "overcoming"
+            },
+            {
+              "id": "ujian sertifikasi",
+              "en": "certification test"
+            },
+            {
+              "id": "upacara kelulusan",
+              "en": "graduation ceremony"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-397-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["minna", "doutoku", "keep-rule"],
+          "trains": "nai-mono-ka",
+          "meaning": {
+            "id": "Tidak bisakah ya semua orang menjaga etika moral?",
+            "en": "If only everyone could come to uphold moral ethics."
+          },
+          "tokens": ["皆", "が", "道徳", "を", "守る", "ようにならないものでしょうか"],
+          "distractors": ["深刻"],
+          "alternatives": [["道徳", "を", "皆", "が", "守る", "ようにならないものでしょうか"]],
+          "key": "palm-387-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["jitsuryoku"],
+          "jp": "じつりょく",
+          "choices": ["じつりょく", "検定", "卒業式"],
+          "answer": 0,
+          "key": "palm-398-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["jounetsu"],
+          "jp": "情熱",
+          "choices": [
+            {
+              "id": "gairah, semangat",
+              "en": "passion, enthusiasm"
+            },
+            {
+              "id": "ujian sertifikasi",
+              "en": "certification test"
+            },
+            {
+              "id": "kiprah, berperan aktif",
+              "en": "active role"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-399-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["konki"],
+          "meaning": {
+            "id": "ketekunan",
+            "en": "perseverance"
+          },
+          "choices": ["根気", "検定", "取得"],
+          "answer": 0,
+          "key": "palm-400-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hansei", "uso", "say-v"],
+          "trains": "mono-dewa-nai",
+          "meaning": {
+            "id": "Tidak sepantasnya berbohong tanpa mau berintrospeksi.",
+            "en": "One ought not to tell lies without self-reflection."
+          },
+          "tokens": ["反省", "せずに", "うそ", "を", "言う", "ものではありません"],
+          "distractors": ["深刻"],
+          "key": "palm-388-l06"
         }
       ],
       "sessions": [
@@ -2601,17 +2700,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-403-l06",
-            "palm-413-l03",
-            "palm-414-l04",
-            "palm-415-l02",
+            "palm-386-l06",
+            "palm-395-l03",
+            "palm-396-l04",
+            "palm-397-l02",
             "palm-write-b",
-            "palm-404-l06",
-            "palm-416-l02j",
-            "palm-418-l03",
+            "palm-387-l06",
+            "palm-398-l02j",
+            "palm-399-l03",
             "palm-write-b2",
-            "palm-419-l04",
-            "palm-405-l06"
+            "palm-400-l04",
+            "palm-388-l06"
           ]
         }
       ]
@@ -2629,13 +2728,13 @@
           "kind": "write",
           "target": "koso-sure",
           "prompt": {
-            "id": "Katakan: saya siap bertekad atas masalah serius, takkan lari.",
+            "id": "Katakan: saya siap menghadapi masalah serius, takkan lari.",
             "en": "Say: I brace for serious issues, yet will never run away."
           },
           "accept": [
-            "^(?:しんこく|深刻)な(?:もんだい|問題)に(?:かくご|覚悟)しこそすれ(?:にげる|逃げる)ことはありません$"
+            "^(?:しんこく|深刻)な(?:もんだい|問題)を(?:かくご|覚悟)こそすれ(?:にげる|逃げる)ことはありません$"
           ],
-          "example": "深刻な問題にかくごしこそすれ、逃げることはありません",
+          "example": "深刻な問題をかくごこそすれ、逃げることはありません",
           "words": ["shinkoku", "mondai", "kakugo", "nigeru-v"]
         },
         {
@@ -2643,24 +2742,26 @@
           "kind": "write",
           "target": "wo-motte",
           "prompt": {
-            "id": "Katakan: dengan tanda tangan ini, hasil sertifikasi resmi diakui.",
-            "en": "Say: with this signature, we certify your qualification."
+            "id": "Katakan: dengan tanda tangan ini, perolehan sertifikasi diakui.",
+            "en": "Say: with this signature, your qualification is certified."
           },
-          "accept": ["^この(?:しょめい|署名)をもって(?:しかく|資格)の(?:せいか|成果)をみとめます$"],
-          "example": "この署名をもって、資格の成果をみとめます",
-          "words": ["shomei", "shikaku", "seika"]
+          "accept": [
+            "^この(?:しょめい|署名)をもって(?:しかく|資格)の(?:しゅとく|取得)をみとめます$"
+          ],
+          "example": "この署名をもって、資格の取得をみとめます",
+          "words": ["shomei", "shikaku", "shutoku"]
         },
         {
           "key": "rev-write-a2",
           "kind": "write",
           "target": "koso-sure",
           "prompt": {
-            "id": "Katakan: memang bersabar menghadapi cobaan, tapi takkan menyerah.",
+            "id": "Katakan: memang bertahan menghadapi cobaan, tapi takkan menyerah.",
             "en": "Say: I will endure the ordeal, yet never give up."
           },
-          "accept": ["^(?:しれん|試練)に(?:にんたい|忍耐)しこそすれあきらめることはありません$"],
-          "example": "しれんに忍耐しこそすれ、あきらめることはありません",
-          "words": ["shiren", "nintai"]
+          "accept": ["^(?:しれん|試練)にたえこそすれあきらめることはありません$"],
+          "example": "しれんにたえこそすれ、あきらめることはありません",
+          "words": ["shiren"]
         },
         {
           "key": "rev-write-b2",
@@ -2684,135 +2785,141 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["sotsugyou", "shuuryou", "shikaku", "katsuyaku"]
+          "words": ["jogen", "namakeru", "sotsugyou", "shuuryou"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["shikaku", "katsuyaku", "shutoku", "sotsugyoushiki", "kentei"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nibui"],
+          "words": ["shouri"],
           "meaning": {
-            "id": "tumpul, lamban",
-            "en": "dull, slow"
+            "id": "kemenangan",
+            "en": "victory, triumph"
           },
-          "choices": ["鈍い", "活躍", "卒業"],
+          "choices": ["勝利", "検定", "活躍"],
           "answer": 0,
-          "key": "review-439-l04"
+          "key": "review-422-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kenchiku"],
-          "jp": "建築",
+          "words": ["eiyo"],
+          "jp": "栄誉",
           "choices": [
             {
-              "id": "arsitektur",
-              "en": "architecture"
+              "id": "kehormatan",
+              "en": "honor, glory"
             },
             {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
+              "id": "ujian sertifikasi",
+              "en": "certification test"
             },
             {
-              "id": "penuntasan kursus",
-              "en": "course completion"
+              "id": "upacara kelulusan",
+              "en": "graduation ceremony"
             }
           ],
           "answer": 0,
-          "key": "review-441-l02"
+          "key": "review-424-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["minna", "doutoku", "keep-rule"],
-          "trains": "nai-mono-ka",
+          "words": ["rain", "hosu", "sentakumono", "tamaru"],
+          "trains": "bakari-da",
           "meaning": {
-            "id": "Tidak bisakah ya semua orang menjaga etika moral?",
-            "en": "If only everyone would uphold morals and ethics."
+            "id": "Karena hujan tak bisa jemur, cucian terus menumpuk saja.",
+            "en": "Unable to dry in the rain, laundry just keeps piling up."
           },
-          "tokens": ["皆", "が", "道徳", "を", "守る", "ように、ならないものでしょうか"],
-          "distractors": ["卒業"],
-          "key": "review-446-l06"
+          "tokens": ["雨", "で", "干す", "ことができず、", "洗濯物", "は", "たまる", "ばかりです"],
+          "distractors": ["なまける"],
+          "key": "review-429-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["joushou"],
+          "words": ["teitai"],
           "meaning": {
-            "id": "kenaikan",
-            "en": "rise, increase"
+            "id": "stagnasi",
+            "en": "stagnation"
           },
-          "choices": ["上昇", "活躍", "深刻"],
+          "choices": ["停滞", "検定", "卒業式"],
           "answer": 0,
-          "key": "review-443-l04"
+          "key": "review-426-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["saiken"],
-          "jp": "再建",
+          "words": ["seika"],
+          "jp": "成果",
           "choices": [
             {
-              "id": "pembangunan ulang",
-              "en": "rebuilding"
+              "id": "buah hasil",
+              "en": "fruit, outcome"
             },
             {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
+              "id": "ujian sertifikasi",
+              "en": "certification test"
             },
             {
-              "id": "serius, gawat",
-              "en": "serious, grave"
+              "id": "kualifikasi, sertifikasi",
+              "en": "qualification"
             }
           ],
           "answer": 0,
-          "key": "review-445-l02"
+          "key": "review-428-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hansei", "uso", "say-v"],
-          "trains": "mono-dewa-nai",
+          "words": ["nichijou", "kaigo", "ikuji", "self-by", "hours-time", "heru-v"],
+          "trains": "bakari-da",
           "meaning": {
-            "id": "Tidak sepantasnya berbohong tanpa mau berintrospeksi.",
-            "en": "One ought not to tell lies without self-reflection."
+            "id": "Karena rawat lansia dan asuh anak, waktu sendiri kian berkurang.",
+            "en": "With daily care and childcare, my own time keeps shrinking."
           },
-          "tokens": ["反省", "せずに", "うそ", "を", "言う", "ものではありません"],
-          "distractors": ["深刻"],
-          "key": "review-450-l06"
+          "tokens": [
+            "にちじょう",
+            "の",
+            "介護",
+            "と",
+            "育児",
+            "で、",
+            "自分",
+            "の",
+            "時間",
+            "は",
+            "へる",
+            "ばかりです"
+          ],
+          "distractors": ["信念"],
+          "key": "review-433-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["odayaka"],
-          "jp": "穏やか",
+          "words": ["norikoeru"],
+          "jp": "乗り越える",
           "choices": [
             {
-              "id": "tenang, damai",
-              "en": "calm, mild"
+              "id": "melampaui rintangan",
+              "en": "to overcome, surmount"
             },
             {
-              "id": "kiprah, berperan aktif",
-              "en": "active role"
+              "id": "bermalas-malasan",
+              "en": "to be lazy, slack off"
             },
             {
-              "id": "kemampuan nyata",
-              "en": "true ability"
+              "id": "menumpuk, terkumpul",
+              "en": "to pile up, accumulate"
             }
           ],
           "answer": 0,
-          "key": "review-440-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kakushin"],
-          "meaning": {
-            "id": "inovasi, pembaruan",
-            "en": "innovation, reform"
-          },
-          "choices": ["革新", "活躍", "資格"],
-          "answer": 0,
-          "key": "review-447-l04"
+          "key": "review-423-l03"
         }
       ],
       "sessions": [
@@ -2821,18 +2928,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-439-l04",
-            "review-441-l02",
-            "review-446-l06",
+            "review-422-l04",
+            "review-424-l02",
+            "review-429-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-443-l04",
-            "review-445-l02",
+            "review-426-l04",
+            "review-428-l02",
             "rev-write-a2",
-            "review-450-l06",
+            "review-433-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-440-l03",
-            "review-447-l04"
+            "review-423-l03"
           ]
         }
       ]

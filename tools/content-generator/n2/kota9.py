@@ -14,8 +14,8 @@ city('tokyo', 'Tokyo', '東京', 'とうきょう',
 STAGES_TOKYO = [
     (66, 'Stasiun Tokyo', 'Tokyo Station', 'Kecuali, mengesampingkan, dan sepadan dengan namanya.',
      'Except for, setting aside, and living up to its name.', 'warga-tokyo'),
-    (67, 'Asakusa & Akihabara', 'Asakusa & Akihabara', 'Bertolak belakang, biarpun begitu, dan layak dipercaya.',
-     'In stark contrast, even though, and worthy of trust.', 'tradisi-tokyo'),
+    (67, 'Asakusa & Akihabara', 'Asakusa & Akihabara', 'Bertolak belakang, biarpun begitu, dan layak untuk …',
+     'In stark contrast, even though, and worthy of …', 'tradisi-tokyo'),
     (68, 'Marunouchi', 'Marunouchi', 'Di atas kertas, karena sudah terlanjur, dan dari sudut pandang.',
      'On paper, now that it is done, and from the viewpoint of.', 'kantor-tokyo'),
     (69, 'Hukum & Alam', 'Law & Environment', 'Sepanjang, sampai hal terkecil, dan paling mantap.',
@@ -26,8 +26,8 @@ STAGES_TOKYO = [
      'Covered in, all full of, and strictly forbidden.', 'hidup-tokyo'),
     (72, 'Opini & Zaman', 'Opinions & Eras', 'Bukan tidak mungkin, paling aman, dan percuma walau dilakukan.',
      'Not impossible, nothing better than, and no use even if.', 'opini-tokyo'),
-    (73, 'Puncak Tokyo', 'Peak of Tokyo', 'Tanpa melalui, dengan batas ini, dan kalau sudah menyangkut.',
-     'Without going through, hereby with, and once it comes to.', 'tamat-tokyo'),
+    (73, 'Puncak Tokyo', 'Peak of Tokyo', 'Tanpa melalui, dengan / terhitung mulai, dan kalau sudah menyangkut.',
+     'Without going through, with / as of, and once it comes to.', 'tamat-tokyo'),
 ]
 for sid, title, english_title, summary, english_summary, badge in STAGES_TOKYO:
     stage(sid, title, english_title, summary, english_summary, badge)
@@ -43,3 +43,4 @@ gloss('時間もなく', 'じかんもなく', 'tanpa sempat / tak punya waktu',
 gloss('なしで', 'なしで', 'tanpa', 'without', always=True)
 gloss('うまく', 'うまく', 'dengan baik / lancar', 'well / smoothly', always=True)
 gloss('分かりました', 'わかりました', 'mengerti (lampau)', 'understood', always=True)
+gloss('住める', 'すめる', 'bisa tinggal', 'can live', always=True)

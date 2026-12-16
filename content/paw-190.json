@@ -43,6 +43,24 @@
       "spellings": ["受賞"]
     },
     {
+      "key": "shikiten",
+      "jp": "しきてん",
+      "meaning": {
+        "id": "upacara resmi",
+        "en": "ceremony"
+      },
+      "spellings": ["式典"]
+    },
+    {
+      "key": "hyoushou",
+      "jp": "ひょうしょう",
+      "meaning": {
+        "id": "penganugerahan",
+        "en": "commendation, award"
+      },
+      "spellings": ["表彰"]
+    },
+    {
       "key": "enkai",
       "jp": "えんかい",
       "meaning": {
@@ -68,6 +86,42 @@
         "en": "color, hue"
       },
       "spellings": ["色彩"]
+    },
+    {
+      "key": "kanpai",
+      "jp": "かんぱい",
+      "meaning": {
+        "id": "bersulang",
+        "en": "toast, cheers"
+      },
+      "spellings": ["乾杯"]
+    },
+    {
+      "key": "gyouji",
+      "jp": "ぎょうじ",
+      "meaning": {
+        "id": "acara rutin",
+        "en": "annual event, function"
+      },
+      "spellings": ["行事"]
+    },
+    {
+      "key": "seien",
+      "jp": "せいえん",
+      "meaning": {
+        "id": "sorak penyemangat",
+        "en": "cheering"
+      },
+      "spellings": ["声援"]
+    },
+    {
+      "key": "kangeikai",
+      "jp": "かんげいかい",
+      "meaning": {
+        "id": "pesta penyambutan",
+        "en": "welcome party"
+      },
+      "spellings": ["歓迎会"]
     }
   ],
   "carriers": [
@@ -130,7 +184,10 @@
           "words": ["iwau", "kangei", "jushou"]
         },
         {
-          "words": ["kaisai"]
+          "words": ["kaisai", "shikiten"]
+        },
+        {
+          "words": ["hyoushou"]
         },
         {
           "pattern": "kagiri-da",
@@ -151,11 +208,11 @@
             },
             {
               "pattern": "kagiri-da",
-              "words": ["yokohama", "kangei", "kokoro", "ureshii"],
-              "jp": "横浜の歓迎は、心からうれしいかぎりです",
+              "words": ["yokohama", "kangei", "kokoro"],
+              "jp": "横浜のあたたかい歓迎は、心からありがたいかぎりです",
               "meaning": {
-                "id": "Penyambutan Yokohama sungguh amat membahagiakan.",
-                "en": "Yokohama's warm welcome is truly joyful indeed."
+                "id": "Penyambutan hangat Yokohama sungguh amat saya syukuri.",
+                "en": "Yokohama's warm welcome leaves me deeply grateful."
               }
             }
           ],
@@ -185,31 +242,33 @@
           "kind": "write",
           "target": "kagiri-da",
           "prompt": {
-            "id": "Katakan: penyambutan Yokohama sungguh amat membahagiakan.",
-            "en": "Say: Yokohama's warm welcome is truly joyful indeed."
+            "id": "Katakan: penyambutan hangat Yokohama sungguh amat saya syukuri.",
+            "en": "Say: Yokohama's warm welcome leaves me deeply grateful."
           },
           "accept": [
-            "^(?:よこはま|横浜)の(?:かんげい|歓迎)は(?:こころ|心)から(?:うれしい|嬉しい)かぎりです$"
+            "^(?:よこはま|横浜)のあたたかい(?:かんげい|歓迎)は(?:こころ|心)からありがたいかぎりです$"
           ],
-          "example": "横浜の歓迎は、心からうれしいかぎりです",
-          "words": ["yokohama", "kangei", "kokoro", "ureshii"]
+          "example": "横浜のあたたかい歓迎は、心からありがたいかぎりです",
+          "words": ["yokohama", "kangei", "kokoro"]
         },
         {
           "key": "s1-write-3",
           "kind": "write",
           "target": "kagiri-da",
           "prompt": {
-            "id": "Katakan: acara terselenggara sukses, sungguh luar biasa haru.",
-            "en": "Say: with the event succeeding, I'm deeply moved."
+            "id": "Katakan: Festival terselenggara sukses, sungguh amat menggembirakan.",
+            "en": "Say: with the festival succeeding, it is joyful beyond words."
           },
-          "accept": ["^(?:かいさい|開催)が(?:せいこう|成功)して(?:かんどう|感動)するかぎりです$"],
-          "example": "開催がせいこうして、感動するかぎりです",
-          "words": ["kaisai", "seikou", "kandou"]
+          "accept": [
+            "^(?:まつり|祭り)の(?:かいさい|開催)が(?:せいこう|成功)してよろこばしいかぎりです$"
+          ],
+          "example": "祭りの開催がせいこうして、よろこばしいかぎりです",
+          "words": ["matsuri", "kaisai", "seikou"]
         },
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["iwau", "kaisai", "kangei", "jushou"]
+          "words": ["iwau", "kaisai", "kangei", "jushou", "shikiten", "hyoushou"]
         },
         {
           "kind": "drill",
@@ -226,8 +285,8 @@
               "en": "winning an award"
             },
             {
-              "id": "papan pengumuman",
-              "en": "notice, bulletin"
+              "id": "topik pembicaraan",
+              "en": "topic of talk"
             }
           ],
           "answer": 0,
@@ -248,8 +307,8 @@
               "en": "welcome"
             },
             {
-              "id": "pembaca",
-              "en": "reader"
+              "id": "liputan wawancara",
+              "en": "news gathering"
             }
           ],
           "answer": 0,
@@ -258,25 +317,25 @@
         {
           "key": "one-05-l05",
           "kind": "match",
-          "words": ["iwau", "kangei", "jushou", "denpa"]
+          "words": ["iwau", "kangei", "jushou", "henshuu"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["denpa"],
-          "jp": "伝播",
+          "words": ["henshuu"],
+          "jp": "編集",
           "choices": [
             {
-              "id": "penyebaran informasi",
-              "en": "propagation, spread"
+              "id": "penyuntingan",
+              "en": "editing"
             },
             {
               "id": "menerima penghargaan",
               "en": "winning an award"
             },
             {
-              "id": "topik pembicaraan",
-              "en": "topic of talk"
+              "id": "rubrik berseri",
+              "en": "serialization"
             }
           ],
           "answer": 0,
@@ -290,7 +349,7 @@
             "id": "penyambutan",
             "en": "welcome"
           },
-          "choices": ["歓迎", "受賞", "掲示"],
+          "choices": ["歓迎", "受賞", "話題"],
           "answer": 0,
           "key": "one-02-l04"
         },
@@ -305,7 +364,7 @@
           },
           "before": "記事が話題になった",
           "after": "、読者が増えました",
-          "choices": ["とみえて", "ついでに", "たびに"],
+          "choices": ["とみえて", "わりに", "ついでに"],
           "answer": 0,
           "key": "one-13-l09"
         },
@@ -317,9 +376,51 @@
             "id": "menerima penghargaan",
             "en": "winning an award"
           },
-          "choices": ["受賞", "歓迎", "読者"],
+          "choices": ["受賞", "歓迎", "しゅざい"],
           "answer": 0,
           "key": "one-04-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["magazine", "book", "henshuu", "teinei", "kakunin", "hitsuyou"],
+          "trains": "to-sarete-iru",
+          "meaning": {
+            "id": "Penyuntingan majalah dan buku dianggap perlu pengecekan teliti.",
+            "en": "Editing magazines and books is regarded as needing careful checks."
+          },
+          "tokens": [
+            "雑誌",
+            "や",
+            "本",
+            "の",
+            "編集",
+            "には",
+            "ていねい",
+            "な",
+            "確認",
+            "が",
+            "必要",
+            "だとされています"
+          ],
+          "distractors": ["妥協"],
+          "alternatives": [
+            [
+              "本",
+              "の",
+              "編集",
+              "には",
+              "ていねい",
+              "な",
+              "確認",
+              "が",
+              "雑誌",
+              "や",
+              "必要",
+              "だとされています"
+            ]
+          ],
+          "key": "one-12-l06"
         },
         {
           "kind": "drill",
@@ -332,27 +433,27 @@
           },
           "before": "横浜は貿易のきそをつくった町",
           "after": "",
-          "choices": ["とされています", "くせに", "ついでに"],
+          "choices": ["とされています", "のおかげです", "のせいです"],
           "answer": 0,
           "key": "one-08-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["denpa"],
-          "jp": "伝播",
+          "words": ["henshuu"],
+          "jp": "編集",
           "choices": [
             {
-              "id": "penyebaran informasi",
-              "en": "propagation, spread"
+              "id": "penyuntingan",
+              "en": "editing"
             },
             {
               "id": "menerima penghargaan",
               "en": "winning an award"
             },
             {
-              "id": "topik pembicaraan",
-              "en": "topic of talk"
+              "id": "rubrik berseri",
+              "en": "serialization"
             }
           ],
           "answer": 0,
@@ -396,16 +497,38 @@
               "en": "holding an event"
             },
             {
-              "id": "menerima penghargaan",
-              "en": "winning an award"
+              "id": "upacara resmi",
+              "en": "ceremony"
             },
             {
-              "id": "promosi, iklan",
-              "en": "publicity"
+              "id": "rubrik berseri",
+              "en": "serialization"
             }
           ],
           "answer": 0,
           "key": "one-35-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shikiten"],
+          "jp": "しきてん",
+          "choices": [
+            {
+              "id": "upacara resmi",
+              "en": "ceremony"
+            },
+            {
+              "id": "penyelenggaraan acara",
+              "en": "holding an event"
+            },
+            {
+              "id": "menerima penghargaan",
+              "en": "winning an award"
+            }
+          ],
+          "answer": 0,
+          "key": "one-37-l02"
         },
         {
           "kind": "drill",
@@ -418,41 +541,28 @@
               "en": "welcome"
             },
             {
-              "id": "penyelenggaraan acara",
-              "en": "holding an event"
+              "id": "upacara resmi",
+              "en": "ceremony"
             },
             {
-              "id": "pembaca",
-              "en": "reader"
+              "id": "liputan khusus",
+              "en": "special feature"
             }
           ],
           "answer": 0,
-          "key": "one-36-l03"
+          "key": "one-39-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["denpa"],
+          "words": ["henshuu"],
           "meaning": {
-            "id": "penyebaran informasi",
-            "en": "propagation, spread"
+            "id": "penyuntingan",
+            "en": "editing"
           },
-          "choices": ["伝播", "開催", "しゅざい"],
+          "choices": ["編集", "しきてん", "歓迎"],
           "answer": 0,
           "key": "one-54-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kiji", "wadai", "dokusha", "fuemashita"],
-          "trains": "to-mieru",
-          "meaning": {
-            "id": "Tampaknya artikel jadi topik, pembacanya naik.",
-            "en": "Seems the article trended; readership grew."
-          },
-          "tokens": ["記事", "が", "話題", "になったとみえて、", "読者", "が", "増えました"],
-          "distractors": ["祝う"],
-          "key": "one-41-l06"
         },
         {
           "kind": "drill",
@@ -466,38 +576,104 @@
           },
           "decoys": [
             {
-              "id": "pencabutan",
-              "en": "withdrawal"
+              "id": "kompromi",
+              "en": "compromise"
             }
           ],
-          "key": "one-42-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["shutoken", "kankyou", "shien", "begin-masu"],
-          "trains": "wo-kawakiri-ni",
-          "meaning": {
-            "id": "Dimulai dari ibu kota, dukungan lingkungan dimulai.",
-            "en": "Starting in the capital, eco support begins."
-          },
-          "before": "首都圏",
-          "after": "、環境の支援が始まります",
-          "choices": ["をかわきりに", "くせに", "どころか"],
-          "answer": 0,
-          "key": "one-53-l09"
+          "key": "one-43-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["keiji"],
+          "words": ["kaisai"],
           "meaning": {
-            "id": "papan pengumuman",
-            "en": "notice, bulletin"
+            "id": "penyelenggaraan acara",
+            "en": "holding an event"
           },
-          "choices": ["掲示", "開催", "歓迎"],
+          "choices": ["開催", "しきてん", "連載"],
           "answer": 0,
-          "key": "one-57-l04"
+          "key": "one-36-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kiji", "wadai", "dokusha", "fuemashita"],
+          "trains": "to-mieru",
+          "meaning": {
+            "id": "Tampaknya artikel jadi topik, pembacanya naik.",
+            "en": "Seems the article trended; readership grew."
+          },
+          "tokens": ["記事", "が", "話題", "になったとみえて、", "読者", "が", "増えました"],
+          "distractors": ["祝う"],
+          "key": "one-44-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shikiten"],
+          "meaning": {
+            "id": "upacara resmi",
+            "en": "ceremony"
+          },
+          "choices": ["しきてん", "開催", "受賞"],
+          "answer": 0,
+          "key": "one-38-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hyoushou"],
+          "jp": "ひょうしょう",
+          "choices": [
+            {
+              "id": "penganugerahan",
+              "en": "commendation, award"
+            },
+            {
+              "id": "upacara resmi",
+              "en": "ceremony"
+            },
+            {
+              "id": "rubrik berseri",
+              "en": "serialization"
+            }
+          ],
+          "answer": 0,
+          "key": "one-64-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["keiji"],
+          "jp": "掲示",
+          "choices": [
+            {
+              "id": "pengumuman (tempel)",
+              "en": "notice, bulletin"
+            },
+            {
+              "id": "penganugerahan",
+              "en": "commendation, award"
+            },
+            {
+              "id": "penyelenggaraan acara",
+              "en": "holding an event"
+            }
+          ],
+          "answer": 0,
+          "key": "one-81-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["dokusha"],
+          "meaning": {
+            "id": "pembaca",
+            "en": "reader"
+          },
+          "choices": ["読者", "ひょうしょう", "週刊誌"],
+          "answer": 0,
+          "key": "one-90-l04"
         },
         {
           "kind": "drill",
@@ -510,25 +686,7 @@
           },
           "tokens": ["受賞", "を", "皆", "で", "祝う", "ことができて、", "うれしい", "かぎりです"],
           "distractors": ["開催"],
-          "key": "one-64-l06"
-        },
-        {
-          "key": "one-76-l05",
-          "kind": "match",
-          "words": ["kangei", "jushou", "kaisai"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokohama", "kangei", "kokoro", "ureshii"],
-          "trains": "kagiri-da",
-          "meaning": {
-            "id": "Penyambutan Yokohama sungguh amat membahagiakan.",
-            "en": "Yokohama's warm welcome is truly joyful indeed."
-          },
-          "tokens": ["横浜", "の", "歓迎", "は、", "心", "から", "うれしい", "かぎりです"],
-          "distractors": ["祝う"],
-          "key": "one-66-l06"
+          "key": "one-65-l06"
         },
         {
           "kind": "drill",
@@ -537,20 +695,45 @@
           "jp": "掲示",
           "choices": [
             {
-              "id": "papan pengumuman",
+              "id": "pengumuman (tempel)",
               "en": "notice, bulletin"
+            },
+            {
+              "id": "penganugerahan",
+              "en": "commendation, award"
             },
             {
               "id": "penyelenggaraan acara",
               "en": "holding an event"
-            },
-            {
-              "id": "penyambutan",
-              "en": "welcome"
             }
           ],
           "answer": 0,
-          "key": "one-78-l03"
+          "key": "one-79-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokohama", "kangei", "kokoro"],
+          "trains": "kagiri-da",
+          "meaning": {
+            "id": "Penyambutan hangat Yokohama sungguh amat saya syukuri.",
+            "en": "Yokohama's warm welcome leaves me deeply grateful."
+          },
+          "tokens": ["横浜", "のあたたかい", "歓迎", "は、", "心", "からありがたいかぎりです"],
+          "distractors": ["しきてん"],
+          "key": "one-67-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hyoushou"],
+          "meaning": {
+            "id": "penganugerahan",
+            "en": "commendation, award"
+          },
+          "choices": ["ひょうしょう", "しきてん", "連載"],
+          "answer": 0,
+          "key": "one-80-l04"
         },
         {
           "kind": "drill",
@@ -568,19 +751,7 @@
               "en": "holding an event"
             }
           ],
-          "key": "one-65-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kaisai"],
-          "meaning": {
-            "id": "penyelenggaraan acara",
-            "en": "holding an event"
-          },
-          "choices": ["開催", "受賞", "宣伝"],
-          "answer": 0,
-          "key": "one-79-l04"
+          "key": "one-66-l06j"
         },
         {
           "kind": "drill",
@@ -593,94 +764,38 @@
               "en": "winning an award"
             },
             {
-              "id": "penyelenggaraan acara",
-              "en": "holding an event"
+              "id": "penganugerahan",
+              "en": "commendation, award"
             },
             {
-              "id": "promosi, iklan",
-              "en": "publicity"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             }
           ],
           "answer": 0,
-          "key": "one-85-l02"
+          "key": "one-86-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["dokusha"],
-          "jp": "読者",
+          "words": ["shikiten"],
+          "jp": "しきてん",
           "choices": [
             {
-              "id": "pembaca",
-              "en": "reader"
+              "id": "upacara resmi",
+              "en": "ceremony"
+            },
+            {
+              "id": "penganugerahan",
+              "en": "commendation, award"
             },
             {
               "id": "penyelenggaraan acara",
               "en": "holding an event"
-            },
-            {
-              "id": "promosi, iklan",
-              "en": "publicity"
             }
           ],
           "answer": 0,
-          "key": "one-83-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["senden"],
-          "meaning": {
-            "id": "promosi, iklan",
-            "en": "publicity"
-          },
-          "choices": ["宣伝", "開催", "受賞"],
-          "answer": 0,
-          "key": "one-89-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["keiji"],
-          "jp": "掲示",
-          "choices": [
-            {
-              "id": "papan pengumuman",
-              "en": "notice, bulletin"
-            },
-            {
-              "id": "penyelenggaraan acara",
-              "en": "holding an event"
-            },
-            {
-              "id": "penyambutan",
-              "en": "welcome"
-            }
-          ],
-          "answer": 0,
-          "key": "one-80-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["wadai"],
-          "jp": "話題",
-          "choices": [
-            {
-              "id": "topik pembicaraan",
-              "en": "topic of talk"
-            },
-            {
-              "id": "penyelenggaraan acara",
-              "en": "holding an event"
-            },
-            {
-              "id": "penyambutan",
-              "en": "welcome"
-            }
-          ],
-          "answer": 0,
-          "key": "one-93-l03"
+          "key": "one-84-l03"
         }
       ],
       "sessions": [
@@ -698,6 +813,7 @@
             "one-02-l04",
             "one-13-l09",
             "one-04-l04",
+            "one-12-l06",
             "one-08-l09",
             "one-14-l03",
             "one-17-l06"
@@ -706,7 +822,7 @@
         {
           "cards": [
             {
-              "words": ["kaisai"]
+              "words": ["kaisai", "shikiten"]
             },
             {
               "pattern": "kagiri-da",
@@ -727,11 +843,11 @@
                 },
                 {
                   "pattern": "kagiri-da",
-                  "words": ["yokohama", "kangei", "kokoro", "ureshii"],
-                  "jp": "横浜の歓迎は、心からうれしいかぎりです",
+                  "words": ["yokohama", "kangei", "kokoro"],
+                  "jp": "横浜のあたたかい歓迎は、心からありがたいかぎりです",
                   "meaning": {
-                    "id": "Penyambutan Yokohama sungguh amat membahagiakan.",
-                    "en": "Yokohama's warm welcome is truly joyful indeed."
+                    "id": "Penyambutan hangat Yokohama sungguh amat saya syukuri.",
+                    "en": "Yokohama's warm welcome leaves me deeply grateful."
                   }
                 }
               ],
@@ -743,32 +859,36 @@
           ],
           "exercises": [
             "one-35-l03",
-            "s1-match-1",
-            "one-36-l03",
+            "one-37-l02",
+            "one-39-l03",
             "one-54-l04",
             "s1-write-1",
-            "one-41-l06",
+            "one-43-l06j",
             "s1-write-2",
-            "one-42-l06j",
-            "one-53-l09",
-            "one-57-l04"
+            "one-36-l04",
+            "one-44-l06",
+            "one-38-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["hyoushou"]
+            }
+          ],
           "exercises": [
+            "one-64-l03",
+            "s1-match-1",
+            "one-81-l02",
+            "one-90-l04",
             "s1-write-3",
-            "one-64-l06",
-            "one-76-l05",
-            "one-66-l06",
-            "one-78-l03",
-            "one-65-l06j",
-            "one-79-l04",
-            "one-85-l02",
-            "one-83-l03",
-            "one-89-l04",
-            "one-80-l02",
-            "one-93-l03"
+            "one-65-l06",
+            "one-79-l03",
+            "one-67-l06",
+            "one-80-l04",
+            "one-66-l06j",
+            "one-86-l02",
+            "one-84-l03"
           ]
         }
       ]
@@ -784,7 +904,10 @@
           "words": ["enkai", "hakushu"]
         },
         {
-          "words": ["shikisai"]
+          "words": ["shikisai", "kanpai", "gyouji"]
+        },
+        {
+          "words": ["seien", "kangeikai"]
         },
         {
           "pattern": "kagiri-dewa",
@@ -796,11 +919,11 @@
           "examples": [
             {
               "pattern": "kagiri-dewa",
-              "words": ["self", "shitteiru", "kaisai", "seikou"],
-              "jp": "私が知っているかぎりでは、開催はせいこうでした",
+              "words": ["self", "shitteiru", "matsuri", "kaisai", "seikou"],
+              "jp": "私が知っているかぎりでは、祭りの開催はせいこうでした",
               "meaning": {
-                "id": "Sejauh yang saya tahu, acaranya berlangsung sukses.",
-                "en": "As far as I know, the event was a success."
+                "id": "Sejauh yang saya tahu, festivalnya berlangsung sukses.",
+                "en": "As far as I know, the festival was a success."
               }
             },
             {
@@ -825,14 +948,14 @@
           "kind": "write",
           "target": "kagiri-dewa",
           "prompt": {
-            "id": "Katakan: sejauh yang saya tahu, acaranya berlangsung sukses.",
-            "en": "Say: as far as I know, the event was a success."
+            "id": "Katakan: sejauh yang saya tahu, festivalnya berlangsung sukses.",
+            "en": "Say: as far as I know, the festival was a success."
           },
           "accept": [
-            "^(?:わたし|ぼく|僕|私)が(?:しっている|知っている)かぎりでは(?:かいさい|開催)は(?:せいこう|成功)でした$"
+            "^(?:わたし|ぼく|僕|私)が(?:しっている|知っている)かぎりでは(?:まつり|祭り)の(?:かいさい|開催)は(?:せいこう|成功)でした$"
           ],
-          "example": "私が知っているかぎりでは、開催はせいこうでした",
-          "words": ["self", "shitteiru", "kaisai", "seikou"]
+          "example": "私が知っているかぎりでは、祭りの開催はせいこうでした",
+          "words": ["self", "shitteiru", "matsuri", "kaisai", "seikou"]
         },
         {
           "key": "s2-write-2",
@@ -863,7 +986,7 @@
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["enkai", "hakushu", "shikisai"]
+          "words": ["enkai", "hakushu", "shikisai", "kanpai"]
         },
         {
           "kind": "drill",
@@ -880,12 +1003,12 @@
               "en": "applause"
             },
             {
-              "id": "topik pembicaraan",
-              "en": "topic of talk"
+              "id": "penyambutan",
+              "en": "welcome"
             }
           ],
           "answer": 0,
-          "key": "two-117-l03"
+          "key": "two-112-l03"
         },
         {
           "kind": "drill",
@@ -902,17 +1025,17 @@
               "en": "banquet"
             },
             {
-              "id": "penyambutan",
-              "en": "welcome"
+              "id": "penyelenggaraan acara",
+              "en": "holding an event"
             }
           ],
           "answer": 0,
-          "key": "two-119-l02"
+          "key": "two-114-l02"
         },
         {
-          "key": "two-122-l05",
+          "key": "two-117-l05",
           "kind": "match",
-          "words": ["kangei", "jushou", "kaisai", "enkai"]
+          "words": ["kaisai", "shikiten", "hyoushou", "enkai"]
         },
         {
           "kind": "drill",
@@ -929,12 +1052,12 @@
               "en": "applause"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "menerima penghargaan",
+              "en": "winning an award"
             }
           ],
           "answer": 0,
-          "key": "two-121-l02"
+          "key": "two-116-l02"
         },
         {
           "kind": "drill",
@@ -944,35 +1067,13 @@
             "id": "tepuk tangan",
             "en": "applause"
           },
-          "choices": ["拍手", "宴会", "歓迎"],
+          "choices": ["拍手", "宴会", "開催"],
           "answer": 0,
-          "key": "two-120-l04"
+          "key": "two-115-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["senden"],
-          "jp": "宣伝",
-          "choices": [
-            {
-              "id": "promosi, iklan",
-              "en": "publicity"
-            },
-            {
-              "id": "tepuk tangan",
-              "en": "applause"
-            },
-            {
-              "id": "jamuan pesta",
-              "en": "banquet"
-            }
-          ],
-          "answer": 0,
-          "key": "two-128-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["dokusha"],
           "jp": "読者",
           "choices": [
@@ -985,12 +1086,58 @@
               "en": "applause"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "menerima penghargaan",
+              "en": "winning an award"
             }
           ],
           "answer": 0,
-          "key": "two-129-l02"
+          "key": "two-123-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "shitteiru", "matsuri", "kaisai", "seikou"],
+          "trains": "kagiri-dewa",
+          "meaning": {
+            "id": "Sejauh yang saya tahu, festivalnya berlangsung sukses.",
+            "en": "As far as I know, the festival was a success."
+          },
+          "tokens": [
+            "私",
+            "が",
+            "知っている",
+            "かぎりでは、",
+            "祭り",
+            "の",
+            "開催",
+            "は",
+            "せいこう",
+            "でした"
+          ],
+          "distractors": ["宴会"],
+          "key": "two-118-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hyoushou"],
+          "jp": "ひょうしょう",
+          "choices": [
+            {
+              "id": "penganugerahan",
+              "en": "commendation, award"
+            },
+            {
+              "id": "tepuk tangan",
+              "en": "applause"
+            },
+            {
+              "id": "penyambutan",
+              "en": "welcome"
+            }
+          ],
+          "answer": 0,
+          "key": "two-124-l02"
         },
         {
           "kind": "drill",
@@ -1003,7 +1150,7 @@
           },
           "tokens": ["この", "記事", "は", "読者", "の", "心", "をうごかしたとされています"],
           "distractors": ["開催"],
-          "key": "two-127-l06"
+          "key": "two-122-l06"
         },
         {
           "kind": "drill",
@@ -1016,16 +1163,112 @@
               "en": "color, hue"
             },
             {
-              "id": "tepuk tangan",
-              "en": "applause"
+              "id": "acara rutin",
+              "en": "annual event, function"
             },
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "upacara resmi",
+              "en": "ceremony"
             }
           ],
           "answer": 0,
-          "key": "two-145-l03"
+          "key": "two-140-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kanpai"],
+          "jp": "かんぱい",
+          "choices": [
+            {
+              "id": "bersulang",
+              "en": "toast, cheers"
+            },
+            {
+              "id": "acara rutin",
+              "en": "annual event, function"
+            },
+            {
+              "id": "tata warna",
+              "en": "color, hue"
+            }
+          ],
+          "answer": 0,
+          "key": "two-141-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["gyouji"],
+          "jp": "行事",
+          "choices": [
+            {
+              "id": "acara rutin",
+              "en": "annual event, function"
+            },
+            {
+              "id": "bersulang",
+              "en": "toast, cheers"
+            },
+            {
+              "id": "penganugerahan",
+              "en": "commendation, award"
+            }
+          ],
+          "answer": 0,
+          "key": "two-142-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["houdou", "car", "kankou-book", "owatta"],
+          "trains": "to-mieru",
+          "meaning": {
+            "id": "Mobil berita sudah pulang, tampaknya liputan sudah usai.",
+            "en": "Since the news van left, the interview appears to have ended."
+          },
+          "tokens": [
+            "報道",
+            "の",
+            "車",
+            "がかえったので、",
+            "しゅざい",
+            "は",
+            "終わった",
+            "とみえます"
+          ],
+          "distractors": ["拍手"],
+          "key": "two-144-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["gyouji"],
+          "meaning": {
+            "id": "acara rutin",
+            "en": "annual event, function"
+          },
+          "choices": ["行事", "かんぱい", "ひょうしょう"],
+          "answer": 0,
+          "key": "two-143-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kiita", "enkai", "kankoukyaku", "come-masu"],
+          "trains": "kagiri-dewa",
+          "jp": "聞いたかぎりでは、宴会には観光客も来ます",
+          "meaning": {
+            "id": "Sejauh yang saya dengar, turis juga datang.",
+            "en": "From what I heard, tourists join the banquet too."
+          },
+          "decoys": [
+            {
+              "id": "acara rutin",
+              "en": "annual event, function"
+            }
+          ],
+          "key": "two-145-l06j"
         },
         {
           "kind": "drill",
@@ -1035,97 +1278,94 @@
             "id": "jamuan pesta",
             "en": "banquet"
           },
-          "choices": ["宴会", "色彩", "しゅざい"],
+          "choices": ["宴会", "行事", "しきてん"],
           "answer": 0,
-          "key": "two-159-l04"
+          "key": "two-157-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kankou-book", "owatta", "houdou", "car"],
-          "trains": "to-mieru",
-          "meaning": {
-            "id": "Tampaknya liputan usai, mobil berita sudah pulang.",
-            "en": "Seems the interview ended; the news van left."
-          },
-          "tokens": [
-            "しゅざい",
-            "が",
-            "終わった",
-            "とみえて、",
-            "報道",
-            "の",
-            "車",
-            "がかえりました"
-          ],
-          "distractors": ["宴会"],
-          "key": "two-146-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "shitteiru", "kaisai", "seikou"],
-          "trains": "kagiri-dewa",
-          "jp": "私が知っているかぎりでは、開催はせいこうでした",
-          "meaning": {
-            "id": "Sejauh yang saya tahu, acaranya berlangsung sukses.",
-            "en": "As far as I know, the event was a success."
-          },
-          "decoys": [
-            {
-              "id": "menerima penghargaan",
-              "en": "winning an award"
-            }
-          ],
-          "key": "two-147-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["dokusha"],
-          "meaning": {
-            "id": "pembaca",
-            "en": "reader"
-          },
-          "choices": ["読者", "色彩", "歓迎"],
-          "answer": 0,
-          "key": "two-163-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["madoguchi", "toiawase", "seijitsu", "taiou", "taisetsu"],
+          "words": ["madoguchi", "taiou", "toiawase", "seijitsu", "taisetsu"],
           "trains": "ni-seyo",
           "meaning": {
-            "id": "Baik di loket maupun pesan, layanan tulus penting.",
-            "en": "At the counter or by inquiry, sincere care matters."
+            "id": "Baik penanganan di loket maupun pertanyaan layanan, menjawab dengan tulus penting.",
+            "en": "Whether counter handling or an inquiry, answering sincerely matters."
           },
           "tokens": [
             "窓口",
+            "での",
+            "対応",
             "にせよ",
             "問い合わせ",
             "にせよ、",
             "せいじつ",
-            "な",
-            "対応",
-            "が",
+            "にこたえることが",
             "大切",
             "です"
           ],
-          "distractors": ["受賞"],
-          "key": "two-148-l06"
+          "distractors": ["かんぱい"],
+          "key": "two-146-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["seien"],
+          "jp": "声援",
+          "choices": [
+            {
+              "id": "sorak penyemangat",
+              "en": "cheering"
+            },
+            {
+              "id": "pesta penyambutan",
+              "en": "welcome party"
+            },
+            {
+              "id": "acara rutin",
+              "en": "annual event, function"
+            }
+          ],
+          "answer": 0,
+          "key": "two-166-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kangeikai"],
+          "jp": "歓迎会",
+          "choices": [
+            {
+              "id": "pesta penyambutan",
+              "en": "welcome party"
+            },
+            {
+              "id": "sorak penyemangat",
+              "en": "cheering"
+            },
+            {
+              "id": "tepuk tangan",
+              "en": "applause"
+            }
+          ],
+          "answer": 0,
+          "key": "two-168-l02"
+        },
+        {
+          "key": "two-182-l05",
+          "kind": "match",
+          "words": ["hakushu", "shikisai", "kanpai", "gyouji"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["wadai"],
+          "words": ["shikisai"],
           "meaning": {
-            "id": "topik pembicaraan",
-            "en": "topic of talk"
+            "id": "tata warna",
+            "en": "color, hue"
           },
-          "choices": ["話題", "色彩", "宴会"],
+          "choices": ["色彩", "歓迎会", "宴会"],
           "answer": 0,
-          "key": "two-165-l04"
+          "key": "two-185-l04"
         },
         {
           "kind": "drill",
@@ -1148,66 +1388,55 @@
             "大切",
             "です"
           ],
-          "distractors": ["受賞"],
-          "key": "two-150-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shinkan", "book", "next-year"],
-          "trains": "to-no-koto-da",
-          "meaning": {
-            "id": "Menurut kabar, buku terbitan baru keluar tahun depan.",
-            "en": "Word has it the new book comes out next year."
-          },
-          "tokens": ["新刊", "の", "本", "は", "来年", "にでるとのことです"],
-          "distractors": ["色彩"],
-          "key": "two-175-l06"
-        },
-        {
-          "key": "two-187-l05",
-          "kind": "match",
-          "words": ["enkai", "hakushu", "shikisai", "denpa"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kiita", "enkai", "kankoukyaku", "come-masu"],
-          "trains": "kagiri-dewa",
-          "jp": "聞いたかぎりでは、宴会には観光客も来ます",
-          "meaning": {
-            "id": "Sejauh yang saya dengar, turis juga datang.",
-            "en": "From what I heard, tourists join the banquet too."
-          },
-          "decoys": [
-            {
-              "id": "penyambutan",
-              "en": "welcome"
-            }
-          ],
-          "key": "two-176-l06j"
+          "distractors": ["声援"],
+          "key": "two-170-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kankou-book"],
-          "jp": "しゅざい",
+          "words": ["midashi"],
+          "jp": "見出し",
           "choices": [
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "tajuk berita, judul",
+              "en": "headline"
             },
             {
-              "id": "tata warna",
-              "en": "color, hue"
+              "id": "pesta penyambutan",
+              "en": "welcome party"
             },
             {
-              "id": "jamuan pesta",
-              "en": "banquet"
+              "id": "tepuk tangan",
+              "en": "applause"
             }
           ],
           "answer": 0,
-          "key": "two-189-l03"
+          "key": "two-184-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shinkan", "next-year"],
+          "trains": "to-no-koto-da",
+          "meaning": {
+            "id": "Menurut kabar, buku terbitan baru keluar tahun depan.",
+            "en": "Word has it the new publication comes out next year."
+          },
+          "tokens": ["新刊", "は", "来年", "でるとのことです"],
+          "distractors": ["拍手"],
+          "key": "two-171-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["seien"],
+          "meaning": {
+            "id": "sorak penyemangat",
+            "en": "cheering"
+          },
+          "choices": ["声援", "歓迎会", "行事"],
+          "answer": 0,
+          "key": "two-167-l04"
         },
         {
           "kind": "drill",
@@ -1219,55 +1448,59 @@
             "en": "I heard the Yokohama article will run in a magazine."
           },
           "tokens": ["横浜", "の", "記事", "が", "雑誌", "に", "掲載", "されるとのことです"],
-          "distractors": ["受賞"],
+          "distractors": ["声援"],
           "alternatives": [
             ["雑誌", "に", "横浜", "の", "記事", "が", "掲載", "されるとのことです"]
           ],
-          "key": "two-177-l06"
+          "key": "two-172-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shikisai"],
+          "words": ["kangeikai"],
           "meaning": {
-            "id": "tata warna",
-            "en": "color, hue"
+            "id": "pesta penyambutan",
+            "en": "welcome party"
           },
-          "choices": ["色彩", "拍手", "しゅざい"],
+          "choices": ["歓迎会", "声援", "拍手"],
           "answer": 0,
-          "key": "two-190-l04"
+          "key": "two-169-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yokohama", "kangei", "kokoro", "ureshii"],
-          "trains": "kagiri-da",
-          "jp": "横浜の歓迎は、心からうれしいかぎりです",
+          "words": ["keigo", "word-n", "teinei", "speak-v"],
+          "trains": "ni-seyo",
           "meaning": {
-            "id": "Penyambutan Yokohama sungguh amat membahagiakan.",
-            "en": "Yokohama's warm welcome is truly joyful indeed."
+            "id": "Baik bahasa hormat maupun biasa, bicaralah sopan.",
+            "en": "Honorifics or plain speech, one should speak politely."
           },
-          "decoys": [
-            {
-              "id": "jamuan pesta",
-              "en": "banquet"
-            }
+          "tokens": [
+            "敬語",
+            "にせよふつうの",
+            "言葉",
+            "にせよ、",
+            "ていねい",
+            "に",
+            "話す",
+            "べきです"
           ],
-          "key": "two-178-l06j"
+          "distractors": ["声援"],
+          "key": "two-173-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["senden"],
-          "jp": "宣伝",
+          "words": ["dokusha"],
+          "jp": "読者",
           "choices": [
             {
-              "id": "promosi, iklan",
-              "en": "publicity"
+              "id": "pembaca",
+              "en": "reader"
             },
             {
-              "id": "tata warna",
-              "en": "color, hue"
+              "id": "pesta penyambutan",
+              "en": "welcome party"
             },
             {
               "id": "tepuk tangan",
@@ -1275,85 +1508,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-191-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hakushu"],
-          "jp": "拍手",
-          "choices": [
-            {
-              "id": "tepuk tangan",
-              "en": "applause"
-            },
-            {
-              "id": "tata warna",
-              "en": "color, hue"
-            },
-            {
-              "id": "menerima penghargaan",
-              "en": "winning an award"
-            }
-          ],
-          "answer": 0,
-          "key": "two-194-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kankou-book"],
-          "meaning": {
-            "id": "liputan wawancara",
-            "en": "news gathering"
-          },
-          "choices": ["しゅざい", "色彩", "宴会"],
-          "answer": 0,
-          "key": "two-195-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["enkai"],
-          "jp": "宴会",
-          "choices": [
-            {
-              "id": "jamuan pesta",
-              "en": "banquet"
-            },
-            {
-              "id": "tata warna",
-              "en": "color, hue"
-            },
-            {
-              "id": "liputan wawancara",
-              "en": "news gathering"
-            }
-          ],
-          "answer": 0,
-          "key": "two-196-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["madoguchi"],
-          "jp": "窓口",
-          "choices": [
-            {
-              "id": "loket layanan",
-              "en": "service counter"
-            },
-            {
-              "id": "tata warna",
-              "en": "color, hue"
-            },
-            {
-              "id": "tepuk tangan",
-              "en": "applause"
-            }
-          ],
-          "answer": 0,
-          "key": "two-199-l03"
+          "key": "two-186-l02"
         }
       ],
       "sessions": [
@@ -1372,11 +1527,11 @@
               "examples": [
                 {
                   "pattern": "kagiri-dewa",
-                  "words": ["self", "shitteiru", "kaisai", "seikou"],
-                  "jp": "私が知っているかぎりでは、開催はせいこうでした",
+                  "words": ["self", "shitteiru", "matsuri", "kaisai", "seikou"],
+                  "jp": "私が知っているかぎりでは、祭りの開催はせいこうでした",
                   "meaning": {
-                    "id": "Sejauh yang saya tahu, acaranya berlangsung sukses.",
-                    "en": "As far as I know, the event was a success."
+                    "id": "Sejauh yang saya tahu, festivalnya berlangsung sukses.",
+                    "en": "As far as I know, the festival was a success."
                   }
                 },
                 {
@@ -1396,52 +1551,57 @@
             }
           ],
           "exercises": [
-            "two-117-l03",
-            "two-119-l02",
-            "two-122-l05",
-            "two-121-l02",
+            "two-112-l03",
+            "two-114-l02",
+            "two-117-l05",
+            "two-116-l02",
             "s2-write-1",
-            "two-120-l04",
-            "two-128-l03",
+            "two-115-l04",
+            "two-123-l03",
+            "two-118-l06",
             "s2-write-2",
-            "two-129-l02",
-            "two-127-l06"
+            "two-124-l02",
+            "two-122-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["shikisai"]
+              "words": ["shikisai", "kanpai", "gyouji"]
             }
           ],
           "exercises": [
-            "two-145-l03",
+            "two-140-l03",
+            "two-141-l02",
+            "two-142-l03",
             "s2-match-1",
-            "two-159-l04",
-            "two-146-l06",
             "s2-write-3",
-            "two-147-l06j",
-            "two-163-l04",
-            "two-148-l06",
-            "two-165-l04",
-            "two-150-l06"
+            "two-144-l06",
+            "two-143-l04",
+            "two-145-l06j",
+            "two-157-l04",
+            "two-146-l06"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["seien", "kangeikai"]
+            }
+          ],
           "exercises": [
-            "two-175-l06",
-            "two-187-l05",
-            "two-176-l06j",
-            "two-189-l03",
-            "two-177-l06",
-            "two-190-l04",
-            "two-178-l06j",
-            "two-191-l02",
-            "two-194-l03",
-            "two-195-l04",
-            "two-196-l02",
-            "two-199-l03"
+            "two-166-l03",
+            "two-168-l02",
+            "two-182-l05",
+            "two-185-l04",
+            "two-170-l06",
+            "two-184-l03",
+            "two-171-l06",
+            "two-167-l04",
+            "two-172-l06",
+            "two-169-l04",
+            "two-173-l06",
+            "two-186-l02"
           ]
         }
       ]
@@ -1510,12 +1670,14 @@
           "kind": "write",
           "target": "kagiri-da",
           "prompt": {
-            "id": "Katakan: acara terselenggara sukses, sungguh luar biasa haru.",
-            "en": "Say: with the event succeeding, I'm deeply moved."
+            "id": "Katakan: Festival terselenggara sukses, sungguh amat menggembirakan.",
+            "en": "Say: with the festival succeeding, it is joyful beyond words."
           },
-          "accept": ["^(?:かいさい|開催)が(?:せいこう|成功)して(?:かんどう|感動)するかぎりです$"],
-          "example": "開催がせいこうして、感動するかぎりです",
-          "words": ["kaisai", "seikou", "kandou"]
+          "accept": [
+            "^(?:まつり|祭り)の(?:かいさい|開催)が(?:せいこう|成功)してよろこばしいかぎりです$"
+          ],
+          "example": "祭りの開催がせいこうして、よろこばしいかぎりです",
+          "words": ["matsuri", "kaisai", "seikou"]
         },
         {
           "key": "s3-write-b",
@@ -1537,58 +1699,36 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shikisai"],
-          "jp": "色彩",
+          "words": ["enkai"],
+          "jp": "宴会",
           "choices": [
             {
-              "id": "tata warna",
-              "en": "color, hue"
+              "id": "jamuan pesta",
+              "en": "banquet"
+            },
+            {
+              "id": "pesta penyambutan",
+              "en": "welcome party"
             },
             {
               "id": "tepuk tangan",
               "en": "applause"
-            },
-            {
-              "id": "liputan wawancara",
-              "en": "news gathering"
             }
           ],
           "answer": 0,
-          "key": "three-233-l02"
+          "key": "three-216-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["madoguchi"],
+          "words": ["kanpai"],
           "meaning": {
-            "id": "loket layanan",
-            "en": "service counter"
+            "id": "bersulang",
+            "en": "toast, cheers"
           },
-          "choices": ["窓口", "色彩", "拍手"],
+          "choices": ["かんぱい", "歓迎会", "声援"],
           "answer": 0,
-          "key": "three-248-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["keigo", "word-n", "teinei", "speak-v"],
-          "trains": "ni-seyo",
-          "meaning": {
-            "id": "Baik bahasa hormat maupun biasa, bicaralah sopan.",
-            "en": "Honorifics or plain speech, one should speak politely."
-          },
-          "tokens": [
-            "敬語",
-            "にせよふつうの",
-            "言葉",
-            "にせよ、",
-            "ていねい",
-            "に",
-            "話す",
-            "べきです"
-          ],
-          "distractors": ["拍手"],
-          "key": "three-231-l06"
+          "key": "three-231-l04"
         },
         {
           "kind": "drill",
@@ -1601,33 +1741,55 @@
           },
           "tokens": ["報道", "によると、", "てんらんかい", "は", "せいこう", "したとのことです"],
           "distractors": ["歓迎"],
-          "key": "three-234-l06"
+          "key": "three-214-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["okyakusama", "sekkyaku", "practice-n", "every-day"],
+          "trains": "to-areba",
+          "meaning": {
+            "id": "Kalau demi pelanggan, saya latihan melayani setiap hari.",
+            "en": "If it is for customers, I practice serving every day."
+          },
+          "tokens": [
+            "お客様",
+            "のためとあれば、",
+            "接客",
+            "の",
+            "れんしゅう",
+            "を",
+            "毎日",
+            "します"
+          ],
+          "distractors": ["しきてん"],
+          "key": "three-217-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["seijitsu"],
+          "words": ["keiji"],
           "meaning": {
-            "id": "tulus, jujur",
-            "en": "sincere"
+            "id": "pengumuman (tempel)",
+            "en": "notice, bulletin"
           },
-          "choices": ["せいじつ", "色彩", "歓迎"],
+          "choices": ["掲示", "歓迎会", "行事"],
           "answer": 0,
-          "key": "three-264-l04"
+          "key": "three-247-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["wadai"],
-          "jp": "話題",
+          "words": ["shikisai"],
+          "jp": "色彩",
           "choices": [
-            {
-              "id": "topik pembicaraan",
-              "en": "topic of talk"
-            },
             {
               "id": "tata warna",
               "en": "color, hue"
+            },
+            {
+              "id": "pesta penyambutan",
+              "en": "welcome party"
             },
             {
               "id": "jamuan pesta",
@@ -1635,95 +1797,32 @@
             }
           ],
           "answer": 0,
-          "key": "three-286-l02"
+          "key": "three-269-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["company", "sekkyaku", "do-v", "keigo", "hitsuyou"],
-          "trains": "to-shitara",
+          "words": ["safe-na", "hours-time", "kakunin"],
+          "trains": "to-areba",
           "meaning": {
-            "id": "Andaikan melayani tamu di kantor, perlu bahasa hormat.",
-            "en": "Supposing you serve guests at work, use honorifics."
+            "id": "Kalau demi keselamatan, meski makan waktu saya akan periksa.",
+            "en": "If it is for safety, I check even if it takes time."
           },
-          "tokens": [
-            "会社",
-            "で",
-            "接客",
-            "を",
-            "する",
-            "としたら、",
-            "敬語",
-            "が",
-            "必要",
-            "です"
-          ],
-          "distractors": ["宴会"],
-          "key": "three-251-l06"
+          "tokens": ["安全", "のためとあれば、", "時間", "をかけても", "確認", "します"],
+          "distractors": ["しきてん"],
+          "key": "three-234-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ryoushuusho"],
+          "words": ["midashi"],
           "meaning": {
-            "id": "kuitansi",
-            "en": "receipt"
+            "id": "tajuk berita, judul",
+            "en": "headline"
           },
-          "choices": ["領収書", "色彩", "歓迎"],
+          "choices": ["見出し", "歓迎会", "拍手"],
           "answer": 0,
-          "key": "three-266-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kankou-book", "owatta", "houdou", "car"],
-          "trains": "to-mieru",
-          "jp": "しゅざいが終わったとみえて、報道の車がかえりました",
-          "meaning": {
-            "id": "Tampaknya liputan usai, mobil berita sudah pulang.",
-            "en": "Seems the interview ended; the news van left."
-          },
-          "decoys": [
-            {
-              "id": "merayakan",
-              "en": "to celebrate"
-            }
-          ],
-          "key": "three-252-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kangei"],
-          "jp": "歓迎",
-          "choices": ["歓迎", "色彩", "しゅざい"],
-          "answer": 0,
-          "key": "three-287-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["taiguu", "shain", "doryoku"],
-          "trains": "to-shitara",
-          "meaning": {
-            "id": "Andaikan fasilitas membaik, semangat staf pun naik.",
-            "en": "Supposing benefits improve, staff effort rises too."
-          },
-          "tokens": ["待遇", "がよくなるとしたら、", "社員", "の", "努力", "もふえます"],
-          "distractors": ["宴会"],
-          "key": "three-253-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shinkan"],
-          "meaning": {
-            "id": "buku terbitan baru",
-            "en": "new publication"
-          },
-          "choices": ["新刊", "色彩", "受賞"],
-          "answer": 0,
-          "key": "three-268-l04"
+          "key": "three-249-l04"
         },
         {
           "kind": "drill",
@@ -1736,100 +1835,89 @@
           },
           "tokens": ["問い合わせ", "が", "多い", "とすると、", "対応", "の", "人", "がたりません"],
           "distractors": ["開催"],
-          "key": "three-254-l06"
+          "key": "three-235-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["seijitsu"],
-          "jp": "せいじつ",
-          "choices": [
-            {
-              "id": "tulus, jujur",
-              "en": "sincere"
-            },
-            {
-              "id": "tata warna",
-              "en": "color, hue"
-            },
-            {
-              "id": "penyambutan",
-              "en": "welcome"
-            }
-          ],
+          "type": "L02",
+          "words": ["kangei"],
+          "jp": "歓迎",
+          "choices": ["歓迎", "歓迎会", "拍手"],
           "answer": 0,
-          "key": "three-284-l03"
+          "key": "three-270-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shouchi", "tomorrow", "keikaku", "begin-masu"],
+          "words": ["company", "shouchi", "tomorrow", "keikaku", "begin-masu"],
           "trains": "to-suru-to",
           "meaning": {
-            "id": "Kalau benar disetujui, rencana dimulai besok.",
-            "en": "Assuming it was agreed, the plan starts tomorrow."
-          },
-          "tokens": ["承知", "したとすると、", "明日", "から", "計画", "が", "始まります"],
-          "distractors": ["歓迎"],
-          "alternatives": [["承知", "したとすると、", "計画", "が", "明日", "から", "始まります"]],
-          "key": "three-289-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ryoushuusho"],
-          "jp": "領収書",
-          "choices": [
-            {
-              "id": "kuitansi",
-              "en": "receipt"
-            },
-            {
-              "id": "tata warna",
-              "en": "color, hue"
-            },
-            {
-              "id": "penyambutan",
-              "en": "welcome"
-            }
-          ],
-          "answer": 0,
-          "key": "three-302-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["okyakusama", "ukagau-v", "teinei", "keigo", "use-masu"],
-          "trains": "to-shitara",
-          "meaning": {
-            "id": "Andaikan bertanya pada tamu, saya pakai bahasa hormat.",
-            "en": "Supposing I ask a guest, I use polite honorifics."
+            "id": "Kalau benar perusahaan setuju, rencana dimulai besok.",
+            "en": "Assuming the company agreed, the plan starts tomorrow."
           },
           "tokens": [
-            "お客様",
-            "に",
-            "伺う",
-            "としたら、",
-            "ていねい",
-            "な",
-            "敬語",
-            "を",
-            "使います"
+            "会社",
+            "が",
+            "承知",
+            "したとすると、",
+            "明日",
+            "から",
+            "計画",
+            "が",
+            "始まります"
           ],
-          "distractors": ["祝う"],
-          "key": "three-290-l06"
+          "distractors": ["ひょうしょう"],
+          "alternatives": [
+            ["会社", "が", "承知", "したとすると、", "計画", "が", "明日", "から", "始まります"]
+          ],
+          "key": "three-236-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["keisai"],
+          "words": ["genkou"],
           "meaning": {
-            "id": "pemuatan artikel",
-            "en": "publication"
+            "id": "naskah berita",
+            "en": "manuscript, draft"
           },
-          "choices": ["掲載", "色彩", "歓迎"],
+          "choices": ["げんこう", "歓迎会", "拍手"],
           "answer": 0,
-          "key": "three-303-l04"
+          "key": "three-251-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["company", "keigo", "benkyou"],
+          "trains": "to-areba",
+          "meaning": {
+            "id": "Kalau demi perusahaan, bahasa hormat pun saya pelajari sungguh-sungguh.",
+            "en": "If it is for the company, I will study honorifics hard too."
+          },
+          "tokens": ["会社", "のためとあれば、", "敬語", "もいっしょうけんめい", "勉強", "します"],
+          "distractors": ["ひょうしょう"],
+          "key": "three-237-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hakushu"],
+          "jp": "拍手",
+          "choices": [
+            {
+              "id": "tepuk tangan",
+              "en": "applause"
+            },
+            {
+              "id": "pesta penyambutan",
+              "en": "welcome party"
+            },
+            {
+              "id": "bersulang",
+              "en": "toast, cheers"
+            }
+          ],
+          "answer": 0,
+          "key": "three-267-l03"
         },
         {
           "kind": "drill",
@@ -1841,30 +1929,30 @@
             "en": "If the fee amount is wrong, you should go there."
           },
           "tokens": ["料金", "の", "金額", "がちがうとすると、", "会社", "へ", "行く", "べきです"],
-          "distractors": ["拍手"],
-          "key": "three-291-l06"
+          "distractors": ["ひょうしょう"],
+          "key": "three-272-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["kankou-book"],
-          "jp": "しゅざい",
+          "type": "L03",
+          "words": ["kanpai"],
+          "jp": "かんぱい",
           "choices": [
             {
-              "id": "liputan wawancara",
-              "en": "news gathering"
+              "id": "bersulang",
+              "en": "toast, cheers"
             },
             {
-              "id": "tata warna",
-              "en": "color, hue"
+              "id": "pesta penyambutan",
+              "en": "welcome party"
             },
             {
-              "id": "jamuan pesta",
-              "en": "banquet"
+              "id": "sorak penyemangat",
+              "en": "cheering"
             }
           ],
           "answer": 0,
-          "key": "three-304-l02"
+          "key": "three-285-l03"
         },
         {
           "kind": "drill",
@@ -1877,55 +1965,57 @@
           },
           "tokens": ["交通網", "の", "せいこう", "は、", "地域", "の", "協力", "にほかなりません"],
           "distractors": ["歓迎"],
-          "key": "three-292-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shinkan"],
-          "jp": "新刊",
-          "choices": [
-            {
-              "id": "buku terbitan baru",
-              "en": "new publication"
-            },
-            {
-              "id": "tata warna",
-              "en": "color, hue"
-            },
-            {
-              "id": "menerima penghargaan",
-              "en": "winning an award"
-            }
-          ],
-          "answer": 0,
-          "key": "three-306-l03"
+          "key": "three-273-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kiji"],
+          "words": ["koudoku"],
           "meaning": {
-            "id": "artikel berita",
-            "en": "article"
+            "id": "berlangganan bacaan",
+            "en": "subscription"
           },
-          "choices": ["記事", "色彩", "宴会"],
+          "choices": ["こうどく", "歓迎会", "拍手"],
           "answer": 0,
-          "key": "three-307-l04"
+          "key": "three-286-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kinkou", "seichou", "rosen", "kakudai", "kekka"],
+          "trains": "ni-hoka-naranai",
+          "meaning": {
+            "id": "Tumbuhnya pinggiran tak lain hasil perluasan jalur kereta.",
+            "en": "Suburban growth is none other than the result of rail expansion."
+          },
+          "tokens": [
+            "近郊",
+            "の",
+            "成長",
+            "は、",
+            "路線",
+            "の",
+            "拡大",
+            "の",
+            "けっか",
+            "にほかなりません"
+          ],
+          "distractors": ["開催"],
+          "key": "three-274-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["madoguchi"],
-          "jp": "窓口",
+          "words": ["gyouji"],
+          "jp": "行事",
           "choices": [
             {
-              "id": "loket layanan",
-              "en": "service counter"
+              "id": "acara rutin",
+              "en": "annual event, function"
             },
             {
-              "id": "tata warna",
-              "en": "color, hue"
+              "id": "pesta penyambutan",
+              "en": "welcome party"
             },
             {
               "id": "tepuk tangan",
@@ -1933,41 +2023,110 @@
             }
           ],
           "answer": 0,
-          "key": "three-308-l02"
+          "key": "three-287-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kankyou", "mondai", "shutoken"],
+          "trains": "ni-kagitta-koto-dewa-nai",
+          "meaning": {
+            "id": "Masalah lingkungan bukan cuma di ibu kota saja.",
+            "en": "Eco issues are not limited to the capital region."
+          },
+          "tokens": ["環境", "の", "問題", "は", "首都圏", "にかぎったことではありません"],
+          "distractors": ["しきてん"],
+          "key": "three-275-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["keisai"],
-          "jp": "掲載",
+          "words": ["kangeikai"],
+          "jp": "歓迎会",
           "choices": [
             {
-              "id": "pemuatan artikel",
-              "en": "publication"
+              "id": "pesta penyambutan",
+              "en": "welcome party"
             },
             {
-              "id": "tata warna",
-              "en": "color, hue"
+              "id": "sorak penyemangat",
+              "en": "cheering"
             },
             {
-              "id": "penyambutan",
-              "en": "welcome"
+              "id": "tepuk tangan",
+              "en": "applause"
             }
           ],
           "answer": 0,
-          "key": "three-310-l03"
+          "key": "three-289-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["houdou"],
+          "words": ["senden"],
           "meaning": {
-            "id": "peliputan berita",
-            "en": "news coverage"
+            "id": "promosi, iklan",
+            "en": "publicity"
           },
-          "choices": ["報道", "色彩", "拍手"],
+          "choices": ["宣伝", "歓迎会", "声援"],
           "answer": 0,
-          "key": "three-311-l04"
+          "key": "three-290-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["seien"],
+          "jp": "声援",
+          "choices": [
+            {
+              "id": "sorak penyemangat",
+              "en": "cheering"
+            },
+            {
+              "id": "pesta penyambutan",
+              "en": "welcome party"
+            },
+            {
+              "id": "acara rutin",
+              "en": "annual event, function"
+            }
+          ],
+          "answer": 0,
+          "key": "three-291-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["genkou"],
+          "jp": "げんこう",
+          "choices": [
+            {
+              "id": "naskah berita",
+              "en": "manuscript, draft"
+            },
+            {
+              "id": "pesta penyambutan",
+              "en": "welcome party"
+            },
+            {
+              "id": "tepuk tangan",
+              "en": "applause"
+            }
+          ],
+          "answer": 0,
+          "key": "three-293-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["wadai"],
+          "meaning": {
+            "id": "topik pembicaraan",
+            "en": "topic of talk"
+          },
+          "choices": ["話題", "歓迎会", "行事"],
+          "answer": 0,
+          "key": "three-294-l04"
         }
       ],
       "sessions": [
@@ -1986,14 +2145,14 @@
           "exercises": [
             "s3-carrier-祝",
             "s3-match-1",
-            "three-233-l02",
-            "three-248-l04",
+            "three-216-l02",
+            "three-231-l04",
             "s3-write-a",
             "s3-carrier-催",
-            "three-231-l06",
+            "three-214-l06",
             "s3-carrier-宴",
             "s3-write-b",
-            "three-234-l06"
+            "three-217-l06"
           ]
         },
         {
@@ -2007,34 +2166,34 @@
           ],
           "exercises": [
             "s3-carrier-拍",
-            "three-264-l04",
-            "three-286-l02",
+            "three-247-l04",
+            "three-269-l02",
             "s3-carrier-彩",
-            "three-251-l06",
-            "three-266-l04",
-            "three-252-l06j",
-            "three-287-l02j",
-            "three-253-l06",
-            "three-268-l04",
-            "three-254-l06",
-            "three-284-l03"
+            "three-234-l06",
+            "three-249-l04",
+            "three-235-l06",
+            "three-270-l02j",
+            "three-236-l06",
+            "three-251-l04",
+            "three-237-l06",
+            "three-267-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-289-l06",
-            "three-302-l03",
-            "three-290-l06",
-            "three-303-l04",
-            "three-291-l06",
-            "three-304-l02",
-            "three-292-l06",
-            "three-306-l03",
-            "three-307-l04",
-            "three-308-l02",
-            "three-310-l03",
-            "three-311-l04"
+            "three-272-l06",
+            "three-285-l03",
+            "three-273-l06",
+            "three-286-l04",
+            "three-274-l06",
+            "three-287-l02",
+            "three-275-l06",
+            "three-289-l03",
+            "three-290-l04",
+            "three-291-l02",
+            "three-293-l03",
+            "three-294-l04"
           ]
         }
       ]
@@ -2066,28 +2225,28 @@
           "kind": "write",
           "target": "kagiri-dewa",
           "prompt": {
-            "id": "Katakan: sejauh yang saya tahu, acaranya berlangsung sukses.",
-            "en": "Say: as far as I know, the event was a success."
+            "id": "Katakan: sejauh yang saya tahu, festivalnya berlangsung sukses.",
+            "en": "Say: as far as I know, the festival was a success."
           },
           "accept": [
-            "^(?:わたし|ぼく|僕|私)が(?:しっている|知っている)かぎりでは(?:かいさい|開催)は(?:せいこう|成功)でした$"
+            "^(?:わたし|ぼく|僕|私)が(?:しっている|知っている)かぎりでは(?:まつり|祭り)の(?:かいさい|開催)は(?:せいこう|成功)でした$"
           ],
-          "example": "私が知っているかぎりでは、開催はせいこうでした",
-          "words": ["self", "shitteiru", "kaisai", "seikou"]
+          "example": "私が知っているかぎりでは、祭りの開催はせいこうでした",
+          "words": ["self", "shitteiru", "matsuri", "kaisai", "seikou"]
         },
         {
           "key": "s4-write-a2",
           "kind": "write",
           "target": "kagiri-da",
           "prompt": {
-            "id": "Katakan: penyambutan Yokohama sungguh amat membahagiakan.",
-            "en": "Say: Yokohama's warm welcome is truly joyful indeed."
+            "id": "Katakan: penyambutan hangat Yokohama sungguh amat saya syukuri.",
+            "en": "Say: Yokohama's warm welcome leaves me deeply grateful."
           },
           "accept": [
-            "^(?:よこはま|横浜)の(?:かんげい|歓迎)は(?:こころ|心)から(?:うれしい|嬉しい)かぎりです$"
+            "^(?:よこはま|横浜)のあたたかい(?:かんげい|歓迎)は(?:こころ|心)からありがたいかぎりです$"
           ],
-          "example": "横浜の歓迎は、心からうれしいかぎりです",
-          "words": ["yokohama", "kangei", "kokoro", "ureshii"]
+          "example": "横浜のあたたかい歓迎は、心からありがたいかぎりです",
+          "words": ["yokohama", "kangei", "kokoro"]
         },
         {
           "key": "s4-write-b2",
@@ -2106,111 +2265,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["enkai", "hakushu", "shikisai"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kinkou", "seichou", "rosen", "kakudai"],
-          "trains": "ni-hoka-naranai",
-          "meaning": {
-            "id": "Tumbuhnya pinggiran tak lain karena jalur meluas.",
-            "en": "Suburban growth is simply due to rail expansion."
-          },
-          "tokens": ["近郊", "の", "成長", "は、", "路線", "の", "拡大", "にほかなりません"],
-          "distractors": ["宴会"],
-          "key": "four-345-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["seijitsu"],
-          "jp": "せいじつ",
-          "choices": [
-            {
-              "id": "tulus, jujur",
-              "en": "sincere"
-            },
-            {
-              "id": "tata warna",
-              "en": "color, hue"
-            },
-            {
-              "id": "penyambutan",
-              "en": "welcome"
-            }
-          ],
-          "answer": 0,
-          "key": "four-347-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sekkyaku"],
-          "meaning": {
-            "id": "pelayanan tamu",
-            "en": "customer service"
-          },
-          "choices": ["接客", "色彩", "開催"],
-          "answer": 0,
-          "key": "four-365-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kankyou", "mondai", "shutoken"],
-          "trains": "ni-kagitta-koto-dewa-nai",
-          "meaning": {
-            "id": "Masalah lingkungan bukan cuma di ibu kota saja.",
-            "en": "Eco issues are not limited to the capital region."
-          },
-          "tokens": ["環境", "の", "問題", "は", "首都圏", "にかぎったことではありません"],
-          "distractors": ["宴会"],
-          "key": "four-348-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ryoushuusho"],
-          "jp": "領収書",
-          "choices": [
-            {
-              "id": "kuitansi",
-              "en": "receipt"
-            },
-            {
-              "id": "tata warna",
-              "en": "color, hue"
-            },
-            {
-              "id": "penyambutan",
-              "en": "welcome"
-            }
-          ],
-          "answer": 0,
-          "key": "four-350-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kiji"],
-          "jp": "記事",
-          "choices": [
-            {
-              "id": "artikel berita",
-              "en": "article"
-            },
-            {
-              "id": "tata warna",
-              "en": "color, hue"
-            },
-            {
-              "id": "jamuan pesta",
-              "en": "banquet"
-            }
-          ],
-          "answer": 0,
-          "key": "four-346-l03"
+          "words": ["gyouji", "seien", "kangeikai"]
         },
         {
           "kind": "drill",
@@ -2223,33 +2278,21 @@
           },
           "tokens": ["電車", "のおくれは", "特急", "にかぎったことではありません"],
           "distractors": ["受賞"],
-          "key": "four-368-l06"
+          "key": "four-324-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["taiguu"],
-          "meaning": {
-            "id": "perlakuan, fasilitas kerja",
-            "en": "treatment, benefits"
-          },
-          "choices": ["待遇", "色彩", "拍手"],
-          "answer": 0,
-          "key": "four-369-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["houdou"],
-          "jp": "報道",
+          "type": "L02",
+          "words": ["midashi"],
+          "jp": "見出し",
           "choices": [
             {
-              "id": "peliputan berita",
-              "en": "news coverage"
+              "id": "tajuk berita, judul",
+              "en": "headline"
             },
             {
-              "id": "tata warna",
-              "en": "color, hue"
+              "id": "pesta penyambutan",
+              "en": "welcome party"
             },
             {
               "id": "tepuk tangan",
@@ -2257,85 +2300,87 @@
             }
           ],
           "answer": 0,
-          "key": "four-391-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shinkan"],
-          "jp": "新刊",
-          "choices": [
-            {
-              "id": "buku terbitan baru",
-              "en": "new publication"
-            },
-            {
-              "id": "tata warna",
-              "en": "color, hue"
-            },
-            {
-              "id": "menerima penghargaan",
-              "en": "winning an award"
-            }
-          ],
-          "answer": 0,
-          "key": "four-393-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["safe-na", "drive-n", "every-day", "doryoku"],
-          "trains": "ni-hoka-naranai",
-          "meaning": {
-            "id": "Operasi aman tak lain hasil usaha tiap hari.",
-            "en": "Safe driving is none other than daily effort."
-          },
-          "tokens": ["安全", "な", "運転", "は、", "毎日", "の", "努力", "にほかなりません"],
-          "distractors": ["歓迎"],
-          "key": "four-370-l06"
+          "key": "four-326-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["keigo"],
+          "words": ["kankou-book"],
           "meaning": {
-            "id": "bahasa hormat",
-            "en": "honorific language"
+            "id": "liputan wawancara",
+            "en": "news gathering"
           },
-          "choices": ["敬語", "色彩", "開催"],
+          "choices": ["しゅざい", "歓迎会", "行事"],
           "answer": 0,
-          "key": "four-371-l04"
+          "key": "four-344-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["safe-na", "drive-n", "every-day", "doryoku", "kekka"],
+          "trains": "ni-hoka-naranai",
+          "meaning": {
+            "id": "Mengemudi dengan aman tak lain hasil usaha tiap hari.",
+            "en": "Safe driving is none other than the result of daily effort."
+          },
+          "tokens": [
+            "安全",
+            "な",
+            "運転",
+            "は、",
+            "毎日",
+            "の",
+            "努力",
+            "の",
+            "けっか",
+            "にほかなりません"
+          ],
+          "distractors": ["祝う"],
+          "key": "four-327-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["jushou"],
-          "jp": "受賞",
-          "choices": ["受賞", "色彩", "歓迎"],
+          "words": ["genkou"],
+          "jp": "げんこう",
+          "choices": [
+            {
+              "id": "naskah berita",
+              "en": "manuscript, draft"
+            },
+            {
+              "id": "pesta penyambutan",
+              "en": "welcome party"
+            },
+            {
+              "id": "tepuk tangan",
+              "en": "applause"
+            }
+          ],
           "answer": 0,
-          "key": "four-394-l02j"
+          "key": "four-329-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sekkyaku"],
-          "jp": "接客",
+          "words": ["koudoku"],
+          "jp": "こうどく",
           "choices": [
             {
-              "id": "pelayanan tamu",
-              "en": "customer service"
+              "id": "berlangganan bacaan",
+              "en": "subscription"
             },
             {
-              "id": "tata warna",
-              "en": "color, hue"
+              "id": "pesta penyambutan",
+              "en": "welcome party"
             },
             {
-              "id": "penyelenggaraan acara",
-              "en": "holding an event"
+              "id": "tepuk tangan",
+              "en": "applause"
             }
           ],
           "answer": 0,
-          "key": "four-396-l03"
+          "key": "four-325-l03"
         },
         {
           "kind": "drill",
@@ -2348,55 +2393,55 @@
           },
           "tokens": ["人口", "の", "問題", "は", "郡", "にかぎったことではありません"],
           "distractors": ["開催"],
-          "key": "four-372-l06"
+          "key": "four-347-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["taiou"],
+          "words": ["tokushuu"],
           "meaning": {
-            "id": "penanganan, respons",
-            "en": "response, handling"
+            "id": "liputan khusus",
+            "en": "special feature"
           },
-          "choices": ["対応", "色彩", "歓迎"],
+          "choices": ["特集", "歓迎会", "色彩"],
           "answer": 0,
-          "key": "four-373-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["keisai"],
-          "jp": "掲載",
-          "choices": [
-            {
-              "id": "pemuatan artikel",
-              "en": "publication"
-            },
-            {
-              "id": "tata warna",
-              "en": "color, hue"
-            },
-            {
-              "id": "penyambutan",
-              "en": "welcome"
-            }
-          ],
-          "answer": 0,
-          "key": "four-398-l02"
+          "key": "four-348-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["taiguu"],
-          "jp": "待遇",
+          "words": ["senden"],
+          "jp": "宣伝",
           "choices": [
             {
-              "id": "perlakuan, fasilitas kerja",
-              "en": "treatment, benefits"
+              "id": "promosi, iklan",
+              "en": "publicity"
             },
             {
-              "id": "tata warna",
-              "en": "color, hue"
+              "id": "pesta penyambutan",
+              "en": "welcome party"
+            },
+            {
+              "id": "sorak penyemangat",
+              "en": "cheering"
+            }
+          ],
+          "answer": 0,
+          "key": "four-370-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["koudoku"],
+          "jp": "こうどく",
+          "choices": [
+            {
+              "id": "berlangganan bacaan",
+              "en": "subscription"
+            },
+            {
+              "id": "pesta penyambutan",
+              "en": "welcome party"
             },
             {
               "id": "tepuk tangan",
@@ -2404,7 +2449,142 @@
             }
           ],
           "answer": 0,
-          "key": "four-401-l03"
+          "key": "four-372-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "iken-n2", "company", "chiiki", "rieki"],
+          "trains": "nomi-narazu",
+          "meaning": {
+            "id": "Usulan ini menguntungkan kantor dan juga daerah.",
+            "en": "This proposal benefits the company and region too."
+          },
+          "tokens": [
+            "この",
+            "ていあん",
+            "は",
+            "会社",
+            "のみならず、",
+            "地域",
+            "にも",
+            "利益",
+            "があります"
+          ],
+          "distractors": ["しきてん"],
+          "key": "four-349-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["rensai"],
+          "meaning": {
+            "id": "rubrik berseri",
+            "en": "serialization"
+          },
+          "choices": ["連載", "歓迎会", "かんぱい"],
+          "answer": 0,
+          "key": "four-350-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["jushou"],
+          "jp": "受賞",
+          "choices": ["受賞", "歓迎会", "色彩"],
+          "answer": 0,
+          "key": "four-373-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["wadai"],
+          "jp": "話題",
+          "choices": [
+            {
+              "id": "topik pembicaraan",
+              "en": "topic of talk"
+            },
+            {
+              "id": "pesta penyambutan",
+              "en": "welcome party"
+            },
+            {
+              "id": "acara rutin",
+              "en": "annual event, function"
+            }
+          ],
+          "answer": 0,
+          "key": "four-375-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shoudaku", "shain", "okyakusama"],
+          "trains": "nomi-narazu",
+          "meaning": {
+            "id": "Persetujuan datang dari staf maupun pelanggan.",
+            "en": "Consent came not only from staff but customers too."
+          },
+          "tokens": ["承諾", "は", "社員", "のみならず、", "お客様", "からもえました"],
+          "distractors": ["受賞"],
+          "key": "four-351-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shuukanshi"],
+          "meaning": {
+            "id": "majalah mingguan",
+            "en": "weekly magazine"
+          },
+          "choices": ["週刊誌", "歓迎会", "かんぱい"],
+          "answer": 0,
+          "key": "four-352-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["senden"],
+          "jp": "宣伝",
+          "choices": [
+            {
+              "id": "promosi, iklan",
+              "en": "publicity"
+            },
+            {
+              "id": "pesta penyambutan",
+              "en": "welcome party"
+            },
+            {
+              "id": "sorak penyemangat",
+              "en": "cheering"
+            }
+          ],
+          "answer": 0,
+          "key": "four-377-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kankou-book"],
+          "jp": "しゅざい",
+          "choices": [
+            {
+              "id": "liputan wawancara",
+              "en": "news gathering"
+            },
+            {
+              "id": "pesta penyambutan",
+              "en": "welcome party"
+            },
+            {
+              "id": "acara rutin",
+              "en": "annual event, function"
+            }
+          ],
+          "answer": 0,
+          "key": "four-379-l03"
         }
       ],
       "sessions": [
@@ -2413,32 +2593,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-345-l06",
-            "four-347-l02",
+            "four-324-l06",
+            "four-326-l02",
             "s4-write-a",
-            "four-365-l04",
+            "four-344-l04",
             "s4-write-a2",
-            "four-348-l06",
-            "four-350-l02",
-            "four-346-l03",
+            "four-327-l06",
+            "four-329-l02",
+            "four-325-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-368-l06",
-            "four-369-l04",
-            "four-391-l03",
-            "four-393-l02",
-            "four-370-l06",
-            "four-371-l04",
-            "four-394-l02j",
-            "four-396-l03",
-            "four-372-l06",
-            "four-373-l04",
-            "four-398-l02",
-            "four-401-l03"
+            "four-347-l06",
+            "four-348-l04",
+            "four-370-l03",
+            "four-372-l02",
+            "four-349-l06",
+            "four-350-l04",
+            "four-373-l02j",
+            "four-375-l03",
+            "four-351-l06",
+            "four-352-l04",
+            "four-377-l02",
+            "four-379-l03"
           ]
         }
       ]
@@ -2456,14 +2636,14 @@
           "kind": "write",
           "target": "kagiri-da",
           "prompt": {
-            "id": "Katakan: penyambutan Yokohama sungguh amat membahagiakan.",
-            "en": "Say: Yokohama's warm welcome is truly joyful indeed."
+            "id": "Katakan: penyambutan hangat Yokohama sungguh amat saya syukuri.",
+            "en": "Say: Yokohama's warm welcome leaves me deeply grateful."
           },
           "accept": [
-            "^(?:よこはま|横浜)の(?:かんげい|歓迎)は(?:こころ|心)から(?:うれしい|嬉しい)かぎりです$"
+            "^(?:よこはま|横浜)のあたたかい(?:かんげい|歓迎)は(?:こころ|心)からありがたいかぎりです$"
           ],
-          "example": "横浜の歓迎は、心からうれしいかぎりです",
-          "words": ["yokohama", "kangei", "kokoro", "ureshii"]
+          "example": "横浜のあたたかい歓迎は、心からありがたいかぎりです",
+          "words": ["yokohama", "kangei", "kokoro"]
         },
         {
           "key": "palm-write-b",
@@ -2494,141 +2674,6 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "iken-n2", "company", "chiiki", "rieki"],
-          "trains": "nomi-narazu",
-          "meaning": {
-            "id": "Usulan ini menguntungkan kantor dan juga daerah.",
-            "en": "This proposal benefits the company and region too."
-          },
-          "tokens": [
-            "この",
-            "ていあん",
-            "は",
-            "会社",
-            "のみならず、",
-            "地域",
-            "にも",
-            "利益",
-            "があります"
-          ],
-          "distractors": ["宴会"],
-          "key": "palm-412-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["keigo"],
-          "jp": "敬語",
-          "choices": [
-            {
-              "id": "bahasa hormat",
-              "en": "honorific language"
-            },
-            {
-              "id": "tata warna",
-              "en": "color, hue"
-            },
-            {
-              "id": "penyelenggaraan acara",
-              "en": "holding an event"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-422-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shouchi"],
-          "meaning": {
-            "id": "maklum, siap dilaksanakan",
-            "en": "acknowledgment"
-          },
-          "choices": ["承知", "色彩", "宴会"],
-          "answer": 0,
-          "key": "palm-423-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kiji"],
-          "jp": "記事",
-          "choices": [
-            {
-              "id": "artikel berita",
-              "en": "article"
-            },
-            {
-              "id": "tata warna",
-              "en": "color, hue"
-            },
-            {
-              "id": "jamuan pesta",
-              "en": "banquet"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-424-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shoudaku", "shain", "okyakusama"],
-          "trains": "nomi-narazu",
-          "meaning": {
-            "id": "Persetujuan datang dari staf maupun pelanggan.",
-            "en": "Consent came not only from staff but customers too."
-          },
-          "tokens": ["承諾", "は", "社員", "のみならず、", "お客様", "からもえました"],
-          "distractors": ["受賞"],
-          "key": "palm-413-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kaisai"],
-          "jp": "開催",
-          "choices": ["開催", "色彩", "歓迎"],
-          "answer": 0,
-          "key": "palm-425-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["taiou"],
-          "jp": "対応",
-          "choices": [
-            {
-              "id": "penanganan, respons",
-              "en": "response, handling"
-            },
-            {
-              "id": "tata warna",
-              "en": "color, hue"
-            },
-            {
-              "id": "penyambutan",
-              "en": "welcome"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-427-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["toiawase"],
-          "meaning": {
-            "id": "pertanyaan layanan",
-            "en": "inquiry"
-          },
-          "choices": ["問い合わせ", "色彩", "開催"],
-          "answer": 0,
-          "key": "palm-428-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["yokohama", "shutoken", "rosen", "kakudai"],
           "trains": "wo-kawakiri-ni",
           "meaning": {
@@ -2636,8 +2681,141 @@
             "en": "Starting in Yokohama, capital rail lines expanded."
           },
           "tokens": ["横浜", "をかわきりに、", "首都圏", "の", "路線", "が", "拡大", "しました"],
-          "distractors": ["拍手"],
-          "key": "palm-414-l06"
+          "distractors": ["ひょうしょう"],
+          "key": "palm-391-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tokushuu"],
+          "jp": "特集",
+          "choices": [
+            {
+              "id": "liputan khusus",
+              "en": "special feature"
+            },
+            {
+              "id": "pesta penyambutan",
+              "en": "welcome party"
+            },
+            {
+              "id": "tata warna",
+              "en": "color, hue"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-401-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["madoguchi"],
+          "meaning": {
+            "id": "loket layanan",
+            "en": "service counter"
+          },
+          "choices": ["窓口", "歓迎会", "声援"],
+          "answer": 0,
+          "key": "palm-402-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["wadai"],
+          "jp": "話題",
+          "choices": [
+            {
+              "id": "topik pembicaraan",
+              "en": "topic of talk"
+            },
+            {
+              "id": "pesta penyambutan",
+              "en": "welcome party"
+            },
+            {
+              "id": "acara rutin",
+              "en": "annual event, function"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-403-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["wangan", "kidou", "new", "rosen"],
+          "trains": "wo-kawakiri-ni",
+          "meaning": {
+            "id": "Dimulai dari jalur teluk, rute baru bertambah satu per satu.",
+            "en": "Starting with the bay track, new rail lines increased one by one."
+          },
+          "tokens": [
+            "湾岸",
+            "の",
+            "軌道",
+            "をかわきりに、",
+            "新しい",
+            "路線",
+            "がつぎつぎとふえました"
+          ],
+          "distractors": ["ひょうしょう"],
+          "key": "palm-392-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kaisai"],
+          "jp": "開催",
+          "choices": ["開催", "歓迎会", "色彩"],
+          "answer": 0,
+          "key": "palm-404-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["rensai"],
+          "jp": "連載",
+          "choices": [
+            {
+              "id": "rubrik berseri",
+              "en": "serialization"
+            },
+            {
+              "id": "pesta penyambutan",
+              "en": "welcome party"
+            },
+            {
+              "id": "bersulang",
+              "en": "toast, cheers"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-405-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["seijitsu"],
+          "meaning": {
+            "id": "tulus, jujur",
+            "en": "sincere"
+          },
+          "choices": ["せいじつ", "歓迎会", "拍手"],
+          "answer": 0,
+          "key": "palm-406-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["touron", "yuzuru", "kokoro", "goui", "taisetsu"],
+          "trains": "nomi-narazu",
+          "meaning": {
+            "id": "Dalam debat, sikap mengalah dan sepakat penting.",
+            "en": "In debate, yielding and agreement both matter."
+          },
+          "tokens": ["討論", "では", "譲る", "心", "のみならず、", "合意", "も", "大切", "です"],
+          "distractors": ["受賞"],
+          "key": "palm-393-l06"
         }
       ],
       "sessions": [
@@ -2645,17 +2823,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-412-l06",
-            "palm-422-l03",
-            "palm-423-l04",
-            "palm-424-l02",
+            "palm-391-l06",
+            "palm-401-l03",
+            "palm-402-l04",
+            "palm-403-l02",
             "palm-write-b",
-            "palm-413-l06",
-            "palm-425-l02j",
-            "palm-427-l03",
+            "palm-392-l06",
+            "palm-404-l02j",
+            "palm-405-l03",
             "palm-write-b2",
-            "palm-428-l04",
-            "palm-414-l06"
+            "palm-406-l04",
+            "palm-393-l06"
           ]
         }
       ]
@@ -2673,12 +2851,14 @@
           "kind": "write",
           "target": "kagiri-da",
           "prompt": {
-            "id": "Katakan: acara terselenggara sukses, sungguh luar biasa haru.",
-            "en": "Say: with the event succeeding, I'm deeply moved."
+            "id": "Katakan: Festival terselenggara sukses, sungguh amat menggembirakan.",
+            "en": "Say: with the festival succeeding, it is joyful beyond words."
           },
-          "accept": ["^(?:かいさい|開催)が(?:せいこう|成功)して(?:かんどう|感動)するかぎりです$"],
-          "example": "開催がせいこうして、感動するかぎりです",
-          "words": ["kaisai", "seikou", "kandou"]
+          "accept": [
+            "^(?:まつり|祭り)の(?:かいさい|開催)が(?:せいこう|成功)してよろこばしいかぎりです$"
+          ],
+          "example": "祭りの開催がせいこうして、よろこばしいかぎりです",
+          "words": ["matsuri", "kaisai", "seikou"]
         },
         {
           "key": "rev-write-b",
@@ -2711,14 +2891,14 @@
           "kind": "write",
           "target": "kagiri-dewa",
           "prompt": {
-            "id": "Katakan: sejauh yang saya tahu, acaranya berlangsung sukses.",
-            "en": "Say: as far as I know, the event was a success."
+            "id": "Katakan: sejauh yang saya tahu, festivalnya berlangsung sukses.",
+            "en": "Say: as far as I know, the festival was a success."
           },
           "accept": [
-            "^(?:わたし|ぼく|僕|私)が(?:しっている|知っている)かぎりでは(?:かいさい|開催)は(?:せいこう|成功)でした$"
+            "^(?:わたし|ぼく|僕|私)が(?:しっている|知っている)かぎりでは(?:まつり|祭り)の(?:かいさい|開催)は(?:せいこう|成功)でした$"
           ],
-          "example": "私が知っているかぎりでは、開催はせいこうでした",
-          "words": ["self", "shitteiru", "kaisai", "seikou"]
+          "example": "私が知っているかぎりでは、祭りの開催はせいこうでした",
+          "words": ["self", "shitteiru", "matsuri", "kaisai", "seikou"]
         },
         {
           "key": "rev-match-1",
@@ -2728,148 +2908,128 @@
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["enkai", "hakushu", "shikisai"]
+          "words": ["shikiten", "hyoushou", "enkai", "hakushu"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["shikisai", "kanpai", "gyouji", "seien", "kangeikai"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kinkou"],
+          "words": ["ryoushuusho"],
           "meaning": {
-            "id": "pinggiran kota dekat",
-            "en": "suburbs"
+            "id": "kuitansi",
+            "en": "receipt"
           },
-          "choices": ["近郊", "色彩", "歓迎"],
+          "choices": ["領収書", "歓迎会", "拍手"],
           "answer": 0,
-          "key": "review-449-l04"
+          "key": "review-428-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["houdou"],
-          "jp": "報道",
+          "words": ["kankou-book"],
+          "jp": "しゅざい",
           "choices": [
             {
-              "id": "peliputan berita",
-              "en": "news coverage"
+              "id": "liputan wawancara",
+              "en": "news gathering"
             },
             {
-              "id": "tata warna",
-              "en": "color, hue"
+              "id": "pesta penyambutan",
+              "en": "welcome party"
             },
             {
-              "id": "tepuk tangan",
-              "en": "applause"
+              "id": "acara rutin",
+              "en": "annual event, function"
             }
           ],
           "answer": 0,
-          "key": "review-451-l02"
+          "key": "review-430-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["wangan", "kidou", "koutsuu-n2", "convenient", "naru-mashita"],
+          "words": ["shutoken", "kankyou", "shien", "begin-masu"],
           "trains": "wo-kawakiri-ni",
           "meaning": {
-            "id": "Dimulai dari jalur teluk, transportasi makin praktis.",
-            "en": "Starting with bay tracks, transit got convenient."
+            "id": "Dimulai dari ibu kota, dukungan lingkungan dimulai.",
+            "en": "Starting in the capital, eco support begins."
           },
-          "tokens": [
-            "湾岸",
-            "の",
-            "軌道",
-            "をかわきりに、",
-            "交通網",
-            "が",
-            "便利",
-            "に",
-            "なりました"
-          ],
-          "distractors": ["拍手"],
-          "alternatives": [
-            ["湾岸", "の", "軌道", "をかわきりに、", "便利", "に", "交通網", "が", "なりました"]
-          ],
-          "key": "review-456-l06"
+          "tokens": ["首都圏", "をかわきりに、", "環境", "の", "支援", "が", "始まります"],
+          "distractors": ["歓迎"],
+          "key": "review-435-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kuyakusho"],
+          "words": ["ojigi"],
           "meaning": {
-            "id": "kantor distrik",
-            "en": "ward office"
+            "id": "membungkuk hormat",
+            "en": "bow"
           },
-          "choices": ["区役所", "色彩", "開催"],
+          "choices": ["おじぎ", "歓迎会", "拍手"],
           "answer": 0,
-          "key": "review-453-l04"
+          "key": "review-432-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sekkyaku"],
-          "jp": "接客",
+          "words": ["tokushuu"],
+          "jp": "特集",
           "choices": [
             {
-              "id": "pelayanan tamu",
-              "en": "customer service"
+              "id": "liputan khusus",
+              "en": "special feature"
+            },
+            {
+              "id": "pesta penyambutan",
+              "en": "welcome party"
             },
             {
               "id": "tata warna",
               "en": "color, hue"
-            },
-            {
-              "id": "penyelenggaraan acara",
-              "en": "holding an event"
             }
           ],
           "answer": 0,
-          "key": "review-455-l02"
+          "key": "review-434-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["touron", "yuzuru", "kokoro", "goui", "taisetsu"],
-          "trains": "nomi-narazu",
+          "words": ["sonshitsu", "keikaku", "tekkai"],
+          "trains": "zaru-wo-enai",
           "meaning": {
-            "id": "Dalam debat, sikap mengalah dan sepakat penting.",
-            "en": "In debate, yielding and agreement both matter."
+            "id": "Kerugian terlalu besar, rencana terpaksa dicabut.",
+            "en": "With huge losses, we must withdraw the plan."
           },
-          "tokens": ["討論", "では", "譲る", "心", "のみならず、", "合意", "も", "大切", "です"],
+          "tokens": ["損失", "がおおきくて、", "計画", "を", "撤回", "せざるをえません"],
           "distractors": ["受賞"],
-          "key": "review-460-l06"
+          "key": "review-439-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shouchi"],
-          "jp": "承知",
+          "words": ["shuukanshi"],
+          "jp": "週刊誌",
           "choices": [
             {
-              "id": "maklum, siap dilaksanakan",
-              "en": "acknowledgment"
+              "id": "majalah mingguan",
+              "en": "weekly magazine"
             },
             {
-              "id": "tata warna",
-              "en": "color, hue"
+              "id": "pesta penyambutan",
+              "en": "welcome party"
             },
             {
-              "id": "jamuan pesta",
-              "en": "banquet"
+              "id": "bersulang",
+              "en": "toast, cheers"
             }
           ],
           "answer": 0,
-          "key": "review-450-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["gun-county"],
-          "meaning": {
-            "id": "kabupaten",
-            "en": "county"
-          },
-          "choices": ["郡", "色彩", "受賞"],
-          "answer": 0,
-          "key": "review-457-l04"
+          "key": "review-429-l03"
         }
       ],
       "sessions": [
@@ -2878,18 +3038,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-449-l04",
-            "review-451-l02",
-            "review-456-l06",
+            "review-428-l04",
+            "review-430-l02",
+            "review-435-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-453-l04",
-            "review-455-l02",
+            "review-432-l04",
+            "review-434-l02",
             "rev-write-a2",
-            "review-460-l06",
+            "review-439-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-450-l03",
-            "review-457-l04"
+            "review-429-l03"
           ]
         }
       ]

@@ -36,10 +36,28 @@
       "key": "kaikoku",
       "jp": "かいこく",
       "meaning": {
-        "id": "pembukaan pelabuhan",
-        "en": "opening of the port"
+        "id": "pembukaan negara",
+        "en": "opening of the country"
       },
       "spellings": ["開国"]
+    },
+    {
+      "key": "hatoba",
+      "jp": "はとば",
+      "meaning": {
+        "id": "dermaga",
+        "en": "wharf, pier"
+      },
+      "spellings": ["波止場"]
+    },
+    {
+      "key": "kyakusen",
+      "jp": "きゃくせん",
+      "meaning": {
+        "id": "kapal penumpang",
+        "en": "passenger ship"
+      },
+      "spellings": ["客船"]
     },
     {
       "key": "chuukagai",
@@ -58,6 +76,42 @@
         "en": "steamed meat bun"
       },
       "spellings": ["肉まん"]
+    },
+    {
+      "key": "choumiryou",
+      "jp": "ちょうみりょう",
+      "meaning": {
+        "id": "bumbu masak",
+        "en": "seasoning, condiment"
+      },
+      "spellings": ["調味料"]
+    },
+    {
+      "key": "koushinryou",
+      "jp": "こうしんりょう",
+      "meaning": {
+        "id": "rempah-rempah",
+        "en": "spices"
+      },
+      "spellings": ["香辛料"]
+    },
+    {
+      "key": "manpuku",
+      "jp": "まんぷく",
+      "meaning": {
+        "id": "kenyang",
+        "en": "full stomach"
+      },
+      "spellings": ["満腹"]
+    },
+    {
+      "key": "kuufuku",
+      "jp": "くうふく",
+      "meaning": {
+        "id": "lapar, perut kosong",
+        "en": "hunger, empty stomach"
+      },
+      "spellings": ["空腹"]
     }
   ],
   "carriers": [
@@ -117,35 +171,38 @@
       },
       "cards": [
         {
-          "words": ["nagameru", "toudai", "kaikoku"]
+          "words": ["toudai", "kaikoku"]
         },
         {
-          "words": ["minatomirai"]
+          "words": ["nagameru", "minatomirai", "hatoba"]
+        },
+        {
+          "words": ["kyakusen"]
         },
         {
           "pattern": "ni-sakidatte",
           "title": "Nにさきだって",
           "body": {
-            "id": "Pembukaan: 開国[にさきだって]\nRencana: 計画[にさきだって]",
-            "en": "Opening: 開国[にさきだって]\nPlan: 計画[にさきだって]"
+            "id": "Pembukaan negara: 開国[にさきだって]\nRencana: 計画[にさきだって]",
+            "en": "Opening of the country: 開国[にさきだって]\nPlan: 計画[にさきだって]"
           },
           "examples": [
             {
               "pattern": "ni-sakidatte",
-              "words": ["koukai", "toudai", "sea", "nagameru"],
-              "jp": "航海にさきだって、灯台と海を眺めることにしています",
+              "words": ["koukai", "toudai", "sea", "safe-na", "shirabemasu"],
+              "jp": "航海にさきだって、灯台や海の安全を調べます",
               "meaning": {
-                "id": "Menjelang pelayaran, saya memandang mercusuar.",
-                "en": "Prior to a voyage, I gaze at the lighthouse."
+                "id": "Menjelang pelayaran, saya memeriksa keselamatan mercusuar dan laut.",
+                "en": "Prior to the voyage, I check the safety of the lighthouse and sea."
               }
             },
             {
               "pattern": "ni-sakidatte",
-              "words": ["kaikoku", "wangan", "giron", "begin-masu"],
-              "jp": "開国にさきだって、湾岸で議論が始まります",
+              "words": ["kaikoku", "yokohama", "giron"],
+              "jp": "開国にさきだって、横浜で議論がはじまりました",
               "meaning": {
-                "id": "Menjelang buka pelabuhan, diskusi dimulai di teluk.",
-                "en": "Prior to opening the port, debate begins at the bay."
+                "id": "Menjelang pembukaan negara, diskusi dimulai di Yokohama.",
+                "en": "Prior to opening the country, debate began in Yokohama."
               }
             }
           ],
@@ -161,28 +218,28 @@
           "kind": "write",
           "target": "ni-sakidatte",
           "prompt": {
-            "id": "Katakan: menjelang pelayaran, saya memandang mercusuar.",
-            "en": "Say: prior to a voyage, I gaze at the lighthouse."
+            "id": "Katakan: menjelang pelayaran, saya memeriksa keselamatan mercusuar dan laut.",
+            "en": "Say: prior to the voyage, I check the safety of the lighthouse and sea."
           },
           "accept": [
-            "^(?:こうかい|航海)にさきだって(?:とうだい|灯台)と(?:うみ|海)を(?:ながめる|眺める)ことにしています$"
+            "^(?:こうかい|航海)にさきだって(?:とうだい|灯台)や(?:うみ|海)の(?:あんぜん|安全)を(?:しらべます|調べます)$"
           ],
-          "example": "航海にさきだって、灯台と海を眺めることにしています",
-          "words": ["koukai", "toudai", "sea", "nagameru"]
+          "example": "航海にさきだって、灯台や海の安全を調べます",
+          "words": ["koukai", "toudai", "sea", "safe-na", "shirabemasu"]
         },
         {
           "key": "s3-write-2",
           "kind": "write",
           "target": "ni-sakidatte",
           "prompt": {
-            "id": "Katakan: menjelang buka pelabuhan, diskusi dimulai di teluk.",
-            "en": "Say: prior to opening the port, debate begins at the bay."
+            "id": "Katakan: menjelang pembukaan negara, diskusi dimulai di Yokohama.",
+            "en": "Say: prior to opening the country, debate began in Yokohama."
           },
           "accept": [
-            "^(?:かいこく|開国)にさきだって(?:わんがん|湾岸)で(?:ぎろん|議論)が(?:はじまります|始まります)$"
+            "^(?:かいこく|開国)にさきだって(?:よこはま|横浜)で(?:ぎろん|議論)がはじまりました$"
           ],
-          "example": "開国にさきだって、湾岸で議論が始まります",
-          "words": ["kaikoku", "wangan", "giron", "begin-masu"]
+          "example": "開国にさきだって、横浜で議論がはじまりました",
+          "words": ["kaikoku", "yokohama", "giron"]
         },
         {
           "key": "s3-write-3",
@@ -201,33 +258,11 @@
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["nagameru", "toudai", "minatomirai", "kaikoku"]
+          "words": ["nagameru", "toudai", "minatomirai", "kaikoku", "hatoba", "kyakusen"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nagameru"],
-          "jp": "眺める",
-          "choices": [
-            {
-              "id": "memandang",
-              "en": "to gaze at"
-            },
-            {
-              "id": "membengkokkan",
-              "en": "to bend"
-            },
-            {
-              "id": "kembali",
-              "en": "to return, go back"
-            }
-          ],
-          "answer": 0,
-          "key": "one-01-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["toudai"],
           "jp": "灯台",
           "choices": [
@@ -236,12 +271,34 @@
               "en": "lighthouse"
             },
             {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
+              "id": "pembukaan negara",
+              "en": "opening of the country"
             },
             {
-              "id": "tepi teluk",
-              "en": "bayfront"
+              "id": "kapten kapal",
+              "en": "ship captain"
+            }
+          ],
+          "answer": 0,
+          "key": "one-01-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kaikoku"],
+          "jp": "開国",
+          "choices": [
+            {
+              "id": "pembukaan negara",
+              "en": "opening of the country"
+            },
+            {
+              "id": "mercusuar",
+              "en": "lighthouse"
+            },
+            {
+              "id": "kargo, muatan",
+              "en": "cargo, freight"
             }
           ],
           "answer": 0,
@@ -249,107 +306,20 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kaikoku"],
-          "jp": "開国",
-          "choices": [
-            {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
-            },
-            {
-              "id": "mercusuar",
-              "en": "lighthouse"
-            },
-            {
-              "id": "perdagangan",
-              "en": "trade"
-            }
-          ],
+          "type": "L04",
+          "words": ["yokohama"],
+          "meaning": {
+            "id": "Yokohama",
+            "en": "Yokohama"
+          },
+          "choices": ["横浜", "開国", "貨物"],
           "answer": 0,
-          "key": "one-05-l03"
+          "key": "one-05-l04"
         },
         {
-          "key": "one-07-l05",
+          "key": "one-06-l05",
           "kind": "match",
-          "words": ["nagameru", "toudai", "kaikoku"]
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nagameru"],
-          "meaning": {
-            "id": "memandang",
-            "en": "to gaze at"
-          },
-          "choices": ["眺める", "曲げる", "もどる"],
-          "answer": 0,
-          "key": "one-02-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["keiyaku", "naiyou", "kangaemasu"],
-          "trains": "ni-saishite",
-          "meaning": {
-            "id": "Pada saat kontrak, saya pikirkan isinya baik-baik.",
-            "en": "On signing the contract, I think it over carefully."
-          },
-          "tokens": ["契約", "にさいして、", "内容", "をよく", "考えます"],
-          "distractors": ["開国"],
-          "key": "one-08-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["boueki", "yokohama", "ookiku", "kawarimasu"],
-          "trains": "wo-keiki-ni",
-          "meaning": {
-            "id": "Berawal dari perdagangan, Yokohama berubah besar.",
-            "en": "With trade as a catalyst, Yokohama changes greatly."
-          },
-          "before": "貿易",
-          "after": "、横浜は大きく変わります",
-          "choices": ["をけいきに", "どころか", "ばかりに"],
-          "answer": 0,
-          "key": "one-14-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["toudai"],
-          "meaning": {
-            "id": "mercusuar",
-            "en": "lighthouse"
-          },
-          "choices": ["灯台", "開国", "湾岸"],
-          "answer": 0,
-          "key": "one-04-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokohama", "shukuhaku", "yotei"],
-          "trains": "ni-saishite",
-          "meaning": {
-            "id": "Saat menginap di Yokohama, saya menentukan jadwal.",
-            "en": "Ahead of staying in Yokohama, I set the schedule."
-          },
-          "tokens": ["横浜", "での", "宿泊", "にさいして、", "予定", "をきめました"],
-          "distractors": ["開国"],
-          "key": "one-13-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kaikoku"],
-          "meaning": {
-            "id": "pembukaan pelabuhan",
-            "en": "opening of the port"
-          },
-          "choices": ["開国", "灯台", "貿易"],
-          "answer": 0,
-          "key": "one-06-l04"
+          "words": ["nage", "hashiri", "tatakai", "yari"]
         },
         {
           "kind": "drill",
@@ -362,35 +332,110 @@
           },
           "before": "契約",
           "after": "、内容をよく考えます",
-          "choices": ["にさいして", "ついでに", "ばかりに"],
+          "choices": ["にさいして", "にとって", "にかわって"],
           "answer": 0,
-          "key": "one-09-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yokohama"],
-          "jp": "横浜",
-          "choices": [
-            {
-              "id": "Yokohama",
-              "en": "Yokohama"
-            },
-            {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
-            },
-            {
-              "id": "perdagangan",
-              "en": "trade"
-            }
-          ],
-          "answer": 0,
-          "key": "one-21-l02"
+          "key": "one-13-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["kaikoku"],
+          "jp": "開国",
+          "choices": [
+            {
+              "id": "pembukaan negara",
+              "en": "opening of the country"
+            },
+            {
+              "id": "mercusuar",
+              "en": "lighthouse"
+            },
+            {
+              "id": "kargo, muatan",
+              "en": "cargo, freight"
+            }
+          ],
+          "answer": 0,
+          "key": "one-09-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["koukai", "toudai", "sea", "safe-na", "shirabemasu"],
+          "trains": "ni-sakidatte",
+          "meaning": {
+            "id": "Menjelang pelayaran, saya memeriksa keselamatan mercusuar dan laut.",
+            "en": "Prior to the voyage, I check the safety of the lighthouse and sea."
+          },
+          "tokens": ["航海", "にさきだって、", "灯台", "や", "海", "の", "安全", "を", "調べます"],
+          "distractors": ["開国"],
+          "alternatives": [
+            ["航海", "にさきだって、", "海", "の", "安全", "を", "灯台", "や", "調べます"]
+          ],
+          "key": "one-02-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["toudai"],
+          "jp": "灯台",
+          "choices": [
+            {
+              "id": "mercusuar",
+              "en": "lighthouse"
+            },
+            {
+              "id": "pembukaan negara",
+              "en": "opening of the country"
+            },
+            {
+              "id": "kapten kapal",
+              "en": "ship captain"
+            }
+          ],
+          "answer": 0,
+          "key": "one-10-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["boueki", "yokohama", "ookiku", "kawarimashita"],
+          "trains": "wo-keiki-ni",
+          "meaning": {
+            "id": "Berawal dari perdagangan, Yokohama berubah besar.",
+            "en": "With trade as a catalyst, Yokohama changed greatly."
+          },
+          "before": "貿易",
+          "after": "、横浜は大きく変わりました",
+          "choices": ["をけいきに", "にとって", "にかわって"],
+          "answer": 0,
+          "key": "one-18-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["nagameru"],
+          "jp": "眺める",
+          "choices": [
+            {
+              "id": "memandang",
+              "en": "to gaze at"
+            },
+            {
+              "id": "membengkokkan",
+              "en": "to bend"
+            },
+            {
+              "id": "kembali",
+              "en": "to return, go back"
+            }
+          ],
+          "answer": 0,
+          "key": "one-29-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["minatomirai"],
           "jp": "みなとみらい",
           "choices": [
@@ -399,16 +444,152 @@
               "en": "Minato Mirai"
             },
             {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
+              "id": "dermaga",
+              "en": "wharf, pier"
             },
             {
-              "id": "pelayaran",
-              "en": "voyage"
+              "id": "kapten kapal",
+              "en": "ship captain"
+            }
+          ],
+          "answer": 0,
+          "key": "one-31-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hatoba"],
+          "jp": "波止場",
+          "choices": [
+            {
+              "id": "dermaga",
+              "en": "wharf, pier"
+            },
+            {
+              "id": "Minato Mirai",
+              "en": "Minato Mirai"
+            },
+            {
+              "id": "mercusuar",
+              "en": "lighthouse"
             }
           ],
           "answer": 0,
           "key": "one-33-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["keiyaku", "naiyou", "kangaemasu"],
+          "trains": "ni-saishite",
+          "meaning": {
+            "id": "Pada saat kontrak, saya pikirkan isinya baik-baik.",
+            "en": "On signing the contract, I think it over carefully."
+          },
+          "tokens": ["契約", "にさいして、", "内容", "をよく", "考えます"],
+          "distractors": ["眺める"],
+          "key": "one-35-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nagameru"],
+          "meaning": {
+            "id": "memandang",
+            "en": "to gaze at"
+          },
+          "choices": ["眺める", "曲げる", "もどる"],
+          "answer": 0,
+          "key": "one-30-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kare", "keisatsukan", "hanasou"],
+          "trains": "you-to-shinai",
+          "jp": "彼は警察官に話そうとしません",
+          "meaning": {
+            "id": "Dia tidak mau bicara ke polisi.",
+            "en": "He won't talk to the police."
+          },
+          "decoys": [
+            {
+              "id": "memandang",
+              "en": "to gaze at"
+            }
+          ],
+          "key": "one-36-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["minatomirai"],
+          "meaning": {
+            "id": "Minato Mirai",
+            "en": "Minato Mirai"
+          },
+          "choices": ["みなとみらい", "波止場", "船長"],
+          "answer": 0,
+          "key": "one-32-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokohama", "shukuhaku", "yotei"],
+          "trains": "ni-saishite",
+          "meaning": {
+            "id": "Saat menginap di Yokohama, saya menentukan jadwal.",
+            "en": "Ahead of staying in Yokohama, I set the schedule."
+          },
+          "tokens": ["横浜", "での", "宿泊", "にさいして、", "予定", "をきめました"],
+          "distractors": ["眺める"],
+          "key": "one-37-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hatoba"],
+          "meaning": {
+            "id": "dermaga",
+            "en": "wharf, pier"
+          },
+          "choices": ["波止場", "みなとみらい", "灯台"],
+          "answer": 0,
+          "key": "one-34-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kyakusen"],
+          "jp": "客船",
+          "choices": [
+            {
+              "id": "kapal penumpang",
+              "en": "passenger ship"
+            },
+            {
+              "id": "dermaga",
+              "en": "wharf, pier"
+            },
+            {
+              "id": "Minato Mirai",
+              "en": "Minato Mirai"
+            }
+          ],
+          "answer": 0,
+          "key": "one-62-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["keiyaku"],
+          "meaning": {
+            "id": "kontrak",
+            "en": "contract"
+          },
+          "choices": ["契約", "客船", "開国"],
+          "answer": 0,
+          "key": "one-79-l04"
         },
         {
           "kind": "drill",
@@ -430,124 +611,98 @@
             }
           ],
           "answer": 0,
-          "key": "one-34-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yokohama"],
-          "meaning": {
-            "id": "Yokohama",
-            "en": "Yokohama"
-          },
-          "choices": ["横浜", "みなとみらい", "航海"],
-          "answer": 0,
-          "key": "one-52-l04"
+          "key": "one-80-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["boueki", "yokohama", "ookiku", "kawarimasu"],
+          "words": ["boueki", "yokohama", "ookiku", "kawarimashita"],
           "trains": "wo-keiki-ni",
           "meaning": {
             "id": "Berawal dari perdagangan, Yokohama berubah besar.",
-            "en": "With trade as a catalyst, Yokohama changes greatly."
+            "en": "With trade as a catalyst, Yokohama changed greatly."
           },
-          "tokens": ["貿易", "をけいきに、", "横浜", "は", "大きく", "変わります"],
-          "distractors": ["走り"],
-          "key": "one-39-l06"
+          "tokens": ["貿易", "をけいきに、", "横浜", "は", "大きく", "変わりました"],
+          "distractors": ["眺める"],
+          "key": "one-63-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
+          "words": ["kagi", "kake"],
+          "trains": "wasureru",
+          "meaning": {
+            "id": "Saya lupa mengunci.",
+            "en": "I forgot to lock the door."
+          },
+          "before": "かぎを掛け",
+          "after": "",
+          "choices": ["わすれました", "ようでした", "べきでした"],
+          "answer": 0,
+          "key": "one-77-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["child", "vegetable", "tabeyou-v"],
           "trains": "you-to-shinai",
+          "jp": "子供は野菜を食べようとしません",
           "meaning": {
             "id": "Anak itu tidak mau makan sayur.",
             "en": "The child won't eat vegetables."
           },
-          "before": "子供は野菜を食べ",
-          "after": "しません",
-          "choices": ["ようと", "ずに", "ように"],
-          "answer": 0,
-          "key": "one-51-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["keiyaku", "shain", "teinei", "speak-masu"],
-          "trains": "ni-saishite",
-          "jp": "契約にさいして、社員がていねいに話します",
-          "meaning": {
-            "id": "Saat kontrak, karyawan menjelaskan dengan sopan.",
-            "en": "Upon signing the contract, staff explains politely."
-          },
           "decoys": [
             {
-              "id": "berlari",
-              "en": "run (stem)"
+              "id": "kapal penumpang",
+              "en": "passenger ship"
             }
           ],
-          "key": "one-40-l06j"
+          "key": "one-64-l06j"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["older-brother", "probably", "chikoku"],
-          "trains": "koto-dakara",
-          "meaning": {
-            "id": "Kakakku sih, mungkin akan terlambat.",
-            "en": "Knowing my brother, he'll probably be late."
-          },
-          "before": "兄",
-          "after": "、多分遅刻するでしょう",
-          "choices": ["のことだから", "によって", "にとって"],
+          "type": "L03",
+          "words": ["minatomirai"],
+          "jp": "みなとみらい",
+          "choices": [
+            {
+              "id": "Minato Mirai",
+              "en": "Minato Mirai"
+            },
+            {
+              "id": "kapal penumpang",
+              "en": "passenger ship"
+            },
+            {
+              "id": "mercusuar",
+              "en": "lighthouse"
+            }
+          ],
           "answer": 0,
-          "key": "one-54-l09"
+          "key": "one-78-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["koukai", "toudai", "sea", "nagameru"],
-          "trains": "ni-sakidatte",
+          "words": ["koukai", "world-n", "bunka", "know-v", "naru-mashita"],
+          "trains": "wo-keiki-ni",
           "meaning": {
-            "id": "Menjelang pelayaran, saya memandang mercusuar.",
-            "en": "Prior to a voyage, I gaze at the lighthouse."
+            "id": "Berawal dari pelayaran, kita mengenal budaya dunia.",
+            "en": "Through voyages, we came to know world culture."
           },
           "tokens": [
             "航海",
-            "にさきだって、",
-            "灯台",
-            "と",
-            "海",
+            "をけいきに、",
+            "世界",
+            "の",
+            "文化",
             "を",
-            "眺める",
-            "ことにしています"
+            "知る",
+            "ように",
+            "なりました"
           ],
-          "distractors": ["戦い"],
-          "alternatives": [
-            ["航海", "にさきだって、", "海", "を", "灯台", "と", "眺める", "ことにしています"]
-          ],
+          "distractors": ["客船"],
           "key": "one-65-l06"
-        },
-        {
-          "key": "one-77-l05",
-          "kind": "match",
-          "words": ["shinji", "intai", "kenri", "zonjimasu"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kaikoku", "wangan", "giron", "begin-masu"],
-          "trains": "ni-sakidatte",
-          "meaning": {
-            "id": "Menjelang buka pelabuhan, diskusi dimulai di teluk.",
-            "en": "Prior to opening the port, debate begins at the bay."
-          },
-          "tokens": ["開国", "にさきだって、", "湾岸", "で", "議論", "が", "始まります"],
-          "distractors": ["走り"],
-          "alternatives": [["開国", "にさきだって、", "議論", "が", "湾岸", "で", "始まります"]],
-          "key": "one-67-l06"
         },
         {
           "kind": "drill",
@@ -562,118 +717,25 @@
           "after": "でした",
           "choices": ["つもり", "くせに", "ながら"],
           "answer": 0,
-          "key": "one-79-l09"
+          "key": "one-83-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["koukai", "toudai", "sea", "nagameru"],
-          "trains": "ni-sakidatte",
-          "jp": "航海にさきだって、灯台と海を眺めることにしています",
+          "words": ["onsha", "that", "wakari"],
+          "trains": "kaneru",
+          "jp": "御社のことはぞんじておりますが、それは分かりかねます",
           "meaning": {
-            "id": "Menjelang pelayaran, saya memandang mercusuar.",
-            "en": "Prior to a voyage, I gaze at the lighthouse."
+            "id": "Saya tahu perusahaan Anda, tapi hal itu tak bisa saya jawab.",
+            "en": "I know of your company, but I can't answer that."
           },
           "decoys": [
             {
-              "id": "bertarung",
-              "en": "fight (stem)"
+              "id": "mercusuar",
+              "en": "lighthouse"
             }
           ],
           "key": "one-66-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["toudai"],
-          "jp": "灯台",
-          "choices": [
-            {
-              "id": "mercusuar",
-              "en": "lighthouse"
-            },
-            {
-              "id": "Minato Mirai",
-              "en": "Minato Mirai"
-            },
-            {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
-            }
-          ],
-          "answer": 0,
-          "key": "one-80-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["keiyaku"],
-          "meaning": {
-            "id": "kontrak",
-            "en": "contract"
-          },
-          "choices": ["契約", "みなとみらい", "湾岸"],
-          "answer": 0,
-          "key": "one-81-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kaikoku"],
-          "jp": "開国",
-          "choices": [
-            {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
-            },
-            {
-              "id": "Minato Mirai",
-              "en": "Minato Mirai"
-            },
-            {
-              "id": "pelayaran",
-              "en": "voyage"
-            }
-          ],
-          "answer": 0,
-          "key": "one-82-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["kare", "saigo", "nage"],
-          "trains": "nuku",
-          "meaning": {
-            "id": "Dia melempar sampai akhir.",
-            "en": "He pitched to the very end."
-          },
-          "before": "彼は最後まで投げ",
-          "after": "",
-          "choices": ["ぬきました", "ようでした", "べきでした"],
-          "answer": 0,
-          "key": "one-85-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["yokohama"],
-          "jp": "横浜",
-          "choices": [
-            {
-              "id": "Yokohama",
-              "en": "Yokohama"
-            },
-            {
-              "id": "Minato Mirai",
-              "en": "Minato Mirai"
-            },
-            {
-              "id": "pelayaran",
-              "en": "voyage"
-            }
-          ],
-          "answer": 0,
-          "key": "one-86-l03"
         },
         {
           "kind": "drill",
@@ -683,62 +745,41 @@
             "id": "penginapan",
             "en": "lodging"
           },
-          "choices": ["宿泊", "みなとみらい", "貿易"],
+          "choices": ["宿泊", "客船", "船長"],
           "answer": 0,
-          "key": "one-87-l04"
+          "key": "one-85-l04"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["nagameru", "toudai", "kaikoku"]
-            }
-          ],
-          "exercises": [
-            "one-01-l03",
-            "one-03-l02",
-            "one-05-l03",
-            "one-07-l05",
-            "one-02-l04",
-            "one-08-l06",
-            "one-14-l09",
-            "one-04-l04",
-            "one-13-l06",
-            "one-06-l04",
-            "one-09-l09",
-            "one-21-l02"
-          ]
-        },
-        {
-          "cards": [
-            {
-              "words": ["minatomirai"]
+              "words": ["toudai", "kaikoku"]
             },
             {
               "pattern": "ni-sakidatte",
               "title": "Nにさきだって",
               "body": {
-                "id": "Pembukaan: 開国[にさきだって]\nRencana: 計画[にさきだって]",
-                "en": "Opening: 開国[にさきだって]\nPlan: 計画[にさきだって]"
+                "id": "Pembukaan negara: 開国[にさきだって]\nRencana: 計画[にさきだって]",
+                "en": "Opening of the country: 開国[にさきだって]\nPlan: 計画[にさきだって]"
               },
               "examples": [
                 {
                   "pattern": "ni-sakidatte",
-                  "words": ["koukai", "toudai", "sea", "nagameru"],
-                  "jp": "航海にさきだって、灯台と海を眺めることにしています",
+                  "words": ["koukai", "toudai", "sea", "safe-na", "shirabemasu"],
+                  "jp": "航海にさきだって、灯台や海の安全を調べます",
                   "meaning": {
-                    "id": "Menjelang pelayaran, saya memandang mercusuar.",
-                    "en": "Prior to a voyage, I gaze at the lighthouse."
+                    "id": "Menjelang pelayaran, saya memeriksa keselamatan mercusuar dan laut.",
+                    "en": "Prior to the voyage, I check the safety of the lighthouse and sea."
                   }
                 },
                 {
                   "pattern": "ni-sakidatte",
-                  "words": ["kaikoku", "wangan", "giron", "begin-masu"],
-                  "jp": "開国にさきだって、湾岸で議論が始まります",
+                  "words": ["kaikoku", "yokohama", "giron"],
+                  "jp": "開国にさきだって、横浜で議論がはじまりました",
                   "meaning": {
-                    "id": "Menjelang buka pelabuhan, diskusi dimulai di teluk.",
-                    "en": "Prior to opening the port, debate begins at the bay."
+                    "id": "Menjelang pembukaan negara, diskusi dimulai di Yokohama.",
+                    "en": "Prior to opening the country, debate began in Yokohama."
                   }
                 }
               ],
@@ -749,33 +790,57 @@
             }
           ],
           "exercises": [
-            "one-33-l03",
-            "one-34-l02",
-            "s3-match-1",
-            "one-52-l04",
+            "one-01-l03",
+            "one-03-l02",
+            "one-05-l04",
+            "one-06-l05",
             "s3-write-1",
-            "one-39-l06",
+            "one-13-l09",
+            "one-09-l03",
+            "one-02-l06",
             "s3-write-2",
-            "one-51-l09",
-            "one-40-l06j",
-            "one-54-l09"
+            "one-10-l02",
+            "one-18-l09"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["nagameru", "minatomirai", "hatoba"]
+            }
+          ],
           "exercises": [
+            "one-29-l03",
+            "one-31-l02",
+            "one-33-l03",
             "s3-write-3",
+            "one-35-l06",
+            "one-30-l04",
+            "one-36-l06j",
+            "one-32-l04",
+            "one-37-l06",
+            "one-34-l04"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["kyakusen"]
+            }
+          ],
+          "exercises": [
+            "one-62-l03",
+            "s3-match-1",
+            "one-79-l04",
+            "one-80-l02",
+            "one-63-l06",
+            "one-77-l09",
+            "one-64-l06j",
+            "one-78-l03",
             "one-65-l06",
-            "one-77-l05",
-            "one-67-l06",
-            "one-79-l09",
+            "one-83-l09",
             "one-66-l06j",
-            "one-80-l03",
-            "one-81-l04",
-            "one-82-l02",
-            "one-85-l09",
-            "one-86-l03",
-            "one-87-l04"
+            "one-85-l04"
           ]
         }
       ]
@@ -789,6 +854,12 @@
       "cards": [
         {
           "words": ["chuukagai", "nikuman"]
+        },
+        {
+          "words": ["choumiryou", "koushinryou", "manpuku"]
+        },
+        {
+          "words": ["kuufuku"]
         },
         {
           "pattern": "wo-towazu",
@@ -858,13 +929,18 @@
           "target": "wo-towazu",
           "prompt": {
             "id": "Katakan: Pecinan Yokohama ramai tanpa memandang harinya.",
-            "en": "Say: Yokohama Chinatown is lively regardless of the day."
+            "en": "Say: Yokohama Chinatown is lively regardless of the day of the week."
           },
           "accept": [
-            "^(?:よこはま|横浜)の(?:ちゅうかがい|中華街)は(?:ひ)をとわず(?:にぎやか|賑やか)です$"
+            "^(?:よこはま|横浜)の(?:ちゅうかがい|中華街)はようびをとわず(?:にぎやか|賑やか)です$"
           ],
-          "example": "横浜の中華街はひをとわずにぎやかです",
-          "words": ["yokohama", "chuukagai", "hi-day", "lively"]
+          "example": "横浜の中華街はようびをとわずにぎやかです",
+          "words": ["yokohama", "chuukagai", "lively"]
+        },
+        {
+          "key": "s1-match-1",
+          "kind": "match",
+          "words": ["chuukagai", "nikuman", "choumiryou", "koushinryou", "manpuku", "kuufuku"]
         },
         {
           "kind": "drill",
@@ -881,12 +957,12 @@
               "en": "steamed meat bun"
             },
             {
-              "id": "mercusuar",
-              "en": "lighthouse"
+              "id": "Minato Mirai",
+              "en": "Minato Mirai"
             }
           ],
           "answer": 0,
-          "key": "two-118-l03"
+          "key": "two-113-l03"
         },
         {
           "kind": "drill",
@@ -903,42 +979,29 @@
               "en": "Chinatown"
             },
             {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
+              "id": "dermaga",
+              "en": "wharf, pier"
             }
           ],
           "answer": 0,
-          "key": "two-120-l02"
+          "key": "two-115-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["minatomirai"],
+          "words": ["toudai"],
           "meaning": {
-            "id": "Minato Mirai",
-            "en": "Minato Mirai"
+            "id": "mercusuar",
+            "en": "lighthouse"
           },
-          "choices": ["みなとみらい", "肉まん", "灯台"],
+          "choices": ["灯台", "肉まん", "中華街"],
           "answer": 0,
-          "key": "two-122-l04"
+          "key": "two-117-l04"
         },
         {
-          "key": "two-123-l05",
+          "key": "two-118-l05",
           "kind": "match",
-          "words": ["sasaete", "sasaeru", "musubu", "maneku"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nikuman", "country", "like-na", "person", "many-a"],
-          "trains": "wo-towazu",
-          "meaning": {
-            "id": "Bakpao daging disukai orang tanpa memandang negara.",
-            "en": "People love steamed buns regardless of country."
-          },
-          "tokens": ["肉まん", "は", "国", "をとわず", "好き", "な", "人", "が", "多い", "です"],
-          "distractors": ["開国"],
-          "key": "two-121-l06"
+          "words": ["minatomirai", "hatoba", "kyakusen"]
         },
         {
           "kind": "drill",
@@ -955,12 +1018,12 @@
               "en": "Chinatown"
             },
             {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
+              "id": "dermaga",
+              "en": "wharf, pier"
             }
           ],
           "answer": 0,
-          "key": "two-126-l03"
+          "key": "two-121-l03"
         },
         {
           "kind": "drill",
@@ -977,12 +1040,12 @@
               "en": "steamed meat bun"
             },
             {
-              "id": "mercusuar",
-              "en": "lighthouse"
+              "id": "Minato Mirai",
+              "en": "Minato Mirai"
             }
           ],
           "answer": 0,
-          "key": "two-127-l02"
+          "key": "two-122-l02"
         },
         {
           "kind": "drill",
@@ -994,75 +1057,118 @@
             "en": "Chinatown has many tourists regardless of weather."
           },
           "tokens": ["中華街", "は", "天気", "をとわず", "観光客", "が", "多い", "です"],
-          "distractors": ["開国"],
-          "key": "two-119-l06"
+          "distractors": ["眺める"],
+          "key": "two-114-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["keiyaku"],
-          "jp": "契約",
+          "words": ["yokohama"],
+          "jp": "横浜",
           "choices": [
             {
-              "id": "kontrak",
-              "en": "contract"
+              "id": "Yokohama",
+              "en": "Yokohama"
             },
             {
               "id": "bakpao daging",
               "en": "steamed meat bun"
             },
             {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
+              "id": "Minato Mirai",
+              "en": "Minato Mirai"
             }
           ],
           "answer": 0,
-          "key": "two-130-l03"
+          "key": "two-125-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["minatomirai"],
-          "jp": "みなとみらい",
+          "words": ["hatoba"],
+          "jp": "波止場",
           "choices": [
             {
-              "id": "Minato Mirai",
-              "en": "Minato Mirai"
+              "id": "dermaga",
+              "en": "wharf, pier"
             },
             {
               "id": "bakpao daging",
               "en": "steamed meat bun"
             },
             {
-              "id": "mercusuar",
-              "en": "lighthouse"
+              "id": "kapal penumpang",
+              "en": "passenger ship"
             }
           ],
           "answer": 0,
-          "key": "two-131-l02"
+          "key": "two-126-l02"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["koukai", "world-n", "bunka", "know-v", "naru-mashita"],
-          "trains": "wo-keiki-ni",
-          "meaning": {
-            "id": "Berawal dari pelayaran, kita mengenal budaya dunia.",
-            "en": "Through voyages, we came to know world culture."
-          },
-          "tokens": [
-            "航海",
-            "をけいきに、",
-            "世界",
-            "の",
-            "文化",
-            "を",
-            "知る",
-            "ように",
-            "なりました"
+          "type": "L03",
+          "words": ["choumiryou"],
+          "jp": "調味料",
+          "choices": [
+            {
+              "id": "bumbu masak",
+              "en": "seasoning, condiment"
+            },
+            {
+              "id": "kenyang",
+              "en": "full stomach"
+            },
+            {
+              "id": "kapal penumpang",
+              "en": "passenger ship"
+            }
           ],
-          "distractors": ["みなとみらい"],
-          "key": "two-140-l06"
+          "answer": 0,
+          "key": "two-135-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["koushinryou"],
+          "jp": "香辛料",
+          "choices": [
+            {
+              "id": "rempah-rempah",
+              "en": "spices"
+            },
+            {
+              "id": "kenyang",
+              "en": "full stomach"
+            },
+            {
+              "id": "bakpao daging",
+              "en": "steamed meat bun"
+            }
+          ],
+          "answer": 0,
+          "key": "two-137-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["manpuku"],
+          "jp": "満腹",
+          "choices": [
+            {
+              "id": "kenyang",
+              "en": "full stomach"
+            },
+            {
+              "id": "rempah-rempah",
+              "en": "spices"
+            },
+            {
+              "id": "kapal penumpang",
+              "en": "passenger ship"
+            }
+          ],
+          "answer": 0,
+          "key": "two-139-l03"
         },
         {
           "kind": "drill",
@@ -1072,9 +1178,37 @@
             "id": "Pecinan (Chukagai)",
             "en": "Chinatown"
           },
-          "choices": ["中華街", "肉まん", "灯台"],
+          "choices": ["中華街", "満腹", "肉まん"],
           "answer": 0,
-          "key": "two-153-l04"
+          "key": "two-154-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["keiyaku", "shain", "teinei", "setsumei"],
+          "trains": "ni-saishite",
+          "meaning": {
+            "id": "Saat kontrak, karyawan menjelaskan dengan sopan.",
+            "en": "Upon signing the contract, an employee explains politely."
+          },
+          "tokens": ["契約", "にさいして、", "社員", "が", "ていねい", "に", "説明", "します"],
+          "distractors": ["中華街"],
+          "alternatives": [
+            ["契約", "にさいして、", "ていねい", "に", "社員", "が", "説明", "します"]
+          ],
+          "key": "two-141-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["choumiryou"],
+          "meaning": {
+            "id": "bumbu masak",
+            "en": "seasoning, condiment"
+          },
+          "choices": ["調味料", "満腹", "客船"],
+          "answer": 0,
+          "key": "two-136-l04"
         },
         {
           "kind": "drill",
@@ -1088,107 +1222,58 @@
           },
           "decoys": [
             {
-              "id": "Minato Mirai",
-              "en": "Minato Mirai"
+              "id": "kenyang",
+              "en": "full stomach"
             }
           ],
-          "key": "two-141-l06j"
+          "key": "two-142-l06j"
         },
         {
-          "key": "two-174-l05",
-          "kind": "match",
-          "words": ["tatamu", "kawakasu", "nidoto", "satsujin"]
+          "kind": "drill",
+          "type": "L04",
+          "words": ["koushinryou"],
+          "meaning": {
+            "id": "rempah-rempah",
+            "en": "spices"
+          },
+          "choices": ["香辛料", "満腹", "肉まん"],
+          "answer": 0,
+          "key": "two-138-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["keiyaku", "shain", "teinei", "speak-masu"],
-          "trains": "ni-saishite",
+          "words": ["wangan", "boueki", "town", "lively", "naru-mashita"],
+          "trains": "wo-keiki-ni",
           "meaning": {
-            "id": "Saat kontrak, karyawan menjelaskan dengan sopan.",
-            "en": "Upon signing the contract, staff explains politely."
+            "id": "Berawal dari perdagangan di tepi teluk, kota jadi ramai.",
+            "en": "With bayfront trade, the town became lively."
           },
-          "tokens": ["契約", "にさいして、", "社員", "が", "ていねい", "に", "話します"],
-          "distractors": ["みなとみらい"],
-          "alternatives": [["契約", "にさいして、", "ていねい", "に", "社員", "が", "話します"]],
-          "key": "two-142-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shukuhaku"],
-          "jp": "宿泊",
-          "choices": [
-            {
-              "id": "penginapan",
-              "en": "lodging"
-            },
-            {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
-            },
-            {
-              "id": "tepi teluk",
-              "en": "bayfront"
-            }
+          "tokens": [
+            "湾岸",
+            "での",
+            "貿易",
+            "をけいきに、",
+            "町",
+            "が",
+            "にぎやか",
+            "に",
+            "なりました"
           ],
-          "answer": 0,
-          "key": "two-176-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["keiyaku"],
-          "jp": "契約",
-          "choices": [
-            {
-              "id": "kontrak",
-              "en": "contract"
-            },
-            {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
-            },
-            {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
-            }
-          ],
-          "answer": 0,
-          "key": "two-178-l02"
+          "distractors": ["満腹"],
+          "key": "two-143-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nikuman"],
+          "words": ["manpuku"],
           "meaning": {
-            "id": "bakpao daging",
-            "en": "steamed meat bun"
+            "id": "kenyang",
+            "en": "full stomach"
           },
-          "choices": ["肉まん", "中華街", "開国"],
+          "choices": ["満腹", "香辛料", "客船"],
           "answer": 0,
-          "key": "two-155-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["chuukagai"],
-          "jp": "中華街",
-          "choices": ["中華街", "肉まん", "灯台"],
-          "answer": 0,
-          "key": "two-179-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["boueki"],
-          "meaning": {
-            "id": "perdagangan",
-            "en": "trade"
-          },
-          "choices": ["貿易", "肉まん", "中華街"],
-          "answer": 0,
-          "key": "two-157-l04"
+          "key": "two-140-l04"
         },
         {
           "kind": "drill",
@@ -1202,79 +1287,67 @@
           },
           "decoys": [
             {
-              "id": "melempar",
-              "en": "throw (stem)"
+              "id": "mercusuar",
+              "en": "lighthouse"
             }
           ],
-          "key": "two-143-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["wangan", "boueki", "town", "lively", "naru-mashita"],
-          "trains": "wo-keiki-ni",
-          "meaning": {
-            "id": "Berawal dari dagang teluk, kota jadi ramai.",
-            "en": "With bayfront trade, the town became lively."
-          },
-          "tokens": [
-            "湾岸",
-            "の",
-            "貿易",
-            "をけいきに、",
-            "町",
-            "が",
-            "にぎやか",
-            "に",
-            "なりました"
-          ],
-          "distractors": ["灯台"],
-          "key": "two-181-l06"
-        },
-        {
-          "key": "two-193-l05",
-          "kind": "match",
-          "words": ["nidoto", "satsujin", "mushiro", "tada"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kaikoku", "wangan", "giron", "begin-masu"],
-          "trains": "ni-sakidatte",
-          "jp": "開国にさきだって、湾岸で議論が始まります",
-          "meaning": {
-            "id": "Menjelang buka pelabuhan, diskusi dimulai di teluk.",
-            "en": "Prior to opening the port, debate begins at the bay."
-          },
-          "decoys": [
-            {
-              "id": "melempar",
-              "en": "throw (stem)"
-            }
-          ],
-          "key": "two-182-l06j"
+          "key": "two-144-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["boueki"],
-          "jp": "貿易",
+          "words": ["kuufuku"],
+          "jp": "空腹",
           "choices": [
             {
-              "id": "perdagangan",
-              "en": "trade"
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
+            },
+            {
+              "id": "kenyang",
+              "en": "full stomach"
             },
             {
               "id": "bakpao daging",
               "en": "steamed meat bun"
-            },
-            {
-              "id": "Pecinan (Chukagai)",
-              "en": "Chinatown"
             }
           ],
           "answer": 0,
-          "key": "two-195-l03"
+          "key": "two-165-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nikuman"],
+          "meaning": {
+            "id": "bakpao daging",
+            "en": "steamed meat bun"
+          },
+          "choices": ["肉まん", "空腹", "香辛料"],
+          "answer": 0,
+          "key": "two-181-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yokohama"],
+          "jp": "横浜",
+          "choices": [
+            {
+              "id": "Yokohama",
+              "en": "Yokohama"
+            },
+            {
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
+            },
+            {
+              "id": "bakpao daging",
+              "en": "steamed meat bun"
+            }
+          ],
+          "answer": 0,
+          "key": "two-182-l02"
         },
         {
           "kind": "drill",
@@ -1286,108 +1359,87 @@
             "en": "Although poor, the couple is happy."
           },
           "tokens": ["貧しい", "ながらも、", "夫婦", "は", "幸せ", "です"],
-          "distractors": ["みなとみらい"],
-          "key": "two-183-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["koukai"],
-          "meaning": {
-            "id": "pelayaran",
-            "en": "voyage"
-          },
-          "choices": ["航海", "肉まん", "灯台"],
-          "answer": 0,
-          "key": "two-196-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["wangan", "boueki", "town", "lively", "naru-mashita"],
-          "trains": "wo-keiki-ni",
-          "jp": "湾岸の貿易をけいきに、町がにぎやかになりました",
-          "meaning": {
-            "id": "Berawal dari dagang teluk, kota jadi ramai.",
-            "en": "With bayfront trade, the town became lively."
-          },
-          "decoys": [
-            {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
-            }
-          ],
-          "key": "two-184-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shukuhaku"],
-          "jp": "宿泊",
-          "choices": [
-            {
-              "id": "penginapan",
-              "en": "lodging"
-            },
-            {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
-            },
-            {
-              "id": "tepi teluk",
-              "en": "bayfront"
-            }
-          ],
-          "answer": 0,
-          "key": "two-197-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["wangan"],
-          "meaning": {
-            "id": "tepi teluk",
-            "en": "bayfront"
-          },
-          "choices": ["湾岸", "肉まん", "中華街"],
-          "answer": 0,
-          "key": "two-201-l04"
+          "distractors": ["空腹"],
+          "key": "two-166-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["koukai"],
-          "jp": "航海",
+          "words": ["keiyaku"],
+          "jp": "契約",
           "choices": [
             {
-              "id": "pelayaran",
-              "en": "voyage"
+              "id": "kontrak",
+              "en": "contract"
             },
             {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
             },
             {
-              "id": "mercusuar",
-              "en": "lighthouse"
+              "id": "bumbu masak",
+              "en": "seasoning, condiment"
             }
           ],
           "answer": 0,
-          "key": "two-200-l03"
+          "key": "two-180-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["seiji", "story-n", "sansei"],
+          "trains": "kaneru",
+          "jp": "政治の話には賛成しかねます",
+          "meaning": {
+            "id": "Soal politik itu, saya sulit setuju.",
+            "en": "I can't quite agree on that political point."
+          },
+          "decoys": [
+            {
+              "id": "rempah-rempah",
+              "en": "spices"
+            }
+          ],
+          "key": "two-167-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["zeikan"],
+          "meaning": {
+            "id": "bea cukai",
+            "en": "customs"
+          },
+          "choices": ["税関", "空腹", "中華街"],
+          "answer": 0,
+          "key": "two-186-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["busy", "kare", "doragonzu", "sasaete"],
+          "trains": "nagara-mo",
+          "meaning": {
+            "id": "Meski sibuk, dia tetap mendukung Dragons.",
+            "en": "Although busy, he still supports the Dragons."
+          },
+          "tokens": ["忙しい", "ながらも、", "彼", "は", "ドラゴンズ", "を", "支えて", "います"],
+          "distractors": ["調味料"],
+          "key": "two-168-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["boueki"],
-          "jp": "貿易",
+          "words": ["choumiryou"],
+          "jp": "調味料",
           "choices": [
             {
-              "id": "perdagangan",
-              "en": "trade"
+              "id": "bumbu masak",
+              "en": "seasoning, condiment"
             },
             {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
             },
             {
               "id": "Pecinan (Chukagai)",
@@ -1395,19 +1447,47 @@
             }
           ],
           "answer": 0,
-          "key": "two-202-l02"
+          "key": "two-187-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["fuufu"],
+          "type": "L06",
+          "words": ["older-brother", "probably", "chikoku"],
+          "trains": "koto-dakara",
+          "jp": "兄のことだから、多分遅刻するでしょう",
           "meaning": {
-            "id": "suami istri",
-            "en": "married couple"
+            "id": "Kakakku sih, mungkin akan terlambat.",
+            "en": "Knowing my brother, he'll probably be late."
           },
-          "choices": ["夫婦", "肉まん", "灯台"],
+          "decoys": [
+            {
+              "id": "kenyang",
+              "en": "full stomach"
+            }
+          ],
+          "key": "two-169-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["koushinryou"],
+          "jp": "香辛料",
+          "choices": [
+            {
+              "id": "rempah-rempah",
+              "en": "spices"
+            },
+            {
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
+            },
+            {
+              "id": "bumbu masak",
+              "en": "seasoning, condiment"
+            }
+          ],
           "answer": 0,
-          "key": "two-206-l04"
+          "key": "two-185-l03"
         }
       ],
       "sessions": [
@@ -1450,52 +1530,59 @@
             }
           ],
           "exercises": [
-            "two-118-l03",
-            "two-120-l02",
-            "two-122-l04",
-            "two-123-l05",
+            "two-113-l03",
+            "two-115-l02",
+            "two-117-l04",
+            "two-118-l05",
             "s1-write-1",
-            "two-121-l06",
-            "two-126-l03",
-            "two-127-l02",
-            "two-119-l06",
+            "two-121-l03",
+            "two-122-l02",
+            "two-114-l06",
             "s1-write-2",
-            "two-130-l03",
-            "two-131-l02"
+            "two-125-l03",
+            "two-126-l02"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["choumiryou", "koushinryou", "manpuku"]
+            }
+          ],
           "exercises": [
+            "two-135-l03",
+            "two-137-l02",
+            "two-139-l03",
+            "two-154-l04",
             "s1-write-3",
-            "two-140-l06",
-            "two-153-l04",
-            "two-141-l06j",
-            "two-174-l05",
-            "two-142-l06",
-            "two-176-l03",
-            "two-178-l02",
-            "two-155-l04",
-            "two-179-l02j",
-            "two-157-l04",
-            "two-143-l06j"
+            "two-141-l06",
+            "two-136-l04",
+            "two-142-l06j",
+            "two-138-l04",
+            "two-143-l06",
+            "two-140-l04",
+            "two-144-l06j"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["kuufuku"]
+            }
+          ],
           "exercises": [
-            "two-181-l06",
-            "two-193-l05",
-            "two-182-l06j",
-            "two-195-l03",
-            "two-183-l06",
-            "two-196-l04",
-            "two-184-l06j",
-            "two-197-l02",
-            "two-201-l04",
-            "two-200-l03",
-            "two-202-l02",
-            "two-206-l04"
+            "two-165-l03",
+            "s1-match-1",
+            "two-181-l04",
+            "two-182-l02",
+            "two-166-l06",
+            "two-180-l03",
+            "two-167-l06j",
+            "two-186-l04",
+            "two-168-l06",
+            "two-187-l02",
+            "two-169-l06j",
+            "two-185-l03"
           ]
         }
       ]
@@ -1572,67 +1659,54 @@
           "target": "wo-towazu",
           "prompt": {
             "id": "Katakan: Pecinan Yokohama ramai tanpa memandang harinya.",
-            "en": "Say: Yokohama Chinatown is lively regardless of the day."
+            "en": "Say: Yokohama Chinatown is lively regardless of the day of the week."
           },
           "accept": [
-            "^(?:よこはま|横浜)の(?:ちゅうかがい|中華街)は(?:ひ)をとわず(?:にぎやか|賑やか)です$"
+            "^(?:よこはま|横浜)の(?:ちゅうかがい|中華街)はようびをとわず(?:にぎやか|賑やか)です$"
           ],
-          "example": "横浜の中華街はひをとわずにぎやかです",
-          "words": ["yokohama", "chuukagai", "hi-day", "lively"]
+          "example": "横浜の中華街はようびをとわずにぎやかです",
+          "words": ["yokohama", "chuukagai", "lively"]
         },
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["nagameru", "toudai", "minatomirai", "kaikoku", "chuukagai", "nikuman"]
+          "words": ["nagameru", "toudai", "minatomirai", "kaikoku"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["koukai"],
-          "jp": "航海",
+          "words": ["kyakusen"],
+          "jp": "客船",
           "choices": [
             {
-              "id": "pelayaran",
-              "en": "voyage"
+              "id": "kapal penumpang",
+              "en": "passenger ship"
             },
             {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
             },
             {
-              "id": "mercusuar",
-              "en": "lighthouse"
+              "id": "kenyang",
+              "en": "full stomach"
             }
           ],
           "answer": 0,
-          "key": "three-240-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["busy", "kare", "doragonzu", "sasaete"],
-          "trains": "nagara-mo",
-          "meaning": {
-            "id": "Meski sibuk, dia tetap mendukung Dragons.",
-            "en": "Although busy, he still supports the Dragons."
-          },
-          "tokens": ["忙しい", "ながらも、", "彼", "は", "ドラゴンズ", "を", "支えて", "います"],
-          "distractors": ["開国"],
-          "key": "three-238-l06"
+          "key": "three-219-l02"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["wangan"],
-          "jp": "湾岸",
+          "words": ["manpuku"],
+          "jp": "満腹",
           "choices": [
             {
-              "id": "tepi teluk",
-              "en": "bayfront"
+              "id": "kenyang",
+              "en": "full stomach"
             },
             {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
             },
             {
               "id": "Pecinan (Chukagai)",
@@ -1640,42 +1714,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-244-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nidoto", "uso", "say-v"],
-          "trains": "mai",
-          "meaning": {
-            "id": "Aku tidak akan bohong lagi.",
-            "en": "I will never lie again."
-          },
-          "tokens": ["二度と", "うそ", "は", "言う", "まい"],
-          "distractors": ["中華街"],
-          "key": "three-242-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["fuufu"],
-          "jp": "夫婦",
-          "choices": [
-            {
-              "id": "suami istri",
-              "en": "married couple"
-            },
-            {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
-            },
-            {
-              "id": "mercusuar",
-              "en": "lighthouse"
-            }
-          ],
-          "answer": 0,
-          "key": "three-248-l02"
+          "key": "three-223-l02"
         },
         {
           "kind": "drill",
@@ -1687,34 +1726,30 @@
             "en": "I will never watch a horror movie again."
           },
           "tokens": ["ホラー", "映画", "は", "二度と", "見", "まい"],
-          "distractors": ["肉まん"],
-          "key": "three-246-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sasaeru"],
-          "meaning": {
-            "id": "mendukung, menopang",
-            "en": "to support"
-          },
-          "choices": ["支える", "眺める", "亡くなる"],
-          "answer": 0,
-          "key": "three-276-l04"
-        },
-        {
-          "key": "three-297-l05",
-          "kind": "match",
-          "words": ["terasu", "mageru", "tsutsumu", "hanasou"]
+          "distractors": ["客船"],
+          "key": "three-221-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["nagameru"],
-          "jp": "眺める",
-          "choices": ["眺める", "曲げる", "もどる"],
+          "words": ["kuufuku"],
+          "jp": "空腹",
+          "choices": [
+            {
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
+            },
+            {
+              "id": "kenyang",
+              "en": "full stomach"
+            },
+            {
+              "id": "bakpao daging",
+              "en": "steamed meat bun"
+            }
+          ],
           "answer": 0,
-          "key": "three-301-l02j"
+          "key": "three-227-l02"
         },
         {
           "kind": "drill",
@@ -1726,60 +1761,47 @@
             "en": "He won't talk to the police."
           },
           "tokens": ["彼", "は", "警察官", "に", "話そう", "としません"],
-          "distractors": ["開国"],
-          "key": "three-263-l06"
+          "distractors": ["眺める"],
+          "key": "three-225-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["maneku"],
+          "words": ["kaikoku"],
           "meaning": {
-            "id": "mengundang",
-            "en": "to invite"
+            "id": "pembukaan negara",
+            "en": "opening of the country"
           },
-          "choices": ["招く", "たたく", "解く"],
+          "choices": ["開国", "空腹", "調味料"],
           "answer": 0,
-          "key": "three-278-l04"
+          "key": "three-255-l04"
+        },
+        {
+          "key": "three-275-l05",
+          "kind": "match",
+          "words": ["sunawachi", "fuufu", "sasaete", "sasaeru"]
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["older-brother", "probably", "chikoku"],
-          "trains": "koto-dakara",
-          "jp": "兄のことだから、多分遅刻するでしょう",
-          "meaning": {
-            "id": "Kakakku sih, mungkin akan terlambat.",
-            "en": "Knowing my brother, he'll probably be late."
-          },
-          "decoys": [
-            {
-              "id": "Minato Mirai",
-              "en": "Minato Mirai"
-            }
-          ],
-          "key": "three-264-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["wangan"],
-          "jp": "湾岸",
+          "type": "L02",
+          "words": ["keiyaku"],
+          "jp": "契約",
           "choices": [
             {
-              "id": "tepi teluk",
-              "en": "bayfront"
+              "id": "kontrak",
+              "en": "contract"
             },
             {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
             },
             {
-              "id": "Pecinan (Chukagai)",
-              "en": "Chinatown"
+              "id": "bumbu masak",
+              "en": "seasoning, condiment"
             }
           ],
           "answer": 0,
-          "key": "three-298-l03"
+          "key": "three-278-l02"
         },
         {
           "kind": "drill",
@@ -1791,30 +1813,20 @@
             "en": "The child won't eat vegetables."
           },
           "tokens": ["子供", "は", "野菜", "を", "食べよう", "としません"],
-          "distractors": ["肉まん"],
-          "key": "three-265-l06"
+          "distractors": ["客船"],
+          "key": "three-242-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["sasaeru"],
-          "jp": "支える",
-          "choices": [
-            {
-              "id": "mendukung, menopang",
-              "en": "to support"
-            },
-            {
-              "id": "memandang",
-              "en": "to gaze at"
-            },
-            {
-              "id": "meninggal",
-              "en": "to pass away"
-            }
-          ],
+          "type": "L04",
+          "words": ["kyakusen"],
+          "meaning": {
+            "id": "kapal penumpang",
+            "en": "passenger ship"
+          },
+          "choices": ["客船", "空腹", "満腹"],
           "answer": 0,
-          "key": "three-300-l02"
+          "key": "three-257-l04"
         },
         {
           "kind": "drill",
@@ -1828,23 +1840,33 @@
           },
           "decoys": [
             {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
+              "id": "dermaga",
+              "en": "wharf, pier"
             }
           ],
-          "key": "three-266-l06j"
+          "key": "three-243-l06j"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["nidoto"],
-          "meaning": {
-            "id": "(tidak) lagi",
-            "en": "(never) again"
-          },
-          "choices": ["二度と", "肉まん", "中華街"],
+          "type": "L03",
+          "words": ["shukuhaku"],
+          "jp": "宿泊",
+          "choices": [
+            {
+              "id": "penginapan",
+              "en": "lodging"
+            },
+            {
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
+            },
+            {
+              "id": "Pecinan (Chukagai)",
+              "en": "Chinatown"
+            }
+          ],
           "answer": 0,
-          "key": "three-280-l04"
+          "key": "three-276-l03"
         },
         {
           "kind": "drill",
@@ -1856,13 +1878,17 @@
             "en": "I know of your company, but I can't answer that."
           },
           "tokens": ["御社", "のことはぞんじておりますが、", "それ", "は", "分かり", "かねます"],
-          "distractors": ["眺める"],
-          "key": "three-304-l06"
+          "distractors": ["灯台"],
+          "key": "three-244-l06"
         },
         {
-          "key": "three-316-l05",
-          "kind": "match",
-          "words": ["tsutsumu", "hanasou", "nakunaru", "kaerou"]
+          "kind": "drill",
+          "type": "L02",
+          "words": ["toudai"],
+          "jp": "灯台",
+          "choices": ["灯台", "空腹", "満腹"],
+          "answer": 0,
+          "key": "three-279-l02j"
         },
         {
           "kind": "drill",
@@ -1876,33 +1902,23 @@
           },
           "decoys": [
             {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
+              "id": "dermaga",
+              "en": "wharf, pier"
             }
           ],
-          "key": "three-305-l06j"
+          "key": "three-245-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["fuufu"],
-          "jp": "夫婦",
-          "choices": [
-            {
-              "id": "suami istri",
-              "en": "married couple"
-            },
-            {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
-            },
-            {
-              "id": "mercusuar",
-              "en": "lighthouse"
-            }
-          ],
+          "type": "L04",
+          "words": ["kuufuku"],
+          "meaning": {
+            "id": "lapar, perut kosong",
+            "en": "hunger, empty stomach"
+          },
+          "choices": ["空腹", "満腹", "肉まん"],
           "answer": 0,
-          "key": "three-318-l03"
+          "key": "three-259-l04"
         },
         {
           "kind": "drill",
@@ -1914,20 +1930,13 @@
             "en": "I can't quite agree on that political point."
           },
           "tokens": ["政治", "の", "話", "には", "賛成", "しかねます"],
-          "distractors": ["開国"],
-          "key": "three-306-l06"
+          "distractors": ["眺める"],
+          "key": "three-283-l06"
         },
         {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["satsujin"],
-          "meaning": {
-            "id": "pembunuhan",
-            "en": "murder"
-          },
-          "choices": ["殺人", "肉まん", "開国"],
-          "answer": 0,
-          "key": "three-319-l04"
+          "key": "three-295-l05",
+          "kind": "match",
+          "words": ["sasaete", "sasaeru", "musubu", "maneku"]
         },
         {
           "kind": "drill",
@@ -1941,81 +1950,25 @@
           },
           "decoys": [
             {
-              "id": "memandang",
-              "en": "to gaze at"
+              "id": "mercusuar",
+              "en": "lighthouse"
             }
           ],
-          "key": "three-307-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["maneku"],
-          "jp": "招く",
-          "choices": [
-            {
-              "id": "mengundang",
-              "en": "to invite"
-            },
-            {
-              "id": "mengetuk, memukul ringan",
-              "en": "to tap, knock"
-            },
-            {
-              "id": "melepas ikatan",
-              "en": "to untie"
-            }
-          ],
-          "answer": 0,
-          "key": "three-320-l02"
+          "key": "three-284-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sasaeru"],
-          "jp": "支える",
+          "words": ["zeikan"],
+          "jp": "税関",
           "choices": [
             {
-              "id": "mendukung, menopang",
-              "en": "to support"
+              "id": "bea cukai",
+              "en": "customs"
             },
             {
-              "id": "memandang",
-              "en": "to gaze at"
-            },
-            {
-              "id": "meninggal",
-              "en": "to pass away"
-            }
-          ],
-          "answer": 0,
-          "key": "three-323-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["mushiro"],
-          "meaning": {
-            "id": "malahan, lebih baik",
-            "en": "rather, instead"
-          },
-          "choices": ["むしろ", "肉まん", "中華街"],
-          "answer": 0,
-          "key": "three-324-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["nidoto"],
-          "jp": "二度と",
-          "choices": [
-            {
-              "id": "(tidak) lagi",
-              "en": "(never) again"
-            },
-            {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
             },
             {
               "id": "Pecinan (Chukagai)",
@@ -2023,29 +1976,140 @@
             }
           ],
           "answer": 0,
-          "key": "three-325-l02"
+          "key": "three-297-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["older-brother", "probably", "chikoku"],
+          "trains": "koto-dakara",
+          "meaning": {
+            "id": "Kakakku sih, mungkin akan terlambat.",
+            "en": "Knowing my brother, he'll probably be late."
+          },
+          "tokens": ["兄のことだから、", "多分", "遅刻", "するでしょう"],
+          "distractors": ["みなとみらい"],
+          "key": "three-285-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kouro"],
+          "meaning": {
+            "id": "rute pelayaran",
+            "en": "sea route, shipping lane"
+          },
+          "choices": ["航路", "空腹", "肉まん"],
+          "answer": 0,
+          "key": "three-298-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["uso", "say-v"],
+          "trains": "mono-ka",
+          "jp": "うそなんか言うものか",
+          "meaning": {
+            "id": "Mana mungkin aku bohong!",
+            "en": "As if I would lie!"
+          },
+          "decoys": [
+            {
+              "id": "mercusuar",
+              "en": "lighthouse"
+            }
+          ],
+          "key": "three-286-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shukuhaku"],
+          "jp": "宿泊",
+          "choices": [
+            {
+              "id": "penginapan",
+              "en": "lodging"
+            },
+            {
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
+            },
+            {
+              "id": "Pecinan (Chukagai)",
+              "en": "Chinatown"
+            }
+          ],
+          "answer": 0,
+          "key": "three-299-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["teihaku"],
+          "meaning": {
+            "id": "berlabuh",
+            "en": "anchorage, mooring"
+          },
+          "choices": ["ていはく", "空腹", "調味料"],
+          "answer": 0,
+          "key": "three-303-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["maneku"],
-          "jp": "招く",
+          "words": ["kouro"],
+          "jp": "航路",
           "choices": [
             {
-              "id": "mengundang",
-              "en": "to invite"
+              "id": "rute pelayaran",
+              "en": "sea route, shipping lane"
             },
             {
-              "id": "mengetuk, memukul ringan",
-              "en": "to tap, knock"
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
             },
             {
-              "id": "melepas ikatan",
-              "en": "to untie"
+              "id": "bakpao daging",
+              "en": "steamed meat bun"
             }
           ],
           "answer": 0,
-          "key": "three-328-l03"
+          "key": "three-302-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["zeikan"],
+          "jp": "税関",
+          "choices": [
+            {
+              "id": "bea cukai",
+              "en": "customs"
+            },
+            {
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
+            },
+            {
+              "id": "Pecinan (Chukagai)",
+              "en": "Chinatown"
+            }
+          ],
+          "answer": 0,
+          "key": "three-304-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["boueki"],
+          "meaning": {
+            "id": "perdagangan",
+            "en": "trade"
+          },
+          "choices": ["貿易", "空腹", "満腹"],
+          "answer": 0,
+          "key": "three-308-l04"
         }
       ],
       "sessions": [
@@ -2064,16 +2128,15 @@
           "exercises": [
             "s3-carrier-泊",
             "s3-match-1-2",
-            "three-240-l02",
+            "three-219-l02",
             "s3-carrier-眺",
             "s3-write-a",
-            "three-238-l06",
-            "three-244-l02",
+            "three-223-l02",
             "s3-write-b",
-            "three-242-l06",
+            "three-221-l06",
             "s3-carrier-灯",
-            "three-248-l02",
-            "three-246-l06"
+            "three-227-l02",
+            "three-225-l06"
           ]
         },
         {
@@ -2087,34 +2150,34 @@
           ],
           "exercises": [
             "s3-carrier-華",
-            "three-276-l04",
-            "three-297-l05",
-            "three-301-l02j",
-            "three-263-l06",
-            "three-278-l04",
-            "three-264-l06j",
-            "three-298-l03",
-            "three-265-l06",
-            "three-300-l02",
-            "three-266-l06j",
-            "three-280-l04"
+            "three-255-l04",
+            "three-275-l05",
+            "three-278-l02",
+            "three-242-l06",
+            "three-257-l04",
+            "three-243-l06j",
+            "three-276-l03",
+            "three-244-l06",
+            "three-279-l02j",
+            "three-245-l06j",
+            "three-259-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-304-l06",
-            "three-316-l05",
-            "three-305-l06j",
-            "three-318-l03",
-            "three-306-l06",
-            "three-319-l04",
-            "three-307-l06j",
-            "three-320-l02",
-            "three-323-l03",
-            "three-324-l04",
-            "three-325-l02",
-            "three-328-l03"
+            "three-283-l06",
+            "three-295-l05",
+            "three-284-l06j",
+            "three-297-l03",
+            "three-285-l06",
+            "three-298-l04",
+            "three-286-l06j",
+            "three-299-l02",
+            "three-303-l04",
+            "three-302-l03",
+            "three-304-l02",
+            "three-308-l04"
           ]
         }
       ]
@@ -2132,14 +2195,14 @@
           "kind": "write",
           "target": "ni-sakidatte",
           "prompt": {
-            "id": "Katakan: menjelang pelayaran, saya memandang mercusuar.",
-            "en": "Say: prior to a voyage, I gaze at the lighthouse."
+            "id": "Katakan: menjelang pelayaran, saya memeriksa keselamatan mercusuar dan laut.",
+            "en": "Say: prior to the voyage, I check the safety of the lighthouse and sea."
           },
           "accept": [
-            "^(?:こうかい|航海)にさきだって(?:とうだい|灯台)と(?:うみ|海)を(?:ながめる|眺める)ことにしています$"
+            "^(?:こうかい|航海)にさきだって(?:とうだい|灯台)や(?:うみ|海)の(?:あんぜん|安全)を(?:しらべます|調べます)$"
           ],
-          "example": "航海にさきだって、灯台と海を眺めることにしています",
-          "words": ["koukai", "toudai", "sea", "nagameru"]
+          "example": "航海にさきだって、灯台や海の安全を調べます",
+          "words": ["koukai", "toudai", "sea", "safe-na", "shirabemasu"]
         },
         {
           "key": "s4-write-b",
@@ -2160,14 +2223,14 @@
           "kind": "write",
           "target": "ni-sakidatte",
           "prompt": {
-            "id": "Katakan: menjelang buka pelabuhan, diskusi dimulai di teluk.",
-            "en": "Say: prior to opening the port, debate begins at the bay."
+            "id": "Katakan: menjelang pembukaan negara, diskusi dimulai di Yokohama.",
+            "en": "Say: prior to opening the country, debate began in Yokohama."
           },
           "accept": [
-            "^(?:かいこく|開国)にさきだって(?:わんがん|湾岸)で(?:ぎろん|議論)が(?:はじまります|始まります)$"
+            "^(?:かいこく|開国)にさきだって(?:よこはま|横浜)で(?:ぎろん|議論)がはじまりました$"
           ],
-          "example": "開国にさきだって、湾岸で議論が始まります",
-          "words": ["kaikoku", "wangan", "giron", "begin-masu"]
+          "example": "開国にさきだって、横浜で議論がはじまりました",
+          "words": ["kaikoku", "yokohama", "giron"]
         },
         {
           "key": "s4-write-b2",
@@ -2186,54 +2249,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["chuukagai", "nikuman", "nagameru"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["older-brother", "probably", "chikoku"],
-          "trains": "koto-dakara",
-          "meaning": {
-            "id": "Kakakku sih, mungkin akan terlambat.",
-            "en": "Knowing my brother, he'll probably be late."
-          },
-          "tokens": ["兄のことだから、", "多分", "遅刻", "するでしょう"],
-          "distractors": ["みなとみらい"],
-          "key": "four-361-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["satsujin"],
-          "jp": "殺人",
-          "choices": [
-            {
-              "id": "pembunuhan",
-              "en": "murder"
-            },
-            {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
-            },
-            {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
-            }
-          ],
-          "answer": 0,
-          "key": "four-363-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tada"],
-          "meaning": {
-            "id": "hanya, namun",
-            "en": "only, however"
-          },
-          "choices": ["ただ", "肉まん", "開国"],
-          "answer": 0,
-          "key": "four-382-l04"
+          "words": ["choumiryou", "koushinryou", "manpuku", "kuufuku"]
         },
         {
           "kind": "drill",
@@ -2245,52 +2261,30 @@
             "en": "Knowing my sister, she'll be fine."
           },
           "tokens": ["姉のことだから、", "だいじょうぶ", "です"],
-          "distractors": ["中華街"],
-          "key": "four-365-l06"
+          "distractors": ["波止場"],
+          "key": "four-340-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["mushiro"],
-          "jp": "むしろ",
+          "words": ["kouro"],
+          "jp": "航路",
           "choices": [
             {
-              "id": "malahan, lebih baik",
-              "en": "rather, instead"
+              "id": "rute pelayaran",
+              "en": "sea route, shipping lane"
+            },
+            {
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
             },
             {
               "id": "bakpao daging",
               "en": "steamed meat bun"
-            },
-            {
-              "id": "Pecinan (Chukagai)",
-              "en": "Chinatown"
             }
           ],
           "answer": 0,
-          "key": "four-367-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["nidoto"],
-          "jp": "二度と",
-          "choices": [
-            {
-              "id": "(tidak) lagi",
-              "en": "(never) again"
-            },
-            {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
-            },
-            {
-              "id": "Pecinan (Chukagai)",
-              "en": "Chinatown"
-            }
-          ],
-          "answer": 0,
-          "key": "four-362-l03"
+          "key": "four-342-l02"
         },
         {
           "kind": "drill",
@@ -2302,64 +2296,52 @@
             "en": "As if I would ever commit a crime!"
           },
           "tokens": ["犯罪", "なんか", "する", "ものか"],
-          "distractors": ["中華街"],
-          "key": "four-383-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["mageru"],
-          "meaning": {
-            "id": "membengkokkan",
-            "en": "to bend"
-          },
-          "choices": ["曲げる", "眺める", "預ける"],
-          "answer": 0,
-          "key": "four-384-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["satsujin"],
-          "jp": "殺人",
-          "choices": [
-            {
-              "id": "pembunuhan",
-              "en": "murder"
-            },
-            {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
-            },
-            {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
-            }
-          ],
-          "answer": 0,
-          "key": "four-405-l03"
+          "distractors": ["波止場"],
+          "key": "four-344-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tada"],
-          "jp": "ただ",
+          "words": ["teihaku"],
+          "jp": "ていはく",
           "choices": [
             {
-              "id": "hanya, namun",
-              "en": "only, however"
+              "id": "berlabuh",
+              "en": "anchorage, mooring"
             },
             {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
             },
             {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
+              "id": "bumbu masak",
+              "en": "seasoning, condiment"
             }
           ],
           "answer": 0,
-          "key": "four-407-l02"
+          "key": "four-346-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["boueki"],
+          "jp": "貿易",
+          "choices": [
+            {
+              "id": "perdagangan",
+              "en": "trade"
+            },
+            {
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
+            },
+            {
+              "id": "kenyang",
+              "en": "full stomach"
+            }
+          ],
+          "answer": 0,
+          "key": "four-345-l03"
         },
         {
           "kind": "drill",
@@ -2371,51 +2353,69 @@
             "en": "No way will I lose to him!"
           },
           "tokens": ["彼", "に", "負ける", "ものか"],
-          "distractors": ["眺める"],
-          "key": "four-385-l06"
+          "distractors": ["灯台"],
+          "key": "four-362-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nakunaru"],
+          "words": ["koukai"],
           "meaning": {
-            "id": "meninggal",
-            "en": "to pass away"
+            "id": "pelayaran",
+            "en": "voyage"
           },
-          "choices": ["亡くなる", "眺める", "預ける"],
+          "choices": ["航海", "空腹", "肉まん"],
           "answer": 0,
-          "key": "four-386-l04"
+          "key": "four-363-l04"
         },
         {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["toudai"],
-          "jp": "灯台",
-          "choices": ["灯台", "肉まん", "中華街"],
-          "answer": 0,
-          "key": "four-408-l02j"
+          "key": "four-383-l05",
+          "kind": "match",
+          "words": ["kuufuku", "yokohama", "keiyaku", "shukuhaku"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["mushiro"],
-          "jp": "むしろ",
+          "words": ["teihaku"],
+          "jp": "ていはく",
           "choices": [
             {
-              "id": "malahan, lebih baik",
-              "en": "rather, instead"
+              "id": "berlabuh",
+              "en": "anchorage, mooring"
             },
             {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
             },
             {
-              "id": "Pecinan (Chukagai)",
-              "en": "Chinatown"
+              "id": "bumbu masak",
+              "en": "seasoning, condiment"
             }
           ],
           "answer": 0,
-          "key": "four-409-l03"
+          "key": "four-384-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["boueki"],
+          "jp": "貿易",
+          "choices": [
+            {
+              "id": "perdagangan",
+              "en": "trade"
+            },
+            {
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
+            },
+            {
+              "id": "kenyang",
+              "en": "full stomach"
+            }
+          ],
+          "answer": 0,
+          "key": "four-386-l02"
         },
         {
           "kind": "drill",
@@ -2427,64 +2427,85 @@
             "en": "As if I would lie!"
           },
           "tokens": ["うそ", "なんか", "言う", "ものか"],
-          "distractors": ["眺める"],
-          "key": "four-387-l06"
+          "distractors": ["灯台"],
+          "key": "four-364-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["modoru"],
+          "words": ["wangan"],
           "meaning": {
-            "id": "kembali",
-            "en": "to return, go back"
+            "id": "tepi teluk",
+            "en": "bayfront"
           },
-          "choices": ["もどる", "眺める", "亡くなる"],
+          "choices": ["湾岸", "空腹", "満腹"],
           "answer": 0,
-          "key": "four-388-l04"
+          "key": "four-365-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["mageru"],
-          "jp": "曲げる",
-          "choices": [
-            {
-              "id": "membengkokkan",
-              "en": "to bend"
-            },
-            {
-              "id": "memandang",
-              "en": "to gaze at"
-            },
-            {
-              "id": "menitipkan",
-              "en": "to leave in care"
-            }
-          ],
+          "words": ["kaikoku"],
+          "jp": "開国",
+          "choices": ["開国", "空腹", "調味料"],
           "answer": 0,
-          "key": "four-411-l02"
+          "key": "four-387-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tada"],
-          "jp": "ただ",
+          "words": ["koukai"],
+          "jp": "航海",
           "choices": [
             {
-              "id": "hanya, namun",
-              "en": "only, however"
+              "id": "pelayaran",
+              "en": "voyage"
+            },
+            {
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
             },
             {
               "id": "bakpao daging",
               "en": "steamed meat bun"
-            },
-            {
-              "id": "pembukaan pelabuhan",
-              "en": "opening of the port"
             }
           ],
           "answer": 0,
-          "key": "four-413-l03"
+          "key": "four-389-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kagi", "kake"],
+          "trains": "wasureru",
+          "meaning": {
+            "id": "Saya lupa mengunci.",
+            "en": "I forgot to lock the door."
+          },
+          "tokens": ["かぎ", "を", "掛け", "わすれました"],
+          "distractors": ["みなとみらい"],
+          "key": "four-366-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kamotsu"],
+          "meaning": {
+            "id": "kargo, muatan",
+            "en": "cargo, freight"
+          },
+          "choices": ["貨物", "空腹", "中華街"],
+          "answer": 0,
+          "key": "four-367-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["nagameru"],
+          "jp": "眺める",
+          "choices": ["眺める", "曲げる", "もどる"],
+          "answer": 0,
+          "key": "four-392-l02j"
         }
       ],
       "sessions": [
@@ -2493,32 +2514,31 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-361-l06",
-            "four-363-l02",
+            "four-340-l06",
+            "four-342-l02",
             "s4-write-a",
-            "four-382-l04",
+            "four-344-l06",
             "s4-write-a2",
-            "four-365-l06",
-            "four-367-l02",
-            "four-362-l03",
-            "s4-write-b2"
+            "four-346-l02",
+            "s4-write-b2",
+            "four-345-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-383-l06",
-            "four-384-l04",
-            "four-405-l03",
-            "four-407-l02",
-            "four-385-l06",
-            "four-386-l04",
-            "four-408-l02j",
-            "four-409-l03",
-            "four-387-l06",
-            "four-388-l04",
-            "four-411-l02",
-            "four-413-l03"
+            "four-362-l06",
+            "four-363-l04",
+            "four-383-l05",
+            "four-384-l03",
+            "four-386-l02",
+            "four-364-l06",
+            "four-365-l04",
+            "four-387-l02j",
+            "four-389-l03",
+            "four-366-l06",
+            "four-367-l04",
+            "four-392-l02j"
           ]
         }
       ]
@@ -2536,14 +2556,14 @@
           "kind": "write",
           "target": "ni-sakidatte",
           "prompt": {
-            "id": "Katakan: menjelang buka pelabuhan, diskusi dimulai di teluk.",
-            "en": "Say: prior to opening the port, debate begins at the bay."
+            "id": "Katakan: menjelang pembukaan negara, diskusi dimulai di Yokohama.",
+            "en": "Say: prior to opening the country, debate began in Yokohama."
           },
           "accept": [
-            "^(?:かいこく|開国)にさきだって(?:わんがん|湾岸)で(?:ぎろん|議論)が(?:はじまります|始まります)$"
+            "^(?:かいこく|開国)にさきだって(?:よこはま|横浜)で(?:ぎろん|議論)がはじまりました$"
           ],
-          "example": "開国にさきだって、湾岸で議論が始まります",
-          "words": ["kaikoku", "wangan", "giron", "begin-masu"]
+          "example": "開国にさきだって、横浜で議論がはじまりました",
+          "words": ["kaikoku", "yokohama", "giron"]
         },
         {
           "key": "palm-write-b",
@@ -2565,82 +2585,13 @@
           "target": "wo-towazu",
           "prompt": {
             "id": "Katakan: Pecinan Yokohama ramai tanpa memandang harinya.",
-            "en": "Say: Yokohama Chinatown is lively regardless of the day."
+            "en": "Say: Yokohama Chinatown is lively regardless of the day of the week."
           },
           "accept": [
-            "^(?:よこはま|横浜)の(?:ちゅうかがい|中華街)は(?:ひ)をとわず(?:にぎやか|賑やか)です$"
+            "^(?:よこはま|横浜)の(?:ちゅうかがい|中華街)はようびをとわず(?:にぎやか|賑やか)です$"
           ],
-          "example": "横浜の中華街はひをとわずにぎやかです",
-          "words": ["yokohama", "chuukagai", "hi-day", "lively"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kagi", "kake"],
-          "trains": "wasureru",
-          "meaning": {
-            "id": "Saya lupa mengunci.",
-            "en": "I forgot to lock the door."
-          },
-          "tokens": ["かぎ", "を", "掛け", "わすれました"],
-          "distractors": ["みなとみらい"],
-          "key": "palm-427-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["mageru"],
-          "jp": "曲げる",
-          "choices": [
-            {
-              "id": "membengkokkan",
-              "en": "to bend"
-            },
-            {
-              "id": "memandang",
-              "en": "to gaze at"
-            },
-            {
-              "id": "menitipkan",
-              "en": "to leave in care"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-435-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["azukeru"],
-          "meaning": {
-            "id": "menitipkan",
-            "en": "to leave in care"
-          },
-          "choices": ["預ける", "眺める", "亡くなる"],
-          "answer": 0,
-          "key": "palm-436-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["nakunaru"],
-          "jp": "亡くなる",
-          "choices": [
-            {
-              "id": "meninggal",
-              "en": "to pass away"
-            },
-            {
-              "id": "memandang",
-              "en": "to gaze at"
-            },
-            {
-              "id": "menitipkan",
-              "en": "to leave in care"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-437-l02"
+          "example": "横浜の中華街はようびをとわずにぎやかです",
+          "words": ["yokohama", "chuukagai", "lively"]
         },
         {
           "kind": "drill",
@@ -2652,51 +2603,64 @@
             "en": "I forgot to buy souvenirs."
           },
           "tokens": ["お土産", "を", "買い", "わすれました"],
-          "distractors": ["灯台"],
-          "key": "palm-428-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kaikoku"],
-          "jp": "開国",
-          "choices": ["開国", "肉まん", "灯台"],
-          "answer": 0,
-          "key": "palm-438-l02j"
+          "distractors": ["開国"],
+          "key": "palm-406-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nakunaru"],
-          "jp": "亡くなる",
+          "words": ["wangan"],
+          "jp": "湾岸",
           "choices": [
             {
-              "id": "meninggal",
-              "en": "to pass away"
+              "id": "tepi teluk",
+              "en": "bayfront"
             },
             {
-              "id": "memandang",
-              "en": "to gaze at"
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
             },
             {
-              "id": "menitipkan",
-              "en": "to leave in care"
+              "id": "kenyang",
+              "en": "full stomach"
             }
           ],
           "answer": 0,
-          "key": "palm-439-l03"
+          "key": "palm-413-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["seiji"],
+          "words": ["funabin"],
           "meaning": {
-            "id": "politik",
-            "en": "politics"
+            "id": "pengiriman laut",
+            "en": "sea mail, surface mail"
           },
-          "choices": ["政治", "肉まん", "みなとみらい"],
+          "choices": ["船便", "空腹", "調味料"],
           "answer": 0,
-          "key": "palm-440-l04"
+          "key": "palm-414-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["koukai"],
+          "jp": "航海",
+          "choices": [
+            {
+              "id": "pelayaran",
+              "en": "voyage"
+            },
+            {
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
+            },
+            {
+              "id": "bakpao daging",
+              "en": "steamed meat bun"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-415-l02"
         },
         {
           "kind": "drill",
@@ -2708,8 +2672,64 @@
             "en": "I thought I had locked it."
           },
           "tokens": ["かぎ", "を", "掛けた", "つもりでした"],
-          "distractors": ["肉まん"],
-          "key": "palm-429-l06"
+          "distractors": ["客船"],
+          "key": "palm-407-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["minatomirai"],
+          "jp": "みなとみらい",
+          "choices": ["みなとみらい", "空腹", "調味料"],
+          "answer": 0,
+          "key": "palm-416-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kamotsu"],
+          "jp": "貨物",
+          "choices": [
+            {
+              "id": "kargo, muatan",
+              "en": "cargo, freight"
+            },
+            {
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
+            },
+            {
+              "id": "Pecinan (Chukagai)",
+              "en": "Chinatown"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-417-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["senchou"],
+          "meaning": {
+            "id": "kapten kapal",
+            "en": "ship captain"
+          },
+          "choices": ["船長", "空腹", "満腹"],
+          "answer": 0,
+          "key": "palm-418-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hisshi", "hashitta", "maniaimasen"],
+          "trains": "ta-tsumori",
+          "meaning": {
+            "id": "Saya kira sudah lari sekuat tenaga, tapi tak keburu.",
+            "en": "I thought I ran my hardest, but I didn't make it."
+          },
+          "tokens": ["必死", "に", "走った", "つもりでしたが、", "間に合いません", "でした"],
+          "distractors": ["灯台"],
+          "key": "palm-408-l06"
         }
       ],
       "sessions": [
@@ -2717,17 +2737,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-427-l06",
-            "palm-435-l03",
-            "palm-436-l04",
-            "palm-437-l02",
+            "palm-406-l06",
+            "palm-413-l03",
+            "palm-414-l04",
+            "palm-415-l02",
             "palm-write-b",
-            "palm-428-l06",
-            "palm-438-l02j",
-            "palm-439-l03",
+            "palm-407-l06",
+            "palm-416-l02j",
+            "palm-417-l03",
             "palm-write-b2",
-            "palm-440-l04",
-            "palm-429-l06"
+            "palm-418-l04",
+            "palm-408-l06"
           ]
         }
       ]
@@ -2760,27 +2780,27 @@
           "target": "wo-towazu",
           "prompt": {
             "id": "Katakan: Pecinan Yokohama ramai tanpa memandang harinya.",
-            "en": "Say: Yokohama Chinatown is lively regardless of the day."
+            "en": "Say: Yokohama Chinatown is lively regardless of the day of the week."
           },
           "accept": [
-            "^(?:よこはま|横浜)の(?:ちゅうかがい|中華街)は(?:ひ)をとわず(?:にぎやか|賑やか)です$"
+            "^(?:よこはま|横浜)の(?:ちゅうかがい|中華街)はようびをとわず(?:にぎやか|賑やか)です$"
           ],
-          "example": "横浜の中華街はひをとわずにぎやかです",
-          "words": ["yokohama", "chuukagai", "hi-day", "lively"]
+          "example": "横浜の中華街はようびをとわずにぎやかです",
+          "words": ["yokohama", "chuukagai", "lively"]
         },
         {
           "key": "rev-write-a2",
           "kind": "write",
           "target": "ni-sakidatte",
           "prompt": {
-            "id": "Katakan: menjelang pelayaran, saya memandang mercusuar.",
-            "en": "Say: prior to a voyage, I gaze at the lighthouse."
+            "id": "Katakan: menjelang pelayaran, saya memeriksa keselamatan mercusuar dan laut.",
+            "en": "Say: prior to the voyage, I check the safety of the lighthouse and sea."
           },
           "accept": [
-            "^(?:こうかい|航海)にさきだって(?:とうだい|灯台)と(?:うみ|海)を(?:ながめる|眺める)ことにしています$"
+            "^(?:こうかい|航海)にさきだって(?:とうだい|灯台)や(?:うみ|海)の(?:あんぜん|安全)を(?:しらべます|調べます)$"
           ],
-          "example": "航海にさきだって、灯台と海を眺めることにしています",
-          "words": ["koukai", "toudai", "sea", "nagameru"]
+          "example": "航海にさきだって、灯台や海の安全を調べます",
+          "words": ["koukai", "toudai", "sea", "safe-na", "shirabemasu"]
         },
         {
           "key": "rev-write-b2",
@@ -2799,88 +2819,51 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["nagameru", "toudai", "minatomirai", "kaikoku", "chuukagai", "nikuman"]
+          "words": ["nagameru", "toudai", "minatomirai", "kaikoku"]
+        },
+        {
+          "key": "rev-match-2",
+          "kind": "match",
+          "words": ["hatoba", "kyakusen", "chuukagai", "nikuman"]
+        },
+        {
+          "key": "rev-match-3",
+          "kind": "match",
+          "words": ["choumiryou", "koushinryou", "manpuku", "kuufuku"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["intai"],
+          "words": ["fuufu"],
           "meaning": {
-            "id": "pensiun",
-            "en": "retirement"
+            "id": "suami istri",
+            "en": "married couple"
           },
-          "choices": ["引退", "肉まん", "中華街"],
+          "choices": ["夫婦", "空腹", "肉まん"],
           "answer": 0,
-          "key": "review-463-l04"
+          "key": "review-442-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["modoru"],
-          "jp": "もどる",
+          "words": ["wangan"],
+          "jp": "湾岸",
           "choices": [
             {
-              "id": "kembali",
-              "en": "to return, go back"
+              "id": "tepi teluk",
+              "en": "bayfront"
             },
             {
-              "id": "memandang",
-              "en": "to gaze at"
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
             },
             {
-              "id": "meninggal",
-              "en": "to pass away"
+              "id": "kenyang",
+              "en": "full stomach"
             }
           ],
           "answer": 0,
-          "key": "review-465-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hisshi", "hashitta", "maniaimasen"],
-          "trains": "ta-tsumori",
-          "meaning": {
-            "id": "Saya kira sudah lari sekuat tenaga, tapi tak keburu.",
-            "en": "I thought I ran my hardest, but I didn't make it."
-          },
-          "tokens": ["必死", "に", "走った", "つもりでしたが、", "間に合いません", "でした"],
-          "distractors": ["眺める"],
-          "key": "review-470-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kenri"],
-          "meaning": {
-            "id": "hak",
-            "en": "right"
-          },
-          "choices": ["権利", "肉まん", "中華街"],
-          "answer": 0,
-          "key": "review-467-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["azukeru"],
-          "jp": "預ける",
-          "choices": [
-            {
-              "id": "menitipkan",
-              "en": "to leave in care"
-            },
-            {
-              "id": "memandang",
-              "en": "to gaze at"
-            },
-            {
-              "id": "meninggal",
-              "en": "to pass away"
-            }
-          ],
-          "answer": 0,
-          "key": "review-469-l02"
+          "key": "review-444-l02"
         },
         {
           "kind": "drill",
@@ -2892,64 +2875,77 @@
             "en": "He pitched to the very end."
           },
           "tokens": ["彼", "は", "最後", "まで", "投げ", "ぬきました"],
-          "distractors": ["眺める"],
-          "key": "review-474-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["modoru"],
-          "jp": "もどる",
-          "choices": [
-            {
-              "id": "kembali",
-              "en": "to return, go back"
-            },
-            {
-              "id": "memandang",
-              "en": "to gaze at"
-            },
-            {
-              "id": "meninggal",
-              "en": "to pass away"
-            }
-          ],
-          "answer": 0,
-          "key": "review-464-l03"
+          "distractors": ["灯台"],
+          "key": "review-449-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["media"],
+          "words": ["sasaeru"],
           "meaning": {
-            "id": "media massa",
-            "en": "media"
+            "id": "mendukung, menopang",
+            "en": "to support"
           },
-          "choices": ["メディア", "肉まん", "みなとみらい"],
+          "choices": ["支える", "眺める", "亡くなる"],
           "answer": 0,
-          "key": "review-471-l04"
+          "key": "review-446-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["seiji"],
-          "jp": "政治",
+          "words": ["kamotsu"],
+          "jp": "貨物",
           "choices": [
             {
-              "id": "politik",
-              "en": "politics"
+              "id": "kargo, muatan",
+              "en": "cargo, freight"
             },
             {
-              "id": "bakpao daging",
-              "en": "steamed meat bun"
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
             },
             {
-              "id": "Minato Mirai",
-              "en": "Minato Mirai"
+              "id": "Pecinan (Chukagai)",
+              "en": "Chinatown"
             }
           ],
           "answer": 0,
-          "key": "review-473-l02"
+          "key": "review-448-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nagoya", "road", "hashiri"],
+          "trains": "nuku",
+          "meaning": {
+            "id": "Saya berlari menyusuri jalan Nagoya sampai tuntas.",
+            "en": "I ran the Nagoya course to the end."
+          },
+          "tokens": ["名古屋", "の", "道", "を", "走り", "ぬきました"],
+          "distractors": ["波止場"],
+          "key": "review-453-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["funabin"],
+          "jp": "船便",
+          "choices": [
+            {
+              "id": "pengiriman laut",
+              "en": "sea mail, surface mail"
+            },
+            {
+              "id": "lapar, perut kosong",
+              "en": "hunger, empty stomach"
+            },
+            {
+              "id": "bumbu masak",
+              "en": "seasoning, condiment"
+            }
+          ],
+          "answer": 0,
+          "key": "review-443-l03"
         }
       ],
       "sessions": [
@@ -2958,18 +2954,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-463-l04",
-            "review-465-l02",
-            "review-470-l06",
+            "review-442-l04",
+            "review-444-l02",
+            "review-449-l06",
             "rev-write-b",
-            "review-467-l04",
-            "review-469-l02",
-            "review-474-l06",
+            "rev-match-2",
+            "review-446-l04",
+            "review-448-l02",
             "rev-write-a2",
-            "review-464-l03",
+            "review-453-l06",
+            "rev-match-3",
             "rev-write-b2",
-            "review-471-l04",
-            "review-473-l02"
+            "review-443-l03"
           ]
         }
       ]
