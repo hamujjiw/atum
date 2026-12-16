@@ -67,6 +67,26 @@ CITY_STAGES = [
         'Jalan-jalan di Osu', 'Menara TV', 'Pabrik mobil', 'Kereta masa depan',
         'Akuarium', 'Dragons', 'Inuyama', 'Pamit dari Nagoya',
     ]),
+    ('Shizuoka', [
+        'Tiba & Fuji', 'Teh & Sungai', 'Shiraito & Sunpu', 'Shimizu & Kuliner',
+        'Panen & Kebun', 'Pesisir Izu', 'Onsen Atami', 'Hamamatsu',
+        'Danau Hamana', 'Kereta & Kriya', 'Tekstil & Mesin', 'Sehat & Pamit',
+    ]),
+    ('Yokohama', [
+        'Pelabuhan Yokohama', 'Pecinan dan Gudang Bata', 'Seni dan bisnis', 'Pasar dan kerja tim',
+        'Prestasi dan ekonomi', 'Taman Yamashita', 'Pantai dan cuaca teluk', 'Harapan dan sejarah',
+        'Gaya hidup dan rapat', 'Kereta dan layanan', 'Media dan festival', 'Menuju Tokyo',
+    ]),
+    ('Tokyo', [
+        'Tiba di Tokyo', 'Shibuya dan Asakusa', 'Tradisi dan Akihabara', 'Marunouchi',
+        'Keputusan dan hukum', 'Alam dan sains', 'Kampus dan riset', 'Sastra dan keseharian',
+        'Aturan publik', 'Opini kritis', 'Perubahan zaman', 'Puncak Tokyo',
+    ]),
+    ('Sendai', [
+        'Tiba di Sendai', 'Sake & Gyutan', 'Teluk Matsushima', 'Musim Tohoku',
+        'Aoba & Kimono', 'Zao & Satwa', 'Geologi & Kriya', 'Standar & Festival',
+        'Pustaka & Media', 'Sastra & Kampus', 'Sehat & Ekonomi', 'Tanabata & Puncak',
+    ]),
 ]
 
 
@@ -1567,7 +1587,7 @@ svg.wbox.trace path{ fill:none; stroke:var(--ghost); stroke-width:4; stroke-line
 .turn .jp{ font-size:12.5pt } .turn .id{ color:var(--sumi-2); font-size:8.8pt }
 .culture{ display:grid; grid-template-columns:1fr 1fr; gap:10pt; break-inside:avoid }
 .culture div{ background:var(--washi); border:1pt solid var(--line); border-radius:10pt; padding:8pt 11pt; font-size:9.3pt }
-.culture b{ display:block; margin-bottom:2pt }
+.culture > div > b:first-child{ display:block; margin-bottom:2pt }
 
 .page-last h2:first-child{ margin-top:0 }
 .stamp-row{ display:grid; grid-template-columns:1fr 104pt; gap:12pt; align-items:center; break-inside:avoid }
