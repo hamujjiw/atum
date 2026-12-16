@@ -4,7 +4,7 @@ import { BottomSheet, Button, Cat, Icon, Jp, Paw } from '@/components/ui'
 import { DemoPresets } from '@/demo/DemoPresets'
 import { demoEnabled } from '@/demo/applyPreset'
 import { DemoReturn } from '@/demo/DemoReturn'
-import { type MascotId } from '@/domain/mascot'
+import { type CatExpression, type MascotId } from '@/domain/mascot'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { delay, reducedMotion } from '@/lib/motion'
@@ -18,6 +18,19 @@ import { cssRect, pageZoom, viewportHeight, viewportWidth } from '@/lib/zoom'
  * Keempat kucing di padang rumput: dua di belakang lebih kecil dekat cakrawala, dua di depan lebih besar.
  * Urutan array adalah urutan muncul satu per satu dari balik rumput saat pembuka.
  */
+const REST_EXPR: Record<MascotId, CatExpression> = {
+  atum: 'normal',
+  miko: 'sleepy',
+  ace: 'smug',
+  mochi: 'normal',
+}
+const TAP_EXPR: Record<MascotId, CatExpression> = {
+  atum: 'starry',
+  miko: 'happy',
+  ace: 'fired',
+  mochi: 'love',
+}
+
 const ORDER: MascotId[] = ['miko', 'ace', 'atum', 'mochi']
 
 const SPOT: Record<MascotId, Record<string, string | number>> = {
@@ -155,6 +168,7 @@ export function Welcome() {
                     <Cat
                       mascot={mascot}
                       mood={bouncing(mascot) ? 'happy' : 'idle'}
+                      expression={bouncing(mascot) ? TAP_EXPR[mascot] : REST_EXPR[mascot]}
                       size="100%"
                       label=""
                     />

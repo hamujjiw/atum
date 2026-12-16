@@ -13,6 +13,7 @@ import {
 } from '@/domain/examMode'
 import { isUpcomingLevel, UPCOMING_LEVELS } from '@/domain/city'
 import { LATSOL_TYPES, type LatsolLevel, type LatsolType } from '@/domain/latsol'
+import { useGuestGate } from '@/hooks/useGuestGate'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
@@ -39,7 +40,7 @@ export function JlptRoute() {
 
   return (
     <div className={styles.screen}>
-      <header className={styles.top}>
+      <header className={cx(styles.top, hub.jlptTop)}>
         <IconButton icon="close" label={t.common.close} onClick={() => navigate('/ulangan')} />
       </header>
       <main className={hub.jlptMain}>
@@ -85,7 +86,7 @@ const LATSOL_ICONS: Record<LatsolType, IconName> = {
 
 /** Latihan soal: set 10 soal per jenis, terbuka untuk semua orang tanpa syarat Paw. */
 function LatsolBlock({ level }: { level: LatsolLevel }) {
-  const navigate = useNavigate()
+  const { go, prompt: guestPrompt } = useGuestGate()
   return (
     <section className={hub.latsol} aria-labelledby="latsol-title">
       <div className={hub.latsolHead}>
@@ -100,16 +101,17 @@ function LatsolBlock({ level }: { level: LatsolLevel }) {
             key={type}
             icon={LATSOL_ICONS[type]}
             title={t.latsol.types[type]}
-            onClick={() => navigate(`/ujian/latsol/${level.toLowerCase()}/${type}`)}
+            onClick={() => go(`/ujian/latsol/${level.toLowerCase()}/${type}`)}
           />
         ))}
       </DrillGrid>
+      {guestPrompt}
     </section>
   )
 }
 
 function SimulationPanel({ level }: { level: SimulationLevel }) {
-  const navigate = useNavigate()
+  const { go, prompt: guestPrompt } = useGuestGate()
   const { progress } = useAppState()
   const admin = useAdmin()
   const content = useAsync(() => contentService.getSimulation(level), [level])
@@ -202,7 +204,7 @@ function SimulationPanel({ level }: { level: SimulationLevel }) {
       </section>
       <div className={hub.n5Foot}>
         {open && (
-          <Button block onClick={() => navigate(`/ujian/${SIMULATIONS[level].path}`)}>
+          <Button block onClick={() => go(`/ujian/${SIMULATIONS[level].path}`)}>
             {sim.official ? t.exam.simStart : t.exam.practiceStart}
           </Button>
         )}
@@ -210,12 +212,13 @@ function SimulationPanel({ level }: { level: SimulationLevel }) {
           variant={open ? 'ghost' : 'secondary'}
           block
           onClick={() =>
-            navigate(level === 'N5' ? '/ujian/contoh' : `/ujian/contoh-${level.toLowerCase()}`)
+            go(level === 'N5' ? '/ujian/contoh' : `/ujian/contoh-${level.toLowerCase()}`)
           }
         >
           {t.exam.sampleStart}
         </Button>
       </div>
+      {guestPrompt}
     </>
   )
 }

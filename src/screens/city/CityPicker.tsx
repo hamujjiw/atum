@@ -14,6 +14,7 @@ import {
 import type { CityView } from '@/domain/courseView'
 import { pawEvidence } from '@/domain/paw01'
 import { pawsOfCity } from '@/domain/pawMap'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useCity } from '@/hooks/useCity'
 import { course } from '@/services/local/contentService'
@@ -30,6 +31,7 @@ export function CityPicker() {
   const navigate = useNavigate()
   const view = useCourseView()
   const { user, auth, progress } = useAppState()
+  const admin = useAdmin()
   const { now } = useStats()
   const { city: current, select } = useCity(view)
   const [ticketTo, setTicketTo] = useState<CityView | null>(null)
@@ -70,7 +72,7 @@ export function CityPicker() {
       setOpenId(inLevel[0]?.meta.id ?? null)
     }
   }
-  const guestBlocked = auth.status === 'guest' && progress.guestLessonUsed
+  const guestBlocked = !admin && auth.status === 'guest' && progress.guestLessonUsed
 
   /** Satu kota terbuka sekaligus; kartu yang baru terbuka digulir ke layar setelah geraknya selesai. */
   const toggle = (id: string) => {

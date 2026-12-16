@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate, useNavigate, useParams } from 'react-router'
+import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { planKanaSession } from '@/domain/kanaSession'
 import { kanaPassed, marksLessonDone } from '@/domain/kanaGate'
@@ -19,14 +19,16 @@ import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
 import { newItemsText, resultStats } from '../lesson/format'
 import { Summary, SummaryButton } from '../lesson/Summary'
+import { LoginPrompt } from '../login/LoginPrompt'
 import { scriptOf } from './script'
 
 type Mode = 'learn' | 'practice' | 'confusable'
 
 export function KanaSession({ mode }: { mode: Mode }) {
   const navigate = useNavigate()
+  const location = useLocation()
   const { script } = useParams()
-  const { srs, progress, user } = useLearnedView()
+  const { auth, srs, progress, user } = useLearnedView()
   const view = useCourseView()
   const kanaScript = scriptOf(script)
   const admin = useAdmin()
@@ -62,6 +64,7 @@ export function KanaSession({ mode }: { mode: Mode }) {
       : null
   })
   const [done, setDone] = useState<{ outcome: Outcome; result: PlayerResult } | null>(null)
+  const [showLogin, setShowLogin] = useState(false)
 
   const back = () => navigate('/kana', { replace: true, state: { script: kanaScript } })
 
@@ -114,31 +117,41 @@ export function KanaSession({ mode }: { mode: Mode }) {
   }
 
   const { outcome, result } = done
+  const guestBlocked = !admin && auth.status === 'guest' && progress.guestLessonUsed
   return (
-    <Summary
-      title={
-        result.perfect
-          ? t.summary.perfectTitle
-          : mode === 'learn'
-            ? kanaScript === 'kanji'
-              ? t.kana.learnKanjiDone
-              : t.kana.learnDone
-            : t.kana.practiceDone
-      }
-      outcome={outcome}
-      perfect={result.perfect}
-      stats={resultStats({
-        xp: outcome.xpGained,
-        accuracy: result.accuracy,
-        durationMs: result.durationMs,
-        questions: plan.questions.length,
-      })}
-      items={
-        mode === 'learn'
-          ? newItemsText(outcome.newItems)
-          : t.kana.practiceCount(plan.questions.length)
-      }
-      actions={<SummaryButton onClick={back} />}
-    />
+    <>
+      <Summary
+        title={
+          result.perfect
+            ? t.summary.perfectTitle
+            : mode === 'learn'
+              ? kanaScript === 'kanji'
+                ? t.kana.learnKanjiDone
+                : t.kana.learnDone
+              : t.kana.practiceDone
+        }
+        outcome={outcome}
+        perfect={result.perfect}
+        stats={resultStats({
+          xp: outcome.xpGained,
+          accuracy: result.accuracy,
+          durationMs: result.durationMs,
+          questions: plan.questions.length,
+        })}
+        items={
+          mode === 'learn'
+            ? newItemsText(outcome.newItems)
+            : t.kana.practiceCount(plan.questions.length)
+        }
+        actions={<SummaryButton onClick={() => (guestBlocked ? setShowLogin(true) : back())} />}
+      />
+      <LoginPrompt
+        open={showLogin}
+        required
+        returnTo={`${location.pathname}${location.search}`}
+        onClose={back}
+        onLinked={back}
+      />
+    </>
   )
 }

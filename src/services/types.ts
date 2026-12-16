@@ -75,6 +75,8 @@ export interface Settings {
   adopted?: boolean
   /** Waktu progres di-reset untuk rilis N5; pemberitahuan tampil sekali lalu kolom ini dihapus. */
   resetNotice?: number
+  /** Tur pengenalan fitur di /belajar sudah selesai atau dilewati. */
+  tourSeen?: boolean
 }
 
 export interface Onboarding {
@@ -396,7 +398,11 @@ export interface ReportService {
 }
 
 export interface ProgressService {
-  recordKanaAttempt(groups: readonly KanaGroupId[], answers: readonly string[]): KanaGroupId[]
+  recordKanaAttempt(
+    groups: readonly KanaGroupId[],
+    answers: readonly string[],
+    options?: { verification?: boolean },
+  ): KanaGroupId[]
   /** Pelajaran "Huruf bertitik" selesai (aturan ゛ ゜, sebelum tes kana). */
   completeMarksLesson(): void
   chooseKanaStart(): void
@@ -466,6 +472,8 @@ export interface ProgressService {
   markShopSeen(): Promise<void>
   /** Ikon Toko sudah memantul sekali. */
   markShopNudged(): Promise<void>
+  /** Menandai tur pengenalan aplikasi di Belajar sudah dilihat atau dilewati. */
+  markTourSeen(): Promise<void>
 }
 
 /** `tap`: getar halus saat memilih jawaban di mode ujian, tanpa bunyi supaya benar atau salah tidak bocor. */

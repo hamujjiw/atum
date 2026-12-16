@@ -7,6 +7,7 @@ import { Button, Cat, Icon } from '@/components/ui'
 import { inCourse } from '@/domain/practice'
 import { HOUR } from '@/domain/dates'
 import { MASTERED_LEVEL, nextReview } from '@/domain/srs'
+import { useGuestGate } from '@/hooks/useGuestGate'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useDevicePref } from '@/hooks/useDevicePref'
 import { ExamHub } from '@/screens/exam/ExamHub'
@@ -59,6 +60,7 @@ const LEVEL_GROUPS = [[1], [2, 3], [4, 5], [MASTERED_LEVEL]]
 
 function ReviewPanel({ onOpenLatsol }: { onOpenLatsol: () => void }) {
   const navigate = useNavigate()
+  const { go, prompt: guestPrompt } = useGuestGate()
   const srs = useActiveSrs(true)
   const { due, now } = useStats()
   const items = inCourse(srs.items, itemsById)
@@ -86,7 +88,7 @@ function ReviewPanel({ onOpenLatsol }: { onOpenLatsol: () => void }) {
       {all.length === 0 ? (
         <section className={styles.empty} aria-labelledby="empty-review-title">
           <span className={styles.emptyScene}>
-            <Cat mascot="ace" mood="happy" size={112} label="" />
+            <Cat mascot="ace" mood="wave" expression="wink" size={112} label="" />
             <Icon name="book" size={32} className={styles.sceneBadge} />
           </span>
           <h2 id="empty-review-title" className={styles.summaryCount}>
@@ -101,7 +103,7 @@ function ReviewPanel({ onOpenLatsol }: { onOpenLatsol: () => void }) {
         <section className={styles.summary} aria-label={t.review.readyNow}>
           <span className={styles.summaryCount}>{t.review.count(due.length)}</span>
           <span className={page.small}>{t.review.dueMeta(weakCount)}</span>
-          <Button className={styles.startButton} onClick={() => navigate('/ulangan/sesi')}>
+          <Button className={styles.startButton} onClick={() => go('/ulangan/sesi')}>
             {t.review.start}
           </Button>
         </section>
@@ -144,6 +146,7 @@ function ReviewPanel({ onOpenLatsol }: { onOpenLatsol: () => void }) {
       )}
 
       <WordList />
+      {guestPrompt}
     </>
   )
 }

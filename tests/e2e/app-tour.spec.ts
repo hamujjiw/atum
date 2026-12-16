@@ -1,0 +1,272 @@
+import { expect, test, type Page } from './base.ts'
+import { accountState, passedKana, seedAccount } from './accounts.ts'
+import { expectNoHorizontalScroll } from './helpers.ts'
+
+const ID_STEPS = [
+  { target: 'map', title: 'Jejak Paw & Kafe' },
+  { target: 'city', title: 'Papan Kota' },
+  { target: 'tab-review', title: 'Ulangan, Pola & JLPT' },
+  { target: 'tab-kana', title: 'Huruf & Kanji' },
+  { target: 'tab-words', title: 'Koleksi Kata' },
+  { target: 'tab-profile', title: 'Profil, Buku Paw & Lemari' },
+] as const
+
+const KANA_STEPS = [
+  { target: 'kana-start', title: 'Gerbang Kana' },
+  { target: 'tab-learn', title: 'Peta Kota & Paw' },
+  { target: 'tab-review', title: 'Ulangan, Pola & JLPT' },
+  { target: 'tab-words', title: 'Koleksi Kata' },
+  { target: 'tab-profile', title: 'Profil, Buku Paw & Lemari' },
+] as const
+
+function firstTimeState(withArrival = true, withKana = true) {
+  const state = accountState('new')
+  delete state.user!.settings.tourSeen
+  if (!withArrival) delete state.user!.settings.arrivals
+  if (!withKana) delete state.progress.kana
+  return state
+}
+
+async function tourSeen(page: Page) {
+  return page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).user.settings.tourSeen)
+}
+
+async function expectCardFitsViewport(page: Page, width: number, height: number) {
+  const card = page.locator('[data-tour-card]')
+  await expect(card).toBeVisible()
+  await expect
+    .poll(async () => {
+      const box = await card.boundingBox()
+      if (!box) return false
+      return (
+        box.x >= 0 &&
+        box.y >= 0 &&
+        box.x + box.width <= width + 1 &&
+        box.y + box.height <= height + 1
+      )
+    })
+    .toBe(true)
+  await expectNoHorizontalScroll(page)
+}
+
+for (const [label, width, height] of [
+  ['HP 375x660', 375, 660],
+  ['HP 360x640', 360, 640],
+  ['Desktop 1280x800', 1280, 800],
+] as const) {
+  test(`tur pengenalan: 6 langkah pengguna baru di ${label} lalu tidak muncul lagi`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height })
+    await seedAccount(page, firstTimeState(false))
+    await page.goto('/belajar')
+    // Pengguna pertama melewati sambutan kota Fukuoka lalu langsung mendapat tur sorotan.
+    await expect(page).toHaveURL(/\/tiba$/)
+    await page.getByRole('button', { name: 'Jelajahi Fukuoka', exact: true }).click()
+    await expect(page).toHaveURL(/\/belajar$/)
+
+    const dialog = page.getByRole('dialog', { name: ID_STEPS[0].title })
+    await expect(dialog).toBeVisible()
+    await expect(dialog.getByRole('button', { name: 'Kembali', exact: true })).toHaveCount(0)
+
+    for (let index = 0; index < ID_STEPS.length; index += 1) {
+      const step = ID_STEPS[index]!
+      const card = page.getByRole('dialog', { name: step.title })
+      await expect(card).toBeVisible()
+      await expect(
+        card.getByText(`${index + 1} / ${ID_STEPS.length}`, { exact: true }),
+      ).toBeVisible()
+      const spotlight = page.locator(`[data-tour-spotlight="${step.target}"]`)
+      await expect(spotlight).toBeVisible()
+      if (step.target === 'map' && width < 1024) {
+        // Pastikan jari Paw yang disorot sudah digulir naik di atas bar tab bawah.
+        await expect
+          .poll(async () => {
+            const box = await spotlight.boundingBox()
+            return box ? box.y + box.height : height
+          })
+          .toBeLessThan(height - 76)
+      }
+      await expectCardFitsViewport(page, width, height)
+
+      // Pastikan tombol Kembali bekerja di langkah ke-2.
+      if (index === 1) {
+        await card.getByRole('button', { name: 'Kembali', exact: true }).click()
+        await expect(page.getByRole('dialog', { name: ID_STEPS[0].title })).toBeVisible()
+        await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+        await expect(card).toBeVisible()
+      }
+
+      const nextName = index === ID_STEPS.length - 1 ? 'Mulai belajar' : 'Lanjut'
+      await card.getByRole('button', { name: nextName, exact: true }).click()
+    }
+
+    await expect(page.locator('[data-tour-card]')).toHaveCount(0)
+    expect(await tourSeen(page)).toBe(true)
+
+    // Muat ulang: tur tidak tampil lagi.
+    await page.reload()
+    await expect(page.getByRole('button', { name: 'Ganti kota', exact: true })).toBeVisible()
+    await page.waitForTimeout(300)
+    await expect(page.locator('[data-tour-card]')).toHaveCount(0)
+  })
+}
+
+test('tur pengenalan: tombol Lewati langsung menutup dan menyimpan tourSeen', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await seedAccount(page, firstTimeState(true))
+  await page.goto('/belajar')
+
+  const dialog = page.getByRole('dialog', { name: ID_STEPS[0].title })
+  await expect(dialog).toBeVisible()
+  await dialog.getByRole('button', { name: 'Lewati', exact: true }).click()
+
+  await expect(page.locator('[data-tour-card]')).toHaveCount(0)
+  expect(await tourSeen(page)).toBe(true)
+
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Ganti kota', exact: true })).toBeVisible()
+  await page.waitForTimeout(300)
+  await expect(page.locator('[data-tour-card]')).toHaveCount(0)
+})
+
+test('tur pengenalan: papan ketik ArrowRight maju dan Escape menutup', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await seedAccount(page, firstTimeState(true))
+  await page.goto('/belajar')
+
+  await expect(page.getByRole('dialog', { name: ID_STEPS[0].title })).toBeVisible()
+  await page.keyboard.press('ArrowRight')
+  await expect(page.getByRole('dialog', { name: ID_STEPS[1].title })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('[data-tour-card]')).toHaveCount(0)
+  expect(await tourSeen(page)).toBe(true)
+})
+
+test('tur pengenalan: bisa diputar ulang dari Pengaturan dan mendukung bahasa Inggris', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await seedAccount(page, accountState('new'))
+  await page.goto('/pengaturan')
+
+  // Bahasa Indonesia: klik "Tur pengenalan aplikasi" membuka tur di /belajar walau tourSeen sudah true.
+  await page.getByRole('button', { name: 'Tur pengenalan aplikasi', exact: true }).click()
+  await expect(page).toHaveURL(/\/belajar$/)
+  await expect(page.getByRole('dialog', { name: ID_STEPS[0].title })).toBeVisible()
+  await page.getByRole('button', { name: 'Lewati', exact: true }).click()
+  await expect(page.locator('[data-tour-card]')).toHaveCount(0)
+
+  // Muat ulang tidak membuka tur lagi setelah putar ulang ditutup.
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Ganti kota', exact: true })).toBeVisible()
+  await page.waitForTimeout(300)
+  await expect(page.locator('[data-tour-card]')).toHaveCount(0)
+
+  // Bahasa Inggris: putar ulang dari Settings.
+  await page.goto('/pengaturan')
+  await page.getByRole('radio', { name: 'English', exact: true }).click()
+  await page.getByRole('button', { name: 'App guided tour', exact: true }).click()
+  await expect(page).toHaveURL(/\/belajar$/)
+  const enCard = page.getByRole('dialog', { name: 'Paw Trail & Cafe' })
+  await expect(enCard).toBeVisible()
+  await enCard.getByRole('button', { name: 'Skip', exact: true }).click()
+  await expect(page.locator('[data-tour-card]')).toHaveCount(0)
+})
+
+for (const [label, width, height] of [
+  ['HP 375x660', 375, 660],
+  ['Desktop 1280x800', 1280, 800],
+] as const) {
+  test(`tur gerbang kana: 5 langkah di /kana (${label}) lalu tidak muncul lagi di /belajar`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height })
+    await seedAccount(page, firstTimeState(true, false))
+    await page.goto('/kana')
+
+    for (let index = 0; index < KANA_STEPS.length; index += 1) {
+      const step = KANA_STEPS[index]!
+      const card = page.getByRole('dialog', { name: step.title })
+      await expect(card).toBeVisible()
+      await expect(
+        card.getByText(`${index + 1} / ${KANA_STEPS.length}`, { exact: true }),
+      ).toBeVisible()
+      await expect(page.locator(`[data-tour-spotlight="${step.target}"]`)).toBeVisible()
+      await expectCardFitsViewport(page, width, height)
+
+      const nextName = index === KANA_STEPS.length - 1 ? 'Mulai belajar' : 'Lanjut'
+      await card.getByRole('button', { name: nextName, exact: true }).click()
+    }
+
+    await expect(page.locator('[data-tour-card]')).toHaveCount(0)
+    expect(await tourSeen(page)).toBe(true)
+
+    // Muat ulang /kana: tur tidak tampil lagi.
+    await page.reload()
+    await expect(page.getByRole('button', { name: 'Tes kana', exact: true })).toBeVisible()
+    await page.waitForTimeout(250)
+    await expect(page.locator('[data-tour-card]')).toHaveCount(0)
+
+    // Setelah lulus kana dan masuk /belajar: tidak tampil tur kedua kalinya karena tourSeen sudah true.
+    await page.evaluate((kana) => {
+      const state = JSON.parse(localStorage.getItem('atum:v1')!)
+      state.progress.kana = kana
+      localStorage.setItem('atum:v1', JSON.stringify(state))
+    }, passedKana())
+    await page.goto('/belajar')
+    await expect(page.getByRole('button', { name: 'Ganti kota', exact: true })).toBeVisible()
+    await page.waitForTimeout(300)
+    await expect(page.locator('[data-tour-card]')).toHaveCount(0)
+  })
+}
+
+test('tur gerbang kana: pengguna belum buka Paw tetap bisa putar ulang dari Pengaturan', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  const state = accountState('new')
+  delete state.progress.kana
+  await seedAccount(page, state)
+  await page.goto('/pengaturan')
+
+  await page.getByRole('button', { name: 'Tur pengenalan aplikasi', exact: true }).click()
+  await expect(page).toHaveURL(/\/kana$/)
+  await expect(page.getByRole('dialog', { name: 'Gerbang Kana' })).toBeVisible()
+  await page.getByRole('button', { name: 'Lewati', exact: true }).click()
+  await expect(page.locator('[data-tour-card]')).toHaveCount(0)
+})
+
+test('rute belajarmu: muat tanpa gulir di 360x640 & 375x660 dengan kota dan Atum utuh', async ({
+  page,
+}) => {
+  for (const [width, height] of [
+    [360, 640],
+    [375, 660],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await seedAccount(page, accountState('new'))
+    await page.goto('/onboarding')
+    await page.getByRole('radio', { name: /Budaya/ }).click()
+    const next = page.getByRole('button', { name: 'Lanjut', exact: true })
+    await next.click()
+    await next.click()
+    await page.getByRole('radio', { name: /Belum sama sekali/ }).click()
+    await next.click()
+
+    const route = page.getByRole('list', { name: 'Rute belajarmu' })
+    await expect(route.getByRole('listitem')).toHaveText([
+      /Kana.*Dasar/,
+      /JLPT N5.*Fukuoka · Hiroshima/,
+      /JLPT N4.*Okayama · Kobe/,
+      /JLPT N3.*Osaka · Kyoto · Nagoya/,
+      /Segera hadir.*N2/,
+    ])
+    await expect(next).toBeInViewport({ ratio: 1 })
+    const fits = await page.evaluate(() => ({
+      widthOk: document.documentElement.scrollWidth <= window.innerWidth,
+      heightOk: document.documentElement.scrollHeight <= window.innerHeight,
+    }))
+    expect(fits).toEqual({ widthOk: true, heightOk: true })
+  }
+})

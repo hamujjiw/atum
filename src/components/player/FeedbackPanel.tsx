@@ -1,11 +1,18 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Button, Cat, Icon } from '@/components/ui'
+import type { CatExpression } from '@/domain/mascot'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
 import styles from './Player.module.css'
 
+const OK_EXPRESSIONS: readonly CatExpression[] = ['happy', 'wink', 'smug', 'starry']
+const WARN_EXPRESSIONS: readonly CatExpression[] = ['shy', 'pout', 'dizzy']
+const BAD_EXPRESSIONS: readonly CatExpression[] = ['shock', 'shy', 'dizzy']
+
 interface FeedbackPanelProps {
   correct: boolean
+  /** Nada kuning hangat untuk latihan yang selesai tapi sempat keliru, misalnya Pasangkan (L05). */
+  warn?: boolean
   title?: string
   detail?: ReactNode
   /** Lembar turun karena soal sedang berganti. */
@@ -24,6 +31,7 @@ interface FeedbackPanelProps {
 
 export function FeedbackPanel({
   correct,
+  warn = false,
   title,
   detail,
   leaving = false,
@@ -40,13 +48,15 @@ export function FeedbackPanel({
     button.current?.focus({ preventScroll: true })
   }, [])
 
+  const tone = note ? 'note' : correct ? 'ok' : warn ? 'warn' : 'bad'
+
   return (
     <section
       className={cx(
         styles.feedback,
         inline && styles.inline,
         compact && styles.fbCompact,
-        note ? styles.note : correct ? styles.ok : styles.bad,
+        styles[tone],
         leaving && styles.leave,
       )}
       inert={leaving}
@@ -56,7 +66,7 @@ export function FeedbackPanel({
           <Cat mood="idle" size="var(--peek-size)" label="" animated={false} />
         </span>
       )}
-      <div className={cx(styles.fbHead, !correct && !note && styles.fbCorrection)}>
+      <div className={cx(styles.fbHead, tone === 'bad' && styles.fbCorrection)}>
         {peek && !note ? (
           <button
             type="button"
@@ -65,19 +75,34 @@ export function FeedbackPanel({
             onClick={() => setReplay((value) => value + 1)}
           >
             <Cat
-              key={`${correct}-${replay}`}
-              mood={correct ? 'happy' : 'sad'}
-              reaction={correct ? 'correct' : 'wrong'}
+              key={`${tone}-${replay}`}
+              mood={tone === 'ok' ? 'happy' : tone === 'warn' ? 'idle' : 'sad'}
+              expression={
+                tone === 'ok'
+                  ? OK_EXPRESSIONS[replay % OK_EXPRESSIONS.length]
+                  : tone === 'warn'
+                    ? WARN_EXPRESSIONS[replay % WARN_EXPRESSIONS.length]
+                    : BAD_EXPRESSIONS[replay % BAD_EXPRESSIONS.length]
+              }
+              reaction={tone === 'ok' ? 'correct' : tone === 'bad' ? 'wrong' : undefined}
               size="100%"
               label=""
             />
             <span className={styles.fbIcon} aria-hidden="true">
-              <Icon name={correct ? 'check' : 'close'} size={18} strokeWidth={3.2} />
+              <Icon
+                name={tone === 'ok' ? 'check' : tone === 'warn' ? 'alert' : 'close'}
+                size={tone === 'warn' ? 16 : 18}
+                strokeWidth={3.2}
+              />
             </span>
           </button>
         ) : (
           <span className={styles.fbIcon} aria-hidden="true">
-            <Icon name={note ? 'bulb' : correct ? 'check' : 'close'} size={26} strokeWidth={3.2} />
+            <Icon
+              name={note ? 'bulb' : tone === 'ok' ? 'check' : tone === 'warn' ? 'alert' : 'close'}
+              size={26}
+              strokeWidth={3.2}
+            />
           </span>
         )}
         <div className={styles.fbText} role="status">
@@ -92,7 +117,9 @@ export function FeedbackPanel({
       <Button
         ref={button}
         block
-        variant={note ? 'primary' : correct ? 'success' : 'danger'}
+        variant={
+          note ? 'primary' : tone === 'ok' ? 'success' : tone === 'warn' ? 'warning' : 'danger'
+        }
         aria-disabled={leaving || undefined}
         onClick={onContinue}
       >

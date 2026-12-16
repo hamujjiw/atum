@@ -27,9 +27,9 @@ export function pcm16(wav) {
   throw new Error('WAV tanpa data')
 }
 
-/** Memangkas hening di ujung, menyamakan kerasnya ke sekitar -16 dBFS RMS, puncak maksimal -1 dBFS. */
+/** Memangkas hening di ujung (-50 dB agar konsonan awal lembut r/h/f/s utuh), menyamakan kerasnya ke sekitar -16 dBFS RMS, puncak maksimal -1 dBFS. */
 export function encode(samples) {
-  const threshold = 0.01 * 32768
+  const threshold = 0.003 * 32768
   let start = samples.findIndex((value) => Math.abs(value) > threshold)
   let end = samples.findLastIndex((value) => Math.abs(value) > threshold)
   if (start < 0) start = end = 0

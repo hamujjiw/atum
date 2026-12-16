@@ -1051,11 +1051,13 @@ if (existsSync(voiceIndex)) {
           key === 'audioText' ? undefined : value,
         ),
       )
-    // Daftar kata serapan hanya acuan pemeriksa, tidak diputar.
+    // Daftar kata serapan hanya acuan pemeriksa; simulasi dan latsol diperiksa bagian mendengarnya secara ketat di bawah
+    // (pilihan pengecoh baca/tulis kanji di sana memang tidak pernah dibacakan).
     else if (
       !file.endsWith('kana.json') &&
       !file.endsWith('paw-01.json') &&
-      !file.endsWith('kana-loanwords.json')
+      !file.endsWith('kana-loanwords.json') &&
+      !/\/(?:simulasi|latsol)-n\d\.json$/.test(file)
     )
       walk(JSON.parse(readFileSync(file, 'utf8')))
   // Bagian mendengar simulasi N5, N4, dan N3 diputar sekali tanpa teks, jadi setiap baris rekaman dan pilihan yang diucapkan wajib

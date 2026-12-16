@@ -238,6 +238,7 @@ export const t = {
     kanaTitle: 'Kana apa yang sudah kamu bisa?',
     routeTitle: 'Rute belajarmu',
     routeKana: 'Kana',
+    routeBasics: 'Dasar',
     routeComingSoon: 'Segera hadir',
     levelTitle: 'Mau mulai dari mana?',
     kana: {
@@ -512,6 +513,8 @@ export const t = {
     praise: ['Betul!', 'Mantap!', 'Keren!', 'Hebat!', 'Sip!', 'Pas!', 'Sugoi!'],
     /** Pasangkan tanpa salah sekali pun. */
     sweep: 'Sapu bersih!',
+    /** Pasangkan selesai, tapi sempat ada pasangan yang keliru. */
+    matchSlip: 'Masih ada yang keliru.',
     wrong: 'Belum tepat.',
     correctAnswer: 'Jawaban yang benar:',
     retryMarker: 'Yuk, ulangi yang tadi salah',
@@ -1951,6 +1954,7 @@ export const t = {
     feedbackFailed: 'Belum terkirim. Coba lagi, atau kirim lewat email.',
     feedbackEmail: 'Kirim lewat email',
     help: 'Bantuan',
+    tour: 'Tur pengenalan aplikasi',
     contactTitle: 'Hubungi atum',
     copyEmail: 'Salin alamat email',
     copied: 'Tersalin',
@@ -2704,6 +2708,64 @@ export const t = {
       walk: 'Kucingmu berjalan',
       wave: 'Kucingmu melambai',
     } satisfies Record<CatMood, string>,
+  },
+
+  tour: {
+    label: 'Tur pengenalan aplikasi',
+    stepCounter: (current: number, total: number) => `${current} / ${total}`,
+    stepAria: (current: number, total: number) => `Langkah ${current} dari ${total}`,
+    skip: 'Lewati',
+    back: 'Kembali',
+    next: 'Lanjut',
+    finish: 'Mulai belajar',
+    steps: [
+      {
+        title: 'Jejak Paw & Kafe',
+        body: 'Ketuk jejak Paw yang menyala untuk mulai belajar, atau buka Kafe & Cerita di atas peta.',
+      },
+      {
+        title: 'Papan Kota',
+        body: 'Setiap kota punya 24 Paw. Ketuk papan stasiun untuk lihat rute N5 sampai N2 atau pindah kota.',
+      },
+      {
+        title: 'Ulangan, Pola & JLPT',
+        body: 'Latih hafalan harian, rangkuman pola kalimat, latihan soal, hingga simulasi JLPT di sini.',
+      },
+      {
+        title: 'Huruf & Kanji',
+        body: 'Kuasai Hiragana, Katakana, urutan goresan Kanji, serta baca papan jalan Jepang.',
+      },
+      {
+        title: 'Koleksi Kata',
+        body: 'Semua kosakata yang sudah kamu pelajari tersimpan per kota lengkap dengan suara asli.',
+      },
+      {
+        title: 'Profil, Buku Paw & Lemari',
+        body: 'Cek kesiapan JLPT, unduh Buku Paw PDF untuk cetak, dan tukar koban jadi kostum.',
+      },
+    ],
+    kanaSteps: [
+      {
+        title: 'Gerbang Kana',
+        body: 'Mulai dari sini untuk kuasai Hiragana dan Katakana agar peta kota dan Paw terbuka.',
+      },
+      {
+        title: 'Peta Kota & Paw',
+        body: 'Setelah Kana tuntas, perjalanan lintas kota Jepang dan jejak Paw aktif di tab Belajar.',
+      },
+      {
+        title: 'Ulangan, Pola & JLPT',
+        body: 'Latih hafalan harian, rangkuman pola kalimat, latihan soal, hingga simulasi JLPT di sini.',
+      },
+      {
+        title: 'Koleksi Kata',
+        body: 'Semua kosakata per kota tersimpan rapi lengkap dengan audio asli.',
+      },
+      {
+        title: 'Profil, Buku Paw & Lemari',
+        body: 'Pantau kesiapan JLPT, unduh Buku Paw PDF untuk cetak, dan tukar koban jadi kostum.',
+      },
+    ],
   },
 } as const
 

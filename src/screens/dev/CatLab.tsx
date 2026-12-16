@@ -8,12 +8,30 @@ import { CatLooks } from '@/components/app/CatLooks'
 import { colorLabel, patternLabel } from '@/components/app/catLookLabels'
 import { colorOptions, DEFAULT_LOOK, eyeOptions, PATTERN_IDS, type CatLook } from '@/domain/catLook'
 import { SETS, type SetId } from '@/domain/costume'
-import { MASCOTS, type CatMood } from '@/domain/mascot'
+import { CAT_EXPRESSIONS, MASCOTS, type CatExpression, type CatMood } from '@/domain/mascot'
 import { reducedMotion } from '@/lib/motion'
 import { t } from '@/strings'
 import styles from './CatLab.module.css'
 
 const MOODS: CatMood[] = ['idle', 'happy', 'cheer', 'sad', 'sleep', 'walk', 'wave']
+const EXPR_LABELS: Record<CatExpression, string> = {
+  normal: 'Normal',
+  happy: 'Senang',
+  cry: 'Nangis',
+  shock: 'Kaget',
+  sleep: 'Tidur',
+  wink: 'Kedip',
+  pout: 'Ngambek',
+  starry: 'Takjub',
+  love: 'Cinta',
+  shy: 'Malu',
+  dizzy: 'Bingung',
+  sleepy: 'Ngantuk',
+  smug: 'Bangga',
+  blank: 'Melongo',
+  fired: 'Semangat',
+  laugh: 'Ngakak',
+}
 const PET_MS = 1400
 const AUTOPLAY_MS = 3200
 
@@ -21,6 +39,7 @@ const AUTOPLAY_MS = 3200
 export function CatLab() {
   const navigate = useNavigate()
   const [mood, setMood] = useState<CatMood>('idle')
+  const [expression, setExpression] = useState<CatExpression | undefined>(undefined)
   const [wear, setWear] = useState<SetId | null>(null)
   const [look, setLook] = useState<CatLook>(DEFAULT_LOOK)
   const [autoplay, setAutoplay] = useState(true)
@@ -59,7 +78,13 @@ export function CatLab() {
       {still && <p className={styles.notice}>{t.catLab.reducedMotion}</p>}
 
       <button type="button" className={styles.stageCat} onClick={pet} aria-label={t.catLab.petHint}>
-        <Cat mood={shown} size={210} wear={wear} label="" />
+        <Cat
+          mood={shown}
+          expression={petted ? 'love' : expression}
+          size={210}
+          wear={wear}
+          label=""
+        />
       </button>
       <p className={styles.hint}>{t.catLab.petHint}</p>
 
@@ -70,8 +95,35 @@ export function CatLab() {
         onChange={(value) => {
           setAutoplay(false)
           setMood(value)
+          setExpression(undefined)
         }}
       />
+      <div className={styles.chips} role="radiogroup" aria-label="Ekspresi wajah">
+        <button
+          type="button"
+          role="radio"
+          aria-checked={expression === undefined}
+          className={styles.costumeChip}
+          onClick={() => setExpression(undefined)}
+        >
+          Otomatis
+        </button>
+        {CAT_EXPRESSIONS.map((value) => (
+          <button
+            key={value}
+            type="button"
+            role="radio"
+            aria-checked={expression === value}
+            className={styles.costumeChip}
+            onClick={() => {
+              setAutoplay(false)
+              setExpression(value)
+            }}
+          >
+            {EXPR_LABELS[value]}
+          </button>
+        ))}
+      </div>
       {!autoplay && (
         <Button variant="ghost" onClick={() => setAutoplay(true)}>
           {t.catLab.autoplay}
@@ -82,7 +134,15 @@ export function CatLab() {
       <div className={styles.compare}>
         {MASCOTS.map((mascot) => (
           <figure key={mascot}>
-            <Cat mascot={mascot} mood={shown} size={104} wear={wear} look={look} label="" />
+            <Cat
+              mascot={mascot}
+              mood={shown}
+              expression={petted ? 'love' : expression}
+              size={104}
+              wear={wear}
+              look={look}
+              label=""
+            />
             <figcaption>{t.mascots[mascot].name}</figcaption>
           </figure>
         ))}

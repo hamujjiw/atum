@@ -678,7 +678,7 @@ export function CityHeader({
   }, [city.meta.id])
 
   return (
-    <header className={styles.header} data-arriving={arriving || undefined}>
+    <header className={styles.header} data-arriving={arriving || undefined} data-tour="city">
       <StationSign city={city.meta} />
       <div className={styles.headerRow}>
         <span className={styles.headerSub}>

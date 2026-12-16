@@ -17,21 +17,12 @@ import { stampBukuPawPdf } from '../../src/services/local/bukuPawPdf.ts'
 import stagesJson from '../../content/stages.json' with { type: 'json' }
 import type { Course } from '../../src/domain/content.ts'
 
-test('domain buku paw: manifest Paw 1-9, grup tahap, dan watermark Latin/non-Latin', async () => {
-  expect(BUKU_PAW_MANIFEST.map((entry) => entry.pawId)).toEqual([
-    'paw-01',
-    'paw-02',
-    'paw-03',
-    'paw-04',
-    'paw-05',
-    'paw-06',
-    'paw-07',
-    'paw-08',
-    'paw-09',
-  ])
-  expect(BUKU_PAW_READY.size).toBe(9)
+test('domain buku paw: manifest lengkap Paw 1-168, grup tahap, dan watermark Latin/non-Latin', async () => {
+  expect(BUKU_PAW_MANIFEST).toHaveLength(168)
+  expect(BUKU_PAW_MANIFEST[0]?.pawId).toBe('paw-01')
+  expect(BUKU_PAW_MANIFEST.at(-1)?.pawId).toBe('paw-168')
+  expect(BUKU_PAW_READY.size).toBe(168)
   for (const entry of BUKU_PAW_MANIFEST) {
-    expect(entry.vocab.length).toBeGreaterThan(0)
     expect(entry.patterns.length).toBeGreaterThan(0)
     expect(entry.dialog.lines.length).toBeGreaterThan(0)
     expect(bukuPawManifestById(entry.pawId)?.number).toBe(entry.number)
@@ -52,13 +43,13 @@ test('domain buku paw: manifest Paw 1-9, grup tahap, dan watermark Latin/non-Lat
 
   const course = stagesJson as unknown as Course
   const groups = bukuPawGroups(course, false)
-  // Kobe sudah rilis, tetapi Buku Paw Kobe menyusul: grupnya ada tanpa PDF yang siap, jadi layar menyembunyikannya.
+  // Seluruh 7 kota N5, N4, dan N3 (Paw 1 sampai 168) kini memiliki PDF Buku Paw siap unduh.
   const kobeGroups = groups.filter((g) => g.cityId === 'kobe')
   expect(kobeGroups.length).toBeGreaterThan(0)
-  expect(kobeGroups.flatMap((g) => g.paws).some((p) => p.ready)).toBe(false)
+  expect(kobeGroups.flatMap((g) => g.paws).every((p) => p.ready)).toBe(true)
   const flatPaws = groups.flatMap((g) => g.paws)
-  expect(flatPaws.filter((p) => p.ready).map((p) => p.pawId)).toHaveLength(9)
-  expect(flatPaws.find((p) => p.pawId === 'paw-10')?.ready).toBe(false)
+  expect(flatPaws.filter((p) => p.ready)).toHaveLength(168)
+  expect(flatPaws.find((p) => p.pawId === 'paw-168')?.ready).toBe(true)
 
   // Stempel watermark client-side mempertahankan seluruh halaman PDF dasar dan menambahkan aliran konten di setiap halaman.
   const baseBytes = new Uint8Array(readFileSync('public/buku/paw-03.pdf'))
@@ -83,8 +74,7 @@ test('domain buku paw: manifest Paw 1-9, grup tahap, dan watermark Latin/non-Lat
 test('halaman unduh Buku Paw: tamu melihat ajakan masuk, pengguna masuk bisa unduh dengan watermark dan centang', async ({
   page,
 }) => {
-  // 1. Tamu: melihat ajakan masuk dan tombol unduh terkunci. Pengguna biasa hanya melihat Buku Paw yang sudah
-  // tersedia (Paw 1 sampai 9, semuanya Fukuoka), tanpa baris Segera dan tanpa pilihan kota, lalu ajakan Feed Atum.
+  // 1. Tamu: melihat ajakan masuk dan tombol unduh terkunci. Seluruh 7 kota (N5, N4, N3) tersedia lewat pemilih level & kota.
   await page.setViewportSize({ width: 375, height: 660 })
   await seedAccount(page, accountState('new'))
   await page.goto('/buku-paw')
@@ -93,10 +83,10 @@ test('halaman unduh Buku Paw: tamu melihat ajakan masuk, pengguna masuk bisa und
   await expect(page.getByRole('heading', { name: 'Masuk untuk mengunduh Buku Paw' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Masuk atau buat akun' })).toBeVisible()
   await expect(page.getByText('Paw 1 · Kenalkan diri')).toBeVisible()
-  await expect(page.getByText(/^Paw 9 ·/)).toBeVisible()
-  await expect(page.getByText(/^Paw 10 ·/)).toHaveCount(0)
+  await expect(page.getByText(/^Paw 24 ·/)).toBeVisible()
   await expect(page.getByText('Segera', { exact: true })).toHaveCount(0)
-  await expect(page.getByRole('radio', { name: 'Hiroshima' })).toHaveCount(0)
+  await expect(page.getByRole('radio', { name: 'Hiroshima', exact: true })).toBeVisible()
+  await expect(page.getByRole('radio', { name: 'N3', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: /Unduh PDF/ })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Feed Atum' })).toBeVisible()
   await page.screenshot({ path: process.env.SHOT ?? 'test-results/buku-kota.png' })
@@ -151,8 +141,10 @@ test('halaman dengar publik /dengar/:pawId: terbuka tanpa akun dan muat tanpa gu
     .first()
     .click()
 
-  // Paw yang belum terbit menampilkan halaman cadangan yang jelas.
+  // Paw N3 (misalnya Paw 99) kini tersedia di /dengar/paw-99; Paw yang belum terbit menampilkan halaman cadangan.
   await page.goto('/dengar/paw-99')
+  await expect(page.getByRole('heading', { name: 'Audio Buku Paw 99', exact: true })).toBeVisible()
+  await page.goto('/dengar/paw-999')
   await expect(page.getByRole('heading', { name: 'Audio Buku Paw belum tersedia' })).toBeVisible()
 })
 

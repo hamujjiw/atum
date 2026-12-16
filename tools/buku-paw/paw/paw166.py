@@ -1,0 +1,98 @@
+from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
+
+BOOK = Book(
+    'paw-166',
+    series='Nagoya · Tahap 11 · Inuyama',
+    goals=[
+        'menebak perilaku seseorang berdasarkan sifatnya yang sudah dikenal memakai Nのことだから',
+        'menyatakan tekad penolakan kuat ("mana mungkin aku ...!") dengan V(kamus)ものか',
+        'mengenal kosakata karakter keluarga, polisi, dan kejahatan',
+        'membaca dan menulis 5 kanji N3: 兄 姉 警 察 官',
+    ],
+    warmup=[
+        fill('お土産を買いわすれました', 'わすれました', lead='Lengkapi:', hint='lupa membeli'),
+        fill('かぎを掛けたつもりでした', 'つもり', lead='Lengkapi:', hint='mengira sudah'),
+        fill('村の道を覚えたつもりでした', '覚えた', lead='Lengkapi:', hint='hafal'),
+    ],
+    vocab=[
+        ('Sifat orang', ['ganko']),
+        ('Hukum dan keamanan', ['keisatsukan', 'hanzai']),
+    ],
+    trace=['ganko'],
+    spell=['keisatsukan', 'hanzai'],
+    patterns=[
+        Pattern(
+            'koto-dakara',
+            'Nのことだから: kalau N sih, pasti ... (tebakan dari sifatnya)',
+            'N (orang yang dikenal) + のことだから、+ きっと / 多分 + tebakan',
+            examples=['兄のことだから、多分遅刻するでしょう', '姉のことだから、だいじょうぶです'],
+            body='Gunakan *Nのことだから* saat kamu menebak apa yang pasti terjadi atau dilakukan oleh seseorang yang sifat dan kebiasaannya sudah kamu hafal ("kakakku sih, pasti telat lagi", "kakek kan keras kepala, pasti tetap bangun pagi").',
+            tips=[
+                'Pola ini khusus untuk orang yang kamu kenal dekat (兄, 姉, 君, お祖父さん), tidak dipakai untuk orang asing atau benda mati.',
+            ],
+            exercise=[
+                fill('姉のことだから、だいじょうぶです', 'のことだから', hint='kalau ... sih'),
+                order('兄のことだから、多分遅刻するでしょう', ['兄のことだから、', '多分', '遅刻する', 'でしょう']),
+                write('Tulis: "Kamu sih, pasti lulus."', '君のことだから、きっと合格するでしょう'),
+            ],
+        ),
+        Pattern(
+            'mono-ka',
+            'V(kamus)ものか: mana mungkin aku ...! (tekad penolakan kuat)',
+            'V(kamus) + ものか',
+            examples=['彼に負けるものか', '警察官の兄がうそを言うものか'],
+            body='Akhiran *ものか* adalah kalimat retoris penuh emosi yang berarti "sama sekali tidak!" atau "mana mungkin aku mau/akan melakukan itu!" (*負けるものか* = mana mungkin aku kalah!, *うそなんか言うものか* = mana mungkin aku bohong!).',
+            tips=[
+                'Meskipun diakhiri か, pola ものか bukan pertanyaan; nadanya tegas menolak dan dipakai dalam obrolan akrab atau monolog batin.',
+            ],
+            exercise=[
+                fill('彼に負けるものか', 'ものか', hint='mana mungkin'),
+                order('警察官の兄がうそを言うものか', ['警察官の兄が', 'うそを', '言う', 'ものか']),
+                write('Tulis: "Mana mungkin aku bohong!"', 'うそなんか言うものか'),
+            ],
+        ),
+    ],
+    kanji_words={
+        '兄': [('兄', 'あに', 'kakak laki-laki saya')],
+        '姉': [('姉', 'あね', 'kakak perempuan saya')],
+        '警': [('警察官', 'けいさつかん', 'polisi')],
+        '察': [('警察官', 'けいさつかん', 'polisi')],
+        '官': [('警察官', 'けいさつかん', 'polisi')],
+    },
+    dialog={
+        'title': 'Membahas sifat kakak dan kakek',
+        'intro': 'Sambil membaca pesan keluarga di Nagoya, Rina dan Tanaka bertukar cerita tentang sifat anggota keluarga masing-masing.',
+        'lines': [
+            ('Tanaka', '兄のことだから、多分遅刻するでしょう'),
+            ('Rina', '姉のことだから、だいじょうぶです'),
+            ('Tanaka', 'がんこなお祖父さんのことだから、きっと早く起きるでしょう'),
+            ('Rina', '警察官の兄がうそを言うものか'),
+            ('Tanaka', '彼に負けるものか'),
+        ],
+        'questions': [
+            ask('Apa yang ditebak Tanaka tentang kakak laki-laki dan kakeknya?', 'Kakaknya mungkin terlambat lagi, dan kakeknya yang keras kepala pasti tetap bangun pagi.'),
+            ask('Mengapa Rina yakin kakaknya tidak mungkin berbohong?', 'Karena kakaknya adalah polisi (警察官の兄がうそを言うものか).'),
+        ],
+    },
+    culture=[
+        (
+            'Pos polisi kecil (koban) dan 警察官 di Jepang',
+            'Di sudut kota dan dekat stasiun Jepang, pos polisi kecil (koban) dijaga 警察官 yang ramah membantu warga serta wisatawan—mulai dari menunjukkan arah jalan sampai mengurus barang tertinggal.',
+        ),
+        (
+            'Membedakan sebutan keluarga sendiri vs keluarga orang lain',
+            'Di Jepang kita menyebut kakak sendiri 兄 dan 姉 saat berbicara tentang mereka kepada orang luar, sedangkan untuk menyapa langsung atau menyebut kakak orang lain dipakai bentuk sopan dengan awalan お dan akhiran さん.',
+        ),
+    ],
+    final=[
+        read('兄のことだから、多分遅刻するでしょう'),
+        read('がんこなお祖父さんのことだから、きっと早く起きるでしょう'),
+        write('Tulis: "Mana mungkin aku kalah dari dia!"', '彼に負けるものか'),
+        kanji_write(('あに', '兄'), ('あね', '姉'), ('けいさつかん', '警察官'), ('けいさつかん', '警察官'), ('けいさつかん', '警察官')),
+    ],
+    can=[
+        'menebak sikap seseorang berdasarkan karakter yang dikenal memakai Nのことだから',
+        'menyatakan tekad penolakan tegas memakai V(kamus)ものか',
+        'membaca dan menulis kanji 兄 姉 警 察 官',
+    ],
+)

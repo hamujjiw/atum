@@ -824,7 +824,7 @@ class Builder:
         key = step['key']
         toe = key not in SIZE
         known = set(pool.words)
-        groups = split_cards(step['cards'], BASE[key], toe)
+        groups = split_cards(step['cards'], BASE[key], toe, bootstrap=(paw['id'] == 'paw-01' and key == 'one'))
         for card in step['cards']:
             card.pop('session', None)
         lines = lines_of(paw, step)
@@ -1904,7 +1904,7 @@ def reorder_safely(exercises, has_cards=False, cards=None):
         for e in sorted(
             rest,
             key=lambda e: (
-                1 if (slots and len(out) < 4 and has_non_prod and exercise_stage(e) == 2) else 0,
+                1 if (slots and len(out) < 8 and has_non_prod and exercise_stage(e) == 2) else 0,
                 1 if (not out and has_cards and has_non_prod and exercise_stage(e) == 2) else 0,
                 -left[player_type(e)],
                 rest.index(e),
@@ -2003,7 +2003,7 @@ def _push_item(group, moved):
     group.append({**template, 'words': [word]})
 
 
-def _rebalance_g10(groups):
+def _rebalance_g10(groups, bootstrap=False):
     """Pastikan setiap sesi memenuhi G10: maks 1 pola, maks 3 kata/kanji baru (atau maks 2 bila ada kartu pola)."""
     s = 0
     while s < len(groups):
@@ -2015,7 +2015,9 @@ def _rebalance_g10(groups):
             if s + 1 >= len(groups):
                 groups.append([])
             groups[s + 1].append(extra_p)
-        cap = _group_cap(group)
+        # Paw 01 jari 1 sesi 1 mulai dari 0 kata dikenal: butuh 3 kata awal (わたし・がくせい・せんせい) untuk membentuk
+        # 2 kalimat pembanding dan pilihan ganda 3 opsi bersama kartu pola pertama 〜は〜です.
+        cap = 3 if (bootstrap and s == 0) else _group_cap(group)
         # Sebar 4 kanji di S1 jadi 2 + 2 ke S2 kalau S2 masih kosong (N4/N3 jari 3).
         target = 2 if (
             s == 0
@@ -2046,7 +2048,7 @@ def _rebalance_g10(groups):
     return groups
 
 
-def split_cards(cards, base, toe):
+def split_cards(cards, base, toe, bootstrap=False):
     if any('session' in card for card in cards):
         # Kartu yang sudah menentukan sesinya sendiri (Paw 01 dan Paw N4/N3) tetap diseimbangkan terhadap G10.
         need = max((card.get('session', 0) + 1 for card in cards), default=0)
@@ -2054,7 +2056,7 @@ def split_cards(cards, base, toe):
         for card in cards:
             copied = {k: (list(v) if k == 'words' else v) for k, v in card.items() if k != 'session'}
             groups[card.get('session', 0)].append(copied)
-        return _rebalance_g10(groups)
+        return _rebalance_g10(groups, bootstrap=bootstrap)
     items = [(i, w) for i, card in enumerate(cards) for w in card.get('words', [])]
     items += [(i, None) for i, card in enumerate(cards) if 'carrier' in card]
     patterns = [card for card in cards if 'pattern' in card]

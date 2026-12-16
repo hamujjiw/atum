@@ -1,3 +1,5 @@
+import { CitySignPicker } from '@/components/app/CitySignPicker'
+import pickerStyles from '@/components/app/CollectionPicker.module.css'
 import { FeedSoon } from '@/components/app/FeedSoon'
 import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
@@ -50,9 +52,13 @@ export function BukuPawScreen() {
   const cities = useMemo(
     () =>
       [...new Map(allGroups.map((group) => [group.cityId, group.cityName])).entries()].map(
-        ([value, label]) => ({ value: value as PawMapCity, label }),
+        ([value, label]) => ({
+          value: value as PawMapCity,
+          label,
+          kanji: courseCities.find((entry) => entry.id === value)?.kanji ?? label,
+        }),
       ),
-    [allGroups],
+    [allGroups, courseCities],
   )
   const levels = useMemo(
     () =>
@@ -153,7 +159,7 @@ export function BukuPawScreen() {
         )}
 
         {cities.length > 1 && (
-          <div>
+          <div className={pickerStyles.wrap}>
             {levels.length > 1 && activeLevel && (
               <Segmented
                 label={t.city.levelPickerTitle}
@@ -163,12 +169,11 @@ export function BukuPawScreen() {
               />
             )}
             {levelCities.length > 1 && (
-              <Segmented<PawMapCity>
+              <CitySignPicker<PawMapCity>
                 label={t.bukuPaw.cityLabel}
                 value={activeCity}
                 options={levelCities}
                 onChange={setCity}
-                variant="chips"
               />
             )}
           </div>

@@ -13,6 +13,7 @@ import {
   type SimulationLevel,
 } from '@/domain/examMode'
 import { LATSOL_TYPES, type LatsolLevel, type LatsolType } from '@/domain/latsol'
+import { useGuestGate } from '@/hooks/useGuestGate'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
@@ -34,6 +35,7 @@ const LATSOL_ICONS: Record<LatsolType, IconName> = {
 
 /** Isi segmen Ujian di tab Ulangan: Latihan soal JLPT di sorotan utama, diikuti Simulasi JLPT dan latihan ujian tahap. */
 export function ExamHub() {
+  const { go, prompt: guestPrompt } = useGuestGate()
   const navigate = useNavigate()
   const { progress } = useAppState()
   const admin = useAdmin()
@@ -122,7 +124,7 @@ export function ExamHub() {
                   icon={LATSOL_ICONS[type]}
                   title={t.latsol.types[type]}
                   onClick={() =>
-                    navigate(`/ujian/latsol/${activeLatsolLevel.toLowerCase()}/${type}`, {
+                    go(`/ujian/latsol/${activeLatsolLevel.toLowerCase()}/${type}`, {
                       state: { from: '/ulangan' },
                     })
                   }
@@ -195,7 +197,7 @@ export function ExamHub() {
                   <button
                     type="button"
                     className={styles.practiceRow}
-                    onClick={() => navigate(`/ujian/latihan/${stageId}`)}
+                    onClick={() => go(`/ujian/latihan/${stageId}`)}
                   >
                     <span>{target.title}</span>
                     <Icon name="chevronRight" size={18} />
@@ -211,6 +213,7 @@ export function ExamHub() {
             : t.exam.practiceLocked(practice.length - practiceOpen.length)}
         </p>
       </section>
+      {guestPrompt}
     </div>
   )
 }

@@ -52,6 +52,7 @@ export function NavItems({
       <NavLink
         to="/belajar"
         data-tab="learn"
+        data-tour="tab-learn"
         aria-current={pathname.startsWith('/kota') ? 'page' : undefined}
         className={({ isActive }) => link({ isActive: isActive || pathname.startsWith('/kota') })}
         {...jellyProps}
@@ -71,7 +72,13 @@ export function NavItems({
         </span>
         <span className={labelClass}>{t.nav.learn}</span>
       </NavLink>
-      <NavLink to="/ulangan" data-tab="review" className={link} {...jellyProps}>
+      <NavLink
+        to="/ulangan"
+        data-tab="review"
+        data-tour="tab-review"
+        className={link}
+        {...jellyProps}
+      >
         <span className={styles.iconWrap}>
           <ReviewIcon />
           {due.length > 0 && (
@@ -83,7 +90,7 @@ export function NavItems({
         <span className={labelClass}>{t.nav.review}</span>
         {due.length > 0 && <span className="sr-only">, {t.nav.reviewBadge(due.length)}</span>}
       </NavLink>
-      <NavLink to="/kana" data-tab="kana" className={link} {...jellyProps}>
+      <NavLink to="/kana" data-tab="kana" data-tour="tab-kana" className={link} {...jellyProps}>
         <span className={styles.iconWrap}>
           <KanaIcon />
           {!kanaStarted && <span className={styles.dot} aria-hidden="true" />}
@@ -91,7 +98,7 @@ export function NavItems({
         <span className={labelClass}>{t.nav.kana}</span>
         {!kanaStarted && <span className="sr-only">, {t.nav.kanaBadge.toLowerCase()}</span>}
       </NavLink>
-      <NavLink to="/kata" data-tab="words" className={link} {...jellyProps}>
+      <NavLink to="/kata" data-tab="words" data-tour="tab-words" className={link} {...jellyProps}>
         <span className={styles.iconWrap}>
           <WordsIcon />
         </span>
@@ -101,6 +108,7 @@ export function NavItems({
       <NavLink
         to="/profil"
         data-tab="profile"
+        data-tour="tab-profile"
         aria-current={
           (pathname.startsWith('/lemari') && !inShop) ||
           (settingsInProfile && pathname.startsWith('/pengaturan'))

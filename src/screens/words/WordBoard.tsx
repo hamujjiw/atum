@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router'
 import { CollectionProgress } from '@/components/app/CollectionProgress'
 import page from '@/components/app/Page.module.css'
 import { CollectionPicker } from '@/components/app/CollectionPicker'
@@ -15,6 +14,7 @@ import {
 } from '@/domain/pawWords'
 import { MASTERED_LEVEL } from '@/domain/srs'
 import { wordConfusableAvailable } from '@/domain/wordSession'
+import { useGuestGate } from '@/hooks/useGuestGate'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useLearnedView } from '@/hooks/useAdmin'
 import { useCollectionCity } from '@/hooks/useCollectionCity'
@@ -49,7 +49,7 @@ function Level({ level }: { level: number }) {
  * baru hanya dikenalkan di peta, jadi kata Paw yang belum dikenalkan tampil samar.
  */
 export function WordBoard() {
-  const navigate = useNavigate()
+  const { go, prompt: guestPrompt } = useGuestGate()
   const { srs, progress } = useLearnedView()
   const [open, setOpen] = useState<PawWord | null>(null)
   const [showAll, setShowAll] = useState(false)
@@ -118,7 +118,7 @@ export function WordBoard() {
               label={t.words.count(learned, total)}
             />
             {collected > 0 && (
-              <Button block onClick={() => navigate('/latihan-kata')}>
+              <Button block onClick={() => go('/latihan-kata')}>
                 {t.words.practice}
               </Button>
             )}
@@ -127,13 +127,13 @@ export function WordBoard() {
                 icon="shuffle"
                 title={t.words.confusableTitle}
                 locked={canConfusable ? undefined : t.words.confusableLocked}
-                onClick={() => navigate('/latihan-kata/mirip')}
+                onClick={() => go('/latihan-kata/mirip')}
               />
               <DrillTile
                 icon="bolt"
                 title={t.kana.flashTitle}
                 locked={canFlash ? undefined : t.words.flashLocked}
-                onClick={() => navigate('/ulangan/kilat', { state: { from: '/kata' } })}
+                onClick={() => go('/ulangan/kilat', { state: { from: '/kata' } })}
               />
             </DrillGrid>
           </>
@@ -217,6 +217,7 @@ export function WordBoard() {
           </div>
         )}
       </BottomSheet>
+      {guestPrompt}
     </main>
   )
 }

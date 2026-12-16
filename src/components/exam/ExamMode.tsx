@@ -434,7 +434,7 @@ export function ExamMode({
         {counting && <Countdown onDone={begin} />}
         <div className={styles.head}>
           {sample ? (
-            <Cat mascot="atum" headband mood="happy" size={84} label="" />
+            <Cat mascot="atum" headband mood="happy" expression="fired" size={84} label="" />
           ) : (
             <Cat mascot={PROCTOR} host mood="idle" size={84} label={t.exam.proctor} />
           )}

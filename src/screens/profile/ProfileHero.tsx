@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router'
 import { Cat, Icon, IconButton, Jp } from '@/components/ui'
-import type { CatMood } from '@/domain/mascot'
+import type { CatExpression, CatMood } from '@/domain/mascot'
 import { dayPart } from '@/domain/dates'
 import type { SrsItem } from '@/domain/srs'
 import { useMascot } from '@/hooks/useMascot'
@@ -19,6 +19,8 @@ const COMBO_MS = 1500
 const REACTION_MS = 1600
 const LOVE_MS = 2600
 const CYCLE_MS = 5000
+
+const PET_EXPRESSIONS: readonly CatExpression[] = ['happy', 'wink', 'smug', 'laugh', 'shy']
 
 interface Heart {
   id: number
@@ -53,7 +55,11 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
   const reactions = t.profile.reactions[useMascot()]
   const navigate = useNavigate()
   const [taps, setTaps] = useState(0)
-  const [reaction, setReaction] = useState<{ line: BubbleLine; mood: CatMood } | null>(null)
+  const [reaction, setReaction] = useState<{
+    line: BubbleLine
+    mood: CatMood
+    expression: CatExpression
+  } | null>(null)
   const [hearts, setHearts] = useState<Heart[]>([])
   const [cycle, setCycle] = useState(0)
   const combo = useRef({ count: 0, last: 0 })
@@ -76,6 +82,8 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
       : { ...greeting, id: t.profile.greetName(greeting.id, name) }
   const line = reaction?.line ?? (cycle % 2 === 1 && !asleep ? t.profile.petHint : idleLine)
   const mood: CatMood = reaction?.mood ?? (asleep ? 'sleep' : 'idle')
+  const expression: CatExpression | undefined =
+    reaction?.expression ?? (asleep ? 'sleep' : undefined)
   const floaters = floatersOf(srs)
 
   const pet = () => {
@@ -86,10 +94,11 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
     setTaps(taps + 1)
     setReaction(
       love
-        ? { line: t.profile.love, mood: 'cheer' }
+        ? { line: t.profile.love, mood: 'cheer', expression: 'love' }
         : {
             line: reactions[taps % reactions.length] ?? t.profile.love,
             mood: 'happy',
+            expression: PET_EXPRESSIONS[taps % PET_EXPRESSIONS.length] ?? 'happy',
           },
     )
     const burst = love ? [-64, -32, 0, 32, 64] : [Math.round(Math.random() * 48 - 24)]
@@ -147,7 +156,7 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
         onClick={pet}
       >
         <span key={taps} className={cx(styles.catWrap, taps > 0 && styles.squish)}>
-          <Cat mood={mood} size={CAT_SIZE} label="" />
+          <Cat mood={mood} expression={expression} size={CAT_SIZE} label="" />
         </span>
         {hearts.map((heart) => (
           <span
