@@ -29,6 +29,7 @@ export async function prepareLetterAccount(page: Page, account: LetterAccount) {
       'shizuoka',
       'yokohama',
       'tokyo',
+      'sendai',
     ])
       for (let n = 1; n <= 12; n += 1)
         state.progress.units[`paw-${city}-tahap-${n}-ujian`] = { status: 'completed' }

@@ -9,7 +9,7 @@ async function seedAllCities(page: Page, admin: boolean) {
       completedAt: Date.now(),
       score: 100,
     }
-    for (let i = 1; i <= 240; i++) {
+    for (let i = 1; i <= 264; i++) {
       const id = `paw-${String(i).padStart(2, '0')}`
       state.progress.lessons[`${id}:palm`] = { ...doneLesson }
     }
@@ -26,6 +26,7 @@ async function seedAllCities(page: Page, admin: boolean) {
       'shizuoka',
       'yokohama',
       'tokyo',
+      'sendai',
     ]
     localStorage.setItem('atum:v1', JSON.stringify(state))
   }, admin)

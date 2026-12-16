@@ -18,6 +18,7 @@ const mapping: Record<string, string> = {
   shizuoka: 'N2',
   yokohama: 'N2',
   tokyo: 'N2',
+  sendai: 'N2',
 }
 
 test('JLPT: city levels and final exam names follow the agreed route', () => {
@@ -155,8 +156,8 @@ test('JLPT: progress counts completed units across cities, not exam readiness or
       percent: Math.round(((8 + kobe.length) / (n4.length + kobe.length)) * 100),
     },
   ])
-  // N3 (Osaka, Kyoto, Nagoya) sudah rilis; hanya N2 (Shizuoka, Yokohama, Tokyo) yang disembunyikan sementara untuk ekspansi 4 kota.
-  expect(HIDDEN_CITIES).toEqual(['shizuoka', 'yokohama', 'tokyo'])
+  // N3 (Osaka, Kyoto, Nagoya) sudah rilis; hanya N2 (Shizuoka, Yokohama, Tokyo, Sendai) yang disembunyikan sementara untuk ekspansi 4 kota.
+  expect(HIDDEN_CITIES).toEqual(['shizuoka', 'yokohama', 'tokyo', 'sendai'])
   for (const unit of n5) progress.units[unit.id] = { status: 'completed' }
   expect(levelProgressOf(course, progress)[0]!.percent).toBe(100)
   expect(levelProgressOf({ ...course, stages: [] }, progress)).toEqual([])

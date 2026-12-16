@@ -237,8 +237,32 @@ import paw237 from '../../content/paw-237.json' with { type: 'json' }
 import paw238 from '../../content/paw-238.json' with { type: 'json' }
 import paw239 from '../../content/paw-239.json' with { type: 'json' }
 import paw240 from '../../content/paw-240.json' with { type: 'json' }
+import paw241 from '../../content/paw-241.json' with { type: 'json' }
+import paw242 from '../../content/paw-242.json' with { type: 'json' }
+import paw243 from '../../content/paw-243.json' with { type: 'json' }
+import paw244 from '../../content/paw-244.json' with { type: 'json' }
+import paw245 from '../../content/paw-245.json' with { type: 'json' }
+import paw246 from '../../content/paw-246.json' with { type: 'json' }
+import paw247 from '../../content/paw-247.json' with { type: 'json' }
+import paw248 from '../../content/paw-248.json' with { type: 'json' }
+import paw249 from '../../content/paw-249.json' with { type: 'json' }
+import paw250 from '../../content/paw-250.json' with { type: 'json' }
+import paw251 from '../../content/paw-251.json' with { type: 'json' }
+import paw252 from '../../content/paw-252.json' with { type: 'json' }
+import paw253 from '../../content/paw-253.json' with { type: 'json' }
+import paw254 from '../../content/paw-254.json' with { type: 'json' }
+import paw255 from '../../content/paw-255.json' with { type: 'json' }
+import paw256 from '../../content/paw-256.json' with { type: 'json' }
+import paw257 from '../../content/paw-257.json' with { type: 'json' }
+import paw258 from '../../content/paw-258.json' with { type: 'json' }
+import paw259 from '../../content/paw-259.json' with { type: 'json' }
+import paw260 from '../../content/paw-260.json' with { type: 'json' }
+import paw261 from '../../content/paw-261.json' with { type: 'json' }
+import paw262 from '../../content/paw-262.json' with { type: 'json' }
+import paw263 from '../../content/paw-263.json' with { type: 'json' }
+import paw264 from '../../content/paw-264.json' with { type: 'json' }
 
-/** Isi lengkap Paw 03..240 untuk ujian, penempatan, dan bank soal. */
+/** Isi lengkap Paw 03..264 untuk ujian, penempatan, dan bank soal. */
 export const pawCourseFull: CoursePaw[] = [
   paw03,
   paw04,
@@ -478,6 +502,30 @@ export const pawCourseFull: CoursePaw[] = [
   paw238,
   paw239,
   paw240,
+  paw241,
+  paw242,
+  paw243,
+  paw244,
+  paw245,
+  paw246,
+  paw247,
+  paw248,
+  paw249,
+  paw250,
+  paw251,
+  paw252,
+  paw253,
+  paw254,
+  paw255,
+  paw256,
+  paw257,
+  paw258,
+  paw259,
+  paw260,
+  paw261,
+  paw262,
+  paw263,
+  paw264,
 ] as CoursePaw[]
 
 export const coursePawFull = (id: string) => pawCourseFull.find((paw) => paw.id === id)

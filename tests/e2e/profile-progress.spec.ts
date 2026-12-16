@@ -344,12 +344,18 @@ for (const level of ['N1']) {
           jlptLevel: level,
           stages: [900],
         },
-        { ...course.cities![0]!, id: 'sendai', name: 'Sendai', jlptLevel: level, stages: [901] },
+        {
+          ...course.cities![0]!,
+          id: 'kanazawa',
+          name: 'Kanazawa',
+          jlptLevel: level,
+          stages: [901],
+        },
       ],
       stages: [
         ...course.stages,
         { ...stage, id: 900, city: 'sapporo', level, units: [{ ...unit, id: 'sapporo-1' }] },
-        { ...stage, id: 901, city: 'sendai', level, units: [{ ...unit, id: 'sendai-1' }] },
+        { ...stage, id: 901, city: 'kanazawa', level, units: [{ ...unit, id: 'kanazawa-1' }] },
       ],
     }
     state.progress.units['sapporo-1'] = { status: 'completed' }

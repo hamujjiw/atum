@@ -13,11 +13,12 @@ export const CITY_IDS = [
   'shizuoka',
   'yokohama',
   'tokyo',
+  'sendai',
 ] as const
 export type CityId = (typeof CITY_IDS)[number]
 
 /** Kota yang belum siap dan disembunyikan dari daftar kota dan peta. Kosongkan untuk membukanya lagi. */
-export const HIDDEN_CITIES: readonly string[] = ['shizuoka', 'yokohama', 'tokyo']
+export const HIDDEN_CITIES: readonly string[] = ['shizuoka', 'yokohama', 'tokyo', 'sendai']
 
 /**
  * Tingkat JLPT di atas kota terakhir yang sudah rilis. Kotanya belum dibuat, jadi Pilih Kota dan JLPT menampilkannya
@@ -33,7 +34,7 @@ export const FIRST_CITY: CityId = 'fukuoka'
 /** Unit pertama Kota 1, untuk pengguna baru yang belum bisa kana. */
 export const FIRST_UNIT = 'f-u1'
 
-/** Jalur Shinkansen sampai Tokyo, untuk papan stasiun (stasiun sebelum dan sesudahnya). */
+/** Jalur Shinkansen sampai Sendai, untuk papan stasiun (stasiun sebelum dan sesudahnya). */
 export const ROUTE_KANA = [
   'ふくおか',
   'ひろしま',
@@ -45,6 +46,7 @@ export const ROUTE_KANA = [
   'しずおか',
   'よこはま',
   'とうきょう',
+  'せんだい',
 ] as const
 /** Tes tiket ke kota berikutnya: soal dari semua tahap kota sebelumnya. */
 export const TICKET_PER_STAGE = 5

@@ -12,6 +12,7 @@ import {
   kyotoPawCourse,
   nagoyaPawCourse,
   osakaPawCourse,
+  sendaiPawCourse,
   shizuokaPawCourse,
   tokyoPawCourse,
   yokohamaPawCourse,
@@ -37,6 +38,7 @@ export const PAW_MAP_CITIES = [
   'shizuoka',
   'yokohama',
   'tokyo',
+  'sendai',
 ] as const
 export type PawMapCity = (typeof PAW_MAP_CITIES)[number]
 
@@ -55,6 +57,7 @@ export const NAGOYA_STAGE_ID_BASE = 7000
 export const YOKOHAMA_STAGE_ID_BASE = 8000
 export const TOKYO_STAGE_ID_BASE = 9000
 export const SHIZUOKA_STAGE_ID_BASE = 10000
+export const SENDAI_STAGE_ID_BASE = 11000
 const TOES = PAW_TOES
 const STAGE_ID_BASE = PAW_STAGE_ID_BASE
 
@@ -72,6 +75,7 @@ export const nagoyaPaws: MapPaw[] = [...nagoyaPawCourse]
 export const shizuokaPaws: MapPaw[] = [...shizuokaPawCourse]
 export const yokohamaPaws: MapPaw[] = [...yokohamaPawCourse]
 export const tokyoPaws: MapPaw[] = [...tokyoPawCourse]
+export const sendaiPaws: MapPaw[] = [...sendaiPawCourse]
 export const pawCityPaws: Record<PawMapCity, MapPaw[]> = {
   fukuoka: fukuokaPaws,
   hiroshima: hiroshimaPaws,
@@ -83,10 +87,11 @@ export const pawCityPaws: Record<PawMapCity, MapPaw[]> = {
   shizuoka: shizuokaPaws,
   yokohama: yokohamaPaws,
   tokyo: tokyoPaws,
+  sendai: sendaiPaws,
 }
 /** Daftar Paw Fukuoka (24 Paw), dipertahankan untuk pemanggil dan tes yang sudah ada. */
 export const mapPaws: MapPaw[] = fukuokaPaws
-/** Semua Paw yang terdaftar lintas kota peta Paw (Fukuoka 1..24 sampai Tokyo 217..240). */
+/** Semua Paw yang terdaftar lintas kota peta Paw (Fukuoka 1..24 sampai Sendai 241..264). */
 export const allMapPaws: MapPaw[] = [
   ...fukuokaPaws,
   ...hiroshimaPaws,
@@ -98,6 +103,7 @@ export const allMapPaws: MapPaw[] = [
   ...shizuokaPaws,
   ...yokohamaPaws,
   ...tokyoPaws,
+  ...sendaiPaws,
 ]
 
 export const pawsOfCity = (city: string): MapPaw[] => (isPawMapCity(city) ? pawCityPaws[city] : [])
@@ -113,29 +119,32 @@ export const pawCityOf = (pawId: string): PawMapCity | null => {
   if (shizuokaPaws.some((entry) => entry.id === pawId)) return 'shizuoka'
   if (yokohamaPaws.some((entry) => entry.id === pawId)) return 'yokohama'
   if (tokyoPaws.some((entry) => entry.id === pawId)) return 'tokyo'
+  if (sendaiPaws.some((entry) => entry.id === pawId)) return 'sendai'
   return null
 }
 
 export const pawStageIdBase = (city: PawMapCity): number =>
-  city === 'tokyo'
-    ? TOKYO_STAGE_ID_BASE
-    : city === 'yokohama'
-      ? YOKOHAMA_STAGE_ID_BASE
-      : city === 'shizuoka'
-        ? SHIZUOKA_STAGE_ID_BASE
-        : city === 'nagoya'
-          ? NAGOYA_STAGE_ID_BASE
-          : city === 'kyoto'
-            ? KYOTO_STAGE_ID_BASE
-            : city === 'osaka'
-              ? OSAKA_STAGE_ID_BASE
-              : city === 'kobe'
-                ? KOBE_STAGE_ID_BASE
-                : city === 'okayama'
-                  ? OKAYAMA_STAGE_ID_BASE
-                  : city === 'hiroshima'
-                    ? HIROSHIMA_STAGE_ID_BASE
-                    : PAW_STAGE_ID_BASE
+  city === 'sendai'
+    ? SENDAI_STAGE_ID_BASE
+    : city === 'tokyo'
+      ? TOKYO_STAGE_ID_BASE
+      : city === 'yokohama'
+        ? YOKOHAMA_STAGE_ID_BASE
+        : city === 'shizuoka'
+          ? SHIZUOKA_STAGE_ID_BASE
+          : city === 'nagoya'
+            ? NAGOYA_STAGE_ID_BASE
+            : city === 'kyoto'
+              ? KYOTO_STAGE_ID_BASE
+              : city === 'osaka'
+                ? OSAKA_STAGE_ID_BASE
+                : city === 'kobe'
+                  ? KOBE_STAGE_ID_BASE
+                  : city === 'okayama'
+                    ? OKAYAMA_STAGE_ID_BASE
+                    : city === 'hiroshima'
+                      ? HIROSHIMA_STAGE_ID_BASE
+                      : PAW_STAGE_ID_BASE
 
 export const pawMapDone = (progress: ProgressDoc, city: PawMapCity = PAW_MAP_CITY) => {
   const last = pawCityPaws[city].at(-1)
@@ -152,6 +161,7 @@ export const NAGOYA_PAW_STAGES = Math.ceil(nagoyaPaws.length / PAWS_PER_STAGE)
 export const SHIZUOKA_PAW_STAGES = Math.ceil(shizuokaPaws.length / PAWS_PER_STAGE)
 export const YOKOHAMA_PAW_STAGES = Math.ceil(yokohamaPaws.length / PAWS_PER_STAGE)
 export const TOKYO_PAW_STAGES = Math.ceil(tokyoPaws.length / PAWS_PER_STAGE)
+export const SENDAI_PAW_STAGES = Math.ceil(sendaiPaws.length / PAWS_PER_STAGE)
 /** Tahap terakhir peta Paw Fukuoka, tempat ujian kota Fukuoka. */
 export const PAW_CITY_STAGE = STAGE_ID_BASE + PAW_STAGES
 /** Tahap terakhir peta Paw Hiroshima, tempat ujian kota Hiroshima. */
@@ -172,6 +182,8 @@ export const SHIZUOKA_CITY_STAGE = SHIZUOKA_STAGE_ID_BASE + SHIZUOKA_PAW_STAGES
 export const YOKOHAMA_CITY_STAGE = YOKOHAMA_STAGE_ID_BASE + YOKOHAMA_PAW_STAGES
 /** Tahap terakhir peta Paw Tokyo, tempat ujian kota Tokyo. */
 export const TOKYO_CITY_STAGE = TOKYO_STAGE_ID_BASE + TOKYO_PAW_STAGES
+/** Tahap terakhir peta Paw Sendai, tempat ujian kota Sendai. */
+export const SENDAI_CITY_STAGE = SENDAI_STAGE_ID_BASE + SENDAI_PAW_STAGES
 export const PAW_CITY_EXAM = 'paw-fukuoka-ujian'
 export const PAW_HIROSHIMA_EXAM = 'paw-hiroshima-ujian'
 export const PAW_OKAYAMA_EXAM = 'paw-okayama-ujian'
@@ -182,48 +194,53 @@ export const PAW_NAGOYA_EXAM = 'paw-nagoya-ujian'
 export const PAW_SHIZUOKA_EXAM = 'paw-shizuoka-ujian'
 export const PAW_YOKOHAMA_EXAM = 'paw-yokohama-ujian'
 export const PAW_TOKYO_EXAM = 'paw-tokyo-ujian'
+export const PAW_SENDAI_EXAM = 'paw-sendai-ujian'
 
 export const pawCityExamId = (city: PawMapCity): string =>
-  city === 'tokyo'
-    ? PAW_TOKYO_EXAM
-    : city === 'yokohama'
-      ? PAW_YOKOHAMA_EXAM
-      : city === 'shizuoka'
-        ? PAW_SHIZUOKA_EXAM
-        : city === 'nagoya'
-          ? PAW_NAGOYA_EXAM
-          : city === 'kyoto'
-            ? PAW_KYOTO_EXAM
-            : city === 'osaka'
-              ? PAW_OSAKA_EXAM
-              : city === 'kobe'
-                ? PAW_KOBE_EXAM
-                : city === 'okayama'
-                  ? PAW_OKAYAMA_EXAM
-                  : city === 'hiroshima'
-                    ? PAW_HIROSHIMA_EXAM
-                    : PAW_CITY_EXAM
+  city === 'sendai'
+    ? PAW_SENDAI_EXAM
+    : city === 'tokyo'
+      ? PAW_TOKYO_EXAM
+      : city === 'yokohama'
+        ? PAW_YOKOHAMA_EXAM
+        : city === 'shizuoka'
+          ? PAW_SHIZUOKA_EXAM
+          : city === 'nagoya'
+            ? PAW_NAGOYA_EXAM
+            : city === 'kyoto'
+              ? PAW_KYOTO_EXAM
+              : city === 'osaka'
+                ? PAW_OSAKA_EXAM
+                : city === 'kobe'
+                  ? PAW_KOBE_EXAM
+                  : city === 'okayama'
+                    ? PAW_OKAYAMA_EXAM
+                    : city === 'hiroshima'
+                      ? PAW_HIROSHIMA_EXAM
+                      : PAW_CITY_EXAM
 
 export const pawCityFinalStage = (city: PawMapCity): number =>
-  city === 'tokyo'
-    ? TOKYO_CITY_STAGE
-    : city === 'yokohama'
-      ? YOKOHAMA_CITY_STAGE
-      : city === 'shizuoka'
-        ? SHIZUOKA_CITY_STAGE
-        : city === 'nagoya'
-          ? NAGOYA_CITY_STAGE
-          : city === 'kyoto'
-            ? KYOTO_CITY_STAGE
-            : city === 'osaka'
-              ? OSAKA_CITY_STAGE
-              : city === 'kobe'
-                ? KOBE_CITY_STAGE
-                : city === 'okayama'
-                  ? OKAYAMA_CITY_STAGE
-                  : city === 'hiroshima'
-                    ? HIROSHIMA_CITY_STAGE
-                    : PAW_CITY_STAGE
+  city === 'sendai'
+    ? SENDAI_CITY_STAGE
+    : city === 'tokyo'
+      ? TOKYO_CITY_STAGE
+      : city === 'yokohama'
+        ? YOKOHAMA_CITY_STAGE
+        : city === 'shizuoka'
+          ? SHIZUOKA_CITY_STAGE
+          : city === 'nagoya'
+            ? NAGOYA_CITY_STAGE
+            : city === 'kyoto'
+              ? KYOTO_CITY_STAGE
+              : city === 'osaka'
+                ? OSAKA_CITY_STAGE
+                : city === 'kobe'
+                  ? KOBE_CITY_STAGE
+                  : city === 'okayama'
+                    ? OKAYAMA_CITY_STAGE
+                    : city === 'hiroshima'
+                      ? HIROSHIMA_CITY_STAGE
+                      : PAW_CITY_STAGE
 
 /** Bank ujian tingkat per tahap peta Paw Fukuoka, masing-masing dari dua Paw. */
 export const pawStageExams = Array.from({ length: PAW_STAGES }, (_, index) => ({
@@ -295,6 +312,12 @@ export const tokyoStageExams = Array.from({ length: TOKYO_PAW_STAGES }, (_, inde
   paws: tokyoPaws.slice(index * PAWS_PER_STAGE, (index + 1) * PAWS_PER_STAGE).map((paw) => paw.id),
 }))
 
+/** Bank ujian tingkat per tahap peta Paw Sendai, masing-masing dari dua Paw. */
+export const sendaiStageExams = Array.from({ length: SENDAI_PAW_STAGES }, (_, index) => ({
+  id: `paw-sendai-tahap-${index + 1}-ujian`,
+  paws: sendaiPaws.slice(index * PAWS_PER_STAGE, (index + 1) * PAWS_PER_STAGE).map((paw) => paw.id),
+}))
+
 export const allPawStageExams = [
   ...pawStageExams,
   ...hiroshimaStageExams,
@@ -306,28 +329,31 @@ export const allPawStageExams = [
   ...shizuokaStageExams,
   ...yokohamaStageExams,
   ...tokyoStageExams,
+  ...sendaiStageExams,
 ]
 
 export const pawStageExamsOf = (city: PawMapCity) =>
-  city === 'tokyo'
-    ? tokyoStageExams
-    : city === 'yokohama'
-      ? yokohamaStageExams
-      : city === 'shizuoka'
-        ? shizuokaStageExams
-        : city === 'nagoya'
-          ? nagoyaStageExams
-          : city === 'kyoto'
-            ? kyotoStageExams
-            : city === 'osaka'
-              ? osakaStageExams
-              : city === 'kobe'
-                ? kobeStageExams
-                : city === 'okayama'
-                  ? okayamaStageExams
-                  : city === 'hiroshima'
-                    ? hiroshimaStageExams
-                    : pawStageExams
+  city === 'sendai'
+    ? sendaiStageExams
+    : city === 'tokyo'
+      ? tokyoStageExams
+      : city === 'yokohama'
+        ? yokohamaStageExams
+        : city === 'shizuoka'
+          ? shizuokaStageExams
+          : city === 'nagoya'
+            ? nagoyaStageExams
+            : city === 'kyoto'
+              ? kyotoStageExams
+              : city === 'osaka'
+                ? osakaStageExams
+                : city === 'kobe'
+                  ? kobeStageExams
+                  : city === 'okayama'
+                    ? okayamaStageExams
+                    : city === 'hiroshima'
+                      ? hiroshimaStageExams
+                      : pawStageExams
 
 /** Cek apakah id adalah Paw yang terdaftar di peta Paw (Fukuoka, Hiroshima, Okayama, maupun Kobe). */
 export const isPawId = (id: string): boolean => allMapPaws.some((entry) => entry.id === id)
@@ -359,6 +385,8 @@ export const pawCityOfStage = (stageId: number): PawMapCity | null => {
     return 'yokohama'
   if (stageId > TOKYO_STAGE_ID_BASE && stageId <= TOKYO_STAGE_ID_BASE + TOKYO_PAW_STAGES)
     return 'tokyo'
+  if (stageId > SENDAI_STAGE_ID_BASE && stageId <= SENDAI_STAGE_ID_BASE + SENDAI_PAW_STAGES)
+    return 'sendai'
   return null
 }
 
