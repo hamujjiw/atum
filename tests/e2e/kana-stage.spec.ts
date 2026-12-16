@@ -335,14 +335,10 @@ async function onboardWithKana(page: Page, kanaLabel: RegExp) {
   await tap(page, 'Lanjut').click()
   const route = page.getByRole('list', { name: 'Rute belajarmu' })
   await expect(route.getByRole('listitem')).toHaveText([
-    /Kana/,
-    /福岡.*N5/,
-    /広島.*N5/,
-    /岡山.*N4/,
-    /神戸.*N4/,
-    /大阪.*N3/,
-    /京都.*N3/,
-    /名古屋.*N3/,
+    /Kana.*Dasar/,
+    /JLPT N5.*Fukuoka · Hiroshima/,
+    /JLPT N4.*Okayama · Kobe/,
+    /JLPT N3.*Osaka · Kyoto · Nagoya/,
     /Segera hadir.*N2/,
   ])
   await expect(page.getByRole('main').locator('p')).toHaveCount(0)
@@ -559,6 +555,8 @@ test('new learner choosing Hiragana dan katakana can leave the shortcut and pass
   await expect(page).toHaveURL(/\/persiapan-kana\/tes$/)
   await tap(page, 'Belajar kana dulu saja').click()
   await expect(page).toHaveURL(/\/kana$/)
+  await expect(page.getByRole('dialog', { name: 'Gerbang Kana' })).toBeVisible()
+  await tap(page, 'Lewati').click()
   await tap(page, 'Tes kana').click()
   await playMarksLesson(page)
   await tap(page, 'Lanjut').click()

@@ -222,6 +222,7 @@ export const t: Strings = {
     kanaTitle: 'Which kana do you know?',
     routeTitle: 'Your learning route',
     routeKana: 'Kana',
+    routeBasics: 'Basics',
     routeComingSoon: 'Coming soon',
     levelTitle: 'Where do you want to start?',
     kana: {
@@ -1892,6 +1893,7 @@ export const t: Strings = {
     feedbackFailed: "It didn't send. Try again, or send it by email.",
     feedbackEmail: 'Send by email',
     help: 'Help',
+    tour: 'App guided tour',
     contactTitle: 'Contact atum',
     copyEmail: 'Copy email address',
     copied: 'Copied',
@@ -2638,5 +2640,63 @@ export const t: Strings = {
       walk: 'Your cat is walking',
       wave: 'Your cat is waving',
     },
+  },
+
+  tour: {
+    label: 'App guided tour',
+    stepCounter: (current: number, total: number) => `${current} / ${total}`,
+    stepAria: (current: number, total: number) => `Step ${current} of ${total}`,
+    skip: 'Skip',
+    back: 'Back',
+    next: 'Next',
+    finish: 'Start learning',
+    steps: [
+      {
+        title: 'Paw Trail & Cafe',
+        body: 'Tap the glowing Paw step to start learning, or open Cafe & Stories above the map.',
+      },
+      {
+        title: 'City Board',
+        body: 'Each city has 24 Paws. Tap the station board to view the route or switch cities.',
+      },
+      {
+        title: 'Review, Patterns & JLPT',
+        body: 'Practice daily reviews, grammar pattern summaries, drills, and JLPT mock exams here.',
+      },
+      {
+        title: 'Characters & Kanji',
+        body: 'Master Hiragana, Katakana, Kanji stroke order, and real Japanese street signs.',
+      },
+      {
+        title: 'Word Collection',
+        body: 'Every word you learn is saved by city with native Japanese audio.',
+      },
+      {
+        title: 'Profile, Paw Book & Wardrobe',
+        body: 'Check JLPT readiness, download printable Paw Book PDFs, and trade koban for costumes.',
+      },
+    ],
+    kanaSteps: [
+      {
+        title: 'Kana Gate',
+        body: 'Start here to master Hiragana and Katakana and unlock the city map and Paws.',
+      },
+      {
+        title: 'City Map & Paws',
+        body: 'Once Kana is complete, your Japan city journey and Paw trail unlock in the Learn tab.',
+      },
+      {
+        title: 'Review, Patterns & JLPT',
+        body: 'Practice daily reviews, grammar pattern summaries, drills, and JLPT mock exams here.',
+      },
+      {
+        title: 'Word Collection',
+        body: 'Every word you learn is saved neatly by city with native Japanese audio.',
+      },
+      {
+        title: 'Profile, Paw Book & Wardrobe',
+        body: 'Track JLPT readiness, download printable Paw Book PDFs, and trade koban for costumes.',
+      },
+    ],
   },
 }

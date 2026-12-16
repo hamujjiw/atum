@@ -251,6 +251,7 @@ function mergeUser(
       ...a.settings,
       ...(arrivals.length ? { arrivals } : {}),
       ...(Object.keys(ticketFailedAt).length ? { ticketFailedAt } : {}),
+      ...(a.settings.tourSeen || b.settings.tourSeen ? { tourSeen: true } : {}),
     },
     stats: mergeStats(a.stats, b.stats, add),
     history: mergeRecords(a.history, b.history, mergeDay),

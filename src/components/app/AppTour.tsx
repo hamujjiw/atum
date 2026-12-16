@@ -1,0 +1,397 @@
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { Button, Cat } from '@/components/ui'
+import type { CatExpression } from '@/domain/mascot'
+import { cx } from '@/lib/cx'
+import { reducedMotion } from '@/lib/motion'
+import { cssRect, pageZoom, viewportHeight, viewportWidth } from '@/lib/zoom'
+import { t } from '@/strings'
+import styles from './AppTour.module.css'
+
+interface TourStepConfig {
+  target: string
+  expression: CatExpression
+  radius: 'pill' | 'card' | 'tab'
+}
+
+const HOME_TOUR_STEPS: readonly TourStepConfig[] = [
+  { target: 'map', expression: 'happy', radius: 'pill' },
+  { target: 'city', expression: 'starry', radius: 'card' },
+  { target: 'tab-review', expression: 'fired', radius: 'tab' },
+  { target: 'tab-kana', expression: 'wink', radius: 'tab' },
+  { target: 'tab-words', expression: 'smug', radius: 'tab' },
+  { target: 'tab-profile', expression: 'love', radius: 'tab' },
+]
+
+const KANA_TOUR_STEPS: readonly TourStepConfig[] = [
+  { target: 'kana-start', expression: 'happy', radius: 'card' },
+  { target: 'tab-learn', expression: 'starry', radius: 'tab' },
+  { target: 'tab-review', expression: 'fired', radius: 'tab' },
+  { target: 'tab-words', expression: 'smug', radius: 'tab' },
+  { target: 'tab-profile', expression: 'love', radius: 'tab' },
+]
+
+interface Box {
+  top: number
+  left: number
+  width: number
+  height: number
+  radius: number
+}
+
+interface CardPos {
+  top: number
+  left: number
+  arrow: { side: 'top' | 'bottom' | 'left'; offset: number } | null
+}
+
+interface Layout {
+  spot: Box | null
+  card: CardPos
+}
+
+const SAFE = 12
+const GAP = 14
+const ARROW_INSET = 24
+const DESKTOP_BREAKPOINT = 1024
+
+function clamp(value: number, min: number, max: number) {
+  return Math.min(Math.max(value, min), Math.max(min, max))
+}
+
+function findVisibleTarget(target: string): HTMLElement | null {
+  const candidates = document.querySelectorAll<HTMLElement>(`[data-tour="${target}"]`)
+  for (const el of candidates) {
+    const rect = el.getBoundingClientRect()
+    if (rect.width > 0 && rect.height > 0 && getComputedStyle(el).visibility !== 'hidden') {
+      return el
+    }
+  }
+  if (target === 'map') {
+    const fallback = document.querySelector<HTMLElement>('[data-current]')
+    if (fallback) {
+      const rect = fallback.getBoundingClientRect()
+      if (rect.width > 0 && rect.height > 0) return fallback
+    }
+  }
+  return null
+}
+
+function measureLayout(
+  step: TourStepConfig,
+  cardEl: HTMLElement | null,
+): { layout: Layout; targetEl: HTMLElement | null } {
+  const zoom = pageZoom()
+  const vw = viewportWidth(zoom)
+  const vh = viewportHeight(zoom)
+  const cardW = cardEl?.offsetWidth || Math.min(340, vw - SAFE * 2)
+  const cardH = cardEl?.offsetHeight || 210
+
+  const targetEl = findVisibleTarget(step.target)
+  if (!targetEl) {
+    return {
+      targetEl: null,
+      layout: {
+        spot: null,
+        card: {
+          top: clamp((vh - cardH) / 2, SAFE, vh - cardH - SAFE),
+          left: clamp((vw - cardW) / 2, SAFE, vw - cardW - SAFE),
+          arrow: null,
+        },
+      },
+    }
+  }
+
+  const rect = cssRect(targetEl, zoom)
+  const isTab = step.target.startsWith('tab-')
+  const pad = step.radius === 'pill' ? 8 : isTab && vw < DESKTOP_BREAKPOINT ? 2 : 6
+  const leftEdge = clamp(rect.left - pad, 4, vw - 4)
+  const topEdge = clamp(rect.top - pad, 4, vh - 4)
+  const rightEdge = clamp(rect.right + pad, leftEdge + 16, vw - 4)
+  const bottomEdge = clamp(rect.bottom + pad, topEdge + 16, vh - 4)
+  const width = rightEdge - leftEdge
+  const height = bottomEdge - topEdge
+  const radius =
+    step.radius === 'pill' ? 999 : step.radius === 'card' ? 22 : vw >= DESKTOP_BREAKPOINT ? 16 : 18
+
+  const spot: Box = { top: topEdge, left: leftEdge, width, height, radius }
+  const spotCenterX = leftEdge + width / 2
+  const spotCenterY = topEdge + height / 2
+
+  // Desktop left sidebar tabs: place card cleanly to the right of the highlighted nav item.
+  if (
+    vw >= DESKTOP_BREAKPOINT &&
+    isTab &&
+    leftEdge < vw * 0.4 &&
+    vw - rightEdge - GAP - SAFE >= cardW
+  ) {
+    const left = clamp(rightEdge + GAP, SAFE, vw - cardW - SAFE)
+    const top = clamp(spotCenterY - cardH / 2, SAFE, vh - cardH - SAFE)
+    const offset = clamp(spotCenterY - top, ARROW_INSET, Math.max(ARROW_INSET, cardH - ARROW_INSET))
+    return {
+      targetEl,
+      layout: { spot, card: { top, left, arrow: { side: 'left', offset } } },
+    }
+  }
+
+  const spaceAbove = topEdge - GAP - SAFE
+  const spaceBelow = vh - bottomEdge - GAP - SAFE
+  const preferBelow =
+    (spotCenterY < vh / 2 && spaceBelow >= cardH) ||
+    (spaceBelow >= cardH && spaceAbove < cardH) ||
+    (spaceAbove < cardH && spaceBelow >= spaceAbove)
+
+  const top = preferBelow
+    ? clamp(bottomEdge + GAP, SAFE, vh - cardH - SAFE)
+    : clamp(topEdge - GAP - cardH, SAFE, vh - cardH - SAFE)
+  const left = clamp(spotCenterX - cardW / 2, SAFE, vw - cardW - SAFE)
+  const arrowOffset = clamp(
+    spotCenterX - left,
+    ARROW_INSET,
+    Math.max(ARROW_INSET, cardW - ARROW_INSET),
+  )
+
+  return {
+    targetEl,
+    layout: {
+      spot,
+      card: {
+        top,
+        left,
+        arrow: { side: preferBelow ? 'top' : 'bottom', offset: arrowOffset },
+      },
+    },
+  }
+}
+
+export interface AppTourProps {
+  mode?: 'home' | 'kana'
+  onClose: () => void
+}
+
+export function AppTour({ mode = 'home', onClose }: AppTourProps) {
+  const [stepIndex, setStepIndex] = useState(0)
+  const [layout, setLayout] = useState<Layout | null>(null)
+  const cardRef = useRef<HTMLDivElement>(null)
+  const titleId = useId()
+  const bodyId = useId()
+
+  const steps = mode === 'kana' ? KANA_TOUR_STEPS : HOME_TOUR_STEPS
+  const copyList = mode === 'kana' ? t.tour.kanaSteps : t.tour.steps
+  const stepConfig = steps[stepIndex]!
+  const stepCopy = copyList[stepIndex]!
+  const total = steps.length
+  const isLast = stepIndex === total - 1
+
+  const next = useCallback(() => {
+    if (isLast) onClose()
+    else setStepIndex((index) => Math.min(total - 1, index + 1))
+  }, [isLast, onClose, total])
+
+  const back = useCallback(() => {
+    setStepIndex((index) => Math.max(0, index - 1))
+  }, [])
+
+  // Focus card on open so screen readers announce the dialog and Escape / ArrowRight work immediately.
+  useEffect(() => {
+    cardRef.current?.focus({ preventScroll: true })
+  }, [])
+
+  // Keyboard navigation: Escape closes, ArrowRight/Enter advances, ArrowLeft goes back.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onClose()
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault()
+        next()
+      } else if (event.key === 'ArrowLeft' && stepIndex > 0) {
+        event.preventDefault()
+        back()
+      } else if (
+        event.key === 'Enter' &&
+        !(event.target instanceof HTMLButtonElement) &&
+        !(event.target instanceof HTMLAnchorElement)
+      ) {
+        event.preventDefault()
+        next()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [back, next, onClose, stepIndex])
+
+  // Bring the active step target into comfortable view, then track resize, scroll, and card size live.
+  useLayoutEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const { layout: measured } = measureLayout(stepConfig, cardRef.current)
+      setLayout(measured)
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+
+    const scrollIntoSpot = () => {
+      const behavior: ScrollBehavior = reducedMotion() ? 'auto' : 'smooth'
+      const target = findVisibleTarget(stepConfig.target)
+      if (stepConfig.target === 'city' || stepConfig.target === 'kana-start') {
+        if (window.scrollY > 8) window.scrollTo({ top: 0, behavior })
+      } else if (stepConfig.target === 'map' && target) {
+        const zoom = pageZoom()
+        const vw = viewportWidth(zoom)
+        const vh = viewportHeight(zoom)
+        const rect = cssRect(target, zoom)
+        const topClear = vw >= DESKTOP_BREAKPOINT ? 80 : 156
+        const bottomClear = vw >= DESKTOP_BREAKPOINT ? 80 : 120
+        if (rect.top < topClear || rect.bottom > vh - bottomClear) {
+          const idealTop =
+            vw >= DESKTOP_BREAKPOINT ? Math.min(vh * 0.34, 240) : Math.min(vh * 0.3, 185)
+          const delta = (rect.top - idealTop) * zoom
+          window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior })
+        }
+      }
+      schedule()
+    }
+
+    // Run after AppShell's parent useLayoutEffect (which resets scroll to 0 on route change).
+    const scrollFrame = requestAnimationFrame(scrollIntoSpot)
+    // Re-measure once smooth scrolling settles.
+    const settleA = window.setTimeout(schedule, 220)
+    const settleB = window.setTimeout(schedule, 500)
+
+    const target = findVisibleTarget(stepConfig.target)
+    const observer = new ResizeObserver(schedule)
+    if (cardRef.current) observer.observe(cardRef.current)
+    if (target) observer.observe(target)
+
+    window.addEventListener('resize', schedule)
+    window.addEventListener('scroll', schedule, { passive: true })
+
+    return () => {
+      cancelAnimationFrame(scrollFrame)
+      if (frame) cancelAnimationFrame(frame)
+      window.clearTimeout(settleA)
+      window.clearTimeout(settleB)
+      observer.disconnect()
+      window.removeEventListener('resize', schedule)
+      window.removeEventListener('scroll', schedule)
+    }
+  }, [stepConfig])
+
+  const cardStyle = layout
+    ? { top: `${Math.round(layout.card.top)}px`, left: `${Math.round(layout.card.left)}px` }
+    : { opacity: 0, pointerEvents: 'none' as const }
+
+  const arrow = layout?.card.arrow
+
+  return createPortal(
+    <div className={styles.overlay} data-tour-overlay="">
+      {layout?.spot ? (
+        <div
+          className={styles.spotlight}
+          data-tour-spotlight={stepConfig.target}
+          aria-hidden="true"
+          style={{
+            top: `${Math.round(layout.spot.top)}px`,
+            left: `${Math.round(layout.spot.left)}px`,
+            width: `${Math.round(layout.spot.width)}px`,
+            height: `${Math.round(layout.spot.height)}px`,
+            borderRadius: `${layout.spot.radius}px`,
+          }}
+        />
+      ) : (
+        <div className={styles.scrimFallback} aria-hidden="true" />
+      )}
+
+      <div
+        ref={cardRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={bodyId}
+        tabIndex={-1}
+        className={styles.card}
+        data-tour-card=""
+        data-tour-step={stepIndex + 1}
+        style={cardStyle}
+      >
+        {arrow && (
+          <span
+            aria-hidden="true"
+            className={cx(
+              styles.arrow,
+              arrow.side === 'top' && styles.arrowTop,
+              arrow.side === 'bottom' && styles.arrowBottom,
+              arrow.side === 'left' && styles.arrowLeft,
+            )}
+            style={
+              arrow.side === 'left'
+                ? { top: `${Math.round(arrow.offset)}px` }
+                : { left: `${Math.round(arrow.offset)}px` }
+            }
+          />
+        )}
+
+        <div className={styles.top}>
+          <div className={styles.progress} aria-label={t.tour.stepAria(stepIndex + 1, total)}>
+            <span className={styles.counter}>{t.tour.stepCounter(stepIndex + 1, total)}</span>
+            <span className={styles.dots} aria-hidden="true">
+              {steps.map((item, index) => (
+                <span
+                  key={item.target}
+                  className={cx(
+                    styles.dot,
+                    index < stepIndex && styles.dotDone,
+                    index === stepIndex && styles.dotActive,
+                  )}
+                />
+              ))}
+            </span>
+          </div>
+          <button type="button" className={styles.skip} onClick={onClose}>
+            {t.tour.skip}
+          </button>
+        </div>
+
+        <div className={styles.head}>
+          <div className={styles.mascot} aria-hidden="true">
+            <Cat
+              key={stepConfig.expression}
+              mascot="atum"
+              expression={stepConfig.expression}
+              size={52}
+              label=""
+            />
+          </div>
+          <div className={styles.copy}>
+            <h2 id={titleId} className={styles.title}>
+              {stepCopy.title}
+            </h2>
+            <p id={bodyId} className={styles.body}>
+              {stepCopy.body}
+            </p>
+          </div>
+        </div>
+
+        <div className={styles.actions}>
+          {stepIndex > 0 && (
+            <Button
+              variant="secondary"
+              className={cx(styles.actionBtn, styles.backBtn)}
+              onClick={back}
+            >
+              {t.tour.back}
+            </Button>
+          )}
+          <Button variant="primary" className={styles.actionBtn} onClick={next}>
+            {isLast ? t.tour.finish : t.tour.next}
+          </Button>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  )
+}
