@@ -15,7 +15,7 @@ KARTU_SHIZUOKA = {
     (171, 'made-mo-naku'): _k('Buat "tanpa perlu …, sudah jelas"', 'For "needless to …, it is obvious"',
                               ('Katakan', 'Say', '言う[までもなく]'), ('Periksa', 'Check', '調べる[までもなく]')),
     (172, 'ka-no-you-ni'): _k('Buat perumpamaan "seakan-akan …"', 'For a simile "as if / as though …"',
-                              ('Salju', 'Snow', '雪[かのように]'), ('Turun', 'Fall', '降る[かのように]')),
+                              ('Salju', 'Snow', '雪[であるかのように]'), ('Turun', 'Fall', '降る[かのように]')),
     (172, 'ka-to-omou-to'): _k('Buat "baru saja …, langsung berubah"', 'For "no sooner had … than …"',
                                ('Turun hujan', 'Rained', '降った[かとおもうと]'), ('Muncul', 'Appeared', '出た[かとおもうと]')),
     (173, 'ya-ina-ya'): _k('Buat "begitu …, seketika itu juga"', 'For "the very moment … happens"',

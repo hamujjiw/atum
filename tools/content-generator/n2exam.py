@@ -1,7 +1,7 @@
 """Simulasi N2 (docs/Rancangan_N2_atum.md): bentuknya sama dengan Simulasi N3 (n3exam.py), dengan tiga bagian
 (Kosakata dan huruf, Tata bahasa dan membaca, Mendengar) dan contoh soal.
 
-Menguji Paw 169 sampai 240 (Shizuoka, Yokohama, dan Tokyo). Kanji hanya kanji pembawa Paw 1 sampai 240; bentuk salah di soal
+Menguji Paw 169 sampai 264 (Shizuoka, Yokohama, Tokyo, dan Sendai). Kanji hanya kanji pembawa Paw 1 sampai 264; bentuk salah di soal
 tulis kanji boleh memakai kanji lain, asal bukan kata sungguhan. Pengecoh tata bahasa harus salah secara tata bahasa
 atau arti, bukan sekadar kurang lazim. Menulis content/simulasi-n2.json.
 """
@@ -15,7 +15,7 @@ sys.path.insert(0, HERE)
 
 from n5exam import ROOT, check, dengar, load_paws, q, render, susun, ucap  # noqa: E402
 
-FIRST_PAW, LAST_PAW = 169, 240
+FIRST_PAW, LAST_PAW = 169, 264
 
 SECTIONS = [
     {

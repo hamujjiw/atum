@@ -16,7 +16,7 @@ JLPT_LEVELS = {
     'fukuoka': 'N5', 'hiroshima': 'N5',
     'okayama': 'N4', 'kobe': 'N4',
     'osaka': 'N3', 'kyoto': 'N3', 'nagoya': 'N3',
-    'shizuoka': 'N2', 'yokohama': 'N2', 'tokyo': 'N2',
+    'shizuoka': 'N2', 'yokohama': 'N2', 'tokyo': 'N2', 'sendai': 'N2',
 }
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -106,6 +106,10 @@ from n2.kanji_tokyo import KANJI as N2_TOKYO_KANJI, apply as apply_n2_tokyo_kanj
 from n2.tokyo24 import build_tokyo24  # noqa: E402
 from n2.kegiatan_tokyo import build_activities as build_tokyo_activities  # noqa: E402
 from n2.ticket_tokyo import build_ticket_tokyo  # noqa: E402
+from n2.kanji_sendai import KANJI as N2_SENDAI_KANJI, apply as apply_n2_sendai_kanji  # noqa: E402
+from n2.sendai24 import build_sendai24  # noqa: E402
+from n2.kegiatan_sendai import build_activities as build_sendai_activities  # noqa: E402
+from n2.ticket_sendai import build_ticket_sendai  # noqa: E402
 from pattern_markers import mislabeled  # noqa: E402
 
 # Kota 1 (Fukuoka) baru: 16 unit dalam 8 tahap, satu berkas per tahap (Restrukturisasi 2.5, langkah R2).
@@ -123,8 +127,9 @@ def run_specs():
     # Kartu mandiri N5 tidak ikut penemuan otomatis kanji kurikulum lama saat build berikutnya.
     for char in N5_NEW_ITEMS:
         core.OLD_ITEMS.pop(f'kanji:{char}', None)
-    # Kartu kanji N3 Kyoto/Nagoya & N2 Shizuoka/Yokohama/Tokyo juga: kanjinya boleh muncul berfurigana di kalimat unit lama tanpa diajarkan di sana.
-    for entry in [*N3_KYOTO_KANJI, *N3_NAGOYA_KANJI, *N2_SHIZUOKA_KANJI, *N2_YOKOHAMA_KANJI, *N2_TOKYO_KANJI]:
+    # Kartu kanji N3 Kyoto/Nagoya & N2 Shizuoka/Yokohama/Tokyo/Sendai juga: kanjinya boleh muncul berfurigana di kalimat unit lama tanpa diajarkan di sana.
+    for entry in [*N3_KYOTO_KANJI, *N3_NAGOYA_KANJI, *N2_SHIZUOKA_KANJI, *N2_YOKOHAMA_KANJI, *N2_TOKYO_KANJI,
+                  *N2_SENDAI_KANJI]:
         core.OLD_ITEMS.pop(f"kanji:{entry['char']}", None)
     importlib.import_module('base')
     # Kota 1 (Fukuoka) untuk pemula: huruf dikenalkan di dalam pelajaran. Kota 2 (Hiroshima, mnn1/t2 sampai t8)
@@ -164,6 +169,8 @@ def run_specs():
     importlib.import_module('n2.kota8')
     # Kota 10 (Tokyo, N2): kerangka kota, tahap, dan papan; materinya 24 Paw di n2/tokyo24.py.
     importlib.import_module('n2.kota9')
+    # Kota 11 (Sendai, N2): kerangka kota, tahap, dan papan; materinya 24 Paw di n2/sendai24.py.
+    importlib.import_module('n2.kota_sendai')
 
 
 def dump(path, data):
@@ -461,6 +468,19 @@ def write(root):
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
     for paw in tokyo_paws:
         dump(f"{root}/{paw['id']}.json", kartu_pola.apply_paw(paw))
+    # Sendai (N2) 24 Paw (241–264), disusun seperti Tokyo.
+    sendai_paws = build_sendai24(with_sessions=True, assume_clips=True,
+                                 prior=[*[p for p in paws if int(p['id'][4:]) >= 49], *okayama_paws, *kobe_paws,
+                                        *osaka_paws, *kyoto_paws, *nagoya_paws, *shizuoka_paws, *yokohama_paws,
+                                        *tokyo_paws])
+    sendai_ranges = type_ranges('sendai')
+    for paw in sendai_paws:
+        trim_to_ranges(paw, sendai_ranges, build_max=build_max)
+    bad = [(paw['id'], *item) for paw in sendai_paws for item in mislabeled(paw)]
+    if bad:
+        raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
+    for paw in sendai_paws:
+        dump(f"{root}/{paw['id']}.json", kartu_pola.apply_paw(paw))
     # Indeks ringkas untuk peta dan kata; isi soal lengkap tiap Paw dimuat aplikasi saat dibuka.
     write_paw_index(root)
     write_v13_migration(root, [*paws, *okayama_paws, *kobe_paws, *osaka_paws, *kyoto_paws, *nagoya_paws])
@@ -493,6 +513,10 @@ def write(root):
     for entry in N2_TOKYO_KANJI:
         entry['paw'] = tokyo_kanji_paw[entry['char']]
         entry['pawId'] = f"paw-{entry['paw']:02d}"
+    sendai_kanji_paw = {c['char']: int(p['id'][4:]) for p in sendai_paws for c in p['carriers']}
+    for entry in N2_SENDAI_KANJI:
+        entry['paw'] = sendai_kanji_paw[entry['char']]
+        entry['pawId'] = f"paw-{entry['paw']:02d}"
     units, focus, exams, checkpoints, chats, stories = rendered()
     # Osaka tidak punya unit lama: obrolan dan ceritanya langsung tersambung ke Paw (n3/kegiatan_osaka.py).
     osaka_kamus, osaka_chats, osaka_stories = build_osaka_activities([*paws, *okayama_paws, *kobe_paws, *osaka_paws])
@@ -524,6 +548,12 @@ def write(root):
          *yokohama_paws, *tokyo_paws])
     chats += tokyo_chats
     stories += tokyo_stories
+    # Sendai (N2) juga tanpa unit lama (n2/kegiatan_sendai.py).
+    sendai_kamus, sendai_chats, sendai_stories = build_sendai_activities(
+        [*paws, *okayama_paws, *kobe_paws, *osaka_paws, *kyoto_paws, *nagoya_paws, *shizuoka_paws,
+         *yokohama_paws, *tokyo_paws, *sendai_paws])
+    chats += sendai_chats
+    stories += sendai_stories
     kanji_words(units)
     apply_n5_kanji(core.ITEMS, core.en)
     # Untuk kartu N4 Okayama, hanya daftarkan terjemahan Inggris bila teks Indonesia belum ada di kamus core.EN
@@ -551,6 +581,10 @@ def write(root):
                          offset=100 + len(N4_OKAYAMA_KANJI) + len(N4_KOBE_KANJI) + len(N3_OSAKA_KANJI)
                          + len(N3_KYOTO_KANJI) + len(N3_NAGOYA_KANJI) + len(N2_SHIZUOKA_KANJI)
                          + len(N2_YOKOHAMA_KANJI))
+    apply_n2_sendai_kanji(core.ITEMS, lambda k, v: core.EN.setdefault(k, v),
+                          offset=100 + len(N4_OKAYAMA_KANJI) + len(N4_KOBE_KANJI) + len(N3_OSAKA_KANJI)
+                          + len(N3_KYOTO_KANJI) + len(N3_NAGOYA_KANJI) + len(N2_SHIZUOKA_KANJI)
+                          + len(N2_YOKOHAMA_KANJI) + len(N2_TOKYO_KANJI))
     letters_data = letters.compile_letters(units)
     letters_data['letters'] += letters.compile_paw_letters(osaka_kamus)
     letters_data['letters'] += letters.compile_paw_letters(kyoto_kamus, city='kyoto')
@@ -558,6 +592,7 @@ def write(root):
     letters_data['letters'] += letters.compile_paw_letters(shizuoka_kamus, city='shizuoka')
     letters_data['letters'] += letters.compile_paw_letters(yokohama_kamus, city='yokohama')
     letters_data['letters'] += letters.compile_paw_letters(tokyo_kamus, city='tokyo')
+    letters_data['letters'] += letters.compile_paw_letters(sendai_kamus, city='sendai')
     letter_ids = [lt['id'] for lt in letters_data['letters']]
     if len(set(letter_ids)) != len(letter_ids):
         dup = sorted({i for i in letter_ids if letter_ids.count(i) > 1})
@@ -600,7 +635,7 @@ def write(root):
             glossary.append({**carrier, 'kana': kana, 'romaji': core.romaji_of(kana)})
             known_words.add(carrier['jp'])
     for entry in [*N4_OKAYAMA_KANJI, *N4_KOBE_KANJI, *N3_OSAKA_KANJI, *N3_KYOTO_KANJI, *N3_NAGOYA_KANJI,
-                  *N2_SHIZUOKA_KANJI, *N2_YOKOHAMA_KANJI, *N2_TOKYO_KANJI]:
+                  *N2_SHIZUOKA_KANJI, *N2_YOKOHAMA_KANJI, *N2_TOKYO_KANJI, *N2_SENDAI_KANJI]:
         carrier = entry['carrier']
         if carrier['jp'] not in known_words:
             kana = carrier['kana'].split('・')[0]
@@ -627,7 +662,7 @@ def write(root):
         read_words.add(spelling)
     # Kata Paw, potongan pola, dan nama di obrolan, cerita, dan surat Osaka (tanpa unit lama, jadi tanpa butir unit).
     shown = read_words | {i['jp'] for i in core.ITEMS.values() if i['type'] == 'kanji'}
-    for kamus in (osaka_kamus, kyoto_kamus, nagoya_kamus, shizuoka_kamus, yokohama_kamus, tokyo_kamus):
+    for kamus in (osaka_kamus, kyoto_kamus, nagoya_kamus, shizuoka_kamus, yokohama_kamus, tokyo_kamus, sendai_kamus):
         for jp in sorted(kamus.gloss):
             if jp not in shown and not ejaan.DEFAULT_READING.get(jp):
                 glossary.append(kamus.gloss[jp])
@@ -682,6 +717,8 @@ def write(root):
     dump(f"{root}/{ticket_yokohama['id']}.json", ticket_yokohama)
     ticket_tokyo = build_ticket_tokyo(yokohama_kamus)
     dump(f"{root}/{ticket_tokyo['id']}.json", ticket_tokyo)
+    ticket_sendai = build_ticket_sendai(tokyo_kamus)
+    dump(f"{root}/{ticket_sendai['id']}.json", ticket_sendai)
 
     placement = json.load(open(f'{root}/placement.json'))
     placement['kosakata'] = checkpoints
