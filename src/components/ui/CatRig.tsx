@@ -106,6 +106,7 @@ export function CatRig({
       data-cat={mascot}
       data-mood={mood}
       data-expression={expression}
+      data-facing={facing !== 'front' ? facing : undefined}
       data-reaction={reaction}
       data-face={face || undefined}
       data-still={still || undefined}

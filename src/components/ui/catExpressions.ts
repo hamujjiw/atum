@@ -640,6 +640,7 @@ export function buildFaceParts(opts: {
 }
 
 const CUSTOM_SVG_EXPRESSIONS = new Set<CatExpression>([
+  'normal',
   'happy',
   'cry',
   'shock',

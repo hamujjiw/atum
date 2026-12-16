@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { CatLook } from '@/domain/catLook'
 import type { CatExpression, CatFacing, CatMood, CatReaction, MascotId } from '@/domain/mascot'
 import { reducedMotion } from '@/lib/motion'
@@ -284,6 +284,16 @@ export function CatRig2D({
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
   const svgRef = useRef<SVGSVGElement>(null)
   const visibleRef = useRef(true)
+  const [motionReduced, setMotionReduced] = useState(reducedMotion)
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const onChange = () => setMotionReduced(query.matches)
+    onChange()
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
+  }, [])
 
   const palette = useMemo(() => resolvePalette(mascot, look), [mascot, look])
   const activeExpr = expression ?? defaultExpressionOf(mood, reaction)
@@ -383,21 +393,28 @@ export function CatRig2D({
         tailWagAmp = 8.5
         tailDroop = -6
       } else if (mood === 'cheer') {
-        const hopPhase = (t * 1.35) % 1
-        const hopSin = Math.sin(hopPhase * Math.PI)
-        jumpY = -Math.pow(hopSin, 1.35) * 15
-        const squash = hopPhase < 0.14 ? Math.sin((hopPhase / 0.14) * Math.PI) : 0
-        wholeSx = 1 + squash * 0.05 - hopSin * 0.03
-        wholeSy = 1 - squash * 0.055 + hopSin * 0.04
-        animYaw = facing === 'front' ? Math.sin(t * 2.1) * 10 : Math.sin(t * 2.1) * 4
-        basePitch = -0.14
-        animPitch = -hopSin * 0.08
-        const wave = Math.sin(t * 7.0) * 12
-        armLiftL = 70 + wave
-        armLiftR = 70 - wave
-        tailWagSpeed = 8.4
-        tailWagAmp = 9.0
-        tailDroop = -8
+        if (reaction === 'combo') {
+          basePitch = -0.14
+          armLiftL = 74
+          armLiftR = 74
+          tailDroop = -8
+        } else {
+          const hopPhase = (t * 1.35) % 1
+          const hopSin = Math.sin(hopPhase * Math.PI)
+          jumpY = -Math.pow(hopSin, 1.35) * 15
+          const squash = hopPhase < 0.14 ? Math.sin((hopPhase / 0.14) * Math.PI) : 0
+          wholeSx = 1 + squash * 0.05 - hopSin * 0.03
+          wholeSy = 1 - squash * 0.055 + hopSin * 0.04
+          animYaw = facing === 'front' ? Math.sin(t * 2.1) * 10 : Math.sin(t * 2.1) * 4
+          basePitch = -0.14
+          animPitch = -hopSin * 0.08
+          const wave = Math.sin(t * 7.0) * 12
+          armLiftL = 70 + wave
+          armLiftR = 70 - wave
+          tailWagSpeed = 8.4
+          tailWagAmp = 9.0
+          tailDroop = -8
+        }
       } else if (mood === 'sad') {
         const sniff = Math.sin(t * 2.5)
         baseYaw = facing === 'front' ? -6 : baseYaw
@@ -1022,7 +1039,14 @@ export function CatRig2D({
     // Gambar frame awal segera supaya tidak pernah berkedip kosong!
     drawFrame(0)
 
-    if (still || reducedMotion() || reaction === 'correct' || reaction === 'wrong') return
+    if (
+      still ||
+      motionReduced ||
+      reaction === 'correct' ||
+      reaction === 'wrong' ||
+      reaction === 'combo'
+    )
+      return
 
     let observer: IntersectionObserver | null = null
     if (typeof IntersectionObserver !== 'undefined') {
@@ -1054,7 +1078,19 @@ export function CatRig2D({
       cancelAnimationFrame(raf)
       observer?.disconnect()
     }
-  }, [uid, still, mascot, mood, activeExpr, facing, reaction, talking, headband, palette])
+  }, [
+    uid,
+    still,
+    motionReduced,
+    mascot,
+    mood,
+    activeExpr,
+    facing,
+    reaction,
+    talking,
+    headband,
+    palette,
+  ])
 
   const headClipId = `${uid}-head-clip`
   const bodyClipId = `${uid}-body-clip`
