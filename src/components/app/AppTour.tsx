@@ -1,17 +1,27 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Button, Cat } from '@/components/ui'
+import { Button, Cat, Icon } from '@/components/ui'
 import type { CatExpression } from '@/domain/mascot'
+import { useInstallPrompt } from '@/hooks/useInstallPrompt'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { cssRect, pageZoom, viewportHeight, viewportWidth } from '@/lib/zoom'
 import { t } from '@/strings'
+import { InstallSheet } from './InstallSheet'
 import styles from './AppTour.module.css'
 
 interface TourStepConfig {
-  target: string
+  target: string | null
   expression: CatExpression
   radius: 'pill' | 'card' | 'tab'
+  kind?: 'install'
+}
+
+const INSTALL_TOUR_STEP: TourStepConfig = {
+  target: null,
+  expression: 'starry',
+  radius: 'card',
+  kind: 'install',
 }
 
 const HOME_TOUR_STEPS: readonly TourStepConfig[] = [
@@ -87,8 +97,8 @@ function measureLayout(
   const cardW = cardEl?.offsetWidth || Math.min(340, vw - SAFE * 2)
   const cardH = cardEl?.offsetHeight || 210
 
-  const targetEl = findVisibleTarget(step.target)
-  if (!targetEl) {
+  const targetEl = step.target ? findVisibleTarget(step.target) : null
+  if (!targetEl || !step.target) {
     return {
       targetEl: null,
       layout: {
@@ -172,16 +182,27 @@ export interface AppTourProps {
 export function AppTour({ mode = 'home', onClose }: AppTourProps) {
   const [stepIndex, setStepIndex] = useState(0)
   const [layout, setLayout] = useState<Layout | null>(null)
+  const [installSheetOpen, setInstallSheetOpen] = useState(false)
+  const [installing, setInstalling] = useState(false)
+  const { mode: installMode, install: installApp } = useInstallPrompt()
   const cardRef = useRef<HTMLDivElement>(null)
   const titleId = useId()
   const bodyId = useId()
 
-  const steps = mode === 'kana' ? KANA_TOUR_STEPS : HOME_TOUR_STEPS
-  const copyList = mode === 'kana' ? t.tour.kanaSteps : t.tour.steps
-  const stepConfig = steps[stepIndex]!
-  const stepCopy = copyList[stepIndex]!
+  const baseSteps = mode === 'kana' ? KANA_TOUR_STEPS : HOME_TOUR_STEPS
+  const baseCopy = mode === 'kana' ? t.tour.kanaSteps : t.tour.steps
+  const showInstallStep = installMode !== null
+  const steps = useMemo(
+    () => (showInstallStep ? [...baseSteps, INSTALL_TOUR_STEP] : baseSteps),
+    [baseSteps, showInstallStep],
+  )
+  const copyList = showInstallStep ? [...baseCopy, t.tour.installStep] : baseCopy
+  const safeIndex = Math.min(stepIndex, steps.length - 1)
+  const stepConfig = steps[safeIndex]!
+  const stepCopy = copyList[safeIndex]!
   const total = steps.length
-  const isLast = stepIndex === total - 1
+  const isLast = safeIndex === total - 1
+  const isInstallStep = stepConfig.kind === 'install'
 
   const next = useCallback(() => {
     if (isLast) onClose()
@@ -189,16 +210,32 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
   }, [isLast, onClose, total])
 
   const back = useCallback(() => {
-    setStepIndex((index) => Math.max(0, index - 1))
-  }, [])
+    setStepIndex((index) => Math.max(0, Math.min(index, total - 1) - 1))
+  }, [total])
+
+  const handleInstall = useCallback(async () => {
+    if (installing) return
+    if (installMode === 'ios') {
+      setInstallSheetOpen(true)
+      return
+    }
+    setInstalling(true)
+    try {
+      await installApp()
+    } finally {
+      setInstalling(false)
+      onClose()
+    }
+  }, [installApp, installMode, installing, onClose])
 
   // Focus card on open so screen readers announce the dialog and Escape / ArrowRight work immediately.
   useEffect(() => {
-    cardRef.current?.focus({ preventScroll: true })
-  }, [])
+    if (!installSheetOpen) cardRef.current?.focus({ preventScroll: true })
+  }, [installSheetOpen])
 
   // Keyboard navigation: Escape closes, ArrowRight/Enter advances, ArrowLeft goes back.
   useEffect(() => {
+    if (installSheetOpen) return
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault()
@@ -206,7 +243,7 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
       } else if (event.key === 'ArrowRight') {
         event.preventDefault()
         next()
-      } else if (event.key === 'ArrowLeft' && stepIndex > 0) {
+      } else if (event.key === 'ArrowLeft' && safeIndex > 0) {
         event.preventDefault()
         back()
       } else if (
@@ -220,10 +257,11 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [back, next, onClose, stepIndex])
+  }, [back, installSheetOpen, next, onClose, safeIndex])
 
   // Bring the active step target into comfortable view, then track resize, scroll, and card size live.
   useLayoutEffect(() => {
+    if (installSheetOpen) return
     let frame = 0
     const update = () => {
       frame = 0
@@ -236,7 +274,7 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
 
     const scrollIntoSpot = () => {
       const behavior: ScrollBehavior = reducedMotion() ? 'auto' : 'smooth'
-      const target = findVisibleTarget(stepConfig.target)
+      const target = stepConfig.target ? findVisibleTarget(stepConfig.target) : null
       if (stepConfig.target === 'city' || stepConfig.target === 'kana-start') {
         if (window.scrollY > 8) window.scrollTo({ top: 0, behavior })
       } else if (stepConfig.target === 'map' && target) {
@@ -262,7 +300,7 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
     const settleA = window.setTimeout(schedule, 220)
     const settleB = window.setTimeout(schedule, 500)
 
-    const target = findVisibleTarget(stepConfig.target)
+    const target = stepConfig.target ? findVisibleTarget(stepConfig.target) : null
     const observer = new ResizeObserver(schedule)
     if (cardRef.current) observer.observe(cardRef.current)
     if (target) observer.observe(target)
@@ -279,7 +317,19 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
       window.removeEventListener('resize', schedule)
       window.removeEventListener('scroll', schedule)
     }
-  }, [stepConfig])
+  }, [installSheetOpen, stepConfig])
+
+  if (installSheetOpen) {
+    return (
+      <InstallSheet
+        open
+        onClose={() => {
+          setInstallSheetOpen(false)
+          onClose()
+        }}
+      />
+    )
+  }
 
   const cardStyle = layout
     ? { top: `${Math.round(layout.card.top)}px`, left: `${Math.round(layout.card.left)}px` }
@@ -289,7 +339,7 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
 
   return createPortal(
     <div className={styles.overlay} data-tour-overlay="">
-      {layout?.spot ? (
+      {layout?.spot && stepConfig.target ? (
         <div
           className={styles.spotlight}
           data-tour-spotlight={stepConfig.target}
@@ -315,7 +365,8 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
         tabIndex={-1}
         className={styles.card}
         data-tour-card=""
-        data-tour-step={stepIndex + 1}
+        data-tour-step={safeIndex + 1}
+        data-tour-install={isInstallStep ? '' : undefined}
         style={cardStyle}
       >
         {arrow && (
@@ -336,16 +387,16 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
         )}
 
         <div className={styles.top}>
-          <div className={styles.progress} aria-label={t.tour.stepAria(stepIndex + 1, total)}>
-            <span className={styles.counter}>{t.tour.stepCounter(stepIndex + 1, total)}</span>
+          <div className={styles.progress} aria-label={t.tour.stepAria(safeIndex + 1, total)}>
+            <span className={styles.counter}>{t.tour.stepCounter(safeIndex + 1, total)}</span>
             <span className={styles.dots} aria-hidden="true">
               {steps.map((item, index) => (
                 <span
-                  key={item.target}
+                  key={item.target ?? 'install'}
                   className={cx(
                     styles.dot,
-                    index < stepIndex && styles.dotDone,
-                    index === stepIndex && styles.dotActive,
+                    index < safeIndex && styles.dotDone,
+                    index === safeIndex && styles.dotActive,
                   )}
                 />
               ))}
@@ -357,14 +408,21 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
         </div>
 
         <div className={styles.head}>
-          <div className={styles.mascot} aria-hidden="true">
-            <Cat
-              key={stepConfig.expression}
-              mascot="atum"
-              expression={stepConfig.expression}
-              size={52}
-              label=""
-            />
+          <div className={styles.mascotWrap} aria-hidden="true">
+            <div className={styles.mascot}>
+              <Cat
+                key={stepConfig.expression}
+                mascot="atum"
+                expression={stepConfig.expression}
+                size={52}
+                label=""
+              />
+            </div>
+            {isInstallStep && (
+              <span className={styles.installChip}>
+                <Icon name="download" size={13} />
+              </span>
+            )}
           </div>
           <div className={styles.copy}>
             <h2 id={titleId} className={styles.title}>
@@ -376,20 +434,47 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
           </div>
         </div>
 
-        <div className={styles.actions}>
-          {stepIndex > 0 && (
+        {isInstallStep ? (
+          <div className={styles.actionsInstall}>
             <Button
-              variant="secondary"
-              className={cx(styles.actionBtn, styles.backBtn)}
-              onClick={back}
+              block
+              variant="primary"
+              loading={installing}
+              icon={<Icon name="download" size={17} />}
+              className={styles.actionBtn}
+              onClick={() => void handleInstall()}
             >
-              {t.tour.back}
+              {t.tour.installStep.action}
             </Button>
-          )}
-          <Button variant="primary" className={styles.actionBtn} onClick={next}>
-            {isLast ? t.tour.finish : t.tour.next}
-          </Button>
-        </div>
+            <div className={styles.installSubActions}>
+              <Button
+                variant="ghost"
+                className={cx(styles.actionBtn, styles.backBtn)}
+                onClick={back}
+              >
+                {t.tour.back}
+              </Button>
+              <Button variant="secondary" className={styles.actionBtn} onClick={onClose}>
+                {t.tour.finish}
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div className={styles.actions}>
+            {safeIndex > 0 && (
+              <Button
+                variant="secondary"
+                className={cx(styles.actionBtn, styles.backBtn)}
+                onClick={back}
+              >
+                {t.tour.back}
+              </Button>
+            )}
+            <Button variant="primary" className={styles.actionBtn} onClick={next}>
+              {isLast ? t.tour.finish : t.tour.next}
+            </Button>
+          </div>
+        )}
       </div>
     </div>,
     document.body,
