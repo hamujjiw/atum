@@ -155,7 +155,7 @@ export function HomeCheckRoute() {
 
   if (step === 'level')
     return (
-      <div className={styles.screen}>
+      <div className={cx(styles.screen, styles.levelScreen)}>
         {header}
         <main className={styles.main}>
           <h1 className={styles.title}>{t.homeCheck.title}</h1>

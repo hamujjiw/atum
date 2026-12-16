@@ -257,6 +257,14 @@ function playClip(text: string, slow: boolean, speaker?: VoiceSpeaker) {
 }
 
 function startClip(ctx: AudioContext, { buffer, start }: Clip, onDone?: () => void) {
+  if (currentSource) {
+    try {
+      currentSource.stop()
+    } catch {
+      // Klip sebelumnya sudah selesai.
+    }
+    currentSource = null
+  }
   voiceOut ??= louder(ctx, 1.4, -8)
   const source = ctx.createBufferSource()
   source.buffer = buffer

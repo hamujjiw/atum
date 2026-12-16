@@ -41,7 +41,12 @@ export function FlashChallenge() {
   const navigate = useNavigate()
   // Dibuka dari tab Kata atau Ulangan: tutup kembali ke tab asalnya.
   const origin = (useLocation().state as { from?: string } | null)?.from ?? '/ulangan'
-  const leave = () => navigate(origin)
+  const revealTimer = useRef<number | undefined>(undefined)
+  const leave = () => {
+    window.clearTimeout(revealTimer.current)
+    audioService.stop()
+    navigate(origin)
+  }
   const { user, progress } = useAppState()
   const autoAudio = user?.settings.autoAudio ?? true
   const srs = useActiveSrs(true)
@@ -55,6 +60,13 @@ export function FlashChallenge() {
   const finishing = useRef(false)
   const best = progress.lessons[FLASH_KEY]?.bestAccuracy ?? 0
 
+  useEffect(() => {
+    return () => {
+      window.clearTimeout(revealTimer.current)
+      audioService.stop()
+    }
+  }, [])
+
   const playing = run !== null && outcome === null
   const left = run ? Math.max(0, run.endAt - now) : FLASH_SECONDS * 1000
 
@@ -64,9 +76,31 @@ export function FlashChallenge() {
     return () => window.clearInterval(timer)
   }, [playing])
 
+  const deck = run?.deck
+  const index = run?.index ?? 0
+
+  useEffect(() => {
+    if (!playing || !deck || deck.length === 0) return
+    const slice = Array.from(
+      { length: Math.min(6, deck.length) },
+      (_, offset) => deck[(index + offset) % deck.length]!,
+    )
+    const entries = slice.flatMap((entry) => {
+      if (entry.type === 'L02') return [entry.audioText]
+      if (entry.type === 'L03') {
+        const text = entry.prompt.audioText ?? entry.prompt.jp
+        return text ? [text] : []
+      }
+      return []
+    })
+    if (entries.length > 0) audioService.preload(entries)
+  }, [playing, deck, index])
+
   useEffect(() => {
     if (!run || outcome || left > 0 || finishing.current) return
     finishing.current = true
+    window.clearTimeout(revealTimer.current)
+    audioService.stop()
     audioService.cue('done')
     void progressService
       .completeFlash({ answers: run.answers, score: run.score })
@@ -75,9 +109,8 @@ export function FlashChallenge() {
 
   const start = () => {
     const deck = buildFlashDeck(srs.items, itemsById, scope, audioService.hasVoice)
-    audioService.preload(
-      deck.flatMap((entry) => ('audioText' in entry && entry.audioText ? [entry.audioText] : [])),
-    )
+    window.clearTimeout(revealTimer.current)
+    audioService.stop()
     finishing.current = false
     setOutcome(null)
     setStreakShown(false)
@@ -100,6 +133,8 @@ export function FlashChallenge() {
     const correct = choice === question.answer
     const combo = correct ? run.combo + 1 : 0
     const extra = correct ? flashBonus(combo) : 0
+    window.clearTimeout(revealTimer.current)
+    audioService.stop()
     audioService.cue(correct ? 'correct' : 'wrong')
     setPicked(choice)
     if (extra) setBonus((count) => count + 1)
@@ -110,7 +145,8 @@ export function FlashChallenge() {
       endAt: run.endAt + extra * 1000,
       answers: [...run.answers, ...question.items.map((itemId) => ({ itemId, correct }))],
     })
-    window.setTimeout(() => {
+    revealTimer.current = window.setTimeout(() => {
+      if (finishing.current) return
       setPicked(null)
       setRun((current) => (current ? { ...current, index: current.index + 1 } : current))
     }, REVEAL_MS)
@@ -148,7 +184,7 @@ export function FlashChallenge() {
   if (!run || !question) {
     return (
       <div className={cx(player.screen, styles.introScreen)}>
-        <div className={player.top}>
+        <div className={cx(player.top, styles.introTop)}>
           <IconButton icon="close" label={t.common.close} onClick={leave} />
         </div>
         <div className={styles.intro}>
@@ -191,8 +227,8 @@ export function FlashChallenge() {
             <p className={styles.muted}>{t.review.flash.scopeNote}</p>
           </section>
         </div>
-        <div className={player.dock}>
-          <div className={player.foot}>
+        <div className={cx(player.dock, styles.introDock)}>
+          <div className={cx(player.foot, styles.introFoot)}>
             <Button block onClick={start}>
               {t.review.flash.start}
             </Button>
@@ -238,7 +274,10 @@ export function FlashChallenge() {
           checked={picked !== null}
           selected={picked}
           onSelect={answer}
-          autoAudio={(question.type === 'L02' || question.type === 'L03') && autoAudio}
+          muteChoiceAudio
+          autoAudio={
+            (question.type === 'L02' || question.type === 'L03') && autoAudio && playing && left > 0
+          }
         />
       </div>
     </div>

@@ -89,7 +89,9 @@ export function useCollectionCity({
     stampedCities,
   })
   const level = levelOf(value)
-  const activeLevel = upcoming ?? level
+  const effectiveUpcoming: UpcomingLevel | null =
+    upcoming ?? (isUpcomingLevel(level) ? level : null)
+  const activeLevel = effectiveUpcoming ?? level
   const levels: SegmentedOption<string>[] = [
     ...levelLabels.map((label) => ({
       value: label,
@@ -136,15 +138,15 @@ export function useCollectionCity({
     open,
     value,
     city: cityOf(value),
-    upcomingLevel: upcoming,
+    upcomingLevel: effectiveUpcoming,
     picker: {
       level: activeLevel,
       levels,
       selectLevel,
       value,
-      options: upcoming ? [] : options.filter((option) => levelOf(option.value) === level),
+      options: effectiveUpcoming ? [] : options.filter((option) => levelOf(option.value) === level),
       selectCity,
-      upcomingLevel: upcoming,
+      upcomingLevel: effectiveUpcoming,
     },
   }
 }

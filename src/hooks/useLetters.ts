@@ -1,11 +1,14 @@
 import { useMemo } from 'react'
-import { cityOfStage, HIDDEN_CITIES } from '@/domain/city'
+import { citiesOf, cityOfStage, HIDDEN_CITIES, isUpcomingLevel } from '@/domain/city'
 import { letterToOffer, newLetters, unlockedLetters, type LetterScript } from '@/domain/letters'
 import { contentService } from '@/services'
 import { course } from '@/services/local/contentService'
 import { useAdmin } from './useAdmin'
 import { useAppState } from './useAppState'
 import { useAsync } from './useAsync'
+
+const allCities = citiesOf(course)
+const levelOfCity = (id: string) => allCities.find((city) => city.id === id)?.jlptLevel ?? ''
 
 /** Surat Tegami dan keadaannya: terbuka, baru (belum dibuka), dan satu yang ditawarkan di popup. */
 export function useLetters(): {
@@ -18,11 +21,13 @@ export function useLetters(): {
   const admin = useAdmin()
   const letters = useAsync(() => contentService.getLetters(), []).data
   return useMemo(() => {
-    // Surat kota tersembunyi (Kobe sebelum rilis) hanya terlihat oleh admin.
+    // Surat kota di UPCOMING_LEVELS disembunyikan untuk semua pengguna termasuk admin; kota tersembunyi lain hanya admin.
     const all = (letters ?? []).filter((letter) => {
-      if (admin) return true
       const stage = course.stages.find((candidate) => candidate.id === letter.stage)
-      return !stage || !HIDDEN_CITIES.includes(cityOfStage(course, stage))
+      if (!stage) return true
+      const city = cityOfStage(course, stage)
+      if (isUpcomingLevel(levelOfCity(city))) return false
+      return admin || !HIDDEN_CITIES.includes(city)
     })
     return {
       letters: all,

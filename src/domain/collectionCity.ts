@@ -72,5 +72,9 @@ export function resolveCollectionCity({
       ) ?? currentCity
     )
   }
-  return currentCity
+  return (
+    [...options].reverse().find((option) => option.selectable)?.value ??
+    options[0]?.value ??
+    currentCity
+  )
 }

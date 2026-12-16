@@ -15,7 +15,7 @@ import feed from '@/screens/feed/FeedAtum.module.css'
 import type { CatLook } from '@/domain/catLook'
 import { lastDays, weekday } from '@/domain/dates'
 import { SOCIAL_HANDLE, SOCIAL_LINKS, type SocialKey } from '@/domain/feedback'
-import { citiesOf, HIDDEN_CITIES, ROUTE_KANA } from '@/domain/city'
+import { citiesOf, HIDDEN_CITIES, isUpcomingLevel, ROUTE_KANA } from '@/domain/city'
 import {
   calendarDays,
   cityLevelProgressOf,
@@ -28,6 +28,7 @@ import { levelExamOf } from '@/domain/levelExam'
 import { paw01, pawEvidence } from '@/domain/paw01'
 import { paw02 } from '@/domain/paw02'
 import { pawCourse } from '@/domain/pawCourse'
+import { pawCityOf } from '@/domain/pawMap'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
 import { useAdmin, useLearnedView } from '@/hooks/useAdmin'
 import { useCity } from '@/hooks/useCity'
@@ -154,17 +155,22 @@ export function Profile() {
   const admin = useAdmin()
   const levelProgress = cityLevelProgressOf(course, progress, city.meta.id, admin)
   const levelExam = levelProgress ? levelExamOf(course, progress, levelProgress.level, admin) : null
-  const routeKana = useMemo(() => {
-    const allCities = citiesOf(course)
-    return ROUTE_KANA.filter((kana) => {
-      if (admin) return true
-      const entry = allCities.find((item) => item.kana === kana)
-      return !entry || !HIDDEN_CITIES.includes(entry.id)
-    })
-  }, [admin])
-  const visited = (user?.settings.arrivals ?? []).filter(
-    (id) => admin || !HIDDEN_CITIES.includes(id),
+  const allCities = useMemo(() => citiesOf(course), [])
+  const cityVisible = (id: string) => {
+    const entry = allCities.find((item) => item.id === id)
+    if (entry && isUpcomingLevel(entry.jlptLevel ?? '')) return false
+    return admin || !HIDDEN_CITIES.includes(id)
+  }
+  const routeKana = useMemo(
+    () =>
+      ROUTE_KANA.filter((kana) => {
+        const entry = allCities.find((item) => item.kana === kana)
+        return !entry || cityVisible(entry.id)
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [allCities, admin],
   )
+  const visited = (user?.settings.arrivals ?? []).filter(cityVisible)
   const learnedSrs = useMemo(() => learnedSrsOf(srs.items, srs.words), [srs.items, srs.words])
   const level = levelProgress?.level
   const readinessLevel =
@@ -189,9 +195,10 @@ export function Profile() {
   // Angka kata sama dengan tab Kata: kata Paw yang sudah dikenalkan di peta.
   const { open: openCities } = useOpenCities()
   const wordCount = pawWordCount(openCities, srs.items).introduced
-  const pawsDone = [paw01, paw02, ...pawCourse].filter((paw) =>
-    pawEvidence(progress, 'palm', paw.id),
-  ).length
+  const pawsDone = [paw01, paw02, ...pawCourse].filter((paw) => {
+    const pawCity = pawCityOf(paw.id)
+    return (!pawCity || cityVisible(pawCity)) && pawEvidence(progress, 'palm', paw.id)
+  }).length
   const calendar = calendarDays(stats.today)
   const active = (day: string) =>
     (user?.history[day]?.lessons ?? 0) + (user?.history[day]?.reviews ?? 0) > 0

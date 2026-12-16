@@ -67,6 +67,7 @@ export function StreakStep({
   outcome: Outcome
   activityDays?: readonly string[]
 }) {
+  const reached = outcome.goal.done >= outcome.goal.target
   return (
     <>
       {outcome.streak.current > 0 && (
@@ -80,7 +81,7 @@ export function StreakStep({
       )}
       <StreakWeek activityDays={activityDays} increased={outcome.streak.increased} />
       <Card
-        className={cx(styles.goalCard, styles.rise)}
+        className={cx(styles.goalCard, reached && styles.goalDone, styles.rise)}
         style={delay(outcome.streak.increased ? 3100 : 1500)}
       >
         <DailyGoalRing {...outcome.goal} size={56} wait={outcome.streak.increased ? 3150 : 1550} />
@@ -89,7 +90,7 @@ export function StreakStep({
             {Math.min(outcome.goal.done, outcome.goal.target)}/{outcome.goal.target}
           </strong>
           <span className={styles.habitLabel}>
-            {outcome.goal.done >= outcome.goal.target ? t.summary.targetDone : t.summary.target}
+            {reached ? t.summary.targetDone : t.summary.target}
           </span>
         </div>
       </Card>
@@ -99,16 +100,15 @@ export function StreakStep({
 
 /** Layar target harian: kegiatan berikutnya di hari yang sama. */
 export function GoalStep({ outcome }: { outcome: Outcome }) {
+  const reached = outcome.goal.done >= outcome.goal.target
   return (
-    <div className={cx(styles.goalHero, styles.rise)}>
+    <div className={cx(styles.goalHero, reached && styles.goalDone, styles.rise)}>
       <DailyGoalRing {...outcome.goal} size={112} wait={400} />
       <h1 className={styles.goalHeading}>
         <strong>
           {Math.min(outcome.goal.done, outcome.goal.target)}/{outcome.goal.target}
         </strong>
-        <span>
-          {outcome.goal.done >= outcome.goal.target ? t.summary.targetDone : t.summary.target}
-        </span>
+        <span>{reached ? t.summary.targetDone : t.summary.target}</span>
       </h1>
     </div>
   )
@@ -498,6 +498,27 @@ export function Summary({
     const timer = window.setTimeout(() => setLettersDone(true), scoreAt)
     return () => window.clearTimeout(timer)
   }, [scoreAt, still])
+
+  const canAdvance =
+    position < steps.length - 1 &&
+    !(step === 'score' && cheer && closeup && !welcomed) &&
+    !(step === 'score' && welcomed && !trophyDone)
+  useEffect(() => {
+    if (!canAdvance) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Enter' || event.defaultPrevented) return
+      const active = document.activeElement
+      if (
+        active &&
+        active !== document.body &&
+        active.closest('button, a, input, textarea, select')
+      )
+        return
+      setPosition((current) => Math.min(steps.length - 1, current + 1))
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [canAdvance, steps.length])
 
   useCueOnMount(cheer ? (perfect ? 'celebrate' : 'done') : null)
 

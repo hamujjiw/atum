@@ -1,5 +1,5 @@
 import { mergeClosets, type Closet } from './closet'
-import type { DayHistory } from './goals'
+import { dayDiff, type DayHistory } from './goals'
 import { mergeKanaProgress } from './kanaGate'
 import type { ExamAttempt, LessonProgress, ProgressDoc, UnitProgress } from './progressModel'
 import type { SrsItem } from './srs'
@@ -164,17 +164,29 @@ function mergeStats(
   add: (a: number, b: number, key: 'xp' | 'lessons') => number,
 ): UserDoc['stats'] {
   // Streak ikut hari belajar terakhir yang paling baru; pada hari yang sama, yang lebih panjang.
+  // Jika dua perangkat belajar di hari berurutan dan perangkat yang lebih baru sempat mereset ke 1 karena belum
+  // menerima sinkronisasi kemarin, sambungkan kembali streak perangkat sebelumnya.
   const aDay = a.lastGoalDate ?? ''
   const bDay = b.lastGoalDate ?? ''
-  const streak = bDay > aDay || (bDay === aDay && b.streakCurrent > a.streakCurrent) ? b : a
+  const bNewer = bDay > aDay || (bDay === aDay && b.streakCurrent > a.streakCurrent)
+  const streak = bNewer ? b : a
+  const older = bNewer ? a : b
+  const bridged =
+    streak.lastGoalDate &&
+    older.lastGoalDate &&
+    older.streakCurrent > 0 &&
+    streak.streakCurrent === 1 &&
+    dayDiff(older.lastGoalDate, streak.lastGoalDate) === 1
+      ? older.streakCurrent + 1
+      : streak.streakCurrent
   return {
     ...b,
     ...a,
     xpTotal: add(a.xpTotal, b.xpTotal, 'xp'),
     lessonsCompleted: add(a.lessonsCompleted, b.lessonsCompleted, 'lessons'),
-    streakCurrent: streak.streakCurrent,
+    streakCurrent: bridged,
     lastGoalDate: streak.lastGoalDate,
-    streakLongest: Math.max(a.streakLongest, b.streakLongest, streak.streakCurrent),
+    streakLongest: Math.max(a.streakLongest, b.streakLongest, bridged),
     restBank: streak.restBank ?? 0,
     restEarn: streak.restEarn ?? 0,
     restDates: [...(streak.restDates ?? [])],
