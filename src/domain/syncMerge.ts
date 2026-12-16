@@ -191,6 +191,7 @@ function mergeCloset(
   a: Closet | undefined,
   b: Closet | undefined,
   add: (a: number, b: number, key: 'earned' | 'spent') => number,
+  allowAnyWear = false,
 ): Closet | undefined {
   if (!a || !b) return a ?? b
   const merged = mergeClosets(a, b)
@@ -199,7 +200,10 @@ function mergeCloset(
     (total, item) => total + (item?.from === 'shop' ? item.price : 0),
     0,
   )
-  return {
+  // Pilihan kostum (termasuk melepas kostum saat `wear` kosong) harus mengikuti sisi yang didahulukan (`a`),
+  // tidak boleh menarik balik kostum lama dari sisi lain (`b`).
+  const wear = a.wear && (merged.owned[a.wear] || allowAnyWear) ? a.wear : undefined
+  const next: Closet = {
     ...merged,
     earned: add(a.earned, b.earned, 'earned'),
     spent: Math.max(add(a.spent, b.spent, 'spent'), bought),
@@ -207,6 +211,9 @@ function mergeCloset(
     ...(a.shopNudged || b.shopNudged ? { shopNudged: 1 } : {}),
     ...(a.shopSeen || b.shopSeen ? { shopSeen: 1 } : {}),
   }
+  if (wear) next.wear = wear
+  else delete next.wear
+  return next
 }
 
 /**
@@ -217,6 +224,7 @@ function mergeUser(
   a: UserDoc,
   b: UserDoc,
   add: (a: number, b: number, key: keyof Counters) => number,
+  allowAnyWear = false,
 ): UserDoc {
   const ticketFailedAt = mergeRecords(
     a.settings.ticketFailedAt,
@@ -237,7 +245,7 @@ function mergeUser(
     mascot: a.mascot ?? b.mascot,
     contentVersion: Math.max(a.contentVersion, b.contentVersion),
     createdAt: Math.min(a.createdAt, b.createdAt),
-    ...optional('closet', mergeCloset(a.closet, b.closet, add)),
+    ...optional('closet', mergeCloset(a.closet, b.closet, add, allowAnyWear)),
     settings: {
       ...b.settings,
       ...a.settings,
@@ -268,7 +276,7 @@ export function mergeAccountState(
     ...preferred,
     user:
       preferred.user && other.user
-        ? mergeUser(preferred.user, other.user, add)
+        ? mergeUser(preferred.user, other.user, add, Boolean(mine.auth.admin || theirs.auth.admin))
         : (preferred.user ?? other.user),
     progress: mergeProgress(preferred.progress, other.progress),
     srs: mergeSrs(preferred.srs, other.srs),

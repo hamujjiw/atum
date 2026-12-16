@@ -240,7 +240,7 @@ export function createSync(supabase: SupabaseClient) {
     if ((await sessionUid()) !== uid) throw new Error('session-changed')
   }
 
-  async function pull(uid: string): Promise<Remote | null> {
+  async function pull(uid: string, allowAnyWear = false): Promise<Remote | null> {
     // Dengan token akun lain RLS mengembalikan hasil kosong, yang bisa disangka akun baru.
     await ownSession(uid)
     const [profile, progress, srs] = await Promise.all([
@@ -276,7 +276,7 @@ export function createSync(supabase: SupabaseClient) {
               : DEFAULT_MASCOT
             : undefined,
         // Kolom kosong (`{}`) berarti akun ini belum dimigrasi dari sistem keping: migrate() yang mengisinya.
-        closet: normalizeCloset(row.closet),
+        closet: normalizeCloset(row.closet, allowAnyWear),
         settings,
         stats: {
           ...base.stats,
@@ -359,7 +359,7 @@ export function createSync(supabase: SupabaseClient) {
     if (!uid || store.getState().auth.uid !== uid) return
     let remote: Remote | null
     try {
-      remote = await pull(uid)
+      remote = await pull(uid, store.getState().auth.admin === true)
     } catch (err) {
       reportSyncError(err)
       return // Offline atau gagal jaringan: tetap ditandai belum terkirim.
@@ -430,7 +430,7 @@ export function createSync(supabase: SupabaseClient) {
   /** Salinan akun terakhir di perangkat (sebelum diganti preset demo) digabung dengan akun lalu dikirim. */
   async function saveSnapshot(uid: string, snapshot: AppState) {
     try {
-      const remote = await pull(uid)
+      const remote = await pull(uid, snapshot.auth.admin === true)
       let next = snapshot
       if (remote && !isBlank(remote) && !olderCurriculum(remote, snapshot) && snapshot.user) {
         const info = {
@@ -499,11 +499,11 @@ export function createSync(supabase: SupabaseClient) {
     const own = local.auth.uid === uid && !demo
     const unsent = own && meta?.uid === uid && meta.dirty
     let remote: Remote | null
-    const admin = retried(() => isAdmin(uid)).catch(
+    const isAdminUser = await retried(() => isAdmin(uid)).catch(
       () => local.auth.uid === uid && local.auth.admin === true,
     )
     try {
-      remote = await retried(() => pull(uid))
+      remote = await retried(() => pull(uid, isAdminUser))
     } catch (error) {
       if (stale()) return
       // Offline tapi perangkat ini memang milik akun ini: lanjut dengan data di perangkat.
@@ -511,7 +511,7 @@ export function createSync(supabase: SupabaseClient) {
       connectedUid = uid
       return
     }
-    const auth = { status: 'linked', provider: info.provider, uid, admin: await admin } as const
+    const auth = { status: 'linked', provider: info.provider, uid, admin: isAdminUser } as const
     if (stale()) return
     // Perangkat lama (aplikasi sebelum rilis N5) bisa mengirim data versi lama ke akun setelah perangkat ini sudah
     // memakai versi sekarang. Data akun itu tidak boleh me-reset progres versi sekarang di perangkat ini: progres
