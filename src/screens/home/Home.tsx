@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
+import { AppTour } from '@/components/app/AppTour'
 import { RewardFly, type Reward } from '@/components/app/RewardFly'
 import { StatsBar } from '@/components/app/StatsBar'
 import { useToast } from '@/components/app/Toast'
@@ -29,6 +30,7 @@ import { useCourseView } from '@/hooks/useCourseView'
 import { useStats } from '@/hooks/useStats'
 import { reducedMotion } from '@/lib/motion'
 import { localeService } from '@/services/local/localeService'
+import { progressService } from '@/services'
 import { chatUnitIds, course } from '@/services/local/contentService'
 import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
@@ -50,6 +52,11 @@ import styles from './Home.module.css'
 import { pageZoom } from '@/lib/zoom'
 
 type Status = 'ready' | 'loading' | 'failed'
+type HomeLocationState = {
+  rewards?: Reward[]
+  startTour?: boolean
+  justArrived?: boolean
+} | null
 
 /** Posisi gulir peta per kota yang digulir pengguna sendiri, selama aplikasi terbuka. */
 const mapScrollMemory = new Map<string, number>()
@@ -81,10 +88,14 @@ function HomeMap() {
   const { city, select } = useCity(view)
   usePawPrefetch(state.progress, city.meta.id)
   // Hadiah dari sesi yang baru selesai terbang ke bar atas sekali saja, lalu dihapus dari riwayat.
+  const navState = location.state as HomeLocationState
   const [rewards, setRewards] = useState<Reward[] | null>(() => {
-    const list = (location.state as { rewards?: Reward[] } | null)?.rewards
+    const list = navState?.rewards
     return list?.length && !reducedMotion() ? list : null
   })
+  const [manualTour, setManualTour] = useState(() => navState?.startTour === true)
+  const [justArrived] = useState(() => navState?.justArrived === true)
+  const [tourDismissed, setTourDismissed] = useState(false)
   const [open, setOpen] = useState<{ unit: UnitView; lesson: LessonView } | null>(null)
   const [sheetUnit, setSheetUnit] = useState<UnitView | null>(null)
   const [skipTarget, setSkipTarget] = useState<StageView | null>(null)
@@ -103,10 +114,34 @@ function HomeMap() {
   const currentRef = useRef<HTMLButtonElement>(null)
 
   const guestBlocked = !admin && state.auth.status === 'guest' && state.progress.guestLessonUsed
+  const isBrandNewProgress =
+    Object.keys(state.progress.lessons).length === 0 &&
+    Object.keys(state.progress.units).length === 0 &&
+    (state.user?.stats.xpTotal ?? 0) === 0 &&
+    (state.user?.stats.lessonsCompleted ?? 0) === 0
+  const canAutoTour =
+    Boolean(state.user?.onboarding) &&
+    state.user?.settings.tourSeen !== true &&
+    !state.demo.admin &&
+    state.demo.homeStatus === 'normal' &&
+    (isBrandNewProgress || (justArrived && Object.keys(state.progress.units).length === 0))
+  const tourOpen =
+    status === 'ready' &&
+    splashDone &&
+    rewards === null &&
+    !tourDismissed &&
+    (manualTour || canAutoTour)
+
+  const closeTour = useCallback(() => {
+    setTourDismissed(true)
+    setManualTour(false)
+    void progressService.markTourSeen()
+  }, [])
 
   useEffect(() => {
-    if (!(location.state as { rewards?: Reward[] } | null)?.rewards) return
-    offerLetterAgain()
+    const current = location.state as HomeLocationState
+    if (!current?.rewards && !current?.startTour && !current?.justArrived) return
+    if (current.rewards) offerLetterAgain()
     navigate(location.pathname, { replace: true, state: null })
   }, [location, navigate])
 
@@ -121,7 +156,7 @@ function HomeMap() {
   // efek halaman ini. Diperiksa lagi sesudah peta tenang, kalau browser (Safari) memulihkan gulir sendiri belakangan,
   // selama pengguna belum menyentuh peta.
   useLayoutEffect(() => {
-    if (status !== 'ready' || showCafeCheck) return
+    if (status !== 'ready' || showCafeCheck || tourOpen) return
     const key = city.meta.id
     let touched = false
     let restored = false
@@ -164,7 +199,7 @@ function HomeMap() {
       window.removeEventListener('scroll', onScroll)
       if (touched) mapScrollMemory.set(key, lastY)
     }
-  }, [status, showCafeCheck, city.meta.id])
+  }, [status, showCafeCheck, city.meta.id, tourOpen])
 
   const startLesson = useCallback(
     (lesson: LessonView, session?: number) => {
@@ -375,6 +410,7 @@ function HomeMap() {
     !streakOpen &&
     !activitiesOpen &&
     loginFor === null &&
+    !tourOpen &&
     splashDone
 
   return (
@@ -526,6 +562,7 @@ function HomeMap() {
         onClose={() => setLoginFor(null)}
       />
       <LetterOffer ready={popupsReady} />
+      {tourOpen && <AppTour onClose={closeTour} />}
       {toast}
       {rewards && (
         <RewardFly rewards={rewards} streak={stats.streak} onDone={() => setRewards(null)} />

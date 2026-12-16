@@ -102,7 +102,7 @@ function linkedUser(now: number, name: string, provider: Provider, xp: number): 
   const today = localDate(now)
   const user: UserDoc = {
     ...newUser(now - 24 * DAY),
-    settings: { ...newUser(now).settings, arrivals: [...CITY_IDS] },
+    settings: { ...newUser(now).settings, arrivals: [...CITY_IDS], tourSeen: true },
     displayName: name,
     provider,
     email: provider === 'email' ? `${name.toLowerCase()}@contoh.com` : null,
@@ -528,8 +528,13 @@ const withLegacyBalance = (state: AppState): AppState => {
 }
 
 export function presetState(preset: Preset, now = Date.now()): AppState {
-  const state = withLegacyBalance(presetBase(preset, now))
-  return preset === 'kana' ? state : withKanaEvidence(state)
+  const base = withLegacyBalance(presetBase(preset, now))
+  const state = preset === 'kana' ? base : withKanaEvidence(base)
+  if (!state.user) return state
+  return {
+    ...state,
+    user: { ...state.user, settings: { ...state.user.settings, tourSeen: true } },
+  }
 }
 
 function withKanaEvidence(state: AppState): AppState {

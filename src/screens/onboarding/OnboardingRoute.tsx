@@ -42,17 +42,25 @@ export function OnboardingRoute() {
         {t.onboarding.routeTitle}
       </h1>
       <ol className={styles.route} role="list" aria-labelledby="judul-langkah">
-        <li>
-          <Card className={styles.station}>
+        <li className={styles.startStop}>
+          <Card className={cx(styles.station, styles.kanaStation)}>
             <Jp className={styles.kanaMark}>あ ア</Jp>
             <span className={styles.stationName}>{t.onboarding.routeKana}</span>
+            <span className={styles.kanaPill}>{t.onboarding.routeBasics}</span>
           </Card>
         </li>
         {activeLevels.map(({ level, stops }) => (
           <li key={level}>
             <Card className={styles.station}>
-              <CitySkyline city={stops[0]!.id} />
-              <span className={styles.stationName}>{`JLPT ${level}`}</span>
+              <span className={styles.skylineWrap} aria-hidden="true">
+                <CitySkyline city={stops[0]!.id} />
+              </span>
+              <span className={styles.stationCopy}>
+                <span className={styles.stationName}>{`JLPT ${level}`}</span>
+                <span className={styles.stationCities}>
+                  {stops.map((city) => city.name).join(' · ')}
+                </span>
+              </span>
             </Card>
           </li>
         ))}
@@ -62,8 +70,10 @@ export function OnboardingRoute() {
               <span aria-hidden="true" className={styles.futurePeek}>
                 <Cat mascot="atum" host face animated={false} size="100%" label="" />
               </span>
-              <Icon name="lock" size={20} />
-              <span className={styles.futureLabel}>{t.onboarding.routeComingSoon}</span>
+              <span className={styles.futureCenter}>
+                <Icon name="lock" size={16} className={styles.futureLock} />
+                <span className={styles.futureLabel}>{t.onboarding.routeComingSoon}</span>
+              </span>
               <span className={styles.futureLevel}>{level}</span>
             </Card>
           </li>

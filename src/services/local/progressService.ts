@@ -1292,6 +1292,16 @@ export const progressService: ProgressService = {
     })
   },
 
+  async markTourSeen() {
+    store.setState((state) => {
+      if (!state.user || state.user.settings.tourSeen) return state
+      return {
+        ...state,
+        user: { ...state.user, settings: { ...state.user.settings, tourSeen: true } },
+      }
+    })
+  },
+
   async setReason(reason) {
     store.setState((state) =>
       state.user?.onboarding

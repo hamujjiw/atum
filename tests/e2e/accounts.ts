@@ -47,6 +47,7 @@ export function accountState(account: Account, now = Date.now()): AppState {
     sfx: false,
     arrivals: ['fukuoka'],
     romajiNotice: true,
+    tourSeen: true,
   })
   if (account === 'migrated') {
     // Sejak reset rilis N5 (versi 12) data versi lama tidak pernah dimuat lagi (lihat reset.spec.ts). Varian ini kini

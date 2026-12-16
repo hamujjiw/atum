@@ -336,10 +336,10 @@ async function onboardWithKana(page: Page, kanaLabel: RegExp) {
   await tap(page, 'Lanjut').click()
   const route = page.getByRole('list', { name: 'Rute belajarmu' })
   await expect(route.getByRole('listitem')).toHaveText([
-    /Kana/,
-    /JLPT N5/,
-    /JLPT N4/,
-    /JLPT N3/,
+    /Kana.*Dasar/,
+    /JLPT N5.*Fukuoka · Hiroshima/,
+    /JLPT N4.*Okayama · Kobe/,
+    /JLPT N3.*Osaka · Kyoto · Nagoya/,
     /Segera hadir.*N2/,
   ])
   await expect(page.getByRole('main').locator('p')).toHaveCount(0)
@@ -557,6 +557,8 @@ test('new learner choosing Hiragana dan katakana can leave the shortcut and pass
   await expect(page).toHaveURL(/\/persiapan-kana\/tes$/)
   await tap(page, 'Belajar kana dulu saja').click()
   await expect(page).toHaveURL(/\/kana$/)
+  await expect(page.getByRole('dialog', { name: 'Gerbang Kana' })).toBeVisible()
+  await tap(page, 'Lewati').click()
   // Pengguna tamu dikunci setelah 1 pelajaran (Huruf bertitik); kaitkan akun untuk menguji alur penuh bertitik → tes → Paw 1.
   await page.evaluate(() => {
     const raw = localStorage.getItem('atum:v1')
