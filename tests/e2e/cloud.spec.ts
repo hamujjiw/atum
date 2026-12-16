@@ -926,7 +926,10 @@ test('akun: masuk Google dari Sambutan berakhir di akun yang dipilih, walau sesi
   await page.goto('/masuk?mode=masuk')
   await button(page, 'Lanjut dengan Google').click()
   await expect.poll(async () => (await localState(page))?.auth?.uid).toBe(BAYU.id)
-  // Data aplikasi hilang (misalnya dibersihkan), tapi sesi Supabase akun Bayu masih tersimpan di browser.
+  // Data aplikasi hilang (misalnya dibersihkan), tapi sesi Supabase akun Bayu masih tersimpan di browser. Dihapus
+  // setelah aplikasi ditutup (berkas statis di origin yang sama): aplikasi yang masih berjalan menyimpan ulang
+  // datanya saat halaman ditinggalkan, jadi penghapusan dari dalam aplikasi kadang batal.
+  await page.goto('/favicon.svg')
   await page.evaluate(() => {
     for (const key of Object.keys(localStorage))
       if (key.startsWith('atum:')) localStorage.removeItem(key)
@@ -934,9 +937,13 @@ test('akun: masuk Google dari Sambutan berakhir di akun yang dipilih, walau sesi
   })
   server.setLatency(800)
   server.chooseGoogle(DIAN.id)
+  // Sesi Bayu yang tersimpan masih tersambung saat pengguna memilih masuk. Tanpa gerbang ini sambungan itu kadang
+  // selesai lebih dulu (tergantung cepatnya halaman dimuat) dan Sambutan sudah berpindah ke peta Bayu.
+  server.holdTables()
   await page.goto('/mulai')
   await button(page, 'Aku sudah punya akun').click()
   await button(page, 'Lanjut dengan Google').click()
+  server.releaseTables()
   await expect.poll(async () => (await localState(page))?.auth?.uid).toBe(DIAN.id)
   const asked = server.google.at(-1)
   expect(asked?.searchParams.get('prompt')).toBe('select_account')

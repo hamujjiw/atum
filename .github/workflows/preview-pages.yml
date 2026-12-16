@@ -40,13 +40,7 @@ jobs:
           OUT_DIR: ${{ runner.temp }}/atum-preview
         run: |
           set -euo pipefail
-          mkdir -p "$OUT_DIR/site/voice" "$OUT_DIR/artifacts"
-
-          # Copy shared voice packs once from base branch
-          for f in src/assets/voice/voice-*.bin; do
-            num=$(basename "$f" | sed -E 's/^voice-([0-9]+)\.bin$/\1/')
-            cp "$f" "$OUT_DIR/site/voice/voice-${num}.mp3"
-          done
+          mkdir -p "$OUT_DIR/site" "$OUT_DIR/artifacts"
 
           echo '## Real App Preview Build Summary' >> "$GITHUB_STEP_SUMMARY"
           echo '| Target | SHA | typecheck | lint | format:check | check:content | build |' >> "$GITHUB_STEP_SUMMARY"
@@ -74,10 +68,12 @@ jobs:
             done
             echo "$row" >> "$GITHUB_STEP_SUMMARY"
 
-            # 1) GitHub Pages preview build (shared ../voice/voice-{pack}.mp3)
-            VITE_VOICE_URL='../voice/voice-{pack}.mp3' npm run build:artifact
-            mkdir -p "$OUT_DIR/site/${slug}"
+            # 1) GitHub Pages preview build. Paket suara milik target ini sendiri, karena PR bisa mengubah paket dan
+            #    indeksnya (bukan paket dari cabang dasar).
+            VITE_VOICE_URL='voice/voice-{pack}.mp3' npm run build:artifact
+            mkdir -p "$OUT_DIR/site/${slug}/voice"
             cp dist-artifact/atum.html "$OUT_DIR/site/${slug}/index.html"
+            cp dist-artifact/voice-*.mp3 "$OUT_DIR/site/${slug}/voice/"
             if [ -d dist-artifact/licenses ]; then
               cp -R dist-artifact/licenses "$OUT_DIR/site/${slug}/"
             fi
