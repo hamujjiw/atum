@@ -49,19 +49,21 @@ export function StageSkipRoute() {
                   ? t.home.tokyoPawStages
                   : pawCity === 'yokohama'
                     ? t.home.yokohamaPawStages
-                    : pawCity === 'nagoya'
-                      ? t.home.nagoyaPawStages
-                      : pawCity === 'kyoto'
-                        ? t.home.kyotoPawStages
-                        : pawCity === 'osaka'
-                          ? t.home.osakaPawStages
-                          : pawCity === 'kobe'
-                            ? t.home.kobePawStages
-                            : pawCity === 'okayama'
-                              ? t.home.okayamaPawStages
-                              : pawCity === 'hiroshima'
-                                ? t.home.hiroshimaPawStages
-                                : t.home.pawStages,
+                    : pawCity === 'shizuoka'
+                      ? t.home.shizuokaPawStages
+                      : pawCity === 'nagoya'
+                        ? t.home.nagoyaPawStages
+                        : pawCity === 'kyoto'
+                          ? t.home.kyotoPawStages
+                          : pawCity === 'osaka'
+                            ? t.home.osakaPawStages
+                            : pawCity === 'kobe'
+                              ? t.home.kobePawStages
+                              : pawCity === 'okayama'
+                                ? t.home.okayamaPawStages
+                                : pawCity === 'hiroshima'
+                                  ? t.home.hiroshimaPawStages
+                                  : t.home.pawStages,
               exam: '',
             },
             false,

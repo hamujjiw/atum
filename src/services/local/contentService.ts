@@ -57,7 +57,7 @@ const pawItems = [
     words.map((word) => ({
       word,
       id: coursePawWordId(word.key),
-      // Kartu kata N3 & N2 (Paw 97–216) memakai bentuk kanji dengan furigana untuk kanji yang belum dipelajari (Pedoman G45).
+      // Kartu kata N3 & N2 (Paw 97–240) memakai bentuk kanji dengan furigana untuk kanji yang belum dipelajari (Pedoman G45).
       kanji:
         Number(pawId.slice('paw-'.length)) >= N3_FIRST_PAW
           ? word.spellings?.find((spelling) => hasKanji(spelling))

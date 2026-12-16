@@ -694,7 +694,7 @@ test('migrasi non-destruktif v12 -> v13: progres Paw, SRS, ujian tahap, dan star
   expect(migrateN524Paw(migrated, v13MigrationJson as V13MigrationTable)).toBe(migrated)
 })
 
-test('peta 9 kota: semua kota punya 12 judul tahap (id & en) dan buildPawMap merender lengkap 24 Paw', () => {
+test('peta 10 kota: semua kota punya 12 judul tahap (id & en) dan buildPawMap merender lengkap 24 Paw', () => {
   const stageLabels = (
     strings: typeof idStrings | typeof enStrings,
     city: (typeof PAW_MAP_CITIES)[number],
@@ -703,19 +703,21 @@ test('peta 9 kota: semua kota punya 12 judul tahap (id & en) dan buildPawMap mer
       ? strings.home.tokyoPawStages
       : city === 'yokohama'
         ? strings.home.yokohamaPawStages
-        : city === 'nagoya'
-          ? strings.home.nagoyaPawStages
-          : city === 'kyoto'
-            ? strings.home.kyotoPawStages
-            : city === 'osaka'
-              ? strings.home.osakaPawStages
-              : city === 'kobe'
-                ? strings.home.kobePawStages
-                : city === 'okayama'
-                  ? strings.home.okayamaPawStages
-                  : city === 'hiroshima'
-                    ? strings.home.hiroshimaPawStages
-                    : strings.home.pawStages
+        : city === 'shizuoka'
+          ? strings.home.shizuokaPawStages
+          : city === 'nagoya'
+            ? strings.home.nagoyaPawStages
+            : city === 'kyoto'
+              ? strings.home.kyotoPawStages
+              : city === 'osaka'
+                ? strings.home.osakaPawStages
+                : city === 'kobe'
+                  ? strings.home.kobePawStages
+                  : city === 'okayama'
+                    ? strings.home.okayamaPawStages
+                    : city === 'hiroshima'
+                      ? strings.home.hiroshimaPawStages
+                      : strings.home.pawStages
 
   for (const city of PAW_MAP_CITIES) {
     const idStageTitles = stageLabels(idStrings, city)

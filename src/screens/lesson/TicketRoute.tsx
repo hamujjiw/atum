@@ -18,6 +18,7 @@ import tiketKobeJson from '../../../content/tiket-kobe.json' with { type: 'json'
 import tiketOsakaJson from '../../../content/tiket-osaka.json' with { type: 'json' }
 import tiketKyotoJson from '../../../content/tiket-kyoto.json' with { type: 'json' }
 import tiketNagoyaJson from '../../../content/tiket-nagoya.json' with { type: 'json' }
+import tiketShizuokaJson from '../../../content/tiket-shizuoka.json' with { type: 'json' }
 import tiketYokohamaJson from '../../../content/tiket-yokohama.json' with { type: 'json' }
 import tiketTokyoJson from '../../../content/tiket-tokyo.json' with { type: 'json' }
 import type { Question } from '@/domain/content'
@@ -50,11 +51,13 @@ export function TicketRoute() {
           ? tiketKyotoJson
           : target === 'nagoya'
             ? tiketNagoyaJson
-            : target === 'yokohama'
-              ? tiketYokohamaJson
-              : target === 'tokyo'
-                ? tiketTokyoJson
-                : null
+            : target === 'shizuoka'
+              ? tiketShizuokaJson
+              : target === 'yokohama'
+                ? tiketYokohamaJson
+                : target === 'tokyo'
+                  ? tiketTokyoJson
+                  : null
   ) as { passScore: number; questions: Question[] } | null
   const usesPawTicket =
     !staticTicket && (from?.meta.id === 'fukuoka' || from?.meta.id === 'hiroshima')

@@ -10,13 +10,14 @@ export const CITY_IDS = [
   'osaka',
   'kyoto',
   'nagoya',
+  'shizuoka',
   'yokohama',
   'tokyo',
 ] as const
 export type CityId = (typeof CITY_IDS)[number]
 
 /** Kota yang belum siap dan disembunyikan dari daftar kota dan peta. Kosongkan untuk membukanya lagi. */
-export const HIDDEN_CITIES: readonly string[] = ['yokohama', 'tokyo']
+export const HIDDEN_CITIES: readonly string[] = ['shizuoka', 'yokohama', 'tokyo']
 
 /**
  * Tingkat JLPT di atas kota terakhir yang sudah rilis. Kotanya belum dibuat, jadi Pilih Kota dan JLPT menampilkannya
@@ -41,6 +42,7 @@ export const ROUTE_KANA = [
   'おおさか',
   'きょうと',
   'なごや',
+  'しずおか',
   'よこはま',
   'とうきょう',
 ] as const
