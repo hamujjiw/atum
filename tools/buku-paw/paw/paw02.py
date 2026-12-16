@@ -29,7 +29,7 @@ BOOK = Book(
             'ask-ka',
             '〜ですか dan どなたですか: bertanya sopan',
             'kalimat + か · どなたですか',
-            examples=['がくせいですか', 'はい、がくせいです', 'せんせいですか', 'どなたですか'],
+            examples=['がくせいですか', 'はい、がくせいです', 'はい、せんせいです', 'どなたですか'],
             body='Untuk mengubah pernyataan jadi pertanyaan, cukup tambahkan *か* di ujung kalimat. Tidak perlu mengubah '
                  'urutan kata. Untuk menanyakan "siapa?" secara sopan ke orang yang belum akrab, pakai *どなたですか*.',
             tips=[
@@ -47,7 +47,7 @@ BOOK = Book(
             'no-part',
             'AのB: kepemilikan dan hubungan',
             'pemilik / kelompok + の + benda atau orang',
-            examples=['リナさんはわたしのともだちです', 'リナさんのともだちです', 'わたしのあねです', 'わたしのなまえです'],
+            examples=['リナさんはわたしのともだちです', 'リナさんのともだちです', 'わたしのあねです'],
             body='Partikel *の* menghubungkan dua kata benda. Urutannya kebalikan bahasa Indonesia: "teman *saya*" jadi '
                  '*わたしのともだち* ("saya の teman"). Yang diterangkan selalu di belakang.',
             tips=[
@@ -58,14 +58,14 @@ BOOK = Book(
                 fill('リナさんはわたしのともだちです', 'の', hint='milik saya'),
                 fill('わたしのあねです', 'あね', hint='kakak perempuan saya'),
                 order('リナさんはわたしのともだちです', ['リナさん', 'は', 'わたし', 'の', 'ともだち', 'です']),
-                write('Tulis: "Ini nama saya."', 'わたしのなまえです'),
+                write('Tulis: "Dia adalah adik perempuan saya."', 'わたしのいもうとです'),
             ],
         ),
         Pattern(
             'mo-part',
             'AもBです: "A juga B"',
             'orang + も + peran + です',
-            examples=['わたしもがくせいです', 'ともだちもがくせいです', 'わたしもせんせいです'],
+            examples=['わたしもがくせいです', 'ともだちもがくせいです'],
             body='Saat hal yang sama berlaku untuk orang lain, ganti partikel *は* dengan *も* ("juga"). Jadi *も* '
                  'menggantikan は, bukan ditaruh di sebelahnya.',
             tips=[
@@ -81,7 +81,7 @@ BOOK = Book(
     ],
     kanji_words={
         '人': [('人', 'ひと', 'orang')],
-        '名': [('名', 'な', 'nama')],
+        '名': [('名前', 'なまえ', 'nama')],
         '国': [('国', 'くに', 'negara')],
     },
     dialog={
@@ -93,10 +93,12 @@ BOOK = Book(
             ('Tanaka', 'がくせいですか'),
             ('Rina', 'はい、がくせいです'),
             ('Tanaka', 'わたしもがくせいです'),
+            ('Rina', 'ともだちもがくせいです'),
         ],
         'questions': [
             ask('Apa hubungan orang yang baru datang dengan Rina?', 'Teman Rina.'),
             ask('Apakah Tanaka juga mahasiswa? Dari kata apa kamu tahu?', 'Ya. Tanaka memakai も di わたしもがくせいです.'),
+            ask('Apakah teman yang datang itu juga mahasiswa?', 'Ya, Rina mengatakan はい、がくせいです dan ともだちもがくせいです.'),
         ],
     },
     culture=[
