@@ -12,13 +12,16 @@ import {
   type ChoiceState,
 } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
+import { cityOfStage, HIDDEN_CITIES } from '@/domain/city'
 import { gradeClosest, type ReplyGrade } from '@/domain/chatTyping'
 import { letterProgress, readVerdict, type LetterScript } from '@/domain/letters'
 import { toKana } from '@/domain/romaji'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useKanaInput } from '@/hooks/useKanaInput'
 import { useCatName } from '@/hooks/useMascot'
 import { audioService, contentService, progressService, type Outcome } from '@/services'
+import { course } from '@/services/local/contentService'
 import { randomPraise, t } from '@/strings'
 import { Summary as ActivitySummary } from '../lesson/Summary'
 import { resultStats } from '../lesson/format'
@@ -53,6 +56,7 @@ interface LetterFlowProps {
 /** Alur satu surat: membaca, soal paham, balasan (boleh dilewati), lalu kartu selesai. */
 export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }: LetterFlowProps) {
   const { progress } = useAppState()
+  const admin = useAdmin()
   const [phase, setPhase] = useState<Phase>('reading')
   const [read, setRead] = useState<{ readMs: number; saved: number } | null>(null)
   const [correct, setCorrect] = useState(0)
@@ -62,7 +66,12 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
   const finish = async (info: { readMs: number; saved: number }, right: number) => {
     const previous = letterProgress(progress, letter.id)
     const previousBest = previous?.readMsBest
-    const letters = await contentService.getLetters()
+    const allLetters = await contentService.getLetters()
+    const letters = allLetters.filter((item) => {
+      if (admin) return true
+      const stage = course.stages.find((candidate) => candidate.id === item.stage)
+      return !stage || !HIDDEN_CITIES.includes(cityOfStage(course, stage))
+    })
     const lettersBefore = letters.filter(
       (item) => letterProgress(progress, item.id)?.completedAt != null,
     ).length

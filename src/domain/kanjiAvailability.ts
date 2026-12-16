@@ -33,7 +33,7 @@ export function availableKanji(
           HIDDEN_CITIES.includes(kanjiPawCity(item.paw) ?? '')
         )
           return false
-        if ((item.jlpt !== 'N5' && item.jlpt !== 'N4') || item.paw === undefined) return true
+        if (item.paw === undefined) return false
         const id = `paw-${String(item.paw).padStart(2, '0')}`
         const next = `paw-${String(item.paw + 1).padStart(2, '0')}`
         return !shipped.has(id) || completed(id) || currentIds.includes(next)

@@ -51,7 +51,7 @@ export function LevelExamRoute() {
   )
 
   if (!simLevel || !checkpoint?.unlocked) return <NotReady />
-  if (auth.status === 'guest' && progress.guestLessonUsed)
+  if (!admin && auth.status === 'guest' && progress.guestLessonUsed)
     return (
       <LoginPrompt
         open

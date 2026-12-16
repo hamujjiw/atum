@@ -28,6 +28,7 @@ import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useViewport } from '@/hooks/useLayoutScale'
 import { cx } from '@/lib/cx'
+import { LoginPrompt } from '@/screens/login/LoginPrompt'
 import { Loading } from '@/screens/lesson/NotReady'
 import { Sparkburst } from '@/screens/lesson/Summary'
 import { audioService, contentService, localeService, progressService } from '@/services'
@@ -74,8 +75,11 @@ function LatsolPlayer({
   pool: LatsolQuestion[]
 }) {
   const navigate = useNavigate()
-  const origin = (useLocation().state as { from?: string } | null)?.from ?? '/ujian/jlpt'
-  const { progress } = useAppState()
+  const location = useLocation()
+  const origin = (location.state as { from?: string } | null)?.from ?? '/ujian/jlpt'
+  const { auth, progress } = useAppState()
+  const admin = useAdmin()
+  const [askLogin, setAskLogin] = useState(false)
   const [number, setNumber] = useState(() => nextLatsolSet(progress.units[latsolUnit(level, type)]))
   const questions = useMemo(
     () => latsolSet(pool, number, `${level}-${type}`),
@@ -117,6 +121,10 @@ function LatsolPlayer({
     )
   }
   const again = () => {
+    if (!admin && auth.status === 'guest' && progress.guestLessonUsed) {
+      setAskLogin(true)
+      return
+    }
     setNumber((value) => value + 1)
     setAnswers([])
     setIndex(0)
@@ -139,6 +147,19 @@ function LatsolPlayer({
             onBack={back}
           />
         </main>
+        <LoginPrompt
+          open={askLogin}
+          required
+          returnTo={location.pathname}
+          onClose={() => setAskLogin(false)}
+          onLinked={() => {
+            setAskLogin(false)
+            setNumber((value) => value + 1)
+            setAnswers([])
+            setIndex(0)
+            setDone(false)
+          }}
+        />
       </div>
     )
 

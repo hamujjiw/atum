@@ -1,4 +1,5 @@
 import type { Course } from '@/domain/content'
+import { clearDownloadedBukuPaws } from '@/domain/bukuPaw'
 import { normalizeLook, sameLook } from '@/domain/catLook'
 import { migrateChatCounter } from '@/domain/chat'
 import {
@@ -260,6 +261,14 @@ export const store = {
     listeners.forEach((listener) => listener())
   },
   replace(next: AppState, { restored = false }: { restored?: boolean } = {}) {
+    const prevUid = state.auth.status === 'linked' ? state.auth.uid : null
+    const nextUid = next.auth.status === 'linked' ? next.auth.uid : null
+    if (
+      (state.user !== null && next.user === null) ||
+      (prevUid !== null && nextUid !== null && prevUid !== nextUid)
+    ) {
+      clearDownloadedBukuPaws()
+    }
     state = restored
       ? next
       : recordFeedMilestones(state, next, courseJson as unknown as Course, Date.now())

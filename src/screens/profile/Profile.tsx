@@ -15,7 +15,7 @@ import feed from '@/screens/feed/FeedAtum.module.css'
 import type { CatLook } from '@/domain/catLook'
 import { lastDays, weekday } from '@/domain/dates'
 import { SOCIAL_HANDLE, SOCIAL_LINKS, type SocialKey } from '@/domain/feedback'
-import { citiesOf, ROUTE_KANA } from '@/domain/city'
+import { citiesOf, HIDDEN_CITIES, ROUTE_KANA } from '@/domain/city'
 import {
   calendarDays,
   cityLevelProgressOf,
@@ -154,7 +154,17 @@ export function Profile() {
   const admin = useAdmin()
   const levelProgress = cityLevelProgressOf(course, progress, city.meta.id, admin)
   const levelExam = levelProgress ? levelExamOf(course, progress, levelProgress.level, admin) : null
-  const visited = user?.settings.arrivals ?? []
+  const routeKana = useMemo(() => {
+    const allCities = citiesOf(course)
+    return ROUTE_KANA.filter((kana) => {
+      if (admin) return true
+      const entry = allCities.find((item) => item.kana === kana)
+      return !entry || !HIDDEN_CITIES.includes(entry.id)
+    })
+  }, [admin])
+  const visited = (user?.settings.arrivals ?? []).filter(
+    (id) => admin || !HIDDEN_CITIES.includes(id),
+  )
   const learnedSrs = useMemo(() => learnedSrsOf(srs.items, srs.words), [srs.items, srs.words])
   const level = levelProgress?.level
   const readinessLevel =
@@ -369,11 +379,11 @@ export function Profile() {
               {t.city.stampsTitle}
             </h2>
             <span className={styles.stageChip}>
-              {t.city.stampsCount(visited.length, ROUTE_KANA.length)}
+              {t.city.stampsCount(visited.length, routeKana.length)}
             </span>
           </div>
           <ul className={styles.stamps}>
-            {ROUTE_KANA.map((kana) => {
+            {routeKana.map((kana) => {
               const city = citiesOf(course).find((entry) => entry.kana === kana)
               const done = city !== undefined && visited.includes(city.id)
               const name = city?.name ?? kana
@@ -449,7 +459,7 @@ export function Profile() {
               {t.profile.badgesTitle}
             </h2>
             <span className={page.small}>
-              {t.profile.badgesCount(earned.length, BADGE_IDS.length)}
+              {t.profile.badgesCount(earned.length, badges.length)}
             </span>
           </div>
           <ul className={styles.badgeGrid}>
@@ -632,7 +642,7 @@ export function Profile() {
       <BottomSheet
         open={sheet === 'badges'}
         onClose={() => setSheet(null)}
-        title={`${t.profile.badgesTitle} · ${t.profile.badgesCount(earned.length, BADGE_IDS.length)}`}
+        title={`${t.profile.badgesTitle} · ${t.profile.badgesCount(earned.length, badges.length)}`}
       >
         <ul className={styles.badgeList}>
           {badges.map((id) => {

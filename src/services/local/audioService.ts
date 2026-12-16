@@ -252,7 +252,7 @@ function playClip(text: string, slow: boolean, speaker?: VoiceSpeaker) {
   void clipBuffer(ctx, text, slow, speaker).then((clip) => {
     if (token !== playToken) return
     if (clip) startClip(ctx, clip)
-    else speak(text, slow, false)
+    else if (speaker !== 'kana') speak(kanaOf(text), slow, false)
   })
 }
 
@@ -323,8 +323,18 @@ function playClipSequence(refs: ClipRef[], fallbackText: string, slow: boolean) 
     }
     void clipBuffer(ctx, ref.text, ref.slow ?? false, ref.speaker).then((clip) => {
       if (token !== playToken) return
-      if (clip) startClip(ctx, clip, next)
-      else speak(fallbackText, slow, false)
+      if (clip) {
+        startClip(ctx, clip, next)
+        return
+      }
+      const remaining = refs
+        .slice(at)
+        .filter((item) => item.speaker !== 'kana')
+        .map((item) => kanaOf(item.text))
+        .join('。')
+      const spoken = remaining || (at === 0 ? fallbackText : '')
+      if (spoken && refs[at]?.speaker !== 'kana') speak(spoken, slow, false)
+      else setSpeaking(false)
     })
   }
   step(0)

@@ -201,3 +201,11 @@ export function markBukuPawDownloaded(pawId: string): Set<string> {
   }
   return next
 }
+
+export function clearDownloadedBukuPaws(): void {
+  try {
+    localStorage.removeItem(DOWNLOADED_KEY)
+  } catch {
+    // Abaikan kalau penyimpanan lokal diblokir.
+  }
+}

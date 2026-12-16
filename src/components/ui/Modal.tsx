@@ -53,7 +53,7 @@ export function Modal({
       )}
       {banner && <div className={styles.banner}>{banner}</div>}
       {illustration && <div className={styles.illustration}>{illustration}</div>}
-      <h2 id={titleId} className={styles.title}>
+      <h2 id={titleId} className={styles.title} tabIndex={-1} data-initial-focus>
         {title}
       </h2>
       {children && (

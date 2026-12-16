@@ -214,14 +214,16 @@ const japanese = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}々ー�
 export const normalizePawAnswer = (text: string) =>
   katakanaToHiragana(text.normalize('NFKC')).replace(/[\s、,]/g, '')
 
+const SENTENCE_SEP = /[。.!！？?]+/gu
+
 export function gradeCoursePawWrite(
   question: CoursePawWrite,
   value: string,
 ): 'correct' | 'particle' | 'pattern' | 'clarify' {
-  const [clause, ...extra] = normalizePawAnswer(value)
-    .split(/[。.!！？?]+/u)
-    .filter(Boolean)
-  if (!clause || extra.length || !japanese.test(clause)) return 'clarify'
+  const parts = normalizePawAnswer(value).split(SENTENCE_SEP).filter(Boolean)
+  const allowed = Math.max(1, (question.example ?? '').split(SENTENCE_SEP).filter(Boolean).length)
+  const clause = parts.length <= allowed ? parts.join('') : ''
+  if (!clause || !japanese.test(clause)) return 'clarify'
   if (fits(question, clause)) return 'correct'
   return particleSlip(question, value) ? 'particle' : 'pattern'
 }
@@ -232,7 +234,7 @@ const SOUNDS: Record<string, string> = { わ: 'は', お: 'を', え: 'へ' }
 
 /** Partikel yang ditulis sesuai bunyinya (わ untuk は): jawaban benar kalau satu huruf itu diganti. */
 export function particleSlip(question: CoursePawWrite, value: string) {
-  const clause = normalizePawAnswer(value).replace(/[。.!！？?]+$/u, '')
+  const clause = normalizePawAnswer(value).replace(SENTENCE_SEP, '')
   for (const [at, char] of [...clause].entries()) {
     const right = SOUNDS[char]
     if (right && fits(question, `${clause.slice(0, at)}${right}${clause.slice(at + 1)}`))
