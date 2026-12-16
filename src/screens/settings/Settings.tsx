@@ -15,6 +15,7 @@ import { FeedbackForm } from '@/components/app/FeedbackForm'
 import { dashboardShortcutUrl } from '@/domain/adminDashboardHost'
 import { JAPAN_SEASONS, japanSeason, type Season } from '@/domain/japanSeason'
 import { cleanNickname, NICKNAME_MAX } from '@/domain/nickname'
+import { kanaPassed } from '@/domain/kanaGate'
 import { InstallSheet } from '@/components/app/InstallSheet'
 import { useAdmin, useDemoTools } from '@/hooks/useAdmin'
 import { useDevicePref } from '@/hooks/useDevicePref'
@@ -96,33 +97,31 @@ function NicknameField({ name }: { name: string }) {
   )
 }
 
-function ContactCard() {
+function ContactRow() {
   const [copied, setCopied] = useState(false)
   return (
-    <div className={page.list}>
-      <div className={page.row}>
-        <span className={styles.contactIcon} aria-hidden="true">
-          <Icon name="mail" size={22} />
-        </span>
-        <a href={`mailto:${CONTACT_EMAIL}`} className={cx(page.grow, styles.contactText)}>
-          <span className={styles.contactTitle}>{t.settings.contactTitle}</span>
-          <span className={styles.contactEmail}>{CONTACT_EMAIL}</span>
-        </a>
-        <IconButton
-          icon={copied ? 'check' : 'cards'}
-          label={copied ? t.settings.copied : t.settings.copyEmail}
-          onClick={() => {
-            void navigator.clipboard?.writeText(CONTACT_EMAIL).then(() => setCopied(true))
-          }}
-        />
-      </div>
+    <div className={page.row}>
+      <span className={styles.contactIcon} aria-hidden="true">
+        <Icon name="mail" size={22} />
+      </span>
+      <a href={`mailto:${CONTACT_EMAIL}`} className={cx(page.grow, styles.contactText)}>
+        <span className={styles.contactTitle}>{t.settings.contactTitle}</span>
+        <span className={styles.contactEmail}>{CONTACT_EMAIL}</span>
+      </a>
+      <IconButton
+        icon={copied ? 'check' : 'cards'}
+        label={copied ? t.settings.copied : t.settings.copyEmail}
+        onClick={() => {
+          void navigator.clipboard?.writeText(CONTACT_EMAIL).then(() => setCopied(true))
+        }}
+      />
     </div>
   )
 }
 
 export function Settings() {
   const navigate = useNavigate()
-  const { auth, user } = useAppState()
+  const { auth, user, progress } = useAppState()
   const [signOutOpen, setSignOutOpen] = useState(false)
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [installOpen, setInstallOpen] = useState(false)
@@ -474,7 +473,24 @@ export function Settings() {
         </div>
 
         <h2 className={page.section}>{t.settings.help}</h2>
-        <ContactCard />
+        <div className={page.list}>
+          <button
+            type="button"
+            className={cx(page.row, page.rowButton)}
+            onClick={() => {
+              navigate(admin || kanaPassed(progress.kana) ? '/belajar' : '/kana', {
+                state: { startTour: true },
+              })
+            }}
+          >
+            <span className={styles.contactIcon} aria-hidden="true">
+              <Icon name="map" size={22} />
+            </span>
+            <span className={page.grow}>{t.settings.tour}</span>
+            <Icon name="chevronRight" size={20} className={styles.chevron} />
+          </button>
+          <ContactRow />
+        </div>
       </main>
 
       <SignOutModal open={signOutOpen} onClose={() => setSignOutOpen(false)} />

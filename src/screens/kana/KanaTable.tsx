@@ -1,6 +1,7 @@
 import { Mastery } from '@/components/ui/Mastery'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
+import { AppTour } from '@/components/app/AppTour'
 import page from '@/components/app/Page.module.css'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
@@ -20,10 +21,12 @@ import {
 } from '@/domain/kanaGate'
 import { MASTERED_LEVEL, type SrsItem } from '@/domain/srs'
 import { useAdmin, useLearnedView } from '@/hooks/useAdmin'
+import { useAppState } from '@/hooks/useAppState'
 import { aidOn } from '@/hooks/useReadingAid'
 import { useKanaLock } from '@/hooks/useKanaLock'
+import { useSplashDone } from '@/hooks/useSplashDone'
 import { cx } from '@/lib/cx'
-import { audioService } from '@/services'
+import { audioService, progressService } from '@/services'
 import { itemList, kanaTable } from '@/services/local/contentService'
 import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
@@ -53,15 +56,40 @@ function exampleFor(kana: string, srs: Record<string, SrsItem>): Item | undefine
 
 export function KanaTable() {
   const location = useLocation()
+  const navigate = useNavigate()
+  const state = useAppState()
   const { srs, progress } = useLearnedView()
   const admin = useAdmin()
+  const splashDone = useSplashDone()
   const locked = !admin && !kanaPassed(progress.kana)
   const showKanaLock = useKanaLock()
-  const back = location.state as { script?: unknown } | null
+  const back = location.state as { script?: unknown; startTour?: boolean } | null
+  const [manualTour, setManualTour] = useState(() => back?.startTour === true)
+  const [tourDismissed, setTourDismissed] = useState(false)
   const [script, setScript] = useState<Script>(() => {
+    if (back?.startTour) return 'hira'
     const requested = scriptOf(back?.script) ?? 'hira'
     return requested === 'kanji' && locked ? 'hira' : requested
   })
+
+  useEffect(() => {
+    if (!(location.state as { startTour?: boolean } | null)?.startTour) return
+    navigate(location.pathname, { replace: true, state: null })
+  }, [location, navigate])
+
+  const canAutoTour =
+    locked &&
+    Boolean(state.user?.onboarding) &&
+    state.user?.settings.tourSeen !== true &&
+    !state.demo.admin &&
+    state.demo.homeStatus === 'normal'
+  const tourOpen = splashDone && !tourDismissed && (manualTour || canAutoTour)
+
+  const closeTour = useCallback(() => {
+    setTourDismissed(true)
+    setManualTour(false)
+    void progressService.markTourSeen()
+  }, [])
   const known = Object.entries(srs.items).filter(
     ([id, item]) => id.startsWith('kana:') && item.lvl > 0,
   ).length
@@ -88,6 +116,7 @@ export function KanaTable() {
       ) : (
         <KanaBoard key={script} script={script} host={host} />
       )}
+      {tourOpen && <AppTour mode="kana" onClose={closeTour} />}
     </main>
   )
 }
@@ -129,7 +158,7 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
 
   return (
     <>
-      <section className={styles.hero}>
+      <section className={styles.hero} data-tour="kana-start">
         <h1 className="sr-only">{t.kana.heading(t.kana.tabs[script])}</h1>
         <div className={styles.heroProgress}>
           {pawOpen ? (

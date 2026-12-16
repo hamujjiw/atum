@@ -180,6 +180,7 @@ export function PawMap({
                   popover={popover}
                   currentRef={currentRef}
                   target={unit.meta.id === targetUnit}
+                  tourFallback={!targetUnit && stageIndex === 0 && unitIndex === 0}
                   {...handlers}
                 />
                 {slots?.[unit.meta.id] && <div className={styles.slot}>{slots[unit.meta.id]}</div>}
@@ -346,6 +347,8 @@ interface UnitBlockProps extends MapHandlers {
   currentRef: Ref<HTMLButtonElement>
   /** Unit ini memuat satu-satunya jari atau bantalan berjalan di peta. */
   target: boolean
+  /** Cadangan sorotan tur bila semua Paw di kota ini sudah selesai. */
+  tourFallback?: boolean
 }
 
 /** Jari berjalan pertama unit, atau bantalannya kalau semua jari selesai. */
@@ -362,6 +365,7 @@ function UnitBlock({
   popover,
   currentRef,
   target,
+  tourFallback = false,
   onToe,
   onPad,
   onGuide,
@@ -397,11 +401,13 @@ function UnitBlock({
         {unit.lessons.map((lesson) => {
           const isCurrent = lesson === current
           const isOpen = lesson.meta.id === openLessonId
+          const isTourTarget = isCurrent || (tourFallback && lesson.index === 0)
           return (
             <button
               key={lesson.meta.id}
               ref={isCurrent ? currentRef : undefined}
               data-current={isCurrent || undefined}
+              data-tour={isTourTarget ? 'map' : undefined}
               type="button"
               className={cx(
                 styles.toe,
@@ -485,6 +491,7 @@ function UnitBlock({
             fromHome ? t.home.padFromHome : t.home.status[unit.test.status],
           )}
           data-current={padCurrent || undefined}
+          data-tour={padCurrent ? 'map' : undefined}
           onClick={() => onPad(unit)}
         >
           <svg

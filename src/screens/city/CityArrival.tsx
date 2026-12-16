@@ -3,6 +3,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router'
 import suitcase from '@/assets/scene/koper.svg'
 import { Button, Cat, Icon } from '@/components/ui'
 import type { CityMeta } from '@/domain/content'
+import { FIRST_CITY } from '@/domain/city'
 import { useAppState } from '@/hooks/useAppState'
 import { useCity } from '@/hooks/useCity'
 import { useCourseView } from '@/hooks/useCourseView'
@@ -120,11 +121,14 @@ export function CityArrival() {
       const nextState =
         location.state && typeof location.state === 'object'
           ? { ...(location.state as Record<string, unknown>) }
-          : null
-      if (nextState) delete nextState.returningArrival
+          : {}
+      delete nextState.returningArrival
+      if (!returning && !alreadyStamped && city.meta.id === FIRST_CITY) {
+        nextState.justArrived = true
+      }
       navigate('/belajar', {
         replace: true,
-        state: nextState && Object.keys(nextState).length > 0 ? nextState : null,
+        state: Object.keys(nextState).length > 0 ? nextState : null,
       })
     } catch {
       setBusy(false)
