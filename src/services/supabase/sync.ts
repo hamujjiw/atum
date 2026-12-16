@@ -109,6 +109,8 @@ function placementFromRow(value: Json | null): Pick<ProgressDoc, 'placement' | '
   return row?.kana ? { placement, kana: row.kana } : { placement }
 }
 
+const MAX_DISPLAY_NAME = 120
+
 function account(user: User, name?: string) {
   const meta = user.user_metadata as Record<string, unknown>
   const provider: Provider = user.app_metadata.provider === 'google' ? 'google' : 'email'
@@ -116,7 +118,10 @@ function account(user: User, name?: string) {
   return {
     provider,
     email: user.email ?? null,
-    name: typeof candidate === 'string' && candidate.trim() ? candidate.trim() : null,
+    name:
+      typeof candidate === 'string' && candidate.trim()
+        ? candidate.trim().slice(0, MAX_DISPLAY_NAME)
+        : null,
   }
 }
 
@@ -159,7 +164,9 @@ function rowsOf(uid: string, state: AppState) {
   return {
     profile: {
       id: uid,
-      display_name: user.displayName,
+      display_name: user.displayName
+        ? user.displayName.trim().slice(0, MAX_DISPLAY_NAME)
+        : user.displayName,
       provider: user.provider,
       content_version: user.contentVersion,
       mascot: user.mascot ?? DEFAULT_MASCOT,
@@ -170,7 +177,6 @@ function rowsOf(uid: string, state: AppState) {
       stats: json(user.stats),
       history: json(user.history),
       badges: json(user.badges),
-      created_at: new Date(user.createdAt).toISOString(),
     },
     progress: {
       user_id: uid,
@@ -257,7 +263,8 @@ export function createSync(supabase: SupabaseClient) {
       progress: pick(progress.data, PROGRESS_KEYS),
       srs: pick(srs.data, SRS_KEYS),
     })
-    const base = newUser(Date.parse(row.created_at))
+    const parsed = Date.parse(row.created_at)
+    const base = newUser(Number.isFinite(parsed) ? parsed : Date.now())
     const onboarding = fromJson<UserDoc['onboarding']>(row.onboarding)
     const settings = { ...base.settings, ...fromJson<Partial<UserDoc['settings']>>(row.settings) }
     return {
@@ -494,14 +501,13 @@ export function createSync(supabase: SupabaseClient) {
     const foreign = local.auth.status === 'linked' && !!local.auth.uid && local.auth.uid !== uid
     const demo =
       local.demo.admin === true ||
+      local.demo.preset === true ||
       foreign ||
       (local.auth.uid !== uid && (connectedUid === uid || handedOver === uid))
     const own = local.auth.uid === uid && !demo
     const unsent = own && meta?.uid === uid && meta.dirty
     let remote: Remote | null
-    const isAdminUser = await retried(() => isAdmin(uid)).catch(
-      () => local.auth.uid === uid && local.auth.admin === true,
-    )
+    const isAdminUser = await retried(() => isAdmin(uid)).catch(() => false)
     try {
       remote = await retried(() => pull(uid, isAdminUser))
     } catch (error) {

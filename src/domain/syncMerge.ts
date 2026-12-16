@@ -11,13 +11,26 @@ import type { AppState, SrsDoc, UserDoc } from '@/services/types'
  * koban dijumlah lewat nilai dasar, jadi perangkat yang lama tidak dibuka tidak pernah menurunkan progres perangkat lain.
  */
 
+const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
+
 function mergeRecords<T>(
   a: Record<string, T> | undefined,
   b: Record<string, T> | undefined,
   pick: (a: T, b: T) => T,
 ): Record<string, T> {
-  const out: Record<string, T> = { ...b, ...a }
-  if (a && b) for (const key of Object.keys(a)) if (key in b) out[key] = pick(a[key]!, b[key]!)
+  const out: Record<string, T> = {}
+  if (b) {
+    for (const key of Object.keys(b)) {
+      if (UNSAFE_KEYS.has(key)) continue
+      out[key] = b[key]!
+    }
+  }
+  if (a) {
+    for (const key of Object.keys(a)) {
+      if (UNSAFE_KEYS.has(key)) continue
+      out[key] = b && Object.hasOwn(b, key) ? pick(a[key]!, b[key]!) : a[key]!
+    }
+  }
   return out
 }
 

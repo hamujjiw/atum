@@ -125,6 +125,8 @@ export interface AuthState {
 
 export interface DemoState {
   homeStatus: 'normal' | 'test'
+  /** Data berasal dari preset demo (bukan hak admin): mencegahnya digabung ke akun asli saat kembali. */
+  preset?: boolean
   /** Preset dipasang admin: menu admin tetap tampil dan ada tombol kembali ke akun. Datanya tidak pernah dikirim. */
   admin?: boolean
 }
