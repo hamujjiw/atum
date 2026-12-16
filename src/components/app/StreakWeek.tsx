@@ -1,6 +1,6 @@
 import { Cat, Paw } from '@/components/ui'
 import { weekDates } from '@/domain/closet'
-import { localDate, weekday } from '@/domain/dates'
+import { weekday } from '@/domain/dates'
 import { useAppState } from '@/hooks/useAppState'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
@@ -20,7 +20,7 @@ export function StreakWeek({
 }) {
   const { user } = useAppState()
   const stats = useStats()
-  const today = localDate()
+  const today = stats.today
   const studied = new Set(activityDays ?? Object.keys(user?.history ?? {}))
   const rested = new Set(restDays ?? stats.restDates)
   const days = weekDates(today)

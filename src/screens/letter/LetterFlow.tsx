@@ -12,7 +12,7 @@ import {
   type ChoiceState,
 } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
-import { cityOfStage, HIDDEN_CITIES } from '@/domain/city'
+import { citiesOf, cityOfStage, HIDDEN_CITIES, isUpcomingLevel } from '@/domain/city'
 import { gradeClosest, type ReplyGrade } from '@/domain/chatTyping'
 import { letterProgress, readVerdict, type LetterScript } from '@/domain/letters'
 import { toKana } from '@/domain/romaji'
@@ -67,10 +67,14 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
     const previous = letterProgress(progress, letter.id)
     const previousBest = previous?.readMsBest
     const allLetters = await contentService.getLetters()
+    const allCities = citiesOf(course)
     const letters = allLetters.filter((item) => {
-      if (admin) return true
       const stage = course.stages.find((candidate) => candidate.id === item.stage)
-      return !stage || !HIDDEN_CITIES.includes(cityOfStage(course, stage))
+      if (!stage) return true
+      const city = cityOfStage(course, stage)
+      const level = allCities.find((entry) => entry.id === city)?.jlptLevel ?? ''
+      if (isUpcomingLevel(level)) return false
+      return admin || !HIDDEN_CITIES.includes(city)
     })
     const lettersBefore = letters.filter(
       (item) => letterProgress(progress, item.id)?.completedAt != null,

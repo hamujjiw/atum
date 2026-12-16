@@ -11,9 +11,10 @@ import { buildKanjiFlashDeck, KANJI_FLASH_KEY, kanjiFlashAvailable } from '@/dom
 import { useAdmin, useLearnedView } from '@/hooks/useAdmin'
 import { cx } from '@/lib/cx'
 import { audioService, progressService } from '@/services'
-import { itemsById, kanaTable } from '@/services/local/contentService'
+import { itemsById, kanaTable, kanaTexts } from '@/services/local/contentService'
 import type { FlashOutcome } from '@/services/types'
 import { t } from '@/strings'
+import { HabitScreen } from '../lesson/Summary'
 import { FlashResult } from '../review/FlashResult'
 import styles from '../review/Flash.module.css'
 import { scriptOf } from './script'
@@ -43,7 +44,16 @@ export function KanaFlashChallenge() {
   const [picked, setPicked] = useState<string | null>(null)
   const [bonus, setBonus] = useState(0)
   const [outcome, setOutcome] = useState<FlashOutcome | null>(null)
+  const [streakShown, setStreakShown] = useState(false)
   const finishing = useRef(false)
+  const revealTimer = useRef<number | undefined>(undefined)
+
+  useEffect(() => {
+    return () => {
+      window.clearTimeout(revealTimer.current)
+      audioService.stop()
+    }
+  }, [])
 
   const flashKey =
     parsed === 'kanji' ? KANJI_FLASH_KEY : parsed ? kanaFlashKey(parsed) : 'kilat-hira'
@@ -57,9 +67,36 @@ export function KanaFlashChallenge() {
     return () => window.clearInterval(timer)
   }, [playing])
 
+  const deck = run?.deck
+  const index = run?.index ?? 0
+
+  useEffect(() => {
+    if (!playing || !deck || deck.length === 0) return
+    const slice = Array.from(
+      { length: Math.min(6, deck.length) },
+      (_, offset) => deck[(index + offset) % deck.length]!,
+    )
+    const entries = slice.flatMap((entry) => {
+      if (entry.type === 'L02') {
+        const text = entry.audioText
+        return [
+          parsed !== 'kanji' && kanaTexts.has(text) ? { text, speaker: 'kana' as const } : text,
+        ]
+      }
+      if (entry.type === 'L03') {
+        const text = entry.prompt.audioText ?? entry.prompt.jp
+        return text ? [text] : []
+      }
+      return []
+    })
+    if (entries.length > 0) audioService.preload(entries)
+  }, [playing, deck, index, parsed])
+
   useEffect(() => {
     if (!run || outcome || left > 0 || finishing.current) return
     finishing.current = true
+    window.clearTimeout(revealTimer.current)
+    audioService.stop()
     audioService.cue('done')
     void progressService
       .completeFlash({ answers: run.answers, score: run.score, key: flashKey })
@@ -79,22 +116,22 @@ export function KanaFlashChallenge() {
     return <Navigate to="/kana" replace state={{ script: parsed }} />
   }
 
-  const back = () => navigate('/kana', { replace: true, state: { script: parsed } })
+  const back = () => {
+    window.clearTimeout(revealTimer.current)
+    audioService.stop()
+    navigate('/kana', { replace: true, state: { script: parsed } })
+  }
 
   const start = () => {
     const deck =
       parsed === 'kanji'
         ? buildKanjiFlashDeck(itemsById, srs.items)
         : buildKanaFlashDeck(kanaTable, parsed, srs.items, itemsById, audioService.hasLetter)
-    audioService.preload(
-      deck.flatMap((entry) =>
-        'audioText' in entry && entry.audioText
-          ? [parsed === 'kanji' ? entry.audioText : { text: entry.audioText, speaker: 'kana' }]
-          : [],
-      ),
-    )
+    window.clearTimeout(revealTimer.current)
+    audioService.stop()
     finishing.current = false
     setOutcome(null)
+    setStreakShown(false)
     setPicked(null)
     setNow(Date.now())
     setRun({
@@ -114,6 +151,8 @@ export function KanaFlashChallenge() {
     const correct = choice === question.answer
     const combo = correct ? run.combo + 1 : 0
     const extra = correct ? flashBonus(combo) : 0
+    window.clearTimeout(revealTimer.current)
+    audioService.stop()
     audioService.cue(correct ? 'correct' : 'wrong')
     setPicked(choice)
     if (extra) setBonus((count) => count + 1)
@@ -124,26 +163,37 @@ export function KanaFlashChallenge() {
       endAt: run.endAt + extra * 1000,
       answers: [...run.answers, ...question.items.map((itemId) => ({ itemId, correct }))],
     })
-    window.setTimeout(() => {
+    revealTimer.current = window.setTimeout(() => {
+      if (finishing.current) return
       setPicked(null)
       setRun((current) => (current ? { ...current, index: current.index + 1 } : current))
     }, REVEAL_MS)
   }
 
   if (outcome && run) {
+    const exit = (
+      <>
+        <Button block onClick={start} autoFocus>
+          {t.review.flash.again}
+        </Button>
+        <Button block variant="ghost" onClick={back}>
+          {t.review.flash.back}
+        </Button>
+      </>
+    )
+    if (streakShown) return <HabitScreen stack outcome={outcome} actions={exit} />
     return (
       <FlashResult
         score={run.score}
         outcome={outcome}
         actions={
-          <>
-            <Button block onClick={start} autoFocus>
-              {t.review.flash.again}
+          outcome.streak.increased ? (
+            <Button block onClick={() => setStreakShown(true)} autoFocus>
+              {t.common.continue}
             </Button>
-            <Button block variant="ghost" onClick={back}>
-              {t.review.flash.back}
-            </Button>
-          </>
+          ) : (
+            exit
+          )
         }
       />
     )
@@ -182,8 +232,8 @@ export function KanaFlashChallenge() {
             </div>
           </section>
         </div>
-        <div className={player.dock}>
-          <div className={player.foot}>
+        <div className={cx(player.dock, styles.introDock)}>
+          <div className={cx(player.foot, styles.introFoot)}>
             <Button block onClick={start}>
               {t.review.flash.start}
             </Button>
@@ -232,7 +282,10 @@ export function KanaFlashChallenge() {
           checked={picked !== null}
           selected={picked}
           onSelect={answer}
-          autoAudio={(question.type === 'L02' || question.type === 'L03') && autoAudio}
+          muteChoiceAudio
+          autoAudio={
+            (question.type === 'L02' || question.type === 'L03') && autoAudio && playing && left > 0
+          }
         />
       </div>
     </div>

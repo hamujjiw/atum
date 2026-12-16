@@ -2,6 +2,7 @@ import { expect, test } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { expectNoHorizontalScroll } from './helpers.ts'
 import { isUpcomingLevel, UPCOMING_LEVELS } from '../../src/domain/city.ts'
+import { resolveCollectionCity } from '../../src/domain/collectionCity.ts'
 
 // N2 disembunyikan sementara (menuju ekspansi 4 kota / 96 Paw), sehingga kembali menjadi slot terkunci
 // "Segera hadir" berisi ajakan Feed Atum (komponen FeedSoon) di Pilih Kota, JLPT, Latsol, dan koleksi.
@@ -32,6 +33,15 @@ test('domain: N2 sementara masuk UPCOMING_LEVELS selama ekspansi 4 kota', () => 
   expect([...UPCOMING_LEVELS]).toEqual(['N2'])
   expect(isUpcomingLevel('N2')).toBe(true)
   for (const level of ['N5', 'N4', 'N3']) expect(isUpcomingLevel(level)).toBe(false)
+  expect(
+    resolveCollectionCity({
+      options: [
+        { value: 'fukuoka', level: 'N5', open: true, selectable: true },
+        { value: 'nagoya', level: 'N3', open: true, selectable: true },
+      ],
+      currentCity: 'yokohama',
+    }),
+  ).toBe('nagoya')
 })
 
 for (const viewport of [
@@ -154,3 +164,100 @@ for (const viewport of [
     }
   }
 }
+
+test('admin dengan kota tersimpan yokohama tidak membocorkan N2 di Pola, Kanji, Kata, Belajar, atau Profil', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.addInitScript(() => {
+    localStorage.setItem('atum:lang', 'id')
+    localStorage.setItem('atum:pref:adminAllLearned', 'true')
+  })
+  const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email', uid: 'admin-n2-guard', admin: true }
+  if (!state.user) throw new Error('Akun uji belum ada')
+  state.user.settings.city = 'yokohama'
+  state.user.settings.arrivals = [
+    'fukuoka',
+    'hiroshima',
+    'okayama',
+    'kobe',
+    'osaka',
+    'kyoto',
+    'nagoya',
+    'yokohama',
+    'tokyo',
+  ]
+  for (let paw = 1; paw <= 216; paw += 1) {
+    const id = `paw-${String(paw).padStart(2, '0')}`
+    for (const step of ['one', 'two', 'three', 'four', 'palm']) {
+      state.progress.lessons[`${id}:${step}`] = {
+        completedAt: 1,
+        bestAccuracy: 1,
+        timesCompleted: 1,
+        sessionsDone: 1,
+      }
+    }
+  }
+  await seedAccount(page, state)
+
+  const assertClean = async () => {
+    const body = await page.locator('body').innerText()
+    expect(body).not.toMatch(/\byokohama\b|\btokyo\b|paw\s*169|paw\s*216/i)
+    await expectNoHorizontalScroll(page)
+  }
+
+  // Tab Kata, Kanji, dan Pola: jatuh kembali ke N3, bukan Yokohama, dan N2 menampilkan Segera hadir + Feed Atum.
+  await page.goto('/kata')
+  await expect(page.getByRole('radio', { name: 'N3', exact: true })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  )
+  await expect(page.getByRole('radio', { name: 'N2', exact: true })).toHaveAttribute(
+    'aria-checked',
+    'false',
+  )
+  await assertClean()
+  await page.getByRole('radio', { name: 'N2', exact: true }).click()
+  await expect(page.getByText(COPY.id.collection, { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Feed Atum', exact: true })).toBeVisible()
+  await assertClean()
+
+  await page.goto('/kana')
+  await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+  await expect(page.getByRole('radio', { name: 'N3', exact: true })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  )
+  await expect(page.getByRole('radio', { name: 'N2', exact: true })).toHaveAttribute(
+    'aria-checked',
+    'false',
+  )
+  await assertClean()
+  await page.getByRole('radio', { name: 'N2', exact: true }).click()
+  await expect(page.getByText(COPY.id.collection, { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Feed Atum', exact: true })).toBeVisible()
+  await assertClean()
+
+  await page.goto('/ulangan')
+  await page.getByRole('radio', { name: COPY.id.patternsTab, exact: true }).first().click()
+  await expect(page.getByRole('radio', { name: 'N3', exact: true })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  )
+  await expect(page.getByRole('radio', { name: 'N2', exact: true })).toHaveAttribute(
+    'aria-checked',
+    'false',
+  )
+  await assertClean()
+  await page.getByRole('radio', { name: 'N2', exact: true }).click()
+  await expect(page.getByText(COPY.id.collection, { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Feed Atum', exact: true })).toBeVisible()
+  await assertClean()
+
+  for (const route of ['/belajar', '/profil', '/kota', '/buku-paw']) {
+    await page.goto(route)
+    await expect(page.getByRole('main')).toBeVisible()
+    await assertClean()
+  }
+})

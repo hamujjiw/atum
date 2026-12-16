@@ -10,9 +10,11 @@ import type {
   Question,
   TraceQuestion,
 } from './content'
+import { HIDDEN_CITIES } from './city'
 import { KANJI_GROUPS, orderConfusableTargets, rememberConfusableTargets } from './confusable'
 import { FLASH_MIN_WORDS } from './flash'
 import { hasKanji } from './hints'
+import { kanjiPawCity } from './kanjiAvailability'
 import { kanjiGlyphReading } from './kanjiGlyph'
 import { SHELF_THEMES } from './kanjiShelves'
 import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
@@ -526,7 +528,10 @@ function confusablePrompt(item: Item): ChoiceQuestionL04['prompt'] {
 
 function learnedFlashKanji(dictionary: Record<string, Item>, srs: Record<string, SrsItem>): Item[] {
   return kanjiOrder(dictionary).filter(
-    (item) => (srs[item.id]?.lvl ?? 0) > 0 && Boolean(item.meaning),
+    (item) =>
+      (srs[item.id]?.lvl ?? 0) > 0 &&
+      Boolean(item.meaning) &&
+      (item.paw === undefined || !HIDDEN_CITIES.includes(kanjiPawCity(item.paw) ?? '')),
   )
 }
 
@@ -552,6 +557,7 @@ export function buildKanjiFlashDeck(
   let round = 0
   while (deck.length < 40) {
     for (const item of shuffle(learned)) {
+      if (deck.length >= 80) break
       const id = `kilat-kj-${deck.length}`
       const readMode = (deck.length + round) % 2 === 1
       const glyphRead = kanjiGlyphReading(item)

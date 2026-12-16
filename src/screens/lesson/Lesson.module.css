@@ -779,10 +779,14 @@
 }
 
 .goalHeading > strong {
-  color: var(--color-success-strong);
+  color: var(--color-streak-text);
   font-size: var(--type-hero);
   font-weight: var(--type-hero-weight);
   line-height: var(--type-hero-leading);
+}
+
+.goalDone .goalHeading > strong {
+  color: var(--color-success-strong);
 }
 
 .goalHeading > span {
@@ -797,7 +801,13 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-4);
+  min-width: min(100%, 260px);
   margin-top: 0;
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+.goalCard.goalDone {
   border-color: var(--color-success-light);
   background: var(--color-success-soft);
 }
@@ -809,10 +819,14 @@
 }
 
 .habitValue {
-  color: var(--color-success-strong);
+  color: var(--color-streak-text);
   font-size: var(--type-title);
   font-weight: var(--type-title-weight);
   line-height: var(--type-title-leading);
+}
+
+.goalDone .habitValue {
+  color: var(--color-success-strong);
 }
 
 .habitLabel {

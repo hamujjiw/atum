@@ -64,7 +64,7 @@ function clampInt(value: unknown, min: number, max: number): number {
   return Math.min(max, Math.max(min, Math.trunc(value)))
 }
 
-function dayDiff(from: string, to: string): number {
+export function dayDiff(from: string, to: string): number {
   const [fy = 1970, fm = 1, fd = 1] = from.split('-').map(Number)
   const [ty = 1970, tm = 1, td = 1] = to.split('-').map(Number)
   return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86_400_000)
@@ -102,7 +102,9 @@ export function applyStudied<T extends Stats>(stats: T, today: string): T {
     restEarn = 0
   } else {
     const diff = dayDiff(stats.lastGoalDate, today)
-    const missed = diff >= 1 ? diff - 1 : Number.POSITIVE_INFINITY
+    // Jam perangkat mundur atau pindah zona waktu ke barat: pertahankan streak tersimpan, jangan direset.
+    if (diff <= 0) return stats
+    const missed = diff - 1
     if (missed === 0) {
       streakCurrent = stats.streakCurrent + 1
     } else if (missed >= 1 && missed <= restBank) {

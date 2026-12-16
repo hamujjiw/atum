@@ -35,7 +35,7 @@ export function TicketRoute() {
   const navigate = useNavigate()
   const { now } = useStats()
   const { user, srs } = useAppState()
-  const view = useCourseView()
+  const view = useCourseView(true)
   const index = view.cities.findIndex((city) => city.meta.id === target)
   const to = view.cities[index]
   const from = index > 0 ? view.cities[index - 1] : undefined
