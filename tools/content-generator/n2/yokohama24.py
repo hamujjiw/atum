@@ -1,10 +1,12 @@
-"""Kota 8 Yokohama (N2): 24 Paw (169–192) dari 16 Paw sumber (yokohama_a, yokohama_b), disusun seperti Nagoya.
+"""Kota 9 Yokohama (N2): 24 Paw (193–216) dari 16 Paw sumber (yokohama_a, yokohama_b), disusun seperti Shizuoka.
 
-Peran tiap Paw (latihan, ulangan, ujian tahap) sama dengan kota N3; 120 kanji N2 Yokohama 5 per Paw.
+Peran tiap Paw (latihan, ulangan, ujian tahap) sama dengan kota N3/N2; 120 kanji N2 Yokohama 5 per Paw.
 """
 from ejaan import extend_level
 from n2 import yokohama_a, yokohama_b
+from n2.kanji_shizuoka import CARRIERS as SHIZUOKA_CARRIERS
 from n2.kanji_yokohama import CARRIERS
+from n2.shizuoka24 import build_shizuoka24
 from n3.kanji_kyoto import CARRIERS as KYOTO_CARRIERS
 from n3.kanji_nagoya import CARRIERS as NAGOYA_CARRIERS
 from n3.kanji_osaka import CARRIERS as OSAKA_CARRIERS
@@ -15,7 +17,7 @@ from n4.kobe24 import build_kobe24
 from n4.okayama24 import build_okayama24
 from n4.split24 import split24
 
-FIRST = 169
+FIRST = 193
 KANJI_PER = 5
 
 SOURCES = [
@@ -32,20 +34,20 @@ TITLES = [
     ('Gudang Bata Merah', 'Red Brick Warehouse'),
     ('Pameran seni teluk', 'Bay art exhibition'),
     ('Kantor & bisnis', 'Office & business'),
-    ('Proyek & kerja tim', 'Projects & teamwork'),          # paw-175: ni-motozuite, ni-kakete-wa (s5)
-    ('Prestasi & mata uang', 'Results & currency'),         # paw-176: ni-shite, to-iu-mono-da (s5+s6)
-    ('Uang & ekonomi', 'Money & economy'),                  # paw-177: to-iu-mono-dewa-nai, mono-ga-aru (s6)
-    ('Taman Yamashita & pantai', 'Yamashita Park & beach'), # paw-178: mono-nara, mono-wo (s7)
-    ('Pesisir & cuaca badai', 'Coast & storm weather'),     # paw-179: koto-wa-koto-da-ga, te-naranai (s7+s8)
-    ('Siaga bencana & harapan', 'Disaster safety & hope'),  # paw-180: te-yamanai, ni-taenai (s8)
-    ('Sejarah pelabuhan', 'Port history'),                  # paw-181: sue-ni, ageku (s9)
-    ('Warisan & gaya hidup', 'Heritage & lifestyle'),       # paw-182: no-amari, kiri (s9+s10)
-    ('Gaya hidup modern', 'Modern lifestyle'),              # paw-183: koto-naku, zu-ni-wa-okanai (s10)
-    ('Rapat & negosiasi', 'Meetings & negotiation'),        # paw-184: zaru-wo-enai, uru-enai (s11)
-    ('Usulan & jalur kereta', 'Proposals & rail lines'),    # paw-185: nomi-narazu, wo-kawakiri-ni (s11+s12)
-    ('Jalur kereta teluk', 'Bay rail lines'),               # paw-186: ni-hoka-naranai, ni-kagitta-koto-dewa-nai (s12)
-    ('Layanan pelanggan', 'Customer service'),              # paw-187: to-areba, to-suru-to (s13)
-    ('Layanan & kabar baru', 'Service & latest news'),      # paw-188: ni-seyo, to-no-koto-da (s13+s14)
+    ('Proyek & kerja tim', 'Projects & teamwork'),          # paw-199: ni-motozuite, ni-kakete-wa (s5)
+    ('Prestasi & mata uang', 'Results & currency'),         # paw-200: ni-shite, to-iu-mono-da (s5+s6)
+    ('Uang & ekonomi', 'Money & economy'),                  # paw-201: to-iu-mono-dewa-nai, mono-ga-aru (s6)
+    ('Taman Yamashita & pantai', 'Yamashita Park & beach'), # paw-202: mono-nara, mono-wo (s7)
+    ('Pesisir & cuaca badai', 'Coast & storm weather'),     # paw-203: koto-wa-koto-da-ga, te-naranai (s7+s8)
+    ('Siaga bencana & harapan', 'Disaster safety & hope'),  # paw-204: te-yamanai, ni-taenai (s8)
+    ('Sejarah pelabuhan', 'Port history'),                  # paw-205: sue-ni, ageku (s9)
+    ('Warisan & gaya hidup', 'Heritage & lifestyle'),       # paw-206: no-amari, kiri (s9+s10)
+    ('Gaya hidup modern', 'Modern lifestyle'),              # paw-207: koto-naku, zu-ni-wa-okanai (s10)
+    ('Rapat & negosiasi', 'Meetings & negotiation'),        # paw-208: zaru-wo-enai, uru-enai (s11)
+    ('Usulan & jalur kereta', 'Proposals & rail lines'),    # paw-209: nomi-narazu, wo-kawakiri-ni (s11+s12)
+    ('Jalur kereta teluk', 'Bay rail lines'),               # paw-210: ni-hoka-naranai, ni-kagitta-koto-dewa-nai (s12)
+    ('Layanan pelanggan', 'Customer service'),              # paw-211: to-areba, to-suru-to (s13)
+    ('Layanan & kabar baru', 'Service & latest news'),      # paw-212: ni-seyo, to-no-koto-da (s13+s14)
     ('Media & berita kota', 'Media & city news'),
     ('Festival pelabuhan', 'Harbor festival'),
     ('Kenangan Yokohama', 'Memories of Yokohama'),
@@ -75,8 +77,9 @@ def build_yokohama24(with_sessions=True, assume_clips=True, prior=None):
         os_p = build_osaka24(with_sessions=False, assume_clips=assume_clips, prior=kb)
         ky = build_kyoto24(with_sessions=False, assume_clips=assume_clips, prior=os_p)
         ng = build_nagoya24(with_sessions=False, assume_clips=assume_clips, prior=[*ok, *kb, *os_p, *ky])
-        prior = [*ok, *kb, *os_p, *ky, *ng]
-    extend_level(c for c, _, _ in [*OSAKA_CARRIERS, *KYOTO_CARRIERS, *NAGOYA_CARRIERS, *CARRIERS])
+        sh = build_shizuoka24(with_sessions=False, assume_clips=assume_clips, prior=[*ok, *kb, *os_p, *ky, *ng])
+        prior = [*ok, *kb, *os_p, *ky, *ng, *sh]
+    extend_level(c for c, _, _ in [*OSAKA_CARRIERS, *KYOTO_CARRIERS, *NAGOYA_CARRIERS, *SHIZUOKA_CARRIERS, *CARRIERS])
     try:
         old = build_yokohama_sources()
         return split24(old, FIRST, TITLES, N3_ROLES, with_sessions=with_sessions, assume_clips=assume_clips,

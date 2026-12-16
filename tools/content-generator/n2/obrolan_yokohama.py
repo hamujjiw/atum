@@ -3,7 +3,7 @@
 # memakai kata, pola, dan kanji sampai Paw pemicunya; diperiksa saat build.
 
 CHATS = [
-    ('paw-171', 'restoran',
+    ('paw-195', 'restoran',
      'Kamu baru tiba di Yokohama. {nama} mengajakmu makan di Pecinan Chukagai.',
      'You just arrived in Yokohama. {nama} takes you to eat in Yokohama Chinatown.', [
          ('横浜は、どうしてにぎやかですか。', '貿易をけいきに、横浜は大きく変わりました。',
@@ -23,7 +23,7 @@ CHATS = [
           'Bukan hanya makanan pedas, bakpao juga enak.', 'Not only spicy food, steamed meat buns are tasty too.',
           ['wa-motoyori']),
      ]),
-    ('paw-173', 'museum',
+    ('paw-197', 'museum',
      'Kamu berkunjung ke Gudang Bata Merah bersama {nama}.',
      'You visit the Red Brick Warehouse with {nama}.', [
          ('あかれんがの倉庫は、どうして人気がありますか。', 'あかれんがの倉庫は歴史があるだけに、観光客が多いです。',
@@ -43,7 +43,7 @@ CHATS = [
           'Setiap kali melihat laut Yokohama, kamu ingat keluarga.', 'Whenever you see the Yokohama sea, you think of family.',
           ['ni-tsukete']),
      ]),
-    ('paw-177', 'kantor',
+    ('paw-201', 'kantor',
      'Kamu berdiskusi soal proyek dan keuangan perusahaan dengan {nama}.',
      'You discuss projects and company finances with {nama}.', [
          ('新しい計画は、どうやって作りましたか。', '失敗の経験をふまえて、新しい計画を作りました。',
@@ -63,7 +63,7 @@ CHATS = [
           'Malam di tepi teluk punya pesona yang begitu indah.', 'There is something truly lovely about nights by the bay.',
           ['mono-ga-aru']),
      ]),
-    ('paw-179', 'taman',
+    ('paw-203', 'taman',
      'Kamu jalan-jalan ke Taman Yamashita dan pantai bersama {nama}.',
      'You stroll around Yamashita Park and the beach with {nama}.', [
          ('山下公園の近くに、住みたいですか。', 'はい、山下公園の近くに住めるものなら、住んでみたいです。',
@@ -83,7 +83,7 @@ CHATS = [
           'Kamu sangat cemas memikirkan keluarga.', 'You cannot help worrying about your family.',
           ['te-naranai']),
      ]),
-    ('paw-183', 'rumah',
+    ('paw-207', 'rumah',
      'Kamu menata kamar di Yokohama sambil mengobrol santai soal pameran sejarah dengan {nama}.',
      'You tidy up your Yokohama room while chatting casually about the history exhibition with {nama}.', [
          ('横浜の古い遺跡は、どうやって見つけましたか。', '長い調査のすえに、古い遺跡を見つけました。',
@@ -104,7 +104,7 @@ CHATS = [
           "The ingenuity of this room cannot fail to amaze those who see it.",
           ['zu-ni-wa-okanai']),
      ]),
-    ('paw-185', 'kantor',
+    ('paw-209', 'kantor',
      'Kamu ikut rapat proyek dan bahas jalur kereta teluk dengan {nama}.',
      'You join a project meeting and discuss bay rail lines with {nama}.', [
          ('あの計画は、続けますか。', 'いいえ、損失が大きくて、計画を撤回せざるをえません。',
@@ -124,7 +124,7 @@ CHATS = [
           'Dimulai dari Yokohama, jalur kereta meluas.', 'Starting in Yokohama, capital rail lines expanded.',
           ['wo-kawakiri-ni']),
      ]),
-    ('paw-189', 'toko',
+    ('paw-213', 'toko',
      'Kamu mampir ke toko buku di Yokohama dan mengobrol soal layanan pelanggan dengan {nama}.',
      'You stop by a Yokohama bookstore and chat about customer service with {nama}.', [
          ('どうして、毎日接客の練習をしますか。', 'お客様のためとあれば、接客の練習を毎日します。',
@@ -144,7 +144,7 @@ CHATS = [
           'Tampaknya promosi berhasil, jadi toko ramai.', 'Apparently the publicity worked, so the shop is busy.',
           ['to-mieru']),
      ]),
-    ('paw-191', 'stasiun',
+    ('paw-215', 'stasiun',
      'Hari-hari terakhirmu di Yokohama. {nama} mengajakmu ke festival pelabuhan.',
      'Your final days in Yokohama. {nama} invites you to the harbor festival.', [
          ('受賞の宴会は、どうでしたか。', '受賞を皆で祝うことができて、うれしいかぎりです。',

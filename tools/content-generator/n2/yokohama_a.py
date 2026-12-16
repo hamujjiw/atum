@@ -2,11 +2,11 @@
 from n4.common import N4_KNOWN, n4_word as W
 from n3.srcpaw import SrcPaw
 
-FIRST = 169
+FIRST = 193
 
 
 class _YokohamaPaw(SrcPaw):
-    """Kata lama (N5–N3 Nagoya) boleh ditulis di daftar kata langkah; yang dikenalkan hanya kata baru Yokohama."""
+    """Kata lama (N5–N2 Shizuoka) boleh ditulis di daftar kata langkah; yang dikenalkan hanya kata baru Yokohama."""
 
     def pat(self, key, title, reason, body, step_title, words, lines, writes=3):
         words = [w for w in words if w in self.keys or w not in N4_KNOWN]

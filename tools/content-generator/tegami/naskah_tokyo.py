@@ -3,7 +3,7 @@
 # Id surat-tk1..tk8 supaya tidak bentrok dengan kota lain.
 
 LETTERS_TOKYO = [
-dict(id='surat-tk1', limit='paw-196', stage=66, after='Tokyo tahap peta 2', sender='atum', place='tokyo',
+dict(id='surat-tk1', limit='paw-220', stage=66, after='Tokyo tahap peta 2', sender='atum', place='tokyo',
  title=('Stasiun Tokyo dan Shibuya', 'Tokyo Station and Shibuya'),
  paras=[
   ('こんにちは。アトムです。げんきですか。', 'Halo. Saya Atum. Apakah kamu sehat?', 'Hello. It is Atum. How are you?'),
@@ -17,7 +17,7 @@ dict(id='surat-tk1', limit='paw-196', stage=66, after='Tokyo tahap peta 2', send
  reply=('アトムさんへ', 'Jawab: suasana Shibuya bagaimana?', 'Answer: how is the atmosphere in Shibuya?',
         '渋谷は、とてもにぎやかです。', ['渋谷は、とても楽しいです。', '東京は、にぎやかです。'])),
 
-dict(id='surat-tk2', limit='paw-198', stage=67, after='Tokyo tahap peta 3', sender='miko', place='tokyo',
+dict(id='surat-tk2', limit='paw-222', stage=67, after='Tokyo tahap peta 3', sender='miko', place='tokyo',
  title=('Asakusa dan Akihabara', 'Asakusa and Akihabara'),
  paras=[
   ('こんにちは。ミコです。', 'Halo. Saya Miko.', 'Hello. It is Miko.'),
@@ -30,7 +30,7 @@ dict(id='surat-tk2', limit='paw-198', stage=67, after='Tokyo tahap peta 3', send
  reply=('ミコさんへ', 'Jawab: kamu sudah mampir ke Akihabara?', 'Answer: have you dropped by Akihabara?',
         'はい、行きました。', ['はい、もう行きました。', 'まだ行っていません。'])),
 
-dict(id='surat-tk3', limit='paw-202', stage=68, after='Tokyo tahap peta 5', sender='ace', place='tokyo',
+dict(id='surat-tk3', limit='paw-226', stage=68, after='Tokyo tahap peta 5', sender='ace', place='tokyo',
  title=('Marunouchi dan Shinjuku', 'Marunouchi and Shinjuku'),
  paras=[
   ('こんにちは。エースです。げんきですか。', 'Halo. Saya Ace. Apakah kamu sehat?', 'Hello. It is Ace. How are you?'),
@@ -43,7 +43,7 @@ dict(id='surat-tk3', limit='paw-202', stage=68, after='Tokyo tahap peta 5', send
  reply=('エースさんへ', 'Jawab: pekerjaan di Marunouchi bagaimana?', 'Answer: how is work in Marunouchi?',
         '丸の内の仕事は、楽しいです。', ['がんばっています。', 'あした終わります。'])),
 
-dict(id='surat-tk4', limit='paw-204', stage=69, after='Tokyo tahap peta 6', sender='mochi', place='tokyo',
+dict(id='surat-tk4', limit='paw-228', stage=69, after='Tokyo tahap peta 6', sender='mochi', place='tokyo',
  title=('Alam kota dan onsen', 'Urban nature and hot springs'),
  paras=[
   ('こんにちは。モチです。', 'Halo. Saya Mochi.', 'Hello. It is Mochi.'),
@@ -56,7 +56,7 @@ dict(id='surat-tk4', limit='paw-204', stage=69, after='Tokyo tahap peta 6', send
  reply=('モチさんへ', 'Jawab: kamu suka berendam di onsen?', 'Answer: do you like soaking in hot springs?',
         'はい、とても好きです。', ['はい、好きです。', '温泉は、きもちいいです。'])),
 
-dict(id='surat-tk5', limit='paw-208', stage=70, after='Tokyo tahap peta 8', sender='atum', place='tokyo',
+dict(id='surat-tk5', limit='paw-232', stage=70, after='Tokyo tahap peta 8', sender='atum', place='tokyo',
  title=('Kampus dan sastra Tokyo', 'Campus and Tokyo literature'),
  paras=[
   ('こんにちは。アトムです。', 'Halo. Saya Atum.', 'Hello. It is Atum.'),
@@ -69,7 +69,7 @@ dict(id='surat-tk5', limit='paw-208', stage=70, after='Tokyo tahap peta 8', send
  reply=('アトムさんへ', 'Jawab: kamu suka membaca sastra?', 'Answer: do you enjoy reading literature?',
         'はい、文学が好きです。', ['はい、とても好きです。', '物語は、おもしろいです。'])),
 
-dict(id='surat-tk6', limit='paw-210', stage=71, after='Tokyo tahap peta 9', sender='miko', place='tokyo',
+dict(id='surat-tk6', limit='paw-234', stage=71, after='Tokyo tahap peta 9', sender='miko', place='tokyo',
  title=('Keseharian dan tata krama', 'Daily life and manners'),
  paras=[
   ('こんにちは。ミコです。', 'Halo. Saya Miko.', 'Hello. It is Miko.'),
@@ -82,7 +82,7 @@ dict(id='surat-tk6', limit='paw-210', stage=71, after='Tokyo tahap peta 9', send
  reply=('ミコさんへ', 'Jawab: kamu juga terus menghemat listrik?', 'Answer: do you also keep saving power?',
         'はい、節電しています。', ['はい、気をつけています。', 'はい、毎日節電しています。'])),
 
-dict(id='surat-tk7', limit='paw-214', stage=72, after='Tokyo tahap peta 11', sender='ace', place='tokyo',
+dict(id='surat-tk7', limit='paw-238', stage=72, after='Tokyo tahap peta 11', sender='ace', place='tokyo',
  title=('Inovasi Odaiba dan tekad', 'Odaiba innovation and resolve'),
  paras=[
   ('こんにちは。エースです。', 'Halo. Saya Ace.', 'Hello. It is Ace.'),
@@ -96,7 +96,7 @@ dict(id='surat-tk7', limit='paw-214', stage=72, after='Tokyo tahap peta 11', sen
  reply=('エースさんへ', 'Jawab: arsitektur Odaiba bagaimana?', 'Answer: how is the architecture in Odaiba?',
         'おだいばの建築は、すばらしいです。', ['とてもきれいです。', 'とてもすごいです。'])),
 
-dict(id='surat-tk8', limit='paw-216', stage=73, after='Tokyo tahap peta 12', sender='bersama', place='tokyo',
+dict(id='surat-tk8', limit='paw-240', stage=73, after='Tokyo tahap peta 12', sender='bersama', place='tokyo',
  title=('Langit bintang dan kelulusan', 'Starry skies and graduation'),
  paras=[
   ('こんにちは。アトムとミコです。', 'Halo. Kami Atum dan Miko.', 'Hello. It is Atum and Miko.'),

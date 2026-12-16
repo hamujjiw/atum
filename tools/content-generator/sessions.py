@@ -1181,9 +1181,23 @@ class Builder:
                         ),
                         None,
                     )
+                    if cand is None and donor_idx == 0 and sum(e['kind'] == 'write' for e in exs) < MAX_WRITES:
+                        cand = next((e for e in reversed(donor) if e['kind'] == 'write'), None)
                     if cand is not None:
                         donor.remove(cand)
                         exs.append(cand)
+                        swap = next(
+                            (
+                                e for e in reversed(exs[:-1])
+                                if e['kind'] == 'drill' and player_type(e) in ('L02', 'L03', 'L04')
+                                and e.get('_warmup') is None and e.get('_cover') is None
+                                and not e.get('_needed') and item_ids(e) <= taught[donor_idx]
+                            ),
+                            None,
+                        )
+                        if swap is not None and (donor_idx == 0 or 3 * (d_build - 1) >= len(donor)):
+                            exs.remove(swap)
+                            donor.append(swap)
                         moved = cand
                         break
                 if moved is None:

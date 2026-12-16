@@ -1,5 +1,5 @@
-# Kota 8 (Yokohama, N2): kerangka kota dan delapan tahap lama (id tahap 58 sampai 65) untuk kartu kota dan surat;
-# materinya 24 Paw (169–192) di n2/yokohama24.py, petanya 12 tahap Paw seperti Osaka, Kyoto, dan Nagoya.
+# Kota 9 (Yokohama, N2): kerangka kota dan delapan tahap lama (id tahap 58 sampai 65) untuk kartu kota dan surat;
+# materinya 24 Paw (193–216) di n2/yokohama24.py, petanya 12 tahap Paw seperti kota N3 dan Shizuoka.
 from core import *
 
 city('yokohama', 'Yokohama', '横浜', 'よこはま',
@@ -34,7 +34,7 @@ STAGES_YOKOHAMA = [
 for sid, title, english_title, summary, english_summary, badge in STAGES_YOKOHAMA:
     stage(sid, title, english_title, summary, english_summary, badge)
 
-# Papan kota Yokohama: hanya kanji yang sudah diajarkan sampai Paw 192.
+# Papan kota Yokohama: hanya kanji yang sudah diajarkan sampai Paw 216.
 sign('横浜駅', 'よこはまえき', 'Stasiun Yokohama', 'Yokohama Station', 'stasiun')
 sign('中華街', 'ちゅうかがい', 'Pecinan (Chukagai)', 'Chinatown', 'jalan')
 sign('避難所', 'ひなんじょ', 'tempat pengungsian', 'evacuation shelter', 'jalan')

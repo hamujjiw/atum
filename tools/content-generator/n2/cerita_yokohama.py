@@ -4,7 +4,7 @@ from n3.cerita_kyoto import _panel
 
 STORIES = [
     {
-        'unit': 'paw-172', 'title': 'Pelabuhan dan Pecinan', 'title_en': 'The port and Chinatown',
+        'unit': 'paw-196', 'title': 'Pelabuhan dan Pecinan', 'title_en': 'The port and Chinatown',
         'panels': [
             _panel('stasiun', 'Atum menjemput di Stasiun Yokohama.', 'Atum meets you at Yokohama Station.',
                    {'atum': 'cheer', 'me': 'idle'},
@@ -34,7 +34,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-174', 'title': 'Pameran dan rapat bisnis', 'title_en': 'Exhibition and business meeting',
+        'unit': 'paw-198', 'title': 'Pameran dan rapat bisnis', 'title_en': 'Exhibition and business meeting',
         'panels': [
             _panel('museum', 'Miko mengagumi gedung pameran seni.', 'Miko admires the art exhibition hall.',
                    {'miko': 'happy', 'me': 'happy'},
@@ -65,7 +65,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-178', 'title': 'Pantai Taman Yamashita', 'title_en': 'Yamashita Park shore',
+        'unit': 'paw-202', 'title': 'Pantai Taman Yamashita', 'title_en': 'Yamashita Park shore',
         'panels': [
             _panel('kantor', 'Ace menunjukkan rencana berbasis rekam jejak.', 'Ace shows a plan built on track record.',
                    {'ace': 'cheer', 'me': 'idle'},
@@ -95,7 +95,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-180', 'title': 'Badai di teluk', 'title_en': 'Storm over the bay',
+        'unit': 'paw-204', 'title': 'Badai di teluk', 'title_en': 'Storm over the bay',
         'panels': [
             _panel('restoran', 'Mochi mencoba kerang merah yang mahal.', 'Mochi tries pricey ark shell.',
                    {'mochi': 'happy', 'me': 'idle'},
@@ -124,7 +124,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-184', 'title': 'Museum dan negosiasi', 'title_en': 'Museum and negotiation',
+        'unit': 'paw-208', 'title': 'Museum dan negosiasi', 'title_en': 'Museum and negotiation',
         'panels': [
             _panel('museum', 'Atum melihat situs purbakala di museum.', 'Atum views historic ruins at the museum.',
                    {'atum': 'happy', 'me': 'idle'},
@@ -154,7 +154,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-186', 'title': 'Jalur kereta ibu kota', 'title_en': 'Capital rail lines',
+        'unit': 'paw-210', 'title': 'Jalur kereta ibu kota', 'title_en': 'Capital rail lines',
         'panels': [
             _panel('stasiun', 'Miko memandang peta jalur kereta teluk.', 'Miko looks at the bay rail map.',
                    {'miko': 'cheer', 'me': 'idle'},
@@ -183,7 +183,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-190', 'title': 'Berita dan penghargaan', 'title_en': 'News and awards',
+        'unit': 'paw-214', 'title': 'Berita dan penghargaan', 'title_en': 'News and awards',
         'panels': [
             _panel('toko', 'Ace membaca kabar tentang majalah kota.', 'Ace reads news about a city magazine.',
                    {'ace': 'happy', 'me': 'idle'},
@@ -212,7 +212,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-192', 'title': 'Menuju Tokyo', 'title_en': 'Bound for Tokyo',
+        'unit': 'paw-216', 'title': 'Menuju Tokyo', 'title_en': 'Bound for Tokyo',
         'panels': [
             _panel('restoran', 'Jamuan perpisahan digelar di Yokohama.', 'A farewell banquet is held in Yokohama.',
                    {'mochi': 'idle', 'me': 'idle'},

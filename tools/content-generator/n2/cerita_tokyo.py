@@ -4,7 +4,7 @@ from n3.cerita_kyoto import _panel
 
 STORIES = [
     {
-        'unit': 'paw-196', 'title': 'Tiba di Shibuya dan Asakusa', 'title_en': 'Arriving in Shibuya and Asakusa',
+        'unit': 'paw-220', 'title': 'Tiba di Shibuya dan Asakusa', 'title_en': 'Arriving in Shibuya and Asakusa',
         'panels': [
             _panel('stasiun', 'Atum menyambut kedatanganmu di Stasiun Tokyo.', 'Atum welcomes your arrival at Tokyo Station.',
                    {'atum': 'cheer', 'me': 'idle'},
@@ -33,7 +33,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-198', 'title': 'Kaligrafi dan Akihabara', 'title_en': 'Calligraphy and Akihabara',
+        'unit': 'paw-222', 'title': 'Kaligrafi dan Akihabara', 'title_en': 'Calligraphy and Akihabara',
         'panels': [
             _panel('museum', 'Miko tekun berlatih kaligrafi memakai tinta dan washi.', 'Miko earnestly practices calligraphy with ink and washi.',
                    {'miko': 'happy', 'me': 'idle'},
@@ -62,7 +62,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-202', 'title': 'Marunouchi dan ruang sidang', 'title_en': 'Marunouchi and the courtroom',
+        'unit': 'paw-226', 'title': 'Marunouchi dan ruang sidang', 'title_en': 'Marunouchi and the courtroom',
         'panels': [
             _panel('kantor', 'Ace memeriksa jadwal proyek kantor di Marunouchi.', 'Ace checks the office project schedule in Marunouchi.',
                    {'ace': 'idle', 'me': 'idle'},
@@ -91,7 +91,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-204', 'title': 'Alam kota dan onsen', 'title_en': 'Urban nature and hot springs',
+        'unit': 'paw-228', 'title': 'Alam kota dan onsen', 'title_en': 'Urban nature and hot springs',
         'panels': [
             _panel('taman', 'Mochi membaca papan aturan pelestarian di Taman Ueno.', 'Mochi reads the conservation notice board in Ueno Park.',
                    {'mochi': 'idle', 'me': 'idle'},
@@ -120,7 +120,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-208', 'title': 'Kampus dan sastra Ginza', 'title_en': 'Campus and Ginza literature',
+        'unit': 'paw-232', 'title': 'Kampus dan sastra Ginza', 'title_en': 'Campus and Ginza literature',
         'panels': [
             _panel('sekolah', 'Di kampus Tokyo, Atum merayakan sukses presentasi riset.', 'At a Tokyo campus, Atum celebrates a research talk.',
                    {'atum': 'cheer', 'me': 'happy'},
@@ -149,7 +149,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-210', 'title': 'Keseharian dan tata krama', 'title_en': 'Daily life and manners',
+        'unit': 'paw-234', 'title': 'Keseharian dan tata krama', 'title_en': 'Daily life and manners',
         'panels': [
             _panel('rumah', 'Hujan turun berhari-hari dan cucian menumpuk di kamar.', 'Rain falls for days and laundry piles up indoors.',
                    {'miko': 'sad', 'me': 'idle'},
@@ -178,7 +178,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-214', 'title': 'Inovasi Odaiba dan tekad', 'title_en': 'Odaiba innovation and resolve',
+        'unit': 'paw-238', 'title': 'Inovasi Odaiba dan tekad', 'title_en': 'Odaiba innovation and resolve',
         'panels': [
             _panel('taman', 'Di tepi Odaiba, Ace membahas pentingnya dasar argumen.', 'By Odaiba bay, Ace discusses reliable grounds for claims.',
                    {'ace': 'idle', 'me': 'idle'},
@@ -207,7 +207,7 @@ STORIES = [
         ],
     },
     {
-        'unit': 'paw-216', 'title': 'Kelulusan di bawah langit bintang', 'title_en': 'Graduation under starry skies',
+        'unit': 'paw-240', 'title': 'Kelulusan di bawah langit bintang', 'title_en': 'Graduation under starry skies',
         'panels': [
             _panel('sekolah', 'Menjelang penutupan kelas, Mochi mengenang semua cobaan.', 'Before classes wrap up, Mochi recalls every ordeal.',
                    {'mochi': 'idle', 'me': 'idle'},

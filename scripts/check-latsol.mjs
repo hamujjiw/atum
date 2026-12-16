@@ -4,7 +4,7 @@
 // kalimat jawabannya kalimat Paw dan kalimat dengan tiap pengecoh bukan kalimat Paw. Mengembalikan daftar galat.
 import { existsSync, readFileSync } from 'node:fs'
 
-const LEVELS = { N5: [1, 48], N4: [49, 96], N3: [97, 168], N2: [169, 216] }
+const LEVELS = { N5: [1, 48], N4: [49, 96], N3: [97, 168], N2: [169, 240] }
 const KINDS = {
   kosakata: ['baca', 'tulis'],
   tatabahasa: ['pilih'],

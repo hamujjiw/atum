@@ -3,7 +3,7 @@
 # memakai kata, pola, dan kanji sampai Paw pemicunya; diperiksa saat build.
 
 CHATS = [
-    ('paw-195', 'toko',
+    ('paw-219', 'toko',
      'Kamu baru tiba di Tokyo. {nama} mengajakmu berjalan-jalan melihat suasana Shibuya.',
      'You just arrived in Tokyo. {nama} takes you out to explore the atmosphere of Shibuya.', [
          ('渋谷は、どうしてにぎやかですか。', '渋谷は先端の町だけのことはあります。',
@@ -27,7 +27,7 @@ CHATS = [
           'Prices at the historic shop are nothing to worry about.',
           ['hodo-no-koto-dewa-nai']),
      ]),
-    ('paw-197', 'museum',
+    ('paw-221', 'museum',
      'Kamu mengunjungi bengkel pengrajin tradisional di Asakusa bersama {nama}.',
      'You visit a traditional artisan workshop in Asakusa with {nama}.', [
          ('浅草の工房は、渋谷とくらべてどうですか。', '静かな工房にひきかえ、渋谷はとてもにぎやかです。',
@@ -51,7 +51,7 @@ CHATS = [
           "The master craftsman's story is genuinely worth hearing.",
           ['ni-taru']),
      ]),
-    ('paw-201', 'kantor',
+    ('paw-225', 'kantor',
      'Kamu mampir ke kawasan perkantoran Shinjuku dan Balai Kota Tokyo bersama {nama}.',
      'You stop by the Shinjuku office district and Tokyo Metropolitan Government with {nama}.', [
          ('丸の内の仕事は、いつ終わる予定ですか。', '計画のうえでは、丸の内の仕事はあした終わります。',
@@ -75,7 +75,7 @@ CHATS = [
           'Speaking in terms of location, Tokyo City Hall is convenient and near Shinjuku Station.',
           ['kara-iu-to']),
      ]),
-    ('paw-203', 'taman',
+    ('paw-227', 'taman',
      'Kamu berjalan santai di Taman Ueno sambil membahas alam dan aturan kota bersama {nama}.',
      'You stroll through Ueno Park while discussing nature and city rules with {nama}.', [
          ('上野や東京は、どの季節に観光客が多いですか。', '一年をつうじて、東京は観光客が多いです。',
@@ -99,7 +99,7 @@ CHATS = [
           'Depending on preservation policy, the future of nature changes greatly.',
           ['shidai-de']),
      ]),
-    ('paw-207', 'toko',
+    ('paw-231', 'toko',
      'Kamu mampir ke toko buku dan galeri sastra di Ginza bersama {nama}.',
      'You drop by a bookstore and literary gallery in Ginza with {nama}.', [
          ('大学の講義が難しいと、内容が分かりませんか。', 'いいえ。講義が難しいからといって、分からないというわけではありません。',
@@ -123,7 +123,7 @@ CHATS = [
           'After reading the published tale, he looked delighted.',
           ['ge']),
      ]),
-    ('paw-209', 'toko',
+    ('paw-233', 'toko',
      'Kamu berbelanja perangkat rumah di Akihabara sambil membahas keseharian dan ketertiban bersama {nama}.',
      'You shop for home devices in Akihabara while chatting about daily life and civic order with {nama}.', [
          ('古い部屋はほこりが多いですが、掃除はどうしますか。', 'ほこりまみれの部屋の汚れを雑巾で拭き取るつもりです。',
@@ -147,7 +147,7 @@ CHATS = [
           'The notice states that dumping trash in the park is strictly forbidden.',
           ['bekarazu']),
      ]),
-    ('paw-213', 'taman',
+    ('paw-237', 'taman',
      'Kamu melihat arsitektur modern di Odaiba sambil bertukar pendapat bersama {nama}.',
      'You admire modern architecture in Odaiba while exchanging viewpoints with {nama}.', [
          ('高い建築や商品は、いつも本物ですか。', 'いいえ。高いものがいつも本物だともかぎりません。',
@@ -171,7 +171,7 @@ CHATS = [
           'Even if we rush rebuilding, fine architecture will not happen.',
           ['tokoro-de']),
      ]),
-    ('paw-215', 'stasiun',
+    ('paw-239', 'stasiun',
      'Hari-hari puncakmu di Tokyo. Dari Stasiun Tokyo kamu dan {nama} memandang Skytree menjelang kelulusan.',
      'Your capstone days in Tokyo. From Tokyo Station you and {nama} look toward Skytree ahead of graduation.', [
          ('東京での勉強は、どうすれば成功しますか。', '忍耐することなしに、大きな成功はできません。',
