@@ -6,11 +6,17 @@ Memeriksa spesifikasi, lalu menulis <out>/paw-NN.html. PDF dibuat render.mjs dar
 import importlib
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'paw'))
+
+
+def _paw_number(name):
+    m = re.search(r'(\d+)$', name)
+    return int(m.group(1)) if m else 0
 
 
 def main(args):
@@ -27,7 +33,10 @@ def main(args):
     only_check = '--check' in args
     names = [a for a in args if not a.startswith('--')]
     if not names:
-        names = sorted(f[:-3].replace('paw', 'paw-') for f in os.listdir(os.path.join(HERE, 'paw')) if f.endswith('.py'))
+        names = sorted(
+            (f[:-3].replace('paw', 'paw-') for f in os.listdir(os.path.join(HERE, 'paw')) if re.fullmatch(r'paw\d+\.py', f)),
+            key=_paw_number,
+        )
     failed = False
     manifests = []
     for name in names:

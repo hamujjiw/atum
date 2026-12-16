@@ -1,0 +1,98 @@
+from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
+
+BOOK = Book(
+    'paw-143',
+    series='Kyoto · Tahap 12 · Pamit dari Kyoto',
+    goals=[
+        'menyatakan pemicu atau awal mula sebuah perubahan memakai Nをきっかけに',
+        'menyatakan pertentangan lembut ("meskipun ..., tapi ...") dengan 〜ものの',
+        'mengenal kosakata awal mula, kunjungan, perjalanan, dan cita-cita',
+        'membaca dan menulis 5 kanji N3: 訪 途 平 和 成',
+    ],
+    warmup=[
+        fill('旅館につきしだいれんらくします', 'しだい', lead='Lengkapi:', hint='begitu tiba'),
+        fill('皆で助け合うことが大切です', '合う', lead='Lengkapi:', hint='saling'),
+        fill('仕事がおわりしだい帰ります', 'おわり', lead='Lengkapi:', hint='selesai'),
+    ],
+    vocab=[
+        ('Pemicu dan cita-cita', ['kikkake', 'tazuneru', 'tochuu', 'shourai-yume']),
+        ('Kontras (〜ものの)', ['kimeta-mono', 'naratta-mono']),
+    ],
+    trace=['kikkake', 'tochuu'],
+    spell=['tazuneru', 'shourai-yume'],
+    patterns=[
+        Pattern(
+            'wo-kikkake-ni',
+            'Nをきっかけに: berawal dari / dipicu oleh N',
+            'N / V(biasa)こと + をきっかけに + perubahan besar',
+            examples=['留学をきっかけににほんが好きになりました', 'アルバイトをきっかけに将来の夢が出来ました'],
+            body='Gunakan *Nをきっかけに* untuk menunjuk satu peristiwa titik balik yang mengawali perubahan penting, minat baru, atau hubungan ("berawal dari kerja sambilan, saya punya cita-cita masa depan").',
+            tips=[
+                'Jika pemicunya berupa kata kerja, ubah menjadi kata benda dengan こと dulu: 会ったことをきっかけに.',
+            ],
+            exercise=[
+                fill('留学をきっかけににほんが好きになりました', 'をきっかけに', hint='berawal dari'),
+                order('アルバイトをきっかけに将来の夢が出来ました', ['アルバイトを', 'きっかけに', '将来の夢が', '出来ました']),
+                write('Tulis: "Berawal dari mengunjungi kakek, saya datang ke Kyoto."', '祖父を訪ねることをきっかけに京都に来ました'),
+            ],
+        ),
+        Pattern(
+            'monono',
+            '〜ものの: meskipun sudah ..., tapi ...',
+            'bentuk biasa (N / なA + である) + ものの + kenyataan berlawanan',
+            examples=['帰るときめたもののさびしいです', '京ことばをならったものの分からないことが多いです'],
+            body='Pola *〜ものの* adalah penghubung agak rapi yang mengakui fakta di depan lalu memunculkan perasaan atau hasil yang belum sesuai harapan di belakang ("meski sudah belajar dialek Kyoto, masih banyak yang belum paham").',
+            tips=[
+                'ものの bernuansa lebih tenang dan tertulis dibanding penghubung が atau のに, dan sering diikuti bentuk lampau atau keadaan nyata di depan (きめたものの, ならったものの).',
+            ],
+            exercise=[
+                fill('帰るときめたもののさびしいです', 'ものの', hint='meskipun sudah'),
+                order('京ことばをならったものの分からないことが多いです', ['京ことばを', 'ならったものの', '分からないことが', '多いです']),
+                write('Tulis: "Meski tidak percaya diri, saya akan berusaha."', 'じしんはないもののがんばります'),
+            ],
+        ),
+    ],
+    kanji_words={
+        '訪': [('訪ねる', 'たずねる', 'berkunjung')],
+        '途': [('途中', 'とちゅう', 'di tengah jalan')],
+        '平': [('平和公園', 'へいわこうえん', 'Taman Perdamaian')],
+        '和': [('平和公園', 'へいわこうえん', 'Taman Perdamaian')],
+        '成': [('成こう', 'せいこう', 'keberhasilan')],
+    },
+    dialog={
+        'title': 'Mengenang awal mula datang ke Kyoto',
+        'intro': 'Sambil minum teh bersama menjelang akhir masa tinggal di Kyoto, Rina dan Yuki mengenang titik awal perjalanan mereka.',
+        'lines': [
+            ('Rina', '留学をきっかけににほんが好きになりました'),
+            ('Yuki', 'アルバイトをきっかけに将来の夢が出来ました'),
+            ('Rina', '帰る途中で会ったことをきっかけに友達になりました'),
+            ('Rina', '帰るときめたもののさびしいです'),
+            ('Yuki', '京ことばをならったものの分からないことが多いです'),
+        ],
+        'questions': [
+            ask('Apa yang menjadi pemicu Yuki menemukan cita-cita masa depannya?', 'Kerja sambilan (アルバイトをきっかけに).'),
+            ask('Bagaimana perasaan Rina meski ia sudah memutuskan untuk pergi?', 'Ia merasa sedih / kesepian (さびしいです).'),
+        ],
+    },
+    culture=[
+        (
+            'Pertemuan kecil (きっかけ) di perjalanan Jepang',
+            'Dalam kehidupan mahasiswa dan perantau di Kyoto, hal-hal sederhana seperti bekerja paruh waktu atau menyapa orang di perjalanan pulang (帰る途中) sering menjadi きっかけ persahabatan jangka panjang.',
+        ),
+        (
+            'Musim perpisahan dan awal baru di bulan Maret–April',
+            'Di Jepang, tahun ajaran dan masa kerja baru dimulai bulan April. Menjelang akhir Maret, banyak mahasiswa dan pekerja mengalami perasaan campuran—bangga melangkah maju, namun tetap さびしい meninggalkan kota tempat mereka belajar.',
+        ),
+    ],
+    final=[
+        read('アルバイトをきっかけに将来の夢が出来ました'),
+        read('帰るときめたもののさびしいです'),
+        write('Tulis: "Berawal dari kuliah di luar negeri, saya jadi suka Jepang."', '留学をきっかけににほんが好きになりました'),
+        kanji_write(('たずねる', '訪ねる'), ('とちゅう', '途中'), ('へいわこうえん', '平和公園'), ('へいわこうえん', '平和公園')),
+    ],
+    can=[
+        'menyatakan titik awal sebuah perubahan memakai Nをきっかけに',
+        'mengungkapkan pertentangan halus memakai 〜ものの',
+        'membaca dan menulis kanji 訪 途 平 和 成',
+    ],
+)

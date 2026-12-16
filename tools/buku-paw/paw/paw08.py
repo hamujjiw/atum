@@ -1,103 +1,134 @@
-from bukukit import Book, Pattern, ask, fill, order, read, write
+from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-08',
-    series='Fukuoka · Tahap 4 · Kesan dan sekitar',
+    series='Fukuoka · Tahap 4 · Makan dan rasa',
     goals=[
-        'menyebut keberadaan benda mati dan ruangan dengan あります',
-        'menyebut keberadaan orang dan hewan dengan います',
-        'bertanya "apakah ada ...?" dengan ありますか dan いますか',
-        'menyebut fasilitas yang ada di kamar atau rumah',
+        'menjelaskan rasa dan ciri benda dengan kata sifat い dan な',
+        'bertanya "seperti apa?" memakai どんなNですか',
+        'menyorot bagian unggul suatu tempat dengan pola NはNがAです',
+        'membaca dan menulis 3 kanji: 大 小 高',
     ],
     warmup=[
-        fill('そのかばんはじょうぶです', 'じょうぶ', lead='Lengkapi:', hint='kuat'),
-        fill('そのみせはどんなみせですか', 'どんな', lead='Lengkapi:', hint='seperti apa'),
-        fill('このみせはラーメンがおいしいです', 'が', lead='Isi partikel:', hint='ramennya enak'),
+        fill('魚を食べます', 'を', lead='Isi partikel:', hint='makan ikan'),
+        fill('お茶を飲みます', '飲みます', lead='Lengkapi:', hint='minum'),
+        write('Tulis: "Saya makan daging."', '肉を食べます'),
     ],
     vocab=[
-        ('Ada (benda dan makhluk)', ['be-thing', 'aru-masu', 'be-alive', 'iru-masu']),
-        ('Bagian rumah', ['house', 'apartment', 'room', 'kitchen', 'bath', 'toilet', 'entrance', 'garden', 'window', 'door', 'stairs']),
-        ('Perabot kamar', ['bed', 'table', 'tv', 'fridge']),
-        ('Orang dan hewan', ['boy', 'girl', 'cat', 'dog', 'bird']),
+        ('Rasa dan suhu', ['delicious', 'bad-taste', 'sweet', 'spicy', 'hot', 'cold']),
+        ('Ukuran, harga, dan kondisi', ['big', 'small', 'expensive', 'cheap', 'new', 'old', 'good', 'bad']),
+        ('Kata sifat な dan tanya', ['pretty', 'quiet', 'lively', 'convenient', 'healthy', 'sturdy', 'same', 'what-kind']),
     ],
-    trace=['room', 'house', 'cat'],
-    trace_extra={'room': 1},
-    spell=['window', 'garden', 'dog', 'bird'],
+    trace=['delicious', 'quiet'],
+    spell=['spicy', 'cheap', 'new', 'convenient'],
     patterns=[
         Pattern(
-            'aru',
-            'Nがあります: ada (benda mati, perabot, ruangan)',
-            'benda / ruangan + が + あります',
-            examples=['テレビがあります', 'ベッドがあります', 'おふろがありますか', 'はい、あります', 'このへやはまどがあります'],
-            body='Bahasa Indonesia memakai satu kata "ada" untuk semua hal. Bahasa Jepang membedakannya: untuk *benda mati, '
-                 'perabot, dan ruangan*, selalu pakai *あります* (dari *ある*), didahului partikel *が*.',
+            'i-adj',
+            'いAです: kata sifat berakhiran い',
+            'benda + は + kata sifat い + です',
+            examples=['ラーメンはおいしいです', 'カレーはからいです', 'このペンは安いです'],
+            body='Kata sifat *い* selalu berakhiran bunyi い seperti *おいしい*, *からい*, *大きい*, *安い*. Untuk '
+                 'membuat kalimat sopan, cukup tambahkan *です* langsung di belakangnya.',
             tips=[
-                'Jangan memakai います untuk benda mati atau ruangan: ✗{テレビがいます} → テレビがあります.',
-                'Untuk bertanya keberadaan, cukup tambahkan か: トイレがありますか.',
+                'Hati-hati: きれい berakhiran い secara bunyi, tapi termasuk kata sifat な (bukan kata sifat い).',
             ],
             exercise=[
-                fill('テレビがあります', 'が', hint='partikel keberadaan'),
-                fill('おふろがありますか', 'ありますか', hint='apakah ada'),
-                order('このへやはまどがあります', ['このへや', 'は', 'まど', 'が', 'あります']),
-                write('Tulis: "Rumahku ada tamannya."', 'わたしのいえはにわがあります'),
+                fill('ラーメンはおいしいです', 'おいしい', hint='enak'),
+                order('このペンは安いです', ['このペン', 'は', '安い', 'です']),
+                write('Tulis: "Roti ini tidak enak."', 'このパンはまずいです'),
             ],
         ),
         Pattern(
-            'iru',
-            'Nがいます: ada (orang dan hewan)',
-            'orang / hewan + が + います',
-            examples=['ねこがいます', 'いぬがいます', 'おとこのこがいます', 'いぬがいますか', 'はい、います'],
-            body='Untuk *orang dan hewan* (makhluk hidup yang bergerak sendiri), pakai *います* (dari *いる*). Partikelnya '
-                 'tetap sama, yaitu *が*.',
+            'na-adj',
+            'なAです: kata sifat な di akhir kalimat',
+            'benda / tempat + は + kata sifat な + です',
+            examples=['きょうしつは静かです', 'この店はにぎやかです', 'そのかばんはじょうぶです'],
+            body='Kata sifat *な* (seperti *静か*, *にぎやか*, *便利*, *きれい*, *元気*) tidak memakai な saat '
+                 'berada di akhir kalimat sebelum *です*. Jadi cukup *静かです*, langsung menempel ke です.',
             tips=[
-                'Kucing dan anjing adalah makhluk hidup, jadi pakai います, bukan ✗{ねこがあります}.',
+                'Jangan selipkan な sebelum です: ✗{静かなです} → 静かです.',
             ],
             exercise=[
-                fill('ねこがいます', 'います', hint='ada (makhluk hidup)'),
-                fill('おんなのこがいます', 'おんなのこ', hint='anak perempuan'),
-                order('とりがいます', ['とり', 'が', 'います']),
-                write('Tulis: "Apakah ada kucing?"', 'ねこがいますか'),
+                fill('きょうしつは静かです', '静か', hint='tenang'),
+                order('そのかばんはじょうぶです', ['そのかばん', 'は', 'じょうぶ', 'です']),
+                write('Tulis: "Supermarketnya praktis."', 'スーパーは便利です'),
+            ],
+        ),
+        Pattern(
+            'donna',
+            'どんなNですか: "N seperti apa?"',
+            'topik + は + どんな + benda + ですか',
+            examples=['その店はどんな店ですか', 'にぎやかです', 'インドネシア料理はどんな料理ですか'],
+            body='Pakai *どんな* tepat di depan kata benda untuk menanyakan ciri atau sifatnya ("toko seperti apa?", '
+                 '"masakan seperti apa?"). Jawabannya cukup kata sifat + *です*.',
+            tips=[
+                'どんな selalu diikuti kata benda: どんな店ですか, bukan ✗{どんなですか}.',
+            ],
+            exercise=[
+                fill('その店はどんな店ですか', 'どんな', hint='seperti apa'),
+                fill('インドネシア料理はどんな料理ですか', 'どんな', hint='seperti apa'),
+            ],
+        ),
+        Pattern(
+            'part',
+            'NはNがAです: menyorot ciri khusus suatu tempat',
+            'tempat / topik + は + bagian + が + sifat + です',
+            examples=['この店はラーメンがおいしいです', 'スーパーはくだものが安いです'],
+            body='Saat mau memuji atau menilai *salah satu bagian* dari suatu tempat, taruh tempatnya di *は* dan hal yang '
+                 'dinilai di *が*. Misalnya *この店はラーメンがおいしいです* ("Ramen di toko ini enak").',
+            tips=[
+                'Jangan pakai は dua kali: bagian yang dinilai memakai が, bukan ✗{この店はラーメンはおいしいです}.',
+            ],
+            exercise=[
+                fill('この店はラーメンがおいしいです', 'が', hint='partikel bagian yang disorot'),
+                fill('スーパーはくだものが安いです', '安い', hint='murah'),
             ],
         ),
     ],
-    kanji_words={},
+    kanji_words={
+        '大': [('大きい', 'おおきい', 'besar')],
+        '小': [('小さい', 'ちいさい', 'kecil')],
+        '高': [('高い', 'たかい', 'mahal / tinggi')],
+    },
     dialog={
-        'title': 'Melihat kamar baru',
-        'intro': 'Rina baru pindah ke kamar sewa di Fukuoka dan menceritakan isinya ke Tanaka.',
+        'title': 'Membahas tempat makan',
+        'intro': 'Tanaka penasaran dengan toko ramen dan masakan Indonesia yang diceritakan Rina.',
         'lines': [
-            ('Tanaka', 'おふろがありますか'),
-            ('Rina', 'はい、あります'),
-            ('Rina', 'このへやはまどがあります'),
-            ('Tanaka', 'ねこがいますか'),
-            ('Rina', 'はい、います'),
+            ('Tanaka', 'その店はどんな店ですか'),
+            ('Rina', 'にぎやかです'),
+            ('Rina', 'この店はラーメンがおいしいです'),
+            ('Tanaka', 'インドネシア料理はどんな料理ですか'),
+            ('Rina', 'からいです'),
+            ('Tanaka', 'スーパーはくだものが安いです'),
         ],
         'questions': [
-            ask('Fasilitas apa saja yang ada di tempat tinggal Rina?', 'Kamar mandi (おふろ) dan jendela (まど).'),
-            ask('Kenapa untuk おふろ memakai あります sedangkan untuk ねこ memakai います?', 'おふろ adalah benda/ruangan (あります), sedangkan ねこ adalah hewan (います).'),
+            ask('Bagaimana suasana toko yang dibahas Rina?', 'Ramai (にぎやかです).'),
+            ask('Apa yang enak di toko itu?', 'Ramennya (ラーメンがおいしいです).'),
+            ask('Bagaimana rasa masakan Indonesia menurut Rina?', 'Pedas (からいです).'),
         ],
     },
     culture=[
         (
-            'Melepas sepatu di げんかん',
-            'Setiap rumah dan apartemen di Jepang punya げんかん (area masuk) yang lantainya sedikit lebih rendah. Sepatu '
-            'selalu dilepas di sini sebelum melangkah masuk ke lantai utama.',
+            'Ungkapan sopan soal rasa',
+            'Di Jepang, kata まずい ("tidak enak") terasa sangat tajam bila diucapkan keras-keras di restoran. Dalam '
+            'obrolan nyata, orang biasanya cukup memuji hal yang disukai atau berbicara dengan lembut.',
         ),
         (
-            'Kamar mandi dan toilet terpisah',
-            'Di banyak rumah Jepang, おふろ (kamar mandi untuk mandi dan berendam) dipisah ruangannya dari トイレ (toilet), '
-            'jadi lebih nyaman dipakai bergantian oleh penghuni rumah.',
+            'きれい berarti cantik sekaligus bersih',
+            'Satu kata きれい bisa berarti "cantik" untuk piring atau pemandangan, dan juga "bersih/rapi" untuk kamar atau '
+            'ruang kelas.',
         ),
     ],
     final=[
-        read('れいぞうこがあります'),
-        read('おとこのこがいます'),
-        write('Tulis: "Apakah ada toilet?"', 'トイレがありますか'),
-        write('Tulis: "Ada anjing."', 'いぬがいます'),
+        read('このパンはまずいです'),
+        read('このじしょはどんなじしょですか'),
+        write('Tulis: "Roti di toserba mahal."', 'デパートはパンが高いです'),
+        kanji_write(('おおきい', '大きい'), ('ちいさい', '小さい'), ('たかい', '高い')),
     ],
     can=[
-        'membedakan あります untuk benda/ruangan dan います untuk orang/hewan',
-        'menyebut dan menanyakan fasilitas rumah dalam bahasa Jepang',
-        'membuat kalimat Nがあります dan Nがいます dengan partikel が yang tepat',
+        'menjelaskan rasa dan ciri benda dengan kata sifat い dan な',
+        'bertanya sifat suatu hal dengan どんなNですか',
+        'memakai pola NはNがAです untuk menyorot bagian tertentu',
+        'membaca dan menulis kanji 大 小 高',
     ],
-    minutes=35,
 )

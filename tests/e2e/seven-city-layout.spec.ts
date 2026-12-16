@@ -98,10 +98,11 @@ test('pengguna biasa: kota N3 terbuka di semua layar yang dirapikan sejak N3 ril
   await page.setViewportSize({ width: 375, height: 660 })
   await seedAllCities(page, false)
 
-  // Buku Paw: hanya Paw yang PDF-nya siap (Fukuoka), jadi belum ada pemilih N3 atau Osaka.
+  // Buku Paw: seluruh 7 kota (N5, N4, N3) kini PDF-nya siap, sehingga pengguna biasa melihat pemilih N3 dan Osaka.
   await page.goto('/buku-paw')
-  await expect(page.getByRole('radio', { name: 'N3', exact: true })).toHaveCount(0)
-  await expect(page.getByRole('radio', { name: 'Osaka', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('radio', { name: 'N3', exact: true })).toBeVisible()
+  await page.getByRole('radio', { name: 'N3', exact: true }).click()
+  await expect(page.getByRole('radio', { name: 'Osaka', exact: true })).toBeVisible()
 
   // Pilih Kota: tab N3 berisi papan stasiun Osaka, bukan kartu Segera hadir.
   await page.goto('/kota')
