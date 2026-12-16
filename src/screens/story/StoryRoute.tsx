@@ -161,21 +161,32 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
           <section key={index} className={styles.panel} aria-label={t.story.panel(index + 1)}>
             <img className={styles.scene} src={sceneUrl(panel.scene)} alt="" />
             <div className={styles.cats} data-count={panel.cats.length}>
-              {panel.cats.map((entry) => (
-                <div key={entry.who} className={styles.cat}>
-                  {entry.who === 'me' ? (
-                    <Cat mood={entry.mood} size="100%" label={myName} />
-                  ) : (
-                    <Cat
-                      mascot={entry.who}
-                      mood={entry.mood}
-                      outfit={isWearable(entry.outfit) ? entry.outfit : undefined}
-                      size="100%"
-                      label={t.mascots[entry.who].name}
-                    />
-                  )}
-                </div>
-              ))}
+              {panel.cats.map((entry, entryIndex) => {
+                const facing =
+                  panel.cats.length >= 2
+                    ? entryIndex === 0
+                      ? 'right'
+                      : entryIndex === panel.cats.length - 1
+                        ? 'left'
+                        : 'front'
+                    : 'front'
+                return (
+                  <div key={entry.who} className={styles.cat}>
+                    {entry.who === 'me' ? (
+                      <Cat mood={entry.mood} facing={facing} size="100%" label={myName} />
+                    ) : (
+                      <Cat
+                        mascot={entry.who}
+                        mood={entry.mood}
+                        facing={facing}
+                        outfit={isWearable(entry.outfit) ? entry.outfit : undefined}
+                        size="100%"
+                        label={t.mascots[entry.who].name}
+                      />
+                    )}
+                  </div>
+                )
+              })}
             </div>
           </section>
           <p className={styles.caption}>{panel.caption}</p>

@@ -56,6 +56,7 @@ export function LessonCelebration({
           <div className={styles.mascot} data-cat-greeting>
             <Cat
               mood={perfect && accuracy >= 1 ? 'cheer' : 'happy'}
+              expression={perfect && accuracy >= 1 ? 'starry' : 'happy'}
               talking={phase === 'greet'}
               size="100%"
               label=""

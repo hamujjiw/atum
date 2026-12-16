@@ -1800,9 +1800,73 @@
   }
 }
 
+/* Mesin 2D anime murni (CatRig2D): terisolasi dari aturan gerak rig lama,
+   hanya memakai animasi reaksi satu kali (answer-hop/tilt/celebrate) dan gerak bicara. */
+.rig2d {
+  display: block;
+  line-height: 0;
+}
+
+.rig2d :global(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.rig2d :global(.whole) {
+  transform-box: view-box;
+  transform-origin: 120px 220px;
+}
+
+.rig[data-facing='left'] > svg {
+  transform: scaleX(-1);
+}
+
+.rig2d :global(.head) {
+  transform-box: view-box;
+  transform-origin: 120px 158px;
+}
+
+.rig2d:not([data-talking]) :global(.face-happy.mouth),
+.rig2d[data-reaction] :global(.face-happy.mouth) {
+  display: none;
+}
+
+.rig2d[data-talking]:not([data-reaction]) :global(.face-idle.mouth) {
+  animation: talk-shut 0.32s steps(1, end) infinite;
+}
+
+.rig2d[data-talking]:not([data-reaction]) :global(.face-happy.mouth) {
+  animation: talk-open 0.32s steps(1, end) infinite;
+}
+
+.rig2d[data-reaction='correct'] :global(.whole) {
+  animation: answer-hop var(--duration-cat-answer) ease-in-out both;
+}
+
+.rig2d[data-reaction='wrong'] :global(.head) {
+  transform: rotate(5deg);
+  animation: answer-tilt var(--duration-cat-answer) ease-in-out both;
+}
+
+.rig2d[data-reaction='combo'] :global(.whole) {
+  animation: answer-celebrate var(--duration-cat-combo) ease-in-out both;
+}
+
+.rig2d[data-still] :global(*) {
+  animation: none !important;
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .rig :global(*) {
+  .rig :global(*),
+  .rig2d :global(*) {
     animation: none !important;
     transition: none !important;
+  }
+
+  .rig2d :global(.face-happy.mouth) {
+    display: none;
   }
 }
