@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { Segmented } from '@/components/app/Segmented'
+import { CitySignPicker } from '@/components/app/CitySignPicker'
 import { ExamMode } from '@/components/exam/ExamMode'
 import { Button, Icon, IconButton } from '@/components/ui'
 import { citiesOf } from '@/domain/city'
@@ -35,6 +35,8 @@ const LEVELS = HOME_LEVELS.flatMap((level) => {
 const pawTitle = (pawId: string) =>
   allMapPaws.find((paw) => paw.id === pawId)?.title?.[localeService.locale] ?? t.paw01.title
 const cityName = (city: string) => citiesOf(course).find((entry) => entry.id === city)?.name ?? city
+const cityKanji = (city: string) =>
+  citiesOf(course).find((entry) => entry.id === city)?.kanji ?? cityName(city)
 
 type Verdicts = ReturnType<typeof homeVerdicts>
 
@@ -215,10 +217,14 @@ export function HomeCheckRoute() {
       <main className={styles.main}>
         <h1 className={cx(styles.title, styles.pickTitle)}>{t.homeCheck.pickTitle}</h1>
         {cities.length > 1 && city && (
-          <Segmented<PawMapCity>
+          <CitySignPicker<PawMapCity>
             label={t.homeCheck.cityLabel}
             value={city}
-            options={cities.map((value) => ({ value, label: cityName(value) }))}
+            options={cities.map((value) => ({
+              value,
+              label: cityName(value),
+              kanji: cityKanji(value),
+            }))}
             onChange={setChosenCity}
           />
         )}
