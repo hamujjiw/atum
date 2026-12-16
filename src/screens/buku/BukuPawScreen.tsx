@@ -12,7 +12,7 @@ import {
   readDownloadedBukuPaws,
   watermarkText,
 } from '@/domain/bukuPaw'
-import { citiesOf } from '@/domain/city'
+import { citiesOf, isUpcomingLevel } from '@/domain/city'
 import { nextIncompletePawId, type PawMapCity } from '@/domain/pawMap'
 import { useAdmin, useHomeLearningOpen } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
@@ -37,19 +37,21 @@ export function BukuPawScreen() {
   const admin = useAdmin()
   const homeOpen = useHomeLearningOpen()
   const signedIn = auth.status === 'linked'
+  const courseCities = useMemo(() => citiesOf(course), [])
+  const levelOf = (id: string) => courseCities.find((entry) => entry.id === id)?.jlptLevel ?? ''
   // Pengguna biasa hanya melihat Buku Paw yang sudah tersedia; admin tetap melihat semua beserta tanda Segera.
   const allGroups = useMemo(
     () =>
       bukuPawGroups(course, admin)
+        .filter((group) => !isUpcomingLevel(levelOf(group.cityId)))
         .map((group) => ({
           ...group,
           paws: admin ? group.paws : group.paws.filter((paw) => paw.ready),
         }))
         .filter((group) => group.paws.length > 0),
-    [admin],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [admin, courseCities],
   )
-  const courseCities = useMemo(() => citiesOf(course), [])
-  const levelOf = (id: string) => courseCities.find((entry) => entry.id === id)?.jlptLevel ?? ''
   const cities = useMemo(
     () =>
       [...new Map(allGroups.map((group) => [group.cityId, group.cityName])).entries()].map(

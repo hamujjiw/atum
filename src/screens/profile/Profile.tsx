@@ -23,6 +23,7 @@ import {
   learningCounts,
   levelReadinessOf,
 } from '@/domain/journey'
+import { simulationReleased } from '@/domain/examMode'
 import { levelExamOf } from '@/domain/levelExam'
 import { paw01, pawEvidence } from '@/domain/paw01'
 import { paw02 } from '@/domain/paw02'
@@ -190,7 +191,12 @@ export function Profile() {
     const earnedAt = user?.badges[id]
     return earnedAt !== undefined && stats.now - earnedAt < FRESH_BADGE_MS
   }
-  const badges = [...earned, ...BADGE_IDS.filter((id) => !earned.includes(id))]
+  const badges = [
+    ...earned,
+    ...BADGE_IDS.filter(
+      (id) => !earned.includes(id) && (id !== 'lulus-simulasi-n2' || simulationReleased('N2')),
+    ),
+  ]
   const week = calendar.slice(-7)
 
   return (

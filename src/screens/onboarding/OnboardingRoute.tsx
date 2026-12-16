@@ -2,7 +2,7 @@ import { Fragment, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { Button, Card, Cat, ChoiceButton, Icon, Jp } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
-import { citiesOf, HIDDEN_CITIES } from '@/domain/city'
+import { citiesOf, HIDDEN_CITIES, isUpcomingLevel } from '@/domain/city'
 import { BEGINNER_PAW_PATH } from '@/domain/kanaGate'
 import type { CityMeta } from '@/domain/content'
 import { useAdmin } from '@/hooks/useAdmin'
@@ -16,7 +16,7 @@ import styles from './Onboarding.module.css'
 const cities = citiesOf(course)
 const routeCities = cities.filter(({ id }) => !HIDDEN_CITIES.includes(id))
 const levels = ['N5', 'N4'] as const
-const routeLevels = ['N5', 'N4', 'N3', 'N2', 'N1'] as const
+const routeLevels = ['N5', 'N4', 'N3', 'N2'] as const
 
 function CityName({ city }: { city: CityMeta }) {
   return (
@@ -28,7 +28,9 @@ function CityName({ city }: { city: CityMeta }) {
 
 export function OnboardingRoute() {
   const admin = useAdmin()
-  const visibleCities = admin ? cities : routeCities
+  const visibleCities = (admin ? cities : routeCities).filter(
+    (city) => !isUpcomingLevel(city.jlptLevel ?? ''),
+  )
   const activeLevels = routeLevels
     .map((level) => ({ level, stops: visibleCities.filter((city) => city.jlptLevel === level) }))
     .filter(({ stops }) => stops.length > 0)

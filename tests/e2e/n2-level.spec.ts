@@ -20,8 +20,8 @@ const dictionary: Record<string, Item> = Object.fromEntries(
   (itemsJson as unknown as Item[]).map((item) => [item.id, item]),
 )
 
-test('domain: Simulasi N2 dan kesiapan N2 memakai 48 Paw (Yokohama & Tokyo) dan terbuka penuh', () => {
-  expect(HIDDEN_CITIES).toEqual([])
+test('domain: N2 tersembunyi sementara selama ekspansi 4 kota namun materi & kesiapan internal tetap utuh', () => {
+  expect(HIDDEN_CITIES).toEqual(['yokohama', 'tokyo'])
   expect(SIMULATIONS.N2).toEqual({
     first: 169,
     last: 216,
@@ -29,11 +29,11 @@ test('domain: Simulasi N2 dan kesiapan N2 memakai 48 Paw (Yokohama & Tokyo) dan 
     badge: 'lulus-simulasi-n2',
     path: 'simulasi-n2',
   })
-  expect(simulationReleased('N2')).toBe(true)
+  expect(simulationReleased('N2')).toBe(false)
 
   const progress = emptyProgress()
   const pawProg = simulationPawProgress(progress, 'N2')
-  expect(pawProg).toEqual({ done: 0, total: 48, released: true, unlocked: false })
+  expect(pawProg).toEqual({ done: 0, total: 48, released: false, unlocked: false })
 
   const n2Paws = [...pawsOfCity('yokohama'), ...pawsOfCity('tokyo')]
   expect(n2Paws).toHaveLength(48)
@@ -67,7 +67,10 @@ test('domain: Simulasi N2 dan kesiapan N2 memakai 48 Paw (Yokohama & Tokyo) dan 
   }
   expect(n2KanjiCount).toBe(240)
 
-  const full = levelReadinessOf('N2', progress, srs, dictionary)
+  // Pengguna biasa tidak menghitung kota tersembunyi; mode admin (`includeHidden = true`) memverifikasi data N2 utuh.
+  const hidden = levelReadinessOf('N2', progress, srs, dictionary, undefined, false)
+  expect(hidden.pawsTotal).toBe(0)
+  const full = levelReadinessOf('N2', progress, srs, dictionary, undefined, true)
   expect(full.pawsDone).toBe(48)
   expect(full.pawsTotal).toBe(48)
   expect(full.memoryDone).toBe(full.memoryTotal)
@@ -76,38 +79,26 @@ test('domain: Simulasi N2 dan kesiapan N2 memakai 48 Paw (Yokohama & Tokyo) dan 
   expect(full.percent).toBe(96)
 })
 
-test('pengguna biasa melihat Yokohama, Tokyo, Simulasi N2, contoh soal N2, dan Latsol N2', async ({
+test('pengguna biasa tidak dapat mengakses rute langsung Simulasi N2, Latsol N2, tiket, atau Paw N2', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 660 })
   await seedAccount(page, accountState('new'))
 
-  // 1. Pilih Kota: tab N2 menampilkan papan stasiun Yokohama & Tokyo.
-  await page.goto('/kota')
-  await page.getByRole('radio', { name: 'N2', exact: true }).click()
-  await expect(page.getByRole('button', { name: /Papan stasiun Yokohama/ })).toBeVisible()
-  await expect(page.getByRole('button', { name: /Papan stasiun Tokyo/ })).toBeVisible()
-  await expectNoHorizontalScroll(page)
+  await page.goto('/ujian/simulasi-n2')
+  await expect(page).toHaveURL(/\/ujian\/jlpt$/)
 
-  // 2. JLPT -> N2: Simulasi N2 (0 / 48) dan Contoh soal N2 dapat dibuka.
-  await page.goto('/ujian/jlpt')
-  await page.getByRole('radio', { name: 'N2', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Simulasi N2' })).toBeVisible()
-  await expect(page.getByText('Selesaikan Paw N2 dulu · 0 / 48')).toBeVisible()
-  await expectNoHorizontalScroll(page)
-  await page.getByRole('button', { name: 'Coba contoh soal', exact: true }).click()
-  await expect(page).toHaveURL(/\/ujian\/contoh-n2$/)
-  await expectNoHorizontalScroll(page)
+  await page.goto('/ujian/contoh-n2')
+  await expect(page).toHaveURL(/\/ujian\/jlpt$/)
 
-  // 3. Ulangan -> Ujian -> Latihan soal JLPT N2: keempat jenis soal terbuka.
-  await page.goto('/ulangan')
-  await page.getByRole('radio', { name: 'Ujian', exact: true }).click()
-  await page.getByRole('radio', { name: 'N2', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Kosakata', exact: true })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Tata bahasa', exact: true })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Membaca', exact: true })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Mendengar', exact: true })).toBeVisible()
-  await expectNoHorizontalScroll(page)
+  await page.goto('/ujian/latsol/n2/kosakata')
+  await expect(page).toHaveURL(/\/ujian\/jlpt$/)
+
+  await page.goto('/tiket/yokohama')
+  await expect(page.getByText('Tes tiket ke Yokohama', { exact: true })).toHaveCount(0)
+
+  await page.goto('/pelajaran/paw-169?langkah=one')
+  await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toHaveCount(0)
 })
 
 test('admin dapat membuka pelajaran Yokohama (Paw 169), Tokyo (Paw 216), serta tiket Yokohama & Tokyo', async ({
