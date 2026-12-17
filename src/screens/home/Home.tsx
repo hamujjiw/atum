@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
+import { BootSplash } from '@/app/BootSplash'
 import { AppTour } from '@/components/app/AppTour'
 import { RewardFly, type Reward } from '@/components/app/RewardFly'
 import { StatsBar } from '@/components/app/StatsBar'
@@ -30,7 +31,7 @@ import { useCourseView } from '@/hooks/useCourseView'
 import { useStats } from '@/hooks/useStats'
 import { reducedMotion } from '@/lib/motion'
 import { localeService } from '@/services/local/localeService'
-import { progressService } from '@/services'
+import { authService, progressService } from '@/services'
 import { chatUnitIds, course } from '@/services/local/contentService'
 import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
@@ -66,9 +67,26 @@ const MAP_BOTTOM_INSET = 120
 const MAP_SETTLE_MS = 400
 
 export function Home() {
-  const { user } = useAppState()
-  const { city } = useCity(useCourseView())
+  const { auth, user } = useAppState()
+  const view = useCourseView()
+  const { city } = useCity(view)
   const location = useLocation()
+  const chosen = user?.settings.city
+  // Di produksi `stripAdminFlags` menghapus `auth.admin` sampai verifikasi Supabase selesai; tahan sebentar di
+  // layar pembuka statis bila kota terakhir pengguna belum terbuka agar peta tidak sempat berkedip ke Fukuoka.
+  const needsAdminCheck =
+    authService.cloud &&
+    auth.status === 'linked' &&
+    auth.admin === undefined &&
+    navigator.onLine !== false &&
+    Boolean(chosen && !view.cities.some((entry) => entry.unlocked && entry.meta.id === chosen))
+  const [gaveUp, setGaveUp] = useState(false)
+  useEffect(() => {
+    if (!needsAdminCheck || gaveUp) return
+    const timer = window.setTimeout(() => setGaveUp(true), 1500)
+    return () => window.clearTimeout(timer)
+  }, [needsAdminCheck, gaveUp])
+  if (needsAdminCheck && !gaveUp) return <BootSplash />
   if (user?.onboarding && !user.settings.arrivals?.includes(city.meta.id))
     return <Navigate to="/tiba" replace state={location.state} />
   return <HomeMap />

@@ -274,15 +274,23 @@ test('storage: corrupt atum:prefs and atum:v1 recover without crash', async ({ p
   expect(errors).toEqual([])
 })
 
-test('splash: does not permanently block AppTour', async ({ page }) => {
-  const state = accountState('new')
-  delete state.user!.settings.tourSeen
-  await seedAccount(page, state)
+test('splash: plays on / for signed-in users, skips for signed-out, and does not block AppTour', async ({
+  page,
+}) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'webdriver', { get: () => false })
   })
 
-  await page.goto('/belajar')
+  await page.goto('/')
+  await expect(page).toHaveURL(/\/mulai$/)
+  await expect(page.locator('[data-splash]')).toHaveCount(0)
+
+  const state = accountState('new')
+  delete state.user!.settings.tourSeen
+  await seedAccount(page, state)
+
+  await page.goto('/')
+  await expect(page.locator('[data-splash]')).toBeVisible({ timeout: 2000 })
   await expect(page.locator('[data-tour-overlay]')).toBeVisible({ timeout: 6000 })
 })
 
