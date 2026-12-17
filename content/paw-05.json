@@ -2533,42 +2533,6 @@
           "words": ["student", "three", "nin"]
         },
         {
-          "key": "counter-transfer-3",
-          "kind": "write",
-          "target": "counter",
-          "prompt": {
-            "id": "Ada satu pena. Bilang jumlahnya.",
-            "en": "There is one pen. Say how many."
-          },
-          "accept": ["^(?:ぺん)は(?:いっぽん|1本|一本)です$"],
-          "example": "ペンは一本です",
-          "words": ["pen", "ippon"]
-        },
-        {
-          "key": "people-transfer-2",
-          "kind": "write",
-          "target": "people",
-          "prompt": {
-            "id": "Mahasiswanya tiga orang. Bilang jumlahnya.",
-            "en": "There are three students. Say how many."
-          },
-          "accept": ["^(?:がくせい|大学生|学生)は(?:さん|3|三)(?:にん|人)です$"],
-          "example": "学生は三人です",
-          "words": ["student", "three", "nin"]
-        },
-        {
-          "key": "people-transfer-3",
-          "kind": "write",
-          "target": "people",
-          "prompt": {
-            "id": "Mahasiswanya tiga orang. Bilang jumlahnya.",
-            "en": "There are three students. Say how many."
-          },
-          "accept": ["^(?:がくせい|大学生|学生)は(?:さん|3|三)(?:にん|人)です$"],
-          "example": "学生は三人です",
-          "words": ["student", "three", "nin"]
-        },
-        {
           "key": "four-match-extra-1",
           "kind": "match",
           "words": ["ippon", "sanbon", "hitori", "futari"]
@@ -2698,6 +2662,18 @@
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["over"],
+          "meaning": {
+            "id": "yang di sana",
+            "en": "that one over there"
+          },
+          "choices": ["あれ", "万", "たくさん"],
+          "answer": 0,
+          "key": "four-427-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["that-n", "pen", "ballpoint"],
           "trains": "kono",
@@ -2707,30 +2683,7 @@
           },
           "tokens": ["その", "ペン", "は", "ボールペン", "です"],
           "distractors": ["一人"],
-          "key": "four-446-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["over"],
-          "meaning": {
-            "id": "yang di sana",
-            "en": "that one over there"
-          },
-          "choices": ["あれ", "万", "たくさん"],
-          "answer": 0,
-          "key": "four-447-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["who-polite"],
-          "trains": "ask",
-          "choiceTrains": ["ask", "kono"],
-          "jp": "どなたですか",
-          "choices": ["どなたですか", "はい、学生です", "どの本ですか"],
-          "answer": 0,
-          "key": "four-469-l02j"
+          "key": "four-428-l06"
         },
         {
           "kind": "drill",
@@ -2752,7 +2705,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-470-l03"
+          "key": "four-429-l03"
         },
         {
           "kind": "drill",
@@ -2765,7 +2718,7 @@
           },
           "tokens": ["この", "本", "です"],
           "distractors": ["一本"],
-          "key": "four-448-l06"
+          "key": "four-455-l06"
         },
         {
           "kind": "drill",
@@ -2777,29 +2730,18 @@
           },
           "choices": ["本", "万", "少し"],
           "answer": 0,
-          "key": "four-449-l04"
+          "key": "four-456-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["nine"],
-          "jp": "九",
-          "choices": [
-            {
-              "id": "sembilan",
-              "en": "nine"
-            },
-            {
-              "id": "sepuluh ribu",
-              "en": "ten thousand"
-            },
-            {
-              "id": "seribu",
-              "en": "thousand"
-            }
-          ],
+          "words": ["who-polite"],
+          "trains": "ask",
+          "choiceTrains": ["ask", "kono"],
+          "jp": "どなたですか",
+          "choices": ["どなたですか", "はい、学生です", "どの本ですか"],
           "answer": 0,
-          "key": "four-472-l02"
+          "key": "four-478-l02j"
         },
         {
           "kind": "drill",
@@ -2821,7 +2763,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-476-l03"
+          "key": "four-479-l03"
         },
         {
           "kind": "drill",
@@ -2834,7 +2776,7 @@
           },
           "tokens": ["どの", "本", "ですか"],
           "distractors": ["三本"],
-          "key": "four-450-l06"
+          "key": "four-457-l06"
         },
         {
           "kind": "drill",
@@ -2846,16 +2788,51 @@
           },
           "choices": ["ノート", "万", "たくさん"],
           "answer": 0,
-          "key": "four-451-l04"
+          "key": "four-458-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hundred"],
-          "jp": "百",
-          "choices": ["百", "万", "半"],
+          "words": ["nine"],
+          "jp": "九",
+          "choices": [
+            {
+              "id": "sembilan",
+              "en": "nine"
+            },
+            {
+              "id": "sepuluh ribu",
+              "en": "ten thousand"
+            },
+            {
+              "id": "seribu",
+              "en": "thousand"
+            }
+          ],
           "answer": 0,
-          "key": "four-473-l02j"
+          "key": "four-481-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ten"],
+          "jp": "十",
+          "choices": [
+            {
+              "id": "sepuluh",
+              "en": "ten"
+            },
+            {
+              "id": "sepuluh ribu",
+              "en": "ten thousand"
+            },
+            {
+              "id": "gram",
+              "en": "gram"
+            }
+          ],
+          "answer": 0,
+          "key": "four-491-l03"
         },
         {
           "kind": "drill",
@@ -2868,7 +2845,41 @@
           },
           "tokens": ["これ", "は", "何", "ですか"],
           "distractors": ["まい"],
-          "key": "four-487-l06"
+          "key": "four-459-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["pen"],
+          "meaning": {
+            "id": "pena",
+            "en": "pen"
+          },
+          "choices": ["ペン", "万", "たくさん"],
+          "answer": 0,
+          "key": "four-460-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hundred"],
+          "jp": "百",
+          "choices": ["百", "万", "半"],
+          "answer": 0,
+          "key": "four-482-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "pupil"],
+          "trains": "identity",
+          "meaning": {
+            "id": "Kamu adalah murid.",
+            "en": "You are a pupil."
+          },
+          "tokens": ["あなた", "は", "せいと", "です"],
+          "distractors": ["一人"],
+          "key": "four-496-l06"
         },
         {
           "kind": "drill",
@@ -2890,54 +2901,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-488-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["pen"],
-          "meaning": {
-            "id": "pena",
-            "en": "pen"
-          },
-          "choices": ["ペン", "万", "たくさん"],
-          "answer": 0,
-          "key": "four-489-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ten"],
-          "jp": "十",
-          "choices": [
-            {
-              "id": "sepuluh",
-              "en": "ten"
-            },
-            {
-              "id": "sepuluh ribu",
-              "en": "ten thousand"
-            },
-            {
-              "id": "gram",
-              "en": "gram"
-            }
-          ],
-          "answer": 0,
-          "key": "four-490-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "pupil"],
-          "trains": "identity",
-          "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
-          },
-          "tokens": ["あなた", "は", "せいと", "です"],
-          "distractors": ["一人"],
-          "key": "four-491-l06"
+          "key": "four-497-l03"
         },
         {
           "kind": "drill",
@@ -2949,33 +2913,11 @@
           },
           "choices": ["えんぴつ", "万", "たくさん"],
           "answer": 0,
-          "key": "four-493-l04"
+          "key": "four-498-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["how-many"],
-          "jp": "いくつ",
-          "choices": [
-            {
-              "id": "berapa (buah)",
-              "en": "how many"
-            },
-            {
-              "id": "siapa (lebih sopan)",
-              "en": "who (more polite)"
-            },
-            {
-              "id": "apa",
-              "en": "what"
-            }
-          ],
-          "answer": 0,
-          "key": "four-494-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["ten"],
           "jp": "十",
           "choices": [
@@ -2993,7 +2935,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-492-l03"
+          "key": "four-499-l02"
         },
         {
           "kind": "drill",
@@ -3006,19 +2948,7 @@
           },
           "tokens": ["あなた", "は", "りゅうがくせい", "です"],
           "distractors": ["一本"],
-          "key": "four-495-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["what"],
-          "meaning": {
-            "id": "apa",
-            "en": "what"
-          },
-          "choices": ["なん", "どなた", "どの"],
-          "answer": 0,
-          "key": "four-497-l04"
+          "key": "four-500-l06"
         },
         {
           "kind": "drill",
@@ -3040,7 +2970,88 @@
             }
           ],
           "answer": 0,
-          "key": "four-496-l03"
+          "key": "four-501-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["what"],
+          "meaning": {
+            "id": "apa",
+            "en": "what"
+          },
+          "choices": ["なん", "どなた", "どの"],
+          "answer": 0,
+          "key": "four-502-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["box"],
+          "jp": "はこ",
+          "choices": [
+            {
+              "id": "kotak",
+              "en": "box"
+            },
+            {
+              "id": "sepuluh ribu",
+              "en": "ten thousand"
+            },
+            {
+              "id": "gram",
+              "en": "gram"
+            }
+          ],
+          "answer": 0,
+          "key": "four-507-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "japanese"],
+          "trains": "identity",
+          "meaning": {
+            "id": "Kamu adalah orang Jepang.",
+            "en": "You are a Japanese person."
+          },
+          "tokens": ["あなた", "は", "にほんじん", "です"],
+          "distractors": ["まい"],
+          "key": "four-504-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["dictionary"],
+          "meaning": {
+            "id": "kamus",
+            "en": "dictionary"
+          },
+          "choices": ["じしょ", "万", "千"],
+          "answer": 0,
+          "key": "four-506-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["how-many"],
+          "jp": "いくつ",
+          "choices": [
+            {
+              "id": "berapa (buah)",
+              "en": "how many"
+            },
+            {
+              "id": "siapa (lebih sopan)",
+              "en": "who (more polite)"
+            },
+            {
+              "id": "apa",
+              "en": "what"
+            }
+          ],
+          "answer": 0,
+          "key": "four-503-l02"
         }
       ],
       "sessions": [
@@ -3050,49 +3061,49 @@
             "counter-transfer-2",
             "four-match-extra-1",
             "four-420-l03",
-            "people-transfer",
             "four-421-l02",
-            "counter-transfer-3",
             "four-422-l04",
-            "people-transfer-2",
             "four-424-l06",
+            "people-transfer",
             "four-425-l03",
             "four-426-l02",
-            "people-transfer-3"
+            "four-427-l04",
+            "four-428-l06",
+            "four-429-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "four-match-extra-2",
-            "four-446-l06",
-            "four-447-l04",
-            "four-469-l02j",
-            "four-470-l03",
-            "four-448-l06",
-            "four-449-l04",
-            "four-472-l02",
-            "four-476-l03",
-            "four-450-l06",
-            "four-451-l04",
-            "four-473-l02j"
+            "four-455-l06",
+            "four-456-l04",
+            "four-478-l02j",
+            "four-479-l03",
+            "four-457-l06",
+            "four-458-l04",
+            "four-481-l02",
+            "four-491-l03",
+            "four-459-l06",
+            "four-460-l04",
+            "four-482-l02j"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "four-match-extra-3",
-            "four-487-l06",
-            "four-488-l03",
-            "four-489-l04",
-            "four-490-l02",
-            "four-491-l06",
-            "four-493-l04",
-            "four-494-l02",
-            "four-492-l03",
-            "four-495-l06",
-            "four-497-l04",
-            "four-496-l03"
+            "four-496-l06",
+            "four-497-l03",
+            "four-498-l04",
+            "four-499-l02",
+            "four-500-l06",
+            "four-501-l03",
+            "four-502-l04",
+            "four-507-l02",
+            "four-504-l06",
+            "four-506-l04",
+            "four-503-l02"
           ]
         }
       ]
@@ -3218,15 +3229,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "japanese"],
+          "words": ["you", "indonesian"],
           "trains": "identity",
           "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
           },
-          "tokens": ["あなた", "は", "にほんじん", "です"],
-          "distractors": ["まい"],
-          "key": "palm-528-l06"
+          "tokens": ["あなた", "は", "インドネシアじん", "です"],
+          "distractors": ["一本"],
+          "key": "palm-537-l06"
         },
         {
           "kind": "drill",
@@ -3248,32 +3259,32 @@
             }
           ],
           "answer": 0,
-          "key": "palm-535-l03"
+          "key": "palm-543-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["dictionary"],
+          "words": ["paper"],
           "meaning": {
-            "id": "kamus",
-            "en": "dictionary"
+            "id": "kertas",
+            "en": "paper"
           },
-          "choices": ["じしょ", "万", "千"],
+          "choices": ["かみ", "万", "半"],
           "answer": 0,
-          "key": "palm-536-l04"
+          "key": "palm-544-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "indonesian"],
-          "trains": "identity",
+          "words": ["you", "pupil"],
+          "trains": "deny",
           "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
+            "id": "Kamu bukan murid.",
+            "en": "You aren’t a pupil."
           },
-          "tokens": ["あなた", "は", "インドネシアじん", "です"],
-          "distractors": ["一本"],
-          "key": "palm-529-l06"
+          "tokens": ["あなた", "は", "せいと", "じゃないです"],
+          "distractors": ["三本"],
+          "key": "palm-538-l06"
         },
         {
           "kind": "drill",
@@ -3288,7 +3299,7 @@
             "あなたはせいとじゃないです"
           ],
           "answer": 0,
-          "key": "palm-534-l02j"
+          "key": "palm-542-l02j"
         },
         {
           "kind": "drill",
@@ -3310,54 +3321,41 @@
             }
           ],
           "answer": 0,
-          "key": "palm-540-l03"
+          "key": "palm-548-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["paper"],
+          "words": ["eraser"],
           "meaning": {
-            "id": "kertas",
-            "en": "paper"
+            "id": "penghapus",
+            "en": "eraser"
           },
-          "choices": ["かみ", "万", "半"],
+          "choices": ["消しゴム", "万", "千"],
           "answer": 0,
-          "key": "palm-541-l04"
+          "key": "palm-549-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "pupil"],
+          "words": ["you", "exchange"],
           "trains": "deny",
           "meaning": {
-            "id": "Kamu bukan murid.",
-            "en": "You aren’t a pupil."
+            "id": "Kamu bukan pelajar asing.",
+            "en": "You aren’t a foreign student."
           },
-          "tokens": ["あなた", "は", "せいと", "じゃないです"],
-          "distractors": ["三本"],
-          "key": "palm-530-l06"
+          "tokens": ["あなた", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["人"],
+          "key": "palm-539-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["box"],
-          "jp": "はこ",
-          "choices": [
-            {
-              "id": "kotak",
-              "en": "box"
-            },
-            {
-              "id": "sepuluh ribu",
-              "en": "ten thousand"
-            },
-            {
-              "id": "gram",
-              "en": "gram"
-            }
-          ],
+          "words": ["thousand"],
+          "jp": "千",
+          "choices": ["千", "万", "百"],
           "answer": 0,
-          "key": "palm-537-l02"
+          "key": "palm-546-l02j"
         }
       ],
       "sessions": [
@@ -3366,16 +3364,16 @@
           "exercises": [
             "palm-write-counter",
             "palm-listen",
-            "palm-528-l06",
-            "palm-535-l03",
-            "palm-536-l04",
+            "palm-537-l06",
+            "palm-543-l03",
+            "palm-544-l04",
             "palm-write-people",
-            "palm-529-l06",
-            "palm-534-l02j",
-            "palm-540-l03",
-            "palm-541-l04",
-            "palm-530-l06",
-            "palm-537-l02"
+            "palm-538-l06",
+            "palm-542-l02j",
+            "palm-548-l03",
+            "palm-549-l04",
+            "palm-539-l06",
+            "palm-546-l02j"
           ]
         }
       ]
@@ -3516,27 +3514,27 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "exchange"],
+          "words": ["you", "japanese"],
           "trains": "deny",
           "meaning": {
-            "id": "Kamu bukan pelajar asing.",
-            "en": "You aren’t a foreign student."
+            "id": "Kamu bukan orang Jepang.",
+            "en": "You aren’t a Japanese person."
           },
-          "tokens": ["あなた", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["人"],
-          "key": "review-563-l06"
+          "tokens": ["あなた", "は", "にほんじん", "じゃないです"],
+          "distractors": ["本"],
+          "key": "review-572-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["eraser"],
+          "words": ["ballpoint"],
           "meaning": {
-            "id": "penghapus",
-            "en": "eraser"
+            "id": "bolpoin",
+            "en": "ballpoint pen"
           },
-          "choices": ["消しゴム", "万", "千"],
+          "choices": ["ボールペン", "万", "半"],
           "answer": 0,
-          "key": "review-564-l04"
+          "key": "review-573-l04"
         },
         {
           "kind": "drill",
@@ -3558,7 +3556,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-565-l03"
+          "key": "review-574-l03"
         },
         {
           "kind": "drill",
@@ -3580,32 +3578,32 @@
             }
           ],
           "answer": 0,
-          "key": "review-566-l02"
+          "key": "review-575-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "japanese"],
+          "words": ["you", "indonesian"],
           "trains": "deny",
           "meaning": {
-            "id": "Kamu bukan orang Jepang.",
-            "en": "You aren’t a Japanese person."
+            "id": "Kamu bukan orang Indonesia.",
+            "en": "You aren’t an Indonesian person."
           },
-          "tokens": ["あなた", "は", "にほんじん", "じゃないです"],
-          "distractors": ["本"],
-          "key": "review-567-l06"
+          "tokens": ["あなた", "は", "インドネシアじん", "じゃないです"],
+          "distractors": ["人"],
+          "key": "review-576-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ballpoint"],
+          "words": ["this-n"],
           "meaning": {
-            "id": "bolpoin",
-            "en": "ballpoint pen"
+            "id": "ini (+ benda)",
+            "en": "this (+ noun)"
           },
-          "choices": ["ボールペン", "万", "半"],
+          "choices": ["この", "万", "千"],
           "answer": 0,
-          "key": "review-568-l04"
+          "key": "review-577-l04"
         },
         {
           "kind": "drill",
@@ -3627,7 +3625,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-569-l03"
+          "key": "review-578-l03"
         },
         {
           "kind": "drill",
@@ -3649,32 +3647,41 @@
             }
           ],
           "answer": 0,
-          "key": "review-570-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "indonesian"],
-          "trains": "deny",
-          "meaning": {
-            "id": "Kamu bukan orang Indonesia.",
-            "en": "You aren’t an Indonesian person."
-          },
-          "tokens": ["あなた", "は", "インドネシアじん", "じゃないです"],
-          "distractors": ["人"],
-          "key": "review-571-l06"
+          "key": "review-579-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["this-n"],
+          "words": ["that-n"],
           "meaning": {
-            "id": "ini (+ benda)",
-            "en": "this (+ noun)"
+            "id": "itu (+ benda)",
+            "en": "that (+ noun)"
           },
-          "choices": ["この", "万", "千"],
+          "choices": ["その", "万", "千"],
           "answer": 0,
-          "key": "review-572-l04"
+          "key": "review-580-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["that"],
+          "jp": "それ",
+          "choices": [
+            {
+              "id": "itu (dekat kamu)",
+              "en": "that one (near you)"
+            },
+            {
+              "id": "sepuluh ribu",
+              "en": "ten thousand"
+            },
+            {
+              "id": "seribu",
+              "en": "thousand"
+            }
+          ],
+          "answer": 0,
+          "key": "review-581-l03"
         }
       ],
       "sessions": [
@@ -3684,19 +3691,19 @@
             "review-write-counter",
             "review-listen",
             "review-match-1",
-            "review-563-l06",
-            "review-564-l04",
-            "review-565-l03",
+            "review-572-l06",
+            "review-573-l04",
+            "review-574-l03",
             "review-write-people",
             "review-match-2",
-            "review-566-l02",
-            "review-567-l06",
-            "review-568-l04",
-            "review-569-l03",
+            "review-575-l02",
+            "review-576-l06",
+            "review-577-l04",
+            "review-578-l03",
             "review-match-3",
-            "review-570-l02",
-            "review-571-l06",
-            "review-572-l04"
+            "review-579-l02",
+            "review-580-l04",
+            "review-581-l03"
           ]
         }
       ]

@@ -1551,35 +1551,35 @@
           "kind": "carrier",
           "target": "flower-bouquet",
           "chars": ["束"],
-          "choices": ["flower-bouquet", "same", "company"]
+          "choices": ["flower-bouquet", "mayou-v", "dream-n"]
         },
         {
           "key": "s3-carrier-列",
           "kind": "carrier",
           "target": "gyouretsu",
           "chars": ["列"],
-          "choices": ["gyouretsu", "same", "company"]
+          "choices": ["gyouretsu", "dream-n", "flower-bouquet"]
         },
         {
           "key": "s3-carrier-遊",
           "kind": "carrier",
           "target": "play-v",
           "chars": ["遊"],
-          "choices": ["play-v", "same", "company"]
+          "choices": ["play-v", "flower-bouquet", "gyouretsu"]
         },
         {
           "key": "s3-carrier-迷",
           "kind": "carrier",
           "target": "mayou-v",
           "chars": ["迷"],
-          "choices": ["mayou-v", "same", "company"]
+          "choices": ["mayou-v", "gyouretsu", "play-v"]
         },
         {
           "key": "s3-carrier-夢",
           "kind": "carrier",
           "target": "dream-n",
           "chars": ["夢"],
-          "choices": ["dream-n", "same", "company"]
+          "choices": ["dream-n", "play-v", "mayou-v"]
         },
         {
           "key": "s3-write-a",
@@ -1609,6 +1609,28 @@
           "key": "s3-match-1-2",
           "kind": "match",
           "words": ["shoshinsha", "umai", "ryuuchou", "fukuzatsu"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["deai"],
+          "jp": "出会い",
+          "choices": [
+            {
+              "id": "pertemuan",
+              "en": "encounter"
+            },
+            {
+              "id": "bertemu kembali, reuni",
+              "en": "reunion"
+            },
+            {
+              "id": "sekalipun",
+              "en": "even if"
+            }
+          ],
+          "answer": 0,
+          "key": "three-219-l03"
         },
         {
           "kind": "drill",
@@ -1642,20 +1664,7 @@
           },
           "choices": ["へいきん", "さいかい", "たんじゅん"],
           "answer": 0,
-          "key": "three-244-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["student", "toki", "every-day", "udon", "eat-ta"],
-          "trains": "mono-da",
-          "meaning": {
-            "id": "Waktu pelajar, dulu saya makan udon tiap hari.",
-            "en": "As a student, I used to eat udon every day."
-          },
-          "tokens": ["学生", "の", "時", "は", "毎日", "うどん", "を", "食べた", "ものです"],
-          "distractors": ["りゅうちょう"],
-          "key": "three-221-l06"
+          "key": "three-247-l04"
         },
         {
           "kind": "drill",
@@ -1681,25 +1690,50 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["student", "toki", "every-day", "udon", "eat-ta"],
+          "trains": "mono-da",
+          "meaning": {
+            "id": "Waktu pelajar, dulu saya makan udon tiap hari.",
+            "en": "As a student, I used to eat udon every day."
+          },
+          "tokens": ["学生", "の", "時", "は", "毎日", "うどん", "を", "食べた", "ものです"],
+          "distractors": ["りゅうちょう"],
+          "key": "three-221-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L03",
-          "words": ["deai"],
-          "jp": "出会い",
+          "words": ["heikin"],
+          "jp": "へいきん",
           "choices": [
             {
-              "id": "pertemuan",
-              "en": "encounter"
+              "id": "rata-rata",
+              "en": "average"
             },
             {
               "id": "bertemu kembali, reuni",
               "en": "reunion"
             },
             {
-              "id": "sekalipun",
-              "en": "even if"
+              "id": "sederhana, simpel",
+              "en": "simple"
             }
           ],
           "answer": 0,
-          "key": "three-219-l03"
+          "key": "three-222-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nenrei"],
+          "meaning": {
+            "id": "usia",
+            "en": "age"
+          },
+          "choices": ["ねんれい", "さいかい", "別れ"],
+          "answer": 0,
+          "key": "three-252-l04"
         },
         {
           "kind": "drill",
@@ -1717,14 +1751,36 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nenrei"],
+          "words": ["wakai"],
           "meaning": {
-            "id": "usia",
-            "en": "age"
+            "id": "muda",
+            "en": "young"
           },
-          "choices": ["ねんれい", "さいかい", "別れ"],
+          "choices": ["わかい", "さいかい", "出会い"],
           "answer": 0,
-          "key": "three-258-l04"
+          "key": "three-264-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["nenrei"],
+          "jp": "ねんれい",
+          "choices": [
+            {
+              "id": "usia",
+              "en": "age"
+            },
+            {
+              "id": "bertemu kembali, reuni",
+              "en": "reunion"
+            },
+            {
+              "id": "perpisahan",
+              "en": "parting, farewell"
+            }
+          ],
+          "answer": 0,
+          "key": "three-275-l03"
         },
         {
           "kind": "drill",
@@ -1746,29 +1802,19 @@
             }
           ],
           "answer": 0,
-          "key": "three-271-l02"
+          "key": "three-277-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["heikin"],
-          "jp": "へいきん",
-          "choices": [
-            {
-              "id": "rata-rata",
-              "en": "average"
-            },
-            {
-              "id": "bertemu kembali, reuni",
-              "en": "reunion"
-            },
-            {
-              "id": "sederhana, simpel",
-              "en": "simple"
-            }
-          ],
+          "type": "L04",
+          "words": ["ryou"],
+          "meaning": {
+            "id": "porsi, jumlah",
+            "en": "amount, portion"
+          },
+          "choices": ["りょう", "さいかい", "たとえ"],
           "answer": 0,
-          "key": "three-269-l03"
+          "key": "three-265-l04"
         },
         {
           "kind": "drill",
@@ -1781,19 +1827,16 @@
           },
           "tokens": ["自転車", "で", "行けない", "ことはないです"],
           "distractors": ["りゅうちょう"],
-          "key": "three-247-l06"
+          "key": "three-253-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["wakai"],
-          "meaning": {
-            "id": "muda",
-            "en": "young"
-          },
-          "choices": ["わかい", "さいかい", "出会い"],
+          "type": "L02",
+          "words": ["shoshinsha"],
+          "jp": "初心者",
+          "choices": ["初心者", "さいかい", "たとえ"],
           "answer": 0,
-          "key": "three-259-l04"
+          "key": "three-278-l02j"
         },
         {
           "kind": "drill",
@@ -1811,16 +1854,29 @@
               "en": "simple"
             }
           ],
-          "key": "three-248-l06j"
+          "key": "three-254-l06j"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["shoshinsha"],
-          "jp": "初心者",
-          "choices": ["初心者", "さいかい", "たとえ"],
+          "type": "L03",
+          "words": ["wakai"],
+          "jp": "わかい",
+          "choices": [
+            {
+              "id": "muda",
+              "en": "young"
+            },
+            {
+              "id": "bertemu kembali, reuni",
+              "en": "reunion"
+            },
+            {
+              "id": "pertemuan",
+              "en": "encounter"
+            }
+          ],
           "answer": 0,
-          "key": "three-272-l02j"
+          "key": "three-279-l03"
         },
         {
           "kind": "drill",
@@ -1833,19 +1889,19 @@
           },
           "tokens": ["かんじ", "は", "読めない", "ことはないです"],
           "distractors": ["うまい"],
-          "key": "three-249-l06"
+          "key": "three-255-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ryou"],
+          "words": ["oshare"],
           "meaning": {
-            "id": "porsi, jumlah",
-            "en": "amount, portion"
+            "id": "modis",
+            "en": "stylish"
           },
-          "choices": ["りょう", "さいかい", "たとえ"],
+          "choices": ["おしゃれ", "さいかい", "たんじゅん"],
           "answer": 0,
-          "key": "three-260-l04"
+          "key": "three-266-l04"
         },
         {
           "kind": "drill",
@@ -1863,94 +1919,7 @@
               "en": "grading, scoring"
             }
           ],
-          "key": "three-250-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["nenrei"],
-          "jp": "ねんれい",
-          "choices": [
-            {
-              "id": "usia",
-              "en": "age"
-            },
-            {
-              "id": "bertemu kembali, reuni",
-              "en": "reunion"
-            },
-            {
-              "id": "perpisahan",
-              "en": "parting, farewell"
-            }
-          ],
-          "answer": 0,
-          "key": "three-273-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["outside", "deta", "rain", "furidashimashita"],
-          "trains": "totan",
-          "meaning": {
-            "id": "Begitu keluar, hujan turun.",
-            "en": "The moment I stepped out, it started to rain."
-          },
-          "tokens": ["外", "に", "出た", "とたん、", "雨", "が", "ふりだしました"],
-          "distractors": ["さいてん"],
-          "key": "three-288-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["meeting-n", "saichuu", "phone-n", "kakattekimashita"],
-          "trains": "saichuu",
-          "meaning": {
-            "id": "Di tengah rapat, ada telepon masuk.",
-            "en": "A call came in in the middle of the meeting."
-          },
-          "tokens": ["会議", "の", "最中", "に", "電話", "が", "かかってきました"],
-          "distractors": ["たんじゅん"],
-          "alternatives": [["電話", "が", "会議", "の", "最中", "に", "かかってきました"]],
-          "key": "three-289-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["meal-n", "saichuu", "teiden"],
-          "trains": "saichuu",
-          "meaning": {
-            "id": "Di tengah makan, listrik padam.",
-            "en": "The power went out in the middle of the meal."
-          },
-          "tokens": ["食事", "の", "最中", "に", "ていでん", "になりました"],
-          "distractors": ["さいてん"],
-          "key": "three-290-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["oshare"],
-          "meaning": {
-            "id": "modis",
-            "en": "stylish"
-          },
-          "choices": ["おしゃれ", "さいかい", "たんじゅん"],
-          "answer": 0,
-          "key": "three-296-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["window", "aketa", "wind", "haittekimashita"],
-          "trains": "totan",
-          "meaning": {
-            "id": "Begitu jendela dibuka, angin masuk.",
-            "en": "The moment I opened the window, the wind came in."
-          },
-          "tokens": ["窓", "を", "あけた", "とたん、", "風", "が", "入ってきました"],
-          "distractors": ["さいてん"],
-          "key": "three-291-l06"
+          "key": "three-256-l06j"
         },
         {
           "kind": "drill",
@@ -1972,7 +1941,60 @@
             }
           ],
           "answer": 0,
-          "key": "three-297-l02"
+          "key": "three-281-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["outside", "deta", "rain", "furidashimashita"],
+          "trains": "totan",
+          "meaning": {
+            "id": "Begitu keluar, hujan turun.",
+            "en": "The moment I stepped out, it started to rain."
+          },
+          "tokens": ["外", "に", "出た", "とたん、", "雨", "が", "ふりだしました"],
+          "distractors": ["さいてん"],
+          "key": "three-297-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["meeting-n", "saichuu", "phone-n", "kakattekimashita"],
+          "trains": "saichuu",
+          "meaning": {
+            "id": "Di tengah rapat, ada telepon masuk.",
+            "en": "A call came in in the middle of the meeting."
+          },
+          "tokens": ["会議", "の", "最中", "に", "電話", "が", "かかってきました"],
+          "distractors": ["たんじゅん"],
+          "alternatives": [["電話", "が", "会議", "の", "最中", "に", "かかってきました"]],
+          "key": "three-298-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["meal-n", "saichuu", "teiden"],
+          "trains": "saichuu",
+          "meaning": {
+            "id": "Di tengah makan, listrik padam.",
+            "en": "The power went out in the middle of the meal."
+          },
+          "tokens": ["食事", "の", "最中", "に", "ていでん", "になりました"],
+          "distractors": ["さいてん"],
+          "key": "three-299-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["window", "aketa", "wind", "haittekimashita"],
+          "trains": "totan",
+          "meaning": {
+            "id": "Begitu jendela dibuka, angin masuk.",
+            "en": "The moment I opened the window, the wind came in."
+          },
+          "tokens": ["窓", "を", "あけた", "とたん、", "風", "が", "入ってきました"],
+          "distractors": ["さいてん"],
+          "key": "three-300-l06"
         },
         {
           "kind": "drill",
@@ -1984,29 +2006,7 @@
           },
           "choices": ["割合", "さいかい", "たとえ"],
           "answer": 0,
-          "key": "three-299-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["nenrei"],
-          "jp": "ねんれい",
-          "choices": [
-            {
-              "id": "usia",
-              "en": "age"
-            },
-            {
-              "id": "bertemu kembali, reuni",
-              "en": "reunion"
-            },
-            {
-              "id": "perpisahan",
-              "en": "parting, farewell"
-            }
-          ],
-          "answer": 0,
-          "key": "three-300-l02"
+          "key": "three-305-l04"
         }
       ],
       "sessions": [
@@ -2023,16 +2023,16 @@
             }
           ],
           "exercises": [
-            "s3-carrier-束",
             "s3-match-1-2",
+            "three-219-l03",
             "three-220-l02",
-            "three-244-l04",
+            "three-247-l04",
             "s3-write-a",
-            "s3-carrier-遊",
+            "three-223-l02",
             "s3-write-b",
             "three-221-l06",
-            "three-223-l02",
-            "three-219-l03",
+            "three-222-l03",
+            "three-252-l04",
             "three-224-l06"
           ]
         },
@@ -2046,33 +2046,33 @@
             }
           ],
           "exercises": [
-            "s3-carrier-夢",
-            "three-258-l04",
-            "three-271-l02",
-            "three-269-l03",
-            "three-247-l06",
-            "three-259-l04",
-            "three-248-l06j",
-            "three-272-l02j",
-            "three-249-l06",
-            "three-260-l04",
-            "three-250-l06j",
-            "three-273-l03"
+            "three-264-l04",
+            "three-275-l03",
+            "three-277-l02",
+            "three-265-l04",
+            "three-253-l06",
+            "three-278-l02j",
+            "three-254-l06j",
+            "three-279-l03",
+            "three-255-l06",
+            "three-266-l04",
+            "three-256-l06j",
+            "three-281-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-288-l06",
+            "three-297-l06",
+            "s3-carrier-束",
+            "three-298-l06",
             "s3-carrier-列",
-            "three-289-l06",
+            "three-299-l06",
+            "s3-carrier-遊",
+            "three-300-l06",
             "s3-carrier-迷",
-            "three-290-l06",
-            "three-296-l04",
-            "three-291-l06",
-            "three-297-l02",
-            "three-299-l04",
-            "three-300-l02"
+            "three-305-l04",
+            "s3-carrier-夢"
           ]
         }
       ]
@@ -2253,7 +2253,55 @@
           },
           "tokens": ["たとえ", "難しくても、", "続ける", "つもりです"],
           "distractors": ["ふくざつ"],
-          "key": "four-320-l06"
+          "key": "four-322-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["nenrei"],
+          "jp": "ねんれい",
+          "choices": [
+            {
+              "id": "usia",
+              "en": "age"
+            },
+            {
+              "id": "bertemu kembali, reuni",
+              "en": "reunion"
+            },
+            {
+              "id": "perpisahan",
+              "en": "parting, farewell"
+            }
+          ],
+          "answer": 0,
+          "key": "four-324-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["goukei"],
+          "meaning": {
+            "id": "jumlah total",
+            "en": "total, sum"
+          },
+          "choices": ["合計", "さいかい", "出会い"],
+          "answer": 0,
+          "key": "four-339-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shiai", "saichuu", "rain", "furidashimashita"],
+          "trains": "saichuu",
+          "meaning": {
+            "id": "Di tengah pertandingan, hujan mulai turun.",
+            "en": "It started to rain in the middle of the game."
+          },
+          "tokens": ["試合", "の", "最中", "に", "雨", "が", "ふりだしました"],
+          "distractors": ["りゅうちょう"],
+          "alternatives": [["雨", "が", "試合", "の", "最中", "に", "ふりだしました"]],
+          "key": "four-325-l06"
         },
         {
           "kind": "drill",
@@ -2275,33 +2323,91 @@
             }
           ],
           "answer": 0,
-          "key": "four-322-l02"
+          "key": "four-327-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["goukei"],
+          "words": ["kanari"],
           "meaning": {
-            "id": "jumlah total",
-            "en": "total, sum"
+            "id": "cukup, lumayan",
+            "en": "fairly, quite"
           },
-          "choices": ["合計", "さいかい", "出会い"],
+          "choices": ["かなり", "さいかい", "さいてん"],
           "answer": 0,
-          "key": "four-337-l04"
+          "key": "four-343-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shiai", "saichuu", "rain", "furidashimashita"],
-          "trains": "saichuu",
+          "words": ["juusho", "wakaranai", "renrakushiyou"],
+          "trains": "you-ga-nai",
           "meaning": {
-            "id": "Di tengah pertandingan, hujan mulai turun.",
-            "en": "It started to rain in the middle of the game."
+            "id": "Tanpa alamat, tak ada cara menghubungi.",
+            "en": "No address, no way to contact them."
           },
-          "tokens": ["試合", "の", "最中", "に", "雨", "が", "ふりだしました"],
-          "distractors": ["りゅうちょう"],
-          "alternatives": [["雨", "が", "試合", "の", "最中", "に", "ふりだしました"]],
-          "key": "four-323-l06"
+          "tokens": ["住所", "が", "分からない", "と、", "れんらくしよう", "がありません"],
+          "distractors": ["初心者"],
+          "key": "four-345-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hayane"],
+          "meaning": {
+            "id": "tidur cepat",
+            "en": "going to bed early"
+          },
+          "choices": ["早寝", "さいかい", "別れ"],
+          "answer": 0,
+          "key": "four-346-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ryou"],
+          "jp": "りょう",
+          "choices": [
+            {
+              "id": "porsi, jumlah",
+              "en": "amount, portion"
+            },
+            {
+              "id": "bertemu kembali, reuni",
+              "en": "reunion"
+            },
+            {
+              "id": "sekalipun",
+              "en": "even if"
+            }
+          ],
+          "answer": 0,
+          "key": "four-357-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "clock", "naoshiyou"],
+          "trains": "you-ga-nai",
+          "meaning": {
+            "id": "Jam ini tak ada cara diperbaiki.",
+            "en": "There is no way to fix this watch."
+          },
+          "tokens": ["この", "時計", "は", "なおしよう", "がありません"],
+          "distractors": ["うまい"],
+          "key": "four-347-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kiroku"],
+          "meaning": {
+            "id": "catatan",
+            "en": "record"
+          },
+          "choices": ["きろく", "さいかい", "別れ"],
+          "answer": 0,
+          "key": "four-348-l04"
         },
         {
           "kind": "drill",
@@ -2323,95 +2429,23 @@
             }
           ],
           "answer": 0,
-          "key": "four-325-l02"
+          "key": "four-359-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kanari"],
+          "words": ["keizoku"],
           "meaning": {
-            "id": "cukup, lumayan",
-            "en": "fairly, quite"
+            "id": "kelanjutan",
+            "en": "continuation"
           },
-          "choices": ["かなり", "さいかい", "さいてん"],
+          "choices": ["けいぞく", "さいかい", "たんじゅん"],
           "answer": 0,
-          "key": "four-341-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["juusho", "wakaranai", "renrakushiyou"],
-          "trains": "you-ga-nai",
-          "meaning": {
-            "id": "Tanpa alamat, tak ada cara menghubungi.",
-            "en": "No address, no way to contact them."
-          },
-          "tokens": ["住所", "が", "分からない", "と、", "れんらくしよう", "がありません"],
-          "distractors": ["初心者"],
-          "key": "four-343-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hayane"],
-          "meaning": {
-            "id": "tidur cepat",
-            "en": "going to bed early"
-          },
-          "choices": ["早寝", "さいかい", "別れ"],
-          "answer": 0,
-          "key": "four-344-l04"
+          "key": "four-349-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["wakai"],
-          "jp": "わかい",
-          "choices": [
-            {
-              "id": "muda",
-              "en": "young"
-            },
-            {
-              "id": "bertemu kembali, reuni",
-              "en": "reunion"
-            },
-            {
-              "id": "pertemuan",
-              "en": "encounter"
-            }
-          ],
-          "answer": 0,
-          "key": "four-355-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "clock", "naoshiyou"],
-          "trains": "you-ga-nai",
-          "meaning": {
-            "id": "Jam ini tak ada cara diperbaiki.",
-            "en": "There is no way to fix this watch."
-          },
-          "tokens": ["この", "時計", "は", "なおしよう", "がありません"],
-          "distractors": ["うまい"],
-          "key": "four-345-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kiroku"],
-          "meaning": {
-            "id": "catatan",
-            "en": "record"
-          },
-          "choices": ["きろく", "さいかい", "別れ"],
-          "answer": 0,
-          "key": "four-346-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["oshare"],
           "jp": "おしゃれ",
           "choices": [
@@ -2429,41 +2463,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-357-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["keizoku"],
-          "meaning": {
-            "id": "kelanjutan",
-            "en": "continuation"
-          },
-          "choices": ["けいぞく", "さいかい", "たんじゅん"],
-          "answer": 0,
-          "key": "four-347-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ryou"],
-          "jp": "りょう",
-          "choices": [
-            {
-              "id": "porsi, jumlah",
-              "en": "amount, portion"
-            },
-            {
-              "id": "bertemu kembali, reuni",
-              "en": "reunion"
-            },
-            {
-              "id": "sekalipun",
-              "en": "even if"
-            }
-          ],
-          "answer": 0,
-          "key": "four-359-l03"
+          "key": "four-361-l03"
         },
         {
           "kind": "drill",
@@ -2472,7 +2472,7 @@
           "jp": "うまい",
           "choices": ["うまい", "さいかい", "さいてん"],
           "answer": 0,
-          "key": "four-358-l02j"
+          "key": "four-360-l02j"
         },
         {
           "kind": "drill",
@@ -2484,7 +2484,7 @@
           },
           "choices": ["かいぜん", "さいかい", "たんじゅん"],
           "answer": 0,
-          "key": "four-348-l04"
+          "key": "four-350-l04"
         }
       ],
       "sessions": [
@@ -2493,14 +2493,14 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-320-l06",
-            "four-322-l02",
+            "four-322-l06",
+            "four-324-l02",
             "s4-write-a",
-            "four-337-l04",
+            "four-339-l04",
             "s4-write-a2",
-            "four-323-l06",
-            "four-325-l02",
-            "four-341-l04",
+            "four-325-l06",
+            "four-327-l02",
+            "four-343-l04",
             "s4-write-b2"
           ]
         },
@@ -2508,17 +2508,17 @@
           "cards": [],
           "exercises": [
             "s4-listen-mix",
-            "four-343-l06",
-            "four-344-l04",
-            "four-355-l03",
             "four-345-l06",
             "four-346-l04",
+            "four-357-l03",
+            "four-347-l06",
+            "four-348-l04",
             "s4-read-mix",
-            "four-357-l02",
-            "four-347-l04",
-            "four-359-l03",
-            "four-358-l02j",
-            "four-348-l04"
+            "four-359-l02",
+            "four-349-l04",
+            "four-361-l03",
+            "four-360-l02j",
+            "four-350-l04"
           ]
         }
       ]
@@ -2622,40 +2622,6 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["oshare"],
-          "jp": "おしゃれ",
-          "choices": [
-            {
-              "id": "modis",
-              "en": "stylish"
-            },
-            {
-              "id": "bertemu kembali, reuni",
-              "en": "reunion"
-            },
-            {
-              "id": "sederhana, simpel",
-              "en": "simple"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-381-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["baransu"],
-          "meaning": {
-            "id": "keseimbangan",
-            "en": "balance"
-          },
-          "choices": ["バランス", "さいかい", "別れ"],
-          "answer": 0,
-          "key": "palm-382-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["wariai"],
           "jp": "割合",
           "choices": [
@@ -2673,19 +2639,41 @@
             }
           ],
           "answer": 0,
-          "key": "palm-383-l02"
+          "key": "palm-383-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["juuyou"],
+          "words": ["baransu"],
           "meaning": {
-            "id": "penting, krusial",
-            "en": "important"
+            "id": "keseimbangan",
+            "en": "balance"
           },
-          "choices": ["重要", "さいかい", "たとえ"],
+          "choices": ["バランス", "さいかい", "別れ"],
           "answer": 0,
-          "key": "palm-386-l04"
+          "key": "palm-384-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["oshare"],
+          "jp": "おしゃれ",
+          "choices": [
+            {
+              "id": "modis",
+              "en": "stylish"
+            },
+            {
+              "id": "bertemu kembali, reuni",
+              "en": "reunion"
+            },
+            {
+              "id": "sederhana, simpel",
+              "en": "simple"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-385-l02"
         },
         {
           "kind": "drill",
@@ -2707,7 +2695,19 @@
             }
           ],
           "answer": 0,
-          "key": "palm-389-l03"
+          "key": "palm-387-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["juuyou"],
+          "meaning": {
+            "id": "penting, krusial",
+            "en": "important"
+          },
+          "choices": ["重要", "さいかい", "たとえ"],
+          "answer": 0,
+          "key": "palm-388-l04"
         },
         {
           "kind": "drill",
@@ -2716,29 +2716,29 @@
           "jp": "りゅうちょう",
           "choices": ["りゅうちょう", "さいかい", "別れ"],
           "answer": 0,
-          "key": "palm-384-l02j"
+          "key": "palm-386-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["wariai"],
-          "jp": "割合",
+          "words": ["kanari"],
+          "jp": "かなり",
           "choices": [
             {
-              "id": "proporsi, rasio",
-              "en": "ratio, proportion"
+              "id": "cukup, lumayan",
+              "en": "fairly, quite"
             },
             {
               "id": "bertemu kembali, reuni",
               "en": "reunion"
             },
             {
-              "id": "sekalipun",
-              "en": "even if"
+              "id": "pemberian nilai, koreksi",
+              "en": "grading, scoring"
             }
           ],
           "answer": 0,
-          "key": "palm-385-l03"
+          "key": "palm-391-l03"
         },
         {
           "kind": "drill",
@@ -2750,7 +2750,7 @@
           },
           "choices": ["くろう", "さいかい", "たんじゅん"],
           "answer": 0,
-          "key": "palm-390-l04"
+          "key": "palm-392-l04"
         }
       ],
       "sessions": [
@@ -2759,16 +2759,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-381-l03",
-            "palm-382-l04",
+            "palm-383-l03",
+            "palm-384-l04",
             "palm-write-b",
-            "palm-383-l02",
-            "palm-386-l04",
-            "palm-389-l03",
+            "palm-385-l02",
+            "palm-387-l03",
+            "palm-388-l04",
             "palm-write-b2",
-            "palm-384-l02j",
-            "palm-385-l03",
-            "palm-390-l04"
+            "palm-386-l02j",
+            "palm-391-l03",
+            "palm-392-l04"
           ]
         }
       ]
@@ -2899,6 +2899,40 @@
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["wariai"],
+          "jp": "割合",
+          "choices": [
+            {
+              "id": "proporsi, rasio",
+              "en": "ratio, proportion"
+            },
+            {
+              "id": "bertemu kembali, reuni",
+              "en": "reunion"
+            },
+            {
+              "id": "sekalipun",
+              "en": "even if"
+            }
+          ],
+          "answer": 0,
+          "key": "review-418-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shippai"],
+          "meaning": {
+            "id": "kegagalan",
+            "en": "failure"
+          },
+          "choices": ["しっぱい", "さいかい", "たんじゅん"],
+          "answer": 0,
+          "key": "review-419-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["goukei"],
           "jp": "合計",
           "choices": [
@@ -2916,63 +2950,29 @@
             }
           ],
           "answer": 0,
-          "key": "review-416-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shippai"],
-          "meaning": {
-            "id": "kegagalan",
-            "en": "failure"
-          },
-          "choices": ["しっぱい", "さいかい", "たんじゅん"],
-          "answer": 0,
-          "key": "review-417-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kanari"],
-          "jp": "かなり",
-          "choices": [
-            {
-              "id": "cukup, lumayan",
-              "en": "fairly, quite"
-            },
-            {
-              "id": "bertemu kembali, reuni",
-              "en": "reunion"
-            },
-            {
-              "id": "pemberian nilai, koreksi",
-              "en": "grading, scoring"
-            }
-          ],
-          "answer": 0,
-          "key": "review-419-l02"
+          "key": "review-421-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kanari"],
-          "jp": "かなり",
+          "words": ["hayane"],
+          "jp": "早寝",
           "choices": [
             {
-              "id": "cukup, lumayan",
-              "en": "fairly, quite"
+              "id": "tidur cepat",
+              "en": "going to bed early"
             },
             {
               "id": "bertemu kembali, reuni",
               "en": "reunion"
             },
             {
-              "id": "pemberian nilai, koreksi",
-              "en": "grading, scoring"
+              "id": "perpisahan",
+              "en": "parting, farewell"
             }
           ],
           "answer": 0,
-          "key": "review-415-l03"
+          "key": "review-417-l03"
         },
         {
           "kind": "drill",
@@ -2984,7 +2984,7 @@
           },
           "choices": ["せいこう", "さいかい", "たんじゅん"],
           "answer": 0,
-          "key": "review-420-l04"
+          "key": "review-422-l04"
         }
       ],
       "sessions": [
@@ -2993,17 +2993,17 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-416-l02",
+            "review-418-l02",
             "rev-write-b",
             "rev-match-2",
-            "review-417-l04",
-            "review-419-l02",
+            "review-419-l04",
+            "review-421-l02",
             "rev-write-a2",
             "rev-match-3",
             "rev-listen",
             "rev-write-b2",
-            "review-415-l03",
-            "review-420-l04"
+            "review-417-l03",
+            "review-422-l04"
           ]
         }
       ]

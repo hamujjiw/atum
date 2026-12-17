@@ -76,6 +76,10 @@ export function checkLocale(locale, root = 'content') {
     const exam = read(join('exams', file))
     exam.questions.forEach((q) => question(q, exam.id))
   }
+  for (const file of readdirSync(root).filter((name) => /^tiket-.+\.json$/.test(name))) {
+    const ticket = read(file)
+    ticket.questions.forEach((q) => question(q, ticket.id))
+  }
   for (const group of read('placement.json').kosakata)
     group.questions.forEach((q) => question(q, `penempatan ${group.unit}`))
 

@@ -82,6 +82,7 @@ export function collectContentStrings(root = 'content') {
     add(item.mnemonic, 'meaning')
     if (item.type === 'pattern') add(item.jp, 'meaning')
     for (const word of item.words ?? []) add(word.meaning, 'meaning')
+    add(item.carrier?.meaning, 'meaning')
   }
   for (const story of read('stories.json').stories) {
     add(story.title, 'title')
@@ -130,6 +131,8 @@ export function collectContentStrings(root = 'content') {
   }
   for (const file of readdirSync(join(root, 'exams')))
     read(join('exams', file)).questions.forEach(question)
+  for (const file of readdirSync(root).filter((name) => /^tiket-.+\.json$/.test(name)))
+    read(file).questions.forEach(question)
   for (const group of read('placement.json').kosakata) group.questions.forEach(question)
   // Latihan soal JLPT: penjelasan dan pilihan arti (pilihan Jepang dilewati `choice`).
   for (const file of ['latsol-n5.json', 'latsol-n4.json', 'latsol-n3.json', 'latsol-n2.json'])

@@ -1480,35 +1480,35 @@
           "kind": "carrier",
           "target": "meeting-n",
           "chars": ["議"],
-          "choices": ["meeting-n", "same", "company"]
+          "choices": ["meeting-n", "turn-dial", "rice"]
         },
         {
           "key": "s3-carrier-民",
           "kind": "carrier",
           "target": "juumin",
           "chars": ["民"],
-          "choices": ["juumin", "same", "company"]
+          "choices": ["juumin", "rice", "meeting-n"]
         },
         {
           "key": "s3-carrier-連",
           "kind": "carrier",
           "target": "renkyuu",
           "chars": ["連"],
-          "choices": ["renkyuu", "same", "company"]
+          "choices": ["renkyuu", "meeting-n", "juumin"]
         },
         {
           "key": "s3-carrier-回",
           "kind": "carrier",
           "target": "turn-dial",
           "chars": ["回"],
-          "choices": ["turn-dial", "same", "company"]
+          "choices": ["turn-dial", "juumin", "renkyuu"]
         },
         {
           "key": "s3-carrier-米",
           "kind": "carrier",
           "target": "rice",
           "chars": ["米"],
-          "choices": ["rice", "same", "company"]
+          "choices": ["rice", "renkyuu", "turn-dial"]
         },
         {
           "key": "s3-write-a",
@@ -1644,6 +1644,28 @@
         },
         {
           "kind": "drill",
+          "type": "L03",
+          "words": ["mukashi"],
+          "jp": "むかし",
+          "choices": [
+            {
+              "id": "dulu",
+              "en": "long ago"
+            },
+            {
+              "id": "santai, rileks",
+              "en": "relaxation"
+            },
+            {
+              "id": "sushi putar",
+              "en": "conveyor-belt sushi"
+            }
+          ],
+          "answer": 0,
+          "key": "three-262-l03"
+        },
+        {
+          "kind": "drill",
           "type": "L02",
           "words": ["kouhai"],
           "jp": "こうはい",
@@ -1662,20 +1684,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-263-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tokyo", "udon", "osaka", "not-tasty"],
-          "trains": "hodo-nai",
-          "meaning": {
-            "id": "Udon Tokyo tidak seenak udon Osaka.",
-            "en": "Udon in Tokyo is not as tasty as in Osaka."
-          },
-          "tokens": ["とうきょう", "の", "うどん", "は", "おおさか", "ほど", "おいしくないです"],
-          "distractors": ["新世界"],
-          "key": "three-233-l06"
+          "key": "three-264-l02"
         },
         {
           "kind": "drill",
@@ -1692,6 +1701,28 @@
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["tokyo", "udon", "osaka", "not-tasty"],
+          "trains": "hodo-nai",
+          "meaning": {
+            "id": "Udon Tokyo tidak seenak udon Osaka.",
+            "en": "Udon in Tokyo is not as tasty as in Osaka."
+          },
+          "tokens": ["とうきょう", "の", "うどん", "は", "おおさか", "ほど", "おいしくないです"],
+          "distractors": ["新世界"],
+          "key": "three-233-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tsuutenkaku"],
+          "jp": "つうてんかく",
+          "choices": ["つうてんかく", "リラックス", "ボーナス"],
+          "answer": 0,
+          "key": "three-265-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["kansai", "dashi", "kantou", "kokunai"],
           "trains": "hodo-nai",
           "meaning": {
@@ -1704,12 +1735,25 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["tsuutenkaku"],
-          "jp": "つうてんかく",
-          "choices": ["つうてんかく", "リラックス", "ボーナス"],
+          "type": "L03",
+          "words": ["kigen"],
+          "jp": "きげん",
+          "choices": [
+            {
+              "id": "batas waktu",
+              "en": "time limit, due date"
+            },
+            {
+              "id": "santai, rileks",
+              "en": "relaxation"
+            },
+            {
+              "id": "tunjangan",
+              "en": "allowance"
+            }
+          ],
           "answer": 0,
-          "key": "three-264-l02j"
+          "key": "three-266-l03"
         },
         {
           "kind": "drill",
@@ -1751,54 +1795,6 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["mukashi"],
-          "jp": "むかし",
-          "choices": [
-            {
-              "id": "dulu",
-              "en": "long ago"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "sushi putar",
-              "en": "conveyor-belt sushi"
-            }
-          ],
-          "answer": 0,
-          "key": "three-261-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "osaka", "tokubetsu", "town"],
-          "trains": "nitotte",
-          "meaning": {
-            "id": "Bagi saya, Osaka adalah kota yang istimewa.",
-            "en": "For me, Osaka is a special city."
-          },
-          "tokens": ["私", "にとって", "おおさか", "は", "とくべつ", "な", "町", "です"],
-          "distractors": ["つうてんかく"],
-          "key": "three-271-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["family", "self", "taisetsu"],
-          "trains": "nitotte",
-          "meaning": {
-            "id": "Keluarga itu berharga bagi saya.",
-            "en": "My family is precious to me."
-          },
-          "tokens": ["かぞく", "は", "私", "にとって", "大切", "です"],
-          "distractors": ["つうてんかく"],
-          "key": "three-272-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
           "words": ["keeki"],
           "jp": "ケーキ",
@@ -1817,7 +1813,33 @@
             }
           ],
           "answer": 0,
-          "key": "three-286-l02"
+          "key": "three-268-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "osaka", "tokubetsu", "town"],
+          "trains": "nitotte",
+          "meaning": {
+            "id": "Bagi saya, Osaka adalah kota yang istimewa.",
+            "en": "For me, Osaka is a special city."
+          },
+          "tokens": ["私", "にとって", "おおさか", "は", "とくべつ", "な", "町", "です"],
+          "distractors": ["つうてんかく"],
+          "key": "three-277-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["family", "self", "taisetsu"],
+          "trains": "nitotte",
+          "meaning": {
+            "id": "Keluarga itu berharga bagi saya.",
+            "en": "My family is precious to me."
+          },
+          "tokens": ["かぞく", "は", "私", "にとって", "大切", "です"],
+          "distractors": ["つうてんかく"],
+          "key": "three-278-l06"
         },
         {
           "kind": "drill",
@@ -1830,19 +1852,7 @@
           },
           "tokens": ["新人", "は", "きそく", "を", "守る", "べきです"],
           "distractors": ["むかし"],
-          "key": "three-273-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yuuryou"],
-          "meaning": {
-            "id": "berbayar",
-            "en": "paid, fee-based"
-          },
-          "choices": ["有料", "リラックス", "きゅうか"],
-          "answer": 0,
-          "key": "three-285-l04"
+          "key": "three-279-l06"
         },
         {
           "kind": "drill",
@@ -1855,41 +1865,19 @@
           },
           "tokens": ["会議", "には", "早め", "に", "行く", "べきです"],
           "distractors": ["せんぱい"],
-          "key": "three-274-l06"
+          "key": "three-280-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shishutsu"],
+          "words": ["yuuryou"],
           "meaning": {
-            "id": "pengeluaran",
-            "en": "expenditure"
+            "id": "berbayar",
+            "en": "paid, fee-based"
           },
-          "choices": ["ししゅつ", "リラックス", "かいてんずし"],
+          "choices": ["有料", "リラックス", "きゅうか"],
           "answer": 0,
-          "key": "three-289-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kigen"],
-          "jp": "きげん",
-          "choices": [
-            {
-              "id": "batas waktu",
-              "en": "time limit, due date"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "tunjangan",
-              "en": "allowance"
-            }
-          ],
-          "answer": 0,
-          "key": "three-284-l03"
+          "key": "three-291-l04"
         },
         {
           "kind": "drill",
@@ -1911,7 +1899,19 @@
             }
           ],
           "answer": 0,
-          "key": "three-290-l02"
+          "key": "three-292-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shishutsu"],
+          "meaning": {
+            "id": "pengeluaran",
+            "en": "expenditure"
+          },
+          "choices": ["ししゅつ", "リラックス", "かいてんずし"],
+          "answer": 0,
+          "key": "three-295-l04"
         }
       ],
       "sessions": [
@@ -1950,33 +1950,33 @@
             }
           ],
           "exercises": [
-            "s3-carrier-回",
             "three-246-l04",
-            "three-263-l02",
-            "s3-carrier-米",
-            "three-233-l06",
+            "three-262-l03",
+            "three-264-l02",
             "three-248-l04",
+            "three-233-l06",
+            "three-265-l02j",
             "three-234-l06",
-            "three-264-l02j",
+            "three-266-l03",
             "three-235-l06",
             "three-250-l04",
             "three-236-l06",
-            "three-261-l03"
+            "three-268-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-271-l06",
+            "three-277-l06",
             "s3-carrier-連",
-            "three-272-l06",
-            "three-286-l02",
-            "three-273-l06",
-            "three-285-l04",
-            "three-274-l06",
-            "three-289-l04",
-            "three-284-l03",
-            "three-290-l02"
+            "three-278-l06",
+            "s3-carrier-米",
+            "three-279-l06",
+            "s3-carrier-回",
+            "three-280-l06",
+            "three-291-l04",
+            "three-292-l02",
+            "three-295-l04"
           ]
         }
       ]
@@ -2053,7 +2053,7 @@
           },
           "tokens": ["社員", "にとって", "休み", "は", "大切", "です"],
           "distractors": ["つうてんかく"],
-          "key": "four-312-l06"
+          "key": "four-315-l06"
         },
         {
           "kind": "drill",
@@ -2075,7 +2075,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-314-l02"
+          "key": "four-317-l02"
         },
         {
           "kind": "drill",
@@ -2087,7 +2087,7 @@
           },
           "choices": ["本物", "リラックス", "きゅうか"],
           "answer": 0,
-          "key": "four-332-l04"
+          "key": "four-335-l04"
         },
         {
           "kind": "drill",
@@ -2100,8 +2100,7 @@
           },
           "tokens": ["朝ご飯", "を", "食べずに", "会社", "へ", "行きました"],
           "distractors": ["つうてんかく"],
-          "alternatives": [["食べずに", "会社", "へ", "朝ご飯", "を", "行きました"]],
-          "key": "four-315-l06"
+          "key": "four-318-l06"
         },
         {
           "kind": "drill",
@@ -2123,7 +2122,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-317-l02"
+          "key": "four-320-l02"
         },
         {
           "kind": "drill",
@@ -2145,7 +2144,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-313-l03"
+          "key": "four-316-l03"
         },
         {
           "kind": "drill",
@@ -2158,8 +2157,7 @@
           },
           "tokens": ["地図", "を", "使わずに", "うめだ", "まで", "行きました"],
           "distractors": ["むかし"],
-          "alternatives": [["使わずに", "うめだ", "まで", "地図", "を", "行きました"]],
-          "key": "four-335-l06"
+          "key": "four-338-l06"
         },
         {
           "kind": "drill",
@@ -2171,7 +2169,7 @@
           },
           "choices": ["安売り", "リラックス", "ボーナス"],
           "answer": 0,
-          "key": "four-336-l04"
+          "key": "four-339-l04"
         },
         {
           "kind": "drill",
@@ -2193,7 +2191,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-354-l03"
+          "key": "four-357-l03"
         },
         {
           "kind": "drill",
@@ -2215,7 +2213,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-356-l02"
+          "key": "four-359-l02"
         },
         {
           "kind": "drill",
@@ -2228,7 +2226,7 @@
           },
           "tokens": ["つうやく", "として", "おおさか", "の", "会社", "で", "働きます"],
           "distractors": ["なかま"],
-          "key": "four-337-l06"
+          "key": "four-340-l06"
         },
         {
           "kind": "drill",
@@ -2240,7 +2238,7 @@
           },
           "choices": ["ねさげ", "リラックス", "手当"],
           "answer": 0,
-          "key": "four-338-l04"
+          "key": "four-341-l04"
         },
         {
           "kind": "drill",
@@ -2249,7 +2247,7 @@
           "jp": "新世界",
           "choices": ["新世界", "リラックス", "ギョーザ"],
           "answer": 0,
-          "key": "four-357-l02j"
+          "key": "four-360-l02j"
         },
         {
           "kind": "drill",
@@ -2271,7 +2269,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-358-l03"
+          "key": "four-361-l03"
         },
         {
           "kind": "drill",
@@ -2284,7 +2282,7 @@
           },
           "tokens": ["けんしゅうせい", "として", "にほん", "に", "来ました"],
           "distractors": ["新世界"],
-          "key": "four-339-l06"
+          "key": "four-342-l06"
         },
         {
           "kind": "drill",
@@ -2296,7 +2294,7 @@
           },
           "choices": ["ねあげ", "リラックス", "ボーナス"],
           "answer": 0,
-          "key": "four-340-l04"
+          "key": "four-343-l04"
         },
         {
           "kind": "drill",
@@ -2318,7 +2316,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-360-l02"
+          "key": "four-363-l02"
         },
         {
           "kind": "drill",
@@ -2340,7 +2338,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-362-l03"
+          "key": "four-365-l03"
         }
       ],
       "sessions": [
@@ -2349,32 +2347,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-312-l06",
-            "four-314-l02",
-            "s4-write-a",
-            "four-332-l04",
-            "s4-write-a2",
             "four-315-l06",
             "four-317-l02",
-            "four-313-l03",
+            "s4-write-a",
+            "four-335-l04",
+            "s4-write-a2",
+            "four-318-l06",
+            "four-320-l02",
+            "four-316-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-335-l06",
-            "four-336-l04",
-            "four-354-l03",
-            "four-356-l02",
-            "four-337-l06",
-            "four-338-l04",
-            "four-357-l02j",
-            "four-358-l03",
-            "four-339-l06",
-            "four-340-l04",
-            "four-360-l02",
-            "four-362-l03"
+            "four-338-l06",
+            "four-339-l04",
+            "four-357-l03",
+            "four-359-l02",
+            "four-340-l06",
+            "four-341-l04",
+            "four-360-l02j",
+            "four-361-l03",
+            "four-342-l06",
+            "four-343-l04",
+            "four-363-l02",
+            "four-365-l03"
           ]
         }
       ]
@@ -2434,7 +2432,7 @@
           },
           "tokens": ["だいひょう", "として", "会議", "に", "行きます"],
           "distractors": ["むかし"],
-          "key": "palm-379-l06"
+          "key": "palm-382-l06"
         },
         {
           "kind": "drill",
@@ -2456,7 +2454,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-384-l03"
+          "key": "palm-387-l03"
         },
         {
           "kind": "drill",
@@ -2468,7 +2466,7 @@
           },
           "choices": ["けいひ", "リラックス", "きゅうか"],
           "answer": 0,
-          "key": "palm-385-l04"
+          "key": "palm-388-l04"
         },
         {
           "kind": "drill",
@@ -2490,7 +2488,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-386-l02"
+          "key": "palm-389-l02"
         },
         {
           "kind": "drill",
@@ -2503,7 +2501,7 @@
           },
           "tokens": ["おおさか", "に", "引っ越した", "ばかりです"],
           "distractors": ["つうてんかく"],
-          "key": "palm-380-l06"
+          "key": "palm-383-l06"
         },
         {
           "kind": "drill",
@@ -2512,7 +2510,7 @@
           "jp": "なかま",
           "choices": ["なかま", "リラックス", "ボーナス"],
           "answer": 0,
-          "key": "palm-387-l02j"
+          "key": "palm-390-l02j"
         },
         {
           "kind": "drill",
@@ -2534,7 +2532,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-388-l03"
+          "key": "palm-391-l03"
         },
         {
           "kind": "drill",
@@ -2546,7 +2544,7 @@
           },
           "choices": ["しはらい", "リラックス", "手当"],
           "answer": 0,
-          "key": "palm-389-l04"
+          "key": "palm-392-l04"
         },
         {
           "kind": "drill",
@@ -2560,7 +2558,7 @@
           "tokens": ["駅", "で", "たばこ", "を", "すわない", "ことになっています"],
           "distractors": ["せんぱい"],
           "alternatives": [["たばこ", "を", "駅", "で", "すわない", "ことになっています"]],
-          "key": "palm-381-l06"
+          "key": "palm-384-l06"
         }
       ],
       "sessions": [
@@ -2568,17 +2566,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-379-l06",
-            "palm-384-l03",
-            "palm-385-l04",
-            "palm-386-l02",
+            "palm-382-l06",
+            "palm-387-l03",
+            "palm-388-l04",
+            "palm-389-l02",
             "palm-write-b",
-            "palm-380-l06",
-            "palm-387-l02j",
-            "palm-388-l03",
+            "palm-383-l06",
+            "palm-390-l02j",
+            "palm-391-l03",
             "palm-write-b2",
-            "palm-389-l04",
-            "palm-381-l06"
+            "palm-392-l04",
+            "palm-384-l06"
           ]
         }
       ]
@@ -2664,7 +2662,7 @@
           },
           "choices": ["食べたくて", "食べれば", "食べずに"],
           "answer": 0,
-          "key": "review-415-l04"
+          "key": "review-418-l04"
         },
         {
           "kind": "drill",
@@ -2686,7 +2684,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-417-l02"
+          "key": "review-420-l02"
         },
         {
           "kind": "drill",
@@ -2699,7 +2697,7 @@
           },
           "tokens": ["社員", "は", "せいふく", "を", "着る", "ことになっています"],
           "distractors": ["つうてんかく"],
-          "key": "review-422-l06"
+          "key": "review-425-l06"
         },
         {
           "kind": "drill",
@@ -2711,7 +2709,7 @@
           },
           "choices": ["ねむくて", "食べたくて", "うれしくて"],
           "answer": 0,
-          "key": "review-419-l04"
+          "key": "review-422-l04"
         },
         {
           "kind": "drill",
@@ -2733,7 +2731,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-421-l02"
+          "key": "review-424-l02"
         },
         {
           "kind": "drill",
@@ -2746,7 +2744,7 @@
           },
           "tokens": ["ごみ", "は", "朝", "出す", "ことになっています"],
           "distractors": ["つうてんかく"],
-          "key": "review-426-l06"
+          "key": "review-429-l06"
         },
         {
           "kind": "drill",
@@ -2768,7 +2766,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-416-l03"
+          "key": "review-419-l03"
         }
       ],
       "sessions": [
@@ -2777,18 +2775,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-415-l04",
-            "review-417-l02",
-            "review-422-l06",
+            "review-418-l04",
+            "review-420-l02",
+            "review-425-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-419-l04",
-            "review-421-l02",
+            "review-422-l04",
+            "review-424-l02",
             "rev-write-a2",
-            "review-426-l06",
+            "review-429-l06",
             "rev-match-3",
             "rev-write-b2",
-            "review-416-l03"
+            "review-419-l03"
           ]
         }
       ]
