@@ -1,5 +1,5 @@
 import { type AnimationEvent, type MouseEvent, type ReactNode } from 'react'
-import { NavLink, useLocation } from 'react-router'
+import { Link, NavLink, useLocation, useMatch } from 'react-router'
 import { Icon } from '@/components/ui'
 import { kanaPassed } from '@/domain/kanaGate'
 import { useKanaLock } from '@/hooks/useKanaLock'
@@ -36,7 +36,14 @@ export function NavItems({
   const showKanaLock = useKanaLock()
   const locked = !kanaPassed(progress.kana)
   const { pathname, search } = useLocation()
+  const onLearn = Boolean(useMatch('/belajar/*'))
+  const onProfile = Boolean(useMatch('/profil/*'))
   const inShop = shopItem && search.includes('tab=toko')
+  const learnActive = onLearn || pathname.startsWith('/kota')
+  const profileActive =
+    onProfile ||
+    (pathname.startsWith('/lemari') && !inShop) ||
+    (settingsInProfile && pathname.startsWith('/pengaturan'))
   const hasNewLetter = useLetters().fresh.length > 0
   const kanaStarted = Object.keys(srs.items).some((id) => id.startsWith('kana:'))
   const labelClass = showLabels ? styles.navLabel : 'sr-only'
@@ -49,12 +56,12 @@ export function NavItems({
   }
   return (
     <>
-      <NavLink
+      <Link
         to="/belajar"
         data-tab="learn"
         data-tour="tab-learn"
-        aria-current={pathname.startsWith('/kota') ? 'page' : undefined}
-        className={({ isActive }) => link({ isActive: isActive || pathname.startsWith('/kota') })}
+        aria-current={learnActive ? 'page' : undefined}
+        className={link({ isActive: learnActive })}
         {...jellyProps}
         aria-disabled={locked || undefined}
         aria-haspopup={locked ? 'dialog' : undefined}
@@ -71,7 +78,7 @@ export function NavItems({
           {locked && <Icon name="lock" size={16} className={styles.navLock} />}
         </span>
         <span className={labelClass}>{t.nav.learn}</span>
-      </NavLink>
+      </Link>
       <NavLink
         to="/ulangan"
         data-tab="review"
@@ -105,24 +112,12 @@ export function NavItems({
         <span className={labelClass}>{t.nav.words}</span>
       </NavLink>
       {beforeProfile}
-      <NavLink
+      <Link
         to="/profil"
         data-tab="profile"
         data-tour="tab-profile"
-        aria-current={
-          (pathname.startsWith('/lemari') && !inShop) ||
-          (settingsInProfile && pathname.startsWith('/pengaturan'))
-            ? 'page'
-            : undefined
-        }
-        className={({ isActive }) =>
-          link({
-            isActive:
-              isActive ||
-              (pathname.startsWith('/lemari') && !inShop) ||
-              (settingsInProfile && pathname.startsWith('/pengaturan')),
-          })
-        }
+        aria-current={profileActive ? 'page' : undefined}
+        className={link({ isActive: profileActive })}
         {...jellyProps}
       >
         <span className={styles.iconWrap}>
@@ -131,7 +126,7 @@ export function NavItems({
         </span>
         <span className={labelClass}>{t.nav.profile}</span>
         {hasNewLetter && <span className="sr-only">, {t.nav.letterBadge.toLowerCase()}</span>}
-      </NavLink>
+      </Link>
     </>
   )
 }

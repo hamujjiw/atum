@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import player from '@/components/player/Player.module.css'
@@ -8,13 +8,17 @@ import {
   buildFlashDeck,
   FLASH_BONUS_SECONDS,
   FLASH_KEY,
+  FLASH_MIN_WORDS,
   FLASH_SECONDS,
+  flashAvailable,
   flashBonus,
   type FlashScope,
 } from '@/domain/flash'
 import type { ChoiceQuestion } from '@/domain/content'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useAppState } from '@/hooks/useAppState'
+import { useGuestGate } from '@/hooks/useGuestGate'
+import { AidContext, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { audioService, progressService } from '@/services'
 import { itemsById } from '@/services/local/contentService'
@@ -48,12 +52,15 @@ export function FlashChallenge() {
     navigate(origin)
   }
   const { user, progress } = useAppState()
+  const { blocked: guestBlocked, go, prompt: guestPrompt } = useGuestGate()
   const autoAudio = user?.settings.autoAudio ?? true
   const srs = useActiveSrs(true)
+  const available = useMemo(() => flashAvailable(srs.items, itemsById), [srs.items])
   const [scope, setScope] = useState<FlashScope>('recent')
   const [run, setRun] = useState<Run | null>(null)
   const [now, setNow] = useState(() => Date.now())
   const [picked, setPicked] = useState<string | null>(null)
+  const pickedRef = useRef<string | null>(null)
   const [bonus, setBonus] = useState(0)
   const [outcome, setOutcome] = useState<FlashOutcome | null>(null)
   const [streakShown, setStreakShown] = useState(false)
@@ -67,7 +74,7 @@ export function FlashChallenge() {
     }
   }, [])
 
-  const playing = run !== null && outcome === null
+  const playing = run !== null && run.deck.length > 0 && outcome === null
   const left = run ? Math.max(0, run.endAt - now) : FLASH_SECONDS * 1000
 
   useEffect(() => {
@@ -97,39 +104,61 @@ export function FlashChallenge() {
   }, [playing, deck, index])
 
   useEffect(() => {
-    if (!run || outcome || left > 0 || finishing.current) return
+    if (!run || run.deck.length === 0 || outcome || left > 0 || finishing.current) return
+    let alive = true
     finishing.current = true
     window.clearTimeout(revealTimer.current)
     audioService.stop()
     audioService.cue('done')
     void progressService
       .completeFlash({ answers: run.answers, score: run.score })
-      .then((next) => setOutcome(next))
+      .then((next) => {
+        if (alive) setOutcome(next)
+      })
+      .catch(() => {
+        finishing.current = false
+      })
+    return () => {
+      alive = false
+    }
   }, [run, outcome, left])
 
   const start = () => {
-    const deck = buildFlashDeck(srs.items, itemsById, scope, audioService.hasVoice)
+    const nextDeck = buildFlashDeck(srs.items, itemsById, scope, audioService.hasVoice)
+    if (nextDeck.length === 0) return
     window.clearTimeout(revealTimer.current)
     audioService.stop()
     finishing.current = false
+    pickedRef.current = null
     setOutcome(null)
     setStreakShown(false)
     setPicked(null)
-    setNow(Date.now())
+    setBonus(0)
+    const started = Date.now()
+    setNow(started)
     setRun({
-      deck,
+      deck: nextDeck,
       index: 0,
       score: 0,
       combo: 0,
-      endAt: Date.now() + FLASH_SECONDS * 1000,
+      endAt: started + FLASH_SECONDS * 1000,
       answers: [],
     })
   }
 
-  const question = run ? run.deck[run.index % run.deck.length] : undefined
+  const retry = () => {
+    if (guestBlocked) {
+      go('/ulangan/kilat', { state: { from: origin } })
+      return
+    }
+    start()
+  }
+
+  const question = run && run.deck.length > 0 ? run.deck[run.index % run.deck.length] : undefined
 
   const answer = (choice: string) => {
-    if (!run || !question || picked !== null || left <= 0) return
+    if (!run || !question || pickedRef.current !== null || left <= 0) return
+    pickedRef.current = choice
     const correct = choice === question.answer
     const combo = correct ? run.combo + 1 : 0
     const extra = correct ? flashBonus(combo) : 0
@@ -147,6 +176,7 @@ export function FlashChallenge() {
     })
     revealTimer.current = window.setTimeout(() => {
       if (finishing.current) return
+      pickedRef.current = null
       setPicked(null)
       setRun((current) => (current ? { ...current, index: current.index + 1 } : current))
     }, REVEAL_MS)
@@ -155,7 +185,7 @@ export function FlashChallenge() {
   if (outcome && run) {
     const exit = (
       <>
-        <Button block onClick={start} autoFocus>
+        <Button block onClick={retry} autoFocus>
           {t.review.flash.again}
         </Button>
         <Button block variant="ghost" onClick={leave}>
@@ -163,21 +193,30 @@ export function FlashChallenge() {
         </Button>
       </>
     )
-    if (streakShown) return <HabitScreen stack outcome={outcome} actions={exit} />
+    if (streakShown)
+      return (
+        <>
+          <HabitScreen stack outcome={outcome} actions={exit} />
+          {guestPrompt}
+        </>
+      )
     return (
-      <FlashResult
-        score={run.score}
-        outcome={outcome}
-        actions={
-          outcome.streak.increased ? (
-            <Button block onClick={() => setStreakShown(true)} autoFocus>
-              {t.common.continue}
-            </Button>
-          ) : (
-            exit
-          )
-        }
-      />
+      <>
+        <FlashResult
+          score={run.score}
+          outcome={outcome}
+          actions={
+            outcome.streak.increased ? (
+              <Button block onClick={() => setStreakShown(true)} autoFocus>
+                {t.common.continue}
+              </Button>
+            ) : (
+              exit
+            )
+          }
+        />
+        {guestPrompt}
+      </>
     )
   }
 
@@ -224,14 +263,21 @@ export function FlashChallenge() {
               }))}
               onChange={setScope}
             />
-            <p className={styles.muted}>{t.review.flash.scopeNote}</p>
+            <p className={styles.muted}>
+              {available ? t.review.flash.scopeNote : t.review.modeLocked(FLASH_MIN_WORDS)}
+            </p>
           </section>
         </div>
         <div className={cx(player.dock, styles.introDock)}>
           <div className={cx(player.foot, styles.introFoot)}>
-            <Button block onClick={start}>
+            <Button block disabled={!available} onClick={start}>
               {t.review.flash.start}
             </Button>
+            {!available && (
+              <Button block variant="ghost" onClick={leave}>
+                {t.common.back}
+              </Button>
+            )}
           </div>
         </div>
       </div>
@@ -268,18 +314,24 @@ export function FlashChallenge() {
         </span>
         {run.combo >= 2 && <span className={styles.combo}>{t.lesson.comboLabel(run.combo)}</span>}
       </div>
-      <div key={run.index} className={cx(player.body, styles.fast)}>
-        <ChoiceExercise
-          question={question}
-          checked={picked !== null}
-          selected={picked}
-          onSelect={answer}
-          muteChoiceAudio
-          autoAudio={
-            (question.type === 'L02' || question.type === 'L03') && autoAudio && playing && left > 0
-          }
-        />
-      </div>
+      <AidContext value={question.bare ? NO_AID : PLACEMENT_AID}>
+        <div key={run.index} className={cx(player.body, styles.fast)}>
+          <ChoiceExercise
+            question={question}
+            checked={picked !== null}
+            selected={picked}
+            onSelect={answer}
+            muteChoiceAudio
+            autoAudio={
+              !question.bare &&
+              (question.type === 'L02' || question.type === 'L03') &&
+              autoAudio &&
+              playing &&
+              left > 0
+            }
+          />
+        </div>
+      </AidContext>
     </div>
   )
 }

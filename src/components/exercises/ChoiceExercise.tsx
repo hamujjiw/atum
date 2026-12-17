@@ -212,9 +212,30 @@ export function ChoiceExercise({
   useEffect(() => {
     if (checked) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.target instanceof HTMLInputElement) return
-      const index = Number(event.key) - 1
-      const choice = choices[index]
+      if (
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.shiftKey ||
+        event.isComposing ||
+        event.keyCode === 229 ||
+        event.defaultPrevented
+      ) {
+        return
+      }
+      if (!/^[1-9]$/.test(event.key)) return
+      const target = event.target as HTMLElement | null
+      if (
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        target?.isContentEditable ||
+        target?.closest('dialog, [role="dialog"]')
+      ) {
+        return
+      }
+      if (document.querySelector('dialog[open]')) return
+      const choice = choices[Number(event.key) - 1]
       if (choice !== undefined) choose(choice)
     }
     window.addEventListener('keydown', onKey)

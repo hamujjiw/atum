@@ -29,6 +29,7 @@ export interface CatPalette {
   tailStripe: string | null
   tailTip: string | null
   armStyle: 'tabby' | 'aceSpot' | 'plain'
+  armColor?: string
   crownStyle: 'tabby3' | 'ace3' | 'miko2' | 'none'
   pattern: PatternId
   ahoge: boolean
@@ -206,15 +207,16 @@ export function resolvePalette(mascot: MascotId, look?: CatLook | null): CatPale
     palette.hasBelly = false
     palette.stripe = sh.main
     palette.shade = '#C5BFC2'
-    palette.earL = '#FFFDF8'
+    palette.earL = sh.main
     palette.earR = sh.main
-    palette.earInL = true
+    palette.earInL = look.color !== 'hitam'
     palette.earInR = look.color !== 'hitam'
     palette.tailBase = sh.main
     palette.tailStripe = null
     palette.tailTip = null
     palette.armStyle = 'plain'
     palette.crownStyle = 'none'
+    palette.darkFaceHalo = look.color === 'hitam'
   } else if (look.pattern === 'tuxedo') {
     palette.fur = sh.main
     palette.belly = '#FFFDF8'
@@ -229,6 +231,7 @@ export function resolvePalette(mascot: MascotId, look?: CatLook | null): CatPale
     palette.tailStripe = null
     palette.tailTip = null
     palette.armStyle = 'plain'
+    palette.armColor = '#FFFDF8'
     palette.crownStyle = 'none'
     palette.darkFaceHalo = look.color === 'hitam'
   } else if (look.pattern === 'calico') {
@@ -241,9 +244,9 @@ export function resolvePalette(mascot: MascotId, look?: CatLook | null): CatPale
     palette.earR = '#3D3942'
     palette.earInL = true
     palette.earInR = false
-    palette.tailBase = '#3D3942'
-    palette.tailStripe = '#EF9C4E'
-    palette.tailTip = null
+    palette.tailBase = '#EF9C4E'
+    palette.tailStripe = null
+    palette.tailTip = '#3D3942'
     palette.armStyle = 'plain'
     palette.crownStyle = 'none'
   } else if (look.pattern === 'siam') {
@@ -261,8 +264,10 @@ export function resolvePalette(mascot: MascotId, look?: CatLook | null): CatPale
     palette.tailStripe = null
     palette.tailTip = null
     palette.armStyle = 'plain'
+    palette.armColor = point
     palette.crownStyle = 'none'
-    if (look.eyes === 'asli') palette.eye = '#3F7BC4'
+    palette.darkFaceHalo = true
+    if (look.eyes === 'asli') palette.eye = EYE_COLORS.biru
   }
 
   return palette

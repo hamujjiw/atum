@@ -63,6 +63,7 @@ html:has(dialog[open]) {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0s !important;
     transition-delay: 0s !important;
@@ -115,6 +116,12 @@ html:has(dialog[open]) {
 @media (min-width: 1024px) {
   html {
     scrollbar-gutter: stable;
+  }
+
+  /* Layar penuh (/mulai) dan tur memakai latar/tirai penuh; hindari jalur scrollbar kosong di tepi kanan. */
+  html:has([data-tour-overlay]),
+  html:has(main > [data-season]) {
+    scrollbar-gutter: auto;
   }
 }
 

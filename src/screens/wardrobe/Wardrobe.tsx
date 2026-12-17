@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { CostumeReward } from '@/components/app/CostumeReward'
@@ -116,7 +116,7 @@ function TierChip({ tier }: { tier: ItemTier }) {
 
 export function Wardrobe() {
   const navigate = useNavigate()
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
   const closet = useCloset()
   const worn = closet.wear ?? null
   const koban = useKoban()
@@ -128,12 +128,23 @@ export function Wardrobe() {
     [view],
   )
   const owned = closet.owned
-  const [tab, setTab] = useState<Tab>(params.get('tab') === 'toko' ? 'shop' : 'mine')
+  const paramTab = params.get('tab')
+  const [prevParamTab, setPrevParamTab] = useState(paramTab)
+  const [tab, setTab] = useState<Tab>(paramTab === 'toko' ? 'shop' : 'mine')
   const [preview, setPreview] = useState<SetId | null>(null)
   const [confirming, setConfirming] = useState(false)
+  const [buying, setBuying] = useState(false)
+  const buyingRef = useRef(false)
   const [reward, setReward] = useState<SetId | null>(null)
   const [cheering, setCheering] = useState(false)
   const [failed, setFailed] = useState(false)
+
+  if (paramTab !== prevParamTab) {
+    setPrevParamTab(paramTab)
+    setTab(paramTab === 'toko' ? 'shop' : 'mine')
+    setPreview(null)
+    setFailed(false)
+  }
 
   // Membuka Toko menghapus titik merah di ikon Toko.
   useEffect(() => {
@@ -168,18 +179,35 @@ export function Wardrobe() {
   const pick = (next: Tab) => {
     setTab(next)
     setPreview(null)
+    setFailed(false)
+    const nextParam = next === 'shop' ? 'toko' : null
+    if (nextParam !== paramTab) {
+      setPrevParamTab(nextParam)
+      setParams(next === 'shop' ? { tab: 'toko' } : {}, { replace: true })
+    }
   }
 
   const buy = async () => {
-    if (!preview) return
-    const result = await progressService.buyItem(preview)
-    setConfirming(false)
-    if (result.ok) {
-      setFailed(false)
-      setReward(preview)
-      setCheering(true)
-      setPreview(null)
-    } else setFailed(true)
+    if (!preview || buyingRef.current) return
+    buyingRef.current = true
+    setBuying(true)
+    const item = preview
+    try {
+      const result = await progressService.buyItem(item)
+      setConfirming(false)
+      if (result.ok) {
+        setFailed(false)
+        setReward(item)
+        setCheering(true)
+        setPreview(null)
+      } else setFailed(true)
+    } catch {
+      setConfirming(false)
+      setFailed(true)
+    } finally {
+      buyingRef.current = false
+      setBuying(false)
+    }
   }
 
   return (
@@ -312,7 +340,10 @@ export function Wardrobe() {
                         tier={entry.tier}
                         afford={koban >= priceOf(entry)}
                         sub={have ? t.wardrobe.owned : undefined}
-                        onClick={() => setPreview(preview === id ? null : id)}
+                        onClick={() => {
+                          setFailed(false)
+                          setPreview(preview === id ? null : id)
+                        }}
                       />
                     )
                   })}
@@ -348,7 +379,10 @@ export function Wardrobe() {
                 className={styles.barButton}
                 disabled={!canAfford}
                 aria-label={`${t.wardrobe.buyAction} ${t.sets[preview].name}, ${t.koban.amount(price)}`}
-                onClick={() => setConfirming(true)}
+                onClick={() => {
+                  setFailed(false)
+                  setConfirming(true)
+                }}
               >
                 {t.wardrobe.buyAction}
               </Button>
@@ -371,7 +405,7 @@ export function Wardrobe() {
         title={preview ? t.wardrobe.confirmTitle(t.sets[preview].name) : ''}
         footer={
           <div className={styles.confirmActions}>
-            <Button block onClick={() => void buy()}>
+            <Button block loading={buying} onClick={() => void buy()}>
               {t.wardrobe.confirmBuy}
             </Button>
             <Button block variant="ghost" onClick={() => setConfirming(false)}>

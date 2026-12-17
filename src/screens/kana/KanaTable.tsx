@@ -113,7 +113,7 @@ export function KanaTable() {
         }}
       />
       {script === 'kanji' ? (
-        <KanjiBoard host={host} />
+        <KanjiBoard host={<TabHost key="kanji" tab="huruf" lines={[]} />} />
       ) : (
         <KanaBoard key={script} script={script} host={host} />
       )}
@@ -271,7 +271,11 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
         </section>
       ))}
 
-      <BottomSheet open={open !== null} onClose={() => setOpen(null)}>
+      <BottomSheet
+        open={open !== null}
+        onClose={() => setOpen(null)}
+        ariaLabel={open ? open.kana : t.kana.title}
+      >
         {open && (
           <div className={styles.sheet}>
             <div className={styles.sheetHero}>
@@ -303,8 +307,8 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
                   className={styles.exampleRow}
                   onClick={() => audioService.play(example.audioText)}
                 >
-                  <HintText text={example.jp} hints={false} className={styles.exampleJp} />
-                  <span className={page.grow}>
+                  <span className={styles.exampleText}>
+                    <HintText text={example.jp} hints={false} className={styles.exampleJp} />
                     <span>{example.meaning}</span>
                     {showRomaji && <span className={page.micro}>{example.romaji}</span>}
                   </span>

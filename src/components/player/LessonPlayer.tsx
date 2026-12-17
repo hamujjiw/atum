@@ -359,7 +359,7 @@ export function LessonPlayer({
       (question.type === 'L07' && typed.trim().length > 0))
 
   const check = () => {
-    if (!question || !canCheck) return
+    if (phase !== 'answering' || !question || !canCheck) return
     if (isChoiceQuestion(question)) grade(isChoiceCorrect(question, choice))
     else if (question.type === 'L06') grade(isOrderCorrect(question, words))
     else if (question.type === 'L07') {
@@ -451,9 +451,23 @@ export function LessonPlayer({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Enter' || exitOpen || leaving) return
+      if (
+        event.key !== 'Enter' ||
+        event.isComposing ||
+        event.keyCode === 229 ||
+        event.defaultPrevented ||
+        exitOpen ||
+        reportOpen ||
+        pop !== null ||
+        leaving ||
+        toTeach !== undefined
+      ) {
+        return
+      }
+      if (document.querySelector('dialog[open]')) return
       const target = event.target as HTMLElement | null
-      if (target?.closest('button, a')) return
+      if (target?.isContentEditable) return
+      if (target?.closest('button, a, textarea, select, dialog, [role="dialog"]')) return
       if (phase === 'answering') check()
       else if (phase === 'checked') next()
     }
@@ -549,22 +563,26 @@ export function LessonPlayer({
               {showQuestionCount && entry && ` · ${entry.index + 1}/${questions.length}`}
             </span>
           )}
-          {question && !silent && (phase === 'answering' || phase === 'checked') && (
-            <IconButton icon="flag" label={t.report.open} onClick={() => setReportOpen(true)} />
-          )}
+          {question &&
+            !silent &&
+            !toTeach &&
+            !pop &&
+            (phase === 'answering' || phase === 'checked') && (
+              <IconButton icon="flag" label={t.report.open} onClick={() => setReportOpen(true)} />
+            )}
         </div>
 
-        {phase === 'cards' && activeCards.length > 0 && (
+        {phase === 'cards' && activeCards.length > 0 && !pop && (
           <CardDeck
             key={`cards-${activeCardSlot}`}
             cards={activeCards}
-            index={cardIndex}
+            index={Math.min(cardIndex, activeCards.length - 1)}
             romajiMode={romajiMode}
             items={items}
             autoAudio={cardAutoAudio}
             onNext={() => {
               if (cardIndex + 1 < activeCards.length) {
-                setCardIndex((value) => value + 1)
+                setCardIndex((value) => Math.min(value + 1, activeCards.length - 1))
               } else {
                 shownCardSlots.current.add(activeCardSlot)
                 setCardIndex(0)

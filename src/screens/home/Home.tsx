@@ -96,6 +96,16 @@ function HomeMap() {
   const [manualTour, setManualTour] = useState(() => navState?.startTour === true)
   const [justArrived] = useState(() => navState?.justArrived === true)
   const [tourDismissed, setTourDismissed] = useState(false)
+  const [seenKey, setSeenKey] = useState(location.key)
+
+  if (location.key !== seenKey) {
+    setSeenKey(location.key)
+    if (navState?.rewards?.length && !reducedMotion()) setRewards(navState.rewards)
+    if (navState?.startTour) {
+      setManualTour(true)
+      setTourDismissed(false)
+    }
+  }
   const [open, setOpen] = useState<{ unit: UnitView; lesson: LessonView } | null>(null)
   const [sheetUnit, setSheetUnit] = useState<UnitView | null>(null)
   const [skipTarget, setSkipTarget] = useState<StageView | null>(null)

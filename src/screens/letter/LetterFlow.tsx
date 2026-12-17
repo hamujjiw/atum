@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import exerciseStyles from '@/components/exercises/Exercises.module.css'
 import { FeedbackPanel } from '@/components/player/FeedbackPanel'
 import type { Reward } from '@/components/app/RewardFly'
@@ -14,6 +14,7 @@ import {
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import { citiesOf, HIDDEN_CITIES, isUpcomingLevel } from '@/domain/city'
 import { gradeClosest, type ReplyGrade } from '@/domain/chatTyping'
+import { hasKanji } from '@/domain/hints'
 import { letterLocation, letterProgress, readVerdict, type LetterScript } from '@/domain/letters'
 import { toKana } from '@/domain/romaji'
 import { useAdmin } from '@/hooks/useAdmin'
@@ -21,7 +22,7 @@ import { useAppState } from '@/hooks/useAppState'
 import { useKanaInput } from '@/hooks/useKanaInput'
 import { useCatName } from '@/hooks/useMascot'
 import { audioService, contentService, progressService, type Outcome } from '@/services'
-import { course } from '@/services/local/contentService'
+import { course, kanaOf } from '@/services/local/contentService'
 import { randomPraise, t } from '@/strings'
 import { Summary as ActivitySummary } from '../lesson/Summary'
 import { resultStats } from '../lesson/format'
@@ -61,42 +62,49 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
   const [read, setRead] = useState<{ readMs: number; saved: number } | null>(null)
   const [correct, setCorrect] = useState(0)
   const [summary, setSummary] = useState<Summary | null>(null)
+  const finishing = useRef(false)
   const questions = letter.questions
 
   const finish = async (info: { readMs: number; saved: number }, right: number) => {
-    const previous = letterProgress(progress, letter.id)
-    const previousBest = previous?.readMsBest
-    const allLetters = await contentService.getLetters()
-    const allCities = citiesOf(course)
-    const letters = allLetters.filter((item) => {
-      const loc = letterLocation(course, item)
-      if (!loc) return true
-      const level = allCities.find((entry) => entry.id === loc.city)?.jlptLevel ?? ''
-      if (isUpcomingLevel(level)) return false
-      return admin || !HIDDEN_CITIES.includes(loc.city)
-    })
-    const lettersBefore = letters.filter(
-      (item) => letterProgress(progress, item.id)?.completedAt != null,
-    ).length
-    const outcome = await progressService.completeLetter({
-      letterId: letter.id,
-      correct: right,
-      total: questions.length,
-      readMs: info.readMs,
-      chars: letter.chars,
-    })
-    setSummary({
-      correct: right,
-      total: questions.length,
-      saved: info.saved,
-      readMs: info.readMs,
-      previousBest,
-      outcome,
-      lettersBefore,
-      lettersDone: lettersBefore + (previous?.completedAt == null ? 1 : 0),
-      lettersTotal: letters.length,
-    })
-    setPhase('done')
+    if (finishing.current) return
+    finishing.current = true
+    try {
+      const previous = letterProgress(progress, letter.id)
+      const previousBest = previous?.readMsBest
+      const allLetters = await contentService.getLetters()
+      const allCities = citiesOf(course)
+      const letters = allLetters.filter((item) => {
+        const loc = letterLocation(course, item)
+        if (!loc) return true
+        const level = allCities.find((entry) => entry.id === loc.city)?.jlptLevel ?? ''
+        if (isUpcomingLevel(level)) return false
+        return admin || !HIDDEN_CITIES.includes(loc.city)
+      })
+      const lettersBefore = letters.filter(
+        (item) => letterProgress(progress, item.id)?.completedAt != null,
+      ).length
+      const outcome = await progressService.completeLetter({
+        letterId: letter.id,
+        correct: right,
+        total: questions.length,
+        readMs: info.readMs,
+        chars: letter.chars,
+      })
+      setSummary({
+        correct: right,
+        total: questions.length,
+        saved: info.saved,
+        readMs: info.readMs,
+        previousBest,
+        outcome,
+        lettersBefore,
+        lettersDone: lettersBefore + (previous?.completedAt == null ? 1 : 0),
+        lettersTotal: letters.length,
+      })
+      setPhase('done')
+    } catch {
+      finishing.current = false
+    }
   }
 
   const afterQuiz = (right: number) => {
@@ -143,7 +151,12 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
   if (summary.outcome.streak.increased) rewards.push({ kind: 'streak', amount: 1 })
   if (summary.outcome.xpGained) rewards.push({ kind: 'xp', amount: summary.outcome.xpGained })
   return (
-    <div className={styles.completion} role="dialog" aria-label={t.letters.stored}>
+    <div
+      className={styles.completion}
+      role="dialog"
+      aria-modal="true"
+      aria-label={t.letters.stored}
+    >
       <ActivitySummary
         title={t.letters.finished}
         outcome={summary.outcome}
@@ -211,9 +224,25 @@ function Quiz({
   const [picked, setPicked] = useState<number | null>(null)
   const [right, setRight] = useState(0)
   const [rereading, setRereading] = useState(false)
+  const dialogRef = useRef<HTMLDivElement>(null)
   const question = questions[index]
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const praise = useMemo(() => randomPraise(), [index])
+  useEffect(() => {
+    if (rereading) return
+    dialogRef.current?.focus({ preventScroll: true })
+    const onKey = (event: KeyboardEvent) => {
+      if (
+        event.key === 'Escape' &&
+        !event.defaultPrevented &&
+        !document.querySelector('dialog[open]')
+      ) {
+        onClose()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose, rereading])
   if (!question) return null
   const checked = picked !== null
   const stateOf = (choice: number): ChoiceState => {
@@ -246,8 +275,11 @@ function Quiz({
     )
   return (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       className={`${styles.card} ${styles.exerciseCard}`}
       role="dialog"
+      aria-modal="true"
       aria-label={t.letters.quizTitle}
     >
       <div className={styles.quizHead}>
@@ -287,20 +319,23 @@ function Quiz({
         </div>
       </div>
       <div className={styles.feedbackDock}>
-        {checked ? (
+        <div
+          className={`${styles.foot} ${styles.footDock} ${checked ? styles.footHeld : ''}`}
+          aria-hidden={checked || undefined}
+        >
+          <Button block variant="ghost" onClick={() => setRereading(true)}>
+            {t.letters.rereadLetter}
+          </Button>
+        </div>
+        {checked && (
           <FeedbackPanel
+            inline
             compact
             correct={picked === question.answer}
             title={picked === question.answer ? praise : t.feedback.wrong}
             actionLabel={t.letters.next}
             onContinue={next}
           />
-        ) : (
-          <div className={styles.foot}>
-            <Button block variant="ghost" onClick={() => setRereading(true)}>
-              {t.letters.rereadLetter}
-            </Button>
-          </div>
         )}
       </div>
     </div>
@@ -319,20 +354,44 @@ function Reply({
   onDone: () => void
 }) {
   const inputId = useId()
+  const dialogRef = useRef<HTMLDivElement>(null)
   const [typed, setTyped] = useState('')
   const kanaInput = useKanaInput(setTyped)
   const [grade, setGrade] = useState<(ReplyGrade & { model: string }) | null>(null)
   const kana = toKana(typed, { final: true }).trim()
+  useEffect(() => {
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    dialogRef.current?.focus({ preventScroll: true })
+    const onKey = (event: KeyboardEvent) => {
+      if (
+        event.key === 'Escape' &&
+        !event.defaultPrevented &&
+        !event.isComposing &&
+        !document.querySelector('dialog[open]')
+      ) {
+        onClose()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      if (previous?.isConnected) previous.focus({ preventScroll: true })
+    }
+  }, [onClose])
   const send = () => {
     if (!kana || grade) return
-    const result = gradeClosest(kana, [reply.model, ...reply.accept])
+    const normalized = hasKanji(kana) ? kanaOf(kana) : kana
+    const result = gradeClosest(normalized, [reply.model, ...reply.accept])
     setGrade(result)
     audioService.cue(result.level === 'far' ? 'wrong' : 'correct')
   }
   return (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       className={`${styles.card} ${styles.exerciseCard}`}
       role="dialog"
+      aria-modal="true"
       aria-label={t.letters.reply}
     >
       <div className={styles.head}>
@@ -384,8 +443,22 @@ function Reply({
         </div>
       </div>
       <div className={styles.feedbackDock}>
-        {grade ? (
+        <div
+          className={`${styles.foot} ${styles.footDock} ${grade ? styles.footHeld : ''}`}
+          aria-hidden={grade !== null || undefined}
+        >
+          <div className={styles.pair}>
+            <Button variant="ghost" onClick={onDone}>
+              {t.letters.skip}
+            </Button>
+            <Button block disabled={!kana} onClick={send}>
+              {t.letters.send}
+            </Button>
+          </div>
+        </div>
+        {grade && (
           <FeedbackPanel
+            inline
             correct={grade.level === 'exact'}
             note={grade.level !== 'exact'}
             title={
@@ -417,17 +490,6 @@ function Reply({
             actionLabel={t.letters.next}
             onContinue={onDone}
           />
-        ) : (
-          <div className={styles.foot}>
-            <div className={styles.pair}>
-              <Button variant="ghost" onClick={onDone}>
-                {t.letters.skip}
-              </Button>
-              <Button block disabled={!kana} onClick={send}>
-                {t.letters.send}
-              </Button>
-            </div>
-          </div>
         )}
       </div>
     </div>

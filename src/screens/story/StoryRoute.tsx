@@ -1,5 +1,5 @@
 import type { Outcome } from '@/services/types'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import type { Reward } from '@/components/app/RewardFly'
 import { HintText } from '@/components/exercises/HintText'
@@ -15,7 +15,7 @@ import {
   ProgressBar,
   type ChoiceState,
 } from '@/components/ui'
-import { hasKanji } from '@/domain/hints'
+import { isJapaneseChoice } from '@/domain/exerciseAudio'
 import { isWearable } from '@/domain/outfit'
 import { shuffle } from '@/domain/shuffle'
 import { unitDone } from '@/domain/pawMap'
@@ -24,11 +24,12 @@ import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useCatName } from '@/hooks/useMascot'
 import { useSpeaking } from '@/hooks/useSpeaking'
+import { cx } from '@/lib/cx'
 import { audioService, progressService } from '@/services'
 import { course, storyOf } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { sceneUrl } from '../chat/scenes'
-import { Loading } from '../lesson/NotReady'
+import { Loading, NotReady } from '../lesson/NotReady'
 import { Summary, SummaryButton } from '../lesson/Summary'
 import styles from './Story.module.css'
 
@@ -65,6 +66,8 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
   const [correct, setCorrect] = useState(0)
   const [rewards, setRewards] = useState<Reward[]>([])
   const [outcome, setOutcome] = useState<Outcome | null>(null)
+  const [failed, setFailed] = useState(false)
+  const completing = useRef(false)
   const [choices] = useState(() => story?.questions.map((question) => shuffle(question.choices)))
 
   const panels = story?.panels.length ?? 0
@@ -119,26 +122,38 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
     })
   }
 
+  const submitStory = () => {
+    if (completing.current) return
+    completing.current = true
+    setFailed(false)
+    void progressService
+      .completeStory({ unitId, correct, total: story.questions.length })
+      .then((nextOutcome) => {
+        const earned: Reward[] = []
+        if (nextOutcome.streak.increased) earned.push({ kind: 'streak', amount: 1 })
+        setRewards(earned)
+        setOutcome(nextOutcome)
+      })
+      .catch(() => {
+        completing.current = false
+        setFailed(true)
+      })
+  }
+
   const next = () => {
     if (panel && lineIndex + 1 < panel.lines.length) {
       setLineIndex(lineIndex + 1)
       setShowMeaning(false)
       return
     }
+    if (index >= total) return
     setLineIndex(0)
     setPicked(null)
     setShowMeaning(false)
     if (index + 1 === total) {
       audioService.stopMusic()
       audioService.cue('done')
-      void progressService
-        .completeStory({ unitId, correct, total: story.questions.length })
-        .then((outcome) => {
-          const earned: Reward[] = []
-          if (outcome.streak.increased) earned.push({ kind: 'streak', amount: 1 })
-          setRewards(earned)
-          setOutcome(outcome)
-        })
+      submitStory()
     }
     setIndex(index + 1)
   }
@@ -158,6 +173,13 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
   }
 
   if (done) {
+    if (failed)
+      return (
+        <NotReady
+          message={t.lesson.loadFailed}
+          action={{ label: t.common.retry, onClick: submitStory }}
+        />
+      )
     if (!outcome) return <Loading />
     return (
       <Summary
@@ -200,7 +222,7 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
       </div>
       <div className={styles.progress}>
         <ProgressBar
-          value={index / total}
+          value={Math.min(index + 1, total) / Math.max(1, total)}
           label={t.story.progress(Math.min(index + 1, total), total)}
           tone="primary"
           segments={total}
@@ -223,12 +245,16 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
                     : 'front'
                 const isTalking = speaking && line?.who === entry.who
                 return (
-                  <div key={entry.who} className={styles.cat}>
+                  <div key={entry.who} className={styles.cat} data-facing={facing}>
+                    {entry.outfit === 'koper' && (
+                      <img className={styles.suitcase} src={sceneUrl('koper')} alt="" />
+                    )}
                     {entry.who === 'me' ? (
                       <Cat
                         mood={entry.mood}
                         facing={facing}
                         talking={isTalking}
+                        outfit={isWearable(entry.outfit) ? entry.outfit : undefined}
                         size="100%"
                         label={myName}
                       />
@@ -284,43 +310,56 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
       )}
 
       {question && (
-        <div className={styles.question} data-checked={picked !== null || undefined}>
-          {picked === null && <Cat mood="idle" size={88} label="" />}
+        <div className={styles.question}>
+          <Cat
+            mood={picked === null ? 'idle' : picked === question.answer ? 'happy' : 'sad'}
+            size={88}
+            label=""
+          />
           <span className={styles.kicker}>{t.story.question}</span>
           <h1 className={styles.prompt}>
-            {hasKanji(question.prompt) ? <Jp>{question.prompt}</Jp> : question.prompt}
+            {isJapaneseChoice(question.prompt) ? <Jp>{question.prompt}</Jp> : question.prompt}
           </h1>
           <div className={styles.choices}>
             {(choices[index - panels] ?? []).map((choice) => (
               <ChoiceButton
                 key={choice}
                 state={stateOf(choice)}
-                className={!hasKanji(choice) && choice.length > 44 ? styles.choiceLong : undefined}
+                className={
+                  !isJapaneseChoice(choice) && choice.length > 44 ? styles.choiceLong : undefined
+                }
                 onClick={() => choose(choice)}
               >
-                {hasKanji(choice) ? <Jp>{choice}</Jp> : choice}
+                {isJapaneseChoice(choice) ? <Jp>{choice}</Jp> : choice}
               </ChoiceButton>
             ))}
           </div>
         </div>
       )}
 
-      {!(question && picked !== null) && (
-        <div className={styles.foot}>
+      <div className={styles.dock}>
+        <div
+          className={cx(
+            styles.foot,
+            Boolean(question) && styles.footQuiz,
+            Boolean(question && picked !== null) && styles.footHeld,
+          )}
+          aria-hidden={Boolean(question && picked !== null) || undefined}
+        >
           <Button block disabled={Boolean(question) && picked === null} onClick={next}>
             {t.common.continue}
           </Button>
         </div>
-      )}
-      {question && picked !== null && (
-        <FeedbackPanel
-          inline
-          compact
-          correct={picked === question.answer}
-          title={picked === question.answer ? t.chat.exact : t.feedback.wrong}
-          onContinue={next}
-        />
-      )}
+        {question && picked !== null && (
+          <FeedbackPanel
+            inline
+            compact
+            correct={picked === question.answer}
+            title={picked === question.answer ? t.chat.exact : t.feedback.wrong}
+            onContinue={next}
+          />
+        )}
+      </div>
     </main>
   )
 }

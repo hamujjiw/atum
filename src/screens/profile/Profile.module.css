@@ -75,10 +75,16 @@
   z-index: 1;
   right: calc(var(--tap-min) * 2 + var(--space-4));
   bottom: calc(var(--cat-head) + 4px);
-  left: calc(var(--tap-min) * 2 + var(--space-4));
+  left: var(--space-3);
   display: flex;
   justify-content: center;
   pointer-events: none;
+}
+
+@media (min-width: 480px) {
+  .bubbleSlot {
+    left: calc(var(--tap-min) * 2 + var(--space-4));
+  }
 }
 
 @media (max-width: 374px) {

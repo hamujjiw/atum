@@ -76,12 +76,7 @@ export function ProgressBar({
     const widthPct = Math.min(1, Math.max(0, fraction)) * 100
     return (
       <div
-        className={cx(
-          styles.fill,
-          styles[effectiveTone],
-          fraction <= 0 && styles.empty,
-          level !== 'base' && styles.heated,
-        )}
+        className={cx(styles.fill, styles[effectiveTone], fraction <= 0 && styles.empty)}
         style={{ width: `${widthPct}%` }}
       >
         <span className={styles.gloss} aria-hidden="true" />

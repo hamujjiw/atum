@@ -314,7 +314,7 @@ function Tile({
       aria-checked={on}
       aria-pressed={undefined}
       state={on ? 'selected' : 'idle'}
-      className={cx(styles.tile, on && styles.on)}
+      className={styles.tile}
       onClick={onSelect}
     >
       <span className={styles.tileContent}>

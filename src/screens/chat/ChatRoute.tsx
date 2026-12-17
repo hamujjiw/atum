@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import type { Reward } from '@/components/app/RewardFly'
 import type { PlayerResult } from '@/components/player/LessonPlayer'
@@ -12,7 +12,7 @@ import { chatUnitIds, course } from '@/services/local/contentService'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
 import { resultStats } from '../lesson/format'
-import { Loading } from '../lesson/NotReady'
+import { Loading, NotReady } from '../lesson/NotReady'
 import { Summary, SummaryButton } from '../lesson/Summary'
 import { ChatPlayer } from './ChatPlayer'
 
@@ -20,15 +20,19 @@ type Phase = 'chat' | 'summary'
 
 /** Ngobrol dengan kucing lain di tempat yang sesuai situasinya, ditawarkan setelah pelajaran percakapan tiap unit. */
 export function ChatRoute() {
+  const [params] = useSearchParams()
+  const requested = params.get('unit')
+  return <ChatSession key={requested ?? ''} requested={requested} />
+}
+
+function ChatSession({ requested }: { requested: string | null }) {
   const navigate = useNavigate()
   const { progress } = useAppState()
   const mascot = useMascot()
-  const [params] = useSearchParams()
   const admin = useAdmin()
   // Obrolan dibekukan saat rute dibuka, supaya tidak berganti setelah hasilnya disimpan. Admin bisa membuka
   // obrolan unit mana pun lewat ?unit=u5; pengguna biasa hanya boleh membuka obrolan yang sudah terbuka.
   const [offer] = useState(() => {
-    const requested = params.get('unit')
     if (requested) {
       if (!chatUnitIds.has(requested)) return null
       if (!admin && !isChatUnlocked(course, progress, requested)) return null
@@ -36,6 +40,7 @@ export function ChatRoute() {
     }
     return nextChat(course, progress, mascot, chatUnitIds)
   })
+  const finishing = useRef(false)
   const scripts = useAsync(() => contentService.getChats(), [])
   const turns = useMemo(
     () =>
@@ -67,6 +72,13 @@ export function ChatRoute() {
 
   if (!offer) return <Navigate to="/belajar" replace />
   if (scripts.status === 'loading') return <Loading />
+  if (scripts.status === 'failed')
+    return (
+      <NotReady
+        message={t.lesson.loadFailed}
+        action={{ label: t.common.retry, onClick: scripts.retry }}
+      />
+    )
   if (turns.length === 0) return <Navigate to="/belajar" replace />
 
   const name = t.mascots[offer.partner].name
@@ -83,18 +95,24 @@ export function ChatRoute() {
         startedAt={startedAt}
         onExit={leave}
         onFinish={async (result) => {
+          if (finishing.current) return
+          finishing.current = true
           audioService.stopMusic()
-          const outcome = await progressService.completeChat({
-            unitId: offer.unit.id,
-            answers: result.answers.map((answer) => ({
-              itemIds: answer.itemIds,
-              correct: answer.correct,
-            })),
-            accuracy: result.accuracy,
-            perfect: result.perfect,
-          })
-          setDone({ outcome, result })
-          setPhase('summary')
+          try {
+            const outcome = await progressService.completeChat({
+              unitId: offer.unit.id,
+              answers: result.answers.map((answer) => ({
+                itemIds: answer.itemIds,
+                correct: answer.correct,
+              })),
+              accuracy: result.accuracy,
+              perfect: result.perfect,
+            })
+            setDone({ outcome, result })
+            setPhase('summary')
+          } catch {
+            finishing.current = false
+          }
         }}
       />
     )

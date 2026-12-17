@@ -633,8 +633,39 @@
   background: var(--color-background);
 }
 
+.rubyUnit {
+  display: inline;
+}
+
 .feedbackDock {
+  display: grid;
   flex-shrink: 0;
+}
+
+.feedbackDock > * {
+  grid-area: 1 / 1;
+  align-self: end;
+}
+
+.feedbackDock > section {
+  position: relative;
+  inset: auto;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.footHeld {
+  visibility: hidden;
+}
+
+.footDock {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 112px;
+}
+
+.exerciseCard:focus {
+  outline: none;
 }
 
 @media (min-width: 1024px) {
@@ -646,10 +677,6 @@
   .exerciseCard .step {
     flex: 0 1 auto;
     padding-block: var(--space-6);
-  }
-
-  .feedbackDock > section {
-    position: relative;
   }
 }
 
