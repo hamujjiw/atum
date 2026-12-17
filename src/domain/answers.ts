@@ -47,11 +47,15 @@ export function isOrderCorrect(question: OrderQuestion, tokens: string[]): boole
   )
 }
 
+/** Akhiran か yang bukan kalimat tanya (seruan ことか/ものか/もんか dan kutipan とか). */
+const NON_QUESTION_KA = /(?:こと|もの|もん|と)か$/
+
 export function orderAnswerText(question: OrderQuestion): string {
   if (isTranslateOrder(question)) return question.tokens.join(' ')
   const joined = question.tokens.join('')
   if (question.kana || /[。？！]$/.test(joined)) return joined
   const isQuestion =
-    question.tokens.at(-1) === 'か' || ([...joined].length > 1 && joined.endsWith('か'))
+    !NON_QUESTION_KA.test(joined) &&
+    (question.tokens.at(-1) === 'か' || ([...joined].length > 1 && joined.endsWith('か')))
   return `${joined}${isQuestion ? '？' : '。'}`
 }

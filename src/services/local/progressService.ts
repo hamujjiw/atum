@@ -1237,7 +1237,7 @@ export const progressService: ProgressService = {
       if (!state.user) return state
       const settings = { ...state.user.settings, look }
       if (catName) settings.catName = catName
-      else delete settings.catName
+      else if (state.user.settings.catName !== undefined) settings.catName = ''
       return { ...state, user: { ...state.user, settings } }
     })
   },

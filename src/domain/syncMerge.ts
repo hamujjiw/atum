@@ -272,8 +272,12 @@ function mergeUser(
     ...(Object.keys(ticketFailedAt).length ? { ticketFailedAt } : {}),
     ...(a.settings.tourSeen || b.settings.tourSeen ? { tourSeen: true } : {}),
   }
-  // Penghapusan nama kucing dan penutupan pemberitahuan reset mengikuti sisi yang didahulukan (`a`), seperti `wear`.
-  if (a.settings.catName === undefined) delete settings.catName
+  // Nama kucing hanya dihapus bila perangkat yang didahulukan mengosongkannya secara eksplisit (`''`);
+  // nilai `undefined` berarti perangkat belum pernah menerima nama dari akun sehingga nama tersimpan tetap dijaga.
+  if (a.settings.catName === undefined && b.settings.catName !== undefined) {
+    settings.catName = b.settings.catName
+  }
+  // Penutupan pemberitahuan reset mengikuti sisi yang didahulukan (`a`), seperti `wear`.
   if (a.settings.resetNotice === undefined) delete settings.resetNotice
   return {
     ...b,

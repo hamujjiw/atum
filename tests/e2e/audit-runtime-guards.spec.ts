@@ -90,6 +90,15 @@ test('domain: orderAnswerText, kanjiReadingMap, migrateN524Paw, chatTyping, lett
   expect(orderAnswerText(q(['学生', 'です。']))).toBe('学生です。')
   expect(orderAnswerText(q(['すごい！']))).toBe('すごい！')
   expect(orderAnswerText(q(['これ', 'は', '本', 'です']))).toBe('これは本です。')
+  expect(
+    orderAnswerText(q(['息子', 'が', '合格', 'したときは、どんなに', 'うれしかった', 'ことか'])),
+  ).toBe('息子が合格したときは、どんなにうれしかったことか。')
+  expect(orderAnswerText(q(['命', 'は、なんと', '大切', 'なことか']))).toBe(
+    '命は、なんと大切なことか。',
+  )
+  expect(orderAnswerText(q(['明日', 'は', '資料室', 'が', '休み', 'だとか']))).toBe(
+    '明日は資料室が休みだとか。',
+  )
 
   const readings = kanjiReadingMap([
     { type: 'kanji', jp: '込', kun: '-こ.む' },
@@ -156,8 +165,14 @@ test('domain: orderAnswerText, kanjiReadingMap, migrateN524Paw, chatTyping, lett
     base: { xp: 0, lessons: 0, earned: 0, spent: 0 },
   })
   expect(merged.user?.closet?.spent).toBe(150)
-  expect(merged.user?.settings.catName).toBeUndefined()
+  // Perangkat lama yang belum pernah menerima catName (undefined) tidak menghapus nama tersimpan.
+  expect(merged.user?.settings.catName).toBe('Tama')
   expect(merged.user?.settings.resetNotice).toBeUndefined()
+
+  const cleared = makeAccount((state) => {
+    state.user!.settings.catName = ''
+  })
+  expect(mergeAccountState(cleared, theirs, { preferMine: true }).user?.settings.catName).toBe('')
 
   expect(enStrings.paw01.identity('Indonesian person')).toBe('I am an Indonesian person.')
   expect(enStrings.paw01.deny('Indonesian person')).toBe('I am not an Indonesian person.')
