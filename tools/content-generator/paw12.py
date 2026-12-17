@@ -95,7 +95,6 @@ PAW12 = P.build([
         understand('kara-listen', 'listen', [TUE_THU], [MON_FRI], [SAT_SUN]),
         understand('kara-read', 'read', [SHOP_HOURS], [TUE_THU], [MON_FRI]),
         P.carrier('carrier-go', 'am', DAY),
-        P.carrier('carrier-zen', 'am', DAY),
         P.carrier('carrier-gogo', 'pm', DAY),
         P.carrier('carrier-you', 'sun', DAY),
         P.write('kara-guided', 'kara', '[{self}は]{mon}から{fri}まで{study-masu}', 'Bilang kamu belajar dari Senin sampai Jumat.',

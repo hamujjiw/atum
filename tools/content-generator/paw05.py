@@ -109,7 +109,7 @@ PAW05 = P.build([
         match('drink-words', GROUPS['drinks']),
     ]),
     step('three', 'Cuma itu', 'Just that', [
-        {'words': GROUPS['places']},
+        {'words': list(GROUPS['places'])},
         P.pattern('only', 'だけ artinya saja atau cuma.', 'だけ means just or only.', TEA_ONLY, WATER_ONLY_IS),
     ], [
         understand('only-listen', 'listen', [WATER_ONLY], [WATER_PLEASE], [TEA_ONLY]),

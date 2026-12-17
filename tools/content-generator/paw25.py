@@ -147,7 +147,7 @@ PAW25 = P.build([
         match('state2-words', GROUPS['state2']),
     ]),
     step('three', 'Tahu dan tidak tahu', 'Knowing and not knowing', [
-        {'words': GROUPS['know']},
+        {'words': list(GROUPS['know'])},
         P.pattern('shitte', 'Tahu: しっています. Tidak tahu: しりません (bukan しっていません).',
                   'Know: しっています. Do not know: しりません (not しっていません).', ASK_KNOW_SHOP, NO_DONT_KNOW),
     ], [

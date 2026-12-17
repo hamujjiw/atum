@@ -7,7 +7,8 @@ def form(key, jp, id, en, *spellings):
 
 
 def dest(before, place, after):
-    return [f'{before}{{{place}}}{p}{after}' for p in ('に', 'へ')]
+    prefixes = list(dict.fromkeys([f'[{{self}}は]{before}', f'{before}[{{self}}は]'])) if before else ['[{self}は]']
+    return [f'{pr}{{{place}}}{p}{after}' for p in ('に', 'へ') for pr in prefixes]
 
 
 WORDS = [
@@ -82,13 +83,13 @@ NO_HW = L('{yesterday}{homework}を{do-masendeshita}', 'Kemarin saya tidak menge
           "I didn't do my homework yesterday.", 'masendeshita')
 NO_SCHOOL = L('{yesterday}{school}に{go-masendeshita}', 'Kemarin saya tidak pergi ke sekolah.',
               "I didn't go to school yesterday.", 'masendeshita')
-NO_BREAKFAST = L('{breakfast}を{eat-masendeshita}', 'Saya tidak sarapan.', "I didn't have breakfast.", 'masendeshita')
-NO_TV = L('{tv}を{watch-masendeshita}', 'Saya tidak menonton TV.', "I didn't watch TV.", 'masendeshita')
-NO_GIFT = L('{souvenir}を{buy-masendeshita}', 'Saya tidak membeli oleh-oleh.', "I didn't buy souvenirs.", 'masendeshita')
+NO_BREAKFAST = L('{breakfast}を{eat-masendeshita}', 'Tadi saya tidak sarapan.', "I didn't have breakfast.", 'masendeshita')
+NO_TV = L('{tv}を{watch-masendeshita}', 'Tadi saya tidak menonton TV.', "I didn't watch TV.", 'masendeshita')
+NO_GIFT = L('{souvenir}を{buy-masendeshita}', 'Tadi saya tidak membeli oleh-oleh.', "I didn't buy souvenirs.", 'masendeshita')
 NO_DID = L('{no}、{do-masendeshita}', 'Tidak, saya tidak mengerjakannya.', "No, I didn't.", 'masendeshita')
 YES_DID = L('{yes}、{do-mashita}', 'Ya, sudah.', 'Yes, I did.', 'mashita')
 
-FROM_INDONESIA = L('{indonesia}から{come-mashita}', 'Saya datang dari Indonesia.', 'I came from Indonesia.', 'kara-kimashita')
+FROM_INDONESIA = L('{indonesia}から{come-mashita}', 'Saya berasal dari Indonesia.', 'I came from Indonesia.', 'kara-kimashita')
 FROM_FOREIGN = L('{foreign}から{come-mashita}', 'Saya datang dari luar negeri.', 'I came from abroad.', 'kara-kimashita')
 FROM_AIRPORT = L('{airport}から{come-mashita}', 'Saya datang dari bandara.', 'I came from the airport.', 'kara-kimashita')
 WHERE_FROM = L('{where}から{come-mashita}か', 'Kamu datang dari mana?', 'Where did you come from?', 'kara-kimashita')
@@ -117,9 +118,10 @@ PAW17 = P.build([
         understand('past-listen', 'listen', [BUY_GIFT], [TAKE_PHOTO], [STAY_HOTEL]),
         understand('past-read', 'read', [MAKE_CURRY], [SEND_PHOTO], [TRAVEL_JP]),
         understand('trip-read', 'read', [STAY_HOTEL], [GO_AIRPORT], [BUY_GIFT]),
-        P.write('mashita-guided', 'mashita', '{yesterday}{ramen}を{eat-mashita}', 'Bilang kemarin kamu makan ramen.',
-                'Say you ate ramen yesterday.'),
-        P.write('mashita-photo', 'mashita', '{photo}を{take-mashita}', 'Bilang kamu mengambil foto.',
+        P.write('mashita-guided', 'mashita',
+                ['[{self}は]{yesterday}{ramen}を{eat-mashita}', '{yesterday}[{self}は]{ramen}を{eat-mashita}'],
+                'Bilang kemarin kamu makan ramen.', 'Say you ate ramen yesterday.'),
+        P.write('mashita-photo', 'mashita', '[{self}は]{photo}を{take-mashita}', 'Bilang kamu mengambil foto.',
                 'Say you took photos.'),
         match('trip-words', GROUPS['trip']),
         match('verb-words', [*GROUPS['verbs'], 'photo']),
@@ -133,9 +135,9 @@ PAW17 = P.build([
         understand('neg-listen', 'listen', [DID_HW, NO_DID], [DID_HW, YES_DID], [NO_TV]),
         understand('neg-read', 'read', [NO_BREAKFAST], [NO_GIFT], [NO_TV]),
         understand('past3-read', 'read', [WAIT_STATION], [TOOK_HOUR], [WENT_OUT]),
-        P.write('neg-guided', 'masendeshita', '{breakfast}を{eat-masendeshita}', 'Bilang kamu tidak sarapan.',
+        P.write('neg-guided', 'masendeshita', '[{self}は]{breakfast}を{eat-masendeshita}', 'Bilang tadi kamu tidak sarapan.',
                 "Say you didn't have breakfast."),
-        P.write('neg-tv', 'masendeshita', '{tv}を{watch-masendeshita}', 'Bilang kamu tidak menonton TV.',
+        P.write('neg-tv', 'masendeshita', '[{self}は]{tv}を{watch-masendeshita}', 'Bilang tadi kamu tidak menonton TV.',
                 "Say you didn't watch TV."),
         match('thing-words', [*GROUPS['things'], 'luggage']),
         match('verb2-words', GROUPS['verbs2']),
@@ -143,21 +145,21 @@ PAW17 = P.build([
         match('neg-words', GROUPS['neg']),
     ]),
     step('three', 'Dari mana', 'Where from', [
-        {'words': GROUPS['talk']},
+        {'words': list(GROUPS['talk'])},
         P.pattern('kara-kimashita', 'Tempat + から + 来ました.', 'Place + から + 来ました.', FROM_INDONESIA, FROM_FOREIGN),
     ], [
         understand('from-listen', 'listen', [WHERE_FROM, FROM_INDONESIA], [WHERE_FROM, FROM_AIRPORT], [REALLY, THANKS]),
         understand('talk-read', 'read', [HOTEL_HOW], [REALLY], [THANKS]),
         P.write('from-guided', 'kara-kimashita', '[{self}は]{indonesia}から{come-mashita}',
-                'Bilang kamu datang dari Indonesia.', 'Say you came from Indonesia.'),
+                'Bilang kamu berasal dari Indonesia.', 'Say you came from Indonesia.'),
         match('talk-words', GROUPS['talk']),
     ]),
     step('four', 'Ceritakan perjalanan', 'Tell about a trip', [], [
         understand('mix-listen', 'listen', [DID_HW, NO_DID], [GO_AIRPORT], [NO_SCHOOL]),
         understand('mix-read', 'read', [FROM_AIRPORT], [TRAVEL_JP], [NO_HW]),
-        P.write('mashita-transfer', 'mashita', '{hotel}に{stay-mashita}', 'Bilang kamu menginap di hotel.',
+        P.write('mashita-transfer', 'mashita', '[{self}は]{hotel}に{stay-mashita}', 'Bilang kamu menginap di hotel.',
                 'Say you stayed at a hotel.'),
-        P.write('neg-transfer', 'masendeshita', '{souvenir}を{buy-masendeshita}', 'Bilang kamu tidak membeli oleh-oleh.',
+        P.write('neg-transfer', 'masendeshita', '[{self}は]{souvenir}を{buy-masendeshita}', 'Bilang tadi kamu tidak membeli oleh-oleh.',
                 "Say you didn't buy souvenirs."),
         P.write('from-transfer', 'kara-kimashita', '{where}から{come-mashita}か', 'Tanya dia datang dari mana.',
                 'Ask where they came from.'),
@@ -172,8 +174,9 @@ PAW17 = P.build([
         understand('palm-listen', 'listen', [DID_HW, NO_DID], [DID_HW, YES_DID], [WHERE_FROM, FROM_AIRPORT]),
     ]),
     step('review', 'Ingat lagi', 'Recall it', [], [
-        P.write('review-mashita', 'mashita', '{curry}を{make-mashita}', 'Bilang kamu membuat kari.', 'Say you made curry.'),
-        P.write('review-neg', 'masendeshita', '{yesterday}{homework}を{do-masendeshita}',
+        P.write('review-mashita', 'mashita', '[{self}は]{curry}を{make-mashita}', 'Bilang kamu membuat kari.', 'Say you made curry.'),
+        P.write('review-neg', 'masendeshita',
+                ['[{self}は]{yesterday}{homework}を{do-masendeshita}', '{yesterday}[{self}は]{homework}を{do-masendeshita}'],
                 'Bilang kemarin kamu tidak mengerjakan PR.', "Say you didn't do your homework yesterday."),
         P.write('review-from', 'kara-kimashita', '[{self}は]{airport}から{come-mashita}', 'Bilang kamu datang dari bandara.',
                 'Say you came from the airport.'),

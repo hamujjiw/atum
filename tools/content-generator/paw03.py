@@ -115,7 +115,7 @@ PAW03 = P.build([
         match('class-words', GROUPS[3]),
     ]),
     step('three', 'Tunjuk dengan kata benda', 'Point with a noun', [
-        {'words': GROUPS[4]},
+        {'words': list(GROUPS[4])},
         P.pattern('kono', 'この, その, あの, どの selalu diikuti kata benda.',
                   'この, その, あの and どの always come before a noun.', THIS_BOOK_DICTIONARY, OVER_TEACHER),
     ], [
@@ -126,8 +126,8 @@ PAW03 = P.build([
         match('kono-words', GROUPS[4]),
     ]),
     step('four', 'Di kelas', 'In class', [
-        {'words': GROUPS[5]},
-        {'words': GROUPS[6]},
+        {'words': list(GROUPS[5])},
+        {'words': list(GROUPS[6])},
         *({'carrier': c['char']} for c in CARRIERS),
     ], [
         P.carrier('carrier-student', 'student', ['student', 'what', 'book']),

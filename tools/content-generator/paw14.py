@@ -6,8 +6,10 @@ def form(key, jp, id, en, *spellings):
     return {**word(key, jp, id, en, *spellings), 'form': True}
 
 
-def to(place, verb='go-masu', pre=''):
-    return [f'{pre}{{{place}}}{p}{{{verb}}}' for p in ('に', 'へ')]
+def to(place, verb='go-masu', pre='', first='に'):
+    particles = (first, 'へ' if first == 'に' else 'に')
+    prefixes = list(dict.fromkeys([f'[{{self}}は]{pre}', f'{pre}[{{self}}は]'])) if pre else ['[{self}は]']
+    return [f'{pr}{{{place}}}{p}{{{verb}}}' for p in particles for pr in prefixes]
 
 
 WORDS = [
@@ -70,13 +72,13 @@ EMBASSY_HE = L('{tomorrow}{embassy}へ{go-masu}', 'Besok saya pergi ke kedutaan.
 VILLAGE_HE = L('{village}へ{return-masu}', 'Saya pulang ke desa.', "I'm going back to the village.", 'he-iku')
 PARK_HE = L('{today}{park}へ{go-masu}', 'Hari ini saya pergi ke taman.', "I'm going to the park today.", 'he-iku')
 
-INDO_COME = L('{indonesia}から{come-masu}', 'Saya datang dari Indonesia.', 'I come from Indonesia.', 'kara-kuru')
+INDO_COME = L('{station}から{come-masu}', 'Saya datang dari stasiun.', "I'm coming from the station.", 'kara-kuru')
 FRIEND_COME = L('{friend}は{station}から{come-masu}', 'Teman saya datang dari stasiun.',
                 'My friend is coming from the station.', 'kara-kuru')
 BUS_LEAVE = L('{bus}は{bus-stop}から{leave-masu}', 'Busnya berangkat dari halte.', 'The bus leaves from the bus stop.', 'kara-kuru')
 RINA_COME = L('{teacher}は{village}から{come-masu}', 'Guru datang dari desa.', 'The teacher comes from a village.', 'kara-kuru')
 ASK_FROM = L('{where}から{come-masu}か', 'Datang dari mana?', 'Where are you coming from?', 'kara-kuru')
-SAY_JAPAN = L('{japan}から{come-masu}', 'Saya datang dari Jepang.', 'I come from Japan.', 'kara-kuru')
+SAY_JAPAN = L('{school}から{come-masu}', 'Saya datang dari sekolah.', "I'm coming from school.", 'kara-kuru')
 SAY_TOWN = L('{town}から{come-masu}', 'Saya datang dari kota.', 'I come from town.', 'kara-kuru')
 
 GROUPS = {
@@ -113,7 +115,7 @@ PAW14 = P.build([
         understand('he-listen', 'listen', [EMBASSY_HE], [HOSPITAL_HE], [TOWN_HE]),
         understand('move-read', 'read', [HOME_SIX], [ARRIVE_NINE], [ENTER_BANK]),
         understand('he-read', 'read', [VILLAGE_HE], [TOWN_HE], [PARK_HE]),
-        P.write('he-guided', 'he-iku', to('hospital'), 'Bilang kamu pergi ke rumah sakit.',
+        P.write('he-guided', 'he-iku', to('hospital', first='へ'), 'Bilang kamu pergi ke rumah sakit.',
                 "Say you're going to the hospital."),
         match('move-polite-words', GROUPS['polite']),
         match('region-words', ['town', 'village', 'embassy']),
@@ -127,8 +129,8 @@ PAW14 = P.build([
         understand('kara-listen', 'listen', [ASK_FROM, SAY_JAPAN], [ASK_FROM, SAY_TOWN], [ASK_WHERE, SAY_PARK]),
         understand('kara-read', 'read', [BUS_LEAVE], [RINA_COME], [FRIEND_COME]),
         P.carrier('carrier-kuru', 'come-v', GO),
-        P.write('kara-guided', 'kara-kuru', '[{self}は]{indonesia}から{come-masu}', 'Bilang kamu datang dari Indonesia.',
-                'Say you come from Indonesia.'),
+        P.write('kara-guided', 'kara-kuru', '[{self}は]{station}から{come-masu}', 'Bilang kamu datang dari stasiun.',
+                "Say you're coming from the station."),
         match('go-come-words', GROUPS['go']),
         match('move-words', GROUPS['move']),
         match('street-words', ['road', 'corner', 'police-box']),
@@ -140,22 +142,22 @@ PAW14 = P.build([
         understand('mix-read', 'read', [ARRIVE_NINE], [HOME_SIX], [RINA_COME]),
         P.write('ni-transfer', 'ni-iku', to('house', 'return-masu', '{six}{hour-o}に'),
                 'Bilang kamu pulang ke rumah jam enam.', 'Say you go home at six.'),
-        P.write('he-transfer', 'he-iku', to('embassy', pre='{tomorrow}'), 'Bilang besok kamu pergi ke kedutaan.',
+        P.write('he-transfer', 'he-iku', to('embassy', pre='{tomorrow}', first='へ'), 'Bilang besok kamu pergi ke kedutaan.',
                 "Say you're going to the embassy tomorrow."),
-        P.write('kara-transfer', 'kara-kuru', '{friend}は{station}から{come-masu}', 'Bilang temanmu datang dari stasiun.',
+        P.write('kara-transfer', 'kara-kuru', '[{self}の]{friend}は{station}から{come-masu}', 'Bilang temanmu datang dari stasiun.',
                 'Say your friend is coming from the station.'),
     ]),
     step('palm', 'Tentukan ke mana dan dari mana', 'Say where to and where from', [], [
         P.write('palm-ni', 'ni-iku', [f'{{where}}{p}{{go-masu}}か' for p in ('に', 'へ')], 'Tanya mau pergi ke mana.',
                 'Ask where someone is going.'),
-        P.write('palm-he', 'he-iku', to('town'), 'Bilang kamu pergi ke kota.', "Say you're going into town."),
-        P.write('palm-kara', 'kara-kuru', '{where}から{come-masu}か', 'Tanya datang dari mana.',
-                'Ask where someone comes from.'),
+        P.write('palm-he', 'he-iku', to('town', first='へ'), 'Bilang kamu pergi ke kota.', "Say you're going into town."),
+        P.write('palm-kara', 'kara-kuru', ['{where}から{come-masu}か', '{where}からきましたか', '{where}から来ましたか'],
+                'Tanya datang dari mana.', 'Ask where someone is coming from.'),
         understand('palm-listen', 'listen', [ASK_FROM, SAY_TOWN], [ASK_FROM, SAY_JAPAN], [ASK_WHERE, SAY_POST]),
     ]),
     step('review', 'Ingat lagi', 'Recall it', [], [
         P.write('review-ni', 'ni-iku', to('library'), 'Bilang kamu pergi ke perpustakaan.', "Say you're going to the library."),
-        P.write('review-he', 'he-iku', to('village', 'return-masu'), 'Bilang kamu pulang ke desa.',
+        P.write('review-he', 'he-iku', to('village', 'return-masu', first='へ'), 'Bilang kamu pulang ke desa.',
                 "Say you're going back to the village."),
         P.write('review-kara', 'kara-kuru', '{bus}は{bus-stop}から{leave-masu}', 'Bilang busnya berangkat dari halte.',
                 'Say the bus leaves from the bus stop.'),
