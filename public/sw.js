@@ -50,23 +50,38 @@ function safePut(event, key, response, trim = false) {
   if (typeof event.waitUntil === 'function') event.waitUntil(work)
 }
 
+const isOptionalAsset = (path) => STATIC_SHELL.has(path) || path.endsWith('.woff2')
+
+async function cacheRequired(cache, path) {
+  const response = await fetch(path)
+  if (!response.ok) throw new Error(`Precache gagal (${response.status}): ${path}`)
+  if (path === '/' ? !isHtml(response) : isHtml(response)) {
+    throw new Error(`Tipe respons precache tidak sesuai: ${path}`)
+  }
+  await cache.put(path, response)
+}
+
 self.addEventListener('install', (event) => {
   const entries = [...PINNED]
+  const required = entries.filter((path) => !isOptionalAsset(path))
+  const optional = entries.filter((path) => isOptionalAsset(path))
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) =>
-        Promise.allSettled(
-          entries.map((path) =>
+      .then(async (cache) => {
+        // Aset inti (dokumen root + JS/CSS masuk) wajib tersimpan agar pembaruan gagal tidak menghapus fallback lama.
+        await Promise.all(required.map((path) => cacheRequired(cache, path)))
+        await Promise.allSettled(
+          optional.map((path) =>
             fetch(path)
               .then((response) => {
-                if (!response.ok || (path !== '/' && isHtml(response))) return
+                if (!response.ok || isHtml(response)) return
                 return cache.put(path, response).catch(() => undefined)
               })
               .catch(() => undefined),
           ),
-        ),
-      )
+        )
+      })
       .then(() => self.skipWaiting()),
   )
 })

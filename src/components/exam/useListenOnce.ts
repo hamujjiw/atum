@@ -8,6 +8,8 @@ const LINE_GAP_MS = 450
 const CHOICE_GAP_MS = 800
 /** Batas tunggu sebelum pemutaran benar-benar mulai (cukup untuk jaringan lambat dan coba ulang Range). */
 const START_TIMEOUT_MS = 10_000
+/** Batas tunggu gesture saat autoplay tertahan agar soal ujian tidak menggantung tanpa akhir. */
+const BLOCKED_TIMEOUT_MS = 12_000
 const GESTURE_EVENTS = ['touchend', 'click', 'keydown'] as const
 
 interface CancelHandle {
@@ -42,6 +44,7 @@ function playOnce(
   let retried = false
   let startTimer = 0
   let limitTimer = 0
+  let blockedTimer = 0
   let gestureOff: (() => void) | null = null
   let off: () => void = () => {}
   let resolvePromise: () => void = () => {}
@@ -49,6 +52,7 @@ function playOnce(
   const clearTimers = () => {
     window.clearTimeout(startTimer)
     window.clearTimeout(limitTimer)
+    window.clearTimeout(blockedTimer)
   }
 
   const clearGesture = () => {
@@ -96,6 +100,7 @@ function playOnce(
         for (const type of GESTURE_EVENTS)
           window.removeEventListener(type, onGesture, { capture: true })
       }
+      blockedTimer = window.setTimeout(finish, BLOCKED_TIMEOUT_MS)
       onBlockedChange(true, retry)
     }, START_TIMEOUT_MS)
     audioService.play(step.text, step.speaker ? { speaker: step.speaker } : undefined)

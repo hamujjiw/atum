@@ -116,7 +116,9 @@ function swPrecache(): Plugin {
       }
       const roots = graph.chunks.filter(
         (chunk) =>
-          chunk.entry || /src[\\/]app[\\/](?:NormalApp|App)\.tsx$/.test(chunk.facade ?? ''),
+          chunk.entry ||
+          /src[\\/]app[\\/](?:NormalApp|App)\.tsx$/.test(chunk.facade ?? '') ||
+          /content[\\/]i18n[\\/]en\.json(?:\?|$)/.test(chunk.facade ?? ''),
       )
       for (const root of roots) visit(root.file)
       for (const [, href] of html.matchAll(

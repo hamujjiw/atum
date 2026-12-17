@@ -159,6 +159,7 @@ function tone({ notes, step, ring }: { notes: number[]; step: number; ring: numb
       ?.hasBeenActive
     // Jangan menumpuk efek suara yang dipicu saat mount sebelum ada gesture pengguna.
     if (ctx.state !== 'running' && activated === false) return
+    claimPlaybackSession()
     if (!sfxOut) {
       // Kompresor lembut menjaga nada yang saling menyambung supaya tidak pecah.
       const compressor = ctx.createDynamicsCompressor()

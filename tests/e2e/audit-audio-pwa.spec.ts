@@ -105,6 +105,7 @@ test('audioService: sfx/haptics default aktif, wake() mengabaikan pointerdown, d
     )
     const { setVoiceIndex } = await import(served('/src/services/local/voicePack.ts'))
     const { itemsById } = await import(served('/src/services/local/contentService.ts'))
+    const { kanjiGlyphReading } = await import(served('/src/domain/kanjiGlyph.ts'))
     const { coursePawWordId } = await import(served('/src/domain/pawCourse.ts'))
     const { store } = await import(served('/src/services/local/store.ts'))
     const log = (
@@ -117,6 +118,7 @@ test('audioService: sfx/haptics default aktif, wake() mengabaikan pointerdown, d
     const onDefault = {
       osc: log.oscStarts,
       vib: log.vibrations.length,
+      sessions: [...log.sessionChanges],
     }
 
     store.setState((cur: { user: { settings: Record<string, unknown> } | null }) => ({
@@ -142,11 +144,13 @@ test('audioService: sfx/haptics default aktif, wake() mengabaikan pointerdown, d
         'kana|え': [300, 300, 100],
       },
     })
-    const kanjiHa = itemsById['kanji:歯']?.audioText ?? ''
+    const kanjiItem = itemsById['kanji:歯']
+    const kanjiHa = kanjiItem?.audioText ?? ''
     const pawHa = itemsById[coursePawWordId('ha')]?.audioText ?? ''
     return {
       onDefault,
       onExplicitOff,
+      kanjiHaReading: kanjiItem ? kanjiGlyphReading(kanjiItem) : '',
       clips: {
         toothKanji: resolveVoiceClip('歯'),
         particleHa: resolveVoiceClip('は'),
@@ -160,7 +164,9 @@ test('audioService: sfx/haptics default aktif, wake() mengabaikan pointerdown, d
 
   expect(result.onDefault.vib).toBeGreaterThanOrEqual(1)
   expect(result.onDefault.osc).toBeGreaterThanOrEqual(1)
+  expect(result.onDefault.sessions).toContain('playback')
   expect(result.onExplicitOff).toEqual({ osc: 0, vib: 0 })
+  expect(result.kanjiHaReading).toBe('は')
   expect(result.clips.toothKanji).toEqual({ text: 'は', speaker: 'kana' })
   expect(result.clips.particleHa).toEqual({ text: 'わ', speaker: 'kana' })
   expect(result.clips.kanaHa).toEqual({ text: 'は', speaker: 'kana' })
@@ -207,6 +213,7 @@ test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/H
   expect(entryCss).toBeTruthy()
   expect(precache).toContain(entryJs)
   expect(precache).toContain(entryCss)
+  expect(precache.some((entry) => /^\/assets\/en-[^/]+\.js$/.test(entry))).toBe(true)
   expect(precache.some((entry) => entry.endsWith('.bin'))).toBe(false)
 
   // Uji handler fetch public/sw.js untuk TEXT/HTML huruf besar dan paket suara > 2 MB.
@@ -270,6 +277,66 @@ test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/H
   )
   expect(bigVoice.status).toBe(200)
   expect(stored).toEqual([])
+
+  // Pembaruan yang gagal mengunduh aset wajib harus menolak install tanpa memanggil skipWaiting().
+  const runInstall = async (responder: (path: string) => Promise<Response>) => {
+    let skipped = false
+    const swListeners = new Map<string, (event: unknown) => void>()
+    const src = readFileSync('public/sw.js', 'utf8').replace(
+      'const PRECACHE = []',
+      'const PRECACHE = ["/assets/app.js", "/assets/font.woff2"]',
+    )
+    runInNewContext(src, {
+      URL,
+      Response,
+      self: {
+        location: { origin: 'https://atum.test' },
+        skipWaiting: () => {
+          skipped = true
+        },
+        addEventListener: (type: string, fn: (event: unknown) => void) => swListeners.set(type, fn),
+      },
+      caches: {
+        open: async () => ({ put: async () => undefined }),
+      },
+      fetch: (path: string) => responder(path),
+    })
+    let done!: Promise<unknown>
+    swListeners.get('install')!({ waitUntil: (p: Promise<unknown>) => (done = p) })
+    await done
+    return skipped
+  }
+
+  await expect(
+    runInstall(async (path) =>
+      path === '/assets/app.js'
+        ? new Response('<html>bad</html>', {
+            status: 200,
+            headers: { 'Content-Type': 'text/html' },
+          })
+        : path === '/'
+          ? new Response('<html>ok</html>', {
+              status: 200,
+              headers: { 'Content-Type': 'text/html' },
+            })
+          : new Response('ok', {
+              status: 200,
+              headers: { 'Content-Type': 'application/javascript' },
+            }),
+    ),
+  ).rejects.toThrow()
+
+  const skippedWhenOptionalFails = await runInstall(async (path) =>
+    path === '/assets/font.woff2' || path.startsWith('/icons/')
+      ? Promise.reject(new Error('offline'))
+      : path === '/'
+        ? new Response('<html>ok</html>', { status: 200, headers: { 'Content-Type': 'text/html' } })
+        : new Response('ok', {
+            status: 200,
+            headers: { 'Content-Type': 'application/javascript' },
+          }),
+  )
+  expect(skippedWhenOptionalFails).toBe(true)
 })
 
 test('vercel.json, public/_headers, dan public/manifest.webmanifest aman dan CSP selaras dengan index.html', () => {

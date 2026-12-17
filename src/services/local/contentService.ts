@@ -57,7 +57,7 @@ export const itemList = (itemsJson as unknown as Item[]).map((raw) => {
     hasKanji(item.jp) &&
     isParticleHomograph(item.audioText)
   ) {
-    return { ...item, audioText: item.jp }
+    return { ...item, kana: item.kana ?? item.audioText, audioText: item.jp }
   }
   return item
 })
