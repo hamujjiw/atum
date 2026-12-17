@@ -8,7 +8,7 @@ async function seed(page: Page, today: number) {
     ({ today }) => {
       const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
       const day = new Date().toLocaleDateString('sv-SE')
-      state.progress.units = {}
+      delete state.progress.units['tahap-1-ujian']
       state.progress.lessons = {}
       state.user.history = {}
       state.user.onboarding.dailyGoal = 1

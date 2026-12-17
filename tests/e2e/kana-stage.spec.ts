@@ -177,7 +177,6 @@ test('new learner studies a section, then completes the independent kana test', 
   await page.goto('/tes')
   await expect(page).toHaveURL(/\/kana$/)
   await page.getByRole('dialog').getByRole('button', { name: 'Tes kana', exact: true }).click()
-  await playMarksLesson(page)
   await tap(page, 'Lanjut').click()
   const evidence = (await saved(page)).progress.kana!
   expect((await saved(page)).user?.badges['penakluk-kana']).toBeUndefined()
@@ -559,7 +558,7 @@ test('new learner choosing Hiragana dan katakana can leave the shortcut and pass
   await expect(page).toHaveURL(/\/kana$/)
   await expect(page.getByRole('dialog', { name: 'Gerbang Kana' })).toBeVisible()
   await tap(page, 'Lewati').click()
-  // Pengguna tamu dikunci setelah 1 pelajaran (Huruf bertitik); kaitkan akun untuk menguji alur penuh bertitik → tes → Paw 1.
+  // Kaitkan akun untuk menguji alur penuh tes kana → Paw 1.
   await page.evaluate(() => {
     const raw = localStorage.getItem('atum:v1')
     if (!raw) return
@@ -569,7 +568,6 @@ test('new learner choosing Hiragana dan katakana can leave the shortcut and pass
   })
   await page.reload()
   await tap(page, 'Tes kana').click()
-  await playMarksLesson(page)
   await tap(page, 'Lanjut').click()
   await answerQuestions(page, PAW_KANA_GROUPS)
   await kanaIntroduction(page, true)

@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useState, type CSSProperties } from 'react'
 import { Paw } from '@/components/ui'
 import { SeasonalBackdrop } from './SeasonalBackdrop'
 import { setSplashPlaying } from '@/hooks/useSplashDone'
@@ -24,10 +24,8 @@ let played = false
 function wanted(): boolean {
   if (played || navigator.webdriver || matchMedia('(prefers-reduced-motion: reduce)').matches)
     return false
-  played = true
-  const playing = !SKIP.some((path) => window.location.pathname.startsWith(path))
-  setSplashPlaying(playing)
-  return playing
+  const { pathname } = window.location
+  return pathname !== '/' && !SKIP.some((path) => pathname.startsWith(path))
 }
 
 /** Animasi pembuka atum setiap kali web dibuka; ketuk untuk melewatinya. */
@@ -37,6 +35,12 @@ export function Splash() {
     setShow(false)
     setSplashPlaying(false)
   }
+  useLayoutEffect(() => {
+    if (!show) return
+    played = true
+    setSplashPlaying(true)
+    return () => setSplashPlaying(false)
+  }, [show])
   // Jaga-jaga bila tab dibuka di latar belakang atau animasi tidak memicu onAnimationEnd.
   useEffect(() => {
     if (!show) return

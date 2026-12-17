@@ -15,6 +15,25 @@ const fits = async (page: Page, where: string) => {
 const units = (page: Page) =>
   page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? 'null').progress.units)
 
+async function completeCityPaws(page: Page, from: number, to: number) {
+  await page.evaluate(
+    ({ from, to }) => {
+      const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
+      const now = Date.now()
+      for (let n = from; n <= to; n += 1) {
+        state.progress.lessons[`paw-${String(n).padStart(2, '0')}:palm`] = {
+          completedAt: now,
+          bestAccuracy: 1,
+          timesCompleted: 1,
+          sessionsDone: 1,
+        }
+      }
+      localStorage.setItem('atum:v1', JSON.stringify(state))
+    },
+    { from, to },
+  )
+}
+
 /** Mengerjakan satu fase: pilihan pertama atau ketikan, lalu tutup fasenya. */
 async function playPhase(page: Page, part: number, count: number, typed = false, started = false) {
   if (!started) await page.getByRole('button', { name: `Mulai bagian ${part}` }).click()
@@ -67,6 +86,7 @@ test('ujian kota resmi: 8/9/7 soal, aturan tiap fase, riwayat, lalu jeda 24 jam 
   page,
 }) => {
   await applyPreset(page, /Mulai Hiroshima/)
+  await completeCityPaws(page, 25, 48)
   await page.goto('/ujian-tahap/2012')
   await expect(page.getByText('8 soal · 8 menit')).toBeVisible()
   await expect(page.getByText('Latihan', { exact: false })).toHaveCount(0)
@@ -165,6 +185,7 @@ test('ujian kota resmi lulus: layar hasil mode ujian, lalu perayaan kota lama', 
   page,
 }) => {
   await applyPreset(page, /Mulai Hiroshima/)
+  await completeCityPaws(page, 25, 48)
   await page.goto('/ujian-tahap/2012')
   await expect(page.getByText('8 soal · 8 menit')).toBeVisible()
   // Kunci jawaban dari set soal percobaan pertama, dihitung di halaman dengan fungsi yang sama.
@@ -216,6 +237,7 @@ test('Baca di 360x640: kalimat kana panjang patah di batas frasa, tidak meluber;
 }) => {
   await page.setViewportSize({ width: 360, height: 640 })
   await applyPreset(page, /Mulai Okayama/)
+  await completeCityPaws(page, 49, 72)
   const final = await page.evaluate(async () => {
     const served = (path: string) => path
     const { pawCityFinalStage } = await import(served('/src/domain/pawMap.ts'))
@@ -254,6 +276,7 @@ test('rolling: latihan ujian kota berganti set, tes lompat Paw mengacak bank, da
   page,
 }) => {
   await applyPreset(page, /Mulai Hiroshima/)
+  await completeCityPaws(page, 25, 48)
   const before = await units(page)
 
   // Mode latihan ujian kota dibuka dua kali: set soal bergeser tanpa mengubah progress.units.

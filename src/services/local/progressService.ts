@@ -53,7 +53,7 @@ import {
   type DayHistory,
 } from '@/domain/goals'
 import { kanaOrder } from '@/domain/kanaSession'
-import { pawReviewReady, pawSessionsDone, pawStepId } from '@/domain/paw01'
+import { pawEvidence, pawReviewReady, pawSessionsDone, pawStepId } from '@/domain/paw01'
 import { isPawId, markPawsCompleted, pawItemIds } from '@/domain/pawMap'
 import type { BadgeId, LessonProgress } from '@/domain/progressModel'
 import { HOUR } from '@/domain/dates'
@@ -110,6 +110,14 @@ const KANA_AWARDS: readonly KobanAward[] = [
   { key: 'kana:hira', amount: KOBAN.kana, daily: false },
   { key: 'kana:kata', amount: KOBAN.kana, daily: false },
 ]
+
+export function markGuestLessonUsed() {
+  store.setState((state) =>
+    state.auth.status === 'guest' && !state.progress.guestLessonUsed
+      ? { ...state, progress: { ...state.progress, guestLessonUsed: true } }
+      : state,
+  )
+}
 
 export function completeKanaPreparation(state: AppState, now: number): AppState {
   const items = seedKanaReview(state.srs.items, now, allKanaGroupsPassed(state.progress.kana))
@@ -346,7 +354,7 @@ export const progressService: ProgressService = {
   recordKanaAttempt(ids, answers, options) {
     const groups = KANA_GROUPS.filter((group) => ids.includes(group.id))
     const state = store.getState()
-    const result = gradeKanaAttempt(state.progress.kana, groups, answers)
+    const result = gradeKanaAttempt(state.progress.kana, groups, answers, options?.questions)
     const consume = !options?.verification && state.auth.status === 'guest'
     const next = {
       ...state,
@@ -545,7 +553,9 @@ export const progressService: ProgressService = {
     const now = Date.now()
     const state = store.getState()
     const passed = result.score >= result.passScore
-    const alreadyPassed = state.progress.units[result.unitId]?.status === 'completed'
+    const alreadyPassed = isPawId(result.unitId)
+      ? Boolean(pawEvidence(state.progress, 'palm', result.unitId))
+      : state.progress.units[result.unitId]?.status === 'completed'
     const firstUnit = !Object.values(state.progress.units).some(
       (unit) => unit.testScore !== undefined,
     )
@@ -1086,6 +1096,7 @@ export const progressService: ProgressService = {
       ...nextState,
       progress: {
         ...nextState.progress,
+        guestLessonUsed: nextState.progress.guestLessonUsed || state.auth.status === 'guest',
         units: {
           ...nextState.progress.units,
           [unitId]: {
@@ -1194,11 +1205,15 @@ export const progressService: ProgressService = {
   },
 
   async updateSettings(settings) {
-    store.setState((state) =>
-      state.user
-        ? { ...state, user: { ...state.user, settings: { ...state.user.settings, ...settings } } }
-        : state,
-    )
+    store.setState((state) => {
+      if (!state.user) return state
+      const next = { ...state.user.settings } as Record<string, unknown>
+      for (const [key, value] of Object.entries(settings)) {
+        if (value === undefined) delete next[key]
+        else next[key] = value
+      }
+      return { ...state, user: { ...state.user, settings: next as unknown as UserDoc['settings'] } }
+    })
   },
 
   async setDailyGoal(goal) {

@@ -13,7 +13,7 @@ import type { Reason } from '@/domain/focus'
 import type { DailyGoal, DayHistory, Stats } from '@/domain/goals'
 import type { ChatScript } from '@/domain/chat'
 import type { LetterScript } from '@/domain/letters'
-import type { KanaGroupId } from '@/domain/kanaGate'
+import type { KanaGroupId, KanaQuestion } from '@/domain/kanaGate'
 import type { CatLook } from '@/domain/catLook'
 import type { SimulationContent, SimulationLevel } from '@/domain/examMode'
 import type { LatsolContent, LatsolLevel, LatsolType } from '@/domain/latsol'
@@ -403,7 +403,7 @@ export interface ProgressService {
   recordKanaAttempt(
     groups: readonly KanaGroupId[],
     answers: readonly string[],
-    options?: { verification?: boolean },
+    options?: { verification?: boolean; questions?: readonly KanaQuestion[] },
   ): KanaGroupId[]
   /** Pelajaran "Huruf bertitik" selesai (aturan ゛ ゜, sebelum tes kana). */
   completeMarksLesson(): void

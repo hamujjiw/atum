@@ -60,21 +60,32 @@ function pick<T extends object>(row: T | null, keys: readonly string[]) {
   return Object.fromEntries(keys.map((key) => [key, (row as Record<string, unknown>)[key]]))
 }
 
+let memoryMeta: Meta | null = null
+let usingMemoryMeta = false
+
 function readMeta(): Meta | null {
   try {
     const raw = window.localStorage.getItem(META_KEY)
-    return raw ? (JSON.parse(raw) as Meta) : null
+    if (!raw) return usingMemoryMeta ? memoryMeta : null
+    const parsed: unknown = JSON.parse(raw)
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null
+    const candidate = parsed as Partial<Meta>
+    if (typeof candidate.uid !== 'string' || typeof candidate.dirty !== 'boolean') return null
+    return usingMemoryMeta ? memoryMeta : (candidate as Meta)
   } catch {
-    return null
+    return memoryMeta
   }
 }
 
 function writeMeta(meta: Meta | null) {
+  memoryMeta = meta
   try {
     if (meta) window.localStorage.setItem(META_KEY, JSON.stringify(meta))
     else window.localStorage.removeItem(META_KEY)
+    usingMemoryMeta = false
   } catch {
-    // Penyimpanan diblokir: sinkron tetap jalan selama halaman terbuka.
+    // Penyimpanan penuh atau diblokir: simpan di memori selama halaman terbuka.
+    usingMemoryMeta = true
   }
 }
 
@@ -409,6 +420,7 @@ export function createSync(supabase: SupabaseClient) {
         return
       }
     }
+    if (mine !== epoch || connectedUid !== uid) return
     markBase(uid, next, store.getState() !== next)
   }
 
@@ -440,8 +452,11 @@ export function createSync(supabase: SupabaseClient) {
 
   function apply(next: AppState, restored = false) {
     applying = true
-    store.replace(next, { restored })
-    applying = false
+    try {
+      store.replace(next, { restored })
+    } finally {
+      applying = false
+    }
   }
 
   /** Salinan akun terakhir di perangkat (sebelum diganti preset demo) digabung dengan akun lalu dikirim. */
@@ -504,6 +519,25 @@ export function createSync(supabase: SupabaseClient) {
     const uid = session.user.id
     const stale = () => mine !== epoch
     const info = account(session.user, name)
+    const initialLocal = store.getState()
+    let isAdminUser = false
+    let adminVerified = false
+    let remote: Remote | null
+    try {
+      isAdminUser = await retried(() => isAdmin(uid))
+      adminVerified = true
+      remote = await retried(() => pull(uid, isAdminUser))
+    } catch (error) {
+      if (stale()) return
+      // Offline tapi perangkat ini memang milik akun ini: lanjut dengan data di perangkat (tetap fail-closed di UI).
+      if (store.getState().auth.uid !== uid) throw error
+      connectedUid = uid
+      adminVerifiedUid = adminVerified ? uid : null
+      return
+    }
+    const auth = { status: 'linked', provider: info.provider, uid, admin: isAdminUser } as const
+    if (stale()) return
+    // Baca ulang state lokal sesudah await agar perubahan pengguna selama hidrasi lambat tidak tertimpa.
     const local = store.getState()
     const meta = readMeta()
     // Tab ini masih tersambung ke akun ini tapi datanya sudah diganti (preset demo): itu bukan progres tamu.
@@ -515,24 +549,7 @@ export function createSync(supabase: SupabaseClient) {
       foreign ||
       (local.auth.uid !== uid && (connectedUid === uid || handedOver === uid))
     const own = local.auth.uid === uid && !demo
-    const unsent = own && meta?.uid === uid && meta.dirty
-    let isAdminUser = false
-    let adminVerified = false
-    let remote: Remote | null
-    try {
-      isAdminUser = await retried(() => isAdmin(uid))
-      adminVerified = true
-      remote = await retried(() => pull(uid, isAdminUser))
-    } catch (error) {
-      if (stale()) return
-      // Offline tapi perangkat ini memang milik akun ini: lanjut dengan data di perangkat (tetap fail-closed di UI).
-      if (local.auth.uid !== uid) throw error
-      connectedUid = uid
-      adminVerifiedUid = adminVerified ? uid : null
-      return
-    }
-    const auth = { status: 'linked', provider: info.provider, uid, admin: isAdminUser } as const
-    if (stale()) return
+    const unsent = own && ((meta?.uid === uid && meta.dirty) || local !== initialLocal)
     adminVerifiedUid = uid
     // Perangkat lama (aplikasi sebelum rilis N5) bisa mengirim data versi lama ke akun setelah perangkat ini sudah
     // memakai versi sekarang. Data akun itu tidak boleh me-reset progres versi sekarang di perangkat ini: progres

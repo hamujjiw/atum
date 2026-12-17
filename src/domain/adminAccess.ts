@@ -6,5 +6,5 @@ import type { AppState } from '@/services/types'
  * memeriksa isinya. Membuka saja tidak menulis progres; hanya yang benar-benar dikerjakan yang tercatat.
  */
 export function adminOpen(state: Pick<AppState, 'auth' | 'demo'>): boolean {
-  return state.auth.admin === true || (state.demo.admin === true && !state.auth.uid)
+  return state.auth?.admin === true || (state.demo?.admin === true && !state.auth?.uid)
 }

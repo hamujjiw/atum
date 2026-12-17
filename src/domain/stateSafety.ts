@@ -1,11 +1,13 @@
 import { adminOpen } from './adminAccess'
+import { normalizeCloset, type Closet } from './closet'
 import { CITY_IDS, FIRST_CITY, FIRST_UNIT, HIDDEN_CITIES } from './city'
 import { isSet, type SetId } from './costume'
-import { normalizeRestFields } from './goals'
-import { isPawId, mapPaws, nextIncompletePawId } from './pawMap'
+import { normalizeRestFields, type DailyGoal, type DayHistory } from './goals'
+import { kanaProgress, type KanaProgress } from './kanaGate'
+import { isPawId, mapPaws, nextIncompletePawId, pawReleased } from './pawMap'
 import { BADGE_IDS, emptyProgress, type BadgeId, type ProgressDoc } from './progressModel'
 import type { SrsItem } from './srs'
-import type { AppState, SrsDoc, UserDoc } from '@/services/types'
+import type { AppState, AuthState, DemoState, SrsDoc, UserDoc } from '@/services/types'
 
 const VALID_BADGES = new Set<string>(BADGE_IDS)
 const ALL_CITIES = new Set<string>(CITY_IDS)
@@ -118,8 +120,12 @@ export function resolveSafeStartUnit(
   value: unknown,
   validUnitIds: ReadonlySet<string>,
   progress: ProgressDoc,
+  includeHidden = false,
 ): string {
-  if (typeof value === 'string' && (isPawId(value) || validUnitIds.has(value))) return value
+  if (typeof value === 'string') {
+    if (isPawId(value) && (includeHidden || pawReleased(value, false))) return value
+    if (validUnitIds.has(value)) return value
+  }
   return nextIncompletePawId(progress) ?? mapPaws[0]?.id ?? FIRST_UNIT
 }
 
@@ -138,6 +144,26 @@ export function sanitizeAppState(
   validUnitIds: ReadonlySet<string>,
   now = Date.now(),
 ): AppState {
+  // 0. Auth & Demo: pastikan tidak null/non-object (mis. `{"auth":null}` di localStorage).
+  const rawAuth = state.auth as Partial<AuthState> | null | undefined
+  const authValid =
+    rawAuth &&
+    typeof rawAuth === 'object' &&
+    !Array.isArray(rawAuth) &&
+    (rawAuth.status === 'signedOut' || rawAuth.status === 'guest' || rawAuth.status === 'linked')
+  const auth: AuthState = authValid
+    ? (rawAuth as AuthState)
+    : { status: 'signedOut', provider: null }
+
+  const rawDemo = state.demo as Partial<DemoState> | null | undefined
+  const demoValid =
+    rawDemo &&
+    typeof rawDemo === 'object' &&
+    !Array.isArray(rawDemo) &&
+    (rawDemo.homeStatus === 'normal' || rawDemo.homeStatus === 'test')
+  const demo: DemoState = demoValid ? (rawDemo as DemoState) : { homeStatus: 'normal' }
+  const isAdmin = adminOpen({ auth, demo })
+
   // 1. Progress: pastikan struktur dasar selalu object valid.
   const rawProgress = state.progress as Partial<ProgressDoc> | null | undefined
   const baseProgress = emptyProgress()
@@ -166,6 +192,33 @@ export function sanitizeAppState(
       if (lessons === lessonsValid) lessons = { ...lessonsValid }
       delete lessons[id]
       progressChanged = true
+      continue
+    }
+    const completedAt =
+      typeof entry.completedAt === 'number' && Number.isFinite(entry.completedAt)
+        ? entry.completedAt
+        : null
+    const bestAccuracy =
+      typeof entry.bestAccuracy === 'number' && Number.isFinite(entry.bestAccuracy)
+        ? Math.min(1, Math.max(0, entry.bestAccuracy))
+        : 0
+    const timesCompleted =
+      typeof entry.timesCompleted === 'number' && Number.isFinite(entry.timesCompleted)
+        ? Math.max(0, Math.floor(entry.timesCompleted))
+        : 0
+    const sessionsDone =
+      typeof entry.sessionsDone === 'number' && Number.isFinite(entry.sessionsDone)
+        ? Math.min(10_000, Math.max(0, Math.floor(entry.sessionsDone)))
+        : 0
+    if (
+      completedAt !== entry.completedAt ||
+      bestAccuracy !== entry.bestAccuracy ||
+      timesCompleted !== entry.timesCompleted ||
+      sessionsDone !== entry.sessionsDone
+    ) {
+      if (lessons === lessonsValid) lessons = { ...lessonsValid }
+      lessons[id] = { ...entry, completedAt, bestAccuracy, timesCompleted, sessionsDone }
+      progressChanged = true
     }
   }
   let units = unitsValid
@@ -181,6 +234,32 @@ export function sanitizeAppState(
       if (units === unitsValid) units = { ...unitsValid }
       delete units[id]
       progressChanged = true
+      continue
+    }
+    if (entry.attempts !== undefined && !Array.isArray(entry.attempts)) {
+      if (units === unitsValid) units = { ...unitsValid }
+      const cleaned = { ...entry }
+      delete cleaned.attempts
+      units[id] = cleaned
+      progressChanged = true
+    }
+  }
+
+  let kana: KanaProgress | undefined = rawProgress?.kana
+  if (rawProgress && rawProgress.kana !== undefined) {
+    if (
+      !rawProgress.kana ||
+      typeof rawProgress.kana !== 'object' ||
+      Array.isArray(rawProgress.kana)
+    ) {
+      kana = undefined
+      progressChanged = true
+    } else {
+      const normalized = kanaProgress(rawProgress.kana)
+      if (normalized !== rawProgress.kana) {
+        kana = normalized
+        progressChanged = true
+      }
     }
   }
 
@@ -195,11 +274,16 @@ export function sanitizeAppState(
       placement = null
       progressChanged = true
     } else {
-      const safeResult = resolveSafeStartUnit(placement.result, validUnitIds, {
-        ...baseProgress,
-        lessons,
-        units,
-      })
+      const safeResult = resolveSafeStartUnit(
+        placement.result,
+        validUnitIds,
+        {
+          ...baseProgress,
+          lessons,
+          units,
+        },
+        isAdmin,
+      )
       if (safeResult !== placement.result) {
         placement = { ...placement, result: safeResult }
         progressChanged = true
@@ -207,22 +291,29 @@ export function sanitizeAppState(
     }
   }
 
-  const progress: ProgressDoc = progressChanged
-    ? {
-        ...baseProgress,
-        ...rawProgress,
-        lessons,
-        units,
-        placement,
-        guestLessonUsed: Boolean(rawProgress?.guestLessonUsed),
-      }
-    : (rawProgress as ProgressDoc)
+  let progress: ProgressDoc
+  if (progressChanged) {
+    progress = {
+      ...baseProgress,
+      ...rawProgress,
+      lessons,
+      units,
+      placement,
+      guestLessonUsed: Boolean(rawProgress?.guestLessonUsed),
+    }
+    if (kana !== undefined) progress.kana = kana
+    else delete progress.kana
+  } else {
+    progress = rawProgress as ProgressDoc
+  }
 
   // 2. SRS
   const srsRes = sanitizeSrs(state.srs, now)
 
   // 3. User
-  let user = state.user
+  const rawUser = state.user as UserDoc | null | undefined
+  let user: UserDoc | null =
+    rawUser && typeof rawUser === 'object' && !Array.isArray(rawUser) ? rawUser : null
   if (user) {
     let userChanged = false
     let nextUser: UserDoc = user
@@ -295,6 +386,37 @@ export function sanitizeAppState(
     ) {
       nextUser = { ...nextUser, history: {} }
       userChanged = true
+    } else {
+      let history: Record<string, DayHistory> = nextUser.history
+      let historyChanged = false
+      for (const day of Object.keys(nextUser.history)) {
+        const entry = nextUser.history[day]
+        if (UNSAFE_KEYS.has(day) || !entry || typeof entry !== 'object' || Array.isArray(entry)) {
+          if (history === nextUser.history) history = { ...nextUser.history }
+          delete history[day]
+          historyChanged = true
+          continue
+        }
+        const xp =
+          typeof entry.xp === 'number' && Number.isFinite(entry.xp) ? Math.max(0, entry.xp) : 0
+        const lessonsCount =
+          typeof entry.lessons === 'number' && Number.isFinite(entry.lessons)
+            ? Math.max(0, entry.lessons)
+            : 0
+        const reviews =
+          typeof entry.reviews === 'number' && Number.isFinite(entry.reviews)
+            ? Math.max(0, entry.reviews)
+            : 0
+        if (xp !== entry.xp || lessonsCount !== entry.lessons || reviews !== entry.reviews) {
+          if (history === nextUser.history) history = { ...nextUser.history }
+          history[day] = { ...entry, xp, lessons: lessonsCount, reviews }
+          historyChanged = true
+        }
+      }
+      if (historyChanged) {
+        nextUser = { ...nextUser, history }
+        userChanged = true
+      }
     }
 
     // Badges defensif (buang lencana orphan/pensiun yang tak dikenal BADGE_IDS)
@@ -315,7 +437,7 @@ export function sanitizeAppState(
     } else {
       let settingsChanged = false
       let settings = rawSettings
-      const allowedCities = adminOpen(state) ? ALL_CITIES : VALID_CITIES
+      const allowedCities = isAdmin ? ALL_CITIES : VALID_CITIES
       if (settings.city !== undefined && !allowedCities.has(settings.city)) {
         settings = { ...settings, city: FIRST_CITY }
         settingsChanged = true
@@ -325,10 +447,17 @@ export function sanitizeAppState(
           settings = { ...settings, arrivals: [] }
           settingsChanged = true
         } else {
-          const filtered = settings.arrivals.filter(
-            (id): id is string => typeof id === 'string' && allowedCities.has(id),
-          )
-          if (filtered.length !== settings.arrivals.length) {
+          const filtered = [
+            ...new Set(
+              settings.arrivals.filter(
+                (id): id is string => typeof id === 'string' && allowedCities.has(id),
+              ),
+            ),
+          ]
+          if (
+            filtered.length !== settings.arrivals.length ||
+            filtered.some((id, index) => id !== settings.arrivals![index])
+          ) {
             settings = { ...settings, arrivals: filtered }
             settingsChanged = true
           }
@@ -340,37 +469,60 @@ export function sanitizeAppState(
       }
     }
 
-    // Onboarding.startUnit fallback aman
-    if (nextUser.onboarding) {
-      const safeStart = resolveSafeStartUnit(nextUser.onboarding.startUnit, validUnitIds, progress)
-      if (safeStart !== nextUser.onboarding.startUnit) {
-        nextUser = {
-          ...nextUser,
-          onboarding: { ...nextUser.onboarding, startUnit: safeStart },
-        }
+    // Onboarding defensif (non-object jadi null, dailyGoal <= 0 jadi 2, startUnit aman)
+    if (nextUser.onboarding !== null && nextUser.onboarding !== undefined) {
+      const rawOnboarding = nextUser.onboarding as unknown
+      if (typeof rawOnboarding !== 'object' || Array.isArray(rawOnboarding)) {
+        nextUser = { ...nextUser, onboarding: null }
         userChanged = true
+      } else {
+        const safeStart = resolveSafeStartUnit(
+          nextUser.onboarding.startUnit,
+          validUnitIds,
+          progress,
+          isAdmin,
+        )
+        const rawGoal = nextUser.onboarding.dailyGoal
+        const dailyGoal: DailyGoal =
+          typeof rawGoal === 'number' && Number.isFinite(rawGoal) && rawGoal > 0 ? rawGoal : 2
+        if (safeStart !== nextUser.onboarding.startUnit || dailyGoal !== rawGoal) {
+          nextUser = {
+            ...nextUser,
+            onboarding: { ...nextUser.onboarding, startUnit: safeStart, dailyGoal },
+          }
+          userChanged = true
+        }
       }
     }
 
-    // Closet.wear fallback aman bila memakai id set lama yang sudah tidak ada
-    if (nextUser.closet) {
-      let closet = nextUser.closet
-      let closetChanged = false
-      if (closet.wear !== undefined && !isSet(closet.wear)) {
-        closet = { ...closet, wear: undefined }
-        closetChanged = true
-      }
-      if (closet.owned && typeof closet.owned === 'object') {
-        const invalidOwned = Object.keys(closet.owned).filter((id) => !isSet(id))
-        if (invalidOwned.length > 0) {
-          const owned = { ...closet.owned }
-          for (const id of invalidOwned) delete owned[id as SetId]
-          closet = { ...closet, owned }
-          closetChanged = true
-        }
-      }
-      if (closetChanged) {
-        nextUser = { ...nextUser, closet }
+    // Closet defensif (struktur korup dinormalisasi; id set orphan dibuang)
+    if (nextUser.closet !== undefined) {
+      const rawCloset = nextUser.closet as unknown
+      const c =
+        rawCloset && typeof rawCloset === 'object' && !Array.isArray(rawCloset)
+          ? (rawCloset as Closet)
+          : null
+      const ownedOk = Boolean(c?.owned && typeof c.owned === 'object' && !Array.isArray(c.owned))
+      const claimsOk =
+        c?.claims === undefined ||
+        (Boolean(c.claims) && typeof c.claims === 'object' && !Array.isArray(c.claims))
+      const malformed =
+        !c ||
+        !ownedOk ||
+        !claimsOk ||
+        typeof c.earned !== 'number' ||
+        !Number.isFinite(c.earned) ||
+        c.earned < 0 ||
+        typeof c.spent !== 'number' ||
+        !Number.isFinite(c.spent) ||
+        c.spent < 0 ||
+        (c.wear !== undefined && !isSet(c.wear)) ||
+        Object.keys(c.owned).some((id) => {
+          const entry = c.owned[id as SetId]
+          return !isSet(id) || !entry || typeof entry !== 'object' || Array.isArray(entry)
+        })
+      if (malformed) {
+        nextUser = { ...nextUser, closet: normalizeCloset(rawCloset, isAdmin) }
         userChanged = true
       }
     }
@@ -378,9 +530,18 @@ export function sanitizeAppState(
     if (userChanged) user = nextUser
   }
 
-  if (progress === state.progress && !srsRes.changed && user === state.user) return state
+  if (
+    auth === state.auth &&
+    demo === state.demo &&
+    progress === state.progress &&
+    !srsRes.changed &&
+    user === state.user
+  )
+    return state
   return {
     ...state,
+    auth,
+    demo,
     user,
     progress,
     srs: srsRes.value,

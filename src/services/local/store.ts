@@ -1,3 +1,4 @@
+import { adminOpen } from '@/domain/adminAccess'
 import type { Course } from '@/domain/content'
 import { clearDownloadedBukuPaws } from '@/domain/bukuPaw'
 import { normalizeLook, sameLook } from '@/domain/catLook'
@@ -9,6 +10,7 @@ import {
   legacyCloset,
   migrateKoban,
   migrateSetCloset,
+  normalizeCloset,
   type Closet,
 } from '@/domain/closet'
 import { kanaOrder } from '@/domain/kanaSession'
@@ -18,6 +20,7 @@ import kanaJson from '../../../content/kana.json' with { type: 'json' }
 import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
 import { migrateN524Paw, type V13MigrationTable } from '@/domain/migrateV13'
 import { pawEvidence } from '@/domain/paw01'
+import { pawReleased } from '@/domain/pawMap'
 import v13MigrationJson from '../../../content/migrations/n5-24paw-v13.json' with { type: 'json' }
 import { pawTeaching } from '@/domain/pawSteps'
 import { emptyProgress, RESET_BEFORE_VERSION } from '@/domain/progressModel'
@@ -83,7 +86,8 @@ const RENAMED_MASCOTS: Record<string, MascotId> = { pungkuk: 'ace' }
  */
 export function resetCurriculum(state: AppState, now = Date.now()): AppState {
   const user = state.user
-  if (!user || (user.contentVersion ?? 1) >= RESET_BEFORE_VERSION) return state
+  if (!user || user.contentVersion === null || (user.contentVersion ?? 1) >= RESET_BEFORE_VERSION)
+    return state
   const fresh = newUser(user.createdAt ?? now)
   const old = user.settings ?? fresh.settings
   const kept = Object.fromEntries(
@@ -155,16 +159,18 @@ function migrateCloset(state: AppState, now: number): AppState {
     ).closet
   // Versi 4: koban tercatat sendiri; saldo XP dibekukan jadi `legacy`, yang sudah selesai ditandai diklaim.
   closet = migrateKoban(closet, {
-    xpTotal: user.stats.xpTotal,
+    xpTotal: user.stats?.xpTotal ?? 0,
     progress: state.progress,
-    badges: user.badges,
+    badges: user.badges && typeof user.badges === 'object' ? user.badges : {},
   })
   return { ...state, user: { ...user, closet } }
 }
 
 export function backfillPawSrs(state: AppState): AppState {
+  const includeHidden = adminOpen(state)
   let items = state.srs.items
   for (const { id, key, items: taughtItems } of pawTeaching) {
+    if (!pawReleased(id, includeHidden)) continue
     const completedAt = pawEvidence(state.progress, key, id)?.completedAt
     if (completedAt == null) continue
     for (const id of taughtItems) {
@@ -179,32 +185,50 @@ export function backfillPawSrs(state: AppState): AppState {
 export function migrate(input: AppState, now = Date.now()): AppState {
   // Pastikan struktur dasar progress/srs/user tidak null sebelum migrasi versi berjalan (tanpa
   // menghapus lencana/startUnit lama yang masih akan dipetakan oleh remapFukuoka / remapHiroshima).
+  const defaults = initialState()
+  const raw =
+    input && typeof input === 'object' && !Array.isArray(input) ? (input as Partial<AppState>) : {}
+  const auth =
+    raw.auth && typeof raw.auth === 'object' && !Array.isArray(raw.auth) ? raw.auth : defaults.auth
+  const demo =
+    raw.demo && typeof raw.demo === 'object' && !Array.isArray(raw.demo) ? raw.demo : defaults.demo
+  const rawUser =
+    raw.user && typeof raw.user === 'object' && !Array.isArray(raw.user) ? raw.user : null
+  const rawProgress =
+    raw.progress && typeof raw.progress === 'object' && !Array.isArray(raw.progress)
+      ? raw.progress
+      : undefined
+  const rawSrs =
+    raw.srs && typeof raw.srs === 'object' && !Array.isArray(raw.srs) ? raw.srs : undefined
   const guarded: AppState = {
-    ...initialState(),
-    ...input,
+    ...defaults,
+    ...raw,
+    auth,
+    demo,
+    user: rawUser,
     progress: {
       ...emptyProgress(),
-      ...(input.progress && typeof input.progress === 'object' ? input.progress : {}),
+      ...rawProgress,
       lessons:
-        input.progress?.lessons &&
-        typeof input.progress.lessons === 'object' &&
-        !Array.isArray(input.progress.lessons)
-          ? input.progress.lessons
+        rawProgress?.lessons &&
+        typeof rawProgress.lessons === 'object' &&
+        !Array.isArray(rawProgress.lessons)
+          ? rawProgress.lessons
           : {},
       units:
-        input.progress?.units &&
-        typeof input.progress.units === 'object' &&
-        !Array.isArray(input.progress.units)
-          ? input.progress.units
+        rawProgress?.units &&
+        typeof rawProgress.units === 'object' &&
+        !Array.isArray(rawProgress.units)
+          ? rawProgress.units
           : {},
     },
     srs: {
       items:
-        input.srs?.items && typeof input.srs.items === 'object' && !Array.isArray(input.srs.items)
-          ? input.srs.items
+        rawSrs?.items && typeof rawSrs.items === 'object' && !Array.isArray(rawSrs.items)
+          ? rawSrs.items
           : {},
-      ...(input.srs?.words !== undefined ? { words: input.srs.words } : {}),
-      ...(input.srs?.kanji !== undefined ? { kanji: input.srs.kanji } : {}),
+      ...(rawSrs?.words !== undefined ? { words: rawSrs.words } : {}),
+      ...(rawSrs?.kanji !== undefined ? { kanji: rawSrs.kanji } : {}),
     },
   }
   const base = migrateCloset(resetCurriculum(guarded, now), now)
@@ -233,19 +257,31 @@ export function migrate(input: AppState, now = Date.now()): AppState {
     if (!sameLook(look, fitted)) user = { ...user, settings: { ...user.settings, look: fitted } }
   }
   // Lencana yang sudah dihapus tetap tersimpan di data lama, tapi tidak dipakai lagi.
-  const badges: Record<string, number | undefined> = { ...user.badges }
+  const badges: Record<string, number | undefined> =
+    user.badges && typeof user.badges === 'object' && !Array.isArray(user.badges)
+      ? { ...user.badges }
+      : {}
   if ('anak-kucing' in badges) {
     delete badges['anak-kucing']
     user = { ...user, badges }
   }
   // Hadiah otomatis set eksklusif Kaligrafer Kana (termasuk retroaktif bagi pengguna yang sudah menguasai seluruh kana).
   const masteredKana =
-    Boolean(user.badges['penakluk-kana']) ||
+    Boolean(badges['penakluk-kana']) ||
     kanaPassed(state.progress.kana) ||
     ALL_KANA_IDS.every((id) => Boolean(state.srs.items[id]))
   if (masteredKana) {
-    const baseCloset = user.closet ?? emptyCloset(CLOSET_VERSION)
-    const granted = grantKanaMasterySet(baseCloset, true, user.badges['penakluk-kana'] ?? now)
+    const rawCloset = user.closet
+    const baseCloset =
+      rawCloset &&
+      typeof rawCloset === 'object' &&
+      !Array.isArray(rawCloset) &&
+      rawCloset.owned &&
+      typeof rawCloset.owned === 'object' &&
+      !Array.isArray(rawCloset.owned)
+        ? rawCloset
+        : normalizeCloset(rawCloset ?? emptyCloset(CLOSET_VERSION), adminOpen(state))
+    const granted = grantKanaMasterySet(baseCloset, true, badges['penakluk-kana'] ?? now)
     if (granted !== user.closet) user = { ...user, closet: granted }
   }
   const migrated = user === state.user ? state : { ...state, user }
@@ -256,7 +292,10 @@ function load(): { state: AppState; reset: boolean } {
   try {
     const raw = window.localStorage.getItem(KEY)
     if (!raw) return { state: initialState(), reset: false }
-    const rawSaved = { ...initialState(), ...(JSON.parse(raw) as AppState) }
+    const parsed: unknown = JSON.parse(raw)
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed))
+      return { state: initialState(), reset: false }
+    const rawSaved = { ...initialState(), ...(parsed as AppState) }
     const saved = ALLOW_PERSISTED_ADMIN ? rawSaved : stripAdminFlags(rawSaved)
     const next = migrate(saved)
     return {
@@ -286,7 +325,14 @@ if (loaded.reset) save()
 export const store = {
   getState: () => state,
   setState(update: (current: AppState) => AppState) {
-    state = recordFeedMilestones(state, update(state), courseJson as unknown as Course, Date.now())
+    const next = recordFeedMilestones(
+      state,
+      update(state),
+      courseJson as unknown as Course,
+      Date.now(),
+    )
+    if (next === state) return
+    state = next
     save()
     listeners.forEach((listener) => listener())
   },

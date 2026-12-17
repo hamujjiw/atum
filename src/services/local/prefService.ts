@@ -9,10 +9,23 @@ const KEY = 'atum:prefs'
 let memory: Partial<DevicePrefs> = {}
 const DEFAULTS: DevicePrefs = { reviewSegment: 'ulangan', adminAllLearned: true }
 
+const REVIEW_SEGMENTS = new Set<DevicePrefs['reviewSegment']>(['ulangan', 'pola', 'ujian'])
+
+function validPref<K extends keyof DevicePrefs>(key: K, value: unknown): value is DevicePrefs[K] {
+  if (key === 'adminAllLearned') return typeof value === 'boolean'
+  if (key === 'reviewSegment')
+    return typeof value === 'string' && REVIEW_SEGMENTS.has(value as DevicePrefs['reviewSegment'])
+  return false
+}
+
 function readAll(): Partial<DevicePrefs> {
   try {
     const raw = window.localStorage.getItem(KEY)
-    return raw ? (JSON.parse(raw) as Partial<DevicePrefs>) : {}
+    if (!raw) return {}
+    const parsed: unknown = JSON.parse(raw)
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+      ? (parsed as Partial<DevicePrefs>)
+      : {}
   } catch {
     return {}
   }
@@ -29,7 +42,9 @@ export const prefService = {
     }
   },
   get<K extends keyof DevicePrefs>(key: K): DevicePrefs[K] {
-    return memory[key] ?? readAll()[key] ?? DEFAULTS[key]
+    if (validPref(key, memory[key])) return memory[key]
+    const stored = readAll()[key]
+    return validPref(key, stored) ? stored : DEFAULTS[key]
   },
   set<K extends keyof DevicePrefs>(key: K, value: DevicePrefs[K]) {
     try {
