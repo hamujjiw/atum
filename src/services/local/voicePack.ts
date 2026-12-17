@@ -1,4 +1,10 @@
+import {
+  loadVoiceBucket,
+  VOICE_BUCKET_URLS,
+  type VoiceBucketModule,
+} from 'virtual:atum-voice-loader'
 import { speechStart, voiceKey, type VoiceSpeaker } from '@/domain/voice'
+import { VOICE_BUCKETS, type VoiceBucket } from '@/domain/voiceBuckets'
 
 /** Indeks klip: kunci teks → [nomor paket, posisi byte, panjang byte]. Satu paket per tahap. */
 interface VoiceIndex {
@@ -6,52 +12,66 @@ interface VoiceIndex {
   clips: Record<string, [number, number, number]>
 }
 
-// Paket suara bersifat opsional: kalau belum dibuat, semua suara memakai mesin suara perangkat. Indeksnya (sekitar
-// 1,7 MB) diambil sebagai berkas data terpisah, bukan dibundel ke kode awal, supaya HP tidak perlu memproses kode
-// sebesar itu sebelum layar pertama. Layar pertama tidak menunggunya: rute sesi menunggu `voiceReady` lewat `voiceGate` di
-// router, dan useDueReview menunggunya sebelum menyusun ulangan.
-const indexUrls = import.meta.glob<string>('../../assets/voice/index.json', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
+// Paket suara bersifat opsional: kalau belum dibuat, semua suara memakai mesin suara perangkat. Indeksnya dipecah
+// saat build/dev menjadi modul virtual per ember (`virtual:atum-voice-index/*`, tanpa daftar `paused`), masing-masing
+// membawa URL paket `voice-*.bin` miliknya sendiri, sehingga layar pertama tidak membundel ratusan URL paket maupun
+// indeks utuh. Rute sesi menunggu ember yang dibutuhkan lewat `voiceGate` di router.
 // Pratinjau artifact menerbitkan paket di sebelah halaman dengan nama dari pola ini, misalnya voice-{pack}.mp3,
 // jadi berkas paketnya tidak ikut dibundel.
 const template = import.meta.env.VITE_VOICE_URL as string | undefined
-const bundled = template
-  ? {}
-  : import.meta.glob<string>('../../assets/voice/voice-*.bin', {
-      eager: true,
-      query: '?url',
-      import: 'default',
-    })
 
 let index: VoiceIndex | undefined
 const packUrls = new Map<number, string>()
+const sizes = new Map<number, number>()
+const loadedBuckets = new Set<VoiceBucket>()
+const loadingBuckets = new Map<VoiceBucket, Promise<void>>()
+let indexGeneration = 0
 export let voiceSpeaker: string | null = null
 
-/** Pasang indeks suara. Dipakai `voiceReady` dan pemeriksa suara di Node (scripts/voice/check-played.mjs). */
+function mergeBucket(bucket: VoiceBucket, mod: VoiceBucketModule) {
+  if (!index) {
+    index = { speaker: mod.speaker ?? '', clips: Object.create(null) as VoiceIndex['clips'] }
+  }
+  if (mod.speaker && !voiceSpeaker) {
+    voiceSpeaker = mod.speaker
+    index.speaker = mod.speaker
+  }
+  for (const [key, range] of Object.entries(mod.clips)) {
+    index.clips[key] = [range[0], range[1], range[2]]
+  }
+  if (template) {
+    for (const [pack] of Object.values(mod.clips)) {
+      if (!packUrls.has(pack)) packUrls.set(pack, template.replace('{pack}', String(pack)))
+    }
+  } else {
+    for (const [rawPack, url] of Object.entries(mod.urls)) {
+      const pack = Number(rawPack)
+      if (Number.isInteger(pack)) packUrls.set(pack, url)
+    }
+  }
+  sizes.clear()
+  loadedBuckets.add(bucket)
+}
+
+/** Pasang indeks suara utuh. Dipakai pemeriksa suara di Node (scripts/voice/check-played.mjs) dan tes. */
 export function setVoiceIndex(data: VoiceIndex) {
+  indexGeneration += 1
   index = data
   voiceSpeaker = data.speaker ?? null
-  const entries: [number, string][] = template
-    ? [...new Set(Object.values(data.clips).map(([pack]) => pack))].map((pack) => [
-        pack,
-        template.replace('{pack}', String(pack)),
-      ])
-    : Object.entries(bundled).flatMap(([path, url]): [number, string][] => {
-        const pack = Number(/voice-(\d+)\.bin$/.exec(path)?.[1])
-        return Number.isInteger(pack) ? [[pack, url]] : []
-      })
-  for (const [pack, packUrl] of entries) packUrls.set(pack, packUrl)
+  sizes.clear()
+  loadedBuckets.clear()
+  for (const bucket of VOICE_BUCKETS) loadedBuckets.add(bucket)
+  if (template) {
+    for (const [pack] of Object.values(data.clips)) {
+      if (!packUrls.has(pack)) packUrls.set(pack, template.replace('{pack}', String(pack)))
+    }
+  }
 }
 
 const isHtml = (response: Response) =>
   (response.headers.get('content-type') ?? '').toLowerCase().includes('text/html')
 
-let indexPromise: Promise<void> | null = null
-
-/** Dipicu saat berkas suara berhash (index.json / voice-*.bin) dibalas HTML fallback SPA setelah deploy baru. */
+/** Dipicu saat berkas suara berhash (voice-index-*.js / voice-*.bin) dibalas HTML fallback SPA setelah deploy baru. */
 export const STALE_VOICE_ASSET_EVENT = 'atum:stale-voice-asset'
 
 function notifyStaleAsset() {
@@ -59,31 +79,63 @@ function notifyStaleAsset() {
   window.dispatchEvent(new Event(STALE_VOICE_ASSET_EVENT))
 }
 
-/** Muat indeks suara sekali; bila sempat gagal (jaringan putus atau HTML fallback), coba ulang saat diminta lagi. */
+/** Muat ember indeks suara yang diminta; ember yang sempat gagal (luring) dibersihkan agar bisa dicoba ulang. */
+export function ensureVoiceBuckets(buckets: readonly VoiceBucket[]): Promise<void> {
+  if (typeof window === 'undefined' || buckets.length === 0) return Promise.resolve()
+  const tasks: Promise<void>[] = []
+  const seen = new Set<VoiceBucket>()
+  for (const bucket of buckets) {
+    if (seen.has(bucket) || loadedBuckets.has(bucket)) continue
+    seen.add(bucket)
+    let pending = loadingBuckets.get(bucket)
+    if (!pending) {
+      const gen = indexGeneration
+      const work = loadVoiceBucket(bucket)
+        .then((mod) => {
+          if (gen !== indexGeneration) return
+          mergeBucket(bucket, mod)
+        })
+        .catch(() => {
+          // Tanpa indeks semua suara memakai mesin suara perangkat; coba ulang saat diminta lagi.
+          // Bila SW belum aktif dan deploy baru membalas fallback HTML, jadwalkan muat ulang tertunda di luar sesi aktif.
+          const url = VOICE_BUCKET_URLS?.[bucket]
+          if (import.meta.env.PROD && url && navigator.onLine !== false) {
+            void fetch(url, { method: 'HEAD', cache: 'no-store' })
+              .then((response) => {
+                if (isHtml(response)) notifyStaleAsset()
+              })
+              .catch(() => {})
+          }
+        })
+        .finally(() => {
+          if (loadingBuckets.get(bucket) === work) loadingBuckets.delete(bucket)
+        })
+      loadingBuckets.set(bucket, work)
+      pending = work
+    }
+    tasks.push(pending)
+  }
+  return tasks.length === 0 ? Promise.resolve() : Promise.all(tasks).then(() => undefined)
+}
+
+/** Semua ember yang diminta sudah selesai dimuat (atau indeks penuh dipasang lewat `setVoiceIndex`). */
+export function isVoiceBucketsReady(buckets: readonly VoiceBucket[]): boolean {
+  return buckets.every((bucket) => loadedBuckets.has(bucket))
+}
+
+/** Minimal satu ember indeks suara sudah dimuat ke memori. */
+export function hasAnyVoiceBucket(): boolean {
+  return loadedBuckets.size > 0
+}
+
+/** Muat seluruh ember indeks suara secara paralel; ember yang sempat gagal dicoba ulang saat diminta lagi. */
 export function ensureVoiceIndex(): Promise<void> {
-  if (index) return Promise.resolve()
-  const url = Object.values(indexUrls)[0]
-  if (!url || typeof window === 'undefined') return Promise.resolve()
-  indexPromise ??= fetch(url)
-    .then(async (response) => {
-      if (isHtml(response)) {
-        notifyStaleAsset()
-        return
-      }
-      if (response.ok) setVoiceIndex((await response.json()) as VoiceIndex)
-    })
-    .catch(() => {
-      // Tanpa indeks semua suara memakai mesin suara perangkat.
-    })
-    .finally(() => {
-      if (!index) indexPromise = null
-    })
-  return indexPromise
+  return ensureVoiceBuckets(VOICE_BUCKETS)
 }
 
 /**
  * Thenable malas yang baru memuat indeks suara saat ditunggu (dan mencoba ulang bila sebelumnya gagal),
- * sehingga mengimpor modul ini tidak langsung memicu unduhan index.json sebelum render pertama.
+ * sehingga mengimpor modul ini tidak langsung memicu unduhan potongan indeks sebelum render pertama.
  */
 export const voiceReady: PromiseLike<void> = {
   then(onfulfilled, onrejected) {
@@ -108,9 +160,9 @@ const RANGE_RETRY_DELAYS_MS = [200, 500]
 const RETRYABLE_STATUS = new Set([408, 425, 429, 500, 502, 503, 504])
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
-/** Indeks suara sudah selesai dimuat dan siap dipakai untuk preload. */
+/** Seluruh indeks suara sudah selesai dimuat (atau dipasang lewat `setVoiceIndex`). */
 export function isVoiceIndexReady(): boolean {
-  return index !== undefined
+  return loadedBuckets.size === VOICE_BUCKETS.length
 }
 
 export const isVoiceIndexLoaded = isVoiceIndexReady
@@ -527,7 +579,6 @@ export function preloadVoice(clips: Iterable<ClipRef>, prioritize = false) {
 }
 
 const WHOLE_SHARE = 0.4
-const sizes = new Map<number, number>()
 
 function packSize(pack: number): number {
   if (sizes.size === 0)

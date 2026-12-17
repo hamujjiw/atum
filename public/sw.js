@@ -24,7 +24,9 @@ const isHtml = (response) =>
   (response.headers.get('content-type') ?? '').toLowerCase().includes('text/html')
 const isVoicePack = (pathname) => /^\/assets\/voice-\d+[^/]*\.bin$/.test(pathname)
 const isVoiceAsset = (pathname) =>
-  isVoicePack(pathname) || /^\/assets\/index[^/]*\.json$/.test(pathname)
+  isVoicePack(pathname) ||
+  /^\/assets\/index[^/]*\.json$/.test(pathname) ||
+  /^\/assets\/voice-index-[^/]+\.js$/.test(pathname)
 
 function trimCache(cache) {
   if (typeof cache.keys !== 'function' || typeof cache.delete !== 'function') return

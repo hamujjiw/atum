@@ -8,8 +8,11 @@ import { store } from './store'
 import {
   clipBuffer,
   clipRawBytes,
+  ensureVoiceBuckets,
   ensureVoiceIndex,
+  hasAnyVoiceBucket,
   hasClip,
+  isVoiceBucketsReady,
   isVoiceIndexReady,
   predecodeVoice,
   preloadVoice,
@@ -584,8 +587,8 @@ function playClip(text: string, slow: boolean, speaker?: VoiceSpeaker) {
     return
   }
   void clipBuffer(ctx, text, slow, speaker).then((clip) => {
-    if (token !== playToken || epoch !== sessionEpoch) return
-    if (clip) startClip(ctx, clip, undefined, onFallback)
+    if (token !== playToken) return
+    if (clip && epoch === sessionEpoch) startClip(ctx, clip, undefined, onFallback)
     else onFallback()
   })
 }
@@ -753,8 +756,8 @@ function playClipSequence(refs: ClipRef[], fallbackText: string, slow: boolean) 
     }
     const stepEpoch = sessionEpoch
     void clipBuffer(stepCtx, ref.text, ref.slow ?? false, ref.speaker).then((clip) => {
-      if (token !== playToken || stepEpoch !== sessionEpoch) return
-      if (clip) {
+      if (token !== playToken) return
+      if (clip && stepEpoch === sessionEpoch) {
         startClip(stepCtx, clip, next, onFallback)
         return
       }
@@ -871,10 +874,13 @@ export const audioService: AudioService = {
     if (!webAudio) return
     const list = [...entries]
     if (list.length === 0) return
-    if (!isVoiceIndexReady()) {
-      if (options?.prioritize) {
-        void ensureVoiceIndex().then(() => {
-          if (isVoiceIndexReady()) audioService.preload(list, options)
+    const prioritize = options?.prioritize ?? false
+    if (!isVoiceIndexReady() && !hasAnyVoiceBucket()) {
+      if (prioritize) {
+        const allKana = list.every((entry) => typeof entry !== 'string' && entry.speaker === 'kana')
+        const load = allKana ? ensureVoiceBuckets(['core']) : ensureVoiceIndex()
+        void load.then(() => {
+          if (hasAnyVoiceBucket()) audioService.preload(list, options)
         })
       }
       return
@@ -891,7 +897,7 @@ export const audioService: AudioService = {
         if (parts) clips.push(...parts)
       }
     }
-    const prioritize = options?.prioritize ?? false
+    if (clips.length === 0) return
     const limit = prioritize ? 10 : 8
     lastPreloaded = clips.slice(0, limit)
     preloadVoice(clips, prioritize)
@@ -902,19 +908,31 @@ export const audioService: AudioService = {
     const busy = Boolean(synth && (synth.speaking || synth.pending))
     silence()
     if (!original.trim()) return
-    if (
-      webAudio &&
-      !isVoiceIndexReady() &&
-      (options?.speaker === 'kana' || !preferDevice() || isOneMora(kanaOf(original)))
-    ) {
-      claimPlaybackSession()
-      audioContext()
-      const token = playToken
-      void ensureVoiceIndex().then(() => {
-        if (token !== playToken) return
-        playResolved(original, options, false)
-      })
-      return
+    const slow = options?.slow ?? false
+    const kanaOnly = options?.speaker === 'kana' || isOneMora(kanaOf(original))
+    if (webAudio && (kanaOnly || !preferDevice())) {
+      const clip = clipFor(original, slow, options?.speaker)
+      const parts = clip === 'device' ? clipPartsFor(original, slow, options?.speaker) : null
+      const own = options?.speaker && options.speaker !== 'kana' ? options.speaker : undefined
+      const missingOwn =
+        Boolean(own) &&
+        ((typeof clip === 'object' && clip.speaker !== own) ||
+          (parts !== null && parts.some((part) => part.speaker !== own && part.speaker !== 'kana')))
+      const found = (typeof clip === 'object' || parts !== null) && !missingOwn
+      const needsLoad = kanaOnly
+        ? !found && !isVoiceBucketsReady(['core'])
+        : !found && clip !== 'silent' && !isVoiceIndexReady()
+      if (needsLoad) {
+        claimPlaybackSession()
+        audioContext()
+        const token = playToken
+        const load = kanaOnly ? ensureVoiceBuckets(['core']) : ensureVoiceIndex()
+        void load.then(() => {
+          if (token !== playToken) return
+          playResolved(original, options, false)
+        })
+        return
+      }
     }
     playResolved(original, options, busy)
   },

@@ -14,3 +14,20 @@ declare module 'virtual:atum-en-dict/*' {
   const dictionary: Readonly<Record<string, string>>
   export default dictionary
 }
+
+declare module 'virtual:atum-voice-index/*' {
+  export const speaker: string
+  export const urls: Readonly<Record<string, string>>
+  export const clips: Readonly<Record<string, readonly [number, number, number]>>
+}
+
+declare module 'virtual:atum-voice-loader' {
+  import type { VoiceBucket } from '@/domain/voiceBuckets'
+  export interface VoiceBucketModule {
+    readonly speaker: string
+    readonly urls: Readonly<Record<string, string>>
+    readonly clips: Readonly<Record<string, readonly [number, number, number]>>
+  }
+  export const VOICE_BUCKET_URLS: Readonly<Record<VoiceBucket, string>> | null
+  export function loadVoiceBucket(bucket: VoiceBucket): Promise<VoiceBucketModule>
+}

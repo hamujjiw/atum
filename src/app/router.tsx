@@ -33,7 +33,16 @@ import { Wardrobe } from '@/screens/wardrobe/Wardrobe'
 import { Welcome } from '@/screens/welcome/Welcome'
 import { WordBoard } from '@/screens/words/WordBoard'
 import { WordSession } from '@/screens/words/WordSession'
-import { ensureVoiceIndex, isVoiceIndexReady } from '@/services/local/voicePack'
+import {
+  bucketsForCity,
+  bucketsForLevel,
+  bucketsForStage,
+  bucketsForTicket,
+  bucketsForUnitOrPaw,
+  VOICE_BUCKETS,
+  type VoiceBucket,
+} from '@/domain/voiceBuckets'
+import { ensureVoiceBuckets, isVoiceBucketsReady } from '@/services/local/voicePack'
 import { AppShell } from './AppShell'
 import { BootSplash } from './BootSplash'
 import { RouteError } from './RouteError'
@@ -51,18 +60,38 @@ import {
 } from './guards'
 import { TabLayout } from './TabLayout'
 
+const CORE_VOICE_BUCKETS: readonly VoiceBucket[] = ['core']
+
+type VoiceBucketSelector = (
+  params: Readonly<Record<string, string | undefined>>,
+  url: URL,
+) => readonly VoiceBucket[]
+
+const unitParamBuckets = (url: URL, fallback: readonly VoiceBucket[] = VOICE_BUCKETS) => {
+  const unit = url.searchParams.get('unit')
+  return unit ? bucketsForUnitOrPaw(unit) : fallback
+}
+
 /**
- * Rute yang menyusun soal atau memutar suara menunggu indeks suara: soal memilih bentuknya dari ada tidaknya rekaman.
- * Peta, tab, sambutan, dan masuk tidak menunggunya, jadi layar pertama tampil tanpa indeks itu (main.tsx).
+ * Rute yang menyusun soal atau memutar suara menunggu ember indeks suara yang dibutuhkannya: soal memilih
+ * bentuknya dari ada tidaknya rekaman. Peta, tab, sambutan, dan masuk tidak menunggunya, jadi layar pertama
+ * tampil tanpa indeks itu (main.tsx).
  */
-const voiceGate = (children: RouteObject[]): RouteObject => ({
-  loader: async () => {
-    await ensureVoiceIndex()
-    return null
-  },
-  shouldRevalidate: () => !isVoiceIndexReady(),
-  children,
-})
+const voiceGate = (
+  children: RouteObject[],
+  buckets: readonly VoiceBucket[] | VoiceBucketSelector = VOICE_BUCKETS,
+): RouteObject => {
+  const resolve = typeof buckets === 'function' ? buckets : () => buckets
+  return {
+    loader: async ({ params, request }) => {
+      await ensureVoiceBuckets(resolve(params, new URL(request.url)))
+      return null
+    },
+    shouldRevalidate: ({ nextParams, nextUrl }) =>
+      !isVoiceBucketsReady(resolve(nextParams, nextUrl)),
+    children,
+  }
+}
 
 const routes: RouteObject[] = [
   {
@@ -75,14 +104,19 @@ const routes: RouteObject[] = [
       { path: 'masuk', element: <Login /> },
       { path: 'masuk/lanjut', element: <AuthCallback /> },
       { path: 'masuk/sandi-baru', element: <NewPassword /> },
-      voiceGate([
-        // Tentang menyebut pengisi suara dari indeks suara.
-        { path: 'tentang', element: <About /> },
-        { path: 'tentang/sumber', element: <AboutSources /> },
-        { path: 'tentang/privasi', element: <AboutPrivacy /> },
-        { path: 'buku-paw', element: <BukuPawScreen /> },
-        { path: 'dengar/:pawId', element: <ListenBookScreen /> },
-      ]),
+      voiceGate(
+        [
+          // Tentang menyebut pengisi suara dari indeks suara.
+          { path: 'tentang', element: <About /> },
+          { path: 'tentang/sumber', element: <AboutSources /> },
+          { path: 'tentang/privasi', element: <AboutPrivacy /> },
+          { path: 'buku-paw', element: <BukuPawScreen /> },
+        ],
+        CORE_VOICE_BUCKETS,
+      ),
+      voiceGate([{ path: 'dengar/:pawId', element: <ListenBookScreen /> }], ({ pawId }) =>
+        bucketsForUnitOrPaw(pawId),
+      ),
       // Kenalan dan onboarding tidak memakai indeks suara; sambutan memudar ke sini, jadi jangan ditahan.
       {
         element: <RequireGuestOrUser />,
@@ -115,87 +149,172 @@ const routes: RouteObject[] = [
               { path: 'kota', element: <CityPicker /> },
             ],
           },
-          voiceGate([
-            { path: 'persiapan-kana', element: <KanaStage /> },
-            {
-              element: <RequireKana />,
-              children: [{ path: 'tiba', element: <CityArrival /> }],
-            },
-            { path: 'ujian/jlpt', element: <JlptRoute /> },
-            {
-              element: <RequireGuestQuota />,
-              children: [
-                { path: 'persiapan-kana/belajar', element: <KanaStage mode="learn" /> },
-                { path: 'persiapan-kana/belajar/:groupId', element: <KanaStage mode="learn" /> },
-                { path: 'persiapan-kana/tes', element: <KanaStage mode="test" /> },
-                { path: 'persiapan-kana/bertitik', element: <KanaMarksLesson /> },
-                {
-                  element: <RequireKana />,
-                  children: [
+          voiceGate(
+            [
+              { path: 'persiapan-kana', element: <KanaStage /> },
+              {
+                element: <RequireKana />,
+                children: [{ path: 'tiba', element: <CityArrival /> }],
+              },
+              { path: 'ujian/jlpt', element: <JlptRoute /> },
+            ],
+            CORE_VOICE_BUCKETS,
+          ),
+          {
+            element: <RequireGuestQuota />,
+            children: [
+              voiceGate(
+                [
+                  { path: 'persiapan-kana/belajar', element: <KanaStage mode="learn" /> },
+                  { path: 'persiapan-kana/belajar/:groupId', element: <KanaStage mode="learn" /> },
+                  { path: 'persiapan-kana/tes', element: <KanaStage mode="test" /> },
+                  { path: 'persiapan-kana/bertitik', element: <KanaMarksLesson /> },
+                  { path: 'pelajari-kana/:script', element: <KanaSession mode="learn" /> },
+                  { path: 'latihan-kana/:script', element: <KanaSession mode="practice" /> },
+                  {
+                    path: 'latihan-kana/:script/mirip',
+                    element: <KanaSession mode="confusable" />,
+                  },
+                  { path: 'kana/kilat/:script', element: <KanaFlashChallenge /> },
+                ],
+                CORE_VOICE_BUCKETS,
+              ),
+              {
+                element: <RequireKana />,
+                children: [
+                  voiceGate([
                     {
                       path: 'tes',
                       lazy: async () => ({
                         Component: (await import('@/screens/placement/Placement')).Placement,
                       }),
                     },
-                    { path: 'pelajaran/:lessonId', element: <LessonRoute /> },
-                    {
-                      path: 'ulangan-unit/:unitId',
-                      lazy: async () => ({
-                        Component: (await import('@/screens/lesson/UnitTestRoute')).UnitTestRoute,
-                      }),
-                    },
-                    {
-                      path: 'ujian-tahap/:stageId',
-                      lazy: async () => ({
-                        Component: (await import('@/screens/exam/PhaseExamRoute')).StageExamSwitch,
-                      }),
-                    },
-                    {
-                      path: 'ujian-jlpt/:level',
-                      lazy: async () => ({
-                        Component: (await import('@/screens/lesson/LevelExamRoute')).LevelExamRoute,
-                      }),
-                    },
-                    {
-                      path: 'lompat-tahap/:stageId',
-                      lazy: async () => ({
-                        Component: (await import('@/screens/lesson/StageSkipRoute')).StageSkipRoute,
-                      }),
-                    },
-                    {
-                      path: 'tiket/:city',
-                      lazy: async () => ({
-                        Component: (await import('@/screens/lesson/TicketRoute')).TicketRoute,
-                      }),
-                    },
-                  ],
-                },
-                { path: 'ngobrol', element: <ChatRoute /> },
-                { path: 'ngobrol/kafe', element: <CafeRoute /> },
-                { path: 'surat/:id', element: <LetterRoute /> },
+                  ]),
+                  voiceGate(
+                    [{ path: 'pelajaran/:lessonId', element: <LessonRoute /> }],
+                    ({ lessonId }) => bucketsForUnitOrPaw(lessonId),
+                  ),
+                  voiceGate(
+                    [
+                      {
+                        path: 'ulangan-unit/:unitId',
+                        lazy: async () => ({
+                          Component: (await import('@/screens/lesson/UnitTestRoute')).UnitTestRoute,
+                        }),
+                      },
+                    ],
+                    ({ unitId }) => bucketsForUnitOrPaw(unitId),
+                  ),
+                  voiceGate(
+                    [
+                      {
+                        path: 'ujian-tahap/:stageId',
+                        lazy: async () => ({
+                          Component: (await import('@/screens/exam/PhaseExamRoute'))
+                            .StageExamSwitch,
+                        }),
+                      },
+                      {
+                        path: 'lompat-tahap/:stageId',
+                        lazy: async () => ({
+                          Component: (await import('@/screens/lesson/StageSkipRoute'))
+                            .StageSkipRoute,
+                        }),
+                      },
+                    ],
+                    ({ stageId }) => bucketsForStage(stageId),
+                  ),
+                  voiceGate(
+                    [
+                      {
+                        path: 'ujian-jlpt/:level',
+                        lazy: async () => ({
+                          Component: (await import('@/screens/lesson/LevelExamRoute'))
+                            .LevelExamRoute,
+                        }),
+                      },
+                    ],
+                    ({ level }) => bucketsForLevel(level, 'exams', 'simulasi'),
+                  ),
+                  voiceGate(
+                    [
+                      {
+                        path: 'tiket/:city',
+                        lazy: async () => ({
+                          Component: (await import('@/screens/lesson/TicketRoute')).TicketRoute,
+                        }),
+                      },
+                    ],
+                    ({ city }) => bucketsForTicket(city),
+                  ),
+                ],
+              },
+              voiceGate(
+                [
+                  { path: 'ngobrol', element: <ChatRoute /> },
+                  { path: 'surat/:id', element: <LetterRoute /> },
+                ],
+                (_, url) => unitParamBuckets(url),
+              ),
+              voiceGate([{ path: 'ngobrol/kafe', element: <CafeRoute /> }], (_, url) =>
+                unitParamBuckets(url, bucketsForCity('fukuoka')),
+              ),
+              voiceGate([{ path: 'cerita/:unitId', element: <StoryRoute /> }], ({ unitId }) =>
+                bucketsForUnitOrPaw(unitId),
+              ),
+              voiceGate(
+                [
+                  { path: 'ujian/simulasi-n5', element: <SimulationRoute level="N5" /> },
+                  { path: 'ujian/contoh', element: <SampleRoute level="N5" /> },
+                ],
+                bucketsForLevel('N5', 'simulasi'),
+              ),
+              voiceGate(
+                [
+                  { path: 'ujian/simulasi-n4', element: <SimulationRoute level="N4" /> },
+                  { path: 'ujian/contoh-n4', element: <SampleRoute level="N4" /> },
+                ],
+                bucketsForLevel('N4', 'simulasi'),
+              ),
+              voiceGate(
+                [
+                  { path: 'ujian/simulasi-n3', element: <SimulationRoute level="N3" /> },
+                  { path: 'ujian/contoh-n3', element: <SampleRoute level="N3" /> },
+                ],
+                bucketsForLevel('N3', 'simulasi'),
+              ),
+              voiceGate(
+                [
+                  { path: 'ujian/simulasi-n2', element: <SimulationRoute level="N2" /> },
+                  { path: 'ujian/contoh-n2', element: <SampleRoute level="N2" /> },
+                ],
+                bucketsForLevel('N2', 'simulasi'),
+              ),
+              voiceGate(
+                [
+                  {
+                    path: 'ujian/latsol/:level/:type',
+                    lazy: async () => ({
+                      Component: (await import('@/screens/exam/LatsolRoute')).LatsolRoute,
+                    }),
+                  },
+                ],
+                ({ level }) => bucketsForLevel(level, 'latsol'),
+              ),
+              voiceGate(
+                [
+                  {
+                    path: 'ujian/latihan/:stageId',
+                    lazy: async () => ({
+                      Component: (await import('@/screens/exam/PhaseExamRoute')).PracticeExamRoute,
+                    }),
+                  },
+                ],
+                ({ stageId }) => bucketsForStage(stageId),
+              ),
+              voiceGate([
                 { path: 'ulangan/sesi', element: <ReviewSession /> },
                 { path: 'ulangan/kilat', element: <FlashChallenge /> },
-                { path: 'ujian/simulasi-n5', element: <SimulationRoute level="N5" /> },
-                { path: 'ujian/simulasi-n4', element: <SimulationRoute level="N4" /> },
-                { path: 'ujian/simulasi-n3', element: <SimulationRoute level="N3" /> },
-                { path: 'ujian/simulasi-n2', element: <SimulationRoute level="N2" /> },
-                { path: 'ujian/contoh', element: <SampleRoute level="N5" /> },
-                { path: 'ujian/contoh-n4', element: <SampleRoute level="N4" /> },
-                { path: 'ujian/contoh-n3', element: <SampleRoute level="N3" /> },
-                { path: 'ujian/contoh-n2', element: <SampleRoute level="N2" /> },
-                {
-                  path: 'ujian/latsol/:level/:type',
-                  lazy: async () => ({
-                    Component: (await import('@/screens/exam/LatsolRoute')).LatsolRoute,
-                  }),
-                },
-                {
-                  path: 'ujian/latihan/:stageId',
-                  lazy: async () => ({
-                    Component: (await import('@/screens/exam/PhaseExamRoute')).PracticeExamRoute,
-                  }),
-                },
                 {
                   path: 'ujian/rumah',
                   lazy: async () => {
@@ -209,16 +328,11 @@ const routes: RouteObject[] = [
                     }
                   },
                 },
-                { path: 'cerita/:unitId', element: <StoryRoute /> },
-                { path: 'pelajari-kana/:script', element: <KanaSession mode="learn" /> },
-                { path: 'latihan-kana/:script', element: <KanaSession mode="practice" /> },
-                { path: 'latihan-kana/:script/mirip', element: <KanaSession mode="confusable" /> },
-                { path: 'kana/kilat/:script', element: <KanaFlashChallenge /> },
                 { path: 'latihan-kata', element: <WordSession /> },
                 { path: 'latihan-kata/mirip', element: <WordSession mode="confusable" /> },
-              ],
-            },
-          ]),
+              ]),
+            ],
+          },
           {
             path: 'admin/saran',
             element: (
