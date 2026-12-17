@@ -21,10 +21,10 @@ const dictionary: Record<string, Item> = Object.fromEntries(
 )
 
 test('domain: N2 tersembunyi sementara selama ekspansi 4 kota namun materi & kesiapan internal tetap utuh', () => {
-  expect(HIDDEN_CITIES).toEqual(['shizuoka', 'yokohama', 'tokyo'])
+  expect(HIDDEN_CITIES).toEqual(['shizuoka', 'yokohama', 'tokyo', 'sendai'])
   expect(SIMULATIONS.N2).toEqual({
     first: 169,
-    last: 240,
+    last: 264,
     unit: 'jlpt-n2',
     badge: 'lulus-simulasi-n2',
     path: 'simulasi-n2',
@@ -33,10 +33,15 @@ test('domain: N2 tersembunyi sementara selama ekspansi 4 kota namun materi & kes
 
   const progress = emptyProgress()
   const pawProg = simulationPawProgress(progress, 'N2')
-  expect(pawProg).toEqual({ done: 0, total: 72, released: false, unlocked: false })
+  expect(pawProg).toEqual({ done: 0, total: 96, released: false, unlocked: false })
 
-  const n2Paws = [...pawsOfCity('shizuoka'), ...pawsOfCity('yokohama'), ...pawsOfCity('tokyo')]
-  expect(n2Paws).toHaveLength(72)
+  const n2Paws = [
+    ...pawsOfCity('shizuoka'),
+    ...pawsOfCity('yokohama'),
+    ...pawsOfCity('tokyo'),
+    ...pawsOfCity('sendai'),
+  ]
+  expect(n2Paws).toHaveLength(96)
   for (const paw of n2Paws) {
     progress.lessons[pawStepId('palm', paw.id)] = {
       completedAt: 1,
@@ -52,7 +57,7 @@ test('domain: N2 tersembunyi sementara selama ekspansi 4 kota namun materi & kes
   }
   const srs: Record<string, SrsItem> = {}
   const n2Sections = pawWordSections.filter((section) =>
-    ['shizuoka', 'yokohama', 'tokyo'].includes(section.city),
+    ['shizuoka', 'yokohama', 'tokyo', 'sendai'].includes(section.city),
   )
   const n2PawNumbers = new Set(n2Sections.map((section) => section.number))
   for (const word of n2Sections.flatMap((section) => section.words)) {
@@ -65,16 +70,16 @@ test('domain: N2 tersembunyi sementara selama ekspansi 4 kota namun materi & kes
       n2KanjiCount += 1
     }
   }
-  expect(n2KanjiCount).toBe(360)
+  expect(n2KanjiCount).toBe(480)
 
   // Pengguna biasa tidak menghitung kota tersembunyi; mode admin (`includeHidden = true`) memverifikasi data N2 utuh.
   const hidden = levelReadinessOf('N2', progress, srs, dictionary, undefined, false)
   expect(hidden.pawsTotal).toBe(0)
   const full = levelReadinessOf('N2', progress, srs, dictionary, undefined, true)
-  expect(full.pawsDone).toBe(72)
-  expect(full.pawsTotal).toBe(72)
+  expect(full.pawsDone).toBe(96)
+  expect(full.pawsTotal).toBe(96)
   expect(full.memoryDone).toBe(full.memoryTotal)
-  expect(full.memoryTotal).toBeGreaterThan(360)
+  expect(full.memoryTotal).toBeGreaterThan(480)
   expect(full.bestSimPercent).toBe(80)
   expect(full.percent).toBe(96)
 })
@@ -100,11 +105,17 @@ test('pengguna biasa tidak dapat mengakses rute langsung Simulasi N2, Latsol N2,
   await page.goto('/tiket/yokohama')
   await expect(page.getByText('Tes tiket ke Yokohama', { exact: true })).toHaveCount(0)
 
+  await page.goto('/tiket/sendai')
+  await expect(page.getByText('Tes tiket ke Sendai', { exact: true })).toHaveCount(0)
+
   await page.goto('/pelajaran/paw-169?langkah=one')
+  await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toHaveCount(0)
+
+  await page.goto('/pelajaran/paw-241?langkah=one')
   await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toHaveCount(0)
 })
 
-test('admin dapat membuka pelajaran Shizuoka (Paw 169), Yokohama (Paw 193), Tokyo (Paw 240), serta tiket Shizuoka, Yokohama & Tokyo', async ({
+test('admin dapat membuka pelajaran Shizuoka (Paw 169), Yokohama (Paw 193), Tokyo (Paw 240), Sendai (Paw 241 & 264), serta tiket keempat kota N2', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 660 })
@@ -112,7 +123,7 @@ test('admin dapat membuka pelajaran Shizuoka (Paw 169), Yokohama (Paw 193), Toky
   state.auth = { status: 'linked', provider: 'email', admin: true }
   state.demo.admin = true
   state.user!.settings.city = 'yokohama'
-  state.user!.settings.arrivals = ['fukuoka', 'shizuoka', 'yokohama', 'tokyo']
+  state.user!.settings.arrivals = ['fukuoka', 'shizuoka', 'yokohama', 'tokyo', 'sendai']
   await seedAccount(page, state)
 
   await page.goto('/pelajaran/paw-169?langkah=one')
@@ -127,6 +138,14 @@ test('admin dapat membuka pelajaran Shizuoka (Paw 169), Yokohama (Paw 193), Toky
   await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toBeVisible()
   await expectNoHorizontalScroll(page)
 
+  await page.goto('/pelajaran/paw-241?langkah=one')
+  await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toBeVisible()
+  await expectNoHorizontalScroll(page)
+
+  await page.goto('/pelajaran/paw-264?langkah=one')
+  await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toBeVisible()
+  await expectNoHorizontalScroll(page)
+
   await page.goto('/tiket/shizuoka')
   await expect(page.getByText('Tes tiket ke Shizuoka', { exact: true })).toBeVisible()
   await expectNoHorizontalScroll(page)
@@ -137,5 +156,9 @@ test('admin dapat membuka pelajaran Shizuoka (Paw 169), Yokohama (Paw 193), Toky
 
   await page.goto('/tiket/tokyo')
   await expect(page.getByText('Tes tiket ke Tokyo', { exact: true })).toBeVisible()
+  await expectNoHorizontalScroll(page)
+
+  await page.goto('/tiket/sendai')
+  await expect(page.getByText('Tes tiket ke Sendai', { exact: true })).toBeVisible()
   await expectNoHorizontalScroll(page)
 })

@@ -638,6 +638,71 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
       </>
     ),
   },
+  // Sendai: patung helm bulan sabit Date Masamune di atas tumpuan batu Kastil Aoba dan bukit cedar/zelkova di kiri, riak Teluk Matsushima di tengah, pulau pinus Matsushima dan jembatan merah melengkung Fukuurabashi di kanan.
+  sendai: {
+    left: (
+      <>
+        <path
+          className={cx(styles.skyCloud, styles.skyCloudSlow)}
+          d="M8 17H34A2.5 2.5 0 0 0 34 12H29A4.5 4.5 0 0 0 21 10A4.5 4.5 0 0 0 13 12H8A2.5 2.5 0 0 0 8 17Z"
+        />
+        <path
+          className={styles.skyCloud}
+          d="M72 15H94A2.2 2.2 0 0 0 94 10.6H90A3.8 3.8 0 0 0 83 9A3.8 3.8 0 0 0 76 10.6H72A2.2 2.2 0 0 0 72 15Z"
+        />
+        <path className={styles.skyBack} d="M0 59V44Q24 31 50 41Q72 35 90 50Q96 55 102 59Z" />
+        <path className={styles.skyHill} d="M0 59V47Q20 40 42 48Q66 43 86 52Q94 56 100 59Z" />
+        <g className={styles.skyBack}>
+          <path
+            d="M2 54Q26 46 52 53Q72 50 90 57"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+          />
+        </g>
+        <path
+          className={styles.skyStone}
+          d="M14 48V40H16V48ZM25 49V43H26.5V49ZM74.2 52V45H75.8V52Z"
+        />
+        <path
+          className={styles.skyHill}
+          d="M9 42L15 35L21 42ZM11 37L15 31L19 37ZM12.5 33L15 28L17.5 33ZM21.5 44L25.75 39L30 44ZM23 40L25.75 36L28.5 40Z"
+        />
+        <circle className={styles.skyHill} cx="75" cy="44.2" r="4.4" />
+        <circle className={styles.skyHill} cx="83" cy="49.2" r="3" />
+        <path
+          className={styles.skyStone}
+          d="M34 59L38 48H62L66 59ZM41 48L43 40H57L59 48ZM40 40H60V38.5H40Z"
+        />
+        <path
+          className={styles.skyCity}
+          d="M42.5 38.5Q43.2 32.5 47 31H53Q56.8 32.5 57.5 38.5ZM41.5 31Q43.5 25.5 46 24.5H54Q56.5 25.5 58.5 31Q54 32 50 32Q46 32 41.5 31ZM44.8 25.5A5.2 5.6 0 0 1 55.2 25.5Z"
+        />
+        <path className={styles.skySun} d="M35.5 12Q50 32.5 64.5 10.5Q50 26 35.5 12Z" />
+        <path className={styles.skySea} d="M0 60Q35 58 70 60T140 60V64H0Z" />
+      </>
+    ),
+    middle: <path className={styles.skySea} d="M0 59Q50 57 100 59T200 59V64H0Z" />,
+    right: (
+      <>
+        <circle className={styles.skySun} cx="32" cy="23" r="10" />
+        <path className={styles.skyBack} d="M48 59L51 51Q58 47 65 51L68 59ZM55 49L58.5 44L62 49Z" />
+        <path
+          className={styles.skyTorii}
+          d="M36 52Q56 43 76 52V54.5Q56 45.5 36 54.5ZM36 49.2Q56 40.2 76 49.2V50.6Q56 41.6 36 50.6ZM44 50H45.8V59H44ZM52 48.2H53.8V59H52ZM60 48.2H61.8V59H60ZM68 50H69.8V59H68ZM40 48.2H41.2V51.2H40ZM44.3 46.8H45.5V49.8H44.3ZM48 45.8H49.2V48.8H48ZM52.3 45.3H53.5V48.2H52.3ZM55.4 45.1H56.6V48.1H55.4ZM60.3 45.3H61.5V48.2H60.3ZM63.4 45.8H64.6V48.8H63.4ZM68.3 46.8H69.5V49.8H68.3ZM71.4 48.2H72.6V51.2H71.4Z"
+        />
+        <path
+          className={styles.skyStone}
+          d="M16 59L18 47Q26 43 36 46L39 59ZM73 59L75 48Q83 44 92 47L94 59ZM24 46V38H25.5V46ZM31.5 46V40H33V46ZM83 47V37H84.5V47Z"
+        />
+        <path
+          className={styles.skyHill}
+          d="M18 40L24.75 34L31.5 40ZM20 35.5L24.75 30L29.5 35.5ZM21.5 31.5L24.75 27L28 31.5ZM27 42L32.25 37L37.5 42ZM28.5 38L32.25 34L36 38ZM76 39L83.75 32.5L91.5 39ZM78 34.5L83.75 28.5L89.5 34.5ZM80 30L83.75 25L87.5 30Z"
+        />
+        <path className={styles.skySea} d="M0 59Q24 57 48 59T96 59V64H0Z" />
+      </>
+    ),
+  },
 }
 
 export function CitySkyline({ city }: { city: string }) {

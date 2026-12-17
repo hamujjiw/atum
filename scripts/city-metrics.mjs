@@ -21,6 +21,7 @@ export const CITIES = [
   { id: 'shizuoka', name: 'Shizuoka', range: [169, 192] },
   { id: 'yokohama', name: 'Yokohama', range: [193, 216] },
   { id: 'tokyo', name: 'Tokyo', range: [217, 240] },
+  { id: 'sendai', name: 'Sendai', range: [241, 264] },
 ]
 export const BASELINE = ['fukuoka', 'hiroshima']
 const PAWS_PER_STAGE = 2

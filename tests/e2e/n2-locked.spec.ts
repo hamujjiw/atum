@@ -188,8 +188,9 @@ test('admin dengan kota tersimpan yokohama tidak membocorkan N2 di Pola, Kanji, 
     'shizuoka',
     'yokohama',
     'tokyo',
+    'sendai',
   ]
-  for (let paw = 1; paw <= 240; paw += 1) {
+  for (let paw = 1; paw <= 264; paw += 1) {
     const id = `paw-${String(paw).padStart(2, '0')}`
     for (const step of ['one', 'two', 'three', 'four', 'palm']) {
       state.progress.lessons[`${id}:${step}`] = {
@@ -205,7 +206,7 @@ test('admin dengan kota tersimpan yokohama tidak membocorkan N2 di Pola, Kanji, 
   const assertClean = async () => {
     const body = await page.locator('body').innerText()
     expect(body).not.toMatch(
-      /\bshizuoka\b|\byokohama\b|\btokyo\b|paw\s*169|paw\s*193|paw\s*216|paw\s*240/i,
+      /\bshizuoka\b|\byokohama\b|\btokyo\b|\bsendai\b|paw\s*169|paw\s*193|paw\s*216|paw\s*240|paw\s*241|paw\s*264/i,
     )
     await expectNoHorizontalScroll(page)
   }

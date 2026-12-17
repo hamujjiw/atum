@@ -163,7 +163,12 @@ const SHIZUOKA_PACK = 650
 const YOKOHAMA_PACK = 700
 // Tokyo (Paw 217–240, N2): paket per tahap peta (801–812) dan paket tiket 800.
 const TOKYO_PACK = 800
+// Sendai (Paw 241–264, N2): paket per tahap peta (901–912) dan paket tiket 900.
+const SENDAI_PACK = 900
 const pawCityAndPack = (pawNum) => {
+  if (pawNum >= 241 && pawNum <= 264) {
+    return { city: 'sendai', pack: SENDAI_PACK + Math.ceil((pawNum - 240) / 2), extended: true }
+  }
   if (pawNum >= 217 && pawNum <= 240) {
     return { city: 'tokyo', pack: TOKYO_PACK + Math.ceil((pawNum - 216) / 2), extended: true }
   }
@@ -251,6 +256,7 @@ walk(read('content/tiket-nagoya.json'), undefined, NAGOYA_PACK, false, 'nagoya')
 walk(read('content/tiket-shizuoka.json'), undefined, SHIZUOKA_PACK, false, 'shizuoka')
 walk(read('content/tiket-yokohama.json'), undefined, YOKOHAMA_PACK, false, 'yokohama')
 walk(read('content/tiket-tokyo.json'), undefined, TOKYO_PACK, false, 'tokyo')
+walk(read('content/tiket-sendai.json'), undefined, SENDAI_PACK, false, 'sendai')
 // Paw 01: kalimat peran disusun dari topik, pola, dan predikat.
 {
   const paw = read('content/paw-01.json')
@@ -320,6 +326,7 @@ for (const letter of read('content/letters.json').letters) {
     shizuoka: 169,
     yokohama: 193,
     tokyo: 217,
+    sendai: 241,
   }[cityByStage.get(letter.stage)]
   const { pack, city } =
     pawFirst && letter.pawStage

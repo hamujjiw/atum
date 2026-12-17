@@ -1208,6 +1208,7 @@ from n3.kartu_nagoya import KARTU_NAGOYA  # noqa: E402
 from n2.kartu_shizuoka import KARTU_SHIZUOKA  # noqa: E402
 from n2.kartu_yokohama import KARTU_YOKOHAMA  # noqa: E402
 from n2.kartu_tokyo import KARTU_TOKYO  # noqa: E402
+from n2.kartu_sendai import KARTU_SENDAI  # noqa: E402
 
 KARTU.update(KARTU_OSAKA)
 KARTU.update(KARTU_KYOTO)
@@ -1215,6 +1216,7 @@ KARTU.update(KARTU_NAGOYA)
 KARTU.update(KARTU_SHIZUOKA)
 KARTU.update(KARTU_YOKOHAMA)
 KARTU.update(KARTU_TOKYO)
+KARTU.update(KARTU_SENDAI)
 
 
 def _check(where, rules):
