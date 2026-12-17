@@ -250,7 +250,10 @@ test('cerita: animasi koban di layar selesai, tidak tampil saat diulang tanpa ko
     }
     if (round === 1) {
       await expect(anim(page, 'play')).toHaveCount(1)
+      await expect(page.getByText('Pencapaian', { exact: true })).toBeVisible()
       await expect(page.getByText('+5 koban', { exact: true })).toBeVisible()
+      await expect(page.locator('[data-koban-wallet="play"]')).toBeVisible()
+      await expect(page.locator('[data-koban-daily]')).toHaveCount(0)
       await fitsEverywhere(page, 'cerita selesai')
       await page.setViewportSize({ width: 1280, height: 800 })
     } else {

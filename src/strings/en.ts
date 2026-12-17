@@ -849,6 +849,7 @@ export const t: Strings = {
     amount: (koban: number) => `${formatNumber(koban)} koban`,
     gain: (koban: number) => `+${formatNumber(koban)} koban`,
     achievement: (koban: number) => `Achievements: +${formatNumber(koban)} koban`,
+    achievementTag: 'Achievement',
     bonus: (koban: number) => `${formatNumber(koban)} bonus`,
     today: (n: number, cap: number) => `${n}/${cap} koban today`,
     dailyRow: (n: number, cap: number) => `Today: ${n} of ${cap} daily koban`,

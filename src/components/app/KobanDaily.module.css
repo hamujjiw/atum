@@ -55,6 +55,39 @@
   font-variant-numeric: tabular-nums;
 }
 
+.wallet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1.5px solid var(--color-done-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-done-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.walletAmount {
+  color: var(--color-done-text);
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-strong);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.achievementTag {
+  color: var(--color-done-text);
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--type-caption-leading);
+  letter-spacing: 0.02em;
+}
+
+.inline.walletMode .earnings {
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
 .icon {
   position: relative;
   display: inline-flex;
@@ -244,8 +277,13 @@
     animation: pop var(--duration-slow) var(--ease-spring) 900ms both;
   }
 
-  .daily {
+  .daily,
+  .wallet {
     animation: fade var(--duration-base) var(--ease-out) 1550ms both;
+  }
+
+  .achievementTag {
+    animation: fade var(--duration-base) var(--ease-out) 750ms both;
   }
 
   /* Jatah sudah penuh: tanpa putaran, hanya baris dan kalimat yang memudar masuk. */

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { DAILY_CAP } from '@/domain/closet'
+import { useKoban } from '@/hooks/useCloset'
 import { useRewardPresentation } from '@/hooks/useRewardPresentation'
 import { Icon } from '@/components/ui/Icon'
 import { cx } from '@/lib/cx'
@@ -57,20 +58,27 @@ export function KobanDaily({
   // `today` hanya menghitung koban harian; koban pencapaian (ujian, surat, cerita) tidak mengisi bilah.
   const daily = today - before
   const achievement = gained - daily
+  const showDaily = !inline || daily > 0 || capped
+  const showWallet = !showDaily && alive && !quiet && achievement > 0 && gained > 0
+  const currentBalance = useKoban()
+  const [walletAfter] = useState(() => Math.max(currentBalance, gained))
+  const walletBefore = Math.max(0, walletAfter - achievement)
   const [still] = useState(() => quiet || receipt || reducedMotion())
   const [count, setCount] = useState(still ? today : before)
+  const [walletCount, setWalletCount] = useState(still ? walletAfter : walletBefore)
   const [showFull, setShowFull] = useState(still)
   const coin = useRef<HTMLDivElement>(null)
   const icon = useRef<HTMLSpanElement>(null)
   const glint = useRef<HTMLSpanElement>(null)
   const flyers = useRef<(HTMLSpanElement | null)[]>([])
-  const flights = Math.min(daily, MAX_FLIGHTS)
+  const flightAmount = daily > 0 ? daily : showWallet ? achievement : 0
+  const flights = Math.min(flightAmount, MAX_FLIGHTS)
 
   useEffect(() => {
     if (still) return
     const timers: number[] = []
     const animations: Animation[] = []
-    if (daily === 0) {
+    if (flights === 0) {
       timers.push(window.setTimeout(() => setShowFull(true), 350))
     } else {
       timers.push(
@@ -79,7 +87,8 @@ export function KobanDaily({
             const from = coin.current && cssRect(coin.current)
             const to = icon.current && cssRect(icon.current)
             if (!from || !to) {
-              setCount(today)
+              if (daily > 0) setCount(today)
+              if (showWallet) setWalletCount(walletAfter)
               setShowFull(true)
               return
             }
@@ -126,7 +135,9 @@ export function KobanDaily({
               }
               flight.onfinish = () => {
                 el.style.visibility = 'hidden'
-                setCount(before + Math.round(((i + 1) / flights) * daily))
+                if (daily > 0) setCount(before + Math.round(((i + 1) / flights) * daily))
+                else if (showWallet)
+                  setWalletCount(walletBefore + Math.round(((i + 1) / flights) * achievement))
                 animations.push(
                   icon.current!.animate(
                     [
@@ -190,6 +201,7 @@ export function KobanDaily({
         compact && styles.compact,
         inline && styles.inline,
         alive && styles.alive,
+        showWallet && styles.walletMode,
         quiet && styles.quiet,
       )}
       data-state={full ? 'full' : 'gain'}
@@ -207,6 +219,7 @@ export function KobanDaily({
         )}
         {!full && (
           <div className={styles.earnings}>
+            {showWallet && <span className={styles.achievementTag}>{t.koban.achievementTag}</span>}
             <p className={styles.gain}>{t.koban.gain(gained)}</p>
             {achievement > 0 && (!inline || daily > 0) && (
               <p className={cx(styles.text, styles.achievement)}>
@@ -218,7 +231,7 @@ export function KobanDaily({
           </div>
         )}
       </div>
-      {(!inline || daily > 0 || capped) && (
+      {showDaily && (
         <div className={styles.daily} data-koban-daily={still || daily === 0 ? 'still' : 'play'}>
           <span className={styles.icon} ref={icon} aria-hidden="true">
             {alive ? <Icon name="wallet" size={28} /> : <KobanIcon size={25} />}
@@ -232,6 +245,17 @@ export function KobanDaily({
             <i style={{ width: `${(count / DAILY_CAP) * 100}%` }} />
           </span>
           <span className={styles.text}>{t.koban.today(count, DAILY_CAP)}</span>
+        </div>
+      )}
+      {showWallet && (
+        <div className={styles.wallet} data-koban-wallet={still ? 'still' : 'play'}>
+          <span className={styles.icon} ref={icon} aria-hidden="true">
+            <Icon name="wallet" size={24} />
+            <span className={styles.landingGlint} ref={glint}>
+              <Icon name="star" size={18} />
+            </span>
+          </span>
+          <span className={styles.walletAmount}>{t.koban.amount(walletCount)}</span>
         </div>
       )}
       <div className={styles.fullWrap} aria-live="polite">
