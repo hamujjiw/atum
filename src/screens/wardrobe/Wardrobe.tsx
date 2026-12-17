@@ -129,8 +129,8 @@ export function Wardrobe() {
   )
   const owned = closet.owned
   const paramTab = params.get('tab')
+  const tab: Tab = paramTab === 'toko' ? 'shop' : 'mine'
   const [prevParamTab, setPrevParamTab] = useState(paramTab)
-  const [tab, setTab] = useState<Tab>(paramTab === 'toko' ? 'shop' : 'mine')
   const [preview, setPreview] = useState<SetId | null>(null)
   const [confirming, setConfirming] = useState(false)
   const [buying, setBuying] = useState(false)
@@ -141,8 +141,8 @@ export function Wardrobe() {
 
   if (paramTab !== prevParamTab) {
     setPrevParamTab(paramTab)
-    setTab(paramTab === 'toko' ? 'shop' : 'mine')
     setPreview(null)
+    setConfirming(false)
     setFailed(false)
   }
 
@@ -177,13 +177,15 @@ export function Wardrobe() {
   const showNotice = closet.migrated === CLOSET_VERSION && !closet.seen && closet.legacy > 0
 
   const pick = (next: Tab) => {
-    setTab(next)
     setPreview(null)
+    setConfirming(false)
     setFailed(false)
     const nextParam = next === 'shop' ? 'toko' : null
     if (nextParam !== paramTab) {
-      setPrevParamTab(nextParam)
-      setParams(next === 'shop' ? { tab: 'toko' } : {}, { replace: true })
+      const updated = new URLSearchParams(params)
+      if (nextParam) updated.set('tab', nextParam)
+      else updated.delete('tab')
+      setParams(updated, { replace: true })
     }
   }
 
@@ -400,7 +402,7 @@ export function Wardrobe() {
         </footer>
       )}
       <BottomSheet
-        open={confirming && preview !== null}
+        open={confirming && tab === 'shop' && Boolean(selected) && !owned[preview!] && canAfford}
         onClose={() => setConfirming(false)}
         title={preview ? t.wardrobe.confirmTitle(t.sets[preview].name) : ''}
         footer={

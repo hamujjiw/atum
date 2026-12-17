@@ -49,7 +49,8 @@ export function inCourse(
 }
 
 /** Kata satu suku kata tidak diputar, jadi tidak bisa jadi soal dengar. */
-const listenable = (words: Item[]) => words.filter((item) => !isOneMora(item.audioText))
+const listenable = (words: Item[]) =>
+  words.filter((item) => !isOneMora(item.kana ?? item.audioText))
 
 function uniquePairs(words: Item[]): Item[] {
   const japanese = new Set<string>()

@@ -97,8 +97,10 @@ export function kanjiMeaningPrompt(
   kana: string | undefined,
   hasRecording: (text: string) => boolean,
 ): { audio?: string; kana?: string | null } {
-  // Kanji yang juga kata utuh (女 = おんな) dibacakan sebagai kata itu.
-  const word = item.example === item.jp ? item.audioText : undefined
+  // Kanji yang juga kata utuh (女 = おんな, 歯 = は) dibacakan sebagai kata itu sambil mempertahankan bacaan kana-nya.
+  const reading = item.kana ?? item.audioText
+  const word = item.example === item.jp ? reading : undefined
+  if (word && hasRecording(item.audioText)) return { audio: item.audioText, kana: word }
   if (word && hasRecording(word)) return { audio: word, kana: word }
 
   // Kanji tunggal yang bukan kata (日) punya banyak bacaan: kata contohnya dibacakan tanpa ruby, supaya satu bacaan

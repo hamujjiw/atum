@@ -118,7 +118,9 @@ html:has(dialog[open]) {
     scrollbar-gutter: stable;
   }
 
-  /* Layar penuh (/mulai) dan tur memakai latar/tirai penuh; hindari jalur scrollbar kosong di tepi kanan. */
+  /* Layar penuh (/mulai, Splash, BootSplash overlay, dan tur) memakai latar/tirai penuh; hindari jalur scrollbar kosong di tepi kanan. */
+  html:has([data-splash]),
+  html:has(.boot-overlay),
   html:has([data-tour-overlay]),
   html:has(main > [data-season]) {
     scrollbar-gutter: auto;

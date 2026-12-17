@@ -223,20 +223,21 @@ async function handleRequest(req: Request): Promise<Response> {
     }
   }
 
-  let donatedAt = new Date().toISOString()
-  if (payload.created_at !== undefined && payload.created_at !== null) {
-    if (typeof payload.created_at !== 'string') {
-      return json({ error: 'Invalid timestamp' }, 400)
-    }
-    const ts = Date.parse(payload.created_at)
-    const now = Date.now()
-    if (Number.isNaN(ts) || now - ts > MAX_PAST_MS || ts - now > MAX_FUTURE_MS) {
-      return json({ error: 'Invalid or stale timestamp' }, 400)
-    }
-    donatedAt = new Date(ts).toISOString()
+  const saweriaId = idField.trim()
+  if (saweriaId === '00000000-0000-0000-0000-000000000000') {
+    return json({ ok: true, ignored: true }, 200)
   }
 
-  const saweriaId = idField.trim()
+  let donatedAt = new Date().toISOString()
+  if (typeof payload.created_at === 'string') {
+    const ts = Date.parse(payload.created_at)
+    const now = Date.now()
+    // Pengiriman ulang tertunda (> 24 jam) tetap diterima dengan timestamp fallback `now`;
+    // perlindungan replay sudah dijamin oleh kunci unik `saweria_id` + verifikasi HMAC.
+    if (!Number.isNaN(ts) && now - ts <= MAX_PAST_MS && ts - now <= MAX_FUTURE_MS) {
+      donatedAt = new Date(ts).toISOString()
+    }
+  }
   const rawAmount = parseAmount(payload.amount_raw)
   const rawCut = payload.cut === undefined || payload.cut === null ? 0 : parseAmount(payload.cut)
   if (

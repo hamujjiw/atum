@@ -201,7 +201,7 @@ test('dist/buku dan public/buku hanya memuat 168 PDF rilis (paw-01..168); 96 PDF
 
 test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/HTML dan voice-*.bin > 2 MB', async () => {
   const swBuilt = readFileSync('dist/sw.js', 'utf8')
-  expect(swBuilt).toContain("const CACHE = 'atum-v3'")
+  expect(swBuilt).toMatch(/const CACHE = 'atum-v3-[0-9a-f]{8}'/)
   const match = /const PRECACHE = (\[[^\n]*\])/.exec(swBuilt)
   expect(match).not.toBeNull()
   const precache = JSON.parse(match![1]!) as string[]
@@ -327,7 +327,9 @@ test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/H
   ).rejects.toThrow()
 
   const skippedWhenOptionalFails = await runInstall(async (path) =>
-    path === '/assets/font.woff2' || path.startsWith('/icons/')
+    path === '/assets/font.woff2' ||
+    path.startsWith('/icons/') ||
+    /^\/assets\/en-[^/]+\.js$/.test(path)
       ? Promise.reject(new Error('offline'))
       : path === '/'
         ? new Response('<html>ok</html>', { status: 200, headers: { 'Content-Type': 'text/html' } })
@@ -337,6 +339,53 @@ test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/H
           }),
   )
   expect(skippedWhenOptionalFails).toBe(true)
+
+  // Jika aset wajib gagal, '/' tidak boleh ikut tersimpan, dan activate menghapus cache versi/hash lama.
+  const putKeys: string[] = []
+  const deletedCaches: string[] = []
+  const swEvents = new Map<string, (event: unknown) => void>()
+  const versionedSrc = readFileSync('public/sw.js', 'utf8')
+    .replace("const CACHE = 'atum-v3'", "const CACHE = 'atum-v3-cafebabe'")
+    .replace('const PRECACHE = []', 'const PRECACHE = ["/assets/app.js", "/assets/en-abc.js"]')
+  runInNewContext(versionedSrc, {
+    URL,
+    Response,
+    self: {
+      location: { origin: 'https://atum.test' },
+      skipWaiting: () => undefined,
+      clients: { claim: async () => undefined },
+      addEventListener: (type: string, fn: (event: unknown) => void) => swEvents.set(type, fn),
+    },
+    caches: {
+      open: async () => ({
+        put: async (key: string) => {
+          putKeys.push(key)
+        },
+      }),
+      keys: async () => ['atum-v2', 'atum-v3-deadbeef', 'atum-v3-cafebabe', 'atum-voice-clips-v1'],
+      delete: async (key: string) => {
+        deletedCaches.push(key)
+        return true
+      },
+    },
+    fetch: async (path: string) =>
+      path === '/assets/app.js'
+        ? Promise.reject(new Error('offline'))
+        : new Response('<html>ok</html>', {
+            status: 200,
+            headers: { 'Content-Type': 'text/html' },
+          }),
+  })
+  let installDone!: Promise<unknown>
+  swEvents.get('install')!({ waitUntil: (p: Promise<unknown>) => (installDone = p) })
+  await expect(installDone).rejects.toThrow()
+  expect(putKeys).not.toContain('/')
+  expect(deletedCaches).toContain('atum-v3-cafebabe')
+  deletedCaches.length = 0
+  let activateDone!: Promise<unknown>
+  swEvents.get('activate')!({ waitUntil: (p: Promise<unknown>) => (activateDone = p) })
+  await activateDone
+  expect(deletedCaches.sort()).toEqual(['atum-v2', 'atum-v3-deadbeef'])
 })
 
 test('vercel.json, public/_headers, dan public/manifest.webmanifest aman dan CSP selaras dengan index.html', () => {

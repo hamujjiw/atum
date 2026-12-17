@@ -82,17 +82,17 @@ async function triggerInstall(): Promise<boolean> {
   // BeforeInstallPromptEvent.prompt() hanya boleh dipanggil sekali; bersihkan sebelum menunggu hasil
   // agar pembatalan maupun klik ganda tidak memicu InvalidStateError.
   deferredPrompt = null
-  emit()
   try {
     await event.prompt()
     const { outcome } = await event.userChoice
     if (outcome === 'accepted') {
       installed = true
-      emit()
       return true
     }
   } catch {
     // Event sudah terpakai atau dibatalkan browser.
+  } finally {
+    emit()
   }
   return false
 }
