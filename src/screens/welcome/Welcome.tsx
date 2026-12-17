@@ -45,8 +45,20 @@ const LEAVE_MS = 520
 
 /** Pembuka menyambung: logo dicap di tengah langit, padang masuk, lalu kucing muncul satu per satu. */
 const INTRO_MS = 2400
+const VISIBLE_ACTION_OPACITY = 0.05
 const introWanted = () =>
   !reducedMotion() && !(typeof navigator !== 'undefined' && navigator.webdriver)
+
+/** Tombol aksi yang sudah mulai tampak tetap langsung aktif pada ketukan pertama walau kucing terakhir masih masuk. */
+function isActionVisible(target: EventTarget | null, container: HTMLElement | null): boolean {
+  if (!(target instanceof Element) || !container) return false
+  const control = target.closest('button, a')
+  if (!control || !container.contains(control)) return false
+  for (let node: Element | null = control; node && node !== container; node = node.parentElement) {
+    if (Number.parseFloat(getComputedStyle(node).opacity) < VISIBLE_ACTION_OPACITY) return false
+  }
+  return true
+}
 
 export function Welcome() {
   const navigate = useNavigate()
@@ -55,8 +67,16 @@ export function Welcome() {
   const [leaving, setLeaving] = useState(false)
   const [bounce, setBounce] = useState<{ who: MascotId | 'all'; key: number } | null>(null)
   const timers = useRef<number[]>([])
+  const introTimer = useRef<number | null>(null)
   const [intro, setIntro] = useState(introWanted)
   const lockup = useRef<HTMLHeadingElement>(null)
+  const actionsRef = useRef<HTMLDivElement>(null)
+
+  const clearIntroTimer = () => {
+    if (introTimer.current === null) return
+    window.clearTimeout(introTimer.current)
+    introTimer.current = null
+  }
 
   useEffect(() => () => timers.current.forEach((timer) => window.clearTimeout(timer)), [])
 
@@ -72,8 +92,15 @@ export function Welcome() {
     const y = viewportHeight(zoom) / 2 - (box.top + box.height / 2)
     element.style.setProperty('--intro-x', `${x}px`)
     element.style.setProperty('--intro-y', `${y}px`)
-    const timer = window.setTimeout(() => setIntro(false), INTRO_MS)
-    return () => window.clearTimeout(timer)
+    const timer = window.setTimeout(() => {
+      introTimer.current = null
+      setIntro(false)
+    }, INTRO_MS)
+    introTimer.current = timer
+    return () => {
+      window.clearTimeout(timer)
+      if (introTimer.current === timer) introTimer.current = null
+    }
     // Hanya sekali saat halaman dibuka.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -100,6 +127,7 @@ export function Welcome() {
       navigate('/kenalan')
       return
     }
+    clearIntroTimer()
     setLeaving(true)
     later(LEAVE_MS, () => navigate('/kenalan'))
   }
@@ -112,10 +140,12 @@ export function Welcome() {
       data-leaving={leaving || undefined}
       data-intro={intro || undefined}
       onClickCapture={(event) => {
-        // Ketukan selama pembuka hanya melewatinya, tidak menekan tombol yang belum tampil.
-        if (!intro) return
+        // Ketukan selama pembuka hanya melewatinya, kecuali pada tombol aksi yang sudah tampak atau saat panel demo terbuka.
+        if (!intro || demoOpen || leaving || isActionVisible(event.target, actionsRef.current))
+          return
         event.preventDefault()
         event.stopPropagation()
+        clearIntroTimer()
         setIntro(false)
       }}
     >
@@ -181,7 +211,7 @@ export function Welcome() {
         </div>
       </div>
 
-      <div className={styles.actions}>
+      <div ref={actionsRef} className={styles.actions}>
         <span className={styles.free} style={delay(260)}>
           <span className={styles.freeIcon}>
             <Icon name="check" size={16} strokeWidth={3} />
@@ -205,7 +235,11 @@ export function Welcome() {
             variant="secondary"
             className={styles.demo}
             style={delay(380)}
-            onClick={() => setDemoOpen(true)}
+            onClick={() => {
+              clearIntroTimer()
+              setIntro(false)
+              setDemoOpen(true)
+            }}
           >
             {t.welcome.demo}
           </Button>
