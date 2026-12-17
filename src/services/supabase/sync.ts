@@ -3,6 +3,7 @@ import { mergeClosets, normalizeCloset } from '@/domain/closet'
 import { kanaPassed, mergeKanaProgress } from '@/domain/kanaGate'
 import { DEFAULT_MASCOT, isMascot } from '@/domain/mascot'
 import { emptyProgress, RESET_BEFORE_VERSION, type ProgressDoc } from '@/domain/progressModel'
+import { clampDisplayName } from '@/domain/stateSafety'
 import { countersOf, mergeAccountState, type Counters } from '@/domain/syncMerge'
 import { newUser } from '../local/defaults'
 import { completeKanaPreparation } from '../local/progressService'
@@ -113,10 +114,11 @@ function account(user: User, name?: string) {
   const meta = user.user_metadata as Record<string, unknown>
   const provider: Provider = user.app_metadata.provider === 'google' ? 'google' : 'email'
   const candidate = name ?? meta.full_name ?? meta.name
+  const clamped = typeof candidate === 'string' ? clampDisplayName(candidate) : ''
   return {
     provider,
     email: user.email ?? null,
-    name: typeof candidate === 'string' && candidate.trim() ? candidate.trim() : null,
+    name: clamped || null,
   }
 }
 
@@ -159,7 +161,7 @@ function rowsOf(uid: string, state: AppState) {
   return {
     profile: {
       id: uid,
-      display_name: user.displayName,
+      display_name: user.displayName ? clampDisplayName(user.displayName) : user.displayName,
       provider: user.provider,
       content_version: user.contentVersion,
       mascot: user.mascot ?? DEFAULT_MASCOT,
@@ -170,7 +172,6 @@ function rowsOf(uid: string, state: AppState) {
       stats: json(user.stats),
       history: json(user.history),
       badges: json(user.badges),
-      created_at: new Date(user.createdAt).toISOString(),
     },
     progress: {
       user_id: uid,
@@ -217,6 +218,7 @@ const SRS_KEYS = ['user_id', 'items', 'words', 'kanji'] as const
 
 export function createSync(supabase: SupabaseClient) {
   let connectedUid: string | null = null
+  let adminVerifiedUid: string | null = null
   let connecting: Promise<void> | null = null
   let connectingUid: string | null = null
   // Naik setiap kali akun yang disambungkan berganti: sambungan atau sinkron akun lama yang masih berjalan berhenti
@@ -257,7 +259,8 @@ export function createSync(supabase: SupabaseClient) {
       progress: pick(progress.data, PROGRESS_KEYS),
       srs: pick(srs.data, SRS_KEYS),
     })
-    const base = newUser(Date.parse(row.created_at))
+    const parsed = Date.parse(row.created_at)
+    const base = newUser(Number.isFinite(parsed) ? parsed : Date.now())
     const onboarding = fromJson<UserDoc['onboarding']>(row.onboarding)
     const settings = { ...base.settings, ...fromJson<Partial<UserDoc['settings']>>(row.settings) }
     return {
@@ -357,6 +360,20 @@ export function createSync(supabase: SupabaseClient) {
     const uid = connectedUid
     const mine = epoch
     if (!uid || store.getState().auth.uid !== uid) return
+    if (adminVerifiedUid !== uid) {
+      try {
+        const verifiedAdmin = await isAdmin(uid)
+        const current = store.getState()
+        if (mine !== epoch || connectedUid !== uid || current.auth.uid !== uid) return
+        adminVerifiedUid = uid
+        if (current.auth.admin !== verifiedAdmin) {
+          apply({ ...current, auth: { ...current.auth, admin: verifiedAdmin } }, true)
+        }
+      } catch (err) {
+        reportSyncError(err)
+        return // Belum bisa verifikasi peran admin (mis. baru pulih offline): tunda agar kostum admin tidak terhapus.
+      }
+    }
     let remote: Remote | null
     try {
       remote = await pull(uid, store.getState().auth.admin === true)
@@ -494,25 +511,29 @@ export function createSync(supabase: SupabaseClient) {
     const foreign = local.auth.status === 'linked' && !!local.auth.uid && local.auth.uid !== uid
     const demo =
       local.demo.admin === true ||
+      local.demo.preset === true ||
       foreign ||
       (local.auth.uid !== uid && (connectedUid === uid || handedOver === uid))
     const own = local.auth.uid === uid && !demo
     const unsent = own && meta?.uid === uid && meta.dirty
+    let isAdminUser = false
+    let adminVerified = false
     let remote: Remote | null
-    const isAdminUser = await retried(() => isAdmin(uid)).catch(
-      () => local.auth.uid === uid && local.auth.admin === true,
-    )
     try {
+      isAdminUser = await retried(() => isAdmin(uid))
+      adminVerified = true
       remote = await retried(() => pull(uid, isAdminUser))
     } catch (error) {
       if (stale()) return
-      // Offline tapi perangkat ini memang milik akun ini: lanjut dengan data di perangkat.
+      // Offline tapi perangkat ini memang milik akun ini: lanjut dengan data di perangkat (tetap fail-closed di UI).
       if (local.auth.uid !== uid) throw error
       connectedUid = uid
+      adminVerifiedUid = adminVerified ? uid : null
       return
     }
     const auth = { status: 'linked', provider: info.provider, uid, admin: isAdminUser } as const
     if (stale()) return
+    adminVerifiedUid = uid
     // Perangkat lama (aplikasi sebelum rilis N5) bisa mengirim data versi lama ke akun setelah perangkat ini sudah
     // memakai versi sekarang. Data akun itu tidak boleh me-reset progres versi sekarang di perangkat ini: progres
     // lokal dipertahankan dan dikirim balik.
@@ -623,12 +644,14 @@ export function createSync(supabase: SupabaseClient) {
       epoch += 1
       handedOver = connectedUid
       connectedUid = null
+      adminVerifiedUid = null
     },
     flush,
     disconnect() {
       window.clearTimeout(timer)
       epoch += 1
       connectedUid = null
+      adminVerifiedUid = null
       writeMeta(null)
     },
   }

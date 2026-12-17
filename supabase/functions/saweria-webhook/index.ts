@@ -7,15 +7,61 @@ declare const Deno: {
   serve(handler: (req: Request) => Response | Promise<Response>): void
 }
 
+const MAX_BODY_BYTES = 64 * 1024
+const MAX_INT4 = 2_147_483_647
+
 interface SaweriaPayload {
-  version?: string
-  id?: string
-  created_at?: string
-  amount_raw?: number
-  cut?: number
-  donator_name?: string
-  donator_email?: string
-  message?: string
+  version?: unknown
+  id?: unknown
+  created_at?: unknown
+  amount_raw?: unknown
+  cut?: unknown
+  donator_name?: unknown
+  donator_email?: unknown
+  message?: unknown
+}
+
+function isValidHttpsUrl(value: string): boolean {
+  try {
+    const parsed = new URL(value)
+    return parsed.protocol === 'https:' && parsed.hostname.length > 0
+  } catch {
+    return false
+  }
+}
+
+async function readBodyLimited(req: Request, maxBytes: number): Promise<string | null> {
+  const contentLength = req.headers.get('content-length')
+  if (contentLength !== null) {
+    const declared = Number(contentLength)
+    if (!Number.isFinite(declared) || declared < 0 || declared > maxBytes) {
+      return null
+    }
+  }
+  if (!req.body) return ''
+  const reader = req.body.getReader()
+  const chunks: Uint8Array[] = []
+  let total = 0
+  try {
+    for (let next = await reader.read(); !next.done; next = await reader.read()) {
+      const value = next.value
+      total += value.byteLength
+      if (total > maxBytes) {
+        await reader.cancel().catch(() => {})
+        return null
+      }
+      chunks.push(value)
+    }
+  } finally {
+    reader.releaseLock()
+  }
+  const merged = new Uint8Array(total)
+  let offset = 0
+  for (const chunk of chunks) {
+    merged.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+  return new TextDecoder().decode(merged)
 }
 
 function toHex(buffer: ArrayBuffer): string {
@@ -63,20 +109,28 @@ Deno.serve(async (req: Request) => {
   const streamKey = Deno.env.get('SAWERIA_STREAM_KEY')
   const supabaseUrl = Deno.env.get('SUPABASE_URL')
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
-  if (!streamKey || !supabaseUrl || !serviceKey) {
+  if (!streamKey || !supabaseUrl || !serviceKey || !isValidHttpsUrl(supabaseUrl)) {
     return new Response('Missing server configuration', { status: 500 })
   }
+  const baseUrl = supabaseUrl.replace(/\/+$/, '')
 
-  const rawBody = await req.text()
-  let payload: SaweriaPayload
+  const rawBody = await readBodyLimited(req, MAX_BODY_BYTES)
+  if (rawBody === null) {
+    return new Response('Payload Too Large', { status: 413 })
+  }
+  let parsed: unknown
   try {
-    payload = JSON.parse(rawBody) as SaweriaPayload
+    parsed = JSON.parse(rawBody)
   } catch {
     return new Response('Invalid JSON', { status: 400 })
   }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return new Response('Invalid JSON', { status: 400 })
+  }
+  const payload = parsed as SaweriaPayload
 
   const signature = (req.headers.get('saweria-callback-signature') ?? '').trim().toLowerCase()
-  const canonical = `${payload.version ?? ''}${payload.id ?? ''}${payload.amount_raw ?? ''}${payload.donator_name ?? ''}${payload.donator_email ?? ''}`
+  const canonical = `${String(payload.version ?? '')}${String(payload.id ?? '')}${String(payload.amount_raw ?? '')}${String(payload.donator_name ?? '')}${String(payload.donator_email ?? '')}`
   const [expectedCanonical, expectedRaw] = await Promise.all([
     hmacSha256(streamKey, canonical),
     hmacSha256(streamKey, rawBody),
@@ -90,21 +144,34 @@ Deno.serve(async (req: Request) => {
   }
 
   const saweriaId = String(payload.id ?? '').trim()
-  const amountRaw = Math.max(0, Math.round(Number(payload.amount_raw ?? 0)))
-  const cut = Math.max(0, Math.round(Number(payload.cut ?? 0)))
-  const amountNet = Math.max(0, amountRaw - cut)
-  if (!saweriaId || amountRaw <= 0) {
+  const rawAmount = Number(payload.amount_raw)
+  const rawCut = payload.cut === undefined || payload.cut === null ? 0 : Number(payload.cut)
+  if (
+    !saweriaId ||
+    !Number.isFinite(rawAmount) ||
+    rawAmount <= 0 ||
+    rawAmount > MAX_INT4 ||
+    !Number.isFinite(rawCut) ||
+    rawCut < 0 ||
+    rawCut > MAX_INT4
+  ) {
     return new Response('Missing required fields', { status: 400 })
   }
+  const amountRaw = Math.round(rawAmount)
+  const cut = Math.round(rawCut)
+  if (amountRaw <= 0 || amountRaw > MAX_INT4) {
+    return new Response('Missing required fields', { status: 400 })
+  }
+  const amountNet = Math.max(0, amountRaw - cut)
 
   const donatedAt =
-    payload.created_at && !Number.isNaN(Date.parse(payload.created_at))
+    typeof payload.created_at === 'string' && !Number.isNaN(Date.parse(payload.created_at))
       ? new Date(payload.created_at).toISOString()
       : new Date().toISOString()
 
   const row = {
     saweria_id: saweriaId.slice(0, 120),
-    supporter_label: maskIfEmail(payload.donator_name ?? ''),
+    supporter_label: maskIfEmail(String(payload.donator_name ?? '')),
     amount_raw: amountRaw,
     amount_net: amountNet,
     currency: 'IDR',
@@ -115,7 +182,7 @@ Deno.serve(async (req: Request) => {
     source: 'webhook',
   }
 
-  const res = await fetch(`${supabaseUrl}/rest/v1/saweria_donations?on_conflict=saweria_id`, {
+  const res = await fetch(`${baseUrl}/rest/v1/saweria_donations?on_conflict=saweria_id`, {
     method: 'POST',
     headers: {
       apikey: serviceKey,

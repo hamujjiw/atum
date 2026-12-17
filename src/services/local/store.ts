@@ -29,6 +29,34 @@ import { newUser } from './defaults'
 import courseJson from '../../../content/stages.json' with { type: 'json' }
 
 const KEY = 'atum:v1'
+const ALLOW_PERSISTED_ADMIN = Boolean(import.meta.env?.DEV || import.meta.env?.VITE_E2E === '1')
+
+/** Menghapus penanda admin dari salinan state tanpa mengubah objek asal (untuk baca/tulis localStorage produksi). */
+export function stripAdminFlags(input: AppState): AppState {
+  const rawAuth = input.auth
+  const rawDemo = input.demo
+  const hasAuthAdmin = Boolean(
+    rawAuth && typeof rawAuth === 'object' && Object.hasOwn(rawAuth, 'admin'),
+  )
+  const hasDemoAdmin = Boolean(
+    rawDemo && typeof rawDemo === 'object' && Object.hasOwn(rawDemo, 'admin'),
+  )
+  if (!hasAuthAdmin && !hasDemoAdmin) return input
+  let auth = rawAuth
+  if (hasAuthAdmin) {
+    const { admin: _authAdmin, ...restAuth } = rawAuth
+    void _authAdmin
+    auth = restAuth
+  }
+  let demo = rawDemo
+  if (hasDemoAdmin) {
+    const { admin: demoAdmin, ...restDemo } = rawDemo
+    // Pertahankan penanda non-hak-istimewa `preset` untuk preset lama (sebelum pembaruan) agar reload produksi
+    // tidak menggabungkan data contoh ke akun admin asli saat tersambung kembali.
+    demo = demoAdmin === true ? { ...restDemo, preset: true } : restDemo
+  }
+  return { ...input, auth, demo }
+}
 const ALL_KANA_IDS = [
   ...kanaOrder(kanaJson as unknown as KanaTable, 'hira'),
   ...kanaOrder(kanaJson as unknown as KanaTable, 'kata'),
@@ -228,7 +256,8 @@ function load(): { state: AppState; reset: boolean } {
   try {
     const raw = window.localStorage.getItem(KEY)
     if (!raw) return { state: initialState(), reset: false }
-    const saved = { ...initialState(), ...(JSON.parse(raw) as AppState) }
+    const rawSaved = { ...initialState(), ...(JSON.parse(raw) as AppState) }
+    const saved = ALLOW_PERSISTED_ADMIN ? rawSaved : stripAdminFlags(rawSaved)
     const next = migrate(saved)
     return {
       state: next,
@@ -245,7 +274,8 @@ const listeners = new Set<() => void>()
 
 function save() {
   try {
-    window.localStorage.setItem(KEY, JSON.stringify(state))
+    const persisted = ALLOW_PERSISTED_ADMIN ? state : stripAdminFlags(state)
+    window.localStorage.setItem(KEY, JSON.stringify(persisted))
   } catch {
     // Penyimpanan penuh atau diblokir: aplikasi tetap jalan, hanya tidak tersimpan.
   }

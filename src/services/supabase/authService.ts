@@ -1,10 +1,18 @@
+import { safeReturnPath } from '@/domain/returnPath'
 import { localeService } from '@/services/local/localeService'
 import { authService as deviceAuth } from '../local/authService'
+import { prefService } from '../local/prefService'
 import { initialState, store } from '../local/store'
 import type { Session } from '@supabase/supabase-js'
 import type { AuthError, AuthResult, AuthService, RetentionReport } from '../types'
 import type { SupabaseClient } from './client'
-import { googleClientId, redirectToGoogle, takeGoogleReturn, type GoogleReturn } from './google'
+import {
+  clearGoogleReturn,
+  googleClientId,
+  redirectToGoogle,
+  takeGoogleReturn,
+  type GoogleReturn,
+} from './google'
 import { createSync } from './sync'
 
 const OK: AuthResult = { status: 'ok' }
@@ -34,13 +42,9 @@ function failure(error: { code?: string; name?: string } | null | undefined): Au
   return { status: 'error', error: 'unknown' }
 }
 
-/** Hanya jalur di dalam aplikasi yang diterima sebagai tujuan kembali. */
-const safeReturn = (returnTo: string) =>
-  returnTo.startsWith('/') && !returnTo.startsWith('//') ? returnTo : '/belajar'
-
 /** Alamat kembali setelah Google atau tautan email. */
 function callbackUrl(returnTo: string) {
-  return `${window.location.origin}/masuk/lanjut?dari=${encodeURIComponent(safeReturn(returnTo))}`
+  return `${window.location.origin}/masuk/lanjut?dari=${encodeURIComponent(safeReturnPath(returnTo))}`
 }
 
 /** Akun dan progres tersimpan di Supabase; progres tetap dipakai dari perangkat dan dikirim di belakang. */
@@ -75,6 +79,9 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
   supabase.auth.onAuthStateChange((event, session) => {
     if (event === 'SIGNED_OUT') {
       sync.disconnect()
+      clearGoogleReturn()
+      prefService.remove('adminAllLearned')
+      if (store.getState().auth.status === 'linked') store.replace(initialState())
       return
     }
     // Panggilan Supabase di dalam callback ini bisa macet, jadi dijalankan sesudahnya.
@@ -89,7 +96,7 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
     async signInWithGoogle(returnTo) {
       if (googleClientId) {
         try {
-          await redirectToGoogle(googleClientId, safeReturn(returnTo))
+          await redirectToGoogle(googleClientId, safeReturnPath(returnTo))
           return OK
         } catch {
           return failure(null)
@@ -114,9 +121,8 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
         },
       })
       if (error) return failure(error)
-      // Email yang sudah terdaftar dibalas akun palsu tanpa identitas, supaya tidak bisa ditebak.
-      if (data.user && data.user.identities?.length === 0)
-        return { status: 'error', error: 'emailTaken' }
+      // Email yang sudah terdaftar dibalas konfirmasi yang sama, supaya akun tidak bisa ditebak.
+      if (data.user && data.user.identities?.length === 0) return { status: 'confirmEmail' }
       if (!data.session) return { status: 'confirmEmail' }
       return connect(data.session, name)
     },
@@ -167,12 +173,19 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
         { email },
         { emailRedirectTo: callbackUrl('/pengaturan') },
       )
-      return error ? failure(error) : { status: 'confirmEmail' }
+      if (!error) return { status: 'confirmEmail' }
+      const result = failure(error)
+      // Jangan bocorkan apakah email tujuan sudah terdaftar di akun lain.
+      if (result.status === 'error' && result.error === 'emailTaken')
+        return { status: 'confirmEmail' }
+      return result
     },
 
     async signOut() {
       await sync.flush()
       sync.disconnect()
+      clearGoogleReturn()
+      prefService.remove('adminAllLearned')
       try {
         await supabase.auth.signOut()
       } catch {
@@ -185,6 +198,8 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
       const { error } = await supabase.rpc('delete_account')
       if (error) return failure(error)
       sync.disconnect()
+      clearGoogleReturn()
+      prefService.remove('adminAllLearned')
       await supabase.auth.signOut({ scope: 'local' })
       store.replace(initialState())
       return OK

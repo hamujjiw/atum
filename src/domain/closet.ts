@@ -121,6 +121,8 @@ export const emptyCloset = (migrated = 0): Closet => ({
   migrated,
 })
 
+const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
+
 /** Bentuk data dari penyimpanan lama atau server (kolom kosong `{}`) dirapikan jadi `Closet`. Id yang bukan set dibuang. */
 export function normalizeCloset(input: unknown, allowAnyWear = false): Closet {
   const raw = (input && typeof input === 'object' ? input : {}) as Partial<Record<string, unknown>>
@@ -139,7 +141,10 @@ export function normalizeCloset(input: unknown, allowAnyWear = false): Closet {
     typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0
   const claims: Closet['claims'] = {}
   if (raw.claims && typeof raw.claims === 'object' && !Array.isArray(raw.claims)) {
-    for (const [key, value] of Object.entries(raw.claims)) if (value) claims[key] = 1
+    const rawClaims = raw.claims as Record<string, unknown>
+    for (const key of Object.keys(rawClaims)) {
+      if (!UNSAFE_KEYS.has(key) && rawClaims[key]) claims[key] = 1
+    }
   }
   const day = raw.today as { d?: unknown; n?: unknown } | null | undefined
   return {

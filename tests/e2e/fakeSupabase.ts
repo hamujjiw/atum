@@ -275,7 +275,13 @@ export async function fakeSupabase(
       }
       for (const row of Array.isArray(body) ? body : [body]) {
         const id = row[keyOf(table)] as string
-        rows.set(id, { ...rows.get(id), ...row })
+        const existing = rows.get(id)
+        rows.set(
+          id,
+          table === 'profiles'
+            ? { ...existing, ...row, created_at: existing?.created_at ?? new Date().toISOString() }
+            : { ...existing, ...row },
+        )
         writes.push({ table, row })
       }
       return route.fulfill({ status: 201, headers: CORS })

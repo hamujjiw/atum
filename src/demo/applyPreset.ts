@@ -4,7 +4,10 @@ import { presetState, type Preset } from './presets'
 /** Preset mengganti data di perangkat. Dari akun admin, statusnya dicatat supaya menu admin tetap tampil. */
 export function applyPreset(preset: Preset, admin = false) {
   const state = backfillPawSrs(presetState(preset))
-  store.replace(admin ? { ...state, demo: { ...state.demo, admin: true } } : state)
+  store.replace({
+    ...state,
+    demo: { ...state.demo, preset: true, ...(admin ? { admin: true } : {}) },
+  })
 }
 
 export function clearDemoStatus() {
@@ -18,6 +21,4 @@ export const demoBuild =
   import.meta.env.VITE_DEMO === '1' ||
   import.meta.env.VITE_DEMO_MODE === 'true'
 
-export const demoEnabled =
-  demoBuild ||
-  (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('demo') === '1')
+export const demoEnabled = demoBuild

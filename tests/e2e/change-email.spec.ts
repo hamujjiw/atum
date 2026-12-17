@@ -94,10 +94,13 @@ test('akun email dapat meminta ganti email dan melihat pesan galat yang sesuai',
   await submit.click()
   await expect(dialog.getByRole('alert')).toHaveText('Email baru sama dengan email sekarang.')
 
-  // Galat server: email sudah dipakai akun lain
+  // Email sudah dipakai akun lain: tampilkan konfirmasi seragam agar akun tidak bisa ditebak
   await input.fill(TONO.email)
   await submit.click()
-  await expect(dialog.getByRole('alert')).toHaveText('Email ini sudah dipakai akun lain.')
+  await expect(dialog.getByRole('status')).toHaveText(
+    'Cek email barumu (dan email lamamu) untuk mengonfirmasi perubahan.',
+  )
+  expect(cloud.emailChanges).toEqual([])
 
   // Galat server: terlalu sering
   cloud.failNextEmailChange('over_email_send_rate_limit', 429)

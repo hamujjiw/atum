@@ -1,3 +1,4 @@
+import { safeReturnPath } from '@/domain/returnPath'
 import type { AuthError } from '../types'
 
 /**
@@ -9,11 +10,21 @@ export const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID || null
 
 const KEY = 'atum:google'
 const CALLBACK = '/masuk/lanjut'
+const PENDING_TTL_MS = 10 * 60_000
 
 interface Pending {
   state: string
   nonce: string
   returnTo: string
+  createdAt: number
+}
+
+export function clearGoogleReturn() {
+  try {
+    sessionStorage.removeItem(KEY)
+  } catch {
+    // Penyimpanan diblokir: tidak ada yang perlu dihapus.
+  }
 }
 
 export type GoogleReturn = { token: string; nonce: string } | { error: AuthError }
@@ -29,7 +40,12 @@ async function sha256(text: string) {
 }
 
 export async function redirectToGoogle(clientId: string, returnTo: string) {
-  const pending: Pending = { state: randomHex(), nonce: randomHex(), returnTo }
+  const pending: Pending = {
+    state: randomHex(),
+    nonce: randomHex(),
+    returnTo: safeReturnPath(returnTo),
+    createdAt: Date.now(),
+  }
   sessionStorage.setItem(KEY, JSON.stringify(pending))
   const url = new URL('https://accounts.google.com/o/oauth2/v2/auth')
   url.search = new URLSearchParams({
@@ -58,14 +74,24 @@ export function takeGoogleReturn(): GoogleReturn | null {
   if (!params.has('state')) return null
   let pending: Pending | null
   try {
-    pending = JSON.parse(sessionStorage.getItem(KEY) ?? 'null') as Pending | null
+    const raw = sessionStorage.getItem(KEY)
     sessionStorage.removeItem(KEY)
+    pending = raw ? (JSON.parse(raw) as Pending | null) : null
   } catch {
     pending = null
   }
-  const returnTo = pending?.returnTo ?? '/belajar'
+  const returnTo = safeReturnPath(pending?.returnTo)
   window.history.replaceState(null, '', `${CALLBACK}?dari=${encodeURIComponent(returnTo)}`)
-  if (!pending || params.get('state') !== pending.state) return { error: 'unknown' }
+  if (
+    !pending ||
+    typeof pending !== 'object' ||
+    typeof pending.createdAt !== 'number' ||
+    !Number.isFinite(pending.createdAt) ||
+    Date.now() - pending.createdAt > PENDING_TTL_MS ||
+    params.get('state') !== pending.state
+  ) {
+    return { error: 'unknown' }
+  }
   const error = params.get('error')
   if (error) return { error: error === 'access_denied' ? 'cancelled' : 'unknown' }
   const token = params.get('id_token')

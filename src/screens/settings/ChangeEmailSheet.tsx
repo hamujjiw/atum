@@ -49,9 +49,7 @@ export function ChangeEmailSheet({ open, currentEmail, onClose }: ChangeEmailShe
       setEmail('')
     } else {
       setStatus('error')
-      setErrorText(
-        result.error === 'emailTaken' ? t.settings.changeEmailTaken : t.login.failed[result.error],
-      )
+      setErrorText(t.login.failed[result.error])
     }
   }
 

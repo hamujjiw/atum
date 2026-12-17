@@ -10,6 +10,14 @@ import type { AppState, SrsDoc, UserDoc } from '@/services/types'
 const VALID_BADGES = new Set<string>(BADGE_IDS)
 const ALL_CITIES = new Set<string>(CITY_IDS)
 const VALID_CITIES = new Set<string>(CITY_IDS.filter((id) => !HIDDEN_CITIES.includes(id)))
+const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
+export const MAX_DISPLAY_NAME = 120
+const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g
+
+/** Potong nama panggilan berdasarkan code point Unicode (selaras `char_length` PostgreSQL) tanpa surrogate yatim. */
+export function clampDisplayName(value: string): string {
+  return Array.from(value.trim().replace(LONE_SURROGATE, '')).slice(0, MAX_DISPLAY_NAME).join('')
+}
 
 /**
  * Validasi entri SRS agar tidak pernah crash saat dibaca (NaN, null, non-object, atau tipe salah).
@@ -26,8 +34,9 @@ function sanitizeSrsRecord(
   const source = record as Record<string, unknown>
   let changed = false
   const out: Record<string, SrsItem> = {}
-  for (const [id, raw] of Object.entries(source)) {
-    if (!id || !raw || typeof raw !== 'object' || Array.isArray(raw)) {
+  for (const id of Object.keys(source)) {
+    const raw = source[id]
+    if (!id || UNSAFE_KEYS.has(id) || !raw || typeof raw !== 'object' || Array.isArray(raw)) {
       changed = true
       continue
     }
@@ -151,16 +160,19 @@ export function sanitizeAppState(
 
   // Sanitasi entri lessons & units agar tidak ada value null/rusak yang meledak saat dibaca.
   let lessons = lessonsValid
-  for (const [id, entry] of Object.entries(lessonsValid)) {
-    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+  for (const id of Object.keys(lessonsValid)) {
+    const entry = lessonsValid[id]
+    if (UNSAFE_KEYS.has(id) || !entry || typeof entry !== 'object' || Array.isArray(entry)) {
       if (lessons === lessonsValid) lessons = { ...lessonsValid }
       delete lessons[id]
       progressChanged = true
     }
   }
   let units = unitsValid
-  for (const [id, entry] of Object.entries(unitsValid)) {
+  for (const id of Object.keys(unitsValid)) {
+    const entry = unitsValid[id]
     if (
+      UNSAFE_KEYS.has(id) ||
       !entry ||
       typeof entry !== 'object' ||
       Array.isArray(entry) ||

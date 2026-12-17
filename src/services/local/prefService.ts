@@ -42,4 +42,17 @@ export const prefService = {
     }
     for (const listener of listeners) listener()
   },
+  remove<K extends keyof DevicePrefs>(key: K) {
+    try {
+      const next = { ...readAll() }
+      delete next[key]
+      if (Object.keys(next).length === 0) window.localStorage.removeItem(KEY)
+      else window.localStorage.setItem(KEY, JSON.stringify(next))
+    } catch {
+      // Penyimpanan diblokir (mode privat): cukup hapus salinan di memori.
+    }
+    memory = { ...memory }
+    delete memory[key]
+    for (const listener of listeners) listener()
+  },
 }

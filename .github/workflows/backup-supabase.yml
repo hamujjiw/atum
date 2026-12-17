@@ -12,8 +12,7 @@ name: Backup Supabase
 on:
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   backup:
@@ -32,25 +31,50 @@ jobs:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
           set -euo pipefail
+          umask 077
           test -n "$SUPABASE_DB_URL"
-          /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" \
+          PGPASSFILE="$(mktemp)"
+          trap 'rm -f atum-backup.sql.gz "${PGPASSFILE:-}"' EXIT
+          chmod 600 "$PGPASSFILE"
+          eval "$(
+            PGPASSFILE="$PGPASSFILE" python3 - <<'PY'
+          import os, shlex, urllib.parse
+          u = urllib.parse.urlsplit(os.environ['SUPABASE_DB_URL'])
+          host = u.hostname or ''
+          port = str(u.port or 5432)
+          user = urllib.parse.unquote(u.username or '')
+          password = urllib.parse.unquote(u.password or '')
+          db = urllib.parse.unquote((u.path or '').lstrip('/'))
+          sslmode = urllib.parse.parse_qs(u.query).get('sslmode', ['require'])[0]
+          def esc(s):
+              return s.replace('\\', '\\\\').replace(':', '\\:')
+          with open(os.environ['PGPASSFILE'], 'w', encoding='utf-8') as f:
+              f.write(f'{esc(host)}:{esc(port)}:{esc(db)}:{esc(user)}:{esc(password)}\n')
+          for k, v in [('PGHOST', host), ('PGPORT', port), ('PGUSER', user), ('PGDATABASE', db), ('PGSSLMODE', sslmode)]:
+              print(f'export {k}={shlex.quote(v)}')
+          PY
+          )"
+          export PGPASSFILE
+          /usr/lib/postgresql/17/bin/pg_dump \
             --no-owner --no-privileges --data-only --column-inserts \
             --table=public.profiles --table=public.progress --table=public.srs --table=public.admins \
             | gzip -9 > atum-backup.sql.gz
           test "$(gzip -dc atum-backup.sql.gz | grep -c '^INSERT INTO')" -gt 0
+          trap 'rm -f "${PGPASSFILE:-}"' EXIT
 
       - name: Enkripsi
         env:
           BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
         run: |
           set -euo pipefail
+          trap 'rm -f atum-backup.sql.gz' EXIT
           test -n "$BACKUP_PASSPHRASE"
-          gpg --batch --yes --pinentry-mode loopback --passphrase "$BACKUP_PASSPHRASE" \
-            --symmetric --cipher-algo AES256 -o "atum-backup-$(date -u +%F).sql.gz.gpg" atum-backup.sql.gz
-          rm atum-backup.sql.gz
+          gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+            --symmetric --cipher-algo AES256 --s2k-mode 3 --s2k-digest-algo SHA512 --s2k-count 65011712 \
+            -o "atum-backup-$(date -u +%F).sql.gz.gpg" atum-backup.sql.gz <<< "$BACKUP_PASSPHRASE"
 
       - name: Unggah artefak
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: atum-backup-terenkripsi
           path: atum-backup-*.sql.gz.gpg

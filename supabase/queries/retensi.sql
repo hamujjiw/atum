@@ -1,5 +1,6 @@
 -- Angka retensi untuk dijalankan langsung di SQL editor dasbor Supabase (sebagai pemilik proyek).
--- Versi di dalam aplikasi adalah fungsi public.admin_retention() (migrasi 20261029120000), yang hanya bisa dipanggil admin.
+-- Versi di dalam aplikasi adalah fungsi public.admin_retention() (migrasi 20261029120000, diperbarui di 20261217120000),
+-- yang hanya bisa dipanggil admin. Memakai helper public._safe_* dari migrasi 20261217120000_security_hardening.sql.
 -- Catatan: profiles.history hanya menyimpan 30 hari aktif terakhir per pengguna, dan tanggal daftar memakai UTC.
 
 -- 1. Akun baru per hari, 30 hari terakhir
@@ -14,11 +15,16 @@ with p as (
   select id, (created_at at time zone 'UTC')::date as cohort, history from public.profiles
 ),
 active as (
-  select p.id, p.cohort, (h.key)::date as day
-  from p, jsonb_each(p.history) as h
-  where h.key ~ '^\d{4}-\d{2}-\d{2}$'
-    and (coalesce((h.value ->> 'xp')::int, 0) > 0
-      or coalesce((h.value ->> 'lessons')::int, 0) + coalesce((h.value ->> 'reviews')::int, 0) > 0)
+  select p.id, p.cohort, d.day
+  from p
+  cross join lateral jsonb_each(
+    case when jsonb_typeof(p.history) = 'object' then p.history else '{}'::jsonb end
+  ) as h
+  cross join lateral (select public._safe_date(h.key) as day) as d
+  where d.day is not null
+    and (coalesce(public._safe_bigint(h.value ->> 'xp'), 0) > 0
+      or coalesce(public._safe_bigint(h.value ->> 'lessons'), 0) > 0
+      or coalesce(public._safe_bigint(h.value ->> 'reviews'), 0) > 0)
 )
 select
   'D' || n as hari_ke,
@@ -30,11 +36,16 @@ from unnest(array[1, 7, 30]) as n;
 
 -- 3. Pengguna aktif harian, mingguan, bulanan
 with active as (
-  select p.id, (h.key)::date as day
-  from public.profiles p, jsonb_each(p.history) as h
-  where h.key ~ '^\d{4}-\d{2}-\d{2}$'
-    and (coalesce((h.value ->> 'xp')::int, 0) > 0
-      or coalesce((h.value ->> 'lessons')::int, 0) + coalesce((h.value ->> 'reviews')::int, 0) > 0)
+  select p.id, d.day
+  from public.profiles p
+  cross join lateral jsonb_each(
+    case when jsonb_typeof(p.history) = 'object' then p.history else '{}'::jsonb end
+  ) as h
+  cross join lateral (select public._safe_date(h.key) as day) as d
+  where d.day is not null
+    and (coalesce(public._safe_bigint(h.value ->> 'xp'), 0) > 0
+      or coalesce(public._safe_bigint(h.value ->> 'lessons'), 0) > 0
+      or coalesce(public._safe_bigint(h.value ->> 'reviews'), 0) > 0)
 )
 select
   (select count(distinct id) from active where day = current_date) as dau,
@@ -43,11 +54,16 @@ select
 
 -- 4. Pelajaran terakhir yang diselesaikan pengguna yang berhenti (tidak aktif lebih dari 7 hari)
 with active as (
-  select p.id, max((h.key)::date) as day
-  from public.profiles p, jsonb_each(p.history) as h
-  where h.key ~ '^\d{4}-\d{2}-\d{2}$'
-    and (coalesce((h.value ->> 'xp')::int, 0) > 0
-      or coalesce((h.value ->> 'lessons')::int, 0) + coalesce((h.value ->> 'reviews')::int, 0) > 0)
+  select p.id, max(d.day) as day
+  from public.profiles p
+  cross join lateral jsonb_each(
+    case when jsonb_typeof(p.history) = 'object' then p.history else '{}'::jsonb end
+  ) as h
+  cross join lateral (select public._safe_date(h.key) as day) as d
+  where d.day is not null
+    and (coalesce(public._safe_bigint(h.value ->> 'xp'), 0) > 0
+      or coalesce(public._safe_bigint(h.value ->> 'lessons'), 0) > 0
+      or coalesce(public._safe_bigint(h.value ->> 'reviews'), 0) > 0)
   group by p.id
 ),
 stopped as (
@@ -60,9 +76,15 @@ select coalesce(l.key, '(belum ada pelajaran)') as pelajaran_terakhir, count(*) 
 from stopped s
 left join lateral (
   select k.key
-  from public.progress g, jsonb_each(g.lessons) as k
-  where g.user_id = s.id and (k.value ->> 'completedAt') is not null
-  order by (k.value ->> 'completedAt')::numeric desc
+  from public.progress g
+  cross join lateral jsonb_each(
+    case when jsonb_typeof(g.lessons) = 'object' then g.lessons else '{}'::jsonb end
+  ) as k
+  cross join lateral (select public._safe_numeric(k.value ->> 'completedAt') as completed_at) as c
+  where g.user_id = s.id
+    and c.completed_at is not null
+    and c.completed_at between 0 and 4102444800000
+  order by c.completed_at desc
   limit 1
 ) l on true
 group by 1
