@@ -764,10 +764,15 @@ export const progressService: ProgressService = {
     const now = Date.now()
     const state = store.getState()
     // Latihan tab Kata memakai kata Paw yang sudah dikenalkan di peta, jadi dicatat di SRS yang sama.
+    // Bila kata masih punya catatan lama di `srs.words` (dibaca `useActiveSrs`), ikut diperbarui agar tidak basi.
     const items = applyAnswers(state.srs.items, result.answers, now).items
+    const words = state.srs.words
+      ? applyAnswers(state.srs.words, result.answers, now).items
+      : undefined
     for (const id of result.newItemIds) items[id] ??= newSrsItem(now)
+    const srs = words ? { ...state.srs, items, words } : { ...state.srs, items }
     const { nextState, outcome } = applyActivity(
-      { ...state, srs: { ...state.srs, items } },
+      { ...state, srs },
       { xp: lessonXp(result.perfect), lessons: 1, reviews: 0, newItemIds: [] },
       now,
     )
@@ -1166,19 +1171,23 @@ export const progressService: ProgressService = {
     const now = Date.now()
     const state = store.getState()
     const passed = result.score >= result.passScore
+    const id = ticketId(result.city)
+    const alreadyPassed = state.progress.units[id]?.status === 'completed'
+    const firstPass = passed && !alreadyPassed
     const items = applyAnswers(state.srs.items, result.answers, now).items
     const { nextState, outcome } = applyActivity(
       { ...state, srs: { ...state.srs, items } },
       {
-        xp: passed ? XP.stageExam : 0,
-        lessons: 1,
+        xp: firstPass ? XP.stageExam : 0,
+        lessons: alreadyPassed ? 0 : 1,
         reviews: 0,
         newItemIds: [],
-        koban: passed ? [{ key: `tiket:${result.city}`, amount: KOBAN.tiket, daily: false }] : [],
+        koban: firstPass
+          ? [{ key: `tiket:${result.city}`, amount: KOBAN.tiket, daily: false }]
+          : [],
       },
       now,
     )
-    const id = ticketId(result.city)
     const before = nextState.progress.units[id]
     const units = {
       ...nextState.progress.units,
