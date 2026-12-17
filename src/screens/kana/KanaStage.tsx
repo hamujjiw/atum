@@ -236,6 +236,16 @@ function KanaAttempt({
   const question = questions[answers.length]
   useEffect(() => () => audioService.stop(), [])
 
+  // Muat awal klip soal aktif dan dua soal berikutnya (termasuk opsi A/B/C pada soal baca) agar ketukan langsung bunyi.
+  useEffect(() => {
+    if (result) return
+    const window = questions.slice(answers.length, answers.length + 3)
+    const texts = window.flatMap((entry) =>
+      entry.kind === 'read' ? entry.options : [entry.answer],
+    )
+    if (texts.length > 0) audioService.preload(texts, { prioritize: true })
+  }, [questions, answers.length, result])
+
   if (result) {
     const canStart = kanaPassed(progress.kana)
     const returning =

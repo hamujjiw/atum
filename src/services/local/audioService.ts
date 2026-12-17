@@ -275,7 +275,9 @@ function startClip(ctx: AudioContext, { buffer, start }: Clip, onDone?: () => vo
     if (onDone) onDone()
     else setSpeaking(false)
   }
-  source.start(0, start)
+  if (ctx.state !== 'running') void ctx.resume().catch(() => undefined)
+  const safeStart = Math.min(start, Math.max(0, buffer.duration - 0.01))
+  source.start(0, safeStart)
   currentSource = source
   setSpeaking(true)
 }

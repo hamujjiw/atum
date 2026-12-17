@@ -46,16 +46,30 @@ export function setVoiceIndex(data: VoiceIndex) {
   for (const [pack, packUrl] of entries) packUrls.set(pack, packUrl)
 }
 
-export const voiceReady: Promise<void> = (async () => {
+const isHtml = (response: Response) =>
+  (response.headers.get('content-type') ?? '').toLowerCase().includes('text/html')
+
+let indexPromise: Promise<void> | null = null
+
+/** Muat indeks suara sekali; bila sempat gagal (jaringan putus atau HTML fallback), coba ulang saat diminta lagi. */
+export function ensureVoiceIndex(): Promise<void> {
+  if (index) return Promise.resolve()
   const url = Object.values(indexUrls)[0]
-  if (!url || typeof window === 'undefined') return
-  try {
-    const response = await fetch(url)
-    if (response.ok) setVoiceIndex((await response.json()) as VoiceIndex)
-  } catch {
-    // Tanpa indeks semua suara memakai mesin suara perangkat.
-  }
-})()
+  if (!url || typeof window === 'undefined') return Promise.resolve()
+  indexPromise ??= fetch(url)
+    .then(async (response) => {
+      if (response.ok && !isHtml(response)) setVoiceIndex((await response.json()) as VoiceIndex)
+    })
+    .catch(() => {
+      // Tanpa indeks semua suara memakai mesin suara perangkat.
+    })
+    .finally(() => {
+      if (!index) indexPromise = null
+    })
+  return indexPromise
+}
+
+export const voiceReady: Promise<void> = ensureVoiceIndex()
 
 const packs = new Map<number, Promise<ArrayBuffer | null>>()
 const cachedPacks = new Map<number, Promise<ArrayBuffer | null>>()
@@ -106,7 +120,13 @@ async function readCache(
   if (!cache) return null
   try {
     const hit = await cache.match(cacheUrl(pack, offset, length))
-    return hit ? await hit.arrayBuffer() : null
+    if (!hit || isHtml(hit)) return null
+    const data = await hit.arrayBuffer()
+    if (data.byteLength !== length) {
+      void cache.delete(cacheUrl(pack, offset, length)).catch(() => undefined)
+      return null
+    }
+    return data
   } catch {
     return null
   }
@@ -124,6 +144,13 @@ function writeCache(pack: number, offset: number, length: number, data: ArrayBuf
   })
 }
 
+function deleteCache(pack: number, offset: number, length: number) {
+  void voiceCache().then((cache) => {
+    if (!cache) return
+    void cache.delete(cacheUrl(pack, offset, length)).catch(() => undefined)
+  })
+}
+
 export function hasClip(text: string, slow = false, speaker?: VoiceSpeaker): boolean {
   return Boolean(index?.clips[voiceKey(text, slow, speaker)])
 }
@@ -134,7 +161,7 @@ function loadPack(pack: number): Promise<ArrayBuffer | null> {
     const url = packUrls.get(pack)
     data = url
       ? fetch(url)
-          .then((response) => (response.ok ? response.arrayBuffer() : null))
+          .then((response) => (response.ok && !isHtml(response) ? response.arrayBuffer() : null))
           .catch(() => null)
       : Promise.resolve(null)
     remember(pack, data)
@@ -196,18 +223,24 @@ async function clipBytes(
       const response = await fetch(url, {
         headers: { Range: `bytes=${offset}-${offset + length - 1}` },
       })
+      // Fallback SPA (text/html) setelah deploy baru tidak boleh mematikan Range atau meracuni cache klip.
+      if (isHtml(response)) return null
       if (response.status === 206) {
         const data = await response.arrayBuffer()
-        writeCache(pack, offset, length, data)
-        return data
+        if (data.byteLength === length) {
+          writeCache(pack, offset, length, data)
+          return data
+        }
+        continue
       }
       if (response.ok) {
-        // Server mengabaikan Range dan mengirim seluruh paket: simpan supaya tidak diunduh ulang.
+        const data = await response.arrayBuffer().catch(() => null)
+        if (!data || data.byteLength < offset + length) continue
+        // Server mengabaikan Range dan mengirim seluruh paket utuh: simpan supaya tidak diunduh ulang.
         ranges = false
-        const data = response.arrayBuffer().catch(() => null)
-        if (!ready.has(pack)) remember(pack, data)
-        const slice = (await data)?.slice(offset, offset + length) ?? null
-        if (slice) writeCache(pack, offset, length, slice)
+        if (!ready.has(pack)) remember(pack, Promise.resolve(data))
+        const slice = data.slice(offset, offset + length)
+        writeCache(pack, offset, length, slice)
         return slice
       }
       if (!RETRYABLE_STATUS.has(response.status)) return null
@@ -253,7 +286,12 @@ function decodeKey(context: AudioContext, key: string): Promise<Clip | null> {
     )
     decoded.set(key, buffer)
     void buffer.then((result) => {
-      if (!result) decoded.delete(key)
+      if (!result) {
+        decoded.delete(key)
+        bytes.delete(key)
+        const range = index?.clips[key]
+        if (range) deleteCache(...range)
+      }
     })
   }
   return buffer.then((result) => {

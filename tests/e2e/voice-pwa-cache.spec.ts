@@ -1,6 +1,7 @@
 import { expect, test } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { play01, teach01 } from './paw01Play.ts'
+import tahap30Exam from '../../content/exams/tahap-30-ujian.json' with { type: 'json' }
 
 const isVoiceBinary = (url: string) => /\/voice-\d+[^?]*\.bin$/.test(url)
 
@@ -279,4 +280,103 @@ test('tengah sesi melewati 6 soal pertama: suara soal ke-7 langsung berbunyi tan
     'jeda mulai suara di soal ke-7 dari event klik < 30 ms (sudah siap di AudioBuffer)',
   ).toBeLessThan(30)
   expect(lateVoiceHits, 'soal ke-7 tidak boleh perlu mengunduh klip baru dari jaringan').toEqual([])
+})
+
+test('respons text/html fallback tidak meracuni cache klip dan klip terlapor tetap dapat didekode', async ({
+  page,
+}) => {
+  await seedAccount(page, accountState('new'))
+  let serveHtml = true
+  const rangesAfter: string[] = []
+  await page.route('**/voice-*.bin*', (route) => {
+    const url = route.request().url()
+    if (!isVoiceBinary(url)) return route.continue()
+    if (serveHtml) {
+      return route.fulfill({
+        status: 200,
+        contentType: 'text/html; charset=utf-8',
+        body: '<!doctype html><html><body>fallback</body></html>',
+      })
+    }
+    const range = route.request().headers()['range']
+    if (range) rangesAfter.push(range)
+    return route.continue()
+  })
+
+  await page.goto('/kana')
+  await page.evaluate(async () => {
+    await caches.delete('atum-voice-clips-v1')
+    const served = (p: string) => p
+    const { clipBuffer, ensureVoiceIndex } = await import(
+      served('/src/services/local/voicePack.ts')
+    )
+    await ensureVoiceIndex()
+    const ctx = new AudioContext()
+    try {
+      const failed = await clipBuffer(ctx, 'かさ', false)
+      if (failed !== null) throw new Error('HTML fallback tidak boleh dianggap klip valid')
+    } finally {
+      await ctx.close()
+    }
+  })
+
+  const poisoned = await page.evaluate(async () => {
+    const cache = await caches.open('atum-voice-clips-v1')
+    return (await cache.keys()).length
+  })
+  expect(poisoned, 'HTML fallback tidak boleh masuk ke cache klip').toBe(0)
+
+  serveHtml = false
+  const decoded = await page.evaluate(async () => {
+    const served = (p: string) => p
+    const { clipBuffer, ensureVoiceIndex } = await import(
+      served('/src/services/local/voicePack.ts')
+    )
+    await ensureVoiceIndex()
+    const ctx = new AudioContext()
+    try {
+      const out = []
+      for (const text of ['かさ', 'にほんじん', 'せいと']) {
+        const clip = await clipBuffer(ctx, text, false)
+        out.push({
+          text,
+          ok: Boolean(clip && clip.buffer.duration > 0.1 && clip.start < clip.buffer.duration),
+        })
+      }
+      return out
+    } finally {
+      await ctx.close()
+    }
+  })
+  expect(decoded).toEqual([
+    { text: 'かさ', ok: true },
+    { text: 'にほんじん', ok: true },
+    { text: 'せいと', ok: true },
+  ])
+  expect(
+    rangesAfter.length,
+    'Range harus tetap aktif setelah respons HTML fallback',
+  ).toBeGreaterThanOrEqual(3)
+
+  // Soal pesan kue di tahap-30-ujian tidak boleh lagi memakai pertanyaan "のみものは？".
+  const bad = (tahap30Exam.questions as { prompt?: { jp?: string }; answer?: string }[]).filter(
+    (q) => q.prompt?.jp === 'のみものは？' && (q.answer ?? '').includes('ケーキ'),
+  )
+  expect(bad).toEqual([])
+})
+
+test('tes kana memuat awal opsi audio A/B/C sebelum tombol pilihan diketuk', async ({ page }) => {
+  const state = accountState('new')
+  state.progress.kana = { version: 1, passed: {}, marksLesson: true }
+  await seedAccount(page, state)
+
+  const preloaded: string[] = []
+  await page.route('**/voice-*.bin*', (route) => {
+    const url = route.request().url()
+    if (isVoiceBinary(url) && route.request().headers()['range']) preloaded.push(url)
+    return route.continue()
+  })
+  await page.goto('/persiapan-kana/tes')
+  await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeVisible()
+  await expect.poll(() => preloaded.length, { timeout: 10_000 }).toBeGreaterThanOrEqual(3)
 })

@@ -34,7 +34,7 @@ import { Wardrobe } from '@/screens/wardrobe/Wardrobe'
 import { Welcome } from '@/screens/welcome/Welcome'
 import { WordBoard } from '@/screens/words/WordBoard'
 import { WordSession } from '@/screens/words/WordSession'
-import { voiceReady } from '@/services/local/voicePack'
+import { ensureVoiceIndex } from '@/services/local/voicePack'
 import { AppShell } from './AppShell'
 import { BootSplash } from './BootSplash'
 import {
@@ -57,7 +57,7 @@ import { TabLayout } from './TabLayout'
  */
 const voiceGate = (children: RouteObject[]): RouteObject => ({
   loader: async () => {
-    await voiceReady
+    await ensureVoiceIndex()
     return null
   },
   shouldRevalidate: () => false,
