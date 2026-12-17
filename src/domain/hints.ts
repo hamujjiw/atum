@@ -12,44 +12,64 @@ export interface Segment {
 }
 
 const PUNCTUATION = /[。、？！?!.,\s]/
+const CLAUSE_BREAK = /[。、？！?!.,\s「『（(【[]/
 const UNKNOWN = 1000
 /** Huruf yang tidak bisa mengawali kata: kana kecil dan tanda panjang selalu menempel ke huruf sebelumnya. */
 const NO_START = /[ゃゅょぁぃぅぇぉゎャュョァィゥェォヮー]/
 
 /**
  * Memotong teks jadi kata dari kamus. Pemotongan dipilih untuk seluruh kalimat: sesedikit mungkin huruf
- * yang tidak dikenal, lalu sesedikit mungkin kata, lalu kata panjang lebih dulu. Dengan begitu ジュースはいくら terbaca ジュース・は・いくら,
- * bukan ジュース・はい・くら.
+ * yang tidak dikenal, lalu sesedikit mungkin kata, lalu hindari membelah pasangan kanji dan memperlakukan
+ * はい di tengah klausa sebagai jawaban, lalu kata panjang lebih dulu. Dengan begitu コップはいくつ terbaca
+ * コップ・は・いくつ dan あの人気の店 terbaca あの・人気・の・店.
  */
 export function tokenize(text: string, dictionary: Map<string, Gloss>): Segment[] {
-  const longest = Math.max(1, ...[...dictionary.keys()].map((key) => key.length))
+  let longest = 1
+  for (const key of dictionary.keys()) {
+    if (key.length > longest) longest = key.length
+  }
   const chars = [...text]
   const n = chars.length
   const cost = Array<number>(n + 1).fill(Number.POSITIVE_INFINITY)
+  const penalty = Array<number>(n + 1).fill(Number.POSITIVE_INFINITY)
   const from = Array<number>(n + 1).fill(0)
   const known = Array<boolean>(n + 1).fill(false)
   const lastSize = Array<number>(n + 1).fill(0)
   cost[0] = 0
+  penalty[0] = 0
+  const better = (nextCost: number, nextPenalty: number, size: number, end: number) => {
+    const currentCost = cost[end] ?? Number.POSITIVE_INFINITY
+    if (nextCost !== currentCost) return nextCost < currentCost
+    const currentPenalty = penalty[end] ?? Number.POSITIVE_INFINITY
+    if (nextPenalty !== currentPenalty) return nextPenalty < currentPenalty
+    // Kalau sama baiknya, kata yang lebih panjang didahulukan: 母は jadi はは・は, bukan は・はは.
+    return size < (lastSize[end] ?? 0)
+  }
   for (let i = 0; i < n; i += 1) {
     const base = cost[i] ?? Number.POSITIVE_INFINITY
     if (base === Number.POSITIVE_INFINITY) continue
+    const basePenalty = penalty[i] ?? 0
     const char = chars[i] ?? ''
-    const step = PUNCTUATION.test(char) ? 0 : UNKNOWN
-    const next = cost[i + 1] ?? Number.POSITIVE_INFINITY
-    if (base + step + 1 < next || (base + step + 1 === next && (lastSize[i + 1] ?? 0) > 1)) {
+    const prev = i > 0 ? (chars[i - 1] ?? '') : ''
+    const isPunct = PUNCTUATION.test(char)
+    const kanjiBreak = !isPunct && prev !== '' && KANJI.test(prev) && KANJI.test(char) ? 2 : 0
+    const step = isPunct ? 0 : UNKNOWN
+    if (better(base + step + 1, basePenalty + kanjiBreak, 1, i + 1)) {
       cost[i + 1] = base + step + 1
+      penalty[i + 1] = basePenalty + kanjiBreak
       from[i + 1] = i
       known[i + 1] = false
       lastSize[i + 1] = 1
     }
-    if (step === 0) continue
+    if (isPunct) continue
     for (let size = 1; size <= Math.min(longest, n - i); size += 1) {
-      if (!dictionary.has(chars.slice(i, i + size).join(''))) continue
+      const word = chars.slice(i, i + size).join('')
+      if (!dictionary.has(word)) continue
       if (NO_START.test(chars[i + size] ?? '')) continue
-      const current = cost[i + size] ?? Number.POSITIVE_INFINITY
-      // Kalau sama baiknya, kata yang lebih panjang didahulukan: 母は jadi はは・は, bukan は・はは.
-      if (base + 1 < current || (base + 1 === current && size < (lastSize[i + size] ?? 0))) {
+      const midYes = word === 'はい' && prev !== '' && !CLAUSE_BREAK.test(prev) ? 1 : 0
+      if (better(base + 1, basePenalty + kanjiBreak + midYes, size, i + size)) {
         cost[i + size] = base + 1
+        penalty[i + size] = basePenalty + kanjiBreak + midYes
         from[i + size] = i
         known[i + size] = true
         lastSize[i + size] = size

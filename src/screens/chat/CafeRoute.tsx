@@ -23,7 +23,7 @@ import { useSpeaking } from '@/hooks/useSpeaking'
 import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
-import { Loading } from '../lesson/NotReady'
+import { Loading, NotReady } from '../lesson/NotReady'
 import styles from './Chat.module.css'
 import { ChatBubble, ChatSituation, ChatStage, ChatTypingField } from './ChatPresentation'
 
@@ -45,6 +45,13 @@ function CafeSession({ attempt }: { attempt: CafeAttempt }) {
   const unit = useAsync(() => contentService.getUnit(CAFE_UNIT), [])
   if (!allowed) return <Navigate to="/belajar" replace />
   if (unit.status === 'loading') return <Loading />
+  if (unit.status === 'failed')
+    return (
+      <NotReady
+        message={t.lesson.loadFailed}
+        action={{ label: t.common.retry, onClick: unit.retry }}
+      />
+    )
   if (!unit.data?.cafe) return <Navigate to="/belajar" replace />
   return <CafeOrder script={unit.data.cafe} delayed={attempt === 'delayed'} />
 }
@@ -88,11 +95,12 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
 
   // Putar otomatis sapaan pembuka dan balasan pesanan saat `autoAudio` menyala.
   useEffect(() => {
-    if (!autoAudio) return
-    if (!result) {
-      audioService.play(order.line, partner ? { speaker: partner } : undefined)
-    } else if (heard) {
-      audioService.play(`${heard.jp}、どうぞ。`, partner ? { speaker: partner } : undefined)
+    if (autoAudio) {
+      if (!result) {
+        audioService.play(order.line, partner ? { speaker: partner } : undefined)
+      } else if (heard) {
+        audioService.play(`${heard.jp}、どうぞ。`, partner ? { speaker: partner } : undefined)
+      }
     }
     return () => audioService.stop()
   }, [autoAudio, result, order.line, heard, partner])
@@ -175,7 +183,7 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
             <span className={styles.figure}>
               <Cat
                 mascot={partner}
-                mood={result ? 'happy' : 'idle'}
+                mood={result ? (matched ? 'happy' : result.drink ? 'idle' : 'sad') : 'idle'}
                 facing="right"
                 talking={speaking}
                 size="var(--cat-fit)"
@@ -184,7 +192,7 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
             </span>
             {partner && <span className={styles.nameplate}>{t.mascots[partner].name}</span>}
           </span>
-          <span className={styles.cat}>
+          <span className={styles.cat} data-side="me">
             <span className={styles.figure}>
               <Cat mood={matched ? 'cheer' : 'idle'} facing="left" size="var(--cat-fit)" label="" />
             </span>

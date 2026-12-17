@@ -9,6 +9,7 @@ import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import type { CatMood } from '@/domain/mascot'
 import type { ChatTurn } from '@/domain/chat'
 import { gradeClosest, type ReplyGrade } from '@/domain/chatTyping'
+import { hasKanji } from '@/domain/hints'
 import type { MascotId } from '@/domain/mascot'
 import { isWearable, type OutfitId } from '@/domain/outfit'
 import { toKana } from '@/domain/romaji'
@@ -67,6 +68,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
   const [exitOpen, setExitOpen] = useState(false)
   const [praise, setPraise] = useState(randomPraise)
   const answers = useRef<PlayerAnswer[]>([])
+  const finished = useRef(false)
   const input = useRef<HTMLInputElement>(null)
   const speaking = useSpeaking()
   const turn = turns[index]
@@ -89,8 +91,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
   useEffect(() => {
     if (!turn || entering) return
     if (turn.typed && finePointer()) input.current?.focus({ preventScroll: true })
-    if (!autoAudio) return
-    audioService.play(turn.prompt.jp, { speaker: partner })
+    if (autoAudio) audioService.play(turn.prompt.jp, { speaker: partner })
     return () => audioService.stop()
   }, [turn, autoAudio, entering, partner])
 
@@ -117,7 +118,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
         text,
         reading: kanaOf(text),
       }))
-      const result = gradeClosest(reply, models)
+      const result = gradeClosest(hasKanji(reply) ? kanaOf(reply) : reply, models)
       setGrade(result)
       if (result.level === 'exact') audioService.cue('correct')
     } else {
@@ -131,6 +132,8 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
   const next = () => {
     if (phase !== 'checked') return
     if (index + 1 >= turns.length) {
+      if (finished.current) return
+      finished.current = true
       const right = answers.current.filter((answer) => answer.correct).length
       const accuracy = right / Math.max(1, answers.current.length)
       onFinish({
@@ -152,14 +155,29 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (exitOpen) return
+      if (exitOpen || event.isComposing || event.keyCode === 229 || event.defaultPrevented) return
+      if (document.querySelector('dialog[open]')) return
       const target = event.target as HTMLElement | null
-      if (event.key === 'Enter' && !event.isComposing && !target?.closest('button, a')) {
+      if (
+        event.key === 'Enter' &&
+        !target?.isContentEditable &&
+        !target?.closest('button, a, textarea, select, dialog, [role="dialog"]')
+      ) {
         if (phase === 'answering') check()
         else next()
         return
       }
-      if (target instanceof HTMLInputElement) return
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+      if (!/^[1-9]$/.test(event.key)) return
+      if (
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        target?.isContentEditable ||
+        target?.closest('dialog, [role="dialog"]')
+      ) {
+        return
+      }
       const choice = choices[Number(event.key) - 1]
       if (choice !== undefined) choose(choice)
     }
@@ -262,7 +280,14 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
           {/* Utas tetap mengambil tempat selama kucingmu masuk, supaya ukuran kucing tidak berubah. */}
           <div className={styles.thread} data-waiting={entering || undefined}>
             <ChatBubble side="them" key={`${turn.id}-${entering}`}>
-              <ListenButton text={turn.prompt.jp} options={{ speaker: partner }} />
+              <ListenButton
+                text={turn.prompt.jp}
+                options={{ speaker: partner }}
+                onPlay={() => {
+                  setSpeaker('them')
+                  audioService.play(turn.prompt.jp, { speaker: partner })
+                }}
+              />
               <HintText text={turn.prompt.jp} className={styles.line} />
             </ChatBubble>
             {shown && phase === 'checked' && (
@@ -270,20 +295,14 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
                 side="me"
                 key={`${turn.id}-me`}
                 className={cx(
-                  !shown && styles.bubbleEmpty,
-                  phase === 'checked' &&
-                    (typing
-                      ? grade?.level === 'exact' && styles.bubbleRight
-                      : correct
-                        ? styles.bubbleRight
-                        : styles.bubbleWrong),
+                  typing
+                    ? grade?.level === 'exact' && styles.bubbleRight
+                    : correct
+                      ? styles.bubbleRight
+                      : styles.bubbleWrong,
                 )}
               >
-                {shown ? (
-                  <HintText text={shown} hints={false} className={styles.line} />
-                ) : (
-                  <span className={styles.line}>…</span>
-                )}
+                <HintText text={shown} hints={false} className={styles.line} />
               </ChatBubble>
             )}
           </div>
@@ -299,7 +318,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
                   outfit={wear(turn.outfits?.them)}
                   mood={entering ? 'cheer' : moodOf('them')}
                   facing="right"
-                  talking={speaking && speaker === 'them' && phase === 'answering'}
+                  talking={speaking && speaker === 'them'}
                   size="var(--cat-fit)"
                   label=""
                 />

@@ -118,9 +118,10 @@
   position: relative;
   z-index: 2;
   display: flex;
-  flex-shrink: 0;
+  flex: 0 1 auto;
   flex-direction: column;
   gap: var(--space-2);
+  min-height: 0;
   margin-top: auto;
   padding: var(--space-3) var(--space-3) var(--space-2);
 }
@@ -221,7 +222,7 @@
   flex: 0 1 calc(var(--chat-cat) + var(--space-2));
   align-items: flex-end;
   justify-content: space-between;
-  min-height: 0;
+  min-height: clamp(92px, 16 * var(--dvh), 112px);
   padding: 0 6% 4px;
   container-type: size;
 }
@@ -487,6 +488,12 @@
   }
 }
 
+@media (max-height: 720px) and (max-width: 1023px) {
+  .screen {
+    overflow: hidden auto;
+  }
+}
+
 @media (max-height: 600px) and (max-width: 1023px) {
   .screen {
     height: auto;
@@ -585,9 +592,21 @@
   }
 }
 
+@media (min-width: 1024px) and (max-height: 700px) {
+  .screen {
+    padding-block: var(--space-1);
+  }
+
+  .stage {
+    height: clamp(200px, 36 * var(--dvh), 252px);
+    margin-top: var(--space-2);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scene,
   .situation,
+  .bubble,
   .bubbleWrong,
   .cat[data-enter],
   .cat[data-enter] .figure {
