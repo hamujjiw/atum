@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Segmented } from '@/components/app/Segmented'
+import { AdminSegmented } from '../components/AdminSegmented'
 import { cx } from '@/lib/cx'
 import {
   adminDashboardService,
@@ -161,7 +161,7 @@ export function ProgressSection() {
 
   const topDropped = data.droppedPaws[0]
   const modeToggle = (
-    <Segmented<ProgressTableMode>
+    <AdminSegmented<ProgressTableMode>
       label="Jenis tabel progres"
       value={tableMode}
       options={[

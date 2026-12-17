@@ -1,5 +1,5 @@
 import { useOutletContext } from 'react-router'
-import type { IconName } from '@/components/ui'
+import type { IconName } from '@/components/ui/Icon'
 import type { DaysRange } from '@/services/adminDashboardTypes'
 
 export interface DashboardOutletContext {

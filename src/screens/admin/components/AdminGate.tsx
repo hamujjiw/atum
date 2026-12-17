@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import { Button, Cat, Logo } from '@/components/ui'
+import { Button } from '@/components/ui/Button'
+import { AdminLogo } from './AdminLogo'
 import { cx } from '@/lib/cx'
 import { adminDashboardService, type AdminSessionState } from '@/services/adminDashboard'
 import styles from './AdminGate.module.css'
@@ -19,8 +20,8 @@ export function AdminGate({
       <main className={cx('mizutama', styles.page)}>
         <div className={styles.card}>
           <div className={styles.head}>
-            <Cat mascot="atum" mood="idle" size={76} />
-            <Logo size="sm" />
+            <AdminLogo variant="icon" size="lg" />
+            <AdminLogo size="sm" />
             <p className={styles.lead} role="status">
               Memeriksa akses admin...
             </p>
@@ -35,8 +36,8 @@ export function AdminGate({
       <main className={cx('mizutama', styles.page)}>
         <section className={styles.card} aria-labelledby="admin-forbidden-title">
           <div className={styles.head}>
-            <Cat mascot="atum" mood="sad" size={76} />
-            <Logo size="sm" />
+            <AdminLogo variant="icon" size="lg" />
+            <AdminLogo size="sm" />
             <h1 id="admin-forbidden-title" className={styles.title}>
               Akses khusus admin
             </h1>
@@ -74,9 +75,9 @@ export function AdminGate({
     <main className={cx('mizutama', styles.page)}>
       <section className={styles.card} aria-labelledby="admin-login-title">
         <div className={styles.head}>
-          <Cat mascot="atum" mood="happy" size={76} />
+          <AdminLogo variant="icon" size="lg" />
           <div className={styles.brandRow}>
-            <Logo size="sm" />
+            <AdminLogo size="sm" />
             <span className={styles.badge}>Admin</span>
           </div>
           <h1 id="admin-login-title" className={styles.title}>

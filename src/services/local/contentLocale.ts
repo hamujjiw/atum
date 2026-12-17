@@ -30,7 +30,7 @@ const sentences = (text: string) => text.split(' | ')
  * diterjemahkan harus sama dengan yang dikumpulkan `scripts/i18n/strings.mjs`.
  */
 export function contentTranslator(dictionary: Dictionary) {
-  const tr = (text: string) => (Object.hasOwn(dictionary, text) ? (dictionary[text] ?? text) : text)
+  const tr = (text: string) => (Object.hasOwn(dictionary, text) ? dictionary[text] || text : text)
   /** Pilihan jawaban bisa berupa teks Jepang atau Indonesia; yang Jepang tidak diterjemahkan. */
   const choice = (text: string) => (JAPANESE.test(text) ? text : tr(text))
 
@@ -240,7 +240,7 @@ export function contentTranslator(dictionary: Dictionary) {
         ...(source.reply ? { reply: { ...source.reply, prompt: tr(source.reply.prompt) } } : {}),
       }
     },
-    /** Penjelasan tetap bahasa Indonesia dengan pasangan Inggrisnya (`whyEn`); pilihan ikut bahasa tampilan. */
+    /** Terjemahkan penjelasan (`whyEn`) dan pilihan latsol saat kamus bahasa Inggris aktif. */
     latsol(source: LatsolContent, choices: boolean): LatsolContent {
       const pools = Object.fromEntries(
         Object.entries(source.pools).map(([type, pool]) => [

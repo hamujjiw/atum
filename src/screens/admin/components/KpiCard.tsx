@@ -1,4 +1,5 @@
-import { Cat, Icon, type IconName } from '@/components/ui'
+import { Icon, type IconName } from '@/components/ui/Icon'
+import { Paw } from '@/components/ui/Paw'
 import { cx } from '@/lib/cx'
 import type { AdminTone } from '../adminContext'
 import styles from './KpiCard.module.css'
@@ -47,7 +48,7 @@ export function KpiGrid({ items }: { items: KpiItem[] }) {
                   {item.sub && <span className={styles.sub}>{item.sub}</span>}
                 </div>
                 <div className={styles.heroMascot} aria-hidden="true">
-                  <Cat mascot="atum" mood="happy" face size={46} animated={false} />
+                  <Paw size={32} />
                 </div>
               </div>
             ) : (

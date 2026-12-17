@@ -1,18 +1,87 @@
 // Service worker atum: aplikasi tetap bisa dibuka tanpa internet.
 // - Halaman (navigasi): ambil dari jaringan dulu supaya selalu versi terbaru, pakai salinan index.html kalau offline.
-// - Aset berhash di /assets/ (JS, CSS, gambar, font, paket suara): ambil dari cache dulu, karena namanya berubah
-//   setiap isinya berubah. Respons text/html (fallback SPA setelah deploy baru) tidak pernah disimpan sebagai aset.
-// - Permintaan Range (klip suara yang diambil sebagian) dan semua permintaan ke domain lain (Supabase, analitik)
-//   tidak disentuh.
-const CACHE = 'atum-v2'
+// - Aset masuk (PRECACHE, diisi plugin Vite saat build): di-precache saat install agar muat ulang luring kunjungan
+//   pertama tidak macet di layar pembuka statis (.boot).
+// - Aset berhash di /assets/: ambil dari cache dulu, karena namanya berubah setiap isinya berubah. Respons text/html
+//   (fallback SPA setelah deploy baru) tidak pernah disimpan sebagai aset. Paket suara non-Range > 2 MB tidak
+//   disimpan ke cache shell karena klip satuan sudah disimpan di atum-voice-clips-v1.
+// - Berkas shell tanpa hash (/manifest.webmanifest, /favicon.svg, /icons/*): stale-while-revalidate agar pembaruan
+//   tetap masuk tanpa menaikkan versi cache.
+// - Permintaan Range dan semua permintaan ke domain lain (Supabase, analitik) tidak disentuh.
+const CACHE = 'atum-v3'
 const SHELL = ['/', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png']
-const isHtml = (response) => (response.headers.get('content-type') ?? '').includes('text/html')
+// Diisi plugin atum-sw-precache di vite.config.ts saat build produksi; tetap valid JS di mode dev/tes.
+const PRECACHE = []
+const PINNED = new Set([...SHELL, ...PRECACHE])
+const STATIC_SHELL = new Set(SHELL.filter((path) => path !== '/'))
+const MAX_VOICE_PACK_BYTES = 2 * 1024 * 1024
+const MAX_RUNTIME_ENTRIES = 160
+
+const isHtml = (response) =>
+  (response.headers.get('content-type') ?? '').toLowerCase().includes('text/html')
+const isVoicePack = (pathname) => /^\/assets\/voice-\d+[^/]*\.bin$/.test(pathname)
+
+function trimCache(cache) {
+  if (typeof cache.keys !== 'function' || typeof cache.delete !== 'function') return
+  return cache
+    .keys()
+    .then((requests) => {
+      const runtime = requests.filter((req) => {
+        try {
+          return !PINNED.has(new URL(req.url).pathname)
+        } catch {
+          return true
+        }
+      })
+      const excess = runtime.length - MAX_RUNTIME_ENTRIES
+      if (excess <= 0) return
+      return Promise.all(
+        runtime.slice(0, excess).map((req) => cache.delete(req).catch(() => undefined)),
+      )
+    })
+    .catch(() => undefined)
+}
+
+function safePut(event, key, response, trim = false) {
+  const work = caches
+    .open(CACHE)
+    .then((cache) => cache.put(key, response).then(() => (trim ? trimCache(cache) : undefined)))
+    .catch(() => undefined)
+  if (typeof event.waitUntil === 'function') event.waitUntil(work)
+}
+
+const isOptionalAsset = (path) => STATIC_SHELL.has(path) || path.endsWith('.woff2')
+
+async function cacheRequired(cache, path) {
+  const response = await fetch(path)
+  if (!response.ok) throw new Error(`Precache gagal (${response.status}): ${path}`)
+  if (path === '/' ? !isHtml(response) : isHtml(response)) {
+    throw new Error(`Tipe respons precache tidak sesuai: ${path}`)
+  }
+  await cache.put(path, response)
+}
 
 self.addEventListener('install', (event) => {
+  const entries = [...PINNED]
+  const required = entries.filter((path) => !isOptionalAsset(path))
+  const optional = entries.filter((path) => isOptionalAsset(path))
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(SHELL))
+      .then(async (cache) => {
+        // Aset inti (dokumen root + JS/CSS masuk) wajib tersimpan agar pembaruan gagal tidak menghapus fallback lama.
+        await Promise.all(required.map((path) => cacheRequired(cache, path)))
+        await Promise.allSettled(
+          optional.map((path) =>
+            fetch(path)
+              .then((response) => {
+                if (!response.ok || isHtml(response)) return
+                return cache.put(path, response).catch(() => undefined)
+              })
+              .catch(() => undefined),
+          ),
+        )
+      })
       .then(() => self.skipWaiting()),
   )
 })
@@ -43,10 +112,7 @@ self.addEventListener('fetch', (event) => {
       fetch(request)
         .then((response) => {
           // Hanya halaman aplikasi yang boleh menjadi salinan shell, bukan dokumen lisensi.
-          if (response.ok && isHtml(response)) {
-            const copy = response.clone()
-            caches.open(CACHE).then((cache) => cache.put('/', copy))
-          }
+          if (response.ok && isHtml(response)) safePut(event, '/', response.clone())
           return response
         })
         .catch(() => caches.match('/').then((cached) => cached ?? Response.error())),
@@ -54,15 +120,37 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/icons/')) {
+  if (STATIC_SHELL.has(url.pathname) || url.pathname.startsWith('/icons/')) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        const refresh = fetch(request)
+          .then((response) => {
+            if (isHtml(response)) return Response.error()
+            if (response.ok && response.status === 200) safePut(event, request, response.clone())
+            return response
+          })
+          .catch(() => Response.error())
+        if (cached && !isHtml(cached)) {
+          if (typeof event.waitUntil === 'function') event.waitUntil(refresh)
+          return cached
+        }
+        return refresh
+      }),
+    )
+    return
+  }
+
+  if (url.pathname.startsWith('/assets/')) {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached && !isHtml(cached)) return cached
         return fetch(request).then((response) => {
           if (isHtml(response)) return Response.error()
           if (response.ok && response.status === 200) {
-            const copy = response.clone()
-            caches.open(CACHE).then((cache) => cache.put(request, copy))
+            const lengthHeader = response.headers.get('content-length')
+            const contentLength = lengthHeader ? Number(lengthHeader) : 0
+            const skipLargeVoice = isVoicePack(url.pathname) && contentLength > MAX_VOICE_PACK_BYTES
+            if (!skipLargeVoice) safePut(event, request, response.clone(), true)
           }
           return response
         })

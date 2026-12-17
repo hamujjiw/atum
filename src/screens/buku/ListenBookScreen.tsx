@@ -1,16 +1,25 @@
 import { useEffect, useMemo } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { Button, Icon, IconButton, Jp } from '@/components/ui'
-import { bukuPawManifestById, type BukuPawVocabItem } from '@/domain/bukuPaw'
+import { loadBukuPawManifestById, type BukuPawVocabItem } from '@/domain/bukuPaw'
 import { citiesOf, HIDDEN_CITIES, isUpcomingLevel } from '@/domain/city'
 import { pawCityOf } from '@/domain/pawMap'
+import { isOneMora, moraLetter } from '@/domain/voice'
 import { useAdmin } from '@/hooks/useAdmin'
+import { useAsync } from '@/hooks/useAsync'
 import { audioService } from '@/services'
 import { course } from '@/services/local/contentService'
 import { localeService, type Locale } from '@/services/local/localeService'
 import { t as enStrings } from '@/strings/en'
 import { t as idStrings } from '@/strings/id'
 import styles from './ListenBook.module.css'
+
+const endSentence = (text: string) => (/[。？！?!]$/.test(text) ? text : `${text}。`)
+
+const wordAudio = (word: BukuPawVocabItem) =>
+  word.kanji && isOneMora(word.jp) && moraLetter(word.jp, true) !== word.jp
+    ? { text: word.jp, speaker: 'kana' as const }
+    : { text: word.jp }
 
 /**
  * Halaman dengar publik `/dengar/:pawId` (terbuka tanpa akun):
@@ -22,14 +31,18 @@ export function ListenBookScreen() {
   const { pawId } = useParams()
   const { hash } = useLocation()
   const admin = useAdmin()
-  const rawEntry = bukuPawManifestById(pawId)
-  const cityId = rawEntry ? pawCityOf(rawEntry.pawId) : null
+  const cityId = pawId ? pawCityOf(pawId) : null
   const level = cityId ? (citiesOf(course).find((c) => c.id === cityId)?.jlptLevel ?? '') : ''
   const blocked =
     cityId !== null && (isUpcomingLevel(level) || (!admin && HIDDEN_CITIES.includes(cityId)))
-  const entry = blocked ? null : rawEntry
+  const loaded = useAsync(
+    () => (!pawId || blocked ? Promise.resolve(null) : loadBukuPawManifestById(pawId)),
+    [pawId, blocked],
+  )
+  const entry = blocked ? null : loaded.data
   const locale: Locale = localeService.explicitLocale === 'en' ? 'en' : 'id'
-  const copy = locale === 'en' ? enStrings.bukuPaw : idStrings.bukuPaw
+  const strings = locale === 'en' ? enStrings : idStrings
+  const copy = strings.bukuPaw
 
   const vocabGroups = useMemo(() => {
     if (!entry) return []
@@ -52,17 +65,43 @@ export function ListenBookScreen() {
   useEffect(() => {
     if (!entry) return
     audioService.preload([
-      ...entry.vocab.map((w) => w.jp),
+      ...entry.vocab.map(wordAudio),
       ...entry.patterns.flatMap((p) => p.examples.map((e) => e.jp)),
       ...entry.dialog.lines.map((l) => l.jp),
     ])
   }, [entry])
 
+  useEffect(() => () => audioService.stop(), [pawId])
+
   useEffect(() => {
-    if (!hash) return
+    if (!hash || !entry) return
     const target = document.getElementById(hash.slice(1))
     target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }, [hash, pawId])
+  }, [hash, pawId, entry])
+
+  if (loaded.status === 'loading') {
+    return (
+      <main className={styles.missing} aria-busy="true" aria-label={strings.common.loading}>
+        <Icon name="headphones" size={36} />
+        <p className={styles.missingBody}>{strings.common.loading}</p>
+      </main>
+    )
+  }
+
+  if (loaded.status === 'failed') {
+    return (
+      <main className={styles.missing}>
+        <Icon name="headphones" size={36} />
+        <p className={styles.missingBody}>{strings.lesson.offline}</p>
+        <div className={styles.missingActions}>
+          <Button onClick={loaded.retry}>{strings.common.retry}</Button>
+          <Link to="/buku-paw" className={styles.linkReset}>
+            <Button variant="secondary">{copy.allBooks}</Button>
+          </Link>
+        </div>
+      </main>
+    )
+  }
 
   if (!entry) {
     return (
@@ -124,12 +163,24 @@ export function ListenBookScreen() {
                       <IconButton
                         icon="volume"
                         label={copy.listenPlay(word.jp)}
-                        onClick={() => audioService.play(word.jp)}
+                        onClick={() => {
+                          const target = wordAudio(word)
+                          audioService.play(
+                            target.text,
+                            target.speaker ? { speaker: target.speaker } : undefined,
+                          )
+                        }}
                       />
                       <IconButton
                         icon="turtle"
                         label={copy.listenSlow(word.jp)}
-                        onClick={() => audioService.play(word.jp, { slow: true })}
+                        onClick={() => {
+                          const target = wordAudio(word)
+                          audioService.play(target.text, {
+                            slow: true,
+                            ...(target.speaker ? { speaker: target.speaker } : {}),
+                          })
+                        }}
                       />
                     </div>
                   </li>
@@ -148,7 +199,7 @@ export function ListenBookScreen() {
                 {pattern.examples.map((example) => (
                   <li key={example.jp} className={styles.card}>
                     <div className={styles.cardText}>
-                      <Jp className={styles.jp}>{example.jp}。</Jp>
+                      <Jp className={styles.jp}>{endSentence(example.jp)}</Jp>
                       <span className={styles.meaning}>{example[locale]}</span>
                     </div>
                     <div className={styles.audioButtons}>
@@ -179,7 +230,7 @@ export function ListenBookScreen() {
               <li key={`${line.who}-${index}`} className={styles.card}>
                 <div className={styles.cardText}>
                   <span className={styles.speaker}>{line.who}</span>
-                  <Jp className={styles.jp}>{line.jp}。</Jp>
+                  <Jp className={styles.jp}>{endSentence(line.jp)}</Jp>
                   <span className={styles.meaning}>{line[locale]}</span>
                 </div>
                 <div className={styles.audioButtons}>

@@ -1,4 +1,3 @@
-import manifestJson from './bukuPawManifest.json' with { type: 'json' }
 import { citiesOf, HIDDEN_CITIES } from './city'
 import type { Course } from './content'
 import { allMapPaws, PAWS_PER_STAGE, pawCityOf } from './pawMap'
@@ -42,18 +41,45 @@ export interface BukuPawManifestEntry {
   }
 }
 
-export const BUKU_PAW_MANIFEST: readonly BukuPawManifestEntry[] =
-  manifestJson as BukuPawManifestEntry[]
-
-const manifestMap = new Map(BUKU_PAW_MANIFEST.map((entry) => [entry.pawId, entry]))
-
+/**
+ * Daftar Paw yang berkas PDF-nya sudah terbit di `public/buku/` (kota rilis, tanpa `HIDDEN_CITIES`).
+ * Dihitung tanpa mengimpor `bukuPawManifest.json` (~1,5 MB) agar bundel awal tetap ringan.
+ */
 export const BUKU_PAW_READY: ReadonlySet<string> = new Set(
-  BUKU_PAW_MANIFEST.map((entry) => entry.pawId),
+  allMapPaws.filter((paw) => !HIDDEN_CITIES.includes(pawCityOf(paw.id) ?? '')).map((paw) => paw.id),
 )
 
-export function bukuPawManifestById(pawId: string | undefined): BukuPawManifestEntry | null {
+let manifestPromise: Promise<readonly BukuPawManifestEntry[]> | null = null
+let manifestCache: readonly BukuPawManifestEntry[] | null = null
+let manifestMap: Map<string, BukuPawManifestEntry> | null = null
+
+/** Muat katalog lengkap Buku Paw secara malas dan simpan janjinya (coba ulang bila gagal). */
+export function loadBukuPawManifest(): Promise<readonly BukuPawManifestEntry[]> {
+  if (manifestCache) return Promise.resolve(manifestCache)
+  manifestPromise ??= (
+    import.meta.env
+      ? import('./bukuPawManifest.json')
+      : import('./bukuPawManifest.json', { with: { type: 'json' } })
+  )
+    .then((mod) => {
+      const entries = (mod.default ?? mod) as BukuPawManifestEntry[]
+      manifestCache = entries
+      manifestMap = new Map(entries.map((entry) => [entry.pawId, entry]))
+      return manifestCache
+    })
+    .catch((error) => {
+      manifestPromise = null
+      throw error
+    })
+  return manifestPromise
+}
+
+export async function loadBukuPawManifestById(
+  pawId: string | undefined,
+): Promise<BukuPawManifestEntry | null> {
   if (!pawId) return null
-  return manifestMap.get(pawId) ?? null
+  await loadBukuPawManifest()
+  return manifestMap?.get(pawId) ?? null
 }
 
 /** Lokasi berkas PDF dasar statis di folder public/buku/. */

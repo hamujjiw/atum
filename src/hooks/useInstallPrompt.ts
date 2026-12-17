@@ -79,13 +79,20 @@ function getSnapshot(): InstallMode {
 async function triggerInstall(): Promise<boolean> {
   if (!deferredPrompt) return false
   const event = deferredPrompt
-  await event.prompt()
-  const { outcome } = await event.userChoice
-  if (outcome === 'accepted') {
-    deferredPrompt = null
-    installed = true
-    emit()
-    return true
+  // BeforeInstallPromptEvent.prompt() hanya boleh dipanggil sekali; bersihkan sebelum menunggu hasil
+  // agar pembatalan maupun klik ganda tidak memicu InvalidStateError.
+  deferredPrompt = null
+  emit()
+  try {
+    await event.prompt()
+    const { outcome } = await event.userChoice
+    if (outcome === 'accepted') {
+      installed = true
+      emit()
+      return true
+    }
+  } catch {
+    // Event sudah terpakai atau dibatalkan browser.
   }
   return false
 }
