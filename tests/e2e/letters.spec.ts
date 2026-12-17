@@ -115,8 +115,22 @@ async function recordSpeech(page: Page) {
     const spoken: string[] = []
     ;(window as unknown as { spoken: string[] }).spoken = spoken
     const synth = window.speechSynthesis as SpeechSynthesis | undefined
-    if (synth)
-      synth.speak = (utterance: SpeechSynthesisUtterance) => void spoken.push(utterance.text)
+    if (synth) {
+      let token = 0
+      synth.cancel = () => {
+        token += 1
+      }
+      synth.speak = (utterance: SpeechSynthesisUtterance) => {
+        const my = token
+        spoken.push(utterance.text)
+        window.setTimeout(() => {
+          if (my === token) utterance.onstart?.(new Event('start') as SpeechSynthesisEvent)
+        }, 10)
+        window.setTimeout(() => {
+          if (my === token) utterance.onend?.(new Event('end') as SpeechSynthesisEvent)
+        }, 60)
+      }
+    }
     delete (window as { AudioContext?: unknown }).AudioContext
   })
 }
