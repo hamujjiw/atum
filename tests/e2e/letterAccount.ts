@@ -26,6 +26,7 @@ export async function prepareLetterAccount(page: Page, account: LetterAccount) {
       'osaka',
       'kyoto',
       'nagoya',
+      'shizuoka',
       'yokohama',
       'tokyo',
     ])

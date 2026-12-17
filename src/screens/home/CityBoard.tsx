@@ -468,6 +468,58 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
       </>
     ),
   },
+  // Shizuoka: Gunung Fuji bersalju dan kebun teh berteras di kiri, riak Teluk Suruga di tengah, Kastil Sunpu dan mercusuar di kanan.
+  shizuoka: {
+    left: (
+      <>
+        <path
+          className={styles.skyCloud}
+          d="M6 17H34A3 3 0 0 0 34 11H28A5 5 0 0 0 20 9A5 5 0 0 0 12 11H6A3 3 0 0 0 6 17Z"
+        />
+        <path
+          className={cx(styles.skyCloud, styles.skyCloudSlow)}
+          d="M90 15H118A2.5 2.5 0 0 0 118 10H113A4 4 0 0 0 106 8.5A4 4 0 0 0 99 10H90A2.5 2.5 0 0 0 90 15Z"
+        />
+        <path className={styles.skyBack} d="M44 13H62L71 25L65 23L59 27L53 22L47 27L41 23L35 25Z" />
+        <path
+          className={styles.skyCity}
+          d="M35 25L41 23L47 27L53 22L59 27L65 23L71 25Q86 46 106 59H0Q20 46 35 25Z"
+        />
+        <path className={styles.skyHill} d="M0 59V47Q26 39 54 49Q78 44 102 59Z" />
+        <g className={styles.skyBack}>
+          <path
+            d="M4 52Q26 45 50 53Q68 49 88 57"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+          />
+        </g>
+        <path className={styles.skyStone} d="M13 48V39H15V48Z" />
+        <path className={styles.skyHill} d="M7 41L14 35L21 41ZM9 36L14 31L19 36Z" />
+        <path className={styles.skySea} d="M0 60Q35 58 70 60T140 60V64H0Z" />
+      </>
+    ),
+    middle: <path className={styles.skySea} d="M0 59Q50 57 100 59T200 59V64H0Z" />,
+    right: (
+      <>
+        <circle className={styles.skySun} cx="28" cy="24" r="11" />
+        <path
+          className={styles.skyStone}
+          d="M14 59L19 48H55L60 59ZM71 59L74 28H80L83 59ZM71 28H83V26H71Z"
+        />
+        <path
+          className={styles.skyCity}
+          d="M22 48V40H52V48ZM18 40L25 35H49L56 40ZM27 35V28H47V35ZM24 28L31 23H43L50 28Z"
+        />
+        <path className={styles.skyTorii} d="M72 21L77 16L82 21Z" />
+        <path
+          className={styles.skyWindow}
+          d="M27 42H31V45H27ZM35 42H39V45H35ZM43 42H47V45H43ZM33 30H41V33H33ZM74 21H80V26H74Z"
+        />
+        <path className={styles.skySea} d="M0 59Q24 57 48 59T96 59V64H0Z" />
+      </>
+    ),
+  },
   // Yokohama: bianglala Cosmo Clock dan Gudang Bata Merah di kiri, Jembatan Bay Bridge di tengah, Landmark Tower dan hotel layar di kanan.
   yokohama: {
     left: (

@@ -11,7 +11,7 @@ import core
 from n2.kegiatan_yokohama import YokohamaKamus
 from n3.kegiatan_osaka import chat, story
 
-FIRST = 193
+FIRST = 217
 ACTIVITY_STAGES = [2, 3, 5, 6, 8, 9, 11, 12]
 # Tahap lama 66..73 (kartu kota Tokyo, n2/kota9.py) dipetakan berurutan ke tahap peta Paw yang punya kegiatan.
 LETTER_STAGE = {66 + i: k for i, k in enumerate(ACTIVITY_STAGES)}

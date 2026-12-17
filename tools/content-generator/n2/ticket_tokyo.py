@@ -1,15 +1,15 @@
-"""Tes tiket Kota 8 Yokohama -> Kota 9 Tokyo (`tiket-tokyo`), bentuknya sama dengan n2/ticket_yokohama.py.
+"""Tes tiket Kota 9 Yokohama -> Kota 10 Tokyo (`tiket-tokyo`), bentuknya sama dengan n2/ticket_yokohama.py.
 
-20 soal tanpa bantuan dari materi Yokohama (Paw 169–192): 16 soal situasi `L04`, 2 isian `L09`, dan 2 ketik `L07`.
+20 soal tanpa bantuan dari materi Yokohama (Paw 193–216): 16 soal situasi `L04`, 2 isian `L09`, dan 2 ketik `L07`.
 Tema: hari terakhir di Yokohama sebelum pindah ke Tokyo. Tag butirnya dihitung dari kalimat jawaban lewat kamus Paw
-Yokohama, jadi hanya kata, pola, dan kanji yang sudah diajarkan sampai Paw 192 yang boleh muncul.
+Yokohama, jadi hanya kata, pola, dan kanji yang sudah diajarkan sampai Paw 216 yang boleh muncul.
 """
 from n4.common import text
 from n3.ticket_osaka import build_ticket
 
 TICKET_ID = 'tiket-tokyo'
 TICKET_PASS_SCORE = 0.85
-LIMIT = 192
+LIMIT = 216
 
 S1, S2, S3 = '1. Pelabuhan & Pecinan', '2. Bata Merah & Bisnis', '3. Proyek & Taman'
 S4, S5, S6 = '4. Badai & Sejarah', '5. Rapat & Jalur Teluk', '6. Berita & Pamit ke Tokyo'

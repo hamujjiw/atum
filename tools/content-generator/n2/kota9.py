@@ -1,5 +1,5 @@
-# Kota 9 (Tokyo, N2): kerangka kota dan delapan tahap lama (id tahap 66 sampai 73) untuk kartu kota dan surat;
-# materinya 24 Paw (193–216) di n2/tokyo24.py, petanya 12 tahap Paw seperti kota N3 dan Yokohama.
+# Kota 10 (Tokyo, N2): kerangka kota dan delapan tahap lama (id tahap 66 sampai 73) untuk kartu kota dan surat;
+# materinya 24 Paw (217–240) di n2/tokyo24.py, petanya 12 tahap Paw seperti kota N3, Shizuoka, dan Yokohama.
 from core import *
 
 city('tokyo', 'Tokyo', '東京', 'とうきょう',
@@ -32,7 +32,7 @@ STAGES_TOKYO = [
 for sid, title, english_title, summary, english_summary, badge in STAGES_TOKYO:
     stage(sid, title, english_title, summary, english_summary, badge)
 
-# Papan kota Tokyo: hanya kanji yang sudah diajarkan sampai Paw 216.
+# Papan kota Tokyo: hanya kanji yang sudah diajarkan sampai Paw 240.
 sign('東京駅', 'とうきょうえき', 'Stasiun Tokyo', 'Tokyo Station', 'stasiun')
 sign('立入禁止', 'たちいりきんし', 'dilarang masuk', 'no entry', 'jalan')
 sign('都庁', 'とちょう', 'Balai Kota Tokyo', 'Tokyo Metropolitan Government', 'jalan')

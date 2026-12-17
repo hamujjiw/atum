@@ -157,16 +157,21 @@ const OSAKA_PACK = 400
 const KYOTO_PACK = 500
 // Nagoya (Paw 145–168) juga: paket sendiri per tahap peta (601–612) dan paket tiket 600.
 const NAGOYA_PACK = 600
-// Yokohama (Paw 169–192, N2): paket per tahap peta (701–712) dan paket tiket 700.
+// Shizuoka (Paw 169–192, N2): paket per tahap peta (651–662) dan paket tiket 650.
+const SHIZUOKA_PACK = 650
+// Yokohama (Paw 193–216, N2): paket per tahap peta (701–712) dan paket tiket 700.
 const YOKOHAMA_PACK = 700
-// Tokyo (Paw 193–216, N2): paket per tahap peta (801–812) dan paket tiket 800.
+// Tokyo (Paw 217–240, N2): paket per tahap peta (801–812) dan paket tiket 800.
 const TOKYO_PACK = 800
 const pawCityAndPack = (pawNum) => {
+  if (pawNum >= 217 && pawNum <= 240) {
+    return { city: 'tokyo', pack: TOKYO_PACK + Math.ceil((pawNum - 216) / 2), extended: true }
+  }
   if (pawNum >= 193 && pawNum <= 216) {
-    return { city: 'tokyo', pack: TOKYO_PACK + Math.ceil((pawNum - 192) / 2), extended: true }
+    return { city: 'yokohama', pack: YOKOHAMA_PACK + Math.ceil((pawNum - 192) / 2), extended: true }
   }
   if (pawNum >= 169 && pawNum <= 192) {
-    return { city: 'yokohama', pack: YOKOHAMA_PACK + Math.ceil((pawNum - 168) / 2), extended: true }
+    return { city: 'shizuoka', pack: SHIZUOKA_PACK + Math.ceil((pawNum - 168) / 2), extended: true }
   }
   if (pawNum >= 145 && pawNum <= 168) {
     return { city: 'nagoya', pack: NAGOYA_PACK + Math.ceil((pawNum - 144) / 2), extended: true }
@@ -243,6 +248,7 @@ for (const file of readdirSync('content')
 walk(read('content/tiket-osaka.json'), undefined, OSAKA_PACK, false, 'osaka')
 walk(read('content/tiket-kyoto.json'), undefined, KYOTO_PACK, false, 'kyoto')
 walk(read('content/tiket-nagoya.json'), undefined, NAGOYA_PACK, false, 'nagoya')
+walk(read('content/tiket-shizuoka.json'), undefined, SHIZUOKA_PACK, false, 'shizuoka')
 walk(read('content/tiket-yokohama.json'), undefined, YOKOHAMA_PACK, false, 'yokohama')
 walk(read('content/tiket-tokyo.json'), undefined, TOKYO_PACK, false, 'tokyo')
 // Paw 01: kalimat peran disusun dari topik, pola, dan predikat.
@@ -307,9 +313,14 @@ for (const story of read('content/stories.json').stories) {
 const stageLastUnit = new Map(course.stages.map((stage) => [stage.id, stage.units.at(-1)?.id]))
 for (const letter of read('content/letters.json').letters) {
   // Surat kota N3 dan N2 tidak punya unit lama: paketnya Paw terakhir tahap peta pemicunya.
-  const pawFirst = { osaka: 97, kyoto: 121, nagoya: 145, yokohama: 169, tokyo: 193 }[
-    cityByStage.get(letter.stage)
-  ]
+  const pawFirst = {
+    osaka: 97,
+    kyoto: 121,
+    nagoya: 145,
+    shizuoka: 169,
+    yokohama: 193,
+    tokyo: 217,
+  }[cityByStage.get(letter.stage)]
   const { pack, city } =
     pawFirst && letter.pawStage
       ? activityVoice(`paw-${pawFirst - 1 + 2 * letter.pawStage}`)

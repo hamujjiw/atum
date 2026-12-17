@@ -1,5 +1,5 @@
-"""Obrolan, cerita, surat, dan tiket Yokohama yang langsung tersambung ke tahap Paw, sama seperti Osaka, Kyoto, dan Nagoya.
-Pemeriksaannya memakai kamus Paw di n3/kegiatan_osaka.py (mewarisi NagoyaKamus): tiap kalimat hanya boleh memuat kata,
+"""Obrolan, cerita, surat, dan tiket Yokohama yang langsung tersambung ke tahap Paw, sama seperti kota N3 dan Shizuoka.
+Pemeriksaannya memakai kamus Paw di n3/kegiatan_osaka.py (mewarisi ShizuokaKamus): tiap kalimat hanya boleh memuat kata,
 pola, dan kanji yang sudah diajarkan sampai Paw pemicunya.
 
 Ritme per tahap peta Paw sama dengan Nagoya: obrolan setelah Paw pertama tahap, cerita setelah Paw kedua, surat setelah
@@ -8,10 +8,10 @@ tahapnya selesai.
 from contextlib import contextmanager
 
 import core
-from n3.kegiatan_nagoya import NagoyaKamus
+from n2.kegiatan_shizuoka import ShizuokaKamus
 from n3.kegiatan_osaka import chat, story
 
-FIRST = 169
+FIRST = 193
 ACTIVITY_STAGES = [2, 3, 5, 6, 8, 9, 11, 12]
 # Tahap lama 58..65 (kartu kota Yokohama, n2/kota8.py) dipetakan berurutan ke tahap peta Paw yang punya kegiatan.
 LETTER_STAGE = {58 + i: k for i, k in enumerate(ACTIVITY_STAGES)}
@@ -80,7 +80,7 @@ READINGS = [
 ]
 
 
-class YokohamaKamus(NagoyaKamus):
+class YokohamaKamus(ShizuokaKamus):
     @contextmanager
     def active(self):
         added = []

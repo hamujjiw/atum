@@ -14,7 +14,10 @@ PROPER = {'Osaka', 'Tokyo', 'Kobe', 'Umeda', 'Kuromon', 'Tsutenkaku', 'Shinsekai
           'Arashiyama', 'Sungai', 'Gion', 'Fushimi', 'Uji', 'Nishiki', 'November', 'I', "I'm", "I'll", "I've", "I'd",
           'Yokohama', 'Minato', 'Chukagai', 'Pecinan', 'Yamashita', 'Shinjuku', 'Shibuya', 'Asakusa', 'Akihabara',
           'Marunouchi', 'Ueno', 'Ginza', 'Edo', 'Taman', 'Gudang', 'Balai', 'Nagoya', 'Aichi',
-          'Osu', 'Dragons', 'Inuyama', 'Atsuta', 'Sakae', 'Meieki'}
+          'Osu', 'Dragons', 'Inuyama', 'Atsuta', 'Sakae', 'Meieki',
+          'Shizuoka', 'Fuji', 'Suruga', 'Izu', 'Hamamatsu', 'Shimizu', 'Miho', 'Atami', 'Numazu', 'Sunpu',
+          'Shiraito', 'Oi', 'Oigawa', 'Hamana', 'Tokugawa', 'Gunung', 'Kastil', 'Teluk', 'Danau', 'Air',
+          'Semenanjung', 'Pelabuhan', 'Onsen'}
 
 
 def _prompt(sentence):

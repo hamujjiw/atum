@@ -24,11 +24,11 @@ const level = (page: Page, name: string) =>
 test('isi tab Kata: kata kartu Paw, tiap kata sekali, dengan id SRS yang sama dengan peta', () => {
   const ids = pawWordSections.flatMap((section) => section.words.map((word) => word.id))
   expect(new Set(ids).size).toBe(ids.length)
-  // Paw 1 sampai 96 (N5+N4) urut sesuai peta; Paw N3 dan N2 (97 sampai 216) ikut tercatat.
+  // Paw 1 sampai 96 (N5+N4) urut sesuai peta; Paw N3 dan N2 (97 sampai 240) ikut tercatat.
   const numbers = pawWordSections.map((section) => section.number)
   expect(numbers.slice(0, 96)).toEqual(Array.from({ length: 96 }, (_, index) => index + 1))
   expect([...numbers].sort((a, b) => a - b)).toEqual(
-    Array.from({ length: 216 }, (_, index) => index + 1),
+    Array.from({ length: 240 }, (_, index) => index + 1),
   )
   for (const section of pawWordSections)
     for (const word of section.words) expect(word.id).toBe(coursePawWordId(word.key))
