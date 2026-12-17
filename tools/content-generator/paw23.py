@@ -180,12 +180,12 @@ PAW23 = P.build([
     step('four', 'Minta tolong di Stasiun Hiroshima', 'Asking for help at Hiroshima Station', [], [
         understand('mix-listen', 'listen', [SHOW_TICKET], [TEACH_MAP], [WAIT_MOMENT]),
         understand('mix-read', 'read', [ASK_INFO], [CALL_TAXI], [TAKE_BREAK]),
-        P.write('show-transfer', 'te-kudasai', '{ticket}を{show-te}ください',
-                'Bilang tolong perlihatkan tiketnya.', 'Say please show your ticket.'),
-        P.write('turnoff-transfer', 'te-kudasai', '{tv}を{turn-off-te}ください',
-                'Bilang tolong matikan TV-nya.', 'Say please turn off the TV.'),
         P.write('call-transfer', 'te-kudasai', '{taxi}を{call-te}ください',
                 'Bilang tolong panggilkan taksi.', 'Say please call a taxi.'),
+        P.write('turnoff-transfer', 'te-kudasai', '{tv}を{turn-off-te}ください',
+                'Bilang tolong matikan TV-nya.', 'Say please turn off the TV.'),
+        P.write('show-transfer', 'te-kudasai', '{ticket}を{show-te}ください',
+                'Bilang tolong perlihatkan tiketnya.', 'Say please show your ticket.'),
     ]),
     step('palm', 'Minta tolong dengan sopan', 'Make polite requests', [], [
         P.write('palm-open', 'te-kudasai', '{window}を{open-te}ください',

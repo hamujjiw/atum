@@ -8,7 +8,7 @@ dict(id='surat-sd1', limit='paw-244', stage=82, after='Sendai tahap peta 2', sen
  paras=[
   ('こんにちは。アトムです。げんきですか。', 'Halo. Saya Atum. Apakah kamu sehat?', 'Hello. It is Atum. How are you?'),
   ('クロさんは、仙台に着いたそうですね。青葉というものは人の心をおだやかにします。', 'Katanya Kuro sudah sampai di Sendai, ya. Daun muda hijau itu membuat hati terasa tenang.', 'I hear you arrived in Sendai, Kuro. Fresh green leaves make the heart feel calm.'),
-  ('仙台といえども、冬の朝は寒いですね。みやぎでは、昔ながらにみそを作り続けているそうです。', 'Walau di Sendai, pagi musim dingin tetap dingin, ya. Katanya di Miyagi, miso terus dibuat dengan cara lama.', 'Even in Sendai, winter mornings feel cold. I hear Miyagi keeps making miso in the traditional way.'),
+  ('春といえども、仙台の朝は寒いですね。みやぎでは、昔ながらにみそを作り続けているそうです。', 'Walau sudah musim semi, pagi di Sendai tetap dingin, ya. Katanya di Miyagi, miso terus dibuat dengan cara lama.', 'Even in spring, Sendai mornings feel cold. I hear Miyagi keeps making miso in the traditional way.'),
   ('牛たんは仙台の有名な食べ物といってもいいです。また、いっしょにずんだも食べましょう。', 'Gyutan boleh dibilang makanan terkenal di Sendai. Lain kali, ayo makan zunda juga bersama.', 'You could say gyutan is a famed Sendai dish. Let us eat zunda together next time too.'),
  ],
  sign='アトムより', new=[],
@@ -35,7 +35,7 @@ dict(id='surat-sd3', limit='paw-250', stage=84, after='Sendai tahap peta 5', sen
  title=('Musim Tohoku dan Kastil Aoba', 'Tohoku Seasons and Aoba Castle'),
  paras=[
   ('こんにちは。エースです。げんきですか。', 'Halo. Saya Ace. Apakah kamu sehat?', 'Hello. It is Ace. How are you?'),
-  ('雨がやんだかないかのうちに、空に虹が出たそうですね。窓をあけたかないかのうちに、霜が見えました。', 'Katanya baru saja hujan berhenti, pelangi langsung muncul di langit, ya. Baru saja saya membuka jendela, embun beku langsung terlihat.', 'I hear a rainbow appeared the moment the rain stopped. Hardly had I opened the window when frost showed.'),
+  ('雨がやんだかやまないかのうちに、空に虹が出たそうですね。窓をあけたかあけないかのうちに、霜が見えました。', 'Katanya baru saja hujan berhenti, pelangi langsung muncul di langit, ya. Baru saja saya membuka jendela, embun beku langsung terlihat.', 'I hear a rainbow appeared the moment the rain stopped. Hardly had I opened the window when frost showed.'),
   ('だての歴史をはいけいに、仙台の文化が有名になりました。青葉山をはいけいに、まさむねの写真をとりましたか。', 'Berlatar sejarah klan Date, budaya Sendai menjadi terkenal. Apakah kamu memotret Masamune berlatar Gunung Aoba?', 'Against Date history, Sendai culture became famous. Did you take a photo of Masamune with Mt. Aoba behind?'),
   ('祭りの開催にさきんじて、かぶととよろいが見られます。歴史のじじつにそくして、刀の展示を見に行きましょう。', 'Sebelum festival digelar, helm dan zirah sudah bisa dilihat. Ayo kita lihat pameran pedang yang berdasar fakta sejarah.', 'Ahead of the festival, the helmet and armor can already be seen. Let us visit the sword exhibit based on historic facts.'),
  ],

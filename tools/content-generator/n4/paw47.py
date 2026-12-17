@@ -33,7 +33,7 @@ def _build():
         # --- Bentuk pasif (ukemi) untuk templat kalimat ---
         form('homeraremashita', 'ほめられました', 'dipuji', 'was praised', '褒められました'),
         form('okoraremashita', 'おこられました', 'dimarahi', 'was scolded', '怒られました'),
-        form('shikararemashita', 'しかられました', 'ditegur', 'was scolded', '叱られました'),
+        form('shikararemashita', 'しかられました', 'ditegur', 'was reprimanded', '叱られました'),
         form('sasowaremashita', 'さそわれました', 'diajak', 'was invited', '誘われました'),
         form('tanomaremashita', 'たのまれました', 'dimintai tolong', 'was asked a favor', '頼まれました'),
         form('warawaremashita', 'わらわれました', 'ditertawakan', 'was laughed at', '笑われました'),

@@ -22,7 +22,7 @@ def _build():
         n4_word('korakuen', 'こうらくえん', 'Taman Korakuen', 'Korakuen Garden', '後楽園'),
         # --- Kata bentukan untuk pola 〜んです / 〜んですか / 〜んですが ---
         form('suita', 'すいた', 'lapar (lampau)', 'got hungry', '空いた'),
-        form('kawaita', 'かわいた', 'haus (lampau)', 'got thirsty', '乾いた'),
+        form('kawaita', 'かわいた', 'haus (lampau)', 'got thirsty', '渇いた'),
         form('tsukareta', 'つかれた', 'lelah (lampau)', 'got tired', '疲れた'),
         form('nakushita', 'なくした', 'kehilangan (lampau)', 'lost', '無くした'),
         form('mayotta', 'まよった', 'tersesat (lampau)', 'got lost', '迷った'),

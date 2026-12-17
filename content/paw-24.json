@@ -843,13 +843,13 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["indonesia", "come-masu"],
+          "words": ["station", "come-masu"],
           "trains": "kara-kuru",
           "meaning": {
-            "id": "Saya datang dari Indonesia.",
-            "en": "I come from Indonesia."
+            "id": "Saya datang dari stasiun.",
+            "en": "I'm coming from the station."
           },
-          "before": "インドネシア",
+          "before": "駅",
           "after": "来ます",
           "choices": ["から", "を", "が"],
           "answer": 0,
@@ -1332,7 +1332,7 @@
           "kind": "write",
           "target": "deshita",
           "prompt": {
-            "id": "Bilang musim dinginnya dingin.",
+            "id": "Bilang waktu itu adalah musim dingin yang dingin.",
             "en": "Say it was a cold winter."
           },
           "accept": ["^(?:さむい|寒い)(?:ふゆ|冬)でした$"],
@@ -1561,7 +1561,7 @@
           "words": ["hot-weather", "summer"],
           "trains": "deshita",
           "meaning": {
-            "id": "Musim panasnya panas.",
+            "id": "Waktu itu musim panas yang panas.",
             "en": "It was a hot summer."
           },
           "tokens": ["暑い", "夏", "でした"],
@@ -1731,7 +1731,7 @@
           "words": ["breakfast", "eat-masendeshita"],
           "trains": "masendeshita",
           "meaning": {
-            "id": "Saya tidak sarapan.",
+            "id": "Tadi saya tidak sarapan.",
             "en": "I didn't have breakfast."
           },
           "tokens": ["朝ご飯", "を", "食べませんでした"],
@@ -1785,8 +1785,8 @@
               "en": "I came from the airport."
             },
             {
-              "id": "Saya datang dari luar negeri.",
-              "en": "I came from abroad."
+              "id": "Saya berasal dari Indonesia.",
+              "en": "I came from Indonesia."
             }
           ],
           "answer": 0,
@@ -1798,7 +1798,7 @@
           "words": ["cold-weather", "winter"],
           "trains": "deshita",
           "meaning": {
-            "id": "Musim dinginnya dingin.",
+            "id": "Waktu itu musim dingin yang dingin.",
             "en": "It was a cold winter."
           },
           "tokens": ["寒い", "冬", "でした"],
@@ -1898,7 +1898,7 @@
           "words": ["indonesia", "come-mashita"],
           "trains": "kara-kimashita",
           "meaning": {
-            "id": "Saya datang dari Indonesia.",
+            "id": "Saya berasal dari Indonesia.",
             "en": "I came from Indonesia."
           },
           "tokens": ["インドネシア", "から", "来ました"],
@@ -2213,7 +2213,7 @@
           "kind": "write",
           "target": "deshita",
           "prompt": {
-            "id": "Bilang perjalanannya menyenangkan.",
+            "id": "Bilang waktu itu adalah perjalanan yang menyenangkan.",
             "en": "Say it was a fun trip."
           },
           "accept": ["^(?:たのしい|楽しい)(?:りょこう|旅行)でした$"],
@@ -2225,7 +2225,7 @@
           "kind": "write",
           "target": "janakatta",
           "prompt": {
-            "id": "Bilang filmnya tidak membosankan.",
+            "id": "Bilang waktu itu bukan film yang membosankan.",
             "en": "Say it wasn't a boring movie."
           },
           "accept": [
@@ -2334,7 +2334,7 @@
           "words": ["fun-a", "travel"],
           "trains": "deshita",
           "meaning": {
-            "id": "Perjalanannya menyenangkan.",
+            "id": "Waktu itu perjalanan yang menyenangkan.",
             "en": "It was a fun trip."
           },
           "tokens": ["楽しい", "旅行", "でした"],
@@ -2469,17 +2469,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yesterday", "tenki", "rain"],
+          "words": ["fun-a", "travel"],
           "trains": "deshita",
-          "jp": "きのうの天気は雨でした",
+          "jp": "楽しい旅行でした",
           "meaning": {
-            "id": "Cuaca kemarin hujan.",
-            "en": "Yesterday's weather was rain."
+            "id": "Waktu itu perjalanan yang menyenangkan.",
+            "en": "It was a fun trip."
           },
           "decoys": [
             {
-              "id": "mendung",
-              "en": "cloudy"
+              "id": "salju",
+              "en": "snow"
             }
           ],
           "key": "three-360-l06j"
@@ -2523,24 +2523,24 @@
             "id": "Kamu datang dari mana?",
             "en": "Where did you come from?"
           },
-          "choices": ["どこから来ましたか", "空港から来ました", "外国から来ました"],
+          "choices": ["どこから来ましたか", "空港から来ました", "インドネシアから来ました"],
           "answer": 0,
           "key": "three-375-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hot-weather", "summer"],
+          "words": ["yesterday", "tenki", "rain"],
           "trains": "deshita",
-          "jp": "暑い夏でした",
+          "jp": "きのうの天気は雨でした",
           "meaning": {
-            "id": "Musim panasnya panas.",
-            "en": "It was a hot summer."
+            "id": "Cuaca kemarin hujan.",
+            "en": "Yesterday's weather was rain."
           },
           "decoys": [
             {
-              "id": "salju",
-              "en": "snow"
+              "id": "mendung",
+              "en": "cloudy"
             }
           ],
           "key": "three-362-l06j"
@@ -2550,7 +2550,7 @@
           "type": "L02",
           "words": ["eat-mashouka"],
           "trains": "mashouka",
-          "choiceTrains": ["mashouka", "masendeshita"],
+          "choiceTrains": ["to-ya", "mashou"],
           "jp": "なにを食べましょうか",
           "choices": [
             {
@@ -2558,12 +2558,12 @@
               "en": "What shall we eat?"
             },
             {
-              "id": "Kita bertemu jam berapa?",
-              "en": "What time shall we meet?"
+              "id": "Saya makan roti dan telur.",
+              "en": "I eat bread and eggs."
             },
             {
-              "id": "Saya tidak sarapan.",
-              "en": "I didn't have breakfast."
+              "id": "Ayo makan bersama.",
+              "en": "Let's eat together."
             }
           ],
           "answer": 0,
@@ -2633,8 +2633,8 @@
               "en": "I came from the airport."
             },
             {
-              "id": "Saya datang dari luar negeri.",
-              "en": "I came from abroad."
+              "id": "Saya berasal dari Indonesia.",
+              "en": "I came from Indonesia."
             }
           ],
           "answer": 0,
@@ -2643,17 +2643,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["cold-weather", "winter"],
+          "words": ["hot-weather", "summer"],
           "trains": "deshita",
-          "jp": "寒い冬でした",
+          "jp": "暑い夏でした",
           "meaning": {
-            "id": "Musim dinginnya dingin.",
-            "en": "It was a cold winter."
+            "id": "Waktu itu musim panas yang panas.",
+            "en": "It was a hot summer."
           },
           "decoys": [
             {
-              "id": "menarik",
-              "en": "interesting"
+              "id": "salju",
+              "en": "snow"
             }
           ],
           "key": "three-401-l06j"
@@ -2710,17 +2710,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["airport", "come-mashita"],
-          "trains": "kara-kimashita",
-          "jp": "空港から来ました",
+          "words": ["cold-weather", "winter"],
+          "trains": "deshita",
+          "jp": "寒い冬でした",
           "meaning": {
-            "id": "Saya datang dari bandara.",
-            "en": "I came from the airport."
+            "id": "Waktu itu musim dingin yang dingin.",
+            "en": "It was a cold winter."
           },
           "decoys": [
             {
-              "id": "menyenangkan",
-              "en": "fun"
+              "id": "menarik",
+              "en": "interesting"
             }
           ],
           "key": "three-403-l06j"
@@ -2920,13 +2920,17 @@
             "en": "Say you weren't a student last year."
           },
           "accept": [
-            "^(?:きょねん|去年)は(?:がくせい|大学生|学生)じゃなかったです$",
-            "^(?:きょねん|去年)は(?:がくせい|大学生|学生)ではなかったです$",
-            "^(?:きょねん|去年)は(?:がくせい|大学生|学生)じゃありませんでした$",
-            "^(?:きょねん|去年)は(?:がくせい|大学生|学生)ではありませんでした$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:きょねん|去年)は(?:だいがくせい|がくせい|大学生|学生)じゃなかったです$",
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:きょねん|去年)は(?:だいがくせい|がくせい|大学生|学生)ではなかったです$",
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:きょねん|去年)は(?:だいがくせい|がくせい|大学生|学生)じゃありませんでした$",
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:きょねん|去年)は(?:だいがくせい|がくせい|大学生|学生)ではありませんでした$",
+            "^(?:きょねん|去年)(?:は)?(?:わたし|ぼく|僕|私)は(?:だいがくせい|がくせい|大学生|学生)じゃなかったです$",
+            "^(?:きょねん|去年)(?:は)?(?:わたし|ぼく|僕|私)は(?:だいがくせい|がくせい|大学生|学生)ではなかったです$",
+            "^(?:きょねん|去年)(?:は)?(?:わたし|ぼく|僕|私)は(?:だいがくせい|がくせい|大学生|学生)じゃありませんでした$",
+            "^(?:きょねん|去年)(?:は)?(?:わたし|ぼく|僕|私)は(?:だいがくせい|がくせい|大学生|学生)ではありませんでした$"
           ],
           "example": "きょねんは学生じゃなかったです",
-          "words": ["last-year", "student"]
+          "words": ["self", "last-year", "student"]
         },
         {
           "key": "ask-transfer",
@@ -3424,7 +3428,7 @@
             "id": "Dengan teman.",
             "en": "With a friend."
           },
-          "choices": ["友だちと行きます", "ひこうきでにほんに行きます", "友だちと公園に行きます"],
+          "choices": ["友だちと行きます", "ひこうきで日本に行きます", "友だちと公園に行きます"],
           "answer": 0,
           "key": "palm-522-l04"
         },
@@ -3433,7 +3437,7 @@
           "type": "L03",
           "words": ["eat-mashouka"],
           "trains": "mashouka",
-          "choiceTrains": ["mashouka", "masendeshita"],
+          "choiceTrains": ["mashou", "to"],
           "jp": "なにを食べましょうか",
           "choices": [
             {
@@ -3441,12 +3445,12 @@
               "en": "What shall we eat?"
             },
             {
-              "id": "Bagaimana kalau bertemu di stasiun?",
-              "en": "Shall we meet at the station?"
+              "id": "Ayo makan bersama.",
+              "en": "Let's eat together."
             },
             {
-              "id": "Saya tidak sarapan.",
-              "en": "I didn't have breakfast."
+              "id": "Saya makan dengan keluarga.",
+              "en": "I eat with my family."
             }
           ],
           "answer": 0,
@@ -3597,7 +3601,7 @@
           "kind": "write",
           "target": "deshita",
           "prompt": {
-            "id": "Bilang filmnya menarik.",
+            "id": "Bilang waktu itu adalah film yang menarik.",
             "en": "Say it was an interesting movie."
           },
           "accept": ["^(?:おもしろい|面白い)(?:えいが|映画)でした$"],

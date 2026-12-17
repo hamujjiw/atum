@@ -236,7 +236,7 @@ STORIES = [
             ('Kapan pekerjaan di Yokohama berakhir?', 'When does work in Yokohama finish?',
              ('Dengan jamuan hari ini', "With today's banquet"),
              [('Bulan depan', 'Next month'), ('Tahun depan', 'Next year')]),
-            ('Ke kota mana perjalanan dilanjutkan?', 'Which city does the journey continue to?',
+            ('Ke kota mana perjalanan dilanjutkan?', 'Which city does the trip continue to?',
              ('Tokyo', 'Tokyo'),
              [('Nagoya', 'Nagoya'), ('Kyoto', 'Kyoto')]),
         ],

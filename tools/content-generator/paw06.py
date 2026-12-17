@@ -65,7 +65,7 @@ EAT_EGG = L('{egg}を{eat-masu}', 'Saya makan telur.', 'I eat an egg.', 'object'
 
 ASK_CURRY = L('{curry}を{eat-masu}か', 'Apakah kamu makan kari?', 'Do you eat curry?', 'ask')
 ASK_RAMEN = L('{ramen}を{eat-masu}か', 'Apakah kamu makan ramen?', 'Do you eat ramen?', 'ask')
-YES_EAT = L('{yes}、{eat-masu}', 'Ya, saya makan.', 'Yes, I do.', 'masu')
+YES_EAT = L('{yes}、{eat-masu}', 'Ya, saya makan.', 'Yes, I eat it.', 'masu')
 YES_DRINK = L('{yes}、{drink-masu}', 'Ya, saya minum.', 'Yes, I drink it.', 'masu')
 ASK_BENTO = L('{bento}を{eat-masu}か', 'Apakah kamu makan bekal?', 'Do you eat a boxed lunch?', 'ask')
 EAT_BENTO = L('{bento}を{eat-masu}', 'Saya makan bekal.', 'I eat a boxed lunch.', 'object')
@@ -86,7 +86,7 @@ ASK = '[{you}は]{%s}を{%s}か'
 
 PAW06 = P.build([
     step('one', 'Makan dan minum', 'Eat and drink', [
-        {'words': GROUPS['verbs']},
+        {'words': list(GROUPS['verbs'])},
         P.pattern('masu', 'たべる jadi たべます, のむ jadi のみます.',
                   'たべる becomes たべます, のむ becomes のみます.', I_EAT, I_DRINK),
     ], [

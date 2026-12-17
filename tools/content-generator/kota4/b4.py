@@ -153,8 +153,8 @@ lesson(
 
 @exam_extra
 def _r_yakei(s):
-    reply(s, 'Di puncak Rokko malam hari, jawab soal pemandangannya:',
-          'At the top of Rokko at night, your friend asks if the view is nice. You answer:', YAKEI_MINI, YAKEI_HODO,
+    scene(s, 'Di puncak Rokko malam hari, jawab soal pemandangannya:',
+          'At the top of Rokko at night, your friend asks if the view is nice. You answer:', YAKEI_HODO,
           [KURABEMASHITA, KUUKI_IREKAERU])
 
 
@@ -332,8 +332,8 @@ lesson(
 
 @exam_extra
 def _r_youyaku(s):
-    reply(s, 'Teman tanya apakah buku pinjaman sudah selesai dibaca:',
-          'Your friend asks if you finished the book you borrowed. You answer:', YOMI_HAJIME, YOUYAKU_YOMI,
+    scene(s, 'Teman tanya apakah buku pinjaman sudah selesai dibaca:',
+          'Your friend asks if you finished the book you borrowed. You answer:', YOUYAKU_YOMI,
           [HITO_FUETA, SORA_KIREI])
 
 

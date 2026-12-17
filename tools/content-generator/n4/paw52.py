@@ -24,7 +24,7 @@ def _build():
         n4_word('osewaninarimashita', 'おせわになりました', 'terima kasih atas bantuan Anda selama ini', 'thank you for everything you have done for me', 'お世話になりました'),
         n4_word('ogenkide', 'おげんきで', 'jaga kesehatan, semoga sehat selalu', 'take care, stay well', 'お元気で'),
         n4_word('mataaimashou', 'またあいましょう', 'sampai jumpa lagi', 'let us meet again', 'また会いましょう'),
-        n4_word('kobe', 'こうべ', 'Kobe (Kota 4 tujuan berikutnya)', 'Kobe', '神戸'),
+        n4_word('kobe', 'こうべ', 'Kobe', 'Kobe', '神戸'),
         n4_word('choushi', 'ちょうし', 'kondisi, keadaan', 'condition, state', '調子'),
         n4_word('choudo', 'ちょうど', 'pas, tepat sekali', 'just, exactly'),
         n4_word('sakki', 'さっき', 'tadi, barusan', 'a moment ago, just now'),
@@ -95,7 +95,7 @@ def _build():
     CHOUDO_TSUITA = L('{choudo}{platform}に{tsuita}{tokoro}です',
                       'Saya pas baru saja tiba di peron.',
                       'I have just arrived at the platform.', 'tokoro')
-    NIZUKURI_TOKORO = L('{now-t}、{hikkoshi}の{nizukurishiteiru}{tokoro}です',
+    NIZUKURI_TOKORO = L('{now-t}、{hikkoshi}の{nizukuri}をしている{tokoro}です',
                         'Sekarang saya sedang di tengah-tengah berkemas untuk pindahan.',
                         'Right now I am in the middle of packing for the move.', 'tokoro')
     OWATTA_TOKORO = L('{sakki}{nizukuri}が{owatta}{tokoro}です',
@@ -118,7 +118,7 @@ def _build():
     HAJIMATTA_BAKARI = L('{okyakusama}との{kaiwa}は{hajimatta}{bakari}です',
                          'Obrolan dengan tamu baru saja dimulai.',
                          'The conversation with the guest just started.', 'ta-bakari')
-    KAI_TSUITA_BAKARI = L('{ticket-gate}を{tsuita}{bakari}の{friend}が{miokurimashita}',
+    KAI_TSUITA_BAKARI = L('{ticket-gate}に{tsuita}{bakari}の{friend}が{miokurimashita}',
                           'Teman yang baru saja tiba di gerbang tiket ikut mengantar keberangkatan.',
                           'My friend who just arrived at the ticket gate saw me off.', 'ta-bakari')
     MATSU_AIDANI = L('{platform}で{matteiru}{aida}に、{kibidango}を{buy-te}おきました',

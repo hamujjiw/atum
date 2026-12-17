@@ -302,8 +302,8 @@ def _r_nodo(s):
 
 @exam_extra
 def _s_muri(s):
-    scene(s, 'Temanmu demam tapi tetap mau kerja. Kamu menasihatinya.',
-          'Your friend has a fever but still wants to work. You advise them.', MURI_NAI_HOU,
+    scene(s, 'Temanmu demam tapi tetap mau kerja. Kamu menasihatinya agar jangan memaksakan diri.',
+          'Your friend has a fever but still wants to work. You advise them not to overdo it.', MURI_NAI_HOU,
           [KUSURI_HOU, BYOUIN_HOU])
 
 

@@ -16,7 +16,7 @@ def _build():
         n4_word('kaigan', 'かいがん', 'pantai', 'coast', '海岸'),
         n4_word('suiheisen', 'すいへいせん', 'garis cakrawala laut', 'horizon', '水平線'),
         n4_word('tooku', 'とおく', 'jauh di sana', 'far away', '遠く'),
-        form('mienai', 'みえない', 'tidak terlihat', 'cannot be seen'),
+        form('mienai', 'みえない', 'tidak terlihat', 'cannot be seen', '見えない'),
         form('dake-de', 'だけで', 'hanya dengan', 'just by'),
         n4_word('yakei', 'やけい', 'pemandangan malam', 'night view', '夜景'),
         n4_word('tozan', 'とざん', 'pendakian gunung', 'mountain climbing', '登山'),
@@ -24,11 +24,11 @@ def _build():
         n4_word('roopuuei', 'ロープウェイ', 'kereta gantung', 'ropeway'),
         n4_word('keeburukaa', 'ケーブルカー', 'kereta kabel', 'cable car'),
         form('bikkuri-shimashita', 'びっくりしました', 'kaget', 'was surprised'),
-        form('ookisa', 'おおきさ', 'besarnya', 'size'),
-        form('takasa', 'たかさ', 'tingginya', 'height'),
-        form('samusa', 'さむさ', 'dinginnya', 'coldness'),
-        form('hirosa', 'ひろさ', 'luasnya', 'width, vastness'),
-        form('utsukushisa', 'うつくしさ', 'indahnya', 'beauty'),
+        form('ookisa', 'おおきさ', 'besarnya', 'size', '大きさ'),
+        form('takasa', 'たかさ', 'tingginya', 'height', '高さ'),
+        form('samusa', 'さむさ', 'dinginnya', 'coldness', '寒さ'),
+        form('hirosa', 'ひろさ', 'luasnya', 'width, vastness', '広さ'),
+        form('utsukushisa', 'うつくしさ', 'indahnya', 'beauty', '美しさ'),
     ]
 
     p = N4Paw(

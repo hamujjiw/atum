@@ -23,7 +23,7 @@ WORDS = [
     form('say-mashita', 'いいました', 'telah berkata (sopan)', 'said (polite)', '言いました'),
     form('say-te-imasu', 'いっています', 'sedang berkata (sopan)', 'is saying (polite)', '言っています'),
     form('rain-not-fall', 'ふらない', 'tidak turun (hujan, biasa)', 'not fall (rain, plain)', '降らない'),
-    form('not-tasty-plain', 'おいしくない', 'tidak enak (biasa)', 'not tasty (plain)'),
+    form('not-tasty-plain', 'おいしくない', 'tidak enak (biasa)', 'not tasty (plain)', '美味しくない'),
     form('will-become-cold', 'さむくなる', 'akan menjadi dingin (biasa)', 'will get cold (plain)', '寒くなる'),
 ]
 
@@ -131,9 +131,9 @@ PAW35 = P.build([
     ], [
         understand('iu-listen', 'listen', [IU_FRIEND_TRIP], [IU_TEACHER_OFF], [IU_NEWS_RAIN]),
         understand('iu-read', 'read', [IU_FORECAST], [IU_ABROAD], [ASK_WHAT_CALLED]),
-        P.write('iu-news-guided', 'to-iu', '{mother}は{tomorrow}は{rain}{copula-da}と{say-mashita}',
+        P.write('iu-news-guided', 'to-iu', '{mother}は{tomorrow}[は]{rain}{copula-da}と{say-mashita}',
                 'Bilang ibumu mengatakan besok hujan.', 'Say your mother said it will rain tomorrow.'),
-        P.write('iu-friend-guided', 'to-iu', '{friend}は{kyoto}へ{go-v}と{say-mashita}',
+        P.write('iu-friend-guided', 'to-iu', [f'{{friend}}は{{kyoto}}{p}{{go-v}}と{{say-mashita}}' for p in ('へ', 'に')],
                 'Bilang temanmu mengatakan akan pergi ke Kyoto.', 'Say your friend said they are going to Kyoto.'),
         match('op-masu-words', GROUPS['op-masu']),
         match('op-extra-words', GROUPS['op-extra']),
@@ -158,7 +158,7 @@ PAW35 = P.build([
         P.write('om-transfer', 'to-omou', '{hiroshima}の{okonomiyaki}は{most}{delicious}と{think-masu}',
                 'Bilang menurutmu okonomiyaki Hiroshima paling enak.',
                 'Say you think Hiroshima okonomiyaki is the most delicious.'),
-        P.write('iu-transfer', 'to-iu', '{teacher}は{tomorrow}は{day-off}{copula-da}と{say-mashita}',
+        P.write('iu-transfer', 'to-iu', '{teacher}は{tomorrow}[は]{day-off}{copula-da}と{say-mashita}',
                 'Bilang guru mengatakan besok libur.', 'Say the teacher said tomorrow is a day off.'),
         P.write('ds-transfer', 'deshou-q', '{summer}の{hiroshima}は{hot-weather}{deshou}？',
                 'Pastikan: musim panas Hiroshima panas, kan?', 'Check: Hiroshima summers are hot, right?'),
@@ -175,7 +175,7 @@ PAW35 = P.build([
     step('review', 'Ingat lagi', 'Recall it', [], [
         P.write('review-om', 'to-omou', '{tomorrow}は{rain}が{fall-v}と{think-masu}',
                 'Bilang menurutmu besok turun hujan.', 'Say you think it will rain tomorrow.'),
-        P.write('review-iu', 'to-iu', '{mother}は{tomorrow}は{rain}{copula-da}と{say-mashita}',
+        P.write('review-iu', 'to-iu', '{mother}は{tomorrow}[は]{rain}{copula-da}と{say-mashita}',
                 'Bilang ibumu mengatakan besok hujan.', 'Say your mother said it will rain tomorrow.'),
         P.write('review-ds', 'deshou-q', '{tomorrow}も{cold-weather}{deshou}？',
                 'Pastikan: besok juga dingin, kan?', 'Check: it will be cold tomorrow too, right?'),

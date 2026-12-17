@@ -2,8 +2,11 @@ def text(id, en):
     return {'id': id, 'en': en}
 
 
-def word(key, jp, id, en):
-    return {'key': key, 'jp': jp, 'meaning': text(id, en)}
+def word(key, jp, id, en, *spellings):
+    entry = {'key': key, 'jp': jp, 'meaning': text(id, en)}
+    if spellings:
+        entry['spellings'] = list(spellings)
+    return entry
 
 
 def line(pattern, predicate, topic='self'):
@@ -53,16 +56,16 @@ PAW01 = {
     'id': 'paw-01',
     'words': [
         word('self', 'わたし', 'saya', 'I'),
-        word('student', 'がくせい', 'mahasiswa', 'college student'),
+        word('student', 'がくせい', 'mahasiswa', 'college student', '学生', '大学生', 'だいがくせい'),
         word('teacher', 'せんせい', 'guru', 'teacher'),
         word('you', 'あなた', 'kamu', 'you'),
         word('person', 'ひと', 'orang', 'person'),
         word('name', 'なまえ', 'nama', 'name'),
-        word('pupil', 'せいと', 'murid', 'pupil'),
-        word('exchange', 'りゅうがくせい', 'pelajar asing', 'foreign student'),
-        word('japanese', 'にほんじん', 'orang Jepang', 'Japanese person'),
-        word('indonesian', 'インドネシアじん', 'orang Indonesia', 'Indonesian person'),
-        word('japan', 'にほん', 'Jepang', 'Japan'),
+        word('pupil', 'せいと', 'murid', 'pupil', '生徒'),
+        word('exchange', 'りゅうがくせい', 'pelajar asing', 'foreign student', '留学生'),
+        word('japanese', 'にほんじん', 'orang Jepang', 'Japanese person', '日本人'),
+        word('indonesian', 'インドネシアじん', 'orang Indonesia', 'Indonesian person', 'インドネシア人'),
+        word('japan', 'にほん', 'Jepang', 'Japan', '日本', 'にっぽん'),
         word('indonesia', 'インドネシア', 'Indonesia', 'Indonesia'),
         word('country', 'くに', 'negara', 'country'),
         word('hello', 'こんにちは', 'halo', 'hello'),
@@ -115,7 +118,7 @@ PAW01 = {
         ]),
         step('two', 'Sangkal sebuah peran', 'Say what you aren’t', [
             {'pattern': 'deny',
-             'body': text('', ''),
+             'body': text('じゃないです = bukan', 'じゃないです = is not'),
              'examples': [NOT_TEACHER]},
         ], [
             understand('read-denial', 'read', [NOT_TEACHER], [[TEACHER], [NOT_STUDENT]], 1),

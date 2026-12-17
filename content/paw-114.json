@@ -220,7 +220,7 @@
             {
               "pattern": "totan",
               "words": ["outside", "deta", "rain", "furidashimashita"],
-              "jp": "外に出たとたん、雨がふりだしました",
+              "jp": "外に出たとたん、雨が降り出しました",
               "meaning": {
                 "id": "Begitu keluar, hujan turun.",
                 "en": "The moment I stepped out, it started to rain."
@@ -229,10 +229,10 @@
             {
               "pattern": "totan",
               "words": ["seki-seat", "suwatta", "sleep-mashita"],
-              "jp": "席に座ったとたん、ねました",
+              "jp": "席に座ったとたん、寝ました",
               "meaning": {
-                "id": "Begitu duduk, saya langsung tidur.",
-                "en": "The moment I sat down, I fell asleep."
+                "id": "Begitu duduk di kursi, saya langsung tidur.",
+                "en": "The moment I sat down in my seat, I fell asleep."
               }
             }
           ],
@@ -251,8 +251,10 @@
             "id": "Katakan: begitu keluar, hujan turun.",
             "en": "Say: the moment I stepped out, it started to rain."
           },
-          "accept": ["^(?:そと|外)に(?:でた|出た)とたん(?:あめ|雨)が(?:ふりだしました)$"],
-          "example": "外に出たとたん、雨がふりだしました",
+          "accept": [
+            "^(?:そと|外)に(?:でた|出た)とたん(?:あめ|雨)が(?:ふりだしました|降り出しました)$"
+          ],
+          "example": "外に出たとたん、雨が降り出しました",
           "words": ["outside", "deta", "rain", "furidashimashita"]
         },
         {
@@ -260,11 +262,14 @@
           "kind": "write",
           "target": "totan",
           "prompt": {
-            "id": "Katakan: begitu duduk, saya langsung tidur.",
-            "en": "Say: the moment I sat down, I fell asleep."
+            "id": "Katakan: begitu duduk di kursi, saya langsung tidur.",
+            "en": "Say: the moment I sat down in my seat, I fell asleep."
           },
-          "accept": ["^(?:せき|席)に(?:すわった|座った)とたん(?:ねました)$"],
-          "example": "席に座ったとたん、ねました",
+          "accept": [
+            "^(?:せき|席)に(?:すわった|座った)とたん(?:ねました|寝ました)$",
+            "^(?:すわった|座った)とたん(?:ねました|寝ました)$"
+          ],
+          "example": "席に座ったとたん、寝ました",
           "words": ["seki-seat", "suwatta", "sleep-mashita"]
         },
         {
@@ -276,9 +281,9 @@
             "en": "Say: the moment I opened the window, the wind came in."
           },
           "accept": [
-            "^(?:まど|窓)を(?:あけた)とたん(?:かぜ|風)が(?:はいってきました|入ってきました)$"
+            "^(?:まど|窓)を(?:あけた|開けた)とたん(?:かぜ|風)が(?:はいってきました|入ってきました)$"
           ],
-          "example": "窓をあけたとたん、風が入ってきました",
+          "example": "窓を開けたとたん、風が入ってきました",
           "words": ["window", "aketa", "wind", "haittekimashita"]
         },
         {
@@ -396,7 +401,7 @@
             "id": "Begitu keluar, hujan turun.",
             "en": "The moment I stepped out, it started to rain."
           },
-          "tokens": ["外", "に", "出た", "とたん、", "雨", "が", "ふりだしました"],
+          "tokens": ["外", "に", "出た", "とたん、", "雨", "が", "降り出しました"],
           "distractors": ["にぎわい"],
           "key": "one-02-l06"
         },
@@ -545,7 +550,7 @@
           "type": "L06",
           "words": ["outside", "deta", "rain", "furidashimashita"],
           "trains": "totan",
-          "jp": "外に出たとたん、雨がふりだしました",
+          "jp": "外に出たとたん、雨が降り出しました",
           "meaning": {
             "id": "Begitu keluar, hujan turun.",
             "en": "The moment I stepped out, it started to rain."
@@ -750,7 +755,7 @@
                 {
                   "pattern": "totan",
                   "words": ["outside", "deta", "rain", "furidashimashita"],
-                  "jp": "外に出たとたん、雨がふりだしました",
+                  "jp": "外に出たとたん、雨が降り出しました",
                   "meaning": {
                     "id": "Begitu keluar, hujan turun.",
                     "en": "The moment I stepped out, it started to rain."
@@ -759,10 +764,10 @@
                 {
                   "pattern": "totan",
                   "words": ["seki-seat", "suwatta", "sleep-mashita"],
-                  "jp": "席に座ったとたん、ねました",
+                  "jp": "席に座ったとたん、寝ました",
                   "meaning": {
-                    "id": "Begitu duduk, saya langsung tidur.",
-                    "en": "The moment I sat down, I fell asleep."
+                    "id": "Begitu duduk di kursi, saya langsung tidur.",
+                    "en": "The moment I sat down in my seat, I fell asleep."
                   }
                 }
               ],
@@ -885,7 +890,7 @@
           "target": "saichuu",
           "prompt": {
             "id": "Katakan: di tengah rapat, ada telepon masuk.",
-            "en": "Say: A call came in in the middle of the meeting."
+            "en": "Say: a call came in in the middle of the meeting."
           },
           "accept": [
             "^(?:かいぎ|会議)の(?:さいちゅう|最中)に(?:でんわ|電話)が(?:かかってきました)$"
@@ -913,8 +918,10 @@
             "id": "Katakan: di tengah pertandingan, hujan mulai turun.",
             "en": "Say: it started to rain in the middle of the game."
           },
-          "accept": ["^(?:しあい|試合)の(?:さいちゅう|最中)に(?:あめ|雨)が(?:ふりだしました)$"],
-          "example": "試合の最中に雨がふりだしました",
+          "accept": [
+            "^(?:しあい|試合)の(?:さいちゅう|最中)に(?:あめ|雨)が(?:ふりだしました|降り出しました)$"
+          ],
+          "example": "試合の最中に雨が降り出しました",
           "words": ["shiai", "saichuu", "rain", "furidashimashita"]
         },
         {
@@ -1677,9 +1684,9 @@
             "en": "Say: the moment I opened the window, the wind came in."
           },
           "accept": [
-            "^(?:まど|窓)を(?:あけた)とたん(?:かぜ|風)が(?:はいってきました|入ってきました)$"
+            "^(?:まど|窓)を(?:あけた|開けた)とたん(?:かぜ|風)が(?:はいってきました|入ってきました)$"
           ],
-          "example": "窓をあけたとたん、風が入ってきました",
+          "example": "窓を開けたとたん、風が入ってきました",
           "words": ["window", "aketa", "wind", "haittekimashita"]
         },
         {
@@ -1690,8 +1697,10 @@
             "id": "Katakan: di tengah pertandingan, hujan mulai turun.",
             "en": "Say: it started to rain in the middle of the game."
           },
-          "accept": ["^(?:しあい|試合)の(?:さいちゅう|最中)に(?:あめ|雨)が(?:ふりだしました)$"],
-          "example": "試合の最中に雨がふりだしました",
+          "accept": [
+            "^(?:しあい|試合)の(?:さいちゅう|最中)に(?:あめ|雨)が(?:ふりだしました|降り出しました)$"
+          ],
+          "example": "試合の最中に雨が降り出しました",
           "words": ["shiai", "saichuu", "rain", "furidashimashita"]
         },
         {
@@ -1920,9 +1929,9 @@
             "id": "Rencananya hari Sabtu saya mau ke Kaiyukan.",
             "en": "I was planning to go to Kaiyukan on Saturday."
           },
-          "tokens": ["土曜日", "に", "かいゆうかん", "へ", "行く", "つもりでした"],
-          "distractors": ["入ってきました"],
-          "alternatives": [["かいゆうかん", "へ", "土曜日", "に", "行く", "つもりでした"]],
+          "tokens": ["土曜日", "に", "海遊館", "へ", "行く", "つもりでした"],
+          "distractors": ["出た"],
+          "alternatives": [["海遊館", "へ", "土曜日", "に", "行く", "つもりでした"]],
           "key": "three-233-l06"
         },
         {
@@ -2054,9 +2063,9 @@
             "id": "Kerumunannya sampai depan tidak kelihatan.",
             "en": "The crowd was so thick I could not see ahead."
           },
-          "tokens": ["人込み", "で", "前", "が", "みえない", "くらいでした"],
-          "distractors": ["座った"],
-          "alternatives": [["前", "が", "人込み", "で", "みえない", "くらいでした"]],
+          "tokens": ["人込み", "で", "前", "が", "見えない", "くらいでした"],
+          "distractors": ["きゅうげき"],
+          "alternatives": [["前", "が", "人込み", "で", "見えない", "くらいでした"]],
           "key": "three-275-l06"
         },
         {
@@ -2193,8 +2202,10 @@
             "id": "Katakan: begitu keluar, hujan turun.",
             "en": "Say: the moment I stepped out, it started to rain."
           },
-          "accept": ["^(?:そと|外)に(?:でた|出た)とたん(?:あめ|雨)が(?:ふりだしました)$"],
-          "example": "外に出たとたん、雨がふりだしました",
+          "accept": [
+            "^(?:そと|外)に(?:でた|出た)とたん(?:あめ|雨)が(?:ふりだしました|降り出しました)$"
+          ],
+          "example": "外に出たとたん、雨が降り出しました",
           "words": ["outside", "deta", "rain", "furidashimashita"]
         },
         {
@@ -2203,7 +2214,7 @@
           "target": "saichuu",
           "prompt": {
             "id": "Katakan: di tengah rapat, ada telepon masuk.",
-            "en": "Say: A call came in in the middle of the meeting."
+            "en": "Say: a call came in in the middle of the meeting."
           },
           "accept": [
             "^(?:かいぎ|会議)の(?:さいちゅう|最中)に(?:でんわ|電話)が(?:かかってきました)$"
@@ -2216,11 +2227,14 @@
           "kind": "write",
           "target": "totan",
           "prompt": {
-            "id": "Katakan: begitu duduk, saya langsung tidur.",
-            "en": "Say: the moment I sat down, I fell asleep."
+            "id": "Katakan: begitu duduk di kursi, saya langsung tidur.",
+            "en": "Say: the moment I sat down in my seat, I fell asleep."
           },
-          "accept": ["^(?:せき|席)に(?:すわった|座った)とたん(?:ねました)$"],
-          "example": "席に座ったとたん、ねました",
+          "accept": [
+            "^(?:せき|席)に(?:すわった|座った)とたん(?:ねました|寝ました)$",
+            "^(?:すわった|座った)とたん(?:ねました|寝ました)$"
+          ],
+          "example": "席に座ったとたん、寝ました",
           "words": ["seki-seat", "suwatta", "sleep-mashita"]
         },
         {
@@ -2556,11 +2570,14 @@
           "kind": "write",
           "target": "totan",
           "prompt": {
-            "id": "Katakan: begitu duduk, saya langsung tidur.",
-            "en": "Say: the moment I sat down, I fell asleep."
+            "id": "Katakan: begitu duduk di kursi, saya langsung tidur.",
+            "en": "Say: the moment I sat down in my seat, I fell asleep."
           },
-          "accept": ["^(?:せき|席)に(?:すわった|座った)とたん(?:ねました)$"],
-          "example": "席に座ったとたん、ねました",
+          "accept": [
+            "^(?:せき|席)に(?:すわった|座った)とたん(?:ねました|寝ました)$",
+            "^(?:すわった|座った)とたん(?:ねました|寝ました)$"
+          ],
+          "example": "席に座ったとたん、寝ました",
           "words": ["seki-seat", "suwatta", "sleep-mashita"]
         },
         {
@@ -2583,8 +2600,10 @@
             "id": "Katakan: di tengah pertandingan, hujan mulai turun.",
             "en": "Say: it started to rain in the middle of the game."
           },
-          "accept": ["^(?:しあい|試合)の(?:さいちゅう|最中)に(?:あめ|雨)が(?:ふりだしました)$"],
-          "example": "試合の最中に雨がふりだしました",
+          "accept": [
+            "^(?:しあい|試合)の(?:さいちゅう|最中)に(?:あめ|雨)が(?:ふりだしました|降り出しました)$"
+          ],
+          "example": "試合の最中に雨が降り出しました",
           "words": ["shiai", "saichuu", "rain", "furidashimashita"]
         },
         {
@@ -2780,9 +2799,9 @@
             "en": "Say: the moment I opened the window, the wind came in."
           },
           "accept": [
-            "^(?:まど|窓)を(?:あけた)とたん(?:かぜ|風)が(?:はいってきました|入ってきました)$"
+            "^(?:まど|窓)を(?:あけた|開けた)とたん(?:かぜ|風)が(?:はいってきました|入ってきました)$"
           ],
-          "example": "窓をあけたとたん、風が入ってきました",
+          "example": "窓を開けたとたん、風が入ってきました",
           "words": ["window", "aketa", "wind", "haittekimashita"]
         },
         {
@@ -2793,8 +2812,10 @@
             "id": "Katakan: di tengah pertandingan, hujan mulai turun.",
             "en": "Say: it started to rain in the middle of the game."
           },
-          "accept": ["^(?:しあい|試合)の(?:さいちゅう|最中)に(?:あめ|雨)が(?:ふりだしました)$"],
-          "example": "試合の最中に雨がふりだしました",
+          "accept": [
+            "^(?:しあい|試合)の(?:さいちゅう|最中)に(?:あめ|雨)が(?:ふりだしました|降り出しました)$"
+          ],
+          "example": "試合の最中に雨が降り出しました",
           "words": ["shiai", "saichuu", "rain", "furidashimashita"]
         },
         {
@@ -2805,8 +2826,10 @@
             "id": "Katakan: begitu keluar, hujan turun.",
             "en": "Say: the moment I stepped out, it started to rain."
           },
-          "accept": ["^(?:そと|外)に(?:でた|出た)とたん(?:あめ|雨)が(?:ふりだしました)$"],
-          "example": "外に出たとたん、雨がふりだしました",
+          "accept": [
+            "^(?:そと|外)に(?:でた|出た)とたん(?:あめ|雨)が(?:ふりだしました|降り出しました)$"
+          ],
+          "example": "外に出たとたん、雨が降り出しました",
           "words": ["outside", "deta", "rain", "furidashimashita"]
         },
         {
@@ -2815,7 +2838,7 @@
           "target": "saichuu",
           "prompt": {
             "id": "Katakan: di tengah rapat, ada telepon masuk.",
-            "en": "Say: A call came in in the middle of the meeting."
+            "en": "Say: a call came in in the middle of the meeting."
           },
           "accept": [
             "^(?:かいぎ|会議)の(?:さいちゅう|最中)に(?:でんわ|電話)が(?:かかってきました)$"

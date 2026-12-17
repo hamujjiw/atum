@@ -188,8 +188,8 @@ lesson(
 
 @exam_extra
 def _r_tsuide(s):
-    reply(s, 'Temanmu bilang mau ke supermarket. Kamu titip sesuatu:',
-          'Your friend says they\'re going to the supermarket. You ask them to grab something:', TABI_YASAI,
+    scene(s, 'Temanmu bilang mau ke supermarket. Kamu titip sesuatu:',
+          'Your friend says they\'re going to the supermarket. You ask them to grab something:',
           TSUIDE_KAIMONO, [HEYA_SANGAI, MANAITA_ARAU])
 
 
@@ -210,8 +210,8 @@ NABE_ZAIRYOU = S('なべのざいりょうは、ぜんぶきりました。', 'B
 
 
 def _r_aji(s):
-    reply(s, 'Nenek sebelah mencicipi masakanmu dan bertanya rasanya. Kamu menjawab:',
-          'The old lady next door tastes your cooking and asks about it. You answer:', AJI_DOU, SHOUYU_SATOU,
+    scene(s, 'Nenek sebelah mencicipi masakanmu dan bertanya bumbunya. Kamu menjawab:',
+          'The old lady next door tastes your cooking and asks what you put in it. You answer:', SHOUYU_SATOU,
           [HEYA_SANGAI, TSUIDE_SANPO])
 
 
@@ -360,8 +360,8 @@ lesson(
 
 @exam_extra
 def _r_benkyou(s):
-    reply(s, 'Temanmu bertanya apa yang kamu sesali selama di Jepang. Kamu menjawab:',
-          'Your friend asks what you regret about your time in Japan. You answer:', ZANNEN_NE, TEOKEBA_BENKYOU,
+    scene(s, 'Temanmu bertanya apa yang kamu sesali selama di Jepang. Kamu menjawab:',
+          'Your friend asks what you regret about your time in Japan. You answer:', TEOKEBA_BENKYOU,
           [SHUPPATSU_ASA, YOSEGAKI_KAITE])
 
 
@@ -433,15 +433,15 @@ ZANNEN_WAKARE = S('みんなと別れるのは、残念です。', 'Sayang sekal
 
 
 def _r_genki(s):
-    reply(s, 'Di peron, nenek sebelah bilang dia akan kangen padamu. Kamu menjawab:',
-          'On the platform, the old lady next door says she\'ll miss you. You answer:', WAKARE_SABISHII, GENKI_AOU,
+    scene(s, 'Di peron, teman akrabmu bilang dia akan kangen padamu. Kamu menjawab:',
+          'On the platform, your close friend says they\'ll miss you. You answer:', GENKI_AOU,
           [MODORU_HEYA, SHASHIN_IPPAI])
 
 
 @exam_extra
 def _r_mata(s):
-    reply(s, 'Temanmu bertanya apa kamu akan datang ke Kobe lagi. Kamu menjawab:',
-          'Your friend asks if you\'ll come back to Kobe. You answer:', ATTO_MAINICHI, MATA_KITAI,
+    scene(s, 'Temanmu bertanya apa kamu akan datang ke Kobe lagi. Kamu menjawab:',
+          'Your friend asks if you\'ll come back to Kobe. You answer:', MATA_KITAI,
           [FUKU_KAWANAKEREBA, NODE_AME])
 
 

@@ -159,7 +159,7 @@ PAW04 = P.build([
     ]),
     step('four', 'Jumlah besar dan kecil', 'Big and small amounts', [
         {'words': [*GROUPS['a1'], *GROUPS['a2']]},
-        {'words': GROUPS['extra']},
+        {'words': list(GROUPS['extra'])},
         *({'carrier': c['char']} for c in CARRIERS),
     ], [
         P.carrier('carrier-three', 'three', NUMBER_CHOICES[0]),

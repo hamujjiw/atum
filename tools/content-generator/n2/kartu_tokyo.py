@@ -73,7 +73,7 @@ KARTU_TOKYO = {
     (234, 'nai-mono-ka'): _k('Harapan tulus "tak bisakah …"', 'Earnest wish "if only …"',
                              ('Membaik', 'Improve', 'よくなら[ないものか]'), ('Menjaga', 'Keep', '守れ[ないものか]')),
     (234, 'mono-dewa-nai'): _k('Norma moral "tak sepantasnya"', 'Moral rule "one ought not"',
-                               ('Bohong', 'Lie', 'うそを言う[ものではない]'), ('Kritik', 'Criticize', '批判する[ものではない]')),
+                               ('Bohong', 'Lie', 'うそをつく[ものではない]'), ('Kritik', 'Criticize', '批判する[ものではない]')),
     (235, 'to-mo-kagiranai'): _k('Keraguan "belum tentu selalu"', 'Caution "not necessarily"',
                                  ('Bagus', 'Good', 'いい[ともかぎらない]'), ('Asli', 'Genuine', '本物だ[ともかぎらない]')),
     (235, 'nai-tomo-kagiranai'): _k('Peluang "bukan tidak mungkin"', 'Chance "might possibly"',

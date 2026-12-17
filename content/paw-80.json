@@ -22,6 +22,7 @@
         "id": "sedang tidur",
         "en": "sleeping"
       },
+      "spellings": ["寝ている"],
       "form": true
     },
     {
@@ -49,6 +50,7 @@
         "id": "tidak bisa tidur",
         "en": "cannot sleep"
       },
+      "spellings": ["眠れない"],
       "form": true
     },
     {
@@ -262,7 +264,7 @@
           "words": ["window", "aketa", "mama"],
           "trains": "mama",
           "choiceTrains": ["mama", "mama"],
-          "jp": "窓をあけたままです",
+          "jp": "窓を開けたままです",
           "choices": [
             {
               "id": "Jendelanya masih dibiarkan terbuka.",
@@ -316,8 +318,8 @@
             "id": "Selama tidur, saya terus menyalakan pelembap udara.",
             "en": "I keep the humidifier on the whole time I sleep."
           },
-          "tokens": ["ねている", "間", "ずっと", "かしつき", "を", "つけています"],
-          "distractors": ["住所"],
+          "tokens": ["寝ている", "間", "ずっと", "かしつき", "を", "つけています"],
+          "distractors": ["かぐ"],
           "key": "one-03-l06"
         },
         {
@@ -329,7 +331,7 @@
             "id": "Malam hari saya membuat kamar tenang.",
             "en": "At night I keep the room quiet."
           },
-          "before": "夜は部屋をしずか",
+          "before": "夜は部屋を静か",
           "after": "",
           "choices": ["にします", "がします", "くします"],
           "answer": 0,
@@ -341,7 +343,7 @@
           "words": ["window", "shimeta", "mama"],
           "trains": "mama",
           "choiceTrains": ["mama", "mama"],
-          "jp": "窓をしめたままです",
+          "jp": "窓を閉めたままです",
           "choices": [
             {
               "id": "Jendelanya tetap tertutup.",
@@ -482,7 +484,7 @@
             "id": "Malam hari saya membuat kamar tenang.",
             "en": "At night I keep the room quiet."
           },
-          "tokens": ["夜", "は", "部屋", "を", "しずかに", "します"],
+          "tokens": ["夜", "は", "部屋", "を", "静かに", "します"],
           "distractors": ["まどぎわ"],
           "key": "one-26-l06"
         },
@@ -547,7 +549,7 @@
           "words": ["window", "aketa", "mama"],
           "trains": "mama",
           "choiceTrains": ["mama", "mama"],
-          "jp": "窓をあけたままです",
+          "jp": "窓を開けたままです",
           "choices": [
             {
               "id": "Jendelanya masih dibiarkan terbuka.",
@@ -593,15 +595,15 @@
           "type": "L06",
           "words": ["neteiru", "aida", "zutto", "kashitsuki", "tsuketeimasu"],
           "trains": "aida",
-          "jp": "ねている間ずっとかしつきをつけています",
+          "jp": "寝ている間ずっとかしつきをつけています",
           "meaning": {
             "id": "Selama tidur, saya terus menyalakan pelembap udara.",
             "en": "I keep the humidifier on the whole time I sleep."
           },
           "decoys": [
             {
-              "id": "prosedur, urusan administrasi",
-              "en": "procedure, paperwork"
+              "id": "alamat",
+              "en": "address"
             }
           ],
           "key": "one-65-l06j"
@@ -627,8 +629,8 @@
             "id": "Jendelanya masih dibiarkan terbuka.",
             "en": "The window is still left open."
           },
-          "tokens": ["窓", "を", "あけた", "まま", "です"],
-          "distractors": ["まどぎわ"],
+          "tokens": ["窓", "を", "開けた", "まま", "です"],
+          "distractors": ["つけています"],
           "key": "one-64-l06"
         },
         {
@@ -715,7 +717,7 @@
           "words": ["window", "shimeta", "mama"],
           "trains": "mama",
           "choiceTrains": ["mama", "mama"],
-          "jp": "窓をしめたままです",
+          "jp": "窓を閉めたままです",
           "choices": [
             {
               "id": "Jendelanya tetap tertutup.",
@@ -985,7 +987,7 @@
             "en": "Sometimes I cannot sleep at night."
           },
           "tokens": ["夜", "に", "ねむれない", "ことがあります"],
-          "distractors": ["ねている"],
+          "distractors": ["寝ている"],
           "key": "two-119-l06"
         },
         {
@@ -1544,8 +1546,10 @@
             "id": "Katakan: selama tidur, saya terus menyalakan pelembap udara.",
             "en": "Say: I keep the humidifier on the whole time I sleep."
           },
-          "accept": ["^(?:ねている)(?:あいだ|間)(?:ずっと)(?:かしつき|加湿器)を(?:つけています)$"],
-          "example": "ねている間ずっとかしつきをつけています",
+          "accept": [
+            "^(?:ねている|寝ている)(?:あいだ|間)(?:ずっと)(?:かしつき|加湿器)を(?:つけています)$"
+          ],
+          "example": "寝ている間ずっとかしつきをつけています",
           "words": ["neteiru", "aida", "zutto", "kashitsuki", "tsuketeimasu"]
         },
         {
@@ -1556,7 +1560,7 @@
             "id": "Katakan: kadang saya tidak bisa tidur di malam hari.",
             "en": "Say: sometimes I cannot sleep at night."
           },
-          "accept": ["^(?:よる|夜)に(?:ねむれない)ことがあります$"],
+          "accept": ["^(?:よる|夜)に(?:ねむれない|眠れない)ことがあります$"],
           "example": "夜にねむれないことがあります",
           "words": ["night", "nemurenai"]
         },
@@ -1620,8 +1624,8 @@
             "id": "Jendelanya tetap tertutup.",
             "en": "The window stays closed."
           },
-          "tokens": ["窓", "を", "しめた", "まま", "です"],
-          "distractors": ["つけています"],
+          "tokens": ["窓", "を", "閉めた", "まま", "です"],
+          "distractors": ["ねむれない"],
           "key": "three-215-l06"
         },
         {
@@ -1766,7 +1770,7 @@
             "id": "yang sudah dinyalakan",
             "en": "turned on"
           },
-          "choices": ["つけた", "つけています", "しめた"],
+          "choices": ["つけた", "つけています", "閉めた"],
           "answer": 0,
           "key": "three-254-l04"
         },
@@ -2220,7 +2224,7 @@
             "en": "Only one person can receive it."
           },
           "tokens": ["うけとる", "人", "は", "一人", "しか", "いません"],
-          "distractors": ["ねている"],
+          "distractors": ["寝ている"],
           "key": "four-351-l06"
         },
         {
@@ -2345,7 +2349,7 @@
             "en": "The landlord told me to follow the rules."
           },
           "tokens": ["大家さん", "に", "決まり", "を", "守る", "ように言われました"],
-          "distractors": ["ねている"],
+          "distractors": ["寝ている"],
           "key": "four-355-l06"
         },
         {
@@ -2480,8 +2484,10 @@
             "id": "Katakan: selama tidur, saya terus menyalakan pelembap udara.",
             "en": "Say: I keep the humidifier on the whole time I sleep."
           },
-          "accept": ["^(?:ねている)(?:あいだ|間)(?:ずっと)(?:かしつき|加湿器)を(?:つけています)$"],
-          "example": "ねている間ずっとかしつきをつけています",
+          "accept": [
+            "^(?:ねている|寝ている)(?:あいだ|間)(?:ずっと)(?:かしつき|加湿器)を(?:つけています)$"
+          ],
+          "example": "寝ている間ずっとかしつきをつけています",
           "words": ["neteiru", "aida", "zutto", "kashitsuki", "tsuketeimasu"]
         },
         {
@@ -2575,7 +2581,7 @@
             "en": "I was asked to look after a package while they were away."
           },
           "tokens": ["るす", "の", "間", "に", "こづつみ", "を", "あずかる", "ように言われました"],
-          "distractors": ["ねている"],
+          "distractors": ["寝ている"],
           "key": "palm-396-l06"
         },
         {
@@ -2658,8 +2664,10 @@
             "id": "Katakan: selama tidur, saya terus menyalakan pelembap udara.",
             "en": "Say: I keep the humidifier on the whole time I sleep."
           },
-          "accept": ["^(?:ねている)(?:あいだ|間)(?:ずっと)(?:かしつき|加湿器)を(?:つけています)$"],
-          "example": "ねている間ずっとかしつきをつけています",
+          "accept": [
+            "^(?:ねている|寝ている)(?:あいだ|間)(?:ずっと)(?:かしつき|加湿器)を(?:つけています)$"
+          ],
+          "example": "寝ている間ずっとかしつきをつけています",
           "words": ["neteiru", "aida", "zutto", "kashitsuki", "tsuketeimasu"]
         },
         {
@@ -2670,7 +2678,7 @@
             "id": "Katakan: kadang saya tidak bisa tidur di malam hari.",
             "en": "Say: sometimes I cannot sleep at night."
           },
-          "accept": ["^(?:よる|夜)に(?:ねむれない)ことがあります$"],
+          "accept": ["^(?:よる|夜)に(?:ねむれない|眠れない)ことがあります$"],
           "example": "夜にねむれないことがあります",
           "words": ["night", "nemurenai"]
         },

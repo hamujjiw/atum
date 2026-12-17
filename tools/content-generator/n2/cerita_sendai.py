@@ -91,7 +91,7 @@ STORIES = [
             _panel('rumah', 'Pagi di Sendai habis diguyur hujan, dan Ace menengok keluar jendela penginapan.',
                    'Rain just passed over Sendai this morning, and Ace looks out the inn window.',
                    {'ace': 'idle', 'me': 'happy'},
-                   [('ace', '雨がやんだかないかのうちに、空に虹がでました。',
+                   [('ace', '雨がやんだかやまないかのうちに、空に虹がでました。',
                      'Baru saja hujan berhenti, pelangi muncul di langit.',
                      'Hardly had the rain stopped when a rainbow shone.', ['ka-nai-ka'])]),
             _panel('rumah', 'Saat membaca buku catatan kalender tradisional di meja, kamu tertawa kecil.',
@@ -252,8 +252,8 @@ STORIES = [
     {
         'unit': 'paw-262', 'title': 'Kampus dan kunjungan ke klinik', 'title_en': 'Campus and a visit to the clinic',
         'panels': [
-            _panel('sekolah', 'Di kelas sastra kampus, Ace mencermati catatan tentang tren penulisan baru.',
-                   'In a campus literature class, Ace examines notes on a new writing trend.',
+            _panel('sekolah', 'Di kelas sastra kampus, Ace membacakan kalimat esainya tentang tren penulisan baru.',
+                   'In a campus literature class, Ace reads aloud a line from his essay on a new writing trend.',
                    {'ace': 'idle', 'me': 'idle'},
                    [('ace', 'この傾向は重要ではあるまいか。',
                      'Bukankah kecenderungan ini sangat penting?',
@@ -312,7 +312,7 @@ STORIES = [
                      'Kerja sama semua orang amat sangat saya syukuri.',
                      'I am deeply grateful for everyone working together.', ['no-kagiri'])]),
             _panel('taman', 'Menutup perjalanan di Sendai, kalian menengadah menatap langit malam berbintang.',
-                   'Closing the Sendai journey, you gaze up together at the starry night sky.',
+                   'Closing the Sendai trip, you gaze up together at the starry night sky.',
                    {'mochi': 'cheer', 'me': 'happy'},
                    [('me', 'それにしても、天の川は本当にきれいです。',
                      'Meski begitu, langit Bima Sakti sungguh indah.',

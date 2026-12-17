@@ -253,7 +253,7 @@ def s12(kanji):
           ['genshu', 'hansei', 'joushiki', 'koudou', 'sonchou', 'jikaku', 'genkaku'], [
               ('{koukyou}の{basho}で{manaa}に{ihan}するものではありません', 'Di tempat umum tidak sepantasnya melanggar tata krama.', 'One should not break manners in a public place.'),
               ('{joushiki}のない{koudou}を{do-v}ものではありません', 'Tidak sepantasnya melakukan tindakan tanpa akal sehat.', 'One ought not to act without common sense.'),
-              ('{hansei}せずに{uso}を{say-v}ものではありません', 'Tidak sepantasnya berbohong tanpa mau berintrospeksi.', 'One ought not to tell lies without self-reflection.'),
+              ('{hansei}せずに{uso}をつくものではありません', 'Tidak sepantasnya berbohong tanpa mau berintrospeksi.', 'One ought not to tell lies without self-reflection.'),
               ('{doutoku}や{kibishii}{kisoku}を{forget-v}ものではありません', 'Tidak sepantasnya melupakan moral dan peraturan ketat.', 'One should not forget ethics and strict rules.'),
               ('{person}の{shippai}を{hihan}するものではありません', 'Tidak sepantasnya mengkritik kegagalan orang lain.', 'One should not criticize other people\'s failures.'),
           ])
@@ -446,7 +446,7 @@ def s15(kanji):
               ('{shiren}にたえこそすれ、あきらめることはありません', 'Memang bertahan menghadapi cobaan, tapi takkan menyerah.', 'I will endure the ordeal, yet never give up.'),
               ('{shidou}を{kitai}こそすれ、{hihan}することはありません', 'Saya justru mengharapkan bimbingan, takkan mengkritik.', 'I welcome guidance indeed, yet never criticize it.'),
               ('{shinkoku}な{mondai}を{kakugo}こそすれ、{nigeru-v}ことはありません', 'Saya siap menghadapi masalah serius, takkan lari.', 'I brace for serious issues, yet will never run away.'),
-              ('{shoujiki}に{hansei}こそすれ、{uso}は{iwanai}つもりです', 'Saya justru jujur berintrospeksi, takkan berbohong.', 'I will honestly reflect, and never tell a lie.'),
+              ('{shoujiki}に{hansei}こそすれ、{uso}はつかないつもりです', 'Saya justru jujur berintrospeksi, takkan berbohong.', 'I will honestly reflect, and never tell a lie.'),
               ('{shinnen}をもち{doryoku}こそすれ、{namakeru}ことはありません', 'Dengan keyakinan saya terus berusaha, takkan bermalasan.', 'Holding conviction I strive on, yet never slack off.'),
           ])
     return s.build()

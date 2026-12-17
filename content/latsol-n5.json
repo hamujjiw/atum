@@ -4,6 +4,56 @@
   "pools": {
     "kosakata": [
       {
+        "id": "n5-baca-student",
+        "kind": "baca",
+        "text": "学生ですか",
+        "mark": "学生",
+        "choices": ["がくうせい", "がっくせい", "かくせい", "がくせい"],
+        "answer": 3,
+        "paws": [1],
+        "why": "学生 dibaca がくせい, artinya “mahasiswa”."
+      },
+      {
+        "id": "n5-tulis-student",
+        "kind": "tulis",
+        "text": "がくせいですか",
+        "mark": "がくせい",
+        "choices": ["覚生", "学生", "字生", "学牛"],
+        "answer": 1,
+        "paws": [1],
+        "why": "がくせい ditulis 学生, artinya “mahasiswa”."
+      },
+      {
+        "id": "n5-baca-japan",
+        "kind": "baca",
+        "text": "ひこうきで日本に行きます",
+        "mark": "日本",
+        "choices": ["ねほん", "にほうん", "にぼん", "にほん"],
+        "answer": 3,
+        "paws": [1],
+        "why": "日本 dibaca にほん, artinya “Jepang”."
+      },
+      {
+        "id": "n5-tulis-japan",
+        "kind": "tulis",
+        "text": "ひこうきでにほんに行きます",
+        "mark": "にほん",
+        "choices": ["日本", "目本", "白本", "日木"],
+        "answer": 0,
+        "paws": [1],
+        "why": "にほん ditulis 日本, artinya “Jepang”."
+      },
+      {
+        "id": "n5-baca-mother",
+        "kind": "baca",
+        "text": "母と店に行きます",
+        "mark": "母",
+        "choices": ["ばは", "ほは", "はは", "はほ"],
+        "answer": 2,
+        "paws": [2],
+        "why": "母 dibaca はは, artinya “ibu saya”."
+      },
+      {
         "id": "n5-baca-school",
         "kind": "baca",
         "text": "学校",
@@ -2171,11 +2221,11 @@
       {
         "id": "n5-pola-to-iu",
         "kind": "pilih",
-        "text": "いもうとはにほんへりゅうがくする（　）",
+        "text": "友だちはきょうとへ行く（　）",
         "choices": ["にといいました", "といいました", "だといいました", "なといいました"],
         "answer": 1,
         "paws": [47],
-        "why": "Untuk menyampaikan ucapan orang atau berita: kalimat bentuk biasa + といいました (bilang bahwa ...). Artinya: Adik perempuan saya bilang dia akan kuliah di Jepang."
+        "why": "Untuk menyampaikan ucapan orang atau berita: kalimat bentuk biasa + といいました (bilang bahwa ...). Artinya: Teman bilang dia akan pergi ke Kyoto."
       },
       {
         "id": "n5-pola-temo-conc",
@@ -2199,21 +2249,21 @@
         "why": "せんせい artinya “guru”."
       },
       {
-        "id": "n5-arti-03-four-356-l03",
+        "id": "n5-arti-03-three-319-l03",
         "kind": "bacaArti",
         "text": "どの本ですか",
-        "choices": ["Buku yang mana?", "Siapa orangnya? (sopan)", "Buku yang ini."],
-        "answer": 0,
+        "choices": ["Siapa orangnya? (sopan)", "Buku yang ini.", "Buku yang mana?"],
+        "answer": 2,
         "native": true,
         "paws": [3],
         "why": "Taruh この, その, atau あの tepat sebelum kata benda."
       },
       {
-        "id": "n5-arti-04-review-620-l03",
+        "id": "n5-arti-04-review-621-l03",
         "kind": "bacaArti",
         "text": "はこはいくつですか",
-        "choices": ["Kotaknya empat.", "Kotaknya tiga.", "Kotaknya berapa?"],
-        "answer": 2,
+        "choices": ["Kotaknya berapa?", "Kotaknya empat.", "Kotaknya tiga."],
+        "answer": 0,
         "native": true,
         "paws": [4],
         "why": "Hitung benda dengan bentuk ～つ."
@@ -2425,15 +2475,15 @@
         "why": "Mulai pakai から, akhir pakai まで."
       },
       {
-        "id": "n5-arti-25-two-235-l06",
+        "id": "n5-arti-25-two-236-l06",
         "kind": "bacaArti",
         "text": "この店は高くないです",
         "choices": [
-          "Cuaca hari ini tidak bagus.",
           "Toko ini tidak mahal.",
-          "Kari ini tidak pedas."
+          "Kari ini tidak pedas.",
+          "Cuaca hari ini tidak bagus."
         ],
-        "answer": 1,
+        "answer": 0,
         "native": true,
         "paws": [25],
         "why": "Sifat い ganti い jadi くないです (いい→よくないです); sifat な tambah じゃないです."
@@ -2512,7 +2562,7 @@
         "id": "n5-arti-43-two-234-l06",
         "kind": "bacaArti",
         "text": "きのうは雨だった",
-        "choices": ["Ramen kemarin enak.", "Warung tenda ini enak, ya.", "Kemarin hujan."],
+        "choices": ["Warung tenda ini enak, ya.", "Tangan kucing itu imut.", "Kemarin hujan."],
         "answer": 2,
         "native": true,
         "paws": [43],
@@ -2524,7 +2574,7 @@
         "text": "おばあさんがおかしをくれました",
         "choices": [
           "Dari siapa kamu menerima syal ini?",
-          "Saya memberi cokelat kepada teman.",
+          "Saya menerimanya dari ibu.",
           "Nenek memberi saya camilan."
         ],
         "answer": 2,
@@ -2536,7 +2586,7 @@
         "id": "n5-arti-18-one-02-l03",
         "kind": "bacaArti",
         "text": "どこから来ますか",
-        "choices": ["Saya datang dari Indonesia.", "Datang dari mana?", "Saya datang dari Jepang."],
+        "choices": ["Saya datang dari stasiun.", "Datang dari mana?", "Saya datang dari sekolah."],
         "answer": 1,
         "native": true,
         "paws": [18],
@@ -2587,7 +2637,7 @@
         "kind": "bacaArti",
         "text": "どこから来ましたか",
         "choices": [
-          "Saya datang dari Indonesia.",
+          "Saya berasal dari Indonesia.",
           "Kamu datang dari mana?",
           "Saya datang dari luar negeri."
         ],
@@ -2671,7 +2721,7 @@
       {
         "id": "n5-arti-19-one-77-l06",
         "kind": "bacaArti",
-        "text": "ひこうきでにほんに行きます",
+        "text": "ひこうきで日本に行きます",
         "choices": [
           "Saya pergi ke sekolah naik kereta.",
           "Saya pergi ke Jepang naik pesawat.",
@@ -2683,11 +2733,11 @@
         "why": "Kendaraan atau alat pakai で."
       },
       {
-        "id": "n5-arti-04-two-288-l06",
+        "id": "n5-arti-04-two-290-l06",
         "kind": "bacaArti",
         "text": "さらは五つです",
-        "choices": ["Piringnya lima.", "Gelasnya berapa?", "Kotaknya tiga."],
-        "answer": 0,
+        "choices": ["Kotaknya tiga.", "Piringnya lima.", "Gelasnya berapa?"],
+        "answer": 1,
         "native": true,
         "paws": [4],
         "why": "Hitung benda dengan bentuk ～つ."
@@ -2737,15 +2787,15 @@
         "why": "Untuk menjelaskan hobi berupa kegiatan: しゅみは + V bentuk kamus + ことです."
       },
       {
-        "id": "n5-arti-46-one-128-l06",
+        "id": "n5-arti-46-two-171-l06",
         "kind": "bacaArti",
         "text": "だれにこのマフラーをもらいましたか",
         "choices": [
+          "Dari siapa kamu menerima syal ini?",
           "Nenek memberi saya camilan.",
-          "Saya memberi cokelat kepada teman.",
-          "Dari siapa kamu menerima syal ini?"
+          "Saya menerimanya dari ibu."
         ],
-        "answer": 2,
+        "answer": 0,
         "native": true,
         "paws": [46],
         "why": "あげる: saya/orang memberi ke orang lain. もらう: menerima dari (に). くれる: orang lain memberi kepada saya/keluarga."
@@ -2803,13 +2853,13 @@
         "why": "Mulai pakai から, akhir pakai まで."
       },
       {
-        "id": "n5-arti-25-two-276-l06",
+        "id": "n5-arti-25-two-277-l06",
         "kind": "bacaArti",
         "text": "このカレーはからくないです",
         "choices": [
           "Kari ini tidak pedas.",
-          "Toko ini tidak mahal.",
-          "Cuaca hari ini tidak bagus."
+          "Cuaca hari ini tidak bagus.",
+          "Toko ini tidak mahal."
         ],
         "answer": 0,
         "native": true,
@@ -2873,11 +2923,11 @@
         "why": "Untuk perubahan keadaan (\"menjadi ...\"): sifat い ganti い jadi くなります; sifat な/kata benda tambah になります."
       },
       {
-        "id": "n5-arti-43-two-230-l06",
+        "id": "n5-arti-43-two-267-l06",
         "kind": "bacaArti",
-        "text": "きのうのラーメンはおいしかった",
-        "choices": ["Ramen kemarin enak.", "Kemarin hujan.", "Warung tenda ini enak, ya."],
-        "answer": 0,
+        "text": "ねこの手はかわいい",
+        "choices": ["Warung tenda ini enak, ya.", "Iya, senggang.", "Tangan kucing itu imut."],
+        "answer": 2,
         "native": true,
         "paws": [43],
         "why": "Sifat い lepas です (かわいい). Sifat な dan benda pakai だ / じゃない / だった."
@@ -2985,11 +3035,11 @@
         "why": "Kata sifat い langsung di depan N."
       },
       {
-        "id": "n5-arti-03-two-113-l06",
+        "id": "n5-arti-03-two-115-l06",
         "kind": "bacaArti",
         "text": "それは何ですか",
-        "choices": ["Kamusnya yang mana?", "Ya, saya adalah mahasiswa.", "Itu apa?"],
-        "answer": 2,
+        "choices": ["Itu apa?", "Ya, saya adalah mahasiswa.", "Kamusnya yang mana?"],
+        "answer": 0,
         "native": true,
         "paws": [3],
         "why": "Tanya dengan なんですか atau どれですか."
@@ -3021,11 +3071,11 @@
       {
         "id": "n5-arti-18-one-79-l06",
         "kind": "bacaArti",
-        "text": "にほんから来ます",
+        "text": "学校から来ます",
         "choices": [
-          "Saya datang dari Indonesia.",
-          "Teman saya datang dari stasiun.",
-          "Saya datang dari Jepang."
+          "Saya datang dari stasiun.",
+          "Busnya berangkat dari halte.",
+          "Saya datang dari sekolah."
         ],
         "answer": 2,
         "native": true,
@@ -3061,11 +3111,11 @@
         "why": "Objek yang dipahami pakai が (bukan を): にほんごがわかります."
       },
       {
-        "id": "n5-arti-04-three-342-l06",
+        "id": "n5-arti-04-three-343-l06",
         "kind": "bacaArti",
         "text": "コップは二つです",
-        "choices": ["Gelasnya dua.", "Kotaknya empat.", "Gelasnya berapa?"],
-        "answer": 0,
+        "choices": ["Kotaknya empat.", "Gelasnya dua.", "Gelasnya berapa?"],
+        "answer": 1,
         "native": true,
         "paws": [4],
         "why": "Hitung benda dengan bentuk ～つ."
@@ -3091,7 +3141,21 @@
         "why": "Benda pakai があります."
       },
       {
-        "id": "n5-arti-05-two-161-l06",
+        "id": "n5-arti-46-two-228-l06",
+        "kind": "bacaArti",
+        "text": "友だちにチョコレートをあげます",
+        "choices": [
+          "Saya menerimanya dari ibu.",
+          "Saya memberi cokelat kepada teman.",
+          "Dari siapa kamu menerima syal ini?"
+        ],
+        "answer": 1,
+        "native": true,
+        "paws": [46],
+        "why": "あげる: saya/orang memberi ke orang lain. もらう: menerima dari (に). くれる: orang lain memberi kepada saya/keluarga."
+      },
+      {
+        "id": "n5-arti-05-two-162-l06",
         "kind": "bacaArti",
         "text": "友だちは三人です",
         "choices": ["Mahasiswanya dua orang.", "Temannya tiga orang.", "Gurunya satu orang."],
@@ -3111,15 +3175,15 @@
         "why": "Tanya dengan どこ, jawab ここ, そこ, atau あそこ."
       },
       {
-        "id": "n5-arti-25-three-317-l06",
+        "id": "n5-arti-25-three-318-l06",
         "kind": "bacaArti",
         "text": "どうしておこのみやきがすきですか",
         "choices": [
           "Karena sangat enak.",
-          "Mengapa kamu suka okonomiyaki?",
-          "Karena enak, saya suka okonomiyaki."
+          "Karena enak, saya suka okonomiyaki.",
+          "Mengapa kamu suka okonomiyaki?"
         ],
-        "answer": 1,
+        "answer": 2,
         "native": true,
         "paws": [25],
         "why": "Tanya alasan dengan どうして; akhiri alasan dengan から."
@@ -3137,16 +3201,6 @@
         "native": true,
         "paws": [41],
         "why": "Untuk menceritakan pengalaman (\"pernah ...\"): bentuk Vた + ことがあります; tidak pernah: ありません."
-      },
-      {
-        "id": "n5-arti-43-three-321-l06",
-        "kind": "bacaArti",
-        "text": "うん、ひまだ",
-        "choices": ["Tangan kucing itu imut.", "Iya, senggang.", "Ramen kemarin enak."],
-        "answer": 1,
-        "native": true,
-        "paws": [43],
-        "why": "Sifat い lepas です (かわいい). Sifat な dan benda pakai だ / じゃない / だった."
       },
       {
         "id": "n5-arti-14-three-410-l02",
@@ -3225,10 +3279,10 @@
         "why": "Sudah lalu: です jadi でした."
       },
       {
-        "id": "n5-arti-03-two-129-l06",
+        "id": "n5-arti-03-two-131-l06",
         "kind": "bacaArti",
         "text": "あれはノートです",
-        "choices": ["Ini adalah buku.", "Ini adalah kamus.", "Yang di sana adalah buku tulis."],
+        "choices": ["Ini adalah kamus.", "Ini adalah buku.", "Yang di sana adalah buku tulis."],
         "answer": 2,
         "native": true,
         "paws": [3],
@@ -3567,15 +3621,15 @@
         ]
       },
       {
-        "id": "n5-dengar-32-three-313-l02",
+        "id": "n5-dengar-32-three-380-l02",
         "kind": "dengarArti",
         "text": "",
         "choices": [
-          "Bolehkah saya masuk ke sini?",
           "Bolehkah saya memotret di sini?",
+          "Bolehkah saya masuk ke sini?",
           "Bolehkah saya memakai pena ini?"
         ],
-        "answer": 0,
+        "answer": 1,
         "native": true,
         "paws": [32],
         "why": "Minta izin pakai Vて + もいいですか; jawab はい、いいですよ.",
@@ -3627,10 +3681,10 @@
         ]
       },
       {
-        "id": "n5-dengar-04-two-244-l06",
+        "id": "n5-dengar-04-two-246-l06",
         "kind": "dengarArti",
         "text": "",
-        "choices": ["Kotaknya tiga.", "Piringnya lima.", "Kotaknya empat."],
+        "choices": ["Kotaknya tiga.", "Kotaknya empat.", "Piringnya lima."],
         "answer": 0,
         "native": true,
         "paws": [4],
@@ -3679,9 +3733,9 @@
         "kind": "dengarArti",
         "text": "",
         "choices": [
-          "Saya datang dari Indonesia.",
+          "Saya datang dari sekolah.",
           "Teman saya datang dari stasiun.",
-          "Saya datang dari Jepang."
+          "Busnya berangkat dari halte."
         ],
         "answer": 1,
         "native": true,
@@ -3799,15 +3853,15 @@
         ]
       },
       {
-        "id": "n5-dengar-25-two-275-l06",
+        "id": "n5-dengar-25-two-276-l06",
         "kind": "dengarArti",
         "text": "",
         "choices": [
-          "Kari ini tidak pedas.",
           "Cuaca hari ini tidak bagus.",
+          "Kari ini tidak pedas.",
           "Toko ini tidak mahal."
         ],
-        "answer": 1,
+        "answer": 0,
         "native": true,
         "paws": [25],
         "why": "Sifat い ganti い jadi くないです (いい→よくないです); sifat な tambah じゃないです.",
@@ -3902,7 +3956,7 @@
         "id": "n5-dengar-43-two-236-l06",
         "kind": "dengarArti",
         "text": "",
-        "choices": ["Warung tenda ini enak, ya.", "Kemarin hujan.", "Ramen kemarin enak."],
+        "choices": ["Warung tenda ini enak, ya.", "Kemarin hujan.", "Tangan kucing itu imut."],
         "answer": 0,
         "native": true,
         "paws": [43],
@@ -4063,13 +4117,13 @@
         ]
       },
       {
-        "id": "n5-dengar-39-two-240-l06",
+        "id": "n5-dengar-39-two-238-l06",
         "kind": "dengarArti",
         "text": "",
         "choices": [
           "Apakah tidak perlu membayar?",
-          "Anak-anak tidak perlu membayar.",
-          "Di sini tidak perlu melepas sepatu."
+          "Di sini tidak perlu melepas sepatu.",
+          "Anak-anak tidak perlu membayar."
         ],
         "answer": 2,
         "native": true,
@@ -4078,16 +4132,16 @@
         "audio": [
           {
             "who": "guide",
-            "jp": "ここでくつをぬがなくてもいいです"
+            "jp": "子どもはお金をはらわなくてもいいです"
           }
         ]
       },
       {
-        "id": "n5-dengar-03-one-78-l06",
+        "id": "n5-dengar-03-one-80-l06",
         "kind": "dengarArti",
         "text": "",
-        "choices": ["Yang di sana adalah buku tulis.", "Ini adalah buku.", "Itu adalah pensil."],
-        "answer": 2,
+        "choices": ["Yang di sana adalah buku tulis.", "Itu adalah pensil.", "Ini adalah buku."],
+        "answer": 1,
         "native": true,
         "paws": [3],
         "why": "Pilih これ, それ, atau あれ sesuai letak benda.",
@@ -4159,9 +4213,9 @@
         "kind": "dengarArti",
         "text": "",
         "choices": [
-          "Saya datang dari Jepang.",
-          "Saya datang dari Indonesia.",
-          "Teman saya datang dari stasiun."
+          "Busnya berangkat dari halte.",
+          "Saya datang dari stasiun.",
+          "Saya datang dari sekolah."
         ],
         "answer": 1,
         "native": true,
@@ -4170,7 +4224,7 @@
         "audio": [
           {
             "who": "guide",
-            "jp": "インドネシアから来ます"
+            "jp": "駅から来ます"
           }
         ]
       },
@@ -4211,11 +4265,11 @@
         ]
       },
       {
-        "id": "n5-dengar-04-two-289-l06",
+        "id": "n5-dengar-04-two-291-l06",
         "kind": "dengarArti",
         "text": "",
-        "choices": ["Gelasnya berapa?", "Piringnya lima.", "Gelasnya dua."],
-        "answer": 0,
+        "choices": ["Gelasnya dua.", "Piringnya lima.", "Gelasnya berapa?"],
+        "answer": 2,
         "native": true,
         "paws": [4],
         "why": "Hitung benda dengan bentuk ～つ.",
@@ -4275,22 +4329,22 @@
         ]
       },
       {
-        "id": "n5-dengar-46-two-181-l06",
+        "id": "n5-dengar-46-two-187-l06",
         "kind": "dengarArti",
         "text": "",
         "choices": [
-          "Dari siapa kamu menerima syal ini?",
-          "Nenek memberi saya camilan.",
-          "Saya memberi cokelat kepada teman."
+          "Saya menerimanya dari ibu.",
+          "Saya memberi cokelat kepada teman.",
+          "Dari siapa kamu menerima syal ini?"
         ],
-        "answer": 2,
+        "answer": 0,
         "native": true,
         "paws": [46],
         "why": "あげる: saya/orang memberi ke orang lain. もらう: menerima dari (に). くれる: orang lain memberi kepada saya/keluarga.",
         "audio": [
           {
             "who": "guide",
-            "jp": "友だちにチョコレートをあげます"
+            "jp": "母にもらいました"
           }
         ]
       },
@@ -4315,11 +4369,11 @@
         ]
       },
       {
-        "id": "n5-dengar-05-two-141-l06",
+        "id": "n5-dengar-05-two-142-l06",
         "kind": "dengarArti",
         "text": "",
-        "choices": ["Gurunya satu orang.", "Mahasiswanya dua orang.", "Temannya tiga orang."],
-        "answer": 1,
+        "choices": ["Gurunya satu orang.", "Temannya tiga orang.", "Mahasiswanya dua orang."],
+        "answer": 2,
         "native": true,
         "paws": [5],
         "why": "Hitung orang dengan ひとり, ふたり, atau ～にん.",
@@ -4351,15 +4405,15 @@
         ]
       },
       {
-        "id": "n5-dengar-25-three-326-l06",
+        "id": "n5-dengar-25-three-327-l06",
         "kind": "dengarArti",
         "text": "",
         "choices": [
+          "Karena sangat enak.",
           "Mengapa kamu suka okonomiyaki?",
-          "Karena enak, saya suka okonomiyaki.",
-          "Karena sangat enak."
+          "Karena enak, saya suka okonomiyaki."
         ],
-        "answer": 2,
+        "answer": 0,
         "native": true,
         "paws": [25],
         "why": "Tanya alasan dengan どうして; akhiri alasan dengan から.",
@@ -4411,18 +4465,18 @@
         ]
       },
       {
-        "id": "n5-dengar-43-two-267-l06",
+        "id": "n5-dengar-43-three-321-l06",
         "kind": "dengarArti",
         "text": "",
-        "choices": ["Ramen kemarin enak.", "Iya, senggang.", "Tangan kucing itu imut."],
-        "answer": 2,
+        "choices": ["Iya, senggang.", "Tangan kucing itu imut.", "Warung tenda ini enak, ya."],
+        "answer": 0,
         "native": true,
         "paws": [43],
         "why": "Sifat い lepas です (かわいい). Sifat な dan benda pakai だ / じゃない / だった.",
         "audio": [
           {
             "who": "guide",
-            "jp": "ねこの手はかわいい"
+            "jp": "うん、ひまだ"
           }
         ]
       },
@@ -4459,13 +4513,13 @@
         ]
       },
       {
-        "id": "n5-dengar-15-palm-593-l02",
+        "id": "n5-dengar-15-palm-596-l02",
         "kind": "dengarArti",
         "text": "",
         "choices": [
-          "Saya tidak membaca buku.",
+          "Saya jarang minum kopi.",
           "Saya jarang membaca buku.",
-          "Saya jarang minum kopi."
+          "Saya tidak membaca buku."
         ],
         "answer": 1,
         "native": true,
@@ -4519,9 +4573,9 @@
         "kind": "dengarArti",
         "text": "",
         "choices": [
+          "Apakah tidak perlu membayar?",
           "Di sini tidak perlu melepas sepatu.",
-          "Anak-anak tidak perlu membayar.",
-          "Apakah tidak perlu membayar?"
+          "Anak-anak tidak perlu membayar."
         ],
         "answer": 1,
         "native": true,
@@ -4530,7 +4584,7 @@
         "audio": [
           {
             "who": "guide",
-            "jp": "子どもはお金をはらわなくてもいいです"
+            "jp": "ここでくつをぬがなくてもいいです"
           }
         ]
       },
@@ -4567,11 +4621,11 @@
         ]
       },
       {
-        "id": "n5-dengar-03-two-122-l06",
+        "id": "n5-dengar-03-two-124-l06",
         "kind": "dengarArti",
         "text": "",
-        "choices": ["Ini adalah buku.", "Ini adalah kamus.", "Itu adalah pensil."],
-        "answer": 0,
+        "choices": ["Ini adalah kamus.", "Ini adalah buku.", "Itu adalah pensil."],
+        "answer": 1,
         "native": true,
         "paws": [3],
         "why": "Pilih これ, それ, atau あれ sesuai letak benda.",
@@ -4623,9 +4677,9 @@
         "kind": "dengarArti",
         "text": "",
         "choices": [
-          "Saya datang dari Jepang.",
+          "Saya datang dari sekolah.",
           "Busnya berangkat dari halte.",
-          "Saya datang dari Indonesia."
+          "Saya datang dari stasiun."
         ],
         "answer": 1,
         "native": true,
@@ -4659,11 +4713,11 @@
         ]
       },
       {
-        "id": "n5-dengar-04-palm-581-l06",
+        "id": "n5-dengar-04-palm-582-l06",
         "kind": "dengarArti",
         "text": "",
-        "choices": ["Gelasnya dua.", "Kotaknya empat.", "Kotaknya tiga."],
-        "answer": 1,
+        "choices": ["Kotaknya tiga.", "Gelasnya dua.", "Kotaknya empat."],
+        "answer": 2,
         "native": true,
         "paws": [4],
         "why": "Hitung benda dengan bentuk ～つ.",
@@ -4707,11 +4761,11 @@
         ]
       },
       {
-        "id": "n5-dengar-05-two-163-l06",
+        "id": "n5-dengar-05-two-164-l06",
         "kind": "dengarArti",
         "text": "",
-        "choices": ["Mahasiswanya dua orang.", "Gurunya satu orang.", "Temannya tiga orang."],
-        "answer": 1,
+        "choices": ["Gurunya satu orang.", "Mahasiswanya dua orang.", "Temannya tiga orang."],
+        "answer": 0,
         "native": true,
         "paws": [5],
         "why": "Hitung orang dengan ひとり, ふたり, atau ～にん.",
@@ -4739,15 +4793,15 @@
         ]
       },
       {
-        "id": "n5-dengar-25-three-339-l06",
+        "id": "n5-dengar-25-three-340-l06",
         "kind": "dengarArti",
         "text": "",
         "choices": [
+          "Karena sangat enak.",
           "Mengapa kamu suka okonomiyaki?",
-          "Karena enak, saya suka okonomiyaki.",
-          "Karena sangat enak."
+          "Karena enak, saya suka okonomiyaki."
         ],
-        "answer": 1,
+        "answer": 2,
         "native": true,
         "paws": [25],
         "why": "Tanya alasan dengan どうして; akhiri alasan dengan から.",
@@ -4807,11 +4861,11 @@
         ]
       },
       {
-        "id": "n5-dengar-03-two-152-l06",
+        "id": "n5-dengar-03-two-154-l06",
         "kind": "dengarArti",
         "text": "",
-        "choices": ["Kamusnya yang mana?", "Ya, saya adalah mahasiswa.", "Itu apa?"],
-        "answer": 0,
+        "choices": ["Ya, saya adalah mahasiswa.", "Itu apa?", "Kamusnya yang mana?"],
+        "answer": 2,
         "native": true,
         "paws": [3],
         "why": "Tanya dengan なんですか atau どれですか.",
@@ -4895,11 +4949,11 @@
         ]
       },
       {
-        "id": "n5-dengar-03-two-190-l06",
+        "id": "n5-dengar-03-two-193-l06",
         "kind": "dengarArti",
         "text": "",
-        "choices": ["Yang di sana adalah buku tulis.", "Ini adalah buku.", "Ini adalah kamus."],
-        "answer": 2,
+        "choices": ["Ini adalah kamus.", "Ini adalah buku.", "Yang di sana adalah buku tulis."],
+        "answer": 0,
         "native": true,
         "paws": [3],
         "why": "Pilih これ, それ, atau あれ sesuai letak benda.",
@@ -4979,15 +5033,15 @@
         ]
       },
       {
-        "id": "n5-dengar-03-three-268-l06",
+        "id": "n5-dengar-03-three-271-l06",
         "kind": "dengarArti",
         "text": "",
         "choices": [
-          "Pena itu adalah bolpoin.",
           "Orang di sana itu adalah guru.",
+          "Pena itu adalah bolpoin.",
           "Buku ini adalah kamus."
         ],
-        "answer": 1,
+        "answer": 0,
         "native": true,
         "paws": [3],
         "why": "Taruh この, その, atau あの tepat sebelum kata benda.",
@@ -5019,18 +5073,22 @@
         ]
       },
       {
-        "id": "n5-dengar-03-three-240-l02",
+        "id": "n5-dengar-03-two-123-l02",
         "kind": "dengarArti",
         "text": "",
-        "choices": ["Kamu adalah murid.", "Kamu bukan orang Indonesia.", "Kamu bukan murid."],
-        "answer": 2,
+        "choices": [
+          "Kamu adalah orang Jepang.",
+          "Kamu adalah orang Indonesia.",
+          "Kamu bukan orang Indonesia."
+        ],
+        "answer": 1,
         "native": true,
         "paws": [1],
-        "why": "せいと artinya “murid”.",
+        "why": "インドネシア人 artinya “orang Indonesia”.",
         "audio": [
           {
             "who": "guide",
-            "jp": "あなたはせいとじゃないです"
+            "jp": "あなたはインドネシア人です"
           }
         ]
       }

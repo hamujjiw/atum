@@ -105,8 +105,8 @@ lesson(
 
 @exam_extra
 def _r_butaman(s):
-    reply(s, 'Temanmu bertanya soal makanan khas Pecinan. Kamu menjawab:',
-          'Your friend asks about the food Chinatown is known for. You answer:', BUTAMAN_TTE, BUTAMAN_YUUMEI,
+    scene(s, 'Temanmu bertanya soal makanan khas Pecinan. Kamu menjawab:',
+          'Your friend asks about the food Chinatown is known for. You answer:', BUTAMAN_YUUMEI,
           [KEEKIYA_DOKO, PANYA_ASA])
 
 
@@ -500,8 +500,8 @@ PURIN_TABETAGARU = S('おとうとは、プリンを食べたがっていまし�
 
 
 def _r_purin(s):
-    reply(s, 'Ibumu bertanya adikmu mau apa di toko kue. Kamu menjawab:',
-          'Your mom asks what your little brother wants at the cake shop. You answer:', WATASHI_HOSHII,
+    scene(s, 'Ibumu bertanya adikmu mau apa di toko kue. Kamu menjawab:',
+          'Your mom asks what your little brother wants at the cake shop. You answer:',
           PURIN_TABETAGARU, [AKI_KOBE, KAZAMIDORI_ARU])
 
 

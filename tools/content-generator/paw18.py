@@ -55,12 +55,12 @@ FATHER_TEACHER = L('{father}は{teacher}でした', 'Dulu ayah saya guru.', 'My 
 ASK_RAIN = L('{yesterday}は{rain}でしたか', 'Apakah kemarin hujan?', 'Did it rain yesterday?', 'deshita')
 YES_RAIN = L('{yes}、{rain}でした', 'Ya, hujan.', 'Yes, it rained.', 'deshita')
 HOW_TENKI = L('{tenki}は{dou}でしたか', 'Bagaimana cuacanya?', 'How was the weather?', 'deshita')
-COLD_WINTER = L('{cold-weather}{winter}でした', 'Musim dinginnya dingin.', 'It was a cold winter.', 'deshita')
+COLD_WINTER = L('{cold-weather}{winter}でした', 'Waktu itu musim dingin yang dingin.', 'It was a cold winter.', 'deshita')
 WARM_SPRING = L('{warm}{spring}でした', 'Musim seminya hangat.', 'It was a warm spring.', 'deshita')
 COOL_AUTUMN = L('{cool}{autumn}でした', 'Musim gugurnya sejuk.', 'It was a cool autumn.', 'deshita')
-HOT_SUMMER = L('{hot-weather}{summer}でした', 'Musim panasnya panas.', 'It was a hot summer.', 'deshita')
-FUN_TRIP = L('{fun-a}{travel}でした', 'Perjalanannya menyenangkan.', 'It was a fun trip.', 'deshita')
-GOOD_MOVIE = L('{interesting}{movie}でした', 'Filmnya menarik.', 'It was an interesting movie.', 'deshita')
+HOT_SUMMER = L('{hot-weather}{summer}でした', 'Waktu itu musim panas yang panas.', 'It was a hot summer.', 'deshita')
+FUN_TRIP = L('{fun-a}{travel}でした', 'Waktu itu perjalanan yang menyenangkan.', 'It was a fun trip.', 'deshita')
+GOOD_MOVIE = L('{interesting}{movie}でした', 'Waktu itu film yang menarik.', 'It was an interesting movie.', 'deshita')
 
 NO_RAIN = L('{no}、{rain}じゃなかったです', 'Tidak, tidak hujan.', "No, it didn't rain.", 'janakatta')
 NOT_RAIN = L('{yesterday}は{rain}じゃなかったです', 'Kemarin tidak hujan.', "It didn't rain yesterday.", 'janakatta')
@@ -69,7 +69,7 @@ NOT_DAYOFF = L('{yesterday}は{day-off}じゃなかったです', 'Kemarin bukan
 NOT_STUDENT = L('{last-year}は{student}じゃなかったです', 'Tahun lalu saya bukan pelajar.',
                 "I wasn't a student last year.", 'janakatta')
 NOT_SUNNY = L('{tenki}は{sunny}じゃなかったです', 'Cuacanya tidak cerah.', "The weather wasn't sunny.", 'janakatta')
-NOT_BORING = L('{boring}{movie}じゃなかったです', 'Filmnya tidak membosankan.', "It wasn't a boring movie.",
+NOT_BORING = L('{boring}{movie}じゃなかったです', 'Waktu itu bukan film yang membosankan.', "It wasn't a boring movie.",
                'janakatta')
 
 GROUPS = {
@@ -111,19 +111,19 @@ PAW18 = P.build([
         understand('season-listen', 'listen', [HOT_SUMMER], [COLD_WINTER], [WARM_SPRING]),
         P.write('neg-guided', 'janakatta', neg('{yesterday}は{rain}'), 'Bilang kemarin tidak hujan.',
                 "Say it didn't rain yesterday."),
-        P.write('season-write', 'deshita', '{cold-weather}{winter}でした', 'Bilang musim dinginnya dingin.',
+        P.write('season-write', 'deshita', '{cold-weather}{winter}でした', 'Bilang waktu itu adalah musim dingin yang dingin.',
                 'Say it was a cold winter.'),
         match('season-words', GROUPS['seasons']),
         match('temp-words', GROUPS['temp']),
     ]),
     step('three', 'Kesan', 'How it felt', [
-        {'words': GROUPS['feel']},
+        {'words': list(GROUPS['feel'])},
     ], [
         understand('feel-read', 'read', [FUN_TRIP], [GOOD_MOVIE], [NOT_BORING]),
         understand('feel-listen', 'listen', [HOW_TENKI, YEST_SUNNY], [HOW_TENKI, YEST_RAIN], [FUN_TRIP]),
-        P.write('fun-guided', 'deshita', '{fun-a}{travel}でした', 'Bilang perjalanannya menyenangkan.',
+        P.write('fun-guided', 'deshita', '{fun-a}{travel}でした', 'Bilang waktu itu adalah perjalanan yang menyenangkan.',
                 'Say it was a fun trip.'),
-        P.write('boring-guided', 'janakatta', neg('{boring}{movie}'), 'Bilang filmnya tidak membosankan.',
+        P.write('boring-guided', 'janakatta', neg('{boring}{movie}'), 'Bilang waktu itu bukan film yang membosankan.',
                 "Say it wasn't a boring movie."),
         match('feel-words', GROUPS['feel']),
     ]),
@@ -132,8 +132,9 @@ PAW18 = P.build([
         understand('mix-read', 'read', [HOT_SUMMER], [NOT_SUNNY], [GOOD_MOVIE]),
         P.write('deshita-transfer', 'deshita', '{morning-t}は{cloudy}でした', 'Bilang tadi pagi mendung.',
                 'Say it was cloudy this morning.'),
-        P.write('neg-transfer', 'janakatta', neg('{last-year}は{student}'), 'Bilang tahun lalu kamu bukan pelajar.',
-                "Say you weren't a student last year."),
+        P.write('neg-transfer', 'janakatta',
+                [*neg('[{self}は]{last-year}は{student}'), *neg('{last-year}[は]{self}は{student}')],
+                'Bilang tahun lalu kamu bukan pelajar.', "Say you weren't a student last year."),
         P.write('ask-transfer', 'deshita', '{yesterday}は{rain}でしたか', 'Tanya apakah kemarin hujan.',
                 'Ask if it rained yesterday.'),
     ]),
@@ -145,7 +146,7 @@ PAW18 = P.build([
         understand('palm-listen', 'listen', [ASK_RAIN, NO_RAIN], [ASK_RAIN, YES_RAIN], [HOW_TENKI, YEST_SUNNY]),
     ]),
     step('review', 'Ingat lagi', 'Recall it', [], [
-        P.write('review-deshita', 'deshita', '{interesting}{movie}でした', 'Bilang filmnya menarik.',
+        P.write('review-deshita', 'deshita', '{interesting}{movie}でした', 'Bilang waktu itu adalah film yang menarik.',
                 'Say it was an interesting movie.'),
         P.write('review-neg', 'janakatta', neg('{yesterday}は{snow}'), 'Bilang kemarin tidak turun salju.',
                 "Say it didn't snow yesterday."),

@@ -77,7 +77,7 @@ chat('k4-u7', 'taman',
               'Menurutmu pemandangan malam Kobe tidak ada tandingannya.', "You think nothing beats Kobe's night view."),
      ])
 
-chat('k4-u9', 'sekolah',
+chat('k4-u9', 'taman',
      'Kamu dan {nama}, sesama warga baru, berdiri di depan papan pengumuman balai warga.',
      "You and {nama}, both new in the neighborhood, stand in front of the community hall's notice board.", [
          turn('けいじばんのお知らせを見てください。', 'じちかいの人によると、来週おまつりがあるそうです。',

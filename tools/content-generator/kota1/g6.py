@@ -183,8 +183,8 @@ why(WHY_ARE, EREBEETAA_ARE, KORE_EREBEETAA_Q, HOTERU_EREBEETAA, ARE_DEGUCHI_Q)
 T_EXIT = SC('Kamu di dalam toserba dan mau pulang. Kamu bertanya singkat ke petugas ...',
             'You are inside a department store and want to leave. You quickly ask a clerk ...',
             SUMI_DEGUCHI, [SUMI_IRIGUCHI, DEGUCHI_ARE])
-T_WRONG_DOOR = R('Seorang turis menunjuk pintu di dekatmu dan bertanya. Itu pintu keluar:',
-                 'A tourist points at the door next to you and asks. It is the exit:',
+T_WRONG_DOOR = R('Turis menunjuk pintu di dekatnya dan bertanya. Itu pintu keluar:',
+                 'A tourist points at the door next to them and asks. It is the exit:',
                  IRIGUCHI_KORE_Q, IIE_DEGUCHI, [HAI_SOU, EKI_IRIGUCHI])
 T_LIFT = SC('Kopermu berat. Kamu mencari lift di hotel. Kamu bertanya singkat ...',
             'Your suitcase is heavy. You look for the elevator at the hotel. You ask quickly ...',
@@ -425,7 +425,7 @@ CARD_ACHIRA = card('こちら・あちら',
 
 T_GUEST = SC('Kamu bekerja di restoran. Kamu mengantar tamu ke mejanya dan bilang ...',
              "You work at a restaurant. You lead a guest to their table and say ...",
-             KOCHIRA_DOUZO, [IIE_KOCHIRA, DOUZO])
+             KOCHIRA_DOUZO, [IIE_KOCHIRA, IRIGUCHI_ACHIRA_Q])
 T_EXIT_HERE = R('Seorang tamu bertanya ke kamu. Pintu keluarnya di dekatmu:',
                 'A guest asks you. The exit is close to where you stand:',
                 DEGUCHI_DOKO, DEGUCHI_KOCHIRA, [TOIRE_ACHIRA, HAI_SOU])

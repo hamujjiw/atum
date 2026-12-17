@@ -38,7 +38,7 @@ def _build():
         form('orimasu', 'おります', 'ada / tinggal (rendah hati sopan)', 'am / stay (humble)', new_sense=True),
         form('itashimasu', 'いたします', 'melakukan (rendah hati sopan)', 'do (humble)', '致します'),
         form('itadakimasu-n4', 'いただきます', 'menerima / makan / minum (rendah hati)', 'receive / eat / drink (humble)'),
-        form('ukagaimasu', 'うかがいます', 'bertanya / berkunjung (rendah hati)', 'ask / visit (humble)', '伺います'),
+        form('ukagaimasu', 'うかがいます', 'bertanya, berkunjung (rendah hati sopan)', 'ask, visit (humble polite)', '伺います'),
         form('haikenshimashita', 'はいけんしました', 'telah melihat (rendah hati lampau)', 'looked at (humble)', '拝見しました'),
         form('omochishimasu', 'おもちします', 'biar saya bawakan (rendah hati)', 'I will carry it for you (humble)', 'お持ちします'),
         form('goannaishimasu', 'ごあんないします', 'biar saya pandu (rendah hati)', 'I will guide you (humble)', 'ご案内します'),

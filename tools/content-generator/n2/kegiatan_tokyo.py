@@ -92,6 +92,7 @@ GRAMMAR = {
     'により': 'karena / oleh / melalui (resmi)', 'どちらもあります': 'keduanya ada', 'どちらも': 'keduanya',
     'である': 'adalah (ragam resmi)', 'くわしく': 'secara rinci / mendetail',
     'みだす': 'mengacaukan / mengganggu', 'つながる': 'mengarah / terhubung ke',
+    'あらわしがたい': 'sulit diungkapkan', 'ひじょうに': 'sangat, amat (resmi)',
 }
 # Bacaan kanji/ubahan tambahan untuk kegiatan Tokyo (dimuat sesudah kata Paw agar ejaan Paw tetap didahulukan).
 READINGS = [
@@ -99,6 +100,8 @@ READINGS = [
     ('思い出して', 'おもいだして', 'mengingat kembali (bentuk te)', 'recall (te-form)'),
     ('拭く', 'ふく', 'mengelap (kain lap)', 'wipe'),
     ('耐え', 'たえ', 'bertahan / menahan', 'endure'),
+    ('今夜', 'こんや', 'malam ini', 'tonight'),
+    ('今朝', 'けさ', 'pagi ini', 'this morning'),
 ]
 
 

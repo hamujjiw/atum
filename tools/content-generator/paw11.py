@@ -75,7 +75,7 @@ NO_BOOK = L('{book}を{read-masen}', 'Saya tidak membaca buku.', "I don't read b
 
 RARE_TV = L('{not-much}{tv}を{watch-masen}', 'Saya jarang menonton TV.', "I don't watch much TV.", 'amari')
 RARE_COFFEE = L('{not-much}{coffee}を{drink-masen}', 'Saya jarang minum kopi.', "I don't drink much coffee.", 'amari')
-RARE_BOOK = L('{not-much}{book}を{read-masen}', 'Saya jarang membaca buku.', "I don't read much.", 'amari')
+RARE_BOOK = L('{not-much}{book}を{read-masen}', 'Saya jarang membaca buku.', "I don't read books much.", 'amari')
 
 GROUPS = {
     'times': ['morning-t', 'noon', 'night'],
@@ -143,7 +143,7 @@ PAW11 = P.build([
         P.write('freq-transfer', 'freq', '[{self}は]{every-day}{study-masu}', 'Bilang kamu belajar setiap hari.',
                 'Say you study every day.'),
         P.write('amari-transfer', 'amari', '[{self}は]{not-much}{book}を{read-masen}', 'Bilang kamu jarang membaca buku.',
-                "Say you don't read much."),
+                "Say you don't read books much."),
     ]),
     step('palm', 'Ceritakan rutinitas', 'Tell your routine', [], [
         P.write('palm-freq', 'freq', '[{self}は]{always}{six}{hour-o}に{wake-masu}', 'Bilang kamu selalu bangun jam enam.',

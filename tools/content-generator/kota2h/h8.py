@@ -239,8 +239,9 @@ P_TELL_SYMPTOM = R('Apoteker bertanya. Tenggorokanmu sakit dan kamu juga demam:'
 P_HOW_OFTEN = SC('Apoteker memberimu obat. Kamu bertanya berapa kali sehari harus diminum ...',
                  'The pharmacist gives you medicine. You ask how many times a day to take it ...',
                  P_NANKAI_Q, [KUSURI_NONDA, ZENBU_IKURA])
-P_DOSAGE = R('Kamu bertanya cara minum obatnya. Apoteker menjawab:', 'You ask how to take the medicine. The pharmacist answers:',
-             P_NANKAI_Q, P_SANKAI, [KUSURI_NANKAI, ZENBU_NOMANAKUTEMO])
+P_DOSAGE = SC('Apoteker menjelaskan kamu harus minum obat tiga kali sehari sesudah makan. Ia bilang:',
+              'The pharmacist explains you should take the medicine three times a day after meals. They say:',
+              P_SANKAI, [KUSURI_NANKAI, ZENBU_NOMANAKUTEMO])
 P_REST = R('Apoteker memberi saran terakhir. Dia bilang:', 'The pharmacist gives one last piece of advice. She says:',
            P_IE_YASUMU, S('はい、ありがとうございます。', 'Baik, terima kasih.', 'OK, thank you.'), [NODO_ITAI, KAZE_YASUMU])
 
@@ -317,7 +318,7 @@ T_CAN_SWIM = SC('Bilang ke temanmu bahwa kamu bisa berenang:',
                 OYOGU_KOTO, [UTA_UTAU, KARAOKE_KOTO])
 T_READ_KANJI_Q = R('Pak Tanaka menunjuk menu berkanji dan bertanya. Kamu bisa membaca sedikit:',
                    'Mr. Tanaka points to a menu in kanji and asks. You can read a little:',
-                   KANJI_YOMU_KOTO, SUKOSHI_YOMU, [SUKOSHI_DEKIRU, EIGO_DEKINAI])
+                   KANJI_YOMU_KOTO, SUKOSHI_YOMU, [OYOGU_KOTO, EIGO_DEKINAI])
 
 lesson(
     lambda: sesi(new=[dekiru, uta, utau],
@@ -447,17 +448,18 @@ GANBARIMASU = S('はい、がんばります。', 'Ya, saya akan berusaha.', "Ye
 P_NIHONGO_GANBARU = S('にほんごをがんばります。', 'Saya akan berusaha belajar bahasa Jepang.',
                       "I'll do my best at Japanese.")
 
-P_TRAM_HOW = SC('Tanyakan ke petugas cara beli tiket trem:',
-                "You want to ride the Hiroshima streetcar but don't know how to buy a ticket. You ask the staff ...",
-                P_DENSHA_KIPPU, [DOUYATTE_KAU, DOCHIRA_BOTAN])
-P_TRAM_A = R('Petugas menjelaskan cara memakai mesinnya:', 'The staff explains how to use the machine:',
-             DOCHIRA_BOTAN, P_OKANE_IRERU_TO, [OSU_TO, BOTAN_OSHITE])
+P_TRAM_HOW = SC('Tanyakan ke petugas cara beli tiket kereta:',
+                "You want to ride the train but don't know how to buy a ticket. You ask the staff ...",
+                P_DENSHA_KIPPU, [P_OKANE_IRERU_TO, DOCHIRA_BOTAN])
+P_TRAM_A = SC('Petugas menjelaskan bahwa kalau memasukkan uang, tiketnya keluar:',
+              'The staff explains that putting in money makes a ticket come out:',
+              P_OKANE_IRERU_TO, [OSU_TO, BOTAN_OSHITE])
 P_CROSS = SC('Anak kecil di sebelahmu mau menyeberang tanpa melihat. Kamu bilang ...',
              'The little kid next to you wants to cross without looking. You say ...',
              P_WATARU_MAE, [P_WATARU, SHINGOU_TO])
 P_CHEER = R('Pak Tanaka tahu kamu ada ujian bahasa Jepang besok. Dia bilang:',
             'Mr. Tanaka knows you have a Japanese test tomorrow. He says:',
-            GANBATTE, GANBARIMASU, [P_NIHONGO_GANBARU, SUKOSHI_DEKIRU])
+            GANBATTE, GANBARIMASU, [P_WATARU, SUKOSHI_DEKIRU])
 
 lesson(
     lambda: sesi(new=[wataru],

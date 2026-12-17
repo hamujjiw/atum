@@ -186,7 +186,7 @@ def s3(kanji):
            'Use とはいえ after a noun or plain clause to mean "even though …"'),
           ('Meskipun begitu', 'Even though'),
           ['kitaeru', 'tanren', 'jukuren', 'shugyou', 'deshi', 'shishou', 'sensai'], [
-              ('{meishou}とはいえ、{sometimes}{shippai}することもあります', 'Meskipun seorang maestro, kadang bisa gagal juga.', 'Even though a master artisan, mistakes happen too.'),
+              ('{meishou}とはいえ、{sometimes}{shippai}することもあります', 'Meskipun maestro, kadang bisa gagal juga.', 'Even though a master artisan, mistakes happen too.'),
               ('{gijutsu}が{good}とはいえ、{every-day}の{tanren}が{hitsuyou}です', 'Meskipun tekniknya bagus, penempaan tiap hari tetap perlu.', 'Even though the skill is good, daily training is needed.'),
               ('{hobby}とはいえ、{body}を{kitaeru}のは{tough-na}です', 'Meskipun sekadar hobi, melatih badan tetap berat.', 'Even though it is a hobby, training the body is tough.'),
               ('{spring}とはいえ、{asakusa}の{morning-t}はまだ{cold-weather}です', 'Meskipun musim semi, pagi di Asakusa masih dingin.', 'Even though it is spring, Asakusa mornings are cold.'),
@@ -507,7 +507,7 @@ def s8(kanji):
            'Use ゆえに after a noun to mean "because of … (formal)"'),
           ('Oleh karena (resmi)', 'Because of (formal)'),
           ['saisei', 'haiki', 'ondanka', 'haikibutsu', 'toboshii', 'yasei', 'sakugen'], [
-              ('{ondanka}ゆえに、{summer}の{tokyo}はとても{hot-weather}です', 'Oleh karena pemanasan global, musim panas Tokyo amat terik.', 'Due to global warming, summer in Tokyo is very hot.'),
+              ('{ondanka}ゆえに、{summer}の{tokyo}はひじょうに{hot-weather}です', 'Oleh karena pemanasan global, musim panas Tokyo amat terik.', 'Due to global warming, summer in Tokyo is extremely hot.'),
               ('{shigen}の{fusoku}ゆえに、{saisei}の{gijutsu}が{taisetsu}です', 'Oleh karena kekurangan sumber daya, teknologi daur ulang menjadi penting.', 'Due to the shortage of resources, recycling technology is important.'),
               ('{haiki}の{mondai}ゆえに、{new}{houritsu}を{jisshi}します', 'Oleh karena masalah limbah, undang-undang baru dijalankan.', 'Due to disposal issues, a new law is implemented.'),
               ('{saisei}の{doryoku}ゆえに、{shizen}の{junkan}がまもられています', 'Oleh karena usaha pemulihan, siklus alam tetap terjaga.', "Thanks to regeneration efforts, nature's cycle is protected."),
@@ -520,7 +520,8 @@ def s8(kanji):
            'Use にかぎる after a noun or dictionary verb to mean "nothing beats …"'),
           ('Paling mantap', 'Nothing beats'),
           ['sakujo', 'haishutsu', 'setsuden', 'shokubutsu', 'kaishuu', 'shokubutsuen'], [
-              ('{cold-weather}{hi-day}は、{onsen}に{enter-v}にかぎります', 'Di hari dingin, paling mantap memang berendam onsen.', 'On a cold day, nothing beats soaking in a hot spring.'),
+              ('{cold-weather}{hi-day}は、{onsen}に{enter-v}にかぎります', 'Di hari dingin, paling mantap memang berendam onsen.', 'On a cold day, nothing beats soaking in a hot spring.',
+               ['{cold-weather}日は、{onsen}に{enter-v}にかぎります']),
               ('{gomi}の{haishutsu}をへらすには、{saisei}にかぎります', 'Untuk mengurangi pembuangan sampah, paling mantap memang daur ulang.', 'To reduce waste discharge, nothing beats recycling.'),
               ('{tsukareta}{toki}は、{shokubutsuen}を{walk-v}にかぎります', 'Saat lelah, paling mantap berjalan-jalan di kebun raya.', 'When tired, nothing beats walking in a botanical garden.'),
               ('{old}{shorui}は、{suteru-v}にかぎります', 'Untuk berkas lama, paling mantap langsung dibuang saja.', 'For old documents, nothing beats throwing them away.'),

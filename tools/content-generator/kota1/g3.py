@@ -261,7 +261,7 @@ RAAMEN_SORE.why = WHY_KORE
 
 T_ORDER_UDON = SC('Di kedai, kamu mau makan udon. Kamu memanggil pelayan ...',
                   'At a food stall, you want udon. You call the server ...',
-                  SUMI_UDON, [KORE_UDON, UDON_KU])
+                  SUMI_UDON, [KORE_UDON, OCHA_ARIGATOU])
 T_NOT_RAMEN = R('Temanmu menunjuk mangkukmu. Isinya udon:', 'Your friend points at your bowl. It has udon in it:',
                 S('それはラーメンですか。', 'Apakah itu ramen?', 'Is that ramen?', [KORE, WD, KA]), IIE_UDON,
                 [HAI_SOU, SOU_KA])

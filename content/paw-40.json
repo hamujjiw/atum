@@ -367,7 +367,7 @@
               {
                 "pattern": "koto-dekiru",
                 "words": ["younger-sister", "piano", "play-inst", "koto", "can-masu"],
-                "jp": "いもうとはピアノをひくことができます",
+                "jp": "妹はピアノをひくことができます",
                 "meaning": {
                   "id": "Adik perempuan saya bisa bermain piano.",
                   "en": "My younger sister can play the piano."
@@ -1420,9 +1420,11 @@
             "id": "Bilang hobimu adalah menonton sepak bola.",
             "en": "Say your hobby is watching soccer."
           },
-          "accept": ["^(?:しゅみ|趣味)は(?:さっかー)を(?:みる|見る)(?:こと|事)です$"],
+          "accept": [
+            "^(?:(?:わたし|ぼく|僕|私)の)?(?:しゅみ|趣味)は(?:さっかー)を(?:みる|見る)(?:こと|事)です$"
+          ],
           "example": "しゅみはサッカーを見ることです",
-          "words": ["hobby", "soccer", "watch-v", "koto"]
+          "words": ["self", "hobby", "soccer", "watch-v", "koto"]
         },
         {
           "key": "hobby-n-words",
@@ -2986,8 +2988,8 @@
             "id": "Bilang ayahmu bisa menyetir mobil.",
             "en": "Say your father can drive a car."
           },
-          "accept": ["^(?:ちち)は(?:くるま|車)の(?:うんてん|運転)が(?:できます|出来ます)$"],
-          "example": "ちちは車の運転ができます",
+          "accept": ["^(?:ちち|父)は(?:くるま|車)の(?:うんてん|運転)が(?:できます|出来ます)$"],
+          "example": "父は車の運転ができます",
           "words": ["father", "car", "drive-n", "can-masu"]
         },
         {
@@ -2998,9 +3000,11 @@
             "id": "Bilang hobimu adalah memotret.",
             "en": "Say your hobby is taking photos."
           },
-          "accept": ["^(?:しゅみ|趣味)は(?:しゃしん|写真)を(?:とる|撮る)(?:こと|事)です$"],
+          "accept": [
+            "^(?:(?:わたし|ぼく|僕|私)の)?(?:しゅみ|趣味)は(?:しゃしん|写真)を(?:とる|撮る)(?:こと|事)です$"
+          ],
           "example": "しゅみは写真をとることです",
-          "words": ["hobby", "photo", "take-photo", "koto"]
+          "words": ["self", "hobby", "photo", "take-photo", "koto"]
         },
         {
           "key": "mae-transfer",
@@ -3586,9 +3590,13 @@
             "id": "Bilang hobimu adalah menggambar.",
             "en": "Say your hobby is drawing pictures."
           },
-          "accept": ["^(?:しゅみ|趣味)は(?:え|絵)をかく(?:こと|事)です$"],
+          "accept": [
+            "^(?:(?:わたし|ぼく|僕|私)の)?(?:しゅみ|趣味)は(?:え|絵)をかく(?:こと|事)です$",
+            "^(?:(?:わたし|ぼく|僕|私)の)?(?:しゅみ|趣味)は(?:え|絵)を書く(?:こと|事)です$",
+            "^(?:(?:わたし|ぼく|僕|私)の)?(?:しゅみ|趣味)は(?:え|絵)を描く(?:こと|事)です$"
+          ],
           "example": "しゅみはえをかくことです",
-          "words": ["hobby", "picture-n", "koto"]
+          "words": ["self", "hobby", "picture-n", "koto"]
         },
         {
           "key": "palm-mae",
@@ -3698,7 +3706,7 @@
             "en": "Among Japanese dishes, okonomiyaki is the tastiest."
           },
           "tokens": [
-            "にほん",
+            "日本",
             "の",
             "料理",
             "の",
@@ -3710,12 +3718,12 @@
             "おいしい",
             "です"
           ],
-          "distractors": ["ピアノ"],
+          "distractors": ["できません"],
           "alternatives": [
             [
               "おこのみやき",
               "が",
-              "にほん",
+              "日本",
               "の",
               "料理",
               "の",
@@ -3897,7 +3905,7 @@
             "id": "Bilang hobi kakak laki-lakimu bermain bisbol.",
             "en": "Say your older brother’s hobby is playing baseball."
           },
-          "accept": ["^(?:あに)の(?:しゅみ|趣味)は(?:やきゅう|野球)を(?:する)(?:こと|事)です$"],
+          "accept": ["^(?:あに|兄)の(?:しゅみ|趣味)は(?:やきゅう|野球)を(?:する)(?:こと|事)です$"],
           "example": "あにのしゅみはやきゅうをすることです",
           "words": ["older-brother", "hobby", "baseball", "do-v", "koto"]
         },
@@ -3910,10 +3918,11 @@
             "en": "Say before buying a ticket, press this button."
           },
           "accept": [
-            "^(?:きっぷ|切符)を(?:かう|買う)(?:まえに|前に)(?:この)(?:ぼたん)を(?:おします|押します)$"
+            "^(?:きっぷ|切符)を(?:かう|買う)(?:まえに|前に)(?:この)(?:ぼたん)を(?:おします|押します)$",
+            "^(?:きっぷ|切符)を(?:かう|買う)(?:まえに|前に)(?:この)(?:ぼたん)を(?:おして|押して)ください$"
           ],
           "example": "きっぷを買う前にこのボタンをおします",
-          "words": ["ticket", "buy-v", "before-n", "this-n", "button-n", "push-masu"]
+          "words": ["ticket", "buy-v", "before-n", "this-n", "button-n", "push-masu", "push-te"]
         },
         {
           "key": "review-listen",

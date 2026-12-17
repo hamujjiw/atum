@@ -54,7 +54,7 @@ CHATS = [
     ('paw-249', 'museum',
      'Di pagi berembun beku, {nama} menemanimu melihat pameran sejarah Kastil Aoba dan Date Masamune.',
      'On a frosty morning, {nama} accompanies you to a history exhibit on Aoba Castle and Date Masamune.', [
-         ('今朝、雨がやんでから、何か見ましたか。', 'はい、雨がやんだかないかのうちに、空に虹がでました。',
+         ('今朝、雨がやんでから、何か見ましたか。', 'はい、雨がやんだかやまないかのうちに、空に虹がでました。',
           ['いいえ、きゅうれきの言葉はおぼえたそばから、わすれてしまいます。', 'はい、先生は暦を見るなり、西暦の記録をかきました。'],
           'Baru saja hujan berhenti, pelangi langsung muncul di langit.',
           'Hardly had the rain stopped when a rainbow appeared in the sky.',
@@ -119,7 +119,7 @@ CHATS = [
           ['seizei']),
          ('この辞典をつかってみて、どうでしたか。', '辞典がいかに便利かよくわかりました。',
           ['出典の確認がいかに重要かわかりました。', '入試がいかに難しいかせんぱいにききました。'],
-          'Kamu paham benar betapa praktisnya kamus referensi tersebut.',
+          'Kamu paham benar betapa praktisnya kamus referensi itu.',
           'You clearly realized how handy the reference dictionary is.',
           ['ikani']),
      ]),

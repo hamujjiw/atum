@@ -26,7 +26,7 @@ PROPER = {'Osaka', 'Tokyo', 'Kobe', 'Umeda', 'Kuromon', 'Tsutenkaku', 'Shinsekai
 def _prompt(sentence):
     first = sentence.split(' ', 1)[0].rstrip(',.:;!?')
     base = first[:-2] if first.endswith("'s") else first
-    if first in PROPER or base in PROPER or first.isupper():
+    if first in PROPER or base in PROPER or (len(first) > 1 and first.isupper()):
         return sentence
     return sentence[0].lower() + sentence[1:]
 
@@ -51,12 +51,13 @@ class SrcPaw:
         missing = [w for w in words if w not in self.keys]
         assert not missing, (key, missing)
         p.patterns[key] = {'title': title, 'reason': text(*reason)}
-        L = [p.line(t, i, e, key) for t, i, e in lines]
+        L = [p.line(*spec[:3], key) for spec in lines]
         example = p.render(lines[0][0], kana=True)
         n = len(self.steps)
         k = f's{n + 1}'
-        writes = [p.write(f'{k}-write-{j + 1}', key, t, f'Katakan: {_prompt(i)}', f'Say: {_prompt(e)}')
-                  for j, (t, i, e) in enumerate(lines[:writes])]
+        writes = [p.write(f'{k}-write-{j + 1}', key, [spec[0], *spec[3]] if len(spec) > 3 else spec[0],
+                          f'Katakan: {_prompt(spec[1])}', f'Say: {_prompt(spec[2])}')
+                  for j, spec in enumerate(lines[:writes])]
         exercises = [
             understand(f'{k}-listen', 'listen', [L[0]], [L[1]], [L[2]]),
             writes[0],

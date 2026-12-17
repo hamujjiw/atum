@@ -3,13 +3,13 @@ from paw01 import PAW01, match, step, text, word
 
 WORDS = [
     word('friend', 'ともだち', 'teman', 'friend'),
-    word('family', 'かぞく', 'keluarga', 'family'),
-    word('father', 'ちち', 'ayah saya', 'my father'),
-    word('mother', 'はは', 'ibu saya', 'my mother'),
-    word('older-brother', 'あに', 'kakak laki-laki saya', 'my older brother'),
-    word('older-sister', 'あね', 'kakak perempuan saya', 'my older sister'),
-    word('younger-brother', 'おとうと', 'adik laki-laki', 'younger brother'),
-    word('younger-sister', 'いもうと', 'adik perempuan', 'younger sister'),
+    word('family', 'かぞく', 'keluarga', 'family', '家族'),
+    word('father', 'ちち', 'ayah saya', 'my father', '父'),
+    word('mother', 'はは', 'ibu saya', 'my mother', '母'),
+    word('older-brother', 'あに', 'kakak laki-laki saya', 'my older brother', '兄'),
+    word('older-sister', 'あね', 'kakak perempuan saya', 'my older sister', '姉'),
+    word('younger-brother', 'おとうと', 'adik laki-laki', 'younger brother', '弟'),
+    word('younger-sister', 'いもうと', 'adik perempuan', 'younger sister', '妹'),
     word('your-father', 'おとうさん', 'ayah (sapaan)', 'father (address)'),
     word('your-mother', 'おかあさん', 'ibu (sapaan)', 'mother (address)'),
     word('your-older-brother', 'おにいさん', 'kakak laki-laki (sapaan)', 'older brother (address)'),
@@ -17,7 +17,7 @@ WORDS = [
     word('child', 'こども', 'anak', 'child'),
     word('man', 'おとこ', 'laki-laki', 'man'),
     word('woman', 'おんな', 'perempuan', 'woman'),
-    word('who', 'だれ', 'siapa', 'who'),
+    word('who', 'だれ', 'siapa', 'who', '誰'),
     word('who-polite', 'どなた', 'siapa (lebih sopan)', 'who (more polite)'),
     word('everyone', 'みなさん', 'semuanya (sapaan)', 'everyone (address)'),
     word('goodbye', 'さようなら', 'selamat tinggal', 'goodbye'),
@@ -125,7 +125,7 @@ PAW02 = {
     'carriers': CARRIERS,
     'steps': [
         step('one', 'Tanya peran', 'Ask about a role', [
-            {'words': GROUPS[0]},
+            {'words': list(GROUPS[0])},
             pattern('ask', 'Tambah か untuk bertanya.', 'Add か to ask.', ASK_STUDENT, YES_STUDENT),
         ], [
             first_utterance('ask-listen', [ASK_STUDENT, YES_STUDENT], ASK_TEACHER, YES_TEACHER),

@@ -92,8 +92,8 @@ lesson(
 
 @exam_extra
 def _r_atatakai(s):
-    reply(s, 'Nenek Sato membawakanmu sup panas. Sambil menaruh mangkuknya, ia bilang:',
-          'Mrs. Sato brings you some hot soup. Setting the bowl down, she says:', SAMETA, ATATAKAI_UCHI,
+    scene(s, 'Nenek Sato membawakanmu sup panas. Sambil menaruh mangkuknya, ia bilang:',
+          'Mrs. Sato brings you some hot soup. Setting the bowl down, she says:', ATATAKAI_UCHI,
           [WAKAI_HITO, HIERU_YORU])
 
 
@@ -207,8 +207,8 @@ lesson(
 
 @exam_extra
 def _r_nebusoku(s):
-    reply(s, 'Temanmu bertanya kenapa kamu kelihatan lelah. Kamu menjawab:',
-          'Your friend asks why you look tired. You answer:', YONAKA_OKITA, NEBUSOKU, [MAKURA_KATTA, WAKAI_HITO])
+    scene(s, 'Temanmu bertanya kenapa kamu kelihatan lelah. Kamu menjawab:',
+          'Your friend asks why you look tired. You answer:', NEBUSOKU, [MAKURA_KATTA, WAKAI_HITO])
 
 
 # ---------- Pelajaran 4: malam yang dingin ----------
@@ -471,8 +471,8 @@ KUSURI_DASHIMASU = S('くすりを出しますから、毎日飲んでくださ�
 
 
 def _r_odaijini(s):
-    reply(s, 'Pemeriksaan selesai. Kamu berterima kasih ke dokter, lalu dokter menjawab:',
-          'The examination is over. You thank the doctor, and the doctor replies:', KUSURI_DASHIMASU, ODAIJINI,
+    scene(s, 'Pemeriksaan selesai dan dokter sudah memberi obat. Dokter menutup dengan ucapan:',
+          'The examination is over and the doctor gave you medicine. The doctor closes with:', ODAIJINI,
           [HAKIKE_ARU, CHUUSHA_SURU])
 
 

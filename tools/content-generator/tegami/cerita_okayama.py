@@ -416,7 +416,7 @@ STORIES = [
         'title_en': 'Practice at the inn',
         'panels': [
             {
-                'scene': 'toko',
+                'scene': 'rumah',
                 'caption': 'Kucingmu mulai kerja di penginapan tradisional. Atum datang dari Fukuoka dan pura-pura jadi tamu untuk latihan.',
                 'caption_en': 'Your cat starts working at a traditional inn. Atum comes from Fukuoka and plays a guest for practice.',
                 'cats': {'me': 'happy', 'atum': 'idle'},
@@ -424,7 +424,7 @@ STORIES = [
                 'lines': [('me', 'いらっしゃいませ。どうぞお入りください。'), ('atum', 'しつれいします。')],
             },
             {
-                'scene': 'toko',
+                'scene': 'rumah',
                 'caption': 'Pertama, tamu menulis nama di buku tamu.',
                 'caption_en': 'First, the guest writes their name in the guestbook.',
                 'cats': {'me': 'idle', 'atum': 'idle'},
@@ -432,7 +432,7 @@ STORIES = [
                 'lines': [('me', 'こちらでおまちください。'), ('me', 'おなまえをお書きください。')],
             },
             {
-                'scene': 'toko',
+                'scene': 'rumah',
                 'caption': 'Lalu tamu dipersilakan duduk dan ditawari minuman.',
                 'caption_en': 'Then the guest is shown a seat and offered a drink.',
                 'cats': {'me': 'happy', 'atum': 'happy'},
@@ -442,7 +442,7 @@ STORIES = [
                            'Terima kasih, saya nikmati.', 'Thank you, I will enjoy it.')],
             },
             {
-                'scene': 'toko',
+                'scene': 'rumah',
                 'caption': 'Terakhir, mengantar tamu ke kamar. Atum mengangguk puas.',
                 'caption_en': 'Last, taking the guest to the room. Atum nods, pleased.',
                 'cats': {'me': 'cheer', 'atum': 'happy'},
@@ -450,12 +450,12 @@ STORIES = [
                 'lines': [('me', 'おへやへごあんないします。')],
             },
             {
-                'scene': 'toko',
-                'caption': 'Atum ingin berterima kasih kepada manajer penginapan, tapi manajernya sudah pulang.',
-                'caption_en': "Atum wants to thank the inn's manager, but the manager has already gone home.",
+                'scene': 'rumah',
+                'caption': 'Atum ingin berterima kasih kepada Bapak Guru, tapi beliau sudah pulang.',
+                'caption_en': 'Atum wants to thank the teacher, but he has already gone home.',
                 'cats': {'me': 'idle', 'atum': 'idle'},
                 'outfits': {'me': 'celemek', 'atum': 'koper'},
-                'lines': [('me', 'てんちょうはお帰りになりました。'), ('atum', 'そうですか。じゃ、あしたもういちど来ます。')],
+                'lines': [('me', '先生はもうお帰りになりました。'), ('atum', 'そうですか。じゃ、あしたもういちど来ます。')],
             },
         ],
         'questions': [

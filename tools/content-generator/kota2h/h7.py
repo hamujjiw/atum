@@ -191,7 +191,7 @@ GINKOU_SHIMERU_Q = S('ぎんこうは何時にしめますか。', 'Bank tutup j
 
 T_RAINING = R('Temanmu menelepon dan bertanya. Di luar sedang hujan:', "Your friend calls and asks. It's raining outside:",
               AME_FUTTE_IRU_Q, S('はい、ふっています。', 'Ya, sedang hujan.', "Yes, it's raining.", [TE_IMASU]),
-              [AME_FUTTE, TEREBI_MITE])
+              [GOHAN_TABETE_IRU, TEREBI_MITE])
 T_DOING = R('Ibumu menelepon dan bertanya. Kamu sedang makan:', "Your mother calls and asks. You're eating:",
             NANI_SHITE, GOHAN_TABETE_IRU, [TEREBI_MITE, RINA_BENKYOU_TE])
 T_CLOSE_WIN = SC('Hujan masuk lewat jendela kelas. Kamu minta teman di dekat jendela menutupnya ...',
@@ -299,9 +299,9 @@ SUMIMASEN_KARIRU = S('すみません、トイレをかりてもいいですか�
 T_PHOTO = SC('Di museum, tanyakan ke petugas apakah boleh foto:',
              "At the museum, you want to photograph a painting but aren't sure it's allowed. You ask the staff ...",
              SHASHIN_TOTTEMO, [SHASHIN_TORU, TOTTEMO_II])
-T_SEAT = R('Seseorang tanya kursi kosong di sebelahmu. Jawab:',
+T_SEAT = R('Seseorang tanya kursi kosong di sebelahmu. Kamu mempersilakannya:',
            'On the train, someone points at the empty seat next to you and asks. You let them:',
-           SUWATTEMO, HAI_DOUZO, [SUWATTE_KUDASAI, KAETTEMO])
+           SUWATTEMO, HAI_DOUZO, [PEN_KARIRU, KAETTEMO])
 T_UMBRELLA = SC('Hujan turun dan kamu tidak bawa payung. Kamu bertanya ke petugas hotel ...',
                 "It's raining and you don't have an umbrella. You ask the hotel clerk ...",
                 KASA_KARITEMO, [PEN_KARIRU, HAITTEMO])
@@ -435,7 +435,7 @@ P_ASA_KURU = S('あさは人がすくないですよ。', 'Pagi hari orangnya se
 P_TOTTE_KUDASAI = S('すみません、しゃしんをとってください。', 'Permisi, tolong fotokan saya.', 'Excuse me, could you take a picture of me?',
                     [TE_KUDASAI])
 
-P_FIRST_TIME = R('Petugas kuil yang ramah bertanya. Ini kunjungan pertamamu:', 'A friendly shrine attendant asks. It is your first visit:',
+P_FIRST_TIME = R('Petugas kuil yang ramah bertanya. Kamu jarang datang ke sini:', 'A friendly shrine attendant asks. You rarely come here:',
                  P_YOKU_KURU, P_HAJIMETE, [HAI_DOUZO, KIPPU_MISETE])
 P_ASK_PHOTO = SC('Di depan gerbang torii, kamu ingin minta turis lain memotretmu ...',
                  'In front of the torii gate, you want to ask another tourist to take your picture ...',

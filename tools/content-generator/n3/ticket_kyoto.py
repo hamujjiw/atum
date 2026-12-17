@@ -98,9 +98,54 @@ SPEC = [
 ]
 
 
+PROMPTS_EN = {
+    'Kamu baru saja tiba di kantor pagi ini. Beri tahu seniormu:':
+        'You just arrived at the office this morning. Tell your senior:',
+    'Di kantormu, karyawan wajib pakai seragam. Jelaskan ke pegawai baru:':
+        'At your office, staff are required to wear uniforms. Explain to a new hire:',
+    'Kamu bekerja di Osaka sebagai penerjemah. Perkenalkan dirimu:':
+        'You work in Osaka as an interpreter. Introduce yourself:',
+    'Temanmu tanya soal takoyaki. Bilang makin dimakan makin enak:':
+        'Your friend asks about takoyaki. Say it gets tastier the more you eat:',
+    'Hari ini ada potongan harga, jadi barangnya murah. Jelaskan ke temanmu:':
+        'There is a discount today, so things are cheap. Explain to your friend:',
+    'Ada jam bermerek yang murah sekali. Bilang jam itu tidak mungkin asli:':
+        'A designer watch is suspiciously cheap. Say there is no way it is real:',
+    'Kamu bingung mau beli oleh-oleh apa. Usulkan kue manis:':
+        'You are not sure what souvenir to buy. Suggest sweets:',
+    'Temanmu tanya akhir pekanmu. Bilang kamu tidur melulu:':
+        'Your friend asks about your weekend. Say you did nothing but sleep:',
+    'Kamu lupa mematikan lampu kamar. Akui ke teman serumah:':
+        'You forgot to turn off the room light. Admit it to your roommate:',
+    'Setiap kali datang ke Osaka, kamu makan takoyaki. Ceritakan:':
+        'Every time you come to Osaka, you eat takoyaki. Say this:',
+    'Kembang api festival indah sekali, sampai kamu mau nangis. Ceritakan:':
+        'The festival fireworks are so pretty you almost cried. Say this:',
+    'Begitu kamu keluar rumah, hujan turun. Ceritakan:':
+        'The moment you stepped outside, it started raining. Say this:',
+    'Temanmu cemas soal presentasi. Bilang tidak perlu khawatir:':
+        'Your friend is nervous about a presentation. Say there is no need to worry:',
+    'Besok ujian. Jelaskan kenapa kamu tidak bisa bolos:':
+        'There is an exam tomorrow. Explain why you cannot skip it:',
+    'Dibanding Tokyo, sewa di Osaka murah. Jelaskan ke teman dari Kyoto:':
+        'Compared to Tokyo, rent in Osaka is cheap. Explain to a friend from Kyoto:',
+    'Sekalipun meninggalkan Osaka, kamu tidak akan lupa. Pamit ke temanmu:':
+        'Even if you leave Osaka, you will not forget it. Say goodbye to your friend:',
+    'Lengkapi: kamu mencatat supaya tidak lupa.':
+        'Complete: you take notes so that you do not forget.',
+    'Lengkapi: telat lima menit juga tidak apa-apa.':
+        'Complete: being five minutes late is fine too.',
+    'Tulis: Bagi saya, Osaka adalah kota yang istimewa.':
+        'Write: To me, Osaka is a special city.',
+    'Tulis: Karena sudah datang ke Osaka, saya mau makan takoyaki.':
+        'Write: Since I have come all the way to Osaka, I want to eat takoyaki.',
+}
+
+
 def build_ticket_kyoto(kamus):
     return build_ticket(kamus, SPEC, LIMIT, 'tq', TICKET_ID, 'osaka', 'kyoto', TICKET_PASS_SCORE,
                         text('Tes Tiket Osaka → Kyoto', 'Osaka → Kyoto Ticket Test'),
                         text('Hari Terakhir di Osaka sebelum Pindah ke Kyoto', 'Last Day in Osaka before Moving to Kyoto'),
                         # `きた` pada tq-20 adalah 来た (datang), bukan 北 (utara).
-                        item_fixes={'tq-20': ({'vocab:paw-19:north'}, ['vocab:kimasu'])})
+                        item_fixes={'tq-20': ({'vocab:paw-19:north'}, ['vocab:kimasu'])},
+                        prompts_en=PROMPTS_EN)

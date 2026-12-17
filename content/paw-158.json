@@ -94,7 +94,7 @@
         "id": "yakin keliru",
         "en": "was convinced"
       },
-      "spellings": ["思い込んでいました"],
+      "spellings": ["思い込んでいました", "思いこんでいました"],
       "form": true
     },
     {
@@ -104,7 +104,7 @@
         "id": "mengisi (tulisan)",
         "en": "fill in"
       },
-      "spellings": ["書き込みます"],
+      "spellings": ["書き込みます", "書きこみます"],
       "form": true
     },
     {
@@ -114,7 +114,7 @@
         "id": "melompat masuk",
         "en": "jumped in"
       },
-      "spellings": ["飛び込みました"],
+      "spellings": ["飛び込みました", "飛びこみました"],
       "form": true
     },
     {
@@ -286,8 +286,8 @@
           "kind": "write",
           "target": "ni-kotaete",
           "prompt": {
-            "id": "Katakan: memenuhi harapan penggemar, dia berusaha sekuat tenaga.",
-            "en": "Say: in response to the fans, he gives it his all."
+            "id": "Katakan: menanggapi suara penggemar, dia berusaha sekuat tenaga.",
+            "en": "Say: in response to the fans' voices, he gives it his all."
           },
           "accept": [
             "^(?:ふぁん)の(?:こえ|声)にこたえて(?:かれ|彼)は(?:せいいっぱい|精一杯)(?:がんばります|頑張ります)$"
@@ -946,7 +946,7 @@
             "en": "Say: he was convinced the responsibility was mine."
           },
           "accept": [
-            "^(?:かれ|彼)は(?:せきにん|責任)が(?:わたし|ぼく|僕|私)にあると(?:おもいこんでいました|思い込んでいました)$"
+            "^(?:かれ|彼)は(?:せきにん|責任)が(?:わたし|ぼく|僕|私)にあると(?:おもいこんでいました|思いこんでいました|思い込んでいました)$"
           ],
           "example": "彼は責任が私にあると思い込んでいました",
           "words": ["kare", "sekinin", "self", "omoikonde-imashita"]
@@ -959,7 +959,9 @@
             "id": "Katakan: saya mengisi nama dan alamat.",
             "en": "Say: I fill in my name and address."
           },
-          "accept": ["^(?:なまえ|名前)と(?:じゅうしょ|住所)を(?:かきこみます|書き込みます)$"],
+          "accept": [
+            "^(?:なまえ|名前)と(?:じゅうしょ|住所)を(?:かきこみます|書きこみます|書き込みます)$"
+          ],
           "example": "名前と住所を書き込みます",
           "words": ["name", "juusho", "kakikomimasu"]
         },
@@ -968,12 +970,12 @@
           "kind": "write",
           "target": "komu",
           "prompt": {
-            "id": "Katakan: saya melompat masuk ke kereta.",
-            "en": "Say: I jumped onto the train."
+            "id": "Katakan: saya melompat masuk ke kolam renang.",
+            "en": "Say: I jumped into the pool."
           },
-          "accept": ["^(?:でんしゃ|電車)に(?:とびこみました|飛び込みました)$"],
-          "example": "電車に飛び込みました",
-          "words": ["train", "tobikomimashita"]
+          "accept": ["^(?:ぷーる)に(?:とびこみました|飛びこみました|飛び込みました)$"],
+          "example": "プールに飛び込みました",
+          "words": ["pool", "tobikomimashita"]
         },
         {
           "key": "s1-match-1",
@@ -1625,8 +1627,8 @@
           "kind": "write",
           "target": "ni-kotaete",
           "prompt": {
-            "id": "Katakan: memenuhi harapan penggemar, dia berusaha sekuat tenaga.",
-            "en": "Say: in response to the fans, he gives it his all."
+            "id": "Katakan: menanggapi suara penggemar, dia berusaha sekuat tenaga.",
+            "en": "Say: in response to the fans' voices, he gives it his all."
           },
           "accept": [
             "^(?:ふぁん)の(?:こえ|声)にこたえて(?:かれ|彼)は(?:せいいっぱい|精一杯)(?:がんばります|頑張ります)$"
@@ -1639,12 +1641,12 @@
           "kind": "write",
           "target": "komu",
           "prompt": {
-            "id": "Katakan: saya melompat masuk ke kereta.",
-            "en": "Say: I jumped onto the train."
+            "id": "Katakan: saya melompat masuk ke kolam renang.",
+            "en": "Say: I jumped into the pool."
           },
-          "accept": ["^(?:でんしゃ|電車)に(?:とびこみました|飛び込みました)$"],
-          "example": "電車に飛び込みました",
-          "words": ["train", "tobikomimashita"]
+          "accept": ["^(?:ぷーる)に(?:とびこみました|飛びこみました|飛び込みました)$"],
+          "example": "プールに飛び込みました",
+          "words": ["pool", "tobikomimashita"]
         },
         {
           "key": "s3-match-1-2",
@@ -1901,7 +1903,7 @@
             "id": "Baik guru maupun murid, aturannya sama.",
             "en": "Whether teacher or student, the rules are the same."
           },
-          "tokens": ["教師", "にしろ", "せいと", "にしろ、", "ルール", "は", "同じ", "です"],
+          "tokens": ["教師", "にしろ", "生徒", "にしろ、", "ルール", "は", "同じ", "です"],
           "distractors": ["変わりました"],
           "key": "three-267-l06"
         },
@@ -2176,7 +2178,7 @@
             "en": "Say: he was convinced the responsibility was mine."
           },
           "accept": [
-            "^(?:かれ|彼)は(?:せきにん|責任)が(?:わたし|ぼく|僕|私)にあると(?:おもいこんでいました|思い込んでいました)$"
+            "^(?:かれ|彼)は(?:せきにん|責任)が(?:わたし|ぼく|僕|私)にあると(?:おもいこんでいました|思いこんでいました|思い込んでいました)$"
           ],
           "example": "彼は責任が私にあると思い込んでいました",
           "words": ["kare", "sekinin", "self", "omoikonde-imashita"]
@@ -2203,7 +2205,9 @@
             "id": "Katakan: saya mengisi nama dan alamat.",
             "en": "Say: I fill in my name and address."
           },
-          "accept": ["^(?:なまえ|名前)と(?:じゅうしょ|住所)を(?:かきこみます|書き込みます)$"],
+          "accept": [
+            "^(?:なまえ|名前)と(?:じゅうしょ|住所)を(?:かきこみます|書きこみます|書き込みます)$"
+          ],
           "example": "名前と住所を書き込みます",
           "words": ["name", "juusho", "kakikomimasu"]
         },
@@ -2330,7 +2334,7 @@
             "id": "Bukannya matahari keluar, malah hujan turun.",
             "en": "Far from the sun coming out, it started to rain."
           },
-          "tokens": ["太陽", "が", "出る", "どころか、", "雨", "が", "ふりだしました"],
+          "tokens": ["太陽", "が", "出る", "どころか、", "雨", "が", "降り出しました"],
           "distractors": ["みがく"],
           "key": "four-345-l06"
         },
@@ -2571,7 +2575,9 @@
             "id": "Katakan: saya mengisi nama dan alamat.",
             "en": "Say: I fill in my name and address."
           },
-          "accept": ["^(?:なまえ|名前)と(?:じゅうしょ|住所)を(?:かきこみます|書き込みます)$"],
+          "accept": [
+            "^(?:なまえ|名前)と(?:じゅうしょ|住所)を(?:かきこみます|書きこみます|書き込みます)$"
+          ],
           "example": "名前と住所を書き込みます",
           "words": ["name", "juusho", "kakikomimasu"]
         },
@@ -2580,12 +2586,12 @@
           "kind": "write",
           "target": "komu",
           "prompt": {
-            "id": "Katakan: saya melompat masuk ke kereta.",
-            "en": "Say: I jumped onto the train."
+            "id": "Katakan: saya melompat masuk ke kolam renang.",
+            "en": "Say: I jumped into the pool."
           },
-          "accept": ["^(?:でんしゃ|電車)に(?:とびこみました|飛び込みました)$"],
-          "example": "電車に飛び込みました",
-          "words": ["train", "tobikomimashita"]
+          "accept": ["^(?:ぷーる)に(?:とびこみました|飛びこみました|飛び込みました)$"],
+          "example": "プールに飛び込みました",
+          "words": ["pool", "tobikomimashita"]
         },
         {
           "kind": "drill",
@@ -2768,8 +2774,8 @@
           "kind": "write",
           "target": "ni-kotaete",
           "prompt": {
-            "id": "Katakan: memenuhi harapan penggemar, dia berusaha sekuat tenaga.",
-            "en": "Say: in response to the fans, he gives it his all."
+            "id": "Katakan: menanggapi suara penggemar, dia berusaha sekuat tenaga.",
+            "en": "Say: in response to the fans' voices, he gives it his all."
           },
           "accept": [
             "^(?:ふぁん)の(?:こえ|声)にこたえて(?:かれ|彼)は(?:せいいっぱい|精一杯)(?:がんばります|頑張ります)$"
@@ -2782,12 +2788,12 @@
           "kind": "write",
           "target": "komu",
           "prompt": {
-            "id": "Katakan: saya melompat masuk ke kereta.",
-            "en": "Say: I jumped onto the train."
+            "id": "Katakan: saya melompat masuk ke kolam renang.",
+            "en": "Say: I jumped into the pool."
           },
-          "accept": ["^(?:でんしゃ|電車)に(?:とびこみました|飛び込みました)$"],
-          "example": "電車に飛び込みました",
-          "words": ["train", "tobikomimashita"]
+          "accept": ["^(?:ぷーる)に(?:とびこみました|飛びこみました|飛び込みました)$"],
+          "example": "プールに飛び込みました",
+          "words": ["pool", "tobikomimashita"]
         },
         {
           "key": "rev-write-a2",
@@ -2812,7 +2818,7 @@
             "en": "Say: he was convinced the responsibility was mine."
           },
           "accept": [
-            "^(?:かれ|彼)は(?:せきにん|責任)が(?:わたし|ぼく|僕|私)にあると(?:おもいこんでいました|思い込んでいました)$"
+            "^(?:かれ|彼)は(?:せきにん|責任)が(?:わたし|ぼく|僕|私)にあると(?:おもいこんでいました|思いこんでいました|思い込んでいました)$"
           ],
           "example": "彼は責任が私にあると思い込んでいました",
           "words": ["kare", "sekinin", "self", "omoikonde-imashita"]
@@ -2885,13 +2891,13 @@
             "を",
             "切った",
             "ところ、",
-            "あに",
+            "兄",
             "に",
             "似ている",
             "と",
             "言われました"
           ],
-          "distractors": ["期待"],
+          "distractors": ["変わりました"],
           "key": "review-429-l06"
         },
         {

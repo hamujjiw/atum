@@ -87,7 +87,8 @@ lesson(
 
 @exam_extra
 def _r_doushita(s):
-    reply(s, 'Temanmu terlihat lemas. Kamu bertanya dulu:', 'Your friend looks drained. You ask first:',
+    reply(s, 'Kamu terlihat lemas. Temanmu bertanya dulu, lalu kamu menjawab bahwa kamu lapar:',
+          'You look drained. Your friend asks first, and you answer that you are hungry:',
           DAIJOUBU_Q, ONAKA, [ISSHO_TABE, MAYOTTA])
 
 
@@ -350,8 +351,8 @@ def _s_butaniku(s):
 
 @exam_extra
 def _r_mou(s):
-    reply(s, 'Temanmu menawari okonomiyaki lagi. Kamu sudah kenyang sekali:',
-          "Your friend offers you more okonomiyaki. You're completely full:", OKONOMI_TSUKURERU, MOU_TABERARENAI,
+    scene(s, 'Temanmu menawari okonomiyaki lagi. Kamu sudah kenyang sekali:',
+          "Your friend offers you more okonomiyaki. You're completely full:", MOU_TABERARENAI,
           [HAI_TABERARERU, SUSHI_Q])
 
 

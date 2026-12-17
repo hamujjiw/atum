@@ -188,14 +188,14 @@ def _build():
                 p.write(
                     's2-write-jitensha',
                     'te-kurenai',
-                    '{bicycle}を{lend-te}{moraenai}？',
+                    '{bicycle}を{lend-te}{moraenai|kurenai}？',
                     'Minta tolong santai: bisa pinjamin sepedanya?',
                     'Ask casually: could you lend me the bicycle?',
                 ),
                 p.write(
                     's2-write-kagi',
                     'te-kurenai',
-                    '{kagi}を{kaeshite}{kurenai}？',
+                    '{kagi}を{kaeshite}{kurenai|moraenai}？',
                     'Minta tolong santai: bisa kembalikan kuncinya?',
                     'Ask casually: can you give the key back?',
                 ),
@@ -286,7 +286,7 @@ def _build():
                 p.write(
                     'palm-kurenai',
                     'te-kurenai',
-                    '{chotto}{help-te}{kurenai}？',
+                    '{chotto}{help-te}{kurenai|moraenai}？',
                     'Minta tolong santai: bisa bantu aku sebentar?',
                     'Ask casually: can you help me for a bit?',
                 ),
@@ -317,7 +317,7 @@ def _build():
                 p.write(
                     'rev-kurenai',
                     'te-kurenai',
-                    '{kagi}を{kaeshite}{kurenai}？',
+                    '{kagi}を{kaeshite}{kurenai|moraenai}？',
                     'Minta tolong santai: bisa kembalikan kuncinya?',
                     'Ask casually: can you give the key back?',
                 ),

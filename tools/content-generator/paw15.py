@@ -111,7 +111,7 @@ PAW15 = P.build([
         understand('tool-read', 'read', [TAXI_HOME], [SUBWAY_GO], [BIKE_PARK]),
         P.carrier('carrier-den', 'train', ['train', 'car', 'bicycle']),
         P.carrier('carrier-kuruma', 'car', ['car', 'train', 'taxi']),
-        P.write('tool-guided', 'de-tool', orders(['{train}で', dest('school')], '{go-masu}'),
+        P.write('tool-guided', 'de-tool', orders(['{train}で', dest('school')], '{go-masu}', pre='[{self}は]'),
                 'Bilang kamu pergi ke sekolah naik kereta.', 'Say you go to school by train.'),
         match('vehicle-words', GROUPS['vehicles']),
         match('ride-thing-words', GROUPS['ride-things']),
@@ -136,7 +136,7 @@ PAW15 = P.build([
     ], [
         understand('to-listen', 'listen', [ASK_WHO, SAY_FRIEND], [ASK_WHO, SAY_FAMILY], [ASK_HOW, SAY_BUS]),
         understand('to-read', 'read', [FAMILY_EAT], [FRIEND_STUDY], [FRIEND_GO]),
-        P.write('to-guided', 'to', orders(['{friend}と', dest('park')], '{go-masu}'),
+        P.write('to-guided', 'to', orders(['{friend}と', dest('park')], '{go-masu}', pre='[{self}は]'),
                 'Bilang kamu pergi ke taman dengan teman.', 'Say you go to the park with a friend.'),
         match('route-words', GROUPS['route']),
         match('adj-words', GROUPS['adj']),
@@ -144,7 +144,7 @@ PAW15 = P.build([
     step('four', 'Naik apa, di mana, dengan siapa', 'How, where, with whom', [], [
         understand('mix-listen', 'listen', [ASK_HOW, SAY_CAR], [ASK_HOW, SAY_SHINKANSEN], [ASK_WHO, SAY_FAMILY]),
         understand('mix-read', 'read', [STATION_RIDE], [STATION_OFF], [MOTHER_SHOP]),
-        P.write('tool-transfer', 'de-tool', orders(['{airplane}で', dest('japan')], '{go-masu}'),
+        P.write('tool-transfer', 'de-tool', orders(['{airplane}で', dest('japan')], '{go-masu}', pre='[{self}は]'),
                 'Bilang kamu pergi ke Jepang naik pesawat.', 'Say you go to Japan by plane.'),
         P.write('place-transfer', 'de-place', '[{self}は]{station}で{get-off-masu}', 'Bilang kamu turun di stasiun.',
                 'Say you get off at the station.'),
@@ -152,14 +152,14 @@ PAW15 = P.build([
                 'Say you eat with your family.'),
     ]),
     step('palm', 'Pilih perjalanan dan teman', 'Pick your ride and company', [], [
-        P.write('palm-tool', 'de-tool', ['なにで{go-masu}か', '何で{go-masu}か', 'なんで{go-masu}か'], 'Tanya pergi naik apa.', 'Ask how someone is going.'),
+        P.write('palm-tool', 'de-tool', ['なにで{go-masu}か', '何で{go-masu}か'], 'Tanya pergi naik apa.', 'Ask how someone is going.'),
         P.write('palm-place', 'de-place', '[{self}は]{park}で{walk-masu}', 'Bilang kamu berjalan kaki di taman.',
                 'Say you walk in the park.'),
         P.write('palm-to', 'to', '{who}と{go-masu}か', 'Tanya pergi dengan siapa.', 'Ask who someone is going with.'),
         understand('palm-listen', 'listen', [ASK_WHO, SAY_FAMILY], [ASK_WHO, SAY_FRIEND], [ASK_HOW, SAY_CAR]),
     ]),
     step('review', 'Ingat lagi', 'Recall it', [], [
-        P.write('review-tool', 'de-tool', orders(['{bicycle}で', dest('park')], '{go-masu}'),
+        P.write('review-tool', 'de-tool', orders(['{bicycle}で', dest('park')], '{go-masu}', pre='[{self}は]'),
                 'Bilang kamu pergi ke taman naik sepeda.', 'Say you go to the park by bike.'),
         P.write('review-place', 'de-place', '{bus}は{bus-stop}で{stop-masu}', 'Bilang busnya berhenti di halte.',
                 'Say the bus stops at the bus stop.'),

@@ -68,9 +68,10 @@ for _x in (SORE_SANBAN, SORE_YONBAN, SORE_GOBAN_Q, KORE_NIBAN_Q, KORE_YONBAN_Q):
 T_SET_TWO = SC('Di kedai, paket makan nomor dua kelihatan enak. Kamu bilang ke pelayan ...',
                'At a food stall, set meal number two looks good. You tell the server ...',
                NIBAN_KU, [KORE_NIBAN_Q, HAI_NIBAN])
-T_WRONG_NO = R('Pelayan menaruh paket nomor dua. Kamu pesan nomor lima:', 'The server sets down set number two. You ordered number five:',
-               KORE_NIBAN_Q, S('いいえ、ごばんです。すみません。', 'Bukan, nomor lima. Maaf, ya.', "No, it's number five. Sorry."),
-               [HAI_SOU, SOU_KA])
+T_WRONG_NO = SC('Pelayan menaruh paket nomor dua, padahal kamu pesan nomor lima. Kamu bilang ...',
+                'The server sets down set number two, but you ordered number five. You say ...',
+                S('いいえ、ごばんです。すみません。', 'Bukan, nomor lima. Maaf, ya.', "No, it's number five. Sorry."),
+                [HAI_SOU, SOU_KA])
 T_FOUR = SC('Kamu mau paket nomor empat. Kamu bilang ke pelayan ...', 'You want set number four. You tell the server ...',
             YONBAN_KU, [KORE_YONBAN_Q, SORE_YONBAN])
 
@@ -216,8 +217,8 @@ P_ASK_NO = SC('Petugas memberimu tiket, tapi nomornya tidak kelihatan. Kamu bert
               SUMI_NANBAN, [SORE_SANBAN, NANABAN_ONEGAI])
 P_SEVEN = R('Petugas menunjuk tiketmu dan bertanya:', 'The attendant points at your ticket and asks:',
             SORE_NANBAN, KORE_NANABAN, [ROKUBAN_KU, SOU_KA])
-P_AGAIN = SC('Petugas menyebut nomor lokermu terlalu cepat. Kamu bilang ...',
-             'The attendant says your locker number too fast. You say ...', MOUICHIDO, [WAKARIMASHITA, NANBAN_Q])
+P_AGAIN = SC('Petugas menyebut nomor lokermu terlalu cepat. Minta dia mengulang sekali lagi ...',
+             'The attendant says your locker number too fast. Ask them to repeat it once more ...', MOUICHIDO, [WAKARIMASHITA, NANBAN_Q])
 P_LOCKER_Q = SC('Di pemandian air panas, kamu mau tahu nomor lokermu. Kamu bertanya ...',
                 "At the hot spring, you want to know your locker number. You ask ...",
                 ROKKAA_NANBAN, [ROKKAA_SANBAN, ROKKAA_Q])

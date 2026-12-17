@@ -362,7 +362,7 @@
                 "words": ["breakfast", "eat-masendeshita"],
                 "jp": "朝ご飯を食べませんでした",
                 "meaning": {
-                  "id": "Saya tidak sarapan.",
+                  "id": "Tadi saya tidak sarapan.",
                   "en": "I didn't have breakfast."
                 }
               }
@@ -374,24 +374,26 @@
           "kind": "write",
           "target": "masendeshita",
           "prompt": {
-            "id": "Bilang kamu tidak sarapan.",
+            "id": "Bilang tadi kamu tidak sarapan.",
             "en": "Say you didn't have breakfast."
           },
-          "accept": ["^(?:あさごはん|朝ごはん|朝ご飯)を(?:たべませんでした|食べませんでした)$"],
+          "accept": [
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:あさごはん|朝ごはん|朝ご飯)を(?:たべませんでした|食べませんでした)$"
+          ],
           "example": "朝ご飯を食べませんでした",
-          "words": ["breakfast", "eat-masendeshita"]
+          "words": ["self", "breakfast", "eat-masendeshita"]
         },
         {
           "key": "neg-tv",
           "kind": "write",
           "target": "masendeshita",
           "prompt": {
-            "id": "Bilang kamu tidak menonton TV.",
+            "id": "Bilang tadi kamu tidak menonton TV.",
             "en": "Say you didn't watch TV."
           },
-          "accept": ["^(?:てれび)を(?:みませんでした|見ませんでした)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:てれび)を(?:みませんでした|見ませんでした)$"],
           "example": "テレビを見ませんでした",
-          "words": ["tv", "watch-masendeshita"]
+          "words": ["self", "tv", "watch-masendeshita"]
         },
         {
           "key": "past3-words",
@@ -1085,7 +1087,7 @@
           "words": ["breakfast", "eat-masendeshita"],
           "trains": "masendeshita",
           "meaning": {
-            "id": "Saya tidak sarapan.",
+            "id": "Tadi saya tidak sarapan.",
             "en": "I didn't have breakfast."
           },
           "tokens": ["朝ご飯", "を", "食べませんでした"],
@@ -1246,7 +1248,7 @@
               "words": ["indonesia", "come-mashita"],
               "jp": "インドネシアから来ました",
               "meaning": {
-                "id": "Saya datang dari Indonesia.",
+                "id": "Saya berasal dari Indonesia.",
                 "en": "I came from Indonesia."
               }
             },
@@ -1285,7 +1287,7 @@
               "words": ["indonesia", "come-mashita"],
               "jp": "インドネシアから来ました",
               "meaning": {
-                "id": "Saya datang dari Indonesia.",
+                "id": "Saya berasal dari Indonesia.",
                 "en": "I came from Indonesia."
               }
             }
@@ -1306,7 +1308,7 @@
                 "words": ["indonesia", "come-mashita"],
                 "jp": "インドネシアから来ました",
                 "meaning": {
-                  "id": "Saya datang dari Indonesia.",
+                  "id": "Saya berasal dari Indonesia.",
                   "en": "I came from Indonesia."
                 }
               }
@@ -1326,7 +1328,7 @@
                 "words": ["indonesia", "come-mashita"],
                 "jp": "インドネシアから来ました",
                 "meaning": {
-                  "id": "Saya datang dari Indonesia.",
+                  "id": "Saya berasal dari Indonesia.",
                   "en": "I came from Indonesia."
                 }
               }
@@ -1358,7 +1360,7 @@
           "kind": "write",
           "target": "kara-kimashita",
           "prompt": {
-            "id": "Bilang kamu datang dari Indonesia.",
+            "id": "Bilang kamu berasal dari Indonesia.",
             "en": "Say you came from Indonesia."
           },
           "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:いんどねしあ)から(?:きました|来ました)$"],
@@ -1475,7 +1477,7 @@
               "en": "I came from abroad."
             },
             {
-              "id": "Saya datang dari Indonesia.",
+              "id": "Saya berasal dari Indonesia.",
               "en": "I came from Indonesia."
             }
           ],
@@ -1629,7 +1631,7 @@
           "words": ["indonesia", "come-mashita"],
           "trains": "kara-kimashita",
           "meaning": {
-            "id": "Saya datang dari Indonesia.",
+            "id": "Saya berasal dari Indonesia.",
             "en": "I came from Indonesia."
           },
           "tokens": ["インドネシア", "から", "来ました"],
@@ -1680,7 +1682,7 @@
           "trains": "kara-kimashita",
           "jp": "インドネシアから来ました",
           "meaning": {
-            "id": "Saya datang dari Indonesia.",
+            "id": "Saya berasal dari Indonesia.",
             "en": "I came from Indonesia."
           },
           "decoys": [
@@ -2118,7 +2120,7 @@
                   "words": ["indonesia", "come-mashita"],
                   "jp": "インドネシアから来ました",
                   "meaning": {
-                    "id": "Saya datang dari Indonesia.",
+                    "id": "Saya berasal dari Indonesia.",
                     "en": "I came from Indonesia."
                   }
                 },
@@ -2488,7 +2490,7 @@
           "trains": "masendeshita",
           "jp": "朝ご飯を食べませんでした",
           "meaning": {
-            "id": "Saya tidak sarapan.",
+            "id": "Tadi saya tidak sarapan.",
             "en": "I didn't have breakfast."
           },
           "decoys": [
@@ -2650,7 +2652,7 @@
               "en": "I came from abroad."
             },
             {
-              "id": "Saya datang dari Indonesia.",
+              "id": "Saya berasal dari Indonesia.",
               "en": "I came from Indonesia."
             }
           ],
@@ -2702,7 +2704,7 @@
           "type": "L03",
           "words": ["eat-mashouka"],
           "trains": "mashouka",
-          "choiceTrains": ["mashouka", "masendeshita"],
+          "choiceTrains": ["to-ya", "mashou"],
           "jp": "なにを食べましょうか",
           "choices": [
             {
@@ -2710,12 +2712,12 @@
               "en": "What shall we eat?"
             },
             {
-              "id": "Kita bertemu jam berapa?",
-              "en": "What time shall we meet?"
+              "id": "Saya makan roti dan telur.",
+              "en": "I eat bread and eggs."
             },
             {
-              "id": "Saya tidak sarapan.",
-              "en": "I didn't have breakfast."
+              "id": "Ayo makan bersama.",
+              "en": "Let's eat together."
             }
           ],
           "answer": 0,
@@ -2972,7 +2974,7 @@
                 "words": ["breakfast", "eat-masendeshita"],
                 "jp": "朝ご飯を食べませんでした",
                 "meaning": {
-                  "id": "Saya tidak sarapan.",
+                  "id": "Tadi saya tidak sarapan.",
                   "en": "I didn't have breakfast."
                 }
               }
@@ -2984,12 +2986,14 @@
           "kind": "write",
           "target": "masendeshita",
           "prompt": {
-            "id": "Bilang kamu tidak membeli oleh-oleh.",
+            "id": "Bilang tadi kamu tidak membeli oleh-oleh.",
             "en": "Say you didn't buy souvenirs."
           },
-          "accept": ["^(?:おみやげ|お土産|みやげ|土産)を(?:かいませんでした|買いませんでした)$"],
+          "accept": [
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:おみやげ|お土産|みやげ|土産)を(?:かいませんでした|買いませんでした)$"
+          ],
           "example": "おみやげを買いませんでした",
-          "words": ["souvenir", "buy-masendeshita"]
+          "words": ["self", "souvenir", "buy-masendeshita"]
         },
         {
           "key": "from-transfer",
@@ -3290,7 +3294,7 @@
             "id": "Dengan teman.",
             "en": "With a friend."
           },
-          "choices": ["友だちと行きます", "ははと店に行きます", "友だちと公園に行きます"],
+          "choices": ["友だちと行きます", "母と店に行きます", "友だちと公園に行きます"],
           "answer": 0,
           "key": "four-498-l04"
         },
@@ -3303,9 +3307,9 @@
             "id": "Saya pergi ke Jepang naik pesawat.",
             "en": "I go to Japan by plane."
           },
-          "tokens": ["ひこうき", "で", "にほん", "に", "行きます"],
-          "distractors": ["ふくろ"],
-          "alternatives": [["にほん", "に", "ひこうき", "で", "行きます"]],
+          "tokens": ["ひこうき", "で", "日本", "に", "行きます"],
+          "distractors": ["出かけました"],
+          "alternatives": [["日本", "に", "ひこうき", "で", "行きます"]],
           "key": "four-502-l06"
         },
         {
@@ -3510,7 +3514,7 @@
             "id": "Datang dari mana?",
             "en": "Where are you coming from?"
           },
-          "choices": ["どこから来ますか", "にほんから来ます", "空港から来ました"],
+          "choices": ["どこから来ますか", "学校から来ます", "空港から来ました"],
           "answer": 0,
           "key": "four-545-l04"
         },
@@ -3605,12 +3609,14 @@
           "kind": "write",
           "target": "masendeshita",
           "prompt": {
-            "id": "Bilang kamu tidak membeli oleh-oleh.",
+            "id": "Bilang tadi kamu tidak membeli oleh-oleh.",
             "en": "Say you didn't buy souvenirs."
           },
-          "accept": ["^(?:おみやげ|お土産|みやげ|土産)を(?:かいませんでした|買いませんでした)$"],
+          "accept": [
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:おみやげ|お土産|みやげ|土産)を(?:かいませんでした|買いませんでした)$"
+          ],
           "example": "おみやげを買いませんでした",
-          "words": ["souvenir", "buy-masendeshita"]
+          "words": ["self", "souvenir", "buy-masendeshita"]
         },
         {
           "key": "palm-write-kara-kimashita",
@@ -3683,7 +3689,7 @@
                 "words": ["breakfast", "eat-masendeshita"],
                 "jp": "朝ご飯を食べませんでした",
                 "meaning": {
-                  "id": "Saya tidak sarapan.",
+                  "id": "Tadi saya tidak sarapan.",
                   "en": "I didn't have breakfast."
                 }
               }
@@ -3694,7 +3700,7 @@
                 "words": ["breakfast", "eat-masendeshita"],
                 "jp": "朝ご飯を食べませんでした",
                 "meaning": {
-                  "id": "Saya tidak sarapan.",
+                  "id": "Tadi saya tidak sarapan.",
                   "en": "I didn't have breakfast."
                 }
               },
@@ -3824,8 +3830,8 @@
               "en": "Where are you coming from?"
             },
             {
-              "id": "Saya datang dari Jepang.",
-              "en": "I come from Japan."
+              "id": "Saya datang dari sekolah.",
+              "en": "I'm coming from school."
             },
             {
               "id": "Saya datang dari bandara.",
@@ -3901,11 +3907,13 @@
             "en": "Say you didn't go to school yesterday."
           },
           "accept": [
-            "^(?:きのう|昨日)(?:がっこう|学校)に(?:いきませんでした|行きませんでした)$",
-            "^(?:きのう|昨日)(?:がっこう|学校)へ(?:いきませんでした|行きませんでした)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:きのう|昨日)(?:がっこう|学校)に(?:いきませんでした|行きませんでした)$",
+            "^(?:きのう|昨日)(?:(?:わたし|ぼく|僕|私)は)?(?:がっこう|学校)に(?:いきませんでした|行きませんでした)$",
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:きのう|昨日)(?:がっこう|学校)へ(?:いきませんでした|行きませんでした)$",
+            "^(?:きのう|昨日)(?:(?:わたし|ぼく|僕|私)は)?(?:がっこう|学校)へ(?:いきませんでした|行きませんでした)$"
           ],
           "example": "きのう学校に行きませんでした",
-          "words": ["yesterday", "school", "go-masendeshita"]
+          "words": ["self", "yesterday", "school", "go-masendeshita"]
         },
         {
           "key": "review-write-kara-kimashita",
@@ -4099,8 +4107,8 @@
               "en": "Where are you coming from?"
             },
             {
-              "id": "Saya datang dari Jepang.",
-              "en": "I come from Japan."
+              "id": "Saya datang dari sekolah.",
+              "en": "I'm coming from school."
             },
             {
               "id": "Saya datang dari bandara.",

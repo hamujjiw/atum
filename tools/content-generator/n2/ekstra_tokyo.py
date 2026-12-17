@@ -313,7 +313,7 @@ EXTRA_LETTERS = [
        'Hello. It is Ace. How are you?'),
       ('クロさん、大学の講義が終わったので、明日は休みというわけですね。仮説の検証も本当におつかれさまでした。',
        'Kuro, karena kuliah universitas usai, berarti besok libur, ya. Sungguh terima kasih atas kerja kerasmu memverifikasi hipotesis.',
-       'Kuro, since university lectures ended, tomorrow is a day off. Truly great job verifying your hypothesis too.'),
+       'Kuro, since university lectures ended, tomorrow is a day off. Nice work verifying your hypothesis too.'),
       ('私は一人でいると、わけもなく不安になります。でも、研究室で論文を書くのがわけもなく本当に楽しいですよ。',
        'Saat saya sendiri, tanpa alasan jelas saya merasa cemas. Tapi menulis makalah di ruang riset terasa seru tanpa alasan.',
        'When I am alone, I get anxious for no clear reason. Yet writing papers in the lab feels fun for no clear reason.'),

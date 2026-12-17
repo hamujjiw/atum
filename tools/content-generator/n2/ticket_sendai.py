@@ -75,10 +75,10 @@ SPEC = [
       '皆の努力にひきかえ、環境はきれいになります。'],
      '皆の努力しだいで、環境はきれいになります。', ['shidai-de']),
     ('L04', S4, ['K2'], 'Jelaskan secara resmi bahwa oleh karena pemanasan global, musim panas Tokyo amat terik:',
-     ['温暖化ゆえに、夏の東京はとても暑いです。',
-      '温暖化をのぞいて、夏の東京はとても暑いです。',
-      '温暖化をとわず、夏の東京はとても暑いです。'],
-     '温暖化ゆえに、夏の東京はとても暑いです。', ['yue-ni']),
+     ['温暖化ゆえに、夏の東京はひじょうに暑いです。',
+      '温暖化をのぞいて、夏の東京はひじょうに暑いです。',
+      '温暖化をとわず、夏の東京はひじょうに暑いです。'],
+     '温暖化ゆえに、夏の東京はひじょうに暑いです。', ['yue-ni']),
     ('L04', S4, ['K3'], 'Tenangkan teman bahwa meskipun kuliahnya sulit, bukan berarti tidak bisa dipahami:',
      ['講義が難しいからといって、分からないというわけではありません。',
       '講義が難しいからといって、分からないというわけです。',
@@ -116,6 +116,10 @@ SPEC = [
      None, ['tokoro-de']),
     ('L07', S6, ['K3'], 'Tulis sebelum berangkat ke Sendai: Terhitung hari ini, kuliah di Tokyo resmi berakhir.',
      ['今日をもって、東京の講義を修了します',
+      '今日をもって、東京の講義を終了します',
+      '今日をもって、東京の講義は修了します',
+      '今日をもって、東京の講義は終了します',
+      '今日をもって、東京の講義は終わりです',
       '今日をもって、東京の講義をしゅうりょうします',
       '今日をもって、東京のこうぎをしゅうりょうします',
       '今日をもって、とうきょうのこうぎをしゅうりょうします',
@@ -129,8 +133,53 @@ SPEC = [
 ]
 
 
+PROMPTS_EN = {
+    'Ceritakan bahwa kecuali jalan menanjaknya, jalan di kota ini lebar:':
+        'Say that except for the sloped streets, the roads in this city are wide:',
+    'Sampaikan bahwa terlepas dari harganya, kamu suka baju warna merah muda sakura:':
+        'Say that aside from the price, you like the cherry-blossom pink outfit:',
+    'Puji bahwa Tokyo memang sepadan dengan namanya sebagai ibu kota Jepang:':
+        'Praise Tokyo as truly living up to its name as the capital of Japan:',
+    'Beri tahu teman bahwa toko tren itu mahal, tapi setidaknya masih mending dekat stasiun:':
+        'Tell your friend the trendy shop is pricey, though at least it is near the station:',
+    'Bandingkan bahwa berbanding terbalik dengan bengkel yang tenang, Shibuya sangat ramai:':
+        'Contrast: in sharp contrast to the quiet workshop, Shibuya is very lively:',
+    'Jelaskan bahwa meskipun tekniknya bagus, penempaan setiap hari tetap diperlukan:':
+        'Explain that even with strong technique, daily practice is still needed:',
+    'Sampaikan dengan rendah hati bahwa rancanganmu masih tak sebanding dengan teknik maestro:':
+        'Say humbly that your design still cannot compare to the master artisan\'s skill:',
+    'Lengkapi: karena sudah naik jabatan, saya berusaha dengan penuh tanggung jawab.':
+        'Complete: now that I have been promoted, I work with full responsibility.',
+    'Luruskan di kantor bahwa hanya menentukan arah bukan berarti masalah sudah selesai:':
+        'Clarify at the office that just setting a direction does not mean the problem is solved:',
+    'Sampaikan penilaian bahwa dilihat dari standarnya, berkas lamaran ini bagus:':
+        'Give an assessment that judging by the standard, this application is good:',
+    'Jelaskan bahwa melalui persidangan, kamu memahami konstitusi itu penting:':
+        'Explain that through the trial, you came to understand the constitution matters:',
+    'Sampaikan bahwa tergantung usaha semua orang, lingkungan bisa menjadi bersih:':
+        'Say that depending on everyone\'s effort, the environment can become clean:',
+    'Jelaskan secara resmi bahwa oleh karena pemanasan global, musim panas Tokyo amat terik:':
+        'Explain formally that due to global warming, summer in Tokyo is extremely hot:',
+    'Tenangkan teman bahwa meskipun kuliahnya sulit, bukan berarti tidak bisa dipahami:':
+        'Reassure your friend that just because the lecture is hard does not mean it cannot be understood:',
+    'Ceritakan bahwa karena karya di museum seni banyak, tidak habis diapresiasi dalam sehari:':
+        'Say that because the art museum has so many works, you cannot take them all in within a day:',
+    'Lengkapi papan larangan: tertulis dilarang keras memotret di ruang sidang.':
+        'Complete the sign: it states that taking photos in the courtroom is strictly forbidden.',
+    'Ingatkan bahwa di tempat umum tidak sepantasnya melanggar tata krama:':
+        'Remind someone that in public places one ought not to break manners:',
+    'Ungkapkan tekad bahwa tanpa bersabar, keberhasilan besar tidak dapat diraih:':
+        'Express resolve that without patience, great success cannot be achieved:',
+    'Tulis untuk menenangkan diri sebelum pindah: Kalaupun cemas dari sekarang, hasilnya tidak akan berubah.':
+        'Write to calm yourself before moving: Even if you worry now, the result will not change.',
+    'Tulis sebelum berangkat ke Sendai: Terhitung hari ini, kuliah di Tokyo resmi berakhir.':
+        'Write before leaving for Sendai: As of today, my lectures in Tokyo officially end.',
+}
+
+
 def build_ticket_sendai(kamus):
     return build_ticket(kamus, SPEC, LIMIT, 'tsd', TICKET_ID, 'tokyo', 'sendai', TICKET_PASS_SCORE,
                         text('Tes Tiket Tokyo → Sendai', 'Tokyo → Sendai Ticket Test'),
                         text('Hari Terakhir di Tokyo sebelum Pindah ke Sendai',
-                             'Last Day in Tokyo before Moving to Sendai'))
+                             'Last Day in Tokyo before Moving to Sendai'),
+                        prompts_en=PROMPTS_EN)

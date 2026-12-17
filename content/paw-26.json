@@ -215,6 +215,18 @@
           "words": ["head", "painful"]
         },
         {
+          "key": "fever-guided",
+          "kind": "write",
+          "target": "itai",
+          "prompt": {
+            "id": "Bilang kaki kamu sakit.",
+            "en": "Say your foot hurts."
+          },
+          "accept": ["^(?:あし|足)が(?:いたい|痛い)です$"],
+          "example": "あしが痛いです",
+          "words": ["foot", "painful"]
+        },
+        {
           "key": "s1-match-1",
           "kind": "match",
           "words": ["head", "throat", "painful", "eye"]
@@ -710,24 +722,6 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["throat", "painful"],
-          "trains": "itai",
-          "jp": "のどが痛いです",
-          "meaning": {
-            "id": "Tenggorokan saya sakit.",
-            "en": "My throat hurts."
-          },
-          "decoys": [
-            {
-              "id": "wajah",
-              "en": "face"
-            }
-          ],
-          "key": "one-89-l06j"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
           "words": ["yesterday", "rain"],
           "trains": "deshita",
@@ -837,13 +831,13 @@
             "one-82-l02",
             "one-84-l03",
             "one-98-l05",
+            "fever-guided",
             "one-86-l06",
             "one-81-l04",
             "one-87-l06j",
             "one-83-l04",
             "one-88-l06",
             "one-85-l04",
-            "one-89-l06j",
             "one-100-l02"
           ]
         }
@@ -861,18 +855,6 @@
         }
       ],
       "exercises": [
-        {
-          "key": "fever-guided",
-          "kind": "write",
-          "target": "itai",
-          "prompt": {
-            "id": "Bilang kamu demam.",
-            "en": "Say you have a fever."
-          },
-          "accept": ["^(?:ねつ|熱)が(?:あります|在ります|有ります)$"],
-          "example": "熱があります",
-          "words": ["fever", "aru-masu"]
-        },
         {
           "key": "s2-match-1",
           "kind": "match",
@@ -898,7 +880,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-124-l03"
+          "key": "two-121-l03"
         },
         {
           "kind": "drill",
@@ -920,7 +902,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-126-l02"
+          "key": "two-123-l02"
         },
         {
           "kind": "drill",
@@ -942,10 +924,10 @@
             }
           ],
           "answer": 0,
-          "key": "two-128-l03"
+          "key": "two-125-l03"
         },
         {
-          "key": "two-133-l05",
+          "key": "two-130-l05",
           "kind": "match",
           "words": ["body", "stomach", "fever"]
         },
@@ -959,7 +941,7 @@
           },
           "choices": ["体", "熱", "あし"],
           "answer": 0,
-          "key": "two-125-l04"
+          "key": "two-122-l04"
         },
         {
           "kind": "drill",
@@ -972,7 +954,7 @@
           },
           "tokens": ["おなか", "が", "痛い", "です"],
           "distractors": ["体"],
-          "key": "two-127-l06"
+          "key": "two-124-l06"
         },
         {
           "kind": "drill",
@@ -996,7 +978,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-135-l02"
+          "key": "two-132-l02"
         },
         {
           "kind": "drill",
@@ -1008,20 +990,56 @@
           },
           "choices": ["熱", "おなか", "体"],
           "answer": 0,
-          "key": "two-129-l04"
+          "key": "two-126-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "curry", "not-spicy"],
-          "trains": "adj-neg",
+          "words": ["eye", "painful"],
+          "trains": "itai",
           "meaning": {
-            "id": "Kari ini tidak pedas.",
-            "en": "This curry is not spicy."
+            "id": "Mata saya sakit.",
+            "en": "My eye hurts."
           },
-          "tokens": ["この", "カレー", "は", "からくないです"],
-          "distractors": ["体"],
-          "key": "two-141-l06"
+          "tokens": ["目", "が", "痛い", "です"],
+          "distractors": ["かお"],
+          "key": "two-133-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["woods"],
+          "meaning": {
+            "id": "hutan kecil",
+            "en": "woods"
+          },
+          "choices": ["もり", "熱", "かお"],
+          "answer": 0,
+          "key": "two-136-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yesterday", "rain"],
+          "trains": "deshita",
+          "choiceTrains": ["deshita", "deshita"],
+          "jp": "きのうは雨でしたか",
+          "choices": [
+            {
+              "id": "Apakah kemarin hujan?",
+              "en": "Did it rain yesterday?"
+            },
+            {
+              "id": "Kemarin hari libur.",
+              "en": "Yesterday was a day off."
+            },
+            {
+              "id": "Kemarin hujan.",
+              "en": "It rained yesterday."
+            }
+          ],
+          "answer": 0,
+          "key": "two-131-l03"
         },
         {
           "kind": "drill",
@@ -1082,14 +1100,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["eye", "painful"],
-          "trains": "itai",
+          "words": ["this-n", "curry", "not-spicy"],
+          "trains": "adj-neg",
           "meaning": {
-            "id": "Mata saya sakit.",
-            "en": "My eye hurts."
+            "id": "Kari ini tidak pedas.",
+            "en": "This curry is not spicy."
           },
-          "tokens": ["目", "が", "痛い", "です"],
-          "distractors": ["あたま"],
+          "tokens": ["この", "カレー", "は", "からくないです"],
+          "distractors": ["体"],
           "key": "two-150-l06"
         },
         {
@@ -1182,12 +1200,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["woods"],
+          "words": ["deer"],
           "meaning": {
-            "id": "hutan kecil",
-            "en": "woods"
+            "id": "rusa",
+            "en": "deer"
           },
-          "choices": ["もり", "病気", "みみ"],
+          "choices": ["しか", "病気", "体"],
           "answer": 0,
           "key": "two-171-l04"
         },
@@ -1243,12 +1261,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["deer"],
+          "words": ["dislike-na"],
           "meaning": {
-            "id": "rusa",
-            "en": "deer"
+            "id": "tidak suka",
+            "en": "disliked"
           },
-          "choices": ["しか", "薬屋", "おなか"],
+          "choices": ["きらい", "有名", "楽しい"],
           "answer": 0,
           "key": "two-206-l04"
         },
@@ -1344,17 +1362,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "momiji-manju", "very", "like-na"],
-          "trains": "suki",
-          "jp": "私はもみじまんじゅうがとてもすきです",
+          "words": ["throat", "painful"],
+          "trains": "itai",
+          "jp": "のどが痛いです",
           "meaning": {
-            "id": "Saya sangat suka kue momiji manju.",
-            "en": "I like momiji manju very much."
+            "id": "Tenggorokan saya sakit.",
+            "en": "My throat hurts."
           },
           "decoys": [
             {
-              "id": "perut",
-              "en": "stomach"
+              "id": "demam",
+              "en": "fever"
             }
           ],
           "key": "two-191-l06j"
@@ -1368,16 +1386,17 @@
             }
           ],
           "exercises": [
-            "two-124-l03",
-            "two-126-l02",
-            "two-128-l03",
-            "two-133-l05",
-            "fever-guided",
-            "two-125-l04",
-            "two-127-l06",
-            "two-135-l02",
-            "two-129-l04",
-            "two-141-l06"
+            "two-121-l03",
+            "two-123-l02",
+            "two-125-l03",
+            "two-130-l05",
+            "two-122-l04",
+            "two-124-l06",
+            "two-132-l02",
+            "two-126-l04",
+            "two-133-l06",
+            "two-136-l04",
+            "two-131-l03"
           ]
         },
         {
@@ -1543,12 +1562,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["dislike-na"],
+          "words": ["very"],
           "meaning": {
-            "id": "tidak suka",
-            "en": "disliked"
+            "id": "sangat",
+            "en": "very"
           },
-          "choices": ["きらい", "有名", "楽しい"],
+          "choices": ["とても", "薬屋", "病気"],
           "answer": 0,
           "key": "three-238-l04"
         },
@@ -1568,22 +1587,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yesterday", "rain"],
-          "trains": "deshita",
-          "choiceTrains": ["deshita", "deshita"],
-          "jp": "きのうは雨でしたか",
+          "words": ["dochira", "buy-mashouka"],
+          "trains": "mashouka",
+          "choiceTrains": ["mashouka", null],
+          "jp": "どちらを買いましょうか",
           "choices": [
             {
-              "id": "Apakah kemarin hujan?",
-              "en": "Did it rain yesterday?"
+              "id": "Kita beli yang mana?",
+              "en": "Which one shall we buy?"
             },
             {
-              "id": "Kemarin hari libur.",
-              "en": "Yesterday was a day off."
+              "id": "Kita makan apa?",
+              "en": "What shall we eat?"
             },
             {
-              "id": "Kemarin hujan.",
-              "en": "It rained yesterday."
+              "id": "Saya membeli obat di apotek.",
+              "en": "I bought medicine at the pharmacy."
             }
           ],
           "answer": 0,
@@ -1614,12 +1633,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["very"],
+          "words": ["okonomiyaki"],
           "meaning": {
-            "id": "sangat",
-            "en": "very"
+            "id": "okonomiyaki",
+            "en": "okonomiyaki"
           },
-          "choices": ["とても", "薬屋", "病気"],
+          "choices": ["おこのみやき", "薬屋", "薬"],
           "answer": 0,
           "key": "three-243-l04"
         },
@@ -1669,27 +1688,14 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["dochira", "buy-mashouka"],
-          "trains": "mashouka",
-          "choiceTrains": ["mashouka", null],
-          "jp": "どちらを買いましょうか",
-          "choices": [
-            {
-              "id": "Kita beli yang mana?",
-              "en": "Which one shall we buy?"
-            },
-            {
-              "id": "Kita makan apa?",
-              "en": "What shall we eat?"
-            },
-            {
-              "id": "Saya membeli obat di apotek.",
-              "en": "I bought medicine at the pharmacy."
-            }
-          ],
+          "type": "L02",
+          "words": ["yesterday", "rain"],
+          "trains": "deshita",
+          "choiceTrains": ["deshita", "janakatta"],
+          "jp": "きのうは雨でした",
+          "choices": ["きのうは雨でした", "きのうは休みでした", "きのうは雨じゃなかったです"],
           "answer": 0,
-          "key": "three-305-l03"
+          "key": "three-307-l02j"
         },
         {
           "kind": "drill",
@@ -1706,29 +1712,42 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["yesterday", "rain"],
-          "trains": "deshita",
-          "choiceTrains": ["deshita", "janakatta"],
-          "jp": "きのうは雨でした",
-          "choices": ["きのうは雨でした", "きのうは休みでした", "きのうは雨じゃなかったです"],
+          "type": "L03",
+          "words": ["sweets", "juice", "buy-masu"],
+          "trains": "to-ya",
+          "choiceTrains": [null, "to-ya"],
+          "jp": "おかしやジュースを買います",
+          "choices": [
+            {
+              "id": "Saya beli kue, jus, dan lain-lain.",
+              "en": "I buy sweets, juice and so on."
+            },
+            {
+              "id": "Saya membeli obat di apotek.",
+              "en": "I bought medicine at the pharmacy."
+            },
+            {
+              "id": "Kue dan jus.",
+              "en": "Sweets and juice."
+            }
+          ],
           "answer": 0,
-          "key": "three-307-l02j"
+          "key": "three-305-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["okonomiyaki", "most", "like-na"],
+          "words": ["self", "momiji-manju", "very", "like-na"],
           "trains": "suki",
-          "jp": "おこのみやきがいちばんすきです",
+          "jp": "私はもみじまんじゅうがとてもすきです",
           "meaning": {
-            "id": "Saya paling suka okonomiyaki.",
-            "en": "I like okonomiyaki the most."
+            "id": "Saya sangat suka kue momiji manju.",
+            "en": "I like momiji manju very much."
           },
           "decoys": [
             {
-              "id": "sakit, nyeri",
-              "en": "painful, sore"
+              "id": "tenggorokan",
+              "en": "throat"
             }
           ],
           "key": "three-273-l06j"
@@ -1736,12 +1755,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["okonomiyaki"],
+          "words": ["momiji-manju"],
           "meaning": {
-            "id": "okonomiyaki",
-            "en": "okonomiyaki"
+            "id": "kue momiji manju",
+            "en": "momiji manju"
           },
-          "choices": ["おこのみやき", "薬屋", "薬"],
+          "choices": ["もみじまんじゅう", "薬屋", "おなか"],
           "answer": 0,
           "key": "three-284-l04"
         },
@@ -1792,38 +1811,23 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["momiji-manju"],
+          "words": ["shrine"],
           "meaning": {
-            "id": "kue momiji manju",
-            "en": "momiji manju"
+            "id": "kuil Shinto",
+            "en": "Shinto shrine"
           },
-          "choices": ["もみじまんじゅう", "薬屋", "おなか"],
+          "choices": ["じんじゃ", "薬屋", "薬"],
           "answer": 0,
           "key": "three-286-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["sweets", "juice", "buy-masu"],
-          "trains": "to-ya",
-          "choiceTrains": [null, "to-ya"],
-          "jp": "おかしやジュースを買います",
-          "choices": [
-            {
-              "id": "Saya beli kue, jus, dan lain-lain.",
-              "en": "I buy sweets, juice and so on."
-            },
-            {
-              "id": "Saya membeli obat di apotek.",
-              "en": "I bought medicine at the pharmacy."
-            },
-            {
-              "id": "Kue dan jus.",
-              "en": "Sweets and juice."
-            }
-          ],
+          "type": "L02",
+          "words": ["head"],
+          "jp": "あたま",
+          "choices": ["あたま", "薬屋", "薬"],
           "answer": 0,
-          "key": "three-312-l03"
+          "key": "three-311-l02j"
         },
         {
           "kind": "drill",
@@ -1862,17 +1866,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "town", "not-quiet"],
-          "trains": "adj-neg",
-          "jp": "この町は静かじゃないです",
+          "words": ["okonomiyaki", "most", "like-na"],
+          "trains": "suki",
+          "jp": "おこのみやきがいちばんすきです",
           "meaning": {
-            "id": "Kota ini tidak sepi.",
-            "en": "This town is not quiet."
+            "id": "Saya paling suka okonomiyaki.",
+            "en": "I like okonomiyaki the most."
           },
           "decoys": [
             {
-              "id": "kaki",
-              "en": "foot, leg"
+              "id": "sakit, nyeri",
+              "en": "painful, sore"
             }
           ],
           "key": "three-315-l06j"
@@ -1880,12 +1884,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shrine"],
+          "words": ["most"],
           "meaning": {
-            "id": "kuil Shinto",
-            "en": "Shinto shrine"
+            "id": "paling",
+            "en": "most, number one"
           },
-          "choices": ["じんじゃ", "薬屋", "薬"],
+          "choices": ["いちばん", "薬屋", "薬"],
           "answer": 0,
           "key": "three-328-l04"
         },
@@ -1927,17 +1931,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "shop", "not-expensive"],
+          "words": ["this-n", "town", "not-quiet"],
           "trains": "adj-neg",
-          "jp": "この店は高くないです",
+          "jp": "この町は静かじゃないです",
           "meaning": {
-            "id": "Toko ini tidak mahal.",
-            "en": "This shop is not expensive."
+            "id": "Kota ini tidak sepi.",
+            "en": "This town is not quiet."
           },
           "decoys": [
             {
-              "id": "mata",
-              "en": "eye"
+              "id": "kaki",
+              "en": "foot, leg"
             }
           ],
           "key": "three-317-l06j"
@@ -1967,12 +1971,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["most"],
+          "words": ["sea"],
           "meaning": {
-            "id": "paling",
-            "en": "most, number one"
+            "id": "laut",
+            "en": "sea"
           },
-          "choices": ["いちばん", "薬屋", "薬"],
+          "choices": ["海", "薬屋", "おなか"],
           "answer": 0,
           "key": "three-332-l04"
         },
@@ -2023,12 +2027,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sea"],
+          "words": ["island"],
           "meaning": {
-            "id": "laut",
-            "en": "sea"
+            "id": "pulau",
+            "en": "island"
           },
-          "choices": ["海", "薬屋", "おなか"],
+          "choices": ["島", "薬屋", "体"],
           "answer": 0,
           "key": "three-336-l04"
         }
@@ -2061,15 +2065,15 @@
             "three-270-l06",
             "three-282-l04",
             "three-271-l06j",
-            "three-305-l03",
-            "three-272-l06",
             "three-307-l02j",
+            "three-272-l06",
+            "three-305-l03",
             "three-273-l06j",
             "three-284-l04",
             "three-308-l03",
             "three-310-l02",
             "three-286-l04",
-            "three-312-l03"
+            "three-311-l02j"
           ]
         },
         {
@@ -2163,12 +2167,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["island"],
+          "words": ["boat"],
           "meaning": {
-            "id": "pulau",
-            "en": "island"
+            "id": "kapal, perahu",
+            "en": "boat, ship"
           },
-          "choices": ["島", "薬屋", "体"],
+          "choices": ["船", "薬屋", "熱"],
           "answer": 0,
           "key": "four-372-l04"
         },
@@ -2232,12 +2236,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["boat"],
+          "words": ["ferry"],
           "meaning": {
-            "id": "kapal, perahu",
-            "en": "boat, ship"
+            "id": "feri",
+            "en": "ferry"
           },
-          "choices": ["船", "薬屋", "熱"],
+          "choices": ["フェリー", "薬屋", "おなか"],
           "answer": 0,
           "key": "four-376-l04"
         },
@@ -2314,12 +2318,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ferry"],
+          "words": ["not-at-all"],
           "meaning": {
-            "id": "feri",
-            "en": "ferry"
+            "id": "sama sekali (+negatif)",
+            "en": "not at all (+negative)"
           },
-          "choices": ["フェリー", "薬屋", "おなか"],
+          "choices": ["ぜんぜん", "薬屋", "病気"],
           "answer": 0,
           "key": "four-409-l04"
         },
@@ -2328,9 +2332,9 @@
           "type": "L02",
           "words": ["yesterday", "rain"],
           "trains": "deshita",
-          "choiceTrains": ["deshita", "deshita"],
+          "choiceTrains": ["deshita", "janakatta"],
           "jp": "きのうは雨でしたか",
-          "choices": ["きのうは雨でしたか", "きのうは雪でした", "きのうは雨でした"],
+          "choices": ["きのうは雨でしたか", "きのうは晴れでした", "きのうは雨じゃなかったです"],
           "answer": 0,
           "key": "four-431-l02j"
         },
@@ -2359,12 +2363,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["not-at-all"],
+          "words": ["lovely"],
           "meaning": {
-            "id": "sama sekali (+negatif)",
-            "en": "not at all (+negative)"
+            "id": "indah sekali, keren",
+            "en": "lovely, wonderful"
           },
-          "choices": ["ぜんぜん", "薬屋", "病気"],
+          "choices": ["すてき", "薬屋", "熱"],
           "answer": 0,
           "key": "four-411-l04"
         },
@@ -2441,21 +2445,21 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["lovely"],
+          "words": ["why"],
           "meaning": {
-            "id": "indah sekali, keren",
-            "en": "lovely, wonderful"
+            "id": "mengapa",
+            "en": "why"
           },
-          "choices": ["すてき", "薬屋", "熱"],
+          "choices": ["どうして", "どうしましたか", "どう"],
           "answer": 0,
           "key": "four-413-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["head"],
-          "jp": "あたま",
-          "choices": ["あたま", "薬屋", "薬"],
+          "words": ["throat"],
+          "jp": "のど",
+          "choices": ["のど", "薬屋", "薬"],
           "answer": 0,
           "key": "four-435-l02j"
         },
@@ -2663,12 +2667,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["why"],
+          "words": ["separate"],
           "meaning": {
-            "id": "mengapa",
-            "en": "why"
+            "id": "lain, berbeda",
+            "en": "different, separate"
           },
-          "choices": ["どうして", "どうしましたか", "どう"],
+          "choices": ["別", "薬屋", "熱"],
           "answer": 0,
           "key": "palm-465-l04"
         },
@@ -2732,12 +2736,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["separate"],
+          "words": ["famous"],
           "meaning": {
-            "id": "lain, berbeda",
-            "en": "different, separate"
+            "id": "terkenal",
+            "en": "famous"
           },
-          "choices": ["別", "薬屋", "熱"],
+          "choices": ["有名", "すずしい", "寒い"],
           "answer": 0,
           "key": "palm-471-l04"
         },
@@ -2945,12 +2949,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["famous"],
+          "words": ["rain"],
           "meaning": {
-            "id": "terkenal",
-            "en": "famous"
+            "id": "hujan",
+            "en": "rain"
           },
-          "choices": ["有名", "すずしい", "寒い"],
+          "choices": ["雨", "薬屋", "薬"],
           "answer": 0,
           "key": "review-491-l04"
         },
@@ -3014,12 +3018,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["rain"],
+          "words": ["snow"],
           "meaning": {
-            "id": "hujan",
-            "en": "rain"
+            "id": "salju",
+            "en": "snow"
           },
-          "choices": ["雨", "薬屋", "薬"],
+          "choices": ["雪", "薬屋", "熱"],
           "answer": 0,
           "key": "review-495-l04"
         },
@@ -3083,12 +3087,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["snow"],
+          "words": ["cloudy"],
           "meaning": {
-            "id": "salju",
-            "en": "snow"
+            "id": "mendung",
+            "en": "cloudy"
           },
-          "choices": ["雪", "薬屋", "熱"],
+          "choices": ["くもり", "薬屋", "薬"],
           "answer": 0,
           "key": "review-499-l04"
         },

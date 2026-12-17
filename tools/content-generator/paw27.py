@@ -10,7 +10,7 @@ WORDS = [
     word('heavy-a', 'おもい', 'berat', 'heavy', '重い'),
     word('light-a', 'かるい', 'ringan', 'light (weight)', '軽い'),
     word('difficult-a', 'むずかしい', 'sulit, susah', 'difficult, hard', '難しい'),
-    word('easy-a', 'やさしい', 'mudah, ramah', 'easy, kind', '易しい', '優しい'),
+    word('easy-a', 'やさしい', 'mudah', 'easy', '易しい'),
     word('bright-a', 'あかるい', 'terang, ceria', 'bright, cheerful', '明るい'),
     word('dark-a', 'くらい', 'gelap', 'dark', '暗い'),
     word('strong-a', 'つよい', 'kuat', 'strong', '強い'),
@@ -150,7 +150,7 @@ PAW27 = P.build([
         match('comp1-words', GROUPS['comp1']),
     ]),
     step('three', 'Menyebut yang paling (いちばん)', 'Naming the most (いちばん)', [
-        {'words': GROUPS['comp2']},
+        {'words': list(GROUPS['comp2'])},
         P.pattern('ichiban', 'Yang paling dari grup: Grupのなかで + Xがいちばん + kata sifat + です.',
                   'Best in a group: Groupのなかで + Xがいちばん + adjective + です.', BEST_SEASON, BEST_FOOD),
     ], [

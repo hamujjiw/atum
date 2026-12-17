@@ -5,8 +5,8 @@ from n3.srcpaw import SrcPaw
 
 def s9(kanji):
     s = SrcPaw(9, ('Rencana dan janji', 'Plans and promises'), [
-        W('kaiyuukan', 'かいゆうかん', 'Kaiyukan (akuarium)', 'Kaiyukan (aquarium)'),
-        W('usj', 'ユーエスジェー', 'USJ (taman hiburan)', 'USJ (theme park)'),
+        W('kaiyuukan', 'かいゆうかん', 'Kaiyukan (akuarium)', 'Kaiyukan (aquarium)', '海遊館'),
+        W('usj', 'ユーエスジェー', 'USJ (taman hiburan)', 'USJ (theme park)', 'ユーエスジェイ', 'USJ'),
         W('chiketto', 'チケット', 'tiket (acara)', 'ticket (event)'),
         F('kamaimasen', 'かまいません', 'tidak apa-apa', 'it is fine', '構いません'),
         F('okuretemo', 'おくれても', 'meskipun terlambat', 'even if late', '遅れても'),
@@ -105,9 +105,12 @@ def s10(kanji):
           ('Pakai に対して sesudah orang atau hal untuk arti "terhadap"', 'Use に対して after a person or thing to mean "toward"'),
           ('Terhadap', 'Toward'),
           ['kujou', 'teinei', 'meue', 'henji', 'kadai', 'taisaku', 'risuku', 'kouka'], [
-              ('{customer}にたいして{teinei}に{speak-masu}', 'Saya bicara dengan sopan terhadap pelanggan.', 'I speak politely to customers.'),
-              ('{meue}の{person}にたいして{teinei}な{word-n}を{use-masu}', 'Terhadap orang yang lebih senior, saya memakai kata-kata sopan.', 'I use polite words toward my seniors.'),
-              ('{kujou}にたいして{hayaku}{henji}を{do-v}べきです', 'Terhadap keluhan, seharusnya kita cepat membalas.', 'You should reply to complaints quickly.'),
+              ('{customer}にたいして{teinei}に{speak-masu}', 'Saya bicara dengan sopan terhadap pelanggan.', 'I speak politely to customers.',
+               ['{customer}に対して{teinei}に{speak-masu}']),
+              ('{meue}の{person}にたいして{teinei}な{word-n}を{use-masu}', 'Terhadap orang yang lebih senior, saya memakai kata-kata sopan.', 'I use polite words toward my seniors.',
+               ['{meue}の{person}に対して{teinei}な{word-n}を{use-masu}']),
+              ('{kujou}にたいして{hayaku}{henji}を{do-v}べきです', 'Terhadap keluhan, seharusnya kita cepat membalas.', 'You should reply to complaints quickly.',
+               ['{kujou}に対して{hayaku}{henji}を{do-v}べきです']),
               ('{customer}の{kujou}にたいして{boss}が{setsumeishimasu}', 'Direktur memberi penjelasan terhadap keluhan pelanggan.', 'The president explains in response to the customer\'s complaint.'),
               ('{shinjin}にたいして{kind-na}です', 'Dia baik terhadap pegawai baru.', 'They are kind to newcomers.'),
           ])
@@ -116,9 +119,12 @@ def s10(kanji):
           ('Pakai に関して sesudah kata benda untuk arti "mengenai"', 'Use に関して after a noun to mean "regarding"'),
           ('Mengenai', 'Regarding'),
           ['anken', 'shiryou', 'happyou', 'chousa', 'hanashiaimasu', 'hanashiai', 'ketsuron', 'kettei'], [
-              ('{this-n}{anken}にかんして{shiryou}を{send-mashita}', 'Saya sudah mengirim bahan mengenai urusan ini.', 'I sent materials regarding this matter.'),
-              ('{osaka}の{rekishi}にかんして{happyou}をします', 'Saya presentasi mengenai sejarah Osaka.', 'I will give a presentation on the history of Osaka.'),
-              ('{chousa}にかんして{question-n}があります', 'Saya punya pertanyaan mengenai survei.', 'I have a question regarding the survey.'),
+              ('{this-n}{anken}にかんして{shiryou}を{send-mashita}', 'Saya sudah mengirim bahan mengenai urusan ini.', 'I sent materials regarding this matter.',
+               ['{this-n}{anken}に関して{shiryou}を{send-mashita}']),
+              ('{osaka}の{rekishi}にかんして{happyou}をします', 'Saya presentasi mengenai sejarah Osaka.', 'I will give a presentation on the history of Osaka.',
+               ['{osaka}の{rekishi}に関して{happyou}をします']),
+              ('{chousa}にかんして{question-n}があります', 'Saya punya pertanyaan mengenai survei.', 'I have a question regarding the survey.',
+               ['{chousa}に関して{question-n}があります']),
               ('{safe-na}にかんして{meeting-n}で{hanashiaimasu}', 'Kami berdiskusi mengenai keamanan di rapat.', 'We discuss safety at the meeting.'),
               ('{chousa}にかんして{boss}に{contact-masu}', 'Saya menghubungi direktur mengenai survei.', 'I will contact the president about the survey.'),
           ])
@@ -228,7 +234,8 @@ def s12(kanji):
           ('Begitu', 'The moment'),
           ['deta', 'suwatta', 'haittekimashita', 'kyuugeki', 'kyoufuu', 'niji', 'shidaini'], [
               ('{outside}に{deta}とたん、{rain}が{furidashimashita}', 'Begitu keluar, hujan turun.', 'The moment I stepped out, it started to rain.'),
-              ('{seki-seat}に{suwatta}とたん、{sleep-mashita}', 'Begitu duduk, saya langsung tidur.', 'The moment I sat down, I fell asleep.'),
+              ('{seki-seat}に{suwatta}とたん、{sleep-mashita}', 'Begitu duduk di kursi, saya langsung tidur.', 'The moment I sat down in my seat, I fell asleep.',
+               ['{suwatta}とたん、{sleep-mashita}']),
               ('{window}を{aketa}とたん、{wind}が{haittekimashita}', 'Begitu jendela dibuka, angin masuk.', 'The moment I opened the window, the wind came in.'),
               ('{fireworks}が{hajimatta}とたん、{child}が{nakidashimashita}', 'Begitu kembang api mulai, anak itu menangis.', 'As soon as the fireworks started, the child burst into tears.'),
               ('{station}を{deta}とたん、{rain}が{furidashimashita}', 'Begitu keluar dari stasiun, hujan turun.', 'The moment I left the station, it started to rain.'),
@@ -307,7 +314,7 @@ def s13(kanji):
 
 def s14(kanji):
     s = SrcPaw(14, ('Kenangan', 'Memories'), [
-        W('kodomonokoro', 'こどものころ', 'masa kecil', 'childhood', '子供の頃'),
+        W('kodomonokoro', 'こどものころ', 'masa kecil', 'childhood', '子供の頃', '子どもの頃'),
         F('asonda', 'あそんだ', 'bermain (lampau)', 'played', '遊んだ'),
         W('osananajimi', 'おさななじみ', 'teman masa kecil', 'childhood friend', '幼なじみ'),
         F('kenkashita', 'けんかした', 'bertengkar (lampau)', 'quarreled', '喧嘩した'),

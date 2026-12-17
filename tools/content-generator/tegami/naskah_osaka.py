@@ -13,7 +13,7 @@ dict(id='surat-os1', limit='paw-100', stage=34, after='Osaka tahap peta 2', send
  ],
  sign='アトムより', new=[],
  ask=[('Atum bekerja sebagai apa?', 'What does Atum work as?', ['Penerjemah', 'Koki', 'Sopir'], ['Interpreter', 'Cook', 'Driver']),
-      ('Di toko Kobe, apa yang wajib pagi hari?', 'What is a must in the morning at the Kobe shop?', ['Bersih-bersih', 'Rapat', 'Olahraga'], ['Cleans', 'A meeting', 'Exercise'])],
+      ('Di toko Kobe, apa yang wajib pagi hari?', 'What is a must in the morning at the Kobe shop?', ['Membersihkan toko', 'Rapat', 'Olahraga'], ['Cleaning the shop', 'A meeting', 'Exercise'])],
  reply=('アトムさんへ', 'Jawab: bagaimana kantor barumu?', 'Answer: how is your new office?',
         '新しい会社は、たのしいです。', ['会社は、たのしいです。', '新しい会社は、少したいへんです。'])),
 

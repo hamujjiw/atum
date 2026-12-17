@@ -330,7 +330,7 @@ def s5(kanji):
           ['togeru', 'tassei', 'danketsu', 'dandori', 'hojo', 'torikumu', 'kyoudou'], [
               ('{kare}は{student}にして、{ookina}{seichou}を{togeru}ことができました', 'Masih mahasiswa, dia mencapai pertumbuhan besar.', 'Still a student, he achieved great growth.'),
               ('{yokohama}は{boueki}の{town}にして、{geijutsu}の{town}でもあります', 'Yokohama kota perdagangan sekaligus kota seni.', 'Yokohama is both a trade city and an art city.'),
-              ('{kare}は{teacher}にして、{famous}なさっきょくかでもあります', 'Dia seorang guru sekaligus komponis terkenal.', 'He is both a teacher and a famous composer.'),
+              ('{kare}は{teacher}にして、{famous}なさっきょくかでもあります', 'Dia adalah guru sekaligus komponis terkenal.', 'He is both a teacher and a famous composer.'),
               ('{this-n}{kigyou}はわかい{kigyou}にして、{mokuhyou}を{tassei}しました', 'Masih perusahaan muda, mereka sudah mencapai target.', 'Even as a young enterprise, it achieved the goal.'),
               ('{kare}はわかい{shain}にして、{kigyou}の{senryoku}に{naru-mashita}', 'Masih karyawan muda, dia sudah jadi tenaga andalan.', 'Even as a young employee, he became a key strength.'),
           ])

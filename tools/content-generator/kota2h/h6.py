@@ -189,7 +189,7 @@ RAAMEN_NO_HOU = S('ラーメンのほうが好きです。', 'Saya lebih suka ra
 DOCHIRA_Q = S('どちらがいいですか。', 'Yang mana yang bagus?', 'Which one is better?', [DOCHIRA])
 
 T_TRAIN_FASTER = R('Temanmu bertanya. Kereta lebih cepat:', 'Your friend asks. The train is faster:',
-                   DENSHA_BASU_Q, DENSHA_NO_HOU, [DENSHA_HAYAI, TAKUSHII_HAYAI])
+                   DENSHA_BASU_Q, DENSHA_NO_HOU, [FUYU_SAMUI, TAKUSHII_HAYAI])
 T_WINTER = R('Mbak Rina bertanya. Kamu lebih suka musim dingin:', 'Rina asks. You like winter better:',
              NATSU_FUYU_Q, FUYU_NO_HOU, [FUYU_SAMUI, NATSU_SUKI])
 T_CHEAPER = SC('Temanmu mau beli payung di department store. Kamu bilang toko ini lebih murah ...',
@@ -236,7 +236,7 @@ P_BEST_PLACE = R('Pak Tanaka bertanya tempat terbaik selama liburanmu. Miyajima 
                  P_DOKO_ICHIBAN, P_MIYAJIMA_ICHIBAN, [KIREI_DE_SHIZUKA, TENKI_YOKATTA])
 P_WHICH_PLACE = SC('Bingung pilih Miyajima atau taman. Tanya temanmu:',
                    "You and your friend can't decide between Miyajima and the park. You ask what they think ...",
-                   P_YAMA_UMI, [P_KOUEN_HIROI, DOCHIRA_Q])
+                   P_YAMA_UMI, [P_KOUEN_HIROI, KIREI_DE_SHIZUKA])
 P_SEA = R('Temanmu bertanya soal Miyajima. Miyajima luas dan indah:', 'Your friend asks about Miyajima. It was big and beautiful:',
           S('みやじまはどうでしたか。', 'Bagaimana Miyajima?', 'How was Miyajima?', [DOU]),
           P_UMI_HIROI, [P_KOUEN_HIROI, KINOU_SAMUI])

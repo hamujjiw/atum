@@ -228,9 +228,9 @@ P_HIMA_JA = S('今日はひまじゃないです。', 'Hari ini saya tidak sengg
 
 P_SHOP_DAY = SC('Tanyakan ke pemilik kedai kapan liburnya:',
                 'You love the okonomiyaki shop near your dorm. You ask the owner when the shop is closed ...',
-                P_MISE_YASUMI_Q, [YASUMI_NANYOUBI, MISE_KARA])
-P_SHOP_HOURS = R('Pemilik kedai menunjuk papan jam buka. Temanmu bertanya:',
-                 'The owner points at the opening hours sign. Your friend asks:',
+                P_MISE_YASUMI_Q, [P_MISE_SUI, MISE_KARA])
+P_SHOP_HOURS = R('Pemilik kedai menunjuk papan jam buka (buka 11.00). Temanmu bertanya:',
+                 'The owner points at the opening hours sign (opens at 11 a.m.). Your friend asks:',
                  S('このみせは何時からですか。', 'Toko ini buka mulai jam berapa?', 'What time does this shop open?', [KONO]),
                  S('午前十一時からです。', 'Mulai jam sebelas pagi.', 'From 11 a.m.',
                    context=('Jawaban untuk "Toko ini buka mulai jam berapa?"', 'Answer to "What time does this shop open?"')),

@@ -250,9 +250,12 @@
             "id": "Bilang kemarin kamu makan ramen.",
             "en": "Say you ate ramen yesterday."
           },
-          "accept": ["^(?:きのう|昨日)(?:らーめん)を(?:たべました|食べました)$"],
+          "accept": [
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:きのう|昨日)(?:らーめん)を(?:たべました|食べました)$",
+            "^(?:きのう|昨日)(?:(?:わたし|ぼく|僕|私)は)?(?:らーめん)を(?:たべました|食べました)$"
+          ],
           "example": "きのうラーメンを食べました",
-          "words": ["yesterday", "ramen", "eat-mashita"]
+          "words": ["self", "yesterday", "ramen", "eat-mashita"]
         },
         {
           "key": "s1-match-1",
@@ -1143,9 +1146,9 @@
             "id": "Bilang kamu mengambil foto.",
             "en": "Say you took photos."
           },
-          "accept": ["^(?:しゃしん|写真)を(?:とりました|撮りました)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:しゃしん|写真)を(?:とりました|撮りました)$"],
           "example": "写真をとりました",
-          "words": ["photo", "take-mashita"]
+          "words": ["self", "photo", "take-mashita"]
         },
         {
           "key": "s2-match-1",
@@ -1735,9 +1738,9 @@
             "id": "Bilang kamu menginap di hotel.",
             "en": "Say you stayed at a hotel."
           },
-          "accept": ["^(?:ほてる)に(?:とまりました|泊まりました)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:ほてる)に(?:とまりました|泊まりました)$"],
           "example": "ホテルにとまりました",
-          "words": ["hotel", "stay-mashita"]
+          "words": ["self", "hotel", "stay-mashita"]
         },
         {
           "kind": "drill",
@@ -2190,9 +2193,9 @@
             "id": "Saya pergi ke Jepang naik pesawat.",
             "en": "I go to Japan by plane."
           },
-          "tokens": ["ひこうき", "で", "にほん", "に", "行きます"],
-          "distractors": ["行きました"],
-          "alternatives": [["にほん", "に", "ひこうき", "で", "行きます"]],
+          "tokens": ["ひこうき", "で", "日本", "に", "行きます"],
+          "distractors": ["写真"],
+          "alternatives": [["日本", "に", "ひこうき", "で", "行きます"]],
           "key": "three-370-l06"
         },
         {
@@ -2365,9 +2368,9 @@
             "id": "Bilang kamu menginap di hotel.",
             "en": "Say you stayed at a hotel."
           },
-          "accept": ["^(?:ほてる)に(?:とまりました|泊まりました)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:ほてる)に(?:とまりました|泊まりました)$"],
           "example": "ホテルにとまりました",
-          "words": ["hotel", "stay-mashita"]
+          "words": ["self", "hotel", "stay-mashita"]
         },
         {
           "key": "four-match-extra-1",
@@ -2810,9 +2813,9 @@
             "id": "Bilang kamu menginap di hotel.",
             "en": "Say you stayed at a hotel."
           },
-          "accept": ["^(?:ほてる)に(?:とまりました|泊まりました)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:ほてる)に(?:とまりました|泊まりました)$"],
           "example": "ホテルにとまりました",
-          "words": ["hotel", "stay-mashita"]
+          "words": ["self", "hotel", "stay-mashita"]
         },
         {
           "key": "palm-listen",
@@ -3110,11 +3113,13 @@
             "en": "Say you went to the airport yesterday."
           },
           "accept": [
-            "^(?:きのう|昨日)(?:くうこう|空港)に(?:いきました|行きました)$",
-            "^(?:きのう|昨日)(?:くうこう|空港)へ(?:いきました|行きました)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:きのう|昨日)(?:くうこう|空港)に(?:いきました|行きました)$",
+            "^(?:きのう|昨日)(?:(?:わたし|ぼく|僕|私)は)?(?:くうこう|空港)に(?:いきました|行きました)$",
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:きのう|昨日)(?:くうこう|空港)へ(?:いきました|行きました)$",
+            "^(?:きのう|昨日)(?:(?:わたし|ぼく|僕|私)は)?(?:くうこう|空港)へ(?:いきました|行きました)$"
           ],
           "example": "きのう空港に行きました",
-          "words": ["yesterday", "airport", "go-mashita"]
+          "words": ["self", "yesterday", "airport", "go-mashita"]
         },
         {
           "key": "review-listen",
@@ -3262,8 +3267,8 @@
             "id": "Saya pergi ke toko dengan ibu.",
             "en": "I go to the shop with my mother."
           },
-          "tokens": ["はは", "と", "店", "に", "行きます"],
-          "distractors": ["空港"],
+          "tokens": ["母", "と", "店", "に", "行きます"],
+          "distractors": ["食べました"],
           "key": "review-542-l06"
         },
         {

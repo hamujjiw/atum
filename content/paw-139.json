@@ -198,7 +198,7 @@
             {
               "pattern": "bakari-de-naku",
               "words": ["gionmatsuri", "kyoto", "japan", "famous"],
-              "jp": "ぎおんまつりは京都ばかりでなくにほんでも有名です",
+              "jp": "ぎおんまつりは京都ばかりでなく日本でも有名です",
               "meaning": {
                 "id": "Gion Matsuri terkenal bukan hanya di Kyoto, tapi juga di Jepang.",
                 "en": "The Gion Festival is famous not only in Kyoto but across Japan."
@@ -230,9 +230,9 @@
             "en": "Say: the Gion Festival is famous not only in Kyoto but across Japan."
           },
           "accept": [
-            "^(?:ぎおんまつり|祇園祭)は(?:きょうと|京都)ばかりでなく(?:にほん)でも(?:ゆうめい|有名)です$"
+            "^(?:ぎおんまつり|祇園祭)は(?:きょうと|京都)ばかりでなく(?:にっぽん|にほん|日本)でも(?:ゆうめい|有名)です$"
           ],
-          "example": "ぎおんまつりは京都ばかりでなくにほんでも有名です",
+          "example": "ぎおんまつりは京都ばかりでなく日本でも有名です",
           "words": ["gionmatsuri", "kyoto", "japan", "famous"]
         },
         {
@@ -373,17 +373,8 @@
             "id": "Gion Matsuri terkenal bukan hanya di Kyoto, tapi juga di Jepang.",
             "en": "The Gion Festival is famous not only in Kyoto but across Japan."
           },
-          "tokens": [
-            "ぎおんまつり",
-            "は",
-            "京都",
-            "ばかりでなく",
-            "にほん",
-            "でも",
-            "有名",
-            "です"
-          ],
-          "distractors": ["やまぼこ"],
+          "tokens": ["ぎおんまつり", "は", "京都", "ばかりでなく", "日本", "でも", "有名", "です"],
+          "distractors": ["ごうりてき"],
           "key": "one-02-l06"
         },
         {
@@ -531,15 +522,15 @@
           "type": "L06",
           "words": ["gionmatsuri", "kyoto", "japan", "famous"],
           "trains": "bakari-de-naku",
-          "jp": "ぎおんまつりは京都ばかりでなくにほんでも有名です",
+          "jp": "ぎおんまつりは京都ばかりでなく日本でも有名です",
           "meaning": {
             "id": "Gion Matsuri terkenal bukan hanya di Kyoto, tapi juga di Jepang.",
             "en": "The Gion Festival is famous not only in Kyoto but across Japan."
           },
           "decoys": [
             {
-              "id": "kereta hias festival",
-              "en": "festival float"
+              "id": "semua orang",
+              "en": "everyone"
             }
           ],
           "key": "one-36-l06j"
@@ -763,7 +754,7 @@
                 {
                   "pattern": "bakari-de-naku",
                   "words": ["gionmatsuri", "kyoto", "japan", "famous"],
-                  "jp": "ぎおんまつりは京都ばかりでなくにほんでも有名です",
+                  "jp": "ぎおんまつりは京都ばかりでなく日本でも有名です",
                   "meaning": {
                     "id": "Gion Matsuri terkenal bukan hanya di Kyoto, tapi juga di Jepang.",
                     "en": "The Gion Festival is famous not only in Kyoto but across Japan."
@@ -899,7 +890,10 @@
             "id": "Katakan: wisata sudah pasti, belajar pun bagus.",
             "en": "Say: it's great for sightseeing, of course, and for studying too."
           },
-          "accept": ["^(?:かんこう|観光)はもちろん(?:べんきょう|勉強)にもいいです$"],
+          "accept": [
+            "^(?:かんこう|観光)はもちろん(?:べんきょう|勉強)にもいいです$",
+            "^(?:かんこう|観光)はもちろん(?:べんきょう|勉強)にも良いです$"
+          ],
           "example": "観光はもちろん勉強にもいいです",
           "words": ["kanko", "benkyou"]
         },
@@ -2076,9 +2070,9 @@
             "en": "Say: the Gion Festival is famous not only in Kyoto but across Japan."
           },
           "accept": [
-            "^(?:ぎおんまつり|祇園祭)は(?:きょうと|京都)ばかりでなく(?:にほん)でも(?:ゆうめい|有名)です$"
+            "^(?:ぎおんまつり|祇園祭)は(?:きょうと|京都)ばかりでなく(?:にっぽん|にほん|日本)でも(?:ゆうめい|有名)です$"
           ],
-          "example": "ぎおんまつりは京都ばかりでなくにほんでも有名です",
+          "example": "ぎおんまつりは京都ばかりでなく日本でも有名です",
           "words": ["gionmatsuri", "kyoto", "japan", "famous"]
         },
         {
@@ -2089,7 +2083,10 @@
             "id": "Katakan: wisata sudah pasti, belajar pun bagus.",
             "en": "Say: it's great for sightseeing, of course, and for studying too."
           },
-          "accept": ["^(?:かんこう|観光)はもちろん(?:べんきょう|勉強)にもいいです$"],
+          "accept": [
+            "^(?:かんこう|観光)はもちろん(?:べんきょう|勉強)にもいいです$",
+            "^(?:かんこう|観光)はもちろん(?:べんきょう|勉強)にも良いです$"
+          ],
           "example": "観光はもちろん勉強にもいいです",
           "words": ["kanko", "benkyou"]
         },
@@ -2125,13 +2122,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shoujiki", "what", "say-v"],
+          "words": ["shoujiki", "say-v"],
           "trains": "kara-to-itte",
           "meaning": {
-            "id": "Jujur bukan berarti semua hal harus diucapkan.",
+            "id": "Jujur bukan berarti semua hal diucapkan.",
             "en": "Just because you're honest doesn't mean you say everything."
           },
-          "tokens": ["正直", "だからといって", "何", "でも", "言う", "わけではありません"],
+          "tokens": ["正直", "だからといって何でも", "言う", "わけではありません"],
           "distractors": ["れきしてき"],
           "key": "four-310-l06"
         },
@@ -2686,9 +2683,9 @@
             "en": "Say: the Gion Festival is famous not only in Kyoto but across Japan."
           },
           "accept": [
-            "^(?:ぎおんまつり|祇園祭)は(?:きょうと|京都)ばかりでなく(?:にほん)でも(?:ゆうめい|有名)です$"
+            "^(?:ぎおんまつり|祇園祭)は(?:きょうと|京都)ばかりでなく(?:にっぽん|にほん|日本)でも(?:ゆうめい|有名)です$"
           ],
-          "example": "ぎおんまつりは京都ばかりでなくにほんでも有名です",
+          "example": "ぎおんまつりは京都ばかりでなく日本でも有名です",
           "words": ["gionmatsuri", "kyoto", "japan", "famous"]
         },
         {
@@ -2699,7 +2696,10 @@
             "id": "Katakan: wisata sudah pasti, belajar pun bagus.",
             "en": "Say: it's great for sightseeing, of course, and for studying too."
           },
-          "accept": ["^(?:かんこう|観光)はもちろん(?:べんきょう|勉強)にもいいです$"],
+          "accept": [
+            "^(?:かんこう|観光)はもちろん(?:べんきょう|勉強)にもいいです$",
+            "^(?:かんこう|観光)はもちろん(?:べんきょう|勉強)にも良いです$"
+          ],
           "example": "観光はもちろん勉強にもいいです",
           "words": ["kanko", "benkyou"]
         },

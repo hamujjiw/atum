@@ -173,7 +173,7 @@ T_UMBRELLA = SC('Bu Yamada mengembalikan payungmu yang ketinggalan. Kamu bilang 
                 'Ms. Yamada returns the umbrella you left behind. You say ...',
                 Y_ARIGATOU, [Y_SAYOUNARA, Y_OYASUMI])
 T_WELCOME = R('Kamu meminjamkan pulpen ke Mbak Rina. Dia bilang:', 'You lend Rina a pen. She says:',
-              R_ARIGATOU, DOUITASHI, [SAYOUNARA, OHAYOU])
+              ARIGATOU, DOUITASHI, [SAYOUNARA, OHAYOU])
 T_FRIEND_TEA = SC('Mas Kim, temanmu, membelikanmu teh. Kamu bilang ...',
                   'Kim, your friend, buys you some tea. You say ...',
                   K_ARIGATOU, [K_SAYOUNARA, K_OYASUMI])
@@ -401,18 +401,18 @@ P_TOO_FAST = SC('Pak Tanaka bicara terlalu cepat. Kamu bilang ...', 'Mr. Tanaka 
 P_ANNOUNCE = SC('Pengumuman di stasiun tidak terdengar jelas. Kamu bertanya ke petugas ...',
                 "You couldn't hear the station announcement clearly. You ask an attendant ...",
                 SUMI_MOUICHIDO, [DOUMO_ARIGATOU, OYASUMI])
-P_SORRY_BACK = R('Kamu menabrak Pak Tanaka di lorong. Kamu bilang "ごめんなさい". Dia menjawab:',
-                 'You bump into Mr. Tanaka in the hallway. You say "ごめんなさい". He answers:',
+P_SORRY_BACK = R('Pak Tanaka tidak sengaja menabrakmu di lorong. Dia minta maaf. Kamu menjawab:',
+                 'Mr. Tanaka accidentally bumps into you in the hallway and apologizes. You answer:',
                  GOMEN, IIE_DAIJOUBU, [IIE_CHIGAU, DOUMO_ARIGATOU])
-P_CHECK = R('Kamu melihat orang jatuh dari sepeda. Kamu bertanya ...', 'You see someone fall off a bike. You ask ...',
-            SUMIMASEN, SUMI_DAIJOUBU_Q, [SUMI_MOUICHIDO, SUMI_YUKKURI])
+P_CHECK = SC('Kamu melihat orang jatuh dari sepeda. Kamu bertanya ...', 'You see someone fall off a bike. You ask ...',
+             SUMI_DAIJOUBU_Q, [SUMI_MOUICHIDO, SUMI_YUKKURI])
 WAKARI_Q = S('わかりましたか。', 'Apakah Anda sudah mengerti?', 'Did you get that?', [KA])
 P_UNDERSTOOD = R('Pak Tanaka menjelaskan lagi pelan-pelan, lalu bertanya:', 'Mr. Tanaka explains again slowly, then asks:',
                  WAKARI_Q, WAKARIMASHITA, [IIE_CHIGAU, SOU_KA])
 P_THANKS_HELP = SC('Petugas sudah membantumu sampai paham. Kamu bilang ...',
                    'The attendant helped you until you understood. You say ...',
                    DOUMO_ARIGATOU, [GOMEN, WAKARIMASEN])
-P_NOT_RINA = R('Di lobi, seseorang bertanya padamu:', 'In the lobby, someone asks you:',
+P_NOT_RINA = R('Di lobi, seseorang bertanya padamu. Kamu bukan Rina:', 'In the lobby, someone asks you. You are not Rina:',
                RINA_Q, IIE_CHIGAU, [HAI_SOU, WAKARIMASHITA])
 
 lesson(
