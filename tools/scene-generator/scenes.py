@@ -638,6 +638,176 @@ def restoran():
     return s
 
 
+# ---------- 8b. Kafe: kedai kopi & teh hangat dengan jendela pagi ----------
+def kafe():
+    s = Scene('kafe')
+    # Dinding krem hangat dengan garis panel halus dan balok plafon kayu.
+    s.add(f'<rect width="{W}" height="{H}" fill="{s.lin([(0, "#F6EBDC"), (1, "#E5D0B5")])}"/>')
+    s.add(f'<rect x="0" y="0" width="{W}" height="15" fill="{s.lin([(0, "#5B3E2B"), (1, "#744F38")])}"/>')
+    s.add(f'<rect x="0" y="15" width="{W}" height="8" fill="{s.lin([(0, "#1d2433", 0.22), (1, "#1d2433", 0)])}"/>')
+    # Jendela pagi di sisi kiri.
+    out_sky = sky(s, '#9FD0EE', '#EAF5FC')
+    outside = (
+        f'<rect width="76" height="80" fill="{out_sky}"/>'
+        '<ellipse cx="22" cy="24" rx="16" ry="7" fill="#FFFFFF" opacity="0.92"/>'
+        '<ellipse cx="52" cy="18" rx="14" ry="6" fill="#FFFFFF" opacity="0.88"/>'
+        '<path d="M0 64 Q18 50 38 60 T76 58 V80 H0Z" fill="#B9D7B2"/>'
+        '<path d="M0 70 Q24 62 48 68 T76 66 V80 H0Z" fill="#8FB989"/>'
+    )
+    window_frame(s, 30, 30, 76, 80, outside, frame='#8D6242', depth=5, cols=2, rows=2)
+    # Papan menu kapur di tengah (ikon cangkir minimalis tanpa teks kecil).
+    s.add('<rect x="132" y="30" width="136" height="62" rx="4" fill="#1d2433" opacity="0.16"/>')
+    s.add(f'<rect x="130" y="28" width="136" height="62" rx="4" fill="{s.lin([(0, "#8E6342"), (1, "#6C492F")])}"/>')
+    s.add(f'<rect x="136" y="34" width="124" height="50" rx="2" fill="{s.lin([(0, "#2F3A36"), (1, "#252E2B")])}"/>')
+    # Ikon cangkir hangat di papan kapur.
+    s.add('<path d="M150 56 h18 v10 q0 6 -9 6 t-9 -6Z" fill="none" stroke="#F6EBDC" stroke-width="2" opacity="0.9"/>'
+          '<path d="M168 58 h4 q3 0 3 3.5 t-3 3.5 h-4" fill="none" stroke="#F6EBDC" stroke-width="1.8" opacity="0.9"/>'
+          '<path d="M156 52 q-2 -3 0 -6 M162 52 q-2 -3 0 -6" fill="none" stroke="#F6EBDC" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>')
+    # Garis daftar menu kapur rapi.
+    for row_y, w1, w2 in ((46, 38, 12), (57, 46, 12), (68, 34, 12)):
+        s.add(f'<rect x="186" y="{row_y}" width="{w1}" height="3" rx="1.5" fill="#F6EBDC" opacity="0.82"/>'
+              f'<rect x="{248 - w2}" y="{row_y}" width="{w2}" height="3" rx="1.5" fill="#F2C88B" opacity="0.85"/>')
+    # Rak kayu kanan dengan cangkir, toples kopi, dan tanaman mungil.
+    for sy in (56, 88):
+        s.add(f'<rect x="292" y="{sy + 4}" width="80" height="4" rx="1" fill="#1d2433" opacity="0.12"/>')
+        s.add(f'<rect x="290" y="{sy}" width="80" height="6" rx="2" fill="{s.lin([(0, "#9E6F4B"), (1, "#7B5335")])}"/>')
+    for mx, col in ((302, '#FFFFFF'), (319, '#F3D2A2'), (336, '#A8C9B5')):
+        s.add(f'<rect x="{mx}" y="44" width="12" height="12" rx="2.5" fill="{col}" stroke="#C9B79E" stroke-width="0.8"/>'
+              f'<path d="M{mx + 12} 47 h2.5 q2 0 2 2.5 t-2 2.5 h-2.5" fill="none" stroke="{col}" stroke-width="1.6"/>')
+    s.add(f'<rect x="302" y="70" width="16" height="18" rx="3" fill="{s.lin([(0, "#8B5A3C"), (1, "#5F3A24")])}"/>'
+          '<rect x="301" y="68" width="18" height="4" rx="1.5" fill="#D7B284"/>'
+          '<rect x="305" y="75" width="10" height="7" rx="1" fill="#F6EBDC"/>')
+    s.add(f'<rect x="326" y="74" width="13" height="14" rx="2.5" fill="{s.lin([(0, "#6E9A74"), (1, "#4D7453")])}"/>'
+          '<rect x="325" y="72" width="15" height="3.5" rx="1.5" fill="#D7B284"/>')
+    plant(s, 355, 88, scale=0.45, pot='#D98E5F', pot_dark='#B56B40')
+    # Dua lampu gantung kuningan hangat.
+    for lx in (152, 248):
+        s.add(f'<circle cx="{lx}" cy="44" r="42" fill="{s.rad([(0, "#FFE0A3", 0.5), (1, "#FFE0A3", 0)])}"/>')
+        s.add(f'<line x1="{lx}" y1="15" x2="{lx}" y2="30" stroke="#4A3222" stroke-width="1.8"/>')
+        s.add(f'<path d="M{lx - 13} 42 Q{lx - 10} 29 {lx} 29 Q{lx + 10} 29 {lx + 13} 42Z" fill="{s.lin([(0, "#E7BA6D"), (1, "#B7833B")])}"/>')
+        s.add(f'<ellipse cx="{lx}" cy="42" rx="13" ry="2.6" fill="#FFF3C8"/>')
+    # Konter kafe kayu berbilah vertikal + meja marmer krem.
+    s.add(f'<rect x="0" y="122" width="{W}" height="10" fill="{s.lin([(0, "#FFFBF5"), (1, "#EADFD0")])}"/>')
+    s.add(f'<rect x="0" y="122" width="{W}" height="2" fill="#FFFFFF" opacity="0.7"/>')
+    s.add(f'<rect x="0" y="132" width="{W}" height="{HORIZON - 132}" fill="{s.lin([(0, "#B7845A"), (1, "#8D603D")])}"/>')
+    s.add(''.join(f'<rect x="{x}" y="132" width="2" height="{HORIZON - 132}" fill="#4A2F1C" opacity="0.18"/>' for x in range(6, 400, 12)))
+    s.add(f'<rect x="0" y="132" width="{W}" height="4" fill="#1d2433" opacity="0.16"/>')
+    # Mesin espresso ringkas (kiri-tengah).
+    s.add(f'<rect x="128" y="92" width="44" height="30" rx="4" fill="{s.lin([(0, "#D9E0E6"), (0.5, "#F2F5F8"), (1, "#B0BAC4")], 0, 0, 1, 0)}"/>'
+          '<rect x="132" y="96" width="36" height="8" rx="1.5" fill="#4E5966"/>'
+          '<rect x="136" y="116" width="28" height="4" rx="1" fill="#6B7684"/>'
+          '<rect x="145" y="104" width="10" height="5" rx="1" fill="#2E3542"/>'
+          '<rect x="148" y="109" width="4" height="3" fill="#2E3542"/>'
+          '<rect x="147" y="112" width="7" height="5" rx="1" fill="#FFFFFF"/>')
+    # Tudung kaca kue & croissant di tengah.
+    s.add('<ellipse cx="204" cy="122" rx="20" ry="3" fill="#1d2433" opacity="0.14"/>')
+    s.add('<rect x="190" y="118" width="28" height="4" rx="2" fill="#E8E1D5"/>')
+    s.add('<path d="M195 117 q9 -9 18 0 q-3 2 -9 2 t-9 -2Z" fill="#D99446"/>')
+    s.add('<path d="M189 118 a15 15 0 0 1 30 0Z" fill="#FFFFFF" opacity="0.34" stroke="#FFFFFF" stroke-width="1"/>')
+    s.add('<circle cx="204" cy="102" r="2.2" fill="#FFFFFF" opacity="0.75"/>')
+    # Dua cangkir teh/kopi mengepul di konter kanan-tengah.
+    for cx, col in ((244, '#FFFFFF'), (266, '#7FA982')):
+        s.add(f'<ellipse cx="{cx}" cy="122" rx="9" ry="2" fill="#1d2433" opacity="0.18"/>')
+        s.add(f'<rect x="{cx - 6}" y="111" width="12" height="11" rx="2.5" fill="{col}" stroke="#C9B79E" stroke-width="0.7"/>')
+        s.add(f'<path d="M{cx + 6} 114 h2 q2 0 2 2 t-2 2 h-2" fill="none" stroke="{col}" stroke-width="1.5"/>')
+        s.add(f'<path d="M{cx - 2} 108 q-2 -4 0 -8 M{cx + 2} 108 q-2 -4 0 -8" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>')
+    # Tanaman pot di sudut kiri bawah konter.
+    plant(s, 356, HORIZON + 2, scale=0.85, pot='#D98E5F', pot_dark='#B3683D')
+    # Lantai papan kayu madu hangat.
+    floor(s, '#CE9F72', '#A6784E', 'planks', 36, 0, '#4A2F1C', 0.12)
+    patch(s, [(26, HORIZON + 4), (108, HORIZON + 4), (156, H), (54, H)], '#FFF3CF', 0.28)
+    ambient(s, opacity=0.22)
+    vignette(s, 0.14)
+    return s
+
+
+# ---------- 8c. Kios: kios minuman cerah di dalam stasiun ----------
+def kios():
+    s = Scene('kios')
+    # Dinding & plafon terang area stasiun dengan jendela samping yang memperlihatkan kereta.
+    s.add(f'<rect width="{W}" height="{H}" fill="{s.lin([(0, "#E4EAF0"), (1, "#CDD6DF")])}"/>')
+    # Kaca stasiun di kiri dan kanan jauh (petunjuk konteks stasiun).
+    win_sky = sky(s, '#9CCDEE', '#E6F3FA')
+    for wx in (0, 344):
+        s.add(f'<rect x="{wx}" y="22" width="56" height="122" fill="{win_sky}"/>')
+        s.add(f'<rect x="{wx}" y="82" width="56" height="44" fill="{s.lin([(0, "#D6DDE5"), (0.3, "#FFFFFF"), (1, "#B9C2CC")])}"/>')
+        s.add(f'<rect x="{wx}" y="106" width="56" height="8" fill="#2F67B2"/>')
+        s.add(f'<rect x="{wx + 8}" y="90" width="18" height="12" rx="2" fill="#4C5D73" opacity="0.7"/>')
+        s.add(f'<rect x="{wx + 32}" y="90" width="18" height="12" rx="2" fill="#4C5D73" opacity="0.7"/>')
+        s.add(f'<rect x="{wx}" y="126" width="56" height="18" fill="#BAC5D0"/>')
+    # Plafon stasiun + lampu LED memanjang.
+    s.add(f'<rect x="0" y="0" width="{W}" height="22" fill="{s.lin([(0, "#C7D0DA"), (1, "#B5C0CC")])}"/>')
+    for lx in (96, 200, 304):
+        s.add(f'<rect x="{lx - 28}" y="17" width="56" height="3.5" rx="1.7" fill="#FFFFFF"/>')
+    # Tiang baja stasiun di tepi luar.
+    for px in (0, 384):
+        s.add(f'<rect x="{px}" y="0" width="16" height="{HORIZON}" fill="{s.lin([(0, "#9AA5B2"), (0.5, "#DCE2E8"), (1, "#8D98A6")], 0, 0, 1, 0)}"/>')
+    # Rangka utama booth kios di tengah (x 56..344).
+    s.add(f'<rect x="54" y="28" width="292" height="{HORIZON - 28}" rx="4" fill="#1d2433" opacity="0.14"/>')
+    s.add(f'<rect x="56" y="26" width="288" height="{HORIZON - 26}" rx="4" fill="{s.lin([(0, "#F7F9FB"), (1, "#E4E9EE")])}"/>')
+    # Papan atas (fascia) biru laut dengan ikon botol minuman (netral tanpa teks).
+    s.add(f'<rect x="56" y="26" width="288" height="22" rx="4" fill="{s.lin([(0, "#2F5480"), (1, "#213E60")])}"/>')
+    s.add('<rect x="56" y="44" width="288" height="4" fill="#F2C94C"/>')
+    s.add('<rect x="193" y="30" width="14" height="11" rx="2.5" fill="#FFFFFF" opacity="0.92"/>'
+          '<rect x="197" y="28.5" width="6" height="2" rx="0.8" fill="#F2C94C"/>'
+          '<rect x="195.5" y="34" width="9" height="4" rx="1" fill="#4BA3E3"/>')
+    # Kanopi bergaris biru-krem.
+    for i in range(12):
+        ax = 56 + i * 24
+        col = '#386496' if i % 2 == 0 else '#FFFDF8'
+        s.add(f'<path d="M{ax} 48 h24 v10 q-12 6 -24 0Z" fill="{col}"/>')
+    s.add('<rect x="56" y="59" width="288" height="5" fill="#1d2433" opacity="0.12"/>')
+    # Kulkas minuman kaca di sisi kiri kios (x 66..146).
+    s.add('<rect x="66" y="64" width="80" height="106" rx="3" fill="#3B4856"/>')
+    s.add(f'<rect x="70" y="68" width="72" height="98" rx="2" fill="{s.lin([(0, "#E7F5FC"), (1, "#CDE7F5")])}"/>')
+    bottle_colors = [
+        ('#4BA3E3', '#7BC1F0'),
+        ('#5FA865', '#87C48B'),
+        ('#C68B53', '#E0AD78'),
+        ('#F2A649', '#F7C27D'),
+    ]
+    for row_i, sy in enumerate((88, 110, 132, 154)):
+        s.add(f'<rect x="70" y="{sy}" width="72" height="3" fill="#8EA1B3"/>')
+        c1, c2 = bottle_colors[row_i]
+        for bx in range(74, 138, 11):
+            col = c1 if (bx // 11) % 2 == 0 else c2
+            s.add(f'<rect x="{bx}" y="{sy - 13}" width="8" height="13" rx="2" fill="{col}"/>'
+                  f'<rect x="{bx + 2}" y="{sy - 16}" width="4" height="3" rx="0.8" fill="#FFFFFF"/>')
+    s.add('<path d="M74 166 L98 68 H110 L86 166Z" fill="#FFFFFF" opacity="0.22"/>')
+    # Jendela layanan & konter tengah (x 154..274).
+    s.add(f'<rect x="154" y="64" width="120" height="62" fill="{s.lin([(0, "#FFF6E5"), (1, "#F3E4C9")])}"/>')
+    s.add('<rect x="166" y="76" width="96" height="4" rx="1.5" fill="#C9A882"/>')
+    for bx, col in ((174, '#F4F7FA'), (192, '#4BA3E3'), (210, '#5FA865'), (228, '#F2C94C'), (246, '#E88B72')):
+        s.add(f'<rect x="{bx}" y="68" width="10" height="8" rx="1.5" fill="{col}" opacity="0.9"/>')
+    # Mesin kasir kecil & tumpukan gelas di konter.
+    s.add('<rect x="166" y="106" width="24" height="18" rx="2" fill="#465260"/>'
+          '<rect x="169" y="109" width="18" height="7" rx="1" fill="#8CD3F5"/>')
+    for cy in (118, 114, 110):
+        s.add(f'<rect x="244" y="{cy}" width="11" height="5" rx="1" fill="#FFFFFF" stroke="#CFD7DF" stroke-width="0.7"/>')
+    # Papan konter & dinding bawah biru laut.
+    s.add(f'<rect x="150" y="124" width="128" height="9" rx="2" fill="{s.lin([(0, "#FFFFFF"), (1, "#DFE5EC")])}"/>')
+    s.add(f'<rect x="154" y="133" width="120" height="{HORIZON - 133}" fill="{s.lin([(0, "#2F5480"), (1, "#223F61")])}"/>')
+    s.add('<rect x="164" y="142" width="100" height="24" rx="3" fill="#3B6494" opacity="0.55"/>')
+    # Rak camilan & majalah di sisi kanan kios (x 282..334).
+    s.add('<rect x="282" y="64" width="52" height="106" rx="3" fill="#D5DCE4"/>')
+    for sy in (86, 112, 138, 162):
+        s.add(f'<rect x="284" y="{sy}" width="48" height="3" fill="#96A3B2"/>')
+    for row_y, cols in (
+        (69, ('#F2A649', '#E87A64', '#5FA865', '#4BA3E3')),
+        (95, ('#87C48B', '#F2C94C', '#7BC1F0', '#E88B72')),
+        (121, ('#4BA3E3', '#F2A649', '#9B8AD4', '#5FA865')),
+        (145, ('#E87A64', '#7BC1F0', '#F2C94C', '#87C48B')),
+    ):
+        for i, col in enumerate(cols):
+            s.add(f'<rect x="{287 + i * 11}" y="{row_y}" width="9" height="16" rx="1.5" fill="{col}"/>')
+    # Lantai ubin stasiun terang + jalur pemandu kuning lembut di tepi bawah.
+    floor(s, '#E5E9EE', '#C8D0D9', 'tiles', 46, 5, '#2B3443', 0.08)
+    s.add(f'<rect x="0" y="{HORIZON + 62}" width="{W}" height="10" fill="#F2C94C" opacity="0.72"/>')
+    ambient(s, opacity=0.2)
+    vignette(s, 0.12)
+    return s
+
+
 # ---------- 9. Klinik: ruang periksa bersih ----------
 def klinik():
     s = Scene('klinik')
@@ -822,7 +992,7 @@ def koper():
     return s
 
 
-SCENES = [taman, sekolah, kantor, rumah, toko, stasiun, jalan, restoran, klinik, museum, bandara, koper]
+SCENES = [taman, sekolah, kantor, rumah, toko, stasiun, jalan, restoran, kafe, kios, klinik, museum, bandara, koper]
 for build in SCENES:
     scene = build()
     (OUT / f'{scene.name}.svg').write_text(scene.svg())

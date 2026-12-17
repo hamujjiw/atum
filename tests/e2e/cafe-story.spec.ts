@@ -190,7 +190,7 @@ for (const account of ['new', 'migrated'] as Account[]) {
   })
 }
 
-test('aktivitas: tombol Kafe & cerita juga ada di kota Paw selain Fukuoka', async ({ page }) => {
+test('aktivitas: Pesan di kafe hanya muncul di Fukuoka, bukan di kota lain', async ({ page }) => {
   const state = accountState('new')
   for (const paw of mapPaws) state.progress.lessons[`${paw.id}:palm`] = completed()
   state.user!.settings.city = 'hiroshima'
@@ -201,11 +201,13 @@ test('aktivitas: tombol Kafe & cerita juga ada di kota Paw selain Fukuoka', asyn
   await expect(page.getByText('Hiroshima', { exact: true }).first()).toBeVisible()
   await page.getByRole('button', { name: 'Kafe & cerita', exact: true }).click()
   const sheet = page.getByRole('dialog', { name: 'Kafe & cerita' })
-  await expect(sheet.getByRole('button', { name: 'Pesan di kafe', exact: true })).toBeVisible()
+  await expect(sheet.getByRole('button', { name: 'Pesan di kafe', exact: true })).toHaveCount(0)
   await expect(sheet.getByRole('button', { name: story.title, exact: true })).toHaveCount(0)
 })
 
-test('aktivitas: admin melihat kafe dan semua cerita tanpa progres', async ({ page }) => {
+test('aktivitas: admin melihat kafe hanya di Fukuoka serta 12 obrolan dan 12 cerita per kota', async ({
+  page,
+}) => {
   const state = accountState('new')
   state.auth = { ...state.auth, admin: true }
   state.user!.settings.city = 'fukuoka'
@@ -213,7 +215,75 @@ test('aktivitas: admin melihat kafe dan semua cerita tanpa progres', async ({ pa
   await page.goto('/belajar')
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Kafe & cerita', exact: true }).click()
-  const sheet = page.getByRole('dialog', { name: 'Kafe & cerita' })
+  let sheet = page.getByRole('dialog', { name: 'Kafe & cerita' })
   await expect(sheet.getByRole('button', { name: 'Pesan di kafe', exact: true })).toBeVisible()
-  await expect(sheet.getByRole('button', { name: story.title, exact: true })).toBeVisible()
+  await expect(sheet.getByRole('region', { name: 'Obrolan' }).getByRole('button')).toHaveCount(12)
+  await expect(sheet.getByRole('region', { name: 'Cerita' }).getByRole('button')).toHaveCount(12)
+
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('atum:v1')!)
+    saved.user.settings.city = 'osaka'
+    localStorage.setItem('atum:v1', JSON.stringify(saved))
+  })
+  await page.goto('/belajar')
+  await page.getByRole('button', { name: 'Jelajahi Osaka', exact: true }).click()
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: 'Kafe & cerita', exact: true }).click()
+  sheet = page.getByRole('dialog', { name: 'Kafe & cerita' })
+  await expect(sheet.getByRole('button', { name: 'Pesan di kafe', exact: true })).toHaveCount(0)
+  await expect(sheet.getByRole('region', { name: 'Obrolan' }).getByRole('button')).toHaveCount(12)
+  await expect(sheet.getByRole('region', { name: 'Cerita' }).getByRole('button')).toHaveCount(12)
+})
+
+test('kafe & cerita: ketik romaji jadi kana, musik jazz, dan reveal arti di dalam balon', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  const state = accountState('new')
+  state.auth = { ...state.auth, admin: true }
+  state.user!.settings.autoAudio = true
+  state.user!.settings.music = true
+  await seedAccount(page, state)
+
+  await page.goto('/ngobrol/kafe')
+  await expect(page.getByRole('button', { name: 'Matikan musik' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(page.locator('img[src*="kafe.svg"]')).toBeVisible()
+  const input = page.getByRole('textbox', { name: 'Ketik pesananmu' })
+  await input.pressSequentially('ocha kudasai')
+  await expect(input).toHaveValue('おちゃ ください')
+  await page.getByRole('button', { name: 'Kirim pesanan' }).click()
+  await expect(page.getByText('おちゃ ください', { exact: true })).toBeVisible()
+  await expect(page.getByText('おちゃ、どうぞ。', { exact: true })).toBeVisible()
+  await expect(page.getByText('Pesananmu sesuai', { exact: true })).toBeVisible()
+
+  await page.goto('/cerita/f-u10')
+  await expect(page.getByRole('button', { name: 'Matikan musik' })).toBeVisible()
+  const footButtons = page.locator('[class*="foot"] button')
+  await expect(footButtons).toHaveCount(1)
+  await page.getByRole('button', { name: 'Lihat artinya', exact: true }).click()
+  const bubble = page.locator('[class*="bubble"]').first()
+  await expect(bubble.locator('[class*="meaning"]')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Sembunyikan arti', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+})
+
+test('ngobrol: pengguna biasa hanya bisa membuka ?unit yang sudah terbuka', async ({ page }) => {
+  const pawChats = (chats.chats as ChatScript[]).filter((entry) => entry.unit.startsWith('paw-'))
+  const unlocked = pawChats[0]!
+  const locked = pawChats.at(-1)!
+  const state = accountState('new')
+  state.progress.lessons[`${unlocked.unit}:palm`] = completed()
+  await seedAccount(page, state)
+
+  await page.goto(`/ngobrol?unit=${unlocked.unit}`)
+  await expect(page).toHaveURL(new RegExp(`/ngobrol\\?unit=${unlocked.unit}$`))
+  await expect(page.getByRole('button', { name: 'Keluar dari obrolan' })).toBeVisible()
+
+  await page.goto(`/ngobrol?unit=${locked.unit}`)
+  await expect(page).toHaveURL(/\/belajar$/)
 })

@@ -120,7 +120,8 @@ export function TypeExercise({
 
   useEffect(() => {
     input.current?.focus({ preventScroll: true })
-    if (question.audioText && autoAudio && audio) audioService.play(question.audioText)
+    const spoken = question.audioText ?? question.speakerLine
+    if (spoken && autoAudio && audio) audioService.play(spoken)
     return () => audioService.stop()
   }, [question, autoAudio, audio])
 

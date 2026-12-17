@@ -150,6 +150,8 @@ const SCENES = new Set([
   'stasiun',
   'jalan',
   'restoran',
+  'kafe',
+  'kios',
   'klinik',
   'museum',
   'bandara',

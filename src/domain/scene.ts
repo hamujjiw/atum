@@ -10,6 +10,8 @@ export const SCENES = [
   'stasiun',
   'jalan',
   'restoran',
+  'kafe',
+  'kios',
   'klinik',
   'museum',
   'bandara',

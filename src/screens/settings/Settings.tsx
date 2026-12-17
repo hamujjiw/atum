@@ -209,7 +209,7 @@ export function Settings() {
                 )}
               </span>
               <Switch
-                checked={settings?.[toggle.key] ?? toggle.key === 'music'}
+                checked={settings?.[toggle.key] ?? true}
                 label={t.settings[toggle.key]}
                 onChange={(value) => void progressService.updateSettings({ [toggle.key]: value })}
               />

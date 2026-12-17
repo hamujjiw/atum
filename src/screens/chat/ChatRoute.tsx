@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import type { Reward } from '@/components/app/RewardFly'
 import type { PlayerResult } from '@/components/player/LessonPlayer'
-import { chatFor, chatTurns, nextChat } from '@/domain/chat'
+import { chatFor, chatTurns, isChatUnlocked, nextChat } from '@/domain/chat'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
@@ -26,12 +26,15 @@ export function ChatRoute() {
   const [params] = useSearchParams()
   const admin = useAdmin()
   // Obrolan dibekukan saat rute dibuka, supaya tidak berganti setelah hasilnya disimpan. Admin bisa membuka
-  // obrolan unit mana pun lewat ?unit=u5.
+  // obrolan unit mana pun lewat ?unit=u5; pengguna biasa hanya boleh membuka obrolan yang sudah terbuka.
   const [offer] = useState(() => {
-    const picked = admin ? params.get('unit') : null
-    return picked
-      ? chatFor(course, picked, mascot)
-      : nextChat(course, progress, mascot, chatUnitIds)
+    const requested = params.get('unit')
+    if (requested) {
+      if (!chatUnitIds.has(requested)) return null
+      if (!admin && !isChatUnlocked(course, progress, requested)) return null
+      return chatFor(course, requested, mascot)
+    }
+    return nextChat(course, progress, mascot, chatUnitIds)
   })
   const scripts = useAsync(() => contentService.getChats(), [])
   const turns = useMemo(

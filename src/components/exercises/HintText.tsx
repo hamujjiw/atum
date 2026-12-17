@@ -15,7 +15,9 @@ import {
   useReading,
   type Reading,
 } from '@/hooks/useReadingAid'
+import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
+import { audioService } from '@/services'
 import { displayGlossary, kanjiReadings } from '@/services/local/contentService'
 import styles from './Hint.module.css'
 import { cssRect, viewportWidth } from '@/lib/zoom'
@@ -184,7 +186,9 @@ export function HintText({
   dictionary = displayGlossary,
   className,
 }: HintTextProps) {
-  const { taps } = useAid()
+  const { taps, audio: aidAudio } = useAid()
+  const { user } = useAppState()
+  const autoAudio = user?.settings.autoAudio ?? true
   const hints = hintsProp && taps
   const shownReading = useReading()
   const reading = readingOverride ?? shownReading
@@ -302,6 +306,9 @@ export function HintText({
               aria-expanded={isOpen}
               onClick={() => {
                 setShift(0)
+                if (!isOpen && aidAudio && autoAudio) {
+                  audioService.play(gloss.kana ?? word.segment.text)
+                }
                 setOpen(isOpen ? null : index)
               }}
             >

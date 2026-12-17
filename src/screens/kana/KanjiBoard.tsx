@@ -24,6 +24,7 @@ import { useCourseView } from '@/hooks/useCourseView'
 import { useCollectionCity } from '@/hooks/useCollectionCity'
 import { AidContext, PLACEMENT_AID, useKanjiLearned } from '@/hooks/useReadingAid'
 import { useAdmin, useLearnedView } from '@/hooks/useAdmin'
+import { useAppState } from '@/hooks/useAppState'
 import { useGuestGate } from '@/hooks/useGuestGate'
 import { audioService } from '@/services'
 import { citySigns, course, itemsById } from '@/services/local/contentService'
@@ -106,6 +107,8 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
     )
   }
   const writeNext = open ? nextToWrite(open) : undefined
+  const { user } = useAppState()
+  const autoAudio = user?.settings.autoAudio ?? true
   const startWriting = () => {
     if (guestBlocked) {
       go('/kana', { state: { script: 'kanji' } })
@@ -113,6 +116,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
     }
     const first = shelf?.kanji.find((item) => level(item.id) > 0) ?? learnedKanji[0]
     if (!first) return
+    if (autoAudio) audioService.play(first.words?.[0]?.kana ?? first.audioText)
     setOpenKanji(first)
     setWriteGuided(false)
     setWriting(true)
@@ -233,7 +237,13 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
             guided={writeGuided}
             onGuided={setWriteGuided}
             onClose={() => setWriting(false)}
-            onNext={writeNext && (() => setOpenKanji(writeNext))}
+            onNext={
+              writeNext &&
+              (() => {
+                if (autoAudio) audioService.play(writeNext.words?.[0]?.kana ?? writeNext.audioText)
+                setOpenKanji(writeNext)
+              })
+            }
           />
         )}
         {open && !writing && (

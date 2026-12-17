@@ -152,7 +152,8 @@ export function LetterReader({
   entrance,
 }: LetterReaderProps) {
   const catName = letterAddressee(useCatName())
-  const { srs } = useAppState()
+  const { user, srs } = useAppState()
+  const autoAudio = user?.settings.autoAudio ?? true
   const [sheetIndex, setSheetIndex] = useState(() =>
     Math.min(Math.max(initialSheet, 0), letter.sheets.length - 1),
   )
@@ -173,9 +174,6 @@ export function LetterReader({
 
   const total = letter.sheets.length
   const sheet = letter.sheets[sheetIndex]
-  // Dengar: kalimat di lembar ini diputar satu per satu dengan suara pengirim. Kalimat yang memuat {nama} dan pembuka
-  // tidak punya rekaman, jadi dilompati. `hear` adalah urutan kalimat yang sedang dibacakan.
-  const [hear, setHear] = useState<number | null>(null)
   const sentences = useMemo(
     () =>
       (sheet?.paras ?? []).flatMap((para: LetterPara, paraIndex: number) =>
@@ -184,6 +182,11 @@ export function LetterReader({
           : (para.jp.match(SENTENCE) ?? []).map((jp, index) => ({ paraIndex, index, jp })),
       ),
     [sheet],
+  )
+  // Dengar: kalimat di lembar ini diputar satu per satu dengan suara pengirim. Kalimat yang memuat {nama} dan pembuka
+  // tidak punya rekaman, jadi dilompati. `hear` adalah urutan kalimat yang sedang dibacakan.
+  const [hear, setHear] = useState<number | null>(() =>
+    autoAudio && sentences.length > 0 ? 0 : null,
   )
   const speaker = letterSpeaker(letter)
   const last = sheetIndex === total - 1
@@ -301,7 +304,10 @@ export function LetterReader({
   const go = (to: number) => {
     if (to < 0 || to >= total || to === sheetIndex) return
     audioService.stop()
-    setHear(null)
+    const nextHasBody = (letter.sheets[to]?.paras ?? []).some(
+      (para) => para.kind === 'body' && (para.jp.match(SENTENCE) ?? []).length > 0,
+    )
+    setHear(autoAudio && nextHasBody ? 0 : null)
     setDirection(to > sheetIndex ? 1 : -1)
     setTurned(true)
     setPop(null)
@@ -315,6 +321,11 @@ export function LetterReader({
       return
     }
     if (!wrap.current) return
+    if (autoAudio && segment.gloss) {
+      setHear(null)
+      const item = segment.gloss.id ? itemsById[segment.gloss.id] : undefined
+      audioService.play(item?.audioText ?? segment.gloss.kana ?? segment.text)
+    }
     const holder = cssRect(wrap.current)
     const rect = cssRect(element)
     const width = 236

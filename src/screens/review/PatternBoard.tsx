@@ -32,7 +32,8 @@ import styles from './PatternBoard.module.css'
  */
 export function PatternBoard() {
   const navigate = useNavigate()
-  const { progress } = useAppState()
+  const { user, progress } = useAppState()
+  const autoAudio = user?.settings.autoAudio ?? true
   const admin = useAdmin()
   const [adminAllLearned] = useDevicePref('adminAllLearned')
   const allLearned = admin && adminAllLearned
@@ -73,12 +74,14 @@ export function PatternBoard() {
       setLoaded({ id: open.id, detail: result })
       if (result?.examples.length) {
         audioService.preload(result.examples.map((ex) => ex.jp))
+        if (autoAudio) audioService.play(result.examples[0]!.jp)
       }
     })
     return () => {
       alive = false
+      audioService.stop()
     }
-  }, [open])
+  }, [open, autoAudio])
 
   const detail = open && loaded?.id === open.id ? loaded.detail : null
   const loading = open !== null && loaded?.id !== open.id

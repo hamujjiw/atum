@@ -253,16 +253,13 @@ for (const { best, note } of [
   })
 }
 
-test('surat: tombol Dengarkan memutar kalimat satu per satu dengan sorotan, ketuk lagi berhenti', async ({
+test('surat: diputar otomatis saat dibuka dan tombol Dengarkan dapat menghentikan atau memutar ulang', async ({
   page,
 }) => {
   await recordSpeech(page)
   await page.setViewportSize({ width: 375, height: 660 })
   await openLetter(page, 'surat-h3')
   const dialog = page.getByRole('dialog', { name: /Surat dari Atum/ })
-  const listen = dialog.getByRole('button', { name: 'Dengarkan surat' })
-  await expect(listen).toHaveAttribute('aria-pressed', 'false')
-  await listen.click()
 
   const stop = dialog.getByRole('button', { name: 'Berhenti mendengarkan' })
   await expect(stop).toHaveAttribute('aria-pressed', 'true')
@@ -276,12 +273,17 @@ test('surat: tombol Dengarkan memutar kalimat satu per satu dengan sorotan, ketu
     .toBeGreaterThanOrEqual(2)
 
   await stop.click()
-  await expect(dialog.getByRole('button', { name: 'Dengarkan surat' })).toHaveAttribute(
-    'aria-pressed',
-    'false',
-  )
+  const listen = dialog.getByRole('button', { name: 'Dengarkan surat' })
+  await expect(listen).toHaveAttribute('aria-pressed', 'false')
   await expect(dialog.locator('[class*="heard"]')).toHaveCount(0)
   const count = (await spoken()).length
   await page.waitForTimeout(2200)
   expect((await spoken()).length).toBe(count)
+
+  // Mengetuk lagi memulai pemutaran ulang.
+  await listen.click()
+  await expect(dialog.getByRole('button', { name: 'Berhenti mendengarkan' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
 })

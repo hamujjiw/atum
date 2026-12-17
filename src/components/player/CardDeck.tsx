@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { HintText } from '@/components/exercises/HintText'
 import { groupsOfText, useViewport } from '@/hooks/useLayoutScale'
 import { useAid, useReading } from '@/hooks/useReadingAid'
@@ -10,6 +10,7 @@ import { TeachCard } from './TeachCard'
 import { BottomSheet, Button, Cat, Icon, Jp } from '@/components/ui'
 import type { Card, Item, RomajiMode } from '@/domain/content'
 import { cx } from '@/lib/cx'
+import { audioService } from '@/services'
 import { t } from '@/strings'
 import styles from './Player.module.css'
 
@@ -379,6 +380,23 @@ export function CardDeck({
 }: CardDeckProps) {
   const [exampleIndex, setExampleIndex] = useState(0)
   const card = cards[index]
+
+  // Kartu ajar huruf dan contoh pola ikut diputar otomatis saat `autoAudio` menyala (seperti TeachCard kata).
+  useEffect(() => {
+    if (!autoAudio || !card) return
+    if (card.kind === 'kana') {
+      const item = items[card.itemId]
+      if (item) audioService.play(item.jp, { speaker: 'kana' })
+      return () => audioService.stop()
+    }
+    if (card.kind === 'pattern') {
+      const example = card.inline ? card.examples[0] : card.examples[exampleIndex]
+      if (example?.audioText) audioService.play(example.audioText)
+      return () => audioService.stop()
+    }
+    return undefined
+  }, [autoAudio, card, exampleIndex, items])
+
   if (!card) return null
   if (card.kind === 'word') {
     const item = items[card.itemId]

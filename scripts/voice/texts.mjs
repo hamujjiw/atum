@@ -313,6 +313,27 @@ for (const story of read('content/stories.json').stories) {
   for (const panel of story.panels)
     for (const line of panel.lines ?? []) addSpoken(line.jp, line.who, pack, city)
 }
+// Latihan pesan minuman di kafe & kios stasiun (f-u5): sapaan dan balasan "…、どうぞ" untuk keempat maskot.
+{
+  const cafePack = unitPack.get('f-u5') ?? 1
+  const cafeUnit = read('content/units/f-u5.json')
+  const cafe = cafeUnit?.cafe
+  if (cafe) {
+    const itemsById = new Map(read('content/items.json').map((item) => [item.id, item]))
+    const cafeLines = [
+      cafe.practice?.line,
+      cafe.delayed?.line,
+      ...(cafe.drinks ?? []).map((id) => {
+        const item = itemsById.get(id)
+        return item ? `${item.jp}、どうぞ。` : null
+      }),
+    ].filter(Boolean)
+    for (const line of cafeLines) {
+      add(line, false, cafePack, false, 'fukuoka')
+      for (const who of ['atum', 'miko', 'ace', 'mochi']) addSpoken(line, who, cafePack, 'fukuoka')
+    }
+  }
+}
 // Surat: tiap kalimat dibuat dengan suara pengirimnya (surat bersama memakai suara Atum, kecuali surat-h9 yang memakai Mochi;
 // naskah tidak menandai pembicara per kalimat), tanpa versi pelan. {nama}さん direkam sebagai あなた (spokenSentence).
 // Paketnya paket unit terakhir tahap pemicu surat.

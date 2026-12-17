@@ -9,6 +9,7 @@ import {
   Button,
   Cat,
   ChoiceButton,
+  Icon,
   IconButton,
   Jp,
   ProgressBar,
@@ -22,6 +23,7 @@ import { storyKey, type StoryLine } from '@/domain/story'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useCatName } from '@/hooks/useMascot'
+import { useSpeaking } from '@/hooks/useSpeaking'
 import { audioService, progressService } from '@/services'
 import { course, storyOf } from '@/services/local/contentService'
 import { t } from '@/strings'
@@ -50,7 +52,10 @@ export function StoryRoute() {
 
 function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Reward[]) => void }) {
   const story = storyOf(unitId)
-  const { progress } = useAppState()
+  const { user, progress } = useAppState()
+  const autoAudio = user?.settings.autoAudio ?? true
+  const [music, setMusic] = useState(user?.settings.music !== false)
+  const speaking = useSpeaking()
   const [previousAccuracy] = useState(() => progress.lessons[storyKey(unitId)]?.bestAccuracy ?? 0)
   const myName = useCatName()
   const [index, setIndex] = useState(0)
@@ -61,7 +66,31 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
   const [rewards, setRewards] = useState<Reward[]>([])
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [choices] = useState(() => story?.questions.map((question) => shuffle(question.choices)))
-  useEffect(() => () => audioService.stop(), [index, lineIndex])
+
+  const panels = story?.panels.length ?? 0
+  const total = panels + (story?.questions.length ?? 0)
+  const done = story !== undefined && index >= total
+  const panel = story?.panels[index]
+  const line = panel?.lines[lineIndex]
+
+  // Putar otomatis dialog tiap panel/baris saat `autoAudio` menyala, dan hentikan saat berganti.
+  useEffect(() => {
+    if (panel && line && autoAudio) {
+      audioService.play(line.jp, { speaker: line.who })
+    }
+    return () => audioService.stop()
+  }, [index, lineIndex, panel, line, autoAudio])
+
+  // Musik jazz pelan selama membaca cerita, berhenti saat ringkasan atau keluar.
+  useEffect(() => {
+    if (!story || done) {
+      audioService.stopMusic()
+      return
+    }
+    audioService.startMusic()
+    return () => audioService.stopMusic()
+  }, [story, done])
+
   useEffect(() => {
     if (!story) return
     audioService.preload(
@@ -70,15 +99,25 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
       ),
     )
   }, [story])
+
   if (!story || !choices) return null
 
-  const panels = story.panels.length
-  const total = panels + story.questions.length
-  const done = index >= total
-  const panel = story.panels[index]
   const question = story.questions[index - panels]
   const nameOf = (who: StoryLine['who']) => (who === 'me' ? t.story.you : t.mascots[who].name)
-  const line = panel?.lines[lineIndex]
+
+  const leave = (nextRewards?: Reward[]) => {
+    audioService.stopMusic()
+    onExit(nextRewards)
+  }
+
+  const toggleMusic = () => {
+    const on = !music
+    setMusic(on)
+    void progressService.updateSettings({ music: on }).then(() => {
+      if (on) audioService.startMusic()
+      else audioService.stopMusic()
+    })
+  }
 
   const next = () => {
     if (panel && lineIndex + 1 < panel.lines.length) {
@@ -90,6 +129,7 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
     setPicked(null)
     setShowMeaning(false)
     if (index + 1 === total) {
+      audioService.stopMusic()
       audioService.cue('done')
       void progressService
         .completeStory({ unitId, correct, total: story.questions.length })
@@ -133,7 +173,7 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
           done: Math.round(Math.max(previousAccuracy, correct / story.questions.length) * 100),
           total: 100,
         }}
-        actions={<SummaryButton onClick={() => onExit(rewards)}>{t.story.back}</SummaryButton>}
+        actions={<SummaryButton onClick={() => leave(rewards)}>{t.story.back}</SummaryButton>}
       />
     )
   }
@@ -141,11 +181,22 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
   return (
     <main className={styles.screen}>
       <div className={styles.top}>
-        <IconButton icon="close" label={t.common.close} onClick={() => onExit(rewards)} />
+        <IconButton icon="close" label={t.common.close} onClick={() => leave(rewards)} />
         <span className={styles.title}>{story.title}</span>
-        <span className={styles.count}>
-          {Math.min(index + 1, total)}/{total}
-        </span>
+        <div className={styles.topRight}>
+          <span className={styles.count}>
+            {Math.min(index + 1, total)}/{total}
+          </span>
+          <button
+            type="button"
+            className={styles.musicBtn}
+            aria-pressed={music}
+            aria-label={music ? t.chat.musicOff : t.chat.musicOn}
+            onClick={toggleMusic}
+          >
+            <Icon name={music ? 'music' : 'musicOff'} size={20} strokeWidth={2.2} />
+          </button>
+        </div>
       </div>
       <div className={styles.progress}>
         <ProgressBar
@@ -170,15 +221,23 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
                         ? 'left'
                         : 'front'
                     : 'front'
+                const isTalking = speaking && line?.who === entry.who
                 return (
                   <div key={entry.who} className={styles.cat}>
                     {entry.who === 'me' ? (
-                      <Cat mood={entry.mood} facing={facing} size="100%" label={myName} />
+                      <Cat
+                        mood={entry.mood}
+                        facing={facing}
+                        talking={isTalking}
+                        size="100%"
+                        label={myName}
+                      />
                     ) : (
                       <Cat
                         mascot={entry.who}
                         mood={entry.mood}
                         facing={facing}
+                        talking={isTalking}
                         outfit={isWearable(entry.outfit) ? entry.outfit : undefined}
                         size="100%"
                         label={t.mascots[entry.who].name}
@@ -193,16 +252,32 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
           {line && (
             <div className={styles.dialogue} aria-live="polite">
               <div className={styles.speaker}>
-                <span>{nameOf(line.who)}</span>
-                <span aria-label={t.story.dialogue(lineIndex + 1, panel.lines.length)}>
-                  {lineIndex + 1}/{panel.lines.length}
+                <span className={styles.speakerMeta}>
+                  <span>{nameOf(line.who)}</span>
+                  <span
+                    className={styles.dialogueCount}
+                    aria-label={t.story.dialogue(lineIndex + 1, panel.lines.length)}
+                  >
+                    {lineIndex + 1}/{panel.lines.length}
+                  </span>
                 </span>
+                <button
+                  type="button"
+                  className={styles.meaningToggle}
+                  aria-pressed={showMeaning}
+                  onClick={() => setShowMeaning((open) => !open)}
+                >
+                  <Icon name={showMeaning ? 'eyeOff' : 'eye'} size={16} strokeWidth={2.2} />
+                  <span>{showMeaning ? t.story.hideMeaning : t.story.showMeaning}</span>
+                </button>
               </div>
               <div className={styles.bubble} data-side={line.who === 'me' ? 'me' : 'them'}>
-                <ListenButton text={line.jp} options={{ speaker: line.who }} />
-                <HintText text={line.jp} className={styles.jp} />
+                <div className={styles.bubbleRow}>
+                  <ListenButton text={line.jp} options={{ speaker: line.who }} />
+                  <HintText text={line.jp} className={styles.jp} />
+                </div>
+                {showMeaning && <p className={styles.meaning}>{line.meaning}</p>}
               </div>
-              {showMeaning && <p className={styles.meaning}>{line.meaning}</p>}
             </div>
           )}
         </div>
@@ -232,15 +307,6 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
 
       {!(question && picked !== null) && (
         <div className={styles.foot}>
-          {panel && (
-            <Button
-              variant="ghost"
-              aria-pressed={showMeaning}
-              onClick={() => setShowMeaning(!showMeaning)}
-            >
-              {showMeaning ? t.story.hideMeaning : t.story.showMeaning}
-            </Button>
-          )}
           <Button block disabled={Boolean(question) && picked === null} onClick={next}>
             {t.common.continue}
           </Button>
