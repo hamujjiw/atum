@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto'
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import { expect, test } from './base.ts'
+import { classifyVoicePack, VOICE_BUCKET_SET } from '../../scripts/voice/buckets.mjs'
 import { flushStaleVoiceReload, scheduleStaleVoiceReload } from '../../src/lib/staleVoiceReload.ts'
 import { contentTranslator } from '../../src/services/local/contentLocale.ts'
 import { newUser } from '../../src/services/local/defaults.ts'
@@ -65,8 +66,14 @@ test('audioService: sfx/haptics default aktif, wake() mengabaikan pointerdown, d
 
   const indexFetches: string[] = []
   page.on('request', (request) => {
-    if (request.resourceType() === 'fetch' && /assets\/voice\/index[^/]*\.json/.test(request.url()))
-      indexFetches.push(request.url())
+    const url = request.url()
+    if (
+      (request.resourceType() === 'fetch' || request.resourceType() === 'script') &&
+      (/assets\/voice\/index[^/]*\.json/.test(url) ||
+        /voice-index(?:-|\/|%2F)/.test(url) ||
+        /virtual:atum-voice-index/.test(url))
+    )
+      indexFetches.push(url)
   })
 
   await page.goto('/mulai')
@@ -312,7 +319,16 @@ test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/H
     new Response('<html>stale</html>', { status: 200, headers: { 'Content-Type': 'text/html' } }),
   )
   expect(staleIndexRes.type).toBe('error')
-  expect(posted).toEqual([{ type: 'atum:stale-voice-asset' }, { type: 'atum:stale-voice-asset' }])
+  const staleSplitIndexRes = await dispatchFetch(
+    '/assets/voice-index-core-abc.js',
+    new Response('<html>stale</html>', { status: 200, headers: { 'Content-Type': 'text/html' } }),
+  )
+  expect(staleSplitIndexRes.type).toBe('error')
+  expect(posted).toEqual([
+    { type: 'atum:stale-voice-asset' },
+    { type: 'atum:stale-voice-asset' },
+    { type: 'atum:stale-voice-asset' },
+  ])
 
   const bigVoice = await dispatchFetch(
     '/assets/voice-1-abc.bin',
@@ -907,30 +923,47 @@ test('voicePack: tetap menyimpan potongan klip paket > 2 MB ke Cache Storage saa
   await page.goto('/mulai')
   await expect(page.getByRole('button', { name: 'Mulai belajar', exact: true })).toBeVisible()
 
+  const syntheticSize = 2_200_000
   const pack0Ranges: (string | undefined)[] = []
-  // Pasang route setelah /mulai siap agar tidak mencegat modul Vite `voice-*.bin?import&url`.
   await page.route('**/voice-*.bin*', async (route) => {
     const req = route.request()
-    if (req.url().includes('?import')) return route.continue()
+    const url = req.url()
+    if (url.includes('?import')) return route.continue()
     const headers = { ...req.headers() }
-    if (req.url().includes('voice-0.bin')) pack0Ranges.push(headers.range ?? headers.Range)
+    const isPack0 = /\/voice-0(?:-[^/?]+)?\.bin(?:\?|$)/.test(url)
+    if (isPack0) pack0Ranges.push(headers.range ?? headers.Range)
     delete headers.range
     delete headers.Range
+    if (isPack0) {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/octet-stream',
+        body: Buffer.alloc(syntheticSize),
+      })
+      return
+    }
     await route.continue({ headers })
   })
   const beforeKeys = await page.evaluate(async () => {
     await caches.delete('atum-voice-clips-v1')
     const served = (p: string) => p
-    const { ensureVoiceIndex, clipRawBytes } = await import(
+    const { ensureVoiceBuckets, setVoiceIndex, clipRawBytes } = await import(
       served('/src/services/local/voicePack.ts')
     )
-    await ensureVoiceIndex()
-    // Paket 300 (0.47 MB) membalas 200 utuh untuk permintaan Range -> menandai originIgnoresRange.
+    await ensureVoiceBuckets(['core'])
+    // Paket 300 (<= 512 KB) membalas 200 utuh untuk permintaan Range -> menandai originIgnoresRange.
     await clipRawBytes('い', false, 'kana')
     const cache = await caches.open('atum-voice-clips-v1')
     const before = (await cache.keys()).length
-    // Paket 0 (3.55 MB > 2 MB, tidak dicache utuh oleh SW) tetap harus menyimpan potongan klip ke atum-voice-clips-v1.
-    await clipRawBytes('いいえ、まだです', true)
+    // Semua paket asli kini <= 512 KB, jadi uji jalur paket > 2 MB memakai indeks sintetis pada URL paket 0.
+    setVoiceIndex({
+      speaker: 'test',
+      clips: {
+        テストおおきい: [0, 0, 128],
+        テスト末尾: [0, 2_199_900, 100],
+      },
+    })
+    await clipRawBytes('テストおおきい', false)
     return before
   })
   await expect
@@ -941,5 +974,203 @@ test('voicePack: tetap menyimpan potongan klip paket > 2 MB ke Cache Storage saa
       }),
     )
     .toBeGreaterThan(beforeKeys)
-  expect(pack0Ranges.every((value) => !value)).toBe(true)
+  expect(pack0Ranges).toEqual([undefined])
+})
+
+test('audioService: statechange interrupted di tengah decode jatuh ke HTMLAudioElement blob tanpa menjatuhkan pemutaran', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const mediaPlays: string[] = []
+    let triggerEnded: (() => void) | null = null
+    let webAudioStarts = 0
+    let decodeStarted = 0
+    let finishDecode: (() => void) | null = null
+    const instances: { state: string; setState: (next: string) => void }[] = []
+
+    HTMLMediaElement.prototype.play = function () {
+      triggerEnded = () => this.onended?.(new Event('ended'))
+      mediaPlays.push(this.src)
+      return Promise.resolve()
+    }
+    const origStart = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      if ((this.buffer?.length ?? 0) > 1) webAudioStarts += 1
+      return origStart.apply(this, args)
+    }
+
+    const RealAudioContext = window.AudioContext
+    window.AudioContext = new Proxy(RealAudioContext, {
+      construct(target, args) {
+        const ctx = Reflect.construct(target, args) as AudioContext
+        const listeners = new Set<EventListener>()
+        const record = {
+          state: 'running',
+          setState(next: string) {
+            record.state = next
+            for (const fn of listeners) fn.call(ctx, new Event('statechange'))
+          },
+        }
+        instances.push(record)
+        Object.defineProperty(ctx, 'state', {
+          configurable: true,
+          get: () => record.state,
+        })
+        const origAdd = ctx.addEventListener.bind(ctx)
+        ctx.addEventListener = ((type: string, listener: EventListenerOrEventListenerObject) => {
+          if (type === 'statechange' && typeof listener === 'function') listeners.add(listener)
+          return origAdd(type, listener)
+        }) as AudioContext['addEventListener']
+        ctx.decodeAudioData = () => {
+          decodeStarted += 1
+          return new Promise<AudioBuffer>((resolve) => {
+            finishDecode = () => resolve(ctx.createBuffer(1, 240, 24000))
+          })
+        }
+        return ctx
+      },
+    })
+    ;(
+      window as unknown as {
+        __midDecode: {
+          mediaPlays: string[]
+          instances: typeof instances
+          readonly webAudioStarts: number
+          readonly decodeStarted: number
+          resolveDecode: () => void
+          endLastAudio: () => void
+        }
+      }
+    ).__midDecode = {
+      mediaPlays,
+      instances,
+      get webAudioStarts() {
+        return webAudioStarts
+      },
+      get decodeStarted() {
+        return decodeStarted
+      },
+      resolveDecode() {
+        finishDecode?.()
+      },
+      endLastAudio() {
+        triggerEnded?.()
+      },
+    }
+  })
+
+  await page.goto('/mulai')
+  await expect(page.getByRole('button', { name: 'Mulai belajar', exact: true })).toBeVisible()
+  await page.mouse.click(5, 5)
+
+  await page.evaluate(async () => {
+    const served = (p: string) => p
+    const { ensureVoiceBuckets } = await import(served('/src/services/local/voicePack.ts'))
+    await ensureVoiceBuckets(['core'])
+    const { audioService } = await import(served('/src/services/local/audioService.ts'))
+    audioService.play('あ', { speaker: 'kana' })
+  })
+
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (window as unknown as { __midDecode: { decodeStarted: number } }).__midDecode
+            .decodeStarted,
+      ),
+    )
+    .toBeGreaterThanOrEqual(1)
+
+  const playsBefore = await page.evaluate(() => {
+    const audit = (
+      window as unknown as {
+        __midDecode: {
+          mediaPlays: string[]
+          instances: { setState: (next: string) => void }[]
+          resolveDecode: () => void
+        }
+      }
+    ).__midDecode
+    const count = audit.mediaPlays.length
+    // Interupsi di dalam halaman (tab tetap visible): sessionEpoch naik tanpa memicu silence().
+    audit.instances[0]!.setState('interrupted')
+    audit.resolveDecode()
+    return count
+  })
+
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (window as unknown as { __midDecode: { mediaPlays: string[] } }).__midDecode.mediaPlays
+            .length,
+      ),
+    )
+    .toBeGreaterThan(playsBefore)
+
+  const after = await page.evaluate(async () => {
+    const audit = (
+      window as unknown as {
+        __midDecode: {
+          mediaPlays: string[]
+          webAudioStarts: number
+          endLastAudio: () => void
+        }
+      }
+    ).__midDecode
+    const served = (p: string) => p
+    const { audioService } = await import(served('/src/services/local/audioService.ts'))
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    const speakingBeforeEnd = audioService.isSpeaking()
+    audit.endLastAudio()
+    return {
+      plays: [...audit.mediaPlays],
+      webAudioStarts: audit.webAudioStarts,
+      speakingBeforeEnd,
+      speakingAfterEnd: audioService.isSpeaking(),
+    }
+  })
+  expect(after.webAudioStarts).toBe(0)
+  expect(after.plays.at(-1)?.startsWith('blob:')).toBe(true)
+  expect(after.plays.at(-1)).not.toBe(after.plays[0])
+  expect(after.speakingBeforeEnd).toBe(true)
+  expect(after.speakingAfterEnd).toBe(false)
+})
+
+test('voicePack: seluruh voice-*.bin <= 520 KB (<= 2 MB SW) dan semua klip index.json masuk ember valid', () => {
+  const voiceDir = 'src/assets/voice'
+  const index = JSON.parse(readFileSync(`${voiceDir}/index.json`, 'utf8')) as {
+    clips: Record<string, [number, number, number]>
+  }
+  const packSizes = new Map<number, number>()
+  for (const name of readdirSync(voiceDir)) {
+    const match = /^voice-(\d+)\.bin$/.exec(name)
+    if (!match) continue
+    packSizes.set(Number(match[1]), statSync(`${voiceDir}/${name}`).size)
+  }
+  const maxClipByPack = new Map<number, number>()
+  const entries = Object.entries(index.clips)
+  expect(entries.length).toBeGreaterThan(0)
+  // Kumpulkan temuan ke array lalu panggil expect() sekali agar tidak memicu ratusan ribu step IPC Playwright.
+  const problems: string[] = []
+  for (const [key, [pack, offset, length]] of entries) {
+    const size = packSizes.get(pack)
+    if (size === undefined) {
+      problems.push(`paket voice-${pack}.bin hilang untuk ${key}`)
+      continue
+    }
+    if (offset < 0 || length <= 0 || offset + length > size) {
+      problems.push(`rentang tidak valid [${offset}, ${length}] (ukuran ${size}) untuk ${key}`)
+    }
+    if (!VOICE_BUCKET_SET.has(classifyVoicePack(pack))) {
+      problems.push(`ember tidak valid untuk paket ${pack}`)
+    }
+    maxClipByPack.set(pack, Math.max(maxClipByPack.get(pack) ?? 0, length))
+  }
+  for (const [pack, size] of packSizes) {
+    if (size > 2 * 1024 * 1024) problems.push(`voice-${pack}.bin melebihi batas SW 2 MB (${size})`)
+    const ceiling = Math.max(520 * 1024, maxClipByPack.get(pack) ?? 0)
+    if (size > ceiling) problems.push(`voice-${pack}.bin melebihi batas ${ceiling} B (${size})`)
+  }
+  expect(problems.slice(0, 20)).toEqual([])
 })

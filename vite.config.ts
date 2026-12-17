@@ -6,6 +6,12 @@ import { isAbsolute, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import { collectContentBuckets, type EnDictBucketName } from './scripts/i18n/strings.mjs'
+import {
+  classifyVoicePack,
+  VOICE_BUCKET_SET,
+  VOICE_BUCKETS,
+  type VoiceBucket,
+} from './scripts/voice/buckets.mjs'
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as {
   version: string
@@ -87,6 +93,125 @@ function enDictSplit(): Plugin {
         .replace(/\u2028/g, '\\u2028')
         .replace(/\u2029/g, '\\u2029')
       return `export default JSON.parse(${serialized})`
+    },
+  }
+}
+
+const VOICE_INDEX_PREFIX = 'virtual:atum-voice-index/'
+const VOICE_INDEX_RESOLVED_PREFIX = `\0${VOICE_INDEX_PREFIX}`
+
+/**
+ * Memecah src/assets/voice/index.json menjadi modul virtual per ember rute saat build/dev tanpa menggandakan JSON
+ * dan tanpa menyertakan daftar `paused`. Setiap ember hanya membundel URL paket `voice-*.bin` miliknya sendiri.
+ */
+function voiceIndexSplit(mode: string): Plugin {
+  const voiceDir = fileURLToPath(new URL('./src/assets/voice', import.meta.url))
+  const indexPath = join(voiceDir, 'index.json')
+  let isServe = false
+  let base = '/'
+  let cache: {
+    speaker: string
+    buckets: Map<VoiceBucket, Record<string, [number, number, number]>>
+    packIds: Map<VoiceBucket, number[]>
+  } | null = null
+
+  const getData = () => {
+    if (cache) return cache
+    const buckets = new Map<VoiceBucket, Record<string, [number, number, number]>>()
+    const packSets = new Map<VoiceBucket, Set<number>>()
+    for (const name of VOICE_BUCKETS) {
+      buckets.set(name, Object.create(null) as Record<string, [number, number, number]>)
+      packSets.set(name, new Set())
+    }
+    let speaker = ''
+    if (existsSync(indexPath)) {
+      const parsed = JSON.parse(readFileSync(indexPath, 'utf8')) as {
+        speaker?: string
+        clips?: Record<string, [number, number, number]>
+      }
+      speaker = parsed.speaker ?? ''
+      const clips = parsed.clips ?? {}
+      const keys = Object.keys(clips).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
+      for (const key of keys) {
+        const range = clips[key]
+        if (!range) continue
+        const bucket = classifyVoicePack(range[0])
+        const target = buckets.get(bucket)
+        if (target) target[key] = range
+        packSets.get(bucket)?.add(range[0])
+      }
+    }
+    const packIds = new Map<VoiceBucket, number[]>()
+    for (const [name, set] of packSets) {
+      packIds.set(
+        name,
+        [...set]
+          .filter((id) => existsSync(join(voiceDir, `voice-${id}.bin`)))
+          .sort((a, b) => a - b),
+      )
+    }
+    cache = { speaker, buckets, packIds }
+    return cache
+  }
+
+  return {
+    name: 'atum-voice-index-split',
+    configResolved(config) {
+      isServe = config.command === 'serve'
+      base = config.base.endsWith('/') ? config.base : `${config.base}/`
+    },
+    buildStart() {
+      cache = null
+      if (typeof this.addWatchFile === 'function' && existsSync(indexPath)) {
+        this.addWatchFile(indexPath)
+      }
+    },
+    handleHotUpdate({ file, modules, server }) {
+      const rel = relative(voiceDir, file)
+      if (rel.startsWith('..') || isAbsolute(rel)) return
+      cache = null
+      const affected = []
+      for (const name of VOICE_BUCKETS) {
+        const mod = server.moduleGraph.getModuleById(`${VOICE_INDEX_RESOLVED_PREFIX}${name}`)
+        if (mod) {
+          server.moduleGraph.invalidateModule(mod)
+          affected.push(mod)
+        }
+      }
+      return affected.length ? [...modules, ...affected] : undefined
+    },
+    resolveId(id) {
+      if (!id.startsWith(VOICE_INDEX_PREFIX)) return null
+      const name = id.slice(VOICE_INDEX_PREFIX.length) as VoiceBucket
+      return VOICE_BUCKET_SET.has(name) ? `${VOICE_INDEX_RESOLVED_PREFIX}${name}` : null
+    },
+    load(id) {
+      if (!id.startsWith(VOICE_INDEX_RESOLVED_PREFIX)) return null
+      const name = id.slice(VOICE_INDEX_RESOLVED_PREFIX.length) as VoiceBucket
+      if (!VOICE_BUCKET_SET.has(name)) return null
+      const { speaker, buckets, packIds } = getData()
+      const ids = packIds.get(name) ?? []
+      let urlCode: string
+      if (mode === 'artifact') {
+        urlCode = 'export const urls = {}\n'
+      } else if (isServe) {
+        const map: Record<string, string> = {}
+        for (const pack of ids) map[String(pack)] = `${base}src/assets/voice/voice-${pack}.bin`
+        urlCode = `export const urls = ${JSON.stringify(map)}\n`
+      } else {
+        const imports = ids
+          .map(
+            (pack) =>
+              `import u${pack} from ${JSON.stringify(`${join(voiceDir, `voice-${pack}.bin`).replace(/\\/g, '/')}?url`)}`,
+          )
+          .join('\n')
+        const entries = ids.map((pack) => `${pack}:u${pack}`).join(',')
+        urlCode = `${imports}\nexport const urls = {${entries}}\n`
+      }
+      const serialized = JSON.stringify(JSON.stringify(buckets.get(name) ?? {}))
+        .replace(/\u2028/g, '\\u2028')
+        .replace(/\u2029/g, '\\u2029')
+      return `export const speaker = ${JSON.stringify(speaker)}\n${urlCode}export const clips = JSON.parse(${serialized})\n`
     },
   }
 }
@@ -271,6 +396,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       enDictSplit(),
+      voiceIndexSplit(mode),
       emitBuildInfo(mode),
       ...(mode === 'artifact' ? [] : [chunkGraph(), swPrecache()]),
     ],
@@ -301,10 +427,16 @@ export default defineConfig(({ mode }) => {
         : {
             rolldownOptions: {
               output: {
-                // Beri awalan `en-dict-` agar potongan kamus EN mudah dikenali dan `core` tetap cocok dengan pola precache `en-*.js`.
+                // Beri awalan `en-dict-` dan `voice-index-` agar potongan kamus EN dan indeks suara mudah dikenali
+                // dan `en-dict-core` tetap cocok dengan pola precache `en-*.js`.
                 chunkFileNames: (chunk) => {
-                  const match = /virtual:atum-en-dict\/([^/]+)$/.exec(chunk.facadeModuleId ?? '')
-                  return match ? `assets/en-dict-${match[1]}-[hash].js` : 'assets/[name]-[hash].js'
+                  const enMatch = /virtual:atum-en-dict\/([^/]+)$/.exec(chunk.facadeModuleId ?? '')
+                  if (enMatch) return `assets/en-dict-${enMatch[1]}-[hash].js`
+                  const voiceMatch = /virtual:atum-voice-index\/([^/]+)$/.exec(
+                    chunk.facadeModuleId ?? '',
+                  )
+                  if (voiceMatch) return `assets/voice-index-${voiceMatch[1]}-[hash].js`
+                  return 'assets/[name]-[hash].js'
                 },
                 // Bank soal ujian memuat isi lengkap semua Paw; potongannya terpisah supaya hanya dimuat rute ujian
                 // dan tes penempatan, bukan bersama aplikasi.

@@ -9,9 +9,9 @@ export const RATE = 24000
 const KBPS = 40
 export const CACHE = 'node_modules/.cache/atum-voice'
 const OUT = 'src/assets/voice'
-/** Batas satu paket: berkas artifact paling besar 16 MB dan Cloudflare Pages 25 MB, jadi paket dipecah di sekitar 12 MB. */
-const PACK_LIMIT = 12 * 1024 * 1024
-const SPLIT = 1000
+/** Batas satu paket: 512 KB agar 100% paket masuk cache Service Worker (<= 2 MB) dan unduhan utuh tetap kecil. */
+export const PACK_LIMIT = 512 * 1024
+export const SPLIT = 1000
 
 export function pcm16(wav) {
   let at = 12
@@ -101,7 +101,7 @@ export function writePacks(texts, clipHash, speaker) {
   for (const name of readdirSync(OUT)) if (/^voice(-\d+)?\.bin$/.test(name)) rmSync(join(OUT, name))
   for (const [id, pack] of [...packs].sort(([a], [b]) => a - b)) {
     writeFileSync(join(OUT, `voice-${id}.bin`), Buffer.concat(pack.chunks))
-    console.log(`paket ${id}: ${(pack.size / 1024 / 1024).toFixed(1)} MB`)
+    console.log(`paket ${id}: ${(pack.size / 1024).toFixed(1)} KB`)
   }
   writeFileSync(join(OUT, 'index.json'), `${JSON.stringify({ speaker, clips, paused })}\n`)
   writeFileSync(join(CACHE, 'periksa.txt'), `${notes.join('\n')}\n`)

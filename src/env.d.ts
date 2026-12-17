@@ -14,3 +14,9 @@ declare module 'virtual:atum-en-dict/*' {
   const dictionary: Readonly<Record<string, string>>
   export default dictionary
 }
+
+declare module 'virtual:atum-voice-index/*' {
+  export const speaker: string
+  export const urls: Readonly<Record<string, string>>
+  export const clips: Readonly<Record<string, readonly [number, number, number]>>
+}

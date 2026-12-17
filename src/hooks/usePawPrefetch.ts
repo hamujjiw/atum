@@ -5,8 +5,9 @@ import { nextPaw, type CoursePaw } from '@/domain/pawCourse'
 import { loadCoursePaw } from '@/domain/pawCourseLoad'
 import { isPawMapCity, nextIncompletePawId, pawReleased } from '@/domain/pawMap'
 import type { ProgressDoc } from '@/domain/progressModel'
+import { bucketsForCity } from '@/domain/voiceBuckets'
 import { audioService } from '@/services'
-import { ensureVoiceIndex, isVoiceIndexReady } from '@/services/local/voicePack'
+import { ensureVoiceBuckets, isVoiceBucketsReady } from '@/services/local/voicePack'
 
 const MAX_OPENING_CLIPS = 12
 const HAS_JP = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u
@@ -123,12 +124,13 @@ export function usePawPrefetch(progress: ProgressDoc, city: string) {
       if (cancelled || !paw) return
       const texts = openingVoiceTexts(paw, progress)
       if (texts.length === 0) return
-      if (isVoiceIndexReady()) {
+      const buckets = bucketsForCity(city)
+      if (isVoiceBucketsReady(buckets)) {
         audioService.preload(texts)
         return
       }
-      void ensureVoiceIndex().then(() => {
-        if (!cancelled && isVoiceIndexReady()) audioService.preload(texts)
+      void ensureVoiceBuckets(buckets).then(() => {
+        if (!cancelled && isVoiceBucketsReady(buckets)) audioService.preload(texts)
       })
     }
     const run = () => {
@@ -150,5 +152,5 @@ export function usePawPrefetch(progress: ProgressDoc, city: string) {
       cancelled = true
       clearTimeout(handle)
     }
-  }, [current, progress])
+  }, [current, progress, city])
 }

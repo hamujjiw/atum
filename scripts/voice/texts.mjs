@@ -6,6 +6,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createServer } from 'vite'
+import { classifyVoicePack } from './buckets.mjs'
 import { withPauses } from './shared.mjs'
 
 const JP = /[぀-ヿ一-鿿]/
@@ -47,6 +48,32 @@ const spokenText = (clean, slow, speaker) => {
 const markCity = (entry, city) => {
   if (city && !entry.cities?.includes(city)) (entry.cities ??= []).push(city)
 }
+// Urutan prioritas paket mengikuti alur kurikulum (bukan nilai angka mentah) agar kalimat bersama di Paw awal
+// tidak tersedot ke paket latsol/ujian/kota lebih lanjut (mis. 152 < 311).
+const BUCKET_RANK = {
+  core: 0,
+  fukuoka: 1,
+  hiroshima: 2,
+  okayama: 3,
+  kobe: 4,
+  osaka: 5,
+  kyoto: 6,
+  nagoya: 7,
+  n2: 8,
+  focus: 9,
+  exams: 10,
+  simulasi: 11,
+  latsol: 12,
+}
+const earlierPack = (a, b) => {
+  const rankA = BUCKET_RANK[classifyVoicePack(a)] ?? 99
+  const rankB = BUCKET_RANK[classifyVoicePack(b)] ?? 99
+  if (rankA !== rankB) return rankA < rankB ? a : b
+  // Di Fukuoka, Paw aktif (311..334) didahulukan daripada unit lama/glosarium (1..16) agar klip satu Paw rapat.
+  const subA = a >= 311 && a <= 334 ? a - 311 : a + 100
+  const subB = b >= 311 && b <= 334 ? b - 311 : b + 100
+  return subA <= subB ? a : b
+}
 // Tombol pelan hanya ada untuk teks audio (audioText), jadi versi pelan dibuat untuk teks itu saja.
 const add = (text, slow, pack, fallback, city) => {
   const clean = spokenText(text.trim(), slow)
@@ -55,7 +82,7 @@ const add = (text, slow, pack, fallback, city) => {
   const key = voiceKey(clean, slow)
   const known = texts.get(key)
   if (known) {
-    if (!fallback) known.pack = Math.min(known.pack, pack)
+    if (!fallback) known.pack = earlierPack(known.pack, pack)
     markCity(known, city)
     return
   }
@@ -82,7 +109,7 @@ const addSpoken = (text, speaker, pack, city) => {
   const key = voiceKey(clean, false, speaker)
   const known = texts.get(key)
   if (known) {
-    known.pack = Math.min(known.pack, pack)
+    known.pack = earlierPack(known.pack, pack)
     markCity(known, city)
     return
   }
@@ -144,12 +171,16 @@ for (const chat of read('content/chats.json').chats)
   if (unitPack.has(chat.unit))
     walk(chat.turns, undefined, unitPack.get(chat.unit), false, cityByUnit.get(chat.unit))
 for (const item of read('content/items.json')) walk(item, undefined, itemPack.get(item.id) ?? 1)
-for (const { jp } of read('content/paw-02.json').words) add(jp, false, 1, false, 'fukuoka')
+// Fukuoka Paw 01–24 memakai paket asal terpisah (311–334) supaya kalimat uniknya tidak menumpuk di paket 1.
+const FUKUOKA_PAW_PACK = 310
+for (const { jp } of read('content/paw-02.json').words)
+  add(jp, false, FUKUOKA_PAW_PACK + 2, false, 'fukuoka')
 // Paw 03 ke atas: kata, contoh kartu, dan kalimat latihan (beserta versi pelannya).
-// Paw 03–18 milik Fukuoka (paket 1); Paw 19–36 milik Hiroshima (paket unit h-u1..h-u18);
-// Paw 37–52 milik Okayama (paket unit k2-u1..k2-u16); Paw 53–60 (Okayama 24 Paw) punya paket sendiri 161–168 karena
-// tidak ada unit lama untuknya.
+// Paw 01–24 milik Fukuoka (311–334); Paw 25–48 milik Hiroshima (paket unit h-u1..h-u18);
+// Paw 49–64 milik Okayama (paket unit k2-u1..k2-u16); Paw 65–72 (Okayama) memakai 161–168;
+// Paw 73–96 (Kobe) memakai 171–194 agar tidak bertabrakan dengan 161–168.
 const OKAYAMA_EXTRA_PACK = 160
+const KOBE_PACK = 170
 // Osaka (Paw 97–120) punya paket sendiri per tahap peta (401–412), di atas nomor paket kota lama, supaya kalimat
 // yang sama dengan isi kota lama tetap di paket lamanya.
 const OSAKA_PACK = 400
@@ -188,7 +219,7 @@ const pawCityAndPack = (pawNum) => {
     return { city: 'osaka', pack: OSAKA_PACK + Math.ceil((pawNum - 96) / 2), extended: true }
   }
   if (pawNum >= 73 && pawNum <= 96) {
-    return { city: 'kobe', pack: OKAYAMA_EXTRA_PACK + pawNum - 72, extended: true }
+    return { city: 'kobe', pack: KOBE_PACK + pawNum - 72, extended: true }
   }
   if (pawNum >= 65 && pawNum <= 72) {
     return { city: 'okayama', pack: OKAYAMA_EXTRA_PACK + pawNum - 64, extended: true }
@@ -206,6 +237,9 @@ const pawCityAndPack = (pawNum) => {
       pack: unitPack.get(`h-u${Math.min(18, pawNum - 24)}`) ?? unitPack.get('h-u1') ?? 1,
       extended: true,
     }
+  }
+  if (pawNum >= 1 && pawNum <= 24) {
+    return { city: 'fukuoka', pack: FUKUOKA_PAW_PACK + pawNum, extended: false }
   }
   return { city: 'fukuoka', pack: 1, extended: false }
 }
@@ -264,8 +298,8 @@ walk(read('content/tiket-sendai.json'), undefined, SENDAI_PACK, false, 'sendai')
   const say = ({ pattern, topic, predicate }) =>
     jp[topic] + paw.patterns[pattern].topic + jp[predicate] + paw.patterns[pattern].ending
   const line = (entry) =>
-    [false, true].forEach((slow) => add(say(entry), slow, 1, false, 'fukuoka'))
-  for (const word of paw.words) add(word.jp, false, 1, false, 'fukuoka')
+    [false, true].forEach((slow) => add(say(entry), slow, FUKUOKA_PAW_PACK + 1, false, 'fukuoka'))
+  for (const word of paw.words) add(word.jp, false, FUKUOKA_PAW_PACK + 1, false, 'fukuoka')
   for (const topic of ['self', 'you'])
     for (const predicate of ['student', 'teacher', 'pupil', 'exchange', 'japanese', 'indonesian'])
       for (const pattern of ['identity', 'deny']) line({ pattern, topic, predicate })

@@ -8,6 +8,7 @@ import { DEFAULT_MASCOT, type MascotId } from '@/domain/mascot'
 import { cx } from '@/lib/cx'
 import { delay } from '@/lib/motion'
 import { LOCALES, localeService, progressService, type Locale } from '@/services'
+import { ensureVoiceBuckets } from '@/services/local/voicePack'
 import { t } from '@/strings'
 import styles from './Intro.module.css'
 
@@ -107,6 +108,20 @@ export function Intro() {
   useEffect(() => {
     title.current?.focus({ preventScroll: true })
   }, [index])
+
+  // Hangatkan ember indeks suara inti (kana + penempatan) saat pengguna membaca perkenalan (/kenalan),
+  // bukan di /mulai, agar saat masuk tahap Kana indeksnya sudah siap.
+  useEffect(() => {
+    const warm = () => {
+      void ensureVoiceBuckets(['core'])
+    }
+    if (typeof window.requestIdleCallback === 'function') {
+      const handle = window.requestIdleCallback(warm, { timeout: 2000 })
+      return () => window.cancelIdleCallback(handle)
+    }
+    const handle = window.setTimeout(warm, 300)
+    return () => window.clearTimeout(handle)
+  }, [])
 
   const named = cleanCatName(catName)
   const adopt = async () => {
