@@ -95,8 +95,9 @@ function mergeSrs(existing: SrsItem | undefined, incoming: SrsItem): SrsItem {
  */
 export function migrateN524Paw(state: AppState, table: V13MigrationTable): AppState {
   const user = state.user
-  const version = user?.contentVersion ?? RESET_BEFORE_VERSION
-  if (!user || version < RESET_BEFORE_VERSION || version >= CURRICULUM_VERSION) return state
+  if (!user || user.contentVersion === null || user.contentVersion === undefined) return state
+  const version = user.contentVersion
+  if (version < RESET_BEFORE_VERSION || version >= CURRICULUM_VERSION) return state
 
   const nextLessons: Record<string, LessonProgress> = {}
   for (const [id, entry] of Object.entries(state.progress.lessons)) {

@@ -216,6 +216,7 @@ function remember(pack: number, data: Promise<ArrayBuffer | null>) {
   packs.set(pack, data)
   // Unduhan yang gagal dicoba lagi saat klip berikutnya diputar.
   void data.then((buffer) => {
+    if (packs.get(pack) !== data) return
     if (buffer) ready.add(pack)
     else packs.delete(pack)
   })
@@ -353,21 +354,26 @@ let active = 0
 function decodeKey(context: AudioContext, key: string): Promise<Clip | null> {
   let buffer = decoded.get(key)
   if (!buffer) {
+    let hadBytes = false
     // decodeAudioData melepas isi ArrayBuffer-nya, jadi yang didekode salinannya.
-    buffer = clipData(key).then((data) =>
-      data ? context.decodeAudioData(data.slice(0)).catch(() => null) : null,
-    )
+    buffer = clipData(key).then((data) => {
+      if (!data) return null
+      hadBytes = true
+      return context.decodeAudioData(data.slice(0)).catch(() => null)
+    })
     decoded.set(key, buffer)
     void buffer.then((result) => {
       if (!result) {
         decoded.delete(key)
         bytes.delete(key)
         const range = index?.clips[key]
-        if (range && context.state !== 'closed') {
+        if (range && hadBytes && context.state !== 'closed') {
           deleteCache(...range)
-          packs.delete(range[0])
-          ready.delete(range[0])
-          cachedPacks.delete(range[0])
+          if (ready.has(range[0])) {
+            packs.delete(range[0])
+            ready.delete(range[0])
+            cachedPacks.delete(range[0])
+          }
         }
       }
     })

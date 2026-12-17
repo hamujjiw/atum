@@ -50,7 +50,8 @@ function safePut(event, key, response, trim = false) {
   if (typeof event.waitUntil === 'function') event.waitUntil(work)
 }
 
-const isOptionalAsset = (path) => STATIC_SHELL.has(path) || path.endsWith('.woff2')
+const isOptionalAsset = (path) =>
+  STATIC_SHELL.has(path) || path.endsWith('.woff2') || /^\/assets\/en-[^/]+\.js$/.test(path)
 
 async function cacheRequired(cache, path) {
   const response = await fetch(path)
@@ -64,13 +65,17 @@ async function cacheRequired(cache, path) {
 self.addEventListener('install', (event) => {
   const entries = [...PINNED]
   const required = entries.filter((path) => !isOptionalAsset(path))
+  const requiredAssets = required.filter((path) => path !== '/')
+  const requiredRoot = required.includes('/')
   const optional = entries.filter((path) => isOptionalAsset(path))
   event.waitUntil(
     caches
       .open(CACHE)
       .then(async (cache) => {
-        // Aset inti (dokumen root + JS/CSS masuk) wajib tersimpan agar pembaruan gagal tidak menghapus fallback lama.
-        await Promise.all(required.map((path) => cacheRequired(cache, path)))
+        // Unduh semua JS/CSS wajib lebih dulu sebelum menulis `'/'` agar kegagalan tengah jalan tidak
+        // meninggalkan HTML baru tanpa potongan kode pasangannya.
+        await Promise.all(requiredAssets.map((path) => cacheRequired(cache, path)))
+        if (requiredRoot) await cacheRequired(cache, '/')
         await Promise.allSettled(
           optional.map((path) =>
             fetch(path)
@@ -82,7 +87,13 @@ self.addEventListener('install', (event) => {
           ),
         )
       })
-      .then(() => self.skipWaiting()),
+      .then(() => self.skipWaiting())
+      .catch(async (error) => {
+        if (CACHE !== 'atum-v3' && typeof caches.delete === 'function') {
+          await caches.delete(CACHE).catch(() => undefined)
+        }
+        throw error
+      }),
   )
 })
 
@@ -93,7 +104,7 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => /^atum-v\d+$/.test(key) && key !== CACHE)
+            .filter((key) => /^atum-v\d+(?:-|$)/.test(key) && key !== CACHE)
             .map((key) => caches.delete(key)),
         ),
       )

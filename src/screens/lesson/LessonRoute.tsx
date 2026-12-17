@@ -180,15 +180,8 @@ function CourseLesson({ lessonId }: { lessonId: string }) {
 
   if (!found) return <NotReady />
   if (unit.status === 'loading' || previous.status === 'loading') return <Loading />
-  if (unit.status === 'failed' || previous.status === 'failed')
-    return (
-      <LoadFailed
-        onRetry={() => {
-          if (unit.status === 'failed') unit.retry()
-          if (previous.status === 'failed') previous.retry()
-        }}
-      />
-    )
+  // Unit sebelumnya hanya konteks pengingat opsional; kegagalannya tidak boleh memblokir pelajaran utama.
+  if (unit.status === 'failed') return <LoadFailed onRetry={unit.retry} />
   if (!session) return <NotReady />
   const cafePrepared = session.fixedOrder && unit.data?.cafe !== undefined
 

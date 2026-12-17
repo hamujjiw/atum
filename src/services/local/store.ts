@@ -23,7 +23,7 @@ import { pawEvidence } from '@/domain/paw01'
 import { pawReleased } from '@/domain/pawMap'
 import v13MigrationJson from '../../../content/migrations/n5-24paw-v13.json' with { type: 'json' }
 import { pawTeaching } from '@/domain/pawSteps'
-import { emptyProgress, RESET_BEFORE_VERSION } from '@/domain/progressModel'
+import { CURRICULUM_VERSION, emptyProgress, RESET_BEFORE_VERSION } from '@/domain/progressModel'
 import { newSrsItem } from '@/domain/srs'
 import { sanitizeAppState } from '@/domain/stateSafety'
 import { recordFeedMilestones } from '@/domain/feedAtum'
@@ -239,6 +239,9 @@ export function migrate(input: AppState, now = Date.now()): AppState {
   )
   if (!state.user) return sanitizeAppState(state, VALID_UNIT_IDS, now)
   let user = state.user
+  if (typeof user.contentVersion !== 'number' || !Number.isFinite(user.contentVersion)) {
+    user = { ...user, contentVersion: CURRICULUM_VERSION }
+  }
   const mascot: unknown = user.mascot
   if (mascot !== undefined && !isMascot(mascot)) {
     const renamed = typeof mascot === 'string' ? RENAMED_MASCOTS[mascot] : undefined
