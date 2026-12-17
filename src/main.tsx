@@ -71,6 +71,14 @@ window.addEventListener('vite:preloadError', () => {
   reloadOnceAfterDeploy()
 })
 
+// Berkas suara berhash (index.json / voice-*.bin) yang sudah terhapus setelah deploy baru dibalas fallback
+// HTML oleh Cloudflare Workers; muat ulang sekali di build produksi agar suara tidak bisu diam-diam.
+if (import.meta.env.PROD) {
+  window.addEventListener('atum:stale-voice-asset', () => {
+    reloadOnceAfterDeploy()
+  })
+}
+
 // Render pertama hanya menunggu kode aplikasi. Indeks suara (sekitar 1,7 MB) mulai diambil setelah render pertama
 // supaya tidak berebut jaringan dengan bundel aplikasi saat layar pembuka tampil.
 // scripts/check-first-load.mjs menjaga muatan sebelum render pertama tetap di bawah batas.

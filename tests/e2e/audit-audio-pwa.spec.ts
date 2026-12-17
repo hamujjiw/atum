@@ -579,3 +579,272 @@ test('kamus EN lazy tetap bisa memuat latsol saat ember gagal luring lalu pulih 
   expect(online.count).toBeGreaterThan(0)
   expect(Boolean(online.whyEn)).toBe(true)
 })
+
+test('audioService: mem-prime HTMLAudioElement blob, fallback saat AudioContext tertahan, dan event stale asset', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const plays: string[] = []
+    let staleEvents = 0
+    ;(window as unknown as { __mediaPlays: string[]; __staleVoiceEvents: number }).__mediaPlays =
+      plays
+    ;(
+      window as unknown as { __mediaPlays: string[]; __staleVoiceEvents: number }
+    ).__staleVoiceEvents = 0
+    window.addEventListener('atum:stale-voice-asset', () => {
+      staleEvents += 1
+      ;(window as unknown as { __staleVoiceEvents: number }).__staleVoiceEvents = staleEvents
+    })
+    HTMLMediaElement.prototype.play = function () {
+      plays.push(this.src)
+      return Promise.resolve()
+    }
+    // Simulasikan AudioContext yang selalu tertahan di 'suspended' (seperti iOS WKWebView setelah async).
+    Object.defineProperty(AudioContext.prototype, 'state', {
+      configurable: true,
+      get: () => 'suspended',
+    })
+    AudioContext.prototype.resume = () => new Promise<void>(() => {})
+  })
+
+  await page.goto('/mulai')
+  await expect(page.getByRole('button', { name: 'Mulai belajar', exact: true })).toBeVisible()
+  await page.mouse.click(5, 5)
+  expect(
+    await page.evaluate(() => (window as unknown as { __mediaPlays: string[] }).__mediaPlays),
+  ).toEqual([])
+
+  await page.evaluate(async () => {
+    const served = (p: string) => p
+    const { audioService } = await import(served('/src/services/local/audioService.ts'))
+    const { ensureVoiceIndex } = await import(served('/src/services/local/voicePack.ts'))
+    await ensureVoiceIndex()
+    audioService.play('い', { speaker: 'kana' })
+  })
+
+  await expect
+    .poll(() =>
+      page.evaluate(() => (window as unknown as { __mediaPlays: string[] }).__mediaPlays.length),
+    )
+    .toBeGreaterThanOrEqual(2)
+  const plays = await page.evaluate(
+    () => (window as unknown as { __mediaPlays: string[] }).__mediaPlays,
+  )
+  expect(plays.every((src) => src.startsWith('blob:'))).toBe(true)
+
+  // Respons text/html pada voice-*.bin saat online memicu event atum:stale-voice-asset.
+  await page.route('**/voice-*.bin*', (route) =>
+    route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html>' }),
+  )
+  await page.evaluate(async () => {
+    await caches.delete('atum-voice-clips-v1')
+    const served = (p: string) => p
+    const { clipRawBytes } = await import(served('/src/services/local/voicePack.ts'))
+    await clipRawBytes('かさ', false)
+  })
+  expect(
+    await page.evaluate(
+      () => (window as unknown as { __staleVoiceEvents: number }).__staleVoiceEvents,
+    ),
+  ).toBeGreaterThanOrEqual(1)
+})
+
+test('audioService: membuat ulang AudioContext dan mengklaim ulang audioSession setelah kembali dari aplikasi lain', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    type FakeCtx = {
+      id: number
+      state: string
+      closed: boolean
+      resumeCalls: number
+      setState: (next: string) => void
+    }
+    const instances: FakeCtx[] = []
+    const sessionChanges: string[] = []
+    let sessionType = 'auto'
+    let visibility: DocumentVisibilityState = 'visible'
+
+    Object.defineProperty(document, 'visibilityState', {
+      configurable: true,
+      get: () => visibility,
+    })
+    Object.defineProperty(navigator, 'audioSession', {
+      configurable: true,
+      value: {
+        get type() {
+          return sessionType
+        },
+        set type(next: string) {
+          sessionType = next
+          sessionChanges.push(next)
+        },
+      },
+    })
+    Object.defineProperty(navigator, 'userAgent', {
+      configurable: true,
+      get: () =>
+        'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1',
+    })
+    HTMLMediaElement.prototype.play = function () {
+      return Promise.resolve()
+    }
+
+    const RealAudioContext = window.AudioContext
+    window.AudioContext = new Proxy(RealAudioContext, {
+      construct(target, args) {
+        const ctx = Reflect.construct(target, args) as AudioContext
+        const listeners = new Set<EventListener>()
+        const record: FakeCtx = {
+          id: instances.length,
+          state: 'running',
+          closed: false,
+          resumeCalls: 0,
+          setState: (next: string) => {
+            record.state = next
+            for (const fn of listeners) fn.call(ctx, new Event('statechange'))
+          },
+        }
+        instances.push(record)
+        Object.defineProperty(ctx, 'state', {
+          configurable: true,
+          get: () => record.state,
+        })
+        const origAdd = ctx.addEventListener.bind(ctx)
+        ctx.addEventListener = ((type: string, listener: EventListenerOrEventListenerObject) => {
+          if (type === 'statechange' && typeof listener === 'function') listeners.add(listener)
+          return origAdd(type, listener)
+        }) as AudioContext['addEventListener']
+        ctx.resume = () => {
+          record.resumeCalls += 1
+          if (record.state === 'suspended') record.state = 'running'
+          return Promise.resolve()
+        }
+        const origClose = ctx.close.bind(ctx)
+        ctx.close = () => {
+          record.closed = true
+          record.state = 'closed'
+          return origClose()
+        }
+        return ctx
+      },
+    })
+    ;(
+      window as unknown as {
+        __switchAudit: {
+          instances: FakeCtx[]
+          sessionChanges: string[]
+          setVisibility: (next: DocumentVisibilityState) => void
+        }
+      }
+    ).__switchAudit = {
+      instances,
+      sessionChanges,
+      setVisibility: (next) => {
+        visibility = next
+        document.dispatchEvent(new Event('visibilitychange'))
+      },
+    }
+  })
+
+  await page.goto('/mulai')
+  await expect(page.getByRole('button', { name: 'Mulai belajar', exact: true })).toBeVisible()
+  await page.mouse.click(5, 5)
+  const initial = await page.evaluate(
+    () =>
+      (window as unknown as { __switchAudit: { instances: unknown[] } }).__switchAudit.instances
+        .length,
+  )
+  expect(initial).toBe(1)
+
+  // Putar satu klip dulu supaya audioSession berada di 'playback' sebelum keluar aplikasi.
+  await page.evaluate(async () => {
+    const served = (p: string) => p
+    const { audioService } = await import(served('/src/services/local/audioService.ts'))
+    const { ensureVoiceIndex } = await import(served('/src/services/local/voicePack.ts'))
+    await ensureVoiceIndex()
+    audioService.play('い', { speaker: 'kana' })
+  })
+
+  // Skenario 1: pindah ke aplikasi lain + statechange 'interrupted'. Kembali ke tab tidak boleh resume() di luar gestur.
+  await page.evaluate(() => {
+    const audit = (
+      window as unknown as {
+        __switchAudit: {
+          instances: { setState: (s: string) => void }[]
+          sessionChanges: string[]
+          setVisibility: (v: DocumentVisibilityState) => void
+        }
+      }
+    ).__switchAudit
+    audit.setVisibility('hidden')
+    audit.instances[0]!.setState('interrupted')
+    audit.setVisibility('visible')
+    audit.sessionChanges.length = 0
+  })
+
+  const beforeTap = await page.evaluate(() => {
+    const audit = (
+      window as unknown as {
+        __switchAudit: { instances: { closed: boolean; resumeCalls: number }[] }
+      }
+    ).__switchAudit
+    return {
+      count: audit.instances.length,
+      firstClosed: audit.instances[0]!.closed,
+    }
+  })
+  expect(beforeTap).toEqual({ count: 1, firstClosed: false })
+
+  // Ketukan pertama setelah kembali menutup konteks lama yang terganggu dan membuat AudioContext baru.
+  await page.mouse.click(5, 5)
+  const afterTap1 = await page.evaluate(() => {
+    const audit = (
+      window as unknown as {
+        __switchAudit: { instances: { closed: boolean }[] }
+      }
+    ).__switchAudit
+    return {
+      count: audit.instances.length,
+      firstClosed: audit.instances[0]!.closed,
+    }
+  })
+  expect(afterTap1).toEqual({ count: 2, firstClosed: true })
+
+  // play() berikutnya harus mengklaim ulang audioSession ('auto' -> 'playback') meski properti sempat terbaca 'playback'.
+  await page.evaluate(async () => {
+    const served = (p: string) => p
+    const { audioService } = await import(served('/src/services/local/audioService.ts'))
+    audioService.play('い', { speaker: 'kana' })
+  })
+  const reclaimed = await page.evaluate(
+    () =>
+      (window as unknown as { __switchAudit: { sessionChanges: string[] } }).__switchAudit
+        .sessionChanges,
+  )
+  expect(reclaimed.slice(0, 2)).toEqual(['auto', 'playback'])
+
+  // Skenario 2: iOS zombi — tab kembali dari latar belakang sambil melaporkan state tetap 'running'.
+  await page.evaluate(() => {
+    const audit = (
+      window as unknown as {
+        __switchAudit: { setVisibility: (v: DocumentVisibilityState) => void }
+      }
+    ).__switchAudit
+    audit.setVisibility('hidden')
+    audit.setVisibility('visible')
+  })
+  await page.mouse.click(5, 5)
+  const afterTap2 = await page.evaluate(() => {
+    const audit = (
+      window as unknown as {
+        __switchAudit: { instances: { closed: boolean }[] }
+      }
+    ).__switchAudit
+    return {
+      count: audit.instances.length,
+      secondClosed: audit.instances[1]!.closed,
+    }
+  })
+  expect(afterTap2).toEqual({ count: 3, secondClosed: true })
+})

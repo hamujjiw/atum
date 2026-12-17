@@ -51,6 +51,14 @@ const isHtml = (response: Response) =>
 
 let indexPromise: Promise<void> | null = null
 
+/** Dipicu saat berkas suara berhash (index.json / voice-*.bin) dibalas HTML fallback SPA setelah deploy baru. */
+export const STALE_VOICE_ASSET_EVENT = 'atum:stale-voice-asset'
+
+function notifyStaleAsset() {
+  if (typeof window === 'undefined' || navigator.onLine === false) return
+  window.dispatchEvent(new Event(STALE_VOICE_ASSET_EVENT))
+}
+
 /** Muat indeks suara sekali; bila sempat gagal (jaringan putus atau HTML fallback), coba ulang saat diminta lagi. */
 export function ensureVoiceIndex(): Promise<void> {
   if (index) return Promise.resolve()
@@ -58,7 +66,11 @@ export function ensureVoiceIndex(): Promise<void> {
   if (!url || typeof window === 'undefined') return Promise.resolve()
   indexPromise ??= fetch(url)
     .then(async (response) => {
-      if (response.ok && !isHtml(response)) setVoiceIndex((await response.json()) as VoiceIndex)
+      if (isHtml(response)) {
+        notifyStaleAsset()
+        return
+      }
+      if (response.ok) setVoiceIndex((await response.json()) as VoiceIndex)
     })
     .catch(() => {
       // Tanpa indeks semua suara memakai mesin suara perangkat.
@@ -86,9 +98,11 @@ const bytes = new Map<string, Promise<ArrayBuffer | null>>()
 const decoded = new Map<string, Promise<AudioBuffer | null>>()
 /** Klip yang sudah didekode, beserta detik suara pertamanya, supaya ketukan berikutnya langsung diputar. */
 const playable = new Map<string, Clip>()
-// Server produksi (Cloudflare Workers / Vite) mendukung HTTP Range secara paralel; paket yang pernah
-// membalas 200 alih-alih 206 dicatat per paket supaya tidak mematikan Range untuk paket lainnya.
+// Paket yang pernah membalas 200 alih-alih 206 dicatat; begitu origin yang sama mengembalikan paket utuh
+// valid untuk permintaan Range (mis. Cloudflare Workers static assets), paket berikutnya langsung memakai
+// unduhan tunggal agar tidak membuka 4 unduhan paralel berulang.
 const noRangePacks = new Set<number>()
+let originIgnoresRange = false
 
 const RANGE_RETRY_DELAYS_MS = [200, 500]
 const RETRYABLE_STATUS = new Set([408, 425, 429, 500, 502, 503, 504])
@@ -201,7 +215,11 @@ function loadPack(pack: number): Promise<ArrayBuffer | null> {
     data = url
       ? fetch(url)
           .then(async (response) => {
-            if (!response.ok || isHtml(response)) return null
+            if (isHtml(response)) {
+              notifyStaleAsset()
+              return null
+            }
+            if (!response.ok) return null
             const buffer = await response.arrayBuffer()
             return Number.isFinite(expected) && buffer.byteLength < expected ? null : buffer
           })
@@ -238,7 +256,21 @@ async function readCachedPack(pack: number): Promise<ArrayBuffer | null> {
           if (!hit || !hit.ok || isHtml(hit)) return null
           return hit.arrayBuffer()
         })
-        .then((buffer) => {
+        .then(async (buffer) => {
+          const expected = packSize(pack)
+          if (buffer && Number.isFinite(expected) && buffer.byteLength < expected) {
+            cachedPacks.delete(pack)
+            const names = await storage.keys().catch(() => [] as string[])
+            await Promise.all(
+              names.map((name) =>
+                storage
+                  .open(name)
+                  .then((cache) => cache.delete(fullUrl))
+                  .catch(() => undefined),
+              ),
+            )
+            return null
+          }
           if (buffer && !ready.has(pack)) remember(pack, Promise.resolve(buffer))
           else if (!buffer) cachedPacks.delete(pack)
           return buffer
@@ -268,20 +300,40 @@ async function clipBytes(
     loadPack(pack).then((data) =>
       data && data.byteLength >= offset + length ? data.slice(offset, offset + length) : null,
     )
-  if (ready.has(pack) || noRangePacks.has(pack) || !url || url.startsWith('data:')) return whole()
+  const isSameOriginHttp = (() => {
+    if (!url || url.startsWith('data:') || typeof window === 'undefined') return false
+    try {
+      const parsed = new URL(url, window.location.href)
+      return parsed.origin === window.location.origin && /^https?:$/.test(parsed.protocol)
+    } catch {
+      return false
+    }
+  })()
+  if (
+    ready.has(pack) ||
+    noRangePacks.has(pack) ||
+    (originIgnoresRange && isSameOriginHttp) ||
+    !url ||
+    url.startsWith('data:')
+  )
+    return whole()
   const cachedPack = await readCachedPack(pack)
   if (cachedPack && cachedPack.byteLength >= offset + length)
     return cachedPack.slice(offset, offset + length)
   const expectedRangePrefix = `bytes ${offset}-${offset + length - 1}/`
   for (let attempt = 0; attempt <= RANGE_RETRY_DELAYS_MS.length; attempt += 1) {
     if (attempt > 0) await pause(RANGE_RETRY_DELAYS_MS[attempt - 1]!)
-    if (ready.has(pack) || noRangePacks.has(pack)) return whole()
+    if (ready.has(pack) || noRangePacks.has(pack) || (originIgnoresRange && isSameOriginHttp))
+      return whole()
     try {
       const response = await fetch(url, {
         headers: { Range: `bytes=${offset}-${offset + length - 1}` },
       })
       // Fallback SPA (text/html) setelah deploy baru tidak boleh mematikan Range atau meracuni cache klip.
-      if (isHtml(response)) return null
+      if (isHtml(response)) {
+        notifyStaleAsset()
+        return null
+      }
       if (response.status === 206) {
         const contentRange = response.headers.get('content-range')
         if (contentRange && !contentRange.startsWith(expectedRangePrefix)) continue
@@ -312,6 +364,9 @@ async function clipBytes(
         if (!data || data.byteLength < offset + length) {
           noRangePacks.delete(pack)
           continue
+        }
+        if (isSameOriginHttp && (!Number.isFinite(expected) || data.byteLength >= expected)) {
+          originIgnoresRange = true
         }
         const slice = data.slice(offset, offset + length)
         writeCache(pack, offset, length, slice)
@@ -350,19 +405,22 @@ const PARALLEL = 4
 const waiting: string[] = []
 const wantDecode = new Map<string, AudioContext>()
 let active = 0
+let decodeEpoch = 0
 
 function decodeKey(context: AudioContext, key: string): Promise<Clip | null> {
+  const epoch = decodeEpoch
   let buffer = decoded.get(key)
   if (!buffer) {
     let hadBytes = false
     // decodeAudioData melepas isi ArrayBuffer-nya, jadi yang didekode salinannya.
     buffer = clipData(key).then((data) => {
-      if (!data) return null
+      if (!data || epoch !== decodeEpoch) return null
       hadBytes = true
       return context.decodeAudioData(data.slice(0)).catch(() => null)
     })
     decoded.set(key, buffer)
     void buffer.then((result) => {
+      if (epoch !== decodeEpoch) return
       if (!result) {
         decoded.delete(key)
         bytes.delete(key)
@@ -379,7 +437,7 @@ function decodeKey(context: AudioContext, key: string): Promise<Clip | null> {
     })
   }
   return buffer.then((result) => {
-    if (!result) return null
+    if (!result || epoch !== decodeEpoch) return null
     let clip = playable.get(key)
     if (!clip) {
       clip = { buffer: result, start: speechStart(result.getChannelData(0), result.sampleRate) }
@@ -477,9 +535,30 @@ export interface Clip {
   start: number
 }
 
+/** Hapus cache AudioBuffer saat AudioContext dibuat ulang; byte MP3 mentah dan Cache Storage tetap utuh. */
+export function resetDecodedVoice() {
+  decodeEpoch += 1
+  decoded.clear()
+  playable.clear()
+  wantDecode.clear()
+}
+
 /** Klip yang sudah siap diputar tanpa menunggu apa pun, atau undefined kalau belum didekode. */
 export function readyClip(text: string, slow = false, speaker?: VoiceSpeaker): Clip | undefined {
   return playable.get(voiceKey(text, slow, speaker))
+}
+
+/** Byte MP3 mentah satu klip (untuk cadangan HTMLAudioElement bila AudioContext tertahan di iOS/WebView). */
+export function clipRawBytes(
+  text: string,
+  slow = false,
+  speaker?: VoiceSpeaker,
+): Promise<ArrayBuffer | null> {
+  const key = voiceKey(text, slow, speaker)
+  if (!index?.clips[key]) return Promise.resolve(null)
+  const queued = waiting.indexOf(key)
+  if (queued >= 0) waiting.splice(queued, 1)
+  return clipData(key)
 }
 
 export function clipBuffer(
