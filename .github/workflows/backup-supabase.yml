@@ -1,7 +1,9 @@
 # Backup tabel atum di Supabase (paket gratis tidak punya backup otomatis).
-# Hanya data tabel public (profiles, progress, srs, admins) yang diekspor, dienkripsi dengan kata sandi simetris
-# sebelum diunggah sebagai artefak, supaya aman walaupun artefak bisa dibuka orang lain. Kata sandi akun tidak ikut
-# karena tabel auth tidak diekspor: pengguna tetap bisa masuk dengan Google atau atur ulang sandinya.
+# Hanya data tabel public aplikasi (profiles, progress, srs, admins, saweria_donations, feedback,
+# content_reports, login_events, buku_paw_downloads, client_errors) yang diekspor (tabel internal sementara
+# _client_error_rate sengaja tidak ikut), dienkripsi dengan kata sandi simetris sebelum diunggah sebagai
+# artefak, supaya aman walaupun artefak bisa dibuka orang lain. Kata sandi akun tidak ikut karena tabel auth
+# tidak diekspor: pengguna tetap bisa masuk dengan Google atau atur ulang sandinya.
 #
 # Secrets yang harus diisi di repo (Settings > Secrets and variables > Actions):
 #   SUPABASE_DB_URL     alamat database dari dasbor Supabase (Connect > Session pooler), runner GitHub hanya IPv4
@@ -55,9 +57,20 @@ jobs:
           PY
           )"
           export PGPASSFILE
+          # Saat memulihkan, ikuti docs/Backup_Supabase.md (nonaktifkan sementara 4 trigger rate-limit
+          # dalam satu transaksi BEGIN/COMMIT dengan psql -v ON_ERROR_STOP=1 agar created_at historis terjaga).
           /usr/lib/postgresql/17/bin/pg_dump \
             --no-owner --no-privileges --data-only --column-inserts \
-            --table=public.profiles --table=public.progress --table=public.srs --table=public.admins \
+            --table=public.profiles \
+            --table=public.progress \
+            --table=public.srs \
+            --table=public.admins \
+            --table=public.saweria_donations \
+            --table=public.feedback \
+            --table=public.content_reports \
+            --table=public.login_events \
+            --table=public.buku_paw_downloads \
+            --table=public.client_errors \
             | gzip -9 > atum-backup.sql.gz
           test "$(gzip -dc atum-backup.sql.gz | grep -c '^INSERT INTO')" -gt 0
           trap 'rm -f "${PGPASSFILE:-}"' EXIT

@@ -33,7 +33,9 @@ for (const lang of ['id', 'en'] as const) {
         test.setTimeout(900_000)
         await page.setViewportSize(size)
         await page.emulateMedia({ reducedMotion: 'reduce' })
-        await page.goto('/_soal?q=%22context%22%3A&n=0&state=idle')
+        // Romaji tidak tampil di soal pelajaran nyata (LessonPlayer: romajiMode='never', EXERCISE_AID.romaji=false);
+        // QuestionShot membawa default romaji nyala bila parameter ini tidak dikirim.
+        await page.goto('/_soal?q=%22context%22%3A&n=0&state=idle&romaji=0')
         await page.waitForSelector('[data-shot]', { timeout: 120_000 })
         const rows = await page.evaluate(async () => {
           const out: {
@@ -46,7 +48,7 @@ for (const lang of ['id', 'en'] as const) {
           }[] = []
           for (let n = 0; n < 200; n += 1) {
             for (const state of ['idle', 'wrong']) {
-              history.pushState({}, '', `/_soal?q=%22context%22%3A&n=${n}&state=${state}`)
+              history.pushState({}, '', `/_soal?q=%22context%22%3A&n=${n}&state=${state}&romaji=0`)
               dispatchEvent(new PopStateEvent('popstate'))
               await new Promise((resolve) => setTimeout(resolve, 300))
               if (document.querySelector('[data-missing]')) return out
@@ -217,7 +219,7 @@ test('tangkapan soal ber-context (L04 dan L06, terang dan gelap, id dan en)', as
         for (const state of ['idle', 'wrong']) {
           for (const theme of ['light', 'dark'] as const) {
             await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
-            await page.goto(`/_soal?type=${type}&q=%22context%22%3A&n=0&state=${state}`)
+            await page.goto(`/_soal?type=${type}&q=%22context%22%3A&n=0&state=${state}&romaji=0`)
             await page.waitForSelector('[data-shot]', { timeout: 60_000 })
             await page.waitForTimeout(300)
             await shot(page, `soal-${type}-${state}-${theme}-${lang}-${size.name}`)
