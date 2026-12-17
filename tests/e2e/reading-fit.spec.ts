@@ -146,9 +146,12 @@ for (const size of SIZES)
               }
             }
             // Kalimat soal di gelembung dan kalimat isian juga tidak boleh keluar dari kolom.
+            // Lewati elemen `visibility: hidden` (mis. `.blankGhost` penahan lebar rumpang L09) karena
+            // `alignJukugoRuby` dan `rubyCheck` sengaja tidak menyelaraskan ruby tersembunyi.
             for (const part of section.querySelectorAll<HTMLElement>(
               '[data-word], rt, rt > span',
             )) {
+              if (getComputedStyle(part).visibility === 'hidden') continue
               if (outside(part.getBoundingClientRect(), content)) {
                 out.failures.push(`${key}: 「${part.textContent}」 keluar dari kolom soal`)
                 break
@@ -160,8 +163,10 @@ for (const size of SIZES)
             for (const root of section.querySelectorAll<HTMLElement>(
               '[lang="ja"][class*="text"]',
             )) {
+              const rootStyle = getComputedStyle(root)
+              if (rootStyle.visibility === 'hidden') continue
               const rubies = [...root.querySelectorAll<HTMLElement>('ruby')]
-              const fontSize = px(getComputedStyle(root).fontSize)
+              const fontSize = px(rootStyle.fontSize)
               out.texts += 1
               // 2: ukuran dari skala
               if (!SCALE.includes(Math.round(fontSize)) && fontSize !== 0)
@@ -174,6 +179,11 @@ for (const size of SIZES)
                 const rt = ruby.querySelector<HTMLElement>('rt')
                 const base = ruby.firstChild
                 if (!rt || !base) continue
+                if (
+                  getComputedStyle(ruby).visibility === 'hidden' ||
+                  getComputedStyle(rt).visibility === 'hidden'
+                )
+                  continue
                 const range = document.createRange()
                 range.selectNodeContents(base)
                 const letter = range.getBoundingClientRect()
@@ -285,6 +295,7 @@ for (const size of SIZES)
                 out.failures.push(`${key}: tanda baca di teks bacaan 「${rt.textContent}」`)
             }
             for (const ruby of section.querySelectorAll<HTMLElement>('ruby')) {
+              if (getComputedStyle(ruby).visibility === 'hidden') continue
               const base = ruby.firstChild
               const before = ruby.previousElementSibling
               if (!base || !before || !/^[。、？！]/.test(base.textContent ?? '')) continue

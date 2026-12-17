@@ -2,16 +2,42 @@ import { expect, test, type Page } from './base.ts'
 import { applyPreset, expectNoHorizontalScroll } from './helpers.ts'
 
 const SHOTS = process.env.OSAKA_SHOTS
+const PALM_DONE = { completedAt: 1, bestAccuracy: 1, timesCompleted: 1, sessionsDone: 1 }
+let patchSeq = 0
+
+/**
+ * Tulis perubahan `atum:v1` tepat sebelum dokumen baru memuat `store`, agar timer latar di `/belajar`
+ * (seperti `ShopButton` 900 ms `markShopNudged`) tidak menimpa `localStorage` dengan state memori lama.
+ */
+async function patchStoredState(page: Page, raw: string) {
+  const id = `osaka-patch-${++patchSeq}`
+  await page.addInitScript(
+    ({ id, raw }) => {
+      if (!location.origin.startsWith('http') || sessionStorage.getItem(id)) return
+      sessionStorage.setItem(id, '1')
+      localStorage.setItem('atum:v1', raw)
+    },
+    { id, raw },
+  )
+}
 
 /** Tamat Okayama ditambah telapak Paw 96 (akhir Kobe), jadi Paw 97 siap dibuka kalau Osaka sudah rilis. */
 async function kobeDone(page: Page, admin: boolean) {
   await applyPreset(page, /^Tamat Okayama/)
-  await page.evaluate((admin) => {
-    const state = JSON.parse(localStorage.getItem('atum:v1')!)
-    state.progress.lessons['paw-96:palm'] = { ...state.progress.lessons['paw-72:palm'] }
-    if (admin) state.demo.admin = true
-    localStorage.setItem('atum:v1', JSON.stringify(state))
-  }, admin)
+  const raw = await page.evaluate(
+    ({ admin, done }) => {
+      const state = JSON.parse(localStorage.getItem('atum:v1')!)
+      state.progress.lessons['paw-96:palm'] = {
+        ...(state.progress.lessons['paw-72:palm'] ?? done),
+      }
+      if (admin) state.demo.admin = true
+      const serialized = JSON.stringify(state)
+      localStorage.setItem('atum:v1', serialized)
+      return serialized
+    },
+    { admin, done: PALM_DONE },
+  )
+  await patchStoredState(page, raw)
 }
 
 test('Osaka: admin yang tamat Kobe bisa membuka Paw 97', async ({ page }) => {
@@ -95,14 +121,20 @@ test('Osaka: cerita Paw terbuka begitu telapak Paw pemicunya lulus', async ({ pa
   await kobeDone(page, false)
   await page.goto('/cerita/paw-100')
   await expect(page).toHaveURL(/\/belajar$/)
-  await page.evaluate(() => {
+  const raw = await page.evaluate((done) => {
     const state = JSON.parse(localStorage.getItem('atum:v1')!)
-    state.progress.lessons['paw-100:palm'] = { ...state.progress.lessons['paw-96:palm'] }
-    localStorage.setItem('atum:v1', JSON.stringify(state))
-  })
+    state.progress.lessons['paw-96:palm'] = state.progress.lessons['paw-96:palm']?.completedAt
+      ? state.progress.lessons['paw-96:palm']
+      : { ...done }
+    state.progress.lessons['paw-100:palm'] = { ...done }
+    const serialized = JSON.stringify(state)
+    localStorage.setItem('atum:v1', serialized)
+    return serialized
+  }, PALM_DONE)
+  await patchStoredState(page, raw)
   await page.goto('/cerita/paw-100')
-  await expect(page).toHaveURL(/\/cerita\/paw-100$/)
   await expect(page.getByText(/Atum menjemputmu di Stasiun Umeda/)).toBeVisible()
+  await expect(page).toHaveURL(/\/cerita\/paw-100$/)
 })
 
 // Surat Osaka dulu memakai id surat-o1..o8 yang sama dengan Okayama, jadi /surat/surat-o1 selalu membuka surat Okayama

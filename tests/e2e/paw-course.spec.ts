@@ -13,6 +13,7 @@ import {
 import { pawCourseFull as pawCourse } from '../../src/domain/pawCourseFull'
 import { sessionQuestions, stepSessions } from '../../src/domain/pawDrill'
 import { buildInterleavedCards } from '../../src/domain/pawInterleave'
+import { pawReleased } from '../../src/domain/pawMap'
 import { coursePawQuestions } from '../../src/screens/lesson/pawQuestions'
 import { answerDrill, leaveSummary } from './pawDrill'
 
@@ -28,9 +29,10 @@ test.use({ viewport: { width: WIDTH, height: HEIGHT } })
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const only = process.env.PAW ? pawCourse.filter(({ id }) => id === process.env.PAW) : pawCourse
 
-function fixture(paw: CoursePaw, now: number) {
+function fixture(paw: CoursePaw, now: number, admin = false) {
   const state = accountState('new', now)
   state.auth = { status: 'linked', provider: 'email' }
+  if (admin) state.demo.admin = true
   for (const key of ['one', 'two', 'three', 'four', 'palm'])
     state.progress.lessons[`${paw.prev}:${key}`] = {
       completedAt: now,
@@ -43,6 +45,7 @@ function fixture(paw: CoursePaw, now: number) {
 
 for (const paw of only) {
   const path = `/pelajaran/${paw.id}`
+  const released = pawReleased(paw.id, false)
   const writes = paw.steps.flatMap((step) => step.exercises).filter((q) => q.kind === 'write')
   const SOUND = { は: 'わ', を: 'お', へ: 'え' } as Record<string, string>
   const particleAt = (text: string) =>
@@ -56,7 +59,9 @@ for (const paw of only) {
     const state = accountState('new')
     await page.addInitScript((data) => localStorage.setItem('atum:v1', JSON.stringify(data)), state)
     await page.goto(path)
-    await expect(page.getByRole('heading', { name: /^Selesaikan telapak/ })).toBeVisible()
+    // Paw dari kota yang belum rilis (HIDDEN_CITIES / N2) menampilkan pesan belum rilis untuk pengguna biasa.
+    const lockedHeading = released ? /^Selesaikan telapak/ : 'Paw ini belum rilis.'
+    await expect(page.getByRole('heading', { name: lockedHeading })).toBeVisible()
   })
 
   test(`${paw.id} grades the pattern, not the exact string`, () => {
@@ -77,7 +82,7 @@ for (const paw of only) {
   })
 
   test(`${paw.id} prices: exact amount, item optional`, () => {
-    if (paw.id !== 'paw-05') return
+    if (paw.id !== 'paw-06') return
     const review = writes.find(({ key }) => key === 'review-price')!
     expect(gradeCoursePawWrite(review, 'ジュースは2100円です')).toBe('pattern')
     expect(gradeCoursePawWrite(review, 'にひゃくえんです')).toBe('correct')
@@ -96,7 +101,7 @@ for (const paw of only) {
           sessionStorage.setItem('paw-fixture', '1')
         }
       },
-      fixture(paw, today.getTime()),
+      fixture(paw, today.getTime(), !released),
     )
     await page.goto(path)
     const next = () => button(page, 'Lanjut').click()
@@ -112,12 +117,14 @@ for (const paw of only) {
           document.documentElement.scrollHeight,
         ]),
       ).toEqual([WIDTH, HEIGHT])
-      await page.screenshot({ animations: 'disabled', path: info.outputPath(`${name}.png`) })
+      if (process.env.PAW_SHOTS)
+        await page.screenshot({ animations: 'disabled', path: info.outputPath(`${name}.png`) })
     }
     let feedbackShown = false
     for (const step of paw.steps)
       for (const [sessionIndex, session] of stepSessions(step).entries()) {
-        if (step.key === 'review' && sessionIndex === 0) {
+        // Mode admin (dipakai untuk menguji Paw N2 yang belum rilis) langsung membuka langkah ulangan tanpa menunggu besok.
+        if (step.key === 'review' && sessionIndex === 0 && released) {
           await expect(page.getByRole('heading', { name: 'Besok kita ulang.' })).toBeVisible()
           const tomorrow = new Date(today)
           tomorrow.setDate(tomorrow.getDate() + 1)
