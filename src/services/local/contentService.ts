@@ -42,6 +42,9 @@ const translator: ContentTranslator | null =
       )
     : null
 
+export const translateExam = (exam: ExamContent): ExamContent =>
+  translator ? translator.exam(exam) : exam
+
 export const course = (
   translator ? translator.course(courseJson as unknown as Course) : courseJson
 ) as Course

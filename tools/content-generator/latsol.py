@@ -177,7 +177,16 @@ LOOKALIKE = {
 # Tulisan sungguhan yang tidak ada di materi Paw tetapi tidak boleh jadi pengecoh tulis kanji karena juga benar: kata
 # lain berbacaan sama (放言 dibaca ほうげん seperti 方言) dan ejaan lain (坐った untuk 座った). Tambahkan di sini kalau
 # ada pengecoh baru yang ternyata kata sungguhan.
-REAL_SPELLINGS = frozenset({'放言', '坐った'})
+REAL_SPELLINGS = frozenset({'放言', '坐った', '鍛練', '古郷', '気笛'})
+# Bacaan kamus alternatif yang juga sah untuk ejaan berkanji tertentu tanpa konteks, jadi tidak boleh jadi pengecoh baca.
+REAL_READINGS = {
+    '皆': frozenset({'みな'}),
+    '分別': frozenset({'ふんべつ'}),
+    '分別する': frozenset({'ふんべつする'}),
+    '面倒くさい': frozenset({'めんどくさい'}),
+    '水底': frozenset({'みなぞこ'}),
+    '湿気': frozenset({'しけ'}),
+}
 # Akhiran terikat tanpa konteks (月 = がつ) dan kata bantu yang lazim ditulis kana (出来る) tidak dijadikan soal baca/tulis.
 SKIP_VOCAB = frozenset({'month-o', 'can-v'})
 KANA_PREFERRED = frozenset({'出来る', '出来', '有る', '在る', '居る', '成る'})
@@ -519,8 +528,9 @@ class Bank:
         if kind == 'baca':
             rtail = reading[len(reading_stem):]
             wrong = [w + rtail for w in misreadings(reading_stem, rtail, len(stem)) if valid_kana(w + rtail)]
+            blocked = set(self.readings_of.get(spelling, ())) | REAL_READINGS.get(spelling, frozenset())
             wrong = [w for w in dict.fromkeys(wrong)
-                     if w != reading and w not in self.readings and w not in self.readings_of.get(spelling, ())]
+                     if w != reading and w not in self.readings and w not in blocked]
             if len(wrong) < 3:
                 return None
             choices, mark, shown = [reading, *wrong[:3]], spelling, text
@@ -756,7 +766,11 @@ class Bank:
         text = drill['jp']
         if found:
             source, pattern = found
-            why = (pattern['reason']['id'], pattern['reason']['en'])
+            if drill.get('trains') == 'i-n' and ('大きな' in text or '小さな' in text):
+                why = ('Kata penjelas khusus 大きな/小さな langsung di depan N (bukan kata sifat い biasa).',
+                       'Special pre-noun modifiers 大きな/小さな go directly before N (unlike regular い-adjectives).')
+            else:
+                why = (pattern['reason']['id'], pattern['reason']['en'])
         else:
             source, why = n, None
             for key in reversed(drill.get('words', [])):

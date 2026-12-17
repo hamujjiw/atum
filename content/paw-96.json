@@ -1505,21 +1505,21 @@
           "kind": "carrier",
           "target": "zannen",
           "chars": ["残", "念"],
-          "choices": ["zannen", "live-v", "house"]
+          "choices": ["zannen", "mukaeru-v", "osewaninarimashita"]
         },
         {
           "key": "s3-carrier-世",
           "kind": "carrier",
           "target": "osewaninarimashita",
           "chars": ["世"],
-          "choices": ["osewaninarimashita", "live-v", "house"]
+          "choices": ["osewaninarimashita", "mukaeru-v", "zannen"]
         },
         {
           "key": "s3-carrier-迎",
           "kind": "carrier",
           "target": "mukaeru-v",
           "chars": ["迎"],
-          "choices": ["mukaeru-v", "live-v", "house"]
+          "choices": ["mukaeru-v", "zannen", "osewaninarimashita"]
         },
         {
           "key": "s3-write-a",
@@ -2166,56 +2166,6 @@
           "words": ["yakusokushita", "noni", "friend", "kimasendeshita"]
         },
         {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "to-ii",
-              "words": ["again-adv", "aeru", "toiidesune"],
-              "jp": "また会えるといいですね",
-              "meaning": {
-                "id": "Semoga kita bisa bertemu lagi.",
-                "en": "I hope we can meet again."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "to-ii",
-                "words": ["again-adv", "aeru", "toiidesune"],
-                "jp": "また会えるといいですね",
-                "meaning": {
-                  "id": "Semoga kita bisa bertemu lagi.",
-                  "en": "I hope we can meet again."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to-ii",
-                "words": ["tomorrow", "hareru-v", "toiidesune"],
-                "jp": "明日晴れるといいですね",
-                "meaning": {
-                  "id": "Semoga besok cerah.",
-                  "en": "I hope it is sunny tomorrow."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to-ii",
-                "words": ["osewaninarimashita", "again-adv", "aeru", "toiidesune"],
-                "jp": "お世話になりました。また会えるといいですね",
-                "meaning": {
-                  "id": "Terima kasih atas bantuannya. Semoga kita bisa bertemu lagi.",
-                  "en": "Thank you for everything. I hope we can meet again."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s4-write-a2",
           "kind": "write",
           "target": "to-ii",
@@ -2259,47 +2209,28 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["yasashisou"],
-          "jp": "やさしそう",
-          "choices": [
-            {
-              "id": "kelihatan baik hati",
-              "en": "looks kind"
-            },
-            {
-              "id": "tahu",
-              "en": "tofu"
-            },
-            {
-              "id": "nabe, masakan panci",
-              "en": "hot pot"
-            }
-          ],
+          "type": "L04",
+          "words": ["ijinkan"],
+          "meaning": {
+            "id": "rumah bergaya Barat (Ijinkan)",
+            "en": "Western-style house (Ijinkan)"
+          },
+          "choices": ["いじんかん", "もっと", "うどん"],
           "answer": 0,
-          "key": "four-348-l03"
+          "key": "four-365-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["samugatteimasu"],
-          "jp": "寒がっています",
-          "choices": [
-            {
-              "id": "kedinginan (orang lain)",
-              "en": "feels cold (someone else)"
-            },
-            {
-              "id": "menginginkan (orang lain)",
-              "en": "wants (someone else)"
-            },
-            {
-              "id": "ingin pergi (orang lain)",
-              "en": "wants to go (someone else)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-351-l03"
+          "type": "L06",
+          "words": ["benkyoushita", "noni", "test-n", "dame-na"],
+          "trains": "noni-padahal",
+          "meaning": {
+            "id": "Padahal sudah belajar, tesnya gagal.",
+            "en": "Even though I studied, I failed the test."
+          },
+          "tokens": ["勉強した", "のに、", "テスト", "は", "だめ", "でした"],
+          "distractors": ["会える"],
+          "key": "four-347-l06"
         },
         {
           "kind": "drill",
@@ -2326,27 +2257,27 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["benkyoushita", "noni", "test-n", "dame-na"],
-          "trains": "noni-padahal",
+          "words": ["vegetable", "shinsen", "uchini", "tsukurimashou"],
+          "trains": "uchi-ni",
           "meaning": {
-            "id": "Padahal sudah belajar, tesnya gagal.",
-            "en": "Even though I studied, I failed the test."
+            "id": "Ayo masak selagi sayurnya masih segar.",
+            "en": "Let's cook while the vegetables are fresh."
           },
-          "tokens": ["勉強した", "のに、", "テスト", "は", "だめ", "でした"],
-          "distractors": ["会える"],
-          "key": "four-364-l06"
+          "tokens": ["野菜", "が", "しんせん", "な", "うちに", "作りましょう"],
+          "distractors": ["のに"],
+          "key": "four-367-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ijinkan"],
+          "words": ["ningyou"],
           "meaning": {
-            "id": "rumah bergaya Barat (Ijinkan)",
-            "en": "Western-style house (Ijinkan)"
+            "id": "boneka",
+            "en": "doll"
           },
-          "choices": ["いじんかん", "もっと", "うどん"],
+          "choices": ["にんぎょう", "とうふ", "なべ"],
           "answer": 0,
-          "key": "four-365-l04"
+          "key": "four-368-l04"
         },
         {
           "kind": "drill",
@@ -2361,54 +2292,54 @@
             "野菜を切った後で、なべに入れます"
           ],
           "answer": 0,
-          "key": "four-386-l02j"
+          "key": "four-388-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["karaoke"],
-          "jp": "カラオケ",
+          "words": ["yasashisou"],
+          "jp": "やさしそう",
           "choices": [
             {
-              "id": "karaoke",
-              "en": "karaoke"
+              "id": "kelihatan baik hati",
+              "en": "looks kind"
+            },
+            {
+              "id": "tahu",
+              "en": "tofu"
             },
             {
               "id": "nabe, masakan panci",
               "en": "hot pot"
-            },
-            {
-              "id": "kelihatan baik hati",
-              "en": "looks kind"
             }
           ],
           "answer": 0,
-          "key": "four-387-l03"
+          "key": "four-389-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["vegetable", "shinsen", "uchini", "tsukurimashou"],
-          "trains": "uchi-ni",
+          "words": ["person", "teacher", "miemasu"],
+          "trains": "ni-mieru",
           "meaning": {
-            "id": "Ayo masak selagi sayurnya masih segar.",
-            "en": "Let's cook while the vegetables are fresh."
+            "id": "Orang itu kelihatan seperti guru.",
+            "en": "That person looks like a teacher."
           },
-          "tokens": ["野菜", "が", "しんせん", "な", "うちに", "作りましょう"],
-          "distractors": ["のに"],
-          "key": "four-366-l06"
+          "tokens": ["あの", "人", "は", "先生", "に", "見えます"],
+          "distractors": ["といいですね"],
+          "key": "four-369-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ningyou"],
+          "words": ["nemuremasendeshita"],
           "meaning": {
-            "id": "boneka",
-            "en": "doll"
+            "id": "tidak bisa tidur",
+            "en": "could not sleep"
           },
-          "choices": ["にんぎょう", "とうふ", "なべ"],
+          "choices": ["ねむれませんでした", "来ませんでした", "出ませんでした"],
           "answer": 0,
-          "key": "four-367-l04"
+          "key": "four-370-l04"
         },
         {
           "kind": "drill",
@@ -2430,54 +2361,54 @@
             }
           ],
           "answer": 0,
-          "key": "four-388-l02"
+          "key": "four-390-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kitano"],
-          "jp": "北野",
+          "words": ["samugatteimasu"],
+          "jp": "寒がっています",
           "choices": [
             {
-              "id": "Kitano (kawasan di Kobe)",
-              "en": "Kitano (a district in Kobe)"
+              "id": "kedinginan (orang lain)",
+              "en": "feels cold (someone else)"
             },
             {
-              "id": "udon",
-              "en": "udon noodles"
+              "id": "menginginkan (orang lain)",
+              "en": "wants (someone else)"
             },
             {
-              "id": "tahu",
-              "en": "tofu"
+              "id": "ingin pergi (orang lain)",
+              "en": "wants to go (someone else)"
             }
           ],
           "answer": 0,
-          "key": "four-391-l03"
+          "key": "four-393-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["person", "teacher", "miemasu"],
+          "words": ["ijinkan", "atarashiku", "miemasu"],
           "trains": "ni-mieru",
           "meaning": {
-            "id": "Orang itu kelihatan seperti guru.",
-            "en": "That person looks like a teacher."
+            "id": "Rumah bergaya Barat ini kelihatan baru.",
+            "en": "This Western-style house looks new."
           },
-          "tokens": ["あの", "人", "は", "先生", "に", "見えます"],
-          "distractors": ["といいですね"],
-          "key": "four-368-l06"
+          "tokens": ["この", "いじんかん", "は", "新しく", "見えます"],
+          "distractors": ["なれた"],
+          "key": "four-371-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nemuremasendeshita"],
+          "words": ["demasendeshita"],
           "meaning": {
-            "id": "tidak bisa tidur",
-            "en": "could not sleep"
+            "id": "tidak keluar",
+            "en": "did not come out"
           },
-          "choices": ["ねむれませんでした", "来ませんでした", "出ませんでした"],
+          "choices": ["出ませんでした", "来ませんでした", "ねむれませんでした"],
           "answer": 0,
-          "key": "four-369-l04"
+          "key": "four-372-l04"
         },
         {
           "kind": "drill",
@@ -2486,29 +2417,29 @@
           "jp": "やくそくした",
           "choices": ["やくそくした", "勉強した", "洗った"],
           "answer": 0,
-          "key": "four-389-l02j"
+          "key": "four-391-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yooroppa"],
-          "jp": "ヨーロッパ",
+          "words": ["karaoke"],
+          "jp": "カラオケ",
           "choices": [
             {
-              "id": "Eropa",
-              "en": "Europe"
+              "id": "karaoke",
+              "en": "karaoke"
             },
             {
-              "id": "lebih banyak lagi",
-              "en": "more"
+              "id": "nabe, masakan panci",
+              "en": "hot pot"
             },
             {
-              "id": "udon",
-              "en": "udon noodles"
+              "id": "kelihatan baik hati",
+              "en": "looks kind"
             }
           ],
           "answer": 0,
-          "key": "four-395-l03"
+          "key": "four-397-l03"
         }
       ],
       "sessions": [
@@ -2520,29 +2451,28 @@
             "s4-match-1",
             "four-350-l06",
             "s4-write-a",
-            "four-348-l03",
+            "four-365-l04",
             "s4-write-a2",
-            "four-351-l03",
+            "four-347-l06",
             "s4-write-b2",
-            "four-349-l02",
-            "s4-read-mix"
+            "four-349-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-364-l06",
-            "four-365-l04",
-            "four-386-l02j",
-            "four-387-l03",
-            "four-366-l06",
-            "four-367-l04",
-            "four-388-l02",
-            "four-391-l03",
-            "four-368-l06",
-            "four-369-l04",
-            "four-389-l02j",
-            "four-395-l03"
+            "four-367-l06",
+            "four-368-l04",
+            "four-388-l02j",
+            "four-389-l03",
+            "four-369-l06",
+            "four-370-l04",
+            "four-390-l02",
+            "four-393-l03",
+            "four-371-l06",
+            "four-372-l04",
+            "four-391-l02j",
+            "four-397-l03"
           ]
         }
       ]
@@ -2658,53 +2588,6 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["ijinkan", "atarashiku", "miemasu"],
-          "trains": "ni-mieru",
-          "meaning": {
-            "id": "Rumah bergaya Barat ini kelihatan baru.",
-            "en": "This Western-style house looks new."
-          },
-          "tokens": ["この", "いじんかん", "は", "新しく", "見えます"],
-          "distractors": ["なれた"],
-          "key": "palm-408-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ijinkan"],
-          "jp": "いじんかん",
-          "choices": [
-            {
-              "id": "rumah bergaya Barat (Ijinkan)",
-              "en": "Western-style house (Ijinkan)"
-            },
-            {
-              "id": "lebih banyak lagi",
-              "en": "more"
-            },
-            {
-              "id": "udon",
-              "en": "udon noodles"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-417-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["demasendeshita"],
-          "meaning": {
-            "id": "tidak keluar",
-            "en": "did not come out"
-          },
-          "choices": ["出ませんでした", "来ませんでした", "ねむれませんでした"],
-          "answer": 0,
-          "key": "palm-418-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["clothes", "takaku", "miemasu"],
           "trains": "ni-mieru",
           "meaning": {
@@ -2713,7 +2596,53 @@
           },
           "tokens": ["この", "服", "は", "高く", "見えます"],
           "distractors": ["来ませんでした"],
-          "key": "palm-409-l06"
+          "key": "palm-411-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kitano"],
+          "jp": "北野",
+          "choices": [
+            {
+              "id": "Kitano (kawasan di Kobe)",
+              "en": "Kitano (a district in Kobe)"
+            },
+            {
+              "id": "udon",
+              "en": "udon noodles"
+            },
+            {
+              "id": "tahu",
+              "en": "tofu"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-420-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["youga"],
+          "meaning": {
+            "id": "film Barat",
+            "en": "western film"
+          },
+          "choices": ["洋画", "うどん", "とうふ"],
+          "answer": 0,
+          "key": "palm-421-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ijinkan", "person", "yasashisou"],
+          "meaning": {
+            "id": "Orang di rumah bergaya Barat itu kelihatan baik hati.",
+            "en": "The person at the Western-style house looks kind."
+          },
+          "tokens": ["いじんかん", "の", "人", "は", "やさしそう", "です"],
+          "distractors": ["といいですね"],
+          "key": "palm-412-l06"
         },
         {
           "kind": "drill",
@@ -2735,41 +2664,41 @@
             }
           ],
           "answer": 0,
-          "key": "palm-419-l02"
+          "key": "palm-422-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ningyou"],
-          "jp": "にんぎょう",
+          "words": ["yooroppa"],
+          "jp": "ヨーロッパ",
           "choices": [
             {
-              "id": "boneka",
-              "en": "doll"
+              "id": "Eropa",
+              "en": "Europe"
             },
             {
-              "id": "sayang sekali",
-              "en": "a pity"
+              "id": "lebih banyak lagi",
+              "en": "more"
             },
             {
-              "id": "tahu",
-              "en": "tofu"
+              "id": "udon",
+              "en": "udon noodles"
             }
           ],
           "answer": 0,
-          "key": "palm-422-l03"
+          "key": "palm-425-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["youga"],
+          "words": ["wakenaoshimashita"],
           "meaning": {
-            "id": "film Barat",
-            "en": "western film"
+            "id": "memilah ulang",
+            "en": "sorted again"
           },
-          "choices": ["洋画", "うどん", "とうふ"],
+          "choices": ["わけなおしました", "入れました", "かきなおしました"],
           "answer": 0,
-          "key": "palm-423-l04"
+          "key": "palm-426-l04"
         }
       ],
       "sessions": [
@@ -2778,16 +2707,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-408-l06",
-            "palm-417-l03",
-            "palm-418-l04",
+            "palm-411-l06",
+            "palm-420-l03",
+            "palm-421-l04",
             "palm-write-b",
-            "palm-409-l06",
+            "palm-412-l06",
             "palm-write-a2",
-            "palm-419-l02",
+            "palm-422-l02",
             "palm-write-b2",
-            "palm-422-l03",
-            "palm-423-l04"
+            "palm-425-l03",
+            "palm-426-l04"
           ]
         }
       ]
@@ -2915,26 +2844,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["ijinkan", "person", "yasashisou"],
+          "words": ["younger-sister", "kitano", "ikitagatteimasu"],
+          "trains": "garu-tagaru",
           "meaning": {
-            "id": "Orang di rumah bergaya Barat itu kelihatan baik hati.",
-            "en": "The person at the Western-style house looks kind."
+            "id": "Adik perempuan saya ingin pergi ke Kitano.",
+            "en": "My younger sister wants to go to Kitano."
           },
-          "tokens": ["いじんかん", "の", "人", "は", "やさしそう", "です"],
+          "tokens": ["妹は", "北野", "へ", "行きたがっています"],
           "distractors": ["といいですね"],
-          "key": "review-437-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["wakenaoshimashita"],
-          "meaning": {
-            "id": "memilah ulang",
-            "en": "sorted again"
-          },
-          "choices": ["わけなおしました", "入れました", "かきなおしました"],
-          "answer": 0,
-          "key": "review-438-l04"
+          "key": "review-440-l06"
         },
         {
           "kind": "drill",
@@ -2956,54 +2874,54 @@
             }
           ],
           "answer": 0,
-          "key": "review-440-l02"
+          "key": "review-443-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["younger-sister", "kitano", "ikitagatteimasu"],
+          "words": ["child", "samugatteimasu"],
           "trains": "garu-tagaru",
           "meaning": {
-            "id": "Adik perempuan saya ingin pergi ke Kitano.",
-            "en": "My younger sister wants to go to Kitano."
+            "id": "Anaknya kedinginan.",
+            "en": "The child is feeling cold."
           },
-          "tokens": ["妹は", "北野", "へ", "行きたがっています"],
-          "distractors": ["といいですね"],
-          "key": "review-441-l06"
+          "tokens": ["子ども", "が", "寒がっています"],
+          "distractors": ["なれた"],
+          "key": "review-444-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kakinaoshimashita"],
+          "words": ["arainaoshimashita"],
           "meaning": {
-            "id": "menulis ulang",
-            "en": "rewrote"
+            "id": "mencuci ulang",
+            "en": "washed again"
           },
-          "choices": ["かきなおしました", "わけなおしました", "あらいなおしました"],
+          "choices": ["あらいなおしました", "洗った", "入れました"],
           "answer": 0,
-          "key": "review-442-l04"
+          "key": "review-445-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nemuremasendeshita"],
-          "jp": "ねむれませんでした",
+          "words": ["ijinkan"],
+          "jp": "いじんかん",
           "choices": [
             {
-              "id": "tidak bisa tidur",
-              "en": "could not sleep"
+              "id": "rumah bergaya Barat (Ijinkan)",
+              "en": "Western-style house (Ijinkan)"
             },
             {
-              "id": "tidak datang",
-              "en": "did not come"
+              "id": "lebih banyak lagi",
+              "en": "more"
             },
             {
-              "id": "tidak keluar",
-              "en": "did not come out"
+              "id": "udon",
+              "en": "udon noodles"
             }
           ],
           "answer": 0,
-          "key": "review-439-l03"
+          "key": "review-442-l03"
         },
         {
           "kind": "drill",
@@ -3025,7 +2943,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-444-l02"
+          "key": "review-447-l02"
         }
       ],
       "sessions": [
@@ -3035,17 +2953,16 @@
             "rev-write-a",
             "rev-listen",
             "rev-match-1",
-            "review-437-l06",
-            "review-438-l04",
+            "review-440-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-440-l02",
-            "review-441-l06",
+            "review-443-l02",
+            "review-444-l06",
             "rev-write-a2",
-            "review-442-l04",
+            "review-445-l04",
             "rev-write-b2",
-            "review-439-l03",
-            "review-444-l02"
+            "review-442-l03",
+            "review-447-l02"
           ]
         }
       ]

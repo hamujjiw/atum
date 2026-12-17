@@ -685,9 +685,6 @@
           },
           "tokens": ["ゆうびんきょく", "に", "行った", "ついでに", "書留", "を", "送りました"],
           "distractors": ["運動"],
-          "alternatives": [
-            ["行った", "ついでに", "書留", "を", "ゆうびんきょく", "に", "送りました"]
-          ],
           "key": "one-67-l06"
         },
         {
@@ -1228,7 +1225,6 @@
           },
           "tokens": ["おおさか", "に", "来る", "たびに", "たこやき", "を", "食べます"],
           "distractors": ["つけっぱなし"],
-          "alternatives": [["来る", "たびに", "たこやき", "を", "おおさか", "に", "食べます"]],
           "key": "two-142-l06"
         },
         {
@@ -1355,7 +1351,6 @@
           },
           "tokens": ["この", "歌", "を", "聞く", "たびに", "かぞく", "を", "思い出します"],
           "distractors": ["出しっぱなし"],
-          "alternatives": [["聞く", "たびに", "かぞく", "を", "この", "歌", "を", "思い出します"]],
           "key": "two-178-l06"
         },
         {
@@ -1551,35 +1546,35 @@
           "kind": "carrier",
           "target": "shourai",
           "chars": ["将"],
-          "choices": ["shourai", "same", "company"]
+          "choices": ["shourai", "madogiwa", "interesting"]
         },
         {
           "key": "s3-carrier-向",
           "kind": "carrier",
           "target": "mukai",
           "chars": ["向"],
-          "choices": ["mukai", "same", "company"]
+          "choices": ["mukai", "interesting", "madogawa"]
         },
         {
           "key": "s3-carrier-際",
           "kind": "carrier",
           "target": "madogiwa",
           "chars": ["際"],
-          "choices": ["madogiwa", "same", "company"]
+          "choices": ["madogiwa", "madogawa", "shourai"]
         },
         {
           "key": "s3-carrier-面",
           "kind": "carrier",
           "target": "interesting",
           "chars": ["面"],
-          "choices": ["interesting", "same", "company"]
+          "choices": ["interesting", "shourai", "mukai"]
         },
         {
           "key": "s3-carrier-側",
           "kind": "carrier",
           "target": "madogawa",
           "chars": ["側"],
-          "choices": ["madogawa", "same", "company"]
+          "choices": ["madogawa", "mukai", "madogiwa"]
         },
         {
           "key": "s3-write-a",
@@ -1614,6 +1609,28 @@
         },
         {
           "kind": "drill",
+          "type": "L03",
+          "words": ["chiryou"],
+          "jp": "ちりょう",
+          "choices": [
+            {
+              "id": "pengobatan, perawatan",
+              "en": "medical treatment"
+            },
+            {
+              "id": "diagnosis",
+              "en": "diagnosis"
+            },
+            {
+              "id": "pemulihan",
+              "en": "recovery"
+            }
+          ],
+          "answer": 0,
+          "key": "three-209-l03"
+        },
+        {
+          "kind": "drill",
           "type": "L02",
           "words": ["suidou"],
           "jp": "水道",
@@ -1633,6 +1650,53 @@
           ],
           "answer": 0,
           "key": "three-210-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kanjousen"],
+          "meaning": {
+            "id": "jalur lingkar",
+            "en": "loop line"
+          },
+          "choices": ["かんじょうせん", "しんだん", "ストレス"],
+          "answer": 0,
+          "key": "three-239-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tsuukin"],
+          "jp": "通勤",
+          "choices": [
+            {
+              "id": "perjalanan pulang pergi kerja",
+              "en": "commuting to work"
+            },
+            {
+              "id": "diagnosis",
+              "en": "diagnosis"
+            },
+            {
+              "id": "pencegahan",
+              "en": "prevention"
+            }
+          ],
+          "answer": 0,
+          "key": "three-213-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tsuutenkaku", "shinsekai"],
+          "trains": "kke",
+          "meaning": {
+            "id": "Tsutenkaku ada di Shinsekai, ya?",
+            "en": "Tsutenkaku is in Shinsekai, right?"
+          },
+          "tokens": ["つうてんかく", "は", "新世界", "にあるんだっけ"],
+          "distractors": ["スマホ"],
+          "key": "three-212-l06"
         },
         {
           "kind": "drill",
@@ -1658,38 +1722,72 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["tsuutenkaku", "shinsekai"],
-          "trains": "kke",
-          "meaning": {
-            "id": "Tsutenkaku ada di Shinsekai, ya?",
-            "en": "Tsutenkaku is in Shinsekai, right?"
-          },
-          "tokens": ["つうてんかく", "は", "新世界", "にあるんだっけ"],
-          "distractors": ["スマホ"],
-          "key": "three-212-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L03",
-          "words": ["chiryou"],
-          "jp": "ちりょう",
+          "words": ["tsuugaku"],
+          "jp": "通学",
           "choices": [
             {
-              "id": "pengobatan, perawatan",
-              "en": "medical treatment"
+              "id": "perjalanan ke sekolah",
+              "en": "commuting to school"
             },
             {
               "id": "diagnosis",
               "en": "diagnosis"
             },
             {
-              "id": "pemulihan",
-              "en": "recovery"
+              "id": "keran air",
+              "en": "tap"
             }
           ],
           "answer": 0,
-          "key": "three-209-l03"
+          "key": "three-217-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["takoyaki", "dou"],
+          "trains": "nanka",
+          "meaning": {
+            "id": "Gimana kalau takoyaki?",
+            "en": "How about takoyaki or something?"
+          },
+          "tokens": ["たこやき", "なんか", "どう", "ですか"],
+          "distractors": ["ストレス"],
+          "key": "three-216-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["jogingu"],
+          "meaning": {
+            "id": "jogging",
+            "en": "jogging"
+          },
+          "choices": ["ジョギング", "しんだん", "かいふく"],
+          "answer": 0,
+          "key": "three-255-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kanjousen"],
+          "jp": "かんじょうせん",
+          "choices": [
+            {
+              "id": "jalur lingkar",
+              "en": "loop line"
+            },
+            {
+              "id": "diagnosis",
+              "en": "diagnosis"
+            },
+            {
+              "id": "stres",
+              "en": "stress"
+            }
+          ],
+          "answer": 0,
+          "key": "three-272-l03"
         },
         {
           "kind": "drill",
@@ -1711,76 +1809,19 @@
             }
           ],
           "answer": 0,
-          "key": "three-218-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["takoyaki", "dou"],
-          "trains": "nanka",
-          "meaning": {
-            "id": "Gimana kalau takoyaki?",
-            "en": "How about takoyaki or something?"
-          },
-          "tokens": ["たこやき", "なんか", "どう", "ですか"],
-          "distractors": ["ストレス"],
-          "key": "three-216-l06"
+          "key": "three-274-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kanjousen"],
+          "words": ["kaisoku"],
           "meaning": {
-            "id": "jalur lingkar",
-            "en": "loop line"
+            "id": "kereta rapid",
+            "en": "rapid train"
           },
-          "choices": ["かんじょうせん", "しんだん", "ストレス"],
+          "choices": ["かいそく", "しんだん", "水道"],
           "answer": 0,
-          "key": "three-249-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tsuukin"],
-          "jp": "通勤",
-          "choices": [
-            {
-              "id": "perjalanan pulang pergi kerja",
-              "en": "commuting to work"
-            },
-            {
-              "id": "diagnosis",
-              "en": "diagnosis"
-            },
-            {
-              "id": "pencegahan",
-              "en": "prevention"
-            }
-          ],
-          "answer": 0,
-          "key": "three-268-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tsuugaku"],
-          "jp": "通学",
-          "choices": [
-            {
-              "id": "perjalanan ke sekolah",
-              "en": "commuting to school"
-            },
-            {
-              "id": "diagnosis",
-              "en": "diagnosis"
-            },
-            {
-              "id": "keran air",
-              "en": "tap"
-            }
-          ],
-          "answer": 0,
-          "key": "three-270-l03"
+          "key": "three-257-l04"
         },
         {
           "kind": "drill",
@@ -1793,19 +1834,16 @@
           },
           "tokens": ["おみやげ", "に", "おかし", "なんか", "どう", "ですか"],
           "distractors": ["運動"],
-          "key": "three-236-l06"
+          "key": "three-242-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["jogingu"],
-          "meaning": {
-            "id": "jogging",
-            "en": "jogging"
-          },
-          "choices": ["ジョギング", "しんだん", "かいふく"],
+          "type": "L02",
+          "words": ["nete"],
+          "jp": "寝て",
+          "choices": ["寝て", "寒くて", "食べたくて"],
           "answer": 0,
-          "key": "three-251-l04"
+          "key": "three-275-l02j"
         },
         {
           "kind": "drill",
@@ -1818,16 +1856,29 @@
           },
           "tokens": ["しめきり", "は", "いつ", "だっけ"],
           "distractors": ["ゲーム"],
-          "key": "three-237-l06"
+          "key": "three-243-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["nete"],
-          "jp": "寝て",
-          "choices": ["寝て", "寒くて", "食べたくて"],
+          "type": "L03",
+          "words": ["jogingu"],
+          "jp": "ジョギング",
+          "choices": [
+            {
+              "id": "jogging",
+              "en": "jogging"
+            },
+            {
+              "id": "diagnosis",
+              "en": "diagnosis"
+            },
+            {
+              "id": "pemulihan",
+              "en": "recovery"
+            }
+          ],
           "answer": 0,
-          "key": "three-269-l02j"
+          "key": "three-276-l03"
         },
         {
           "kind": "drill",
@@ -1840,19 +1891,19 @@
           },
           "tokens": ["ケーキ", "なんか", "食べない", "よ"],
           "distractors": ["ゲーム"],
-          "key": "three-238-l06"
+          "key": "three-244-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kaisoku"],
+          "words": ["mizuyari"],
           "meaning": {
-            "id": "kereta rapid",
-            "en": "rapid train"
+            "id": "menyiram tanaman",
+            "en": "watering plants"
           },
-          "choices": ["かいそく", "しんだん", "水道"],
+          "choices": ["水やり", "しんだん", "ストレス"],
           "answer": 0,
-          "key": "three-253-l04"
+          "key": "three-259-l04"
         },
         {
           "kind": "drill",
@@ -1865,11 +1916,11 @@
           },
           "tokens": ["ブランド", "の", "かばん", "が", "好き", "なわけではありません"],
           "distractors": ["スマホ"],
-          "key": "three-239-l06"
+          "key": "three-245-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["tsuukin"],
           "jp": "通勤",
           "choices": [
@@ -1887,7 +1938,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-266-l03"
+          "key": "three-278-l02"
         },
         {
           "kind": "drill",
@@ -1900,7 +1951,7 @@
           },
           "tokens": ["安い", "店", "の", "品質", "が", "悪い", "わけではありません"],
           "distractors": ["スマホ"],
-          "key": "three-277-l06"
+          "key": "three-286-l06"
         },
         {
           "kind": "drill",
@@ -1913,7 +1964,7 @@
           },
           "tokens": ["この", "時計", "が", "本物", "のわけがありません"],
           "distractors": ["運動"],
-          "key": "three-278-l06"
+          "key": "three-287-l06"
         },
         {
           "kind": "drill",
@@ -1926,19 +1977,7 @@
           },
           "tokens": ["しょうてんがい", "の", "店員", "が", "知らない", "わけがありません"],
           "distractors": ["スマホ"],
-          "key": "three-279-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["mizuyari"],
-          "meaning": {
-            "id": "menyiram tanaman",
-            "en": "watering plants"
-          },
-          "choices": ["水やり", "しんだん", "ストレス"],
-          "answer": 0,
-          "key": "three-291-l04"
+          "key": "three-288-l06"
         },
         {
           "kind": "drill",
@@ -1959,29 +1998,7 @@
             "なわけではありません"
           ],
           "distractors": ["スマホ"],
-          "key": "three-280-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tsuugaku"],
-          "jp": "通学",
-          "choices": [
-            {
-              "id": "perjalanan ke sekolah",
-              "en": "commuting to school"
-            },
-            {
-              "id": "diagnosis",
-              "en": "diagnosis"
-            },
-            {
-              "id": "keran air",
-              "en": "tap"
-            }
-          ],
-          "answer": 0,
-          "key": "three-292-l02"
+          "key": "three-289-l06"
         },
         {
           "kind": "drill",
@@ -1993,29 +2010,7 @@
           },
           "choices": ["ていき", "しんだん", "よぼう"],
           "answer": 0,
-          "key": "three-295-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kanjousen"],
-          "jp": "かんじょうせん",
-          "choices": [
-            {
-              "id": "jalur lingkar",
-              "en": "loop line"
-            },
-            {
-              "id": "diagnosis",
-              "en": "diagnosis"
-            },
-            {
-              "id": "stres",
-              "en": "stress"
-            }
-          ],
-          "answer": 0,
-          "key": "three-296-l02"
+          "key": "three-300-l04"
         }
       ],
       "sessions": [
@@ -2032,16 +2027,16 @@
             }
           ],
           "exercises": [
-            "s3-carrier-向",
             "s3-match-1",
+            "three-209-l03",
             "three-210-l02",
-            "s3-carrier-際",
+            "three-239-l04",
             "s3-write-a",
-            "three-214-l02",
+            "three-213-l03",
             "s3-write-b",
             "three-212-l06",
-            "three-209-l03",
-            "three-218-l02",
+            "three-214-l02",
+            "three-217-l03",
             "three-216-l06"
           ]
         },
@@ -2055,33 +2050,33 @@
             }
           ],
           "exercises": [
-            "s3-carrier-面",
-            "three-249-l04",
-            "three-268-l02",
-            "three-270-l03",
-            "three-236-l06",
-            "three-251-l04",
-            "three-237-l06",
-            "three-269-l02j",
-            "three-238-l06",
-            "three-253-l04",
-            "three-239-l06",
-            "three-266-l03"
+            "three-255-l04",
+            "three-272-l03",
+            "three-274-l02",
+            "three-257-l04",
+            "three-242-l06",
+            "three-275-l02j",
+            "three-243-l06",
+            "three-276-l03",
+            "three-244-l06",
+            "three-259-l04",
+            "three-245-l06",
+            "three-278-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-277-l06",
+            "three-286-l06",
             "s3-carrier-将",
-            "three-278-l06",
-            "s3-carrier-側",
-            "three-279-l06",
-            "three-291-l04",
-            "three-280-l06",
-            "three-292-l02",
-            "three-295-l04",
-            "three-296-l02"
+            "three-287-l06",
+            "s3-carrier-向",
+            "three-288-l06",
+            "s3-carrier-際",
+            "three-289-l06",
+            "s3-carrier-面",
+            "three-300-l04",
+            "s3-carrier-側"
           ]
         }
       ]
@@ -2163,102 +2158,11 @@
           },
           "tokens": ["人気", "の", "店", "が", "静か", "なわけがありません"],
           "distractors": ["寝て"],
-          "key": "four-316-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kanjousen"],
-          "jp": "かんじょうせん",
-          "choices": [
-            {
-              "id": "jalur lingkar",
-              "en": "loop line"
-            },
-            {
-              "id": "diagnosis",
-              "en": "diagnosis"
-            },
-            {
-              "id": "stres",
-              "en": "stress"
-            }
-          ],
-          "answer": 0,
-          "key": "four-317-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["jogingu"],
-          "jp": "ジョギング",
-          "choices": [
-            {
-              "id": "jogging",
-              "en": "jogging"
-            },
-            {
-              "id": "diagnosis",
-              "en": "diagnosis"
-            },
-            {
-              "id": "pemulihan",
-              "en": "recovery"
-            }
-          ],
-          "answer": 0,
-          "key": "four-318-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["koutai"],
-          "meaning": {
-            "id": "pergantian giliran, shift",
-            "en": "shift change, rotation"
-          },
-          "choices": ["こうたい", "しんだん", "かいふく"],
-          "answer": 0,
-          "key": "four-342-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["takoyaki", "tabetakute"],
-          "trains": "te-tamaranai",
-          "meaning": {
-            "id": "Saya pengin banget makan takoyaki.",
-            "en": "I am dying to eat takoyaki."
-          },
-          "tokens": ["たこやき", "が", "食べたくて", "たまりません"],
-          "distractors": ["ゲーム"],
           "key": "four-319-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["jogingu"],
-          "jp": "ジョギング",
-          "choices": [
-            {
-              "id": "jogging",
-              "en": "jogging"
-            },
-            {
-              "id": "diagnosis",
-              "en": "diagnosis"
-            },
-            {
-              "id": "pemulihan",
-              "en": "recovery"
-            }
-          ],
-          "answer": 0,
-          "key": "four-320-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["kaisoku"],
           "jp": "かいそく",
           "choices": [
@@ -2276,48 +2180,58 @@
             }
           ],
           "answer": 0,
+          "key": "four-320-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tsuugaku"],
+          "jp": "通学",
+          "choices": [
+            {
+              "id": "perjalanan ke sekolah",
+              "en": "commuting to school"
+            },
+            {
+              "id": "diagnosis",
+              "en": "diagnosis"
+            },
+            {
+              "id": "keran air",
+              "en": "tap"
+            }
+          ],
+          "answer": 0,
           "key": "four-321-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kenshin"],
+          "words": ["koutai"],
           "meaning": {
-            "id": "pemeriksaan kesehatan",
-            "en": "health checkup"
+            "id": "pergantian giliran, shift",
+            "en": "shift change, rotation"
           },
-          "choices": ["けんしん", "しんだん", "ストレス"],
+          "choices": ["こうたい", "しんだん", "かいふく"],
           "answer": 0,
-          "key": "four-347-l04"
+          "key": "four-345-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["today", "nebiki", "cheap"],
-          "trains": "wake-da",
+          "words": ["takoyaki", "tabetakute"],
+          "trains": "te-tamaranai",
           "meaning": {
-            "id": "Hari ini ada potongan harga, makanya murah.",
-            "en": "There is a discount today, so that is why it is cheap."
+            "id": "Saya pengin banget makan takoyaki.",
+            "en": "I am dying to eat takoyaki."
           },
-          "tokens": ["今日", "は", "ねびき", "だから、", "安い", "わけです"],
-          "distractors": ["スマホ"],
-          "key": "four-348-l06"
+          "tokens": ["たこやき", "が", "食べたくて", "たまりません"],
+          "distractors": ["ゲーム"],
+          "key": "four-322-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["osakajin"],
-          "meaning": {
-            "id": "orang Osaka",
-            "en": "Osaka local"
-          },
-          "choices": ["おおさかじん", "しんだん", "よぼう"],
-          "answer": 0,
-          "key": "four-349-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
+          "type": "L03",
           "words": ["mizuyari"],
           "jp": "水やり",
           "choices": [
@@ -2335,7 +2249,88 @@
             }
           ],
           "answer": 0,
-          "key": "four-367-l02"
+          "key": "four-323-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kanjousen"],
+          "jp": "かんじょうせん",
+          "choices": [
+            {
+              "id": "jalur lingkar",
+              "en": "loop line"
+            },
+            {
+              "id": "diagnosis",
+              "en": "diagnosis"
+            },
+            {
+              "id": "stres",
+              "en": "stress"
+            }
+          ],
+          "answer": 0,
+          "key": "four-324-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kenshin"],
+          "meaning": {
+            "id": "pemeriksaan kesehatan",
+            "en": "health checkup"
+          },
+          "choices": ["けんしん", "しんだん", "ストレス"],
+          "answer": 0,
+          "key": "four-350-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["today", "nebiki", "cheap"],
+          "trains": "wake-da",
+          "meaning": {
+            "id": "Hari ini ada potongan harga, makanya murah.",
+            "en": "There is a discount today, so that is why it is cheap."
+          },
+          "tokens": ["今日", "は", "ねびき", "だから、", "安い", "わけです"],
+          "distractors": ["スマホ"],
+          "key": "four-351-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["osakajin"],
+          "meaning": {
+            "id": "orang Osaka",
+            "en": "Osaka local"
+          },
+          "choices": ["おおさかじん", "しんだん", "よぼう"],
+          "answer": 0,
+          "key": "four-352-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["jogingu"],
+          "jp": "ジョギング",
+          "choices": [
+            {
+              "id": "jogging",
+              "en": "jogging"
+            },
+            {
+              "id": "diagnosis",
+              "en": "diagnosis"
+            },
+            {
+              "id": "pemulihan",
+              "en": "recovery"
+            }
+          ],
+          "answer": 0,
+          "key": "four-370-l02"
         },
         {
           "kind": "drill",
@@ -2348,7 +2343,7 @@
           },
           "tokens": ["かぞく", "に", "会いたくて", "たまりません"],
           "distractors": ["寝て"],
-          "key": "four-350-l06"
+          "key": "four-353-l06"
         },
         {
           "kind": "drill",
@@ -2360,7 +2355,7 @@
           },
           "choices": ["せいかく", "しんだん", "ちりょう"],
           "answer": 0,
-          "key": "four-351-l04"
+          "key": "four-354-l04"
         },
         {
           "kind": "drill",
@@ -2369,7 +2364,7 @@
           "jp": "ゲーム",
           "choices": ["ゲーム", "しんだん", "かいふく"],
           "answer": 0,
-          "key": "four-368-l02j"
+          "key": "four-371-l02j"
         },
         {
           "kind": "drill",
@@ -2382,8 +2377,7 @@
           },
           "tokens": ["人気", "だから、", "朝", "に", "売り切れ", "に", "なる", "わけです"],
           "distractors": ["ストレス"],
-          "alternatives": [["人気", "だから、", "売り切れ", "に", "朝", "に", "なる", "わけです"]],
-          "key": "four-352-l06"
+          "key": "four-355-l06"
         },
         {
           "kind": "drill",
@@ -2395,7 +2389,7 @@
           },
           "choices": ["たいしょく", "しんだん", "ストレス"],
           "answer": 0,
-          "key": "four-353-l04"
+          "key": "four-356-l04"
         }
       ],
       "sessions": [
@@ -2404,16 +2398,16 @@
           "exercises": [
             "s4-write-a",
             "s4-match-1",
-            "four-316-l06",
-            "four-317-l03",
-            "four-318-l02",
-            "four-342-l04",
-            "s4-write-a2",
             "four-319-l06",
             "four-320-l03",
-            "s4-write-b2",
             "four-321-l02",
-            "four-347-l04"
+            "four-345-l04",
+            "s4-write-a2",
+            "four-322-l06",
+            "four-323-l03",
+            "s4-write-b2",
+            "four-324-l02",
+            "four-350-l04"
           ]
         },
         {
@@ -2421,14 +2415,14 @@
           "exercises": [
             "s4-write-b",
             "s4-match-2",
-            "four-348-l06",
-            "four-349-l04",
-            "four-367-l02",
-            "four-350-l06",
-            "four-351-l04",
-            "four-368-l02j",
-            "four-352-l06",
-            "four-353-l04"
+            "four-351-l06",
+            "four-352-l04",
+            "four-370-l02",
+            "four-353-l06",
+            "four-354-l04",
+            "four-371-l02j",
+            "four-355-l06",
+            "four-356-l04"
           ]
         }
       ]
@@ -2490,45 +2484,11 @@
           },
           "tokens": ["たこやき", "は", "食べれば", "食べる", "ほど", "おいしい", "です"],
           "distractors": ["寝て"],
-          "key": "palm-380-l06"
+          "key": "palm-383-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kaisoku"],
-          "jp": "かいそく",
-          "choices": [
-            {
-              "id": "kereta rapid",
-              "en": "rapid train"
-            },
-            {
-              "id": "diagnosis",
-              "en": "diagnosis"
-            },
-            {
-              "id": "keran air",
-              "en": "tap"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-386-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tokuni"],
-          "meaning": {
-            "id": "terutama, khususnya",
-            "en": "especially, particularly"
-          },
-          "choices": ["とくに", "しんだん", "ストレス"],
-          "answer": 0,
-          "key": "palm-387-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["teiki"],
           "jp": "ていき",
           "choices": [
@@ -2546,7 +2506,41 @@
             }
           ],
           "answer": 0,
-          "key": "palm-388-l02"
+          "key": "palm-389-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tokuni"],
+          "meaning": {
+            "id": "terutama, khususnya",
+            "en": "especially, particularly"
+          },
+          "choices": ["とくに", "しんだん", "ストレス"],
+          "answer": 0,
+          "key": "palm-390-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kaisoku"],
+          "jp": "かいそく",
+          "choices": [
+            {
+              "id": "kereta rapid",
+              "en": "rapid train"
+            },
+            {
+              "id": "diagnosis",
+              "en": "diagnosis"
+            },
+            {
+              "id": "keran air",
+              "en": "tap"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-391-l02"
         },
         {
           "kind": "drill",
@@ -2559,7 +2553,7 @@
           },
           "tokens": ["おおさか", "の", "町", "は", "見れば", "見る", "ほど", "面白い", "です"],
           "distractors": ["ストレス"],
-          "key": "palm-381-l06"
+          "key": "palm-384-l06"
         },
         {
           "kind": "drill",
@@ -2568,29 +2562,29 @@
           "jp": "スマホ",
           "choices": ["スマホ", "しんだん", "ちりょう"],
           "answer": 0,
-          "key": "palm-389-l02j"
+          "key": "palm-392-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["mizuyari"],
-          "jp": "水やり",
+          "words": ["koutai"],
+          "jp": "こうたい",
           "choices": [
             {
-              "id": "menyiram tanaman",
-              "en": "watering plants"
+              "id": "pergantian giliran, shift",
+              "en": "shift change, rotation"
             },
             {
               "id": "diagnosis",
               "en": "diagnosis"
             },
             {
-              "id": "stres",
-              "en": "stress"
+              "id": "pemulihan",
+              "en": "recovery"
             }
           ],
           "answer": 0,
-          "key": "palm-390-l03"
+          "key": "palm-393-l03"
         },
         {
           "kind": "drill",
@@ -2602,7 +2596,7 @@
           },
           "choices": ["じっさい", "しんだん", "水道"],
           "answer": 0,
-          "key": "palm-391-l04"
+          "key": "palm-394-l04"
         },
         {
           "kind": "drill",
@@ -2615,7 +2609,7 @@
           },
           "tokens": ["とうきょう", "の", "うどん", "は", "おおさか", "ほど", "おいしくないです"],
           "distractors": ["遊んで"],
-          "key": "palm-382-l06"
+          "key": "palm-385-l06"
         }
       ],
       "sessions": [
@@ -2623,17 +2617,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-380-l06",
-            "palm-386-l03",
-            "palm-387-l04",
-            "palm-388-l02",
+            "palm-383-l06",
+            "palm-389-l03",
+            "palm-390-l04",
+            "palm-391-l02",
             "palm-write-b",
-            "palm-381-l06",
-            "palm-389-l02j",
-            "palm-390-l03",
+            "palm-384-l06",
+            "palm-392-l02j",
+            "palm-393-l03",
             "palm-write-b2",
-            "palm-391-l04",
-            "palm-382-l06"
+            "palm-394-l04",
+            "palm-385-l06"
           ]
         }
       ]
@@ -2726,29 +2720,29 @@
           },
           "choices": ["みどうすじ", "しんだん", "ストレス"],
           "answer": 0,
-          "key": "review-417-l04"
+          "key": "review-420-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["koutai"],
-          "jp": "こうたい",
+          "words": ["mizuyari"],
+          "jp": "水やり",
           "choices": [
             {
-              "id": "pergantian giliran, shift",
-              "en": "shift change, rotation"
+              "id": "menyiram tanaman",
+              "en": "watering plants"
             },
             {
               "id": "diagnosis",
               "en": "diagnosis"
             },
             {
-              "id": "pemulihan",
-              "en": "recovery"
+              "id": "stres",
+              "en": "stress"
             }
           ],
           "answer": 0,
-          "key": "review-419-l02"
+          "key": "review-422-l02"
         },
         {
           "kind": "drill",
@@ -2761,7 +2755,7 @@
           },
           "tokens": ["かんさい", "の", "だし", "は", "かんとう", "ほど", "こくないです"],
           "distractors": ["ストレス"],
-          "key": "review-424-l06"
+          "key": "review-427-l06"
         },
         {
           "kind": "drill",
@@ -2773,29 +2767,29 @@
           },
           "choices": ["しゅっちょう", "しんだん", "ストレス"],
           "answer": 0,
-          "key": "review-421-l04"
+          "key": "review-424-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kenshin"],
-          "jp": "けんしん",
+          "words": ["teiki"],
+          "jp": "ていき",
           "choices": [
             {
-              "id": "pemeriksaan kesehatan",
-              "en": "health checkup"
+              "id": "tiket langganan berkala",
+              "en": "commuter pass"
             },
             {
               "id": "diagnosis",
               "en": "diagnosis"
             },
             {
-              "id": "stres",
-              "en": "stress"
+              "id": "pencegahan",
+              "en": "prevention"
             }
           ],
           "answer": 0,
-          "key": "review-423-l02"
+          "key": "review-426-l02"
         },
         {
           "kind": "drill",
@@ -2808,7 +2802,7 @@
           },
           "tokens": ["日本語", "は", "勉強すれば", "勉強する", "ほど", "楽しい", "です"],
           "distractors": ["遊んで"],
-          "key": "review-428-l06"
+          "key": "review-431-l06"
         }
       ],
       "sessions": [
@@ -2817,18 +2811,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-417-l04",
-            "review-419-l02",
-            "review-424-l06",
+            "review-420-l04",
+            "review-422-l02",
+            "review-427-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-421-l04",
-            "review-423-l02",
+            "review-424-l04",
+            "review-426-l02",
             "rev-write-a2",
             "rev-match-3",
             "rev-write-b2",
             "rev-match-4",
-            "review-428-l06"
+            "review-431-l06"
           ]
         }
       ]

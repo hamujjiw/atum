@@ -613,6 +613,36 @@ def write(root):
     kanji_order += [k for k, i in core.ITEMS.items() if i['type'] == 'kanji' and k not in kanji_order]
     items = (core.KANA_ITEMS + [i for i in core.ITEMS.values() if i['type'] != 'kanji']
              + [core.ITEMS[k] for k in kanji_order])
+    # Perbaikan butir: pisahkan ejaan homograf おきます (起きます vs 置きます), kana murni pada audioText pattern:ichiban,
+    # dan pisahkan kunci arti kanji N3 yang bentrok dengan arti umum di kamus en.json.
+    for item in items:
+        if item['id'] == 'vocab:okimasu-put' and item.get('jp') == 'おきます':
+            item['jp'] = '置きます'
+        elif item['id'] == 'pattern:ichiban' and item.get('audioText') == 'くだもので何がいちばんすきですか':
+            item['audioText'] = 'くだものでなにがいちばんすきですか'
+        elif item['id'] == 'kanji:深':
+            item['meaning'] = 'dalam (kedalaman)'
+            if item.get('carrier'):
+                item['carrier'] = {**item['carrier'], 'meaning': 'dalam (kedalaman)'}
+            if item.get('words'):
+                item['words'] = [{**w, 'meaning': 'dalam (kedalaman)'} if w.get('jp') == '深い' else w
+                                 for w in item['words']]
+        elif item['id'] == 'kanji:娘':
+            item['meaning'] = 'anak perempuan (putri)'
+            if item.get('carrier'):
+                item['carrier'] = {**item['carrier'], 'meaning': 'anak perempuan (putri)'}
+            if item.get('words'):
+                item['words'] = [{**w, 'meaning': 'anak perempuan (putri)'} if w.get('jp') == '娘' else w
+                                 for w in item['words']]
+        elif item['id'] == 'kanji:庭':
+            item['meaning'] = 'halaman'
+            if item.get('carrier'):
+                item['carrier'] = {**item['carrier'], 'meaning': 'halaman'}
+            if item.get('words'):
+                item['words'] = [{**w, 'meaning': 'halaman'} if w.get('jp') == '庭' else w
+                                 for w in item['words']]
+        elif item['id'] == 'kanji:輸' and item.get('meaning') == 'mengangkut':
+            item['meaning'] = 'mengangkut (transportasi)'
     dump(f'{root}/items.json', items)
     dump(f'{root}/kana-stage.json', WORD_BANKS)
     dump(f'{root}/kana-loanwords.json', {'maxMora': MAX_MORA, 'words': FAMILIAR_LOANWORDS})
@@ -662,7 +692,10 @@ def write(root):
         if spelling in read_words or spelling in ejaan.DEFAULT_READING or not any('\u4e00' <= c <= '\u9fff' for c in spelling):
             continue
         kana, entry = next(iter(readings.items()))
-        gloss = {'jp': spelling, 'kana': kana, 'romaji': core.romaji_of(kana), 'meaning': entry['meaning']['id']}
+        gloss = {'jp': spelling, 'kana': kana, 'romaji': core.romaji_of(kana.rstrip('、。？！')),
+                 'meaning': entry['meaning']['id']}
+        if entry['meaning'].get('en'):
+            core.EN.setdefault(entry['meaning']['id'], entry['meaning']['en'])
         if len(spelling) > 1:
             gloss['form'] = True
         glossary.append(gloss)
@@ -674,6 +707,66 @@ def write(root):
             if jp not in shown and not ejaan.DEFAULT_READING.get(jp):
                 glossary.append(kamus.gloss[jp])
                 shown.add(jp)
+    # Bacaan tak beraturan penting untuk furigana dan kanaOf (四月/七月/九月/今夜/今朝).
+    _EXTRA_GLOSS = [
+        ('四月', 'しがつ', 'shigatsu', 'April', 'April'),
+        ('七月', 'しちがつ', 'shichigatsu', 'Juli', 'July'),
+        ('九月', 'くがつ', 'kugatsu', 'September', 'September'),
+        ('今夜', 'こんや', "kon'ya", 'malam ini', 'tonight'),
+        ('今朝', 'けさ', 'kesa', 'tadi pagi', 'this morning'),
+    ]
+    existing_jp = {g.get('jp') for g in glossary}
+    for jp, kana, romaji, mid, men in _EXTRA_GLOSS:
+        if jp not in existing_jp:
+            glossary.append({'jp': jp, 'kana': kana, 'romaji': romaji, 'meaning': mid})
+            existing_jp.add(jp)
+        core.EN.setdefault(mid, men)
+    _GLOSS_MEANING_FIX = {
+        '深い': 'dalam (kedalaman)',
+        '娘': 'anak perempuan (putri)',
+        'お持ちしましょうか': 'bagaimana kalau saya membawakan?',
+        '手伝わせました': 'menyuruh membantu (lampau)',
+        '上手に': 'dengan mahir',
+        '森': 'hutan',
+    }
+    _ROMAJI_FIX = {
+        '時は': 'tokiwa',
+        'いじょうは': 'ijōwa',
+        'というのは': 'toiunowa',
+        'とは': 'towa',
+        'わけにはいきません': 'wakeniwaikimasen',
+        'どこへ': 'dokoe',
+        'ところへ': 'tokoroe',
+        'お送りします': 'ookurishimasu',
+        'ならでは': 'naradewa',
+        'ならではの': 'naradewano',
+        'をぬきにしては': 'onukinishitewa',
+        'かぎりでは': 'kagiridewa',
+        'にかけては': 'nikaketewa',
+        'うえは': 'uewa',
+        'としては': 'toshitewa',
+        'のうえでは': 'nouedewa',
+        'ということは': 'toiukotowa',
+        'というものは': 'toiumonowa',
+        'となっては': 'tonattewa',
+        'にいたっては': 'niitattewa',
+        'ぬきでは': 'nukidewa',
+        'ようでは': 'yōdewa',
+        'てからではおそいです': 'tekaradewaosoidesu',
+        'おどろかせずにはおきません': 'odorokasezuniwaokimasen',
+        'ことにはなりません': 'kotoniwanarimasen',
+        'とはいえ': 'towaie',
+        'にはおよばない': 'niwaoyobanai',
+        'にはおよびません': 'niwaoyobimasen',
+    }
+    for g in glossary:
+        jp = g.get('jp')
+        if jp in _GLOSS_MEANING_FIX:
+            g['meaning'] = _GLOSS_MEANING_FIX[jp]
+        if jp in _ROMAJI_FIX:
+            g['romaji'] = _ROMAJI_FIX[jp]
+        elif g.get('romaji', '').endswith('、'):
+            g['romaji'] = g['romaji'].rstrip('、')
     # Saring ulang entri hiragana murni yang bacaannya berbeda dari tulisannya (mis. し -> よん dari kamus.gloss).
     glossary = [
         g for g in glossary
@@ -792,6 +885,112 @@ def write(root):
     # Surat dari kucing teman (Tegami), satu per tahap pemicu.
     dump(f'{root}/letters.json', letters_data)
 
+    # Koreksi terjemahan Inggris untuk kebocoran KANJIDIC2, tabrakan arti, kala latsol, dan tanda baca.
+    core.EN.update({
+        'dalam (kedalaman)': 'deep',
+        'anak perempuan (putri)': 'daughter',
+        'mengangkut (transportasi)': 'transport',
+        'bagaimana kalau saya membawakan?': 'shall I carry it for you?',
+        'menyuruh membantu (lampau)': 'made (someone) help',
+        'dengan mahir': 'skillfully, well',
+        'ibu kota': 'capital',
+        'menumpuk': 'pile up, accumulate',
+        'melewati; mengelola': 'pass through; manage',
+        'semangat; teliti': 'spirit; refined, detailed',
+        'matahari': 'sun, sunshine',
+        'gerbang': 'gate',
+        'leher': 'neck',
+        'harapan': 'hope, expectation',
+        'tidur; mengantuk': 'sleep; sleepy',
+        'tali; awal': 'cord; together, beginning',
+        'ingin': 'want, desire',
+        'mengalir; arus': 'flow; current',
+        'mengubah; lagi': 'renew, change; again',
+        'sisa; lebih': 'remainder; surplus',
+        'ada; berada': 'exist, be located',
+        'selesai; ekonomi': 'finish, settle; economy',
+        'hormat (awalan)': 'honorific (prefix)',
+        'waspada; polisi': 'guard, warn; police',
+        'sembuh; memerintah': 'heal, cure; govern',
+        'membagi; mengantar': 'distribute; deliver',
+        'beras': 'rice',
+        'kebetulan': 'by chance, coincidence',
+        'kedua; dua-duanya': 'both',
+        'Tiongkok (Han)': 'China (Han)',
+        'damai; Jepang': 'harmony, peace; Japanese',
+        'Inggris; unggul': 'English; outstanding',
+        'kuil Buddha': 'Buddhist temple',
+        'memberi': 'give',
+        'meninggal': 'pass away, die',
+        'mirip': 'resemble, be similar',
+        'malu': 'embarrassed, shy',
+        'daun': 'leaf',
+        'gigi': 'tooth',
+        'burung': 'bird',
+        'dia (laki-laki)': 'he, him',
+        'raja': 'king',
+        'setuju': 'agree, approve',
+        'sama': 'same',
+        'sedih': 'sad',
+        'miskin': 'poor',
+        'menang': 'win',
+        'menjawab': 'answer, reply',
+        'membesarkan': 'raise, bring up',
+        'musim': 'season',
+        'cangkir; gelas': 'cup, glass',
+        'Ramennya enak.': 'The ramen is delicious.',
+        'Ya, saya makan.': 'Yes, I eat it.',
+        'Teh saja.': 'Just tea.',
+        'Tidak, tidak bisa.': "No, I can't.",
+        'Iya, senggang.': "Yeah, I'm free.",
+        'Barang ini besar, ya.': "This bag is big, isn't it?",
+        'Kue ini besar, ya.': "This cake is big, isn't it?",
+        'Festivalnya ramai, ya.': "The festival is lively, isn't it?",
+        'Stasiunnya besar, ya.': "It's a big station, isn't it?",
+        'memang, ternyata; nggak jadi': 'as expected, after all; never mind',
+        'okonomiyaki Hiroshima enak ya': "Hiroshima okonomiyaki is delicious, isn't it",
+        'Petugas menulis "15.00" di kertas. Temanmu bertanya:':
+            'The clerk writes "15:00" on paper. Your friend asks:',
+        'Tiket yang belum dibeli': 'Tickets not yet bought',
+        'つかわないで ditulis 使わないで, artinya “jangan memakai”.':
+            'つかわないで is written 使わないで and means “don’t use”.',
+        '使わないで dibaca つかわないで, artinya “jangan memakai”.':
+            '使わないで is read つかわないで and means “don’t use”.',
+        'Pakai 〜ことに di awal kalimat untuk perasaanmu tentang hal yang akan diceritakan. '
+        'Artinya: Yang bikin kaget, ada maiko di ruang tatami tamu.':
+            'Use 〜ことに at the start of a sentence for how you feel about what follows. '
+            'It means: To my surprise, there was a maiko in the tatami room.',
+        'Penontonnya banyak sekali, jalan pun tidak bisa.':
+            'There are so many spectators that I cannot even walk.',
+        'Justru di hari saya buru-buru, keretanya terlambat.':
+            "Of all days, the train was late when I was in a hurry.",
+        'Pakai Nをけいきに untuk menjadikan suatu kejadian sebagai titik balik perubahan besar. '
+        'Artinya: Berawal dari perdagangan, Yokohama berubah besar.':
+            'Use Nをけいきに when an event serves as a turning point for a major change. '
+            'It means: With trade as a catalyst, Yokohama changed greatly.',
+        'Dilihat dari orang asing, undang-undang Jepang itu menarik.':
+            "From a foreigner's view, Japanese law is interesting.",
+        'Pakai Nからみれば untuk menilai suatu hal bila dilihat dari sudut pandang N. '
+        'Artinya: Dilihat dari orang asing, undang-undang Jepang itu menarik.':
+            "Use Nからみれば to evaluate something when viewed from N's perspective. "
+            "It means: From a foreigner's view, Japanese law is interesting.",
+        'Pakai Nしだいで untuk bilang hasil akhirnya bergantung sepenuhnya pada faktor N. '
+        'Artinya: Tergantung usaha semua orang, lingkungan bisa jadi bersih.':
+            'Use Nしだいで to say the final outcome depends entirely on factor N. '
+            "It means: Depending on everyone's effort, the environment gets clean.",
+        'Pakai Nにしたら untuk membayangkan perasaan atau pandangan jika berada di posisi orang N. '
+        'Artinya: Bagi orang tua, pilihan anak selalu jadi bahan khawatir.':
+            "Use Nにしたら to imagine how something feels from person N's point of view. "
+            "It means: From parents' view, a child's choice is a real worry.",
+        'Pakai Nにたる / V(kamus)にたる untuk memuji sesuatu yang sungguh layak mendapat penilaian N. '
+        'Artinya: Cerita sang maestro berisi hal yang layak didengar.':
+            'Use Nにたる / dict Vにたる to praise something as genuinely worthy of N. '
+            "It means: The master artisan's story is well worth hearing.",
+        'Pakai Vにはおよばない untuk "tidak perlu sampai V", atau Nにはおよばない untuk "tak sebanding dengan N". '
+        'Artinya: Rancangan saya masih tak sebanding dengan teknik maestro.':
+            'Use Vにはおよばない for "no need to go so far as V", or Nにはおよばない for "no match for N". '
+            "It means: My design is no match for the master craftsman's skill.",
+    })
     # Kamus Inggris: terjemahan dari spesifikasi, lalu kamus lama untuk teks yang sama.
     generated = f'{root}/i18n/.generated-en.json'
     dump(generated, core.EN)

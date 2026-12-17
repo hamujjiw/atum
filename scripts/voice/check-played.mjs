@@ -16,6 +16,7 @@ const { pawCourseFull } = await server.ssrLoadModule('/src/domain/pawCourseFull.
 const { pawExams } = await server.ssrLoadModule('/src/screens/lesson/pawExam.ts')
 const { coursePawQuestions } = await server.ssrLoadModule('/src/screens/lesson/pawQuestions.ts')
 const { speaksChoices } = await server.ssrLoadModule('/src/domain/exerciseAudio.ts')
+const { isOneMora, isSilent, moraLetter } = await server.ssrLoadModule('/src/domain/voice.ts')
 await server.close()
 
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
@@ -67,6 +68,17 @@ for (const chat of read('content/chats.json').chats)
   }
 for (const item of read('content/items.json'))
   if (item.type === 'kanji') add('papan kanji', item.words?.[0]?.kana ?? item.audioText, item.id)
+for (const entry of read('src/domain/bukuPawManifest.json')) {
+  for (const word of entry.vocab ?? []) {
+    const speaker =
+      word.kanji && isOneMora(word.jp) && moraLetter(word.jp, true) !== word.jp ? 'kana' : undefined
+    if (!speaker && isSilent(word.jp)) continue
+    add('buku paw kata', word.jp, entry.pawId, speaker)
+  }
+  for (const pattern of entry.patterns ?? [])
+    for (const example of pattern.examples ?? []) add('buku paw contoh', example.jp, entry.pawId)
+  for (const line of entry.dialog?.lines ?? []) add('buku paw dialog', line.jp, entry.pawId)
+}
 
 const clips = read('src/assets/voice/index.json').clips
 // texts.json hanya ada setelah npm run voice (tidak ikut git), jadi bagian ini dilewati di CI.

@@ -524,7 +524,6 @@
           },
           "tokens": ["駅", "から", "近い", "しんきょ", "に", "住む", "ことにしました"],
           "distractors": ["調べます"],
-          "alternatives": [["近い", "しんきょ", "に", "駅", "から", "住む", "ことにしました"]],
           "key": "one-35-l06"
         },
         {
@@ -1597,7 +1596,7 @@
           "kind": "carrier",
           "target": "house",
           "chars": ["家"],
-          "choices": ["house", "live-v", "room"]
+          "choices": ["house", "room", "live-v"]
         },
         {
           "key": "s3-carrier-部",
@@ -2340,15 +2339,26 @@
           "lines": [
             {
               "pattern": "koto-ni-suru",
-              "words": ["kobe", "live-v", "kotonishimashita"],
-              "jp": "神戸に住むことにしました",
+              "words": ["apartment", "borrow-v", "kotonishimashita"],
+              "jp": "アパートを借りることにしました",
               "meaning": {
-                "id": "Saya memutuskan untuk tinggal di Kobe.",
-                "en": "I decided to live in Kobe."
+                "id": "Saya memutuskan menyewa apartemen.",
+                "en": "I decided to rent an apartment."
               }
             }
           ],
           "choices": [
+            [
+              {
+                "pattern": "koto-ni-suru",
+                "words": ["apartment", "borrow-v", "kotonishimashita"],
+                "jp": "アパートを借りることにしました",
+                "meaning": {
+                  "id": "Saya memutuskan menyewa apartemen.",
+                  "en": "I decided to rent an apartment."
+                }
+              }
+            ],
             [
               {
                 "pattern": "koto-ni-suru",
@@ -2363,22 +2373,11 @@
             [
               {
                 "pattern": "koto-ni-suru",
-                "words": ["friend", "kobe", "town", "walk-v", "kotonishimashita"],
-                "jp": "友だちと神戸の町を歩くことにしました",
+                "words": ["fudousanya", "apartment", "borrow-v", "kotonishimashita"],
+                "jp": "ふどうさんやでアパートを借りることにしました",
                 "meaning": {
-                  "id": "Saya putuskan jalan-jalan di Kobe bersama teman.",
-                  "en": "I decided to walk around Kobe with a friend."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "koto-ni-suru",
-                "words": ["apartment", "borrow-v", "kotonishimashita"],
-                "jp": "アパートを借りることにしました",
-                "meaning": {
-                  "id": "Saya memutuskan menyewa apartemen.",
-                  "en": "I decided to rent an apartment."
+                  "id": "Saya putuskan sewa apartemen lewat agen.",
+                  "en": "I decided to rent an apartment through a real estate agent."
                 }
               }
             ]
@@ -2430,50 +2429,6 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["wakareru-v"],
-          "jp": "別れる",
-          "choices": [
-            {
-              "id": "berpisah",
-              "en": "to part, to say farewell"
-            },
-            {
-              "id": "mengantar keberangkatan",
-              "en": "to see someone off"
-            },
-            {
-              "id": "makan, minum (hormat)",
-              "en": "to eat, to drink (honorific)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-349-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["osewaninarimashita"],
-          "jp": "お世話になりました",
-          "choices": [
-            {
-              "id": "terima kasih atas bantuan Anda selama ini",
-              "en": "thank you for everything you have done for me"
-            },
-            {
-              "id": "hidup sendiri",
-              "en": "living alone"
-            },
-            {
-              "id": "uang sewa rumah",
-              "en": "rent"
-            }
-          ],
-          "answer": 0,
-          "key": "four-353-l03"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
           "words": ["hajimatta"],
           "jp": "始まった",
@@ -2505,6 +2460,19 @@
           },
           "tokens": ["お客様", "の", "荷物", "を", "お持ちします"],
           "distractors": ["てんきん"],
+          "key": "four-352-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kochira", "room", "goannaishimasu"],
+          "trains": "o-shimasu",
+          "meaning": {
+            "id": "Biar saya pandu Anda ke kamar sebelah sini.",
+            "en": "Let me show you to the room this way."
+          },
+          "tokens": ["こちら", "の", "部屋", "へ", "ご案内します"],
+          "distractors": ["しんきょ"],
           "key": "four-364-l06"
         },
         {
@@ -2527,20 +2495,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ogenkide"],
-          "jp": "お元気で",
+          "words": ["wakareru-v"],
+          "jp": "別れる",
           "choices": [
             {
-              "id": "jaga kesehatan, semoga sehat selalu",
-              "en": "take care, stay well"
+              "id": "berpisah",
+              "en": "to part, to say farewell"
             },
             {
-              "id": "hidup sendiri",
-              "en": "living alone"
+              "id": "mengantar keberangkatan",
+              "en": "to see someone off"
             },
             {
-              "id": "uang jaminan sewa",
-              "en": "security deposit"
+              "id": "makan, minum (hormat)",
+              "en": "to eat, to drink (honorific)"
             }
           ],
           "answer": 0,
@@ -2571,14 +2539,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kochira", "room", "goannaishimasu"],
+          "words": ["email", "renrakusaki", "ookurishimasu"],
           "trains": "o-shimasu",
           "meaning": {
-            "id": "Biar saya pandu Anda ke kamar sebelah sini.",
-            "en": "Let me show you to the room this way."
+            "id": "Saya akan mengirimkan info kontak lewat email.",
+            "en": "I will send the contact details by email."
           },
-          "tokens": ["こちら", "の", "部屋", "へ", "ご案内します"],
-          "distractors": ["しんきょ"],
+          "tokens": ["メール", "で", "れんらくさき", "を", "お送りします"],
+          "distractors": ["しききん"],
+          "alternatives": [["れんらくさき", "を", "メール", "で", "お送りします"]],
           "key": "four-366-l06"
         },
         {
@@ -2605,20 +2574,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["mataaimashou"],
-          "jp": "また会いましょう",
+          "words": ["osewaninarimashita"],
+          "jp": "お世話になりました",
           "choices": [
             {
-              "id": "sampai jumpa lagi",
-              "en": "let us meet again"
+              "id": "terima kasih atas bantuan Anda selama ini",
+              "en": "thank you for everything you have done for me"
             },
             {
               "id": "hidup sendiri",
               "en": "living alone"
             },
             {
-              "id": "agen properti",
-              "en": "real estate agent"
+              "id": "uang sewa rumah",
+              "en": "rent"
             }
           ],
           "answer": 0,
@@ -2627,15 +2596,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["email", "renrakusaki", "ookurishimasu"],
-          "trains": "o-shimasu",
+          "words": ["please", "kochira", "seki-seat", "osuwarikudasai"],
+          "trains": "o-kudasai",
           "meaning": {
-            "id": "Saya akan mengirimkan info kontak lewat email.",
-            "en": "I will send the contact details by email."
+            "id": "Silakan duduk di tempat duduk sebelah sini.",
+            "en": "Please have a seat over here."
           },
-          "tokens": ["メール", "で", "れんらくさき", "を", "お送りします"],
-          "distractors": ["しききん"],
-          "alternatives": [["れんらくさき", "を", "メール", "で", "お送りします"]],
+          "tokens": ["どうぞ、", "こちら", "の", "席", "に", "お座りください"],
+          "distractors": ["やちん"],
           "key": "four-368-l06"
         },
         {
@@ -2682,13 +2650,12 @@
             "s4-match-1",
             "four-348-l06",
             "s4-write-a",
-            "four-349-l03",
-            "s4-write-a2",
-            "four-353-l03",
+            "s4-read-mix",
             "s4-write-b2",
-            "s4-read-a",
             "four-350-l02",
-            "s4-read-mix"
+            "s4-read-a",
+            "s4-write-a2",
+            "four-352-l06"
           ]
         },
         {
@@ -2823,33 +2790,33 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["please", "kochira", "seki-seat", "osuwarikudasai"],
+          "words": ["furonto", "shoushou", "omachikudasai"],
           "trains": "o-kudasai",
           "meaning": {
-            "id": "Silakan duduk di tempat duduk sebelah sini.",
-            "en": "Please have a seat over here."
+            "id": "Mohon tunggu sebentar di meja resepsionis.",
+            "en": "Please wait a moment at the front desk."
           },
-          "tokens": ["どうぞ、", "こちら", "の", "席", "に", "お座りください"],
-          "distractors": ["やちん"],
+          "tokens": ["フロント", "で", "しょうしょう", "お待ちください"],
+          "distractors": ["ことにしました"],
           "key": "palm-408-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["aida"],
-          "jp": "間",
+          "words": ["ogenkide"],
+          "jp": "お元気で",
           "choices": [
             {
-              "id": "selama, rentang waktu",
-              "en": "while, during"
+              "id": "jaga kesehatan, semoga sehat selalu",
+              "en": "take care, stay well"
             },
             {
               "id": "hidup sendiri",
               "en": "living alone"
             },
             {
-              "id": "uang sewa rumah",
-              "en": "rent"
+              "id": "uang jaminan sewa",
+              "en": "security deposit"
             }
           ],
           "answer": 0,
@@ -2870,14 +2837,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["furonto", "shoushou", "omachikudasai"],
-          "trains": "o-kudasai",
+          "words": ["boss", "tomorrow", "okaerininarimasu"],
+          "trains": "o-ni-narimasu",
           "meaning": {
-            "id": "Mohon tunggu sebentar di meja resepsionis.",
-            "en": "Please wait a moment at the front desk."
+            "id": "Pak Direktur akan pulang besok.",
+            "en": "The company president will return home tomorrow."
           },
-          "tokens": ["フロント", "で", "しょうしょう", "お待ちください"],
-          "distractors": ["ことにしました"],
+          "tokens": ["しゃちょう", "は", "明日", "お帰りになります"],
+          "distractors": ["てんきん"],
           "key": "palm-409-l06"
         },
         {
@@ -2905,12 +2872,12 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["madogawa"],
-          "jp": "まどがわ",
+          "words": ["mataaimashou"],
+          "jp": "また会いましょう",
           "choices": [
             {
-              "id": "kursi dekat jendela",
-              "en": "window seat"
+              "id": "sampai jumpa lagi",
+              "en": "let us meet again"
             },
             {
               "id": "hidup sendiri",
@@ -3083,13 +3050,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["boss", "tomorrow", "okaerininarimasu"],
+          "words": ["teacher", "ryokan", "annai", "oyomininarimasu"],
           "trains": "o-ni-narimasu",
           "meaning": {
-            "id": "Pak Direktur akan pulang besok.",
-            "en": "The company president will return home tomorrow."
+            "id": "Guru membaca panduan penginapan.",
+            "en": "The teacher reads the ryokan guide."
           },
-          "tokens": ["しゃちょう", "は", "明日", "お帰りになります"],
+          "tokens": ["先生", "は", "旅館", "の", "案内", "を", "お読みになります"],
           "distractors": ["てんきん"],
           "key": "review-437-l06"
         },
@@ -3130,14 +3097,22 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["teacher", "ryokan", "annai", "oyomininarimasu"],
+          "words": ["choushoku", "okyakusama", "chekkuauto", "okaerininarimasu"],
           "trains": "o-ni-narimasu",
           "meaning": {
-            "id": "Guru membaca panduan penginapan.",
-            "en": "The teacher reads the ryokan guide."
+            "id": "Setelah sarapan, tamu check-out lalu pulang.",
+            "en": "After breakfast, the guest checks out and heads home."
           },
-          "tokens": ["先生", "は", "旅館", "の", "案内", "を", "お読みになります"],
-          "distractors": ["てんきん"],
+          "tokens": [
+            "朝食",
+            "のあと、",
+            "お客様",
+            "は",
+            "チェックアウト",
+            "して",
+            "お帰りになります"
+          ],
+          "distractors": ["しききん"],
           "key": "review-441-l06"
         },
         {
@@ -3155,24 +3130,24 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["matteiru"],
-          "jp": "待っている",
+          "words": ["madogawa"],
+          "jp": "まどがわ",
           "choices": [
             {
-              "id": "sedang menunggu (biasa)",
-              "en": "is waiting (plain)"
+              "id": "kursi dekat jendela",
+              "en": "window seat"
             },
             {
-              "id": "sedang naik (biasa)",
-              "en": "is riding (plain)"
+              "id": "hidup sendiri",
+              "en": "living alone"
             },
             {
-              "id": "sedang berkemas (biasa)",
-              "en": "is packing (plain)"
+              "id": "agen properti",
+              "en": "real estate agent"
             }
           ],
           "answer": 0,
-          "key": "review-439-l03"
+          "key": "review-443-l03"
         }
       ],
       "sessions": [
@@ -3192,7 +3167,7 @@
             "review-442-l04",
             "rev-match-3",
             "rev-write-b2",
-            "review-439-l03"
+            "review-443-l03"
           ]
         }
       ]

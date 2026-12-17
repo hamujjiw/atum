@@ -211,7 +211,7 @@ export function TeachCard({
       <div
         className={
           carrier || item.type === 'kanji'
-            ? cx(player.body, player.patternBody)
+            ? cx(player.body, player.patternBody, styles.kanjiBody)
             : cx(styles.body, compact && styles.compact)
         }
       >

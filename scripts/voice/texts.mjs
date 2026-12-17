@@ -412,6 +412,17 @@ for (const [file, pack] of [
 ])
   for (const question of read(file).pools.mendengar)
     for (const { jp } of question.audio) [false, true].forEach((slow) => add(jp, slow, pack))
+// Buku Paw (/dengar/): semua kata, contoh pola, dan baris dialog dari manifes cetak (biasa dan pelan).
+for (const entry of read('src/domain/bukuPawManifest.json')) {
+  const { city, pack } = pawCityAndPack(entry.number)
+  for (const word of entry.vocab ?? [])
+    [false, true].forEach((slow) => add(word.jp, slow, pack, true, city))
+  for (const pattern of entry.patterns ?? [])
+    for (const example of pattern.examples ?? [])
+      [false, true].forEach((slow) => add(example.jp, slow, pack, true, city))
+  for (const line of entry.dialog?.lines ?? [])
+    [false, true].forEach((slow) => add(line.jp, slow, pack, true, city))
+}
 // Glosarium hanya untuk arti ketuk, jadi kata yang tidak muncul di tempat lain cukup masuk paket 1.
 walk(read('content/glossary.json'), undefined, 1, true)
 

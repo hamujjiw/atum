@@ -11,7 +11,7 @@ import { useAsync } from '@/hooks/useAsync'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useStats } from '@/hooks/useStats'
 import { audioService, contentService, progressService } from '@/services'
-import { course, itemsById } from '@/services/local/contentService'
+import { course, itemsById, translateExam } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
 import type { CityMeta, Question } from '@/domain/content'
@@ -80,10 +80,16 @@ function TicketInner({
   const staticLoader = STATIC_TICKETS[target]
   const hasStatic = Boolean(staticLoader)
   const usesPawTicket = !hasStatic && (from.id === 'fukuoka' || from.id === 'hiroshima')
-  const staticTicket = useAsync(
-    () => (canPlay && staticLoader ? staticLoader() : Promise.resolve(null)),
-    [target, canPlay],
-  )
+  const staticTicket = useAsync(async () => {
+    if (!canPlay || !staticLoader) return null
+    const ticket = await staticLoader()
+    const translated = translateExam({
+      id: target,
+      passScore: ticket.passScore,
+      questions: ticket.questions,
+    })
+    return { ...ticket, questions: translated.questions }
+  }, [target, canPlay])
   const examIdsKey = examIds.join()
   const exams = useAsync(
     () =>

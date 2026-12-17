@@ -177,7 +177,7 @@ def first_utterance(key, lines, *distractors):
 
 
 def match(key, words):
-    return {'key': key, 'kind': 'match', 'words': words}
+    return {'key': key, 'kind': 'match', 'words': list(words)}
 
 
 def step(key, id, en, cards, exercises):

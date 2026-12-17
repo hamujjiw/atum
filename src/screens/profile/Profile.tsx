@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useEffect, useMemo, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router'
 import { BarChart } from '@/components/app/BarChart'
 import { CatLooks } from '@/components/app/CatLooks'
 import { KobanAmount } from '@/components/app/KobanIcon'
 import page from '@/components/app/Page.module.css'
+import { RewardFly, type Reward } from '@/components/app/RewardFly'
 import { SignOutModal } from '@/components/app/SignOutModal'
 import { SOCIAL_ICONS } from '@/components/app/socialIcons'
 import { XpIcon } from '@/components/app/StatsBar'
@@ -35,8 +36,10 @@ import { useCity } from '@/hooks/useCity'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useKoban } from '@/hooks/useCloset'
 import { useCatLook, useCatName, useMascot } from '@/hooks/useMascot'
+import { useRewardHold } from '@/hooks/useRewardHold'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
+import { reducedMotion } from '@/lib/motion'
 import { progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import { pawWordCount } from '@/domain/pawWords'
@@ -121,6 +124,22 @@ function BadgeChip({ id, got, fresh }: { id: BadgeId; got: boolean; fresh: boole
 
 export function Profile() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const navState = location.state as { rewards?: Reward[] } | null
+  const [rewards, setRewards] = useState<Reward[] | null>(() => {
+    const list = navState?.rewards
+    return list?.length && !reducedMotion() ? list : null
+  })
+  const [seenKey, setSeenKey] = useState(location.key)
+  if (location.key !== seenKey) {
+    setSeenKey(location.key)
+    if (navState?.rewards?.length && !reducedMotion()) setRewards(navState.rewards)
+  }
+  useEffect(() => {
+    const current = location.state as { rewards?: Reward[] } | null
+    if (!current?.rewards) return
+    navigate(location.pathname, { replace: true, state: null })
+  }, [location, navigate])
   const [signOutOpen, setSignOutOpen] = useState(false)
   const [activity, setActivity] = useState<'calendar' | 'xp'>('calendar')
   const [sheet, setSheet] = useState<
@@ -129,6 +148,9 @@ export function Profile() {
   const { mode: installMode, install: installApp } = useInstallPrompt()
   const { auth, user, progress, srs } = useLearnedView()
   const stats = useStats()
+  const hold = useRewardHold()
+  const shownStreak = Math.max(0, stats.streak - hold.streak)
+  const shownXp = Math.max(0, stats.xp - hold.xp)
   const koban = useKoban()
   const mascot = useMascot()
   const catName = useCatName()
@@ -370,7 +392,9 @@ export function Profile() {
             onClick={() => setSheet('streak')}
           >
             <Paw size={24} className={stats.streak > 0 ? styles.streakOn : styles.streakOff} />
-            <span className={styles.statValue}>{stats.streak}</span>
+            <span className={styles.statValue} data-reward-target="streak">
+              {shownStreak}
+            </span>
           </button>
           <div
             className={styles.stat}
@@ -378,7 +402,9 @@ export function Profile() {
             aria-label={`${formatNumber(stats.xp)} ${t.profile.stats.xp}`}
           >
             <XpIcon />
-            <span className={styles.statValue}>{formatNumber(stats.xp)}</span>
+            <span className={styles.statValue} data-reward-target="xp">
+              {formatNumber(shownXp)}
+            </span>
           </div>
         </div>
 
@@ -688,6 +714,9 @@ export function Profile() {
       <SignOutModal open={signOutOpen} onClose={() => setSignOutOpen(false)} />
       <StreakSheet open={sheet === 'streak'} onClose={() => setSheet(null)} />
       <InstallSheet open={sheet === 'install'} onClose={() => setSheet(null)} />
+      {rewards && (
+        <RewardFly rewards={rewards} streak={stats.streak} onDone={() => setRewards(null)} />
+      )}
     </main>
   )
 }

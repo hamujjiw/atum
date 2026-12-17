@@ -50,6 +50,42 @@ def _covers(spelling, reading, kana):
     return reading == kana
 
 
+_CONTEXT_MEANINGS = {
+    '何でも': {'id': 'apa saja', 'en': 'anything'},
+    '何ですか': {'id': 'apa (pertanyaan)', 'en': 'what is it?'},
+    '何に': {'id': 'untuk apa, ke apa', 'en': 'to or for what'},
+    '何だっけ': {'id': 'apa ya (lupa)', 'en': 'what was it again?'},
+    '時です': {'id': 'adalah jam (pukul)', 'en': "is o'clock"},
+    '時に': {'id': 'pada jam (pukul)', 'en': "at (o'clock)"},
+    '時から': {'id': 'dari jam (pukul)', 'en': "from (o'clock)"},
+    '時までです': {'id': 'sampai jam (pukul)', 'en': "until (o'clock)"},
+    '時ごろ': {'id': 'sekitar jam (pukul)', 'en': "around (o'clock)"},
+}
+
+_RUN_MEANINGS = {
+    '一月': {'id': 'Januari', 'en': 'January'},
+    '二月': {'id': 'Februari', 'en': 'February'},
+    '三月': {'id': 'Maret', 'en': 'March'},
+    '四月': {'id': 'April', 'en': 'April'},
+    '五月': {'id': 'Mei', 'en': 'May'},
+    '六月': {'id': 'Juni', 'en': 'June'},
+    '七月': {'id': 'Juli', 'en': 'July'},
+    '八月': {'id': 'Agustus', 'en': 'August'},
+    '九月': {'id': 'September', 'en': 'September'},
+    '十月': {'id': 'Oktober', 'en': 'October'},
+    '10月': {'id': 'Oktober', 'en': 'October'},
+    '五百円': {'id': 'lima ratus yen', 'en': 'five hundred yen'},
+    '三時半': {'id': 'jam setengah empat (3:30)', 'en': 'half past three'},
+    '六時半': {'id': 'jam setengah tujuh (6:30)', 'en': 'half past six'},
+    '十時五分': {'id': 'jam sepuluh lewat lima', 'en': 'five past ten'},
+    '毎朝六時': {'id': 'setiap pagi jam enam', 'en': 'every morning at six'},
+    '午前十時': {'id': 'jam sepuluh pagi', 'en': 'ten in the morning'},
+    '午後五時': {'id': 'jam lima sore', 'en': 'five in the afternoon'},
+    '午後八時': {'id': 'jam delapan malam', 'en': 'eight in the evening'},
+    '毎日二輪車': {'id': 'sepeda motor setiap hari', 'en': 'two-wheeled vehicle every day'},
+}
+
+
 def register_context(shown, kana, entry, following):
     """Kata berejaan kanji yang bacaannya bukan bacaan bawaan glosarium: daftarkan bersama huruf sesudahnya."""
     # Kanji berbacaan ganda selalu didaftarkan bersama huruf sesudahnya, apa pun bacaannya, karena glosarium tidak
@@ -61,7 +97,9 @@ def register_context(shown, kana, entry, following):
     if KANJI_RE.match(tail):
         return
     compound, reading = shown + tail, kana + tail
-    USED.setdefault(compound, {}).setdefault(reading, entry)
+    custom = _CONTEXT_MEANINGS.get(compound)
+    stored = {'jp': reading, 'meaning': custom} if custom else entry
+    USED.setdefault(compound, {}).setdefault(reading, stored)
 
 
 def kana_of(jp):
@@ -126,6 +164,9 @@ def register_run(run):
     if len(run) < 2 or shown == kana or re.search(r'[ぁ-ゟ゠-ヿ]', shown) or not (
             ambiguous or re.search(r'[0-9一二三四五六七八九十百千万何]', shown)):
         return
-    meaning = {'id': ' '.join(e['meaning']['id'] for _, _, e in run), 'en': ' '.join(e['meaning']['en'] for _, _, e in run)}
+    meaning = _RUN_MEANINGS.get(shown) or {
+        'id': ' '.join(e['meaning']['id'] for _, _, e in run),
+        'en': ' '.join(e['meaning']['en'] for _, _, e in run),
+    }
     USED.setdefault(shown, {}).setdefault(kana, {'jp': kana, 'meaning': meaning})
     KANA_OF.setdefault(shown, kana)
