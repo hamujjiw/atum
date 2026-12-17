@@ -11,9 +11,7 @@ import { useAsync } from '@/hooks/useAsync'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useStats } from '@/hooks/useStats'
 import { audioService, contentService, progressService } from '@/services'
-import { contentTranslator, type Dictionary } from '@/services/local/contentLocale'
-import { course, itemsById } from '@/services/local/contentService'
-import { localeService } from '@/services/local/localeService'
+import { course, itemsById, translateExam } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
 import type { CityMeta, Question } from '@/domain/content'
@@ -85,9 +83,7 @@ function TicketInner({
   const staticTicket = useAsync(async () => {
     if (!canPlay || !staticLoader) return null
     const ticket = await staticLoader()
-    if (localeService.locale !== 'en') return ticket
-    const { default: raw } = await import('../../../content/i18n/en.json?raw')
-    const translated = contentTranslator(JSON.parse(raw) as Dictionary).exam({
+    const translated = translateExam({
       id: target,
       passScore: ticket.passScore,
       questions: ticket.questions,
