@@ -6,9 +6,11 @@ import styles from './Lesson.module.css'
 export function NotReady({
   message = t.lesson.notAvailable,
   action,
+  secondary,
 }: {
   message?: string
   action?: { label: string; onClick: () => void }
+  secondary?: { label: string; onClick: () => void }
 }) {
   const navigate = useNavigate()
   return (
@@ -18,7 +20,31 @@ export function NotReady({
       <Button onClick={action?.onClick ?? (() => navigate('/belajar'))}>
         {action?.label ?? t.summary.backToMap}
       </Button>
+      {secondary && (
+        <Button variant="ghost" onClick={secondary.onClick}>
+          {secondary.label}
+        </Button>
+      )}
     </main>
+  )
+}
+
+export function LoadFailed({
+  onRetry,
+  back = '/belajar',
+  message = t.common.loadFailed,
+}: {
+  onRetry: () => void
+  back?: string
+  message?: string
+}) {
+  const navigate = useNavigate()
+  return (
+    <NotReady
+      message={message}
+      action={{ label: t.common.retry, onClick: onRetry }}
+      secondary={{ label: t.common.back, onClick: () => navigate(back) }}
+    />
   )
 }
 

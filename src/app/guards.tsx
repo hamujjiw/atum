@@ -51,10 +51,10 @@ export function RequireGuestOrUser() {
 }
 
 export function RequireSignedOut() {
-  const { user } = useAppState()
+  const { auth, user } = useAppState()
   const admin = useAdmin()
   const { search } = useLocation()
-  if (user?.onboarding && !(admin && seasonOverride(search)))
+  if (auth.status !== 'signedOut' && user?.onboarding && !(admin && seasonOverride(search)))
     return <Navigate to="/belajar" replace />
   return <Outlet />
 }
