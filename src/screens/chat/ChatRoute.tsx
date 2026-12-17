@@ -41,7 +41,10 @@ function ChatSession({ requested }: { requested: string | null }) {
     return nextChat(course, progress, mascot, chatUnitIds)
   })
   const finishing = useRef(false)
-  const scripts = useAsync(() => contentService.getChats(), [])
+  const scripts = useAsync(
+    () => (offer ? contentService.getChats() : Promise.resolve(null)),
+    [offer],
+  )
   const turns = useMemo(
     () =>
       scripts.data && offer

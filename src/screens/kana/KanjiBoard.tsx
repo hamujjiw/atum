@@ -230,7 +230,11 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
         </div>
       )}
 
-      <BottomSheet open={open !== null} onClose={() => setOpen(null)}>
+      <BottomSheet
+        open={open !== null}
+        ariaLabel={open ? open.jp : t.kana.kanjiTitle}
+        onClose={() => setOpen(null)}
+      >
         {open && writing && (
           <KanjiWrite
             key={open.id}

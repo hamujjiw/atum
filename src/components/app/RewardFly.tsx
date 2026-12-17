@@ -1,14 +1,22 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import {
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react'
 import { Paw } from '@/components/ui'
 import { useCountUp } from '@/hooks/useCountUp'
 import { setRewardHold } from '@/hooks/useRewardHold'
 import { useRewardPresentation } from '@/hooks/useRewardPresentation'
 import { audioService } from '@/services'
+import { reducedMotion } from '@/lib/motion'
 import { t } from '@/strings'
 import { KobanIcon } from './KobanIcon'
 import { XpIcon } from './StatsBar'
 import styles from './RewardFly.module.css'
-import { cssRect, viewportWidth } from '@/lib/zoom'
+import { cssRect, viewportHeight, viewportWidth } from '@/lib/zoom'
 
 export interface Reward {
   kind: 'xp' | 'streak' | 'koban'
@@ -67,7 +75,7 @@ function spotOf(kind: Reward['kind']): CSSProperties {
   const x = rect.left + rect.width / 2
   return {
     left: Math.min(Math.max(x, EDGE), viewportWidth() - EDGE),
-    top: rect.bottom + BELOW,
+    top: Math.min(Math.max(rect.bottom + BELOW, EDGE), viewportHeight() - EDGE),
   }
 }
 
@@ -224,7 +232,9 @@ export function RewardFly({
   streak?: number
   onDone: () => void
 }) {
-  useRewardPresentation(rewards.length > 0, onDone)
+  const [reduced] = useState(reducedMotion)
+  const finish = useEffectEvent(onDone)
+  useRewardPresentation(rewards.length > 0 && !reduced, onDone)
   const [index, setIndex] = useState(0)
   const [landings, setLandings] = useState<Landing[]>([])
   const timers = useRef(new Set<number>())
@@ -232,6 +242,11 @@ export function RewardFly({
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
+    if (reduced) finish()
+  }, [reduced])
+
+  useEffect(() => {
+    if (reduced) return
     let frame = 0
     let tries = 0
     const wait = () => {
@@ -241,9 +256,10 @@ export function RewardFly({
     }
     frame = requestAnimationFrame(wait)
     return () => cancelAnimationFrame(frame)
-  }, [rewards])
+  }, [rewards, reduced])
 
   useLayoutEffect(() => {
+    if (reduced) return
     const pending = timers.current
     setRewardHold(holdOf(rewards))
     return () => {
@@ -251,7 +267,9 @@ export function RewardFly({
       pending.clear()
       setRewardHold({ xp: 0, streak: 0, koban: 0 })
     }
-  }, [rewards])
+  }, [rewards, reduced])
+
+  if (reduced) return null
 
   const reward = rewards[index]
   const landed = (at: { x: number; y: number } | null) => {

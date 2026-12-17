@@ -129,6 +129,8 @@ function useReadClock(paused: boolean): () => number {
   }
 }
 
+export type SavedWord = { item: SrsItem | null; word: SrsItem | null }
+
 interface LetterReaderProps {
   letter: LetterScript
   /** Menutup surat tanpa menyelesaikannya (tombol tutup). */
@@ -141,6 +143,9 @@ interface LetterReaderProps {
   doneLabel?: string
   /** Kartu membesar dari tengah setelah amplop dibuka (gerak yang terdaftar di Keputusan bagian 10). */
   entrance?: 'unfold'
+  /** Kata yang sudah disimpan pada sesi baca yang sama (tetap terjaga saat membaca ulang dari soal). */
+  saved?: ReadonlyMap<string, SavedWord>
+  onSavedChange?: (next: ReadonlyMap<string, SavedWord>) => void
 }
 
 /** Pembaca surat: kertas dengan pita pengirim, lembar yang digeser, dan arti ketuk dengan Simpan. */
@@ -151,9 +156,11 @@ export function LetterReader({
   initialSheet = 0,
   doneLabel,
   entrance,
+  saved: controlledSaved,
+  onSavedChange,
 }: LetterReaderProps) {
-  const catName = letterAddressee(useCatName())
   const { user, srs } = useAppState()
+  const catName = letterAddressee(useCatName(), letter.sender, user?.displayName ?? undefined)
   const autoAudio = user?.settings.autoAudio ?? true
   const [sheetIndex, setSheetIndex] = useState(() =>
     Math.min(Math.max(initialSheet, 0), letter.sheets.length - 1),
@@ -162,9 +169,9 @@ export function LetterReader({
   const [turned, setTurned] = useState(false)
   const [pop, setPop] = useState<PopState | null>(null)
   /** Kata yang disimpan selama surat terbuka, dengan keadaan SRS sebelumnya untuk pembatalan. */
-  const [saved, setSaved] = useState<
-    ReadonlyMap<string, { item: SrsItem | null; word: SrsItem | null }>
-  >(new Map())
+  const [localSaved, setLocalSaved] = useState<ReadonlyMap<string, SavedWord>>(() => new Map())
+  const saved = controlledSaved ?? localSaved
+  const setSaved = onSavedChange ?? setLocalSaved
   const wrap = useRef<HTMLDivElement>(null)
   const popover = useRef<HTMLDivElement>(null)
   const wordTrigger = useRef<HTMLElement | null>(null)

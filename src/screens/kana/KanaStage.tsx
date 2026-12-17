@@ -161,7 +161,7 @@ function KanaGroupLesson({ group }: { group: KanaGroup }) {
 
   const example = examples[group.id]
   return (
-    <main className={player.screen}>
+    <main className={cx(player.screen, styles.headerScreen)}>
       <Header
         onBack={() => navigate('/kana', { state: { script: group.script } })}
         title={copy.wordDrill}
@@ -328,7 +328,7 @@ function KanaAttempt({
       window.scrollTo(0, 0)
     }
     return (
-      <main className={player.screen}>
+      <main className={cx(player.screen, styles.headerScreen)}>
         <Header onBack={onBack} title={copy.notYet} />
         <div className={cx(player.body, styles.resultBody)}>
           <p className={cx(page.small, styles.center)}>

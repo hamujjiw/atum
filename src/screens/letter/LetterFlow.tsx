@@ -26,7 +26,7 @@ import { course, kanaOf } from '@/services/local/contentService'
 import { randomPraise, t } from '@/strings'
 import { Summary as ActivitySummary } from '../lesson/Summary'
 import { resultStats } from '../lesson/format'
-import { LetterReader } from './LetterReader'
+import { LetterReader, type SavedWord } from './LetterReader'
 import styles from './Letter.module.css'
 
 type Phase = 'reading' | 'quiz' | 'reply' | 'done'
@@ -59,6 +59,7 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
   const { progress } = useAppState()
   const admin = useAdmin()
   const [phase, setPhase] = useState<Phase>('reading')
+  const [saved, setSaved] = useState<ReadonlyMap<string, SavedWord>>(() => new Map())
   const [read, setRead] = useState<{ readMs: number; saved: number } | null>(null)
   const [correct, setCorrect] = useState(0)
   const [summary, setSummary] = useState<Summary | null>(null)
@@ -93,7 +94,7 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
       setSummary({
         correct: right,
         total: questions.length,
-        saved: info.saved,
+        saved: saved.size,
         readMs: info.readMs,
         previousBest,
         outcome,
@@ -119,6 +120,8 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
         key={phase}
         letter={letter}
         entrance={entrance}
+        saved={saved}
+        onSavedChange={setSaved}
         onClose={onClose}
         onDoneReading={(info) => {
           setRead(info)
@@ -131,7 +134,15 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
   }
 
   if (phase === 'quiz') {
-    return <Quiz letter={letter} onClose={onClose} onDone={afterQuiz} />
+    return (
+      <Quiz
+        letter={letter}
+        saved={saved}
+        onSavedChange={setSaved}
+        onClose={onClose}
+        onDone={afterQuiz}
+      />
+    )
   }
 
   if (phase === 'reply' && letter.reply && read) {
@@ -205,10 +216,14 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
 
 function Quiz({
   letter,
+  saved,
+  onSavedChange,
   onClose,
   onDone,
 }: {
   letter: LetterScript
+  saved: ReadonlyMap<string, SavedWord>
+  onSavedChange: (next: ReadonlyMap<string, SavedWord>) => void
   onClose: () => void
   onDone: (correct: number) => void
 }) {
@@ -273,6 +288,8 @@ function Quiz({
         letter={letter}
         initialSheet={letter.sheets.length - 1}
         doneLabel={t.letters.backToQuiz}
+        saved={saved}
+        onSavedChange={onSavedChange}
         onClose={onClose}
         onDoneReading={() => setRereading(false)}
       />

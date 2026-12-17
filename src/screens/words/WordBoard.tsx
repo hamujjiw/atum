@@ -6,6 +6,7 @@ import { BottomSheet, Button, Icon, Jp } from '@/components/ui'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { exerciseSpelling, learnedKanjiOf } from '@/domain/exerciseDisplay'
 import { flashAvailable } from '@/domain/flash'
+import { hasKanji } from '@/domain/hints'
 import {
   pawWordCount,
   pawWordSections,
@@ -13,6 +14,7 @@ import {
   type PawWord,
 } from '@/domain/pawWords'
 import { MASTERED_LEVEL } from '@/domain/srs'
+import { isOneMora, moraLetter } from '@/domain/voice'
 import { wordConfusableAvailable } from '@/domain/wordSession'
 import { useGuestGate } from '@/hooks/useGuestGate'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
@@ -30,6 +32,11 @@ import styles from './Words.module.css'
 
 const DOTS = MASTERED_LEVEL - 1
 const allWordItems = Object.values(wordItems)
+
+const wordAudio = (word: PawWord) =>
+  word.spellings?.some(hasKanji) && isOneMora(word.jp) && moraLetter(word.jp, true) !== word.jp
+    ? { text: word.jp, speaker: 'kana' as const }
+    : { text: word.jp }
 
 /** Level kata: titik yang terisi sampai dikuasai, lalu bintang emas. */
 function Level({ level }: { level: number }) {
@@ -81,7 +88,7 @@ export function WordBoard() {
   // Kata yang tampil diunduh suaranya lebih awal; tanpa ini setiap ketukan menunggu klipnya diambil dulu.
   const shownKey = shown.map((section) => section.pawId).join()
   useEffect(() => {
-    audioService.preload(shown.flatMap((section) => section.words.map((word) => word.jp)))
+    audioService.preload(shown.flatMap((section) => section.words.map(wordAudio)))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shownKey])
 
@@ -97,7 +104,8 @@ export function WordBoard() {
   }
   const meaning = (word: PawWord) => word.meaning[localeService.locale]
   const tap = (word: PawWord) => {
-    audioService.play(word.jp)
+    const clip = wordAudio(word)
+    audioService.play(clip.text, clip.speaker ? { speaker: clip.speaker } : undefined)
     setOpen(word)
   }
   const openItem = open ? wordItem(open) : null
@@ -194,7 +202,11 @@ export function WordBoard() {
         </>
       )}
 
-      <BottomSheet open={open !== null} onClose={() => setOpen(null)}>
+      <BottomSheet
+        open={open !== null}
+        ariaLabel={open ? open.jp : t.words.heading}
+        onClose={() => setOpen(null)}
+      >
         {open && openItem && (
           <div className={styles.sheet}>
             {openItem.emoji && (
@@ -210,7 +222,13 @@ export function WordBoard() {
               {openLevel > 0 && <Level level={openLevel} />}
               {status(open)}
             </span>
-            <Button variant="secondary" onClick={() => audioService.play(open.jp)}>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                const clip = wordAudio(open)
+                audioService.play(clip.text, clip.speaker ? { speaker: clip.speaker } : undefined)
+              }}
+            >
               <Icon name="volume" size={20} />
               {t.common.listen}
             </Button>
