@@ -81,8 +81,9 @@ CARD_KU = card('N をください',
 
 T_ORDER_COFFEE = SC('Di kafe, kamu mau kopi. Kamu bilang ke pelayan ...', 'At a cafe you want a coffee. You tell the server ...',
                     KOOHII_KU, [KOOHII_ARIGATOU, OCHA_KU])
-T_ORDER_CAKE = R('Pelayan bertanya. Kamu mau kue:', 'The server asks. You want cake:',
-                 NOMIMONO_Q, SUMI_KEEKI_KU, [SUMI_OCHA_KU, OCHA_ARIGATOU])
+T_ORDER_CAKE = SC('Di kafe, kamu mau kue. Kamu bilang ke pelayan ...',
+                  'At a cafe you want cake. You tell the server ...',
+                  SUMI_KEEKI_KU, [SUMI_OCHA_KU, OCHA_ARIGATOU])
 T_TEA_PLEASE = SC('Kamu lebih suka teh daripada kopi. Kamu bilang ...', 'You would rather have tea than coffee. You say ...',
                   SUMI_OCHA_KU, [SUMI_JUUSU_KU, KOOHII_KU])
 
