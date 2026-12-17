@@ -1,7 +1,7 @@
-import { cityOfStage, stageNumber } from './city'
+import { CITY_IDS, cityOfStage, stageNumber } from './city'
 import type { Course, StageMeta } from './content'
 import type { MascotId } from './mascot'
-import { isPawMapCity, pawStageDone } from './pawMap'
+import { isPawMapCity, pawStageDone, pawStageOfId } from './pawMap'
 import type { LessonProgress, ProgressDoc } from './progressModel'
 import { toKana } from './romaji'
 
@@ -86,8 +86,36 @@ export const spokenSentence = (jp: string): string => jp.replaceAll('{nama}ã•ã‚
 
 export const letterKey = (letterId: string) => letterId
 
-const stageOf = (course: Course, letter: LetterScript): StageMeta | undefined =>
-  course.stages.find((stage) => stage.id === letter.stage)
+export interface LetterLocation {
+  city: string
+  pawStage: number
+  stage?: StageMeta
+}
+
+/** Peta surat ke kota dan nomor tahap `1..12` (mendukung tahap lama `stages.json` maupun id tahap Paw `1001..11012`). */
+export function letterLocation(course: Course, letter: LetterScript): LetterLocation | undefined {
+  const stage = course.stages.find((candidate) => candidate.id === letter.stage)
+  if (stage) {
+    return {
+      city: cityOfStage(course, stage),
+      pawStage: letter.pawStage ?? stageNumber(stage),
+      stage,
+    }
+  }
+  const paw = pawStageOfId(letter.stage)
+  if (paw) return { city: paw.city, pawStage: letter.pawStage ?? paw.stage }
+  return undefined
+}
+
+/** Kunci urut kronologis surat lintas kota dan tahap (`1..12`), dengan indeks tahap lama sebagai pemecah seri. */
+export function letterSortOrder(course: Course, letter: LetterScript): number {
+  const loc = letterLocation(course, letter)
+  if (!loc) return Number.MAX_SAFE_INTEGER
+  const cityIndex = (CITY_IDS as readonly string[]).indexOf(loc.city)
+  const rank = cityIndex >= 0 ? cityIndex : CITY_IDS.length
+  const stageIdx = course.stages.findIndex((stage) => stage.id === letter.stage)
+  return (rank * 100 + loc.pawStage) * 1000 + (stageIdx >= 0 ? stageIdx : 999)
+}
 
 /**
  * Surat terbuka begitu ujian tahapnya lulus (unit lama, lompat tahap, tes awal) atau tahap peta Paw
@@ -99,12 +127,11 @@ export function unlockedLetters(
   letters: LetterScript[],
 ): LetterScript[] {
   return letters.filter((letter) => {
-    const stage = stageOf(course, letter)
-    if (!stage) return false
-    const examId = stage.exam?.id
+    const loc = letterLocation(course, letter)
+    if (!loc) return false
+    const examId = loc.stage?.exam?.id
     if (examId !== undefined && progress.units[examId]?.status === 'completed') return true
-    const city = cityOfStage(course, stage)
-    return isPawMapCity(city) && pawStageDone(progress, city, letter.pawStage ?? stageNumber(stage))
+    return isPawMapCity(loc.city) && pawStageDone(progress, loc.city, loc.pawStage)
   })
 }
 
@@ -125,10 +152,11 @@ export function letterToOffer(
   progress: ProgressDoc,
   letters: LetterScript[],
 ): LetterScript | null {
-  const order = (letter: LetterScript) =>
-    course.stages.findIndex((stage) => stage.id === letter.stage)
   return newLetters(course, progress, letters).reduce<LetterScript | null>(
-    (best, letter) => (best === null || order(letter) > order(best) ? letter : best),
+    (best, letter) =>
+      best === null || letterSortOrder(course, letter) > letterSortOrder(course, best)
+        ? letter
+        : best,
     null,
   )
 }

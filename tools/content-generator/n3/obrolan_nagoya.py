@@ -143,3 +143,6 @@ CHATS = [
           'Untuk sekarang kamu belum bisa memastikan.', "Right now you can't say for sure.", ['kaneru']),
      ]),
 ]
+
+from n3.ekstra_nagoya import EXTRA_CHATS as _EXTRA_CHATS
+CHATS = sorted([*CHATS, *_EXTRA_CHATS], key=lambda c: int(c[0].split('-')[1]))

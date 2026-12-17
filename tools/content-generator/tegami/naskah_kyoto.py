@@ -115,3 +115,6 @@ dict(id='surat-q8', limit='paw-144', stage=49, after='Kyoto tahap peta 12', send
  reply=('アトムさん、ミコさんへ', 'Jawab: Kyoto bagaimana?', 'Answer: how was Kyoto?',
         '京都は、たのしかったです。', ['京都は、とてもよかったです。', 'たのしかったです。'])),
 ]
+
+from n3.ekstra_kyoto import EXTRA_LETTERS as _EXTRA_LETTERS
+LETTERS_KYOTO = sorted([*LETTERS_KYOTO, *_EXTRA_LETTERS], key=lambda lt: int(lt['limit'].split('-')[1]))

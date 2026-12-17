@@ -1,6 +1,13 @@
 import { useMemo } from 'react'
-import { citiesOf, cityOfStage, HIDDEN_CITIES, isUpcomingLevel } from '@/domain/city'
-import { letterToOffer, newLetters, unlockedLetters, type LetterScript } from '@/domain/letters'
+import { citiesOf, HIDDEN_CITIES, isUpcomingLevel } from '@/domain/city'
+import {
+  letterLocation,
+  letterSortOrder,
+  letterToOffer,
+  newLetters,
+  unlockedLetters,
+  type LetterScript,
+} from '@/domain/letters'
 import { contentService } from '@/services'
 import { course } from '@/services/local/contentService'
 import { useAdmin } from './useAdmin'
@@ -22,13 +29,14 @@ export function useLetters(): {
   const letters = useAsync(() => contentService.getLetters(), []).data
   return useMemo(() => {
     // Surat kota di UPCOMING_LEVELS disembunyikan untuk semua pengguna termasuk admin; kota tersembunyi lain hanya admin.
-    const all = (letters ?? []).filter((letter) => {
-      const stage = course.stages.find((candidate) => candidate.id === letter.stage)
-      if (!stage) return true
-      const city = cityOfStage(course, stage)
-      if (isUpcomingLevel(levelOfCity(city))) return false
-      return admin || !HIDDEN_CITIES.includes(city)
-    })
+    const all = (letters ?? [])
+      .filter((letter) => {
+        const loc = letterLocation(course, letter)
+        if (!loc) return true
+        if (isUpcomingLevel(levelOfCity(loc.city))) return false
+        return admin || !HIDDEN_CITIES.includes(loc.city)
+      })
+      .sort((a, b) => letterSortOrder(course, a) - letterSortOrder(course, b))
     return {
       letters: all,
       unlocked: unlockedLetters(course, progress, all),

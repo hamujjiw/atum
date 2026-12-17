@@ -12,9 +12,9 @@ import {
   type ChoiceState,
 } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
-import { citiesOf, cityOfStage, HIDDEN_CITIES, isUpcomingLevel } from '@/domain/city'
+import { citiesOf, HIDDEN_CITIES, isUpcomingLevel } from '@/domain/city'
 import { gradeClosest, type ReplyGrade } from '@/domain/chatTyping'
-import { letterProgress, readVerdict, type LetterScript } from '@/domain/letters'
+import { letterLocation, letterProgress, readVerdict, type LetterScript } from '@/domain/letters'
 import { toKana } from '@/domain/romaji'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
@@ -69,12 +69,11 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
     const allLetters = await contentService.getLetters()
     const allCities = citiesOf(course)
     const letters = allLetters.filter((item) => {
-      const stage = course.stages.find((candidate) => candidate.id === item.stage)
-      if (!stage) return true
-      const city = cityOfStage(course, stage)
-      const level = allCities.find((entry) => entry.id === city)?.jlptLevel ?? ''
+      const loc = letterLocation(course, item)
+      if (!loc) return true
+      const level = allCities.find((entry) => entry.id === loc.city)?.jlptLevel ?? ''
       if (isUpcomingLevel(level)) return false
-      return admin || !HIDDEN_CITIES.includes(city)
+      return admin || !HIDDEN_CITIES.includes(loc.city)
     })
     const lettersBefore = letters.filter(
       (item) => letterProgress(progress, item.id)?.completedAt != null,

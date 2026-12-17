@@ -12,9 +12,13 @@ from n2.kegiatan_shizuoka import ShizuokaKamus
 from n3.kegiatan_osaka import chat, story
 
 FIRST = 193
-ACTIVITY_STAGES = [2, 3, 5, 6, 8, 9, 11, 12]
+_LEGACY_LETTER_STAGES = [2, 3, 5, 6, 8, 9, 11, 12]
+ACTIVITY_STAGES = list(range(1, 13))
 # Tahap lama 58..65 (kartu kota Yokohama, n2/kota8.py) dipetakan berurutan ke tahap peta Paw yang punya kegiatan.
-LETTER_STAGE = {58 + i: k for i, k in enumerate(ACTIVITY_STAGES)}
+LETTER_STAGE = {
+    **{58 + i: k for i, k in enumerate(_LEGACY_LETTER_STAGES)},
+    **{8000 + k: k for k in ACTIVITY_STAGES if k not in _LEGACY_LETTER_STAGES},
+}
 CHAT_PAWS = [f'paw-{FIRST + 2 * (k - 1)}' for k in ACTIVITY_STAGES]
 STORY_PAWS = [f'paw-{FIRST + 2 * (k - 1) + 1}' for k in ACTIVITY_STAGES]
 LETTER_LIMIT = {sid: f'paw-{FIRST + 2 * k - 1}' for sid, k in LETTER_STAGE.items()}

@@ -338,3 +338,6 @@ STORIES = [
         ],
     },
 ]
+
+from n2.ekstra_shizuoka import EXTRA_STORIES as _EXTRA_STORIES
+STORIES = sorted([*STORIES, *_EXTRA_STORIES], key=lambda s: int(s['unit'].split('-')[1]))

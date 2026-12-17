@@ -115,3 +115,6 @@ dict(id='surat-os8', limit='paw-120', stage=41, after='Osaka tahap peta 12', sen
  reply=('みんなへ', 'Jawab: apa yang paling kamu suka dari Osaka?', 'Answer: what did you like most about Osaka?',
         'おおさかのたこやきが、一番好きです。', ['おおさかの人が好きです。', 'おおさかのおまつりが好きです。'])),
 ]
+
+from n3.ekstra_osaka import EXTRA_LETTERS as _EXTRA_LETTERS
+LETTERS_OSAKA = sorted([*LETTERS_OSAKA, *_EXTRA_LETTERS], key=lambda lt: int(lt['limit'].split('-')[1]))

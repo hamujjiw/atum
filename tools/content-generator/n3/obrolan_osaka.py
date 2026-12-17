@@ -138,3 +138,6 @@ CHATS = [
           'Kamu tetap pergi sekalipun hujan.', "You'll go even if it rains.", ['tatoe-temo']),
      ]),
 ]
+
+from n3.ekstra_osaka import EXTRA_CHATS as _EXTRA_CHATS
+CHATS = sorted([*CHATS, *_EXTRA_CHATS], key=lambda c: int(c[0].split('-')[1]))

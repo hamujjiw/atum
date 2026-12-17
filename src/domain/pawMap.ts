@@ -146,6 +146,16 @@ export const pawStageIdBase = (city: PawMapCity): number =>
                       ? HIROSHIMA_STAGE_ID_BASE
                       : PAW_STAGE_ID_BASE
 
+/** Peta balik id tahap Paw (`1001..11012`) ke kota dan nomor tahap `1..12` (dipakai surat Tegami tahap Paw). */
+export function pawStageOfId(stageId: number): { city: PawMapCity; stage: number } | null {
+  for (const city of PAW_MAP_CITIES) {
+    const base = pawStageIdBase(city)
+    const count = Math.ceil(pawCityPaws[city].length / PAWS_PER_STAGE)
+    if (stageId > base && stageId <= base + count) return { city, stage: stageId - base }
+  }
+  return null
+}
+
 export const pawMapDone = (progress: ProgressDoc, city: PawMapCity = PAW_MAP_CITY) => {
   const last = pawCityPaws[city].at(-1)
   return Boolean(last && pawEvidence(progress, 'palm', last.id))

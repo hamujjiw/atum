@@ -172,6 +172,22 @@ export function measureCities() {
         ? Number(paw[1]) >= city.range[0] && Number(paw[1]) <= city.range[1]
         : byUnit.get(unit) === city.id
     }
+    const pawStageCity = (stageId) => {
+      const bases = {
+        fukuoka: 1000,
+        hiroshima: 2000,
+        okayama: 3000,
+        kobe: 4000,
+        osaka: 5000,
+        kyoto: 6000,
+        nagoya: 7000,
+        yokohama: 8000,
+        tokyo: 9000,
+        shizuoka: 10000,
+        sendai: 11000,
+      }
+      return Object.entries(bases).find(([, base]) => stageId > base && stageId <= base + 12)?.[0]
+    }
     out.push({
       ...city,
       present: true,
@@ -182,7 +198,8 @@ export function measureCities() {
         fingers: paws.map((p) => p.fingers),
         sessions: paws.map((p) => p.sessions),
         exams: tahap + 1,
-        letters: letters.filter((l) => byStage.get(l.stage) === city.id).length,
+        letters: letters.filter((l) => (byStage.get(l.stage) ?? pawStageCity(l.stage)) === city.id)
+          .length,
         chats: chats.filter((c) => inCity(c.unit)).length,
         stories: stories.filter((s) => inCity(s.unit)).length,
         sessionNew,

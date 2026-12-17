@@ -372,6 +372,22 @@ for (const group of placement.kosakata) {
 // Kegiatan kota tanpa unit lama (Osaka) tersambung ke id Paw: butir unit lama dan butir Paw yang pertama diajarkan
 // sampai Paw pemicu boleh dipakai. Batas pola, kanji, dan segmentasinya diperiksa generator (n3/kegiatan_osaka.py).
 const pawNumber = (id) => Number(/^paw-(\d+)$/.exec(id)?.[1] ?? NaN)
+const pawTag = (n) => `paw-${String(n).padStart(2, '0')}`
+const PAW_STAGE_BASES = {
+  fukuoka: 1000,
+  hiroshima: 2000,
+  okayama: 3000,
+  kobe: 4000,
+  osaka: 5000,
+  kyoto: 6000,
+  nagoya: 7000,
+  yokohama: 8000,
+  tokyo: 9000,
+  shizuoka: 10000,
+  sendai: 11000,
+}
+const pawStageCityOf = (stageId) =>
+  Object.entries(PAW_STAGE_BASES).find(([, base]) => stageId > base && stageId <= base + 12)?.[0]
 const pawFirst = new Map()
 for (const name of readdirSync(new URL('../content/', import.meta.url))
   .filter((file) => /^paw-\d+\.json$/.test(file))
@@ -438,11 +454,11 @@ for (const chat of read('chats.json').chats) {
 const storyUnits = new Set(read('stories.json').stories.map((story) => story.unit))
 // Kota tanpa unit lama: tiap obrolan di Paw pertama tahap diikuti cerita di Paw kedua tahap yang sama.
 for (const unit of chatUnits)
-  if (pawNumber(unit) && !storyUnits.has(`paw-${pawNumber(unit) + 1}`))
-    problems.push(`ritme: obrolan ${unit} harus diikuti cerita di paw-${pawNumber(unit) + 1}`)
+  if (pawNumber(unit) && !storyUnits.has(pawTag(pawNumber(unit) + 1)))
+    problems.push(`ritme: obrolan ${unit} harus diikuti cerita di ${pawTag(pawNumber(unit) + 1)}`)
 for (const unit of storyUnits)
-  if (pawNumber(unit) && !chatUnits.has(`paw-${pawNumber(unit) - 1}`))
-    problems.push(`ritme: cerita ${unit} harus didahului obrolan di paw-${pawNumber(unit) - 1}`)
+  if (pawNumber(unit) && !chatUnits.has(pawTag(pawNumber(unit) - 1)))
+    problems.push(`ritme: cerita ${unit} harus didahului obrolan di ${pawTag(pawNumber(unit) - 1)}`)
 for (const stage of stagesJson.stages) {
   stage.units.forEach((unit, index) => {
     const wantChat = index === 0
@@ -501,7 +517,8 @@ for (const letter of lettersJson) {
   if (letterIds.has(letter.id)) problems.push(`${at}: id surat kembar`)
   letterIds.add(letter.id)
   const stage = stagesJson.stages.find((item) => item.id === letter.stage)
-  if (!stage) problems.push(`${at}: tahap ${letter.stage} tidak dikenal`)
+  const pawStageCity = pawStageCityOf(letter.stage)
+  if (!stage && !pawStageCity) problems.push(`${at}: tahap ${letter.stage} tidak dikenal`)
   if (letterStages.has(letter.stage)) problems.push(`${at}: dua surat untuk tahap ${letter.stage}`)
   letterStages.add(letter.stage)
   if (!LETTER_SENDERS.has(letter.sender))
@@ -519,7 +536,7 @@ for (const letter of lettersJson) {
       problems.push(`${at}: lembar ${size} karakter, lebih dari ${LETTER_SHEET_MAX}`)
     for (const entry of sheet.paras)
       for (const id of entry.items ?? [])
-        if (!items.has(id) && !(pawOnlyStages.has(letter.stage) && pawKnown(id)))
+        if (!items.has(id) && !((pawOnlyStages.has(letter.stage) || pawStageCity) && pawKnown(id)))
           problems.push(`${at}: item ${id} tidak ada`)
   }
   for (const id of letter.newItems ?? []) {
