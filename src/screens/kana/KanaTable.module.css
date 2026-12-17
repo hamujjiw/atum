@@ -27,35 +27,6 @@
   white-space: nowrap;
 }
 
-.drillRow > .drillLocked {
-  min-height: 52px;
-  padding-block: var(--space-2);
-  white-space: normal;
-  text-align: center;
-}
-
-.drillLocked > span {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-
-.drillTitle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
-}
-
-.drillHint {
-  display: block;
-  color: var(--color-text-muted);
-  font-size: var(--type-label);
-  font-weight: var(--type-label-weight);
-  line-height: var(--type-label-leading);
-}
-
 .learnGlyphs {
   margin-left: 8px;
   font-size: var(--jp-base);
@@ -123,15 +94,6 @@
   line-height: 1.25;
 
   --glyph-size: 22px;
-}
-
-.kanji {
-  font-size: var(--jp-lg);
-  line-height: 1.2;
-}
-
-.cellNew .kanji {
-  color: var(--color-locked-ink);
 }
 
 .romaji {
@@ -294,94 +256,6 @@
   border-top: 6px solid var(--color-primary);
   border-radius: var(--radius-button);
   background: var(--color-surface);
-}
-
-.signChipText {
-  font-size: var(--jp-base);
-  line-height: 1.2;
-}
-
-/* Tab Kanji, opsi A: rak papan per kota. Kanji yang sudah dipelajari "tercap" paw emas. */
-.shelf {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-}
-
-.shelfHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-3);
-}
-
-.shelfTitle {
-  margin: 0;
-  font-size: var(--type-body);
-  font-weight: var(--font-weight-strong);
-  line-height: var(--type-body-leading);
-}
-
-.shelfCount {
-  color: var(--color-text-muted);
-  font-size: var(--type-caption);
-  font-weight: var(--type-caption-weight);
-  line-height: var(--type-caption-leading);
-  font-variant-numeric: tabular-nums;
-}
-
-.shelfGrid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-2);
-}
-
-.tile {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  min-height: var(--tap-min);
-  border: 2px solid var(--color-border);
-  border-bottom-width: 4px;
-  border-radius: var(--radius-choice);
-  background: var(--color-background-2);
-  color: var(--color-locked-ink);
-}
-
-.tile[data-state='stamped'] {
-  border-color: var(--color-done);
-  background: var(--color-done-soft);
-  color: var(--color-text);
-}
-
-.tile[data-state='next'] {
-  border-color: var(--color-primary);
-  background: var(--color-primary-faint);
-  color: var(--color-text);
-}
-
-.tileGlyph {
-  font-size: clamp(var(--jp-base), 7 * var(--vw), 30px);
-  font-weight: var(--font-weight-heavy);
-  line-height: 1;
-}
-
-.tilePaw {
-  position: absolute;
-  top: -8px;
-  right: -6px;
-}
-
-@media (min-width: 1024px) {
-  .shelfGrid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
 }
 
 .sheetPlay {
