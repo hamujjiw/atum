@@ -25,7 +25,7 @@ def _build():
         n4_word('souji', 'そうじ', 'bersih-bersih', 'cleaning', '掃除'),
         n4_word('makaseru-v', 'まかせる', 'mempercayakan, menyerahkan tugas', 'to entrust, to leave to someone', '任せる'),
         n4_word('jiyuuni', 'じゆうに', 'dengan bebas', 'freely', '自由に'),
-        n4_word('hayabiki', 'はやびき', 'pulang lebih awal (izin kerja)', 'leaving work early', '早退'),
+        n4_word('hayabiki', 'はやびき', 'pulang lebih awal (izin kerja)', 'leaving work early', '早引き'),
         n4_word('chikoku', 'ちこく', 'terlambat', 'being late, tardiness', '遅刻'),
         n4_word('kyouryoku', 'きょうりょく', 'kerja sama', 'cooperation', '協力'),
         n4_word('otsukaresama', 'おつかれさま', 'terima kasih atas kerja kerasnya', 'good work today', 'お疲れ様'),

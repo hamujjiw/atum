@@ -74,7 +74,7 @@ def _build():
     MINATO = L('{kobe}は{minato}の{town}だと{iwareteimasu}',
                'Kobe disebut kota pelabuhan.',
                'Kobe is said to be a port town.', 'to-iwarete-iru')
-    FURUI = L('この{kouminkan}は{town}でいちばん{old}{building}だと{iwareteimasu}',
+    FURUI = L('この{kouminkan}は{town}で{most}{old}{building}だと{iwareteimasu}',
               'Balai warga ini disebut gedung paling tua di kota ini.',
               'This community hall is said to be the oldest building in town.', 'to-iwarete-iru')
     SAKURA = L('この{park}の{sakura}は{pretty}だと{iwareteimasu}',
@@ -278,7 +278,7 @@ def _build():
                 p.write(
                     's4-write-furui',
                     'to-iwarete-iru',
-                    'この{kouminkan}は{town}でいちばん{old}{building}だと{iwareteimasu}',
+                    'この{kouminkan}は{town}で{most}{old}{building}だと{iwareteimasu}',
                     'Katakan: balai warga ini disebut gedung paling tua di kota ini.',
                     'Say: this community hall is said to be the oldest building in town.',
                 ),

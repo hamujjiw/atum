@@ -40,7 +40,7 @@ def _build():
         form('omosugimasu', 'おもすぎます', 'terlalu berat', 'too heavy', '重すぎます'),
         form('amasugimasu', 'あますぎます', 'terlalu manis', 'too sweet', '甘すぎます'),
         form('ookisugimasu', 'おおきすぎます', 'terlalu besar', 'too big', '大きすぎます'),
-        form('tabesugimashita', 'たべすぎました', 'terlalu banyak makan', 'ate too much', '食べすぎました'),
+        form('tabesugimashita', 'たべすぎました', 'terlalu banyak makan', 'ate too much', '食べすぎました', '食べ過ぎました'),
         form('mochinikui', 'もちにくい', 'sulit dibawa / dipegang', 'hard to carry / hold', '持ちにくい'),
         form('erabiyasui', 'えらびやすい', 'mudah dipilih', 'easy to choose', '選びやすい'),
         form('tsukaiyasui', 'つかいやすい', 'mudah dipakai', 'easy to use', '使いやすい'),

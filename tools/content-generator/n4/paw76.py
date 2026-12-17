@@ -280,7 +280,8 @@ def _build():
                 p.write(
                     's4-write-tenki',
                     'noni-padahal',
-                    '{tenki}がよかった{noni}[、]{rain}が{furidashimashita}',
+                    ['{tenki}がよかった{noni}[、]{rain}が{furidashimashita}',
+                     '{tenki}が良かった{noni}[、]{rain}が{furidashimashita}'],
                     'Katakan: padahal cuacanya bagus, hujan tiba-tiba turun.',
                     'Say: even though the weather was nice, it started to rain.',
                 ),

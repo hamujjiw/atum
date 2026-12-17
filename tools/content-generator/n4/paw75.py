@@ -101,7 +101,7 @@ def _build():
     TABETA = L('{eat-ta}{later-adv}、{plate}を{araimasu}',
                'Sesudah makan, saya mencuci piring.',
                'After eating, I wash the dishes.', 'ta-ato-de')
-    HIRU = L('{lunch}を{eat-ta}{later-adv}、{shopping}に{go-v}',
+    HIRU = L('{lunch}を{eat-ta}{later-adv}、{shopping}に{go-masu}',
              'Sesudah makan siang, saya pergi belanja.',
              'After lunch, I go shopping.', 'ta-ato-de')
     NABE = L('{nabe}を{eat-ta}{later-adv}、{plate}を{araimasu}',
@@ -290,7 +290,7 @@ def _build():
                 p.write(
                     's4-write-hiru',
                     'ta-ato-de',
-                    '{lunch}を{eat-ta}{later-adv}[、]{shopping}に{go-v}',
+                    '{lunch}を{eat-ta}{later-adv}[、]{shopping}に{go-masu}',
                     'Katakan: sesudah makan siang, saya pergi belanja.',
                     'Say: after lunch, I go shopping.',
                 ),

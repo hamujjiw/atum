@@ -9,26 +9,26 @@ from n4.common import N4Paw, form, match, n4_word, step, text, understand
 
 def _build():
     words = [
-        form('furihajimemashita', 'ふりはじめました', 'mulai turun (hujan)', 'started to fall'),
-        form('furitsuzukete-imasu', 'ふりつづけています', 'terus turun', 'keeps falling'),
-        form('tabeowarimashita', 'たべおわりました', 'selesai makan', 'finished eating'),
+        form('furihajimemashita', 'ふりはじめました', 'mulai turun (hujan)', 'started to fall', '降り始めました'),
+        form('furitsuzukete-imasu', 'ふりつづけています', 'terus turun', 'keeps falling', '降り続けています'),
+        form('tabeowarimashita', 'たべおわりました', 'selesai makan', 'finished eating', '食べ終わりました'),
         n4_word('kosame', 'こさめ', 'hujan rintik', 'light rain', '小雨'),
         n4_word('arashi', 'あらし', 'badai', 'storm', '嵐'),
         n4_word('ooame', 'おおあめ', 'hujan lebat', 'heavy rain', '大雨'),
         n4_word('tsuyu', 'つゆ', 'musim hujan', 'rainy season', '梅雨'),
         n4_word('nami', 'なみ', 'ombak', 'wave', '波'),
         n4_word('kyuuni', 'きゅうに', 'tiba-tiba', 'suddenly', '急に'),
-        form('furidashimashita', 'ふりだしました', 'tiba-tiba turun', 'suddenly started to fall'),
-        form('fukidashimashita', 'ふきだしました', 'tiba-tiba bertiup', 'suddenly started to blow'),
-        form('nakidashimashita', 'なきだしました', 'tiba-tiba menangis', 'burst into tears'),
+        form('furidashimashita', 'ふりだしました', 'tiba-tiba turun', 'suddenly started to fall', '降り出しました'),
+        form('fukidashimashita', 'ふきだしました', 'tiba-tiba bertiup', 'suddenly started to blow', '吹き出しました'),
+        form('nakidashimashita', 'なきだしました', 'tiba-tiba menangis', 'burst into tears', '泣き出しました'),
         n4_word('yuudachi', 'ゆうだち', 'hujan deras sore hari', 'evening shower', '夕立'),
         n4_word('dandan', 'だんだん', 'makin lama makin', 'gradually'),
         n4_word('korekara', 'これから', 'mulai sekarang', 'from now on'),
-        form('harete-kimashita', 'はれてきました', 'mulai cerah', 'has cleared up'),
+        form('harete-kimashita', 'はれてきました', 'mulai cerah', 'has cleared up', '晴れてきました'),
         form('natte-kimashita', 'なってきました', 'sudah mulai menjadi', 'has become'),
         form('natte-ikimasu', 'なっていきます', 'akan makin menjadi', 'will keep becoming'),
-        form('kuraku', 'くらく', 'jadi gelap', 'dark (as a change)'),
-        form('atsuku', 'あつく', 'jadi panas', 'hot (as a change)'),
+        form('kuraku', 'くらく', 'jadi gelap', 'dark (as a change)', '暗く'),
+        form('atsuku', 'あつく', 'jadi panas', 'hot (as a change)', '暑く'),
     ]
 
     p = N4Paw(

@@ -9,7 +9,7 @@ from n4.common import N4Paw, form, match, n4_word, step, text, understand
 
 def _build():
     words = [
-        form('nemurenai', 'ねむれない', 'tidak bisa tidur', 'cannot sleep'),
+        form('nemurenai', 'ねむれない', 'tidak bisa tidur', 'cannot sleep', '眠れない'),
         n4_word('kaze-gimi', 'かぜぎみ', 'agak masuk angin', 'a bit of a cold', '風邪気味'),
         n4_word('shoujou', 'しょうじょう', 'gejala', 'symptom', '症状'),
         n4_word('kenkou', 'けんこう', 'kesehatan', 'health', '健康'),
@@ -25,10 +25,10 @@ def _build():
         n4_word('kayui', 'かゆい', 'gatal', 'itchy', '痒い'),
         n4_word('yakkyoku', 'やっきょく', 'apotek', 'pharmacy', '薬局'),
         n4_word('shohousen', 'しょほうせん', 'resep obat', 'prescription', '処方箋'),
-        form('tabenaide', 'たべないで', 'tanpa makan', 'without eating'),
-        form('nomanaide', 'のまないで', 'tanpa minum', 'without drinking'),
-        form('motanaide', 'もたないで', 'tanpa membawa', 'without bringing'),
-        form('sleep-mashita', 'ねました', 'sudah tidur', 'slept'),
+        form('tabenaide', 'たべないで', 'tanpa makan', 'without eating', '食べないで'),
+        form('nomanaide', 'のまないで', 'tanpa minum', 'without drinking', '飲まないで'),
+        form('motanaide', 'もたないで', 'tanpa membawa', 'without bringing', '持たないで'),
+        form('sleep-mashita', 'ねました', 'sudah tidur', 'slept', '寝ました'),
         n4_word('shinsatsuken', 'しんさつけん', 'kartu periksa klinik', 'patient card', '診察券'),
     ]
 
