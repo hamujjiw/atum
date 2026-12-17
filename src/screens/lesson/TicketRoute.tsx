@@ -83,7 +83,7 @@ function TicketInner({
   const staticTicket = useAsync(async () => {
     if (!canPlay || !staticLoader) return null
     const ticket = await staticLoader()
-    const translated = translateExam({
+    const translated = await translateExam({
       id: target,
       passScore: ticket.passScore,
       questions: ticket.questions,

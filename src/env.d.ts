@@ -9,3 +9,8 @@ interface ImportMetaEnv {
   readonly VITE_DEMO_MODE?: string
   readonly VITE_E2E?: string
 }
+
+declare module 'virtual:atum-en-dict/*' {
+  const dictionary: Readonly<Record<string, string>>
+  export default dictionary
+}

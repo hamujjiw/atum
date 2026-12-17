@@ -33,16 +33,74 @@ import { localeService } from './localeService'
 const unitFiles = import.meta.glob<{ default: UnitContent }>('../../../content/units/*.json')
 const examFiles = import.meta.glob<{ default: ExamContent }>('../../../content/exams/*.json')
 
-/** Isi pelajaran ditulis dalam bahasa Indonesia; bahasa lain diterjemahkan dari kamusnya saat dimuat. */
-const translator: ContentTranslator | null =
-  localeService.locale === 'en'
-    ? contentTranslator(
-        JSON.parse((await import('../../../content/i18n/en.json?raw')).default) as Dictionary,
-      )
-    : null
+type EnDictBucket =
+  | 'units'
+  | 'exams'
+  | 'tickets'
+  | 'chats'
+  | 'letters'
+  | 'latsol-n5'
+  | 'latsol-n4'
+  | 'latsol-n3'
+  | 'latsol-n2'
 
-export const translateExam = (exam: ExamContent): ExamContent =>
-  translator ? translator.exam(exam) : exam
+/** Isi pelajaran ditulis dalam bahasa Indonesia; bahasa lain diterjemahkan dari kamusnya saat dimuat. */
+const mergedDict: Record<string, string> | null =
+  localeService.locale === 'en' ? { ...(await import('virtual:atum-en-dict/core')).default } : null
+
+const translator: ContentTranslator | null = mergedDict ? contentTranslator(mergedDict) : null
+const loadedBuckets = new Set<EnDictBucket>()
+const loadingBuckets = new Map<EnDictBucket, Promise<boolean>>()
+
+function loadEnDictBucket(bucket: EnDictBucket): Promise<{ default: Dictionary }> {
+  switch (bucket) {
+    case 'units':
+      return import('virtual:atum-en-dict/units')
+    case 'exams':
+      return import('virtual:atum-en-dict/exams')
+    case 'tickets':
+      return import('virtual:atum-en-dict/tickets')
+    case 'chats':
+      return import('virtual:atum-en-dict/chats')
+    case 'letters':
+      return import('virtual:atum-en-dict/letters')
+    case 'latsol-n5':
+      return import('virtual:atum-en-dict/latsol-n5')
+    case 'latsol-n4':
+      return import('virtual:atum-en-dict/latsol-n4')
+    case 'latsol-n3':
+      return import('virtual:atum-en-dict/latsol-n3')
+    case 'latsol-n2':
+      return import('virtual:atum-en-dict/latsol-n2')
+  }
+}
+
+async function ensureEnDict(bucket: EnDictBucket): Promise<boolean> {
+  if (!mergedDict) return false
+  if (loadedBuckets.has(bucket)) return true
+  const pending = loadingBuckets.get(bucket)
+  if (pending) return pending
+  const work = loadEnDictBucket(bucket)
+    .then((mod) => {
+      Object.assign(mergedDict, mod.default)
+      loadedBuckets.add(bucket)
+      return true
+    })
+    .catch(() => false)
+    .finally(() => {
+      loadingBuckets.delete(bucket)
+    })
+  loadingBuckets.set(bucket, work)
+  return work
+}
+
+export async function translateExam(
+  exam: ExamContent,
+  bucket: 'tickets' | 'exams' = 'tickets',
+): Promise<ExamContent> {
+  if (!translator) return exam
+  return (await ensureEnDict(bucket)) ? translator.exam(exam) : exam
+}
 
 export const course = (
   translator ? translator.course(courseJson as unknown as Course) : courseJson
@@ -288,8 +346,8 @@ export const contentService: ContentService = {
   async getUnit(unitId) {
     const loader = unitFiles[`../../../content/units/${unitId}.json`]
     if (!loader) return null
-    const unit = (await loader()).default
-    return translator ? translator.unit(unit) : unit
+    const [{ default: unit }, dictReady] = await Promise.all([loader(), ensureEnDict('units')])
+    return translator && dictReady ? translator.unit(unit) : unit
   },
   async getItems() {
     return itemsById
@@ -307,8 +365,8 @@ export const contentService: ContentService = {
   async getExam(examId) {
     const loader = examFiles[`../../../content/exams/${examId}.json`]
     if (!loader) return null
-    const exam = (await loader()).default
-    return translator ? translator.exam(exam) : exam
+    const [{ default: exam }, dictReady] = await Promise.all([loader(), ensureEnDict('exams')])
+    return translator && dictReady ? translator.exam(exam) : exam
   },
   async getSimulation(level = 'N5') {
     const content =
@@ -322,29 +380,45 @@ export const contentService: ContentService = {
     return content.default as SimulationContent
   },
   async getLatsol(level = 'N5') {
-    const content =
+    const loader =
       level === 'N2'
-        ? await import('../../../content/latsol-n2.json')
+        ? import('../../../content/latsol-n2.json')
         : level === 'N3'
-          ? await import('../../../content/latsol-n3.json')
+          ? import('../../../content/latsol-n3.json')
           : level === 'N4'
-            ? await import('../../../content/latsol-n4.json')
-            : await import('../../../content/latsol-n5.json')
+            ? import('../../../content/latsol-n4.json')
+            : import('../../../content/latsol-n5.json')
+    const bucket: EnDictBucket =
+      level === 'N2'
+        ? 'latsol-n2'
+        : level === 'N3'
+          ? 'latsol-n3'
+          : level === 'N4'
+            ? 'latsol-n4'
+            : 'latsol-n5'
+    // Dalam mode bahasa Indonesia, `whyEn` tidak ditampilkan, jadi kamus bahasa Inggris tidak dimuat.
+    const [content, dictReady] = await Promise.all([loader, ensureEnDict(bucket)])
     const latsol = content.default as unknown as LatsolContent
-    // Dalam mode bahasa Indonesia, `whyEn` tidak ditampilkan, jadi jangan memuat kamus `en.json` (~1,55 MB).
-    if (!translator) return latsol
-    return translator.latsol(latsol, true)
+    return translator && dictReady ? translator.latsol(latsol, true) : latsol
   },
   async getChats() {
-    const { chats } = (await import('../../../content/chats.json')).default as unknown as {
+    const [content, dictReady] = await Promise.all([
+      import('../../../content/chats.json'),
+      ensureEnDict('chats'),
+    ])
+    const { chats } = content.default as unknown as {
       chats: ChatScript[]
     }
-    return translator ? chats.map(translator.chat) : chats
+    return translator && dictReady ? chats.map(translator.chat) : chats
   },
   async getLetters() {
-    const { letters } = (await import('../../../content/letters.json')).default as unknown as {
+    const [content, dictReady] = await Promise.all([
+      import('../../../content/letters.json'),
+      ensureEnDict('letters'),
+    ])
+    const { letters } = content.default as unknown as {
       letters: LetterScript[]
     }
-    return translator ? letters.map(translator.letter) : letters
+    return translator && dictReady ? letters.map(translator.letter) : letters
   },
 }

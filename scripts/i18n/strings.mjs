@@ -5,30 +5,26 @@ import { join } from 'node:path'
 
 const JAPANESE = /[぀-ヿ一-鿿]/
 const LATIN = /[a-z]/i
+const LATSOL_BUCKETS = [
+  ['latsol-n5', 'latsol-n5.json'],
+  ['latsol-n4', 'latsol-n4.json'],
+  ['latsol-n3', 'latsol-n3.json'],
+  ['latsol-n2', 'latsol-n2.json'],
+]
 
-/**
- * Teks yang perlu diterjemahkan, dengan jenisnya:
- * - bank: kalimat soal terjemahan (L06), ditulis tanpa tanda baca di akhir karena dipecah per kata
- * - word: kata pengecoh di bank kata L06
- * - choice: pilihan jawaban dan pasangan
- * - prompt, instruction, explanation, context: teks soal
- * - card, example: kartu penjelasan pola dan contohnya
- * - meaning: arti kata, kanji, dan glosarium
- * - title: judul dan tujuan tahap, unit, dan pelajaran
- */
-export function collectContentStrings(root = 'content') {
-  const strings = new Map()
-  const add = (text, kind) => {
-    if (typeof text !== 'string' || !LATIN.test(text)) return
-    if (!strings.has(text)) strings.set(text, new Set())
-    strings.get(text).add(kind)
-  }
-  const choice = (text) => {
-    if (typeof text === 'string' && !JAPANESE.test(text)) add(text, 'choice')
-  }
+function walkContentStrings(root, visit) {
   const read = (path) => JSON.parse(readFileSync(join(root, path), 'utf8'))
+  const inBucket = (bucket) => {
+    const add = (text, kind) => {
+      if (typeof text === 'string' && LATIN.test(text)) visit(bucket, text, kind)
+    }
+    const choice = (text) => {
+      if (typeof text === 'string' && !JAPANESE.test(text)) add(text, 'choice')
+    }
+    return { add, choice }
+  }
 
-  function question(q) {
+  function question(q, { add, choice }) {
     add(q.instruction, 'instruction')
     add(q.explanation, 'explanation')
     add(q.context, 'context')
@@ -63,102 +59,155 @@ export function collectContentStrings(root = 'content') {
     }
   }
 
-  function card(c) {
+  function card(c, { add }) {
     if (c.kind === 'kana') return add(c.example.meaning, 'example')
     add(c.title, 'card')
     add(c.body, 'card')
     for (const example of c.examples ?? []) add(example.meaning, 'example')
   }
 
-  function unitMeta(unit) {
+  function unitMeta(unit, { add }) {
     add(unit.title, 'title')
     add(unit.goal, 'title')
     add(unit.test?.title, 'title')
     for (const lesson of unit.lessons) add(lesson.title, 'title')
   }
 
+  const core = inBucket('core')
   for (const item of read('items.json')) {
-    add(item.meaning, 'meaning')
-    add(item.mnemonic, 'meaning')
-    if (item.type === 'pattern') add(item.jp, 'meaning')
-    for (const word of item.words ?? []) add(word.meaning, 'meaning')
-    add(item.carrier?.meaning, 'meaning')
+    core.add(item.meaning, 'meaning')
+    core.add(item.mnemonic, 'meaning')
+    if (item.type === 'pattern') core.add(item.jp, 'meaning')
+    for (const word of item.words ?? []) core.add(word.meaning, 'meaning')
+    core.add(item.carrier?.meaning, 'meaning')
   }
   for (const story of read('stories.json').stories) {
-    add(story.title, 'title')
+    core.add(story.title, 'title')
     for (const panel of story.panels) {
-      add(panel.caption, 'prompt')
-      for (const entry of panel.lines) add(entry.meaning, 'example')
+      core.add(panel.caption, 'prompt')
+      for (const entry of panel.lines) core.add(entry.meaning, 'example')
     }
-    for (const question of story.questions) {
-      add(question.prompt, 'prompt')
-      question.choices.forEach(choice)
+    for (const entry of story.questions) {
+      core.add(entry.prompt, 'prompt')
+      entry.choices.forEach(core.choice)
     }
   }
   for (const sign of read('signs.json').signs) {
-    add(sign.meaning, 'meaning')
-    add(sign.place, 'title')
+    core.add(sign.meaning, 'meaning')
+    core.add(sign.place, 'title')
   }
-  for (const entry of read('glossary.json')) add(entry.meaning, 'meaning')
+  for (const entry of read('glossary.json')) core.add(entry.meaning, 'meaning')
 
   const course = read('stages.json')
   for (const city of course.cities ?? []) {
-    add(city.summary, 'title')
-    if (city.level) add(city.level, 'title')
-    for (const line of city.canDo ?? []) add(line, 'title')
+    core.add(city.summary, 'title')
+    if (city.level) core.add(city.level, 'title')
+    for (const line of city.canDo ?? []) core.add(line, 'title')
   }
   for (const stage of course.stages) {
-    add(stage.title, 'title')
-    add(stage.summary, 'title')
-    add(stage.exam?.title, 'title')
-    for (const planned of stage.plannedUnits ?? []) add(planned.title, 'title')
-    stage.units.forEach(unitMeta)
+    core.add(stage.title, 'title')
+    core.add(stage.summary, 'title')
+    core.add(stage.exam?.title, 'title')
+    for (const planned of stage.plannedUnits ?? []) core.add(planned.title, 'title')
+    for (const unit of stage.units) unitMeta(unit, core)
   }
   for (const focus of course.focus ?? []) {
-    unitMeta(focus)
-    add(focus.code, 'title')
+    unitMeta(focus, core)
+    core.add(focus.code, 'title')
   }
 
+  const units = inBucket('units')
   for (const file of readdirSync(join(root, 'units'))) {
     const unit = read(join('units', file))
     for (const lesson of unit.lessons) {
       for (const session of lesson.sessions) {
-        session.questions.forEach(question)
-        ;(session.cards ?? []).forEach(card)
+        for (const q of session.questions) question(q, units)
+        for (const c of session.cards ?? []) card(c, units)
       }
     }
-    ;(unit.test?.questions ?? []).forEach(question)
+    for (const q of unit.test?.questions ?? []) question(q, units)
   }
+
+  const exams = inBucket('exams')
   for (const file of readdirSync(join(root, 'exams')))
-    read(join('exams', file)).questions.forEach(question)
+    for (const q of read(join('exams', file)).questions) question(q, exams)
+
+  const tickets = inBucket('tickets')
   for (const file of readdirSync(root).filter((name) => /^tiket-.+\.json$/.test(name)))
-    read(file).questions.forEach(question)
-  for (const group of read('placement.json').kosakata) group.questions.forEach(question)
+    for (const q of read(file).questions) question(q, tickets)
+
+  const placement = inBucket('placement')
+  for (const group of read('placement.json').kosakata)
+    for (const q of group.questions) question(q, placement)
+
   // Latihan soal JLPT: penjelasan dan pilihan arti (pilihan Jepang dilewati `choice`).
-  for (const file of ['latsol-n5.json', 'latsol-n4.json', 'latsol-n3.json', 'latsol-n2.json'])
+  for (const [bucket, file] of LATSOL_BUCKETS) {
+    const scope = inBucket(bucket)
     for (const pool of Object.values(read(file).pools))
       for (const q of pool) {
-        add(q.why, 'explanation')
-        q.choices.forEach(choice)
+        scope.add(q.why, 'explanation')
+        q.choices.forEach(scope.choice)
       }
+  }
+
   // Obrolan hanya menerjemahkan pembuka dan catatan situasi; pilihannya selalu kalimat Jepang.
+  const chats = inBucket('chats')
   for (const chat of read('chats.json').chats) {
-    add(chat.intro, 'prompt')
-    for (const turn of chat.turns) add(turn.prompt.id, 'prompt')
+    chats.add(chat.intro, 'prompt')
+    for (const turn of chat.turns) chats.add(turn.prompt.id, 'prompt')
   }
 
   // Surat Tegami: judul, arti tiap paragraf, soal paham, dan petunjuk balasan.
+  const letters = inBucket('letters')
   for (const letter of read('letters.json').letters) {
-    add(letter.title, 'title')
+    letters.add(letter.title, 'title')
     for (const sheet of letter.sheets)
-      for (const entry of sheet.paras) add(entry.meaning, 'example')
-    for (const question of letter.questions) {
-      add(question.prompt, 'prompt')
-      question.choices.forEach(choice)
+      for (const entry of sheet.paras) letters.add(entry.meaning, 'example')
+    for (const entry of letter.questions) {
+      letters.add(entry.prompt, 'prompt')
+      entry.choices.forEach(letters.choice)
     }
-    add(letter.reply?.prompt, 'prompt')
+    letters.add(letter.reply?.prompt, 'prompt')
   }
+}
 
+/** Teks bahasa Indonesia di content/ yang dikelompokkan menurut ember fitur untuk pemecahan kamus. */
+export function collectContentBuckets(root = 'content') {
+  const buckets = {
+    core: new Set(),
+    units: new Set(),
+    exams: new Set(),
+    tickets: new Set(),
+    chats: new Set(),
+    letters: new Set(),
+    'latsol-n5': new Set(),
+    'latsol-n4': new Set(),
+    'latsol-n3': new Set(),
+    'latsol-n2': new Set(),
+    placement: new Set(),
+  }
+  walkContentStrings(root, (bucket, text) => {
+    buckets[bucket].add(text)
+  })
+  return buckets
+}
+
+/**
+ * Teks yang perlu diterjemahkan, dengan jenisnya:
+ * - bank: kalimat soal terjemahan (L06), ditulis tanpa tanda baca di akhir karena dipecah per kata
+ * - word: kata pengecoh di bank kata L06
+ * - choice: pilihan jawaban dan pasangan
+ * - prompt, instruction, explanation, context: teks soal
+ * - card, example: kartu penjelasan pola dan contohnya
+ * - meaning: arti kata, kanji, dan glosarium
+ * - title: judul dan tujuan tahap, unit, dan pelajaran
+ */
+export function collectContentStrings(root = 'content') {
+  const strings = new Map()
+  walkContentStrings(root, (_bucket, text, kind) => {
+    if (!strings.has(text)) strings.set(text, new Set())
+    strings.get(text).add(kind)
+  })
   return strings
 }
 
